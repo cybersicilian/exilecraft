@@ -2,6 +2,7 @@ package com.cybersicilian.exile.rules.hints;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Predicate;
 
 /**
  * One player's hints waiting to be shown. The action bar holds one line at a time, so hints come out one by one,
@@ -18,6 +19,11 @@ public final class HintQueue {
     public void offer(Hint hint, long now) {
         for (Pending p : pending) if (p.hint().id().equals(hint.id())) return;
         pending.add(new Pending(hint, now + hint.delay()));
+    }
+
+    /** Withdraw pending ids without counting a display or advancing the gap. They may be offered again. */
+    public void discardIf(Predicate<String> expired) {
+        pending.removeIf(p -> expired.test(p.hint().id()));
     }
 
     public boolean isEmpty() { return pending.isEmpty(); }

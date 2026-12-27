@@ -46,6 +46,66 @@ public final class CarryReceiptGameTest {
         return choice.id();
     }
 
+    private static String takePage(ServerPlayer player, TownspersonEntity giver, Errand offer) {
+        var button = CarryTalk.takeButton(player, giver, offer, List.of());
+        Talk.open(player, giver, Component.literal("Review this offer"), List.of(button));
+        return button.id();
+    }
+
+    /** A closed or displaced Take must never select a later job, even from the same speaker. */
+    @GameTest(template = "empty", batch = "parcel_consent")
+    public static void oneTakeOneShownErrand(GameTestHelper h) {
+        var shop = TownShopGameTest.shop(h, "herder");
+        var giver = shop.entity();
+        ServerPlayer p = MockPlayers.join(h, "parcel_offer");
+        MockPlayers.check(h, List.of(p), () -> {
+            p.moveTo(giver.position());
+            p.getInventory().clearContent();
+            shop.person().purse = 100;
+            shop.market().setStock("grain", 0);
+            var previous = TownHopes.good;
+            TownHopes.good = (s, person) -> person == shop.person() ? java.util.Optional.of("grain")
+                    : previous.apply(s, person);
+            try {
+                var book = Errands.get(p.server);
+                UUID me = Characters.id(p);
+                Errand local = TownErrands.errand(p, giver).orElseThrow();
+                if (local.to() != null || !local.ask().want().equals("grain")) return "missing ordinary giver offer";
+                var proposed = new Errand(local.ask(), UUID.randomUUID(), UUID.randomUUID(), local.pay(), local.regard(),
+                        local.penalty(), local.gift(), local.townRegard(), local.lead(), local.onDone(), local.onFailed());
+                TownErrands.press(p, giver);
+                TownErrands.take(p, giver);
+                if (!book.promises(me).isEmpty()) return "legacy Take accepted an offer";
+
+                var talk = CarryTalk.INSTANCE;
+                String closed = takePage(p, giver, local);
+                Talk.open(p, giver, Component.empty(), List.of());
+                if (talk.answer(p, giver, closed).isPresent()) return "withdrawn page remained active";
+                String changed = takePage(p, giver, proposed);
+                Component refused = talk.answer(p, giver, changed).orElseThrow();
+                if (!refused.getString().equals(CarryTransfer.Result.CLOSED.words().getString()) || !book.promises(me).isEmpty())
+                    return "old shipment turned into the current local errand";
+                var repriced = new Errand(local.ask(), local.from(), null, local.pay() + 1, local.regard(),
+                        local.penalty(), local.gift(), local.townRegard(), local.lead(), local.onDone(), local.onFailed());
+                talk.answer(p, giver, takePage(p, giver, repriced));
+                if (!book.promises(me).isEmpty()) return "unchanged ask id hid a changed price";
+
+                String stale = takePage(p, giver, proposed);
+                String current = takePage(p, giver, local);
+                if (stale.equals(current) || talk.answer(p, giver, stale).isPresent() || !book.promises(me).isEmpty())
+                    return "displaced shipment took the next offer";
+                if (talk.answer(p, giver, current).isEmpty()) return "a stale answer withdrew the new offer";
+                var held = book.promises(me).get(local.ask().id());
+                if (held == null || held.parcel() != null || !held.ask().equals(local.ask())
+                        || talk.answer(p, giver, current).isPresent() || book.promises(me).size() != 1)
+                    return "ordinary offer did not survive exactly once";
+                return null;
+            } finally {
+                TownHopes.good = previous;
+            }
+        });
+    }
+
     /** No other town fixture may lend us a second chest in this batch. */
     @GameTest(template = "empty", batch = "parcel_receipt")
     public static void authoriseExactlyFiveOfTwelve(GameTestHelper h) {

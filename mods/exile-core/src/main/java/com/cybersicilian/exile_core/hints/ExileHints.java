@@ -80,9 +80,24 @@ public final class ExileHints {
         SPEC = b.build();
     }
 
-    /** One player's hints fired and waiting, and where each was fired (for those that stand in the world). */
-    private record Waiting(HintQueue queue, Map<String, HintTip.Where> where) {
-        Waiting() { this(new HintQueue(), new HashMap<>()); }
+    /** One player's waiting hints. Only spatial cards belong to the dimension where they were offered. */
+    private static final class Waiting {
+        private final HintQueue queue = new HintQueue();
+        private final Map<String, HintTip.Where> where = new HashMap<>();
+        private ResourceLocation dimension;
+
+        /** Check before both offer and poll. A fresh encounter can reuse an old id before the first tick here. */
+        void syncLevel(ResourceLocation current) {
+            if (current.equals(dimension)) return;
+            dimension = current;
+            if (where.isEmpty()) return;
+            queue.discardIf(id -> {
+                HintTip.Where card = where.get(id);
+                if (card == null || card.at().kind() == HintTip.Kind.FREE) return false;
+                where.remove(id);
+                return true;
+            });
+        }
     }
 
     /** Hints fired and waiting to be written, per online player. Not saved: a hint is seen when shown. */
@@ -235,10 +250,11 @@ public final class ExileHints {
         List<Hint> fired = book.fired(trigger, player.getData(SEEN).ids(), matches);
         if (fired.isEmpty()) return;
         Waiting waiting = QUEUES.computeIfAbsent(player.getUUID(), k -> new Waiting());
+        waiting.syncLevel(player.serverLevel().dimension().location());
         long now = player.serverLevel().getGameTime();
         for (Hint h : fired) {
-            waiting.queue().offer(h, now);
-            if (h.tooltip()) waiting.where().put(h.id(), where);   // the latest place it happened
+            waiting.queue.offer(h, now);
+            if (h.tooltip()) waiting.where.put(h.id(), where);   // the latest place it happened
         }
     }
 
@@ -253,10 +269,11 @@ public final class ExileHints {
     static void tick(ServerPlayer player) {
         HintLog.tick(player);
         Waiting waiting = QUEUES.get(player.getUUID());
-        if (waiting == null || waiting.queue().isEmpty()) return;
-        Hint next = waiting.queue().poll(player.serverLevel().getGameTime(), gapTicks());
+        if (waiting == null || waiting.queue.isEmpty()) return;
+        waiting.syncLevel(player.serverLevel().dimension().location());
+        Hint next = waiting.queue.poll(player.serverLevel().getGameTime(), gapTicks());
         if (next == null) return;
-        HintTip.Where where = waiting.where().remove(next.id());
+        HintTip.Where where = waiting.where.remove(next.id());
         if (!enabled() || !markSeen(player, next)) return;
         if (next.tooltip()) showCard(player, new HintTip(next.text(), where != null ? where : HintTip.Where.NOWHERE));
     }

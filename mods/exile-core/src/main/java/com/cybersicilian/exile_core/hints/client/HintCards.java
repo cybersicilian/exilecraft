@@ -242,8 +242,16 @@ public final class HintCards {
         return newest;
     }
 
+    /** A tip can arrive before the first render of a new level. Retire only the previous level's cards. */
+    private static void syncLevel(ClientLevel level) {
+        if (lastLevel == level) return;
+        CARDS.clear();
+        lastLevel = level;
+    }
+
     static void arrive(HintTip tip) {
         Minecraft mc = Minecraft.getInstance();
+        syncLevel(mc.level);
         if (mc.level == null) return;
         Deque<Card> queue = CARDS.computeIfAbsent(tip.where().at().thing(), k -> new ArrayDeque<>());
         // called back (H) while it still stands or waits there: it stays one card
@@ -259,11 +267,8 @@ public final class HintCards {
         Minecraft mc = Minecraft.getInstance();
         long now = System.currentTimeMillis(), dt = Mth.clamp(now - lastFrame, 0, 250);
         lastFrame = now;
-        if (mc.level != lastLevel || mc.player == null) {
-            CARDS.clear();
-            lastLevel = mc.level;
-        }
-        if (CARDS.isEmpty() || mc.player == null || mc.options.hideGui || Cinematics.guiHidden()) return;
+        syncLevel(mc.level);
+        if (CARDS.isEmpty() || mc.level == null || mc.player == null || mc.options.hideGui || Cinematics.guiHidden()) return;
         Camera cam = e.getCamera();
         Vec3 eye = cam.getPosition(), look = new Vec3(cam.getLookVector());
         float pt = e.getPartialTick().getGameTimeDeltaPartialTick(false);

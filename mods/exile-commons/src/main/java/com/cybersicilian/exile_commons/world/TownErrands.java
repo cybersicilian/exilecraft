@@ -273,17 +273,12 @@ public final class TownErrands {
 
     // --- talk (#2514) ---
 
-    /** Talk option ids: the errand's button, and taking it on from its offer. */
+    /** TAKE remains a route for old clients only. A live offer always gets its own button id. */
     static final String ERRAND = "errand", TAKE = "errand_take";
 
-    static void received(ServerPlayer player) {
-        OFFERS.remove(Characters.id(player));
+    static void received() {
         MARKED.clear();
     }
-
-    private record Seen(UUID giver, String selection, int tick) {}
-    private static final java.util.Map<UUID, Seen> OFFERS = new java.util.HashMap<>();
-    private static final int OFFER_TICKS = 1200;
 
     /**
      * The errand's talk button: Errand, or Hand in when the player can meet it now, with its stars; the thing wanted and
@@ -315,7 +310,6 @@ public final class TownErrands {
 
     /** Errand pressed: hand it in when the player can meet it, else say what is wanted and offer to take it on. */
     static void press(ServerPlayer player, TownspersonEntity e) {
-        OFFERS.remove(Characters.id(player));
         // A generic button from an older screen may refresh the offers. It cannot deliver any cargo.
         if (!TownCarries.to(player, e.getUUID()).isEmpty()) {
             TownTalk.say(player, e, CarryTransfer.Result.CLOSED.words());
@@ -344,35 +338,31 @@ public final class TownErrands {
         if (x.to() == null && x.gift() > 0) line.append(" ").append(Component.translatable("exile_commons.errand.gift_offered"));
         if (x.lead() != null) line.append(" ").append(Component.translatable("exile_commons.errand.lead_offered"));
         if (promised) line.append(" ").append(Component.translatable("exile_commons.errand.promised"));
-        if (!promised) {
-            if (OFFERS.size() >= 4096) OFFERS.clear();
-            OFFERS.put(Characters.id(player), new Seen(e.getUUID(), CarryTransfer.selection(x), player.server.getTickCount()));
-        }
-        TownTalk.say(player, e, line, promised ? List.of()
-                : List.of(new Talk.Option(TAKE, Component.translatable("exile_commons.talk.errand_take"), icons(x))));
+        TownTalk.say(player, e, line, promised ? List.of() : List.of(CarryTalk.takeButton(player, e, x, icons(x))));
     }
 
-    /** Take pressed: the player promises the errand (a lapse now costs regard). */
+    /** An old unquoted Take must never accept what has since replaced it. */
     static void take(ServerPlayer player, TownspersonEntity e) {
-        UUID me = Characters.id(player);
-        Seen seen = OFFERS.remove(me);
+        TownTalk.say(player, e, CarryTransfer.Result.CLOSED.words());
+    }
+
+    /** Recheck the whole shown offer. The same giver and seasonal id can describe different goods or terms. */
+    static Component acceptOffer(ServerPlayer player, TownspersonEntity giver, Errand offered) {
         MARKED.clear();
-        int now = player.server.getTickCount();
-        Errand x = errand(player, e).orElse(null);
-        if (seen == null || !seen.giver().equals(e.getUUID()) || now < seen.tick() || now - seen.tick() > OFFER_TICKS
-                || x == null || !seen.selection().equals(CarryTransfer.selection(x))) {
-            TownTalk.say(player, e, CarryTransfer.Result.CLOSED.words());
-            return;
+        Errand current = errand(player, giver).orElse(null);
+        Errands book = Errands.get(player.server);
+        UUID me = Characters.id(player);
+        Ask ask = offered.ask();
+        if (!offered.equals(current) || !ask.stands(WorldCalendar.today(player.server))
+                || book.met(me, ask.id()) || book.promised(me, ask.id())) return CarryTransfer.Result.CLOSED.words();
+        if (offered.to() != null) {
+            return CarryTransfer.accept(player, giver.talkTown(player.serverLevel()).orElse(null),
+                    offered, giver.getName().getString()).words();
         }
-        if (x.to() != null) {
-            CarryTransfer.Result result = CarryTransfer.accept(player, e.talkTown(player.serverLevel()).orElse(null),
-                    x, e.getName().getString());
-            TownTalk.say(player, e, result.words());
-            return;
-        }
-        Asks.take(player, e);
-        TownTalk.say(player, e, Errands.get(player.server).promised(me, x.ask().id())
-                ? Component.translatable("exile_commons.errand.taken") : CarryTransfer.Result.CLOSED.words());
+        // Promise just this ask. Other sources can offer separate work through the same speaker.
+        if (ready(player, ask)) return CarryTransfer.Result.CLOSED.words();
+        book.promise(me, offered, giver.getName().getString());
+        return Component.translatable("exile_commons.errand.taken");
     }
 
     /** The giver's thanks, naming the gift when there was one. */

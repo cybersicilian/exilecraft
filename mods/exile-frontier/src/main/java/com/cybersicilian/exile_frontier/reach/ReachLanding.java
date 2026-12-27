@@ -7,6 +7,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.saveddata.SavedData;
@@ -24,18 +25,29 @@ final class ReachLanding extends SavedData {
 
     record Arrival(BlockPos marker, BlockPos feet) {}
 
-    static Arrival arrive(ServerLevel level) {
+    private record Space(int radius, int height) {}
+    private static final Space STANDARD = new Space(0, 2);
+
+    static Arrival arrive(ServerLevel level) { return arrive(level, STANDARD); }
+
+    static Arrival arrive(ServerLevel level, EntityDimensions standing) {
+        // A centred traveller occupies adjacent cells as soon as the width exceeds one block.
+        int radius = Math.max(0, (int) Math.ceil((standing.width() - 1.0) / 2.0));
+        return arrive(level, new Space(radius, Math.max(2, (int) Math.ceil(standing.height()))));
+    }
+
+    private static Arrival arrive(ServerLevel level, Space space) {
         level.getChunk(0, 0);
         ReachLanding data = level.getDataStorage().computeIfAbsent(FACTORY, NAME);
         // Resolve a legacy column only once. A lost marker keeps its address.
         BlockPos at = data.anchor != null ? data.anchor : discover(level);
         if (at == null || !within(level, at) || !supported(level, at)) return null;
-        BlockPos feet = arrivalCell(level, at);
+        BlockPos feet = arrivalCell(level, at, space);
         if (feet == null) return null;
         if (!level.getBlockState(at).is(Blocks.LODESTONE)) {
             // Never overwrite a build or let another player move the destination.
             if (!level.isEmptyBlock(at) || !level.setBlockAndUpdate(at, Blocks.LODESTONE.defaultBlockState())
-                    || !level.getBlockState(at).is(Blocks.LODESTONE) || !clear(level, feet)) return null;
+                    || !level.getBlockState(at).is(Blocks.LODESTONE) || !fits(level, at, feet, space)) return null;
         }
         if (data.anchor == null) {
             data.anchor = at;
@@ -51,7 +63,7 @@ final class ReachLanding extends SavedData {
             BlockPos at = new BlockPos(0, y, 0);
             if (!level.getBlockState(at).is(Blocks.LODESTONE)) continue;
             occupied = true;
-            if (!supported(level, at) || arrivalCell(level, at) == null) continue;
+            if (!supported(level, at) || arrivalCell(level, at, STANDARD) == null) continue;
             if (found != null) return null; // A visitor must never have to guess which platform is real.
             found = at;
         }
@@ -69,16 +81,37 @@ final class ReachLanding extends SavedData {
     }
 
     static boolean clear(ServerLevel level, BlockPos pos) {
-        return LoadedBlockGrid.ready(level, pos) && LoadedBlockGrid.ready(level, pos.above())
-                && supported(level, pos) && level.isEmptyBlock(pos) && level.isEmptyBlock(pos.above());
+        return clear(level, pos, STANDARD.height());
     }
 
-    static BlockPos arrivalCell(ServerLevel level, BlockPos at) {
-        // All choices share the marker's loaded chunk and leave the marker in hand reach.
-        for (BlockPos pos : new BlockPos[]{at.south(2), at.south(), at.east(), at.east().south(), at.east(2)}) {
-            if (clear(level, pos)) return pos;
+    private static boolean clear(ServerLevel level, BlockPos pos, int height) {
+        if (!supported(level, pos) || height > level.getMaxBuildHeight() - pos.getY()) return false;
+        for (int i = 0; i < height; i++) {
+            BlockPos cell = pos.above(i);
+            if (!LoadedBlockGrid.ready(level, cell) || !level.isEmptyBlock(cell)) return false;
         }
-        return null;
+        return true;
+    }
+
+    private static boolean fits(ServerLevel level, BlockPos at, BlockPos feet, Space space) {
+        int r = space.radius();
+        // Account for the marker even when this is the very first visit and it has yet to be placed.
+        if (Math.abs(feet.getX() - at.getX()) <= r && Math.abs(feet.getZ() - at.getZ()) <= r) return false;
+        for (int x = -r; x <= r; x++) {
+            for (int z = -r; z <= r; z++) {
+                if (!clear(level, feet.offset(x, 0, z), space.height())) return false;
+            }
+        }
+        return true;
+    }
+
+    private static BlockPos arrivalCell(ServerLevel level, BlockPos at, Space space) {
+        for (BlockPos pos : new BlockPos[]{at.south(2), at.south(), at.east(), at.east().south(), at.east(2)}) {
+            if (fits(level, at, pos, space)) return pos;
+        }
+        // A wider traveller can use a fully loaded square without crossing either chunk boundary.
+        BlockPos pad = at.east(2).south(2);
+        return space.radius() > 0 && fits(level, at, pad, space) ? pad : null;
     }
 
     static void stamp(CompoundTag trip, ServerLevel level, BlockPos at) {

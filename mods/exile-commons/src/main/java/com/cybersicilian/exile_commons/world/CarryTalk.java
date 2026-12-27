@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_commons.world;
 
+import com.cybersicilian.exile.rules.ask.Errand;
 import com.cybersicilian.exile_core.ask.Errands;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Talk;
@@ -23,6 +24,7 @@ final class CarryTalk implements TownTopics.Provider {
     private record Browse(int offset) implements Action {}
     private record Store(Errands.Promise promise, CarryTransfer.Quote quote) implements Action {}
     private record Explain(CarryTransfer.Result reason) implements Action {}
+    private static final TalkOffers<Errand> TAKES = new TalkOffers<>("errand", 1200);
     private static final TalkOffers<Action> OFFERS = new TalkOffers<>("parcel", 600);
     private final Map<ServerPlayer, List<Talk.Option>> next = new WeakHashMap<>();
 
@@ -30,6 +32,10 @@ final class CarryTalk implements TownTopics.Provider {
 
     private static Component words(String id, String fallback, Object... args) {
         return Component.translatableWithFallback("exile_commons.errand.receipt." + id, fallback, args);
+    }
+
+    static Talk.Option takeButton(ServerPlayer player, TownspersonEntity speaker, Errand offered, List<ItemStack> icons) {
+        return TAKES.issue(player, speaker, offered, Component.translatable("exile_commons.talk.errand_take"), icons);
     }
 
     static Talk.Option button(ServerPlayer player, TownspersonEntity speaker,
@@ -62,11 +68,16 @@ final class CarryTalk implements TownTopics.Provider {
     }
 
     @Override
-    public boolean handles(String id) { return OFFERS.handles(id); }
+    public boolean handles(String id) { return TAKES.handles(id) || OFFERS.handles(id); }
 
     @Override
     public Optional<Component> answer(ServerPlayer player, TownspersonEntity speaker, String id) {
         next.remove(player);
+        if (TAKES.displayed(player, id)) {
+            return Optional.of(TAKES.take(player, speaker, id)
+                    .map(offer -> TownErrands.acceptOffer(player, speaker, offer))
+                    .orElseGet(CarryTransfer.Result.CLOSED::words));
+        }
         if (!OFFERS.displayed(player, id)) return Optional.empty();
         Action action = OFFERS.take(player, speaker, id).orElse(null);
         if (action == null) return Optional.of(CarryTransfer.Result.CLOSED.words());
@@ -86,7 +97,7 @@ final class CarryTalk implements TownTopics.Provider {
         Store store = (Store) action;
         var receipt = CarryTransfer.handIn(player, speaker, store.promise(), store.quote());
         if (receipt.stored() <= 0) return Optional.of(receipt.result().words());
-        TownErrands.received(player);
+        TownErrands.received();
         int left = receipt.quote().due() - receipt.stored();
         Component line = left == 0
                 ? words("paid", "Stored %1$s. Paid %2$s copper.", receipt.stored(), receipt.quote().pay())

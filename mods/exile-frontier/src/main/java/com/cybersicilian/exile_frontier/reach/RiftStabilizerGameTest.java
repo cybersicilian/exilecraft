@@ -21,6 +21,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
@@ -192,7 +193,24 @@ public final class RiftStabilizerGameTest {
             to.setBlockAndUpdate(floor, Blocks.MAGMA_BLOCK.defaultBlockState());
             h.assertTrue(!ReachLanding.clear(to, first), "a magma floor qualified as footing");
             to.setBlockAndUpdate(floor, prior.get(floor));
-            for (BlockPos cell : new BlockPos[]{first, marker.south(), marker.east(), marker.east().south(), marker.east(2)}) {
+            // A standing Jotnar is taller than the standard two-block corridor.
+            var tall = EntityDimensions.scalable(0.75F, 2.25F);
+            BlockPos[] options = {first, marker.south(), marker.east(), marker.east().south(), marker.east(2)};
+            for (BlockPos cell : options) {
+                prior.put(cell.above(2), to.getBlockState(cell.above(2)));
+                to.setBlockAndUpdate(cell.above(2), Blocks.STONE.defaultBlockState());
+                if (cell.equals(first)) {
+                    var second = ReachLanding.arrive(to, tall);
+                    h.assertTrue(second != null && !second.feet().equals(first),
+                            "a tall traveller was put under a two-block ceiling");
+                }
+            }
+            h.assertTrue(ReachLanding.arrive(to, tall) == null && ReachLanding.arrive(to) != null,
+                    "scaled and ordinary headroom were treated as identical");
+            // Every available target is within two cells of the marker.
+            h.assertTrue(ReachLanding.arrive(to, EntityDimensions.scalable(3.1F, 1.8F)) == null,
+                    "a wide traveller could intersect the marker");
+            for (BlockPos cell : options) {
                 prior.put(cell.above(), to.getBlockState(cell.above()));
                 to.setBlockAndUpdate(cell.above(), Blocks.STONE.defaultBlockState());
             }

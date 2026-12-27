@@ -78,6 +78,34 @@ class HintsTest {
     }
 
     @Test
+    void changingWorldWithdrawsSpatialHintsWithoutSpendingTheNextInterval() {
+        HintQueue q = new HintQueue();
+        Hint prior = hint("c:prior", "pickup", null, 0, 0, null);
+        Hint place = new Hint("c:place", "look", null, "here", 0, 0, null, true);
+        Hint creature = new Hint("c:creature", "look_entity", null, "who", 30, 0, null, true);
+        Hint free = new Hint("c:free", "craft", null, "what", 0, 0, null, true);
+        Hint diary = hint("c:diary", "night", null, 0, 0, null);
+        q.offer(prior, 0);
+        assertEquals(prior, q.poll(0, 80));
+        q.offer(place, 1);
+        q.offer(creature, 2);
+        q.offer(free, 3);
+        q.offer(free, 4);
+        q.offer(diary, 5);
+        q.discardIf(Set.of(place.id(), creature.id())::contains);
+        assertNull(q.poll(79, 80));
+        assertEquals(free, q.poll(80, 80));
+        assertNull(q.poll(159, 80));
+        assertEquals(diary, q.poll(160, 80));
+        assertTrue(q.isEmpty());
+        q.offer(place, 161);
+        q.offer(place, 162);
+        assertNull(q.poll(239, 80));
+        assertEquals(place, q.poll(240, 80));
+        assertTrue(q.isEmpty());
+    }
+
+    @Test
     void badHintsAreRefused() {
         assertThrows(IllegalArgumentException.class, () -> new Hint("x", "", null, "t", 0, 0, null));
         assertThrows(IllegalArgumentException.class, () -> new Hint("x", "t", null, "", 0, 0, null));

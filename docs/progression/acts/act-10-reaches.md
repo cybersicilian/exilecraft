@@ -194,8 +194,10 @@ front-left foot).
   Inspecting the return never creates a block. A missing dimension or a failed transfer keeps
   the saved departure. An invalid address falls back to world spawn. Bosses never go.
 - **Landing space.** The stabilizer first checks two blocks south, then south, east, southeast
-  and two east. A crossing needs two air blocks over a dry, sturdy surface. Keep magma and
-  campfires away from the pad. A real crossing can restore an empty original marker cell.
+  and two east. The whole standing body must fit over a dry, sturdy surface, even when the
+  player crouches on the plate. Leave at least two air blocks and more for tall visitors.
+  Wider visitors also try the pad two east and two south. Keep magma and campfires away.
+  A real crossing can restore an empty original marker cell.
   It cannot move it onto a stacked decoy, replace someone’s structure or spend charge on a
   refused transfer. In a world without an address, leave just one usable landing on the column.
 - **Soft gate.** Nothing refuses: the stabilizer is the only door, and the Reaches open in any order.

@@ -21,6 +21,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.Pose;
 import net.minecraft.world.item.Items;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -52,7 +53,7 @@ public final class ReachTravel {
         // A second door cannot overwrite the one way home.
         if (player.serverLevel() == to || (Reach.of(player.level()).isPresent()
                 && player.getPersistentData().contains(FROM))) return false;
-        ReachLanding.Arrival arrival = ReachLanding.arrive(to);
+        ReachLanding.Arrival arrival = ReachLanding.arrive(to, player.getDimensions(Pose.STANDING));
         if (arrival == null) return false;
         BlockPos landing = arrival.marker();
         BlockPos feet = arrival.feet();
