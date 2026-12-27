@@ -3,11 +3,16 @@ package com.cybersicilian.exile_earlywindow;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
 import net.neoforged.fml.earlydisplay.RenderElement;
 import net.neoforged.fml.earlydisplay.SimpleBufferBuilder;
+import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.fml.loading.progress.ProgressMeter;
 import net.neoforged.fml.loading.progress.StartupNotificationManager;
 import org.slf4j.Logger;
@@ -154,18 +159,41 @@ final class ExileScene {
         bb.draw();
     }
 
-    // No mod classes or config files are available to the startup service.
+    // Core has not loaded yet. Use only keys from the last local profile, never text from a server.
     private static List<String> readDiscoveries() {
         try (InputStream in = ExileScene.class.getResourceAsStream("/exile_earlywindow/loading_discoveries.txt")) {
             if (in == null) return List.of();
-            var lines = new ArrayList<>(new String(in.readAllBytes(), StandardCharsets.UTF_8)
-                    .lines().map(String::strip).filter(s -> !s.isEmpty()).distinct().toList());
-            Collections.shuffle(lines);
-            return lines;
+            Map<String, String> lines = new LinkedHashMap<>();
+            for (String row : new String(in.readAllBytes(), StandardCharsets.UTF_8).lines().toList()) {
+                String[] fields = row.split("\t", 4);
+                if (fields.length == 4 && !fields[0].isBlank() && fields[0].length() <= 64 && !fields[3].isBlank()) {
+                    lines.putIfAbsent(fields[0], fields[3]);
+                }
+            }
+            return order(lines);
         } catch (IOException e) {
             LOGGER.warn("Could not load startup discoveries", e);
             return List.of();
         }
+    }
+
+    /** Same weighted shuffle as Core, isolated from mod classes on the early service layer. */
+    private static List<String> order(Map<String, String> lines) {
+        List<String> tickets = new ArrayList<>();
+        try {
+            var config = FMLPaths.CONFIGDIR.get();
+            var file = (config == null ? FMLPaths.CONFIGDIR.relative() : config).resolve("exile_core/loading_topics.txt");
+            if (Files.isRegularFile(file) && Files.size(file) <= 32768) tickets.addAll(Files.readAllLines(file));
+        } catch (IOException | RuntimeException ignored) {
+            // First run or loader paths not ready. All clues remain available.
+        }
+        List<String> pool = new ArrayList<>();
+        for (String key : lines.keySet()) {
+            int count = Collections.frequency(tickets, key);
+            pool.addAll(Collections.nCopies(count == 1 || count == 2 ? count : 4, key));
+        }
+        Collections.shuffle(pool);
+        return new LinkedHashSet<>(pool).stream().map(lines::get).toList();
     }
 
     private void discovery(SimpleBufferBuilder bb, RenderElement.DisplayContext ctx, Painter.Fade fade) {

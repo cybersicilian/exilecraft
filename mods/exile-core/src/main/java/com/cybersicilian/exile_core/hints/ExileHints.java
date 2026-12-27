@@ -110,6 +110,7 @@ public final class ExileHints {
 
     public static void init(IEventBus modBus, ModContainer container) {
         ATTACHMENTS.register(modBus);
+        LoadingTopics.init(modBus);
         modBus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1")
                 .playToClient(HintTip.TYPE, HintTip.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onTip.accept(msg)))
                 .playToClient(HintLog.TYPE, HintLog.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> HintLog.onLog.accept(msg)))

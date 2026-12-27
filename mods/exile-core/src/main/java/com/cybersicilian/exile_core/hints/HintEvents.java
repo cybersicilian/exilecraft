@@ -95,6 +95,7 @@ public final class HintEvents {
     public void onTick(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
         ExileHints.tick(player);
+        if ((player.tickCount + player.getId()) % 100 == 0) LoadingTopics.sync(player);
         if (player.tickCount % LOOK == 0 && !player.isSpectator()) {
             look(player);
             lookAtEntity(player);

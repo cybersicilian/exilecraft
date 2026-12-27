@@ -75,8 +75,21 @@ Lines are sent at login and every five minutes once something new is learned.
 The early window and the world, terrain and connection panels share short public clues in
 `assets/exile_core/lore/loading_discoveries.txt`. Keep each line self-contained, plain ASCII for the startup
 font, and short enough to read in 12 seconds. Early Window copies the file into its own jar at resource
-processing time because it starts before Core. Each renderer shuffles once and walks the whole list before
-repeating. Consecutive in-game screens share one reading interval. The clue sits above the wait panel to
+processing time because it starts before Core. Rows contain four tab-separated fields in order — stable
+topic key, space-separated tutorial IDs, space-separated evidence keys, and the public clue. Either list
+can be empty. Each renderer draws without replacement, so every clue still gets a turn.
+
+A topic starts with weight 4. An account tutorial lowers that to 2. Evidence for the current character
+(a tool encountered, a recorded first, or a relevant state like a lease) takes precedence at weight 1.
+These weights favor unfamiliar systems early in a pass. They are proxies for discovery. A topic with
+only tutorial evidence stays at 2 after that prompt, even when the character has used it.
+
+Core checks on login, character wake and every five seconds, sending changed priorities to compatible
+clients. Progress updates preserve the current pass. A new character starts a fresh pass. Until login,
+startup and connection use the last profile in `config/exile_core/loading_topics.txt`. This holds only
+repeated public topic keys, with no player or server identifiers. Missing history gives equal odds.
+
+Consecutive in-game screens share one reading interval. The clue sits above the wait panel to
 leave Cancel clear, or below the world preparation panel. It disappears if there is too little room.
 
 These clues describe things anyone can try. Leave character history to FancyMenu's historian slot. Reading
