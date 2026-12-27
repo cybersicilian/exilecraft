@@ -64,7 +64,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-**Sea towns [#3675](https://github.com/cybersicilian/exilecraft/issues/3675), 2026-12-27:** A deterministic bounded site-survey rule and fail-closed water-breather predicate are in progress. Offline model checks pass; they are not Java or worldgen execution. Integrate persisted selection, structure placement, founding and breathing; compile and visit/reload in game before closing.
+**Sea towns [#3675](https://github.com/cybersicilian/exilecraft/issues/3675), 2026-12-27:** Source now includes a saved seed-ordered candidate, unique placement, ordinary Holds, shell chambers, founding and gilled Merrow breathing. Seven Python source/model checks pass; Java is uncompiled and no game ran. The bounded search can find no site, an occupied town can prevent founding, and court, succession and styles are absent. Compile, run breathing GameTest, check real basin/site generation across seeds and reload/order, inspect dry entry and trade, and finish the missing capital features before closing.
 
 **2026-12-27 · Tread roads [#3678](https://github.com/cybersicilian/exilecraft/issues/3678):** Visited-waystation discovery, incremental floor planning, one-shot paving and lamps, and Via Romana chart/sign adapters are in source with persisted route state. Java GameTests are written but unrun; no JVM or Gradle was authorized. Moving caravans, usable trade or passage, full integration and runtime verification remain open; resume h-35d2c8.
 

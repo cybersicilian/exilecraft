@@ -267,6 +267,10 @@ Wave 2 (`SeaLineBlock`): hang a frame, seed it, come back later.
 | **Fighting pit** | Holds | Where the shelled people settle rank. A hold's arena, and a place for a mini boss |
 | **Deep One warren** | Hadal | Where nobody from the Holds goes. The Hullbreaker's water |
 
+### Sea Hold source (#3675, 2026-12-27)
+
+A sea settlement source path now lays calcite shell chambers and covered galleries with beds and a ledger; the capital has four households and an open-water landing. A saved, seed-ordered plain-floor survey nominates one Throne Hold chunk; ordinary Holds keep clear of it. Gilled Merrow households are founded through Commons, which supplies the existing Deepsong and trade systems. The source uses calcite and froglight stand-ins and has not been compiled or visited. The bounded survey can return no site, and existing occupied town columns can refuse founding; an unconditional capital is not yet established. The planned styles, court and succession remain unimplemented. The new Python checks are source and model checks, not Minecraft execution. Compile, test actual terrain selection and chunk order, tour entry and trading, check underwater survival, and reload the same world before closing #3675.
+
 ### The surface and the deep
 
 Neither knows the other is there. The first player to reach a hold is the first land-dweller its people have seen,

@@ -5,7 +5,7 @@ import java.util.Optional;
 /** Deterministic, bounded survey for one sea capital. Terrain is supplied by the host world. */
 public final class HoldSite {
     public static final int GRID = 65, SPACING = 256, COUNT = GRID * GRID, FOOTPRINT = 24;
-    public static final int MIN_FLOOR = -950, MAX_FLOOR = -100, MAX_SLOPE = 20;
+    public static final int MIN_FLOOR = -469, MAX_FLOOR = -100, MAX_SLOPE = 20;
 
     private HoldSite() {}
 
@@ -23,10 +23,14 @@ public final class HoldSite {
             double centre = floor.at(x, z);
             if (!valid(centre)) continue;
             boolean viable = true;
+            double low = centre, high = centre;
             for (int dx = -FOOTPRINT; dx <= FOOTPRINT && viable; dx += FOOTPRINT) {
                 for (int dz = -FOOTPRINT; dz <= FOOTPRINT; dz += FOOTPRINT) {
                     double h = floor.at(x + dx, z + dz);
-                    if (!valid(h) || Math.abs(h - centre) > MAX_SLOPE) { viable = false; break; }
+                    if (!valid(h)) { viable = false; break; }
+                    low = Math.min(low, h);
+                    high = Math.max(high, h);
+                    if (high - low > MAX_SLOPE) { viable = false; break; }
                 }
             }
             if (viable) return Optional.of(new Site(x, z, (int) Math.ceil(centre)));

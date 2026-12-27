@@ -1,0 +1,6 @@
+{
+  "neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "exile_wilderness"}],
+  "structures": [{"structure": "exile_command:sea_hold", "weight": 1}],
+  "placement": {"type": "exile_wilderness:globe_spread", "spacing": 80, "separation": 32,
+                "salt": 3675001, "globe": "exile_wilderness:fathom"}
+}

@@ -104,6 +104,12 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
         setPersistenceRequired();
     }
 
+    /** A gilled person retains air while submerged; species is saved with the body. */
+    @Override public void baseTick() {
+        if (com.cybersicilian.exile.rules.sea.WaterBreathers.eligible(species())) setAirSupply(getMaxAirSupply());
+        super.baseTick();
+    }
+
     /** Allows a content mod to handle captive interactions without making Commons depend on it. */
     public static void setBoundInteraction(BiConsumer<TownspersonEntity, Player> handler) {
         boundInteraction = handler;

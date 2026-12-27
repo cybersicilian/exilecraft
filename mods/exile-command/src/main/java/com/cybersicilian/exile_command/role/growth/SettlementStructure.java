@@ -105,6 +105,7 @@ public final class SettlementStructure extends Structure implements com.cybersic
         ChunkGenerator gen = ctx.chunkGenerator();
         LevelHeightAccessor height = ctx.heightAccessor();
         RandomState noise = ctx.randomState();
+        if (site == Settlements.Site.SEA) return seaTown(ctx, mx, mz);
         int y = gen.getFirstOccupiedHeight(mx, mz, Heightmap.Types.WORLD_SURFACE_WG, height, noise);
         Holder<Biome> above = ctx.biomeSource().getNoiseBiome(QuartPos.fromBlock(mx), QuartPos.fromBlock(y), QuartPos.fromBlock(mz), noise.sampler());
         if (above.is(BiomeTags.IS_OCEAN) || above.is(BiomeTags.IS_RIVER) || (above.is(BiomeTags.IS_BEACH) && !(wayworks && GradedSites.terraces(gen)))) return Optional.empty();
@@ -187,6 +188,25 @@ public final class SettlementStructure extends Structure implements com.cybersic
             buildings.forEach(builder::addPiece);
             streets.ifPresent(builder::addPiece);
         }));
+    }
+
+    /** Sea sites are restricted to the Fathom biome source; every sampled floor must support the hold. */
+    private Optional<GenerationStub> seaTown(GenerationContext ctx, int x, int z) {
+        if (!ctx.biomeSource().getClass().getName().equals(
+                "com.cybersicilian.exile_wilderness.world.sea.FathomBiomes")) return Optional.empty();
+        if (size != Settlements.Size.HUB &&
+                com.cybersicilian.exile.rules.sea.HoldReservation.near(x, z, 160)) return Optional.empty();
+        int low = Integer.MAX_VALUE, high = Integer.MIN_VALUE;
+        for (int dx = -24; dx <= 24; dx += 24) for (int dz = -24; dz <= 24; dz += 24) {
+            int floor = ctx.chunkGenerator().getFirstOccupiedHeight(x + dx, z + dz,
+                    Heightmap.Types.OCEAN_FLOOR_WG, ctx.heightAccessor(), ctx.randomState());
+            low = Math.min(low, floor);
+            high = Math.max(high, floor);
+        }
+        if (low < -469 || high > -100 || high - low > 20) return Optional.empty();
+        BlockPos at = new BlockPos(x, high + 3, z);
+        SeaHoldPiece hold = new SeaHoldPiece(at, size == Settlements.Size.HUB);
+        return Optional.of(new GenerationStub(at, builder -> builder.addPiece(hold)));
     }
 
     /**

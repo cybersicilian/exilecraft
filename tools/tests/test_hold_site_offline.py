@@ -26,19 +26,21 @@ class HoldSiteModel(unittest.TestCase):
         self.assertNotIn('mantlefolk', BREATHERS)
 
     def test_survey_requires_all_footprint_samples(self):
-        self.assertIn('!valid(h) || Math.abs(h - centre) > MAX_SLOPE', SOURCE)
+        self.assertIn('high - low > MAX_SLOPE', SOURCE)
         self.assertIn('Double.isFinite(floor)', SOURCE)
         self.assertIn('return Optional.empty()', SOURCE)
         points = [(dx, dz) for dx in (-24, 0, 24) for dz in (-24, 0, 24)]
         def viable(samples):
             centre = samples[(0, 0)]
-            return all(math.isfinite(samples[p]) and -950 <= samples[p] <= -100
-                       and abs(samples[p] - centre) <= 20 for p in points)
+            values = [samples[p] for p in points]
+            return (all(math.isfinite(v) and -469 <= v <= -100 for v in values)
+                    and max(values) - min(values) <= 20)
         good = dict.fromkeys(points, -300)
         self.assertTrue(viable(good))
         for invalid in (float('nan'), 0, -1000, -321):
             bad = good | {(24, 24): invalid}
             self.assertFalse(viable(bad))
+        self.assertFalse(viable(good | {(-24, -24): -312, (24, 24): -288}))
 
 if __name__ == '__main__':
     unittest.main()

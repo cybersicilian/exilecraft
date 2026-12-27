@@ -92,6 +92,10 @@ public final class SettlementFounding {
         String lead = null;   // the people the kit was cut for (#2759)
         List<List<int[]>> streets = new ArrayList<>();   // the streets worn at generation (#2808)
         for (StructurePiece p : start.getPieces()) {
+            if (p instanceof SeaHoldPiece hold) {
+                seaHold(level, hold);
+                return;
+            }
             if (p instanceof WayworksTownPiece town) {
                 wayworks(level, town);
                 return;
@@ -178,6 +182,21 @@ public final class SettlementFounding {
             int n = settlers + i;
             CommonsTowns.settle(level, homes.get(i).above(), n < trades.size() ? trades.get(n) : null, village);
         }
+    }
+
+    /** Found the hold and put one gilled resident in each household. */
+    static void seaHold(ServerLevel level, SeaHoldPiece hold) {
+        CommonsTowns.seaHold(level, hold.centre(), hold.capital()).ifPresent(id -> {
+            TownBuilds.Town town = TownBuilds.get(level).town(id);
+            town.size = hold.capital() ? Settlements.Size.HUB : Settlements.Size.HAMLET;
+            TownBuilds.get(level).setDirty();
+            int i = 0;
+            for (BlockPos home : hold.homes()) {
+                String trade = i == 0 ? "fisher" : i == 1 ? "scribe" : null;
+                CommonsTowns.settle(level, home, trade, "plains");
+                i++;
+            }
+        });
     }
 
     /**

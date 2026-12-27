@@ -55,11 +55,13 @@ public record SeaContinents(DensityFunction argument, BoundarySea sea, double li
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(SeaCommands::register);
         // The Fathom, the deep sea's own dimension (docs/fathom.md): its generator, terrain on load, and the crossing.
         FathomGenerator.register(modBus);
+        HoldRegistration.register(modBus);
         var bus = net.neoforged.neoforge.common.NeoForge.EVENT_BUS;
         bus.addListener(net.neoforged.bus.api.EventPriority.LOWEST, (net.neoforged.neoforge.event.level.LevelEvent.Load e) -> {
             if (e.getLevel() instanceof net.minecraft.server.level.ServerLevel level && Fathom.is(level)) {
                 try {
                     FathomWiring.install(level);
+                    HoldSites.install(level);
                 } catch (RuntimeException ex) {
                     // Without its terrain the Fathom is solid rock (its settings' stand-in), and nothing crosses into it.
                     com.cybersicilian.exile_wilderness.ExileWilderness.LOGGER.error("The Fathom: could not take its "
@@ -67,6 +69,7 @@ public record SeaContinents(DensityFunction argument, BoundarySea sea, double li
                 }
             }
         });
+        bus.addListener((net.neoforged.neoforge.event.server.ServerStoppedEvent e) -> HoldSites.clear());
         bus.addListener(SeaCrossing::onPlayerTick);
         bus.addListener(SeaCrossing::onEntityTick);
         bus.addListener(SeaCrossing::onServerTick);

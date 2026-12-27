@@ -51,6 +51,8 @@ public final class LandmarkLocate {
                     for (ChunkPos c : landmark.lookup(state)) {
                         spots.add(new Spot(c, landmark, structure));
                     }
+                } else if (p instanceof com.cybersicilian.exile_wilderness.world.sea.HoldPlacement hold) {
+                    for (ChunkPos c : hold.listed(state)) spots.add(new Spot(c, hold, structure));
                 } else if (p instanceof com.cybersicilian.exile_wilderness.world.wonder.WonderPlacement wonder) {
                     // The wonders (Thanok, Olsyippius) stand at one chosen site each: /locate and maps find them too.
                     for (ChunkPos c : wonder.listed(state)) {

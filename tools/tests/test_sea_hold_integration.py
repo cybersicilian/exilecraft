@@ -1,0 +1,64 @@
+"""Offline structural and geometry checks; these do not execute Minecraft or Java."""
+import json
+import pathlib
+import unittest
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+def read(path):
+    return (ROOT / path).read_text()
+def data(path):
+    return json.loads(read('datapacks/exile-world/data/exile_command/' + path))
+
+class SeaHoldIntegration(unittest.TestCase):
+    def test_worldgen_data_and_dimension_guard(self):
+        tag = data('tags/worldgen/biome/has_structure/sea_hold.json')['values']
+        self.assertEqual({entry['id'] for entry in tag}, {'exile_wilderness:fathom', 'exile_wilderness:abyssal_plain'})
+        self.assertTrue(all(entry['required'] is False for entry in tag))
+        cap = data('worldgen/structure/throne_hold.json')
+        town = data('worldgen/structure/sea_hold.json')
+        self.assertEqual((cap['site'], cap['size']), ('sea', 'hub'))
+        self.assertEqual((town['site'], town['size']), ('sea', 'hamlet'))
+        placement = data('worldgen/structure_set/throne_hold.json')
+        self.assertEqual(placement['structures'][0]['structure'], 'exile_command:throne_hold')
+        self.assertEqual(placement['placement']['type'], 'exile_wilderness:throne_hold')
+        source = read('mods/exile-command/src/main/java/com/cybersicilian/exile_command/role/growth/SettlementStructure.java')
+        self.assertIn('world.sea.FathomBiomes', source)
+        self.assertIn('HoldReservation.near(x, z, 160)', source)
+        self.assertIn('if (site == Settlements.Site.SEA) return seaTown', source)
+
+    def test_persistence_and_single_placement(self):
+        base = 'mods/exile-wilderness/src/main/java/com/cybersicilian/exile_wilderness/world/sea/'
+        sites, placement = read(base + 'HoldSites.java'), read(base + 'HoldPlacement.java')
+        self.assertIn('computeIfAbsent(FACTORY', sites)
+        self.assertIn('if (saved.site == null)', sites)
+        self.assertIn('tag.putIntArray("site"', sites)
+        self.assertIn('tag.getIntArray("site")', sites)
+        self.assertIn('getFirstOccupiedHeight', sites)
+        self.assertIn('SeaDeeps.share(x, z) >= Zones.OPEN', sites)
+        self.assertIn('c.x == x && c.z == z', placement)
+        self.assertIn('chunk().map(List::of).orElse(List.of())', placement)
+        locate = read('mods/exile-wilderness/src/main/java/com/cybersicilian/exile_wilderness/world/landmark/LandmarkLocate.java')
+        self.assertIn('instanceof com.cybersicilian.exile_wilderness.world.sea.HoldPlacement', locate)
+
+    def test_residents_and_saved_species(self):
+        founding = read('mods/exile-command/src/main/java/com/cybersicilian/exile_command/compat/CommonsTowns.java')
+        body = read('mods/exile-commons/src/main/java/com/cybersicilian/exile_commons/world/TownspersonEntity.java')
+        self.assertIn('Map.of("tidekin", 1)', founding)
+        self.assertIn('data.nearest(level, hall, SettlementData.TOWN_RADIUS).isPresent()', founding)
+        self.assertIn('WaterBreathers.eligible(species())', body)
+        self.assertIn('tag.putString("Species"', body)
+        self.assertIn('tag.getString("Species")', body)
+
+    def test_shell_has_covered_corridors_and_separate_homes(self):
+        piece = read('mods/exile-command/src/main/java/com/cybersicilian/exile_command/role/growth/SeaHoldPiece.java')
+        self.assertIn('new int[][] {{-14, 0}, {0, 0}, {14, 0}, {0, -14}, {0, 14}}', piece)
+        self.assertIn('y == 0 || y == 4 || !inside ? shell : air', piece)
+        self.assertIn('centre.offset(-14, 1, 0), centre.offset(14, 1, 0)', piece)
+        self.assertIn('if (clip.isInside(p))', piece)
+        # At the corridor centre, the floor, ceiling and both sides are closed; the middle is walkable.
+        material = lambda y, z: 'shell' if y == 0 or y == 4 or abs(z) == 2 else 'air'
+        self.assertTrue(all(material(y, z) == 'shell' for y, z in [(0, 0), (4, 0), (2, -2), (2, 2)]))
+        self.assertEqual(material(1, 0), 'air')
+        self.assertEqual(material(2, 0), 'air')
+
+if __name__ == '__main__': unittest.main()

@@ -156,6 +156,21 @@ public final class CommonsTowns {
         }));
     }
 
+    /** Found a sea hold only on an unclaimed column; never inherit another town's folk mix. */
+    public static java.util.Optional<UUID> seaHold(ServerLevel level, BlockPos hall, boolean capital) {
+        SettlementData data = SettlementData.get(level.getServer());
+        if (data.nearest(level, hall, SettlementData.TOWN_RADIUS).isPresent()) return java.util.Optional.empty();
+        if (!com.cybersicilian.exile_core.character.CharacterTable.species().containsKey("tidekin")) return java.util.Optional.empty();
+        java.util.List<String> taken = new ArrayList<>();
+        data.towns().forEach(t -> taken.add(t.settlement.name));
+        String name = capital ? "Throne Hold" : com.cybersicilian.exile_commons.town.PlaceNamer.name(level, hall, taken);
+        SettlementData.Town town = data.found(level, hall, name);
+        town.capital = capital;
+        people(level, town.settlement.id, java.util.Map.of("tidekin", 1), "tidekin");
+        data.setDirty();
+        return java.util.Optional.of(town.settlement.id);
+    }
+
     /** Whether a town's keepers last found its stores too full for the goods on its books (#3340). */
     public static boolean storesFull(UUID town) {
         return com.cybersicilian.exile_commons.world.StoreKeeping.full(town);
