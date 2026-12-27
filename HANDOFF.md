@@ -82,6 +82,8 @@ Additional current work is recorded in [the current state archive](docs/handoff/
 
 ## Current state
 
+**2026-12-27 · [#3702](https://github.com/cybersicilian/exilecraft/issues/3702) · [Guide](http://exo/office/o-c1b2032003f6) · [NPCs](http://exo/office/o-769f42c51b43).** aefaf894a4 in alpha 44f91ba79 adds 465 replies, 99 personal hints, 36 lessons, town growth advice, reserves and paid deliveries. [Checks](docs/dialogue/neighbours.md) passed including 5 GameTests. Two-player Survival remains open.
+
 **2026-12-27 · [#3707](https://github.com/cybersicilian/exilecraft/issues/3707)** · [Private Linux server](server/README.md) targets Contabo VPS 8 with a private SSH feed, idle-only updates and rollback. Ubuntu 24.04.5 container passed 19 tests, systemd verification and game-account read-only checks. No VPS access, EULA acceptance or real boot.
 
 **2026-12-27 · [#3706](https://github.com/cybersicilian/exilecraft/issues/3706)** · [Private delivery](launcher/delivery/README.md) and Microsoft friends access tested with local Worker, D1, R2 and simulated providers. 445 mods installed in isolation. No live deployment. Personal Wrangler refresh failed, no confirmed personal Entra app.
@@ -159,6 +161,8 @@ Further current-state details: [current state archive](docs/handoff/current-stat
 
 ## Triage
 
+- Human, M, [#3702](https://github.com/cybersicilian/exilecraft/issues/3702) — Try the Wake Hall and How’s the town? with two Survival characters. Check personal marks, one paid delivery and household holds after restart.
+
 - Human, M, [#3707](https://github.com/cybersicilian/exilecraft/issues/3707) — Verify delivered Ubuntu, storage and daily backups. Authorize EULA, private access and approved test releases before play.
 
 - Blocked, M, [#3706](https://github.com/cybersicilian/exilecraft/issues/3706) — Verify Ian’s personal Gmail Cloudflare ID and Microsoft registration, then test live private admission, revocation and rollback. Never use TPD.
@@ -205,6 +209,8 @@ Some batches of a mod's GameTests only: `EXILE_GAMETEST_BATCHES=<prefix>,<prefix
 the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Exilecraft-BC27-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Private Linux hosting is documented in [server/README.md](server/README.md). No host has been provisioned.
 
 ## Open work
+
+- [#3702](https://github.com/cybersicilian/exilecraft/issues/3702) · [Player checks](docs/dialogue/neighbours.md) cover the Caretaker, trade memory, speech, visitor permissions, confirmed orders and saved stock levels.
 
 - [#3707](https://github.com/cybersicilian/exilecraft/issues/3707) · [VPS acceptance](server/README.md) still needs live systemd, SSH restrictions, login, idle update, failure recovery and off-host restore with a disposable world.
 
@@ -297,9 +303,10 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- **2026-12-27 10:12 MST** · codex-mcp-client · `h-4066ac` — a068aa1fbb targets a Linux VPS with SSH delivery and a read-only local feed. **Next:** Follow #3707 on an approved disposable host.
-- **2026-12-27 09:59 MST** · codex-mcp-client · `main` `44f91ba`→`68c51c4` (2 commits) · `h-d0ff47` — 68c51c4c76 adds the private Linux dedicated server and idle-only full-pack updater. 17 Linux supervisor tests and 18 pack regressions passed. BC27 28d61da292c8 and Private Alpha 2de492398e22 staged 395 mods each. Alpha matched the server ZIP paths and CRCs for all jars and 13,401 datapack files. **Next:** Linux operator acceptance #3707. Three slot waits busy, no real JVM startup, EULA, signed-in play, cloud access, publication or deployment. Live private feed and VM decisions remain with Ian. **Decided:** Use launcher release.json via private file, HTTPS or read-only GCS. Cloudflare #3706 has only client content. Hold admissions through save and trial, copy the stopped game, keep one previous generation and quarantine failed trials. **Issues:** opened #3707.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-27 10:12 MST** · codex-mcp-client · `h-4066ac` — a068aa1fbb targets a Linux VPS with SSH delivery and a read-only local feed. **Next:** Follow #3707 on an approved disposable host.
+- **2026-12-27 10:10 MST** · codex-mcp-client · `h-8587e4` — aefaf894a4 puts 465 replies, 99 hints, 36 lessons, growth, reserves and paid building orders into the private alpha. **Next:** Keep #3702 open for two real Survival characters, the Caretaker, town rights, one funded delivery, language, a late join and restart. **Issues:** opened #3702.
+- **2026-12-27 09:59 MST** · codex-mcp-client · `h-d0ff47` — 68c51c4c76 adds the private Linux dedicated server and idle-only full-pack updater. **Next:** Linux operator acceptance #3707. **Issues:** opened #3707.
 - **2026-12-27 09:58 MST** · codex-mcp-client · `h-e09102` — Rechecked the original 209 Exilecraft checkouts after h-4843f9. **Next:** Consult /Users/iancaltabiano/Documents/Codex/2026-12-26/for-f/work/exile/review.tsv before any further retirements.
 - **2026-12-27 09:58 MST** · codex-mcp-client · `h-96783f` — Added private Cloudflare Worker, R2 Standard and D1 delivery, three channels, incremental updates and rollback. **Next:** Owner setup #3706. **Issues:** opened #3706.
 - **2026-12-27 09:34 MST** · codex-mcp-client · `h-005640` — Local main a53b5f4805 and map 2ed4aacd03 add remote collector readings, coupling wear, fitting and rift checks. **Next:** Keep both recovery references and reconcile 93 paths in #3704. **Issues:** opened #3704, #3705.
@@ -307,13 +314,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-27 09:05 MST** · codex-mcp-client · `h-654c69` — #3573 Survival HUD samples each secondary gauge once. **Next:** Alpha owner to build, check changing gauges and quill alignment, and time matched focused frames.
 - **2026-12-27 09:03 MST** · codex-mcp-client · `h-861ccf` — #3573 wilderness AI skips 405–1,859 block probes per confirmed empty fishing, truffle, kelp or heat search. **Next:** Compile in the rolling build.
 - **2026-12-27 08:47 MST** · codex-mcp-client · `h-bdbebf` — #3573 advancement polling 315e5a9ccd reduced modeled slot visits from 17,138 to 5,084 and earned lookups from 1,926 to 964. **Next:** Verify join, incremental awards, reload and timing on the alpha dedicated server.
-- **2026-12-27 08:45 MST** · codex-mcp-client · `h-9864ff` — #3573 d9f6342980 reuses hint journal headlines within a frame. **Next:** Alpha owner to build and compare matched focused frames, station switches, wrapping and chat clearing.
-- **2026-12-27 08:42 MST** · codex-mcp-client · `h-bac566` — #3573 kiln yard 628999a652 skips 1,014 block entity probes per waiting or blocked decision. **Next:** Rolling build owner to run KilnYardGameTest and profile matched burning kilns.
-- **2026-12-27 08:41 MST** · codex-mcp-client · `h-96022f` — #3573 Hoplite sight checks fell from 680 to 20 over ten simulated clear throws. **Next:** Rolling build owner to compile, verify javelins against changing cover and profile matched encounters.
-- **2026-12-27 08:25 MST** · me · `h-f179a9` — Surveyed bundled Wayworks site templates and the sky garden and dwelling integration constraints for #3601; implementation remains open. **Next:** Implement deterministic per-building and site placement with founding and dwellers, then verify in a world and compare start timings under #3601.
-- **2026-12-27 07:56 MST** · me · `h-25ab01` — Investigated #3601 sky-city Wayworks integration and documented deterministic fallback and placement constraints; implementation remains open. **Next:** Implement bounded Wayworks sky building and garden feature templates, preserve founding and dwellers, and verify in a world with start timings under #3601.
-- **2026-12-27 07:37 MST** · codex-mcp-client · `h-4843f9` — Retired 91 of 300 linked Exilecraft checkouts after exact integration into main and the local origin/main tracking ref. **Next:** Keep 209 remaining checkouts.
-- **2026-12-26 20:53 MST** · codex-mcp-client · `h-50ec31` — 0f8eca0ae and 341b12109 protect visible freight offers, species reports and Reach returns. **Next:** #3091 #3341 #3303 #3641.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.

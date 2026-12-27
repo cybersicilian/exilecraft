@@ -36,4 +36,19 @@ python3 -B -m unittest discover -s tools/advancements -p 'test_landfall*.py'
 python3 -B tools/advancements/walk.py --quiet
 ```
 
-With the next requested game build, run `NeighbourTalkGameTest` in the Legends game test server, alongside `WakeSparesGameTest` in Frontier and `BuildAsksGameTest` in Commons. Follow with the two-player Survival check. Confirm old and new characters can use ordinary shops, that speech still teaches through the usual cooldown, and that a saved hold, a paid delivery and a second listener’s independent marks survive a restart.
+## Private alpha check · 27 December 2026
+
+Content `aefaf894a4` is in the paired alpha at `44f91ba79`. Its 8 Java classes and 41 resources matched between the shared client overrides and the dedicated server. The packaged chapter files include 25, 24, 26 and 24 route marks. The game parser checked 36 trees, reached 295 nodes and followed 2,099 choices across test states. The word engine rendered 432 sentences and 108 single words across the 15 definitions.
+
+Five Minecraft GameTests passed in one fresh NeoForge development world with the already compiled code. The run enabled namespaces `exile_legends,exile_commons` and selected `EXILE_GAMETEST_BATCHES=legends_neighbours,commons_build_orders`. Three cases use `NeighbourTalkGameTest` and two use `BuildAsksGameTest`.
+
+* Different listeners, returning and Friendly replies, a follow-up, right and wrong answers, changed tongue and profession, and child exclusion.
+* Bedroom versus bed, staffing, feature advice, visitor access and reserve changes including stale choices.
+* Two sellers, one paid order and replay of a spent button.
+* Meal and freight limits, then two carriers competing for one funded order.
+
+The test fixtures use mock players and controlled building demand. A full pack, two real logins and a restart are separate checks. See the [99-step field guide](http://exo/office/o-c1b2032003f6) and [dialogue and listening book](http://exo/office/o-769f42c51b43).
+
+## Survival acceptance
+
+Run `WakeSparesGameTest` in Frontier with the next game test pass. In Survival have two players ask the Caretaker about different personal marks, then claim the same donated blade. Check the original item reaches exactly one player. Run a funded order with a staffed building, a visitor and the charter holder. Confirm old and new characters can use ordinary shops, that speech still teaches through the usual cooldown, and that a saved hold, a paid delivery and a second listener’s independent marks survive a restart.
