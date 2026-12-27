@@ -125,6 +125,16 @@ the loss up as players' trades. Now:
   plus a delivery of five, followed by a theft of three, leaves twelve after a restart and two
   counts. Workshop stock is never treated as proof of a delivery. A person moving stock between
   already seen and previously unseen areas before that first full survey can obscure its origin.
+  Two sightings of the same five sacks cannot create a loss from workshop credit alone.
+  The first partial count freezes how much of the opening balance might still be unseen.
+  A simultaneous count proves distinct goods. While the rooms overlap, any additional inferred
+  shortage is bounded by actual receipts. A transfer and an unobserved move can still look
+  alike. The count resolves quantities and cannot identify individual sacks.
+- **Sell what fits.** Inspect a construction notice by crouching. With two or more items
+  available to hand in, a second price offers half the lot. The seller keeps any odd item.
+  The price and available space are checked again at sale. If a store can take fewer than
+  quoted, only those pieces change hands. A full board can give up an unclaimed notice
+  for a second price. Accepted jobs and original construction orders keep their places.
 - **What they make, they sell.** A keeper sells their own product however small the town; the tier gate still governs
   what they buy in.
 - **Stock in trade.** A villager who becomes a townsperson brings four days of their trade's product

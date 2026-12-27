@@ -17903,3 +17903,19 @@ deliver from two distinct contracts, reload and finish one. Recheck the quantity
 
 These are source decisions. The next requested game build should run the scoped GameTests,
 then exercise the gestures, storage boundaries and second explorer in Survival.
+
+## 2026-12-27 · A second choice on the same object
+
+- **Builders.** Put the half load beside the full price on the notice board. Crouching remains
+  inspection. At capacity keep taken jobs and full orders first. The smallest sale is one item.
+- **Herds.** Fresh tracks earn the longer rest. Reading the faded offer first keeps wheat
+  from buying a shorter rest by surprise. Neither offer produces animals.
+- **Delves.** A returning character can compare a shared story with private knowledge.
+  Resolve the visitor and site again when the player chooses a line. Recall changes no deed.
+- **Stores.** Freeze the initial allowance. Test the same sack seen twice and two different
+  sacks seen together, across a save. A complete census retires the estimate once.
+- **Prism Choir.** Let the world accept the Choir before committing the fork. A replaced
+  stone can return one lodged fork, even if the encounter later resets.
+
+Verify these choices in Survival on the next requested build under #3705. Include a full
+notice board, a failed summon and two visitors with different knowledge.

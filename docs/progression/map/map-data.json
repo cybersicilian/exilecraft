@@ -5408,7 +5408,7 @@
    "name": "Finite world",
    "pillar": "explore",
    "act": 0,
-   "role": "No infinite fluid, ore or mob farm before Act 7: every source runs dry, so the player has to move and trade. Fresh tracks and wheat let a player rest the salt licks for one depleted species in its region without accelerating recovery (#3341).",
+   "role": "No infinite fluid, ore or mob farm before Act 7: every source runs dry, so the player has to move and trade. At a salt lick, one wheat buys a full rest on fresh tracks or half a rest on faded tracks. See the shorter term before spending. Herd recovery proceeds at its ordinary pace (#3341).",
    "gap": "",
    "takes": [],
    "feeds": [
@@ -8333,7 +8333,7 @@
    "name": "Chronicle, memorials, the Founding Record",
    "pillar": "settle",
    "act": 0,
-   "role": "What happened is written down: boss kills, deaths, place names, memorial stones; authored lore bound to real sites. After combat, each explorer may read the missing prize. One person carrying the right heirloom in its room settles a single deed for the party (#2391).",
+   "role": "What happened is written down: boss kills, deaths, place names, memorial stones; authored lore bound to real sites. After combat, each explorer may read the missing prize. One person carrying the right heirloom in its room settles a single deed for the party (#2391). On returning to the site, compare the shared account with your own discoveries. Kinship and prize clues stay personal. Reading again leaves deeds alone (#2391).",
    "gap": "",
    "takes": [
     {
@@ -17583,7 +17583,7 @@
    "name": "Settlements and townspeople",
    "pillar": "settle",
    "act": 1,
-   "role": "Towns with needs, moods and jobs grow from the rooms players build; townspeople are the pack's villagers. A generated town's Town Ledger stands in a Town Hall room of its own, beside its hall. A carrier can select one order at the named recipient, store a partial load and collect the quoted wage on completion (#3091). A new delivery is counted immediately. Unknown shelves stay reserved across restarts. A buyer may still draw on the workshop (#3091).",
+   "role": "Towns with needs, moods and jobs grow from the rooms players build; townspeople are the pack's villagers. A generated town's Town Ledger stands in a Town Hall room of its own, beside its hall. A carrier can select one order at the named recipient, store a partial load and collect the quoted wage on completion (#3091). A new delivery is counted immediately. Unknown shelves stay reserved across restarts. A buyer may still draw on the workshop (#3091). The builders quote a full or half load. The seller keeps the odd item, and the treasury pays for what fits. A partial shelf count keeps the initial book allowance separate from later arrivals (#3091).",
    "gap": "",
    "takes": [
     {
@@ -17824,7 +17824,7 @@
    "name": "Act bosses",
    "pillar": "fight",
    "act": 1,
-   "role": "The summoned bosses that open each act (Tolling Ring, Splinter Matriarch, Mossback Engine, Foundry Keeper, Slag Regent): their drops are the act's keystone materials. Hundredcar pins show two stages of wear apart from exposure and tail length. A fitting preview compares the natural armour slot before a Hollow Star fight (#3078, #3200).",
+   "role": "The summoned bosses that open each act (Tolling Ring, Splinter Matriarch, Mossback Engine, Foundry Keeper, Slag Regent): their drops are the act's keystone materials. Hundredcar pins show two stages of wear apart from exposure and tail length. A fitting preview compares the natural armour slot before a Hollow Star fight (#3078, #3200). The tuning stone holds the Mended Fork only after a successful call. Replacing the occupied stone returns its fork once (#3199).",
    "gap": "",
    "takes": [
     {
@@ -33608,9 +33608,9 @@
    "mods": 265
   },
   "ledger": {
-   "rows": 27091,
+   "rows": 27093,
    "byChange": {
-    "keep": 13931,
+    "keep": 13933,
     "loot": 525,
     "cut": 5629,
     "hide": 2651,
@@ -33624,7 +33624,7 @@
    },
    "byActChange": {
     "1": {
-     "keep": 2813,
+     "keep": 2814,
      "merge": 236,
      "recipe": 440,
      "hide": 459,
@@ -33693,7 +33693,7 @@
     },
     "0": {
      "hide": 1166,
-     "keep": 4076,
+     "keep": 4077,
      "merge": 477,
      "loot": 53,
      "cut": 26,
@@ -33855,7 +33855,7 @@
     },
     "create-core": {
      "0": 164,
-     "1": 321,
+     "1": 322,
      "4": 108,
      "2": 105,
      "5": 32,
@@ -33908,7 +33908,7 @@
      "9": 89,
      "10": 54,
      "2": 6,
-     "0": 3
+     "0": 4
     },
     "explosives": {
      "1": 7,
