@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 13:38 MST, by codex-mcp-client: c594a2d367 and e0956b7ac6 cover freight, half loads, tracks, Delve recall and returning a fork. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 13:43 MST, by codex-mcp-client: Published paired Nightly 0.1.0-alpha.20261227.2 from d23d29704. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -82,19 +82,21 @@ Additional current work is recorded in [the current state archive](docs/handoff/
 
 ## Current state
 
+**2026-12-27 · Nightly 0.1.0-alpha.20261227.2 · d23d29704** · Paired publish via #3706. Mac profile 1f1581fa8ee4 selected, 14,047 hashes verified. Previous 3791a699670c retained. Java 21 buildMods and Tide passed after Core test classpath fix. 445 client and 395 server jars, 391 shared identical. Loopback boot enabled four data packs, saved and exited 0. Release receipt and logs in 2026-12-27/ple/work. Launcher remains 1.1.2 build 103.
+
 **2026-12-27 · [Field trials](http://exo/office/o-dc77257d808e) · [#3705](https://github.com/cybersicilian/exilecraft/issues/3705).** c594a2d367 adds a priced half load, faded tracks and private Delve recall. It protects a single fork return and the opening shelf allowance. A receipt plus an unseen move can still look alike until a full count. e0956b7ac6 updates 27,093 entries in 531 systems. Maps matched d23d29704. Checked 17 Java files, two language files and bounded models. No build or play. [Prior trials](docs/handoff/current-state-archive.md) · [Shelf rules](docs/economy.md).
 
-**2026-12-27 · Hints.** 326 definitions. All [36 loading clues](docs/history-skill.md#discovering-other-systems-while-loading) use character evidence. Nine new firsts. javac and six tests passed. No pack boot.
+**2026-12-27 · Hints.** 326 definitions. All [36 loading clues](docs/history-skill.md#discovering-other-systems-while-loading) use character evidence. Nine new firsts. Both Gradle discovery tests passed.
 
 **2026-12-27 · Private alpha 44f91ba79 · [route guide](http://exo/office/o-fe5ba64ffd76) · [#3700](https://github.com/cybersicilian/exilecraft/issues/3700).** e93aa0947 + 4de722f64 fix alternate credit, machine order, wake and Heart recovery. Expanded optional goals leave 99 route markers in place. Non-route objectives now total 96/88/80/76, including 55 new compound challenges. Run `python3 -B -m unittest discover -s tools/advancements -p 'test_landfall*.py'` (12 passed), then `python3 -B tools/advancements/walk.py --quiet`. Packaged walk reached Act 10. 467 single-action omissions blocked completion. [#3337](https://github.com/cybersicilian/exilecraft/issues/3337) needs two signed-in players from Wake to rejoin.
 
-Java 21, 23 module builds plus Tide passed. Local archives in `~/Documents/Codex/2026-12-27/break/outputs` with SHA256SUMS.txt. Client a451986a installed 445 jars in disposable launcher QA. Server acf412e7 has 395, with 391 identical shared jars and four matching data packs. ZIP booted on loopback. All four packs enabled, empty whitelist, 0/8 after 12 min, saved all dimensions and exited 0. Startup fell 433 ticks behind under load. See break/work/smoke/probe.log. Later freight changes (#3705) are outside this build. No publication, deployment, player install or world reset. Preserve `refs/rescue/exilecraft-alpha-20261227-premerge` per #3704.
+Prior alpha and server ZIP checks in 2026-12-27/break. Keep `refs/rescue/exilecraft-alpha-20261227-premerge` per #3704.
 
 [#3573](https://github.com/cybersicilian/exilecraft/issues/3573) · Bundled advancement polling, kiln yard, HUD, Hoplite and wilderness search changes. Offline work counts only. Recheck join, reload, mixed kilns, projectile cover, target changes and matched frame and tick profiles. Check Create Jetpack reload, Curios slot and overlapping item tags on a second boot. Run KilnYardGameTest and the new FathomHeightGameTest (#3692).
 
 **2026-12-27 · [#3702](https://github.com/cybersicilian/exilecraft/issues/3702) · [Guide](http://exo/office/o-c1b2032003f6) · [NPCs](http://exo/office/o-769f42c51b43).** aefaf894a4 in alpha 44f91ba79 adds 465 replies, 99 personal hints, 36 lessons, town growth advice, reserves and paid deliveries. [Checks](docs/dialogue/neighbours.md) passed including 5 GameTests. Two-player Survival remains open.
 
-**2026-12-27 · [#3707](https://github.com/cybersicilian/exilecraft/issues/3707)** · [Contabo](server/README.md) paired Nightly a451986a24ee verified. Signed-in joins pending. Pod overflow uses safe hall floor locally. Run WakeArrivalGameTest (#3337). Stopped backup tested. QA 28d61da292c8 unbootable. Rollback simulated.
+**2026-12-27 · [#3707](https://github.com/cybersicilian/exilecraft/issues/3707)** · [Contabo](server/README.md) fetched be4cc69ad377, rechecked at 13:36 MST and reopened on Java 1.21.1 at 13:42. Public status omits the running SHA. Previous pair a451986a24ee / 3791a699670c. Signed-in joins pending. Pod overflow uses safe hall floor locally. Run WakeArrivalGameTest (#3337). Stopped backup tested. QA 28d61da292c8 unbootable. Rollback simulated.
 
 **2026-12-27 · [#3706](https://github.com/cybersicilian/exilecraft/issues/3706)** · [mc.iancaltabiano.com](https://mc.iancaltabiano.com/) live. Verified downloads, signed updates, Nightly and [Java routing](launcher/delivery/DNS.md).
 
@@ -306,11 +308,11 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-27 13:43 MST** · codex-mcp-client · `h-5b35fa` — Published paired Nightly 0.1.0-alpha.20261227.2 from d23d29704. **Next:** For #3707 verify the active SHA with admin status when available and check a signed-in join.
 - **2026-12-27 13:38 MST** · codex-mcp-client · `h-09eaad` — c594a2d367 and e0956b7ac6 cover freight, half loads, tracks, Delve recall and returning a fork. **Next:** #3705 on the next requested build.
 - **2026-12-27 12:52 MST** · codex-mcp-client · `h-89c208` — All 36 loading clues now use character evidence. **Next:** No Gradle build or game boot requested.
 - **2026-12-27 12:44 MST** · codex-mcp-client · `h-f957e3` — Wake Hall checks busy and occupied pods, then uses safe floor for overflow. **Next:** Run WakeArrivalGameTest on next requested build (#3337) and verify signed-in play (#3707).
 - **2026-12-27 12:44 MST** · codex-mcp-client · `h-349b35` — Published signed Exilecraft launcher 1.1.2 build 103. **Next:** Clean-machine and signed-in gameplay checks remain under #3703.
-- **2026-12-27 12:43 MST** · codex-mcp-client · `h-14579c` — Loading clues now favor unfamiliar systems across startup and in-game screens. **Next:** No Gradle build or game boot requested.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
