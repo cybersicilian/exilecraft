@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 15:34 MST, by codex-mcp-client: Act 2 Brass Compass gift and ten Overworld bearings. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 15:37 MST, by codex-mcp-client: Heartblood Altar 1ec1405bf4 binds 20 boss items. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -82,6 +82,8 @@ Additional current work is recorded in [the current state archive](docs/handoff/
 
 ## Current state
 
+**2026-12-27 · Heartblood Altar [#3712](https://github.com/cybersicilian/exilecraft/issues/3712)** · 1ec1405bf4 routes 20 boss items through six wells from Act 1. Three offline tests, 21 recipe routes and Java syntax passed. Unbuilt.
+
 **2026-12-27 · Brass Compass [#3713](https://github.com/cybersicilian/exilecraft/issues/3713)** · One at Shards and Steam or next login if missed. Use in open air for five metals or five surface biomes. Seven files type-checked against existing jars, ring data checked on three seeds, Acts 0–10 walked. Unbuilt.
 
 **2026-12-27 · [#3711](https://github.com/cybersicilian/exilecraft/issues/3711)** · Casting grips, pour and anvil cues. 86 rule paths passed. Unbuilt.
@@ -157,6 +159,8 @@ Further current-state details: [current state archive](docs/handoff/current-stat
 
 ## Triage
 
+- Human, S, [#3712](https://github.com/cybersicilian/exilecraft/issues/3712) — Verify the first fork and trophy return on the next requested pack build.
+
 - Human, S, [#3713](https://github.com/cybersicilian/exilecraft/issues/3713) — Next requested build. Follow Lead, Silver and Dissonance with two players and verify private arrows and one gift per player.
 - Agents, M, [#3714](https://github.com/cybersicilian/exilecraft/issues/3714) — Reconcile Fathom ledger and compatibility rows until both progression checks pass.
 
@@ -216,6 +220,8 @@ Some batches of a mod's GameTests only: `EXILE_GAMETEST_BATCHES=<prefix>,<prefix
 the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Exilecraft-BC27-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Private Linux hosting is documented in [server/README.md](server/README.md). No host has been provisioned.
 
 ## Open work
+
+- [#3712](https://github.com/cybersicilian/exilecraft/issues/3712) · Run HeartbloodAltarGameTest with Frontier. Check Survival, rejoin and vessel recovery. Offline check `python3 -B tools/tests/test_heartblood_altar.py`.
 
 - [#3713](https://github.com/cybersicilian/exilecraft/issues/3713) · Run CompassBearingGameTest and paired Survival checks, including full inventory, rejoin and Waymark.
 - [#3714](https://github.com/cybersicilian/exilecraft/issues/3714) · Separate audit failures in depths.csv and the compatibility matrix. Recheck the current index.
@@ -317,6 +323,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-27 15:37 MST** · codex-mcp-client · `main` `5994b08`→`636c970` (11 commits) · `h-d5ab64` — Heartblood Altar 1ec1405bf4 binds 20 boss items. Three offline tests, 21 recipe routes, syntax and model preview checked. No Gradle or game. **Next:** Run HeartbloodAltarGameTest and Survival on the next requested build (#3712). Progression validation also flags existing Fathom depths.csv mechanism values (#3675). **Decided:** Use a six-place Arcana tray and heartbeat at Act 1. Keep Create and oversized recipes at their machines. No health tax. **Issues:** opened #3712.
 - **2026-12-27 15:34 MST** · codex-mcp-client · `h-6ac9f4` — Act 2 Brass Compass gift and ten Overworld bearings. **Next:** Next requested build, run CompassBearingGameTest and paired play checks #3713. **Issues:** opened #3713, #3714.
 - **2026-12-27 15:20 MST** · codex-mcp-client · `h-1bfc73` — 1,085 NPC choices in 155 personal stories across 31 roles (#3702). **Next:** Run NeighbourTalkGameTest.personalStories and two-character Survival after the next pack build (#3702).
 - **2026-12-27 15:20 MST** · codex-mcp-client · `h-98f7a0` — Whistle and control hints use power and signals. **Next:** Next normal pack build.
