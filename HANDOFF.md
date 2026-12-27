@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 12:52 MST, by codex-mcp-client: All 36 loading clues now use character evidence. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 13:38 MST, by codex-mcp-client: c594a2d367 and e0956b7ac6 cover freight, half loads, tracks, Delve recall and returning a fork. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -82,6 +82,8 @@ Additional current work is recorded in [the current state archive](docs/handoff/
 
 ## Current state
 
+**2026-12-27 · [Field trials](http://exo/office/o-dc77257d808e) · [#3705](https://github.com/cybersicilian/exilecraft/issues/3705).** c594a2d367 adds a priced half load, faded tracks and private Delve recall. It protects a single fork return and the opening shelf allowance. A receipt plus an unseen move can still look alike until a full count. e0956b7ac6 updates 27,093 entries in 531 systems. Maps matched d23d29704. Checked 17 Java files, two language files and bounded models. No build or play. [Prior trials](docs/handoff/current-state-archive.md) · [Shelf rules](docs/economy.md).
+
 **2026-12-27 · Hints.** 326 definitions. All [36 loading clues](docs/history-skill.md#discovering-other-systems-while-loading) use character evidence. Nine new firsts. javac and six tests passed. No pack boot.
 
 **2026-12-27 · Private alpha 44f91ba79 · [route guide](http://exo/office/o-fe5ba64ffd76) · [#3700](https://github.com/cybersicilian/exilecraft/issues/3700).** e93aa0947 + 4de722f64 fix alternate credit, machine order, wake and Heart recovery. Expanded optional goals leave 99 route markers in place. Non-route objectives now total 96/88/80/76, including 55 new compound challenges. Run `python3 -B -m unittest discover -s tools/advancements -p 'test_landfall*.py'` (12 passed), then `python3 -B tools/advancements/walk.py --quiet`. Packaged walk reached Act 10. 467 single-action omissions blocked completion. [#3337](https://github.com/cybersicilian/exilecraft/issues/3337) needs two signed-in players from Wake to rejoin.
@@ -95,8 +97,6 @@ Java 21, 23 module builds plus Tide passed. Local archives in `~/Documents/Codex
 **2026-12-27 · [#3707](https://github.com/cybersicilian/exilecraft/issues/3707)** · [Contabo](server/README.md) paired Nightly a451986a24ee verified. Signed-in joins pending. Pod overflow uses safe hall floor locally. Run WakeArrivalGameTest (#3337). Stopped backup tested. QA 28d61da292c8 unbootable. Rollback simulated.
 
 **2026-12-27 · [#3706](https://github.com/cybersicilian/exilecraft/issues/3706)** · [mc.iancaltabiano.com](https://mc.iancaltabiano.com/) live. Verified downloads, signed updates, Nightly and [Java routing](launcher/delivery/DNS.md).
-
-**2026-12-27 · [Field trials](http://exo/office/o-6d8b58abd03c) · [Teams](http://exo/office/o-bcfde8a95f6f).** Local main a53b5f4805 extends 0f8eca0ae. Inspect a distant collector, coupled train wear, wool and loadout cues. Recheck footing before travel, stale replies and tracks before spending, public stock before sale and a carried heirloom before one shared deed. Parsed 41 Java files, checked 260,365 model cases. Map 2ed4aacd03 matches 27,091 rows and 531 systems. No compile or gameplay run. For [#3705](https://github.com/cybersicilian/exilecraft/issues/3705), 21ff2f1a6b counts old public stock before the first real transfer. Partial openings retain surveyed chunks until a complete count. Seven Java files parsed and 92,717 model cases passed. See [shelf counts](docs/economy.md).
 
 **2026-12-27 · [#3703](https://github.com/cybersicilian/exilecraft/issues/3703)** · [Launcher](launcher/README.md) 1.1.2 build 103 signed and live. Verified public ZIP, 1.1.1 and Apple silicon 1.1.0 upgrades, offline startup, cache repair and Nightly 0.1.0-alpha.20261227. Native wrappers unchanged. Release and prior signed ZIP retained in 2026-12-27/for/work/release. Roll forward with a higher build if needed. Include pack_version.py in future operator kits. No OS publisher signatures. Receiver offline.
 
@@ -158,6 +158,8 @@ Java 21, 23 module builds plus Tide passed. Local archives in `~/Documents/Codex
 Further current-state details: [current state archive](docs/handoff/current-state-archive.md).
 
 ## Triage
+
+- Human, M, [#3705](https://github.com/cybersicilian/exilecraft/issues/3705) — On the next requested build test a full board, faded wheat offer, two returning visitors, moved sacks after restart and a refused Choir summon.
 
 - Human, M, [#3702](https://github.com/cybersicilian/exilecraft/issues/3702) — Try the Wake Hall and How’s the town? with two Survival characters. Check personal marks, one paid delivery and household holds after restart.
 
@@ -304,11 +306,11 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-27 13:38 MST** · codex-mcp-client · `h-09eaad` — c594a2d367 and e0956b7ac6 cover freight, half loads, tracks, Delve recall and returning a fork. **Next:** #3705 on the next requested build.
 - **2026-12-27 12:52 MST** · codex-mcp-client · `h-89c208` — All 36 loading clues now use character evidence. **Next:** No Gradle build or game boot requested.
 - **2026-12-27 12:44 MST** · codex-mcp-client · `h-f957e3` — Wake Hall checks busy and occupied pods, then uses safe floor for overflow. **Next:** Run WakeArrivalGameTest on next requested build (#3337) and verify signed-in play (#3707).
 - **2026-12-27 12:44 MST** · codex-mcp-client · `h-349b35` — Published signed Exilecraft launcher 1.1.2 build 103. **Next:** Clean-machine and signed-in gameplay checks remain under #3703.
 - **2026-12-27 12:43 MST** · codex-mcp-client · `h-14579c` — Loading clues now favor unfamiliar systems across startup and in-game screens. **Next:** No Gradle build or game boot requested.
-- **2026-12-27 12:36 MST** · codex-mcp-client · `h-f430f3` — Launcher 1.1.2 build 103 shows pack versions across channels, local archives and profiles. **Next:** Include pack_version.py in the operator kit for the next authorized release (#3706).
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
