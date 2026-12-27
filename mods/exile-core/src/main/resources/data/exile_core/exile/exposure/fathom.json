@@ -1,0 +1,15 @@
+{
+  "_comment": "The Fathom carries the Deep's pressure across its seam. The submarine is rated to 800 blocks below sea level; air pockets remain refuge. Two sources retain the Deep's doubled dose in darkness.",
+  "sources": [
+    {
+      "sickness": "pressure_sickness", "trigger": "area", "dimension": "exile_wilderness:fathom",
+      "min_depth": 24, "band": 10, "underwater": true, "breath": 2, "pressure_curve": true,
+      "sealed_vehicles": "#exile_core:fathom_hulls_800", "hull_rating": 800, "amount": 0.0005
+    },
+    {
+      "sickness": "pressure_sickness", "trigger": "area", "dimension": "exile_wilderness:fathom", "max_light": 7,
+      "min_depth": 24, "band": 10, "underwater": true, "breath": 2, "pressure_curve": true,
+      "sealed_vehicles": "#exile_core:fathom_hulls_800", "hull_rating": 800, "amount": 0.0005
+    }
+  ]
+}

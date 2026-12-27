@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.body;
 
 import com.cybersicilian.exile.rules.body.Area;
+import com.cybersicilian.exile.rules.body.Pressure;
 import com.cybersicilian.exile.rules.world.Contamination;
 import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.contamination.LandContamination;
@@ -54,7 +55,11 @@ public final class AreaExposure {
      * these are out of reach (null for none); {@code minContamination}: the land contamination of one band (0: not asked).
      */
     public record Where(TagKey<Biome> biomes, ResourceKey<Level> dimension, Area area, boolean room, int breath,
-                        TagKey<EntityType<?>> sealedVehicles, double minContamination) {
+                        TagKey<EntityType<?>> sealedVehicles, double minContamination, boolean pressureCurve, int hullRating) {
+        public Where(TagKey<Biome> biomes, ResourceKey<Level> dimension, Area area, boolean room, int breath,
+                     TagKey<EntityType<?>> sealedVehicles, double minContamination) {
+            this(biomes, dimension, area, room, breath, sealedVehicles, minContamination, false, 0);
+        }
         /** A place that asks nothing of land contamination. */
         public Where(TagKey<Biome> biomes, ResourceKey<Level> dimension, Area area, boolean room, int breath,
                      TagKey<EntityType<?>> sealedVehicles) {
@@ -78,7 +83,8 @@ public final class AreaExposure {
         TagKey<EntityType<?>> sealed = o.has("sealed_vehicles") ? TagKey.create(Registries.ENTITY_TYPE,
                 ExposureTable.tagId(GsonHelper.getAsString(o, "sealed_vehicles"))) : null;
         return new Where(biomes, dim, area, GsonHelper.getAsBoolean(o, "room", false),
-                GsonHelper.getAsInt(o, "breath", 0), sealed, GsonHelper.getAsDouble(o, "min_contamination", 0));
+                GsonHelper.getAsInt(o, "breath", 0), sealed, GsonHelper.getAsDouble(o, "min_contamination", 0),
+                GsonHelper.getAsBoolean(o, "pressure_curve", false), GsonHelper.getAsInt(o, "hull_rating", 0));
     }
 
     /** Whether {@code player} stands where {@code s} doses now (before any worn protection). */
@@ -95,11 +101,26 @@ public final class AreaExposure {
         BlockPos feet = player.blockPosition();
         if (w.biomes() != null && !level.getBiome(feet).is(w.biomes())) return 0;
         Entity vehicle = player.getVehicle();
-        if (w.sealedVehicles() != null && vehicle != null && vehicle.getType().is(w.sealedVehicles())) return 0;
-        int n = w.area().bands(here(level, feet, BlockPos.containing(player.getEyePosition()), w.area()));
+        int depth = level.getSeaLevel() - feet.getY();
+        if (w.sealedVehicles() != null && vehicle != null && vehicle.getType().is(w.sealedVehicles())
+                && (!w.pressureCurve() || Pressure.sealed(depth, w.hullRating(), true))) return 0;
+        Area.Here here = here(level, feet, BlockPos.containing(player.getEyePosition()), w.area());
+        int n = w.area().bands(here);
+        if (n > 0 && w.pressureCurve()) n = Pressure.bands(depth);
         if (n == 0) return 0;
         if (w.minContamination() > 0) return n * contaminated(player, level, feet, w);
         return !w.room() || RoomClimates.inRoom(level, feet) == null ? n : 0;  // the room scan last: it is the dear test
+    }
+
+    /** 1 warns an occupant approaching its rating; 2 means it is exceeded. */
+    static int hullWarning(ServerPlayer player, Where w) {
+        if (w == null || !w.pressureCurve() || w.hullRating() <= 0 || w.sealedVehicles() == null
+                || w.dimension() != null && !player.serverLevel().dimension().equals(w.dimension())) return 0;
+        Entity vehicle = player.getVehicle();
+        if (vehicle == null || !vehicle.getType().is(w.sealedVehicles())) return 0;
+        int depth = player.serverLevel().getSeaLevel() - player.blockPosition().getY();
+        if (depth > w.hullRating()) return 2;
+        return depth >= w.hullRating() - 100 ? 1 : 0;
     }
 
     /** Land-contamination bands at {@code feet}: the chunk's level (unless a sealed room keeps it off) plus soil carried. */
@@ -134,10 +155,12 @@ public final class AreaExposure {
         int depth = level.getSeaLevel() - feet.getY(), band = 0;
         for (ExposureTable.Source s : sources) {
             Where w = s.where();
-            if (w == null || w.area().bandAt(depth) <= band) continue;
+            if (w == null) continue;
+            int candidate = w.pressureCurve() ? Pressure.bands(depth) : w.area().bandAt(depth);
+            if (candidate <= band) continue;
             if (w.dimension() != null && !level.dimension().equals(w.dimension())) continue;
             if (w.biomes() != null && !level.getBiome(feet).is(w.biomes())) continue;
-            band = w.area().bandAt(depth);
+            band = candidate;
         }
         return band;
     }
