@@ -23,3 +23,7 @@ class MapRoles(unittest.TestCase):
         self.assertIn("Main path", atlas.hub("exile_core:smithing/cast"))
         self.assertIn("Route option", atlas.hub("exile_core:landfall/spear"))
         self.assertIn("Side quest", atlas.hub("exile_core:landfall/belt"))
+
+
+if __name__ == "__main__":
+    unittest.main()
