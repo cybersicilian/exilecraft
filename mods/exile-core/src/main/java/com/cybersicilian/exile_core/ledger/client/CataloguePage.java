@@ -23,7 +23,7 @@ import net.minecraft.world.item.Items;
  * marked, what can be made now where the Ledger was opened, and what was looked up last.
  */
 final class CataloguePage extends ThingPage {
-    /** Kept while the game runs, so the Catalogue opens where it was left. */
+    /** Keep search preferences across connections. Drop the rows from the previous world. */
     private static final Lines LINES = new Lines();
 
     /**
@@ -43,6 +43,18 @@ final class CataloguePage extends ThingPage {
         private final Map<String, Long> counts = new HashMap<>();
 
         Lines() { super(Component.translatable("exile_core.recipes.search"), Entry::name, 1); }
+
+        @Override
+        protected void discardResults() {
+            super.discardResults();
+            sift = null;
+            keeping = null;
+            counted = null;
+            countedFilters = null;
+            countedGen = -1;
+            countCursor = 0;
+            counts.clear();
+        }
 
         @Override
         protected List<Entry> sift(List<Entry> all, String typed, Predicate<Entry> filters) {
@@ -93,6 +105,8 @@ final class CataloguePage extends ThingPage {
     CataloguePage(LedgerScreen book) { super(book); }
 
     static ListSearch<Entry> search() { return LINES; }
+
+    static void disconnected() { LINES.discardResults(); }
 
     private static final List<ListSearch.Filter<Entry>> FILTERS = List.of(
             filter("gear", Items.IRON_PICKAXE, t -> !t.stack().isEmpty() && (t.stack().has(DataComponents.MAX_DAMAGE) || t.stack().has(DataComponents.TOOL))),

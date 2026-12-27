@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.client.perf;
 
 import com.cybersicilian.exile.rules.perf.Detection;
+import com.cybersicilian.exile.rules.perf.SpriteBudget;
 import com.cybersicilian.exile.rules.perf.PerfTier;
 import com.cybersicilian.exile_core.ExileCore;
 import com.google.gson.JsonElement;
@@ -28,7 +29,17 @@ import net.neoforged.fml.loading.FMLPaths;
  * pack's {@code config/exile_core/perf-profiles.json} in its place. Read once; a malformed file logs and falls back to
  * the jar's.
  */
-public record PerfProfiles(Map<PerfTier, Profile> tiers, Detection detection) {
+public record PerfProfiles(Map<PerfTier, Profile> tiers, Detection detection, SpriteBudget spriteBudget) {
+    private static final boolean COMPACT = Boolean.getBoolean("exilecraft.compact");
+
+    public static boolean compact() { return COMPACT; }
+
+    public Profile compactProfile() { return profile(PerfTier.LOW); }
+
+    public static int capDistance(int chunks) {
+        return COMPACT ? Math.min(chunks, get().compactProfile().renderDistance()) : chunks;
+    }
+
     /** Sodium's three-way quality switches (leaves, weather), named without loading Sodium. */
     public enum SodiumQuality { DEFAULT, FAST, FANCY }
 
@@ -84,7 +95,12 @@ public record PerfProfiles(Map<PerfTier, Profile> tiers, Detection detection) {
         JsonObject c = d.getAsJsonObject("caps");
         Detection.Caps caps = c == null ? Detection.Caps.NONE : new Detection.Caps(c.get("high_min_threads").getAsInt(),
                 c.get("high_min_heap_mb").getAsLong(), c.get("high_min_ram_mb").getAsLong(), c.get("ultra_max_pixels").getAsLong());
-        return new PerfProfiles(tiers, new Detection(List.copyOf(gpus), tier(d.get("unknown_gpu").getAsString()), caps));
+        JsonObject limits = root.getAsJsonObject("compact_sprites");
+        // A custom graphics file from before the compact preset still supplies its own tiers.
+        SpriteBudget budget = limits == null ? new SpriteBudget(256, 32, 2)
+                : new SpriteBudget(limits.get("max_edge").getAsInt(), limits.get("min_edge").getAsInt(),
+                        limits.get("detail_steps").getAsInt());
+        return new PerfProfiles(tiers, new Detection(List.copyOf(gpus), tier(d.get("unknown_gpu").getAsString()), caps), budget);
     }
 
     private static Profile profile(JsonObject p) {

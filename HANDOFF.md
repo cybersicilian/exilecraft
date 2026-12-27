@@ -90,7 +90,7 @@ Additional current work is recorded in [the current state archive](docs/handoff/
 
 **2026-12-27 · [Journal multiblocks](docs/multiblocks.md#plans-one-viewer-for-every-multiblock) · [#3716](https://github.com/cybersicilian/exilecraft/issues/3716)** · J → Home → Multiblocks. Act 6 now orders MineTorio jobs from a new or pinned hologram, empty-handed. The paper plan stays optional. Sounds and journal receipts replace hidden action-bar messages (#3721). Source checked, unbuilt. Run PlanGameTest with MineTorio and verify both routes, reordering and a supplied roboport in Survival.
 
-**2026-12-27 · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Keep Nightly .5 unchanged. Private .5-ram8.1 f5b0e2aa0058 in 2026-12-27/ple/work/ram8/trial5-1. Auto on supported packs targets ≤8192 MiB with a 4 GiB heap. Mac runtime, simulated selection and two-file publisher preview passed. Windows runtime inspected only. Revised launcher passed custom setting migration on both launchers. See 2026-12-27/resu/work/plan8.md.
+**2026-12-27 · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Experimental Auto for supported packs up to 8192 MiB. Larger systems use Standard. Preserves custom flags and saves. Private .5-ram8.1 f5b0e2aa0058 on the 128 GiB Mac reached title in 250.6 s with a confirmed 4 GiB heap, 8020 MiB peak physical footprint and 15 full collections. Exited cleanly before connecting. No Windows pass. Coverage guard and label change for #3722 separately compiled and tested. See [memory budgets](docs/memory-budget.md).
 
 **2026-12-27 · [Foundry Keeper](docs/bosses/06-foundry-keeper.md)** · The Archivist requires the caller's own Act 4 or later and local night. Offline Java analysis and 264 simulated cases passed. Run FoundryGameTest on the next authorized build and check mixed-act visitors in [#3702](https://github.com/cybersicilian/exilecraft/issues/3702).
 
@@ -154,7 +154,7 @@ Further current-state details: [current state archive](docs/handoff/current-stat
 
 - Agents, M, [#3721](https://github.com/cybersicilian/exilecraft/issues/3721) — Resolve 28 feedback calls and pass the action-bar audit.
 
-- Agents, M, [#3709](https://github.com/cybersicilian/exilecraft/issues/3709) — h-580711 owns the private client. Verify stock and compact joins, rejoin and ordinary play.
+- Agents, M, [#3709](https://github.com/cybersicilian/exilecraft/issues/3709) — h-580711 measures joins and play on the private client. Verify the combined #3722 release and check Windows headroom on an 8 GB PC.
 
 - Human, M, [#3716](https://github.com/cybersicilian/exilecraft/issues/3716) — Verify machine use and Ledger credit on .5, then holograms and robot orders on the next combined build.
 
@@ -230,7 +230,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 - [#3721](https://github.com/cybersicilian/exilecraft/issues/3721) · The [main audit](https://github.com/cybersicilian/exilecraft/actions/runs/52188383486) flagged 16 Java files at 4f40f93fa. Follow docs/feedback.md, preserve actionable choices and rerun `python3 tools/pack-audit/action_bar.py` and Checks.
 
-- [#3709](https://github.com/cybersicilian/exilecraft/issues/3709) · Before making Auto the default, verify headroom including Windows and graphics on an 8 GB machine. Preserve gameplay, custom settings and Standard on larger machines. Release a newer signed launcher and matching pack only after validation.
+- [#3709](https://github.com/cybersicilian/exilecraft/issues/3709) · Measure both multiplayer entries, tooltip, ordinary play and system pressure on 8 GB Windows hardware. Keep the automatic low-memory mode experimental until verified.
 
 - [#3716](https://github.com/cybersicilian/exilecraft/issues/3716) · Run HandProcessGameTest, GreenhouseLadderGameTest and CloningVatGameTest with Frontier. Verify all acts in Survival, including remote client and rejoin.
 

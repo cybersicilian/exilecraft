@@ -95,7 +95,7 @@ public class Check {
         assert p.prism() && p.instances().endsWith("My Instances");
         var instance = apply(p,first,seed);
         assert Files.readString(instance.dir().resolve("mmc-pack.json")).contains("net.neoforged");
-        assert Files.readString(instance.dir().resolve("instance.cfg")).contains("8192");
+        assert Files.readString(instance.dir().resolve("instance.cfg")).contains("MaxMemAlloc="+p.memory().maxMiB());
         assert p.command(instance.id()).contains(instance.id());
         var empty = official(root.resolve("Unmodified"));
         Files.writeString(seed.resolve("mods/dependency.jar"),"bad");
@@ -109,6 +109,8 @@ public class Check {
         try {
             suite(root);
             CheckVersions.run(root);
+            CheckMemory.run(root);
+            CheckReuse.run(root);
             CheckUpdate.run(root);
             CheckServers.run(root);
             if (args.length > 0) {

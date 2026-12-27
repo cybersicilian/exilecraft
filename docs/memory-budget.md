@@ -1,10 +1,13 @@
-# Memory budget: 8 GB
+# Memory budgets
 
-The pack must run with **8 GB given to Minecraft** (`-Xmx8G`), client and server alike. Singleplayer is the worst
-case, because the client and the integrated server share that one heap. This page says how that is measured, what
-the last measurement showed, and what keeps the pack inside the budget.
+| Workload | Budget | How it is verified |
+|---|---|---|
+| Multiplayer on an 8 GB computer, [#3709](https://github.com/cybersicilian/exilecraft/issues/3709) | 8 GB of system RAM for the entire machine. Experimental 4 GiB Java heap cap on supported builds. | [Measure two signed-in world entries and ordinary play](performance.md#multiplayer-on-an-8-gb-computer), including process memory, OS headroom and paging. |
+| Dedicated server or full singleplayer test | 8 GiB Java heap per JVM | Boot the server and run the integrated client measurement below. |
 
-## How it is measured
+Singleplayer puts the client and the integrated server in one JVM. Its heap test covers a different workload from joining a dedicated server on a computer with 8 GB installed. Neither heap cap includes the JVM's native allocations, class metadata, graphics memory or other programs. Leave the physical 8 GB target open until the whole machine has been measured.
+
+## Measuring the 8 GiB heap
 
 - **Server:** `pack/tools/boot-test.sh` boots under `-Xmx${BOOT_XMX:-8G}` and writes a GC log to
   `pack-run/server/logs/gc.log`. A boot that only fits with more is a regression. Before 2026-11-29 the boot test

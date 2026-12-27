@@ -32,10 +32,11 @@ public final class Launcher {
     private final JButton old = button("Import saves…", false), reports = button("Diagnostics", false);
     private final JLabel fresh = label("New instance   ·   No saves selected", BASE, QUIET);
     private final JLabel status = label(" ", BASE, TEXT), available = label(" ", BASE.deriveFont(Font.BOLD,21f), TEXT);
-    private final JLabel version = label("Minecraft " + Target.MC + "  ·  NeoForge " + Target.NEO + "  ·  8 GB", SMALL, GOLD);
+    private final JLabel version = label("Minecraft " + Target.MC + "  ·  NeoForge " + Target.NEO, SMALL, GOLD);
+    private final JComboBox<MemoryMode> memory = new JComboBox<>(MemoryMode.values());
     final JPanel pane = new Landscape();
     private final JProgressBar progress = new JProgressBar();
-    private final List<JComponent> controls = List.of(targets, builds, source, update, play, check, pick, locate, folder, carry, old, channels, mark, revert);
+    private final List<JComponent> controls = List.of(targets, builds, memory, source, update, play, check, pick, locate, folder, carry, old, channels, mark, revert);
     private final Reports diagnostics;
     private Release release;
     private Path custom;
@@ -45,8 +46,23 @@ public final class Launcher {
     private void layout() {
         JPanel panel = Theme.frame();
         pane.add(panel, BorderLayout.SOUTH);
-        var user = row(access,account);
-        user.setLayout(new FlowLayout(FlowLayout.TRAILING,8,8));
+        combo(memory);
+        var pref = SETTINGS.resolveSibling("memory");
+        memory.setSelectedItem(MemoryMode.read(pref));
+        int memoryWidth = memory.getFontMetrics(memory.getFont()).stringWidth(MemoryMode.AUTO.display(8192)) + 64;
+        memory.setPreferredSize(new Dimension(memoryWidth,34));
+        memory.getAccessibleContext().setAccessibleName("Computer memory profile");
+        memory.setToolTipText(mode().description());
+        memory.addActionListener(e -> {
+            var choice=mode();
+            memory.setToolTipText(choice.description());
+            try {
+                choice.save(pref);
+                message(choice.description() + " · applies on next launch");
+            } catch (IOException error) { message("Could not save memory preference."); }
+        });
+        var user = row(label("Memory",SMALL,GOLD),memory,access,account);
+        user.setBorder(new EmptyBorder(16,0,0,0));
 
         account.addActionListener(e -> authenticate());
         JPanel caption = new JPanel(new BorderLayout(0,3));
@@ -259,7 +275,11 @@ public final class Launcher {
         else if (!channel.isBlank()) check();
     }
 
-    private Target target() { return (Target) targets.getSelectedItem(); }
+    private MemoryMode mode() { return (MemoryMode) memory.getSelectedItem(); }
+    private Target target() {
+        var t=(Target) targets.getSelectedItem();
+        return t==null ? null : t.withMemory(mode());
+    }
     private Installed selected() { return (Installed) builds.getSelectedItem(); }
     private Path origin() { return custom != null ? custom : selected() == null ? null : selected().game(); }
     private void refresh() {
@@ -363,6 +383,11 @@ public final class Launcher {
                 Files.writeString(SETTINGS.resolveSibling("channel"), Integer.toString(index));
             } catch (IOException ignored) { message("Could not save channel."); }
             release = result;
+            if (target() != null && listOrEmpty().stream().noneMatch(i -> i.hash().equals(result.sha256()))) {
+                try {
+                    if (list(target()).stream().anyMatch(i -> i.hash().equals(result.sha256()))) refresh();
+                } catch (IOException ignored) { /* The channel remains usable while the target is unavailable. */ }
+            }
             message(target() == null ? "Locate Minecraft or Prism to install." :
                     selected() == null ? "Ready to install" :
                     selected().hash().equals(result.sha256()) ? "Up to date" : "Pack update available");
@@ -397,14 +422,15 @@ public final class Launcher {
         run(() -> {
             if (!target.ready()) throw new IOException("Restore NeoForge " + Target.NEO + " first.");
             if (!Files.isRegularFile(item.game().resolve("mods/exile_core.jar"))) throw new IOException("Exile Core missing.");
-            target.register(item.game(), item.id(), item.title());
+            var result = target.register(item.game(), item.id(), item.title());
             ServerList.invite(target, item.game());
             Process process = new ProcessBuilder(target.command(item.id())).redirectOutput(ProcessBuilder.Redirect.DISCARD)
                     .redirectError(ProcessBuilder.Redirect.DISCARD).start();
             if (process.waitFor(2, java.util.concurrent.TimeUnit.SECONDS) && process.exitValue() != 0)
                 throw new IOException("Could not open launcher. Start it manually and select " + item.title());
             diagnostics.event("opened", item.hash(), null);
-            return target.prism() ? "Launch requested from Prism" : "Select " + item.title() + " and press Play.";
+            String next = target.prism() ? "Launch requested from Prism" : "Select " + item.title() + " and press Play.";
+            return result.notice.isEmpty() ? next : result.notice + " · " + next;
         }, this::message);
     }
     private void message(String text) {

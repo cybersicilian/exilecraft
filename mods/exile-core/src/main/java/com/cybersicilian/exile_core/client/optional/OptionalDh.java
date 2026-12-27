@@ -2,10 +2,20 @@ package com.cybersicilian.exile_core.client.optional;
 
 import com.seibel.distanthorizons.api.DhApi;
 import com.seibel.distanthorizons.api.interfaces.config.IDhApiConfig;
+import com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiAfterDhInitEvent;
+import com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiEventParam;
 
 /** The Distant Horizons half of {@link OptionalParts}; only loaded when DH is. */
 final class OptionalDh {
     private OptionalDh() {}
+
+    /** Disable background work at DH init, before the first tick. The tick also covers late registration. */
+    static void whenReady() {
+        DhApi.events.bind(DhApiAfterDhInitEvent.class, new DhApiAfterDhInitEvent() {
+            @Override
+            public void afterDistantHorizonsInit(DhApiEventParam<Void> event) { OptionalParts.refreshDh(); }
+        });
+    }
 
     /**
      * On gives DH back the player's own settings; off holds its rendering and distant generation off. False while
@@ -19,13 +29,11 @@ final class OptionalDh {
         // Its null shader aborts the whole frame, including the terrain pass.
         if (net.minecraft.Util.getPlatform() == net.minecraft.Util.OS.OSX)
             configs.graphics().genericRendering().renderingEnabled().setValue(false, "exile_core");
-        if (on) {
-            configs.graphics().renderingEnabled().clearValue();
-            configs.worldGenerator().enableDistantWorldGeneration().clearValue();
-        } else {
-            configs.graphics().renderingEnabled().setValue(false, "exile_core");
-            configs.worldGenerator().enableDistantWorldGeneration().setValue(false, "exile_core");
-        }
-        return true;
+        var render = configs.graphics().renderingEnabled();
+        var generate = configs.worldGenerator().enableDistantWorldGeneration();
+        // Setting generation to true explicitly can replace the player's generation plan.
+        boolean renderApplied = on ? render.clearValue() : render.setValue(false, "exile_core");
+        boolean generationApplied = on ? generate.clearValue() : generate.setValue(false, "exile_core");
+        return renderApplied && generationApplied;
     }
 }

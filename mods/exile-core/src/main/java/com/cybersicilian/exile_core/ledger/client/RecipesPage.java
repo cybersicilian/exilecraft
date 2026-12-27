@@ -41,7 +41,7 @@ final class RecipesPage extends ThingPage {
     private static final int HEAD = 22, KINDS = 20, PAD = 4, MARGIN = 12, LEAST = 44, GAP = 4, KEPT = 24;
     private static final long FILLS_MS = 500;
 
-    /** What is open, and what was before it; kept while the game runs, so the Ledger opens where it was left. */
+    /** What is open, and what was before it; kept for this connection, so the Ledger opens where it was left. */
     private static RecipeView view;
     private static final Deque<RecipeView> BACK = new ArrayDeque<>();
 
@@ -70,6 +70,11 @@ final class RecipesPage extends ThingPage {
     RecipesPage(LedgerScreen book) { super(book); }
 
     static boolean any() { return view != null; }
+
+    static void disconnected() {
+        view = null;
+        BACK.clear();
+    }
 
     void show(RecipeView v) {
         if (view != null && view.empty()) view = null;

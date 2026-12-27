@@ -18,6 +18,8 @@ final class Pack {
     final List<Path> reuse;
     final Consumer<String> status;
     private long remaining = 8192 * MIB;
+    // Local reuse runs sequentially before the download workers start.
+    private final byte[] copyBuffer = new byte[65536];
 
     Pack(Path game, Path cache, List<Path> reuse, Consumer<String> status) {
         this.game = game;
@@ -106,7 +108,7 @@ final class Pack {
     }
 
     boolean reuse(Path out, String hash, long size, String algorithm, Path prior) throws IOException {
-        if (Files.exists(out)) throw new IOException("Duplicate " + out);
+        if (Files.exists(out, LinkOption.NOFOLLOW_LINKS)) throw new IOException("Duplicate " + out);
         Path cached = cache.resolve(hash);
         if (Files.isSymbolicLink(cache)) throw new IOException("Linked cache directory");
         var candidates = new LinkedHashSet<Path>();
@@ -114,12 +116,22 @@ final class Pack {
         if (prior!=null) candidates.add(prior);
         for (Path source : reuse) candidates.add(source.resolve(game.relativize(out)));
         for (Path copy : candidates) {
-            if (Files.isRegularFile(copy,LinkOption.NOFOLLOW_LINKS) && Files.size(copy)==size && sha(copy,algorithm).equals(hash)) {
-                Files.copy(copy,out);
-                if (!sha(out,algorithm).equals(hash)) throw new IOException("File changed during copy");
+            if (!Files.isRegularFile(copy, LinkOption.NOFOLLOW_LINKS) || Files.size(copy) != size) continue;
+            // The destination is still private staging. Verify exactly what landed there, avoiding a
+            // second full read of every old instance. No file is shared between published versions.
+            try (var source = Files.newInputStream(copy, LinkOption.NOFOLLOW_LINKS);
+                 var dest = Files.newOutputStream(out, StandardOpenOption.CREATE_NEW)) {
+                long left = size;
+                for (int n; (n = source.read(copyBuffer)) != -1;) {
+                    if ((left -= n) < 0) throw new IOException("File grew during copy");
+                    dest.write(copyBuffer, 0, n);
+                }
+            }
+            if (Files.size(out) == size && sha(out, algorithm).equals(hash)) {
                 if (copy.equals(cached)) consumed.add(copy);
                 return true;
             }
+            Files.delete(out); // A stale cache file can have the right length. Try the next source.
         }
         return false;
     }
