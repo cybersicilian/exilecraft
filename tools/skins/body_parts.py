@@ -418,7 +418,7 @@ SPECIES: dict[str, dict[str, tuple[str, ...]]] = {
         "swept": ("drakekin", "fellborn", "kobold", "coilkin"), "curved": ("fellborn", "cinderborn", "gravewoken", "endling"),
         "antlers": ("mosskin", "torfolk", "duskfolk", "umvuthana"), "brow_spikes": ("drakekin", "kobold", "deep_one", "coilkin"),
         "crest": ("drakekin", "kobold", "marshling", "tidekin", "deep_one", "aerieborn", "coilkin"),
-        "crystal": ("shardborn", "graven", "starborn"), "antennae": ("myrmid", "endling"),
+        "crystal": ("shardborn", "graven", "starborn"), "antennae": ("myrmid", "endling", "crustfolk"),
         "embers": ("cinderborn", "smokeborn"), "sprouts": ("mosskin", "umvuthana"),
     },
     "tail": {
@@ -432,6 +432,6 @@ SPECIES: dict[str, dict[str, tuple[str, ...]]] = {
         "spines": ("drakekin", "kobold", "deep_one", "coilkin", "piglin"), "fin": ("tidekin", "deep_one", "marshling", "coilkin"),
         "mushrooms": ("mosskin", "marshling", "fenhulk", "barrowkin", "sporeling"), "moss": ("mosskin", "torfolk", "graven", "fenhulk", "barrowkin"),
         "crystals": ("shardborn", "graven", "cinderborn"), "boiler": ("wrought",), "wrappings": ("barrowkin", "gravewoken"),
-        "shell": ("myrmid", "marshling", "tidekin", "shellback"), "tentacles": ("mantlefolk", "endling"),
+        "shell": ("myrmid", "marshling", "tidekin", "shellback", "crustfolk"), "tentacles": ("mantlefolk", "endling"),
     },
 }

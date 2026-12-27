@@ -51,6 +51,7 @@ FORMS = {
     "coilkin": _form((.9, .95, 1.05), (.9, 1.15, .85), (.8, 1.1, .8), (.9, .87, 1), HAIR, legless=True, face="muzzle", hide="diamonds", tail="coil"),
     "drakekin": _form((1.05, 1, 1.15), (1.15, 1, 1.15), (1.1, 1.05, 1.1), (1.1, .95, 1.1), HAIR, horns="swept", face="long_muzzle", hide="plates", tail="lizard", back="spines"),
     "mantlefolk": _form((1.25, 1.3, 1.3), (.95, .9, .9), (.8, 1.15, .8), (.9, .9, .9), HAIR, legless=True, face="tendrils", hide="suckers", back="tentacles", tail="mantle"),
+    "crustfolk": _form((1.2, 1, 1.15), (1.35, 1, 1.3), (1.3, 1, 1.3), (1.15, .95, 1.15), HAIR, horns="antennae", face="mandibles", hide="plates", back="shell"),
     "myrmid": _form((1.1, 1.05, 1.1), (.8, .95, .8), (.7, 1.15, .7), (.7, 1.03, .7), HAIR, horns="antennae", face="mandibles", hide="bands", back="shell"),
     "barrowkin": _form(ONE, (.85, 1, .75), (.7, 1.05, .7), (.75, 1, .75), HAIR, hide="bands", back="wrappings"),
     "gravewoken": _form(ONE, (.92, .98, .85), (.8, 1.2, .8), (.85, 1, .85), ears="bat", face="fangs", glow="#363c36"),
