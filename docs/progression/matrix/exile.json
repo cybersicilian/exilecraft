@@ -47,7 +47,8 @@
             {"from": "expandeddelight:crops", "via": "material", "what": "cinnamon (#c:dusts/cinnamon) in cola and butterbeer; cinnamon wood has its crate"},
             {"from": "fruitsdelight:orchard", "via": "material", "what": "its fruit in the food table; a sheared leaf is the scion that grafts each species' seed (exile_core:<fruit>_seed)"},
             {"from": "dustydecorations:props", "via": "material", "what": "its bratwurst links, raw, smoked and in a hot dog (the pack's one sausage link)"},
-            {"from": "mobs_of_mythology:mobs", "via": "drop", "what": "chupacabra meat"}
+            {"from": "mobs_of_mythology:mobs", "via": "drop", "what": "chupacabra meat"},
+            {"from": "exile_wilderness:deep_line", "via": "drop", "what": "Biome-specific fish caught by retrieving a baited line."}
           ]},
         "fire": {"name": "Fire and heat levels", "pillar": "make", "act": 0,
           "role": "One heat ladder (Fire, Hot, Blazing, Starfire) and one fuel table that every furnace, kiln, burner and boiler reads.",
@@ -238,7 +239,8 @@
           "role": "Washes raw ore with gas (#2340): a formed plant's drum takes raw ore and oxygen and gives three of its metal; at its Act 7 grade, hydrochloric acid gives four. Default placement, Ian may overrule (DESIGN-CALLS, #3390).",
           "takes": [
             {"from": "exile_core:stations", "via": "gate", "what": "the engineering bench"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 38"}
+            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 38"},
+            {"from": "oritech:deep_drill", "via": "material", "what": "Bedrock nodes provide a later source of raw ore.", "optional": true}
           ]},
         "dissolving_plant": {"name": "Dissolving plant", "pillar": "make", "act": 9,
           "role": "Dissolves the Moon's wolframite and bauxite in hydrochloric acid into tungsten powder and aluminium dust (#2343): a formed acid tank, washer and crystallizer column. Default placement, Ian may overrule (DESIGN-CALLS, #3390).",
@@ -268,7 +270,8 @@
             {"from": "exile_core:home", "via": "hook", "what": "rooms"},
             {"from": "exile_core:stockpiles", "via": "hook", "what": "the town's stores"},
             {"from": "exile_frontier:residents", "via": "hook", "what": "town folk move in and work"},
-            {"from": "dustydecorations:nautilus_golem", "via": "hook", "what": "with a charged Resonance cell it guards a harbour: 5 Safety in the town it stands in (automata/guard tag, docs/automata.md)"}
+            {"from": "dustydecorations:nautilus_golem", "via": "hook", "what": "with a charged Resonance cell it guards a harbour: 5 Safety in the town it stands in (automata/guard tag, docs/automata.md)"},
+            {"from": "exile_command:town_growth", "via": "hook", "what": "Completed construction stages place buildings in the settlement."}
           ]},
         "market": {"name": "Market and the four coins", "pillar": "settle", "act": 0,
           "role": "Garnet, topaz, sapphire and diamond beads with prices from supply and need; coins only come from loot, drops, trade and bounties.",
@@ -471,7 +474,8 @@
             {"from": "exile_frontier:bosses", "via": "material", "what": "bellbronze, scorchsteel and cinderite, the boss metals"},
             {"from": "chemlib:elements", "via": "material", "what": "lithium and titanium"},
             {"from": "botania:materials", "via": "material", "what": "manasteel, elementium, terrasteel and Gaia ingots (Acts 4-8)", "optional": true},
-            {"from": "rocketnautics:alloy", "via": "material", "what": "titanium alloy (Act 9)", "optional": true}
+            {"from": "rocketnautics:alloy", "via": "material", "what": "titanium alloy (Act 9)", "optional": true},
+            {"from": "exile_core:gas_wash_plant", "via": "material", "what": "Washed metals can enter the melt alongside metals from other processing routes.", "optional": true}
           ]}
       }
     },

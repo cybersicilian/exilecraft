@@ -38430,6 +38430,10 @@
       "required": false
     },
     {
+      "id": "irons_spellbooks:template_open_spell_book_model",
+      "required": false
+    },
+    {
       "id": "irons_spellbooks:template_spell_book_model",
       "required": false
     },

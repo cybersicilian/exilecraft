@@ -81,7 +81,7 @@
           "takes": [
             {"from": "complicated_bees:bees", "via": "part", "what": "princesses and drones"},
             {"from": "complicated_bees:products", "via": "part", "what": "propolis and royal jelly for upgrades and frames"},
-            {"from": "chemlib:elements", "via": "part", "what": "silver (stand-in for the Royal Comb)"},
+            {"from": "exile_frontier:bosses", "via": "drop", "what": "The Thrummother drops the Royal Comb needed for the apiary."},
             {"from": "create:processing", "via": "part", "what": "brass for the analyzer"},
             {"from": "exile_core:stations", "via": "gate", "what": "exile:carpentry_bench, engineering bench"}
           ]},
@@ -90,7 +90,7 @@
           "takes": [
             {"from": "complicated_bees:apiary", "via": "part", "what": "queens and honeyed planks"},
             {"from": "complicated_bees:products", "via": "part", "what": "beeswax, royal jelly and pollen for the panels"},
-            {"from": "alloyed", "via": "part", "what": "bronze plates"},
+            {"from": "alloyed:alloys", "via": "material", "what": "The rain shield takes #c:plates/bronze."},
             {"from": "createaddition:power", "via": "power", "what": "FE for the energy cell"},
             {"from": "exile_core:skills", "via": "gate", "what": "Farming, Engineering"}
           ]},

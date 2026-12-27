@@ -6360,6 +6360,11 @@
       "id": "deeperdarker:yellow_sculk_transmitter_linked",
       "act": -1,
       "change": "cut"
+    },
+    {
+      "id": "exile_wilderness:warren_chitin",
+      "act": 5,
+      "change": "keep"
     }
   ]
 }

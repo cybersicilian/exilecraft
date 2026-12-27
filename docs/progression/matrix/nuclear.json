@@ -1,0 +1,16 @@
+{
+  "family": "nuclear",
+  "mods": {
+    "hbm": {
+      "name": "HBM's Nuclear Tech",
+      "subsystems": {
+        "fuel": {"name": "Uranium processing", "pillar": "make", "act": 8,
+          "role": "Leach uranium, roast yellowcake and enrich uranium hexafluoride in a centrifuge.",
+          "takes": [
+            {"from": "exile_core:chemistry", "via": "gate", "what": "Chemistry 55 for yellowcake"},
+            {"from": "oritech:atomic", "via": "host", "what": "Centrifuge for enrichment"}
+          ]}
+      }
+    }
+  }
+}

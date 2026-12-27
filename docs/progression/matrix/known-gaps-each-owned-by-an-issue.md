@@ -29,25 +29,29 @@ Recipe links (3 or more recipes) between two placed mods that the matrix doesn't
 | pamhc2foodcore | rusticdelight | 25 | `rusticdelight:batter`, `rusticdelight:fried_chicken` |
 | pamhc2foodextended | garnished | 25 | `#c:crops/almond`, `#c:crops/cashew`, `#c:crops/chestnut`, `#c:crops/pecan` |
 | pamhc2foodextended | create | 22 | `create:bar_of_chocolate` |
+| create_submarine | create | 20 | `create:andesite_alloy`, `create:andesite_casing`, `create:brass_sheet`, `create:copper_nugget` |
 | exile_core | ae2 | 19 | `#c:gems/certus_quartz`, `#c:silicon`, `ae2:charged_certus_quartz_crystal`, `ae2:engineering_processor` |
 | create | goety | 18 | `goety:chorus_slab`, `goety:corrupt_chorus_slab`, `goety:haunted_slab`, `goety:marsh_slab` |
 | exile_core | exile_frontier | 18 | `#c:ores/prismium`, `#c:ores/pyrrhium`, `#c:ores/tensium`, `#c:raw_materials/prismium` |
 | exile_wilderness | create | 18 | `#c:ingots/brass`, `create:cut_asurine_bricks`, `create:cut_crimsite_bricks`, `create:cut_ochrum_bricks` |
 | pamhc2foodcore | pamhc2foodextended | 15 | `#c:cookingoil` |
+| hbm | chemlib | 14 | `#c:dusts/boron`, `#c:dusts/graphite`, `#c:ingots/beryllium`, `#c:ingots/platinum` |
+| exile_core | undergarden | 13 | `undergarden:grongle_planks`, `undergarden:rogdorium`, `undergarden:smogstem_planks`, `undergarden:wigglewood_planks` |
 | pamhc2foodcore | create_confectionery | 13 | `create_confectionery:caramel`, `create_confectionery:cocoa_powder`, `create_confectionery:marshmallow` |
-| exile_core | undergarden | 12 | `undergarden:grongle_planks`, `undergarden:smogstem_planks`, `undergarden:wigglewood_planks` |
 | pamhc2foodextended | brewery | 12 | `brewery:mashed_potatoes`, `brewery:sausage` |
 | exile_core | astikorcartsredux | 11 | `astikorcartsredux:wheel` |
 | createcafe | pamhc2trees | 10 | `#c:fruits/apricot`, `#c:fruits/dragonfruit`, `#c:fruits/gooseberry`, `#c:fruits/grapefruit` |
 | pamhc2foodextended | create_confectionery | 10 | `create_confectionery:caramel`, `create_confectionery:cocoa_powder`, `create_confectionery:marshmallow` |
 | create | undergarden | 9 | `undergarden:grongle_slab`, `undergarden:smogstem_slab`, `undergarden:wigglewood_slab` |
 | farmersdelight | kaleidoscope_cookery | 9 | `kaleidoscope_cookery:stuffed_dough_food` |
+| exile_tinkers | draconicevolution | 9 | `#c:ingots/draconium`, `draconicevolution:awakened_core`, `draconicevolution:awakened_draconium_ingot`, `draconicevolution:chaos_shard` |
 | exile_core | satiscraftory | 9 | `#c:screws` |
 | pamhc2foodextended | alexsmobs | 9 | `#c:crops/banana`, `#c:fruits/banana` |
 | create | satiscraftory | 8 | `#c:screws` |
 | exile_tinkers | quark | 8 | `quark:black_corundum_cluster`, `quark:blue_corundum_cluster`, `quark:green_corundum_cluster`, `quark:indigo_corundum_cluster` |
 | exile_core | ars_nouveau | 8 | `ars_nouveau:air_essence`, `ars_nouveau:archwood_planks`, `ars_nouveau:glyph_dispel`, `ars_nouveau:green_archwood_log` |
 | create | garnished | 7 | `garnished:nut_slab`, `garnished:sepia_slab`, `garnished:torrid_blend` |
+| hbm | create | 7 | `create:deployer`, `create:mechanical_piston`, `create:stockpile_switch` |
 | not_enough_glyphs | exile_core | 7 | `exile_core:timer_1s` |
 | pamhc2foodcore | farmersdelight | 7 | `farmersdelight:melon_juice`, `farmersdelight:minced_beef` |
 | pamhc2foodextended | spawn | 7 | `#c:crops/date`, `#c:fruits/date` |
@@ -60,6 +64,7 @@ Recipe links (3 or more recipes) between two placed mods that the matrix doesn't
 | exile_tinkers | exile_wilderness | 5 | `#c:ingots/enderite`, `exile_wilderness:gorgon_eye`, `exile_wilderness:hoplite_spearhead`, `exile_wilderness:larvikite_core` |
 | exile_tinkers | irons_spellbooks | 5 | `#c:ingots/pyrium`, `irons_spellbooks:divine_pearl`, `irons_spellbooks:lightning_bottle` |
 | exile_core | rocketnautics | 5 | `rocketnautics:lunar_regolith`, `rocketnautics:titanium_alloy`, `rocketnautics:titanium_alloy_sheet` |
+| create_high_seas | create | 5 | `create:copycat_panel`, `create:iron_sheet`, `create:propeller`, `create:shaft` |
 | exile_frontier | tconstruct | 5 | `#c:ingots/cobalt`, `tconstruct:ender_slime_crystal`, `tconstruct:seared_brick`, `tconstruct:sky_congealed_slime` |
 | exile_frontier | create | 5 | `#c:ingots/brass`, `#c:plates/brass`, `create:nozzle`, `create:precision_mechanism` |
 | pamhc2foodcore | bakery | 5 | `bakery:toast` |
@@ -92,8 +97,10 @@ Recipe links (3 or more recipes) between two placed mods that the matrix doesn't
 | chemlib | exile_core | 3 | `exile_core:alum`, `exile_core:beryl_crystal`, `exile_core:raw_tin_block` |
 | chemlib | oritech | 3 | `oritech:copper_gem`, `oritech:iron_gem`, `oritech:nickel_gem` |
 | exile_core | irons_spellbooks | 3 | `#irons_spellbooks:blood_focus`, `irons_spellbooks:legendary_ink` |
+| create_submarine | simulated | 3 | `simulated:gyroscopic_mechanism`, `simulated:rope_coupling`, `simulated:spring` |
 | createcafe | pamhc2crops | 3 | `#c:fruits/blackberry`, `#c:fruits/raspberry` |
 | dustydecorations | farmersdelight | 3 | `farmersdelight:canvas` |
+| exile_frontier | exile_wilderness | 3 | `#c:glass_blocks/crystal`, `#c:ingots/enderite` |
 | goety | tconstruct | 3 | `tconstruct:tinkers_anvil` |
 | wok_and_bowl | naturalist | 3 | `naturalist:bushmeat`, `naturalist:mammoth_meat`, `naturalist:venison` |
 | pamhc2crops | createcafe | 3 | `#c:crops/cassava` |
@@ -120,6 +127,8 @@ Recipe links (3 or more recipes) between two placed mods that the matrix doesn't
 | `betterstrongholds` | bosses | Left the pack with strongholds (Ian, 2026-12-01: ditch strongholds); the Sealed Gate, built by Exile Wilderness, holds the End portal and the stronghold's chests. |
 | `betterwitchhuts` | bosses | All content cut: its structure set is off (frequency 0 in Exile Wilderness), replaced by the hedge hut (#157); the jar leaves the roster once the rebuild passes the tour. |
 | `blueprint` | nature | Library for Autumnity (Team Abnormals): its modded biome slices place Autumnity's biomes; its one block, the template chest, is technical and hidden. |
+| `brandonscore` | endgame | Library for Draconic Evolution. |
+| `codechickenlib` | endgame | Shared library for mod integrations. |
 | `codxlib` | fauna | Library for Alex's Mobs. |
 | `coroutil` | nature | Library for Weather, Storms & Tornadoes. |
 | `cosycritters` | fauna | Client only: ambient particles (birds, moths, tiny spiders), no items, mobs or recipes. Its tells are in the ledger's mechanic rows (docs/progression/design-calls-mod-wave-1201-b.md). |
@@ -164,6 +173,7 @@ Recipe links (3 or more recipes) between two placed mods that the matrix doesn't
 | `lithostitched` | bosses | World generation library; no content. |
 | `mantle` | gear | Neo Mantle: library for Neo Tinkers'; no content. |
 | `manure` | nature | Not in the pack: Serilum's Manure is not installed (only its library, Collective, names the item in its bundled lang). Livestock manure is Exile Core's night soil (exile_core:body). |
+| `mcendgame` | endgame | Fabric mod absent from the pack. Haunts supply its role. |
 | `mechanicals` | create-core | Library (Mechanicals Lib) for Create Mechanical Extruder; its one item is hidden. |
 | `mint_lib` | fishing | library for Better Fishtanks |
 | `modonomicon` | vitae | Library for Neo Vitae's guide book (Scriptura Vitae); the book stays until the Ledger holds it. |

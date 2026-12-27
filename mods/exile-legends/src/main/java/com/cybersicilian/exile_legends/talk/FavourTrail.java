@@ -1,5 +1,8 @@
 package com.cybersicilian.exile_legends.talk;
 
+import com.cybersicilian.exile_core.cue.Cue;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import com.cybersicilian.exile.rules.ask.Ask;
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_commons.world.TownspersonEntity;
@@ -93,7 +96,8 @@ final class FavourTrail implements Asks.Source {
         FavourBook book = data.book(Characters.id(player));
         if (!player.isAlive() || player.isSpectator() || !book.advance(step)) return false;
         data.setDirty();
-        player.displayClientMessage(objective(player, book.active()), true);
+        // The new objective is already tracked in the Ledger.
+        player.playNotifySound(SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.8F, 1.2F);
         return true;
     }
 

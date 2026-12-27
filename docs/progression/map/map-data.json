@@ -2804,8 +2804,8 @@
     },
     {
      "to": "garnished:kitchen",
-     "via": "part",
-     "what": "salt (#c:dusts/sodium_chloride)"
+     "via": "material",
+     "what": "Sodium chloride dust supplies #c:dusts/salt for salad and almond cheese."
     },
     {
      "to": "expandeddelight:pantry",
@@ -2931,11 +2931,6 @@
      "to": "create_mechanical_extruder:extruder",
      "via": "material",
      "what": "nickel (hot-working dies)"
-    },
-    {
-     "to": "complicated_bees:apiary",
-     "via": "part",
-     "what": "silver (stand-in for the Royal Comb)"
     },
     {
      "to": "exposure:photography",
@@ -5299,6 +5294,11 @@
      "to": "irons_spellbooks:scribing",
      "via": "gate",
      "what": "common ink is iron-gall ink made in the leaching tub at the Chemist's bench (#1124)"
+    },
+    {
+     "to": "hbm:fuel",
+     "via": "gate",
+     "what": "Chemistry 55 for yellowcake"
     }
    ]
   },
@@ -5704,6 +5704,13 @@
      "from": "mobs_of_mythology:mobs",
      "via": "drop",
      "what": "chupacabra meat",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_wilderness:deep_line",
+     "via": "drop",
+     "what": "Biome-specific fish caught by retrieving a baited line.",
      "known": true,
      "optional": false
     }
@@ -7149,6 +7156,21 @@
      "to": "via_romana:roads",
      "via": "gate",
      "what": "Exploration 5"
+    },
+    {
+     "to": "create_high_seas:hulls",
+     "via": "gate",
+     "what": "Engineering 30"
+    },
+    {
+     "to": "create_abyss:ocean",
+     "via": "gate",
+     "what": "Engineering 38 opens deep exploration."
+    },
+    {
+     "to": "create_submarine:diving",
+     "via": "gate",
+     "what": "Engineering 38"
     },
     {
      "to": "neovitae:blood",
@@ -8690,8 +8712,8 @@
     },
     {
      "to": "garnished:kitchen",
-     "via": "part",
-     "what": "peanuts, garnished and in the shining dish"
+     "via": "material",
+     "what": "Peanuts for #c:crops/peanut and the shining dish."
     },
     {
      "to": "expandeddelight:pantry",
@@ -17578,7 +17600,13 @@
      "optional": false
     }
    ],
-   "feeds": []
+   "feeds": [
+    {
+     "to": "exile_commons:towns",
+     "via": "hook",
+     "what": "Completed construction stages place buildings in the settlement."
+    }
+   ]
   },
   {
    "id": "exile_commons:towns",
@@ -17616,6 +17644,13 @@
      "from": "dustydecorations:nautilus_golem",
      "via": "hook",
      "what": "with a charged Resonance cell it guards a harbour: 5 Safety in the town it stands in (automata/guard tag, docs/automata.md)",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_command:town_growth",
+     "via": "hook",
+     "what": "Completed construction stages place buildings in the settlement.",
      "known": true,
      "optional": false
     }
@@ -17906,6 +17941,11 @@
      "what": "alloying opens with the Foundry Keeper (hook 6)"
     },
     {
+     "to": "complicated_bees:apiary",
+     "via": "drop",
+     "what": "The Thrummother drops the Royal Comb needed for the apiary."
+    },
+    {
      "to": "sophisticatedbackpacks:backpacks",
      "via": "drop",
      "what": "the Tuned Core (Act 1) and the Keeper's Crucible (Act 4) in the first two tiers"
@@ -18128,6 +18168,13 @@
      "what": "titanium alloy (Act 9)",
      "known": true,
      "optional": true
+    },
+    {
+     "from": "exile_core:gas_wash_plant",
+     "via": "material",
+     "what": "Washed metals can enter the melt alongside metals from other processing routes.",
+     "known": true,
+     "optional": true
     }
    ],
    "feeds": [
@@ -18164,7 +18211,13 @@
      "optional": false
     }
    ],
-   "feeds": []
+   "feeds": [
+    {
+     "to": "exile_core:food",
+     "via": "drop",
+     "what": "Biome-specific fish caught by retrieving a baited line."
+    }
+   ]
   },
   {
    "id": "exile_wilderness:ores",
@@ -19913,6 +19966,11 @@
      "what": "TFMG lead and nickel ores crushed into Create's crushed ores"
     },
     {
+     "to": "createaddition:power",
+     "via": "part",
+     "what": "Magnets for the alternator and electric motor"
+    },
+    {
      "to": "createdieselgenerators:burner",
      "via": "part",
      "what": "a fireproof brick and a cast-iron body in the liquid-fuel burner"
@@ -20381,9 +20439,9 @@
      "optional": false
     },
     {
-     "from": "chemlib:elements",
-     "via": "part",
-     "what": "silver (stand-in for the Royal Comb)",
+     "from": "exile_frontier:bosses",
+     "via": "drop",
+     "what": "The Thrummother drops the Royal Comb needed for the apiary.",
      "known": true,
      "optional": false
     },
@@ -21592,11 +21650,6 @@
      "to": "legendary_monsters:side_bosses",
      "via": "part",
      "what": "scarlet neodymium in the eyes of magma and moss (Act 3)"
-    },
-    {
-     "to": "createaddition:power",
-     "via": "part",
-     "what": "scarlet and azure neodymium ingots: the magnets of the alternator and electric motor (material roles C6, #404)"
     }
    ]
   },
@@ -21776,8 +21829,8 @@
     },
     {
      "to": "complicated_bees:mellarium",
-     "via": "part",
-     "what": "bronze plates"
+     "via": "material",
+     "what": "The rain shield takes #c:plates/bronze."
     },
     {
      "to": "mysticalagriculture:resource_crops",
@@ -22741,8 +22794,8 @@
     },
     {
      "from": "alloyed:alloys",
-     "via": "part",
-     "what": "bronze plates",
+     "via": "material",
+     "what": "The rain shield takes #c:plates/bronze.",
      "known": true,
      "optional": false
     },
@@ -23198,9 +23251,9 @@
      "optional": false
     },
     {
-     "from": "alexscaves:tech",
+     "from": "tfmg:industry",
      "via": "part",
-     "what": "scarlet and azure neodymium ingots: the magnets of the alternator and electric motor (material roles C6, #404)",
+     "what": "Magnets for the alternator and electric motor",
      "known": true,
      "optional": false
     },
@@ -24013,8 +24066,8 @@
     },
     {
      "from": "chemlib:elements",
-     "via": "part",
-     "what": "salt (#c:dusts/sodium_chloride)",
+     "via": "material",
+     "what": "Sodium chloride dust supplies #c:dusts/salt for salad and almond cheese.",
      "known": true,
      "optional": false
     },
@@ -24048,8 +24101,8 @@
     },
     {
      "from": "expandeddelight:crops",
-     "via": "part",
-     "what": "peanuts, garnished and in the shining dish",
+     "via": "material",
+     "what": "Peanuts for #c:crops/peanut and the shining dish.",
      "known": true,
      "optional": false
     }
@@ -26939,6 +26992,27 @@
    "feeds": []
   },
   {
+   "id": "create_high_seas:hulls",
+   "family": "vehicles",
+   "mod": "create_high_seas",
+   "modName": "Create High Seas",
+   "name": "Marine rigging",
+   "pillar": "move",
+   "act": 5,
+   "role": "Build heavy hulls and rigging for surface travel.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "exile_core:skills",
+     "via": "gate",
+     "what": "Engineering 30",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": []
+  },
+  {
    "id": "create_train_parts:train_parts",
    "family": "vehicles",
    "mod": "create_train_parts",
@@ -27820,6 +27894,61 @@
    ]
   },
   {
+   "id": "create_abyss:ocean",
+   "family": "vehicles",
+   "mod": "create_abyss",
+   "modName": "Create Abyss",
+   "name": "Abyssal ocean",
+   "pillar": "explore",
+   "act": 6,
+   "role": "Deep marine habitats provide sites for exploration.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "exile_core:skills",
+     "via": "gate",
+     "what": "Engineering 38 opens deep exploration.",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": [
+    {
+     "to": "create_submarine:diving",
+     "via": "place",
+     "what": "Submerged terrain"
+    }
+   ]
+  },
+  {
+   "id": "create_submarine:diving",
+   "family": "vehicles",
+   "mod": "create_submarine",
+   "modName": "Create Submarine",
+   "name": "Submarines",
+   "pillar": "move",
+   "act": 6,
+   "role": "Use ballast, sealed hatches and steel hulls for controlled dives.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "create_abyss:ocean",
+     "via": "place",
+     "what": "Submerged terrain",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:skills",
+     "via": "gate",
+     "what": "Engineering 38",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": []
+  },
+  {
    "id": "create_things_and_misc:sculk_gadgets",
    "family": "create-core",
    "mod": "create_things_and_misc",
@@ -27913,9 +28042,22 @@
      "what": "Engineering 38",
      "known": true,
      "optional": false
+    },
+    {
+     "from": "oritech:deep_drill",
+     "via": "material",
+     "what": "Bedrock nodes provide a later source of raw ore.",
+     "known": true,
+     "optional": true
     }
    ],
-   "feeds": []
+   "feeds": [
+    {
+     "to": "exile_tinkers:molten",
+     "via": "material",
+     "what": "Washed metals can enter the melt alongside metals from other processing routes."
+    }
+   ]
   },
   {
    "id": "immersiveengineering:excavation",
@@ -28111,6 +28253,11 @@
      "to": "botania:gaia",
      "via": "drop",
      "what": "a Nether Star for the beacon"
+    },
+    {
+     "to": "draconicevolution:fusion",
+     "via": "drop",
+     "what": "Dragon hearts"
     },
     {
      "to": "exile_frontier:starwake",
@@ -28869,7 +29016,13 @@
      "optional": true
     }
    ],
-   "feeds": []
+   "feeds": [
+    {
+     "to": "oritech:machines",
+     "via": "material",
+     "what": "A laser cuts silicon into wafers for machine components."
+    }
+   ]
   },
   {
    "id": "extendedae:addons",
@@ -29378,6 +29531,27 @@
      "what": "graphite electrodes in the foundry",
      "known": true,
      "optional": false
+    },
+    {
+     "from": "exile_core:beam_work",
+     "via": "material",
+     "what": "A laser cuts silicon into wafers for machine components.",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "oritech:deep_drill",
+     "via": "material",
+     "what": "Raw ores from bedrock nodes supplement mined ore for processing.",
+     "known": true,
+     "optional": true
+    },
+    {
+     "from": "exile_core:fusion_reactor",
+     "via": "power",
+     "what": "Fusion supplies FE for powered machines after ignition.",
+     "known": true,
+     "optional": true
     }
    ],
    "feeds": [
@@ -30182,6 +30356,40 @@
    ]
   },
   {
+   "id": "draconicevolution:fusion",
+   "family": "endgame",
+   "mod": "draconicevolution",
+   "modName": "Draconic Evolution",
+   "name": "Draconium and fusion crafting",
+   "pillar": "make",
+   "act": 8,
+   "role": "Process End draconium and use dragon hearts to awaken it for later fusion recipes.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "minecraft:end",
+     "via": "place",
+     "what": "End draconium ore",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "minecraft:bosses",
+     "via": "drop",
+     "what": "Dragon hearts",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": [
+    {
+     "to": "avaritia:extreme",
+     "via": "material",
+     "what": "Awakened draconium blocks in the Extreme table"
+    }
+   ]
+  },
+  {
    "id": "exile_frontier:starwake",
    "family": "exile",
    "mod": "exile_frontier",
@@ -30208,6 +30416,40 @@
     }
    ],
    "feeds": []
+  },
+  {
+   "id": "hbm:fuel",
+   "family": "nuclear",
+   "mod": "hbm",
+   "modName": "HBM's Nuclear Tech",
+   "name": "Uranium processing",
+   "pillar": "make",
+   "act": 8,
+   "role": "Leach uranium, roast yellowcake and enrich uranium hexafluoride in a centrifuge.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "exile_core:chemistry",
+     "via": "gate",
+     "what": "Chemistry 55 for yellowcake",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "oritech:atomic",
+     "via": "host",
+     "what": "Centrifuge for enrichment",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": [
+    {
+     "to": "oritech:atomic",
+     "via": "fluid",
+     "what": "Uranium hexafluoride for isotope separation."
+    }
+   ]
   },
   {
    "id": "irons_spellbooks:portals",
@@ -30373,6 +30615,11 @@
      "what": "dragon's breath for ending (Act 8)"
     },
     {
+     "to": "draconicevolution:fusion",
+     "via": "place",
+     "what": "End draconium ore"
+    },
+    {
      "to": "alexsmobs:void_worm",
      "via": "place",
      "what": "in the End"
@@ -30483,6 +30730,13 @@
      "what": "the dubious container holds a CelesTech containment crystal (weave, #759)",
      "known": true,
      "optional": false
+    },
+    {
+     "from": "hbm:fuel",
+     "via": "fluid",
+     "what": "Uranium hexafluoride for isotope separation.",
+     "known": true,
+     "optional": false
     }
    ],
    "feeds": [
@@ -30510,6 +30764,11 @@
      "to": "irons_spellbooks:portals",
      "via": "material",
      "what": "prometheum (#c:ingots/prometheum) in the portal frame, by its non-locality role (C7)"
+    },
+    {
+     "to": "hbm:fuel",
+     "via": "host",
+     "what": "Centrifuge for enrichment"
     },
     {
      "to": "ae2:spatial",
@@ -30734,6 +30993,27 @@
    "feeds": []
   },
   {
+   "id": "avaritia:extreme",
+   "family": "endgame",
+   "mod": "avaritia",
+   "modName": "Re:Avaritia",
+   "name": "Extreme crafting",
+   "pillar": "make",
+   "act": 9,
+   "role": "Build the Extreme table and work Infinity into tools after the Recurrence.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "draconicevolution:fusion",
+     "via": "material",
+     "what": "Awakened draconium blocks in the Extreme table",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": []
+  },
+  {
    "id": "celestech:drones",
    "family": "late-tech",
    "mod": "celestech",
@@ -30946,7 +31226,13 @@
      "optional": false
     }
    ],
-   "feeds": []
+   "feeds": [
+    {
+     "to": "oritech:machines",
+     "via": "power",
+     "what": "Fusion supplies FE for powered machines after ignition."
+    }
+   ]
   },
   {
    "id": "exile_core:teleporter_pads",
@@ -31114,7 +31400,18 @@
      "optional": false
     }
    ],
-   "feeds": []
+   "feeds": [
+    {
+     "to": "exile_core:gas_wash_plant",
+     "via": "material",
+     "what": "Bedrock nodes provide a later source of raw ore."
+    },
+    {
+     "to": "oritech:machines",
+     "via": "material",
+     "what": "Raw ores from bedrock nodes supplement mined ore for processing."
+    }
+   ]
   },
   {
    "id": "rocketnautics:alloy",
@@ -33615,9 +33912,9 @@
  },
  "stats": {
   "matrix": {
-   "subsystems": 531,
-   "links": 1817,
-   "mods": 265
+   "subsystems": 537,
+   "links": 1834,
+   "mods": 271
   },
   "ledger": {
    "rows": 27095,

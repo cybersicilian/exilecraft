@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_legends.delve;
 
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_legends.delve.DelveQuestData.Quest;
 import com.mojang.brigadier.CommandDispatcher;
@@ -38,9 +39,8 @@ final class DelveReturn {
 
     static void offer(ServerPlayer player, Quest q) {
         UUID actor = Characters.id(player);
-        player.sendSystemMessage(Component.translatable("exile_legends.delve.return.prompt", q.siteName));
-        player.sendSystemMessage(choice("shared", q, actor).append(Component.literal("  "))
-                .append(choice("personal", q, actor)));
+        Cue.read(player, List.of(Component.translatable("exile_legends.delve.return.prompt", q.siteName),
+                choice("shared", q, actor), choice("personal", q, actor)));
     }
 
     static MutableComponent choice(String kind, Quest q, UUID actor) {
@@ -58,7 +58,7 @@ final class DelveReturn {
         Quest q = DelveQuestData.get(level.getServer()).of(site).orElse(null);
         if (!validChoice(q, Characters.id(player), actor, token)) return 0;
         List<Component> reply = account(q, site, Characters.id(player), shared);
-        for (Component line : reply) player.sendSystemMessage(line);
+        Cue.read(player, reply);
         return reply.isEmpty() ? 0 : 1;
     }
 

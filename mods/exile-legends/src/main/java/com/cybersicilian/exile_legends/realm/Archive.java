@@ -1,5 +1,8 @@
 package com.cybersicilian.exile_legends.realm;
 
+import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
+import net.minecraft.world.item.Items;
 import com.cybersicilian.exile.rules.artifact.ArtifactCard;
 import com.cybersicilian.exile.rules.realm.calc.Index;
 import com.cybersicilian.exile.rules.realm.calc.SiteNames;
@@ -117,7 +120,7 @@ public final class Archive {
         e.setCanceled(true);
         e.setCancellationResult(InteractionResult.SUCCESS);
         if (!stands(level, e.getPos())) {
-            p.displayClientMessage(Component.translatable("exile_legends.archive.small"), true);
+            Cue.want(p, e.getPos(), Items.BOOKSHELF);
             return;
         }
         READING.put(p.getUUID(), GlobalPos.of(level.dimension(), e.getPos().immutable()));
@@ -140,7 +143,7 @@ public final class Archive {
         if (at == null || at.dimension() != p.level().dimension()
                 || at.pos().distSqr(p.blockPosition()) > REACH * REACH || !stands(p.serverLevel(), at.pos())) {
             READING.remove(p.getUUID());
-            p.displayClientMessage(Component.translatable("exile_legends.archive.away"), true);
+            Cue.no(p, Why.PLACE);
             return 0;
         }
         return send(p, volume, entry) ? 1 : 0;
@@ -210,7 +213,7 @@ public final class Archive {
         pin.putLong("day", p.level().getDayTime() / 24_000L);
         places.put(key, pin);
         p.getPersistentData().put(LedgerPlaces.KEY, places);
-        p.displayClientMessage(Component.translatable("exile_legends.archive.marked", name), false);
+        Cue.show(p, Cue.hands(p), new net.minecraft.world.item.ItemStack(Items.FILLED_MAP));
     }
 
     private static Component head(String text) {

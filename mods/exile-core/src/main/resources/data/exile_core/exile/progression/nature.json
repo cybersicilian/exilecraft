@@ -12742,6 +12742,11 @@
       "station": "exile:masonry_table"
     },
     {
+      "id": "exile_wilderness:dead_lamp_polyp",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_wilderness:death_cap",
       "act": 0,
       "change": "keep"
@@ -13254,6 +13259,17 @@
       "level": 5
     },
     {
+      "id": "exile_wilderness:hold_frame",
+      "act": 0,
+      "change": "keep",
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_wilderness:hold_shell",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_wilderness:hoplite_spawn_egg",
       "act": 0,
       "change": "hide"
@@ -13279,6 +13295,11 @@
     {
       "id": "exile_wilderness:kitegrass",
       "act": 4,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:lamp_polyp",
+      "act": 0,
       "change": "keep"
     },
     {

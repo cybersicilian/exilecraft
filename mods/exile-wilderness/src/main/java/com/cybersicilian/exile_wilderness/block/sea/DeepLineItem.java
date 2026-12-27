@@ -1,5 +1,10 @@
 package com.cybersicilian.exile_wilderness.block.sea;
 
+import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.item.Items;
 import com.cybersicilian.exile_core.fishing.NightLines;
 import com.cybersicilian.exile_core.skills.Fishing;
 import com.cybersicilian.exile_wilderness.world.sea.Fathom;
@@ -44,6 +49,11 @@ public final class DeepLineItem extends Item {
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
         lines.add(Component.translatable("item.exile_wilderness.deep_line.desc"));
+        CompoundTag state = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getCompound(STATE);
+        if (state.contains("biome")) {
+            lines.add(Component.translatable("item.exile_wilderness.deep_line.sounding",
+                    state.getInt("start") - state.getInt("y"), state.getInt("y"), Component.translatable(state.getString("biome"))));
+        }
     }
 
     @Override
@@ -158,13 +168,13 @@ public final class DeepLineItem extends Item {
         }
         state.putInt("y", y);
         state.putLong("since", here.getGameTime());
-        save(line, state);
         ServerLevel sample = sampleLevel(here, y);
         String biome = sample.getBiome(new BlockPos(x, y, z)).unwrapKey()
                 .map(key -> "biome." + key.location().getNamespace() + "." + key.location().getPath())
                 .orElse("item.exile_wilderness.deep_line.unknown");
-        player.displayClientMessage(Component.translatable("item.exile_wilderness.deep_line.sounding", start - y, y,
-                Component.translatable(biome)), true);
+        state.putString("biome", biome);
+        save(line, state);
+        Cue.glance(player, new BlockPos(x, start, z), Cue.Gauge.WATER, (start - y) / (double) MAX_LENGTH);
     }
 
     private static void collect(ServerLevel here, ServerPlayer player, InteractionHand hand, ItemStack line, CompoundTag state) {
@@ -197,6 +207,15 @@ public final class DeepLineItem extends Item {
         CustomData.update(DataComponents.CUSTOM_DATA, line, root -> root.remove(STATE));
     }
     private static void say(ServerPlayer player, String key) {
-        player.displayClientMessage(Component.translatable("item.exile_wilderness.deep_line." + key), true);
+        switch (key) {
+            case "deployed" -> player.playNotifySound(SoundEvents.FISHING_BOBBER_THROW, SoundSource.PLAYERS, 0.7F, 1F);
+            case "caught", "cancelled" -> player.playNotifySound(SoundEvents.FISHING_BOBBER_RETRIEVE,
+                    SoundSource.PLAYERS, 0.7F, key.equals("caught") ? 1.3F : 0.7F);
+            case "rod" -> Cue.want(player, Cue.hands(player), new ItemStack(Items.FISHING_ROD));
+            case "water" -> Cue.want(player, Cue.hands(player), new ItemStack(Items.WATER_BUCKET));
+            case "wait", "unloaded" -> Cue.no(player, Why.TIME);
+            case "empty" -> Cue.no(player, Why.EMPTY);
+            default -> Cue.no(player, Why.PLACE);
+        }
     }
 }

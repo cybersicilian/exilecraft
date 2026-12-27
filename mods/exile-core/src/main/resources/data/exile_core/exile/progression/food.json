@@ -8042,6 +8042,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:hay_driftlark_nest",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:hay_duckling_duck_nest",
       "act": 0,
       "change": "keep"
@@ -8063,6 +8068,11 @@
     },
     {
       "id": "exile_core:hay_friendsandfoes_penguin_nest",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:hay_gale_swift_nest",
       "act": 0,
       "change": "keep"
     },
@@ -8543,6 +8553,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:twig_driftlark_nest",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:twig_duckling_duck_nest",
       "act": 0,
       "change": "keep"
@@ -8564,6 +8579,11 @@
     },
     {
       "id": "exile_core:twig_friendsandfoes_penguin_nest",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:twig_gale_swift_nest",
       "act": 0,
       "change": "keep"
     },

@@ -1,0 +1,32 @@
+{
+  "family": "endgame",
+  "mods": {
+    "draconicevolution": {
+      "name": "Draconic Evolution",
+      "subsystems": {
+        "fusion": {"name": "Draconium and fusion crafting", "pillar": "make", "act": 8,
+          "role": "Process End draconium and use dragon hearts to awaken it for later fusion recipes.",
+          "takes": [
+            {"from": "minecraft:end", "via": "place", "what": "End draconium ore"},
+            {"from": "minecraft:bosses", "via": "drop", "what": "Dragon hearts"}
+          ]}
+      }
+    },
+    "avaritia": {
+      "name": "Re:Avaritia",
+      "subsystems": {
+        "extreme": {"name": "Extreme crafting", "pillar": "make", "act": 9,
+          "role": "Build the Extreme table and work Infinity into tools after the Recurrence.",
+          "leaf": "Finished Infinity tools and utility items.",
+          "takes": [
+            {"from": "draconicevolution:fusion", "via": "material", "what": "Awakened draconium blocks in the Extreme table"}
+          ]}
+      }
+    }
+  },
+  "excluded": {
+    "brandonscore": "Library for Draconic Evolution.",
+    "codechickenlib": "Shared library for mod integrations.",
+    "mcendgame": "Fabric mod absent from the pack. Haunts supply its role."
+  }
+}

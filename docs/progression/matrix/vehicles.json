@@ -404,6 +404,39 @@
             {"from": "exile_commons:road_tamper", "via": "hook", "what": "tamped tiles are path blocks, so a tamped road charts at full quality when walked with the charting map (#1465)"}
           ]}
       }
+    },
+    "create_high_seas": {
+      "name": "Create High Seas",
+      "subsystems": {
+        "hulls": {"name": "Marine rigging", "pillar": "move", "act": 5,
+          "role": "Build heavy hulls and rigging for surface travel.",
+          "leaf": "Surface transport is the result.",
+          "takes": [
+            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 30"}
+          ]}
+      }
+    },
+    "create_abyss": {
+      "name": "Create Abyss",
+      "subsystems": {
+        "ocean": {"name": "Abyssal ocean", "pillar": "explore", "act": 6,
+          "role": "Deep marine habitats provide sites for exploration.",
+          "takes": [
+            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 38 opens deep exploration."}
+          ]}
+      }
+    },
+    "create_submarine": {
+      "name": "Create Submarine",
+      "subsystems": {
+        "diving": {"name": "Submarines", "pillar": "move", "act": 6,
+          "role": "Use ballast, sealed hatches and steel hulls for controlled dives.",
+          "leaf": "Underwater travel and exploration.",
+          "takes": [
+            {"from": "create_abyss:ocean", "via": "place", "what": "Submerged terrain"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 38"}
+          ]}
+      }
     }
   },
   "excluded": {

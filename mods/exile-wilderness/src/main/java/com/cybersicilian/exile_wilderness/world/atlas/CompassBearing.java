@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_wilderness.world.atlas;
 
+import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.event.NicheActs;
 import com.cybersicilian.exile_core.progress.Acts;
 import com.cybersicilian.exile_core.skills.NavigationPerks;
@@ -117,7 +119,7 @@ public record CompassBearing(int choice) implements CustomPacketPayload {
         }
         kept.putBoolean(ISSUED, true);
         data.put(Player.PERSISTED_NBT_TAG, kept);
-        p.sendSystemMessage(text(dropped ? "dropped" : "gift"));
+        Cue.show(p, dropped ? p.position() : Cue.hands(p), new ItemStack(compass));
     }
 
     private void take(ServerPlayer p) {
@@ -127,22 +129,22 @@ public record CompassBearing(int choice) implements CustomPacketPayload {
         p.getCooldowns().addCooldown(compass, 40);
         ServerLevel level = p.serverLevel();
         if (level.dimension() != Level.OVERWORLD) {
-            p.displayClientMessage(text("overworld"), true);
+            Cue.no(p, Why.PLACE);
             return;
         }
         Target target = Target.values()[choice];
         Optional<Reading> reading = find(level, p.blockPosition(), target);
         if (reading.isEmpty()) {
-            p.sendSystemMessage(text("missing", target.label()));
+            Cue.no(p, Why.EMPTY);
             return;
         }
         Reading hit = reading.get();
         int distance = (int) Math.round(Math.sqrt(distanceSquared(p.blockPosition(), hit.at())));
         NavigationPerks.lead(p, hit.at(), DURATION);
         Component direction = distance < 4 ? text("here") : text("follow", distance);
-        p.sendSystemMessage(target.ore()
+        Cue.read(p, List.of(target.ore()
                 ? text("ground", target.label(), direction, hit.deposit().minY(), hit.deposit().maxY())
-                : text("biome", target.label(), direction));
+                : text("biome", target.label(), direction)));
     }
 
     record Reading(BlockPos at, DepositConfig deposit) {}
