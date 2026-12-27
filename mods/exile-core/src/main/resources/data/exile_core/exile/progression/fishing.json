@@ -1081,6 +1081,14 @@
       "change": "keep"
     },
     {
+      "id": "exile_wilderness:deep_line",
+      "act": 1,
+      "change": "keep",
+      "skill": "fishing",
+      "level": 1,
+      "station": "exile:workbench"
+    },
+    {
       "id": "fishofthieves:acacia_fish_plaque",
       "act": -1,
       "change": "cut"
