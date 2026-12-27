@@ -1,0 +1,34 @@
+{
+  "values": [
+    "#exile_core:stump_logs/spawn_rotten",
+    "#exile_core:stump_logs/goety_rotten",
+    {
+      "id": "spawn:rotten_stairs",
+      "required": false
+    },
+    {
+      "id": "spawn:rotten_slab",
+      "required": false
+    },
+    {
+      "id": "spawn:rotten_planks",
+      "required": false
+    },
+    {
+      "id": "goety:rotten_stairs",
+      "required": false
+    },
+    {
+      "id": "goety:rotten_slab",
+      "required": false
+    },
+    {
+      "id": "goety:rotten_planks",
+      "required": false
+    },
+    {
+      "id": "spawn:cracked_rotten_planks",
+      "required": false
+    }
+  ]
+}

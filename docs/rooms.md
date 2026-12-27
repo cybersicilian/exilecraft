@@ -25,6 +25,33 @@ Fixtures with no block entity of their own (arrow racks, note blocks, Exile Core
 mills, moulds and baskets, Legends' notice board, toll post and disco ball) were added to `#exile_core:work_blocks`, so
 the room scan sees them.
 
+## Damp cellars
+
+Put water or filled cauldrons in a closed cellar and check the room panel for **Damp** (above 65%).
+Remove water or light a heat source to bring it down. Dry air pauses damage. Each minute of damp
+counts once per exposed block, even on a shared wall. Floors, walls, ceilings and freestanding blocks
+all count. The next layer behind them stays dry.
+
+| Exposed material | Result | Damp minutes |
+| --- | --- | --- |
+| Dirt, coarse dirt or rooted dirt | Mud | 3–5 |
+| Gravel | Clay | 5–8 |
+| Untreated logs, wood, planks, stairs or slabs | Matching shape in rotten wood | 20–40 |
+| Rotten timber | Crumbles away | 10–20 more |
+
+Use honeycomb on one block or use a bucket of pressed plant oil on a face to coat up to nine
+timbers in a 3×3 square. You get the bucket back. A clear coat protects wood even after repainting.
+It arrests existing rot without restoring the original wood. Soap removes the finish. Rebuilt blocks
+need a new coat. Treated wood and crimson and warped boards already resist damp.
+
+For a mushroom bed, lay a strip of podzol and plant a red or brown mushroom. Leave a neighbouring
+square empty. Each damp minute can grow one more cap in the same room. Keep a parent when harvesting.
+Normal planting and light rules still apply. Dirt and rotten beds can change under the crop.
+
+The clock runs on the server for rooms discovered by a room or house scan while the area is ticking.
+Visits and house scans rediscover rooms after unloading. No offline time accrues. The times above
+are earliest scheduled changes, with a cap of eight block changes per room per minute.
+
 ## The rooms already weighed in code
 
 Bedroom, Kitchen, Tavern, Workshop, Farmhouse, Storehouse, Shop, Study, Shrine, Clinic, Guardhouse, Town Hall, Grave,

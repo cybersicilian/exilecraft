@@ -1,0 +1,46 @@
+{
+  "values": [
+    "minecraft:warped_planks",
+    "minecraft:warped_stairs",
+    "minecraft:warped_slab",
+    "minecraft:crimson_planks",
+    "minecraft:crimson_stairs",
+    "minecraft:crimson_slab",
+    {
+      "id": "immersiveengineering:treated_wood_horizontal",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:treated_wood_vertical",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:treated_wood_packaged",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:slab_treated_wood_horizontal",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:slab_treated_wood_vertical",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:slab_treated_wood_packaged",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:stairs_treated_wood_horizontal",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:stairs_treated_wood_vertical",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:stairs_treated_wood_packaged",
+      "required": false
+    }
+  ]
+}

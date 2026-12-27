@@ -80,6 +80,8 @@ public final class RoomCards {
     public static void init() {
         ChunkStamps.init();
         CoreRoomFacts.init();
+        DampRooms.init();
+        NeoForge.EVENT_BUS.register(TimberSeal.class);
         NeoForge.EVENT_BUS.addListener((PlayerTickEvent.Post e) -> {
             if (e.getEntity() instanceof ServerPlayer p && p.tickCount % EVERY == 5) look(p);
         });
@@ -174,6 +176,7 @@ public final class RoomCards {
         if (!Buildings.open(grid, seed) || !BuildingRules.closedIn(grid, seed, Buildings.REACH, Buildings.roofed(level))) return null;
         RoomScan.Room room = RoomScan.scan(grid, seed, Buildings.ROOM_VOLUME, Buildings.roofed(level));
         if (!room.enclosed() || room.interior().isEmpty() || !Buildings.built(grid, room)) return null;
+        DampRooms.observe(level, room);
         RoomSummary summary = RoomSummaries.of(level, room);
         String dim = level.dimension().location().toString();
         // As though it had just changed: the rules answer and the judge is left out of it.

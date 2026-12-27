@@ -17946,3 +17946,13 @@ then exercise the gestures, storage boundaries and second explorer in Survival.
 
 Verify these choices in Survival on the next requested build under #3705. Include a full
 notice board, a failed summon and two visitors with different knowledge.
+
+## Damp cellars (#3720) · 2026-12-27
+
+Use the room panel's existing Damp band for both the cost of a wet cellar and its crop.
+[Room rules and timings](../rooms.md#damp-cellars) reuse the progression ledger's Spawn rotten
+timber (fauna, Act 0), Create Diesel Generators plant oil (create-power, Act 1 mechanical press),
+honeycomb and vanilla caps. A bucket treats a face with the paint roller's footprint. A single comb
+covers one piece before the press. The clear coat lives with paint so builders keep the wood's
+grain, shape and colour. No new oil, recipes or parallel lumber family. Save exposure by block,
+never by observer. Give the player a visible rotten stage and time to seal it before a hole opens.

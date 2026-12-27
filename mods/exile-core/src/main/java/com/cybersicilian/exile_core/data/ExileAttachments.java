@@ -33,6 +33,10 @@ public final class ExileAttachments {
     public static final Supplier<AttachmentType<Long2LongOpenHashMap>> OTHERS_BEDS =
             TYPES.register("others_beds", ExileAttachments::longMap);
 
+    /** Packed sample time and damp minutes for exposed materials (#3720). */
+    public static final Supplier<AttachmentType<Long2LongOpenHashMap>> DAMP_EXPOSURE =
+            TYPES.register("damp_exposure", ExileAttachments::longMap);
+
     /** Per chunk: giant trees whose trunk stands there, not yet felled ({@link GiantTrees}, #71). */
     public static final Supplier<AttachmentType<Long2LongOpenHashMap>> GIANT_TREES =
             TYPES.register("giant_trees", ExileAttachments::longMap);

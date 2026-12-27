@@ -2,6 +2,18 @@
 
 ## Current state detail
 
+### Fathom and roads
+
+**Fathom Holds [#3675](https://github.com/cybersicilian/exilecraft/issues/3675) / [#3676](https://github.com/cybersicilian/exilecraft/issues/3676), 2026-12-27:** Carcini lacks a dialogue tag. Holds require water breathers, Merrow have gills. Offline checks pass. Test founding, breathing and uniqueness on old/new saves. Survey may find no capital. See h-752fd2.
+
+**2026-12-27 · [#3686](https://github.com/cybersicilian/exilecraft/issues/3686):** Deep-line source and exact-zone Tide data are implemented. The hand reel sounds loaded water across the seam, rolls once through Tide on retrieval and credits Fishing; unloaded chunks wait, obstruction or distance loses line wear, and cancellation clears deployment. Offline data and source/model checks pass. Java compilation, JUnit, chunk tickets, real catch selection and client survival play remain unverified by request; keep #3686 open. Handoff h-0b53dc.
+
+**Sea towns [#3675](https://github.com/cybersicilian/exilecraft/issues/3675), 2026-12-27:** Source now includes a saved seed-ordered candidate, unique placement, ordinary Holds, shell chambers, founding and gilled Merrow breathing. Rejected sea founding releases its start marker for retry on a later chunk load; legacy marked starts and occupied sites remain unresolved. Nine Python source/model checks pass; Java is uncompiled and no game ran. The bounded search can find no site, an occupied town can prevent founding, and court, succession and styles are absent. Compile, run breathing GameTest, check real basin/site generation across seeds and reload/order, inspect dry entry and trade, and finish the missing capital features before closing.
+
+**2026-12-27 · Tread roads [#3678](https://github.com/cybersicilian/exilecraft/issues/3678):** Source increment `dfc0753dc` fixes route parameter shadowing; `4aa2d31a6d` refuses all paving and lamps when provenance is unknown, preserving route and trade state. New unbuilt roads therefore cannot yet be charted or spawn caravans. Focused offline routing and provenance contracts pass; full expedition suite fails on the unrelated hold species fixture and pressure integration. Java and GameTests remain unrun. Restore paving only with trustworthy provenance that protects existing and player-built blocks; verify generated routes, charting, finite trades, reload, movement and crash recovery in a future authorized build/game. Resume h-35d2c8; issue stays open.
+
+### Earlier work
+
 **Act 10 Reaches (12/19):** The ladder matches the lean Reach spec; lingering cut mid-boss and citadel references were removed from boss plans. The stabilizer GameTest now fails on missing prerequisites, but is uncompiled and unrun. Remaining work: sprite provenance and visual review [#3639](https://github.com/cybersicilian/exilecraft/issues/3639), focus recipe and material validation [#3640](https://github.com/cybersicilian/exilecraft/issues/3640), and the round-trip GameTest [#3641](https://github.com/cybersicilian/exilecraft/issues/3641).
 
 **Sand-swimmer #2183 (12/20):** Existing implementation has the spawn, lures and bestiary, with the Mare Lurker as a stand-in. A surfaced swimmer now resumes its surface phase on reload; a GameTest covers surfaced and buried reloads. 997cb666e built. The reload test passed on both dedicated seeds. #2183 remains open for cue/spawn runtime verification, its own shared model and the unbuilt boss reuse.

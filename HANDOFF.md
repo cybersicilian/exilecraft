@@ -82,6 +82,8 @@ Additional current work is recorded in [the current state archive](docs/handoff/
 
 ## Current state
 
+**2026-12-27 · [Damp cellars](docs/rooms.md#damp-cellars) · [#3720](https://github.com/cybersicilian/exilecraft/issues/3720)** · Humidity now ages exposed timber and soils and grows planted mushrooms. Honeycomb or pressed plant oil seals wood. 58 rules tests and Java analysis passed. No Gradle build or game run.
+
 **2026-12-27 · [Nightly 0.1.0-alpha.20261227.6](http://exo/#/card/c-4b4446) · [#3722](https://github.com/cybersicilian/exilecraft/issues/3722)** · Include all current Exo work and the #3709 system requirement reduction in one release. The private client is separate from main. Integrate it with the launcher and gameplay changes before cutting .6. Keep .5 intact.
 
 **2026-12-27 · [Journal multiblocks](docs/multiblocks.md#plans-one-viewer-for-every-multiblock) · [#3716](https://github.com/cybersicilian/exilecraft/issues/3716)** · J → Home → Multiblocks groups 91 layouts into 56 entries through the player's act. Private holograms guide each layer. Load a held plan and stamp it for MineTorio robots. Seven offline tests and source analysis passed. Unbuilt. On the next authorized build run PlanGameTest with MineTorio, then check both kiln orientations, layer changes and roboport pickup in Survival.
@@ -126,13 +128,7 @@ Prior alpha and server ZIP checks in 2026-12-27/break. Keep `refs/rescue/exilecr
 
 **2026-12-27 · [#3703](https://github.com/cybersicilian/exilecraft/issues/3703)** · [Launcher](launcher/README.md) 1.1.3 build 104 signed and live. Site favicon and native icons match. Verified all downloads, 1.1.0 upgrade and Apple silicon Dock. Existing installs need a fresh download for Finder or Explorer. 2026-12-27/the/work/release has receipts, for/work/release holds 103. Roll forward only. No OS publisher signatures. Receiver offline.
 
-**Fathom Holds [#3675](https://github.com/cybersicilian/exilecraft/issues/3675) / [#3676](https://github.com/cybersicilian/exilecraft/issues/3676), 2026-12-27:** Carcini lacks a dialogue tag. Holds require water breathers, Merrow have gills. Offline checks pass. Test founding, breathing and uniqueness on old/new saves. Survey may find no capital. See h-752fd2.
-
-**2026-12-27 · [#3686](https://github.com/cybersicilian/exilecraft/issues/3686):** Deep-line source and exact-zone Tide data are implemented. The hand reel sounds loaded water across the seam, rolls once through Tide on retrieval and credits Fishing; unloaded chunks wait, obstruction or distance loses line wear, and cancellation clears deployment. Offline data and source/model checks pass. Java compilation, JUnit, chunk tickets, real catch selection and client survival play remain unverified by request; keep #3686 open. Handoff h-0b53dc.
-
-**Sea towns [#3675](https://github.com/cybersicilian/exilecraft/issues/3675), 2026-12-27:** Source now includes a saved seed-ordered candidate, unique placement, ordinary Holds, shell chambers, founding and gilled Merrow breathing. Rejected sea founding releases its start marker for retry on a later chunk load; legacy marked starts and occupied sites remain unresolved. Nine Python source/model checks pass; Java is uncompiled and no game ran. The bounded search can find no site, an occupied town can prevent founding, and court, succession and styles are absent. Compile, run breathing GameTest, check real basin/site generation across seeds and reload/order, inspect dry entry and trade, and finish the missing capital features before closing.
-
-**2026-12-27 · Tread roads [#3678](https://github.com/cybersicilian/exilecraft/issues/3678):** Source increment `dfc0753dc` fixes route parameter shadowing; `4aa2d31a6d` refuses all paving and lamps when provenance is unknown, preserving route and trade state. New unbuilt roads therefore cannot yet be charted or spawn caravans. Focused offline routing and provenance contracts pass; full expedition suite fails on the unrelated hold species fixture and pressure integration. Java and GameTests remain unrun. Restore paving only with trustworthy provenance that protects existing and player-built blocks; verify generated routes, charting, finite trades, reload, movement and crash recovery in a future authorized build/game. Resume h-35d2c8; issue stays open.
+**2026-12-27 · [Fathom and roads](docs/handoff/current-state-archive/01-current-state-detail.md#fathom-and-roads)** · #3675/#3676 sea founding, #3686 deep fishing and #3678 caravans await real tests. Keep paving disabled where provenance is unknown.
 
 **2026-12-27 · Checkout maintenance.** Retired 91 clean, integrated Exilecraft checkouts and retained all branches. The 209 remaining linked checkouts include 163 without exact integration and 26 Git locks. Keep local changes and outstanding test assignments intact. See h-4843f9.
 
@@ -145,6 +141,8 @@ Prior alpha and server ZIP checks in 2026-12-27/break. Keep `refs/rescue/exilecr
 Further current-state details: [current state archive](docs/handoff/current-state-archive.md).
 
 ## Triage
+
+- Blocked, S, [#3720](https://github.com/cybersicilian/exilecraft/issues/3720) — Next requested full-pack build, run the three DampRoomsGameTest cases and check seal persistence.
 
 - Blocked, L, [#3722](https://github.com/cybersicilian/exilecraft/issues/3722) — Reconcile active Exo changes with the .5 tag and verify 8 GB multiplayer before releasing .6.
 
@@ -217,6 +215,8 @@ Some batches of a mod's GameTests only: `EXILE_GAMETEST_BATCHES=<prefix>,<prefix
 the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Exilecraft-BC27-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Private Linux hosting is documented in [server/README.md](server/README.md). No host has been provisioned.
 
 ## Open work
+
+- [#3720](https://github.com/cybersicilian/exilecraft/issues/3720) · Verify wet and dry cellars, Spawn decay, mushroom beds and survival oil handling after a save and reload.
 
 - [#3722](https://github.com/cybersicilian/exilecraft/issues/3722) · Check off gameplay, artwork, the #3709 compact profile and paired delivery on the [release checklist](http://exo/#/card/c-4b4446). Test join, hover, ordinary play and rejoin. Verify total Windows memory and graphics headroom on an 8 GB PC before changing defaults or published requirements.
 
@@ -335,14 +335,12 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- **2026-12-27 16:36 MST** · codex-mcp-client · `h-3203c1` — Nightly .6 scope recorded in Exo c-4b4446 and #3722 with all current work and 8 GB system requirements. **Next:** Existing owners finish gameplay, art and #3709 validation. **Issues:** opened #3722.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-27 16:36 MST** · codex-mcp-client · `h-3203c1` — Nightly .6 scope recorded in Exo c-4b4446 and #3722 with all current work and 8 GB system requirements. **Next:** Existing owners finish gameplay, art and #3709 validation. **Issues:** opened #3722.
+- **2026-12-27 16:36 MST** · codex-mcp-client · `h-93ef41` — Damp cellars #3720 weather soil and timber, grow planted mushrooms and support wax and pressed oil seals. **Next:** Next requested full-pack build, run DampRoomsGameTest and check survival seals after reloading (#3720). **Issues:** opened #3720.
 - **2026-12-27 16:34 MST** · codex-mcp-client · `h-fd6a5d` — Published and verified 11 Git tags and live changelog links at 4f40f93fa. **Next:** Use --push-tag-from with the exact build commit on the next public release. **Issues:** opened #3721.
 - **2026-12-27 16:32 MST** · codex-mcp-client · `h-0841dc` — Ledger multiblocks group 91 layouts into 56 entries, show uses and layers, pin a personal guide and load plans for construction robots (#3716). **Next:** On next authorized build run PlanGameTest with MineTorio and check hologram alignment, mirrored kilns and robot pickup in Survival (#3716).
 - **2026-12-27 16:22 MST** · codex-mcp-client · `h-ce7a4e` — Heartblood Circle #3712 adds an optional formed altar base, Dusk plan and two Act 1 rites. **Next:** Run HeartbloodAltarGameTest with Frontier and check UI, rejoin and recovery in the next authorized pack.
-- **2026-12-27 16:13 MST** · codex-mcp-client · `h-4ba433` — Private #3709 Auto and revised upgrade checks passed on both launchers. **Next:** h-580711 and the RAM UI owner handle matched live runs.
-- **2026-12-27 16:08 MST** · codex-mcp-client · `h-e5066a` — Nightly .5 published on both feeds. **Next:** Verify stock joins and container hover (#3708, #3710), then the private 4 GiB run.
-- **2026-12-27 15:58 MST** · codex-mcp-client · `h-69489c` — The Archivist requires the caller’s own Act 4 or later to wake the Foundry Keeper at night. **Next:** Run FoundryGameTest on the next authorized build.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
