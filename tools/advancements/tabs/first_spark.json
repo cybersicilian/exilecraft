@@ -305,7 +305,8 @@
       "required": false,
       "icon": "minecraft:wind_charge",
       "title": "Cumulonimbus",
-      "description": "It lives in the Cloudy Temple on high peaks. An Eye of Air (2 feathers, 2 silver ingots, an ender pearl) finds the way.",
+      "recipe_items": ["legendary_monsters:eye_of_air"],
+      "description": "Use an Eye of Air to find the Cloudy Temple on high peaks. In a 3×3 grid, center an ender pearl. Put a feather above and below it and a silver ingot on each side. Leave the corners empty.",
       "criteria": [
         {
           "kind": "kill",

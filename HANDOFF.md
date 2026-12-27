@@ -82,6 +82,8 @@ Additional current work is recorded in [the current state archive](docs/handoff/
 
 ## Current state
 
+**2026-12-27 · [#3700](https://github.com/cybersicilian/exilecraft/issues/3700)** · Advancement recipes use a generated item index, pack grids in the wiki and live read-only examples in the Ledger. Eye of Air and Many Ribs include placement text. 26 Python tests passed. Focused wiki checks at 390 and 1280 px passed. Java parsed only. Next authorized build should check Cumulonimbus before discovery and cycle the two First Spark outputs.
+
 **2026-12-27 · Heartblood Altar [#3712](https://github.com/cybersicilian/exilecraft/issues/3712)** · 1ec1405bf4 routes 20 boss items through six wells from Act 1. Three offline tests, 21 recipe routes and Java syntax passed. Unbuilt.
 
 **2026-12-27 · Brass Compass [#3713](https://github.com/cybersicilian/exilecraft/issues/3713)** · One at Shards and Steam or next login if missed. Use in open air for five metals or five surface biomes. Seven files type-checked against existing jars, ring data checked on three seeds, Acts 0–10 walked. Unbuilt.
@@ -140,20 +142,6 @@ Prior alpha and server ZIP checks in 2026-12-27/break. Keep `refs/rescue/exilecr
 **Tread roads and caravans [#3678](https://github.com/cybersicilian/exilecraft/issues/3678):** Inspected waystations, road and caravan integrations, and the existing pack crab; recorded implementation constraints and verification steps in `docs/fathom.md`. No Tread routes or caravans were implemented. The game-slot guard refused process inspection, so in-game verification remains open.
 
 - #3680: New Fathom towns select Deepsong; Tidetongue-born characters understand at least half. Mutual kin and a town GameTest are added. Code is uncompiled; run the GameTest and verify speech and comprehension in a Fathom town before closing the issue.
-
-**Welkin sky cities [#3589](https://github.com/cybersicilian/exilecraft/issues/3589):** Existing sky-site, dock and Aviari founding paths and both structure sets were inspected; all five sky worldgen JSON files parse. Prior seed 3589 server checks are recorded in `docs/sky-cities.md`. A client tour, live Commons/Aviari founding and clearance against actual terrain remain unverified; the game-slot guard cannot inspect processes in this sandbox. Keep #3589 open.
-
-**Overworld Abyssal Chasm [#3682](https://github.com/cybersicilian/exilecraft/issues/3682):** Disabled its Alex’s Caves biome placement and removed its explicit ring-pass entry; retained the biome for existing chunks. Pack hashes and Fathom spawn modifier data checked. New-world generation, existing-world reload and natural Fathom spawns remain unverified: game-slot process inspection was denied in this sandbox. Keep #3682 open; spawn verification also belongs to #3681.
-
-**Fathom sound beds [#3687](https://github.com/cybersicilian/exilecraft/issues/3687):** All three biomes are added to AmbientSounds’ ocean region, with generated resources checked. Client listening and transitions remain open: the game-slot guard could not inspect processes in this sandbox.
-
-**Fathom places [#3690](https://github.com/cybersicilian/exilecraft/issues/3690):** Six sea-floor structures have stage graph entries and progression ledger rows. The act 5 placement is organizational; depth, air and pressure are soft access constraints, not a boss flag. Generated maps and locate functions pass static checks; pressure bands and hull ratings remain under #3689, and in-game verification remains in the Fathom follow-up issues.
-
-**Fathom pressure [#3689](https://github.com/cybersicilian/exilecraft/issues/3689):** Investigation found the Deep biome tag excludes all Fathom biomes, so exposure and sounding drop to zero across the seam; its existing vehicle tag has no depth rating. No behavior changed. Implement a continuous curve and rated hulls, and verify protection, seam and vehicle behavior in game; game-slot status was refused because process inspection is unavailable in this sandbox. Details in `docs/fathom.md`.
-
-**Hole audit [#3694](https://github.com/cybersicilian/exilecraft/issues/3694):** Item-stack components and Tinkers material selectors no longer produce item-registry false positives; their actual item matches and ordinary item tags remain checked. Representative Python tests pass, and the full audit no longer reports reach foci or anvil_metals. Other audit findings remain under #3498.
-
-**Cut loot [#3693](https://github.com/cybersicilian/exilecraft/issues/3693):** Applied existing gear and ledger loot scrub passes to eleven Fossils Legacy and Vampirism tables; the hole audit now reports no cut-loot. Pools retain entries and gear scrub tests pass. In-game loot loading and rolls remain unverified: game-slot process inspection was denied in this sandbox. Keep #3693 open.
 
 Further current-state details: [current state archive](docs/handoff/current-state-archive.md).
 
@@ -323,6 +311,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-27 15:34 MST** · codex-mcp-client · `h-38849c` — Advancement text, wiki grids and read-only Ledger recipe examples (#3700). **Next:** Check Eye of Air before discovery and cycle First Spark outputs in the next authorized build.
 - **2026-12-27 15:37 MST** · codex-mcp-client · `main` `5994b08`→`636c970` (11 commits) · `h-d5ab64` — Heartblood Altar 1ec1405bf4 binds 20 boss items. Three offline tests, 21 recipe routes, syntax and model preview checked. No Gradle or game. **Next:** Run HeartbloodAltarGameTest and Survival on the next requested build (#3712). Progression validation also flags existing Fathom depths.csv mechanism values (#3675). **Decided:** Use a six-place Arcana tray and heartbeat at Act 1. Keep Create and oversized recipes at their machines. No health tax. **Issues:** opened #3712.
 - **2026-12-27 15:34 MST** · codex-mcp-client · `h-6ac9f4` — Act 2 Brass Compass gift and ten Overworld bearings. **Next:** Next requested build, run CompassBearingGameTest and paired play checks #3713. **Issues:** opened #3713, #3714.
 - **2026-12-27 15:20 MST** · codex-mcp-client · `h-1bfc73` — 1,085 NPC choices in 155 personal stories across 31 roles (#3702). **Next:** Run NeighbourTalkGameTest.personalStories and two-character Survival after the next pack build (#3702).

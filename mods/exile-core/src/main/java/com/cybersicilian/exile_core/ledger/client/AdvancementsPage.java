@@ -51,6 +51,7 @@ final class AdvancementsPage {
     /** A tab begun, with its steps (root first) and how many are earned of how many it has. */
     private record Tab(AdvancementNode root, ProgressIndex.Entry entry, DisplayInfo display, List<Step> steps, int earned, int total) {}
 
+    private final AdvancementRecipes recipes = new AdvancementRecipes();
     @Nullable private String openRoot;
     @Nullable private AdvancementNode centered;
     private int firstTab;
@@ -180,7 +181,7 @@ final class AdvancementsPage {
     private void tree(LedgerCtx c, Tab open, Step selected) {
         int x0 = c.rx(), x1 = c.rx() + pageW() - 6;
         c.header(open.display().getTitle(), x0);
-        int y0 = c.top() + 21, y1 = c.bottom() - 4;
+        int y0 = c.top() + 21, y1 = recipes.draw(c, selected.node().holder().id()) - 4;
         int left = x0;
         for (Role role : Role.values()) {
             Component name = label(role);
@@ -193,6 +194,7 @@ final class AdvancementsPage {
         y0 += 16;
         x0 += 4;
         x1 -= 4;
+        boolean resized = areaY1 != y1;
         areaX0 = x0; areaY0 = y0; areaX1 = x1; areaY1 = y1;
         float minX = Float.MAX_VALUE, minY = Float.MAX_VALUE, maxX = -Float.MAX_VALUE, maxY = -Float.MAX_VALUE;
         for (Step s : open.steps()) {
@@ -202,7 +204,7 @@ final class AdvancementsPage {
         int treeW = Math.round((maxX - minX) * CELL_X) + FRAME, treeH = Math.round((maxY - minY) * CELL_Y) + FRAME;
         int roomW = x1 - x0, roomH = y1 - y0;
         // Follow the next step when the act or automatic selection changes. Leave manual drags alone.
-        if (centered != selected.node()) {
+        if (centered != selected.node() || resized) {
             centered = selected.node();
             panX = (roomW - FRAME) / 2f - (selected.display().getX() - minX) * CELL_X;
             panY = (roomH - FRAME) / 2f - (selected.display().getY() - minY) * CELL_Y;

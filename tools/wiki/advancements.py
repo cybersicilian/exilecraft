@@ -13,6 +13,7 @@ import json
 from pathlib import Path
 
 from views import Site, esc
+from step_recipes import StepRecipes
 from player_text import gameplay_text
 
 
@@ -47,6 +48,7 @@ class Atlas:
         self.next = defaultdict(list)
         index = mods / "exile-core/src/main/resources/assets/exile_core/progress/tabs.json"
         self.assets = index.parents[1]
+        self.recipes = StepRecipes(site, read(index.with_name("recipes.json")))
         for row in read(index):
             root = row["root"]
             self.roles.update(dict.fromkeys(row.get("main", []), "main"))
@@ -157,9 +159,10 @@ class Atlas:
         points = {k: (64 + x * 100, 60 + round(y * 70)) for k, (x, y) in layout(root).items()}
         width = max(x for x, y in points.values()) + 64
         height = max(y for x, y in points.values()) + 60
-        edges, nodes = [], []
+        edges, nodes, previews = [], [], []
         for rid in [root, *self.tabs[root]["nodes"]]:
             x, y = points[rid]
+            previews.append(self.recipes.preview(rid, slug(rid)))
             display = self.nodes[rid]["display"]
             frame = display["frame"]
             role = self.roles.get(rid, "side")
@@ -208,7 +211,7 @@ class Atlas:
                 f'<svg width="{width}" height="{height}" aria-hidden="true">{lines}</svg>'
                 + "".join(nodes) + '</div></div>'
                 '<div class="adv-info"><b>Drag or scroll to explore</b><span>'
-                'Select an icon to see what you need.</span></div>' + tabs(False) + '</section>')
+                'Select an icon to see what you need.</span>' + "".join(previews) + '</div>' + tabs(False) + '</section>')
 
     def directory(self):
         acts, trades = [], []
@@ -296,6 +299,7 @@ class Atlas:
                  f'<h1>{slot} {esc(title)}</h1><p class="adv-meta">{" · ".join(meta)}</p>',
                  self.screen(rid) if rid == root else '',
                  (f'<p>{esc(self.about(rid))}</p>' if self.about(rid) else ""),
+                 self.recipes.section(rid),
                  '<h2>How to earn it</h2><ul class="adv-criteria">']
         for group in node["requirements"]:
             # EarnedTrigger treats an absent prerequisite as met.

@@ -1,0 +1,3440 @@
+{
+  "exile_commons:commons/bank": [
+    "numismatics:bank_terminal"
+  ],
+  "exile_commons:commons/banker": [
+    "numismatics:blaze_banker"
+  ],
+  "exile_commons:commons/deed": [
+    "exile_commons:outpost_deed"
+  ],
+  "exile_commons:commons/depositor": [
+    "numismatics:brass_depositor"
+  ],
+  "exile_commons:commons/founding": [
+    "exile_commons:charter"
+  ],
+  "exile_commons:commons/ledger": [
+    "exile_commons:town_ledger"
+  ],
+  "exile_commons:commons/post": [
+    "exile_commons:trade_post"
+  ],
+  "exile_commons:commons/rail_town": [
+    "create:track_station"
+  ],
+  "exile_commons:commons/stall": [
+    "exile_commons:market_stall"
+  ],
+  "exile_commons:commons/town": [
+    "exile_commons:garnet_bead"
+  ],
+  "exile_core:alchemy/alum": [
+    "exile_core:alum"
+  ],
+  "exile_core:alchemy/bandolier": [
+    "exile_core:brew_bandolier"
+  ],
+  "exile_core:alchemy/bench": [
+    "exile_core:alchemy_bench"
+  ],
+  "exile_core:alchemy/brine": [
+    "exile_core:brine_bucket",
+    "exile_core:brine"
+  ],
+  "exile_core:alchemy/catalyst": [
+    "botania:alchemy_catalyst"
+  ],
+  "exile_core:alchemy/cauldron": [
+    "exile_core:draught"
+  ],
+  "exile_core:alchemy/coating": [
+    "exile_core:coating"
+  ],
+  "exile_core:alchemy/flask": [
+    "exile_core:flask"
+  ],
+  "exile_core:alchemy/nog": [
+    "brewinandchewin:dread_nog"
+  ],
+  "exile_core:alchemy/recipes": [
+    "exile_core:recipe_card"
+  ],
+  "exile_core:alchemy/storm": [
+    "irons_spellbooks:lightning_bottle"
+  ],
+  "exile_core:apiary/frame": [
+    "complicated_bees:frame",
+    "complicated_bees:cold_frame",
+    "complicated_bees:dry_frame",
+    "complicated_bees:wet_frame"
+  ],
+  "exile_core:apiary/hive": [
+    "complicated_bees:apiary",
+    "complicated_bees:comb"
+  ],
+  "exile_core:apiary/jelly": [
+    "complicated_bees:royal_jelly",
+    "complicated_bees:propolis",
+    "complicated_bees:beeswax"
+  ],
+  "exile_core:apiary/mellarium": [
+    "complicated_bees:mellarium_panel"
+  ],
+  "exile_core:apiary/microscope": [
+    "complicated_bees:microscope"
+  ],
+  "exile_core:apiary/nest": [
+    "complicated_bees:bee_nest"
+  ],
+  "exile_core:apiary/sorter": [
+    "complicated_bees:bee_sorter"
+  ],
+  "exile_core:apiary/twisted": [
+    "complicated_bees:hot_frame",
+    "complicated_bees:twisting_frame",
+    "complicated_bees:twisted_upgrade"
+  ],
+  "exile_core:apiary/wild_bee": [
+    "complicated_bees:princess",
+    "complicated_bees:drone"
+  ],
+  "exile_core:botany/alfglass": [
+    "botania:alfglass",
+    "botania:bifrost"
+  ],
+  "exile_core:botany/apothecary": [
+    "botania:petal_apothecary",
+    "botania:pure_daisy",
+    "botania:endoflame",
+    "botania:hydroangeas"
+  ],
+  "exile_core:botany/elementium": [
+    "botania:elementium_ingot"
+  ],
+  "exile_core:botany/gaia": [
+    "botania:gaia_pylon"
+  ],
+  "exile_core:botany/infusion": [
+    "botania:mana_pearl"
+  ],
+  "exile_core:botany/mana_pool": [
+    "botania:mana_spreader",
+    "botania:mana_pool"
+  ],
+  "exile_core:botany/managlass": [
+    "botania:managlass"
+  ],
+  "exile_core:botany/petals": [
+    "botania:red_mystical_petal"
+  ],
+  "exile_core:botany/runes": [
+    "botania:manasteel_ingot",
+    "botania:rune_of_water"
+  ],
+  "exile_core:botany/terrasteel": [
+    "botania:terrasteel_ingot"
+  ],
+  "exile_core:construction/carpentry": [
+    "chipped:carpenters_table"
+  ],
+  "exile_core:construction/earthworks": [
+    "superbwarfare:sandbag",
+    "superbwarfare:dragon_teeth"
+  ],
+  "exile_core:construction/furnished": [
+    "handcrafted:oak_chair"
+  ],
+  "exile_core:construction/glass": [
+    "chipped:glassblower",
+    "minecraft:white_stained_glass"
+  ],
+  "exile_core:construction/masonry": [
+    "chipped:mason_table"
+  ],
+  "exile_core:critters/critter_jar": [
+    "exile_core:critter_jar"
+  ],
+  "exile_core:critters/dig_site": [
+    "species:petrified_egg"
+  ],
+  "exile_core:critters/ember_net": [
+    "butterflies:fireproof_butterfly_net",
+    "butterflies:fireproof_butterfly_net_burnt"
+  ],
+  "exile_core:critters/feeder": [
+    "butterflies:butterfly_feeder"
+  ],
+  "exile_core:critters/field_guide": [
+    "butterflies:butterfly_book"
+  ],
+  "exile_core:critters/jar": [
+    "butterflies:bottled_butterfly_monarch"
+  ],
+  "exile_core:critters/lens": [
+    "butterflies:butterfly_microscope"
+  ],
+  "exile_core:critters/moa": [
+    "aether:incubator"
+  ],
+  "exile_core:critters/net": [
+    "exile_core:netted_critter"
+  ],
+  "exile_core:critters/wraptor": [
+    "species:wraptor_egg"
+  ],
+  "exile_core:dark_arts/blood_altar": [
+    "neovitae:ara_vitae"
+  ],
+  "exile_core:dark_arts/bloodstone": [
+    "neovitae:bloodstone",
+    "neovitae:bloodstone_brick"
+  ],
+  "exile_core:dark_arts/bolting": [
+    "goety:bolting_focus",
+    "goety:electrocute_focus",
+    "goety:blizzard_focus",
+    "goety:cyclone_focus"
+  ],
+  "exile_core:dark_arts/dark_altar": [
+    "goety:dark_altar"
+  ],
+  "exile_core:dark_arts/flight": [
+    "goety:flying_focus"
+  ],
+  "exile_core:dark_arts/focus": [
+    "goety:empty_focus",
+    "goety:focus_bag"
+  ],
+  "exile_core:dark_arts/servant": [
+    "goety:dark_wand"
+  ],
+  "exile_core:dark_arts/sigil": [
+    "neovitae:sigil_divination",
+    "neovitae:sigil_frost"
+  ],
+  "exile_core:engineering/bench": [
+    "exile_core:engineering_bench"
+  ],
+  "exile_core:engineering/blueprint": [
+    "minetorio:blueprint"
+  ],
+  "exile_core:engineering/breaker": [
+    "immersiveengineering:breaker_switch"
+  ],
+  "exile_core:engineering/bronze_upgrade": [
+    "exile_core:bronze_speed_upgrade",
+    "exile_core:bronze_capacity_upgrade",
+    "exile_core:bronze_efficiency_upgrade",
+    "exile_core:bronze_processing_upgrade",
+    "exile_core:bronze_yield_upgrade"
+  ],
+  "exile_core:engineering/cobalt_upgrade": [
+    "exile_core:cobalt_speed_upgrade",
+    "exile_core:cobalt_capacity_upgrade",
+    "exile_core:cobalt_efficiency_upgrade",
+    "exile_core:cobalt_processing_upgrade",
+    "exile_core:cobalt_yield_upgrade"
+  ],
+  "exile_core:engineering/crafter": [
+    "create:mechanical_crafter"
+  ],
+  "exile_core:engineering/crank": [
+    "create:hand_crank"
+  ],
+  "exile_core:engineering/freewheel": [
+    "create_connected:freewheel_clutch"
+  ],
+  "exile_core:engineering/goggles": [
+    "create:goggles"
+  ],
+  "exile_core:engineering/shear_pin": [
+    "create_connected:shear_pin"
+  ],
+  "exile_core:engineering/transformer": [
+    "immersiveengineering:transformer",
+    "immersiveengineering:current_transformer"
+  ],
+  "exile_core:engineering/upgrade": [
+    "exile_core:brass_speed_upgrade",
+    "exile_core:brass_capacity_upgrade",
+    "exile_core:brass_efficiency_upgrade",
+    "exile_core:brass_processing_upgrade",
+    "exile_core:brass_yield_upgrade"
+  ],
+  "exile_core:engineering/wrench": [
+    "create:wrench"
+  ],
+  "exile_core:fields/fertigation": [
+    "create_things_and_misc:diluted_bonemeal_bucket"
+  ],
+  "exile_core:fields/harvester": [
+    "mysticalagriculture:harvester"
+  ],
+  "exile_core:fields/imperium": [
+    "mysticalagriculture:imperium_essence"
+  ],
+  "exile_core:fields/inferium": [
+    "mysticalagriculture:inferium_seeds",
+    "mysticalagriculture:inferium_essence"
+  ],
+  "exile_core:fields/packet": [
+    "exile_genomics:seed_packet"
+  ],
+  "exile_core:fields/paddy": [
+    "farmersdelight:rice"
+  ],
+  "exile_core:fields/rich_soil": [
+    "farmersdelight:organic_compost",
+    "farmersdelight:rich_soil"
+  ],
+  "exile_core:fields/seed_crop": [
+    "mysticalagriculture:coal_essence",
+    "mysticalagriculture:iron_essence",
+    "mysticalagriculture:copper_essence"
+  ],
+  "exile_core:fields/seed_library": [
+    "exile_genomics:seed_library"
+  ],
+  "exile_core:fields/sow": [
+    "minecraft:wheat_seeds"
+  ],
+  "exile_core:fields/sprinkler": [
+    "create_things_and_misc:sprinkler"
+  ],
+  "exile_core:fields/supremium": [
+    "mysticalagriculture:supremium_essence"
+  ],
+  "exile_core:fields/vineyard": [
+    "vinery:red_grape",
+    "vinery:white_grape",
+    "vinery:savanna_grapes_red",
+    "vinery:savanna_grapes_white",
+    "vinery:taiga_grapes_red",
+    "vinery:taiga_grapes_white",
+    "vinery:jungle_grapes_red",
+    "vinery:jungle_grapes_white"
+  ],
+  "exile_core:fishing/bait": [
+    "tide:bait",
+    "tide:lucky_bait"
+  ],
+  "exile_core:fishing/cave": [
+    "tide:glowfish",
+    "tide:cave_eel",
+    "tide:anglerfish",
+    "tide:crystal_shrimp",
+    "tide:dripstone_darter",
+    "tide:echo_snapper",
+    "tide:iron_tetra"
+  ],
+  "exile_core:fishing/creel": [
+    "exile_core:creel"
+  ],
+  "exile_core:fishing/finder": [
+    "tide:fish_finder"
+  ],
+  "exile_core:fishing/gauge": [
+    "tide:depth_meter",
+    "tide:climate_gauge"
+  ],
+  "exile_core:fishing/hook": [
+    "tide:fishing_hook",
+    "tide:permafrost_hook"
+  ],
+  "exile_core:fishing/lava": [
+    "tide:magma_mackerel",
+    "tide:ember_koi",
+    "tide:volcano_tuna",
+    "tide:ash_perch",
+    "tide:inferno_guppy",
+    "tide:witherfin"
+  ],
+  "exile_core:fishing/lava_hook": [
+    "tide:lavaproof_hook",
+    "tide:fiery_hook"
+  ],
+  "exile_core:fishing/line": [
+    "tide:golden_line",
+    "tide:iron_line",
+    "tide:copper_line"
+  ],
+  "exile_core:fishing/river": [
+    "tide:pike",
+    "tide:largemouth_bass",
+    "tide:bluegill",
+    "tide:brook_trout",
+    "tide:walleye",
+    "tide:carp",
+    "tide:rainbow_trout",
+    "tide:yellow_perch"
+  ],
+  "exile_core:fishing/sea": [
+    "tide:tuna",
+    "tide:swordfish",
+    "tide:sailfish",
+    "tide:mahi_mahi",
+    "tide:great_white_shark",
+    "tide:manta_ray",
+    "tide:red_snapper"
+  ],
+  "exile_core:foraging/berries": [
+    "minecraft:sweet_berries",
+    "minecraft:glow_berries",
+    "hexalia:chillberries"
+  ],
+  "exile_core:foraging/blooms": [
+    "exile_core:rainleaf_bloom",
+    "exile_core:frostspine_bloom",
+    "exile_core:flickerroot_bloom"
+  ],
+  "exile_core:foraging/censer": [
+    "hexalia:censer"
+  ],
+  "exile_core:foraging/chorus": [
+    "minecraft:chorus_fruit"
+  ],
+  "exile_core:foraging/cinderbloom": [
+    "exile_core:cinderbloom_bloom"
+  ],
+  "exile_core:foraging/herbs": [
+    "hexalia:mandrake",
+    "hexalia:witchweed",
+    "hexalia:ghost_fern",
+    "hexalia:spirit_bloom",
+    "hexalia:celestial_bloom"
+  ],
+  "exile_core:foraging/mushrooms": [
+    "minecraft:brown_mushroom",
+    "minecraft:red_mushroom",
+    "hexalia:dreamshroom"
+  ],
+  "exile_core:foraging/nether": [
+    "minecraft:crimson_fungus",
+    "minecraft:warped_fungus",
+    "minecraft:nether_wart"
+  ],
+  "exile_core:foraging/ochrebloom": [
+    "exile_wilderness:ochrebloom"
+  ],
+  "exile_core:foraging/otherside": [
+    "deeperdarker:bloom_berries"
+  ],
+  "exile_core:foraging/potency": [
+    "hexalia:mandrake",
+    "hexalia:witchweed",
+    "hexalia:ghost_fern",
+    "hexalia:spirit_bloom",
+    "hexalia:celestial_bloom"
+  ],
+  "exile_core:foraging/rimebloom": [
+    "exile_wilderness:rimebloom"
+  ],
+  "exile_core:foraging/shore": [
+    "hexalia:siren_kelp",
+    "hexalia:lotus_flower",
+    "hexalia:saltsprout",
+    "farmersdelight:wild_rice"
+  ],
+  "exile_core:foraging/sky_berries": [
+    "aether:blue_berry"
+  ],
+  "exile_core:foraging/sunwort": [
+    "exile_core:sunwort_bloom"
+  ],
+  "exile_core:foraging/twilight": [
+    "twilightforest:torchberries",
+    "twilightforest:liveroot",
+    "twilightforest:mushgloom"
+  ],
+  "exile_core:foraging/undergarden": [
+    "undergarden:blood_mushroom",
+    "undergarden:underbeans",
+    "undergarden:blisterberry",
+    "undergarden:droopvine",
+    "undergarden:glitterkelp"
+  ],
+  "exile_core:gemcutting/beryl": [
+    "exile_core:beryl_crystal"
+  ],
+  "exile_core:gemcutting/corundum": [
+    "quark:red_corundum_cluster"
+  ],
+  "exile_core:gemcutting/cutting": [
+    "exile_tinkers:lapidary_wheel",
+    "apotheosis:gem_dust"
+  ],
+  "exile_core:gemcutting/diamond": [
+    "minecraft:diamond"
+  ],
+  "exile_core:gemcutting/fossil": [
+    "exile_core:fossil"
+  ],
+  "exile_core:gemcutting/geode": [
+    "exile_core:geode_nodule"
+  ],
+  "exile_core:gemcutting/jet": [
+    "exile_core:rough_jet"
+  ],
+  "exile_core:gemcutting/malachite": [
+    "exile_core:malachite"
+  ],
+  "exile_core:gemcutting/opal": [
+    "exile_core:rough_opal"
+  ],
+  "exile_core:gemcutting/rough": [
+    "apotheosis:gem"
+  ],
+  "exile_core:gemcutting/sigil": [
+    "apotheosis:sigil_of_socketing"
+  ],
+  "exile_core:gemcutting/tray": [
+    "exile_core:specimen_tray"
+  ],
+  "exile_core:gemcutting/withdrawal": [
+    "apotheosis:sigil_of_withdrawal"
+  ],
+  "exile_core:glyphcraft/apparatus": [
+    "ars_nouveau:enchanting_apparatus"
+  ],
+  "exile_core:glyphcraft/apprentice": [
+    "ars_nouveau:apprentice_spell_book"
+  ],
+  "exile_core:glyphcraft/archmage": [
+    "ars_nouveau:archmage_spell_book"
+  ],
+  "exile_core:glyphcraft/glyphs": [
+    "ars_nouveau:scribes_table",
+    "ars_nouveau:novice_spell_book"
+  ],
+  "exile_core:glyphcraft/orbit": [
+    "ars_nouveau:glyph_orbit",
+    "ars_nouveau:glyph_linger",
+    "ars_nouveau:glyph_wall",
+    "ars_nouveau:glyph_burst"
+  ],
+  "exile_core:glyphcraft/parchment": [
+    "ars_nouveau:spell_parchment",
+    "ars_nouveau:blank_parchment"
+  ],
+  "exile_core:glyphcraft/ritual": [
+    "ars_nouveau:ritual_brazier"
+  ],
+  "exile_core:glyphcraft/source": [
+    "ars_nouveau:source_jar"
+  ],
+  "exile_core:gunsmithing/box": [
+    "irons_artifice:bullet_box"
+  ],
+  "exile_core:gunsmithing/fittings": [
+    "irons_artifice:scope_attachment_modifier",
+    "irons_artifice:bayonet_attachment_modifier",
+    "irons_artifice:hair_trigger_modifier",
+    "irons_artifice:gun_oil_modifier"
+  ],
+  "exile_core:gunsmithing/flintlock": [
+    "irons_artifice:flintlock",
+    "irons_artifice:musket"
+  ],
+  "exile_core:gunsmithing/gatling": [
+    "cgs:gatling",
+    "irons_artifice:arquebus"
+  ],
+  "exile_core:gunsmithing/parts": [
+    "exile_tinkers:gun_barrel",
+    "exile_tinkers:gun_lock",
+    "exile_tinkers:gun_stock"
+  ],
+  "exile_core:gunsmithing/revolver": [
+    "irons_artifice:blackpowder_revolver",
+    "irons_artifice:blunderbuss"
+  ],
+  "exile_core:gunsmithing/rifle": [
+    "irons_artifice:clockwork_rifle",
+    "cgs:launcher"
+  ],
+  "exile_core:gunsmithing/rounds": [
+    "irons_artifice:bullet"
+  ],
+  "exile_core:gunsmithing/singularity": [
+    "irons_artifice:singularity_charge_modifier"
+  ],
+  "exile_core:gunsmithing/six_shooter": [
+    "irons_artifice:six_shooter",
+    "cgs:nailgun"
+  ],
+  "exile_core:gunsmithing/suppressor": [
+    "irons_artifice:suppressor_attachment_modifier"
+  ],
+  "exile_core:gunsmithing/vise": [
+    "exile_tinkers:gunsmith_vise"
+  ],
+  "exile_core:hunting/ignathos": [
+    "monsterexpansion:ignathos_feather",
+    "monsterexpansion:ignathos_hide"
+  ],
+  "exile_core:hunting/leivekilth": [
+    "monsterexpansion:leivekilth_rimepelt"
+  ],
+  "exile_core:hunting/pelt": [
+    "exile_core:pelt"
+  ],
+  "exile_core:hunting/rakoth": [
+    "monsterexpansion:rakoth_horn",
+    "monsterexpansion:rakoth_carapace"
+  ],
+  "exile_core:hunting/rhyza": [
+    "monsterexpansion:rhyza_fur",
+    "monsterexpansion:rhyza_claw"
+  ],
+  "exile_core:hunting/rug": [
+    "exile_core:pelt_rug"
+  ],
+  "exile_core:hunting/skrythe": [
+    "monsterexpansion:skrythe_tail"
+  ],
+  "exile_core:husbandry/eggs": [
+    "minecraft:egg"
+  ],
+  "exile_core:husbandry/loupe": [
+    "exile_genomics:breeders_loupe"
+  ],
+  "exile_core:husbandry/milk": [
+    "minecraft:milk_bucket"
+  ],
+  "exile_core:husbandry/trough": [
+    "animal_feeding_trough:feeding_trough"
+  ],
+  "exile_core:husbandry/wool": [
+    "minecraft:white_wool"
+  ],
+  "exile_core:kitchen/board": [
+    "farmersdelight:cutting_board"
+  ],
+  "exile_core:kitchen/chocolate": [
+    "create:bar_of_chocolate",
+    "create_confectionery:black_chocolate",
+    "create_confectionery:white_chocolate"
+  ],
+  "exile_core:kitchen/cooks_table": [
+    "exile_core:cooks_table"
+  ],
+  "exile_core:kitchen/dross": [
+    "brewinandchewin:withering_dross"
+  ],
+  "exile_core:kitchen/end_cuisine": [
+    "garnished:chorus_cookie",
+    "garnished:chorus_bowl"
+  ],
+  "exile_core:kitchen/far_cuisine": [
+    "farmersdelight:nether_salad",
+    "garnished:crimson_tusk",
+    "garnished:wrapped_crimson_tangle",
+    "garnished:wrapped_warped_tangle"
+  ],
+  "exile_core:kitchen/feast": [
+    "farmersdelight:roast_chicken_block",
+    "farmersdelight:stuffed_pumpkin_block",
+    "farmersdelight:honey_glazed_ham_block",
+    "farmersdelight:shepherds_pie_block",
+    "farmersdelight:rice_roll_medley_block"
+  ],
+  "exile_core:kitchen/keg": [
+    "brewinandchewin:keg",
+    "brewinandchewin:beer",
+    "brewinandchewin:mead",
+    "brewinandchewin:vodka",
+    "brewinandchewin:rice_wine",
+    "brewinandchewin:egg_grog",
+    "brewinandchewin:strongroot_ale",
+    "brewinandchewin:saccharine_rum",
+    "brewinandchewin:pale_jane",
+    "brewinandchewin:salty_folly",
+    "brewinandchewin:bloody_mary"
+  ],
+  "exile_core:kitchen/nutwork": [
+    "garnished:cracked_almond",
+    "garnished:cracked_cashew",
+    "garnished:cracked_hazelnut",
+    "garnished:cracked_pecan",
+    "garnished:cracked_walnut",
+    "garnished:cracked_pistachio"
+  ],
+  "exile_core:kitchen/pierogi": [
+    "brewinandchewin:scarlet_pierogi",
+    "brewinandchewin:scarlet_cheese_wedge",
+    "brewinandchewin:fiery_fondue"
+  ],
+  "exile_core:kitchen/pizza": [
+    "brewinandchewin:pizza",
+    "brewinandchewin:quiche",
+    "brewinandchewin:cheesy_pasta",
+    "brewinandchewin:ham_and_cheese_sandwich"
+  ],
+  "exile_core:kitchen/pot": [
+    "farmersdelight:cooking_pot"
+  ],
+  "exile_core:kitchen/sky_larder": [
+    "aether:blue_gummy_swet",
+    "aether:golden_gummy_swet",
+    "aether:gingerbread_man",
+    "aether:enchanted_berry"
+  ],
+  "exile_core:kitchen/spirits": [
+    "brewinandchewin:red_rum",
+    "brewinandchewin:steel_toe_stout",
+    "brewinandchewin:glittering_grenadine"
+  ],
+  "exile_core:kitchen/stove": [
+    "farmersdelight:stove",
+    "farmersdelight:skillet"
+  ],
+  "exile_core:kitchen/wine": [
+    "vinery:fermentation_barrel",
+    "vinery:red_wine",
+    "vinery:noir_wine",
+    "vinery:clark_wine",
+    "vinery:cherry_wine",
+    "vinery:solaris_wine",
+    "vinery:strad_wine",
+    "vinery:stal_wine",
+    "vinery:chenet_wine",
+    "vinery:bolvar_wine"
+  ],
+  "exile_core:landfall/alloy": [
+    "create:andesite_alloy",
+    "create:andesite_casing"
+  ],
+  "exile_core:landfall/awake": [
+    "minecraft:flint"
+  ],
+  "exile_core:landfall/bank_box": [
+    "exile_core:box_trap",
+    "exile_core:netted_critter"
+  ],
+  "exile_core:landfall/bank_dough": [
+    "exile_core:dough_ball"
+  ],
+  "exile_core:landfall/bank_fry": [
+    "farmersdelight:cutting_board",
+    "farmersdelight:cooked_cod_slice",
+    "farmersdelight:cooked_salmon_slice"
+  ],
+  "exile_core:landfall/bank_line": [
+    "tconstruct:fishing_rod"
+  ],
+  "exile_core:landfall/bank_pair": [
+    "exile_core:rod_holder",
+    "tide:pike",
+    "tide:yellow_perch",
+    "tide:largemouth_bass",
+    "tide:carp",
+    "tide:brook_trout",
+    "tide:rainbow_trout"
+  ],
+  "exile_core:landfall/bank_pot": [
+    "exile_core:cut_bait",
+    "exile_core:fish_pot"
+  ],
+  "exile_core:landfall/barrow": [
+    "exile_core:wheelbarrow"
+  ],
+  "exile_core:landfall/bellows": [
+    "exile_core:bellows"
+  ],
+  "exile_core:landfall/belt": [
+    "create:belt_connector"
+  ],
+  "exile_core:landfall/bound": [
+    "tconstruct:hand_axe"
+  ],
+  "exile_core:landfall/charcoal": [
+    "exile_core:charcoal_pit",
+    "exile_core:charcoal_pile",
+    "minecraft:charcoal"
+  ],
+  "exile_core:landfall/chemist": [
+    "exile_core:chemists_bench"
+  ],
+  "exile_core:landfall/clay": [
+    "minecraft:clay_ball",
+    "exile_core:pit_kiln",
+    "exile_core:crock",
+    "exile_core:storage_jar",
+    "exile_core:crucible",
+    "exile_core:clay_cooking_pot"
+  ],
+  "exile_core:landfall/copper": [
+    "exile_core:crucible",
+    "minecraft:copper_ingot"
+  ],
+  "exile_core:landfall/depot": [
+    "create:depot",
+    "create:andesite_funnel"
+  ],
+  "exile_core:landfall/dressed": [
+    "tconstruct:travelers_helmet",
+    "tconstruct:travelers_chestplate",
+    "tconstruct:travelers_leggings",
+    "tconstruct:travelers_boots"
+  ],
+  "exile_core:landfall/dry": [
+    "minecraft:leather"
+  ],
+  "exile_core:landfall/edge": [
+    "tconstruct:small_blade",
+    "tconstruct:dagger"
+  ],
+  "exile_core:landfall/field_garden": [
+    "exile_core:olla",
+    "minecraft:composter"
+  ],
+  "exile_core:landfall/field_lambs": [
+    "minecraft:egg"
+  ],
+  "exile_core:landfall/field_rows": [
+    "minecraft:wheat",
+    "minecraft:carrots",
+    "minecraft:potatoes"
+  ],
+  "exile_core:landfall/field_season": [
+    "minecraft:carrot",
+    "minecraft:baked_potato"
+  ],
+  "exile_core:landfall/field_turn": [
+    "minecraft:wheat"
+  ],
+  "exile_core:landfall/field_water": [
+    "exile_core:dew_cairn",
+    "exile_core:rain_cistern"
+  ],
+  "exile_core:landfall/fire": [
+    "exile_core:bow_drill"
+  ],
+  "exile_core:landfall/flour": [
+    "create:wheat_flour"
+  ],
+  "exile_core:landfall/furnished": [
+    "handcrafted:oak_chair"
+  ],
+  "exile_core:landfall/gearbox": [
+    "create:gearbox"
+  ],
+  "exile_core:landfall/glide": [
+    "paraglider:paraglider"
+  ],
+  "exile_core:landfall/hafted": [
+    "tconstruct:dagger"
+  ],
+  "exile_core:landfall/hands": [
+    "exile_tinkers:plant_fibre"
+  ],
+  "exile_core:landfall/hum": [
+    "minecraft:amethyst_shard"
+  ],
+  "exile_core:landfall/hunt": [
+    "exile_tinkers:rawhide_strip",
+    "exile_core:hide_sack"
+  ],
+  "exile_core:landfall/keep": [
+    "exile_core:basket",
+    "exile_core:hide_sack",
+    "exile_core:crock",
+    "exile_core:storage_jar"
+  ],
+  "exile_core:landfall/lore": [
+    "exile_core:lore_book"
+  ],
+  "exile_core:landfall/mattock": [
+    "tconstruct:mattock"
+  ],
+  "exile_core:landfall/mill_bearing": [
+    "create:windmill_bearing"
+  ],
+  "exile_core:landfall/mill_coop": [
+    "create:windmill_bearing",
+    "create:millstone"
+  ],
+  "exile_core:landfall/mill_handle": [
+    "create:hand_crank",
+    "create:shaft"
+  ],
+  "exile_core:landfall/mill_loading": [
+    "create:andesite_tunnel",
+    "create:depot"
+  ],
+  "exile_core:landfall/mill_loaf": [
+    "create:dough",
+    "exile_core:ash_flatbread"
+  ],
+  "exile_core:landfall/mill_loft": [
+    "create:vertical_gearbox",
+    "create:turntable"
+  ],
+  "exile_core:landfall/mill_ratio": [
+    "create:large_cogwheel",
+    "create:cogwheel"
+  ],
+  "exile_core:landfall/mill_sails": [
+    "create:white_sail"
+  ],
+  "exile_core:landfall/mortar": [
+    "exile_core:mortar_and_pestle"
+  ],
+  "exile_core:landfall/pantry_counter": [
+    "exile_core:prep_table",
+    "exile_core:cooks_table"
+  ],
+  "exile_core:landfall/pantry_pass": [
+    "minecraft:beetroot_soup",
+    "minecraft:apple"
+  ],
+  "exile_core:landfall/pantry_pots": [
+    "exile_core:unfired_cooking_pot",
+    "exile_core:clay_cooking_pot",
+    "exile_core:ladle"
+  ],
+  "exile_core:landfall/pantry_row": [
+    "exile_core:storage_jar",
+    "exile_core:crock"
+  ],
+  "exile_core:landfall/pantry_salt": [
+    "exile_core:larder"
+  ],
+  "exile_core:landfall/pantry_scraps": [
+    "exile_core:landfill",
+    "exile_core:lined_landfill"
+  ],
+  "exile_core:landfall/petals": [
+    "botania:white_mystical_petal"
+  ],
+  "exile_core:landfall/quarry_coal": [
+    "exile_core:loose_coal",
+    "minecraft:coal"
+  ],
+  "exile_core:landfall/quarry_display": [
+    "exile_core:quartz_point",
+    "exile_core:pyrite_cube",
+    "exile_core:malachite"
+  ],
+  "exile_core:landfall/quarry_forms": [
+    "exile_core:blade_mould",
+    "exile_core:axe_head_mould",
+    "minecraft:copper_ingot"
+  ],
+  "exile_core:landfall/quarry_rocker": [
+    "exile_core:rocker_box",
+    "create:copper_nugget"
+  ],
+  "exile_core:landfall/quarry_spall": [
+    "exile_core:spalling_stone",
+    "minecraft:raw_copper",
+    "minecraft:gravel"
+  ],
+  "exile_core:landfall/quarry_tub": [
+    "exile_core:leaching_tub",
+    "exile_core:chemists_bench",
+    "exile_core:tannin"
+  ],
+  "exile_core:landfall/route_alloy": [
+    "create:andesite_alloy",
+    "create:andesite_casing"
+  ],
+  "exile_core:landfall/route_awake": [
+    "minecraft:flint"
+  ],
+  "exile_core:landfall/route_bellows": [
+    "exile_core:bellows"
+  ],
+  "exile_core:landfall/route_cast_part": [
+    "exile_core:ingot_mould",
+    "exile_core:pick_head_mould",
+    "minecraft:copper_ingot"
+  ],
+  "exile_core:landfall/route_charcoal": [
+    "exile_core:charcoal_pit",
+    "exile_core:charcoal_pile",
+    "minecraft:charcoal"
+  ],
+  "exile_core:landfall/route_clay": [
+    "minecraft:clay_ball",
+    "exile_core:pit_kiln",
+    "exile_core:crock",
+    "exile_core:storage_jar",
+    "exile_core:crucible",
+    "exile_core:clay_cooking_pot"
+  ],
+  "exile_core:landfall/route_cordage": [
+    "exile_tinkers:cordage"
+  ],
+  "exile_core:landfall/route_eat": [
+    "exile_core:ash_flatbread",
+    "farmersdelight:cutting_board"
+  ],
+  "exile_core:landfall/route_edge": [
+    "tconstruct:small_blade",
+    "tconstruct:dagger"
+  ],
+  "exile_core:landfall/route_find_copper": [
+    "exile_core:loose_copper",
+    "minecraft:raw_copper"
+  ],
+  "exile_core:landfall/route_fire": [
+    "exile_core:bow_drill"
+  ],
+  "exile_core:landfall/route_first_tool": [
+    "tconstruct:dagger",
+    "tconstruct:hand_axe",
+    "exile_tinkers:spear"
+  ],
+  "exile_core:landfall/route_flour": [
+    "create:wheat_flour"
+  ],
+  "exile_core:landfall/route_food": [
+    "exile_tinkers:rawhide_strip",
+    "exile_core:hide_sack",
+    "minecraft:brown_mushroom",
+    "minecraft:red_mushroom",
+    "hexalia:dreamshroom"
+  ],
+  "exile_core:landfall/route_gear_up": [
+    "tconstruct:travelers_helmet",
+    "tconstruct:travelers_chestplate",
+    "tconstruct:travelers_leggings",
+    "tconstruct:travelers_boots",
+    "paraglider:paraglider"
+  ],
+  "exile_core:landfall/route_hands": [
+    "exile_tinkers:plant_fibre",
+    "hexalia:mandrake",
+    "hexalia:witchweed",
+    "hexalia:ghost_fern",
+    "hexalia:spirit_bloom",
+    "hexalia:celestial_bloom"
+  ],
+  "exile_core:landfall/route_keep": [
+    "exile_core:basket",
+    "exile_core:hide_sack",
+    "exile_core:crock",
+    "exile_core:storage_jar"
+  ],
+  "exile_core:landfall/route_leather": [
+    "minecraft:leather",
+    "exile_core:pelt"
+  ],
+  "exile_core:landfall/route_smelt_copper": [
+    "exile_core:crucible",
+    "minecraft:copper_ingot"
+  ],
+  "exile_core:landfall/route_sow": [
+    "minecraft:wheat_seeds"
+  ],
+  "exile_core:landfall/route_stump": [
+    "exile_core:oak_crafting_stump",
+    "minecraft:stick"
+  ],
+  "exile_core:landfall/route_wheel": [
+    "create:andesite_alloy",
+    "create:water_wheel",
+    "create:large_water_wheel",
+    "create:millstone"
+  ],
+  "exile_core:landfall/salt": [
+    "exile_core:salt_pan"
+  ],
+  "exile_core:landfall/samples": [
+    "exile_core:loose_copper"
+  ],
+  "exile_core:landfall/shingles": [
+    "exile_core:roof_shingles"
+  ],
+  "exile_core:landfall/sown": [
+    "minecraft:wheat_seeds"
+  ],
+  "exile_core:landfall/spear": [
+    "exile_tinkers:spear"
+  ],
+  "exile_core:landfall/stump": [
+    "exile_core:oak_crafting_stump",
+    "minecraft:stick"
+  ],
+  "exile_core:landfall/table": [
+    "exile_core:ash_flatbread"
+  ],
+  "exile_core:landfall/trail_blaze": [
+    "minecraft:torch"
+  ],
+  "exile_core:landfall/trail_geode": [
+    "minecraft:calcite",
+    "minecraft:amethyst_shard",
+    "exile_core:rock_salt"
+  ],
+  "exile_core:landfall/trail_paper": [
+    "minecraft:sugar_cane",
+    "exile_core:sketching_kit"
+  ],
+  "exile_core:landfall/trail_press": [
+    "exile_core:yarrow",
+    "exile_core:meadowsweet"
+  ],
+  "exile_core:landfall/trail_tea": [
+    "exile_core:dried_herbs",
+    "exile_core:herb_tea"
+  ],
+  "exile_core:landfall/trail_under": [
+    "minecraft:ladder",
+    "minecraft:cobbled_deepslate"
+  ],
+  "exile_core:landfall/turning": [
+    "create:andesite_alloy",
+    "create:water_wheel",
+    "create:large_water_wheel",
+    "create:millstone"
+  ],
+  "exile_core:landfall/twist": [
+    "exile_tinkers:cordage"
+  ],
+  "exile_core:landfall/watch_cloth": [
+    "exile_core:bandage",
+    "exile_core:splint",
+    "exile_core:basket"
+  ],
+  "exile_core:landfall/watch_door": [
+    "minecraft:oak_door",
+    "minecraft:birch_door"
+  ],
+  "exile_core:landfall/watch_lance": [
+    "tconstruct:javelin",
+    "minecraft:gunpowder"
+  ],
+  "exile_core:landfall/watch_muster": [
+    "tconstruct:travelers_shield",
+    "exile_core:copper_lantern"
+  ],
+  "exile_core:landfall/watch_racks": [
+    "exile_core:weapon_rack",
+    "exile_core:armour_rack"
+  ],
+  "exile_core:landfall/watch_twist": [
+    "exile_core:splint"
+  ],
+  "exile_core:landfall/yard_barracks": [
+    "minecraft:red_bed",
+    "minecraft:glass_pane"
+  ],
+  "exile_core:landfall/yard_bench": [
+    "exile_core:workbench",
+    "tconstruct:part_chest"
+  ],
+  "exile_core:landfall/yard_crank": [
+    "exile_core:crank_sawmill"
+  ],
+  "exile_core:landfall/yard_inventory": [
+    "exile_core:storehouse_controller",
+    "exile_core:storehouse_rack"
+  ],
+  "exile_core:landfall/yard_saw": [
+    "exile_core:sawhorse",
+    "exile_tinkers:saw"
+  ],
+  "exile_core:landfall/yard_spares": [
+    "exile_core:parts_pouch",
+    "tconstruct:tool_handle",
+    "tconstruct:small_blade"
+  ],
+  "exile_core:library/augment": [
+    "apotheosis:augmenting_table"
+  ],
+  "exile_core:library/blaze_enchanter": [
+    "create_enchantment_industry:blaze_enchanter"
+  ],
+  "exile_core:library/gem_cutter": [
+    "exile_tinkers:lapidary_wheel"
+  ],
+  "exile_core:library/library": [
+    "exile_core:arcana_bench"
+  ],
+  "exile_core:library/liquid_resonance": [
+    "create_enchantment_industry:experience_bucket"
+  ],
+  "exile_core:library/reforge": [
+    "apotheosis:reforging_table"
+  ],
+  "exile_core:library/salvage": [
+    "apotheosis:salvaging_table"
+  ],
+  "exile_core:mining/coal": [
+    "minecraft:coal"
+  ],
+  "exile_core:mining/copper": [
+    "minecraft:raw_copper"
+  ],
+  "exile_core:mining/davy": [
+    "exile_core:davy_lamp"
+  ],
+  "exile_core:mining/debris": [
+    "minecraft:ancient_debris",
+    "tconstruct:raw_cobalt"
+  ],
+  "exile_core:mining/diamond": [
+    "minecraft:diamond"
+  ],
+  "exile_core:mining/gold": [
+    "minecraft:raw_gold",
+    "tfmg:raw_lead"
+  ],
+  "exile_core:mining/iron": [
+    "minecraft:raw_iron"
+  ],
+  "exile_core:mining/lapis": [
+    "minecraft:lapis_lazuli"
+  ],
+  "exile_core:mining/neodymium": [
+    "alexscaves:raw_azure_neodymium",
+    "alexscaves:raw_scarlet_neodymium"
+  ],
+  "exile_core:mining/nether_ores": [
+    "minecraft:quartz"
+  ],
+  "exile_core:mining/nickel": [
+    "oritech:raw_nickel",
+    "ae2:certus_quartz_crystal"
+  ],
+  "exile_core:mining/prospect": [
+    "satiscraftory:resource_scanner"
+  ],
+  "exile_core:mining/sulfur": [
+    "tfmg:sulfur"
+  ],
+  "exile_core:mining/uranium": [
+    "oritech:raw_uranium",
+    "oritech:raw_platinum"
+  ],
+  "exile_core:mining/zinc": [
+    "create:raw_zinc"
+  ],
+  "exile_core:smithing/alloys": [
+    "tconstruct:rose_gold_ingot",
+    "tconstruct:slimesteel_ingot"
+  ],
+  "exile_core:smithing/anvil": [
+    "tconstruct:tinkers_anvil"
+  ],
+  "exile_core:smithing/bronze": [
+    "alloyed:bronze_ingot",
+    "tconstruct:amethyst_bronze_ingot"
+  ],
+  "exile_core:smithing/cast": [
+    "exile_core:ingot_mould",
+    "exile_core:pick_head_mould",
+    "minecraft:copper_ingot"
+  ],
+  "exile_core:smithing/cobalt": [
+    "tconstruct:cobalt_ingot"
+  ],
+  "exile_core:smithing/enderite": [
+    "exile_wilderness:enderite_ingot"
+  ],
+  "exile_core:smithing/foundry": [
+    "tconstruct:foundry_controller"
+  ],
+  "exile_core:smithing/nether_alloys": [
+    "tconstruct:manyullyn_ingot",
+    "tconstruct:hepatizon_ingot",
+    "tconstruct:queens_slime_ingot"
+  ],
+  "exile_core:smithing/netherite": [
+    "minecraft:netherite_ingot"
+  ],
+  "exile_core:smithing/repair": [
+    "tconstruct:repair_kit"
+  ],
+  "exile_core:smithing/starsteel": [
+    "exile_tinkers:starsteel_ingot"
+  ],
+  "exile_core:smithing/steel": [
+    "alloyed:steel_ingot"
+  ],
+  "exile_core:spellcraft/blood_cauldron": [
+    "irons_spellbooks:blood_cauldron"
+  ],
+  "exile_core:spellcraft/diamond_book": [
+    "irons_spellbooks:diamond_spell_book"
+  ],
+  "exile_core:spellcraft/epic_ink": [
+    "irons_spellbooks:epic_ink"
+  ],
+  "exile_core:spellcraft/forge": [
+    "irons_spellbooks:scroll_forge"
+  ],
+  "exile_core:spellcraft/legendary_ink": [
+    "irons_spellbooks:legendary_ink"
+  ],
+  "exile_core:spellcraft/netherite_book": [
+    "irons_spellbooks:netherite_spell_book"
+  ],
+  "exile_core:spellcraft/rare_ink": [
+    "irons_spellbooks:rare_ink"
+  ],
+  "exile_core:spellcraft/scroll": [
+    "irons_spellbooks:scroll"
+  ],
+  "exile_core:spellcraft/tome": [
+    "irons_spellbooks:iron_spell_book"
+  ],
+  "exile_core:spellcraft/uncommon_ink": [
+    "irons_spellbooks:uncommon_ink"
+  ],
+  "exile_core:spellcraft/ward_ring": [
+    "irons_spellbooks:frostward_ring",
+    "irons_spellbooks:poisonward_ring",
+    "irons_spellbooks:fireward_ring"
+  ],
+  "exile_frontier:above_the_sky/air_lure": [
+    "exile_frontier:air_lure"
+  ],
+  "exile_frontier:above_the_sky/awakened": [
+    "draconicevolution:awakened_draconium_ingot"
+  ],
+  "exile_frontier:above_the_sky/bulk_storage": [
+    "megacells:bulk_item_cell"
+  ],
+  "exile_frontier:above_the_sky/carbide": [
+    "superbwarfare:cemented_carbide_ingot"
+  ],
+  "exile_frontier:above_the_sky/deep_drawers": [
+    "storagedrawers:iron_storage_upgrade"
+  ],
+  "exile_frontier:above_the_sky/deep_drill": [
+    "oritech:deep_drill_block"
+  ],
+  "exile_frontier:above_the_sky/dragons_breath": [
+    "minecraft:dragon_breath"
+  ],
+  "exile_frontier:above_the_sky/ender_chest": [
+    "minecraft:ender_chest"
+  ],
+  "exile_frontier:above_the_sky/ender_jar": [
+    "ars_additions:ender_source_jar"
+  ],
+  "exile_frontier:above_the_sky/enderite": [
+    "exile_wilderness:enderite_ingot"
+  ],
+  "exile_frontier:above_the_sky/extreme_table": [
+    "avaritia:extreme_crafting_table"
+  ],
+  "exile_frontier:above_the_sky/factory_building": [
+    "exile_core:factory_controller"
+  ],
+  "exile_frontier:above_the_sky/hermetic_seal": [
+    "celestech:implante_sellado_hermetico_1",
+    "celestech:implante_sellado_hermetico_2",
+    "celestech:implante_sellado_hermetico_3"
+  ],
+  "exile_frontier:above_the_sky/implant": [
+    "celestech:implant_table"
+  ],
+  "exile_frontier:above_the_sky/lumen": [
+    "exile_core:lumen_lens"
+  ],
+  "exile_frontier:above_the_sky/nebula_condenser": [
+    "celestech:nebula_condenser"
+  ],
+  "exile_frontier:above_the_sky/netherite_backpack": [
+    "sophisticatedbackpacks:netherite_backpack"
+  ],
+  "exile_frontier:above_the_sky/outer_end": [
+    "minecraft:shulker_shell"
+  ],
+  "exile_frontier:above_the_sky/plasma_arc": [
+    "celestech:plasma_arc_furnace"
+  ],
+  "exile_frontier:above_the_sky/portal_frame": [
+    "irons_spellbooks:portal_frame"
+  ],
+  "exile_frontier:above_the_sky/quantum_ring": [
+    "ae2:quantum_ring"
+  ],
+  "exile_frontier:above_the_sky/rocket": [
+    "rocketnautics:rocket_thruster"
+  ],
+  "exile_frontier:above_the_sky/rolling_mill": [
+    "celestech:magnetic_rolling_mill"
+  ],
+  "exile_frontier:above_the_sky/route_breath": [
+    "minecraft:dragon_breath"
+  ],
+  "exile_frontier:above_the_sky/route_carbide": [
+    "superbwarfare:cemented_carbide_ingot"
+  ],
+  "exile_frontier:above_the_sky/route_drill": [
+    "oritech:deep_drill_block"
+  ],
+  "exile_frontier:above_the_sky/route_ender_chest": [
+    "minecraft:ender_chest"
+  ],
+  "exile_frontier:above_the_sky/route_enderite": [
+    "exile_wilderness:enderite_ingot"
+  ],
+  "exile_frontier:above_the_sky/route_factory": [
+    "exile_core:factory_controller"
+  ],
+  "exile_frontier:above_the_sky/route_implant": [
+    "celestech:implant_table"
+  ],
+  "exile_frontier:above_the_sky/route_jar": [
+    "ars_additions:ender_source_jar"
+  ],
+  "exile_frontier:above_the_sky/route_lure": [
+    "exile_frontier:air_lure"
+  ],
+  "exile_frontier:above_the_sky/route_outer": [
+    "minecraft:shulker_shell"
+  ],
+  "exile_frontier:above_the_sky/route_radar": [
+    "celestech:star_radar"
+  ],
+  "exile_frontier:above_the_sky/route_rocket": [
+    "rocketnautics:rocket_thruster"
+  ],
+  "exile_frontier:above_the_sky/route_seal": [
+    "celestech:implante_sellado_hermetico_1",
+    "celestech:implante_sellado_hermetico_2",
+    "celestech:implante_sellado_hermetico_3"
+  ],
+  "exile_frontier:above_the_sky/route_selenarch": [
+    "exile_frontier:lodestar"
+  ],
+  "exile_frontier:above_the_sky/route_shipyard": [
+    "celestech:rocket_shipyard",
+    "celestech:mission_tablet"
+  ],
+  "exile_frontier:above_the_sky/route_shulker": [
+    "minecraft:shulker_box"
+  ],
+  "exile_frontier:above_the_sky/route_spatial": [
+    "ae2:spatial_storage_cell_2",
+    "ae2:spatial_io_port"
+  ],
+  "exile_frontier:above_the_sky/route_titanium": [
+    "rocketnautics:titanium_alloy"
+  ],
+  "exile_frontier:above_the_sky/route_ward": [
+    "magnumtorch:diamond_magnum_torch"
+  ],
+  "exile_frontier:above_the_sky/selenarch": [
+    "exile_frontier:lodestar"
+  ],
+  "exile_frontier:above_the_sky/shulker": [
+    "minecraft:shulker_box"
+  ],
+  "exile_frontier:above_the_sky/spatial": [
+    "ae2:spatial_storage_cell_2",
+    "ae2:spatial_io_port"
+  ],
+  "exile_frontier:above_the_sky/star_radar": [
+    "celestech:star_radar"
+  ],
+  "exile_frontier:above_the_sky/titanium_alloy": [
+    "rocketnautics:titanium_alloy"
+  ],
+  "exile_frontier:above_the_sky/ward_torch": [
+    "magnumtorch:diamond_magnum_torch"
+  ],
+  "exile_frontier:above_the_sky/wireless": [
+    "ae2:wireless_access_point",
+    "ae2:wireless_terminal"
+  ],
+  "exile_frontier:ender_dragon/atomic_forge": [
+    "oritech:atomic_forge_block"
+  ],
+  "exile_frontier:ender_dragon/autocraft": [
+    "ae2:molecular_assembler",
+    "create:factory_gauge"
+  ],
+  "exile_frontier:ender_dragon/battery": [
+    "oritech:advanced_battery"
+  ],
+  "exile_frontier:ender_dragon/beacon": [
+    "minecraft:beacon"
+  ],
+  "exile_frontier:ender_dragon/bulk_cell": [
+    "ae2:item_storage_cell_4k",
+    "megacells:bulk_item_cell"
+  ],
+  "exile_frontier:ender_dragon/cannon_interface": [
+    "schematicenergistics:cannon_interface"
+  ],
+  "exile_frontier:ender_dragon/compression": [
+    "megacells:compression_card"
+  ],
+  "exile_frontier:ender_dragon/condenser": [
+    "ae2:condenser",
+    "ae2:singularity"
+  ],
+  "exile_frontier:ender_dragon/draconium": [
+    "draconicevolution:draconium_ingot"
+  ],
+  "exile_frontier:ender_dragon/dragon_scale": [
+    "tconstruct:dragon_scale"
+  ],
+  "exile_frontier:ender_dragon/energy_core": [
+    "draconicevolution:energy_core"
+  ],
+  "exile_frontier:ender_dragon/essence_seeds": [
+    "mysticalagriculture:infusion_altar"
+  ],
+  "exile_frontier:ender_dragon/eyes": [
+    "minecraft:ender_eye"
+  ],
+  "exile_frontier:ender_dragon/fusion": [
+    "draconicevolution:crafting_core"
+  ],
+  "exile_frontier:ender_dragon/gas_centrifuge": [
+    "celestech:gas_centrifuge"
+  ],
+  "exile_frontier:ender_dragon/geiger": [
+    "exile_core:geiger_counter"
+  ],
+  "exile_frontier:ender_dragon/machine_addons": [
+    "oritech:machine_processing_addon",
+    "oritech:machine_extender"
+  ],
+  "exile_frontier:ender_dragon/nether_star": [
+    "minecraft:nether_star"
+  ],
+  "exile_frontier:ender_dragon/network": [
+    "ae2:controller",
+    "ae2:drive"
+  ],
+  "exile_frontier:ender_dragon/reactor": [
+    "oritech:reactor_controller"
+  ],
+  "exile_frontier:ender_dragon/receiver": [
+    "oritech:laser_receiver"
+  ],
+  "exile_frontier:ender_dragon/requester": [
+    "merequester:requester"
+  ],
+  "exile_frontier:ender_dragon/route_archmage": [
+    "ars_nouveau:archmage_spell_book",
+    "irons_spellbooks:netherite_spell_book"
+  ],
+  "exile_frontier:ender_dragon/route_autocraft": [
+    "ae2:molecular_assembler",
+    "create:factory_gauge"
+  ],
+  "exile_frontier:ender_dragon/route_beacon": [
+    "minecraft:beacon"
+  ],
+  "exile_frontier:ender_dragon/route_bulk": [
+    "ae2:item_storage_cell_4k",
+    "megacells:bulk_item_cell"
+  ],
+  "exile_frontier:ender_dragon/route_bus": [
+    "ae2:storage_bus"
+  ],
+  "exile_frontier:ender_dragon/route_cell": [
+    "oritech:advanced_battery"
+  ],
+  "exile_frontier:ender_dragon/route_eyes": [
+    "minecraft:ender_eye"
+  ],
+  "exile_frontier:ender_dragon/route_geiger": [
+    "exile_core:geiger_counter"
+  ],
+  "exile_frontier:ender_dragon/route_network": [
+    "ae2:controller",
+    "ae2:drive"
+  ],
+  "exile_frontier:ender_dragon/route_printer": [
+    "schematicenergistics:cannon_interface"
+  ],
+  "exile_frontier:ender_dragon/route_reactor": [
+    "oritech:reactor_controller"
+  ],
+  "exile_frontier:ender_dragon/route_requester": [
+    "merequester:requester"
+  ],
+  "exile_frontier:ender_dragon/route_seeds": [
+    "mysticalagriculture:infusion_altar"
+  ],
+  "exile_frontier:ender_dragon/route_star": [
+    "minecraft:nether_star"
+  ],
+  "exile_frontier:ender_dragon/route_starsteel": [
+    "exile_tinkers:starsteel_ingot"
+  ],
+  "exile_frontier:ender_dragon/route_uranium": [
+    "oritech:raw_uranium",
+    "oritech:raw_platinum"
+  ],
+  "exile_frontier:ender_dragon/shipyard": [
+    "celestech:rocket_shipyard",
+    "celestech:mission_tablet"
+  ],
+  "exile_frontier:ender_dragon/singularity": [
+    "avaritia:singularity"
+  ],
+  "exile_frontier:ender_dragon/starwake": [
+    "exile_frontier:starwake_loam",
+    "exile_frontier:starwake_crust",
+    "exile_frontier:starwake_slate",
+    "exile_frontier:starwake_tendril"
+  ],
+  "exile_frontier:ender_dragon/storage_bus": [
+    "ae2:storage_bus"
+  ],
+  "exile_frontier:first_spark/accumulator": [
+    "createaddition:modular_accumulator"
+  ],
+  "exile_frontier:first_spark/beam_guard": [
+    "creategbd:guardian_beam_capacitor",
+    "creategbd:basic_laser_turret"
+  ],
+  "exile_frontier:first_spark/bronze": [
+    "alloyed:bronze_ingot"
+  ],
+  "exile_frontier:first_spark/bronze_gun": [
+    "createbigcannons:cannon_drill",
+    "createbigcannons:bronze_cannon_barrel",
+    "createbigcannons:bronze_cannon_chamber"
+  ],
+  "exile_frontier:first_spark/burst_lab": [
+    "botania:spreader_turntable",
+    "botania:managlass_pane",
+    "botania:tiny_planet_block"
+  ],
+  "exile_frontier:first_spark/cannon": [
+    "createbigcannons:cannon_mount",
+    "createbigcannons:solid_shot"
+  ],
+  "exile_frontier:first_spark/carriage": [
+    "createbigcannons:cannon_carriage"
+  ],
+  "exile_frontier:first_spark/compacting": [
+    "storagedrawers:compacting_drawers_3",
+    "storagedrawers:compacting_half_drawers_2"
+  ],
+  "exile_frontier:first_spark/computer": [
+    "computercraft:computer_normal",
+    "computercraft:monitor_normal"
+  ],
+  "exile_frontier:first_spark/courier_disk": [
+    "computercraft:disk_drive",
+    "computercraft:disk"
+  ],
+  "exile_frontier:first_spark/cumulonimbus": [
+    "legendary_monsters:eye_of_air"
+  ],
+  "exile_frontier:first_spark/diesel": [
+    "createdieselgenerators:burner",
+    "createdieselgenerators:plant_oil_bucket"
+  ],
+  "exile_frontier:first_spark/dispatch": [
+    "computercraft:wireless_modem_normal",
+    "computercraft:pocket_computer_normal",
+    "createaddition:digital_adapter"
+  ],
+  "exile_frontier:first_spark/drawer_controller": [
+    "storagedrawers:controller"
+  ],
+  "exile_frontier:first_spark/drawer_keys": [
+    "storagedrawers:drawer_key",
+    "storagedrawers:quantify_key"
+  ],
+  "exile_frontier:first_spark/drawer_upgrades": [
+    "storagedrawers:fill_level_upgrade",
+    "storagedrawers:balanced_fill_upgrade"
+  ],
+  "exile_frontier:first_spark/drawers": [
+    "storagedrawers:oak_full_drawers_1"
+  ],
+  "exile_frontier:first_spark/drive_pulley": [
+    "exile_core:drive_pulley"
+  ],
+  "exile_frontier:first_spark/drive_train": [
+    "simulated:throttle_lever",
+    "simulated:directional_gearshift"
+  ],
+  "exile_frontier:first_spark/facade": [
+    "exile_core:conduit_facade"
+  ],
+  "exile_frontier:first_spark/factory_bell": [
+    "computercraft:speaker",
+    "computercraft:redstone_relay",
+    "computercraft:cable"
+  ],
+  "exile_frontier:first_spark/field_service": [
+    "create:mechanical_harvester",
+    "create:mechanical_plough",
+    "createaddition:portable_energy_interface"
+  ],
+  "exile_frontier:first_spark/floating_track": [
+    "alexscaves:magnetic_activator",
+    "alexscaves:magnetic_levitation_rail",
+    "minecraft:minecart"
+  ],
+  "exile_frontier:first_spark/gun_watch": [
+    "exile_core:rumble_sac",
+    "exile_core:listening_drum",
+    "exile_core:fire_control"
+  ],
+  "exile_frontier:first_spark/ice_garden": [
+    "aquamirae:wisteria_niveis",
+    "aquamirae:oxyhelium"
+  ],
+  "exile_frontier:first_spark/ice_shelter": [
+    "aquamirae:logbook",
+    "aquamirae:esca",
+    "aquamirae:luminescent_lamp"
+  ],
+  "exile_frontier:first_spark/ice_supper": [
+    "aquamirae:cooked_spinefish",
+    "aquamirae:sea_stew"
+  ],
+  "exile_frontier:first_spark/ice_watch": [
+    "aquamirae:sharp_bones"
+  ],
+  "exile_frontier:first_spark/iron_hunt": [
+    "alexscaves:heart_of_iron"
+  ],
+  "exile_frontier:first_spark/lantern": [
+    "create_enchantment_industry:experience_lantern"
+  ],
+  "exile_frontier:first_spark/line_crew": [
+    "immersiveengineering:connector_lv_relay",
+    "immersiveengineering:voltmeter",
+    "immersiveengineering:wirecutter"
+  ],
+  "exile_frontier:first_spark/loading": [
+    "createbigcannons:packed_gunpowder",
+    "createbigcannons:ram_rod"
+  ],
+  "exile_frontier:first_spark/machine_kitchen": [
+    "create:spout"
+  ],
+  "exile_frontier:first_spark/magnet": [
+    "alexscaves:scarlet_magnet",
+    "alexscaves:azure_magnet",
+    "tfmg:magnet"
+  ],
+  "exile_frontier:first_spark/mana_clock": [
+    "botania:mana_detector",
+    "botania:mana_powder",
+    "botania:animated_torch"
+  ],
+  "exile_frontier:first_spark/mana_loom": [
+    "botania:mana_string",
+    "botania:manaweave_cloth"
+  ],
+  "exile_frontier:first_spark/mellarium": [
+    "complicated_bees:comb"
+  ],
+  "exile_frontier:first_spark/mobile_store": [
+    "create:portable_storage_interface",
+    "create:brass_tunnel"
+  ],
+  "exile_frontier:first_spark/motor": [
+    "createaddition:electric_motor"
+  ],
+  "exile_frontier:first_spark/night_counter": [
+    "storagedrawers:illumination_upgrade",
+    "storagedrawers:keyring",
+    "create:content_observer"
+  ],
+  "exile_frontier:first_spark/notor_beacon": [
+    "alexscaves:notor_gizmo",
+    "alexscaves:magnetic_light"
+  ],
+  "exile_frontier:first_spark/novice": [
+    "ars_nouveau:novice_spell_book"
+  ],
+  "exile_frontier:first_spark/opposite_poles": [
+    "alexscaves:scarlet_magnet",
+    "alexscaves:azure_magnet"
+  ],
+  "exile_frontier:first_spark/overhead": [
+    "createaddition:alternator",
+    "immersiveengineering:wirecoil_copper",
+    "immersiveengineering:treated_post"
+  ],
+  "exile_frontier:first_spark/parts_wall": [
+    "storagedrawers:oak_full_drawers_2",
+    "storagedrawers:oak_full_drawers_4",
+    "storagedrawers:oak_trim"
+  ],
+  "exile_frontier:first_spark/petal_nursery": [
+    "botania:flower_pouch",
+    "botania:petal_pouch",
+    "botania:boreal_seeds",
+    "botania:infestation_spores"
+  ],
+  "exile_frontier:first_spark/powder_room": [
+    "exile_core:munitions_rack",
+    "createbigcannons:shot_balls",
+    "createbigcannons:bag_of_grapeshot",
+    "createbigcannons:cannon_loader"
+  ],
+  "exile_frontier:first_spark/press_room": [
+    "computercraft:printer",
+    "computercraft:printed_page"
+  ],
+  "exile_frontier:first_spark/printer": [
+    "create_enchantment_industry:printer"
+  ],
+  "exile_frontier:first_spark/prop_trial": [
+    "aeronautics:propeller_bearing",
+    "aeronautics:wooden_propeller",
+    "aeronautics:andesite_propeller",
+    "simulated:analog_transmission"
+  ],
+  "exile_frontier:first_spark/pump_house": [
+    "createaddition:electric_pump",
+    "create:smart_fluid_pipe",
+    "create:fluid_tank"
+  ],
+  "exile_frontier:first_spark/rain_garden": [
+    "botania:teru_teru_bozu",
+    "botania:pasture_seeds"
+  ],
+  "exile_frontier:first_spark/receiving_dock": [
+    "storagedrawers:controller_io",
+    "create:smart_chute",
+    "create:brass_funnel"
+  ],
+  "exile_frontier:first_spark/relay_oven": [
+    "exile_core:timer_3s",
+    "exile_core:blue_signal_wire",
+    "exile_core:actuator",
+    "immersiveengineering:breaker_switch"
+  ],
+  "exile_frontier:first_spark/resonance": [
+    "exile_core:resonance_cell"
+  ],
+  "exile_frontier:first_spark/road_survey": [
+    "simulated:navigation_table",
+    "simulated:altitude_sensor",
+    "simulated:velocity_sensor"
+  ],
+  "exile_frontier:first_spark/route_bronze": [
+    "alloyed:bronze_ingot",
+    "tconstruct:amethyst_bronze_ingot"
+  ],
+  "exile_frontier:first_spark/route_cannon": [
+    "createbigcannons:cannon_mount",
+    "createbigcannons:solid_shot"
+  ],
+  "exile_frontier:first_spark/route_computer": [
+    "computercraft:computer_normal",
+    "computercraft:monitor_normal"
+  ],
+  "exile_frontier:first_spark/route_controller": [
+    "storagedrawers:controller"
+  ],
+  "exile_frontier:first_spark/route_core": [
+    "exile_frontier:splinter_core"
+  ],
+  "exile_frontier:first_spark/route_drawers": [
+    "storagedrawers:oak_full_drawers_1"
+  ],
+  "exile_frontier:first_spark/route_facade": [
+    "exile_core:conduit_facade"
+  ],
+  "exile_frontier:first_spark/route_generator": [
+    "createdieselgenerators:burner",
+    "createdieselgenerators:plant_oil_bucket"
+  ],
+  "exile_frontier:first_spark/route_kitchen": [
+    "create:spout"
+  ],
+  "exile_frontier:first_spark/route_library": [
+    "exile_core:arcana_bench"
+  ],
+  "exile_frontier:first_spark/route_logic": [
+    "immersiveengineering:breaker_switch"
+  ],
+  "exile_frontier:first_spark/route_magnet": [
+    "alexscaves:scarlet_magnet",
+    "alexscaves:azure_magnet",
+    "tfmg:magnet"
+  ],
+  "exile_frontier:first_spark/route_mana": [
+    "botania:mana_spreader",
+    "botania:mana_pool"
+  ],
+  "exile_frontier:first_spark/route_novice": [
+    "ars_nouveau:novice_spell_book",
+    "ars_nouveau:source_jar"
+  ],
+  "exile_frontier:first_spark/route_overhead": [
+    "createaddition:alternator",
+    "immersiveengineering:wirecoil_copper",
+    "immersiveengineering:treated_post"
+  ],
+  "exile_frontier:first_spark/route_spark": [
+    "createaddition:capacitor",
+    "immersiveengineering:connector_lv"
+  ],
+  "exile_frontier:first_spark/route_upgrade": [
+    "exile_core:bronze_speed_upgrade",
+    "exile_core:bronze_capacity_upgrade",
+    "exile_core:bronze_efficiency_upgrade",
+    "exile_core:bronze_processing_upgrade",
+    "exile_core:bronze_yield_upgrade"
+  ],
+  "exile_frontier:first_spark/route_vault": [
+    "create:item_vault"
+  ],
+  "exile_frontier:first_spark/route_wheels": [
+    "simulated:physics_assembler",
+    "simulated:steering_wheel"
+  ],
+  "exile_frontier:first_spark/route_wires": [
+    "exile_core:red_wire"
+  ],
+  "exile_frontier:first_spark/salt_works": [
+    "exile_core:electrolysis_cell",
+    "chemlib:oxygen_bucket",
+    "chemlib:chlorine_bucket"
+  ],
+  "exile_frontier:first_spark/spark": [
+    "createaddition:capacitor",
+    "immersiveengineering:connector_lv"
+  ],
+  "exile_frontier:first_spark/splinter_core": [
+    "exile_frontier:splinter_core"
+  ],
+  "exile_frontier:first_spark/suspension": [
+    "simulated:swivel_bearing",
+    "simulated:spring",
+    "simulated:torsion_spring"
+  ],
+  "exile_frontier:first_spark/swarf_yard": [
+    "alexscaves:ferrouslime_ball",
+    "alexscaves:metal_swarf"
+  ],
+  "exile_frontier:first_spark/tesla": [
+    "createaddition:tesla_coil"
+  ],
+  "exile_frontier:first_spark/tow_rig": [
+    "simulated:rope_winch",
+    "simulated:rope_connector",
+    "simulated:rope_coupling"
+  ],
+  "exile_frontier:first_spark/town_manual": [
+    "computercraft:printed_pages",
+    "computercraft:printed_book",
+    "minecraft:lectern"
+  ],
+  "exile_frontier:first_spark/vault": [
+    "create:item_vault"
+  ],
+  "exile_frontier:first_spark/wheels": [
+    "simulated:physics_assembler",
+    "simulated:steering_wheel"
+  ],
+  "exile_frontier:first_spark/wire_kiln": [
+    "exile_core:electric_heater",
+    "create:basin",
+    "create:mechanical_mixer"
+  ],
+  "exile_frontier:first_spark/wiring": [
+    "exile_core:red_wire"
+  ],
+  "exile_frontier:foundry_keeper/apparatus": [
+    "ars_nouveau:enchanting_apparatus"
+  ],
+  "exile_frontier:foundry_keeper/blast_bricks": [
+    "immersiveengineering:blastbrick"
+  ],
+  "exile_frontier:foundry_keeper/blast_proof": [
+    "exile_core:hardened_conduit_facade"
+  ],
+  "exile_frontier:foundry_keeper/cloggrum": [
+    "undergarden:cloggrum_ingot"
+  ],
+  "exile_frontier:foundry_keeper/coke_bricks": [
+    "immersiveengineering:cokebrick"
+  ],
+  "exile_frontier:foundry_keeper/crucible": [
+    "exile_frontier:keepers_crucible"
+  ],
+  "exile_frontier:foundry_keeper/density": [
+    "storagedrawers:obsidian_storage_upgrade"
+  ],
+  "exile_frontier:foundry_keeper/ench_library": [
+    "apothic_enchanting:library"
+  ],
+  "exile_frontier:foundry_keeper/excavator": [
+    "offroad:borehead_bearing",
+    "offroad:rockcutting_wheel"
+  ],
+  "exile_frontier:foundry_keeper/frogport": [
+    "create:package_frogport"
+  ],
+  "exile_frontier:foundry_keeper/froststeel": [
+    "undergarden:froststeel_ingot"
+  ],
+  "exile_frontier:foundry_keeper/gearwork_heart": [
+    "exile_frontier:gearwork_heart"
+  ],
+  "exile_frontier:foundry_keeper/hover_pack": [
+    "create_jetpack:jetpack"
+  ],
+  "exile_frontier:foundry_keeper/manasteel": [
+    "botania:manasteel_ingot"
+  ],
+  "exile_frontier:foundry_keeper/obsidian": [
+    "minecraft:obsidian"
+  ],
+  "exile_frontier:foundry_keeper/pylons": [
+    "light_bulb_addon_create_crafts_and__addions:pylon_foot",
+    "immersiveengineering:transformer"
+  ],
+  "exile_frontier:foundry_keeper/quickfire": [
+    "createbigcannons:quickfiring_mechanism"
+  ],
+  "exile_frontier:foundry_keeper/redstone_link": [
+    "create:redstone_link"
+  ],
+  "exile_frontier:foundry_keeper/route_apparatus": [
+    "ars_nouveau:enchanting_apparatus"
+  ],
+  "exile_frontier:foundry_keeper/route_armour": [
+    "tconstruct:plate_chestplate"
+  ],
+  "exile_frontier:foundry_keeper/route_enchanter": [
+    "create_enchantment_industry:blaze_enchanter"
+  ],
+  "exile_frontier:foundry_keeper/route_fly": [
+    "create_jetpack:jetpack"
+  ],
+  "exile_frontier:foundry_keeper/route_forge": [
+    "tconstruct:foundry_controller"
+  ],
+  "exile_frontier:foundry_keeper/route_frogport": [
+    "create:package_frogport"
+  ],
+  "exile_frontier:foundry_keeper/route_gatling": [
+    "cgs:gatling",
+    "irons_artifice:arquebus"
+  ],
+  "exile_frontier:foundry_keeper/route_hardened": [
+    "exile_core:hardened_conduit_facade"
+  ],
+  "exile_frontier:foundry_keeper/route_heart": [
+    "exile_frontier:gearwork_heart"
+  ],
+  "exile_frontier:foundry_keeper/route_hv": [
+    "light_bulb_addon_create_crafts_and__addions:pylon_foot",
+    "immersiveengineering:transformer",
+    "immersiveengineering:current_transformer"
+  ],
+  "exile_frontier:foundry_keeper/route_manasteel": [
+    "botania:manasteel_ingot",
+    "botania:rune_of_water"
+  ],
+  "exile_frontier:foundry_keeper/route_obsidian": [
+    "minecraft:obsidian"
+  ],
+  "exile_frontier:foundry_keeper/route_steel": [
+    "alloyed:steel_ingot"
+  ],
+  "exile_frontier:foundry_keeper/route_superheat_press": [
+    "minecraft:diamond_block",
+    "minecraft:emerald_block"
+  ],
+  "exile_frontier:foundry_keeper/route_ticker": [
+    "create:stock_ticker"
+  ],
+  "exile_frontier:foundry_keeper/route_turtle": [
+    "computercraft:turtle_normal",
+    "computercraft:turtle_advanced"
+  ],
+  "exile_frontier:foundry_keeper/steel": [
+    "alloyed:steel_ingot"
+  ],
+  "exile_frontier:foundry_keeper/steel_plate": [
+    "tconstruct:plate_chestplate"
+  ],
+  "exile_frontier:foundry_keeper/stock_ticker": [
+    "create:stock_ticker"
+  ],
+  "exile_frontier:foundry_keeper/stockpile_switch": [
+    "create:stockpile_switch"
+  ],
+  "exile_frontier:foundry_keeper/stoneborn": [
+    "undergarden:regalium_crystal"
+  ],
+  "exile_frontier:foundry_keeper/superheat_press": [
+    "minecraft:diamond_block",
+    "minecraft:emerald_block"
+  ],
+  "exile_frontier:foundry_keeper/turtle": [
+    "computercraft:turtle_normal",
+    "computercraft:turtle_advanced"
+  ],
+  "exile_frontier:foundry_keeper/under_table": [
+    "undergarden:roasted_underbeans",
+    "undergarden:gloomgourd_pie",
+    "undergarden:dweller_steak",
+    "undergarden:cooked_gwibling",
+    "undergarden:bloody_stew",
+    "undergarden:inky_stew",
+    "undergarden:indigo_stew",
+    "undergarden:veiled_stew"
+  ],
+  "exile_frontier:foundry_keeper/utherium": [
+    "undergarden:utherium_crystal"
+  ],
+  "exile_frontier:foundry_keeper/void": [
+    "storagedrawers:void_upgrade"
+  ],
+  "exile_frontier:foundry_keeper/welder": [
+    "createbigcannons:cannon_welder"
+  ],
+  "exile_frontier:hollow_star/draconic_reactor": [
+    "draconicevolution:reactor_core"
+  ],
+  "exile_frontier:hollow_star/foreman_core": [
+    "exile_frontier:foreman_core"
+  ],
+  "exile_frontier:hollow_star/harrier_core": [
+    "exile_frontier:harrier_core"
+  ],
+  "exile_frontier:hollow_star/lens": [
+    "exile_frontier:starlit_lens"
+  ],
+  "exile_frontier:hollow_star/leviathan_core": [
+    "exile_frontier:leviathan_core"
+  ],
+  "exile_frontier:hollow_star/lodestar": [
+    "exile_frontier:lodestar"
+  ],
+  "exile_frontier:hollow_star/nullium_bin": [
+    "exile_core:nullium_bin"
+  ],
+  "exile_frontier:hollow_star/prismium": [
+    "exile_frontier:prismium_ingot"
+  ],
+  "exile_frontier:hollow_star/pyrrhium_coil": [
+    "exile_core:pyrrhium_coil"
+  ],
+  "exile_frontier:hollow_star/reach_foci": [
+    "exile_tinkers:focus_crystal"
+  ],
+  "exile_frontier:hollow_star/reach_hazards": [
+    "exile_frontier:raw_fulgurium"
+  ],
+  "exile_frontier:hollow_star/rift_frame": [
+    "minecraft:crying_obsidian"
+  ],
+  "exile_frontier:hollow_star/route_coil": [
+    "exile_core:pyrrhium_coil"
+  ],
+  "exile_frontier:hollow_star/route_cores": [
+    "exile_frontier:leviathan_core",
+    "exile_frontier:foreman_core",
+    "exile_frontier:harrier_core"
+  ],
+  "exile_frontier:hollow_star/route_lens": [
+    "exile_frontier:starlit_lens"
+  ],
+  "exile_frontier:hollow_star/route_lodestar": [
+    "exile_frontier:lodestar"
+  ],
+  "exile_frontier:hollow_star/route_prismium": [
+    "exile_frontier:prismium_ingot"
+  ],
+  "exile_frontier:hollow_star/route_rifts": [
+    "minecraft:crying_obsidian"
+  ],
+  "exile_frontier:hollow_star/starseed": [
+    "avaritia:infinity_catalyst"
+  ],
+  "exile_frontier:shards_and_steam/amber_apex": [
+    "alexscaves:cooked_dinosaur_chop",
+    "alexscaves:spelunkery_table"
+  ],
+  "exile_frontier:shards_and_steam/amber_grove": [
+    "alexscaves:pewen_sapling",
+    "alexscaves:limestone",
+    "alexscaves:pewen_sap"
+  ],
+  "exile_frontier:shards_and_steam/amber_hunt": [
+    "alexscaves:heavy_bone",
+    "alexscaves:amber_curiosity"
+  ],
+  "exile_frontier:shards_and_steam/amber_pool": [
+    "alexscaves:trilocaris_bucket",
+    "minecraft:glass",
+    "alexscaves:limestone_slab"
+  ],
+  "exile_frontier:shards_and_steam/amber_survey": [
+    "minecraft:spyglass",
+    "alexscaves:pine_nuts"
+  ],
+  "exile_frontier:shards_and_steam/ancient_guardian": [
+    "legendary_monsters:eye_of_many_ribs"
+  ],
+  "exile_frontier:shards_and_steam/angler_clock": [
+    "tide:pocket_watch",
+    "tide:depth_meter"
+  ],
+  "exile_frontier:shards_and_steam/angler_tributary": [
+    "tide:golden_line"
+  ],
+  "exile_frontier:shards_and_steam/arm": [
+    "create:mechanical_arm"
+  ],
+  "exile_frontier:shards_and_steam/assay_cast": [
+    "exile_core:lead_gear",
+    "exile_core:silver_gear",
+    "exile_core:gold_gear"
+  ],
+  "exile_frontier:shards_and_steam/assay_draw": [
+    "createaddition:rolling_mill",
+    "exile_core:lead_rod",
+    "exile_core:lead_wire"
+  ],
+  "exile_frontier:shards_and_steam/assay_hall": [
+    "exile_core:silver_tiles",
+    "exile_core:gold_lantern",
+    "minecraft:bell"
+  ],
+  "exile_frontier:shards_and_steam/assay_lab": [
+    "exile_core:alchemy_bench",
+    "exile_core:retort",
+    "exile_core:silver_wire"
+  ],
+  "exile_frontier:shards_and_steam/assay_lock": [
+    "exile_core:silver_bars",
+    "minecraft:tinted_glass",
+    "minecraft:iron_door"
+  ],
+  "exile_frontier:shards_and_steam/backpack": [
+    "sophisticatedbackpacks:backpack"
+  ],
+  "exile_frontier:shards_and_steam/battery": [
+    "create_connected:kinetic_battery"
+  ],
+  "exile_frontier:shards_and_steam/bellbronze": [
+    "exile_frontier:bellbronze_ingot",
+    "exile_frontier:tuned_core"
+  ],
+  "exile_frontier:shards_and_steam/boiler": [
+    "create:fluid_tank",
+    "create:mechanical_pump",
+    "create:blaze_burner"
+  ],
+  "exile_frontier:shards_and_steam/cave_biomes": [
+    "alexscaves:amber_curiosity",
+    "alexscaves:tough_hide",
+    "alexscaves:raw_scarlet_neodymium",
+    "alexscaves:raw_azure_neodymium",
+    "alexscaves:pearl",
+    "alexscaves:caramel",
+    "alexscaves:moth_dust"
+  ],
+  "exile_frontier:shards_and_steam/crossbow": [
+    "tconstruct:crossbow"
+  ],
+  "exile_frontier:shards_and_steam/cupel": [
+    "exile_core:cupel_hearth"
+  ],
+  "exile_frontier:shards_and_steam/deed": [
+    "exile_commons:outpost_deed"
+  ],
+  "exile_frontier:shards_and_steam/deep_map": [
+    "alexscaves:cave_map"
+  ],
+  "exile_frontier:shards_and_steam/discord_hearts": [
+    "exile_frontier:discord_heart"
+  ],
+  "exile_frontier:shards_and_steam/display": [
+    "create:display_link",
+    "create:display_board",
+    "create:nixie_tube"
+  ],
+  "exile_frontier:shards_and_steam/ejector": [
+    "create:weighted_ejector"
+  ],
+  "exile_frontier:shards_and_steam/engine_dials": [
+    "create:speedometer",
+    "create:stressometer",
+    "create:goggles"
+  ],
+  "exile_frontier:shards_and_steam/engine_drives": [
+    "create_connected:freewheel_clutch",
+    "create_connected:centrifugal_clutch",
+    "create:gearbox"
+  ],
+  "exile_frontier:shards_and_steam/engine_isolation": [
+    "create:clutch",
+    "create_connected:overstress_clutch"
+  ],
+  "exile_frontier:shards_and_steam/engine_lift": [
+    "create:rope_pulley",
+    "create:gearshift",
+    "create:contraption_controls"
+  ],
+  "exile_frontier:shards_and_steam/engine_watch": [
+    "create:clockwork_bearing",
+    "create:cuckoo_clock",
+    "create:desk_bell"
+  ],
+  "exile_frontier:shards_and_steam/feast": [
+    "farmersdelight:roast_chicken_block",
+    "farmersdelight:stuffed_pumpkin_block",
+    "farmersdelight:honey_glazed_ham_block",
+    "farmersdelight:shepherds_pie_block",
+    "farmersdelight:rice_roll_medley_block"
+  ],
+  "exile_frontier:shards_and_steam/graft": [
+    "exile_core:bayberry_seed",
+    "exile_core:durian_seed",
+    "exile_core:fig_seed",
+    "exile_core:hawberry_seed",
+    "exile_core:kiwi_seed",
+    "exile_core:lychee_seed",
+    "exile_core:mango_seed",
+    "exile_core:mangosteen_seed",
+    "exile_core:orange_seed",
+    "exile_core:peach_seed",
+    "exile_core:pear_seed",
+    "exile_core:persimmon_seed"
+  ],
+  "exile_frontier:shards_and_steam/gravebell": [
+    "exile_core:gravebell_bloom"
+  ],
+  "exile_frontier:shards_and_steam/grey_metals": [
+    "chemlib:lead_ingot",
+    "chemlib:silver_ingot"
+  ],
+  "exile_frontier:shards_and_steam/harmonizer": [
+    "exile_frontier:harmonizer"
+  ],
+  "exile_frontier:shards_and_steam/haunt_lantern": [
+    "exile_legends:haunt_lantern"
+  ],
+  "exile_frontier:shards_and_steam/heart_of_the_sea": [
+    "minecraft:heart_of_the_sea",
+    "minecraft:conduit"
+  ],
+  "exile_frontier:shards_and_steam/pit_crush": [
+    "create:crushing_wheel",
+    "create:crushed_raw_lead",
+    "create:crushed_raw_gold"
+  ],
+  "exile_frontier:shards_and_steam/pit_loading": [
+    "create:cart_assembler",
+    "create:portable_storage_interface"
+  ],
+  "exile_frontier:shards_and_steam/pit_maintenance": [
+    "create:metal_girder",
+    "minecraft:iron_trapdoor",
+    "exile_core:lead_lantern",
+    "create:golden_sheet"
+  ],
+  "exile_frontier:shards_and_steam/pit_sort": [
+    "create:smart_chute",
+    "create:content_observer",
+    "tfmg:raw_lead",
+    "minecraft:raw_gold"
+  ],
+  "exile_frontier:shards_and_steam/pit_track": [
+    "create:controller_rail",
+    "minecraft:powered_rail",
+    "minecraft:rail"
+  ],
+  "exile_frontier:shards_and_steam/precision": [
+    "create:precision_mechanism"
+  ],
+  "exile_frontier:shards_and_steam/printer": [
+    "chiselsandbits:chiseled_printer"
+  ],
+  "exile_frontier:shards_and_steam/quicksilver": [
+    "chemlib:mercury"
+  ],
+  "exile_frontier:shards_and_steam/rice_fry": [
+    "wok_and_bowl:beef_stir_fry",
+    "wok_and_bowl:vegetable_fried_rice"
+  ],
+  "exile_frontier:shards_and_steam/rice_kitchen": [
+    "wok_and_bowl:ingredient_cubby",
+    "wok_and_bowl:rattan_basket",
+    "kaleidoscope_cookery:pot",
+    "kaleidoscope_cookery:kitchen_shovel"
+  ],
+  "exile_frontier:shards_and_steam/rice_service": [
+    "wok_and_bowl:rattan_table",
+    "wok_and_bowl:rattan_chair",
+    "wok_and_bowl:paper_lantern"
+  ],
+  "exile_frontier:shards_and_steam/rice_steam": [
+    "wok_and_bowl:steamed_rice",
+    "wok_and_bowl:steamed_sticky_rice",
+    "wok_and_bowl:sweet_rice_cake"
+  ],
+  "exile_frontier:shards_and_steam/rice_supper": [
+    "wok_and_bowl:savory_bun",
+    "wok_and_bowl:fish_stir_fry",
+    "wok_and_bowl:sweet_bun"
+  ],
+  "exile_frontier:shards_and_steam/route_alloys": [
+    "tconstruct:rose_gold_ingot",
+    "tconstruct:slimesteel_ingot"
+  ],
+  "exile_frontier:shards_and_steam/route_arm": [
+    "create:mechanical_arm"
+  ],
+  "exile_frontier:shards_and_steam/route_backpack": [
+    "sophisticatedbackpacks:backpack"
+  ],
+  "exile_frontier:shards_and_steam/route_battery": [
+    "create_connected:kinetic_battery"
+  ],
+  "exile_frontier:shards_and_steam/route_bellbronze": [
+    "exile_frontier:bellbronze_ingot",
+    "exile_frontier:tuned_core"
+  ],
+  "exile_frontier:shards_and_steam/route_boiler": [
+    "create:fluid_tank",
+    "create:mechanical_pump",
+    "create:blaze_burner"
+  ],
+  "exile_frontier:shards_and_steam/route_cave": [
+    "alexscaves:amber_curiosity",
+    "alexscaves:tough_hide",
+    "alexscaves:raw_scarlet_neodymium",
+    "alexscaves:raw_azure_neodymium",
+    "alexscaves:pearl",
+    "alexscaves:caramel",
+    "alexscaves:moth_dust"
+  ],
+  "exile_frontier:shards_and_steam/route_cave_map": [
+    "alexscaves:cave_map"
+  ],
+  "exile_frontier:shards_and_steam/route_conduit": [
+    "minecraft:heart_of_the_sea",
+    "minecraft:conduit"
+  ],
+  "exile_frontier:shards_and_steam/route_corundum": [
+    "quark:red_corundum_cluster",
+    "exile_tinkers:lapidary_wheel",
+    "apotheosis:gem_dust"
+  ],
+  "exile_frontier:shards_and_steam/route_crafter": [
+    "create:mechanical_crafter"
+  ],
+  "exile_frontier:shards_and_steam/route_crush": [
+    "create:crushed_raw_iron",
+    "create:crushed_raw_copper",
+    "create:crushed_raw_zinc"
+  ],
+  "exile_frontier:shards_and_steam/route_cupel": [
+    "exile_core:cupel_hearth"
+  ],
+  "exile_frontier:shards_and_steam/route_ejector": [
+    "create:weighted_ejector"
+  ],
+  "exile_frontier:shards_and_steam/route_feast": [
+    "farmersdelight:roast_chicken_block",
+    "farmersdelight:stuffed_pumpkin_block",
+    "farmersdelight:honey_glazed_ham_block",
+    "farmersdelight:shepherds_pie_block",
+    "farmersdelight:rice_roll_medley_block",
+    "exile_commons:outpost_deed"
+  ],
+  "exile_frontier:shards_and_steam/route_grey": [
+    "chemlib:lead_ingot",
+    "chemlib:silver_ingot"
+  ],
+  "exile_frontier:shards_and_steam/route_hearts": [
+    "exile_frontier:discord_heart"
+  ],
+  "exile_frontier:shards_and_steam/route_mercury": [
+    "chemlib:mercury"
+  ],
+  "exile_frontier:shards_and_steam/route_precision": [
+    "create:precision_mechanism"
+  ],
+  "exile_frontier:shards_and_steam/route_ranged": [
+    "tconstruct:crossbow",
+    "irons_artifice:blackpowder_revolver",
+    "irons_artifice:blunderbuss"
+  ],
+  "exile_frontier:shards_and_steam/route_steam": [
+    "create:fluid_tank",
+    "create:steam_engine"
+  ],
+  "exile_frontier:shards_and_steam/route_tome": [
+    "irons_spellbooks:iron_spell_book"
+  ],
+  "exile_frontier:shards_and_steam/route_ward": [
+    "irons_spellbooks:frostward_ring",
+    "irons_spellbooks:poisonward_ring"
+  ],
+  "exile_frontier:shards_and_steam/sequenced": [
+    "create:sequenced_gearshift"
+  ],
+  "exile_frontier:shards_and_steam/silky": [
+    "tconstruct:silky_cloth"
+  ],
+  "exile_frontier:shards_and_steam/speed_controller": [
+    "create:rotation_speed_controller"
+  ],
+  "exile_frontier:shards_and_steam/steam": [
+    "create:fluid_tank",
+    "create:steam_engine"
+  ],
+  "exile_frontier:shards_and_steam/stores_counter": [
+    "expandeddelight:cheese_slice",
+    "expandeddelight:grilled_cheese"
+  ],
+  "exile_frontier:shards_and_steam/stores_fair": [
+    "exile_core:silver_lantern",
+    "create:desk_bell"
+  ],
+  "exile_frontier:shards_and_steam/stores_orders": [
+    "numismatics:salepoint"
+  ],
+  "exile_frontier:shards_and_steam/stores_silo": [
+    "minecraft:wheat"
+  ],
+  "exile_frontier:shards_and_steam/tome": [
+    "irons_spellbooks:iron_spell_book"
+  ],
+  "exile_frontier:shards_and_steam/tunnel": [
+    "create:brass_tunnel",
+    "create:brass_funnel"
+  ],
+  "exile_frontier:shards_and_steam/ward_apothecary": [
+    "exile_core:flask",
+    "exile_core:mortar_and_pestle"
+  ],
+  "exile_frontier:shards_and_steam/ward_blooms": [
+    "exile_core:gravebell_bloom",
+    "exile_core:sunwort_bloom",
+    "exile_core:nightlace_bloom"
+  ],
+  "exile_frontier:shards_and_steam/ward_patrol": [
+    "irons_spellbooks:poisonward_ring",
+    "exile_core:bandage"
+  ],
+  "exile_frontier:shards_and_steam/ward_perimeter": [
+    "minecraft:iron_door",
+    "minecraft:bell",
+    "exile_core:chime_lily"
+  ],
+  "exile_frontier:shards_and_steam/ward_return": [
+    "irons_spellbooks:frostward_ring",
+    "exile_core:frostspine_bloom"
+  ],
+  "exile_frontier:shards_and_steam/ward_ring": [
+    "irons_spellbooks:frostward_ring",
+    "irons_spellbooks:poisonward_ring"
+  ],
+  "exile_frontier:shards_and_steam/whistle": [
+    "create:steam_whistle"
+  ],
+  "exile_frontier:slag_regent/apprentice": [
+    "ars_nouveau:apprentice_spell_book"
+  ],
+  "exile_frontier:slag_regent/blaze_forger": [
+    "create_enchantment_industry:blaze_forger"
+  ],
+  "exile_frontier:slag_regent/blazing": [
+    "create:blaze_cake"
+  ],
+  "exile_frontier:slag_regent/cobalt": [
+    "tconstruct:cobalt_ingot"
+  ],
+  "exile_frontier:slag_regent/far_cuisine": [
+    "farmersdelight:nether_salad",
+    "garnished:crimson_tusk",
+    "garnished:soul_khana",
+    "garnished:vermilion_stew",
+    "garnished:molten_stew",
+    "garnished:wrapped_crimson_tangle",
+    "garnished:wrapped_warped_tangle"
+  ],
+  "exile_frontier:slag_regent/fiery": [
+    "twilightforest:fiery_ingot"
+  ],
+  "exile_frontier:slag_regent/fireproof": [
+    "minecraft:crimson_planks",
+    "minecraft:warped_planks"
+  ],
+  "exile_frontier:slag_regent/forgotten_ingot": [
+    "undergarden:forgotten_ingot",
+    "undergarden:forgotten_nugget"
+  ],
+  "exile_frontier:slag_regent/foundry": [
+    "tconstruct:foundry_controller"
+  ],
+  "exile_frontier:slag_regent/fuel_tank": [
+    "railways:fuel_tank"
+  ],
+  "exile_frontier:slag_regent/handcar": [
+    "railways:handcar"
+  ],
+  "exile_frontier:slag_regent/ironwood": [
+    "twilightforest:ironwood_ingot",
+    "twilightforest:steeleaf_ingot"
+  ],
+  "exile_frontier:slag_regent/kindled": [
+    "exile_frontier:kindled_crucible"
+  ],
+  "exile_frontier:slag_regent/knightmetal": [
+    "twilightforest:knightmetal_ingot"
+  ],
+  "exile_frontier:slag_regent/lens": [
+    "exile_frontier:storm_lens"
+  ],
+  "exile_frontier:slag_regent/manyullyn": [
+    "tconstruct:manyullyn_ingot"
+  ],
+  "exile_frontier:slag_regent/netherite": [
+    "minecraft:netherite_ingot"
+  ],
+  "exile_frontier:slag_regent/rails": [
+    "create:track_station",
+    "create:controls"
+  ],
+  "exile_frontier:slag_regent/route_apprentice": [
+    "ars_nouveau:apprentice_spell_book"
+  ],
+  "exile_frontier:slag_regent/route_blaze": [
+    "create:blaze_cake"
+  ],
+  "exile_frontier:slag_regent/route_catacombs": [
+    "undergarden:forgotten_ingot",
+    "undergarden:forgotten_nugget"
+  ],
+  "exile_frontier:slag_regent/route_cloggrum": [
+    "undergarden:cloggrum_ingot"
+  ],
+  "exile_frontier:slag_regent/route_cobalt": [
+    "tconstruct:cobalt_ingot",
+    "twilightforest:knightmetal_ingot",
+    "twilightforest:fiery_ingot"
+  ],
+  "exile_frontier:slag_regent/route_cobalt_up": [
+    "exile_core:cobalt_speed_upgrade",
+    "exile_core:cobalt_capacity_upgrade",
+    "exile_core:cobalt_efficiency_upgrade",
+    "exile_core:cobalt_processing_upgrade",
+    "exile_core:cobalt_yield_upgrade"
+  ],
+  "exile_frontier:slag_regent/route_dark": [
+    "goety:dark_wand",
+    "goety:dark_altar"
+  ],
+  "exile_frontier:slag_regent/route_fireproof": [
+    "minecraft:crimson_planks",
+    "minecraft:warped_planks"
+  ],
+  "exile_frontier:slag_regent/route_foundry": [
+    "tconstruct:foundry_controller"
+  ],
+  "exile_frontier:slag_regent/route_froststeel": [
+    "undergarden:froststeel_ingot"
+  ],
+  "exile_frontier:slag_regent/route_kindled": [
+    "exile_frontier:kindled_crucible"
+  ],
+  "exile_frontier:slag_regent/route_lens": [
+    "exile_frontier:storm_lens"
+  ],
+  "exile_frontier:slag_regent/route_manyullyn": [
+    "tconstruct:manyullyn_ingot"
+  ],
+  "exile_frontier:slag_regent/route_nether_food": [
+    "farmersdelight:nether_salad",
+    "garnished:crimson_tusk",
+    "garnished:soul_khana",
+    "garnished:vermilion_stew",
+    "garnished:molten_stew",
+    "garnished:wrapped_crimson_tangle",
+    "garnished:wrapped_warped_tangle"
+  ],
+  "exile_frontier:slag_regent/route_netherite": [
+    "minecraft:netherite_ingot"
+  ],
+  "exile_frontier:slag_regent/route_rail_town": [
+    "create:track_station"
+  ],
+  "exile_frontier:slag_regent/route_rails": [
+    "create:track_station",
+    "create:controls"
+  ],
+  "exile_frontier:slag_regent/route_scorch": [
+    "exile_frontier:keepers_crucible",
+    "exile_frontier:scorchsteel_ingot"
+  ],
+  "exile_frontier:slag_regent/route_timetable": [
+    "create:schedule",
+    "create:track_signal"
+  ],
+  "exile_frontier:slag_regent/route_tw_metals": [
+    "twilightforest:ironwood_ingot",
+    "twilightforest:steeleaf_ingot"
+  ],
+  "exile_frontier:slag_regent/route_under_food": [
+    "undergarden:roasted_underbeans",
+    "undergarden:gloomgourd_pie",
+    "undergarden:dweller_steak",
+    "undergarden:cooked_gwibling",
+    "undergarden:bloody_stew",
+    "undergarden:inky_stew",
+    "undergarden:indigo_stew",
+    "undergarden:veiled_stew",
+    "undergarden:blood_mushroom",
+    "undergarden:underbeans",
+    "undergarden:blisterberry",
+    "undergarden:droopvine",
+    "undergarden:glitterkelp"
+  ],
+  "exile_frontier:slag_regent/route_utherium": [
+    "undergarden:utherium_crystal"
+  ],
+  "exile_frontier:slag_regent/scorchsteel": [
+    "exile_frontier:keepers_crucible",
+    "exile_frontier:scorchsteel_ingot"
+  ],
+  "exile_frontier:slag_regent/servant": [
+    "goety:dark_wand"
+  ],
+  "exile_frontier:slag_regent/smart_propeller": [
+    "aeronautics:smart_propeller"
+  ],
+  "exile_frontier:slag_regent/symmetry": [
+    "create:wand_of_symmetry"
+  ],
+  "exile_frontier:slag_regent/timetable": [
+    "create:schedule",
+    "create:track_signal"
+  ],
+  "exile_frontier:tolling_ring/blast": [
+    "exile_core:blast_furnace",
+    "minecraft:iron_ingot"
+  ],
+  "exile_frontier:tolling_ring/brass": [
+    "create:blaze_burner",
+    "create:mechanical_mixer",
+    "create:brass_ingot"
+  ],
+  "exile_frontier:tolling_ring/broad_tools": [
+    "tconstruct:excavator",
+    "tconstruct:broad_axe"
+  ],
+  "exile_frontier:tolling_ring/brush": [
+    "minecraft:brush"
+  ],
+  "exile_frontier:tolling_ring/cart": [
+    "astikorcartsredux:oak_supply_cart"
+  ],
+  "exile_frontier:tolling_ring/casting": [
+    "tconstruct:seared_table",
+    "tconstruct:seared_basin",
+    "tconstruct:seared_faucet"
+  ],
+  "exile_frontier:tolling_ring/chisel": [
+    "chiselsandbits:chisel_iron"
+  ],
+  "exile_frontier:tolling_ring/chute": [
+    "create:chute"
+  ],
+  "exile_frontier:tolling_ring/coke": [
+    "tfmg:cast_iron_ingot"
+  ],
+  "exile_frontier:tolling_ring/coke_oven": [
+    "tfmg:coke_oven"
+  ],
+  "exile_frontier:tolling_ring/concrete": [
+    "tfmg:liquid_concrete_bucket"
+  ],
+  "exile_frontier:tolling_ring/contraption": [
+    "create:super_glue",
+    "create:mechanical_piston",
+    "create:mechanical_bearing",
+    "create:cart_assembler"
+  ],
+  "exile_frontier:tolling_ring/crushing": [
+    "create:crushed_raw_iron",
+    "create:crushed_raw_copper",
+    "create:crushed_raw_zinc"
+  ],
+  "exile_frontier:tolling_ring/crushing_wheels": [
+    "create:crushing_wheel"
+  ],
+  "exile_frontier:tolling_ring/drill": [
+    "create:mechanical_drill"
+  ],
+  "exile_frontier:tolling_ring/fan": [
+    "create:encased_fan"
+  ],
+  "exile_frontier:tolling_ring/filter": [
+    "create:filter",
+    "create:attribute_filter"
+  ],
+  "exile_frontier:tolling_ring/fireclay": [
+    "tfmg:fireclay_ball",
+    "tfmg:fireclay"
+  ],
+  "exile_frontier:tolling_ring/first_gun": [
+    "irons_artifice:flintlock",
+    "irons_artifice:musket",
+    "irons_artifice:bullet"
+  ],
+  "exile_frontier:tolling_ring/gauges": [
+    "create:stressometer",
+    "create:speedometer"
+  ],
+  "exile_frontier:tolling_ring/harvester": [
+    "create:mechanical_harvester",
+    "create:mechanical_plough"
+  ],
+  "exile_frontier:tolling_ring/heat": [
+    "tfmg:coal_coke"
+  ],
+  "exile_frontier:tolling_ring/horse_crank": [
+    "createhorsepower:horse_crank"
+  ],
+  "exile_frontier:tolling_ring/iron_blade": [
+    "tconstruct:sword"
+  ],
+  "exile_frontier:tolling_ring/iron_tool": [
+    "tconstruct:pickaxe"
+  ],
+  "exile_frontier:tolling_ring/meteor": [
+    "ae2:sky_stone_block",
+    "ae2:calculation_processor_press",
+    "ae2:engineering_processor_press",
+    "ae2:logic_processor_press",
+    "ae2:silicon_press"
+  ],
+  "exile_frontier:tolling_ring/night_bells": [
+    "exile_frontier:cracked_tuning_fork"
+  ],
+  "exile_frontier:tolling_ring/nightlace": [
+    "exile_core:nightlace_bloom"
+  ],
+  "exile_frontier:tolling_ring/pipes": [
+    "create:mechanical_pump",
+    "create:fluid_tank"
+  ],
+  "exile_frontier:tolling_ring/press": [
+    "create:mechanical_press"
+  ],
+  "exile_frontier:tolling_ring/press_goods": [
+    "minecraft:hay_block",
+    "minecraft:coal_block",
+    "minecraft:dried_kelp_block",
+    "minecraft:redstone_block",
+    "minecraft:bone_block",
+    "minecraft:lapis_block",
+    "minecraft:iron_block",
+    "minecraft:copper_block",
+    "minecraft:gold_block",
+    "minecraft:raw_iron_block",
+    "minecraft:raw_copper_block",
+    "minecraft:raw_gold_block"
+  ],
+  "exile_frontier:tolling_ring/retort": [
+    "exile_core:retort"
+  ],
+  "exile_frontier:tolling_ring/ring_bellkeeper": [
+    "create:brass_sheet"
+  ],
+  "exile_frontier:tolling_ring/ring_breakfast": [
+    "farmersdelight:skillet",
+    "farmersdelight:bacon_and_eggs",
+    "farmersdelight:egg_sandwich"
+  ],
+  "exile_frontier:tolling_ring/ring_brine": [
+    "create:basin",
+    "exile_core:brine_bucket",
+    "create:fluid_tank"
+  ],
+  "exile_frontier:tolling_ring/ring_broad_forge": [
+    "tconstruct:hammer_head",
+    "tconstruct:sledge_hammer"
+  ],
+  "exile_frontier:tolling_ring/ring_casting_bank": [
+    "tide:iron_line"
+  ],
+  "exile_frontier:tolling_ring/ring_cold_survey": [
+    "tide:depth_meter",
+    "tide:pike",
+    "tide:rainbow_trout"
+  ],
+  "exile_frontier:tolling_ring/ring_cutoff": [
+    "create:clutch",
+    "minecraft:lever"
+  ],
+  "exile_frontier:tolling_ring/ring_decant": [
+    "create:item_drain",
+    "minecraft:water_bucket",
+    "create:andesite_funnel"
+  ],
+  "exile_frontier:tolling_ring/ring_exchange": [
+    "exile_commons:market_board",
+    "exile_commons:market_stall"
+  ],
+  "exile_frontier:tolling_ring/ring_field_case": [
+    "exile_core:alchemy_bench",
+    "exile_core:flask",
+    "exile_core:coating",
+    "exile_core:brew_bandolier"
+  ],
+  "exile_frontier:tolling_ring/ring_fish_supper": [
+    "tide:iron_bobber",
+    "farmersdelight:grilled_salmon",
+    "farmersdelight:baked_cod_stew"
+  ],
+  "exile_frontier:tolling_ring/ring_fixative": [
+    "exile_core:retort",
+    "chemlib:potassium_carbonate_dust",
+    "exile_core:alum"
+  ],
+  "exile_frontier:tolling_ring/ring_garrison": [
+    "tconstruct:plate_boots",
+    "tconstruct:plate_leggings"
+  ],
+  "exile_frontier:tolling_ring/ring_gas_watch": [
+    "exile_core:davy_lamp",
+    "minecraft:redstone_ore",
+    "minecraft:deepslate_redstone_ore"
+  ],
+  "exile_frontier:tolling_ring/ring_gate": [
+    "create:brass_door",
+    "create:brass_bars"
+  ],
+  "exile_frontier:tolling_ring/ring_guard": [
+    "tconstruct:plate_shield"
+  ],
+  "exile_frontier:tolling_ring/ring_hoist": [
+    "create:rope_pulley",
+    "create:super_glue"
+  ],
+  "exile_frontier:tolling_ring/ring_iron_pot": [
+    "exile_core:cauldron",
+    "exile_core:flask_body"
+  ],
+  "exile_frontier:tolling_ring/ring_isolate": [
+    "create:fluid_valve",
+    "create:hand_crank"
+  ],
+  "exile_frontier:tolling_ring/ring_kitchen_garden": [
+    "farmersdelight:organic_compost",
+    "farmersdelight:onion"
+  ],
+  "exile_frontier:tolling_ring/ring_landing": [
+    "create:portable_storage_interface",
+    "create:chute"
+  ],
+  "exile_frontier:tolling_ring/ring_merchant": [
+    "exile_commons:town_ledger"
+  ],
+  "exile_frontier:tolling_ring/ring_moving_face": [
+    "create:mechanical_drill",
+    "minecraft:iron_bars",
+    "create:redstone_contact"
+  ],
+  "exile_frontier:tolling_ring/ring_parallel": [
+    "create:encased_chain_drive",
+    "create:speedometer"
+  ],
+  "exile_frontier:tolling_ring/ring_patrol": [
+    "tconstruct:longbow"
+  ],
+  "exile_frontier:tolling_ring/ring_pithead": [
+    "minecraft:rail",
+    "create:cart_assembler",
+    "create:item_hatch"
+  ],
+  "exile_frontier:tolling_ring/ring_plate_order": [
+    "tconstruct:maille",
+    "tconstruct:plate_chestplate",
+    "tconstruct:plate_helmet"
+  ],
+  "exile_frontier:tolling_ring/ring_provisions": [
+    "farmersdelight:stuffed_potato"
+  ],
+  "exile_frontier:tolling_ring/ring_recovery": [
+    "exile_core:oak_barrel",
+    "exile_core:basket",
+    "minecraft:campfire"
+  ],
+  "exile_frontier:tolling_ring/ring_rescue": [
+    "tconstruct:repair_kit",
+    "minecraft:raw_iron"
+  ],
+  "exile_frontier:tolling_ring/ring_reverse": [
+    "create:gearshift",
+    "minecraft:redstone_torch"
+  ],
+  "exile_frontier:tolling_ring/ring_roadside": [
+    "exile_commons:trade_post",
+    "minecraft:chain",
+    "minecraft:lantern"
+  ],
+  "exile_frontier:tolling_ring/ring_safe_exit": [
+    "minecraft:ladder",
+    "minecraft:stone_bricks",
+    "minecraft:lantern"
+  ],
+  "exile_frontier:tolling_ring/ring_seam": [
+    "create:zinc_ore",
+    "create:deepslate_zinc_ore",
+    "create:raw_zinc",
+    "minecraft:raw_iron"
+  ],
+  "exile_frontier:tolling_ring/ring_soup": [
+    "farmersdelight:cutting_board",
+    "exile_core:cooks_table",
+    "farmersdelight:onion_soup"
+  ],
+  "exile_frontier:tolling_ring/ring_spider": [
+    "minecraft:string"
+  ],
+  "exile_frontier:tolling_ring/ring_stage": [
+    "create:brass_ladder",
+    "create:brass_scaffolding"
+  ],
+  "exile_frontier:tolling_ring/ring_sump": [
+    "create:hose_pulley",
+    "create:fluid_pipe"
+  ],
+  "exile_frontier:tolling_ring/ring_supplier": [
+    "exile_commons:garnet_bead"
+  ],
+  "exile_frontier:tolling_ring/ring_switchboard": [
+    "create:powered_latch",
+    "minecraft:stone_button",
+    "create:stressometer"
+  ],
+  "exile_frontier:tolling_ring/ring_tannery": [
+    "exile_core:leaching_tub",
+    "exile_core:tannin"
+  ],
+  "exile_frontier:tolling_ring/ring_traverse": [
+    "create:gantry_shaft",
+    "create:gantry_carriage"
+  ],
+  "exile_frontier:tolling_ring/ring_twin_pours": [
+    "tconstruct:seared_basin",
+    "tconstruct:seared_table",
+    "tconstruct:seared_faucet"
+  ],
+  "exile_frontier:tolling_ring/ring_warm_survey": [
+    "tide:climate_gauge",
+    "tide:bluegill",
+    "tide:largemouth_bass"
+  ],
+  "exile_frontier:tolling_ring/route_amethyst": [
+    "minecraft:amethyst_shard"
+  ],
+  "exile_frontier:tolling_ring/route_anvil": [
+    "tconstruct:tinkers_anvil"
+  ],
+  "exile_frontier:tolling_ring/route_arms": [
+    "tconstruct:sword",
+    "irons_artifice:flintlock",
+    "irons_artifice:musket",
+    "irons_artifice:bullet"
+  ],
+  "exile_frontier:tolling_ring/route_bloom": [
+    "exile_core:blast_furnace",
+    "minecraft:iron_ingot"
+  ],
+  "exile_frontier:tolling_ring/route_brass": [
+    "create:blaze_burner",
+    "create:mechanical_mixer",
+    "create:brass_ingot"
+  ],
+  "exile_frontier:tolling_ring/route_cast_iron": [
+    "tfmg:cast_iron_ingot"
+  ],
+  "exile_frontier:tolling_ring/route_coke": [
+    "tfmg:coal_coke",
+    "tfmg:coke_oven"
+  ],
+  "exile_frontier:tolling_ring/route_delve": [
+    "minecraft:brush"
+  ],
+  "exile_frontier:tolling_ring/route_draught": [
+    "exile_core:flask"
+  ],
+  "exile_frontier:tolling_ring/route_fan": [
+    "create:encased_fan"
+  ],
+  "exile_frontier:tolling_ring/route_fireclay": [
+    "tfmg:fireclay_ball",
+    "tfmg:fireclay"
+  ],
+  "exile_frontier:tolling_ring/route_fluids": [
+    "create:mechanical_pump",
+    "create:fluid_tank"
+  ],
+  "exile_frontier:tolling_ring/route_fork": [
+    "exile_frontier:cracked_tuning_fork"
+  ],
+  "exile_frontier:tolling_ring/route_iron_tool": [
+    "tconstruct:pickaxe"
+  ],
+  "exile_frontier:tolling_ring/route_market": [
+    "exile_commons:garnet_bead"
+  ],
+  "exile_frontier:tolling_ring/route_pack_goods": [
+    "minecraft:hay_block",
+    "minecraft:coal_block",
+    "minecraft:dried_kelp_block",
+    "minecraft:redstone_block",
+    "minecraft:bone_block",
+    "minecraft:lapis_block",
+    "minecraft:iron_block",
+    "minecraft:copper_block",
+    "minecraft:gold_block",
+    "minecraft:raw_iron_block",
+    "minecraft:raw_copper_block",
+    "minecraft:raw_gold_block"
+  ],
+  "exile_frontier:tolling_ring/route_press": [
+    "create:mechanical_press"
+  ],
+  "exile_frontier:tolling_ring/route_road": [
+    "astikorcartsredux:oak_supply_cart",
+    "createhorsepower:horse_crank"
+  ],
+  "exile_frontier:tolling_ring/route_smeltery": [
+    "tconstruct:smeltery_controller"
+  ],
+  "exile_frontier:tolling_ring/route_survey": [
+    "exile_core:survey_chain",
+    "exile_core:brass_compass"
+  ],
+  "exile_frontier:tolling_ring/route_wire": [
+    "createaddition:rolling_mill",
+    "createaddition:copper_wire"
+  ],
+  "exile_frontier:tolling_ring/route_zinc": [
+    "create:raw_zinc",
+    "minecraft:raw_iron"
+  ],
+  "exile_frontier:tolling_ring/saw": [
+    "create:mechanical_saw"
+  ],
+  "exile_frontier:tolling_ring/schematic": [
+    "create:schematicannon"
+  ],
+  "exile_frontier:tolling_ring/smeltery": [
+    "tconstruct:smeltery_controller"
+  ],
+  "exile_frontier:tolling_ring/stove": [
+    "farmersdelight:stove",
+    "farmersdelight:cooking_pot"
+  ],
+  "exile_frontier:tolling_ring/survey": [
+    "exile_core:survey_chain",
+    "exile_core:brass_compass"
+  ],
+  "exile_frontier:tolling_ring/wire": [
+    "createaddition:rolling_mill",
+    "createaddition:copper_wire"
+  ],
+  "exile_frontier:warden/ambrosium": [
+    "aether:ambrosium_torch"
+  ],
+  "exile_frontier:warden/charoite": [
+    "the_sift:charoite"
+  ],
+  "exile_frontier:warden/cinderite": [
+    "exile_frontier:cinderite_ingot"
+  ],
+  "exile_frontier:warden/core_sample": [
+    "immersiveengineering:coresample"
+  ],
+  "exile_frontier:warden/echo_shards": [
+    "minecraft:echo_shard"
+  ],
+  "exile_frontier:warden/echo_shelf": [
+    "apothic_enchanting:echoing_deepshelf"
+  ],
+  "exile_frontier:warden/eldritch": [
+    "irons_spellbooks:eldritch_manuscript"
+  ],
+  "exile_frontier:warden/excavator": [
+    "immersiveengineering:bucket_wheel"
+  ],
+  "exile_frontier:warden/gimbal": [
+    "exile_frontier:orrery_gimbal"
+  ],
+  "exile_frontier:warden/gravitite": [
+    "aether:enchanted_gravitite"
+  ],
+  "exile_frontier:warden/icestone_room": [
+    "aether:icestone"
+  ],
+  "exile_frontier:warden/listening_shelf": [
+    "exile_core:listening_shelf"
+  ],
+  "exile_frontier:warden/rich_ground": [
+    "satiscraftory:resource_scanner"
+  ],
+  "exile_frontier:warden/route_ambrosium": [
+    "aether:ambrosium_torch"
+  ],
+  "exile_frontier:warden/route_bell": [
+    "exile_frontier:sculk_tuning_bell"
+  ],
+  "exile_frontier:warden/route_cinderite": [
+    "exile_frontier:cinderite_ingot"
+  ],
+  "exile_frontier:warden/route_cold": [
+    "aether:icestone"
+  ],
+  "exile_frontier:warden/route_echo": [
+    "minecraft:echo_shard"
+  ],
+  "exile_frontier:warden/route_eldritch": [
+    "irons_spellbooks:eldritch_manuscript"
+  ],
+  "exile_frontier:warden/route_excavator": [
+    "immersiveengineering:bucket_wheel"
+  ],
+  "exile_frontier:warden/route_gimbal": [
+    "exile_frontier:orrery_gimbal"
+  ],
+  "exile_frontier:warden/route_gravitite": [
+    "aether:enchanted_gravitite"
+  ],
+  "exile_frontier:warden/route_radar": [
+    "create_things_and_misc:vibration_mechanism"
+  ],
+  "exile_frontier:warden/route_richness": [
+    "satiscraftory:resource_scanner"
+  ],
+  "exile_frontier:warden/route_sample": [
+    "immersiveengineering:coresample"
+  ],
+  "exile_frontier:warden/route_shelf": [
+    "apothic_enchanting:echoing_deepshelf",
+    "exile_core:listening_shelf"
+  ],
+  "exile_frontier:warden/route_siftite": [
+    "the_sift:siftite_ingot",
+    "the_sift:charoite"
+  ],
+  "exile_frontier:warden/route_skyroot": [
+    "aether:skyroot_planks"
+  ],
+  "exile_frontier:warden/route_soundproof": [
+    "deeperdarker:soundproof_glass"
+  ],
+  "exile_frontier:warden/route_terrasteel": [
+    "botania:terrasteel_ingot"
+  ],
+  "exile_frontier:warden/route_warden": [
+    "deeperdarker:heart_of_the_deep"
+  ],
+  "exile_frontier:warden/route_zanite": [
+    "aether:zanite_gemstone"
+  ],
+  "exile_frontier:warden/sculk_radar": [
+    "create_things_and_misc:vibration_mechanism"
+  ],
+  "exile_frontier:warden/sculkflower": [
+    "the_sift:sculkflower"
+  ],
+  "exile_frontier:warden/siftite": [
+    "the_sift:siftite_ingot"
+  ],
+  "exile_frontier:warden/skyroot": [
+    "aether:skyroot_planks"
+  ],
+  "exile_frontier:warden/soundproof": [
+    "deeperdarker:soundproof_glass"
+  ],
+  "exile_frontier:warden/spellguard": [
+    "irons_spellbooks:concentration_amulet"
+  ],
+  "exile_frontier:warden/treasure_shelf": [
+    "apothic_enchanting:treasure_shelf"
+  ],
+  "exile_frontier:warden/tuning_bell": [
+    "exile_frontier:sculk_tuning_bell"
+  ],
+  "exile_frontier:warden/warden_falls": [
+    "deeperdarker:heart_of_the_deep"
+  ],
+  "exile_frontier:warden/zanite": [
+    "aether:zanite_gemstone"
+  ],
+  "exile_frontier:wither/asphalt": [
+    "createdieselgenerators:asphalt_block"
+  ],
+  "exile_frontier:wither/beam_pulley": [
+    "exile_core:beam_face"
+  ],
+  "exile_frontier:wither/catenary": [
+    "pantographsandwires:pantograph",
+    "pantographsandwires:wire_coil"
+  ],
+  "exile_frontier:wither/certus": [
+    "ae2:certus_quartz_crystal"
+  ],
+  "exile_frontier:wither/crafting_terminal": [
+    "ae2:crafting_terminal"
+  ],
+  "exile_frontier:wither/current": [
+    "oritech:powered_furnace_block",
+    "oritech:pulverizer_block",
+    "oritech:centrifuge_block",
+    "oritech:assembler_block",
+    "oritech:foundry_block"
+  ],
+  "exile_frontier:wither/designator": [
+    "oritech:target_designator"
+  ],
+  "exile_frontier:wither/diesel_engine": [
+    "createdieselgenerators:diesel_engine",
+    "createdieselgenerators:large_diesel_engine"
+  ],
+  "exile_frontier:wither/drive": [
+    "ae2:drive",
+    "ae2:item_storage_cell_1k"
+  ],
+  "exile_frontier:wither/endless_water": [
+    "oritech:pump_block"
+  ],
+  "exile_frontier:wither/energy_acceptor": [
+    "ae2:energy_acceptor"
+  ],
+  "exile_frontier:wither/extruder": [
+    "create_mechanical_extruder:mechanical_extruder",
+    "create_mechanical_extruder:mechanical_brass_extruder"
+  ],
+  "exile_frontier:wither/fluix": [
+    "ae2:fluix_crystal"
+  ],
+  "exile_frontier:wither/growth": [
+    "ae2:growth_accelerator"
+  ],
+  "exile_frontier:wither/heart_of_the_deep": [
+    "deeperdarker:heart_of_the_deep"
+  ],
+  "exile_frontier:wither/inscriber": [
+    "ae2:inscriber"
+  ],
+  "exile_frontier:wither/jack_in": [
+    "exile_core:cyberspace_store",
+    "exile_core:neural_jack"
+  ],
+  "exile_frontier:wither/laser": [
+    "oritech:laser_arm_block"
+  ],
+  "exile_frontier:wither/legendary_ink": [
+    "irons_spellbooks:legendary_ink"
+  ],
+  "exile_frontier:wither/level_emitter": [
+    "ae2:level_emitter"
+  ],
+  "exile_frontier:wither/machine_core": [
+    "oritech:machine_core_1"
+  ],
+  "exile_frontier:wither/mirror": [
+    "oritech:laser_mirror"
+  ],
+  "exile_frontier:wither/motor": [
+    "oritech:motor"
+  ],
+  "exile_frontier:wither/p2p": [
+    "ae2:me_p2p_tunnel"
+  ],
+  "exile_frontier:wither/processor": [
+    "ae2:logic_processor",
+    "ae2:calculation_processor",
+    "ae2:engineering_processor"
+  ],
+  "exile_frontier:wither/radiance": [
+    "create:refined_radiance"
+  ],
+  "exile_frontier:wither/refinery": [
+    "oritech:still_oil_bucket",
+    "oritech:refinery_block"
+  ],
+  "exile_frontier:wither/route_asphalt": [
+    "createdieselgenerators:asphalt_block"
+  ],
+  "exile_frontier:wither/route_catenary": [
+    "pantographsandwires:pantograph",
+    "pantographsandwires:wire_coil"
+  ],
+  "exile_frontier:wither/route_certus": [
+    "ae2:certus_quartz_crystal"
+  ],
+  "exile_frontier:wither/route_current": [
+    "oritech:powered_furnace_block",
+    "oritech:pulverizer_block",
+    "oritech:centrifuge_block",
+    "oritech:assembler_block",
+    "oritech:foundry_block"
+  ],
+  "exile_frontier:wither/route_engine": [
+    "createdieselgenerators:diesel_engine",
+    "createdieselgenerators:large_diesel_engine"
+  ],
+  "exile_frontier:wither/route_extruder": [
+    "create_mechanical_extruder:mechanical_extruder",
+    "create_mechanical_extruder:mechanical_brass_extruder"
+  ],
+  "exile_frontier:wither/route_fluix": [
+    "ae2:fluix_crystal"
+  ],
+  "exile_frontier:wither/route_heart": [
+    "deeperdarker:heart_of_the_deep"
+  ],
+  "exile_frontier:wither/route_ink": [
+    "irons_spellbooks:legendary_ink"
+  ],
+  "exile_frontier:wither/route_laser": [
+    "oritech:laser_arm_block"
+  ],
+  "exile_frontier:wither/route_nickel": [
+    "oritech:raw_nickel",
+    "ae2:certus_quartz_crystal"
+  ],
+  "exile_frontier:wither/route_oil": [
+    "oritech:still_oil_bucket",
+    "oritech:refinery_block"
+  ],
+  "exile_frontier:wither/route_opal": [
+    "exile_core:rough_opal"
+  ],
+  "exile_frontier:wither/route_otherside_food": [
+    "deeperdarker:bloom_berries"
+  ],
+  "exile_frontier:wither/route_processor": [
+    "ae2:logic_processor",
+    "ae2:calculation_processor",
+    "ae2:engineering_processor"
+  ],
+  "exile_frontier:wither/route_silicon": [
+    "ae2:silicon"
+  ],
+  "exile_frontier:wither/route_skulls": [
+    "minecraft:wither_skeleton_skull",
+    "minecraft:soul_sand"
+  ],
+  "exile_frontier:wither/silicon": [
+    "ae2:silicon"
+  ],
+  "exile_frontier:wither/three_skulls": [
+    "minecraft:wither_skeleton_skull",
+    "minecraft:soul_sand"
+  ]
+}

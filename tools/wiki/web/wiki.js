@@ -219,7 +219,11 @@ function advancementTree() {
     view.scrollLeft = plane.offsetLeft - view.offsetLeft + node.offsetLeft - view.clientWidth * (node === root ? .18 : .5);
     view.scrollTop = node.offsetTop - view.clientHeight / 2;
   };
+  let recipePreview = null;
   const explain = node => {
+    if (recipePreview) recipePreview.hidden = true;
+    recipePreview = document.getElementById(node.id.replace(/^node-/, "make-"));
+    if (recipePreview) recipePreview.hidden = false;
     $("b", info).textContent = node.getAttribute("aria-label");
     $("span", info).textContent = node.dataset.about || "See your Ledger for the skill requirement.";
   };

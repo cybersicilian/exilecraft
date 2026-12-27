@@ -321,9 +321,9 @@ svg.path { max-width: 260px; width: 100%; background: var(--panel-2); border: 1p
 .adv-tabs:last-child a { border-radius: 0 0 5px 5px; border-top: 0; }
 .adv-tabs a[aria-current], .adv-tabs a:hover { background: #f8ce67; }
 .adv-tabs a:focus-visible { outline-offset: -4px; }
-.adv-screen .slot { background: transparent; border: 0; border-radius: 0; }
-.adv-screen .slot img { width: 88%; height: 88%; filter: drop-shadow(2px 2px #0006); }
-.adv-screen .glyph { background: #463928; color: #ffedc8; font-size: .8rem; }
+:is(.adv-node, .adv-tabs) .slot { background: transparent; border: 0; border-radius: 0; }
+:is(.adv-node, .adv-tabs) .slot img { width: 88%; height: 88%; filter: drop-shadow(2px 2px #0006); }
+:is(.adv-node, .adv-tabs) .glyph { background: #463928; color: #ffedc8; font-size: .8rem; }
 .adv-bar, .adv-info { padding: 8px 12px; box-shadow: inset 3px 3px #fff6, inset -3px -3px #0004; border: 3px solid #352e27; }
 .adv-bar { background: #d9d4c8; color: #241e18; display: flex; justify-content: space-between; gap: 8px; align-items: center; }
 .adv-bar strong { font: 700 var(--step-1) var(--f-display); }
@@ -357,7 +357,16 @@ svg.path { max-width: 260px; width: 100%; background: var(--panel-2); border: 1p
 .adv-window.dragging, .adv-window.dragging * { cursor: grabbing; }
 .adv-info { display: grid; align-content: start; background: #211c2b; color: #eee8df; font-size: .9rem; line-height: 1.4; }
 .adv-info b { color: #ffdc78; }
-.adv-info span { min-height: 2.8em; }
+.adv-info > span { min-height: 2.8em; }
+.adv-info { grid-template-columns: minmax(0, 1fr); }
+.step-recipe { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px;
+  margin: 8px 0; padding-block: 10px; border-top: 1px solid var(--rule); }
+.step-recipe figcaption { flex: 1 1 15rem; overflow-wrap: anywhere; }
+.step-recipe figcaption div { margin-top: 4px; }
+.step-diagram { max-width: 100%; overflow-x: auto; }
+.step-diagram .cui { max-width: none; }
+.adv-info .step-recipe { margin-bottom: 0; padding-bottom: 0; border-color: #ffffff30; }
+.adv-info .step-recipe strong { color: #ffdc78; }
 @media (max-width: 600px) {
   .adv-screen { margin-inline: -10px; }
   .adv-tabs b { position: sticky; left: 0; z-index: 1; background: var(--panel); min-width: auto; padding-right: 5px; }

@@ -28,6 +28,7 @@ import re
 import sys
 
 import journey
+import advancement_recipes
 import labels
 import signatures
 
@@ -497,6 +498,7 @@ def main():
         print(f"{len(problems)} problems; nothing written")
         return 1
     files.update(lang_files(lang))
+    files[f"{res('exile_core')}/assets/exile_core/progress/recipes.json"] = dump(advancement_recipes.targets(tabs))
     files[f"{res('exile_core')}/assets/exile_core/progress/tabs.json"] = dump(tab_index(tabs))
     changed = [p for p, text in files.items() if not os.path.exists(os.path.join(ROOT, p))
                or open(os.path.join(ROOT, p), encoding="utf-8").read() != text]

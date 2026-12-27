@@ -323,7 +323,8 @@
       "required": false,
       "icon": "legendary_monsters:eye_of_many_ribs",
       "title": "The Ancient Guardian",
-      "description": "It guards the Ancient Stronghold in dark forests and taigas. An Eye of Many Ribs (2 dripstone blocks, 2 iron ingots, an ender pearl) points the way.",
+      "recipe_items": ["legendary_monsters:eye_of_many_ribs"],
+      "description": "Use an Eye of Many Ribs to find the Ancient Stronghold in dark forests and taigas. In a 3×3 grid, center an ender pearl. Put a dripstone block above and below it and an iron ingot on each side. Leave the corners empty.",
       "criteria": [
         {
           "kind": "kill",
