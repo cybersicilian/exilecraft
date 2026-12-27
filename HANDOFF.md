@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 10:12 MST, by codex-mcp-client: a068aa1fbb targets a Linux VPS with SSH delivery and a read-only local feed. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 10:30 MST, by codex-mcp-client: 21ff2f1a6b measures old stock before a handover and keeps only the opening survey coverage until the first full count. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -88,7 +88,7 @@ Additional current work is recorded in [the current state archive](docs/handoff/
 
 **2026-12-27 · [#3706](https://github.com/cybersicilian/exilecraft/issues/3706)** · [Private delivery](launcher/delivery/README.md) and Microsoft friends access tested with local Worker, D1, R2 and simulated providers. 445 mods installed in isolation. No live deployment. Personal Wrangler refresh failed, no confirmed personal Entra app.
 
-**2026-12-27 · [Field trials](http://exo/office/o-6d8b58abd03c) · [Teams](http://exo/office/o-bcfde8a95f6f).** Local main a53b5f4805 extends 0f8eca0ae. Inspect a distant collector, coupled train wear, wool and loadout cues. Recheck footing before travel, stale replies and tracks before spending, public stock before sale and a carried heirloom before one shared deed. Parsed 41 Java files, checked 260,365 model cases. Map 2ed4aacd03 matches 27,091 rows and 531 systems. No compile or gameplay run.
+**2026-12-27 · [Field trials](http://exo/office/o-6d8b58abd03c) · [Teams](http://exo/office/o-bcfde8a95f6f).** Local main a53b5f4805 extends 0f8eca0ae. Inspect a distant collector, coupled train wear, wool and loadout cues. Recheck footing before travel, stale replies and tracks before spending, public stock before sale and a carried heirloom before one shared deed. Parsed 41 Java files, checked 260,365 model cases. Map 2ed4aacd03 matches 27,091 rows and 531 systems. No compile or gameplay run. For [#3705](https://github.com/cybersicilian/exilecraft/issues/3705), 21ff2f1a6b counts old public stock before the first real transfer. Partial openings retain surveyed chunks until a complete count. Seven Java files parsed and 92,717 model cases passed. See [shelf counts](docs/economy.md).
 
 **2026-12-27 · [#3703](https://github.com/cybersicilian/exilecraft/issues/3703)** · [Launcher](launcher/README.md) builds with Java 21. Local BC27 preview installed 445 client mods in isolation. Signed-in play is pending. Private diagnostic receiver packaged only.
 
@@ -217,7 +217,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 - [#3706](https://github.com/cybersicilian/exilecraft/issues/3706) · Personal account provisioning and live Minecraft Services approval. See [deployment guide](launcher/delivery/README.md).
 
 - [#3704](https://github.com/cybersicilian/exilecraft/issues/3704) · Keep refs/composite/kept/77e0e338f… (46 tracked) and 91d7a6153… (47 untracked in its third parent). Verified against 93 starting digests after concurrent merges. No blanket restore.
-- [#3705](https://github.com/cybersicilian/exilecraft/issues/3705) · On the next requested build, verify coupling splits, wool pairs, equipment slots and one shared deed. Check 5 delivered, 3 lost, 2 remaining. Write-off and refill wait for all census chunks.
+- [#3705](https://github.com/cybersicilian/exilecraft/issues/3705) · On the next requested build, verify coupling splits, wool pairs, equipment slots and one shared deed. Check 5 delivered, 3 lost, 2 remaining. Repeat on a legacy save with ten earlier sacks, six outside view. Expect 12 after reload and two counts. Write-off and refill wait for all census chunks.
 - [#3506](https://github.com/cybersicilian/exilecraft/issues/3506), [#3497](https://github.com/cybersicilian/exilecraft/issues/3497), [#3505](https://github.com/cybersicilian/exilecraft/issues/3505), [#3574](https://github.com/cybersicilian/exilecraft/issues/3574) · [Art, trees, tides and habitats](docs/handoff/current-state-archive.md) still need play checks.
 - [#3703](https://github.com/cybersicilian/exilecraft/issues/3703) · Verify the launcher on macOS, Linux and Windows. Keep the [receiver](launcher/receiver/README.md) offline until deployment is requested.
 
@@ -304,6 +304,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-27 10:30 MST** · codex-mcp-client · `h-c92093` — 21ff2f1a6b measures old stock before a handover and keeps only the opening survey coverage until the first full count. **Next:** Run the legacy ten plus five minus three chest trial with #3705 on the next requested build.
 - **2026-12-27 10:12 MST** · codex-mcp-client · `h-4066ac` — a068aa1fbb targets a Linux VPS with SSH delivery and a read-only local feed. **Next:** Follow #3707 on an approved disposable host.
 - **2026-12-27 10:10 MST** · codex-mcp-client · `h-8587e4` — aefaf894a4 puts 465 replies, 99 hints, 36 lessons, growth, reserves and paid building orders into the private alpha. **Next:** Keep #3702 open for two real Survival characters, the Caretaker, town rights, one funded delivery, language, a late join and restart. **Issues:** opened #3702.
 - **2026-12-27 09:59 MST** · codex-mcp-client · `h-d0ff47` — 68c51c4c76 adds the private Linux dedicated server and idle-only full-pack updater. **Next:** Linux operator acceptance #3707. **Issues:** opened #3707.
@@ -313,7 +314,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-27 09:27 MST** · codex-mcp-client · `h-6c2112` — Added launcher/ for Prism and official Minecraft with Dusk art, private releases, separate instances, player migration and automatic structured diagnostic logs. **Next:** Signed-in acceptance on disposable profiles per #3703. **Issues:** opened #3703.
 - **2026-12-27 09:05 MST** · codex-mcp-client · `h-654c69` — #3573 Survival HUD samples each secondary gauge once. **Next:** Alpha owner to build, check changing gauges and quill alignment, and time matched focused frames.
 - **2026-12-27 09:03 MST** · codex-mcp-client · `h-861ccf` — #3573 wilderness AI skips 405–1,859 block probes per confirmed empty fishing, truffle, kelp or heat search. **Next:** Compile in the rolling build.
-- **2026-12-27 08:47 MST** · codex-mcp-client · `h-bdbebf` — #3573 advancement polling 315e5a9ccd reduced modeled slot visits from 17,138 to 5,084 and earned lookups from 1,926 to 964. **Next:** Verify join, incremental awards, reload and timing on the alpha dedicated server.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
