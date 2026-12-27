@@ -86,10 +86,22 @@ public final class FathomGenerator extends NoiseBasedChunkGenerator {
     @Override
     public int getBaseHeight(int x, int z, Heightmap.Types type, LevelHeightAccessor level, RandomState random) {
         if (nearAbyss(new ChunkPos(x >> 4, z >> 4))) {
-            return super.getBaseHeight(x, z, type, level, random);
+            return heightOf(super.getBaseColumn(x, z, level, random), type, level);
         }
         return type.isOpaque().test(generatorSettings().value().defaultBlock())
                 ? level.getMaxBuildHeight() : level.getMinBuildHeight();
+    }
+
+    /** Heightmaps name the first matching block from the top, plus one; water is only ground for
+     * predicates that actually include it. Use the very same noise column returned to callers, rather
+     * than an analytic floor (which misses interpolated edges and overhangs) or a shared height cache. */
+    static int heightOf(NoiseColumn column, Heightmap.Types type, LevelHeightAccessor level) {
+        if (column != null) {
+            for (int y = level.getMaxBuildHeight() - 1; y >= level.getMinBuildHeight(); y--) {
+                if (type.isOpaque().test(column.getBlock(y))) return y + 1;
+            }
+        }
+        return level.getMinBuildHeight();
     }
 
     @Override
