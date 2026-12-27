@@ -14,7 +14,6 @@ import com.cybersicilian.exile_core.cue.Tell;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.work.Step;
 import com.cybersicilian.exile_core.keep.KeepsState;
-import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_tinkers.act0.TinkersParts;
 import com.cybersicilian.exile_tinkers.gunsmith.GunForms;
 import java.util.List;
@@ -39,7 +38,6 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
 /**
@@ -56,6 +54,9 @@ public class WorkpieceBlockEntity extends BlockEntity implements Tell, ScenePose
     public enum Strike { NONE, STRUCK, DONE }
 
     private ItemStack piece = ItemStack.EMPTY;
+    // Remote clients do not load the server's forging tables.
+    private double workingHeat;
+    private boolean coldWork;
     private long lastStrike = Long.MIN_VALUE / 2;
     private ItemStack shown = ItemStack.EMPTY;
     private @Nullable Work shownFor;
@@ -96,13 +97,20 @@ public class WorkpieceBlockEntity extends BlockEntity implements Tell, ScenePose
         return out;
     }
 
+    // Both a cast blank and a lifted piece are ingot stacks. Neither is loose stock.
+    private static boolean stock(ItemStack held) {
+        return !held.isEmpty() && !held.has(Forge.WORK.get()) && !held.has(Forge.FORGED.get());
+    }
+
     /** Adds one more ingot of the same metal before the first strike; true when it went on. */
     boolean add(ServerPlayer player, ItemStack held, long now) {
         Optional<ForgeTable.Metal> metal = ForgeTable.metalFor(piece);
-        if (metal.isEmpty() || held.has(Forge.FORGED.get()) || ForgeTable.metalFor(held).filter(metal.get()::equals).isEmpty()) {
+        if (metal.isEmpty() || !stock(held) || ForgeTable.metalFor(held).filter(metal.get()::equals).isEmpty()) {
             return false;
         }
-        if (piece.has(Forge.WORK.get())) {
+        Work selected = piece.get(Forge.WORK.get());
+        if (piece.getCount() >= piece.getMaxStackSize() || selected != null && (selected.cast() || selected.started()
+                || ForgeTable.part(selected.part()).map(p -> Smith.ingots(player, p) <= piece.getCount()).orElse(true))) {
             Cue.no(player, worldPosition, Why.BUSY);
             return true;
         }
@@ -112,7 +120,6 @@ public class WorkpieceBlockEntity extends BlockEntity implements Tell, ScenePose
         piece.grow(one.getCount());
         Heat.set(piece, (here + added) / piece.getCount(), now, Smith.heatRetention(player));
         level.playSound(null, worldPosition, SoundEvents.CHAIN_PLACE, SoundSource.BLOCKS, 0.8F, 1.0F);
-        glance(player, now);
         sync(now);
         glance(player, now);
         return true;
@@ -125,6 +132,7 @@ public class WorkpieceBlockEntity extends BlockEntity implements Tell, ScenePose
      */
     boolean fold(ServerPlayer player, ItemStack held, long now) {
         Optional<ForgeTable.Metal> metal = ForgeTable.metalFor(piece);
+        if (!stock(held)) return false;
         Optional<Folds.Fold> fold = metal.flatMap(m -> Folds.with(m, held));
         if (fold.isEmpty()) {
             return false;
@@ -154,7 +162,22 @@ public class WorkpieceBlockEntity extends BlockEntity implements Tell, ScenePose
         return true;
     }
 
-    /** Sneak-use: turns to the next part this much metal can make. Refused once the work has begun. */
+    /** First tap chalks the shape without charging wear or scoring an invisible target as a miss. */
+    boolean chalk(ServerPlayer player, long now) {
+        if (piece.has(Forge.WORK.get())) return false;
+        Optional<ForgeTable.Metal> metal = ForgeTable.metalFor(piece);
+        if (metal.isEmpty()) return false;
+        Optional<ForgeTable.Part> first = firstFitting(player, metal.get());
+        if (first.isEmpty()) cycle(player, now);
+        else {
+            begin(first.get(), metal.get(), now);
+            chalkSound(player, now);
+        }
+        lastStrike = now;
+        return true;
+    }
+
+    /** Sneak-use: turn the wheel before the first blow. Larger outlines can be topped up. */
     void cycle(ServerPlayer player, long now) {
         Optional<ForgeTable.Metal> metal = ForgeTable.metalFor(piece);
         if (metal.isEmpty()) {
@@ -179,6 +202,10 @@ public class WorkpieceBlockEntity extends BlockEntity implements Tell, ScenePose
             }
         }
         begin(parts.get((at + 1) % parts.size()), metal.get(), now);
+        chalkSound(player, now);
+    }
+
+    private void chalkSound(ServerPlayer player, long now) {
         glance(player, now);
         level.playSound(null, worldPosition, SoundEvents.CHAIN_STEP, SoundSource.BLOCKS, 0.6F, 1.3F);
     }
@@ -251,7 +278,7 @@ public class WorkpieceBlockEntity extends BlockEntity implements Tell, ScenePose
             return Strike.NONE;
         }
         if (piece.getCount() < Smith.ingots(player, part.get())) {
-            Cue.want(player, worldPosition, piece.copyWithCount(1));
+            shortOf(player, part.get());
             return Strike.NONE;
         }
         double temp = Heat.of(piece, now);
@@ -422,12 +449,9 @@ public class WorkpieceBlockEntity extends BlockEntity implements Tell, ScenePose
         if (level == null || piece.isEmpty()) {
             return null;
         }
-        Optional<ForgeTable.Metal> metal = ForgeTable.metalFor(piece);
-        if (metal.isEmpty()) {
-            return null;
-        }
+        if (workingHeat <= 0) return null;
         ItemStack face = shown().isEmpty() ? piece : shown();
-        return Tell.Dial.of(Cue.Gauge.HEAT, Heat.workShare(Heat.of(piece, level.getGameTime()), metal.get().workTemp()), face);
+        return Tell.Dial.of(Cue.Gauge.HEAT, Heat.workShare(Heat.of(piece, level.getGameTime()), workingHeat), face);
     }
 
     /**
@@ -436,12 +460,8 @@ public class WorkpieceBlockEntity extends BlockEntity implements Tell, ScenePose
      */
     @Override
     public @Nullable Step next() {
-        Optional<ForgeTable.Metal> metal = ForgeTable.metalFor(piece);
-        if (level == null || metal.isEmpty()) {
-            return null;
-        }
-        boolean hot = Heat.of(piece, level.getGameTime()) >= metal.get().workTemp();
-        return hot || metal.get().coldWork() ? new Step.Stroke(s -> s.is(Forge.HAMMERS), hammer())
+        if (level == null || piece.isEmpty() || workingHeat <= 0) return null;
+        return workable(level.getGameTime()) ? new Step.Stroke(s -> s.is(Forge.HAMMERS), hammer())
                 : new Step.Stroke("heat", ItemStack::isEmpty, List.of());
     }
 
@@ -460,13 +480,21 @@ public class WorkpieceBlockEntity extends BlockEntity implements Tell, ScenePose
         return List.of(Tell.Figure.of(Tell.Figure.HEAT, Items.BLAZE_POWDER, String.format("%,d \u00b0C", celsius)));
     }
 
+    private void shortOf(ServerPlayer player, ForgeTable.Part part) {
+        int need = Smith.ingots(player, part);
+        if (piece.getCount() >= need) return;
+        Cue.want(player, worldPosition, new ItemStack(piece.getItem(), need - piece.getCount()));
+        Cue.glance(player, worldPosition, Cue.Gauge.FILL, piece.getCount() / (double) need, new ItemStack(piece.getItem()));
+    }
+
     /** Show heat relative to working temperature and drawn work as separate, adjacent dials. */
     public void glance(ServerPlayer player, long now) {
         Vec3 center = Vec3.atCenterOf(worldPosition);
         ForgeTable.metalFor(piece).ifPresent(metal -> Cue.glance(player, center.add(-0.3, 0, 0),
-                Cue.Gauge.HEAT, Heat.of(piece, now) / Math.max(1.0, metal.workTemp()), piece));
+                Cue.Gauge.HEAT, Heat.workShare(Heat.of(piece, now), metal.workTemp()), piece));
         Work work = piece.get(Forge.WORK.get());
         if (work != null) {
+            ForgeTable.part(work.part()).ifPresent(part -> shortOf(player, part));
             Cue.glance(player, center.add(0.3, 0, 0), Cue.Gauge.PROGRESS,
                     work.draw().metal().count() / (double) Math.max(1, work.draw().piece().count()), shown());
             sweetSpot(player);
@@ -509,7 +537,18 @@ public class WorkpieceBlockEntity extends BlockEntity implements Tell, ScenePose
         return shown;
     }
 
+    public boolean workable(long now) {
+        return coldWork || workingHeat <= 0 || Heat.of(piece, now) >= workingHeat;
+    }
+
+    private void readMetal() {
+        ForgeTable.Metal metal = ForgeTable.metalFor(piece).orElse(null);
+        workingHeat = metal == null ? 0 : metal.workTemp();
+        coldWork = metal != null && metal.coldWork();
+    }
+
     private void sync(long now) {
+        readMetal();
         setChanged();
         if (level == null) {
             return;
@@ -541,11 +580,18 @@ public class WorkpieceBlockEntity extends BlockEntity implements Tell, ScenePose
         piece = tag.contains("Piece") ? ItemStack.parse(registries, tag.getCompound("Piece")).orElse(ItemStack.EMPTY)
                 : ItemStack.EMPTY;
         hub = NbtUtils.readBlockPos(tag, "Hub").orElse(null);
+        if (tag.contains("WorkingHeat")) {
+            workingHeat = tag.getDouble("WorkingHeat");
+            coldWork = tag.getBoolean("ColdWork");
+        } else readMetal();
     }
 
     @Override
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-        return saveWithoutMetadata(registries);
+        CompoundTag tag = saveWithoutMetadata(registries);
+        tag.putDouble("WorkingHeat", workingHeat);
+        tag.putBoolean("ColdWork", coldWork);
+        return tag;
     }
 
     @Override

@@ -1,28 +1,23 @@
 # Forging
-> Heat, hammer, quench: shaping a cast blank into a finished part.
-
-Casting gives you a part. Forging makes it yours. Between the smeltery and the Tinker Station, Exile Tinkers adds a hands-on step: you heat a rough cast blank, work it on an anvil, and quench it. Every choice changes both how the part performs and how it looks.
-
-> Forging is being built. This page describes how it will work.
+> Draw a tool part out of an ingot or finish a blank from the smeltery.
 
 {{figure:forge}}
 
-## The five steps
+## Your first pick head
 
-1. **Smelt.** The smeltery melts and alloys. How pure the melt is decides the material, and impurities show up later as flaws.
-2. **Cast.** A cast gives a rough blank, not a finished part. The cast decides the family (blade, axe head, plate). Pouring two metals gives a pattern-welded blank.
-3. **Heat and shape.** Heat the blank at a hearth, then work it on the anvil. Each hammer move (draw, bend, upset, punch, fold) shifts a work bar toward a target. How you hit picks the profile and sets the quality.
-4. **Quench and temper.** Quench in water, oil or a quench fluid. How long you wait first leaves temper colours (straw, bronze, blue) and trades hardness against toughness.
-5. **Assemble** at the Tinker Station as usual.
+1. **Lay two copper ingots** on the flat top of a stone block, one after the other. A hammerstone works for the first tools.
+2. **Tap with the hammer** to chalk a shape. Sneak-use the hammer to turn through the available shapes before the first blow. If the outline needs more metal, add matching ingots. A smeltery blank already has its shape.
+3. **Strike the little crosses** along the edge of the metal. The square frames the cell under your hammer. A slash across the square warns you about striking solid metal or going outside the outline. Keep working outwards as the crosses move.
+4. **Listen to the anvil.** A clear ring means the metal moved. A high note means you thinned it. Repeated blows in one place can crack it. The final ring sends the part to your pack along with any spare metal.
 
-## Profile and quality
+## When to heat
 
-- **Profile.** A blade can be straight, curved, leaf or broad, with fullers or serration. Each profile is its own part with its own look: a curved blade is quicker, a broad one heavier.
-- **Quality.** Five grades from Rough to Masterwork, from how cleanly you reached the target. Quality also raises how many affix and socket slots the finished gear can carry.
-- **Folding** two metals leaves a visible pattern in the steel and a small trait.
+Copper and silver take a hammer on stone. Bronze needs a metal anvil. All three can be worked cold, though each cold blow costs more quality. Iron needs a metal anvil and heat.
+
+When the crosses flatten into dashes, stop. The first cold blow warns you. The next can crack the part. Put tongs in your off hand and sneak-use the piece with an empty main hand. Hold Use toward a lit fire until the metal flares. Give it a little longer for more working time, then put it back on the anvil. The outline and every blow stay with it.
+
+## Finishing
+
+Fit the finished head, binding and handle at the station. Later, steel comes off the anvil soft. Use it on the right bath while hot. The heat **as it enters** sets its temper. Reheat it if it cooled too far.
 
 {{grades}}
-
-## Machines
-
-Create can press blanks at a fixed quality, and heat and forge oil raise it. Masterwork stays hand-made. As with every pattern, you forge it by hand once before a machine can repeat it.

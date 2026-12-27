@@ -10,9 +10,7 @@ import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.forging.ForgeHeat;
 import com.cybersicilian.exile.rules.forging.ForgeQuality;
 import com.cybersicilian.exile.rules.forging.Temper;
-import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.data.ExileXp;
-import com.cybersicilian.exile_core.cue.Cue;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -136,22 +134,26 @@ public final class ForgeEvents {
     }
 
     /** One held use on a fire. A cold ingot is split off the stack first, so only that one heats. */
-    private static void heatInHand(ServerPlayer player, InteractionHand hand, ForgeTable.Metal metal, HeatLevel fire,
-                                   BlockPos at, long now) {
+    static void heatInHand(ServerPlayer player, InteractionHand hand, ForgeTable.Metal metal, HeatLevel fire,
+                           BlockPos at, long now) {
         ItemStack held = player.getItemInHand(hand);
         ItemStack piece = held;
         if (held.getCount() > 1 && !held.has(Forge.HEAT.get()) && !held.has(Forge.WORK.get())) {
             piece = held.split(1);
             player.setItemInHand(hand, piece);
-            if (!player.getInventory().add(held)) {
-                player.drop(held, false);
-            }
         }
         Heat before = piece.get(Forge.HEAT.get());
         long since = before == null ? Long.MIN_VALUE : now - before.since();
-        double ticks = since > 0 && since <= HEAT_STEP + 1 ? since : HEAT_STEP;
-        double was = Heat.of(piece, now);
-        double temp = heat(piece, fire.celsius(), ticks, now, Smith.heatRetention(player));
+        // A held interval is spent in the fire. Applying air cooling as well makes some flares unreachable.
+        boolean continuous = before != null && since >= 0 && since <= HEAT_STEP + 1;
+        double was = continuous ? before.celsius() : Heat.of(piece, now);
+        double retention = Smith.heatRetention(player);
+        double temp = ForgeHeat.heated(was, fire.celsius(), continuous ? since : HEAT_STEP);
+        Heat.set(piece, temp, now, retention);
+        // Return loose ingots only after the hot one bears its heat component. Otherwise add() can merge
+        // the stack back into the selected slot and heat every ingot in it.
+        if (piece != held && !player.getInventory().add(held)) player.drop(held, false);
+        double ready = carryHeat(metal.workTemp(), fire.celsius(), retention);
         ServerLevel level = player.serverLevel();
         // Every use shows it: a lick of flame over the fire, and the heat dial filling towards working heat.
         level.sendParticles(ParticleTypes.FLAME, at.getX() + 0.5, at.getY() + 1.0, at.getZ() + 0.5, 2,
@@ -159,11 +161,19 @@ public final class ForgeEvents {
         if (player.getRandom().nextInt(3) == 0) {
             level.playSound(null, at, SoundEvents.FIRE_AMBIENT, SoundSource.BLOCKS, 0.6F, 1.2F);
         }
-        Cue.glance(player, at, Cue.Gauge.HEAT, temp / Math.max(1.0, metal.workTemp()), piece);
-        if (was < metal.workTemp() && temp >= metal.workTemp()) {
+        Cue.glance(player, at, Cue.Gauge.HEAT, Heat.workShare(temp, ready), piece);
+        if (was < ready && temp >= ready) {
             // Working heat reached: the metal flares, and a bright ring says it is ready for the anvil.
             Cue.burst(level, Cue.hands(player), SoundEvents.BLAZE_SHOOT, 0.35F, 1.6F, ParticleTypes.LAVA, 3);
         }
+    }
+
+    /** Aim for four seconds to step to the anvil and strike. Keep headroom on marginal fires. */
+    static double carryHeat(double working, double fire, double retention) {
+        double kept = ForgeHeat.cooled(working, 80, retention) - ForgeHeat.AMBIENT;
+        double span = working - ForgeHeat.AMBIENT;
+        if (kept <= 0 || fire <= working) return working;
+        return Math.min(working + (fire - working) * 0.5, ForgeHeat.AMBIENT + span * span / kept);
     }
 
     /** Heats a stack for {@code ticks} in a fire of {@code fire} °C; returns its temperature after. */
@@ -181,12 +191,11 @@ public final class ForgeEvents {
             return;
         }
         // A piece already under way goes down whole; fresh ingots one at a time.
-        ItemStack piece = held.has(Forge.WORK.get()) ? held.split(held.getCount()) : held.split(1);
         ServerLevel level = player.serverLevel();
-        level.setBlock(at, Forge.WORKPIECE.get().defaultBlockState()
-                .setValue(WorkpieceBlock.FACING, player.getDirection().getClockWise()), Block.UPDATE_ALL);
+        if (!level.setBlock(at, Forge.WORKPIECE.get().defaultBlockState()
+                .setValue(WorkpieceBlock.FACING, player.getDirection().getClockWise()), Block.UPDATE_ALL)) return;
         if (level.getBlockEntity(at) instanceof WorkpieceBlockEntity entity) {
-            entity.lay(piece, now);
+            entity.lay(held.split(held.has(Forge.WORK.get()) ? held.getCount() : 1), now);
             level.playSound(null, at, SoundEvents.CHAIN_PLACE, SoundSource.BLOCKS, 0.9F, 0.9F);
             entity.glance(player, now);
         }

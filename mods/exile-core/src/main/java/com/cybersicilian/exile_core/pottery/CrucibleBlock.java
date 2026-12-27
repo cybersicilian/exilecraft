@@ -26,6 +26,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
@@ -44,7 +45,11 @@ public class CrucibleBlock extends BaseEntityBlock {
     /** By how many pixels it has sat down, 0 to 15. */
     private static final VoxelShape[] SHAPES = new VoxelShape[16];
     static {
-        for (int d = 0; d < SHAPES.length; d++) SHAPES[d] = box(4, -d, 4, 12, 8 - d, 12);
+        // Two raised ears remain easy to grab from above even with the pot sunk into a campfire.
+        for (int d = 0; d < SHAPES.length; d++) {
+            SHAPES[d] = Shapes.or(box(4, -d, 4, 12, 8 - d, 12),
+                    box(2, 6 - d, 6, 4, 11 - d, 10), box(12, 6 - d, 6, 14, 11 - d, 10));
+        }
     }
 
     public CrucibleBlock(Properties props) { super(props); }
@@ -107,18 +112,27 @@ public class CrucibleBlock extends BaseEntityBlock {
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (level.isClientSide()) return InteractionResult.SUCCESS;
         if (!(level.getBlockEntity(pos) instanceof CrucibleBlockEntity c) || !(player instanceof ServerPlayer sp)) return InteractionResult.PASS;
-        if (hit.getDirection() == Direction.UP) {   // the mouth: a look in
+        // Default block interaction also runs for unrecognised held items. Never replace one with the pot.
+        if (!sp.getMainHandItem().isEmpty()) {
+            c.status(sp);
+            return InteractionResult.CONSUME;
+        }
+        double x = hit.getLocation().x - pos.getX();
+        if (hit.getDirection() == Direction.UP && x >= 0.25 && x <= 0.75) {   // mouth, between the ears
             c.status(sp);
             return InteractionResult.CONSUME;
         }
         // taken by the side, it lifts: the metal goes with it as item data, unmelted pieces back to the hand
         ItemStack charge = c.takeCharge();
-        if (!charge.isEmpty() && !sp.getInventory().add(charge)) sp.drop(charge, false);
         ItemStack item = new ItemStack(PotteryRegistry.CRUCIBLE_ITEM.get());
         Molten m = c.molten();
         if (m != null) item.set(PotteryRegistry.MOLTEN.get(), m);
         level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+        // Occupy the selected slot first. Otherwise add() can put the solids there and the pot erases them.
         sp.setItemInHand(InteractionHand.MAIN_HAND, item);
+        if (!charge.isEmpty() && !sp.getInventory().add(charge)) sp.drop(charge, false);
+        level.playSound(null, pos, net.minecraft.sounds.SoundEvents.DECORATED_POT_PLACE,
+                net.minecraft.sounds.SoundSource.BLOCKS, 0.55f, 1.25f);
         return InteractionResult.CONSUME;
     }
 

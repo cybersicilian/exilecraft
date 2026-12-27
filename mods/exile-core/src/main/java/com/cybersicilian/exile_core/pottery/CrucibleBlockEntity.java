@@ -44,6 +44,8 @@ public class CrucibleBlockEntity extends BlockEntity implements KeepsState, Tell
     private int amount;
     private ItemStack charge = ItemStack.EMPTY;
     private int progress;
+    // A remote client has no server recipe table. Only the current piece's duration travels with the pot.
+    private int syncedDuration;
     /** The charge was put in by a smith with Hand Crucible: it melts twice as fast. */
     private boolean quick;
 
@@ -57,16 +59,23 @@ public class CrucibleBlockEntity extends BlockEntity implements KeepsState, Tell
 
     public ItemStack charge() { return charge; }
 
+    private int duration() {
+        if (charge.isEmpty()) return 0;
+        if (level != null && level.isClientSide()) return syncedDuration;
+        PotteryTables.Melting m = PotteryTables.melting(charge);
+        return m == null ? 0 : m.ticks();
+    }
+
     /** How far the piece melting now has gone, 0 to 1 (its renderer shrinks it into the melt). */
     public float meltShare() {
-        PotteryTables.Melting m = charge.isEmpty() ? null : PotteryTables.melting(charge);
-        return m == null || m.ticks() <= 0 ? 0f : Math.min(1f, progress / (float) m.ticks());
+        int ticks = duration();
+        return ticks <= 0 ? 0f : Math.min(1f, progress / (float) ticks);
     }
 
     /** Ticks over a fire until the piece melting now is gone. */
     public int meltLeft() {
-        PotteryTables.Melting m = charge.isEmpty() ? null : PotteryTables.melting(charge);
-        return m == null ? 0 : Math.max(0, m.ticks() - progress) / (quick ? 2 : 1);
+        int left = Math.max(0, duration() - progress);
+        return quick ? (left + 1) / 2 : left;
     }
 
     @Nullable public Molten molten() { return fluid == null || amount <= 0 ? null : new Molten(fluid, amount); }
@@ -99,16 +108,16 @@ public class CrucibleBlockEntity extends BlockEntity implements KeepsState, Tell
 
     /**
      * The crucible's next step, for its tell and the process card's strip (#2627): no fire under it, the brass mark at
-     * the spot below; molten metal with nothing left melting, lift it (sneak-use with empty hands); room left, add metal
+     * the spot below; molten metal with nothing left melting, lift it by a side or ear; room left, add metal
      * (more of what is melting, or a first piece). Nothing while it is full and melting.
      */
     @Override
     public @Nullable com.cybersicilian.exile_core.work.Step next() {
         if (level == null) return null;
-        if (!CrucibleBlock.heated(level, worldPosition))
-            return new com.cybersicilian.exile_core.work.Step.Blocked(java.util.List.of(worldPosition.below()));
         if (amount > 0 && charge.isEmpty())
             return new com.cybersicilian.exile_core.work.Step.Stroke("lift", ItemStack::isEmpty, java.util.List.of());
+        if (!CrucibleBlock.heated(level, worldPosition))
+            return new com.cybersicilian.exile_core.work.Step.Blocked(java.util.List.of(worldPosition.below()));
         PotteryTables.Melting m = charge.isEmpty() ? null : PotteryTables.melting(charge);
         int room = m == null ? CAPACITY - amount : (CAPACITY - amount) / m.amount() - charge.getCount();
         if (room <= 0) return null;
@@ -222,6 +231,7 @@ public class CrucibleBlockEntity extends BlockEntity implements KeepsState, Tell
         charge = tag.contains("charge") ? ItemStack.parseOptional(registries, tag.getCompound("charge")) : ItemStack.EMPTY;
         progress = tag.getInt("progress");
         quick = tag.getBoolean("quick");
+        syncedDuration = tag.getInt("melt_ticks");
         Waits.heard(this);
     }
 
@@ -229,6 +239,7 @@ public class CrucibleBlockEntity extends BlockEntity implements KeepsState, Tell
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
         CompoundTag tag = new CompoundTag();
         saveAdditional(tag, registries);
+        if (!charge.isEmpty()) tag.putInt("melt_ticks", duration());
         return tag;
     }
 

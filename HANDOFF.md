@@ -82,6 +82,8 @@ Additional current work is recorded in [the current state archive](docs/handoff/
 
 ## Current state
 
+**2026-12-27 · [#3711](https://github.com/cybersicilian/exilecraft/issues/3711)** · Casting grips, pour and anvil cues. 86 rule paths passed. Unbuilt.
+
 **2026-12-27 · Nightly 0.1.0-alpha.20261227.3 · 57e5c5dd6** · Paired via #3706. Mac e46986dbba29, 14,047 hashes verified. Retained 1f1581fa8ee4. 63 Core tests passed. 445 client / 395 server JARs, 391 shared identical. Loopback loaded PacketFrameMixin, enabled four packs, saved and exited 0. Receipts in 2026-12-27/ple/work/fix. Use Exilecraft launcher 1.1.2 build 103 for play.
 
 **2026-12-27 · [Field trials](http://exo/office/o-dc77257d808e) · [#3705](https://github.com/cybersicilian/exilecraft/issues/3705).** c594a2d367 adds a priced half load, faded tracks and private Delve recall. It protects a single fork return and the opening shelf allowance. A receipt plus an unseen move can still look alike until a full count. e0956b7ac6 updates 27,093 entries in 531 systems. Maps matched d23d29704. Checked 17 Java files, two language files and bounded models. No build or play. [Prior trials](docs/handoff/current-state-archive.md) · [Shelf rules](docs/economy.md).
@@ -149,17 +151,11 @@ Prior alpha and server ZIP checks in 2026-12-27/break. Keep `refs/rescue/exilecr
 
 **Cut loot [#3693](https://github.com/cybersicilian/exilecraft/issues/3693):** Applied existing gear and ledger loot scrub passes to eleven Fossils Legacy and Vampirism tables; the hole audit now reports no cut-loot. Pools retain entries and gear scrub tests pass. In-game loot loading and rolls remain unverified: game-slot process inspection was denied in this sandbox. Keep #3693 open.
 
-**Progression reconciliation [#3697](https://github.com/cybersicilian/exilecraft/issues/3697):** Regenerated 17 stale bestiary mob spans and folded three recipe removal overrides into their existing namespace rules. Both progression checks and the shared recipe-rule cases pass; no build or game boot was run for these data-only changes.
-
-**Towns of fifty [#3584](https://github.com/cybersicilian/exilecraft/issues/3584):** Kept ordinary hubs small at founding; cavern floor-room settlers are additional to the ten-person blueprint cap. Existing crowd timing covers NPC entity CPU, and its single task snapshot does not establish sustained productive work. Generated Wayworks town over 24, sustained busy workload under 8 ms, and full-pack play/profile remain open. Game-slot status could not inspect processes in this sandbox. See `docs/performance.md`.
-
-**Leafy Sea Dragon [#3651](https://github.com/cybersicilian/exilecraft/issues/3651):** Finds nearby wet, unobstructed shelter on any side of kelp and holds beside stalks or tops; GameTest added but unrun. Kelp forest spawn entry, jar catchability and generated art checked statically. Compile and run LeafySeaDragonGameTest, observe natural spawning and inspect model, animation, egg and behavior in a client; game-slot process inspection was denied in this sandbox. Shelter search is local and periodic; no special death drop was specified.
-
-**Humpback whale [#3654](https://github.com/cybersicilian/exilecraft/issues/3654):** Breaches require an unobstructed water column to air within four blocks; GameTest covers clearance, seasonal choices and krill feeding but is unrun. Generated modifiers list all three intended waters. Compile and run HumpbackWhaleGameTest, observe natural seasonal spawning, and inspect the model, animation, egg and behavior in a client; the sandbox denied game-slot process inspection. Migration remains a seasonal spawn rule, not a journey; no special drop was specified.
-
 Further current-state details: [current state archive](docs/handoff/current-state-archive.md).
 
 ## Triage
+
+- Human, M, [#3711](https://github.com/cybersicilian/exilecraft/issues/3711) — Next requested pack. Lift a partial melt, pour and forge a blank unaided. Check aim and heat on two clients.
 
 - Agents, M, [#3710](https://github.com/cybersicilian/exilecraft/issues/3710) — Validate container hover and rejoin on .4 through Exilecraft.
 
@@ -215,6 +211,8 @@ Some batches of a mod's GameTests only: `EXILE_GAMETEST_BATCHES=<prefix>,<prefix
 the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Exilecraft-BC27-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Private Linux hosting is documented in [server/README.md](server/README.md). No host has been provisioned.
 
 ## Open work
+
+- [#3711](https://github.com/cybersicilian/exilecraft/issues/3711) · Run CrucibleGameTest with Tinkers, CopperCastingGameTest, ForgeGameTest, CastAndFoldGameTest and ForgeHeatGameTest. Check both practice kits, including a cold strike, short pour and mid-draw reheat.
 
 - [#3710](https://github.com/cybersicilian/exilecraft/issues/3710) · .3 crashed on ContainerScreen hover after live play. CuriosCompat now checks occupied slots individually and skips missing bridge mappings. Recheck chest and gear hover and login twice. See 2026-12-27/ple/work/hotfix.
 
@@ -318,6 +316,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-27 15:20 MST** · codex-mcp-client · `h-1bfc73` — 1,085 NPC choices in 155 personal stories across 31 roles (#3702). **Next:** Run NeighbourTalkGameTest.personalStories and two-character Survival after the next pack build (#3702).
 - **2026-12-27 15:20 MST** · codex-mcp-client · `h-98f7a0` — Whistle and control hints use power and signals. **Next:** Next normal pack build.
+- **2026-12-27 15:19 MST** · codex-mcp-client · `h-223ca6` — Acts 0–3 casting and forging (#3711). **Next:** Run #3711 in next requested build. **Issues:** opened #3711.
 - **2026-12-27 15:13 MST** · codex-mcp-client · `h-00a080` — Starfall Wiki player guides describe current play and omit decision history (#3706). **Next:** Verify guide-gear.html and the 1,169 advancement hubs on the next authorized Pages publish.
 - **2026-12-27 15:06 MST** · codex-mcp-client · `h-87d60a` — Published favicon and signed launcher 1.1.3 build 104 with matching desktop icons (75489e8f8, #3703/#3706). **Next:** Keep launcher/icons and cloud.py art paired.
 - **2026-12-27 15:03 MST** · codex-mcp-client · `h-d9b845` — Published Exilecraft site layout 4480ebaa (#3706). **Next:** Keep /download bookmarks and deploy from current main.

@@ -473,7 +473,7 @@
       {"at": [2, 0, 0], "block": "exile_core:pick_head_mould"}
     ],
     "items": ["minecraft:raw_copper 2", "minecraft:stick 8"],
-    "note": "drop the copper and pick it up; use it on the crucible over the fire (~30 s a piece), sneak-use bare-handed to lift it, pour into the mould; feed the fire"
+    "note": "drop the copper and pick it up; use it on the crucible over the fire (~30 s a piece), use a raised grip empty-handed to lift it, pour into the mould; feed the fire"
   },
   "exile_core:first_stick_post": {
     "items": ["minecraft:stick 4", "exile_tinkers:cordage 8"],
@@ -510,7 +510,7 @@
       {"at": [2, 0, 0], "block": "exile_core:ingot_mould"}
     ],
     "items": ["minecraft:raw_copper 4", "minecraft:stick 8"],
-    "note": "copper into the crucible over the fire; once melted sneak-use bare-handed to lift it and use it on the ingot mould"
+    "note": "copper into the crucible over the fire; once melted use a raised grip empty-handed to lift it and use it on the ingot mould"
   },
   "exile_core:mould": {
     "blocks": [
@@ -645,8 +645,8 @@
       {"at": [0, 0, 0], "block": "tconstruct:tinkers_anvil"},
       {"at": [2, 0, 0], "block": "minecraft:campfire[lit=true]"}
     ],
-    "items": ["minecraft:iron_ingot 2", "exile_tinkers:loose_granite", "minecraft:stick 8"],
-    "note": "hold use with an ingot toward the fire until it glows, lay it on the anvil, strike to draw it over the chalk, reheat when it dulls"
+    "items": ["minecraft:iron_ingot 2", "exile_tinkers:loose_granite", "exile_tinkers:tongs", "minecraft:stick 8"],
+    "note": "lay both ingots, tap with granite to chalk the pick, sneak-use with an empty main hand and tongs offhand to lift, hold use over the fire until it flares, lay it back and hit the crosses"
   },
   "exile_core:vise": {
     "blocks": [

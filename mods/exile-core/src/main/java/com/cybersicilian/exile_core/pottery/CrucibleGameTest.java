@@ -27,6 +27,50 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public final class CrucibleGameTest {
     private CrucibleGameTest() {}
 
+    @GameTest(template = "empty")
+    public static void partialLiftAndShortPour(GameTestHelper h) {
+        if (!ModList.get().isLoaded("tconstruct")) { h.succeed(); return; }
+        ServerPlayer smith = FakePlayerFactory.get(h.getLevel(), new GameProfile(UUID.randomUUID(), "grip_test"));
+        smith.gameMode.changeGameModeForPlayer(GameType.SURVIVAL);
+        BlockPos pot = new BlockPos(1, 2, 1), mouldAt = new BlockPos(3, 2, 1);
+        h.setBlock(pot.below(), Blocks.CAMPFIRE);
+        h.setBlock(pot, PotteryRegistry.CRUCIBLE.get());
+        h.setBlock(mouldAt.below(), Blocks.STONE);
+        h.setBlock(mouldAt, PotteryRegistry.PICK_HEAD_MOULD.get());
+        CrucibleBlockEntity c = h.getBlockEntity(pot);
+        ResourceLocation copper = ResourceLocation.parse("tconstruct:molten_copper");
+        c.setMolten(new Molten(copper, 90));
+        c.addCharge(smith, new ItemStack(Items.RAW_COPPER, 2));
+        BlockPos pos = c.getBlockPos();
+        var block = PotteryRegistry.CRUCIBLE.get();
+        var state = c.getBlockState();
+        var center = net.minecraft.world.phys.Vec3.atLowerCornerOf(pos).add(0.5, 0, 0.5);
+        var grip = new net.minecraft.world.phys.BlockHitResult(center.add(-5 / 16.0, 0.125, 0),
+                net.minecraft.core.Direction.UP, pos, false);
+        smith.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(Items.STICK));
+        block.useWithoutItem(state, h.getLevel(), pos, smith, grip);
+        h.assertTrue(smith.getMainHandItem().is(Items.STICK) && !c.isRemoved(), "Grip replaced the held item");
+        smith.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+        block.useWithoutItem(state, h.getLevel(), pos, smith, new net.minecraft.world.phys.BlockHitResult(
+                center, net.minecraft.core.Direction.UP, pos, false));
+        h.assertTrue(smith.getMainHandItem().isEmpty() && !c.isRemoved(), "Looking into the mouth lifted the pot");
+        block.useWithoutItem(state, h.getLevel(), pos, smith, grip);
+        ItemStack held = smith.getMainHandItem();
+        h.assertTrue(c.isRemoved() && smith.getInventory().countItem(Items.RAW_COPPER) == 2, "Lift lost solids");
+        MouldBlockEntity mould = h.getBlockEntity(mouldAt);
+        h.assertTrue(!mould.accepts(held), "Short pour advertised as sufficient");
+        mould.pour(smith, held);
+        h.assertTrue(mould.empty() && held.get(PotteryRegistry.MOLTEN.get()).amount() == 90, "Short pour lost metal");
+        held.set(PotteryRegistry.MOLTEN.get(), new Molten(copper, 270));
+        h.assertTrue(mould.accepts(held), "Full pour rejected");
+        mould.pour(smith, held);
+        mould.open(smith);
+        mould.pour(smith, held);
+        h.assertTrue(mould.filling() && mould.hot() && held.get(PotteryRegistry.MOLTEN.get()).amount() == 90,
+                "Repeat use lost metal or released a hot casting");
+        h.succeed();
+    }
+
     @GameTest(template = "empty", timeoutTicks = 1800)
     public static void rawCopperToPickHead(GameTestHelper helper) {
         if (!ModList.get().isLoaded("tconstruct")) {
@@ -39,6 +83,7 @@ public final class CrucibleGameTest {
         helper.setBlock(fire, Blocks.CAMPFIRE);
         helper.setBlock(pot, PotteryRegistry.CRUCIBLE.get());
         helper.setBlock(mouldPos, PotteryRegistry.PICK_HEAD_MOULD.get());
+        com.cybersicilian.exile_core.gametest.BorderTicks.keep(helper, pot, mouldPos);
         CrucibleBlockEntity crucible = (CrucibleBlockEntity) helper.getBlockEntity(pot);
         MouldBlockEntity mould = (MouldBlockEntity) helper.getBlockEntity(mouldPos);
         ServerPlayer player = FakePlayerFactory.get(helper.getLevel(),

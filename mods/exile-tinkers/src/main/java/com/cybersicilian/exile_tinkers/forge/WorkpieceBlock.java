@@ -22,6 +22,8 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
@@ -45,11 +47,26 @@ import slimeknights.tconstruct.library.tools.nbt.ToolStack;
 public class WorkpieceBlock extends BaseEntityBlock {
     public static final MapCodec<WorkpieceBlock> CODEC = simpleCodec(WorkpieceBlock::new);
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
-    /** Hot enough to glow; set at each interaction (nothing ticks). */
+    /** Only hot work needs a light check. */
     public static final BooleanProperty GLOWING = BooleanProperty.create("glowing");
     /** Glowing from here up, about where steel turns a dull red. */
     public static final double GLOW_AT = 550.0;
-    private static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, 2, 16);
+    // The hit plane and the chalk must coincide. Even one pixel of height can move an oblique blow a cell.
+    public static final float FACE = 1f / 16f + 0.006f;
+    private static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, FACE * 16, 16);
+
+    @Override
+    public <T extends BlockEntity> @Nullable BlockEntityTicker<T> getTicker(Level level, BlockState state,
+                                                                           BlockEntityType<T> type) {
+        if (level.isClientSide() || !state.getValue(GLOWING)) return null;
+        return createTickerHelper(type, Forge.WORKPIECE_ENTITY.get(), (world, at, block, entity) -> {
+            long now = world.getGameTime();
+            if (now % 10 == 0 && Heat.of(entity.piece(), now) < GLOW_AT) {
+                world.setBlock(at, block.setValue(GLOWING, false), Block.UPDATE_ALL);
+                SmithyPanel.refresh(world, at.below());
+            }
+        });
+    }
 
     public WorkpieceBlock(Properties properties) {
         super(properties);
@@ -103,6 +120,7 @@ public class WorkpieceBlock extends BaseEntityBlock {
         }
         long now = level.getGameTime();
         if (stack.is(Forge.HAMMERS)) {
+            if (piece.chalk(server, now)) return ItemInteractionResult.SUCCESS;
             int[] at = pixel(state, pos, hit.getLocation());
             WorkpieceBlockEntity.Strike result = piece.blow(server, at[0], at[1], now);
             if (result != WorkpieceBlockEntity.Strike.NONE) {

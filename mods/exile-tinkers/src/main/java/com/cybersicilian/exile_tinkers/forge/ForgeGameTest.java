@@ -101,6 +101,65 @@ public final class ForgeGameTest {
     }
 
     @GameTest(template = "empty")
+    public static void chalkTopUpLiftAndFinish(GameTestHelper h) {
+        ServerPlayer smith = FakePlayerFactory.get(h.getLevel(), new com.mojang.authlib.GameProfile(
+                java.util.UUID.randomUUID(), "chalk_test"));
+        long now = h.getLevel().getGameTime();
+        WorkpieceBlockEntity piece = lay(h, Blocks.STONE.defaultBlockState(), new ItemStack(Items.COPPER_INGOT), now);
+        h.assertTrue(piece.chalk(smith, now), "First tap should reveal a target");
+        Work preview = piece.piece().get(Forge.WORK.get());
+        h.assertTrue(preview != null && !preview.started(), "Chalking scored a blow");
+        int wheel = ForgeTable.partsFor(ForgeTable.metalFor(piece.piece()).orElseThrow()).size();
+        for (int i = 0; i < wheel && !piece.piece().get(Forge.WORK.get()).result().equals(
+                ResourceLocation.parse("tconstruct:pick_head")); i++) piece.cycle(smith, now);
+        Work pick = piece.piece().get(Forge.WORK.get());
+        h.assertTrue(pick.result().equals(ResourceLocation.parse("tconstruct:pick_head")), "No copper pick available");
+        ItemStack other = piece.piece().copy();
+        h.assertTrue(!piece.add(smith, other, now) && other.getCount() == 1, "A second workpiece became loose stock");
+        ItemStack loose = new ItemStack(Items.COPPER_INGOT, 2);
+        piece.add(smith, loose, now);
+        piece.add(smith, loose, now);
+        h.assertTrue(loose.getCount() == 1 && piece.piece().getCount() == 2, "Expected exactly one ingot added");
+        h.assertTrue(pick.equals(piece.piece().get(Forge.WORK.get())), "Adding metal lost the outline");
+        int[] at = DrawGrid.bestBlow(pick.draw());
+        h.assertTrue(piece.blow(smith, at[0], at[1], now + 10) == WorkpieceBlockEntity.Strike.STRUCK,
+                "Could not draw the funded outline");
+        Work struck = piece.piece().get(Forge.WORK.get());
+        ItemStack lifted = piece.takePiece();
+        ForgeEvents.heat(lifted, HeatLevel.FIRE.celsius(), 120, now + 140, 0);
+        piece.lay(lifted, now + 140);
+        h.assertTrue(struck.equals(piece.piece().get(Forge.WORK.get())), "Reheating erased the blow");
+        ItemStack made = forge(h, smith, piece, now + 150);
+        h.assertTrue(made != null && made.is(item("tconstruct:pick_head")), "Wrong part after resuming");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void ironFlareLeavesTimeToCarry(GameTestHelper h) {
+        double work = ForgeTable.metalFor(new ItemStack(Items.IRON_INGOT)).orElseThrow().workTemp();
+        ServerPlayer smith = FakePlayerFactory.get(h.getLevel(), new com.mojang.authlib.GameProfile(
+                java.util.UUID.randomUUID(), "fire_test"));
+        smith.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(Items.IRON_INGOT, 4));
+        ForgeEvents.heatInHand(smith, net.minecraft.world.InteractionHand.MAIN_HAND,
+                ForgeTable.metalFor(smith.getMainHandItem()).orElseThrow(), HeatLevel.FIRE,
+                h.absolutePos(new BlockPos(1, 1, 1)), h.getLevel().getGameTime());
+        h.assertTrue(smith.getMainHandItem().getCount() == 1 && smith.getMainHandItem().has(Forge.HEAT.get())
+                && smith.getInventory().countItem(Items.IRON_INGOT) == 4, "Heating did not separate one ingot");
+        int fire = HeatLevel.FIRE.celsius();
+        double ready = ForgeEvents.carryHeat(work, fire, 0);
+        ItemStack iron = smith.getMainHandItem();
+        long start = h.getLevel().getGameTime(), now = start;
+        while (Heat.of(iron, now) < ready && now - start < 400) {
+            now += ForgeEvents.HEAT_STEP;
+            ForgeEvents.heatInHand(smith, net.minecraft.world.InteractionHand.MAIN_HAND,
+                    ForgeTable.metalFor(iron).orElseThrow(), HeatLevel.FIRE, h.absolutePos(new BlockPos(1, 1, 1)), now);
+        }
+        h.assertTrue(now - start < 400 && Heat.of(iron, now + 80) >= work, "Iron chilled before the first blow");
+        h.assertTrue(ForgeEvents.carryHeat(work, work - 1, 0) == work, "A weak fire gave a false flare");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
     public static void coldCopperOnAStoneAnvil(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         ServerPlayer smith = FakePlayerFactory.getMinecraft(level);

@@ -46,7 +46,7 @@ public final class CastBlank {
         String material = variant.getId().toString();
         Optional<ForgeTable.Metal> metal = ForgeTable.metals().stream()
                 .filter(m -> m.material().equals(material)).findFirst();
-        Optional<ForgeTable.Part> part = metal.flatMap(m -> ForgeTable.partsFor(m).stream()
+        Optional<ForgeTable.Part> part = metal.flatMap(m -> ForgeTable.plainPartsFor(m).stream()
                 .filter(p -> p.result() == cast.getItem()).findFirst());
         if (part.isEmpty()) {
             return cast;
