@@ -3,6 +3,33 @@
   "version": "1.1.3",
   "entries": [
     {
+      "name": "Modpack 0.1.0-alpha.20261227.5",
+      "versionId": "0.1.0-alpha.20261227.5",
+      "manifest": "5464d77937f476e1e42ff3e2089dc4ced81eb14403ffdcec7c6aa47414b692b7",
+      "archive": "f388de544ff453a8c63733318a8f5b1317e7cd3eda0abc876052ec6e2bfdfc8c",
+      "date": "27 DEC 2026",
+      "items": [
+        "Follow the main path, optional routes and side quests through all eleven acts in the Ledger. Open an advancement for ingredient layouts and crafting steps.",
+        "Bring boss materials to the Heartblood Altar and use its six wells to make summoning items and trophies.",
+        "Use the Brass Compass in Act 2 to find metal deposits and surface biomes.",
+        "Read clearer pouring, grip and anvil cues when casting and forging.",
+        "Get to know residents through personal stories and new settlement favours. Your choices carry over between visits.",
+        "Find new multiblock machines and their progression goals throughout the acts.",
+        "Server operators and single-player hosts can test and change writing provider keys in the pause menu without restarting.",
+        "See the missing Carcini icons, new tool modifier artwork and clearer power and signal labels."
+      ]
+    },
+    {
+      "name": "Modpack 0.1.0-alpha.20261227.4",
+      "versionId": "0.1.0-alpha.20261227.4",
+      "manifest": "c48b8a8ca8a704456e1d3b77c1b117dd8ae15710dc3950b751b2b41ce529bb1c",
+      "archive": "a050b04262af34778159f59a859b2a60da4e588d80f61d6d8341713aecda4b08",
+      "date": "27 DEC 2026",
+      "items": [
+        "Fixed a crash when hovering over equipment in a container while an accessory slot was unavailable."
+      ]
+    },
+    {
       "name": "Launcher 1.1.3",
       "date": "27 DEC 2026",
       "items": [

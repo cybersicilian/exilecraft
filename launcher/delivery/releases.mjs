@@ -59,7 +59,7 @@ function packHistory(key,ptr,day) {
   return [{id:ptr.manifest,title,day,items:["Pack published."]},...previous];
 }
 
-export async function packRelease(bucket,key,old,uploaded,next,items) {
+export async function packRelease(bucket,key,old,uploaded,next,items,tag) {
   if (!validVersion(next.versionId)) {
     const manifest=await (await bucket.get("manifests/"+next.manifest)).json();
     if (validVersion(manifest.versionId)) next.versionId=manifest.versionId;
@@ -90,7 +90,9 @@ export async function packRelease(bucket,key,old,uploaded,next,items) {
     }
   }
   if (!changes.length) return null;
-  const current={id:next.manifest,archive:next.host?.sha256,day,title,items:changes};
+  if (tag!==undefined && (!validVersion(next.versionId) || tag!=="modpack-v"+next.versionId))
+    throw new RangeError("Mismatched modpack tag");
+  const current={tag:saved?.tag ?? tag,id:next.manifest,archive:next.host?.sha256,day,title,items:changes};
   return [current,...prior].slice(0,10);
 }
 
@@ -112,7 +114,7 @@ export async function launcherMetadata(bucket,prior,update,encoded,digest) {
   if (prior?.customMetadata?.update===update && (prior.customMetadata.history || !encoded))
     return prior.customMetadata;
   const build=update.split(" ")[1];
-  let title="Launcher · Build "+build;
+  let tag, title="Launcher · Build "+build;
   let items=["Open the launcher to see this build’s release notes."];
   if (encoded) {
     if (encoded.length>32768) throw new RangeError("Release notes too large");
@@ -121,12 +123,15 @@ export async function launcherMetadata(bucket,prior,update,encoded,digest) {
     catch { throw new RangeError("Invalid launcher notes"); }
     if (!validVersion(entry?.version) || String(entry.build)!==build)
       throw new RangeError("Launcher version mismatch");
+    tag=entry.tag;
+    if (tag!==undefined && tag!=="launcher-v"+entry.version+"-b"+build)
+      throw new RangeError("Mismatched launcher tag");
     title="Launcher "+entry.version+" · Build "+build;
     items=notes(entry.items);
     if (!items.length) throw new RangeError("Missing notes");
   }
   const previous=prior?.customMetadata?.update===update ? [] : await launcherHistory(bucket,prior);
-  const bytes=new TextEncoder().encode(JSON.stringify([{title,items,day:date(new Date())},...previous.slice(0,9)]));
+  const bytes=new TextEncoder().encode(JSON.stringify([{tag,title,items,day:date(new Date())},...previous.slice(0,9)]));
   const history=await digest(bytes);
   await bucket.put("site/launcher/"+history,bytes,{sha256:history,storageClass:"Standard",onlyIf:{etagDoesNotMatch:"*"}});
   return {update,history};
@@ -146,11 +151,29 @@ async function channelHistory(bucket,channel) {
 }
 const escapeText = text => text.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
 const dateLabel=new Intl.DateTimeFormat("en-US",{month:"long",day:"numeric",year:"numeric",timeZone:"UTC"});
-function render({id,title,day,items}) {
+// These releases predate tag metadata. Bind pack history to the actual published
+// manifest and paired archive, never to a reusable display title alone.
+const backfill=new Map([
+  [opening.id,"modpack-v0.1.0-alpha.20261227"],
+  [december.id,"modpack-v0.1.0-alpha.20261227.2"],
+  [joinFix+":519f4b07aedc076eec3d22b4ef39462ac38175c11f829c67c6d8de7ee74e6e6a","modpack-v0.1.0-alpha.20261227.3"],
+  ["c48b8a8ca8a704456e1d3b77c1b117dd8ae15710dc3950b751b2b41ce529bb1c"+":a050b04262af34778159f59a859b2a60da4e588d80f61d6d8341713aecda4b08","modpack-v0.1.0-alpha.20261227.4"],
+  ["5464d77937f476e1e42ff3e2089dc4ced81eb14403ffdcec7c6aa47414b692b7"+":f388de544ff453a8c63733318a8f5b1317e7cd3eda0abc876052ec6e2bfdfc8c","modpack-v0.1.0-alpha.20261227.5"],
+  ["Modpack 0.1.0 · Preview 1","modpack-v0.1.0-preview.1"],
+  ["Launcher 1.0.0","launcher-v1.0.0"],
+  ["Launcher 1.1.0","launcher-v1.1.0-b101"],
+  ["Launcher 1.1.1","launcher-v1.1.1-b102"],
+  ["Launcher 1.1.2 · Build 103","launcher-v1.1.2-b103"],
+  ["Launcher 1.1.3 · Build 104","launcher-v1.1.3-b104"]
+]);
+function render({id,archive,title,day,items,tag}) {
   if (id) items=gameplay(id,items);
   const kind=title.startsWith("Launcher")?"launcher":"pack";
+  tag ??= backfill.get(id ? id+(archive?":"+archive:"") : title);
+  const link=typeof tag==="string" && /^(modpack|launcher)-v[0-9][a-zA-Z0-9.-]*$/.test(tag)
+    ? `<a class="build-tag" href="https://github.com/cybersicilian/exilecraft/tree/${tag}" aria-label="Git tag ${tag}"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h9l9 9-9 9-9-9Z"/><circle cx="8" cy="8" r="1"/></svg>${tag}</a>` : "";
   return `<article class="${kind}"><time datetime="${day}">${dateLabel.format(new Date(day))}</time>
-    <h3>${escapeText(title)}</h3><ul>${items.map(t=>"<li>"+escapeText(t)+"</li>").join("")}</ul></article>`;
+    <h3>${escapeText(title)}</h3>${link}<ul>${items.map(t=>"<li>"+escapeText(t)+"</li>").join("")}</ul></article>`;
 }
 export async function releaseSections(bucket,key) {
   const results=await Promise.allSettled([

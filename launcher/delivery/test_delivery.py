@@ -52,8 +52,12 @@ def worker(path,mode,server=""):
                         digest=key.split("/")[1]
                         meta=f"Exilecraft/1 {build} {digest} {digest} "+("x"*86)+"=="
                         def changes(n):
-                            return launcher_notes(dict(build=n,version=f"1.2.{n}",entries=[
+                            encoded=launcher_notes(dict(build=n,version=f"1.2.{n}",entries=[
                                 dict(name=f"Launcher 1.2.{n}",items=[f"Fix {n} <tag> & café"],archive="private-archive")]))
+                            import base64
+                            payload=json.loads(base64.b64decode(encoded))
+                            payload["tag"]=f"launcher-v1.2.{n}-b{n}"
+                            return base64.b64encode(encode(payload)).decode("ascii")
                         headers={"X-Launcher-Update":meta}
                         bad=headers|{"X-Release-Notes":changes(build+1)}
                         assert publisher.session.put(publisher.endpoint+key,data=value,headers=bad).status_code==400
@@ -62,6 +66,7 @@ def worker(path,mode,server=""):
                         publisher.call("PUT",key,value,headers=headers)
                         publisher.call("PUT",key,value,headers=headers)
                         visible=anon.get(url+"/download").text
+                        assert f'href="https://github.com/cybersicilian/exilecraft/tree/launcher-v1.2.{build}-b{build}"' in visible
                         assert f"Launcher 1.2.{build} · Build {build}" in visible.split("</header>")[1].split("</div>")[0]
                         assert visible.count(f"Fix {build} &lt;tag&gt; &amp; café")==1
                         assert digest not in visible and "private-archive" not in visible
@@ -337,6 +342,7 @@ def paired_check(tmp):
             record=dict(versionId="0.3.0",items=["Meet the harbor master on the pier."])
             assert release_items({"entries":[record|{"manifest":"f"*64}]},"0.3.0",build.digest)==[]
             admin.public_notes=release_items({"entries":[record]},"0.3.0",build.digest)
+            admin.build_tag="modpack-v0.3.0"
             admin.publish(z,build,"nightly",paired=True)
             admin.publish(z,build,"nightly",paired=True)
         ptr=json.loads(host.call("GET",route))
@@ -356,6 +362,7 @@ def paired_check(tmp):
         with ZipFile(archive,"a") as z:
             z.writestr("server-overrides/config/second",b"host-only")
         with ZipFile(archive) as z:
+            admin.build_tag=None
             admin.public_notes=["Boats can dock at the west pier."]
             admin.publish(z,bundle(z,"Next"),"nightly",paired=True)
             admin.public_notes=[]
@@ -364,6 +371,8 @@ def paired_check(tmp):
         assert json.loads(host.call("GET",route))==ptr
         log=player.session.get(player.endpoint.removesuffix("/v1/")+"/changelog").text
         assert "Meet the harbor master" in log.split("<details>")[0]
+        assert '/tree/modpack-v0.3.0"' in log.split("<details>")[0]
+        assert '/tree/modpack-v0.3.0"' not in log.split("<details>")[1]
         assert "Boats can dock" in log.split("<details>")[1]
         assert ptr["sha256"] not in log
         print("PASS paired Nightly, multi-part download, retry, missing part, stale pointer, rollback and role separation")

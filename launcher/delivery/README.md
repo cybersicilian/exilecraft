@@ -62,13 +62,38 @@ then run `python3 -B launcher/delivery/cloud.py --owner "$OWNER" art "$PLAYER_ZI
 and republish the native packages. Signed JAR updates change the running icon.
 Finder and Explorer use the icon inside the downloaded application.
 
+## Git build tags
+
+For the public host, run the operator from the Exilecraft Git checkout. Keep
+`build_tags.py` beside `cloud.py`. Capture the full commit SHA of the **actual
+build inputs** before building. If the build included uncommitted edits, first
+preserve that exact source tree in a release commit. Never infer the source
+from the current branch tip at publication time.
+
+For a new build, pass `--push-tag-from "$BUILD_COMMIT"` to `share` or `publish`
+after reviewing the source and player notes for public release. This explicitly
+pushes just the annotated build tag to cybersicilian/exilecraft. It records
+the source, public notes, archive SHA-256 and, for packs, client manifest SHA-256.
+The operator checks the remote tag object before switching the site. A failed
+upload can leave a valid build tag. Retry with the same bytes and label.
+For retries and promotions omit the flag to verify the existing tag. A changed
+archive, including a server-only revision, needs a fresh version. Never move a tag.
+Only a successful channel or ZIP write makes a new tag visible in the changelog.
+Rollbacks reuse the saved release and tag.
+
+The site links to `modpack-v<versionId>` and `launcher-v<version>-b<build>`.
+The original preview and unsigned launcher 1.0.0 have historical publication
+receipts only. The .4 and .5 tags point to reconstructed release commits
+because neither build matched a single main commit. Local Composite pipeline
+tags are independent of player releases.
+
 ## Automatic website releases
 
 The download page reads the published channel pointers and signed ZIP metadata on each visit.
 Use the current operator kit. No separate website deployment is needed for a release.
 
 - `share` reads the matching `Launcher <version>` entry in the packaged JAR’s `changes.json`.
-  Only its player-facing items, version and build go to the website. The ZIP's conditional
+  Only its player-facing items, version, build and verified tag go to the website. The ZIP's conditional
   replacement also selects its release history. Native wrappers use the same signed update.
 - For every new public pack, review the gameplay changes since the previous build.
   Write one short bullet per player-visible change. Say what players can do, where
@@ -113,7 +138,7 @@ Run `java -jar Exilecraft.jar --version` to check the effective launcher and `ja
 Deploy the Worker in launcher mode. From this folder run the following command with a ZIP containing exactly Exilecraft/Exilecraft.jar, Exilecraft/Exilecraft.command and Exilecraft/Exilecraft.bat.
 
 ```sh
-python3 -B cloud.py --owner "$OWNER" share /absolute/path/Exilecraft-Player.zip
+python3 -B cloud.py --owner "$OWNER" share /absolute/path/Exilecraft-Player.zip --push-tag-from "$BUILD_COMMIT"
 ```
 
 The command checks the bundled configuration against this service and downloads the uploaded ZIP without credentials before printing the link. A subsequent share replaces the ZIP at the same address. Anyone with the link can download the launcher and access the pack. Keep the link within the group. To invalidate the link, move launcher-link.key to a private backup and redeploy. That keeps existing launchers working. Rotating the read key also makes the old ZIP unavailable. Rebuild and share a new ZIP after rotation.
@@ -192,7 +217,7 @@ the VPS quarantines the candidate while Nightly clients may still need to roll b
 ## Publish, verify and roll back
 
 ```sh
-python3 cloud.py --owner "$OWNER" publish nightly /absolute/path/to/full.mrpack "BC27 preview 1" --note "Builders can now sell a half load of construction supplies."
+python3 cloud.py --owner "$OWNER" publish nightly /absolute/path/to/full.mrpack "BC27 preview 1" --push-tag-from "$BUILD_COMMIT" --note "Builders can now sell a half load of construction supplies."
 python3 cloud.py --owner "$OWNER" publish beta /absolute/path/to/full.mrpack "BC27 preview 1"
 python3 cloud.py --owner "$OWNER" publish stable /absolute/path/to/full.mrpack "BC27 preview 1"
 python3 cloud.py --owner "$OWNER" rollback stable
@@ -206,6 +231,6 @@ The client checks D1 authorization on each private request. The Worker serves no
 
 ## Acceptance and cost
 
-Run `python3 test_cloud.py` and `python3 -B test_delivery.py`. In the repository, `python3 launcher/build.py --delivery --https` adds the desktop callback, migrations, corrupt download and diagnostics tests. For a full pack test add `--smoke FILE.mrpack --reuse GAME_DIR` with the 445-mod preview. These use Miniflare, disposable TLS, an isolated D1 database, local R2 and simulated provider responses. The live setup needs a real browser authorization and one friend in each tested state. Verify a bare Worker request returns 401, direct r2.dev and custom domains are disabled, uploads and rollback read back correctly, and revocation blocks all subsequent checks. Never publish production credentials or user logs as test evidence.
+Run `python3 -B -m unittest test_cloud test_build_tags` and `python3 -B test_delivery.py`. In the repository, `python3 launcher/build.py --delivery --https` adds the desktop callback, migrations, corrupt download and diagnostics tests. For a full pack test add `--smoke FILE.mrpack --reuse GAME_DIR` with the 445-mod preview. These use Miniflare, disposable TLS, an isolated D1 database, local R2 and simulated provider responses. The live setup needs a real browser authorization and one friend in each tested state. Verify a bare Worker request returns 401, direct r2.dev and custom domains are disabled, uploads and rollback read back correctly, and revocation blocks all subsequent checks. Never publish production credentials or user logs as test evidence.
 
 The initial preview has about 397 MB of unique private blobs and 398 required Modrinth entries. Each clean install may consume about 13,000 R2 reads, grouped into hundreds of Worker requests. D1 is also queried per private request. The supplied $0–5 USD/month figure is a planning estimate excluding compute and domain. Monitor actual account usage, retained history, retries, D1 and free-tier limits. No charge or free-tier eligibility can be inferred from local tests.

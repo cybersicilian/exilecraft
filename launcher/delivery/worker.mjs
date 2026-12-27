@@ -78,7 +78,7 @@ async function upload(request, bucket) {
 }
 
 async function setChannel(request, bucket, key, paired, publishedSite) {
-  const {manifest, expected, host, expectedHost, versionId, publicNotes} = await parse(request);
+  const {manifest, expected, host, expectedHost, versionId, publicNotes, buildTag} = await parse(request);
   if (!HASH.test(manifest) || !(expected === null || HASH.test(expected))) return response(400);
   if (!await bucket.head("manifests/" + manifest)) return response(404);
   const current = await bucket.get(key);
@@ -94,7 +94,7 @@ async function setChannel(request, bucket, key, paired, publishedSite) {
     next.previousHost=old.host ?? null;
   } else if (host || old.host) return response(409);
   else if (manifest===expected) return response(204);
-  next.site=await packRelease(bucket,key,old,current?.uploaded,next,publicNotes);
+  next.site=await packRelease(bucket,key,old,current?.uploaded,next,publicNotes,buildTag);
   if (!next.site && publishedSite) return response(422);
   const result = await bucket.put(key, JSON.stringify(next), {
     onlyIf: current ? {etagMatches:current.etag} : {etagDoesNotMatch:"*"}, storageClass:"Standard"

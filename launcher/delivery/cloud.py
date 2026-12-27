@@ -185,7 +185,7 @@ def launcher_notes(changes):
     return base64.b64encode(encode(payload)).decode("ascii")
 
 
-def share(pub,endpoint,home,file):
+def share(pub,endpoint,home,file,*,public=False,source=None):
     if not 0<file.stat().st_size<=8<<20:
         raise ValueError("Expected a small player ZIP")
     raw=file.read_bytes()
@@ -196,7 +196,8 @@ def share(pub,endpoint,home,file):
         binary=player.read("Exilecraft/Exilecraft.jar")
         with ZipFile(BytesIO(binary)) as jar:
             access=json.loads(jar.read("launcher-access.json"))
-            notes=launcher_notes(json.loads(jar.read("changes.json")))
+            changes=json.loads(jar.read("changes.json"))
+            notes=launcher_notes(changes)
     if (access!=json.loads((home/"launcher-access.json").read_text()) or
             access.get("endpoint")!=endpoint or access.get("mode")!="launcher" or
             access.get("read")!=(home/"launcher-read.key").read_text().strip()):
@@ -205,6 +206,12 @@ def share(pub,endpoint,home,file):
     checksum=sha256(raw).hexdigest()
     from signing import metadata
     signed=metadata(home,raw,binary)
+    if public:
+        from build_tags import ensure_tag
+        payload=json.loads(base64.b64decode(notes))
+        payload["tag"]=ensure_tag(payload["version"],checksum,payload["items"],
+                                  build=payload["build"],source=source)
+        notes=base64.b64encode(encode(payload)).decode("ascii")
     pub.call("PUT","launcher/"+checksum,raw,headers={"X-Launcher-Update":signed,"X-Release-Notes":notes})
     with requests.Session() as anon:
         anon.trust_env=False
@@ -258,13 +265,18 @@ def commands():
         sub.add_parser(name)
     sub.add_parser("art").add_argument("file",type=Path)
     sub.add_parser("native").add_argument("folder",type=Path)
-    sub.add_parser("share").add_argument("file",type=Path)
+    def tag_option(action):
+        action.add_argument("--push-tag-from",metavar="COMMIT",help="Push a public build tag from an exact commit SHA")
+    share_cmd=sub.add_parser("share")
+    share_cmd.add_argument("file",type=Path)
+    tag_option(share_cmd)
     for name in ("publish","rollback"):
         action=sub.add_parser(name)
         action.add_argument("channel",choices=CHANNELS)
         if name=="publish":
             action.add_argument("file",type=Path)
             action.add_argument("label")
+            tag_option(action)
             action.add_argument("--note",action="append",default=[],help="Public changelog item, repeatable")
     for name in ("add-java","add-microsoft","revoke-java","revoke-microsoft"):
         sub.add_parser(name).add_argument("value")
@@ -332,15 +344,22 @@ def main():
     if args.verb=="share":
         if pin["mode"]!="launcher":
             raise ValueError("Sharing requires launcher mode")
-        return share(pub,endpoint,home,args.file)
+        return share(pub,endpoint,home,args.file,public=bool(pin.get("public_host")),source=args.push_tag_from)
     if args.verb=="publish":
-        with ZipFile(args.file) as z:
+        with args.file.open("rb") as archive, ZipFile(archive) as z:
             paired=args.channel=="nightly" and pin.get("server_channel")=="nightly"
             build=bundle(z,args.label)
             pub.public_notes=args.note
             history=ROOT.parent/"changes.json"
             if not args.note and history.is_file():
                 pub.public_notes=release_items(json.loads(history.read_text()),json.loads(build.body)["versionId"],build.digest)
+            if pin.get("public_host"):
+                from build_tags import ensure_tag
+                from hashlib import file_digest
+                archive.seek(0)
+                checksum=file_digest(archive,"sha256").hexdigest()
+                pub.build_tag=ensure_tag(json.loads(build.body)["versionId"],checksum,pub.public_notes,
+                                         manifest=build.digest,source=args.push_tag_from)
             print(pub.publish(z,build,args.channel,paired=paired))
         return
     if args.verb=="rollback":

@@ -105,6 +105,7 @@ def release_items(history, version, digest):
 
 class Publisher:
     public_notes=()
+    build_tag=None
 
     def __init__(self, endpoint, token, ca=True):
         self.endpoint = endpoint + "/v1/"
@@ -181,6 +182,8 @@ class Publisher:
         target=json.loads(raw)
         version=target.get("versionId")
         change["publicNotes"]=list(self.public_notes)
+        if self.build_tag:
+            change["buildTag"]=self.build_tag
         if (len(change["publicNotes"])>20 or len(encode(change["publicNotes"]))>4500 or
                 any(not isinstance(item,str) or not item.strip() or len(item)>1000
                     for item in change["publicNotes"])):
