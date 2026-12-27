@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 15:58 MST, by codex-mcp-client: The Archivist requires the caller’s own Act 4 or later to wake the Foundry Keeper at night. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 16:08 MST, by codex-mcp-client: Nightly .5 published on both feeds. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -84,23 +84,23 @@ Additional current work is recorded in [the current state archive](docs/handoff/
 
 **2026-12-27 · [Foundry Keeper](docs/bosses/06-foundry-keeper.md)** · The Archivist requires the caller's own Act 4 or later and local night. Offline Java analysis and 264 simulated cases passed. Run FoundryGameTest on the next authorized build and check mixed-act visitors in [#3702](https://github.com/cybersicilian/exilecraft/issues/3702).
 
-**2026-12-27 · [Multiblocks](docs/multiblocks.md) · [#3716](https://github.com/cybersicilian/exilecraft/issues/3716)** · 93151b74a gives Acts 0–10 53 formed families including 20 hand-fed machines and adds 50 optional Ledger goals. All 29 advancement tests passed. Cached rules accepted 352 rotated frames and rejected 1,880 gaps. Eight Java files passed offline type analysis. No Gradle build or play.
+**2026-12-27 · [Multiblocks](docs/multiblocks.md) · [#3716](https://github.com/cybersicilian/exilecraft/issues/3716)** · 93151b74a gives Acts 0–10 53 formed families including 20 hand-fed machines and adds 50 optional Ledger goals. All 29 advancement tests passed. Cached rules accepted 352 rotated frames and rejected 1,880 gaps. Eight Java files passed offline type analysis. Built in .5. In-game checks pending.
 
-**2026-12-27 · [Stories & favours](docs/dialogue/favours.md) · [#3702](https://github.com/cybersicilian/exilecraft/issues/3702)** · Legends adds 14 tracked favours, 41 species exchanges and local or parent renown. 19 isolated rule tests, 10 dialogue checks and cached Java type analysis passed. Pack unbuilt.
+**2026-12-27 · [Stories & favours](docs/dialogue/favours.md) · [#3702](https://github.com/cybersicilian/exilecraft/issues/3702)** · Legends adds 14 tracked favours, 41 species exchanges and local or parent renown. 19 isolated rule tests, 10 dialogue checks and cached Java type analysis passed. Built in .5.
 
-**2026-12-27 · [#3715](https://github.com/cybersicilian/exilecraft/issues/3715)** · Esc → API Keys for owners and OPs. Test drafts and switch Jev, OpenAI or Claude live. Java 21 source analysis and two staging tests passed. Unbuilt.
+**2026-12-27 · [#3715](https://github.com/cybersicilian/exilecraft/issues/3715)** · Esc → API Keys for owners and OPs. Test drafts and switch Jev, OpenAI or Claude live. Java 21 source analysis and two staging tests passed. Built in .5.
 
-**2026-12-27 · [#3700](https://github.com/cybersicilian/exilecraft/issues/3700)** · 145 Ledger directions revised. Skill goals name the level and how to train. Haunt Lantern uses the inlaid stump. Python checks and route walk passed. Unbuilt.
+**2026-12-27 · [#3700](https://github.com/cybersicilian/exilecraft/issues/3700)** · 145 Ledger directions revised. Skill goals name the level and how to train. Haunt Lantern uses the inlaid stump. Python checks and route walk passed. Built in .5.
 
-**2026-12-27 · [#3700](https://github.com/cybersicilian/exilecraft/issues/3700)** · Advancement recipes use a generated item index, pack grids in the wiki and live read-only examples in the Ledger. Eye of Air and Many Ribs include placement text. 26 Python tests passed. Focused wiki checks at 390 and 1280 px passed. Java parsed only. Next authorized build should check Cumulonimbus before discovery and cycle the two First Spark outputs.
+**2026-12-27 · [#3700](https://github.com/cybersicilian/exilecraft/issues/3700)** · Advancement recipes use a generated item index, pack grids in the wiki and live read-only examples in the Ledger. Eye of Air and Many Ribs include placement text. 26 Python tests passed. Focused wiki checks at 390 and 1280 px passed. Built in .5. Check Cumulonimbus before discovery and cycle the two First Spark outputs.
 
-**2026-12-27 · Heartblood Altar [#3712](https://github.com/cybersicilian/exilecraft/issues/3712)** · 1ec1405bf4 routes 20 boss items through six wells from Act 1. Three offline tests, 21 recipe routes and Java syntax passed. Unbuilt.
+**2026-12-27 · Heartblood Altar [#3712](https://github.com/cybersicilian/exilecraft/issues/3712)** · 1ec1405bf4 routes 20 boss items through six wells from Act 1. Three offline tests, 21 recipe routes and Java syntax passed. Built in .5.
 
-**2026-12-27 · Brass Compass [#3713](https://github.com/cybersicilian/exilecraft/issues/3713)** · One at Shards and Steam or next login if missed. Use in open air for five metals or five surface biomes. Seven files type-checked against existing jars, ring data checked on three seeds, Acts 0–10 walked. Unbuilt.
+**2026-12-27 · Brass Compass [#3713](https://github.com/cybersicilian/exilecraft/issues/3713)** · One at Shards and Steam or next login if missed. Use in open air for five metals or five surface biomes. Seven files type-checked against existing jars, ring data checked on three seeds, Acts 0–10 walked. Built in .5.
 
-**2026-12-27 · [#3711](https://github.com/cybersicilian/exilecraft/issues/3711)** · Casting grips, pour and anvil cues. 86 rule paths passed. Unbuilt.
+**2026-12-27 · [#3711](https://github.com/cybersicilian/exilecraft/issues/3711)** · Casting grips, pour and anvil cues. 86 rule paths passed. Built in .5.
 
-**2026-12-27 · Nightly 0.1.0-alpha.20261227.4 · 68f5231c6 on .3** · Mac c48b8a8ca8a7 verified, 14,047 hashes, rollback e46986dbba29. 65 tests passed. Client-only CuriosCompat and ComparisonSlot changed. 391 shared JARs identical. Reboot interrupted .4 world generation before save. All server logic and data match .3. See 2026-12-27/ple/work/hotfix. Start via Exilecraft.
+**2026-12-27 · Nightly 0.1.0-alpha.20261227.5 · [#3706](https://github.com/cybersicilian/exilecraft/issues/3706)** · Published both feeds. Mac 5464d77937f4 verified all 14047 files through launcher 104, .4 c48b8a8ca8a7 retained. 445 client / 395 server JARs, 391 shared identical. Gradle 1,122 passed, one optional replay skipped. 21 supervisor and four publisher checks passed. Source at 15:55 MST was 789751797 plus the working inputs in 2026-12-27/resu/work (cut.json, pending-inputs.tar.gz, release.json, Nightly.mrpack). Includes f433295ab fixes. Later Foundry Keeper change fe066c497 and subsequent text edits missed the cutoff. Use Exilecraft. No local game boot, shared slot occupied.
 
 **2026-12-27 · [Field trials](http://exo/office/o-dc77257d808e) · [#3705](https://github.com/cybersicilian/exilecraft/issues/3705).** c594a2d367 adds a priced half load, faded tracks and private Delve recall. It protects a single fork return and the opening shelf allowance. A receipt plus an unseen move can still look alike until a full count. e0956b7ac6 updates 27,093 entries in 531 systems. Maps matched d23d29704. Checked 17 Java files, two language files and bounded models. No build or play. [Prior trials](docs/handoff/current-state-archive.md) · [Shelf rules](docs/economy.md).
 
@@ -114,7 +114,7 @@ Prior alpha and server ZIP checks in 2026-12-27/break. Keep `refs/rescue/exilecr
 
 **2026-12-27 · [#3702](https://github.com/cybersicilian/exilecraft/issues/3702) · [Guide](http://exo/office/o-c1b2032003f6) · [NPCs](http://exo/office/o-769f42c51b43).** aefaf894a4 in alpha 44f91ba79 adds 465 replies, 99 personal hints, 36 lessons, town growth advice, reserves and paid deliveries. [Checks](docs/dialogue/neighbours.md) passed including 5 GameTests. Two-player Survival remains open. Local [personal stories](docs/dialogue/neighbours.md) add 1,085 choices across 31 roles with next-day rapport. Offline checks passed. GameTest pending.
 
-**2026-12-27 · [#3707](https://github.com/cybersicilian/exilecraft/issues/3707)** · [Contabo](server/README.md) fetched a050b04262af at 15:45 MST, reconfirmed at 15:46 and reopened 15:51:54. Running SHA absent from public status. Previous 519f4b07aedc. [#3708](https://github.com/cybersicilian/exilecraft/issues/3708). Pod overflow uses safe hall floor locally. Run WakeArrivalGameTest (#3337). Stopped backup tested. QA 28d61da292c8 unbootable. Rollback simulated.
+**2026-12-27 · [#3707](https://github.com/cybersicilian/exilecraft/issues/3707)** · [Contabo](server/README.md) requested f388de544ff4 at 16:00:52 MST, reconfirmed 16:01:05, closed admission and reopened 16:07:07. Previous a050b04262af. Public status lacks running SHA. [#3708](https://github.com/cybersicilian/exilecraft/issues/3708). Pod overflow uses safe hall floor locally. Run WakeArrivalGameTest (#3337). Stopped backup tested. QA 28d61da292c8 unbootable. Rollback simulated.
 
 **2026-12-27 · [#3706](https://github.com/cybersicilian/exilecraft/issues/3706)** · [Player site](https://mc.iancaltabiano.com/) live 4480ebaa. Downloads and setup first. Tested 320–1920 px and /download bookmarks. Use cloud.py art for icons. Public packs need gameplay notes in changes.json or --note. [Deploy](launcher/delivery/README.md) page.mjs with the Worker. [Map](https://cybersicilian.github.io/exilecraft/advancements.html) live bd4e0d23. Local wiki uses tools/wiki/player and game data. Reference retains design notes. Check test_player.py and links on next Pages run.
 
@@ -134,51 +134,34 @@ Prior alpha and server ZIP checks in 2026-12-27/break. Keep `refs/rescue/exilecr
 
 [Landfall](http://exo/office/o-1bb1597d7059) · Act 1 reached in simulation only.
 
-**2026-12-23 · [#3698](https://github.com/cybersicilian/exilecraft/issues/3698)**. Installer binds rollbacks to name, file identity and SHA-256. Retain changed, failed, pinned and ambiguous archives. Nine temporary-profile tests. No live install or build.
-
-**Weapon and mob play-check [#3515](https://github.com/cybersicilian/exilecraft/issues/3515) (12/20):** 12/22 · Seeded the common role for five sea creatures by behaviour and regenerated budgets. `python3 tools/progression/mob_budgets.py --check` passes (472 roles). Sandbox still denies shared build queue state creation and game-slot process inspection, so no build, GameTests, client checks, balance dump or timed fights ran. Boss health constants match 1500/2300/3450; silver, bronze, steel and manyullyn head data read 2.5/3.0/3.5/4.0. Resume #3515 with shared queue access.
-
-**Kitchen pot [#3132](https://github.com/cybersicilian/exilecraft/issues/3132):** Separate ingredient slots, correct output detection and cold clock; expanded GameTest unrun. Verify with and without FD; multi-serving containers and collection remain open.
-
-**Person opinion [#2314](https://github.com/cybersicilian/exilecraft/issues/2314):** Not implemented; [plan](docs/plans/ck3-layer.md) records attribution constraints and build queue denial.
-
-**Third-party Fathom spawns [#3681](https://github.com/cybersicilian/exilecraft/issues/3681):** Inventoried all 11 configured creatures and inspected several native predicate methods in `docs/fathom.md` using SHA-512 verified pinned jars. Placement registration, inherited checks and natural spawning remain unverified; the game-slot guard cannot inspect processes. Complete inspection and collect client evidence per creature.
-**Landmark ledger [#3696](https://github.com/cybersicilian/exilecraft/issues/3696):** Reconciled; [details and remaining play checks](docs/handoff/notes-2026-12-11.md).
-
-**Boss health [#3517](https://github.com/cybersicilian/exilecraft/issues/3517):** Raised 20 Frontier entity health values and included 11 previously omitted bosses; all 28 yardstick entries are in their act windows. Yardstick includes a modeled summoner estimate, not a playtest. The Ender Dragon uses a vanilla entity and the three Echoes override entity health by variant; add their actual fight health paths to the budget and bring them onto the road. Java was not compiled and fights were not tested. Keep #3517 open.
-
-**Hold shell and lamp polyps [#3674](https://github.com/cybersicilian/exilecraft/issues/3674):** Living shell, wet frame growth, renewable age-lit polyps, landmarks, assets and survival resources are implemented; offline truth-table and resource checks pass. Compilation, GameTests and client verification of growth, frame loss, fluid containment, lighting, drops and appearance remain open. See `docs/fathom.md` and handoff h-fa6e0e.
-
-**Tread roads and caravans [#3678](https://github.com/cybersicilian/exilecraft/issues/3678):** Inspected waystations, road and caravan integrations, and the existing pack crab; recorded implementation constraints and verification steps in `docs/fathom.md`. No Tread routes or caravans were implemented. The game-slot guard refused process inspection, so in-game verification remains open.
-
-- #3680: New Fathom towns select Deepsong; Tidetongue-born characters understand at least half. Mutual kin and a town GameTest are added. Code is uncompiled; run the GameTest and verify speech and comprehension in a Fathom town before closing the issue.
+[Earlier checks before Nightly 5](docs/handoff/current-state-archive/03-december-20-additional-current-state.md#earlier-checks-before-nightly-5) · Installer, kitchen, combat, landmarks, Fathom and Tread.
 
 Further current-state details: [current state archive](docs/handoff/current-state-archive.md).
 
 ## Triage
 
-- Human, M, [#3716](https://github.com/cybersicilian/exilecraft/issues/3716) — Verify machine use, plans and Ledger credit on the next requested combined build.
+- Human, M, [#3716](https://github.com/cybersicilian/exilecraft/issues/3716) — Verify machine use, plans and Ledger credit on Nightly .5.
 
-- Blocked, S, [#3715](https://github.com/cybersicilian/exilecraft/issues/3715) — Next requested build, verify owner, OP, denied guest and live key changes.
+- Human, S, [#3715](https://github.com/cybersicilian/exilecraft/issues/3715) — On Nightly .5 verify owner, OP, denied guest and live key changes.
 
-- Human, S, [#3712](https://github.com/cybersicilian/exilecraft/issues/3712) — Verify the first fork and trophy return on the next requested pack build.
+- Human, S, [#3712](https://github.com/cybersicilian/exilecraft/issues/3712) — Verify the first fork and trophy return on Nightly .5.
 
-- Human, S, [#3713](https://github.com/cybersicilian/exilecraft/issues/3713) — Next requested build. Follow Lead, Silver and Dissonance with two players and verify private arrows and one gift per player.
+- Human, S, [#3713](https://github.com/cybersicilian/exilecraft/issues/3713) — On Nightly .5 follow Lead, Silver and Dissonance with two players and verify private arrows and one gift per player.
 - Agents, M, [#3714](https://github.com/cybersicilian/exilecraft/issues/3714) — Reconcile Fathom ledger and compatibility rows until both progression checks pass.
 
-- Human, M, [#3711](https://github.com/cybersicilian/exilecraft/issues/3711) — Next requested pack. Lift a partial melt, pour and forge a blank unaided. Check aim and heat on two clients.
+- Human, M, [#3711](https://github.com/cybersicilian/exilecraft/issues/3711) — On Nightly .5 lift a partial melt, pour and forge a blank unaided. Check aim and heat on two clients.
 
-- Agents, M, [#3710](https://github.com/cybersicilian/exilecraft/issues/3710) — Validate container hover and rejoin on .4 through Exilecraft.
+- Agents, M, [#3710](https://github.com/cybersicilian/exilecraft/issues/3710) — Validate container hover and rejoin on .5 through Exilecraft.
 
 - Agents, M, [#3708](https://github.com/cybersicilian/exilecraft/issues/3708) — Verify second login and identify the split packet from the live host.
 
-- Human, M, [#3705](https://github.com/cybersicilian/exilecraft/issues/3705) — On the next requested build test a full board, faded wheat offer, two returning visitors, moved sacks after restart and a refused Choir summon.
+- Human, M, [#3705](https://github.com/cybersicilian/exilecraft/issues/3705) — On Nightly .5 test a full board, faded wheat offer, two returning visitors, moved sacks after restart and a refused Choir summon.
 
 - Human, M, [#3702](https://github.com/cybersicilian/exilecraft/issues/3702) — Try the Wake Hall and How’s the town? with two Survival characters. Check personal marks, one paid delivery, household holds and [favour receipts](docs/dialogue/favours.md) after restart.
 
 - Human, M, [#3707](https://github.com/cybersicilian/exilecraft/issues/3707) — Test direct join with a second authenticated account and confirm provider backups. Rehearse off-host restore and a second approved release on disposable data.
 
-- Human, M, [#3706](https://github.com/cybersicilian/exilecraft/issues/3706) — Verify the next distinct approved build and rollback with players before promoting stable. Never use TPD.
+- Human, M, [#3706](https://github.com/cybersicilian/exilecraft/issues/3706) — Verify Nightly .5 and rollback with players before promoting stable. Never use TPD.
 
 - Owners, M, [#3704](https://github.com/cybersicilian/exilecraft/issues/3704) — Reconcile each recovered file with its owner and latest main before applying it.
 - Human, M, [#3703](https://github.com/cybersicilian/exilecraft/issues/3703) — Verify first launch on clean Windows and Mac, personal signing, signed-in Multiplayer entry and world rollback.
@@ -236,7 +219,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 - [#3710](https://github.com/cybersicilian/exilecraft/issues/3710) · .3 crashed on ContainerScreen hover after live play. CuriosCompat now checks occupied slots individually and skips missing bridge mappings. Recheck chest and gear hover and login twice. See 2026-12-27/ple/work/hotfix.
 
-- [#3708](https://github.com/cybersicilian/exilecraft/issues/3708) · .3 joined live at 14:50 MST, 29.34s to in-game, local player and overworld synced, 16 advancements and character creator visible. Rejoin on .4 and server packet ID pending. See 2026-12-27/ple/work/fix/signed-in.log and roster.log. Use Exilecraft only. Ian owns character creation.
+- [#3708](https://github.com/cybersicilian/exilecraft/issues/3708) · .3 joined live at 14:50 MST, 29.34s to in-game, local player and overworld synced, 16 advancements and character creator visible. Rejoin on .5 and server packet ID pending. See 2026-12-27/ple/work/fix/signed-in.log and roster.log. Use Exilecraft only. Ian owns character creation.
 
 - [#3700](https://github.com/cybersicilian/exilecraft/issues/3700) · Check alternate opening routes in the [Survival guide](http://exo/office/o-fe5ba64ffd76) with two players.
 
@@ -331,6 +314,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-27 16:08 MST** · codex-mcp-client · `h-e5066a` — Nightly .5 published on both feeds. **Next:** Verify stock joins and container hover (#3708, #3710), then the private 4 GiB run.
 - **2026-12-27 15:58 MST** · codex-mcp-client · `h-69489c` — The Archivist requires the caller’s own Act 4 or later to wake the Foundry Keeper at night. **Next:** Run FoundryGameTest on the next authorized build.
 <!-- /composite:deltas -->
 
