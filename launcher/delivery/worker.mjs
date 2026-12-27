@@ -106,7 +106,17 @@ export default {
     const auth = request.headers.get("Authorization");
     const admin = secret(auth, env.PUBLISH_TOKEN);
     const url = new URL(request.url);
-    if (url.protocol !== "https:") return response(400);
+    const publicHost=env.PUBLIC_HOST && url.hostname===env.PUBLIC_HOST;
+    if (url.protocol !== "https:") {
+      if (!publicHost || !["GET","HEAD"].includes(request.method)) return response(400);
+      url.protocol="https:";
+      return Response.redirect(url.href,308);
+    }
+    if (publicHost) {
+      const file=/^\/download\/([^/]+)$/.exec(url.pathname);
+      if (file || ["/","/download","/download/","/copy.js"].includes(url.pathname))
+        return download(request,env,null,file?.[1] ?? (url.pathname==="/copy.js"?"copy.js":""),await playerKey(env));
+    }
     const link=/^\/get\/([a-zA-Z0-9_-]{32})(?:\/([^/]*))?$/.exec(url.pathname);
     if (link) return download(request,env,link[1],link[2],await playerKey(env));
     if (url.search) return response(400);

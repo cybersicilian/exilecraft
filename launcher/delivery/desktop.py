@@ -48,6 +48,21 @@ def validate(name, raw, jar):
                 raise ValueError("Corrupt app")
 
 
+def publish_art(pub,endpoint,home,file):
+    archive=file.read_bytes()
+    with ZipFile(BytesIO(archive)) as z:
+        jar=z.read("Exilecraft/Exilecraft.jar")
+    from publish import Publisher
+    reader=Publisher(endpoint,(home/"launcher-read.key").read_text().strip())
+    if reader.call("GET","updates/latest").decode()!=metadata(home,archive,jar):
+        raise ValueError("Use the currently signed player ZIP for the download page")
+    with ZipFile(BytesIO(jar)) as z:
+        for name in ("exilecraft_title.jpg","exilecraft_logo.png"):
+            raw=z.read(name)
+            pub.call("PUT","native/"+name,raw,headers={"X-Content-SHA256":sha256(raw).hexdigest()})
+            print("Published",name)
+
+
 def publish_desktop(pub, endpoint, home, folder):
     base=endpoint+"/get/"+(home/"launcher-link.key").read_text().strip()
     with requests.Session() as anon:

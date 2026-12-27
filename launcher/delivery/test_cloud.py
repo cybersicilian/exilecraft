@@ -34,6 +34,17 @@ class CloudGuard(unittest.TestCase):
         with self.assertRaises(ValueError):
             check_owner(pin|{"mode":"microsoft"},user,account,[member])
 
+    def test_public_host(self):
+        pin=dict(mode="launcher",client=None,account_id="a"*32)
+        self.assertNotIn("routes",config(pin,"db"))
+        public=pin|dict(public_host="mc.iancaltabiano.com",zone_id="f"*32)
+        cfg=config(public,"db")
+        self.assertEqual(cfg["routes"],[dict(pattern="mc.iancaltabiano.com/*",zone_id="f"*32)])
+        self.assertTrue(cfg["workers_dev"])
+        for change in (dict(zone_id=""),dict(public_host="*.iancaltabiano.com")):
+            with self.assertRaises(ValueError):
+                config(public|change,"db")
+
     def test_public_access(self):
         bucket={"name":BUCKET,"storage_class":"Standard"}
         private(bucket,{"enabled":False},{"domains":[]})

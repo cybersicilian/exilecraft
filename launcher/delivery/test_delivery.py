@@ -72,6 +72,13 @@ def worker(path,mode,server=""):
                     base=link.rsplit("/",1)[0]
                     page=anon.get(base)
                     assert page.status_code==200 and "no-store" in page.headers["Cache-Control"]
+                    public=anon.get(url+"/")
+                    assert public.status_code==200 and "127.0.0.1" in public.text
+                    assert "x"*32 not in public.text and read not in public.text
+                    assert anon.get(url+"/download").text==public.text
+                    assert anon.get(url+"/copy.js").status_code==200
+                    assert anon.get(url+"/download/Exilecraft-Operator.zip").status_code==404
+                    assert anon.get(url+"/",headers={"Host":"unrelated.example"}).status_code==404
                     for name in FILES:
                         route="native/"+name
                         path=base+"/"+name
@@ -81,6 +88,8 @@ def worker(path,mode,server=""):
                         assert reader.session.put(reader.endpoint+route,data=content,headers=headers).status_code==404
                         assert publisher.session.put(publisher.endpoint+route,data=content).status_code==400
                         publisher.call("PUT",route,content,headers=headers)
+                        assert "/download/"+name in public.text
+                        assert anon.get(url+"/download/"+name).content==content
                         assert anon.head(path).status_code==200 and anon.get(path).content==content
                         assert anon.get(path.replace("x"*32,"z"*32)).status_code==404
                         assert anon.post(path).status_code==405

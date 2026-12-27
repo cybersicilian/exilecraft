@@ -96,7 +96,24 @@ def verify(pin):
     user=api_call(session,"/user")
     memberships=api_call(session,"/memberships") if "verified" not in user else ()
     check_owner(pin,user,api_call(session,prefix),memberships)
+    if pin.get("public_host"):
+        host,zone=site(pin)
+        active=api_call(session,"/zones/"+zone)
+        if (active["account"]["id"]!=account or active["status"]!="active" or
+                host!="mc."+active["name"]):
+            raise PermissionError("Public hostname outside the pinned personal zone")
+        routes=api_call(session,f"/zones/{zone}/workers/routes")
+        if any(r.get("script")!=NAME and r["pattern"]==host+"/*" for r in routes):
+            raise PermissionError("Existing route belongs to another service")
     return lambda path,*a,**kw: api_call(session,prefix+path,*a,**kw)
+
+
+def site(pin):
+    host=pin.get("public_host")
+    zone=pin.get("zone_id","")
+    if host!="mc.iancaltabiano.com" or not re.fullmatch("[0-9a-f]{32}",zone):
+        raise ValueError("Expected the personal Minecraft hostname and explicit zone ID")
+    return host,zone
 
 
 def ensure_private(api,create=False):
@@ -111,11 +128,16 @@ def ensure_private(api,create=False):
 
 
 def config(pin, database):
-    return dict(name=NAME,main="worker.mjs",account_id=pin["account_id"],compatibility_date="2025-09-01",
+    result=dict(name=NAME,main="worker.mjs",account_id=pin["account_id"],compatibility_date="2025-09-01",
                 workers_dev=True,preview_urls=False,observability={"enabled":False},
                 vars=dict(OWNER_ID=pin["account_id"],MS_CLIENT_ID=pin["client"] or "",IDENTITY_MODE=pin["mode"]),
                 d1_databases=[dict(binding="DB",database_name=DATABASE,database_id=database)],
                 r2_buckets=[dict(binding="PACK",bucket_name=BUCKET)])
+    if pin.get("public_host"):
+        host,zone=site(pin)
+        result["routes"]=[dict(pattern=host+"/*",zone_id=zone)]
+        result["vars"]["PUBLIC_HOST"]=host
+    return result
 
 
 def launcher_access(keys):
@@ -223,6 +245,7 @@ def commands():
     sub=parser.add_subparsers(dest="verb",required=True)
     for name in ("check","deploy","list"):
         sub.add_parser(name)
+    sub.add_parser("art").add_argument("file",type=Path)
     sub.add_parser("native").add_argument("folder",type=Path)
     sub.add_parser("share").add_argument("file",type=Path)
     for name in ("publish","rollback"):
@@ -284,6 +307,11 @@ def main():
             return
         (home/"delivery.json").write_bytes(encode(dict(endpoint=endpoint,client=pin["client"],mode=pin["mode"])))
         return
+    if args.verb=="art":
+        if pin["mode"]!="launcher":
+            raise ValueError("Sharing requires launcher mode")
+        from desktop import publish_art
+        return publish_art(pub,endpoint,home,args.file)
     if args.verb=="native":
         if pin["mode"]!="launcher":
             raise ValueError("Sharing requires launcher mode")
