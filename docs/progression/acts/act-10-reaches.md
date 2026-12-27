@@ -187,7 +187,10 @@ front-left foot).
 - **Holding it open** costs beam charge: each crossing pays a minute of one fully fed laser from the port's charge,
   so a Reach door is a load on the Act 9 laser grid, not a free portal.
 - **Through.** A use on the plate sends the player to the Reach's landing; the return is the landing's lodestone
-  (`reach/ReachLanding`): a use on it sends you back to the stabilizer you came through. Bosses never go.
+  (`reach/ReachLanding`). Use it with an empty main hand to return to the stabilizer. The arrival cue
+  gives its height. Other lodestones and compasses still work normally. After losing the marker or
+  loading an old trip, crouch with both hands empty at a replacement at X 0, Z 0. A failed crossing
+  keeps the departure. A missing or corrupt address falls back to world spawn. Bosses never go.
 - **Soft gate.** Nothing refuses: the stabilizer is the only door, and the Reaches open in any order.
 
 ### The four Reaches as data

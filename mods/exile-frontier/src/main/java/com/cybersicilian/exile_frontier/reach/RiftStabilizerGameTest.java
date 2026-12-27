@@ -21,6 +21,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.BlockHitResult;
@@ -58,6 +59,95 @@ public final class RiftStabilizerGameTest {
     @GameTest(template = "empty", templateNamespace = "exile_core", batch = "rift_stabilizer_rotated", timeoutTicks = 120)
     public static void aTurnedOpeningHasTheSameRules(GameTestHelper h) {
         roundTrip(h, 1);
+    }
+
+    private static void ignored(GameTestHelper h, ServerPlayer player, BlockPos at, InteractionHand hand, String label) {
+        var before = player.getPersistentData().getCompound(ReachTravel.FROM).copy();
+        var level = player.serverLevel();
+        var hit = new BlockHitResult(Vec3.atCenterOf(at), Direction.UP, at, false);
+        var event = new PlayerInteractEvent.RightClickBlock(player, hand, at, hit);
+        ReachTravel.useLodestone(event);
+        h.assertTrue(!event.isCanceled() && level == player.serverLevel()
+                && player.getPersistentData().getCompound(ReachTravel.FROM).equals(before), label);
+    }
+
+    /** Use the same two fake doors in both orientations. Never leave a block or a forged trip behind. */
+    private static void rejectDecoys(GameTestHelper h, ServerPlayer player, ServerLevel level, BlockPos marker) {
+        BlockPos nearby = marker.east(), high = marker.above(2);
+        var side = level.getBlockState(nearby);
+        var top = level.getBlockState(high);
+        var original = player.getPersistentData().getCompound(ReachTravel.FROM).copy();
+        h.assertTrue(original.contains("landing") && original.contains("reach") && ReachTravel.validHome(original),
+                "the trip records a landing and a valid departure");
+        h.assertTrue(side.isAir() && top.isAir(), "decoy controls require two open cells");
+        var main = player.getMainHandItem();
+        var off = player.getOffhandItem();
+        try {
+            level.setBlockAndUpdate(nearby, Blocks.LODESTONE.defaultBlockState());
+            level.setBlockAndUpdate(high, Blocks.LODESTONE.defaultBlockState());
+            h.assertTrue(level.getBlockState(nearby).is(Blocks.LODESTONE) && level.getBlockState(high).is(Blocks.LODESTONE),
+                    "the two decoys really exist");
+            h.assertTrue(marker.equals(ReachTravel.landing(level)), "a new high lodestone stole the next arrival");
+            player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+            player.setItemInHand(InteractionHand.OFF_HAND, ItemStack.EMPTY);
+            ignored(h, player, nearby, InteractionHand.MAIN_HAND, "a side lodestone stole the return");
+            ignored(h, player, high, InteractionHand.MAIN_HAND, "a stacked lodestone stole the return");
+            ignored(h, player, marker, InteractionHand.OFF_HAND, "offhand sent the player back");
+            h.assertTrue(ReachLanding.use(level, original, high, true) == ReachLanding.Return.PASS,
+                    "recovery bypassed a working landing");
+            player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.COMPASS));
+            ignored(h, player, marker, InteractionHand.MAIN_HAND, "main-hand compass lost vanilla use");
+            player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+            player.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.COMPASS));
+            ignored(h, player, marker, InteractionHand.MAIN_HAND, "offhand compass lost vanilla use");
+            var wrong = original.copy();
+            wrong.putString("reach", Reach.STILLWORK.dimension.location().toString());
+            h.assertTrue(ReachLanding.use(level, wrong, marker, true) == ReachLanding.Return.PASS,
+                    "another dimension's receipt was accepted");
+            var old = original.copy();
+            old.remove("landing");
+            old.remove("reach");
+            h.assertTrue(ReachLanding.use(level, old, nearby, true) == ReachLanding.Return.PASS
+                    && ReachLanding.use(level, old, high, true) == ReachLanding.Return.PASS
+                    && ReachLanding.use(level, old, marker, false) == ReachLanding.Return.HINT
+                    && ReachLanding.use(level, old, marker, true) == ReachLanding.Return.RECOVER,
+                    "legacy trip did not require a deliberate return at the origin");
+            var here = player.position();
+            h.assertTrue(!ReachTravel.enter(player, Reach.LONG_NOON)
+                    && original.equals(player.getPersistentData().getCompound(ReachTravel.FROM)),
+                    "a second crossing overwrote the only home address");
+            boolean[] attempted = {false};
+            h.assertTrue(!ReachTravel.returnHome(player, (who, home, x, y, z) -> {
+                attempted[0] = who == player && home == h.getLevel();
+                return false;
+            }) && attempted[0] && player.serverLevel() == level && here.equals(player.position())
+                    && original.equals(player.getPersistentData().getCompound(ReachTravel.FROM)),
+                    "refusing an actual return destination consumed the trip");
+            var bad = original.copy();
+            bad.putDouble("x", Double.NaN);
+            h.assertTrue(!ReachTravel.validHome(bad), "invalid position passed");
+            bad = original.copy();
+            bad.putString("dim", "invalid:dimension:address");
+            h.assertTrue(!ReachTravel.validHome(bad), "malformed dimension passed");
+            bad.putString("dim", "exile_frontier:unavailable_test_level");
+            player.getPersistentData().put(ReachTravel.FROM, bad.copy());
+            h.assertTrue(!ReachTravel.returnHome(player) && player.serverLevel() == level
+                    && bad.equals(player.getPersistentData().getCompound(ReachTravel.FROM)),
+                    "a failed return consumed the departure");
+            // The marker is absent but its chunk is loaded. Inspection must never replace the block.
+            level.setBlockAndUpdate(marker, Blocks.AIR.defaultBlockState());
+            h.assertTrue(ReachLanding.use(level, original, high, false) == ReachLanding.Return.HINT
+                    && ReachLanding.use(level, original, high, true) == ReachLanding.Return.RECOVER
+                    && ReachLanding.use(level, old, high, true) == ReachLanding.Return.RECOVER
+                    && level.getBlockState(marker).isAir(), "missing marker recovery used the wrong gesture or placed a block");
+        } finally {
+            player.getPersistentData().put(ReachTravel.FROM, original);
+            player.setItemInHand(InteractionHand.MAIN_HAND, main);
+            player.setItemInHand(InteractionHand.OFF_HAND, off);
+            level.setBlockAndUpdate(marker, Blocks.LODESTONE.defaultBlockState());
+            level.setBlockAndUpdate(nearby, side);
+            level.setBlockAndUpdate(high, top);
+        }
     }
 
     private static void roundTrip(GameTestHelper h, int turns) {
@@ -151,11 +241,16 @@ public final class RiftStabilizerGameTest {
 
             BlockPos lodestone = ReachTravel.landing(longNoon);
             h.assertTrue(longNoon.getBlockState(lodestone).is(Blocks.LODESTONE), "landing lodestone stands at Long Noon origin");
+            rejectDecoys(h, player, longNoon, lodestone);
+            player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+            player.setItemInHand(InteractionHand.OFF_HAND, ItemStack.EMPTY);
             BlockHitResult lodeHit = new BlockHitResult(Vec3.atCenterOf(lodestone), Direction.UP, lodestone, false);
             NeoForge.EVENT_BUS.post(new PlayerInteractEvent.RightClickBlock(player, InteractionHand.MAIN_HAND, lodestone, lodeHit));
             h.assertTrue(player.level().dimension().equals(overworld.dimension()),
                     "using the landing lodestone sends the player back home, was " + player.level().dimension().location());
             h.assertTrue(player.blockPosition().equals(plateAbs.above()), "the return restores the departure position");
+            h.assertTrue(!player.getPersistentData().contains(ReachTravel.FROM) && BeamCharge.get(master) == 0L,
+                    "a successful return must spend the trip exactly once and leave beam charge unchanged");
             h.succeed();
         } finally {
             h.setBlock(controllerRel, Blocks.AIR);
