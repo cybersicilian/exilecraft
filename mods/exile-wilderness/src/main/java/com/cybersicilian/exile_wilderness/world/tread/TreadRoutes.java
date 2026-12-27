@@ -19,10 +19,18 @@ public final class TreadRoutes extends SavedData {
     private static final String NAME = "exile_wilderness_tread_routes";
     private static final Factory<TreadRoutes> FACTORY = new Factory<>(TreadRoutes::new, TreadRoutes::load, null);
     private final Map<String, List<BlockPos>> routes = new TreeMap<>();
+    private final Map<Long, String> stations = new TreeMap<>();
 
     public static TreadRoutes get(ServerLevel level) {
         return level.getDataStorage().computeIfAbsent(FACTORY, NAME);
     }
+
+    /** A generated waystation discovered in an already loaded chunk. */
+    public void remember(BlockPos origin, String name) {
+        if (stations.putIfAbsent(origin.asLong(), name) == null) setDirty();
+    }
+
+    public Map<Long, String> stations() { return Collections.unmodifiableMap(stations); }
 
     /** Canonical endpoint ordering makes discovery order and reload immaterial. */
     public static String key(BlockPos a, BlockPos b) {
@@ -68,6 +76,14 @@ public final class TreadRoutes extends SavedData {
             entries.add(entry);
         }
         tag.put("routes", entries);
+        ListTag places = new ListTag();
+        stations.forEach((pos, name) -> {
+            CompoundTag place = new CompoundTag();
+            place.putLong("pos", pos);
+            place.putString("name", name);
+            places.add(place);
+        });
+        tag.put("stations", places);
         return tag;
     }
 
@@ -78,6 +94,10 @@ public final class TreadRoutes extends SavedData {
             List<BlockPos> path = new ArrayList<>(positions.length);
             for (long p : positions) path.add(BlockPos.of(p));
             result.put(path);
+        }
+        for (Tag item : tag.getList("stations", Tag.TAG_COMPOUND)) {
+            CompoundTag place = (CompoundTag) item;
+            result.stations.putIfAbsent(place.getLong("pos"), place.getString("name"));
         }
         return result;
     }

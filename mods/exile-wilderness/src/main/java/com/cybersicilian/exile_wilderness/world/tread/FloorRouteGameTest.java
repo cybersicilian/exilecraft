@@ -34,8 +34,11 @@ public final class FloorRouteGameTest {
         h.assertTrue(routes.put(path), "store route");
         h.assertFalse(routes.put(path.reversed()), "reverse duplicate refused");
         h.assertFalse(routes.put(List.of(a, b)), "gap refused");
+        routes.remember(a, "Station");
+        routes.remember(a, "Duplicate");
         TreadRoutes restored = TreadRoutes.load(routes.save(new CompoundTag(), h.getLevel().registryAccess()),
                 h.getLevel().registryAccess());
+        h.assertTrue("Station".equals(restored.stations().get(a.asLong())), "station survives reload without duplication");
         h.assertTrue(restored.route(a, b).orElseThrow().equals(path), "reload forward");
         h.assertTrue(restored.route(b, a).orElseThrow().equals(path.reversed()), "reload reverse");
         h.succeed();
