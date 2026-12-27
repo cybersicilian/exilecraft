@@ -22,6 +22,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
+from advancements import Atlas  # noqa: E402
 import icons  # noqa: E402
 import layout  # noqa: E402
 from views import RESERVED, Site, cat_slug  # noqa: E402
@@ -143,7 +144,12 @@ def write_site(data: dict, tex: dict[str, bytes], quads: dict[str, list], art: d
     rail = layout.rail(site)
     title = data["meta"].get("title", "Starfall Wiki")
 
+    written = set()
+
     def write(name: str, page_title: str, body: str, desc: str = "", cls: str = "") -> None:
+        if name.casefold() in written:
+            raise ValueError(f"Duplicate wiki URL: {name}")
+        written.add(name.casefold())
         (out / name).write_text(layout.shell(page_title, body, rail, name, rev, desc, cls), encoding="utf-8")
 
     t0 = time.time()
@@ -164,6 +170,7 @@ def write_site(data: dict, tex: dict[str, bytes], quads: dict[str, list], art: d
     idx = [[p["t"], p["s"], site.sub(p) + (f' · Act {p["a"]}' if p.get("a") is not None else ""), names.get(icons.key(p["sp"])) if p.get("sp") else "",
             " ".join(dict.fromkeys([p.get("id") or ""] + [v[0] for v in p.get("var") or []] + held.get(p["s"], [])))] for p in data["pages"]]
     idx += [[g["t"], g["s"], "Guide", "", ""] for g in data["guides"]]
+    idx += Atlas(site).write(write, title)
     (out / "search.json").write_text(json.dumps(idx, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     n_html = sum(1 for _ in out.glob("*.html"))
     print(f"pages: {n_html} HTML files in {time.time() - t0:.0f}s", file=sys.stderr)

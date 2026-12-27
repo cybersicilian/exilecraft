@@ -1,12 +1,7 @@
+import {builds,player,page,isPage} from "./page.mjs";
 import {releaseSections} from "./releases.mjs";
 import {secret} from "./friends.mjs";
 
-const builds = [
-  ["Exilecraft-Windows.exe","Windows","x64 · Open the EXE"],
-  ["Exilecraft-Mac-Apple-Silicon.zip","Mac · Apple silicon","M-series · Unzip and open Exilecraft"],
-  ["Exilecraft-Mac-Intel.zip","Mac · Intel","Intel processor · Unzip and open Exilecraft"],
-];
-const player = "Exilecraft-Player.zip";
 const headers = {"Cache-Control":"private, no-store","X-Content-Type-Options":"nosniff",
   "X-Robots-Tag":"noindex, nofollow, noarchive","Referrer-Policy":"no-referrer"};
 const empty = status => new Response(null,{status,headers});
@@ -14,63 +9,7 @@ const native = name => builds.some(([file])=>file===name);
 
 const art = new Map([["exilecraft_title.jpg","image/jpeg"],["exilecraft_logo.png","image/png"]]);
 
-function page(base,host,releases) {
-  const rows=builds.map(([file,title,note])=>
-    `<a href="${base}/${file}"><div><b>${title}</b><small>${note}</small></div><span aria-hidden="true">↓</span></a>`).join("");
-  const join=host ? `<section><div><small>Multiplayer server</small><b id="address">${host}</b></div>
-<button hidden type="button" aria-live="polite">Copy address</button></section>
-<script src="/copy.js" defer></script>` : "";
-  return `<!doctype html><html lang="en"><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Exilecraft · Download &amp; play</title><style>
-*{box-sizing:border-box}body{margin:0;background:#0a1420;color:#f6f1df;font:16px/1.5 system-ui,sans-serif;min-height:100vh}
-body:before{content:"";position:fixed;inset:0;background:linear-gradient(#08152733,#081420da 62%,#081420),url("${base}/exilecraft_title.jpg") center/cover;z-index:-1}
-main{width:min(98vw,530px);margin:auto;padding:24px 16px 48px}header{text-align:center;color:#ffda99;font-size:12px;font-weight:700;letter-spacing:.15em}
-h1{margin:0 auto 10px;text-align:center}img{width:95%;display:block;margin:auto;max-height:160px;object-fit:contain}
-p{color:#e7eef7;margin:12px auto 22px;text-align:center;max-width:36ch}
-main>a,section{display:flex;align-items:center;justify-content:space-between;gap:14px;
-text-decoration:none;color:inherit;background:#102536f5;border:1px solid #416079;margin:10px 0;border-radius:12px;padding:15px 19px}
-main>a:hover,main>a:focus-visible,button:focus-visible{background:#1d394a;border-color:#eec582}small,aside{display:block;color:#c6d6e2;font-size:14px}
-span,button{color:#102234;background:#eec582;border-radius:9px;font-size:23px;min-width:38px;text-align:center;font-weight:700}
-button{font:600 14px system-ui;padding:10px;border:none;cursor:pointer}button:focus-visible{color:white}
-section{border-color:#977749;margin-top:24px;flex-wrap:wrap}section small{color:#ffda99}#address{user-select:all}
-aside{margin-top:22px}strong{color:#f6f1df}
-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 20px;margin:-12px 0 10px}
-a,summary{color:#ffda99;text-underline-offset:4px}nav a,summary{padding:9px 0;font-size:14px;font-weight:600}
-:focus-visible{outline:2px solid #ffda99;outline-offset:3px}
-article{font-size:15px;color:#d9e6ef;border-top:1px solid #416079;margin-top:26px;scroll-margin-top:18px}
-h2,h3,dt{color:#f6f1df}h2{font-size:21px;margin:18px 0 12px}h3,dt{font-size:15px;font-weight:650}
-dl{display:grid;grid-template-columns:auto 1fr;gap:12px 18px;margin:0}dd{margin:0}
-#versions{text-align:center;font-weight:600;font-size:14px;overflow-wrap:anywhere;margin-top:8px}
-time{display:block;margin-bottom:5px;font-size:13px;color:#ffda99}h3{margin:12px 0 3px;overflow-wrap:anywhere}
-ul{margin:0;padding-left:19px}li+li{margin-top:4px}li::marker{color:#eec582}
-details{margin-top:9px}summary{cursor:pointer}summary:hover,a:hover{text-decoration:underline}
-@media(max-width:400px){dl{display:block}dd{margin-bottom:12px}}</style>
-<main><h1><img src="${base}/exilecraft_logo.png" alt="Exilecraft"></h1>
-<header>MINECRAFT JAVA EDITION · 1.21.1</header>
-<div id="versions">${releases.summary}</div>
-<p>Java is included for Windows and Mac. The launcher checks for updates on startup.</p>
-<nav aria-label="On this page"><a href="#requirements">System requirements</a><a href="#changelog">Changelog</a></nav>
-${rows}${join}
-<aside><strong>Before you play</strong><br>Sign in with Minecraft Launcher or Prism. If you use the official launcher, run Minecraft 1.21.1 once. Close the game and its launcher before installing the pack. ${host?"Choose Nightly, then select Multiplayer → Exilecraft → Join Server. If the server is missing, add the address above.":""}<br><br>
-These builds have no verified publisher signature. macOS or Windows may flag the first launch. Only open a copy you trust.</aside>
-<article id="requirements">
-<h2>System requirements</h2>
-<dl>
-<dt>Computer</dt><dd>Windows x64 or a Mac with Apple silicon or Intel. On Linux, download the <a href="${base}/${player}">portable ZIP</a> and install Java 21.</dd>
-<dt>Memory</dt><dd>At least 16 GB of RAM. The game uses an 8 GB Java heap.</dd>
-<dt>Storage</dt><dd>About 2.1 GB for the pack files alone. Leave room for Minecraft, your worlds and a second copy of the pack during updates.</dd>
-<dt>Game</dt><dd>Minecraft Java Edition 1.21.1 with Java 21 and NeoForge 21.1.267. Use Minecraft Launcher or Prism Launcher.</dd>
-<dt>Account</dt><dd>Sign in with an account that owns Java Edition. Enable multiplayer to join the server. You’ll need internet access for downloads and online play.</dd>
-</dl>
-</article>
-<article id="changelog">
-<h2>Changelog</h2>
-${releases.log}
-</article></main></html>`;
-}
-
-const copyScript=`const button=document.querySelector('button');
+const copyScript=`const button=document.getElementById('copy');
 if(navigator.clipboard) {
   button.hidden=false;
   button.onclick=async()=>{
@@ -90,10 +29,13 @@ export async function download(request,env,link,name,key) {
   const head=request.method==="HEAD";
   if (direct && name==="copy.js") return new Response(head ? null : copyScript,
     {headers:{...headers,"Content-Type":"application/javascript; charset=utf-8"}});
-  if (!name) return new Response(head ? null : page(direct?"/download":"/get/"+link,direct?host:null,
-    await releaseSections(env.PACK,key)),{headers:{...headers,
+  if (!name || isPage(name)) {
+    const releases=head || name==="wiki" || name==="requirements" ? null : await releaseSections(env.PACK,key);
+    return new Response(head ? null : page(direct?"/download":"/get/"+link,direct?host:null,releases,name),
+      {headers:{...headers,
     "Content-Type":"text/html; charset=utf-8",
-    "Content-Security-Policy":"default-src 'none'; img-src 'self'; script-src 'self'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'"}});
+    "Content-Security-Policy":"default-src 'none'; img-src 'self'; script-src 'self'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action https://cybersicilian.github.io/exilecraft/search.html"}});
+  }
   if (name!==player && !native(name) && !art.has(name)) return empty(404);
   const path=name===player ? key : key+"/"+name;
   const file=head ? await env.PACK.head(path) : await env.PACK.get(path);

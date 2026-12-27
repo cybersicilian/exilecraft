@@ -1,4 +1,5 @@
 import {launcherMetadata,packRelease} from "./releases.mjs";
+import {isPage} from "./page.mjs";
 import {download,publishNative} from "./downloads.mjs";
 import {serve,part,complete} from "./host.mjs";
 import {authorized,identity,secret} from "./friends.mjs";
@@ -117,8 +118,12 @@ export default {
     }
     if (publicHost) {
       const file=/^\/download\/([^/]+)$/.exec(url.pathname);
-      if (file || ["/","/download","/download/","/copy.js"].includes(url.pathname))
-        return download(request,env,null,file?.[1] ?? (url.pathname==="/copy.js"?"copy.js":""),await playerKey(env));
+      const path=url.pathname.slice(1).replace(/\/$/,"");
+      if (file && (isPage(file[1]) || file[1]==="copy.js")) return response(404);
+      if (file || ["","download","copy.js"].includes(path) || isPage(path)) {
+        const name=file?.[1] ?? (path==="download"?"":path);
+        return download(request,env,null,name,await playerKey(env));
+      }
     }
     const link=/^\/get\/([a-zA-Z0-9_-]{32})(?:\/([^/]*))?$/.exec(url.pathname);
     if (link) return download(request,env,link[1],link[2],await playerKey(env));

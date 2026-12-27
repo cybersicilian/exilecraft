@@ -1,0 +1,289 @@
+"""The Ledger's own advancement trees as static, interlinked wiki pages.
+
+Tree position follows display parents. Only earned criteria are prerequisites.
+Read the shipped data, including the game's checklist translations, so neither
+the authoring tools nor a second copy of the progression rules are needed.
+"""
+from __future__ import annotations
+
+from collections import defaultdict
+import base64
+import json
+from pathlib import Path
+
+from views import Site, esc
+
+
+def read(path: Path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def slug(rid: str) -> str:
+    # Resource IDs stay stable through display-name changes and translations.
+    return "adv-" + rid.replace(":", "-").replace("/", "-")
+
+
+class Atlas:
+    def __init__(self, site: Site, mods: Path = Path(__file__).resolve().parents[2] / "mods"):
+        self.site = site
+        self.reference = site.w["meta"].get("reference")
+        self.nodes = {}
+        self.tabs = {}
+        self.roots = {}
+        self.lang = {}
+        self.branches = defaultdict(list)
+        self.next = defaultdict(list)
+        index = mods / "exile-core/src/main/resources/assets/exile_core/progress/tabs.json"
+        self.assets = index.parents[1]
+        for row in read(index):
+            root = row["root"]
+            ns, path = root.split(":")
+            resources = mods / ns.replace("_", "-") / "src/main/resources"
+            if ns not in self.lang:
+                self.lang[ns] = read(resources / "assets" / ns / "lang/en_us.json")
+            data = resources / "data" / ns
+            tab = read(data / "exile/tabs" / (path.split("/")[0] + ".json"))
+            if tab["root"] != root:
+                raise ValueError(f"Mismatched Ledger root {root}")
+            self.tabs[root] = tab
+            for rid in [root, *tab["nodes"]]:
+                if rid in self.nodes:
+                    raise ValueError(f"Duplicate advancement {rid}")
+                self.roots[rid] = root
+                node = read(data / "advancement" / (rid.split(":")[1] + ".json"))
+                self.nodes[rid] = node
+                if rid != root:
+                    self.branches[node["parent"]].append(rid)
+                for criterion in node["criteria"].values():
+                    for dep in criterion.get("conditions", {}).get("advancements", []):
+                        if rid not in self.next[dep]:
+                            self.next[dep].append(rid)
+
+        for root, tab in self.tabs.items():
+            reached, pending = set(), [root]
+            while pending:
+                rid = pending.pop()
+                if rid in reached:
+                    raise ValueError(f"Cycle in {root}")
+                reached.add(rid)
+                pending.extend(self.branches[rid])
+            if reached != {root, *tab["nodes"]}:
+                raise ValueError(f"Disconnected tree in {root}")
+        for dep in self.next:
+            if dep.split(":")[0] in self.lang and dep not in self.nodes:
+                raise ValueError(f"Unknown prerequisite {dep}")
+
+    def text(self, rid, field="title"):
+        key = self.nodes[rid]["display"][field]["translate"]
+        return self.lang[rid.split(":")[0]][key]
+
+    def about(self, rid):
+        criteria = self.nodes[rid]["criteria"].values()
+        if not self.reference and any(c["trigger"] == "exile_core:skill" for c in criteria):
+            return ""
+        text = self.text(rid, "description")
+        # The game repeats the list of choices already shown as links below.
+        return text.split(" Any one way does it:", 1)[0]
+
+    def icon(self, rid):
+        return self.site.info(self.nodes[rid]["display"]["icon"]["id"])["sp"]
+
+    def group(self, root):
+        act = self.tabs[root].get("act")
+        return f"Act {act}" if act is not None else "Trade"
+
+    def link(self, rid, context=None):
+        title = self.text(rid)
+        if context and self.roots[rid] != context and rid != self.roots[rid]:
+            title = f"{self.text(self.roots[rid])} · {title}"
+        return self.site.link(slug(rid), title)
+
+    def screen(self, root):
+        """Left-to-right display tree. Pack disjoint subtrees into the same rows."""
+        def layout(rid):
+            positions = {}
+            bottom = {}
+            centers = []
+            for child in self.branches.get(rid, []):
+                subtree = layout(child)
+                offset = max((bottom[x] + 1 - y for x, y in subtree.values() if x in bottom), default=0)
+                for key, (x, y) in subtree.items():
+                    positions[key] = x + 1, y + offset
+                    bottom[x] = max(bottom.get(x, 0), y + offset)
+                centers.append(positions[child][1])
+            # Start on a connected path, even when two branches span dozens of rows.
+            anchor = 0 if rid == root or len(centers) < 3 else 1
+            positions[rid] = (0, centers[anchor] if centers else 0)
+            return positions
+
+        points = {k: (64 + x * 100, 60 + round(y * 70)) for k, (x, y) in layout(root).items()}
+        width = max(x for x, y in points.values()) + 64
+        height = max(y for x, y in points.values()) + 60
+        edges, nodes = [], []
+        for rid in [root, *self.tabs[root]["nodes"]]:
+            x, y = points[rid]
+            display = self.nodes[rid]["display"]
+            frame = display["frame"]
+            if rid != root:
+                px, py = points[self.nodes[rid]["parent"]]
+                edges.append(f"M{px} {py}h50V{y}H{x}")
+            if rid == root:
+                kind = self.group(root)
+            elif "act" in self.tabs[root]:
+                kind = "Required" if rid in self.tabs[root]["required"] else "Optional"
+            else:
+                kind = frame.capitalize()
+            title = self.text(rid)
+            slot = self.site.slot(self.icon(rid), title, "item")
+            nodes.append(f'<a class="adv-node {esc(frame)}" href="{slug(rid)}.html" id="node-{slug(rid)}" '
+                         f'style="left:{x}px;top:{y}px" aria-label="{esc(title)} · {kind}" '
+                         f'data-about="{esc(self.about(rid))}">{slot}</a>')
+
+        def tabs(acts):
+            links = []
+            for key, tab in self.tabs.items():
+                if ("act" in tab) != acts:
+                    continue
+                current = ' aria-current="page"' if key == root else ""
+                label = esc(self.group(key) + " · " + self.text(key))
+                slot = self.site.slot(self.icon(key), self.text(key), "act")
+                links.append(f'<a href="{slug(key)}.html#screen" title="{label}" aria-label="{label}"{current}>{slot}</a>')
+            group = "Acts" if acts else "Trades"
+            return f'<nav class="adv-tabs" aria-label="{group}"><b>{group}</b>{"".join(links)}</nav>'
+
+        bg = self.nodes[root]["display"].get("background", "")
+        style = ""
+        if bg.startswith("exile_core:textures/gui/advancements/backgrounds/"):
+            tile = self.assets / bg.split(":")[1]
+            if tile.is_file():
+                png = base64.b64encode(tile.read_bytes()).decode()
+                style = f' style="background-image:url(data:image/png;base64,{png})"'
+        return (f'<section class="adv-screen" id="screen" aria-label="Advancement tree">{tabs(True)}'
+                f'<div class="adv-bar"><strong>{self.group(root)} · {esc(self.text(root))}</strong>'
+                '<button hidden data-home type="button">Recenter</button></div>'
+                f'<div class="adv-window" tabindex="0" role="region" aria-label="Drag or scroll to explore"{style}>'
+                f'<div class="adv-plane" style="width:{width}px;height:{height}px">'
+                f'<svg width="{width}" height="{height}" aria-hidden="true"><path id="paths" d="{"".join(edges)}"/>'
+                '<use href="#paths"/></svg>' + "".join(nodes) + '</div></div>'
+                '<div class="adv-info"><b>Drag or scroll to explore</b><span>'
+                'Select an icon to see what you need.</span></div>' + tabs(False) + '</section>')
+
+    def directory(self):
+        acts, trades = [], []
+        for root, tab in self.tabs.items():
+            is_act = "act" in tab
+            mark = f'<b>{self.group(root)}</b>' if is_act else ""
+            slot = self.site.slot(self.icon(root), self.text(root), "act")
+            (acts if is_act else trades).append(
+                f'<li><a href="{slug(root)}.html">{mark}{slot}<strong>{esc(self.text(root))}</strong>'
+                f'<small>{len(tab["nodes"])} steps</small></a></li>')
+        return (f'<article class="page atlas">{self.site.crumbs()}<h1>Advancement map</h1>'
+                + self.screen(next(iter(self.tabs))) +
+                '<p>Acts run in order. You can work on trades alongside them.</p>'
+                '<nav class="atlas-jump"><a href="#acts">Story acts ↓</a> · <a href="#trades">Trades ↓</a></nav>'
+                '<div class="atlas-columns"><section><h2 id="acts">Story acts</h2>'
+                f'<ol class="act-path">{"".join(acts)}</ol></section><section><h2 id="trades">Trades</h2>'
+                f'<ul>{"".join(trades)}</ul></section></div></article>')
+
+    def tree(self, root):
+        tab = self.tabs[root]
+
+        def branch(rid):
+            title = self.text(rid)
+            slot = self.site.slot(self.icon(rid), title, "item")
+            if "act" in tab:
+                status = "◆ Required" if rid in tab["required"] else "◇ Optional"
+            else:
+                status = self.nodes[rid]["display"]["frame"].capitalize()
+            kids = self.branches.get(rid, [])
+            children = '<ul>' + "".join(map(branch, kids)) + '</ul>' if kids else ""
+            return (f'<li id="{slug(rid)}"><a href="{slug(rid)}.html">{slot}<strong>{esc(title)}</strong>'
+                    f'<small>{status}</small></a>{children}</li>')
+
+        return ('<h2 id="branches">Text tree</h2><p>The lines match the Ledger. A parent step isn’t always required.</p>'
+                '<ul class="adv-tree">' + "".join(map(branch, self.branches[root])) + '</ul>')
+
+    def criterion(self, rid, name):
+        c = self.nodes[rid]["criteria"][name]
+        if c["trigger"] == "minecraft:tick":
+            return "Opens automatically when you enter the world."
+        if not self.reference and c["trigger"] == "exile_core:skill":
+            return "Reach the level shown in your Ledger."
+        cond = c.get("conditions", {})
+        deps = cond.get("advancements", [])
+        if deps and all(dep in self.nodes for dep in deps):
+            lead = "Complete "
+            if len(deps) > 1:
+                lead += "one" if cond.get("any") else "all"
+                return lead + '<ul>' + "".join(f'<li>{self.link(d, self.roots[rid])}</li>' for d in deps) + '</ul>'
+            return lead + self.link(deps[0], self.roots[rid])
+        key = f"betteradvancements.criterion.{rid}.{name}"
+        return esc(self.lang[rid.split(":")[0]][key])
+
+    def related(self, rid):
+        ids = [self.nodes[rid]["display"]["icon"]["id"]]
+        for c in self.nodes[rid]["criteria"].values():
+            match = c.get("conditions", {}).get("match", "")
+            if isinstance(match, str):
+                ids.extend(match.split("|"))
+        pages = {}
+        for item in ids:
+            info = self.site.info(item)
+            target = info["s"] or self.site.w.get("ids", {}).get(item)
+            if target in self.site.by_slug:
+                pages[target] = self.site.link(target, self.site.by_slug[target]["t"])
+        return " · ".join(pages.values())
+
+    def hub(self, rid):
+        root = self.roots[rid]
+        node, tab = self.nodes[rid], self.tabs[root]
+        title = self.text(rid)
+        trail = [self.site.link("advancements", "Advancement map")]
+        if rid != root:
+            trail.append(f'<a href="{slug(root)}.html#node-{slug(rid)}">{esc(self.text(root))} map</a>')
+        meta = [self.group(root)]
+        if rid == root:
+            meta.append('<a href="#branches">Text tree ↓</a>')
+        else:
+            meta.append(node["display"]["frame"].capitalize())
+            if "act" in tab:
+                meta.append("Required" if rid in tab["required"] else "Optional")
+        slot = self.site.slot(self.icon(rid), title, "item")
+        parts = [f'<article class="page atlas">{self.site.crumbs(*trail)}',
+                 f'<h1>{slot} {esc(title)}</h1><p class="adv-meta">{" · ".join(meta)}</p>',
+                 self.screen(rid) if rid == root else '',
+                 (f'<p>{esc(self.about(rid))}</p>' if self.about(rid) else ""),
+                 '<h2>How to earn it</h2><ul class="adv-criteria">']
+        for group in node["requirements"]:
+            choices = [self.criterion(rid, name) for name in group]
+            if len(choices) > 1:
+                parts.append('<li>Choose one<ul>' + "".join(f"<li>{c}</li>" for c in choices) + "</ul></li>")
+            else:
+                parts.append(f"<li>{choices[0]}</li>")
+        parts.append("</ul>")
+        related = self.related(rid)
+        if related:
+            parts.append(f"<h2>Related pages</h2><p>{related}</p>")
+        if rid == root:
+            parts.append(self.tree(root))
+        else:
+            parent = node["parent"]
+            parts.append(f'<h2>On the map</h2><p>Parent · {self.link(parent)}</p>')
+            kids = self.branches.get(rid, [])
+            if kids:
+                parts.append('<p>Branches · ' + " · ".join(map(self.link, kids)) + '</p>')
+        if self.next.get(rid):
+            links = (self.link(d, root) for d in self.next[rid])
+            parts.append('<h2>Counts toward</h2><p>' + " · ".join(links) + '</p>')
+        return "".join(parts) + "</article>"
+
+    def write(self, write, title):
+        write("advancements.html", f"Advancement map · {title}", self.directory())
+        rows = [["Advancement map", "advancements", "Guide", "", ""]]
+        for rid, root in self.roots.items():
+            name = self.text(rid)
+            group = self.group(root) if rid == root else self.text(root)
+            write(slug(rid) + ".html", f"{name} · {group} · {title}", self.hub(rid), self.about(rid))
+            icon = self.site.icon(self.icon(rid)) or ""
+            rows.append([name, slug(rid), f"Advancement · {group}", icon, rid])
+        return rows

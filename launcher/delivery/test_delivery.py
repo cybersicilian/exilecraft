@@ -91,9 +91,27 @@ def worker(path,mode,server=""):
                     assert "x"*32 not in public.text and read not in public.text
                     assert anon.get(url+"/download").text==public.text
                     for html,prefix in ((public.text,"/download"),(page.text,"/get/"+"x"*32)):
-                        for target in ("requirements","changelog"):
-                            assert f'href="#{target}"' in html and html.count(f'id="{target}"')==1
+                        for target in ("downloads","requirements","wiki","changelog"):
+                            root="" if prefix=="/download" else prefix
+                            path=f"{root}/{target}"
+                            assert f'href="{path}"' in html and html.count(f'id="{target}"')==1
+                            single=anon.get(url+path)
+                            assert single.ok and f'href="{path}" aria-current="page"' in single.text
+                            assert single.text.count("<section ")==1 and f'id="{target}"' in single.text
+                            assert anon.head(url+path).status_code==200 and anon.post(url+path).status_code==405
+                            if root:
+                                assert anon.get(url+path.replace("x"*32,"z"*32)).status_code==404
+                            else:
+                                assert anon.get(url+path,headers={"Host":"unrelated.example"}).status_code==404
+                                assert anon.get(url+path+"/").text==single.text
+                                assert anon.get(url+"/download"+path).status_code==404
+                        assert 'href="https://cybersicilian.github.io/exilecraft/advancements.html"' in html
                         assert f'href="{prefix}/Exilecraft-Player.zip"' in html
+                        assert 'action="https://cybersicilian.github.io/exilecraft/search.html"' in html
+                        assert 'name="q"' in html and html.count('href="https://cybersicilian.github.io/exilecraft/guide-')==6
+                        assert ('id="address"' in html)==(prefix=="/download")
+                        assert ('src="/copy.js"' in html)==(prefix=="/download")
+                        assert '<article class="launcher">' in html and '<article class="pack">' not in html
                         assert "16 GB" in html and "Java 21" in html and "8 GB" in html
                         assert "Launcher 1.2.2 · Build 2" in html and "Nightly · " not in html
                         assert "Launcher 1.2.1 · Build 1" in html.split("<details>")[1]
@@ -212,6 +230,7 @@ def check(tmp, admin, player, classes):
     admin.public_notes=[]
     if 'id="changelog"' in public:
         promoted=page()
+        assert '<article class="pack">' in promoted
         assert "Stable · 0.2.0" in promoted.split("<details>")[0]
         assert "Town hall &lt;doors&gt; &amp; windows" in promoted
         assert "Updated 2 configuration files." in promoted

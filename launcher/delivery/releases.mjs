@@ -2,7 +2,7 @@
 const legacyDay = "2026-12-27";
 const opening = {id:"3791a699670c87b3c31f7e9068910c8d0f6b61ee410a70e17a31cc57bd91fc32",
   title:"Nightly · 0.1.0-alpha.20261227", day:legacyDay,
-  items:["The first paired alpha brought matching client and server builds."]};
+  items:["The client and server now use the same Nightly build."]};
 const december = {id:"1f1581fa8ee49e5201df65b8cdcaeb0469afb79562ad2c001c52287d3ae6fa12",
   title:"Nightly · 0.1.0-alpha.20261227.2",day:legacyDay,items:[
     "Builders can now sell a half load of construction supplies.",
@@ -12,7 +12,7 @@ const december = {id:"1f1581fa8ee49e5201df65b8cdcaeb0469afb79562ad2c001c52287d3a
   ]};
 const legacyZip="c8380ff5f16f4a4ba5a61ee1a17d07075c08c9ee7de61813f8df4455a7ad9310";
 const legacyLauncher=[
-  ["Launcher 1.1.2 · Build 103","See the modpack version before installing and next to each installed instance. Your custom names and worlds stay in place."],
+  ["Launcher 1.1.2 · Build 103","The launcher shows the modpack version before you install it and beside each installed profile."],
   ["Launcher 1.1.1","Exilecraft appears in your Multiplayer list. You can rename or remove it."],
   ["Launcher 1.1.0","The launcher checks for signed updates on startup and keeps release notes available offline."],
   ["Modpack 0.1.0 · Preview 1","Each Nightly build keeps its own worlds and settings."],
@@ -120,9 +120,17 @@ async function channelHistory(bucket,channel) {
   return packHistory(key,ptr,date(file.uploaded));
 }
 const escapeText = text => text.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
-function render({title,day,items}) {
-  return '<h3>'+escapeText(title)+'</h3><time datetime="'+day+'">'+day+'</time><ul>'+
-    items.map(t=>'<li>'+escapeText(t)+'</li>').join("")+'</ul>';
+const dateLabel=new Intl.DateTimeFormat("en-US",{month:"long",day:"numeric",year:"numeric",timeZone:"UTC"});
+// The .3 publisher supplied only a file count. Describe the change for that exact
+// archive (#3708) without editing stored history or overriding new release notes.
+const splitPackets="e46986dbba294f501465b60e4cbef11bbeb79147bd5f64252b14b5b889edb06c";
+function render({id,title,day,items}) {
+  if (id===splitPackets) items=items.map(item=>item==="This release contains 14,047 pack files."
+    ? "When you join a server, Exilecraft splits large messages into smaller packets to stay within Minecraft’s size limit."
+    : item);
+  const kind=title.startsWith("Launcher")?"launcher":"pack";
+  return `<article class="${kind}"><time datetime="${day}">${dateLabel.format(new Date(day))}</time>
+    <h3>${escapeText(title)}</h3><ul>${items.map(t=>"<li>"+escapeText(t)+"</li>").join("")}</ul></article>`;
 }
 export async function releaseSections(bucket,key) {
   const results=await Promise.allSettled([
@@ -134,7 +142,7 @@ export async function releaseSections(bucket,key) {
   const older=lists.flatMap(entries=>entries.slice(1)).sort((a,b)=>b.day.localeCompare(a.day));
   const unavailable=results.some(r=>r.status==="rejected") || !latest.length;
   return {
-    summary:latest.map(entry=>escapeText(entry.title)).join("<br>"),
+    summary:latest.map(entry=>"<span>"+escapeText(entry.title)+"</span>").join(""),
     log:latest.map(render).join("")+(unavailable?"<small>Some release details are temporarily unavailable.</small>":"")+
       (older.length?"<details><summary>Earlier releases</summary>"+older.map(render).join("")+"</details>":"")
   };
