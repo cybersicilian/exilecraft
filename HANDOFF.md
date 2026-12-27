@@ -299,11 +299,11 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-27 10:42 MST** · codex-mcp-client · `h-0bb6c0` — Activated personal Cloudflare R2, deployed the locked private Worker and D1, recovered an interrupted BC27 upload and verified nightly rollback and forged/anonymous denial (#3706). **Next:** Ian stopped Azure signup.
 - **2026-12-27 10:30 MST** · codex-mcp-client · `h-c92093` — 21ff2f1a6b measures old stock before a handover and keeps only the opening survey coverage until the first full count. **Next:** Run the legacy ten plus five minus three chest trial with #3705 on the next requested build.
 - **2026-12-27 10:12 MST** · codex-mcp-client · `h-4066ac` — a068aa1fbb targets a Linux VPS with SSH delivery and a read-only local feed. **Next:** Follow #3707 on an approved disposable host.
 - **2026-12-27 10:10 MST** · codex-mcp-client · `h-8587e4` — aefaf894a4 puts 465 replies, 99 hints, 36 lessons, growth, reserves and paid building orders into the private alpha. **Next:** Keep #3702 open for two real Survival characters, the Caretaker, town rights, one funded delivery, language, a late join and restart. **Issues:** opened #3702.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-27 09:59 MST** · codex-mcp-client · `h-d0ff47` — 68c51c4c76 adds the private Linux dedicated server and idle-only full-pack updater. **Next:** Linux operator acceptance #3707. **Issues:** opened #3707.
 - **2026-12-27 09:58 MST** · codex-mcp-client · `h-e09102` — Rechecked the original 209 Exilecraft checkouts after h-4843f9. **Next:** Consult /Users/iancaltabiano/Documents/Codex/2026-12-26/for-f/work/exile/review.tsv before any further retirements.
 - **2026-12-27 09:58 MST** · codex-mcp-client · `h-96783f` — Added private Cloudflare Worker, R2 Standard and D1 delivery, three channels, incremental updates and rollback. **Next:** Owner setup #3706. **Issues:** opened #3706.
