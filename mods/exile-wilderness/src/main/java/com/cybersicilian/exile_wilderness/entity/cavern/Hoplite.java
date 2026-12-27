@@ -100,15 +100,13 @@ public class Hoplite extends Monster implements RangedAttackMob {
         }
 
         getLookControl().setLookAt(target, 30.0F, 30.0F);
-        double dist = distanceTo(target);
-        boolean los = hasLineOfSight(target);
 
         if (throwWindup > 0) {
             getNavigation().stop();
             entityData.set(SHIELD_UP, false);
             if (--throwWindup == 0) {
                 entityData.set(WINDING_THROW, false);
-                if (los) {
+                if (hasLineOfSight(target)) {
                     performRangedAttack(target, 1.0F);
                 }
                 throwCooldown = THROW_COOLDOWN;
@@ -116,7 +114,9 @@ public class Hoplite extends Monster implements RangedAttackMob {
             return;
         }
 
-        if (dist >= 4.8 && dist <= 18.0 && los && throwCooldown <= 0) {
+        // Only starting and releasing a throw need a fresh sight check.
+        double dist = distanceTo(target);
+        if (throwCooldown <= 0 && dist >= 4.8 && dist <= 18.0 && hasLineOfSight(target)) {
             throwWindup = THROW_WINDUP;
             entityData.set(WINDING_THROW, true);
             entityData.set(SHIELD_UP, false);
