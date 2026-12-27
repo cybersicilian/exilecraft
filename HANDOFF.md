@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 16:32 MST, by codex-mcp-client: Ledger multiblocks group 91 layouts into 56 entries, show uses and layers, pin a personal guide and load plans for construction robots (#3716). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 16:34 MST, by codex-mcp-client: Published and verified 11 Git tags and live changelog links at 4f40f93fa. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -120,7 +120,7 @@ Prior alpha and server ZIP checks in 2026-12-27/break. Keep `refs/rescue/exilecr
 
 **2026-12-27 · [#3707](https://github.com/cybersicilian/exilecraft/issues/3707)** · [Contabo](server/README.md) requested f388de544ff4 at 16:00:52 MST, reconfirmed 16:01:05, closed admission and reopened 16:07:07. Previous a050b04262af. Public status lacks running SHA. [#3708](https://github.com/cybersicilian/exilecraft/issues/3708). Pod overflow uses safe hall floor locally. Run WakeArrivalGameTest (#3337). Stopped backup tested. QA 28d61da292c8 unbootable. Rollback simulated.
 
-**2026-12-27 · [#3706](https://github.com/cybersicilian/exilecraft/issues/3706)** · [Player site](https://mc.iancaltabiano.com/) live 4480ebaa. Downloads and setup first. Tested 320–1920 px and /download bookmarks. Use cloud.py art for icons. Public packs need gameplay notes in changes.json or --note. [Deploy](launcher/delivery/README.md) page.mjs with the Worker. [Map](https://cybersicilian.github.io/exilecraft/advancements.html) live bd4e0d23. Local wiki uses tools/wiki/player and game data. Reference retains design notes. Check test_player.py and links on next Pages run.
+**2026-12-27 · [#3706](https://github.com/cybersicilian/exilecraft/issues/3706)** · [Player site](https://mc.iancaltabiano.com/) live 68fc3493. All 11 [changelog](https://mc.iancaltabiano.com/changelog) tags verified on GitHub and filters tested at 320, 390 and 1280 px. Nightly .5 and signed 104 unchanged. .5 source f31b0138c, .4 source 58ff7ac05. Preview 1 and launcher 1.0.0 use publication receipts. Downloads and setup first. Tested 320–1920 px and /download bookmarks. Use cloud.py art for icons. Public builds require [verified tags](launcher/delivery/README.md#git-build-tags) and gameplay notes. Use the exact build SHA with `--push-tag-from`. [Map](https://cybersicilian.github.io/exilecraft/advancements.html) live bd4e0d23. Local wiki uses tools/wiki/player and game data. Reference retains design notes. Check test_player.py and links on next Pages run.
 
 **2026-12-27 · [#3703](https://github.com/cybersicilian/exilecraft/issues/3703)** · [Launcher](launcher/README.md) 1.1.3 build 104 signed and live. Site favicon and native icons match. Verified all downloads, 1.1.0 upgrade and Apple silicon Dock. Existing installs need a fresh download for Finder or Explorer. 2026-12-27/the/work/release has receipts, for/work/release holds 103. Roll forward only. No OS publisher signatures. Receiver offline.
 
@@ -143,6 +143,8 @@ Prior alpha and server ZIP checks in 2026-12-27/break. Keep `refs/rescue/exilecr
 Further current-state details: [current state archive](docs/handoff/current-state-archive.md).
 
 ## Triage
+
+- Agents, M, [#3721](https://github.com/cybersicilian/exilecraft/issues/3721) — Resolve 28 feedback calls and pass the action-bar audit.
 
 - Agents, M, [#3709](https://github.com/cybersicilian/exilecraft/issues/3709) — h-580711 owns the private client. Verify stock and compact joins, rejoin and ordinary play.
 
@@ -211,6 +213,8 @@ Some batches of a mod's GameTests only: `EXILE_GAMETEST_BATCHES=<prefix>,<prefix
 the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Exilecraft-BC27-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Private Linux hosting is documented in [server/README.md](server/README.md). No host has been provisioned.
 
 ## Open work
+
+- [#3721](https://github.com/cybersicilian/exilecraft/issues/3721) · The [main audit](https://github.com/cybersicilian/exilecraft/actions/runs/52188383486) flagged 16 Java files at 4f40f93fa. Follow docs/feedback.md, preserve actionable choices and rerun `python3 tools/pack-audit/action_bar.py` and Checks.
 
 - [#3709](https://github.com/cybersicilian/exilecraft/issues/3709) · Before making Auto the default, verify headroom including Windows and graphics on an 8 GB machine. Preserve gameplay, custom settings and Standard on larger machines. Release a newer signed launcher and matching pack only after validation.
 
@@ -304,6 +308,8 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 ## Decisions
 
+- 2026-12-27 · #3706 · Keep public build tags separate from local pipeline tags. Preserve exact .4 and .5 release trees outside main so newer gameplay edits never change a shipped build.
+
 - 2026-12-27 · [#3716](https://github.com/cybersicilian/exilecraft/issues/3716) · Count a formed family once by namespace and group, regardless of size. The minimum is 2 + ceil(act / 2). Credit hand-fed jobs on success and keep their goals optional to preserve existing routes.
 
 - [#3713](https://github.com/cybersicilian/exilecraft/issues/3713) · Use the existing Brass Compass and gold arrow. The atlas filters find suitable host rock in the right ring. Leave individual veins to prospecting and underground biomes to cave maps.
@@ -322,6 +328,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-27 16:34 MST** · codex-mcp-client · `h-fd6a5d` — Published and verified 11 Git tags and live changelog links at 4f40f93fa. **Next:** Use --push-tag-from with the exact build commit on the next public release. **Issues:** opened #3721.
 - **2026-12-27 16:32 MST** · codex-mcp-client · `h-0841dc` — Ledger multiblocks group 91 layouts into 56 entries, show uses and layers, pin a personal guide and load plans for construction robots (#3716). **Next:** On next authorized build run PlanGameTest with MineTorio and check hologram alignment, mirrored kilns and robot pickup in Survival (#3716).
 - **2026-12-27 16:22 MST** · codex-mcp-client · `h-ce7a4e` — Heartblood Circle #3712 adds an optional formed altar base, Dusk plan and two Act 1 rites. **Next:** Run HeartbloodAltarGameTest with Frontier and check UI, rejoin and recovery in the next authorized pack.
 - **2026-12-27 16:13 MST** · codex-mcp-client · `h-4ba433` — Private #3709 Auto and revised upgrade checks passed on both launchers. **Next:** h-580711 and the RAM UI owner handle matched live runs.
