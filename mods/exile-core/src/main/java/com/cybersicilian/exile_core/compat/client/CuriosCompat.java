@@ -24,6 +24,8 @@ import net.neoforged.neoforge.client.event.ScreenEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.network.PacketDistributor;
 import top.theillusivec4.curios.api.CuriosApi;
+import top.theillusivec4.curios.api.SlotContext;
+import top.theillusivec4.curios.api.SlotResult;
 import top.theillusivec4.curios.api.client.ICuriosScreen;
 import top.theillusivec4.curios.api.type.inventory.ICurioStacksHandler;
 import top.theillusivec4.curios.api.type.inventory.IDynamicStackHandler;
@@ -71,11 +73,25 @@ public final class CuriosCompat {
     private static List<ItemStack> inPlaceOf(net.minecraft.world.entity.player.Player p, ItemStack stack) {
         Map<String, ICurioStacksHandler> curios = CuriosApi.getCuriosInventory(p).map(h -> h.getCurios()).orElse(Map.of());
         List<ItemStack> out = new ArrayList<>();
-        for (String id : CuriosApi.getItemStackSlots(stack, p).keySet()) {
-            ICurioStacksHandler handler = NOT_WORN.contains(id) ? null : curios.get(id);
-            if (handler == null) continue;
-            IDynamicStackHandler stacks = handler.getStacks();
-            for (int i = 0; i < stacks.getSlots(); i++) out.add(stacks.getStackInSlot(i));
+        // Curios 9.6.1 tests every registered slot in getItemStackSlots, even ones with
+        // nothing to compare. Apply the same validators to occupied inventory slots only.
+        if (curios.isEmpty()) return out;
+        var types = CuriosApi.getEntitySlots(p);
+        for (var entry : curios.entrySet()) {
+            String id = entry.getKey();
+            if (NOT_WORN.contains(id)) continue;
+            var type = types.get(id);
+            if (type == null) continue;
+            IDynamicStackHandler stacks = entry.getValue().getStacks();
+            for (int i = 0; i < stacks.getSlots(); i++) {
+                ItemStack worn = stacks.getStackInSlot(i);
+                if (worn.isEmpty()) continue;
+                int index = i;
+                if (ComparisonSlot.accepts(id, () -> CuriosApi.testCurioPredicates(type.getValidators(),
+                        new SlotResult(new SlotContext(id, p, index, false, true), stack)))) {
+                    out.add(worn);
+                }
+            }
         }
         return out;
     }
