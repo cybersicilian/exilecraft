@@ -54,6 +54,36 @@ class SeaHoldIntegration(unittest.TestCase):
         self.assertIn('tag.putString("Species"', body)
         self.assertIn('tag.getString("Species")', body)
 
+    def test_live_waterfolk_and_rejected_land_residents(self):
+        import re
+        rules = read('libs/exile-rules/src/main/java/com/cybersicilian/exile/rules/sea/WaterBreathers.java')
+        eligible = set(re.findall(r'"([a-z_]+)"\.equals\(species\)', rules))
+        self.assertEqual(eligible, {'tidekin', 'crustfolk'})
+        roster = json.loads(read('mods/exile-core/src/main/resources/data/exile_core/exile/characters/species.json'))['species']
+        species = {entry['id']: entry for entry in roster}
+        self.assertTrue(eligible <= species.keys())
+        for name in eligible:
+            self.assertIn('deep_gills', species[name]['effects']['verbs'])
+        self.assertTrue(eligible.isdisjoint({'human', 'mantlefolk', '', 'unknown', 'Crustfolk'}))
+        verbs = read('mods/exile-core/src/main/java/com/cybersicilian/exile_core/character/CharacterVerbs.java')
+        self.assertIn('has(p, DEEP_GILLS)', verbs)
+        self.assertIn('MobEffects.WATER_BREATHING', verbs)
+        runtime = read('mods/exile-commons/src/main/java/com/cybersicilian/exile_commons/world/SeaBreathingGameTest.java')
+        for name in ('tidekin', 'human', 'mantlefolk'):
+            self.assertIn('"' + name + '"', runtime)
+        carcini = read('mods/exile-commons/src/main/java/com/cybersicilian/exile_commons/world/CarciniGameTest.java')
+        self.assertIn('"crustfolk"', carcini)
+        self.assertIn('Carcini drowned', carcini)
+
+    def test_capital_survey_signature_matches_hold_tests(self):
+        rules = read('libs/exile-rules/src/main/java/com/cybersicilian/exile/rules/sea/HoldSite.java')
+        tests = read('libs/exile-rules/src/test/java/com/cybersicilian/exile/rules/sea/HoldSiteTest.java')
+        sites = read('mods/exile-wilderness/src/main/java/com/cybersicilian/exile_wilderness/world/sea/HoldSites.java')
+        self.assertIn('Optional<Site> choose(long seed, Floor floor)', rules)
+        self.assertIn('HoldSite.choose(42, (x, z) -> -300)', tests)
+        self.assertIn('HoldSite.choose(level.getSeed(), (x, z) ->', sites)
+        self.assertIn('.orElse(null)', sites)
+
     def test_old_saved_capital_blocks_duplicate_before_founding(self):
         source = read('mods/exile-command/src/main/java/com/cybersicilian/exile_command/compat/CommonsTowns.java')
         body = source[source.index('public static java.util.Optional<UUID> seaHold'):]

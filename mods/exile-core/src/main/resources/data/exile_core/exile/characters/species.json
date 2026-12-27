@@ -44,7 +44,7 @@
       "price": "Dries out", "price_text": "Twenty minutes without water or rain leave you slow and weak until you are wet.",
       "regard": {"exile_legends:deep_ones": 10},
       "recommended": ["fisher", "pit_fighter", "skin_changer", "garrison_artificer", "smuggler"],
-      "effects": {"verbs": ["dries_out"], "attributes": [
+      "effects": {"verbs": ["dries_out", "deep_gills"], "attributes": [
         {"attribute": "minecraft:generic.oxygen_bonus", "amount": 100, "operation": "add_value"},
         {"attribute": "neoforge:swim_speed", "amount": 0.5, "operation": "add_multiplied_base"}]}
     },

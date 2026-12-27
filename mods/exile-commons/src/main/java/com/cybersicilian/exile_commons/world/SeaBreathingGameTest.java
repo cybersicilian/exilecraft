@@ -19,15 +19,19 @@ public final class SeaBreathingGameTest {
     public static void gillsPreventDrowningButHumansStillDrown(GameTestHelper helper) {
         TownspersonEntity gilled = body(helper, 2, "tidekin");
         TownspersonEntity human = body(helper, 6, "human");
-        if (gilled == null || human == null) { helper.fail("could not create residents"); return; }
+        TownspersonEntity land = body(helper, 10, "mantlefolk");
+        if (gilled == null || human == null || land == null) { helper.fail("could not create residents"); return; }
         helper.runAfterDelay(160, () -> {
             if (!gilled.isAlive() || gilled.getHealth() < gilled.getMaxHealth()) {
                 helper.fail("gilled resident drowned");
             } else if (human.getHealth() >= human.getMaxHealth()) {
                 helper.fail("human should still take drowning damage");
+            } else if (land.getHealth() >= land.getMaxHealth()) {
+                helper.fail("mantlefolk should still take drowning damage");
             } else helper.succeed();
             gilled.discard();
             human.discard();
+            land.discard();
         });
     }
 
