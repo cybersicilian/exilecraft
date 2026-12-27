@@ -8,6 +8,7 @@ advancement grant @s until exile_frontier:shards_and_steam/precision
 advancement grant @s until exile_frontier:shards_and_steam/bellbronze
 advancement grant @s until exile_frontier:shards_and_steam/precision
 advancement grant @s until exile_frontier:shards_and_steam/grey_metals
+advancement grant @s until exile_frontier:shards_and_steam/route_boiler
 exile trial skill all 10
 give @s create:precision_mechanism 1
 give @s exile_frontier:bellbronze_ingot 1

@@ -227,6 +227,9 @@
           "match": "create:brass_ingot",
           "say": "A brass ingot"
         }
+      ],
+      "after": [
+        "route_zinc"
       ]
     },
     "crushing": {

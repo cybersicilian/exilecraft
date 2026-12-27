@@ -1,3 +1,29 @@
+# Private alpha · 27 December 2026
+
+The original December 1 tables below predate the core route. Each route step accepts any listed way.
+Run the generated advancement walk and opening tests after changing prerequisites or locks.
+
+| Act | Objectives before → now | Added multi-part challenges | Route steps | Final credit |
+| --- | --- | --- | --- | --- |
+| Landfall | 48 → 96 | 8 | 25 | Wheel plus flour or windmill |
+| The Tolling Ring | 44 → 88 | 22 | 24 | Ring kill |
+| Shards and Steam | 40 → 80 | 10 | 26 | Matriarch kill |
+| First Spark | 38 → 76 | 15 | 24 | Mossback kill |
+
+Objectives count non-route Ledger entries once. All new objectives are optional. A check for holdings or placements
+does not verify machine topology. Verify actual output in Survival. Use the [spine](../../../tools/stages/spine.json)
+for choices and [needs](../../../tools/stages/needs.txt) for machine gates. Each player needs their own prior steps.
+
+* Press before anvil, zinc or iron before the heated mixer. A crank does not require riding. Finish the fork with
+  four copper, one brass and one amethyst shard. Strike under open sky at local night.
+* Cupel before silver, boiler before steam. A meal or deed and a crossbow or firearm carry forward. Three natural
+  Hearts across the world summon the Matriarch. Holding one or sharing her kill grants Heart credit.
+* Find the Magnetic Caves before building the alternator. Use resonium dust for drawers and source gems.
+  A source jar or novice book and either ocean encounter count toward Mossback. Fit two cogs, a shaft and
+  bronze and hold the hand crank on the shrine for 60 ticks.
+
+## Historical design
+
 # Acts 0-3: every pillar moves in every act (2026-12-01)
 
 Ian, 2026-12-01: "let's deepen Acts 0 - 3", then: "Acts shouldn't just be combat, but represent progression in most,

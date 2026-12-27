@@ -5,6 +5,7 @@ advancement grant @s until exile_core:landfall/copper
 advancement grant @s until exile_core:landfall/clay
 advancement grant @s until exile_core:landfall/copper
 advancement grant @s until exile_core:landfall/route_gear_up
+advancement grant @s until exile_core:landfall/route_alloy
 exile trial skill all 1
 give @s exile_core:crucible 1
 give @s minecraft:copper_ingot 1

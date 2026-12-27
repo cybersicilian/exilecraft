@@ -3,7 +3,7 @@
   "mod": "exile_core",
   "act": 0,
   "title": "Landfall",
-  "description": "Make tools from flint and wood, light a fire, find food and a roof, fire clay and cast copper. It ends when a water wheel turns a millstone.",
+  "description": "Wake, shape tools and make a home. Cast copper and power a millstone with a water wheel. Mill flour or form a windmill to finish.",
   "icon": "minecraft:flint",
   "background": "exile_core:textures/gui/advancements/backgrounds/landfall.png",
   "sequence": true,
@@ -670,7 +670,8 @@
       "after": [
         "clay",
         "copper",
-        "route_gear_up"
+        "route_gear_up",
+        "route_alloy"
       ],
       "frame": "challenge",
       "required": true,

@@ -3,7 +3,7 @@ import json
 import unittest
 from pathlib import Path
 
-from walk import Player, load
+from walk import Player, load, walk
 
 HERE = Path(__file__).resolve().parent
 LAND = 'exile_core:landfall/'
@@ -93,6 +93,15 @@ class OpeningRoutes(unittest.TestCase):
             self.assertEqual(1, len(hits), item)
             needs = {dep.split('/')[-1] for group in hits[0]['needs'] for dep in group}
             self.assertFalse(needs & unwanted, item)
+
+    def test_wayfinder_prepares_machines_before_their_locks(self):
+        steps, problems = walk(self.advs, self.tabs)
+        self.assertEqual([], problems)
+        for act, early, late in [(0, 'alloy', 'turning'), (1, 'press', 'anvil'),
+                                 (1, 'zinc', 'brass'), (2, 'boiler', 'steam'),
+                                 (2, 'cupel', 'grey_metals'), (3, 'magnetic', 'magnet'),
+                                 (3, 'mana_pool', 'novice')]:
+            self.assertLess(steps[act].index(early), steps[act].index(late), (early, late))
 
     def test_side_content_doubled_without_adding_mandatory_grind(self):
         for tab, baseline in zip(self.tabs, (48, 44, 40, 38)):

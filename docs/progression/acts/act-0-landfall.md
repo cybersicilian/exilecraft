@@ -103,55 +103,47 @@ flowchart LR
   classDef side stroke-dasharray: 4 3,color:#888
 ```
 
-## Now: the core route (2026-12-11)
+## Private alpha route (2026-12-27)
 
-Since the core route landed (#3228, `tools/stages/spine.json`, commits 218c9001, 4b1cf09f, 3ab263d3), the act turns
-on the 25 `route_*` nodes, which are the tab's only `required` ones; the guide nodes below are all optional now and
-each route step points at one or more of them as its ways. The "Req" column below is the design before the route
-(2026-11-30 to 12-02); read it as "the guide node for a core step". Every Act 0 step has a way that exists in the pack
-(no `{"new": ...}` way is left in Act 0).
+The 25 route entries and the wheel challenge open The Tolling Ring. The act has 96 playable objectives including
+48 new optional steps. The ordered choices below come from the route source. The earlier diagrams and the
+original guide table below them are historical. Follow the in-game Ledger for current credit.
 
-| # | Core step (`route_*`) | Ways (guide nodes) |
+| Step | Objective | Choose one |
 | --- | --- | --- |
-| 1 | awake | awake |
-| 2 | hands | hands, foraging/herbs |
-| 3 | edge | edge |
-| 4 | stump | stump |
-| 5 | cordage | twist |
-| 6 | first_tool | hafted, bound, spear |
-| 7 | fire | fire |
-| 8 | night | first_night, first_kill |
-| 9 | home | roof, construction/bedroom |
-| 10 | keep | keep |
-| 11 | food | hunt, foraging/mushrooms, fishing/rod |
-| 12 | eat | table, kitchen/board |
-| 13 | leather | dry, hunting/pelt |
-| 14 | inlay | inlay |
-| 15 | sow | sown, fields/sow |
-| 16 | charcoal | charcoal |
-| 17 | clay | clay |
-| 18 | find_copper | samples, mining/copper |
-| 19 | smelt_copper | copper |
-| 20 | cast_part | smithing/cast |
-| 21 | bellows | bellows |
-| 22 | gear_up | dressed, glide |
-| 23 | alloy | alloy |
-| 24 | wheel (challenge, the act's signature: siting) | turning |
-| 25 | flour | flour, windmill |
+| 1 | Wake in the pod | landfall/awake |
+| 2 | Gather materials or wild herbs | landfall/hands or foraging/herbs |
+| 3 | Knap an edge | landfall/edge |
+| 4 | Cut a crafting stump | landfall/stump |
+| 5 | Twist cordage | landfall/twist |
+| 6 | A first tool: knife, hand axe or spear | landfall/hafted or landfall/bound or landfall/spear |
+| 7 | Make fire | landfall/fire |
+| 8 | See nightfall or kill a night monster | landfall/first_night or landfall/first_kill |
+| 9 | Set up a stockpile | landfall/keep |
+| 10 | Get food: hunt, forage or fish | landfall/hunt or foraging/mushrooms or fishing/rod |
+| 11 | Eat well | landfall/table or kitchen/board |
+| 12 | Dry leather or collect a pelt | landfall/dry or hunting/pelt |
+| 13 | Inlay the stump | landfall/inlay |
+| 14 | Claim a home | landfall/roof or construction/bedroom |
+| 15 | Plant crops | landfall/sown or fields/sow |
+| 16 | Burn charcoal | landfall/charcoal |
+| 17 | Fire clay in a pit kiln | landfall/clay |
+| 18 | Find copper | landfall/samples or mining/copper |
+| 19 | Smelt copper in a crucible | landfall/copper |
+| 20 | Cast copper in a clay mould | smithing/cast |
+| 21 | Hotter fire: bellows | landfall/bellows |
+| 22 | Dress for the road | landfall/dressed or landfall/glide |
+| 23 | Andesite alloy | landfall/alloy |
+| 24 | The Wheel Turns (signature) | landfall/turning |
+| 25 | Mill flour or form a windmill | landfall/flour or landfall/windmill |
 
-A route alternative earns that route step, but does not waive later guide prerequisites. Fire credit still needs
-**A Hafted Knife** and **A Bound Axe** after a spear; Charcoal needs **The Hunt** and **Glowing Petals** as well as
-Stockpile, Home, Eat Well, Something Growing and Inlay the Stump, even after foraging or fishing. The Wheel Turns
-needs **Paraglider** even after Traveler's Gear. Its credit checks placement of a wheel and millstone, not that they
-actually turn; make flour or form a windmill for the final route step. Act 1 opens only after all 25 required route
-steps, including Flour or Windmill. The Ledger checklist shows the guide dependencies; the Wayfinder model names the
-remaining guide in the isolated cases above. Player discovery and production still need a Survival check (#3700).
+The tool, home, food, meal, crop, leather and travel choices carry forward. Fire accepts any first tool.
+Charcoal follows camp milestones. Petals are a side project. A traveler’s piece or glider prepares you
+for the wheel. Fit the wheel and millstone, then collect wheat flour or form a windmill. Placement alone
+cannot finish Landfall. Empty barrels are recoverable with a loose hard stone. A disconnect during the
+wake scene can be recovered at the next login. Run the Survival checks in #3337 and #3700 on a new seed.
 
-Guide nodes added since the table below was written: `samples` (Ore Samples: break a green-flecked loose stone over a
-copper vein, #792), `alloy` (Andesite Alloy and its casing), `gearbox`, `belt`, `depot` (Create's first logistics,
-after the wheel), `mattock` (the pack has no shovels; a mattock digs) and `blood_moon` (live through a red moon).
-
-## Nodes
+## Historical guide nodes
 
 Every node also waits on its parent (the sequence); "after" lists the rest it waits on.
 

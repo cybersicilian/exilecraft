@@ -4,7 +4,7 @@
    "act": 0,
    "tab": "landfall",
    "title": "Landfall",
-   "description": "Make tools from flint and wood, light a fire, find food and a roof, fire clay and cast copper. It ends when a water wheel turns a millstone.",
+   "description": "Wake, shape tools and make a home. Cast copper and power a millstone with a water wheel. Mill flour or form a windmill to finish.",
    "signature": {
     "node": "turning",
     "type": "siting",
@@ -37,7 +37,7 @@
    "act": 2,
    "tab": "shards_and_steam",
    "title": "Shards and Steam",
-   "description": "Raise steam power and automate with arms and ejectors, smelt lead and silver, bind a spell book, and find the caves below and the Heart of the Sea.",
+   "description": "Build a twin-engine boiler, take a cave expedition and defend a settlement. The third natural Discord Heart broken across the world calls the Splinter Matriarch.",
    "signature": {
     "node": "steam",
     "type": "balancing",
@@ -18959,7 +18959,8 @@
    "after": [
     "exile_core:landfall/clay",
     "exile_core:landfall/copper",
-    "exile_core:landfall/route_gear_up"
+    "exile_core:landfall/route_gear_up",
+    "exile_core:landfall/route_alloy"
    ],
    "stage": "/function exile_stage:landfall/turning",
    "commands": [
@@ -18970,6 +18971,7 @@
     "advancement grant @s until exile_core:landfall/clay",
     "advancement grant @s until exile_core:landfall/copper",
     "advancement grant @s until exile_core:landfall/route_gear_up",
+    "advancement grant @s until exile_core:landfall/route_alloy",
     "exile trial skill all 1",
     "give @s exile_core:crucible 1",
     "give @s minecraft:copper_ingot 1",
@@ -22172,7 +22174,8 @@
    "after": [
     "exile_frontier:shards_and_steam/bellbronze",
     "exile_frontier:shards_and_steam/precision",
-    "exile_frontier:shards_and_steam/grey_metals"
+    "exile_frontier:shards_and_steam/grey_metals",
+    "exile_frontier:shards_and_steam/route_boiler"
    ],
    "stage": "/function exile_stage:shards_and_steam/steam",
    "commands": [
@@ -22186,6 +22189,7 @@
     "advancement grant @s until exile_frontier:shards_and_steam/bellbronze",
     "advancement grant @s until exile_frontier:shards_and_steam/precision",
     "advancement grant @s until exile_frontier:shards_and_steam/grey_metals",
+    "advancement grant @s until exile_frontier:shards_and_steam/route_boiler",
     "exile trial skill all 10",
     "give @s create:precision_mechanism 1",
     "give @s exile_frontier:bellbronze_ingot 1",
@@ -22481,11 +22485,11 @@
    "tabTitle": "Shards and Steam",
    "node": "cave_biomes",
    "act": 2,
-   "route": "side",
+   "route": "alternate",
    "boss": false,
    "challenge": false,
    "exists": false,
-   "hidden": true,
+   "hidden": false,
    "title": "Cave Biomes",
    "description": "Each cave biome has something only it holds. Bring one back: amber or a Grottoceratops hide from the Primordial Caves, or neodymium, pearls, caramel or moth dust.",
    "pillar": "explore",
@@ -27923,7 +27927,9 @@
     "A brass ingot"
    ],
    "parent": "exile_frontier:tolling_ring/press",
-   "after": [],
+   "after": [
+    "exile_frontier:tolling_ring/route_zinc"
+   ],
    "stage": "/function exile_stage:tolling_ring/brass",
    "commands": [
     "# Brass (exile_frontier:tolling_ring/brass), act 1",
@@ -27931,6 +27937,7 @@
     "advancement grant @s from exile_core:landfall/root",
     "advancement grant @s only exile_frontier:tolling_ring/root",
     "advancement grant @s until exile_frontier:tolling_ring/press",
+    "advancement grant @s until exile_frontier:tolling_ring/route_zinc",
     "exile trial skill all 5",
     "give @s create:mechanical_press 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Brass\"}]"

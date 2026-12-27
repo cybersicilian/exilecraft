@@ -3,7 +3,7 @@
   "mod": "exile_frontier",
   "act": 2,
   "title": "Shards and Steam",
-  "description": "Raise steam power and automate with arms and ejectors, smelt lead and silver, bind a spell book, and find the caves below and the Heart of the Sea.",
+  "description": "Build a twin-engine boiler, take a cave expedition and defend a settlement. The third natural Discord Heart broken across the world calls the Splinter Matriarch.",
   "icon": "minecraft:amethyst_cluster",
   "background": "exile_core:textures/gui/advancements/backgrounds/shards_and_steam.png",
   "signature": {
@@ -70,7 +70,8 @@
       "after": [
         "bellbronze",
         "precision",
-        "grey_metals"
+        "grey_metals",
+        "route_boiler"
       ],
       "frame": "challenge",
       "icon": "create:fluid_tank",
@@ -245,7 +246,6 @@
     },
     "cave_biomes": {
       "pillar": "explore",
-      "hidden": true,
       "required": false,
       "icon": "alexscaves:amber_curiosity",
       "title": "Cave Biomes",
