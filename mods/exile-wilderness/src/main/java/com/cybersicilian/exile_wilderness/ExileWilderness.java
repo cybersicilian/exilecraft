@@ -112,6 +112,9 @@ public final class ExileWilderness {
         com.cybersicilian.exile_core.sky.LocalSky.shareOverworldSky(com.cybersicilian.exile_wilderness.world.sky.Welkin.LEVEL.location());
         NeoForge.EVENT_BUS.addListener(LandmarkDiscovery::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.tread.TreadDiscovery::onPlayerTick);
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.tread.TreadPlanner::onLevelTick);
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerStoppedEvent e) ->
+                com.cybersicilian.exile_wilderness.world.tread.TreadPlanner.onServerStopped());
         // Wayworks plans towns on the host as the world is explored (#3488)
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.wayworks.LiveTowns::beforeStart);
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.wayworks.LiveTowns::onStarted);

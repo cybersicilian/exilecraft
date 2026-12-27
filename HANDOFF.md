@@ -66,7 +66,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **Sea towns [#3675](https://github.com/cybersicilian/exilecraft/issues/3675), 2026-12-27:** A deterministic bounded site-survey rule and fail-closed water-breather predicate are in progress. Offline model checks pass; they are not Java or worldgen execution. Integrate persisted selection, structure placement, founding and breathing; compile and visit/reload in game before closing.
 
-**2026-12-27 · Tread roads [#3678](https://github.com/cybersicilian/exilecraft/issues/3678):** Bounded floor search, route and visited-waystation persistence, a loaded-block floor probe and an additive discovery hook are in source. Java GameTests cover pending, obstacles, limits, duplicates and reload but have not run; no JVM or Gradle was authorized. Path orchestration, Via Romana, lamps and caravans remain to be integrated. Resume h-35d2c8.
+**2026-12-27 · Tread roads [#3678](https://github.com/cybersicilian/exilecraft/issues/3678):** Visited-waystation discovery and incremental bounded search now record station-pair paths after rechecking loaded real floor and structures. Java GameTests are written but have not run; no JVM or Gradle was authorized. Physical road and lamp installation, Via Romana, caravans and real journeys remain open; resume h-35d2c8.
 
 **2026-12-27 · Checkout maintenance.** Retired 91 clean, integrated Exilecraft checkouts and retained all branches. The 209 remaining linked checkouts include 163 without exact integration and 26 Git locks. Keep local changes and outstanding test assignments intact. See h-4843f9.
 

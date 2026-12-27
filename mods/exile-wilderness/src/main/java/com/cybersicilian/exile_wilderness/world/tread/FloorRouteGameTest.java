@@ -20,7 +20,9 @@ public final class FloorRouteGameTest {
         var end = new FloorRoute.Point(2, 0, 0);
         FloorRoute.Probe flat = (a, b) -> b.y() == 0 && b.z() == 0 && b.x() >= 0 && b.x() <= 2
                 ? FloorRoute.Cell.OPEN : FloorRoute.Cell.BLOCKED;
-        var found = FloorRoute.find(start, end, 10, flat);
+        var search = new FloorRoute.Search(start, end, 10, flat);
+        h.assertTrue(search.step(1).isEmpty(), "search yields between ticks");
+        var found = search.step(10).orElseThrow();
         h.assertTrue(found.status() == FloorRoute.Status.FOUND && found.points().size() == 3, "flat route");
         var pending = FloorRoute.find(start, end, 10, (a, b) -> b.x() == 1 && b.y() == 0 && b.z() == 0
                 ? FloorRoute.Cell.PENDING : flat.check(a, b));
@@ -36,11 +38,15 @@ public final class FloorRouteGameTest {
         h.assertFalse(routes.put(List.of(a, b)), "gap refused");
         routes.remember(a, "Station");
         routes.remember(a, "Duplicate");
+        var stationA = new BlockPos(-20, 0, 0); var stationB = new BlockPos(20, 0, 0);
+        h.assertTrue(routes.putBetween(stationA, stationB, path), "station pair owns its approaches");
+        h.assertFalse(routes.putBetween(stationB, stationA, path.reversed()), "station pair is idempotent");
         TreadRoutes restored = TreadRoutes.load(routes.save(new CompoundTag(), h.getLevel().registryAccess()),
                 h.getLevel().registryAccess());
         h.assertTrue("Station".equals(restored.stations().get(a.asLong())), "station survives reload without duplication");
         h.assertTrue(restored.route(a, b).orElseThrow().equals(path), "reload forward");
         h.assertTrue(restored.route(b, a).orElseThrow().equals(path.reversed()), "reload reverse");
+        h.assertTrue(restored.route(stationB, stationA).orElseThrow().equals(path.reversed()), "station pair reload");
         h.succeed();
     }
 }
