@@ -12,7 +12,7 @@ def data(path):
 class SeaHoldIntegration(unittest.TestCase):
     def test_worldgen_data_and_dimension_guard(self):
         tag = data('tags/worldgen/biome/has_structure/sea_hold.json')['values']
-        self.assertEqual({entry['id'] for entry in tag}, {'exile_wilderness:fathom', 'exile_wilderness:abyssal_plain'})
+        self.assertEqual({entry['id'] for entry in tag}, {'exile_wilderness:fathom', 'exile_wilderness:abyssal_plain', 'exile_wilderness:hadal_trench'})
         self.assertTrue(all(entry['required'] is False for entry in tag))
         cap = data('worldgen/structure/throne_hold.json')
         town = data('worldgen/structure/sea_hold.json')
@@ -24,6 +24,7 @@ class SeaHoldIntegration(unittest.TestCase):
         source = read('mods/exile-command/src/main/java/com/cybersicilian/exile_command/role/growth/SettlementStructure.java')
         self.assertIn('world.sea.FathomBiomes', source)
         self.assertIn('HoldReservation.near(x, z, 160)', source)
+        self.assertIn('low < -469', source)
         self.assertIn('if (site == Settlements.Site.SEA) return seaTown', source)
 
     def test_persistence_and_single_placement(self):
@@ -44,7 +45,7 @@ class SeaHoldIntegration(unittest.TestCase):
         founding = read('mods/exile-command/src/main/java/com/cybersicilian/exile_command/compat/CommonsTowns.java')
         body = read('mods/exile-commons/src/main/java/com/cybersicilian/exile_commons/world/TownspersonEntity.java')
         self.assertIn('Map.of("tidekin", 1)', founding)
-        self.assertIn('data.nearest(level, hall, SettlementData.TOWN_RADIUS).isPresent()', founding)
+        self.assertIn('data.nearest(level, hall, SettlementData.TOWN_RADIUS + 32).isPresent()', founding)
         self.assertIn('WaterBreathers.eligible(species())', body)
         self.assertIn('tag.putString("Species"', body)
         self.assertIn('tag.getString("Species")', body)

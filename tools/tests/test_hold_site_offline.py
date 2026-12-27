@@ -15,7 +15,9 @@ class HoldSiteModel(unittest.TestCase):
         self.assertEqual(math.gcd(31, count), 1)
         for seed in (0, 1, 42, -1, 2**63 - 1):
             bits = seed & ((1 << 64) - 1)
-            start = (bits ^ (bits >> 32)) % count
+            mixed = bits ^ (bits >> 32)
+            signed = mixed if mixed < (1 << 63) else mixed - (1 << 64)
+            start = signed % count
             order = [(start + i * 31) % count for i in range(count)]
             self.assertEqual(len(set(order)), count)
             self.assertEqual(order, [(start + i * 31) % count for i in range(count)])
