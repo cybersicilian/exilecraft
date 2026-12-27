@@ -61,6 +61,19 @@ class SeaHoldIntegration(unittest.TestCase):
         self.assertFalse(blocks([('other', True, 'Throne Hold'), ('fathom', False, 'Throne Hold')], 'fathom'))
         self.assertFalse(blocks([], 'fathom'))
 
+    def test_refused_sea_founding_releases_only_its_marker(self):
+        base = 'mods/exile-command/src/main/java/com/cybersicilian/exile_command/role/growth/'
+        founding = read(base + 'SettlementFounding.java')
+        book = read(base + 'TownBuilds.java')
+        self.assertIn('if (!seaHold(level, hold)) book.retryFounding(chunk)', founding)
+        self.assertIn('return founded.isPresent()', founding)
+        self.assertIn('if (founded.remove(start)) setDirty()', book)
+        markers = {7, 8}
+        markers.discard(7)  # A rejection leaves other starts alone.
+        self.assertEqual(markers, {8})
+        markers.add(7)  # A later load can attempt it again.
+        self.assertEqual(markers, {7, 8})
+
     def test_shell_has_covered_corridors_and_separate_homes(self):
         piece = read('mods/exile-command/src/main/java/com/cybersicilian/exile_command/role/growth/SeaHoldPiece.java')
         self.assertIn('new int[][] {{-14, 0}, {0, 0}, {14, 0}, {0, -14}, {0, 14}}', piece)

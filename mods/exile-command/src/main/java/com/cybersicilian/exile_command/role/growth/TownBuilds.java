@@ -201,6 +201,11 @@ public final class TownBuilds extends SavedData {
         return fresh;
     }
 
+    /** A refused sea founding can be tried again when its start chunk next loads. */
+    public void retryFounding(long start) {
+        if (founded.remove(start)) setDirty();
+    }
+
     /** Starts the next stage of a finished site. */
     public void upgrade(Town t, Site s) {
         s.complete = false;

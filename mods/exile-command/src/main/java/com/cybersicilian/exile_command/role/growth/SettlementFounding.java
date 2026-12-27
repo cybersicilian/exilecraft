@@ -93,7 +93,7 @@ public final class SettlementFounding {
         List<List<int[]>> streets = new ArrayList<>();   // the streets worn at generation (#2808)
         for (StructurePiece p : start.getPieces()) {
             if (p instanceof SeaHoldPiece hold) {
-                seaHold(level, hold);
+                if (!seaHold(level, hold)) book.retryFounding(chunk);
                 return;
             }
             if (p instanceof WayworksTownPiece town) {
@@ -185,8 +185,9 @@ public final class SettlementFounding {
     }
 
     /** Found the hold and put one gilled resident in each household. */
-    static void seaHold(ServerLevel level, SeaHoldPiece hold) {
-        CommonsTowns.seaHold(level, hold.centre(), hold.capital()).ifPresent(id -> {
+    static boolean seaHold(ServerLevel level, SeaHoldPiece hold) {
+        Optional<UUID> founded = CommonsTowns.seaHold(level, hold.centre(), hold.capital());
+        founded.ifPresent(id -> {
             TownBuilds.Town town = TownBuilds.get(level).town(id);
             town.size = hold.capital() ? Settlements.Size.HUB : Settlements.Size.HAMLET;
             TownBuilds.get(level).setDirty();
@@ -197,6 +198,7 @@ public final class SettlementFounding {
                 i++;
             }
         });
+        return founded.isPresent();
     }
 
     /**

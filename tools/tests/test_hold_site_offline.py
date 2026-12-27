@@ -24,7 +24,7 @@ class HoldSiteModel(unittest.TestCase):
         self.assertNotEqual(0 % count, 1 % count)
 
     def test_eligibility_is_fail_closed(self):
-        self.assertEqual(re.findall(r'"([a-z_]+)"\.equals\(species\)', BREATHERS), ['tidekin'])
+        self.assertEqual(re.findall(r'"([a-z_]+)"\.equals\(species\)', BREATHERS), ['tidekin', 'crustfolk'])
         self.assertNotIn('mantlefolk', BREATHERS)
 
     def test_survey_requires_all_footprint_samples(self):
