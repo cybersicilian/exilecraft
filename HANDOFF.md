@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 11:17 MST, by codex-mcp-client: Private Alpha a451986a24ee passed both probes and Mac Minecraft status through game-only SSH. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 11:21 MST, by codex-mcp-client: Hosted the player ZIP on the verified personal Worker. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -92,7 +92,7 @@ Java 21, 23 module builds plus Tide passed. Local archives in `~/Documents/Codex
 
 **2026-12-27 · [#3707](https://github.com/cybersicilian/exilecraft/issues/3707)** · [Contabo](server/README.md) served Private Alpha a451986a24ee through game-only SSH. 395 mods, two probes and Mac status passed. Local feed needs admin delivery. QA rejected 28d61da292c8 (missing throne_hold). Rollback simulated.
 
-**2026-12-27 · [#3706](https://github.com/cybersicilian/exilecraft/issues/3706)** · [Private delivery](launcher/delivery/README.md) live in launcher mode (anyone with the JAR has read-only access, no Azure signup) on Ian’s verified personal Gmail Cloudflare account. Private Standard R2, D1 and Worker deployed. Nightly BC27 preview 1 verified (12,985 objects, manifest d0064578e143). Live denial and rollback between labels of the same build passed. Stable and beta empty. Live disposable Java install verified 445 mods with cached inputs, 234 private files transferred, zero files on repeat. Admin and publishing credentials excluded.
+**2026-12-27 · [#3706](https://github.com/cybersicilian/exilecraft/issues/3706)** · [Private delivery](launcher/delivery/README.md) live on Ian’s personal Gmail Worker, private R2 Standard and D1. Anyone with the launcher can read. Anonymous player ZIP matched b1e80c328fcd and found Nightly d0064578e143. Use share to refresh. Keep link out of Git. Cached test installed 445 mods, 234 downloads, zero on repeat. Same-build rollback passed. Stable and beta empty.
 
 **2026-12-27 · [Field trials](http://exo/office/o-6d8b58abd03c) · [Teams](http://exo/office/o-bcfde8a95f6f).** Local main a53b5f4805 extends 0f8eca0ae. Inspect a distant collector, coupled train wear, wool and loadout cues. Recheck footing before travel, stale replies and tracks before spending, public stock before sale and a carried heirloom before one shared deed. Parsed 41 Java files, checked 260,365 model cases. Map 2ed4aacd03 matches 27,091 rows and 531 systems. No compile or gameplay run. For [#3705](https://github.com/cybersicilian/exilecraft/issues/3705), 21ff2f1a6b counts old public stock before the first real transfer. Partial openings retain surveyed chunks until a complete count. Seven Java files parsed and 92,717 model cases passed. See [shelf counts](docs/economy.md).
 
@@ -302,11 +302,11 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-27 11:21 MST** · codex-mcp-client · `h-e71bb7` — Hosted the player ZIP on the verified personal Worker. **Next:** Use share to replace the ZIP.
 - **2026-12-27 11:17 MST** · codex-mcp-client · `h-122caf` — Private Alpha a451986a24ee passed both probes and Mac Minecraft status through game-only SSH. **Next:** Keep #3707 open for signed-in play, provider backup coverage, off-host restore and a real two-release rehearsal with disposable data.
 - **2026-12-27 11:06 MST** · codex-mcp-client · `h-0d8dc6` — Deployed launcher-only read access on personal Cloudflare (#3706). **Next:** Test a second approved build with players before promoting stable (#3706) and complete signed-in game acceptance (#3703).
 - **2026-12-27 11:05 MST** · codex-mcp-client · `h-23af9c` — Private alpha 44f91ba79 built locally. **Next:** #3337 and #3700 need a signed-in pair through alternate paths and rejoin.
 - **2026-12-27 10:42 MST** · codex-mcp-client · `h-0bb6c0` — Activated personal Cloudflare R2, deployed the locked private Worker and D1, recovered an interrupted BC27 upload and verified nightly rollback and forged/anonymous denial (#3706). **Next:** Ian stopped Azure signup.
-- **2026-12-27 10:30 MST** · codex-mcp-client · `h-c92093` — 21ff2f1a6b measures old stock before a handover and keeps only the opening survey coverage until the first full count. **Next:** Run the legacy ten plus five minus three chest trial with #3705 on the next requested build.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.

@@ -1,5 +1,7 @@
 """Operator entry point. Every live command checks Ian's pinned personal account first."""
 import argparse
+from hashlib import sha256
+from io import BytesIO
 from pathlib import Path
 import json
 import os
@@ -128,6 +130,43 @@ def launcher_access(keys):
     return token
 
 
+def download_id(home):
+    path=home/"launcher-link.key"
+    if not path.exists():
+        with path.open("x") as f:
+            f.write(secrets.token_urlsafe(24))
+    value=path.read_text().strip()
+    if not re.fullmatch("[a-zA-Z0-9_-]{32}",value):
+        raise ValueError("Invalid launcher link")
+    return value
+
+
+def share(pub,endpoint,home,file):
+    if not 0<file.stat().st_size<=8<<20:
+        raise ValueError("Expected a small player ZIP")
+    raw=file.read_bytes()
+    names={"Exilecraft/Exilecraft."+ext for ext in ("command","bat","jar")}
+    with ZipFile(BytesIO(raw)) as player:
+        if len(player.namelist())!=3 or set(player.namelist())!=names or player.testzip():
+            raise ValueError("Expected the player JAR and two start scripts only")
+        with ZipFile(BytesIO(player.read("Exilecraft/Exilecraft.jar"))) as jar:
+            access=json.loads(jar.read("launcher-access.json"))
+    if (access!=json.loads((home/"launcher-access.json").read_text()) or
+            access.get("endpoint")!=endpoint or access.get("mode")!="launcher" or
+            access.get("read")!=(home/"launcher-read.key").read_text().strip()):
+        raise ValueError("Wrong player build for this service")
+    link=endpoint+"/get/"+(home/"launcher-link.key").read_text().strip()+"/Exilecraft-Player.zip"
+    checksum=sha256(raw).hexdigest()
+    pub.call("PUT","launcher/"+checksum,raw)
+    with requests.Session() as anon:
+        anon.trust_env=False
+        result=anon.get(link,timeout=60,allow_redirects=False)
+        if result.status_code!=200 or result.content!=raw:
+            raise RuntimeError("Anonymous download verification failed")
+    print("Verified player ZIP",checksum)
+    print(link)
+
+
 def deploy(pin,api,keys):
     ensure_private(api,True)
     data=api("/d1/database?name="+DATABASE)
@@ -155,7 +194,8 @@ def deploy(pin,api,keys):
         bundle=keys.resolve()
         if pin["mode"]=="launcher":
             bundle=folder/"bindings.json"
-            bundle.write_bytes(encode(json.loads(keys.read_text()) | {"LAUNCHER_READ":launcher_access(keys)}))
+            bundle.write_bytes(encode(json.loads(keys.read_text()) | {"LAUNCHER_READ":launcher_access(keys),
+                "DOWNLOAD_ID":download_id(keys.parent)}))
         wrangler(["deploy","--config","wrangler.json","--secrets-file",str(bundle)],pin["account_id"],folder)
 
 
@@ -165,6 +205,7 @@ def commands():
     sub=parser.add_subparsers(dest="verb",required=True)
     for name in ("check","deploy","list"):
         sub.add_parser(name)
+    sub.add_parser("share").add_argument("file",type=Path)
     for name in ("publish","rollback"):
         action=sub.add_parser(name)
         action.add_argument("channel",choices=CHANNELS)
@@ -224,6 +265,10 @@ def main():
             return
         (home/"delivery.json").write_bytes(encode(dict(endpoint=endpoint,client=pin["client"],mode=pin["mode"])))
         return
+    if args.verb=="share":
+        if pin["mode"]!="launcher":
+            raise ValueError("Sharing requires launcher mode")
+        return share(pub,endpoint,home,args.file)
     if args.verb=="publish":
         with ZipFile(args.file) as z:
             print(pub.publish(z,bundle(z,args.label),args.channel))

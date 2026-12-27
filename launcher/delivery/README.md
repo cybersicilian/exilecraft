@@ -36,6 +36,16 @@ java -jar dist/player/Exilecraft.jar --check
 
 Distribute only the resulting JAR and the two start scripts. Do not put the operator directory in the ZIP. To invalidate all copies, move launcher-read.key to an operator-only backup, deploy again, rebuild and distribute a fresh JAR. To suspend all downloads immediately deploy locked mode. Downloaded files remain on player machines.
 
+## Share the player ZIP
+
+Deploy the Worker in launcher mode. From this folder run the following command with a ZIP containing exactly Exilecraft/Exilecraft.jar, Exilecraft/Exilecraft.command and Exilecraft/Exilecraft.bat.
+
+```sh
+python3 -B cloud.py --owner "$OWNER" share /absolute/path/Exilecraft-Player.zip
+```
+
+The command checks the bundled configuration against this service and downloads the uploaded ZIP without credentials before printing the link. A subsequent share replaces the ZIP at the same address. Anyone with the link can download the launcher and access the pack. Keep the link within the group. To invalidate the link, move launcher-link.key to a private backup and redeploy. That keeps existing launchers working. Rotating the read key also makes the old ZIP unavailable. Rebuild and share a new ZIP after rotation.
+
 ## Optional Microsoft application
 
 Use a personal-account Microsoft Entra **public desktop client** named Exilecraft. Register the desktop loopback redirect `http://localhost`, enable public client flow and use the consumers tenant. There is no client secret. The desktop uses the system browser, a random port on loopback, a separate random state and S256 PKCE. The Worker redeems each code directly with Microsoft and never accepts a client-supplied player ID. No Microsoft credentials, tokens or game account files are read from an existing launcher.

@@ -86,12 +86,34 @@ async function setChannel(request, bucket, key) {
   return response(result ? 204 : 409);
 }
 
+// The unlisted link only serves the player ZIP for the current launcher read key.
+async function playerZip(request, env, link) {
+  if (env.IDENTITY_MODE!=="launcher" || !env.LAUNCHER_READ ||
+      !secret("Bearer "+link,env.DOWNLOAD_ID)) return response(404);
+  if (!["GET","HEAD"].includes(request.method)) return response(405);
+  const key=await playerKey(env);
+  const file=request.method==="HEAD" ? await env.PACK.head(key) : await env.PACK.get(key);
+  if (!file) return response(404);
+  return new Response(file.body ?? null,{headers:{
+    ...headers, "Content-Type":"application/zip", "Content-Length":String(file.size),
+    "Content-Disposition":'attachment; filename="Exilecraft-Player.zip"',
+    "X-Robots-Tag":"noindex, nofollow, noarchive", "Referrer-Policy":"no-referrer"
+  }});
+}
+
+async function playerKey(env) {
+  return "launcher/"+await digest(new TextEncoder().encode(env.LAUNCHER_READ))+".zip";
+}
+
 export default {
   async fetch(request, env) {
     const auth = request.headers.get("Authorization");
     const admin = secret(auth, env.PUBLISH_TOKEN);
     const url = new URL(request.url);
-    if (url.protocol !== "https:" || url.search) return response(400);
+    if (url.protocol !== "https:") return response(400);
+    const link=/^\/get\/([a-zA-Z0-9_-]{32})\/Exilecraft-Player\.zip$/.exec(url.pathname);
+    if (link) return playerZip(request,env,link[1]);
+    if (url.search) return response(400);
     const [,version,kind,id,...rest] = url.pathname.split("/");
     if (version !== "v1" || rest.length) return response(404);
     const shared = env.IDENTITY_MODE === "launcher";
@@ -108,6 +130,12 @@ export default {
     const bucket = env.PACK;
     const method = request.method;
     try {
+      if (kind==="launcher" && admin && method==="PUT" && shared && env.LAUNCHER_READ && HASH.test(id)) {
+        const bytes=new Uint8Array(await bytesOf(request,8<<20));
+        if (bytes[0]!==80 || bytes[1]!==75 || await digest(bytes)!==id) return response(400);
+        await bucket.put(await playerKey(env),bytes,{sha256:id,storageClass:"Standard"});
+        return response(204);
+      }
       if (method === "POST" && !id && kind === "batch") return await batch(request, bucket, false);
       if (admin && method === "POST" && !id && kind === "missing") return await batch(request, bucket, true);
       if (admin && method === "POST" && !id && kind === "upload") return await upload(request, bucket);

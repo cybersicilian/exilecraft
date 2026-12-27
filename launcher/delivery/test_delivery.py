@@ -39,6 +39,27 @@ def worker(path,mode):
                 assert reader.session.put(reader.endpoint+"channels/nightly",data=b"{}").status_code==403
                 assert reader.session.post(reader.endpoint+"upload",data=b"x").status_code==404
                 assert reader.session.get(reader.endpoint+"channels/nightly",headers={"Authorization":"Bearer "+read[::-1]}).status_code==401
+                link=url+"/get/"+"x"*32+"/Exilecraft-Player.zip"
+                from requests import Session
+                with Session() as anon:
+                    anon.verify=str(cert)
+                    assert anon.get(link).status_code==404
+                    for value in [b"PK-first",b"PK-replacement"]:
+                        key="launcher/"+hashlib.sha256(value).hexdigest()
+                        assert reader.session.put(reader.endpoint+key,data=value).status_code==404
+                        publisher.call("PUT",key,value)
+                        response=anon.get(link)
+                        assert response.content==value and response.headers["Content-Type"]=="application/zip"
+                        assert "attachment" in response.headers["Content-Disposition"]
+                        assert "no-store" in response.headers["Cache-Control"]
+                        assert anon.head(link).status_code==200
+                    assert anon.post(link).status_code==405
+                    assert anon.get(link.replace("x"*32,"z"*32)).status_code==404
+                    assert anon.get(link.replace("Player","Operator")).status_code==404
+                    assert anon.get(reader.endpoint+"channels/nightly").status_code==401
+                    assert publisher.session.put(publisher.endpoint+key,data=b"PK-broken").status_code==400
+                    assert anon.get(link).content==value
+                    print("PASS unlisted ZIP, same link replacement, tamper and wrong path denial")
                 yield publisher,reader
                 return
             def exchange(code):
