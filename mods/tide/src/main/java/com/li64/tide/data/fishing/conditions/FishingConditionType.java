@@ -14,6 +14,8 @@ public interface FishingConditionType<T extends FishingCondition> {
     FishingConditionType<SaltwaterCondition> SALTWATER = register("saltwater", SaltwaterCondition.CODEC);
     FishingConditionType<DimensionsCondition> DIMENSION = register("dimension", DimensionsCondition.CODEC);
     FishingConditionType<BiomeWhitelistCondition> BIOME_WHITELIST = register("found_in", BiomeWhitelistCondition.CODEC);
+    // Exilecraft fork: zone catches must match the hook, not a nearby biome (#3686).
+    FishingConditionType<ExactBiomeCondition> EXACT_BIOME = register("exact_biome", ExactBiomeCondition.CODEC);
     FishingConditionType<TimeOfDayCondition> TIME_OF_DAY = register("time_of_day", TimeOfDayCondition.CODEC);
     FishingConditionType<FishingMediumCondition> MEDIUM = register("fluid", FishingMediumCondition.CODEC);
     FishingConditionType<AboveCondition> ABOVE = register("above", AboveCondition.CODEC);

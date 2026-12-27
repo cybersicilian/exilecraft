@@ -39,6 +39,8 @@ Tide's fish data) and check the pack changes below still apply.
 
 ## Pack changes
 
+- **Exact biome condition (#3686).** `tide:exact_biome` accepts the same `biomes` list as `tide:found_in`, but tests only the hook position. The existing nearby-biome behavior is unchanged. Deep-line sampling and zone catches are still unfinished.
+
 Every pack change is marked `Exilecraft fork (FORK.md, change N)` in the source.
 
 1. **Catch gates.** `compat/CatchGates` (new) lets another mod veto, per player, which fish can bite and which mediums a
