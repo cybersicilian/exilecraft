@@ -97,6 +97,7 @@ public final class InstrumentGauges {
     private static @Nullable HudGauge.Reading read(LocalPlayer player, Instrument instrument, Dial dial) {
         if (!InstrumentRoll.survival()) return null;
         var carried = Survey.instruments(player);
+        if (!carried.contains(instrument)) return null;   // avoid querying the sky for an absent dial
         float tick = Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(true);
         if (!Readings.reads(instrument, carried, InstrumentRoll.sight(player, tick))) return null;
         return dial.read(player, player.level(), tick);
