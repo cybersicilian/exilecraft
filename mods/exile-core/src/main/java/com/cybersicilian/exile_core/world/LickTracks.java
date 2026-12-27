@@ -8,6 +8,7 @@ import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.storage.InventoryLock;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.WeakHashMap;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.common.util.FakePlayer;
@@ -43,6 +44,10 @@ final class LickTracks extends SavedData {
     static final String KEY = "exile_core.tracks.";
     private static final Factory<LickTracks> FACTORY = new Factory<>(LickTracks::new, LickTracks::load);
     private final LinkedHashMap<Long, Sign> signs = new LinkedHashMap<>();
+    // This SavedData belongs to one dimension. Remember only what this visitor actually read, in this session.
+    // Do not retain the player, track living animals or add observations to the world's save.
+    private record Inspection(@Nullable Sign sign, @Nullable Abundance population, boolean fresh, boolean resting) {}
+    private final WeakHashMap<ServerPlayer, LinkedHashMap<Long, Inspection>> seen = new WeakHashMap<>();
 
     // The calendar dates evidence. Only elapsed game ticks end a rest, even through sleep or /time.
     private final LinkedHashMap<Herd, Long> rests = new LinkedHashMap<>();
@@ -106,29 +111,44 @@ final class LickTracks extends SavedData {
                 || !LoadedBlockGrid.ready(e.getLevel(), e.getPos()) || !e.getLevel().getBlockState(e.getPos()).is(SaltLicks.LICK)) return;
         if (e.getLevel() instanceof ServerLevel level && player instanceof ServerPlayer who) {
             LickTracks data = get(level);
-            Component report = offering ? data.offer(level, e.getPos(), who) : data.read(level, e.getPos());
+            Component report = offering ? data.offer(level, e.getPos(), who) : data.read(level, e.getPos(), who);
             Cue.read(who, List.of(report));
         }
         e.setCanceled(true);
         e.setCancellationResult(InteractionResult.sidedSuccess(e.getLevel().isClientSide()));
     }
 
-    private Component read(ServerLevel level, BlockPos pos) {
+    private Inspection snapshot(ServerLevel level, BlockPos pos) {
         long now = level.getDayTime();
         Sign sign = find(pos.asLong(), now);
+        if (sign != null) {
+            var type = BuiltInRegistries.ENTITY_TYPE.getOptional(sign.species());
+            if (type.isPresent() && type.get().is(SaltLicks.GRAZERS)) {
+                return new Inspection(sign, AnimalPopulations.abundance(level, pos, sign.species()),
+                        now - sign.track().when() < GrazerTrack.DAY, resting(pos, sign.species(), level.getGameTime()));
+            }
+            forget(pos.asLong());
+        }
+        return new Inspection(null, null, false, false);
+    }
+
+    Component read(ServerLevel level, BlockPos pos, ServerPlayer who) {
+        long now = level.getDayTime();
+        Inspection current = snapshot(level, pos);
+        var pages = seen.computeIfAbsent(who, ignored -> new LinkedHashMap<>());
+        pages.remove(pos.asLong());
+        pages.put(pos.asLong(), current);
+        if (pages.size() > MAX_SITES) pages.pollFirstEntry();
+        Sign sign = current.sign();
         if (sign == null) return Component.translatable(KEY + "none");
         var type = BuiltInRegistries.ENTITY_TYPE.getOptional(sign.species());
-        if (type.isEmpty() || !type.get().is(SaltLicks.GRAZERS)) {
-            forget(pos.asLong());
-            return Component.translatable(KEY + "none");
-        }
         GrazerTrack track = sign.track();
-        var population = AnimalPopulations.abundance(level, pos, sign.species());
+        var population = current.population();
         var message = Component.translatable(KEY + (now - track.when() < GrazerTrack.DAY ? "fresh" : "old"),
                 type.get().getDescription(), Component.translatable(KEY + "from." + track.from().id()),
                 Component.translatable(KEY + (Window.at(track.when()) == Window.DAWN ? "dawn" : "dusk")),
                 Component.translatable("exile_core.ledger.bestiary.abundance." + population.id()));
-        if (resting(pos, sign.species(), level.getGameTime()))
+        if (current.resting())
             return message.append(Component.translatable(KEY + "rest.active"));
         if (canRest(sign, population, now)) message.append(Component.translatable(KEY + "rest.hint"));
         return message;
@@ -141,13 +161,20 @@ final class LickTracks extends SavedData {
                 || !who.getMainHandItem().is(Items.WHEAT) || !who.getOffhandItem().isEmpty()
                 || InventoryLock.isLocked(who, who.getInventory().selected)) return Component.translatable(KEY + "rest.hand");
         long day = level.getDayTime(), ticks = level.getGameTime();
-        Sign sign = find(pos.asLong(), day);
+        var pages = seen.get(who);
+        Inspection prior = pages == null ? null : pages.get(pos.asLong());
+        Inspection current = snapshot(level, pos);
+        if (prior != null && !prior.equals(current)) {
+            // Refresh the observation, not the sign. A second deliberate offer can act on this new reading.
+            return Component.translatable(KEY + "rest.changed").append(read(level, pos, who));
+        }
+        Sign sign = current.sign();
         if (sign == null) return Component.translatable(KEY + "none");
         var type = BuiltInRegistries.ENTITY_TYPE.getOptional(sign.species());
         if (type.isEmpty() || !type.get().is(SaltLicks.GRAZERS)) return Component.translatable(KEY + "none");
-        if (resting(pos, sign.species(), ticks)) return Component.translatable(KEY + "rest.already");
-        var population = AnimalPopulations.abundance(level, pos, sign.species());
-        if (!begin(pos, population, day, ticks)) return Component.translatable(KEY + "rest.declined");
+        if (current.resting()) return Component.translatable(KEY + "rest.already");
+        if (!begin(pos, current.population(), day, ticks)) return Component.translatable(KEY + "rest.declined");
+        if (pages != null) pages.remove(pos.asLong());
         who.getMainHandItem().shrink(1);
         who.getInventory().setChanged();
         who.containerMenu.broadcastChanges();

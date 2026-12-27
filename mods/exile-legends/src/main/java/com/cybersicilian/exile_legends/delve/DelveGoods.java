@@ -20,11 +20,13 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
@@ -215,7 +217,27 @@ public final class DelveGoods {
     public static java.util.OptionalInt heirloomId(ItemStack stack) {
         CustomData data = stack.get(DataComponents.CUSTOM_DATA);
         if (stack.isEmpty() || data == null || !data.contains(HEIRLOOM)) return java.util.OptionalInt.empty();
-        return java.util.OptionalInt.of(data.copyTag().getInt(HEIRLOOM));
+        var tag = data.copyTag();
+        return tag.contains(HEIRLOOM, Tag.TAG_INT) ? java.util.OptionalInt.of(tag.getInt(HEIRLOOM))
+                : java.util.OptionalInt.empty();
+    }
+
+    /** An account of a loss need not have a surviving, stocked heirloom. Never roll the loot to check. */
+    static boolean plannedPrize(MinecraftServer server, DelvePlanned plan, Content.Lost lost, int retained) {
+        // Missing stock on a legacy plan can be corrected. A removed table alone cannot forgive a lost item.
+        return plan.goods().stream().anyMatch(g -> g.source().equals(lost)
+                && g.heirloom().filter(h -> h.artifact().equals(lost.artifact())).isPresent()
+                && (lost.artifact().id().v() == retained || table(server, g).isPresent()));
+    }
+
+    /** Same physical evidence for a journey and a site. Inspect personal slots, never a menu or a coffer. */
+    public static boolean carries(ServerPlayer player, int artifact) {
+        if (artifact < 0) return false;
+        var inventory = player.getInventory();
+        for (int i = 0; i < inventory.getContainerSize(); i++) {
+            if (heirloomId(inventory.getItem(i)).orElse(-1) == artifact) return true;
+        }
+        return false;
     }
 
     private static ArtifactProfile synthesizeProfile(MinecraftServer server, Goods.Heirloom h) {

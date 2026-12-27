@@ -86,9 +86,12 @@ public final class HundredcarGameTest {
         pins.set(99); // invalid coupling, must be dropped
         byte[] tell = HundredcarView.indicators(lids, pins);
         helper.assertTrue(tell.length == 25 && lids.length() == 100, "flags spilled into the old lids");
+        byte[] worn = HundredcarView.indicators(lids, pins, n -> n == 87 ? 1 : 2);
+        helper.assertTrue(worn.length == 50 && pins.get(99) && !lids.get(100),
+                "a worn train changed a caller mask or broke the envelope");
         for (int i = 0; i < 6; i++) {
             TrainSet.Doing state = i == 2 ? TrainSet.Doing.CRAWLS : i == 3 ? TrainSet.Doing.BURNS : TrainSet.Doing.RUNS;
-            byte[] marks = i == 1 ? lids.toByteArray() : i == 5 ? HundredcarView.indicators(lids, new BitSet()) : tell;
+            byte[] marks = i == 1 ? lids.toByteArray() : i == 5 ? HundredcarView.indicators(lids, new BitSet()) : worn;
             HundredcarView.accept(new HundredcarView.Sync(boss, List.of(new HundredcarView.PieceState(7, path.cars(),
                     (byte) state.ordinal(), i == 1, i == 4 ? 89 : 100, 0, 64, 0,
                     i == 0 ? HundredcarView.PieceState.layout(path) : new float[0], new byte[0], marks))));
@@ -97,7 +100,29 @@ public final class HundredcarGameTest {
             helper.assertTrue(!v.amber(87) && v.amber(88), "twelve behind vs eleven");
             helper.assertTrue(v.open(87) == (i == 0 || i == 4), "dry coupling " + i);
             helper.assertTrue(v.open(88) == (i == 0) && v.open(98) == (i == 0), "buried or stale coupling " + i);
+            helper.assertTrue(v.wear(87) == (v.open(87) ? 1 : 0) && v.wear(88) == (i == 0 ? 2 : 0)
+                    && v.wear(98) == (i == 0 ? 2 : 0) && v.wear(99) == 0 && v.wear(-1) == 0, "stale wear " + i);
         }
+        byte runs = (byte) TrainSet.Doing.RUNS.ordinal();
+        for (byte[] mask : List.of(worn, tell)) {
+            HundredcarView.accept(new HundredcarView.Sync(boss, List.of(new HundredcarView.PieceState(7, 100,
+                    runs, false, 100, 0, 64, 0, new float[0], new byte[0], mask))));
+            var current = HundredcarView.of(boss).iterator().next();
+            helper.assertTrue(current.open(88) && current.wear(88) == (mask == worn ? 2 : 0),
+                    "authoritative legacy packet retained a newer wear mark");
+        }
+        for (float[] missing : List.of(new float[0], new float[0], new float[3])) {
+            HundredcarView.accept(new HundredcarView.Sync(boss, List.of(new HundredcarView.PieceState(7, 89,
+                    runs, true, 89, 0, 64, 0, missing, new byte[0], worn))));
+            helper.assertTrue(HundredcarView.of(boss).isEmpty(), "old pin outlived a cut without a layout");
+        }
+        TrainPath cut = new TrainPath(89);
+        cut.lay(new TrainPath.Point(0, 64, 0), 1, 0, 0);
+        HundredcarView.accept(new HundredcarView.Sync(boss, List.of(new HundredcarView.PieceState(7, 89,
+                runs, true, 89, 0, 64, 0, HundredcarView.PieceState.layout(cut), new byte[0], worn))));
+        var current = HundredcarView.of(boss).iterator().next();
+        helper.assertTrue(current.wear(87) == 1 && !current.open(88) && current.wear(88) == 0 && current.lids.isEmpty(),
+                "whole train did not reappear with the correct bounds");
         HundredcarView.forget(boss);
         helper.succeed();
     }

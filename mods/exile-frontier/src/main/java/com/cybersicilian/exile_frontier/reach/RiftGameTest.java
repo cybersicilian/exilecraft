@@ -90,17 +90,50 @@ public final class RiftGameTest {
             block.useWithoutItem(state, level, at, player, hit);
             h.assertTrue(level.getBlockState(at).isAir(), "deliberate cold seal did not close");
             level.setBlockAndUpdate(at.west(), Blocks.WHITE_WOOL.defaultBlockState());
-            h.assertFalse(RiftAnswer.muffled(level, at), "one side muffled the split");
+            var one = RiftAnswer.wool(level, at);
+            h.assertTrue(!one.ready() && one.gap() == RiftAnswer.Gap.OPPOSITE && at.east().equals(one.focus()),
+                    "one side should point to the missing face");
+            level.setBlockAndUpdate(at.south(), Blocks.BLACK_WOOL.defaultBlockState());
+            h.assertFalse(RiftAnswer.wool(level, at).ready(), "perpendicular wool counted as a pair");
             level.setBlockAndUpdate(at.east(), Blocks.WHITE_WOOL.defaultBlockState());
-            h.assertTrue(RiftAnswer.muffled(level, at), "opposite wool did not muffle the split");
+            h.assertTrue(RiftAnswer.wool(level, at).ready(), "opposite wool did not muffle the split");
             var brief = state.setValue(RiftBlock.BRIEF, true);
             level.setBlockAndUpdate(at, brief);
             level.setBlockAndUpdate(at.below(), Blocks.CAMPFIRE.defaultBlockState().setValue(BlockStateProperties.LIT, false));
-            h.assertFalse(RiftAnswer.inspect(level, at, brief, player).ready(), "unlit fire counted");
+            var dark = RiftAnswer.inspect(level, at, brief, player);
+            h.assertTrue(!dark.ready() && dark.gap() == RiftAnswer.Gap.UNLIT && at.below().equals(dark.focus()),
+                    "a fire in place should need only lighting");
+            var fire = Blocks.CAMPFIRE.defaultBlockState().setValue(BlockStateProperties.LIT, true);
+            level.setBlockAndUpdate(at.north(), fire);
+            h.assertTrue(RiftAnswer.inspect(level, at, brief, player).ready(), "unlit neighbour hid a lit one");
+            level.setBlockAndUpdate(at.north(), Blocks.AIR.defaultBlockState());
+            h.assertFalse(RiftBlock.tryClose(level, at, state), "old full state closed a new brief split");
             level.setBlockAndUpdate(at.below(), Blocks.CAMPFIRE.defaultBlockState().setValue(BlockStateProperties.LIT, true));
             h.assertTrue(RiftAnswer.inspect(level, at, brief, player).ready(), "a lit campfire did not settle the rim");
+            player.setItemInHand(InteractionHand.OFF_HAND, shard);
+            block.useWithoutItem(brief, level, at, player, hit);
+            block.useItemOn(shard, brief, level, at, player, InteractionHand.OFF_HAND, hit);
+            h.assertTrue(level.getBlockState(at).equals(brief) && shard.getCount() == 1,
+                    "a look spent an offhand seal or closed a ready split");
+            player.setItemInHand(InteractionHand.OFF_HAND, ItemStack.EMPTY);
+            player.setItemInHand(InteractionHand.MAIN_HAND, shard);
             block.useItemOn(shard, brief, level, at, player, InteractionHand.MAIN_HAND, hit);
             h.assertTrue(level.getBlockState(at).isAir() && shard.isEmpty(), "the portable alternative failed");
+            var left = new ItemStack(Items.ECHO_SHARD);
+            block.useItemOn(left, brief, level, at, player, InteractionHand.MAIN_HAND, hit);
+            h.assertTrue(left.getCount() == 1 && !RiftBlock.tryClose(level, at, brief),
+                    "a second hand could spend another shard");
+            var rod = ReachRegistry.rift(Reach.STRIKEFIELDS).defaultBlockState();
+            level.setBlockAndUpdate(at, rod);
+            level.setBlockAndUpdate(at.west(), Blocks.LIGHTNING_ROD.defaultBlockState());
+            h.assertTrue(RiftAnswer.inspect(level, at, rod, player).gap() == RiftAnswer.Gap.INSULATE,
+                    "missing personal grounding should not ask for another rod");
+            var solar = ReachRegistry.rift(Reach.LONG_NOON).defaultBlockState();
+            level.setBlockAndUpdate(at, solar);
+            level.setBlockAndUpdate(at.west(), Blocks.BEACON.defaultBlockState());
+            level.setBlockAndUpdate(at.west().above(), Blocks.STONE.defaultBlockState());
+            h.assertTrue(RiftAnswer.inspect(level, at, solar, player).gap() == RiftAnswer.Gap.SHADED,
+                    "a shaded collector should point to the roof");
             h.assertFalse(RiftBlock.rimLoaded(level, new BlockPos(-24_000_000, 80, 0)), "distant ground was loaded");
             h.succeed();
         } finally {

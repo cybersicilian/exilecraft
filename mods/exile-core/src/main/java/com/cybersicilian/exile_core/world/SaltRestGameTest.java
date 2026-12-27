@@ -59,6 +59,54 @@ public final class SaltRestGameTest {
         });
     }
 
+    @GameTest(template = "empty", batch = "salt_rest_survival")
+    public static void aDifferentTrailNeedsAnotherOffer(GameTestHelper h) {
+        var a = MockPlayers.join(h, "trail_first");
+        var b = MockPlayers.join(h, "trail_second");
+        var level = h.getLevel();
+        BlockPos pos = h.absolutePos(new BlockPos(3, 1, 3));
+        var cow = ResourceLocation.parse("minecraft:cow");
+        var sheep = ResourceLocation.parse("minecraft:sheep");
+        var data = new LickTracks();
+        MockPlayers.check(h, List.of(a, b), () -> {
+            AnimalPopulations.resetRegion(level, pos, cow);
+            try {
+                var region = AnimalPopulationData.get(level);
+                region.recordKills(level, pos, cow, 6, AnimalPopulations.today(level));
+                level.setBlockAndUpdate(pos, Blocks.CALCITE.defaultBlockState());
+                long now = level.getDayTime(), dawn = now - Math.floorMod(now, GrazerTrack.DAY);
+                for (var visitor : List.of(a, b)) {
+                    visitor.moveTo(pos.above().getCenter());
+                    visitor.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+                    visitor.setItemInHand(InteractionHand.OFF_HAND, ItemStack.EMPTY);
+                }
+                data.remember(pos.asLong(), new LickTracks.Sign(sheep, new GrazerTrack(dawn, GrazerTrack.From.WEST)));
+                data.read(level, pos, a);
+                var east = new LickTracks.Sign(cow, new GrazerTrack(dawn, GrazerTrack.From.EAST));
+                data.remember(pos.asLong(), east);
+                data.read(level, pos, b);
+                a.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.WHEAT, 2));
+                data.offer(level, pos, a);
+                if (a.getMainHandItem().getCount() != 2 || !east.equals(data.find(pos.asLong(), now)))
+                    return "a visitor silently paid for another species or rewrote its arrival";
+                var west = new LickTracks.Sign(cow, new GrazerTrack(dawn, GrazerTrack.From.WEST));
+                data.remember(pos.asLong(), west);
+                b.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.WHEAT, 2));
+                data.offer(level, pos, b);
+                if (b.getMainHandItem().getCount() != 2 || !west.equals(data.find(pos.asLong(), now)))
+                    return "a changed bearing spent another reader's wheat";
+                data.offer(level, pos, b);
+                data.offer(level, pos, a);
+                if (a.getMainHandItem().getCount() != 2 || b.getMainHandItem().getCount() != 1
+                        || !data.resting(pos, cow, level.getGameTime()) || data.resting(pos, sheep, level.getGameTime()))
+                    return "one refreshed reading should rest only the cattle for one wheat";
+                return null;
+            } finally {
+                AnimalPopulations.resetRegion(level, pos, cow);
+            }
+        });
+    }
+
     @GameTest(template = "empty", batch = "salt_lick")
     public static void anExcludedSiteCannotHideAnotherInTheSameScan(GameTestHelper h) {
         BlockPos origin = h.absolutePos(new BlockPos(1, 1, 2));

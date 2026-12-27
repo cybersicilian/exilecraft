@@ -17875,3 +17875,31 @@ On the next requested build, run TalkOffersGameTest, WakeSparesGameTest, SaltRes
 CarryReceiptGameTest. In Survival, race two players for one named blade and rejoin. Compare two species
 at adjacent licks across the region boundary and the expiry tick. Then fill the receiving store partway,
 deliver from two distinct contracts, reload and finish one. Recheck the quantity left and the copper paid.
+
+## 2026-12-27 · What can an explorer rely on after walking away?
+
+- **Follow one beam (#3300).** A shard can follow one loaded collector across a long route.
+  People watching the same source share its pulse. The reading gives the last destination,
+  the total delivered and a location. An unavailable controller receives nothing. Secondary
+  use in the air stays available for spells. Leaving the Reach clears the selection.
+- **Read damage separately from opportunity (#3078, #3200).** Pin wear belongs to the
+  coupling through a cut. The bands use its actual break threshold. The amber tail warning
+  and exposed pins keep their own meanings. Fittings preview the change in protection
+  from one legal equipment swap. Wrong-slot armour does not protect.
+- **Read before sealing (#2377, #3641).** Mark the missing side of a wool pair, an unlit
+  fire, an obstruction to the sun or a grounding problem. A changed door is checked again.
+  Validate the traveller's full standing body at both ends. Keep charge on refusal and
+  preserve the home address until a successful return.
+- **Keep the shown decision (#3337, #3341).** A held number must be released before the next
+  Caretaker choice. A changed herd sign refreshes the reading and keeps the wheat.
+- **Keep one physical count (#3091).** A carrier adds the quantity received to the shelf
+  expectation, even for the first shipment. Sales need accessible goods for the physical
+  portion. Only a complete census can take a shortage off the books or refill a shelf.
+  The saved minimum never assumes that a workshop balance is physically present.
+- **Keep history personal and the deed shared (#2391).** Once guardians fall, the coffer
+  gives each explorer a chance to read the recovery prompt. The named item must be in a
+  player's inventory in its hoard room. Nobody loses an item or a personal share when the
+  party earns its deed. A site without a stocked prize keeps the ordinary clearing path.
+
+These are source decisions. The next requested game build should run the scoped GameTests,
+then exercise the gestures, storage boundaries and second explorer in Survival.

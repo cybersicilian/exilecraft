@@ -28,6 +28,66 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public final class CarryReceiptGameTest {
     private CarryReceiptGameTest() {}
 
+    @GameTest(template = "empty", batch = "parcel_consent")
+    public static void countANewLoadAcrossRestart(GameTestHelper h) {
+        var shelves = new StoreCount();
+        var empty = new net.minecraft.nbt.CompoundTag();
+        shelves.read(empty);
+        h.assertTrue(shelves.reconcile(java.util.Map.of("meat", 4L)).isEmpty(), "legacy stock became a debt");
+        shelves.moved("grain", 5);
+        shelves.moved("meat", -2);
+        h.assertTrue(!shelves.seen("grain", 1), "partial look hid a missing shipment");
+        shelves.write(empty);
+        var next = new StoreCount();
+        next.read(empty);
+        h.assertTrue(next.required("grain", 5, 2) == 2 && next.required("grain", 6.9, 2) == 1
+                && next.required("grain", 7, 2) == 0 && next.required("flour", 2, 2) == 0,
+                "an unloaded shelf became workshop goods or genuine workshop sales were blocked");
+        var held = java.util.Map.of("grain", 2L, "meat", 2L);
+        h.assertTrue(next.reconcile(held).equals(java.util.Map.of("grain", 3L)), "missed loss or charged a sale");
+        h.assertTrue(next.reconcile(held).isEmpty(), "charged a loss twice");
+        next.moved("grain", -2);
+        next.moved("flour", -20);
+        next.moved("flour", 3);
+        h.assertTrue(next.reconcile(java.util.Map.of()).equals(java.util.Map.of("meat", 2L, "flour", 3L)),
+                "an old withdrawal cancelled a new load");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "parcel_stock")
+    public static void aLotKeepsItsMarksAndCanSpanCuts(GameTestHelper h) {
+        var shop = TownShopGameTest.shop(h, "butcher");
+        BlockPos box = new BlockPos(1, 2, 3);
+        BlockPos at = h.absolutePos(box);
+        var stock = com.cybersicilian.exile_core.api.ExileServices.stockpiles();
+        var chest = (ChestBlockEntity) h.getBlockEntity(box);
+        chest.clearContent();
+        var before = StoreKeeping.held(h.getLevel(), shop.town()).orElseThrow();
+        ItemStack cured = new ItemStack(Items.BEEF, 2);
+        cured.set(com.cybersicilian.exile_core.food.ExileFood.CURED.get(), net.minecraft.util.Unit.INSTANCE);
+        chest.setItem(0, cured);
+        chest.setItem(1, new ItemStack(Items.BEEF));
+        chest.setItem(2, new ItemStack(Items.PORKCHOP, 6));
+        String stores = com.cybersicilian.exile_commons.town.Settlement.STORES;
+        var held = StoreKeeping.held(h.getLevel(), shop.town()).orElseThrow();
+        h.assertTrue(held.getOrDefault(stores, 0L) - before.getOrDefault(stores, 0L) == 2
+                && held.getOrDefault("meat", 0L) - before.getOrDefault("meat", 0L) == 7,
+                "the census stripped the cured mark");
+        java.util.function.Predicate<ItemStack> raw = item -> com.cybersicilian.exile_commons.economy.EconomyData
+                .commodityFor(item).filter(c -> c.id().equals("meat")).isPresent();
+        h.assertTrue(stock.takeFixed(h.getLevel(), at, at, raw, 6, true).getCount() == 1,
+                "a single stack combined different items");
+        h.assertTrue(stock.withdrawFixed(h.getLevel(), at, at, raw, 6, true) == 6
+                && chest.getItem(1).getCount() == 1 && chest.getItem(2).getCount() == 6, "preview lost a cut");
+        h.assertTrue(stock.withdrawFixed(h.getLevel(), at, at, raw, 6, false) == 6
+                && chest.getItem(1).isEmpty() && chest.getItem(2).getCount() == 1
+                && chest.getItem(0).getCount() == 2, "sale failed or moved preserved goods");
+        var room = new SettlementData.Town.PlacedRoom("shop", at.west(), at.east(), false);
+        h.assertTrue(TownStock.inside(room, at, at.east()).orElseThrow().min().equals(at)
+                && TownStock.inside(room, at.east(2), at.east(3)).isEmpty(), "room crossed the census boundary");
+        h.succeed();
+    }
+
     private static String promise(ServerPlayer who, TownShopGameTest.Shop1 shop, String name, int units, long pay) {
         var giver = UUID.randomUUID();
         Ask ask = new Ask(Ask.Kind.DELIVERY, "across:" + name, giver, UUID.randomUUID(), "grain", units, 0,

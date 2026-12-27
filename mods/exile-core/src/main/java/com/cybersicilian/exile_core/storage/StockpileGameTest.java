@@ -79,9 +79,14 @@ public final class StockpileGameTest {
         h.assertTrue(stores.putFixedNear(h.getLevel(), cell, 0, log, false).isEmpty(), "public log was refused");
         h.assertTrue(stores.fixedAvailable(h.getLevel(), cell, 0).getOrDefault(Items.OAK_LOG, 0) == 1,
                 "one visible public unit");
+        h.assertTrue(stores.fixedContents(h.getLevel(), cell.below(), cell.above()).orElseThrow()
+                .getOrDefault(net.minecraft.resources.ResourceLocation.withDefaultNamespace("oak_log"), 0L) == 1L,
+                "the full-height census missed a fixed unit");
         data.setOwner(a, p.getUUID());
         for (boolean simulate : new boolean[] {true, false}) {
             h.assertTrue(stores.fixedAvailable(h.getLevel(), cell, 0).isEmpty(), "private goods reached a quote");
+            h.assertTrue(stores.fixedContents(h.getLevel(), cell.below(), cell.above()).orElseThrow().isEmpty(),
+                    "private goods reached the settlement census");
             h.assertTrue(stores.takeFixedNear(h.getLevel(), cell, 0, s -> s.is(Items.OAK_LOG), 1, simulate).isEmpty(),
                     "private log reached a public carrier");
         }

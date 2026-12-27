@@ -40,6 +40,7 @@ public final class SettlementData extends SavedData {
         public final Settlement settlement;
         public final String dimension;
         public final BlockPos center;
+        final StoreCount shelves = new StoreCount();
         public final Map<UUID, Long> accounts = new HashMap<>();
         /** Specialist definition to the first settlement day on which it may return. */
         public final Map<String, Long> specialistReturnDay = new HashMap<>();
@@ -508,6 +509,7 @@ public final class SettlementData extends SavedData {
         CompoundTag stock = new CompoundTag();
         s.market.stockView().forEach(stock::putDouble);
         tag.put("stock", stock);
+        t.shelves.write(tag);
         CompoundTag rooms = new CompoundTag();
         s.rooms.forEach((k, v) -> rooms.putInt(k.id(), v));
         tag.put("rooms", rooms);
@@ -619,6 +621,7 @@ public final class SettlementData extends SavedData {
         }
         for (Tag f : tag.getList("features", Tag.TAG_STRING)) s.features.add(f.getAsString());
         Town t = new Town(s, tag.getString("dim"), BlockPos.of(tag.getLong("center")));
+        t.shelves.read(tag);
         t.village = tag.getString("village");
         t.capital = tag.getBoolean("capital");
         if (tag.contains("marketHall")) t.marketHall = BlockPos.of(tag.getLong("marketHall"));

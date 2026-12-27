@@ -19,6 +19,9 @@ import org.lwjgl.glfw.GLFW;
  */
 public final class TalkScreen extends Screen {
     private Talk.Open talk;
+    // The same screen is relaid out when a speaker replaces an unavailable offer.
+    // Never interpret auto-repeat as consent to the new occupant of the same row.
+    private int heldAnswers;
     private List<Talk.Option> options = List.of();
     private TalkBox box;
 
@@ -79,11 +82,23 @@ public final class TalkScreen extends Screen {
     @Override
     public boolean keyPressed(int key, int scan, int mods) {
         int n = key - GLFW.GLFW_KEY_1;
-        if (n >= 0 && n < 9 && n < options.size()) {
-            press(options.get(n));
-            return true;
+        if (n >= 0 && n < 9) {
+            int bit = 1 << n;
+            if ((heldAnswers & bit) != 0) return true;
+            heldAnswers |= bit;
+            if (n < options.size()) {
+                press(options.get(n));
+                return true;
+            }
         }
         return super.keyPressed(key, scan, mods);
+    }
+
+    @Override
+    public boolean keyReleased(int key, int scan, int mods) {
+        int n = key - GLFW.GLFW_KEY_1;
+        if (n >= 0 && n < 9) heldAnswers &= ~(1 << n);
+        return super.keyReleased(key, scan, mods);
     }
 
     private void press(Talk.Option o) {
@@ -99,7 +114,7 @@ public final class TalkScreen extends Screen {
         Minecraft mc = Minecraft.getInstance();
         Entity speaker = mc.level == null ? null : mc.level.getEntity(talk.speaker());
         if (speaker == null || !speaker.isAlive() || mc.player == null
-                || mc.player.distanceToSqr(speaker) > (Talk.REACH + 2) * (Talk.REACH + 2)) onClose();
+                || mc.player.distanceToSqr(speaker) > Talk.REACH * Talk.REACH) onClose();
     }
 
     @Override

@@ -75,9 +75,7 @@ final class ReachLanding extends SavedData {
         BlockPos floor = pos.below();
         if (!level.getWorldBorder().isWithinBounds(pos) || !LoadedBlockGrid.ready(level, floor)) return false;
         var state = level.getBlockState(floor);
-        return state.isFaceSturdy(level, floor, Direction.UP) && state.getFluidState().isEmpty()
-                && !state.is(Blocks.MAGMA_BLOCK) && !state.is(Blocks.CACTUS)
-                && !state.is(Blocks.CAMPFIRE) && !state.is(Blocks.SOUL_CAMPFIRE);
+        return state.isFaceSturdy(level, floor, Direction.UP) && !ReturnFooting.hazardous(state);
     }
 
     static boolean clear(ServerLevel level, BlockPos pos) {

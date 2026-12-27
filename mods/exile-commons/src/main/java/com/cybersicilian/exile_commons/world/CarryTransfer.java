@@ -135,7 +135,7 @@ final class CarryTransfer {
         if (count == 0) return;
         PREVIEW.remove(town);
         town.settlement.market.addStock(good, count);
-        StoreKeeping.moved(town, good, count);
+        town.shelves.moved(good, count);
         data.setDirty();
     }
 

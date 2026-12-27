@@ -107,8 +107,19 @@ the loss up as players' trades. Now:
   stores are the part of the stock a player can see, the rest sits in workshops and back rooms.
 - **A sale comes off the keeper's shelves first.** A worker's own workroom (`TownRooms.ownWorkrooms`, docs/houses.md §
   Whose room) is their shop: sold goods leave its containers first, then the town's stores, and the rest are handed
-  over new from the workshop. Bought goods go onto those shelves, then into the stores, then into the workshop. A sale
-  never waits on a stockpile; a town with none still trades.
+  over new from the workshop. Bought goods go onto those shelves, then into the stores, then into the workshop.
+  A town with only workshop goods still trades. When a lot needs goods from a known shelf,
+  the shop must simulate that withdrawal before the player takes the result.
+- **What the stores can prove (#3091).** Settlement trade and counts use fixed public storage across
+  the town's full height. A mount, a personal yard, a remote store or the contents of a pouch
+  cannot swell the town's balance. Ordinary crafting keeps its own access to nearby storage.
+  A fresh delivery counts immediately, even if the good was absent from the last survey. Each
+  sale reduces that expectation by what physically left. The minimum survives a restart.
+  A partial survey can establish a higher minimum. Automatic write-offs and shelf refills
+  wait for the complete 96-block radius to be available. Servers with a short view distance
+  may defer this indefinitely. Active trades and the daily production cycle still operate.
+  With five newly delivered sacks and two left after a theft, a complete count deducts three
+  once. No credit is awarded for a missing shelf or a replayed receipt.
 - **What they make, they sell.** A keeper sells their own product however small the town; the tier gate still governs
   what they buy in.
 - **Stock in trade.** A villager who becomes a townsperson brings four days of their trade's product

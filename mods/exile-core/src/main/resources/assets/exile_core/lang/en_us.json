@@ -1838,6 +1838,7 @@
   "exile_core.tracks.rest.hint": " · Rest for 1 wheat",
   "exile_core.tracks.rest.hand": "Use an unlocked Survival slot with wheat. Empty the other hand.",
   "exile_core.tracks.rest.already": "Already resting here. No wheat spent.",
+  "exile_core.tracks.rest.changed": "Tracks changed. Wheat kept. ",
   "exile_core.tracks.rest.declined": "Needs fresh tracks from a thinning or scarce herd. Wheat kept.",
   "exile_core.tracks.rest.start": "%s ignore regional salt for 20 min. Wild movement continues.",
   "exile_core.tracks.rest.tip": "Crouch with 1 wheat and an empty off hand to rest thin herds.",

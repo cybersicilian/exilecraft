@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_legends.delve;
 
 import com.cybersicilian.exile.rules.realm.event.RealmEvent.Death;
+import com.cybersicilian.exile.rules.realm.model.Artifact;
 import com.cybersicilian.exile.rules.realm.model.Ids;
 import com.cybersicilian.exile.rules.realm.model.Site;
 import com.cybersicilian.exile.rules.story.ActBand;
@@ -8,6 +9,7 @@ import com.cybersicilian.exile.rules.story.Deed;
 import com.cybersicilian.exile.rules.story.Ref;
 import com.cybersicilian.exile.rules.story.delve.Delve;
 import com.cybersicilian.exile.rules.story.delve.DelveLayout;
+import com.cybersicilian.exile.rules.story.delve.Goods;
 import com.cybersicilian.exile.rules.story.delve.Layouts;
 import com.cybersicilian.exile.rules.story.delve.Restless;
 import com.cybersicilian.exile_legends.ExileLegends;
@@ -18,12 +20,16 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.CustomData;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -82,9 +88,51 @@ public final class DelveQuestGameTest {
         DelveQuests.stepRoom(interior, player, qPlunder, 0);
         DelveQuests.stepRoom(interior, player, qPlunder, 1);
         DelveQuests.stepRoom(interior, player, qPlunder, 2);
-        h.assertTrue(DelveQuests.plunder(interior, player, SITE_PLUNDER), "plunder road completes");
+        h.assertTrue(!DelveQuests.plunder(interior, player, SITE_PLUNDER) && !qPlunder.deadSlain(),
+                "calling the road cannot kill its guardians");
+        player.getInventory().clearContent();
+        qPlunder.deadSlain = true;
+        h.assertTrue(!DelveQuests.layToRest(interior, player, SITE_PLUNDER), "no ritual after the last death");
+        h.assertTrue(!DelveQuests.stepRoom(interior, player, qPlunder, 3) && qPlunder.open(),
+                "walking to the coffer did the deed");
+        ItemStack wrong = new ItemStack(Items.PAPER);
+        CustomData.update(DataComponents.CUSTOM_DATA, wrong, tag -> tag.putInt(DelveGoods.HEIRLOOM, 9202));
+        player.getInventory().setItem(0, wrong);
+        h.assertTrue(!DelveQuests.stepRoom(interior, player, qPlunder, 3), "another site's heirloom counted");
+        ItemStack prize = DelveGoods.of(interior, player.blockPosition(), plunderPlan,
+                plunderPlan.goods().getFirst().source()).getFirst();
+        player.getInventory().setItem(0, prize);
+        h.assertTrue(!DelveQuests.stepRoom(interior, player, qPlunder, 2), "claimed outside the hoard");
+        h.assertTrue(DelveQuests.stepRoom(interior, player, qPlunder, 3), "recovery finishes in the same room");
+        h.assertTrue(!DelveQuests.stepRoom(interior, player, qPlunder, 3) && DelveGoods.carries(player, 9201),
+                "a second settlement or a consumed heirloom");
+        long today = interior.getServer().overworld().getDayTime() / 24000L;
+        Quest late = quests.put(earlier(SITE_PLUNDER, today - 30));
+        late.deadSlain = true;
+        h.assertTrue(!DelveQuests.stepRoom(interior, player, late, 3) && late.road() == Road.LAPSED
+                && late.deed().isEmpty() && DelveGoods.carries(player, 9201), "claim before the expiry sweep");
+        Quest expired = quests.put(earlier(SITE_REST, today - 30));
+        h.assertTrue(!DelveQuests.layToRest(interior, player, SITE_REST) && expired.road() == Road.LAPSED
+                && expired.deed().isEmpty(), "a late ritual gave a key");
+        player.getInventory().clearContent();
         h.assertTrue(qPlunder.road() == Road.PLUNDER && qPlunder.deed().equals(Optional.of(Deed.Kind.SITE_PLUNDERED)),
                 "plunder road records SITE_PLUNDERED");
+        Quest older = quests.put(earlier(SITE_REST, today - 29));
+        UUID reader = UUID.randomUUID();
+        older.readings.enter(reader, older, 1, false);
+        older.deadSlain = true;
+        // A real loss leaves the requirement in place even when nobody carries the heirloom.
+        h.assertTrue(DelveQuests.start(interior, restPlan, restLayout, player) == older
+                && older.hasPrize() && older.open(), "a missing item waived the quest");
+        var unstocked = new DelvePlanned(restPlan.delve(), 0, 0, restPlan.names(), restPlan.lines(),
+                restPlan.risen(), List.of());
+        Quest fixed = DelveQuests.start(interior, unstocked, restLayout, player);
+        h.assertTrue(!fixed.hasPrize() && fixed.startedDay == older.startedDay && fixed.deadSlain()
+                && fixed.readings.enter(reader, fixed, 1, true) == 0, "legacy repair lost a witness or changed the day");
+        h.assertTrue(!DelveQuests.stepRoom(interior, player, older, 3)
+                && DelveQuests.stepRoom(interior, player, fixed, 3), "stale or impossible prize settled");
+        h.assertTrue(DelveQuests.start(interior, restPlan, restLayout, player) == fixed
+                && fixed.road() == Road.PLUNDER, "the new plan reopened a settled road");
         forget.run();
         h.succeed();
     }
@@ -94,7 +142,7 @@ public final class DelveQuestGameTest {
         UUID a = UUID.randomUUID(), b = UUID.randomUUID();
         DelveQuestData saved = new DelveQuestData();
         Quest q = saved.put(new Quest(SITE_REST, 0, 1, 2, 3, "The Ford", "Ulf", "the flood",
-                "The quay fell", "Hrolf", Restless.Wrath.UNEASY, -1, "", 4));
+                "The quay fell", "Hrolf", Restless.Wrath.UNEASY, 9201, "", 4));
         h.assertTrue(q.readings.enter(a, q, 1, false) == DelveReadings.STORY, "first account");
         h.assertTrue(q.readings.enter(a, q, 1, true) == 0, "one account on returning");
         h.assertTrue(q.readings.enter(b, q, 1, false) == DelveReadings.STORY, "the other reader");
@@ -105,10 +153,14 @@ public final class DelveQuestGameTest {
         UUID third = UUID.randomUUID();
         q.deadSlain = true;
         h.assertTrue(q.readings.enter(third, q, 2, true) == DelveReadings.PENDING, "interim silence, never a kin offer");
+        h.assertTrue(q.readings.enter(a, q, 3, false) == DelveReadings.HOARD, "the first reader learns the prize");
         Quest pending = DelveQuestData.load(saved.save(new CompoundTag(), h.getLevel().registryAccess()),
                 h.getLevel().registryAccess()).of(SITE_REST).orElseThrow();
         h.assertTrue(pending.readings.enter(third, pending, 2, true) == 0, "interim visit survives reload");
+        h.assertTrue(pending.readings.enter(a, pending, 3, true) == 0, "prize hint survives reload");
+        h.assertTrue(pending.readings.enter(b, pending, 3, false) == DelveReadings.HOARD, "private hint");
         pending.road = Road.PLUNDER;
+        h.assertTrue(pending.readings.enter(third, pending, 3, true) == 0, "no stale offer after settlement");
         pending.deed = Deed.Kind.SITE_PLUNDERED;
         h.assertTrue(pending.readings.enter(third, pending, 2, true) == DelveReadings.AFTER, "learn the actual outcome");
         h.assertTrue(pending.readings.enter(third, pending, 2, true) == 0, "outcome shown once");
@@ -131,9 +183,15 @@ public final class DelveQuestGameTest {
         h.succeed();
     }
 
+    private static Quest earlier(int site, long day) {
+        return new Quest(site, 0, 1, 2, 3, "The Ford", "Ulf", "the flood", "The quay fell", "Hrolf",
+                Restless.Wrath.UNEASY, 9201, "", day);
+    }
+
     private static DelvePlanned crypt(int site) {
         Ref.PersonRef hrolf = new Ref.PersonRef(new Ids.PersonId(9101));
         Ref.ArtifactRef blade = new Ref.ArtifactRef(new Ids.ArtifactId(9201));
+        Delve.Content.Lost lost = new Delve.Content.Lost(blade, 3L);
         Delve.Content.Grave grave = new Delve.Content.Grave(hrolf, Death.WAR, 2L);
         List<Delve.Room> rooms = List.of(
                 new Delve.Room(0, Delve.Room.Kind.THRESHOLD, 0, Delve.Room.Size.MEDIUM,
@@ -142,7 +200,7 @@ public final class DelveQuestGameTest {
                         List.of(new Delve.Content.Telling(List.of(1L, 2L)))),
                 new Delve.Room(2, Delve.Room.Kind.BURIAL, 2, Delve.Room.Size.MEDIUM, List.of(grave)),
                 new Delve.Room(3, Delve.Room.Kind.HOARD, 3, Delve.Room.Size.SMALL,
-                        List.of(new Delve.Content.Lost(blade, 3L))));
+                        List.of(lost)));
         Delve d = new Delve(new Ref.SiteRef(new Ids.SiteId(site)), Site.Kind.TOMB, Delve.Shell.CRYPT,
                 new Ids.CultureId("hollowed"), Delve.Decay.OLD, 60, new ActBand(1, 3), rooms,
                 List.of(new Delve.Passage(0, 1), new Delve.Passage(1, 2), new Delve.Passage(2, 3)));
@@ -151,6 +209,7 @@ public final class DelveQuestGameTest {
         return new DelvePlanned(d, 0, 0,
                 Map.of(9101L, "Hrolf"),
                 Map.of(1L, "The keep fell in the winter sack", 2L, "Hrolf fell defending the undercroft"),
-                risen, List.of());
+                risen, List.of(new Goods.Good(lost, Goods.Kind.HEIRLOOM, new Ids.CultureId("hollowed"),
+                        Optional.empty(), false, 1, Optional.of(new Goods.Heirloom(blade, Artifact.Form.BLADE, "iron")))));
     }
 }

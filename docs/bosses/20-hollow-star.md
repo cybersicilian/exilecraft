@@ -374,8 +374,10 @@ compiled or played):**
 - **Phase 3's dark** (`HollowDark`): the light is inhaled at tick 180 of the Opening and the dark falls at 240. Sight
   is a synced number (40 blocks, down 2 per delivery to 12; Starless starts lower and gives 6 back per delivery) that
   the client turns into fog (`HollowStarClient`). The Starless phase (Dissonant, hoard at a tenth) is phase 4.
-- **Gear** (`HollowGear`, item tags `exile_frontier:hollow_star/draw_boots|heat_lining|grounding|glare_lens`, or the
-  item's name until the pack fills them): Tensium boots halve the Draw, a Pyrrhium lining halves Glassfall, grounding
+- **Gear** (`HollowGear`). Check the equipment preview before swapping. A plus, minus or equals
+  sign shows protection gained, lost or kept. Only items in their natural armour slot count.
+  The gear tags and fitted modifiers share one test. A second lining adds no reduction and
+  ignition still lasts three seconds. Tensium boots halve the Draw, a Pyrrhium lining halves direct Glassfall damage, grounding
   halves Arc Chain, a Prismium lens cuts the dazzle from 60 ticks to 20. The dazzle is its own white overlay now
   (`HollowNet.Dazzle`), not blindness.
 - **Hollow motes** (`HollowMoteEntity`): pairs every 400 ticks from phase 2 (cap 2/4/6 by players), drifting to the

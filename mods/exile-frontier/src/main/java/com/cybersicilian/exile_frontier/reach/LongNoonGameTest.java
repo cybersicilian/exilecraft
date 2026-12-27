@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_frontier.reach;
 
 import com.cybersicilian.exile_frontier.ExileFrontier;
+import com.cybersicilian.exile_core.api.MockPlayers;
 import com.cybersicilian.exile_core.power.beam.BeamOptics;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -25,6 +26,41 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @PrefixGameTestTemplate(false)
 public final class LongNoonGameTest {
     private LongNoonGameTest() {}
+
+    @GameTest(template = "empty", templateNamespace = "exile_core", batch = "noon_follow")
+    public static void visitorsReadOneCollectorPulse(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        var at = new BlockPos(1, 1, 1);
+        h.setBlock(at, Blocks.BEACON);
+        BlockPos source = h.absolutePos(at);
+        var first = MockPlayers.join(h, "noon_first");
+        var second = MockPlayers.join(h, "noon_second");
+        try {
+            var visited = new HashMap<BlockPos, NoonBeam.Pulse>();
+            var sent = new NoonBeam.Pulse(777, NoonBeam.Stop.SENT, source.east(5));
+            visited.put(source, sent);
+            for (var reader : java.util.List.of(first, second)) {
+                reader.moveTo(net.minecraft.world.phys.Vec3.atBottomCenterOf(source.east(19)));
+                h.assertTrue(NoonWatch.toggle(reader, source, Blocks.BEACON)
+                        && NoonWatch.tick(reader, level, visited) == sent, "reader lost the existing pulse");
+            }
+            var cold = new HashMap<BlockPos, NoonBeam.Pulse>();
+            var initial = NoonWatch.tick(second, level, cold);
+            h.assertTrue(initial != null && cold.size() == 1 && cold.get(source) == initial
+                    && NoonWatch.tick(first, level, cold) == initial && cold.size() == 1,
+                    "two visitors ran the same collector twice on the first cycle");
+            h.assertTrue(!NoonWatch.toggle(first, source, Blocks.BEACON)
+                    && NoonWatch.tick(first, level, visited) == null
+                    && NoonWatch.tick(second, level, visited) == sent && visited.size() == 1,
+                    "one reader changed the other reader or supplied a second pulse");
+            h.setBlock(at, Blocks.AIR);
+            h.assertTrue(NoonWatch.tick(second, level, visited) == null, "removed collector kept a pulse");
+        } finally {
+            MockPlayers.leave(second);
+            MockPlayers.leave(first);
+        }
+        h.succeed();
+    }
 
     @GameTest(template = "empty")
     public static void longNoonRuleHallAndFaunaExist(GameTestHelper h) {
@@ -143,6 +179,36 @@ public final class LongNoonGameTest {
             return 7;
         });
         h.assertTrue(direct == 7 && ports.equals(Set.of(Direction.WEST)), "a partial receipt closes every other port");
+        // A player following this route walks beyond the ordinary sixteen-block collector scan.
+        path.clear();
+        path.put(at, state);
+        for (int i = 1; i <= 16; i++) {
+            path.put(at.east(i), Blocks.AIR.defaultBlockState());
+            path.put(at.east(16).south(i), Blocks.AIR.defaultBlockState());
+        }
+        path.put(at.east(16), state.setValue(BlockStateProperties.FACING, Direction.SOUTH));
+        path.put(at.east(16).south(16), state);
+        for (int i = 17; i < 24; i++) path.put(at.east(i).south(16), Blocks.AIR.defaultBlockState());
+        BlockPos sink = at.east(24).south(16);
+        path.put(sink, Blocks.STONE.defaultBlockState());
+        int[] writes = {0};
+        var lit = NoonBeam.trace(at, path::get, (pos, face, fe) -> {
+            h.assertTrue(pos.equals(sink) && face == Direction.WEST, "wrong receiver or face");
+            writes[0]++;
+            return fe;
+        });
+        h.assertTrue(lit.stop() == NoonBeam.Stop.SENT && lit.at().equals(sink)
+                && lit.sent() == LongNoonRule.NOON_BEAM_FE && writes[0] == 1, "a receipt spent the pulse twice");
+        var dark = NoonBeam.trace(at, path::get, (pos, face, fe) -> 0);
+        h.assertTrue(dark.at().equals(sink) && dark.stop() == NoonBeam.Stop.BLOCKED && dark.sent() == 0,
+                "closed receiver was credited");
+        path.remove(at.east(16).south(4));
+        var asleep = NoonBeam.trace(at, path::get, (pos, face, fe) -> { throw new AssertionError("skipped dark cell"); });
+        h.assertTrue(asleep.stop() == NoonBeam.Stop.UNLOADED && asleep.at().equals(at.east(16).south(4)),
+                "missing segment not identified");
+        path.put(at.east(16), state.setValue(BlockStateProperties.FACING, Direction.WEST));
+        var loop = NoonBeam.trace(at, path::get, (pos, face, fe) -> fe);
+        h.assertTrue(loop.stop() == NoonBeam.Stop.LOOP && loop.sent() == 0, "back turn reported a receipt");
         h.succeed();
     }
 }

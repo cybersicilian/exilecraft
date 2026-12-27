@@ -15,7 +15,10 @@ import net.minecraft.world.level.block.state.BlockState;
  * A reader returns null for unloaded terrain. It never needs to search for a receiver beyond a solid obstruction.
  */
 final class NoonBeam {
-    private static final int RANGE = 16;
+    static final int RANGE = 16;
+    enum Stop { SENT, SHADE, UNLOADED, RANGE, LOOP, BLOCKED, IDLE }
+    record Pulse(int sent, Stop stop, BlockPos at) {}
+    private BlockPos last;
     private final BlockPos source;
     private final Function<BlockPos, BlockState> read;
     private final Receiver receiver;
@@ -36,12 +39,17 @@ final class NoonBeam {
     }
 
     static int route(BlockPos source, Function<BlockPos, BlockState> read, Receiver receiver) {
+        return trace(source, read, receiver).sent();
+    }
+
+    /** One traversal. Observing a receipt cannot cause a second delivery or simulate a machine write. */
+    static Pulse trace(BlockPos source, Function<BlockPos, BlockState> read, Receiver receiver) {
         BlockState start = read.apply(source);
-        if (start == null || !LongNoonRule.isMirror(start)) return 0;
+        if (start == null || !LongNoonRule.isMirror(start)) return new Pulse(0, Stop.UNLOADED, source);
         NoonBeam pulse = new NoonBeam(source, read, receiver);
         if (start.is(BeamOptics.MIRRORS)) {
             Direction face = BeamOptics.face(start);
-            if (face != null) pulse.ray(face);
+            return face == null ? new Pulse(0, Stop.BLOCKED, source) : pulse.ray(face);
         } else {
             // Keep the original priority of local machines over longer horizontal runs.
             for (Direction dir : Direction.values()) {
@@ -57,7 +65,13 @@ final class NoonBeam {
                 pulse.ray(dir);
             }
         }
-        return LongNoonRule.NOON_BEAM_FE - pulse.left;
+        // An undirected collector may have many dark faces. Never blame an arbitrary final ray.
+        return pulse.result(Stop.IDLE, source);
+    }
+
+    private Pulse result(Stop reason, BlockPos at) {
+        return last == null ? new Pulse(0, reason, at)
+                : new Pulse(LongNoonRule.NOON_BEAM_FE - left, Stop.SENT, last);
     }
 
     private static boolean passes(BlockState state) {
@@ -70,27 +84,31 @@ final class NoonBeam {
         if (received > 0) {
             served.add(at);
             left -= received;
+            last = at.immutable();
         }
     }
 
-    private void ray(Direction dir) {
+    private Pulse ray(Direction dir) {
         BlockPos at = source;
         Set<BlockPos> turns = new HashSet<>();
         for (int step = 0; step < RANGE; step++) {
             at = at.relative(dir);
-            if (at.equals(source)) return;
+            if (at.equals(source)) return result(Stop.LOOP, at);
             BlockState state = read.apply(at);
-            if (state == null) return;
+            if (state == null) return result(Stop.UNLOADED, at);
             if (state.is(BeamOptics.MIRRORS)) {
-                if (turns.size() == LaserPower.MAX_MIRROR_HOPS || !turns.add(at)) return;
+                if (!turns.add(at)) return result(Stop.LOOP, at);
+                if (turns.size() > LaserPower.MAX_MIRROR_HOPS) return result(Stop.RANGE, at);
                 Direction out = BeamOptics.face(state);
-                if (out == null || out == dir.getOpposite()) return;
+                if (out == null) return result(Stop.BLOCKED, at);
+                if (out == dir.getOpposite()) return result(Stop.LOOP, at);
                 dir = out;
                 step = -1;
             } else if (!passes(state)) {
                 offer(at, dir.getOpposite());
-                return;
+                return result(Stop.BLOCKED, at);
             }
         }
+        return result(Stop.RANGE, at);
     }
 }

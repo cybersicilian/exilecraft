@@ -44,6 +44,7 @@ public final class DelveQuestData extends SavedData {
 
         // Retain the original site summary for saves and quest inspection. It never proves who read a line.
         final DelveReadings readings = new DelveReadings();
+        @Nullable DelvePlanned checkedPlan; // local to this load, never saved
         boolean thresholdSeen;
         boolean storySeen;
         boolean burialSeen;
@@ -68,6 +69,18 @@ public final class DelveQuestData extends SavedData {
             this.prizeArtifact = prizeArtifact;
             this.kinHouse = kinHouse;
             this.startedDay = startedDay;
+        }
+
+        Quest withPrize(int room, int artifact) {
+            if (!open() || (hoardRoom == room && prizeArtifact == artifact)) return this;
+            Quest next = new Quest(site, thresholdRoom, storyRoom, burialRoom, room, siteName, keeper,
+                    scarLine, storyLine, deadName, wrath, artifact, kinHouse, startedDay);
+            next.thresholdSeen = thresholdSeen;
+            next.storySeen = storySeen;
+            next.burialSeen = burialSeen;
+            next.deadSlain = deadSlain;
+            readings.copyWithoutHoard(next.readings);
+            return next;
         }
 
         public boolean hasPrize() { return prizeArtifact >= 0 && hoardRoom >= 0; }
@@ -163,7 +176,7 @@ public final class DelveQuestData extends SavedData {
                     t.getString("storyLine"),
                     t.getString("deadName"),
                     wrath,
-                    t.getInt("prizeArtifact"),
+                    t.contains("prizeArtifact", Tag.TAG_INT) ? t.getInt("prizeArtifact") : -1,
                     t.getString("kinHouse"),
                     t.getLong("startedDay"));
             q.readings.load(t.getList("readings", Tag.TAG_COMPOUND)); // absent on old sites

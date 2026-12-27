@@ -7,6 +7,7 @@ import com.cybersicilian.exile_core.world.LoadedBlockGrid;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -108,13 +109,17 @@ public class RiftBlock extends Block {
             if (player.isSpectator() || !player.mayBuild() || !state.equals(server.getBlockState(pos))) {
                 return ItemInteractionResult.CONSUME;
             }
+            if (hand != InteractionHand.MAIN_HAND) {
+                if (player instanceof ServerPlayer sp) read(sp, RiftAnswer.inspect(server, pos, state, sp), true);
+                return ItemInteractionResult.CONSUME;
+            }
             var way = RiftAnswer.way(server, pos, state);
             if (way == RiftAnswer.Way.WAIT || way == RiftAnswer.Way.HELD) {
                 if (player instanceof ServerPlayer sp) Cue.read(sp, List.of(new RiftAnswer.Reading(way, false).direction()));
                 return ItemInteractionResult.CONSUME;
             }
-            stack.consume(1, player);
-            close(server, pos);
+            if (tryClose(server, pos, state)) stack.consume(1, player);
+            else if (player instanceof ServerPlayer sp) changed(sp);
         }
         return ItemInteractionResult.sidedSuccess(level.isClientSide);
     }
@@ -122,20 +127,34 @@ public class RiftBlock extends Block {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,
             BlockHitResult hit) {
-        if (!player.getMainHandItem().isEmpty() || !player.getOffhandItem().isEmpty() || player.isSpectator()) {
+        boolean carried = player.getOffhandItem().is(SEALS);
+        if (!player.getMainHandItem().isEmpty() || (!carried && !player.getOffhandItem().isEmpty()) || player.isSpectator()) {
             return InteractionResult.PASS;
         }
         if (level instanceof ServerLevel server && player instanceof ServerPlayer sp) {
             if (!state.equals(server.getBlockState(pos))) return InteractionResult.CONSUME;
             RiftAnswer.Reading answer = RiftAnswer.inspect(server, pos, state, sp);
-            if (answer.ready() && player.isShiftKeyDown() && player.mayBuild()) {
-                close(server, pos);
-                Cue.done(server, pos);
+            if (!carried && answer.ready() && player.isShiftKeyDown() && player.mayBuild()) {
+                if (tryClose(server, pos, state)) Cue.done(server, pos);
+                else changed(sp);
             } else {
-                Cue.read(sp, List.of(answer.direction()));
+                read(sp, answer, carried);
             }
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
+    }
+
+    private static void read(ServerPlayer player, RiftAnswer.Reading answer, boolean carried) {
+        if (answer.focus() != null) Cue.mark(player, answer.focus());
+        if (carried && answer.way() != RiftAnswer.Way.HELD && answer.way() != RiftAnswer.Way.WAIT) {
+            Cue.read(player, List.of(answer.direction(), Component.translatable("exile_frontier.rift.hand")));
+        } else {
+            Cue.read(player, List.of(answer.direction()));
+        }
+    }
+
+    private static void changed(ServerPlayer player) {
+        Cue.read(player, List.of(Component.translatable("exile_frontier.rift.changed")));
     }
 
     /**
@@ -159,7 +178,15 @@ public class RiftBlock extends Block {
 
     /** Closes the rift at {@code pos}: the rift goes, its matter within {@link #SPILL} blocks turns to scar. */
     public static void close(ServerLevel level, BlockPos pos) {
-        level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
+        if (LoadedBlockGrid.ready(level, pos)) tryClose(level, pos, level.getBlockState(pos));
+    }
+
+    static boolean tryClose(ServerLevel level, BlockPos pos, BlockState expected) {
+        if (!(expected.getBlock() instanceof RiftBlock) || !rimLoaded(level, pos)
+                || !expected.equals(level.getBlockState(pos))
+                || (!expected.getValue(BRIEF) && anchored(level, pos))
+                || !level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState())
+                || !level.getBlockState(pos).isAir()) return false;
         RiftFinds.closed(level, pos);
         BlockState scar = RiftRegistry.RIFT_SCAR.get().defaultBlockState();
         for (BlockPos p : BlockPos.betweenClosed(pos.offset(-SPILL, -SPILL_DEPTH, -SPILL), pos.offset(SPILL, 2, SPILL))) {
@@ -169,6 +196,7 @@ public class RiftBlock extends Block {
         }
         level.playSound(null, pos, SoundEvents.RESPAWN_ANCHOR_DEPLETE.value(), SoundSource.BLOCKS, 1.0f, 0.6f);
         level.sendParticles(ParticleTypes.REVERSE_PORTAL, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 32, 0.3, 0.6, 0.3, 0.05);
+        return true;
     }
 
     /** A complete loaded footprint before closing. Never load a neighbour just to look for an anchor or spill. */

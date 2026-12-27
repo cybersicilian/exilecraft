@@ -2,6 +2,7 @@ package com.cybersicilian.exile_commons.world;
 
 import com.cybersicilian.exile_commons.economy.EconomyData;
 import com.cybersicilian.exile_core.api.ExileServices;
+import com.cybersicilian.exile_core.world.LoadedBlockGrid;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
@@ -31,17 +32,14 @@ import net.minecraft.world.item.ItemStack;
  *   builders for its works, by a thief, by a fire. Either way the town no longer has them.</li>
  * </ol>
  *
- * Nothing here runs for a town nobody is near: its books carry on alone, and the next look starts from what stands.
- * The last look is kept in memory only, so a restart begins a fresh one rather than counting a loss.
+ * The town saves expected shelf counts next to its books. When some shelves might be out of view,
+ * both deductions and replenishment wait. Ordinary trade, freight and the daily economy still run.
  */
 @net.neoforged.fml.common.EventBusSubscriber(modid = com.cybersicilian.exile_commons.ExileCommons.MOD_ID)
 public final class StoreKeeping {
     /** Most of one good, and of all goods, carried out per look. */
     static final int CARRY = 16, CARRY_ALL = 64;
 
-    /** What each town's stores held at the last look, by good, and what its own trade moved since. */
-    private static final Map<UUID, Map<String, Long>> LAST = new ConcurrentHashMap<>();
-    private static final Map<UUID, Map<String, Long>> MOVED = new ConcurrentHashMap<>();
     /** Towns whose last look had goods to carry out and no room for them (#3340: growth then raises a storehouse). */
     private static final java.util.Set<UUID> FULL = ConcurrentHashMap.newKeySet();
 
@@ -49,33 +47,30 @@ public final class StoreKeeping {
     }
 
     /** The town's own trade moved {@code count} of a stack's good in (+) or out (-) of its stores ({@link TownStock}). */
-    static void moved(SettlementData.Town town, ItemStack stack, long count) {
+    static void moved(ServerLevel level, SettlementData.Town town, ItemStack stack, long count) {
         if (count == 0 || stack.isEmpty()) return;
-        EconomyData.commodityFor(stack).ifPresent(c -> moved(town, c.id(), count));
+        EconomyData.commodityFor(stack).ifPresent(c -> moved(level, town, c.id(), count));
     }
 
-    static void moved(SettlementData.Town town, String good, long count) {
+    static void moved(ServerLevel level, SettlementData.Town town, String good, long count) {
         if (count == 0) return;
-        MOVED.computeIfAbsent(town.settlement.id, k -> new ConcurrentHashMap<>()).merge(good, count, Long::sum);
+        town.shelves.moved(good, count);
+        SettlementData.get(level.getServer()).setDirty();
     }
 
     /** One look at a loaded town's stores; true when its books changed. */
     public static boolean keep(ServerLevel level, SettlementData.Town town) {
-        if (!level.isLoaded(town.center)) return false;
+        if (!level.isLoaded(town.center)
+                || !LoadedBlockGrid.readyAround(level, town.center, SettlementData.TOWN_RADIUS)) return false;
         UUID id = town.settlement.id;
-        Map<String, Long> held = held(level, town);
-        Map<String, Long> last = LAST.get(id), moved = MOVED.remove(id);
-        boolean changed = false;
-        if (last != null) {
-            for (Map.Entry<String, Long> e : last.entrySet()) {
-                long expected = e.getValue() + (moved == null ? 0 : moved.getOrDefault(e.getKey(), 0L));
-                long gone = expected - held.getOrDefault(e.getKey(), 0L);
-                if (gone <= 0) continue;
-                double books = town.settlement.market.stock(e.getKey());
-                town.settlement.market.setStock(e.getKey(), Math.max(0, books - gone));
-                changed = true;
-            }
-        }
+        var count = held(level, town);
+        if (count.isEmpty()) return false;
+        Map<String, Long> held = count.get();
+        Map<String, Long> lost = town.shelves.reconcile(held);
+        lost.forEach((good, units) -> {
+            double books = town.settlement.market.stock(good);
+            town.settlement.market.setStock(good, Math.max(0, books - units));
+        });
         int carried = 0;
         boolean full = false;
         for (Map.Entry<String, Double> e : town.settlement.market.stockView().entrySet()) {
@@ -91,13 +86,12 @@ public final class StoreKeeping {
             // A partial insertion also means this good has run out of usable storage.
             if (!rest.isEmpty()) full = true;
             if (put <= 0) continue;
-            held.merge(e.getKey(), (long) put, Long::sum);
+            town.shelves.moved(e.getKey(), put);
             carried += put;
         }
-        LAST.put(id, held);
         if (full) FULL.add(id);
         else FULL.remove(id);
-        return changed;
+        return !lost.isEmpty();
     }
 
     /** Whether the town's last look found its stores too full for its books' goods. */
@@ -106,16 +100,13 @@ public final class StoreKeeping {
     }
 
     /** What the town's stores hold, by good. */
-    static Map<String, Long> held(ServerLevel level, SettlementData.Town town) {
+    static Optional<Map<String, Long>> held(ServerLevel level, SettlementData.Town town) {
         Map<String, Long> held = new HashMap<>();
-        int r = SettlementData.TOWN_RADIUS;
-        BlockPos min = new BlockPos(town.center.getX() - r, level.getMinBuildHeight(), town.center.getZ() - r);
-        BlockPos max = new BlockPos(town.center.getX() + r, level.getMaxBuildHeight() - 1, town.center.getZ() + r);
-        ExileServices.stockpiles().contents(level, min, max).forEach((id, count) -> {
-            ItemStack stack = new ItemStack(BuiltInRegistries.ITEM.get(id));
-            EconomyData.commodityFor(stack).ifPresent(c -> held.merge(c.id(), count, Long::sum));
-        });
-        return held;
+        // The same item can be meat or stores. Classify the marked cut before combining lots.
+        BlockPos min = TownStock.min(level, town), max = TownStock.max(level, town);
+        boolean available = ExileServices.stockpiles().visitFixed(level, min, max, (stack, count) ->
+                EconomyData.commodityFor(stack).ifPresent(c -> held.merge(c.id(), count, Long::sum)));
+        return available ? Optional.of(held) : Optional.empty();
     }
 
     /** The item a good is set down as: the first in its tag. */
@@ -125,16 +116,14 @@ public final class StoreKeeping {
         return BuiltInRegistries.ITEM.getTag(tag.get()).flatMap(t -> t.stream().findFirst()).map(Holder::value);
     }
 
-    /** Forgets every town's last look when the server stops, so the next world starts fresh. */
+    /** The last capacity signal is local to the running server. */
     @net.neoforged.bus.api.SubscribeEvent
     public static void onStopped(net.neoforged.neoforge.event.server.ServerStoppedEvent e) {
         forget();
     }
 
-    /** Forgets every town's last look. */
+    /** Clear transient capacity signals. The next town reads its own saved counts. */
     public static void forget() {
-        LAST.clear();
-        MOVED.clear();
         FULL.clear();
     }
 }

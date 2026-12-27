@@ -85,7 +85,7 @@
             {"from": "exile_core:alchemy", "via": "host", "what": "brews stacked on the shelf and stood on surfaces (#686)"}
           ]},
         "stockpiles": {"name": "Stockpiles", "pillar": "store", "act": 0,
-          "role": "Act 0-1 storage: marked piles in the world that settlements and recipes can read, before any chest network.",
+          "role": "Act 0-1 storage: marked piles in the world that settlements and recipes can read, before any chest network. Settlement counts and trades use fixed public stores across the full height of the town. Packs, portable contents, personal yards and remote links stay outside the count (#3091).",
           "takes": [
             {"from": "exile_core:home", "via": "hook", "what": "piles inside a home's bounds"},
             {"from": "bloomingnature:biomes", "via": "part", "what": "a crate from each Blooming Nature wood's planks (#1025)", "items": ["bloomingnature:aspen_planks", "exile_core:aspen_crate"]},
@@ -263,7 +263,7 @@
       "name": "Exile Commons",
       "subsystems": {
         "towns": {"name": "Settlements and townspeople", "pillar": "settle", "act": 1,
-          "role": "Towns with needs, moods and jobs grow from the rooms players build; townspeople are the pack's villagers. A generated town's Town Ledger stands in a Town Hall room of its own, beside its hall. A carrier can select one order at the named recipient, store a partial load and collect the quoted wage on completion (#3091).",
+          "role": "Towns with needs, moods and jobs grow from the rooms players build; townspeople are the pack's villagers. A generated town's Town Ledger stands in a Town Hall room of its own, beside its hall. A carrier can select one order at the named recipient, store a partial load and collect the quoted wage on completion (#3091). A new delivery is counted immediately. Unknown shelves stay reserved across restarts. A buyer may still draw on the workshop (#3091).",
           "takes": [
             {"from": "exile_core:home", "via": "hook", "what": "rooms"},
             {"from": "exile_core:stockpiles", "via": "hook", "what": "the town's stores"},
@@ -305,7 +305,7 @@
       "name": "Exile Frontier",
       "subsystems": {
         "bosses": {"name": "Act bosses", "pillar": "fight", "act": 1,
-          "role": "The summoned bosses that open each act (Tolling Ring, Splinter Matriarch, Mossback Engine, Foundry Keeper, Slag Regent): their drops are the act's keystone materials.",
+          "role": "The summoned bosses that open each act (Tolling Ring, Splinter Matriarch, Mossback Engine, Foundry Keeper, Slag Regent): their drops are the act's keystone materials. Hundredcar pins show two stages of wear apart from exposure and tail length. A fitting preview compares the natural armour slot before a Hollow Star fight (#3078, #3200).",
           "takes": [
             {"from": "exile_frontier:foundry", "via": "place", "what": "boss halls"},
             {"from": "exile_tinkers:modifiers", "via": "gate", "what": "gear good enough to win"}
@@ -360,13 +360,13 @@
             {"from": "exile_core:taxonomy", "via": "hook", "what": "a page's scientific name, kin and weaknesses come from the Systema"}
           ]},
         "reach_gates": {"name": "The Reach doors: a rift held open by the Rift Stabilizer", "pillar": "power", "act": 10,
-          "role": "Each Reach is entered through a rift that a formed Rift Stabilizer holds open on a laser's beam (exile_frontier:rift_stabilizer, #2378); the Reach's own rule (rotation only, free heat, current from the sky, power as light) is what proves its tech line. The four mega-multiblock gates were dropped in the redraft (#2286; #461 to #463 closed unbuilt). The Stellar Cannon is charged by its own four chargers (#1962).",
+          "role": "Each Reach is entered through a rift that a formed Rift Stabilizer holds open on a laser's beam (exile_frontier:rift_stabilizer, #2378); the Reach's own rule (rotation only, free heat, current from the sky, power as light) is what proves its tech line. The four mega-multiblock gates were dropped in the redraft (#2286; #461 to #463 closed unbuilt). The Stellar Cannon is charged by its own four chargers (#1962). Check footing before departure and return. Inspect a partial seal for the nearest missing condition. Keep the shard in the off hand to inspect safely (#2377, #3641).",
           "gap": "#3450: landed, never compiled or seen in play",
           "takes": [
             {"from": "oritech:machines", "via": "power", "what": "an Enderic Laser's beam on the stabilizer's port: a minute of one laser a crossing"}
           ]},
         "reaches": {"name": "The four Reaches: the Stillwork, the Glassmelt, the Strikefields and the Long Noon", "pillar": "explore", "act": 10,
-          "role": "Four flat, bounded dimensions played in any order, each with one rule for how a base works, its exotic (Tensium, Pyrrhium, Fulgurium, Prismium) and a keeper that drops a key (acts/act-10-reaches.md).",
+          "role": "Four flat, bounded dimensions played in any order, each with one rule for how a base works, its exotic (Tensium, Pyrrhium, Fulgurium, Prismium) and a keeper that drops a key (acts/act-10-reaches.md). Follow one Long Noon collector with an amethyst shard and read its latest pulse at the receiver (#3300).",
           "gap": "#3450: landed, never compiled or seen in play",
           "takes": [
             {"from": "exile_frontier:reach_gates", "via": "gate", "what": "each Reach opens on a stabilized rift"},
@@ -387,7 +387,7 @@
       "name": "Exile Legends",
       "subsystems": {
         "chronicle": {"name": "Chronicle, memorials, the Founding Record", "pillar": "settle", "act": 0,
-          "role": "What happened is written down: boss kills, deaths, place names, memorial stones; authored lore bound to real sites.",
+          "role": "What happened is written down: boss kills, deaths, place names, memorial stones; authored lore bound to real sites. After combat, each explorer may read the missing prize. One person carrying the right heirloom in its room settles a single deed for the party (#2391).",
           "leaf": "A record.",
           "takes": [
             {"from": "exile_frontier:bosses", "via": "hook", "what": "boss kills"}

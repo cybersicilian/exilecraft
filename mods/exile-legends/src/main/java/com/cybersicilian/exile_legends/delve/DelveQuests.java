@@ -84,10 +84,28 @@ public final class DelveQuests {
     public static Quest start(ServerLevel interior, DelvePlanned planned, DelveLayout layout, @Nullable ServerPlayer entrant) {
         MinecraftServer server = interior.getServer();
         DelveQuestData data = DelveQuestData.get(server);
-        Optional<Quest> existing = data.of(planned.site());
-        if (existing.isPresent()) return existing.get();
-
+        Quest prior = data.of(planned.site()).orElse(null);
+        if (prior != null) {
+            // The physical rooms can lag a new world plan while players are inside. Never recast a settled
+            // site, assign a new duty to a prize-free quest or use the current contents of an opened chest.
+            if (!stillOpen(data, prior, day(server)) || !prior.hasPrize() || prior.checkedPlan == planned
+                    || DelveData.get(server).behind(prior.site).isPresent()) return prior;
+        }
         Delve delve = planned.delve();
+        int retained = prior == null ? -1 : prior.prizeArtifact;
+        Optional<Content.Lost> lost = delve.contents().stream()
+                .filter(Content.Lost.class::isInstance)
+                .map(Content.Lost.class::cast)
+                .filter(l -> delve.holding(l).filter(room -> layout.box(room.id()).isPresent()).isPresent())
+                .filter(l -> DelveGoods.plannedPrize(server, planned, l, retained))
+                .min(java.util.Comparator.comparingInt(l -> l.artifact().id().v() == retained ? 0 : 1));
+        int hoardRoom = lost.flatMap(delve::holding).map(Room::id).orElse(firstRoom(delve, Room.Kind.HOARD));
+        int prizeArtifact = lost.map(l -> l.artifact().id().v()).orElse(-1);
+        if (prior != null) {
+            Quest next = prior.withPrize(hoardRoom, prizeArtifact);
+            next.checkedPlan = planned;
+            return next == prior ? prior : data.put(next);
+        }
         Optional<SiteAccount> account = RealmData.siteAccount(server, planned.site());
         int thresholdRoom = firstRoom(delve, Room.Kind.THRESHOLD);
         int storyRoom = firstRoom(delve, Room.Kind.STORY);
@@ -96,12 +114,6 @@ public final class DelveQuests {
                 .or(() -> planned.risen().stream().findFirst());
         int burialRoom = lead.map(Restless.Risen::room).orElse(firstRoom(delve, Room.Kind.BURIAL));
 
-        Optional<Content.Lost> lost = delve.contents().stream()
-                .filter(Content.Lost.class::isInstance)
-                .map(Content.Lost.class::cast)
-                .findFirst();
-        int hoardRoom = lost.flatMap(delve::holding).map(Room::id).orElse(firstRoom(delve, Room.Kind.HOARD));
-        int prizeArtifact = lost.map(l -> l.artifact().id().v()).orElse(-1);
 
         String siteName = account.map(SiteAccount::name).filter(s -> !s.isBlank())
                 .orElseGet(() -> titleCase(delve.shell().name()));
@@ -126,25 +138,34 @@ public final class DelveQuests {
                 .orElseGet(() -> account.flatMap(a -> a.dead().stream().findFirst()).orElse("the restless dead"));
         Restless.Wrath wrath = lead.map(Restless.Risen::wrath).orElse(Restless.Wrath.RESTLESS);
         String kinHouse = account.flatMap(SiteAccount::house).orElse("");
-        long day = server.overworld().getDayTime() / 24000L;
+        long day = day(server);
 
         Quest q = new Quest(planned.site(), thresholdRoom, storyRoom, burialRoom, hoardRoom,
                 siteName, keeper, scarLine, storyLine, deadName, wrath, prizeArtifact, kinHouse, day);
         // Only rooms actually present in the layout can be entered; skip absent optional story beat so progression never stalls.
         if (storyRoom < 0 || layout.box(storyRoom).isEmpty()) q.storySeen = true;
+        q.checkedPlan = planned;
         return data.put(q);
+    }
+
+    private static long day(MinecraftServer server) {
+        return server.overworld().getDayTime() / 24000L;
+    }
+
+    /** The sweep can be nine ticks away, including just after a reload or a daylight change. */
+    static boolean stillOpen(DelveQuestData data, Quest q, long today) {
+        if (q.open() && today - q.startedDay >= LAPSE_DAYS) {
+            q.road = Road.LAPSED;
+            data.markChanged();
+        }
+        return q.open();
     }
 
     private static void tick(ServerLevel interior) {
         MinecraftServer server = interior.getServer();
-        long today = server.overworld().getDayTime() / 24000L;
+        long today = day(server);
         DelveQuestData data = DelveQuestData.get(server);
-        for (Quest q : data.all()) {
-            if (q.open() && today - q.startedDay >= LAPSE_DAYS) {
-                q.road = Road.LAPSED;
-                data.markChanged();
-            }
-        }
+        for (Quest q : data.all()) stillOpen(data, q, today);
         for (ServerPlayer player : interior.players()) {
             if (!eligible(interior, player)) continue;
             Optional<DelvePlots.InRoom> in = DelvePlots.at(interior, player.blockPosition());
@@ -163,11 +184,22 @@ public final class DelveQuests {
     }
 
     /** Individual readings survive both roads. Only an open site can settle. */
-    static void stepRoom(ServerLevel interior, ServerPlayer player, Quest q, int room) {
-        if (!eligible(interior, player)) return;
+    static boolean stepRoom(ServerLevel interior, ServerPlayer player, Quest q, int room) {
+        if (room < 0 || !eligible(interior, player)) return false;
+        var data = DelveQuestData.get(interior.getServer());
+        if (data.of(q.site).orElse(null) != q) return false;
+        stillOpen(data, q, day(interior.getServer()));
+        // Readings are one-shot. Evidence may arrive later while the player stays in this room.
+        boolean claimed = q.open() && q.deadSlain() && (!q.hasPrize() || (room == q.hoardRoom
+                && DelveGoods.carries(player, q.prizeArtifact)));
+        if (claimed) {
+            q.road = Road.PLUNDER;
+            q.deed = Deed.Kind.SITE_PLUNDERED;
+            Cue.done(interior, player.blockPosition());
+        }
         boolean kin = room == q.burialRoom && q.open() && !q.deadSlain && CharacterTags.test(player, KINSHIP_GATE);
         int fresh = q.readings.enter(Characters.id(player), q, room, kin);
-        if (fresh != 0) {
+        if (fresh != 0 || claimed) {
             List<Component> lines = new ArrayList<>();
             if ((fresh & DelveReadings.SCAR) != 0) {
                 if (q.open()) q.thresholdSeen = true;
@@ -193,13 +225,20 @@ public final class DelveQuests {
                 };
                 lines.add(Component.translatable(key, q.deadName, q.scarLine));
             }
-            DelveQuestData.get(interior.getServer()).markChanged();
+            if ((fresh & DelveReadings.HOARD) != 0) {
+                Component title = RealmData.heirloomTitle(interior.getServer(), q.prizeArtifact)
+                        .<Component>map(Component::literal)
+                        .orElseGet(() -> Component.translatable("exile_legends.delve.hoard.unnamed"));
+                lines.add(Component.translatable("exile_legends.delve.hoard.recover", title));
+            }
+            if (claimed) {
+                String result = q.hasPrize() ? "exile_legends.delve.quest.plundered" : "exile_legends.delve.quest.cleared";
+                lines.add(Component.translatable(result, q.siteName));
+            }
+            data.markChanged();
             Cue.read(player, lines);
         }
-        if (!q.open()) return;
-        if (q.deadSlain && (!q.hasPrize() || room == q.hoardRoom)) {
-            plunder(interior, player, q.site);
-        }
+        return claimed;
     }
 
     /**
@@ -230,8 +269,9 @@ public final class DelveQuests {
         MinecraftServer server = interior.getServer();
         DelveQuestData data = DelveQuestData.get(server);
         Optional<Quest> found = data.of(site);
-        if (found.isEmpty() || !found.get().open()) return false;
+        if (found.isEmpty() || !stillOpen(data, found.get(), day(server))) return false;
         Quest q = found.get();
+        if (q.deadSlain()) return false;
 
         // Calmly lay every walking dead of this delve to rest.
         Optional<BlockPos> origin = DelvePlots.origin(server, site);
@@ -275,7 +315,7 @@ public final class DelveQuests {
         if (!DelveRisings.get(server).isCleared(site, planned.get())) return;
         DelveQuestData data = DelveQuestData.get(server);
         Optional<Quest> found = data.of(site);
-        if (found.isEmpty() || !found.get().open()) return;
+        if (found.isEmpty() || !stillOpen(data, found.get(), day(server))) return;
         Quest q = found.get();
         q.deadSlain = true;
         data.markChanged();
@@ -286,19 +326,13 @@ public final class DelveQuests {
 
     /** Completes road {@code plunder}: records {@link Deed.Kind#SITE_PLUNDERED} once the dead are slain and hoard taken. */
     public static boolean plunder(ServerLevel interior, ServerPlayer player, int site) {
-        if (!eligible(interior, player)) return false;
-        MinecraftServer server = interior.getServer();
-        DelveQuestData data = DelveQuestData.get(server);
-        Optional<Quest> found = data.of(site);
-        if (found.isEmpty() || !found.get().open()) return false;
-        Quest q = found.get();
-        q.deadSlain = true;
-        q.road = Road.PLUNDER;
-        q.deed = Deed.Kind.SITE_PLUNDERED;
-        data.markChanged();
-        Cue.done(interior, player.blockPosition());
-        Cue.read(player, List.of(Component.translatable("exile_legends.delve.quest.plundered", q.siteName)));
-        return true;
+        if (!eligible(interior, player) || !DelvePlots.inside(interior)) return false;
+        var data = DelveQuestData.get(interior.getServer());
+        Quest q = data.of(site).orElse(null);
+        if (q == null || !stillOpen(data, q, day(interior.getServer())) || !q.deadSlain()) return false;
+        return DelvePlots.at(interior, player.blockPosition())
+                .filter(in -> in.site() == site)
+                .map(in -> stepRoom(interior, player, q, in.room())).orElse(false);
     }
 
     private static int firstRoom(Delve delve, Room.Kind kind) {

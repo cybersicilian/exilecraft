@@ -388,7 +388,9 @@ public class HundredcarEntity extends PartedBoss implements GeoEntity, BossLoot.
             return false;
         }
         sparks(level, at, 8);
-        HundredcarRig.sound(level, at, HundredcarRig.S_CLATTER, 0.8F, set.amber(piece, box.index()) ? 1.75F : 0.75F);
+        // Tail length controls the high/low note. Wear only changes its rattle within that band.
+        float note = set.amber(piece, box.index()) ? 1.75F : 0.75F;
+        HundredcarRig.sound(level, at, HundredcarRig.S_CLATTER, 0.8F, note + piece.wear(box.index()) * 0.1F);
         // the pins are a breakable part: a Disjoint tool (Drawsteel) strikes them half again as hard
         events(level, set.hitPins(piece, box.index(), share * Disjoint.on(source), TrainRules.PIN_SHARE, coil));
         return true;
@@ -1226,7 +1228,7 @@ public class HundredcarEntity extends PartedBoss implements GeoEntity, BossLoot.
             states.add(new HundredcarView.PieceState(id, piece.cars(), (byte) (stalled ? Doing.STALLS : piece.doing()).ordinal(),
                     coil, deepFrom, head.x(), head.y(), head.z(),
                     whole ? HundredcarView.PieceState.layout(piece.path()) : new float[0], bits(lens),
-                    HundredcarView.indicators(lids, pins)));
+                    HundredcarView.indicators(lids, pins, piece::wear)));
         }
         PacketDistributor.sendToPlayersTrackingEntity(this, new HundredcarView.Sync(getId(), states));
     }

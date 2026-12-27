@@ -58,14 +58,27 @@ public final class HollowFittingsGameTest {
             h.assertFalse(FrontierCompat.springBoots(player) || FrontierCompat.heatLining(player),
                     "wrong slot or carried gear granted protection");
             player.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
+            player.setItemSlot(EquipmentSlot.CHEST, cap.createStack());
+            h.assertFalse(FrontierCompat.heatLining(player), "a lined helmet is not a chestplate");
+            h.assertTrue(FrontierCompat.compare(player, cap.createStack(), "NONE", "GAIN"),
+                    "a wrong slot counted as a second lining");
+            h.assertTrue(FrontierCompat.compare(player, boots.createStack(), "GAIN", "NONE"),
+                    "missing first pair of soles");
             player.setItemSlot(EquipmentSlot.CHEST, ItemStack.EMPTY);
             player.setItemSlot(EquipmentSlot.FEET, boots.createStack());
             player.setItemSlot(EquipmentSlot.HEAD, cap.createStack());
             h.assertTrue(FrontierCompat.springBoots(player) && FrontierCompat.heatLining(player),
                     "the smith's work did not reach the boss checks");
+            var plain = armour("travelers_helmet").createStack();
+            h.assertTrue(FrontierCompat.compare(player, plain, "NONE", "LOSE"), "last lining loss unreported");
+            h.assertTrue(FrontierCompat.compare(player, cap.createStack(), "NONE", "KEEP"), "same coverage treated as a gain");
+            h.assertTrue(FrontierCompat.compare(player, armour("travelers_boots").createStack(), "LOSE", "NONE"),
+                    "last spring soles loss unreported");
             boots.addModifier(HollowFittings.LINING, 1);
+            h.assertTrue(FrontierCompat.compare(player, boots.createStack(), "KEEP", "SPARE"), "two linings stacked");
             player.setItemSlot(EquipmentSlot.FEET, boots.createStack());
             h.assertTrue(FrontierCompat.heatLining(player), "both linings disappeared");
+            h.assertTrue(FrontierCompat.compare(player, plain, "NONE", "KEEP"), "second lining did not preserve cover");
             player.setItemSlot(EquipmentSlot.HEAD, ItemStack.EMPTY);
             h.assertTrue(FrontierCompat.heatLining(player), "the remaining lining stopped working");
             player.setItemSlot(EquipmentSlot.FEET, ItemStack.EMPTY);

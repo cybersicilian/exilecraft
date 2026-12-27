@@ -6,6 +6,12 @@
     "text": "exile_frontier.reach.return",
     "tooltip": true
   },
+  "noon_reader": {
+    "trigger": "exile_frontier:reach_guide",
+    "match": "noon_reader",
+    "text": "exile_frontier.noon.help",
+    "tooltip": true
+  },
   "reach_window": {
     "trigger": "exile_frontier:reach_guide",
     "match": "window",

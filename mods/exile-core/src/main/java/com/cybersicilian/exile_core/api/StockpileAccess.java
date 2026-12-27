@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.api;
 
 import java.util.Map;
 import java.util.Optional;
+import java.util.function.ObjLongConsumer;
 import java.util.function.Predicate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
@@ -39,6 +40,35 @@ public interface StockpileAccess {
      * Implementations without the distinction decline the transfer and return all items.
      */
     default ItemStack putFixedNear(Level level, BlockPos center, int radius, ItemStack stack, boolean simulate) {
+        return stack;
+    }
+
+    /** Fixed public items in an inclusive box, with variants counted by item id.
+     * Empty Optional means the provider cannot isolate these stores. Never infer a loss in that case. */
+    default Optional<Map<ResourceLocation, Long>> fixedContents(Level level, BlockPos min, BlockPos max) {
+        return Optional.empty();
+    }
+
+    /** Visit each fixed public lot with its components intact, a detached sample and a separate quantity.
+     * False means no census was available. Callers must not mutate storage while visiting. */
+    default boolean visitFixed(Level level, BlockPos min, BlockPos max, ObjLongConsumer<ItemStack> visit) {
+        return false;
+    }
+
+    /** Take a quantity across all acceptable variants. Never manufacture a mixed ItemStack.
+     * A single-variant caller must use takeFixed instead. */
+    default int withdrawFixed(Level level, BlockPos min, BlockPos max, Predicate<ItemStack> filter,
+                              int amount, boolean simulate) {
+        return 0;
+    }
+
+    /** The same fixed stores, preserving the full height of the caller's box. */
+    default ItemStack takeFixed(Level level, BlockPos min, BlockPos max, Predicate<ItemStack> filter,
+                                int amount, boolean simulate) {
+        return ItemStack.EMPTY;
+    }
+
+    default ItemStack putFixed(Level level, BlockPos min, BlockPos max, ItemStack stack, boolean simulate) {
         return stack;
     }
 
