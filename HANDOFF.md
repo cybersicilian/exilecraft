@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 09:03 MST, by codex-mcp-client: #3573 wilderness AI skips 405–1,859 block probes per confirmed empty fishing, truffle, kelp or heat search. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 09:05 MST, by codex-mcp-client: #3573 Survival HUD samples each secondary gauge once. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -82,7 +82,7 @@ Additional current work is recorded in [the current state archive](docs/handoff/
 
 ## Current state
 
-#3573 · 12/27 · Hint journal saves 3 wraps per full open frame. Live check pending.
+#3573 · 12/27 · Each secondary HUD gauge reads once per frame. Absent dials skip sky checks. Full journal saves 3 wraps. Build and live timing pending.
 
 **2026-12-27 · [#3686](https://github.com/cybersicilian/exilecraft/issues/3686):** Deep-line source and exact-zone Tide data are implemented. The hand reel sounds loaded water across the seam, rolls once through Tide on retrieval and credits Fishing; unloaded chunks wait, obstruction or distance loses line wear, and cancellation clears deployment. Offline data and source/model checks pass. Java compilation, JUnit, chunk tickets, real catch selection and client survival play remain unverified by request; keep #3686 open. Handoff h-0b53dc.
 
@@ -281,11 +281,12 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-27 09:05 MST** · codex-mcp-client · `main` `c337c63`→`01d5719` (21 commits) · `h-654c69` — #3573 Survival HUD samples each secondary gauge once. 24,576 simulated layouts matched. With 19 gauges, 38 reads fell to 19 and 6 sight checks to 0–3. **Next:** Alpha owner to build, check changing gauges and quill alignment, and time matched focused frames. No build or game here. **Decided:** Reuse readings only within the frame. Skip absent instruments before the sky query.
 - **2026-12-27 09:03 MST** · codex-mcp-client · `main` `c337c63`→`4c290fe` (19 commits) · `h-861ccf` — #3573 wilderness AI skips 405–1,859 block probes per confirmed empty fishing, truffle, kelp or heat search. The offline model passed 32,384 boxes. **Next:** Compile in the rolling build. Check herons, truffle pigs, sea dragons and yeti crabs with targets added and removed. Profile matched encounters. **Decided:** Use up to eight section palette checks. Keep exact scans on possible matches and unknown chunks to preserve target order and navigation.
 - **2026-12-27 08:47 MST** · codex-mcp-client · `main` `c59bf1e`→`e5f3a58` (20 commits) · `h-bdbebf` — #3573 advancement polling 315e5a9ccd reduced modeled slot visits from 17,138 to 5,084 and earned lookups from 1,926 to 964. Offline walk passed. **Next:** Verify join, incremental awards, reload and timing on the alpha dedicated server. **Decided:** Scope literal counts to a single read and reuse resolved holders. Keep complex matches and deferred checks intact.
 - **2026-12-27 08:45 MST** · codex-mcp-client · `main` `c59bf1e`→`35ddca9` (18 commits) · `h-9864ff` — #3573 d9f6342980 reuses hint journal headlines within a frame. Four open entries wrap 7→4 times for a process or 6→3 for plain text. 7,668 offline draw traces and click bounds matched with stubbed fonts and graphics. **Next:** Alpha owner to build and compare matched focused frames, station switches, wrapping and chat clearing. No game or build here. **Decided:** Keep wrapping local to each frame to reflect font and language changes. Lens tracking is opt-in. Left the concurrent HANDOFF edits unstaged by this lane.
-- **2026-12-27 08:42 MST** · codex-mcp-client · `main` `c59bf1e`→`fe2aca3` (11 commits) · `h-bac566` — #3573 kiln yard 628999a652 skips 1,014 block entity probes per waiting or blocked decision. Eight waiting stacks need 16 recipe calls instead of 72 per board read. Offline model matched 1,023 cases. **Next:** Rolling build owner to run KilnYardGameTest and profile matched burning kilns. Uncompiled here. **Decided:** Reuse duration only within one board read to respect changed loads and recipes.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-27 08:42 MST** · codex-mcp-client · `h-bac566` — #3573 kiln yard 628999a652 skips 1,014 block entity probes per waiting or blocked decision. **Next:** Rolling build owner to run KilnYardGameTest and profile matched burning kilns.
 - **2026-12-27 08:41 MST** · codex-mcp-client · `h-96022f` — #3573 Hoplite sight checks fell from 680 to 20 over ten simulated clear throws. **Next:** Rolling build owner to compile, verify javelins against changing cover and profile matched encounters.
 - **2026-12-27 08:25 MST** · me · `h-f179a9` — Surveyed bundled Wayworks site templates and the sky garden and dwelling integration constraints for #3601; implementation remains open. **Next:** Implement deterministic per-building and site placement with founding and dwellers, then verify in a world and compare start timings under #3601.
 - **2026-12-27 07:56 MST** · me · `h-25ab01` — Investigated #3601 sky-city Wayworks integration and documented deterministic fallback and placement constraints; implementation remains open. **Next:** Implement bounded Wayworks sky building and garden feature templates, preserve founding and dwellers, and verify in a world with start timings under #3601.
@@ -296,7 +297,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-26 09:56 MST** · codex-mcp-client · `h-e677d3` — Local source e63c8e889 includes the first-grove and fuel checks (02fae1cae), funded work and provision routes (98f55f9bf), tracks, Reaches, gearing, pins and delve readings. **Next:** At Ian’s next requested build, exercise #3580, #3091, #3341, #3641, #3300, #3297, #3450 and #2391.
 - **2026-12-23 13:45 MST** · codex-mcp-client · `h-9493b7` — Verified all 92 NeoForge dependency files and shared 73 byte-identical copies on APFS in the detached exilecraft-build-9594e2f build at 9e2b2bd85. **Next:** Keep local world data and run evidence until their owner verifies a separate recovery.
 - **2026-12-23 12:41 MST** · me · `h-fe168a` — Clarified the top face and required spacing in the #3699 Ledger text; regenerated localization and checked it. **Next:** Issue #3699 remains open: a Survival playthrough must compare plain and sneak-use and confirm loop, storage and keep credit; static-only scope did not run the game.
-- **2026-12-23 12:32 MST** · me · `h-9619a0` — Corrected #3699 Stockpile Ledger instructions and regenerated localization; generator check passes. **Next:** Survival comparison and credit verification remain for #3699; static-only scope did not run the game.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
