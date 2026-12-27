@@ -1,8 +1,32 @@
 # Memory budget: 8 GB
 
-The pack must run with **8 GB given to Minecraft** (`-Xmx8G`), client and server alike. Singleplayer is the worst
-case, because the client and the integrated server share that one heap. This page says how that is measured, what
-the last measurement showed, and what keeps the pack inside the budget.
+The target in [#3709](https://github.com/cybersicilian/exilecraft/issues/3709) is a computer with **8 GB total
+system RAM**, not an 8 GiB Java heap. Heap, native allocations, graphics, the operating system and other processes
+must fit together. The older measurements below used an 8 GiB heap on a larger machine; they do not establish this
+target. Multiplayer and singleplayer need separate verification. No 8 GB minimum requirement is established yet.
+
+## 8 GB investigation status (2026-12-27)
+
+The public Nightly .5 remains unchanged. A private .5-ram8.1 client (archive SHA-256 prefix `f5b0e2aa0058`)
+was run on a 128 GiB macOS machine with a 4 GiB maximum heap. Its measured macOS physical footprint peaked at
+**7.832 GiB** during startup and had a **7.698 GiB median** over 23 title-screen samples; startup to title was
+about 247 seconds. It exited before connection, so this is neither a gameplay result nor a whole-system pass. It
+leaves too little space for the OS on an 8 GB machine. The raw phase summary is preserved at
+`/Users/iancaltabiano/Documents/Codex/2026-12-27/resu/work/first-live.txt`; the private trial is not a release.
+A heap cap on a larger machine is not a simulation of 8 GB physical RAM, unified graphics pressure, or paging.
+The target Windows Ryzen 5 3600 / RX 580 discrete-GPU configuration has not been runtime-tested here.
+
+For the next controlled comparison, use the same pinned client and paired server release, account, world, view,
+render and simulation distances, and a repeatable route for both regular and candidate profiles. Record OS and
+version, CPU, GPU and VRAM, physical RAM, Java and launcher versions, release hashes and effective JVM/graphics
+settings. Sample whole-system available/committed memory, swap or pagefile use and graphics memory alongside the
+client's physical footprint and heap; record baseline, startup peak, post-collection retained heap, time to title and
+world, GC pause counts and durations, and stalls during a timed route and interactions. Include resource loading,
+join, useful play (inventory, recipes, terrain and progression), disconnect, save and rejoin. Record failures and
+settings changes, and restore the original profile and user settings afterward. Repeat on real 8 GB hardware before
+claiming support, with separate results for dedicated multiplayer and integrated singleplayer. Preserve the full
+handshake, registry, progression and save compatibility. Do not lower advertised minimums on the basis of a capped
+test or title-screen measurement.
 
 ## How it is measured
 
@@ -226,7 +250,8 @@ What else holds memory, and where it is tracked:
 
 ## For players
 
-Give the instance 8 GB (Prism: the instance's Settings, Java, Maximum memory allocation 8192 MiB; Modrinth app: the
-instance's Options, Java and memory). A .mrpack carries no memory setting, so this is a one-time step per player. Use
-the launcher's default Java 21 flags; no special GC tuning is needed. The host, who runs the world for everyone over
-e4mc, is the one closest to the limit.
+The currently shipped launcher configures an 8192 MiB maximum heap. That allocation requires additional system
+memory for native allocations, graphics and the operating system; it is **not suitable evidence of support for an
+8 GB computer**. A smaller heap alone has not yet passed the launch, play and rejoin checks above. A .mrpack carries
+no memory setting. Keep existing user settings and saves when testing any candidate, and use the launcher's default
+Java 21 flags unless a controlled experiment records a change. Hosting adds an integrated server workload.
