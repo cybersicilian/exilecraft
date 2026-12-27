@@ -141,7 +141,9 @@ class Game:
             async with asyncio.timeout(900):
                 while not game.ready.is_set() and not shutdown.is_set():
                     await asyncio.sleep(0.25)
-            if shutdown.is_set() or await game.players() != 0:
+            # NeoForge can still be creating dimensions for over a minute after Done.
+            # Allow only that first console command extra time. Keep the live gate strict.
+            if shutdown.is_set() or await game.players(timeout=180) != 0:
                 raise RuntimeError("Startup probe failed")
             until = time.monotonic() + stable
             while time.monotonic() < until and process.returncode is None and not shutdown.is_set():

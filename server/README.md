@@ -22,7 +22,10 @@ server-list ping, resets the timer. The supervisor reconfirms the channel, check
 After a confirmed save and clean exit it copies the old world's data into the staged
 game. The old directory is the backup. The candidate must report Done and answer
 two empty console probes 30 seconds apart before the service switches its state file
-atomically and opens admission. Allow several minutes of empty-server downtime.
+atomically and opens admission. After Done, NeoForge can still be preparing
+dimensions. The first console probe allows 180 seconds for that work. The second
+probe and all live player checks time out after 20 seconds. Allow several minutes
+of empty-server downtime.
 
 A failed trial quarantines that digest and restarts the old game. An interrupted trial
 leaves the old selection intact. The supervisor remembers deployed digests so a stale
@@ -139,6 +142,13 @@ The default service reads `/srv/exilecraft/releases/release.json`. No environmen
 file is required. On an existing host check `/etc/exilecraft/channel` for a
 previous override first. A trusted release operator must approve each full export.
 The player-only Cloudflare channel lacks server files.
+
+A game-only SSH key cannot publish updates. If no permanent release key was
+authorized, use a separate administrator session to run the same receiver as the
+mirror owner (for example, `sudo -u packadmin python3 /opt/exilecraft/manage.py
+receive "$sha" < "$pack"` on the VPS with a locally staged archive). Compare
+the digest with the one calculated on the operator's machine. The service polls
+the local feed even when the administrator is disconnected.
 
 For the initial pack and each subsequent approved release, run the following on
 the **operator's machine** in Bash from the repo root. Use the same `VPS` as above.

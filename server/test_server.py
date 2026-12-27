@@ -248,6 +248,20 @@ class Operation(Fixture, unittest.IsolatedAsyncioTestCase):
         with self.assertRaisesRegex(ValueError,"EULA"):
             await serve(self.store, None, self.lock)
 
+    async def test_first_probe_has_its_own_deadline(self):
+        calls = []
+        original = Game.players
+
+        async def record(game, *args, **kwargs):
+            calls.append(kwargs.get("timeout"))
+            return await original(game, *args, **kwargs)
+
+        with patch.object(Game, "players", record):
+            await self.s.live.stop()
+            await self.s.start_active()
+            self.assertEqual(await self.s.live.players(), 0)
+        self.assertEqual(calls, [180, None, None])
+
     async def test_success_and_manual_restore(self):
         self.contents["overrides/config/pinned"] = b"new"
         self.contents["overrides/config/tune"] = b"publisher"
