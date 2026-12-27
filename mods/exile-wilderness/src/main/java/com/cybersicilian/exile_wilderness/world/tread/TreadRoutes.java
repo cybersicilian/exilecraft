@@ -2,6 +2,7 @@ package com.cybersicilian.exile_wilderness.world.tread;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.BitSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -20,6 +21,7 @@ public final class TreadRoutes extends SavedData {
     private static final Factory<TreadRoutes> FACTORY = new Factory<>(TreadRoutes::new, TreadRoutes::load, null);
     private final Map<String, Road> routes = new TreeMap<>();
     private final Map<Long, String> stations = new TreeMap<>();
+    private final Map<String, BitSet> installed = new TreeMap<>();
     public record Road(BlockPos from, BlockPos to, List<BlockPos> points) {}
 
     public List<Road> roads() { return List.copyOf(routes.values()); }
@@ -34,6 +36,23 @@ public final class TreadRoutes extends SavedData {
     }
 
     public Map<Long, String> stations() { return Collections.unmodifiableMap(stations); }
+
+    /** Placement is one-shot per point: a later player edit is never repaired over. */
+    public boolean installed(Road road, int index) {
+        BitSet done = installed.get(key(road.from(), road.to()));
+        return done != null && done.get(index);
+    }
+
+    public boolean built(Road road) {
+        BitSet done = installed.get(key(road.from(), road.to()));
+        return done != null && done.nextClearBit(0) >= road.points().size();
+    }
+
+    public void markInstalled(Road road, int index) {
+        if (index < 0 || index >= road.points().size()) throw new IllegalArgumentException("point index");
+        BitSet done = installed.computeIfAbsent(key(road.from(), road.to()), ignored -> new BitSet());
+        if (!done.get(index)) { done.set(index); setDirty(); }
+    }
 
     /** Canonical endpoint ordering makes discovery order and reload immaterial. */
     public static String key(BlockPos a, BlockPos b) {
@@ -89,6 +108,8 @@ public final class TreadRoutes extends SavedData {
             entry.putLongArray("points", positions);
             entry.putLong("from", road.from().asLong());
             entry.putLong("to", road.to().asLong());
+            BitSet done = installed.get(key(road.from(), road.to()));
+            if (done != null) entry.putByteArray("installed", done.toByteArray());
             entries.add(entry);
         }
         tag.put("routes", entries);
@@ -113,6 +134,13 @@ public final class TreadRoutes extends SavedData {
             if (entry.contains("from") && entry.contains("to")) {
                 result.putBetween(BlockPos.of(entry.getLong("from")), BlockPos.of(entry.getLong("to")), path);
             } else result.put(path);
+            if (path.size() >= 2) {
+                BlockPos from = entry.contains("from") ? BlockPos.of(entry.getLong("from")) : path.get(0);
+                BlockPos to = entry.contains("to") ? BlockPos.of(entry.getLong("to")) : path.get(path.size() - 1);
+                String routeKey = key(from, to);
+                if (result.routes.containsKey(routeKey))
+                    result.installed.put(routeKey, BitSet.valueOf(entry.getByteArray("installed")));
+            }
         }
         for (Tag item : tag.getList("stations", Tag.TAG_COMPOUND)) {
             CompoundTag place = (CompoundTag) item;

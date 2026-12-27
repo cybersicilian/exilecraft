@@ -41,12 +41,16 @@ public final class FloorRouteGameTest {
         var stationA = new BlockPos(-20, 0, 0); var stationB = new BlockPos(20, 0, 0);
         h.assertTrue(routes.putBetween(stationA, stationB, path), "station pair owns its approaches");
         h.assertFalse(routes.putBetween(stationB, stationA, path.reversed()), "station pair is idempotent");
+        TreadRoutes.Road road = routes.roads().stream().filter(r -> r.from().equals(stationA)).findFirst().orElseThrow();
+        routes.markInstalled(road, 1);
         TreadRoutes restored = TreadRoutes.load(routes.save(new CompoundTag(), h.getLevel().registryAccess()),
                 h.getLevel().registryAccess());
         h.assertTrue("Station".equals(restored.stations().get(a.asLong())), "station survives reload without duplication");
         h.assertTrue(restored.route(a, b).orElseThrow().equals(path), "reload forward");
         h.assertTrue(restored.route(b, a).orElseThrow().equals(path.reversed()), "reload reverse");
         h.assertTrue(restored.route(stationB, stationA).orElseThrow().equals(path.reversed()), "station pair reload");
+        TreadRoutes.Road savedRoad = restored.roads().stream().filter(r -> r.from().equals(stationA)).findFirst().orElseThrow();
+        h.assertTrue(restored.installed(savedRoad, 1) && !restored.installed(savedRoad, 0), "placement bits survive reload");
         h.succeed();
     }
 }
