@@ -71,14 +71,21 @@ another is chosen.
 Inside the world, sleepers still hand over only at the pods (below): the door is the choice of who comes in while no one
 of the account is awake.
 
+### When the Wake Hall is full
+
+The eleven pods are shared. Each sleeper keeps a preferred pod and an independent Iteration count. If that
+pod is cycling or someone is still inside, another free pod takes the wake. If all are occupied, the sleeper
+wakes on clear floor inside the hall with the usual first scene, hints and credit. A returning player keeps
+their saved position unless they left inside a pod that is now occupied. Recall follows the same placement
+rules without advancing the Iteration. The server's concurrent player limit is separate.
+
 ## The register (switching)
 
 Sleepers hand over only at the Wake Hall's pods (Ian, 1 Dec 2026). Using a pod that isn't mid-wake opens the
 register: a table of the account's sleepers (name, species, background, level, where they sleep by latitude, longitude
 and altitude, last awake) with **Wake** and **Retire** on each row and **New sleeper** under it. Waking is one click;
 retiring asks twice (the body and its advancements are deleted for good). The sleeper handing over lies down in the
-pod; a kept sleeper steps out of its own pod as in a recall (no new Iteration), and a new one wakes in its pod with the
-first wake's scene.
+pod. A kept sleeper returns as in a recall (no new Iteration), and a new one gets the first wake scene.
 
 Hand-over is refused away from a pod (within 4.5 blocks of one), dead, asleep in a bed, in combat (hurt or hurting in
 the last ten seconds) or falling; the Wake button says why. A world without the Wake Hall (no pods recorded, or no

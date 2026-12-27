@@ -12,7 +12,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 /** Validate a real crossing, never a tick or a preview. Use the standing body, even on a crouched return. */
-final class ReturnFooting {
+public final class ReturnFooting {
     private static final double CONTACT = 1.0e-5;
 
     private ReturnFooting() {}
@@ -47,7 +47,7 @@ final class ReturnFooting {
     }
 
     /** The traveller may occupy the departure pad. Check it before touching the far end. */
-    static boolean safe(ServerLevel level, Vec3 feet, EntityDimensions size, @javax.annotation.Nullable Entity traveller) {
+    public static boolean safe(ServerLevel level, Vec3 feet, EntityDimensions size, @javax.annotation.Nullable Entity traveller) {
         double w = size.width() / 2.0, h = size.height();
         if (!(w > 0 && w <= 8 && h > 0 && h <= 64)) return false;
         AABB body = new AABB(feet.x - w, feet.y, feet.z - w, feet.x + w, feet.y + h, feet.z + w);

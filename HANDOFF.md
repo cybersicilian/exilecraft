@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 12:44 MST, by codex-mcp-client: Published signed Exilecraft launcher 1.1.2 build 103. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 12:44 MST, by codex-mcp-client: Wake Hall checks busy and occupied pods, then uses safe floor for overflow. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -92,7 +92,7 @@ Java 21, 23 module builds plus Tide passed. Local archives in `~/Documents/Codex
 
 **2026-12-27 · [#3702](https://github.com/cybersicilian/exilecraft/issues/3702) · [Guide](http://exo/office/o-c1b2032003f6) · [NPCs](http://exo/office/o-769f42c51b43).** aefaf894a4 in alpha 44f91ba79 adds 465 replies, 99 personal hints, 36 lessons, town growth advice, reserves and paid deliveries. [Checks](docs/dialogue/neighbours.md) passed including 5 GameTests. Two-player Survival remains open.
 
-**2026-12-27 · [#3707](https://github.com/cybersicilian/exilecraft/issues/3707)** · [Contabo](server/README.md) paired Nightly a451986a24ee verified. Authenticated Java joins open. Stopped backup tested. QA 28d61da292c8 unbootable. Rollback simulated.
+**2026-12-27 · [#3707](https://github.com/cybersicilian/exilecraft/issues/3707)** · [Contabo](server/README.md) paired Nightly a451986a24ee verified. Signed-in joins pending. Pod overflow uses safe hall floor locally. Run WakeArrivalGameTest (#3337). Stopped backup tested. QA 28d61da292c8 unbootable. Rollback simulated.
 
 **2026-12-27 · [#3706](https://github.com/cybersicilian/exilecraft/issues/3706)** · [mc.iancaltabiano.com](https://mc.iancaltabiano.com/) live. Verified downloads, signed updates, Nightly and [Java routing](launcher/delivery/DNS.md).
 
@@ -224,7 +224,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 - [#3580](https://github.com/cybersicilian/exilecraft/issues/3580) and [#3091](https://github.com/cybersicilian/exilecraft/issues/3091) · Verify physical origin, locked slots, loaded double storage, authority over the exact plan, failed placement, paid stock while away, partial delivery and legacy receipts. Run ParcelGameTest, ConstructionSupplyGameTest, CarryReceiptGameTest and TalkOffersGameTest on the next requested build. Verify a replaced, expired or replayed question cannot move goods.
 - [#3341](https://github.com/cybersicilian/exilecraft/issues/3341), [#3641](https://github.com/cybersicilian/exilecraft/issues/3641) and [#3300](https://github.com/cybersicilian/exilecraft/issues/3300) · Run SaltRestGameTest. Spend one wheat, reload and compare a second species and adjacent regions across 24,000 ticks. Run both RiftStabilizerGameTest orientations. Check a replaced marker, two decoys, blocked teleport, a rejoin before return and charge conservation. Verify protected seals and finite optical paths with sided receivers. Repeat with missing terrain.
 - [#3297](https://github.com/cybersicilian/exilecraft/issues/3297), [#3450](https://github.com/cybersicilian/exilecraft/issues/3450) and [#2391](https://github.com/cybersicilian/exilecraft/issues/2391) · Equip the soles and lining. Confirm actual pin geometry at ten degrees and on the eleven-car boundary. Visit a settled delve with a second reader. Confirm the original reward remains unique.
-- [#3337](https://github.com/cybersicilian/exilecraft/issues/3337) · Run WakeSparesGameTest. Race two arrivals for the same named blade, then check private stores and the solo route. Blind run on the shipping build. Watch the [stockpile instruction](https://github.com/cybersicilian/exilecraft/issues/3699) and [later dependencies](https://github.com/cybersicilian/exilecraft/issues/3700).
+- [#3337](https://github.com/cybersicilian/exilecraft/issues/3337) · Run WakeArrivalGameTest and WakeSparesGameTest. Race two arrivals for the same named blade, then check private stores and the solo route. Blind run on the shipping build. Watch the [stockpile instruction](https://github.com/cybersicilian/exilecraft/issues/3699) and [later dependencies](https://github.com/cybersicilian/exilecraft/issues/3700).
 
 - **Boss arenas every world has** ([#3595](https://github.com/cybersicilian/exilecraft/issues/3595), 2026-12-18): the Act 9 hangars, Mossback shrine, Weighing Hall, a Tithe Court, the Hushed City and the Mother moved onto guaranteed placements; built, and checked on fresh worlds of three seeds (every one stands but the Mother, on one seed of three). Left: why Vampirism refuses her start at a vampire forest. The charting rule for finding unique places waits on Ian ([#3596](https://github.com/cybersicilian/exilecraft/issues/3596)).
 
@@ -304,11 +304,11 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-27 12:44 MST** · codex-mcp-client · `h-f957e3` — Wake Hall checks busy and occupied pods, then uses safe floor for overflow. **Next:** Run WakeArrivalGameTest on next requested build (#3337) and verify signed-in play (#3707).
 - **2026-12-27 12:44 MST** · codex-mcp-client · `h-349b35` — Published signed Exilecraft launcher 1.1.2 build 103. **Next:** Clean-machine and signed-in gameplay checks remain under #3703.
 - **2026-12-27 12:43 MST** · codex-mcp-client · `h-14579c` — Loading clues now favor unfamiliar systems across startup and in-game screens. **Next:** No Gradle build or game boot requested.
 - **2026-12-27 12:36 MST** · codex-mcp-client · `h-f430f3` — Launcher 1.1.2 build 103 shows pack versions across channels, local archives and profiles. **Next:** Include pack_version.py in the operator kit for the next authorized release (#3706).
 - **2026-12-27 12:35 MST** · codex-mcp-client · `h-d8a8bf` — Public Exilecraft downloads and Java joins live at mc.iancaltabiano.com. **Next:** Signed-in play #3707.
-- **2026-12-27 12:27 MST** · codex-mcp-client · `h-06dba7` — Added 34 system discovery hints and 36 rotating clues for startup, world prep, terrain and connection screens. **Next:** At the next requested build, check the early jar resource and visually sample startup, world creation and joining at compact GUI scale.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
