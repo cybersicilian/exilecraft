@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 15:37 MST, by codex-mcp-client: Heartblood Altar 1ec1405bf4 binds 20 boss items. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 15:39 MST, by codex-mcp-client: 145 Ledger directions clarified, including Haunt Lantern and all 34 skill checks (#3700). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -81,6 +81,8 @@ Further work and its latest recorded status are in the [2026-12-20 status archiv
 Additional current work is recorded in [the current state archive](docs/handoff/current-state-archive.md).
 
 ## Current state
+
+**2026-12-27 · [#3700](https://github.com/cybersicilian/exilecraft/issues/3700)** · 145 Ledger directions revised. Skill goals name the level and how to train. Haunt Lantern uses the inlaid stump. Python checks and route walk passed. Unbuilt.
 
 **2026-12-27 · [#3700](https://github.com/cybersicilian/exilecraft/issues/3700)** · Advancement recipes use a generated item index, pack grids in the wiki and live read-only examples in the Ledger. Eye of Air and Many Ribs include placement text. 26 Python tests passed. Focused wiki checks at 390 and 1280 px passed. Java parsed only. Next authorized build should check Cumulonimbus before discovery and cycle the two First Spark outputs.
 
@@ -310,6 +312,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-27 15:39 MST** · codex-mcp-client · `h-176afc` — 145 Ledger directions clarified, including Haunt Lantern and all 34 skill checks (#3700). **Next:** On the next authorized build, check the Haunt Lantern hover and the Skills checklist under #3700.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-27 15:34 MST** · codex-mcp-client · `h-38849c` — Advancement text, wiki grids and read-only Ledger recipe examples (#3700). **Next:** Check Eye of Air before discovery and cycle First Spark outputs in the next authorized build.
 - **2026-12-27 15:37 MST** · codex-mcp-client · `main` `5994b08`→`636c970` (11 commits) · `h-d5ab64` — Heartblood Altar 1ec1405bf4 binds 20 boss items. Three offline tests, 21 recipe routes, syntax and model preview checked. No Gradle or game. **Next:** Run HeartbloodAltarGameTest and Survival on the next requested build (#3712). Progression validation also flags existing Fathom depths.csv mechanism values (#3675). **Decided:** Use a six-place Arcana tray and heartbeat at Act 1. Keep Create and oversized recipes at their machines. No health tax. **Issues:** opened #3712.

@@ -21,7 +21,7 @@ class AdvancementArt(unittest.TestCase):
         for rid, node in self.atlas.nodes.items():
             self.assertEqual(self.atlas.icon(rid), {"i": node["display"]["icon"]["id"]}, rid)
             self.assertTrue(self.atlas.about(rid), rid)
-            self.assertNotRegex(self.atlas.about(rid), r"^Reach [A-Z][a-z]+ [0-9]+\.", rid)
+            self.assertNotRegex(self.atlas.about(rid), r"^Reach (?:[A-Z][a-z]+ )+(?:level )?[0-9]+\.", rid)
 
     def test_failed_model_still_draws_a_ledger_badge(self):
         specs = collect(self.data, lambda item: {"q": item}, lambda item: None, lambda spec: None)

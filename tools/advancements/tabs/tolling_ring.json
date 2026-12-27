@@ -26,7 +26,7 @@
       "required": false,
       "icon": "tfmg:coal_coke",
       "title": "Coal Coke",
-      "description": "Charcoal won't melt iron. Load a pit kiln with a clay piece, sneak-use up to 4 coal in beside it and fire it: the coal comes out as coal coke, the fuel a blast furnace burns.",
+      "description": "Make coal coke in a pit kiln. Load a piece of clay, sneak and use up to four coal on the kiln, then fire it. Collect the coke to fuel a blast furnace.",
       "criteria": [
         {
           "kind": "have",
@@ -41,7 +41,7 @@
       "required": false,
       "icon": "tfmg:fireclay_ball",
       "title": "Fireclay",
-      "description": "Pale fireclay lies in seams in the stone between y -30 and 70. Fired in a kiln, a ball becomes a Fireproof Brick, the lining for hot kilns and burners.",
+      "description": "Collect four fireclay balls. Look for pale seams in stone from Y −30 to 70. Fire the balls in a kiln to make Fireproof Bricks.",
       "criteria": [
         {
           "kind": "have",
@@ -57,7 +57,7 @@
       "required": false,
       "icon": "tconstruct:smeltery_controller",
       "title": "Smeltery",
-      "description": "Fire grout (clay, sand, gravel) into seared bricks, build a melter and heater, and cast a Smeltery Controller from molten copper. Wall it in seared bricks with a lava tank.",
+      "description": "Place a Smeltery Controller. Fire grout made of clay, sand and gravel into seared bricks. Build a melter and heater, then cast the controller from molten copper.",
       "criteria": [
         {
           "kind": "hint",
@@ -89,7 +89,7 @@
       "required": false,
       "icon": "tfmg:coke_oven",
       "title": "Coke Oven",
-      "description": "4 cast iron ingots round a block of industrial iron make 2 coke ovens. Feed one coal and it bakes coke slowly, with no kiln to tend.",
+      "description": "Place a Coke Oven. Put four cast iron ingots around a block of industrial iron to make two ovens. Feed an oven coal to produce coke.",
       "criteria": [
         {
           "kind": "hint",
@@ -127,7 +127,7 @@
       "required": false,
       "icon": "exile_core:retort",
       "title": "Retort",
-      "description": "A copper ingot over a glass pane, a glass bottle and a glass pane. Set it touching your Chemist's Bench, with a fire lit, to distil what heat drives off.",
+      "description": "Place a Retort against your Chemist’s Bench near a lit fire. To craft it, put a glass bottle between two glass panes and a copper ingot above the bottle.",
       "criteria": [
         {
           "kind": "hint",
@@ -166,7 +166,7 @@
       "required": false,
       "icon": "create:mechanical_press",
       "title": "Mechanical Press",
-      "description": "Stack a shaft over an andesite casing over three iron ingots. Drive the press from the wheel. Press sheets on a depot and blocks in a basin. Hot-press iron blocks for the anvil.",
+      "description": "Place a Mechanical Press. Craft it with a shaft above an andesite casing and three iron ingots below. Connect it to a wheel. Use a depot for sheets or a basin for blocks.",
       "criteria": [
         {
           "kind": "hint",
@@ -208,7 +208,7 @@
       "required": true,
       "icon": "create:brass_ingot",
       "title": "Brass",
-      "description": "A Blaze Burner is 4 iron sheets round a campfire at the Workbench, then a pressed coal block; feed it coal. Set a Mechanical Mixer over a basin on it: 2 copper and 1 zinc make 3 brass. Zinc ore lies at y -16 to 64.",
+      "description": "Place a Blaze Burner under a basin and a Mechanical Mixer above it. Feed the burner coal. Mix two copper ingots and one zinc ingot to get three brass ingots. Mine zinc between Y −16 and 64.",
       "criteria": [
         {
           "kind": "hint",
@@ -238,7 +238,7 @@
       "required": false,
       "icon": "create:crushed_raw_iron",
       "title": "Crushed Ore",
-      "description": "Drop raw iron between two crushing wheels turning toward each other and collect the crushed iron. Wash or smelt it for more metal.",
+      "description": "Feed raw copper, iron or zinc between two Crushing Wheels and collect the crushed ore. Make the wheels in a grid of Mechanical Crafters.",
       "criteria": [
         {
           "kind": "have",
@@ -253,7 +253,7 @@
       "required": false,
       "icon": "createaddition:copper_wire",
       "title": "Copper Wire",
-      "description": "Build a rolling mill from iron sheets, shafts, andesite alloy and a casing. Connect shaft power. Press copper into sheets and roll each sheet into two copper wire.",
+      "description": "Place a Rolling Mill and collect four copper wires. Press two copper ingots into sheets and feed them into the powered mill. Each sheet makes two wires.",
       "criteria": [
         {
           "kind": "hint",
@@ -275,7 +275,7 @@
       "required": false,
       "icon": "create:encased_fan",
       "title": "Encased Fan",
-      "description": "A shaft, an andesite casing and a propeller. Blowing through water it washes ore; through fire it smokes food; through lava it smelts.",
+      "description": "Place an Encased Fan. Craft it from a shaft, an andesite casing and a propeller. Blow air through water to wash ore, fire to smoke food or lava to smelt items.",
       "criteria": [
         {
           "kind": "hint",
@@ -291,7 +291,7 @@
       "required": false,
       "icon": "create:mechanical_pump",
       "title": "Pipes and Tanks",
-      "description": "Fluid pipes (copper sheets and an ingot), a Mechanical Pump (a cogwheel on a pipe) and a Fluid Tank (copper sheets round a barrel) move and hold liquids.",
+      "description": "Place a Mechanical Pump and a Fluid Tank. Fit a cogwheel to a fluid pipe to make the pump. Surround a barrel with copper sheets to make the tank.",
       "criteria": [
         {
           "kind": "hint",
@@ -313,7 +313,7 @@
       "required": false,
       "icon": "create:schematicannon",
       "title": "Schematicannon",
-      "description": "An iron block, logs, smooth stone and a deployer. Load a schematic and it builds the plan from the blocks you give it.",
+      "description": "Place a Schematicannon. Make it from an iron block, logs, smooth stone and a deployer. Load a schematic and supply the blocks to build it.",
       "criteria": [
         {
           "kind": "hint",
@@ -379,7 +379,7 @@
       "required": false,
       "icon": "createhorsepower:horse_crank",
       "title": "Horsepower",
-      "description": "Fence over cordage, cogwheel, cordage over stone, iron ingot, stone. Leash a horse to it and it walks in circles, turning a shaft anywhere.",
+      "description": "Place a Horse Crank. Put a fence above a cogwheel, cordage on each side of the cogwheel and an iron ingot between two stone blocks below. Leash a horse to the crank to turn a shaft.",
       "criteria": [
         {
           "kind": "hint",
@@ -747,7 +747,7 @@
       "frame": "task",
       "icon": "create:mechanical_harvester",
       "title": "Reaping by Machine",
-      "description": "A big field takes all day to cut. A mechanical harvester moved past ripe crops on a contraption reaps them and leaves them growing again; a plough beside it tills the ground.",
+      "description": "Place a Mechanical Harvester or a Mechanical Plough. Move the harvester through ripe crops to harvest them, or use the plough to till soil.",
       "criteria": [
         {
           "kind": "hint",
@@ -803,7 +803,7 @@
       "frame": "task",
       "icon": "create:stressometer",
       "title": "Reading the Shaft",
-      "description": "Every machine draws stress from what turns it, and too much stalls them all. A stressometer on the line shows what is left; a speedometer, how fast it turns.",
+      "description": "Place a Stressometer or a Speedometer on a rotating shaft. The first shows how much load the line can handle. The second shows how fast the shaft turns.",
       "criteria": [
         {
           "kind": "hint",
@@ -836,7 +836,7 @@
       "frame": "task",
       "icon": "create:chute",
       "title": "Chute",
-      "description": "A chute (iron) drops items straight down from floor to floor; an encased fan under one blows them back up instead.",
+      "description": "Place a Chute to drop items straight down. To move items upward, put an Encased Fan underneath and blow air up through the chute.",
       "criteria": [
         {
           "kind": "hint",
@@ -2227,7 +2227,7 @@
       "icon": "tfmg:fireclay_ball",
       "title": "Collect four fireclay",
       "frame": "task",
-      "description": "Pale fireclay lies in seams in the stone between y -30 and 70. Fired in a kiln, a ball becomes a Fireproof Brick, the lining for hot kilns and burners.",
+      "description": "Collect four fireclay balls. Look for pale seams in stone from Y −30 to 70. Fire the balls in a kiln to make Fireproof Bricks.",
       "criteria": [
         {
           "kind": "advancement",
@@ -2265,7 +2265,7 @@
       "icon": "create:mechanical_press",
       "title": "Mechanical press",
       "frame": "task",
-      "description": "Stack a shaft over an andesite casing over three iron ingots. Drive the press from the wheel. Press sheets on a depot and blocks in a basin. Hot-press iron blocks for the anvil.",
+      "description": "Place a Mechanical Press. Craft it with a shaft above an andesite casing and three iron ingots below. Connect it to a wheel. Use a depot for sheets or a basin for blocks.",
       "criteria": [
         {
           "kind": "advancement",
@@ -2332,7 +2332,7 @@
       "icon": "tconstruct:smeltery_controller",
       "title": "The smeltery",
       "frame": "task",
-      "description": "Fire grout (clay, sand, gravel) into seared bricks, build a melter and heater, and cast a Smeltery Controller from molten copper. Wall it in seared bricks with a lava tank.",
+      "description": "Place a Smeltery Controller. Fire grout made of clay, sand and gravel into seared bricks. Build a melter and heater, then cast the controller from molten copper.",
       "criteria": [
         {
           "kind": "advancement",
@@ -2390,7 +2390,7 @@
       "icon": "create:brass_ingot",
       "title": "Brass",
       "frame": "challenge",
-      "description": "A Blaze Burner is 4 iron sheets round a campfire at the Workbench, then a pressed coal block; feed it coal. Set a Mechanical Mixer over a basin on it: 2 copper and 1 zinc make 3 brass. Zinc ore lies at y -16 to 64.",
+      "description": "Place a Blaze Burner under a basin and a Mechanical Mixer above it. Feed the burner coal. Mix two copper ingots and one zinc ingot to get three brass ingots. Mine zinc between Y −16 and 64.",
       "criteria": [
         {
           "kind": "advancement",
@@ -2409,7 +2409,7 @@
       "icon": "createaddition:copper_wire",
       "title": "Copper wire",
       "frame": "task",
-      "description": "Build a rolling mill from iron sheets, shafts, andesite alloy and a casing. Connect shaft power. Press copper into sheets and roll each sheet into two copper wire.",
+      "description": "Place a Rolling Mill and collect four copper wires. Press two copper ingots into sheets and feed them into the powered mill. Each sheet makes two wires.",
       "criteria": [
         {
           "kind": "advancement",
@@ -2425,7 +2425,7 @@
       "icon": "create:mechanical_pump",
       "title": "Pipes and tanks",
       "frame": "task",
-      "description": "Fluid pipes (copper sheets and an ingot), a Mechanical Pump (a cogwheel on a pipe) and a Fluid Tank (copper sheets round a barrel) move and hold liquids.",
+      "description": "Place a Mechanical Pump and a Fluid Tank. Fit a cogwheel to a fluid pipe to make the pump. Surround a barrel with copper sheets to make the tank.",
       "criteria": [
         {
           "kind": "advancement",
@@ -2444,7 +2444,7 @@
       "icon": "create:encased_fan",
       "title": "Encased fan: wash and bulk-smelt",
       "frame": "task",
-      "description": "A shaft, an andesite casing and a propeller. Blowing through water it washes ore; through fire it smokes food; through lava it smelts.",
+      "description": "Place an Encased Fan. Craft it from a shaft, an andesite casing and a propeller. Blow air through water to wash ore, fire to smoke food or lava to smelt items.",
       "criteria": [
         {
           "kind": "advancement",

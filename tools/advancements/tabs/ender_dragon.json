@@ -487,7 +487,7 @@
       "required": false,
       "icon": "exile_frontier:starwake_crust",
       "title": "The Starwake",
-      "description": "With the Seal broken, fresh Second Starfall craters bleed alien matter across the land. It overtakes the Dissonance where they meet; a Harmonizer or bellbronze edging holds it back.",
+      "description": "Gather Starwake matter at a fresh Second Starfall crater after the Seal breaks. Use a Harmonizer or a border of bellbronze to keep it from spreading.",
       "criteria": [
         {
           "kind": "have",
@@ -574,7 +574,7 @@
       "frame": "task",
       "icon": "oritech:laser_receiver",
       "title": "Light to Current",
-      "description": "A laser receiver takes a beam in and gives three quarters of it out to the wires around it: the step down from light to current.",
+      "description": "Place a Laser Receiver in the path of a beam. Connect wires to draw power from it. The receiver converts three quarters of the beam’s power into electricity.",
       "criteria": [
         {
           "kind": "hint",

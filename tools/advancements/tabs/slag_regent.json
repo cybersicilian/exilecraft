@@ -1112,7 +1112,7 @@
       "icon": "exile_core:cobalt_speed_upgrade",
       "title": "Cobalt machine upgrade",
       "frame": "task",
-      "description": "At the engineering bench the upgrades are made of cobalt.",
+      "description": "Make a cobalt machine upgrade at the Engineering Bench.",
       "criteria": [
         {
           "kind": "advancement",

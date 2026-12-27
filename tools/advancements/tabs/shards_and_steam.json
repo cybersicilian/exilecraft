@@ -20,7 +20,7 @@
       "frame": "goal",
       "icon": "exile_frontier:bellbronze_ingot",
       "title": "Bellbronze",
-      "description": "The Tolling Ring drops 6-12 Bellbronze Ingots, and every fighter gets a Tuned Core. Pick them up where it fell.",
+      "description": "Pick up a Bellbronze Ingot and the Tuned Core after defeating the Tolling Ring. Each fighter gets a core.",
       "criteria": [
         {
           "kind": "have",
@@ -56,7 +56,7 @@
       "required": false,
       "icon": "create:precision_mechanism",
       "title": "Precision Mechanism",
-      "description": "Gold ore lies at y 32 and below. Press gold ingots into sheets; on a depot, deployers add a cogwheel, a large cogwheel and an iron nugget, round and round. A deployer's tube is glass pane, copper wire, iron sheet.",
+      "description": "Make a Precision Mechanism. Start with a gold sheet on a depot. Use deployers to add a small cogwheel, a large cogwheel and an iron nugget, in that order. Repeat until the mechanism is complete.",
       "criteria": [
         {
           "kind": "have",
@@ -76,7 +76,7 @@
       "frame": "challenge",
       "icon": "create:fluid_tank",
       "title": "Steam Engine",
-      "description": "2 Steam Engines on one Fluid Tank boiler (2 lead ingots each). A boiler runs at its lowest of size, water and heat: two engines need more tanks, pumps feeding water and two Blaze Burners.",
+      "description": "Place a Fluid Tank and two Steam Engines. To run both engines, attach them to one boiler, pump in water and heat it with two Blaze Burners.",
       "criteria": [
         {
           "kind": "hint",
@@ -93,7 +93,7 @@
           "kind": "hint",
           "trigger": "place",
           "match": "create:steam_engine",
-          "say": "Place 2 steam engines on one boiler",
+          "say": "Place 2 steam engines",
           "count": 2
         }
       ],
@@ -109,7 +109,7 @@
       "required": false,
       "icon": "create:mechanical_arm",
       "title": "Mechanical Arm",
-      "description": "Make one at the Workbench from brass sheets and casings, an electron tube (glass pane, copper wire, iron sheet) and a precision mechanism. Click its pick-up and drop-off spots before placing it.",
+      "description": "Place a Mechanical Arm. Craft it at the Workbench with brass sheets, brass casings, an electron tube and a precision mechanism. Select the pickup and delivery points before placing it.",
       "criteria": [
         {
           "kind": "hint",
@@ -124,7 +124,7 @@
       "parent": "arm",
       "icon": "create:weighted_ejector",
       "title": "Weighted Ejector",
-      "description": "Make one at the Workbench (brass sheets, lead, depots, cogwheels). Click a target before placing it, and it throws whatever lands on it there, across gaps.",
+      "description": "Place a Weighted Ejector. Craft it at the Workbench with brass sheets, lead, depots and cogwheels. Select a landing spot before placing it to aim the items it launches.",
       "criteria": [
         {
           "kind": "hint",
@@ -140,7 +140,7 @@
       "parent": "steam",
       "icon": "create_connected:kinetic_battery",
       "title": "Kinetic Battery",
-      "description": "A precision mechanism, iron sheets, a brass casing, lead and a large cogwheel make 8. It stores turning when nothing uses it and gives it back later.",
+      "description": "Place a Kinetic Battery to store spare power from a spinning shaft. A precision mechanism, iron sheets, a brass casing, lead and a large cogwheel make eight batteries.",
       "criteria": [
         {
           "kind": "hint",
@@ -180,12 +180,12 @@
       "required": false,
       "icon": "exile_legends:haunt_lantern",
       "title": "Haunt Lantern",
-      "description": "Frame a soul lantern in silver and glass at the Survey Desk (Exploration 10). Set it at a cleared delve's threshold to rekindle the place deeper each run, and socket up to three carved omens into its frame.",
+      "description": "Craft a Haunt Lantern on an inlaid crafting stump. Put a soul lantern in the middle of the 3×3 grid. Put silver ingots above and below it and glass panes to its left and right. Leave the corners empty.",
       "criteria": [
         {
           "kind": "have",
           "match": "exile_legends:haunt_lantern",
-          "say": "A Haunt Lantern"
+          "say": "Obtain a Haunt Lantern"
         }
       ]
     },
@@ -195,7 +195,7 @@
       "required": false,
       "icon": "exile_core:cupel_hearth",
       "title": "Cupel Hearth",
-      "description": "Craft a hearth from four bricks, bone ash and an iron plate. Place it by a Chemist’s Bench with a lit fire. Cupel four lead ingots with bone ash for two silver nuggets.",
+      "description": "Place a Cupel Hearth next to a Chemist’s Bench with a lit fire. Craft the hearth with four bricks, bone ash and an iron plate. Heat four lead ingots with bone ash to get two silver nuggets.",
       "criteria": [
         {
           "kind": "hint",
@@ -211,7 +211,7 @@
       "required": false,
       "icon": "chiselsandbits:chiseled_printer",
       "title": "Chisel Station",
-      "description": "An iron chisel over 2 logs over 3 smooth stone slabs. It copies a chiselled block from the bits you feed it.",
+      "description": "Place a Chisel Station. To craft it, put an iron chisel above two logs and three smooth stone slabs below them. Feed it bits to copy a chiselled block.",
       "criteria": [
         {
           "kind": "hint",
@@ -230,7 +230,7 @@
       "required": false,
       "icon": "alexscaves:cave_map",
       "title": "Cave Biome Map",
-      "description": "Find an Underground Cabin near y 0 (mineshaft chests and cartographers sell maps). Solve a Cave Tablet at its Spelunkery Table, make the codex into a map, and follow it down.",
+      "description": "Get a Cave Biome Map and enter a cave biome. Look near Y 0 for an Underground Cabin. Solve a Cave Tablet at the Spelunkery Table inside, then turn the codex into a map and follow it.",
       "criteria": [
         {
           "kind": "have",
@@ -249,7 +249,7 @@
       "required": false,
       "icon": "alexscaves:amber_curiosity",
       "title": "Cave Biomes",
-      "description": "Each cave biome has something only it holds. Bring one back: amber or a Grottoceratops hide from the Primordial Caves, or neodymium, pearls, caramel or moth dust.",
+      "description": "Enter a cave biome and collect one souvenir. In the Primordial Caves, look for an Amber Curiosity or a Tough Hide. Raw neodymium, a pearl, caramel or moth dust also count.",
       "criteria": [
         {
           "kind": "biome",
@@ -301,7 +301,7 @@
       "frame": "goal",
       "icon": "minecraft:heart_of_the_sea",
       "title": "Heart of the Sea",
-      "description": "Treasure maps from shipwrecks and ocean ruins lead to buried chests that hold it. 8 nautilus shells and 4 silver plates round it make a Conduit; place it.",
+      "description": "Find a Heart of the Sea in buried treasure using a map from a shipwreck or ocean ruin. Craft a Conduit with the heart, eight nautilus shells and four silver plates. Place the Conduit.",
       "criteria": [
         {
           "kind": "have",
@@ -398,7 +398,7 @@
       "required": false,
       "icon": "farmersdelight:roast_chicken_block",
       "title": "A Feast",
-      "description": "Prepare roast chicken at the prep table or cook a stuffed pumpkin in a cooking pot. Set the feast down so everyone can share it.",
+      "description": "Place a whole feast on a block. Try Roast Chicken from the Prep Table or a Stuffed Pumpkin from the Cooking Pot. A single serving won’t count.",
       "criteria": [
         {
           "kind": "hint",
@@ -446,7 +446,7 @@
       "parent": "quicksilver",
       "icon": "irons_spellbooks:iron_spell_book",
       "title": "Ironbound Tome",
-      "description": "2 gold ingots, 4 leather, paper, Arcane Cloth and Uncommon Ink. Arcane Cloth is woven at the loom from wool and arcane essence. Uncommon Ink is common ink and a silver ingot in a heated mixer.",
+      "description": "Craft an Ironbound Tome with two gold ingots, four leather, paper, Arcane Cloth and Uncommon Ink. Weave wool and arcane essence at a loom. Mix common ink with a silver ingot in a heated mixer.",
       "criteria": [
         {
           "kind": "have",
@@ -461,7 +461,7 @@
       "parent": "tome",
       "icon": "irons_spellbooks:frostward_ring",
       "title": "Ward Ring",
-      "description": "Make an Arcana Bench on an inlaid stump (book, candle over 3 planks over 2 logs). There, set a silver ingot with a spore blossom or flowering azalea for a Poisonward Ring, or a Permafrost Shard for Frostward.",
+      "description": "Make a ward ring at the Arcana Bench. Combine silver with a spore blossom or flowering azalea for a Poisonward Ring, or with a Permafrost Shard for a Frostward Ring.",
       "criteria": [
         {
           "kind": "have",
@@ -563,7 +563,7 @@
       ],
       "icon": "exile_frontier:sour_turf",
       "title": "The Dissonance",
-      "description": "In the Settling, find the violet country where the ground has gone sour. It creeps into the soil and stone it touches; water, an air gap, bellbronze edging or a planted chime lily stops it; a Harmonizer tunes it back.",
+      "description": "Enter the Dissonance. Look for violet ground in the Settling. Water, a gap in the ground, a border of bellbronze or a planted chime lily can stop it spreading.",
       "criteria": [
         {
           "kind": "biome",
@@ -641,7 +641,7 @@
       "frame": "task",
       "icon": "create:brass_tunnel",
       "title": "Splitting the Belt",
-      "description": "One belt rarely feeds just one machine. A brass tunnel over a belt shares what passes with the belts beside it; a brass funnel takes only what its filter names.",
+      "description": "Place a brass tunnel over a belt to split items between belts, or place a brass funnel to filter which items pass through.",
       "criteria": [
         {
           "kind": "hint",
@@ -658,7 +658,7 @@
       "frame": "task",
       "icon": "create:rotation_speed_controller",
       "title": "Speed to Order",
-      "description": "Machines want different speeds from one shaft. A rotation speed controller (a precision mechanism) sets the large cogwheel on top of it to the speed you choose.",
+      "description": "Place a Rotation Speed Controller and put a large cogwheel on top. Use the controller to choose how fast that cogwheel turns.",
       "criteria": [
         {
           "kind": "hint",
@@ -675,7 +675,7 @@
       "frame": "task",
       "icon": "create:display_link",
       "title": "Reading at a Glance",
-      "description": "Walking round to check every tank wastes the day. A display link fixed to a depot, tank or gauge writes what it reads onto a display board or nixie tubes you link it to.",
+      "description": "Place a Display Link and either a Display Board or a Nixie Tube. Attach the link to a depot, tank or gauge to show its reading on the display.",
       "criteria": [
         {
           "kind": "hint",
@@ -732,7 +732,7 @@
       "frame": "task",
       "icon": "tconstruct:silky_cloth",
       "title": "Silky Cloth",
-      "description": "Some blocks break into nothing useful. Cobweb soaked in molten rose gold makes silky cloth, the stuff of the silky modifier: a tool that lifts glass and ore whole.",
+      "description": "Soak a cobweb in molten rose gold to make Silky Cloth. Use it to add the Silky modifier to a tool so you can pick up glass and ore blocks intact.",
       "criteria": [
         {
           "kind": "have",
@@ -747,7 +747,7 @@
       "required": false,
       "icon": "create:fluid_tank",
       "title": "A Boiler",
-      "description": "A Fluid Tank becomes a boiler with water pumped in and heat under it: a Blaze Burner, or a fire or lava below. Its gauge says what it lacks.",
+      "description": "Place a Fluid Tank and a pump. Pump water into the tank and heat it from below with a Blaze Burner, fire or lava. Check the boiler gauge to see what it still needs.",
       "criteria": [
         {
           "kind": "hint",
@@ -803,7 +803,7 @@
       "required": false,
       "icon": "exile_frontier:shardglass",
       "title": "The Shard Brood",
-      "description": "After the Matriarch falls, shardlings and brood climbers scale the town wall in the dark. Overhanging lips and barbed coping turn them back.",
+      "description": "Repel a Shard Brood attack on a town. After the Matriarch falls, shardlings and brood climbers can scale walls at night. Add overhangs or barbed coping to keep them out.",
       "criteria": [
         {
           "kind": "hint",
@@ -960,7 +960,7 @@
       "required": false,
       "frame": "challenge",
       "title": "Shift Change",
-      "description": "Reach Engineering 15. Fit a clockwork bearing to drive the factory clock hands. Set a cuckoo clock indoors and a desk bell for the shift change.",
+      "description": "Reach Engineering level 15. Place a clockwork bearing, a cuckoo clock and a desk bell. Build or repair machines to train Engineering.",
       "icon": "create:clockwork_bearing",
       "criteria": [
         {
@@ -985,7 +985,7 @@
           "kind": "skill",
           "skill": "engineering",
           "level": 15,
-          "say": "Engineering 15"
+          "say": "Reach Engineering level 15"
         }
       ]
     },
@@ -1229,7 +1229,7 @@
       "required": false,
       "frame": "challenge",
       "title": "Three Matched Gears",
-      "description": "Reach Engineering 10. At the workbench, surround a metal rod with four sheets of the same metal. Make one gear each from lead, silver and gold.",
+      "description": "Reach Engineering level 10. Make a lead gear, a silver gear and a gold gear. At the Workbench, surround each rod with four sheets of the same metal. Build machines to train Engineering.",
       "icon": "exile_core:lead_gear",
       "criteria": [
         {
@@ -1251,7 +1251,7 @@
           "kind": "skill",
           "skill": "engineering",
           "level": 10,
-          "say": "Engineering 10"
+          "say": "Reach Engineering level 10"
         }
       ]
     },
@@ -1555,7 +1555,7 @@
       "required": false,
       "frame": "goal",
       "title": "Beyond the Skylight",
-      "description": "Reach Fishing 10. Take a rod underground below the reach of daylight. Fish a dark pool for a glowfish and a cave eel.",
+      "description": "Reach Fishing level 10. Catch a glowfish and a cave eel in dark underground pools. Catching fish in any biome trains Fishing.",
       "icon": "tide:glowfish",
       "criteria": [
         {
@@ -1574,7 +1574,7 @@
           "kind": "skill",
           "skill": "fishing",
           "level": 10,
-          "say": "Fishing 10"
+          "say": "Reach Fishing level 10"
         }
       ]
     },
@@ -1618,7 +1618,7 @@
       "required": false,
       "frame": "challenge",
       "title": "The Cave Catch Book",
-      "description": "Reach Fishing 15. Finish the underground survey by landing an iron tetra, an echo snapper and a cave anglerfish. Fish different pools to fill the gaps.",
+      "description": "Reach Fishing level 15. Catch an iron tetra, an echo snapper and a cave anglerfish. Try different underground pools to find all three.",
       "icon": "tide:iron_tetra",
       "criteria": [
         {
@@ -1643,7 +1643,7 @@
           "kind": "skill",
           "skill": "fishing",
           "level": 15,
-          "say": "Fishing 15"
+          "say": "Reach Fishing level 15"
         }
       ]
     },
@@ -1783,7 +1783,7 @@
       "required": false,
       "frame": "challenge",
       "title": "Last Sitting",
-      "description": "Reach Cooking 15. Taste the savory bun, fish stir-fry and sweet bun during service. Spread the tasting across several meals as you get hungry.",
+      "description": "Reach Cooking level 15. Eat a savory bun, fish stir-fry and a sweet bun. You can eat them at separate meals. Prepare meals in a kitchen to train Cooking.",
       "icon": "wok_and_bowl:savory_bun",
       "criteria": [
         {
@@ -1808,7 +1808,7 @@
           "kind": "skill",
           "skill": "cooking",
           "level": 15,
-          "say": "Cooking 15"
+          "say": "Reach Cooking level 15"
         }
       ]
     },
@@ -2006,7 +2006,7 @@
       "required": false,
       "frame": "goal",
       "title": "The Field Apothecary",
-      "description": "Reach Alchemy 10. Grind fresh herbs with a mortar and pestle, discover three distinct effects at the cauldron and fill a flask for the patrol.",
+      "description": "Reach Alchemy level 10. Brew at a cauldron to discover three effects and train Alchemy. Collect a filled flask and a mortar and pestle.",
       "icon": "exile_core:flask",
       "criteria": [
         {
@@ -2029,7 +2029,7 @@
           "kind": "skill",
           "skill": "alchemy",
           "level": 10,
-          "say": "Alchemy 10"
+          "say": "Reach Alchemy level 10"
         }
       ]
     },
@@ -2141,7 +2141,7 @@
       "icon": "exile_frontier:bellbronze_ingot",
       "title": "Bellbronze and the Tuned Core",
       "frame": "task",
-      "description": "The Tolling Ring drops 6-12 Bellbronze Ingots, and every fighter gets a Tuned Core. Pick them up where it fell.",
+      "description": "Pick up a Bellbronze Ingot and the Tuned Core after defeating the Tolling Ring. Each fighter gets a core.",
       "criteria": [
         {
           "kind": "advancement",
@@ -2159,7 +2159,7 @@
       "icon": "create:precision_mechanism",
       "title": "Precision mechanism",
       "frame": "task",
-      "description": "Gold ore lies at y 32 and below. Press gold ingots into sheets; on a depot, deployers add a cogwheel, a large cogwheel and an iron nugget, round and round. A deployer's tube is glass pane, copper wire, iron sheet.",
+      "description": "Make a Precision Mechanism. Start with a gold sheet on a depot. Use deployers to add a small cogwheel, a large cogwheel and an iron nugget, in that order. Repeat until the mechanism is complete.",
       "criteria": [
         {
           "kind": "advancement",
@@ -2178,7 +2178,7 @@
       "icon": "exile_core:cupel_hearth",
       "title": "Set up a cupel hearth",
       "frame": "task",
-      "description": "Craft a hearth from four bricks, bone ash and an iron plate. Place it by a Chemist’s Bench with a lit fire. Cupel four lead ingots with bone ash for two silver nuggets.",
+      "description": "Place a Cupel Hearth next to a Chemist’s Bench with a lit fire. Craft the hearth with four bricks, bone ash and an iron plate. Heat four lead ingots with bone ash to get two silver nuggets.",
       "criteria": [
         {
           "kind": "advancement",
@@ -2234,7 +2234,7 @@
       "icon": "create:fluid_tank",
       "title": "A boiler with water and heat",
       "frame": "task",
-      "description": "A Fluid Tank becomes a boiler with water pumped in and heat under it: a Blaze Burner, or a fire or lava below. Its gauge says what it lacks.",
+      "description": "Place a Fluid Tank and a pump. Pump water into the tank and heat it from below with a Blaze Burner, fire or lava. Check the boiler gauge to see what it still needs.",
       "criteria": [
         {
           "kind": "advancement",
@@ -2253,7 +2253,7 @@
       "icon": "create:fluid_tank",
       "title": "Steam engine",
       "frame": "challenge",
-      "description": "2 Steam Engines on one Fluid Tank boiler (2 lead ingots each). A boiler runs at its lowest of size, water and heat: two engines need more tanks, pumps feeding water and two Blaze Burners.",
+      "description": "Place a Fluid Tank and two Steam Engines. To run both engines, attach them to one boiler, pump in water and heat it with two Blaze Burners.",
       "criteria": [
         {
           "kind": "advancement",
@@ -2272,7 +2272,7 @@
       "icon": "create_connected:kinetic_battery",
       "title": "Kinetic battery",
       "frame": "task",
-      "description": "A precision mechanism, iron sheets, a brass casing, lead and a large cogwheel make 8. It stores turning when nothing uses it and gives it back later.",
+      "description": "Place a Kinetic Battery to store spare power from a spinning shaft. A precision mechanism, iron sheets, a brass casing, lead and a large cogwheel make eight batteries.",
       "criteria": [
         {
           "kind": "advancement",
@@ -2288,7 +2288,7 @@
       "icon": "create:mechanical_arm",
       "title": "Mechanical arm",
       "frame": "task",
-      "description": "Make one at the Workbench from brass sheets and casings, an electron tube (glass pane, copper wire, iron sheet) and a precision mechanism. Click its pick-up and drop-off spots before placing it.",
+      "description": "Place a Mechanical Arm. Craft it at the Workbench with brass sheets, brass casings, an electron tube and a precision mechanism. Select the pickup and delivery points before placing it.",
       "criteria": [
         {
           "kind": "advancement",
@@ -2304,7 +2304,7 @@
       "icon": "create:weighted_ejector",
       "title": "Weighted ejector",
       "frame": "task",
-      "description": "Make one at the Workbench (brass sheets, lead, depots, cogwheels). Click a target before placing it, and it throws whatever lands on it there, across gaps.",
+      "description": "Place a Weighted Ejector. Craft it at the Workbench with brass sheets, lead, depots and cogwheels. Select a landing spot before placing it to aim the items it launches.",
       "criteria": [
         {
           "kind": "advancement",
@@ -2336,7 +2336,7 @@
       "icon": "create:crushed_raw_iron",
       "title": "Crush ore for more metal",
       "frame": "task",
-      "description": "Drop raw iron between two crushing wheels turning toward each other and collect the crushed iron. Wash or smelt it for more metal.",
+      "description": "Feed raw copper, iron or zinc between two Crushing Wheels and collect the crushed ore. Make the wheels in a grid of Mechanical Crafters.",
       "criteria": [
         {
           "kind": "advancement",
@@ -2409,7 +2409,7 @@
       "icon": "irons_spellbooks:frostward_ring",
       "title": "Ward ring",
       "frame": "task",
-      "description": "Make an Arcana Bench on an inlaid stump (book, candle over 3 planks over 2 logs). There, set a silver ingot with a spore blossom or flowering azalea for a Poisonward Ring, or a Permafrost Shard for Frostward.",
+      "description": "Make a ward ring at the Arcana Bench. Combine silver with a spore blossom or flowering azalea for a Poisonward Ring, or with a Permafrost Shard for a Frostward Ring.",
       "criteria": [
         {
           "kind": "advancement",
@@ -2462,7 +2462,7 @@
       "icon": "alexscaves:cave_map",
       "title": "A cave biome map",
       "frame": "task",
-      "description": "Find an Underground Cabin near y 0 (mineshaft chests and cartographers sell maps). Solve a Cave Tablet at its Spelunkery Table, make the codex into a map, and follow it down.",
+      "description": "Get a Cave Biome Map and enter a cave biome. Look near Y 0 for an Underground Cabin. Solve a Cave Tablet at the Spelunkery Table inside, then turn the codex into a map and follow it.",
       "criteria": [
         {
           "kind": "advancement",
@@ -2496,7 +2496,7 @@
       "icon": "minecraft:heart_of_the_sea",
       "title": "Heart of the sea and a conduit",
       "frame": "task",
-      "description": "Treasure maps from shipwrecks and ocean ruins lead to buried chests that hold it. 8 nautilus shells and 4 silver plates round it make a Conduit; place it.",
+      "description": "Find a Heart of the Sea in buried treasure using a map from a shipwreck or ocean ruin. Craft a Conduit with the heart, eight nautilus shells and four silver plates. Place the Conduit.",
       "criteria": [
         {
           "kind": "advancement",
@@ -2546,7 +2546,7 @@
       "icon": "exile_frontier:sour_turf",
       "title": "Find the Dissonance",
       "frame": "task",
-      "description": "In the Settling, find the violet country where the ground has gone sour. It creeps into the soil and stone it touches; water, an air gap, bellbronze edging or a planted chime lily stops it; a Harmonizer tunes it back.",
+      "description": "Enter the Dissonance. Look for violet ground in the Settling. Water, a gap in the ground, a border of bellbronze or a planted chime lily can stop it spreading.",
       "criteria": [
         {
           "kind": "advancement",

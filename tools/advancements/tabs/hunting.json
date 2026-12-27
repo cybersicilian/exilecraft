@@ -101,13 +101,13 @@
       "parent": "trophy",
       "icon": "minecraft:rabbit_foot",
       "title": "Reading sign",
-      "description": "Reach Hunting 45. Hunt 100 furred animals. With practice you can read a track’s age and tell how large the animal was.",
+      "description": "Reach Hunting level 45. Kill 100 animals that drop pelts, such as tigers or maned wolves. Track game and dress your kills to train Hunting.",
       "criteria": [
         {
           "kind": "skill",
           "skill": "hunting",
           "level": 45,
-          "say": "Hunting 45"
+          "say": "Reach Hunting level 45"
         },
         {
           "kind": "kill",
@@ -210,13 +210,13 @@
       "frame": "challenge",
       "icon": "minecraft:wither_skeleton_skull",
       "title": "Apex",
-      "description": "Reach Hunting 99. Track a furred animal by its prints and finish the hunt. Check your Ledger for the hunting mastery you need.",
+      "description": "Reach Hunting level 99. Kill an animal that drops a pelt, such as a tiger or a maned wolf. Tracking game and mounting trophies also train Hunting.",
       "criteria": [
         {
           "kind": "skill",
           "skill": "hunting",
           "level": 99,
-          "say": "Hunting 99"
+          "say": "Reach Hunting level 99"
         },
         {
           "kind": "kill",

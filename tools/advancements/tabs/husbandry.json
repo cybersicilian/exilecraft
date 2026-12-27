@@ -119,13 +119,13 @@
       "parent": "trough",
       "icon": "minecraft:oak_fence_gate",
       "title": "Breeding pens",
-      "description": "Reach Husbandry 20. Tend your herd until you can build pens and skeps. Bring two farm animals into a pen and breed them.",
+      "description": "Reach Husbandry level 20. Breed two farm animals. Breeding livestock, milking cows and shearing sheep all train Husbandry.",
       "criteria": [
         {
           "kind": "skill",
           "skill": "husbandry",
           "level": 20,
-          "say": "Husbandry 20"
+          "say": "Reach Husbandry level 20"
         },
         {
           "kind": "raw",
@@ -146,7 +146,7 @@
       ],
       "icon": "exile_genomics:breeders_loupe",
       "title": "The Breeder's Loupe",
-      "description": "Reach Husbandry 30. Make a Breeder’s Loupe and carry it to the pen. Inspect each animal’s traits before pairing parents.",
+      "description": "Reach Husbandry level 30. Obtain a Breeder’s Loupe. Raise livestock to train Husbandry. Use the loupe to compare the traits two parents could pass on.",
       "criteria": [
         {
           "kind": "have",
@@ -157,7 +157,7 @@
           "kind": "skill",
           "skill": "husbandry",
           "level": 30,
-          "say": "Husbandry 30"
+          "say": "Reach Husbandry level 30"
         }
       ]
     },
@@ -251,13 +251,13 @@
       "frame": "challenge",
       "icon": "minecraft:golden_carrot",
       "title": "Drover",
-      "description": "Reach Husbandry 90. Raise livestock through successive generations. Breed another pair once you’ve gained the experience shown in your Ledger.",
+      "description": "Reach Husbandry level 90. Breed a pair of livestock. Herding animals, shearing sheep and milking cows also train Husbandry.",
       "criteria": [
         {
           "kind": "skill",
           "skill": "husbandry",
           "level": 90,
-          "say": "Husbandry 90"
+          "say": "Reach Husbandry level 90"
         },
         {
           "kind": "raw",

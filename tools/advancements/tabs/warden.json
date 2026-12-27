@@ -319,7 +319,7 @@
       "required": false,
       "icon": "satiscraftory:resource_scanner",
       "title": "How much is down there",
-      "description": "Reach Mining 45. Carry a resource scanner into the field. As you gain mining experience, it shows the size and location of a deposit within the chunk.",
+      "description": "Reach Mining level 45. Obtain a Resource Scanner. Mine ore or prospect for deposits to train Mining. The scanner shows the size and location of a deposit.",
       "criteria": [
         {
           "kind": "have",
@@ -330,7 +330,7 @@
           "kind": "skill",
           "skill": "mining",
           "level": 45,
-          "say": "Mining 45"
+          "say": "Reach Mining level 45"
         }
       ]
     },
@@ -651,7 +651,7 @@
       "icon": "satiscraftory:resource_scanner",
       "title": "How much is down there",
       "frame": "task",
-      "description": "Reach Mining 45. Carry a resource scanner into the field. As you gain mining experience, it shows the size and location of a deposit within the chunk.",
+      "description": "Reach Mining level 45. Obtain a Resource Scanner. Mine ore or prospect for deposits to train Mining. The scanner shows the size and location of a deposit.",
       "criteria": [
         {
           "kind": "advancement",

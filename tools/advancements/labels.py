@@ -53,7 +53,7 @@ def auto(c):
         verb = HINT_VERBS.get(trig) or thing(trig)
         text = f"{verb} {thing(c['match'])}{times}" if c.get("match") else f"{verb}{times}"
     elif kind == "skill":
-        text = f"{thing(c['skill'])} level {c.get('level', 1)}"
+        text = f"Reach {thing(c['skill']).title()} level {c.get('level', 1)}"
     elif kind in ("biome", "dimension"):
         text = f"Visit {thing(c['match'])}"
     elif kind == "advancement":

@@ -23,7 +23,7 @@
     "carpentry": {
       "icon": "chipped:carpenters_table",
       "title": "The carpentry bench",
-      "description": "Furniture, doors and trims are made at the carpentry bench.",
+      "description": "Place a Carpentry Bench to make furniture, doors and trim.",
       "criteria": [
         {
           "kind": "hint",
@@ -36,7 +36,7 @@
     "masonry": {
       "icon": "chipped:mason_table",
       "title": "The masonry table",
-      "description": "Cut stone, bricks and tiles are made at the masonry table.",
+      "description": "Place a Masonry Table to cut stone, bricks and tiles.",
       "criteria": [
         {
           "kind": "hint",
@@ -50,7 +50,7 @@
       "parent": "carpentry",
       "icon": "handcrafted:oak_chair",
       "title": "Furnished",
-      "description": "A chair and a table make a room more than walls: the home scan scores the furniture in it.",
+      "description": "Place a chair and a table in your home. Furniture adds to the room’s score.",
       "criteria": [
         {
           "kind": "hint",
@@ -70,7 +70,7 @@
       "parent": "furnished",
       "icon": "minecraft:red_bed",
       "title": "A bedroom",
-      "description": "A roofed room with a bed in it, lit and with a door. The scan names it a bedroom.",
+      "description": "Make a bedroom. Enclose a room with a roof and a door, add a light and put a bed inside.",
       "criteria": [
         {
           "kind": "hint",
@@ -104,7 +104,7 @@
       ],
       "icon": "minecraft:white_stained_glass",
       "title": "Stained glass",
-      "description": "Dye glass at the glassblower's bench for coloured windows.",
+      "description": "Place a Glassblower’s Bench and collect stained glass. Use dye on glass at the bench to colour it.",
       "criteria": [
         {
           "kind": "hint",
@@ -123,13 +123,13 @@
       "parent": "trade_room",
       "icon": "exile_core:oak_chest",
       "title": "Carried whole",
-      "description": "Reach Construction 20. Build and furnish rooms until you learn to lift a full chest or skill station. Carry it to its new place without emptying it.",
+      "description": "Reach Construction level 20. Build and furnish rooms. You’ll learn to carry a full chest or skill station without emptying it.",
       "criteria": [
         {
           "kind": "skill",
           "skill": "construction",
           "level": 20,
-          "say": "Construction 20"
+          "say": "Reach Construction level 20"
         }
       ]
     },
@@ -156,7 +156,7 @@
       ],
       "icon": "minecraft:cake",
       "title": "Dining room",
-      "description": "A room with a table and chairs to eat at, or a tavern. The scan names it.",
+      "description": "Make a dining room or tavern. Put a table and chairs in an enclosed room and check the room type in your Ledger.",
       "criteria": [
         {
           "kind": "hint",
@@ -191,7 +191,7 @@
       ],
       "icon": "minecraft:armor_stand",
       "title": "A museum",
-      "description": "A room of cases, stands and trophies. Each piece donated to it is scored.",
+      "description": "Make a museum by furnishing a room with display cases, stands and trophies. Donated items add to its score.",
       "criteria": [
         {
           "kind": "hint",
@@ -223,13 +223,13 @@
       "parent": "lift",
       "icon": "create:andesite_casing",
       "title": "Machines carried",
-      "description": "Reach Construction 40. Practice construction after learning to move full chests. The next lifting technique lets you move an entire machine.",
+      "description": "Reach Construction level 40. Furnish rooms or repair damaged walls to learn to move a machine in one piece.",
       "criteria": [
         {
           "kind": "skill",
           "skill": "construction",
           "level": 40,
-          "say": "Construction 40"
+          "say": "Reach Construction level 40"
         }
       ]
     },
@@ -238,13 +238,13 @@
       "frame": "challenge",
       "icon": "minecraft:oak_sign",
       "title": "Signed",
-      "description": "Reach Construction 99. Master construction by finishing rooms. Sign a room you built so visitors can see its name, style and maker.",
+      "description": "Reach Construction level 99. Build and furnish rooms to master Construction. You can then sign a room so visitors see its name, style and builder.",
       "criteria": [
         {
           "kind": "skill",
           "skill": "construction",
           "level": 99,
-          "say": "Construction 99"
+          "say": "Reach Construction level 99"
         }
       ]
     }

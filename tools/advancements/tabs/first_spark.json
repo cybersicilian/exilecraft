@@ -67,7 +67,7 @@
       "parent": "spark",
       "icon": "exile_core:red_wire",
       "title": "Energy Wires",
-      "description": "5 conduit binder, 2 copper wire, a dye and a lead plate make 8 energy wire. Each colour carries its own current. Binder is clay, gravel and sand, smelted.",
+      "description": "Collect 16 energy wires. Make two batches of eight. Each batch uses five conduit binder, two copper wires, a dye and a lead plate. Smelt a mixture of clay, gravel and sand to make binder.",
       "criteria": [
         {
           "kind": "have",
@@ -84,7 +84,7 @@
       "required": false,
       "icon": "createdieselgenerators:burner",
       "title": "Plant Oil Burner",
-      "description": "Press seeds in a basin for plant oil (100 mB a seed) and bucket it. Build a Burner at the Workbench: it runs on oil instead of coal.",
+      "description": "Place a Burner and fill a bucket with plant oil. Press ten seeds in a basin for 100 mB of oil each. Craft the Burner at the Workbench.",
       "criteria": [
         {
           "kind": "hint",
@@ -176,7 +176,7 @@
       "frame": "goal",
       "icon": "storagedrawers:controller",
       "title": "Drawer Controller",
-      "description": "6 stone, 2 brass ingots, a drawer, a precision mechanism and 2 resonium dust, at the Workbench. Set it among your drawers: hand it items and it files them.",
+      "description": "Place a Drawer Controller beside your drawers to sort items into them. Craft it at the Workbench with six stone, two brass ingots, a drawer, a precision mechanism and two resonium dust.",
       "criteria": [
         {
           "kind": "hint",
@@ -248,7 +248,7 @@
       "required": false,
       "icon": "createbigcannons:solid_shot",
       "title": "Cannon",
-      "description": "A Cannon Mount (cast iron sheets, shafts, cogwheels, gunpowder) at the Workbench, and Solid Shot (4 iron ingots, 2 iron nuggets, a wooden slab). Load it, sit at it and fire.",
+      "description": "Place a Cannon Mount. Craft Solid Shot from four iron ingots, two iron nuggets and a wooden slab. Load the cannon, sit in its seat and fire.",
       "criteria": [
         {
           "kind": "hint",
@@ -2034,7 +2034,7 @@
       "icon": "exile_core:red_wire",
       "title": "Energy wires",
       "frame": "task",
-      "description": "5 conduit binder, 2 copper wire, a dye and a lead plate make 8 energy wire. Each colour carries its own current. Binder is clay, gravel and sand, smelted.",
+      "description": "Collect 16 energy wires. Make two batches of eight. Each batch uses five conduit binder, two copper wires, a dye and a lead plate. Smelt a mixture of clay, gravel and sand to make binder.",
       "criteria": [
         {
           "kind": "advancement",
@@ -2105,7 +2105,7 @@
       "icon": "createdieselgenerators:burner",
       "title": "Burn plant oil for power",
       "frame": "task",
-      "description": "Press seeds in a basin for plant oil (100 mB a seed) and bucket it. Build a Burner at the Workbench: it runs on oil instead of coal.",
+      "description": "Place a Burner and fill a bucket with plant oil. Press ten seeds in a basin for 100 mB of oil each. Craft the Burner at the Workbench.",
       "criteria": [
         {
           "kind": "advancement",
@@ -2155,7 +2155,7 @@
       "icon": "storagedrawers:controller",
       "title": "Drawer controller",
       "frame": "task",
-      "description": "6 stone, 2 brass ingots, a drawer, a precision mechanism and 2 resonium dust, at the Workbench. Set it among your drawers: hand it items and it files them.",
+      "description": "Place a Drawer Controller beside your drawers to sort items into them. Craft it at the Workbench with six stone, two brass ingots, a drawer, a precision mechanism and two resonium dust.",
       "criteria": [
         {
           "kind": "advancement",
@@ -2238,7 +2238,7 @@
       "icon": "createbigcannons:solid_shot",
       "title": "Fire a cannon",
       "frame": "task",
-      "description": "A Cannon Mount (cast iron sheets, shafts, cogwheels, gunpowder) at the Workbench, and Solid Shot (4 iron ingots, 2 iron nuggets, a wooden slab). Load it, sit at it and fire.",
+      "description": "Place a Cannon Mount. Craft Solid Shot from four iron ingots, two iron nuggets and a wooden slab. Load the cannon, sit in its seat and fire.",
       "criteria": [
         {
           "kind": "advancement",

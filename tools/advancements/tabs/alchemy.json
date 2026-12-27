@@ -240,7 +240,7 @@
       "frame": "goal",
       "icon": "exile_core:cauldron",
       "title": "The great cauldron",
-      "description": "Reach Alchemy 65. Wall an iron cauldron in brick over a campfire. Hang a chain ladle from iron bars overhead and strike the structure with a hammer to triple each batch.",
+      "description": "Reach Alchemy level 65. Brew potions to train Alchemy. Form a Great Cauldron with a hammer. Surround an iron cauldron with bricks over a campfire and hang a chain ladle from iron bars above it.",
       "criteria": [
         {
           "kind": "hint",
@@ -252,7 +252,7 @@
           "kind": "skill",
           "skill": "alchemy",
           "level": 65,
-          "say": "Alchemy 65"
+          "say": "Reach Alchemy level 65"
         }
       ]
     }

@@ -34,7 +34,7 @@
       "parent": "dark_altar",
       "icon": "goety:dark_wand",
       "title": "A servant",
-      "description": "Reach Summoning 35. Fit a focus to a Dark Wand. Practice summoning until the dead you raise can stay on their feet.",
+      "description": "Reach Summoning level 35. Obtain a Dark Wand. Fight with constructs, sentries or clay soldiers to train Summoning.",
       "criteria": [
         {
           "kind": "have",
@@ -45,7 +45,7 @@
           "kind": "skill",
           "skill": "summoning",
           "level": 35,
-          "say": "Summoning 35"
+          "say": "Reach Summoning level 35"
         }
       ]
     },

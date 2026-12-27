@@ -372,7 +372,7 @@
       "required": false,
       "icon": "exile_commons:garnet_bead",
       "title": "Inlay the Stump",
-      "description": "The stump's grid starts at 2x2. Sneak-use a bare outer cell with 3 Garnet Beads to inlay it; 5 cells make a full 3x3. Monsters drop beads. Beds and paragliders need it.",
+      "description": "Expand the crafting stump by one slot. Hold 10 Garnet Beads, sneak and use an empty slot next to an unlocked one. Monsters drop the beads. Unlock all five outer slots for a 3×3 grid.",
       "criteria": [
         {
           "kind": "hint",
@@ -405,7 +405,7 @@
       "parent": "fire",
       "icon": "minecraft:leather",
       "title": "The Hunt",
-      "description": "Kill cows, sheep, pigs or goats with your dagger for rawhide strips and raw hide. 3 hides and a cordage make a Hide Sack.",
+      "description": "Kill two grazing animals such as cows, sheep or goats. Collect two rawhide strips. Combine three raw hides with one cordage to make a Hide Sack.",
       "criteria": [
         {
           "kind": "kill",
@@ -479,7 +479,7 @@
       "required": false,
       "icon": "paraglider:paraglider",
       "title": "Paraglider",
-      "description": "On an inlaid stump: 3 wool, then stick, string, stick, then leather. String comes from spiders and cobwebs, wool from sheep. Heat rising off a fire lifts it.",
+      "description": "Make a Paraglider on a 3×3 crafting stump. Fill the top row with wool. Put string between two sticks in the middle row and leather in the bottom centre. Fires create rising air that lifts you.",
       "criteria": [
         {
           "kind": "have",
@@ -543,7 +543,7 @@
       "required": false,
       "icon": "botania:white_mystical_petal",
       "title": "Glowing Petals",
-      "description": "Mystical Flowers grow wild in 16 bright colours. Pick one and put it on the stump: each flower gives 2 Mystical Petals.",
+      "description": "Collect four Mystical Petals. Pick two Mystical Flowers and put them on the crafting stump. Each flower gives two petals.",
       "criteria": [
         {
           "kind": "have",
@@ -733,7 +733,7 @@
       "required": false,
       "icon": "exile_core:bellows",
       "title": "Bellows",
-      "description": "Plank, leather, plank over a stick, on an inlaid stump. Pump them on a fire or a hearth to make it burn hotter.",
+      "description": "Make bellows on a 3×3 crafting stump. Put leather between two planks with a stick underneath the leather. Use the bellows on a fire or hearth to raise its temperature.",
       "criteria": [
         {
           "kind": "have",
@@ -779,7 +779,7 @@
       "required": false,
       "icon": "exile_core:chemists_bench",
       "title": "Chemist's Bench",
-      "description": "Brick, slab, brick over log, gap, log, on an inlaid stump. At the bench you break stones and ores down into what they are made of.",
+      "description": "Place a Chemist’s Bench. On a 3×3 crafting stump, put a slab between two bricks and a log under each brick. Use the bench to break down stones and ores.",
       "criteria": [
         {
           "kind": "hint",
@@ -2491,7 +2491,7 @@
       "icon": "exile_commons:garnet_bead",
       "title": "Inlay the stump",
       "frame": "task",
-      "description": "The stump's grid starts at 2x2. Sneak-use a bare outer cell with 3 Garnet Beads to inlay it; 5 cells make a full 3x3. Monsters drop beads. Beds and paragliders need it.",
+      "description": "Expand the crafting stump by one slot. Hold 10 Garnet Beads, sneak and use an empty slot next to an unlocked one. Monsters drop the beads. Unlock all five outer slots for a 3×3 grid.",
       "criteria": [
         {
           "kind": "advancement",
@@ -2626,7 +2626,7 @@
       "icon": "exile_core:bellows",
       "title": "Hotter fire: bellows",
       "frame": "task",
-      "description": "Plank, leather, plank over a stick, on an inlaid stump. Pump them on a fire or a hearth to make it burn hotter.",
+      "description": "Make bellows on a 3×3 crafting stump. Put leather between two planks with a stick underneath the leather. Use the bellows on a fire or hearth to raise its temperature.",
       "criteria": [
         {
           "kind": "advancement",

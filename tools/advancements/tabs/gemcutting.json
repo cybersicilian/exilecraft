@@ -183,7 +183,7 @@
       ],
       "icon": "apotheosis:sigil_of_withdrawal",
       "title": "Lifted whole",
-      "description": "Reach Gemcutting 20. Obtain a Sigil of Withdrawal to lift every socketed gem intact. With practice you can also remove a single gem at the vise.",
+      "description": "Reach Gemcutting level 20. Obtain a Sigil of Withdrawal. Cut gems or fit them into sockets to train Gemcutting. The sigil removes gems without breaking them.",
       "criteria": [
         {
           "kind": "have",
@@ -194,7 +194,7 @@
           "kind": "skill",
           "skill": "gemcutting",
           "level": 20,
-          "say": "Gemcutting 20"
+          "say": "Reach Gemcutting level 20"
         }
       ]
     },
@@ -206,7 +206,7 @@
       "frame": "goal",
       "icon": "minecraft:diamond",
       "title": "Diamond",
-      "description": "Reach Gemcutting 45. Mine below Y 0 for a diamond and keep the stone. Practice cutting gems until you can work rare and epic stones.",
+      "description": "Reach Gemcutting level 45. Collect a diamond deep underground. Cut gems and fit them into sockets to train Gemcutting.",
       "criteria": [
         {
           "kind": "have",
@@ -217,7 +217,7 @@
           "kind": "skill",
           "skill": "gemcutting",
           "level": 45,
-          "say": "Gemcutting 45"
+          "say": "Reach Gemcutting level 45"
         }
       ]
     },
@@ -242,13 +242,13 @@
       "frame": "challenge",
       "icon": "minecraft:amethyst_shard",
       "title": "A twinned cut",
-      "description": "Reach Gemcutting 99. Practice at the lapidary wheel to master the twinned cut. A gem cut this way carries two effects in a single socket.",
+      "description": "Reach Gemcutting level 99. Cut gems, set them in sockets and combine accessories to master Gemcutting. A twinned cut gives you two gem effects in one socket.",
       "criteria": [
         {
           "kind": "skill",
           "skill": "gemcutting",
           "level": 99,
-          "say": "Gemcutting 99"
+          "say": "Reach Gemcutting level 99"
         }
       ]
     }

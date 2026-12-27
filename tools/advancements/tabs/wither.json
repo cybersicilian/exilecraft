@@ -442,7 +442,7 @@
       "frame": "task",
       "icon": "ae2:inscriber",
       "title": "Pressed Circuits",
-      "description": "Every processor is stamped. An inscriber (steel and nickel on a mechanical press) presses silicon, gold and certus between the presses found in a fallen star.",
+      "description": "Place an Inscriber. Make it with steel and nickel on a Mechanical Press. Find the inscriber presses inside a fallen meteorite.",
       "criteria": [
         {
           "kind": "hint",
@@ -459,7 +459,7 @@
       "frame": "task",
       "icon": "ae2:drive",
       "title": "Goods in Cells",
-      "description": "A network keeps its goods in cells. An ME drive holds 10 storage cells; a 1k cell holds only things that can't be placed, so blocks still go to drawers and vaults.",
+      "description": "Place an ME Drive and get a 1k storage cell. Each drive holds up to ten cells.",
       "criteria": [
         {
           "kind": "hint",
@@ -506,7 +506,7 @@
       "frame": "task",
       "icon": "ae2:crafting_terminal",
       "title": "Your Grid at a Distance",
-      "description": "A crafting terminal is your own crafting grid at a distance: it draws on the network's cells and makes only what your own hands could make.",
+      "description": "Place a Crafting Terminal on your network. Use its grid to craft with materials stored in the network’s cells.",
       "criteria": [
         {
           "kind": "hint",
@@ -621,7 +621,7 @@
       "frame": "task",
       "icon": "oritech:pump_block",
       "title": "Water That Never Runs Out",
-      "description": "Every pond drains in the end. A pump lowered into a body of water draws from it without emptying it: the first water that never runs out.",
+      "description": "Place a pump in a body of water. It draws water without draining the source.",
       "criteria": [
         {
           "kind": "hint",
@@ -638,7 +638,7 @@
       "frame": "task",
       "icon": "oritech:laser_mirror",
       "title": "Round the Corner, by Light",
-      "description": "A beam runs straight. A laser mirror (silver plates, clear glass, steel) sends it out of the face it points, on to the next block in the way.",
+      "description": "Place a Laser Mirror. Craft it from silver plates, clear glass and steel. Point its output face where you want the beam to go.",
       "criteria": [
         {
           "kind": "hint",
@@ -734,7 +734,7 @@
       "icon": "deeperdarker:bloom_berries",
       "title": "Forage the Otherside",
       "frame": "task",
-      "description": "In the Otherside, bloom berries hang from the sculk.",
+      "description": "Collect bloom berries in the Otherside. Look for berries hanging from sculk.",
       "criteria": [
         {
           "kind": "advancement",
@@ -963,7 +963,7 @@
       "icon": "tconstruct:sledge_hammer",
       "title": "Trip hammer",
       "frame": "task",
-      "description": "Reach Smithing 70. Build and form the trip-hammer forge beside your anvil. Drive its shaft to let the hammer strike for you.",
+      "description": "Reach Smithing level 70. Form a Trip-Hammer Forge beside the anvil. Connect a rotating shaft to power the hammer. Forging parts and casting metal train Smithing.",
       "criteria": [
         {
           "kind": "advancement",
@@ -981,7 +981,7 @@
       "icon": "exile_core:grand_assembly_table",
       "title": "Grand assembly",
       "frame": "task",
-      "description": "Reach Engineering 70. Build the grand assembly table with its press and arm, then form it to finish the joinery’s largest workstation.",
+      "description": "Reach Engineering level 70. Build and repair machines to train Engineering. Assemble the Grand Assembly Table with its press and arm, then use a hammer to form it.",
       "criteria": [
         {
           "kind": "advancement",

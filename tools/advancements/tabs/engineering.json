@@ -23,7 +23,7 @@
     "crank": {
       "icon": "create:hand_crank",
       "title": "By hand",
-      "description": "A hand crank turns a shaft while you hold use on it. Enough for a millstone or a press of small work.",
+      "description": "Place a Hand Crank on a shaft. Hold use on the crank to turn the shaft and drive a millstone or press.",
       "criteria": [
         {
           "kind": "hint",
@@ -52,7 +52,7 @@
       ],
       "icon": "create_connected:shear_pin",
       "title": "Shear pin",
-      "description": "Fit a shear pin to a machine's shaft: it snaps under too much stress, so the machine stops instead of breaking.",
+      "description": "Make a Shear Pin. Fit it to a machine’s shaft to protect the machine if the load gets too high.",
       "criteria": [
         {
           "kind": "have",
@@ -84,7 +84,7 @@
       ],
       "icon": "create:goggles",
       "title": "Engineer's goggles",
-      "description": "Worn, the goggles show a machine's speed and stress, and a tank's contents.",
+      "description": "Obtain Engineer’s Goggles. Wear them to see machine speed, stress and tank contents.",
       "criteria": [
         {
           "kind": "have",
@@ -100,7 +100,7 @@
       ],
       "icon": "create_connected:freewheel_clutch",
       "title": "Freewheel",
-      "description": "A freewheel clutch passes rotation one way only, so a machine can coast.",
+      "description": "Make a Freewheel Clutch. It turns a shaft in one direction and lets the machine coast when the drive stops.",
       "criteria": [
         {
           "kind": "have",
@@ -163,13 +163,13 @@
       "parent": "breaker",
       "icon": "exile_core:and_gate",
       "title": "Logic",
-      "description": "Reach Engineering 30. Practice building machines until you can wire logic gates. Use them to control when a line carries power.",
+      "description": "Reach Engineering level 30. Build machines, connect wires or repair broken machines to unlock logic gates. Check your progress under Skills in the Ledger.",
       "criteria": [
         {
           "kind": "skill",
           "skill": "engineering",
           "level": 30,
-          "say": "Engineering 30"
+          "say": "Reach Engineering level 30"
         }
       ]
     },
@@ -180,7 +180,7 @@
       ],
       "icon": "immersiveengineering:transformer",
       "title": "Substations",
-      "description": "Step a line's voltage up or down with a transformer, so a long line wastes less.",
+      "description": "Place a transformer to change the voltage of a power line. Raise the voltage to lose less power over long distances.",
       "criteria": [
         {
           "kind": "hint",
@@ -198,7 +198,7 @@
       "frame": "goal",
       "icon": "exile_core:engineering_bench",
       "title": "The engineering bench",
-      "description": "The engineering bench makes the Act 5 machines and parts the workbench can't.",
+      "description": "Place an Engineering Bench. Its larger grid lets you make parts that won’t fit on the Workbench.",
       "criteria": [
         {
           "kind": "hint",
@@ -215,7 +215,7 @@
       ],
       "icon": "exile_core:cobalt_speed_upgrade",
       "title": "Cobalt upgrades",
-      "description": "At the engineering bench the upgrades are made of cobalt.",
+      "description": "Make a cobalt machine upgrade at the Engineering Bench.",
       "criteria": [
         {
           "kind": "have",
@@ -248,7 +248,7 @@
       "frame": "goal",
       "icon": "exile_core:grand_assembly_table",
       "title": "The grand assembly",
-      "description": "Reach Engineering 70. Build the grand assembly table with its press and arm, then form it to finish the joinery’s largest workstation.",
+      "description": "Reach Engineering level 70. Build and repair machines to train Engineering. Assemble the Grand Assembly Table with its press and arm, then use a hammer to form it.",
       "criteria": [
         {
           "kind": "hint",
@@ -260,7 +260,7 @@
           "kind": "skill",
           "skill": "engineering",
           "level": 70,
-          "say": "Engineering 70"
+          "say": "Reach Engineering level 70"
         }
       ]
     },
@@ -269,13 +269,13 @@
       "frame": "challenge",
       "icon": "create:precision_mechanism",
       "title": "One more slot",
-      "description": "Reach Engineering 99. Build and improve machines to master engineering. At mastery each machine you build has room for one more upgrade.",
+      "description": "Reach Engineering level 99. Build machines and run new recipes to master Engineering. Each machine you build gains an extra upgrade slot.",
       "criteria": [
         {
           "kind": "skill",
           "skill": "engineering",
           "level": 99,
-          "say": "Engineering 99"
+          "say": "Reach Engineering level 99"
         }
       ]
     }

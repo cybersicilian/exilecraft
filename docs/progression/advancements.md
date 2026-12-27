@@ -51,6 +51,9 @@ library's `leads` package, `tools/leads`), and every advancement of vanilla and 
   requirements lists its criteria as a checklist, a box inked in when done: each criterion's `say`, and
   `After: <title>` for the earlier steps it waits on. The lines keep the lang key the old tree screen read,
   `betteradvancements.criterion.<advancement>.<criterion>`.
+- **Skill goals.** Start with the checklist line, e.g. “Reach Mining level 20.” Follow with a way to train it and
+  any other actions that count. The public wiki hides that first sentence. For item goals, check the recipe,
+  station assignments and actual skill rules before naming a requirement. Keep optional usage tips separate.
 - **Run ahead freely.** Every criterion counts from the first login, whether its node shows yet or not; a node whose
   `after` was not yet earned completes the moment it is. Criteria are sticky.
 - **The toast** (`client/progress/ExileToast`): a parchment slip top right, the node's icon and title in ink, a wax

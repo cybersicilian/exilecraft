@@ -16,7 +16,7 @@
     "mushrooms": {
       "icon": "minecraft:red_mushroom",
       "title": "Mushrooms",
-      "description": "Mushrooms grow in the shade of dark forests and swamps, and on cave floors. Dreamshrooms glow faintly at night.",
+      "description": "Pick a mushroom. Look on cave floors or in the shade of dark forests and swamps. Dreamshrooms glow faintly at night.",
       "criteria": [
         {
           "kind": "have",
@@ -28,7 +28,7 @@
     "herbs": {
       "icon": "hexalia:mandrake",
       "title": "Herbs",
-      "description": "Mandrake, witchweed, ghost fern, spirit bloom and celestial bloom grow wild in the overworld. Each is an alchemy ingredient.",
+      "description": "Pick a wild herb in the Overworld. Look for mandrake, witchweed, ghost fern, spirit bloom or celestial bloom.",
       "criteria": [
         {
           "kind": "have",
@@ -40,7 +40,7 @@
     "shore": {
       "icon": "hexalia:siren_kelp",
       "title": "Water's edge",
-      "description": "Siren kelp, lotus flowers, saltsprout and wild rice grow at the shore, in marshes and by rivers.",
+      "description": "Pick siren kelp, a lotus flower, saltsprout or wild rice. Search along shorelines, in marshes and beside rivers.",
       "criteria": [
         {
           "kind": "have",
@@ -53,7 +53,7 @@
       "parent": "herbs",
       "icon": "exile_core:sunwort_bloom",
       "title": "Sunwort",
-      "description": "Sunwort opens only in full sun. Pick its bloom (use the open flower) while it is open.",
+      "description": "Pick a sunwort bloom. Wait for the flower to open in full sunlight, then use it to collect the bloom.",
       "criteria": [
         {
           "kind": "have",
@@ -68,7 +68,7 @@
       ],
       "icon": "minecraft:sweet_berries",
       "title": "Berries",
-      "description": "Sweet berry bushes grow in taiga, glow berries hang from cave roofs, and chillberries grow in the snow.",
+      "description": "Pick sweet berries from bushes in a taiga, glow berries from cave vines or chillberries in snowy areas.",
       "criteria": [
         {
           "kind": "have",
@@ -113,13 +113,13 @@
       "parent": "censer",
       "icon": "hexalia:spirit_bloom",
       "title": "An eye for herbs",
-      "description": "Reach Foraging 30. Gather wild herbs and compare their tooltips. Once you can read potency, keep the strongest specimens for brewing.",
+      "description": "Reach Foraging level 30. Pick a wild herb such as mandrake, witchweed or ghost fern. Gather wild plants to learn to read an herb’s potency in its tooltip.",
       "criteria": [
         {
           "kind": "skill",
           "skill": "foraging",
           "level": 30,
-          "say": "Foraging 30"
+          "say": "Reach Foraging level 30"
         },
         {
           "kind": "have",
@@ -135,7 +135,7 @@
       ],
       "icon": "exile_wilderness:ochrebloom",
       "title": "Ochrebloom",
-      "description": "A rust-red cushion flower in the cracks of the banded scarps. Picked, it is a dyestuff.",
+      "description": "Pick ochrebloom. Look for its low, rust-red flowers in cracks in the banded cliffs. Use them to make dye.",
       "criteria": [
         {
           "kind": "have",
@@ -167,7 +167,7 @@
       ],
       "icon": "minecraft:crimson_fungus",
       "title": "Nether fungi",
-      "description": "Crimson and warped fungi grow on the Nether's nylium forests, and nether wart by its fortresses.",
+      "description": "Collect crimson fungus or warped fungus in the Nether’s forests, or find nether wart near a fortress.",
       "criteria": [
         {
           "kind": "have",
@@ -183,7 +183,7 @@
       ],
       "icon": "undergarden:blood_mushroom",
       "title": "Under the world",
-      "description": "The Undergarden grows its own: blood mushrooms, underbeans, blisterberries, droopvine and glitterkelp.",
+      "description": "Pick a plant in the Undergarden. Blood mushrooms, underbeans, blisterberries, droopvine and glitterkelp all count.",
       "criteria": [
         {
           "kind": "have",
@@ -199,7 +199,7 @@
       ],
       "icon": "twilightforest:torchberries",
       "title": "Endless dusk",
-      "description": "Torchberries, liveroot and mushgloom grow in the Twilight Forest.",
+      "description": "Collect torchberries, liveroot or mushgloom in the Twilight Forest.",
       "criteria": [
         {
           "kind": "have",
@@ -231,7 +231,7 @@
       ],
       "icon": "aether:blue_berry",
       "title": "Sky berries",
-      "description": "Blueberry bushes grow on the Aether's islands.",
+      "description": "Pick blueberries from bushes on the floating islands of the Aether.",
       "criteria": [
         {
           "kind": "have",
@@ -247,7 +247,7 @@
       ],
       "icon": "deeperdarker:bloom_berries",
       "title": "Bloom berries",
-      "description": "In the Otherside, bloom berries hang from the sculk.",
+      "description": "Collect bloom berries in the Otherside. Look for berries hanging from sculk.",
       "criteria": [
         {
           "kind": "have",
@@ -277,13 +277,13 @@
       "frame": "challenge",
       "icon": "hexalia:celestial_bloom",
       "title": "Off the land",
-      "description": "Reach Foraging 99. Keep harvesting wild patches to master foraging. At mastery a patch you pick grows back within a day.",
+      "description": "Reach Foraging level 99. Gather wild plants, berries and mushrooms to master Foraging. A patch you pick will then grow back within a day.",
       "criteria": [
         {
           "kind": "skill",
           "skill": "foraging",
           "level": 99,
-          "say": "Foraging 99"
+          "say": "Reach Foraging level 99"
         }
       ]
     }

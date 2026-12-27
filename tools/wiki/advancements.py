@@ -110,7 +110,7 @@ class Atlas:
             return text
         # Discovery mode hides numeric skill gates, even on route mirrors.
         # Keep the practical instructions after the gate.
-        return gameplay_text(re.sub(r"^Reach [A-Z][a-z]+ [0-9]+\. ", "", text))
+        return gameplay_text(re.sub(r"^Reach (?:[A-Z][a-z]+ )+(?:level )?[0-9]+\. ", "", text))
 
     def icon(self, rid):
         node = self.nodes[rid]

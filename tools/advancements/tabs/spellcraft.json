@@ -36,7 +36,7 @@
       "frame": "goal",
       "icon": "irons_spellbooks:iron_spell_book",
       "title": "A tome",
-      "description": "Reach Channeling 10. Bind an iron spell book with Arcane Cloth and Uncommon Ink. Practice channeling spells to keep a spell bound in the book.",
+      "description": "Reach Channeling level 10. Obtain an iron spell book. Cast spells with a staff, wand or tome to train Channeling.",
       "criteria": [
         {
           "kind": "have",
@@ -47,7 +47,7 @@
           "kind": "skill",
           "skill": "channeling",
           "level": 10,
-          "say": "Channeling 10"
+          "say": "Reach Channeling level 10"
         }
       ]
     },
