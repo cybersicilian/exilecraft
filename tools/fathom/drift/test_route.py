@@ -37,3 +37,12 @@ class HouseholdContract(unittest.TestCase):
         self.assertIn('presence == Presence.UNLOADED_OR_UNKNOWN || member.created()', source)
         self.assertIn('return Action.WAIT', source)
         self.assertIn('UUID id', source)
+
+class WaterAdapterContract(unittest.TestCase):
+    def test_water_clearance_fails_closed(self):
+        source = Path('mods/exile-wilderness/src/main/java/com/cybersicilian/exile_wilderness/entity/drift/DriftWater.java').read_text()
+        for guard in ('!Fathom.is(level)', '!level.hasChunkAt(pos)',
+                      'SeaDeeps.share(bx, bz) < 0.5', '!Double.isFinite(SeaDeeps.fathomFloor',
+                      'getCollisionShape(level, pos).isEmpty()', '!representable(from)',
+                      'from.distance(to) > DriftRoute.MAX_STEP'):
+            self.assertIn(guard, source)
