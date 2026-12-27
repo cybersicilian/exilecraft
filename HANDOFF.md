@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 09:05 MST, by codex-mcp-client: #3573 Survival HUD samples each secondary gauge once. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 09:27 MST, by codex-mcp-client: Added launcher/ for Prism and official Minecraft with Dusk art, private releases, separate instances, player migration and automatic structured diagnostic logs. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -82,6 +82,8 @@ Additional current work is recorded in [the current state archive](docs/handoff/
 
 ## Current state
 
+**2026-12-27 · [#3703](https://github.com/cybersicilian/exilecraft/issues/3703)** · [Launcher](launcher/README.md) builds with Java 21. Local BC27 preview installed 445 client mods in isolation. Signed-in play is pending. Private diagnostic receiver packaged only.
+
 **Fathom Holds [#3675](https://github.com/cybersicilian/exilecraft/issues/3675) / [#3676](https://github.com/cybersicilian/exilecraft/issues/3676), 2026-12-27:** `2e2aa93ae7` filters registered Hold folk through the resident water-breathing contract and refuses empty eligibility; `6a9e6074e7` gives Merrow actual deep gills and checks production species, rejected land residents and the surveyed-capital API. Offline Fathom integration, Hold site and Carcini checks pass. Java compilation, JUnit, GameTests and new/old-save live Hold, breathing and uniqueness checks remain open; bounded survey may return no capital. Resume handoff h-752fd2.
 
 #3573 · 12/27 · Each secondary HUD gauge reads once per frame. Absent dials skip sky checks. Full journal saves 3 wraps. Build and live timing pending.
@@ -161,6 +163,8 @@ Further current-state details: [current state archive](docs/handoff/current-stat
 
 ## Triage
 
+- Human, M, [#3703](https://github.com/cybersicilian/exilecraft/issues/3703) — Check signed-in Minecraft and Prism launch, updates and world rollback on disposable profiles.
+
 - Blocked on Ian requesting a build, M, [#3580](https://github.com/cybersicilian/exilecraft/issues/3580) — Run construction reserve, poster and fixed-stock tests. Confirm a stale offer cannot pay.
 - Blocked on the same build, M, [#3091](https://github.com/cybersicilian/exilecraft/issues/3091) — Close and reprice a load. Reject its old Take. Reload a partial slip and reject duplicate pay.
 - Human, M, [#3337](https://github.com/cybersicilian/exilecraft/issues/3337) — Start Survival, share a spare, mill flour, open The Tolling Ring and rejoin. Record unaided stalls.
@@ -200,6 +204,8 @@ Some batches of a mod's GameTests only: `EXILE_GAMETEST_BATCHES=<prefix>,<prefix
 the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Exilecraft-BC27-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Server hosting is not chosen.
 
 ## Open work
+
+- [#3703](https://github.com/cybersicilian/exilecraft/issues/3703) · Verify the launcher on macOS, Linux and Windows. Keep the [receiver](launcher/receiver/README.md) offline until deployment is requested.
 
 - [#3580](https://github.com/cybersicilian/exilecraft/issues/3580) and [#3091](https://github.com/cybersicilian/exilecraft/issues/3091) · Verify physical origin, locked slots, loaded double storage, authority over the exact plan, failed placement, paid stock while away, partial delivery and legacy receipts. Run ParcelGameTest, ConstructionSupplyGameTest, CarryReceiptGameTest and TalkOffersGameTest on the next requested build. Verify a replaced, expired or replayed question cannot move goods.
 - [#3341](https://github.com/cybersicilian/exilecraft/issues/3341), [#3641](https://github.com/cybersicilian/exilecraft/issues/3641) and [#3300](https://github.com/cybersicilian/exilecraft/issues/3300) · Run SaltRestGameTest. Spend one wheat, reload and compare a second species and adjacent regions across 24,000 ticks. Run both RiftStabilizerGameTest orientations. Check a replaced marker, two decoys, blocked teleport, a rejoin before return and charge conservation. Verify protected seals and finite optical paths with sided receivers. Repeat with missing terrain.
@@ -283,6 +289,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-27 09:27 MST** · codex-mcp-client · `main` `fcf2583`→`4de722f` (35 commits) · `h-6c2112` — Added launcher/ for Prism and official Minecraft with Dusk art, private releases, separate instances, player migration and automatic structured diagnostic logs. Verified the macOS window and discovery, fixtures, isolated 445-mod client install, and temporary authenticated HTTPS receiver with retry, redaction, duplicate and opt-out checks. **Next:** Signed-in acceptance on disposable profiles per #3703. No public release or running receiver. Package receiver for later only, per Ian. **Decided:** GTNH-style new instance per digest. Reuse matching local jars, preserve player data and launcher authentication. Client reporting is provisioned independently of pack files. Preview assembled from verified local pins and existing built jars after slow packwiz export was stopped, no Gradle rebuild. **Issues:** opened #3703.
 - **2026-12-27 09:05 MST** · codex-mcp-client · `main` `c337c63`→`01d5719` (21 commits) · `h-654c69` — #3573 Survival HUD samples each secondary gauge once. 24,576 simulated layouts matched. With 19 gauges, 38 reads fell to 19 and 6 sight checks to 0–3. **Next:** Alpha owner to build, check changing gauges and quill alignment, and time matched focused frames. No build or game here. **Decided:** Reuse readings only within the frame. Skip absent instruments before the sky query.
 - **2026-12-27 09:03 MST** · codex-mcp-client · `main` `c337c63`→`4c290fe` (19 commits) · `h-861ccf` — #3573 wilderness AI skips 405–1,859 block probes per confirmed empty fishing, truffle, kelp or heat search. The offline model passed 32,384 boxes. **Next:** Compile in the rolling build. Check herons, truffle pigs, sea dragons and yeti crabs with targets added and removed. Profile matched encounters. **Decided:** Use up to eight section palette checks. Keep exact scans on possible matches and unknown chunks to preserve target order and navigation.
 - **2026-12-27 08:47 MST** · codex-mcp-client · `main` `c59bf1e`→`e5f3a58` (20 commits) · `h-bdbebf` — #3573 advancement polling 315e5a9ccd reduced modeled slot visits from 17,138 to 5,084 and earned lookups from 1,926 to 964. Offline walk passed. **Next:** Verify join, incremental awards, reload and timing on the alpha dedicated server. **Decided:** Scope literal counts to a single read and reuse resolved holders. Keep complex matches and deferred checks intact.

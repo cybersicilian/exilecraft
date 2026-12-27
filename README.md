@@ -10,6 +10,8 @@ original cosmic final boss. The living design lives in the
 This repository is private and for the group's personal use only. Forks of third-party mods made for the pack are never
 published.
 
+**[Install, update and play Exilecraft](launcher/README.md)** with Prism or the official Minecraft Launcher. The private launcher manages separate versions, saves and optional [diagnostic reports](launcher/receiver/README.md).
+
 ## Layout
 
 | Path | What it is |
