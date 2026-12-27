@@ -1473,6 +1473,34 @@
     "gold"
    ],
    "body": "exile_core:textures/entity/sleeper/body/ringed_{eyes}_{sex}.png"
+  },
+  {
+   "id": "abyss_shell",
+   "name": "Abyss shell",
+   "swatch": "#805052",
+   "light": "#b77e7b",
+   "species": [
+    "crustfolk"
+   ],
+   "eyes": [
+    "amber",
+    "red"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/abyss_shell_{eyes}_{sex}.png"
+  },
+  {
+   "id": "vent_shell",
+   "name": "Vent shell",
+   "swatch": "#7e6c5d",
+   "light": "#b49c88",
+   "species": [
+    "crustfolk"
+   ],
+   "eyes": [
+    "amber",
+    "red"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/vent_shell_{eyes}_{sex}.png"
   }
  ],
  "palettes": {
@@ -3719,7 +3747,8 @@
    },
    "species": [
     "myrmid",
-    "endling"
+    "endling",
+    "crustfolk"
    ]
   },
   {
@@ -4041,7 +4070,8 @@
    },
    "species": [
     "myrmid",
-    "cinderborn"
+    "cinderborn",
+    "crustfolk"
    ]
   },
   {
@@ -4897,7 +4927,8 @@
     "drakekin",
     "graven",
     "cinderborn",
-    "shellback"
+    "shellback",
+    "crustfolk"
    ]
   },
   {
@@ -5617,7 +5648,8 @@
     "myrmid",
     "marshling",
     "tidekin",
-    "shellback"
+    "shellback",
+    "crustfolk"
    ]
   },
   {
@@ -7061,6 +7093,41 @@
     "hide": "suckers",
     "back": "tentacles",
     "tail": "mantle"
+   },
+   "bare": [
+    "hair",
+    "beard"
+   ]
+  },
+  {
+   "species": "crustfolk",
+   "build": {
+    "head": [
+     1.2,
+     1,
+     1.15
+    ],
+    "body": [
+     1.35,
+     1,
+     1.3
+    ],
+    "arms": [
+     1.3,
+     1,
+     1.3
+    ],
+    "legs": [
+     1.15,
+     0.95,
+     1.15
+    ]
+   },
+   "features": {
+    "horns": "antennae",
+    "face": "mandibles",
+    "hide": "plates",
+    "back": "shell"
    },
    "bare": [
     "hair",

@@ -5,6 +5,6 @@ public final class WaterBreathers {
     private WaterBreathers() {}
 
     public static boolean eligible(String species) {
-        return "tidekin".equals(species);
+        return "tidekin".equals(species) || "crustfolk".equals(species);
     }
 }
