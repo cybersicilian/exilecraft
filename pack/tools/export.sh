@@ -30,7 +30,8 @@ python3 "$ROOT/pack/tools/pack-artifacts.py" stage "$STAGE/server-overrides/mods
 
 # One packwiz at a time on the machine; a damaged cache index is rebuilt first (#3156).
 (cd "$ROOT/pack" && "$ROOT/pack/tools/packwiz-lock.sh" sh -c 'packwiz refresh && packwiz modrinth export -o "$1"' _ "$STAGE/pack.mrpack")
-LAYERS=(overrides/mods overrides/moonlight-global-datapacks server-overrides)
+python3 "$ROOT/launcher/delivery/pack_version.py" "$STAGE/pack.mrpack" "$STAGE/overrides"
+LAYERS=(overrides/mods overrides/moonlight-global-datapacks overrides/config/exile_core/pack_version.txt server-overrides)
 for side in client server; do
   if [ "$side" = client ]; then
     snapshot="${EVERYCOMP_CLIENT_SNAPSHOT:-}"
