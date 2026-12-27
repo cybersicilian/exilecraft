@@ -96,7 +96,7 @@ Prior alpha and server ZIP checks in 2026-12-27/break. Keep `refs/rescue/exilecr
 
 **2026-12-27 · [#3702](https://github.com/cybersicilian/exilecraft/issues/3702) · [Guide](http://exo/office/o-c1b2032003f6) · [NPCs](http://exo/office/o-769f42c51b43).** aefaf894a4 in alpha 44f91ba79 adds 465 replies, 99 personal hints, 36 lessons, town growth advice, reserves and paid deliveries. [Checks](docs/dialogue/neighbours.md) passed including 5 GameTests. Two-player Survival remains open.
 
-**2026-12-27 · [#3707](https://github.com/cybersicilian/exilecraft/issues/3707)** · [Contabo](server/README.md) fetched be4cc69ad377, rechecked at 13:36 MST and reopened on Java 1.21.1 at 13:42. Public status omits the running SHA. Previous pair a451986a24ee / 3791a699670c. Signed-in joins pending. Pod overflow uses safe hall floor locally. Run WakeArrivalGameTest (#3337). Stopped backup tested. QA 28d61da292c8 unbootable. Rollback simulated.
+**2026-12-27 · [#3707](https://github.com/cybersicilian/exilecraft/issues/3707)** · [Contabo](server/README.md) fetched be4cc69ad377, rechecked at 13:36 MST and reopened on Java 1.21.1 at 13:42. Public status omits the running SHA. Previous pair a451986a24ee / 3791a699670c. Signed-in join failed on a 2,272,320-byte frame ([#3708](https://github.com/cybersicilian/exilecraft/issues/3708)). Pod overflow uses safe hall floor locally. Run WakeArrivalGameTest (#3337). Stopped backup tested. QA 28d61da292c8 unbootable. Rollback simulated.
 
 **2026-12-27 · [#3706](https://github.com/cybersicilian/exilecraft/issues/3706)** · [mc.iancaltabiano.com](https://mc.iancaltabiano.com/) live. Verified downloads, signed updates, Nightly and [Java routing](launcher/delivery/DNS.md).
 
@@ -161,6 +161,8 @@ Further current-state details: [current state archive](docs/handoff/current-stat
 
 ## Triage
 
+- Agents, M, [#3708](https://github.com/cybersicilian/exilecraft/issues/3708) — Identify the oversized join packet and verify signed-in world entry and rejoin on a paired release.
+
 - Human, M, [#3705](https://github.com/cybersicilian/exilecraft/issues/3705) — On the next requested build test a full board, faded wheat offer, two returning visitors, moved sacks after restart and a refused Choir summon.
 
 - Human, M, [#3702](https://github.com/cybersicilian/exilecraft/issues/3702) — Try the Wake Hall and How’s the town? with two Survival characters. Check personal marks, one paid delivery and household holds after restart.
@@ -211,6 +213,8 @@ Some batches of a mod's GameTests only: `EXILE_GAMETEST_BATCHES=<prefix>,<prefix
 the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Exilecraft-BC27-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Private Linux hosting is documented in [server/README.md](server/README.md). No host has been provisioned.
 
 ## Open work
+
+- [#3708](https://github.com/cybersicilian/exilecraft/issues/3708) · Nightly 20261227.2 reached NeoForge configuration and disconnected before entry. Inspect the server packet type and framing after compression. See 2026-12-27/ple/work/join-evidence.log and #3707.
 
 - [#3700](https://github.com/cybersicilian/exilecraft/issues/3700) · Check alternate opening routes in the [Survival guide](http://exo/office/o-fe5ba64ffd76) with two players.
 
