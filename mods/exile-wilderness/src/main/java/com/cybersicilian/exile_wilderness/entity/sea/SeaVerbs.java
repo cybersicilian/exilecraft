@@ -5,6 +5,7 @@ import com.cybersicilian.exile.rules.weather.Forecast;
 import com.cybersicilian.exile_core.sky.LocalSeasons;
 import com.cybersicilian.exile_core.world.weather.Sky;
 import com.cybersicilian.exile_wilderness.ExileWilderness;
+import com.cybersicilian.exile_wilderness.entity.TargetBlocks;
 import com.cybersicilian.exile_wilderness.entity.sea.SeaCreature.Kind;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -102,16 +103,22 @@ final class SeaVerbs {
 
     /** Generated smokers have a magma tip up to seven blocks above their floor. */
     static boolean hotNear(LevelReader level, BlockPos pos, int reach) {
-        for (BlockPos p : BlockPos.betweenClosed(pos.offset(-reach, -3, -reach), pos.offset(reach, 7, reach))) {
+        BlockPos min = pos.offset(-reach, -3, -reach), max = pos.offset(reach, 7, reach);
+        if (!TargetBlocks.mayContain(level, min, max, state -> state.is(Blocks.MAGMA_BLOCK))) return false;
+        for (BlockPos p : BlockPos.betweenClosed(min, max)) {
             if (level.getBlockState(p).is(Blocks.MAGMA_BLOCK)) return true;
         }
         return false;
     }
 
+    private static boolean kelp(BlockState state) {
+        return state.is(Blocks.KELP) || state.is(Blocks.KELP_PLANT);
+    }
+
     static boolean besideKelp(LevelReader level, BlockPos pos) {
         for (Direction direction : Direction.Plane.HORIZONTAL) {
             BlockState state = level.getBlockState(pos.relative(direction));
-            if (state.is(Blocks.KELP) || state.is(Blocks.KELP_PLANT)) return true;
+            if (kelp(state)) return true;
         }
         return false;
     }
@@ -120,14 +127,16 @@ final class SeaVerbs {
     static BlockPos kelpShelter(LevelReader level, BlockPos here) {
         BlockPos best = null;
         double distance = Double.MAX_VALUE;
-        for (BlockPos p : BlockPos.betweenClosed(here.offset(-6, -2, -6), here.offset(6, 2, 6))) {
+        BlockPos min = here.offset(-6, -2, -6), max = here.offset(6, 2, 6);
+        if (!TargetBlocks.mayContain(level, min, max, SeaVerbs::kelp)) return null;
+        for (BlockPos p : BlockPos.betweenClosed(min, max)) {
             BlockState state = level.getBlockState(p);
-            if (!state.is(Blocks.KELP) && !state.is(Blocks.KELP_PLANT)) continue;
+            if (!kelp(state)) continue;
             for (Direction direction : Direction.Plane.HORIZONTAL) {
                 BlockPos candidate = p.relative(direction);
                 BlockState space = level.getBlockState(candidate);
-                if (!level.getFluidState(candidate).is(FluidTags.WATER) || space.is(Blocks.KELP)
-                        || space.is(Blocks.KELP_PLANT) || !space.getCollisionShape(level, candidate).isEmpty()) continue;
+                if (!level.getFluidState(candidate).is(FluidTags.WATER) || kelp(space)
+                        || !space.getCollisionShape(level, candidate).isEmpty()) continue;
                 double d = candidate.distSqr(here);
                 if (d < distance) {
                     best = candidate.immutable();

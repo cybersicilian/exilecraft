@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 08:47 MST, by codex-mcp-client: #3573 advancement polling 315e5a9ccd reduced modeled slot visits from 17,138 to 5,084 and earned lookups from 1,926 to 964. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 09:03 MST, by codex-mcp-client: #3573 wilderness AI skips 405–1,859 block probes per confirmed empty fishing, truffle, kelp or heat search. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -102,7 +102,7 @@ Additional current work is recorded in [the current state archive](docs/handoff/
 
 #3701 · fg27-test-all installed. Verified 2,971 icons and 92 grouped traits.
 
-#3573 · Spawn + Hoplite checks offline only.
+#3573 · Spawn, Hoplite and wilderness target scans passed offline. Build and matched tick profiles pending.
 
 [Landfall](http://exo/office/o-1bb1597d7059) · Act 1 reached in simulation only.
 
@@ -281,11 +281,13 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-27 09:03 MST** · codex-mcp-client · `main` `c337c63`→`4c290fe` (19 commits) · `h-861ccf` — #3573 wilderness AI skips 405–1,859 block probes per confirmed empty fishing, truffle, kelp or heat search. The offline model passed 32,384 boxes. **Next:** Compile in the rolling build. Check herons, truffle pigs, sea dragons and yeti crabs with targets added and removed. Profile matched encounters. **Decided:** Use up to eight section palette checks. Keep exact scans on possible matches and unknown chunks to preserve target order and navigation.
 - **2026-12-27 08:47 MST** · codex-mcp-client · `main` `c59bf1e`→`e5f3a58` (20 commits) · `h-bdbebf` — #3573 advancement polling 315e5a9ccd reduced modeled slot visits from 17,138 to 5,084 and earned lookups from 1,926 to 964. Offline walk passed. **Next:** Verify join, incremental awards, reload and timing on the alpha dedicated server. **Decided:** Scope literal counts to a single read and reuse resolved holders. Keep complex matches and deferred checks intact.
 - **2026-12-27 08:45 MST** · codex-mcp-client · `main` `c59bf1e`→`35ddca9` (18 commits) · `h-9864ff` — #3573 d9f6342980 reuses hint journal headlines within a frame. Four open entries wrap 7→4 times for a process or 6→3 for plain text. 7,668 offline draw traces and click bounds matched with stubbed fonts and graphics. **Next:** Alpha owner to build and compare matched focused frames, station switches, wrapping and chat clearing. No game or build here. **Decided:** Keep wrapping local to each frame to reflect font and language changes. Lens tracking is opt-in. Left the concurrent HANDOFF edits unstaged by this lane.
 - **2026-12-27 08:42 MST** · codex-mcp-client · `main` `c59bf1e`→`fe2aca3` (11 commits) · `h-bac566` — #3573 kiln yard 628999a652 skips 1,014 block entity probes per waiting or blocked decision. Eight waiting stacks need 16 recipe calls instead of 72 per board read. Offline model matched 1,023 cases. **Next:** Rolling build owner to run KilnYardGameTest and profile matched burning kilns. Uncompiled here. **Decided:** Reuse duration only within one board read to respect changed loads and recipes.
-- **2026-12-27 08:41 MST** · codex-mcp-client · `h-96022f` — #3573 Hoplite sight checks fell from 680 to 20 over ten simulated clear throws. **Next:** Rolling build owner to compile, verify javelins against changing cover and profile matched encounters.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-27 08:41 MST** · codex-mcp-client · `h-96022f` — #3573 Hoplite sight checks fell from 680 to 20 over ten simulated clear throws. **Next:** Rolling build owner to compile, verify javelins against changing cover and profile matched encounters.
+- **2026-12-27 08:25 MST** · me · `h-f179a9` — Surveyed bundled Wayworks site templates and the sky garden and dwelling integration constraints for #3601; implementation remains open. **Next:** Implement deterministic per-building and site placement with founding and dwellers, then verify in a world and compare start timings under #3601.
 - **2026-12-27 07:56 MST** · me · `h-25ab01` — Investigated #3601 sky-city Wayworks integration and documented deterministic fallback and placement constraints; implementation remains open. **Next:** Implement bounded Wayworks sky building and garden feature templates, preserve founding and dwellers, and verify in a world with start timings under #3601.
 - **2026-12-27 07:37 MST** · codex-mcp-client · `h-4843f9` — Retired 91 of 300 linked Exilecraft checkouts after exact integration into main and the local origin/main tracking ref. **Next:** Keep 209 remaining checkouts.
 - **2026-12-26 20:53 MST** · codex-mcp-client · `h-50ec31` — 0f8eca0ae and 341b12109 protect visible freight offers, species reports and Reach returns. **Next:** #3091 #3341 #3303 #3641.
@@ -295,8 +297,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-23 13:45 MST** · codex-mcp-client · `h-9493b7` — Verified all 92 NeoForge dependency files and shared 73 byte-identical copies on APFS in the detached exilecraft-build-9594e2f build at 9e2b2bd85. **Next:** Keep local world data and run evidence until their owner verifies a separate recovery.
 - **2026-12-23 12:41 MST** · me · `h-fe168a` — Clarified the top face and required spacing in the #3699 Ledger text; regenerated localization and checked it. **Next:** Issue #3699 remains open: a Survival playthrough must compare plain and sneak-use and confirm loop, storage and keep credit; static-only scope did not run the game.
 - **2026-12-23 12:32 MST** · me · `h-9619a0` — Corrected #3699 Stockpile Ledger instructions and regenerated localization; generator check passes. **Next:** Survival comparison and credit verification remain for #3699; static-only scope did not run the game.
-- **2026-12-23 12:32 MST** · me · `h-904e34` — Clarified Act 0 alternate-route prerequisites and added model regression checks for #3700. **Next:** Run an alternate route in Survival; inspect Ledger and Wayfinder at the stall, verify actual milling or windmill production and Act 1 opening.
-- **2026-12-23 12:13 MST** · codex-mcp-client · `h-373e8a` — Rebuilt Exile Core (63 tests passed) and installed the 468 sprites and trait groups from 8086a14ed and 19678654c in fg27-test-all. **Next:** Ready for normal play.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.

@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_wilderness.block.mushroom;
 
 import com.cybersicilian.exile_wilderness.ExileWilderness;
+import com.cybersicilian.exile_wilderness.entity.TargetBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
@@ -28,7 +29,9 @@ public final class TruffleHunters {
         if (!(e.getEntity() instanceof PathfinderMob mob) || mob.tickCount % EVERY != mob.getId() % EVERY
                 || !(mob.level() instanceof ServerLevel level) || !mob.getType().is(HUNTERS)) return;
         BlockPos found = null;
-        for (BlockPos p : BlockPos.betweenClosed(mob.blockPosition().offset(-NOSE, -3, -NOSE), mob.blockPosition().offset(NOSE, 1, NOSE))) {
+        BlockPos min = mob.blockPosition().offset(-NOSE, -3, -NOSE), max = mob.blockPosition().offset(NOSE, 1, NOSE);
+        if (!TargetBlocks.mayContain(level, min, max, TruffleHunters::ripe)) return;
+        for (BlockPos p : BlockPos.betweenClosed(min, max)) {
             if (ripe(level.getBlockState(p)) && (found == null || p.distSqr(mob.blockPosition()) < found.distSqr(mob.blockPosition()))) {
                 found = p.immutable();
             }
