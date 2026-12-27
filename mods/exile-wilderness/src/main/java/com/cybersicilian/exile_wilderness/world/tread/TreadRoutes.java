@@ -22,6 +22,7 @@ public final class TreadRoutes extends SavedData {
     private final Map<String, Road> routes = new TreeMap<>();
     private final Map<Long, String> stations = new TreeMap<>();
     private final Map<String, BitSet> installed = new TreeMap<>();
+    private final Map<String, BlockPos[]> signs = new TreeMap<>();
     public record Road(BlockPos from, BlockPos to, List<BlockPos> points) {}
 
     public List<Road> roads() { return List.copyOf(routes.values()); }
@@ -52,6 +53,17 @@ public final class TreadRoutes extends SavedData {
         if (index < 0 || index >= road.points().size()) throw new IllegalArgumentException("point index");
         BitSet done = installed.computeIfAbsent(key(road.from(), road.to()), ignored -> new BitSet());
         if (!done.get(index)) { done.set(index); setDirty(); }
+    }
+
+    public Optional<BlockPos> sign(Road road, boolean first) {
+        BlockPos[] pair = signs.get(key(road.from(), road.to()));
+        return pair == null ? Optional.empty() : Optional.ofNullable(pair[first ? 0 : 1]);
+    }
+
+    public void rememberSign(Road road, boolean first, BlockPos pos) {
+        BlockPos[] pair = signs.computeIfAbsent(key(road.from(), road.to()), ignored -> new BlockPos[2]);
+        int index = first ? 0 : 1;
+        if (pair[index] == null) { pair[index] = pos.immutable(); setDirty(); }
     }
 
     /** Canonical endpoint ordering makes discovery order and reload immaterial. */
@@ -110,6 +122,11 @@ public final class TreadRoutes extends SavedData {
             entry.putLong("to", road.to().asLong());
             BitSet done = installed.get(key(road.from(), road.to()));
             if (done != null) entry.putByteArray("installed", done.toByteArray());
+            BlockPos[] pair = signs.get(key(road.from(), road.to()));
+            if (pair != null) {
+                if (pair[0] != null) entry.putLong("signA", pair[0].asLong());
+                if (pair[1] != null) entry.putLong("signB", pair[1].asLong());
+            }
             entries.add(entry);
         }
         tag.put("routes", entries);
@@ -138,8 +155,15 @@ public final class TreadRoutes extends SavedData {
                 BlockPos from = entry.contains("from") ? BlockPos.of(entry.getLong("from")) : path.get(0);
                 BlockPos to = entry.contains("to") ? BlockPos.of(entry.getLong("to")) : path.get(path.size() - 1);
                 String routeKey = key(from, to);
-                if (result.routes.containsKey(routeKey))
+                if (result.routes.containsKey(routeKey)) {
                     result.installed.put(routeKey, BitSet.valueOf(entry.getByteArray("installed")));
+                    if (entry.contains("signA") || entry.contains("signB")) {
+                        BlockPos[] pair = new BlockPos[2];
+                        if (entry.contains("signA")) pair[0] = BlockPos.of(entry.getLong("signA"));
+                        if (entry.contains("signB")) pair[1] = BlockPos.of(entry.getLong("signB"));
+                        result.signs.put(routeKey, pair);
+                    }
+                }
             }
         }
         for (Tag item : tag.getList("stations", Tag.TAG_COMPOUND)) {
