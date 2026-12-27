@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 16:08 MST, by codex-mcp-client: Nightly .5 published on both feeds. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 16:13 MST, by codex-mcp-client: Private #3709 Auto and revised upgrade checks passed on both launchers. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -82,6 +82,8 @@ Additional current work is recorded in [the current state archive](docs/handoff/
 
 ## Current state
 
+**2026-12-27 · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Keep Nightly .5 unchanged. Private .5-ram8.1 f5b0e2aa0058 in 2026-12-27/ple/work/ram8/trial5-1. Auto on supported packs targets ≤8192 MiB with a 4 GiB heap. Mac runtime, simulated selection and two-file publisher preview passed. Windows runtime inspected only. Revised launcher passed custom setting migration on both launchers. See 2026-12-27/resu/work/plan8.md.
+
 **2026-12-27 · [Foundry Keeper](docs/bosses/06-foundry-keeper.md)** · The Archivist requires the caller's own Act 4 or later and local night. Offline Java analysis and 264 simulated cases passed. Run FoundryGameTest on the next authorized build and check mixed-act visitors in [#3702](https://github.com/cybersicilian/exilecraft/issues/3702).
 
 **2026-12-27 · [Multiblocks](docs/multiblocks.md) · [#3716](https://github.com/cybersicilian/exilecraft/issues/3716)** · 93151b74a gives Acts 0–10 53 formed families including 20 hand-fed machines and adds 50 optional Ledger goals. All 29 advancement tests passed. Cached rules accepted 352 rotated frames and rejected 1,880 gaps. Eight Java files passed offline type analysis. Built in .5. In-game checks pending.
@@ -139,6 +141,8 @@ Prior alpha and server ZIP checks in 2026-12-27/break. Keep `refs/rescue/exilecr
 Further current-state details: [current state archive](docs/handoff/current-state-archive.md).
 
 ## Triage
+
+- Agents, M, [#3709](https://github.com/cybersicilian/exilecraft/issues/3709) — h-580711 owns the private client. Verify stock and compact joins, rejoin and ordinary play.
 
 - Human, M, [#3716](https://github.com/cybersicilian/exilecraft/issues/3716) — Verify machine use, plans and Ledger credit on Nightly .5.
 
@@ -205,6 +209,8 @@ Some batches of a mod's GameTests only: `EXILE_GAMETEST_BATCHES=<prefix>,<prefix
 the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Exilecraft-BC27-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Private Linux hosting is documented in [server/README.md](server/README.md). No host has been provisioned.
 
 ## Open work
+
+- [#3709](https://github.com/cybersicilian/exilecraft/issues/3709) · Before making Auto the default, verify headroom including Windows and graphics on an 8 GB machine. Preserve gameplay, custom settings and Standard on larger machines. Release a newer signed launcher and matching pack only after validation.
 
 - [#3716](https://github.com/cybersicilian/exilecraft/issues/3716) · Run HandProcessGameTest, GreenhouseLadderGameTest and CloningVatGameTest with Frontier. Verify all acts in Survival, including remote client and rejoin.
 
@@ -314,6 +320,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-27 16:13 MST** · codex-mcp-client · `h-4ba433` — Private #3709 Auto and revised upgrade checks passed on both launchers. **Next:** h-580711 and the RAM UI owner handle matched live runs.
 - **2026-12-27 16:08 MST** · codex-mcp-client · `h-e5066a` — Nightly .5 published on both feeds. **Next:** Verify stock joins and container hover (#3708, #3710), then the private 4 GiB run.
 - **2026-12-27 15:58 MST** · codex-mcp-client · `h-69489c` — The Archivist requires the caller’s own Act 4 or later to wake the Foundry Keeper at night. **Next:** Run FoundryGameTest on the next authorized build.
 <!-- /composite:deltas -->
