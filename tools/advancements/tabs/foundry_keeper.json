@@ -498,13 +498,13 @@
       "frame": "task",
       "icon": "create:stockpile_switch",
       "title": "Full Enough",
-      "description": "A stockpile switch on a vault or drawer gives redstone when it is fuller or emptier than you set: machines that rest when the store is full and wake when it runs low.",
+      "description": "Fit a threshold switch to a vault or drawer and power it. Set it to stop machines when the store fills and restart them when stock runs low.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
           "match": "create:stockpile_switch",
-          "say": "Place a stockpile switch"
+          "say": "Place a threshold switch"
         }
       ]
     },

@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 15:13 MST, by codex-mcp-client: Starfall Wiki player guides describe current play and omit decision history (#3706). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 15:20 MST, by codex-mcp-client: Whistle and control hints use power and signals. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -86,7 +86,7 @@ Additional current work is recorded in [the current state archive](docs/handoff/
 
 **2026-12-27 · [Field trials](http://exo/office/o-dc77257d808e) · [#3705](https://github.com/cybersicilian/exilecraft/issues/3705).** c594a2d367 adds a priced half load, faded tracks and private Delve recall. It protects a single fork return and the opening shelf allowance. A receipt plus an unseen move can still look alike until a full count. e0956b7ac6 updates 27,093 entries in 531 systems. Maps matched d23d29704. Checked 17 Java files, two language files and bounded models. No build or play. [Prior trials](docs/handoff/current-state-archive.md) · [Shelf rules](docs/economy.md).
 
-**2026-12-27 · Hints.** 326 hints, [36 clues](docs/history-skill.md), 9 new firsts. Tests passed before #3450. Cave-ins and discovery require upright floor-to-roof props. Offline checks only.
+**2026-12-27 · Hints.** 326 hints, [36 clues](docs/history-skill.md), 9 new firsts. Tests passed before #3450. Cave-ins and discovery require upright floor-to-roof props. CI checks power and signal wording (#1352, #3427) via `tools/lang/power_words.py --check-owned`. Offline only.
 
 **2026-12-27 · [#3700](https://github.com/cybersicilian/exilecraft/issues/3700) · [route guide](http://exo/office/o-fe5ba64ffd76).** bd7fee370 sequences 11 acts and optional chains. Ledger and wiki share main, choice and side marks. Run `python3 -B -m unittest discover -s tools/advancements` and `python3 -B tools/wiki/test_map_roles.py`. Offline walk reached Act 10. Java parsed only. Check Ledger in the next build. [#3337](https://github.com/cybersicilian/exilecraft/issues/3337) still needs two players from Wake to rejoin. Previous alpha 44f91ba79 passed 467 omission checks.
 
@@ -316,6 +316,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-27 15:20 MST** · codex-mcp-client · `h-98f7a0` — Whistle and control hints use power and signals. **Next:** Next normal pack build.
 - **2026-12-27 15:13 MST** · codex-mcp-client · `h-00a080` — Starfall Wiki player guides describe current play and omit decision history (#3706). **Next:** Verify guide-gear.html and the 1,169 advancement hubs on the next authorized Pages publish.
 - **2026-12-27 15:06 MST** · codex-mcp-client · `h-87d60a` — Published favicon and signed launcher 1.1.3 build 104 with matching desktop icons (75489e8f8, #3703/#3706). **Next:** Keep launcher/icons and cloud.py art paired.
 - **2026-12-27 15:03 MST** · codex-mcp-client · `h-d9b845` — Published Exilecraft site layout 4480ebaa (#3706). **Next:** Keep /download bookmarks and deploy from current main.

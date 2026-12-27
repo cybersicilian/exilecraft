@@ -694,7 +694,7 @@
       "frame": "task",
       "icon": "create:steam_whistle",
       "title": "A Call Across the Yard",
-      "description": "A steam whistle (gold sheet) on a fluid tank sounds while it gets a redstone signal: a call the whole yard can hear.",
+      "description": "Fit a steam whistle (gold sheet) to a heated fluid tank. It sounds for as long as you power it.",
       "criteria": [
         {
           "kind": "hint",
@@ -711,7 +711,7 @@
       "frame": "task",
       "icon": "create:sequenced_gearshift",
       "title": "One Step, Then the Next",
-      "description": "A sequenced gearshift turns its shaft by set angles or distances, step after step, on one redstone pulse: doors, lifts and presses that do things in order.",
+      "description": "One pulse of power starts a sequenced gearshift. Set how far the shaft turns at each step to run a door, lift or press.",
       "criteria": [
         {
           "kind": "hint",

@@ -4,6 +4,7 @@ carried by Exile Core's wires), so the pack's text stops saying "redstone signal
 or "signal strength". Comparators stay (they carry power); their signal strength reads as a power level.
 
     python3 tools/lang/power_words.py [--check] [JAR_OR_DIR ...]
+    python3 tools/lang/power_words.py --check-owned   # check Exile text directly, no installed jars needed
 
 Reads every mod's en_us.json (and nested jar-in-jar ones) from the installed pack's jars (default: $PACK_RUN/client/mods,
 the folder pack/tools/boot-test.sh installs; or the jars or mods folders given), lays this repository's own lang files
@@ -128,7 +129,31 @@ def collect(paths):
     return langs, books
 
 
+# Our tutorials and control labels should use the pack's terms at source. Leave
+# named parts (Redstone Link, Redstone Torch) and crafting materials alone.
+SWITCH_WORDS = re.compile(
+    r"redstone settings?\b|(?:gives?|pulse with|power it with) redstone\b" + NOT_SWITCH, re.I)
+
+
+def check_owned():
+    bad = []
+    for ns, lang in owned_langs().items():
+        if not ns.startswith("exile_"):
+            continue
+        for key, text in lang.items():
+            if not isinstance(text, str) or "redstone" not in text.lower():
+                continue
+            label = key.endswith(".setting.redstone") and text.lower() == "redstone"
+            if label or BANNED.search(text) or SWITCH_WORDS.search(text) or rewrite(text) != text:
+                bad.append(f"{key}: {text}")
+    for line in bad:
+        print("Use power or signal terminology:", line)
+    return int(bool(bad))
+
+
 def main(argv):
+    if argv == ["--check-owned"]:
+        sys.exit(check_owned())
     check = "--check" in argv
     paths = [a for a in argv if a != "--check"] or [os.path.join(PACK_RUN, "client", "mods")]
     if not any(True for _ in _jars(paths)):

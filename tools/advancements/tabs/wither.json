@@ -539,7 +539,7 @@
       "frame": "task",
       "icon": "ae2:level_emitter",
       "title": "Only When Low",
-      "description": "A level emitter gives redstone when the network holds more or less of a thing than you set: the machine runs only while the stock is low.",
+      "description": "Set a level emitter to send a signal above or below a stock limit. For example, start a machine when supplies run low.",
       "criteria": [
         {
           "kind": "have",
