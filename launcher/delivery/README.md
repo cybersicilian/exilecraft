@@ -36,6 +36,14 @@ java -jar dist/player/Exilecraft.jar --check
 
 Distribute only the resulting JAR and the two start scripts. Do not put the operator directory in the ZIP. To invalidate all copies, move launcher-read.key to an operator-only backup, deploy again, rebuild and distribute a fresh JAR. To suspend all downloads immediately deploy locked mode. Downloaded files remain on player machines.
 
+## Signed launcher updates
+
+Use Python 3.11+ with requests and cryptography 41+. The existing release key is **launcher-signing.key** next to the private owner.json. Preserve that key in secure backups. Never bundle or upload it. Its public verification key lives in launcher/update.pub. For a completely independent deployment only, generate a fresh pair with `python3 delivery/signing.py "$OWNER"` from the launcher folder and save the printed public key to update.pub. Changing the signing key breaks the trust chain for existing clients.
+
+For each release, increment the integer build in launcher/changes.json and update its version and dated entries. The optional manifest field associates a pack entry with its full SHA-256. Build with --launcher-access as above. The build produces Exilecraft-Player.zip. Publish that exact ZIP with share below. The operator signs the build number and both SHA-256 digests locally with Ed25519. An R2 conditional write updates the ZIP and its signed metadata together. Existing clients check the authenticated updates/latest endpoint on startup. The Worker blocks older or conflicting builds. Reusing the same build number is allowed only for a byte-identical retry. To roll back a launcher change, publish the restored code under a higher build number. Pack channel rollback remains separate.
+
+Run `java -jar Exilecraft.jar --version` to check the effective launcher and `java -jar Exilecraft.jar --check` to verify pack access. Users of the pre-1.1.0 ZIP must download once more. Keep release URLs and all private key files outside source control.
+
 ## Share the player ZIP
 
 Deploy the Worker in launcher mode. From this folder run the following command with a ZIP containing exactly Exilecraft/Exilecraft.jar, Exilecraft/Exilecraft.command and Exilecraft/Exilecraft.bat.

@@ -47,12 +47,21 @@ def worker(path,mode):
                     for value in [b"PK-first",b"PK-replacement"]:
                         key="launcher/"+hashlib.sha256(value).hexdigest()
                         assert reader.session.put(reader.endpoint+key,data=value).status_code==404
-                        publisher.call("PUT",key,value)
+                        build=1 if value==b"PK-first" else 2
+                        digest=key.split("/")[1]
+                        meta=f"Exilecraft/1 {build} {digest} {digest} "+("x"*86)+"=="
+                        publisher.call("PUT",key,value,headers={"X-Launcher-Update":meta})
+                        assert reader.call("GET","updates/latest").decode()==meta
+                        assert reader.call("GET","updates/"+digest)==value
+                        assert anon.get(reader.endpoint+"updates/latest").status_code==401
+                        assert reader.session.put(reader.endpoint+key, data=value,headers={"X-Launcher-Update":meta}).status_code==404
                         response=anon.get(link)
                         assert response.content==value and response.headers["Content-Type"]=="application/zip"
                         assert "attachment" in response.headers["Content-Disposition"]
                         assert "no-store" in response.headers["Cache-Control"]
                         assert anon.head(link).status_code==200
+                    assert publisher.session.put(publisher.endpoint+key,data=value,
+                        headers={"X-Launcher-Update":meta.replace("/1 2 ","/1 1 ")}).status_code==409
                     assert anon.post(link).status_code==405
                     assert anon.get(link.replace("x"*32,"z"*32)).status_code==404
                     assert anon.get(link.replace("Player","Operator")).status_code==404

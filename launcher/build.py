@@ -38,6 +38,8 @@ def build(temp, out, tests, https, delivery, access=None):
     with zipfile.ZipFile(gson(temp)) as lib:
         lib.extractall(classes, [n for n in lib.namelist() if n.startswith("com/google/gson/")])
     shutil.copy(ROOT / "LICENSE-Gson.txt", classes)
+    for item in ("changes.json","update.pub"):
+        shutil.copy(ROOT/item,classes)
     assets = ROOT.parent / "pack/config/fancymenu/assets"
     for name in ("exilecraft_title.jpg", "exilecraft_logo.png", "exile_emblem.png"):
         shutil.copy(assets / name, classes)
@@ -70,6 +72,12 @@ def build(temp, out, tests, https, delivery, access=None):
     (temp / "Exilecraft.jar").replace(out / "Exilecraft.jar")
     for name in ("Exilecraft.command", "Exilecraft.bat"):
         shutil.copy2(ROOT / name, out / name)
+    if access:
+        archive=temp/"Exilecraft-Player.zip"
+        with zipfile.ZipFile(archive,"w",compression=zipfile.ZIP_DEFLATED) as z:
+            for name in ("Exilecraft.command","Exilecraft.bat","Exilecraft.jar"):
+                z.write(out/name,"Exilecraft/"+name)
+        archive.replace(out/archive.name)
 
 
 def release(pack, label, out):

@@ -12,9 +12,9 @@ import javax.swing.plaf.basic.*;
 
 final class Theme {
     static final Color GOLD = new Color(Dusk.GILT), PALE = new Color(Dusk.GILT_HI),
-            INK = new Color(Dusk.EDGE), PANEL = new Color(Dusk.PANEL), SLOT = new Color(Dusk.SLOT),
-            TEXT = new Color(Dusk.TEXT), DIM = new Color(Dusk.GILT_DIM), QUIET = new Color(0xc3b494),
-            BUTTON = new Color(Dusk.BUTTON), LIT = new Color(Dusk.BUTTON_LIT);
+            INK = new Color(Dusk.EDGE), PANEL = new Color(0x131820), SLOT = new Color(0x0d121b),
+            TEXT = new Color(Dusk.TEXT), DIM = new Color(0x525868), QUIET = new Color(0xb8c2d1),
+            BUTTON = new Color(0x222c39), LIT = new Color(0x324153);
     static final Font BASE = new Font(Font.SANS_SERIF, Font.PLAIN, 14);
     static final Font SMALL = BASE.deriveFont(Font.BOLD, 12f);
 
@@ -48,8 +48,8 @@ final class Theme {
         final BufferedImage scene = art("exilecraft_title.jpg"), logo = art("exilecraft_logo.png");
         Landscape() {
             super(new BorderLayout());
-            setPreferredSize(new Dimension(960, 650));
-            setBorder(new EmptyBorder(0, 42, 30, 42));
+            setPreferredSize(new Dimension(960, 620));
+            setBorder(new EmptyBorder(0, 32, 26, 32));
         }
         protected void paintComponent(Graphics graphics) {
             super.paintComponent(graphics);
@@ -60,11 +60,11 @@ final class Theme {
             g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC);
             g.drawImage(scene, (w-width)/2, (h-height)/3, width, height, null);
             int room = h - getComponent(0).getHeight() - 30;
-            g.setPaint(new GradientPaint(0, room/2, new Color(0,0,0,0), 0,h,new Color(7,4,3,210)));
+            g.setPaint(new GradientPaint(0, room/3, new Color(0,0,0,0), 0,h,new Color(7,4,3,210)));
             g.fillRect(0,0,w,h);
-            int logoWidth = Math.min(w*60/100, (room-58)*3);
+            int logoWidth = Math.min(w*57/100, (room-58)*3);
             int logoHeight = logoWidth*logo.getHeight()/logo.getWidth();
-            int y = (room-logoHeight)/2;
+            int y = (room-logoHeight)/2-8;
             g.drawImage(logo,(w-logoWidth)/2,y,logoWidth,logoHeight,null);
             g.dispose();
         }
@@ -74,20 +74,25 @@ final class Theme {
         g.fillPolygon(new int[]{x-r,x,x+r,x}, new int[]{y,y-r,y,y+r}, 4);
     }
     static JPanel frame() {
-        var panel = new JPanel(new BorderLayout(0, 14)) {
-            protected void paintComponent(Graphics g) {
-                int right=getWidth()-6, bottom=getHeight()-6;
-                g.setColor(new Color(8,5,4,196));
-                g.fillRect(1,1,getWidth()-2,getHeight()-2);
-                g.setColor(new Color(27,21,16,243));
-                g.fillRect(5,5,right-5,bottom-5);
+        var panel = new JPanel(new BorderLayout(0, 12)) {
+            protected void paintComponent(Graphics graphics) {
+                Graphics2D g=(Graphics2D)graphics.create();
+                int w=getWidth(), h=getHeight();
+                g.setPaint(new GradientPaint(0,0,new Color(27,35,48,251),0,h,new Color(12,17,26,253)));
+                g.fillRect(0,0,w,h);
+                g.setColor(new Color(135,117,77));
+                g.drawRect(2,2,w-5,h-5);
                 g.setColor(GOLD);
-                g.drawRect(5,5,right-5,bottom-5);
-                for (int x : new int[]{5,right}) for (int y : new int[]{5,bottom}) diamond(g,x,y,5);
+                for (int x:new int[]{3,w-4}) for(int y:new int[]{3,h-4}) {
+                    diamond(g,x,y,4);
+                    g.drawLine(x,y,x+(x==3?28:-28),y);
+                    g.drawLine(x,y,x,y+(y==3?16:-16));
+                }
+                g.dispose();
             }
         };
         panel.setOpaque(false);
-        panel.setBorder(new EmptyBorder(26,32,24,32));
+        panel.setBorder(new EmptyBorder(20,24,16,24));
         return panel;
     }
     static JLabel label(String text, Font font, Color color) {
@@ -114,14 +119,16 @@ final class Theme {
         JButton b = new JButton(text) {
             protected void paintComponent(Graphics graphics) {
                 Graphics2D g = (Graphics2D) graphics.create();
-                boolean active = primary && isEnabled();
+                boolean active = primary && isEnabled() && !Boolean.TRUE.equals(getClientProperty("secondary"));
                 boolean over = isEnabled() && getModel().isRollover();
                 int w=getWidth(), h=getHeight();
-                g.setColor(active ? (over ? PALE : GOLD) : (over ? LIT : BUTTON));
+                g.setRenderingHint(RenderingHints.KEY_ANTIALIASING,RenderingHints.VALUE_ANTIALIAS_ON);
+                g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING,RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
+                g.setPaint(active ? new GradientPaint(0,0,over ? PALE : new Color(0xf5d796),0,h,GOLD) : (over ? LIT : BUTTON));
                 if (getModel().isPressed()) g.setColor(active ? QUIET : SLOT);
-                g.fillRect(0,0,w,h);
+                g.fillRoundRect(0,0,w,h,7,7);
                 g.setColor(active ? PALE : (over ? GOLD : DIM));
-                g.drawRect(0,0,w-1,h-1);
+                g.drawRoundRect(0,0,w-1,h-1,7,7);
                 if (hasFocus()) {
                     g.setColor(active ? SLOT : PALE);
                     g.drawRect(3,3,w-7,h-7);
@@ -135,21 +142,46 @@ final class Theme {
         b.setFont(BASE.deriveFont(Font.BOLD, primary ? 16f : 13f));
         b.setRolloverEnabled(true);
         b.setContentAreaFilled(false);
-        b.setBorder(new EmptyBorder(primary ? 15 : 10,primary ? 30 : 16,primary ? 15 : 10,primary ? 30 : 16));
+        b.setBorder(new EmptyBorder(primary ? 13 : 9,primary ? 23 : 12,primary ? 13 : 9,primary ? 23 : 12));
         b.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         return b;
     }
+    static JButton symbol(String glyph, String name) {
+        JButton b=button(glyph,false);
+        b.setPreferredSize(new Dimension(36,36));
+        b.setToolTipText(name);
+        b.getAccessibleContext().setAccessibleName(name);
+        b.setFont(BASE.deriveFont(21f));
+        return b;
+    }
+
     static void combo(JComboBox<?> box) {
         box.setBackground(SLOT);
         box.setBorder(new LineBorder(DIM));
         box.setUI(new BasicComboBoxUI() {
             protected JButton createArrowButton() {
-                return new BasicArrowButton(SwingConstants.SOUTH, SLOT, SLOT, GOLD, SLOT);
+                return new JButton() {
+                    { setBorder(null); setFocusable(false); setOpaque(false); }
+                    protected void paintComponent(Graphics graphics) {
+                        graphics.setColor(SLOT);
+                        graphics.fillRect(0,0,getWidth(),getHeight());
+                        graphics.setColor(GOLD);
+                        int x=getWidth()/2, y=getHeight()/2;
+                        for (int i=0;i<2;i++) {
+                            graphics.drawLine(x-5,y-2+i,x,y+2+i);
+                            graphics.drawLine(x,y+2+i,x+5,y-2+i);
+                        }
+                    }
+                };
             }
         });
         box.setRenderer(new DefaultListCellRenderer() {
             public Component getListCellRendererComponent(JList<?> list, Object value, int index, boolean selected, boolean focus) {
                 super.getListCellRendererComponent(list, value, index, selected, focus);
+                setBackground(selected && index>=0 ? LIT : SLOT);
+                setForeground(selected && index>=0 ? PALE : TEXT);
+                if (value instanceof Instances.Installed item)
+                    setText(Changes.title(item.hash(),item.title()) + (index<0 ? "" : "    ·    "+item.hash().substring(0,8)));
                 if (value instanceof Target t) setText((t.prism() ? "Prism Launcher" : "Minecraft Launcher") +
                         (index < 0 ? "" : "    ·    " + t.root()));
                 if (value == null && index < 0) setText(box.getAccessibleContext().getAccessibleName().startsWith("Installed")

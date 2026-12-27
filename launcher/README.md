@@ -8,6 +8,12 @@ Open the player ZIP and extract it before starting. The packaged JAR automatical
 
 See the [Cloudflare operator guide](delivery/README.md) for publishing and rotating shared access. A plain development build can still use local archives and separately configured identity modes.
 
+## Launcher updates and changelog
+
+Start with the 1.1.0 player ZIP. Anyone still using the earlier preview needs to replace it once. Keep the three extracted files together and use the same shortcut each time. **Changelog** shows the launcher version, update status and release history even when offline. The circular arrow checks the selected modpack channel. Install and Update still create separate game instances.
+
+At startup the distributed launcher checks for a newer signed build. It verifies both the ZIP and the JAR, stages the JAR under `~/.exilecraft/launcher`, then starts it without overwriting the original download. A verified cached version remains available offline. If the cache fails verification the launcher uses a previous copy or the original. This only updates the launcher JAR. Replacing a Java runtime, changing system start scripts or rotating group access may require a new download. Game licensing and installation are separate.
+
 ## Play
 
 1. Open Prism or the Minecraft Launcher once and sign in. For the official launcher, run Java Edition 1.21.1 once. Close Minecraft and its launcher before installing. The pack uses Java 21 with an 8 GB heap. Allow at least 16 GB of system memory and enough free disk for both versions and the worlds you copy.

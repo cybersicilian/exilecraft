@@ -108,6 +108,7 @@ public class Check {
         Path root = Files.createTempDirectory("exile-test-");
         try {
             suite(root);
+            CheckUpdate.run(root);
             if (args.length > 0) {
                 Target target = official(root.resolve("Real Release"));
                 Release release = Release.read(args[0]);

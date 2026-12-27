@@ -102,8 +102,8 @@ class Publisher:
                       allowed_methods=["GET","POST","PUT"])
         self.session.mount("https://",HTTPAdapter(max_retries=retry))
 
-    def call(self, verb, key, body=None, absent=False):
-        result = self.session.request(verb, self.endpoint + key, data=body, timeout=(180 if body and len(body)>SMALL else 15,180), allow_redirects=False)
+    def call(self, verb, key, body=None, absent=False, headers=None):
+        result = self.session.request(verb, self.endpoint + key, data=body, headers=headers, timeout=(180 if body and len(body)>SMALL else 15,180), allow_redirects=False)
         if absent and result.status_code == 404:
             return None
         if result.status_code not in (200,204):

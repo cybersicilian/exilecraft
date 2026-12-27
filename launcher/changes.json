@@ -1,0 +1,32 @@
+{
+  "build": 101,
+  "version": "1.1.0",
+  "entries": [
+    {
+      "name": "Launcher 1.1.0",
+      "date": "27 DEC 2026",
+      "items": [
+        "The launcher now checks for signed updates when you open it. Keep using the same shortcut.",
+        "The release channel and install location sit alongside quick controls for updates, files and saves.",
+        "Open Changelog to see what changed, even when you’re offline."
+      ]
+    },
+    {
+      "name": "BC27 · Preview 1",
+      "manifest": "d0064578e143e4335868ac8e8ef050b1e3a84adaefc2ebba3a35eebbe349b341",
+      "date": "27 DEC 2026",
+      "items": [
+        "The first Nightly build includes 445 client mods for Minecraft 1.21.1 and NeoForge 21.1.267.",
+        "Updates reuse matching files. Each build has its own worlds and settings."
+      ]
+    },
+    {
+      "name": "Launcher 1.0.0",
+      "date": "27 DEC 2026",
+      "items": [
+        "Detect existing Minecraft and Prism installations and install without CurseForge.",
+        "Mark a working build as good and roll back to its saved instance."
+      ]
+    }
+  ]
+}

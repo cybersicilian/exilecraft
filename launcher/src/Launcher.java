@@ -26,14 +26,14 @@ public final class Launcher {
     private final JComboBox<Installed> builds = new JComboBox<>();
     private final JTextField source = new JTextField();
     private final JButton update = button("Install Exilecraft", true), play = button("Play", true);
-    private final JButton check = button("Check", false), pick = button("Release…", false);
+    private final JButton check = symbol("↻","Check for pack updates"), pick = button("Release…", false);
     private final JButton locate = button("Locate…", false), folder = button("Files", false);
     private final JCheckBox carry = new JCheckBox("Copy worlds and settings", true);
     private final JButton old = button("Import saves…", false), reports = button("Diagnostics", false);
     private final JLabel fresh = label("New instance   ·   No saves selected", BASE, QUIET);
     private final JLabel status = label(" ", BASE, TEXT), available = label(" ", BASE.deriveFont(Font.BOLD,21f), TEXT);
-    private final JLabel version = label("MINECRAFT   " + Target.MC + "     /     NEOFORGE   " + Target.NEO + "     /     8 GB", SMALL, GOLD);
-    private final JPanel pane = new Landscape();
+    private final JLabel version = label("MINECRAFT  " + Target.MC + "    ·    NEOFORGE  " + Target.NEO + "    ·    8 GB", SMALL, GOLD);
+    final JPanel pane = new Landscape();
     private final JProgressBar progress = new JProgressBar();
     private final List<JComponent> controls = List.of(targets, builds, source, update, play, check, pick, locate, folder, carry, old, channels, mark, revert);
     private final Reports diagnostics;
@@ -47,44 +47,65 @@ public final class Launcher {
         pane.add(panel, BorderLayout.SOUTH);
         var user = row(access,account);
         user.setLayout(new FlowLayout(FlowLayout.TRAILING,8,8));
-        pane.add(user,BorderLayout.NORTH);
+
         account.addActionListener(e -> authenticate());
-        JPanel caption = new JPanel(new GridLayout(2,1));
+        JPanel caption = new JPanel(new BorderLayout(0,3));
         caption.setOpaque(false);
-        caption.add(version);
-        caption.add(available);
+        caption.add(version,BorderLayout.SOUTH);
+        caption.add(available,BorderLayout.CENTER);
         available.setPreferredSize(new Dimension(320,32));
-        panel.add(band(caption, row(update,play)), BorderLayout.NORTH);
         combo(channels);
-        channels.setPreferredSize(new Dimension(150,38));
+        channels.setPreferredSize(new Dimension(126,36));
         channels.getAccessibleContext().setAccessibleName("Release channel");
         combo(targets);
         combo(builds);
         targets.getAccessibleContext().setAccessibleName("Launcher");
         builds.getAccessibleContext().setAccessibleName("Installed versions");
         carry.setOpaque(false);
-        var selection = new JPanel(new GridLayout(0,1,0,10));
+        panel.add(band(caption,row(channels,pick,check,update,play)),BorderLayout.NORTH);
+        var selection = new JPanel(new GridLayout(1,2,22,0));
         selection.setOpaque(false);
         selection.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createMatteBorder(1,0,1,0,DIM),
-                new EmptyBorder(15,0,15,0)));
-        selection.add(band(targets,row(locate,channels,pick,check)));
+                new EmptyBorder(12,0,13,0)));
+        selection.add(field("GAME LAUNCHER",band(targets,locate)));
         var versions = new JPanel(new BorderLayout());
         versions.setOpaque(false);
-        fresh.setBorder(new EmptyBorder(0,12,0,0));
+        fresh.setBorder(new EmptyBorder(0,0,0,0));
         versions.add(fresh,BorderLayout.WEST);
         versions.add(builds,BorderLayout.CENTER);
-        selection.add(band(versions,row(mark,revert,folder,old)));
+        selection.add(field("INSTANCE",band(versions,row(folder,old))));
         panel.add(selection, BorderLayout.CENTER);
-        JPanel foot = new JPanel(new BorderLayout(0,8));
+        var foot = new JPanel(new BorderLayout(0,6));
         foot.setOpaque(false);
         progress.setBorderPainted(false);
         progress.setPreferredSize(new Dimension(1,3));
-        status.setPreferredSize(new Dimension(330,24));
+        status.setPreferredSize(new Dimension(265,24));
         foot.add(progress,BorderLayout.NORTH);
-        foot.add(band(status,row(carry,reports)),BorderLayout.CENTER);
+        var state=new JPanel(new BorderLayout(9,0));
+        state.setOpaque(false);
+        state.add(label("◆",SMALL,GOLD),BorderLayout.WEST);
+        state.add(status,BorderLayout.CENTER);
+        foot.add(band(state,row(carry,mark,revert,reports)),BorderLayout.CENTER);
+        var history=button("Changelog",false);
+        history.addActionListener(e->Changes.open(pane));
+        history.setToolTipText("View release notes and launcher update status");
+        var info=row(label("Launcher  "+Changes.data.version(),SMALL,TEXT),history);
+        reports.setToolTipText("Diagnostic reports and privacy");
+        info.setBorder(new EmptyBorder(16,0,0,0));
+
+        pane.add(band(user,info),BorderLayout.NORTH);
         panel.add(foot,BorderLayout.SOUTH);
         reports.addActionListener(e -> diagnostics.settings(pane));
-        diagnostics.start(text -> SwingUtilities.invokeLater(() -> reports.setText(text)));
+        diagnostics.start(text -> SwingUtilities.invokeLater(() -> reports.setText(text.equals("Logs · Offline") ? "Diagnostics" : text)));
+    }
+
+    private static JPanel field(String name,JComponent control) {
+        var field=new JPanel(new BorderLayout(0,6));
+        field.setOpaque(false);
+        field.add(label(name,SMALL,GOLD),BorderLayout.NORTH);
+        field.add(control,BorderLayout.CENTER);
+        control.setPreferredSize(new Dimension(280,36));
+        return field;
     }
 
     private Delivery remote() throws IOException {
@@ -263,21 +284,24 @@ public final class Launcher {
         boolean authenticated = remote!=null && !bundled() && remote.login.signedIn();
         account.setVisible(!bundled() && Files.isRegularFile(deliveryConfig));
         access.setVisible(!bundled());
-        account.setEnabled((!busy || signingIn) && Files.isRegularFile(deliveryConfig));
+        account.setEnabled(!bundled() && (!busy || signingIn) && Files.isRegularFile(deliveryConfig));
         account.setToolTipText(Files.isRegularFile(deliveryConfig) ? "Microsoft personal accounts" : "No private server configured");
         account.setText(signingIn ? "Cancel sign-in" : authenticated ? "Sign out" : "Sign in with Microsoft");
         access.setText(authenticated ? (remote.login.mode.equals("minecraft") ? "Java ownership verified" : "Microsoft ID only") :
                 Files.isRegularFile(deliveryConfig) ? "Private releases" : "Local preview");
         progress.setIndeterminate(busy);
         progress.setVisible(busy);
+        pick.setVisible(channels.getSelectedIndex()==0);
         if (busy) return;
         boolean installed = false;
         if (release != null) for (int i = 0; i < builds.getItemCount(); i++)
             installed |= builds.getItemAt(i).hash().equals(release.sha256());
-        available.setText(release == null ? "Choose a release" : release.title());
+        available.setText(release == null ? "Choose a release" : Changes.title(release.sha256(),release.title()));
         available.setToolTipText(release == null ? null : release.sha256());
         update.setText(selected() == null ? "Install Exilecraft" : "Update");
         play.setVisible(selected() != null);
+        play.putClientProperty("secondary",release!=null && !installed);
+        builds.setToolTipText(selected()==null ? null : selected().title());
         update.setVisible(!installed && (release != null || selected() == null));
         mark.setVisible(selected()!=null);
         mark.setEnabled(selected()!=null && !selected().equals(knownGood));
@@ -287,10 +311,11 @@ public final class Launcher {
         folder.setVisible(selected() != null);
         builds.setVisible(selected() != null);
         fresh.setVisible(selected() == null);
-        fresh.setText(custom == null || !carry.isSelected() ? "Fresh instance   ·   No saves selected" : "Import from " + custom.getFileName());
+        fresh.setText(custom == null || !carry.isSelected() ? "New instance" : "Import saves");
+        fresh.setToolTipText(custom==null ? null : custom.toString());
         targets.setToolTipText(target() == null ? null : target().root().toString());
         carry.setVisible(origin() != null);
-        old.setText(selected() == null ? "Import saves…" : "From folder…");
+        old.setToolTipText("Select a game folder to copy saves and settings from on install.");
         update.setEnabled(target() != null && release != null && !installed);
         play.setText(target() != null && target().prism() ? "▶ Play" : "Open Minecraft");
         play.setEnabled(selected() != null);
@@ -328,8 +353,9 @@ public final class Launcher {
                 Files.writeString(SETTINGS.resolveSibling("channel"), Integer.toString(index));
             } catch (IOException ignored) { message("Could not save channel."); }
             release = result;
-            message(target() == null ? "Locate a Minecraft or Prism data folder." :
-                    selected() == null ? "Ready to install in a new instance." : "Select a version to play or install a new release.");
+            message(target() == null ? "Locate Minecraft or Prism to install." :
+                    selected() == null ? "Ready to install" :
+                    selected().hash().equals(result.sha256()) ? "Up to date" : "Pack update available");
         });
     }
     private void installRelease() {
@@ -371,12 +397,21 @@ public final class Launcher {
         }, this::message);
     }
     private void message(String text) {
-        SwingUtilities.invokeLater(() -> { status.setText(text); status.setToolTipText(text); });
+        if (!SwingUtilities.isEventDispatchThread()) {
+            SwingUtilities.invokeLater(()->message(text));
+            return;
+        }
+        status.setText(text);
+        status.setToolTipText(text);
     }
     private void error(Exception e) {
         diagnostics.event(operation, release == null ? "" : release.sha256(), e);
         String detail = e.getMessage() == null ? e.toString() : e.getMessage();
         message(detail);
+        if (operation.equals("check") && bundled()) {
+            available.setText(selected()==null ? "Release unavailable" : Changes.title(selected().hash(),selected().title()));
+            return;
+        }
         JOptionPane.showMessageDialog(pane, detail, "Exilecraft", JOptionPane.ERROR_MESSAGE);
     }
     private <T> void run(Callable<T> work, Consumer<T> done) {
@@ -402,6 +437,12 @@ public final class Launcher {
             return;
         }
         Delivery embedded=Delivery.bundled();
+        if (SelfUpdate.start(embedded,args)) return;
+        if (args.length>0 && args[0].equals("--version")) {
+            System.out.println("Exilecraft "+Changes.data.version()+" build "+Changes.data.build()+" · "+
+                    System.getProperty("exile.status",SelfUpdate.status));
+            return;
+        }
         if (args.length>0 && args[0].equals("--check")) {
             if (embedded==null) throw new IOException("This launcher has no bundled delivery configuration.");
             System.out.println(embedded.check(args.length>1 ? args[1] : embedded.initialChannel).title());
@@ -419,7 +460,7 @@ public final class Launcher {
             var found = Target.detect();
             String saved = preferences(found, source);
             var ui = new Launcher(found, args.length > 0 ? source : saved, log, embedded, args.length>0);
-            var frame = new JFrame("Exilecraft");
+            var frame = new JFrame("Exilecraft   ·   "+Changes.data.version());
             frame.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
             frame.addWindowListener(new java.awt.event.WindowAdapter() {
                 public void windowClosing(java.awt.event.WindowEvent e) {
@@ -431,9 +472,10 @@ public final class Launcher {
             frame.setIconImage(Theme.art("exile_emblem.png"));
             frame.setContentPane(ui.pane);
             frame.pack();
-            frame.setMinimumSize(new Dimension(860, 560));
+            frame.setMinimumSize(new Dimension(890, 540));
             frame.setLocationRelativeTo(null);
             frame.setVisible(true);
+            SelfUpdate.ready();
         });
     }
 }

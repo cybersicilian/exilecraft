@@ -56,6 +56,19 @@ final class Delivery {
         }
     }
 
+    byte[] updateBytes(String id) throws Exception {
+        if (!shared() || !(id.equals("latest") || id.matches("[0-9a-f]{64}"))) throw new IOException("Update unavailable");
+        boolean head=id.equals("latest");
+        var request=HttpRequest.newBuilder(origin.resolve("/v1/updates/"+id))
+                .header("Authorization","Bearer "+readKey)
+                .timeout(Duration.ofSeconds(head ? 4 : 45)).build();
+        var result=client.send(request,HttpResponse.BodyHandlers.ofInputStream());
+        try (var stream=result.body()) {
+            if (result.statusCode()!=200) throw new IOException("Update unavailable");
+            return stream.readNBytes(head ? 513 : SelfUpdate.LIMIT+1);
+        }
+    }
+
     private InputStream request(String path, List<String> hashes) throws IOException {
         var req = HttpRequest.newBuilder(origin.resolve("/v1/" + path)).timeout(Duration.ofMinutes(2))
                 .header("Authorization","Bearer " + (shared() ? readKey : login.token())).header("User-Agent","Exilecraft/2");

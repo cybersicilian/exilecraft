@@ -133,8 +133,26 @@ export default {
       if (kind==="launcher" && admin && method==="PUT" && shared && env.LAUNCHER_READ && HASH.test(id)) {
         const bytes=new Uint8Array(await bytesOf(request,8<<20));
         if (bytes[0]!==80 || bytes[1]!==75 || await digest(bytes)!==id) return response(400);
-        await bucket.put(await playerKey(env),bytes,{sha256:id,storageClass:"Standard"});
-        return response(204);
+        const update=request.headers.get("X-Launcher-Update") || "";
+        const fields=update.split(" ");
+        if (!/^Exilecraft\/1 [1-9][0-9]{0,9} [a-f0-9]{64} [a-f0-9]{64} [A-Za-z0-9+/]{86}==$/.test(update)
+            || fields[3]!==id) return response(400);
+        const key=await playerKey(env);
+        const prior=await bucket.head(key);
+        const old=prior?.customMetadata?.update;
+        if (old && old!==update && Number(old.split(" ")[1])>=Number(fields[1])) return response(409);
+        const saved=await bucket.put(key,bytes,{sha256:id,storageClass:"Standard",customMetadata:{update},
+          onlyIf: prior ? {etagMatches:prior.etag} : {etagDoesNotMatch:"*"}});
+        return response(saved ? 204 : 409);
+      }
+      if (kind==="updates" && shared && method==="GET" && !admin && (id==="latest" || HASH.test(id))) {
+        const key=await playerKey(env);
+        const file=id==="latest" ? await bucket.head(key) : await bucket.get(key);
+        const update=file?.customMetadata?.update;
+        if (!update) return response(404);
+        if (id==="latest") return response(200,update);
+        if (update.split(" ")[3]!==id) return response(409);
+        return response(200,file.body);
       }
       if (method === "POST" && !id && kind === "batch") return await batch(request, bucket, false);
       if (admin && method === "POST" && !id && kind === "missing") return await batch(request, bucket, true);

@@ -149,7 +149,8 @@ def share(pub,endpoint,home,file):
     with ZipFile(BytesIO(raw)) as player:
         if len(player.namelist())!=3 or set(player.namelist())!=names or player.testzip():
             raise ValueError("Expected the player JAR and two start scripts only")
-        with ZipFile(BytesIO(player.read("Exilecraft/Exilecraft.jar"))) as jar:
+        binary=player.read("Exilecraft/Exilecraft.jar")
+        with ZipFile(BytesIO(binary)) as jar:
             access=json.loads(jar.read("launcher-access.json"))
     if (access!=json.loads((home/"launcher-access.json").read_text()) or
             access.get("endpoint")!=endpoint or access.get("mode")!="launcher" or
@@ -157,7 +158,9 @@ def share(pub,endpoint,home,file):
         raise ValueError("Wrong player build for this service")
     link=endpoint+"/get/"+(home/"launcher-link.key").read_text().strip()+"/Exilecraft-Player.zip"
     checksum=sha256(raw).hexdigest()
-    pub.call("PUT","launcher/"+checksum,raw)
+    from signing import metadata
+    signed=metadata(home,raw,binary)
+    pub.call("PUT","launcher/"+checksum,raw,headers={"X-Launcher-Update":signed})
     with requests.Session() as anon:
         anon.trust_env=False
         result=anon.get(link,timeout=60,allow_redirects=False)
