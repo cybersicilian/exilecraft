@@ -53,6 +53,10 @@ def main():
     for path, item, zone, expected_level in FISH:
         entry = read(path)
         assert entry['fish'] == item and entry['selection_weight'] > 0
+        progression_file = 'fishing.json' if item.startswith('tide:') else 'depths.json'
+        progression = read(CORE / 'exile_core/exile/progression' / progression_file)['entries']
+        row = next(e for e in progression if e['id'] == item)
+        assert row['change'] in {'keep', 'gate', 'recipe', 'retag', 'config', 'loot'} and row['act'] >= 0, (item, row)
         if item.startswith('tide:'):
             name = item.split(':')[1]
             original = read(TIDE / (name + '.json'))
@@ -61,8 +65,6 @@ def main():
         else:
             assert entry['associated_mods'] == ['alexscaves']
             assert (ROOT / 'pack/mods/alexs-caves-continued.pw.toml').is_file()
-            entries = read(CORE / 'exile_core/exile/progression/depths.json')['entries']
-            assert any(e['id'] == item for e in entries)
         tags = [tag for tag in LEVELS if (TAGS / (tag + '.json')).exists() and any(
             (v if isinstance(v, str) else v['id']) == item for v in read(TAGS / (tag + '.json'))['values'])]
         assert max((LEVELS[tag] for tag in tags), default=1) == expected_level, (item, tags)
@@ -88,6 +90,14 @@ def main():
         ROOT / 'mods/tide/src/main/java/com/li64/tide/data/fishing/conditions/FishingConditionType.java').read_text()
     exact = (ROOT / 'mods/tide/src/main/java/com/li64/tide/data/fishing/conditions/types/ExactBiomeCondition.java').read_text()
     assert 'nearestBiome()' not in exact and exact.count('exactBiome()') == 2
+    # Model real line lengths against representative generated floors. Floor zones extend 64 blocks above each floor.
+    for floor, zone in [(-300, 'abyssal_plain'), (-1020, 'hadal_trench')]:
+        end = 63
+        reached = set()
+        while end > floor + 1:
+            end = max(floor + 1, end - 64)
+            reached.add(zone if end <= floor + 64 else 'fathom')
+        assert {'fathom', zone} <= reached
     print('Exact-zone, nearby-biome, wrong dimension/fluid and overworld preservation checks passed.')
 
 

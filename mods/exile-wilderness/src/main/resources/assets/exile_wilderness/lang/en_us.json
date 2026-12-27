@@ -1143,5 +1143,18 @@
   "item.exile_wilderness.sea_cucumber_spawn_egg": "Sea Cucumber Spawn Egg",
   "item.exile_wilderness.pack_crab_spawn_egg": "Pack Crab Spawn Egg",
   "item.exile_wilderness.gulper_eel_spawn_egg": "Gulper Eel Spawn Egg",
-  "item.exile_wilderness.snailfish_spawn_egg": "Snailfish Spawn Egg"
+  "item.exile_wilderness.snailfish_spawn_egg": "Snailfish Spawn Egg",
+  "item.exile_wilderness.deep_line": "Deep Line",
+  "item.exile_wilderness.deep_line.desc": "Hold a baited rod in the other hand. Use on water; sneak-use to lower, use to reel in, or sneak-use while looking away to cancel.",
+  "item.exile_wilderness.deep_line.unknown": "unknown water",
+  "item.exile_wilderness.deep_line.water": "Aim at water to deploy the deep line.",
+  "item.exile_wilderness.deep_line.rod": "Hold a baited fishing rod in your other hand.",
+  "item.exile_wilderness.deep_line.deployed": "Line deployed. Sneak and use to lower; use to reel in. Sneak and aim away to cancel.",
+  "item.exile_wilderness.deep_line.sounding": "Line: %s blocks below the float (Y %s), %s.",
+  "item.exile_wilderness.deep_line.unloaded": "The deep is still loading. Try again shortly.",
+  "item.exile_wilderness.deep_line.cancelled": "Line reeled in without a catch.",
+  "item.exile_wilderness.deep_line.lost": "The line pulled free.",
+  "item.exile_wilderness.deep_line.wait": "Give the fish a moment to bite.",
+  "item.exile_wilderness.deep_line.empty": "Nothing took the bait.",
+  "item.exile_wilderness.deep_line.caught": "The line brought up a catch."
 }

@@ -43,6 +43,10 @@ public final class SeaFarmBlocks {
     public static final DeferredItem<Item> ROCK_OYSTER = WildBlocks.ITEMS.register("rock_oyster",
             () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.4f).build())));
 
+    /** A hand-held reel that sounds and fishes below a surface angler (#3686). */
+    public static final DeferredItem<DeepLineItem> DEEP_LINE = WildBlocks.ITEMS.register("deep_line",
+            () -> new DeepLineItem(new Item.Properties()));
+
     static {
         WildBlocks.ITEMS.registerSimpleBlockItem(OYSTER_ROPE);
         WildBlocks.ITEMS.registerSimpleBlockItem(KELP_LINE);

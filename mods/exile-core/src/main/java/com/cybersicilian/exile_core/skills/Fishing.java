@@ -114,7 +114,12 @@ public final class Fishing {
 
     static void onFished(ItemFishedEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
-        for (ItemStack stack : event.getDrops()) {
+        recordCatch(player, event.getDrops());
+    }
+
+    /** Credit a hand-retrieved catch made without a fishing-hook entity. */
+    public static void recordCatch(ServerPlayer player, Iterable<ItemStack> catches) {
+        for (ItemStack stack : catches) {
             if (stack.isEmpty()) continue;
             FishingRules.Catch kind = kindOf(stack);
             if (kind == FishingRules.Catch.FISH) {
