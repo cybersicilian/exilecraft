@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 15:41 MST, by codex-mcp-client: Stories & favours (#3702) adds 14 tracked quests, species lore for all 41 peoples, personal memories and settlement renown. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 15:42 MST, by codex-mcp-client: 1655f3bd36 adds Esc → API Keys and OpenAI writing alongside Claude and Jev (#3715). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -320,6 +320,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-27 15:42 MST** · codex-mcp-client · `h-929126` — 1655f3bd36 adds Esc → API Keys and OpenAI writing alongside Claude and Jev (#3715). **Next:** Next requested build, run #3715 Java and in-game checks. **Issues:** opened #3715.
 - **2026-12-27 15:41 MST** · codex-mcp-client · `h-d9ab24` — Stories & favours (#3702) adds 14 tracked quests, species lore for all 41 peoples, personal memories and settlement renown. **Next:** On the next requested build run FavourGameTest.chalkAndCopper and the two-player checks in docs/dialogue/favours.md (#3702).
 - **2026-12-27 15:39 MST** · codex-mcp-client · `h-176afc` — 145 Ledger directions clarified, including Haunt Lantern and all 34 skill checks (#3700). **Next:** On the next authorized build, check the Haunt Lantern hover and the Skills checklist under #3700.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
