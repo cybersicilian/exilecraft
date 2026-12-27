@@ -8,13 +8,17 @@ import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.hints.ExileHints;
 import com.cybersicilian.exile_core.hints.HintsSeen;
 import com.cybersicilian.exile_core.ledger.Ledger;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
+import java.util.function.ToIntFunction;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.advancements.CriterionTrigger;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.ServerAdvancementManager;
 import net.minecraft.server.TickTask;
@@ -105,7 +109,7 @@ public final class ProgressTriggers {
     /** Reads the world for every state criterion this player still has to meet. */
     static void read(ServerPlayer player) {
         if (player.isSpectator()) return;
-        HOLDING.get().read(player, inst -> held(player, inst.match()));
+        HOLDING.get().read(player, new HeldItems(player));
         SKILL.get().read(player, inst -> Skill.byId(inst.trigger())
                 .map(sk -> XpCurve.levelForXp(ExileXp.of(player).xp(sk))).orElse(0));
         var biome = player.level().getBiome(player.blockPosition());
@@ -117,6 +121,32 @@ public final class ProgressTriggers {
         });
         ProgressGroups.sync(player);
         EARNED.get().check(player);
+    }
+
+    /** Count literal ids once per trigger pass. Skip the index when no literal listener remains. */
+    private static final class HeldItems implements ToIntFunction<MatchTrigger.Instance> {
+        private final ServerPlayer player;
+        private Map<String, Integer> counts;
+
+        HeldItems(ServerPlayer player) { this.player = player; }
+
+        @Override
+        public int applyAsInt(MatchTrigger.Instance inst) {
+            String match = inst.match().trim();
+            // Alternatives can overlap. Let the original matcher count each stack just once.
+            if (match.isEmpty() || match.startsWith("#") || match.indexOf('*') >= 0 || match.indexOf('|') >= 0)
+                return held(player, inst.match());
+            if (counts == null) {
+                counts = new HashMap<>();
+                var inv = player.getInventory();
+                for (int i = 0; i < inv.getContainerSize(); i++) {
+                    ItemStack stack = inv.getItem(i);
+                    if (!stack.isEmpty())
+                        counts.merge(BuiltInRegistries.ITEM.getKey(stack.getItem()).toString(), stack.getCount(), Integer::sum);
+                }
+            }
+            return counts.getOrDefault(match, 0);
+        }
     }
 
     /** How many items matching a pattern the player carries. */
