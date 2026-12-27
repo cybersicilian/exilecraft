@@ -7,7 +7,7 @@
   ],
   "key": {
     "L": {
-      "tag": "c:leathers"
+      "item": "exile_core:dry_leather"
     },
     "S": {
       "tag": "c:ingots/steel"

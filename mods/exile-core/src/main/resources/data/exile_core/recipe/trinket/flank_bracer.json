@@ -9,7 +9,7 @@
       "tag": "c:ingots/bronze"
     },
     "L": {
-      "tag": "c:leathers"
+      "item": "exile_core:dry_leather"
     }
   },
   "result": {

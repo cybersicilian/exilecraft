@@ -119,9 +119,9 @@
           "leaf": "Worn storage: the player carries it; nothing is made from it.",
           "takes": [
             {"from": "exile_frontier:bosses", "via": "drop", "what": "the Tuned Core (Act 1) and the Keeper's Crucible (Act 4) in the first two tiers"},
-            {"from": "create:processing", "via": "material", "what": "brass in the backpack and the tool swapper"},
+            {"from": "create:processing", "via": "material", "what": "brass in the tool swapper"},
             {"from": "exile_core:skills", "via": "gate", "what": "Tailoring 5, rising with each tier"},
-            {"from": "exile_core:stations", "via": "gate", "what": "the loom"}
+            {"from": "exile_core:stations", "via": "gate", "what": "Dry Leather from the rack for backpack panels and upgrade bases at the loom"}
           ]}
       }
     },

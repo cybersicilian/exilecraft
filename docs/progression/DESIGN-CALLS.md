@@ -158,8 +158,13 @@ Check surface biomes at their anchor cells. This keeps cave maps, local scans an
 **Drying racks and climate, 2026-12-27 ([#3719](https://github.com/cybersicilian/exilecraft/issues/3719)).**
 A plain cut of rotten flesh still makes monster jerky. Salting it on the stump chooses a longer leather cure.
 Both hides and salted flesh stop at ordinary leather so the player can take it for bellows. A separate hang in
-the room model’s dry band makes Dry Leather for cordage. Salt pans let a player tune the same air that crops,
+the room model’s dry band makes Dry Leather. Salt pans let a player tune the same air that crops,
 larders and bees read. [Room setup](../rooms.md#drying-rooms).
+
+Keep the first armor accessible in wet climates. Both grades fit Travelers’ gear, with Reinforced as the reward
+for drying. The Tinkers material lookups are disjoint even though both grades share the general leather tag.
+Stiff gear needs Dry Leather. Two finished panels replace four hides in the first backpack to offset rack time.
+The iron, Tuned Core and tailoring gates stay. Saddles, upgrade bases and load-bearing accessories use it too.
 
 
 1. **Obsidian is no knapping stone.** Options: (a) an obsidian shard item to knap; (b) cut obsidian from knapping.

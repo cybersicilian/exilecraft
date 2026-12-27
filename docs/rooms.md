@@ -13,7 +13,16 @@ Dry Leather (4 minutes). Those are base times. Wind, sun, smoke and warmth speed
 
 The last stage needs **below 30% humidity**, outside or in a room. Direct rain and waterlogging stop it too.
 Progress resumes when the air dries. Sneak and look at a pan or working rack to check the air and the rate.
-Cut one Dry Leather on the stump for two lengths of cordage, or use it in recipes accepting the leathers tag.
+
+Keep ordinary leather for bellows, gloves and dyeing. Dry it when you need a piece to hold its shape.
+
+| Use | What Dry Leather does |
+|---|---|
+| Travelers’ armor and shield | Use it in the leather slots to gain Reinforced. The piece has a chance to avoid durability loss. Ordinary leather still works for the basic lining. |
+| Tool parts | Cut bindings, bowstrings, maille and laces from it. Laces keep Rugged and gain Reinforced. |
+| Backpacks | Sew two panels at the loom with two string, two iron ingots and a Tuned Core. Each upgrade base takes one more panel. |
+| Riding and accessories | Use three for a saddle, two each for the Tackle Belt, Casting Glove and Powder Harness, or one for the Flank Bracer. |
+| Everyday goods | Either grade works for belts and shoes. Cut one Dry Leather on the stump for two lengths of cordage. |
 
 | To adjust a closed room | What to do |
 |---|---|

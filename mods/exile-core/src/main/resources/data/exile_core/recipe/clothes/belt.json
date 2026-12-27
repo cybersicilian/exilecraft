@@ -6,7 +6,7 @@
   ],
   "key": {
     "L": {
-      "item": "minecraft:leather"
+      "tag": "c:leathers"
     },
     "C": {
       "tag": "exile_core:cordage"

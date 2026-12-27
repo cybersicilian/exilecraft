@@ -84,7 +84,7 @@ Additional current work is recorded in [the current state archive](docs/handoff/
 
 **2026-12-27 · [Launcher offload and pack-only updates](launcher/README.md#play) · [#3722](https://github.com/cybersicilian/exilecraft/issues/3722)** · After install, retain active, migration source, known-good and pinned instances. Older managed builds keep all unique files and recover verified shared JARs offline with Restore. On copies of .3/.4/.5, 436 duplicate JARs offloaded, all 445 restored exactly. Pack pins and update guards cover NeoForge, DH and individual mod prompts. Launcher and config tests passed. Release owner checks startup and join in the combined .6 build.
 
-**2026-12-27 · [Drying rooms](docs/rooms.md#drying-rooms) · [#3719](https://github.com/cybersicilian/exilecraft/issues/3719)** · Plain flesh still makes jerky. Salt first for leather, rehang below 30% humidity for Dry Leather. Pans adjust room air. 69 offline tests and 14 Java source checks passed. Unbuilt. Progression failures tracked in [#3714](https://github.com/cybersicilian/exilecraft/issues/3714).
+**2026-12-27 · [Drying rooms](docs/rooms.md#drying-rooms) · [#3719](https://github.com/cybersicilian/exilecraft/issues/3719)** · Plain flesh makes jerky, salted flesh cures to leather. Rehang below 30% for Dry Leather. Reinforced Travelers’ gear, pack panels, saddles and accessories. Five gear checks and source analysis passed. Unbuilt.
 
 **2026-12-27 · [Damp cellars](docs/rooms.md#damp-cellars) · [#3720](https://github.com/cybersicilian/exilecraft/issues/3720)** · Humidity now ages exposed timber and soils and grows planted mushrooms. Honeycomb or pressed plant oil seals wood. 58 rules tests and Java analysis passed. No Gradle build or game run.
 
@@ -146,7 +146,8 @@ Further current-state details: [current state archive](docs/handoff/current-stat
 
 ## Triage
 
-- Blocked, S, [#3719](https://github.com/cybersicilian/exilecraft/issues/3719) — Next authorized pack build, verify rack recipes, reload, pickup and climate pans.
+- Blocked, S, [#3719](https://github.com/cybersicilian/exilecraft/issues/3719) — Verify racks, pans, armor and packs at the next build.
+- Agents, M, [#3724](https://github.com/cybersicilian/exilecraft/issues/3724) — Recheck 40 station clashes on the release index.
 
 - Blocked, S, [#3720](https://github.com/cybersicilian/exilecraft/issues/3720) — Next requested full-pack build, run the three DampRoomsGameTest cases and check seal persistence.
 
@@ -222,7 +223,8 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Open work
 
-- [#3719](https://github.com/cybersicilian/exilecraft/issues/3719) · Run DryingRackClimateGameTest, SaltPanGameTest and TextileRoomGameTest with Twilight Forest and Chipped. Check a non-oak rack and the two pan controls in Survival.
+- [#3719](https://github.com/cybersicilian/exilecraft/issues/3719) · Run DryingRackClimateGameTest, SaltPanGameTest, TextileRoomGameTest and PartBuilderByHandGameTest. Check armor layers and loom recipes in Survival.
+- [#3724](https://github.com/cybersicilian/exilecraft/issues/3724) · Resolve pre-existing recipe clashes until check_duplicate_recipes.py passes.
 
 - [#3720](https://github.com/cybersicilian/exilecraft/issues/3720) · Verify wet and dry cellars, Spawn decay, mushroom beds and survival oil handling after a save and reload.
 
@@ -337,6 +339,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-27 16:55 MST** · codex-mcp-client · `h-a414a9` — Dry Leather #3719 reinforces Travelers’ gear and makes pack panels, saddles and accessories. **Next:** Run PartBuilderByHandGameTest and inspect armor and loom recipes at the next build. **Issues:** opened #3724.
 - **2026-12-27 16:55 MST** · codex-mcp-client · `h-39123d` — Sprite checks at export and .6 publish (#3722). **Next:** Verify .6 final archive.
 - **2026-12-27 16:50 MST** · codex-mcp-client · `h-7d7e08` — Landed the rift, smith, coupling, last order and Delve checks at 9380797735, then updated progression at 8c06a6bf43. **Next:** Nightly .6 owner h-b90e50 has both pins on c-4b4446.
 - **2026-12-27 16:45 MST** · codex-mcp-client · `h-93cfc9` — Demon Altar #3712: four chalices, sacrifices, two deeper foundations, channeled Resonance rites, animation and UI. **Next:** #3722 combined build owner to include Heartblood on main, check GameTest with Frontier + Iron’s, multiplayer, rejoin and VFX.
@@ -345,7 +348,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-27 16:36 MST** · codex-mcp-client · `h-3203c1` — Nightly .6 scope recorded in Exo c-4b4446 and #3722 with all current work and 8 GB system requirements. **Next:** Existing owners finish gameplay, art and #3709 validation. **Issues:** opened #3722.
 - **2026-12-27 16:36 MST** · codex-mcp-client · `h-93ef41` — Damp cellars #3720 weather soil and timber, grow planted mushrooms and support wax and pressed oil seals. **Next:** Next requested full-pack build, run DampRoomsGameTest and check survival seals after reloading (#3720). **Issues:** opened #3720.
 - **2026-12-27 16:34 MST** · codex-mcp-client · `h-fd6a5d` — Published and verified 11 Git tags and live changelog links at 4f40f93fa. **Next:** Use --push-tag-from with the exact build commit on the next public release. **Issues:** opened #3721.
-- **2026-12-27 16:32 MST** · codex-mcp-client · `h-0841dc` — Ledger multiblocks group 91 layouts into 56 entries, show uses and layers, pin a personal guide and load plans for construction robots (#3716). **Next:** On next authorized build run PlanGameTest with MineTorio and check hologram alignment, mirrored kilns and robot pickup in Survival (#3716).
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.

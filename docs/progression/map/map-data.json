@@ -7838,7 +7838,7 @@
     {
      "to": "sophisticatedbackpacks:backpacks",
      "via": "gate",
-     "what": "the loom"
+     "what": "Dry Leather from the rack for backpack panels and upgrade bases at the loom"
     },
     {
      "to": "merequester:requester",
@@ -11513,7 +11513,7 @@
     {
      "to": "tconstruct:armor",
      "via": "material",
-     "what": "leather and string"
+     "what": "string and leather, dried on a rack for Reinforced linings"
     },
     {
      "to": "farm_and_charm:crops",
@@ -14051,7 +14051,7 @@
     {
      "from": "minecraft:farming",
      "via": "material",
-     "what": "leather and string",
+     "what": "string and leather, dried on a rack for Reinforced linings",
      "known": true,
      "optional": false
     }
@@ -16350,7 +16350,7 @@
     {
      "to": "sophisticatedbackpacks:backpacks",
      "via": "material",
-     "what": "brass in the backpack and the tool swapper"
+     "what": "brass in the tool swapper"
     },
     {
      "to": "create_hypertube:tubes",
@@ -19422,7 +19422,7 @@
     {
      "from": "create:processing",
      "via": "material",
-     "what": "brass in the backpack and the tool swapper",
+     "what": "brass in the tool swapper",
      "known": true,
      "optional": false
     },
@@ -19436,7 +19436,7 @@
     {
      "from": "exile_core:stations",
      "via": "gate",
-     "what": "the loom",
+     "what": "Dry Leather from the rack for backpack panels and upgrade bases at the loom",
      "known": true,
      "optional": false
     }

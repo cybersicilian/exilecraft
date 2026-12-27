@@ -253,7 +253,7 @@ exile_core,exile_core:bow_drill,Bow Drill,item,0,Sticks and cordage on the stump
 exile_core,exile_core:hide_sack,Hide Sack,item,0,A hide and cordage on the stump,,,,keep,none,,#165 Act 0 camp
 exile_core,exile_core:parts_pouch,Parts Pouch,item,0,A hide and cordage on the stump,,,,keep,none,,Holds 512 small items (screws gems nuggets); vanilla bundle code; draws into craft-from-nearby from a chest (#2338)
 exile_core,exile_core:raw_hide,Raw Hide,item,0,Four rabbit hides on the stump,,,,keep,none,,#165 Act 0 camp
-exile_core,exile_core:dry_leather,Dry Leather,item,0,Rehang leather in dry air below 30% humidity,twilightforest:oak_drying_rack,tailoring,1,keep,none,,Cut into two lengths of cordage on the stump or use as #c:leathers
+exile_core,exile_core:dry_leather,Dry Leather,item,0,Rehang leather in dry air below 30% humidity,twilightforest:oak_drying_rack,tailoring,1,keep,none,,Reinforced lining and tool parts. Required for packs and upgrade bases plus saddles and accessories. Cuts into two cordage.
 exile_core,exile_core:barked_hide,Barked Hide,item,0,A raw hide packed with two bark strips on the stump; tans into leather,,,,keep,none,,#165 Act 0 camp
 exile_core,exile_core:pelt,Pelt,item,0,"A player's kill of a pelted beast (#exile_core:pelted): on a coin flip, every kill from Hunting 99",,hunting,,keep,core-hook,,"#1236: names its species. A raw hide (barked and dried into leather), or rubbed with salt on the stump and dried whole on a drying rack into a pelt rug"
 exile_core,exile_core:pelt_rug,Pelt Rug,block,0,A salted pelt dried whole on a drying rack,twilightforest:oak_drying_rack,,,keep,core-hook,,"#1236: one block, tinted from the species' spawn egg; its own drawing for tiger, snow leopard, gorilla, elephant and rhinoceros. A hunt trophy to the furniture table and the museum; does not ward"
@@ -380,11 +380,11 @@ tconstruct,tconstruct:sky_staff,Sky Staff,item,2,"Rose gold, skyroot, sky slime 
 tconstruct,tconstruct:earth_staff,Earth Staff,item,5,"Cobalt, greenheart, earth slime crystal",exile_core:crafting_stump,smithing,30,keep,,,
 tconstruct,tconstruct:ichor_staff,Ichor Staff,item,5,"Queen's slime, bloodshroom, ichor crystal",exile_core:crafting_stump,smithing,30,keep,,,
 tconstruct,tconstruct:ender_staff,Ender Staff,item,8,"Netherite, enderbark, ender slime crystal",exile_core:crafting_stump,smithing,55,keep,,,
-tconstruct,tconstruct:travelers_helmet,Travelers' Helmet,item,0,Copper or leather and string; replaces leather and chain armor,exile:workbench,tailoring,1,keep,,,
-tconstruct,tconstruct:travelers_chestplate,Travelers' Chestplate,item,0,Copper or leather and string; replaces leather and chain armor,exile:workbench,tailoring,1,keep,,,
-tconstruct,tconstruct:travelers_leggings,Travelers' Leggings,item,0,Copper or leather and string; replaces leather and chain armor,exile:workbench,tailoring,1,keep,,,
-tconstruct,tconstruct:travelers_boots,Travelers' Boots,item,0,Copper or leather and string; replaces leather and chain armor,exile:workbench,tailoring,1,keep,,,
-tconstruct,tconstruct:travelers_shield,Travelers' Shield,item,0,Copper or leather and string; replaces leather and chain armor,exile:workbench,tailoring,1,keep,,,
+tconstruct,tconstruct:travelers_helmet,Travelers' Helmet,item,0,Copper and string with ordinary or Dry Leather for the lining,exile:workbench,tailoring,1,keep,,,
+tconstruct,tconstruct:travelers_chestplate,Travelers' Chestplate,item,0,Copper and string with ordinary or Dry Leather for the lining,exile:workbench,tailoring,1,keep,,,
+tconstruct,tconstruct:travelers_leggings,Travelers' Leggings,item,0,Copper and string with ordinary or Dry Leather for the lining,exile:workbench,tailoring,1,keep,,,
+tconstruct,tconstruct:travelers_boots,Travelers' Boots,item,0,Copper and string with ordinary or Dry Leather for the lining,exile:workbench,tailoring,1,keep,,,
+tconstruct,tconstruct:travelers_shield,Travelers' Shield,item,0,Shield core and sticks with ordinary or Dry Leather,exile:workbench,tailoring,1,keep,,,
 tconstruct,tconstruct:plate_helmet,Plate Helmet,item,1,Cast plating and maille; replaces iron to netherite armor,exile_core:crafting_stump,smithing,5,keep,,,
 tconstruct,tconstruct:plate_chestplate,Plate Chestplate,item,1,Cast plating and maille; replaces iron to netherite armor,exile_core:crafting_stump,smithing,5,keep,,,
 tconstruct,tconstruct:plate_leggings,Plate Leggings,item,1,Cast plating and maille; replaces iron to netherite armor,exile_core:crafting_stump,smithing,5,keep,,,

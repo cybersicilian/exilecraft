@@ -546,7 +546,7 @@ Vehicles carry goods and do work, as in Eco, and you build them yourself. There'
 | --- | --- | --- |
 | 0 | AstikorCarts hand cart | Carries a small stockpile of blocks; costs calories to push |
 | 1 | AstikorCarts supply and animal carts, plow and seed drill | Larger loads, pulled by livestock that needs feed; the plow tills behind a draft animal |
-| 1 | Mounts and pack animals | A plain saddle anyone crafts (leather over cordage, a copper nugget); tamed, chested donkeys, mules and llamas count as nearby storage; [Horseman](https://modrinth.com/mod/horseman) keeps a horse where you leave it; a horse walking a [Create Horse Power](https://modrinth.com/mod/create-horse-power) mill turns a shaft before water wheels |
+| 1 | Mounts and pack animals | A plain saddle anyone crafts (three Dry Leather over cordage and a stick); tamed, chested donkeys, mules and llamas count as nearby storage; [Horseman](https://modrinth.com/mod/horseman) keeps a horse where you leave it; a horse walking a [Create Horse Power](https://modrinth.com/mod/create-horse-power) mill turns a shaft before water wheels |
 | 3 | Steam tractor (built on Aeronautics) | Pulls work heads: plow, seeder, harvester |
 | 4 | Skid steer | Loader bucket on a Sable frame: scoops loose blocks (dirt, gravel, sand, ore) and drops them into a stockpile or a truck bed; levels ground. Trains Construction |
 | 4 | Excavator | Digging bucket on an arm: digs a few blocks per swing into its bucket, through the block-break path with Mining XP, and depletes the ground like hands do |
@@ -568,7 +568,7 @@ Your inventory grows with the acts, so carrying more is something you earn. The 
 | When | Slots | From |
 | --- | --- | --- |
 | Act 0 | Hotbar plus one row (18) | Your start |
-| Act 1 | A second row (27) | The Backpack (9 slots): leather, string, iron and the Tuned Core, sewn at the loom |
+| Act 1 | A second row (27) | The Backpack (9 slots): two Dry Leather, two string, two iron ingots and the Tuned Core, sewn at the loom |
 | Act 4 | A third row (36, vanilla's full inventory) | The Iron Backpack (18 slots, 2 upgrade slots), made with the Keeper's Crucible |
 | Act 7 | A fourth row (45) | The Diamond Backpack (27 slots, 4 upgrade slots): brass and a Nether Star |
 | Act 9 | A fifth row (54) | The Netherite Backpack (36 slots, 6 upgrade slots): Prometheum and dimensional pockets |

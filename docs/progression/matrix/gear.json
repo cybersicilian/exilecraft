@@ -32,7 +32,7 @@
           "role": "The only armour: travelers' armour and shield at Act 0, cast plate at Act 1, the slimesuit at Act 4; vanilla armour is cut to these.",
           "takes": [
             {"from": "exile_core:stations", "via": "gate", "what": "travelers' pieces at the workbench (Tailoring)"},
-            {"from": "minecraft:farming", "via": "material", "what": "leather and string"}
+            {"from": "minecraft:farming", "via": "material", "what": "string and leather, dried on a rack for Reinforced linings"}
           ]},
         "smeltery": {"name": "The smeltery: melting and casting", "pillar": "make", "act": 1,
           "role": "Seared bricks, melter, heater, casting table and basin: metal is melted, poured into sand and later gold casts, and turned into parts; cast iron and slimesteel start here.",

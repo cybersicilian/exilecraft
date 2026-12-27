@@ -5,7 +5,7 @@
       "tag": "c:strings"
     },
     "L": {
-      "tag": "c:leathers"
+      "item": "exile_core:dry_leather"
     },
     "B": {
       "tag": "c:ingots/iron"
@@ -23,7 +23,7 @@
   "pattern": [
     "SLS",
     "BCB",
-    "LLL"
+    " L "
   ],
   "result": {
     "count": 1,
