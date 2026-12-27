@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 16:34 MST, by codex-mcp-client: Published and verified 11 Git tags and live changelog links at 4f40f93fa. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 16:36 MST, by codex-mcp-client: Nightly .6 scope recorded in Exo c-4b4446 and #3722 with all current work and 8 GB system requirements. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -82,6 +82,8 @@ Additional current work is recorded in [the current state archive](docs/handoff/
 
 ## Current state
 
+**2026-12-27 · [Nightly 0.1.0-alpha.20261227.6](http://exo/#/card/c-4b4446) · [#3722](https://github.com/cybersicilian/exilecraft/issues/3722)** · Include all current Exo work and the #3709 system requirement reduction in one release. The private client is separate from main. Integrate it with the launcher and gameplay changes before cutting .6. Keep .5 intact.
+
 **2026-12-27 · [Journal multiblocks](docs/multiblocks.md#plans-one-viewer-for-every-multiblock) · [#3716](https://github.com/cybersicilian/exilecraft/issues/3716)** · J → Home → Multiblocks groups 91 layouts into 56 entries through the player's act. Private holograms guide each layer. Load a held plan and stamp it for MineTorio robots. Seven offline tests and source analysis passed. Unbuilt. On the next authorized build run PlanGameTest with MineTorio, then check both kiln orientations, layer changes and roboport pickup in Survival.
 
 **2026-12-27 · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Keep Nightly .5 unchanged. Private .5-ram8.1 f5b0e2aa0058 in 2026-12-27/ple/work/ram8/trial5-1. Auto on supported packs targets ≤8192 MiB with a 4 GiB heap. Mac runtime, simulated selection and two-file publisher preview passed. Windows runtime inspected only. Revised launcher passed custom setting migration on both launchers. See 2026-12-27/resu/work/plan8.md.
@@ -143,6 +145,8 @@ Prior alpha and server ZIP checks in 2026-12-27/break. Keep `refs/rescue/exilecr
 Further current-state details: [current state archive](docs/handoff/current-state-archive.md).
 
 ## Triage
+
+- Blocked, L, [#3722](https://github.com/cybersicilian/exilecraft/issues/3722) — Reconcile active Exo changes with the .5 tag and verify 8 GB multiplayer before releasing .6.
 
 - Agents, M, [#3721](https://github.com/cybersicilian/exilecraft/issues/3721) — Resolve 28 feedback calls and pass the action-bar audit.
 
@@ -213,6 +217,8 @@ Some batches of a mod's GameTests only: `EXILE_GAMETEST_BATCHES=<prefix>,<prefix
 the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Exilecraft-BC27-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Private Linux hosting is documented in [server/README.md](server/README.md). No host has been provisioned.
 
 ## Open work
+
+- [#3722](https://github.com/cybersicilian/exilecraft/issues/3722) · Check off gameplay, artwork, the #3709 compact profile and paired delivery on the [release checklist](http://exo/#/card/c-4b4446). Test join, hover, ordinary play and rejoin. Verify total Windows memory and graphics headroom on an 8 GB PC before changing defaults or published requirements.
 
 - [#3721](https://github.com/cybersicilian/exilecraft/issues/3721) · The [main audit](https://github.com/cybersicilian/exilecraft/actions/runs/52188383486) flagged 16 Java files at 4f40f93fa. Follow docs/feedback.md, preserve actionable choices and rerun `python3 tools/pack-audit/action_bar.py` and Checks.
 
@@ -308,6 +314,8 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 ## Decisions
 
+- 2026-12-27 · #3722 · Ian grouped all current Exo changes with the lower system requirements in .6. A 4 GiB heap trial alone cannot establish 8 GB PC support.
+
 - 2026-12-27 · #3706 · Keep public build tags separate from local pipeline tags. Preserve exact .4 and .5 release trees outside main so newer gameplay edits never change a shipped build.
 
 - 2026-12-27 · [#3716](https://github.com/cybersicilian/exilecraft/issues/3716) · Count a formed family once by namespace and group, regardless of size. The minimum is 2 + ceil(act / 2). Credit hand-fed jobs on success and keep their goals optional to preserve existing routes.
@@ -327,6 +335,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-27 16:36 MST** · codex-mcp-client · `h-3203c1` — Nightly .6 scope recorded in Exo c-4b4446 and #3722 with all current work and 8 GB system requirements. **Next:** Existing owners finish gameplay, art and #3709 validation. **Issues:** opened #3722.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-27 16:34 MST** · codex-mcp-client · `h-fd6a5d` — Published and verified 11 Git tags and live changelog links at 4f40f93fa. **Next:** Use --push-tag-from with the exact build commit on the next public release. **Issues:** opened #3721.
 - **2026-12-27 16:32 MST** · codex-mcp-client · `h-0841dc` — Ledger multiblocks group 91 layouts into 56 entries, show uses and layers, pin a personal guide and load plans for construction robots (#3716). **Next:** On next authorized build run PlanGameTest with MineTorio and check hologram alignment, mirrored kilns and robot pickup in Survival (#3716).
