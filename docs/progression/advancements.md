@@ -36,6 +36,11 @@ library's `leads` package, `tools/leads`), and every advancement of vanilla and 
   past them, unless a node is `hidden` (then it shows only once earned: the stumbled-on subjects). Earned steps are
   drawn in colour in an inked frame, the rest as pencil shapes; a goal's frame has cut corners, a challenge's is doubled
   in gold. A tree wider or taller than the page is dragged about it; a click on a step writes it out on the left.
+- **Reading the route.** A filled diamond and heavy line mark the main path. A fork marks a choice
+  that can satisfy a route step. A hollow square and dashed line mark a side quest. These marks also appear
+  on the wiki map. They are independent of challenge frames and completion. A trade can contain a main step.
+  The Ledger centers the next ready route marker when possible. Pick a node to keep reading it while panning.
+  Use the arrows above a long tab list to reach later acts and trades.
 - **The grounds**: every tab sits on a quiet tile of our own, one family at one value and low chroma (acts a dark
   speckled stone, trades a lighter grained hide), the hue its only character, so the node frames stay the loudest thing
   on screen. Not vanilla block textures: honeycomb beside redstone beside purpur was a hideous pairing (Ian,
@@ -71,6 +76,21 @@ before it is parsed, by the rules in `data/exile_core/exile/advancement_filter.j
   such advancements as switches.
 - Everything else is dropped, recipe unlocks (`*:recipes/*`) included (the Ledger is the pack's recipe viewer). The log
   states how many were kept, silenced and dropped.
+
+## Ordering steps within an act
+
+Keep material prerequisites in `tools/stages/needs.txt`. The advancement generator restores each route
+marker’s display parent as a real prerequisite and anchors independent starts to their act. Edit
+`tools/advancements/journeys.json` for additional narrative order. Each adjacent pair adds a prerequisite.
+Use bare spine IDs in `route` and tab node IDs in `side`. A side path may branch from a main step.
+Only the record waits. Early actions still count, alternative ways stay grouped and machine locks do not change.
+The display tree follows the deepest ancestor whose resource conditions the child satisfies. The checklist shows
+the full requirements even when the tree skips a conditional parent. Existing combined checklist keys stay
+intact. Additional prerequisites can delay credit on existing saves until the chain catches up.
+
+Regenerate with `python3 -B tools/advancements/gen.py`. It writes the route order and roles to the client tab
+index for the Ledger and map. Check with `python3 -B -m unittest discover -s tools/advancements` and
+`python3 -B tools/wiki/test_map_roles.py`.
 
 ## Authoring a tab
 

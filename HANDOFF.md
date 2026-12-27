@@ -88,7 +88,7 @@ Additional current work is recorded in [the current state archive](docs/handoff/
 
 **2026-12-27 · Hints.** 326 hints, [36 clues](docs/history-skill.md), 9 new firsts. Tests passed before #3450. Cave-ins and discovery require upright floor-to-roof props. Offline checks only.
 
-**2026-12-27 · Private alpha 44f91ba79 · [route guide](http://exo/office/o-fe5ba64ffd76) · [#3700](https://github.com/cybersicilian/exilecraft/issues/3700).** e93aa0947 + 4de722f64 fix alternate credit, machine order, wake and Heart recovery. Expanded optional goals leave 99 route markers in place. Non-route objectives now total 96/88/80/76, including 55 new compound challenges. Run `python3 -B -m unittest discover -s tools/advancements -p 'test_landfall*.py'` (12 passed), then `python3 -B tools/advancements/walk.py --quiet`. Packaged walk reached Act 10. 467 single-action omissions blocked completion. [#3337](https://github.com/cybersicilian/exilecraft/issues/3337) needs two signed-in players from Wake to rejoin.
+**2026-12-27 · [#3700](https://github.com/cybersicilian/exilecraft/issues/3700) · [route guide](http://exo/office/o-fe5ba64ffd76).** bd7fee370 sequences 11 acts and optional chains. Ledger and wiki share main, choice and side marks. Run `python3 -B -m unittest discover -s tools/advancements` and `python3 -B tools/wiki/test_map_roles.py`. Offline walk reached Act 10. Java parsed only. Check Ledger in the next build. [#3337](https://github.com/cybersicilian/exilecraft/issues/3337) still needs two players from Wake to rejoin. Previous alpha 44f91ba79 passed 467 omission checks.
 
 Prior alpha and server ZIP checks in 2026-12-27/break. Keep `refs/rescue/exilecraft-alpha-20261227-premerge` per #3704.
 

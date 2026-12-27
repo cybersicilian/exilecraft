@@ -334,7 +334,20 @@ svg.path { max-width: 260px; width: 100%; background: var(--panel-2); border: 1p
 .adv-window:focus-visible { outline: 3px solid var(--res); }
 .adv-plane { position: relative; margin: auto; min-height: 100%; }
 .adv-plane svg { display: block; fill: none; stroke: #161316; stroke-width: 7; }
-.adv-plane use { stroke: #e8e6d9; stroke-width: 3; }
+.adv-plane use.main { stroke: #ffd064; stroke-width: 5; }
+.adv-plane use.choice { stroke: #a4e6f3; stroke-width: 3; }
+.adv-plane use.side { stroke: #eee9dc; stroke-width: 2; stroke-dasharray: 5 5; }
+.adv-legend { display: flex; flex-wrap: wrap; gap: 5px 16px; padding: 6px 12px; background: #211c2b; color: #fff5dc; }
+.adv-key { display: inline-flex; gap: 6px; align-items: center; font-size: .85rem; }
+.adv-key i, .adv-node i { display: grid; place-items: center; font: bold 14px/1 system-ui, sans-serif;
+  width: 18px; height: 18px; box-sizing: border-box; border-radius: 50%; color: #241d15;
+  background: #eee9dc; box-shadow: 0 0 0 2px #211c2b; }
+.adv-node i { position: absolute; right: -7px; top: -7px; }
+.adv-key.main i, .adv-node.main i { background: #ffd064; }
+.adv-key.choice i, .adv-node.choice i { background: #a4e6f3; }
+.adv-key.choice i, .adv-node.choice i { font-size: 0; }
+.adv-key.choice i::before, .adv-node.choice i::before { content: ""; width: 12px; height: 12px; background: currentColor;
+  clip-path: polygon(0 0,24% 0,50% 35%,76% 0,100% 0,60% 56%,60% 100%,40% 100%,40% 56%); }
 .adv-node { position: absolute; transform: translate(-50%, -50%); display: grid; padding: 4px; background: #aca99f;
   border: 3px solid #161316; border-radius: 5px; box-shadow: inset 3px 3px #fff9, inset -3px -3px #0006, 0 3px #0005; }
 .adv-node.goal { border-radius: 15px; background: #a0bdc7; }

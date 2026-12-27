@@ -15,6 +15,14 @@ from views import Site, esc
 from player_text import gameplay_text
 
 
+ROLES = {"main": ("◆", "Main path"), "choice": ("⑂", "Route option"), "side": ("□", "Side quest")}
+
+
+def mark(role):
+    symbol, text = ROLES[role]
+    return f'<span class="adv-key {role}"><i aria-hidden="true">{symbol}</i>{text}</span>'
+
+
 def read(path: Path):
     return json.loads(path.read_text(encoding="utf-8"))
 
@@ -31,6 +39,7 @@ class Atlas:
         self.nodes = {}
         self.pending = set()
         self.tabs = {}
+        self.roles = {}
         self.roots = {}
         self.lang = {}
         self.branches = defaultdict(list)
@@ -39,6 +48,8 @@ class Atlas:
         self.assets = index.parents[1]
         for row in read(index):
             root = row["root"]
+            self.roles.update(dict.fromkeys(row.get("main", []), "main"))
+            self.roles.update(dict.fromkeys(row.get("choices", []), "choice"))
             ns, path = root.split(":")
             resources = mods / ns.replace("_", "-") / "src/main/resources"
             if ns not in self.lang:
@@ -138,20 +149,23 @@ class Atlas:
             x, y = points[rid]
             display = self.nodes[rid]["display"]
             frame = display["frame"]
+            role = self.roles.get(rid, "side")
+            symbol, kind = ROLES[role]
             if rid != root:
                 px, py = points[self.nodes[rid]["parent"]]
-                edges.append(f"M{px} {py}h50V{y}H{x}")
-            if rid == root:
-                kind = self.group(root)
-            elif "act" in self.tabs[root]:
-                kind = "Required" if rid in self.tabs[root]["required"] else "Optional"
-            else:
-                kind = frame.capitalize()
+                edges.append((role, f"M{px} {py}h50V{y}H{x}"))
             title = self.text(rid)
             slot = self.site.slot(self.icon(rid), title, "item")
-            nodes.append(f'<a class="adv-node {esc(frame)}" href="{slug(rid)}.html" id="node-{slug(rid)}" '
+            nodes.append(f'<a class="adv-node {esc(frame)} {role}" href="{slug(rid)}.html" id="node-{slug(rid)}" '
                          f'style="left:{x}px;top:{y}px" aria-label="{esc(title)} · {kind}" '
-                         f'data-about="{esc(self.about(rid))}">{slot}</a>')
+                         f'data-about="{esc(self.about(rid))}">{slot}<i aria-hidden="true">{symbol}</i></a>')
+
+        # Main paths paint last on coincident sections. The node and its incoming
+        # branch always use the same role, independent of its challenge frame.
+        paths = {r: "".join(d for role, d in edges if role == r) for r in ROLES}
+        lines = "".join(f'<path id="paths-{r}" d="{paths[r]}"/><use class="{r}" href="#paths-{r}"/>'
+                        for r in reversed(ROLES) if paths[r])
+        legend = "".join(mark(r) for r in ROLES if paths[r] or r == self.roles.get(root, "side"))
 
         def tabs(acts):
             links = []
@@ -175,10 +189,11 @@ class Atlas:
         return (f'<section class="adv-screen" id="screen" aria-label="Advancement tree">{tabs(True)}'
                 f'<div class="adv-bar"><strong>{self.group(root)} · {esc(self.text(root))}</strong>'
                 '<button hidden data-home type="button">Recenter</button></div>'
+                f'<div class="adv-legend">{legend}</div>'
                 f'<div class="adv-window" tabindex="0" role="region" aria-label="Drag or scroll to explore"{style}>'
                 f'<div class="adv-plane" style="width:{width}px;height:{height}px">'
-                f'<svg width="{width}" height="{height}" aria-hidden="true"><path id="paths" d="{"".join(edges)}"/>'
-                '<use href="#paths"/></svg>' + "".join(nodes) + '</div></div>'
+                f'<svg width="{width}" height="{height}" aria-hidden="true">{lines}</svg>'
+                + "".join(nodes) + '</div></div>'
                 '<div class="adv-info"><b>Drag or scroll to explore</b><span>'
                 'Select an icon to see what you need.</span></div>' + tabs(False) + '</section>')
 
@@ -205,10 +220,7 @@ class Atlas:
         def branch(rid):
             title = self.text(rid)
             slot = self.site.slot(self.icon(rid), title, "item")
-            if "act" in tab:
-                status = "◆ Required" if rid in tab["required"] else "◇ Optional"
-            else:
-                status = self.nodes[rid]["display"]["frame"].capitalize()
+            status = mark(self.roles.get(rid, "side"))
             kids = self.branches.get(rid, [])
             children = '<ul>' + "".join(map(branch, kids)) + '</ul>' if kids else ""
             return (f'<li id="{slug(rid)}"><a href="{slug(rid)}.html">{slot}<strong>{esc(title)}</strong>'
@@ -265,8 +277,7 @@ class Atlas:
             meta.append('<a href="#branches">Text tree ↓</a>')
         else:
             meta.append(node["display"]["frame"].capitalize())
-            if "act" in tab:
-                meta.append("Required" if rid in tab["required"] else "Optional")
+            meta.append(mark(self.roles.get(rid, "side")))
         slot = self.site.slot(self.icon(rid), title, "item")
         parts = [f'<article class="page atlas">{self.site.crumbs(*trail)}',
                  f'<h1>{slot} {esc(title)}</h1><p class="adv-meta">{" · ".join(meta)}</p>',
