@@ -98,7 +98,9 @@ class Expedition(unittest.TestCase):
 
     def test_pressure_is_in_production(self):
         source = read('mods/exile-core/src/main/java/com/cybersicilian/exile_core/body/AreaExposure.java')
-        required(source, 'Pressure.bands(depth)', 'Pressure.sealed(depth, w.hullRating(), false)')
+        required(source, 'Pressure.bands(depth)', 'Pressure.sealed(')
+        self.assertNotIn('Pressure.sealed(depth, w.hullRating(), false)', source,
+                         'hull leak state is hard-coded absent')
         load('mods/exile-core/src/main/resources/data/exile_core/exile/exposure/fathom.json')
         load('mods/exile-core/src/main/resources/data/exile_core/tags/entity_type/fathom_hulls_800.json')
 
