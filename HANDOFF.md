@@ -62,6 +62,24 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/globe/`: reference globe; see its README.
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
+**Magnesium [#3536](https://github.com/cybersicilian/exilecraft/issues/3536):** Details and remaining checks are in [recent work](docs/handoff/recent-work-2026-12-22.md).
+
+**Lighthouse [#3503](https://github.com/cybersicilian/exilecraft/issues/3503):** Details and remaining checks are in [recent work](docs/handoff/recent-work-2026-12-22.md).
+
+**Afflicted garments [#3478](https://github.com/cybersicilian/exilecraft/issues/3478):** Details and remaining checks are in [recent work](docs/handoff/recent-work-2026-12-22.md).
+
+**Narwhal [#3648](https://github.com/cybersicilian/exilecraft/issues/3648):** Details and remaining checks are in [recent work](docs/handoff/recent-work-2026-12-22.md).
+
+**Long Noon [#3300](https://github.com/cybersicilian/exilecraft/issues/3300):** See [current state detail](docs/handoff/current-state-archive.md).
+
+**December 20 client and economy check:** See [current state detail](docs/handoff/current-state-archive.md).
+
+Further open work and recent verification: [20 December current-state overflow](docs/handoff/current-state-2026-12-20-overflow.md).
+
+Further work and its latest recorded status are in the [2026-12-20 status archive](docs/handoff/current-state-2026-12-20.md) and the linked issues.
+
+Additional current work is recorded in [the current state archive](docs/handoff/current-state-archive.md).
+
 ## Current state
 
 **Sea towns [#3675](https://github.com/cybersicilian/exilecraft/issues/3675), 2026-12-27:** Source now includes a saved seed-ordered candidate, unique placement, ordinary Holds, shell chambers, founding and gilled Merrow breathing. Seven Python source/model checks pass; Java is uncompiled and no game ran. The bounded search can find no site, an occupied town can prevent founding, and court, succession and styles are absent. Compile, run breathing GameTest, check real basin/site generation across seeds and reload/order, inspect dry entry and trade, and finish the missing capital features before closing.
@@ -80,7 +98,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 #3701 · fg27-test-all installed. Verified 2,971 icons and 92 grouped traits.
 
-#3573 · Spawn lookup passed offline. Boot pending.
+#3573 · Spawn + Hoplite checks offline only.
 
 [Landfall](http://exo/office/o-1bb1597d7059) · Act 1 reached in simulation only.
 
@@ -92,14 +110,6 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **Person opinion [#2314](https://github.com/cybersicilian/exilecraft/issues/2314):** Not implemented; [plan](docs/plans/ck3-layer.md) records attribution constraints and build queue denial.
 
-**Magnesium [#3536](https://github.com/cybersicilian/exilecraft/issues/3536):** Details and remaining checks are in [recent work](docs/handoff/recent-work-2026-12-22.md).
-
-**Lighthouse [#3503](https://github.com/cybersicilian/exilecraft/issues/3503):** Details and remaining checks are in [recent work](docs/handoff/recent-work-2026-12-22.md).
-
-**Afflicted garments [#3478](https://github.com/cybersicilian/exilecraft/issues/3478):** Details and remaining checks are in [recent work](docs/handoff/recent-work-2026-12-22.md).
-
-**Narwhal [#3648](https://github.com/cybersicilian/exilecraft/issues/3648):** Details and remaining checks are in [recent work](docs/handoff/recent-work-2026-12-22.md).
-
 **Third-party Fathom spawns [#3681](https://github.com/cybersicilian/exilecraft/issues/3681):** Inventoried all 11 configured creatures and inspected several native predicate methods in `docs/fathom.md` using SHA-512 verified pinned jars. Placement registration, inherited checks and natural spawning remain unverified; the game-slot guard cannot inspect processes. Complete inspection and collect client evidence per creature.
 **Landmark ledger [#3696](https://github.com/cybersicilian/exilecraft/issues/3696):** Reconciled; [details and remaining play checks](docs/handoff/notes-2026-12-11.md).
 
@@ -109,7 +119,6 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **Dynamic Trees third pass [#3497](https://github.com/cybersicilian/exilecraft/issues/3497) (12/20):** Welkin static-tree generator and eight orphan features were removed in 441b4cbca. Frontier's three sour blockstates exist in source, but this worktree has no refreshed pack run; `dt_species.py --check` reports 172 stale files and missing pack-run resources. Core build was retried on 12/21 and remains blocked by sandbox denial creating the rolling build queue under `~/.cache/exile-build-slots`; game-slot status still cannot inspect processes. Compile, full-pack GameTest, Lens tours, sapling and soil checks, visual decisions and playtest tuning remain open; retain GlassedTreeFeature until its replacement is accepted.
 
-**Long Noon [#3300](https://github.com/cybersicilian/exilecraft/issues/3300):** See [current state detail](docs/handoff/current-state-archive.md).
 **Ocean wave 2 [#3505](https://github.com/cybersicilian/exilecraft/issues/3505):** Directory is readable. A standalone check of the actual `Tides` formulas passed all eight moon phases and periodicity with Minecraft types stubbed; this is not a game test. Compilation was denied access to the rolling build queue under `~/.cache/exile-build-slots`, and the game-slot guard could not inspect processes. No client or GameTest ran. Add the requested sea farming and barge GameTests, compile Core, Commons and Wilderness, run them and inspect flooding and appearance in game. Harvest XP remains absent.
 
 **Hold shell and lamp polyps [#3674](https://github.com/cybersicilian/exilecraft/issues/3674):** Living shell, wet frame growth, renewable age-lit polyps, landmarks, assets and survival resources are implemented; offline truth-table and resource checks pass. Compilation, GameTests and client verification of growth, frame loss, fluid containment, lighting, drops and appearance remain open. See `docs/fathom.md` and handoff h-fa6e0e.
@@ -120,7 +129,6 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **Welkin sky cities [#3589](https://github.com/cybersicilian/exilecraft/issues/3589):** Existing sky-site, dock and Aviari founding paths and both structure sets were inspected; all five sky worldgen JSON files parse. Prior seed 3589 server checks are recorded in `docs/sky-cities.md`. A client tour, live Commons/Aviari founding and clearance against actual terrain remain unverified; the game-slot guard cannot inspect processes in this sandbox. Keep #3589 open.
 
-**December 20 client and economy check:** See [current state detail](docs/handoff/current-state-archive.md).
 **Overworld Abyssal Chasm [#3682](https://github.com/cybersicilian/exilecraft/issues/3682):** Disabled its Alex’s Caves biome placement and removed its explicit ring-pass entry; retained the biome for existing chunks. Pack hashes and Fathom spawn modifier data checked. New-world generation, existing-world reload and natural Fathom spawns remain unverified: game-slot process inspection was denied in this sandbox. Keep #3682 open; spawn verification also belongs to #3681.
 
 **Fathom sound beds [#3687](https://github.com/cybersicilian/exilecraft/issues/3687):** All three biomes are added to AmbientSounds’ ocean region, with generated resources checked. Client listening and transitions remain open: the game-slot guard could not inspect processes in this sandbox.
@@ -153,11 +161,6 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 - [#3667](https://github.com/cybersicilian/exilecraft/issues/3667): Vampire Squid escape has a brief visible cloak pose and reload visibility fix; compile, GameTest, natural Fathom spawn and client appearance/behavior inspection remain unverified. Escape uses a random nearby water target.
 
-Further open work and recent verification: [20 December current-state overflow](docs/handoff/current-state-2026-12-20-overflow.md).
-
-Further work and its latest recorded status are in the [2026-12-20 status archive](docs/handoff/current-state-2026-12-20.md) and the linked issues.
-
-Additional current work is recorded in [the current state archive](docs/handoff/current-state-archive.md).
 ## Triage
 
 - Blocked on Ian requesting a build, M, [#3580](https://github.com/cybersicilian/exilecraft/issues/3580) — Run construction reserve, poster and fixed-stock tests. Confirm a stale offer cannot pay.
@@ -284,6 +287,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - **2026-12-27 08:47 MST** · codex-mcp-client · `main` `c59bf1e`→`e5f3a58` (20 commits) · `h-bdbebf` — #3573 advancement polling 315e5a9ccd reduced modeled slot visits from 17,138 to 5,084 and earned lookups from 1,926 to 964. Offline walk passed. **Next:** Verify join, incremental awards, reload and timing on the alpha dedicated server. **Decided:** Scope literal counts to a single read and reuse resolved holders. Keep complex matches and deferred checks intact.
 - **2026-12-27 08:42 MST** · codex-mcp-client · `main` `c59bf1e`→`fe2aca3` (11 commits) · `h-bac566` — #3573 kiln yard 628999a652 skips 1,014 block entity probes per waiting or blocked decision. Eight waiting stacks need 16 recipe calls instead of 72 per board read. Offline model matched 1,023 cases. **Next:** Rolling build owner to run KilnYardGameTest and profile matched burning kilns. Uncompiled here. **Decided:** Reuse duration only within one board read to respect changed loads and recipes.
+- **2026-12-27 08:41 MST** · codex-mcp-client · `h-96022f` — #3573 Hoplite sight checks fell from 680 to 20 over ten simulated clear throws. **Next:** Rolling build owner to compile, verify javelins against changing cover and profile matched encounters.
 - **2026-12-27 07:56 MST** · me · `ej/20261227-075529-d91392` at `96280ec`, no commits · `h-25ab01` — Investigated #3601 sky-city Wayworks integration and documented deterministic fallback and placement constraints; implementation remains open. **Next:** Implement bounded Wayworks sky building and garden feature templates, preserve founding and dwellers, and verify in a world with start timings under #3601. **Decided:** Do not add synchronous per-building helper waits to sky starts; a helper-independent fallback is needed.
 - **2026-12-27 07:37 MST** · codex-mcp-client · `main` at `f9cfd0c`, no commits · `h-4843f9` — Retired 91 of 300 linked Exilecraft checkouts after exact integration into main and the local origin/main tracking ref. Rechecked retained branches, Git registrations and Exo continuation records. Archived the superseded handoffs for #1476 and #3447 with their histories. No game code changed. **Next:** Keep 209 remaining checkouts. Of these, 163 lack exact integration, 26 have Git locks and 20 have other local state, work assignments or build evidence. Use work/retire/retained.tsv in the 2026-12-26/for-f maintenance workspace for individual conditions. Work on main under the project rules. **Decided:** Kept all branches and unresolved handoffs. Verified recovery copies for ignored files before removing eligible trees. No force, branch deletion, game launch or build.
 - **2026-12-26 20:53 MST** · codex-mcp-client · `main` `f3cb360`→`0f8eca0` (2 commits) · `h-50ec31` — 0f8eca0ae and 341b12109 protect visible freight offers, species reports and Reach returns. A standing traveller must fit. Discard misplaced hints before display. Parsed 24 Java and four JSON files. No build. **Next:** #3091 #3341 #3303 #3641. On the next requested build exercise one-use Take, field notes, old markers and scaled clearance. Try a rapid return before a delayed hint. Verify both door rotations in Survival. **Decided:** Keep receipts private. Require an exact offer. Clear spatial hints on dimension change without consuming the display interval. Preserve the 93 unrelated entries.
