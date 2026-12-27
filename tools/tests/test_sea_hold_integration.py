@@ -44,7 +44,11 @@ class SeaHoldIntegration(unittest.TestCase):
     def test_residents_and_saved_species(self):
         founding = read('mods/exile-command/src/main/java/com/cybersicilian/exile_command/compat/CommonsTowns.java')
         body = read('mods/exile-commons/src/main/java/com/cybersicilian/exile_commons/world/TownspersonEntity.java')
-        self.assertIn('Map.of("tidekin", 1)', founding)
+        self.assertIn('.filter(com.cybersicilian.exile.rules.sea.WaterBreathers::eligible)', founding)
+        self.assertIn('if (waterfolk.isEmpty()) return java.util.Optional.empty()', founding)
+        sea = founding[founding.index('public static java.util.Optional<UUID> seaHold'):]
+        self.assertLess(sea.index('if (waterfolk.isEmpty())'), sea.index('data.found(level, hall, name)'))
+        self.assertIn('people(level, town.settlement.id, waterfolk)', sea)
         self.assertIn('data.nearest(level, hall, SettlementData.TOWN_RADIUS + 32).isPresent()', founding)
         self.assertIn('WaterBreathers.eligible(species())', body)
         self.assertIn('tag.putString("Species"', body)

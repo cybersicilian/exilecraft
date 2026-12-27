@@ -169,13 +169,17 @@ public final class CommonsTowns {
             }
         }
         if (data.nearest(level, hall, SettlementData.TOWN_RADIUS + 32).isPresent()) return java.util.Optional.empty();
-        if (!com.cybersicilian.exile_core.character.CharacterTable.species().containsKey("tidekin")) return java.util.Optional.empty();
+        java.util.Map<String, Integer> waterfolk = new java.util.TreeMap<>();
+        com.cybersicilian.exile_core.character.CharacterTable.species().keySet().stream()
+                .filter(com.cybersicilian.exile.rules.sea.WaterBreathers::eligible)
+                .forEach(id -> waterfolk.put(id, 1));
+        if (waterfolk.isEmpty()) return java.util.Optional.empty();
         java.util.List<String> taken = new ArrayList<>();
         data.towns().forEach(t -> taken.add(t.settlement.name));
         String name = capital ? "Throne Hold" : com.cybersicilian.exile_commons.town.PlaceNamer.name(level, hall, taken);
         SettlementData.Town town = data.found(level, hall, name);
         town.capital = capital;
-        people(level, town.settlement.id, java.util.Map.of("tidekin", 1), "tidekin");
+        people(level, town.settlement.id, waterfolk);
         data.setDirty();
         return java.util.Optional.of(town.settlement.id);
     }
