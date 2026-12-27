@@ -15,8 +15,8 @@ final class Pack {
             "shaderpacks", "moonlight-global-datapacks", "dynamic-resource-pack-cache");
     private final Path game, cache;
     private final Set<Path> consumed = new HashSet<>();
-    private final List<Path> reuse;
-    private final Consumer<String> status;
+    final List<Path> reuse;
+    final Consumer<String> status;
     private long remaining = 8192 * MIB;
 
     Pack(Path game, Path cache, List<Path> reuse, Consumer<String> status) {
@@ -26,7 +26,7 @@ final class Pack {
         this.status = status;
     }
 
-    private Path output(String name, long size) throws IOException {
+    Path output(String name, long size) throws IOException {
         String[] parts = name.split("/", -1);
         if (name.equals("observable_announce") && size == 0) return game.resolve(name);
         if (parts.length < 2 || !ROOTS.contains(parts[0]) || name.contains("\\") || name.contains(":"))
@@ -54,17 +54,7 @@ final class Pack {
                 !deps.get("minecraft").getAsString().equals(Target.MC) ||
                 !deps.get("neoforge").getAsString().equals(Target.NEO))
                 throw new IOException("Expected Exilecraft for Minecraft " + Target.MC + " and NeoForge " + Target.NEO);
-            var files = pack.getAsJsonArray("files");
-            int count = 0;
-            for (var item : files) {
-                var mod = item.getAsJsonObject();
-                count++;
-                var env = mod.getAsJsonObject("env");
-                if (env != null && env.has("client") && !"required".equals(env.get("client").getAsString())) continue;
-                String path = mod.get("path").getAsString();
-                status.accept("Checking " + count + " / " + files.size() + "    " + Path.of(path).getFileName());
-                dependency(mod, output(path, mod.get("fileSize").getAsLong()));
-            }
+            dependencies(pack);
             for (String layer : List.of("overrides/", "client-overrides/")) {
                 status.accept("Installing " + layer + " …");
                 var entries = zip.entries();
@@ -89,29 +79,53 @@ final class Pack {
         }
     }
 
+    void dependencies(JsonObject pack) throws IOException {
+        var files = pack.getAsJsonArray("files");
+        int count = 0;
+        for (var item : files) {
+            var mod = item.getAsJsonObject();
+            count++;
+            var env = mod.getAsJsonObject("env");
+            if (env != null && env.has("client") && !"required".equals(env.get("client").getAsString())) continue;
+            String path = mod.get("path").getAsString();
+            status.accept("Checking " + count + " / " + files.size() + "    " + Path.of(path).getFileName());
+            dependency(mod, output(path, mod.get("fileSize").getAsLong()));
+        }
+    }
+
+    void cache(Path out, String hash) throws IOException {
+        if (Files.isSymbolicLink(cache)) throw new IOException("Linked cache directory");
+        Files.createDirectories(cache);
+        Path copy = cache.resolve(hash);
+        Files.copy(out,copy,StandardCopyOption.REPLACE_EXISTING);
+        consumed.add(copy);
+    }
+
+    boolean reuse(Path out, String hash, long size, String algorithm, Path prior) throws IOException {
+        if (Files.exists(out)) throw new IOException("Duplicate " + out);
+        Path cached = cache.resolve(hash);
+        if (Files.isSymbolicLink(cache)) throw new IOException("Linked cache directory");
+        var candidates = new LinkedHashSet<Path>();
+        candidates.add(cached);
+        if (prior!=null) candidates.add(prior);
+        for (Path source : reuse) candidates.add(source.resolve(game.relativize(out)));
+        for (Path copy : candidates) {
+            if (Files.isRegularFile(copy,LinkOption.NOFOLLOW_LINKS) && Files.size(copy)==size && sha(copy,algorithm).equals(hash)) {
+                Files.copy(copy,out);
+                if (!sha(out,algorithm).equals(hash)) throw new IOException("File changed during copy");
+                if (copy.equals(cached)) consumed.add(copy);
+                return true;
+            }
+        }
+        return false;
+    }
+
     private void dependency(JsonObject item, Path out) throws IOException {
         long size = item.get("fileSize").getAsLong();
         String hash = item.getAsJsonObject("hashes").get("sha512").getAsString();
         if (!hash.matches("[0-9a-f]{128}")) throw new IOException("Missing SHA-512 for " + out);
 
-        Path cached = cache.resolve(hash);
-        if (Files.isSymbolicLink(cache)) throw new IOException("Linked cache directory");
-        if (Files.isRegularFile(cached, LinkOption.NOFOLLOW_LINKS) && Files.size(cached) == size &&
-                sha(cached, "SHA-512").equals(hash)) {
-            Files.copy(cached, out);
-            if (!sha(out, "SHA-512").equals(hash)) throw new IOException("Download cache changed");
-            consumed.add(cached);
-            return;
-        }
-        for (Path source : reuse) {
-            Path copy = source.resolve(game.relativize(out));
-            if (Files.isRegularFile(copy) && Files.size(copy) == size && sha(copy, "SHA-512").equals(hash)) {
-                Files.copy(copy, out);
-                if (!sha(out, "SHA-512").equals(hash)) throw new IOException("Source changed: " + copy);
-                return;
-            }
-        }
-        if (Files.exists(out)) throw new IOException("Duplicate " + out);
+        if (reuse(out,hash,size,"SHA-512",null)) return;
         IOException last = null;
         for (var value : item.getAsJsonArray("downloads")) {
             URI url = URI.create(value.getAsString());
@@ -119,9 +133,7 @@ final class Pack {
             try {
                 write(web(url), out, size);
                 if (Files.size(out) == size && sha(out, "SHA-512").equals(hash)) {
-                    Files.createDirectories(cache);
-                    Files.copy(out, cached, StandardCopyOption.REPLACE_EXISTING);
-                    consumed.add(cached);
+                    cache(out,hash);
                     return;
                 }
                 throw new IOException("SHA-512 or size mismatch");

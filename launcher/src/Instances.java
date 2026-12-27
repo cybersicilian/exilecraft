@@ -40,6 +40,36 @@ final class Instances {
         return result;
     }
 
+    static final String ACTIVE = ".exilecraft-active", GOOD = ".exilecraft-known-good";
+
+    private static void point(Path root, String name, Installed i) throws IOException {
+        Path temp = Files.createTempFile(root, ".pointer-", ".tmp");
+        try {
+            Files.writeString(temp, i.hash());
+            Files.move(temp, root.resolve(name), StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
+        } finally { Files.deleteIfExists(temp); }
+    }
+    static Installed pointed(Target target, String file, List<Installed> all) throws IOException {
+        Path pointer = target.instances().resolve(file);
+        if (!Files.isRegularFile(pointer,NOFOLLOW_LINKS)) return null;
+        String value = Files.readString(pointer);
+        return all.stream().filter(i -> i.hash().equals(value)).findFirst().orElse(null);
+    }
+    static void markGood(Target target, Installed item) throws IOException {
+        if (!list(target).contains(item)) throw new IOException("Not an installed version");
+        if (!Files.isRegularFile(item.game().resolve("mods/exile_core.jar"))) throw new IOException("Missing Exile Core");
+        point(target.instances(),GOOD,item);
+    }
+    static Installed rollback(Target target) throws IOException {
+        target.requireClosed();
+        var item = pointed(target,GOOD,list(target));
+        if (item==null || !Files.isRegularFile(item.game().resolve("mods/exile_core.jar")))
+            throw new IOException("No retained known-good build");
+        target.register(item.game(),item.id(),item.title());
+        point(target.instances(),ACTIVE,item);
+        return item;
+    }
+
     static void tree(Path from, Path to) throws IOException {
         if (!Files.exists(from, NOFOLLOW_LINKS)) return;
         Files.walkFileTree(from, new SimpleFileVisitor<>() {
@@ -87,6 +117,7 @@ final class Instances {
             for (var installed : previous) {
                 if (installed.hash.equals(release.sha256())) {
                     target.register(installed.game(), installed.id(), installed.title());
+                    point(root,ACTIVE,installed);
                     return installed;
                 }
             }
@@ -103,7 +134,8 @@ final class Instances {
                 previous.forEach(i -> reuse.add(i.game()));
                 reuse.addAll(target.localGames());
                 var pack = new Pack(game, root.resolve(".exilecraft-downloads"), List.copyOf(reuse), progress);
-                pack.install(release.verified(stage));
+                if (release.delivery()==null) pack.install(release.verified(stage));
+                else release.delivery().install(release,pack,next);
                 if (migrate != null) {
                     for (String name : PLAYER) {
                         progress.accept("Copying " + name + " …");
@@ -119,10 +151,18 @@ final class Instances {
                 Files.writeString(next.resolve(RECEIPT), JSON.toJson(Map.of("title",title,"sha256",release.sha256())));
                 target.requireClosed();
                 Files.move(next, dest, StandardCopyOption.ATOMIC_MOVE);
-                pack.clearDownloads();
+
                 var installed = new Installed(dest, title, release.sha256());
                 // Retry registration on next launch if the official launcher changed profiles mid-install.
-                target.register(installed.game(), installed.id(), title);
+                try {
+                    target.register(installed.game(), installed.id(), title);
+                } catch (IOException | RuntimeException failure) {
+                    // Keep the previous pointer, never remove a world. Retain the new files outside discovery.
+                    Files.move(dest,root.resolve(".unregistered-"+UUID.randomUUID()),StandardCopyOption.ATOMIC_MOVE);
+                    throw failure;
+                }
+                point(root,ACTIVE,installed);
+                pack.clearDownloads();
                 return installed;
             } finally { cleanup(stage); }
         }

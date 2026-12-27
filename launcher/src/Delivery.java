@@ -1,0 +1,152 @@
+package exile;
+
+import com.google.gson.*;
+import java.io.*;
+import java.net.URI;
+import java.net.http.*;
+import java.nio.file.*;
+import java.time.Duration;
+import java.util.*;
+import static exile.Release.*;
+
+/** Auth is bound to a local origin, never to a URL supplied by a release or a dependency. */
+final class Delivery {
+    static final List<String> CHANNELS = List.of("stable","beta","nightly");
+    static final String INDEX = ".content.json";
+    long receivedBytes;
+    int receivedFiles;
+    private final URI origin;
+    final Microsoft login;
+    private final HttpClient client = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(12))
+            .followRedirects(HttpClient.Redirect.NEVER).build();
+
+    Delivery(Path settings) throws IOException {
+        var data = parse(Files.newInputStream(settings), 4096);
+        origin = URI.create(data.get("endpoint").getAsString());
+
+        if (!"https".equals(origin.getScheme()) || origin.getHost()==null || origin.getUserInfo()!=null ||
+                origin.getRawQuery()!=null || origin.getRawFragment()!=null ||
+                !Set.of("","/").contains(origin.getPath()))
+            throw new IOException("Check the private HTTPS endpoint in delivery.json");
+        login=new Microsoft(client, origin, data);
+    }
+
+    private InputStream request(String path, List<String> hashes) throws IOException {
+        var req = HttpRequest.newBuilder(origin.resolve("/v1/" + path)).timeout(Duration.ofMinutes(2))
+                .header("Authorization","Bearer " + login.token()).header("User-Agent","Exilecraft/2");
+        if (hashes != null) req.POST(HttpRequest.BodyPublishers.ofString(JSON.toJson(hashes)));
+        try {
+            var result = client.send(req.build(),HttpResponse.BodyHandlers.ofInputStream());
+            if (result.statusCode()==200) return result.body();
+            result.body().close();
+            if (result.statusCode()==401 || result.statusCode()==403) login.clear();
+            throw new IOException("Private delivery HTTP " + result.statusCode() + " for " + path);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new InterruptedIOException("Transfer interrupted");
+        }
+    }
+
+    private static String hash(String h) throws IOException {
+        if (!h.matches("[a-f0-9]{64}")) throw new IOException("Invalid SHA-256");
+        return h;
+    }
+    Release check(String channel) throws IOException {
+        if (!CHANNELS.contains(channel)) throw new IOException("Unknown channel");
+        var pointer = parse(request("channels/" + channel,null),4096);
+        String id = hash(pointer.get("manifest").getAsString());
+        return new Release(channel.substring(0,1).toUpperCase(Locale.ROOT)+channel.substring(1) + "   ·   " +
+                id.substring(0,10),origin,id,this);
+    }
+
+    private JsonObject manifest(Release r, Path stage) throws IOException {
+        Path file = stage.resolve(INDEX);
+        write(request("manifests/" + hash(r.sha256()),null),file,16*MIB);
+        if (!sha(file,"SHA-256").equals(r.sha256())) throw new IOException("Manifest checksum mismatch");
+        var json = parse(Files.newInputStream(file),16<<20);
+        if (json.get("schema").getAsInt()!=1) throw new IOException("Unsupported release format");
+        var deps = json.getAsJsonObject("dependencies");
+        if (!Target.MC.equals(deps.get("minecraft").getAsString()) || !Target.NEO.equals(deps.get("neoforge").getAsString()))
+            throw new IOException("This release needs a newer launcher");
+        return json;
+    }
+
+    // Reuse by digest even if an override moved between versions.
+    private Map<String,Path> prior(List<Path> games) {
+        var byHash = new HashMap<String,Path>();
+        for (Path game : games) {
+            Path root = game.getParent();
+            if (root==null || !Files.isRegularFile(root.resolve(Instances.RECEIPT))) continue;
+            try {
+                Path file = root.resolve(INDEX);
+                if (!Files.isRegularFile(file) || !root.getFileName().toString().equals("Exilecraft-"+sha(file,"SHA-256").substring(0,12))) continue;
+                for (var item : parse(Files.newInputStream(file),16<<20).getAsJsonArray("overrides")) {
+                    var row = item.getAsJsonArray();
+                    Path src = game.resolve(row.get(0).getAsString()).normalize();
+                    if (src.startsWith(game)) byHash.putIfAbsent(row.get(1).getAsString(),src);
+                }
+            } catch (IOException | RuntimeException ignored) { /* A cache miss falls back to the network. */ }
+        }
+        return byHash;
+    }
+
+    void install(Release r, Pack pack, Path next) throws IOException {
+        var json = manifest(r,next);
+        var list = json.getAsJsonArray("overrides");
+        var known = prior(pack.reuse);
+        var pending = new LinkedHashMap<String,List<Path>>();
+        var sizes = new HashMap<String,Long>();
+        var names = new HashSet<Path>();
+        int n=0;
+        for (var item:list) {
+            var row = item.getAsJsonArray();
+            String path = row.get(0).getAsString(), digest = hash(row.get(1).getAsString());
+            long size = row.get(2).getAsLong();
+            Path dest = pack.output(path,size);
+            if (!names.add(dest) || (sizes.putIfAbsent(digest,size)!=null && sizes.get(digest)!=size))
+                throw new IOException("Conflicting entries in release");
+            if (++n%200==0) pack.status.accept("Verifying local files   " + n + " / " + list.size());
+            if (pack.reuse(dest,digest,size,"SHA-256",known.get(digest))) continue;
+            pending.computeIfAbsent(digest, k -> new ArrayList<>()).add(dest);
+        }
+        pack.dependencies(json);
+        var batch = new ArrayList<String>();
+        int completed = 0;
+        for (String h : pending.keySet()) {
+            if (sizes.get(h)>65536) {
+                fetch(pack,List.of(h),pending,sizes,false);
+                completed++;
+            } else {
+                batch.add(h);
+                if (batch.size()<32) continue;
+                fetch(pack,batch,pending,sizes,true);
+                completed+=batch.size();
+                batch.clear();
+            }
+            pack.status.accept("Receiving changed files   " + completed + " / " + pending.size());
+        }
+        if (!batch.isEmpty()) fetch(pack,batch,pending,sizes,true);
+        if (!Files.isRegularFile(next.resolve(".minecraft/mods/exile_core.jar")))
+            throw new IOException("Incomplete client release");
+    }
+
+    private void fetch(Pack pack, List<String> group, Map<String,List<Path>> paths,
+                       Map<String,Long> sizes, boolean small) throws IOException {
+        try (var in = small ? request("batch",group) : request("files/"+group.getFirst(),null)) {
+            for (String h : group) {
+                var copies = paths.get(h);
+                Path dest = copies.getFirst();
+                long size = sizes.get(h);
+                if (small) write(new ByteArrayInputStream(in.readNBytes((int)size)),dest,size);
+                else write(in,dest,size);
+                if (Files.size(dest)!=size || !sha(dest,"SHA-256").equals(h))
+                    throw new IOException("Verification failed for " + dest.getFileName());
+                receivedBytes += size;
+                receivedFiles++;
+                pack.cache(dest,h);
+                for (int i=1; i<copies.size(); i++) Files.copy(dest,copies.get(i));
+            }
+            if (small && in.read()!=-1) throw new IOException("Unexpected data in file batch");
+        }
+    }
+}

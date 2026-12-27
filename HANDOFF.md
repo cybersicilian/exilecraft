@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 09:34 MST, by codex-mcp-client: Local main a53b5f4805 and map 2ed4aacd03 add remote collector readings, coupling wear, fitting and rift checks. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 09:58 MST, by codex-mcp-client: Added private Cloudflare Worker, R2 Standard and D1 delivery, three channels, incremental updates and rollback. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -82,6 +82,8 @@ Additional current work is recorded in [the current state archive](docs/handoff/
 
 ## Current state
 
+**2026-12-27 · [#3706](https://github.com/cybersicilian/exilecraft/issues/3706)** · [Private delivery](launcher/delivery/README.md) and Microsoft friends access tested with local Worker, D1, R2 and simulated providers. 445 mods installed in isolation. No live deployment. Personal Wrangler refresh failed, no confirmed personal Entra app.
+
 **2026-12-27 · [Field trials](http://exo/office/o-6d8b58abd03c) · [Teams](http://exo/office/o-bcfde8a95f6f).** Local main a53b5f4805 extends 0f8eca0ae. Inspect a distant collector, coupled train wear, wool and loadout cues. Recheck footing before travel, stale replies and tracks before spending, public stock before sale and a carried heirloom before one shared deed. Parsed 41 Java files, checked 260,365 model cases. Map 2ed4aacd03 matches 27,091 rows and 531 systems. No compile or gameplay run.
 
 **2026-12-27 · [#3703](https://github.com/cybersicilian/exilecraft/issues/3703)** · [Launcher](launcher/README.md) builds with Java 21. Local BC27 preview installed 445 client mods in isolation. Signed-in play is pending. Private diagnostic receiver packaged only.
@@ -155,6 +157,8 @@ Further current-state details: [current state archive](docs/handoff/current-stat
 
 ## Triage
 
+- Blocked, M, [#3706](https://github.com/cybersicilian/exilecraft/issues/3706) — Verify Ian’s personal Gmail Cloudflare ID and Microsoft registration, then test live private admission, revocation and rollback. Never use TPD.
+
 - Owners, M, [#3704](https://github.com/cybersicilian/exilecraft/issues/3704) — Reconcile each recovered file with its owner and latest main before applying it.
 - Human, M, [#3703](https://github.com/cybersicilian/exilecraft/issues/3703) — Check signed-in Minecraft and Prism launch, updates and world rollback on disposable profiles.
 
@@ -197,6 +201,8 @@ Some batches of a mod's GameTests only: `EXILE_GAMETEST_BATCHES=<prefix>,<prefix
 the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Exilecraft-BC27-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Server hosting is not chosen.
 
 ## Open work
+
+- [#3706](https://github.com/cybersicilian/exilecraft/issues/3706) · Personal account provisioning and live Minecraft Services approval. See [deployment guide](launcher/delivery/README.md).
 
 - [#3704](https://github.com/cybersicilian/exilecraft/issues/3704) · Keep refs/composite/kept/77e0e338f… (46 tracked) and 91d7a6153… (47 untracked in its third parent). Verified against 93 starting digests after concurrent merges. No blanket restore.
 - [#3705](https://github.com/cybersicilian/exilecraft/issues/3705) · On the next requested build, verify coupling splits, wool pairs, equipment slots and one shared deed. Check 5 delivered, 3 lost, 2 remaining. Write-off and refill wait for all census chunks.
@@ -285,6 +291,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-27 09:58 MST** · codex-mcp-client · `main` `aefaf89`→`44f91ba` (5 commits) · `h-96783f` — Added private Cloudflare Worker, R2 Standard and D1 delivery, three channels, incremental updates and rollback. Desktop PKCE and provider-side verification gate access by Java UUID or explicitly selected Microsoft ID. Local 445-mod install passed through Miniflare with simulated identity. **Next:** Owner setup #3706. Wrangler refresh failed; no personally verified Entra registration. No live deployment, gameplay, multiplayer or receiver changes. Use launcher/delivery/README.md. **Decided:** Verify personal Gmail and account ID before live work. Never use TPD. Recheck D1 membership per request and leave the account mode explicit. Keep local preview separate from player ZIP. **Issues:** opened #3706.
 - **2026-12-27 09:34 MST** · codex-mcp-client · `main` `f9cfd0c`→`65333d4` (50 commits) · `h-005640` — Local main a53b5f4805 and map 2ed4aacd03 add remote collector readings, coupling wear, fitting and rift checks. Rechecked freight, herd, caretaker and one shared deed. 41 Java files parsed and 260,365 model checks passed. No compile. **Next:** Keep both recovery references and reconcile 93 paths in #3704. Run #3705 on the next requested build. **Decided:** Count physical public stock. Deny a stale offer or unsafe crossing. Two observers share one beam pulse. **Issues:** opened #3704, #3705.
 - **2026-12-27 09:27 MST** · codex-mcp-client · `main` `fcf2583`→`4de722f` (35 commits) · `h-6c2112` — Added launcher/ for Prism and official Minecraft with Dusk art, private releases, separate instances, player migration and automatic structured diagnostic logs. Verified the macOS window and discovery, fixtures, isolated 445-mod client install, and temporary authenticated HTTPS receiver with retry, redaction, duplicate and opt-out checks. **Next:** Signed-in acceptance on disposable profiles per #3703. No public release or running receiver. Package receiver for later only, per Ian. **Decided:** GTNH-style new instance per digest. Reuse matching local jars, preserve player data and launcher authentication. Client reporting is provisioned independently of pack files. Preview assembled from verified local pins and existing built jars after slow packwiz export was stopped, no Gradle rebuild. **Issues:** opened #3703.
 - **2026-12-27 09:05 MST** · codex-mcp-client · `main` `c337c63`→`01d5719` (21 commits) · `h-654c69` — #3573 Survival HUD samples each secondary gauge once. 24,576 simulated layouts matched. With 19 gauges, 38 reads fell to 19 and 6 sight checks to 0–3. **Next:** Alpha owner to build, check changing gauges and quill alignment, and time matched focused frames. No build or game here. **Decided:** Reuse readings only within the frame. Skip absent instruments before the sky query.

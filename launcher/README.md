@@ -2,6 +2,10 @@
 
 [GTNH's installation guide](https://wiki.gtnewhorizons.com/wiki/Installing_and_Migrating#Updating) recommends Prism and migrating to a fresh instance. Exilecraft automates that workflow for Prism and the official Minecraft Java launcher. Keep the private pack and its forks within the group.
 
+## Friends-only delivery
+
+For the private service use the [Cloudflare operator guide](delivery/README.md). Give players the launcher and the generated delivery.json. Sign in with Microsoft once per session, then select Stable, Beta or Nightly. Choose **Mark good** after testing a version to keep a **Roll back** target. A local preview with no private endpoint has sign-in disabled and supports the original Local / URL workflow. Keep the existing .mrpack out of the player download when enforcing private access.
+
 ## Play
 
 1. Open Prism or the Minecraft Launcher once and sign in. For the official launcher, run Java Edition 1.21.1 once. Close Minecraft and its launcher before installing. The pack uses Java 21 with an 8 GB heap. Allow at least 16 GB of system memory and enough free disk for both versions and the worlds you copy.

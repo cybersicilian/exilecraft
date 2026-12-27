@@ -1,0 +1,143 @@
+"""Run real Worker code against local R2 and the Java launcher with disposable HTTPS trust."""
+from contextlib import contextmanager
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from zipfile import ZipFile
+import hashlib
+import json
+import secrets
+import subprocess
+import sys
+
+from publish import Publisher, bundle, encode, CHANNELS
+
+ROOT = Path(__file__).resolve().parent
+
+
+@contextmanager
+def worker(path,mode):
+    cert, key = path/"cert.pem", path/"key.pem"
+    subprocess.run(["openssl","req","-x509","-newkey","rsa:2048","-nodes","-days","1","-subj","/CN=localhost",
+                    "-addext","subjectAltName=IP:127.0.0.1,DNS:localhost","-out",cert,"-keyout",key],
+                    stderr=subprocess.PIPE,check=True)
+    admin,write = secrets.token_urlsafe(32),secrets.token_urlsafe(32)
+    client = "00000000-aaaa-aaaa-aaaa-000000000000"
+    cfg = path/"local.json"
+    cfg.write_bytes(encode(dict(cert=str(cert),key=str(key),admin=admin,write=write,client=client,mode=mode)))
+    with subprocess.Popen(["node","local.mjs",cfg],cwd=ROOT,stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True) as p:
+        try:
+            url = p.stdout.readline().strip()
+            assert url.startswith("https://127.0.0.1:"),url
+            (path/"delivery.json").write_bytes(encode(dict(endpoint=url,client=client,mode=mode)))
+            publisher = Publisher(url,write,str(cert))
+            control = Publisher(url,admin,str(cert))
+            def exchange(code):
+                return control.session.post(control.endpoint+"auth/exchange",json=dict(
+                    code=code,port=12345,verifier="v"*43,uuid="a"*32,username="Example"),headers={"Authorization":""})
+            assert exchange("approved").status_code==403
+            assert exchange("forged").status_code==401
+            grant = dict(kind=mode,name="Example",subject="b"*16)
+            info=json.loads(control.call("POST","admin/add",encode(grant)))
+            assert info["subject"]==("b"*16 if mode=="microsoft" else "a"*32)
+            if mode=="minecraft":
+                assert exchange("nojava").status_code==401
+                assert exchange("unlisted").status_code==403
+            def player():
+                return Publisher(url,exchange("approved").json()["token"],str(cert))
+            reader=player()
+            assert reader.session.get(reader.endpoint+"admin/list").status_code==401
+            assert reader.session.get(reader.endpoint+"channels/stable").status_code==404
+            p.stdin.write("expire\n")
+            p.stdin.flush()
+            assert p.stdout.readline().strip()=="expired"
+            assert reader.session.get(reader.endpoint+"channels/stable").status_code==401
+            reader=player()
+            reader.call("POST","auth/logout",b"{}")
+            assert reader.session.get(reader.endpoint+"channels/beta").status_code==401
+            reader=player()
+            yield publisher, reader
+            control.call("POST","admin/revoke",encode(info))
+            for key in ["channels/stable","channels/beta","channels/nightly","files/"+"a"*64,"manifests/"+"a"*64]:
+                assert reader.session.get(reader.endpoint+key).status_code==401
+            assert reader.session.post(reader.endpoint+"batch",json=["a"*64]).status_code==401
+            assert exchange("approved").status_code==403
+            print("PASS",mode,"verified provider fixtures, unlisted, forged, expired, logout and revoked access")
+        finally:
+            if p.poll() is None:
+                p.stdin.write("stop\n")
+                p.stdin.flush()
+                p.wait(timeout=12)
+
+
+def upload(publisher, path, label, channel, extra=b"old", body=b"x"*70000):
+    f = path/"test.mrpack"
+    deps = {"minecraft":"1.21.1","neoforge":"21.1.267"}
+    dep = dict(path="mods/pinned.jar",fileSize=3,downloads=["https://cdn.modrinth.com/data/test/pinned.jar"],
+               hashes={"sha512":hashlib.sha512(b"mod").hexdigest()})
+    with ZipFile(f,"w") as z:
+        z.writestr("modrinth.index.json",encode(dict(game="minecraft",name="Exilecraft",
+                   dependencies=deps,formatVersion=1,files=[dep])))
+        z.writestr("overrides/mods/exile_core.jar",body)
+        z.writestr("overrides/config/test",extra)
+        z.writestr("overrides/config/duplicate",extra)
+        z.writestr("overrides/config/zero",b"")
+        z.writestr("server-overrides/mods/exile_writer.jar",b"skip")
+    with ZipFile(f) as z:
+        outcome = publisher.publish(z,bundle(z,label),channel)
+    print(outcome,flush=True)
+    return outcome
+
+
+def check(tmp, admin, player, classes):
+    endpoint = admin.endpoint.removesuffix("/v1/")
+    anon = Publisher(endpoint,"x"*40,str(tmp/"cert.pem"))
+    assert anon.session.get(anon.endpoint+"channels/stable").status_code==401
+    assert player.session.put(player.endpoint+"channels/stable",data=b"{}").status_code==403
+    assert player.session.get(player.endpoint+"channels/unknown").status_code==404
+    assert admin.session.put(admin.endpoint+"manifests/"+"a"*64,data=b"invalid").status_code==400
+    base = upload(admin,tmp,"1","stable")
+    assert base["new_objects"]==3
+    for key in ["files/"+hashlib.sha256(b"old").hexdigest(),"manifests/"+base["manifest"]]:
+        assert anon.session.get(anon.endpoint+key).status_code==401
+        assert player.session.get(player.endpoint+key).status_code==200
+    assert player.session.get(endpoint+"/files/"+hashlib.sha256(b"old").hexdigest()).status_code==404
+    assert admin.session.get(admin.endpoint+"files/"+hashlib.sha256(b"old").hexdigest()).status_code==403
+    assert anon.session.post(anon.endpoint+"batch",json=[hashlib.sha256(b"old").hexdigest()]).status_code==401
+    assert upload(admin,tmp,"1","stable")["new_objects"]==0
+    beta = upload(admin,tmp,"2","beta",extra=b"revised")
+    assert beta["payload_bytes"]==7 and beta["new_objects"]==1
+    nightly = upload(admin,tmp,"3","nightly",extra=b"revised",body=b"y"*70000)
+    assert nightly["payload_bytes"]==70000
+    assert all(player.pointer(c)["manifest"]==r["manifest"] for c,r in zip(CHANNELS,[base,beta,nightly]))
+    admin.switch("stable",beta["manifest"],base["manifest"])
+    assert admin.session.put(admin.endpoint+"channels/stable",data=encode(dict(
+        manifest=nightly["manifest"],expected=base["manifest"]))).status_code==409
+    assert admin.rollback("stable")==base["manifest"]
+    if classes:
+        store = tmp/"trust.p12"
+        subprocess.run(["keytool","-importcert","-noprompt","-alias","loopback","-keystore",store,"-file",tmp/"cert.pem",
+                        "-storepass","changeit"],check=True)
+        # Deliberately wrong length for one object exercises staged recovery in the launcher.
+        bad = json.loads(admin.call("GET","manifests/"+nightly["manifest"]))
+        bad["overrides"][-1][-1] += 1
+        raw = encode(bad)
+        digest = hashlib.sha256(raw).hexdigest()
+        admin.call("PUT","manifests/"+digest,raw)
+        admin.switch("nightly",digest,nightly["manifest"])
+        extra = []
+        if len(sys.argv)==4:
+            with ZipFile(sys.argv[2]) as z:
+                build = bundle(z,"BC27 private preview")
+                print("Delivering",len(build.objects),"objects",flush=True)
+                print(admin.publish(z,build,"stable"),flush=True)
+            extra = [sys.argv[3]]
+        subprocess.run(["java","-ea","-Djavax.net.ssl.trustStore="+str(store),"-Djavax.net.ssl.trustStorePassword=changeit",
+                        "-cp",classes,"exile.CheckDelivery",tmp,*extra],check=True)
+    print("PASS private Worker, R2 deduplication, stale promotion rejection, all channels, rollback",flush=True)
+
+
+if __name__=="__main__":
+    with TemporaryDirectory() as folder, worker(Path(folder),"microsoft"):
+        pass
+    with TemporaryDirectory() as folder, worker(Path(folder),"minecraft") as clients:
+        check(Path(folder),*clients,sys.argv[1] if len(sys.argv)>1 else None)

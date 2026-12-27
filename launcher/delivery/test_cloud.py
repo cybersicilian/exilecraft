@@ -1,0 +1,30 @@
+import unittest
+from cloud import BUCKET,check_owner,private,config
+
+
+class CloudGuard(unittest.TestCase):
+    def test_owner(self):
+        pin={"email":"fixture@gmail.com","account_id":"a"*32,"mode":"microsoft",
+             "client":"00000000-aaaa-aaaa-aaaa-000000000000"}
+        account={"name":"fixture@gmail.com's Account","id":"a"*32}
+        user={"email":"fixture@gmail.com","verified":True}
+        check_owner(pin,user,account)
+        self.assertEqual(config(pin,"local")["account_id"],account["id"])
+        for other in ({"name":"TPD"},{"name":"Ten Point Data"},{"id":"b"*32}):
+            with self.assertRaises(PermissionError):
+                check_owner(pin,user,account|other)
+        for other in ({"email":"unrelated@gmail.com"},{"email":"user@tpd.ai"},{"verified":False}):
+            with self.assertRaises(PermissionError):
+                check_owner(pin,user|other,account)
+
+    def test_public_access(self):
+        bucket={"name":BUCKET,"storage_class":"Standard"}
+        private(bucket,{"enabled":False},{"domains":[]})
+        for b,m,d in [(bucket,True,[]),(bucket,False,["public.invalid"]),
+                      (bucket|{"storage_class":"InfrequentAccess"},False,[])]:
+            with self.assertRaises(PermissionError):
+                private(b,{"enabled":m},{"domains":d})
+
+
+if __name__=="__main__":
+    unittest.main()

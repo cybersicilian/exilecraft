@@ -1,0 +1,197 @@
+"""Operator entry point. Every live command checks Ian's pinned personal account first."""
+import argparse
+from pathlib import Path
+import json
+import os
+import re
+import secrets
+import shutil
+import subprocess
+import tempfile
+from uuid import UUID
+from zipfile import ZipFile
+
+import requests
+from publish import bundle, Publisher, CHANNELS, encode
+
+ROOT = Path(__file__).resolve().parent
+NAME = "exilecraft-friends"
+BUCKET = NAME+"-builds"
+DATABASE = NAME+"-access"
+API = "https://api.cloudflare.com/client/v4"
+
+
+def check_owner(pin, user, account):
+    email = pin["email"].lower()
+    account_id = pin["account_id"]
+    if not re.fullmatch(r"[a-z0-9.]+@gmail\.com",email) or not re.fullmatch("[a-f0-9]{32}",account_id):
+        raise ValueError("Expected Ian's pinned personal Gmail address and account ID")
+    names = {email+"'s account",email,"ian caltabiano's account","ian caltabiano"}
+    if (user.get("email","").lower()!=email or user.get("verified") is not True
+            or account.get("id")!=account_id or account.get("name","").lower() not in names):
+        raise PermissionError("Cloudflare identity, personal account name or account ID mismatch")
+    if pin["mode"] not in ("minecraft","microsoft") or str(UUID(pin["client"]))!=pin["client"]:
+        raise ValueError("Invalid Microsoft registration or access mode")
+
+
+def private(bucket,managed,custom):
+    if (bucket.get("name")!=BUCKET or bucket.get("storage_class",bucket.get("storageClass"))!="Standard"
+            or managed.get("enabled") is not False or custom.get("domains")!=[]):
+        raise PermissionError("Expected a private Standard bucket with no public or custom domains")
+
+
+def api_call(session, path, body=None, absent=False):
+    res=session.request("GET" if body is None else "POST", API+path, json=body,
+                        timeout=30,allow_redirects=False)
+    if absent and res.status_code==404:
+        return None
+    if res.status_code not in (200,201) or not res.json().get("success"):
+        raise RuntimeError(f"Cloudflare request failed for {path} (HTTP {res.status_code})")
+    return res.json()["result"]
+
+
+def wrangler(args, account, cwd, capture=False):
+    binary = ROOT/"node_modules/.bin/wrangler"
+    cmd = str(binary) if binary.is_file() else shutil.which("wrangler")
+    if not cmd:
+        raise RuntimeError("Install the pinned Wrangler package in delivery/")
+    env={k:v for k,v in os.environ.items() if not k.startswith(("CF_","CLOUDFLARE_","WRANGLER_"))}
+    env.update(CLOUDFLARE_ACCOUNT_ID=account,WRANGLER_SEND_METRICS="false",CLOUDFLARE_LOAD_DEV_VARS_FROM_DOT_ENV="false")
+    if os.environ.get("CLOUDFLARE_API_TOKEN"):
+        env["CLOUDFLARE_API_TOKEN"]=os.environ["CLOUDFLARE_API_TOKEN"]
+    result=subprocess.run([cmd,*args],env=env,cwd=cwd,check=True,stdout=subprocess.PIPE if capture else None)
+    if capture:
+        return json.loads(result.stdout)
+
+
+def verify(pin):
+    account=pin["account_id"]
+    if not re.fullmatch("[a-f0-9]{32}",account):
+        raise ValueError("Missing personal Cloudflare account ID")
+    with tempfile.TemporaryDirectory() as tmp:
+        identity=wrangler(["whoami","--json"],account,tmp,True)
+        email=pin["email"].lower()
+        if not identity.get("loggedIn") or (identity.get("email") or "").lower()!=email or not email.endswith("@gmail.com"):
+            raise PermissionError("Wrong login. Use Ian's personal Gmail identity only.")
+        match=next((a for a in identity["accounts"] if a["id"]==account),None)
+        if not match:
+            raise PermissionError("Pinned personal account is not available")
+        check_owner(pin,{"email":email,"verified":True},match)
+        auth=wrangler(["auth","token","--json"],account,tmp,True)
+    session=requests.Session()
+    session.trust_env=False
+    session.headers["Authorization"]="Bearer "+auth["token"]
+    prefix="/accounts/"+account
+    check_owner(pin,api_call(session,"/user"),api_call(session,prefix))
+    return lambda path,*a,**kw: api_call(session,prefix+path,*a,**kw)
+
+
+def ensure_private(api,create=False):
+    base="/r2/buckets/"+BUCKET
+    bucket=api(base,absent=True)
+    if bucket is None and create:
+        api("/r2/buckets",{"name":BUCKET,"storageClass":"Standard"})
+        bucket=api(base)
+    if not bucket:
+        raise RuntimeError("Missing bucket")
+    private(bucket,api(base+"/domains/managed"),api(base+"/domains/custom"))
+
+
+def config(pin, database):
+    return dict(name=NAME,main="worker.mjs",account_id=pin["account_id"],compatibility_date="2025-09-01",
+                workers_dev=True,preview_urls=False,observability={"enabled":False},
+                vars=dict(OWNER_ID=pin["account_id"],MS_CLIENT_ID=pin["client"],IDENTITY_MODE=pin["mode"]),
+                d1_databases=[dict(binding="DB",database_name=DATABASE,database_id=database)],
+                r2_buckets=[dict(binding="PACK",bucket_name=BUCKET)])
+
+
+def deploy(pin,api,keys):
+    ensure_private(api,True)
+    data=api("/d1/database?name="+DATABASE)
+    db=next((d for d in data if d["name"]==DATABASE),None)
+    if not db:
+        db=api("/d1/database",{"name":DATABASE})
+    uuid=str(UUID(db["uuid"]))
+    for command in (ROOT/"schema.sql").read_text().split(";"):
+        if command.strip():
+            result=api("/d1/database/"+uuid+"/query",{"sql":command})
+            if not all(row["success"] for row in result):
+                raise RuntimeError("Schema setup failed")
+    if not keys.exists():
+        if api("/workers/scripts/"+NAME+"/settings",absent=True) is not None:
+            raise RuntimeError("Existing Worker. Supply its original private operator key file.")
+        with keys.open("x") as f:
+            json.dump({name:secrets.token_urlsafe(48) for name in ("PUBLISH_TOKEN","ADMIN_TOKEN")},f)
+    if keys.stat().st_mode & 0o077:
+        raise PermissionError("The operator secret file must be private")
+    with tempfile.TemporaryDirectory() as tmp:
+        folder=Path(tmp)
+        for file in ("worker.mjs","friends.mjs"):
+            shutil.copy(ROOT/file,folder/file)
+        (folder/"wrangler.json").write_bytes(encode(config(pin,uuid)))
+        wrangler(["deploy","--config","wrangler.json","--secrets-file",str(keys.resolve())],pin["account_id"],folder)
+
+
+def commands():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--owner",required=True,type=Path,help="Private path to the personal owner.json")
+    sub=parser.add_subparsers(dest="verb",required=True)
+    for name in ("check","deploy","list"):
+        sub.add_parser(name)
+    for name in ("publish","rollback"):
+        action=sub.add_parser(name)
+        action.add_argument("channel",choices=CHANNELS)
+        if name=="publish":
+            action.add_argument("file",type=Path)
+            action.add_argument("label")
+    for name in ("add-java","add-microsoft","revoke-java","revoke-microsoft"):
+        sub.add_parser(name).add_argument("value")
+    return parser.parse_args()
+
+
+def main():
+    os.umask(0o077)
+    args=commands()
+    home=args.owner.resolve().parent
+    repo = ROOT.parent.parent
+    if ROOT in (home,*home.parents) or ((repo/".git").exists() and repo in (home,*home.parents)):
+        raise ValueError("Keep operator state outside the repository")
+    pin=json.loads(args.owner.read_text())
+    api=verify(pin)
+    print("Verified personal Cloudflare account",pin["account_id"])
+    subdomain=api("/workers/subdomain")["subdomain"]
+    if not re.fullmatch("[a-z0-9-]+",subdomain):
+        raise ValueError("Invalid workers.dev hostname")
+    endpoint=f"https://{NAME}.{subdomain}.workers.dev"
+    if args.verb=="check":
+        return
+    keys=home/"operator-secrets.json"
+    if args.verb=="deploy":
+        deploy(pin,api,keys)
+    ensure_private(api)
+    secrets_=json.loads(keys.read_text())
+    pub=Publisher(endpoint,secrets_["PUBLISH_TOKEN"])
+    if json.loads(pub.call("GET","identity"))["account"]!=pin["account_id"]:
+        raise PermissionError("Worker account mismatch")
+    if args.verb=="deploy":
+        (home/"delivery.json").write_bytes(encode(dict(endpoint=endpoint,client=pin["client"],mode=pin["mode"])))
+        return
+    if args.verb=="publish":
+        with ZipFile(args.file) as z:
+            print(pub.publish(z,bundle(z,args.label),args.channel))
+        return
+    if args.verb=="rollback":
+        print(pub.rollback(args.channel))
+        return
+    control=Publisher(endpoint,secrets_["ADMIN_TOKEN"])
+    if args.verb=="list":
+        print(json.loads(control.call("GET","admin/list")))
+        return
+    op,kind=args.verb.split("-")
+    body={"kind":"minecraft" if kind=="java" else "microsoft"}
+    body["name" if args.verb=="add-java" else "subject"]=args.value
+    print(json.loads(control.call("POST","admin/"+op,encode(body))))
+
+
+if __name__=="__main__":
+    main()

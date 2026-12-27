@@ -1,0 +1,6 @@
+{
+  "name":"exilecraft-private-delivery",
+  "private":true,
+  "type":"module",
+  "devDependencies":{"miniflare":"4.20260515.0","wrangler":"4.173.1"}
+}

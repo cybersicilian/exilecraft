@@ -1,0 +1,61 @@
+# Private Exilecraft releases
+
+This is the operator kit. Run commands from this directory. Keep it separate from the player download. No production identity, secret, bucket or domain is bundled. Private delivery uses the small launcher and a public configuration file. Never post the full local preview, mod archive, forks, operator folder or build URLs publicly.
+
+## Owner setup
+
+Only Ian Caltabiano's personal Gmail Cloudflare account is authorized. Never use TPD. Use Python 3.11+, requests 2.32+, Node 22+ and the pinned tools in package.json. Install with `npm install` and `python3 -m pip install 'requests>=2.32,<3'` in a virtual environment. Sign into Wrangler with the personal login. Verify the email and account ID against the personal Cloudflare dashboard. Use a private directory outside the checkout to keep owner.json and operator-secrets.json safe. Set OWNER to the absolute path to owner.json. Replace all four values.
+
+```json
+{
+  "email": "personal-address@gmail.com",
+  "account_id": "personal Cloudflare account ID, 32 lowercase hex characters",
+  "client": "Microsoft application client ID as a lowercase GUID",
+  "mode": "microsoft"
+}
+```
+
+The CLI checks the current login, verified email, exact account ID and personal account name before any live operation. Wrangler's account environment and generated configuration use the same pinned ID. The operator command fails closed on a wrong login or an unrecognized account name. It also refuses public R2 domains or a storage class other than Standard. Worker and database names are dedicated to this project. Start with a registered workers.dev subdomain and R2 enabled on the personal account. Verify billing before activation.
+
+## Microsoft application
+
+Use a personal-account Microsoft Entra **public desktop client** named Exilecraft. Register the desktop loopback redirect `http://localhost`, enable public client flow and use the consumers tenant. There is no client secret. The desktop uses the system browser, a random port on loopback, a separate random state and S256 PKCE. The Worker redeems each code directly with Microsoft and never accepts a client-supplied player ID. No Microsoft credentials, tokens or game account files are read from an existing launcher.
+
+- **microsoft** is a separately configured interim membership check for private downloads. Request delegated Graph User.Read. The Worker uses Microsoft's authenticated /me ID. An unlisted friend sees their own verified ID, which Ian can approve after confirming who they are. This proves no game ownership. Gameplay still requires a licensed account in Minecraft or Prism.
+- **minecraft** requires an approved [Minecraft Services AppID](https://aka.ms/mce-reviewappid). Microsoft's form requests EULA and usage guideline acknowledgement, a contact matching Azure, app and tenant IDs, site and justification. Reviews are weekly. Request XboxLive.signin. The Worker exchanges through Xbox user authentication, XSTS and Minecraft Services, checks a Java entitlement and fetches the authenticated profile's permanent UUID. A denied, expired, missing or Bedrock-only entitlement cannot switch to Microsoft-only access.
+- Switching modes requires an explicit redeploy and updated delivery.json. Allowlists are separate. Existing sessions in the other mode cannot access files. Do not auto-enroll or assume the same ID across modes. Review [Microsoft's PKCE guide](https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow) and [loopback redirect rules](https://learn.microsoft.com/en-us/entra/identity-platform/reply-url).
+
+## Deploy and admit friends
+
+```sh
+python3 cloud.py --owner "$OWNER" check
+python3 cloud.py --owner "$OWNER" deploy
+python3 cloud.py --owner "$OWNER" add-microsoft VERIFIED_GRAPH_ID
+python3 cloud.py --owner "$OWNER" add-java PlayerName
+python3 cloud.py --owner "$OWNER" list
+python3 cloud.py --owner "$OWNER" revoke-java UUID
+python3 cloud.py --owner "$OWNER" revoke-microsoft VERIFIED_GRAPH_ID
+```
+
+Use only the add command for the configured mode. The admin endpoint resolves a Java name to a UUID at admission. Revoke using the stable ID from list, even after a rename. D1 stores approved IDs, labels and digests of short-lived session tokens. An empty list denies everyone. Revoking deletes existing sessions. A separate administrator secret grants list management. A publishing credential handles releases. Keep these server and operator secrets out of the launcher. The operator CLI creates them on first deployment. Protect the files and rotate compromised keys before reuse.
+
+Distribute only the launcher scripts and JAR with the generated **delivery.json** next to the JAR or in the player's ~/.exilecraft. This file contains only the HTTPS endpoint, client ID and mode. Players use **Sign in with Microsoft** and select Stable, Beta or Nightly. One four-hour Exilecraft session stays in memory while the launcher is open. **Sign out** removes it from D1 and clears local memory. The browser's Microsoft SSO session is separate. Closing the launcher drops the local token. Network failures during sign-out leave the server record valid until expiry or revocation.
+
+## Publish, verify and roll back
+
+```sh
+python3 cloud.py --owner "$OWNER" publish nightly /absolute/path/to/full.mrpack "BC27 preview 1"
+python3 cloud.py --owner "$OWNER" publish beta /absolute/path/to/full.mrpack "BC27 preview 1"
+python3 cloud.py --owner "$OWNER" publish stable /absolute/path/to/full.mrpack "BC27 preview 1"
+python3 cloud.py --owner "$OWNER" rollback stable
+```
+
+Use the same archive and label to promote an identical manifest. The publisher filters server layers, retains pinned Modrinth URLs and hashes, and groups small writes. SHA-256 keys identify immutable R2 files and versioned manifests. The Worker compares the previous digest and R2 ETag before changing a channel. A stale promotion fails. Only a successful upload and manifest readback advances the pointer. Rollback swaps it with its retained previous release. Unreferenced uploads are safe to reuse on retry. No automatic garbage collection is active.
+
+The client checks D1 authorization on each private request. The Worker serves no bucket listing, public URL or pre-signed download. Responses are private and uncached. The client verifies the manifest, reuses local bytes by hash, checks downloads, migrates player data into a staged copy and records the active build. After a successful playtest choose **Mark good**. **Roll back** selects that retained instance and its own saves. Progress stays separate. Failed checks keep the current instance selected. Revocation stops future transfers and cannot retract files already copied.
+
+## Acceptance and cost
+
+Run `python3 test_cloud.py` and `python3 -B test_delivery.py`. In the repository, `python3 launcher/build.py --delivery --https` adds the desktop callback, migrations, corrupt download and diagnostics tests. For a full pack test add `--smoke FILE.mrpack --reuse GAME_DIR` with the 445-mod preview. These use Miniflare, disposable TLS, an isolated D1 database, local R2 and simulated provider responses. The live setup needs a real browser authorization and one friend in each tested state. Verify a bare Worker request returns 401, direct r2.dev and custom domains are disabled, uploads and rollback read back correctly, and revocation blocks all subsequent checks. Never publish production credentials or user logs as test evidence.
+
+The initial preview has about 397 MB of unique private blobs and 398 required Modrinth entries. Each clean install may consume about 13,000 R2 reads, grouped into hundreds of Worker requests. D1 is also queried per private request. The supplied $0–5 USD/month figure is a planning estimate excluding compute and domain. Monitor actual account usage, retained history, retries, D1 and free-tier limits. No charge or free-tier eligibility can be inferred from local tests.

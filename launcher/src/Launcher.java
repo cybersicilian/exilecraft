@@ -14,6 +14,14 @@ import static exile.Instances.*;
 import static exile.Theme.*;
 
 public final class Launcher {
+    private final JComboBox<String> channels = new JComboBox<>(new String[]{"Local / URL","Stable","Beta","Nightly"});
+    private final JButton mark = button("Mark good",false), revert = button("Roll back",false);
+    private Installed knownGood;
+    private final JButton account = button("Sign in with Microsoft",false);
+    private final JLabel access = label("",SMALL,PALE);
+    private static Path deliveryConfig = Target.HOME.resolve(".exilecraft/delivery.json");
+    private Delivery remote;
+    private boolean signingIn;
     private final JComboBox<Target> targets = new JComboBox<>();
     private final JComboBox<Installed> builds = new JComboBox<>();
     private final JTextField source = new JTextField();
@@ -27,7 +35,7 @@ public final class Launcher {
     private final JLabel version = label("MINECRAFT   " + Target.MC + "     /     NEOFORGE   " + Target.NEO + "     /     8 GB", SMALL, GOLD);
     private final JPanel pane = new Landscape();
     private final JProgressBar progress = new JProgressBar();
-    private final List<JComponent> controls = List.of(targets, builds, source, update, play, check, pick, locate, folder, carry, old);
+    private final List<JComponent> controls = List.of(targets, builds, source, update, play, check, pick, locate, folder, carry, old, channels, mark, revert);
     private final Reports diagnostics;
     private Release release;
     private Path custom;
@@ -37,12 +45,19 @@ public final class Launcher {
     private void layout() {
         JPanel panel = Theme.frame();
         pane.add(panel, BorderLayout.SOUTH);
+        var user = row(access,account);
+        user.setLayout(new FlowLayout(FlowLayout.TRAILING,8,8));
+        pane.add(user,BorderLayout.NORTH);
+        account.addActionListener(e -> authenticate());
         JPanel caption = new JPanel(new GridLayout(2,1));
         caption.setOpaque(false);
         caption.add(version);
         caption.add(available);
         available.setPreferredSize(new Dimension(320,32));
         panel.add(band(caption, row(update,play)), BorderLayout.NORTH);
+        combo(channels);
+        channels.setPreferredSize(new Dimension(150,38));
+        channels.getAccessibleContext().setAccessibleName("Release channel");
         combo(targets);
         combo(builds);
         targets.getAccessibleContext().setAccessibleName("Launcher");
@@ -52,13 +67,13 @@ public final class Launcher {
         selection.setOpaque(false);
         selection.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createMatteBorder(1,0,1,0,DIM),
                 new EmptyBorder(15,0,15,0)));
-        selection.add(band(targets,row(locate, pick, check)));
+        selection.add(band(targets,row(locate,channels,pick,check)));
         var versions = new JPanel(new BorderLayout());
         versions.setOpaque(false);
         fresh.setBorder(new EmptyBorder(0,12,0,0));
         versions.add(fresh,BorderLayout.WEST);
         versions.add(builds,BorderLayout.CENTER);
-        selection.add(band(versions,row(folder,old)));
+        selection.add(band(versions,row(mark,revert,folder,old)));
         panel.add(selection, BorderLayout.CENTER);
         JPanel foot = new JPanel(new BorderLayout(0,8));
         foot.setOpaque(false);
@@ -70,6 +85,33 @@ public final class Launcher {
         panel.add(foot,BorderLayout.SOUTH);
         reports.addActionListener(e -> diagnostics.settings(pane));
         diagnostics.start(text -> SwingUtilities.invokeLater(() -> reports.setText(text)));
+    }
+
+    private Delivery remote() throws IOException {
+        if (!Files.isRegularFile(deliveryConfig))
+            throw new IOException("Private delivery needs " + deliveryConfig + "\nUse Local / URL for the bundled pack.");
+        if (remote==null) remote=new Delivery(deliveryConfig);
+        return remote;
+    }
+    private void authenticate() {
+        if (signingIn) { if (remote!=null) remote.login.cancel(); return; }
+        if (busy) return;
+        operation="authentication";
+        try {
+            var login=remote().login;
+            if (login.signedIn()) {
+                release=null;
+                run(() -> { login.logout(); return true; }, ok -> message("Signed out of Exilecraft."));
+                return;
+            }
+            signingIn=true;
+            message("Complete Microsoft sign-in in your browser.");
+            run(() -> { login.signIn(uri -> Desktop.getDesktop().browse(uri)); return true; }, ok -> {
+                signingIn=false;
+                if (channels.getSelectedIndex()==0) channels.setSelectedIndex(1);
+                else check();
+            });
+        } catch (Exception e) { signingIn=false; error(e); }
     }
 
     private void channelDialog() {
@@ -84,7 +126,10 @@ public final class Launcher {
         content.add(browse,BorderLayout.EAST);
         String initial = source.getText();
         if (JOptionPane.showConfirmDialog(pane,content,"Release source",JOptionPane.OK_CANCEL_OPTION)
-                == JOptionPane.OK_OPTION) check();
+                == JOptionPane.OK_OPTION) {
+            if (channels.getSelectedIndex()!=0) channels.setSelectedIndex(0);
+            else check();
+        }
         else source.setText(initial);
     }
 
@@ -109,7 +154,7 @@ public final class Launcher {
             if (value.startsWith("https://")) {
                 URI uri = URI.create(value);
                 if (uri.getRawQuery() != null || uri.getRawFragment() != null) value = "";
-            } else value = Path.of(value).toAbsolutePath().toString();
+            } else if (!value.isBlank()) value = Path.of(value).toAbsolutePath().toString();
             Path folder = Files.createDirectories(SETTINGS.getParent());
             Path temp = Files.createTempFile(folder, "config-", ".tmp");
             Files.writeString(temp, Release.JSON.toJson(java.util.Map.of("root", target.root().toString(), "source", value)));
@@ -124,6 +169,14 @@ public final class Launcher {
         targets.setPrototypeDisplayValue(new Target(Path.of("Minecraft data folder"), null));
         builds.setPrototypeDisplayValue(new Installed(Path.of("."), "Exilecraft release", ""));
         source.setColumns(24);
+        int initial = Files.isRegularFile(deliveryConfig) ? 1 : 0;
+        if (initial==1 && Files.isRegularFile(SETTINGS.resolveSibling("channel"))) {
+            try {
+                int saved = Integer.parseInt(Files.readString(SETTINGS.resolveSibling("channel")));
+                if (saved>=0 && saved<channels.getItemCount()) initial=saved;
+            } catch (IOException | NumberFormatException ignored) { }
+        }
+        channels.setSelectedIndex(initial);
         source.setText(channel);
         source.setCaretPosition(0);
         source.setToolTipText("Trusted release.json file or HTTPS URL, or local .mrpack");
@@ -143,7 +196,28 @@ public final class Launcher {
             if (path != null) { custom = path; carry.setSelected(true); sync(); message(path.toString()); }
         });
         pick.addActionListener(e -> channelDialog());
-        check.addActionListener(e -> { if (source.getText().isBlank()) channelDialog(); else check(); });
+        check.addActionListener(e -> { if (channels.getSelectedIndex()==0 && source.getText().isBlank()) channelDialog(); else check(); });
+        channels.addActionListener(e -> {
+            if (channels.getSelectedIndex()==0 && source.getText().isBlank()) {
+                release = null;
+                sync();
+                message("Choose a local archive or private release URL.");
+            } else check();
+        });
+        mark.setToolTipText("Confirm this release worked in a world and retain it as the rollback target.");
+        mark.addActionListener(e -> {
+            if (JOptionPane.showConfirmDialog(pane,"Have you played this version successfully?\nSet it as your rollback target?",
+                    "Known-good version",JOptionPane.YES_NO_OPTION) != JOptionPane.YES_OPTION) return;
+            try { markGood(target(),selected()); knownGood=selected(); sync(); message("Rollback target recorded."); }
+            catch (IOException error) { error(error); }
+        });
+        revert.addActionListener(e -> {
+            try {
+                var good = rollback(target());
+                builds.setSelectedItem(good);
+                message("Restored the earlier instance with its own saves.");
+            } catch (IOException error) { error(error); }
+        });
         update.addActionListener(e -> installRelease());
         play.addActionListener(e -> launch());
         folder.addActionListener(e -> {
@@ -151,7 +225,8 @@ public final class Launcher {
             run(() -> { Desktop.getDesktop().open(game.toFile()); return true; }, ok -> message(game.toString()));
         });
         refresh();
-        if (!channel.isBlank()) check();
+        if (initial!=0) message("Sign in with Microsoft for private releases.");
+        else if (!channel.isBlank()) check();
     }
 
     private Target target() { return (Target) targets.getSelectedItem(); }
@@ -162,6 +237,11 @@ public final class Launcher {
         builds.removeAllItems();
         try {
             if (target() != null) for (var item : list(target())) builds.addItem(item);
+            knownGood = target()==null ? null : pointed(target(),GOOD,listOrEmpty());
+            if (target()!=null) {
+                var active = pointed(target(),ACTIVE,listOrEmpty());
+                if (active!=null) builds.setSelectedItem(active);
+            }
             diagnostics.watch(listOrEmpty());
             message(target() == null ? "Open Minecraft or Prism once, then locate its data folder." :
                     selected() == null ? "Choose the group's release to install." : "Ready");
@@ -173,6 +253,12 @@ public final class Launcher {
     }
     private void sync() {
         for (var control : controls) control.setEnabled(!busy);
+        boolean authenticated = remote!=null && remote.login.signedIn();
+        account.setEnabled((!busy || signingIn) && Files.isRegularFile(deliveryConfig));
+        account.setToolTipText(Files.isRegularFile(deliveryConfig) ? "Microsoft personal accounts" : "No private server configured");
+        account.setText(signingIn ? "Cancel sign-in" : authenticated ? "Sign out" : "Sign in with Microsoft");
+        access.setText(authenticated ? (remote.login.mode.equals("minecraft") ? "Java ownership verified" : "Microsoft ID only") :
+                Files.isRegularFile(deliveryConfig) ? "Private releases" : "Local preview");
         progress.setIndeterminate(busy);
         progress.setVisible(busy);
         if (busy) return;
@@ -184,6 +270,11 @@ public final class Launcher {
         update.setText(selected() == null ? "Install Exilecraft" : "Update");
         play.setVisible(selected() != null);
         update.setVisible(!installed && (release != null || selected() == null));
+        mark.setVisible(selected()!=null);
+        mark.setEnabled(selected()!=null && !selected().equals(knownGood));
+        mark.setText(selected()!=null && selected().equals(knownGood) ? "Known good" : "Mark good");
+        revert.setVisible(knownGood!=null && !knownGood.equals(selected()));
+        revert.setToolTipText(knownGood==null ? null : knownGood.title());
         folder.setVisible(selected() != null);
         builds.setVisible(selected() != null);
         fresh.setVisible(selected() == null);
@@ -213,7 +304,21 @@ public final class Launcher {
         String value = source.getText().strip();
         release = null;
         message("Checking release …");
-        run(() -> Release.read(value), result -> {
+        int index = channels.getSelectedIndex();
+        if (index!=0 && (remote==null || !remote.login.signedIn())) {
+            sync();
+            message(Files.isRegularFile(deliveryConfig) ? "Sign in with Microsoft for private releases." : "Private releases need delivery.json. Use Local / URL for this preview.");
+            return;
+        }
+        run(() -> {
+            if (index==0) return Release.read(value);
+            if (!Files.isRegularFile(deliveryConfig)) throw new IOException("Private delivery needs " + deliveryConfig +
+                    "\nChoose Local / URL to use the bundled preview.");
+            return remote().check(Delivery.CHANNELS.get(index-1));
+        }, result -> {
+            if (Files.isRegularFile(deliveryConfig)) try {
+                Files.writeString(SETTINGS.resolveSibling("channel"), Integer.toString(index));
+            } catch (IOException ignored) { message("Could not save channel."); }
             release = result;
             message(target() == null ? "Locate a Minecraft or Prism data folder." :
                     selected() == null ? "Ready to install in a new instance." : "Select a version to play or install a new release.");
@@ -278,7 +383,7 @@ public final class Launcher {
                     sync();
                 });
             } catch (Exception e) {
-                SwingUtilities.invokeLater(() -> { busy = false; sync(); error(e); });
+                SwingUtilities.invokeLater(() -> { busy = false; signingIn=false; sync(); error(e); });
             }
         });
     }
@@ -290,6 +395,8 @@ public final class Launcher {
         }
         Path here = Path.of(Launcher.class.getProtectionDomain().getCodeSource().getLocation().toURI()).getParent();
         Path channel = here.resolve("release.json");
+        if (!Files.isRegularFile(deliveryConfig) && Files.isRegularFile(here.resolve("delivery.json")))
+            deliveryConfig = here.resolve("delivery.json");
         String source = args.length > 0 ? args[0] : Files.exists(channel) ? channel.toString() : "";
         UIManager.setLookAndFeel(UIManager.getCrossPlatformLookAndFeelClassName());
         Theme.use();
@@ -302,7 +409,8 @@ public final class Launcher {
             frame.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
             frame.addWindowListener(new java.awt.event.WindowAdapter() {
                 public void windowClosing(java.awt.event.WindowEvent e) {
-                    if (!ui.busy) frame.dispose();
+                    if (ui.signingIn) ui.remote.login.cancel();
+                    else if (!ui.busy) frame.dispose();
                     else ui.message("Wait for the current operation to finish.");
                 }
             });

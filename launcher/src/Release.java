@@ -9,7 +9,8 @@ import java.util.HexFormat;
 import static java.nio.file.StandardOpenOption.*;
 
 /** A trusted private channel pins a whole release. Local archives are explicit user choices. */
-record Release(String title, URI archive, String sha256) {
+record Release(String title, URI archive, String sha256, Delivery delivery) {
+    Release(String title, URI archive, String sha256) { this(title,archive,sha256,null); }
     static final Gson JSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
     static final long MIB = 1L << 20;
 

@@ -1,0 +1,127 @@
+import {authorized,identity,secret} from "./friends.mjs";
+// Private R2 binding. Immutable objects use SHA-256 keys. Only channel pointers can change.
+const HASH = /^[a-f0-9]{64}$/;
+const CHANNEL = /^(stable|beta|nightly)$/;
+const headers = {"Cache-Control":"private, no-store", "X-Content-Type-Options":"nosniff"};
+const response = (status, body = null) => new Response(body, {status, headers});
+const data = value => Response.json(value, {headers});
+const LIMIT = 32;
+const SMALL = 65536;
+
+async function digest(bytes) {
+  const sum = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
+  return [...sum].map(n => n.toString(16).padStart(2, "0")).join("");
+}
+
+async function immutable(bucket, key, hash, bytes) {
+  if (await digest(bytes) !== hash) throw new RangeError("Invalid digest");
+  await bucket.put(key, bytes, {onlyIf: {etagDoesNotMatch: "*"}, sha256:hash, storageClass:"Standard"});
+}
+
+async function bytesOf(request, limit) {
+  const n = Number(request.headers.get("content-length"));
+  if (!request.headers.has("content-length") || !Number.isSafeInteger(n) || n < 0 || n > limit)
+    throw new RangeError("Size limit");
+  const bytes = await request.arrayBuffer();
+  if (bytes.byteLength !== n) throw new RangeError("Truncated");
+  return bytes;
+}
+
+async function parse(request) {
+  return JSON.parse(new TextDecoder().decode(await bytesOf(request, 8192)));
+}
+
+// At most 32 R2 subrequests per client batch, below the free tier's request limit.
+async function batch(request, bucket, missing) {
+  const ids = await parse(request);
+  if (!Array.isArray(ids) || !ids.length || ids.length > LIMIT ||
+      !ids.every(h => typeof h === "string" && HASH.test(h))) return response(400);
+  if (missing) {
+    const found = await Promise.all(ids.map(h => bucket.head("files/" + h)));
+    return data(ids.filter((_, i) => !found[i]));
+  }
+  const buffers = [];
+  for (const h of ids) {
+    const file = await bucket.get("files/" + h);
+    if (!file) return response(404);
+    if (file.size > SMALL) return response(413);
+    buffers.push(await file.arrayBuffer());
+  }
+  return response(200, new Blob(buffers));
+}
+
+// Upload frames are hash (64 ASCII), size (big endian uint32), then bytes.
+async function upload(request, bucket) {
+  const bytes = await bytesOf(request, LIMIT * (SMALL + 68));
+  const view = new DataView(bytes);
+  let i = 0, count = 0;
+  while (i < bytes.byteLength) {
+    const h = new TextDecoder().decode(bytes.slice(i, i+64));
+    const size = view.getUint32(i+64);
+    i += 68;
+    if (!HASH.test(h) || size > SMALL || i+size > bytes.byteLength || ++count > LIMIT) return response(400);
+    await immutable(bucket, "files/" + h, h, bytes.slice(i,i+size));
+    i += size;
+  }
+  return response(204);
+}
+
+async function setChannel(request, bucket, key) {
+  const {manifest, expected} = await parse(request);
+  if (!HASH.test(manifest) || !(expected === null || HASH.test(expected))) return response(400);
+  if (!await bucket.head("manifests/" + manifest)) return response(404);
+  const current = await bucket.get(key);
+  if ((current ? (await current.json()).manifest : null) !== expected) return response(409);
+  if (manifest === expected) return response(204);
+  const result = await bucket.put(key, JSON.stringify({manifest, previous:expected}), {
+    onlyIf: current ? {etagMatches:current.etag} : {etagDoesNotMatch:"*"}, storageClass:"Standard"
+  });
+  return response(result ? 204 : 409);
+}
+
+export default {
+  async fetch(request, env) {
+    const auth = request.headers.get("Authorization");
+    const admin = secret(auth, env.PUBLISH_TOKEN);
+    const url = new URL(request.url);
+    if (url.protocol !== "https:" || url.search) return response(400);
+    const [,version,kind,id,...rest] = url.pathname.split("/");
+    if (version !== "v1" || rest.length) return response(404);
+    if (kind === "auth" || kind === "admin") {
+      try { return await identity(request,env,kind+"/"+id); }
+      catch { return response(400); }
+    }
+    if (admin && ((kind==="files" && request.method==="GET") || kind==="batch")) return response(403);
+    if (!admin) {
+      try { if (!await authorized(env,auth)) return response(401); }
+      catch { return response(503); }
+    }
+    const bucket = env.PACK;
+    const method = request.method;
+    try {
+      if (method === "POST" && !id && kind === "batch") return await batch(request, bucket, false);
+      if (admin && method === "POST" && !id && kind === "missing") return await batch(request, bucket, true);
+      if (admin && method === "POST" && !id && kind === "upload") return await upload(request, bucket);
+      if (admin && method === "GET" && kind === "identity" && !id) return data({account: env.OWNER_ID});
+      if (!(kind === "channels" && CHANNEL.test(id)) &&
+          !((kind === "manifests" || kind === "files") && HASH.test(id))) return response(404);
+      const key = kind + "/" + id;
+      if (method === "GET") {
+        const object = await bucket.get(key);
+        return object ? response(200,object.body) : response(404);
+      }
+      if (!admin || method !== "PUT") return response(403);
+      if (kind === "channels") return await setChannel(request,bucket,key);
+      if (kind === "manifests") await immutable(bucket,key,id,await bytesOf(request,16<<20));
+      else {
+        // R2 validates the checksum while streaming, before committing the object.
+        const size = Number(request.headers.get("content-length"));
+        if (!request.body || !size || size > 95*1024*1024) return response(413);
+        await bucket.put(key, request.body, {onlyIf:{etagDoesNotMatch:"*"},sha256:id,storageClass:"Standard"});
+      }
+      return response(204);
+    } catch (error) {
+      return response(error instanceof RangeError || error instanceof SyntaxError ? 400 : 502);
+    }
+  }
+};
