@@ -124,7 +124,8 @@
     "exile_core:landfall/mill_loading",
     "exile_core:landfall/mill_sails",
     "exile_core:landfall/mill_bearing",
-    "exile_core:landfall/mill_coop"
+    "exile_core:landfall/mill_coop",
+    "exile_core:landfall/frame_gravel_riddle"
   ],
   "required": [
     "exile_core:landfall/turning",

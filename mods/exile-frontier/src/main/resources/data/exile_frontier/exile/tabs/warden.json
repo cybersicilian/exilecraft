@@ -62,7 +62,12 @@
     "exile_frontier:warden/monarch",
     "exile_frontier:warden/snow_queen",
     "exile_frontier:warden/long_toll",
-    "exile_frontier:warden/the_hush"
+    "exile_frontier:warden/the_hush",
+    "exile_frontier:warden/frame_trip_hammer_forge",
+    "exile_frontier:warden/frame_field_gantry",
+    "exile_frontier:warden/frame_power_loom",
+    "exile_frontier:warden/frame_great_cauldron",
+    "exile_frontier:warden/frame_gas_wash_plant"
   ],
   "required": [
     "exile_frontier:warden/excavator",

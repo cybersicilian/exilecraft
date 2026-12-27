@@ -1,0 +1,11 @@
+{
+  "__comment": "The formed starfire temper's ram, its signature part: authored about its pin and drawn at scale 1 (FormLook.Signature). Written by tools/multiblocks/formed_models.py. Do not edit by hand.",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {"particle": "exile_core:formed/star/crystal_lattice", "t0": "exile_core:formed/star/crystal_lattice", "t1": "exile_core:formed/star/gilt_conduit"},
+  "elements": [
+    {"from": [1.0, 2.0, 1.0], "to": [15.0, 6.0, 15.0], "faces": {"north": {"uv": [1.0, 10.0, 15.0, 14.0], "texture": "#t0"}, "south": {"uv": [1.0, 10.0, 15.0, 14.0], "texture": "#t0"}, "west": {"uv": [1.0, 10.0, 15.0, 14.0], "texture": "#t0"}, "east": {"uv": [1.0, 10.0, 15.0, 14.0], "texture": "#t0"}, "down": {"uv": [1.0, 1.0, 15.0, 15.0], "texture": "#t0"}, "up": {"uv": [1.0, 1.0, 15.0, 15.0], "texture": "#t0"}}},
+    {"from": [6.0, 6.0, 6.0], "to": [10.0, 16.0, 10.0], "faces": {"north": {"uv": [6.0, 0, 10.0, 10.0], "texture": "#t1"}, "south": {"uv": [6.0, 0, 10.0, 10.0], "texture": "#t1"}, "west": {"uv": [6.0, 0, 10.0, 10.0], "texture": "#t1"}, "east": {"uv": [6.0, 0, 10.0, 10.0], "texture": "#t1"}, "down": {"uv": [6.0, 6.0, 10.0, 10.0], "texture": "#t1"}}},
+    {"from": [6.0, 16.0, 6.0], "to": [10.0, 20.0, 10.0], "faces": {"north": {"uv": [6.0, 12.0, 10.0, 16], "texture": "#t1"}, "south": {"uv": [6.0, 12.0, 10.0, 16], "texture": "#t1"}, "west": {"uv": [6.0, 12.0, 10.0, 16], "texture": "#t1"}, "east": {"uv": [6.0, 12.0, 10.0, 16], "texture": "#t1"}, "up": {"uv": [6.0, 6.0, 10.0, 10.0], "texture": "#t1"}}}
+  ]
+}

@@ -1111,6 +1111,138 @@
         }
       ],
       "parent": "route_skulls"
+    },
+    "frame_relay_stripper": {
+      "pillar": "power",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:timer_1s",
+      "title": "Relay Stripper",
+      "description": "Hammer the frame shown in the plan. Recover dust for Fluix crystals from spare timers. Use 2 × 1 Second Timer on the Relay Stripper to get 3 × Cinnabar Dust.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:worked_frame",
+          "match": "exile_core:relay_stripper",
+          "say": "Work the Relay Stripper"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:lead_glass",
+        "minecraft:copper_block",
+        "exile_core:steel_bricks",
+        "exile_core:timer_1s"
+      ]
+    },
+    "frame_soul_condenser": {
+      "pillar": "fight",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:ghast_tear",
+      "title": "Soul Condenser",
+      "description": "Hammer the frame shown in the plan. Draw a healing reserve just before you summon the Wither. Use 1 × Ghast Tear on the Soul Condenser to gain Regeneration for 45 s.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:worked_frame",
+          "match": "exile_core:soul_condenser",
+          "say": "Work the Soul Condenser"
+        }
+      ],
+      "recipe_items": [
+        "minecraft:soul_sand",
+        "exile_core:lead_glass",
+        "minecraft:polished_blackstone",
+        "minecraft:ghast_tear"
+      ]
+    },
+    "frame_deep_bore": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "create:mechanical_drill",
+      "title": "Deep Bore",
+      "description": "Fit a lens to select the resource before powering the drill head. Keep the outlet clear for spoil. Assemble the plan and strike the frame with a hammer.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:formed",
+          "match": "exile_core:deep_bore",
+          "say": "Form the Deep Bore"
+        }
+      ],
+      "recipe_items": [
+        "create:mechanical_drill"
+      ]
+    },
+    "frame_observatory": {
+      "pillar": "magic",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:spyglass",
+      "title": "Observatory",
+      "description": "Give the telescope open sky. Read the moon phase on the dial before attempting a night working. Assemble the plan and strike the frame with a hammer.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:formed",
+          "match": "exile_core:observatory",
+          "say": "Form the Observatory"
+        }
+      ],
+      "recipe_items": [
+        "minecraft:spyglass"
+      ]
+    },
+    "frame_latex_works": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:cauldron",
+      "title": "Latex Works",
+      "description": "Cure plantation latex into plastic to supply electronics when the refinery is busy. Assemble the plan and strike the frame with a hammer.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:formed",
+          "match": "exile_core:latex_works",
+          "say": "Form the Latex Works"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:cauldron"
+      ]
+    },
+    "frame_grand_assembly": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "create:mechanical_press",
+      "title": "Grand Assembly Table",
+      "description": "Mount the press and deployer above the table ends. Keep the centre open to load the assembly grid. Assemble the plan and strike the frame with a hammer.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:formed",
+          "match": "exile_core:grand_assembly",
+          "say": "Form the Grand Assembly Table"
+        }
+      ],
+      "recipe_items": [
+        "create:mechanical_press"
+      ]
     }
   }
 }

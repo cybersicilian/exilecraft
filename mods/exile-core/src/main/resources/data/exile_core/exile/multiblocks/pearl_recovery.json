@@ -1,0 +1,75 @@
+{
+  "_comment": "Recover pearls from spare Eyes after opening the portal. Keep them for jumps between ledges. Use 1 × Ender Eye on the Pearl Recovery to get 1 × Ender Pearl.",
+  "controller": "C",
+  "layers": [
+    [
+      " BBB ",
+      "BBBBB",
+      " BCB "
+    ],
+    [
+      " S S ",
+      "S   S",
+      "     "
+    ],
+    [
+      " S S ",
+      "S   S",
+      "     "
+    ],
+    [
+      " BBB ",
+      "     ",
+      "     "
+    ]
+  ],
+  "keys": {
+    "B": "minecraft:obsidian",
+    "S": "minecraft:glass",
+    "C": "minecraft:end_stone"
+  },
+  "form": {
+    "parts": {
+      "C": "plate",
+      "S": "frame",
+      "B": "bed"
+    },
+    "control": {
+      "part": "plate",
+      "face": "south"
+    },
+    "process": {
+      "input": "minecraft:ender_eye",
+      "cost": 1,
+      "recovery": 120,
+      "output": "minecraft:ender_pearl",
+      "count": 1
+    },
+    "mechanism": "basin",
+    "model": "exile_core:formed/pearl_recovery",
+    "body": {
+      "scale": 1.6667,
+      "at": [
+        8,
+        32,
+        -8
+      ]
+    },
+    "signature": {
+      "part": "paddle",
+      "model": "exile_core:formed/pearl_recovery_paddle",
+      "pivot": [
+        8,
+        24,
+        -8
+      ],
+      "axis": "y",
+      "motion": "spin",
+      "scale": 1
+    }
+  },
+  "upgrades": {
+    "slots": 4,
+    "act": 8
+  }
+}

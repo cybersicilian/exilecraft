@@ -59,7 +59,13 @@
     "exile_frontier:ender_dragon/draconium",
     "exile_frontier:ender_dragon/fusion",
     "exile_frontier:ender_dragon/energy_core",
-    "exile_frontier:ender_dragon/singularity"
+    "exile_frontier:ender_dragon/singularity",
+    "exile_frontier:ender_dragon/frame_descent_rig",
+    "exile_frontier:ender_dragon/frame_horizon_scope",
+    "exile_frontier:ender_dragon/frame_pearl_recovery",
+    "exile_frontier:ender_dragon/frame_charge_retort",
+    "exile_frontier:ender_dragon/frame_void_anchor",
+    "exile_frontier:ender_dragon/frame_rbmk"
   ],
   "required": [
     "exile_frontier:ender_dragon/autocraft",

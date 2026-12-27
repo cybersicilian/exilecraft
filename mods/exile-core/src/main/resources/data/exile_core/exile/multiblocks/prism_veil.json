@@ -1,0 +1,85 @@
+{
+  "_comment": "Scout the Long Noon unseen. Stow visible armour first. Use 1 × Prismium Dust on the Prism Veil to gain Invisibility for 4 min.",
+  "controller": "C",
+  "layers": [
+    [
+      " BBBBB ",
+      "BB   BB",
+      "BBBBBBB",
+      "  BCB  "
+    ],
+    [
+      " S   S ",
+      "S     S",
+      " S   S ",
+      "       "
+    ],
+    [
+      " S   S ",
+      "S     S",
+      " S   S ",
+      "       "
+    ],
+    [
+      " SSSSS ",
+      "S     S",
+      "       ",
+      "       "
+    ],
+    [
+      "  BBB  ",
+      "       ",
+      "       ",
+      "       "
+    ]
+  ],
+  "keys": {
+    "B": "minecraft:smooth_quartz",
+    "S": "minecraft:tinted_glass",
+    "C": "minecraft:calcite"
+  },
+  "form": {
+    "parts": {
+      "C": "plate",
+      "S": "frame",
+      "B": "bed"
+    },
+    "control": {
+      "part": "plate",
+      "face": "south"
+    },
+    "process": {
+      "input": "exile_core:prismium_dust",
+      "cost": 1,
+      "recovery": 140,
+      "effect": "minecraft:invisibility",
+      "seconds": 240
+    },
+    "mechanism": "basin",
+    "model": "exile_core:formed/prism_veil",
+    "body": {
+      "scale": 2.3334,
+      "at": [
+        8,
+        40,
+        -16
+      ]
+    },
+    "signature": {
+      "part": "paddle",
+      "model": "exile_core:formed/prism_veil_paddle",
+      "pivot": [
+        8,
+        24,
+        -8
+      ],
+      "axis": "y",
+      "motion": "spin",
+      "scale": 1
+    }
+  },
+  "upgrades": {
+    "slots": 4,
+    "act": 10
+  }
+}

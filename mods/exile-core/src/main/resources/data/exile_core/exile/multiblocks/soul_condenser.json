@@ -1,0 +1,75 @@
+{
+  "_comment": "Draw a healing reserve just before you summon the Wither. Use 1 × Ghast Tear on the Soul Condenser to gain Regeneration for 45 s.",
+  "controller": "C",
+  "layers": [
+    [
+      "BBBBB",
+      " BBB ",
+      " BCB "
+    ],
+    [
+      "S S S",
+      " S S ",
+      "     "
+    ],
+    [
+      "S S S",
+      " S S ",
+      "     "
+    ],
+    [
+      "B B B",
+      "     ",
+      "     "
+    ]
+  ],
+  "keys": {
+    "B": "minecraft:polished_blackstone",
+    "S": "exile_core:lead_glass",
+    "C": "minecraft:soul_sand"
+  },
+  "form": {
+    "parts": {
+      "C": "plate",
+      "S": "frame",
+      "B": "bed"
+    },
+    "control": {
+      "part": "plate",
+      "face": "south"
+    },
+    "process": {
+      "input": "minecraft:ghast_tear",
+      "cost": 1,
+      "recovery": 110,
+      "effect": "minecraft:regeneration",
+      "seconds": 45
+    },
+    "mechanism": "flue",
+    "model": "exile_core:formed/soul_condenser",
+    "body": {
+      "scale": 1.6667,
+      "at": [
+        8,
+        32,
+        -8
+      ]
+    },
+    "signature": {
+      "part": "fan",
+      "model": "exile_core:formed/soul_condenser_fan",
+      "pivot": [
+        8,
+        24,
+        -8
+      ],
+      "axis": "z",
+      "motion": "spin",
+      "scale": 1
+    }
+  },
+  "upgrades": {
+    "slots": 4,
+    "act": 7
+  }
+}

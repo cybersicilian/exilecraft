@@ -41,8 +41,18 @@
     ],
     "M": "create:mechanical_press",
     "W": "create:fluid_tank",
-    "I": "minecraft:barrel",
-    "O": "minecraft:barrel"
+    "I": [
+      "exile_core:oak_chest",
+      "#c:chests/wooden",
+      "minecraft:hopper",
+      "minecraft:barrel"
+    ],
+    "O": [
+      "exile_core:oak_chest",
+      "#c:chests/wooden",
+      "minecraft:hopper",
+      "minecraft:barrel"
+    ]
   },
   "form": {
     "model": "exile_core:formed/reclaimer",

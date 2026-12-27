@@ -1,0 +1,67 @@
+{
+  "_comment": "Break Nether basalt into gravel to bed the railway. Use 3 × Basalt on the Ballast Breaker to get 3 × Gravel.",
+  "controller": "C",
+  "layers": [
+    [
+      "BBBBB",
+      " BBCB"
+    ],
+    [
+      "S B S",
+      " S   "
+    ],
+    [
+      "  B  ",
+      "     "
+    ]
+  ],
+  "keys": {
+    "B": "minecraft:blackstone",
+    "S": "minecraft:iron_bars",
+    "C": "exile_core:steel_bricks"
+  },
+  "form": {
+    "parts": {
+      "C": "plate",
+      "S": "frame",
+      "B": "bed"
+    },
+    "control": {
+      "part": "plate",
+      "face": "south"
+    },
+    "process": {
+      "input": "minecraft:basalt",
+      "cost": 3,
+      "recovery": 90,
+      "output": "minecraft:gravel",
+      "count": 3
+    },
+    "mechanism": "drum",
+    "model": "exile_core:formed/ballast_breaker",
+    "body": {
+      "scale": 1.6667,
+      "at": [
+        -8,
+        24,
+        0
+      ]
+    },
+    "signature": {
+      "part": "drum",
+      "model": "exile_core:formed/ballast_breaker_drum",
+      "pivot": [
+        8,
+        24,
+        -8
+      ],
+      "axis": "x",
+      "motion": "spin",
+      "scale": 1
+    }
+  },
+  "upgrades": {
+    "slots": 4,
+    "act": 5
+  }
+}

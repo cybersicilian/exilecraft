@@ -814,6 +814,11 @@
   "exile_core:landfall/flour": [
     "create:wheat_flour"
   ],
+  "exile_core:landfall/frame_gravel_riddle": [
+    "minecraft:gravel",
+    "minecraft:oak_log",
+    "minecraft:cobblestone"
+  ],
   "exile_core:landfall/furnished": [
     "handcrafted:oak_chair"
   ],
@@ -1326,6 +1331,30 @@
   "exile_frontier:above_the_sky/factory_building": [
     "exile_core:factory_controller"
   ],
+  "exile_frontier:above_the_sky/frame_daylight_breeder": [
+    "minecraft:copper_block"
+  ],
+  "exile_frontier:above_the_sky/frame_dissolving_plant": [
+    "minecraft:copper_block"
+  ],
+  "exile_frontier:above_the_sky/frame_fusion_reactor": [
+    "minecraft:iron_block"
+  ],
+  "exile_frontier:above_the_sky/frame_reclaimer": [
+    "exile_core:oak_chest"
+  ],
+  "exile_frontier:above_the_sky/frame_sintering_furnace": [
+    "minecraft:magma_block"
+  ],
+  "exile_frontier:above_the_sky/frame_teleporter_pad": [
+    "minecraft:quartz_block"
+  ],
+  "exile_frontier:above_the_sky/frame_vacuum_freezer": [
+    "minecraft:end_stone_bricks",
+    "exile_core:lead_glass",
+    "minecraft:purpur_block",
+    "minecraft:snow_block"
+  ],
   "exile_frontier:above_the_sky/hermetic_seal": [
     "celestech:implante_sellado_hermetico_1",
     "celestech:implante_sellado_hermetico_2",
@@ -1486,6 +1515,38 @@
   ],
   "exile_frontier:ender_dragon/eyes": [
     "minecraft:ender_eye"
+  ],
+  "exile_frontier:ender_dragon/frame_charge_retort": [
+    "exile_core:lead_glass",
+    "exile_core:lead_bricks",
+    "minecraft:obsidian",
+    "minecraft:fire_charge"
+  ],
+  "exile_frontier:ender_dragon/frame_descent_rig": [
+    "minecraft:end_stone",
+    "minecraft:iron_bars",
+    "exile_core:lead_bricks",
+    "minecraft:phantom_membrane"
+  ],
+  "exile_frontier:ender_dragon/frame_horizon_scope": [
+    "minecraft:end_stone",
+    "minecraft:quartz_block",
+    "exile_core:lead_glass",
+    "minecraft:golden_carrot"
+  ],
+  "exile_frontier:ender_dragon/frame_pearl_recovery": [
+    "minecraft:end_stone",
+    "minecraft:glass",
+    "minecraft:obsidian",
+    "minecraft:ender_eye"
+  ],
+  "exile_frontier:ender_dragon/frame_rbmk": [
+    "hbm:rbmk_console"
+  ],
+  "exile_frontier:ender_dragon/frame_void_anchor": [
+    "minecraft:end_stone",
+    "minecraft:iron_block",
+    "minecraft:obsidian"
   ],
   "exile_frontier:ender_dragon/fusion": [
     "draconicevolution:crafting_core"
@@ -1674,6 +1735,24 @@
     "alexscaves:magnetic_activator",
     "alexscaves:magnetic_levitation_rail",
     "minecraft:minecart"
+  ],
+  "exile_frontier:first_spark/frame_glazing_lehr": [
+    "exile_core:bronze_bricks",
+    "minecraft:glass",
+    "minecraft:bricks",
+    "minecraft:glass_pane"
+  ],
+  "exile_frontier:first_spark/frame_greenhouse": [
+    "minecraft:glass"
+  ],
+  "exile_frontier:first_spark/frame_milking_parlour": [
+    "minecraft:bucket"
+  ],
+  "exile_frontier:first_spark/frame_pulp_beater": [
+    "exile_core:bronze_bricks",
+    "minecraft:oak_log",
+    "minecraft:bricks",
+    "minecraft:bamboo"
   ],
   "exile_frontier:first_spark/gun_watch": [
     "exile_core:rumble_sac",
@@ -1970,6 +2049,21 @@
     "offroad:borehead_bearing",
     "offroad:rockcutting_wheel"
   ],
+  "exile_frontier:foundry_keeper/frame_abattoir": [
+    "exile_core:oak_chest"
+  ],
+  "exile_frontier:foundry_keeper/frame_biogas_digester": [
+    "exile_core:oak_barrel"
+  ],
+  "exile_frontier:foundry_keeper/frame_lumber_factory": [
+    "create:mechanical_saw"
+  ],
+  "exile_frontier:foundry_keeper/frame_machine_shop": [
+    "exile_core:drawing_bench"
+  ],
+  "exile_frontier:foundry_keeper/frame_stoneworks_yard": [
+    "create:mechanical_saw"
+  ],
   "exile_frontier:foundry_keeper/frogport": [
     "create:package_frogport"
   ],
@@ -2099,6 +2193,42 @@
   ],
   "exile_frontier:hollow_star/foreman_core": [
     "exile_frontier:foreman_core"
+  ],
+  "exile_frontier:hollow_star/frame_cloning_vat": [
+    "create:content_observer"
+  ],
+  "exile_frontier:hollow_star/frame_ember_chimney": [
+    "minecraft:tinted_glass",
+    "minecraft:magma_block",
+    "minecraft:polished_basalt",
+    "exile_core:pyrrhium_dust"
+  ],
+  "exile_frontier:hollow_star/frame_escapement_mill": [
+    "exile_core:steel_bricks",
+    "minecraft:copper_block",
+    "minecraft:polished_blackstone",
+    "exile_frontier:raw_tensium"
+  ],
+  "exile_frontier:hollow_star/frame_prism_veil": [
+    "minecraft:calcite",
+    "minecraft:tinted_glass",
+    "minecraft:smooth_quartz",
+    "exile_core:prismium_dust"
+  ],
+  "exile_frontier:hollow_star/frame_rift_stabilizer": [
+    "minecraft:crying_obsidian"
+  ],
+  "exile_frontier:hollow_star/frame_starfire_temper": [
+    "exile_core:pyrrhium_coil",
+    "minecraft:smooth_quartz",
+    "minecraft:obsidian",
+    "minecraft:blaze_powder"
+  ],
+  "exile_frontier:hollow_star/frame_storm_ground": [
+    "exile_core:lead_glass",
+    "minecraft:iron_bars",
+    "minecraft:cut_copper",
+    "exile_frontier:fulgurium_wire"
   ],
   "exile_frontier:hollow_star/harrier_core": [
     "exile_frontier:harrier_core"
@@ -2290,6 +2420,9 @@
     "farmersdelight:honey_glazed_ham_block",
     "farmersdelight:shepherds_pie_block",
     "farmersdelight:rice_roll_medley_block"
+  ],
+  "exile_frontier:shards_and_steam/frame_fish_weir": [
+    "minecraft:oak_fence"
   ],
   "exile_frontier:shards_and_steam/graft": [
     "exile_core:bayberry_seed",
@@ -2574,6 +2707,31 @@
   "exile_frontier:slag_regent/foundry": [
     "tconstruct:foundry_controller"
   ],
+  "exile_frontier:slag_regent/frame_ballast_breaker": [
+    "exile_core:steel_bricks",
+    "minecraft:iron_bars",
+    "minecraft:blackstone",
+    "minecraft:basalt"
+  ],
+  "exile_frontier:slag_regent/frame_cinder_bath": [
+    "exile_core:bronze_bricks",
+    "minecraft:magma_block",
+    "minecraft:nether_bricks",
+    "minecraft:magma_cream"
+  ],
+  "exile_frontier:slag_regent/frame_evaporation_tower": [
+    "exile_core:electric_heater"
+  ],
+  "exile_frontier:slag_regent/frame_quartz_splitter": [
+    "exile_core:steel_bricks",
+    "minecraft:quartz_block",
+    "minecraft:polished_blackstone"
+  ],
+  "exile_frontier:slag_regent/frame_soul_winnower": [
+    "exile_core:steel_bricks",
+    "minecraft:nether_bricks",
+    "minecraft:soul_soil"
+  ],
   "exile_frontier:slag_regent/fuel_tank": [
     "railways:fuel_tank"
   ],
@@ -2788,6 +2946,15 @@
     "irons_artifice:flintlock",
     "irons_artifice:musket",
     "irons_artifice:bullet"
+  ],
+  "exile_frontier:tolling_ring/frame_bloomery": [
+    "exile_core:blast_furnace"
+  ],
+  "exile_frontier:tolling_ring/frame_kiln": [
+    "minecraft:bricks"
+  ],
+  "exile_frontier:tolling_ring/frame_spring_house": [
+    "exile_core:rain_cistern"
   ],
   "exile_frontier:tolling_ring/gauges": [
     "create:stressometer",
@@ -3170,6 +3337,21 @@
   "exile_frontier:warden/excavator": [
     "immersiveengineering:bucket_wheel"
   ],
+  "exile_frontier:warden/frame_field_gantry": [
+    "create:andesite_casing"
+  ],
+  "exile_frontier:warden/frame_gas_wash_plant": [
+    "minecraft:hopper"
+  ],
+  "exile_frontier:warden/frame_great_cauldron": [
+    "exile_core:cauldron"
+  ],
+  "exile_frontier:warden/frame_power_loom": [
+    "minecraft:string"
+  ],
+  "exile_frontier:warden/frame_trip_hammer_forge": [
+    "create:shaft"
+  ],
   "exile_frontier:warden/gimbal": [
     "exile_frontier:orrery_gimbal"
   ],
@@ -3320,6 +3502,30 @@
   ],
   "exile_frontier:wither/fluix": [
     "ae2:fluix_crystal"
+  ],
+  "exile_frontier:wither/frame_deep_bore": [
+    "create:mechanical_drill"
+  ],
+  "exile_frontier:wither/frame_grand_assembly": [
+    "create:mechanical_press"
+  ],
+  "exile_frontier:wither/frame_latex_works": [
+    "exile_core:cauldron"
+  ],
+  "exile_frontier:wither/frame_observatory": [
+    "minecraft:spyglass"
+  ],
+  "exile_frontier:wither/frame_relay_stripper": [
+    "exile_core:lead_glass",
+    "minecraft:copper_block",
+    "exile_core:steel_bricks",
+    "exile_core:timer_1s"
+  ],
+  "exile_frontier:wither/frame_soul_condenser": [
+    "minecraft:soul_sand",
+    "exile_core:lead_glass",
+    "minecraft:polished_blackstone",
+    "minecraft:ghast_tear"
   ],
   "exile_frontier:wither/growth": [
     "ae2:growth_accelerator"

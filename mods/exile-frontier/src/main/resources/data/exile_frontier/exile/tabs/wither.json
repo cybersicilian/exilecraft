@@ -62,7 +62,13 @@
     "exile_frontier:wither/mirror",
     "exile_frontier:wither/designator",
     "exile_frontier:wither/clean_room",
-    "exile_frontier:wither/smog_night"
+    "exile_frontier:wither/smog_night",
+    "exile_frontier:wither/frame_relay_stripper",
+    "exile_frontier:wither/frame_soul_condenser",
+    "exile_frontier:wither/frame_deep_bore",
+    "exile_frontier:wither/frame_observatory",
+    "exile_frontier:wither/frame_latex_works",
+    "exile_frontier:wither/frame_grand_assembly"
   ],
   "required": [
     "exile_frontier:wither/processor",

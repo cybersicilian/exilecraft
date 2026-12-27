@@ -223,6 +223,9 @@ public final class FormService {
         Optional<FormedMasterBlockEntity> found = FormedParts.master(level, pos);
         if (found.isPresent() && com.cybersicilian.exile_core.multiblock.panel.MachinePanels.opens(found.get(), pos, player, hand, stack))
             return ItemInteractionResult.SUCCESS;   // the control part's plate opens the machine panel (#2552)
+        // Remote clients lack the server's process table. Claim the click before a held block predicts placement.
+        if (level.isClientSide() && found.isPresent() && found.get().data().getBoolean(HandProcess.MARKER))
+            return ItemInteractionResult.SUCCESS;
         Optional<FormedBehaviour> behaviour = found.flatMap(m -> FormBehaviours.of(m.definition()));
         if (found.isEmpty() || behaviour.isEmpty()) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (level.isClientSide()) return ItemInteractionResult.SUCCESS;

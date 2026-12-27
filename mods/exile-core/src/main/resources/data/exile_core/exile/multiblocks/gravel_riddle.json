@@ -1,0 +1,65 @@
+{
+  "_comment": "Sift flint for knapping. Use 3 × Gravel on the Gravel Riddle to get 1 × Flint.",
+  "controller": "C",
+  "layers": [
+    [
+      "BBB"
+    ],
+    [
+      "SCS"
+    ]
+  ],
+  "keys": {
+    "B": "minecraft:cobblestone",
+    "S": [
+      "minecraft:oak_log",
+      "#minecraft:logs"
+    ],
+    "C": "minecraft:gravel"
+  },
+  "form": {
+    "parts": {
+      "C": "plate",
+      "S": "frame",
+      "B": "bed"
+    },
+    "control": {
+      "part": "plate",
+      "face": "south"
+    },
+    "process": {
+      "input": "minecraft:gravel",
+      "cost": 3,
+      "recovery": 40,
+      "output": "minecraft:flint",
+      "count": 1
+    },
+    "mechanism": "screen",
+    "model": "exile_core:formed/gravel_riddle",
+    "body": {
+      "scale": 1,
+      "at": [
+        8,
+        2,
+        8
+      ]
+    },
+    "signature": {
+      "part": "sieve",
+      "model": "exile_core:formed/gravel_riddle_sieve",
+      "pivot": [
+        8,
+        24,
+        8
+      ],
+      "axis": "x",
+      "motion": "slide",
+      "swing": 2,
+      "scale": 1
+    }
+  },
+  "upgrades": {
+    "slots": 4,
+    "act": 0
+  }
+}

@@ -1042,6 +1042,111 @@
         }
       ],
       "parent": "route_warden"
+    },
+    "frame_trip_hammer_forge": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "create:shaft",
+      "title": "Trip Hammer Forge",
+      "description": "Bring rotation into the shaft and set an anvil in front of the hearth. The hammer strikes the hot workpiece for you. Assemble the plan and strike the frame with a hammer.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:formed",
+          "match": "exile_core:trip_hammer_forge",
+          "say": "Form the Trip Hammer Forge"
+        }
+      ],
+      "recipe_items": [
+        "create:shaft"
+      ]
+    },
+    "frame_field_gantry": {
+      "pillar": "settle",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "create:andesite_casing",
+      "title": "Field Gantry",
+      "description": "Span a field with rails and stock the bin with seed. The carriage harvests and replants each row. Assemble the plan and strike the frame with a hammer.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:formed",
+          "match": "exile_core:field_gantry_*",
+          "say": "Form the Field Gantry"
+        }
+      ],
+      "recipe_items": [
+        "create:andesite_casing"
+      ]
+    },
+    "frame_power_loom": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:string",
+      "title": "Power Loom",
+      "description": "Drive the heddles by shaft to work cloth for advanced tailoring. Assemble the plan and strike the frame with a hammer.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:formed",
+          "match": "exile_core:power_loom",
+          "say": "Form the Power Loom"
+        }
+      ],
+      "recipe_items": [
+        "minecraft:string"
+      ]
+    },
+    "frame_great_cauldron": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:cauldron",
+      "title": "Great Cauldron",
+      "description": "Group the vats over a firebox to brew a whole expedition’s potions together. Assemble the plan and strike the frame with a hammer.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:formed",
+          "match": "exile_core:great_cauldron",
+          "say": "Form the Great Cauldron"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:cauldron"
+      ]
+    },
+    "frame_gas_wash_plant": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:hopper",
+      "title": "Gas Wash Plant",
+      "description": "Supply oxygen to the manifold, power the port and load ore into the drum to recover more metal. Assemble the plan and strike the frame with a hammer.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:formed",
+          "match": "exile_core:gas_wash_plant",
+          "say": "Form the Gas Wash Plant"
+        }
+      ],
+      "recipe_items": [
+        "minecraft:hopper"
+      ]
     }
   }
 }

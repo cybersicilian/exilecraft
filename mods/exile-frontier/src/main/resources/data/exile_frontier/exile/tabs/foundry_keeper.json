@@ -62,7 +62,12 @@
     "exile_frontier:foundry_keeper/gleaning",
     "exile_frontier:foundry_keeper/drowned_muster",
     "exile_frontier:foundry_keeper/wreckers",
-    "exile_frontier:foundry_keeper/excavator"
+    "exile_frontier:foundry_keeper/excavator",
+    "exile_frontier:foundry_keeper/frame_abattoir",
+    "exile_frontier:foundry_keeper/frame_lumber_factory",
+    "exile_frontier:foundry_keeper/frame_biogas_digester",
+    "exile_frontier:foundry_keeper/frame_machine_shop",
+    "exile_frontier:foundry_keeper/frame_stoneworks_yard"
   ],
   "required": [
     "exile_frontier:foundry_keeper/frogport",

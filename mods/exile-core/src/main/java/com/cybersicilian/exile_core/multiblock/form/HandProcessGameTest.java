@@ -1,0 +1,74 @@
+package com.cybersicilian.exile_core.multiblock.form;
+
+import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.api.MockPlayers;
+import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+/** Exercise the real strike, part dispatch, inventory, effects and recovery on a survival player. */
+@GameTestHolder(ExileCore.MODID)
+@PrefixGameTestTemplate(false)
+public final class HandProcessGameTest {
+    private HandProcessGameTest() {}
+
+    @GameTest(template = "empty", batch = "hand_process", timeoutTicks = 200)
+    public static void aStrokePaysOnce(GameTestHelper h) {
+        var level = h.getLevel();
+        var player = MockPlayers.join(h, "frame_hand");
+        try {
+            player.getInventory().selected = 8;
+            var goal = player.server.getAdvancements().get(ResourceLocation.parse("exile_core:landfall/frame_gravel_riddle"));
+            if (goal == null) throw new AssertionError("missing Gravel Riddle goal");
+            var credit = player.getAdvancements().getOrStartProgress(goal).getCriterion("c0");
+            if (credit == null) throw new AssertionError("missing work criterion");
+            int checked = 0;
+            for (var id : FormTable.INSTANCE.all().keySet()) {
+                if (!(FormBehaviours.of(id).orElse(null) instanceof HandProcess job)) continue;
+                var frame = FormGameTest.build(h, id, FormGameTest.hammer());
+                try {
+                    var at = h.absolutePos(frame.controller());
+                    var outcome = frame.hammer().isEmpty() ? FormService.strike(level, at, player, spec -> true)
+                            : FormService.strike(level, at, player, frame.hammer());
+                    h.assertTrue(outcome == FormService.Outcome.FORMED, id + " must form");
+                    var master = (FormedMasterBlockEntity) level.getBlockEntity(at);
+                    h.assertTrue(master != null && id.equals(master.definition()), id + " claimed by another frame");
+                    var stroke = h.absolutePos(frame.struck());
+                    var wrong = new ItemStack(Items.STICK);
+                    FormGameTest.useOn(level, stroke, player, wrong);
+                    h.assertTrue(wrong.getCount() == 1, id + " consumed the wrong material");
+                    var pay = new ItemStack(job.input(), job.cost() * 2);
+                    MachineSettings.set(master, MachineSettings.RUN, 1);
+                    FormGameTest.useOn(level, stroke, player, pay);
+                    h.assertTrue(pay.getCount() == job.cost() * 2, id + " consumed on hold");
+                    MachineSettings.set(master, MachineSettings.RUN, 0);
+                    boolean riddle = id.getPath().equals("gravel_riddle");
+                    if (riddle) h.assertFalse(credit.isDone(), "forming or refusing awarded work credit");
+                    int before = job.result() instanceof HandProcess.Product p ? player.getInventory().countItem(p.item()) : 0;
+                    FormGameTest.useOn(level, stroke, player, pay);
+                    h.assertTrue(pay.getCount() == job.cost(), id + " incorrect charge");
+                    if (riddle) h.assertTrue(credit.isDone(), "real work failed to award the action");
+                    FormGameTest.useOn(level, stroke, player, pay);
+                    h.assertTrue(pay.getCount() == job.cost(), id + " doubled during recovery");
+                    if (job.result() instanceof HandProcess.Product p)
+                        h.assertTrue(player.getInventory().countItem(p.item()) == before + p.count(), id + " wrong yield");
+                    if (job.result() instanceof HandProcess.Treatment t)
+                        h.assertTrue(player.removeEffect(t.effect()), id + " missing effect");
+                    checked++;
+                } finally {
+                    FormGameTest.clear(h, frame);
+                }
+            }
+            int expected = net.neoforged.fml.ModList.get().isLoaded("exile_frontier") ? 20 : 18;
+            h.assertTrue(checked >= expected, "missing hand processes, loaded " + checked);
+            h.succeed();
+        } finally {
+            MockPlayers.leave(player);
+        }
+    }
+}

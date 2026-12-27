@@ -1113,6 +1113,168 @@
       "after": [
         "route_landing"
       ]
+    },
+    "frame_escapement_mill": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_frontier:raw_tensium",
+      "title": "Escapement Mill",
+      "description": "Hammer the frame shown in the plan. Grind ore from the Stillwork for the top layer of the Starlit Lens. Use 2 × Raw Tensium on the Escapement Mill to get 1 × Tensium Dust.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:worked_frame",
+          "match": "exile_core:escapement_mill",
+          "say": "Work the Escapement Mill"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:steel_bricks",
+        "minecraft:copper_block",
+        "minecraft:polished_blackstone",
+        "exile_frontier:raw_tensium"
+      ]
+    },
+    "frame_ember_chimney": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:pyrrhium_dust",
+      "title": "Ember Chimney",
+      "description": "Hammer the frame shown in the plan. Turn Glassmelt heat into a burst of mining speed for the Prismium dig. Use 1 × Pyrrhium Dust on the Ember Chimney to gain Haste for 5 min.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:worked_frame",
+          "match": "exile_core:ember_chimney",
+          "say": "Work the Ember Chimney"
+        }
+      ],
+      "recipe_items": [
+        "minecraft:tinted_glass",
+        "minecraft:magma_block",
+        "minecraft:polished_basalt",
+        "exile_core:pyrrhium_dust"
+      ]
+    },
+    "frame_storm_ground": {
+      "pillar": "power",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_frontier:fulgurium_wire",
+      "title": "Storm Ground",
+      "description": "Hammer the frame shown in the plan. Ground spent spire wiring to recover the lower layer of the Starlit Lens. Use 6 × Fulgurium Wire on the Storm Ground to get 1 × Fulgurium Dust.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:worked_frame",
+          "match": "exile_core:storm_ground",
+          "say": "Work the Storm Ground"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:lead_glass",
+        "minecraft:iron_bars",
+        "minecraft:cut_copper",
+        "exile_frontier:fulgurium_wire"
+      ]
+    },
+    "frame_prism_veil": {
+      "pillar": "explore",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:prismium_dust",
+      "title": "Prism Veil",
+      "description": "Hammer the frame shown in the plan. Scout the Long Noon unseen. Stow visible armour first. Use 1 × Prismium Dust on the Prism Veil to gain Invisibility for 4 min.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:worked_frame",
+          "match": "exile_core:prism_veil",
+          "say": "Work the Prism Veil"
+        }
+      ],
+      "recipe_items": [
+        "minecraft:calcite",
+        "minecraft:tinted_glass",
+        "minecraft:smooth_quartz",
+        "exile_core:prismium_dust"
+      ]
+    },
+    "frame_starfire_temper": {
+      "pillar": "fight",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:blaze_powder",
+      "title": "Starfire Temper",
+      "description": "Hammer the frame shown in the plan. Prepare for the Hollow Star’s close passes with Pyrrhium heat. Use 4 × Blaze Powder on the Starfire Temper to gain Strength for 150 s.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:worked_frame",
+          "match": "exile_core:starfire_temper",
+          "say": "Work the Starfire Temper"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:pyrrhium_coil",
+        "minecraft:smooth_quartz",
+        "minecraft:obsidian",
+        "minecraft:blaze_powder"
+      ]
+    },
+    "frame_cloning_vat": {
+      "pillar": "settle",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "create:content_observer",
+      "title": "Cloning Vat",
+      "description": "Supply a genome sample at the reader and keep the growth chamber clear to raise a creature far from its habitat. Assemble the plan and strike the frame with a hammer.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:formed",
+          "match": "exile_core:cloning_vat",
+          "say": "Form the Cloning Vat"
+        }
+      ],
+      "recipe_items": [
+        "create:content_observer"
+      ]
+    },
+    "frame_rift_stabilizer": {
+      "pillar": "explore",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:crying_obsidian",
+      "title": "Rift Stabilizer",
+      "description": "Anchor a rift on its iron footing. Once the frame stands, use the stabilizer to open a path to the Reaches. Assemble the plan and strike the frame with a hammer.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:formed",
+          "match": "exile_frontier:rift_stabilizer",
+          "say": "Form the Rift Stabilizer"
+        }
+      ],
+      "recipe_items": [
+        "minecraft:crying_obsidian"
+      ]
     }
   }
 }

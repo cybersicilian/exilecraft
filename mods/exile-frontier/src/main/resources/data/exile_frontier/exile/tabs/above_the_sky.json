@@ -67,7 +67,14 @@
     "exile_frontier:above_the_sky/extreme_table",
     "exile_frontier:above_the_sky/chaos_guardian",
     "exile_frontier:above_the_sky/starwatch_wakes",
-    "exile_frontier:above_the_sky/selenarch"
+    "exile_frontier:above_the_sky/selenarch",
+    "exile_frontier:above_the_sky/frame_vacuum_freezer",
+    "exile_frontier:above_the_sky/frame_daylight_breeder",
+    "exile_frontier:above_the_sky/frame_fusion_reactor",
+    "exile_frontier:above_the_sky/frame_teleporter_pad",
+    "exile_frontier:above_the_sky/frame_dissolving_plant",
+    "exile_frontier:above_the_sky/frame_reclaimer",
+    "exile_frontier:above_the_sky/frame_sintering_furnace"
   ],
   "required": [
     "exile_frontier:above_the_sky/rocket",

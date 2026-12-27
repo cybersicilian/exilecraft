@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.GrowRoom;
 import com.cybersicilian.exile.rules.multiblock.BlockMatcher;
 import com.cybersicilian.exile.rules.multiblock.MultiblockPattern;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.alchemy.AlchemistCauldronBlockEntity;
 import com.cybersicilian.exile_core.api.MockPlayers;
 import com.cybersicilian.exile_core.multiblock.MultiblockTable;
 import com.cybersicilian.exile_core.multiblock.form.FormRegistry;
@@ -24,7 +25,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.FarmBlock;
-import net.minecraft.world.level.block.LayeredCauldronBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
@@ -86,10 +86,11 @@ public final class GreenhouseLadderGameTest {
             if (!(level.getBlockEntity(controller) instanceof FormedMasterBlockEntity master)) throw new AssertionError("no master at the stove");
 
             BlockPos cistern = GreenhouseParts.cell(master, GreenhouseParts.CISTERN).orElseThrow(() -> new AssertionError("no cistern"));
-            level.setBlockAndUpdate(cistern, Blocks.WATER_CAULDRON.defaultBlockState().setValue(LayeredCauldronBlock.LEVEL, 3));
+            if (!(level.getBlockEntity(cistern) instanceof AlchemistCauldronBlockEntity vat)) throw new AssertionError("missing pack cistern");
+            h.assertTrue(vat.fillWater(), "the cistern takes plain water");
             h.assertTrue(GreenhouseParts.water(master, level) == 1, "the cistern wets the dry farmland");
             h.assertTrue(level.getBlockState(soil).getValue(FarmBlock.MOISTURE) == FarmBlock.MAX_MOISTURE, "the bed is wet");
-            h.assertTrue(level.getBlockState(cistern).getValue(LayeredCauldronBlock.LEVEL) == 2, "the wetting drew a level from the cistern");
+            h.assertTrue(vat.waterLevels() == 2, "the wetting drew a level from the cistern");
 
             EnumSet<GrowRoom.Test> lit = EnumSet.of(GrowRoom.Test.LIT);
             h.assertFalse(GrowRooms.judge(level, crop, lit).passes(), "no grow light, no LIT");

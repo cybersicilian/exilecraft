@@ -35,9 +35,13 @@
       "minecraft:iron_block"
     ],
     "H": [
+      "exile_core:oak_chest",
+      "#c:chests/wooden",
       "minecraft:barrel"
     ],
     "O": [
+      "exile_core:oak_chest",
+      "#c:chests/wooden",
       "minecraft:barrel"
     ],
     "D": [

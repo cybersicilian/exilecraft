@@ -1054,6 +1054,146 @@
         }
       ],
       "parent": "route_dragon"
+    },
+    "frame_descent_rig": {
+      "pillar": "survive",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:phantom_membrane",
+      "title": "Descent Rig",
+      "description": "Hammer the frame shown in the plan. Rig a slow descent before the Dragon throws you from a tower. Use 1 × Phantom Membrane on the Descent Rig to gain Slow Falling for 3 min.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:worked_frame",
+          "match": "exile_core:descent_rig",
+          "say": "Work the Descent Rig"
+        }
+      ],
+      "recipe_items": [
+        "minecraft:end_stone",
+        "minecraft:iron_bars",
+        "exile_core:lead_bricks",
+        "minecraft:phantom_membrane"
+      ]
+    },
+    "frame_horizon_scope": {
+      "pillar": "explore",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:golden_carrot",
+      "title": "Horizon Scope",
+      "description": "Hammer the frame shown in the plan. See through the dark while searching the End towers. Use 2 × Golden Carrot on the Horizon Scope to gain Night Vision for 6 min.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:worked_frame",
+          "match": "exile_core:horizon_scope",
+          "say": "Work the Horizon Scope"
+        }
+      ],
+      "recipe_items": [
+        "minecraft:end_stone",
+        "minecraft:quartz_block",
+        "exile_core:lead_glass",
+        "minecraft:golden_carrot"
+      ]
+    },
+    "frame_pearl_recovery": {
+      "pillar": "move",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:ender_eye",
+      "title": "Pearl Recovery",
+      "description": "Hammer the frame shown in the plan. Recover pearls from spare Eyes after opening the portal. Keep them for jumps between ledges. Use 1 × Ender Eye on the Pearl Recovery to get 1 × Ender Pearl.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:worked_frame",
+          "match": "exile_core:pearl_recovery",
+          "say": "Work the Pearl Recovery"
+        }
+      ],
+      "recipe_items": [
+        "minecraft:end_stone",
+        "minecraft:glass",
+        "minecraft:obsidian",
+        "minecraft:ender_eye"
+      ]
+    },
+    "frame_charge_retort": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:fire_charge",
+      "title": "Charge Retort",
+      "description": "Hammer the frame shown in the plan. Recover blaze powder from surplus fire charges for Eyes of Ender. Use 3 × Fire Charge on the Charge Retort to get 1 × Blaze Powder.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:worked_frame",
+          "match": "exile_core:charge_retort",
+          "say": "Work the Charge Retort"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:lead_glass",
+        "exile_core:lead_bricks",
+        "minecraft:obsidian",
+        "minecraft:fire_charge"
+      ]
+    },
+    "frame_void_anchor": {
+      "pillar": "fight",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:obsidian",
+      "title": "Void Anchor",
+      "description": "Hammer the frame shown in the plan. Brace for the Dragon’s blows while tearing down the caged crystals. Use 4 × Obsidian on the Void Anchor to gain Resistance for 2 min.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:worked_frame",
+          "match": "exile_core:void_anchor",
+          "say": "Work the Void Anchor"
+        }
+      ],
+      "recipe_items": [
+        "minecraft:end_stone",
+        "minecraft:iron_block",
+        "minecraft:obsidian"
+      ]
+    },
+    "frame_rbmk": {
+      "pillar": "power",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "hbm:rbmk_console",
+      "title": "RBMK Reactor",
+      "description": "Build the column grid around the console. Plan cooling and rod control before loading fuel for steam and isotope production. Assemble the plan and strike the frame with a hammer.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:formed",
+          "match": "hbm:rbmk_*",
+          "say": "Form the RBMK Reactor"
+        }
+      ],
+      "recipe_items": [
+        "hbm:rbmk_console"
+      ]
     }
   }
 }

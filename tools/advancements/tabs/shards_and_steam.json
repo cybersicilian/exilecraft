@@ -2603,6 +2603,27 @@
         "route_hearts",
         "route_steam"
       ]
+    },
+    "frame_fish_weir": {
+      "pillar": "survive",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:oak_fence",
+      "title": "Fish Weir",
+      "description": "Set a V of stakes in a river with the basket downstream to catch fish for the curing chamber. Assemble the plan and strike the frame with a hammer.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:formed",
+          "match": "exile_core:fish_weir",
+          "say": "Form the Fish Weir"
+        }
+      ],
+      "recipe_items": [
+        "minecraft:oak_fence"
+      ]
     }
   }
 }

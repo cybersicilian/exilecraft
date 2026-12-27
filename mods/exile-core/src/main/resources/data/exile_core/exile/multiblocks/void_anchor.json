@@ -1,0 +1,76 @@
+{
+  "_comment": "Brace for the Dragon’s blows while tearing down the caged crystals. Use 4 × Obsidian on the Void Anchor to gain Resistance for 2 min.",
+  "controller": "C",
+  "layers": [
+    [
+      "B B B",
+      "BBBBB",
+      "BBCBB"
+    ],
+    [
+      "S S S",
+      "B   B",
+      "     "
+    ],
+    [
+      "S B S",
+      "     ",
+      "     "
+    ],
+    [
+      "  B  ",
+      "     ",
+      "     "
+    ]
+  ],
+  "keys": {
+    "B": "minecraft:obsidian",
+    "S": "minecraft:iron_block",
+    "C": "minecraft:end_stone"
+  },
+  "form": {
+    "parts": {
+      "C": "plate",
+      "S": "frame",
+      "B": "bed"
+    },
+    "control": {
+      "part": "plate",
+      "face": "south"
+    },
+    "process": {
+      "input": "minecraft:obsidian",
+      "cost": 4,
+      "recovery": 120,
+      "effect": "minecraft:resistance",
+      "seconds": 120
+    },
+    "mechanism": "press",
+    "model": "exile_core:formed/void_anchor",
+    "body": {
+      "scale": 1.6667,
+      "at": [
+        8,
+        32,
+        -8
+      ]
+    },
+    "signature": {
+      "part": "ram",
+      "model": "exile_core:formed/void_anchor_ram",
+      "pivot": [
+        8,
+        24,
+        -8
+      ],
+      "axis": "y",
+      "motion": "slide",
+      "swing": 4,
+      "scale": 1
+    }
+  },
+  "upgrades": {
+    "slots": 4,
+    "act": 8
+  }
+}

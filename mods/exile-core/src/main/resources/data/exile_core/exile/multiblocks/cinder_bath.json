@@ -1,0 +1,70 @@
+{
+  "_comment": "Take a fire ward before crossing the lava sea. Use 2 × Magma Cream on the Cinder Bath to gain Fire Resistance for 3 min.",
+  "controller": "C",
+  "layers": [
+    [
+      "SSS",
+      "BBB",
+      "BCB"
+    ],
+    [
+      "B B",
+      "B B",
+      "   "
+    ],
+    [
+      "S S",
+      "   ",
+      "   "
+    ]
+  ],
+  "keys": {
+    "B": "minecraft:nether_bricks",
+    "S": "minecraft:magma_block",
+    "C": "exile_core:bronze_bricks"
+  },
+  "form": {
+    "parts": {
+      "C": "plate",
+      "S": "frame",
+      "B": "bed"
+    },
+    "control": {
+      "part": "plate",
+      "face": "south"
+    },
+    "process": {
+      "input": "minecraft:magma_cream",
+      "cost": 2,
+      "recovery": 90,
+      "effect": "minecraft:fire_resistance",
+      "seconds": 180
+    },
+    "mechanism": "basin",
+    "model": "exile_core:formed/cinder_bath",
+    "body": {
+      "scale": 1,
+      "at": [
+        8,
+        24,
+        -8
+      ]
+    },
+    "signature": {
+      "part": "paddle",
+      "model": "exile_core:formed/cinder_bath_paddle",
+      "pivot": [
+        8,
+        24,
+        -8
+      ],
+      "axis": "y",
+      "motion": "spin",
+      "scale": 1
+    }
+  },
+  "upgrades": {
+    "slots": 4,
+    "act": 5
+  }
+}

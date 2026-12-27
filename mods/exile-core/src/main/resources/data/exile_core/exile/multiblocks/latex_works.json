@@ -25,12 +25,23 @@
       "minecraft:bricks"
     ],
     "C": [
+      "exile_core:cauldron",
       "minecraft:cauldron",
       "minecraft:water_cauldron"
     ],
     "W": "create:fluid_tank",
-    "I": "minecraft:barrel",
-    "O": "minecraft:barrel",
+    "I": [
+      "exile_core:oak_chest",
+      "#c:chests/wooden",
+      "minecraft:hopper",
+      "minecraft:barrel"
+    ],
+    "O": [
+      "exile_core:oak_chest",
+      "#c:chests/wooden",
+      "minecraft:hopper",
+      "minecraft:barrel"
+    ],
     "R": [
       "minecraft:oak_fence",
       "#minecraft:wooden_fences"

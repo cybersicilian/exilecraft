@@ -107,7 +107,8 @@
     "exile_frontier:shards_and_steam/ward_apothecary",
     "exile_frontier:shards_and_steam/ward_perimeter",
     "exile_frontier:shards_and_steam/ward_patrol",
-    "exile_frontier:shards_and_steam/ward_return"
+    "exile_frontier:shards_and_steam/ward_return",
+    "exile_frontier:shards_and_steam/frame_fish_weir"
   ],
   "required": [
     "exile_frontier:shards_and_steam/steam",

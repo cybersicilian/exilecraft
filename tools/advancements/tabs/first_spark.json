@@ -2391,6 +2391,96 @@
         "route_shrine",
         "route_monument"
       ]
+    },
+    "frame_pulp_beater": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:bamboo",
+      "title": "Pulp Beater",
+      "description": "Hammer the frame shown in the plan. Beat bamboo into sheets for the first printer, even far from cane. Use 6 × Bamboo on the Pulp Beater to get 3 × Paper.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:worked_frame",
+          "match": "exile_core:pulp_beater",
+          "say": "Work the Pulp Beater"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:bronze_bricks",
+        "minecraft:oak_log",
+        "minecraft:bricks",
+        "minecraft:bamboo"
+      ]
+    },
+    "frame_glazing_lehr": {
+      "pillar": "build",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:glass_pane",
+      "title": "Glazing Lehr",
+      "description": "Hammer the frame shown in the plan. Recast spare window panes into whole blocks for greenhouse walls. Use 16 × Glass Pane on the Glazing Lehr to get 4 × Glass.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:worked_frame",
+          "match": "exile_core:glazing_lehr",
+          "say": "Work the Glazing Lehr"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:bronze_bricks",
+        "minecraft:glass",
+        "minecraft:bricks",
+        "minecraft:glass_pane"
+      ]
+    },
+    "frame_milking_parlour": {
+      "pillar": "survive",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:bucket",
+      "title": "Milking Parlour",
+      "description": "Pen dairy animals by the parlour. Leave empty containers in the rack for the kitchen’s milk supply. Assemble the plan and strike the frame with a hammer.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:formed",
+          "match": "exile_core:milking_parlour",
+          "say": "Form the Milking Parlour"
+        }
+      ],
+      "recipe_items": [
+        "minecraft:bucket"
+      ]
+    },
+    "frame_greenhouse": {
+      "pillar": "settle",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:glass",
+      "title": "Greenhouse",
+      "description": "Enclose the beds against frost and fill the cistern with plain water to irrigate dry farmland. Assemble the plan and strike the frame with a hammer.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:formed",
+          "match": "exile_core:greenhouse_*",
+          "say": "Form the Greenhouse"
+        }
+      ],
+      "recipe_items": [
+        "minecraft:glass"
+      ]
     }
   }
 }

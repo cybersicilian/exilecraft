@@ -2708,6 +2708,29 @@
       "after": [
         "route_sow"
       ]
+    },
+    "frame_gravel_riddle": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:gravel",
+      "title": "Gravel Riddle",
+      "description": "Lay three cobblestones in a row. Put a log above each end and gravel above the centre. Strike with a hammer. Sift flint for knapping. Use 3 × Gravel on the Gravel Riddle to get 1 × Flint.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:worked_frame",
+          "match": "exile_core:gravel_riddle",
+          "say": "Work the Gravel Riddle"
+        }
+      ],
+      "recipe_items": [
+        "minecraft:gravel",
+        "minecraft:oak_log",
+        "minecraft:cobblestone"
+      ]
     }
   }
 }

@@ -1185,6 +1185,121 @@
         }
       ],
       "parent": "route_lens"
+    },
+    "frame_ballast_breaker": {
+      "pillar": "move",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:basalt",
+      "title": "Ballast Breaker",
+      "description": "Hammer the frame shown in the plan. Break Nether basalt into gravel to bed the railway. Use 3 × Basalt on the Ballast Breaker to get 3 × Gravel.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:worked_frame",
+          "match": "exile_core:ballast_breaker",
+          "say": "Work the Ballast Breaker"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:steel_bricks",
+        "minecraft:iron_bars",
+        "minecraft:blackstone",
+        "minecraft:basalt"
+      ]
+    },
+    "frame_soul_winnower": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:soul_soil",
+      "title": "Soul Winnower",
+      "description": "Hammer the frame shown in the plan. Winnow soul soil for a bubble lift or the Wither frame. Use 3 × Soul Soil on the Soul Winnower to get 2 × Soul Sand.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:worked_frame",
+          "match": "exile_core:soul_winnower",
+          "say": "Work the Soul Winnower"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:steel_bricks",
+        "minecraft:nether_bricks",
+        "minecraft:soul_soil"
+      ]
+    },
+    "frame_cinder_bath": {
+      "pillar": "survive",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:magma_cream",
+      "title": "Cinder Bath",
+      "description": "Hammer the frame shown in the plan. Take a fire ward before crossing the lava sea. Use 2 × Magma Cream on the Cinder Bath to gain Fire Resistance for 3 min.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:worked_frame",
+          "match": "exile_core:cinder_bath",
+          "say": "Work the Cinder Bath"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:bronze_bricks",
+        "minecraft:magma_block",
+        "minecraft:nether_bricks",
+        "minecraft:magma_cream"
+      ]
+    },
+    "frame_quartz_splitter": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:quartz_block",
+      "title": "Quartz Splitter",
+      "description": "Hammer the frame shown in the plan. Split surplus masonry for loose quartz to feed the silicon line. Use 1 × Quartz Block on the Quartz Splitter to get 2 × Quartz.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:worked_frame",
+          "match": "exile_core:quartz_splitter",
+          "say": "Work the Quartz Splitter"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:steel_bricks",
+        "minecraft:quartz_block",
+        "minecraft:polished_blackstone"
+      ]
+    },
+    "frame_evaporation_tower": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:electric_heater",
+      "title": "Evaporation Tower",
+      "description": "Heat brine under glass to collect salt and lithium dust. Leave the cap accessible for collection. Assemble the plan and strike the frame with a hammer.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:formed",
+          "match": "exile_core:evaporation_tower_*",
+          "say": "Form the Evaporation Tower"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:electric_heater"
+      ]
     }
   }
 }

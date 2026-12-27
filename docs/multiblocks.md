@@ -10,6 +10,49 @@ Status: **decided** by Ian's card, 2026-12-05 (`docs/progression/design-calls-mu
 form step; the five ladder top tiers plus the built kiln and the bloomery; the Engineer's Hammer as the forming tool;
 the trip-hammer forge first.
 
+## Multiblocks by act
+
+Count each native formed family once when it enters progression. Variations with a shared
+`form.group` (sizes, mirrored layouts and reactor grids) share one place. The minimum for
+act *a* is **2 + ⌈a / 2⌉**, including Landfall at zero. Other technology mods and unformed
+buildings add to what players can use.
+
+| Act | Minimum | Formed families | New hand-fed machines |
+| --- | ---: | ---: | --- |
+| 0 | 2 | 2 | Gravel Riddle |
+| 1 | 3 | 3 | — |
+| 2 | 3 | 3 | — |
+| 3 | 4 | 4 | Pulp Beater, Glazing Lehr |
+| 4 | 4 | 5 | — |
+| 5 | 5 | 5 | Ballast Breaker, Soul Winnower, Cinder Bath, Quartz Splitter |
+| 6 | 5 | 5 | — |
+| 7 | 6 | 6 | Relay Stripper, Soul Condenser |
+| 8 | 6 | 6 | Descent Rig, Horizon Scope, Pearl Recovery, Charge Retort, Void Anchor |
+| 9 | 7 | 7 | Vacuum Freezer |
+| 10 | 7 | 7 | Escapement Mill, Ember Chimney, Storm Ground, Prism Veil, Starfire Temper |
+
+The act Ledger describes each machine’s job. On Landfall, put a log, gravel and a second
+log on a row of three cobblestones. Strike with any forming hammer. Use three gravel on the
+formed riddle for one flint. From Act 1, use the multiblock plan to see the layout.
+Open a control plate with an empty hand to see the cost, result and recovery gauge.
+
+Each hand-fed frame has one `form.process` in its multiblock JSON. Use its `input` with
+at least `cost` in the main hand. A stroke pays out `count` of `output` or grants `effect`
+for `seconds`. The machine then recovers for `recovery` ticks modified by work speed.
+Existing Run/Hold, signal settings, upgrade slots and output records apply. A successful
+stroke earns `exile_core:worked_frame` credit for the operator. The new goals wait for the
+act root and are optional. Material dependencies still determine when a frame can be used.
+The two Lens machines reclaim or grind dust. The Starfire alloy and clean-room steps remain.
+
+Edit the pattern and mechanism in the definition, then run
+`python3 tools/multiblocks/hand_models.py` to regenerate the body and moving part.
+Add the objective in `tools/advancements/tabs` and run `python3 tools/advancements/gen.py`.
+Verify with `python3 -B tools/advancements/test_act_multiblocks.py`,
+`python3 -B tools/multiblocks/hand_models.py --check` and
+`python3 -B tools/multiblocks/look_check.py --check`. The server test is
+`HandProcessGameTest`. [#3716](https://github.com/cybersicilian/exilecraft/issues/3716)
+tracks the combined pack check.
+
 ## What the pack has today
 
 | Framework | Where | What it does | What it lacks |

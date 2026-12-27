@@ -16,6 +16,7 @@ public final class FormBehaviours {
     }
 
     public static Optional<FormedBehaviour> of(ResourceLocation definition) {
-        return Optional.ofNullable(BY_DEFINITION.get(definition));
+        FormedBehaviour registered = BY_DEFINITION.get(definition);
+        return registered != null ? Optional.of(registered) : FormTable.INSTANCE.process(definition);
     }
 }

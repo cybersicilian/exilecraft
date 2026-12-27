@@ -101,7 +101,11 @@
     "exile_frontier:first_spark/receiving_dock",
     "exile_frontier:first_spark/night_counter",
     "exile_frontier:first_spark/mobile_store",
-    "exile_frontier:first_spark/field_service"
+    "exile_frontier:first_spark/field_service",
+    "exile_frontier:first_spark/frame_pulp_beater",
+    "exile_frontier:first_spark/frame_glazing_lehr",
+    "exile_frontier:first_spark/frame_milking_parlour",
+    "exile_frontier:first_spark/frame_greenhouse"
   ],
   "required": [
     "exile_frontier:first_spark/overhead",

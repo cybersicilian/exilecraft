@@ -20,6 +20,8 @@
       "exile_core:bench_vise"
     ],
     "T": [
+      "exile_core:oak_barrel",
+      "#c:barrels/wooden",
       "minecraft:barrel",
       "minecraft:crafting_table"
     ],

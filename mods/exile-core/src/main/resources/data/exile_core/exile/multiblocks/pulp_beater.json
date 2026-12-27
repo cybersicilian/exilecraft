@@ -1,0 +1,63 @@
+{
+  "_comment": "Beat bamboo into sheets for the first printer, even far from cane. Use 6 × Bamboo on the Pulp Beater to get 3 × Paper.",
+  "controller": "C",
+  "layers": [
+    [
+      "BBB",
+      "BBB"
+    ],
+    [
+      "SSS",
+      " C "
+    ]
+  ],
+  "keys": {
+    "B": "minecraft:bricks",
+    "S": "minecraft:oak_log",
+    "C": "exile_core:bronze_bricks"
+  },
+  "form": {
+    "parts": {
+      "C": "plate",
+      "S": "frame",
+      "B": "bed"
+    },
+    "control": {
+      "part": "plate",
+      "face": "south"
+    },
+    "process": {
+      "input": "minecraft:bamboo",
+      "cost": 6,
+      "recovery": 70,
+      "output": "minecraft:paper",
+      "count": 3
+    },
+    "mechanism": "drum",
+    "model": "exile_core:formed/pulp_beater",
+    "body": {
+      "scale": 1,
+      "at": [
+        8,
+        5.5,
+        0
+      ]
+    },
+    "signature": {
+      "part": "drum",
+      "model": "exile_core:formed/pulp_beater_drum",
+      "pivot": [
+        8,
+        24,
+        -8
+      ],
+      "axis": "x",
+      "motion": "spin",
+      "scale": 1
+    }
+  },
+  "upgrades": {
+    "slots": 4,
+    "act": 3
+  }
+}

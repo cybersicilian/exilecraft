@@ -1,0 +1,85 @@
+{
+  "_comment": "Turn Glassmelt heat into a burst of mining speed for the Prismium dig. Use 1 × Pyrrhium Dust on the Ember Chimney to gain Haste for 5 min.",
+  "controller": "C",
+  "layers": [
+    [
+      "BBBBB",
+      "BBBBB",
+      "BBBBB",
+      "BBCBB"
+    ],
+    [
+      "BSBSB",
+      "B   B",
+      "BS SB",
+      "     "
+    ],
+    [
+      " BSB ",
+      " B B ",
+      " BSB ",
+      "     "
+    ],
+    [
+      "  S  ",
+      " S S ",
+      "  S  ",
+      "     "
+    ],
+    [
+      "  B  ",
+      " B B ",
+      "  B  ",
+      "     "
+    ]
+  ],
+  "keys": {
+    "B": "minecraft:polished_basalt",
+    "S": "minecraft:magma_block",
+    "C": "minecraft:tinted_glass"
+  },
+  "form": {
+    "parts": {
+      "C": "plate",
+      "S": "frame",
+      "B": "bed"
+    },
+    "control": {
+      "part": "plate",
+      "face": "south"
+    },
+    "process": {
+      "input": "exile_core:pyrrhium_dust",
+      "cost": 1,
+      "recovery": 140,
+      "effect": "minecraft:haste",
+      "seconds": 300
+    },
+    "mechanism": "flue",
+    "model": "exile_core:formed/ember_chimney",
+    "body": {
+      "scale": 1.6667,
+      "at": [
+        8,
+        40,
+        -16
+      ]
+    },
+    "signature": {
+      "part": "fan",
+      "model": "exile_core:formed/ember_chimney_fan",
+      "pivot": [
+        8,
+        24,
+        -8
+      ],
+      "axis": "z",
+      "motion": "spin",
+      "scale": 1
+    }
+  },
+  "upgrades": {
+    "slots": 4,
+    "act": 10
+  }
+}

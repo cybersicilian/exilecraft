@@ -56,7 +56,14 @@
     "exile_frontier:hollow_star/last_muster",
     "exile_frontier:hollow_star/echoes",
     "exile_frontier:hollow_star/archon",
-    "exile_frontier:hollow_star/recurrence"
+    "exile_frontier:hollow_star/recurrence",
+    "exile_frontier:hollow_star/frame_escapement_mill",
+    "exile_frontier:hollow_star/frame_ember_chimney",
+    "exile_frontier:hollow_star/frame_storm_ground",
+    "exile_frontier:hollow_star/frame_prism_veil",
+    "exile_frontier:hollow_star/frame_starfire_temper",
+    "exile_frontier:hollow_star/frame_cloning_vat",
+    "exile_frontier:hollow_star/frame_rift_stabilizer"
   ],
   "required": [
     "exile_frontier:hollow_star/lens",

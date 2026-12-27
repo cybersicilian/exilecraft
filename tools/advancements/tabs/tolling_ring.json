@@ -2625,6 +2625,69 @@
       "after": [
         "route_arms"
       ]
+    },
+    "frame_kiln": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:bricks",
+      "title": "Built Kiln",
+      "description": "Fire pottery in a brick chamber. Leave the hatch accessible for loading and the firebox clear for fuel. Assemble the plan and strike the frame with a hammer.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:formed",
+          "match": "exile_core:kiln_*",
+          "say": "Form the Built Kiln"
+        }
+      ],
+      "recipe_items": [
+        "minecraft:bricks"
+      ]
+    },
+    "frame_bloomery": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:blast_furnace",
+      "title": "Bloomery",
+      "description": "Build a shaft above the hearth for iron. Feed the top and pump the bellows at the foot. Assemble the plan and strike the frame with a hammer.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:formed",
+          "match": "exile_core:bloomery_*",
+          "say": "Form the Bloomery"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:blast_furnace"
+      ]
+    },
+    "frame_spring_house": {
+      "pillar": "settle",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:rain_cistern",
+      "title": "Spring House",
+      "description": "Roof a rain cistern to supply the settlement between storms. Humid ground gives a steadier supply. Assemble the plan and strike the frame with a hammer.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:formed",
+          "match": "exile_core:spring_house",
+          "say": "Form the Spring House"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:rain_cistern"
+      ]
     }
   }
 }
