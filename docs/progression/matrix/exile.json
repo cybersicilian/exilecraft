@@ -158,7 +158,7 @@
           "leaf": "A rule that shapes the others."},
         "finite": {"name": "Finite world", "pillar": "explore", "act": 0,
           "root": "A world rule.",
-          "role": "No infinite fluid, ore or mob farm before Act 7: every source runs dry, so the player has to move and trade.",
+          "role": "No infinite fluid, ore or mob farm before Act 7: every source runs dry, so the player has to move and trade. Fresh tracks and wheat let a player rest the salt licks for one depleted species in its region without accelerating recovery (#3341).",
           "leaf": "A rule that shapes the others."},
         "home": {"name": "Rooms and home score", "pillar": "settle", "act": 0,
           "role": "One room rule (enclosed, lit, furnished) and a home score that towns, residents and comfort read.",
@@ -263,7 +263,7 @@
       "name": "Exile Commons",
       "subsystems": {
         "towns": {"name": "Settlements and townspeople", "pillar": "settle", "act": 1,
-          "role": "Towns with needs, moods and jobs grow from the rooms players build; townspeople are the pack's villagers. A generated town's Town Ledger stands in a Town Hall room of its own, beside its hall.",
+          "role": "Towns with needs, moods and jobs grow from the rooms players build; townspeople are the pack's villagers. A generated town's Town Ledger stands in a Town Hall room of its own, beside its hall. A carrier can select one order at the named recipient, store a partial load and collect the quoted wage on completion (#3091).",
           "takes": [
             {"from": "exile_core:home", "via": "hook", "what": "rooms"},
             {"from": "exile_core:stockpiles", "via": "hook", "what": "the town's stores"},
@@ -312,7 +312,7 @@
           ]},
         "foundry": {"name": "The Sunken Foundry and the Descent", "pillar": "explore", "act": 0,
           "root": "Built at world creation; the Wake Hall is spawn.",
-          "role": "The dungeon at the world's centre: spawn, the labyrinth, and the Descent, the one way down: it lands in the Undergarden, whose floor leads to the Nether (#1573, #1574)."},
+          "role": "The dungeon at the world's centre: spawn, the labyrinth, and the Descent, the one way down: it lands in the Undergarden, whose floor leads to the Nether (#1573, #1574). A sleeper can leave a bare blade or one fibre with the Caretaker for a later arrival (#3337)."},
         "biomes": {"name": "Frontier biomes", "pillar": "explore", "act": 0,
           "role": "Story biomes placed into the overworld's biome map: the Verdigris Wilds' boulders are patina copper, the pack's source of verdigris.",
           "takes": [

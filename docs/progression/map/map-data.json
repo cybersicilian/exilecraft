@@ -5400,7 +5400,7 @@
    "name": "Finite world",
    "pillar": "explore",
    "act": 0,
-   "role": "No infinite fluid, ore or mob farm before Act 7: every source runs dry, so the player has to move and trade.",
+   "role": "No infinite fluid, ore or mob farm before Act 7: every source runs dry, so the player has to move and trade. Fresh tracks and wheat let a player rest the salt licks for one depleted species in its region without accelerating recovery (#3341).",
    "gap": "",
    "takes": [],
    "feeds": [
@@ -8232,7 +8232,7 @@
    "name": "The Sunken Foundry and the Descent",
    "pillar": "explore",
    "act": 0,
-   "role": "The dungeon at the world's centre: spawn, the labyrinth, and the Descent, the one way down: it lands in the Undergarden, whose floor leads to the Nether (#1573, #1574).",
+   "role": "The dungeon at the world's centre: spawn, the labyrinth, and the Descent, the one way down: it lands in the Undergarden, whose floor leads to the Nether (#1573, #1574). A sleeper can leave a bare blade or one fibre with the Caretaker for a later arrival (#3337).",
    "gap": "",
    "takes": [],
    "feeds": [
@@ -16819,7 +16819,7 @@
    "name": "Fermented fuels: ethanol, plant oil, biodiesel; wood chips; canister",
    "pillar": "make",
    "act": 1,
-   "role": "Liquid fuel from the farm: ferment crops to ethanol under a basin lid, press plant oil and mix the two into biodiesel (Act 1), and carry it in the one portable canister; at Act 7 biodiesel is the refinery's renewable feed.",
+   "role": "Press seeds for plant oil in Act 1. In Act 2 ferment a crop with bone meal under a basin lid for ethanol, then mix it with plant oil for biodiesel. The canister carries all three. Biodiesel feeds the refinery in Act 7.",
    "gap": "",
    "takes": [
     {
@@ -17565,7 +17565,7 @@
    "name": "Settlements and townspeople",
    "pillar": "settle",
    "act": 1,
-   "role": "Towns with needs, moods and jobs grow from the rooms players build; townspeople are the pack's villagers. A generated town's Town Ledger stands in a Town Hall room of its own, beside its hall.",
+   "role": "Towns with needs, moods and jobs grow from the rooms players build; townspeople are the pack's villagers. A generated town's Town Ledger stands in a Town Hall room of its own, beside its hall. A carrier can select one order at the named recipient, store a partial load and collect the quoted wage on completion (#3091).",
    "gap": "",
    "takes": [
     {
@@ -23462,7 +23462,7 @@
    "name": "Liquid-fuel burner, bulk fermenter",
    "pillar": "power",
    "act": 3,
-   "role": "The one liquid-fuel heater (Act 3): it burns ethanol, plant oil or biodiesel to heat a basin or boiler.",
+   "role": "Burn ethanol, plant oil or biodiesel to heat a basin or boiler. The bulk fermenter doubles the ethanol yield for the same crop, bone meal and 400 recipe ticks.",
    "gap": "",
    "takes": [
     {
@@ -33562,9 +33562,9 @@
    "mods": 265
   },
   "ledger": {
-   "rows": 27076,
+   "rows": 27079,
    "byChange": {
-    "keep": 13918,
+    "keep": 13921,
     "loot": 525,
     "cut": 5629,
     "hide": 2651,
@@ -33578,7 +33578,7 @@
    },
    "byActChange": {
     "1": {
-     "keep": 2811,
+     "keep": 2812,
      "merge": 236,
      "recipe": 440,
      "hide": 459,
@@ -33647,7 +33647,7 @@
     },
     "0": {
      "hide": 1166,
-     "keep": 4069,
+     "keep": 4071,
      "merge": 477,
      "loot": 53,
      "cut": 26,
@@ -33809,7 +33809,7 @@
     },
     "create-core": {
      "0": 164,
-     "1": 320,
+     "1": 321,
      "4": 108,
      "2": 105,
      "5": 32,
@@ -33930,7 +33930,7 @@
     },
     "gear": {
      "1": 324,
-     "0": 344,
+     "0": 345,
      "4": 167,
      "8": 99,
      "6": 58,
@@ -34028,7 +34028,7 @@
      "10": 5
     },
     "nature": {
-     "0": 638,
+     "0": 639,
      "4": 79,
      "1": 185,
      "8": 226,

@@ -17854,3 +17854,24 @@ These are design decisions, not claims that the art or wiring has shipped. Keep 
 ## Escapement collision exceptions (#3547, 2026-12-20)
 
 The lock clips intentionally cross the anchors behind the hood into the wheel. The lock and the floor-solved `kneel_*`, `hobble_*`, `brace_*`, and `crutch_*` clips remain collision todos: the floor solve prevents the automatic unclip pass from safely changing those poses. This defers their reported overlaps for manual review; it does not establish that every overlap is visually acceptable. Other Escapement clips remain errors and must be reposed.
+## Spares, grazing and freight (2026-12-26)
+
+- **Leave a spare, #3337.** Keep the solo route. A late arrival can benefit from another player's actual
+  knapping or gathering. The Caretaker saves one intact stack of size one per kind. A visible question
+  and a deliberate choice keep a conversation from moving a held item by accident.
+- **Rest one herd, #3341.** Crouch and use a salt lick with both hands empty to read the tracks. If the
+  sign is fresh and that herd is thinning or scarce, repeat with wheat in the main hand. A successful
+  offer costs one wheat. It spends that species' signs in the region and suspends salt attraction there
+  for 24,000 game ticks. Other herds, hunting, ordinary movement and the population model keep running.
+  A pause gives hunters a reason to move on without letting them buy new animals.
+- **Settle the load shown, #3091.** A single order gets a direct action. With several orders, show each
+  separately. Show units that fit, any balance and the final wage. A changed quote requires a fresh
+  selection. Debit only goods actually stored. Hold all pay until the last receipt for that order.
+- **Shared rule.** The player, conversation, speaker and displayed choice identify a one-use offer.
+  Closing the page or replacing it retires the controls. An old packet cannot take a new offer.
+  A receipt after success has no transfer under the same key.
+
+On the next requested build, run TalkOffersGameTest, WakeSparesGameTest, SaltRestGameTest and
+CarryReceiptGameTest. In Survival, race two players for one named blade and rejoin. Compare two species
+at adjacent licks across the region boundary and the expiry tick. Then fill the receiving store partway,
+deliver from two distinct contracts, reload and finish one. Recheck the quantity left and the copper paid.

@@ -24,6 +24,15 @@ Ledger: `mechanic:exile_tinkers:act0_first_hour` and the binding rows in `docs/p
 | 14 | Drying rack, tanning | a stick, a cordage, two planks; a raw hide and two bark strips | Stump, free 2x2: stick and cordage over two planks of a wood make that wood's **drying rack**. A raw hide with two bark strips is a **barked hide**; hung on the rack it dries to **leather** (about 8 minutes; sun, wind and a fire below speed it, rain on an open rack stops it). A raw hide hung bare dries to three rawhide strips. Meat dries to jerky, herbs for tea |
 | 15 | Fire, clay, storage | bow drill (sticks and cordage); clay from riverbanks | Campfire, then clay forming and a pit kiln: **crocks and jars** for food |
 
+## A late arrival at the Hall
+
+Ask the Caretaker about spares. An icon on the question shows what another player left. Open it with an
+empty main hand to take one item in the selected slot. If nobody has left anything, use steps 2–4 above.
+To leave something, hold a bare blade or plant fibre in your main hand and choose the matching offer.
+The Caretaker keeps one of each. Three fibres make one cordage. Two cordage make a binding.
+The Wake Log and personal stores stay yours. A receipt ends the exchange, so open the question again to
+make another transfer. A changed offer takes nothing. See #3337 for the shared Survival test.
+
 ## The three bindings
 
 All tier 0, no stats (bindings carry none in Tinkers 3.12), each with a trait that does something:
