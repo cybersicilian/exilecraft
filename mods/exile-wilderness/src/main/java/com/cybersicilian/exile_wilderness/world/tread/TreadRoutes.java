@@ -7,6 +7,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.TreeMap;
+import java.util.Set;
+import java.util.TreeSet;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -23,6 +25,7 @@ public final class TreadRoutes extends SavedData {
     private final Map<Long, String> stations = new TreeMap<>();
     private final Map<String, BitSet> installed = new TreeMap<>();
     private final Map<String, BlockPos[]> signs = new TreeMap<>();
+    private final Set<String> caravans = new TreeSet<>();
     public record Road(BlockPos from, BlockPos to, List<BlockPos> points) {}
 
     public List<Road> roads() { return List.copyOf(routes.values()); }
@@ -64,6 +67,12 @@ public final class TreadRoutes extends SavedData {
         BlockPos[] pair = signs.computeIfAbsent(key(road.from(), road.to()), ignored -> new BlockPos[2]);
         int index = first ? 0 : 1;
         if (pair[index] == null) { pair[index] = pos.immutable(); setDirty(); }
+    }
+
+    public boolean hasCaravan(Road road) { return caravans.contains(key(road.from(), road.to())); }
+
+    public void markCaravan(Road road) {
+        if (caravans.add(key(road.from(), road.to()))) setDirty();
     }
 
     /** Canonical endpoint ordering makes discovery order and reload immaterial. */
@@ -122,6 +131,7 @@ public final class TreadRoutes extends SavedData {
             entry.putLong("to", road.to().asLong());
             BitSet done = installed.get(key(road.from(), road.to()));
             if (done != null) entry.putByteArray("installed", done.toByteArray());
+            entry.putBoolean("caravan", hasCaravan(road));
             BlockPos[] pair = signs.get(key(road.from(), road.to()));
             if (pair != null) {
                 if (pair[0] != null) entry.putLong("signA", pair[0].asLong());
@@ -157,6 +167,7 @@ public final class TreadRoutes extends SavedData {
                 String routeKey = key(from, to);
                 if (result.routes.containsKey(routeKey)) {
                     result.installed.put(routeKey, BitSet.valueOf(entry.getByteArray("installed")));
+                    if (entry.getBoolean("caravan")) result.caravans.add(routeKey);
                     if (entry.contains("signA") || entry.contains("signB")) {
                         BlockPos[] pair = new BlockPos[2];
                         if (entry.contains("signA")) pair[0] = BlockPos.of(entry.getLong("signA"));

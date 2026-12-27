@@ -43,6 +43,7 @@ public final class FloorRouteGameTest {
         h.assertFalse(routes.putBetween(stationB, stationA, path.reversed()), "station pair is idempotent");
         TreadRoutes.Road road = routes.roads().stream().filter(r -> r.from().equals(stationA)).findFirst().orElseThrow();
         routes.markInstalled(road, 1);
+        routes.markCaravan(road);
         routes.rememberSign(road, true, a.north());
         routes.rememberSign(road, true, a.south());
         TreadRoutes restored = TreadRoutes.load(routes.save(new CompoundTag(), h.getLevel().registryAccess()),
@@ -54,6 +55,7 @@ public final class FloorRouteGameTest {
         TreadRoutes.Road savedRoad = restored.roads().stream().filter(r -> r.from().equals(stationA)).findFirst().orElseThrow();
         h.assertTrue(restored.installed(savedRoad, 1) && !restored.installed(savedRoad, 0), "placement bits survive reload");
         h.assertTrue(restored.sign(savedRoad, true).orElseThrow().equals(a.north()), "sign identity survives reload");
+        h.assertTrue(restored.hasCaravan(savedRoad), "caravan identity survives reload");
         h.succeed();
     }
 }

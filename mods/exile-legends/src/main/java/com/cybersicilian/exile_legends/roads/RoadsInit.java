@@ -25,6 +25,11 @@ public final class RoadsInit {
             () -> EntityType.Builder.<TravelerEntity>of(TravelerEntity::new, MobCategory.MISC)
                     .sized(0.6F, 1.95F).clientTrackingRange(10).build(ExileLegends.MOD_ID + ":wayfarer"));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<TreadTrader>> TREAD_TRADER =
+            net.neoforged.fml.ModList.get().isLoaded("exile_wilderness") ? ENTITIES.register("tread_trader",
+                    () -> EntityType.Builder.<TreadTrader>of(TreadTrader::new, MobCategory.MISC)
+                            .sized(0.6F, 1.95F).clientTrackingRange(10).build(ExileLegends.MOD_ID + ":tread_trader")) : null;
+
     private RoadsInit() {
     }
 
@@ -33,6 +38,7 @@ public final class RoadsInit {
         modBus.addListener((EntityAttributeCreationEvent e) -> {
             e.put(PEDDLER.get(), TravelerEntity.createAttributes().build());
             e.put(WAYFARER.get(), TravelerEntity.createAttributes().build());
+            if (TREAD_TRADER != null) e.put(TREAD_TRADER.get(), TravelerEntity.createAttributes().build());
         });
         IEventBus game = NeoForge.EVENT_BUS;
         game.addListener((AddReloadListenerEvent e) -> e.addListener(RoadGoods.INSTANCE));
@@ -41,7 +47,10 @@ public final class RoadsInit {
         game.addListener(MerchantCircuits::onJoin);
         game.addListener(CaravanRoads::onServerTick);   // the economy database's caravans as carters (#2212)
         game.addListener(CaravanRoads::onJoin);
-        if (net.neoforged.fml.ModList.get().isLoaded("exile_wilderness")) game.addListener(TreadCharts::onLevelTick);
+        if (net.neoforged.fml.ModList.get().isLoaded("exile_wilderness")) {
+            game.addListener(TreadCharts::onLevelTick);
+            game.addListener(TreadCaravans::onLevelTick);
+        }
         HoldUp.init();                                  // Highway Robbery's hold-ups (#1501)
         RoadAgent.init();                               // its Road Agent branch and unlocks (#1501)
         // Doing Time's Cellmate: the next cell passes on one of the realm's rumours (#1501).

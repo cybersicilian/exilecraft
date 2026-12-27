@@ -4,6 +4,7 @@ import com.cybersicilian.exile_wilderness.world.sea.Fathom;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 import java.util.WeakHashMap;
@@ -17,19 +18,21 @@ public final class TreadPlanner {
     private static final int APPROACH = 20, VERTICAL = 64, MARGIN = 20, BUDGET = 30000;
     private static final int PER_TICK = 100, RETRY = 200, MAX_DISTANCE = 512;
     private static final Map<ServerLevel, Job> JOBS = new WeakHashMap<>();
+    private static final Map<ServerLevel, Map<String, Long>> RETRIES = new WeakHashMap<>();
     private TreadPlanner() {}
 
-    public static void onServerStopped() { JOBS.clear(); }
+    public static void onServerStopped() { JOBS.clear(); RETRIES.clear(); }
 
     public static void onLevelTick(LevelTickEvent.Post event) {
         if (!(event.getLevel() instanceof ServerLevel level) || !level.dimension().equals(Fathom.LEVEL)) return;
-        if (level.players().isEmpty()) { JOBS.remove(level); return; }
+        if (level.players().isEmpty()) { JOBS.remove(level); RETRIES.remove(level); return; }
         Job job = JOBS.get(level);
         if (job != null) {
             Optional<FloorRoute.Result> done = job.search.step(PER_TICK);
             if (done.isPresent()) {
                 JOBS.remove(level);
-                if (done.get().status() == FloorRoute.Status.FOUND) publish(level, job, done.get().points());
+                if (done.get().status() != FloorRoute.Status.FOUND || !publish(level, job, done.get().points()))
+                    defer(level, job.a, job.b);
             }
             return;
         }
@@ -40,12 +43,16 @@ public final class TreadPlanner {
                     double dx = player.getX() - p.getX(), dz = player.getZ() - p.getZ();
                     return dx * dx + dz * dz;
                 }).min().orElse(Double.MAX_VALUE))).limit(64).toList();
+        Map<String, Long> retries = RETRIES.computeIfAbsent(level, ignored -> new HashMap<>());
+        retries.values().removeIf(until -> until <= level.getGameTime());
         List<Pair> edges = new ArrayList<>();
         for (int i = 0; i < stations.size(); i++) for (int j = i + 1; j < stations.size(); j++) {
             BlockPos a = stations.get(i), b = stations.get(j);
             double dx = a.getX() - b.getX(), dz = a.getZ() - b.getZ();
             double distance = dx * dx + dz * dz;
-            if (distance <= MAX_DISTANCE * MAX_DISTANCE) edges.add(new Pair(a, b, distance));
+            if (distance <= MAX_DISTANCE * MAX_DISTANCE
+                    && (!retries.containsKey(TreadRoutes.key(a, b)) || ledger.route(a, b).isPresent()))
+                edges.add(new Pair(a, b, distance));
         }
         edges.sort(Comparator.comparingDouble(Pair::distance).thenComparing(p -> TreadRoutes.key(p.a, p.b)));
         int[] groups = new int[stations.size()];
@@ -64,7 +71,14 @@ public final class TreadPlanner {
         if (candidates.isEmpty()) return;
         // Rotate failed or unavailable pairs so one blocked pair cannot starve the rest.
         Pair pair = candidates.get((int) Math.floorMod(level.getGameTime() / RETRY, candidates.size()));
-        begin(level, pair.a, pair.b).ifPresent(j -> JOBS.put(level, j));
+        Optional<Job> started = begin(level, pair.a, pair.b);
+        if (started.isPresent()) JOBS.put(level, started.get());
+        else defer(level, pair.a, pair.b);
+    }
+
+    private static void defer(ServerLevel level, BlockPos a, BlockPos b) {
+        RETRIES.computeIfAbsent(level, ignored -> new HashMap<>())
+                .put(TreadRoutes.key(a, b), level.getGameTime() + 1200);
     }
 
     private static boolean join(int[] groups, int a, int b) {
@@ -106,15 +120,15 @@ public final class TreadPlanner {
     }
 
     /** Chunks and obstacles can change while searching: check every edge again immediately before recording. */
-    private static void publish(ServerLevel level, Job job, List<FloorRoute.Point> path) {
-        if (path.size() < 2) return;
+    private static boolean publish(ServerLevel level, Job job, List<FloorRoute.Point> path) {
+        if (path.size() < 2) return false;
         List<BlockPos> points = new ArrayList<>(path.size());
         FloorRoute.Point previous = path.get(0);
         for (FloorRoute.Point p : path) {
-            if (job.floor.check(previous, p) != FloorRoute.Cell.OPEN) return;
+            if (job.floor.check(previous, p) != FloorRoute.Cell.OPEN) return false;
             points.add(new BlockPos(p.x(), p.y(), p.z()));
             previous = p;
         }
-        TreadRoutes.get(level).putBetween(job.a, job.b, points);
+        return TreadRoutes.get(level).putBetween(job.a, job.b, points);
     }
 }
