@@ -307,11 +307,11 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-27 13:43 MST** · codex-mcp-client · `h-5b35fa` — Published paired Nightly 0.1.0-alpha.20261227.2 from d23d29704. **Next:** For #3707 verify the active SHA with admin status when available and check a signed-in join.
 - **2026-12-27 13:38 MST** · codex-mcp-client · `h-09eaad` — c594a2d367 and e0956b7ac6 cover freight, half loads, tracks, Delve recall and returning a fork. **Next:** #3705 on the next requested build.
 - **2026-12-27 12:52 MST** · codex-mcp-client · `h-89c208` — All 36 loading clues now use character evidence. **Next:** No Gradle build or game boot requested.
 - **2026-12-27 12:44 MST** · codex-mcp-client · `h-f957e3` — Wake Hall checks busy and occupied pods, then uses safe floor for overflow. **Next:** Run WakeArrivalGameTest on next requested build (#3337) and verify signed-in play (#3707).
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-27 12:44 MST** · codex-mcp-client · `h-349b35` — Published signed Exilecraft launcher 1.1.2 build 103. **Next:** Clean-machine and signed-in gameplay checks remain under #3703.
 <!-- /composite:deltas -->
 
