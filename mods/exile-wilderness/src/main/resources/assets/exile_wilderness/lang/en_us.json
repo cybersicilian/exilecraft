@@ -1,4 +1,8 @@
 {
+  "block.exile_wilderness.hold_shell": "Living Hold Shell",
+  "block.exile_wilderness.hold_frame": "Hold Growth Frame",
+  "block.exile_wilderness.lamp_polyp": "Lamp Polyp",
+  "block.exile_wilderness.dead_lamp_polyp": "Dead Lamp Polyp",
   "block.exile_wilderness.redwood_log": "Redwood Log",
   "block.exile_wilderness.stripped_redwood_log": "Stripped Redwood Log",
   "block.exile_wilderness.redwood_wood": "Redwood Wood",

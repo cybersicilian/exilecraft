@@ -150,9 +150,13 @@ Dimstair). The bestiary's Abyssal Chasm entries now list the Fathom's zones as h
 **Stand-ins.** Hold shell is calcite and smooth quartz, lamp polyps are froglights, and the Deep Ones' stone falls
 back to blackstone without Alex's Caves. Their own blocks, with the growing-on-a-frame verb, are #3617.
 
+### Living shell and lamps (#3674, 2026-12-27)
+
+Hold shell and lamp polyps are implemented in `block/hold`. Salvage shell and polyps at Holds or lamp gardens; craft growth frames from wooden rods, place shell and frames in water, and wet shell grows into adjacent wet frames one cell at a time. A polyp on shell matures underwater; feed it kelp to advance a stage, and harvest a mature one for a new polyp while its parent regrows. Light rises with its age. Dead Holds retain holes and have dark dead polyps; the waystation ceiling lamp is dry. The truth table and generated 16 px resource graph have offline checks; compilation, growth, frame loss, lighting, drops, fluid behavior and visual appearance remain unverified in a game under #3674.
+
 ### Shell and polyp implementation notes (#3674, 2026-12-21)
 
-No new blocks or art have been implemented. `SeaLineBlock` is a vertical hanging crop: it requires support above,
+At the time of this earlier investigation, no new blocks or art had been implemented. `SeaLineBlock` is a vertical hanging crop: it requires support above,
 increments age in place under tagged salt water, and harvests back to age zero. It does not grow a solid wall along
 a planned frame. Its salt-water biome tag currently contains ocean and beach tags, not the Fathom biomes; adding a
 Fathom crop requires explicitly supporting those waters without accidentally changing oyster or kelp behavior.

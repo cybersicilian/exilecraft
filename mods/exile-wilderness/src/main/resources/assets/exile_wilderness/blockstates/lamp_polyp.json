@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "age=0": {
+      "model": "exile_wilderness:block/lamp_polyp_0"
+    },
+    "age=1": {
+      "model": "exile_wilderness:block/lamp_polyp_1"
+    },
+    "age=2": {
+      "model": "exile_wilderness:block/lamp_polyp_2"
+    },
+    "age=3": {
+      "model": "exile_wilderness:block/lamp_polyp_3"
+    }
+  }
+}

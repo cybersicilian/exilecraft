@@ -198,10 +198,10 @@ PLACES = [
     ("tread_waystation", "abyssal_plain", 14, 5, False, [
         ("minecraft:dried_kelp", 8, 3, 8), (i("manganese_nodule"), 7, 2, 6), ("minecraft:sea_pickle", 6, 2, 5),
         ("minecraft:prismarine_crystals", 5, 2, 5), ("minecraft:glow_ink_sac", 4, 1, 3), ("minecraft:nautilus_shell", 3, 1, 2),
-        ("minecraft:pearlescent_froglight", 2, 1, 2)]),
+        (i("lamp_polyp"), 2, 1, 2)]),
     ("lamp_garden", "abyssal_plain", 10, 4, False, [
-        ("minecraft:sea_pickle", 8, 3, 8), ("minecraft:pearlescent_froglight", 6, 1, 3), ("minecraft:glow_ink_sac", 5, 1, 3),
-        ("minecraft:bone_meal", 5, 2, 6), ("minecraft:calcite", 4, 2, 6), ("minecraft:verdant_froglight", 3, 1, 2)]),
+        ("minecraft:sea_pickle", 8, 3, 8), (i("lamp_polyp"), 6, 1, 3), ("minecraft:glow_ink_sac", 5, 1, 3),
+        ("minecraft:bone_meal", 5, 2, 6), (i("hold_shell"), 4, 2, 6), (i("lamp_polyp"), 3, 1, 2)]),
     ("dead_hold", "abyssal_plain", 22, 8, False, [
         ("minecraft:prismarine_crystals", 7, 3, 8), ("minecraft:nautilus_shell", 6, 1, 3), ("minecraft:glow_ink_sac", 5, 2, 4),
         (i("manganese_nodule"), 5, 3, 8), ("minecraft:sponge", 4, 1, 2), ("minecraft:turtle_scute", 3, 1, 2),
