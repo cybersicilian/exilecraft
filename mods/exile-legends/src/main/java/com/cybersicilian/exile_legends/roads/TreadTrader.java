@@ -31,7 +31,6 @@ public final class TreadTrader extends TravelerEntity {
 
     void bind(TreadRoutes.Road road) { from = road.from(); to = road.to(); waypoint = 0; }
     @Override protected void registerGoals() {} // movement is constrained to validated floor points
-    @Override public boolean canBreatheUnderwater() { return true; }
     @Override public boolean isPushedByFluid() { return false; }
 
     @Override protected void customServerAiStep() {
