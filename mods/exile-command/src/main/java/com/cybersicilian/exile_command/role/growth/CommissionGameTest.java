@@ -32,16 +32,20 @@ public final class CommissionGameTest {
 
     @GameTest(template = "empty", timeoutTicks = 20)
     public static void theStoresDressTheBuilding(GameTestHelper h) {
-        Map<ResourceLocation, Long> stock = Map.of(mc("bricks"), 300L, mc("spruce_log"), 40L, mc("oak_planks"), 70L, mc("wheat"), 500L);
+        Map<ResourceLocation, Long> stock = Map.of(mc("bricks"), 300L, mc("spruce_log"), 40L, mc("oak_planks"), 70L, mc("wheat"), 500L,
+                mc("blue_stained_glass_pane"), 8L);
         List<Commission.Family> families = Dressing.families(stock);
         h.assertTrue(families.stream().anyMatch(f -> f.id().equals("minecraft:spruce") && f.wood() && f.units() == 160),
                 "forty spruce logs should count as 160 of the spruce family: " + families);
-        String roles = Dressing.roles(Commission.dress(families));
+        String roles = Dressing.roles(Commission.dress(families), stock);
         h.assertTrue(roles.contains("wall=minecraft:bricks"), "the commonest masonry should wall it: " + roles);
         h.assertTrue(roles.contains("frame=minecraft:spruce_log") && roles.contains("pitch=minecraft:spruce_stairs"),
                 "the commonest wood should frame and roof it: " + roles);
         h.assertTrue(roles.contains("floor=minecraft:oak_planks"), "the second wood should floor it: " + roles);
-        h.assertTrue(Dressing.roles(Commission.dress(Dressing.families(Map.of()))).isEmpty(), "empty stores keep the tradition's own dress");
+        h.assertTrue(roles.contains("pane=minecraft:blue_stained_glass_pane"), "use the stocked pane: " + roles);
+        String empty = Dressing.roles(Commission.dress(Dressing.families(Map.of())), Map.of());
+        h.assertTrue(empty.startsWith("pane=") && !empty.contains(","),
+                "empty stores supply only the fallback pane and keep the traditional materials: " + empty);
         h.succeed();
     }
 
