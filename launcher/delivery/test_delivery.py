@@ -9,6 +9,7 @@ import secrets
 import subprocess
 import sys
 
+from cloud import launcher_notes
 from publish import Publisher, bundle, encode, CHANNELS
 
 ROOT = Path(__file__).resolve().parent
@@ -50,7 +51,20 @@ def worker(path,mode,server=""):
                         build=1 if value==b"PK-first" else 2
                         digest=key.split("/")[1]
                         meta=f"Exilecraft/1 {build} {digest} {digest} "+("x"*86)+"=="
-                        publisher.call("PUT",key,value,headers={"X-Launcher-Update":meta})
+                        def changes(n):
+                            return launcher_notes(dict(build=n,version=f"1.2.{n}",entries=[
+                                dict(name=f"Launcher 1.2.{n}",items=[f"Fix {n} <tag> & café"],archive="private-archive")]))
+                        headers={"X-Launcher-Update":meta}
+                        bad=headers|{"X-Release-Notes":changes(build+1)}
+                        assert publisher.session.put(publisher.endpoint+key,data=value,headers=bad).status_code==400
+                        assert f"Build {build}" not in anon.get(url+"/").text
+                        headers["X-Release-Notes"]=changes(build)
+                        publisher.call("PUT",key,value,headers=headers)
+                        publisher.call("PUT",key,value,headers=headers)
+                        visible=anon.get(url+"/download").text
+                        assert f"Launcher 1.2.{build} · Build {build}" in visible.split("</header>")[1].split("</div>")[0]
+                        assert visible.count(f"Fix {build} &lt;tag&gt; &amp; café")==1
+                        assert digest not in visible and "private-archive" not in visible
                         assert reader.call("GET","updates/latest").decode()==meta
                         assert reader.call("GET","updates/"+digest)==value
                         assert anon.get(reader.endpoint+"updates/latest").status_code==401
@@ -76,14 +90,13 @@ def worker(path,mode,server=""):
                     assert public.status_code==200 and "127.0.0.1" in public.text
                     assert "x"*32 not in public.text and read not in public.text
                     assert anon.get(url+"/download").text==public.text
-                    release=json.loads((ROOT.parent/"changes.json").read_text())
                     for html,prefix in ((public.text,"/download"),(page.text,"/get/"+"x"*32)):
                         for target in ("requirements","changelog"):
                             assert f'href="#{target}"' in html and html.count(f'id="{target}"')==1
                         assert f'href="{prefix}/Exilecraft-Player.zip"' in html
                         assert "16 GB" in html and "Java 21" in html and "8 GB" in html
-                        assert f"Launcher {release['version']} · Build {release['build']}" in html
-                        assert "Nightly · 0.1.0-alpha.20261227.2" in html
+                        assert "Launcher 1.2.2 · Build 2" in html and "Nightly · " not in html
+                        assert "Launcher 1.2.1 · Build 1" in html.split("<details>")[1]
                     assert anon.get(url+"/copy.js").status_code==200
                     assert anon.get(url+"/download/Exilecraft-Operator.zip").status_code==404
                     assert anon.get(url+"/",headers={"Host":"unrelated.example"}).status_code==404
@@ -186,12 +199,34 @@ def check(tmp, admin, player, classes):
     nightly = upload(admin,tmp,"3","nightly",extra=b"revised",body=b"y"*70000)
     assert nightly["payload_bytes"]==70000
     assert all(player.pointer(c)["manifest"]==r["manifest"] for c,r in zip(CHANNELS,[base,beta,nightly]))
+    def page():
+        return anon.session.get(endpoint+"/download").text
+    public=page()
+    if 'id="changelog"' in public:
+        # Simulate the original publisher, which sent only a digest and predecessor.
+        admin.call("PUT","channels/beta",encode(dict(manifest=base["manifest"],expected=beta["manifest"])))
+        assert "Beta · 0.1.0" in page().split("<details>")[0] and "contains 5 pack files" in page()
+        admin.switch("beta",beta["manifest"],base["manifest"])
+    admin.public_notes=["Town hall <doors> & windows"]
     admin.switch("stable",beta["manifest"],base["manifest"])
+    admin.public_notes=[]
+    if 'id="changelog"' in public:
+        promoted=page()
+        assert "Stable · 0.2.0" in promoted.split("<details>")[0]
+        assert "Town hall &lt;doors&gt; &amp; windows" in promoted
+        assert "Updated 2 configuration files." in promoted
+        assert base["manifest"] not in promoted and "config/test" not in promoted
     assert admin.session.put(admin.endpoint+"channels/stable",data=encode(dict(
         manifest=nightly["manifest"],expected=base["manifest"]))).status_code==409
+    if 'id="changelog"' in public:
+        assert page()==promoted
     assert player.pointer("stable")["versionId"]=="0.2.0"
     assert admin.rollback("stable")==base["manifest"]
     assert player.pointer("stable")["versionId"]=="0.1.0"
+    if 'id="changelog"' in public:
+        restored=page()
+        assert "Stable · 0.1.0" in restored.split("<details>")[0]
+        assert "Restored this release." in restored and "Stable · 0.2.0" in restored.split("<details>")[1]
     # Exercise multiple concurrent batches, including a separate large file.
     multi=tmp/"parallel.mrpack"
     with ZipFile(tmp/"test.mrpack") as old, ZipFile(multi,"w") as out:
@@ -260,6 +295,9 @@ def paired_check(tmp):
         assert player.session.get(player.endpoint+"host/"+ptr["file"]).status_code==401
         assert set(player.pointer("nightly"))=={"manifest","previous","versionId"}
         before=admin.pointer("nightly")
+        public=player.session.get(player.endpoint.removesuffix("/v1/")+"/download").text
+        assert public.count("First release with")==2 and "Nightly · 0.3.0" in public
+        assert ptr["sha256"] not in public and "Paired preview" not in public
         for changed,code in [({"expectedHost":None},409),({"host":None},400),
                              ({"host":dict(sha256="c"*64,size=1,parts=["f"*64])},400)]:
             payload=dict(manifest=build.digest,expected=build.digest,host=before["host"],expectedHost=ptr["sha256"])

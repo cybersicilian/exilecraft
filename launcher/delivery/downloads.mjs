@@ -1,3 +1,4 @@
+import {releaseSections} from "./releases.mjs";
 import {secret} from "./friends.mjs";
 
 const builds = [
@@ -13,7 +14,7 @@ const native = name => builds.some(([file])=>file===name);
 
 const art = new Map([["exilecraft_title.jpg","image/jpeg"],["exilecraft_logo.png","image/png"]]);
 
-function page(base,host) {
+function page(base,host,releases) {
   const rows=builds.map(([file,title,note])=>
     `<a href="${base}/${file}"><div><b>${title}</b><small>${note}</small></div><span aria-hidden="true">↓</span></a>`).join("");
   const join=host ? `<section><div><small>Multiplayer server</small><b id="address">${host}</b></div>
@@ -40,12 +41,14 @@ a,summary{color:#ffda99;text-underline-offset:4px}nav a,summary{padding:9px 0;fo
 article{font-size:15px;color:#d9e6ef;border-top:1px solid #416079;margin-top:26px;scroll-margin-top:18px}
 h2,h3,dt{color:#f6f1df}h2{font-size:21px;margin:18px 0 12px}h3,dt{font-size:15px;font-weight:650}
 dl{display:grid;grid-template-columns:auto 1fr;gap:12px 18px;margin:0}dd{margin:0}
-time{font-size:14px;color:#ffda99}h3{margin:12px 0 3px;overflow-wrap:anywhere}
+#versions{text-align:center;font-weight:600;font-size:14px;overflow-wrap:anywhere;margin-top:8px}
+time{display:block;margin-bottom:5px;font-size:13px;color:#ffda99}h3{margin:12px 0 3px;overflow-wrap:anywhere}
 ul{margin:0;padding-left:19px}li+li{margin-top:4px}li::marker{color:#eec582}
 details{margin-top:9px}summary{cursor:pointer}summary:hover,a:hover{text-decoration:underline}
 @media(max-width:400px){dl{display:block}dd{margin-bottom:12px}}</style>
 <main><h1><img src="${base}/exilecraft_logo.png" alt="Exilecraft"></h1>
 <header>MINECRAFT JAVA EDITION · 1.21.1</header>
+<div id="versions">${releases.summary}</div>
 <p>Java is included for Windows and Mac. The launcher checks for updates on startup.</p>
 <nav aria-label="On this page"><a href="#requirements">System requirements</a><a href="#changelog">Changelog</a></nav>
 ${rows}${join}
@@ -63,23 +66,7 @@ These builds have no verified publisher signature. macOS or Windows may flag the
 </article>
 <article id="changelog">
 <h2>Changelog</h2>
-<time datetime="2026-12-27">December 27, 2026</time>
-<h3>Nightly · 0.1.0-alpha.20261227.2</h3>
-<ul>
-<li>Builders can now sell a half load of construction supplies.</li>
-<li>Revisit a Delve to see your past discoveries alongside shared findings.</li>
-<li>Loading tips favor things you haven’t discovered yet.</li>
-<li>When all wake pods are full, new arrivals can wake safely in the hall.</li>
-</ul>
-<h3>Launcher 1.1.2 · Build 103</h3>
-See the modpack version before installing and next to each installed instance. Your custom names and worlds stay in place.
-<details><summary>Earlier releases</summary>
-<h3>Launcher 1.1.1</h3>Exilecraft appears in your Multiplayer list. You can rename or remove it.
-<h3>Nightly · 0.1.0-alpha.20261227</h3>The first paired alpha brought matching client and server builds.
-<h3>Launcher 1.1.0</h3>The launcher checks for signed updates on startup and keeps release notes available offline.
-<h3>Modpack 0.1.0 · Preview 1</h3>Each Nightly build keeps its own worlds and settings.
-<h3>Launcher 1.0.0</h3>Install through Minecraft Launcher or Prism and roll back to a saved instance.
-</details>
+${releases.log}
 </article></main></html>`;
 }
 
@@ -103,7 +90,8 @@ export async function download(request,env,link,name,key) {
   const head=request.method==="HEAD";
   if (direct && name==="copy.js") return new Response(head ? null : copyScript,
     {headers:{...headers,"Content-Type":"application/javascript; charset=utf-8"}});
-  if (!name) return new Response(head ? null : page(direct?"/download":"/get/"+link,direct?host:null),{headers:{...headers,
+  if (!name) return new Response(head ? null : page(direct?"/download":"/get/"+link,direct?host:null,
+    await releaseSections(env.PACK,key)),{headers:{...headers,
     "Content-Type":"text/html; charset=utf-8",
     "Content-Security-Policy":"default-src 'none'; img-src 'self'; script-src 'self'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'"}});
   if (name!==player && !native(name) && !art.has(name)) return empty(404);
