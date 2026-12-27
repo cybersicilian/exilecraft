@@ -1,0 +1,15 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_wilderness"
+    }
+  ],
+  "type": "tconstruct:material",
+  "ingredient": {
+    "item": "exile_wilderness:warren_chitin"
+  },
+  "material": "exile_tinkers:warren_chitin",
+  "needed": 1,
+  "value": 1
+}

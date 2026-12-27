@@ -3344,5 +3344,10 @@
   "material.exile_tinkers.hold_shell.flavor": "A grown wall against the distant blow",
   "modifier.exile_tinkers.shellward": "Shellward",
   "modifier.exile_tinkers.shellward.flavor": "The hold turns a distant strike",
-  "modifier.exile_tinkers.shellward.description": "Protects against projectile damage."
+  "modifier.exile_tinkers.shellward.description": "Protects against projectile damage.",
+  "material.exile_tinkers.warren_chitin": "Warren Chitin",
+  "material.exile_tinkers.warren_chitin.flavor": "A hunter's edge from the trench",
+  "modifier.exile_tinkers.trench_hunter": "Trench Hunter",
+  "modifier.exile_tinkers.trench_hunter.flavor": "Turn the Warren's armour on its hunters",
+  "modifier.exile_tinkers.trench_hunter.description": "Deals extra melee damage to drowned, guardians, Deep Ones and the Hullbreaker."
 }
