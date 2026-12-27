@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 15:46 MST, by codex-mcp-client: 93151b74a adds 20 hand-fed machines and 50 optional act goals. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 15:52 MST, by codex-mcp-client: Built 66 modifier sprites, Carcini figures and inventory models (#1733, #3676). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -118,7 +118,7 @@ Prior alpha and server ZIP checks in 2026-12-27/break. Keep `refs/rescue/exilecr
 
 **2026-12-27 · [#3703](https://github.com/cybersicilian/exilecraft/issues/3703)** · [Launcher](launcher/README.md) 1.1.3 build 104 signed and live. Site favicon and native icons match. Verified all downloads, 1.1.0 upgrade and Apple silicon Dock. Existing installs need a fresh download for Finder or Explorer. 2026-12-27/the/work/release has receipts, for/work/release holds 103. Roll forward only. No OS publisher signatures. Receiver offline.
 
-**Fathom Holds [#3675](https://github.com/cybersicilian/exilecraft/issues/3675) / [#3676](https://github.com/cybersicilian/exilecraft/issues/3676), 2026-12-27:** Carcini gift and price icons added. Nightly .3 plus optional Carcini Icons.zip passes all 81 species slots offline. Check in game. Missing dialogue tag remains (#3676). `2e2aa93ae7` requires eligible water breathers, `6a9e6074e7` gives Merrow deep gills. Offline Holds/site/Carcini checks pass. Compile, JUnit, GameTests and live Hold, breathing and uniqueness checks on new/old saves remain. Survey may find no capital. Resume h-752fd2.
+**Fathom Holds [#3675](https://github.com/cybersicilian/exilecraft/issues/3675) / [#3676](https://github.com/cybersicilian/exilecraft/issues/3676), 2026-12-27:** Carcini lacks a dialogue tag. Holds require water breathers, Merrow have gills. Offline checks pass. Test founding, breathing and uniqueness on old/new saves. Survey may find no capital. See h-752fd2.
 
 **2026-12-27 · [#3686](https://github.com/cybersicilian/exilecraft/issues/3686):** Deep-line source and exact-zone Tide data are implemented. The hand reel sounds loaded water across the seam, rolls once through Tide on retrieval and credits Fishing; unloaded chunks wait, obstruction or distance loses line wear, and cancellation clears deployment. Offline data and source/model checks pass. Java compilation, JUnit, chunk tickets, real catch selection and client survival play remain unverified by request; keep #3686 open. Handoff h-0b53dc.
 
@@ -128,7 +128,7 @@ Prior alpha and server ZIP checks in 2026-12-27/break. Keep `refs/rescue/exilecr
 
 **2026-12-27 · Checkout maintenance.** Retired 91 clean, integrated Exilecraft checkouts and retained all branches. The 209 remaining linked checkouts include 163 without exact integration and 26 Git locks. Keep local changes and outstanding test assignments intact. See h-4843f9.
 
-#3701 · fg27-test-all installed. Verified 2,971 icons and 92 grouped traits.
+2026-12-27 #1733 #3701 · Verified 375 modifiers, 2,973 icons, 41 bodies in dist. Nightly .4 uses Exilecraft Icons.zip until updated. Check live.
 
 [Landfall](http://exo/office/o-1bb1597d7059) · Act 1 reached in simulation only.
 
@@ -328,20 +328,10 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- **2026-12-27 15:42 MST** · codex-mcp-client · `h-929126` — 1655f3bd36 adds Esc → API Keys and OpenAI writing alongside Claude and Jev (#3715). **Next:** Next requested build, run #3715 Java and in-game checks. **Issues:** opened #3715.
-- **2026-12-27 15:41 MST** · codex-mcp-client · `h-d9ab24` — Stories & favours (#3702) adds 14 tracked quests, species lore for all 41 peoples, personal memories and settlement renown. **Next:** On the next requested build run FavourGameTest.chalkAndCopper and the two-player checks in docs/dialogue/favours.md (#3702).
-- **2026-12-27 15:39 MST** · codex-mcp-client · `h-176afc` — 145 Ledger directions clarified, including Haunt Lantern and all 34 skill checks (#3700). **Next:** On the next authorized build, check the Haunt Lantern hover and the Skills checklist under #3700.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-27 15:52 MST** · codex-mcp-client · `h-5c9771` — Built 66 modifier sprites, Carcini figures and inventory models (#1733, #3676). **Next:** Check live.
 - **2026-12-27 15:46 MST** · codex-mcp-client · `h-beed65` — 93151b74a adds 20 hand-fed machines and 50 optional act goals. **Next:** Verify the combined pack on the next requested build (#3716). **Issues:** opened #3716.
-- **2026-12-27 15:34 MST** · codex-mcp-client · `h-38849c` — Advancement text, wiki grids and read-only Ledger recipe examples (#3700). **Next:** Check Eye of Air before discovery and cycle First Spark outputs in the next authorized build.
-- **2026-12-27 15:37 MST** · codex-mcp-client · `main` `5994b08`→`636c970` (11 commits) · `h-d5ab64` — Heartblood Altar 1ec1405bf4 binds 20 boss items. Three offline tests, 21 recipe routes, syntax and model preview checked. No Gradle or game. **Next:** Run HeartbloodAltarGameTest and Survival on the next requested build (#3712). Progression validation also flags existing Fathom depths.csv mechanism values (#3675). **Decided:** Use a six-place Arcana tray and heartbeat at Act 1. Keep Create and oversized recipes at their machines. No health tax. **Issues:** opened #3712.
-- **2026-12-27 15:34 MST** · codex-mcp-client · `h-6ac9f4` — Act 2 Brass Compass gift and ten Overworld bearings. **Next:** Next requested build, run CompassBearingGameTest and paired play checks #3713. **Issues:** opened #3713, #3714.
-- **2026-12-27 15:20 MST** · codex-mcp-client · `h-1bfc73` — 1,085 NPC choices in 155 personal stories across 31 roles (#3702). **Next:** Run NeighbourTalkGameTest.personalStories and two-character Survival after the next pack build (#3702).
-- **2026-12-27 15:20 MST** · codex-mcp-client · `h-98f7a0` — Whistle and control hints use power and signals. **Next:** Next normal pack build.
-- **2026-12-27 15:19 MST** · codex-mcp-client · `h-223ca6` — Acts 0–3 casting and forging (#3711). **Next:** Run #3711 in next requested build. **Issues:** opened #3711.
-- **2026-12-27 15:13 MST** · codex-mcp-client · `h-00a080` — Starfall Wiki player guides describe current play and omit decision history (#3706). **Next:** Verify guide-gear.html and the 1,169 advancement hubs on the next authorized Pages publish.
-- **2026-12-27 15:06 MST** · codex-mcp-client · `h-87d60a` — Published favicon and signed launcher 1.1.3 build 104 with matching desktop icons (75489e8f8, #3703/#3706). **Next:** Keep launcher/icons and cloud.py art paired.
-- **2026-12-27 15:03 MST** · codex-mcp-client · `h-d9b845` — Published Exilecraft site layout 4480ebaa (#3706). **Next:** Keep /download bookmarks and deploy from current main.
+- **2026-12-27 15:45 MST** · codex-mcp-client · `h-285cc5` — Cinnabar, signals and power across Exilecraft UI, narration, manuals, globe, guides and wiki (#1352). **Next:** Next authorized pack (#3450) verify tooltips, links, narration and name lookup.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
