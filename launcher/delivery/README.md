@@ -36,6 +36,17 @@ java -jar dist/player/Exilecraft.jar --check
 
 Use the player ZIP for signed updates and portable installs. Distribute the native download page below for Mac and Windows. Do not put the operator directory in the ZIP. To invalidate all copies, move launcher-read.key to an operator-only backup, deploy again, rebuild and distribute a fresh JAR. To suspend all downloads immediately deploy locked mode. Downloaded files remain on player machines.
 
+## Included multiplayer server
+
+Keep server-address.txt beside the private launcher-access.json for this group.
+The first line is the saved DNS name or IPv4 address, optionally with a port.
+Additional lines are equivalent addresses already used by players. The builder
+includes only these public game endpoints in the JAR. The updater signs the whole
+JAR. Never put credentials there. Omit this file for a distribution without a
+suggested server. Confirm the configured destination answers with the expected
+pack before publishing. The one-time marker follows migrated player settings.
+Changing this file alone will not rewrite existing saved entries.
+
 ## Signed launcher updates
 
 Use Python 3.11+ with requests and cryptography 41+. The existing release key is **launcher-signing.key** next to the private owner.json. Preserve that key in secure backups. Never bundle or upload it. Its public verification key lives in launcher/update.pub. For a completely independent deployment only, generate a fresh pair with `python3 delivery/signing.py "$OWNER"` from the launcher folder and save the printed public key to update.pub. Changing the signing key breaks the trust chain for existing clients.

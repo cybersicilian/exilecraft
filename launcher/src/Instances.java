@@ -13,7 +13,7 @@ import static java.nio.file.LinkOption.NOFOLLOW_LINKS;
 final class Instances {
     static final String RECEIPT = ".exilecraft-release.json";
     static final List<String> PLAYER = List.of("saves", "screenshots", "options.txt", "optionsof.txt",
-            "servers.dat", "servers.dat_old", "journeymap", "XaeroWorldMap", "XaeroWaypoints", "xaero",
+            "servers.dat", "servers.dat_old", ServerList.MARKER, "journeymap", "XaeroWorldMap", "XaeroWaypoints", "xaero",
             "resourcepacks", "shaderpacks");
     record Installed(Path dir, String title, String hash) {
         Path game() { return dir.resolve(".minecraft"); }
@@ -66,6 +66,7 @@ final class Instances {
         if (item==null || !Files.isRegularFile(item.game().resolve("mods/exile_core.jar")))
             throw new IOException("No retained known-good build");
         target.register(item.game(),item.id(),item.title());
+        ServerList.invite(target, item.game());
         point(target.instances(),ACTIVE,item);
         return item;
     }
@@ -117,6 +118,7 @@ final class Instances {
             for (var installed : previous) {
                 if (installed.hash.equals(release.sha256())) {
                     target.register(installed.game(), installed.id(), installed.title());
+                    ServerList.invite(target, installed.game());
                     point(root,ACTIVE,installed);
                     return installed;
                 }
@@ -146,6 +148,7 @@ final class Instances {
                     }
                 }
                 target.requireClosed();
+                ServerList.invite(target, game);
                 target.ensureLoader(stage, consent, progress);
                 if (target.prism()) target.prismConfig(next, title);
                 Files.writeString(next.resolve(RECEIPT), JSON.toJson(Map.of("title",title,"sha256",release.sha256())));

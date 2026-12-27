@@ -49,7 +49,9 @@ def build(temp, out, tests, https, delivery, access=None):
         sources.extend((ROOT / "test").glob("*.java"))
     subprocess.run(["javac", "--release", "21", "-encoding", "UTF-8", "-cp", classes,
                     "-d", classes, *sources], check=True)
+    server = classes/"server-address.txt"
     if tests:
+        server.write_text("192.0.2.5:25565", encoding="ascii")
         subprocess.run(["java", "-Djava.awt.headless=true", "-ea", "-cp", classes, "exile.Check", *tests[1:]], check=True)
     if https:
         import sys
@@ -57,7 +59,20 @@ def build(temp, out, tests, https, delivery, access=None):
     if delivery:
         import sys
         subprocess.run([sys.executable, "-B", ROOT / "delivery/test_delivery.py", classes, *tests[1:]], check=True)
+    server.unlink(missing_ok=True)
     if access:
+        address=access.with_name("server-address.txt")
+        if address.exists():
+            entries = address.read_text(encoding="ascii").splitlines()
+            if not 1 <= len(entries) <= 16:
+                raise ValueError("Expected a server address and optional aliases")
+            for entry in entries:
+                host, sep, port = entry.partition(":")
+                if (len(host) > 253 or not all(re.fullmatch(r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?", label)
+                                               for label in host.split("."))
+                        or sep and (not port.isdigit() or not 1 <= int(port) <= 65535)):
+                    raise ValueError("Invalid Minecraft server address")
+            server.write_text("\n".join(entries), encoding="ascii")
         data=json.loads(access.read_text())
         if (set(data)!={"mode","endpoint","channel","read"} or data["mode"]!="launcher"
                 or data["channel"] not in ("stable","beta","nightly")

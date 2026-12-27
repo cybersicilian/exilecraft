@@ -109,6 +109,7 @@ public class Check {
         try {
             suite(root);
             CheckUpdate.run(root);
+            CheckServers.run(root);
             if (args.length > 0) {
                 Target target = official(root.resolve("Real Release"));
                 Release release = Release.read(args[0]);

@@ -16,6 +16,18 @@ Anyone still using the earlier preview needs the new app once. Open the same app
 
 At startup the distributed launcher checks for a newer signed build. It verifies both the ZIP and the JAR, stages the JAR under `~/.exilecraft/launcher`, then starts it without overwriting the original download. A verified cached version remains available offline. If the cache fails verification the launcher uses a previous copy or the original. This only updates the launcher JAR. Replacing a Java runtime, changing system start scripts or rotating group access may require a new download. Game licensing and installation are separate.
 
+## Multiplayer
+
+With the group launcher 1.1.1 or later, close Minecraft and its launcher, open
+Exilecraft and select the matching installation. In Minecraft select **Multiplayer →
+Exilecraft → Join Server**. This adds a saved server, never an automatic connection.
+The launcher checks the current managed instance on startup, install and play.
+Players can rename or remove the entry. Their choice carries forward with copied
+settings. If the server was hidden by Direct Connection, it becomes visible.
+Other profiles are left alone. If a server list needs editing, the original is
+saved as a .servers-before-*.dat file in the instance folder. A malformed,
+linked or oversized list is left untouched. Close the game and retry after repair.
+
 ## Play
 
 1. Open Prism or the Minecraft Launcher once and sign in. For the official launcher, run Java Edition 1.21.1 once. Close Minecraft and its launcher before installing. The pack uses Java 21 with an 8 GB heap. Allow at least 16 GB of system memory and enough free disk for both versions and the worlds you copy.

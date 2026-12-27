@@ -34,7 +34,7 @@ public final class CheckPreview {
                 var ui=new Launcher(java.util.List.of(t),"",new Reports(dir), d,true);
                 var f=Launcher.class.getDeclaredField("release");
                 f.setAccessible(true);
-                var v=Changes.data.entries().get(1);
+                var v=Changes.data.entries().stream().filter(entry -> entry.manifest()!=null).findFirst().orElseThrow();
                 f.set(ui,new Release(v.name(),java.net.URI.create("https://example.invalid/"),v.manifest()));
                 var ch=Launcher.class.getDeclaredField("channels");
                 ch.setAccessible(true);

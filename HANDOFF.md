@@ -94,11 +94,11 @@ Java 21, 23 module builds plus Tide passed. Local archives in `~/Documents/Codex
 
 **2026-12-27 · [#3707](https://github.com/cybersicilian/exilecraft/issues/3707)** · [Contabo](server/README.md) now follows paired Nightlies. VPS verified all 369489311 bytes of Private Alpha a451986a24ee. Direct TCP entry admits authenticated Java players without an allowlist. Verified a stopped local backup. Old QA pack 28d61da292c8 cannot boot. Rollback simulated.
 
-**2026-12-27 · [#3706](https://github.com/cybersicilian/exilecraft/issues/3706)** · [Private delivery](launcher/delivery/README.md) on verified personal Cloudflare. Unlisted download page live. Verified all three native files over HTTPS. Build 101 signed update, offline recovery and repair passed. Keep keys outside Git.
+**2026-12-27 · [#3706](https://github.com/cybersicilian/exilecraft/issues/3706)** · [Private delivery](launcher/delivery/README.md) on verified personal Cloudflare. Unlisted download page live. Verified all three native files over HTTPS. Signed 101 → 102 auto-update passed. Preserve server-address.txt beside launcher-access.json. Keep keys outside Git.
 
 **2026-12-27 · [Field trials](http://exo/office/o-6d8b58abd03c) · [Teams](http://exo/office/o-bcfde8a95f6f).** Local main a53b5f4805 extends 0f8eca0ae. Inspect a distant collector, coupled train wear, wool and loadout cues. Recheck footing before travel, stale replies and tracks before spending, public stock before sale and a carried heirloom before one shared deed. Parsed 41 Java files, checked 260,365 model cases. Map 2ed4aacd03 matches 27,091 rows and 531 systems. No compile or gameplay run. For [#3705](https://github.com/cybersicilian/exilecraft/issues/3705), 21ff2f1a6b counts old public stock before the first real transfer. Partial openings retain surveyed chunks until a complete count. Seven Java files parsed and 92,717 model cases passed. See [shelf counts](docs/economy.md).
 
-**2026-12-27 · [#3703](https://github.com/cybersicilian/exilecraft/issues/3703)** · [Launcher](launcher/README.md) 1.1.0 bundles Java 21. Mac app, Intel under Rosetta and x64 EXE in CrossOver tested. No verified publisher signatures. Receiver offline.
+**2026-12-27 · [#3703](https://github.com/cybersicilian/exilecraft/issues/3703)** · [Launcher](launcher/README.md) 1.1.1 adds Exilecraft once to managed multiplayer lists. Existing names and removals survive. Native apps bundle Java 21 and bootstrap 101. No OS publisher signatures. Receiver offline.
 
 **Fathom Holds [#3675](https://github.com/cybersicilian/exilecraft/issues/3675) / [#3676](https://github.com/cybersicilian/exilecraft/issues/3676), 2026-12-27:** `2e2aa93ae7` filters registered Hold folk through the resident water-breathing contract and refuses empty eligibility; `6a9e6074e7` gives Merrow actual deep gills and checks production species, rejected land residents and the surveyed-capital API. Offline Fathom integration, Hold site and Carcini checks pass. Java compilation, JUnit, GameTests and new/old-save live Hold, breathing and uniqueness checks remain open; bounded survey may return no capital. Resume handoff h-752fd2.
 
@@ -166,7 +166,7 @@ Further current-state details: [current state archive](docs/handoff/current-stat
 - Human, M, [#3706](https://github.com/cybersicilian/exilecraft/issues/3706) — Verify the next distinct approved build and rollback with players before promoting stable. Never use TPD.
 
 - Owners, M, [#3704](https://github.com/cybersicilian/exilecraft/issues/3704) — Reconcile each recovered file with its owner and latest main before applying it.
-- Human, M, [#3703](https://github.com/cybersicilian/exilecraft/issues/3703) — Verify first launch on clean Windows and Mac, personal signing, signed-in play and world rollback.
+- Human, M, [#3703](https://github.com/cybersicilian/exilecraft/issues/3703) — Verify first launch on clean Windows and Mac, personal signing, signed-in Multiplayer entry and world rollback.
 
 - Agents, M, [#3580](https://github.com/cybersicilian/exilecraft/issues/3580) — Run construction reserve, poster and fixed-stock tests. Confirm a stale offer cannot pay.
 - Agents, M, [#3091](https://github.com/cybersicilian/exilecraft/issues/3091) — Close and reprice a load. Reject its old Take. Reload a partial slip and reject duplicate pay.
@@ -305,11 +305,10 @@ One line per piece of work lives in the issues; the full open-work list (every i
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-27 12:27 MST** · codex-mcp-client · `h-06dba7` — Added 34 system discovery hints and 36 rotating clues for startup, world prep, terrain and connection screens. **Next:** At the next requested build, check the early jar resource and visually sample startup, world creation and joining at compact GUI scale.
+- **2026-12-27 12:27 MST** · codex-mcp-client · `h-fe0a52` — Published signed launcher 1.1.1 build 102. **Next:** Keep #3703 and #3707 open for signed-in Minecraft multiplayer verification and the existing acceptance work.
 - **2026-12-27 11:55 MST** · codex-mcp-client · `h-85d7b8` — Shipped the native Mac apps and Windows x64 EXE with bundled Temurin 21 and verified Cloudflare readbacks (#3703, #3706). **Next:** Check fresh Mac and physical Windows first run, signed-in play and world rollback under #3703.
 - **2026-12-27 11:48 MST** · codex-mcp-client · `h-475ea5` — Added 50 contextual hints across seven modules. **Next:** Data only.
 - **2026-12-27 11:46 MST** · codex-mcp-client · `h-5cb5fe` — Paired player and full-server Nightlies in one conditional R2 update. **Next:** Keep #3707 for signed-in direct join, off-host restore and real second-build migration/rollback on disposable data.
-- **2026-12-27 11:34 MST** · codex-mcp-client · `h-ee14ec` — Shipped Exilecraft launcher 1.1.0 with signed self-update, compact controls and changelog at the same unlisted link. **Next:** Existing preview users need one new ZIP.
-- **2026-12-27 11:21 MST** · codex-mcp-client · `h-e71bb7` — Hosted the player ZIP on the verified personal Worker. **Next:** Use share to replace the ZIP.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.

@@ -270,6 +270,11 @@ public final class Launcher {
                 var active = pointed(target(),ACTIVE,listOrEmpty());
                 if (active!=null) builds.setSelectedItem(active);
             }
+            // Already-current players may open Minecraft directly after checking releases.
+            var current = selected();
+            var owner = target();
+            if (current != null && owner != null)
+                Thread.startVirtualThread(() -> ServerList.invite(owner, current.game()));
             diagnostics.watch(listOrEmpty());
             message(target() == null ? "Open Minecraft or Prism once, then locate its data folder." :
                     selected() == null ? "Choose the group's release to install." : "Ready");
@@ -388,6 +393,7 @@ public final class Launcher {
             if (!target.ready()) throw new IOException("Restore NeoForge " + Target.NEO + " first.");
             if (!Files.isRegularFile(item.game().resolve("mods/exile_core.jar"))) throw new IOException("Exile Core missing.");
             target.register(item.game(), item.id(), item.title());
+            ServerList.invite(target, item.game());
             Process process = new ProcessBuilder(target.command(item.id())).redirectOutput(ProcessBuilder.Redirect.DISCARD)
                     .redirectError(ProcessBuilder.Redirect.DISCARD).start();
             if (process.waitFor(2, java.util.concurrent.TimeUnit.SECONDS) && process.exitValue() != 0)

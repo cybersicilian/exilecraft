@@ -1,7 +1,15 @@
 {
-  "build": 101,
-  "version": "1.1.0",
+  "build": 102,
+  "version": "1.1.1",
   "entries": [
+    {
+      "name": "Launcher 1.1.1",
+      "date": "27 DEC 2026",
+      "items": [
+        "Open Multiplayer and choose Exilecraft. The launcher adds it to new and existing Exilecraft instances.",
+        "Your other servers and custom names stay in place. You can rename or remove the entry."
+      ]
+    },
     {
       "name": "Launcher 1.1.0",
       "date": "27 DEC 2026",
