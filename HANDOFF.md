@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 16:45 MST, by codex-mcp-client: Demon Altar #3712: four chalices, sacrifices, two deeper foundations, channeled Resonance rites, animation and UI. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 16:50 MST, by codex-mcp-client: Landed the rift, smith, coupling, last order and Delve checks at 9380797735, then updated progression at 8c06a6bf43. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -112,6 +112,8 @@ Additional current work is recorded in [the current state archive](docs/handoff/
 
 **2026-12-27 · Nightly 0.1.0-alpha.20261227.5 · [#3706](https://github.com/cybersicilian/exilecraft/issues/3706)** · Published both feeds. Mac 5464d77937f4 verified all 14047 files through launcher 104, .4 c48b8a8ca8a7 retained. 445 client / 395 server JARs, 391 shared identical. Gradle 1,122 passed, one optional replay skipped. 21 supervisor and four publisher checks passed. Source at 15:55 MST was 789751797 plus the working inputs in 2026-12-27/resu/work (cut.json, pending-inputs.tar.gz, release.json, Nightly.mrpack). Includes f433295ab fixes. Later Foundry Keeper change fe066c497 and subsequent text edits missed the cutoff. Use Exilecraft. Stock .5 unplayed. Both fixes from .4 match the .5 archive and private .5-ram8.1 client byte for byte. The private run reached title and exited normally at 16:48 MST without connecting. Peak Mac process footprint 8,020 MiB. See 2026-12-27/ple/work/{live5,ram8/compact5}.
 
+**2026-12-27 · [Crossings and consent](http://exo/office/o-76e9617a04cd) · [#3705](https://github.com/cybersicilian/exilecraft/issues/3705).** 9380797735 adds a crouched plate reading, four smith checks and the eleven-car pin, binds Delve prompts to character and room, and tests the last paid order. 8c06a6bf43 updates four ledger notes and three map roles. Both maps matched, 27,095 rows and 531 systems. Java parsed only. [Nightly .6](http://exo/#/card/c-4b4446) owns build and play. Leave Delve display and depths to #3721 and #3714.
+
 **2026-12-27 · [Field trials](http://exo/office/o-dc77257d808e) · [#3705](https://github.com/cybersicilian/exilecraft/issues/3705).** c594a2d367 adds a priced half load, faded tracks and private Delve recall. It protects a single fork return and the opening shelf allowance. A receipt plus an unseen move can still look alike until a full count. e0956b7ac6 updates 27,093 entries in 531 systems. Maps matched d23d29704. Checked 17 Java files, two language files and bounded models. No build or play. [Prior trials](docs/handoff/current-state-archive.md) · [Shelf rules](docs/economy.md).
 
 **2026-12-27 · Hints.** 326 hints, [36 clues](docs/history-skill.md), 9 new firsts. Tests passed before #3450. Cave-ins and discovery require upright floor-to-roof props. [#1352](https://github.com/cybersicilian/exilecraft/issues/1352) · Cinnabar, signals and power across game and web UI. Check `tools/lang/power_words.py --check-owned` and `--check MODS` against Nightly .4. Verified 768 labels and 149 manuals offline. Pre-existing #3716 stage and #3702 notice-board fixture drift unchanged. Next pack check names, manual links, narration and advanced tooltips under #3450.
@@ -169,7 +171,7 @@ Further current-state details: [current state archive](docs/handoff/current-stat
 
 - Agents, M, [#3708](https://github.com/cybersicilian/exilecraft/issues/3708) — Verify entry and rejoin on the paired release, then check the running SHA and split packet ID.
 
-- Human, M, [#3705](https://github.com/cybersicilian/exilecraft/issues/3705) — On Nightly .5 test a full board, faded wheat offer, two returning visitors, moved sacks after restart and a refused Choir summon.
+- Human, M, [#3705](https://github.com/cybersicilian/exilecraft/issues/3705) — On .6 check cold and rotated landings, wrong-slot gear, 11/12-car splits, two last sellers, a stale character prompt and the .5 board, tracks, freight and fork cases.
 
 - Human, M, [#3702](https://github.com/cybersicilian/exilecraft/issues/3702) — Try the Wake Hall and How’s the town? with two Survival characters. Check personal marks, one paid delivery, household holds and [favour receipts](docs/dialogue/favours.md) after restart.
 
@@ -335,6 +337,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-27 16:50 MST** · codex-mcp-client · `h-7d7e08` — Landed the rift, smith, coupling, last order and Delve checks at 9380797735, then updated progression at 8c06a6bf43. **Next:** Nightly .6 owner h-b90e50 has both pins on c-4b4446.
 - **2026-12-27 16:45 MST** · codex-mcp-client · `h-93cfc9` — Demon Altar #3712: four chalices, sacrifices, two deeper foundations, channeled Resonance rites, animation and UI. **Next:** #3722 combined build owner to include Heartblood on main, check GameTest with Frontier + Iron’s, multiplayer, rejoin and VFX.
 - **2026-12-27 16:43 MST** · codex-mcp-client · `h-c978e5` — Act 6 holograms can order MineTorio construction drones empty-handed. **Next:** Release owner h-b90e50 handles combined .6 build (#3722).
 - **2026-12-27 16:42 MST** · codex-mcp-client · `h-3e47bd` — 41 stand-ins replaced, 497 heirloom layers shipped in local JARs (#3285). **Next:** Nightly .6 owner picks up main (#3722).
