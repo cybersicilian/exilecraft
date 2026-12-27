@@ -57,6 +57,7 @@ public final class TownErrands {
     }
 
     static void init() {
+        TownTopics.register(CarryTalk.INSTANCE);
         Asks.register(new Asks.Source() {
             @Override
             public Collection<Ask> of(ServerPlayer player, Entity giver) {
@@ -275,6 +276,11 @@ public final class TownErrands {
     /** Talk option ids: the errand's button, and taking it on from its offer. */
     static final String ERRAND = "errand", TAKE = "errand_take";
 
+    static void received(ServerPlayer player) {
+        OFFERS.remove(Characters.id(player));
+        MARKED.clear();
+    }
+
     private record Seen(UUID giver, String selection, int tick) {}
     private static final java.util.Map<UUID, Seen> OFFERS = new java.util.HashMap<>();
     private static final int OFFER_TICKS = 1200;
@@ -284,11 +290,8 @@ public final class TownErrands {
      * the pay as icons.
      */
     static Optional<Talk.Option> option(ServerPlayer player, TownspersonEntity e) {
-        if (!TownCarries.to(player, e.getUUID()).isEmpty()) {
-            Ask carried = TownCarries.to(player, e.getUUID()).get(0).getValue().ask();
-            return Optional.of(new Talk.Option(ERRAND, Component.translatable("exile_commons.talk.errand_hand_in")
-                    .append(" ").append(stars(carried.stars())), List.of(icon(carried))));
-        }
+        var shipments = TownCarries.to(player, e.getUUID());
+        if (!shipments.isEmpty()) return Optional.of(CarryTalk.button(player, e, shipments));
         return errand(player, e).map(x -> new Talk.Option(ERRAND, Component.translatable(x.to() == null && ready(player, x.ask())
                         ? "exile_commons.talk.errand_hand_in" : "exile_commons.talk.errand")
                 .append(" ").append(stars(x.stars())), icons(x)));
@@ -313,19 +316,9 @@ public final class TownErrands {
     /** Errand pressed: hand it in when the player can meet it, else say what is wanted and offer to take it on. */
     static void press(ServerPlayer player, TownspersonEntity e) {
         OFFERS.remove(Characters.id(player));
-        var shipments = TownCarries.to(player, e.getUUID());
-        if (!shipments.isEmpty()) {
-            CarryTransfer.Result refusal = null;
-            for (var c : shipments) {
-                CarryTransfer.Result result = CarryTransfer.handIn(player, e, c.getValue());
-                if (result == CarryTransfer.Result.RECEIVED || result == CarryTransfer.Result.PART) {
-                    MARKED.clear();
-                    TownTalk.say(player, e, result.words());
-                    return;
-                }
-                if (refusal == null) refusal = result;
-            }
-            TownTalk.say(player, e, refusal.words());
+        // A generic button from an older screen may refresh the offers. It cannot deliver any cargo.
+        if (!TownCarries.to(player, e.getUUID()).isEmpty()) {
+            TownTalk.say(player, e, CarryTransfer.Result.CLOSED.words());
             return;
         }
         Optional<Errand> found = errand(player, e);

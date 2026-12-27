@@ -33,6 +33,7 @@ final class CarryTransfer {
     private static final Set<UUID> BUSY = new HashSet<>();
 
     enum Result {
+        QUOTED("Check this load before storing it."),
         RECEIVED("Delivery accepted. Your pay is here."),
         FULL("Our stores are full. Keep the load and try again."),
         PART("Part of the load is stored. Bring the rest for your pay."),
@@ -218,15 +219,33 @@ final class CarryTransfer {
         return EconomyData.tag(p.ask().want()).map(t -> !collect(player, p, t).isEmpty()).orElse(false);
     }
 
-    static Result handIn(ServerPlayer player, TownspersonEntity recipient, Errands.Promise p) {
+    /** A promise is immutable. The offer additionally pins the ordinary item, space and pay shown now.
+     * Legacy promises get an address and price here, but only a real receipt writes those terms. */
+    record Quote(String item, String dimension, long destination, int units, int due, long pay) {}
+
+    record Delivery(Result result, Quote quote, int stored) {
+        static Delivery refused(Result why) { return new Delivery(why, null, 0); }
+        static Delivery proposed(Quote offer) { return new Delivery(Result.QUOTED, offer, 0); }
+    }
+
+    static Delivery preview(ServerPlayer player, TownspersonEntity recipient, Errands.Promise promise) {
+        return check(player, recipient, promise, null);
+    }
+
+    static Delivery handIn(ServerPlayer player, TownspersonEntity recipient, Errands.Promise promise, Quote offer) {
+        if (offer == null) return Delivery.refused(Result.CLOSED);
+        return check(player, recipient, promise, offer);
+    }
+
+    private static Delivery check(ServerPlayer player, TownspersonEntity recipient, Errands.Promise p, Quote agreed) {
         UUID me = Characters.id(player);
-        if (!player.server.isSameThread() || !BUSY.isEmpty() || !BUSY.add(me)) return Result.CLOSED;
+        if (!player.server.isSameThread() || !BUSY.isEmpty() || !BUSY.add(me)) return Delivery.refused(Result.CLOSED);
         try {
             ServerLevel level = player.serverLevel();
             Ask a = p.ask();
             Errands book = Errands.get(player.server);
             if (book.promises(me).get(a.id()) != p || book.met(me, a.id())
-                    || !a.stands(WorldCalendar.today(player.server))) return Result.CLOSED;
+                    || !a.stands(WorldCalendar.today(player.server))) return Delivery.refused(Result.CLOSED);
             SettlementData data = SettlementData.get(player.server);
             var town = recipient.talkTown(level).orElse(null);
             Errands.Parcel terms = p.parcel();
@@ -234,31 +253,36 @@ final class CarryTransfer {
                     || !town.contains(level, recipient.blockPosition()) || !recipient.getUUID().equals(p.to())
                     || !town.settlement.id.equals(p.from()) || town.settlement.id.equals(a.town())
                     || terms != null && (!town.dimension.equals(terms.dimension())
-                    || town.center.asLong() != terms.destination())) return Result.ADDRESS;
+                    || town.center.asLong() != terms.destination())) return Delivery.refused(Result.ADDRESS);
             Townsperson receiver = town.settlement.person(p.to()).orElse(null);
-            if (receiver == null) return Result.ADDRESS;
+            if (receiver == null) return Delivery.refused(Result.ADDRESS);
             Commodity c = DailyTick.goods.get(a.want()).orElse(null);
             TagKey<Item> tag = EconomyData.tag(a.want()).orElse(null);
-            if (c == null || tag == null || a.amount() <= 0 || a.done() < 0) return Result.CLOSED;
+            if (c == null || tag == null || a.amount() <= 0 || a.done() < 0 || a.remaining() <= 0) return Delivery.refused(Result.CLOSED);
             // A legacy promise has no exemplar or quote. Select one plain variant from actual holdings,
             // and retain its historical capped price calculation. Never reissue stock on load.
             ItemStack batch = collect(player, p, tag);
-            if (batch.isEmpty()) return Result.SHORT;
+            if (batch.isEmpty()) return Delivery.refused(Result.SHORT);
             ItemStack kind = batch.copyWithCount(1);
             long price = town.settlement.market.price(c, town.settlement.target(c));
             long pay = terms == null ? Math.min(CarryRoute.pay(book, town.settlement, receiver,
                     WorldCalendar.today(player.server)), Math.round((double) a.remaining() * price * (1 + 0.1 * a.stars())))
                     : terms.pay();
             if (pay <= 0 || receiver.purse < pay || Purse.balance(player) > Long.MAX_VALUE - pay)
-                return Result.UNFUNDED;
+                return Delivery.refused(Result.UNFUNDED);
             if (terms == null) terms = new Errands.Parcel(key(kind), town.dimension, town.center.asLong(),
                     pay, 2 + a.stars(), List.of());
             var stores = ExileServices.stockpiles();
             int radius = SettlementData.TOWN_RADIUS;
-            if (!stores.putFixedNear(level, town.center, radius, batch, true).isEmpty()) return Result.FULL;
-            ItemStack rest = stores.putFixedNear(level, town.center, radius, batch, false);
-            int moved = a.remaining() - rest.getCount();
-            if (moved <= 0) return Result.FULL;
+            int fit = batch.getCount() - stores.putFixedNear(level, town.center, radius, batch.copy(), true).getCount();
+            if (fit <= 0 || fit > a.remaining()) return Delivery.refused(Result.FULL);
+            Quote current = new Quote(key(kind), town.dimension, town.center.asLong(), fit, a.remaining(), pay);
+            if (agreed == null) return Delivery.proposed(current);
+            if (!agreed.equals(current)) return Delivery.refused(Result.CLOSED);
+            // A slot can change after simulation. Only the part actually put away leaves the pack.
+            ItemStack rest = stores.putFixedNear(level, town.center, radius, batch.copyWithCount(fit), false);
+            int moved = fit - rest.getCount();
+            if (moved <= 0) return Delivery.refused(Result.FULL);
             int left = moved;
             for (int i = 0; i < player.getInventory().items.size() && left > 0; i++) {
                 if (InventoryLock.isLocked(player, i)) continue;
@@ -272,7 +296,7 @@ final class CarryTransfer {
             moved(data, town, a.want(), moved);
             if (moved < a.remaining()) {
                 book.count(me, a.id(), moved, terms);
-                return Result.PART;
+                return new Delivery(Result.PART, current, moved);
             }
             int regard = terms.regard();
             List<String> earned = terms.onDone();
@@ -281,7 +305,7 @@ final class CarryTransfer {
             receiver.purse -= pay;
             receiver.relationships.put(me, Regard.move(receiver.relationship(me), regard, 0, 0));
             Purse.add(player, pay);
-            return Result.RECEIVED;
+            return new Delivery(Result.RECEIVED, current, moved);
         } finally {
             BUSY.remove(me);
         }
