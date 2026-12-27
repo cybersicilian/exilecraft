@@ -25,7 +25,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:pearlescent_froglight",
+          "name": "exile_wilderness:lamp_polyp",
           "weight": 6,
           "functions": [
             {
@@ -70,7 +70,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:calcite",
+          "name": "exile_wilderness:hold_shell",
           "weight": 4,
           "functions": [
             {
@@ -85,7 +85,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:verdant_froglight",
+          "name": "exile_wilderness:lamp_polyp",
           "weight": 3,
           "functions": [
             {
