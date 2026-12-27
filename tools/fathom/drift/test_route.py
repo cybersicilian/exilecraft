@@ -22,3 +22,18 @@ class RouteContract(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+class PlacementContract(unittest.TestCase):
+    def test_source_fails_closed(self):
+        source = Path('mods/exile-wilderness/src/main/java/com/cybersicilian/exile_wilderness/entity/drift/DriftPlacement.java').read_text()
+        for guard in ('!Double.isFinite(floor)', '!Double.isFinite(abyssShare)',
+                      'abyssShare < 0.5', 'floor + FLOOR_CLEARANCE', 'TOP_LIMIT',
+                      'Integer.MAX_VALUE - HALF_WIDTH', 'water.isClear('):
+            self.assertIn(guard, source)
+
+class HouseholdContract(unittest.TestCase):
+    def test_unknown_presence_and_created_members_wait(self):
+        source = Path('mods/exile-wilderness/src/main/java/com/cybersicilian/exile_wilderness/entity/drift/DriftHousehold.java').read_text()
+        self.assertIn('presence == Presence.UNLOADED_OR_UNKNOWN || member.created()', source)
+        self.assertIn('return Action.WAIT', source)
+        self.assertIn('UUID id', source)
