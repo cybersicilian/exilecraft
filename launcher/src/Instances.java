@@ -156,7 +156,14 @@ final class Instances {
                 target.requireClosed();
                 ServerList.invite(target, game);
                 target.ensureLoader(stage, consent, progress);
-                if (target.prism()) target.prismConfig(next, title);
+                // A folder picked manually outside this target may supply saves, never JVM arguments.
+                var source = previous.stream().filter(i -> i.game().equals(migrate)).findFirst().orElse(null);
+                if (source != null) {
+                    Path index = source.dir().resolve(".content.json");
+                    if (Files.exists(index, NOFOLLOW_LINKS) && (!Files.isRegularFile(index, NOFOLLOW_LINKS)
+                            || !source.hash().equals(sha(index, "SHA-256")))) source = null;
+                }
+                if (target.prism()) target.prismConfig(next, title, source);
                 Files.writeString(next.resolve(RECEIPT), JSON.toJson(Map.of("title",title,"sha256",release.sha256())));
                 target.requireClosed();
                 Files.move(next, dest, StandardCopyOption.ATOMIC_MOVE);
@@ -164,7 +171,7 @@ final class Instances {
                 var installed = new Installed(dest, title, release.sha256());
                 // Retry registration on next launch if the official launcher changed profiles mid-install.
                 try {
-                    target.register(installed.game(), installed.id(), title);
+                    target.register(installed.game(), installed.id(), title, source);
                 } catch (IOException | RuntimeException failure) {
                     // Keep the previous pointer, never remove a world. Retain the new files outside discovery.
                     Files.move(dest,root.resolve(".unregistered-"+UUID.randomUUID()),StandardCopyOption.ATOMIC_MOVE);

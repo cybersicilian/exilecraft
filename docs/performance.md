@@ -58,6 +58,22 @@ neither watches the frame rate nor changes anything again until Auto is picked.
   the Video Settings page (Sodium 0.8's config API).
 - The player's choice is saved in `config/exile_core/graphics.json`.
 
+## Multiplayer on an 8 GB computer
+
+The goal of [#3709](https://github.com/cybersicilian/exilecraft/issues/3709) is a signed-in player on the dedicated server with **8 GB of system RAM**. An 8 GiB Java heap leaves no room for native allocations or the OS. A 4 GiB heap is a test condition. A successful launch on a larger computer alone cannot establish minimum requirements.
+
+When the pack has the `META-INF/exilecraft/compact-v1` marker, [the Exilecraft launcher](../launcher/README.md#computer-memory) can choose compact mode before the first resource reload. The built-in settings cap the requested and visible radius at six chunks and use up to two block-atlas mip levels. Large static sprites can use smaller Minecraft mips as their base. Animated textures, custom sprite constructors and gameplay registries keep their original data. Iris shaders are suppressed for this launch. The compact Distant Horizons preference starts off and remains separate from the regular setting. Full game content, the connection protocol and the server remain the same.
+
+### Check a Windows multiplayer session
+
+1. Use the matching Exilecraft build and the same server and character for both visits. Close previous games. Record CPU, GPU, RAM, storage, desktop resolution and other significant activity. For the target PC, check Ryzen 5 3600, RX 580 with 8 GB dedicated VRAM and one 8 GB DDR4-2666 module.
+2. From PowerShell in the checkout, run `& .\tools\perf\Watch-Exilecraft.ps1`. Set `-Instances` to the Prism instances directory if needed. The watcher reads the active build, waits up to twelve minutes for the matching game and samples for up to 25 minutes. It launches nothing. It writes one local CSV with counters, a build hash and timings. It discards raw command lines and log text.
+3. Start through Exilecraft. Check the exact installation in the downstream launcher. Enter the public world, wait for rendered terrain, move around, open the Ledger, and inspect an occupied Curios slot. Disconnect, reconnect and repeat. Spend at least five minutes in ordinary play after reconnecting. Record visible stalls, missing models, menu responsiveness and connection errors separately.
+4. Inspect the CSV. Verify `HeapLimitMiB` is 4096 and both `CompactRequested` and `CompactObserved` are true for a compact run. Look for two separate world entries and no error markers. Confirm both entries on screen. Record loading and joining peaks, median and peak in-world working set, lowest available system memory and total system commit. Check sustained paging alongside visible stalls. An occasional page-in also occurs while reading game files.
+5. The Java heap is part of the working set. Private commit, working set and system commit overlap. Keep dedicated GPU memory separate from shared system memory. Blank GPU counters denote unavailable data. A successful test requires headroom for Windows, tolerable frame pacing and ordinary gameplay on the physical machine. Keep the hardware claim open until that is observed.
+
+Run `& .\tools\perf\Test-Watch-Exilecraft.ps1` separately for synthetic counter, path, log and privacy checks. These fixtures do not exercise Windows CIM providers or the game.
+
 ## Measuring
 
 `mods/exile-lens/tours/perf.json` is the benchmark. It runs in a fresh world (seed 2027) at spawn, in a dark forest,

@@ -4,6 +4,7 @@ import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.api.RealmSites;
 import com.cybersicilian.exile_core.world.gen.QuickSite;
 import com.cybersicilian.exile_wilderness.ExileWilderness;
+import com.cybersicilian.exile_wilderness.geo.Seeded;
 import com.cybersicilian.exile_wilderness.world.sky.Lift;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -49,6 +50,12 @@ public final class SitePads {
     private static final int CELL_BITS = 6;
     private static final int MAX_CELLS = 1 << 16;
     private static final String DATA = "/data/exile_wilderness/wayworks/graded_sites.json";
+
+    // A boxed packed cell hashes to x XOR z. Mix only map keys so adjacent diagonals no longer crowd
+    // the same buckets. For fixed salt the mixer is one-to-one. Coordinates and generation seeds stay raw.
+    private static long cellKey(int cx, int cz) {
+        return Seeded.mix(ChunkPos.asLong(cx, cz), 0);
+    }
 
     /** One graded set: its placement, its structures' quick word, its pad's flat radius and blend, in blocks. */
     private record Graded(RandomSpreadStructurePlacement placement, List<QuickSite> quick, int flat, int blend, String town,
@@ -136,7 +143,7 @@ public final class SitePads {
             n++;
             for (int cx = (x - reach) >> CELL_BITS; cx <= (x + reach) >> CELL_BITS; cx++) {
                 for (int cz = (z - reach) >> CELL_BITS; cz <= (z + reach) >> CELL_BITS; cz++) {
-                    byCell.computeIfAbsent(ChunkPos.asLong(cx, cz), k -> new ArrayList<>()).add(pad);
+                    byCell.computeIfAbsent(cellKey(cx, cz), k -> new ArrayList<>()).add(pad);
                 }
             }
         }
@@ -210,7 +217,7 @@ public final class SitePads {
         // A pad's biome is read from the land as it lies: the read comes back through here, ungraded.
         if (FINDING.get() != null) return offset;
         double best = 0, level = offset;
-        Pad[] seated = history.getOrDefault(ChunkPos.asLong(x >> CELL_BITS, z >> CELL_BITS), NONE);
+        Pad[] seated = history.getOrDefault(cellKey(x >> CELL_BITS, z >> CELL_BITS), NONE);
         Pad[] starts = near(x, z, land);
         for (int i = 0, n = seated.length + starts.length; i < n; i++) {
             Pad p = i < seated.length ? seated[i] : starts[i - seated.length];
@@ -265,7 +272,7 @@ public final class SitePads {
 
     /** The pads reaching into the cell of x, z. Without {@code land} (the prefetch, off the worldgen threads) a cell not found yet gives its town pads alone, which need no biome read. */
     private Pad[] near(int x, int z, @Nullable DoubleBinaryOperator land) {
-        long key = ChunkPos.asLong(x >> CELL_BITS, z >> CELL_BITS);
+        long key = cellKey(x >> CELL_BITS, z >> CELL_BITS);
         Pad[] found = cells.get(key);
         if (found != null) return found;
         if (land == null) return find(x >> CELL_BITS, z >> CELL_BITS, null, true);

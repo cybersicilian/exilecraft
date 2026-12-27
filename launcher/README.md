@@ -41,6 +41,23 @@ To roll back, select the earlier version. It still has its own worlds as they we
 
 **Diagnostics** shows whether diagnostics are active. Automatic reporting requires the separately provisioned [private receiver](receiver/README.md). Players can disable it there. The release channel cannot change the upload destination. No endpoint or credentials are distributed with the preview.
 
+### Computer memory
+
+On builds that include the memory selector, leave **Memory** on **Auto**. Exilecraft checks the computer's total system RAM before starting Minecraft. Video memory is separate.
+
+| Selection | Supported pack | Earlier pack |
+|---|---|---|
+| Auto, up to 8 GiB system RAM | 8 GB PC · Experimental | Standard |
+| Auto, more than 8 GiB | Standard | Standard |
+| 8 GB PC · Experimental | 4 GiB maximum Java heap and compact graphics | Standard |
+| Standard | 8 GiB maximum Java heap | Standard |
+
+If the reading is unavailable, Auto keeps existing settings. New profiles default to Standard. The Java heap is one part of the game's total memory use. **8 GB PC** is an experimental multiplayer setting. [Validation and limits](../docs/performance.md#multiplayer-on-an-8-gb-computer) cover the hardware check.
+
+Close the game and its launcher before changing modes. Open **Exilecraft**, select the build, then choose **Open Minecraft** and select the same named installation before **Play**, or choose **Play** for Prism. You can return to **Standard** the same way. No pack download or new world is necessary.
+
+Exilecraft updates only its own generated memory settings. Custom Java arguments or Prism memory settings take priority. With **Keep saves**, a new version carries those custom settings from the selected managed installation. An imported external directory supplies player files only. Review old overrides in the selected profile if you expected a different memory limit.
+
 ## Prepare a private release
 
 Use JDK 21+, Python 3.11+ and the existing pack build tooling. Run from the repository root. The pack exporter bundles pack-only jars, including the Tide fork, and host-only files in the server layer. The player client reads required Modrinth files and client overrides. The publisher must check permissions for any bundled third-party files.

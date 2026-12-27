@@ -65,14 +65,17 @@ public final class Catalogue {
 
     private Catalogue() {}
 
-    /** What is there, or what of it has been met, changed. */
+    /** A disconnect invalidates the source even when the next server reuses the same library (or none). */
+    static void releaseSources() {
+        from = null;
+        everything = null;
+        rawItems = rawEffects = null;
+        everythingReady = false;
+    }
+
+    /** Discovery alone can reuse the expensive source scan within a connection. */
     static void reload() {
-        if (RecipeBook.library() != from) {
-            everything = null;
-            rawItems = null;
-            rawEffects = null;
-            everythingReady = false;
-        }
+        if (RecipeBook.library() != from) releaseSources();
         all = new ArrayList<>();
         allView = Collections.unmodifiableList(all);
         knownCursor = 0;

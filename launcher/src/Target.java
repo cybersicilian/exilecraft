@@ -11,14 +11,15 @@ import java.util.function.BooleanSupplier;
 import static exile.Release.*;
 import static java.nio.file.StandardCopyOption.*;
 
-record Target(Path root, Path profiles, BooleanSupplier busy) {
+record Target(Path root, Path profiles, BooleanSupplier busy, MemoryMode memory) {
     private static final BooleanSupplier RUNNING = Target::running;
 
     Target(Path root, Path profiles) { this(root, profiles, RUNNING); }
+    Target(Path root, Path profiles, BooleanSupplier busy) { this(root, profiles, busy, MemoryMode.AUTO); }
+    Target withMemory(MemoryMode requested) { return new Target(root, profiles, busy, requested); }
 
     static final String MC = "1.21.1", NEO = "21.1.267", LOADER = "neoforge-" + NEO;
     static final String INSTALLER_HASH = "25bbe66e82205abeccdfd23bdac61e6a8e9ff1333885f3c9f31d392a5ec97e60";
-    static final String JVM = "-XX:ReservedCodeCacheSize=512m -XX:+UseStringDeduplication -XX:SoftRefLRUPolicyMSPerMB=100";
     static final String OS = System.getProperty("os.name");
     static final boolean MAC = OS.startsWith("Mac"), WIN = OS.startsWith("Windows");
     static final Path HOME = Path.of(System.getProperty("user.home"));
@@ -149,12 +150,13 @@ record Target(Path root, Path profiles, BooleanSupplier busy) {
         if (p.waitFor() != 0 || !ready()) throw new IOException("NeoForge installation failed. See " + log);
     }
 
-    void prismConfig(Path dir, String title) throws IOException {
+    void prismConfig(Path dir, String title) throws IOException { prismConfig(dir, title, null); }
+    void prismConfig(Path dir, String title, Instances.Installed source) throws IOException {
         var components = List.of(Map.of("uid","net.minecraft","version",MC,"important",true),
                 Map.of("uid","net.neoforged","version",NEO,"important",true));
         Files.writeString(dir.resolve("mmc-pack.json"), JSON.toJson(Map.of("formatVersion",1,"components",components)));
         Files.writeString(dir.resolve("instance.cfg"), "[General]\nInstanceType=OneSix\nname=" + title +
-                "\nOverrideMemory=true\nMinMemAlloc=1024\nMaxMemAlloc=8192\nOverrideJavaArgs=true\nJvmArgs=" + JVM + "\n");
+                "\n" + ProfileMemory.prism(source, memory.forGame(dir.resolve(".minecraft"))));
     }
 
     // Only migrate the old generated name when the receipt still matches it exactly.
@@ -169,23 +171,41 @@ record Target(Path root, Path profiles, BooleanSupplier busy) {
                 ? old : null;
     }
 
-    void register(Path game, String id, String title) throws IOException {
+    enum Registration {
+        MANAGED(""), CUSTOM("Custom Java settings kept"), LEGACY("This version uses Standard memory"),
+        UNDETECTED("RAM unavailable, previous settings kept");
+        final String notice;
+        Registration(String notice) { this.notice = notice; }
+    }
+
+    Registration register(Path game, String id, String title) throws IOException {
+        return register(game, id, title, null);
+    }
+
+    Registration register(Path game, String id, String title, Instances.Installed source) throws IOException {
+        var preset = memory.forGame(game);
+        var outcome = preset == memory.effective() ? Registration.MANAGED : Registration.LEGACY;
         if (prism()) {
             String prior = priorName(game,id);
             Path cfg = game.getParent().resolve("instance.cfg");
-            if (prior == null || !Files.isRegularFile(cfg,LinkOption.NOFOLLOW_LINKS)) return;
+            if (!Files.isRegularFile(cfg,LinkOption.NOFOLLOW_LINKS)) return Registration.CUSTOM;
             String before = Files.readString(cfg);
-            String updated = before.replaceFirst("(?m)^name=" + java.util.regex.Pattern.quote(prior) + "$",
+            String updated = memory.unknown() ? before : preset.updatePrism(before);
+            if (memory.unknown()) outcome = Registration.UNDETECTED;
+            else if (!preset.matchesPrism(updated)) outcome = Registration.CUSTOM;
+            if (prior != null) updated = updated.replaceFirst("(?m)^name=" + java.util.regex.Pattern.quote(prior) + "$",
                     java.util.regex.Matcher.quoteReplacement("name=" + title));
-            if (updated.equals(before)) return;
+            if (updated.equals(before)) return outcome;
             requireClosed();
             Path tmp = Files.createTempFile(cfg.getParent(),"exile-", ".tmp");
             try {
                 Files.writeString(tmp,updated);
+                Path copies = Files.createDirectories(instances().resolve(".profile-backups"));
+                Files.writeString(Files.createTempFile(copies, "before-", ".cfg"), before);
                 if (!before.equals(Files.readString(cfg))) throw new IOException("Prism settings changed. Retry.");
                 Files.move(tmp,cfg,ATOMIC_MOVE,REPLACE_EXISTING);
             } finally { Files.deleteIfExists(tmp); }
-            return;
+            return outcome;
         }
         byte[] before = Files.readAllBytes(profiles);
         var data = parse(new ByteArrayInputStream(before), 16 << 20);
@@ -197,10 +217,20 @@ record Target(Path root, Path profiles, BooleanSupplier busy) {
                     !LOADER.equals(old.get("lastVersionId").getAsString()))
                 throw new IOException("Existing profile conflicts with " + id);
             String prior = priorName(game,id);
-            if (prior == null || !old.has("name") || !prior.equals(old.get("name").getAsString())) return;
-            old.addProperty("name",title);
-        } else entries.add(id, JSON.toJsonTree(Map.of("type","custom","name",title,"created",Instant.now().toString(),
-                "lastVersionId",LOADER,"gameDir",game.toString(),"icon","Furnace","javaArgs","-Xmx8G " + JVM)));
+            boolean rename = prior != null && old.has("name") && prior.equals(old.get("name").getAsString());
+            String flags = old.has("javaArgs") && old.get("javaArgs").isJsonPrimitive() ? old.get("javaArgs").getAsString() : "";
+            if (memory.unknown()) outcome = Registration.UNDETECTED;
+            else if (!preset.generated(flags)) outcome = Registration.CUSTOM;
+            boolean change = !memory.unknown() && preset.generated(flags) && !preset.official().equals(flags);
+            if (!rename && !change) return outcome;
+            if (rename) old.addProperty("name", title);
+            if (change) old.addProperty("javaArgs", preset.official());
+        } else {
+            var flags = ProfileMemory.official(entries, source, preset);
+            if (!preset.generated(flags)) outcome = Registration.CUSTOM;
+            entries.add(id, JSON.toJsonTree(Map.of("type","custom","name",title,"created",Instant.now().toString(),
+                    "lastVersionId",LOADER,"gameDir",game.toString(),"icon","Furnace","javaArgs",flags)));
+        }
         requireClosed();
         Path temp = Files.createTempFile(root, "exile-", ".tmp");
         try {
@@ -209,6 +239,7 @@ record Target(Path root, Path profiles, BooleanSupplier busy) {
             if (!Arrays.equals(before, Files.readAllBytes(profiles))) throw new IOException("Profiles changed. Retry.");
             Files.move(temp, profiles, ATOMIC_MOVE, REPLACE_EXISTING);
         } finally { Files.deleteIfExists(temp); }
+        return outcome;
     }
 
     List<String> command(String id) {

@@ -91,6 +91,15 @@ public class ListSearch<T> {
     /** The rows the search and the filters keep, in their own order. */
     public List<T> kept() { return kept; }
 
+    /** Keep the query and selected filters, but release the model and any row predicates. */
+    protected void discardResults() {
+        kept = List.of();
+        found.clear();
+        filtering = row -> true;
+        compiledFrom = null;
+        compiledAt = -1;
+    }
+
     /** Whether any filter is on. */
     protected boolean narrowing() { return !on.isEmpty(); }
 

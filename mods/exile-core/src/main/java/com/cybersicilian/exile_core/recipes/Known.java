@@ -30,6 +30,7 @@ public final class Known {
 
     public static void forget() {
         met = null;
+        Catalogue.releaseSources();
         RecipeBook.reload();
     }
 

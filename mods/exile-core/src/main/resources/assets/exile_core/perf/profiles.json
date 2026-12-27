@@ -7,6 +7,7 @@
     "graphics: fast | fancy (never fabulous: Iris refuses it). particles: all | decreased | minimal. clouds: off | fast | fancy.",
     "leaves, weather: Sodium's default | fast | fancy. shader_profile: an Exile Lantern profile (CANDLE, LANTERN, HEARTH, STARGLASS)."
   ],
+  "compact_sprites": { "max_edge": 256, "min_edge": 32, "detail_steps": 2 },
   "tiers": {
     "low": {
       "floor_fps": 30, "render_distance": 6, "simulation_distance": 5, "graphics": "fast", "smooth_lighting": true,

@@ -77,6 +77,13 @@ public final class PerfClient {
         NeoForge.EVENT_BUS.addListener(PerfClient::registerCommand);
     }
 
+    /** Compact is a launch option. It does not apply a tier to the saved video settings. */
+    public static boolean compact() { return PerfProfiles.compact(); }
+
+    public static Component compactHelp() {
+        return Component.translatable("exile_core.graphics.compact_help", PerfProfiles.get().compactProfile().renderDistance());
+    }
+
     /** The choice shown in Video Settings. */
     public static Choice choice() {
         if (state == null) return Choice.AUTO;
@@ -84,7 +91,7 @@ public final class PerfClient {
     }
 
     /** Whether shader packs can be chosen (Iris is loaded). */
-    public static boolean hasShaders() { return PerfSettings.iris(); }
+    public static boolean hasShaders() { return !PerfProfiles.compact() && PerfSettings.iris(); }
 
     /**
      * Sodium's video settings as Ledger leaves, one per {@link VideoTopic} (Quality, Effects, Culling, Performance,
@@ -125,6 +132,7 @@ public final class PerfClient {
 
     /** A player's choice: Auto reads the machine again; a tier applies as is. */
     public static void choose(Choice c) {
+        if (compact()) return;
         if (c == Choice.AUTO) {
             detectAndApply();
         } else {
@@ -138,6 +146,10 @@ public final class PerfClient {
     private static void startup() {
         if (started) return;
         started = true;
+        if (compact()) {
+            ExileCore.LOGGER.info("Graphics: compact multiplayer on {}", HardwareProbe.read().describe());
+            return;
+        }
         state = PerfState.load();
         lastHardware = HardwareProbe.read();
         if (state == null || (state.auto() && !state.fingerprint().equals(HardwareProbe.fingerprint(lastHardware)))) {
@@ -236,6 +248,10 @@ public final class PerfClient {
 
     /** The /graphics command's answer, through its own source (docs/feedback.md: commands reply, nothing else does). */
     private static void report(CommandSourceStack source, Minecraft mc) {
+        if (compact()) {
+            source.sendSuccess(PerfClient::compactHelp, false);
+            return;
+        }
         if (lastHardware == null) lastHardware = HardwareProbe.read();
         if (lastVerdict == null) lastVerdict = PerfProfiles.get().detection().pick(lastHardware);
         Component tiers = Component.translatable("exile_core.graphics.report",

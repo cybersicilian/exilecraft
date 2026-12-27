@@ -1,4 +1,4 @@
-# Memory budget: 8 GB
+# Memory budgets
 
 The target in [#3709](https://github.com/cybersicilian/exilecraft/issues/3709) is a computer with **8 GB total
 system RAM**, not an 8 GiB Java heap. Heap, native allocations, graphics, the operating system and other processes
@@ -28,7 +28,14 @@ claiming support, with separate results for dedicated multiplayer and integrated
 handshake, registry, progression and save compatibility. Do not lower advertised minimums on the basis of a capped
 test or title-screen measurement.
 
-## How it is measured
+| Workload | Budget | How it is verified |
+|---|---|---|
+| Multiplayer on an 8 GB computer, [#3709](https://github.com/cybersicilian/exilecraft/issues/3709) | 8 GB of system RAM for the entire machine. Experimental 4 GiB Java heap cap on supported builds. | [Measure two signed-in world entries and ordinary play](performance.md#multiplayer-on-an-8-gb-computer), including process memory, OS headroom and paging. |
+| Dedicated server or full singleplayer test | 8 GiB Java heap per JVM | Boot the server and run the integrated client measurement below. |
+
+Singleplayer puts the client and the integrated server in one JVM. Its heap test covers a different workload from joining a dedicated server on a computer with 8 GB installed. Neither heap cap includes the JVM's native allocations, class metadata, graphics memory or other programs. Leave the physical 8 GB target open until the whole machine has been measured.
+
+## Measuring the 8 GiB heap
 
 - **Server:** `pack/tools/boot-test.sh` boots under `-Xmx${BOOT_XMX:-8G}` and writes a GC log to
   `pack-run/server/logs/gc.log`. A boot that only fits with more is a regression. Before 2026-11-29 the boot test
