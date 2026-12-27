@@ -70,7 +70,12 @@ class Expedition(unittest.TestCase):
         floor = read(JAVA + 'world/tread/TreadFloor.java')
         required(floor, 'ServerLevel', 'hasChunk(', 'FloorRoute.Cell.PENDING', 'FluidTags.WATER', 'isFaceSturdy')
         required(read(JAVA + 'world/tread/TreadPlanner.java'), 'ServerLevel', 'Fathom.LEVEL', 'job.floor.check(previous, p)', 'putBetween')
-        required(read(JAVA + 'world/tread/TreadRoutes.java'), 'SavedData', 'computeIfAbsent', 'new TreadRoutes()')
+        routes = read(JAVA + 'world/tread/TreadRoutes.java')
+        required(routes, 'SavedData', 'computeIfAbsent', 'new TreadRoutes()',
+                 'entry.contains("from")', 'BitSet.valueOf(entry.getByteArray("installed"))')
+        # Java cannot redeclare a method parameter in a nested block.
+        method = routes.split('boolean putBetween(BlockPos a, BlockPos b,', 1)[1].split('String key = key(a, b);', 1)[0]
+        self.assertNotRegex(method, r'BlockPos\s+[ab]\s*=')
 
     def test_catches_and_growth_existing_suites(self):
         for script in ('tools/fathom/test_hold_growth.py', 'tools/fathom/test_hold_assets.py',
