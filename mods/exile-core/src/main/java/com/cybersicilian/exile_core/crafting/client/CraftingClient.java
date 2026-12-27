@@ -32,6 +32,10 @@ public final class CraftingClient {
         });
     }
 
+    public static void openRites(com.cybersicilian.exile_core.crafting.HeartbloodMessages.Panel panel) {
+        net.minecraft.client.Minecraft.getInstance().setScreen(new HeartbloodScreen(panel));
+    }
+
     public static void openRack(RackPayloads.Cards msg) {
         WorldBoards.open(new CardRack(msg));
     }

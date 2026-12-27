@@ -1,6 +1,15 @@
 package com.cybersicilian.exile_core.crafting;
 
+import com.cybersicilian.exile.rules.spellcraft.School;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.multiblock.form.FormGameTest;
+import com.cybersicilian.exile_core.multiblock.form.FormService;
+import com.cybersicilian.exile_core.progress.Acts;
+import com.cybersicilian.exile_core.progress.ProgressTabs;
+import com.cybersicilian.exile_core.spellcraft.Spellcraft;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.item.Items;
 import com.cybersicilian.exile_core.api.MockPlayers;
 import com.cybersicilian.exile_core.crafting.tier.StationTiers;
 import java.util.List;
@@ -80,4 +89,63 @@ public final class HeartbloodAltarGameTest {
             MockPlayers.leave(player);
         }
     }
+
+    @GameTest(template = "empty", templateNamespace = ExileCore.MODID, batch = "heartblood_circle")
+    public static void ritesKeepTheTrayAndChargeOnlyOnSuccess(GameTestHelper h) {
+        var f = FormGameTest.build(h, HeartbloodCircle.ID, FormGameTest.hammer());
+        BlockPos pos = h.absolutePos(f.controller().above());
+        var altar = (CraftingStumpBlockEntity) h.getLevel().getBlockEntity(pos);
+        altar.setAt(0, 0, new ItemStack(Items.COPPER_INGOT, 4));
+        h.assertFalse(HeartbloodCircle.formed(h.getLevel(), pos), "a loose stack of blocks cannot cast");
+        h.assertTrue(FormGameTest.strike(h, f) == FormService.Outcome.FORMED, "hammer should close the circle");
+        h.assertTrue(HeartbloodCircle.formed(h.getLevel(), pos) && h.getLevel().getBlockEntity(pos) == altar,
+                "forming must keep the same altar");
+        if (!ModList.get().isLoaded("exile_frontier")) {
+            h.succeed(); // Act 1's root is supplied by Frontier.
+            return;
+        }
+        var player = MockPlayers.join(h, "circle_keeper");
+        try {
+            player.setPos(pos.getX() + 1.5, pos.getY(), pos.getZ() + 0.5);
+            player.getInventory().clearContent();
+            player.getInventory().add(new ItemStack(Items.FEATHER, 2));
+            var feather = new HeartbloodMessages.Cast(pos, HeartbloodCircle.Rite.FEATHERFALL);
+            var storm = new HeartbloodMessages.Cast(pos, HeartbloodCircle.Rite.STORM_SIGHT);
+            var tab = ProgressTabs.INSTANCE.tabs().stream().filter(t -> t.act() == 1).findFirst().orElseThrow();
+            var root = h.getLevel().getServer().getAdvancements().get(tab.root());
+            if (Acts.of(player) == 0) {
+                HeartbloodCircle.cast(player, feather);
+                h.assertFalse(player.hasEffect(MobEffects.SLOW_FALLING), "a new arrival has no first school");
+                root.value().criteria().keySet().forEach(k -> player.getAdvancements().award(root, k));
+            }
+            h.assertTrue(Acts.of(player) >= 1, "Tolling Ring opens both schools");
+            HeartbloodCircle.cast(player, feather);
+            HeartbloodCircle.cast(player, feather);
+            h.assertTrue(player.hasEffect(MobEffects.SLOW_FALLING) && player.getInventory().countItem(Items.FEATHER) == 1,
+                    "the second click cannot spend another feather");
+            var foe = h.spawn(EntityType.ZOMBIE, f.controller().above().north());
+            HeartbloodCircle.cast(player, storm);
+            h.assertFalse(foe.hasEffect(MobEffects.GLOWING), "the caster cannot pay out of the shared wells");
+            player.getInventory().add(new ItemStack(Items.COPPER_INGOT, 2));
+            HeartbloodCircle.cast(player, storm);
+            HeartbloodCircle.cast(player, storm);
+            h.assertTrue(foe.hasEffect(MobEffects.GLOWING) && player.getInventory().countItem(Items.COPPER_INGOT) == 1,
+                    "only a fresh reveal consumes copper");
+            var mastery = player.getData(Spellcraft.MASTERY);
+            h.assertTrue(mastery.marks(School.LIGHTNING) == 1 && mastery.marks(School.EVOCATION) == 1,
+                    "each successful cast teaches only its own school");
+            h.getLevel().destroyBlock(h.absolutePos(f.struck()), false);
+            h.assertFalse(HeartbloodCircle.formed(h.getLevel(), pos), "breaking a corner unforms the base");
+            player.removeEffect(MobEffects.SLOW_FALLING);
+            HeartbloodCircle.cast(player, feather);
+            h.assertTrue(!player.hasEffect(MobEffects.SLOW_FALLING) && player.getInventory().countItem(Items.FEATHER) == 1,
+                    "a stale screen cannot cast or charge");
+            h.assertTrue(h.getLevel().getBlockEntity(pos) == altar && altar.item(0, 0).getCount() == 4,
+                    "the original offerings survived forming, casting and dismantling");
+        } finally {
+            MockPlayers.leave(player);
+        }
+        h.succeed();
+    }
+
 }

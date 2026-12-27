@@ -11,6 +11,12 @@ amethyst are available before the first call. Moving the Sounding Weight here al
 requirement. The heartbeat works the existing ingredients, so an injured party can prepare a rematch.
 Keep the Neo Vitae altar, industrial recipes and material conversions in their existing roles.
 
+The optional [Heartblood Circle](../crafting-stations.md#heartblood-circle) teaches two schools before
+the first boss. A copper offering reveals threats while a feather makes a descent safe. Each earns
+one existing school mark. Keep the altar as the working top of the formed base so rebuilding preserves
+the six wells. Spend from the caster’s pack so another player’s prepared summon stays safe. Act 1
+opens the rites. Blood magic keeps its Act 5 opening.
+
 > 2026-11-29: L_Ender's Cataclysm left the pack; calls about it below are void.
 
 Every real choice the 15 family audits made that changes the game (not balance numbers). Each has the options, the

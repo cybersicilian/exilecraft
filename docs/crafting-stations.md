@@ -160,6 +160,31 @@ in a third. Two beats make the Cracked Tuning Fork. Use iron in place of brass i
 The altar also works boss trophies such as the Cold Crucible and Gearwork Heart. The Sounding Charge still
 needs a five-wide engineering grid, and Create's pressed, mixed and mechanical summons keep their machinery.
 
+#### Heartblood Circle
+
+Touch the front basin for a live plan. Build the plinth one block below the altar. The gilt diamonds mark
+the blocks already in place. The center block sits directly beneath the altar.
+
+| Left | Center | Right |
+| --- | --- | --- |
+| Copper grate | Stone bricks | Copper grate |
+| Stone bricks | Chiseled stone bricks | Stone bricks |
+| Copper grate | Stone bricks | Copper grate |
+
+Strike a base block with a forming hammer to earn **The First Pulse**. Touch the basin or use an empty
+hand on the plinth to cast. The two rows support a click or keyboard focus and Enter. Each successful
+Survival cast spends one item from your pack and earns one mark in its school.
+
+| Rite | School | Offer | Result |
+| --- | --- | --- | --- |
+| Storm Sight | Lightning | Copper ingot | Outline hostile mobs within 20 blocks of the altar for 12 seconds. An empty search costs nothing. |
+| Featherfall | Evocation | Feather | Slow your descent for 45 seconds. An active Slow Falling effect protects the next feather. |
+
+The circle keeps the altar and its six wells intact. Breaking a base block ends ritual access.
+The side still works boss recipes. If the altar itself was removed, put it back over the center.
+The school, payment, time and search radius are in `exile/multiblocks/heartblood_circle.json` under
+`properties.rites`. The effects and server checks live in `crafting/HeartbloodCircle`.
+
 ### Smithy: anvil to trip hammer ([#2132](https://github.com/cybersicilian/exilecraft/issues/2132), with #1186)
 
 The vanilla anvils and smithing table are retired (#2410, Ian's cards 2026-12-06): the forge's anvil is the **Anvil**, Tinkers' anvil named for its metal (Ian's card 2026-12-06, [#2558](https://github.com/cybersicilian/exilecraft/issues/2558)): three blocks of one forging metal over seared stone, from Act 1 (iron). It works any metal no harder than its own, so an iron or bronze Anvil is forging tier 1 and a steel or harder one tier 2 (`forge/AnvilMetal`, `anvils.json` `tier_from_metal`); it is also an assembly bench and keeps Tinkers' broad-tool menu. The pack's Iron and Steel Anvils and the Scorched Anvil are cut into it; repair and renaming are Tinkers' own at its tables, which cost no XP (a loot name tag is written on a sign instead: write the name, then sneak-use the tag on it, `world/NameTagWriting`, #2481); trims are Tinkers modifiers at the Tinker Station.

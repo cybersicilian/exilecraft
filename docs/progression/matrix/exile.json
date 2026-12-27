@@ -307,7 +307,7 @@
         "bosses": {"name": "Act bosses", "pillar": "fight", "act": 1,
           "role": "The summoned bosses that open each act (Tolling Ring, Splinter Matriarch, Mossback Engine, Foundry Keeper, Slag Regent): their drops are the act's keystone materials. Hundredcar pins show two stages of wear apart from exposure and tail length. A fitting preview compares the natural armour slot before a Hollow Star fight (#3078, #3200). The tuning stone holds the Mended Fork only after a successful call. Replacing the occupied stone returns its fork once (#3199).",
           "takes": [
-            {"from": "exile_core:stations", "via": "place", "what": "The Heartblood Altar binds boss calls and trophies from Act 1."},
+            {"from": "exile_core:stations", "via": "place", "what": "The Heartblood Altar binds boss calls and trophies. Its Act 1 Heartblood Circle teaches Lightning and Evocation through Storm Sight and Featherfall."},
             {"from": "exile_frontier:foundry", "via": "place", "what": "boss halls"},
             {"from": "exile_tinkers:modifiers", "via": "gate", "what": "gear good enough to win"}
           ]},

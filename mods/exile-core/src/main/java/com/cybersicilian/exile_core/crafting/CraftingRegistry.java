@@ -133,6 +133,7 @@ public final class CraftingRegistry {
             SERIALIZERS.register("tool_shapeless", ToolShapelessRecipe.Serializer::new);
 
     public static void init(IEventBus modBus) {
+        com.cybersicilian.exile_core.multiblock.form.FormBehaviours.register(HeartbloodCircle.ID, new HeartbloodCircle());
         // patterns up to the biggest grid: vanilla's own 3x3 menus still match only what fits them
         ShapedRecipePattern.setCraftingSize(GridShapedRecipe.MAX, GridShapedRecipe.MAX);
         SERIALIZERS.register(modBus);
@@ -151,6 +152,12 @@ public final class CraftingRegistry {
             e.accept(PREP_TABLE_ITEM.get());
         });
         modBus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1")
+                .playToClient(HeartbloodMessages.Panel.TYPE, HeartbloodMessages.Panel.CODEC,
+                        (msg, ctx) -> ctx.enqueueWork(() -> CraftingClient.openRites(msg)))
+                .playToServer(HeartbloodMessages.Cast.TYPE, HeartbloodMessages.Cast.CODEC,
+                        (msg, ctx) -> ctx.enqueueWork(() -> {
+                            if (ctx.player() instanceof ServerPlayer sp) HeartbloodCircle.cast(sp, msg);
+                        }))
                 .playToClient(RackPayloads.Cards.TYPE, RackPayloads.Cards.CODEC,
                         (msg, ctx) -> ctx.enqueueWork(() -> CraftingClient.openRack(msg)))
                 .playToServer(RackPayloads.Pick.TYPE, RackPayloads.Pick.CODEC,

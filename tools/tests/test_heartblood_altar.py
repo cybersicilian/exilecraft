@@ -78,6 +78,35 @@ class HeartbloodAltar(unittest.TestCase):
         for name in ("winding_key", "work_order", "gorging_cask", "hangar_key", "fulgurium_wire"):
             self.assertNotIn("exile_frontier:" + name, self.recipes)
 
+    def test_circle_keeps_the_real_altar_and_matches_the_plan(self):
+        frame = read(DATA / "exile/multiblocks/heartblood_circle.json")
+        self.assertEqual(frame["layers"], [["GSG", "SCS", "GSG"], ["   ", " A ", "   "]])
+        self.assertEqual(frame["controller"], "C")
+        self.assertEqual(frame["keys"], {"A": ALTAR, "G": "minecraft:copper_grate",
+                                         "S": "minecraft:stone_bricks", "C": "minecraft:chiseled_stone_bricks"})
+        self.assertEqual(frame["form"]["keep"], ["A"])
+        self.assertEqual(frame["upgrades"]["act"], self.tier["act"])
+        model = read(ASSETS / ("models/" + frame["form"]["model"].split(":")[1] + ".json"))
+        self.assertEqual(frame["form"]["body"]["at"], [8, 8, 8])
+        self.assertEqual(max(e["to"][1] for e in model["elements"]), 16, "leave the altar exposed")
+        self.assertEqual({tuple(int((e["from"][i] + 16) // 16) for i in (0, 2)) for e in model["elements"]},
+                         {(x, z) for x in range(3) for z in range(3)})
+        for tex in model["textures"].values():
+            self.assertTrue((ASSETS / ("textures/" + tex.split(":")[1] + ".png")).is_file(), tex)
+
+    def test_first_rites_have_costs_and_complete_player_text(self):
+        rites = read(DATA / "exile/multiblocks/heartblood_circle.json")["properties"]["rites"]
+        lang = read(ASSETS / "lang/en_us.json")
+        self.assertEqual(set(rites), {"storm_sight", "featherfall"})
+        self.assertEqual({r["school"] for r in rites.values()}, {"lightning", "evocation"})
+        self.assertEqual({r["offering"] for r in rites.values()}, {"minecraft:copper_ingot", "minecraft:feather"})
+        self.assertTrue(1 <= rites["storm_sight"]["radius"] <= 32)
+        for name, r in rites.items():
+            self.assertTrue(1 <= r["seconds"] <= 600)
+            self.assertIn("exile_core.spellcraft.school." + r["school"], lang)
+            for suffix in ("", ".detail", ".cast"):
+                self.assertIn("exile_core.heartblood." + name + suffix, lang)
+
     def test_model_tracks_the_six_hit_centres(self):
         model = read(ASSETS / "models/block/heartblood_altar.json")
         for texture in model["textures"].values():

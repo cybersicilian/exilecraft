@@ -706,6 +706,29 @@ def great_cauldron(p: Pattern) -> Look:
     return k
 
 
+def heartblood_circle(p: Pattern) -> Look:
+    """Keep the altar exposed. Four glowing corner coils feed the inset channels beneath its basin."""
+    k = Look(p, "hearth")
+    cubes(k, "C", "stone_footing", up="ember_grate")
+    for c in p.cells("GS"):
+        k.body.px(c, 0, 0, 0, 16, 3, 16, "stone_footing")
+        k.body.px(c, 1, 3, 1, 15, 12, 15, "sooty_brick")
+        k.body.px(c, 0, 12, 0, 16, 14, 16, "stone_footing")
+    for c in p.cells("G"):
+        k.body.px(c, 1, 14, 1, 15, 15, 15, "fired_brick_wall")
+        k.body.px(c, 3, 15, 3, 13, 16, 13, "ember_grate")
+        for x in (1, 12):
+            for z in (1, 12):
+                k.body.px(c, x, 15, z, x+3, 16, z+3, "clay_hatch")
+    for c in p.cells("S"):
+        for a, b, tex in ((0, 6, "stone_footing"), (6, 10, "ember_grate"), (10, 16, "stone_footing")):
+            if c[0] == p.ctrl[0]:
+                k.body.px(c, a, 14, 0, b, 16, 16, tex)
+            else:
+                k.body.px(c, 0, 14, a, 16, 16, b, tex)
+    return k
+
+
 def observatory(p: Pattern) -> Look:
     k = Look(p, "foundry")
     cubes(k, "P", "cast_iron_panel", up="chequer_plate")
@@ -966,6 +989,7 @@ MACHINES = {
     "biogas_digester": (biogas_digester, None), "field_gantry_": (field_gantry, None), "reclaimer": (reclaimer, None),
     "evaporation_tower_": (evaporation_tower, None), "latex_works": (latex_works, None), "teleporter_pad": (teleporter_pad, None),
     "power_loom": (power_loom, None), "great_cauldron": (great_cauldron, None), "observatory": (observatory, None),
+    "heartblood_circle": (heartblood_circle, None),
     "dissolving_plant": (dissolving_plant, None), "gas_wash_plant": (gas_wash_plant, None), "fusion_reactor": (fusion_reactor, None),
     "daylight_breeder": (daylight_breeder, None), "cloning_vat": (cloning_vat, None), "deep_bore": (deep_bore, None),
     "grand_assembly": (grand_assembly, None), "sintering_furnace": (sintering_furnace, None), "spring_house": (spring_house, 1),

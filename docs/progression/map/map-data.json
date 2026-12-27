@@ -7436,7 +7436,7 @@
     {
      "to": "exile_frontier:bosses",
      "via": "place",
-     "what": "The Heartblood Altar binds boss calls and trophies from Act 1."
+     "what": "The Heartblood Altar binds boss calls and trophies. Its Act 1 Heartblood Circle teaches Lightning and Evocation through Storm Sight and Featherfall."
     },
     {
      "to": "manifold:grid_interface",
@@ -17835,7 +17835,7 @@
     {
      "from": "exile_core:stations",
      "via": "place",
-     "what": "The Heartblood Altar binds boss calls and trophies from Act 1.",
+     "what": "The Heartblood Altar binds boss calls and trophies. Its Act 1 Heartblood Circle teaches Lightning and Evocation through Storm Sight and Featherfall.",
      "known": true,
      "optional": false
     },

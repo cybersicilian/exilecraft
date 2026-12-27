@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 16:13 MST, by codex-mcp-client: Private #3709 Auto and revised upgrade checks passed on both launchers. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 16:22 MST, by codex-mcp-client: Heartblood Circle #3712 adds an optional formed altar base, Dusk plan and two Act 1 rites. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -96,7 +96,7 @@ Additional current work is recorded in [the current state archive](docs/handoff/
 
 **2026-12-27 · [#3700](https://github.com/cybersicilian/exilecraft/issues/3700)** · Advancement recipes use a generated item index, pack grids in the wiki and live read-only examples in the Ledger. Eye of Air and Many Ribs include placement text. 26 Python tests passed. Focused wiki checks at 390 and 1280 px passed. Built in .5. Check Cumulonimbus before discovery and cycle the two First Spark outputs.
 
-**2026-12-27 · Heartblood Altar [#3712](https://github.com/cybersicilian/exilecraft/issues/3712)** · 1ec1405bf4 routes 20 boss items through six wells from Act 1. Three offline tests, 21 recipe routes and Java syntax passed. Built in .5.
+**2026-12-27 · Heartblood Altar [#3712](https://github.com/cybersicilian/exilecraft/issues/3712)** · Nightly .5 has the six-well boss altar (20 items). New [Heartblood Circle](docs/crafting-stations.md#heartblood-circle) source adds a hammer-formed base, live plan and two Act 1 school rites. Five altar and four frame checks passed, seven Java files analyzed against cached jars. Unbuilt. Broader progression failures remain under #3714.
 
 **2026-12-27 · Brass Compass [#3713](https://github.com/cybersicilian/exilecraft/issues/3713)** · One at Shards and Steam or next login if missed. Use in open air for five metals or five surface biomes. Seven files type-checked against existing jars, ring data checked on three seeds, Acts 0–10 walked. Built in .5.
 
@@ -148,7 +148,7 @@ Further current-state details: [current state archive](docs/handoff/current-stat
 
 - Human, S, [#3715](https://github.com/cybersicilian/exilecraft/issues/3715) — On Nightly .5 verify owner, OP, denied guest and live key changes.
 
-- Human, S, [#3712](https://github.com/cybersicilian/exilecraft/issues/3712) — Verify the first fork and trophy return on Nightly .5.
+- Human, S, [#3712](https://github.com/cybersicilian/exilecraft/issues/3712) — Verify the first fork and trophy return on .5. Check the circle and ritual UI in the next combined build.
 
 - Human, S, [#3713](https://github.com/cybersicilian/exilecraft/issues/3713) — On Nightly .5 follow Lead, Silver and Dissonance with two players and verify private arrows and one gift per player.
 - Agents, M, [#3714](https://github.com/cybersicilian/exilecraft/issues/3714) — Reconcile Fathom ledger and compatibility rows until both progression checks pass.
@@ -216,7 +216,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 - [#3715](https://github.com/cybersicilian/exilecraft/issues/3715) · Run ApiKeysTest and OpenAiWriterTest, then verify model probes, isolation, rotation and writing on integrated and dedicated hosts. See [host settings](docs/exile-ai.md#server-api-keys).
 
-- [#3712](https://github.com/cybersicilian/exilecraft/issues/3712) · Run HeartbloodAltarGameTest with Frontier. Check Survival, rejoin and vessel recovery. Offline check `python3 -B tools/tests/test_heartblood_altar.py`.
+- [#3712](https://github.com/cybersicilian/exilecraft/issues/3712) · Next authorized Core + Frontier build: run HeartbloodAltarGameTest. In Survival check basin hints, keyboard casting, failed payments, mastery, rejoin, teardown and vessel recovery. Offline check `python3 -B tools/tests/test_heartblood_altar.py`.
 
 - [#3713](https://github.com/cybersicilian/exilecraft/issues/3713) · Run CompassBearingGameTest and paired Survival checks, including full inventory, rejoin and Waymark.
 - [#3714](https://github.com/cybersicilian/exilecraft/issues/3714) · Separate audit failures in depths.csv and the compatibility matrix. Recheck the current index.
@@ -320,6 +320,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-27 16:22 MST** · codex-mcp-client · `h-ce7a4e` — Heartblood Circle #3712 adds an optional formed altar base, Dusk plan and two Act 1 rites. **Next:** Run HeartbloodAltarGameTest with Frontier and check UI, rejoin and recovery in the next authorized pack.
 - **2026-12-27 16:13 MST** · codex-mcp-client · `h-4ba433` — Private #3709 Auto and revised upgrade checks passed on both launchers. **Next:** h-580711 and the RAM UI owner handle matched live runs.
 - **2026-12-27 16:08 MST** · codex-mcp-client · `h-e5066a` — Nightly .5 published on both feeds. **Next:** Verify stock joins and container hover (#3708, #3710), then the private 4 GiB run.
 - **2026-12-27 15:58 MST** · codex-mcp-client · `h-69489c` — The Archivist requires the caller’s own Act 4 or later to wake the Foundry Keeper at night. **Next:** Run FoundryGameTest on the next authorized build.

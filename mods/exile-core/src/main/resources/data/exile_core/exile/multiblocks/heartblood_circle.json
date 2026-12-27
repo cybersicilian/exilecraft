@@ -1,0 +1,27 @@
+{
+  "_comment": "Build beneath the Heartblood Altar. Strike the base with a forming hammer. Keep the working altar and its six wells intact.",
+  "controller": "C",
+  "layers": [
+    ["GSG", "SCS", "GSG"],
+    ["   ", " A ", "   "]
+  ],
+  "keys": {
+    "C": "minecraft:chiseled_stone_bricks",
+    "G": "minecraft:copper_grate",
+    "S": "minecraft:stone_bricks",
+    "A": "exile_core:heartblood_altar"
+  },
+  "form": {
+    "model": "exile_core:formed/heartblood_circle",
+    "body": {"scale": 1, "at": [8, 8, 8]},
+    "keep": ["A"],
+    "parts": {"C": "heart", "G": "coil", "S": "channel", "A": "altar"}
+  },
+  "upgrades": {"slots": 0, "act": 1},
+  "properties": {
+    "rites": {
+      "storm_sight": {"school": "lightning", "offering": "minecraft:copper_ingot", "seconds": 12, "radius": 20},
+      "featherfall": {"school": "evocation", "offering": "minecraft:feather", "seconds": 45}
+    }
+  }
+}

@@ -2950,6 +2950,9 @@
   "exile_frontier:tolling_ring/frame_bloomery": [
     "exile_core:blast_furnace"
   ],
+  "exile_frontier:tolling_ring/frame_heartblood_circle": [
+    "exile_core:heartblood_altar"
+  ],
   "exile_frontier:tolling_ring/frame_kiln": [
     "minecraft:bricks"
   ],

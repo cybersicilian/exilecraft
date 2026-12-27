@@ -2626,6 +2626,23 @@
         "route_arms"
       ]
     },
+    "frame_heartblood_circle": {
+      "pillar": "magic",
+      "required": false,
+      "after": ["root"],
+      "icon": "exile_core:heartblood_altar",
+      "title": "The First Pulse",
+      "description": "Set the Heartblood Altar on chiseled stone bricks. Surround the center with four stone bricks and copper grates at the corners. Strike the base with a hammer, then touch the basin for rites.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:formed",
+          "match": "exile_core:heartblood_circle",
+          "say": "Form the Heartblood Circle"
+        }
+      ],
+      "recipe_items": ["exile_core:heartblood_altar"]
+    },
     "frame_kiln": {
       "pillar": "make",
       "required": false,

@@ -20,7 +20,7 @@ buildings add to what players can use.
 | Act | Minimum | Formed families | New hand-fed machines |
 | --- | ---: | ---: | --- |
 | 0 | 2 | 2 | Gravel Riddle |
-| 1 | 3 | 3 | — |
+| 1 | 3 | 4 | [Heartblood Circle](crafting-stations.md#heartblood-circle) |
 | 2 | 3 | 3 | — |
 | 3 | 4 | 4 | Pulp Beater, Glazing Lehr |
 | 4 | 4 | 5 | — |
@@ -36,7 +36,10 @@ log on a row of three cobblestones. Strike with any forming hammer. Use three gr
 formed riddle for one flint. From Act 1, use the multiblock plan to see the layout.
 Open a control plate with an empty hand to see the cost, result and recovery gauge.
 
-Each hand-fed frame has one `form.process` in its multiblock JSON. Use its `input` with
+The Heartblood Circle keeps the placed altar above its nine-block base. Its ritual panel draws from
+the caster’s inventory and awards school mastery. Use the basin for a live plan before forming.
+
+Each single-operation hand-fed frame has one `form.process` in its multiblock JSON. Use its `input` with
 at least `cost` in the main hand. A stroke pays out `count` of `output` or grants `effect`
 for `seconds`. The machine then recovers for `recovery` ticks modified by work speed.
 Existing Run/Hold, signal settings, upgrade slots and output records apply. A successful
