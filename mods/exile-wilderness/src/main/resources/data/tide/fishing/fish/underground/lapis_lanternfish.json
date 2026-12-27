@@ -1,0 +1,75 @@
+{
+  "behavior": "jitter",
+  "bucket": "tide:lapis_lanternfish_bucket",
+  "conditions": [
+    {
+      "type": "tide:either",
+      "a": {
+        "type": "tide:below",
+        "y": 20
+      },
+      "b": {
+        "type": "tide:exact_biome",
+        "biomes": [
+          "exile_wilderness:hadal_trench"
+        ]
+      }
+    },
+    {
+      "type": "tide:either",
+      "a": {
+        "type": "tide:dimension",
+        "dimensions": [
+          "minecraft:overworld"
+        ]
+      },
+      "b": {
+        "type": "tide:exact_biome",
+        "biomes": [
+          "exile_wilderness:hadal_trench"
+        ]
+      }
+    },
+    {
+      "type": "tide:fluid",
+      "fluid": "water"
+    },
+    {
+      "type": "tide:either",
+      "a": {
+        "type": "tide:dimension",
+        "dimensions": [
+          "minecraft:overworld"
+        ]
+      },
+      "b": {
+        "type": "tide:dimension",
+        "dimensions": [
+          "exile_wilderness:fathom"
+        ]
+      }
+    }
+  ],
+  "display_data": {
+    "entity": "tide:lapis_lanternfish",
+    "x": -0.05,
+    "y": 0.02
+  },
+  "fish": "tide:lapis_lanternfish",
+  "journal_profile": {
+    "description": "journal.description.tide.lapis_lanternfish",
+    "group": "underground",
+    "location": "journal.info.location.underground",
+    "rarity": "uncommon"
+  },
+  "selection_weight": 18.0,
+  "shiny_data": {
+    "sprite": "tide:item/lapis_lanternfish_shiny"
+  },
+  "size": {
+    "record_high_cm": 40.0,
+    "typical_high_cm": 15.0,
+    "typical_low_cm": 5.0
+  },
+  "strength": 0.6
+}
