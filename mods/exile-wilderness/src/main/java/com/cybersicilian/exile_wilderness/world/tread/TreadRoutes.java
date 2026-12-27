@@ -28,50 +28,50 @@ public final class TreadRoutes extends SavedData {
     private final Set<String> caravans = new TreeSet<>();
     public record Road(BlockPos from, BlockPos to, List<BlockPos> points) {}
 
-    public List<Road> roads() { return List.copyOf(routes.values()); }
+    public synchronized List<Road> roads() { return List.copyOf(routes.values()); }
 
     public static TreadRoutes get(ServerLevel level) {
         return level.getDataStorage().computeIfAbsent(FACTORY, NAME);
     }
 
     /** A generated waystation discovered in an already loaded chunk. */
-    public void remember(BlockPos origin, String name) {
+    public synchronized void remember(BlockPos origin, String name) {
         if (stations.putIfAbsent(origin.asLong(), name) == null) setDirty();
     }
 
-    public Map<Long, String> stations() { return Collections.unmodifiableMap(stations); }
+    public synchronized Map<Long, String> stations() { return Collections.unmodifiableMap(new TreeMap<>(stations)); }
 
     /** Placement is one-shot per point: a later player edit is never repaired over. */
-    public boolean installed(Road road, int index) {
+    public synchronized boolean installed(Road road, int index) {
         BitSet done = installed.get(key(road.from(), road.to()));
         return done != null && done.get(index);
     }
 
-    public boolean built(Road road) {
+    public synchronized boolean built(Road road) {
         BitSet done = installed.get(key(road.from(), road.to()));
         return done != null && done.nextClearBit(0) >= road.points().size();
     }
 
-    public void markInstalled(Road road, int index) {
+    public synchronized void markInstalled(Road road, int index) {
         if (index < 0 || index >= road.points().size()) throw new IllegalArgumentException("point index");
         BitSet done = installed.computeIfAbsent(key(road.from(), road.to()), ignored -> new BitSet());
         if (!done.get(index)) { done.set(index); setDirty(); }
     }
 
-    public Optional<BlockPos> sign(Road road, boolean first) {
+    public synchronized Optional<BlockPos> sign(Road road, boolean first) {
         BlockPos[] pair = signs.get(key(road.from(), road.to()));
         return pair == null ? Optional.empty() : Optional.ofNullable(pair[first ? 0 : 1]);
     }
 
-    public void rememberSign(Road road, boolean first, BlockPos pos) {
+    public synchronized void rememberSign(Road road, boolean first, BlockPos pos) {
         BlockPos[] pair = signs.computeIfAbsent(key(road.from(), road.to()), ignored -> new BlockPos[2]);
         int index = first ? 0 : 1;
         if (pair[index] == null) { pair[index] = pos.immutable(); setDirty(); }
     }
 
-    public boolean hasCaravan(Road road) { return caravans.contains(key(road.from(), road.to())); }
+    public synchronized boolean hasCaravan(Road road) { return caravans.contains(key(road.from(), road.to())); }
 
-    public void markCaravan(Road road) {
+    public synchronized void markCaravan(Road road) {
         if (caravans.add(key(road.from(), road.to()))) setDirty();
     }
 
@@ -81,7 +81,7 @@ public final class TreadRoutes extends SavedData {
         return Long.compare(x, y) <= 0 ? x + ":" + y : y + ":" + x;
     }
 
-    public Optional<List<BlockPos>> route(BlockPos a, BlockPos b) {
+    public synchronized Optional<List<BlockPos>> route(BlockPos a, BlockPos b) {
         Road road = routes.get(key(a, b));
         if (road == null) return Optional.empty();
         List<BlockPos> path = road.points();
@@ -92,13 +92,13 @@ public final class TreadRoutes extends SavedData {
     }
 
     /** Idempotent: never replaces an existing route or stores an incomplete path. */
-    public boolean put(List<BlockPos> points) {
+    public synchronized boolean put(List<BlockPos> points) {
         if (points.size() < 2) return false;
         return putBetween(points.get(0), points.get(points.size() - 1), points);
     }
 
     /** Route identity is the station pair, independent of the selected floor approaches. */
-    public boolean putBetween(BlockPos a, BlockPos b, List<BlockPos> points) {
+    public synchronized boolean putBetween(BlockPos a, BlockPos b, List<BlockPos> points) {
         if (a.equals(b) || points.size() < 2 || points.get(0).equals(points.get(points.size() - 1))) return false;
         for (int i = 1; i < points.size(); i++) {
             BlockPos a = points.get(i - 1), b = points.get(i);
@@ -119,7 +119,7 @@ public final class TreadRoutes extends SavedData {
         return true;
     }
 
-    @Override public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
+    @Override public synchronized CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
         ListTag entries = new ListTag();
         for (Road road : routes.values()) {
             List<BlockPos> path = road.points();

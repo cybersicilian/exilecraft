@@ -15,7 +15,7 @@ import net.neoforged.neoforge.event.tick.LevelTickEvent;
 
 /** Incremental, loaded-chunk-only planning between discovered waystations. */
 public final class TreadPlanner {
-    private static final int APPROACH = 20, VERTICAL = 64, MARGIN = 20, BUDGET = 30000;
+    private static final int APPROACH = 16, VERTICAL = 64, MARGIN = 20, BUDGET = 30000;
     private static final int PER_TICK = 100, RETRY = 200, MAX_DISTANCE = 512;
     private static final Map<ServerLevel, Job> JOBS = new WeakHashMap<>();
     private static final Map<ServerLevel, Map<String, Long>> RETRIES = new WeakHashMap<>();
