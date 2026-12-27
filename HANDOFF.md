@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-26 18:34 MST, by codex-mcp-client: Local source 3ea2fc196 includes the Caretaker transfer, regional herd rest and named freight settlement. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-26 19:09 MST, by codex-mcp-client: 04ea48b2d records the exact return marker and verifies the arrival before consuming the trip. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,7 +64,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-**2026-12-26 · Local source through 3ea2fc196.** The [master plan](http://exo/office/o-6d8b58abd03c) and [trials](http://exo/office/o-3c1053ab7bd4) cover the earlier work through e63c8e889. [After the reset](http://exo/office/o-f47d9e8ff5bb), 435f34a3c adds Caretaker spares, 47be658e8 adds regional grazing rest and def980b27 adds freight receipts. Checked 25 owned files and the generated map. Java parsed only. No Gradle, game or install. Other sessions retain 93 status entries.
+**2026-12-26 · Local main through 04ea48b2d.** [Master plan](http://exo/office/o-6d8b58abd03c) · [Trial evidence](http://exo/office/o-3c1053ab7bd4) · [After the reset](http://exo/office/o-f47d9e8ff5bb). Caretaker spares 435f34a3c, grazing rest 47be658e8, freight def980b27 and return markers 04ea48b2d. 25 prior paths and five follow-up paths verified. Map and ledger current. Java parsed only. No Gradle, game or installation. Other sessions’ edits remain separate.
 
 **Act 0 alternatives [#3700](https://github.com/cybersicilian/exilecraft/issues/3700):** Guide descriptions and the act map now name later guide dependencies after alternate route credit; full-pack model regression checks cover the reported blockers and both final alternatives. Survival discovery, actual production and Act 1 opening remain unverified: the game-slot guard could not inspect processes in this sandbox.
 
@@ -153,6 +153,7 @@ Additional current work is recorded in [the current state archive](docs/handoff/
 - Blocked on Ian requesting a build, M, [#3580](https://github.com/cybersicilian/exilecraft/issues/3580) — Run construction reserve, poster and fixed-stock tests. Confirm a stale offer cannot pay.
 - Blocked on the same build, M, [#3091](https://github.com/cybersicilian/exilecraft/issues/3091) — Choose one of two loads, reload a partial receipt and reject duplicate pay.
 - Human, M, [#3337](https://github.com/cybersicilian/exilecraft/issues/3337) — Start Survival, share a spare, mill flour, open The Tolling Ring and rejoin. Record unaided stalls.
+- Blocked on a requested build, M, [#3641](https://github.com/cybersicilian/exilecraft/issues/3641) — Return from a rotated door with a decoy above its landing and both compass hands. Recover an old trip.
 - Blocked on a requested build, M, [#3341](https://github.com/cybersicilian/exilecraft/issues/3341) — Check species, region edges and salt attraction at the expiry tick.
 - Agents, S, [#3699](https://github.com/cybersicilian/exilecraft/issues/3699) — Teach plain use for posts and verify against whittling.
 - Agents, M, [#3700](https://github.com/cybersicilian/exilecraft/issues/3700) — Verify alternate routes reveal their later requirements.
@@ -190,7 +191,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 ## Open work
 
 - [#3580](https://github.com/cybersicilian/exilecraft/issues/3580) and [#3091](https://github.com/cybersicilian/exilecraft/issues/3091) · Verify physical origin, locked slots, loaded double storage, authority over the exact plan, failed placement, paid stock while away, partial delivery and legacy receipts. Run ParcelGameTest, ConstructionSupplyGameTest, CarryReceiptGameTest and TalkOffersGameTest on the next requested build. Verify a replaced, expired or replayed question cannot move goods.
-- [#3341](https://github.com/cybersicilian/exilecraft/issues/3341), [#3641](https://github.com/cybersicilian/exilecraft/issues/3641) and [#3300](https://github.com/cybersicilian/exilecraft/issues/3300) · Run SaltRestGameTest. Spend one wheat, reload and compare a second species and adjacent regions across 24,000 ticks. Check expiring tracks, one rotated opening and its return, protected seals and finite optical paths with sided receivers. Repeat with missing terrain.
+- [#3341](https://github.com/cybersicilian/exilecraft/issues/3341), [#3641](https://github.com/cybersicilian/exilecraft/issues/3641) and [#3300](https://github.com/cybersicilian/exilecraft/issues/3300) · Run SaltRestGameTest. Spend one wheat, reload and compare a second species and adjacent regions across 24,000 ticks. Run both RiftStabilizerGameTest orientations. Check a replaced marker, two decoys, blocked teleport, a rejoin before return and charge conservation. Verify protected seals and finite optical paths with sided receivers. Repeat with missing terrain.
 - [#3297](https://github.com/cybersicilian/exilecraft/issues/3297), [#3450](https://github.com/cybersicilian/exilecraft/issues/3450) and [#2391](https://github.com/cybersicilian/exilecraft/issues/2391) · Equip the soles and lining. Confirm actual pin geometry at ten degrees and on the eleven-car boundary. Visit a settled delve with a second reader. Confirm the original reward remains unique.
 - [#3337](https://github.com/cybersicilian/exilecraft/issues/3337) · Run WakeSparesGameTest. Race two arrivals for the same named blade, then check private stores and the solo route. Blind run on the shipping build. Watch the [stockpile instruction](https://github.com/cybersicilian/exilecraft/issues/3699) and [later dependencies](https://github.com/cybersicilian/exilecraft/issues/3700).
 
@@ -251,6 +252,8 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 ## Decisions
 
+- 2026-12-26 · #3641 keeps the actual return height on the trip. Crouching empty-handed recovers an old or damaged marker at the origin. The server retains the address until transfer succeeds.
+
 - 2026-12-26 · [Spares, grazing and freight](docs/progression/DESIGN-CALLS.md#spares-grazing-and-freight-2026-12-26) use existing stock and species data. A displayed action belongs to one conversation. A receipt ends it to prevent duplicate clicks from reversing the transfer.
 
 - 2026-12-26 · Separate paid construction inventory from public or mobile chests. A funded workpiece is consumed when the matching builder succeeds. A hand carrier takes the actual goods and a saved quote. Read the 1.3.16 client data with `python3 tools/progression/route_costs.py` on Python 3.11+. Bulk ethanol doubles the yield at the same 400 recipe ticks.
@@ -269,11 +272,12 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-26 19:09 MST** · codex-mcp-client · `main` `9adf5b8`→`04ea48b` (1 commit) · `h-a3f6fd` — 04ea48b2d records the exact return marker and verifies the arrival before consuming the trip. The five paths matched their expected contents. Java parsed, no build or game. **Next:** Under #3641 and #3303 run both RiftStabilizerGameTest orientations on the next requested build. Try a compass in either hand, a stacked decoy, reload before return, lost marker and refused teleport. **Decided:** Preserve a usable address on failure and require a deliberate recovery at the origin. Never place a block or load a chunk during a return check.
 - **2026-12-26 18:34 MST** · codex-mcp-client · `main` `4f4a443`→`3ea2fc1` (4 commits) · `h-4b2648` — Local source 3ea2fc196 includes the Caretaker transfer, regional herd rest and named freight settlement. Verified 25 exact files, generated map and 93 unrelated status entries retained. Java parsed only. **Next:** On the next requested build run TalkOffersGameTest, WakeSparesGameTest, SaltRestGameTest and CarryReceiptGameTest. Keep Survival, reload and multiplayer checks open under #3337, #3341 and #3091. **Decided:** A one-use offer binds the displayed goods and speaker. Successful receipts have no reverse action. Rest suspends salt attraction for one species without changing population growth.
 - **2026-12-26 09:56 MST** · codex-mcp-client · `main` `efd192c`→`e63c8e8` (3 commits) · `h-e677d3` — Local source e63c8e889 includes the first-grove and fuel checks (02fae1cae), funded work and provision routes (98f55f9bf), tracks, Reaches, gearing, pins and delve readings. All 87 selected paths match. No Gradle or game run. **Next:** At Ian’s next requested build, exercise #3580, #3091, #3341, #3641, #3300, #3297, #3450 and #2391. Keep #3337 for a fresh player. **Decided:** A seller supplies the issued plan. A carrier removes real stock and keeps one quote. Bulk fermentation doubles yield in the same 400 recipe ticks. Unrelated working edits were left alone.
 - **2026-12-23 13:45 MST** · codex-mcp-client · `main` at `efd192c`, no commits · `h-9493b7` — Verified all 92 NeoForge dependency files and shared 73 byte-identical copies on APFS in the detached exilecraft-build-9594e2f build at 9e2b2bd85. Kept separate paths, game world, logs and test results. **Next:** Keep local world data and run evidence until their owner verifies a separate recovery. See [[Exo worktree and storage recovery]]. **Decided:** Content and access metadata were verified before and after each independent copy. Different builds were retained even when their file names agreed. No edits to main or Gradle runs.
-- **2026-12-23 12:41 MST** · me · `ej/20261223-123934-45976b` at `94f2a87`, no commits · `h-fe168a` — Clarified the top face and required spacing in the #3699 Ledger text; regenerated localization and checked it. **Next:** Issue #3699 remains open: a Survival playthrough must compare plain and sneak-use and confirm loop, storage and keep credit; static-only scope did not run the game. **Decided:** Name the top face and leave a ground block between posts, as required by the placement and rectangle handlers.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-23 12:41 MST** · me · `h-fe168a` — Clarified the top face and required spacing in the #3699 Ledger text; regenerated localization and checked it. **Next:** Issue #3699 remains open: a Survival playthrough must compare plain and sneak-use and confirm loop, storage and keep credit; static-only scope did not run the game.
 - **2026-12-23 12:32 MST** · me · `h-9619a0` — Corrected #3699 Stockpile Ledger instructions and regenerated localization; generator check passes. **Next:** Survival comparison and credit verification remain for #3699; static-only scope did not run the game.
 - **2026-12-23 12:32 MST** · me · `h-904e34` — Clarified Act 0 alternate-route prerequisites and added model regression checks for #3700. **Next:** Run an alternate route in Survival; inspect Ledger and Wayfinder at the stall, verify actual milling or windmill production and Act 1 opening.
 - **2026-12-23 12:13 MST** · codex-mcp-client · `h-373e8a` — Rebuilt Exile Core (63 tests passed) and installed the 468 sprites and trait groups from 8086a14ed and 19678654c in fg27-test-all. **Next:** Ready for normal play.
@@ -284,7 +288,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-23 09:59 MST** · codex-mcp-client · `h-f29a57` — Bind new rollback records to verified bytes. **Issues:** opened #3698; closed #3698.
 - **2026-12-22 15:43 MST** · me (after codex-mcp-client) · `h-4af977` — Assigned five missing sea creature roles and regenerated mob budgets; static check passes **Next:** Run requested build, GameTests, client sword and balance checks, and timed boss fights with access to shared queues; #3515 remains open
 - **2026-12-22 15:42 MST** · me · `h-540460` — Attempted requested #3549 build and checked game-slot availability; sandbox blocks both guards **Next:** Run python3 tools/game-slot/build.py :exile-core:build with access to the shared build queue; then run the exile_form GameTests and inspect all five machines in one slotted client, saving screenshots…
-- **2026-12-22 13:57 MST** · codex-mcp-client · `h-f63c62` — Correct FD pot slot loading, output detection and cold-clock synchronization; extend kitchen GameTest (#3132). **Next:** Keep #3132 open: handle multi-serving recipe container quantities and collection, then compile and run FarmersPotHubGameTest with and without Farmer's Delight.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
