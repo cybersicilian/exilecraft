@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 09:59 MST, by codex-mcp-client: 68c51c4c76 adds the private Linux dedicated server and idle-only full-pack updater. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 10:12 MST, by codex-mcp-client: a068aa1fbb targets a Linux VPS with SSH delivery and a read-only local feed. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -82,7 +82,7 @@ Additional current work is recorded in [the current state archive](docs/handoff/
 
 ## Current state
 
-**2026-12-27 · [#3707](https://github.com/cybersicilian/exilecraft/issues/3707)** · [Private Linux server](server/README.md) follows full launcher releases with idle checks and per-world rollback. 17 Linux supervisor tests and 18 pack regressions passed. Staged 395 mods from BC27 and Private Alpha. Game slot occupied, no boot, EULA approval, publication or deployment.
+**2026-12-27 · [#3707](https://github.com/cybersicilian/exilecraft/issues/3707)** · [Private Linux server](server/README.md) targets Contabo VPS 8 with a private SSH feed, idle-only updates and rollback. Ubuntu 24.04.5 container passed 19 tests, systemd verification and game-account read-only checks. No VPS access, EULA acceptance or real boot.
 
 **2026-12-27 · [#3706](https://github.com/cybersicilian/exilecraft/issues/3706)** · [Private delivery](launcher/delivery/README.md) and Microsoft friends access tested with local Worker, D1, R2 and simulated providers. 445 mods installed in isolation. No live deployment. Personal Wrangler refresh failed, no confirmed personal Entra app.
 
@@ -159,7 +159,7 @@ Further current-state details: [current state archive](docs/handoff/current-stat
 
 ## Triage
 
-- Human, M, [#3707](https://github.com/cybersicilian/exilecraft/issues/3707) — Approve a private full-pack feed, EULA and test host before supervised login and recovery checks.
+- Human, M, [#3707](https://github.com/cybersicilian/exilecraft/issues/3707) — Verify delivered Ubuntu, storage and daily backups. Authorize EULA, private access and approved test releases before play.
 
 - Blocked, M, [#3706](https://github.com/cybersicilian/exilecraft/issues/3706) — Verify Ian’s personal Gmail Cloudflare ID and Microsoft registration, then test live private admission, revocation and rollback. Never use TPD.
 
@@ -206,7 +206,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Open work
 
-- [#3707](https://github.com/cybersicilian/exilecraft/issues/3707) · Verify systemd, private tunnel, allowlist, two approved releases and recovery on a disposable Linux world. See [operations](server/README.md).
+- [#3707](https://github.com/cybersicilian/exilecraft/issues/3707) · [VPS acceptance](server/README.md) still needs live systemd, SSH restrictions, login, idle update, failure recovery and off-host restore with a disposable world.
 
 - [#3706](https://github.com/cybersicilian/exilecraft/issues/3706) · Personal account provisioning and live Minecraft Services approval. See [deployment guide](launcher/delivery/README.md).
 
@@ -297,6 +297,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-27 10:12 MST** · codex-mcp-client · `h-4066ac` — a068aa1fbb targets a Linux VPS with SSH delivery and a read-only local feed. **Next:** Follow #3707 on an approved disposable host.
 - **2026-12-27 09:59 MST** · codex-mcp-client · `main` `44f91ba`→`68c51c4` (2 commits) · `h-d0ff47` — 68c51c4c76 adds the private Linux dedicated server and idle-only full-pack updater. 17 Linux supervisor tests and 18 pack regressions passed. BC27 28d61da292c8 and Private Alpha 2de492398e22 staged 395 mods each. Alpha matched the server ZIP paths and CRCs for all jars and 13,401 datapack files. **Next:** Linux operator acceptance #3707. Three slot waits busy, no real JVM startup, EULA, signed-in play, cloud access, publication or deployment. Live private feed and VM decisions remain with Ian. **Decided:** Use launcher release.json via private file, HTTPS or read-only GCS. Cloudflare #3706 has only client content. Hold admissions through save and trial, copy the stopped game, keep one previous generation and quarantine failed trials. **Issues:** opened #3707.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-27 09:58 MST** · codex-mcp-client · `h-e09102` — Rechecked the original 209 Exilecraft checkouts after h-4843f9. **Next:** Consult /Users/iancaltabiano/Documents/Codex/2026-12-26/for-f/work/exile/review.tsv before any further retirements.
