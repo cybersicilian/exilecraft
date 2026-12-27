@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 07:56 MST, by me: Investigated #3601 sky-city Wayworks integration and documented deterministic fallback and placement constraints; implementation remains open. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 08:42 MST, by codex-mcp-client: #3573 kiln yard 628999a652 skips 1,014 block entity probes per waiting or blocked decision. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -73,6 +73,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 **2026-12-26 · Local main 0f8eca0ae.** [Plan](http://exo/office/o-6d8b58abd03c) · [Trials](http://exo/office/o-3c1053ab7bd4) · [Teams](http://exo/office/o-f47d9e8ff5bb). Caretaker spares, grazing rest, freight receipts and Reach returns. Check the standing body before entry. Hints follow the level. A Take expires with its page. 24 Java files parsed, 4 JSON checked, 93 other entries preserved. No Gradle or game.
 
 **Act 0 alternatives [#3700](https://github.com/cybersicilian/exilecraft/issues/3700):** Guide descriptions and the act map now name later guide dependencies after alternate route credit; full-pack model regression checks cover the reported blockers and both final alternatives. Survival discovery, actual production and Act 1 opening remain unverified: the game-slot guard could not inspect processes in this sandbox.
+
+#3573 · Kiln yard 628999a652 verified offline only.
 
 #3701 · fg27-test-all installed. Verified 2,971 icons and 92 grouped traits.
 
@@ -278,6 +280,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-27 08:42 MST** · codex-mcp-client · `main` `c59bf1e`→`fe2aca3` (11 commits) · `h-bac566` — #3573 kiln yard 628999a652 skips 1,014 block entity probes per waiting or blocked decision. Eight waiting stacks need 16 recipe calls instead of 72 per board read. Offline model matched 1,023 cases. **Next:** Rolling build owner to run KilnYardGameTest and profile matched burning kilns. Uncompiled here. **Decided:** Reuse duration only within one board read to respect changed loads and recipes.
 - **2026-12-27 07:56 MST** · me · `ej/20261227-075529-d91392` at `96280ec`, no commits · `h-25ab01` — Investigated #3601 sky-city Wayworks integration and documented deterministic fallback and placement constraints; implementation remains open. **Next:** Implement bounded Wayworks sky building and garden feature templates, preserve founding and dwellers, and verify in a world with start timings under #3601. **Decided:** Do not add synchronous per-building helper waits to sky starts; a helper-independent fallback is needed.
 - **2026-12-27 07:37 MST** · codex-mcp-client · `main` at `f9cfd0c`, no commits · `h-4843f9` — Retired 91 of 300 linked Exilecraft checkouts after exact integration into main and the local origin/main tracking ref. Rechecked retained branches, Git registrations and Exo continuation records. Archived the superseded handoffs for #1476 and #3447 with their histories. No game code changed. **Next:** Keep 209 remaining checkouts. Of these, 163 lack exact integration, 26 have Git locks and 20 have other local state, work assignments or build evidence. Use work/retire/retained.tsv in the 2026-12-26/for-f maintenance workspace for individual conditions. Work on main under the project rules. **Decided:** Kept all branches and unresolved handoffs. Verified recovery copies for ignored files before removing eligible trees. No force, branch deletion, game launch or build.
 - **2026-12-26 20:53 MST** · codex-mcp-client · `main` `f3cb360`→`0f8eca0` (2 commits) · `h-50ec31` — 0f8eca0ae and 341b12109 protect visible freight offers, species reports and Reach returns. A standing traveller must fit. Discard misplaced hints before display. Parsed 24 Java and four JSON files. No build. **Next:** #3091 #3341 #3303 #3641. On the next requested build exercise one-use Take, field notes, old markers and scaled clearance. Try a rapid return before a delayed hint. Verify both door rotations in Survival. **Decided:** Keep receipts private. Require an exact offer. Clear spatial hints on dimension change without consuming the display interval. Preserve the 93 unrelated entries.
