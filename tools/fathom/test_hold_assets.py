@@ -22,6 +22,13 @@ def errors(outputs):
                 if ref.startswith('exile_wilderness:block/'):
                     target = a / 'textures/block' / (ref.split('/')[-1] + '.png')
                     if target not in outputs: problems.append(str(path) + ': texture')
+    for path, data in outputs.items():
+        if '/blockstates/' not in str(path): continue
+        for value in json.loads(data)['variants'].values():
+            model = value['model']
+            if model.startswith('exile_wilderness:block/'):
+                target = a / 'models/block' / (model.split('/')[-1] + '.json')
+                if target not in outputs: problems.append(str(path) + ': model')
     tag = json.loads(outputs[d / 'tags/block/hold_growth_frames.json'])
     if 'exile_wilderness:hold_frame' not in tag['values']: problems.append('frame tag')
     return problems
@@ -31,6 +38,9 @@ class AssetGraphTest(unittest.TestCase):
     def test_missing_texture_is_rejected(self):
         outputs = dict(assets.outputs); del outputs[assets.ASSETS / 'textures/block/hold_shell.png']
         self.assertTrue(any('texture' in error for error in errors(outputs)))
+    def test_missing_model_is_rejected(self):
+        outputs = dict(assets.outputs); del outputs[assets.ASSETS / 'models/block/lamp_polyp_2.json']
+        self.assertTrue(any('model' in error for error in errors(outputs)))
     def test_missing_frame_tag_member_is_rejected(self):
         outputs = dict(assets.outputs); outputs[assets.DATA / 'tags/block/hold_growth_frames.json'] = b'{"values": []}'
         self.assertIn('frame tag', errors(outputs))
