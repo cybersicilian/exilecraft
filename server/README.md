@@ -1,4 +1,4 @@
-# Private Exilecraft server
+# Exilecraft server
 
 The [Linux VPS setup](#install-on-a-linux-vps) uses SSH for release delivery and private access.
 The Linux supervisor follows the [launcher](../launcher/README.md) full-pack channel.
@@ -212,6 +212,35 @@ while stopped. Defaults are eight players, view distance eight, simulation dista
 six and survival. The supervisor reserves the loopback bind, game port, online
 authentication, enforced allowlist, world name, command blocks, query, RCON and
 e4mc host configuration. Both e4mc hosting modes are disabled at every boot.
+
+## Paired Nightly and optional direct join
+
+The current Contabo setup follows the [paired publisher](../launcher/delivery/README.md#pair-nightly-with-a-dedicated-server).
+The private SSH mirror remains available for recovery. The remaining private setup
+instructions describe the defaults. The public entry and account policy are independent.
+
+* Set `FEED=https://YOUR-WORKER/v1/host/release.json` in /etc/exilecraft/channel.
+  Install the publisher's **server-read.key only** as /etc/exilecraft/server-read.key,
+  root-owned mode 0600. Install nightly.conf in /etc/systemd/system/exilecraft.service.d/.
+  systemd supplies the credential to the supervisor. Verify the hash before switching.
+  Remove this drop-in and the channel override to go back to the local feed.
+* Direct join uses the supplied exilecraft-join@.socket and exilecraft-join@.service
+  templates in /etc/systemd/system. After daemon-reload, enable and start
+  `exilecraft-join@YOUR_PUBLIC_IPV4.socket` with the actual assigned IPv4 address.
+  It forwards only TCP 25565 through the same admission gate. Keep 25566, query,
+  RCON and UDP closed. Clients appear local to Java. Moderate by authenticated UUID.
+  Disable and stop both the socket and its service to return to tunnels only.
+* By default only allowlisted accounts can join. To admit every authenticated Java
+  player, use a separate access.conf drop-in with a [Service] section and
+  `Environment=EXILECRAFT_ACCESS=authenticated`. Anyone with a valid account and
+  compatible pack can then alter the world. Preserve a clean backup before opening.
+  Remove that setting to enforce the existing whitelist.json again. Apply service
+  changes with daemon-reload and a clean restart when empty. Both modes force
+  online-mode=true. Neither grants operator privileges.
+* Check `systemctl is-enabled`, the Serving hash, game status over the real entry
+  and the generated server.properties after each change. If a public server-list
+  monitor repeatedly pings the gate it can defer updates. Use the service journal
+  for ongoing checks. A pending switch waits for the quiet interval.
 
 ## Connect privately
 

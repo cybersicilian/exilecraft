@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parent
 
 
 @contextmanager
-def worker(path,mode):
+def worker(path,mode,server=""):
     cert, key = path/"cert.pem", path/"key.pem"
     subprocess.run(["openssl","req","-x509","-newkey","rsa:2048","-nodes","-days","1","-subj","/CN=localhost",
                     "-addext","subjectAltName=IP:127.0.0.1,DNS:localhost","-out",cert,"-keyout",key],
@@ -24,7 +24,7 @@ def worker(path,mode):
     client = "00000000-aaaa-aaaa-aaaa-000000000000"
     cfg = path/"local.json"
     read=secrets.token_urlsafe(48)
-    cfg.write_bytes(encode(dict(read=read,cert=str(cert),key=str(key),admin=admin,write=write,client=client,mode=mode)))
+    cfg.write_bytes(encode(dict(server=server,read=read,cert=str(cert),key=str(key),admin=admin,write=write,client=client,mode=mode)))
     with subprocess.Popen(["node","local.mjs",cfg],cwd=ROOT,stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True) as p:
         try:
             url = p.stdout.readline().strip()
@@ -189,7 +189,56 @@ def check(tmp, admin, player, classes):
     print("PASS private Worker, R2 deduplication, stale promotion rejection, all channels, rollback",flush=True)
 
 
+def paired_check(tmp):
+    key=secrets.token_urlsafe(48)
+    with worker(tmp,"launcher",key) as (admin,player):
+        host=Publisher(admin.endpoint.removesuffix("/v1/"),key,str(tmp/"cert.pem"))
+        route="host/release.json"
+        assert host.call("GET",route,absent=True) is None
+        assert host.session.get(host.endpoint+"channels/nightly").status_code==401
+        assert host.session.put(host.endpoint+route,data=b"x").status_code==405
+        for client in [player,admin]:
+            assert client.session.get(client.endpoint+route).status_code==401
+        for client in [player,host]:
+            assert client.session.put(client.endpoint+"host-parts/"+"a"*64,data=b"x").status_code==403
+        archive=tmp/"test.mrpack"
+        upload(admin,tmp,"3","beta")
+        with ZipFile(archive) as z:
+            try: admin.publish(z,bundle(z,"bad"),"nightly",paired=True)
+            except ValueError as e: assert "Missing data pack" in str(e)
+            else: raise AssertionError("Incomplete server export")
+        with ZipFile(archive,"a") as z:
+            for name in ("exile-ores","exile-progression","exile-tags","exile-world"):
+                z.writestr("overrides/moonlight-global-datapacks/"+name+"/pack.mcmeta",b"{}")
+            z.writestr("server-overrides/config/large",b"p"*(16<<20))
+        with ZipFile(archive) as z:
+            build=bundle(z,"Paired preview")
+            admin.publish(z,build,"nightly",paired=True)
+            admin.publish(z,build,"nightly",paired=True)
+        ptr=json.loads(host.call("GET",route))
+        assert ptr["sha256"]==hashlib.sha256(archive.read_bytes()).hexdigest()
+        assert host.call("GET","host/"+ptr["file"])==archive.read_bytes()
+        assert player.session.get(player.endpoint+"host/"+ptr["file"]).status_code==401
+        assert set(player.pointer("nightly"))=={"manifest","previous"}
+        before=admin.pointer("nightly")
+        for changed,code in [({"expectedHost":None},409),({"host":None},400),
+                             ({"host":dict(sha256="c"*64,size=1,parts=["f"*64])},400)]:
+            payload=dict(manifest=build.digest,expected=build.digest,host=before["host"],expectedHost=ptr["sha256"])
+            assert admin.session.put(admin.endpoint+"channels/nightly",data=encode(payload|changed)).status_code==code
+        assert admin.pointer("nightly")==before
+        with ZipFile(archive,"a") as z:
+            z.writestr("server-overrides/config/second",b"host-only")
+        with ZipFile(archive) as z:
+            admin.publish(z,bundle(z,"Next"),"nightly",paired=True)
+        assert host.call("GET","host/"+ptr["file"],absent=True) is None
+        assert admin.rollback("nightly")==build.digest
+        assert json.loads(host.call("GET",route))==ptr
+        print("PASS paired Nightly, multi-part download, retry, missing part, stale pointer, rollback and role separation")
+
+
 if __name__=="__main__":
+    with TemporaryDirectory() as folder:
+        paired_check(Path(folder))
     with TemporaryDirectory() as folder, worker(Path(folder),"launcher") as clients:
         check(Path(folder),*clients,None)
         print("PASS possession grants reads only, wrong key, admin and publishing denied")

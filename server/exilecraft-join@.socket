@@ -1,0 +1,11 @@
+[Unit]
+Description=Authenticated Minecraft entry at %i
+
+[Socket]
+ListenStream=%i:25565
+FreeBind=yes
+NoDelay=yes
+Backlog=64
+
+[Install]
+WantedBy=sockets.target

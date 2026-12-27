@@ -116,25 +116,73 @@ class Publisher:
         raw = self.call("GET","channels/"+channel,absent=True)
         return json.loads(raw) if raw else {"manifest":None,"previous":None}
 
-    def switch(self, channel, digest, expected):
+    def stage_host(self, archive):
+        # Read the same open archive as the player publisher, never a second path.
+        from pathlib import Path
+        if Path(__file__).with_name("server_release.py").is_file():
+            from server_release import plan
+        else:
+            from importlib.util import spec_from_file_location, module_from_spec
+            spec=spec_from_file_location("server_release",Path(__file__).resolve().parents[2]/"server/release.py")
+            module=module_from_spec(spec)
+            spec.loader.exec_module(module)
+            plan=module.plan
+        plan(archive)
+        source=archive.fp
+        source.seek(0)
+        checksum=sha256()
+        size=0
+        parts=[]
+
+        def send(block):
+            key=sha256(block).hexdigest()
+            client=Publisher(self.endpoint.removesuffix("/v1/"),
+                             self.session.headers["Authorization"].removeprefix("Bearer "),self.session.verify)
+            with client.session:
+                if client.call("HEAD","host-parts/"+key,absent=True) is None:
+                    client.call("PUT","host-parts/"+key,block)
+            return key
+
+        with ThreadPoolExecutor(max_workers=3) as pool:
+            for group in batched(iter(lambda:source.read(16<<20),b""),3):
+                if len(parts)+len(group)>32:
+                    raise ValueError("Nightly server archive exceeds 512 MiB")
+                for block in group:
+                    checksum.update(block)
+                    size+=len(block)
+                parts.extend(pool.map(send,group))
+                print("Staged",size,"server archive bytes",flush=True)
+        return dict(sha256=checksum.hexdigest(),size=size,parts=parts)
+
+    def switch(self, channel, digest, expected, host=None, expected_host=None):
         if channel not in CHANNELS or not HASH.fullmatch(digest):
             raise ValueError("Invalid channel or digest")
         raw = self.call("GET","manifests/"+digest)
         if sha256(raw).hexdigest() != digest:
             raise ValueError("Bad manifest readback")
-        self.call("PUT","channels/"+channel,encode(dict(manifest=digest,expected=expected)))
-        if self.pointer(channel)["manifest"] != digest:
+        change=dict(manifest=digest,expected=expected)
+        if host:
+            change.update(host=host,expectedHost=expected_host)
+        self.call("PUT","channels/"+channel,encode(change))
+        actual=self.pointer(channel)
+        if actual["manifest"]!=digest or actual.get("host")!=host:
             raise RuntimeError("Channel changed during publication")
 
     def rollback(self, channel):
         current = self.pointer(channel)
         if not current["previous"]:
             raise ValueError("No previous release")
-        self.switch(channel,current["previous"],current["manifest"])
+        if current.get("host") and not current.get("previousHost"):
+            raise ValueError("Cannot roll back to a client-only Nightly")
+        self.switch(channel,current["previous"],current["manifest"],current.get("previousHost"),
+                    current.get("host",{}).get("sha256"))
         return current["previous"]
 
-    def publish(self, z, build, channel):
-        old = self.pointer(channel)["manifest"]
+    def publish(self, z, build, channel, paired=False):
+        old = self.pointer(channel)
+        if paired and channel!="nightly":
+            raise ValueError("Only Nightly supplies the dedicated server")
+        host=self.stage_host(z) if paired else None
         workers = local()
 
         def transfer(group):
@@ -178,5 +226,7 @@ class Publisher:
                 if index % 50 == 0:
                     print("Verified",index*32,"objects of",len(build.objects),flush=True)
         self.call("PUT","manifests/"+build.digest,build.body)
-        self.switch(channel,build.digest,old)
+        self.switch(channel,build.digest,old["manifest"],host,old.get("host",{}).get("sha256"))
+        if host:
+            print("Verified server Nightly",host["sha256"],flush=True)
         return {"manifest":build.digest,"channel":channel,"new_objects":count,"payload_bytes":total}

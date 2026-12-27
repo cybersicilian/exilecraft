@@ -206,6 +206,22 @@ class Packaging(Fixture, unittest.TestCase):
             record = stage(self.store, self.publish(b"2"), None)
         self.assertTrue((self.store.game(record) / release.ARGS).exists())
 
+    def test_authenticated_access_is_explicit_and_reversible(self):
+        game = self.store.game(self.candidate())
+        props = game / "server.properties"
+        props.write_text("online-mode=false\nwhite-list=true\nenable-rcon=true\n")
+        saved = game / "whitelist.json"
+        saved.write_bytes(b'[{"name":"example"}]')
+        for setting, flag in (("authenticated","false"), ("unknown","true"), ("authenticated","false")):
+            with patch.dict("os.environ", {"EXILECRAFT_ACCESS":setting}):
+                privacy(game)
+            lines = props.read_text().splitlines()
+            for key in ("white-list", "enforce-whitelist"):
+                self.assertEqual([v for v in lines if v.startswith(key+"=")], [key+"="+flag])
+            self.assertTrue({"online-mode=true","server-ip=127.0.0.1","enable-rcon=false",
+                             "enable-query=false"}.issubset(lines))
+            self.assertEqual(saved.read_bytes(), b'[{"name":"example"}]')
+
     def test_privacy(self):
         game = self.store.game(self.candidate())
         props = game / "server.properties"

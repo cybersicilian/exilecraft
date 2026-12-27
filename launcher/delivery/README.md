@@ -78,6 +78,34 @@ Use only the add command for the configured mode. The admin endpoint resolves a 
 
 For identity-based modes, distribute only the launcher scripts and JAR with the generated **delivery.json** next to the JAR or in the player's ~/.exilecraft. This file contains only the HTTPS endpoint, client ID and mode. Players use **Sign in with Microsoft** and select Stable, Beta or Nightly. One four-hour Exilecraft session stays in memory while the launcher is open. **Sign out** removes it from D1 and clears local memory. The browser's Microsoft SSO session is separate. Closing the launcher drops the local token. Network failures during sign-out leave the server record valid until expiry or revocation.
 
+## Pair Nightly with a dedicated server
+
+The personal publisher has `"server_channel": "nightly"` in the private owner.json.
+Keep that setting and use the current operator kit for every deployment. Older
+Workers lack the host route. The normal publish command below takes **one full
+.mrpack** and advances both downloads in one conditional R2 write. Publishing
+Nightly authorizes the server to run that build, including preview code. Exporting
+locally, committing to Git, updating the launcher ZIP and publishing Beta or Stable
+do not change the server.
+
+In launcher mode, deploy generates a separate private server-read.key alongside
+owner.json. Only that key can fetch the current full pack from
+`/v1/host/release.json` and its sibling archive. Install it on the VPS using
+[the server instructions](../../server/README.md#paired-nightly-and-optional-direct-join).
+Never include it in the player ZIP or a URL. Neither read key can publish. The
+launcher gets only its filtered manifest and files. Keep the operator kit private.
+
+The publisher checks the same server layout as the VPS and stages up to 32
+immutable 16 MiB chunks. Rerun the same command after an interruption. Chunks
+deduplicate by digest and are retained, so monitor private R2 storage growth.
+The operator ZIP must include a copy of server/release.py as delivery/server_release.py.
+The repository uses that module directly.
+
+A channel rollback requires a paired predecessor and changes the download pointer
+only. The server refuses automatic downgrades to previously played saves. Coordinate
+player rollback with a stopped, backed-up manual server rollback. If a boot fails,
+the VPS quarantines the candidate while Nightly clients may still need to roll back.
+
 ## Publish, verify and roll back
 
 ```sh

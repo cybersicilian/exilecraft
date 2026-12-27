@@ -130,6 +130,18 @@ def launcher_access(keys):
     return token
 
 
+def server_access(keys):
+    path=keys.with_name("server-read.key")
+    if not path.exists():
+        with path.open("x") as stream:
+            stream.write(secrets.token_urlsafe(48))
+    value=path.read_text().strip()
+    if (path.stat().st_mode & 0o077 or not re.fullmatch("[a-zA-Z0-9_-]{64}",value)
+            or value in json.loads(keys.read_text()).values() or value==launcher_access(keys)):
+        raise ValueError("Expected a separate, private server read key")
+    return value
+
+
 def download_id(home):
     path=home/"launcher-link.key"
     if not path.exists():
@@ -191,14 +203,17 @@ def deploy(pin,api,keys):
         raise PermissionError("The operator secret file must be private")
     with tempfile.TemporaryDirectory() as tmp:
         folder=Path(tmp)
-        for file in ("worker.mjs","friends.mjs"):
+        for file in ("worker.mjs","friends.mjs","host.mjs"):
             shutil.copy(ROOT/file,folder/file)
         (folder/"wrangler.json").write_bytes(encode(config(pin,uuid)))
         bundle=keys.resolve()
         if pin["mode"]=="launcher":
             bundle=folder/"bindings.json"
-            bundle.write_bytes(encode(json.loads(keys.read_text()) | {"LAUNCHER_READ":launcher_access(keys),
-                "DOWNLOAD_ID":download_id(keys.parent)}))
+            bindings=json.loads(keys.read_text()) | {"LAUNCHER_READ":launcher_access(keys),
+                "DOWNLOAD_ID":download_id(keys.parent)}
+            if pin.get("server_channel")=="nightly":
+                bindings["SERVER_READ"]=server_access(keys)
+            bundle.write_bytes(encode(bindings))
         wrangler(["deploy","--config","wrangler.json","--secrets-file",str(bundle)],pin["account_id"],folder)
 
 
@@ -274,7 +289,8 @@ def main():
         return share(pub,endpoint,home,args.file)
     if args.verb=="publish":
         with ZipFile(args.file) as z:
-            print(pub.publish(z,bundle(z,args.label),args.channel))
+            paired=args.channel=="nightly" and pin.get("server_channel")=="nightly"
+            print(pub.publish(z,bundle(z,args.label),args.channel,paired=paired))
         return
     if args.verb=="rollback":
         print(pub.rollback(args.channel))

@@ -1,3 +1,4 @@
+import {serve,part,complete} from "./host.mjs";
 import {authorized,identity,secret} from "./friends.mjs";
 // Private R2 binding. Immutable objects use SHA-256 keys. Only channel pointers can change.
 const HASH = /^[a-f0-9]{64}$/;
@@ -73,14 +74,23 @@ async function upload(request, bucket) {
   return response(204);
 }
 
-async function setChannel(request, bucket, key) {
-  const {manifest, expected} = await parse(request);
+async function setChannel(request, bucket, key, paired) {
+  const {manifest, expected, host, expectedHost} = await parse(request);
   if (!HASH.test(manifest) || !(expected === null || HASH.test(expected))) return response(400);
   if (!await bucket.head("manifests/" + manifest)) return response(404);
   const current = await bucket.get(key);
-  if ((current ? (await current.json()).manifest : null) !== expected) return response(409);
-  if (manifest === expected) return response(204);
-  const result = await bucket.put(key, JSON.stringify({manifest, previous:expected}), {
+  const old=current ? await current.json() : {};
+  if ((old.manifest ?? null)!==expected) return response(409);
+  const next={manifest,previous:expected};
+  if (paired) {
+    if ((old.host?.sha256 ?? null)!==expectedHost) return response(409);
+    if (!await complete(bucket,host)) return response(400);
+    if (old.host?.sha256===host.sha256 && manifest===expected) return response(204);
+    next.host=host;
+    next.previousHost=old.host ?? null;
+  } else if (host || old.host) return response(409);
+  else if (manifest===expected) return response(204);
+  const result = await bucket.put(key, JSON.stringify(next), {
     onlyIf: current ? {etagMatches:current.etag} : {etagDoesNotMatch:"*"}, storageClass:"Standard"
   });
   return response(result ? 204 : 409);
@@ -106,7 +116,7 @@ async function playerKey(env) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const auth = request.headers.get("Authorization");
     const admin = secret(auth, env.PUBLISH_TOKEN);
     const url = new URL(request.url);
@@ -116,6 +126,13 @@ export default {
     if (url.search) return response(400);
     const [,version,kind,id,...rest] = url.pathname.split("/");
     if (version !== "v1" || rest.length) return response(404);
+    if (kind==="host" || kind==="host-parts") {
+      try {
+        if (kind==="host") return await serve(request,env,id,ctx);
+        if (!admin || !env.SERVER_READ) return response(403);
+        return await part(request,env.PACK,id);
+      } catch { return response(502); }
+    }
     const shared = env.IDENTITY_MODE === "launcher";
     if (kind === "auth" || kind === "admin") {
       if (shared) return response(403);
@@ -163,10 +180,14 @@ export default {
       const key = kind + "/" + id;
       if (method === "GET") {
         const object = await bucket.get(key);
+        if (object && kind==="channels" && !admin) {
+          const {manifest,previous}=await object.json();
+          return data({manifest,previous});
+        }
         return object ? response(200,object.body) : response(404);
       }
       if (!admin || method !== "PUT") return response(403);
-      if (kind === "channels") return await setChannel(request,bucket,key);
+      if (kind === "channels") return await setChannel(request,bucket,key,id==="nightly" && !!env.SERVER_READ);
       if (kind === "manifests") await immutable(bucket,key,id,await bytesOf(request,16<<20));
       else {
         // R2 validates the checksum while streaming, before committing the object.

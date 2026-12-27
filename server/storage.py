@@ -18,11 +18,11 @@ difficulty=normal
 allow-flight=true
 spawn-protection=0
 """
-PRIVATE = """server-ip=127.0.0.1
+PROTECTED = """server-ip=127.0.0.1
 server-port=25566
 online-mode=true
-white-list=true
-enforce-whitelist=true
+white-list={allowlist}
+enforce-whitelist={allowlist}
 enable-rcon=false
 enable-query=false
 enable-command-block=false
@@ -36,10 +36,13 @@ MANAGED = CONTENT | {"libraries", "logs", "crash-reports", ".defaults.json", "eu
 def privacy(game):
     props = game / "server.properties"
     raw = props.read_bytes() if props.exists() else DEFAULTS.encode()
+    # Only an explicit service setting can admit every authenticated account.
+    allowlist = "false" if os.environ.get("EXILECRAFT_ACCESS") == "authenticated" else "true"
+    enforced = PROTECTED.format(allowlist=allowlist).encode()
     # Last assignment wins in java.util.Properties. A blank line ends any continuation.
-    keys = tuple(key.split(b"=")[0] + b"=" for key in PRIVATE.encode().splitlines())
+    keys = tuple(key.split(b"=")[0] + b"=" for key in enforced.splitlines())
     keep = [line for line in raw.splitlines() if not line.startswith(keys)]
-    props.write_bytes(b"\n".join(keep).rstrip(b"\n") + b"\n\n" + PRIVATE.encode())
+    props.write_bytes(b"\n".join(keep).rstrip(b"\n") + b"\n\n" + enforced)
     e4mc = game / "config/e4mc/e4mc.toml"
     e4mc.parent.mkdir(parents=True, exist_ok=True)
     e4mc.write_text(TUNNEL)
