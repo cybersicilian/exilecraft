@@ -82,6 +82,8 @@ Additional current work is recorded in [the current state archive](docs/handoff/
 
 ## Current state
 
+**Fathom Holds [#3675](https://github.com/cybersicilian/exilecraft/issues/3675) / [#3676](https://github.com/cybersicilian/exilecraft/issues/3676), 2026-12-27:** `2e2aa93ae7` filters registered Hold folk through the resident water-breathing contract and refuses empty eligibility; `6a9e6074e7` gives Merrow actual deep gills and checks production species, rejected land residents and the surveyed-capital API. Offline Fathom integration, Hold site and Carcini checks pass. Java compilation, JUnit, GameTests and new/old-save live Hold, breathing and uniqueness checks remain open; bounded survey may return no capital. Resume handoff h-752fd2.
+
 #3573 · 12/27 · Each secondary HUD gauge reads once per frame. Absent dials skip sky checks. Full journal saves 3 wraps. Build and live timing pending.
 
 **2026-12-27 · [#3686](https://github.com/cybersicilian/exilecraft/issues/3686):** Deep-line source and exact-zone Tide data are implemented. The hand reel sounds loaded water across the seam, rolls once through Tide on retrieval and credits Fishing; unloaded chunks wait, obstruction or distance loses line wear, and cancellation clears deployment. Offline data and source/model checks pass. Java compilation, JUnit, chunk tickets, real catch selection and client survival play remain unverified by request; keep #3686 open. Handoff h-0b53dc.
