@@ -50,6 +50,17 @@ class SeaHoldIntegration(unittest.TestCase):
         self.assertIn('tag.putString("Species"', body)
         self.assertIn('tag.getString("Species")', body)
 
+    def test_old_saved_capital_blocks_duplicate_before_founding(self):
+        source = read('mods/exile-command/src/main/java/com/cybersicilian/exile_command/compat/CommonsTowns.java')
+        body = source[source.index('public static java.util.Optional<UUID> seaHold'):]
+        self.assertLess(body.index('existing.settlement.name.equals("Throne Hold")'), body.index('data.found(level, hall, name)'))
+        self.assertIn('existing.dimension.equals(dimension) && existing.capital', body)
+        def blocks(towns, dimension):
+            return any(d == dimension and capital and name == 'Throne Hold' for d, capital, name in towns)
+        self.assertTrue(blocks([('fathom', True, 'Throne Hold')], 'fathom'))
+        self.assertFalse(blocks([('other', True, 'Throne Hold'), ('fathom', False, 'Throne Hold')], 'fathom'))
+        self.assertFalse(blocks([], 'fathom'))
+
     def test_shell_has_covered_corridors_and_separate_homes(self):
         piece = read('mods/exile-command/src/main/java/com/cybersicilian/exile_command/role/growth/SeaHoldPiece.java')
         self.assertIn('new int[][] {{-14, 0}, {0, 0}, {14, 0}, {0, -14}, {0, 14}}', piece)

@@ -159,6 +159,15 @@ public final class CommonsTowns {
     /** Found a sea hold only on an unclaimed column; never inherit another town's folk mix. */
     public static java.util.Optional<UUID> seaHold(ServerLevel level, BlockPos hall, boolean capital) {
         SettlementData data = SettlementData.get(level.getServer());
+        // Old saves may already contain a Throne Hold even if the placement reservation is absent.
+        // Never create another one merely because a new start was generated elsewhere.
+        if (capital) {
+            String dimension = level.dimension().location().toString();
+            for (SettlementData.Town existing : data.towns()) {
+                if (existing.dimension.equals(dimension) && existing.capital
+                        && existing.settlement.name.equals("Throne Hold")) return java.util.Optional.empty();
+            }
+        }
         if (data.nearest(level, hall, SettlementData.TOWN_RADIUS + 32).isPresent()) return java.util.Optional.empty();
         if (!com.cybersicilian.exile_core.character.CharacterTable.species().containsKey("tidekin")) return java.util.Optional.empty();
         java.util.List<String> taken = new ArrayList<>();
