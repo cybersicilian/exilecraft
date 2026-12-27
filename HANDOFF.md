@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 10:42 MST, by codex-mcp-client: Activated personal Cloudflare R2, deployed the locked private Worker and D1, recovered an interrupted BC27 upload and verified nightly rollback and forged/anonymous denial (#3706). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 11:05 MST, by codex-mcp-client: Private alpha 44f91ba79 built locally. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -84,9 +84,9 @@ Additional current work is recorded in [the current state archive](docs/handoff/
 
 **2026-12-27 · Private alpha 44f91ba79 · [route guide](http://exo/office/o-fe5ba64ffd76) · [#3700](https://github.com/cybersicilian/exilecraft/issues/3700).** e93aa0947 + 4de722f64 fix alternate credit, machine order, wake and Heart recovery. Expanded optional goals leave 99 route markers in place. Non-route objectives now total 96/88/80/76, including 55 new compound challenges. Run `python3 -B -m unittest discover -s tools/advancements -p 'test_landfall*.py'` (12 passed), then `python3 -B tools/advancements/walk.py --quiet`. Packaged walk reached Act 10. 467 single-action omissions blocked completion. [#3337](https://github.com/cybersicilian/exilecraft/issues/3337) needs two signed-in players from Wake to rejoin.
 
-Java 21, 23 module builds plus Tide passed. Local archives in `~/Documents/Codex/2026-12-27/break/outputs` with SHA256SUMS.txt. Client a451986a installed 445 jars in disposable launcher QA. Server acf412e7 has 395, with 391 identical shared jars and four matching data packs. The extracted ZIP is queued at the one-game guard for its first local-only boot. Verify Done, whitelist, four data packs, list and shutdown in break/work/smoke/server/boot.log. No publication, deployment, player install or world reset. Preserve `refs/rescue/exilecraft-alpha-20261227-premerge` per #3704.
+Java 21, 23 module builds plus Tide passed. Local archives in `~/Documents/Codex/2026-12-27/break/outputs` with SHA256SUMS.txt. Client a451986a installed 445 jars in disposable launcher QA. Server acf412e7 has 395, with 391 identical shared jars and four matching data packs. ZIP booted on loopback. All four packs enabled, empty whitelist, 0/8 after 12 min, saved all dimensions and exited 0. Startup fell 433 ticks behind under load. See break/work/smoke/probe.log. Later freight changes (#3705) are outside this build. No publication, deployment, player install or world reset. Preserve `refs/rescue/exilecraft-alpha-20261227-premerge` per #3704.
 
-[#3573](https://github.com/cybersicilian/exilecraft/issues/3573) · Bundled advancement polling, kiln yard, HUD, Hoplite and wilderness search changes. Offline work counts only. Recheck join, reload, mixed kilns, projectile cover, target changes and matched frame and tick profiles. Run KilnYardGameTest and the new FathomHeightGameTest (#3692).
+[#3573](https://github.com/cybersicilian/exilecraft/issues/3573) · Bundled advancement polling, kiln yard, HUD, Hoplite and wilderness search changes. Offline work counts only. Recheck join, reload, mixed kilns, projectile cover, target changes and matched frame and tick profiles. Check Create Jetpack reload, Curios slot and overlapping item tags on a second boot. Run KilnYardGameTest and the new FathomHeightGameTest (#3692).
 
 **2026-12-27 · [#3702](https://github.com/cybersicilian/exilecraft/issues/3702) · [Guide](http://exo/office/o-c1b2032003f6) · [NPCs](http://exo/office/o-769f42c51b43).** aefaf894a4 in alpha 44f91ba79 adds 465 replies, 99 personal hints, 36 lessons, town growth advice, reserves and paid deliveries. [Checks](docs/dialogue/neighbours.md) passed including 5 GameTests. Two-player Survival remains open.
 
@@ -206,6 +206,8 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Open work
 
+- [#3700](https://github.com/cybersicilian/exilecraft/issues/3700) · Check alternate opening routes in the [Survival guide](http://exo/office/o-fe5ba64ffd76) with two players.
+
 - [#3702](https://github.com/cybersicilian/exilecraft/issues/3702) · [Player checks](docs/dialogue/neighbours.md) cover the Caretaker, trade memory, speech, visitor permissions, confirmed orders and saved stock levels.
 
 - [#3707](https://github.com/cybersicilian/exilecraft/issues/3707) · [VPS acceptance](server/README.md) still needs live systemd, SSH restrictions, login, idle update, failure recovery and off-host restore with a disposable world.
@@ -299,17 +301,12 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-27 11:05 MST** · codex-mcp-client · `h-23af9c` — Private alpha 44f91ba79 built locally. **Next:** #3337 and #3700 need a signed-in pair through alternate paths and rejoin.
 - **2026-12-27 10:42 MST** · codex-mcp-client · `h-0bb6c0` — Activated personal Cloudflare R2, deployed the locked private Worker and D1, recovered an interrupted BC27 upload and verified nightly rollback and forged/anonymous denial (#3706). **Next:** Ian stopped Azure signup.
 - **2026-12-27 10:30 MST** · codex-mcp-client · `h-c92093` — 21ff2f1a6b measures old stock before a handover and keeps only the opening survey coverage until the first full count. **Next:** Run the legacy ten plus five minus three chest trial with #3705 on the next requested build.
 - **2026-12-27 10:12 MST** · codex-mcp-client · `h-4066ac` — a068aa1fbb targets a Linux VPS with SSH delivery and a read-only local feed. **Next:** Follow #3707 on an approved disposable host.
 - **2026-12-27 10:10 MST** · codex-mcp-client · `h-8587e4` — aefaf894a4 puts 465 replies, 99 hints, 36 lessons, growth, reserves and paid building orders into the private alpha. **Next:** Keep #3702 open for two real Survival characters, the Caretaker, town rights, one funded delivery, language, a late join and restart. **Issues:** opened #3702.
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-27 09:59 MST** · codex-mcp-client · `h-d0ff47` — 68c51c4c76 adds the private Linux dedicated server and idle-only full-pack updater. **Next:** Linux operator acceptance #3707. **Issues:** opened #3707.
-- **2026-12-27 09:58 MST** · codex-mcp-client · `h-e09102` — Rechecked the original 209 Exilecraft checkouts after h-4843f9. **Next:** Consult /Users/iancaltabiano/Documents/Codex/2026-12-26/for-f/work/exile/review.tsv before any further retirements.
-- **2026-12-27 09:58 MST** · codex-mcp-client · `h-96783f` — Added private Cloudflare Worker, R2 Standard and D1 delivery, three channels, incremental updates and rollback. **Next:** Owner setup #3706. **Issues:** opened #3706.
-- **2026-12-27 09:34 MST** · codex-mcp-client · `h-005640` — Local main a53b5f4805 and map 2ed4aacd03 add remote collector readings, coupling wear, fitting and rift checks. **Next:** Keep both recovery references and reconcile 93 paths in #3704. **Issues:** opened #3704, #3705.
-- **2026-12-27 09:27 MST** · codex-mcp-client · `h-6c2112` — Added launcher/ for Prism and official Minecraft with Dusk art, private releases, separate instances, player migration and automatic structured diagnostic logs. **Next:** Signed-in acceptance on disposable profiles per #3703. **Issues:** opened #3703.
-- **2026-12-27 09:05 MST** · codex-mcp-client · `h-654c69` — #3573 Survival HUD samples each secondary gauge once. **Next:** Alpha owner to build, check changing gauges and quill alignment, and time matched focused frames.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
