@@ -76,13 +76,14 @@ async function upload(request, bucket) {
 }
 
 async function setChannel(request, bucket, key, paired) {
-  const {manifest, expected, host, expectedHost} = await parse(request);
+  const {manifest, expected, host, expectedHost, versionId} = await parse(request);
   if (!HASH.test(manifest) || !(expected === null || HASH.test(expected))) return response(400);
   if (!await bucket.head("manifests/" + manifest)) return response(404);
   const current = await bucket.get(key);
   const old=current ? await current.json() : {};
   if ((old.manifest ?? null)!==expected) return response(409);
-  const next={manifest,previous:expected};
+  if (versionId !== undefined && (typeof versionId !== "string" || versionId.length > 64)) return response(400);
+  const next={manifest,previous:expected,versionId};
   if (paired) {
     if ((old.host?.sha256 ?? null)!==expectedHost) return response(409);
     if (!await complete(bucket,host)) return response(400);
@@ -179,8 +180,8 @@ export default {
       if (method === "GET") {
         const object = await bucket.get(key);
         if (object && kind==="channels" && !admin) {
-          const {manifest,previous}=await object.json();
-          return data({manifest,previous});
+          const {manifest,previous,versionId}=await object.json();
+          return data({manifest,previous,versionId});
         }
         return object ? response(200,object.body) : response(404);
       }

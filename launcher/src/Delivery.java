@@ -98,14 +98,20 @@ final class Delivery {
         if (!CHANNELS.contains(channel)) throw new IOException("Unknown channel");
         var pointer = parse(request("channels/" + channel,null),4096);
         String id = hash(pointer.get("manifest").getAsString());
-        return new Release(channel.substring(0,1).toUpperCase(Locale.ROOT)+channel.substring(1) + "   ·   " +
-                id.substring(0,10),origin,id,this);
+        if (pointer.has("versionId") || Changes.packVersion(id)!=null)
+            return new Release(version(pointer,id),origin,id,this);
+        // A previous Worker can serve new manifests but omits the version from its pointer.
+        Path temp = Files.createTempDirectory("exile-version-");
+        try {
+            var data = manifest(id,temp);
+            return new Release(version(data,id),origin,id,this);
+        } finally { Instances.cleanup(temp); }
     }
 
-    private JsonObject manifest(Release r, Path stage) throws IOException {
+    private JsonObject manifest(String id, Path stage) throws IOException {
         Path file = stage.resolve(INDEX);
-        write(request("manifests/" + hash(r.sha256()),null),file,16*MIB);
-        if (!sha(file,"SHA-256").equals(r.sha256())) throw new IOException("Manifest checksum mismatch");
+        write(request("manifests/" + hash(id),null),file,16*MIB);
+        if (!sha(file,"SHA-256").equals(id)) throw new IOException("Manifest checksum mismatch");
         var json = parse(Files.newInputStream(file),16<<20);
         if (json.get("schema").getAsInt()!=1) throw new IOException("Unsupported release format");
         var deps = json.getAsJsonObject("dependencies");
@@ -134,7 +140,8 @@ final class Delivery {
     }
 
     void install(Release r, Pack pack, Path next) throws IOException {
-        var json = manifest(r,next);
+        var json = manifest(r.sha256(),next);
+        if (!r.title().equals(version(json,r.sha256()))) throw new IOException("Modpack version mismatch");
         var list = json.getAsJsonArray("overrides");
         var known = prior(pack.reuse);
         var pending = new LinkedHashMap<String,List<Path>>();

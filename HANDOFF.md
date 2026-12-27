@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 12:27 MST, by codex-mcp-client: Added 34 system discovery hints and 36 rotating clues for startup, world prep, terrain and connection screens. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 12:36 MST, by codex-mcp-client: Launcher 1.1.2 build 103 shows pack versions across channels, local archives and profiles. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -98,7 +98,7 @@ Java 21, 23 module builds plus Tide passed. Local archives in `~/Documents/Codex
 
 **2026-12-27 · [Field trials](http://exo/office/o-6d8b58abd03c) · [Teams](http://exo/office/o-bcfde8a95f6f).** Local main a53b5f4805 extends 0f8eca0ae. Inspect a distant collector, coupled train wear, wool and loadout cues. Recheck footing before travel, stale replies and tracks before spending, public stock before sale and a carried heirloom before one shared deed. Parsed 41 Java files, checked 260,365 model cases. Map 2ed4aacd03 matches 27,091 rows and 531 systems. No compile or gameplay run. For [#3705](https://github.com/cybersicilian/exilecraft/issues/3705), 21ff2f1a6b counts old public stock before the first real transfer. Partial openings retain surveyed chunks until a complete count. Seven Java files parsed and 92,717 model cases passed. See [shelf counts](docs/economy.md).
 
-**2026-12-27 · [#3703](https://github.com/cybersicilian/exilecraft/issues/3703)** · [Launcher](launcher/README.md) 1.1.1 adds Exilecraft once to managed multiplayer lists. Existing names and removals survive. Native apps bundle Java 21 and bootstrap 101. No OS publisher signatures. Receiver offline.
+**2026-12-27 · [#3703](https://github.com/cybersicilian/exilecraft/issues/3703)** · [Launcher](launcher/README.md) 1.1.2 build 103 is local only. Verified the live Nightly and a disposable 445-mod install both report 0.1.0-alpha.20261227. Profiles show versions and retain custom names. Include delivery/pack_version.py in the next operator kit. Live 1.1.1 adds the server once and respects removals. Native apps bundle Java 21 and bootstrap 101. No OS publisher signatures. Receiver offline.
 
 **Fathom Holds [#3675](https://github.com/cybersicilian/exilecraft/issues/3675) / [#3676](https://github.com/cybersicilian/exilecraft/issues/3676), 2026-12-27:** `2e2aa93ae7` filters registered Hold folk through the resident water-breathing contract and refuses empty eligibility; `6a9e6074e7` gives Merrow actual deep gills and checks production species, rejected land residents and the surveyed-capital API. Offline Fathom integration, Hold site and Carcini checks pass. Java compilation, JUnit, GameTests and new/old-save live Hold, breathing and uniqueness checks remain open; bounded survey may return no capital. Resume handoff h-752fd2.
 
@@ -304,11 +304,11 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-27 12:36 MST** · codex-mcp-client · `h-f430f3` — Launcher 1.1.2 build 103 shows pack versions across channels, local archives and profiles. **Next:** Include pack_version.py in the operator kit for the next authorized release (#3706).
 - **2026-12-27 12:35 MST** · codex-mcp-client · `h-d8a8bf` — Public Exilecraft downloads and Java joins live at mc.iancaltabiano.com. **Next:** Signed-in play #3707.
 - **2026-12-27 12:27 MST** · codex-mcp-client · `h-06dba7` — Added 34 system discovery hints and 36 rotating clues for startup, world prep, terrain and connection screens. **Next:** At the next requested build, check the early jar resource and visually sample startup, world creation and joining at compact GUI scale.
 - **2026-12-27 12:27 MST** · codex-mcp-client · `h-fe0a52` — Published signed launcher 1.1.1 build 102. **Next:** Keep #3703 and #3707 open for signed-in Minecraft multiplayer verification and the existing acceptance work.
 - **2026-12-27 11:55 MST** · codex-mcp-client · `h-85d7b8` — Shipped the native Mac apps and Windows x64 EXE with bundled Temurin 21 and verified Cloudflare readbacks (#3703, #3706). **Next:** Check fresh Mac and physical Windows first run, signed-in play and world rollback under #3703.
-- **2026-12-27 11:48 MST** · codex-mcp-client · `h-475ea5` — Added 50 contextual hints across seven modules. **Next:** Data only.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.

@@ -32,7 +32,7 @@ public final class Launcher {
     private final JButton old = button("Import saves…", false), reports = button("Diagnostics", false);
     private final JLabel fresh = label("New instance   ·   No saves selected", BASE, QUIET);
     private final JLabel status = label(" ", BASE, TEXT), available = label(" ", BASE.deriveFont(Font.BOLD,21f), TEXT);
-    private final JLabel version = label("MINECRAFT  " + Target.MC + "    ·    NEOFORGE  " + Target.NEO + "    ·    8 GB", SMALL, GOLD);
+    private final JLabel version = label("Minecraft " + Target.MC + "  ·  NeoForge " + Target.NEO + "  ·  8 GB", SMALL, GOLD);
     final JPanel pane = new Landscape();
     private final JProgressBar progress = new JProgressBar();
     private final List<JComponent> controls = List.of(targets, builds, source, update, play, check, pick, locate, folder, carry, old, channels, mark, revert);
@@ -63,11 +63,13 @@ public final class Launcher {
         builds.getAccessibleContext().setAccessibleName("Installed versions");
         carry.setOpaque(false);
         panel.add(band(caption,row(channels,pick,check,update,play)),BorderLayout.NORTH);
-        var selection = new JPanel(new GridLayout(1,2,22,0));
+        var selection = new JPanel(new BorderLayout(22,0));
         selection.setOpaque(false);
         selection.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createMatteBorder(1,0,1,0,DIM),
                 new EmptyBorder(12,0,13,0)));
-        selection.add(field("GAME LAUNCHER",band(targets,locate)));
+        var launcher = field("GAME LAUNCHER",band(targets,locate));
+        launcher.setPreferredSize(new Dimension(310,launcher.getPreferredSize().height));
+        selection.add(launcher,BorderLayout.WEST);
         var versions = new JPanel(new BorderLayout());
         versions.setOpaque(false);
         fresh.setBorder(new EmptyBorder(0,0,0,0));
@@ -301,13 +303,16 @@ public final class Launcher {
         boolean installed = false;
         if (release != null) for (int i = 0; i < builds.getItemCount(); i++)
             installed |= builds.getItemAt(i).hash().equals(release.sha256());
-        available.setText(release == null ? "Choose a release" : Changes.title(release.sha256(),release.title()));
-        available.setToolTipText(release == null ? null : release.sha256());
         update.setText(selected() == null ? "Install Exilecraft" : "Update");
         play.setVisible(selected() != null);
         play.putClientProperty("secondary",release!=null && !installed);
         builds.setToolTipText(selected()==null ? null : selected().title());
         update.setVisible(!installed && (release != null || selected() == null));
+        boolean compact = update.isVisible() && play.isVisible();
+        available.setFont(BASE.deriveFont(Font.BOLD,compact || pick.isVisible() ? 17f : 21f));
+        available.setText(release == null ? "Choose a release" :
+                (compact && pick.isVisible() ? "" : "Modpack  ") + release.title());
+        available.setToolTipText(release == null ? null : release.title());
         mark.setVisible(selected()!=null);
         mark.setEnabled(selected()!=null && !selected().equals(knownGood));
         mark.setText(selected()!=null && selected().equals(knownGood) ? "Known good" : "Mark good");
@@ -370,7 +375,7 @@ public final class Launcher {
         Release r = release;
         try {
             boolean needsLoader = !t.ready();
-            String prompt = "Install " + r.label() + " in a new instance?\n" +
+            String prompt = "Install Exilecraft " + r.title() + " in a new instance?\n" +
                     "Only install packs from a source you trust. Close Minecraft and its launcher first.\n" +
                     (from == null ? "Start with a fresh game directory." : "Copy player data from " + from) +
                     (needsLoader ? "\nDownload and run the official NeoForge installer for " + t.root() + "?" : "");
@@ -415,7 +420,7 @@ public final class Launcher {
         String detail = e.getMessage() == null ? e.toString() : e.getMessage();
         message(detail);
         if (operation.equals("check") && bundled()) {
-            available.setText(selected()==null ? "Release unavailable" : Changes.title(selected().hash(),selected().title()));
+            available.setText(selected()==null ? "Release unavailable" : selected().title());
             return;
         }
         JOptionPane.showMessageDialog(pane, detail, "Exilecraft", JOptionPane.ERROR_MESSAGE);

@@ -1,13 +1,30 @@
 {
-  "build": 102,
-  "version": "1.1.1",
+  "build": 103,
+  "version": "1.1.2",
   "entries": [
+    {
+      "name": "Launcher 1.1.2",
+      "date": "27 DEC 2026",
+      "items": [
+        "See the modpack version before installing and when choosing an instance. Your worlds and custom profile names stay in place."
+      ]
+    },
     {
       "name": "Launcher 1.1.1",
       "date": "27 DEC 2026",
       "items": [
         "Open Multiplayer and choose Exilecraft. The launcher adds it to new and existing Exilecraft instances.",
         "Your other servers and custom names stay in place. You can rename or remove the entry."
+      ]
+    },
+    {
+      "name": "Modpack 0.1.0-alpha.20261227",
+      "versionId": "0.1.0-alpha.20261227",
+      "manifest": "3791a699670c87b3c31f7e9068910c8d0f6b61ee410a70e17a31cc57bd91fc32",
+      "archive": "a451986a24ee88d58d3046381db0417fcff90e5a360d2e517081253dda272df5",
+      "date": "27 DEC 2026",
+      "items": [
+        "The private alpha pairs the Nightly client and dedicated server."
       ]
     },
     {
@@ -20,13 +37,15 @@
       ]
     },
     {
-      "name": "BC27 · Preview 1",
+      "name": "Modpack 0.1.0 · Preview 1",
       "manifest": "d0064578e143e4335868ac8e8ef050b1e3a84adaefc2ebba3a35eebbe349b341",
       "date": "27 DEC 2026",
       "items": [
         "The first Nightly build includes 445 client mods for Minecraft 1.21.1 and NeoForge 21.1.267.",
         "Updates reuse matching files. Each build has its own worlds and settings."
-      ]
+      ],
+      "versionId": "0.1.0",
+      "archive": "28d61da292c8a0b52f0fab49763309b13e7de0caf786f4c679ddfb60ef27b17f"
     },
     {
       "name": "Launcher 1.0.0",

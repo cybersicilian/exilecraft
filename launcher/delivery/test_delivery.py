@@ -145,7 +145,7 @@ def upload(publisher, path, label, channel, extra=b"old", body=b"x"*70000):
                hashes={"sha512":hashlib.sha512(b"mod").hexdigest()})
     with ZipFile(f,"w") as z:
         z.writestr("modrinth.index.json",encode(dict(game="minecraft",name="Exilecraft",
-                   dependencies=deps,formatVersion=1,files=[dep])))
+                   versionId=f'0.{label}.0',dependencies=deps,formatVersion=1,files=[dep])))
         z.writestr("overrides/mods/exile_core.jar",body)
         z.writestr("overrides/config/test",extra)
         z.writestr("overrides/config/duplicate",extra)
@@ -181,7 +181,9 @@ def check(tmp, admin, player, classes):
     admin.switch("stable",beta["manifest"],base["manifest"])
     assert admin.session.put(admin.endpoint+"channels/stable",data=encode(dict(
         manifest=nightly["manifest"],expected=base["manifest"]))).status_code==409
+    assert player.pointer("stable")["versionId"]=="0.2.0"
     assert admin.rollback("stable")==base["manifest"]
+    assert player.pointer("stable")["versionId"]=="0.1.0"
     # Exercise multiple concurrent batches, including a separate large file.
     multi=tmp/"parallel.mrpack"
     with ZipFile(tmp/"test.mrpack") as old, ZipFile(multi,"w") as out:
@@ -248,7 +250,7 @@ def paired_check(tmp):
         assert ptr["sha256"]==hashlib.sha256(archive.read_bytes()).hexdigest()
         assert host.call("GET","host/"+ptr["file"])==archive.read_bytes()
         assert player.session.get(player.endpoint+"host/"+ptr["file"]).status_code==401
-        assert set(player.pointer("nightly"))=={"manifest","previous"}
+        assert set(player.pointer("nightly"))=={"manifest","previous","versionId"}
         before=admin.pointer("nightly")
         for changed,code in [({"expectedHost":None},409),({"host":None},400),
                              ({"host":dict(sha256="c"*64,size=1,parts=["f"*64])},400)]:

@@ -8,7 +8,7 @@ import javax.swing.border.EmptyBorder;
 import static exile.Theme.*;
 
 final class Changes {
-    record Entry(String name,String date,String manifest,List<String> items) {}
+    record Entry(String name,String date,String manifest,String archive,String versionId,List<String> items) {}
     record History(int build,String version,List<Entry> entries) {}
     static final History data=load();
 
@@ -17,9 +17,11 @@ final class Changes {
             return Release.JSON.fromJson(Release.parse(Changes.class.getResourceAsStream("/changes.json"),65536),History.class);
         } catch (Exception error) { throw new IllegalStateException("Missing release history",error); }
     }
-    static String title(String hash,String fallback) {
-        for (var entry:data.entries()) if (hash.equals(entry.manifest())) return entry.name();
-        return fallback;
+    // The first channel pointers and local release feeds shipped without a versionId.
+    static String packVersion(String hash) {
+        for (var entry:data.entries())
+            if (hash.equals(entry.manifest()) || hash.equals(entry.archive())) return entry.versionId();
+        return null;
     }
 
     static JPanel page(Runnable close) {

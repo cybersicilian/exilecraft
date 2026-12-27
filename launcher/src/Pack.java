@@ -42,11 +42,15 @@ final class Pack {
         return file;
     }
 
+    static JsonObject index(ZipFile zip) throws IOException {
+        var index = zip.getEntry("modrinth.index.json");
+        if (index == null) throw new IOException("Missing Modrinth index");
+        return parse(zip.getInputStream(index), 16 << 20);
+    }
+
     void install(Path file) throws IOException {
         try (var zip = new ZipFile(file.toFile())) {
-            var index = zip.getEntry("modrinth.index.json");
-            if (index == null) throw new IOException("Missing Modrinth index");
-            var pack = parse(zip.getInputStream(index), 16 << 20);
+            var pack = index(zip);
             var deps = pack.getAsJsonObject("dependencies");
             if (!pack.get("name").getAsString().equals("Exilecraft") ||
                 !pack.get("game").getAsString().equals("minecraft") ||

@@ -104,14 +104,16 @@ def release(pack, label, out):
             if item.get("env", {}).get("client", "required") == "required":
                 if not any(url.startswith("https://cdn.modrinth.com/") for url in item["downloads"]):
                     raise ValueError(f"Missing Modrinth source for {item['path']}")
+    from delivery.pack_version import pack_version
+    version = pack_version(index)
     sha = digest(pack)
-    filename = f"Exilecraft-{sha[:12]}.mrpack"
+    filename = f"Exilecraft-{version}.mrpack"
     target = out / filename
     if not target.exists():
         shutil.copyfile(pack, target)
     if digest(target) != sha:
         raise ValueError(f"Conflicting or incomplete archive at {target}")
-    meta = dict(release=label or index["versionId"], file=filename, sha256=sha)
+    meta = dict(versionId=version, release=label or version, file=filename, sha256=sha)
     with tempfile.NamedTemporaryFile(dir=out, mode="w", delete=False) as f:
         json.dump(meta, f, indent=2)
     Path(f.name).replace(out / "release.json")

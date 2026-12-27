@@ -10,6 +10,7 @@ import struct
 from urllib.parse import urlsplit
 from zipfile import ZipFile
 
+from pack_version import pack_version
 import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
@@ -54,6 +55,7 @@ def bundle(z, label):
         raise ValueError("Expected a full Exilecraft export")
     if index["dependencies"] != {"minecraft":"1.21.1","neoforge":"21.1.267"}:
         raise ValueError("Unsupported loader or Minecraft version")
+    version = pack_version(index)
     if not re.fullmatch(r"[^\x00-\x1f]{1,80}", label):
         raise ValueError("Invalid release name")
     objects, layers, upstream = {}, {}, {}
@@ -84,7 +86,7 @@ def bundle(z, label):
         digest = sha256(z.read(info)).hexdigest()
         objects[digest] = info
         records.append([path,digest,info.file_size])
-    body = encode(dict(schema=1,release=label,dependencies=index["dependencies"],
+    body = encode(dict(schema=1,versionId=version,release=label,dependencies=index["dependencies"],
                        files=[upstream[p] for p in sorted(upstream)],overrides=records))
     if len(body) > 16<<20:
         raise ValueError("Manifest too large")
@@ -161,6 +163,10 @@ class Publisher:
         if sha256(raw).hexdigest() != digest:
             raise ValueError("Bad manifest readback")
         change=dict(manifest=digest,expected=expected)
+        # Derive from the target on every switch, including promotion and rollback.
+        version = json.loads(raw).get("versionId")
+        if version is not None:
+            change["versionId"] = version
         if host:
             change.update(host=host,expectedHost=expected_host)
         self.call("PUT","channels/"+channel,encode(change))
@@ -229,4 +235,4 @@ class Publisher:
         self.switch(channel,build.digest,old["manifest"],host,old.get("host",{}).get("sha256"))
         if host:
             print("Verified server Nightly",host["sha256"],flush=True)
-        return {"manifest":build.digest,"channel":channel,"new_objects":count,"payload_bytes":total}
+        return {"versionId":json.loads(build.body)["versionId"],"manifest":build.digest,"channel":channel,"new_objects":count,"payload_bytes":total}

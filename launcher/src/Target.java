@@ -157,8 +157,36 @@ record Target(Path root, Path profiles, BooleanSupplier busy) {
                 "\nOverrideMemory=true\nMinMemAlloc=1024\nMaxMemAlloc=8192\nOverrideJavaArgs=true\nJvmArgs=" + JVM + "\n");
     }
 
+    // Only migrate the old generated name when the receipt still matches it exactly.
+    private String priorName(Path game, String id) throws IOException {
+        if (!id.matches("Exilecraft-[0-9a-f]{12}")) return null;
+        Path receipt = game.getParent().resolve(Instances.RECEIPT);
+        if (!Files.isRegularFile(receipt,LinkOption.NOFOLLOW_LINKS)) return null;
+        var data = parse(Files.newInputStream(receipt),65536);
+        String hash = data.get("sha256").getAsString(), old = data.get("title").getAsString();
+        return hash.matches("[0-9a-f]{64}") && id.equals("Exilecraft-"+hash.substring(0,12))
+                && old.endsWith("  ·  " + hash.substring(0,8))
+                ? old : null;
+    }
+
     void register(Path game, String id, String title) throws IOException {
-        if (prism()) return;
+        if (prism()) {
+            String prior = priorName(game,id);
+            Path cfg = game.getParent().resolve("instance.cfg");
+            if (prior == null || !Files.isRegularFile(cfg,LinkOption.NOFOLLOW_LINKS)) return;
+            String before = Files.readString(cfg);
+            String updated = before.replaceFirst("(?m)^name=" + java.util.regex.Pattern.quote(prior) + "$",
+                    java.util.regex.Matcher.quoteReplacement("name=" + title));
+            if (updated.equals(before)) return;
+            requireClosed();
+            Path tmp = Files.createTempFile(cfg.getParent(),"exile-", ".tmp");
+            try {
+                Files.writeString(tmp,updated);
+                if (!before.equals(Files.readString(cfg))) throw new IOException("Prism settings changed. Retry.");
+                Files.move(tmp,cfg,ATOMIC_MOVE,REPLACE_EXISTING);
+            } finally { Files.deleteIfExists(tmp); }
+            return;
+        }
         byte[] before = Files.readAllBytes(profiles);
         var data = parse(new ByteArrayInputStream(before), 16 << 20);
         var entries = data.getAsJsonObject("profiles");
@@ -168,11 +196,12 @@ record Target(Path root, Path profiles, BooleanSupplier busy) {
             if (!old.has("gameDir") || !game.toString().equals(old.get("gameDir").getAsString()) ||
                     !LOADER.equals(old.get("lastVersionId").getAsString()))
                 throw new IOException("Existing profile conflicts with " + id);
-            return;
-        }
-        requireClosed();
-        entries.add(id, JSON.toJsonTree(Map.of("type","custom","name",title,"created",Instant.now().toString(),
+            String prior = priorName(game,id);
+            if (prior == null || !old.has("name") || !prior.equals(old.get("name").getAsString())) return;
+            old.addProperty("name",title);
+        } else entries.add(id, JSON.toJsonTree(Map.of("type","custom","name",title,"created",Instant.now().toString(),
                 "lastVersionId",LOADER,"gameDir",game.toString(),"icon","Furnace","javaArgs","-Xmx8G " + JVM)));
+        requireClosed();
         Path temp = Files.createTempFile(root, "exile-", ".tmp");
         try {
             Files.writeString(temp, JSON.toJson(data));

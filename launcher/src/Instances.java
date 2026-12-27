@@ -31,8 +31,14 @@ final class Instances {
                 if (!Files.isDirectory(dir, NOFOLLOW_LINKS) || !Files.isRegularFile(marker, NOFOLLOW_LINKS)) continue;
                 var data = parse(Files.newInputStream(marker), 65536);
                 String hash = data.get("sha256").getAsString();
-                var instance = new Installed(dir, data.get("title").getAsString(), hash);
-                if (hash.matches("[0-9a-f]{64}") && instance.id().equals("Exilecraft-" + hash.substring(0,12))
+                if (!hash.matches("[0-9a-f]{64}")) continue;
+                String title = data.get("title").getAsString();
+                if (title.endsWith("  ·  " + hash.substring(0,8))) {
+                    String known = Changes.packVersion(hash);
+                    title = "Exilecraft " + (known != null ? known : legacyLabel(title.substring(0,title.lastIndexOf("  ·  "))));
+                }
+                var instance = new Installed(dir, title, hash);
+                if (instance.id().equals("Exilecraft-" + hash.substring(0,12))
                         && Files.isDirectory(instance.game(), NOFOLLOW_LINKS)) result.add(instance);
             }
         }
@@ -109,7 +115,7 @@ final class Instances {
         target.preflight(consent);
         Path root = Files.createDirectories(target.instances());
         var dest = root.resolve(release.id());
-        String title = "Exilecraft " + release.label().replaceAll("[\\p{Cntrl}\\\\]", " ");
+        String title = "Exilecraft " + release.title().replaceAll("[\\p{Cntrl}\\\\]", " ");
         if (title.length() > 128) throw new IOException("Release title too long");
         try (var channel = FileChannel.open(root.resolve(".exilecraft.lock"),
                 StandardOpenOption.CREATE, StandardOpenOption.WRITE); var lock = channel.tryLock()) {

@@ -51,20 +51,42 @@ record Release(String title, URI archive, String sha256, Delivery delivery) {
             }
         }
     }
+    static String version(JsonObject data, String hash) throws IOException {
+        String known = Changes.packVersion(hash);
+        if (known != null) return known;
+        if (data.has("versionId")) {
+            String value = data.get("versionId").getAsString();
+            if (value.length() > 64 || !value.matches("[0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?"))
+                throw new IOException("Invalid modpack version");
+            return value;
+        }
+        return legacyLabel(data.has("release") ? data.get("release").getAsString() : "");
+    }
+
+    static String legacyLabel(String title) {
+        String cleaned = title.replaceFirst("(?i)^Exilecraft[ -]", "")
+                .replaceFirst("(?i)\\.mrpack$", "")
+                .replaceAll("(?i)(?:^|\\s*(?:·|[- ])\\s*)[a-f0-9]{7,64}(?=\\s|$)", "").strip();
+        return cleaned.isBlank() ? "Unversioned pack" : cleaned;
+    }
+
     static Release read(String source) throws IOException {
         if (source.isBlank()) throw new IOException("Choose an Exilecraft release first");
         boolean remote = source.startsWith("https://");
         URI uri = remote ? URI.create(source) : Path.of(source).toRealPath().toUri();
         if (!remote && source.endsWith(".mrpack")) {
             Path file = Path.of(uri);
-            return new Release(file.getFileName().toString(), uri, sha(file, "SHA-256"));
+            String hash = sha(file, "SHA-256");
+            try (var zip = new java.util.zip.ZipFile(file.toFile())) {
+                return new Release(version(Pack.index(zip),hash),uri,hash);
+            }
         }
         var data = parse(remote ? web(uri) : Files.newInputStream(Path.of(uri)), 65536);
         String hash = data.get("sha256").getAsString();
         String file = data.get("file").getAsString();
         if (!hash.matches("[a-f0-9]{64}") || !file.matches("[A-Za-z0-9_-][A-Za-z0-9_.-]*[.]mrpack"))
             throw new IOException("Invalid release file or checksum");
-        return new Release(data.get("release").getAsString(), uri.resolve(file), hash);
+        return new Release(version(data,hash), uri.resolve(file), hash);
     }
     Path verified(Path stage) throws IOException {
         Path file;
@@ -77,5 +99,4 @@ record Release(String title, URI archive, String sha256, Delivery delivery) {
         return file;
     }
     String id() { return "Exilecraft-" + sha256.substring(0, 12); }
-    String label() { return title + "  ·  " + sha256.substring(0, 8); }
 }

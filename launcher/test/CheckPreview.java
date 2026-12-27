@@ -35,7 +35,7 @@ public final class CheckPreview {
                 var f=Launcher.class.getDeclaredField("release");
                 f.setAccessible(true);
                 var v=Changes.data.entries().stream().filter(entry -> entry.manifest()!=null).findFirst().orElseThrow();
-                f.set(ui,new Release(v.name(),java.net.URI.create("https://example.invalid/"),v.manifest()));
+                f.set(ui,new Release(v.versionId(),java.net.URI.create("https://example.invalid/"),v.manifest()));
                 var ch=Launcher.class.getDeclaredField("channels");
                 ch.setAccessible(true);
                 var channels=(JComboBox<?>)ch.get(ui);
@@ -51,9 +51,14 @@ public final class CheckPreview {
                 var b=Launcher.class.getDeclaredField("builds");
                 b.setAccessible(true);
                 @SuppressWarnings("unchecked") var installed=(JComboBox<Instances.Installed>)b.get(ui);
-                installed.addItem(new Instances.Installed(dir,"Exilecraft release",v.manifest()));
+                installed.addItem(new Instances.Installed(dir,"Exilecraft "+v.versionId(),v.manifest()));
                 msg.invoke(ui,"Up to date");
                 paint(ui.pane,890,540,dir.resolve("installed.png"));
+                installed.removeAllItems();
+                installed.addItem(new Instances.Installed(dir,"Exilecraft 0.1.0","0".repeat(64)));
+                sync.invoke(ui);
+                msg.invoke(ui,"Pack update available");
+                paint(ui.pane,890,540,dir.resolve("update.png"));
                 paint(Changes.page(()->{}),610,570,dir.resolve("changes.png"));
             } catch (Exception e) { throw new RuntimeException(e); }
         });

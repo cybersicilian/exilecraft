@@ -180,8 +180,10 @@ final class Theme {
                 super.getListCellRendererComponent(list, value, index, selected, focus);
                 setBackground(selected && index>=0 ? LIT : SLOT);
                 setForeground(selected && index>=0 ? PALE : TEXT);
-                if (value instanceof Instances.Installed item)
-                    setText(Changes.title(item.hash(),item.title()) + (index<0 ? "" : "    ·    "+item.hash().substring(0,8)));
+                if (value instanceof Instances.Installed item) {
+                    setFont(BASE.deriveFont(13f));
+                    setText(item.title().replaceFirst("^Exilecraft ", ""));
+                }
                 if (value instanceof Target t) setText((t.prism() ? "Prism Launcher" : "Minecraft Launcher") +
                         (index < 0 ? "" : "    ·    " + t.root()));
                 if (value == null && index < 0) setText(box.getAccessibleContext().getAccessibleName().startsWith("Installed")

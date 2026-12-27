@@ -145,6 +145,8 @@ python3 cloud.py --owner "$OWNER" publish stable /absolute/path/to/full.mrpack "
 python3 cloud.py --owner "$OWNER" rollback stable
 ```
 
+Use a distinct numeric versionId for each pack release, such as 0.1.0 or 0.1.0-alpha.2. Include pack_version.py with publish.py in the operator kit. The launcher displays versionId from the archive or channel, independently of the publisher’s descriptive label and the launcher version. Promotion and rollback carry the destination manifest’s version. For older packs, changes.json can associate a versionId with the full manifest and archive digests.
+
 Use the same archive and label to promote an identical manifest. The publisher filters server layers, retains pinned Modrinth URLs and hashes, and groups small writes. SHA-256 keys identify immutable R2 files and versioned manifests. The Worker compares the previous digest and R2 ETag before changing a channel. A stale promotion fails. Only a successful upload and manifest readback advances the pointer. Rollback swaps it with its retained previous release. Unreferenced uploads are safe to reuse on retry. No automatic garbage collection is active.
 
 The client checks D1 authorization on each private request. The Worker serves no bucket listing, public URL or pre-signed download. Responses are private and uncached. The client verifies the manifest, reuses local bytes by hash, checks downloads, migrates player data into a staged copy and records the active build. After a successful playtest choose **Mark good**. **Roll back** selects that retained instance and its own saves. Progress stays separate. Failed checks keep the current instance selected. Revocation stops future transfers and cannot retract files already copied.

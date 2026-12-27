@@ -37,12 +37,16 @@ public class CheckDelivery {
             }
             return;
         }
-        var first = Check.apply(t,delivery.check("stable"),seed);
+        var stable = delivery.check("stable");
+        assert stable.title().equals("0.1.0");
+        var first = Check.apply(t,stable,seed);
+        assert first.title().equals("Exilecraft 0.1.0");
         assert delivery.receivedBytes==70003 && delivery.receivedFiles==3;
         markGood(t,first);
         Files.writeString(first.game().resolve("options.txt"),"keys");
         Files.writeString(Files.createDirectories(first.game().resolve("saves")).resolve("world"),"before");
         var second = Check.apply(t,delivery.check("beta"),first.game());
+        assert second.title().equals("Exilecraft 0.2.0");
         assert delivery.receivedBytes==70010 && delivery.receivedFiles==4;
         assert Files.readString(second.game().resolve("config/duplicate")).equals("revised");
         assert Files.readString(second.game().resolve("options.txt")).equals("keys");

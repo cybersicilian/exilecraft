@@ -108,6 +108,7 @@ public class Check {
         Path root = Files.createTempDirectory("exile-test-");
         try {
             suite(root);
+            CheckVersions.run(root);
             CheckUpdate.run(root);
             CheckServers.run(root);
             if (args.length > 0) {
@@ -127,7 +128,7 @@ public class Check {
                     assert !Files.exists(game.resolve("mods/exile_lens.jar"));
                     assert Files.isDirectory(game.resolve("moonlight-global-datapacks/exile-progression"));
                     target.register(game,release.id(),release.title());
-                    System.out.println("PASS real client " + release.label() + " with " + mods.count() + " mods");
+                    System.out.println("PASS real client " + release.title() + " with " + mods.count() + " mods");
                 }
             }
         } finally { cleanup(root); }
