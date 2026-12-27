@@ -101,9 +101,9 @@ public final class TreadRoutes extends SavedData {
     public synchronized boolean putBetween(BlockPos a, BlockPos b, List<BlockPos> points) {
         if (a.equals(b) || points.size() < 2 || points.get(0).equals(points.get(points.size() - 1))) return false;
         for (int i = 1; i < points.size(); i++) {
-            BlockPos a = points.get(i - 1), b = points.get(i);
-            if (Math.abs(a.getX() - b.getX()) + Math.abs(a.getZ() - b.getZ()) != 1
-                    || Math.abs(a.getY() - b.getY()) > 1) return false;
+            BlockPos previous = points.get(i - 1), next = points.get(i);
+            if (Math.abs(previous.getX() - next.getX()) + Math.abs(previous.getZ() - next.getZ()) != 1
+                    || Math.abs(previous.getY() - next.getY()) > 1) return false;
         }
         String key = key(a, b);
         if (routes.containsKey(key)) return false;
