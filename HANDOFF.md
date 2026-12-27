@@ -96,7 +96,7 @@ Prior alpha and server ZIP checks in 2026-12-27/break. Keep `refs/rescue/exilecr
 
 **2026-12-27 · [#3702](https://github.com/cybersicilian/exilecraft/issues/3702) · [Guide](http://exo/office/o-c1b2032003f6) · [NPCs](http://exo/office/o-769f42c51b43).** aefaf894a4 in alpha 44f91ba79 adds 465 replies, 99 personal hints, 36 lessons, town growth advice, reserves and paid deliveries. [Checks](docs/dialogue/neighbours.md) passed including 5 GameTests. Two-player Survival remains open.
 
-**2026-12-27 · [#3707](https://github.com/cybersicilian/exilecraft/issues/3707)** · [Contabo](server/README.md) fetched 519f4b07aedc at 14:30 MST and reopened 14:36. Signed-in entry 14:50, 29.34s. Live SHA not in status. Previous be4cc69ad377. [#3708](https://github.com/cybersicilian/exilecraft/issues/3708). Pod overflow uses safe hall floor locally. Run WakeArrivalGameTest (#3337). Stopped backup tested. QA 28d61da292c8 unbootable. Rollback simulated.
+**2026-12-27 · [#3707](https://github.com/cybersicilian/exilecraft/issues/3707)** · [Contabo](server/README.md) fetched 519f4b07aedc at 14:30 MST and reopened 14:36. First join 29.34s. Container crash 15:01 (#3710). Live SHA not in status. Previous be4cc69ad377. [#3708](https://github.com/cybersicilian/exilecraft/issues/3708). Pod overflow uses safe hall floor locally. Run WakeArrivalGameTest (#3337). Stopped backup tested. QA 28d61da292c8 unbootable. Rollback simulated.
 
 **2026-12-27 · [#3706](https://github.com/cybersicilian/exilecraft/issues/3706)** · [Player site](https://mc.iancaltabiano.com/) live 4480ebaa. Downloads and setup first. Tested 320–1920 px and /download bookmarks. Use cloud.py art for icons. Public packs need gameplay notes in changes.json or --note. [Deploy](launcher/delivery/README.md) page.mjs with the Worker. Pages bd4e0d23 built the [map](https://cybersicilian.github.io/exilecraft/advancements.html) and 1,173 hubs from Ledger IDs.
 
@@ -161,6 +161,8 @@ Further current-state details: [current state archive](docs/handoff/current-stat
 
 ## Triage
 
+- Agents, M, [#3710](https://github.com/cybersicilian/exilecraft/issues/3710) — Validate container hover and rejoin on .4 through Exilecraft.
+
 - Agents, M, [#3708](https://github.com/cybersicilian/exilecraft/issues/3708) — Verify second login and identify the split packet from the live host.
 
 - Human, M, [#3705](https://github.com/cybersicilian/exilecraft/issues/3705) — On the next requested build test a full board, faded wheat offer, two returning visitors, moved sacks after restart and a refused Choir summon.
@@ -214,7 +216,9 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Open work
 
-- [#3708](https://github.com/cybersicilian/exilecraft/issues/3708) · .3 joined live at 14:50 MST, 29.34s to in-game, local player and overworld synced, 16 advancements and character creator visible. Rejoin and server packet ID pending. See 2026-12-27/ple/work/fix/signed-in.log and roster.log. Use Exilecraft only. Ian owns character creation.
+- [#3710](https://github.com/cybersicilian/exilecraft/issues/3710) · .3 crashed on ContainerScreen hover after live play. CuriosCompat now checks occupied slots individually and skips missing bridge mappings. Recheck chest and gear hover and login twice. See 2026-12-27/ple/work/hotfix.
+
+- [#3708](https://github.com/cybersicilian/exilecraft/issues/3708) · .3 joined live at 14:50 MST, 29.34s to in-game, local player and overworld synced, 16 advancements and character creator visible. Rejoin on .4 and server packet ID pending. See 2026-12-27/ple/work/fix/signed-in.log and roster.log. Use Exilecraft only. Ian owns character creation.
 
 - [#3700](https://github.com/cybersicilian/exilecraft/issues/3700) · Check alternate opening routes in the [Survival guide](http://exo/office/o-fe5ba64ffd76) with two players.
 
