@@ -55,6 +55,7 @@
 		# Exilecraft updates this mod with the rest of the pack. Keep the paired build on every machine.
 		[client.advanced.autoUpdater]
 			enableAutoUpdater = false
+			enableSilentUpdates = false
 
 		[client.advanced.graphics]
 

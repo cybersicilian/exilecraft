@@ -116,6 +116,9 @@
     "decay": 1,
     "arcane": 1
   },
+  "exile_tinkers:dry_leather": {
+    "cold": 1
+  },
   "tconstruct:leather": {
     "cold": 1
   },

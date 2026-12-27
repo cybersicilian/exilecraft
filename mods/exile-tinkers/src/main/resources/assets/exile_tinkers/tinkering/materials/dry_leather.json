@@ -1,0 +1,7 @@
+{
+  "texture": "tconstruct:leather",
+  "color": "FFFFCF86",
+  "fallbacks": [
+    "cloth"
+  ]
+}

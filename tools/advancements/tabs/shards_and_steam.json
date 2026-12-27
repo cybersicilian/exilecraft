@@ -40,7 +40,7 @@
       "required": false,
       "icon": "sophisticatedbackpacks:backpack",
       "title": "Backpack",
-      "description": "String, leather, 2 iron ingots and a Tuned Core make a backpack: more room, with your hands free.",
+      "description": "Sew a backpack at the loom with 2 Dry Leather, 2 string, 2 iron ingots and a Tuned Core. Hang leather below 30% humidity to dry it.",
       "criteria": [
         {
           "kind": "have",
@@ -2355,7 +2355,7 @@
       "icon": "sophisticatedbackpacks:backpack",
       "title": "A backpack",
       "frame": "task",
-      "description": "String, leather, 2 iron ingots and a Tuned Core make a backpack: more room, with your hands free.",
+      "description": "Sew a backpack at the loom with 2 Dry Leather, 2 string, 2 iron ingots and a Tuned Core. Hang leather below 30% humidity to dry it.",
       "criteria": [
         {
           "kind": "advancement",

@@ -68,7 +68,7 @@ STEAM = {
     "ejector": "Pick a landing spot across a gap. Mark the target, then set the weighted ejector and try it with something cheap.",
     "crafter": "Set down a mechanical crafter. Leave room on the wall for more as the patterns grow.",
     "crush": "Try a piece of raw ore between turning crushing wheels. Collect what comes out. Save cinnabar ore for the retort.",
-    "backpack": "String, leather, two iron ingots and a Tuned Core for a backpack. Make sure your Core has counted first.",
+    "backpack": "For a backpack, take two Dry Leather, two string, two iron ingots and a Tuned Core to the loom. Make sure your Core has counted first.",
     "mercury": "Crush cinnabar ore. Distil the dust in a heated retort against a Chemist’s Bench room. Take the mercury.",
     "tome": "Weave wool with arcane essence. For the ironbound tome put by two gold, four leather, paper, that cloth and uncommon ink.",
     "ward": "At an Arcana Bench set silver with a spore blossom or flowering azalea. You’ll have a ring against poison.",

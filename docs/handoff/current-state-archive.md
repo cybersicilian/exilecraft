@@ -15,4 +15,5 @@
    - [December 27 · Before the second sale and the freight recount](current-state-archive/03-december-20-additional-current-state.md#december-27--before-the-second-sale-and-the-freight-recount)
    - [Earlier checks retained on 2026-12-27](current-state-archive/03-december-20-additional-current-state.md#earlier-checks-retained-on-2026-12-27)
    - [Sky, sea and loot checks carried forward on December 27](current-state-archive/03-december-20-additional-current-state.md#sky-sea-and-loot-checks-carried-forward-on-december-27)
-   - [Earlier checks before Nightly 5](current-state-archive/03-december-20-additional-current-state.md#earlier-checks-before-nightly-5)
+4. [Earlier checks before Nightly 5](current-state-archive/03a-earlier-checks-before-nightly-5.md#earlier-checks-before-nightly-5)
+   - [Field trials and routes](current-state-archive/03a-earlier-checks-before-nightly-5.md#field-trials-and-routes)

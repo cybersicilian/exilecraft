@@ -43,6 +43,7 @@ for side in client server; do
   [ "$side" = server ] || LAYERS+=("$side-overrides")  # server-overrides is already a layer (host-only jars)
 done
 (cd "$STAGE" && zip -qr pack.mrpack "${LAYERS[@]}")
+python3 -B "$ROOT/pack/tools/verify_sprites.py" "$STAGE/pack.mrpack"
 mkdir -p "$(dirname "$OUT")"
 mv "$STAGE/pack.mrpack" "$OUT"
 echo "$OUT"

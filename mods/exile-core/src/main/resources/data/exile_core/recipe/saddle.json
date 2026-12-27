@@ -7,7 +7,7 @@
   ],
   "key": {
     "H": {
-      "item": "minecraft:leather"
+      "item": "exile_core:dry_leather"
     },
     "C": {
       "tag": "exile_core:cordage"

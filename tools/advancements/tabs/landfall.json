@@ -842,7 +842,7 @@
       "required": false,
       "icon": "tconstruct:travelers_chestplate",
       "title": "Traveler's Gear",
-      "description": "On an inlaid stump, copper ingots, leather and string make Traveler's armour. The boots cost least: 2 of each.",
+      "description": "Make Travelers' Boots on an inlaid stump with 2 copper ingots, 2 leather and 2 string. Use Dry Leather for Reinforced.",
       "criteria": [
         {
           "kind": "have",

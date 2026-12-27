@@ -1,0 +1,24 @@
+{
+  "default": [
+    {
+      "level": 1,
+      "name": "tconstruct:tanned"
+    },
+    {
+      "level": 1,
+      "name": "tconstruct:reinforced"
+    }
+  ],
+  "perStat": {
+    "tconstruct:laces": [
+      {
+        "level": 1,
+        "name": "tconstruct:rugged"
+      },
+      {
+        "level": 1,
+        "name": "tconstruct:reinforced"
+      }
+    ]
+  }
+}

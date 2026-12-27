@@ -34,7 +34,10 @@ final class CheckCarry {
             assert read(t,next).contains(custom) && !read(t,next).contains("do-not-copy");
             assert read(t,old).contains(custom);
             assert t.register(next.game(),next.id(),next.title()) == Target.Registration.CUSTOM;
+            // Both fixtures are edited again after several intervening installs.
+            Files.createFile(old.dir().resolve(".keep"));
             var fresh = Check.apply(t,third,null);
+            Files.createFile(fresh.dir().resolve(".keep"));
             assert read(t,fresh).contains(STANDARD.jvm()) && !read(t,fresh).contains(custom);
             Files.writeString(seed.getParent().getParent().resolve("instance.cfg"),
                     "[General]\nMaxMemAlloc=6144\nOverrideMemory=true\n");
