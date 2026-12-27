@@ -1,0 +1,10 @@
+{
+  "condition": {
+    "type": "neoforge:mod_loaded",
+    "modid": "exile_wilderness"
+  },
+  "craftable": true,
+  "hidden": false,
+  "sortOrder": 60,
+  "tier": 3
+}

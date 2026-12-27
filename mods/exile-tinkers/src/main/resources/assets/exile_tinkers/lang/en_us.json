@@ -3339,5 +3339,10 @@
   "material.exile_tinkers.sniffer_bloom": "Sniffer Bloom",
   "material.exile_tinkers.sniffer_bloom.flavor": "A charged bloom from the Super Sniffer",
   "material.exile_tinkers.ultra_sniffer_fur": "Ultra Sniffer Fur",
-  "material.exile_tinkers.ultra_sniffer_fur.flavor": "The Ultra Sniffer's storm-charged fur"
+  "material.exile_tinkers.ultra_sniffer_fur.flavor": "The Ultra Sniffer's storm-charged fur",
+  "material.exile_tinkers.hold_shell": "Living Hold Shell",
+  "material.exile_tinkers.hold_shell.flavor": "A grown wall against the distant blow",
+  "modifier.exile_tinkers.shellward": "Shellward",
+  "modifier.exile_tinkers.shellward.flavor": "The hold turns a distant strike",
+  "modifier.exile_tinkers.shellward.description": "Protects against projectile damage."
 }

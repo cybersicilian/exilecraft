@@ -1,0 +1,15 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_wilderness"
+    }
+  ],
+  "type": "tconstruct:material",
+  "ingredient": {
+    "item": "exile_wilderness:hold_shell"
+  },
+  "material": "exile_tinkers:hold_shell",
+  "needed": 1,
+  "value": 1
+}
