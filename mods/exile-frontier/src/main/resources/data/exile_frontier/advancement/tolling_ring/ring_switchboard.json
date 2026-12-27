@@ -1,0 +1,73 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "parent": "exile_frontier:tolling_ring/ring_parallel",
+  "display": {
+    "icon": {
+      "id": "create:powered_latch"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.tolling_ring.ring_switchboard"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.tolling_ring.ring_switchboard.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "create:powered_latch",
+        "count": 1
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "minecraft:stone_button",
+        "count": 2
+      }
+    },
+    "c2": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "create:stressometer",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:tolling_ring/ring_parallel"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "c1"
+    ],
+    [
+      "c2"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

@@ -176,7 +176,13 @@ public final class TrainPath {
      */
     public void join(int more) {
         if (more < 1) return;
-        Point[] grown = new Point[(int) Math.ceil((cars + more) * SPACING / STEP) + 8];
+        // A split retains the original front buffer. Rejoining a shorter tail may need no growth.
+        int needed = (int) Math.ceil((cars + more) * SPACING / STEP) + 8;
+        if (needed <= ring.length) {
+            cars += more;
+            return;
+        }
+        Point[] grown = new Point[needed];
         for (int i = 0; i < kept; i++) grown[i] = sample(kept - 1 - i); // oldest first
         ring = grown;
         newest = kept - 1;

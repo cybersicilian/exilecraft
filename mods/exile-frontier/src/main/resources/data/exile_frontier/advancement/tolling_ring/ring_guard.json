@@ -1,0 +1,61 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tconstruct"
+    }
+  ],
+  "parent": "exile_frontier:tolling_ring/route_arms",
+  "display": {
+    "icon": {
+      "id": "tconstruct:plate_shield"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.tolling_ring.ring_guard"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.tolling_ring.ring_guard.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "tconstruct:plate_shield",
+        "count": 1
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:slain",
+      "conditions": {
+        "match": "minecraft:skeleton",
+        "count": 3
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:tolling_ring/route_arms",
+          "exile_frontier:tolling_ring/root"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "c1"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

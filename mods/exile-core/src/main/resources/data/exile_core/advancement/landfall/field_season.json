@@ -1,0 +1,67 @@
+{
+  "parent": "exile_core:landfall/field_lambs",
+  "display": {
+    "icon": {
+      "id": "minecraft:baked_potato"
+    },
+    "title": {
+      "translate": "exile_core.adv.landfall.field_season"
+    },
+    "description": {
+      "translate": "exile_core.adv.landfall.field_season.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "exile_core:in_season",
+        "count": 6
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "eat",
+        "match": "minecraft:carrot",
+        "count": 1
+      }
+    },
+    "c2": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "eat",
+        "match": "minecraft:baked_potato",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_core:landfall/field_lambs",
+          "exile_core:landfall/field_garden"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "c1"
+    ],
+    [
+      "c2"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

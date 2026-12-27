@@ -5,7 +5,7 @@
       "modid": "paraglider"
     }
   ],
-  "parent": "exile_core:landfall/dry",
+  "parent": "exile_core:landfall/inlay",
   "display": {
     "icon": {
       "id": "paraglider:paraglider"
@@ -33,8 +33,8 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_core:landfall/dry",
-          "exile_core:landfall/inlay"
+          "exile_core:landfall/inlay",
+          "exile_core:landfall/route_leather"
         ],
         "any": false
       }

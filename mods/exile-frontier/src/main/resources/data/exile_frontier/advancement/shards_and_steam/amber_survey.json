@@ -1,0 +1,70 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "alexscaves"
+    }
+  ],
+  "parent": "exile_frontier:shards_and_steam/deep_map",
+  "display": {
+    "icon": {
+      "id": "minecraft:spyglass"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.shards_and_steam.amber_survey"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.shards_and_steam.amber_survey.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "minecraft:spyglass",
+        "count": 1
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:where",
+      "conditions": {
+        "biome": "alexscaves:primordial_caves"
+      }
+    },
+    "c2": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "alexscaves:pine_nuts",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:shards_and_steam/root",
+          "exile_frontier:shards_and_steam/deep_map"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "c1"
+    ],
+    [
+      "c2"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

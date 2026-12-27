@@ -5,7 +5,7 @@
       "modid": "exile_core"
     }
   ],
-  "parent": "exile_frontier:shards_and_steam/route_grey",
+  "parent": "exile_frontier:shards_and_steam/root",
   "display": {
     "icon": {
       "id": "exile_core:cupel_hearth"

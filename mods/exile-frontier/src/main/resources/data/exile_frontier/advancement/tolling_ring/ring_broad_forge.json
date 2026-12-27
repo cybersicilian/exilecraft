@@ -1,0 +1,74 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_tinkers"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tconstruct"
+    }
+  ],
+  "parent": "exile_frontier:tolling_ring/ring_twin_pours",
+  "display": {
+    "icon": {
+      "id": "tconstruct:hammer_head"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.tolling_ring.ring_broad_forge"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.tolling_ring.ring_broad_forge.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "tconstruct:hammer_head",
+        "count": 1
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "exile_tinkers:quench",
+        "count": 1
+      }
+    },
+    "c2": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "tconstruct:sledge_hammer",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:tolling_ring/ring_twin_pours"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "c1"
+    ],
+    [
+      "c2"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

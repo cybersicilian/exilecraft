@@ -5,7 +5,7 @@
       "modid": "twilightforest"
     }
   ],
-  "parent": "exile_core:landfall/hunt",
+  "parent": "exile_core:landfall/route_food",
   "display": {
     "icon": {
       "id": "minecraft:leather"
@@ -41,7 +41,7 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_core:landfall/hunt"
+          "exile_core:landfall/route_food"
         ],
         "any": false
       }

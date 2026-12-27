@@ -1,0 +1,75 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "chemlib"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_core"
+    }
+  ],
+  "parent": "exile_frontier:tolling_ring/ring_tannery",
+  "display": {
+    "icon": {
+      "id": "exile_core:alum"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.tolling_ring.ring_fixative"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.tolling_ring.ring_fixative.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "exile_core:retort",
+        "count": 1
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "chemlib:potassium_carbonate_dust",
+        "count": 1
+      }
+    },
+    "c2": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "exile_core:alum",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:tolling_ring/ring_tannery"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "c1"
+    ],
+    [
+      "c2"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

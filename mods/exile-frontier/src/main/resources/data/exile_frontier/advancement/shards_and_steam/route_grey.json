@@ -5,7 +5,7 @@
       "modid": "chemlib"
     }
   ],
-  "parent": "exile_frontier:shards_and_steam/root",
+  "parent": "exile_frontier:shards_and_steam/route_cupel",
   "display": {
     "icon": {
       "id": "chemlib:lead_ingot"

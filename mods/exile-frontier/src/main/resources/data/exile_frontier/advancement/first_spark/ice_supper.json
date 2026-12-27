@@ -1,0 +1,71 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "aquamirae"
+    }
+  ],
+  "parent": "exile_frontier:first_spark/ice_garden",
+  "display": {
+    "icon": {
+      "id": "aquamirae:cooked_spinefish"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.first_spark.ice_supper"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.first_spark.ice_supper.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:slain",
+      "conditions": {
+        "match": "aquamirae:spinefish",
+        "count": 1
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "eat",
+        "match": "aquamirae:cooked_spinefish",
+        "count": 1
+      }
+    },
+    "c2": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "aquamirae:sea_stew",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:first_spark/ice_garden"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "c1"
+    ],
+    [
+      "c2"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

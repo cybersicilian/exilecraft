@@ -1,0 +1,80 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_core"
+    }
+  ],
+  "parent": "exile_frontier:shards_and_steam/ward_blooms",
+  "display": {
+    "icon": {
+      "id": "exile_core:flask"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.shards_and_steam.ward_apothecary"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.shards_and_steam.ward_apothecary.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "exile_core:flask",
+        "count": 1
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "exile_core:mortar_and_pestle",
+        "count": 1
+      }
+    },
+    "c2": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "exile_core:brew",
+        "count": 3
+      }
+    },
+    "c3": {
+      "trigger": "exile_core:skill",
+      "conditions": {
+        "skill": "alchemy",
+        "level": 10
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:shards_and_steam/ward_blooms"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "c1"
+    ],
+    [
+      "c2"
+    ],
+    [
+      "c3"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

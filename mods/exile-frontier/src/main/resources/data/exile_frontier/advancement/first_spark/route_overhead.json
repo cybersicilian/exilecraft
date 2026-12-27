@@ -35,6 +35,7 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
+          "exile_frontier:first_spark/route_magnet",
           "exile_frontier:shards_and_steam/route_steam"
         ],
         "any": false

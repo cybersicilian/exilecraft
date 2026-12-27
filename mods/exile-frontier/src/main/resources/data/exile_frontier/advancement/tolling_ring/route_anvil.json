@@ -9,7 +9,7 @@
       "modid": "tconstruct"
     }
   ],
-  "parent": "exile_frontier:tolling_ring/route_bloom",
+  "parent": "exile_frontier:tolling_ring/route_press",
   "display": {
     "icon": {
       "id": "tconstruct:tinkers_anvil"

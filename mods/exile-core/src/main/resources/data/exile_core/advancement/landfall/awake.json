@@ -32,7 +32,7 @@
     "c1": {
       "trigger": "exile_core:holding",
       "conditions": {
-        "match": "minecraft:flint",
+        "match": "minecraft:flint|#exile_tinkers:hard_knapping_stones",
         "count": 1
       }
     }

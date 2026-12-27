@@ -29,137 +29,146 @@
         "count": 1
       }
     },
-    "after:exile_frontier:shards_and_steam/bellbronze": {
+    "after:exile_frontier:shards_and_steam/route_bellbronze": {
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:shards_and_steam/bellbronze"
+          "exile_frontier:shards_and_steam/route_bellbronze"
         ],
         "any": false
       }
     },
-    "after:exile_frontier:shards_and_steam/precision": {
+    "after:exile_frontier:shards_and_steam/route_precision": {
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:shards_and_steam/precision"
+          "exile_frontier:shards_and_steam/route_precision"
         ],
         "any": false
       }
     },
-    "after:exile_frontier:shards_and_steam/steam": {
+    "after:exile_frontier:shards_and_steam/route_steam": {
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:shards_and_steam/steam"
+          "exile_frontier:shards_and_steam/route_steam"
         ],
         "any": false
       }
     },
-    "after:exile_frontier:shards_and_steam/arm": {
+    "after:exile_frontier:shards_and_steam/route_arm": {
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:shards_and_steam/arm"
+          "exile_frontier:shards_and_steam/route_arm"
         ],
         "any": false
       }
     },
-    "after:exile_frontier:shards_and_steam/ejector": {
+    "after:exile_frontier:shards_and_steam/route_ejector": {
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:shards_and_steam/ejector"
+          "exile_frontier:shards_and_steam/route_ejector"
         ],
         "any": false
       }
     },
-    "after:exile_frontier:shards_and_steam/battery": {
+    "after:exile_frontier:shards_and_steam/route_battery": {
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:shards_and_steam/battery"
+          "exile_frontier:shards_and_steam/route_battery"
         ],
         "any": false
       }
     },
-    "after:exile_frontier:shards_and_steam/grey_metals": {
+    "after:exile_frontier:shards_and_steam/route_grey": {
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:shards_and_steam/grey_metals"
+          "exile_frontier:shards_and_steam/route_grey"
         ],
         "any": false
       }
     },
-    "after:exile_frontier:shards_and_steam/deep_map": {
+    "after:exile_frontier:shards_and_steam/route_cupel": {
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:shards_and_steam/deep_map"
+          "exile_frontier:shards_and_steam/route_cupel"
         ],
         "any": false
       }
     },
-    "after:exile_frontier:shards_and_steam/heart_of_the_sea": {
+    "after:exile_frontier:shards_and_steam/route_cave_map": {
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:shards_and_steam/heart_of_the_sea"
+          "exile_frontier:shards_and_steam/route_cave_map"
         ],
         "any": false
       }
     },
-    "after:exile_frontier:shards_and_steam/feast": {
+    "after:exile_frontier:shards_and_steam/route_conduit": {
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:shards_and_steam/feast"
+          "exile_frontier:shards_and_steam/route_conduit"
         ],
         "any": false
       }
     },
-    "after:exile_frontier:shards_and_steam/quicksilver": {
+    "after:exile_frontier:shards_and_steam/route_feast": {
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:shards_and_steam/quicksilver"
+          "exile_frontier:shards_and_steam/route_feast"
         ],
         "any": false
       }
     },
-    "after:exile_frontier:shards_and_steam/tome": {
+    "after:exile_frontier:shards_and_steam/route_mercury": {
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:shards_and_steam/tome"
+          "exile_frontier:shards_and_steam/route_mercury"
         ],
         "any": false
       }
     },
-    "after:exile_frontier:shards_and_steam/ward_ring": {
+    "after:exile_frontier:shards_and_steam/route_tome": {
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:shards_and_steam/ward_ring"
+          "exile_frontier:shards_and_steam/route_tome"
         ],
         "any": false
       }
     },
-    "after:exile_frontier:shards_and_steam/crossbow": {
+    "after:exile_frontier:shards_and_steam/route_ward": {
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:shards_and_steam/crossbow"
+          "exile_frontier:shards_and_steam/route_ward"
         ],
         "any": false
       }
     },
-    "after:exile_frontier:shards_and_steam/discord_hearts": {
+    "after:exile_frontier:shards_and_steam/route_ranged": {
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:shards_and_steam/discord_hearts"
+          "exile_frontier:shards_and_steam/route_ranged"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:shards_and_steam/route_hearts": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:shards_and_steam/route_hearts"
         ],
         "any": false
       }
@@ -170,49 +179,52 @@
       "c0"
     ],
     [
-      "after:exile_frontier:shards_and_steam/bellbronze"
+      "after:exile_frontier:shards_and_steam/route_bellbronze"
     ],
     [
-      "after:exile_frontier:shards_and_steam/precision"
+      "after:exile_frontier:shards_and_steam/route_precision"
     ],
     [
-      "after:exile_frontier:shards_and_steam/steam"
+      "after:exile_frontier:shards_and_steam/route_steam"
     ],
     [
-      "after:exile_frontier:shards_and_steam/arm"
+      "after:exile_frontier:shards_and_steam/route_arm"
     ],
     [
-      "after:exile_frontier:shards_and_steam/ejector"
+      "after:exile_frontier:shards_and_steam/route_ejector"
     ],
     [
-      "after:exile_frontier:shards_and_steam/battery"
+      "after:exile_frontier:shards_and_steam/route_battery"
     ],
     [
-      "after:exile_frontier:shards_and_steam/grey_metals"
+      "after:exile_frontier:shards_and_steam/route_grey"
     ],
     [
-      "after:exile_frontier:shards_and_steam/deep_map"
+      "after:exile_frontier:shards_and_steam/route_cupel"
     ],
     [
-      "after:exile_frontier:shards_and_steam/heart_of_the_sea"
+      "after:exile_frontier:shards_and_steam/route_cave_map"
     ],
     [
-      "after:exile_frontier:shards_and_steam/feast"
+      "after:exile_frontier:shards_and_steam/route_conduit"
     ],
     [
-      "after:exile_frontier:shards_and_steam/quicksilver"
+      "after:exile_frontier:shards_and_steam/route_feast"
     ],
     [
-      "after:exile_frontier:shards_and_steam/tome"
+      "after:exile_frontier:shards_and_steam/route_mercury"
     ],
     [
-      "after:exile_frontier:shards_and_steam/ward_ring"
+      "after:exile_frontier:shards_and_steam/route_tome"
     ],
     [
-      "after:exile_frontier:shards_and_steam/crossbow"
+      "after:exile_frontier:shards_and_steam/route_ward"
     ],
     [
-      "after:exile_frontier:shards_and_steam/discord_hearts"
+      "after:exile_frontier:shards_and_steam/route_ranged"
+    ],
+    [
+      "after:exile_frontier:shards_and_steam/route_hearts"
     ]
   ]
 }

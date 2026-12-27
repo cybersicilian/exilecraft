@@ -1,0 +1,55 @@
+{
+  "parent": "exile_core:landfall/trail_press",
+  "display": {
+    "icon": {
+      "id": "exile_core:herb_tea"
+    },
+    "title": {
+      "translate": "exile_core.adv.landfall.trail_tea"
+    },
+    "description": {
+      "translate": "exile_core.adv.landfall.trail_tea.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "exile_core:dried_herbs",
+        "count": 1
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "craft",
+        "match": "exile_core:herb_tea",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_core:landfall/trail_press"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "c1"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

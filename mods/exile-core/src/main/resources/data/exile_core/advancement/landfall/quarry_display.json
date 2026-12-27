@@ -1,0 +1,65 @@
+{
+  "parent": "exile_core:landfall/quarry_rocker",
+  "display": {
+    "icon": {
+      "id": "exile_core:quartz_point"
+    },
+    "title": {
+      "translate": "exile_core.adv.landfall.quarry_display"
+    },
+    "description": {
+      "translate": "exile_core.adv.landfall.quarry_display.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "exile_core:quartz_point",
+        "count": 1
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "exile_core:pyrite_cube",
+        "count": 1
+      }
+    },
+    "c2": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "exile_core:malachite",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_core:landfall/quarry_rocker",
+          "exile_core:landfall/quarry_tub"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "c1"
+    ],
+    [
+      "c2"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

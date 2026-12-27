@@ -1,0 +1,86 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tfmg"
+    }
+  ],
+  "parent": "exile_frontier:shards_and_steam/pit_loading",
+  "display": {
+    "icon": {
+      "id": "create:smart_chute"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.shards_and_steam.pit_sort"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.shards_and_steam.pit_sort.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "create:smart_chute",
+        "count": 2
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "create:content_observer",
+        "count": 1
+      }
+    },
+    "c2": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "tfmg:raw_lead",
+        "count": 1
+      }
+    },
+    "c3": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "minecraft:raw_gold",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:shards_and_steam/pit_loading"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "c1"
+    ],
+    [
+      "c2"
+    ],
+    [
+      "c3"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

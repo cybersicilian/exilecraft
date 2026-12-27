@@ -71,7 +71,10 @@ public final class Dialogues {
         default List<ItemStack> answerIcons(ServerPlayer player, String destination) { return List.of(); }
 
         /** Fresh server offers at a node, evaluated after its actions, such as real objects held for a traveller. */
-        default List<Talk.Option> offers(ServerPlayer player, String node) { return List.of(); }
+        default List<Talk.Option> offers(ServerPlayer player, String node) { return extra(player); }
+
+        /** Stable choices such as returning to the town menu are available on every node. */
+        default List<Talk.Option> extra(ServerPlayer player) { return List.of(); }
 
         /** The speaker's own voice for the box and its farewell; null murmurs. */
         @Nullable
@@ -82,6 +85,15 @@ public final class Dialogues {
     private static final char SEP = '#';
 
     private Dialogues() {}
+
+    /** Route only a node/index pair here. choose still checks the current offer and facts. */
+    public static boolean isAnswer(String option) {
+        int at = option.lastIndexOf(SEP);
+        if (at < 1 || at == option.length() - 1) return false;
+        for (int i = at + 1; i < option.length(); i++)
+            if (option.charAt(i) < '0' || option.charAt(i) > '9') return false;
+        return true;
+    }
 
     static void init() {
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(Table.INSTANCE));

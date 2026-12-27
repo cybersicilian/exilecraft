@@ -192,7 +192,7 @@ create,create:pulley_magnet,,block,1,Engineering 5; Part of the pulley,exile:wor
 create,create:rope,,block,1,Engineering 5; Part of the pulley,exile:workbench,engineering,5,keep,none,,
 create,create:elevator_pulley,Elevator Pulley,block,1,Engineering 5; Brass casing and iron,exile:workbench,engineering,5,keep,none,,
 create,create:elevator_contact,,block,1,Engineering 5; Placed with the elevator,exile:workbench,engineering,5,keep,none,,
-create,create:mechanical_press,Mechanical Press,block,1,Engineering 5; Iron block,exile:workbench,engineering,5,keep,none,,
+create,create:mechanical_press,Mechanical Press,block,1,Engineering 5 and three iron ingots under casing and shaft,exile:workbench,engineering,5,keep,none,,
 create,create:whisk,Whisk,block,1,Engineering 5; Iron sheet,exile:workbench,engineering,5,keep,none,,
 create,create:mechanical_mixer,Mechanical Mixer,block,1,Engineering 5; Whisk,exile:workbench,engineering,5,keep,none,,
 create,create:propeller,Propeller,block,1,Engineering 5; Iron sheet,exile:workbench,engineering,5,keep,none,,

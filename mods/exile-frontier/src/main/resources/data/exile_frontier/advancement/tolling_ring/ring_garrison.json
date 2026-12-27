@@ -1,0 +1,80 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tconstruct"
+    }
+  ],
+  "parent": "exile_frontier:tolling_ring/ring_patrol",
+  "display": {
+    "icon": {
+      "id": "tconstruct:plate_boots"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.tolling_ring.ring_garrison"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.tolling_ring.ring_garrison.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "tconstruct:plate_boots",
+        "count": 1
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "tconstruct:plate_leggings",
+        "count": 1
+      }
+    },
+    "c2": {
+      "trigger": "exile_core:slain",
+      "conditions": {
+        "match": "minecraft:drowned",
+        "count": 1
+      }
+    },
+    "c3": {
+      "trigger": "exile_core:slain",
+      "conditions": {
+        "match": "minecraft:creeper",
+        "count": 2
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:tolling_ring/ring_patrol"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "c1"
+    ],
+    [
+      "c2"
+    ],
+    [
+      "c3"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

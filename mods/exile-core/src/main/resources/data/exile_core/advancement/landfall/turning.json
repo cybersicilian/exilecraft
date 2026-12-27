@@ -51,7 +51,7 @@
         "advancements": [
           "exile_core:landfall/clay",
           "exile_core:landfall/copper",
-          "exile_core:landfall/glide"
+          "exile_core:landfall/route_gear_up"
         ],
         "any": false
       }

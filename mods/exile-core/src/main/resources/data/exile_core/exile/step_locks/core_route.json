@@ -15,7 +15,7 @@
   },
   {
    "key": "0/leather",
-   "step": "Act 0, core step 13: Make leather",
+   "step": "Act 0, core step 12: Dry leather or collect a pelt",
    "needs": [
     [
      "exile_core:landfall/hunt",
@@ -102,8 +102,24 @@
    ]
   },
   {
+   "key": "1/press",
+   "step": "Act 1, core step 4: Mechanical press",
+   "needs": [
+    [
+     "exile_core:smithing/bloomery",
+     "exile_frontier:tolling_ring/blast"
+    ],
+    [
+     "exile_core:landfall/turning"
+    ]
+   ],
+   "items": [
+    "create:mechanical_press"
+   ]
+  },
+  {
    "key": "1/smeltery",
-   "step": "Act 1, core step 5: The smeltery",
+   "step": "Act 1, core step 8: The smeltery",
    "needs": [
     [
      "exile_frontier:tolling_ring/fireclay"
@@ -114,22 +130,6 @@
    ],
    "items": [
     "tconstruct:smeltery_controller"
-   ]
-  },
-  {
-   "key": "1/press",
-   "step": "Act 1, core step 9: Mechanical press",
-   "needs": [
-    [
-     "exile_core:smithing/anvil",
-     "exile_core:smithing/quench"
-    ],
-    [
-     "exile_core:landfall/turning"
-    ]
-   ],
-   "items": [
-    "create:mechanical_press"
    ]
   },
   {
@@ -175,32 +175,14 @@
   },
   {
    "key": "2/cupel",
-   "step": "Act 2, core step 4: Refine silver on a cupel",
+   "step": "Act 2, core step 3: Set up a cupel hearth",
    "needs": [
-    [
-     "exile_frontier:shards_and_steam/grey_metals"
-    ],
     [
      "exile_frontier:tolling_ring/fireclay"
     ]
    ],
    "items": [
     "exile_core:cupel_hearth"
-   ]
-  },
-  {
-   "key": "2/boiler",
-   "step": "Act 2, core step 6: A boiler with water and heat",
-   "needs": [
-    [
-     "exile_frontier:tolling_ring/pipes"
-    ],
-    [
-     "exile_frontier:tolling_ring/coke"
-    ]
-   ],
-   "items": [
-    "create:blaze_burner|#create:passive_boiler_heaters"
    ]
   },
   {
@@ -247,10 +229,13 @@
   },
   {
    "key": "3/overhead",
-   "step": "Act 3, core step 5: Power across the yard (signature)",
+   "step": "Act 3, core step 7: Power across the yard (signature)",
    "needs": [
     [
      "exile_frontier:first_spark/wiring"
+    ],
+    [
+     "exile_frontier:first_spark/magnet"
     ],
     [
      "exile_frontier:shards_and_steam/steam"
@@ -263,7 +248,7 @@
   },
   {
    "key": "3/generator",
-   "step": "Act 3, core step 6: Burn plant oil for power",
+   "step": "Act 3, core step 8: Burn plant oil for power",
    "needs": [
     [
      "exile_frontier:first_spark/wiring"
@@ -275,7 +260,7 @@
   },
   {
    "key": "3/computer",
-   "step": "Act 3, core step 11: A computer",
+   "step": "Act 3, core step 13: A computer",
    "needs": [
     [
      "exile_frontier:first_spark/spark"

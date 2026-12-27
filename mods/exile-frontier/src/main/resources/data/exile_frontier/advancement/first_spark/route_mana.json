@@ -9,7 +9,7 @@
       "modid": "exile_core"
     }
   ],
-  "parent": "exile_frontier:first_spark/route_novice",
+  "parent": "exile_frontier:first_spark/route_library",
   "display": {
     "icon": {
       "id": "botania:mana_pool"

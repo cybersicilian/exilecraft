@@ -9,7 +9,7 @@
       "modid": "exile_core"
     }
   ],
-  "parent": "exile_frontier:first_spark/root",
+  "parent": "exile_frontier:first_spark/route_mana",
   "display": {
     "icon": {
       "id": "ars_nouveau:novice_spell_book"

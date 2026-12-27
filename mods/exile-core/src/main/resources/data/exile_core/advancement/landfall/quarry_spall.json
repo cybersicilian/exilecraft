@@ -1,0 +1,65 @@
+{
+  "parent": "exile_core:landfall/quarry_coal",
+  "display": {
+    "icon": {
+      "id": "exile_core:spalling_stone"
+    },
+    "title": {
+      "translate": "exile_core.adv.landfall.quarry_spall"
+    },
+    "description": {
+      "translate": "exile_core.adv.landfall.quarry_spall.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "exile_core:spalling_stone",
+        "count": 1
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "minecraft:raw_copper",
+        "count": 4
+      }
+    },
+    "c2": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "minecraft:gravel",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_core:landfall/quarry_coal"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "c1"
+    ],
+    [
+      "c2"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

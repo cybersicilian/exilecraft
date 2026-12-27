@@ -7,6 +7,7 @@ import com.cybersicilian.exile_core.character.HandOverPlace;
 import com.cybersicilian.exile_core.character.SleeperWokeEvent;
 import com.cybersicilian.exile_core.character.Sleepers;
 import com.cybersicilian.exile_core.music.ExileMusic;
+import com.cybersicilian.exile_core.progress.ProgressTriggers;
 import com.cybersicilian.exile_core.scene.Scenes;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -37,9 +38,9 @@ public final class CryoWake {
     @SubscribeEvent
     public static void loggedIn(PlayerEvent.PlayerLoggedInEvent event) {
         if (event.getEntity() instanceof ServerPlayer player && !player.isSpectator()
-                && CryoData.get(player.getServer()).iteration(Characters.id(player)) == 0
-                && !Sleepers.awaitingCreation(player)) {   // a new account wakes once its creation screen is done
-            wake(player);
+                && !Sleepers.awaitingCreation(player)) {
+            if (CryoData.get(player.getServer()).iteration(Characters.id(player)) == 0) wake(player);
+            else recordWake(player);
         }
     }
 
@@ -102,6 +103,11 @@ public final class CryoWake {
     };
     private static final double POD_REACH = 4.5;
 
+    // The pod plays its narrative cue at the end. A disconnect during the scene must not lose credit.
+    private static void recordWake(ServerPlayer player) {
+        ProgressTriggers.hint(player, "exile_frontier:wake", ignored -> true, 1);
+    }
+
     /** Moves the player on an Iteration and wakes them in their pod (or a free one, if theirs is mid-cycle). */
     static void wake(ServerPlayer player) {
         MinecraftServer server = player.getServer();
@@ -130,6 +136,7 @@ public final class CryoWake {
         int iteration = cryo.nextIteration(Characters.id(player));
         cryo.named(Characters.id(player), Characters.name(player)); // the Archive's ledger lists them (#3250)
         be.wake(player, iteration, iteration > 1);
+        recordWake(player);
         ExileFrontier.LOG.info("{} wakes in the pod at {} as Iteration {}", player.getGameProfile().getName(), be.getBlockPos(), iteration);
         if (iteration == 1) {
             // The first wake is a scene (W1, docs/score-and-scenes.md): out of the pod and down the row of eleven.

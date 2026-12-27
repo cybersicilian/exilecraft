@@ -95,18 +95,21 @@ public final class HeartCall extends SavedData {
         if (call == null) return;
         ServerLevel level = server.getLevel(call.dimension());
         if (level == null) {
-            data.pending = null;
-            data.setDirty();
+            left(server);
             return;
         }
         if (level.getGameTime() < call.due() || !level.isLoaded(call.at())) return;
         data.pending = null;
         data.setDirty();
         SplinterMatriarchEntity matriarch = FrontierRegistries.SPLINTER_MATRIARCH.get().create(level);
-        if (matriarch == null) return;
+        if (matriarch == null) {
+            left(server);
+            return;
+        }
         Vec3 floor = Vec3.atBottomCenterOf(call.at());
         matriarch.moveTo(floor.x, floor.y, floor.z, level.random.nextFloat() * 360.0F, 0.0F);
-        level.addFreshEntity(matriarch);
+        // A cancelled join must leave the next natural heart able to call her.
+        if (!level.addFreshEntity(matriarch)) left(server);
     }
 
     @Override

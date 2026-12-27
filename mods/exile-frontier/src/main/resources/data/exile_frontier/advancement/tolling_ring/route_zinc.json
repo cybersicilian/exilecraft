@@ -9,7 +9,7 @@
       "modid": "exile_core"
     }
   ],
-  "parent": "exile_frontier:tolling_ring/route_iron_tool",
+  "parent": "exile_frontier:tolling_ring/route_bloom",
   "display": {
     "icon": {
       "id": "create:raw_zinc"

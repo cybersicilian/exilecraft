@@ -2,10 +2,6 @@
   "neoforge:conditions": [
     {
       "type": "neoforge:mod_loaded",
-      "modid": "exile_tinkers"
-    },
-    {
-      "type": "neoforge:mod_loaded",
       "modid": "tconstruct"
     }
   ],
@@ -33,20 +29,12 @@
         "count": 1
       }
     },
-    "c1": {
-      "trigger": "exile_core:holding",
-      "conditions": {
-        "match": "exile_tinkers:bark_strip",
-        "count": 2
-      }
-    },
     "after": {
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
           "exile_core:landfall/stump",
-          "exile_core:landfall/twist",
-          "exile_core:landfall/hafted"
+          "exile_core:landfall/twist"
         ],
         "any": false
       }
@@ -55,9 +43,6 @@
   "requirements": [
     [
       "c0"
-    ],
-    [
-      "c1"
     ],
     [
       "after"

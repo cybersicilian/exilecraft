@@ -23,101 +23,101 @@
         "count": 1
       }
     },
-    "after:exile_frontier:tolling_ring/heat": {
+    "after:exile_frontier:tolling_ring/route_coke": {
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:tolling_ring/heat"
+          "exile_frontier:tolling_ring/route_coke"
         ],
         "any": false
       }
     },
-    "after:exile_frontier:tolling_ring/smeltery": {
+    "after:exile_frontier:tolling_ring/route_smeltery": {
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:tolling_ring/smeltery"
+          "exile_frontier:tolling_ring/route_smeltery"
         ],
         "any": false
       }
     },
-    "after:exile_frontier:tolling_ring/coke": {
+    "after:exile_frontier:tolling_ring/route_cast_iron": {
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:tolling_ring/coke"
+          "exile_frontier:tolling_ring/route_cast_iron"
         ],
         "any": false
       }
     },
-    "after:exile_frontier:tolling_ring/blast": {
+    "after:exile_frontier:tolling_ring/route_bloom": {
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:tolling_ring/blast"
+          "exile_frontier:tolling_ring/route_bloom"
         ],
         "any": false
       }
     },
-    "after:exile_frontier:tolling_ring/brass": {
+    "after:exile_frontier:tolling_ring/route_brass": {
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:tolling_ring/brass"
+          "exile_frontier:tolling_ring/route_brass"
         ],
         "any": false
       }
     },
-    "after:exile_frontier:tolling_ring/wire": {
+    "after:exile_frontier:tolling_ring/route_wire": {
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:tolling_ring/wire"
+          "exile_frontier:tolling_ring/route_wire"
         ],
         "any": false
       }
     },
-    "after:exile_frontier:tolling_ring/pipes": {
+    "after:exile_frontier:tolling_ring/route_fluids": {
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:tolling_ring/pipes"
+          "exile_frontier:tolling_ring/route_fluids"
         ],
         "any": false
       }
     },
-    "after:exile_frontier:tolling_ring/cart": {
+    "after:exile_frontier:tolling_ring/route_road": {
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:tolling_ring/cart"
+          "exile_frontier:tolling_ring/route_road"
         ],
         "any": false
       }
     },
-    "after:exile_frontier:tolling_ring/market": {
+    "after:exile_frontier:tolling_ring/route_market": {
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:tolling_ring/market"
+          "exile_frontier:tolling_ring/route_market"
         ],
         "any": false
       }
     },
-    "after:exile_frontier:tolling_ring/brew": {
+    "after:exile_frontier:tolling_ring/route_draught": {
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:tolling_ring/brew"
+          "exile_frontier:tolling_ring/route_draught"
         ],
         "any": false
       }
     },
-    "after:exile_frontier:tolling_ring/delve": {
+    "after:exile_frontier:tolling_ring/route_delve": {
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:tolling_ring/delve"
+          "exile_frontier:tolling_ring/route_delve"
         ],
         "any": false
       }
@@ -128,37 +128,37 @@
       "c0"
     ],
     [
-      "after:exile_frontier:tolling_ring/heat"
+      "after:exile_frontier:tolling_ring/route_coke"
     ],
     [
-      "after:exile_frontier:tolling_ring/smeltery"
+      "after:exile_frontier:tolling_ring/route_smeltery"
     ],
     [
-      "after:exile_frontier:tolling_ring/coke"
+      "after:exile_frontier:tolling_ring/route_cast_iron"
     ],
     [
-      "after:exile_frontier:tolling_ring/blast"
+      "after:exile_frontier:tolling_ring/route_bloom"
     ],
     [
-      "after:exile_frontier:tolling_ring/brass"
+      "after:exile_frontier:tolling_ring/route_brass"
     ],
     [
-      "after:exile_frontier:tolling_ring/wire"
+      "after:exile_frontier:tolling_ring/route_wire"
     ],
     [
-      "after:exile_frontier:tolling_ring/pipes"
+      "after:exile_frontier:tolling_ring/route_fluids"
     ],
     [
-      "after:exile_frontier:tolling_ring/cart"
+      "after:exile_frontier:tolling_ring/route_road"
     ],
     [
-      "after:exile_frontier:tolling_ring/market"
+      "after:exile_frontier:tolling_ring/route_market"
     ],
     [
-      "after:exile_frontier:tolling_ring/brew"
+      "after:exile_frontier:tolling_ring/route_draught"
     ],
     [
-      "after:exile_frontier:tolling_ring/delve"
+      "after:exile_frontier:tolling_ring/route_delve"
     ]
   ]
 }

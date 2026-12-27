@@ -5,7 +5,7 @@
       "modid": "alexscaves"
     }
   ],
-  "parent": "exile_frontier:first_spark/route_magnet",
+  "parent": "exile_frontier:first_spark/route_spark",
   "display": {
     "icon": {
       "id": "alexscaves:scarlet_neodymium_ingot"

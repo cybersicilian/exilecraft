@@ -13,7 +13,7 @@
    },
    {
     "id": "hands",
-    "title": "Gather by hand: logs, fibre, a loose stone",
+    "title": "Gather materials or wild herbs",
     "ways": [
      {
       "ref": "landfall/hands"
@@ -76,25 +76,13 @@
    },
    {
     "id": "night",
-    "title": "Live through the first night",
+    "title": "See nightfall or kill a night monster",
     "ways": [
      {
       "ref": "landfall/first_night"
      },
      {
       "ref": "landfall/first_kill"
-     }
-    ]
-   },
-   {
-    "id": "home",
-    "title": "Claim a home",
-    "ways": [
-     {
-      "ref": "landfall/roof"
-     },
-     {
-      "ref": "construction/bedroom"
      }
     ]
    },
@@ -136,7 +124,7 @@
    },
    {
     "id": "leather",
-    "title": "Make leather",
+    "title": "Dry leather or collect a pelt",
     "ways": [
      {
       "ref": "landfall/dry"
@@ -152,6 +140,18 @@
     "ways": [
      {
       "ref": "landfall/inlay"
+     }
+    ]
+   },
+   {
+    "id": "home",
+    "title": "Claim a home",
+    "ways": [
+     {
+      "ref": "landfall/roof"
+     },
+     {
+      "ref": "construction/bedroom"
      }
     ]
    },
@@ -208,7 +208,7 @@
    },
    {
     "id": "cast_part",
-    "title": "Cast a tool part in copper",
+    "title": "Cast copper in a clay mould",
     "ways": [
      {
       "ref": "smithing/cast"
@@ -256,7 +256,7 @@
    },
    {
     "id": "flour",
-    "title": "Grind flour at the millstone",
+    "title": "Mill flour or form a windmill",
     "ways": [
      {
       "ref": "landfall/flour"
@@ -282,7 +282,7 @@
    },
    {
     "id": "fireclay",
-    "title": "Fireclay bricks",
+    "title": "Collect four fireclay",
     "ways": [
      {
       "ref": "tolling_ring/fireclay"
@@ -298,6 +298,39 @@
      },
      {
       "ref": "tolling_ring/blast"
+     }
+    ]
+   },
+   {
+    "id": "press",
+    "title": "Mechanical press",
+    "ways": [
+     {
+      "ref": "tolling_ring/press"
+     }
+    ]
+   },
+   {
+    "id": "zinc",
+    "title": "Mine zinc or eight raw iron",
+    "ways": [
+     {
+      "ref": "mining/zinc"
+     },
+     {
+      "ref": "mining/iron"
+     }
+    ]
+   },
+   {
+    "id": "pack_goods",
+    "title": "Press goods into blocks (cold, wet, hot)",
+    "ways": [
+     {
+      "ref": "tolling_ring/press_goods"
+     },
+     {
+      "ref": "extra/press_goods"
      }
     ]
    },
@@ -333,43 +366,10 @@
    },
    {
     "id": "iron_tool",
-    "title": "An iron tool from the tool station",
+    "title": "Assemble an iron harvesting tool",
     "ways": [
      {
       "ref": "tolling_ring/iron_tool"
-     }
-    ]
-   },
-   {
-    "id": "zinc",
-    "title": "Mine zinc and tin",
-    "ways": [
-     {
-      "ref": "mining/zinc"
-     },
-     {
-      "ref": "mining/iron"
-     }
-    ]
-   },
-   {
-    "id": "press",
-    "title": "Mechanical press",
-    "ways": [
-     {
-      "ref": "tolling_ring/press"
-     }
-    ]
-   },
-   {
-    "id": "pack_goods",
-    "title": "Press goods into blocks (cold, wet, hot)",
-    "ways": [
-     {
-      "ref": "tolling_ring/press_goods"
-     },
-     {
-      "ref": "extra/press_goods"
      }
     ]
    },
@@ -411,7 +411,7 @@
    },
    {
     "id": "road",
-    "title": "Take to the road with a cart",
+    "title": "Build a supply cart or a horse crank",
     "ways": [
      {
       "ref": "tolling_ring/cart"
@@ -436,7 +436,7 @@
    },
    {
     "id": "delve",
-    "title": "Go underground",
+    "title": "Enter a mine or dungeon, or recover a pottery sherd",
     "ways": [
      {
       "ref": "tolling_ring/delve"
@@ -475,7 +475,7 @@
    },
    {
     "id": "draught",
-    "title": "Brew a draught",
+    "title": "Brew a draught or make a flask",
     "ways": [
      {
       "ref": "tolling_ring/brew"
@@ -542,6 +542,15 @@
     ]
    },
    {
+    "id": "cupel",
+    "title": "Set up a cupel hearth",
+    "ways": [
+     {
+      "ref": "shards_and_steam/cupel"
+     }
+    ]
+   },
+   {
     "id": "grey",
     "title": "Lead and silver",
     "ways": [
@@ -551,17 +560,8 @@
     ]
    },
    {
-    "id": "cupel",
-    "title": "Refine silver on a cupel",
-    "ways": [
-     {
-      "ref": "shards_and_steam/cupel"
-     }
-    ]
-   },
-   {
     "id": "alloys",
-    "title": "Rose gold and electrum",
+    "title": "Make rose gold or slimesteel",
     "ways": [
      {
       "ref": "smithing/alloys"
@@ -575,7 +575,8 @@
      {
       "ref": "shards_and_steam/boiler"
      }
-    ]
+    ],
+    "lock": false
    },
    {
     "id": "steam",
@@ -684,7 +685,7 @@
    },
    {
     "id": "corundum",
-    "title": "Cut corundum",
+    "title": "Find corundum or cut a gem",
     "ways": [
      {
       "ref": "gemcutting/corundum"
@@ -705,7 +706,7 @@
    },
    {
     "id": "cave",
-    "title": "Enter a cave biome",
+    "title": "Recover a cave curio or ride a Subterranodon",
     "ways": [
      {
       "ref": "shards_and_steam/cave_biomes"
@@ -726,7 +727,7 @@
    },
    {
     "id": "feast",
-    "title": "Set out a feast",
+    "title": "Share a feast or secure an outpost deed",
     "ways": [
      {
       "ref": "shards_and_steam/feast"
@@ -756,7 +757,7 @@
    },
    {
     "id": "hearts",
-    "title": "Three Discord Hearts",
+    "title": "Hold a Discord Heart or share the Matriarch kill",
     "ways": [
      {
       "ref": "shards_and_steam/discord_hearts"
@@ -810,6 +811,24 @@
     "ways": [
      {
       "ref": "first_spark/wiring"
+     }
+    ]
+   },
+   {
+    "id": "magnetic",
+    "title": "The Magnetic Caves",
+    "ways": [
+     {
+      "ref": "first_spark/magnetic"
+     }
+    ]
+   },
+   {
+    "id": "magnet",
+    "title": "Magnets",
+    "ways": [
+     {
+      "ref": "first_spark/magnet"
      }
     ]
    },
@@ -878,7 +897,7 @@
    },
    {
     "id": "logic",
-    "title": "Logic: breakers and gates",
+    "title": "Reach Engineering 30 or make a breaker switch",
     "ways": [
      {
       "ref": "engineering/logic"
@@ -894,24 +913,6 @@
     "ways": [
      {
       "ref": "first_spark/wheels"
-     }
-    ]
-   },
-   {
-    "id": "magnet",
-    "title": "Magnets",
-    "ways": [
-     {
-      "ref": "first_spark/magnet"
-     }
-    ]
-   },
-   {
-    "id": "magnetic",
-    "title": "The Magnetic Caves",
-    "ways": [
-     {
-      "ref": "first_spark/magnetic"
      }
     ]
    },
@@ -934,18 +935,6 @@
     ]
    },
    {
-    "id": "novice",
-    "title": "Novice spell book",
-    "ways": [
-     {
-      "ref": "first_spark/novice"
-     },
-     {
-      "ref": "glyphcraft/source"
-     }
-    ]
-   },
-   {
     "id": "library",
     "title": "A library",
     "ways": [
@@ -964,6 +953,18 @@
     ]
    },
    {
+    "id": "novice",
+    "title": "Make a novice spell book or place a source jar",
+    "ways": [
+     {
+      "ref": "first_spark/novice"
+     },
+     {
+      "ref": "glyphcraft/source"
+     }
+    ]
+   },
+   {
     "id": "upgrade",
     "title": "Bronze machine upgrade",
     "ways": [
@@ -974,7 +975,7 @@
    },
    {
     "id": "monument",
-    "title": "An ocean feat",
+    "title": "Defeat an Elder Guardian or an Ice Maze creature",
     "ways": [
      {
       "ref": "first_spark/monument"

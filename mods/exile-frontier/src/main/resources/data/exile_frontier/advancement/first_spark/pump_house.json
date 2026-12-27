@@ -1,0 +1,85 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createaddition"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "createaddition:alternator"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "immersiveengineering:connector_lv_relay"
+    }
+  ],
+  "parent": "exile_frontier:first_spark/line_crew",
+  "display": {
+    "icon": {
+      "id": "createaddition:electric_pump"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.first_spark.pump_house"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.first_spark.pump_house.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "createaddition:electric_pump",
+        "count": 1
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "create:smart_fluid_pipe",
+        "count": 1
+      }
+    },
+    "c2": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "create:fluid_tank",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:first_spark/line_crew"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "c1"
+    ],
+    [
+      "c2"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

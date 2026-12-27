@@ -6,8 +6,9 @@ advancement grant @s from exile_core:landfall/root
 advancement grant @s from exile_frontier:tolling_ring/root
 advancement grant @s from exile_frontier:shards_and_steam/root
 advancement grant @s only exile_frontier:first_spark/root
-advancement grant @s until exile_frontier:first_spark/magnet
+advancement grant @s until exile_frontier:first_spark/spark
 exile trial skill all 15
-give @s alexscaves:scarlet_magnet 1
+give @s createaddition:capacitor 1
+give @s immersiveengineering:connector_lv 1
 locate biome alexscaves:magnetic_caves
 tellraw @s [{"text":"Staged: ","color":"gold"},{"text":"Magnetic Caves"}]

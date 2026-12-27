@@ -5,6 +5,7 @@ registers it (its en_us.json names it). Used by check_ids.py; any other checker 
     known.look("item", "minecraft:echo_shard")   # -> Row(act=6, change="keep", where="vanilla.csv:...") or None
     known.look("mob", "minecraft:warden")
 """
+from functools import lru_cache
 import fnmatch
 import glob
 import json
@@ -25,6 +26,7 @@ VANILLA_DIMENSIONS = {"minecraft:overworld", "minecraft:the_nether", "minecraft:
 FOREIGN_BLOCK_ONLY = {"irons_spellbooks:blood_cauldron"}
 
 
+@lru_cache(maxsize=1)
 def own_modules():
     """Our mods' ids to their module folders (mods/*/gradle.properties `mod_id`)."""
     out = {}
@@ -34,6 +36,15 @@ def own_modules():
             if key.strip() == "mod_id":
                 out[value.strip()] = os.path.dirname(p)
     return out
+
+
+@lru_cache(maxsize=None)
+def asset_dirs(ns):
+    """Discover module asset roots once per checker process, not once per criterion."""
+    module = own_modules().get(ns)
+    if module is None:
+        return ()
+    return tuple(d for d in glob.glob(f"{module}/**/src/*/*/assets/{ns}", recursive=True) if "/build/" not in d)
 
 
 @dataclass(frozen=True)
@@ -75,8 +86,7 @@ class Ids:
         module = own_modules().get(ns)
         if module is None:
             return ident in FOREIGN_BLOCK_ONLY   # another mod's block: its item model is in its jar, unless listed
-        dirs = [d for d in glob.glob(f"{module}/**/src/*/*/assets/{ns}", recursive=True)
-                if "/build/" not in d]   # resources/ and generated/, in a module or its subprojects
+        dirs = asset_dirs(ns)
         if ident not in self.blocks and not any(os.path.exists(f"{d}/blockstates/{path}.json") for d in dirs):
             return False
         return not any(os.path.exists(f"{d}/models/item/{path}.json") or os.path.exists(f"{d}/items/{path}.json")
@@ -92,7 +102,7 @@ class Ids:
         module = own_modules().get(ns)
         if module is None:
             return False
-        dirs = [d for d in glob.glob(f"{module}/**/src/*/*/assets/{ns}", recursive=True) if "/build/" not in d]
+        dirs = asset_dirs(ns)
         return not any(os.path.exists(f"{d}/models/item/{path}.json") or os.path.exists(f"{d}/items/{path}.json")
                        for d in dirs)
 

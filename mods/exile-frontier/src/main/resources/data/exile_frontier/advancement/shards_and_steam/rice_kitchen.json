@@ -1,0 +1,87 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "kaleidoscope_cookery"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "wok_and_bowl"
+    }
+  ],
+  "parent": "exile_frontier:shards_and_steam/feast",
+  "display": {
+    "icon": {
+      "id": "wok_and_bowl:ingredient_cubby"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.shards_and_steam.rice_kitchen"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.shards_and_steam.rice_kitchen.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "wok_and_bowl:ingredient_cubby",
+        "count": 1
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "wok_and_bowl:rattan_basket",
+        "count": 1
+      }
+    },
+    "c2": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "kaleidoscope_cookery:pot",
+        "count": 1
+      }
+    },
+    "c3": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "kaleidoscope_cookery:kitchen_shovel",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:shards_and_steam/root",
+          "exile_frontier:shards_and_steam/feast"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "c1"
+    ],
+    [
+      "c2"
+    ],
+    [
+      "c3"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

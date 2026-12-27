@@ -157,7 +157,7 @@
       ],
       "icon": "chemlib:lead_ingot",
       "title": "Lead and Silver",
-      "description": "Mine lead ore (y -16 to 64, in limestone and sandstone) and smelt it. Silver has no ore: cupel lead at a Cupel Hearth, or mix crushed lead and bone meal in a heated mixer.",
+      "description": "Mine lead in limestone or sandstone from Y −16 to 64. Cupel it with bone ash for silver, or seek silver in limestone or andesite from Y −48 to 40. Collect both ingots.",
       "criteria": [
         {
           "kind": "have",
@@ -194,7 +194,7 @@
       "required": false,
       "icon": "exile_core:cupel_hearth",
       "title": "Cupel Hearth",
-      "description": "4 bricks, bone ash and an iron ingot. Set it touching your Chemist's Bench with a fire lit: 4 lead ingots and a bone ash give 2 silver nuggets.",
+      "description": "Craft a hearth from four bricks, bone ash and an iron plate. Place it by a Chemist’s Bench with a lit fire. Cupel four lead ingots with bone ash for two silver nuggets.",
       "criteria": [
         {
           "kind": "hint",
@@ -542,7 +542,7 @@
       ],
       "icon": "tconstruct:crossbow",
       "title": "Crossbow",
-      "description": "Make a bow limb, a bow grip and a bowstring at the Part Builder, then put them together at the Tinker Station.",
+      "description": "Whittle a bow limb and grip, then cut a bowstring. Sneak-use the first part on a stump, add the other two, cycle to the crossbow with an empty hand and strike the joint.",
       "criteria": [
         {
           "kind": "have",
@@ -576,36 +576,43 @@
       ],
       "icon": "exile_frontier:discord_heart",
       "title": "Discord Hearts",
-      "description": "In the Dissonance, follow the sour chiming down into a heart hollow and mine its Discord Heart with a pickaxe. The third heart you break calls the Splinter Matriarch. A heart you set down calls no one.",
+      "description": "Follow the chimes. The third natural Heart broken across the world calls the Matriarch. Hold a Heart or share her kill. Replanted Hearts do not advance the count.",
       "criteria": [
         {
           "kind": "have",
           "match": "exile_frontier:discord_heart",
           "count": 1,
           "say": "A Discord Heart"
+        },
+        {
+          "kind": "kill",
+          "match": "exile_frontier:splinter_matriarch",
+          "say": "Share the Matriarch kill"
         }
       ],
-      "required": false
+      "required": false,
+      "any": true
     },
     "matriarch": {
       "pillar": "fight",
       "parent": "steam",
       "after": [
-        "bellbronze",
-        "precision",
-        "steam",
-        "arm",
-        "ejector",
-        "battery",
-        "grey_metals",
-        "deep_map",
-        "heart_of_the_sea",
-        "feast",
-        "quicksilver",
-        "tome",
-        "ward_ring",
-        "crossbow",
-        "discord_hearts"
+        "route_bellbronze",
+        "route_precision",
+        "route_steam",
+        "route_arm",
+        "route_ejector",
+        "route_battery",
+        "route_grey",
+        "route_cupel",
+        "route_cave_map",
+        "route_conduit",
+        "route_feast",
+        "route_mercury",
+        "route_tome",
+        "route_ward",
+        "route_ranged",
+        "route_hearts"
       ],
       "frame": "challenge",
       "exists": [
@@ -613,7 +620,7 @@
       ],
       "icon": "exile_frontier:splinter_core",
       "title": "The Splinter Matriarch",
-      "description": "Break three Discord Hearts in the hollows of the Dissonance. The third calls her down on a line of silk.",
+      "description": "Gather before the third natural Heart breaks anywhere in the world. Snap the pegs supporting her web and attack as she falls.",
       "criteria": [
         {
           "kind": "kill",
@@ -818,6 +825,1312 @@
         }
       ]
     },
+    "engine_dials": {
+      "parent": "steam",
+      "after": [
+        "root",
+        "steam"
+      ],
+      "pillar": "power",
+      "required": false,
+      "frame": "goal",
+      "title": "Read the Shaft",
+      "description": "Fit a speedometer and a stressometer to the steam line. Hold engineer’s goggles to read the load before adding a new machine.",
+      "icon": "create:speedometer",
+      "criteria": [
+        {
+          "kind": "hint",
+          "say": "Place a speedometer",
+          "trigger": "place",
+          "match": "create:speedometer"
+        },
+        {
+          "kind": "hint",
+          "say": "Place a stressometer",
+          "trigger": "place",
+          "match": "create:stressometer"
+        },
+        {
+          "kind": "have",
+          "say": "Engineer’s goggles",
+          "match": "create:goggles"
+        }
+      ]
+    },
+    "engine_isolation": {
+      "parent": "engine_dials",
+      "after": [
+        "engine_dials"
+      ],
+      "pillar": "power",
+      "required": false,
+      "frame": "task",
+      "title": "Two Ways to Stop",
+      "description": "Put a clutch on the drive and an overstress clutch on the tool branch. The first takes a signal, the other trips under load.",
+      "icon": "create:clutch",
+      "criteria": [
+        {
+          "kind": "hint",
+          "say": "Place a clutch",
+          "trigger": "place",
+          "match": "create:clutch"
+        },
+        {
+          "kind": "hint",
+          "say": "Place an overstress clutch",
+          "trigger": "place",
+          "match": "create_connected:overstress_clutch"
+        }
+      ]
+    },
+    "engine_drives": {
+      "parent": "engine_isolation",
+      "after": [
+        "engine_isolation"
+      ],
+      "pillar": "power",
+      "required": false,
+      "frame": "goal",
+      "title": "An Engine in Reserve",
+      "description": "Bring in a second drive through a freewheel clutch. Fit a centrifugal clutch to take up load as speed builds. Use a gearbox to turn the shaft.",
+      "icon": "create_connected:freewheel_clutch",
+      "criteria": [
+        {
+          "kind": "hint",
+          "say": "Place a freewheel clutch",
+          "trigger": "place",
+          "match": "create_connected:freewheel_clutch"
+        },
+        {
+          "kind": "hint",
+          "say": "Place a centrifugal clutch",
+          "trigger": "place",
+          "match": "create_connected:centrifugal_clutch"
+        },
+        {
+          "kind": "hint",
+          "say": "Place a gearbox",
+          "trigger": "place",
+          "match": "create:gearbox"
+        }
+      ]
+    },
+    "engine_lift": {
+      "parent": "engine_drives",
+      "after": [
+        "engine_drives"
+      ],
+      "pillar": "move",
+      "required": false,
+      "frame": "goal",
+      "title": "Up to the Gantry",
+      "description": "Suspend a lift from a rope pulley. Fit a gearshift for the return trip and mount controls on the moving platform.",
+      "icon": "create:rope_pulley",
+      "criteria": [
+        {
+          "kind": "hint",
+          "say": "Place a rope pulley",
+          "trigger": "place",
+          "match": "create:rope_pulley"
+        },
+        {
+          "kind": "hint",
+          "say": "Place a gearshift",
+          "trigger": "place",
+          "match": "create:gearshift"
+        },
+        {
+          "kind": "hint",
+          "say": "Place contraption controls",
+          "trigger": "place",
+          "match": "create:contraption_controls"
+        }
+      ]
+    },
+    "engine_watch": {
+      "parent": "engine_lift",
+      "after": [
+        "engine_lift"
+      ],
+      "pillar": "power",
+      "required": false,
+      "frame": "challenge",
+      "title": "Shift Change",
+      "description": "Reach Engineering 15 and set the factory time. Fit a clockwork bearing for the hands, a cuckoo clock indoors and a desk bell for the shift change.",
+      "icon": "create:clockwork_bearing",
+      "criteria": [
+        {
+          "kind": "hint",
+          "say": "Place a clockwork bearing",
+          "trigger": "place",
+          "match": "create:clockwork_bearing"
+        },
+        {
+          "kind": "hint",
+          "say": "Place a cuckoo clock",
+          "trigger": "place",
+          "match": "create:cuckoo_clock"
+        },
+        {
+          "kind": "hint",
+          "say": "Place a desk bell",
+          "trigger": "place",
+          "match": "create:desk_bell"
+        },
+        {
+          "kind": "skill",
+          "skill": "engineering",
+          "level": 15,
+          "say": "Engineering 15"
+        }
+      ]
+    },
+    "pit_track": {
+      "parent": "precision",
+      "after": [
+        "root",
+        "precision"
+      ],
+      "pillar": "move",
+      "required": false,
+      "frame": "goal",
+      "title": "The Pit Tram",
+      "description": "Lay eight ordinary rails through the mine. Use gold for two powered rails on the climb and a controller rail at the siding.",
+      "icon": "create:controller_rail",
+      "criteria": [
+        {
+          "kind": "hint",
+          "say": "Place a controller rail",
+          "trigger": "place",
+          "match": "create:controller_rail"
+        },
+        {
+          "kind": "hint",
+          "say": "Place 2 powered rails",
+          "trigger": "place",
+          "match": "minecraft:powered_rail",
+          "count": 2
+        },
+        {
+          "kind": "hint",
+          "say": "Place 8 rails",
+          "trigger": "place",
+          "match": "minecraft:rail",
+          "count": 8
+        }
+      ]
+    },
+    "pit_loading": {
+      "parent": "pit_track",
+      "after": [
+        "pit_track"
+      ],
+      "pillar": "store",
+      "required": false,
+      "frame": "task",
+      "title": "Passing Cargo",
+      "description": "Place a cart assembler over a rail. Set a portable storage interface on the cart rig and another on the platform facing it to transfer cargo.",
+      "icon": "create:cart_assembler",
+      "criteria": [
+        {
+          "kind": "hint",
+          "say": "Place a cart assembler",
+          "trigger": "place",
+          "match": "create:cart_assembler"
+        },
+        {
+          "kind": "hint",
+          "say": "Place 2 portable storage interfaces",
+          "trigger": "place",
+          "match": "create:portable_storage_interface",
+          "count": 2
+        }
+      ]
+    },
+    "pit_sort": {
+      "parent": "pit_loading",
+      "after": [
+        "pit_loading"
+      ],
+      "pillar": "store",
+      "required": false,
+      "frame": "goal",
+      "title": "A Chute for Each Ore",
+      "description": "Install a pair of smart chutes and a content observer at the receiving bin. Set one filter for raw lead and one for raw gold.",
+      "icon": "create:smart_chute",
+      "criteria": [
+        {
+          "kind": "hint",
+          "say": "Place 2 smart chutes",
+          "trigger": "place",
+          "match": "create:smart_chute",
+          "count": 2
+        },
+        {
+          "kind": "hint",
+          "say": "Place a content observer",
+          "trigger": "place",
+          "match": "create:content_observer"
+        },
+        {
+          "kind": "have",
+          "say": "Raw lead",
+          "match": "tfmg:raw_lead"
+        },
+        {
+          "kind": "have",
+          "say": "Raw gold",
+          "match": "minecraft:raw_gold"
+        }
+      ]
+    },
+    "pit_crush": {
+      "parent": "pit_sort",
+      "after": [
+        "pit_sort"
+      ],
+      "pillar": "make",
+      "required": false,
+      "frame": "challenge",
+      "title": "Gold in the Tailings",
+      "description": "Set two crushing wheels turning towards each other. Feed lead and gold ore through them and collect both crushed metals before washing.",
+      "icon": "create:crushing_wheel",
+      "criteria": [
+        {
+          "kind": "hint",
+          "say": "Place 2 crushing wheels",
+          "trigger": "place",
+          "match": "create:crushing_wheel",
+          "count": 2
+        },
+        {
+          "kind": "have",
+          "say": "Crushed raw lead",
+          "match": "create:crushed_raw_lead"
+        },
+        {
+          "kind": "have",
+          "say": "Crushed raw gold",
+          "match": "create:crushed_raw_gold"
+        }
+      ]
+    },
+    "pit_maintenance": {
+      "parent": "pit_crush",
+      "after": [
+        "pit_crush"
+      ],
+      "pillar": "build",
+      "required": false,
+      "frame": "challenge",
+      "title": "Under the Siding",
+      "description": "Build a maintenance bay beneath the tram. Lay six metal girders, fit an iron trapdoor for access and hang two lead lanterns. Keep a gold sheet for repairs.",
+      "icon": "create:metal_girder",
+      "criteria": [
+        {
+          "kind": "hint",
+          "say": "Place 6 metal girders",
+          "trigger": "place",
+          "match": "create:metal_girder",
+          "count": 6
+        },
+        {
+          "kind": "hint",
+          "say": "Place an iron trapdoor",
+          "trigger": "place",
+          "match": "minecraft:iron_trapdoor"
+        },
+        {
+          "kind": "hint",
+          "say": "Place 2 lead lanterns",
+          "trigger": "place",
+          "match": "exile_core:lead_lantern",
+          "count": 2
+        },
+        {
+          "kind": "have",
+          "say": "A pressed gold sheet",
+          "match": "create:golden_sheet"
+        }
+      ]
+    },
+    "assay_draw": {
+      "parent": "grey_metals",
+      "after": [
+        "root",
+        "grey_metals"
+      ],
+      "pillar": "make",
+      "required": false,
+      "frame": "goal",
+      "title": "Draw the Wire",
+      "description": "Roll a lead ingot into a rod. Roll a lead sheet into wire and place a rolling mill to start the silver line.",
+      "icon": "createaddition:rolling_mill",
+      "criteria": [
+        {
+          "kind": "hint",
+          "say": "Place a rolling mill",
+          "trigger": "place",
+          "match": "createaddition:rolling_mill"
+        },
+        {
+          "kind": "have",
+          "say": "A lead rod",
+          "match": "exile_core:lead_rod"
+        },
+        {
+          "kind": "have",
+          "say": "Lead wire",
+          "match": "exile_core:lead_wire"
+        }
+      ]
+    },
+    "assay_lab": {
+      "parent": "assay_draw",
+      "after": [
+        "assay_draw"
+      ],
+      "pillar": "magic",
+      "required": false,
+      "frame": "goal",
+      "title": "The Assayer’s Bench",
+      "description": "Set up an alchemy bench and a retort by the laboratory fire. Roll a silver sheet into wire to keep a sample beside your lead.",
+      "icon": "exile_core:alchemy_bench",
+      "criteria": [
+        {
+          "kind": "hint",
+          "say": "Place an alchemy bench",
+          "trigger": "place",
+          "match": "exile_core:alchemy_bench"
+        },
+        {
+          "kind": "hint",
+          "say": "Place a retort",
+          "trigger": "place",
+          "match": "exile_core:retort"
+        },
+        {
+          "kind": "have",
+          "say": "Silver wire",
+          "match": "exile_core:silver_wire"
+        }
+      ]
+    },
+    "assay_cast": {
+      "parent": "assay_lab",
+      "after": [
+        "assay_lab"
+      ],
+      "pillar": "make",
+      "required": false,
+      "frame": "challenge",
+      "title": "Three Matched Gears",
+      "description": "Reach Engineering 10. At the Workbench surround each rod with four sheets of the same metal. Make a lead gear, a silver gear and a gold gear.",
+      "icon": "exile_core:lead_gear",
+      "criteria": [
+        {
+          "kind": "have",
+          "say": "A lead gear",
+          "match": "exile_core:lead_gear"
+        },
+        {
+          "kind": "have",
+          "say": "A silver gear",
+          "match": "exile_core:silver_gear"
+        },
+        {
+          "kind": "have",
+          "say": "A gold gear",
+          "match": "exile_core:gold_gear"
+        },
+        {
+          "kind": "skill",
+          "skill": "engineering",
+          "level": 10,
+          "say": "Engineering 10"
+        }
+      ]
+    },
+    "assay_lock": {
+      "parent": "assay_cast",
+      "after": [
+        "assay_cast"
+      ],
+      "pillar": "build",
+      "required": false,
+      "frame": "goal",
+      "title": "The Bullion Window",
+      "description": "Build a cashier’s window with four silver bars and two tinted glass blocks. Hang an iron door at the side for deliveries.",
+      "icon": "exile_core:silver_bars",
+      "criteria": [
+        {
+          "kind": "hint",
+          "say": "Place 4 silver bars",
+          "trigger": "place",
+          "match": "exile_core:silver_bars",
+          "count": 4
+        },
+        {
+          "kind": "hint",
+          "say": "Place 2 tinted glass blocks",
+          "trigger": "place",
+          "match": "minecraft:tinted_glass",
+          "count": 2
+        },
+        {
+          "kind": "hint",
+          "say": "Place an iron door",
+          "trigger": "place",
+          "match": "minecraft:iron_door"
+        }
+      ]
+    },
+    "assay_hall": {
+      "parent": "assay_lock",
+      "after": [
+        "assay_lock"
+      ],
+      "pillar": "settle",
+      "required": false,
+      "frame": "challenge",
+      "title": "The Exchange Opens",
+      "description": "Lay four silver tiles at the counter. Hang a gold lantern, set a bell by the door and complete three trades with town shopkeepers.",
+      "icon": "exile_core:silver_tiles",
+      "criteria": [
+        {
+          "kind": "hint",
+          "say": "Place 4 silver tiles",
+          "trigger": "place",
+          "match": "exile_core:silver_tiles",
+          "count": 4
+        },
+        {
+          "kind": "hint",
+          "say": "Place a gold lantern",
+          "trigger": "place",
+          "match": "exile_core:gold_lantern"
+        },
+        {
+          "kind": "hint",
+          "say": "Place a bell",
+          "trigger": "place",
+          "match": "minecraft:bell"
+        },
+        {
+          "kind": "hint",
+          "say": "Make 3 trades in town",
+          "trigger": "exile_commons:trade",
+          "count": 3
+        }
+      ]
+    },
+    "amber_survey": {
+      "parent": "deep_map",
+      "after": [
+        "root",
+        "deep_map"
+      ],
+      "pillar": "explore",
+      "required": false,
+      "frame": "goal",
+      "title": "Beneath the Canopy",
+      "description": "Follow a map into the Primordial Caves. Take a spyglass and collect pine nuts from the high pewen trees.",
+      "icon": "minecraft:spyglass",
+      "criteria": [
+        {
+          "kind": "have",
+          "say": "A spyglass",
+          "match": "minecraft:spyglass"
+        },
+        {
+          "kind": "biome",
+          "say": "Enter the Primordial Caves",
+          "match": "alexscaves:primordial_caves"
+        },
+        {
+          "kind": "have",
+          "say": "Pine nuts",
+          "match": "alexscaves:pine_nuts"
+        }
+      ]
+    },
+    "amber_grove": {
+      "parent": "amber_survey",
+      "after": [
+        "amber_survey"
+      ],
+      "pillar": "build",
+      "required": false,
+      "frame": "goal",
+      "title": "A Grove Above Ground",
+      "description": "Bring back a pewen sapling and plant it. Lay four limestone blocks for a garden wall and heat pewen branches to extract sap.",
+      "icon": "alexscaves:pewen_sapling",
+      "criteria": [
+        {
+          "kind": "hint",
+          "say": "Place a pewen sapling",
+          "trigger": "place",
+          "match": "alexscaves:pewen_sapling"
+        },
+        {
+          "kind": "hint",
+          "say": "Place 4 limestone blocks",
+          "trigger": "place",
+          "match": "alexscaves:limestone",
+          "count": 4
+        },
+        {
+          "kind": "have",
+          "say": "Pewen sap",
+          "match": "alexscaves:pewen_sap"
+        }
+      ]
+    },
+    "amber_pool": {
+      "parent": "amber_grove",
+      "after": [
+        "amber_grove"
+      ],
+      "pillar": "explore",
+      "required": false,
+      "frame": "goal",
+      "title": "A Living Fossil",
+      "description": "Bucket a Trilocaris in a cave pool. Build a viewing tank with eight glass blocks and a rim of limestone slabs.",
+      "icon": "alexscaves:trilocaris_bucket",
+      "criteria": [
+        {
+          "kind": "have",
+          "say": "Bucket a Trilocaris",
+          "match": "alexscaves:trilocaris_bucket"
+        },
+        {
+          "kind": "hint",
+          "say": "Place 8 glass blocks",
+          "trigger": "place",
+          "match": "minecraft:glass",
+          "count": 8
+        },
+        {
+          "kind": "hint",
+          "say": "Place 4 limestone slabs",
+          "trigger": "place",
+          "match": "alexscaves:limestone_slab",
+          "count": 4
+        }
+      ]
+    },
+    "amber_hunt": {
+      "parent": "amber_pool",
+      "after": [
+        "amber_pool"
+      ],
+      "pillar": "fight",
+      "required": false,
+      "frame": "goal",
+      "title": "Raptor Crossing",
+      "description": "Hunt a pair of Vallumraptors in the Primordial Caves. Bring back a heavy bone from a larger dinosaur and a curiosity from the amber.",
+      "icon": "alexscaves:heavy_bone",
+      "criteria": [
+        {
+          "kind": "kill",
+          "say": "Defeat 2 Vallumraptors",
+          "match": "alexscaves:vallumraptor",
+          "count": 2
+        },
+        {
+          "kind": "have",
+          "say": "A heavy bone",
+          "match": "alexscaves:heavy_bone"
+        },
+        {
+          "kind": "have",
+          "say": "An amber curiosity",
+          "match": "alexscaves:amber_curiosity"
+        }
+      ]
+    },
+    "amber_apex": {
+      "parent": "amber_hunt",
+      "after": [
+        "amber_hunt"
+      ],
+      "pillar": "fight",
+      "required": false,
+      "frame": "challenge",
+      "title": "At the Top of the Food Chain",
+      "description": "Defeat a Tremorsaurus, cook and eat a dinosaur chop, and mount a Spelunkery Table in your camp for the next expedition.",
+      "icon": "alexscaves:cooked_dinosaur_chop",
+      "criteria": [
+        {
+          "kind": "kill",
+          "say": "Defeat a Tremorsaurus",
+          "match": "alexscaves:tremorsaurus"
+        },
+        {
+          "kind": "hint",
+          "say": "Eat a cooked dinosaur chop",
+          "trigger": "eat",
+          "match": "alexscaves:cooked_dinosaur_chop"
+        },
+        {
+          "kind": "hint",
+          "say": "Place a Spelunkery Table",
+          "trigger": "place",
+          "match": "alexscaves:spelunkery_table"
+        }
+      ]
+    },
+    "angler_clock": {
+      "parent": "backpack",
+      "after": [
+        "root",
+        "backpack"
+      ],
+      "pillar": "explore",
+      "required": false,
+      "frame": "goal",
+      "title": "Time and Depth",
+      "description": "Pack a pocket watch and a depth meter. Cast in fresh water and land a carp before heading underground.",
+      "icon": "tide:pocket_watch",
+      "criteria": [
+        {
+          "kind": "have",
+          "say": "A pocket watch",
+          "match": "tide:pocket_watch"
+        },
+        {
+          "kind": "have",
+          "say": "A depth meter",
+          "match": "tide:depth_meter"
+        },
+        {
+          "kind": "hint",
+          "say": "Catch a carp",
+          "trigger": "exile_core:catch",
+          "match": "tide:carp"
+        }
+      ]
+    },
+    "angler_tributary": {
+      "parent": "angler_clock",
+      "after": [
+        "angler_clock"
+      ],
+      "pillar": "move",
+      "required": false,
+      "frame": "goal",
+      "title": "Follow the Tributary",
+      "description": "Land a bluegill in temperate or warm water. Then try an upland or boreal pool for brook trout. Fit a golden line for the cave trip.",
+      "icon": "tide:golden_line",
+      "criteria": [
+        {
+          "kind": "have",
+          "say": "A golden line",
+          "match": "tide:golden_line"
+        },
+        {
+          "kind": "hint",
+          "say": "Catch a bluegill",
+          "trigger": "exile_core:catch",
+          "match": "tide:bluegill"
+        },
+        {
+          "kind": "hint",
+          "say": "Catch a brook trout",
+          "trigger": "exile_core:catch",
+          "match": "tide:brook_trout"
+        }
+      ]
+    },
+    "angler_dark": {
+      "parent": "angler_tributary",
+      "after": [
+        "angler_tributary"
+      ],
+      "pillar": "explore",
+      "required": false,
+      "frame": "goal",
+      "title": "Beyond the Skylight",
+      "description": "At Fishing 10 take your rod below the skylight. Find a dark pool and hook a glowfish and a cave eel.",
+      "icon": "tide:glowfish",
+      "criteria": [
+        {
+          "kind": "hint",
+          "say": "Catch a glowfish",
+          "trigger": "exile_core:catch",
+          "match": "tide:glowfish"
+        },
+        {
+          "kind": "hint",
+          "say": "Catch a cave eel",
+          "trigger": "exile_core:catch",
+          "match": "tide:cave_eel"
+        },
+        {
+          "kind": "skill",
+          "skill": "fishing",
+          "level": 10,
+          "say": "Fishing 10"
+        }
+      ]
+    },
+    "angler_limestone": {
+      "parent": "angler_dark",
+      "after": [
+        "angler_dark"
+      ],
+      "pillar": "survive",
+      "required": false,
+      "frame": "goal",
+      "title": "Life in the Dripstone",
+      "description": "Find a dripstone cave and fish the dark pools below ground for a darter and a shrimp. Keep the pool dark while you cast.",
+      "icon": "tide:dripstone_darter",
+      "criteria": [
+        {
+          "kind": "hint",
+          "say": "Catch a dripstone darter",
+          "trigger": "exile_core:catch",
+          "match": "tide:dripstone_darter"
+        },
+        {
+          "kind": "hint",
+          "say": "Catch a crystal shrimp",
+          "trigger": "exile_core:catch",
+          "match": "tide:crystal_shrimp"
+        },
+        {
+          "kind": "biome",
+          "say": "Visit a dripstone cave",
+          "match": "minecraft:dripstone_caves"
+        }
+      ]
+    },
+    "angler_folio": {
+      "parent": "angler_limestone",
+      "after": [
+        "angler_limestone"
+      ],
+      "pillar": "explore",
+      "required": false,
+      "frame": "challenge",
+      "title": "The Cave Catch Book",
+      "description": "Finish the underground survey by landing an iron tetra, an echo snapper and a cave anglerfish. Raise Fishing to 15 as you fill the book.",
+      "icon": "tide:iron_tetra",
+      "criteria": [
+        {
+          "kind": "hint",
+          "say": "Catch an iron tetra",
+          "trigger": "exile_core:catch",
+          "match": "tide:iron_tetra"
+        },
+        {
+          "kind": "hint",
+          "say": "Catch an echo snapper",
+          "trigger": "exile_core:catch",
+          "match": "tide:echo_snapper"
+        },
+        {
+          "kind": "hint",
+          "say": "Catch a cave anglerfish",
+          "trigger": "exile_core:catch",
+          "match": "tide:anglerfish"
+        },
+        {
+          "kind": "skill",
+          "skill": "fishing",
+          "level": 15,
+          "say": "Fishing 15"
+        }
+      ]
+    },
+    "rice_kitchen": {
+      "parent": "feast",
+      "after": [
+        "root",
+        "feast"
+      ],
+      "pillar": "build",
+      "required": false,
+      "frame": "goal",
+      "title": "A Counter for the Wok",
+      "description": "Install an ingredient cubby and a rattan basket. Bring the iron wok and its kitchen shovel to the new counter.",
+      "icon": "wok_and_bowl:ingredient_cubby",
+      "criteria": [
+        {
+          "kind": "hint",
+          "say": "Place an ingredient cubby",
+          "trigger": "place",
+          "match": "wok_and_bowl:ingredient_cubby"
+        },
+        {
+          "kind": "hint",
+          "say": "Place a rattan basket",
+          "trigger": "place",
+          "match": "wok_and_bowl:rattan_basket"
+        },
+        {
+          "kind": "have",
+          "say": "An iron wok",
+          "match": "kaleidoscope_cookery:pot"
+        },
+        {
+          "kind": "have",
+          "say": "A kitchen shovel",
+          "match": "kaleidoscope_cookery:kitchen_shovel"
+        }
+      ]
+    },
+    "rice_steam": {
+      "parent": "rice_kitchen",
+      "after": [
+        "rice_kitchen"
+      ],
+      "pillar": "survive",
+      "required": false,
+      "frame": "goal",
+      "title": "Two Kinds of Rice",
+      "description": "Steam rice and sticky rice in the kitchen. Eat a sweet rice cake and reserve the rest for dinner.",
+      "icon": "wok_and_bowl:steamed_rice",
+      "criteria": [
+        {
+          "kind": "have",
+          "say": "Steamed rice",
+          "match": "wok_and_bowl:steamed_rice"
+        },
+        {
+          "kind": "have",
+          "say": "Steamed sticky rice",
+          "match": "wok_and_bowl:steamed_sticky_rice"
+        },
+        {
+          "kind": "hint",
+          "say": "Eat a sweet rice cake",
+          "trigger": "eat",
+          "match": "wok_and_bowl:sweet_rice_cake"
+        }
+      ]
+    },
+    "rice_fry": {
+      "parent": "rice_steam",
+      "after": [
+        "rice_steam"
+      ],
+      "pillar": "survive",
+      "required": false,
+      "frame": "task",
+      "title": "Wok over Flame",
+      "description": "Heat oil in the wok. Use the shovel to cook both a beef and a vegetable dish. Taste the beef stir-fry and vegetable fried rice.",
+      "icon": "wok_and_bowl:beef_stir_fry",
+      "criteria": [
+        {
+          "kind": "hint",
+          "say": "Eat beef stir-fry",
+          "trigger": "eat",
+          "match": "wok_and_bowl:beef_stir_fry"
+        },
+        {
+          "kind": "hint",
+          "say": "Eat vegetable fried rice",
+          "trigger": "eat",
+          "match": "wok_and_bowl:vegetable_fried_rice"
+        }
+      ]
+    },
+    "rice_service": {
+      "parent": "rice_fry",
+      "after": [
+        "rice_fry"
+      ],
+      "pillar": "settle",
+      "required": false,
+      "frame": "goal",
+      "title": "A Table for Four",
+      "description": "Set up the dining room with a rattan table, four rattan chairs and two paper lanterns above the seats.",
+      "icon": "wok_and_bowl:rattan_table",
+      "criteria": [
+        {
+          "kind": "hint",
+          "say": "Place a rattan table",
+          "trigger": "place",
+          "match": "wok_and_bowl:rattan_table"
+        },
+        {
+          "kind": "hint",
+          "say": "Place 4 rattan chairs",
+          "trigger": "place",
+          "match": "wok_and_bowl:rattan_chair",
+          "count": 4
+        },
+        {
+          "kind": "hint",
+          "say": "Place 2 paper lanterns",
+          "trigger": "place",
+          "match": "wok_and_bowl:paper_lantern",
+          "count": 2
+        }
+      ]
+    },
+    "rice_supper": {
+      "parent": "rice_service",
+      "after": [
+        "rice_service"
+      ],
+      "pillar": "survive",
+      "required": false,
+      "frame": "challenge",
+      "title": "Last Sitting",
+      "description": "Reach Cooking 15. Sample the savory bun, the fish stir-fry and the sweet bun during service. Spread the tasting across several meals.",
+      "icon": "wok_and_bowl:savory_bun",
+      "criteria": [
+        {
+          "kind": "hint",
+          "say": "Eat a savory bun",
+          "trigger": "eat",
+          "match": "wok_and_bowl:savory_bun"
+        },
+        {
+          "kind": "hint",
+          "say": "Eat fish stir-fry",
+          "trigger": "eat",
+          "match": "wok_and_bowl:fish_stir_fry"
+        },
+        {
+          "kind": "hint",
+          "say": "Eat a sweet bun",
+          "trigger": "eat",
+          "match": "wok_and_bowl:sweet_bun"
+        },
+        {
+          "kind": "skill",
+          "skill": "cooking",
+          "level": 15,
+          "say": "Cooking 15"
+        }
+      ]
+    },
+    "stores_silo": {
+      "parent": "bellbronze",
+      "after": [
+        "root",
+        "bellbronze"
+      ],
+      "pillar": "store",
+      "required": false,
+      "frame": "goal",
+      "title": "The Winter Granary",
+      "description": "Build a round timber silo on cobblestone and form it with a hammer. Harvest and replant eight wheat plants by hand. Keep a dozen wheat for seed.",
+      "icon": "minecraft:hay_block",
+      "criteria": [
+        {
+          "kind": "hint",
+          "say": "Form a grain silo",
+          "trigger": "exile_core:formed",
+          "match": "exile_core:grain_silo_5|exile_core:grain_silo_7|exile_core:grain_silo_9"
+        },
+        {
+          "kind": "hint",
+          "say": "Harvest and replant 8 wheat",
+          "trigger": "exile_core:replant",
+          "match": "minecraft:wheat",
+          "count": 8
+        },
+        {
+          "kind": "have",
+          "say": "12 wheat",
+          "match": "minecraft:wheat",
+          "count": 12
+        }
+      ]
+    },
+    "stores_cellar": {
+      "parent": "stores_silo",
+      "after": [
+        "stores_silo"
+      ],
+      "pillar": "store",
+      "required": false,
+      "frame": "goal",
+      "title": "Down in the Cellar",
+      "description": "Form the 5×5 curing room with nine hanging chains. Salt three cuts and take three cured cuts down after three cool days.",
+      "icon": "minecraft:chain",
+      "criteria": [
+        {
+          "kind": "hint",
+          "say": "Form a curing chamber",
+          "trigger": "exile_core:formed",
+          "match": "exile_core:curing_chamber"
+        },
+        {
+          "kind": "hint",
+          "say": "Salt 3 cuts",
+          "trigger": "exile_core:salted",
+          "count": 3
+        },
+        {
+          "kind": "hint",
+          "say": "Collect 3 cured cuts",
+          "trigger": "exile_core:cured",
+          "count": 3
+        }
+      ]
+    },
+    "stores_counter": {
+      "parent": "stores_cellar",
+      "after": [
+        "stores_cellar"
+      ],
+      "pillar": "survive",
+      "required": false,
+      "frame": "goal",
+      "title": "The Ploughman’s Lunch",
+      "description": "Collect a batch of pickles from a vinegar crock. Cut a cheese wheel into slices and cook a grilled cheese over the campfire. Eat one at the counter.",
+      "icon": "expandeddelight:cheese_slice",
+      "criteria": [
+        {
+          "kind": "have",
+          "say": "A slice of cheese",
+          "match": "expandeddelight:cheese_slice"
+        },
+        {
+          "kind": "hint",
+          "say": "Collect a pickled batch",
+          "trigger": "exile_core:pickled"
+        },
+        {
+          "kind": "hint",
+          "say": "Eat a grilled cheese",
+          "trigger": "eat",
+          "match": "expandeddelight:grilled_cheese"
+        }
+      ]
+    },
+    "stores_orders": {
+      "parent": "stores_counter",
+      "after": [
+        "stores_counter"
+      ],
+      "pillar": "settle",
+      "required": false,
+      "frame": "task",
+      "title": "Names on the Board",
+      "description": "Read the reeve’s board and supply two requests before their deadlines. Place a Salepoint to sell the next batch of goods.",
+      "icon": "numismatics:salepoint",
+      "criteria": [
+        {
+          "kind": "hint",
+          "say": "Place a Salepoint",
+          "trigger": "place",
+          "match": "numismatics:salepoint"
+        },
+        {
+          "kind": "hint",
+          "say": "Fill 2 requests on the board",
+          "trigger": "exile_legends:ask_done",
+          "count": 2
+        }
+      ]
+    },
+    "stores_fair": {
+      "parent": "stores_orders",
+      "after": [
+        "stores_orders"
+      ],
+      "pillar": "settle",
+      "required": false,
+      "frame": "challenge",
+      "title": "Market at Dusk",
+      "description": "Complete two sales from a Salepoint, then mark the shop with a desk bell and two silver lanterns. Town purchases count when you return.",
+      "icon": "exile_core:silver_lantern",
+      "criteria": [
+        {
+          "kind": "hint",
+          "say": "Place 2 silver lanterns",
+          "trigger": "place",
+          "match": "exile_core:silver_lantern",
+          "count": 2
+        },
+        {
+          "kind": "hint",
+          "say": "Place a desk bell",
+          "trigger": "place",
+          "match": "create:desk_bell"
+        },
+        {
+          "kind": "hint",
+          "say": "Sell twice through a Salepoint",
+          "trigger": "exile_commons:sell",
+          "count": 2
+        }
+      ]
+    },
+    "ward_blooms": {
+      "parent": "ward_ring",
+      "after": [
+        "root",
+        "ward_ring"
+      ],
+      "pillar": "explore",
+      "required": false,
+      "frame": "goal",
+      "title": "Day and Night",
+      "description": "Gather sunwort in sunlight and nightlace in the dark. In a dark forest, pick gravebell on a full moon or coax it open with a draught.",
+      "icon": "exile_core:gravebell_bloom",
+      "criteria": [
+        {
+          "kind": "have",
+          "say": "A gravebell bloom",
+          "match": "exile_core:gravebell_bloom"
+        },
+        {
+          "kind": "have",
+          "say": "A sunwort bloom",
+          "match": "exile_core:sunwort_bloom"
+        },
+        {
+          "kind": "have",
+          "say": "A nightlace bloom",
+          "match": "exile_core:nightlace_bloom"
+        }
+      ]
+    },
+    "ward_apothecary": {
+      "parent": "ward_blooms",
+      "after": [
+        "ward_blooms"
+      ],
+      "pillar": "magic",
+      "required": false,
+      "frame": "goal",
+      "title": "The Field Apothecary",
+      "description": "Reach Alchemy 10, brew three distinct effects and prepare a flask at the cauldron. Keep a mortar and pestle for fresh herbs.",
+      "icon": "exile_core:flask",
+      "criteria": [
+        {
+          "kind": "have",
+          "say": "A filled flask",
+          "match": "exile_core:flask"
+        },
+        {
+          "kind": "have",
+          "say": "A mortar and pestle",
+          "match": "exile_core:mortar_and_pestle"
+        },
+        {
+          "kind": "hint",
+          "say": "Discover 3 effects",
+          "trigger": "exile_core:brew",
+          "count": 3
+        },
+        {
+          "kind": "skill",
+          "skill": "alchemy",
+          "level": 10,
+          "say": "Alchemy 10"
+        }
+      ]
+    },
+    "ward_perimeter": {
+      "parent": "ward_apothecary",
+      "after": [
+        "ward_apothecary"
+      ],
+      "pillar": "build",
+      "required": false,
+      "frame": "goal",
+      "title": "The Violet Boundary",
+      "description": "Enter the Dissonance with chime lilies to check its spread. Place an iron door at your shelter and install a bell to call the watch.",
+      "icon": "minecraft:iron_door",
+      "criteria": [
+        {
+          "kind": "hint",
+          "say": "Place an iron door",
+          "trigger": "place",
+          "match": "minecraft:iron_door"
+        },
+        {
+          "kind": "hint",
+          "say": "Place a bell",
+          "trigger": "place",
+          "match": "minecraft:bell"
+        },
+        {
+          "kind": "have",
+          "say": "A chime lily",
+          "match": "exile_core:chime_lily"
+        },
+        {
+          "kind": "biome",
+          "say": "Enter the Dissonance",
+          "match": "exile_frontier:dissonance"
+        }
+      ]
+    },
+    "ward_patrol": {
+      "parent": "ward_perimeter",
+      "after": [
+        "ward_perimeter"
+      ],
+      "pillar": "fight",
+      "required": false,
+      "frame": "goal",
+      "title": "The Shard Patrol",
+      "description": "Patrol the sour ground in a poisonward ring. Defeat three shardlings and carry two bandages for the return journey.",
+      "icon": "irons_spellbooks:poisonward_ring",
+      "criteria": [
+        {
+          "kind": "have",
+          "say": "A poisonward ring",
+          "match": "irons_spellbooks:poisonward_ring"
+        },
+        {
+          "kind": "kill",
+          "say": "Defeat 3 shardlings",
+          "match": "exile_frontier:shardling",
+          "count": 3
+        },
+        {
+          "kind": "have",
+          "say": "2 bandages",
+          "match": "exile_core:bandage",
+          "count": 2
+        }
+      ]
+    },
+    "ward_return": {
+      "parent": "ward_patrol",
+      "after": [
+        "ward_patrol"
+      ],
+      "pillar": "magic",
+      "required": false,
+      "frame": "challenge",
+      "title": "Two Wards, One Watch",
+      "description": "Forge a frostward ring from silver and a permafrost shard. Collect frostspine in the cold, learn five brew effects and treat an injured limb with a bandage or splint.",
+      "icon": "irons_spellbooks:frostward_ring",
+      "criteria": [
+        {
+          "kind": "have",
+          "say": "A frostward ring",
+          "match": "irons_spellbooks:frostward_ring"
+        },
+        {
+          "kind": "have",
+          "say": "A frostspine bloom",
+          "match": "exile_core:frostspine_bloom"
+        },
+        {
+          "kind": "hint",
+          "say": "Discover 5 effects",
+          "trigger": "exile_core:brew",
+          "count": 5
+        },
+        {
+          "kind": "hint",
+          "say": "Treat an injured limb",
+          "trigger": "exile_core:limb_treated"
+        }
+      ]
+    },
     "route_bellbronze": {
       "pillar": "fight",
       "required": true,
@@ -855,31 +2168,13 @@
         "exile_frontier:tolling_ring/route_brass"
       ]
     },
-    "route_grey": {
-      "pillar": "make",
-      "required": true,
-      "icon": "chemlib:lead_ingot",
-      "title": "Lead and silver",
-      "frame": "task",
-      "description": "Core step 3 of 26. Any one way does it: Lead and Silver (Shards and Steam).",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:shards_and_steam/grey_metals",
-          "say": "Any way: Lead and Silver"
-        }
-      ],
-      "after": [
-        "exile_frontier:tolling_ring/route_iron_tool"
-      ]
-    },
     "route_cupel": {
       "pillar": "make",
       "required": true,
       "icon": "exile_core:cupel_hearth",
-      "title": "Refine silver on a cupel",
+      "title": "Set up a cupel hearth",
       "frame": "task",
-      "description": "Core step 4 of 26. Any one way does it: Cupel Hearth (Shards and Steam).",
+      "description": "Core step 3 of 26. Any one way does it: Cupel Hearth (Shards and Steam).",
       "criteria": [
         {
           "kind": "advancement",
@@ -887,16 +2182,34 @@
           "say": "Any way: Cupel Hearth"
         }
       ],
-      "parent": "route_grey",
       "after": [
         "exile_frontier:tolling_ring/route_fireclay"
+      ]
+    },
+    "route_grey": {
+      "pillar": "make",
+      "required": true,
+      "icon": "chemlib:lead_ingot",
+      "title": "Lead and silver",
+      "frame": "task",
+      "description": "Core step 4 of 26. Any one way does it: Lead and Silver (Shards and Steam).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:shards_and_steam/grey_metals",
+          "say": "Any way: Lead and Silver"
+        }
+      ],
+      "parent": "route_cupel",
+      "after": [
+        "exile_frontier:tolling_ring/route_iron_tool"
       ]
     },
     "route_alloys": {
       "pillar": "make",
       "required": true,
       "icon": "tconstruct:rose_gold_ingot",
-      "title": "Rose gold and electrum",
+      "title": "Make rose gold or slimesteel",
       "frame": "task",
       "description": "Core step 5 of 26. Any one way does it: Alloys (Smithing).",
       "criteria": [
@@ -1122,7 +2435,7 @@
       "pillar": "make",
       "required": true,
       "icon": "quark:red_corundum_cluster",
-      "title": "Cut corundum",
+      "title": "Find corundum or cut a gem",
       "frame": "task",
       "description": "Core step 18 of 26. Any one way does it: Corundum (Gemcutting), Raising a cut (Gemcutting).",
       "criteria": [
@@ -1158,7 +2471,7 @@
       "pillar": "explore",
       "required": true,
       "icon": "alexscaves:amber_curiosity",
-      "title": "Enter a cave biome",
+      "title": "Recover a cave curio or ride a Subterranodon",
       "frame": "task",
       "description": "Core step 20 of 26. Any one way does it: Cave Biomes (Shards and Steam), Subterranodon (Shards and Steam).",
       "criteria": [
@@ -1190,7 +2503,7 @@
       "pillar": "survive",
       "required": true,
       "icon": "farmersdelight:roast_chicken_block",
-      "title": "Set out a feast",
+      "title": "Share a feast or secure an outpost deed",
       "frame": "task",
       "description": "Core step 22 of 26. Any one way does it: A Feast (Shards and Steam), Outpost Deed (Shards and Steam).",
       "criteria": [
@@ -1245,7 +2558,7 @@
       "pillar": "explore",
       "required": true,
       "icon": "exile_frontier:discord_heart",
-      "title": "Three Discord Hearts",
+      "title": "Hold a Discord Heart or share the Matriarch kill",
       "frame": "task",
       "description": "Core step 25 of 26. Any one way does it: Discord Hearts (Shards and Steam).",
       "criteria": [

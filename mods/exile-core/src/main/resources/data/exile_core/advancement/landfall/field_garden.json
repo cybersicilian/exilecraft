@@ -1,0 +1,56 @@
+{
+  "parent": "exile_core:landfall/field_water",
+  "display": {
+    "icon": {
+      "id": "exile_core:olla"
+    },
+    "title": {
+      "translate": "exile_core.adv.landfall.field_garden"
+    },
+    "description": {
+      "translate": "exile_core.adv.landfall.field_garden.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "exile_core:olla",
+        "count": 2
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "minecraft:composter",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_core:landfall/field_water"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "c1"
+    ],
+    [
+      "after"
+    ]
+  ]
+}
