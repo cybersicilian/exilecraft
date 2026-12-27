@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 14:49 MST, by codex-mcp-client: Deep Mine cave-ins and discovery require continuous upright floor-to-roof props (#321, #3450). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 15:00 MST, by codex-mcp-client: Added both Carcini sprites (#3676). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -102,7 +102,7 @@ Prior alpha and server ZIP checks in 2026-12-27/break. Keep `refs/rescue/exilecr
 
 **2026-12-27 · [#3703](https://github.com/cybersicilian/exilecraft/issues/3703)** · [Launcher](launcher/README.md) 1.1.2 build 103 signed and live. Verified public ZIP, 1.1.1 and Apple silicon 1.1.0 upgrades, offline startup, cache repair and Nightly 0.1.0-alpha.20261227. Native wrappers unchanged. Release and prior signed ZIP retained in 2026-12-27/for/work/release. Roll forward with a higher build if needed. Include pack_version.py in future operator kits. No OS publisher signatures. Receiver offline.
 
-**Fathom Holds [#3675](https://github.com/cybersicilian/exilecraft/issues/3675) / [#3676](https://github.com/cybersicilian/exilecraft/issues/3676), 2026-12-27:** `2e2aa93ae7` filters registered Hold folk through the resident water-breathing contract and refuses empty eligibility; `6a9e6074e7` gives Merrow actual deep gills and checks production species, rejected land residents and the surveyed-capital API. Offline Fathom integration, Hold site and Carcini checks pass. Java compilation, JUnit, GameTests and new/old-save live Hold, breathing and uniqueness checks remain open; bounded survey may return no capital. Resume handoff h-752fd2.
+**Fathom Holds [#3675](https://github.com/cybersicilian/exilecraft/issues/3675) / [#3676](https://github.com/cybersicilian/exilecraft/issues/3676), 2026-12-27:** Carcini gift and price icons added. Nightly .3 plus optional Carcini Icons.zip passes all 81 species slots offline. Check in game. Missing dialogue tag remains (#3676). `2e2aa93ae7` requires eligible water breathers, `6a9e6074e7` gives Merrow deep gills. Offline Holds/site/Carcini checks pass. Compile, JUnit, GameTests and live Hold, breathing and uniqueness checks on new/old saves remain. Survey may find no capital. Resume h-752fd2.
 
 **2026-12-27 · [#3686](https://github.com/cybersicilian/exilecraft/issues/3686):** Deep-line source and exact-zone Tide data are implemented. The hand reel sounds loaded water across the seam, rolls once through Tide on retrieval and credits Fishing; unloaded chunks wait, obstruction or distance loses line wear, and cancellation clears deployment. Offline data and source/model checks pass. Java compilation, JUnit, chunk tickets, real catch selection and client survival play remain unverified by request; keep #3686 open. Handoff h-0b53dc.
 
@@ -312,9 +312,9 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-27 15:00 MST** · codex-mcp-client · `h-f0bd8d` — Added both Carcini sprites (#3676). **Next:** Enable Carcini Icons in Resource Packs for Nightly .3 or verify both slots on the next build without the pack.
 - **2026-12-27 14:49 MST** · codex-mcp-client · `h-0a5141` — Deep Mine cave-ins and discovery require continuous upright floor-to-roof props (#321, #3450). **Next:** At the next authorized build run DeepMineGameTest and check hanging, sideways, repaired and removed posts during the warning in play under #3450.
 - **2026-12-27 14:47 MST** · codex-mcp-client · `h-0f0712` — Published /downloads, /requirements, /wiki and /changelog (#3706). **Next:** Deploy from current local main to retain 48ed16f6c.
-- **2026-12-27 14:40 MST** · codex-mcp-client · `h-222f98` — Replaced file totals with player-facing gameplay notes (#3706). **Next:** Supply a matching launcher/changes.json entry or --note per player-visible change.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
