@@ -3,7 +3,7 @@ import json
 import unittest
 from pathlib import Path
 
-from walk import Player, load, walk
+from walk import EARNED, Player, load, walk
 
 HERE = Path(__file__).resolve().parent
 LAND = 'exile_core:landfall/'
@@ -102,6 +102,57 @@ class OpeningRoutes(unittest.TestCase):
                                  (2, 'cupel', 'grey_metals'), (3, 'magnetic', 'magnet'),
                                  (3, 'mana_pool', 'novice')]:
             self.assertLess(steps[act].index(early), steps[act].index(late), (early, late))
+
+    def test_each_act_can_finish_its_optional_branches_before_moving_on(self):
+        player = Player(self.advs, self.tabs)
+        acts = {t['id'] for t in self.tabs}
+        for tab in self.tabs[:4]:
+            player.award_own(tab['root'])
+            player.settle()
+            self.assertTrue(player.has(tab['root']), tab['id'])
+            todo = set(tab['nodes'])
+            # Trade tabs supply real steps such as smithing/cast. Never grant a future act.
+            for key in todo:
+                for rule in self.advs[key]['criteria'].values():
+                    if rule['trigger'] == EARNED:
+                        for dep in rule['conditions']['advancements']:
+                            if dep.split('/')[0] not in acts:
+                                player.award_own(dep)
+            player.settle()
+            while todo:
+                for key in todo:
+                    adv = self.advs[key]
+                    if adv.get('parent') and not player.has(adv['parent']):
+                        continue
+                    if all(r['trigger'] != EARNED or k in player.done[key]
+                           for k, r in adv['criteria'].items()):
+                        player.award_own(key)
+                player.settle()
+                rest = {key for key in todo if not player.has(key)}
+                self.assertNotEqual(rest, todo, f"Unreachable in {tab['id']}: {sorted(rest)}")
+                todo = rest
+
+    def test_multi_step_challenges_require_each_distinct_action(self):
+        player = Player(self.advs, self.tabs)
+        for tab, minimum in zip(self.tabs, (8, 22, 10, 15)):
+            count = 0
+            for key in tab['nodes']:
+                adv = self.advs[key]
+                if adv.get('display', {}).get('frame') != 'challenge' or key in tab['required']:
+                    continue
+                parts = {k: r for k, r in adv['criteria'].items() if r['trigger'] != EARNED}
+                if len(parts) < 3 or any(len(group) != 1 for group in adv.get('requirements', [])):
+                    continue
+                self.assertEqual(len(parts), len({json.dumps(r, sort_keys=True) for r in parts.values()}), key)
+                player.done[key].update(adv['criteria'])
+                self.assertTrue(player.has(key))
+                for name in parts:
+                    player.done[key].remove(name)
+                    self.assertFalse(player.has(key), (key, name))
+                    player.done[key].add(name)
+                count += 1
+            self.assertGreaterEqual(count, minimum, tab['id'])
+
 
     def test_side_content_doubled_without_adding_mandatory_grind(self):
         for tab, baseline in zip(self.tabs, (48, 44, 40, 38)):
