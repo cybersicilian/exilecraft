@@ -57,6 +57,14 @@ class RecipeHelpTests(unittest.TestCase):
                 self.assertEqual(recipe["g"][0][0]["tag"], "minecraft:wool")
                 self.assertEqual(recipe["out"][0]["n"], 2)
 
+    def test_alloy_label_accepts_both_nuggets(self):
+        name = "crafting/materials/andesite_alloy"
+        path = ROOT / f"datapacks/exile-progression/data/create/recipe/{name}.json"
+        rows = []
+        build.add_recipe("create:" + name, json.loads(path.read_text()), "create", rows)
+        guide = StepRecipes(site_with(rows), {"alloy": ["create:andesite_alloy"]})
+        self.assertIn("2 × iron nuggets or copper nuggets", guide.section("alloy"))
+
     def test_process_and_unordered_recipe(self):
         rows = []
         build.add_recipe("test:smelt", {"type": "minecraft:smelting", "ingredient": {"item": "test:ore"},

@@ -985,13 +985,20 @@ def slot_from(ing) -> dict | None:
     if ing is None:
         return None
     if isinstance(ing, list):
-        opts, tag = [], None
+        opts, tags = [], []
         for x in ing:
             s = slot_from(x)
             if s:
                 opts += s.get("o", [])
-                tag = tag or s.get("tag")
-        return {"o": list(dict.fromkeys(opts)), **({"tag": tag} if tag else {})} if opts or tag else None
+                if s.get("tag"):
+                    tags.extend(s.get("tags", [s["tag"]]))
+        # Keep the primary tag for lookup and all named alternatives for labels.
+        slot = {"o": list(dict.fromkeys(opts))}
+        if tags:
+            slot["tag"] = tags[0]
+            if len(set(tags)) > 1:
+                slot["tags"] = list(dict.fromkeys(tags))
+        return slot if opts or tags else None
     if isinstance(ing, str):
         if ing.startswith("#"):
             return {"tag": ing[1:], "o": tag_members(ing[1:])}

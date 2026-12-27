@@ -48,7 +48,7 @@ class StepRecipes:
             name = self.site.w["fluids"].get(fluid, fluid)
             return f"{qty} mB {name}" if slot.get("n") else name
         if slot.get("tag"):
-            name = tag_name(slot["tag"])
+            name = " or ".join(tag_name(t) for t in slot.get("tags", [slot["tag"]]))
         else:
             names = [self.site.info(key)["t"] for key in slot.get("o", [])]
             name = " or ".join(names[:2]) + ("…" if len(names) > 2 else "")
