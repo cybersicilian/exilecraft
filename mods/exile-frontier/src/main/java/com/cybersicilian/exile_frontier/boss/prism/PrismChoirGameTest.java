@@ -129,6 +129,56 @@ public final class PrismChoirGameTest {
     }
 
     @GameTest(template = "empty", batch = "prism_choir")
+    public static void aRefusedSummonLeavesNoForkOrChoir(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos stone = helper.absolutePos(new BlockPos(1, 1, 1));
+        level.setBlock(stone, PrismRegistry.TUNING_STONE.get().defaultBlockState(), 3);
+        TestPlayer player = TestPlayers.spawn(helper, Vec3.atBottomCenterOf(stone.above()), "choir_refused");
+        try {
+            int[] attempts = {0};
+            var refused = MendedForkItem.call(level, player, stone, choir -> {
+                attempts[0]++;
+                return false;
+            });
+            helper.assertTrue(attempts[0] == 1 && refused == null && TuningStoneBlock.ready(level.getBlockState(stone)),
+                    "a rejected spawn committed a fork");
+            var seen = new java.util.ArrayList<PrismChoirEntity>();
+            var changed = MendedForkItem.call(level, player, stone, choir -> {
+                if (!level.addFreshEntity(choir)) return false;
+                seen.add(choir);
+                level.setBlock(stone, Blocks.STONE.defaultBlockState(), 3);
+                return true;
+            });
+            helper.assertTrue(changed == null && seen.size() == 1 && seen.getFirst().isRemoved()
+                    && level.getBlockState(stone).is(Blocks.STONE), "a hook left the Choir or replaced the new block");
+            helper.assertTrue(level.getEntitiesOfClass(ItemEntity.class, new AABB(stone).inflate(3.0),
+                    e -> e.getItem().is(PrismRegistry.MENDED_FORK.get())).isEmpty(), "a failed call dropped a fork");
+        } finally {
+            TestPlayers.remove(player);
+            level.setBlock(stone, Blocks.AIR.defaultBlockState(), 3);
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "prism_choir")
+    public static void replacingAStoneReturnsOnlyItsLodgedFork(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos stone = helper.absolutePos(new BlockPos(1, 1, 1));
+        level.setBlock(stone, PrismRegistry.TUNING_STONE.get().defaultBlockState(), 3);
+        helper.assertTrue(TuningStoneBlock.lodge(level, stone), "the first fork should lodge");
+        helper.assertTrue(!TuningStoneBlock.lodge(level, stone), "a second fork lodged");
+        level.setBlock(stone, Blocks.STONE.defaultBlockState(), 3);
+        TuningStoneBlock.giveBack(level, stone);
+        level.setBlock(stone, Blocks.AIR.defaultBlockState(), 3);
+        List<ItemEntity> forks = level.getEntitiesOfClass(ItemEntity.class, new AABB(stone).inflate(3.0),
+                e -> e.getItem().is(PrismRegistry.MENDED_FORK.get()));
+        int quantity = forks.stream().mapToInt(e -> e.getItem().getCount()).sum();
+        forks.forEach(ItemEntity::discard);
+        helper.assertTrue(quantity == 1, "replacement and later reset returned " + quantity + " forks");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "prism_choir")
     public static void aKillSpendsTheFork(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         BlockPos stone = helper.absolutePos(new BlockPos(1, 1, 1));

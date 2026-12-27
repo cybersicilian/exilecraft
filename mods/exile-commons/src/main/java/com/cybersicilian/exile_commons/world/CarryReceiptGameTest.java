@@ -60,14 +60,14 @@ public final class CarryReceiptGameTest {
             var tag = new net.minecraft.nbt.CompoundTag();
             var town = new StoreCount();
             town.read(tag);
-            town.opening(java.util.Set.of(1L), false, java.util.Map.of("grain", visible), key -> 10);
+            town.opening(java.util.Set.of(1L), false, java.util.Map.of("grain", visible), java.util.Map.of("grain", 10.0));
             town.moved("grain", 5);
             town.write(tag);
             town = new StoreCount();
             town.read(tag);
             h.assertTrue(town.covered(1L) && !town.surveyed(), "lost partial opening on reload");
-            town.opening(java.util.Set.of(1L), false, java.util.Map.of("grain", 12L), key -> 15);
-            town.opening(java.util.Set.of(2L), true, java.util.Map.of("grain", 10L - visible), key -> 15);
+            town.opening(java.util.Set.of(1L), false, java.util.Map.of("grain", 12L), java.util.Map.of("grain", 15.0));
+            town.opening(java.util.Set.of(2L), true, java.util.Map.of("grain", 10L - visible), java.util.Map.of("grain", 15.0));
             var left = java.util.Map.of("grain", 12L);
             h.assertTrue(town.reconcile(left).equals(java.util.Map.of("grain", 3L)), "old stock masked a loss");
             town.write(tag);
@@ -78,6 +78,59 @@ public final class CarryReceiptGameTest {
             town.read(tag);
             h.assertTrue(town.surveyed() && town.reconcile(java.util.Map.of()).isEmpty(), "empty shelf forgot survey");
         }
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "parcel_stock")
+    public static void openingDoesNotReuseChangedBookCredit(GameTestHelper h) {
+        // A move between columns is not freight. The initial five shelf
+        // units already accounted for the town's whole opening balance.
+        var shifted = new StoreCount();
+        var five = java.util.Map.of("grain", 5L);
+        shifted.opening(java.util.Set.of(8L), false, five, java.util.Map.of("grain", 5.0));
+        var checkpoint = new net.minecraft.nbt.CompoundTag();
+        shifted.write(checkpoint);
+        shifted = new StoreCount();
+        shifted.read(checkpoint);
+        shifted.opening(java.util.Set.of(9L), true, five, java.util.Map.of("grain", 10.0));
+        h.assertTrue(shifted.reconcile(five).isEmpty(), "new workshop credit counted a moved sack twice");
+        for (boolean together : new boolean[]{false, true}) {
+            var shelf = new StoreCount();
+            var books = java.util.Map.of("grain", 10.0);
+            shelf.opening(java.util.Set.of(1L), false, five, books);
+            shelf.write(checkpoint);
+            shelf.read(checkpoint);
+            shelf.opening(java.util.Set.of(2L), true, five, books);
+            if (together) shelf.seen("grain", 10L);
+            shelf.write(checkpoint); // surveyed, but no census yet
+            shelf.read(checkpoint);
+            var loss = shelf.reconcile(five);
+            h.assertTrue(together ? loss.equals(five) : loss.isEmpty(),
+                    "two sightings of one sack treated like two sacks seen together");
+            h.assertTrue(shelf.reconcile(five).isEmpty(), "moved sack charged twice");
+        }
+        var limited = new StoreCount();
+        limited.opening(java.util.Set.of(1L), false, five, java.util.Map.of("grain", 10.0));
+        limited.moved("grain", 1);
+        limited.opening(java.util.Set.of(2L), true, five, java.util.Map.of("grain", 11.0));
+        h.assertTrue(limited.reconcile(five).equals(java.util.Map.of("grain", 1L)),
+                "a single delivery justified a larger unproven loss");
+
+
+        var tag = new net.minecraft.nbt.CompoundTag();
+        var count = new StoreCount();
+        count.opening(java.util.Set.of(1L), false, java.util.Map.of("grain", 5L), java.util.Map.of("grain", 10.0));
+        count.moved("grain", 5); // partial freight receipt; five of these are later stolen
+        count.moved("grain", -2); // a real withdrawal, already charged elsewhere
+        count.write(tag);
+        count = new StoreCount();
+        count.read(tag);
+        count.opening(java.util.Set.of(2L), true, java.util.Map.of("grain", 5L), java.util.Map.of("grain", 8.0));
+        h.assertTrue(count.reconcile(java.util.Map.of("grain", 8L)).equals(java.util.Map.of("grain", 5L)),
+                "a later opening masked freight lost while the books changed");
+        count.write(tag);
+        count.read(tag);
+        h.assertTrue(count.reconcile(java.util.Map.of("grain", 8L)).isEmpty(), "loss charged twice after reload");
         h.succeed();
     }
 

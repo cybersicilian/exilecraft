@@ -43,6 +43,9 @@ public final class DelveInit {
         });
         NeoForge.EVENT_BUS.addListener(DelveMouths::use);
         NeoForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> DelveWindows.forget());
-        NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent e) -> DelveCommand.register(e.getDispatcher()));
+        NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent e) -> {
+            DelveCommand.register(e.getDispatcher());
+            DelveReturn.register(e.getDispatcher());
+        });
     }
 }

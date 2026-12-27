@@ -128,6 +128,11 @@ public final class SaltRestGameTest {
         var sheep = ResourceLocation.parse("minecraft:sheep");
         BlockPos a = new BlockPos(2, 61, 3), b = a.east(), far = a.offset(128, 0, 0);
         var sign = new LickTracks.Sign(cow, new GrazerTrack(500, GrazerTrack.From.WEST));
+        var freshPage = new LickTracks.Inspection(sign, Abundance.SCARCE, true, false);
+        var oldPage = new LickTracks.Inspection(sign, Abundance.SCARCE, false, false);
+        h.assertTrue(!freshPage.previewBeforeSpending(null) && oldPage.previewBeforeSpending(null)
+                && !oldPage.previewBeforeSpending(oldPage) && !freshPage.equals(oldPage),
+                "a short rest spent unseen wheat or required an extra inspection");
         data.remember(a.asLong(), sign);
         data.remember(b.asLong(), sign);
         h.assertFalse(data.begin(a, Abundance.PLENTY, 510, 100), "plentiful herd charged");
@@ -146,7 +151,17 @@ public final class SaltRestGameTest {
         h.assertTrue(copy.find(a.asLong(), 510).track().equals(sign.track()), "direction or date changed");
         h.assertFalse(LickTracks.load(saved, registry).resting(a, cow, 99), "rollback created a future rest");
         copy.remember(b.asLong(), new LickTracks.Sign(cow, new GrazerTrack(12_000, GrazerTrack.From.SOUTH)));
-        h.assertFalse(copy.begin(b, Abundance.SCARCE, 36_000, 24_102), "day-old evidence charged");
+        var faded = LickTracks.load(copy.save(new CompoundTag(), registry), registry);
+        h.assertTrue(faded.begin(b, Abundance.SCARCE, 36_000, 24_102), "first faded tick refused");
+        var shortRest = LickTracks.load(faded.save(new CompoundTag(), registry), registry);
+        h.assertTrue(shortRest.resting(a, cow, 36_101) && !shortRest.resting(a, cow, 36_102),
+                "ten-minute regional rest changed after reload");
+        h.assertFalse(shortRest.begin(b, Abundance.THINNING, 36_001, 36_103), "a second rest used a spent sign");
+        var older = saved.copy();
+        older.getList("rests", net.minecraft.nbt.Tag.TAG_COMPOUND).getCompound(0).remove("duration");
+        var fullRest = LickTracks.load(older, registry);
+        h.assertTrue(fullRest.resting(b, cow, 24_099) && !fullRest.resting(b, cow, 24_100),
+                "older rests must retain their full span");
         h.assertTrue(copy.begin(b, Abundance.SCARCE, 35_999, 24_103), "last fresh tick refused");
         h.assertTrue(copy.find(b.asLong(), 59_999) != null && copy.find(b.asLong(), 60_000) == null,
                 "normal evidence expiry changed");

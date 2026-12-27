@@ -6,6 +6,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -47,19 +48,28 @@ public class TuningStoneBlock extends Block {
     }
 
     /** The fork lodges and rings. */
-    static void lodge(ServerLevel level, BlockPos pos) {
+    static boolean lodge(ServerLevel level, BlockPos pos) {
         BlockState state = level.getBlockState(pos);
-        if (!(state.getBlock() instanceof TuningStoneBlock)) return;
-        level.setBlock(pos, state.setValue(LODGED, true).setValue(REST, 0), 3);
+        if (!ready(state) || !level.setBlock(pos, state.setValue(LODGED, true).setValue(REST, 0), 3)) return false;
         level.scheduleTick(pos, state.getBlock(), WATCH);
         level.playSound(null, pos, SoundEvents.BELL_RESONATE, SoundSource.BLOCKS, 2.0F, 1.6F);
+        return true;
+    }
+
+    /** A replaced stone cannot hold its fork; recover it once, as for a reset. */
+    @Override
+    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
+        if (!state.is(newState.getBlock()) && state.getValue(LODGED) && !level.isClientSide) {
+            Block.popResource(level, pos.above(), new ItemStack(PrismRegistry.MENDED_FORK.get()));
+        }
+        super.onRemove(state, level, pos, newState, movedByPiston);
     }
 
     /** The fight reset: the fork comes back out of the stone, which rests before it takes one again. */
     static void giveBack(ServerLevel level, BlockPos pos) {
         BlockState state = level.getBlockState(pos);
         if (!(state.getBlock() instanceof TuningStoneBlock) || !state.getValue(LODGED)) return;
-        level.setBlock(pos, state.setValue(LODGED, false).setValue(REST, RESTS), 3);
+        if (!level.setBlock(pos, state.setValue(LODGED, false).setValue(REST, RESTS), 3)) return;
         level.scheduleTick(pos, state.getBlock(), WATCH); // kept if a look is already due: the rest counts looks
         Block.popResource(level, pos.above(), new ItemStack(PrismRegistry.MENDED_FORK.get()));
         level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 1.5F, 0.8F);

@@ -143,7 +143,11 @@ public final class DelveQuestGameTest {
         DelveQuestData saved = new DelveQuestData();
         Quest q = saved.put(new Quest(SITE_REST, 0, 1, 2, 3, "The Ford", "Ulf", "the flood",
                 "The quay fell", "Hrolf", Restless.Wrath.UNEASY, 9201, "", 4));
+        UUID observer = UUID.randomUUID();
+        h.assertTrue(!q.readings.visit(observer) && !q.readings.returned(observer), "visitor allowed recall on entry");
+        h.assertTrue(q.readings.visit(observer) && q.readings.lines(observer) == 0, "a return invented a memory");
         h.assertTrue(q.readings.enter(a, q, 1, false) == DelveReadings.STORY, "first account");
+        h.assertTrue(q.readings.visit(a) && !q.readings.returned(b), "a prior reading belongs to its own visitor");
         h.assertTrue(q.readings.enter(a, q, 1, true) == 0, "one account on returning");
         h.assertTrue(q.readings.enter(b, q, 1, false) == DelveReadings.STORY, "the other reader");
         h.assertTrue(q.readings.enter(b, q, 2, true) == (DelveReadings.BURIAL | DelveReadings.KIN), "kin first");
@@ -158,6 +162,39 @@ public final class DelveQuestGameTest {
                 h.getLevel().registryAccess()).of(SITE_REST).orElseThrow();
         h.assertTrue(pending.readings.enter(third, pending, 2, true) == 0, "interim visit survives reload");
         h.assertTrue(pending.readings.enter(a, pending, 3, true) == 0, "prize hint survives reload");
+        h.assertTrue(pending.readings.returned(a) && pending.readings.returned(observer)
+                && pending.readings.lines(observer) == 0, "return or empty history lost on reload");
+        h.assertTrue(pending.readings.sharedLines() == DelveReadings.STORY
+                && pending.readings.lines(third) == DelveReadings.PENDING
+                && (pending.readings.lines(a) & DelveReadings.HOARD) != 0, "kin, hoard or aftermath leaked into a shared account");
+        var commands = new com.mojang.brigadier.CommandDispatcher<net.minecraft.commands.CommandSourceStack>();
+        DelveReturn.register(commands);
+        for (String kind : new String[]{"personal", "shared"}) {
+            var path = commands.findNode(java.util.List.of("delve_return", "site", kind));
+            var click = DelveReturn.choice(kind, SITE_REST).getStyle().getClickEvent();
+            h.assertTrue(path != null && path.getCommand() != null && click != null
+                    && click.getValue().equals("/delve_return " + SITE_REST + " " + kind),
+                    "a return choice no longer addresses its own command");
+            var parsed = commands.parse(click.getValue().substring(1),
+                    h.getLevel().getServer().createCommandSourceStack());
+            h.assertTrue(!parsed.getReader().canRead() && parsed.getContext().getCommand() == path.getCommand(),
+                    "click did not parse to the selected return action");
+        }
+        h.assertTrue(DelveReturn.account(pending, SITE_REST, b, true).isEmpty()
+                && DelveReturn.account(pending, SITE_REST + 1, a, false).isEmpty()
+                && DelveReturn.account(null, SITE_REST, a, false).isEmpty(), "ineligible return got an account");
+        var shared = DelveReturn.account(pending, SITE_REST, observer, true);
+        var alone = DelveReturn.account(pending, SITE_REST, observer, false);
+        var learned = DelveReturn.account(pending, SITE_REST, a, false);
+        h.assertTrue(shared.size() == 2 && shared.equals(DelveReturn.account(pending, SITE_REST, a, true))
+                && shared.get(1).equals(net.minecraft.network.chat.Component.translatable(
+                        "exile_legends.delve.story.told", pending.keeper, pending.storyLine)),
+                "private evidence entered a public account");
+        h.assertTrue(alone.size() == 2 && alone.get(1).equals(net.minecraft.network.chat.Component.translatable(
+                        "exile_legends.delve.return.witness"))
+                && learned.size() == 5 && learned.getLast().equals(net.minecraft.network.chat.Component.translatable(
+                        "exile_legends.delve.return.hoard"))
+                && pending.readings.lines(observer) == 0, "personal account invented or forgot a discovery");
         h.assertTrue(pending.readings.enter(b, pending, 3, false) == DelveReadings.HOARD, "private hint");
         pending.road = Road.PLUNDER;
         h.assertTrue(pending.readings.enter(third, pending, 3, true) == 0, "no stale offer after settlement");

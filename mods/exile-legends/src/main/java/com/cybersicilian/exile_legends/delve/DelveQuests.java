@@ -72,6 +72,10 @@ public final class DelveQuests {
         Optional<DelveLayout> layout = DelvePlots.layout(server, site);
         if (planned.isEmpty() || layout.isEmpty()) return;
         Quest q = start(interior, planned.get(), layout.get(), player);
+        var actor = Characters.id(player);
+        boolean returning = q.readings.returned(actor);
+        if (returning || q.readings.visit(actor)) DelveReturn.offer(player, q);
+        if (!returning) DelveQuestData.get(server).markChanged();
         DelvePlots.at(interior, player.blockPosition()).ifPresent(in -> {
             if (in.site() == site) stepRoom(interior, player, q, in.room());
         });

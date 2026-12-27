@@ -47,13 +47,14 @@ public final class BuildAsksGameTest {
         ServerPlayer first = TownShopGameTest.customer(h, 0);
         ServerPlayer second = MockPlayers.join(h, "second_carrier");
         int[] missing = {200};
-        int[] paidStock = {0}, space = {200};
+        int[] paidStock = {0}, space = {200}, actualLimit = {Integer.MAX_VALUE};
         try {
             BuildAsks.wanted = (level, at) -> at == town ? Map.of(Items.STICK, missing[0]) : before.apply(level, at);
             BuildAsks.receive = (level, at, item, amount, simulate) -> {
                 if (at != town) return receiver.accept(level, at, item, amount, simulate);
                 int n = Math.min(amount, Math.min(space[0], missing[0]));
                 if (!simulate) {
+                    n = Math.min(n, actualLimit[0]);
                     paidStock[0] += n;
                     space[0] -= n;
                     missing[0] -= n;
@@ -105,6 +106,34 @@ public final class BuildAsksGameTest {
             check(h, paidStock[0] == 84 && second.getInventory().countItem(Items.STICK) == 61
                     && Purse.balance(second) - start == tight.each() * 3, "partial load failed to reconcile");
             check(h, !BuildAsks.postings(second, town).getFirst().ready(), "full store still accepting deliveries");
+            space[0] = 100;
+            var choice = BuildAsks.postings(second, town).getFirst();
+            int smaller = choice.smallerHandIn();
+            check(h, smaller == choice.handIn() / 2 && smaller > 0, "smaller choice is not distinct");
+            int beforeItems = second.getInventory().countItem(Items.STICK);
+            long beforeMoney = Purse.balance(second), beforeTreasury = money.treasury();
+            check(h, !BuildAsks.deliver(second, town, choice.smallerId(), false)
+                    && !BuildAsks.deliver(second, town, choice.smallerId() + "|half", true)
+                    && second.getInventory().countItem(Items.STICK) == beforeItems
+                    && Purse.balance(second) == beforeMoney && money.treasury() == beforeTreasury,
+                    "review or edited note sold a partial load");
+            actualLimit[0] = 2; // the receiver can accept less than its simulation
+            check(h, BuildAsks.deliver(second, town, choice.smallerId(), true), "smaller sale failed");
+            check(h, second.getInventory().countItem(Items.STICK) == beforeItems - 2
+                    && Purse.balance(second) - beforeMoney == 2 * choice.each()
+                    && beforeTreasury - money.treasury() == 2 * choice.each(), "actual acceptance did not settle");
+            check(h, !BuildAsks.deliver(second, town, choice.smallerId(), true), "smaller sale replayed");
+            check(h, !BuildAsks.deliver(second, town, choice.id(), true), "stale full price accepted after a split");
+            actualLimit[0] = Integer.MAX_VALUE;
+            var split = BuildAsks.postings(second, town).getFirst();
+            int kept = split.onHand() - split.smallerHandIn();
+            check(h, split.handIn() == 59 && kept == 30 && BuildAsks.deliver(second, town, split.smallerId(), true)
+                    && second.getInventory().countItem(Items.STICK) == kept, "seller did not retain the odd piece");
+            second.getInventory().clearContent();
+            second.getInventory().setItem(0, new ItemStack(Items.STICK, 1));
+            var one = BuildAsks.postings(second, town).getFirst();
+            check(h, one.handIn() == 1 && one.smallerHandIn() == 0
+                    && !BuildAsks.deliver(second, town, one.smallerId(), true), "one item has no smaller sale");
             h.succeed();
         } finally {
             BuildAsks.wanted = before;

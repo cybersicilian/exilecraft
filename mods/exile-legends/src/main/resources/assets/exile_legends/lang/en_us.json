@@ -389,6 +389,8 @@
   "exile_legends.poster.hint.take": "Use: take it on",
   "exile_legends.poster.hint.taken": "Taken on",
   "exile_legends.poster.hint.hand_in": "Use: hand in what you have",
+  "exile_legends.poster.half": "Half load · %s",
+  "exile_legends.poster.keep": "Sell up to %2$s %3$s to the builders at %1$s. Keep at least %4$s.",
   "exile_legends.poster.hint.sell_load": "Sell %1$s for %2$s. Crouch to review.",
   "exile_legends.poster.hint.bring_plain": "Bring plain goods",
   "exile_legends.poster.hint.no_trade": "Cannot take a load now",
@@ -1344,5 +1346,17 @@
   "message.exile_legends.envoy.handed": "Then it is yours. Stand in the court of %s with it, and soon: they are waiting.",
   "exile_legends.envoy.note.carrying": "Took the gift of %1$s from its envoy, to carry to the court of %2$s.",
   "exile_legends.envoy.note.brought": "Brought the gift of %1$s into the court of %2$s.",
-  "exile_legends.envoy.note.failed": "The gift of %1$s never reached %2$s in my hands. They will not think well of each other for it."
+  "exile_legends.envoy.note.failed": "The gift of %1$s never reached %2$s in my hands. They will not think well of each other for it.",
+  "exile_legends.delve.return.prompt": "You return to %s. What will you recall?",
+  "exile_legends.delve.return.shared": "[Shared knowledge]",
+  "exile_legends.delve.return.personal": "[My record]",
+  "exile_legends.delve.return.shared_title": "Shared knowledge of %s:",
+  "exile_legends.delve.return.personal_title": "Your record of %s:",
+  "exile_legends.delve.return.shared_empty": "No shared account has been gathered here yet.",
+  "exile_legends.delve.return.witness": "You have returned as a witness, but have not yet recorded a reading here.",
+  "exile_legends.delve.return.burial": "You witnessed the unrest at %s's burial place.",
+  "exile_legends.delve.return.kin": "You recognized a kinship with %s.",
+  "exile_legends.delve.return.after": "You witnessed the aftermath at %s's burial place.",
+  "exile_legends.delve.return.pending": "You witnessed the fallen dead at %s's burial place before the site's fate was settled.",
+  "exile_legends.delve.return.hoard": "You learned of the lost heirloom in the hoard."
 }

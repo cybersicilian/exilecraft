@@ -81,7 +81,7 @@ public final class StoreKeeping {
                 p -> shelves.covered(ChunkPos.asLong(p.getX() >> 4, p.getZ() >> 4)),
                 (stack, units) -> EconomyData.commodityFor(stack).ifPresent(c -> opening.merge(c.id(), units, Long::sum))))
             return;
-        shelves.opening(fresh, complete, opening, good -> town.settlement.market.stock(good));
+        shelves.opening(fresh, complete, opening, town.settlement.market.stockView());
         SettlementData.get(level.getServer()).setDirty();
     }
 
@@ -97,7 +97,7 @@ public final class StoreKeeping {
         Map<String, Long> lost = town.shelves.reconcile(held);
         lost.forEach((good, units) -> {
             double books = town.settlement.market.stock(good);
-            town.settlement.market.setStock(good, Math.max(0, books - units));
+            town.settlement.market.setStock(good, Math.max(held.getOrDefault(good, 0L), books - units));
         });
         int carried = 0;
         boolean full = false;

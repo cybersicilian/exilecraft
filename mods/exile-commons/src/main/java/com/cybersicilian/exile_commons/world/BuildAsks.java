@@ -53,6 +53,8 @@ public final class BuildAsks {
         public int remaining() { return lot.count(); }
         public boolean ready() { return handIn > 0; }
         public long each() { return lot.each(); }
+        public String smallerId() { return id + "|half"; }
+        public int smallerHandIn() { return handIn > 1 ? handIn / 2 : 0; }
     }
 
     /**
@@ -101,13 +103,18 @@ public final class BuildAsks {
      * one ordinary stack at most, preserve named or otherwise modified goods, and settle only the accepted pieces.
      */
     public static boolean deliver(ServerPlayer player, SettlementData.Town town, String cardId, boolean sell) {
-        if (!sell || !cardId.startsWith(PREFIX) || Purse.free(player) || player.isSpectator() || !player.isAlive()
+        if (!sell || cardId == null) return false;
+        if (!cardId.startsWith(PREFIX) || Purse.free(player) || player.isSpectator() || !player.isAlive()
                 || !player.server.isSameThread() || !town.contains(player.serverLevel(), player.blockPosition())) return false;
         for (Posting posting : postings(player, town)) {
-            if (!posting.ready() || !posting.id().equals(cardId)) continue;
+            if (!posting.ready()) continue;
+            boolean smaller = posting.smallerId().equals(cardId);
+            if (!smaller && !posting.id().equals(cardId)) continue;
             ServerLevel level = player.serverLevel();
-            int accepted = receive.accept(level, town, posting.icon().getItem(), posting.handIn(), false);
-            if (accepted <= 0 || accepted > posting.handIn()) return false;
+            int offered = smaller ? posting.smallerHandIn() : posting.handIn();
+            if (offered == 0) return false;
+            int accepted = receive.accept(level, town, posting.icon().getItem(), offered, false);
+            if (accepted <= 0 || accepted > offered) return false;
             int remaining = accepted;
             var items = player.getInventory().items;
             for (int slot = 0; slot < items.size(); slot++) {
