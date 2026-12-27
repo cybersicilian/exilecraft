@@ -19,10 +19,10 @@ public final class WindFlaggedLogic extends ConiferLogic {
     }
 
     public static void setup(IEventBus bus) {
-        bus.addListener(WindFlaggedLogic::register);
+        bus.addListener(WindFlaggedLogic::registerGrowthKit);
     }
 
-    private static void register(RegistryEvent<?> event) {
+    private static void registerGrowthKit(RegistryEvent<?> event) {
         if (event.isEntryOfType(GrowthLogicKit.class)) {
             GrowthLogicKit.REGISTRY.register(new WindFlaggedLogic());
         }
