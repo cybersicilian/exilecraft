@@ -108,12 +108,29 @@ public final class SicknessSources {
             expose(player, s, dose);
             topped.add(s.sickness());
         }
+        boolean fathomPressure = false;
+        int hullWarning = 0, hullRating = 0;
         for (Source s : ExposureTable.INSTANCE.sources(Trigger.AREA)) {
+            if (player.tickCount % 200 == 10) {
+                int warning = AreaExposure.hullWarning(player, s.where());
+                if (warning > hullWarning) {
+                    hullWarning = warning;
+                    hullRating = s.where().hullRating();
+                }
+            }
             int bands = AreaExposure.bands(player, s);
             if (bands == 0) continue;
+            if (s.where().pressureCurve()) fathomPressure = true;
             expose(player, s, s.amount() * bands);
             AreaExposure.breathe(player, s, bands);
             topped.add(s.sickness());
+        }
+        // Repeat sparingly, without persistent player state: reconnects and dimension crossings need no migration.
+        if (player.tickCount % 200 == 10) {
+            String warning = hullWarning == 2 ? "Hull depth rating exceeded: ascend to " + hullRating + " blocks or shallower."
+                    : hullWarning == 1 ? "Hull approaching its " + hullRating + "-block depth rating."
+                    : fathomPressure ? "Pressure squeezes your breath. Ascend or find air; light eases the strain." : null;
+            if (warning != null) player.displayClientMessage(net.minecraft.network.chat.Component.literal(warning), true);
         }
         for (Source s : ExposureTable.INSTANCE.sources(Trigger.CARRIED)) {
             double n = carried(player, s);

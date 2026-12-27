@@ -1,0 +1,7 @@
+{
+  "_comment": "Sealed Fathom vehicles rated to 800 blocks below sea level, inclusive (#3689).",
+  "replace": false,
+  "values": [
+    { "id": "alexscaves:submarine", "required": false }
+  ]
+}

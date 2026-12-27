@@ -37,6 +37,7 @@ public final class DeepGameTest {
     private static Source deep(GameTestHelper helper, boolean dark) {
         Source found = ExposureTable.INSTANCE.sources(Trigger.AREA).stream()
                 .filter(s -> s.where() != null && s.where().area().underwater() && s.sickness() == Sickness.PRESSURE_SICKNESS)
+                .filter(s -> !s.where().pressureCurve())
                 .filter(s -> (s.where().area().maxLight() < 15) == dark).findFirst().orElse(null);
         helper.assertTrue(found != null, (dark ? "a dark" : "a") + " Deep area source in the data");
         helper.assertTrue(found.where().area().band() > 0 && found.where().breath() > 0, "the Deep bands and squeezes");
