@@ -4,6 +4,7 @@ import com.cybersicilian.exile_commons.economy.EconomyData;
 import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.world.LoadedBlockGrid;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
@@ -12,6 +13,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -58,10 +60,36 @@ public final class StoreKeeping {
         SettlementData.get(level.getServer()).setDirty();
     }
 
+    /** Record the opening stock before a real transfer. No chunk loads, deductions or refills here.
+     * Ready columns can arrive in any order. Keep only the coverage until a full look is possible. */
+    static void observeOpening(ServerLevel level, SettlementData.Town town) {
+        StoreCount shelves = town.shelves;
+        if (shelves.surveyed() || !level.getServer().isSameThread()) return;
+        BlockPos min = TownStock.min(level, town), max = TownStock.max(level, town);
+        var fresh = new HashSet<Long>();
+        boolean complete = true;
+        for (int x = min.getX() >> 4; x <= max.getX() >> 4; x++) {
+            for (int z = min.getZ() >> 4; z <= max.getZ() >> 4; z++) {
+                long column = ChunkPos.asLong(x, z);
+                if (!LoadedBlockGrid.ready(level, x << 4, z << 4)) complete = false;
+                else if (!shelves.covered(column)) fresh.add(column);
+            }
+        }
+        if (fresh.isEmpty() && !complete) return;
+        Map<String, Long> opening = new HashMap<>();
+        if (!ExileServices.stockpiles().visitNewFixed(level, min, max,
+                p -> shelves.covered(ChunkPos.asLong(p.getX() >> 4, p.getZ() >> 4)),
+                (stack, units) -> EconomyData.commodityFor(stack).ifPresent(c -> opening.merge(c.id(), units, Long::sum))))
+            return;
+        shelves.opening(fresh, complete, opening, good -> town.settlement.market.stock(good));
+        SettlementData.get(level.getServer()).setDirty();
+    }
+
     /** One look at a loaded town's stores; true when its books changed. */
     public static boolean keep(ServerLevel level, SettlementData.Town town) {
         if (!level.isLoaded(town.center)
                 || !LoadedBlockGrid.readyAround(level, town.center, SettlementData.TOWN_RADIUS)) return false;
+        observeOpening(level, town);
         UUID id = town.settlement.id;
         var count = held(level, town);
         if (count.isEmpty()) return false;

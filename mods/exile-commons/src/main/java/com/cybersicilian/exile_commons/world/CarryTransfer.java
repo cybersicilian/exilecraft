@@ -100,6 +100,7 @@ final class CarryTransfer {
         ItemStack load = new ItemStack(item, r.count());
         TagKey<Item> tag = EconomyData.tag(r.good()).orElse(null);
         if (tag == null || !ordinary(load, tag, r.good()) || r.count() > load.getMaxStackSize()) return;
+        StoreKeeping.observeOpening(level, town);
         ItemStack rest = ExileServices.stockpiles().putFixedNear(level, town.center, SettlementData.TOWN_RADIUS, load, false);
         int restored = r.count() - rest.getCount();
         if (restored <= 0) return;
@@ -177,6 +178,7 @@ final class CarryTransfer {
             ItemStack test = stores.takeFixedNear(level, home.center, radius,
                     s -> ItemStack.isSameItemSameComponents(s, best), a.amount(), true);
             if (test.getCount() != a.amount() || !ordinary(test, tag, a.want())) return Result.RESERVED;
+            StoreKeeping.observeOpening(level, home);
             ItemStack load = stores.takeFixedNear(level, home.center, radius,
                     s -> ItemStack.isSameItemSameComponents(s, test), a.amount(), false);
             if (load.isEmpty()) return Result.RESERVED;
@@ -280,6 +282,7 @@ final class CarryTransfer {
             if (agreed == null) return Delivery.proposed(current);
             if (!agreed.equals(current)) return Delivery.refused(Result.CLOSED);
             // A slot can change after simulation. Only the part actually put away leaves the pack.
+            StoreKeeping.observeOpening(level, town);
             ItemStack rest = stores.putFixedNear(level, town.center, radius, batch.copyWithCount(fit), false);
             int moved = fit - rest.getCount();
             if (moved <= 0) return Delivery.refused(Result.FULL);

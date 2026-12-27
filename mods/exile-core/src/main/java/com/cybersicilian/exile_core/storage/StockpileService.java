@@ -195,14 +195,19 @@ public final class StockpileService implements StockpileAccess {
 
     /** The right chest's capability includes both halves. Never ask for it before checking the second half. */
     static boolean withinPublicStore(Level level, BlockPos pos, BlockPos min, BlockPos max) {
+        return withinPublicStore(level, pos, min, max, p -> false);
+    }
+
+    private static boolean withinPublicStore(Level level, BlockPos pos, BlockPos min, BlockPos max,
+                                              Predicate<BlockPos> known) {
         if (!publicCell(level, pos, min, max)) return false;
         BlockState state = level.getBlockState(pos);
-        if (!state.hasProperty(BlockStateProperties.CHEST_TYPE)) return true;
+        if (!state.hasProperty(BlockStateProperties.CHEST_TYPE)) return !known.test(pos);
         ChestType type = state.getValue(BlockStateProperties.CHEST_TYPE);
-        if (type == ChestType.SINGLE) return true;
+        if (type == ChestType.SINGLE) return !known.test(pos);
         if (type != ChestType.RIGHT || !(state.getBlock() instanceof net.minecraft.world.level.block.ChestBlock)) return false;
         BlockPos other = pos.relative(net.minecraft.world.level.block.ChestBlock.getConnectedDirection(state));
-        if (!publicCell(level, other, min, max)) return false;
+        if (!publicCell(level, other, min, max) || (known.test(pos) && known.test(other))) return false;
         BlockState partner = level.getBlockState(other);
         return partner.is(state.getBlock()) && partner.getValue(BlockStateProperties.CHEST_TYPE) == ChestType.LEFT
                 && partner.getValue(BlockStateProperties.HORIZONTAL_FACING) == state.getValue(BlockStateProperties.HORIZONTAL_FACING);
@@ -219,11 +224,16 @@ public final class StockpileService implements StockpileAccess {
     }
 
     private static List<IItemHandler> containers(Level level, BlockPos min, BlockPos max, boolean fixedOnly) {
+        return containers(level, min, max, fixedOnly, p -> false);
+    }
+
+    private static List<IItemHandler> containers(Level level, BlockPos min, BlockPos max, boolean fixedOnly,
+                                                  Predicate<BlockPos> known) {
         List<IItemHandler> out = new ArrayList<>();
         // Item containers all have block entities, so look only at the block entities of the loaded chunks the box
         // touches: a town-sized box is hundreds of thousands of blocks but a few dozen block entities.
         for (BlockPos p : blockEntitiesIn(level, min, max)) {
-            if (fixedOnly && !withinPublicStore(level, p, min, max)) continue;
+            if (fixedOnly && !withinPublicStore(level, p, min, max, known)) continue;
             IItemHandler h = container(level, p);
             if (h != null) out.add(h);
         }
@@ -265,23 +275,34 @@ public final class StockpileService implements StockpileAccess {
 
     @Override
     public boolean visitFixed(Level level, BlockPos min, BlockPos max, ObjLongConsumer<ItemStack> visit) {
+        return visitNewFixed(level, min, max, p -> false, visit);
+    }
+
+    @Override
+    public boolean visitNewFixed(Level level, BlockPos min, BlockPos max, Predicate<BlockPos> known,
+                                 ObjLongConsumer<ItemStack> visit) {
         if (!(level instanceof ServerLevel server) || !server.getServer().isSameThread()) return false;
-        visitContents(level, min, max, true, visit);
+        visitContents(level, min, max, true, known, visit);
         return true;
     }
 
     private void visitContents(Level level, BlockPos min, BlockPos max, boolean fixedOnly, ObjLongConsumer<ItemStack> visit) {
+        visitContents(level, min, max, fixedOnly, p -> false, visit);
+    }
+
+    private void visitContents(Level level, BlockPos min, BlockPos max, boolean fixedOnly,
+                               Predicate<BlockPos> known, ObjLongConsumer<ItemStack> visit) {
         BlockPos a = lo(min, max), b = hi(min, max);
         for (Stockpiles.Area area : areas(level, a, b)) {
             if (fixedOnly && StockpileData.get((ServerLevel) level).owner(area) != null) continue;
             for (Pos p : area.cellsIn(StockpileData.pos(a), StockpileData.pos(b))) {
                 BlockPos bp = StockpileData.block(p);
-                if (fixedOnly ? !LoadedBlockGrid.ready(level, bp) : !level.isLoaded(bp)) continue;
+                if (fixedOnly ? known.test(bp) || !LoadedBlockGrid.ready(level, bp) : !level.isLoaded(bp)) continue;
                 Held h = held(level, bp, level.getBlockState(bp));
                 if (h != null) visit.accept(new ItemStack(h.item()), h.count());
             }
         }
-        for (IItemHandler h : containers(level, a, b, fixedOnly)) {
+        for (IItemHandler h : containers(level, a, b, fixedOnly, known)) {
             for (int i = 0; i < h.getSlots(); i++) {
                 ItemStack st = h.getStackInSlot(i);
                 if (!st.isEmpty()) visit.accept(fixedOnly ? st.copyWithCount(1) : st, st.getCount());

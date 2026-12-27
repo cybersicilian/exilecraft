@@ -120,6 +120,11 @@ the loss up as players' trades. Now:
   may defer this indefinitely. Active trades and the daily production cycle still operate.
   With five newly delivered sacks and two left after a theft, a complete count deducts three
   once. No credit is awarded for a missing shelf or a replayed receipt.
+  On older saves the first real transfer counts existing public goods before moving the load.
+  The town remembers which chunks it has counted until the first full survey. Ten stored sacks
+  plus a delivery of five, followed by a theft of three, leaves twelve after a restart and two
+  counts. Workshop stock is never treated as proof of a delivery. A person moving stock between
+  already seen and previously unseen areas before that first full survey can obscure its origin.
 - **What they make, they sell.** A keeper sells their own product however small the town; the tier gate still governs
   what they buy in.
 - **Stock in trade.** A villager who becomes a townsperson brings four days of their trade's product

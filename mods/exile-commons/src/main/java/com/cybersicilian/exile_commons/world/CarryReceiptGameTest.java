@@ -55,6 +55,33 @@ public final class CarryReceiptGameTest {
     }
 
     @GameTest(template = "empty", batch = "parcel_stock")
+    public static void olderTownKeepsItsOpeningStockAcrossPeriodsOfPartialLoading(GameTestHelper h) {
+        for (long visible : new long[]{0, 4, 10}) {
+            var tag = new net.minecraft.nbt.CompoundTag();
+            var town = new StoreCount();
+            town.read(tag);
+            town.opening(java.util.Set.of(1L), false, java.util.Map.of("grain", visible), key -> 10);
+            town.moved("grain", 5);
+            town.write(tag);
+            town = new StoreCount();
+            town.read(tag);
+            h.assertTrue(town.covered(1L) && !town.surveyed(), "lost partial opening on reload");
+            town.opening(java.util.Set.of(1L), false, java.util.Map.of("grain", 12L), key -> 15);
+            town.opening(java.util.Set.of(2L), true, java.util.Map.of("grain", 10L - visible), key -> 15);
+            var left = java.util.Map.of("grain", 12L);
+            h.assertTrue(town.reconcile(left).equals(java.util.Map.of("grain", 3L)), "old stock masked a loss");
+            town.write(tag);
+            town.read(tag);
+            h.assertTrue(town.surveyed() && !town.covered(1L) && town.reconcile(left).isEmpty(), "double charge");
+            town.moved("grain", -12);
+            town.write(tag);
+            town.read(tag);
+            h.assertTrue(town.surveyed() && town.reconcile(java.util.Map.of()).isEmpty(), "empty shelf forgot survey");
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "parcel_stock")
     public static void aLotKeepsItsMarksAndCanSpanCuts(GameTestHelper h) {
         var shop = TownShopGameTest.shop(h, "butcher");
         BlockPos box = new BlockPos(1, 2, 3);
@@ -68,6 +95,11 @@ public final class CarryReceiptGameTest {
         chest.setItem(0, cured);
         chest.setItem(1, new ItemStack(Items.BEEF));
         chest.setItem(2, new ItemStack(Items.PORKCHOP, 6));
+        long[] surveyed = {0L};
+        h.assertTrue(stock.visitNewFixed(h.getLevel(), at, at, at::equals, (sample, units) -> surveyed[0] += units)
+                && surveyed[0] == 0, "counted a covered chest twice");
+        h.assertTrue(stock.visitNewFixed(h.getLevel(), at, at, pos -> false, (sample, units) -> surveyed[0] += units)
+                && surveyed[0] == 9, "missed a newly available chest");
         String stores = com.cybersicilian.exile_commons.town.Settlement.STORES;
         var held = StoreKeeping.held(h.getLevel(), shop.town()).orElseThrow();
         h.assertTrue(held.getOrDefault(stores, 0L) - before.getOrDefault(stores, 0L) == 2
@@ -201,6 +233,12 @@ public final class CarryReceiptGameTest {
             if (p.getMainHandItem().getCount() != 7 || chest.getItem(0).getCount() != 64 || book.progress(me, id) != 5
                     || shop.person().purse != 18 || Purse.balance(p) != start || book.promises(me).get(id).parcel().pay() != 17)
                 return "partial receipt changed pay or lost part of the shipment";
+            // An older chest already held 59 of these. A partial delivery must protect all 64.
+            var counts = new net.minecraft.nbt.CompoundTag();
+            shop.town().shelves.write(counts);
+            var reloaded = new StoreCount();
+            reloaded.read(counts);
+            if (reloaded.required("grain", 64, 64) != 64) return "lost the opening stock";
             // The former generic button tried every promise. It may only refresh this menu.
             String other = promise(p, shop, "Second", 1, 1);
             chest.setItem(1, ItemStack.EMPTY);

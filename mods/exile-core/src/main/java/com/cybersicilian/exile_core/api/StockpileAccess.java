@@ -55,6 +55,16 @@ public interface StockpileAccess {
         return false;
     }
 
+    /**
+     * Visit public stock outside a previous survey. A joined container is already counted only
+     * if both halves were in the earlier area. The predicate describes positions, not item types.
+     * An implementer without this distinction declines the survey.
+     */
+    default boolean visitNewFixed(Level level, BlockPos min, BlockPos max, Predicate<BlockPos> known,
+                                  ObjLongConsumer<ItemStack> visit) {
+        return false;
+    }
+
     /** Take a quantity across all acceptable variants. Never manufacture a mixed ItemStack.
      * A single-variant caller must use takeFixed instead. */
     default int withdrawFixed(Level level, BlockPos min, BlockPos max, Predicate<ItemStack> filter,

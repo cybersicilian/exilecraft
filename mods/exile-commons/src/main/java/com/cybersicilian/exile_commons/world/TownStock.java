@@ -33,6 +33,7 @@ public final class TownStock {
      * and a linked town sent that loss to the database as players' trades.
      */
     public static void refresh(ServerLevel level, SettlementData.Town town) {
+        StoreKeeping.observeOpening(level, town);
         for (var entry : StoreKeeping.held(level, town).orElse(java.util.Map.of()).entrySet()) {
             String good = entry.getKey();
             long count = entry.getValue();
@@ -71,6 +72,7 @@ public final class TownStock {
      * bounded by the workshop allowance checked before the offer is shown.
      */
     public static int sellFrom(ServerLevel level, SettlementData.Town town, java.util.UUID keeper, String commodity, int count) {
+        StoreKeeping.observeOpening(level, town);
         int took = 0;
         var room = keeperShelf(level, town, keeper);
         if (room.isPresent()) {
@@ -87,6 +89,7 @@ public final class TownStock {
      * taken into the workshop, on the books only. Returns what did not fit anywhere in storage.
      */
     public static ItemStack buyInto(ServerLevel level, SettlementData.Town town, java.util.UUID keeper, ItemStack stack) {
+        StoreKeeping.observeOpening(level, town);
         ItemStack rest = stack.copy();
         var room = keeperShelf(level, town, keeper);
         if (room.isPresent()) {
@@ -99,6 +102,7 @@ public final class TownStock {
 
     /** Takes up to {@code count} items of {@code commodity} from the town's storage; returns how many it took. */
     public static int take(ServerLevel level, SettlementData.Town town, String commodity, int count, boolean simulate) {
+        if (!simulate) StoreKeeping.observeOpening(level, town);
         int took = ExileServices.stockpiles().withdrawFixed(level, min(level, town), max(level, town),
                 s -> EconomyData.commodityFor(s).filter(c -> c.id().equals(commodity)).isPresent(), count, simulate);
         if (!simulate) StoreKeeping.moved(level, town, commodity, -took);
@@ -107,6 +111,7 @@ public final class TownStock {
 
     /** Takes up to {@code count} items of {@code commodity} from the town's storage, as the stack it took (2026-12-07). */
     public static ItemStack takeStack(ServerLevel level, SettlementData.Town town, String commodity, int count) {
+        StoreKeeping.observeOpening(level, town);
         ItemStack took = ExileServices.stockpiles().takeFixed(level, min(level, town), max(level, town),
                 s -> EconomyData.commodityFor(s).filter(c -> c.id().equals(commodity)).isPresent(), count, false);
         StoreKeeping.moved(level, town, commodity, -took.getCount());
@@ -115,6 +120,7 @@ public final class TownStock {
 
     /** Returns how much of this stack did not fit. */
     public static ItemStack put(ServerLevel level, SettlementData.Town town, ItemStack stack, boolean simulate) {
+        if (!simulate) StoreKeeping.observeOpening(level, town);
         ItemStack rest = ExileServices.stockpiles().putFixed(level, min(level, town), max(level, town), stack.copy(), simulate);
         if (!simulate) StoreKeeping.moved(level, town, stack, stack.getCount() - rest.getCount());
         return rest;
