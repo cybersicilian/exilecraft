@@ -1,3 +1,5 @@
+import {launcherMetadata,packRelease} from "./releases.mjs";
+import {isPage} from "./page.mjs";
 import {download,publishNative} from "./downloads.mjs";
 import {serve,part,complete} from "./host.mjs";
 import {authorized,identity,secret} from "./friends.mjs";
@@ -76,7 +78,7 @@ async function upload(request, bucket) {
 }
 
 async function setChannel(request, bucket, key, paired) {
-  const {manifest, expected, host, expectedHost, versionId} = await parse(request);
+  const {manifest, expected, host, expectedHost, versionId, publicNotes} = await parse(request);
   if (!HASH.test(manifest) || !(expected === null || HASH.test(expected))) return response(400);
   if (!await bucket.head("manifests/" + manifest)) return response(404);
   const current = await bucket.get(key);
@@ -92,6 +94,7 @@ async function setChannel(request, bucket, key, paired) {
     next.previousHost=old.host ?? null;
   } else if (host || old.host) return response(409);
   else if (manifest===expected) return response(204);
+  next.site=await packRelease(bucket,key,old,current?.uploaded,next,publicNotes);
   const result = await bucket.put(key, JSON.stringify(next), {
     onlyIf: current ? {etagMatches:current.etag} : {etagDoesNotMatch:"*"}, storageClass:"Standard"
   });
@@ -115,8 +118,12 @@ export default {
     }
     if (publicHost) {
       const file=/^\/download\/([^/]+)$/.exec(url.pathname);
-      if (file || ["/","/download","/download/","/copy.js"].includes(url.pathname))
-        return download(request,env,null,file?.[1] ?? (url.pathname==="/copy.js"?"copy.js":""),await playerKey(env));
+      const path=url.pathname.slice(1).replace(/\/$/,"");
+      if (file && (isPage(file[1]) || file[1]==="copy.js")) return response(404);
+      if (file || ["","download","copy.js"].includes(path) || isPage(path)) {
+        const name=file?.[1] ?? (path==="download"?"":path);
+        return download(request,env,null,name,await playerKey(env));
+      }
     }
     const link=/^\/get\/([a-zA-Z0-9_-]{32})(?:\/([^/]*))?$/.exec(url.pathname);
     if (link) return download(request,env,link[1],link[2],await playerKey(env));
@@ -157,7 +164,8 @@ export default {
         const prior=await bucket.head(key);
         const old=prior?.customMetadata?.update;
         if (old && old!==update && Number(old.split(" ")[1])>=Number(fields[1])) return response(409);
-        const saved=await bucket.put(key,bytes,{sha256:id,storageClass:"Standard",customMetadata:{update},
+        const customMetadata=await launcherMetadata(bucket,prior,update,request.headers.get("X-Release-Notes"),digest);
+        const saved=await bucket.put(key,bytes,{sha256:id,storageClass:"Standard",customMetadata,
           onlyIf: prior ? {etagMatches:prior.etag} : {etagDoesNotMatch:"*"}});
         return response(saved ? 204 : 409);
       }

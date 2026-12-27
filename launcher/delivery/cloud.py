@@ -1,5 +1,6 @@
 """Operator entry point. Every live command checks Ian's pinned personal account first."""
 import argparse
+import base64
 from hashlib import sha256
 from io import BytesIO
 from pathlib import Path
@@ -175,6 +176,15 @@ def download_id(home):
     return value
 
 
+def launcher_notes(changes):
+    version=changes["version"]
+    entry=next((item for item in changes["entries"] if item["name"]=="Launcher "+version),None)
+    if not entry or not entry.get("items"):
+        raise ValueError("Add release notes for Launcher "+version+" to changes.json")
+    payload=dict(version=version,build=changes["build"],items=entry["items"])
+    return base64.b64encode(encode(payload)).decode("ascii")
+
+
 def share(pub,endpoint,home,file):
     if not 0<file.stat().st_size<=8<<20:
         raise ValueError("Expected a small player ZIP")
@@ -186,6 +196,7 @@ def share(pub,endpoint,home,file):
         binary=player.read("Exilecraft/Exilecraft.jar")
         with ZipFile(BytesIO(binary)) as jar:
             access=json.loads(jar.read("launcher-access.json"))
+            notes=launcher_notes(json.loads(jar.read("changes.json")))
     if (access!=json.loads((home/"launcher-access.json").read_text()) or
             access.get("endpoint")!=endpoint or access.get("mode")!="launcher" or
             access.get("read")!=(home/"launcher-read.key").read_text().strip()):
@@ -194,7 +205,7 @@ def share(pub,endpoint,home,file):
     checksum=sha256(raw).hexdigest()
     from signing import metadata
     signed=metadata(home,raw,binary)
-    pub.call("PUT","launcher/"+checksum,raw,headers={"X-Launcher-Update":signed})
+    pub.call("PUT","launcher/"+checksum,raw,headers={"X-Launcher-Update":signed,"X-Release-Notes":notes})
     with requests.Session() as anon:
         anon.trust_env=False
         result=anon.get(link,timeout=60,allow_redirects=False)
@@ -225,7 +236,7 @@ def deploy(pin,api,keys):
         raise PermissionError("The operator secret file must be private")
     with tempfile.TemporaryDirectory() as tmp:
         folder=Path(tmp)
-        for file in ("worker.mjs","friends.mjs","host.mjs","downloads.mjs"):
+        for file in ("worker.mjs","friends.mjs","host.mjs","downloads.mjs","releases.mjs","page.mjs"):
             shutil.copy(ROOT/file,folder/file)
         (folder/"wrangler.json").write_bytes(encode(config(pin,uuid)))
         bundle=keys.resolve()
@@ -254,6 +265,7 @@ def commands():
         if name=="publish":
             action.add_argument("file",type=Path)
             action.add_argument("label")
+            action.add_argument("--note",action="append",default=[],help="Public changelog item, repeatable")
     for name in ("add-java","add-microsoft","revoke-java","revoke-microsoft"):
         sub.add_parser(name).add_argument("value")
     return parser.parse_args()
@@ -322,6 +334,7 @@ def main():
             raise ValueError("Sharing requires launcher mode")
         return share(pub,endpoint,home,args.file)
     if args.verb=="publish":
+        pub.public_notes=args.note
         with ZipFile(args.file) as z:
             paired=args.channel=="nightly" and pin.get("server_channel")=="nightly"
             print(pub.publish(z,bundle(z,args.label),args.channel,paired=paired))

@@ -98,7 +98,7 @@ Prior alpha and server ZIP checks in 2026-12-27/break. Keep `refs/rescue/exilecr
 
 **2026-12-27 · [#3707](https://github.com/cybersicilian/exilecraft/issues/3707)** · [Contabo](server/README.md) fetched be4cc69ad377, rechecked at 13:36 MST and reopened on Java 1.21.1 at 13:42. Public status omits the running SHA. Previous pair a451986a24ee / 3791a699670c. Signed-in joins pending. Pod overflow uses safe hall floor locally. Run WakeArrivalGameTest (#3337). Stopped backup tested. QA 28d61da292c8 unbootable. Rollback simulated.
 
-**2026-12-27 · [#3706](https://github.com/cybersicilian/exilecraft/issues/3706)** · [mc.iancaltabiano.com](https://mc.iancaltabiano.com/) live. Verified downloads, signed updates, Nightly and [Java routing](launcher/delivery/DNS.md).
+**2026-12-27 · [#3706](https://github.com/cybersicilian/exilecraft/issues/3706)** · [Player site](https://mc.iancaltabiano.com/) has /downloads, /requirements, /wiki and /changelog. Keep /download for bookmarks. [Deploy](launcher/delivery/README.md) page.mjs with the Worker. GitHub Pages builds the [map](https://cybersicilian.github.io/exilecraft/advancements.html) and hubs from Ledger IDs.
 
 **2026-12-27 · [#3703](https://github.com/cybersicilian/exilecraft/issues/3703)** · [Launcher](launcher/README.md) 1.1.2 build 103 signed and live. Verified public ZIP, 1.1.1 and Apple silicon 1.1.0 upgrades, offline startup, cache repair and Nightly 0.1.0-alpha.20261227. Native wrappers unchanged. Release and prior signed ZIP retained in 2026-12-27/for/work/release. Roll forward with a higher build if needed. Include pack_version.py in future operator kits. No OS publisher signatures. Receiver offline.
 

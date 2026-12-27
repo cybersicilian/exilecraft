@@ -13,7 +13,8 @@ def rail(site: Site) -> str:
     a = lambda href, t, n=None: f'<a href="{href}">{esc(t)}{f"<span>{n}</span>" if n is not None else ""}</a>'
     top = w["guides"]
     loose = [g for g in top if not g.get("grp")]
-    out = ['<h4>Wiki</h4>', a("index.html", "Main page"), *(a(site.href(g["s"]), g["t"]) for g in loose[:4]),
+    out = ['<h4>Wiki</h4>', a("index.html", "Main page"), a("advancements.html", "Advancement map"),
+           *(a(site.href(g["s"]), g["t"]) for g in loose[:4]),
            '<h4>Browse</h4>', *(a(site.href(cat_slug(TYPE[k])), TYPE[k], cnt[k]) for k in BROWSE if cnt[k])]
     if loose[4:]:
         out += ['<h4>More guides</h4>', *(a(site.href(g["s"]), g["t"]) for g in loose[4:])]
@@ -40,7 +41,7 @@ def shell(title: str, body: str, rail_html: str, here: str, rev: str, desc: str 
 <button class="menu-btn" id="menu-btn" aria-label="Menu" aria-controls="rail">☰</button>
 <a class="brand" href="index.html"><canvas id="logo" width="16" height="16"></canvas><b>Starfall Wiki<small>Exilecraft</small></b></a>
 <form class="search" action="search.html" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
-<input id="q" name="q" type="search" placeholder="Search items, mobs, brews…  ( / )" autocomplete="off" aria-label="Search the wiki"><div class="sugg" id="sugg" hidden></div></form>
+<input id="q" name="q" type="search" placeholder="Search the wiki…  ( / )" autocomplete="off" aria-label="Search the wiki"><div class="sugg" id="sugg" hidden></div></form>
 <button class="theme-btn" id="theme-btn" type="button">Auto</button>
 </div></header>
 <div class="shell"><nav class="rail" id="rail" aria-label="Wiki">{rail_html}</nav>
@@ -199,12 +200,12 @@ def view_main(site: Site, n_recipes: int) -> str:
     return f"""<section class="hero"><canvas id="sky"></canvas><div><h1>Starfall Wiki</h1><p>{esc(m.get("tagline"))}. Every {every}, generated from the pack's own data and its design document.</p>
 <div class="stats">{stats}</div></div></section>
 <div class="mp"><div class="col">
-<section class="box"><h2>The ladder</h2><div class="in"><div class="ladder">{ladder}</div><p class="meta">Act 8, the Ender Dragon, starts Hardmode: the Second Starfall.</p></div></section>
+<section class="box"><h2>The ladder</h2><div class="in"><p><a href="advancements.html">Advancement map →</a></p><div class="ladder">{ladder}</div><p class="meta">Act 8, the Ender Dragon, starts Hardmode: the Second Starfall.</p></div></section>
 <section class="box"><h2>Browse</h2><div class="in"><div class="tiles">{tiles}</div></div></section>
 <section class="box"><h2>Bosses</h2><div class="in"><table class="wt list"><thead><tr><th>Boss</th><th class="num">Act</th></tr></thead><tbody>{boss_rows}</tbody></table></div></section>
 </div><div class="col">
 <section class="box"><h2>Guides</h2><div class="in guides">{guides}</div></section>{quote_box}
-<section class="box"><h2>About this wiki</h2><div class="in meta"><p>Every page regenerates from the repository whenever content changes, so it never drifts from the game. Planned content comes from the <a href="{esc(m.get("design_doc"))}" rel="noopener">design document</a>; the long-form version is <a href="{esc(m.get("compendium"))}" rel="noopener">The Artificer's Compendium</a>; art is reviewed in the <a href="{esc(m.get("gallery"))}" rel="noopener">Art Gallery</a>.</p>
+<section class="box"><h2>About this wiki</h2><div class="in meta"><p>The wiki follows the source code. Some changes may be newer than your installed pack. Planned content comes from the <a href="{esc(m.get("design_doc"))}" rel="noopener">design document</a>; the long-form version is <a href="{esc(m.get("compendium"))}" rel="noopener">The Artificer's Compendium</a>; art is reviewed in the <a href="{esc(m.get("gallery"))}" rel="noopener">Art Gallery</a>.</p>
 <p>{built} {ledger}</p><p><a href="all.html">All categories</a> · {site.link(cat_slug("Pages without a sprite"), "Pages without a sprite")} · {site.link(cat_slug("Planned (design document)"), "Planned content")}</p></div></section>
 </div></div>"""
 

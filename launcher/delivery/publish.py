@@ -93,7 +93,37 @@ def bundle(z, label):
     return Bundle(body, objects)
 
 
+def pack_changes(target, previous):
+    """Public, aggregate file counts only. Never publish labels, paths or URLs."""
+    def files(data):
+        entries={row["path"]:row["hashes"]["sha512"] for row in data["files"]}
+        entries.update({path:digest for path,digest,_ in data["overrides"]})
+        return entries
+    after=files(target)
+    if previous is None:
+        return [f"First release with {len(after):,} pack files."]
+    before=files(previous)
+    notes=[]
+    for action,paths in (("Added",after.keys()-before.keys()),
+                         ("Updated",{p for p in after.keys() & before.keys() if before[p]!=after[p]}),
+                         ("Removed",before.keys()-after.keys())):
+        if not paths:
+            continue
+        counts={}
+        for path in paths:
+            folder=path.partition("/")[0]
+            kind={"mods":"mod","resourcepacks":"resource pack","shaderpacks":"shader pack",
+                  "config":"configuration file","defaultconfigs":"configuration file",
+                  "moonlight-global-datapacks":"data pack file"}.get(folder,"other file")
+            counts[kind]=counts.get(kind,0)+1
+        groups=[f"{n:,} {kind}"+("s" if n!=1 else "") for kind,n in sorted(counts.items())]
+        notes.append(action+" "+", ".join(groups)+".")
+    return notes or ["The client files are unchanged."]
+
+
 class Publisher:
+    public_notes=()
+
     def __init__(self, endpoint, token, ca=True):
         self.endpoint = endpoint + "/v1/"
         self.session = requests.Session()
@@ -164,7 +194,15 @@ class Publisher:
             raise ValueError("Bad manifest readback")
         change=dict(manifest=digest,expected=expected)
         # Derive from the target on every switch, including promotion and rollback.
-        version = json.loads(raw).get("versionId")
+        target=json.loads(raw)
+        version=target.get("versionId")
+        previous=None
+        if expected:
+            previous=target if digest==expected else json.loads(self.call("GET","manifests/"+expected))
+        change["publicNotes"]=list(self.public_notes)+pack_changes(target,previous)
+        if (len(change["publicNotes"])>20 or len(encode(change["publicNotes"]))>4500 or
+                any(not item.strip() or len(item)>1000 for item in change["publicNotes"])):
+            raise ValueError("Shorten the public changelog")
         if version is not None:
             change["versionId"] = version
         if host:

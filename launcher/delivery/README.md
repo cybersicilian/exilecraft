@@ -36,6 +36,40 @@ java -jar dist/player/Exilecraft.jar --check
 
 Use the player ZIP for signed updates and portable installs. Distribute the native download page below for Mac and Windows. Do not put the operator directory in the ZIP. To invalidate all copies, move launcher-read.key to an operator-only backup, deploy again, rebuild and distribute a fresh JAR. To suspend all downloads immediately deploy locked mode. Downloaded files remain on player machines.
 
+## Player website
+
+The [home page](https://mc.iancaltabiano.com/) combines four bookmarkable pages.
+Share [/downloads](https://mc.iancaltabiano.com/downloads) for installers and setup,
+[/requirements](https://mc.iancaltabiano.com/requirements) for compatibility,
+[/wiki](https://mc.iancaltabiano.com/wiki) for the advancement map, guides and search,
+or [/changelog](https://mc.iancaltabiano.com/changelog) for release notes.
+The singular `/download` remains the overview so existing bookmarks and fragments work.
+Files stay under `/download/`. Invitation pages keep their own path prefix and omit
+the public server. Both use a no-referrer policy for links and wiki searches.
+
+Edit the page layout in `page.mjs` and the release display in `releases.mjs`.
+Use the current `cloud.py` to deploy both modules together. The Starfall Wiki
+publishes separately through the repository’s GitHub Pages workflow.
+
+## Automatic website releases
+
+The download page reads the published channel pointers and signed ZIP metadata on each visit.
+Use the current operator kit. No separate website deployment is needed for a release.
+
+- `share` reads the matching `Launcher <version>` entry in the packaged JAR’s `changes.json`.
+  Only its player-facing items, version and build go to the website. The ZIP's conditional
+  replacement also selects its release history. Native wrappers use the same signed update.
+- `publish` compares the target and previous client manifests. The website displays
+  added, changed and removed file counts by category. For gameplay highlights append
+  `--note "Builders now accept smaller orders."` to the existing publish command.
+  Repeat for more public items. The private release label, file paths and hashes stay off the page.
+- Each successful channel switch records the release with the new pointer. Retrying the same
+  publication leaves the history unchanged. Rollback selects the prior version and its notes.
+  Each channel and the launcher retain up to ten entries on the page. Dates use UTC.
+
+Check `/changelog` against the release receipt. The local `test_delivery.py`
+exercises launcher replacement, promotion, rollback, rejected writes and older publishers.
+
 ## Included multiplayer server
 
 Keep server-address.txt beside the private launcher-access.json for this group.
