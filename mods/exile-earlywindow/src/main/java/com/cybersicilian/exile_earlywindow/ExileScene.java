@@ -22,7 +22,7 @@ import org.slf4j.LoggerFactory;
  * What the startup window shows: the night-camp backdrop, the Exilecraft logo animating through the tech ladder, and
  * under it NeoForge's progress as brass-framed bars, each labelled with the step it counts. A bar's fill takes the
  * colours of the era the logo is in, so the bars change material with the letters. Memory in use sits small in the
- * bottom-right corner, the game and loader versions in the bottom-left. Before the first bar exists, the newest
+ * bottom-right corner, the pack, game and loader versions in the bottom-left. Before the first bar exists, the newest
  * loader message stands where the bars will be.
  *
  * <p>Laid out on the window's logical 854 x 480 grid ({@link #u}), the stock window's own, which NeoForge scales to
@@ -47,6 +47,7 @@ final class ExileScene {
     private long discoverySince;
     private int discoveryIndex = -1;
     private final Text text;
+    private final String pack = PackLabel.load(FMLPaths.GAMEDIR.get());
     private final String versions;
     private final LogoAnimation logo;
     private Texture backdrop;
@@ -206,7 +207,7 @@ final class ExileScene {
         int centre = ctx.scaledWidth() / 2;
         int width = ctx.scaledWidth() - u(ctx, 48);
         int top = u(ctx, 364);
-        int bottom = ctx.scaledHeight() - u(ctx, 26) - text.height();
+        int bottom = ctx.scaledHeight() - u(ctx, 20) - 2 * text.height();
         String clue = discoveries.get(discoveryIndex);
         int split = text.width(clue) <= width ? -1 : clue.lastIndexOf(' ', clue.length() / 2);
         int h = split < 0 ? text.height() : 2 * text.height() + u(ctx, 3);
@@ -226,7 +227,6 @@ final class ExileScene {
         discovery(bb, ctx, fade);
         int margin = u(ctx, 10);
         int base = ctx.scaledHeight() - margin;
-        text.draw(bb, ctx, margin, base - text.height(), versions, DIM, fade.of(200));
 
         Runtime rt = Runtime.getRuntime();
         long used = rt.totalMemory() - rt.freeMemory();
@@ -235,6 +235,11 @@ final class ExileScene {
         String label = String.format("Memory %.1f / %.1f GB", used / (double) GB, max / (double) GB);
         int gaugeW = u(ctx, 120);
         int right = ctx.scaledWidth() - margin;
+        int leftWidth = right - Math.max(gaugeW, text.width(label)) - 2 * margin;
+        int row = base - text.height();
+        text.draw(bb, ctx, margin, row, text.fit(versions, leftWidth), DIM, fade.of(200));
+        text.draw(bb, ctx, margin, row - text.height() - u(ctx, 3), text.fit(pack, leftWidth), PARCHMENT, fade.of(245));
+
         int gaugeTop = base - u(ctx, 4);
         text.draw(bb, ctx, right - text.width(label), gaugeTop - text.height() - u(ctx, 3), label, DIM, fade.of(200));
         LogoAnimation.Era era = era();

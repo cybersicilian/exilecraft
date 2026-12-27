@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 16:54 MST, by codex-mcp-client: Clarified #3709 whole-system target, recorded the private title-only result and a matched-workload validation protocol in docs/memory-budget.md. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 16:57 MST, by codex-mcp-client: Pack version on startup, loading overlay and title screen (#3722). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -81,6 +81,8 @@ Further work and its latest recorded status are in the [2026-12-20 status archiv
 Additional current work is recorded in [the current state archive](docs/handoff/current-state-archive.md).
 
 ## Current state
+
+**2026-12-27 · [#3722](https://github.com/cybersicilian/exilecraft/issues/3722)** · Pack version above the startup and title footers and below the loading tip. Five launcher receipts and direct imports checked offline. Rebuild exile-earlywindow and check all three labels against the installed .6 version.
 
 **2026-12-27 · [Launcher offload and pack-only updates](launcher/README.md#play) · [#3722](https://github.com/cybersicilian/exilecraft/issues/3722)** · After install, retain active, migration source, known-good and pinned instances. Older managed builds keep all unique files and recover verified shared JARs offline with Restore. On copies of .3/.4/.5, 436 duplicate JARs offloaded, all 445 restored exactly. Pack pins and update guards cover NeoForge, DH and individual mod prompts. Launcher and config tests passed. Release owner checks startup and join in the combined .6 build.
 
@@ -338,11 +340,12 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-27 16:57 MST** · codex-mcp-client · `h-dcad0a` — Pack version on startup, loading overlay and title screen (#3722). **Next:** Nightly .6 owner to rebuild exile-earlywindow and check the three labels in game.
 - **2026-12-27 16:55 MST** · codex-mcp-client · `h-a414a9` — Dry Leather #3719 reinforces Travelers’ gear and makes pack panels, saddles and accessories. **Next:** Run PartBuilderByHandGameTest and inspect armor and loom recipes at the next build. **Issues:** opened #3724.
 - **2026-12-27 16:55 MST** · codex-mcp-client · `h-39123d` — Sprite checks at export and .6 publish (#3722). **Next:** Verify .6 final archive.
 - **2026-12-27 16:54 MST** · codex-mcp-client · `h-36367e` — Clarified #3709 whole-system target, recorded the private title-only result and a matched-workload validation protocol in docs/memory-budget.md. **Next:** Owner h-580711 continues candidate measurements; verify paired join, useful play and rejoin and actual 8 GB Windows system headroom before claiming support.
-- **2026-12-27 16:50 MST** · codex-mcp-client · `h-7d7e08` — Landed the rift, smith, coupling, last order and Delve checks at 9380797735, then updated progression at 8c06a6bf43. **Next:** Nightly .6 owner h-b90e50 has both pins on c-4b4446.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-27 16:50 MST** · codex-mcp-client · `h-7d7e08` — Landed the rift, smith, coupling, last order and Delve checks at 9380797735, then updated progression at 8c06a6bf43. **Next:** Nightly .6 owner h-b90e50 has both pins on c-4b4446.
 - **2026-12-27 16:45 MST** · codex-mcp-client · `h-93cfc9` — Demon Altar #3712: four chalices, sacrifices, two deeper foundations, channeled Resonance rites, animation and UI. **Next:** #3722 combined build owner to include Heartblood on main, check GameTest with Frontier + Iron’s, multiplayer, rejoin and VFX.
 - **2026-12-27 16:43 MST** · codex-mcp-client · `h-c978e5` — Act 6 holograms can order MineTorio construction drones empty-handed. **Next:** Release owner h-b90e50 handles combined .6 build (#3722).
 - **2026-12-27 16:42 MST** · codex-mcp-client · `h-3e47bd` — 41 stand-ins replaced, 497 heirloom layers shipped in local JARs (#3285). **Next:** Nightly .6 owner picks up main (#3722).

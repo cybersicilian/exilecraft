@@ -43,6 +43,7 @@ if [ -n "${EVERYCOMP_CLIENT_SNAPSHOT:-}" ]; then
   python3 "$ROOT/pack/tools/everycompat-cache.py" seed "$EVERYCOMP_CLIENT_SNAPSHOT" "$GAME" --side client
 fi
 
+python3 "$ROOT/launcher/delivery/pack_version.py" "$ROOT/pack/pack.toml" "$GAME"
 REV=$(git -C "$ROOT" rev-parse --short HEAD)
 echo "Installed from $REV on $STAMP" > "$GAME/VERSION.txt"
 cat "$GAME/VERSION.txt"
