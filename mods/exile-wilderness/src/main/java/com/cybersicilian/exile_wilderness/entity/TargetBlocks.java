@@ -30,4 +30,3 @@ public final class TargetBlocks {
         return false;
     }
 }
-
