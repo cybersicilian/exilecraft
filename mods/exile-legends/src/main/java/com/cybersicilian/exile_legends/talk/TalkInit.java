@@ -13,7 +13,10 @@ public final class TalkInit {
     private TalkInit() {}
 
     public static void init(IEventBus modBus) {
-        NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(TalkBook.INSTANCE));
+        NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> {
+            e.addListener(TalkBook.INSTANCE);
+            e.addListener(LocalSpeech.INSTANCE);
+        });
         com.cybersicilian.exile_commons.world.TownTopics.register(TalkActions.IN_BOX);
         com.cybersicilian.exile_core.ask.Asks.register(TalkInit::reeve);
     }

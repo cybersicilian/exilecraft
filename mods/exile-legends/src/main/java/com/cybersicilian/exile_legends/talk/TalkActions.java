@@ -141,13 +141,21 @@ public final class TalkActions {
         }
 
         @Override
-        public boolean handles(String option) { return option.startsWith(BOX); }
+        public boolean handles(String option) { return option.startsWith(BOX) || NeighbourTalk.handles(option); }
 
         @Override
         public Optional<Component> answer(ServerPlayer player, TownspersonEntity e, String option) {
+            if (NeighbourTalk.handles(option)) return NeighbourTalk.answer(player, e, option);
             List<Component> said = new ArrayList<>();
-            ctx(player, e, said::add).ifPresent(c -> run(c, option.substring(BOX.length())));
+            ctx(player, e, said::add).filter(c -> !c.folk().refuses(Characters.id(player), c.day()))
+                    .ifPresent(c -> run(c, option.substring(BOX.length())));
             return said.isEmpty() ? Optional.empty() : Optional.of(said.get(said.size() - 1));
+        }
+
+        @Override
+        public Optional<List<Talk.Option>> follow(ServerPlayer player, TownspersonEntity e, String option) {
+            if ((BOX + "town").equals(option)) return NeighbourTalk.open(player, e);
+            return NeighbourTalk.handles(option) ? NeighbourTalk.follow(player) : Optional.empty();
         }
     };
     private static final String BOX = "legends.";
@@ -178,6 +186,10 @@ public final class TalkActions {
 
     /** The town's worst need, averaged over its people, in the same words as a person's own complaint. */
     private static void town(Ctx c) {
+        c.voice().accept(townReport(c));
+    }
+
+    static Component townReport(Ctx c) {
         String[] names = {"food", "home", "work", "safety", "community"};
         double[] sum = new double[5];
         for (Townsperson p : c.town().people) {
@@ -193,7 +205,7 @@ public final class TalkActions {
                 c.player().getRandom()).ifPresent(lack -> said.append(" ").append(lack));
         // The season's work where the town stands, and how far its stores would carry it (#2241).
         SeasonTalk.season(c.town(), DailyTick.goods).ifPresent(season -> said.append(" ").append(season));
-        c.voice().accept(said);
+        return said;
     }
 
     private static void work(Ctx c) {

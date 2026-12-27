@@ -1,0 +1,253 @@
+{
+  "start": "start",
+  "keys": "exile_legends.neighbours.road_0.",
+  "nodes": {
+    "start": {
+      "line": [
+        {
+          "line": ".route_awake",
+          "unless": [
+            "earned:exile_core:landfall/route_awake"
+          ]
+        },
+        {
+          "line": ".route_hands",
+          "unless": [
+            "earned:exile_core:landfall/route_hands"
+          ]
+        },
+        {
+          "line": ".route_edge",
+          "unless": [
+            "earned:exile_core:landfall/route_edge"
+          ]
+        },
+        {
+          "line": ".route_stump",
+          "unless": [
+            "earned:exile_core:landfall/route_stump"
+          ]
+        },
+        {
+          "line": ".route_cordage",
+          "unless": [
+            "earned:exile_core:landfall/route_cordage"
+          ]
+        },
+        {
+          "line": ".route_first_tool",
+          "unless": [
+            "earned:exile_core:landfall/route_first_tool"
+          ]
+        },
+        {
+          "line": ".route_fire",
+          "unless": [
+            "earned:exile_core:landfall/route_fire"
+          ]
+        },
+        {
+          "line": ".route_night",
+          "unless": [
+            "earned:exile_core:landfall/route_night"
+          ]
+        },
+        {
+          "line": ".route_keep",
+          "unless": [
+            "earned:exile_core:landfall/route_keep"
+          ]
+        },
+        {
+          "line": ".route_food",
+          "unless": [
+            "earned:exile_core:landfall/route_food"
+          ]
+        },
+        {
+          "line": ".route_eat",
+          "unless": [
+            "earned:exile_core:landfall/route_eat"
+          ]
+        },
+        {
+          "line": ".route_leather",
+          "unless": [
+            "earned:exile_core:landfall/route_leather"
+          ]
+        },
+        {
+          "line": ".route_inlay",
+          "unless": [
+            "earned:exile_core:landfall/route_inlay"
+          ]
+        },
+        {
+          "line": ".route_home",
+          "unless": [
+            "earned:exile_core:landfall/route_home"
+          ]
+        },
+        {
+          "line": ".route_sow",
+          "unless": [
+            "earned:exile_core:landfall/route_sow"
+          ]
+        },
+        {
+          "line": ".route_charcoal",
+          "unless": [
+            "earned:exile_core:landfall/route_charcoal"
+          ]
+        },
+        {
+          "line": ".route_clay",
+          "unless": [
+            "earned:exile_core:landfall/route_clay"
+          ]
+        },
+        {
+          "line": ".route_find_copper",
+          "unless": [
+            "earned:exile_core:landfall/route_find_copper"
+          ]
+        },
+        {
+          "line": ".route_smelt_copper",
+          "unless": [
+            "earned:exile_core:landfall/route_smelt_copper"
+          ]
+        },
+        {
+          "line": ".route_cast_part",
+          "unless": [
+            "earned:exile_core:landfall/route_cast_part"
+          ]
+        },
+        {
+          "line": ".route_bellows",
+          "unless": [
+            "earned:exile_core:landfall/route_bellows"
+          ]
+        },
+        {
+          "line": ".route_gear_up",
+          "unless": [
+            "earned:exile_core:landfall/route_gear_up"
+          ]
+        },
+        {
+          "line": ".route_alloy",
+          "unless": [
+            "earned:exile_core:landfall/route_alloy"
+          ]
+        },
+        {
+          "line": ".route_wheel",
+          "unless": [
+            "earned:exile_core:landfall/route_wheel"
+          ]
+        },
+        {
+          "line": ".route_flour",
+          "unless": [
+            "earned:exile_core:landfall/route_flour"
+          ]
+        },
+        ".complete"
+      ],
+      "answers": [
+        {
+          "label": ".ask_topic_1",
+          "to": "topic_1"
+        },
+        {
+          "label": ".ask_topic_2",
+          "to": "topic_2"
+        },
+        {
+          "label": ".ask_topic_3",
+          "to": "topic_3"
+        },
+        {
+          "label": ".ask_topic_4",
+          "to": "topic_4"
+        },
+        {
+          "label": ".ask_topic_5",
+          "to": "topic_5"
+        }
+      ]
+    },
+    "topic_1": {
+      "line": ".topic_1",
+      "answers": [
+        {
+          "label": ".ask_more_1",
+          "to": "more_1"
+        }
+      ],
+      "answers_from": "start"
+    },
+    "more_1": {
+      "line": ".more_1",
+      "answers_from": "start"
+    },
+    "topic_2": {
+      "line": ".topic_2",
+      "answers": [
+        {
+          "label": ".ask_more_2",
+          "to": "more_2"
+        }
+      ],
+      "answers_from": "start"
+    },
+    "more_2": {
+      "line": ".more_2",
+      "answers_from": "start"
+    },
+    "topic_3": {
+      "line": ".topic_3",
+      "answers": [
+        {
+          "label": ".ask_more_3",
+          "to": "more_3"
+        }
+      ],
+      "answers_from": "start"
+    },
+    "more_3": {
+      "line": ".more_3",
+      "answers_from": "start"
+    },
+    "topic_4": {
+      "line": ".topic_4",
+      "answers": [
+        {
+          "label": ".ask_more_4",
+          "to": "more_4"
+        }
+      ],
+      "answers_from": "start"
+    },
+    "more_4": {
+      "line": ".more_4",
+      "answers_from": "start"
+    },
+    "topic_5": {
+      "line": ".topic_5",
+      "answers": [
+        {
+          "label": ".ask_more_5",
+          "to": "more_5"
+        }
+      ],
+      "answers_from": "start"
+    },
+    "more_5": {
+      "line": ".more_5",
+      "answers_from": "start"
+    }
+  }
+}

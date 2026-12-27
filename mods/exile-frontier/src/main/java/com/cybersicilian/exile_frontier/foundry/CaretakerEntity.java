@@ -1,9 +1,11 @@
 package com.cybersicilian.exile_frontier.foundry;
 
 import com.cybersicilian.exile_core.character.Characters;
+import com.cybersicilian.exile_core.character.Homes;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Dialogues;
 import com.cybersicilian.exile_core.cue.Talker;
+import com.cybersicilian.exile_core.progress.Progress;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import java.util.EnumSet;
 import java.util.List;
@@ -157,10 +159,21 @@ public class CaretakerEntity extends PathfinderMob implements Talker, Dialogues.
     /**
      * {@code returned}: this character has died and woken again; {@code many}: it has, often; {@code flag:<name>}: the
      * world flag is set (a boss's fall, {@code flag:boss/tolling_ring}; wake/BossLadder), so its "what is left" line
-     * points at the next rung still standing; {@code resonium}: holding Resonium for the first time.
+     * points at the next rung still standing. {@code earned:} reads the listener's own route, even when the
+     * world has gone on ahead. {@code home} and {@code local_home} read only their own recorded birthplace.
+     * {@code resonium}: holding Resonium for the first time.
      */
     @Override
     public boolean fact(ServerPlayer player, String name) {
+        if (name.startsWith("earned:")) {
+            ResourceLocation id = ResourceLocation.tryParse(name.substring("earned:".length()));
+            return id != null && Progress.has(player, id);
+        }
+        if ("home".equals(name) || "local_home".equals(name)) {
+            var home = Homes.of(player.server, Characters.id(player));
+            return home.isPresent() && ("home".equals(name)
+                    || home.get().dimension().equals(player.level().dimension().location().toString()));
+        }
         if (name.startsWith("flag:")) return FoundryData.get(player.getServer()).hasFlag(name.substring("flag:".length()));
         if ("resonium".equals(name)) return !hasSeenResonium(player) && holdingResonium(player);
         int iteration = iteration(player);
@@ -205,7 +218,15 @@ public class CaretakerEntity extends PathfinderMob implements Talker, Dialogues.
 
     @Override
     public Object arg(ServerPlayer player, String name) {
-        return "iteration".equals(name) ? iteration(player) : name;
+        if ("iteration".equals(name)) return iteration(player);
+        var home = Homes.of(player.server, Characters.id(player));
+        if (home.isEmpty()) return name;
+        return switch (name) {
+            case "home" -> home.get().name();
+            case "home_x" -> home.get().x();
+            case "home_z" -> home.get().z();
+            default -> name;
+        };
     }
 
     @Override

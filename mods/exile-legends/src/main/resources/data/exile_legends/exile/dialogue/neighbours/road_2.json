@@ -1,0 +1,259 @@
+{
+  "start": "start",
+  "keys": "exile_legends.neighbours.road_2.",
+  "nodes": {
+    "start": {
+      "line": [
+        {
+          "line": ".route_bellbronze",
+          "unless": [
+            "earned:exile_frontier:shards_and_steam/route_bellbronze"
+          ]
+        },
+        {
+          "line": ".route_precision",
+          "unless": [
+            "earned:exile_frontier:shards_and_steam/route_precision"
+          ]
+        },
+        {
+          "line": ".route_cupel",
+          "unless": [
+            "earned:exile_frontier:shards_and_steam/route_cupel"
+          ]
+        },
+        {
+          "line": ".route_grey",
+          "unless": [
+            "earned:exile_frontier:shards_and_steam/route_grey"
+          ]
+        },
+        {
+          "line": ".route_alloys",
+          "unless": [
+            "earned:exile_frontier:shards_and_steam/route_alloys"
+          ]
+        },
+        {
+          "line": ".route_boiler",
+          "unless": [
+            "earned:exile_frontier:shards_and_steam/route_boiler"
+          ]
+        },
+        {
+          "line": ".route_steam",
+          "unless": [
+            "earned:exile_frontier:shards_and_steam/route_steam"
+          ]
+        },
+        {
+          "line": ".route_battery",
+          "unless": [
+            "earned:exile_frontier:shards_and_steam/route_battery"
+          ]
+        },
+        {
+          "line": ".route_arm",
+          "unless": [
+            "earned:exile_frontier:shards_and_steam/route_arm"
+          ]
+        },
+        {
+          "line": ".route_ejector",
+          "unless": [
+            "earned:exile_frontier:shards_and_steam/route_ejector"
+          ]
+        },
+        {
+          "line": ".route_crafter",
+          "unless": [
+            "earned:exile_frontier:shards_and_steam/route_crafter"
+          ]
+        },
+        {
+          "line": ".route_crush",
+          "unless": [
+            "earned:exile_frontier:shards_and_steam/route_crush"
+          ]
+        },
+        {
+          "line": ".route_backpack",
+          "unless": [
+            "earned:exile_frontier:shards_and_steam/route_backpack"
+          ]
+        },
+        {
+          "line": ".route_mercury",
+          "unless": [
+            "earned:exile_frontier:shards_and_steam/route_mercury"
+          ]
+        },
+        {
+          "line": ".route_tome",
+          "unless": [
+            "earned:exile_frontier:shards_and_steam/route_tome"
+          ]
+        },
+        {
+          "line": ".route_ward",
+          "unless": [
+            "earned:exile_frontier:shards_and_steam/route_ward"
+          ]
+        },
+        {
+          "line": ".route_ranged",
+          "unless": [
+            "earned:exile_frontier:shards_and_steam/route_ranged"
+          ]
+        },
+        {
+          "line": ".route_corundum",
+          "unless": [
+            "earned:exile_frontier:shards_and_steam/route_corundum"
+          ]
+        },
+        {
+          "line": ".route_cave_map",
+          "unless": [
+            "earned:exile_frontier:shards_and_steam/route_cave_map"
+          ]
+        },
+        {
+          "line": ".route_cave",
+          "unless": [
+            "earned:exile_frontier:shards_and_steam/route_cave"
+          ]
+        },
+        {
+          "line": ".route_conduit",
+          "unless": [
+            "earned:exile_frontier:shards_and_steam/route_conduit"
+          ]
+        },
+        {
+          "line": ".route_feast",
+          "unless": [
+            "earned:exile_frontier:shards_and_steam/route_feast"
+          ]
+        },
+        {
+          "line": ".route_raid",
+          "unless": [
+            "earned:exile_frontier:shards_and_steam/route_raid"
+          ]
+        },
+        {
+          "line": ".route_dissonance",
+          "unless": [
+            "earned:exile_frontier:shards_and_steam/route_dissonance"
+          ]
+        },
+        {
+          "line": ".route_hearts",
+          "unless": [
+            "earned:exile_frontier:shards_and_steam/route_hearts"
+          ]
+        },
+        {
+          "line": ".route_matriarch",
+          "unless": [
+            "earned:exile_frontier:shards_and_steam/route_matriarch"
+          ]
+        },
+        ".complete"
+      ],
+      "answers": [
+        {
+          "label": ".ask_topic_1",
+          "to": "topic_1"
+        },
+        {
+          "label": ".ask_topic_2",
+          "to": "topic_2"
+        },
+        {
+          "label": ".ask_topic_3",
+          "to": "topic_3"
+        },
+        {
+          "label": ".ask_topic_4",
+          "to": "topic_4"
+        },
+        {
+          "label": ".ask_topic_5",
+          "to": "topic_5"
+        }
+      ]
+    },
+    "topic_1": {
+      "line": ".topic_1",
+      "answers": [
+        {
+          "label": ".ask_more_1",
+          "to": "more_1"
+        }
+      ],
+      "answers_from": "start"
+    },
+    "more_1": {
+      "line": ".more_1",
+      "answers_from": "start"
+    },
+    "topic_2": {
+      "line": ".topic_2",
+      "answers": [
+        {
+          "label": ".ask_more_2",
+          "to": "more_2"
+        }
+      ],
+      "answers_from": "start"
+    },
+    "more_2": {
+      "line": ".more_2",
+      "answers_from": "start"
+    },
+    "topic_3": {
+      "line": ".topic_3",
+      "answers": [
+        {
+          "label": ".ask_more_3",
+          "to": "more_3"
+        }
+      ],
+      "answers_from": "start"
+    },
+    "more_3": {
+      "line": ".more_3",
+      "answers_from": "start"
+    },
+    "topic_4": {
+      "line": ".topic_4",
+      "answers": [
+        {
+          "label": ".ask_more_4",
+          "to": "more_4"
+        }
+      ],
+      "answers_from": "start"
+    },
+    "more_4": {
+      "line": ".more_4",
+      "answers_from": "start"
+    },
+    "topic_5": {
+      "line": ".topic_5",
+      "answers": [
+        {
+          "label": ".ask_more_5",
+          "to": "more_5"
+        }
+      ],
+      "answers_from": "start"
+    },
+    "more_5": {
+      "line": ".more_5",
+      "answers_from": "start"
+    }
+  }
+}

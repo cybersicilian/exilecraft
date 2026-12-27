@@ -144,6 +144,17 @@ public final class Dialogues {
         return t == null ? Optional.empty() : t.show(node, facts(player, tree, host)).map(s -> s.line().key());
     }
 
+    /** Embed an action-free conversation in another menu. The host supplies its own Back and one-use answer ids.
+     * A missing tree, gated node or node with side effects leaves the outer conversation and memory untouched. */
+    public static Optional<DialogueTree.Shown> visit(ServerPlayer player, ResourceLocation id, String node, Host host) {
+        DialogueTree t = Table.INSTANCE.trees.get(id);
+        if (t == null) return Optional.empty();
+        Optional<DialogueTree.Shown> shown = t.show(node, facts(player, id, host))
+                .filter(s -> s.actions().isEmpty() && s.line().args().isEmpty());
+        shown.ifPresent(s -> heard(player, id, node));
+        return shown;
+    }
+
     private static boolean show(ServerPlayer player, Entity speaker, ResourceLocation id, DialogueTree t, String node,
             Host host) {
         Optional<DialogueTree.Shown> shown = t.show(node, facts(player, id, host));
