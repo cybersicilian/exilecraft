@@ -96,7 +96,7 @@ Prior alpha and server ZIP checks in 2026-12-27/break. Keep `refs/rescue/exilecr
 
 **2026-12-27 · [#3702](https://github.com/cybersicilian/exilecraft/issues/3702) · [Guide](http://exo/office/o-c1b2032003f6) · [NPCs](http://exo/office/o-769f42c51b43).** aefaf894a4 in alpha 44f91ba79 adds 465 replies, 99 personal hints, 36 lessons, town growth advice, reserves and paid deliveries. [Checks](docs/dialogue/neighbours.md) passed including 5 GameTests. Two-player Survival remains open.
 
-**2026-12-27 · [#3707](https://github.com/cybersicilian/exilecraft/issues/3707)** · [Contabo](server/README.md) Nightly points at 519f4b07aedc. Waiting for idle promotion. Previous be4cc69ad377. [#3708](https://github.com/cybersicilian/exilecraft/issues/3708). Pod overflow uses safe hall floor locally. Run WakeArrivalGameTest (#3337). Stopped backup tested. QA 28d61da292c8 unbootable. Rollback simulated.
+**2026-12-27 · [#3707](https://github.com/cybersicilian/exilecraft/issues/3707)** · [Contabo](server/README.md) fetched 519f4b07aedc at 14:30 MST, reconfirmed at 14:31 and reopened 14:36 on Java 1.21.1. Live SHA not in status. Previous be4cc69ad377. [#3708](https://github.com/cybersicilian/exilecraft/issues/3708). Pod overflow uses safe hall floor locally. Run WakeArrivalGameTest (#3337). Stopped backup tested. QA 28d61da292c8 unbootable. Rollback simulated.
 
 **2026-12-27 · [#3706](https://github.com/cybersicilian/exilecraft/issues/3706)** · [Player site](https://mc.iancaltabiano.com/) has /downloads, /requirements, /wiki and /changelog. Keep /download for bookmarks. [Deploy](launcher/delivery/README.md) page.mjs with the Worker. GitHub Pages builds the [map](https://cybersicilian.github.io/exilecraft/advancements.html) and hubs from Ledger IDs.
 
@@ -214,7 +214,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Open work
 
-- [#3708](https://github.com/cybersicilian/exilecraft/issues/3708) · .2 failed on a 2,272,320-byte frame. .3 splits the reproduction in three with exact reassembly. Verify live entry twice through Exilecraft. h-7ac9c8 owns the check.
+- [#3708](https://github.com/cybersicilian/exilecraft/issues/3708) · .3 fixes .2 framing in both directions in tests. Live status returned 0/8. Awaiting signed-in entry and rejoin via the Exilecraft launcher. See 2026-12-27/ple/work/fix.
 
 - [#3700](https://github.com/cybersicilian/exilecraft/issues/3700) · Check alternate opening routes in the [Survival guide](http://exo/office/o-fe5ba64ffd76) with two players.
 
