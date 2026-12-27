@@ -133,7 +133,9 @@ public final class CraftingRegistry {
             SERIALIZERS.register("tool_shapeless", ToolShapelessRecipe.Serializer::new);
 
     public static void init(IEventBus modBus) {
-        com.cybersicilian.exile_core.multiblock.form.FormBehaviours.register(HeartbloodCircle.ID, new HeartbloodCircle());
+        var circle = new HeartbloodCircle();
+        com.cybersicilian.exile_core.multiblock.form.FormBehaviours.register(HeartbloodCircle.ID, circle);
+        NeoForge.EVENT_BUS.register(circle);
         // patterns up to the biggest grid: vanilla's own 3x3 menus still match only what fits them
         ShapedRecipePattern.setCraftingSize(GridShapedRecipe.MAX, GridShapedRecipe.MAX);
         SERIALIZERS.register(modBus);

@@ -36,8 +36,9 @@ log on a row of three cobblestones. Strike with any forming hammer. Use three gr
 formed riddle for one flint. From Act 1, use the multiblock plan to see the layout.
 Open a control plate with an empty hand to see the cost, result and recovery gauge.
 
-The Heartblood Circle keeps the placed altar above its nine-block base. Its ritual panel draws from
-the caster’s inventory and awards school mastery. Use the basin for a live plan before forming.
+The Heartblood Circle keeps the placed altar above its nine-block base. Four empty pots become
+sacrificial chalices. The Demon Altar reads the six wells, channels Resonance and gains power over
+complete 5×5 and 7×7 foundations. Touch the basin for patterns and a live plan.
 
 Each single-operation hand-fed frame has one `form.process` in its multiblock JSON. Use its `input` with
 at least `cost` in the main hand. A stroke pays out `count` of `output` or grants `effect`

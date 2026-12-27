@@ -171,19 +171,39 @@ the blocks already in place. The center block sits directly beneath the altar.
 | Stone bricks | Chiseled stone bricks | Stone bricks |
 | Copper grate | Stone bricks | Copper grate |
 
-Strike a base block with a forming hammer to earn **The First Pulse**. Touch the basin or use an empty
-hand on the plinth to cast. The two rows support a click or keyboard focus and Enter. Each successful
-Survival cast spends one item from your pack and earns one mark in its school.
+Put an **empty flower pot over each copper grate**, then strike a base block with a forming hammer.
+The four pots become blood chalices when the Demon Altar forms. An older nine-block plinth must be
+dismantled and re-formed with the pots. Breaking a base block leaves the altar and its wells in place
+but empties the chalices. The side still works boss recipes on the free-standing altar.
 
-| Rite | School | Offer | Result |
-| --- | --- | --- | --- |
-| Storm Sight | Lightning | Copper ingot | Outline hostile mobs within 20 blocks of the altar for 12 seconds. An empty search costs nothing. |
-| Featherfall | Evocation | Feather | Slow your descent for 45 seconds. An active Slow Falling effect protects the next feather. |
+**Sacrifice.** Use one rotten flesh or spider eye on an empty cup. Alternatively, defeat a hostile mob
+on the dais while standing within reach. A qualifying kill fills one cup. A full cup refuses the item.
+No player health, livestock or followers are required. Blood magic itself still opens in Act 5.
 
-The circle keeps the altar and its six wells intact. Breaking a base block ends ritual access.
-The side still works boss recipes. If the altar itself was removed, put it back over the center.
-The school, payment, time and search radius are in `exile/multiblocks/heartblood_circle.json` under
-`properties.rites`. The effects and server checks live in `crafting/HeartbloodCircle`.
+**Rites.** Look toward the wells from the red basin. Put one item in each well. Both rows have an
+amethyst shard in the middle. The row with copper ingots on the ends determines the spell.
+
+| Rite | Far row | Near row | Channel | Result at tiers I / II / III |
+| --- | --- | --- | --- | --- |
+| Storm Sight | Copper · shard · copper | Feather · shard · feather | 16 Resonance over 3 seconds | Reveal enemies within 20 / 28 / 36 blocks for 12 / 16 / 20 seconds |
+| Featherfall | Feather · shard · feather | Copper · shard · copper | 12 Resonance over 2.5 seconds | Slow your descent for 45 / 65 / 85 seconds |
+
+Use the basin or an empty hand on the formed base. The panel shows the recognized spell, current
+Resonance, cup count and ritual patterns. Channel it and stay close. You can close the panel to watch
+the lightning branch and expand in a ring, or see two rising feather spirals. Cancel from the panel.
+If you move away, change a focus, lose a tier or find no new targets, the draw returns up to the
+normal cap. Success consumes one shared cup and earns a school mark. All six foci stay in their wells.
+
+**Layers.** Build solid squares centered on the altar, one block down per tier. Add 21 polished
+deepslate and four gold block corners directly beneath the 3×3. Below that, add 45 blackstone and
+four obsidian corners. The Layers panel counts both courses. A missing block drops the bonus to the
+last complete course. No further hammer strike is required.
+
+Edit the pattern, power, costs, sacrifices and layer materials in
+`exile/multiblocks/heartblood_circle.json`. Update the English construction guide if changing materials.
+The server logic lives in `crafting/HeartbloodCircle`, `HeartbloodLayout` and `RitualRules`.
+Regenerate the hearth tiles with `python3 tools/multiblocks/heartblood.py` and the body with
+`python3 tools/multiblocks/formed_models.py`.
 
 ### Smithy: anvil to trip hammer ([#2132](https://github.com/cybersicilian/exilecraft/issues/2132), with #1186)
 

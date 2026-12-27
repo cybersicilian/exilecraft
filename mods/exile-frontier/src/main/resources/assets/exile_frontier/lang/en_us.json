@@ -5272,7 +5272,7 @@
   "betteradvancements.criterion.exile_frontier:wither/frame_grand_assembly.c0": "Form the Grand Assembly Table",
   "betteradvancements.criterion.exile_frontier:wither/frame_grand_assembly.after": "After: The Wither",
   "exile_frontier.adv.tolling_ring.frame_heartblood_circle": "The First Pulse",
-  "exile_frontier.adv.tolling_ring.frame_heartblood_circle.desc": "Set the Heartblood Altar on chiseled stone bricks. Surround the center with four stone bricks and copper grates at the corners. Strike the base with a hammer, then touch the basin for rites.",
+  "exile_frontier.adv.tolling_ring.frame_heartblood_circle.desc": "Center the Heartblood Altar on chiseled stone bricks. Add stone bricks on the sides and copper grates at the corners. Set empty pots on the grates. Hammer the base to form the Demon Altar.",
   "betteradvancements.criterion.exile_frontier:tolling_ring/frame_heartblood_circle.c0": "Form the Heartblood Circle",
   "betteradvancements.criterion.exile_frontier:tolling_ring/frame_heartblood_circle.after": "After: The Tolling Ring",
   "block.exile_frontier.bone_stone": "Bone Stone",

@@ -707,26 +707,8 @@ def great_cauldron(p: Pattern) -> Look:
 
 
 def heartblood_circle(p: Pattern) -> Look:
-    """Keep the altar exposed. Four glowing corner coils feed the inset channels beneath its basin."""
-    k = Look(p, "hearth")
-    cubes(k, "C", "stone_footing", up="ember_grate")
-    for c in p.cells("GS"):
-        k.body.px(c, 0, 0, 0, 16, 3, 16, "stone_footing")
-        k.body.px(c, 1, 3, 1, 15, 12, 15, "sooty_brick")
-        k.body.px(c, 0, 12, 0, 16, 14, 16, "stone_footing")
-    for c in p.cells("G"):
-        k.body.px(c, 1, 14, 1, 15, 15, 15, "fired_brick_wall")
-        k.body.px(c, 3, 15, 3, 13, 16, 13, "ember_grate")
-        for x in (1, 12):
-            for z in (1, 12):
-                k.body.px(c, x, 15, z, x+3, 16, z+3, "clay_hatch")
-    for c in p.cells("S"):
-        for a, b, tex in ((0, 6, "stone_footing"), (6, 10, "ember_grate"), (10, 16, "stone_footing")):
-            if c[0] == p.ctrl[0]:
-                k.body.px(c, a, 14, 0, b, 16, 16, tex)
-            else:
-                k.body.px(c, 0, 14, a, 16, 16, b, tex)
-    return k
+    from heartblood import sculpt
+    return sculpt(p, Look(p, "hearth"))
 
 
 def observatory(p: Pattern) -> Look:

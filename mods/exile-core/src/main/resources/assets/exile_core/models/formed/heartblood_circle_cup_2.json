@@ -1,0 +1,9 @@
+{
+  "__comment": "The formed heartblood circle's cup_2: state on its body, in the body's space (FormLook.Dress). Written by tools/multiblocks/formed_models.py. Do not edit by hand.",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {"particle": "exile_core:formed/hearth/hb_blood", "t0": "exile_core:formed/hearth/hb_blood"},
+  "elements": [
+    {"from": [-9.1086, 14.1781, 17.5048], "to": [-1.5048, 16.6969, 25.1086], "faces": {"north": {"uv": [6.0, 4.35, 14.0, 7.0], "texture": "#t0"}, "south": {"uv": [6.0, 4.35, 14.0, 7.0], "texture": "#t0"}, "west": {"uv": [2.0, 4.35, 10.0, 7.0], "texture": "#t0"}, "east": {"uv": [2.0, 4.35, 10.0, 7.0], "texture": "#t0"}, "down": {"uv": [6.0, 2.0, 14.0, 10.0], "texture": "#t0"}, "up": {"uv": [6.0, 2.0, 14.0, 10.0], "texture": "#t0"}}}
+  ]
+}

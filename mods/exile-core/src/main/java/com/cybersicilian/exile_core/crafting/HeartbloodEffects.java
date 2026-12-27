@@ -1,0 +1,75 @@
+package com.cybersicilian.exile_core.crafting;
+
+import com.cybersicilian.exile_core.crafting.HeartbloodMessages.Action;
+import com.cybersicilian.exile_core.cue.Cue;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ItemParticleOption;
+import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.phys.Vec3;
+
+/** Animate the channel in world space, independently of the panel. No spawned entities or delayed tasks. */
+final class HeartbloodEffects {
+    private HeartbloodEffects() {}
+
+    static void channel(ServerLevel level, BlockPos pos, Action action, int tick, int duration) {
+        if ((tick & 1) != 0) return;
+        Vec3 center = Vec3.atCenterOf(pos).add(0,.5,0);
+        double phase = (double)tick/duration;
+        boolean storm = action == Action.STORM_SIGHT;
+        if (tick%10 == 0) {
+            level.playSound(null,pos,storm ? SoundEvents.AMETHYST_BLOCK_CHIME : SoundEvents.AMETHYST_BLOCK_HIT,
+                    SoundSource.BLOCKS,.5f,(float)(.6+phase));
+        }
+        if (storm) {
+            int corner = (tick/2)%4;
+            Vec3 from = center.add(corner%2==0 ? -.92 : .92,-.18,corner<2 ? -.92 : .92);
+            Vec3 to = center.add(0,phase*.9,0);
+            Vec3 fork = from.lerp(to,.55).add(0,.14,0);
+            for (int i=0; i<=8; i++) {
+                Vec3 a = i<=4 ? from.lerp(fork,i/4.) : fork.lerp(to,(i-4)/4.);
+                point(level,ParticleTypes.ELECTRIC_SPARK,a.add(level.random.nextGaussian()*.04,
+                        level.random.nextGaussian()*.055,level.random.nextGaussian()*.04));
+                if (i<4) point(level,ParticleTypes.END_ROD,fork.add(.08*i,.12*i,-.08*i));
+            }
+        } else {
+            for (int arm=0; arm<2; arm++) {
+                double angle = phase*4*Math.PI+arm*Math.PI;
+                double r = 1.12-phase*.8;
+                Vec3 at = center.add(Math.cos(angle)*r,phase*1.85,Math.sin(angle)*r);
+                point(level,ParticleTypes.CLOUD,at);
+                if (tick%6==0) point(level,new ItemParticleOption(ParticleTypes.ITEM,new ItemStack(Items.FEATHER)),at);
+            }
+        }
+    }
+
+    private static void point(ServerLevel level, ParticleOptions particle, Vec3 at) {
+        level.sendParticles(particle,at.x,at.y,at.z,1,0,0,0,0);
+    }
+
+    static void release(ServerPlayer player, BlockPos pos, Action action) {
+        var level = player.serverLevel();
+        Vec3 origin = Vec3.atCenterOf(pos).add(0,.55,0);
+        if (action == Action.STORM_SIGHT) {
+            Cue.burst(level,origin,SoundEvents.TRIDENT_THUNDER.value(),.45f,1.55f,ParticleTypes.ELECTRIC_SPARK,22);
+            for (int i=0; i<32; i++) {
+                double a = i*Math.PI/16;
+                // A count of zero sends one directional particle, preserving its outward velocity.
+                level.sendParticles(ParticleTypes.END_ROD,origin.x,origin.y,origin.z,0,Math.cos(a),0,Math.sin(a),.43);
+            }
+        } else {
+            Cue.burst(level,origin,SoundEvents.ELYTRA_FLYING,.6f,1.5f,ParticleTypes.GUST,1);
+            for (int i=0; i<14; i++) {
+                double a = i*Math.PI/7;
+                level.sendParticles(ParticleTypes.CLOUD,player.getX()+.55*Math.cos(a),player.getY(),
+                        player.getZ()+.55*Math.sin(a),0,0,1,0,.16);
+            }
+        }
+    }
+}

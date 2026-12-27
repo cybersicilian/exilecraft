@@ -1,0 +1,12 @@
+{
+  "__comment": "The formed heartblood circle's veins: state on its body, in the body's space (FormLook.Dress). Written by tools/multiblocks/formed_models.py. Do not edit by hand.",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {"particle": "exile_core:formed/hearth/hb_blood", "t0": "exile_core:formed/hearth/hb_blood"},
+  "elements": [
+    {"from": [-14.8115, 5.8139, 7.0495], "to": [0.3962, 5.9089, 8.9505], "faces": {"north": {"uv": [0.0, 15.7, 16.0, 15.8], "texture": "#t0"}, "south": {"uv": [0.0, 15.7, 16.0, 15.8], "texture": "#t0"}, "west": {"uv": [7.0, 15.7, 9.0, 15.8], "texture": "#t0"}, "east": {"uv": [7.0, 15.7, 9.0, 15.8], "texture": "#t0"}, "down": {"uv": [0.0, 7.0, 16.0, 9.0], "texture": "#t0"}, "up": {"uv": [0.0, 7.0, 16.0, 9.0], "texture": "#t0"}}},
+    {"from": [7.0495, 5.8139, -14.8115], "to": [8.9505, 5.9089, 0.3962], "faces": {"north": {"uv": [7.0, 15.7, 9.0, 15.8], "texture": "#t0"}, "south": {"uv": [7.0, 15.7, 9.0, 15.8], "texture": "#t0"}, "west": {"uv": [0.0, 15.7, 16.0, 15.8], "texture": "#t0"}, "east": {"uv": [0.0, 15.7, 16.0, 15.8], "texture": "#t0"}, "down": {"uv": [7.0, 0.0, 9.0, 16.0], "texture": "#t0"}, "up": {"uv": [7.0, 0.0, 9.0, 16.0], "texture": "#t0"}}},
+    {"from": [7.0495, 5.8139, 15.6038], "to": [8.9505, 5.9089, 30.8115], "faces": {"north": {"uv": [7.0, 15.7, 9.0, 15.8], "texture": "#t0"}, "south": {"uv": [7.0, 15.7, 9.0, 15.8], "texture": "#t0"}, "west": {"uv": [0.0, 15.7, 16.0, 15.8], "texture": "#t0"}, "east": {"uv": [0.0, 15.7, 16.0, 15.8], "texture": "#t0"}, "down": {"uv": [7.0, 0.0, 9.0, 16.0], "texture": "#t0"}, "up": {"uv": [7.0, 0.0, 9.0, 16.0], "texture": "#t0"}}},
+    {"from": [15.6038, 5.8139, 7.0495], "to": [30.8115, 5.9089, 8.9505], "faces": {"north": {"uv": [0.0, 15.7, 16.0, 15.8], "texture": "#t0"}, "south": {"uv": [0.0, 15.7, 16.0, 15.8], "texture": "#t0"}, "west": {"uv": [7.0, 15.7, 9.0, 15.8], "texture": "#t0"}, "east": {"uv": [7.0, 15.7, 9.0, 15.8], "texture": "#t0"}, "down": {"uv": [0.0, 7.0, 16.0, 9.0], "texture": "#t0"}, "up": {"uv": [0.0, 7.0, 16.0, 9.0], "texture": "#t0"}}}
+  ]
+}
