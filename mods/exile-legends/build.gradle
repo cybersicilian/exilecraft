@@ -120,13 +120,20 @@ dependencies {
     // it is installed (LegendsMixinPlugin).
     compileOnly 'maven.modrinth:cO2CvXug:ReYW4B9C'
 
-    // Plain JUnit for the legends logic (chronicle, memories, the record), which has no Minecraft types.
+    // JUnit covers both pure rules and the story save format.
     // The townsfolk, dead and reeve rules build on Commons' pure town and economy types.
     testImplementation project(':exile-commons')
     // Invasion files are parsed with Gson, which Minecraft ships (same version as 1.21.1's).
     testImplementation 'com.google.code.gson:gson:2.11.0'
     testImplementation 'org.junit.jupiter:junit-jupiter:5.11.3'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+// PersonalStoriesTest round-trips a CompoundTag through FolkData (SavedData).
+// Use ModDev's mapped Minecraft types at compile time and in the test JVM, as Core does.
+sourceSets.test {
+    compileClasspath += sourceSets.main.compileClasspath
+    runtimeClasspath += sourceSets.main.compileClasspath
 }
 
 tasks.named('test', Test) {
