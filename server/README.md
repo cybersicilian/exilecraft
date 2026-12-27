@@ -1,6 +1,7 @@
 # Private Exilecraft server
 
-A Linux supervisor follows the [launcher](../launcher/README.md) full-pack channel.
+The [Linux VPS setup](#install-on-a-linux-vps) uses SSH for release delivery and private access.
+The Linux supervisor follows the [launcher](../launcher/README.md) full-pack channel.
 It starts one Java 21 NeoForge server at a time. No Gradle checkout, client launcher,
 RCON password, public game port or scheduled agent is required on the host.
 
@@ -29,84 +30,161 @@ channel cannot downgrade a world. Labels and pack version strings need not incre
 Only publish world-compatible updates. Automated readiness cannot detect gameplay or
 migration mistakes. A later crash restarts the selected game to protect player progress.
 
-## Prepare the private channel
+## Install on a Linux VPS
 
-Use the full immutable archive and adjacent pointer from `launcher/build.py` or produce
-the same pointer for an already approved full export, including the named private alpha.
-On the publishing machine, from the repo root, in a new private staging folder, run
+The selected target is Contabo Cloud VPS 8 in US West with 8 vCPUs, 24 GB RAM,
+150 GB NVMe and daily provider backups. These are planning values. Verify the
+delivered host before installation. Keep the pack's 8 GiB heap for the first run.
+The remaining memory covers native allocations, the OS and file cache. Measure
+tick times with actual players before changing the heap or player limit.
+
+* Confirm SSH key access and the host key with the VPS owner. Use a non-root
+  operator with sudo. Limit SSH ingress to trusted sources or a VPN. Keep both
+  TCP 25565 and 25566 closed externally on IPv4 and IPv6, including the provider
+  firewall. The host may have a public IP. Only loopback accepts game traffic.
+* Allow outbound DNS and HTTPS for Modrinth, NeoForge, Maven dependencies,
+  Mojang libraries and authentication, plus Ubuntu package repositories.
+  No Google account, service key, web server or public download link is needed.
+* Reserve disk for three full games (active, previous and candidate), the loader,
+  approved uploads and logs. The advertised capacity is about 140 GiB before
+  filesystem and OS space. Staging requires 14 GiB free and checks again for a
+  world and configuration copy plus 1 GiB before migration. Monitor
+  `df -h /var/lib/exilecraft /srv/exilecraft` and keep independent off-host backups.
+  Never use a live world for initial acceptance.
+
+### 1. Check the image and separate administrator access
+
+Contabo may provide an initial root login. Verify the host key through a trusted
+channel before connecting. Use that login only for bootstrap. On any provider,
+inspect the actual system and available space first.
 
 ```sh
-pack=/path/to/approved.mrpack
-out=$(mktemp -d)
-python3 server/manage.py manifest "$pack" > "$out/release.json"
-name=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["file"])' "$out/release.json")
-cp "$pack" "$out/$name"
-python3 server/manage.py verify "$out/release.json"
+cat /etc/os-release
+uname -m
+nproc
+free -h
+df -h / /var /srv
+ps -p 1 -o comm=
 ```
 
-Verify installs into a temporary directory without starting Java. Optionally append
-`--reuse /path/to/game` to check existing jars before downloading missing ones.
-Use the existing authorized publication process to put the immutable named pack
-in the chosen directory first and replace `release.json` last. Repeat for future
-approved builds. Only trusted publishers may write either object. A checksum
-doesn't authenticate the publisher. The channel supplies executable code.
+These commands target Ubuntu Server 24.04 LTS, Python 3.12, OpenJDK 21 and
+systemd. The supervisor requires Python 3.11 or newer. If another Ubuntu version
+is installed, check package availability with `apt-cache policy python3 openjdk-21-jre-headless`
+and verify the installed versions and unit before proceeding. If PID 1 is not
+systemd or the image lacks supported packages, use a supported image first.
 
-Choose one source for `FEED` on the VM.
-
-* On Compute Engine, use `gs://BUCKET/approved/release.json` with the Google Cloud
-  CLI and GNU timeout on PATH. Give the attached identity read-only access to just
-  the release objects and a compatible VM access scope. Use simple object names
-  without spaces, query strings or wildcards. Keep the bucket private. No JSON key
-  file is needed. Avoid other privileges on the VM identity since mods run there.
-* Use a root-managed local mirror such as `/srv/releases/release.json` readable by
-  the service account, or a private HTTPS URL without redirects, credentials or query.
-  For authenticated HTTPS add `--token-file /etc/exilecraft/read-token` after the
-  feed in ExecStart via a systemd override. Protect the file as root:exilecraft 0640.
-  The bearer token goes only to that channel, never to Modrinth or NeoForge.
-
-## Install on Linux
-
-Use Python 3.11+, Java 21, systemd and CA certificates. The heap is 8 GiB, so leave
-native and OS headroom. Keep `/var/lib/exilecraft` on persistent storage. Budget for
-three complete generations (active, previous and candidate including world growth),
-logs and backups. Staging requires at least 14 GiB free and checks for another
-state copy plus 1 GiB before shutdown. Monitor disk space. Provide outbound access
-for the chosen feed, Modrinth CDN, NeoForge installer and its Maven dependencies,
-Mojang libraries and authentication. Use a dedicated VM, no inbound game firewall
-rule and no public IP. A private VM still needs outbound connectivity.
-
-From the checkout root on a fresh host with the dependencies installed, run
+If a named sudo operator already exists, skip account creation. Otherwise use
+the initial root session to create a named administrator. Supply the operator's
+own public key in the editor, never a private key. Use a unique password for
+sudo. On a minimal image install the Ubuntu `sudo` package first if needed.
 
 ```sh
+adduser packadmin
+usermod -aG sudo packadmin
+install -d -o packadmin -g packadmin -m 0700 /home/packadmin/.ssh
+install -o packadmin -g packadmin -m 0600 /dev/null /home/packadmin/.ssh/authorized_keys
+editor /home/packadmin/.ssh/authorized_keys
+```
+
+Keep the bootstrap session open until a second connection succeeds with
+`ssh -o PasswordAuthentication=no packadmin@YOUR_VPS_HOST` and `sudo -v`.
+Confirm recovery console access before tightening SSH login policy. Use the
+named operator for releases and setup. Never run the supervisor as root.
+
+### 2. Install the supervisor without starting a game
+
+From the repository root on the trusted operator's machine, copy only the small
+server kit. Set `VPS` to a verified SSH destination. Use the same account for
+installation and future uploads. Replace `packadmin` if the image uses another login.
+
+```bash
+VPS=packadmin@YOUR_VPS_HOST
+ssh "$VPS" 'install -d -m 0700 "$HOME/exilecraft-kit"'
+scp server/{manage,release,runtime,storage}.py server/exilecraft.service "$VPS:exilecraft-kit/"
+ssh "$VPS"
+```
+
+On the **fresh VPS**, run the following in Bash as that non-root operator. The
+operator owns the release directory. Its setgid bit gives new files the game
+group. Only the game account owns the private game state. For later supervisor
+upgrades, stop when empty, replace the code and unit, verify and reload systemd.
+Skip user creation and init when restoring an existing installation.
+
+```bash
+cd "$HOME/exilecraft-kit"
+sudo apt-get update
+sudo apt-get install --no-install-recommends python3 openjdk-21-jre-headless ca-certificates
+python3 --version
+java -version
+systemctl --version
 sudo useradd --system --user-group --home-dir /var/lib/exilecraft --shell /usr/sbin/nologin exilecraft
-sudo install -d /opt/exilecraft /etc/exilecraft
-sudo install -o exilecraft -g exilecraft -m 0700 -d /var/lib/exilecraft
-sudo install -m 0644 server/{manage,release,runtime,storage}.py /opt/exilecraft/
-sudo install -m 0644 server/exilecraft.service /etc/systemd/system/
+sudo install -d /opt/exilecraft /etc/exilecraft /srv/exilecraft
+sudo install -d -o "$(id -un)" -g exilecraft -m 2750 /srv/exilecraft/releases
+sudo install -d -o exilecraft -g exilecraft -m 0700 /var/lib/exilecraft
+sudo install -m 0644 manage.py release.py runtime.py storage.py /opt/exilecraft/
+sudo install -m 0644 exilecraft.service /etc/systemd/system/
+sudo systemd-analyze verify /etc/systemd/system/exilecraft.service
+sudo systemctl daemon-reload
 sudo -u exilecraft python3 /opt/exilecraft/manage.py init
-sudoedit /etc/exilecraft/channel
+sudo -u exilecraft python3 /opt/exilecraft/manage.py status
 ```
 
-Use Bash for the brace expansion. Set one line such as
-`FEED=gs://YOUR-PRIVATE-BUCKET/approved/release.json`. Use an empty data directory
-on a new host. Skip init when restoring an existing state directory. If using a
-separate filesystem with lost+found, put the data directory below the mount point.
+Check that `java -version` reports 21. If multiple JREs are installed, select
+Java 21 for the service before starting. Init requires an empty state directory
+and writes `eula=false`. No service starts during these steps.
 
-**The server starts with EULA approval absent.** Read the
+### 3. Deliver approved full releases over SSH
+
+The default service reads `/srv/exilecraft/releases/release.json`. No environment
+file is required. On an existing host check `/etc/exilecraft/channel` for a
+previous override first. A trusted release operator must approve each full export.
+The player-only Cloudflare channel lacks server files.
+
+For the initial pack and each subsequent approved release, run the following on
+the **operator's machine** in Bash from the repo root. Use the same `VPS` as above.
+The last command changes the private feed, so use it only for an approved release.
+
+```bash
+pack=/path/to/approved.mrpack
+sha=$(python3 server/manage.py manifest "$pack" | python3 -c 'import json,sys; print(json.load(sys.stdin)["sha256"])') &&
+  ssh -T "$VPS" "python3 /opt/exilecraft/manage.py receive $sha" < "$pack"
+```
+
+The receiver checks the streamed bytes against the supplied SHA-256, checks the
+pack layout, installs an immutable digest-named archive and replaces the pointer
+last. Interrupted uploads leave the last pointer in place. Compare the returned
+hash to the approved digest. SSH authenticates the operator and host. A hash alone
+doesn't identify the publisher. The service checks for changes automatically.
+No restart is needed for later releases. Only trusted operators should have write
+access to the mirror because it supplies executable code. Uploaded archives are
+retained separately from the game generations. Monitor space and archive older
+exports off-host before removing any unreferenced copies.
+
+On the VPS, check the first delivery as the service user before enabling the unit.
+The verification downloads dependencies into disposable storage without running
+Java. Use a temporary directory on disk with sufficient space.
+
+```bash
+sudo -u exilecraft test -r /srv/exilecraft/releases/release.json
+sudo -u exilecraft test ! -w /srv/exilecraft/releases
+sudo -u exilecraft env TMPDIR=/var/lib/exilecraft python3 /opt/exilecraft/manage.py verify /srv/exilecraft/releases/release.json
+```
+
+### 4. Approve and start
+
+**The service refuses to start until the operator accepts the EULA.** Read the
 [Minecraft EULA](https://www.minecraft.net/eula). Only if you accept it yourself,
 edit `/var/lib/exilecraft/eula.txt` to contain the single line `eula=true`.
 The supervisor copies this operator decision to each game. No release can supply it.
 
 ```sh
-sudo systemd-analyze verify /etc/systemd/system/exilecraft.service
-sudo systemctl daemon-reload
 sudo systemctl enable --now exilecraft
 sudo journalctl -fu exilecraft
 ```
 
 Wait for `Serving` and the expected digest. On first run the supervisor installs the
 pinned NeoForge runtime and creates a fresh world with an empty allowlist. For the
-following admin commands run in Bash on the VM.
+following admin commands run in Bash on the VPS.
 
 ```sh
 exileadmin() { sudo -u exilecraft python3 /opt/exilecraft/manage.py "$@"; }
@@ -128,17 +206,42 @@ e4mc host configuration. Both e4mc hosting modes are disabled at every boot.
 ## Connect privately
 
 Only forward **127.0.0.1 port 25565** through a trusted SSH tunnel or equivalent
-private access layer. On a GCE setup with IAP SSH already authorized, an operator
-can run the following locally, then join `localhost:25565` on the matching pack.
+private access layer. From a trusted player machine use the restricted SSH
+login provided by the operator. Leave this session open while playing.
 
 ```sh
-gcloud compute ssh VM_NAME --project PROJECT_ID --zone ZONE --tunnel-through-iap -- -N -L 127.0.0.1:25565:127.0.0.1:25565
+ssh -NT -o ExitOnForwardFailure=yes -L 127.0.0.1:25565:127.0.0.1:25565 PLAYER_LOGIN@YOUR_VPS_HOST
 ```
+
+Join `127.0.0.1:25565` with the matching pack. On the VPS check
+`sudo ss -ltnp | grep -E ':(25565|25566) '` after readiness. Both listeners must
+be on 127.0.0.1 only. Test connections from outside the tunnel separately.
 
 Keep backend port 25566 private even from player forwarding. Bypassing the gate
 breaks admission control. Use a restricted forwarding account limited to port 25565
 for players, never grant shell or cloud admin access merely to play. The proxy
 makes clients appear local, so use authenticated player UUIDs for moderation.
+
+For OpenSSH, give each player a separate key and forwarding-only account.
+One option is a dedicated `exileplayers` group with the following block at the
+end of `/etc/ssh/sshd_config`. Exclude administrators, the uploader and the game
+account from this group. Keep a working admin session open, validate with
+`sudo sshd -t` and review effective settings for a player before reloading SSH.
+
+```text
+Match Group exileplayers
+    AuthenticationMethods publickey
+    AllowTcpForwarding local
+    PermitOpen 127.0.0.1:25565
+    AllowStreamLocalForwarding no
+    AllowAgentForwarding no
+    X11Forwarding no
+    PermitTunnel no
+    MaxSessions 0
+```
+
+Confirm a player can forward the entry port, cannot forward the backend and
+cannot start a shell. Keep Minecraft's allowlist enabled as a second check.
 
 ## Operate and recover
 
@@ -162,7 +265,38 @@ makes clients appear local, so use authenticated player UUIDs for moderation.
 * Only the selected and previous copies survive cleanup. Never put other files in
   managed generation directories as a backup. Maintain separate protected off-disk
   backups of the stopped state directory and test restores on an isolated host.
-  The local rollback copy cannot protect against disk loss.
+  The local rollback copy cannot protect against disk loss. Confirm that the
+  selected daily provider backups are enabled, that they cover the data disk,
+  and how long they are retained. A running VM snapshot can capture an in-progress
+  save. Keep a separate clean stopped backup and restore it on a disposable host
+  before inviting players. Never restore over a live world.
+
+## Alternate release feeds
+
+The SSH workflow above needs no cloud credentials on the game server. Other
+operators can instead use `launcher/build.py` or `manage.py manifest` to generate
+the same pointer. Put the complete named archive beside the pointer first and
+replace `release.json` last. Set a single `FEED=...` line in a root-managed
+`/etc/exilecraft/channel`. A new source takes effect after a service restart when
+the server is empty. Use one of the following options.
+
+* An absolute local path readable by the service, such as `/srv/releases/release.json`.
+* Private HTTPS without redirects, credentials in the URL or query strings.
+  For bearer authentication set a root:exilecraft 0640 token file and use
+  `sudo systemctl edit exilecraft` with the override below. The token is sent
+  only to the channel. Use the same token-file argument with `verify`.
+* On Compute Engine, `gs://BUCKET/approved/release.json` works with the Google
+  Cloud CLI, GNU timeout and a read-only VM identity limited to release objects.
+  Use simple object names without spaces, query strings or wildcards. This option
+  is independent of the OVH setup.
+
+```ini
+[Service]
+ExecStart=
+ExecStart=/usr/bin/python3 -Bu /opt/exilecraft/manage.py run ${FEED} --token-file /etc/exilecraft/read-token
+```
+
+Remove the bearer override before switching back to SSH or Cloud Storage.
 
 ## Validation
 

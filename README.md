@@ -12,7 +12,7 @@ published.
 
 **[Install, update and play Exilecraft](launcher/README.md)** with Prism or the official Minecraft Launcher. The private launcher manages separate versions, saves and optional [diagnostic reports](launcher/receiver/README.md).
 
-**[Run a private dedicated server](server/README.md)** on Linux or Compute Engine. Follow approved full releases, defer updates until empty and keep the previous world for rollback.
+**[Run a private dedicated server](server/README.md)** on an Ubuntu VPS with private SSH delivery. Follow approved full releases, defer updates until empty and keep the previous world for rollback.
 
 ## Layout
 

@@ -6,6 +6,7 @@ from types import SimpleNamespace
 import json
 from pathlib import Path
 import sys
+import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -47,7 +48,7 @@ class Fixture:
         self.reuse = self.tmp / "source"
         (self.reuse / "mods").mkdir(parents=True)
         (self.reuse / "mods/shared.jar").write_bytes(b"data")
-        self.index = dict(name="Exilecraft", game="minecraft", formatVersion=1,
+        self.index = dict(name="Exilecraft", versionId="alpha", game="minecraft", formatVersion=1,
                           dependencies=dict(minecraft=release.MC, neoforge=release.NEO),
                           files=[dict(path="mods/shared.jar", fileSize=4, downloads=[],
                                       hashes=dict(sha512=hashlib.sha512(b"data").hexdigest())),
@@ -83,6 +84,37 @@ class Fixture:
 
 
 class Packaging(Fixture, unittest.TestCase):
+    def test_local_channel_without_cloud_tools(self):
+        sha, source = self.publish()
+        mirror = self.tmp / "private"
+        mirror.mkdir()
+        cmd = [sys.executable, "-B", str(Path(__file__).with_name("manage.py")),
+               "receive", sha, "--directory", str(mirror)]
+        for _ in range(2):
+            result = subprocess.check_output(cmd, input=Path(source).read_bytes(), env={"PATH": ""})
+            self.assertEqual(json.loads(result), release.manifest(Path(source)))
+        pointer = mirror / "release.json"
+        archive = mirror / f"Exilecraft-{sha[:12]}.mrpack"
+        self.assertEqual(release.channel(str(pointer)), (sha, str(archive)))
+        self.assertEqual([p.stat().st_mode & 0o777 for p in (pointer, archive)], [0o640, 0o640])
+        release.unpack(release.channel(str(pointer)), self.tmp / "trial", self.reuse)
+
+    def test_mirror_preserves_last_pointer(self):
+        mirror = self.tmp / "mirror"
+        mirror.mkdir()
+        sha, source = self.publish()
+        release.receive(BytesIO(Path(source).read_bytes()), sha, mirror)
+        pointer = mirror / "release.json"
+        old = pointer.read_bytes()
+        with self.assertRaisesRegex(ValueError, "SHA-256"):
+            release.receive(BytesIO(b"incomplete"), sha, mirror)
+        self.index["dependencies"]["neoforge"] = "unsupported"
+        bad, source = self.publish(b"other")
+        with self.assertRaises(ValueError):
+            release.receive(BytesIO(Path(source).read_bytes()), bad, mirror)
+        self.assertEqual(pointer.read_bytes(), old)
+        self.assertEqual(len(list(mirror.iterdir())), 2)
+
     def test_full_export(self):
         game = self.store.game(self.candidate())
         self.assertEqual(sorted(p.name for p in (game / "mods").iterdir()),

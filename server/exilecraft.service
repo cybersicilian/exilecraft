@@ -10,7 +10,8 @@ Type=simple
 User=exilecraft
 Group=exilecraft
 WorkingDirectory=/var/lib/exilecraft
-EnvironmentFile=/etc/exilecraft/channel
+Environment=FEED=/srv/exilecraft/releases/release.json
+EnvironmentFile=-/etc/exilecraft/channel
 ExecStart=/usr/bin/python3 -Bu /opt/exilecraft/manage.py run ${FEED}
 Restart=on-failure
 RestartSec=120

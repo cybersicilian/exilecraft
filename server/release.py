@@ -215,3 +215,36 @@ def loader(root):
     if not (cached / ARGS).is_file():
         raise ValueError("Repair the loader cache")
     return cached
+
+
+def manifest(pack):
+    with ZipFile(pack) as archive:
+        plan(archive)
+        label = json.loads(archive.read("modrinth.index.json"))["versionId"]
+    sha = digest(pack)
+    return dict(release=label, file=f"Exilecraft-{sha[:12]}.mrpack", sha256=sha)
+
+
+def receive(stream, expected, directory):
+    """Receive one approved export via SSH. Only the uploader can write this mirror."""
+    if not re.fullmatch("[a-f0-9]{64}", expected):
+        raise ValueError("Expected a lowercase SHA-256")
+    # Stay on the mirror filesystem. Its setgid directory supplies the reader group.
+    with tempfile.TemporaryDirectory(dir=directory) as tmp:
+        pack = Path(tmp) / "incoming.mrpack"
+        transfer(stream, pack, 4096 * MIB)
+        if digest(pack) != expected:
+            raise ValueError("Incomplete upload or SHA-256 mismatch")
+        data = manifest(pack)
+        target = directory / data["file"]
+        pack.chmod(0o640)
+        try:
+            target.hardlink_to(pack)
+        except FileExistsError:
+            if target.is_symlink() or digest(target) != expected:
+                raise ValueError("Immutable release name already in use") from None
+        pointer = Path(tmp) / "release.json"
+        pointer.write_text(json.dumps(data) + "\n")
+        pointer.chmod(0o640)
+        pointer.replace(directory / "release.json")
+        return data

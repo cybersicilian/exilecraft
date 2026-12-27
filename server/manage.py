@@ -1,7 +1,7 @@
 """Private Exilecraft dedicated server. See README.md for setup."""
 import argparse
 import json
-from zipfile import ZipFile
+import sys
 import asyncio
 import os
 from pathlib import Path
@@ -10,7 +10,7 @@ import signal
 import tempfile
 import time
 
-from release import MIB, channel, digest, loader, plan, unpack
+from release import MIB, channel, loader, manifest, receive, unpack
 from runtime import Game, Gate, LOOPBACK
 from storage import Store, capacity, migrate
 
@@ -161,6 +161,9 @@ def main():
     for action in ("init", "status", "where", "pause", "resume", "rollback", "retry"):
         choices.add_parser(action)
     choices.add_parser("manifest").add_argument("pack", type=Path)
+    mirror = choices.add_parser("receive", help="Install an approved pack from standard input into the private mirror")
+    mirror.add_argument("sha256")
+    mirror.add_argument("--directory", type=Path, default=Path("/srv/exilecraft/releases"))
     for action in ("run", "verify"):
         cmd = choices.add_parser(action)
         cmd.add_argument("feed", help="absolute path, gs:// or trusted HTTPS release.json")
@@ -171,11 +174,10 @@ def main():
     run.add_argument("--quiet", type=int, default=300)
     args = parser.parse_args()
     if args.action == "manifest":
-        with ZipFile(args.pack) as archive:
-            plan(archive)
-            label = json.loads(archive.read("modrinth.index.json"))["versionId"]
-        sha = digest(args.pack)
-        print(json.dumps(dict(release=label, file=f"Exilecraft-{sha[:12]}.mrpack", sha256=sha)))
+        print(json.dumps(manifest(args.pack)))
+        return
+    if args.action == "receive":
+        print(json.dumps(receive(sys.stdin.buffer, args.sha256, args.directory)))
         return
     if args.action == "verify":
         with tempfile.TemporaryDirectory() as tmp:
