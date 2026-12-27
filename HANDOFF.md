@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 15:52 MST, by codex-mcp-client: Built 66 modifier sprites, Carcini figures and inventory models (#1733, #3676). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 15:58 MST, by codex-mcp-client: The Archivist requires the caller’s own Act 4 or later to wake the Foundry Keeper at night. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -81,6 +81,8 @@ Further work and its latest recorded status are in the [2026-12-20 status archiv
 Additional current work is recorded in [the current state archive](docs/handoff/current-state-archive.md).
 
 ## Current state
+
+**2026-12-27 · [Foundry Keeper](docs/bosses/06-foundry-keeper.md)** · The Archivist requires the caller's own Act 4 or later and local night. Offline Java analysis and 264 simulated cases passed. Run FoundryGameTest on the next authorized build and check mixed-act visitors in [#3702](https://github.com/cybersicilian/exilecraft/issues/3702).
 
 **2026-12-27 · [Multiblocks](docs/multiblocks.md) · [#3716](https://github.com/cybersicilian/exilecraft/issues/3716)** · 93151b74a gives Acts 0–10 53 formed families including 20 hand-fed machines and adds 50 optional Ledger goals. All 29 advancement tests passed. Cached rules accepted 352 rotated frames and rejected 1,880 gaps. Eight Java files passed offline type analysis. No Gradle build or play.
 
@@ -329,9 +331,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-27 15:52 MST** · codex-mcp-client · `h-5c9771` — Built 66 modifier sprites, Carcini figures and inventory models (#1733, #3676). **Next:** Check live.
-- **2026-12-27 15:46 MST** · codex-mcp-client · `h-beed65` — 93151b74a adds 20 hand-fed machines and 50 optional act goals. **Next:** Verify the combined pack on the next requested build (#3716). **Issues:** opened #3716.
-- **2026-12-27 15:45 MST** · codex-mcp-client · `h-285cc5` — Cinnabar, signals and power across Exilecraft UI, narration, manuals, globe, guides and wiki (#1352). **Next:** Next authorized pack (#3450) verify tooltips, links, narration and name lookup.
+- **2026-12-27 15:58 MST** · codex-mcp-client · `h-69489c` — The Archivist requires the caller’s own Act 4 or later to wake the Foundry Keeper at night. **Next:** Run FoundryGameTest on the next authorized build.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.

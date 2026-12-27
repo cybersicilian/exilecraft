@@ -1,6 +1,10 @@
 package com.cybersicilian.exile_frontier.foundry;
 
 import com.cybersicilian.exile_commons.world.TownspersonEntity;
+import com.cybersicilian.exile_core.progress.Acts;
+import com.cybersicilian.exile_core.progress.ProgressGameTest;
+import com.cybersicilian.exile_core.progress.ProgressTabs;
+import com.cybersicilian.exile_core.sky.LocalSky;
 import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.cybersicilian.exile_frontier.boss.FoundryKeeperEntity;
 import com.cybersicilian.exile_frontier.gametest.TestPlayers;
@@ -14,6 +18,7 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
@@ -80,14 +85,25 @@ public final class FoundryGameTest {
         TestPlayer player = TestPlayers.spawn(helper, Vec3.atBottomCenterOf(keeperPos.above()), "keeper_test");
 
         helper.runAtTickTime(3, () -> {
-            helper.assertTrue(level.isNight(), "it is not night");
             List<TownspersonEntity> archivists = level.getEntitiesOfClass(TownspersonEntity.class,
                     new AABB(keeperPos).inflate(64.0), r -> r.isBound()
                             && r.residentId().map(id -> id.toString().equals(BoundCaptives.ARCHIVIST)).orElse(false));
             helper.assertTrue(archivists.size() == 1, "expected the Archivist in his alcove, found " + archivists.size());
-            BoundCaptives.interact(archivists.get(0), player);
+            TownspersonEntity archivist = archivists.get(0);
+            helper.assertTrue(LocalSky.isNightAt(level, archivist.blockPosition()), "it is not night in the Archive");
+            // The Descent test player records teleports but, as a FakePlayer, cannot earn advancements.
+            ServerPlayer caller = ProgressGameTest.player(helper, "keeper_caller");
+            caller.setPos(archivist.getX(), archivist.getY(), archivist.getZ());
+            reachAct(helper, caller, 3);
+            BoundCaptives.interact(archivist, caller);
+            helper.assertTrue(keepers(level, keeperPos).isEmpty(), "the Archivist called the Keeper in Act 3");
+
+            reachAct(helper, caller, 4);
+            BoundCaptives.interact(archivist, caller);
             List<FoundryKeeperEntity> keepers = keepers(level, keeperPos);
-            helper.assertTrue(keepers.size() == 1, "talking to the Archivist at night woke " + keepers.size() + " Keepers");
+            helper.assertTrue(keepers.size() == 1, "the Act 4 call woke " + keepers.size() + " Keepers");
+            BoundCaptives.interact(archivist, caller);
+            helper.assertTrue(keepers(level, keeperPos).size() == 1, "a second call woke another Keeper");
 
             // A sealed gate only knocks (a Cue, no message since the diegetic pass), so it must not move the player.
             useDescent(level, town, player);
@@ -302,6 +318,14 @@ public final class FoundryGameTest {
                 "cryopod did not load and sync the LastIteration recap on death wake");
         TestPlayers.remove(player);
         helper.succeed();
+    }
+
+    private static void reachAct(GameTestHelper helper, ServerPlayer player, int act) {
+        var tab = ProgressTabs.INSTANCE.tabs().stream().filter(t -> t.act() == act).findFirst().orElseThrow();
+        var root = helper.getLevel().getServer().getAdvancements().get(tab.root());
+        helper.assertTrue(root != null, "missing act root " + tab.root());
+        for (String criterion : root.value().criteria().keySet()) player.getAdvancements().award(root, criterion);
+        helper.assertTrue(Acts.of(player) == act, "expected Act " + act + " after earning " + tab.root());
     }
 
     private static List<FoundryKeeperEntity> keepers(ServerLevel level, BlockPos at) {

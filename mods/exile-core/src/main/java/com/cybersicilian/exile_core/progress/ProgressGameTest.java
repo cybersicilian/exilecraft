@@ -176,7 +176,7 @@ public final class ProgressGameTest {
      * no-ops, the mock player's connection refuses other mods' config payloads, and with no connection at all anything
      * that syncs to the player (an attachment made on first read, as earning a node reads the character's id) throws.
      */
-    static ServerPlayer player(GameTestHelper h, String name) {
+    public static ServerPlayer player(GameTestHelper h, String name) {
         MinecraftServer server = h.getLevel().getServer();
         ServerPlayer p = new ServerPlayer(server, h.getLevel(), new GameProfile(UUID.randomUUID(), name),
                 ClientInformation.createDefault()) {

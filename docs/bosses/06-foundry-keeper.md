@@ -49,7 +49,8 @@ water all at once. The crew knew that, and they hung the sluices.
 
 ## Summon and arena
 
-- **Call.** As built: at night, talk to the bound Archivist in the Archive. New line before it wakes: "It runs hot.
+- **Call.** Talk to the bound Archivist in the Archive after dark. The player speaking must have reached the
+  Keeper's act on the Reckoning Board (Act 4). Earlier visitors hear when to return. Before it wakes: "It runs hot.
   The crew kept it in hand with the sluices. Pull a chain when it glows white, not before." The Keeper wakes
   **seated at its casting bench** (north wall, z = -12) and stays dormant until a player steps onto the hall floor.
   Then it plays a 60-tick wake (event 70) and the boss bar appears. Nobody is fought from 28 blocks up the stair.
