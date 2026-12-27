@@ -114,11 +114,9 @@ Additional current work is recorded in [the current state archive](docs/handoff/
 
 **2026-12-27 · [Crossings and consent](http://exo/office/o-76e9617a04cd) · [#3705](https://github.com/cybersicilian/exilecraft/issues/3705).** 9380797735 adds a crouched plate reading, four smith checks and the eleven-car pin, binds Delve prompts to character and room, and tests the last paid order. 8c06a6bf43 updates four ledger notes and three map roles. Both maps matched, 27,095 rows and 531 systems. Java parsed only. [Nightly .6](http://exo/#/card/c-4b4446) owns build and play. Leave Delve display and depths to #3721 and #3714.
 
-**2026-12-27 · [Field trials](http://exo/office/o-dc77257d808e) · [#3705](https://github.com/cybersicilian/exilecraft/issues/3705).** c594a2d367 adds a priced half load, faded tracks and private Delve recall. It protects a single fork return and the opening shelf allowance. A receipt plus an unseen move can still look alike until a full count. e0956b7ac6 updates 27,093 entries in 531 systems. Maps matched d23d29704. Checked 17 Java files, two language files and bounded models. No build or play. [Prior trials](docs/handoff/current-state-archive.md) · [Shelf rules](docs/economy.md).
-
 **2026-12-27 · Hints.** 326 hints, [36 clues](docs/history-skill.md), 9 new firsts. Tests passed before #3450. Cave-ins and discovery require upright floor-to-roof props. [#1352](https://github.com/cybersicilian/exilecraft/issues/1352) · Cinnabar, signals and power across game and web UI. Check `tools/lang/power_words.py --check-owned` and `--check MODS` against Nightly .4. Verified 768 labels and 149 manuals offline. Pre-existing #3716 stage and #3702 notice-board fixture drift unchanged. Next pack check names, manual links, narration and advanced tooltips under #3450.
 
-**2026-12-27 · [#3700](https://github.com/cybersicilian/exilecraft/issues/3700) · [route guide](http://exo/office/o-fe5ba64ffd76).** d3ead1f20 adds sail and bearing crafts, corrects route dependencies and replaces step counters with instructions. The wiki shows wool-based sail crafting and labels iron and copper nugget alternatives for alloy. Check with `python3 -B tools/wiki/test_step_recipes.py`. Verified all 1,179 map entries across 11 acts and 21 trades using installed art. Run `python3 -B tools/wiki/test_advancement_art.py` too. Local only. Ledger and wiki share main, choice and side marks. Run `python3 -B -m unittest discover -s tools/advancements` and `python3 -B tools/wiki/test_map_roles.py`. Offline walk reached Act 10. Java parsed only. Check Ledger in the next build. [#3337](https://github.com/cybersicilian/exilecraft/issues/3337) still needs two players from Wake to rejoin. Previous alpha 44f91ba79 passed 467 omission checks.
+[Earlier field trials and routes](docs/handoff/current-state-archive/03a-earlier-checks-before-nightly-5.md#field-trials-and-routes) · [#3700](https://github.com/cybersicilian/exilecraft/issues/3700) check Ledger in the pack. [#3337](https://github.com/cybersicilian/exilecraft/issues/3337) needs two people from Wake to rejoin.
 
 Prior alpha and server ZIP checks in 2026-12-27/break. Keep `refs/rescue/exilecraft-alpha-20261227-premerge` per #3704.
 
@@ -140,7 +138,7 @@ Prior alpha and server ZIP checks in 2026-12-27/break. Keep `refs/rescue/exilecr
 
 [Landfall](http://exo/office/o-1bb1597d7059) · Act 1 reached in simulation only.
 
-[Earlier checks before Nightly 5](docs/handoff/current-state-archive/03-december-20-additional-current-state.md#earlier-checks-before-nightly-5) · Installer, kitchen, combat, landmarks, Fathom and Tread.
+[Earlier checks before Nightly 5](docs/handoff/current-state-archive/03a-earlier-checks-before-nightly-5.md#earlier-checks-before-nightly-5) · Installer, kitchen, combat, landmarks, Fathom and Tread.
 
 Further current-state details: [current state archive](docs/handoff/current-state-archive.md).
 
