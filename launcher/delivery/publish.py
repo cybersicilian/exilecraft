@@ -1,4 +1,6 @@
 """Turn the existing full .mrpack into a client-only content-addressed release."""
+from concurrent.futures import ThreadPoolExecutor
+from threading import local
 from dataclasses import dataclass
 from hashlib import sha256
 from itertools import islice
@@ -101,7 +103,7 @@ class Publisher:
         self.session.mount("https://",HTTPAdapter(max_retries=retry))
 
     def call(self, verb, key, body=None, absent=False):
-        result = self.session.request(verb, self.endpoint + key, data=body, timeout=(10,120), allow_redirects=False)
+        result = self.session.request(verb, self.endpoint + key, data=body, timeout=(180 if body and len(body)>SMALL else 15,180), allow_redirects=False)
         if absent and result.status_code == 404:
             return None
         if result.status_code not in (200,204):
@@ -133,9 +135,15 @@ class Publisher:
 
     def publish(self, z, build, channel):
         old = self.pointer(channel)["manifest"]
-        count = total = 0
-        for group in batched(build.objects,32):
-            missing = json.loads(self.call("POST","missing",encode(group)))
+        workers = local()
+
+        def transfer(group):
+            if not hasattr(workers,"client"):
+                workers.client=Publisher(self.endpoint.removesuffix("/v1/"),
+                    self.session.headers["Authorization"].removeprefix("Bearer "),self.session.verify)
+            client=workers.client
+            count = total = 0
+            missing = json.loads(client.call("POST","missing",encode(group)))
             frames = bytearray()
             for h in missing:
                 if h not in group:
@@ -148,11 +156,27 @@ class Publisher:
                 if len(contents) <= SMALL:
                     frames.extend(h.encode()+struct.pack(">I",len(contents))+contents)
                 else:
-                    self.call("PUT","files/"+h,contents)
+                    client.call("PUT","files/"+h,contents)
             if frames:
-                self.call("POST","upload",bytes(frames))
-            if missing and json.loads(self.call("POST","missing",encode(group))):
+                client.call("POST","upload",bytes(frames))
+            if missing and json.loads(client.call("POST","missing",encode(group))):
                 raise RuntimeError("Incomplete upload, channel unchanged")
+            return count,total
+
+        # Only immutable objects can transfer in parallel. Commit the channel once all verify.
+        groups = sorted(build.objects, key=lambda h: build.objects[h].file_size > SMALL)
+        count = total = 0
+        with ThreadPoolExecutor(max_workers=10) as pool, ThreadPoolExecutor(max_workers=2) as large:
+            jobs=[]
+            for group in batched(groups,32):
+                target=large if any(build.objects[h].file_size>SMALL for h in group) else pool
+                jobs.append(target.submit(transfer,group))
+            for index,job in enumerate(jobs,1):
+                n,size=job.result()
+                count += n
+                total += size
+                if index % 50 == 0:
+                    print("Verified",index*32,"objects of",len(build.objects),flush=True)
         self.call("PUT","manifests/"+build.digest,build.body)
         self.switch(channel,build.digest,old)
         return {"manifest":build.digest,"channel":channel,"new_objects":count,"payload_bytes":total}

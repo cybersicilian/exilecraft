@@ -8,6 +8,7 @@ import secrets
 import shutil
 import subprocess
 import tempfile
+import time
 from uuid import UUID
 from zipfile import ZipFile
 
@@ -21,16 +22,24 @@ DATABASE = NAME+"-access"
 API = "https://api.cloudflare.com/client/v4"
 
 
-def check_owner(pin, user, account):
+def check_owner(pin, user, account, memberships=()):
     email = pin["email"].lower()
     account_id = pin["account_id"]
     if not re.fullmatch(r"[a-z0-9.]+@gmail\.com",email) or not re.fullmatch("[a-f0-9]{32}",account_id):
         raise ValueError("Expected Ian's pinned personal Gmail address and account ID")
     names = {email+"'s account",email,"ian caltabiano's account","ian caltabiano"}
-    if (user.get("email","").lower()!=email or user.get("verified") is not True
+    # Cloudflare OAuth /user may omit verified. Require a separate accepted membership then.
+    accepted=any(m.get("status")=="accepted" and m["account"].get("id")==account_id
+                 and m["account"].get("name")==account.get("name") for m in memberships)
+    confirmed=user.get("verified") is True or (
+        "verified" not in user and user.get("suspended") is False and accepted)
+    if (user.get("email","").lower()!=email or not confirmed or user.get("suspended")
             or account.get("id")!=account_id or account.get("name","").lower() not in names):
         raise PermissionError("Cloudflare identity, personal account name or account ID mismatch")
-    if pin["mode"] not in ("minecraft","microsoft") or str(UUID(pin["client"]))!=pin["client"]:
+    if pin["mode"]=="locked" and pin["client"] is None:
+        return
+    if (pin["mode"] not in ("minecraft","microsoft") or not isinstance(pin["client"],str)
+            or str(UUID(pin["client"]))!=pin["client"]):
         raise ValueError("Invalid Microsoft registration or access mode")
 
 
@@ -82,7 +91,9 @@ def verify(pin):
     session.trust_env=False
     session.headers["Authorization"]="Bearer "+auth["token"]
     prefix="/accounts/"+account
-    check_owner(pin,api_call(session,"/user"),api_call(session,prefix))
+    user=api_call(session,"/user")
+    memberships=api_call(session,"/memberships") if "verified" not in user else ()
+    check_owner(pin,user,api_call(session,prefix),memberships)
     return lambda path,*a,**kw: api_call(session,prefix+path,*a,**kw)
 
 
@@ -100,7 +111,7 @@ def ensure_private(api,create=False):
 def config(pin, database):
     return dict(name=NAME,main="worker.mjs",account_id=pin["account_id"],compatibility_date="2025-09-01",
                 workers_dev=True,preview_urls=False,observability={"enabled":False},
-                vars=dict(OWNER_ID=pin["account_id"],MS_CLIENT_ID=pin["client"],IDENTITY_MODE=pin["mode"]),
+                vars=dict(OWNER_ID=pin["account_id"],MS_CLIENT_ID=pin["client"] or "",IDENTITY_MODE=pin["mode"]),
                 d1_databases=[dict(binding="DB",database_name=DATABASE,database_id=database)],
                 r2_buckets=[dict(binding="PACK",bucket_name=BUCKET)])
 
@@ -171,9 +182,20 @@ def main():
     ensure_private(api)
     secrets_=json.loads(keys.read_text())
     pub=Publisher(endpoint,secrets_["PUBLISH_TOKEN"])
-    if json.loads(pub.call("GET","identity"))["account"]!=pin["account_id"]:
+    # Newly enabled workers.dev routes can briefly return a 404 during propagation.
+    for attempt in range(7):
+        result=pub.call("GET","identity",absent=args.verb=="deploy")
+        if result is not None:
+            break
+        if attempt==6:
+            raise RuntimeError("Worker route not ready. Recheck before publishing.")
+        time.sleep(5)
+    if json.loads(result)["account"]!=pin["account_id"]:
         raise PermissionError("Worker account mismatch")
     if args.verb=="deploy":
+        if pin["mode"]=="locked":
+            print("Private publisher ready. Player access locked pending registration.")
+            return
         (home/"delivery.json").write_bytes(encode(dict(endpoint=endpoint,client=pin["client"],mode=pin["mode"])))
         return
     if args.verb=="publish":

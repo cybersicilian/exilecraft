@@ -113,6 +113,19 @@ def check(tmp, admin, player, classes):
     assert admin.session.put(admin.endpoint+"channels/stable",data=encode(dict(
         manifest=nightly["manifest"],expected=base["manifest"]))).status_code==409
     assert admin.rollback("stable")==base["manifest"]
+    # Exercise multiple concurrent batches, including a separate large file.
+    multi=tmp/"parallel.mrpack"
+    with ZipFile(tmp/"test.mrpack") as old, ZipFile(multi,"w") as out:
+        for name in old.namelist():
+            out.writestr(name,old.read(name))
+        for i in range(131):
+            out.writestr(f"overrides/config/batch/{i}",f"unique-{i}".encode())
+        out.writestr("overrides/config/large",b"L"*90000)
+    with ZipFile(multi) as z:
+        grouped=bundle(z,"batch")
+        assert admin.publish(z,grouped,"beta")["new_objects"]==132
+        assert admin.publish(z,grouped,"beta")["new_objects"]==0
+        assert admin.rollback("beta")==beta["manifest"]
     if classes:
         store = tmp/"trust.p12"
         subprocess.run(["keytool","-importcert","-noprompt","-alias","loopback","-keystore",store,"-file",tmp/"cert.pem",

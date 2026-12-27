@@ -15,7 +15,11 @@ Only Ian Caltabiano's personal Gmail Cloudflare account is authorized. Never use
 }
 ```
 
-The CLI checks the current login, verified email, exact account ID and personal account name before any live operation. Wrangler's account environment and generated configuration use the same pinned ID. The operator command fails closed on a wrong login or an unrecognized account name. It also refuses public R2 domains or a storage class other than Standard. Worker and database names are dedicated to this project. Start with a registered workers.dev subdomain and R2 enabled on the personal account. Verify billing before activation.
+The CLI checks the current login, authenticated email, exact account ID and personal account name before any live operation. Wrangler's account environment and generated configuration use the same pinned ID. The operator command fails closed on a wrong login or an unrecognized account name. It also refuses public R2 domains or a storage class other than Standard. Worker and database names are dedicated to this project. Start with a registered workers.dev subdomain and R2 enabled on the personal account. Verify billing before activation.
+
+If OAuth omits the verification flag, the CLI also requires an unsuspended user and an accepted membership with that exact account name and ID. An explicit false verification flag always blocks deployment.
+
+Before Microsoft registration, set `mode` to `"locked"` and `client` to JSON `null` for a publisher-only deployment. Sign-in and friend administration are disabled and no player configuration is generated. Set the real client ID and appropriate identity mode and redeploy to enable sign-in. Rebuild the player distribution with the resulting delivery.json.
 
 ## Microsoft application
 

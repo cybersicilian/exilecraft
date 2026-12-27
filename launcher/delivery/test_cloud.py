@@ -17,6 +17,22 @@ class CloudGuard(unittest.TestCase):
             with self.assertRaises(PermissionError):
                 check_owner(pin,user|other,account)
 
+    def test_oauth_membership_and_locked_mode(self):
+        pin={"email":"fixture@gmail.com","account_id":"a"*32,"mode":"locked","client":None}
+        account={"name":"fixture@gmail.com's Account","id":"a"*32}
+        user={"email":pin["email"],"suspended":False}
+        member={"status":"accepted","account":account}
+        check_owner(pin,user,account,[member])
+        self.assertEqual(config(pin,"local")["vars"]["MS_CLIENT_ID"],"")
+        for bad in [[],[member|{"status":"pending"}],[member|{"account":account|{"id":"b"*32}}]]:
+            with self.assertRaises(PermissionError):
+                check_owner(pin,user,account,bad)
+        for extra in [{"verified":False},{"suspended":True},{"email":"wrong@gmail.com"}]:
+            with self.assertRaises(PermissionError):
+                check_owner(pin,user|extra,account,[member])
+        with self.assertRaises(ValueError):
+            check_owner(pin|{"mode":"microsoft"},user,account,[member])
+
     def test_public_access(self):
         bucket={"name":BUCKET,"storage_class":"Standard"}
         private(bucket,{"enabled":False},{"domains":[]})
