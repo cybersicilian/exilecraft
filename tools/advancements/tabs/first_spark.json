@@ -43,7 +43,7 @@
       "frame": "goal",
       "icon": "createaddition:capacitor",
       "title": "First Spark",
-      "description": "Make a Capacitor (a copper sheet, a zinc sheet, paper and a redstone torch) and place an LV Wire Connector (a copper ingot and 4 terracotta, at the Workbench).",
+      "description": "Make a Capacitor (a copper sheet, a zinc sheet, paper and a signal torch) and place an LV Wire Connector (a copper ingot and 4 terracotta, at the Workbench).",
       "criteria": [
         {
           "kind": "have",
@@ -136,7 +136,7 @@
       "required": false,
       "icon": "computercraft:computer_normal",
       "title": "Computer",
-      "description": "At the Workbench, make a Computer (iron and tin sheets, glass panes, an electron tube, copper wire, redstone) and Monitors (iron sheets, glass panes, a tube). Place both.",
+      "description": "At the Workbench, make a Computer (iron and tin sheets, glass panes, an electron tube, copper wire, cinnabar) and Monitors (iron sheets, glass panes, a tube). Place both.",
       "criteria": [
         {
           "kind": "hint",
@@ -763,7 +763,7 @@
       "required": false,
       "icon": "computercraft:disk_drive",
       "title": "Sneakernet",
-      "description": "Fit a disk drive beside the computer. Make a floppy from paper, dye and redstone to carry a program to the next workshop.",
+      "description": "Fit a disk drive beside the computer. Make a floppy from paper, dye and cinnabar dust to carry a program to the next workshop.",
       "criteria": [
         {
           "kind": "hint",
@@ -844,7 +844,7 @@
       "required": false,
       "icon": "computercraft:speaker",
       "title": "Shift Bell",
-      "description": "Install a speaker, a redstone relay and networking cable. A program can sound the speaker when the relay reads a signal.",
+      "description": "Install a speaker, a computer signal relay and networking cable. A program can sound the speaker when the relay reads a signal.",
       "criteria": [
         {
           "kind": "hint",
@@ -855,7 +855,7 @@
         {
           "kind": "hint",
           "match": "computercraft:redstone_relay",
-          "say": "Place a redstone relay",
+          "say": "Place a computer signal relay",
           "trigger": "place"
         },
         {
@@ -1308,7 +1308,7 @@
       "required": false,
       "icon": "alexscaves:magnetic_activator",
       "title": "The Floating Line",
-      "description": "Make a magnetic activator with scrap and redstone. Lay four magnetic levitation rails and bring a minecart for the first run.",
+      "description": "Make a magnetic activator with scrap and cinnabar. Lay four magnetic levitation rails and bring a minecart for the first run.",
       "criteria": [
         {
           "kind": "hint",
@@ -1756,7 +1756,7 @@
       "required": false,
       "icon": "botania:mana_detector",
       "title": "Reading the Pulse",
-      "description": "Put a Mana Detector across a burst’s path. Infuse dye for mana powder and use it on a redstone torch recipe to make an Animated Torch for the signal.",
+      "description": "Put a Mana Detector across a burst’s path. Infuse dye for mana powder and use it on a signal torch recipe to make an Animated Torch for the signal.",
       "criteria": [
         {
           "kind": "hint",
@@ -1996,7 +1996,7 @@
       "icon": "createaddition:capacitor",
       "title": "First spark",
       "frame": "task",
-      "description": "Make a Capacitor (a copper sheet, a zinc sheet, paper and a redstone torch) and place an LV Wire Connector (a copper ingot and 4 terracotta, at the Workbench).",
+      "description": "Make a Capacitor (a copper sheet, a zinc sheet, paper and a signal torch) and place an LV Wire Connector (a copper ingot and 4 terracotta, at the Workbench).",
       "criteria": [
         {
           "kind": "advancement",
@@ -2187,7 +2187,7 @@
       "icon": "computercraft:computer_normal",
       "title": "A computer",
       "frame": "task",
-      "description": "At the Workbench, make a Computer (iron and tin sheets, glass panes, an electron tube, copper wire, redstone) and Monitors (iron sheets, glass panes, a tube). Place both.",
+      "description": "At the Workbench, make a Computer (iron and tin sheets, glass panes, an electron tube, copper wire, cinnabar) and Monitors (iron sheets, glass panes, a tube). Place both.",
       "criteria": [
         {
           "kind": "advancement",

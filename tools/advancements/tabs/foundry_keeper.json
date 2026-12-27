@@ -481,13 +481,13 @@
       "frame": "task",
       "icon": "create:redstone_link",
       "title": "A Signal Without Wire",
-      "description": "Wire across a whole yard is a chore. A redstone link sends a signal to every link set to the same two items, no wire between.",
+      "description": "Wire across a whole yard is a chore. A signal link sends a signal to every link set to the same two items, no wire between.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
           "match": "create:redstone_link",
-          "say": "Place a redstone link"
+          "say": "Place a signal link"
         }
       ]
     },

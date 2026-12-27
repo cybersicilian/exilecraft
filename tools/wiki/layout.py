@@ -3,8 +3,12 @@ from __future__ import annotations
 
 import json
 import re
+import sys
+from pathlib import Path
 from typing import Callable
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "lang"))
+from power_terms import display  # noqa: E402
 from views import BROWSE, ONE, TYPE, Page, Site, cat_slug, esc
 
 def rail(site: Site) -> str:
@@ -194,7 +198,7 @@ def view_guide(site: Site, g: dict) -> str:
 def view_main(site: Site, n_recipes: int) -> str:
     m, cnt, w = site.w["meta"], site.count, site.w
     bosses = sorted((p for p in site.pages if p["k"] == "boss" and p.get("order")), key=lambda p: p["order"])
-    quotes = [[q, p["s"], p["t"]] for p in site.pages if p.get("q") for q in p["q"]][:200]
+    quotes = [[display(q), p["s"], display(p["t"])] for p in site.pages if p.get("q") for q in p["q"]][:200]
     stats = "".join(f"<span><b>{v}</b>{k}</span>" for k, v in (("pages", len(site.pages)), ("recipes", n_recipes), ("bosses", cnt["boss"]),
                                                                 ("skills", cnt["skill"]), ("perks", cnt["perk"])) if v)
     every = "item, block, mob, boss, brew, dish, skill and perk" if cnt["skill"] else "item, block, mob, boss, brew and dish"

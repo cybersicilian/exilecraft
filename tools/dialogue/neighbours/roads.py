@@ -27,7 +27,7 @@ ROADS = (
     )),
     Road("exile_frontier:tolling_ring", RING,
          "The Ring has fallen. Look for your Tuned Core before you leave the field.", (
-        ("Show me the presses.", "Nine in the basin. Try coal cold, redstone with water and copper over a lit burner.",
+        ("Show me the presses.", "Nine in the basin. Try coal cold, cinnabar with water and copper over a lit burner.",
          "How do I heat brass?", "Feed a blaze burner beneath the basin. Run the mixer above it while the heat is up."),
         ("How do I help the smith?", "Bring ore and fuel. For cast iron, pour molten iron onto coal or charcoal on a casting table.",
          "How much iron?", "One ingot’s worth. Ninety millibuckets will do it."),

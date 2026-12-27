@@ -1,3 +1,8 @@
 {
-  "lore.block.aether.enchanted_gravitite": "After putting Gravitite Ore into an Altar and enchanting it, you get Enchanted Gravitite. This can be made into Gravitite tools and armor. When powered, Enchanted Gravitite blocks will float into the air, similarly to Gravitite Ore."
+  "itemGroup.aether.redstone_blocks": "Aether Cinnabar Blocks",
+  "lore.block.aether.enchanted_gravitite": "After putting Gravitite Ore into an Altar and enchanting it, you get Enchanted Gravitite. This can be made into Gravitite tools and armor. When powered, Enchanted Gravitite blocks will float into the air, similarly to Gravitite Ore.",
+  "lore.block.aether.holystone_button": "Crafted from Holystone, a button used to activate mechanisms and power.",
+  "lore.block.aether.holystone_pressure_plate": "Crafted from Holystone, a pressure plate used to activate mechanisms and power.",
+  "lore.block.aether.skyroot_button": "Crafted from Skyroot Planks, a button used to activate mechanisms and power.",
+  "lore.block.aether.skyroot_pressure_plate": "Crafted from Skyroot Planks. A wooden pressure plate used to activate mechanisms and power."
 }

@@ -83,7 +83,9 @@ jobs:
       - name: Advancement tabs are current, and every act tab moves every pillar its ladder builds (#1410)
         run: python3 tools/advancements/gen.py --check
       - name: Exile control labels and hints use power and signal terminology (#1352)
-        run: python3 tools/lang/power_words.py --check-owned
+        run: |
+          python3 tools/lang/power_words.py --check-owned
+          python3 -m unittest discover -s tools/lang -p 'test_power_terms.py'
       - name: Skald's Curve module matches its sources and receipt (#1723)
         run: python3 tools/skald/receipt.py --check && python3 tools/skald/receipt.py --self-test
       - name: Every later-tier problem has several orthogonal roads (problem register)

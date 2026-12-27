@@ -23,6 +23,9 @@ from pathlib import Path
 
 import player
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "lang"))
+from power_terms import prose  # noqa: E402
+
 HERE = Path(__file__).resolve().parent
 
 
@@ -394,7 +397,7 @@ def main() -> int:
             text, miss = player.apply(book.get("player", {}), c["file"], text)
             left += [f"{c['file']}: no match for {m}" for m in miss]
             left += [f"{c['file']}:{n}: names {w!r}" for n, w in player.mentions(text, named)]
-        chapters.append(Chapter(c, text, inline, ids))
+        chapters.append(Chapter(c, prose(text), inline, ids))
 
     plates = []
     for pl in book.get("plates", []):

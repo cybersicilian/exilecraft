@@ -49,7 +49,7 @@ Here is what happens:
 <ItemImage id="minecraft:netherite_upgrade_smithing_template" scale="4" />
 
 One thing the autocrafting algorithm *cannot* handle is recursive recipes. For example, duplication recipes like
-"1 redstone dust = 2 redstone dust", from throwing redstone in a Botania manapool. Another example would be smithing templates
+"1 cinnabar dust = 2 cinnabar dust", from throwing cinnabar in a Botania manapool. Another example would be smithing templates
 in vanilla Minecraft. However, there is [a way to handle these recipes.](../example-setups/recursive-crafting-setup.md)
 
 # Patterns
@@ -182,7 +182,7 @@ Pattern providers have a variety of modes:
 
 *   **Blocking Mode** stops the provider from pushing a new batch of ingredients if there are already
     ingredients in the machine.
-*   **Lock Crafting** can lock the provider under various redstone conditions, or until the result of the
+*   **Lock Crafting** can lock the provider under various cinnabar conditions, or until the result of the
     previous craft is inserted into that specific pattern provider.
 *   The provider can be shown or hidden on <ItemLink id="pattern_access_terminal" />s.
 

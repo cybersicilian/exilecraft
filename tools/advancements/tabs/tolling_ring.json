@@ -192,7 +192,7 @@
         {
           "kind": "have",
           "match": "minecraft:redstone_block|minecraft:bone_block|minecraft:lapis_block",
-          "say": "A wet-pressed block (redstone)"
+          "say": "A wet-pressed block (cinnabar)"
         },
         {
           "kind": "have",
@@ -959,7 +959,7 @@
       "frame": "goal",
       "icon": "create:gearshift",
       "title": "Reverse Gear",
-      "description": "Place a gearshift in a second branch. A redstone torch reverses its output. Keep the press on the first branch.",
+      "description": "Place a gearshift in a second branch. A signal torch reverses its output. Keep the press on the first branch.",
       "criteria": [
         {
           "kind": "hint",
@@ -971,7 +971,7 @@
           "kind": "hint",
           "trigger": "place",
           "match": "minecraft:redstone_torch",
-          "say": "Place a redstone torch"
+          "say": "Place a signal torch"
         }
       ]
     },
@@ -1242,7 +1242,7 @@
       "frame": "challenge",
       "icon": "create:mechanical_drill",
       "title": "The Moving Face",
-      "description": "Fit three drills to the carriage, brace them with iron bars and mark each end of the run with a redstone contact. Reverse the gantry to bring the carriage home.",
+      "description": "Fit three drills to the carriage, brace them with iron bars and mark each end of the run with a signal contact. Reverse the gantry to bring the carriage home.",
       "criteria": [
         {
           "kind": "hint",
@@ -1277,7 +1277,7 @@
       "frame": "task",
       "icon": "exile_core:davy_lamp",
       "title": "Watch the Flame",
-      "description": "Take a Davy lamp below ground and look closely at redstone ore. Turn back when the flame rises blue or sinks low.",
+      "description": "Take a Davy lamp below ground and look closely at cinnabar ore. Turn back when the flame rises blue or sinks low.",
       "criteria": [
         {
           "kind": "have",
@@ -1288,7 +1288,7 @@
           "kind": "hint",
           "trigger": "look",
           "match": "minecraft:redstone_ore|minecraft:deepslate_redstone_ore",
-          "say": "Inspect redstone ore up close"
+          "say": "Inspect cinnabar ore up close"
         }
       ]
     },

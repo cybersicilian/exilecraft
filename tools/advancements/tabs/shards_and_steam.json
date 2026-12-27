@@ -429,7 +429,7 @@
       "required": false,
       "icon": "chemlib:mercury",
       "title": "Quicksilver",
-      "description": "Crush redstone ore with crushing wheels for mercury sulfide dust. Distil it in a Retort (copper ingot over pane, bottle, pane) set against your Chemist's Bench room, with a fire lit by it.",
+      "description": "Crush cinnabar ore with crushing wheels for mercury sulfide dust. Distil it in a Retort (copper ingot over pane, bottle, pane) set against your Chemist's Bench room, with a fire lit by it.",
       "criteria": [
         {
           "kind": "have",
@@ -2374,7 +2374,7 @@
       "icon": "chemlib:mercury",
       "title": "Quicksilver",
       "frame": "task",
-      "description": "Crush redstone ore with crushing wheels for mercury sulfide dust. Distil it in a Retort (copper ingot over pane, bottle, pane) set against your Chemist's Bench room, with a fire lit by it.",
+      "description": "Crush cinnabar ore with crushing wheels for mercury sulfide dust. Distil it in a Retort (copper ingot over pane, bottle, pane) set against your Chemist's Bench room, with a fire lit by it.",
       "criteria": [
         {
           "kind": "advancement",

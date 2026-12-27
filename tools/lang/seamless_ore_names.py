@@ -11,6 +11,8 @@ its variants share; a host with a single variant is matched on its id's words. -
 the file would change. Silk touch giving the base block, and mining XP as the base, are Exile Core's
 compat/SeamlessOres.
 """
+import power_terms
+
 import glob
 import io
 import json
@@ -70,7 +72,7 @@ def names(lang, ids):
         for block, name in rows:
             code, rest = split_code(name)
             if words and rest.startswith(words + " "):
-                out["block.seamlessores." + block] = code + rest[len(words) + 1:]
+                out["block.seamlessores." + block] = code + power_terms.display(rest[len(words) + 1:])
     return dict(sorted(out.items()))
 
 

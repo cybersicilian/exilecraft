@@ -12,7 +12,7 @@
   "signature": {
     "node": "autocraft",
     "type": "recursion",
-    "challenge": "Teach, don't make: give the system a pattern once and it crafts the thing, and the parts of the thing, whenever it is asked. Two roads: AE2's assembler and pattern provider, or Create's factory gauges and redstone requester.",
+    "challenge": "Teach, don't make: give the system a pattern once and it crafts the thing, and the parts of the thing, whenever it is asked. Two roads: AE2's assembler and pattern provider, or Create's factory gauges and signal requester.",
     "keystones": [
       "ae2:molecular_assembler",
       "ae2:pattern_provider",

@@ -1,0 +1,5 @@
+{
+  "item.storagedrawers.max_redstone_upgrade": "Max Signal Upgrade",
+  "item.storagedrawers.min_redstone_upgrade": "Min Signal Upgrade",
+  "item.storagedrawers.redstone_upgrade": "Signal Upgrade"
+}

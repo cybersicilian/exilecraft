@@ -1,0 +1,16 @@
+{
+  "guidebook.electrodynamics.chapter.electricity.l13.3": "It will emit power when power is flowing through it.",
+  "guidebook.electrodynamics.chapter.electricity.l16": "Wires have the ability to be field-modified once placed in the world. If you right-click any insulated wire with Shears (excluding thick wires), it will remove the insulation from the wire. You can also apply woolen and ceramic insulation to an existing wire by right-clicking the insulation on the wire. A woolen wire can be converted to a logistical wire by right-clicking a piece of cinnabar on it. You can also dye wires by right-clicking the respective dye onto the wire. Note that this is a less-efficiant way to color wires than crafting them to the respective color!",
+  "guidebook.electrodynamics.chapter.electricity.l19.circuitbreaker.1": "The Circuit Breaker is an improved version of the Relay. Not only is able to be manually opened with power, but it will also open automatically if it senses that the transmitting voltage will damage a machine or if the transmitting current will damage a wire or machine:",
+  "guidebook.electrodynamics.chapter.electricity.l19.circuitmonitor.1": "The Circuit Monitor can be programmed to output power (strength of 15) when a certain condition is met:",
+  "guidebook.electrodynamics.chapter.electricity.l19.relay.1": "The Relay will stop the flow of electricity when powered:",
+  "guidebook.electrodynamics.chapter.electricity.l19.relay.2": "This is particularly useful, as it means that you can turn machines off and on without having to break a wire or waiting for them to fill up. The Relay also does not impose a power loss when power flows across it. This comes at a price however, as it is also a dumb switch, meaning it can only be opened manually with said power. This means the Relay is a useful logistical tool, but will not really be effective at protecting your downstream equipment.",
+  "guidebook.electrodynamics.chapter.fluids.l5.fluidvalve.2": "When powered however, it prevents fluids from flowing through it in any direction. This ability is passive and does not require power.",
+  "guidebook.electrodynamics.chapter.gases.l18.gasvalve.2": "When it receives power however, it prevents all gases from flowing.",
+  "guidebook.electrodynamics.chapter.generators.l1": "Electrodynamics offers several power sources for you to consider. Each has its pros and cons, so pick and choose the ones that suit you. It should be notes that all fuel-burning generators can be turned off with power.",
+  "guidebook.electrodynamics.chapter.quarry.step1l1": "Set up a ring of 4 Seismic Markers with one Marker at each corner. The ring must be a minimum of 3x3 and has a default maximum size of 66x66. Placing power next to a marker will display guide lines.",
+  "tooltip.electrodynamics.fluidvalve": "Blocks fluids when powered",
+  "tooltip.electrodynamics.gasvalve": "Blocks gases when powered",
+  "tooltip.electrodynamics.itemwire.info.redstone": "Conducts Power",
+  "tooltip.electrodynamics.seismicmarker.redstone": "Apply power for guide lines"
+}

@@ -124,8 +124,8 @@
           "name": "Test Lamp",
           "text": "touch a test lamp to a line and its glow shows whether it's live, and how strongly",
           "level": 5,
-          "needs": "a redstone lamp in hand",
-          "how": "Touch a redstone lamp to a wire to read its glow: how full the batteries feeding that line are, and whether it is live."
+          "needs": "a test lamp in hand",
+          "how": "Touch a test lamp to a wire to read its glow: how full the batteries feeding that line are, and whether it is live."
         },
         {
           "id": "fuse_box",

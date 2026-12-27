@@ -12,13 +12,13 @@ One might ask "How do I keep a certain amount of an item in stock, crafting more
 One solution is use of an <ItemLink id="export_bus" />, <ItemLink id="level_emitter" />, and <ItemLink id="crafting_card" /> to automatically request new items
 from your network's [autocrafting](../ae2-mechanics/autocrafting.md). This setup is for maintaining a large quantity of one item.
 
-You can of course make your network craft continuously, by omitting the level emitter and redstone card.
+You can of course make your network craft continuously, by omitting the level emitter and signal card.
 
 <GameScene zoom="6" interactive={true}>
   <ImportStructure src="../assets/assemblies/level_emitter_autostocking.snbt" />
 
   <BoxAnnotation color="#dddddd" min="1 1 0" max="2 1.3 1">
-        (1) Export Bus: Filtered to the desired item. Has a Redstone Card and Crafting Card. Power mode set to
+        (1) Export Bus: Filtered to the desired item. Has a Signal Card and Crafting Card. Power mode set to
         "Active with signal", Crafting behavior set to "Do not use stocked items".
         <Row><ItemImage id="redstone_card" scale="2" /> <ItemImage id="crafting_card" scale="2" /></Row>
   </BoxAnnotation>

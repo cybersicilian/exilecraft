@@ -1344,8 +1344,8 @@
   "how": "Link two distant grids through one transformer."
  },
  "engineering.test_lamp": {
-  "needs": "a redstone lamp in hand",
-  "how": "Touch a redstone lamp to a wire to read its glow: how full the batteries feeding that line are, and whether it is live."
+  "needs": "a test lamp in hand",
+  "how": "Touch a test lamp to a wire to read its glow: how full the batteries feeding that line are, and whether it is live."
  },
  "engineering.tolerances": {
   "needs": "a mechanical crafter",

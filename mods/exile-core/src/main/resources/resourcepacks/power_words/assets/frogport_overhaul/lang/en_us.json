@@ -1,6 +1,10 @@
 {
+  "frogport_overhaul.config.redstoneConfigurationEnabled": "Allow Signal Changes",
   "frogport_overhaul.gui.redstone_control": "Power Control",
+  "frogport_overhaul.redstone.action.ignore": "Ignore Power",
   "frogport_overhaul.redstone.action.ignore.description": "Power does not override the manual Frogport mode.",
   "frogport_overhaul.redstone.title": "Frogport Power Control",
-  "frogport_overhaul.tooltip.disabled_by_redstone": "Disabled by Power"
+  "frogport_overhaul.tooltip.disabled_by_redstone": "Disabled by Power",
+  "frogport_overhaul.tooltip.redstone_override": "Signal Override",
+  "frogport_overhaul.tooltip.section.redstone": "SIGNAL"
 }

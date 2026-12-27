@@ -141,7 +141,7 @@
    "signature": {
     "node": "autocraft",
     "type": "recursion",
-    "challenge": "Teach, don't make: give the system a pattern once and it crafts the thing, and the parts of the thing, whenever it is asked. Two roads: AE2's assembler and pattern provider, or Create's factory gauges and redstone requester.",
+    "challenge": "Teach, don't make: give the system a pattern once and it crafts the thing, and the parts of the thing, whenever it is asked. Two roads: AE2's assembler and pattern provider, or Create's factory gauges and signal requester.",
     "keystones": [
      "ae2:molecular_assembler",
      "ae2:pattern_provider",
@@ -7941,7 +7941,7 @@
    "exists": false,
    "hidden": false,
    "title": "First Spark",
-   "description": "Make a Capacitor (a copper sheet, a zinc sheet, paper and a redstone torch) and place an LV Wire Connector (a copper ingot and 4 terracotta, at the Workbench).",
+   "description": "Make a Capacitor (a copper sheet, a zinc sheet, paper and a signal torch) and place an LV Wire Connector (a copper ingot and 4 terracotta, at the Workbench).",
    "pillar": "power",
    "criteria": [
     "A capacitor",
@@ -8124,7 +8124,7 @@
    "exists": false,
    "hidden": false,
    "title": "Computer",
-   "description": "At the Workbench, make a Computer (iron and tin sheets, glass panes, an electron tube, copper wire, redstone) and Monitors (iron sheets, glass panes, a tube). Place both.",
+   "description": "At the Workbench, make a Computer (iron and tin sheets, glass panes, an electron tube, copper wire, cinnabar) and Monitors (iron sheets, glass panes, a tube). Place both.",
    "pillar": "make",
    "criteria": [
     "Place a computer",
@@ -9298,7 +9298,7 @@
    "exists": false,
    "hidden": false,
    "title": "Sneakernet",
-   "description": "Fit a disk drive beside the computer. Make a floppy from paper, dye and redstone to carry a program to the next workshop.",
+   "description": "Fit a disk drive beside the computer. Make a floppy from paper, dye and cinnabar dust to carry a program to the next workshop.",
    "pillar": "store",
    "criteria": [
     "Place a disk drive",
@@ -9421,11 +9421,11 @@
    "exists": false,
    "hidden": false,
    "title": "Shift Bell",
-   "description": "Install a speaker, a redstone relay and networking cable. A program can sound the speaker when the relay reads a signal.",
+   "description": "Install a speaker, a computer signal relay and networking cable. A program can sound the speaker when the relay reads a signal.",
    "pillar": "build",
    "criteria": [
     "Place a speaker",
-    "Place a redstone relay",
+    "Place a computer signal relay",
     "Lay networking cable"
    ],
    "parent": "exile_frontier:first_spark/computer",
@@ -10021,7 +10021,7 @@
    "exists": false,
    "hidden": false,
    "title": "The Floating Line",
-   "description": "Make a magnetic activator with scrap and redstone. Lay four magnetic levitation rails and bring a minecart for the first run.",
+   "description": "Make a magnetic activator with scrap and cinnabar. Lay four magnetic levitation rails and bring a minecart for the first run.",
    "pillar": "move",
    "criteria": [
     "Place a magnetic activator",
@@ -10624,7 +10624,7 @@
    "exists": true,
    "hidden": false,
    "title": "Reading the Pulse",
-   "description": "Put a Mana Detector across a burst’s path. Infuse dye for mana powder and use it on a redstone torch recipe to make an Animated Torch for the signal.",
+   "description": "Put a Mana Detector across a burst’s path. Infuse dye for mana powder and use it on a signal torch recipe to make an Animated Torch for the signal.",
    "pillar": "power",
    "criteria": [
     "Place a Mana Detector",
@@ -12998,10 +12998,10 @@
    "exists": false,
    "hidden": false,
    "title": "A Signal Without Wire",
-   "description": "Wire across a whole yard is a chore. A redstone link sends a signal to every link set to the same two items, no wire between.",
+   "description": "Wire across a whole yard is a chore. A signal link sends a signal to every link set to the same two items, no wire between.",
    "pillar": "power",
    "criteria": [
-    "Place a redstone link"
+    "Place a signal link"
    ],
    "parent": "exile_frontier:foundry_keeper/packager",
    "after": [],
@@ -23057,7 +23057,7 @@
    "exists": false,
    "hidden": false,
    "title": "Quicksilver",
-   "description": "Crush redstone ore with crushing wheels for mercury sulfide dust. Distil it in a Retort (copper ingot over pane, bottle, pane) set against your Chemist's Bench room, with a fire lit by it.",
+   "description": "Crush cinnabar ore with crushing wheels for mercury sulfide dust. Distil it in a Retort (copper ingot over pane, bottle, pane) set against your Chemist's Bench room, with a fire lit by it.",
    "pillar": "magic",
    "criteria": [
     "Mercury"
@@ -28153,7 +28153,7 @@
    "pillar": "make",
    "criteria": [
     "A cold-pressed block (hay, coal)",
-    "A wet-pressed block (redstone)",
+    "A wet-pressed block (cinnabar)",
     "A hot-pressed block (iron, copper)"
    ],
    "parent": "exile_frontier:tolling_ring/press",
@@ -29317,11 +29317,11 @@
    "exists": false,
    "hidden": false,
    "title": "Reverse Gear",
-   "description": "Place a gearshift in a second branch. A redstone torch reverses its output. Keep the press on the first branch.",
+   "description": "Place a gearshift in a second branch. A signal torch reverses its output. Keep the press on the first branch.",
    "pillar": "power",
    "criteria": [
     "Fit a gearshift",
-    "Place a redstone torch"
+    "Place a signal torch"
    ],
    "parent": "exile_frontier:tolling_ring/ring_cutoff",
    "after": [
@@ -29686,7 +29686,7 @@
    "exists": false,
    "hidden": false,
    "title": "The Moving Face",
-   "description": "Fit three drills to the carriage, brace them with iron bars and mark each end of the run with a redstone contact. Reverse the gantry to bring the carriage home.",
+   "description": "Fit three drills to the carriage, brace them with iron bars and mark each end of the run with a signal contact. Reverse the gantry to bring the carriage home.",
    "pillar": "make",
    "criteria": [
     "Fit 3 drills",
@@ -29723,11 +29723,11 @@
    "exists": false,
    "hidden": false,
    "title": "Watch the Flame",
-   "description": "Take a Davy lamp below ground and look closely at redstone ore. Turn back when the flame rises blue or sinks low.",
+   "description": "Take a Davy lamp below ground and look closely at cinnabar ore. Turn back when the flame rises blue or sinks low.",
    "pillar": "explore",
    "criteria": [
     "Bring a Davy lamp",
-    "Inspect redstone ore up close"
+    "Inspect cinnabar ore up close"
    ],
    "parent": "exile_frontier:tolling_ring/route_delve",
    "after": [
@@ -32599,7 +32599,7 @@
    "exists": false,
    "hidden": false,
    "title": "Fluix",
-   "description": "Charge certus under a spout of Liquid Resonance, then drop it in water with redstone and nether quartz. It turns to fluix, the network's crystal.",
+   "description": "Charge certus under a spout of Liquid Resonance, then drop it in water with cinnabar dust and nether quartz. It turns to fluix, the network's crystal.",
    "pillar": "store",
    "criteria": [
     "A fluix crystal"

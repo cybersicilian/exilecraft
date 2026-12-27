@@ -12,6 +12,7 @@ on:
       - "pack/**"
       - "docs/**"
       - "tools/wiki/**"
+      - "tools/lang/power_terms.py"
       - "tools/encyclopedia/src/**"
       - "tools/encyclopedia/plates/**"
       - ".github/workflows/wiki.yml"

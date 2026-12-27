@@ -130,7 +130,7 @@
       "frame": "goal",
       "icon": "ae2:fluix_crystal",
       "title": "Fluix",
-      "description": "Charge certus under a spout of Liquid Resonance, then drop it in water with redstone and nether quartz. It turns to fluix, the network's crystal.",
+      "description": "Charge certus under a spout of Liquid Resonance, then drop it in water with cinnabar dust and nether quartz. It turns to fluix, the network's crystal.",
       "criteria": [
         {
           "kind": "have",
@@ -766,7 +766,7 @@
       "icon": "ae2:fluix_crystal",
       "title": "Fluix",
       "frame": "task",
-      "description": "Charge certus under a spout of Liquid Resonance, then drop it in water with redstone and nether quartz. It turns to fluix, the network's crystal.",
+      "description": "Charge certus under a spout of Liquid Resonance, then drop it in water with cinnabar dust and nether quartz. It turns to fluix, the network's crystal.",
       "criteria": [
         {
           "kind": "advancement",

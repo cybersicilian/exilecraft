@@ -14,17 +14,19 @@ resource pack, which loads above every mod (ExileCore registers it, always on):
 Guide books kept as asset files (Immersive Engineering's manual, AE2's guide, Patchouli books) get a whole-file copy
 at the same path when a rule changes them. Lang namespaces in the one_resonance pack are left to tools/lang/one_resonance.py,
 which applies the same rules (and HAND, the strings written by hand in 67b3a001), so the two packs never fight over a key.
-Block and item names (Redstone Link, Redstone Relay, Redstone Comparator) stay. --check writes nothing and exits 1 on a
-change or on a string the rules leave with a banned phrase (listed either way: give it a HAND entry or a rule).
+Item names and visible book prose follow the mineral cabinet and wiring terminology. Minecraft and NeoForge labels
+are pinned in HAND so generation also works with just the mods directory. --check reports stale output.
 """
 import glob, io, json, os, re, sys, zipfile
+
+import power_terms
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../.."))
 sys.path.insert(0, os.path.join(ROOT, "tools", "progression"))
 from repo_paths import PACK_RUN  # noqa: E402
 
 PACK = os.path.join(ROOT, "mods/exile-core/src/main/resources/resourcepacks/power_words")
-MCMETA = {"pack": {"description": "Exile: power, not redstone signals (#1352)", "pack_format": 34}}
+MCMETA = {"pack": {"description": "Exile: Signals and Power", "pack_format": 34}}
 with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "power_words_hand.json"), encoding="utf-8") as _f:
     HAND = json.load(_f)  # {namespace: {key: text}}: Ian-reviewed prose that beats the rules
 NOT_SWITCH = r"(?!\s+(?:dust|ores?|torch|blocks?|lamp|comparator|repeater|links?|wires?|ingots?|alloy|crystals?)\b)"
@@ -56,7 +58,7 @@ RULES = [
 RULES = [(re.compile(p.replace("<", r"(?<![A-Za-z])").replace(">", r"(?![A-Za-z])"), re.I), r) for p, r in RULES]
 BANNED = re.compile(r"(?i)redstone (signal|pulse|control|power)|signal strength")
 SMALL = {"a", "an", "of", "by", "the", "to"}
-BOOKS = re.compile(r"assets/[^/]+/(?:manual|ae2guide|patchouli_books|book|books|wiki|guide|[a-z_]+_guide)/.*\.(?:json|md|txt)$")
+BOOKS = re.compile(r"assets/[^/]+/(?:manual|ae2guide|patchouli_books|book|books|wiki|guide|[a-z_]+_guide)/.*\.(?:json|mdx?|txt)$")
 
 
 def _cased(src, new):
@@ -70,9 +72,11 @@ def _cased(src, new):
 
 
 def rewrite(text):
+    if not power_terms.TERM.search(text) and "signal strength" not in text.lower():
+        return text
     for pat, rep in RULES:
         text = pat.sub(lambda m: _cased(m.group(0), rep(m) if callable(rep) else m.expand(rep)), text)
-    return text
+    return power_terms.prose(text)
 
 
 def _jars(paths):
@@ -105,7 +109,7 @@ def owned_langs():
 def resonance_namespaces():
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import one_resonance
-    return set(one_resonance.RULES) | set(one_resonance.FIXED) | set(one_resonance.NAMES)
+    return set(one_resonance.RULES)
 
 
 def collect(paths):
@@ -129,25 +133,20 @@ def collect(paths):
     return langs, books
 
 
-# Our tutorials and control labels should use the pack's terms at source. Leave
-# named parts (Redstone Link, Redstone Torch) and crafting materials alone.
-SWITCH_WORDS = re.compile(
-    r"redstone settings?\b|(?:gives?|pulse with|power it with) redstone\b" + NOT_SWITCH, re.I)
-
-
+# Check the actual player text, including materials and named parts.
 def check_owned():
     bad = []
     for ns, lang in owned_langs().items():
-        if not ns.startswith("exile_"):
-            continue
         for key, text in lang.items():
-            if not isinstance(text, str) or "redstone" not in text.lower():
-                continue
-            label = key.endswith(".setting.redstone") and text.lower() == "redstone"
-            if label or BANNED.search(text) or SWITCH_WORDS.search(text) or rewrite(text) != text:
+            if isinstance(text, str) and (BANNED.search(text) or power_terms.prose(text) != text):
                 bad.append(f"{key}: {text}")
+    for file in glob.glob(os.path.join(ROOT, "mods/*/src/main/resources/resourcepacks/*/assets/*/lang/en_us.json")):
+        with open(file, encoding="utf-8") as handle:
+            for key, text in json.load(handle).items():
+                if isinstance(text, str) and power_terms.prose(text) != text:
+                    bad.append(f"{key}: {text}")
     for line in bad:
-        print("Use power or signal terminology:", line)
+        print("Use pack terminology:", line)
     return int(bool(bad))
 
 
@@ -162,21 +161,27 @@ def main(argv):
     langs, books = collect(paths)
     owned = owned_langs()
     files, left, total, books_out = {os.path.join(PACK, "pack.mcmeta"): json.dumps(MCMETA, indent=2) + "\n"}, [], 0, 0
-    for ns in sorted(set(langs) - skip):
-        lang = {**langs[ns], **owned.get(ns, {})}
-        out = {}
+    for ns in sorted((set(langs) | set(HAND)) - skip):
+        # An installed Exile jar can lag behind the source checkout.
+        lang = {} if ns.startswith("exile_") else langs.get(ns, {})
+        lang = {**lang, **owned.get(ns, {})}
+        out = dict(HAND.get(ns, {}))
         for key, text in sorted(lang.items()):
             if isinstance(text, str):
                 new = HAND.get(ns, {}).get(key) or rewrite(text)
                 if new != text:
                     out[key] = new
-                if BANNED.search(new):
+                if BANNED.search(new) or power_terms.prose(new) != new:
                     left.append(f"{ns} {key}: {new[:120]}")
         if out:
             total += len(out)
-            files[os.path.join(PACK, f"assets/{ns}/lang/en_us.json")] = json.dumps(out, indent=2, ensure_ascii=False) + "\n"
+            files[os.path.join(PACK, f"assets/{ns}/lang/en_us.json")] = json.dumps(dict(sorted(out.items())), indent=2, ensure_ascii=False) + "\n"
+    # The hand-written Portable Stellar Cannon guide (#1576) replaces the
+    # upstream page outright. Never regenerate or prune that authored asset.
+    manual = "assets/celestech/wiki/en_us/canon.json"
+    books.pop(manual, None)
     for path, text in sorted(books.items()):  # the one_resonance pack holds no books, so none is skipped
-        new = rewrite(text)
+        new = power_terms.book(path, text, rewrite)
         if new != text:
             files[os.path.join(PACK, path)] = new
             books_out += 1
@@ -184,7 +189,7 @@ def main(argv):
             if BANNED.search(line):
                 left.append(f"{path}: {line.strip()[:120]}")
     stale = []
-    known = set(files)
+    known = set(files) | {os.path.join(PACK, manual)}
     for old in glob.glob(os.path.join(PACK, "**", "*"), recursive=True):
         if os.path.isfile(old) and old not in known:
             stale.append(os.path.relpath(old, ROOT))
