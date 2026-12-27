@@ -12,7 +12,11 @@ public final class DriftWater {
     private DriftWater() {}
 
     public static boolean clear(ServerLevel level, int x, int y, int z) {
-        if (!Fathom.is(level) || !SeaDeeps.fathomOpen()) return false;
+        if (!Fathom.is(level) || !SeaDeeps.fathomOpen()
+                || x <= Integer.MIN_VALUE + DriftPlacement.HALF_WIDTH
+                || x >= Integer.MAX_VALUE - DriftPlacement.HALF_WIDTH
+                || z <= Integer.MIN_VALUE + DriftPlacement.HALF_WIDTH
+                || z >= Integer.MAX_VALUE - DriftPlacement.HALF_WIDTH) return false;
         return DriftPlacement.canPlace(x, y, z, SeaDeeps.fathomFloor(x, z), SeaDeeps.share(x, z),
                 (minX, minY, minZ, maxX, maxY, maxZ) -> {
                     if (minY < level.getMinBuildHeight() || maxY >= level.getMaxBuildHeight()) return false;
