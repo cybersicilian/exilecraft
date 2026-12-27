@@ -5,7 +5,7 @@
       "modid": "tconstruct"
     }
   ],
-  "parent": "exile_core:landfall/route_hands",
+  "parent": "exile_core:landfall/route_awake",
   "display": {
     "icon": {
       "id": "tconstruct:small_blade"
@@ -39,6 +39,15 @@
         ],
         "any": false
       }
+    },
+    "after:exile_core:landfall/route_awake": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_core:landfall/route_awake"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
@@ -47,6 +56,9 @@
     ],
     [
       "after"
+    ],
+    [
+      "after:exile_core:landfall/route_awake"
     ]
   ]
 }

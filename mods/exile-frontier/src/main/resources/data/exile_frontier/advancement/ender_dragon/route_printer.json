@@ -5,7 +5,7 @@
       "modid": "schematicenergistics"
     }
   ],
-  "parent": "exile_frontier:ender_dragon/route_network",
+  "parent": "exile_frontier:ender_dragon/route_beacon",
   "display": {
     "icon": {
       "id": "schematicenergistics:cannon_interface"
@@ -30,11 +30,24 @@
         ],
         "any": false
       }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:ender_dragon/route_network",
+          "exile_frontier:ender_dragon/route_requester"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
     [
       "c0"
+    ],
+    [
+      "after"
     ]
   ]
 }

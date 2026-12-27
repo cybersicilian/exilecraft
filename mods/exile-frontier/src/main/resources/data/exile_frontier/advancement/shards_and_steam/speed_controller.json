@@ -29,11 +29,23 @@
         "match": "create:rotation_speed_controller",
         "count": 1
       }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:shards_and_steam/precision"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
     [
       "c0"
+    ],
+    [
+      "after"
     ]
   ]
 }

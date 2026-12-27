@@ -5,7 +5,7 @@
       "modid": "create"
     }
   ],
-  "parent": "exile_frontier:shards_and_steam/root",
+  "parent": "exile_frontier:shards_and_steam/route_bellbronze",
   "display": {
     "icon": {
       "id": "create:fluid_tank"
@@ -40,6 +40,24 @@
         ],
         "any": false
       }
+    },
+    "after:exile_frontier:shards_and_steam/root": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:shards_and_steam/root"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:shards_and_steam/route_alloys": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:shards_and_steam/route_alloys"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
@@ -48,6 +66,12 @@
     ],
     [
       "after"
+    ],
+    [
+      "after:exile_frontier:shards_and_steam/root"
+    ],
+    [
+      "after:exile_frontier:shards_and_steam/route_alloys"
     ]
   ]
 }

@@ -5,7 +5,7 @@
       "item": "exile_frontier:splinter_core"
     }
   ],
-  "parent": "exile_frontier:shards_and_steam/root",
+  "parent": "exile_frontier:shards_and_steam/route_raid",
   "display": {
     "icon": {
       "id": "exile_frontier:splinter_core"
@@ -40,6 +40,24 @@
         ],
         "any": false
       }
+    },
+    "after:exile_frontier:shards_and_steam/root": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:shards_and_steam/root"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:shards_and_steam/route_raid": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:shards_and_steam/route_raid"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
@@ -48,6 +66,12 @@
     ],
     [
       "after"
+    ],
+    [
+      "after:exile_frontier:shards_and_steam/root"
+    ],
+    [
+      "after:exile_frontier:shards_and_steam/route_raid"
     ]
   ]
 }

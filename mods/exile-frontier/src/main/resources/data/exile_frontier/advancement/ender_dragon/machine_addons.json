@@ -5,7 +5,7 @@
       "modid": "oritech"
     }
   ],
-  "parent": "exile_frontier:ender_dragon/reactor",
+  "parent": "exile_frontier:ender_dragon/atomic_forge",
   "display": {
     "icon": {
       "id": "oritech:machine_processing_addon"
@@ -28,11 +28,23 @@
         "match": "oritech:machine_processing_addon|oritech:machine_extender",
         "count": 1
       }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:ender_dragon/atomic_forge"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
     [
       "c0"
+    ],
+    [
+      "after"
     ]
   ]
 }

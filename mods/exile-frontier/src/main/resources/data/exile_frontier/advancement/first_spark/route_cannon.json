@@ -5,7 +5,7 @@
       "modid": "createbigcannons"
     }
   ],
-  "parent": "exile_frontier:first_spark/route_bronze",
+  "parent": "exile_frontier:first_spark/root",
   "display": {
     "icon": {
       "id": "createbigcannons:solid_shot"
@@ -30,11 +30,24 @@
         ],
         "any": false
       }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:first_spark/route_bronze",
+          "exile_frontier:first_spark/route_wheels"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
     [
       "c0"
+    ],
+    [
+      "after"
     ]
   ]
 }

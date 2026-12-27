@@ -5,7 +5,7 @@
       "modid": "tfmg"
     }
   ],
-  "parent": "exile_frontier:tolling_ring/route_smeltery",
+  "parent": "exile_frontier:tolling_ring/route_coke",
   "display": {
     "icon": {
       "id": "tfmg:cast_iron_ingot"
@@ -40,6 +40,15 @@
         ],
         "any": false
       }
+    },
+    "after:exile_frontier:tolling_ring/route_smeltery": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:tolling_ring/route_smeltery"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
@@ -48,6 +57,9 @@
     ],
     [
       "after"
+    ],
+    [
+      "after:exile_frontier:tolling_ring/route_smeltery"
     ]
   ]
 }

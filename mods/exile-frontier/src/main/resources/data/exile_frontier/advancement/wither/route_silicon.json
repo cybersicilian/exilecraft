@@ -5,7 +5,7 @@
       "modid": "ae2"
     }
   ],
-  "parent": "exile_frontier:wither/route_current",
+  "parent": "exile_frontier:wither/route_fluix",
   "display": {
     "icon": {
       "id": "ae2:silicon"
@@ -30,11 +30,24 @@
         ],
         "any": false
       }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:wither/route_current",
+          "exile_frontier:wither/route_laser"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
     [
       "c0"
+    ],
+    [
+      "after"
     ]
   ]
 }

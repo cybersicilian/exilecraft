@@ -5,7 +5,7 @@
       "modid": "simulated"
     }
   ],
-  "parent": "exile_frontier:first_spark/route_bronze",
+  "parent": "exile_frontier:first_spark/root",
   "display": {
     "icon": {
       "id": "simulated:steering_wheel"
@@ -39,6 +39,24 @@
         ],
         "any": false
       }
+    },
+    "after:exile_frontier:first_spark/route_bronze": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:first_spark/route_bronze"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:first_spark/route_generator": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:first_spark/route_generator"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
@@ -47,6 +65,12 @@
     ],
     [
       "after"
+    ],
+    [
+      "after:exile_frontier:first_spark/route_bronze"
+    ],
+    [
+      "after:exile_frontier:first_spark/route_generator"
     ]
   ]
 }

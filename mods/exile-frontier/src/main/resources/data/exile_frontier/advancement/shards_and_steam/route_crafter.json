@@ -9,7 +9,7 @@
       "modid": "exile_core"
     }
   ],
-  "parent": "exile_frontier:shards_and_steam/route_precision",
+  "parent": "exile_frontier:shards_and_steam/route_ejector",
   "display": {
     "icon": {
       "id": "create:mechanical_crafter"
@@ -34,11 +34,24 @@
         ],
         "any": false
       }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:shards_and_steam/route_precision",
+          "exile_frontier:shards_and_steam/route_ejector"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
     [
       "c0"
+    ],
+    [
+      "after"
     ]
   ]
 }

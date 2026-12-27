@@ -5,7 +5,7 @@
       "modid": "ae2"
     }
   ],
-  "parent": "exile_frontier:above_the_sky/spatial",
+  "parent": "exile_frontier:above_the_sky/quantum_ring",
   "display": {
     "icon": {
       "id": "ae2:wireless_terminal"
@@ -36,6 +36,15 @@
         "match": "ae2:wireless_terminal",
         "count": 1
       }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:above_the_sky/quantum_ring"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
@@ -44,6 +53,9 @@
     ],
     [
       "c1"
+    ],
+    [
+      "after"
     ]
   ]
 }

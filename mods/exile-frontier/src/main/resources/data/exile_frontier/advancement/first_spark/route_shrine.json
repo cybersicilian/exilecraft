@@ -1,5 +1,5 @@
 {
-  "parent": "exile_frontier:first_spark/route_magnetic",
+  "parent": "exile_frontier:first_spark/root",
   "display": {
     "icon": {
       "id": "minecraft:mossy_cobblestone"
@@ -24,11 +24,24 @@
         ],
         "any": false
       }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:first_spark/route_magnetic",
+          "exile_frontier:first_spark/route_magnet"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
     [
       "c0"
+    ],
+    [
+      "after"
     ]
   ]
 }

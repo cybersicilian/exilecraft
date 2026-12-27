@@ -9,7 +9,7 @@
       "item": "exile_core:pyrrhium_coil"
     }
   ],
-  "parent": "exile_frontier:hollow_star/root",
+  "parent": "exile_frontier:hollow_star/route_cannon",
   "display": {
     "icon": {
       "id": "exile_core:pyrrhium_coil"
@@ -43,6 +43,15 @@
         ],
         "any": false
       }
+    },
+    "after:exile_frontier:hollow_star/root": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:hollow_star/root"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
@@ -51,6 +60,9 @@
     ],
     [
       "after"
+    ],
+    [
+      "after:exile_frontier:hollow_star/root"
     ]
   ]
 }

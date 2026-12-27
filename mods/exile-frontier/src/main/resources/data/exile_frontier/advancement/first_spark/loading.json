@@ -5,7 +5,7 @@
       "modid": "createbigcannons"
     }
   ],
-  "parent": "exile_frontier:first_spark/cannon",
+  "parent": "exile_frontier:first_spark/carriage",
   "display": {
     "icon": {
       "id": "createbigcannons:ram_rod"
@@ -35,6 +35,15 @@
         "match": "createbigcannons:ram_rod",
         "count": 1
       }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:first_spark/carriage"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
@@ -43,6 +52,9 @@
     ],
     [
       "c1"
+    ],
+    [
+      "after"
     ]
   ]
 }

@@ -5,7 +5,7 @@
       "modid": "aether"
     }
   ],
-  "parent": "exile_frontier:warden/route_aether",
+  "parent": "exile_frontier:warden/route_ambrosium",
   "display": {
     "icon": {
       "id": "aether:zanite_gemstone"
@@ -30,11 +30,24 @@
         ],
         "any": false
       }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:warden/route_aether",
+          "exile_frontier:warden/route_ambrosium"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
     [
       "c0"
+    ],
+    [
+      "after"
     ]
   ]
 }

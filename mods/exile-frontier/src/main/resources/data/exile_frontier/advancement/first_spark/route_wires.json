@@ -5,7 +5,7 @@
       "modid": "exile_core"
     }
   ],
-  "parent": "exile_frontier:first_spark/route_spark",
+  "parent": "exile_frontier:first_spark/root",
   "display": {
     "icon": {
       "id": "exile_core:red_wire"
@@ -39,6 +39,15 @@
         ],
         "any": false
       }
+    },
+    "after:exile_frontier:first_spark/route_spark": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:first_spark/route_spark"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
@@ -47,6 +56,9 @@
     ],
     [
       "after"
+    ],
+    [
+      "after:exile_frontier:first_spark/route_spark"
     ]
   ]
 }

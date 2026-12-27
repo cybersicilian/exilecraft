@@ -5,7 +5,7 @@
       "modid": "exile_core"
     }
   ],
-  "parent": "exile_frontier:shards_and_steam/root",
+  "parent": "exile_frontier:shards_and_steam/route_bellbronze",
   "display": {
     "icon": {
       "id": "exile_core:cupel_hearth"
@@ -39,6 +39,24 @@
         ],
         "any": false
       }
+    },
+    "after:exile_frontier:shards_and_steam/root": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:shards_and_steam/root"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:shards_and_steam/route_bellbronze": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:shards_and_steam/route_bellbronze"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
@@ -47,6 +65,12 @@
     ],
     [
       "after"
+    ],
+    [
+      "after:exile_frontier:shards_and_steam/root"
+    ],
+    [
+      "after:exile_frontier:shards_and_steam/route_bellbronze"
     ]
   ]
 }

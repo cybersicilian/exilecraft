@@ -1,5 +1,5 @@
 {
-  "parent": "exile_frontier:hollow_star/root",
+  "parent": "exile_frontier:hollow_star/route_residents",
   "display": {
     "icon": {
       "id": "exile_frontier:prismium_ingot"
@@ -60,6 +60,24 @@
         ],
         "any": false
       }
+    },
+    "after:exile_frontier:hollow_star/root": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:hollow_star/root"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:hollow_star/route_residents": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:hollow_star/route_residents"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
@@ -77,6 +95,12 @@
     ],
     [
       "after:exile_frontier:hollow_star/route_choir"
+    ],
+    [
+      "after:exile_frontier:hollow_star/root"
+    ],
+    [
+      "after:exile_frontier:hollow_star/route_residents"
     ]
   ]
 }

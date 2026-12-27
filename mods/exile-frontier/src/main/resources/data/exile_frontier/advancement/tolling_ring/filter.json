@@ -5,7 +5,7 @@
       "modid": "create"
     }
   ],
-  "parent": "exile_frontier:tolling_ring/press",
+  "parent": "exile_frontier:tolling_ring/chute",
   "display": {
     "icon": {
       "id": "create:filter"
@@ -28,11 +28,23 @@
         "match": "create:filter|create:attribute_filter",
         "count": 1
       }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:tolling_ring/chute"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
     [
       "c0"
+    ],
+    [
+      "after"
     ]
   ]
 }

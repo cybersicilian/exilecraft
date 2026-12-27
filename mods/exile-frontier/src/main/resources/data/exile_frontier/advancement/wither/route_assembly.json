@@ -5,7 +5,7 @@
       "modid": "exile_core"
     }
   ],
-  "parent": "exile_frontier:wither/route_processor",
+  "parent": "exile_frontier:wither/root",
   "display": {
     "icon": {
       "id": "exile_core:grand_assembly_table"
@@ -39,6 +39,24 @@
         ],
         "any": false
       }
+    },
+    "after:exile_frontier:wither/route_processor": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:wither/route_processor"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:wither/route_extruder": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:wither/route_extruder"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
@@ -47,6 +65,12 @@
     ],
     [
       "after"
+    ],
+    [
+      "after:exile_frontier:wither/route_processor"
+    ],
+    [
+      "after:exile_frontier:wither/route_extruder"
     ]
   ]
 }

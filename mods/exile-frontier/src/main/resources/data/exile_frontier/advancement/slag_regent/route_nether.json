@@ -1,5 +1,5 @@
 {
-  "parent": "exile_frontier:slag_regent/route_under",
+  "parent": "exile_frontier:slag_regent/route_scorch",
   "display": {
     "icon": {
       "id": "minecraft:obsidian"
@@ -33,6 +33,24 @@
         ],
         "any": false
       }
+    },
+    "after:exile_frontier:slag_regent/route_under": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:slag_regent/route_under"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:slag_regent/route_catacombs": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:slag_regent/route_catacombs"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
@@ -41,6 +59,12 @@
     ],
     [
       "after"
+    ],
+    [
+      "after:exile_frontier:slag_regent/route_under"
+    ],
+    [
+      "after:exile_frontier:slag_regent/route_catacombs"
     ]
   ]
 }

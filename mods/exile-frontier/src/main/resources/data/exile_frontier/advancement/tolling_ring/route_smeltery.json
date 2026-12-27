@@ -5,7 +5,7 @@
       "modid": "tconstruct"
     }
   ],
-  "parent": "exile_frontier:tolling_ring/route_fireclay",
+  "parent": "exile_frontier:tolling_ring/root",
   "display": {
     "icon": {
       "id": "tconstruct:smeltery_controller"
@@ -39,6 +39,15 @@
         ],
         "any": false
       }
+    },
+    "after:exile_frontier:tolling_ring/route_fireclay": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:tolling_ring/route_fireclay"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
@@ -47,6 +56,9 @@
     ],
     [
       "after"
+    ],
+    [
+      "after:exile_frontier:tolling_ring/route_fireclay"
     ]
   ]
 }

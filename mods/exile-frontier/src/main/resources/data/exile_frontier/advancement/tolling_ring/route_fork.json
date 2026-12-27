@@ -1,5 +1,5 @@
 {
-  "parent": "exile_frontier:tolling_ring/route_brass",
+  "parent": "exile_frontier:tolling_ring/route_delve",
   "display": {
     "icon": {
       "id": "exile_frontier:cracked_tuning_fork"
@@ -33,6 +33,24 @@
         ],
         "any": false
       }
+    },
+    "after:exile_frontier:tolling_ring/route_brass": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:tolling_ring/route_brass"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:tolling_ring/route_survey": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:tolling_ring/route_survey"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
@@ -41,6 +59,12 @@
     ],
     [
       "after"
+    ],
+    [
+      "after:exile_frontier:tolling_ring/route_brass"
+    ],
+    [
+      "after:exile_frontier:tolling_ring/route_survey"
     ]
   ]
 }

@@ -5,7 +5,7 @@
       "modid": "create"
     }
   ],
-  "parent": "exile_frontier:tolling_ring/route_cast_iron",
+  "parent": "exile_frontier:tolling_ring/route_press",
   "display": {
     "icon": {
       "id": "create:mechanical_pump"
@@ -39,6 +39,15 @@
         ],
         "any": false
       }
+    },
+    "after:exile_frontier:tolling_ring/route_cast_iron": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:tolling_ring/route_cast_iron"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
@@ -47,6 +56,9 @@
     ],
     [
       "after"
+    ],
+    [
+      "after:exile_frontier:tolling_ring/route_cast_iron"
     ]
   ]
 }

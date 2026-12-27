@@ -5,7 +5,7 @@
       "modid": "exile_core"
     }
   ],
-  "parent": "exile_frontier:ender_dragon/root",
+  "parent": "exile_frontier:ender_dragon/route_star",
   "display": {
     "icon": {
       "id": "exile_core:geiger_counter"
@@ -39,6 +39,24 @@
         ],
         "any": false
       }
+    },
+    "after:exile_frontier:ender_dragon/root": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:ender_dragon/root"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:ender_dragon/route_starsteel": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:ender_dragon/route_starsteel"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
@@ -47,6 +65,12 @@
     ],
     [
       "after"
+    ],
+    [
+      "after:exile_frontier:ender_dragon/root"
+    ],
+    [
+      "after:exile_frontier:ender_dragon/route_starsteel"
     ]
   ]
 }

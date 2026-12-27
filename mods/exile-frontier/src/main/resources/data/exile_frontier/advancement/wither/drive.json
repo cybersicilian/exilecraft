@@ -5,7 +5,7 @@
       "modid": "ae2"
     }
   ],
-  "parent": "exile_frontier:wither/processor",
+  "parent": "exile_frontier:wither/inscriber",
   "display": {
     "icon": {
       "id": "ae2:drive"
@@ -36,6 +36,15 @@
         "match": "ae2:item_storage_cell_1k",
         "count": 1
       }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:wither/inscriber"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
@@ -44,6 +53,9 @@
     ],
     [
       "c1"
+    ],
+    [
+      "after"
     ]
   ]
 }

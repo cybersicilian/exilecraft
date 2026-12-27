@@ -33,6 +33,15 @@
         ],
         "any": false
       }
+    },
+    "after:exile_frontier:above_the_sky/root": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:above_the_sky/root"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
@@ -41,6 +50,9 @@
     ],
     [
       "after"
+    ],
+    [
+      "after:exile_frontier:above_the_sky/root"
     ]
   ]
 }

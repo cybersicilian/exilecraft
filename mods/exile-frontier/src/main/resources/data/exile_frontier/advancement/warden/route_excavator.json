@@ -5,7 +5,7 @@
       "modid": "immersiveengineering"
     }
   ],
-  "parent": "exile_frontier:warden/route_richness",
+  "parent": "exile_frontier:warden/route_sample",
   "display": {
     "icon": {
       "id": "immersiveengineering:bucket_wheel"
@@ -39,6 +39,15 @@
         ],
         "any": false
       }
+    },
+    "after:exile_frontier:warden/route_richness": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:warden/route_richness"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
@@ -47,6 +56,9 @@
     ],
     [
       "after"
+    ],
+    [
+      "after:exile_frontier:warden/route_richness"
     ]
   ]
 }

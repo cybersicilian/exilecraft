@@ -5,7 +5,7 @@
       "modid": "railways"
     }
   ],
-  "parent": "exile_frontier:slag_regent/timetable",
+  "parent": "exile_frontier:slag_regent/handcar",
   "display": {
     "icon": {
       "id": "railways:fuel_tank"
@@ -28,11 +28,23 @@
         "match": "railways:fuel_tank",
         "count": 1
       }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:slag_regent/handcar"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
     [
       "c0"
+    ],
+    [
+      "after"
     ]
   ]
 }

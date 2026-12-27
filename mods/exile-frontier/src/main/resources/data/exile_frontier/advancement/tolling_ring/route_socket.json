@@ -44,6 +44,15 @@
         ],
         "any": false
       }
+    },
+    "after:exile_frontier:tolling_ring/route_delve": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:tolling_ring/route_delve"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
@@ -52,6 +61,9 @@
     ],
     [
       "after"
+    ],
+    [
+      "after:exile_frontier:tolling_ring/route_delve"
     ]
   ]
 }

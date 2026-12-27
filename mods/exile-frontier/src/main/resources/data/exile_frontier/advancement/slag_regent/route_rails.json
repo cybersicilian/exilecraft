@@ -40,6 +40,15 @@
         ],
         "any": false
       }
+    },
+    "after:exile_frontier:slag_regent/root": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:slag_regent/root"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
@@ -48,6 +57,9 @@
     ],
     [
       "after"
+    ],
+    [
+      "after:exile_frontier:slag_regent/root"
     ]
   ]
 }

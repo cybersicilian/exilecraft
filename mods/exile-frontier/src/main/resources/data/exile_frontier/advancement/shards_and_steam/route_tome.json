@@ -9,7 +9,7 @@
       "modid": "irons_spellbooks"
     }
   ],
-  "parent": "exile_frontier:shards_and_steam/route_mercury",
+  "parent": "exile_frontier:shards_and_steam/route_cupel",
   "display": {
     "icon": {
       "id": "irons_spellbooks:iron_spell_book"
@@ -35,11 +35,23 @@
         ],
         "any": true
       }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:shards_and_steam/route_mercury"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
     [
       "c0"
+    ],
+    [
+      "after"
     ]
   ]
 }

@@ -5,7 +5,7 @@
       "item": "exile_frontier:leviathan_core"
     }
   ],
-  "parent": "exile_frontier:above_the_sky/root",
+  "parent": "exile_frontier:above_the_sky/route_moon_home",
   "display": {
     "icon": {
       "id": "minecraft:chain"
@@ -39,6 +39,24 @@
         ],
         "any": false
       }
+    },
+    "after:exile_frontier:above_the_sky/root": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:above_the_sky/root"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:above_the_sky/route_ward": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:above_the_sky/route_ward"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
@@ -47,6 +65,12 @@
     ],
     [
       "after"
+    ],
+    [
+      "after:exile_frontier:above_the_sky/root"
+    ],
+    [
+      "after:exile_frontier:above_the_sky/route_ward"
     ]
   ]
 }

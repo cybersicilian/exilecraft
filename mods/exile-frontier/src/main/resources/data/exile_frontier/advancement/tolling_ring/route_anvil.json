@@ -9,7 +9,7 @@
       "modid": "tconstruct"
     }
   ],
-  "parent": "exile_frontier:tolling_ring/route_press",
+  "parent": "exile_frontier:tolling_ring/route_bloom",
   "display": {
     "icon": {
       "id": "tconstruct:tinkers_anvil"
@@ -35,11 +35,23 @@
         ],
         "any": true
       }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:tolling_ring/route_press"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
     [
       "c0"
+    ],
+    [
+      "after"
     ]
   ]
 }

@@ -5,7 +5,7 @@
       "modid": "merequester"
     }
   ],
-  "parent": "exile_frontier:ender_dragon/route_autocraft",
+  "parent": "exile_frontier:ender_dragon/route_beacon",
   "display": {
     "icon": {
       "id": "merequester:requester"
@@ -30,11 +30,23 @@
         ],
         "any": false
       }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:ender_dragon/route_autocraft"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
     [
       "c0"
+    ],
+    [
+      "after"
     ]
   ]
 }

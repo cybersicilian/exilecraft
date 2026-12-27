@@ -5,7 +5,7 @@
       "modid": "create"
     }
   ],
-  "parent": "exile_frontier:shards_and_steam/precision",
+  "parent": "exile_frontier:shards_and_steam/sequenced",
   "display": {
     "icon": {
       "id": "create:display_link"
@@ -37,6 +37,15 @@
         "match": "create:display_board|create:nixie_tube",
         "count": 1
       }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:shards_and_steam/sequenced"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
@@ -45,6 +54,9 @@
     ],
     [
       "c1"
+    ],
+    [
+      "after"
     ]
   ]
 }

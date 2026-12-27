@@ -5,7 +5,7 @@
       "item": "exile_frontier:key_of_heat"
     }
   ],
-  "parent": "exile_frontier:hollow_star/root",
+  "parent": "exile_frontier:hollow_star/route_reach_heat",
   "display": {
     "icon": {
       "id": "minecraft:magma_block"
@@ -39,6 +39,15 @@
         ],
         "any": false
       }
+    },
+    "after:exile_frontier:hollow_star/root": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:hollow_star/root"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
@@ -47,6 +56,9 @@
     ],
     [
       "after"
+    ],
+    [
+      "after:exile_frontier:hollow_star/root"
     ]
   ]
 }

@@ -5,7 +5,7 @@
       "modid": "ae2"
     }
   ],
-  "parent": "exile_frontier:wither/drive",
+  "parent": "exile_frontier:wither/crafting_terminal",
   "display": {
     "icon": {
       "id": "ae2:me_p2p_tunnel"
@@ -28,11 +28,23 @@
         "match": "ae2:me_p2p_tunnel",
         "count": 1
       }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:wither/crafting_terminal"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
     [
       "c0"
+    ],
+    [
+      "after"
     ]
   ]
 }

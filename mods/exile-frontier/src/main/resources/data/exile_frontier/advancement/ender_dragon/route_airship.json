@@ -5,7 +5,7 @@
       "modid": "aeronautics"
     }
   ],
-  "parent": "exile_frontier:ender_dragon/route_starsteel",
+  "parent": "exile_frontier:ender_dragon/route_star",
   "display": {
     "icon": {
       "id": "aeronautics:levitite"
@@ -30,11 +30,24 @@
         ],
         "any": false
       }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:ender_dragon/route_starsteel",
+          "exile_frontier:ender_dragon/route_cell"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
     [
       "c0"
+    ],
+    [
+      "after"
     ]
   ]
 }

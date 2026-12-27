@@ -5,7 +5,7 @@
       "modid": "createdieselgenerators"
     }
   ],
-  "parent": "exile_frontier:first_spark/route_wires",
+  "parent": "exile_frontier:first_spark/root",
   "display": {
     "icon": {
       "id": "createdieselgenerators:burner"
@@ -30,11 +30,24 @@
         ],
         "any": false
       }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:first_spark/route_wires",
+          "exile_frontier:first_spark/route_overhead"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
     [
       "c0"
+    ],
+    [
+      "after"
     ]
   ]
 }

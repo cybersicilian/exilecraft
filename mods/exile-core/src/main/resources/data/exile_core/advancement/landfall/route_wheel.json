@@ -40,6 +40,24 @@
         ],
         "any": false
       }
+    },
+    "after:exile_core:landfall/route_gear_up": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_core:landfall/route_gear_up"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_core:landfall/route_home": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_core:landfall/route_home"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
@@ -48,6 +66,12 @@
     ],
     [
       "after"
+    ],
+    [
+      "after:exile_core:landfall/route_gear_up"
+    ],
+    [
+      "after:exile_core:landfall/route_home"
     ]
   ]
 }

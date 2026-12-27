@@ -5,7 +5,7 @@
       "modid": "exile_core"
     }
   ],
-  "parent": "exile_frontier:tolling_ring/route_coke",
+  "parent": "exile_frontier:tolling_ring/root",
   "display": {
     "icon": {
       "id": "exile_core:blast_furnace"
@@ -41,6 +41,15 @@
         ],
         "any": false
       }
+    },
+    "after:exile_frontier:tolling_ring/route_coke": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:tolling_ring/route_coke"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
@@ -49,6 +58,9 @@
     ],
     [
       "after"
+    ],
+    [
+      "after:exile_frontier:tolling_ring/route_coke"
     ]
   ]
 }

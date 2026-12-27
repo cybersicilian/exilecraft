@@ -5,7 +5,7 @@
       "modid": "celestech"
     }
   ],
-  "parent": "exile_frontier:above_the_sky/route_titanium",
+  "parent": "exile_frontier:above_the_sky/route_shulker",
   "display": {
     "icon": {
       "id": "celestech:rocket_shipyard"
@@ -30,11 +30,23 @@
         ],
         "any": false
       }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:above_the_sky/route_titanium"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
     [
       "c0"
+    ],
+    [
+      "after"
     ]
   ]
 }

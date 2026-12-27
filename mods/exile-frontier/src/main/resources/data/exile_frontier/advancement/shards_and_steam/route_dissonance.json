@@ -5,7 +5,7 @@
       "item": "exile_frontier:sour_turf"
     }
   ],
-  "parent": "exile_frontier:shards_and_steam/root",
+  "parent": "exile_frontier:shards_and_steam/route_conduit",
   "display": {
     "icon": {
       "id": "exile_frontier:sour_turf"
@@ -39,6 +39,33 @@
         ],
         "any": false
       }
+    },
+    "after:exile_frontier:shards_and_steam/root": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:shards_and_steam/root"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:shards_and_steam/route_conduit": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:shards_and_steam/route_conduit"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:shards_and_steam/route_ward": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:shards_and_steam/route_ward"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
@@ -47,6 +74,15 @@
     ],
     [
       "after"
+    ],
+    [
+      "after:exile_frontier:shards_and_steam/root"
+    ],
+    [
+      "after:exile_frontier:shards_and_steam/route_conduit"
+    ],
+    [
+      "after:exile_frontier:shards_and_steam/route_ward"
     ]
   ]
 }

@@ -5,7 +5,7 @@
       "modid": "create"
     }
   ],
-  "parent": "exile_frontier:slag_regent/route_nether",
+  "parent": "exile_frontier:slag_regent/route_fireproof",
   "display": {
     "icon": {
       "id": "create:blaze_cake"
@@ -30,11 +30,24 @@
         ],
         "any": false
       }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:slag_regent/route_nether",
+          "exile_frontier:slag_regent/route_fireproof"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
     [
       "c0"
+    ],
+    [
+      "after"
     ]
   ]
 }

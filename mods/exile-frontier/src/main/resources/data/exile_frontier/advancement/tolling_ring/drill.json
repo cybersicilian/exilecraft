@@ -5,7 +5,7 @@
       "modid": "create"
     }
   ],
-  "parent": "exile_frontier:tolling_ring/press",
+  "parent": "exile_frontier:tolling_ring/contraption",
   "display": {
     "icon": {
       "id": "create:mechanical_drill"
@@ -29,11 +29,23 @@
         "match": "create:mechanical_drill",
         "count": 1
       }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:tolling_ring/contraption"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
     [
       "c0"
+    ],
+    [
+      "after"
     ]
   ]
 }

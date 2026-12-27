@@ -1,5 +1,5 @@
 {
-  "parent": "exile_frontier:slag_regent/route_cobalt",
+  "parent": "exile_frontier:slag_regent/route_regent",
   "display": {
     "icon": {
       "id": "exile_frontier:storm_lens"
@@ -24,11 +24,24 @@
         ],
         "any": false
       }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:slag_regent/route_cobalt",
+          "exile_frontier:slag_regent/route_regent"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
     [
       "c0"
+    ],
+    [
+      "after"
     ]
   ]
 }

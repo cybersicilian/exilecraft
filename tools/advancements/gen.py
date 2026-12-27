@@ -27,6 +27,7 @@ import os
 import re
 import sys
 
+import journey
 import labels
 import signatures
 
@@ -78,6 +79,7 @@ def load_sources(problems):
             continue
         t["_file"] = name
         tabs.append(t)
+    journey.sequence(tabs, problems, namespaces)
     return tabs
 
 
@@ -347,7 +349,14 @@ def generate(tabs, problems):
             after = [qual(t, a) for a in n.get("after", [])]
             if t.get("sequence") and n.get("parent") and parent not in after:
                 after.insert(0, parent)  # a sequence tab: nothing completes before its parent
-            crit, reqs, says = build_criteria(n.get("criteria", []), after, n.get("any", False), titles)
+            original = [qual(t, a) for a in n["_previous"]] if "_previous" in n else after
+            crit, reqs, says = build_criteria(n.get("criteria", []), original, n.get("any", False), titles)
+            for dep in after:
+                if dep not in original:
+                    name = f"after:{dep}"
+                    crit[name] = earned([dep])
+                    says[name] = labels.after([titles.get(dep, dep)])
+                    reqs.append([name])
             gives = n.get("give", [])
             reward = None
             if gives:
@@ -372,6 +381,10 @@ def generate(tabs, problems):
                     problems.append(f"{t['_file']} {nid}: flag {fl} already set by {flags_seen[fl]}")
                 flags_seen[fl] = node_id
                 side["flags"][fl] = node_id
+        if is_act:
+            # Wayfinder breaks ties in this order. Let route prerequisites lead it to the
+            # right action before the separately required signature can jump the queue.
+            side["nodes"].sort(key=lambda ref: "/route_" not in ref)
         files[f"{base}/data/{mod}/exile/tabs/{tab}.json"] = dump(side)
     return files, lang
 
@@ -431,7 +444,17 @@ def tab_index(tabs):
     """The tabs in the order the Ledger lists them: acts by number, then trades by file name."""
     acts = sorted((t for t in tabs if "act" in t), key=lambda t: t["act"])
     trades = [t for t in tabs if "act" not in t]
-    return [{"root": f"{t['mod']}:{t['tab']}/root", **({"act": t["act"]} if "act" in t else {})} for t in acts + trades]
+    main, choices = journey.roles(tabs)
+    index = []
+    for t in acts + trades:
+        ids = [qual(t, key) for key in ["root", *t["nodes"]]]
+        row = {"root": ids[0]}
+        if "act" in t:
+            row.update(act=t["act"], route=[rid for rid in ids if "/route_" in rid])
+        row["main"] = [rid for rid in ids if rid in main]
+        row["choices"] = [rid for rid in ids if rid in choices]
+        index.append(row)
+    return index
 
 
 def stale(tabs, files):

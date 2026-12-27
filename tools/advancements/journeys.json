@@ -1,0 +1,91 @@
+{
+  "landfall": {
+    "route": [
+      ["fire", "night", "keep", "home", "charcoal"],
+      ["food", "eat", "sow"],
+      ["clay", "bellows", "smelt_copper"],
+      ["gear_up", "wheel"], ["home", "wheel"]
+    ],
+    "side": [["turning", "gearbox", "belt", "depot"]]
+  },
+  "tolling_ring": {
+    "route": [
+      ["bloom", "press", "pack_goods", "road", "market", "draught"],
+      ["cast_iron", "iron_tool", "delve", "amethyst", "fork"],
+      ["wire", "survey", "fork"], ["socket", "ring"], ["draught", "ring"]
+    ],
+    "side": [["press", "gauges", "contraption", "drill"], ["pipes", "chute", "filter"]]
+  },
+  "shards_and_steam": {
+    "route": [
+      ["bellbronze", "cupel", "grey", "alloys", "boiler"],
+      ["steam", "arm", "ejector", "crafter", "crush"],
+      ["backpack", "cave_map", "cave", "conduit", "dissonance"],
+      ["ward", "dissonance"], ["raid", "matriarch"]
+    ],
+    "side": [["precision", "speed_controller", "sequenced", "display"]]
+  },
+  "first_spark": {
+    "route": [
+      ["spark", "drawers", "controller", "vault", "computer", "logic"],
+      ["overhead", "generator", "wheels", "cannon", "monument"],
+      ["magnet", "shrine"], ["upgrade", "mossback"], ["novice", "mossback"]
+    ],
+    "side": [["drawers", "compacting", "drawer_upgrades", "drawer_keys"], ["cannon", "carriage", "loading"]]
+  },
+  "foundry_keeper": {
+    "route": [
+      ["steel", "packager", "frogport", "ticker", "turtle"],
+      ["superheat_press", "armour"], ["hardened", "foundry"],
+      ["fly", "foundry"], ["gatling", "call"]
+    ],
+    "side": [["packager", "redstone_link", "stockpile_switch"]]
+  },
+  "slag_regent": {
+    "route": [
+      ["under_food", "froststeel", "utherium", "catacombs", "nether"],
+      ["nether_food", "fireproof", "blaze", "fortress"],
+      ["manyullyn", "cobalt_up", "kindled"], ["rail_town", "regent"],
+      ["regent", "lens", "orrery"]
+    ],
+    "side": [["rails", "handcar", "fuel_tank"], ["tf_lich", "minoshroom", "hydra"]]
+  },
+  "warden": {
+    "route": [
+      ["cinderite", "gimbal", "aether", "skyroot", "ambrosium", "zanite"],
+      ["excavator", "deep_dark", "echo", "soundproof", "sift", "siftite", "radar"],
+      ["shelf", "bell"], ["queen", "warden"]
+    ],
+    "side": [["sift", "sculkflower", "monarch"], ["echo_shelf", "treasure_shelf"]]
+  },
+  "wither": {
+    "route": [
+      ["otherside_food", "certus", "fluix", "current", "nickel", "oil", "engine", "laser", "silicon"],
+      ["extruder", "assembly", "court"], ["sun", "skulls"]
+    ],
+    "side": [["silicon", "inscriber", "drive", "crafting_terminal", "p2p", "level_emitter"], ["laser", "mirror", "designator"]]
+  },
+  "ender_dragon": {
+    "route": [
+      ["beacon", "network", "bus", "bulk", "autocraft", "requester", "printer"],
+      ["starsteel", "geiger", "lining", "uranium", "reactor", "cell", "airship", "eyes"],
+      ["archmage", "gate"]
+    ],
+    "side": [["the_end", "draconium", "fusion", "singularity"], ["reactor", "atomic_forge", "machine_addons"]]
+  },
+  "above_the_sky": {
+    "route": [
+      ["outer", "shulker", "enderite", "titanium", "shipyard", "implant"],
+      ["radar", "moon", "moon_home", "carbide", "drill", "factory"],
+      ["ward", "leviathan"], ["factory", "foreman"], ["leviathan", "crews"], ["foreman", "crews"], ["crews", "lure"]
+    ],
+    "side": [["spatial", "quantum_ring", "wireless"], ["star_radar", "plasma_arc", "rolling_mill"]]
+  },
+  "hollow_star": {
+    "route": [
+      ["cores", "lodestar", "cannon", "frame", "coil", "stabilizer"],
+      ["residents", "prismium", "lens", "fire", "star"]
+    ],
+    "side": [["hollow_star", "archon", "recurrence"]]
+  }
+}

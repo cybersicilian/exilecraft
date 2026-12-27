@@ -5,7 +5,7 @@
       "modid": "create"
     }
   ],
-  "parent": "exile_frontier:shards_and_steam/precision",
+  "parent": "exile_frontier:shards_and_steam/speed_controller",
   "display": {
     "icon": {
       "id": "create:sequenced_gearshift"
@@ -29,11 +29,23 @@
         "match": "create:sequenced_gearshift",
         "count": 1
       }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:shards_and_steam/speed_controller"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
     [
       "c0"
+    ],
+    [
+      "after"
     ]
   ]
 }

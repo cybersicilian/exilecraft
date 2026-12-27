@@ -5,7 +5,7 @@
       "modid": "exile_core"
     }
   ],
-  "parent": "exile_frontier:slag_regent/route_cobalt",
+  "parent": "exile_frontier:slag_regent/route_fireproof",
   "display": {
     "icon": {
       "id": "exile_core:cobalt_speed_upgrade"
@@ -30,11 +30,24 @@
         ],
         "any": false
       }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:slag_regent/route_cobalt",
+          "exile_frontier:slag_regent/route_manyullyn"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
     [
       "c0"
+    ],
+    [
+      "after"
     ]
   ]
 }

@@ -33,6 +33,33 @@
         ],
         "any": false
       }
+    },
+    "after:exile_frontier:tolling_ring/route_fork": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:tolling_ring/route_fork"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:tolling_ring/route_socket": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:tolling_ring/route_socket"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:tolling_ring/route_draught": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:tolling_ring/route_draught"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
@@ -41,6 +68,15 @@
     ],
     [
       "after"
+    ],
+    [
+      "after:exile_frontier:tolling_ring/route_fork"
+    ],
+    [
+      "after:exile_frontier:tolling_ring/route_socket"
+    ],
+    [
+      "after:exile_frontier:tolling_ring/route_draught"
     ]
   ]
 }

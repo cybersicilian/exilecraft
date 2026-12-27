@@ -9,7 +9,7 @@
       "modid": "oritech"
     }
   ],
-  "parent": "exile_frontier:ender_dragon/route_lining",
+  "parent": "exile_frontier:ender_dragon/route_geiger",
   "display": {
     "icon": {
       "id": "oritech:raw_uranium"
@@ -34,11 +34,23 @@
         ],
         "any": false
       }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:ender_dragon/route_lining"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
     [
       "c0"
+    ],
+    [
+      "after"
     ]
   ]
 }
