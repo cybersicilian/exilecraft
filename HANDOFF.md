@@ -136,7 +136,7 @@ Prior alpha and server ZIP checks in 2026-12-27/break. Keep `refs/rescue/exilecr
 
 **2026-12-27 · Checkout maintenance.** Retired 91 clean, integrated Exilecraft checkouts and retained all branches. The 209 remaining linked checkouts include 163 without exact integration and 26 Git locks. Keep local changes and outstanding test assignments intact. See h-4843f9.
 
-2026-12-27 #1733 #3701 [#3285](https://github.com/cybersicilian/exilecraft/issues/3285) · 41 icons and 497 heirloom layers in five mod JARs. 256,400 recipes passed. Keep .5 intact. Check in .6 (#3722).
+2026-12-27 #1733 #3701 [#3285](https://github.com/cybersicilian/exilecraft/issues/3285) · 41 icons, 497 layers, 256,400 recipes. Export checks client JARs via pack/tools/verify_sprites.py. Check live in .6 (#3722).
 
 [Landfall](http://exo/office/o-1bb1597d7059) · Act 1 reached in simulation only.
 
@@ -337,6 +337,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-27 16:55 MST** · codex-mcp-client · `h-39123d` — Sprite checks at export and .6 publish (#3722). **Next:** Verify .6 final archive.
 - **2026-12-27 16:50 MST** · codex-mcp-client · `h-7d7e08` — Landed the rift, smith, coupling, last order and Delve checks at 9380797735, then updated progression at 8c06a6bf43. **Next:** Nightly .6 owner h-b90e50 has both pins on c-4b4446.
 - **2026-12-27 16:45 MST** · codex-mcp-client · `h-93cfc9` — Demon Altar #3712: four chalices, sacrifices, two deeper foundations, channeled Resonance rites, animation and UI. **Next:** #3722 combined build owner to include Heartblood on main, check GameTest with Frontier + Iron’s, multiplayer, rejoin and VFX.
 - **2026-12-27 16:43 MST** · codex-mcp-client · `h-c978e5` — Act 6 holograms can order MineTorio construction drones empty-handed. **Next:** Release owner h-b90e50 handles combined .6 build (#3722).
@@ -345,8 +346,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-27 16:36 MST** · codex-mcp-client · `h-93ef41` — Damp cellars #3720 weather soil and timber, grow planted mushrooms and support wax and pressed oil seals. **Next:** Next requested full-pack build, run DampRoomsGameTest and check survival seals after reloading (#3720). **Issues:** opened #3720.
 - **2026-12-27 16:34 MST** · codex-mcp-client · `h-fd6a5d` — Published and verified 11 Git tags and live changelog links at 4f40f93fa. **Next:** Use --push-tag-from with the exact build commit on the next public release. **Issues:** opened #3721.
 - **2026-12-27 16:32 MST** · codex-mcp-client · `h-0841dc` — Ledger multiblocks group 91 layouts into 56 entries, show uses and layers, pin a personal guide and load plans for construction robots (#3716). **Next:** On next authorized build run PlanGameTest with MineTorio and check hologram alignment, mirrored kilns and robot pickup in Survival (#3716).
-- **2026-12-27 16:22 MST** · codex-mcp-client · `h-ce7a4e` — Heartblood Circle #3712 adds an optional formed altar base, Dusk plan and two Act 1 rites. **Next:** Run HeartbloodAltarGameTest with Frontier and check UI, rejoin and recovery in the next authorized pack.
-- **2026-12-27 16:35 MST** · codex-mcp-client · `h-c99c25` — Drying rooms #3719 preserve jerky, cure salted flesh into leather and finish it in dry air. **Next:** Run rack, pan and textile GameTests with Twilight Forest and Chipped at the next authorized build. **Issues:** opened #3719.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.

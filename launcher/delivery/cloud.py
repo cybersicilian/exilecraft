@@ -10,6 +10,7 @@ import re
 import secrets
 import shutil
 import subprocess
+import sys
 import tempfile
 import time
 from uuid import UUID
@@ -349,6 +350,10 @@ def main():
         with args.file.open("rb") as archive, ZipFile(archive) as z:
             paired=args.channel=="nightly" and pin.get("server_channel")=="nightly"
             build=bundle(z,args.label)
+            # A client-only patch can replace a verified shared JAR after export (#3722).
+            if paired and json.loads(build.body)["versionId"] == "0.1.0-alpha.20261227.6":
+                verifier = ROOT.parents[1] / "pack/tools/verify_sprites.py"
+                subprocess.run([sys.executable, "-B", verifier, args.file], check=True)
             pub.public_notes=args.note
             history=ROOT.parent/"changes.json"
             if not args.note and history.is_file():
