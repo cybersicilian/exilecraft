@@ -41,8 +41,10 @@ def build(temp, out, tests, https, delivery, access=None):
     for item in ("changes.json","update.pub"):
         shutil.copy(ROOT/item,classes)
     assets = ROOT.parent / "pack/config/fancymenu/assets"
-    for name in ("exilecraft_title.jpg", "exilecraft_logo.png", "exile_emblem.png"):
+    for name in ("exilecraft_title.jpg", "exilecraft_logo.png"):
         shutil.copy(assets / name, classes)
+    for name in ("16.png", "32.png", "launcher.png", "favicon.ico", "apple-touch-icon.png"):
+        shutil.copy(ROOT / "icons" / name, classes)
     sources = list((ROOT / "src").glob("*.java"))
     sources.append(ROOT.parent / "mods/exile-core/src/main/java/com/cybersicilian/exile_core/ui/client/dusk/Dusk.java")
     if tests:

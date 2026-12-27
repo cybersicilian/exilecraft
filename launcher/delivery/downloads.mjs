@@ -7,7 +7,8 @@ const headers = {"Cache-Control":"private, no-store","X-Content-Type-Options":"n
 const empty = status => new Response(null,{status,headers});
 const native = name => builds.some(([file])=>file===name);
 
-const art = new Map([["exilecraft_title.jpg","image/jpeg"],["exilecraft_logo.png","image/png"]]);
+const art = new Map([["exilecraft_title.jpg","image/jpeg"],["exilecraft_logo.png","image/png"],
+  ["favicon.ico","image/x-icon"],["apple-touch-icon.png","image/png"]]);
 
 const copyScript=`const button=document.getElementById('copy');
 if(navigator.clipboard) {

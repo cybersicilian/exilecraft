@@ -90,6 +90,7 @@ def worker(path,mode,server=""):
                     assert public.status_code==200 and "127.0.0.1" in public.text
                     assert "x"*32 not in public.text and read not in public.text
                     assert anon.get(url+"/download").text==public.text
+                    icons={"favicon.ico":"image/x-icon","apple-touch-icon.png":"image/png"}
                     for html,prefix in ((public.text,"/download"),(page.text,"/get/"+"x"*32)):
                         for target in ("downloads","requirements","wiki","changelog"):
                             root="" if prefix=="/download" else prefix
@@ -97,6 +98,9 @@ def worker(path,mode,server=""):
                             assert f'href="{path}"' in html and html.count(f'id="{target}"')==1
                             single=anon.get(url+path)
                             assert single.ok and f'href="{path}" aria-current="page"' in single.text
+                            for name in icons:
+                                tag=f'href="{root}/{name}"'
+                                assert tag in html and tag in single.text
                             assert single.text.count("<section ")==1 and f'id="{target}"' in single.text
                             assert anon.head(url+path).status_code==200 and anon.post(url+path).status_code==405
                             if root:
@@ -118,7 +122,7 @@ def worker(path,mode,server=""):
                     assert anon.get(url+"/copy.js").status_code==200
                     assert anon.get(url+"/download/Exilecraft-Operator.zip").status_code==404
                     assert anon.get(url+"/",headers={"Host":"unrelated.example"}).status_code==404
-                    for name in FILES:
+                    for name in (*FILES,*icons):
                         route="native/"+name
                         path=base+"/"+name
                         content=b"desktop-build"
@@ -127,7 +131,13 @@ def worker(path,mode,server=""):
                         assert reader.session.put(reader.endpoint+route,data=content,headers=headers).status_code==404
                         assert publisher.session.put(publisher.endpoint+route,data=content).status_code==400
                         publisher.call("PUT",route,content,headers=headers)
-                        assert "/download/"+name in public.text
+                        if name in icons:
+                            icon=anon.get(url+"/"+name)
+                            assert icon.content==content and icon.headers["Content-Type"]==icons[name]
+                            assert anon.head(url+"/"+name).status_code==200
+                            assert anon.post(url+"/"+name).status_code==405
+                        else:
+                            assert "/download/"+name in public.text
                         assert anon.get(url+"/download/"+name).content==content
                         assert anon.head(path).status_code==200 and anon.get(path).content==content
                         assert anon.get(path.replace("x"*32,"z"*32)).status_code==404

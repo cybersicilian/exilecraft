@@ -51,6 +51,13 @@ Edit the page layout in `page.mjs` and the release display in `releases.mjs`.
 Use the current `cloud.py` to deploy both modules together. The Starfall Wiki
 publishes separately through the repository’s GitHub Pages workflow.
 
+The site and native launchers use `launcher/icons`. After changing the 1024 px
+master or the hand-drawn 16 px sprite, run `(cd launcher && python3 -B -c 'from native.package import refresh_icons; refresh_icons()')`
+on macOS and commit the generated sizes. Deploy the Worker, share the signed player ZIP,
+then run `python3 -B launcher/delivery/cloud.py --owner "$OWNER" art "$PLAYER_ZIP"`
+and republish the native packages. Signed JAR updates change the running icon.
+Finder and Explorer use the icon inside the downloaded application.
+
 ## Automatic website releases
 
 The download page reads the published channel pointers and signed ZIP metadata on each visit.

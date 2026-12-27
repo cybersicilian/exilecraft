@@ -122,6 +122,8 @@ export function page(base,host,releases,view) {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#091321"><title>Exilecraft · ${title}</title>
+<link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="${prefix}/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="${prefix}/apple-touch-icon.png">
 <style>${style}
 header{background-image:linear-gradient(0deg,#07111f99,transparent 36%),url("${base}/exilecraft_title.jpg")}</style></head>
 <body id="top"><a class="sr" href="#content">Skip to content</a>

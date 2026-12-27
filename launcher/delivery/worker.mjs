@@ -121,7 +121,7 @@ export default {
       const file=/^\/download\/([^/]+)$/.exec(url.pathname);
       const path=url.pathname.slice(1).replace(/\/$/,"");
       if (file && (isPage(file[1]) || file[1]==="copy.js")) return response(404);
-      if (file || ["","download","copy.js"].includes(path) || isPage(path)) {
+      if (file || ["","download","copy.js","favicon.ico","apple-touch-icon.png"].includes(path) || isPage(path)) {
         const name=file?.[1] ?? (path==="download"?"":path);
         return download(request,env,null,name,await playerKey(env));
       }

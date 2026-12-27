@@ -57,7 +57,7 @@ def publish_art(pub,endpoint,home,file):
     if reader.call("GET","updates/latest").decode()!=metadata(home,archive,jar):
         raise ValueError("Use the currently signed player ZIP for the download page")
     with ZipFile(BytesIO(jar)) as z:
-        for name in ("exilecraft_title.jpg","exilecraft_logo.png"):
+        for name in ("exilecraft_title.jpg","exilecraft_logo.png","favicon.ico","apple-touch-icon.png"):
             raw=z.read(name)
             pub.call("PUT","native/"+name,raw,headers={"X-Content-SHA256":sha256(raw).hexdigest()})
             print("Published",name)

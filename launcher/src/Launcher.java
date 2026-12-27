@@ -480,7 +480,13 @@ public final class Launcher {
                     else ui.message("Wait for the current operation to finish.");
                 }
             });
-            frame.setIconImage(Theme.art("exile_emblem.png"));
+            var icon = Theme.art("launcher.png");
+            frame.setIconImages(List.of(Theme.art("16.png"), Theme.art("32.png"), icon));
+            // A signed update can run from a child JVM outside the native bootstrap.
+            if (Taskbar.isTaskbarSupported()) {
+                var taskbar = Taskbar.getTaskbar();
+                if (taskbar.isSupported(Taskbar.Feature.ICON_IMAGE)) taskbar.setIconImage(icon);
+            }
             frame.setContentPane(ui.pane);
             frame.pack();
             frame.setMinimumSize(new Dimension(890, 540));

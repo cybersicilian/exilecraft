@@ -12,7 +12,7 @@ import tempfile
 from zipfile import ZipFile, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parent
-ART = ROOT.parents[1]/"pack/config/fancymenu/assets/exile_emblem.png"
+ART = ROOT.parent/"icons"
 LOCK = json.loads((ROOT/"runtimes.json").read_text())
 
 
@@ -30,27 +30,43 @@ def runtime(cache, key):
     return path
 
 
+def ico(images):
+    index = struct.pack("<HHH", 0, 1, len(images))
+    body = b""
+    for n, png in images.items():
+        index += struct.pack("<BBBBHHII", n%256, n%256, 0, 0, 1, 32, len(png), 6+16*len(images)+len(body))
+        body += png
+    return index+body
+
+
+def pngs(tmp):
+    images = {16: (ART/"16.png").read_bytes(), 1024: (ART/"launcher.png").read_bytes()}
+    for size in (32, 48, 64, 128, 180, 256, 512):
+        out = tmp/f"{size}.png"
+        run("sips", "-z", str(size), str(size), ART/"launcher.png", "--out", out, stdout=subprocess.DEVNULL)
+        images[size] = out.read_bytes()
+    return images
+
+
+def refresh_icons():
+    """Regenerate portable assets on macOS after changing launcher.png or the hand-pixelled 16.png."""
+    with tempfile.TemporaryDirectory() as folder:
+        images = pngs(Path(folder))
+    (ART/"32.png").write_bytes(images[32])
+    (ART/"apple-touch-icon.png").write_bytes(images[180])
+    (ART/"favicon.ico").write_bytes(ico({n: images[n] for n in (16, 32, 48)}))
+
+
 def icons(tmp):
-    folder = tmp/"Exilecraft.iconset"
-    folder.mkdir()
-    for size in (16, 32, 128, 256, 512):
-        for scale in (1, 2):
-            name = f"icon_{size}x{size}" + ("@2x" if scale == 2 else "") + ".png"
-            run("sips", "-z", str(size*scale), str(size*scale), ART, "--out", folder/name,
-                stdout=subprocess.DEVNULL)
+    images = pngs(tmp)
     chunks = b""
-    for tag, size in zip((b"icp4", b"icp5", b"ic07", b"ic08", b"ic09", b"ic10"), (16,32,128,256,512,1024)):
-        png = (folder/(f"icon_{size}x{size}.png" if size<1024 else "icon_512x512@2x.png")).read_bytes()
+    for tag, size in ((b"icp4",16), (b"icp5",32), (b"ic11",32), (b"ic12",64),
+                      (b"ic07",128), (b"ic08",256), (b"ic13",256), (b"ic09",512),
+                      (b"ic14",512), (b"ic10",1024)):
+        png = images[size]
         chunks += struct.pack(">4sI", tag, 8+len(png))+png
     (tmp/"Exilecraft.icns").write_bytes(struct.pack(">4sI", b"icns", 8+len(chunks))+chunks)
-    sizes = (16, 32, 128, 256)
-    index = struct.pack("<HHH", 0, 1, len(sizes))
-    images = b""
-    for n in sizes:
-        png = (folder/f"icon_{n}x{n}.png").read_bytes()
-        index += struct.pack("<BBBBHHII", n%256, n%256, 0, 0, 1, 32, len(png), 6+16*len(sizes)+len(images))
-        images += png
-    (tmp/"Exilecraft.ico").write_bytes(index+images)
+    (tmp/"Exilecraft.ico").write_bytes(ico({n: images[n] for n in (16, 32, 48, 64, 128, 256)}))
 
 
 def mac(tmp, source, jar, version, dest, arch):

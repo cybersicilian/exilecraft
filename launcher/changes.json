@@ -1,7 +1,14 @@
 {
-  "build": 103,
-  "version": "1.1.2",
+  "build": 104,
+  "version": "1.1.3",
   "entries": [
+    {
+      "name": "Launcher 1.1.3",
+      "date": "27 DEC 2026",
+      "items": [
+        "Look for the silver E with a blue spark in your Dock or taskbar. Download the latest Mac or Windows launcher to update the icon on disk too."
+      ]
+    },
     {
       "name": "Modpack 0.1.0-alpha.20261227.3",
       "versionId": "0.1.0-alpha.20261227.3",
