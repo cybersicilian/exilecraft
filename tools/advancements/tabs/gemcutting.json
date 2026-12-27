@@ -183,7 +183,7 @@
       ],
       "icon": "apotheosis:sigil_of_withdrawal",
       "title": "Lifted whole",
-      "description": "At Gemcutting 20 you pry a gem out whole at the vise. A Sigil of Withdrawal lifts every gem whole at any skill.",
+      "description": "Reach Gemcutting 20. Obtain a Sigil of Withdrawal to lift every socketed gem intact. With practice you can also remove a single gem at the vise.",
       "criteria": [
         {
           "kind": "have",
@@ -206,7 +206,7 @@
       "frame": "goal",
       "icon": "minecraft:diamond",
       "title": "Diamond",
-      "description": "Diamond ore lies deepest of all. At Gemcutting 45 you can cut the rare and epic stones.",
+      "description": "Reach Gemcutting 45. Mine below Y 0 for a diamond and keep the stone. Practice cutting gems until you can work rare and epic stones.",
       "criteria": [
         {
           "kind": "have",
@@ -242,7 +242,7 @@
       "frame": "challenge",
       "icon": "minecraft:amethyst_shard",
       "title": "A twinned cut",
-      "description": "Gemcutting 99: a twinned cut carries two gem effects.",
+      "description": "Reach Gemcutting 99. Practice at the lapidary wheel to master the twinned cut. A gem cut this way carries two effects in a single socket.",
       "criteria": [
         {
           "kind": "skill",

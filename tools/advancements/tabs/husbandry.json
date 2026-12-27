@@ -119,7 +119,7 @@
       "parent": "trough",
       "icon": "minecraft:oak_fence_gate",
       "title": "Breeding pens",
-      "description": "At Husbandry 20 pens and skeps are yours to build. Breed a pen of farm animals once you have it.",
+      "description": "Reach Husbandry 20. Tend your herd until you can build pens and skeps. Bring two farm animals into a pen and breed them.",
       "criteria": [
         {
           "kind": "skill",
@@ -146,7 +146,7 @@
       ],
       "icon": "exile_genomics:breeders_loupe",
       "title": "The Breeder's Loupe",
-      "description": "At Husbandry 30 the Breeder's Loupe reads the traits an animal carries, so you can pair parents for the young you want.",
+      "description": "Reach Husbandry 30. Make a Breeder’s Loupe and carry it to the pen. Inspect each animal’s traits before pairing parents.",
       "criteria": [
         {
           "kind": "have",
@@ -251,7 +251,7 @@
       "frame": "challenge",
       "icon": "minecraft:golden_carrot",
       "title": "Drover",
-      "description": "Reach Husbandry 90 and breed livestock over a life of keeping animals.",
+      "description": "Reach Husbandry 90. Raise livestock through successive generations. Breed another pair once you’ve gained the experience shown in your Ledger.",
       "criteria": [
         {
           "kind": "skill",

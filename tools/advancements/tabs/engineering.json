@@ -117,7 +117,7 @@
       "frame": "goal",
       "icon": "create:mechanical_crafter",
       "title": "Mechanical crafters",
-      "description": "Set mechanical crafters in a grid and feed them: they craft the large recipes no bench takes.",
+      "description": "Make mechanical crafters at the workbench with electron tubes and brass casings. Place a crafter and connect shaft power. Build a grid of 21 to make a pair of crushing wheels.",
       "criteria": [
         {
           "kind": "hint",
@@ -134,7 +134,7 @@
       ],
       "icon": "exile_core:bronze_speed_upgrade",
       "title": "Bronze upgrades",
-      "description": "At Act 3 the upgrades are cast in bronze, a grade above brass.",
+      "description": "Make a bronze speed, capacity, efficiency, processing or yield upgrade at the workbench. Fit it against a machine to improve the job it does.",
       "criteria": [
         {
           "kind": "have",
@@ -163,7 +163,7 @@
       "parent": "breaker",
       "icon": "exile_core:and_gate",
       "title": "Logic",
-      "description": "At Engineering 30 you wire logic gates.",
+      "description": "Reach Engineering 30. Practice building machines until you can wire logic gates. Use them to control when a line carries power.",
       "criteria": [
         {
           "kind": "skill",
@@ -248,7 +248,7 @@
       "frame": "goal",
       "icon": "exile_core:grand_assembly_table",
       "title": "The grand assembly",
-      "description": "Build the grand assembly table with its press and arm and form it: the joinery's top tier, at Engineering 70.",
+      "description": "Reach Engineering 70. Build the grand assembly table with its press and arm, then form it to finish the joinery’s largest workstation.",
       "criteria": [
         {
           "kind": "hint",
@@ -269,7 +269,7 @@
       "frame": "challenge",
       "icon": "create:precision_mechanism",
       "title": "One more slot",
-      "description": "Engineering 99: every machine you build takes one more upgrade.",
+      "description": "Reach Engineering 99. Build and improve machines to master engineering. At mastery each machine you build has room for one more upgrade.",
       "criteria": [
         {
           "kind": "skill",

@@ -21,7 +21,8 @@
      {
       "ref": "foraging/herbs"
      }
-    ]
+    ],
+    "description": "Gather 3 logs, 3 plant fibre and a loose stone, or pick a wild herb such as mandrake. Save the stone for knapping and the fibre for binding your tool."
    },
    {
     "id": "edge",
@@ -63,7 +64,8 @@
      {
       "ref": "landfall/spear"
      }
-    ]
+    ],
+    "description": "Whittle a handle from a stick. On the stump, fit a blade for a dagger, or bind a blade or axe head to the handle for a spear or hand axe. Strike the joint with a loose rock."
    },
    {
     "id": "fire",
@@ -84,7 +86,8 @@
      {
       "ref": "landfall/first_kill"
      }
-    ]
+    ],
+    "description": "Stay near your fire until night falls, or hunt a night monster. A zombie, skeleton, stray, husk, spider or creeper drops the beads you’ll need to inlay your stump."
    },
    {
     "id": "keep",
@@ -108,7 +111,8 @@
      {
       "ref": "fishing/rod"
      }
-    ]
+    ],
+    "description": "Pick a mushroom in a shady forest, reel in a fish, or hunt two grazing animals. For the hunting route, collect two rawhide strips and bind three hides with cordage to make a sack."
    },
    {
     "id": "eat",
@@ -120,7 +124,8 @@
      {
       "ref": "kitchen/board"
      }
-    ]
+    ],
+    "description": "Eat three meals as you get hungry, or place a cutting board. Use a knife on the board to prepare food for the next meal."
    },
    {
     "id": "leather",
@@ -132,7 +137,8 @@
      {
       "ref": "hunting/pelt"
      }
-    ]
+    ],
+    "description": "Place a drying rack and hang raw hide on it until you can take leather, or hunt a furred animal and collect its pelt. Save the leather for your bellows."
    },
    {
     "id": "inlay",
@@ -153,7 +159,8 @@
      {
       "ref": "construction/bedroom"
      }
-    ]
+    ],
+    "description": "Build a roofed room with a door and a bed. Claim it as your home, or add light so the room scan recognizes a bedroom."
    },
    {
     "id": "sow",
@@ -165,7 +172,8 @@
      {
       "ref": "fields/sow"
      }
-    ]
+    ],
+    "description": "Fit a hoe blade to a handle for a kama. Till soil near water and plant four crops. Plant eight to earn the Fields milestone as well."
    },
    {
     "id": "charcoal",
@@ -195,7 +203,8 @@
      {
       "ref": "mining/copper"
      }
-    ]
+    ],
+    "description": "Look for green flecks in loose stones. Pick up a copper sample, or dig into the vein below with a stone pick and collect eight raw copper."
    },
    {
     "id": "smelt_copper",
@@ -234,7 +243,8 @@
      {
       "ref": "landfall/glide"
      }
-    ]
+    ],
+    "description": "Use the inlaid stump to make a piece of Traveler’s gear from copper, leather and string, or make a paraglider from wool, sticks, string and leather."
    },
    {
     "id": "alloy",
@@ -264,7 +274,8 @@
      {
       "ref": "landfall/windmill"
      }
-    ]
+    ],
+    "description": "Feed wheat into your spinning millstone and collect the flour. You can also finish Landfall by building a tower mill and striking its timber cap with a hammer."
    }
   ],
   "1": [
@@ -278,7 +289,8 @@
      {
       "ref": "tolling_ring/coke_oven"
      }
-    ]
+    ],
+    "description": "Start with a pit kiln. Sneak-use up to four coal beside an unfired clay piece, fire the kiln and take the coke. If you already have cast iron, placing a coke oven also counts."
    },
    {
     "id": "fireclay",
@@ -299,7 +311,8 @@
      {
       "ref": "tolling_ring/blast"
      }
-    ]
+    ],
+    "description": "Form a bloomery over a blast furnace hearth, or place the hearth and work the bellows to smelt raw iron with coke. Take an iron ingot for the press."
    },
    {
     "id": "press",
@@ -320,7 +333,8 @@
      {
       "ref": "mining/iron"
      }
-    ]
+    ],
+    "description": "Mine raw zinc alongside iron, or collect eight raw iron. Look for zinc between Y −16 and 64 before you mix brass."
    },
    {
     "id": "pack_goods",
@@ -344,7 +358,8 @@
      {
       "ref": "smithing/quench"
      }
-    ]
+    ],
+    "description": "Hot-press iron blocks for an anvil and set it beside the forge. If you already have an anvil, heat a part, hammer it to shape and quench it."
    },
    {
     "id": "smeltery",
@@ -420,7 +435,8 @@
       "ref": "tolling_ring/horse_crank"
      }
     ],
-    "lock": false
+    "lock": false,
+    "description": "Make two wheels by surrounding planks with sticks and build a supply cart, or place a horse crank and leash a horse to it for shaft power."
    },
    {
     "id": "market",
@@ -432,7 +448,8 @@
      {
       "ref": "commons/town"
      }
-    ]
+    ],
+    "description": "Trade with a shopkeeper in town. A trade with a townsperson also counts if you collect a garnet bead. Save beads for your next purchase."
    },
    {
     "id": "delve",
@@ -444,7 +461,8 @@
      {
       "ref": "tolling_ring/brush"
      }
-    ]
+    ],
+    "description": "Explore a mineshaft or a dungeon. For a quieter route, make a brush from copper, a feather and a stick, then brush suspicious sand or gravel for a pottery sherd."
    },
    {
     "id": "arms",
@@ -459,7 +477,8 @@
      {
       "ref": "gunsmithing/flintlock"
      }
-    ]
+    ],
+    "description": "Fit an iron blade to a melee weapon at the anvil, or assemble a flintlock or musket from a barrel, lock and stock. Put copper over gunpowder for bullets."
    },
    {
     "id": "socket",
@@ -471,7 +490,8 @@
      {
       "ref": "gemcutting/socket"
      }
-    ]
+    ],
+    "description": "Clamp gear with an empty socket in the gunsmith’s vise. Fit a gem to the socket and strike it with a hammer."
    },
    {
     "id": "draught",
@@ -483,7 +503,8 @@
      {
       "ref": "alchemy/flask"
      }
-    ]
+    ],
+    "description": "Fill a fired clay cauldron over a campfire with water. Brew a new draught with herbs, or bottle a brew in a flask to carry several drinks."
    },
    {
     "id": "survey",
@@ -660,7 +681,8 @@
      {
       "ref": "spellcraft/tome"
      }
-    ]
+    ],
+    "description": "Weave wool and arcane essence into Arcane Cloth. Heat common ink with silver in a mixer for Uncommon Ink. Bind both with paper, four leather and two gold ingots to make the iron spell book."
    },
    {
     "id": "ward",
@@ -681,7 +703,8 @@
      {
       "ref": "gunsmithing/revolver"
      }
-    ]
+    ],
+    "description": "Whittle a limb and grip and cut a bowstring for a crossbow. If you prefer powder, use the assembly bench to make a revolver or blunderbuss."
    },
    {
     "id": "corundum",
@@ -693,7 +716,8 @@
      {
       "ref": "gemcutting/cutting"
      }
-    ]
+    ],
+    "description": "Search between Y 0 and 48 for a corundum cluster, or place a lapidary wheel and collect gem dust as you work stones."
    },
    {
     "id": "cave_map",
@@ -714,7 +738,8 @@
      {
       "ref": "shards_and_steam/flight"
      }
-    ]
+    ],
+    "description": "Enter a cave biome and bring back a curio such as amber. In the Primordial Caves you can instead hatch a Subterranodon egg, raise the animal and ride it."
    },
    {
     "id": "conduit",
@@ -735,7 +760,8 @@
      {
       "ref": "shards_and_steam/deed"
      }
-    ]
+    ],
+    "description": "Set out a feast such as roast chicken or stuffed pumpkin. To found an outpost instead, surround an ink sac with four sheets of paper for a deed."
    },
    {
     "id": "raid",
@@ -803,7 +829,8 @@
      {
       "ref": "smithing/bronze"
      }
-    ]
+    ],
+    "description": "Mine tin in stone between Y −16 and 80 and smelt it. Heat three copper ingots and one tin ingot in a mixer to produce four bronze ingots."
    },
    {
     "id": "wires",
@@ -897,7 +924,7 @@
    },
    {
     "id": "logic",
-    "title": "Reach Engineering 30 or make a breaker switch",
+    "title": "Wire logic gates or make a breaker switch",
     "ways": [
      {
       "ref": "engineering/logic"
@@ -905,7 +932,8 @@
      {
       "ref": "engineering/breaker"
      }
-    ]
+    ],
+    "description": "Make a breaker switch to cut power without breaking the line. Learning to wire logic gates through engineering practice also counts."
    },
    {
     "id": "wheels",
@@ -962,7 +990,8 @@
      {
       "ref": "glyphcraft/source"
      }
-    ]
+    ],
+    "description": "Place a Source Jar to store Source, or infuse milled Starglass in a mana pool for source gems. Take two gems, a book, leather, gold and common ink to the Arcana Bench for a novice spell book."
    },
    {
     "id": "upgrade",
@@ -983,7 +1012,8 @@
      {
       "ref": "first_spark/frozen_sea"
      }
-    ]
+    ],
+    "description": "Hunt an Elder Guardian inside an ocean monument, or travel beyond the frozen ocean and kill a creature among the wrecks in the Ice Maze."
    },
    {
     "id": "shrine",
@@ -1024,7 +1054,8 @@
      {
       "ref": "smithing/steel"
      }
-    ]
+    ],
+    "description": "Smelt iron with coal coke in a brick blast furnace and take a steel ingot. A steel pick can break the obsidian you’ll need next."
    },
    {
     "id": "forge",
@@ -1102,7 +1133,8 @@
      {
       "ref": "engineering/transformer"
      }
-    ]
+    ],
+    "description": "Place a transformer to step up voltage before a long wire run. Put a pylon foot under the line to complete the overhead route as well."
    },
    {
     "id": "turtle",
@@ -1123,7 +1155,8 @@
      {
       "ref": "foundry_keeper/balloon"
      }
-    ]
+    ],
+    "description": "Fit a propeller to a steel tank of compressed air for a jetpack, or seal an envelope above an adjustable burner and fill it with hot air."
    },
    {
     "id": "apparatus",
@@ -1135,7 +1168,8 @@
      {
       "ref": "glyphcraft/apparatus"
      }
-    ]
+    ],
+    "description": "Place an Enchanting Apparatus on an Arcane Core. Surround it with up to eight pedestals to supply the ingredients for an enchantment."
    },
    {
     "id": "manasteel",
@@ -1147,7 +1181,8 @@
      {
       "ref": "botany/runes"
      }
-    ]
+    ],
+    "description": "Drop a steel ingot into a full mana pool and collect the manasteel. Make a rune on a Runic Altar as well to complete the Botany route."
    },
    {
     "id": "enchanter",
@@ -1242,7 +1277,8 @@
      {
       "ref": "foraging/undergarden"
      }
-    ]
+    ],
+    "description": "Pick a plant such as underbeans in the Undergarden, or cook and eat a local dish. Try roasted underbeans or gloomgourd pie."
    },
    {
     "id": "froststeel",
@@ -1281,7 +1317,8 @@
      {
       "ref": "slag_regent/forgotten_ingot"
      }
-    ]
+    ],
+    "description": "Search the catacombs beneath the Undergarden. Defeat the Forgotten Guardian on its patrol or collect forgotten metal from its drops."
    },
    {
     "id": "nether",
@@ -1341,7 +1378,8 @@
      {
       "ref": "slag_regent/fiery"
      }
-    ]
+    ],
+    "description": "Smelt Nether cobalt in the foundry, cast knightmetal from stronghold armour shards, or combine iron with fiery blood or tears. Keep the ingot for a weapon."
    },
    {
     "id": "manyullyn",
@@ -1380,7 +1418,8 @@
      {
       "ref": "dark_arts/dark_altar"
      }
-    ]
+    ],
+    "description": "Fit a focus to a Dark Wand to raise a servant, or place a Dark Altar like the one in the crypt beneath the old graves."
    },
    {
     "id": "fortress",
@@ -1683,7 +1722,7 @@
    },
    {
     "id": "siftite",
-    "title": "Siftite, charoite and your own rift",
+    "title": "Mine charoite or smelt siftite",
     "ways": [
      {
       "ref": "warden/siftite"
@@ -1691,7 +1730,8 @@
      {
       "ref": "warden/charoite"
      }
-    ]
+    ],
+    "description": "Mine charoite in the Sift or smelt siftite ore into an ingot. Keep both materials if you want to build a rift of your own."
    },
    {
     "id": "shelf",
@@ -1703,7 +1743,8 @@
      {
       "ref": "warden/listening_shelf"
      }
-    ]
+    ],
+    "description": "Use echo shards to make a Listening Shelf for finding stored goods, or combine them with sculk and deepslate for an Echoing Deepshelf beside your enchanting table."
    },
    {
     "id": "radar",
@@ -1924,7 +1965,8 @@
      {
       "ref": "spellcraft/legendary_ink"
      }
-    ]
+    ],
+    "description": "Feed a blaze cake to the burner under a mixer. While the flame is blue, mix epic ink with certus to make legendary ink for your next spell book."
    },
    {
     "id": "opal",
@@ -2056,7 +2098,7 @@
    },
    {
     "id": "bulk",
-    "title": "A bulk cell",
+    "title": "Make a storage cell for blocks",
     "ways": [
      {
       "ref": "ender_dragon/bulk_cell"
@@ -2136,7 +2178,8 @@
      {
       "ref": "spellcraft/netherite_book"
      }
-    ]
+    ],
+    "description": "Upgrade your spell book to the archmage tier to hold every glyph and form. A netherite spell book also completes this step."
    },
    {
     "id": "eyes",
@@ -2249,7 +2292,8 @@
      {
       "ref": "smithing/enderite"
      }
-    ]
+    ],
+    "description": "Search the outer End islands for enderite ore. Smelt the raw metal into an ingot and keep it hot for forging tool parts."
    },
    {
     "id": "titanium",
@@ -2427,7 +2471,7 @@
     "title": "The Selenarch falls",
     "ways": [
      {
-      "ref": "extra/selenarch"
+      "ref": "above_the_sky/selenarch"
      }
     ]
    }
@@ -2446,7 +2490,9 @@
      {
       "ref": "hollow_star/harrier_core"
      }
-    ]
+    ],
+    "all": true,
+    "description": "Collect a core from each of the three war engines. Take the Leviathan, Foreman and Harrier cores to the Cannon and keep them together for its tungsten frame."
    },
    {
     "id": "lodestar",
@@ -2486,10 +2532,10 @@
    },
    {
     "id": "rifts",
-    "title": "Rifts erupt; ward your base",
+    "title": "Prepare a rift frame",
     "ways": [
      {
-      "ref": "extra/rifts"
+      "ref": "hollow_star/rift_frame"
      }
     ]
    },
@@ -2612,7 +2658,7 @@
     "title": "Set the four keys in the chargers",
     "ways": [
      {
-      "ref": "extra/cannon_chargers"
+      "ref": "hollow_star/cannon_charged"
      }
     ]
    },
@@ -2630,7 +2676,7 @@
     "title": "Cross to the Landing",
     "ways": [
      {
-      "new": "The approach and the Landing (#3200)"
+      "ref": "hollow_star/landing"
      }
     ]
    },

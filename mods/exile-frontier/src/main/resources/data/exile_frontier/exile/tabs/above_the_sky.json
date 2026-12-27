@@ -53,6 +53,7 @@
     "exile_frontier:above_the_sky/iron_harrier",
     "exile_frontier:above_the_sky/engine_crews",
     "exile_frontier:above_the_sky/wireless",
+    "exile_frontier:above_the_sky/bulk_storage",
     "exile_frontier:above_the_sky/deep_drawers",
     "exile_frontier:above_the_sky/portal_frame",
     "exile_frontier:above_the_sky/netherite_backpack",
@@ -65,7 +66,8 @@
     "exile_frontier:above_the_sky/awakened",
     "exile_frontier:above_the_sky/extreme_table",
     "exile_frontier:above_the_sky/chaos_guardian",
-    "exile_frontier:above_the_sky/starwatch_wakes"
+    "exile_frontier:above_the_sky/starwatch_wakes",
+    "exile_frontier:above_the_sky/selenarch"
   ],
   "required": [
     "exile_frontier:above_the_sky/rocket",

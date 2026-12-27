@@ -5,7 +5,7 @@
       "modid": "create"
     }
   ],
-  "parent": "exile_frontier:shards_and_steam/precision",
+  "parent": "exile_frontier:shards_and_steam/boiler",
   "display": {
     "icon": {
       "id": "create:fluid_tank"

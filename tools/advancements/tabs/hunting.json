@@ -101,7 +101,7 @@
       "parent": "trophy",
       "icon": "minecraft:rabbit_foot",
       "title": "Reading sign",
-      "description": "At Hunting 45 you read a track's age and the size of the animal that left it. Get there by hunting.",
+      "description": "Reach Hunting 45. Hunt 100 furred animals. With practice you can read a track’s age and tell how large the animal was.",
       "criteria": [
         {
           "kind": "skill",
@@ -210,7 +210,7 @@
       "frame": "challenge",
       "icon": "minecraft:wither_skeleton_skull",
       "title": "Apex",
-      "description": "Reach Hunting 99 and hunt a furred animal.",
+      "description": "Reach Hunting 99. Track a furred animal by its prints and finish the hunt. Check your Ledger for the hunting mastery you need.",
       "criteria": [
         {
           "kind": "skill",

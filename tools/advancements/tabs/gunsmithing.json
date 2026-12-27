@@ -198,7 +198,7 @@
       "frame": "goal",
       "icon": "irons_artifice:clockwork_rifle",
       "title": "Rifled",
-      "description": "At Gunsmithing 45 you cut rifled barrels. The clockwork rifle and the launcher need them.",
+      "description": "Reach Gunsmithing 45. Cut a rifled barrel and use it to build a clockwork rifle or a launcher. Keep the finished weapon in your pack.",
       "criteria": [
         {
           "kind": "have",
@@ -234,7 +234,7 @@
       "frame": "challenge",
       "icon": "irons_artifice:musket",
       "title": "A lock that never fails",
-      "description": "Gunsmithing 99: a masterwork lock you make never misfires.",
+      "description": "Reach Gunsmithing 99. Practice forging barrels and assembling guns until you can make a masterwork lock. A weapon fitted with one never misfires.",
       "criteria": [
         {
           "kind": "skill",

@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from collections import defaultdict
 import base64
+import re
 import json
 from pathlib import Path
 
@@ -102,16 +103,28 @@ class Atlas:
         return self.lang[rid.split(":")[0]][key]
 
     def about(self, rid):
-        criteria = self.nodes[rid]["criteria"].values()
-        if not self.reference and any(c["trigger"] == "exile_core:skill" for c in criteria):
-            return ""
         text = self.text(rid, "description")
-        # The game repeats the list of choices already shown as links below.
-        text = text.split(" Any one way does it:", 1)[0]
-        return text if self.reference else gameplay_text(text)
+        if self.reference:
+            return text
+        # Discovery mode hides numeric skill gates, even on route mirrors.
+        # Keep the practical instructions after the gate.
+        return gameplay_text(re.sub(r"^Reach [A-Z][a-z]+ [0-9]+\. ", "", text))
 
     def icon(self, rid):
-        return self.site.info(self.nodes[rid]["display"]["icon"]["id"])["sp"]
+        node = self.nodes[rid]
+        item = node["display"]["icon"]["id"]
+        specs = self.site.w.get("adv_icons", {})
+        # Try the actual rendered file, not just a model that may have failed
+        # to draw. Older snapshots have only the ordinary item/page index.
+        for spec in (specs.get(item), self.site.info(item)["sp"]):
+            if spec and self.site.icon(spec):
+                return spec
+        for criterion in node["criteria"].values():
+            for alt in criterion.get("conditions", {}).get("match", "").split("|"):
+                spec = self.site.info(alt)["sp"]
+                if spec and self.site.icon(spec):
+                    return spec
+        return specs.get(self.roots[rid])
 
     def group(self, root):
         act = self.tabs[root].get("act")

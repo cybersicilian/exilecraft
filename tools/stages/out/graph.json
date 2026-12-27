@@ -1485,6 +1485,54 @@
    ]
   },
   {
+   "id": "exile_frontier:above_the_sky/bulk_storage",
+   "tab": "above_the_sky",
+   "tabTitle": "Above the Sky",
+   "node": "bulk_storage",
+   "act": 9,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "One Item Without Limit",
+   "description": "Upgrade a resonium component into a bulk storage component. Build a bulk item cell at the engineering bench with netherite. Dedicate the cell to one item and fit a compression card for metal storage.",
+   "pillar": "store",
+   "criteria": [
+    "Make a bulk item cell"
+   ],
+   "parent": "exile_frontier:above_the_sky/spatial",
+   "after": [],
+   "stage": "/function exile_stage:above_the_sky/bulk_storage",
+   "commands": [
+    "# One Item Without Limit (exile_frontier:above_the_sky/bulk_storage), act 9",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s from exile_frontier:wither/root",
+    "advancement grant @s from exile_frontier:ender_dragon/root",
+    "advancement grant @s only exile_frontier:above_the_sky/root",
+    "advancement grant @s until exile_frontier:above_the_sky/spatial",
+    "exile trial skill all 65",
+    "give @s minecraft:dragon_breath 4",
+    "give @s ae2:spatial_storage_cell_2 1",
+    "give @s ae2:spatial_io_port 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"One Item Without Limit\"}]"
+   ]
+  },
+  {
    "id": "exile_frontier:above_the_sky/deep_drawers",
    "tab": "above_the_sky",
    "tabTitle": "Above the Sky",
@@ -2094,6 +2142,55 @@
    ]
   },
   {
+   "id": "exile_frontier:above_the_sky/selenarch",
+   "tab": "above_the_sky",
+   "tabTitle": "Above the Sky",
+   "node": "selenarch",
+   "act": 9,
+   "route": "side",
+   "boss": true,
+   "challenge": true,
+   "exists": false,
+   "hidden": false,
+   "title": "The Selenarch",
+   "description": "Take the Air Lure to the Shelf in the Moon’s Highlands. Open it on the tether stone at the Starwatch observatory. Defeat the Selenarch and collect the Lodestar to find the Reaches.",
+   "pillar": "fight",
+   "criteria": [
+    "Slay the Selenarch",
+    "Collect the Lodestar"
+   ],
+   "parent": "exile_frontier:above_the_sky/air_lure",
+   "after": [],
+   "stage": "/function exile_stage:above_the_sky/selenarch",
+   "commands": [
+    "# The Selenarch (exile_frontier:above_the_sky/selenarch), act 9",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s from exile_frontier:wither/root",
+    "advancement grant @s from exile_frontier:ender_dragon/root",
+    "advancement grant @s only exile_frontier:above_the_sky/root",
+    "advancement grant @s until exile_frontier:above_the_sky/air_lure",
+    "exile trial skill all 65",
+    "give @s minecraft:dragon_breath 4",
+    "give @s exile_frontier:air_lure 1",
+    "exile boss selenarch trial",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Selenarch\"}]"
+   ]
+  },
+  {
    "id": "exile_core:alchemy/cauldron",
    "tab": "alchemy",
    "tabTitle": "Alchemy",
@@ -2561,7 +2658,7 @@
    "exists": false,
    "hidden": false,
    "title": "The great cauldron",
-   "description": "Wall an iron cauldron in brick over a campfire, hang a chain ladle from iron bars above it, and form it with a hammer: the apothecary's top tier, at Alchemy 65. It bottles three times the batch.",
+   "description": "Reach Alchemy 65. Wall an iron cauldron in brick over a campfire. Hang a chain ladle from iron bars overhead and strike the structure with a hammer to triple each batch.",
    "pillar": "",
    "criteria": [
     "Form the great cauldron",
@@ -3900,7 +3997,7 @@
    "exists": false,
    "hidden": false,
    "title": "Carried whole",
-   "description": "At Construction 20 you can lift a full chest or a skill station and carry it whole to its new place.",
+   "description": "Reach Construction 20. Build and furnish rooms until you learn to lift a full chest or skill station. Carry it to its new place without emptying it.",
    "pillar": "",
    "criteria": [
     "Construction 20"
@@ -4118,7 +4215,7 @@
    "exists": false,
    "hidden": false,
    "title": "Machines carried",
-   "description": "At Construction 40 you can lift a machine and carry it whole.",
+   "description": "Reach Construction 40. Practice construction after learning to move full chests. The next lifting technique lets you move an entire machine.",
    "pillar": "",
    "criteria": [
     "Construction 40"
@@ -4148,7 +4245,7 @@
    "exists": false,
    "hidden": false,
    "title": "Signed",
-   "description": "Construction 99: sign a room you built. Visitors see its name, its style and its maker.",
+   "description": "Reach Construction 99. Master construction by finishing rooms. Sign a room you built so visitors can see its name, style and maker.",
    "pillar": "",
    "criteria": [
     "Construction 99"
@@ -4641,7 +4738,7 @@
    "exists": false,
    "hidden": false,
    "title": "A servant",
-   "description": "Make a Dark Wand with a focus at its tip and reach Summoning 35. The dead rise when you call and stay up.",
+   "description": "Reach Summoning 35. Fit a focus to a Dark Wand. Practice summoning until the dead you raise can stay on their feet.",
    "pillar": "",
    "criteria": [
     "A dark wand",
@@ -5399,17 +5496,17 @@
    "challenge": false,
    "exists": false,
    "hidden": false,
-   "title": "One thing, without end",
-   "description": "Make a Bulk Item Cell. Keyed to one item, it holds as much of it as you can dig.",
+   "title": "Storage for Blocks",
+   "description": "Build a 4k ME item storage cell at the engineering bench with a resonium component. Slot it into the drive to store building blocks. A bulk item cell also counts if you have one.",
    "pillar": "store",
    "criteria": [
-    "A bulk item cell"
+    "A 4k ME item cell or a bulk item cell"
    ],
    "parent": "exile_frontier:ender_dragon/network",
    "after": [],
    "stage": "/function exile_stage:ender_dragon/bulk_cell",
    "commands": [
-    "# One thing, without end (exile_frontier:ender_dragon/bulk_cell), act 8",
+    "# Storage for Blocks (exile_frontier:ender_dragon/bulk_cell), act 8",
     "gamemode survival @s",
     "exile flag set boss/tolling_ring",
     "exile flag set boss/splinter_matriarch",
@@ -5432,7 +5529,7 @@
     "give @s minecraft:nether_star 1",
     "give @s ae2:controller 1",
     "give @s ae2:drive 1",
-    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"One thing, without end\"}]"
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Storage for Blocks\"}]"
    ]
   },
   {
@@ -5994,7 +6091,7 @@
     "give @s ae2:molecular_assembler 1",
     "give @s create:factory_gauge 1",
     "give @s merequester:requester 1",
-    "give @s megacells:bulk_item_cell 1",
+    "give @s ae2:item_storage_cell_4k 1",
     "give @s schematicenergistics:cannon_interface 1",
     "give @s minecraft:ender_eye 12",
     "execute in minecraft:the_end run tp @s 0 90 0",
@@ -6197,7 +6294,7 @@
    "exists": false,
    "hidden": false,
    "title": "Ingot or Block, as Asked",
-   "description": "A compression card (a matter ball) lets a bulk cell hand out what it holds as nuggets, ingots or blocks, whichever is asked for.",
+   "description": "Craft a compression card with a matter ball. Save it for the bulk cell in Above the Sky to withdraw the same metal as nuggets, ingots or blocks.",
    "pillar": "store",
    "criteria": [
     "A compression card"
@@ -6227,7 +6324,7 @@
     "advancement grant @s until exile_frontier:ender_dragon/bulk_cell",
     "exile trial skill all 55",
     "give @s minecraft:nether_star 1",
-    "give @s megacells:bulk_item_cell 1",
+    "give @s ae2:item_storage_cell_4k 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Ingot or Block, as Asked\"}]"
    ]
   },
@@ -6846,7 +6943,7 @@
    "exists": false,
    "hidden": false,
    "title": "Mechanical crafters",
-   "description": "Set mechanical crafters in a grid and feed them: they craft the large recipes no bench takes.",
+   "description": "Make mechanical crafters at the workbench with electron tubes and brass casings. Place a crafter and connect shaft power. Build a grid of 21 to make a pair of crushing wheels.",
    "pillar": "",
    "criteria": [
     "Place a mechanical crafter"
@@ -6881,7 +6978,7 @@
    "exists": false,
    "hidden": false,
    "title": "Bronze upgrades",
-   "description": "At Act 3 the upgrades are cast in bronze, a grade above brass.",
+   "description": "Make a bronze speed, capacity, efficiency, processing or yield upgrade at the workbench. Fit it against a machine to improve the job it does.",
    "pillar": "",
    "criteria": [
     "A bronze upgrade"
@@ -6955,7 +7052,7 @@
    "exists": false,
    "hidden": false,
    "title": "Logic",
-   "description": "At Engineering 30 you wire logic gates.",
+   "description": "Reach Engineering 30. Practice building machines until you can wire logic gates. Use them to control when a line carries power.",
    "pillar": "",
    "criteria": [
     "Engineering 30"
@@ -7155,7 +7252,7 @@
    "exists": false,
    "hidden": false,
    "title": "The grand assembly",
-   "description": "Build the grand assembly table with its press and arm and form it: the joinery's top tier, at Engineering 70.",
+   "description": "Reach Engineering 70. Build the grand assembly table with its press and arm, then form it to finish the joinery’s largest workstation.",
    "pillar": "",
    "criteria": [
     "Form the grand assembly",
@@ -7203,7 +7300,7 @@
    "exists": false,
    "hidden": false,
    "title": "One more slot",
-   "description": "Engineering 99: every machine you build takes one more upgrade.",
+   "description": "Reach Engineering 99. Build and improve machines to master engineering. At mastery each machine you build has room for one more upgrade.",
    "pillar": "",
    "criteria": [
     "Engineering 99"
@@ -8135,14 +8232,14 @@
    "exists": false,
    "hidden": false,
    "title": "Power Across the Yard",
-   "description": "An Alternator (neodymium magnets, copper spools, graphite) turned by your engine makes current. String LV wire coils on treated-wood posts to a machine in another building.",
+   "description": "Build an alternator with neodymium magnets, copper spools and graphite. Place it on a powered shaft. Set a treated post and run eight LV wire coils across the yard.",
    "pillar": "power",
    "criteria": [
     "Place an alternator",
     "8 LV wire coils",
     "Place a wooden post"
    ],
-   "parent": "exile_frontier:first_spark/wiring",
+   "parent": "exile_frontier:first_spark/magnet",
    "after": [
     "exile_frontier:first_spark/spark",
     "exile_frontier:first_spark/magnet"
@@ -8157,13 +8254,13 @@
     "advancement grant @s from exile_frontier:tolling_ring/root",
     "advancement grant @s from exile_frontier:shards_and_steam/root",
     "advancement grant @s only exile_frontier:first_spark/root",
-    "advancement grant @s until exile_frontier:first_spark/wiring",
+    "advancement grant @s until exile_frontier:first_spark/magnet",
     "advancement grant @s until exile_frontier:first_spark/spark",
     "advancement grant @s until exile_frontier:first_spark/magnet",
     "exile trial skill all 15",
+    "give @s alexscaves:scarlet_magnet 1",
     "give @s createaddition:capacitor 1",
     "give @s immersiveengineering:connector_lv 1",
-    "give @s alexscaves:scarlet_magnet 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Power Across the Yard\"}]"
    ]
   },
@@ -11413,7 +11510,7 @@
    "exists": false,
    "hidden": false,
    "title": "The censer",
-   "description": "Make a censer at Foraging 5 and burn dried herbs in it: their smoke carries the herb's effect to everyone near.",
+   "description": "Make a censer and burn dried herbs in it. The smoke carries the herb’s effect to everyone nearby.",
    "pillar": "",
    "criteria": [
     "Hold a censer"
@@ -11446,7 +11543,7 @@
    "exists": false,
    "hidden": false,
    "title": "An eye for herbs",
-   "description": "At Foraging 30 a herb's tooltip shows its potency, so you can pick the strong ones for brewing.",
+   "description": "Reach Foraging 30. Gather wild herbs and compare their tooltips. Once you can read potency, keep the strongest specimens for brewing.",
    "pillar": "",
    "criteria": [
     "Foraging 30",
@@ -11857,7 +11954,7 @@
    "exists": false,
    "hidden": false,
    "title": "Off the land",
-   "description": "Foraging 99: a patch you pick grows back within a day.",
+   "description": "Reach Foraging 99. Keep harvesting wild patches to master foraging. At mastery a patch you pick grows back within a day.",
    "pillar": "",
    "criteria": [
     "Foraging 99"
@@ -12937,10 +13034,10 @@
    "exists": false,
    "hidden": false,
    "title": "Full Enough",
-   "description": "A stockpile switch on a vault or drawer gives redstone when it is fuller or emptier than you set: machines that rest when the store is full and wake when it runs low.",
+   "description": "Fit a threshold switch to a vault or drawer and power it. Set it to stop machines when the store fills and restart them when stock runs low.",
    "pillar": "store",
    "criteria": [
-    "Place a stockpile switch"
+    "Place a threshold switch"
    ],
    "parent": "exile_frontier:foundry_keeper/packager",
    "after": [],
@@ -13756,7 +13853,7 @@
    "exists": false,
    "hidden": false,
    "title": "Lifted whole",
-   "description": "At Gemcutting 20 you pry a gem out whole at the vise. A Sigil of Withdrawal lifts every gem whole at any skill.",
+   "description": "Reach Gemcutting 20. Obtain a Sigil of Withdrawal to lift every socketed gem intact. With practice you can also remove a single gem at the vise.",
    "pillar": "",
    "criteria": [
     "A Sigil of Withdrawal",
@@ -13797,7 +13894,7 @@
    "exists": false,
    "hidden": false,
    "title": "Diamond",
-   "description": "Diamond ore lies deepest of all. At Gemcutting 45 you can cut the rare and epic stones.",
+   "description": "Reach Gemcutting 45. Mine below Y 0 for a diamond and keep the stone. Practice cutting gems until you can work rare and epic stones.",
    "pillar": "",
    "criteria": [
     "A diamond",
@@ -13888,7 +13985,7 @@
    "exists": false,
    "hidden": false,
    "title": "A twinned cut",
-   "description": "Gemcutting 99: a twinned cut carries two gem effects.",
+   "description": "Reach Gemcutting 99. Practice at the lapidary wheel to master the twinned cut. A gem cut this way carries two effects in a single socket.",
    "pillar": "",
    "criteria": [
     "Gemcutting 99"
@@ -14652,7 +14749,7 @@
    "exists": false,
    "hidden": false,
    "title": "Rifled",
-   "description": "At Gunsmithing 45 you cut rifled barrels. The clockwork rifle and the launcher need them.",
+   "description": "Reach Gunsmithing 45. Cut a rifled barrel and use it to build a clockwork rifle or a launcher. Keep the finished weapon in your pack.",
    "pillar": "",
    "criteria": [
     "A clockwork rifle or a launcher",
@@ -14736,7 +14833,7 @@
    "exists": false,
    "hidden": false,
    "title": "A lock that never fails",
-   "description": "Gunsmithing 99: a masterwork lock you make never misfires.",
+   "description": "Reach Gunsmithing 99. Practice forging barrels and assembling guns until you can make a masterwork lock. A weapon fitted with one never misfires.",
    "pillar": "",
    "criteria": [
     "Gunsmithing 99"
@@ -15254,6 +15351,56 @@
    ]
   },
   {
+   "id": "exile_frontier:hollow_star/landing",
+   "tab": "hollow_star",
+   "tabTitle": "The Hollow Star",
+   "node": "landing",
+   "act": 10,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": true,
+   "hidden": false,
+   "title": "The Landing",
+   "description": "The shot opens the muzzle for one night. Watch the firing to travel through, or step from the crown into the muzzle. You arrive on the Landing in the Dark Realm.",
+   "pillar": "move",
+   "criteria": [
+    "Enter the Dark Realm"
+   ],
+   "parent": "exile_frontier:hollow_star/cannon_fired",
+   "after": [],
+   "stage": "/function exile_stage:hollow_star/landing",
+   "commands": [
+    "# The Landing (exile_frontier:hollow_star/landing), act 10",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "exile flag set boss/sapper_leviathan",
+    "exile flag set boss/crane_foreman",
+    "exile flag set boss/iron_harrier",
+    "exile flag set boss/selenarch",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s from exile_frontier:wither/root",
+    "advancement grant @s from exile_frontier:ender_dragon/root",
+    "advancement grant @s from exile_frontier:above_the_sky/root",
+    "advancement grant @s only exile_frontier:hollow_star/root",
+    "advancement grant @s until exile_frontier:hollow_star/cannon_fired",
+    "exile trial skill all 75",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Landing\"}]"
+   ]
+  },
+  {
    "id": "exile_frontier:hollow_star/hollow_star",
    "tab": "hollow_star",
    "tabTitle": "The Hollow Star",
@@ -15265,7 +15412,7 @@
    "exists": true,
    "hidden": false,
    "title": "The Hollow Star",
-   "description": "Set the four Reaches' keys in the Stellar Cannon's chargers. When the Cannon fires, cross the drifting rubble to the Landing and kill the Hollow Star.",
+   "description": "Head south from the Landing to the Hollow Star. Watch where its attacks leave solid ground and cross the rubble to defeat it.",
    "pillar": "fight",
    "criteria": [
     "Kill the Hollow Star"
@@ -15733,6 +15880,56 @@
    ]
   },
   {
+   "id": "exile_frontier:hollow_star/rift_frame",
+   "tab": "hollow_star",
+   "tabTitle": "The Hollow Star",
+   "node": "rift_frame",
+   "act": 10,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Frame a Rift",
+   "description": "Follow the Lodestar to a rift. Gather 16 crying obsidian for the four pillars. Set aside 65 iron blocks for a 7×7 base and a hollow 5×5 lintel. Leave the rift inside the front window.",
+   "pillar": "build",
+   "criteria": [
+    "Gather 16 crying obsidian"
+   ],
+   "parent": "exile_frontier:hollow_star/stellar_cannon",
+   "after": [],
+   "stage": "/function exile_stage:hollow_star/rift_frame",
+   "commands": [
+    "# Frame a Rift (exile_frontier:hollow_star/rift_frame), act 10",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "exile flag set boss/sapper_leviathan",
+    "exile flag set boss/crane_foreman",
+    "exile flag set boss/iron_harrier",
+    "exile flag set boss/selenarch",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s from exile_frontier:wither/root",
+    "advancement grant @s from exile_frontier:ender_dragon/root",
+    "advancement grant @s from exile_frontier:above_the_sky/root",
+    "advancement grant @s only exile_frontier:hollow_star/root",
+    "advancement grant @s until exile_frontier:hollow_star/stellar_cannon",
+    "exile trial skill all 75",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Frame a Rift\"}]"
+   ]
+  },
+  {
    "id": "exile_frontier:hollow_star/rift_stabilizer",
    "tab": "hollow_star",
    "tabTitle": "The Hollow Star",
@@ -15744,12 +15941,12 @@
    "exists": false,
    "hidden": false,
    "title": "Hold the tear open",
-   "description": "Build a rift stabilizer round a rift: a 7x7 iron footing, four crying-obsidian anchors round a window, an iron lintel with a laser port, struck with any hammer. Feed it a laser and use its plate to step through.",
+   "description": "Raise four crying obsidian pillars four blocks high under the lintel. Leave a 3×4 window around one rift. Strike the frame with a hammer, aim a laser at the rear port and use the front-left plate.",
    "pillar": "move",
    "criteria": [
     "Use a formed rift stabilizer"
    ],
-   "parent": "exile_frontier:hollow_star/root",
+   "parent": "exile_frontier:hollow_star/rift_frame",
    "after": [],
    "stage": "/function exile_stage:hollow_star/rift_stabilizer",
    "commands": [
@@ -15777,7 +15974,9 @@
     "advancement grant @s from exile_frontier:ender_dragon/root",
     "advancement grant @s from exile_frontier:above_the_sky/root",
     "advancement grant @s only exile_frontier:hollow_star/root",
+    "advancement grant @s until exile_frontier:hollow_star/rift_frame",
     "exile trial skill all 75",
+    "give @s minecraft:crying_obsidian 16",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Hold the tear open\"}]"
    ]
   },
@@ -16572,7 +16771,7 @@
    "exists": false,
    "hidden": false,
    "title": "Reading sign",
-   "description": "At Hunting 45 you read a track's age and the size of the animal that left it. Get there by hunting.",
+   "description": "Reach Hunting 45. Hunt 100 furred animals. With practice you can read a track’s age and tell how large the animal was.",
    "pillar": "",
    "criteria": [
     "Hunting 45",
@@ -16775,7 +16974,7 @@
    "exists": false,
    "hidden": false,
    "title": "Apex",
-   "description": "Reach Hunting 99 and hunt a furred animal.",
+   "description": "Reach Hunting 99. Track a furred animal by its prints and finish the hunt. Check your Ledger for the hunting mastery you need.",
    "pillar": "",
    "criteria": [
     "Hunting 99",
@@ -16980,7 +17179,7 @@
    "exists": false,
    "hidden": false,
    "title": "Breeding pens",
-   "description": "At Husbandry 20 pens and skeps are yours to build. Breed a pen of farm animals once you have it.",
+   "description": "Reach Husbandry 20. Tend your herd until you can build pens and skeps. Bring two farm animals into a pen and breed them.",
    "pillar": "",
    "criteria": [
     "Husbandry 20",
@@ -17012,7 +17211,7 @@
    "exists": false,
    "hidden": false,
    "title": "The Breeder's Loupe",
-   "description": "At Husbandry 30 the Breeder's Loupe reads the traits an animal carries, so you can pair parents for the young you want.",
+   "description": "Reach Husbandry 30. Make a Breeder’s Loupe and carry it to the pen. Inspect each animal’s traits before pairing parents.",
    "pillar": "",
    "criteria": [
     "Hold a Breeder's Loupe",
@@ -17204,7 +17403,7 @@
    "exists": false,
    "hidden": false,
    "title": "Drover",
-   "description": "Reach Husbandry 90 and breed livestock over a life of keeping animals.",
+   "description": "Reach Husbandry 90. Raise livestock through successive generations. Breed another pair once you’ve gained the experience shown in your Ledger.",
    "pillar": "",
    "criteria": [
     "Husbandry 90",
@@ -18908,7 +19107,7 @@
    "exists": false,
    "hidden": false,
    "title": "Copper",
-   "description": "Fit a pick head, handle and binding on the stump. Mine copper, melt it in a crucible over a campfire, then lift it while sneaking empty-handed and pour it into a fired mould.",
+   "description": "Fit a pick head, handle and binding on the stump. Mine copper, melt it in a crucible over a campfire, then take it by a raised grip with an empty hand and pour it into a fired mould.",
    "pillar": "make",
    "criteria": [
     "2 raw copper",
@@ -18948,17 +19147,16 @@
    "exists": false,
    "hidden": false,
    "title": "The Wheel Turns",
-   "description": "Place a water wheel in flowing water and connect a shaft to a millstone. Traveler’s gear or a paraglider prepares you for this step. Mill wheat or form a windmill to finish.",
+   "description": "Surround a shaft with eight planks for a water wheel. Stack a cogwheel, andesite casing and stone for a millstone. Place the wheel in flowing water and connect the millstone to its shaft.",
    "pillar": "power",
    "criteria": [
     "Andesite alloy",
     "Place a water wheel",
     "Place a millstone"
    ],
-   "parent": "exile_core:landfall/copper",
+   "parent": "exile_core:landfall/alloy",
    "after": [
     "exile_core:landfall/clay",
-    "exile_core:landfall/copper",
     "exile_core:landfall/route_gear_up",
     "exile_core:landfall/route_alloy"
    ],
@@ -18967,14 +19165,13 @@
     "# The Wheel Turns (exile_core:landfall/turning), act 0",
     "gamemode survival @s",
     "advancement grant @s only exile_core:landfall/root",
-    "advancement grant @s until exile_core:landfall/copper",
+    "advancement grant @s until exile_core:landfall/alloy",
     "advancement grant @s until exile_core:landfall/clay",
-    "advancement grant @s until exile_core:landfall/copper",
     "advancement grant @s until exile_core:landfall/route_gear_up",
     "advancement grant @s until exile_core:landfall/route_alloy",
     "exile trial skill all 1",
-    "give @s exile_core:crucible 1",
-    "give @s minecraft:copper_ingot 1",
+    "give @s create:andesite_alloy 1",
+    "give @s create:andesite_casing 1",
     "give @s minecraft:clay_ball 4",
     "give @s exile_core:pit_kiln 1",
     "give @s exile_core:crock 1",
@@ -19214,7 +19411,7 @@
    "exists": false,
    "hidden": false,
    "title": "Windmill",
-   "description": "Build a tower mill: a 3x3 tower five high with a door, a timber cap with a Windmill Bearing facing out of its front, and strike it with a hammer. Its sails turn shafts wherever there is wind, no river needed.",
+   "description": "Build a 3×3 tower five blocks high with a door. Cap it with timber and a windmill bearing facing out. Strike it with a hammer to form the tower mill. Its sails appear when the tower forms.",
    "pillar": "power",
    "criteria": [
     "Form a windmill"
@@ -19365,7 +19562,7 @@
    "exists": false,
    "hidden": false,
    "title": "Andesite Alloy",
-   "description": "Every machine here is cased in it. Andesite and copper nuggets make andesite alloy; alloy on a stripped log makes an andesite casing, the shell of a gearbox, depot or millstone.",
+   "description": "At the workbench, put two andesite blocks on opposite corners of a 2×2 square. Fill the other corners with copper or iron nuggets. Take the alloy, then use it on a stripped log to make a casing.",
    "pillar": "make",
    "criteria": [
     "Andesite alloy",
@@ -19429,7 +19626,7 @@
    "exists": false,
    "hidden": false,
    "title": "A Belt Between Shafts",
-   "description": "Carrying everything by hand wears you out. Dried kelp makes a belt connector: click one shaft, then another in line, and the belt turns with them and carries what lies on it.",
+   "description": "Dry six kelp and lay them in two rows of three at the workbench. Take the belt connector and use it on two parallel shafts to carry goods between them.",
    "pillar": "store",
    "criteria": [
     "A belt connector"
@@ -19461,7 +19658,7 @@
    "exists": false,
    "hidden": false,
    "title": "Depot and Funnel",
-   "description": "A depot holds one stack where a machine can reach it. An andesite funnel on a block's face pulls items out of it, or pushes them in when it faces the other way.",
+   "description": "Combine andesite alloy with a casing for a depot. Put alloy above dried kelp to make funnels. Place a depot beside your belt and fit a funnel to move items onto it.",
    "pillar": "store",
    "criteria": [
     "Place a depot",
@@ -20965,7 +21162,7 @@
    "exists": false,
    "hidden": false,
    "title": "By Hand",
-   "description": "Place a hand crank and lay two shafts to see which way the shaft turns as you crank it.",
+   "description": "Stack two andesite alloy at the workbench for eight shafts. Set three planks over one alloy to make a hand crank. Place the crank and connect two shafts.",
    "pillar": "power",
    "criteria": [
     "Place a hand crank",
@@ -20997,7 +21194,7 @@
    "exists": false,
    "hidden": false,
    "title": "Two Speeds",
-   "description": "Mesh a large cog with a small one diagonally. Try turning the pair from either end and compare the effort.",
+   "description": "Combine a shaft with one plank for a small cogwheel and another with two planks for a large one. Set them diagonally so the teeth mesh. Turn the large one to speed up the small one.",
    "pillar": "power",
    "criteria": [
     "Place a large cogwheel",
@@ -21029,7 +21226,7 @@
    "exists": false,
    "hidden": false,
    "title": "The Turning Floor",
-   "description": "Carry rotation up from the wheel with a vertical gearbox. Mount a turntable at the top to spin whatever stands on it.",
+   "description": "Set four cogwheels against the sides of an andesite casing to make a gearbox. Craft it into a vertical gearbox to send power upstairs. Fit a wooden slab over a shaft for a turntable and mount it on top.",
    "pillar": "move",
    "criteria": [
     "Hold a vertical gearbox",
@@ -21061,24 +21258,22 @@
    "exists": false,
    "hidden": false,
    "title": "Baked on the Coals",
-   "description": "Mix water with milled wheat flour for dough. Cook it on a campfire and eat the ash flatbread.",
+   "description": "Mix your wheat flour with water for dough. Bake it on the campfire and eat the ash flatbread.",
    "pillar": "survive",
    "criteria": [
     "Knead wheat dough",
     "Eat ash flatbread"
    ],
-   "parent": "exile_core:landfall/turning",
+   "parent": "exile_core:landfall/flour",
    "after": [],
    "stage": "/function exile_stage:landfall/mill_loaf",
    "commands": [
     "# Baked on the Coals (exile_core:landfall/mill_loaf), act 0",
     "gamemode survival @s",
     "advancement grant @s only exile_core:landfall/root",
-    "advancement grant @s until exile_core:landfall/turning",
+    "advancement grant @s until exile_core:landfall/flour",
     "exile trial skill all 1",
-    "give @s create:andesite_alloy 1",
-    "give @s create:water_wheel 1",
-    "give @s create:millstone 1",
+    "give @s create:wheat_flour 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Baked on the Coals\"}]"
    ]
   },
@@ -21094,23 +21289,85 @@
    "exists": false,
    "hidden": false,
    "title": "The Loading Bay",
-   "description": "Stretch a belt between parallel shafts. Place an andesite tunnel above it and fit a second depot for outgoing goods.",
+   "description": "Lay two andesite alloy over two dried kelp to make tunnels. Set a tunnel over the belt to guide goods through. Add a second depot at the exit. Use it to collect flour from a second millstone.",
    "pillar": "store",
    "criteria": [
     "Set an andesite tunnel",
     "Place 2 depots"
    ],
-   "parent": "exile_core:landfall/mill_loaf",
+   "parent": "exile_core:landfall/depot",
    "after": [],
    "stage": "/function exile_stage:landfall/mill_loading",
    "commands": [
     "# The Loading Bay (exile_core:landfall/mill_loading), act 0",
     "gamemode survival @s",
     "advancement grant @s only exile_core:landfall/root",
-    "advancement grant @s until exile_core:landfall/mill_loaf",
+    "advancement grant @s until exile_core:landfall/depot",
     "exile trial skill all 1",
-    "give @s create:dough 1",
+    "give @s create:depot 1",
+    "give @s create:andesite_funnel 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Loading Bay\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:landfall/mill_sails",
+   "tab": "landfall",
+   "tabTitle": "Landfall",
+   "node": "mill_sails",
+   "act": 0,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Craft Eight Sails",
+   "description": "To power the second millstone, shear sheep for four wool. At the workbench, put wool and a stick in the top row, then a stick and andesite alloy below. Each batch makes two sails. Craft four batches.",
+   "pillar": "power",
+   "criteria": [
+    "Craft 8 sails"
+   ],
+   "parent": "exile_core:landfall/mill_loading",
+   "after": [],
+   "stage": "/function exile_stage:landfall/mill_sails",
+   "commands": [
+    "# Craft Eight Sails (exile_core:landfall/mill_sails), act 0",
+    "gamemode survival @s",
+    "advancement grant @s only exile_core:landfall/root",
+    "advancement grant @s until exile_core:landfall/mill_loading",
+    "exile trial skill all 1",
+    "give @s create:andesite_tunnel 1",
+    "give @s create:depot 2",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Craft Eight Sails\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:landfall/mill_bearing",
+   "tab": "landfall",
+   "tabTitle": "Landfall",
+   "node": "mill_bearing",
+   "act": 0,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "A Hub for the Sails",
+   "description": "Stack a wooden slab, stone and a shaft from top to bottom at the workbench. Take the windmill bearing. Its front holds the sails and the shaft behind it drives the mill.",
+   "pillar": "power",
+   "criteria": [
+    "Craft a windmill bearing"
+   ],
+   "parent": "exile_core:landfall/mill_sails",
+   "after": [],
+   "stage": "/function exile_stage:landfall/mill_bearing",
+   "commands": [
+    "# A Hub for the Sails (exile_core:landfall/mill_bearing), act 0",
+    "gamemode survival @s",
+    "advancement grant @s only exile_core:landfall/root",
+    "advancement grant @s until exile_core:landfall/mill_sails",
+    "exile trial skill all 1",
+    "give @s create:white_sail 8",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"A Hub for the Sails\"}]"
    ]
   },
   {
@@ -21125,14 +21382,14 @@
    "exists": false,
    "hidden": false,
    "title": "When the River Runs Low",
-   "description": "Give the mill a second source of power. Mount eight sails on a windmill bearing, fit a second millstone and finish the turning floor.",
+   "description": "Set the bearing facing out from the loft. Mount eight sails on its front and connect a second millstone to the rear shaft. Start the bearing to catch the wind.",
    "pillar": "power",
    "criteria": [
     "Fit a windmill bearing",
     "Place 8 sails",
     "Place 2 millstones"
    ],
-   "parent": "exile_core:landfall/mill_loading",
+   "parent": "exile_core:landfall/mill_bearing",
    "after": [
     "exile_core:landfall/mill_loft"
    ],
@@ -21141,11 +21398,10 @@
     "# When the River Runs Low (exile_core:landfall/mill_coop), act 0",
     "gamemode survival @s",
     "advancement grant @s only exile_core:landfall/root",
-    "advancement grant @s until exile_core:landfall/mill_loading",
+    "advancement grant @s until exile_core:landfall/mill_bearing",
     "advancement grant @s until exile_core:landfall/mill_loft",
     "exile trial skill all 1",
-    "give @s create:andesite_tunnel 1",
-    "give @s create:depot 2",
+    "give @s create:windmill_bearing 1",
     "give @s create:vertical_gearbox 1",
     "give @s create:turntable 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"When the River Runs Low\"}]"
@@ -21480,7 +21736,7 @@
    "exists": false,
    "hidden": false,
    "title": "Vein sense",
-   "description": "At Mining 20 ore glints within 4 blocks of you, even through stone.",
+   "description": "Reach Mining 20. Mine ore to learn the glint of a nearby vein. Once trained, you can spot ore through four blocks of stone.",
    "pillar": "",
    "criteria": [
     "Mining 20"
@@ -21836,7 +22092,7 @@
    "exists": false,
    "hidden": false,
    "title": "How much is down there",
-   "description": "At Mining 45 the resource scanner reads a vein's size as well as its ore.",
+   "description": "Reach Mining 45. Carry a resource scanner while you prospect. With enough mining practice it reports both the ore and the size of the vein.",
    "pillar": "",
    "criteria": [
     "Hold a resource scanner",
@@ -22021,7 +22277,7 @@
    "exists": false,
    "hidden": false,
    "title": "Stoneheart",
-   "description": "Mining 99: Ultimine breaks 64 blocks at once, and ore never shatters.",
+   "description": "Reach Mining 99. Master mining by working ore veins. At mastery, ore stops shattering and Ultimine can break 64 blocks at once.",
    "pillar": "",
    "criteria": [
     "Mining 99"
@@ -22170,7 +22426,7 @@
     "A steam engine",
     "Place 2 steam engines on one boiler"
    ],
-   "parent": "exile_frontier:shards_and_steam/precision",
+   "parent": "exile_frontier:shards_and_steam/boiler",
    "after": [
     "exile_frontier:shards_and_steam/bellbronze",
     "exile_frontier:shards_and_steam/precision",
@@ -22185,15 +22441,18 @@
     "advancement grant @s from exile_core:landfall/root",
     "advancement grant @s from exile_frontier:tolling_ring/root",
     "advancement grant @s only exile_frontier:shards_and_steam/root",
-    "advancement grant @s until exile_frontier:shards_and_steam/precision",
+    "advancement grant @s until exile_frontier:shards_and_steam/boiler",
     "advancement grant @s until exile_frontier:shards_and_steam/bellbronze",
     "advancement grant @s until exile_frontier:shards_and_steam/precision",
     "advancement grant @s until exile_frontier:shards_and_steam/grey_metals",
     "advancement grant @s until exile_frontier:shards_and_steam/route_boiler",
     "exile trial skill all 10",
-    "give @s create:precision_mechanism 1",
+    "give @s create:fluid_tank 1",
+    "give @s create:mechanical_pump 1",
+    "give @s create:blaze_burner 1",
     "give @s exile_frontier:bellbronze_ingot 1",
     "give @s exile_frontier:tuned_core 1",
+    "give @s create:precision_mechanism 1",
     "give @s chemlib:lead_ingot 1",
     "give @s chemlib:silver_ingot 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Steam Engine\"}]"
@@ -22320,7 +22579,7 @@
     "A lead ingot",
     "A silver ingot"
    ],
-   "parent": "exile_frontier:shards_and_steam/bellbronze",
+   "parent": "exile_frontier:shards_and_steam/cupel",
    "after": [
     "exile_frontier:shards_and_steam/bellbronze"
    ],
@@ -22332,9 +22591,10 @@
     "advancement grant @s from exile_core:landfall/root",
     "advancement grant @s from exile_frontier:tolling_ring/root",
     "advancement grant @s only exile_frontier:shards_and_steam/root",
-    "advancement grant @s until exile_frontier:shards_and_steam/bellbronze",
+    "advancement grant @s until exile_frontier:shards_and_steam/cupel",
     "advancement grant @s until exile_frontier:shards_and_steam/bellbronze",
     "exile trial skill all 10",
+    "give @s exile_core:cupel_hearth 1",
     "give @s exile_frontier:bellbronze_ingot 1",
     "give @s exile_frontier:tuned_core 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Lead and Silver\"}]"
@@ -22391,7 +22651,7 @@
    "criteria": [
     "Place a cupel hearth"
    ],
-   "parent": "exile_frontier:shards_and_steam/grey_metals",
+   "parent": "exile_frontier:shards_and_steam/bellbronze",
    "after": [],
    "stage": "/function exile_stage:shards_and_steam/cupel",
    "commands": [
@@ -22401,10 +22661,10 @@
     "advancement grant @s from exile_core:landfall/root",
     "advancement grant @s from exile_frontier:tolling_ring/root",
     "advancement grant @s only exile_frontier:shards_and_steam/root",
-    "advancement grant @s until exile_frontier:shards_and_steam/grey_metals",
+    "advancement grant @s until exile_frontier:shards_and_steam/bellbronze",
     "exile trial skill all 10",
-    "give @s chemlib:lead_ingot 1",
-    "give @s chemlib:silver_ingot 1",
+    "give @s exile_frontier:bellbronze_ingot 1",
+    "give @s exile_frontier:tuned_core 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Cupel Hearth\"}]"
    ]
   },
@@ -22728,7 +22988,7 @@
    "exists": false,
    "hidden": false,
    "title": "A Feast",
-   "description": "Make a feast at the Prep Table (Cooking 15), such as Roast Chicken, or a Stuffed Pumpkin in the Cooking Pot, and set it down for everyone to share.",
+   "description": "Prepare roast chicken at the prep table or cook a stuffed pumpkin in a cooking pot. Set the feast down so everyone can share it.",
    "pillar": "survive",
    "criteria": [
     "Set out a feast"
@@ -22803,7 +23063,9 @@
     "Mercury"
    ],
    "parent": "exile_frontier:shards_and_steam/grey_metals",
-   "after": [],
+   "after": [
+    "exile_frontier:shards_and_steam/route_crush"
+   ],
    "stage": "/function exile_stage:shards_and_steam/quicksilver",
    "commands": [
     "# Quicksilver (exile_frontier:shards_and_steam/quicksilver), act 2",
@@ -22813,6 +23075,7 @@
     "advancement grant @s from exile_frontier:tolling_ring/root",
     "advancement grant @s only exile_frontier:shards_and_steam/root",
     "advancement grant @s until exile_frontier:shards_and_steam/grey_metals",
+    "advancement grant @s until exile_frontier:shards_and_steam/route_crush",
     "exile trial skill all 10",
     "give @s chemlib:lead_ingot 1",
     "give @s chemlib:silver_ingot 1",
@@ -23229,7 +23492,7 @@
    "exists": false,
    "hidden": false,
    "title": "A Call Across the Yard",
-   "description": "A steam whistle (gold sheet) on a fluid tank sounds while it gets a redstone signal: a call the whole yard can hear.",
+   "description": "Fit a steam whistle (gold sheet) to a heated fluid tank. It sounds for as long as you power it.",
    "pillar": "settle",
    "criteria": [
     "Place a steam whistle"
@@ -23264,7 +23527,7 @@
    "exists": false,
    "hidden": false,
    "title": "One Step, Then the Next",
-   "description": "A sequenced gearshift turns its shaft by set angles or distances, step after step, on one redstone pulse: doors, lifts and presses that do things in order.",
+   "description": "One pulse of power starts a sequenced gearshift. Set how far the shaft turns at each step to run a door, lift or press.",
    "pillar": "power",
    "criteria": [
     "Place a sequenced gearshift"
@@ -23624,7 +23887,7 @@
    "exists": false,
    "hidden": false,
    "title": "Shift Change",
-   "description": "Reach Engineering 15 and set the factory time. Fit a clockwork bearing for the hands, a cuckoo clock indoors and a desk bell for the shift change.",
+   "description": "Reach Engineering 15. Fit a clockwork bearing to drive the factory clock hands. Set a cuckoo clock indoors and a desk bell for the shift change.",
    "pillar": "power",
    "criteria": [
     "Place a clockwork bearing",
@@ -23948,7 +24211,7 @@
    "exists": false,
    "hidden": false,
    "title": "Three Matched Gears",
-   "description": "Reach Engineering 10. At the Workbench surround each rod with four sheets of the same metal. Make a lead gear, a silver gear and a gold gear.",
+   "description": "Reach Engineering 10. At the workbench, surround a metal rod with four sheets of the same metal. Make one gear each from lead, silver and gold.",
    "pillar": "make",
    "criteria": [
     "A lead gear",
@@ -24350,7 +24613,7 @@
    "exists": false,
    "hidden": false,
    "title": "Beyond the Skylight",
-   "description": "At Fishing 10 take your rod below the skylight. Find a dark pool and hook a glowfish and a cave eel.",
+   "description": "Reach Fishing 10. Take a rod underground below the reach of daylight. Fish a dark pool for a glowfish and a cave eel.",
    "pillar": "explore",
    "criteria": [
     "Catch a glowfish",
@@ -24427,7 +24690,7 @@
    "exists": false,
    "hidden": false,
    "title": "The Cave Catch Book",
-   "description": "Finish the underground survey by landing an iron tetra, an echo snapper and a cave anglerfish. Raise Fishing to 15 as you fill the book.",
+   "description": "Reach Fishing 15. Finish the underground survey by landing an iron tetra, an echo snapper and a cave anglerfish. Fish different pools to fill the gaps.",
    "pillar": "explore",
    "criteria": [
     "Catch an iron tetra",
@@ -24623,7 +24886,7 @@
    "exists": false,
    "hidden": false,
    "title": "Last Sitting",
-   "description": "Reach Cooking 15. Sample the savory bun, the fish stir-fry and the sweet bun during service. Spread the tasting across several meals.",
+   "description": "Reach Cooking 15. Taste the savory bun, fish stir-fry and sweet bun during service. Spread the tasting across several meals as you get hungry.",
    "pillar": "survive",
    "criteria": [
     "Eat a savory bun",
@@ -24896,7 +25159,7 @@
    "exists": false,
    "hidden": false,
    "title": "The Field Apothecary",
-   "description": "Reach Alchemy 10, brew three distinct effects and prepare a flask at the cauldron. Keep a mortar and pestle for fresh herbs.",
+   "description": "Reach Alchemy 10. Grind fresh herbs with a mortar and pestle, discover three distinct effects at the cauldron and fill a flask for the patrol.",
    "pillar": "magic",
    "criteria": [
     "A filled flask",
@@ -26817,7 +27080,7 @@
    "exists": false,
    "hidden": false,
    "title": "Steel",
-   "description": "Steel comes from the blast furnace. At Smithing 20 the anvil works ring 4 parts, and steel is their metal.",
+   "description": "Reach Smithing 20. Smelt iron with coke in a brick blast furnace. Take the steel ingot and train at the anvil to work it into stronger parts.",
    "pillar": "",
    "criteria": [
     "A steel ingot",
@@ -26981,7 +27244,7 @@
    "exists": false,
    "hidden": false,
    "title": "The trip hammer",
-   "description": "At Smithing 70, build the trip-hammer forge beside the anvil and turn its shaft: rotation strikes for you.",
+   "description": "Reach Smithing 70. Build and form the trip-hammer forge beside your anvil. Drive its shaft to let the hammer strike for you.",
    "pillar": "",
    "criteria": [
     "Form a trip-hammer forge",
@@ -27125,7 +27388,7 @@
    "exists": false,
    "hidden": false,
    "title": "Maker's mark",
-   "description": "Reach Smithing 99 and quench a forged part.",
+   "description": "Reach Smithing 99. Heat a part at the forge, hammer it to shape and quench it. Keep forging until you master the process.",
    "pillar": "",
    "criteria": [
     "Smithing 99",
@@ -27200,7 +27463,7 @@
    "exists": false,
    "hidden": false,
    "title": "A tome",
-   "description": "Make an iron spell book and reach Channeling 10. A spell bound in a book stays with you.",
+   "description": "Reach Channeling 10. Bind an iron spell book with Arcane Cloth and Uncommon Ink. Practice channeling spells to keep a spell bound in the book.",
    "pillar": "",
    "criteria": [
     "An iron spell book",
@@ -27955,12 +28218,12 @@
    "exists": false,
    "hidden": false,
    "title": "Crushed Ore",
-   "description": "Crushing wheels break raw ore into crushed ore that yields more metal. They are built at a mechanical crafter (brass casing, an electron tube of glass pane, copper wire and iron sheet), so they come after brass.",
+   "description": "Drop raw iron between two crushing wheels turning toward each other and collect the crushed iron. Wash or smelt it for more metal.",
    "pillar": "make",
    "criteria": [
     "Crushed raw ore"
    ],
-   "parent": "exile_frontier:tolling_ring/press",
+   "parent": "exile_frontier:tolling_ring/crushing_wheels",
    "after": [],
    "stage": "/function exile_stage:tolling_ring/crushing",
    "commands": [
@@ -27968,9 +28231,9 @@
     "gamemode survival @s",
     "advancement grant @s from exile_core:landfall/root",
     "advancement grant @s only exile_frontier:tolling_ring/root",
-    "advancement grant @s until exile_frontier:tolling_ring/press",
+    "advancement grant @s until exile_frontier:tolling_ring/crushing_wheels",
     "exile trial skill all 5",
-    "give @s create:mechanical_press 1",
+    "give @s create:crushing_wheel 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Crushed Ore\"}]"
    ]
   },
@@ -27986,13 +28249,13 @@
    "exists": false,
    "hidden": false,
    "title": "Copper Wire",
-   "description": "Build a Rolling Mill (iron sheets, shafts, andesite alloy, a casing) and turn it. Press copper ingots into sheets; each sheet rolls into 2 copper wire.",
+   "description": "Build a rolling mill from iron sheets, shafts, andesite alloy and a casing. Connect shaft power. Press copper into sheets and roll each sheet into two copper wire.",
    "pillar": "make",
    "criteria": [
     "Place a rolling mill",
     "4 copper wire"
    ],
-   "parent": "exile_frontier:tolling_ring/press",
+   "parent": "exile_frontier:tolling_ring/brass",
    "after": [],
    "stage": "/function exile_stage:tolling_ring/wire",
    "commands": [
@@ -28000,9 +28263,11 @@
     "gamemode survival @s",
     "advancement grant @s from exile_core:landfall/root",
     "advancement grant @s only exile_frontier:tolling_ring/root",
-    "advancement grant @s until exile_frontier:tolling_ring/press",
+    "advancement grant @s until exile_frontier:tolling_ring/brass",
     "exile trial skill all 5",
-    "give @s create:mechanical_press 1",
+    "give @s create:blaze_burner 1",
+    "give @s create:mechanical_mixer 1",
+    "give @s create:brass_ingot 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Copper Wire\"}]"
    ]
   },
@@ -28828,12 +29093,12 @@
    "exists": false,
    "hidden": false,
    "title": "Crushing Wheels",
-   "description": "Ore yields more when it is broken first. Two crushing wheels side by side, turning toward each other, crush whatever falls between them; crushed ore washes or smelts to extra metal.",
+   "description": "Arrange 21 mechanical crafters in a 5×5 square without corners. Put stone in the centre, four planks against its sides and 16 andesite alloy around them. Place the two wheels so they spin inward.",
    "pillar": "make",
    "criteria": [
     "Place a crushing wheel"
    ],
-   "parent": "exile_frontier:tolling_ring/crushing",
+   "parent": "exile_frontier:tolling_ring/wire",
    "after": [],
    "stage": "/function exile_stage:tolling_ring/crushing_wheels",
    "commands": [
@@ -28841,9 +29106,10 @@
     "gamemode survival @s",
     "advancement grant @s from exile_core:landfall/root",
     "advancement grant @s only exile_frontier:tolling_ring/root",
-    "advancement grant @s until exile_frontier:tolling_ring/crushing",
+    "advancement grant @s until exile_frontier:tolling_ring/wire",
     "exile trial skill all 5",
-    "give @s create:crushed_raw_iron 1",
+    "give @s createaddition:rolling_mill 1",
+    "give @s createaddition:copper_wire 4",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Crushing Wheels\"}]"
    ]
   },
@@ -31389,7 +31655,7 @@
    "exists": false,
    "hidden": false,
    "title": "How much is down there",
-   "description": "At Mining 45 the Resource Scanner shows how much ore a deposit holds and where it sits, not only what lies under each chunk.",
+   "description": "Reach Mining 45. Carry a resource scanner into the field. As you gain mining experience, it shows the size and location of a deposit within the chunk.",
    "pillar": "explore",
    "criteria": [
     "A resource scanner",
@@ -33330,7 +33596,7 @@
    "exists": false,
    "hidden": false,
    "title": "Only When Low",
-   "description": "A level emitter gives redstone when the network holds more or less of a thing than you set: the machine runs only while the stock is low.",
+   "description": "Set a level emitter to send a signal above or below a stock limit. For example, start a machine when supplies run low.",
    "pillar": "store",
    "criteria": [
     "A level emitter"
@@ -34695,6 +34961,7 @@
       "ref": "foraging/herbs"
      }
     ],
+    "description": "Gather 3 logs, 3 plant fibre and a loose stone, or pick a wild herb such as mandrake. Save the stone for knapping and the fibre for binding your tool.",
     "needs": [
      "0/awake"
     ]
@@ -34752,6 +35019,7 @@
       "ref": "landfall/spear"
      }
     ],
+    "description": "Whittle a handle from a stick. On the stump, fit a blade for a dagger, or bind a blade or axe head to the handle for a spear or hand axe. Strike the joint with a loose rock.",
     "needs": [
      "0/stump",
      "0/cordage"
@@ -34780,6 +35048,7 @@
       "ref": "landfall/first_kill"
      }
     ],
+    "description": "Stay near your fire until night falls, or hunt a night monster. A zombie, skeleton, stray, husk, spider or creeper drops the beads you’ll need to inlay your stump.",
     "needs": [
      "0/fire"
     ]
@@ -34810,6 +35079,7 @@
       "ref": "fishing/rod"
      }
     ],
+    "description": "Pick a mushroom in a shady forest, reel in a fish, or hunt two grazing animals. For the hunting route, collect two rawhide strips and bind three hides with cordage to make a sack.",
     "needs": [
      "0/first_tool"
     ]
@@ -34825,6 +35095,7 @@
       "ref": "kitchen/board"
      }
     ],
+    "description": "Eat three meals as you get hungry, or place a cutting board. Use a knife on the board to prepare food for the next meal.",
     "needs": [
      "0/food",
      "0/fire"
@@ -34841,6 +35112,7 @@
       "ref": "hunting/pelt"
      }
     ],
+    "description": "Place a drying rack and hang raw hide on it until you can take leather, or hunt a furred animal and collect its pelt. Save the leather for your bellows.",
     "needs": [
      "0/food",
      "0/cordage"
@@ -34872,6 +35144,7 @@
       "ref": "construction/bedroom"
      }
     ],
+    "description": "Build a roofed room with a door and a bed. Claim it as your home, or add light so the room scan recognizes a bedroom.",
     "needs": [
      "0/keep",
      "0/inlay"
@@ -34888,6 +35161,7 @@
       "ref": "fields/sow"
      }
     ],
+    "description": "Fit a hoe blade to a handle for a kama. Till soil near water and plant four crops. Plant eight to earn the Fields milestone as well.",
     "needs": [
      "0/first_tool"
     ]
@@ -34933,6 +35207,7 @@
       "ref": "mining/copper"
      }
     ],
+    "description": "Look for green flecks in loose stones. Pick up a copper sample, or dig into the vein below with a stone pick and collect eight raw copper.",
     "needs": [
      "0/first_tool"
     ]
@@ -34987,6 +35262,7 @@
       "ref": "landfall/glide"
      }
     ],
+    "description": "Use the inlaid stump to make a piece of Traveler’s gear from copper, leather and string, or make a paraglider from wool, sticks, string and leather.",
     "needs": [
      "0/leather"
     ]
@@ -35031,6 +35307,7 @@
       "ref": "landfall/windmill"
      }
     ],
+    "description": "Feed wheat into your spinning millstone and collect the flour. You can also finish Landfall by building a tower mill and striking its timber cap with a hammer.",
     "needs": [
      "0/wheel",
      "0/sow"
@@ -35049,6 +35326,7 @@
       "ref": "tolling_ring/coke_oven"
      }
     ],
+    "description": "Start with a pit kiln. Sneak-use up to four coal beside an unfired clay piece, fire the kiln and take the coke. If you already have cast iron, placing a coke oven also counts.",
     "needs": [
      "0/charcoal"
     ],
@@ -35079,6 +35357,7 @@
       "ref": "tolling_ring/blast"
      }
     ],
+    "description": "Form a bloomery over a blast furnace hearth, or place the hearth and work the bellows to smelt raw iron with coke. Take an iron ingot for the press.",
     "needs": [
      "1/coke",
      "1/fireclay",
@@ -35115,6 +35394,7 @@
       "ref": "mining/iron"
      }
     ],
+    "description": "Mine raw zinc alongside iron, or collect eight raw iron. Look for zinc between Y −16 and 64 before you mix brass.",
     "needs": [
      "1/bloom"
     ]
@@ -35145,6 +35425,7 @@
       "ref": "smithing/quench"
      }
     ],
+    "description": "Hot-press iron blocks for an anvil and set it beside the forge. If you already have an anvil, heat a part, hammer it to shape and quench it.",
     "needs": [
      "1/press"
     ]
@@ -35264,6 +35545,7 @@
      }
     ],
     "lock": false,
+    "description": "Make two wheels by surrounding planks with sticks and build a supply cart, or place a horse crank and leash a horse to it for shaft power.",
     "needs": [
      "1/anvil"
     ]
@@ -35279,6 +35561,7 @@
       "ref": "commons/town"
      }
     ],
+    "description": "Trade with a shopkeeper in town. A trade with a townsperson also counts if you collect a garnet bead. Save beads for your next purchase.",
     "needs": [
      "1/road"
     ]
@@ -35294,6 +35577,7 @@
       "ref": "tolling_ring/brush"
      }
     ],
+    "description": "Explore a mineshaft or a dungeon. For a quieter route, make a brush from copper, a feather and a stick, then brush suspicious sand or gravel for a pottery sherd.",
     "needs": [
      "1/iron_tool"
     ]
@@ -35312,6 +35596,7 @@
       "ref": "gunsmithing/flintlock"
      }
     ],
+    "description": "Fit an iron blade to a melee weapon at the anvil, or assemble a flintlock or musket from a barrel, lock and stock. Put copper over gunpowder for bullets.",
     "needs": [
      "1/anvil",
      "1/cast_iron"
@@ -35328,6 +35613,7 @@
       "ref": "gemcutting/socket"
      }
     ],
+    "description": "Clamp gear with an empty socket in the gunsmith’s vise. Fit a gem to the socket and strike it with a hammer.",
     "needs": [
      "1/delve",
      "1/anvil"
@@ -35344,6 +35630,7 @@
       "ref": "alchemy/flask"
      }
     ],
+    "description": "Fill a fired clay cauldron over a campfire with water. Brew a new draught with herbs, or bottle a brew in a flask to carry several drinks.",
     "needs": [
      "1/market"
     ]
@@ -35582,6 +35869,7 @@
      }
     ],
     "needs": [
+     "2/crush",
      "2/grey"
     ]
    },
@@ -35596,6 +35884,7 @@
       "ref": "spellcraft/tome"
      }
     ],
+    "description": "Weave wool and arcane essence into Arcane Cloth. Heat common ink with silver in a mixer for Uncommon Ink. Bind both with paper, four leather and two gold ingots to make the iron spell book.",
     "needs": [
      "2/mercury"
     ]
@@ -35623,6 +35912,7 @@
       "ref": "gunsmithing/revolver"
      }
     ],
+    "description": "Whittle a limb and grip and cut a bowstring for a crossbow. If you prefer powder, use the assembly bench to make a revolver or blunderbuss.",
     "needs": [
      "1/arms",
      "2/alloys"
@@ -35639,6 +35929,7 @@
       "ref": "gemcutting/cutting"
      }
     ],
+    "description": "Search between Y 0 and 48 for a corundum cluster, or place a lapidary wheel and collect gem dust as you work stones.",
     "needs": [
      "1/socket"
     ]
@@ -35666,6 +35957,7 @@
       "ref": "shards_and_steam/flight"
      }
     ],
+    "description": "Enter a cave biome and bring back a curio such as amber. In the Primordial Caves you can instead hatch a Subterranodon egg, raise the animal and ride it.",
     "needs": [
      "2/cave_map"
     ]
@@ -35693,6 +35985,7 @@
       "ref": "shards_and_steam/deed"
      }
     ],
+    "description": "Set out a feast such as roast chicken or stuffed pumpkin. To found an outpost instead, surround an ink sac with four sheets of paper for a deed.",
     "needs": [
      "1/market"
     ]
@@ -35785,6 +36078,7 @@
       "ref": "smithing/bronze"
      }
     ],
+    "description": "Mine tin in stone between Y −16 and 80 and smelt it. Heat three copper ingots and one tin ingot in a mixer to produce four bronze ingots.",
     "needs": [
      "3/spark",
      "1/smeltery"
@@ -35926,7 +36220,7 @@
    },
    {
     "id": "logic",
-    "title": "Reach Engineering 30 or make a breaker switch",
+    "title": "Wire logic gates or make a breaker switch",
     "ways": [
      {
       "ref": "engineering/logic"
@@ -35935,6 +36229,7 @@
       "ref": "engineering/breaker"
      }
     ],
+    "description": "Make a breaker switch to cut power without breaking the line. Learning to wire logic gates through engineering practice also counts.",
     "needs": [
      "3/computer"
     ]
@@ -36011,6 +36306,7 @@
       "ref": "glyphcraft/source"
      }
     ],
+    "description": "Place a Source Jar to store Source, or infuse milled Starglass in a mana pool for source gems. Take two gems, a book, leather, gold and common ink to the Arcana Bench for a novice spell book.",
     "needs": [
      "3/mana",
      "2/tome"
@@ -36039,6 +36335,7 @@
       "ref": "first_spark/frozen_sea"
      }
     ],
+    "description": "Hunt an Elder Guardian inside an ocean monument, or travel beyond the frozen ocean and kill a creature among the wrecks in the Ice Maze.",
     "needs": [
      "2/conduit",
      "3/cannon"
@@ -36092,6 +36389,7 @@
       "ref": "smithing/steel"
      }
     ],
+    "description": "Smelt iron with coal coke in a brick blast furnace and take a steel ingot. A steel pick can break the obsidian you’ll need next.",
     "needs": [
      "4/heart",
      "3/upgrade"
@@ -36197,6 +36495,7 @@
       "ref": "engineering/transformer"
      }
     ],
+    "description": "Place a transformer to step up voltage before a long wire run. Put a pylon foot under the line to complete the overhead route as well.",
     "needs": [
      "3/overhead",
      "4/steel"
@@ -36230,6 +36529,7 @@
       "ref": "foundry_keeper/balloon"
      }
     ],
+    "description": "Fit a propeller to a steel tank of compressed air for a jetpack, or seal an envelope above an adjustable burner and fill it with hot air.",
     "needs": [
      "4/steel",
      "4/hv"
@@ -36246,6 +36546,7 @@
       "ref": "glyphcraft/apparatus"
      }
     ],
+    "description": "Place an Enchanting Apparatus on an Arcane Core. Surround it with up to eight pedestals to supply the ingredients for an enchantment.",
     "needs": [
      "3/mana"
     ]
@@ -36261,6 +36562,7 @@
       "ref": "botany/runes"
      }
     ],
+    "description": "Drop a steel ingot into a full mana pool and collect the manasteel. Make a rune on a Runic Altar as well to complete the Botany route.",
     "needs": [
      "4/apparatus"
     ]
@@ -36385,6 +36687,7 @@
       "ref": "foraging/undergarden"
      }
     ],
+    "description": "Pick a plant such as underbeans in the Undergarden, or cook and eat a local dish. Try roasted underbeans or gloomgourd pie.",
     "needs": [
      "5/under"
     ]
@@ -36436,6 +36739,7 @@
       "ref": "slag_regent/forgotten_ingot"
      }
     ],
+    "description": "Search the catacombs beneath the Undergarden. Defeat the Forgotten Guardian on its patrol or collect forgotten metal from its drops.",
     "needs": [
      "5/utherium",
      "5/froststeel"
@@ -36517,6 +36821,7 @@
       "ref": "slag_regent/fiery"
      }
     ],
+    "description": "Smelt Nether cobalt in the foundry, cast knightmetal from stronghold armour shards, or combine iron with fiery blood or tears. Keep the ingot for a weapon.",
     "needs": [
      "5/foundry"
     ]
@@ -36570,6 +36875,7 @@
       "ref": "dark_arts/dark_altar"
      }
     ],
+    "description": "Fit a focus to a Dark Wand to raise a servant, or place a Dark Altar like the one in the crypt beneath the old graves.",
     "needs": [
      "5/nether"
     ]
@@ -36976,7 +37282,7 @@
    },
    {
     "id": "siftite",
-    "title": "Siftite, charoite and your own rift",
+    "title": "Mine charoite or smelt siftite",
     "ways": [
      {
       "ref": "warden/siftite"
@@ -36985,6 +37291,7 @@
       "ref": "warden/charoite"
      }
     ],
+    "description": "Mine charoite in the Sift or smelt siftite ore into an ingot. Keep both materials if you want to build a rift of your own.",
     "needs": [
      "6/sift"
     ]
@@ -37000,6 +37307,7 @@
       "ref": "warden/listening_shelf"
      }
     ],
+    "description": "Use echo shards to make a Listening Shelf for finding stored goods, or combine them with sculk and deepslate for an Echoing Deepshelf beside your enchanting table.",
     "needs": [
      "6/echo"
     ]
@@ -37310,6 +37618,7 @@
       "ref": "spellcraft/legendary_ink"
      }
     ],
+    "description": "Feed a blaze cake to the burner under a mixer. While the flame is blue, mix epic ink with certus to make legendary ink for your next spell book.",
     "needs": [
      "6/eldritch"
     ]
@@ -37487,7 +37796,7 @@
    },
    {
     "id": "bulk",
-    "title": "A bulk cell",
+    "title": "Make a storage cell for blocks",
     "ways": [
      {
       "ref": "ender_dragon/bulk_cell"
@@ -37595,6 +37904,7 @@
       "ref": "spellcraft/netherite_book"
      }
     ],
+    "description": "Upgrade your spell book to the archmage tier to hold every glyph and form. A netherite spell book also completes this step.",
     "needs": [
      "7/ink",
      "8/beacon"
@@ -37745,6 +38055,7 @@
       "ref": "smithing/enderite"
      }
     ],
+    "description": "Search the outer End islands for enderite ore. Smelt the raw metal into an ingot and keep it hot for forging tool parts.",
     "needs": [
      "9/outer"
     ]
@@ -37989,7 +38300,7 @@
     "title": "The Selenarch falls",
     "ways": [
      {
-      "ref": "extra/selenarch"
+      "ref": "above_the_sky/selenarch"
      }
     ],
     "needs": [
@@ -38012,6 +38323,8 @@
       "ref": "hollow_star/harrier_core"
      }
     ],
+    "all": true,
+    "description": "Collect a core from each of the three war engines. Take the Leviathan, Foreman and Harrier cores to the Cannon and keep them together for its tungsten frame.",
     "needs": [
      "9/leviathan",
      "9/foreman",
@@ -38069,10 +38382,10 @@
    },
    {
     "id": "rifts",
-    "title": "Rifts erupt; ward your base",
+    "title": "Prepare a rift frame",
     "ways": [
      {
-      "ref": "extra/rifts"
+      "ref": "hollow_star/rift_frame"
      }
     ],
     "needs": [
@@ -38214,10 +38527,8 @@
      }
     ],
     "needs": [
-     "10/escapement",
-     "10/wyrm",
-     "10/tyrant",
-     "10/choir"
+     "10/coil",
+     "10/reach_light"
     ]
    },
    {
@@ -38240,7 +38551,7 @@
     "title": "Set the four keys in the chargers",
     "ways": [
      {
-      "ref": "extra/cannon_chargers"
+      "ref": "hollow_star/cannon_charged"
      }
     ],
     "needs": [
@@ -38266,7 +38577,7 @@
     "title": "Cross to the Landing",
     "ways": [
      {
-      "new": "The approach and the Landing (#3200)"
+      "ref": "hollow_star/landing"
      }
     ],
     "needs": [

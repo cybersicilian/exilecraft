@@ -512,6 +512,21 @@
         }
       ]
     },
+    "bulk_storage": {
+      "pillar": "store",
+      "parent": "spatial",
+      "required": false,
+      "icon": "megacells:bulk_item_cell",
+      "title": "One Item Without Limit",
+      "description": "Upgrade a resonium component into a bulk storage component. Build a bulk item cell at the engineering bench with netherite. Dedicate the cell to one item and fit a compression card for metal storage.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "megacells:bulk_item_cell",
+          "say": "Make a bulk item cell"
+        }
+      ]
+    },
     "deep_drawers": {
       "pillar": "store",
       "parent": "factory_building",
@@ -719,18 +734,40 @@
         }
       ]
     },
+    "selenarch": {
+      "pillar": "fight",
+      "parent": "air_lure",
+      "required": false,
+      "icon": "exile_frontier:lodestar",
+      "title": "The Selenarch",
+      "description": "Take the Air Lure to the Shelf in the Moon’s Highlands. Open it on the tether stone at the Starwatch observatory. Defeat the Selenarch and collect the Lodestar to find the Reaches.",
+      "criteria": [
+        {
+          "kind": "kill",
+          "match": "exile_frontier:selenarch",
+          "say": "Slay the Selenarch"
+        },
+        {
+          "kind": "have",
+          "match": "exile_frontier:lodestar",
+          "say": "Collect the Lodestar"
+        }
+      ],
+      "any": true,
+      "frame": "challenge"
+    },
     "route_breath": {
       "pillar": "fight",
       "required": true,
       "icon": "minecraft:dragon_breath",
       "title": "Dragon's breath",
       "frame": "task",
-      "description": "Core step 1 of 26. Any one way does it: The dragon's breath (Above the Sky).",
+      "description": "Bottle the purple breath the Ender Dragon leaves over its island. Its death also opens the End gateway.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:above_the_sky/dragons_breath",
-          "say": "Any way: The dragon's breath"
+          "say": "The dragon's breath"
         }
       ],
       "after": [
@@ -743,12 +780,12 @@
       "icon": "minecraft:shulker_shell",
       "title": "The outer islands",
       "frame": "task",
-      "description": "Core step 2 of 26. Any one way does it: The Outer Islands (Above the Sky).",
+      "description": "Go through the End gateway to the outer islands' purple cities and take a shell from a shulker.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:above_the_sky/outer_end",
-          "say": "Any way: The Outer Islands"
+          "say": "The Outer Islands"
         }
       ],
       "parent": "route_breath"
@@ -759,12 +796,12 @@
       "icon": "minecraft:ender_chest",
       "title": "One chest, everywhere",
       "frame": "task",
-      "description": "Core step 3 of 26. Any one way does it: One chest, everywhere (Above the Sky).",
+      "description": "Make an ender chest from a shulker shell, an eye of ender and obsidian, and place it. Every ender chest opens on the same store.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:above_the_sky/ender_chest",
-          "say": "Any way: One chest, everywhere"
+          "say": "One chest, everywhere"
         }
       ],
       "parent": "route_outer"
@@ -775,12 +812,12 @@
       "icon": "minecraft:shulker_box",
       "title": "A shulker box",
       "frame": "task",
-      "description": "Core step 4 of 26. Any one way does it: A chest that travels full (Above the Sky).",
+      "description": "Two shulker shells round a chest make a shulker box. It keeps what's in it when you pick it up.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:above_the_sky/shulker",
-          "say": "Any way: A chest that travels full"
+          "say": "A chest that travels full"
         }
       ],
       "parent": "route_outer"
@@ -791,12 +828,12 @@
       "icon": "ars_additions:ender_source_jar",
       "title": "One pool, everywhere",
       "frame": "task",
-      "description": "Core step 5 of 26. Any one way does it: One pool, everywhere (Above the Sky).",
+      "description": "Put ender pearls and popped chorus with a Source Jar on the Enchanting Apparatus. Every Ender Source Jar shares one pool of Source.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:above_the_sky/ender_jar",
-          "say": "Any way: One pool, everywhere"
+          "say": "One pool, everywhere"
         }
       ],
       "parent": "route_outer"
@@ -807,12 +844,12 @@
       "icon": "exile_wilderness:enderite_ingot",
       "title": "Enderite",
       "frame": "task",
-      "description": "Core step 6 of 26. Any one way does it: Enderite (Above the Sky), Enderite (Smithing).",
+      "description": "Search the outer End islands for enderite ore. Smelt the raw metal into an ingot and keep it hot for forging tool parts.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:above_the_sky/enderite|exile_core:smithing/enderite",
-          "say": "Any way: Enderite / Enderite"
+          "say": "Choose one: Enderite / Enderite"
         }
       ],
       "parent": "route_outer"
@@ -823,12 +860,12 @@
       "icon": "rocketnautics:titanium_alloy",
       "title": "A hull for the sky",
       "frame": "task",
-      "description": "Core step 7 of 26. Any one way does it: A hull for the sky (Above the Sky).",
+      "description": "Mix titanium hot with netherite scrap into titanium alloy. It takes the heat of a rocket.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:above_the_sky/titanium_alloy",
-          "say": "Any way: A hull for the sky"
+          "say": "A hull for the sky"
         }
       ]
     },
@@ -838,12 +875,12 @@
       "icon": "celestech:rocket_shipyard",
       "title": "A rocket shipyard",
       "frame": "task",
-      "description": "Core step 8 of 26. Any one way does it: A shipyard (The Ender Dragon).",
+      "description": "Place a Rocket Shipyard and make a Mission Tablet to plan where its small rockets fly. They mine the rocks in the sky without you.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:ender_dragon/shipyard",
-          "say": "Any way: A shipyard"
+          "say": "A shipyard"
         }
       ],
       "parent": "route_titanium"
@@ -854,12 +891,12 @@
       "icon": "celestech:implant_table",
       "title": "An implant",
       "frame": "task",
-      "description": "Core step 9 of 26. Any one way does it: Under the skin (Above the Sky).",
+      "description": "Place an Implant Table in a clean room and make an implant to fit under your skin.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:above_the_sky/implant",
-          "say": "Any way: Under the skin"
+          "say": "Under the skin"
         }
       ],
       "parent": "route_titanium"
@@ -870,12 +907,12 @@
       "icon": "celestech:implante_sellado_hermetico_1",
       "title": "The hermetic seal",
       "frame": "task",
-      "description": "Core step 10 of 26. Any one way does it: Sealed from inside (Above the Sky).",
+      "description": "Make a hermetic seal implant. It can't be dropped, and keeps your breath in where there's no air.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:above_the_sky/hermetic_seal",
-          "say": "Any way: Sealed from inside"
+          "say": "Sealed from inside"
         }
       ],
       "parent": "route_implant"
@@ -886,12 +923,12 @@
       "icon": "rocketnautics:rocket_thruster",
       "title": "A crewed rocket",
       "frame": "challenge",
-      "description": "Core step 11 of 26. Any one way does it: A crewed rocket (Above the Sky).",
+      "description": "Build a rocket big enough to sit in, with Rocket Thrusters strong enough to leave the sky.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:above_the_sky/rocket",
-          "say": "Any way: A crewed rocket"
+          "say": "A crewed rocket"
         }
       ],
       "parent": "route_shipyard",
@@ -905,12 +942,12 @@
       "icon": "rocketnautics:rocket_thruster",
       "title": "Orbit",
       "frame": "task",
-      "description": "Core step 12 of 26. Any one way does it: Orbit (Above the Sky).",
+      "description": "Fly a rocket up to deep space, carrying air: a hermetic seal implant, an oxygen tank on forged armour, or a clearbreath draught.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:above_the_sky/orbit",
-          "say": "Any way: Orbit"
+          "say": "Orbit"
         }
       ],
       "parent": "route_rocket"
@@ -921,12 +958,12 @@
       "icon": "celestech:star_radar",
       "title": "Listen to the stars",
       "frame": "task",
-      "description": "Core step 13 of 26. Any one way does it: Listening to Stars (Above the Sky).",
+      "description": "Place a Star Radar. It finds the stars that can be broken and worked.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:above_the_sky/star_radar",
-          "say": "Any way: Listening to Stars"
+          "say": "Listening to Stars"
         }
       ],
       "parent": "route_orbit"
@@ -937,12 +974,12 @@
       "icon": "ae2:spatial_storage_cell_2",
       "title": "A room in a cell",
       "frame": "task",
-      "description": "Core step 14 of 26. Any one way does it: A Room in a Cell (Above the Sky).",
+      "description": "Make a spatial storage cell and place a Spatial IO Port. The port lifts a whole room out of the world and sets it down in your Cyberspace, beside your store, where you can jack in and walk through it.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:above_the_sky/spatial",
-          "say": "Any way: A Room in a Cell"
+          "say": "A Room in a Cell"
         }
       ],
       "parent": "route_orbit",
@@ -956,12 +993,12 @@
       "icon": "rocketnautics:lunar_regolith",
       "title": "The Moon",
       "frame": "task",
-      "description": "Core step 15 of 26. Any one way does it: The Moon (Above the Sky).",
+      "description": "Fly on from orbit and land on the Moon.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:above_the_sky/moon",
-          "say": "Any way: The Moon"
+          "say": "The Moon"
         }
       ],
       "parent": "route_orbit"
@@ -972,12 +1009,12 @@
       "icon": "minecraft:red_bed",
       "title": "A sealed home on the Moon",
       "frame": "task",
-      "description": "Core step 16 of 26. Any one way does it: A Home on the Moon (Above the Sky).",
+      "description": "On the Moon a room counts only when it is sealed: enclosed, with an airlock of one or two doors. Put a bed in one and make it your home.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:above_the_sky/moon_home",
-          "say": "Any way: A Home on the Moon"
+          "say": "A Home on the Moon"
         }
       ],
       "parent": "route_moon"
@@ -988,12 +1025,12 @@
       "icon": "superbwarfare:cemented_carbide_ingot",
       "title": "Tungsten carbide",
       "frame": "task",
-      "description": "Core step 17 of 26. Any one way does it: Harder Than the Rock (Above the Sky).",
+      "description": "Tungsten dust from the Moon, pressed with iron and coal in a compactor, is fired under argon in the Sintering Furnace. It never melts. It sinters into carbide.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:above_the_sky/carbide",
-          "say": "Any way: Harder Than the Rock"
+          "say": "Harder Than the Rock"
         }
       ],
       "parent": "route_moon"
@@ -1004,12 +1041,12 @@
       "icon": "oritech:deep_drill_block",
       "title": "Ore from the bedrock",
       "frame": "task",
-      "description": "Core step 18 of 26. Any one way does it: Ore from the bedrock (Above the Sky).",
+      "description": "A carbide bit bites what a diamond cannot. Place a Bedrock Extractor on a spot where the bedrock bleeds ore. It never comes up empty.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:above_the_sky/deep_drill",
-          "say": "Any way: Ore from the bedrock"
+          "say": "Ore from the bedrock"
         }
       ],
       "parent": "route_carbide",
@@ -1023,12 +1060,12 @@
       "icon": "exile_core:factory_controller",
       "title": "Bigger on the inside",
       "frame": "task",
-      "description": "Core step 19 of 26. Any one way does it: Bigger on the inside (Above the Sky).",
+      "description": "Build a factory: a shell seven blocks square round a Factory Controller. Its door opens on a bigger hall, and wall ports pass what it makes outside.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:above_the_sky/factory_building",
-          "say": "Any way: Bigger on the inside"
+          "say": "Bigger on the inside"
         }
       ],
       "parent": "route_spatial"
@@ -1039,12 +1076,12 @@
       "icon": "magnumtorch:diamond_magnum_torch",
       "title": "A ward over the yard",
       "frame": "task",
-      "description": "Core step 20 of 26. Any one way does it: A ward over the whole yard (Above the Sky).",
+      "description": "Make a Diamond Magnum Torch and place it. Nothing spawns in the dark for a wide reach round it.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:above_the_sky/ward_torch",
-          "say": "Any way: A ward over the whole yard"
+          "say": "A ward over the whole yard"
         }
       ],
       "parent": "route_moon_home"
@@ -1055,12 +1092,12 @@
       "icon": "minecraft:chain",
       "title": "The Sapper Leviathan falls",
       "frame": "challenge",
-      "description": "Core step 21 of 26. Any one way does it: The Sapper Leviathan (Above the Sky).",
+      "description": "Under the Stonewood Barrens the Sapper Leviathan sleeps chained in its stall. Roll a gorging cask down the feed chute to wake it, and draw its strike to full stretch. Kill it.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:above_the_sky/sapper_leviathan",
-          "say": "Any way: The Sapper Leviathan"
+          "say": "The Sapper Leviathan"
         }
       ],
       "exists": [
@@ -1076,12 +1113,12 @@
       "icon": "minecraft:iron_block",
       "title": "The Crane Foreman falls",
       "frame": "challenge",
-      "description": "Core step 22 of 26. Any one way does it: The Crane Foreman (Above the Sky).",
+      "description": "At the Erg's edge the Crane Foreman keeps its yard. Hang a work order on the tally board and it crawls out for the job. Kill it.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:above_the_sky/crane_foreman",
-          "say": "Any way: The Crane Foreman"
+          "say": "The Crane Foreman"
         }
       ],
       "exists": [
@@ -1097,12 +1134,12 @@
       "icon": "minecraft:feather",
       "title": "The Iron Harrier falls",
       "frame": "challenge",
-      "description": "Core step 23 of 26. Any one way does it: The Iron Harrier (Above the Sky).",
+      "description": "Under the Tusk Steppe the Iron Harrier roosts atop a launch shaft. Swing a lure from the falconer's post and it stoops. Kill it.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:above_the_sky/iron_harrier",
-          "say": "Any way: The Iron Harrier"
+          "say": "The Iron Harrier"
         }
       ],
       "exists": [
@@ -1118,12 +1155,12 @@
       "icon": "mobs_of_mythology:gear",
       "title": "Repel the engine crews",
       "frame": "challenge",
-      "description": "Core step 24 of 26. Any one way does it: The Engine Crews (Above the Sky).",
+      "description": "After the first war engine falls, Engine Crews raid the towns: goad-hands break doors, riggers climb walls, merlins fly over. Hold the town until the last crew is scrap.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:above_the_sky/engine_crews",
-          "say": "Any way: The Engine Crews"
+          "say": "The Engine Crews"
         }
       ],
       "after": [
@@ -1136,36 +1173,31 @@
       "icon": "exile_frontier:air_lure",
       "title": "An Air Lure",
       "frame": "task",
-      "description": "Core step 25 of 26. Any one way does it: The Air Lure (Above the Sky).",
+      "description": "A sealed-air tank, three titanium alloy sheets and a prometheum ingot on the stump. Opened at the Shelf's tether stone, it calls the Selenarch.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:above_the_sky/air_lure",
-          "say": "Any way: The Air Lure"
+          "say": "The Air Lure"
         }
       ],
       "parent": "route_carbide"
     },
     "route_selenarch": {
-      "pillar": "make",
+      "pillar": "fight",
       "required": true,
-      "icon": "minecraft:map",
+      "icon": "exile_frontier:lodestar",
       "title": "The Selenarch falls",
-      "frame": "task",
-      "description": "Core step 26 of 26, not in the pack yet: The Selenarch falls.",
+      "frame": "challenge",
+      "description": "Take the Air Lure to the Shelf in the Moon’s Highlands. Open it on the tether stone at the Starwatch observatory. Defeat the Selenarch and collect the Lodestar to find the Reaches.",
       "criteria": [
         {
           "kind": "advancement",
-          "match": "exile_frontier:above_the_sky/root",
-          "say": "Not in the pack yet"
+          "match": "exile_frontier:above_the_sky/selenarch",
+          "say": "The Selenarch"
         }
       ],
-      "exists": [
-        "exile_core:route_9_selenarch_pending"
-      ],
-      "after": [
-        "route_lure"
-      ]
+      "parent": "route_lure"
     }
   }
 }

@@ -25,47 +25,20 @@
         "any": false
       }
     },
-    "after:exile_frontier:hollow_star/route_escapement": {
+    "after": {
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:hollow_star/route_escapement"
+          "exile_frontier:hollow_star/route_coil"
         ],
         "any": false
       }
     },
-    "after:exile_frontier:hollow_star/route_wyrm": {
+    "after:exile_frontier:hollow_star/route_reach_light": {
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:hollow_star/route_wyrm"
-        ],
-        "any": false
-      }
-    },
-    "after:exile_frontier:hollow_star/route_tyrant": {
-      "trigger": "exile_core:earned",
-      "conditions": {
-        "advancements": [
-          "exile_frontier:hollow_star/route_tyrant"
-        ],
-        "any": false
-      }
-    },
-    "after:exile_frontier:hollow_star/route_choir": {
-      "trigger": "exile_core:earned",
-      "conditions": {
-        "advancements": [
-          "exile_frontier:hollow_star/route_choir"
-        ],
-        "any": false
-      }
-    },
-    "after:exile_frontier:hollow_star/root": {
-      "trigger": "exile_core:earned",
-      "conditions": {
-        "advancements": [
-          "exile_frontier:hollow_star/root"
+          "exile_frontier:hollow_star/route_reach_light"
         ],
         "any": false
       }
@@ -85,19 +58,10 @@
       "c0"
     ],
     [
-      "after:exile_frontier:hollow_star/route_escapement"
+      "after"
     ],
     [
-      "after:exile_frontier:hollow_star/route_wyrm"
-    ],
-    [
-      "after:exile_frontier:hollow_star/route_tyrant"
-    ],
-    [
-      "after:exile_frontier:hollow_star/route_choir"
-    ],
-    [
-      "after:exile_frontier:hollow_star/root"
+      "after:exile_frontier:hollow_star/route_reach_light"
     ],
     [
       "after:exile_frontier:hollow_star/route_residents"

@@ -36,7 +36,7 @@
       "frame": "goal",
       "icon": "irons_spellbooks:iron_spell_book",
       "title": "A tome",
-      "description": "Make an iron spell book and reach Channeling 10. A spell bound in a book stays with you.",
+      "description": "Reach Channeling 10. Bind an iron spell book with Arcane Cloth and Uncommon Ink. Practice channeling spells to keep a spell bound in the book.",
       "criteria": [
         {
           "kind": "have",

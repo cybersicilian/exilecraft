@@ -666,10 +666,9 @@
     },
     "turning": {
       "pillar": "power",
-      "parent": "copper",
+      "parent": "alloy",
       "after": [
         "clay",
-        "copper",
         "route_gear_up",
         "route_alloy"
       ],
@@ -677,7 +676,7 @@
       "required": true,
       "icon": "create:water_wheel",
       "title": "The Wheel Turns",
-      "description": "Place a water wheel in flowing water and connect a shaft to a millstone. Traveler’s gear or a paraglider prepares you for this step. Mill wheat or form a windmill to finish.",
+      "description": "Surround a shaft with eight planks for a water wheel. Stack a cogwheel, andesite casing and stone for a millstone. Place the wheel in flowing water and connect the millstone to its shaft.",
       "criteria": [
         {
           "kind": "have",
@@ -811,7 +810,7 @@
       "required": false,
       "icon": "create:windmill_bearing",
       "title": "Windmill",
-      "description": "Build a tower mill: a 3x3 tower five high with a door, a timber cap with a Windmill Bearing facing out of its front, and strike it with a hammer. Its sails turn shafts wherever there is wind, no river needed.",
+      "description": "Build a 3×3 tower five blocks high with a door. Cap it with timber and a windmill bearing facing out. Strike it with a hammer to form the tower mill. Its sails appear when the tower forms.",
       "criteria": [
         {
           "kind": "hint",
@@ -921,7 +920,7 @@
       "frame": "task",
       "icon": "create:andesite_alloy",
       "title": "Andesite Alloy",
-      "description": "Every machine here is cased in it. Andesite and copper nuggets make andesite alloy; alloy on a stripped log makes an andesite casing, the shell of a gearbox, depot or millstone.",
+      "description": "At the workbench, put two andesite blocks on opposite corners of a 2×2 square. Fill the other corners with copper or iron nuggets. Take the alloy, then use it on a stripped log to make a casing.",
       "criteria": [
         {
           "kind": "have",
@@ -959,7 +958,7 @@
       "frame": "task",
       "icon": "create:belt_connector",
       "title": "A Belt Between Shafts",
-      "description": "Carrying everything by hand wears you out. Dried kelp makes a belt connector: click one shaft, then another in line, and the belt turns with them and carries what lies on it.",
+      "description": "Dry six kelp and lay them in two rows of three at the workbench. Take the belt connector and use it on two parallel shafts to carry goods between them.",
       "criteria": [
         {
           "kind": "have",
@@ -975,7 +974,7 @@
       "frame": "task",
       "icon": "create:depot",
       "title": "Depot and Funnel",
-      "description": "A depot holds one stack where a machine can reach it. An andesite funnel on a block's face pulls items out of it, or pushes them in when it faces the other way.",
+      "description": "Combine andesite alloy with a casing for a depot. Put alloy above dried kelp to make funnels. Place a depot beside your belt and fit a funnel to move items onto it.",
       "criteria": [
         {
           "kind": "hint",
@@ -2110,7 +2109,7 @@
       "required": false,
       "icon": "create:hand_crank",
       "title": "By Hand",
-      "description": "Place a hand crank and lay two shafts to see which way the shaft turns as you crank it.",
+      "description": "Stack two andesite alloy at the workbench for eight shafts. Set three planks over one alloy to make a hand crank. Place the crank and connect two shafts.",
       "frame": "task",
       "criteria": [
         {
@@ -2134,7 +2133,7 @@
       "required": false,
       "icon": "create:large_cogwheel",
       "title": "Two Speeds",
-      "description": "Mesh a large cog with a small one diagonally. Try turning the pair from either end and compare the effort.",
+      "description": "Combine a shaft with one plank for a small cogwheel and another with two planks for a large one. Set them diagonally so the teeth mesh. Turn the large one to speed up the small one.",
       "frame": "task",
       "criteria": [
         {
@@ -2157,7 +2156,7 @@
       "required": false,
       "icon": "create:turntable",
       "title": "The Turning Floor",
-      "description": "Carry rotation up from the wheel with a vertical gearbox. Mount a turntable at the top to spin whatever stands on it.",
+      "description": "Set four cogwheels against the sides of an andesite casing to make a gearbox. Craft it into a vertical gearbox to send power upstairs. Fit a wooden slab over a shaft for a turntable and mount it on top.",
       "frame": "task",
       "criteria": [
         {
@@ -2175,11 +2174,11 @@
     },
     "mill_loaf": {
       "pillar": "survive",
-      "parent": "turning",
+      "parent": "flour",
       "required": false,
       "icon": "exile_core:ash_flatbread",
       "title": "Baked on the Coals",
-      "description": "Mix water with milled wheat flour for dough. Cook it on a campfire and eat the ash flatbread.",
+      "description": "Mix your wheat flour with water for dough. Bake it on the campfire and eat the ash flatbread.",
       "frame": "task",
       "criteria": [
         {
@@ -2197,11 +2196,11 @@
     },
     "mill_loading": {
       "pillar": "store",
-      "parent": "mill_loaf",
+      "parent": "depot",
       "required": false,
       "icon": "create:andesite_tunnel",
       "title": "The Loading Bay",
-      "description": "Stretch a belt between parallel shafts. Place an andesite tunnel above it and fit a second depot for outgoing goods.",
+      "description": "Lay two andesite alloy over two dried kelp to make tunnels. Set a tunnel over the belt to guide goods through. Add a second depot at the exit. Use it to collect flour from a second millstone.",
       "frame": "task",
       "criteria": [
         {
@@ -2219,13 +2218,46 @@
         }
       ]
     },
-    "mill_coop": {
+    "mill_sails": {
       "pillar": "power",
       "parent": "mill_loading",
       "required": false,
+      "icon": "create:white_sail",
+      "title": "Craft Eight Sails",
+      "description": "To power the second millstone, shear sheep for four wool. At the workbench, put wool and a stick in the top row, then a stick and andesite alloy below. Each batch makes two sails. Craft four batches.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "craft",
+          "match": "create:white_sail",
+          "say": "Craft 8 sails",
+          "count": 8
+        }
+      ]
+    },
+    "mill_bearing": {
+      "pillar": "power",
+      "parent": "mill_sails",
+      "required": false,
       "icon": "create:windmill_bearing",
+      "title": "A Hub for the Sails",
+      "description": "Stack a wooden slab, stone and a shaft from top to bottom at the workbench. Take the windmill bearing. Its front holds the sails and the shaft behind it drives the mill.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "craft",
+          "match": "create:windmill_bearing",
+          "say": "Craft a windmill bearing"
+        }
+      ]
+    },
+    "mill_coop": {
+      "pillar": "power",
+      "parent": "mill_bearing",
+      "required": false,
+      "icon": "create:millstone",
       "title": "When the River Runs Low",
-      "description": "Give the mill a second source of power. Mount eight sails on a windmill bearing, fit a second millstone and finish the turning floor.",
+      "description": "Set the bearing facing out from the loft. Mount eight sails on its front and connect a second millstone to the rear shaft. Start the bearing to catch the wind.",
       "frame": "challenge",
       "criteria": [
         {
@@ -2259,12 +2291,12 @@
       "icon": "exile_core:oak_barrel",
       "title": "Wake in the pod",
       "frame": "task",
-      "description": "Core step 1 of 25. Any one way does it: Awake (Landfall).",
+      "description": "Take flint from the barrels by the south door. If they are empty, look outside for loose andesite, basalt or granite. Each makes a blade.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_core:landfall/awake",
-          "say": "Any way: Awake"
+          "say": "Awake"
         }
       ]
     },
@@ -2274,12 +2306,12 @@
       "icon": "exile_tinkers:plant_fibre",
       "title": "Gather materials or wild herbs",
       "frame": "task",
-      "description": "Core step 2 of 25. Any one way does it: With Bare Hands (Landfall), Herbs (Foraging).",
+      "description": "Gather 3 logs, 3 plant fibre and a loose stone, or pick a wild herb such as mandrake. Save the stone for knapping and the fibre for binding your tool.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_core:landfall/hands|exile_core:foraging/herbs",
-          "say": "Any way: With Bare Hands / Herbs"
+          "say": "Choose one: With Bare Hands / Herbs"
         }
       ],
       "parent": "route_awake"
@@ -2290,12 +2322,12 @@
       "icon": "tconstruct:small_blade",
       "title": "Knap an edge",
       "frame": "task",
-      "description": "Core step 3 of 25. Any one way does it: An Edge (Landfall).",
+      "description": "Sneak-use flint or a hard loose rock on a block, cycle to Knife Blade, then chip away the surround with another stone. You can start in daylight.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_core:landfall/edge",
-          "say": "Any way: An Edge"
+          "say": "An Edge"
         }
       ],
       "parent": "route_hands"
@@ -2306,12 +2338,12 @@
       "icon": "exile_core:oak_crafting_stump",
       "title": "Cut a crafting stump",
       "frame": "task",
-      "description": "Core step 4 of 25. Any one way does it: The Crafting Stump (Landfall).",
+      "description": "Set a log down and use your blade on its top to cut it into a Crafting Stump. Its 2x2 grid is your bench: a log makes 4 planks, 2 planks make 4 sticks.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_core:landfall/stump",
-          "say": "Any way: The Crafting Stump"
+          "say": "The Crafting Stump"
         }
       ],
       "parent": "route_edge"
@@ -2322,12 +2354,12 @@
       "icon": "exile_tinkers:cordage",
       "title": "Twist cordage",
       "frame": "task",
-      "description": "Core step 5 of 25. Any one way does it: Cordage (Landfall).",
+      "description": "3 plant fibre on the stump twist into 1 cordage. Cordage binds tools, ropes off stockpiles and strings a bow drill.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_core:landfall/twist",
-          "say": "Any way: Cordage"
+          "say": "Cordage"
         }
       ],
       "parent": "route_hands"
@@ -2338,12 +2370,12 @@
       "icon": "tconstruct:dagger",
       "title": "A first tool: knife, hand axe or spear",
       "frame": "task",
-      "description": "Core step 6 of 25. Any one way does it: A Hafted Knife (Landfall), A Bound Axe (Landfall), A Longer Reach (Landfall).",
+      "description": "Whittle a handle from a stick. On the stump, fit a blade for a dagger, or bind a blade or axe head to the handle for a spear or hand axe. Strike the joint with a loose rock.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_core:landfall/hafted|exile_core:landfall/bound|exile_core:landfall/spear",
-          "say": "Any way: A Hafted Knife / A Bound Axe /…"
+          "say": "Choose one: A Hafted Knife / A Bound Ax…"
         }
       ],
       "parent": "route_stump",
@@ -2357,12 +2389,12 @@
       "icon": "exile_core:bow_drill",
       "title": "Make fire",
       "frame": "task",
-      "description": "Core step 7 of 25. Any one way does it: Fire (Landfall).",
+      "description": "Bind a bow drill with cordage. Put two sticks over two logs on the stump. Place the campfire and hold use with the drill. Any first tool counts.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_core:landfall/fire",
-          "say": "Any way: Fire"
+          "say": "Fire"
         }
       ],
       "parent": "route_first_tool"
@@ -2373,12 +2405,12 @@
       "icon": "minecraft:torch",
       "title": "See nightfall or kill a night monster",
       "frame": "task",
-      "description": "Core step 8 of 25. Any one way does it: The First Night (Landfall), First Kill (Landfall).",
+      "description": "Stay near your fire until night falls, or hunt a night monster. A zombie, skeleton, stray, husk, spider or creeper drops the beads you’ll need to inlay your stump.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_core:landfall/first_night|exile_core:landfall/first_kill",
-          "say": "Any way: The First Night / First Kill"
+          "say": "Choose one: The First Night / First Kill"
         }
       ],
       "parent": "route_fire"
@@ -2389,12 +2421,12 @@
       "icon": "exile_core:basket",
       "title": "Set up a stockpile",
       "frame": "task",
-      "description": "Core step 9 of 25. Any one way does it: A Stockpile (Landfall).",
+      "description": "Use sticks atop sturdy ground without sneaking to plant 4 posts in a level rectangle, leaving a block between posts. Use cordage on each post in order, then the first to close the loop. Place a basket or crate inside.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_core:landfall/keep",
-          "say": "Any way: A Stockpile"
+          "say": "A Stockpile"
         }
       ],
       "parent": "route_fire"
@@ -2405,12 +2437,12 @@
       "icon": "minecraft:leather",
       "title": "Get food: hunt, forage or fish",
       "frame": "task",
-      "description": "Core step 10 of 25. Any one way does it: The Hunt (Landfall), Mushrooms (Foraging), A bite (Fishing).",
+      "description": "Pick a mushroom in a shady forest, reel in a fish, or hunt two grazing animals. For the hunting route, collect two rawhide strips and bind three hides with cordage to make a sack.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_core:landfall/hunt|exile_core:foraging/mushrooms|exile_core:fishing/rod",
-          "say": "Any way: The Hunt / Mushrooms / A bite"
+          "say": "Choose one: The Hunt / Mushrooms / A bi…"
         }
       ],
       "parent": "route_first_tool"
@@ -2421,12 +2453,12 @@
       "icon": "exile_core:ash_flatbread",
       "title": "Eat well",
       "frame": "task",
-      "description": "Core step 11 of 25. Any one way does it: Eat Well (Landfall), The cutting board (The Kitchen).",
+      "description": "Eat three meals as you get hungry, or place a cutting board. Use a knife on the board to prepare food for the next meal.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_core:landfall/table|exile_core:kitchen/board",
-          "say": "Any way: Eat Well / The cutting board"
+          "say": "Choose one: Eat Well / The cutting board"
         }
       ],
       "parent": "route_food",
@@ -2440,12 +2472,12 @@
       "icon": "minecraft:leather",
       "title": "Dry leather or collect a pelt",
       "frame": "task",
-      "description": "Core step 12 of 25. Any one way does it: Leather (Landfall), A pelt (Hunting).",
+      "description": "Place a drying rack and hang raw hide on it until you can take leather, or hunt a furred animal and collect its pelt. Save the leather for your bellows.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_core:landfall/dry|exile_core:hunting/pelt",
-          "say": "Any way: Leather / A pelt"
+          "say": "Choose one: Leather / A pelt"
         }
       ],
       "parent": "route_food",
@@ -2459,12 +2491,12 @@
       "icon": "exile_commons:garnet_bead",
       "title": "Inlay the stump",
       "frame": "task",
-      "description": "Core step 13 of 25. Any one way does it: Inlay the Stump (Landfall).",
+      "description": "The stump's grid starts at 2x2. Sneak-use a bare outer cell with 3 Garnet Beads to inlay it; 5 cells make a full 3x3. Monsters drop beads. Beds and paragliders need it.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_core:landfall/inlay",
-          "say": "Any way: Inlay the Stump"
+          "say": "Inlay the Stump"
         }
       ],
       "parent": "route_stump"
@@ -2475,12 +2507,12 @@
       "icon": "minecraft:red_bed",
       "title": "Claim a home",
       "frame": "task",
-      "description": "Core step 14 of 25. Any one way does it: A Home (Landfall), A bedroom (Construction).",
+      "description": "Build a roofed room with a door and a bed. Claim it as your home, or add light so the room scan recognizes a bedroom.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_core:landfall/roof|exile_core:construction/bedroom",
-          "say": "Any way: A Home / A bedroom"
+          "say": "Choose one: A Home / A bedroom"
         }
       ],
       "parent": "route_keep",
@@ -2494,12 +2526,12 @@
       "icon": "minecraft:wheat_seeds",
       "title": "Plant crops",
       "frame": "task",
-      "description": "Core step 15 of 25. Any one way does it: Something Growing (Landfall), Sown (The Fields).",
+      "description": "Fit a hoe blade to a handle for a kama. Till soil near water and plant four crops. Plant eight to earn the Fields milestone as well.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_core:landfall/sown|exile_core:fields/sow",
-          "say": "Any way: Something Growing / Sown"
+          "say": "Choose one: Something Growing / Sown"
         }
       ],
       "parent": "route_first_tool"
@@ -2510,12 +2542,12 @@
       "icon": "minecraft:charcoal",
       "title": "Burn charcoal",
       "frame": "task",
-      "description": "Core step 16 of 25. Any one way does it: Charcoal (Landfall).",
+      "description": "Cover stacked logs with dirt or stone except the top face, then light them with the bow drill. Finish storage, home, food, meals, planting and stump work by any listed route.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_core:landfall/charcoal",
-          "say": "Any way: Charcoal"
+          "say": "Charcoal"
         }
       ],
       "parent": "route_fire"
@@ -2526,12 +2558,12 @@
       "icon": "minecraft:clay_ball",
       "title": "Fire clay in a pit kiln",
       "frame": "task",
-      "description": "Core step 17 of 25. Any one way does it: Clay (Landfall).",
+      "description": "Dig clay at a riverbank. Sneak-use a ball on the ground to shape a pot, crock, jar or crucible. In a 1-block pit, sneak-use the pieces in, add kindling and fuel, and light it.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_core:landfall/clay",
-          "say": "Any way: Clay"
+          "say": "Clay"
         }
       ],
       "parent": "route_charcoal"
@@ -2542,12 +2574,12 @@
       "icon": "exile_core:loose_copper",
       "title": "Find copper",
       "frame": "task",
-      "description": "Core step 18 of 25. Any one way does it: Ore Samples (Landfall), Copper (Mining).",
+      "description": "Look for green flecks in loose stones. Pick up a copper sample, or dig into the vein below with a stone pick and collect eight raw copper.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_core:landfall/samples|exile_core:mining/copper",
-          "say": "Any way: Ore Samples / Copper"
+          "say": "Choose one: Ore Samples / Copper"
         }
       ],
       "parent": "route_first_tool"
@@ -2558,12 +2590,12 @@
       "icon": "exile_core:crucible",
       "title": "Smelt copper in a crucible",
       "frame": "task",
-      "description": "Core step 19 of 25. Any one way does it: Copper (Landfall).",
+      "description": "Fit a pick head, handle and binding on the stump. Mine copper, melt it in a crucible over a campfire, then take it by a raised grip with an empty hand and pour it into a fired mould.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_core:landfall/copper",
-          "say": "Any way: Copper"
+          "say": "Copper"
         }
       ],
       "parent": "route_find_copper",
@@ -2578,12 +2610,12 @@
       "icon": "exile_core:ingot_mould",
       "title": "Cast copper in a clay mould",
       "frame": "task",
-      "description": "Core step 20 of 25. Any one way does it: Cast in clay (Smithing).",
+      "description": "Fire a clay mould in the pit kiln, melt copper in the crucible over a fire, and pour it into the mould.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_core:smithing/cast",
-          "say": "Any way: Cast in clay"
+          "say": "Cast in clay"
         }
       ],
       "parent": "route_smelt_copper"
@@ -2594,12 +2626,12 @@
       "icon": "exile_core:bellows",
       "title": "Hotter fire: bellows",
       "frame": "task",
-      "description": "Core step 21 of 25. Any one way does it: Bellows (Landfall).",
+      "description": "Plank, leather, plank over a stick, on an inlaid stump. Pump them on a fire or a hearth to make it burn hotter.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_core:landfall/bellows",
-          "say": "Any way: Bellows"
+          "say": "Bellows"
         }
       ],
       "parent": "route_leather",
@@ -2613,12 +2645,12 @@
       "icon": "tconstruct:travelers_chestplate",
       "title": "Dress for the road",
       "frame": "task",
-      "description": "Core step 22 of 25. Any one way does it: Traveler's Gear (Landfall), Paraglider (Landfall).",
+      "description": "Use the inlaid stump to make a piece of Traveler’s gear from copper, leather and string, or make a paraglider from wool, sticks, string and leather.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_core:landfall/dressed|exile_core:landfall/glide",
-          "say": "Any way: Traveler's Gear / Paraglider"
+          "say": "Choose one: Traveler's Gear / Paraglider"
         }
       ],
       "parent": "route_leather"
@@ -2629,12 +2661,12 @@
       "icon": "create:andesite_alloy",
       "title": "Andesite alloy",
       "frame": "task",
-      "description": "Core step 23 of 25. Any one way does it: Andesite Alloy (Landfall).",
+      "description": "At the workbench, put two andesite blocks on opposite corners of a 2×2 square. Fill the other corners with copper or iron nuggets. Take the alloy, then use it on a stripped log to make a casing.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_core:landfall/alloy",
-          "say": "Any way: Andesite Alloy"
+          "say": "Andesite Alloy"
         }
       ],
       "parent": "route_cast_part"
@@ -2645,12 +2677,12 @@
       "icon": "create:water_wheel",
       "title": "The Wheel Turns",
       "frame": "challenge",
-      "description": "Core step 24 of 25. Any one way does it: The Wheel Turns (Landfall).",
+      "description": "Surround a shaft with eight planks for a water wheel. Stack a cogwheel, andesite casing and stone for a millstone. Place the wheel in flowing water and connect the millstone to its shaft.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_core:landfall/turning",
-          "say": "Any way: The Wheel Turns"
+          "say": "The Wheel Turns"
         }
       ],
       "parent": "route_alloy",
@@ -2664,12 +2696,12 @@
       "icon": "create:wheat_flour",
       "title": "Mill flour or form a windmill",
       "frame": "task",
-      "description": "Core step 25 of 25. Any one way does it: Flour (Landfall), Windmill (Landfall).",
+      "description": "Feed wheat into your spinning millstone and collect the flour. You can also finish Landfall by building a tower mill and striking its timber cap with a hammer.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_core:landfall/flour|exile_core:landfall/windmill",
-          "say": "Any way: Flour / Windmill"
+          "say": "Choose one: Flour / Windmill"
         }
       ],
       "parent": "route_wheel",

@@ -100,7 +100,7 @@
       ],
       "icon": "hexalia:censer",
       "title": "The censer",
-      "description": "Make a censer at Foraging 5 and burn dried herbs in it: their smoke carries the herb's effect to everyone near.",
+      "description": "Make a censer and burn dried herbs in it. The smoke carries the herb’s effect to everyone nearby.",
       "criteria": [
         {
           "kind": "have",
@@ -113,7 +113,7 @@
       "parent": "censer",
       "icon": "hexalia:spirit_bloom",
       "title": "An eye for herbs",
-      "description": "At Foraging 30 a herb's tooltip shows its potency, so you can pick the strong ones for brewing.",
+      "description": "Reach Foraging 30. Gather wild herbs and compare their tooltips. Once you can read potency, keep the strongest specimens for brewing.",
       "criteria": [
         {
           "kind": "skill",
@@ -277,7 +277,7 @@
       "frame": "challenge",
       "icon": "hexalia:celestial_bloom",
       "title": "Off the land",
-      "description": "Foraging 99: a patch you pick grows back within a day.",
+      "description": "Reach Foraging 99. Keep harvesting wild patches to master foraging. At mastery a patch you pick grows back within a day.",
       "criteria": [
         {
           "kind": "skill",

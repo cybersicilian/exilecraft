@@ -3060,6 +3060,8 @@ def main() -> int:
     data["meta"] = {"title": CONF["title"], "tagline": CONF["tagline"], "built": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
                     "rev": git_rev(), "ledger_rows": n_ledger, "design_doc": CONF["design_doc"], "compendium": CONF["compendium"],
                     "gallery": CONF["gallery"], "vanilla": bool(a.vanilla), "reference": bool(a.reference)}
+    from advancement_art import collect
+    data["adv_icons"] = collect(data, sprite_for, look_sprite, lambda spec: W.used_tex.update(sprite_texes(spec)))
     tex = {t: (v if isinstance(v, bytes) else v.read_bytes()) for t in sorted(W.used_tex) if (v := W.tex.get(t)) is not None}
     tex.update({"portrait:" + k: f.read_bytes() for k, f in W.portraits.items()})
     quads = {k: W.quads[k] for k in sorted(W.used_quads) if W.quads.get(k)}

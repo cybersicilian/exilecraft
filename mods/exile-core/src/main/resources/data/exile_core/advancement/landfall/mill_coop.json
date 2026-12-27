@@ -5,10 +5,10 @@
       "modid": "create"
     }
   ],
-  "parent": "exile_core:landfall/mill_loading",
+  "parent": "exile_core:landfall/mill_bearing",
   "display": {
     "icon": {
-      "id": "create:windmill_bearing"
+      "id": "create:millstone"
     },
     "title": {
       "translate": "exile_core.adv.landfall.mill_coop"
@@ -50,7 +50,7 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_core:landfall/mill_loading",
+          "exile_core:landfall/mill_bearing",
           "exile_core:landfall/mill_loft"
         ],
         "any": false

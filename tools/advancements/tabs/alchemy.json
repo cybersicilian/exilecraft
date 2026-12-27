@@ -240,7 +240,7 @@
       "frame": "goal",
       "icon": "exile_core:cauldron",
       "title": "The great cauldron",
-      "description": "Wall an iron cauldron in brick over a campfire, hang a chain ladle from iron bars above it, and form it with a hammer: the apothecary's top tier, at Alchemy 65. It bottles three times the batch.",
+      "description": "Reach Alchemy 65. Wall an iron cauldron in brick over a campfire. Hang a chain ladle from iron bars overhead and strike the structure with a hammer to triple each batch.",
       "criteria": [
         {
           "kind": "hint",

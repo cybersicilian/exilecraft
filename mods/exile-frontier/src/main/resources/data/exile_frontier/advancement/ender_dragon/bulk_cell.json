@@ -2,13 +2,17 @@
   "neoforge:conditions": [
     {
       "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    },
+    {
+      "type": "neoforge:mod_loaded",
       "modid": "megacells"
     }
   ],
   "parent": "exile_frontier:ender_dragon/network",
   "display": {
     "icon": {
-      "id": "megacells:bulk_item_cell"
+      "id": "ae2:item_storage_cell_4k"
     },
     "title": {
       "translate": "exile_frontier.adv.ender_dragon.bulk_cell"
@@ -25,7 +29,7 @@
     "c0": {
       "trigger": "exile_core:holding",
       "conditions": {
-        "match": "megacells:bulk_item_cell",
+        "match": "ae2:item_storage_cell_4k|megacells:bulk_item_cell",
         "count": 1
       }
     }

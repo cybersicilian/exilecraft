@@ -5,7 +5,7 @@
       "modid": "create"
     }
   ],
-  "parent": "exile_core:landfall/turning",
+  "parent": "exile_core:landfall/flour",
   "display": {
     "icon": {
       "id": "exile_core:ash_flatbread"
@@ -41,7 +41,7 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_core:landfall/turning"
+          "exile_core:landfall/flour"
         ],
         "any": false
       }

@@ -26,11 +26,27 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:hollow_star/leviathan_core",
-          "exile_frontier:hollow_star/foreman_core",
+          "exile_frontier:hollow_star/leviathan_core"
+        ],
+        "any": false
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:hollow_star/foreman_core"
+        ],
+        "any": false
+      }
+    },
+    "c2": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
           "exile_frontier:hollow_star/harrier_core"
         ],
-        "any": true
+        "any": false
       }
     },
     "after": {
@@ -57,6 +73,12 @@
   "requirements": [
     [
       "c0"
+    ],
+    [
+      "c1"
+    ],
+    [
+      "c2"
     ],
     [
       "after"

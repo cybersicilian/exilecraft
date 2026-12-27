@@ -319,7 +319,7 @@
       "required": false,
       "icon": "satiscraftory:resource_scanner",
       "title": "How much is down there",
-      "description": "At Mining 45 the Resource Scanner shows how much ore a deposit holds and where it sits, not only what lies under each chunk.",
+      "description": "Reach Mining 45. Carry a resource scanner into the field. As you gain mining experience, it shows the size and location of a deposit within the chunk.",
       "criteria": [
         {
           "kind": "have",
@@ -602,12 +602,12 @@
       "icon": "exile_frontier:cinderite_ingot",
       "title": "Cinderite",
       "frame": "task",
-      "description": "Core step 1 of 27. Any one way does it: Cinderite (The Warden).",
+      "description": "The Slag Regent's slag cools into cinderite. Take an ingot: cinderite tools bite Foundry stone.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:warden/cinderite",
-          "say": "Any way: Cinderite"
+          "say": "Cinderite"
         }
       ]
     },
@@ -617,12 +617,12 @@
       "icon": "exile_frontier:orrery_gimbal",
       "title": "The Orrery's gimbal",
       "frame": "task",
-      "description": "Core step 2 of 27. Any one way does it: The Orrery's gimbal (The Warden).",
+      "description": "The Gale Orrery drops its gimbal. Pick it up where it fell: it opens the Aether's lock.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:warden/gimbal",
-          "say": "Any way: The Orrery's gimbal"
+          "say": "The Orrery's gimbal"
         }
       ],
       "after": [
@@ -635,12 +635,12 @@
       "icon": "immersiveengineering:coresample",
       "title": "A core sample",
       "frame": "task",
-      "description": "Core step 3 of 27. Any one way does it: A core of the ground (The Warden).",
+      "description": "Use a Core Sample Drill to pull up a core sample. It says which mineral vein lies under the chunk before you dig.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:warden/core_sample",
-          "say": "Any way: A core of the ground"
+          "say": "A core of the ground"
         }
       ],
       "parent": "route_cinderite"
@@ -651,12 +651,12 @@
       "icon": "satiscraftory:resource_scanner",
       "title": "How much is down there",
       "frame": "task",
-      "description": "Core step 4 of 27. Any one way does it: How much is down there (The Warden).",
+      "description": "Reach Mining 45. Carry a resource scanner into the field. As you gain mining experience, it shows the size and location of a deposit within the chunk.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:warden/rich_ground",
-          "say": "Any way: How much is down there"
+          "say": "How much is down there"
         }
       ],
       "parent": "route_sample"
@@ -667,12 +667,12 @@
       "icon": "immersiveengineering:bucket_wheel",
       "title": "The bucket wheel",
       "frame": "challenge",
-      "description": "Core step 5 of 27. Any one way does it: The bucket wheel (The Warden).",
+      "description": "Build an Excavator with a Bucket Wheel over the vein a core sample found. It digs until the vein runs dry.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:warden/excavator",
-          "say": "Any way: The bucket wheel"
+          "say": "The bucket wheel"
         }
       ],
       "parent": "route_richness",
@@ -686,12 +686,12 @@
       "icon": "minecraft:glowstone",
       "title": "Above the clouds",
       "frame": "task",
-      "description": "Core step 6 of 27. Any one way does it: Above the clouds (The Warden).",
+      "description": "With the Orrery fallen, a glowstone frame filled with water opens onto the Aether, the islands above the clouds. Go through.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:warden/aether",
-          "say": "Any way: Above the clouds"
+          "say": "Above the clouds"
         }
       ],
       "parent": "route_gimbal"
@@ -702,12 +702,12 @@
       "icon": "aether:ambrosium_torch",
       "title": "The only flame",
       "frame": "task",
-      "description": "Core step 7 of 27. Any one way does it: The only flame (The Warden).",
+      "description": "Torches go out in the Aether. Mine ambrosium shards from holystone and make Ambrosium Torches, which burn there.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:warden/ambrosium",
-          "say": "Any way: The only flame"
+          "say": "The only flame"
         }
       ],
       "parent": "route_aether"
@@ -718,12 +718,12 @@
       "icon": "aether:skyroot_planks",
       "title": "Build in the sky",
       "frame": "task",
-      "description": "Core step 8 of 27. Any one way does it: Building in the sky (The Warden).",
+      "description": "Cut skyroot logs from the Aether's trees into planks. Gather 8.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:warden/skyroot",
-          "say": "Any way: Building in the sky"
+          "say": "Building in the sky"
         }
       ],
       "parent": "route_aether"
@@ -734,12 +734,12 @@
       "icon": "aether:icestone",
       "title": "A cold room",
       "frame": "task",
-      "description": "Core step 9 of 27. Any one way does it: A cold room (The Warden).",
+      "description": "Mine icestone in the Aether and set it in a wall. It never melts and chills what stands beside it: a cold larder anywhere.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:warden/icestone_room",
-          "say": "Any way: A cold room"
+          "say": "A cold room"
         }
       ],
       "parent": "route_aether"
@@ -750,12 +750,12 @@
       "icon": "aether:zanite_gemstone",
       "title": "Zanite",
       "frame": "task",
-      "description": "Core step 10 of 27. Any one way does it: Zanite (The Warden).",
+      "description": "Mine a zanite gemstone from the Aether's holystone. A zanite pick bites a cliff face and holds.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:warden/zanite",
-          "say": "Any way: Zanite"
+          "say": "Zanite"
         }
       ],
       "parent": "route_aether"
@@ -766,12 +766,12 @@
       "icon": "aether:enchanted_gravitite",
       "title": "Gravitite",
       "frame": "task",
-      "description": "Core step 11 of 27. Any one way does it: Gravitite (The Warden).",
+      "description": "Mine gravitite ore (it floats up when broken) and steep it in a mana pool. A blow from enchanted gravitite throws the target skyward.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:warden/gravitite",
-          "say": "Any way: Gravitite"
+          "say": "Gravitite"
         }
       ],
       "parent": "route_zanite"
@@ -782,12 +782,12 @@
       "icon": "aether:incubator",
       "title": "Ride a moa",
       "frame": "task",
-      "description": "Core step 12 of 27. Any one way does it: A moa to ride (The Warden).",
+      "description": "Hatch a moa egg in an Incubator, saddle the moa and ride it. A moa can jump again in mid-air.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:warden/moa",
-          "say": "Any way: A moa to ride"
+          "say": "A moa to ride"
         }
       ],
       "parent": "route_aether"
@@ -798,12 +798,12 @@
       "icon": "aether:sentry_stone",
       "title": "The Slider",
       "frame": "challenge",
-      "description": "Core step 13 of 27. Any one way does it: The Slider (The Warden).",
+      "description": "Find a bronze dungeon in the Aether. The Slider in it is a block of stone that charges at you. Kill it with a pickaxe.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:warden/aether_dungeons",
-          "say": "Any way: The Slider"
+          "say": "The Slider"
         }
       ],
       "parent": "route_gravitite"
@@ -814,12 +814,12 @@
       "icon": "aether:angelic_stone",
       "title": "The Valkyrie Queen",
       "frame": "challenge",
-      "description": "Core step 14 of 27. Any one way does it: The Valkyrie Queen (The Warden).",
+      "description": "In the Aether's silver dungeon the Valkyrie Queen fights only once her valkyries have fallen. Kill them, then her.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:warden/valkyrie_queen",
-          "say": "Any way: The Valkyrie Queen"
+          "say": "The Valkyrie Queen"
         }
       ],
       "parent": "route_slider"
@@ -830,12 +830,12 @@
       "icon": "botania:terrasteel_ingot",
       "title": "Terrasteel",
       "frame": "task",
-      "description": "Core step 15 of 27. Any one way does it: Terrasteel (Botany).",
+      "description": "Lay manasteel, a mana pearl and a mana diamond on a Terrestrial Agglomeration Plate over livingrock, and feed it mana.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_core:botany/terrasteel",
-          "say": "Any way: Terrasteel"
+          "say": "Terrasteel"
         }
       ],
       "after": [
@@ -848,12 +848,12 @@
       "icon": "minecraft:sculk",
       "title": "The Listening Dark",
       "frame": "task",
-      "description": "Core step 16 of 27. Any one way does it: The Listening Dark (The Warden).",
+      "description": "Go down past the deepslate to the Deep Dark, where sculk covers the stone. Tread softly: shriekers call the Warden.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:warden/deep_dark",
-          "say": "Any way: The Listening Dark"
+          "say": "The Listening Dark"
         }
       ],
       "parent": "route_cinderite"
@@ -864,12 +864,12 @@
       "icon": "minecraft:echo_shard",
       "title": "Echo shards",
       "frame": "task",
-      "description": "Core step 17 of 27. Any one way does it: Echo shards (The Warden).",
+      "description": "Open the chests of an ancient city in the Deep Dark for echo shards.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:warden/echo_shards",
-          "say": "Any way: Echo shards"
+          "say": "Echo shards"
         }
       ],
       "parent": "route_deep_dark"
@@ -880,12 +880,12 @@
       "icon": "deeperdarker:soundproof_glass",
       "title": "Build silent",
       "frame": "task",
-      "description": "Core step 18 of 27. Any one way does it: Building silent (The Warden).",
+      "description": "Fuse sculk into glass for Soundproof Glass. Sculk can't hear through it, so you can work behind it beside a shrieker.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:warden/soundproof",
-          "say": "Any way: Building silent"
+          "say": "Building silent"
         }
       ],
       "parent": "route_echo"
@@ -896,12 +896,12 @@
       "icon": "irons_spellbooks:eldritch_manuscript",
       "title": "The forbidden school",
       "frame": "task",
-      "description": "Core step 19 of 27. Any one way does it: The forbidden school (The Warden).",
+      "description": "Ancient city chests hold manuscript fragments. Bind one with an echo shard into an Eldritch Manuscript: it teaches eldritch spells.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:warden/eldritch",
-          "say": "Any way: The forbidden school"
+          "say": "The forbidden school"
         }
       ],
       "parent": "route_echo",
@@ -915,12 +915,12 @@
       "icon": "the_sift:sonorous_deepslate",
       "title": "Sing the Sift open",
       "frame": "task",
-      "description": "Core step 20 of 27. Any one way does it: Sung open (The Warden).",
+      "description": "In an Ancient City's centre, blow a goat horn. A Singer comes: play its song on the Sonorous Deepslate console and the Sift opens.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:warden/sift",
-          "say": "Any way: Sung open"
+          "say": "Sung open"
         }
       ],
       "parent": "route_echo"
@@ -929,14 +929,14 @@
       "pillar": "make",
       "required": true,
       "icon": "the_sift:siftite_ingot",
-      "title": "Siftite, charoite and your own rift",
+      "title": "Mine charoite or smelt siftite",
       "frame": "task",
-      "description": "Core step 21 of 27. Any one way does it: Siftite (The Warden), Charoite (The Warden).",
+      "description": "Mine charoite in the Sift or smelt siftite ore into an ingot. Keep both materials if you want to build a rift of your own.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:warden/siftite|exile_frontier:warden/charoite",
-          "say": "Any way: Siftite / Charoite"
+          "say": "Choose one: Siftite / Charoite"
         }
       ],
       "parent": "route_sift"
@@ -947,12 +947,12 @@
       "icon": "apothic_enchanting:echoing_deepshelf",
       "title": "Shelves that listen",
       "frame": "task",
-      "description": "Core step 22 of 27. Any one way does it: Shelves that listen (The Warden), A shelf that listens (The Warden).",
+      "description": "Use echo shards to make a Listening Shelf for finding stored goods, or combine them with sculk and deepslate for an Echoing Deepshelf beside your enchanting table.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:warden/echo_shelf|exile_frontier:warden/listening_shelf",
-          "say": "Any way: Shelves that listen / A shelf…"
+          "say": "Choose one: Shelves that listen / A she…"
         }
       ],
       "parent": "route_echo"
@@ -963,12 +963,12 @@
       "icon": "create_things_and_misc:vibration_mechanism",
       "title": "Listening back",
       "frame": "task",
-      "description": "Core step 23 of 27. Any one way does it: Listening back (The Warden).",
+      "description": "Make a Vibration Mechanism from sculk. Built into a contraption, it turns anything moving nearby into a signal.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:warden/sculk_radar",
-          "say": "Any way: Listening back"
+          "say": "Listening back"
         }
       ],
       "parent": "route_echo"
@@ -979,12 +979,12 @@
       "icon": "exile_frontier:sculk_tuning_bell",
       "title": "The Sculk Tuning Bell",
       "frame": "task",
-      "description": "Core step 24 of 27. Any one way does it: The Sculk Tuning Bell (The Warden).",
+      "description": "At the engineering bench, cast a Sculk Tuning Bell from 4 echo shards, a sculk shrieker and 2 Bellbronze. Rung at the heart of an ancient city, it calls the Warden up.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:warden/tuning_bell",
-          "say": "Any way: The Sculk Tuning Bell"
+          "say": "The Sculk Tuning Bell"
         }
       ],
       "parent": "route_echo",
@@ -998,12 +998,12 @@
       "icon": "minecraft:sculk_shrieker",
       "title": "The Warden falls",
       "frame": "challenge",
-      "description": "Core step 25 of 27. Any one way does it: The Warden (The Warden).",
+      "description": "Set the Sculk Tuning Bell at the heart of an ancient city and ring it. The Warden comes up blind and hunts by sound, so go quiet or throw it a louder noise. Kill it and take its Heart of the Deep.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:warden/warden_falls",
-          "say": "Any way: The Warden"
+          "say": "The Warden"
         }
       ],
       "parent": "route_bell"
@@ -1014,12 +1014,12 @@
       "icon": "twilightforest:snow_queen_trophy",
       "title": "The Twilight's far zones",
       "frame": "challenge",
-      "description": "Core step 26 of 27. Any one way does it: The Twilight's far zones (The Warden).",
+      "description": "With the Warden fallen, the Twilight's snowy forest and glacier open. Kill the Alpha Yeti, the Ur-Ghast or the Snow Queen.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:warden/snow_queen",
-          "say": "Any way: The Twilight's far zones"
+          "say": "The Twilight's far zones"
         }
       ],
       "parent": "route_warden",
@@ -1033,12 +1033,12 @@
       "icon": "minecraft:filled_map",
       "title": "Free the Delver",
       "frame": "task",
-      "description": "Core step 27 of 27. Any one way does it: The Delver's charts (The Warden).",
+      "description": "Once the Warden falls, the Delver leaves the ancient city for a room in a town. Pay him and he draws you a chart to the next city.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:warden/delver_home",
-          "say": "Any way: The Delver's charts"
+          "say": "The Delver's charts"
         }
       ],
       "parent": "route_warden"

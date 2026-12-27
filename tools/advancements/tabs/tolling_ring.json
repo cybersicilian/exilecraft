@@ -234,11 +234,11 @@
     },
     "crushing": {
       "pillar": "make",
-      "parent": "press",
+      "parent": "crushing_wheels",
       "required": false,
       "icon": "create:crushed_raw_iron",
       "title": "Crushed Ore",
-      "description": "Crushing wheels break raw ore into crushed ore that yields more metal. They are built at a mechanical crafter (brass casing, an electron tube of glass pane, copper wire and iron sheet), so they come after brass.",
+      "description": "Drop raw iron between two crushing wheels turning toward each other and collect the crushed iron. Wash or smelt it for more metal.",
       "criteria": [
         {
           "kind": "have",
@@ -249,11 +249,11 @@
     },
     "wire": {
       "pillar": "make",
-      "parent": "press",
+      "parent": "brass",
       "required": false,
       "icon": "createaddition:copper_wire",
       "title": "Copper Wire",
-      "description": "Build a Rolling Mill (iron sheets, shafts, andesite alloy, a casing) and turn it. Press copper ingots into sheets; each sheet rolls into 2 copper wire.",
+      "description": "Build a rolling mill from iron sheets, shafts, andesite alloy and a casing. Connect shaft power. Press copper into sheets and roll each sheet into two copper wire.",
       "criteria": [
         {
           "kind": "hint",
@@ -781,12 +781,12 @@
     },
     "crushing_wheels": {
       "pillar": "make",
-      "parent": "crushing",
+      "parent": "wire",
       "required": false,
       "frame": "task",
       "icon": "create:crushing_wheel",
       "title": "Crushing Wheels",
-      "description": "Ore yields more when it is broken first. Two crushing wheels side by side, turning toward each other, crush whatever falls between them; crushed ore washes or smelts to extra metal.",
+      "description": "Arrange 21 mechanical crafters in a 5×5 square without corners. Put stone in the centre, four planks against its sides and 16 andesite alloy around them. Place the two wheels so they spin inward.",
       "criteria": [
         {
           "kind": "hint",
@@ -2209,12 +2209,12 @@
       "icon": "tfmg:coal_coke",
       "title": "Coal coke",
       "frame": "task",
-      "description": "Core step 1 of 24. Any one way does it: Coal Coke (The Tolling Ring), Coke Oven (The Tolling Ring).",
+      "description": "Start with a pit kiln. Sneak-use up to four coal beside an unfired clay piece, fire the kiln and take the coke. If you already have cast iron, placing a coke oven also counts.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:tolling_ring/heat|exile_frontier:tolling_ring/coke_oven",
-          "say": "Any way: Coal Coke / Coke Oven"
+          "say": "Choose one: Coal Coke / Coke Oven"
         }
       ],
       "after": [
@@ -2227,12 +2227,12 @@
       "icon": "tfmg:fireclay_ball",
       "title": "Collect four fireclay",
       "frame": "task",
-      "description": "Core step 2 of 24. Any one way does it: Fireclay (The Tolling Ring).",
+      "description": "Pale fireclay lies in seams in the stone between y -30 and 70. Fired in a kiln, a ball becomes a Fireproof Brick, the lining for hot kilns and burners.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:tolling_ring/fireclay",
-          "say": "Any way: Fireclay"
+          "say": "Fireclay"
         }
       ],
       "after": [
@@ -2245,12 +2245,12 @@
       "icon": "exile_core:blast_furnace",
       "title": "First iron: a bloom or a blast furnace",
       "frame": "task",
-      "description": "Core step 3 of 24. Any one way does it: The bloomery (Smithing), Blast Furnace (The Tolling Ring).",
+      "description": "Form a bloomery over a blast furnace hearth, or place the hearth and work the bellows to smelt raw iron with coke. Take an iron ingot for the press.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_core:smithing/bloomery|exile_frontier:tolling_ring/blast",
-          "say": "Any way: The bloomery / Blast Furnace"
+          "say": "Choose one: The bloomery / Blast Furnace"
         }
       ],
       "parent": "route_coke",
@@ -2265,12 +2265,12 @@
       "icon": "create:mechanical_press",
       "title": "Mechanical press",
       "frame": "task",
-      "description": "Core step 4 of 24. Any one way does it: Mechanical Press (The Tolling Ring).",
+      "description": "Stack a shaft over an andesite casing over three iron ingots. Drive the press from the wheel. Press sheets on a depot and blocks in a basin. Hot-press iron blocks for the anvil.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:tolling_ring/press",
-          "say": "Any way: Mechanical Press"
+          "say": "Mechanical Press"
         }
       ],
       "parent": "route_bloom",
@@ -2284,12 +2284,12 @@
       "icon": "create:raw_zinc",
       "title": "Mine zinc or eight raw iron",
       "frame": "task",
-      "description": "Core step 5 of 24. Any one way does it: Zinc (Mining), Iron (Mining).",
+      "description": "Mine raw zinc alongside iron, or collect eight raw iron. Look for zinc between Y −16 and 64 before you mix brass.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_core:mining/zinc|exile_core:mining/iron",
-          "say": "Any way: Zinc / Iron"
+          "say": "Choose one: Zinc / Iron"
         }
       ],
       "parent": "route_bloom"
@@ -2300,12 +2300,12 @@
       "icon": "minecraft:hay_block",
       "title": "Press goods into blocks (cold, wet, hot)",
       "frame": "task",
-      "description": "Core step 6 of 24. Any one way does it: Pressed Goods (The Tolling Ring).",
+      "description": "No block of anything is packed by hand. Put nine in a basin under the press: crops and coal cold, powders with water in the basin, ingots and raw ore over a lit blaze burner.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:tolling_ring/press_goods",
-          "say": "Any way: Pressed Goods"
+          "say": "Pressed Goods"
         }
       ],
       "parent": "route_press"
@@ -2316,12 +2316,12 @@
       "icon": "tconstruct:tinkers_anvil",
       "title": "Work iron on an anvil",
       "frame": "task",
-      "description": "Core step 7 of 24. Any one way does it: The anvil (Smithing), Heat, shape, quench (Smithing).",
+      "description": "Hot-press iron blocks for an anvil and set it beside the forge. If you already have an anvil, heat a part, hammer it to shape and quench it.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_core:smithing/anvil|exile_core:smithing/quench",
-          "say": "Any way: The anvil / Heat, shape, quench"
+          "say": "Choose one: The anvil / Heat, shape, qu…"
         }
       ],
       "parent": "route_press"
@@ -2332,12 +2332,12 @@
       "icon": "tconstruct:smeltery_controller",
       "title": "The smeltery",
       "frame": "task",
-      "description": "Core step 8 of 24. Any one way does it: Smeltery (The Tolling Ring).",
+      "description": "Fire grout (clay, sand, gravel) into seared bricks, build a melter and heater, and cast a Smeltery Controller from molten copper. Wall it in seared bricks with a lava tank.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:tolling_ring/smeltery",
-          "say": "Any way: Smeltery"
+          "say": "Smeltery"
         }
       ],
       "parent": "route_fireclay",
@@ -2351,12 +2351,12 @@
       "icon": "tfmg:cast_iron_ingot",
       "title": "Cast iron",
       "frame": "task",
-      "description": "Core step 9 of 24. Any one way does it: Cast Iron (The Tolling Ring).",
+      "description": "Pour 90 mB of molten iron from the smeltery onto coal or charcoal on a Casting Table. Stoves and coke ovens need cast iron.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:tolling_ring/coke",
-          "say": "Any way: Cast Iron"
+          "say": "Cast Iron"
         }
       ],
       "parent": "route_smeltery",
@@ -2371,12 +2371,12 @@
       "icon": "tconstruct:pickaxe",
       "title": "Assemble an iron harvesting tool",
       "frame": "task",
-      "description": "Core step 10 of 24. Any one way does it: Iron at the Anvil (The Tolling Ring).",
+      "description": "Cast or forge an iron head. Lay it with a handle and binding on a stump or anvil and strike the joint. A pick or hand axe counts.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:tolling_ring/iron_tool",
-          "say": "Any way: Iron at the Anvil"
+          "say": "Iron at the Anvil"
         }
       ],
       "parent": "route_smeltery",
@@ -2390,12 +2390,12 @@
       "icon": "create:brass_ingot",
       "title": "Brass",
       "frame": "challenge",
-      "description": "Core step 11 of 24. Any one way does it: Brass (The Tolling Ring).",
+      "description": "A Blaze Burner is 4 iron sheets round a campfire at the Workbench, then a pressed coal block; feed it coal. Set a Mechanical Mixer over a basin on it: 2 copper and 1 zinc make 3 brass. Zinc ore lies at y -16 to 64.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:tolling_ring/brass",
-          "say": "Any way: Brass"
+          "say": "Brass"
         }
       ],
       "parent": "route_zinc",
@@ -2409,12 +2409,12 @@
       "icon": "createaddition:copper_wire",
       "title": "Copper wire",
       "frame": "task",
-      "description": "Core step 12 of 24. Any one way does it: Copper Wire (The Tolling Ring).",
+      "description": "Build a rolling mill from iron sheets, shafts, andesite alloy and a casing. Connect shaft power. Press copper into sheets and roll each sheet into two copper wire.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:tolling_ring/wire",
-          "say": "Any way: Copper Wire"
+          "say": "Copper Wire"
         }
       ],
       "parent": "route_brass"
@@ -2425,12 +2425,12 @@
       "icon": "create:mechanical_pump",
       "title": "Pipes and tanks",
       "frame": "task",
-      "description": "Core step 13 of 24. Any one way does it: Pipes and Tanks (The Tolling Ring).",
+      "description": "Fluid pipes (copper sheets and an ingot), a Mechanical Pump (a cogwheel on a pipe) and a Fluid Tank (copper sheets round a barrel) move and hold liquids.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:tolling_ring/pipes",
-          "say": "Any way: Pipes and Tanks"
+          "say": "Pipes and Tanks"
         }
       ],
       "parent": "route_cast_iron",
@@ -2444,12 +2444,12 @@
       "icon": "create:encased_fan",
       "title": "Encased fan: wash and bulk-smelt",
       "frame": "task",
-      "description": "Core step 14 of 24. Any one way does it: Encased Fan (The Tolling Ring).",
+      "description": "A shaft, an andesite casing and a propeller. Blowing through water it washes ore; through fire it smokes food; through lava it smelts.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:tolling_ring/fan",
-          "say": "Any way: Encased Fan"
+          "say": "Encased Fan"
         }
       ],
       "parent": "route_press"
@@ -2460,12 +2460,12 @@
       "icon": "astikorcartsredux:oak_supply_cart",
       "title": "Build a supply cart or a horse crank",
       "frame": "task",
-      "description": "Core step 15 of 24. Any one way does it: Supply Cart (The Tolling Ring), Horsepower (The Tolling Ring).",
+      "description": "Make two wheels by surrounding planks with sticks and build a supply cart, or place a horse crank and leash a horse to it for shaft power.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:tolling_ring/cart|exile_frontier:tolling_ring/horse_crank",
-          "say": "Any way: Supply Cart / Horsepower"
+          "say": "Choose one: Supply Cart / Horsepower"
         }
       ],
       "parent": "route_anvil"
@@ -2476,12 +2476,12 @@
       "icon": "exile_commons:garnet_bead",
       "title": "Trade in town",
       "frame": "task",
-      "description": "Core step 16 of 24. Any one way does it: Market Day (The Tolling Ring), Beads (The Commons).",
+      "description": "Trade with a shopkeeper in town. A trade with a townsperson also counts if you collect a garnet bead. Save beads for your next purchase.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:tolling_ring/market|exile_commons:commons/town",
-          "say": "Any way: Market Day / Beads"
+          "say": "Choose one: Market Day / Beads"
         }
       ],
       "parent": "route_road"
@@ -2492,12 +2492,12 @@
       "icon": "minecraft:rail",
       "title": "Enter a mine or dungeon, or recover a pottery sherd",
       "frame": "task",
-      "description": "Core step 17 of 24. Any one way does it: Underground (The Tolling Ring), Brushed Clean (The Tolling Ring).",
+      "description": "Explore a mineshaft or a dungeon. For a quieter route, make a brush from copper, a feather and a stick, then brush suspicious sand or gravel for a pottery sherd.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:tolling_ring/delve|exile_frontier:tolling_ring/brush",
-          "say": "Any way: Underground / Brushed Clean"
+          "say": "Choose one: Underground / Brushed Clean"
         }
       ],
       "parent": "route_iron_tool"
@@ -2508,12 +2508,12 @@
       "icon": "tconstruct:sword",
       "title": "Arm yourself: a gun or an iron blade",
       "frame": "task",
-      "description": "Core step 18 of 24. Any one way does it: An Iron Edge (The Tolling Ring), Powder and Shot (The Tolling Ring), A flintlock (Gunsmithing).",
+      "description": "Fit an iron blade to a melee weapon at the anvil, or assemble a flintlock or musket from a barrel, lock and stock. Put copper over gunpowder for bullets.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:tolling_ring/iron_blade|exile_frontier:tolling_ring/first_gun|exile_core:gunsmithing/flintlock",
-          "say": "Any way: An Iron Edge / Powder and Shot…"
+          "say": "Choose one: An Iron Edge / Powder and S…"
         }
       ],
       "parent": "route_anvil",
@@ -2527,12 +2527,12 @@
       "icon": "apotheosis:gem",
       "title": "Set a gem in a socket",
       "frame": "task",
-      "description": "Core step 19 of 24. Any one way does it: A Gem in a Socket (The Tolling Ring), Set in a socket (Gemcutting).",
+      "description": "Clamp gear with an empty socket in the gunsmith’s vise. Fit a gem to the socket and strike it with a hammer.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:tolling_ring/socket|exile_core:gemcutting/socket",
-          "say": "Any way: A Gem in a Socket / Set in a s…"
+          "say": "Choose one: A Gem in a Socket / Set in…"
         }
       ],
       "parent": "route_delve",
@@ -2546,12 +2546,12 @@
       "icon": "exile_core:draught",
       "title": "Brew a draught or make a flask",
       "frame": "task",
-      "description": "Core step 20 of 24. Any one way does it: Something in the Pot (The Tolling Ring), The flask (Alchemy).",
+      "description": "Fill a fired clay cauldron over a campfire with water. Brew a new draught with herbs, or bottle a brew in a flask to carry several drinks.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:tolling_ring/brew|exile_core:alchemy/flask",
-          "say": "Any way: Something in the Pot / The fla…"
+          "say": "Choose one: Something in the Pot / The…"
         }
       ],
       "parent": "route_market"
@@ -2562,12 +2562,12 @@
       "icon": "exile_core:survey_chain",
       "title": "Survey the ground",
       "frame": "task",
-      "description": "Core step 21 of 24. Any one way does it: Surveying (The Tolling Ring).",
+      "description": "8 iron nuggets round a brass nugget make a Survey Chain; a glass pane, 3 brass ingots and an iron nugget make a Brass Compass. Both measure out land.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:tolling_ring/survey",
-          "say": "Any way: Surveying"
+          "say": "Surveying"
         }
       ],
       "parent": "route_brass"
@@ -2578,12 +2578,12 @@
       "icon": "minecraft:amethyst_shard",
       "title": "Find an amethyst shard",
       "frame": "task",
-      "description": "Core step 22 of 24. Any one way does it: A Shard That Hums (Landfall).",
+      "description": "Amethyst shards turn up in cold camp packs and in geodes underground. Keep one: the tuning fork that calls the Tolling Ring needs it.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_core:landfall/hum",
-          "say": "Any way: A Shard That Hums"
+          "say": "A Shard That Hums"
         }
       ],
       "parent": "route_delve"
@@ -2594,12 +2594,12 @@
       "icon": "exile_frontier:cracked_tuning_fork",
       "title": "Make the Cracked Tuning Fork",
       "frame": "task",
-      "description": "Core step 23 of 24. Any one way does it: The Tuning Fork (The Tolling Ring).",
+      "description": "On the inlaid stump put copper in both upper corners and both middle sides, brass in the centre and amethyst below. Complete the listed milestones by any route.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:tolling_ring/night_bells",
-          "say": "Any way: The Tuning Fork"
+          "say": "The Tuning Fork"
         }
       ],
       "parent": "route_brass",
@@ -2613,12 +2613,12 @@
       "icon": "exile_frontier:bell_shard",
       "title": "The Tolling Ring falls",
       "frame": "challenge",
-      "description": "Core step 24 of 24. Any one way does it: The Ring Falls (The Tolling Ring).",
+      "description": "At night under open sky, use the fork. The Ring appears overhead: jump each toll, and when 4 bells break off, kill them first. Friends within 48 blocks share the kill.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:tolling_ring/ring_falls",
-          "say": "Any way: The Ring Falls"
+          "say": "The Ring Falls"
         }
       ],
       "parent": "route_fork",

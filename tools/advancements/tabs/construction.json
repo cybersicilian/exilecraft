@@ -123,7 +123,7 @@
       "parent": "trade_room",
       "icon": "exile_core:oak_chest",
       "title": "Carried whole",
-      "description": "At Construction 20 you can lift a full chest or a skill station and carry it whole to its new place.",
+      "description": "Reach Construction 20. Build and furnish rooms until you learn to lift a full chest or skill station. Carry it to its new place without emptying it.",
       "criteria": [
         {
           "kind": "skill",
@@ -223,7 +223,7 @@
       "parent": "lift",
       "icon": "create:andesite_casing",
       "title": "Machines carried",
-      "description": "At Construction 40 you can lift a machine and carry it whole.",
+      "description": "Reach Construction 40. Practice construction after learning to move full chests. The next lifting technique lets you move an entire machine.",
       "criteria": [
         {
           "kind": "skill",
@@ -238,7 +238,7 @@
       "frame": "challenge",
       "icon": "minecraft:oak_sign",
       "title": "Signed",
-      "description": "Construction 99: sign a room you built. Visitors see its name, its style and its maker.",
+      "description": "Reach Construction 99. Master construction by finishing rooms. Sign a room you built so visitors can see its name, style and maker.",
       "criteria": [
         {
           "kind": "skill",

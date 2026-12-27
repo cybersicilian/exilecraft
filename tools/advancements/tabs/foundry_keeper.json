@@ -788,12 +788,12 @@
       "icon": "exile_frontier:gearwork_heart",
       "title": "The Gearwork Heart",
       "frame": "task",
-      "description": "Core step 1 of 21. Any one way does it: The Gearwork Heart (The Foundry Keeper).",
+      "description": "The Mossback Engine drops it. Pick it up where the Engine fell.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:foundry_keeper/gearwork_heart",
-          "say": "Any way: The Gearwork Heart"
+          "say": "The Gearwork Heart"
         }
       ],
       "exists": [
@@ -806,12 +806,12 @@
       "icon": "alloyed:steel_ingot",
       "title": "Steel",
       "frame": "task",
-      "description": "Core step 2 of 21. Any one way does it: Steel (The Foundry Keeper), Steel (Smithing).",
+      "description": "Smelt iron with coal coke in a brick blast furnace and take a steel ingot. A steel pick can break the obsidian you’ll need next.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:foundry_keeper/steel|exile_core:smithing/steel",
-          "say": "Any way: Steel / Steel"
+          "say": "Choose one: Steel / Steel"
         }
       ],
       "after": [
@@ -825,12 +825,12 @@
       "icon": "tconstruct:foundry_controller",
       "title": "A hotter forge",
       "frame": "task",
-      "description": "Core step 3 of 21. Any one way does it: The foundry (Smithing).",
+      "description": "Build a foundry of scorched brick: it melts ore with a byproduct and runs hotter than the smeltery.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_core:smithing/foundry",
-          "say": "Any way: The foundry"
+          "say": "The foundry"
         }
       ],
       "parent": "route_steel"
@@ -841,12 +841,12 @@
       "icon": "minecraft:diamond_block",
       "title": "Superheat the press for gem blocks",
       "frame": "task",
-      "description": "Core step 4 of 21. Any one way does it: Superheated Press (The Foundry Keeper).",
+      "description": "Gems and crystals sinter into a block only on a superheated basin: feed the blaze burner under it a blaze cake, then press nine diamonds or emeralds.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:foundry_keeper/superheat_press",
-          "say": "Any way: Superheated Press"
+          "say": "Superheated Press"
         }
       ],
       "parent": "route_forge"
@@ -857,12 +857,12 @@
       "icon": "minecraft:obsidian",
       "title": "Obsidian",
       "frame": "task",
-      "description": "Core step 5 of 21. Any one way does it: Black glass (The Foundry Keeper).",
+      "description": "Pour lava onto water for obsidian, and mine it with a steel pickaxe: iron skates off. Gather 4.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:foundry_keeper/obsidian",
-          "say": "Any way: Black glass"
+          "say": "Black glass"
         }
       ],
       "parent": "route_steel"
@@ -873,12 +873,12 @@
       "icon": "exile_core:hardened_conduit_facade",
       "title": "Walls that stand",
       "frame": "task",
-      "description": "Core step 6 of 21. Any one way does it: Walls that stand (The Foundry Keeper).",
+      "description": "Work obsidian dust into a conduit facade for a Hardened Conduit Facade. It wears any block's look and stands up to blasts.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:foundry_keeper/blast_proof",
-          "say": "Any way: Walls that stand"
+          "say": "Walls that stand"
         }
       ],
       "parent": "route_obsidian",
@@ -892,12 +892,12 @@
       "icon": "create:packager",
       "title": "Packager",
       "frame": "task",
-      "description": "Core step 7 of 21. Any one way does it: Boxed and labelled (The Foundry Keeper).",
+      "description": "Place a Packager on a chest or vault and have it box items from it into a package with an address on the label.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:foundry_keeper/packager",
-          "say": "Any way: Boxed and labelled"
+          "say": "Boxed and labelled"
         }
       ],
       "after": [
@@ -910,12 +910,12 @@
       "icon": "create:package_frogport",
       "title": "Parcel post",
       "frame": "challenge",
-      "description": "Core step 8 of 21. Any one way does it: Parcel post (The Foundry Keeper).",
+      "description": "Place a Package Frogport on a chain conveyor. Packages sent to its address ride the chain and it catches them.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:foundry_keeper/frogport",
-          "say": "Any way: Parcel post"
+          "say": "Parcel post"
         }
       ],
       "parent": "route_packager"
@@ -926,12 +926,12 @@
       "icon": "create:stock_ticker",
       "title": "Stock ticker",
       "frame": "task",
-      "description": "Core step 9 of 21. Any one way does it: What the base is short of (The Foundry Keeper).",
+      "description": "Place a Stock Ticker on the package network. It knows what every packager can reach: order from it and the boxes are sent.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:foundry_keeper/stock_ticker",
-          "say": "Any way: What the base is short of"
+          "say": "What the base is short of"
         }
       ],
       "parent": "route_frogport",
@@ -945,12 +945,12 @@
       "icon": "light_bulb_addon_create_crafts_and__addions:pylon_top",
       "title": "High voltage",
       "frame": "task",
-      "description": "Core step 10 of 21. Any one way does it: High voltage (The Foundry Keeper), Substations (Engineering).",
+      "description": "Place a transformer to step up voltage before a long wire run. Put a pylon foot under the line to complete the overhead route as well.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:foundry_keeper/pylons|exile_core:engineering/transformer",
-          "say": "Any way: High voltage / Substations"
+          "say": "Choose one: High voltage / Substations"
         }
       ],
       "parent": "route_steel",
@@ -964,12 +964,12 @@
       "icon": "computercraft:turtle_normal",
       "title": "A program on legs",
       "frame": "task",
-      "description": "Core step 11 of 21. Any one way does it: A program on legs (The Foundry Keeper).",
+      "description": "Make a Turtle (a computer in a steel body with a chest) and place it. Programmed, it walks, digs, carries and sets blocks.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:foundry_keeper/turtle",
-          "say": "Any way: A program on legs"
+          "say": "A program on legs"
         }
       ],
       "after": [
@@ -982,12 +982,12 @@
       "icon": "create_jetpack:jetpack",
       "title": "Leave the ground",
       "frame": "task",
-      "description": "Core step 12 of 21. Any one way does it: A hover pack (The Foundry Keeper), Hot air (The Foundry Keeper).",
+      "description": "Fit a propeller to a steel tank of compressed air for a jetpack, or seal an envelope above an adjustable burner and fill it with hot air.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:foundry_keeper/hover_pack|exile_frontier:foundry_keeper/balloon",
-          "say": "Any way: A hover pack / Hot air"
+          "say": "Choose one: A hover pack / Hot air"
         }
       ],
       "parent": "route_steel",
@@ -1001,12 +1001,12 @@
       "icon": "ars_nouveau:enchanting_apparatus",
       "title": "Enchanting apparatus",
       "frame": "task",
-      "description": "Core step 13 of 21. Any one way does it: Around a core (The Foundry Keeper), The apparatus (Glyphcraft).",
+      "description": "Place an Enchanting Apparatus on an Arcane Core. Surround it with up to eight pedestals to supply the ingredients for an enchantment.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:foundry_keeper/apparatus|exile_core:glyphcraft/apparatus",
-          "say": "Any way: Around a core / The apparatus"
+          "say": "Choose one: Around a core / The apparat…"
         }
       ],
       "after": [
@@ -1019,12 +1019,12 @@
       "icon": "botania:manasteel_ingot",
       "title": "Manasteel",
       "frame": "task",
-      "description": "Core step 14 of 21. Any one way does it: Manasteel (The Foundry Keeper), Runes (Botany).",
+      "description": "Drop a steel ingot into a full mana pool and collect the manasteel. Make a rune on a Runic Altar as well to complete the Botany route.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:foundry_keeper/manasteel|exile_core:botany/runes",
-          "say": "Any way: Manasteel / Runes"
+          "say": "Choose one: Manasteel / Runes"
         }
       ],
       "parent": "route_apparatus"
@@ -1035,12 +1035,12 @@
       "icon": "create_enchantment_industry:blaze_enchanter",
       "title": "Blaze enchanter",
       "frame": "task",
-      "description": "Core step 15 of 21. Any one way does it: The Blaze Enchanter (The Library).",
+      "description": "Place a Blaze Enchanter: a caged blaze fed Liquid Resonance enchants from a page, faster than you can.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_core:library/blaze_enchanter",
-          "say": "Any way: The Blaze Enchanter"
+          "say": "The Blaze Enchanter"
         }
       ],
       "after": [
@@ -1053,12 +1053,12 @@
       "icon": "cgs:gatling",
       "title": "A gatling",
       "frame": "task",
-      "description": "Core step 16 of 21. Any one way does it: Many barrels (Gunsmithing).",
+      "description": "The gatling and the arquebus each have their own plan at the assembly bench.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_core:gunsmithing/gatling",
-          "say": "Any way: Many barrels"
+          "say": "Many barrels"
         }
       ],
       "parent": "route_steel"
@@ -1069,12 +1069,12 @@
       "icon": "tconstruct:plate_chestplate",
       "title": "A full steel armour set",
       "frame": "task",
-      "description": "Core step 17 of 21. Any one way does it: Steel Plate (The Foundry Keeper).",
+      "description": "Cast steel plating and maille and assemble a full set of plate armour on the crafting stump: helmet, chestplate, leggings and boots.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:foundry_keeper/steel_plate",
-          "say": "Any way: Steel Plate"
+          "say": "Steel Plate"
         }
       ],
       "parent": "route_forge"
@@ -1085,12 +1085,12 @@
       "icon": "exile_frontier:foundry_bricks",
       "title": "Find the Sunken Foundry",
       "frame": "task",
-      "description": "Core step 18 of 21. Any one way does it: The Sunken Foundry (The Foundry Keeper).",
+      "description": "The stair in the Wake Hall goes down into the Foundry the order sank. The Archive is its first hall; the Keeper's Hall lies below it.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:foundry_keeper/foundry",
-          "say": "Any way: The Sunken Foundry"
+          "say": "The Sunken Foundry"
         }
       ],
       "parent": "route_armour"
@@ -1101,12 +1101,12 @@
       "icon": "exile_frontier:chiseled_foundry_stone",
       "title": "The sealed stair",
       "frame": "task",
-      "description": "Core step 19 of 21. Any one way does it: The sealed stair (The Foundry Keeper).",
+      "description": "Take the stair under the Wake Hall down into the Foundry until a door won't open: a cast lock wants a Cast Key, and the Descent gate stays shut until the Keeper falls.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:foundry_keeper/sealed_door",
-          "say": "Any way: The sealed stair"
+          "say": "The sealed stair"
         }
       ],
       "parent": "route_foundry"
@@ -1117,12 +1117,12 @@
       "icon": "exile_frontier:keepers_crucible",
       "title": "Call the Keeper",
       "frame": "task",
-      "description": "Core step 20 of 21. Any one way does it: The Keeper Wakes (The Foundry Keeper).",
+      "description": "At night, talk to the Archivist bound in the Archive. The Keeper wakes at its bench in the hall below. By day he will not call it.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:foundry_keeper/keeper_call",
-          "say": "Any way: The Keeper Wakes"
+          "say": "The Keeper Wakes"
         }
       ],
       "parent": "route_stair"
@@ -1133,12 +1133,12 @@
       "icon": "exile_frontier:keepers_crucible",
       "title": "The Foundry Keeper falls",
       "frame": "challenge",
-      "description": "Core step 21 of 21. Any one way does it: The Keeper (The Foundry Keeper).",
+      "description": "At night, talk to the bound Archivist in the Foundry's Archive and the Keeper wakes at its bench in the Keeper's Hall. Pull a sluice chain when it glows white. Kill it.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:foundry_keeper/keeper",
-          "say": "Any way: The Keeper"
+          "say": "The Keeper"
         }
       ],
       "parent": "route_call",

@@ -100,7 +100,7 @@
       "flags": [
         "steam"
       ],
-      "parent": "precision",
+      "parent": "boiler",
       "required": true
     },
     "arm": {
@@ -171,7 +171,7 @@
           "say": "A silver ingot"
         }
       ],
-      "parent": "bellbronze",
+      "parent": "cupel",
       "required": false
     },
     "haunt_lantern": {
@@ -191,7 +191,7 @@
     },
     "cupel": {
       "pillar": "make",
-      "parent": "grey_metals",
+      "parent": "bellbronze",
       "required": false,
       "icon": "exile_core:cupel_hearth",
       "title": "Cupel Hearth",
@@ -397,7 +397,7 @@
       "required": false,
       "icon": "farmersdelight:roast_chicken_block",
       "title": "A Feast",
-      "description": "Make a feast at the Prep Table (Cooking 15), such as Roast Chicken, or a Stuffed Pumpkin in the Cooking Pot, and set it down for everyone to share.",
+      "description": "Prepare roast chicken at the prep table or cook a stuffed pumpkin in a cooking pot. Set the feast down so everyone can share it.",
       "criteria": [
         {
           "kind": "hint",
@@ -435,6 +435,9 @@
           "match": "chemlib:mercury",
           "say": "Mercury"
         }
+      ],
+      "after": [
+        "route_crush"
       ]
     },
     "tome": {
@@ -956,7 +959,7 @@
       "required": false,
       "frame": "challenge",
       "title": "Shift Change",
-      "description": "Reach Engineering 15 and set the factory time. Fit a clockwork bearing for the hands, a cuckoo clock indoors and a desk bell for the shift change.",
+      "description": "Reach Engineering 15. Fit a clockwork bearing to drive the factory clock hands. Set a cuckoo clock indoors and a desk bell for the shift change.",
       "icon": "create:clockwork_bearing",
       "criteria": [
         {
@@ -1225,7 +1228,7 @@
       "required": false,
       "frame": "challenge",
       "title": "Three Matched Gears",
-      "description": "Reach Engineering 10. At the Workbench surround each rod with four sheets of the same metal. Make a lead gear, a silver gear and a gold gear.",
+      "description": "Reach Engineering 10. At the workbench, surround a metal rod with four sheets of the same metal. Make one gear each from lead, silver and gold.",
       "icon": "exile_core:lead_gear",
       "criteria": [
         {
@@ -1551,7 +1554,7 @@
       "required": false,
       "frame": "goal",
       "title": "Beyond the Skylight",
-      "description": "At Fishing 10 take your rod below the skylight. Find a dark pool and hook a glowfish and a cave eel.",
+      "description": "Reach Fishing 10. Take a rod underground below the reach of daylight. Fish a dark pool for a glowfish and a cave eel.",
       "icon": "tide:glowfish",
       "criteria": [
         {
@@ -1614,7 +1617,7 @@
       "required": false,
       "frame": "challenge",
       "title": "The Cave Catch Book",
-      "description": "Finish the underground survey by landing an iron tetra, an echo snapper and a cave anglerfish. Raise Fishing to 15 as you fill the book.",
+      "description": "Reach Fishing 15. Finish the underground survey by landing an iron tetra, an echo snapper and a cave anglerfish. Fish different pools to fill the gaps.",
       "icon": "tide:iron_tetra",
       "criteria": [
         {
@@ -1779,7 +1782,7 @@
       "required": false,
       "frame": "challenge",
       "title": "Last Sitting",
-      "description": "Reach Cooking 15. Sample the savory bun, the fish stir-fry and the sweet bun during service. Spread the tasting across several meals.",
+      "description": "Reach Cooking 15. Taste the savory bun, fish stir-fry and sweet bun during service. Spread the tasting across several meals as you get hungry.",
       "icon": "wok_and_bowl:savory_bun",
       "criteria": [
         {
@@ -2002,7 +2005,7 @@
       "required": false,
       "frame": "goal",
       "title": "The Field Apothecary",
-      "description": "Reach Alchemy 10, brew three distinct effects and prepare a flask at the cauldron. Keep a mortar and pestle for fresh herbs.",
+      "description": "Reach Alchemy 10. Grind fresh herbs with a mortar and pestle, discover three distinct effects at the cauldron and fill a flask for the patrol.",
       "icon": "exile_core:flask",
       "criteria": [
         {
@@ -2137,12 +2140,12 @@
       "icon": "exile_frontier:bellbronze_ingot",
       "title": "Bellbronze and the Tuned Core",
       "frame": "task",
-      "description": "Core step 1 of 26. Any one way does it: Bellbronze (Shards and Steam).",
+      "description": "The Tolling Ring drops 6-12 Bellbronze Ingots, and every fighter gets a Tuned Core. Pick them up where it fell.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:shards_and_steam/bellbronze",
-          "say": "Any way: Bellbronze"
+          "say": "Bellbronze"
         }
       ],
       "after": [
@@ -2155,12 +2158,12 @@
       "icon": "create:precision_mechanism",
       "title": "Precision mechanism",
       "frame": "task",
-      "description": "Core step 2 of 26. Any one way does it: Precision Mechanism (Shards and Steam).",
+      "description": "Gold ore lies at y 32 and below. Press gold ingots into sheets; on a depot, deployers add a cogwheel, a large cogwheel and an iron nugget, round and round. A deployer's tube is glass pane, copper wire, iron sheet.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:shards_and_steam/precision",
-          "say": "Any way: Precision Mechanism"
+          "say": "Precision Mechanism"
         }
       ],
       "parent": "route_bellbronze",
@@ -2174,12 +2177,12 @@
       "icon": "exile_core:cupel_hearth",
       "title": "Set up a cupel hearth",
       "frame": "task",
-      "description": "Core step 3 of 26. Any one way does it: Cupel Hearth (Shards and Steam).",
+      "description": "Craft a hearth from four bricks, bone ash and an iron plate. Place it by a Chemist’s Bench with a lit fire. Cupel four lead ingots with bone ash for two silver nuggets.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:shards_and_steam/cupel",
-          "say": "Any way: Cupel Hearth"
+          "say": "Cupel Hearth"
         }
       ],
       "after": [
@@ -2192,12 +2195,12 @@
       "icon": "chemlib:lead_ingot",
       "title": "Lead and silver",
       "frame": "task",
-      "description": "Core step 4 of 26. Any one way does it: Lead and Silver (Shards and Steam).",
+      "description": "Mine lead in limestone or sandstone from Y −16 to 64. Cupel it with bone ash for silver, or seek silver in limestone or andesite from Y −48 to 40. Collect both ingots.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:shards_and_steam/grey_metals",
-          "say": "Any way: Lead and Silver"
+          "say": "Lead and Silver"
         }
       ],
       "parent": "route_cupel",
@@ -2211,12 +2214,12 @@
       "icon": "tconstruct:rose_gold_ingot",
       "title": "Make rose gold or slimesteel",
       "frame": "task",
-      "description": "Core step 5 of 26. Any one way does it: Alloys (Smithing).",
+      "description": "Melt two metals together in the smeltery: copper and gold make rose gold.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_core:smithing/alloys",
-          "say": "Any way: Alloys"
+          "say": "Alloys"
         }
       ],
       "parent": "route_cupel",
@@ -2230,12 +2233,12 @@
       "icon": "create:fluid_tank",
       "title": "A boiler with water and heat",
       "frame": "task",
-      "description": "Core step 6 of 26. Any one way does it: A Boiler (Shards and Steam).",
+      "description": "A Fluid Tank becomes a boiler with water pumped in and heat under it: a Blaze Burner, or a fire or lava below. Its gauge says what it lacks.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:shards_and_steam/boiler",
-          "say": "Any way: A Boiler"
+          "say": "A Boiler"
         }
       ],
       "after": [
@@ -2249,12 +2252,12 @@
       "icon": "create:fluid_tank",
       "title": "Steam engine",
       "frame": "challenge",
-      "description": "Core step 7 of 26. Any one way does it: Steam Engine (Shards and Steam).",
+      "description": "2 Steam Engines on one Fluid Tank boiler (2 lead ingots each). A boiler runs at its lowest of size, water and heat: two engines need more tanks, pumps feeding water and two Blaze Burners.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:shards_and_steam/steam",
-          "say": "Any way: Steam Engine"
+          "say": "Steam Engine"
         }
       ],
       "parent": "route_boiler",
@@ -2268,12 +2271,12 @@
       "icon": "create_connected:kinetic_battery",
       "title": "Kinetic battery",
       "frame": "task",
-      "description": "Core step 8 of 26. Any one way does it: Kinetic Battery (Shards and Steam).",
+      "description": "A precision mechanism, iron sheets, a brass casing, lead and a large cogwheel make 8. It stores turning when nothing uses it and gives it back later.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:shards_and_steam/battery",
-          "say": "Any way: Kinetic Battery"
+          "say": "Kinetic Battery"
         }
       ],
       "parent": "route_steam"
@@ -2284,12 +2287,12 @@
       "icon": "create:mechanical_arm",
       "title": "Mechanical arm",
       "frame": "task",
-      "description": "Core step 9 of 26. Any one way does it: Mechanical Arm (Shards and Steam).",
+      "description": "Make one at the Workbench from brass sheets and casings, an electron tube (glass pane, copper wire, iron sheet) and a precision mechanism. Click its pick-up and drop-off spots before placing it.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:shards_and_steam/arm",
-          "say": "Any way: Mechanical Arm"
+          "say": "Mechanical Arm"
         }
       ],
       "parent": "route_precision"
@@ -2300,12 +2303,12 @@
       "icon": "create:weighted_ejector",
       "title": "Weighted ejector",
       "frame": "task",
-      "description": "Core step 10 of 26. Any one way does it: Weighted Ejector (Shards and Steam).",
+      "description": "Make one at the Workbench (brass sheets, lead, depots, cogwheels). Click a target before placing it, and it throws whatever lands on it there, across gaps.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:shards_and_steam/ejector",
-          "say": "Any way: Weighted Ejector"
+          "say": "Weighted Ejector"
         }
       ],
       "parent": "route_arm"
@@ -2316,12 +2319,12 @@
       "icon": "create:mechanical_crafter",
       "title": "Mechanical crafter",
       "frame": "task",
-      "description": "Core step 11 of 26. Any one way does it: Mechanical crafters (Engineering).",
+      "description": "Make mechanical crafters at the workbench with electron tubes and brass casings. Place a crafter and connect shaft power. Build a grid of 21 to make a pair of crushing wheels.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_core:engineering/crafter",
-          "say": "Any way: Mechanical crafters"
+          "say": "Mechanical crafters"
         }
       ],
       "parent": "route_precision"
@@ -2332,12 +2335,12 @@
       "icon": "create:crushed_raw_iron",
       "title": "Crush ore for more metal",
       "frame": "task",
-      "description": "Core step 12 of 26. Any one way does it: Crushed Ore (The Tolling Ring).",
+      "description": "Drop raw iron between two crushing wheels turning toward each other and collect the crushed iron. Wash or smelt it for more metal.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:tolling_ring/crushing",
-          "say": "Any way: Crushed Ore"
+          "say": "Crushed Ore"
         }
       ],
       "parent": "route_crafter",
@@ -2351,12 +2354,12 @@
       "icon": "sophisticatedbackpacks:backpack",
       "title": "A backpack",
       "frame": "task",
-      "description": "Core step 13 of 26. Any one way does it: Backpack (Shards and Steam).",
+      "description": "String, leather, 2 iron ingots and a Tuned Core make a backpack: more room, with your hands free.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:shards_and_steam/backpack",
-          "say": "Any way: Backpack"
+          "say": "Backpack"
         }
       ],
       "after": [
@@ -2370,15 +2373,18 @@
       "icon": "chemlib:mercury",
       "title": "Quicksilver",
       "frame": "task",
-      "description": "Core step 14 of 26. Any one way does it: Quicksilver (Shards and Steam).",
+      "description": "Crush redstone ore with crushing wheels for mercury sulfide dust. Distil it in a Retort (copper ingot over pane, bottle, pane) set against your Chemist's Bench room, with a fire lit by it.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:shards_and_steam/quicksilver",
-          "say": "Any way: Quicksilver"
+          "say": "Quicksilver"
         }
       ],
-      "parent": "route_grey"
+      "parent": "route_crush",
+      "after": [
+        "route_grey"
+      ]
     },
     "route_tome": {
       "pillar": "magic",
@@ -2386,12 +2392,12 @@
       "icon": "irons_spellbooks:iron_spell_book",
       "title": "Ironbound tome",
       "frame": "task",
-      "description": "Core step 15 of 26. Any one way does it: Ironbound Tome (Shards and Steam), A tome (Spellcraft).",
+      "description": "Weave wool and arcane essence into Arcane Cloth. Heat common ink with silver in a mixer for Uncommon Ink. Bind both with paper, four leather and two gold ingots to make the iron spell book.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:shards_and_steam/tome|exile_core:spellcraft/tome",
-          "say": "Any way: Ironbound Tome / A tome"
+          "say": "Choose one: Ironbound Tome / A tome"
         }
       ],
       "parent": "route_mercury"
@@ -2402,12 +2408,12 @@
       "icon": "irons_spellbooks:frostward_ring",
       "title": "Ward ring",
       "frame": "task",
-      "description": "Core step 16 of 26. Any one way does it: Ward Ring (Shards and Steam).",
+      "description": "Make an Arcana Bench on an inlaid stump (book, candle over 3 planks over 2 logs). There, set a silver ingot with a spore blossom or flowering azalea for a Poisonward Ring, or a Permafrost Shard for Frostward.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:shards_and_steam/ward_ring",
-          "say": "Any way: Ward Ring"
+          "say": "Ward Ring"
         }
       ],
       "parent": "route_tome"
@@ -2418,12 +2424,12 @@
       "icon": "tconstruct:crossbow",
       "title": "A crossbow or revolver",
       "frame": "task",
-      "description": "Core step 17 of 26. Any one way does it: Crossbow (Shards and Steam), Six chambers (Gunsmithing).",
+      "description": "Whittle a limb and grip and cut a bowstring for a crossbow. If you prefer powder, use the assembly bench to make a revolver or blunderbuss.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:shards_and_steam/crossbow|exile_core:gunsmithing/revolver",
-          "say": "Any way: Crossbow / Six chambers"
+          "say": "Choose one: Crossbow / Six chambers"
         }
       ],
       "parent": "route_alloys",
@@ -2437,12 +2443,12 @@
       "icon": "quark:red_corundum_cluster",
       "title": "Find corundum or cut a gem",
       "frame": "task",
-      "description": "Core step 18 of 26. Any one way does it: Corundum (Gemcutting), Raising a cut (Gemcutting).",
+      "description": "Search between Y 0 and 48 for a corundum cluster, or place a lapidary wheel and collect gem dust as you work stones.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_core:gemcutting/corundum|exile_core:gemcutting/cutting",
-          "say": "Any way: Corundum / Raising a cut"
+          "say": "Choose one: Corundum / Raising a cut"
         }
       ],
       "after": [
@@ -2455,12 +2461,12 @@
       "icon": "alexscaves:cave_map",
       "title": "A cave biome map",
       "frame": "task",
-      "description": "Core step 19 of 26. Any one way does it: Cave Biome Map (Shards and Steam).",
+      "description": "Find an Underground Cabin near y 0 (mineshaft chests and cartographers sell maps). Solve a Cave Tablet at its Spelunkery Table, make the codex into a map, and follow it down.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:shards_and_steam/deep_map",
-          "say": "Any way: Cave Biome Map"
+          "say": "Cave Biome Map"
         }
       ],
       "after": [
@@ -2473,12 +2479,12 @@
       "icon": "alexscaves:amber_curiosity",
       "title": "Recover a cave curio or ride a Subterranodon",
       "frame": "task",
-      "description": "Core step 20 of 26. Any one way does it: Cave Biomes (Shards and Steam), Subterranodon (Shards and Steam).",
+      "description": "Enter a cave biome and bring back a curio such as amber. In the Primordial Caves you can instead hatch a Subterranodon egg, raise the animal and ride it.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:shards_and_steam/cave_biomes|exile_frontier:shards_and_steam/flight",
-          "say": "Any way: Cave Biomes / Subterranodon"
+          "say": "Choose one: Cave Biomes / Subterranodon"
         }
       ],
       "parent": "route_cave_map"
@@ -2489,12 +2495,12 @@
       "icon": "minecraft:heart_of_the_sea",
       "title": "Heart of the sea and a conduit",
       "frame": "task",
-      "description": "Core step 21 of 26. Any one way does it: Heart of the Sea (Shards and Steam).",
+      "description": "Treasure maps from shipwrecks and ocean ruins lead to buried chests that hold it. 8 nautilus shells and 4 silver plates round it make a Conduit; place it.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:shards_and_steam/heart_of_the_sea",
-          "say": "Any way: Heart of the Sea"
+          "say": "Heart of the Sea"
         }
       ],
       "parent": "route_cave"
@@ -2505,12 +2511,12 @@
       "icon": "farmersdelight:roast_chicken_block",
       "title": "Share a feast or secure an outpost deed",
       "frame": "task",
-      "description": "Core step 22 of 26. Any one way does it: A Feast (Shards and Steam), Outpost Deed (Shards and Steam).",
+      "description": "Set out a feast such as roast chicken or stuffed pumpkin. To found an outpost instead, surround an ink sac with four sheets of paper for a deed.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:shards_and_steam/feast|exile_frontier:shards_and_steam/deed",
-          "say": "Any way: A Feast / Outpost Deed"
+          "say": "Choose one: A Feast / Outpost Deed"
         }
       ],
       "after": [
@@ -2523,12 +2529,12 @@
       "icon": "minecraft:bell",
       "title": "Hold the line",
       "frame": "task",
-      "description": "Core step 23 of 26. Any one way does it: Held the Line (Shards and Steam).",
+      "description": "Win a village raid, or stay in a town through all four waves of a Hollowed Muster. Since the Ring fell, a Muster can come to any town.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:shards_and_steam/raid",
-          "say": "Any way: Held the Line"
+          "say": "Held the Line"
         }
       ],
       "parent": "route_ranged"
@@ -2539,12 +2545,12 @@
       "icon": "exile_frontier:sour_turf",
       "title": "Find the Dissonance",
       "frame": "task",
-      "description": "Core step 24 of 26. Any one way does it: The Dissonance (Shards and Steam).",
+      "description": "In the Settling, find the violet country where the ground has gone sour. It creeps into the soil and stone it touches; water, an air gap, bellbronze edging or a planted chime lily stops it; a Harmonizer tunes it back.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:shards_and_steam/dissonance",
-          "say": "Any way: The Dissonance"
+          "say": "The Dissonance"
         }
       ],
       "exists": [
@@ -2560,12 +2566,12 @@
       "icon": "exile_frontier:discord_heart",
       "title": "Hold a Discord Heart or share the Matriarch kill",
       "frame": "task",
-      "description": "Core step 25 of 26. Any one way does it: Discord Hearts (Shards and Steam).",
+      "description": "Follow the chimes. The third natural Heart broken across the world calls the Matriarch. Hold a Heart or share her kill. Replanted Hearts do not advance the count.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:shards_and_steam/discord_hearts",
-          "say": "Any way: Discord Hearts"
+          "say": "Discord Hearts"
         }
       ],
       "exists": [
@@ -2581,12 +2587,12 @@
       "icon": "exile_frontier:splinter_core",
       "title": "The Splinter Matriarch falls",
       "frame": "challenge",
-      "description": "Core step 26 of 26. Any one way does it: The Splinter Matriarch (Shards and Steam).",
+      "description": "Gather before the third natural Heart breaks anywhere in the world. Snap the pegs supporting her web and attack as she falls.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:shards_and_steam/matriarch",
-          "say": "Any way: The Splinter Matriarch"
+          "say": "The Splinter Matriarch"
         }
       ],
       "exists": [

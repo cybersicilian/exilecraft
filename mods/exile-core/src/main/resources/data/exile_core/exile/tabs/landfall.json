@@ -122,6 +122,8 @@
     "exile_core:landfall/mill_loft",
     "exile_core:landfall/mill_loaf",
     "exile_core:landfall/mill_loading",
+    "exile_core:landfall/mill_sails",
+    "exile_core:landfall/mill_bearing",
     "exile_core:landfall/mill_coop"
   ],
   "required": [

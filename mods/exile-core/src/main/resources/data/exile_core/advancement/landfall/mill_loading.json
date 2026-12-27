@@ -5,7 +5,7 @@
       "modid": "create"
     }
   ],
-  "parent": "exile_core:landfall/mill_loaf",
+  "parent": "exile_core:landfall/depot",
   "display": {
     "icon": {
       "id": "create:andesite_tunnel"
@@ -42,7 +42,7 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_core:landfall/mill_loaf"
+          "exile_core:landfall/depot"
         ],
         "any": false
       }

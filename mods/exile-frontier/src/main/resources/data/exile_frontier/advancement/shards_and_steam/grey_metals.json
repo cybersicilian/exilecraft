@@ -5,7 +5,7 @@
       "modid": "chemlib"
     }
   ],
-  "parent": "exile_frontier:shards_and_steam/bellbronze",
+  "parent": "exile_frontier:shards_and_steam/cupel",
   "display": {
     "icon": {
       "id": "chemlib:lead_ingot"

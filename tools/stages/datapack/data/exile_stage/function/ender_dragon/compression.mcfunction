@@ -19,5 +19,5 @@ advancement grant @s only exile_frontier:ender_dragon/root
 advancement grant @s until exile_frontier:ender_dragon/bulk_cell
 exile trial skill all 55
 give @s minecraft:nether_star 1
-give @s megacells:bulk_item_cell 1
+give @s ae2:item_storage_cell_4k 1
 tellraw @s [{"text":"Staged: ","color":"gold"},{"text":"Ingot or Block, as Asked"}]

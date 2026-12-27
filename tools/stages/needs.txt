@@ -69,7 +69,7 @@ crafter: precision
 # burner and mixer in a loop ("Fix the brass lock").
 crush: crafter 1:wire
 backpack: 1:anvil 0:leather
-mercury: grey
+mercury: crush grey
 tome: mercury
 ward: tome
 ranged: 1:arms alloys
@@ -276,7 +276,7 @@ tyrant: reach_current
 reach_light: stabilizer
 choir: reach_light
 residents: escapement wyrm tyrant choir
-prismium: escapement wyrm tyrant choir
+prismium: coil reach_light
 lens: prismium
 chargers: frame coil lens
 fire: chargers

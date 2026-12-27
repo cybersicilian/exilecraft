@@ -43,7 +43,7 @@
       "parent": "copper",
       "icon": "minecraft:iron_ore",
       "title": "Vein sense",
-      "description": "At Mining 20 ore glints within 4 blocks of you, even through stone.",
+      "description": "Reach Mining 20. Mine ore to learn the glint of a nearby vein. Once trained, you can spot ore through four blocks of stone.",
       "criteria": [
         {
           "kind": "skill",
@@ -211,7 +211,7 @@
       ],
       "icon": "satiscraftory:resource_scanner",
       "title": "How much is down there",
-      "description": "At Mining 45 the resource scanner reads a vein's size as well as its ore.",
+      "description": "Reach Mining 45. Carry a resource scanner while you prospect. With enough mining practice it reports both the ore and the size of the vein.",
       "criteria": [
         {
           "kind": "have",
@@ -286,7 +286,7 @@
       "frame": "challenge",
       "icon": "tconstruct:pickaxe",
       "title": "Stoneheart",
-      "description": "Mining 99: Ultimine breaks 64 blocks at once, and ore never shatters.",
+      "description": "Reach Mining 99. Master mining by working ore veins. At mastery, ore stops shattering and Ultimine can break 64 blocks at once.",
       "criteria": [
         {
           "kind": "skill",

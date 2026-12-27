@@ -133,6 +133,7 @@ def write_site(data: dict, tex: dict[str, bytes], quads: dict[str, list], art: d
         if p["s"] in RESERVED:
             p["s"] += "-page"
     specs = {icons.key(x["sp"]): x["sp"] for x in data["pages"] + list(data["items"].values()) if x.get("sp")}
+    specs.update((icons.key(sp), sp) for sp in data.get("adv_icons", {}).values())
     names = render_icons(list(specs.values()), tex, quads, out)
     site = Site(data, lambda sp: names.get(icons.key(sp)) if sp else None, extra)
     get_art = _art(art, out)

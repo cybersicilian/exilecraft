@@ -1,14 +1,8 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:item_exists",
-      "item": "exile_core:route_10_rifts_pending"
-    }
-  ],
   "parent": "exile_frontier:hollow_star/route_cannon",
   "display": {
     "icon": {
-      "id": "minecraft:map"
+      "id": "minecraft:iron_block"
     },
     "title": {
       "translate": "exile_frontier.adv.hollow_star.route_rifts"
@@ -26,7 +20,7 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:hollow_star/root"
+          "exile_frontier:hollow_star/rift_frame"
         ],
         "any": false
       }
@@ -39,15 +33,6 @@
         ],
         "any": false
       }
-    },
-    "after:exile_frontier:hollow_star/root": {
-      "trigger": "exile_core:earned",
-      "conditions": {
-        "advancements": [
-          "exile_frontier:hollow_star/root"
-        ],
-        "any": false
-      }
     }
   },
   "requirements": [
@@ -56,9 +41,6 @@
     ],
     [
       "after"
-    ],
-    [
-      "after:exile_frontier:hollow_star/root"
     ]
   ]
 }

@@ -150,7 +150,7 @@
       ],
       "icon": "alloyed:steel_ingot",
       "title": "Steel",
-      "description": "Steel comes from the blast furnace. At Smithing 20 the anvil works ring 4 parts, and steel is their metal.",
+      "description": "Reach Smithing 20. Smelt iron with coke in a brick blast furnace. Take the steel ingot and train at the anvil to work it into stronger parts.",
       "criteria": [
         {
           "kind": "have",
@@ -221,7 +221,7 @@
       "frame": "goal",
       "icon": "tconstruct:sledge_hammer",
       "title": "The trip hammer",
-      "description": "At Smithing 70, build the trip-hammer forge beside the anvil and turn its shaft: rotation strikes for you.",
+      "description": "Reach Smithing 70. Build and form the trip-hammer forge beside your anvil. Drive its shaft to let the hammer strike for you.",
       "criteria": [
         {
           "kind": "hint",
@@ -274,7 +274,7 @@
       "frame": "challenge",
       "icon": "minecraft:netherite_upgrade_smithing_template",
       "title": "Maker's mark",
-      "description": "Reach Smithing 99 and quench a forged part.",
+      "description": "Reach Smithing 99. Heat a part at the forge, hammer it to shape and quench it. Keep forging until you master the process.",
       "criteria": [
         {
           "kind": "skill",

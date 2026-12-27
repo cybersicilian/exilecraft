@@ -2,13 +2,13 @@
   "neoforge:conditions": [
     {
       "type": "neoforge:mod_loaded",
-      "modid": "megacells"
+      "modid": "ae2"
     }
   ],
-  "parent": "exile_frontier:ender_dragon/route_beacon",
+  "parent": "exile_frontier:ender_dragon/route_bus",
   "display": {
     "icon": {
-      "id": "megacells:bulk_item_cell"
+      "id": "ae2:item_storage_cell_4k"
     },
     "title": {
       "translate": "exile_frontier.adv.ender_dragon.route_bulk"
