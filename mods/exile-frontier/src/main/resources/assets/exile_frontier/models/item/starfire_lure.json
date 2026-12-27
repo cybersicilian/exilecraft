@@ -1,7 +1,6 @@
 {
-  "_doc": "Stand-in until the lure has its own sprite (#3459).",
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "minecraft:item/blaze_powder"
+    "layer0": "exile_frontier:item/starfire_lure"
   }
 }

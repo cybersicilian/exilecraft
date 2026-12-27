@@ -1,5 +1,7 @@
 """The artifact parts library (#1425, docs/realms.md R9): drafts, fit, coverage and a preview.
 
+For the shipped pixel drawings see pixel_parts.py. The draft workflow below is optional.
+
 Every part an artifact's recipe can name is listed in library.txt (generated from ArtLibrary.required; ArtSpriteTest
 keeps the two equal). Each form has two draft sheets in drafts/: `<form>_parts` (each part in each material, drawn in
 that material, never recoloured) and `<form>_marks` (engravings and wear). A sheet is drawn by ChatGPT (codex exec,
@@ -10,7 +12,7 @@ game only stacks layers (ArtSprite).
   uv run --with pillow --with numpy tools/artifacts/artparts.py prompts [FORM...]   write the sheets' prompts
   uv run --with pillow --with numpy tools/artifacts/artparts.py draw [FORM...]      draft sheets that have none (codex)
   uv run --with pillow --with numpy tools/artifacts/artparts.py fit [FORM...]       fit drafts into the library (--into DIR to try)
-  uv run --with pillow --with numpy tools/artifacts/artparts.py check               coverage by form; exit 1 if a PNG is stray
+  uv run --with pillow --with numpy tools/artifacts/artparts.py check               coverage by form; exit 1 for gaps, invalid or stray PNGs
   uv run --with pillow --with numpy tools/artifacts/artparts.py preview             assemble samples into preview.png
 
 A redraw: delete the sheet's _raw.png and run `draw` and `fit` again. A sheet is redrawn whole, never in part.
@@ -219,7 +221,20 @@ def cmd_check() -> int:
     for s in stray:
         print("stray (not in library.txt):", s)
     print(f"{len(want & have)}/{len(want)} parts drawn")
-    return 1 if stray else 0
+    seen = {}
+    invalid = False
+    for pid in sorted(want & have):
+        with Image.open(LIBRARY / f"{pid}.png") as image:
+            rgba = image.convert("RGBA")
+            if (image.format != "PNG" or image.size != (SIZE, SIZE)
+                    or set(rgba.getchannel("A").tobytes()) != {0, 255}):
+                print("expected a nonempty 16px cutout:", pid)
+                invalid = True
+            other = seen.setdefault(rgba.tobytes(), pid)
+            if other != pid:
+                print("duplicate artwork:", pid, other)
+                invalid = True
+    return int(invalid or want != have)
 
 
 def part(pid: str) -> np.ndarray | None:
