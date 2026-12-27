@@ -1,0 +1,85 @@
+"""Publish native wrappers only for the currently signed launcher."""
+from hashlib import sha256
+from io import BytesIO
+import json
+import struct
+from zipfile import ZipFile
+
+import requests
+from signing import metadata
+
+FILES = ("Exilecraft-Mac-Apple-Silicon.zip", "Exilecraft-Mac-Intel.zip", "Exilecraft-Windows.exe")
+
+
+def validate(name, raw, jar):
+    if name not in FILES or not 0<len(raw)<=95*1024*1024:
+        raise ValueError("Invalid native file")
+    windows=name.endswith(".exe")
+    root="Exilecraft.app/Contents/"
+    prefix="" if windows else root+"Resources/"
+    required={prefix+"Exilecraft.jar"}
+    if windows:
+        pe=struct.unpack_from("<I",raw,60)[0]
+        if (raw[:2]!=b"MZ" or raw[pe:pe+6]!=b"PE\0\0\x64\x86" or
+                struct.unpack_from("<H",raw,pe+24+68)[0]!=2 or b"asInvoker" not in raw[:pe+5_000_000]):
+            raise ValueError("Expected an x64 Windows GUI program")
+        required.add("hashes.json")
+    else:
+        required.update(root+s for s in ("MacOS/Exilecraft", "Info.plist", "Resources/Exilecraft.icns",
+                                         "_CodeSignature/CodeResources"))
+    with ZipFile(BytesIO(raw)) as z:
+        files={e.filename for e in z.infolist() if not e.is_dir()}
+        if (len(z.infolist())!=len(set(z.namelist())) or z.read(prefix+"Exilecraft.jar")!=jar or
+                {n for n in files if not n.startswith(prefix+"runtime/")}!=required or
+                any(".." in n.split("/") or "\\" in n or n.endswith((".key",".pem",".mrpack")) for n in files)):
+            raise ValueError("Unexpected package contents or outdated launcher")
+        if windows:
+            hashes=json.loads(z.read("hashes.json"))
+            if (files-{"hashes.json"}!=hashes.keys() or
+                any(sha256(z.read(path)).hexdigest()!=digest for path,digest in hashes.items()) or
+                not {"runtime/bin/java.exe","runtime/bin/javaw.exe"}<=files):
+                raise ValueError("Invalid embedded runtime")
+        else:
+            arch=0x1000007 if "Intel" in name else 0x100000C
+            for path in (root+"MacOS/Exilecraft",prefix+"runtime/Contents/Home/bin/java"):
+                if not z.getinfo(path).external_attr>>16 & 0o111 or struct.unpack_from("<I",z.read(path),4)[0]!=arch:
+                    raise ValueError("Wrong Mac architecture or permissions")
+            if z.testzip():
+                raise ValueError("Corrupt app")
+
+
+def publish_desktop(pub, endpoint, home, folder):
+    base=endpoint+"/get/"+(home/"launcher-link.key").read_text().strip()
+    with requests.Session() as anon:
+        anon.trust_env=False
+        def read(path):
+            result=anon.get(base+"/"+path,timeout=180,allow_redirects=False)
+            if result.status_code!=200 or "no-store" not in result.headers.get("Cache-Control",""):
+                raise RuntimeError("Download unavailable")
+            return result.content
+        archive=read("Exilecraft-Player.zip")
+        with ZipFile(BytesIO(archive)) as z:
+            jar=z.read("Exilecraft/Exilecraft.jar")
+        with ZipFile(BytesIO(jar)) as z:
+            if json.loads(z.read("launcher-access.json"))!=json.loads((home/"launcher-access.json").read_text()):
+                raise ValueError("Wrong launcher service")
+        signed=metadata(home,archive,jar)
+        from publish import Publisher
+        reader=Publisher(endpoint,(home/"launcher-read.key").read_text().strip())
+        if reader.call("GET","updates/latest").decode()!=signed:
+            raise ValueError("Launcher signature mismatch")
+        builds={}
+        for name in FILES:
+            raw=(folder/name).read_bytes()
+            validate(name,raw,jar)
+            builds[name]=raw
+        page=read("")
+        for name,raw in builds.items():
+            if name.encode() not in page:
+                raise RuntimeError("Download page missing native build")
+            digest=sha256(raw).hexdigest()
+            pub.call("PUT","native/"+name,raw,headers={"X-Content-SHA256":digest})
+            if read(name)!=raw:
+                raise RuntimeError("Download verification failed")
+            print("Verified",name,digest,flush=True)
+        print(base+"/")

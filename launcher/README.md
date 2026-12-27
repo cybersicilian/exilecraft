@@ -4,20 +4,22 @@
 
 ## Launcher access
 
-Open the player ZIP and extract it before starting. The packaged JAR automatically checks Nightly on first use. Anyone with a copy can install and update. There is no Exilecraft login or separate configuration file. Minecraft or Prism handles game sign-in as usual. Keep the launcher within the group because a copy carries the same read access. Choose **Mark good** after playtesting to retain a **Roll back** target.
+Use the group's download page. **Windows x64** users can keep Exilecraft-Windows.exe anywhere and double-click it. On a **Mac**, choose Apple silicon for an M-series chip or Intel for an Intel processor. Check About This Mac if unsure. Unzip, drag Exilecraft.app to Applications and open it. The launcher includes its own Java 21 runtime on both platforms. These builds lack verified publisher signatures, so the OS may block first launch. Only open a trusted copy.
+
+On Linux use the portable player ZIP and Java 21. The packaged JAR automatically checks Nightly on first use. Anyone with a copy can install and update. There is no Exilecraft login or separate configuration file. Minecraft or Prism handles game sign-in as usual. Keep the launcher within the group because a copy carries the same read access. Choose **Mark good** after playtesting to retain a **Roll back** target.
 
 See the [Cloudflare operator guide](delivery/README.md) for publishing and rotating shared access. A plain development build can still use local archives and separately configured identity modes.
 
 ## Launcher updates and changelog
 
-Start with the 1.1.0 player ZIP. Anyone still using the earlier preview needs to replace it once. Keep the three extracted files together and use the same shortcut each time. **Changelog** shows the launcher version, update status and release history even when offline. The circular arrow checks the selected modpack channel. Install and Update still create separate game instances.
+Anyone still using the earlier preview needs the new app once. Open the same app each time. **Changelog** shows the launcher version, update status and release history even when offline. The circular arrow checks the selected modpack channel. Install and Update still create separate game instances.
 
 At startup the distributed launcher checks for a newer signed build. It verifies both the ZIP and the JAR, stages the JAR under `~/.exilecraft/launcher`, then starts it without overwriting the original download. A verified cached version remains available offline. If the cache fails verification the launcher uses a previous copy or the original. This only updates the launcher JAR. Replacing a Java runtime, changing system start scripts or rotating group access may require a new download. Game licensing and installation are separate.
 
 ## Play
 
 1. Open Prism or the Minecraft Launcher once and sign in. For the official launcher, run Java Edition 1.21.1 once. Close Minecraft and its launcher before installing. The pack uses Java 21 with an 8 GB heap. Allow at least 16 GB of system memory and enough free disk for both versions and the worlds you copy.
-2. Keep the release folder together. Open **Exilecraft.command** on macOS, **Exilecraft.bat** on Windows or run `java -jar Exilecraft.jar` on Linux. The scripts look for Minecraft's Java runtime and fall back to a system Java 21+. A local preview without bundled access can open an adjacent release.json. **Release…** also accepts a trusted private HTTPS release.json URL or a local .mrpack.
+2. Open **Exilecraft** or run `java -jar Exilecraft.jar` on Linux. A local preview without bundled access can open an adjacent release.json. **Release…** also accepts a trusted private HTTPS release.json URL or a local .mrpack.
 3. Choose **Install Exilecraft**. The detected launcher appears in the first selector. **Locate…** accepts a custom data folder containing prismlauncher.cfg or launcher_profiles.json. Prism manages its own loader. If required, the official launcher path offers a verified NeoForge 21.1.267 client installation. Official launcher profiles are backed up before editing.
 4. **Play** opens the selected Prism instance. **Open Minecraft** opens the official launcher, where you select the named Exilecraft installation and press Play. Accounts, licensing and sign-in stay in Minecraft or Prism. Neither the CurseForge app nor a CurseForge API key is required.
 
@@ -25,7 +27,7 @@ On startup Exilecraft checks the last installed channel. **Check** refreshes it.
 
 To roll back, select the earlier version. It still has its own worlds as they were when you updated. Progress does not move backwards. Never open an upgraded save in an older pack without a separate backup. **Files** opens the selected game directory. Each build uses its own folder under Prism's instance directory or Minecraft's exilecraft folder. Keep old instances until you have verified the new one.
 
-**Logs** shows whether diagnostics are active. Automatic reporting requires the separately provisioned [private receiver](receiver/README.md). Players can disable it there. The release channel cannot change the upload destination. No endpoint or credentials are distributed with the preview.
+**Diagnostics** shows whether diagnostics are active. Automatic reporting requires the separately provisioned [private receiver](receiver/README.md). Players can disable it there. The release channel cannot change the upload destination. No endpoint or credentials are distributed with the preview.
 
 ## Prepare a private release
 

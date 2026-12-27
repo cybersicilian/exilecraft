@@ -68,6 +68,26 @@ def worker(path,mode,server=""):
                     assert anon.get(reader.endpoint+"channels/nightly").status_code==401
                     assert publisher.session.put(publisher.endpoint+key,data=b"PK-broken").status_code==400
                     assert anon.get(link).content==value
+                    from desktop import FILES
+                    base=link.rsplit("/",1)[0]
+                    page=anon.get(base)
+                    assert page.status_code==200 and "no-store" in page.headers["Cache-Control"]
+                    for name in FILES:
+                        route="native/"+name
+                        path=base+"/"+name
+                        content=b"desktop-build"
+                        headers={"X-Content-SHA256":hashlib.sha256(content).hexdigest()}
+                        assert name in page.text and anon.get(path).status_code==404
+                        assert reader.session.put(reader.endpoint+route,data=content,headers=headers).status_code==404
+                        assert publisher.session.put(publisher.endpoint+route,data=content).status_code==400
+                        publisher.call("PUT",route,content,headers=headers)
+                        assert anon.head(path).status_code==200 and anon.get(path).content==content
+                        assert anon.get(path.replace("x"*32,"z"*32)).status_code==404
+                        assert anon.post(path).status_code==405
+                        assert anon.put(publisher.endpoint+route,data=b"bad",headers={**headers,"Authorization":"Bearer "+write}).status_code>=400
+                        assert anon.get(path).content==content
+                    assert anon.get(link).content==value
+                    print("PASS native links, publisher restriction, integrity and ZIP isolation")
                     print("PASS unlisted ZIP, same link replacement, tamper and wrong path denial")
                 yield publisher,reader
                 return

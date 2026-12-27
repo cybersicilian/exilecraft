@@ -203,7 +203,7 @@ def deploy(pin,api,keys):
         raise PermissionError("The operator secret file must be private")
     with tempfile.TemporaryDirectory() as tmp:
         folder=Path(tmp)
-        for file in ("worker.mjs","friends.mjs","host.mjs"):
+        for file in ("worker.mjs","friends.mjs","host.mjs","downloads.mjs"):
             shutil.copy(ROOT/file,folder/file)
         (folder/"wrangler.json").write_bytes(encode(config(pin,uuid)))
         bundle=keys.resolve()
@@ -223,6 +223,7 @@ def commands():
     sub=parser.add_subparsers(dest="verb",required=True)
     for name in ("check","deploy","list"):
         sub.add_parser(name)
+    sub.add_parser("native").add_argument("folder",type=Path)
     sub.add_parser("share").add_argument("file",type=Path)
     for name in ("publish","rollback"):
         action=sub.add_parser(name)
@@ -283,6 +284,11 @@ def main():
             return
         (home/"delivery.json").write_bytes(encode(dict(endpoint=endpoint,client=pin["client"],mode=pin["mode"])))
         return
+    if args.verb=="native":
+        if pin["mode"]!="launcher":
+            raise ValueError("Sharing requires launcher mode")
+        from desktop import publish_desktop
+        return publish_desktop(pub,endpoint,home,args.folder)
     if args.verb=="share":
         if pin["mode"]!="launcher":
             raise ValueError("Sharing requires launcher mode")

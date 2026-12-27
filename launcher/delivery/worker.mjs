@@ -1,3 +1,4 @@
+import {download,publishNative} from "./downloads.mjs";
 import {serve,part,complete} from "./host.mjs";
 import {authorized,identity,secret} from "./friends.mjs";
 // Private R2 binding. Immutable objects use SHA-256 keys. Only channel pointers can change.
@@ -96,21 +97,6 @@ async function setChannel(request, bucket, key, paired) {
   return response(result ? 204 : 409);
 }
 
-// The unlisted link only serves the player ZIP for the current launcher read key.
-async function playerZip(request, env, link) {
-  if (env.IDENTITY_MODE!=="launcher" || !env.LAUNCHER_READ ||
-      !secret("Bearer "+link,env.DOWNLOAD_ID)) return response(404);
-  if (!["GET","HEAD"].includes(request.method)) return response(405);
-  const key=await playerKey(env);
-  const file=request.method==="HEAD" ? await env.PACK.head(key) : await env.PACK.get(key);
-  if (!file) return response(404);
-  return new Response(file.body ?? null,{headers:{
-    ...headers, "Content-Type":"application/zip", "Content-Length":String(file.size),
-    "Content-Disposition":'attachment; filename="Exilecraft-Player.zip"',
-    "X-Robots-Tag":"noindex, nofollow, noarchive", "Referrer-Policy":"no-referrer"
-  }});
-}
-
 async function playerKey(env) {
   return "launcher/"+await digest(new TextEncoder().encode(env.LAUNCHER_READ))+".zip";
 }
@@ -121,8 +107,8 @@ export default {
     const admin = secret(auth, env.PUBLISH_TOKEN);
     const url = new URL(request.url);
     if (url.protocol !== "https:") return response(400);
-    const link=/^\/get\/([a-zA-Z0-9_-]{32})\/Exilecraft-Player\.zip$/.exec(url.pathname);
-    if (link) return playerZip(request,env,link[1]);
+    const link=/^\/get\/([a-zA-Z0-9_-]{32})(?:\/([^/]*))?$/.exec(url.pathname);
+    if (link) return download(request,env,link[1],link[2],await playerKey(env));
     if (url.search) return response(400);
     const [,version,kind,id,...rest] = url.pathname.split("/");
     if (version !== "v1" || rest.length) return response(404);
@@ -147,6 +133,8 @@ export default {
     const bucket = env.PACK;
     const method = request.method;
     try {
+      if (kind==="native" && admin && shared && env.LAUNCHER_READ && method==="PUT")
+        return await publishNative(request,bucket,await playerKey(env),id);
       if (kind==="launcher" && admin && method==="PUT" && shared && env.LAUNCHER_READ && HASH.test(id)) {
         const bytes=new Uint8Array(await bytesOf(request,8<<20));
         if (bytes[0]!==80 || bytes[1]!==75 || await digest(bytes)!==id) return response(400);

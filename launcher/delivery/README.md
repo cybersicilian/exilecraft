@@ -34,7 +34,7 @@ python3 -B launcher/build.py --out dist/player --launcher-access "$(dirname "$OW
 java -jar dist/player/Exilecraft.jar --check
 ```
 
-Distribute only the resulting JAR and the two start scripts. Do not put the operator directory in the ZIP. To invalidate all copies, move launcher-read.key to an operator-only backup, deploy again, rebuild and distribute a fresh JAR. To suspend all downloads immediately deploy locked mode. Downloaded files remain on player machines.
+Use the player ZIP for signed updates and portable installs. Distribute the native download page below for Mac and Windows. Do not put the operator directory in the ZIP. To invalidate all copies, move launcher-read.key to an operator-only backup, deploy again, rebuild and distribute a fresh JAR. To suspend all downloads immediately deploy locked mode. Downloaded files remain on player machines.
 
 ## Signed launcher updates
 
@@ -53,6 +53,25 @@ python3 -B cloud.py --owner "$OWNER" share /absolute/path/Exilecraft-Player.zip
 ```
 
 The command checks the bundled configuration against this service and downloads the uploaded ZIP without credentials before printing the link. A subsequent share replaces the ZIP at the same address. Anyone with the link can download the launcher and access the pack. Keep the link within the group. To invalidate the link, move launcher-link.key to a private backup and redeploy. That keeps existing launchers working. Rotating the read key also makes the old ZIP unavailable. Rebuild and share a new ZIP after rotation.
+
+## Mac and Windows downloads
+
+From the main checkout on macOS, use Python 3.11+, Xcode command line tools and Go 1.24+. Deploy the Worker and share the signed player ZIP first. Set JAR to the path of the exact Exilecraft.jar inside that ZIP. Use a private scratch directory for CACHE.
+
+```sh
+export GOBIN="$CACHE/tools"
+go install github.com/akavel/rsrc@v0.10.2
+export PATH="$GOBIN:$PATH"
+(cd launcher/native/windows && go test .)
+python3 launcher/native/package.py "$JAR" "$CACHE" dist/desktop
+python3 -B launcher/delivery/cloud.py --owner "$OWNER" native dist/desktop
+```
+
+The last command checks all three builds against the signed live launcher, validates executable formats, permissions and Windows file hashes, streams to private R2, then downloads each build anonymously and checks every byte. Share the single page it prints. Keep the operator kit and keys private. After rotating the read key, republish the ZIP and rebuild all three downloads. Replacing a host executable or bundled runtime requires a fresh download. Ordinary signed launcher updates use the original bootstrap and its Java runtime.
+
+The Mac app uses the official signed runtime under Contents/Resources. The outer app has an ad hoc signature only. The Windows GUI EXE includes an asInvoker manifest and an embedded ZIP. On first launch it extracts files into a staging directory under %LOCALAPPDATA%/Exilecraft/Launcher, verifies them and renames the folder. Reopening verifies the cache and isolates damaged copies before repair. The outer EXE is unsigned. Gatekeeper and SmartScreen can block these builds. Verify releases on clean target systems before wider distribution. Never apply someone else's signing identity.
+
+Pinned [Eclipse Temurin 21 releases and sources](https://github.com/adoptium/temurin21-binaries/releases) ship with their legal directories. Refresh launcher/native/runtimes.json from Adoptium with the matching URLs and SHA-256 checksums for security updates. Smoke-test the extracted Mac app with Contents/MacOS/Exilecraft --version and --check and the EXE with a clean user profile. Check the first-run window, launcher detection, offline relaunch and a signed upgrade.
 
 ## Optional Microsoft application
 
