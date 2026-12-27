@@ -3,12 +3,15 @@ package com.cybersicilian.exile_wilderness.world.sea;
 import com.cybersicilian.exile_wilderness.ExileWilderness;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import java.util.Arrays;
 import java.util.EnumSet;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.WorldGenRegion;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.LevelHeightAccessor;
+import net.minecraft.world.level.NoiseColumn;
 import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.biome.BiomeSource;
 import net.minecraft.world.level.block.state.BlockState;
@@ -77,6 +80,26 @@ public final class FathomGenerator extends NoiseBasedChunkGenerator {
             }
         }
         return false;
+    }
+
+    // Match the all-rock shortcut at chunk granularity, including negative chunk coordinates.
+    @Override
+    public int getBaseHeight(int x, int z, Heightmap.Types type, LevelHeightAccessor level, RandomState random) {
+        if (nearAbyss(new ChunkPos(x >> 4, z >> 4))) {
+            return super.getBaseHeight(x, z, type, level, random);
+        }
+        return type.isOpaque().test(generatorSettings().value().defaultBlock())
+                ? level.getMaxBuildHeight() : level.getMinBuildHeight();
+    }
+
+    @Override
+    public NoiseColumn getBaseColumn(int x, int z, LevelHeightAccessor level, RandomState random) {
+        if (nearAbyss(new ChunkPos(x >> 4, z >> 4))) {
+            return super.getBaseColumn(x, z, level, random);
+        }
+        BlockState[] blocks = new BlockState[level.getHeight()];
+        Arrays.fill(blocks, generatorSettings().value().defaultBlock());
+        return new NoiseColumn(level.getMinBuildHeight(), blocks);
     }
 
     @Override
