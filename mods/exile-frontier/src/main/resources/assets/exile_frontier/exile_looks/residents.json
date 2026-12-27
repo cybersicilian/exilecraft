@@ -702,6 +702,614 @@
     }
    }
   },
+  "exile_frontier:dyer": {
+   "look": {
+    "tone": "olive",
+    "eyes": "hazel",
+    "picks": {
+     "hair": {
+      "part": "braid",
+      "colour": "black"
+     },
+     "hide": {
+      "part": "freckles"
+     },
+     "outfit": {
+      "part": "dyer"
+     }
+    }
+   },
+   "wears": {
+    "head": [
+     {
+      "shape": "exile_core:clothes/kerchief",
+      "covers": true,
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/kerchief.png",
+        "tint": "#bc6450"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/kerchief_trim.png"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "exile_frontier:beekeeper": {
+   "look": {
+    "tone": "honey",
+    "eyes": "brown",
+    "picks": {
+     "hair": {
+      "part": "bun",
+      "colour": "auburn"
+     },
+     "face": {
+      "part": "round"
+     },
+     "outfit": {
+      "part": "gardener"
+     }
+    }
+   },
+   "wears": {
+    "head": [
+     {
+      "shape": "exile_core:clothes/wide_brim",
+      "covers": true,
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/wide_brim.png",
+        "tint": "#e2c872"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/wide_brim_second.png",
+        "tint": "#583c30"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/wide_brim_trim.png"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "exile_frontier:sexton": {
+   "look": {
+    "tone": "deep",
+    "eyes": "grey",
+    "picks": {
+     "hair": {
+      "part": "receding",
+      "colour": "white"
+     },
+     "face": {
+      "part": "lined"
+     },
+     "outfit": {
+      "part": "cleric"
+     }
+    }
+   },
+   "wears": {
+    "head": [
+     {
+      "shape": "exile_core:clothes/hood",
+      "covers": true,
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/hood.png",
+        "tint": "#987a54"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "exile_frontier:trapper": {
+   "look": {
+    "tone": "tan",
+    "eyes": "amber",
+    "picks": {
+     "hair": {
+      "part": "shag",
+      "colour": "black"
+     },
+     "scar": {
+      "part": "brow"
+     },
+     "outfit": {
+      "part": "hunter"
+     }
+    }
+   },
+   "wears": {
+    "head": [
+     {
+      "shape": "exile_core:clothes/hood",
+      "covers": true,
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/hood.png",
+        "tint": "#6a8c58"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "exile_frontier:apothecary": {
+   "look": {
+    "tone": "fair",
+    "eyes": "green",
+    "picks": {
+     "hair": {
+      "part": "bob",
+      "colour": "silver"
+     },
+     "face": {
+      "part": "lined"
+     },
+     "outfit": {
+      "part": "herbalist"
+     }
+    }
+   },
+   "wears": {
+    "head": [
+     {
+      "shape": "exile_core:clothes/spectacles",
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/spectacles_trim.png"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "exile_frontier:marshal": {
+   "look": {
+    "tone": "sienna",
+    "eyes": "black",
+    "picks": {
+     "hair": {
+      "part": "cropped",
+      "colour": "black"
+     },
+     "beard": {
+      "part": "short"
+     },
+     "outfit": {
+      "part": "guard_mail"
+     }
+    }
+   },
+   "wears": {
+    "head": [
+     {
+      "shape": "exile_commons:gear/kettle",
+      "covers": true,
+      "layers": [
+       {
+        "texture": "exile_commons:textures/entity/folk/gear/kettle.png"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "exile_frontier:stablemaster": {
+   "look": {
+    "tone": "rosy",
+    "eyes": "blue",
+    "picks": {
+     "hair": {
+      "part": "tied",
+      "colour": "auburn"
+     },
+     "hide": {
+      "part": "weathered"
+     },
+     "outfit": {
+      "part": "herder"
+     }
+    }
+   },
+   "wears": {
+    "head": [
+     {
+      "shape": "exile_core:clothes/cap",
+      "covers": true,
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/cap.png",
+        "tint": "#7a925c"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "exile_frontier:chronicler": {
+   "look": {
+    "tone": "brown",
+    "eyes": "amber",
+    "picks": {
+     "hair": {
+      "part": "curly",
+      "colour": "silver"
+     },
+     "face": {
+      "part": "round"
+     },
+     "outfit": {
+      "part": "scribe"
+     }
+    }
+   },
+   "wears": {
+    "head": [
+     {
+      "shape": "exile_core:clothes/spectacles",
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/spectacles_trim.png"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "exile_frontier:chirurgeon": {
+   "look": {
+    "tone": "porcelain",
+    "eyes": "grey",
+    "picks": {
+     "hair": {
+      "part": "tied",
+      "colour": "dark_brown"
+     },
+     "scar": {
+      "part": "cheek"
+     },
+     "outfit": {
+      "part": "mender"
+     }
+    }
+   },
+   "wears": {
+    "head": [
+     {
+      "shape": "exile_core:clothes/kerchief",
+      "covers": true,
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/kerchief.png",
+        "tint": "#f4f4ee"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/kerchief_trim.png"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "exile_frontier:barber": {
+   "look": {
+    "tone": "umber_brown",
+    "eyes": "green",
+    "picks": {
+     "hair": {
+      "part": "side_shave",
+      "colour": "black"
+     },
+     "face": {
+      "part": "smiling"
+     },
+     "outfit": {
+      "part": "shopkeeper"
+     }
+    }
+   }
+  },
+  "exile_frontier:shipwright": {
+   "look": {
+    "tone": "olive",
+    "eyes": "brown",
+    "picks": {
+     "hair": {
+      "part": "cropped",
+      "colour": "grey"
+     },
+     "hide": {
+      "part": "weathered"
+     },
+     "outfit": {
+      "part": "woodcutter"
+     }
+    }
+   },
+   "wears": {
+    "head": [
+     {
+      "shape": "exile_core:clothes/wool_hat",
+      "covers": true,
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/wool_hat.png",
+        "tint": "#4a5a78"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/wool_hat_trim.png"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "exile_frontier:prospector": {
+   "look": {
+    "tone": "light",
+    "eyes": "green",
+    "picks": {
+     "hair": {
+      "part": "tied",
+      "colour": "chestnut"
+     },
+     "beard": {
+      "part": "full"
+     },
+     "outfit": {
+      "part": "miner"
+     }
+    }
+   },
+   "wears": {
+    "head": [
+     {
+      "shape": "exile_commons:gear/lamp_helmet",
+      "covers": true,
+      "layers": [
+       {
+        "texture": "exile_commons:textures/entity/folk/gear/lamp_helmet.png"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "exile_frontier:cook": {
+   "look": {
+    "tone": "brown",
+    "eyes": "hazel",
+    "picks": {
+     "hair": {
+      "part": "curly",
+      "colour": "black"
+     },
+     "face": {
+      "part": "smiling"
+     },
+     "outfit": {
+      "part": "cook"
+     }
+    }
+   },
+   "wears": {
+    "head": [
+     {
+      "shape": "exile_core:clothes/kerchief",
+      "covers": true,
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/kerchief.png",
+        "tint": "#f4f4ee"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/kerchief_trim.png"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "exile_frontier:potter": {
+   "look": {
+    "tone": "deep",
+    "eyes": "brown",
+    "picks": {
+     "hair": {
+      "part": "buzzed",
+      "colour": "grey"
+     },
+     "scar": {
+      "part": "burn"
+     },
+     "outfit": {
+      "part": "mason"
+     }
+    }
+   },
+   "wears": {
+    "head": [
+     {
+      "shape": "exile_core:clothes/cap",
+      "covers": true,
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/cap.png",
+        "tint": "#6c7483"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "exile_frontier:fossil_hunter": {
+   "look": {
+    "tone": "fair",
+    "eyes": "grey",
+    "picks": {
+     "hair": {
+      "part": "parted",
+      "colour": "dark_brown"
+     },
+     "beard": {
+      "part": "moustache"
+     },
+     "outfit": {
+      "part": "zoologist"
+     }
+    }
+   },
+   "wears": {
+    "head": [
+     {
+      "shape": "exile_commons:gear/pith_helmet",
+      "covers": true,
+      "layers": [
+       {
+        "texture": "exile_commons:textures/entity/folk/gear/pith_helmet.png"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "exile_frontier:aeronaut": {
+   "look": {
+    "tone": "sienna",
+    "eyes": "blue",
+    "picks": {
+     "hair": {
+      "part": "ponytail",
+      "colour": "black"
+     },
+     "face": {
+      "part": "strong_jaw"
+     },
+     "outfit": {
+      "part": "mechanist"
+     }
+    }
+   },
+   "wears": {
+    "head": [
+     {
+      "shape": "exile_commons:gear/goggles",
+      "layers": [
+       {
+        "texture": "exile_commons:textures/entity/folk/gear/goggles.png"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "exile_frontier:photographer": {
+   "look": {
+    "tone": "jet",
+    "eyes": "brown",
+    "picks": {
+     "hair": {
+      "part": "waves",
+      "colour": "silver"
+     },
+     "face": {
+      "part": "lined"
+     },
+     "outfit": {
+      "part": "lens_grinder"
+     }
+    }
+   },
+   "wears": {
+    "head": [
+     {
+      "shape": "exile_core:clothes/beret",
+      "covers": true,
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/beret.png",
+        "tint": "#7a5878"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "exile_frontier:brewer": {
+   "look": {
+    "tone": "honey",
+    "eyes": "hazel",
+    "picks": {
+     "hair": {
+      "part": "receding",
+      "colour": "chestnut"
+     },
+     "beard": {
+      "part": "mutton_chops"
+     },
+     "outfit": {
+      "part": "brewer"
+     }
+    }
+   },
+   "wears": {
+    "head": [
+     {
+      "shape": "exile_core:clothes/cap",
+      "covers": true,
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/cap.png",
+        "tint": "#987a54"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "exile_frontier:clothier": {
+   "look": {
+    "tone": "rosy",
+    "eyes": "grey",
+    "picks": {
+     "hair": {
+      "part": "crown_braid",
+      "colour": "strawberry"
+     },
+     "hide": {
+      "part": "freckles"
+     },
+     "outfit": {
+      "part": "tailor"
+     }
+    }
+   },
+   "wears": {
+    "chest": [
+     {
+      "shape": "exile_core:clothes/shawl",
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/shawl.png",
+        "slim": "exile_core:textures/entity/clothes/shawl_slim.png",
+        "tint": "#d2a448"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/shawl_trim.png",
+        "slim": "exile_core:textures/entity/clothes/shawl_trim_slim.png"
+       }
+      ]
+     }
+    ]
+   }
+  },
   "exile_frontier:lineman": {
    "look": {
     "tone": "olive",
