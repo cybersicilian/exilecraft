@@ -15,7 +15,7 @@ public final class TreadBuilderGameTest {
     private TreadBuilderGameTest() {}
 
     @GameTest(template = "empty")
-    public static void installsWithoutReplacingObstructions(GameTestHelper h) {
+    public static void unknownProvenanceNeverPaves(GameTestHelper h) {
         var level = h.getLevel();
         BlockPos p = h.absolutePos(new BlockPos(2, 2, 2));
         for (BlockPos at : List.of(p, p.east())) {
@@ -25,8 +25,9 @@ public final class TreadBuilderGameTest {
         }
         TreadFloor floor = new TreadFloor(level, p.getX() - 4, p.getX() + 4, p.getZ() - 4, p.getZ() + 4);
         List<BlockPos> path = List.of(p, p.east());
-        h.assertTrue(TreadBuilder.install(level, floor, path, 0), "pave supported wet floor");
-        h.assertTrue(level.getBlockState(p.below()).is(Blocks.PRISMARINE_BRICKS), "pavement placed");
+        h.assertFalse(TreadBuilder.install(level, floor, path, 0), "unknown gravel provenance is refused");
+        h.assertTrue(level.getBlockState(p.below()).is(Blocks.GRAVEL), "natural-looking floor untouched");
+        h.assertTrue(level.getBlockState(p).is(Blocks.WATER), "water and potential lamp site untouched");
         level.setBlockAndUpdate(p.east().above(), Blocks.STONE.defaultBlockState());
         h.assertFalse(TreadBuilder.install(level, floor, path, 1), "obstacle prevents paving");
         h.assertTrue(level.getBlockState(p.east().below()).is(Blocks.GRAVEL), "obstructed floor untouched");

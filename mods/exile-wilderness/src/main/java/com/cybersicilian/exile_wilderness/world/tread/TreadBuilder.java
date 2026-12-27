@@ -6,14 +6,11 @@ import java.util.Map;
 import java.util.WeakHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
 
 /** Installs each road point at most once when its real floor is available. */
 public final class TreadBuilder {
-    private static final int EVERY = 20, BATCH = 32, LAMP_INTERVAL = 16;
+    private static final int EVERY = 20, BATCH = 32;
     private static final Map<ServerLevel, Cursor> CURSORS = new WeakHashMap<>();
     private TreadBuilder() {}
     public static void onServerStopped() { CURSORS.clear(); }
@@ -38,37 +35,9 @@ public final class TreadBuilder {
     }
 
     static boolean install(ServerLevel level, TreadFloor floor, List<BlockPos> path, int index) {
-        BlockPos pos = path.get(index);
-        FloorRoute.Point at = point(pos), before = point(path.get(Math.max(0, index - 1)));
-        if (floor.check(before, at) != FloorRoute.Cell.OPEN) return false;
-        BlockPos ground = pos.below();
-        BlockState old = level.getBlockState(ground);
-        if (!natural(old) && !old.is(Blocks.PRISMARINE_BRICKS)) return false;
-        BlockPos lamp = index % LAMP_INTERVAL == 0 ? lampSite(path, pos) : null;
-        if (lamp != null) {
-            FloorRoute.Cell test = floor.check(point(lamp), point(lamp));
-            if (test == FloorRoute.Cell.PENDING) return false;
-            if (test != FloorRoute.Cell.OPEN || !level.getBlockState(lamp).is(Blocks.WATER)) lamp = null;
-        }
-        if (!old.is(Blocks.PRISMARINE_BRICKS)) level.setBlock(ground, Blocks.PRISMARINE_BRICKS.defaultBlockState(), Block.UPDATE_ALL);
-        if (lamp != null) level.setBlock(lamp, Blocks.PEARLESCENT_FROGLIGHT.defaultBlockState(), Block.UPDATE_ALL);
-        return true;
+        // Block type and terrain shape cannot establish who placed a block. Existing worlds
+        // have no trustworthy provenance ledger, so even natural-looking floor and water
+        // must remain untouched. Leave the route point uninstalled for future reconciliation.
+        return false;
     }
-
-    private static boolean natural(BlockState state) {
-        return state.is(Blocks.GRAVEL) || state.is(Blocks.CLAY) || state.is(Blocks.MUD) || state.is(Blocks.SAND)
-                || state.is(Blocks.DEEPSLATE) || state.is(Blocks.STONE) || state.is(Blocks.BASALT)
-                || state.is(Blocks.SMOOTH_BASALT);
-    }
-
-    /** Never put a lamp on any part of the path, even a nearby bend at another height. */
-    private static BlockPos lampSite(List<BlockPos> path, BlockPos point) {
-        for (BlockPos candidate : List.of(point.east(), point.west(), point.north(), point.south())) {
-            boolean onRoad = path.stream().anyMatch(p -> p.getX() == candidate.getX() && p.getZ() == candidate.getZ());
-            if (!onRoad) return candidate;
-        }
-        return null;
-    }
-
-    private static FloorRoute.Point point(BlockPos p) { return new FloorRoute.Point(p.getX(), p.getY(), p.getZ()); }
 }

@@ -77,6 +77,17 @@ class Expedition(unittest.TestCase):
         method = routes.split('boolean putBetween(BlockPos a, BlockPos b,', 1)[1].split('String key = key(a, b);', 1)[0]
         self.assertNotRegex(method, r'BlockPos\s+[ab]\s*=')
 
+    def test_paving_unknown_provenance_fails_closed(self):
+        builder = read(JAVA + 'world/tread/TreadBuilder.java')
+        install = builder.split('static boolean install(', 1)[1]
+        required(install, 'return false;')
+        for mutation in ('setBlock(', 'setBlockAndUpdate(', 'markInstalled('):
+            self.assertNotIn(mutation, install)
+        required(builder, 'install(level, floor, road.points(), i)) ledger.markInstalled')
+        runtime = read(JAVA + 'world/tread/TreadBuilderGameTest.java')
+        required(runtime, 'unknown gravel provenance is refused', 'natural-looking floor untouched',
+                 'water and potential lamp site untouched', 'obstructed floor untouched')
+
     def test_roads_chart_and_caravan_registration(self):
         base = 'mods/exile-legends/src/main/java/com/cybersicilian/exile_legends/roads/'
         entry = read(base + 'RoadsInit.java')
