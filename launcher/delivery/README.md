@@ -38,12 +38,16 @@ Use the player ZIP for signed updates and portable installs. Distribute the nati
 
 ## Player website
 
-The [home page](https://mc.iancaltabiano.com/) combines four bookmarkable pages.
+The [home page](https://mc.iancaltabiano.com/) opens on downloads and setup. The navigation links to four bookmarkable pages.
 Share [/downloads](https://mc.iancaltabiano.com/downloads) for installers and setup,
 [/requirements](https://mc.iancaltabiano.com/requirements) for compatibility,
 [/wiki](https://mc.iancaltabiano.com/wiki) for the advancement map, guides and search,
 or [/changelog](https://mc.iancaltabiano.com/changelog) for release notes.
-The singular `/download` remains the overview so existing bookmarks and fragments work.
+The singular `/download` still serves the same HTML as home. Both keep the four
+section IDs for old bookmarks. CSS shows the requested section or defaults to
+downloads. Browsers without `:has()` show every section in document order.
+Check both paths at phone and desktop widths, including `/download#changelog`,
+and confirm that navigation scrolls away without covering content.
 Files stay under `/download/`. Invitation pages keep their own path prefix and omit
 the public server. Both use a no-referrer policy for links and wiki searches.
 
