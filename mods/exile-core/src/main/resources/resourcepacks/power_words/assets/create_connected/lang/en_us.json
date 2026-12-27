@@ -21,5 +21,8 @@
   "create_connected.ponder.kinetic_battery.text_3": "When powered, it discharges by generating a set amount of stress capacity at a fixed speed",
   "create_connected.ponder.kinetic_battery_chaining.text_5": "When one battery receives power, all batteries in the chain get powered",
   "create_connected.ponder.linked_transmitter.text_1": "Right-click a power input with a Linked Transmitter to attach it to the input",
-  "create_connected.ponder.linked_transmitter.text_3": "Receivers emit the power of transmitters within 128 blocks"
+  "create_connected.ponder.linked_transmitter.text_3": "Receivers emit the power of transmitters within 128 blocks",
+  "create_connected.ponder.sequenced_pulse_generator.text_6": "A signal comparator can be used to read the current progress",
+  "item.create_connected.redstone_link_wildcard": "Signal Link Wildcard",
+  "item.create_connected.redstone_link_wildcard.tooltip.summary": "Allow Signal Links to match any frequency for the slot it is placed in."
 }

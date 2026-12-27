@@ -1,9 +1,0 @@
-{
-  "powergrid.ponder.circuit_cgauge.text_2": "When placed on the indicated edge, it will emit power proportional to the dial value",
-  "powergrid.ponder.circuit_redstone_relay.text_1": "The Redstone Relay can be used to switch electricity using power",
-  "powergrid.ponder.circuit_vgauge.text_2": "When placed on the indicated edge, it will emit power proportional to the dial value",
-  "powergrid.ponder.energy_meter.text_4": "The energy meter emits a pulse of power through a comparator every 1 Wh or kWh depending on which mode it's set to",
-  "powergrid.ponder.generator_clutch.text_3": "You can use power to change the coupling strength",
-  "powergrid.ponder.hv_breaker.text_3": "Its state can then be toggled with a pulse of power",
-  "powergrid.ponder.redstone_converter.text_1": "The Redstone Converter is a device that converts power into resistance changes"
-}

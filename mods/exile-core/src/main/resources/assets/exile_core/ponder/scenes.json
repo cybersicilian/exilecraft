@@ -1019,7 +1019,7 @@
       "family": "power", "skill": "engineering", "title": "Draconic Energy Core", "card": "draconicevolution.hint.process.energy_core", "components": ["draconicevolution:energy_core"], "plate": 5, "ground": ["minecraft:deepslate_bricks"],
       "beats": [
         {"show": [{"id": "draconicevolution:energy_core", "at": [2, 2, 2]}], "focus": [2, 2, 2], "say": "An Energy Core."},
-        {"show": [{"id": "minecraft:redstone_block", "at": [2, 1, 2]}, {"id": "draconicevolution:energy_core_stabilizer", "at": [0, 2, 2]}, {"id": "draconicevolution:energy_core_stabilizer", "at": [4, 2, 2]}], "focus": [0, 2, 2], "say": "Build its frame around it from draconium and redstone blocks, then set four stabilizers level with it, one on each side."},
+        {"show": [{"id": "minecraft:redstone_block", "at": [2, 1, 2]}, {"id": "draconicevolution:energy_core_stabilizer", "at": [0, 2, 2]}, {"id": "draconicevolution:energy_core_stabilizer", "at": [4, 2, 2]}], "focus": [0, 2, 2], "say": "Build its frame around it from draconium and cinnabar blocks, then set four stabilizers level with it, one on each side."},
         {"focus": [2, 2, 2], "say": "Use the core with an empty hand to light it; on a broken frame it knocks and shows where blocks are missing."},
         {"focus": [2, 2, 2], "say": "Use a lit core to see how full it is."},
         {"show": [{"id": "draconicevolution:energy_pylon", "at": [2, 1, 4]}, {"id": "minecraft:glass", "at": [2, 2, 4]}], "focus": [2, 1, 4], "say": "A pylon on glass beside it moves power in and out."},

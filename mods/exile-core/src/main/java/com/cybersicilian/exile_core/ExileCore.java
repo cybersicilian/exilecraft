@@ -212,7 +212,7 @@ public final class ExileCore {
         // Paragliders' Zelda names renamed for the pack; a top pack, since ParCool's ordering puts Core before it.
         com.cybersicilian.exile_core.compat.TopPacks.register(modBus, "paraglider_names", "Exile: Paragliders' names");
         // Switches run on power (#405): every mod's text says power, not redstone signal (tools/lang/power_words.py, #1352).
-        com.cybersicilian.exile_core.compat.TopPacks.register(modBus, "power_words", "Exile: power, not redstone signals");
+        com.cybersicilian.exile_core.compat.TopPacks.register(modBus, "power_words", "Exile: Signals and Power");
         // One name, one thing (#1622): where two mods named different things alike, one is renamed.
         com.cybersicilian.exile_core.compat.TopPacks.register(modBus, "one_name", "Exile: one name, one thing");
         // Ores drawn as their minerals (2026-12-09): one overlay per ore over every host rock (tools/textures/ore_models.py).

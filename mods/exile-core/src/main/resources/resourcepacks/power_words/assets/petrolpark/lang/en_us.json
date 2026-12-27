@@ -1,3 +1,6 @@
 {
+  "block.petrolpark.shared.redstone_programmer": "Signal Programmer",
+  "petrolpark.ponder.redstone_programmer.header": "Using the Signal Programmer",
+  "petrolpark.ponder.redstone_programmer.text_1": "Click on a Signal Link with a Signal Programmer to add that channel to the Programmer",
   "petrolpark.ponder.redstone_programmer.text_4": "While placed or in a Player's inventory, Programmers can broadcast sequences of wireless Power"
 }

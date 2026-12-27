@@ -145,7 +145,7 @@ public final class ForgeGameTest {
                 h.absolutePos(new BlockPos(1, 1, 1)), h.getLevel().getGameTime());
         h.assertTrue(smith.getMainHandItem().getCount() == 1 && smith.getMainHandItem().has(Forge.HEAT.get())
                 && smith.getInventory().countItem(Items.IRON_INGOT) == 4, "Heating did not separate one ingot");
-        int fire = HeatLevel.FIRE.celsius();
+        double fire = HeatLevel.FIRE.celsius();
         double ready = ForgeEvents.carryHeat(work, fire, 0);
         ItemStack iron = smith.getMainHandItem();
         long start = h.getLevel().getGameTime(), now = start;

@@ -33,7 +33,7 @@ to clone <ItemLink id="minecraft:netherite_upgrade_smithing_template" />s.
   </BoxAnnotation>
 
   <BoxAnnotation color="#dddddd" min="2 0 0" max="2.3 1 1">
-        (3) Import Bus #1: Filtered to the items the Interface is stocking. Has a Redstone Card. Power mode set to
+        (3) Import Bus #1: Filtered to the items the Interface is stocking. Has a Signal Card. Power mode set to
         "Active with signal".
         <Row>
         <ItemImage id="minecraft:diamond" scale="2" />
@@ -74,7 +74,7 @@ to clone <ItemLink id="minecraft:netherite_upgrade_smithing_template" />s.
 
 * The <ItemLink id="interface" /> (1) is set to stock the required additional ingredients: diamond and netherrack.
 * The <ItemLink id="level_emitter" /> (2) is configured with "netherite smithing template", and set to "Emit Power to craft item".
-* The first <ItemLink id="import_bus" /> (3) is filtered to the items the Interface is stocking. It has a Redstone Card. The power mode is set to "Active with signal".
+* The first <ItemLink id="import_bus" /> (3) is filtered to the items the Interface is stocking. It has a Signal Card. The power mode is set to "Active with signal".
 * The first <ItemLink id="storage_bus" /> (4) is set to a *higher* [priority](../ae2-mechanics/import-export-storage.md#storage-priority) than the second storage bus.
 * The <ItemLink id="molecular_assembler" /> (5) has the pattern for duplicating the smithing template, and one smithing template already inserted manually.
 
