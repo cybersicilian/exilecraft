@@ -18,11 +18,12 @@ import net.minecraft.world.entity.item.FallingBlockEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 /**
  * Cave-ins (#321): mining under a wide roof with nothing holding it up may bring it down as gravel. The roof warns
  * first: dust sifts from it and it groans, and {@link #WARNING} ticks later the gravel falls, unless a timber prop
- * ({@link DeepMine#PROPS}: a log or a post standing up to the roof, within {@code prop_reach}) went in meanwhile.
+ * ({@link DeepMine#PROPS}: an upright column from floor to roof, within {@code prop_reach}) went in meanwhile.
  * Read only when a block is mined under a roof of rock ({@link DeepMine#ROOFS}) no more than {@link #ROOF_REACH}
  * above the face, so open caverns and the surface never fall, and nothing ticks but the few warned roofs.
  */
@@ -47,7 +48,7 @@ public final class CaveIns {
         if (roof == null) return;
         int span = span(level, face, roof);
         if (span < r.caveSpan()) return;
-        double chance = MineAir.caveIn(span, propped(level, face, roof, r.propReach()), r);
+        double chance = MineAir.caveIn(span, propped(level, face, roof, r.propReach(), face), r);
         if (chance <= 0 || level.random.nextDouble() >= chance) return;
         warn(level, face, roof, span);
         synchronized (WARNED) {
@@ -55,13 +56,13 @@ public final class CaveIns {
         }
     }
 
-    /** The roof block over {@code face}: the first solid block within {@link #ROOF_REACH}, if it is rock. */
+    /** The roof block over {@code face}: the first solid non-prop within {@link #ROOF_REACH}, if it is rock. */
     @Nullable
     static BlockPos roofOver(Level level, BlockPos face) {
         for (int dy = 1; dy <= ROOF_REACH; dy++) {
             BlockPos p = face.above(dy);
             BlockState s = level.getBlockState(p);
-            if (Ventilation.passable(level, p, s)) continue;
+            if (s.is(DeepMine.PROPS) || Ventilation.passable(level, p, s)) continue;
             return s.is(DeepMine.ROOFS) ? p : null;
         }
         return null;
@@ -75,34 +76,53 @@ public final class CaveIns {
         return MineAir.span(x, z);
     }
 
-    /** Open cells under a solid roof from {@code row} along {@code d}; the face being mined counts as open. */
+    /** Measure through timbers. A hanging log must not make a wide roof count as a narrow tunnel. */
     private static int run(Level level, BlockPos row, Direction d, BlockPos face) {
         int n = 0;
         BlockPos p = row;
         while (n < MAX_RUN) {
             p = p.relative(d);
             BlockState s = level.getBlockState(p);
-            if (!p.equals(face) && !Ventilation.passable(level, p, s)) break;
+            if (!p.equals(face) && !s.is(DeepMine.PROPS) && !Ventilation.passable(level, p, s)) break;
             if (Ventilation.passable(level, p.above(), level.getBlockState(p.above()))) break;
             n++;
         }
         return n;
     }
 
-    /** True when a prop stands under the roof within {@code reach} of the face: a prop block with the roof on it. */
-    static boolean propped(Level level, BlockPos face, BlockPos roof, int reach) {
-        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+    /** BreakEvent runs before removal. Exclude the mined segment or footing only for the initial roll. */
+    static boolean propped(Level level, BlockPos face, BlockPos roof, int reach, @Nullable BlockPos removed) {
+        BlockPos.MutableBlockPos top = new BlockPos.MutableBlockPos();
         for (int dx = -reach; dx <= reach; dx++) {
             for (int dz = -reach; dz <= reach; dz++) {
-                for (int y = roof.getY() - 1; y >= roof.getY() - ROOF_REACH; y--) {
-                    p.set(face.getX() + dx, y, face.getZ() + dz);
-                    if (!level.getBlockState(p).is(DeepMine.PROPS)) continue;
-                    BlockPos above = p.above();
-                    if (!Ventilation.passable(level, above, level.getBlockState(above))) return true;
-                }
+                top.set(face.getX() + dx, roof.getY() - 1, face.getZ() + dz);
+                if (supportsRoof(level, top, removed)) return true;
             }
         }
         return false;
+    }
+
+    /** Discovery works whether the player finishes at the top, bottom or in the middle. */
+    static boolean completesProp(Level level, BlockPos placed) {
+        BlockPos top = placed;
+        while (top.getY() + 1 < level.getMaxBuildHeight() && level.getBlockState(top.above()).is(DeepMine.PROPS)) {
+            top = top.above();
+        }
+        return supportsRoof(level, top, null);
+    }
+
+    /** Follow the entire column. Axisless posts stand upright, and a sideways log cannot double as the floor. */
+    private static boolean supportsRoof(Level level, BlockPos top, @Nullable BlockPos removed) {
+        BlockState state = level.getBlockState(top);
+        if (!state.is(DeepMine.PROPS) || !level.getBlockState(top.above()).is(DeepMine.ROOFS)) return false;
+        BlockPos p = top;
+        do {
+            if (p.equals(removed) || p.getY() <= level.getMinBuildHeight()) return false;
+            if (state.getOptionalValue(BlockStateProperties.AXIS).orElse(Direction.Axis.Y) != Direction.Axis.Y) return false;
+            p = p.below();
+            state = level.getBlockState(p);
+        } while (state.is(DeepMine.PROPS));
+        return !p.equals(removed) && state.isFaceSturdy(level, p, Direction.UP);
     }
 
     /** Dust sifting from the roof across its span and a groan: the warning. */
@@ -120,7 +140,7 @@ public final class CaveIns {
      * The block straight over the face always falls; the rest of the roof within two blocks falls by half.
      */
     static int collapse(ServerLevel level, BlockPos face, BlockPos roof, Rules r) {
-        if (propped(level, face, roof, r.propReach())) return 0;
+        if (propped(level, face, roof, r.propReach(), null)) return 0;
         int fell = 0;
         for (int dx = -2; dx <= 2; dx++) {
             for (int dz = -2; dz <= 2; dz++) {

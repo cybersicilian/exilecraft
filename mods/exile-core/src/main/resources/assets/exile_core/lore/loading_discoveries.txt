@@ -1,5 +1,5 @@
 realtor	exile_core:trail_realtor	appraisal	Try a painting in town. It can draw a Realtor who grades your rooms.
-props	exile_core:trail_props	discovery:props	If your mine groans and sheds dust, brace the roof with an upright log.
+props	exile_core:trail_props	discovery:props	If the mine groans, stack upright logs from floor to ceiling.
 party	exile_core:trail_party	party	To form a party, face each other and both press the Ledger key while sneaking.
 net	exile_core:trail_net exile_core:process_critter_net	exile_core:netted_critter	A butterfly net works on bats. Bring a cage in your other hand.
 rooms	exile_core:trail_rooms	lease	Far from home? Ask a local inside an inn to rent a room for a week.

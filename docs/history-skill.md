@@ -88,7 +88,7 @@ on the next success. Reading a clue or receiving a tutorial never writes a gamep
 
 | Topic | What records discovery |
 | --- | --- |
-| props | Place an upright mine prop directly under a cave-in roof. |
+| props | Complete an unbroken column of upright logs or wooden fences from a sturdy floor to a cave-in roof. |
 | prices | Copy a town's prices onto paper. |
 | gems | Mine a crystal nest with a pick and extract a gem. |
 | loadout | Exchange at least one armour, accessory or vanity slot with a stand. |

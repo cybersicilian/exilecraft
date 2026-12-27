@@ -9,7 +9,6 @@ import com.cybersicilian.exile.rules.world.MineAir.Rules;
 import com.cybersicilian.exile_core.hints.GameplayDiscovery;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -65,8 +64,7 @@ public final class MineGas {
         BlockPos at = e.getPos();
         BlockState placed = e.getPlacedBlock();
         if (placed.is(DeepMine.PROPS) && e.getEntity() instanceof ServerPlayer player
-                && placed.getOptionalValue(BlockStateProperties.AXIS).orElse(Direction.Axis.Y) == Direction.Axis.Y
-                && level.getBlockState(at.above()).is(DeepMine.ROOFS)) {
+                && CaveIns.completesProp(level, at)) {
             GameplayDiscovery.PROPS.record(player);
         }
         if (!lit(placed) || level.canSeeSky(at)) return;
