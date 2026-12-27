@@ -133,24 +133,26 @@ Leave cells marked **Leave clear** open unless using a listed alternative.
    Press the journal key to pin, or sneak and press it to cancel. A double outline marks a blocked cell.
    The guide shows the lowest unfinished layer and accepts matching alternatives. Remove it with × beside
    Hologram. It is private and clears on completion, disconnect or world change.
-2. **Make a construction order.** From Act 1, craft a Multiblock Plan from paper and charcoal.
-   Hold it, select the layout in the journal and click **Load held plan**. Use the plan on the ground
-   to stamp MineTorio ghosts. Aim at the same spot facing the same way to match a hologram.
-   The plan uses the most plentiful allowed block in your inventory when stamped, so changes to your
-   inventory can change the material. Use a forming hammer on the completed frame where indicated.
-3. **From Act 6**, construction robots in a supplied roboport's range can take the stamped jobs.
-   Fill unsupported cells such as water by hand. Capturing layouts, editing and sharing codes still
-   use MineTorio's tools. A private projection alone creates no jobs.
+2. **Build with drones from Act 6.** Choose **Build with drones**, aim the hologram and press the journal key
+   to order the build. Sneak and press it to cancel. Already pinned the layout? Stand by its front edge
+   and select **Send to pin** in the journal. Both work with empty hands. A chime confirms the order.
+   Hover the mark by the machine name for the job count or the reason an order failed.
+   A supplied roboport in range sends construction drones to the missing blocks. Clear obstructions and
+   fill unsupported cells such as water by hand. Strike the finished frame with a forming hammer where indicated.
+3. **Optional paper copy from Act 1.** Craft a Multiblock Plan from paper and charcoal.
+   Hold it and select **Load plan** to copy a journal layout. Use it on the ground to stamp ghosts.
+   Capturing layouts, editing and sharing codes still use MineTorio's tools.
 4. **Extend the guide.** Add a definition to `exile/multiblocks`. Set `act` for the first act
    (defaults to `upgrades.act`). Sizes share `form.group`, with a `_mirrored` suffix on alternate layouts.
    Supply `<namespace>.multiblock.use.<group>` in the language file, using the definition path for
    ungrouped builds. Run `python3 -B tools/tests/test_multiblock_journal.py`.
 
 Exile Core's `ConstructionPlans.resolve` selects the same blocks for the journal and MineTorio.
-`FrameGuide` sends eligible layouts and alternatives only when the page opens. The held plan
-receives a definition ID that the server validates against the player's act. The ordinary item
-interaction handles world placement. `PlanGameTest` compares all four orientations with MineTorio
-and checks that stamped Storehouse ghosts request a construction robot.
+`FrameGuide` sends eligible layouts and alternatives only when the page opens.
+`ConstructionOrders` sends the definition ID, site, facing and a preview consistency check.
+`DroneOrders` resolves the server blueprint again, checks the act, reach and build rights, and posts
+up to 32 missing ghosts per tick per player. Matching blocks and existing jobs stay in place.
+Run `PlanGameTest` with MineTorio to check rotation, empty hands, stale requests, conflicts and robot pickup eligibility.
 
 **Where the code is** (#2376, built 2026-12-05). The layout rule is pure and tested: `exile-rules`
 `multiblock/plan/BlockPlan` (the pattern at rotation 0, one block per cell counted from the box's corner; open keys

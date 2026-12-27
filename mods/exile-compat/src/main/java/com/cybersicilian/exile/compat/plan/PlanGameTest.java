@@ -6,6 +6,10 @@ import com.cybersicilian.exile.rules.multiblock.plan.BlockPlan;
 import com.cybersicilian.exile_core.api.FormedMultiblock;
 import com.cybersicilian.exile_core.multiblock.MultiblockTable;
 import com.cybersicilian.exile_core.multiblock.FrameGuide;
+import com.cybersicilian.exile_core.multiblock.ConstructionOrders;
+import com.cybersicilian.exile_core.multiblock.ConstructionOrders.Request;
+import com.cybersicilian.exile_core.multiblock.ConstructionOrders.Status;
+import net.minecraft.core.GlobalPos;
 import com.projectreddog.minetorio.blueprint.GhostBlockEntity;
 import io.netty.buffer.Unpooled;
 import net.minecraft.network.FriendlyByteBuf;
@@ -102,6 +106,57 @@ public final class PlanGameTest {
         PlanNetwork.choose(player, ResourceLocation.parse("exile_core:factory_hall"));
         helper.assertTrue(Plans.PLAN.get().shows(stack, STOREHOUSE), "server accepted a future page");
         helper.succeed();
+    }
+
+    /** Supply the reached act explicitly so the Core + MineTorio harness needs no Frontier advancement tabs. */
+    @GameTest(template = "empty", templateNamespace = ExileCompat.MOD_ID, batch = "exile_drone_orders")
+    public static void emptyHandsOrderMissingCellsAtTheHologram(GameTestHelper h) {
+        clear(h);
+        var player = com.cybersicilian.exile_core.progress.ProgressGameTest.player(h, "drone_test");
+        var level = h.getLevel();
+        BlockPos at = h.absolutePos(AT);
+        player.setPos(at.getX() + 0.5, at.getY(), at.getZ() + 2.5);
+        h.assertTrue(player.getMainHandItem().isEmpty() && player.getOffhandItem().isEmpty(), "empty hands");
+        var id = ResourceLocation.parse("exile_core:gravel_riddle");
+        var layout = PlanBlueprints.plan(id, b -> 0).orElseThrow();
+        var frame = FrameGuide.of(MultiblockTable.INSTANCE.get(id).orElseThrow(), layout);
+        var site = GlobalPos.of(level.dimension(), at);
+        var order = new Request(7, id, site, Direction.EAST, ConstructionOrders.layout(frame));
+        FriendlyByteBuf buf = new FriendlyByteBuf(Unpooled.buffer());
+        try {
+            Request.CODEC.encode(buf, order);
+            h.assertTrue(Request.CODEC.decode(buf).equals(order), "order round trip");
+            var reply = new ConstructionOrders.Reply(7, Status.QUEUED, 4, 1);
+            ConstructionOrders.Reply.CODEC.encode(buf, reply);
+            h.assertTrue(ConstructionOrders.Reply.CODEC.decode(buf).equals(reply), "reply round trip");
+        } finally {
+            buf.release();
+        }
+        h.assertTrue(new DroneOrders(order).prepare(player, 5) == Status.DENIED, "robots before Act 6");
+        var future = new Request(8, ResourceLocation.parse("exile_core:factory_hall"), site, Direction.EAST, 0);
+        h.assertTrue(new DroneOrders(future).prepare(player, 6) == Status.DENIED, "future frame");
+        var stale = new Request(9, id, site, Direction.EAST, order.layout() + 1);
+        h.assertTrue(new DroneOrders(stale).prepare(player, 6) == Status.STALE, "stale materials");
+        var far = new Request(10, id, GlobalPos.of(level.dimension(), at.east(50)), Direction.NORTH, order.layout());
+        h.assertTrue(new DroneOrders(far).prepare(player, 6) == Status.RANGE, "out of reach");
+        level.setBlockAndUpdate(at, Blocks.COBBLESTONE.defaultBlockState());
+        var job = new DroneOrders(order);
+        h.assertTrue(job.prepare(player, 6) == Status.QUEUED, "could not send the projection");
+        // A real block arrives between confirmation and the first tick. It must survive.
+        level.setBlockAndUpdate(at.above(), Blocks.GOLD_BLOCK.defaultBlockState());
+        h.assertTrue(job.step(player), "six cells fit in a single tick");
+        h.assertTrue(level.getBlockState(at).is(Blocks.COBBLESTONE)
+                && level.getBlockState(at.above()).is(Blocks.GOLD_BLOCK), "overwrote a real block");
+        for (var cell : layout.cells()) {
+            var pos = frame.position(at, Direction.EAST, cell.x(), cell.y(), cell.z());
+            if (pos.equals(at) || pos.equals(at.above())) continue;
+            h.assertTrue(level.getBlockEntity(pos) instanceof GhostBlockEntity ghost && ghost.wantsRobot(level.getGameTime())
+                    && BuiltInRegistries.BLOCK.getKey(ghost.target().getBlock()).toString().equals(cell.block()),
+                    "wrong robot target at " + pos);
+        }
+        level.setBlockAndUpdate(at.above(), Blocks.GRAVEL.defaultBlockState());
+        h.assertTrue(new DroneOrders(order).prepare(player, 6) == Status.NOTHING, "duplicate jobs");
+        h.succeed();
     }
 
     @GameTest(template = "empty", templateNamespace = ExileCompat.MOD_ID, batch = GHOST_BATCH)

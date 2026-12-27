@@ -5,6 +5,7 @@ import static com.cybersicilian.exile_core.ledger.client.LedgerCtx.w;
 import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.*;
 
 import com.cybersicilian.exile_core.multiblock.ConstructionPlans;
+import com.cybersicilian.exile_core.multiblock.ConstructionOrders;
 import com.cybersicilian.exile_core.multiblock.FrameGuide;
 import com.cybersicilian.exile_core.progress.client.ActCardClient;
 import java.util.ArrayList;
@@ -15,7 +16,6 @@ import java.util.Map;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.InteractionHand;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 /** Home → Multiblocks. One line per family, with the actual server layouts behind the size and mirror controls. */
@@ -125,6 +125,7 @@ final class MultiblocksPage {
         FrameGuide f = diagram.frame;
         int x = c.rx(), end = x + w();
         c.header(selected.name, x);
+        FrameProjection.receipt(c, f);
         int y = c.wrap(selected.use, x, c.top() + 20, INK) + 5;
         boolean mirrored = selected.mirrors.containsValue(f);
         FrameGuide standard = mirrored ? selected.sizes.stream().filter(s -> selected.mirrors.get(s.id()) == f)
@@ -149,21 +150,37 @@ final class MultiblocksPage {
     private void actions(LedgerCtx c, FrameGuide f) {
         int x = c.rx(), y = c.bottom() - 15;
         Minecraft mc = Minecraft.getInstance();
-        boolean pinned = FrameProjection.active();
-        int split = w() / 2;
-        button(c, x, y, split - (pinned ? 21 : 2), tr("frames.project"), "aim",
-                () -> FrameProjection.begin(diagram));
-        if (pinned) button(c, x + split - 19, y, 17, Component.literal("×"), "clear", FrameProjection::clear);
         if (mc.player == null) return;
-        for (InteractionHand hand : InteractionHand.values()) {
-            var stack = mc.player.getItemInHand(hand);
-            if (!(stack.getItem() instanceof ConstructionPlans.Sheet sheet)) continue;
-            boolean ready = sheet.shows(stack, f.id());
-            button(c, x + split + 2, y, w() - split - 2, tr(ready ? "frames.ready" : "frames.load"),
-                    f.complete() ? "robots" : "missing", ready || !f.complete() ? null : () -> sheet.requestPage(f.id()));
+        if (FrameProjection.waiting()) {
+            c.text(tr("frames.sending"), x, y, BRASS_DARK);
             return;
         }
-        button(c, x + split + 2, y, w() - split - 2, tr("frames.hold"), "robots", null);
+        boolean active = FrameProjection.active();
+        boolean drones = FrameProjection.available() && askedAct >= ConstructionOrders.firstAct();
+        var held = mc.player.getMainHandItem();
+        if (!(held.getItem() instanceof ConstructionPlans.Sheet)) held = mc.player.getOffhandItem();
+        boolean sheetHeld = held.getItem() instanceof ConstructionPlans.Sheet;
+        int width = (w() - (active ? 20 : 0)) / (drones && sheetHeld ? 3 : 2);
+        button(c, x, y, width - 2, tr("frames.project"), "aim", () -> FrameProjection.begin(diagram));
+        x += width;
+        if (active) {
+            button(c, x, y, 17, Component.literal("×"), "clear", FrameProjection::clear);
+            x += 20;
+        }
+        if (drones) {
+            boolean pinned = FrameProjection.pinned(f);
+            button(c, x, y, width - 2, tr(pinned ? "frames.send" : sheetHeld ? "frames.short" : "frames.build"),
+                    !f.complete() ? "missing" : pinned ? "send_tip" : "build_tip",
+                    f.complete() ? () -> FrameProjection.build(diagram) : null);
+            x += width;
+        }
+        if (held.getItem() instanceof ConstructionPlans.Sheet sheet) {
+            boolean ready = sheet.shows(held, f.id());
+            button(c, x, y, width - 2, tr(ready ? "frames.ready" : "frames.load"),
+                    f.complete() ? "robots" : "missing", ready || !f.complete() ? null : () -> sheet.requestPage(f.id()));
+        } else if (!drones) {
+            button(c, x, y, width - 2, tr("frames.hold"), "robots", null);
+        }
     }
 
     boolean scroll(double delta) {
@@ -186,6 +203,11 @@ final class MultiblocksPage {
         c.g().fill(x, y, x + width, y + 13, hover && click != null ? PAPER_EDGE : PAPER_SHADE);
         LedgerInk.outline(c.g(), x, y, width, 13, click == null ? PAPER_EDGE : BRASS_DARK);
         c.text(label, x + (width - c.font().width(label)) / 2, y + 3, click == null ? FADED : INK);
-        c.hot().add(x, y, width, 13, click, List.of(tr("frames." + tip)));
+        Component help = tr("frames." + tip);
+        boolean aim = tip.equals("aim"), build = tip.equals("build_tip");
+        List<Component> lines = aim || build
+                ? List.of(tr(aim ? "frames.pin" : "frames.confirm", LedgerClient.OPEN.getTranslatedKeyMessage()), help)
+                : List.of(help);
+        c.hot().add(x, y, width, 13, click, lines);
     }
 }

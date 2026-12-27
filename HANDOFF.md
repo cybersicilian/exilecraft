@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 16:42 MST, by codex-mcp-client: 41 stand-ins replaced, 497 heirloom layers shipped in local JARs (#3285). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 16:43 MST, by codex-mcp-client: Act 6 holograms can order MineTorio construction drones empty-handed. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -88,7 +88,7 @@ Additional current work is recorded in [the current state archive](docs/handoff/
 
 **2026-12-27 · [Nightly 0.1.0-alpha.20261227.6](http://exo/#/card/c-4b4446) · [#3722](https://github.com/cybersicilian/exilecraft/issues/3722)** · Include all current Exo work and the #3709 system requirement reduction in one release. The private client is separate from main. Integrate it with the launcher and gameplay changes before cutting .6. Keep .5 intact.
 
-**2026-12-27 · [Journal multiblocks](docs/multiblocks.md#plans-one-viewer-for-every-multiblock) · [#3716](https://github.com/cybersicilian/exilecraft/issues/3716)** · J → Home → Multiblocks groups 91 layouts into 56 entries through the player's act. Private holograms guide each layer. Load a held plan and stamp it for MineTorio robots. Seven offline tests and source analysis passed. Unbuilt. On the next authorized build run PlanGameTest with MineTorio, then check both kiln orientations, layer changes and roboport pickup in Survival.
+**2026-12-27 · [Journal multiblocks](docs/multiblocks.md#plans-one-viewer-for-every-multiblock) · [#3716](https://github.com/cybersicilian/exilecraft/issues/3716)** · J → Home → Multiblocks. Act 6 now orders MineTorio jobs from a new or pinned hologram, empty-handed. The paper plan stays optional. Sounds and journal receipts replace hidden action-bar messages (#3721). Source checked, unbuilt. Run PlanGameTest with MineTorio and verify both routes, reordering and a supplied roboport in Survival.
 
 **2026-12-27 · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Keep Nightly .5 unchanged. Private .5-ram8.1 f5b0e2aa0058 in 2026-12-27/ple/work/ram8/trial5-1. Auto on supported packs targets ≤8192 MiB with a 4 GiB heap. Mac runtime, simulated selection and two-file publisher preview passed. Windows runtime inspected only. Revised launcher passed custom setting migration on both launchers. See 2026-12-27/resu/work/plan8.md.
 
@@ -335,6 +335,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-27 16:43 MST** · codex-mcp-client · `h-c978e5` — Act 6 holograms can order MineTorio construction drones empty-handed. **Next:** Release owner h-b90e50 handles combined .6 build (#3722).
 - **2026-12-27 16:42 MST** · codex-mcp-client · `h-3e47bd` — 41 stand-ins replaced, 497 heirloom layers shipped in local JARs (#3285). **Next:** Nightly .6 owner picks up main (#3722).
 - **2026-12-27 16:36 MST** · codex-mcp-client · `h-3203c1` — Nightly .6 scope recorded in Exo c-4b4446 and #3722 with all current work and 8 GB system requirements. **Next:** Existing owners finish gameplay, art and #3709 validation. **Issues:** opened #3722.
 - **2026-12-27 16:36 MST** · codex-mcp-client · `h-93ef41` — Damp cellars #3720 weather soil and timber, grow planted mushrooms and support wax and pressed oil seals. **Next:** Next requested full-pack build, run DampRoomsGameTest and check survival seals after reloading (#3720). **Issues:** opened #3720.
