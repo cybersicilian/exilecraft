@@ -1,12 +1,13 @@
 package com.cybersicilian.exile_frontier.reach;
 
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.multiblock.form.FormedParts;
 import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.cybersicilian.exile_core.world.LoadedBlockGrid;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -109,7 +110,7 @@ public class RiftBlock extends Block {
             }
             var way = RiftAnswer.way(server, pos, state);
             if (way == RiftAnswer.Way.WAIT || way == RiftAnswer.Way.HELD) {
-                player.displayClientMessage(new RiftAnswer.Reading(way, false).direction(), true);
+                if (player instanceof ServerPlayer sp) Cue.read(sp, List.of(new RiftAnswer.Reading(way, false).direction()));
                 return ItemInteractionResult.CONSUME;
             }
             stack.consume(1, player);
@@ -129,9 +130,9 @@ public class RiftBlock extends Block {
             RiftAnswer.Reading answer = RiftAnswer.inspect(server, pos, state, sp);
             if (answer.ready() && player.isShiftKeyDown() && player.mayBuild()) {
                 close(server, pos);
-                sp.displayClientMessage(Component.translatable("exile_frontier.rift.sealed"), true);
+                Cue.done(server, pos);
             } else {
-                sp.displayClientMessage(answer.direction(), true);
+                Cue.read(sp, List.of(answer.direction()));
             }
         }
         return InteractionResult.sidedSuccess(level.isClientSide);

@@ -7,6 +7,7 @@ import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Tell;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.hints.ExileHints;
+import com.cybersicilian.exile_core.hints.HintTip;
 import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
 import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
@@ -14,7 +15,6 @@ import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.cybersicilian.exile_core.world.LoadedBlockGrid;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -68,7 +68,7 @@ public final class RiftStabilizer implements FormedBehaviour {
         Optional<Reach> reach = rift(m, level);
         if (reach.isEmpty()) {
             Cue.no(sp, hit.getBlockPos(), Why.MISSING);
-            sp.displayClientMessage(Component.translatable("exile_frontier.rift.need_window"), true);
+            ExileHints.fire(sp, "exile_frontier:reach_guide", "window", HintTip.Where.of(level.getBlockState(hit.getBlockPos()), hit.getBlockPos()));
             return ItemInteractionResult.CONSUME;
         }
         // A real crossing is held even before the first beam charge arrives.
@@ -77,7 +77,12 @@ public final class RiftStabilizer implements FormedBehaviour {
             Cue.no(sp, m.controllerPos(), Why.EMPTY);
             return ItemInteractionResult.CONSUME;
         }
-        if (ReachTravel.enter(sp, reach.get())) BeamCharge.drain(be, CROSS_FE);
+        if (ReachTravel.enter(sp, reach.get())) {
+            BeamCharge.drain(be, CROSS_FE);
+        } else {
+            Cue.no(sp, hit.getBlockPos(), Why.PLACE);
+            ExileHints.fire(sp, "exile_frontier:reach_guide", "blocked", HintTip.Where.of(level.getBlockState(hit.getBlockPos()), hit.getBlockPos()));
+        }
         return ItemInteractionResult.CONSUME;
     }
 

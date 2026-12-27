@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_frontier.reach;
 
+import com.cybersicilian.exile_core.world.LoadedBlockGrid;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
@@ -20,28 +22,63 @@ final class ReachLanding extends SavedData {
 
     enum Return { PASS, HOME, HINT, RECOVER }
 
-    static BlockPos arrive(ServerLevel level) {
+    record Arrival(BlockPos marker, BlockPos feet) {}
+
+    static Arrival arrive(ServerLevel level) {
         level.getChunk(0, 0);
         ReachLanding data = level.getDataStorage().computeIfAbsent(FACTORY, NAME);
-        if (data.anchor != null && within(level, data.anchor) && level.getBlockState(data.anchor).is(Blocks.LODESTONE))
-            return data.anchor;
-        // Adopt the legacy landing once. A higher lodestone added later cannot move a working marker.
-        BlockPos at = null;
-        for (int y = level.getMaxBuildHeight() - 1; y >= level.getMinBuildHeight(); y--) {
-            BlockPos candidate = new BlockPos(0, y, 0);
-            if (level.getBlockState(candidate).is(Blocks.LODESTONE)) {
-                at = candidate;
-                break;
-            }
+        // Resolve a legacy column only once. A lost marker keeps its address.
+        BlockPos at = data.anchor != null ? data.anchor : discover(level);
+        if (at == null || !within(level, at) || !supported(level, at)) return null;
+        BlockPos feet = arrivalCell(level, at);
+        if (feet == null) return null;
+        if (!level.getBlockState(at).is(Blocks.LODESTONE)) {
+            // Never overwrite a build or let another player move the destination.
+            if (!level.isEmptyBlock(at) || !level.setBlockAndUpdate(at, Blocks.LODESTONE.defaultBlockState())
+                    || !level.getBlockState(at).is(Blocks.LODESTONE) || !clear(level, feet)) return null;
         }
-        if (at == null) {
-            at = new BlockPos(0, level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, 0, 0), 0);
-            if (!within(level, at) || !level.getBlockState(at).canBeReplaced()
-                    || !level.setBlockAndUpdate(at, Blocks.LODESTONE.defaultBlockState())) return null;
+        if (data.anchor == null) {
+            data.anchor = at;
+            data.setDirty();
         }
-        data.anchor = at;
-        data.setDirty();
-        return at;
+        return new Arrival(at, feet);
+    }
+
+    private static BlockPos discover(ServerLevel level) {
+        BlockPos found = null;
+        boolean occupied = false;
+        for (int y = level.getMinBuildHeight() + 1; y < level.getMaxBuildHeight(); y++) {
+            BlockPos at = new BlockPos(0, y, 0);
+            if (!level.getBlockState(at).is(Blocks.LODESTONE)) continue;
+            occupied = true;
+            if (!supported(level, at) || arrivalCell(level, at) == null) continue;
+            if (found != null) return null; // A visitor must never have to guess which platform is real.
+            found = at;
+        }
+        if (occupied) return found;
+        return new BlockPos(0, level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, 0, 0), 0);
+    }
+
+    private static boolean supported(ServerLevel level, BlockPos pos) {
+        BlockPos floor = pos.below();
+        if (!level.getWorldBorder().isWithinBounds(pos) || !LoadedBlockGrid.ready(level, floor)) return false;
+        var state = level.getBlockState(floor);
+        return state.isFaceSturdy(level, floor, Direction.UP) && state.getFluidState().isEmpty()
+                && !state.is(Blocks.MAGMA_BLOCK) && !state.is(Blocks.CACTUS)
+                && !state.is(Blocks.CAMPFIRE) && !state.is(Blocks.SOUL_CAMPFIRE);
+    }
+
+    static boolean clear(ServerLevel level, BlockPos pos) {
+        return LoadedBlockGrid.ready(level, pos) && LoadedBlockGrid.ready(level, pos.above())
+                && supported(level, pos) && level.isEmptyBlock(pos) && level.isEmptyBlock(pos.above());
+    }
+
+    static BlockPos arrivalCell(ServerLevel level, BlockPos at) {
+        // All choices share the marker's loaded chunk and leave the marker in hand reach.
+        for (BlockPos pos : new BlockPos[]{at.south(2), at.south(), at.east(), at.east().south(), at.east(2)}) {
+            if (clear(level, pos)) return pos;
+        }
+        return null;
     }
 
     static void stamp(CompoundTag trip, ServerLevel level, BlockPos at) {

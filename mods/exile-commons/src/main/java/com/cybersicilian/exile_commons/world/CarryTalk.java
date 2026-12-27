@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_commons.world;
 
 import com.cybersicilian.exile_core.ask.Errands;
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Talk;
 import com.cybersicilian.exile_core.cue.TalkOffers;
 import java.util.ArrayList;
@@ -86,15 +87,15 @@ final class CarryTalk implements TownTopics.Provider {
         var receipt = CarryTransfer.handIn(player, speaker, store.promise(), store.quote());
         if (receipt.stored() <= 0) return Optional.of(receipt.result().words());
         TownErrands.received(player);
-        next.put(player, List.of()); // A repeated click cannot act on the next load.
         int left = receipt.quote().due() - receipt.stored();
         Component line = left == 0
                 ? words("paid", "Stored %1$s. Paid %2$s copper.", receipt.stored(), receipt.quote().pay())
                 : words("unpaid", "Stored %1$s. Bring %2$s more for %3$s copper. Nothing paid yet.",
                         receipt.stored(), left, receipt.quote().pay());
         // The carrier can count their own goods even when they don't speak the receiver's language.
-        player.displayClientMessage(line, true);
-        return Optional.of(line);
+        // The selected offer was consumed. Keep this private receipt open instead of starting another dialogue.
+        Cue.read(player, List.of(line));
+        return Optional.empty();
     }
 
     @Override

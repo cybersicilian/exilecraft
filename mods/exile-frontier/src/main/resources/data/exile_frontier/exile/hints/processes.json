@@ -1,5 +1,29 @@
 {
   "_note": "How-to cards for this mod's hand-worked blocks (docs/feedback.md, \"How a process is taught\"); tools/pack-audit/howto_coverage.py lists blocks still without one.",
+  "reach_landing": {
+    "trigger": "exile_frontier:reach_guide",
+    "match": "landing",
+    "text": "exile_frontier.reach.return",
+    "tooltip": true
+  },
+  "reach_window": {
+    "trigger": "exile_frontier:reach_guide",
+    "match": "window",
+    "text": "exile_frontier.rift.need_window",
+    "tooltip": true
+  },
+  "reach_blocked": {
+    "trigger": "exile_frontier:reach_guide",
+    "match": "blocked",
+    "text": "exile_frontier.reach.blocked",
+    "tooltip": true
+  },
+  "reach_retry": {
+    "trigger": "exile_frontier:reach_guide",
+    "match": "retry",
+    "text": "exile_frontier.reach.retry",
+    "tooltip": true
+  },
   "descent_gate": {
     "trigger": "look",
     "match": "exile_frontier:descent_gate",

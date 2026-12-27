@@ -188,9 +188,16 @@ front-left foot).
   so a Reach door is a load on the Act 9 laser grid, not a free portal.
 - **Through.** A use on the plate sends the player to the Reach's landing; the return is the landing's lodestone
   (`reach/ReachLanding`). Use it with an empty main hand to return to the stabilizer. The arrival cue
-  gives its height. Other lodestones and compasses still work normally. After losing the marker or
-  loading an old trip, crouch with both hands empty at a replacement at X 0, Z 0. A failed crossing
-  keeps the departure. A missing or corrupt address falls back to world spawn. Bosses never go.
+  marks its height on a first-visit card. Keep a compass in either hand for ordinary compass use.
+  An old trip or a lost marker requires a deliberate return. Crouch with both hands empty at
+  a replacement lodestone at X 0, Z 0. A working original takes precedence over a second one.
+  Inspecting the return never creates a block. A missing dimension or a failed transfer keeps
+  the saved departure. An invalid address falls back to world spawn. Bosses never go.
+- **Landing space.** The stabilizer first checks two blocks south, then south, east, southeast
+  and two east. A crossing needs two air blocks over a dry, sturdy surface. Keep magma and
+  campfires away from the pad. A real crossing can restore an empty original marker cell.
+  It cannot move it onto a stacked decoy, replace someone’s structure or spend charge on a
+  refused transfer. In a world without an address, leave just one usable landing on the column.
 - **Soft gate.** Nothing refuses: the stabilizer is the only door, and the Reaches open in any order.
 
 ### The four Reaches as data

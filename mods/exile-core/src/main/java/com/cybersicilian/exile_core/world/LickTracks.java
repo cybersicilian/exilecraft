@@ -4,8 +4,10 @@ import com.cybersicilian.exile.rules.wild.GrazerTrack;
 import com.cybersicilian.exile.rules.wild.GrazerTrack.From;
 import com.cybersicilian.exile.rules.wild.GrazerTrack.Window;
 import com.cybersicilian.exile.rules.wild.RegionalPopulations.Abundance;
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.storage.InventoryLock;
 import java.util.LinkedHashMap;
+import java.util.List;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.common.util.FakePlayer;
@@ -102,13 +104,10 @@ final class LickTracks extends SavedData {
         if (e.getHand() != InteractionHand.MAIN_HAND || !player.isShiftKeyDown() || player.isSpectator()
                 || (!offering && !player.getMainHandItem().isEmpty()) || !player.getOffhandItem().isEmpty()
                 || !LoadedBlockGrid.ready(e.getLevel(), e.getPos()) || !e.getLevel().getBlockState(e.getPos()).is(SaltLicks.LICK)) return;
-        if (e.getLevel() instanceof ServerLevel level) {
+        if (e.getLevel() instanceof ServerLevel level && player instanceof ServerPlayer who) {
             LickTracks data = get(level);
-            if (offering && player instanceof ServerPlayer who) {
-                player.displayClientMessage(data.offer(level, e.getPos(), who), true);
-            } else {
-                player.displayClientMessage(data.read(level, e.getPos()), true);
-            }
+            Component report = offering ? data.offer(level, e.getPos(), who) : data.read(level, e.getPos());
+            Cue.read(who, List.of(report));
         }
         e.setCanceled(true);
         e.setCancellationResult(InteractionResult.sidedSuccess(e.getLevel().isClientSide()));

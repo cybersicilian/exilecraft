@@ -10,6 +10,7 @@ import com.cybersicilian.exile_core.multiblock.form.FormService;
 import com.cybersicilian.exile_core.multiblock.form.FormedMasterBlockEntity;
 import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.cybersicilian.exile_frontier.gametest.TestEnd;
+import java.util.LinkedHashMap;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -24,6 +25,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
@@ -87,7 +89,8 @@ public final class RiftStabilizerGameTest {
             level.setBlockAndUpdate(high, Blocks.LODESTONE.defaultBlockState());
             h.assertTrue(level.getBlockState(nearby).is(Blocks.LODESTONE) && level.getBlockState(high).is(Blocks.LODESTONE),
                     "the two decoys really exist");
-            h.assertTrue(marker.equals(ReachTravel.landing(level)), "a new high lodestone stole the next arrival");
+            var repeated = ReachLanding.arrive(level);
+            h.assertTrue(repeated != null && marker.equals(repeated.marker()), "a new high lodestone stole the next arrival");
             player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
             player.setItemInHand(InteractionHand.OFF_HAND, ItemStack.EMPTY);
             ignored(h, player, nearby, InteractionHand.MAIN_HAND, "a side lodestone stole the return");
@@ -134,12 +137,33 @@ public final class RiftStabilizerGameTest {
             h.assertTrue(!ReachTravel.returnHome(player) && player.serverLevel() == level
                     && bad.equals(player.getPersistentData().getCompound(ReachTravel.FROM)),
                     "a failed return consumed the departure");
+            for (boolean sameReach : new boolean[]{false, true}) {
+                var corrupt = original.copy();
+                if (sameReach) corrupt.putString("dim", level.dimension().location().toString());
+                else corrupt.putDouble("y", h.getLevel().getMinBuildHeight() - 1.0);
+                player.getPersistentData().put(ReachTravel.FROM, corrupt.copy());
+                boolean[] fallback = {false};
+                h.assertTrue(!ReachTravel.returnHome(player, (who, home, x, y, z) -> {
+                    var spawn = home.getSharedSpawnPos();
+                    fallback[0] = home == h.getLevel() && x == spawn.getX() + 0.5
+                            && y == spawn.getY() && z == spawn.getZ() + 0.5;
+                    return false;
+                }) && fallback[0] && corrupt.equals(player.getPersistentData().getCompound(ReachTravel.FROM)),
+                        "corrupt address did not select spawn or lost a refused trip");
+            }
             // The marker is absent but its chunk is loaded. Inspection must never replace the block.
             level.setBlockAndUpdate(marker, Blocks.AIR.defaultBlockState());
             h.assertTrue(ReachLanding.use(level, original, high, false) == ReachLanding.Return.HINT
                     && ReachLanding.use(level, original, high, true) == ReachLanding.Return.RECOVER
                     && ReachLanding.use(level, old, high, true) == ReachLanding.Return.RECOVER
                     && level.getBlockState(marker).isAir(), "missing marker recovery used the wrong gesture or placed a block");
+            var repaired = ReachLanding.arrive(level);
+            h.assertTrue(repaired != null && marker.equals(repaired.marker())
+                    && level.getBlockState(marker).is(Blocks.LODESTONE) && ReachLanding.clear(level, repaired.feet()),
+                    "a real crossing adopted the stacked decoy instead of restoring the empty origin");
+            level.setBlockAndUpdate(marker, Blocks.STONE.defaultBlockState());
+            h.assertTrue(ReachLanding.arrive(level) == null && level.getBlockState(marker).is(Blocks.STONE),
+                    "a crossing redirected a known marker or replaced a build");
         } finally {
             player.getPersistentData().put(ReachTravel.FROM, original);
             player.setItemInHand(InteractionHand.MAIN_HAND, main);
@@ -147,6 +171,37 @@ public final class RiftStabilizerGameTest {
             level.setBlockAndUpdate(marker, Blocks.LODESTONE.defaultBlockState());
             level.setBlockAndUpdate(nearby, side);
             level.setBlockAndUpdate(high, top);
+        }
+    }
+
+    /** A good frame must not spend its charge on a bad landing. Apply to both frame orientations. */
+    private static void unsafeLanding(GameTestHelper h, FormedMasterBlockEntity master, ServerPlayer player,
+            BlockPos plate, BlockHitResult hit, ServerLevel to) {
+        var arrival = ReachLanding.arrive(to);
+        h.assertTrue(arrival != null, "Long Noon needs a safe starting surface");
+        BlockPos marker = arrival.marker();
+        BlockPos first = marker.south(2);
+        var prior = new LinkedHashMap<BlockPos, BlockState>();
+        try {
+            var floor = first.below();
+            prior.put(floor, to.getBlockState(floor));
+            to.setBlockAndUpdate(floor, Blocks.AIR.defaultBlockState());
+            var alternate = ReachLanding.arrive(to);
+            h.assertTrue(alternate != null && !alternate.feet().equals(first)
+                    && ReachLanding.clear(to, alternate.feet()), "an empty drop was chosen over a safe neighbor");
+            to.setBlockAndUpdate(floor, Blocks.MAGMA_BLOCK.defaultBlockState());
+            h.assertTrue(!ReachLanding.clear(to, first), "a magma floor qualified as footing");
+            to.setBlockAndUpdate(floor, prior.get(floor));
+            for (BlockPos cell : new BlockPos[]{first, marker.south(), marker.east(), marker.east().south(), marker.east(2)}) {
+                prior.put(cell.above(), to.getBlockState(cell.above()));
+                to.setBlockAndUpdate(cell.above(), Blocks.STONE.defaultBlockState());
+            }
+            h.assertTrue(ReachLanding.arrive(to) == null, "found a destination without headroom");
+            FormService.use(h.getLevel(), plate, player, InteractionHand.MAIN_HAND, ItemStack.EMPTY, hit);
+            h.assertTrue(player.serverLevel() == h.getLevel() && !player.getPersistentData().contains(ReachTravel.FROM)
+                    && BeamCharge.get(master) == RiftStabilizer.CROSS_FE, "an unsafe landing spent a crossing");
+        } finally {
+            prior.forEach((pos, state) -> to.setBlockAndUpdate(pos, state));
         }
     }
 
@@ -234,12 +289,15 @@ public final class RiftStabilizerGameTest {
             overworld.setBlockAndUpdate(spare, Blocks.AIR.defaultBlockState());
             overworld.setBlockAndUpdate(decoy, Blocks.AIR.defaultBlockState());
 
+            unsafeLanding(h, master, player, plateAbs, plateHit, longNoon);
             FormService.use(overworld, plateAbs, player, InteractionHand.MAIN_HAND, ItemStack.EMPTY, plateHit);
             h.assertTrue(player.level().dimension().equals(Reach.LONG_NOON.dimension),
                     "using the charged plate sends the player to exile_frontier:long_noon, was " + player.level().dimension().location());
             h.assertTrue(BeamCharge.get(master) == 0L, "one crossing spent CROSS_FE from the port");
 
-            BlockPos lodestone = ReachTravel.landing(longNoon);
+            var arrival = ReachLanding.arrive(longNoon);
+            h.assertTrue(arrival != null && player.blockPosition().equals(arrival.feet()), "wrong arrival cell");
+            BlockPos lodestone = arrival.marker();
             h.assertTrue(longNoon.getBlockState(lodestone).is(Blocks.LODESTONE), "landing lodestone stands at Long Noon origin");
             rejectDecoys(h, player, longNoon, lodestone);
             player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);

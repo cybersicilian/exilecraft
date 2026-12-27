@@ -1,6 +1,11 @@
 package com.cybersicilian.exile_frontier.reach;
 
+import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
+import com.cybersicilian.exile_core.hints.ExileHints;
+import com.cybersicilian.exile_core.hints.HintTip;
 import com.cybersicilian.exile_frontier.ExileFrontier;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
@@ -47,19 +52,23 @@ public final class ReachTravel {
         // A second door cannot overwrite the one way home.
         if (player.serverLevel() == to || (Reach.of(player.level()).isPresent()
                 && player.getPersistentData().contains(FROM))) return false;
-        BlockPos landing = landing(to);
-        if (landing == null) return false;
+        ReachLanding.Arrival arrival = ReachLanding.arrive(to);
+        if (arrival == null) return false;
+        BlockPos landing = arrival.marker();
+        BlockPos feet = arrival.feet();
         CompoundTag from = new CompoundTag();
         from.putString("dim", player.level().dimension().location().toString());
         from.putDouble("x", player.getX());
         from.putDouble("y", player.getY());
         from.putDouble("z", player.getZ());
         ReachLanding.stamp(from, to, landing);
-        if (!move(player, to, landing.getX() + 0.5, landing.getY(), landing.getZ() + 2.5)) return false;
+        if (!move(player, to, feet.getX() + 0.5, feet.getY(), feet.getZ() + 0.5)) return false;
         player.getPersistentData().put(FROM, from);
         flash(to, landing);
         ReachResidents.arrived(to, reach, landing);
-        player.displayClientMessage(Component.translatable(KEY + "return", landing.getY()), true);
+        Cue.mark(player, landing);
+        ExileHints.fire(player, "exile_frontier:reach_guide", "landing",
+                new HintTip.Where(Component.translatable(KEY + "landing", landing.getY()), HintTip.Anchor.block(landing)));
         return true;
     }
 
@@ -91,16 +100,21 @@ public final class ReachTravel {
 
     static boolean returnHome(ServerPlayer player, Transfer transfer) {
         CompoundTag from = player.getPersistentData().getCompound(FROM);
-        boolean arrived;
+        ServerLevel home = null;
         if (validHome(from)) {
             ResourceLocation id = ResourceLocation.tryParse(from.getString("dim"));
             if (id == null) return false;
-            ServerLevel home = player.server.getLevel(ResourceKey.create(Registries.DIMENSION, id));
-            if (home == null) return false;
-            arrived = transfer.move(player, home, from.getDouble("x"), from.getDouble("y"), from.getDouble("z"));
+            home = player.server.getLevel(ResourceKey.create(Registries.DIMENSION, id));
+            if (home == null) return false; // An unavailable dimension can come back.
+        }
+        double y = from.getDouble("y");
+        boolean arrived;
+        if (home != null && home != player.serverLevel()
+                && y >= home.getMinBuildHeight() && y + player.getBbHeight() <= home.getMaxBuildHeight()) {
+            arrived = transfer.move(player, home, from.getDouble("x"), y, from.getDouble("z"));
         } else {
-            // A legacy visitor without usable coordinates can always reach the ordinary world spawn.
-            ServerLevel home = player.server.overworld();
+            // No usable departure, including an address that points straight back into this Reach.
+            home = player.server.overworld();
             BlockPos spawn = home.getSharedSpawnPos();
             arrived = transfer.move(player, home, spawn.getX() + 0.5, spawn.getY(), spawn.getZ() + 0.5);
         }
@@ -109,8 +123,6 @@ public final class ReachTravel {
     }
 
     public static void leave(ServerPlayer player) { returnHome(player); }
-
-    static BlockPos landing(ServerLevel reach) { return ReachLanding.arrive(reach); }
 
     @SubscribeEvent
     public static void useLodestone(PlayerInteractEvent.RightClickBlock e) {
@@ -125,14 +137,20 @@ public final class ReachTravel {
         var intent = ReachLanding.use(source, trip, at, player.isShiftKeyDown() && player.getOffhandItem().isEmpty());
         if (intent == ReachLanding.Return.PASS) return;
         if (intent == ReachLanding.Return.HINT) {
-            player.displayClientMessage(Component.translatable(KEY + "recover"), true);
+            Cue.mark(player, at);
+            Cue.read(player, List.of(Component.translatable(KEY + "recover")));
+            e.setCanceled(true);
+            e.setCancellationResult(InteractionResult.CONSUME);
             return;
         }
         e.setCanceled(true);
         boolean moved = returnHome(player);
         e.setCancellationResult(moved ? InteractionResult.SUCCESS : InteractionResult.FAIL);
         if (moved) flash(source, at);
-        else player.displayClientMessage(Component.translatable(KEY + "retry"), true);
+        else {
+            Cue.no(player, at, Why.PLACE);
+            ExileHints.fire(player, "exile_frontier:reach_guide", "retry", HintTip.Where.of(source.getBlockState(at), at));
+        }
     }
 
     /** The Reach's edge: a player past {@link #BOUND} is set back inside. */
@@ -144,7 +162,7 @@ public final class ReachTravel {
         if (Math.abs(x) <= BOUND && Math.abs(z) <= BOUND) return;
         double edge = BOUND - 4;
         player.teleportTo(Mth.clamp(x, -edge, edge), player.getY(), Mth.clamp(z, -edge, edge));
-        com.cybersicilian.exile_core.cue.Cue.no(player, com.cybersicilian.exile_core.cue.Why.PLACE);   // the Reach's edge
+        Cue.no(player, Why.PLACE);   // the Reach's edge
     }
 
     static void flash(ServerLevel level, BlockPos at) {

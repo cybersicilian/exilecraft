@@ -9,6 +9,7 @@ import com.cybersicilian.exile_commons.town.Settlement;
 import com.cybersicilian.exile_commons.town.Townsperson;
 import com.cybersicilian.exile_core.ask.Errands;
 import com.cybersicilian.exile_core.character.Characters;
+import com.cybersicilian.exile_core.cue.Cue;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -102,7 +103,7 @@ public final class ErrandBoard {
             if (book.met(who, x.ask().id()) || book.promised(who, x.ask().id())) return false;
             if (x.to() != null) {
                 CarryTransfer.Result result = CarryTransfer.accept(player, town, x, f.name().getString());
-                player.displayClientMessage(result.words(), true);
+                Cue.read(player, List.of(result.words()));
                 return result == CarryTransfer.Result.ISSUED;
             }
             book.promise(who, x, f.name().getString());
