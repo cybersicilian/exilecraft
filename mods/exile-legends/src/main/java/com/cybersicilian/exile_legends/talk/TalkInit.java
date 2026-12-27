@@ -17,6 +17,8 @@ public final class TalkInit {
             e.addListener(TalkBook.INSTANCE);
             e.addListener(LocalSpeech.INSTANCE);
         });
+        com.cybersicilian.exile_commons.world.TownTopics.register(FavourTalk.PROVIDER);
+        FavourTrail.init();
         com.cybersicilian.exile_commons.world.TownTopics.register(TalkActions.IN_BOX);
         com.cybersicilian.exile_core.ask.Asks.register(TalkInit::reeve);
     }

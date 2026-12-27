@@ -4,6 +4,7 @@
 
 ## Entering the conversation
 
+* Choose [Stories & favours](favours.md) with a willing adult for local customs, advice for your people and tracked work that builds regard and settlement renown.
 * In the Wake Hall choose **Where do I start?**. The Caretaker checks this character’s first missing Landfall mark, including alternate credit. Its home answer uses the character’s own recorded home. It gives coordinates only for the same dimension. The existing spares page owns every transfer.
 * Ask a willing adult **How’s the town?** in the ordinary talk box. Follow the trade, the current act, the next tier, language practice or a local job. The speaker’s everyday services return in one choice. A held conversation, such as a witness stopping the player, keeps precedence.
 * The 28 professions, guard, lamplighter and a fallback resident each have a first greeting, a return greeting and a friendly return, then three questions with one follow-up each. Familiarity is recorded per character and trade. Friendly standing is checked against this individual. The act branch is personal and can only name the current act through First Spark. Neither branch awards a mark.

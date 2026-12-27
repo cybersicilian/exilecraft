@@ -1,5 +1,9 @@
 # Design calls from the progression ledger
 
+## Stories & favours (#3702, 2026-12-27)
+
+Keep [favours](../dialogue/favours.md) alongside daily town errands. A completed title leaves one permanent receipt per character and settlement. Renown counts those receipts to unlock work even as personal regard drifts. Trading still uses ordinary regard. Waiving the giver’s available copper earns extra local recognition. Only the first distinct capital above a town shares credit, using realm membership before generated hubs. A trade route alone never establishes a parent.
+
 ## 2026-12-27 · Heartblood Altar
 
 Bind boss calls, equipment and trophy assemblies on a dedicated Arcana tray. Its copper, stone, dye and
