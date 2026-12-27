@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 14:08 MST, by codex-mcp-client: Published download page requirements and changelog (#3706). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 14:13 MST, by codex-mcp-client: Bound both NeoForge splitter modes to 1 MiB before compression and exclude unwritten tail bytes (#3708). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -96,7 +96,7 @@ Prior alpha and server ZIP checks in 2026-12-27/break. Keep `refs/rescue/exilecr
 
 **2026-12-27 · [#3702](https://github.com/cybersicilian/exilecraft/issues/3702) · [Guide](http://exo/office/o-c1b2032003f6) · [NPCs](http://exo/office/o-769f42c51b43).** aefaf894a4 in alpha 44f91ba79 adds 465 replies, 99 personal hints, 36 lessons, town growth advice, reserves and paid deliveries. [Checks](docs/dialogue/neighbours.md) passed including 5 GameTests. Two-player Survival remains open.
 
-**2026-12-27 · [#3707](https://github.com/cybersicilian/exilecraft/issues/3707)** · [Contabo](server/README.md) fetched be4cc69ad377, rechecked at 13:36 MST and reopened on Java 1.21.1 at 13:42. Public status omits the running SHA. Previous pair a451986a24ee / 3791a699670c. Signed-in join failed on a 2,272,320-byte frame ([#3708](https://github.com/cybersicilian/exilecraft/issues/3708)). Pod overflow uses safe hall floor locally. Run WakeArrivalGameTest (#3337). Stopped backup tested. QA 28d61da292c8 unbootable. Rollback simulated.
+**2026-12-27 · [#3707](https://github.com/cybersicilian/exilecraft/issues/3707)** · [Contabo](server/README.md) fetched be4cc69ad377, rechecked at 13:36 MST and reopened on Java 1.21.1 at 13:42. Public status omits the running SHA. Previous pair a451986a24ee / 3791a699670c. 2,272,320-byte join failed. Core split fix source only ([#3708](https://github.com/cybersicilian/exilecraft/issues/3708)). Pod overflow uses safe hall floor locally. Run WakeArrivalGameTest (#3337). Stopped backup tested. QA 28d61da292c8 unbootable. Rollback simulated.
 
 **2026-12-27 · [#3706](https://github.com/cybersicilian/exilecraft/issues/3706)** · [Download](https://mc.iancaltabiano.com/download) now links #requirements and #changelog. Verified downloads, signed updates, Nightly and [Java routing](launcher/delivery/DNS.md).
 
@@ -161,7 +161,7 @@ Further current-state details: [current state archive](docs/handoff/current-stat
 
 ## Triage
 
-- Agents, M, [#3708](https://github.com/cybersicilian/exilecraft/issues/3708) — Identify the oversized join packet and verify signed-in world entry and rejoin on a paired release.
+- Agents, M, [#3708](https://github.com/cybersicilian/exilecraft/issues/3708) — Build the paired fix when requested. Check server split IDs and authenticated join and rejoin.
 
 - Human, M, [#3705](https://github.com/cybersicilian/exilecraft/issues/3705) — On the next requested build test a full board, faded wheat offer, two returning visitors, moved sacks after restart and a refused Choir summon.
 
@@ -214,7 +214,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Open work
 
-- [#3708](https://github.com/cybersicilian/exilecraft/issues/3708) · Nightly 20261227.2 reached NeoForge configuration and disconnected before entry. Inspect the server packet type and framing after compression. See 2026-12-27/ple/work/join-evidence.log and #3707.
+- [#3708](https://github.com/cybersicilian/exilecraft/issues/3708) · Nightly 20261227.2 failed during configuration (2026-12-27/ple/work/join-evidence.log). Core PacketFrameMixin bounds NeoForge 21.1.267 outbound parts and removes padding. Java 21 standalone tests passed. Verify active SHA (#3707), server “Splitting” IDs and world entry twice on a paired release. No live fix yet.
 
 - [#3700](https://github.com/cybersicilian/exilecraft/issues/3700) · Check alternate opening routes in the [Survival guide](http://exo/office/o-fe5ba64ffd76) with two players.
 
@@ -312,9 +312,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-27 14:08 MST** · codex-mcp-client · `h-ac541d` — Published download page requirements and changelog (#3706). **Next:** Keep the dated website notes in downloads.mjs current with each release.
-- **2026-12-27 13:43 MST** · codex-mcp-client · `h-5b35fa` — Published paired Nightly 0.1.0-alpha.20261227.2 from d23d29704. **Next:** For #3707 verify the active SHA with admin status when available and check a signed-in join.
-- **2026-12-27 13:38 MST** · codex-mcp-client · `h-09eaad` — c594a2d367 and e0956b7ac6 cover freight, half loads, tracks, Delve recall and returning a fork. **Next:** #3705 on the next requested build.
+- **2026-12-27 14:13 MST** · codex-mcp-client · `h-8e148e` — Bound both NeoForge splitter modes to 1 MiB before compression and exclude unwritten tail bytes (#3708). **Next:** On next requested paired release verify running SHA, check server Splitting lines for packet ID and confirm signed-in world entry, disconnect and rejoin.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
