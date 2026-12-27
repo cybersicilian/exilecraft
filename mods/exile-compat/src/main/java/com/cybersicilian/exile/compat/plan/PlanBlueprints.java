@@ -1,9 +1,8 @@
 package com.cybersicilian.exile.compat.plan;
 
 import com.cybersicilian.exile.rules.multiblock.plan.BlockPlan;
-import com.cybersicilian.exile_core.multiblock.MultiblockDefinition;
+import com.cybersicilian.exile_core.multiblock.ConstructionPlans;
 import com.cybersicilian.exile_core.multiblock.MultiblockTable;
-import com.google.gson.JsonObject;
 import com.projectreddog.minetorio.blueprint.Blueprint;
 import com.projectreddog.minetorio.blueprint.BlueprintInfo;
 import java.util.ArrayList;
@@ -15,18 +14,13 @@ import java.util.Optional;
 import java.util.function.ToIntFunction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 
 /**
@@ -44,10 +38,12 @@ public final class PlanBlueprints {
     private PlanBlueprints() {}
 
     /** Every definition a plan can show (complete with the default blocks), in id order. */
-    public static List<ResourceLocation> offered() {
+    public static List<ResourceLocation> offered() { return offered(Integer.MAX_VALUE); }
+
+    static List<ResourceLocation> offered(int reached) {
         List<ResourceLocation> out = new ArrayList<>();
         for (ResourceLocation id : MultiblockTable.INSTANCE.ids()) {
-            if (plan(id, b -> 0).filter(BlockPlan::complete).isPresent()) out.add(id);
+            if (MultiblockTable.INSTANCE.get(id).orElseThrow().act() <= reached && plan(id, b -> 0).filter(BlockPlan::complete).isPresent()) out.add(id);
         }
         out.sort(Comparator.comparing(ResourceLocation::toString));
         return out;
@@ -55,7 +51,11 @@ public final class PlanBlueprints {
 
     /** The definition after {@code current} in {@link #offered()}, wrapping round; the first when current isn't offered. */
     public static Optional<ResourceLocation> next(ResourceLocation current) {
-        List<ResourceLocation> all = offered();
+        return next(current, Integer.MAX_VALUE);
+    }
+
+    static Optional<ResourceLocation> next(ResourceLocation current, int reached) {
+        List<ResourceLocation> all = offered(reached);
         if (all.isEmpty()) return Optional.empty();
         int at = current == null ? -1 : all.indexOf(current);
         return Optional.of(all.get((at + 1) % all.size()));
@@ -63,8 +63,7 @@ public final class PlanBlueprints {
 
     /** A definition laid out, choosing blocks by what the builder carries ({@code b -> 0} for the defaults). */
     public static Optional<BlockPlan> plan(ResourceLocation id, ToIntFunction<String> carried) {
-        return MultiblockTable.INSTANCE.get(id).map(def -> BlockPlan.of(def.pattern(), controllerBlock(def),
-                PlanBlueprints::tagMembers, PlanBlueprints::known, carried));
+        return MultiblockTable.INSTANCE.get(id).map(def -> ConstructionPlans.resolve(def, carried));
     }
 
     /** A definition's plan as a MineTorio blueprint tag, labelled with its name; empty when it is incomplete. */
@@ -98,43 +97,11 @@ public final class PlanBlueprints {
      */
     public static Optional<Integer> stamp(ServerLevel level, ResourceLocation id, String label, BlockPos at,
                                           Direction facing, Player player) {
-        Map<String, Integer> bag = carried(player);
+        Map<String, Integer> bag = ConstructionPlans.carried(player);
         return blueprint(id, label, b -> bag.getOrDefault(b, 0)).map(tag -> {
             Blueprint.stamp(level, tag, at, facing, false, player, STAMP_BUDGET_NANOS);
             return Blueprint.count(tag);
         });
-    }
-
-    /** How many of each block (by id) the player's inventory holds as items. */
-    static Map<String, Integer> carried(Player player) {
-        Map<String, Integer> out = new HashMap<>();
-        for (ItemStack stack : player.getInventory().items) {
-            if (stack.getItem() instanceof BlockItem bi) {
-                out.merge(BuiltInRegistries.BLOCK.getKey(bi.getBlock()).toString(), stack.getCount(), Integer::sum);
-            }
-        }
-        return out;
-    }
-
-    /** The controller block of a definition whose pattern has no key for its controller cell: {@code properties.plan.controller}. */
-    static Optional<String> controllerBlock(MultiblockDefinition def) {
-        JsonObject plan = def.section("plan");
-        return plan.has("controller") ? Optional.of(plan.get("controller").getAsString()) : Optional.empty();
-    }
-
-    private static List<String> tagMembers(String tag) {
-        ResourceLocation rl = ResourceLocation.tryParse(tag);
-        if (rl == null) return List.of();
-        List<String> out = new ArrayList<>();
-        for (Holder<Block> h : BuiltInRegistries.BLOCK.getTagOrEmpty(TagKey.create(Registries.BLOCK, rl))) {
-            h.unwrapKey().ifPresent(k -> out.add(k.location().toString()));
-        }
-        return out;
-    }
-
-    private static boolean known(String id) {
-        ResourceLocation rl = ResourceLocation.tryParse(id);
-        return rl != null && BuiltInRegistries.BLOCK.containsKey(rl);
     }
 
     private static CompoundTag stateOf(String id) {

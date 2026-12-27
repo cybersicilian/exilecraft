@@ -5,6 +5,10 @@ import com.cybersicilian.exile.rules.multiblock.BlockMatcher;
 import com.cybersicilian.exile.rules.multiblock.plan.BlockPlan;
 import com.cybersicilian.exile_core.api.FormedMultiblock;
 import com.cybersicilian.exile_core.multiblock.MultiblockTable;
+import com.cybersicilian.exile_core.multiblock.FrameGuide;
+import com.projectreddog.minetorio.blueprint.GhostBlockEntity;
+import io.netty.buffer.Unpooled;
+import net.minecraft.network.FriendlyByteBuf;
 import com.projectreddog.minetorio.blueprint.Blueprint;
 import java.util.ArrayList;
 import java.util.List;
@@ -46,11 +50,57 @@ public final class PlanGameTest {
         for (ResourceLocation id : MultiblockTable.INSTANCE.ids()) {
             Optional<BlockPlan> plan = PlanBlueprints.plan(id, b -> 0);
             if (plan.isEmpty()) { incomplete.add(id.toString()); continue; }
+            BlockPlan layout = plan.get();
+            FrameGuide guide = FrameGuide.of(MultiblockTable.INSTANCE.get(id).orElseThrow(), layout);
+            FriendlyByteBuf buf = new FriendlyByteBuf(Unpooled.buffer());
+            try {
+                var listing = new FrameGuide.Listing(List.of(guide));
+                FrameGuide.Listing.CODEC.encode(buf, listing);
+                helper.assertTrue(FrameGuide.Listing.CODEC.decode(buf).equals(listing), "guide round trip " + id);
+            } finally {
+                buf.release();
+            }
+            for (var cell : layout.cells()) {
+                char key = guide.layers().get(cell.y()).get(cell.z()).charAt(cell.x());
+                helper.assertTrue(cell.key() == key && guide.palette().get(key).chosen().equals(cell.block()), "wrong layer " + id);
+            }
+            if (layout.complete()) {
+                var blueprint = PlanBlueprints.blueprint(layout);
+                for (Direction facing : Direction.Plane.HORIZONTAL) {
+                    var corner = Blueprint.stampCorner(blueprint, AT, facing);
+                    var rotation = Blueprint.rotation(blueprint, facing);
+                    var entries = Blueprint.entries(helper.getLevel(), blueprint, corner, rotation);
+                    var places = new java.util.HashSet<BlockPos>();
+                    for (var entry : entries) places.add(entry.offset());
+                    for (var cell : layout.cells()) {
+                        helper.assertTrue(places.remove(guide.position(AT, facing, cell.x(), cell.y(), cell.z())),
+                                "hologram differs from construction blueprint " + id + " " + facing);
+                    }
+                    helper.assertTrue(places.isEmpty(), "extra robot cells " + id);
+                }
+            }
             List<Character> missing = plan.get().unresolved().stream().filter(k -> !onlyAbsentMods(id, k)).toList();
             if (!missing.isEmpty() || plan.get().cells().isEmpty()) incomplete.add(id + " " + missing);
         }
         helper.assertTrue(!MultiblockTable.INSTANCE.ids().isEmpty(), "no multiblock definitions loaded");
         helper.assertTrue(incomplete.isEmpty(), "plans with keys no block was found for: " + incomplete);
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", templateNamespace = ExileCompat.MOD_ID, batch = BATCH)
+    public static void journalAndRobotsShareTheHeldPlan(GameTestHelper helper) {
+        var player = com.cybersicilian.exile_core.progress.ProgressGameTest.player(helper, "journal_test");
+        var rows = FrameGuide.listing(player).rows();
+        helper.assertTrue(rows.stream().allMatch(r -> r.act() == 0), "later act visible to a new player");
+        helper.assertTrue(rows.stream().anyMatch(r -> r.id().equals(STOREHOUSE)), "missing Landfall storehouse");
+        var stack = new net.minecraft.world.item.ItemStack(Plans.PLAN.get());
+        player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, stack);
+        PlanNetwork.choose(player, STOREHOUSE);
+        helper.assertTrue(Plans.PLAN.get().shows(stack, STOREHOUSE), "could not load the journal plan");
+        helper.assertTrue(Blueprint.count(PlanItem.pageOf(stack)) == PlanBlueprints.plan(STOREHOUSE, b -> 0).orElseThrow().cells().size(),
+                "held blueprint differs from the journal");
+        PlanNetwork.choose(player, ResourceLocation.parse("exile_core:factory_hall"));
+        helper.assertTrue(Plans.PLAN.get().shows(stack, STOREHOUSE), "server accepted a future page");
         helper.succeed();
     }
 
@@ -62,6 +112,9 @@ public final class PlanGameTest {
         Blueprint.stamp(helper.getLevel(), page, helper.absolutePos(AT), Direction.NORTH, false, null, Long.MAX_VALUE);
         helper.runAfterDelay(2, () -> {
             int ghosts = count(helper, pos -> BuiltInRegistries.BLOCK.getKey(helper.getLevel().getBlockState(pos).getBlock()).equals(GHOST));
+            int jobs = count(helper, pos -> helper.getLevel().getBlockEntity(pos) instanceof GhostBlockEntity ghost
+                    && ghost.wantsRobot(helper.getLevel().getGameTime()));
+            helper.assertTrue(jobs == plan.cells().size(), "construction robots can see " + jobs + " of " + plan.cells().size());
             helper.assertTrue(ghosts == plan.cells().size(), "ghosts " + ghosts + ", planned " + plan.cells().size());
             helper.succeed();
         });

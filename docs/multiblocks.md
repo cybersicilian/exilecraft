@@ -123,22 +123,34 @@ Ian, 2026-12-05: "we do need a standard way to go ahead and actually start facil
 sort of blueprint viewer (ooh, can we use minetorio's blueprint system?)". Then, by card: **plans from Act 1**.
 Issue [#2376](https://github.com/cybersicilian/exilecraft/issues/2376).
 
-**MineTorio's blueprints are the viewer and the builder.** MineTorio (an upstream jar, so we integrate rather than
-change it) already has stored layouts, a 3D tooltip preview, a library, import strings, and ghost blocks that the player
-fills by hand or that construction robots fill. Exile writes no viewer of its own.
+**J → Home → Multiblocks** opens a searchable list from Landfall through your current act.
+Choose a machine by name or purpose, then use the size arrows and mirror switch where available.
+Read the diagram from the bottom layer up, with the front facing you. Scroll over the diagram
+to change layers. Hover a symbol for alternatives and its total count. Blank spaces are unrestricted.
+Leave cells marked **Leave clear** open unless using a listed alternative.
 
-1. **One source.** The definitions in `exile/multiblocks/` (with #2298's sized templates) are turned into MineTorio
-   blueprints by an adapter in `exile-compat`. Nobody writes a blueprint by hand. Each pattern key names a tag. When the
-   plan is placed, the adapter uses the tag member the player carries the most of, or the tag's first member if they
-   carry none.
-2. **The plan, from Act 1.** It is a book of read-only pages, one per multiblock and one per size for the kiln and
-   bloomery. Paper and charcoal at the workbench (default). A page shows the 3D preview and the blocks it needs. Using
-   it places the shape as ghosts, which the player fills by hand. Then any hammer forms it.
-3. **Act 6 keeps the rest.** Capturing and editing layouts, and robots building them, stay with MineTorio's own
-   blueprint, book and planners (#1336, Engineering 38). Robots will also fill a plan's ghosts once you have them. A
-   page can be copied out as a blueprint code into a book or the library.
-4. **Unfinished frames** still get the cue kit's `want` ghosts (step 2 above). The plan is the way to get the whole
-   shape in advance; the ghosts are for frames the player started without one.
+1. **Build by hand.** Select **Hologram**, face into the build and aim at the centre of its front edge.
+   Press the journal key to pin, or sneak and press it to cancel. A double outline marks a blocked cell.
+   The guide shows the lowest unfinished layer and accepts matching alternatives. Remove it with × beside
+   Hologram. It is private and clears on completion, disconnect or world change.
+2. **Make a construction order.** From Act 1, craft a Multiblock Plan from paper and charcoal.
+   Hold it, select the layout in the journal and click **Load held plan**. Use the plan on the ground
+   to stamp MineTorio ghosts. Aim at the same spot facing the same way to match a hologram.
+   The plan uses the most plentiful allowed block in your inventory when stamped, so changes to your
+   inventory can change the material. Use a forming hammer on the completed frame where indicated.
+3. **From Act 6**, construction robots in a supplied roboport's range can take the stamped jobs.
+   Fill unsupported cells such as water by hand. Capturing layouts, editing and sharing codes still
+   use MineTorio's tools. A private projection alone creates no jobs.
+4. **Extend the guide.** Add a definition to `exile/multiblocks`. Set `act` for the first act
+   (defaults to `upgrades.act`). Sizes share `form.group`, with a `_mirrored` suffix on alternate layouts.
+   Supply `<namespace>.multiblock.use.<group>` in the language file, using the definition path for
+   ungrouped builds. Run `python3 -B tools/tests/test_multiblock_journal.py`.
+
+Exile Core's `ConstructionPlans.resolve` selects the same blocks for the journal and MineTorio.
+`FrameGuide` sends eligible layouts and alternatives only when the page opens. The held plan
+receives a definition ID that the server validates against the player's act. The ordinary item
+interaction handles world placement. `PlanGameTest` compares all four orientations with MineTorio
+and checks that stamped Storehouse ghosts request a construction robot.
 
 **Where the code is** (#2376, built 2026-12-05). The layout rule is pure and tested: `exile-rules`
 `multiblock/plan/BlockPlan` (the pattern at rotation 0, one block per cell counted from the box's corner; open keys
@@ -149,7 +161,7 @@ charcoal, ledger row in `gear.csv`), its page kept in the stack's custom data so
 definitions; `client/PlanPreview` hands the page to MineTorio's tooltip preview; `PlanGameTest` (`-PwithMinetorio`).
 A pattern with no key for its controller cell names the controller block in `properties.plan.controller` (the
 storehouse and factory hall). Use in the air opens the page picker (`client/PlanPicker`, `PlanNetwork`, #2429, not
-compiled): a searchable table of every page (name, act, size, blocks) beside MineTorio's preview; a click turns the
+compiled): a searchable table of available pages (name, act, size, blocks) beside MineTorio's preview; a click turns the
 plan; "Copy as blueprint code" puts the page's MineTorio import string on the clipboard. Left for later: the plan's own sprite (it borrows MineTorio's
 blueprint picture, [#2430](https://github.com/cybersicilian/exilecraft/issues/2430)).
 

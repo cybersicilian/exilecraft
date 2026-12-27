@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 16:22 MST, by codex-mcp-client: Heartblood Circle #3712 adds an optional formed altar base, Dusk plan and two Act 1 rites. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 16:32 MST, by codex-mcp-client: Ledger multiblocks group 91 layouts into 56 entries, show uses and layers, pin a personal guide and load plans for construction robots (#3716). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -82,6 +82,8 @@ Additional current work is recorded in [the current state archive](docs/handoff/
 
 ## Current state
 
+**2026-12-27 · [Journal multiblocks](docs/multiblocks.md#plans-one-viewer-for-every-multiblock) · [#3716](https://github.com/cybersicilian/exilecraft/issues/3716)** · J → Home → Multiblocks groups 91 layouts into 56 entries through the player's act. Private holograms guide each layer. Load a held plan and stamp it for MineTorio robots. Seven offline tests and source analysis passed. Unbuilt. On the next authorized build run PlanGameTest with MineTorio, then check both kiln orientations, layer changes and roboport pickup in Survival.
+
 **2026-12-27 · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Keep Nightly .5 unchanged. Private .5-ram8.1 f5b0e2aa0058 in 2026-12-27/ple/work/ram8/trial5-1. Auto on supported packs targets ≤8192 MiB with a 4 GiB heap. Mac runtime, simulated selection and two-file publisher preview passed. Windows runtime inspected only. Revised launcher passed custom setting migration on both launchers. See 2026-12-27/resu/work/plan8.md.
 
 **2026-12-27 · [Foundry Keeper](docs/bosses/06-foundry-keeper.md)** · The Archivist requires the caller's own Act 4 or later and local night. Offline Java analysis and 264 simulated cases passed. Run FoundryGameTest on the next authorized build and check mixed-act visitors in [#3702](https://github.com/cybersicilian/exilecraft/issues/3702).
@@ -144,7 +146,7 @@ Further current-state details: [current state archive](docs/handoff/current-stat
 
 - Agents, M, [#3709](https://github.com/cybersicilian/exilecraft/issues/3709) — h-580711 owns the private client. Verify stock and compact joins, rejoin and ordinary play.
 
-- Human, M, [#3716](https://github.com/cybersicilian/exilecraft/issues/3716) — Verify machine use, plans and Ledger credit on Nightly .5.
+- Human, M, [#3716](https://github.com/cybersicilian/exilecraft/issues/3716) — Verify machine use and Ledger credit on .5, then holograms and robot orders on the next combined build.
 
 - Human, S, [#3715](https://github.com/cybersicilian/exilecraft/issues/3715) — On Nightly .5 verify owner, OP, denied guest and live key changes.
 
@@ -320,6 +322,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-27 16:32 MST** · codex-mcp-client · `h-0841dc` — Ledger multiblocks group 91 layouts into 56 entries, show uses and layers, pin a personal guide and load plans for construction robots (#3716). **Next:** On next authorized build run PlanGameTest with MineTorio and check hologram alignment, mirrored kilns and robot pickup in Survival (#3716).
 - **2026-12-27 16:22 MST** · codex-mcp-client · `h-ce7a4e` — Heartblood Circle #3712 adds an optional formed altar base, Dusk plan and two Act 1 rites. **Next:** Run HeartbloodAltarGameTest with Frontier and check UI, rejoin and recovery in the next authorized pack.
 - **2026-12-27 16:13 MST** · codex-mcp-client · `h-4ba433` — Private #3709 Auto and revised upgrade checks passed on both launchers. **Next:** h-580711 and the RAM UI owner handle matched live runs.
 - **2026-12-27 16:08 MST** · codex-mcp-client · `h-e5066a` — Nightly .5 published on both feeds. **Next:** Verify stock joins and container hover (#3708, #3710), then the private 4 GiB run.

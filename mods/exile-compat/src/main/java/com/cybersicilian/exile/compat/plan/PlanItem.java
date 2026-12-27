@@ -2,6 +2,7 @@ package com.cybersicilian.exile.compat.plan;
 
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
+import com.cybersicilian.exile_core.progress.Acts;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.ChatFormatting;
@@ -38,7 +39,17 @@ import net.minecraft.core.component.DataComponents;
  * <p>The page lives in the stack's custom data: {@code Plan} (the definition id) and {@code Page} (its blueprint with
  * the default blocks), written on the server so a client without the definitions still draws the preview.</p>
  */
-public final class PlanItem extends Item {
+public final class PlanItem extends Item implements com.cybersicilian.exile_core.multiblock.ConstructionPlans.Sheet {
+    @Override
+    public void requestPage(ResourceLocation id) {
+        net.neoforged.neoforge.network.PacketDistributor.sendToServer(new PlanNetwork.Choose(id));
+    }
+
+    @Override
+    public boolean shows(ItemStack stack, ResourceLocation id) {
+        return planOf(stack).filter(id::equals).isPresent();
+    }
+
     static final String PLAN = "Plan";
     static final String PAGE = "Page";
 
@@ -82,7 +93,8 @@ public final class PlanItem extends Item {
     @Override
     public void inventoryTick(ItemStack stack, Level level, Entity holder, int slot, boolean selected) {
         // A fresh plan (from the recipe, a chest or the creative tab) opens at the first multiblock.
-        if (!level.isClientSide && planOf(stack).isEmpty()) PlanBlueprints.next(null).ifPresent(id -> turnTo(stack, id));
+        if (holder instanceof ServerPlayer player && planOf(stack).isEmpty())
+            PlanBlueprints.next(null, Acts.of(player)).ifPresent(id -> turnTo(stack, id));
     }
 
     @Override
@@ -118,7 +130,8 @@ public final class PlanItem extends Item {
     }
 
     private static void turn(ItemStack stack, Player player) {
-        PlanBlueprints.next(planOf(stack).orElse(null)).ifPresent(next -> {
+        if (!(player instanceof ServerPlayer sp)) return;
+        PlanBlueprints.next(planOf(stack).orElse(null), Acts.of(sp)).ifPresent(next -> {
             // The new page shows in the item's own name over the hotbar; the page turns aloud.
             if (turnTo(stack, next)) {
                 player.playNotifySound(SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.8f, 1.0f);

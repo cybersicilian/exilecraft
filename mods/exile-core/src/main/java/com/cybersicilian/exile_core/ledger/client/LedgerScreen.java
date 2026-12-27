@@ -94,7 +94,7 @@ public final class LedgerScreen extends Screen {
     enum Spread {
         DIARY(Chapter.DIARY), TREE(Chapter.DIARY), LAST_PAGE(Chapter.DIARY),
         SELF(Chapter.SELF), DRAFT(Chapter.SELF), BODY(Chapter.SELF), COMPANY(Chapter.SELF), REALM(Chapter.SELF),
-        HOME(Chapter.HOME), MEALS(Chapter.HOME), WORKS(Chapter.HOME),
+        HOME(Chapter.HOME), MEALS(Chapter.HOME), MULTIBLOCKS(Chapter.HOME), WORKS(Chapter.HOME),
         SKILLS(Chapter.SKILLS), FORMS(Chapter.SKILLS),
         PLACES(Chapter.WORLD), HISTORY(Chapter.WORLD), TONGUES(Chapter.WORLD), LIBRARY(Chapter.WORLD), WANTED(Chapter.WORLD), ADDED_WORLD(Chapter.WORLD),
         BESTIARY(Chapter.NATURE), HERBARIUM(Chapter.NATURE), LAPIDARY(Chapter.NATURE), FISHING(Chapter.NATURE), ADDED_NATURE(Chapter.NATURE),
@@ -141,6 +141,7 @@ public final class LedgerScreen extends Screen {
     private final ResearchSpread researchSpread = new ResearchSpread();
     private final MarksPage marksPage = new MarksPage();
     private final AdvancementsPage advancementsPage = new AdvancementsPage();
+    final MultiblocksPage multiblocks = new MultiblocksPage();
     private final WorksPage worksPage = new WorksPage();
     private final ChartSpread chartSpread = new ChartSpread();
     private final HistorySpread historySpread = new HistorySpread();
@@ -335,6 +336,7 @@ public final class LedgerScreen extends Screen {
             }
             case MEALS -> MealsPage.draw(c);
             case HOME -> HomePage.draw(c);
+            case MULTIBLOCKS -> multiblocks.draw(c);
             case WORKS -> worksPage.draw(c);
             case BODY -> BodyPage.draw(c);
             case COMPANY -> CompanySpread.draw(c);
@@ -493,6 +495,7 @@ public final class LedgerScreen extends Screen {
             case PROCESSES -> processesPage.search;
             case RESEARCH -> researchSpread.search;
             case HISTORY -> historySpread.search;
+            case MULTIBLOCKS -> multiblocks.search;
             case WORKS -> worksPage.search;
             case HOME -> HomePage.SEARCH;
             case ADDED_NATURE, ADDED_WORLD -> LedgerPages.search(spread);
@@ -523,6 +526,7 @@ public final class LedgerScreen extends Screen {
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
         ListSearch<?> search = search();
+        if (spread == Spread.MULTIBLOCKS && mouseX / k >= rx && multiblocks.scroll(scrollY)) return true;
         if (search != null && search.scrolled(mouseX / k, mouseY / k, scrollY)) return true;
         if (things() != null && things().scrolled(mouseX / k, mouseY / k, scrollY)) return true;
         if (spread == Spread.DRAFT && growthPage.scrolled(mouseX / k, mouseY / k, scrollY)) return true;

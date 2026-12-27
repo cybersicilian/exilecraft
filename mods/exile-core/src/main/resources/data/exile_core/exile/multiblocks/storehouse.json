@@ -1,5 +1,6 @@
 {
   "_comment": "The storehouse (design bible: Storage, Multiblocks): a 7 by 5 timber building, two storeys of storage inside a floor and a roof, with a doorway and the controller in the front wall. Build it with the front to any side; any wall block may be a storehouse rack. The interior (key I) becomes a stockpile while the building stands.",
+  "act": 0,
   "controller": "C",
   "layers": [
     ["FFFFFFF", "FFFFFFF", "FFFFFFF", "FFFFFFF", "FFFFFFF"],

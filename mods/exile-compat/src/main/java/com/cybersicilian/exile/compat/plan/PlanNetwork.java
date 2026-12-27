@@ -3,6 +3,7 @@ package com.cybersicilian.exile.compat.plan;
 import com.cybersicilian.exile.compat.ExileCompat;
 import com.cybersicilian.exile.rules.multiblock.plan.BlockPlan;
 import com.cybersicilian.exile_core.multiblock.MultiblockTable;
+import com.cybersicilian.exile_core.progress.Acts;
 import io.netty.buffer.ByteBuf;
 import java.util.ArrayList;
 import java.util.List;
@@ -33,7 +34,7 @@ import net.neoforged.neoforge.network.handling.IPayloadHandler;
 public final class PlanNetwork {
     private PlanNetwork() {}
 
-    /** One page: its definition, name, act (its core grade), size and block count, and its blueprint for the preview. */
+    /** One page: its definition, name, first act, size and block count, and its blueprint for the preview. */
     public record Row(ResourceLocation id, Component name, int act, int sizeX, int sizeY, int sizeZ, int blocks, CompoundTag page) {
         static final StreamCodec<RegistryFriendlyByteBuf, Row> CODEC = StreamCodec.of((buf, r) -> {
             ResourceLocation.STREAM_CODEC.encode(buf, r.id);
@@ -81,11 +82,12 @@ public final class PlanNetwork {
     /** Sends the picker its rows, with the page {@code stack} shows now. */
     static void open(ServerPlayer player, ItemStack stack) {
         List<Row> rows = new ArrayList<>();
-        for (ResourceLocation id : PlanBlueprints.offered()) {
+        int reached = Acts.of(player);
+        for (ResourceLocation id : PlanBlueprints.offered(reached)) {
+            int act = MultiblockTable.INSTANCE.get(id).orElseThrow().act();
             Optional<BlockPlan> plan = PlanBlueprints.plan(id, b -> 0);
             Optional<CompoundTag> page = PlanBlueprints.blueprint(id, PlanItem.multiblockName(id).getString(), b -> 0);
             if (plan.isEmpty() || page.isEmpty()) continue;
-            int act = MultiblockTable.INSTANCE.get(id).map(d -> d.upgrades().act()).orElse(1);
             BlockPlan p = plan.get();
             rows.add(new Row(id, PlanItem.multiblockName(id), act, p.sizeX(), p.sizeY(), p.sizeZ(), p.cells().size(), page.get()));
         }
@@ -93,7 +95,8 @@ public final class PlanNetwork {
     }
 
     /** Turns the plan in the player's hand to {@code id}. */
-    private static void choose(ServerPlayer player, ResourceLocation id) {
+    static void choose(ServerPlayer player, ResourceLocation id) {
+        if (MultiblockTable.INSTANCE.get(id).filter(d -> d.act() <= Acts.of(player)).isEmpty()) return;
         for (InteractionHand hand : InteractionHand.values()) {
             ItemStack stack = player.getItemInHand(hand);
             if (!(stack.getItem() instanceof PlanItem)) continue;
