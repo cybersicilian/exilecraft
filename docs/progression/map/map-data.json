@@ -8338,7 +8338,7 @@
    "name": "Chronicle, memorials, the Founding Record",
    "pillar": "settle",
    "act": 0,
-   "role": "What happened is written down: boss kills, deaths, place names, memorial stones; authored lore bound to real sites. After combat, each explorer may read the missing prize. One person carrying the right heirloom in its room settles a single deed for the party (#2391). On returning to the site, compare the shared account with your own discoveries. Kinship and prize clues stay personal. Reading again leaves deeds alone (#2391).",
+   "role": "What happened is written down: boss kills, deaths, place names, memorial stones; authored lore bound to real sites. After combat, each explorer may read the missing prize. One person carrying the right heirloom in its room settles a single deed for the party (#2391). On returning to the site, compare the shared account with your own discoveries. Kinship and prize clues stay personal. Reading again leaves deeds alone (#2391). A public line shows whether you had seen it. The choice expires when the character or the room instance changes (#2391).",
    "gap": "",
    "takes": [
     {
@@ -17829,7 +17829,7 @@
    "name": "Act bosses",
    "pillar": "fight",
    "act": 1,
-   "role": "The summoned bosses that open each act (Tolling Ring, Splinter Matriarch, Mossback Engine, Foundry Keeper, Slag Regent): their drops are the act's keystone materials. Hundredcar pins show two stages of wear apart from exposure and tail length. A fitting preview compares the natural armour slot before a Hollow Star fight (#3078, #3200). The tuning stone holds the Mended Fork only after a successful call. Replacing the occupied stone returns its fork once (#3199).",
+   "role": "The summoned bosses that open each act (Tolling Ring, Splinter Matriarch, Mossback Engine, Foundry Keeper, Slag Regent): their drops are the act's keystone materials. Hundredcar pins show two stages of wear apart from exposure and tail length. A fitting preview compares the natural armour slot before a Hollow Star fight (#3078, #3200). The tuning stone holds the Mended Fork only after a successful call. Replacing the occupied stone returns its fork once (#3199). Check Draw, Glassfall, Arc Chain and Glare protection at a smithing table. On Hundredcar a second crossbar marks the exposed cut that leaves exactly eleven cars (#3078, #3450).",
    "gap": "",
    "takes": [
     {
@@ -31390,7 +31390,7 @@
    "name": "The Reach doors: a rift held open by the Rift Stabilizer",
    "pillar": "power",
    "act": 10,
-   "role": "Each Reach is entered through a rift that a formed Rift Stabilizer holds open on a laser's beam (exile_frontier:rift_stabilizer, #2378); the Reach's own rule (rotation only, free heat, current from the sky, power as light) is what proves its tech line. The four mega-multiblock gates were dropped in the redraft (#2286; #461 to #463 closed unbuilt). The Stellar Cannon is charged by its own four chargers (#1962). Check footing before departure and return. Inspect a partial seal for the nearest missing condition. Keep the shard in the off hand to inspect safely (#2377, #3641).",
+   "role": "Each Reach is entered through a rift that a formed Rift Stabilizer holds open on a laser's beam (exile_frontier:rift_stabilizer, #2378); the Reach's own rule (rotation only, free heat, current from the sky, power as light) is what proves its tech line. The four mega-multiblock gates were dropped in the redraft (#2286; #461 to #463 closed unbuilt). The Stellar Cannon is charged by its own four chargers (#1962). Check footing before departure and return. Inspect a partial seal for the nearest missing condition. Keep the shard in the off hand to inspect safely (#2377, #3641). Crouch with both hands empty at the formed plate to read the held Reach, charge, return footing and current landing. An unloaded landing stays unverified. Standing use checks the crossing again (#2378).",
    "gap": "#3450: landed, never compiled or seen in play",
    "takes": [
     {

@@ -17963,3 +17963,22 @@ honeycomb and vanilla caps. A bucket treats a face with the paint roller's footp
 covers one piece before the press. The clear coat lives with paint so builders keep the wood's
 grain, shape and colour. No new oil, recipes or parallel lumber family. Save exposure by block,
 never by observer. Give the player a visible rotten stage and time to seal it before a hole opens.
+
+## 2026-12-27 · Read the risk before committing
+
+- **Rift stabilizer.** The plate names the actual window. A reading can discover a safe
+  arrival in ready chunks. It cannot request a landing, place a marker or spend a trip.
+  A crossing repeats the checks. The first landing may still need a real visit.
+- **Hollow Star.** Give the existing smithing table one deliberate gesture. Share the
+  fight's four gear checks so wrong-slot pieces and spare linings cannot promise extra cover.
+- **Hundredcar.** Put the second crossbar on the last short cut. The server still decides
+  which pins are hittable. The mark needs neither sound nor color.
+- **Delves.** Attribute a public memory to the visitor or to unnamed others. Recheck
+  character, room and return status on the click. A reload retires old choices.
+- **Town orders.** Preserve the current price and receipt rules. Challenge two sellers
+  competing for the last paid delivery and reject changed terms before taking goods.
+
+On the next requested build, check both plate orientations with a cold landing, inspect
+the same boots in the wrong and correct slots, cut an eleven-car tail beside a twelve-car
+one, switch characters at an old prompt and race a real store for one remaining order.
+Keep Survival acceptance on #3705.

@@ -20,6 +20,13 @@ full in the dark it made. It doesn't fight to win. It fights to keep what it has
 
 *Ledger, last page, before the fight:* "Nothing out there was built by us. Bring back what you can carry."
 
+## Before setting out
+
+Crouch with both hands empty and use a smithing table. The smith checks your current kit.
+Spring boots halve the Draw. A fitted lining halves the direct hit from Glassfall, even if
+you wear several. Fire can still catch. Grounding halves Arc Chain damage. A lens shortens
+the dazzle from Glare. Check again after changing gear. Use the table standing to smith.
+
 ## Summon and arena
 
 **The call.** The four keys go into the Stellar Cannon's chargers, on the crown of the gun whose bore is the south

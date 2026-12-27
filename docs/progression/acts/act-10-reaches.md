@@ -175,6 +175,11 @@ Parts: the **anchors** (crying obsidian, the eldritch-end palette's "holds a tea
 lintel's back middle: an Enderic Laser fills its beam charge, as the teleporter pad's) and the **plate** (the
 front-left foot).
 
+- **Check the plate.** Crouch with both hands empty and use the front-left plate.
+  One stable rift must sit inside the rotated window. A nearby tear, a brief split or two
+  openings cannot choose a destination. Read the name first, then check the charge and
+  your footing for the way home. An unloaded landing stays unverified. The reading spends
+  no charge and places no lodestone. Stand and use the plate to check again and cross.
 - **Which Reach.** The rift in the window says: a rift block leads to the Reach whose tag
   `#exile_frontier:rifts/<reach>` holds it. With no rift in the window the plate says "no rift to hold".
 - **The raw rift** (#2377, only what the stabilizer needs): four blocks, `exile_frontier:<reach>_rift`, bodiless and
