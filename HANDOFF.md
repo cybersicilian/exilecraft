@@ -110,7 +110,7 @@ Additional current work is recorded in [the current state archive](docs/handoff/
 
 **2026-12-27 · [#3711](https://github.com/cybersicilian/exilecraft/issues/3711)** · Casting grips, pour and anvil cues. 86 rule paths passed. Built in .5.
 
-**2026-12-27 · Nightly 0.1.0-alpha.20261227.5 · [#3706](https://github.com/cybersicilian/exilecraft/issues/3706)** · Published both feeds. Mac 5464d77937f4 verified all 14047 files through launcher 104, .4 c48b8a8ca8a7 retained. 445 client / 395 server JARs, 391 shared identical. Gradle 1,122 passed, one optional replay skipped. 21 supervisor and four publisher checks passed. Source at 15:55 MST was 789751797 plus the working inputs in 2026-12-27/resu/work (cut.json, pending-inputs.tar.gz, release.json, Nightly.mrpack). Includes f433295ab fixes. Later Foundry Keeper change fe066c497 and subsequent text edits missed the cutoff. Use Exilecraft. No local game boot, shared slot occupied.
+**2026-12-27 · Nightly 0.1.0-alpha.20261227.5 · [#3706](https://github.com/cybersicilian/exilecraft/issues/3706)** · Published both feeds. Mac 5464d77937f4 verified all 14047 files through launcher 104, .4 c48b8a8ca8a7 retained. 445 client / 395 server JARs, 391 shared identical. Gradle 1,122 passed, one optional replay skipped. 21 supervisor and four publisher checks passed. Source at 15:55 MST was 789751797 plus the working inputs in 2026-12-27/resu/work (cut.json, pending-inputs.tar.gz, release.json, Nightly.mrpack). Includes f433295ab fixes. Later Foundry Keeper change fe066c497 and subsequent text edits missed the cutoff. Use Exilecraft. Stock .5 unplayed. Both fixes from .4 match the .5 archive and private .5-ram8.1 client byte for byte. The private run reached title and exited normally at 16:48 MST without connecting. Peak Mac process footprint 8,020 MiB. See 2026-12-27/ple/work/{live5,ram8/compact5}.
 
 **2026-12-27 · [Field trials](http://exo/office/o-dc77257d808e) · [#3705](https://github.com/cybersicilian/exilecraft/issues/3705).** c594a2d367 adds a priced half load, faded tracks and private Delve recall. It protects a single fork return and the opening shelf allowance. A receipt plus an unseen move can still look alike until a full count. e0956b7ac6 updates 27,093 entries in 531 systems. Maps matched d23d29704. Checked 17 Java files, two language files and bounded models. No build or play. [Prior trials](docs/handoff/current-state-archive.md) · [Shelf rules](docs/economy.md).
 
@@ -167,7 +167,7 @@ Further current-state details: [current state archive](docs/handoff/current-stat
 
 - Agents, M, [#3710](https://github.com/cybersicilian/exilecraft/issues/3710) — Validate container hover and rejoin on .5 through Exilecraft.
 
-- Agents, M, [#3708](https://github.com/cybersicilian/exilecraft/issues/3708) — Verify second login and identify the split packet from the live host.
+- Agents, M, [#3708](https://github.com/cybersicilian/exilecraft/issues/3708) — Verify entry and rejoin on the paired release, then check the running SHA and split packet ID.
 
 - Human, M, [#3705](https://github.com/cybersicilian/exilecraft/issues/3705) — On Nightly .5 test a full board, faded wheat offer, two returning visitors, moved sacks after restart and a refused Choir summon.
 
@@ -243,7 +243,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 - [#3710](https://github.com/cybersicilian/exilecraft/issues/3710) · .3 crashed on ContainerScreen hover after live play. CuriosCompat now checks occupied slots individually and skips missing bridge mappings. Recheck chest and gear hover and login twice. See 2026-12-27/ple/work/hotfix.
 
-- [#3708](https://github.com/cybersicilian/exilecraft/issues/3708) · .3 joined live at 14:50 MST, 29.34s to in-game, local player and overworld synced, 16 advancements and character creator visible. Rejoin on .5 and server packet ID pending. See 2026-12-27/ple/work/fix/signed-in.log and roster.log. Use Exilecraft only. Ian owns character creation.
+- [#3708](https://github.com/cybersicilian/exilecraft/issues/3708) · .3 joined live at 14:50 MST, 29.34s to in-game, local player and overworld synced, 16 advancements and character creator visible. Ian created the character and played until #3710. Mac .5 matches 391 shared JARs and 13,401 pack files in the published archive. Both joins on .5 and a VPS receipt remain open. See 2026-12-27/ple/work/{fix,live5}. Use Exilecraft only and coordinate with #3709 before play.
 
 - [#3700](https://github.com/cybersicilian/exilecraft/issues/3700) · Check alternate opening routes in the [Survival guide](http://exo/office/o-fe5ba64ffd76) with two players.
 
