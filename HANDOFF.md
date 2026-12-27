@@ -82,6 +82,8 @@ Additional current work is recorded in [the current state archive](docs/handoff/
 
 ## Current state
 
+**2026-12-27 · [Launcher offload and pack-only updates](launcher/README.md#play) · [#3722](https://github.com/cybersicilian/exilecraft/issues/3722)** · After install, retain active, migration source, known-good and pinned instances. Older managed builds keep all unique files and recover verified shared JARs offline with Restore. On copies of .3/.4/.5, 436 duplicate JARs offloaded, all 445 restored exactly. Pack pins and update guards cover NeoForge, DH and individual mod prompts. Launcher and config tests passed. Release owner checks startup and join in the combined .6 build.
+
 **2026-12-27 · [Drying rooms](docs/rooms.md#drying-rooms) · [#3719](https://github.com/cybersicilian/exilecraft/issues/3719)** · Plain flesh still makes jerky. Salt first for leather, rehang below 30% humidity for Dry Leather. Pans adjust room air. 69 offline tests and 14 Java source checks passed. Unbuilt. Progression failures tracked in [#3714](https://github.com/cybersicilian/exilecraft/issues/3714).
 
 **2026-12-27 · [Damp cellars](docs/rooms.md#damp-cellars) · [#3720](https://github.com/cybersicilian/exilecraft/issues/3720)** · Humidity now ages exposed timber and soils and grows planted mushrooms. Honeycomb or pressed plant oil seals wood. 58 rules tests and Java analysis passed. No Gradle build or game run.

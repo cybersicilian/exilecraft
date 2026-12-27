@@ -264,7 +264,17 @@ public final class Launcher {
             } catch (IOException error) { error(error); }
         });
         update.addActionListener(e -> installRelease());
-        play.addActionListener(e -> launch());
+        play.addActionListener(e -> {
+            Installed item = selected();
+            if (!item.archived()) { launch(); return; }
+            operation = "restore";
+            Target t = target();
+            run(() -> Offload.restore(t, item, this::message), restored -> {
+                refresh();
+                builds.setSelectedItem(restored);
+                message("Restored " + restored.title() + " with its own saves.");
+            });
+        });
         folder.addActionListener(e -> {
             Path game = selected().game();
             run(() -> { Desktop.getDesktop().open(game.toFile()); return true; }, ok -> message(game.toString()));
@@ -281,7 +291,7 @@ public final class Launcher {
         return t==null ? null : t.withMemory(mode());
     }
     private Installed selected() { return (Installed) builds.getSelectedItem(); }
-    private Path origin() { return custom != null ? custom : selected() == null ? null : selected().game(); }
+    private Path origin() { return custom != null ? custom : selected() == null || selected().archived() ? null : selected().game(); }
     private void refresh() {
         custom = null;
         builds.removeAllItems();
@@ -298,6 +308,7 @@ public final class Launcher {
             if (current != null && owner != null)
                 Thread.startVirtualThread(() -> ServerList.invite(owner, current.game()));
             diagnostics.watch(listOrEmpty());
+            if (owner != null) for (var item : Offload.archived(owner)) builds.addItem(item);
             message(target() == null ? "Open Minecraft or Prism once, then locate its data folder." :
                     selected() == null ? "Choose the group's release to install." : "Ready");
         } catch (Exception e) { error(e); }
@@ -326,14 +337,15 @@ public final class Launcher {
         update.setText(selected() == null ? "Install Exilecraft" : "Update");
         play.setVisible(selected() != null);
         play.putClientProperty("secondary",release!=null && !installed);
-        builds.setToolTipText(selected()==null ? null : selected().title());
+        builds.setToolTipText(selected()==null ? null : selected().toString());
         update.setVisible(!installed && (release != null || selected() == null));
         boolean compact = update.isVisible() && play.isVisible();
         available.setFont(BASE.deriveFont(Font.BOLD,compact || pick.isVisible() ? 17f : 21f));
         available.setText(release == null ? "Choose a release" :
                 (compact && pick.isVisible() ? "" : "Modpack  ") + release.title());
         available.setToolTipText(release == null ? null : release.title());
-        mark.setVisible(selected()!=null);
+        boolean archived = selected()!=null && selected().archived();
+        mark.setVisible(selected()!=null && !archived);
         mark.setEnabled(selected()!=null && !selected().equals(knownGood));
         mark.setText(selected()!=null && selected().equals(knownGood) ? "Known good" : "Mark good");
         revert.setVisible(knownGood!=null && !knownGood.equals(selected()));
@@ -347,7 +359,7 @@ public final class Launcher {
         carry.setVisible(origin() != null);
         old.setToolTipText("Select a game folder to copy saves and settings from on install.");
         update.setEnabled(target() != null && release != null && !installed);
-        play.setText(target() != null && target().prism() ? "▶ Play" : "Open Minecraft");
+        play.setText(archived ? "↓ Restore" : target() != null && target().prism() ? "▶ Play" : "Open Minecraft");
         play.setEnabled(selected() != null);
         folder.setEnabled(selected() != null);
         carry.setEnabled(origin() != null);
@@ -403,6 +415,7 @@ public final class Launcher {
             String prompt = "Install Exilecraft " + r.title() + " in a new instance?\n" +
                     "Only install packs from a source you trust. Close Minecraft and its launcher first.\n" +
                     (from == null ? "Start with a fresh game directory." : "Copy player data from " + from) +
+                    "\nOlder builds may be offloaded. Their saves stay available through Restore." +
                     (needsLoader ? "\nDownload and run the official NeoForge installer for " + t.root() + "?" : "");
             if (JOptionPane.showConfirmDialog(pane, prompt, "Install Exilecraft", JOptionPane.OK_CANCEL_OPTION)
                     != JOptionPane.OK_OPTION) return;

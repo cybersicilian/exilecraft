@@ -24,6 +24,18 @@ class Pin(NamedTuple):
 
 
 PINS = [
+    Pin("config/fml.toml", "versionCheck", False, "The launcher owns mod updates, including NeoForge badges."),
+    Pin("config/DistantHorizons.toml", "client.advanced.autoUpdater.enableSilentUpdates", False,
+        "An individual mod must never replace its own JAR."),
+    Pin("config/CSC/config.toml", "online.UpdateInfo", False, "CSC reminders belong with pack maintenance."),
+    Pin("config/codxlib.json", "updateNotifications", False, "No player-join update messages."),
+    Pin("config/create_submarine-client.toml", "client.disableStartupScreens", True, "No Deep Seas update UI."),
+    Pin("config/serilum/collective.json", "enableUpdateChecker.value", False, "Skip Serilum update checks."),
+    Pin("config/particular-common.toml", "general.enabledEffects.updateNotice", False, "No mod changelog in chat."),
+    Pin("config/presencefootsteps/updater.json", "enabled", False, "No Presence Footsteps update prompt."),
+    Pin("config/additionalstructures-client.toml", "general.update-checker", False, "No spawn update chat."),
+    Pin("config/defaultoptions/extra/config/iris.properties", "disableUpdateMessage", "true",
+        "Iris must skip both beta and stable update checks."),
     Pin("config/seamless_loading_screen.json", "disableCamera", False,
         "Seamless Loading Screen cancels every mouse move while its join fade is unfinished; the creation sheet opens "
         "over 'Loading terrain' before the fade starts, so the mouse froze and clicks missed (2026-12-10, 23b88bc1)."),
@@ -54,6 +66,9 @@ def index_hashes() -> dict[str, str]:
 def load_config(path: Path) -> dict:
     if path.suffix == ".toml":
         return tomllib.loads(path.read_text())
+    if path.suffix == ".properties":
+        return dict(line.split("=", 1) for line in path.read_text().splitlines()
+                    if "=" in line and not line.startswith(("#", "!")))
     return json.loads(path.read_text())
 
 

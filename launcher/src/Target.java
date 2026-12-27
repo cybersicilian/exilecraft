@@ -231,6 +231,37 @@ record Target(Path root, Path profiles, BooleanSupplier busy, MemoryMode memory)
             entries.add(id, JSON.toJsonTree(Map.of("type","custom","name",title,"created",Instant.now().toString(),
                     "lastVersionId",LOADER,"gameDir",game.toString(),"icon","Furnace","javaArgs",flags)));
         }
+        saveProfiles(before, data);
+        return outcome;
+    }
+
+    /** Remove only an unmodified launcher-owned entry. Prism discovers instances by directory. */
+    boolean unregister(Instances.Installed item) throws IOException {
+        if (prism()) return true;
+        byte[] before = Files.readAllBytes(profiles);
+        var data = parse(new ByteArrayInputStream(before), 16 << 20);
+        var entries = data.getAsJsonObject("profiles");
+        if (entries == null) return false;
+        for (var entry : entries.entrySet()) {
+            if (item.id().equals(entry.getKey())) continue;
+            var other = entry.getValue().getAsJsonObject();
+            if (other.has("gameDir") && Path.of(other.get("gameDir").getAsString()).normalize().equals(item.game())) return false;
+        }
+        if (!entries.has(item.id())) return true;
+        var old = entries.getAsJsonObject(item.id());
+        if (!Set.of("type","name","created","lastUsed","lastVersionId","gameDir","icon","javaArgs").containsAll(old.keySet())
+                || !item.game().toString().equals(old.get("gameDir").getAsString())
+                || !LOADER.equals(old.get("lastVersionId").getAsString())
+                || !"custom".equals(old.get("type").getAsString()) || !"Furnace".equals(old.get("icon").getAsString())
+                || !memory.generated(old.get("javaArgs").getAsString())) return false;
+        String name = old.get("name").getAsString();
+        if (!name.equals(item.title()) && !name.equals(priorName(item.game(), item.id()))) return false;
+        entries.remove(item.id());
+        saveProfiles(before, data);
+        return true;
+    }
+
+    private void saveProfiles(byte[] before, JsonObject data) throws IOException {
         requireClosed();
         Path temp = Files.createTempFile(root, "exile-", ".tmp");
         try {
@@ -239,7 +270,6 @@ record Target(Path root, Path profiles, BooleanSupplier busy, MemoryMode memory)
             if (!Arrays.equals(before, Files.readAllBytes(profiles))) throw new IOException("Profiles changed. Retry.");
             Files.move(temp, profiles, ATOMIC_MOVE, REPLACE_EXISTING);
         } finally { Files.deleteIfExists(temp); }
-        return outcome;
     }
 
     List<String> command(String id) {

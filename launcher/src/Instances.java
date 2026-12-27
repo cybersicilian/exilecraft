@@ -18,12 +18,16 @@ final class Instances {
     record Installed(Path dir, String title, String hash) {
         Path game() { return dir.resolve(".minecraft"); }
         String id() { return dir.getFileName().toString(); }
-        public String toString() { return title; }
+        boolean archived() { return dir.getParent() != null && dir.getParent().endsWith(Offload.FOLDER); }
+        public String toString() { return archived() ? "↓  " + title + " (offloaded)" : title; }
     }
 
     static List<Installed> list(Target target) throws IOException {
+        return scan(target.instances());
+    }
+
+    static List<Installed> scan(Path root) throws IOException {
         var result = new ArrayList<Installed>();
-        Path root = target.instances();
         if (!Files.isDirectory(root)) return result;
         try (var paths = Files.list(root)) {
             for (Path dir : paths.filter(p -> p.getFileName().toString().matches("Exilecraft-[0-9a-f]{12}")).toList()) {
@@ -48,7 +52,7 @@ final class Instances {
 
     static final String ACTIVE = ".exilecraft-active", GOOD = ".exilecraft-known-good";
 
-    private static void point(Path root, String name, Installed i) throws IOException {
+    static void point(Path root, String name, Installed i) throws IOException {
         Path temp = Files.createTempFile(root, ".pointer-", ".tmp");
         try {
             Files.writeString(temp, i.hash());
@@ -61,12 +65,32 @@ final class Instances {
         String value = Files.readString(pointer);
         return all.stream().filter(i -> i.hash().equals(value)).findFirst().orElse(null);
     }
+    @FunctionalInterface
+    interface Change<T> { T apply() throws IOException; }
+
+    /** Pointer changes and restores must never race a concurrent installer's offload pass. */
+    static <T> T locked(Target target, Change<T> change) throws IOException {
+        try (var channel = FileChannel.open(target.instances().resolve(".exilecraft.lock"),
+                StandardOpenOption.CREATE, StandardOpenOption.WRITE); var lock = channel.tryLock()) {
+            if (lock == null) throw new IOException("Another install is in progress");
+            return change.apply();
+        } catch (java.nio.channels.OverlappingFileLockException busy) {
+            throw new IOException("Another install is in progress", busy);
+        }
+    }
+
     static void markGood(Target target, Installed item) throws IOException {
-        if (!list(target).contains(item)) throw new IOException("Not an installed version");
-        if (!Files.isRegularFile(item.game().resolve("mods/exile_core.jar"))) throw new IOException("Missing Exile Core");
-        point(target.instances(),GOOD,item);
+        locked(target, () -> {
+            if (!list(target).contains(item)) throw new IOException("Not an installed version");
+            if (!Files.isRegularFile(item.game().resolve("mods/exile_core.jar"))) throw new IOException("Missing Exile Core");
+            point(target.instances(),GOOD,item);
+            return null;
+        });
     }
     static Installed rollback(Target target) throws IOException {
+        return locked(target, () -> rollbackLocked(target));
+    }
+    private static Installed rollbackLocked(Target target) throws IOException {
         target.requireClosed();
         var item = pointed(target,GOOD,list(target));
         if (item==null || !Files.isRegularFile(item.game().resolve("mods/exile_core.jar")))
@@ -129,6 +153,10 @@ final class Instances {
                     return installed;
                 }
             }
+            for (var archived : Offload.archived(target)) {
+                if (archived.hash().equals(release.sha256())) return Offload.restoreLocked(target, archived, progress);
+            }
+            var active = pointed(target, ACTIVE, previous);
             if (Files.exists(dest, NOFOLLOW_LINKS)) throw new IOException("Unmanaged folder exists: " + dest);
             if (migrate != null && !Files.isDirectory(migrate, NOFOLLOW_LINKS))
                 throw new IOException("Choose the old instance's game directory");
@@ -164,7 +192,11 @@ final class Instances {
                             || !source.hash().equals(sha(index, "SHA-256")))) source = null;
                 }
                 if (target.prism()) target.prismConfig(next, title, source);
-                Files.writeString(next.resolve(RECEIPT), JSON.toJson(Map.of("title",title,"sha256",release.sha256())));
+                var receipt = new HashMap<String,Object>();
+                receipt.put("title", title);
+                receipt.put("sha256", release.sha256());
+                if (release.delivery() == null) receipt.put("localPack", true);
+                Files.writeString(next.resolve(RECEIPT), JSON.toJson(receipt));
                 target.requireClosed();
                 Files.move(next, dest, StandardCopyOption.ATOMIC_MOVE);
 
@@ -179,6 +211,7 @@ final class Instances {
                 }
                 point(root,ACTIVE,installed);
                 pack.clearDownloads();
+                Offload.afterInstall(target, installed, previous, active, migrate, progress);
                 return installed;
             } finally { cleanup(stage); }
         }

@@ -108,6 +108,7 @@ public class Check {
         Path root = Files.createTempDirectory("exile-test-");
         try {
             suite(root);
+            CheckOffload.run(root);
             CheckVersions.run(root);
             CheckMemory.run(root);
             CheckReuse.run(root);

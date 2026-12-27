@@ -196,7 +196,7 @@ Language = "en_us"
     enableManualConfig = false
     # #----------------------------------------------------------------------
     # Enable automatic update reminders. When set to true, if CSC has vulnerabilities that require a version update to fix, a reminder will be sent
-    UpdateInfo = true
+    UpdateInfo = false
     # #----------------------------------------------------------------------
     # Upload samples classified as CannotCheck, Problem, Cheat, or modified by mod whitelist filtering. Default is true; samples are used only to improve CSC detection rules.
     report = false
