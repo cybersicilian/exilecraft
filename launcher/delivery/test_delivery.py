@@ -76,6 +76,14 @@ def worker(path,mode,server=""):
                     assert public.status_code==200 and "127.0.0.1" in public.text
                     assert "x"*32 not in public.text and read not in public.text
                     assert anon.get(url+"/download").text==public.text
+                    release=json.loads((ROOT.parent/"changes.json").read_text())
+                    for html,prefix in ((public.text,"/download"),(page.text,"/get/"+"x"*32)):
+                        for target in ("requirements","changelog"):
+                            assert f'href="#{target}"' in html and html.count(f'id="{target}"')==1
+                        assert f'href="{prefix}/Exilecraft-Player.zip"' in html
+                        assert "16 GB" in html and "Java 21" in html and "8 GB" in html
+                        assert f"Launcher {release['version']} · Build {release['build']}" in html
+                        assert "Nightly · 0.1.0-alpha.20261227.2" in html
                     assert anon.get(url+"/copy.js").status_code==200
                     assert anon.get(url+"/download/Exilecraft-Operator.zip").status_code==404
                     assert anon.get(url+"/",headers={"Host":"unrelated.example"}).status_code==404

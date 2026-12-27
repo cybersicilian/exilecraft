@@ -27,19 +27,60 @@ body:before{content:"";position:fixed;inset:0;background:linear-gradient(#081527
 main{width:min(98vw,530px);margin:auto;padding:24px 16px 48px}header{text-align:center;color:#ffda99;font-size:12px;font-weight:700;letter-spacing:.15em}
 h1{margin:0 auto 10px;text-align:center}img{width:95%;display:block;margin:auto;max-height:160px;object-fit:contain}
 p{color:#e7eef7;margin:12px auto 22px;text-align:center;max-width:36ch}
-a,section{display:flex;align-items:center;justify-content:space-between;gap:14px;
+main>a,section{display:flex;align-items:center;justify-content:space-between;gap:14px;
 text-decoration:none;color:inherit;background:#102536f5;border:1px solid #416079;margin:10px 0;border-radius:12px;padding:15px 19px}
-a:hover,a:focus-visible,button:focus-visible{background:#1d394a;border-color:#eec582}small,footer{display:block;color:#c6d6e2;font-size:14px}
+main>a:hover,main>a:focus-visible,button:focus-visible{background:#1d394a;border-color:#eec582}small,aside{display:block;color:#c6d6e2;font-size:14px}
 span,button{color:#102234;background:#eec582;border-radius:9px;font-size:23px;min-width:38px;text-align:center;font-weight:700}
 button{font:600 14px system-ui;padding:10px;border:none;cursor:pointer}button:focus-visible{color:white}
 section{border-color:#977749;margin-top:24px;flex-wrap:wrap}section small{color:#ffda99}#address{user-select:all}
-footer{margin-top:22px}strong{color:#f6f1df}</style>
+aside{margin-top:22px}strong{color:#f6f1df}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 20px;margin:-12px 0 10px}
+a,summary{color:#ffda99;text-underline-offset:4px}nav a,summary{padding:9px 0;font-size:14px;font-weight:600}
+:focus-visible{outline:2px solid #ffda99;outline-offset:3px}
+article{font-size:15px;color:#d9e6ef;border-top:1px solid #416079;margin-top:26px;scroll-margin-top:18px}
+h2,h3,dt{color:#f6f1df}h2{font-size:21px;margin:18px 0 12px}h3,dt{font-size:15px;font-weight:650}
+dl{display:grid;grid-template-columns:auto 1fr;gap:12px 18px;margin:0}dd{margin:0}
+time{font-size:14px;color:#ffda99}h3{margin:12px 0 3px;overflow-wrap:anywhere}
+ul{margin:0;padding-left:19px}li+li{margin-top:4px}li::marker{color:#eec582}
+details{margin-top:9px}summary{cursor:pointer}summary:hover,a:hover{text-decoration:underline}
+@media(max-width:400px){dl{display:block}dd{margin-bottom:12px}}</style>
 <main><h1><img src="${base}/exilecraft_logo.png" alt="Exilecraft"></h1>
 <header>MINECRAFT JAVA EDITION · 1.21.1</header>
-<p>Java is included. Your launcher checks for updates every time you open it.</p>
+<p>Java is included for Windows and Mac. The launcher checks for updates on startup.</p>
+<nav aria-label="On this page"><a href="#requirements">System requirements</a><a href="#changelog">Changelog</a></nav>
 ${rows}${join}
-<footer><strong>Before you play</strong><br>Sign in with Minecraft Launcher or Prism. If you use the official launcher, run Minecraft 1.21.1 once. Close the game and its launcher before installing the pack. ${host?"Choose Nightly, then add the address above in Multiplayer.":""}<br><br>
-These builds have no verified publisher signature. macOS or Windows may flag the first launch. Only open a copy you trust.</footer></main></html>`;
+<aside><strong>Before you play</strong><br>Sign in with Minecraft Launcher or Prism. If you use the official launcher, run Minecraft 1.21.1 once. Close the game and its launcher before installing the pack. ${host?"Choose Nightly, then select Multiplayer → Exilecraft → Join Server. If the server is missing, add the address above.":""}<br><br>
+These builds have no verified publisher signature. macOS or Windows may flag the first launch. Only open a copy you trust.</aside>
+<article id="requirements">
+<h2>System requirements</h2>
+<dl>
+<dt>Computer</dt><dd>Windows x64 or a Mac with Apple silicon or Intel. On Linux, download the <a href="${base}/${player}">portable ZIP</a> and install Java 21.</dd>
+<dt>Memory</dt><dd>At least 16 GB of RAM. The game uses an 8 GB Java heap.</dd>
+<dt>Storage</dt><dd>About 2.1 GB for the pack files alone. Leave room for Minecraft, your worlds and a second copy of the pack during updates.</dd>
+<dt>Game</dt><dd>Minecraft Java Edition 1.21.1 with Java 21 and NeoForge 21.1.267. Use Minecraft Launcher or Prism Launcher.</dd>
+<dt>Account</dt><dd>Sign in with an account that owns Java Edition. Enable multiplayer to join the server. You’ll need internet access for downloads and online play.</dd>
+</dl>
+</article>
+<article id="changelog">
+<h2>Changelog</h2>
+<time datetime="2026-12-27">December 27, 2026</time>
+<h3>Nightly · 0.1.0-alpha.20261227.2</h3>
+<ul>
+<li>Builders can now sell a half load of construction supplies.</li>
+<li>Revisit a Delve to see your past discoveries alongside shared findings.</li>
+<li>Loading tips favor things you haven’t discovered yet.</li>
+<li>When all wake pods are full, new arrivals can wake safely in the hall.</li>
+</ul>
+<h3>Launcher 1.1.2 · Build 103</h3>
+See the modpack version before installing and next to each installed instance. Your custom names and worlds stay in place.
+<details><summary>Earlier releases</summary>
+<h3>Launcher 1.1.1</h3>Exilecraft appears in your Multiplayer list. You can rename or remove it.
+<h3>Nightly · 0.1.0-alpha.20261227</h3>The first paired alpha brought matching client and server builds.
+<h3>Launcher 1.1.0</h3>The launcher checks for signed updates on startup and keeps release notes available offline.
+<h3>Modpack 0.1.0 · Preview 1</h3>Each Nightly build keeps its own worlds and settings.
+<h3>Launcher 1.0.0</h3>Install through Minecraft Launcher or Prism and roll back to a saved instance.
+</details>
+</article></main></html>`;
 }
 
 const copyScript=`const button=document.querySelector('button');
