@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 12:44 MST, by codex-mcp-client: Wake Hall checks busy and occupied pods, then uses safe floor for overflow. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 12:52 MST, by codex-mcp-client: All 36 loading clues now use character evidence. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -82,7 +82,7 @@ Additional current work is recorded in [the current state archive](docs/handoff/
 
 ## Current state
 
-**2026-12-27 · Hints.** 326 definitions. [36 loading clues](docs/history-skill.md#discovering-other-systems-while-loading) favor unfamiliar systems 4:2:1. javac, JUnit and simulation passed. No pack build or boot.
+**2026-12-27 · Hints.** 326 definitions. All [36 loading clues](docs/history-skill.md#discovering-other-systems-while-loading) use character evidence. Nine new firsts. javac and six tests passed. No pack boot.
 
 **2026-12-27 · Private alpha 44f91ba79 · [route guide](http://exo/office/o-fe5ba64ffd76) · [#3700](https://github.com/cybersicilian/exilecraft/issues/3700).** e93aa0947 + 4de722f64 fix alternate credit, machine order, wake and Heart recovery. Expanded optional goals leave 99 route markers in place. Non-route objectives now total 96/88/80/76, including 55 new compound challenges. Run `python3 -B -m unittest discover -s tools/advancements -p 'test_landfall*.py'` (12 passed), then `python3 -B tools/advancements/walk.py --quiet`. Packaged walk reached Act 10. 467 single-action omissions blocked completion. [#3337](https://github.com/cybersicilian/exilecraft/issues/3337) needs two signed-in players from Wake to rejoin.
 
@@ -304,11 +304,11 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-27 12:52 MST** · codex-mcp-client · `h-89c208` — All 36 loading clues now use character evidence. **Next:** No Gradle build or game boot requested.
 - **2026-12-27 12:44 MST** · codex-mcp-client · `h-f957e3` — Wake Hall checks busy and occupied pods, then uses safe floor for overflow. **Next:** Run WakeArrivalGameTest on next requested build (#3337) and verify signed-in play (#3707).
 - **2026-12-27 12:44 MST** · codex-mcp-client · `h-349b35` — Published signed Exilecraft launcher 1.1.2 build 103. **Next:** Clean-machine and signed-in gameplay checks remain under #3703.
 - **2026-12-27 12:43 MST** · codex-mcp-client · `h-14579c` — Loading clues now favor unfamiliar systems across startup and in-game screens. **Next:** No Gradle build or game boot requested.
 - **2026-12-27 12:36 MST** · codex-mcp-client · `h-f430f3` — Launcher 1.1.2 build 103 shows pack versions across channels, local archives and profiles. **Next:** Include pack_version.py in the operator kit for the next authorized release (#3706).
-- **2026-12-27 12:35 MST** · codex-mcp-client · `h-d8a8bf` — Public Exilecraft downloads and Java joins live at mc.iancaltabiano.com. **Next:** Signed-in play #3707.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.

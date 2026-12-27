@@ -81,8 +81,22 @@ can be empty. Each renderer draws without replacement, so every clue still gets 
 
 A topic starts with weight 4. An account tutorial lowers that to 2. Evidence for the current character
 (a tool encountered, a recorded first, or a relevant state like a lease) takes precedence at weight 1.
-These weights favor unfamiliar systems early in a pass. They are proxies for discovery. A topic with
-only tutorial evidence stays at 2 after that prompt, even when the character has used it.
+These weights favor unfamiliar systems early in a pass. All 36 topics have character evidence.
+Nine use explicit `discovery:<topic>` firsts recorded by server gameplay through `GameplayDiscovery`.
+They grant no XP and persist with normal character progress. Old saves start recording these actions
+on the next success. Reading a clue or receiving a tutorial never writes a gameplay first.
+
+| Topic | What records discovery |
+| --- | --- |
+| props | Place an upright mine prop directly under a cave-in roof. |
+| prices | Copy a town's prices onto paper. |
+| gems | Mine a crystal nest with a pick and extract a gem. |
+| loadout | Exchange at least one armour, accessory or vanity slot with a stand. |
+| relief | Deliver any accepted amount toward disaster relief. |
+| livestock | Hand-breed livestock under cover near water, or harvest stock whose yield a roof or water protected. |
+| peace | Broker a feud settlement through talk, an errand or a letter. |
+| storm | Cast lightning on a wet target and damage a second creature with the chain. |
+| ward | Successfully lay a salt line. |
 
 Core checks on login, character wake and every five seconds, sending changed priorities to compatible
 clients. Progress updates preserve the current pass. A new character starts a fresh pass. Until login,

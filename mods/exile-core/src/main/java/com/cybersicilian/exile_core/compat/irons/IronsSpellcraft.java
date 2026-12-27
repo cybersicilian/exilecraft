@@ -138,7 +138,7 @@ public final class IronsSpellcraft {
         float damage = FallenStars.afterSickness(caster, e.getAmount())
                 * com.cybersicilian.exile_core.spellcraft.deck.DeckRuntime.strength(source.getDirectEntity());
         Optional<School> s = source.spell() == null ? Optional.empty() : school(source.spell().getSchoolType());
-        if (s.isPresent()) damage = Stains.spellHit(e.getEntity(), s.get(), damage);
+        if (s.isPresent()) damage = Stains.spellHit(e.getEntity(), s.get(), damage, caster);
         e.setAmount(damage);
     }
 

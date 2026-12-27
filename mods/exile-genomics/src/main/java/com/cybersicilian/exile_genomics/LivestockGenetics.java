@@ -7,6 +7,7 @@ import com.cybersicilian.exile.rules.genome.GeneSet;
 import com.cybersicilian.exile.rules.genome.Genome;
 import com.cybersicilian.exile.rules.genome.Landrace;
 import com.cybersicilian.exile_core.alchemy.ReagentDraughts;
+import com.cybersicilian.exile_core.hints.GameplayDiscovery;
 import com.cybersicilian.exile_core.world.RoomClimates;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -21,6 +22,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.Entity;
@@ -173,6 +175,10 @@ public final class LivestockGenetics {
         if (child == null || a == null || b == null || !(a.level() instanceof ServerLevel level)) return;
         int extra = child.getPersistentData().getInt(ReagentDraughts.EXTRA_MUTATIONS);
         Optional<Genome> young = bred(level, a, b, child, extra, e.getCausedByPlayer());
+        if (young.isPresent() && e.getCausedByPlayer() instanceof ServerPlayer breeder
+                && LivestockTraits.sheltered(level, a.blockPosition()) && LivestockTraits.watered(level, a.blockPosition())) {
+            GameplayDiscovery.LIVESTOCK.record(breeder);
+        }
         long now = level.getGameTime();
         THIS_TICK.removeIf(r -> r.tick() != now);
         if (young.isPresent()) THIS_TICK.add(new Birth(level.dimension(), now, a.blockPosition(), a.getUUID(), b.getUUID(), extra));
@@ -198,7 +204,7 @@ public final class LivestockGenetics {
         Optional<Genome> g = stored(e.getEntity());
         if (set.isEmpty() || g.isEmpty()) return;
         double yield = set.get().stat(g.get(), YIELD)
-                * LivestockTraits.climate(level, e.getEntity(), set.get(), g.get());
+                * LivestockTraits.harvestClimate(level, e.getEntity(), set.get(), g.get(), e.getSource().getEntity());
         if (Math.abs(yield - 1) < 1e-6) return;
         List<ItemEntity> drops = List.copyOf(e.getDrops());
         for (ItemEntity drop : drops) {

@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.RoomClimate;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.genome.GeneSet;
 import com.cybersicilian.exile.rules.genome.Genome;
+import com.cybersicilian.exile_core.hints.GameplayDiscovery;
 import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile_core.world.RoomClimates;
 import java.util.Optional;
@@ -12,6 +13,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySelector;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -74,14 +76,21 @@ public final class LivestockTraits {
     }
 
     /** As {@link #climate(ServerLevel, BlockPos, GeneSet, Genome)}, also honoring {@code husbandry.hardy_line} imprints. */
-    static double climate(ServerLevel level, net.minecraft.world.entity.Entity entity, GeneSet set, Genome genome) {
+    static double harvestClimate(ServerLevel level, Entity entity, GeneSet set, Genome genome,
+                                 @javax.annotation.Nullable Entity harvester) {
         RoomClimate.Outdoor o = RoomClimates.outdoor(level, entity.blockPosition());
         RoomClimate.Warmth w = RoomClimate.Warmth.of(o.tempC());
         RoomClimate.Wetness m = RoomClimate.Wetness.of(o.humidity());
         if (LivestockPerks.hardyInClimate(entity, w, m)) return 1.0;
         boolean cold = w == RoomClimate.Warmth.COLD || w == RoomClimate.Warmth.FREEZING;
         boolean dry = m == RoomClimate.Wetness.DRY;
-        return climate(w, m, set, genome, cold && sheltered(level, entity.blockPosition()), dry && watered(level, entity.blockPosition()));
+        double kept = climate(w, m, set, genome, cold && sheltered(level, entity.blockPosition()),
+                dry && watered(level, entity.blockPosition()));
+        // A roof or water actually spared a loss. Innate hardiness and imprints alone don't count.
+        if (harvester instanceof ServerPlayer player && (cold || dry) && kept > climate(w, m, set, genome)) {
+            GameplayDiscovery.LIVESTOCK.record(player);
+        }
+        return kept;
     }
 
     public static double climate(RoomClimate.Warmth warmth, RoomClimate.Wetness wetness, GeneSet set, Genome genome) {

@@ -2,6 +2,7 @@ package com.cybersicilian.exile_legends.reeve;
 
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.hints.GameplayDiscovery;
 import com.cybersicilian.exile_commons.economy.EconomyData;
 import com.cybersicilian.exile_commons.town.Relationship;
 import com.cybersicilian.exile_commons.town.Settlement;
@@ -150,6 +151,7 @@ public final class ReeveHooks implements TownEvents.Listener {
         ReeveData data = ReeveData.get(server);
         int took = ReeveRules.deliver(ask, stack.getCount());
         if (took <= 0) return false;
+        if (ask.isRelief()) GameplayDiscovery.RELIEF.record(player);
         ItemStack shown = stack.copyWithCount(1);
         ask.givers.merge(Characters.id(player), took, Integer::sum);   // thanked by character (ReliefHooks#closed)
         if (!player.getAbilities().instabuild) stack.shrink(took);
