@@ -254,6 +254,7 @@ Wave 2 (`SeaLineBlock`): hang a frame, seed it, come back later.
   is a second road to the plain and the trench beside the submarine, by the many-roads rule: build a hull or befriend
   one.
 - **Shell and chitin gear** come in as Tinkers materials with their own verb, not as a tier.
+  Source increment (#3685): the Dead Hold main barrel also supplies living hold shell in a separate pool. Shell has an optional Wilderness-dependent Tinkers shield-plating recipe and Shellward trait intended to reduce projectile damage; this is data-checked only, not compiled or observed in game. Chitin and both signature finds remain open.
 
 ### Structures
 
