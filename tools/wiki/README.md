@@ -5,6 +5,18 @@ A Terraria-wiki-style site for the Exilecraft pack, built as static pages (one H
 - Published: https://cybersicilian.github.io/exilecraft/ (GitHub Pages, from `main`)
 - Look: the pack's UI kit (dark parchment, brass trim, Resonance blue), Pixelify Sans headings, light and dark themes.
 
+## Player copy
+
+Describe the mechanics a player can use today. Write instructions in `player/<guide-slug>.md` with
+`##` headings. Mark links with `[[page title]]`. A missing target renders as plain text. The default build reads those files for the prose guides listed in `wiki.json`.
+The acts use in-game names and the progression table. Bosses come from the Reckoning Board
+and town residents from the pack’s townsfolk data. The player map skips pending route steps
+and their prerequisite links, just as the game skips absent advancements.
+Keep author names, dates of decisions, implementation notes and proposals in the internal sources.
+Use `--reference` to read the original design sections, draft pages, ledger notes and matrix gaps.
+The public item lookup links only to equivalents with a page in the pack.
+Run `python3 tools/wiki/test_player.py` to check the boundary between the two editions.
+
 ## Sources
 
 | Source | Gives |
@@ -17,8 +29,8 @@ A Terraria-wiki-style site for the Exilecraft pack, built as static pages (one H
 | Exile Core `data/exile_core/exile/*` | Skills (bonuses, unlocks, perk constellations, XP sources), perks, feats, backgrounds, foods (calories), kitchen recipes, alchemy effects, ingredients (cauldron map paths), finishes, machine XP |
 | Exile Frontier `exile/bestiary`, `exile/foundry_spawns`, `residents`, `worldgen/biome` | Bosses and mobs (lore, behaviour, bestiary tiers, weaknesses), Foundry spawns, town folk (arrival, shop, quotes), biomes (climate, colours) |
 | `datapacks/exile-ores/.../ore_table.json` | Ore heights, vein sizes and acts |
-| Design document export, `tools/encyclopedia/src/*.md` (shared with the Compendium) | Planned content from the tables listed in `wiki.json` → `tables`, the 12 acts, and the guide pages in `wiki.json` → `guides` |
-| Progression ledger, `docs/progression/ledger/*.csv` (+ Core's expanded `exile/progression/*.json`, `datapacks/exile-progression`) | Act, gate, change, station, skill and level for every id; pages for third-party items, mobs, structures and mechanics; glob rows as Set pages with their members; family notes and design calls as guides. Rows whose change is cut, hide or merge, and ids in `c:hidden_from_recipe_viewers`, get no page: they are listed on "Removed content" with their replacement |
+| Design document export, `tools/encyclopedia/src/*.md` (shared with the Compendium) | Reference tables and guide sections, plus element data for both builds |
+| Progression ledger, `docs/progression/ledger/*.csv` (+ Core's expanded `exile/progression/*.json`, `datapacks/exile-progression`) | Act, gate, change, station, skill and level for every id; pages for third-party items, mobs, structures and mechanics; glob rows as Set pages with their members; family notes and design calls as guides. Rows whose change is cut, hide or merge, and ids in `c:hidden_from_recipe_viewers`, get no page: the reference build lists them on "Removed content" with their replacement |
 | `pack/mods/*.pw.toml` | A page per third-party mod in the manifest |
 | `wiki.json` → `art` | Approved concept art from the Art Gallery, shown in infoboxes |
 | `wiki.json` → `iconless` | Pages left without an icon on purpose, each with why (air, technical entities and projectiles, banners drawn from their patterns, Twilight Forest's unfinished plateau boss); they stay out of "Pages without a sprite", which should hold nothing else after a build with the jars (#311) |
@@ -35,7 +47,7 @@ With the ledger present, only progression content gets a page: a third-party ite
 
 Every form of one material (ore, deepslate ore, raw, raw block, crushed, dust, small dust, clump, gem, ingot, nugget, plate, sheet, block, molten bucket), from every mod, shares the material's page, with a Forms table; recipe slots keep each form's own name and sprite.
 
-A page made from data merges with a design-document row of the same name (case, "the" and apostrophes ignored), so a boss that exists in code keeps its design notes.
+In the reference build a page made from data merges with a design-document row of the same name (case, "the" and apostrophes ignored), so a boss that exists in code keeps its design notes.
 
 ## Build
 
@@ -71,7 +83,7 @@ The wiki's periodic table is the design's **Chemist's Chart** (`periodic-table.h
 
 ## Refresh the design document first
 
-The design tables come from `tools/encyclopedia/src/`. Refresh it as the Compendium's README says (Claude Docs `export` per tab), then rebuild both.
+The reference build’s design tables come from `tools/encyclopedia/src/`. Refresh it as the Compendium's README says (Claude Docs `export` per tab), then rebuild both.
 
 ## Adding a source
 

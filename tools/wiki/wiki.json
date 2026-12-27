@@ -707,7 +707,7 @@
     {
       "slug": "guide-getting-started",
       "title": "Getting started",
-      "blurb": "Waking in the cryopod, your first night and Act 0.",
+      "blurb": "The Wake Hall, your first tool and a stockpile.",
       "from": [
         [
           "whats-in-the-pack.md",
@@ -725,7 +725,7 @@
     {
       "slug": "guide-boss-ladder",
       "title": "Boss ladder",
-      "blurb": "Every boss in order, how to call it and the core it drops.",
+      "blurb": "The Reckoning Board and tactics for early fights.",
       "from": [
         [
           "whats-in-the-pack.md",
@@ -763,7 +763,7 @@
     {
       "slug": "guide-alchemy",
       "title": "Alchemy",
-      "blurb": "Flasks, draughts and coatings, and the cauldron map.",
+      "blurb": "Steer the bubble, bind an effect and finish a brew.",
       "from": [
         [
           "alchemy.md",
@@ -782,7 +782,7 @@
     {
       "slug": "guide-cooking",
       "title": "Cooking",
-      "blurb": "Calories, the four food tiers and building a kitchen.",
+      "blurb": "Equipment, ingredients and cooking times for your first meals.",
       "from": [
         [
           "flora-fauna-and-food.md",
@@ -805,7 +805,7 @@
     {
       "slug": "guide-materials",
       "title": "Materials and smelting",
-      "blurb": "Heat levels, the processing chain and smithing.",
+      "blurb": "Casting copper and choosing a heat source for the forge.",
       "from": [
         [
           "materials.md",
@@ -828,7 +828,7 @@
     {
       "slug": "guide-towns",
       "title": "Towns and the economy",
-      "blurb": "Town folk, rooms, housing and coins.",
+      "blurb": "Charters, housing and trade in gem beads.",
       "from": [
         [
           "whats-in-the-pack.md",
@@ -847,7 +847,7 @@
     {
       "slug": "guide-gear",
       "title": "Gear and forging",
-      "blurb": "Tinkers parts, forging and the Apotheosis bridge.",
+      "blurb": "Shape a tool, temper steel and socket gems.",
       "from": [
         [
           "whats-in-the-pack.md",
@@ -865,8 +865,8 @@
     },
     {
       "slug": "guide-removed",
-      "title": "What the pack removes",
-      "blurb": "Vanilla systems taken out and what replaces each.",
+      "title": "Everyday tasks",
+      "blurb": "Where to make gear, store blocks, trade and track progress.",
       "from": [
         [
           "design.md",
@@ -895,7 +895,7 @@
         "diamond"
       ],
       "about_heading": "Getting coins",
-      "about": "<p>Money is four gems sealed in glass beads: the <b>garnet</b>, <b>topaz</b>, <b>sapphire</b> and <b>diamond</b> bead, 100 of each worth one of the next. Beads can't be crafted (no recipe or cast makes them): they come from loot chests, trading with townsfolk and bounties, every hostile mob you kill yourself drops some, and a boss pays a fixed count. They live in the purse you carry, not in your inventory, and a stack placed in the world becomes a bead pile.</p><p>Create Deco's copper, iron and gold coins were merged into the garnet, topaz and sapphire beads; its other coins and coin stacks are cut.</p>"
+      "about": "<p>Money is four gems sealed in glass beads: the <b>garnet</b>, <b>topaz</b>, <b>sapphire</b> and <b>diamond</b> bead, 100 of each worth one of the next. Find beads in loot chests or earn them through trade, bounties and combat. They live in the purse you carry, not in your inventory, and a stack placed in the world becomes a bead pile.</p>"
     }
   ],
   "chart_sources": {

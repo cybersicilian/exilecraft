@@ -12,6 +12,7 @@ import json
 from pathlib import Path
 
 from views import Site, esc
+from player_text import gameplay_text
 
 
 def read(path: Path):
@@ -28,6 +29,7 @@ class Atlas:
         self.site = site
         self.reference = site.w["meta"].get("reference")
         self.nodes = {}
+        self.pending = set()
         self.tabs = {}
         self.roots = {}
         self.lang = {}
@@ -49,8 +51,15 @@ class Atlas:
             for rid in [root, *tab["nodes"]]:
                 if rid in self.nodes:
                     raise ValueError(f"Duplicate advancement {rid}")
-                self.roots[rid] = root
                 node = read(data / "advancement" / (rid.split(":")[1] + ".json"))
+                # tools/stages/route.py gates unfinished steps on nonexistent items.
+                if not self.reference and any(
+                    c["type"] == "neoforge:item_exists" and c["item"].startswith("exile_core:route_")
+                    and c["item"].endswith("_pending") for c in node.get("neoforge:conditions", [])
+                ):
+                    self.pending.add(rid)
+                    continue
+                self.roots[rid] = root
                 self.nodes[rid] = node
                 if rid != root:
                     self.branches[node["parent"]].append(rid)
@@ -59,7 +68,11 @@ class Atlas:
                         if rid not in self.next[dep]:
                             self.next[dep].append(rid)
 
+        for rid in self.pending:
+            self.next.pop(rid, None)
         for root, tab in self.tabs.items():
+            if self.pending:
+                tab["nodes"] = [rid for rid in tab["nodes"] if rid not in self.pending]
             reached, pending = set(), [root]
             while pending:
                 rid = pending.pop()
@@ -83,7 +96,8 @@ class Atlas:
             return ""
         text = self.text(rid, "description")
         # The game repeats the list of choices already shown as links below.
-        return text.split(" Any one way does it:", 1)[0]
+        text = text.split(" Any one way does it:", 1)[0]
+        return text if self.reference else gameplay_text(text)
 
     def icon(self, rid):
         return self.site.info(self.nodes[rid]["display"]["icon"]["id"])["sp"]
@@ -203,6 +217,11 @@ class Atlas:
         return ('<h2 id="branches">Text tree</h2><p>The lines match the Ledger. A parent step isn’t always required.</p>'
                 '<ul class="adv-tree">' + "".join(map(branch, self.branches[root])) + '</ul>')
 
+    def skipped(self, criterion):
+        cond = criterion.get("conditions", {})
+        deps = cond.get("advancements", [])
+        return bool(deps) and all(dep in self.pending for dep in deps)
+
     def criterion(self, rid, name):
         c = self.nodes[rid]["criteria"][name]
         if c["trigger"] == "minecraft:tick":
@@ -210,7 +229,7 @@ class Atlas:
         if not self.reference and c["trigger"] == "exile_core:skill":
             return "Reach the level shown in your Ledger."
         cond = c.get("conditions", {})
-        deps = cond.get("advancements", [])
+        deps = [dep for dep in cond.get("advancements", []) if dep not in self.pending]
         if deps and all(dep in self.nodes for dep in deps):
             lead = "Complete "
             if len(deps) > 1:
@@ -255,6 +274,9 @@ class Atlas:
                  (f'<p>{esc(self.about(rid))}</p>' if self.about(rid) else ""),
                  '<h2>How to earn it</h2><ul class="adv-criteria">']
         for group in node["requirements"]:
+            # EarnedTrigger treats an absent prerequisite as met.
+            if any(self.skipped(node["criteria"][name]) for name in group):
+                continue
             choices = [self.criterion(rid, name) for name in group]
             if len(choices) > 1:
                 parts.append('<li>Choose one<ul>' + "".join(f"<li>{c}</li>" for c in choices) + "</ul></li>")

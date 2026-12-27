@@ -282,8 +282,8 @@ class Site:
             grp("Exile Core")
             for k, v in p["mxp"].items():
                 row(cap(k) + " XP", esc(v))
-        if led:
-            grp("Progression ledger")
+        if led.get("station") or (led and self.w["meta"].get("reference")):
+            grp("Progression" if not self.w["meta"].get("reference") else "Progression ledger")
             lab = {"change": "Change", "mechanism": "How", "station": "Made at", "skill": "Skill", "level": "Skill level",
                    "replaced_by": "Replaced by", "notes": "Notes", "family": "Ledger family"}
             for k, label in lab.items():

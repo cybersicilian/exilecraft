@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 15:06 MST, by codex-mcp-client: Published favicon and signed launcher 1.1.3 build 104 with matching desktop icons (75489e8f8, #3703/#3706). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 15:13 MST, by codex-mcp-client: Starfall Wiki player guides describe current play and omit decision history (#3706). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -98,7 +98,7 @@ Prior alpha and server ZIP checks in 2026-12-27/break. Keep `refs/rescue/exilecr
 
 **2026-12-27 · [#3707](https://github.com/cybersicilian/exilecraft/issues/3707)** · [Contabo](server/README.md) fetched 519f4b07aedc at 14:30 MST and reopened 14:36. First join 29.34s. Container crash 15:01 (#3710). Live SHA not in status. Previous be4cc69ad377. [#3708](https://github.com/cybersicilian/exilecraft/issues/3708). Pod overflow uses safe hall floor locally. Run WakeArrivalGameTest (#3337). Stopped backup tested. QA 28d61da292c8 unbootable. Rollback simulated.
 
-**2026-12-27 · [#3706](https://github.com/cybersicilian/exilecraft/issues/3706)** · [Player site](https://mc.iancaltabiano.com/) live 4480ebaa. Downloads and setup first. Tested 320–1920 px and /download bookmarks. Use cloud.py art for icons. Public packs need gameplay notes in changes.json or --note. [Deploy](launcher/delivery/README.md) page.mjs with the Worker. Pages bd4e0d23 built the [map](https://cybersicilian.github.io/exilecraft/advancements.html) and 1,173 hubs from Ledger IDs.
+**2026-12-27 · [#3706](https://github.com/cybersicilian/exilecraft/issues/3706)** · [Player site](https://mc.iancaltabiano.com/) live 4480ebaa. Downloads and setup first. Tested 320–1920 px and /download bookmarks. Use cloud.py art for icons. Public packs need gameplay notes in changes.json or --note. [Deploy](launcher/delivery/README.md) page.mjs with the Worker. [Map](https://cybersicilian.github.io/exilecraft/advancements.html) live bd4e0d23. Local wiki uses tools/wiki/player and game data. Reference retains design notes. Check test_player.py and links on next Pages run.
 
 **2026-12-27 · [#3703](https://github.com/cybersicilian/exilecraft/issues/3703)** · [Launcher](launcher/README.md) 1.1.3 build 104 signed and live. Site favicon and native icons match. Verified all downloads, 1.1.0 upgrade and Apple silicon Dock. Existing installs need a fresh download for Finder or Explorer. 2026-12-27/the/work/release has receipts, for/work/release holds 103. Roll forward only. No OS publisher signatures. Receiver offline.
 
@@ -316,9 +316,9 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-27 15:13 MST** · codex-mcp-client · `h-00a080` — Starfall Wiki player guides describe current play and omit decision history (#3706). **Next:** Verify guide-gear.html and the 1,169 advancement hubs on the next authorized Pages publish.
 - **2026-12-27 15:06 MST** · codex-mcp-client · `h-87d60a` — Published favicon and signed launcher 1.1.3 build 104 with matching desktop icons (75489e8f8, #3703/#3706). **Next:** Keep launcher/icons and cloud.py art paired.
 - **2026-12-27 15:03 MST** · codex-mcp-client · `h-d9b845` — Published Exilecraft site layout 4480ebaa (#3706). **Next:** Keep /download bookmarks and deploy from current main.
-- **2026-12-27 15:00 MST** · codex-mcp-client · `h-f0bd8d` — Added both Carcini sprites (#3676). **Next:** Enable Carcini Icons in Resource Packs for Nightly .3 or verify both slots on the next build without the pack.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
