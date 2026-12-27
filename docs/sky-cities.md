@@ -129,6 +129,22 @@ The `sky` site needs only open air, so another layered dimension gets sky towns 
 with that layer's level band, palette, dock timber, the island sets to keep clear of, and a biome to paint where its
 biome source paints ([#3591](https://github.com/cybersicilian/exilecraft/issues/3591)).
 
+## Wayworks on the isles (#3601)
+
+The current sky start still places the planned town's blueprint pieces, and its first garden isle still has the
+`SkyWorks` roost mast. The live Wayworks building and site helpers cannot simply be waited on at each start: a
+locate tries many starts, and `LiveTowns` only prefetches levelled ground-town pads. A zero-wait request alone also
+cannot guarantee Wayworks content: the helper may be unavailable or not yet ready. A bounded, deterministic library
+of suitably sized sky buildings and garden features is needed as a fallback, with any live plans chosen consistently
+for a saved start. Do not add terrain-column reads before the existing wild-island clearance check.
+
+Implementation needs to preserve the hall's founding metadata, ledger and beds, and match each building's actual
+rotated footprint to its flattened isle area. Garden templates need their depth and footprint checked against the
+isle's relief and bridge landing; replacing the mast must still leave a usable roost and its dwellers. Generate or
+select a natural feature appropriate to the isle's habitat even when there is only one garden isle. Verify placement,
+settlement founding and dwellers in a world, and compare start/locate timings with the baseline below. The game-slot
+status command could not inspect processes in the restricted sandbox on 2026-12-27, so this verification remains open.
+
 ## Seen in a world
 
 Booted on the pack server on 2026-12-18 (fresh worlds, seed 3589; `/locate` from twelve spots in the Welkin, then
