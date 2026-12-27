@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 08:42 MST, by codex-mcp-client: #3573 kiln yard 628999a652 skips 1,014 block entity probes per waiting or blocked decision. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 08:47 MST, by codex-mcp-client: #3573 advancement polling 315e5a9ccd reduced modeled slot visits from 17,138 to 5,084 and earned lookups from 1,926 to 964. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -75,6 +75,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 **Act 0 alternatives [#3700](https://github.com/cybersicilian/exilecraft/issues/3700):** Guide descriptions and the act map now name later guide dependencies after alternate route credit; full-pack model regression checks cover the reported blockers and both final alternatives. Survival discovery, actual production and Act 1 opening remain unverified: the game-slot guard could not inspect processes in this sandbox.
 
 #3573 · Kiln yard 628999a652 verified offline only.
+
+#3573 · 12/27 · Advancement polling 315e5a9ccd passed offline. Join, reload and chained awards await server checks.
 
 #3701 · fg27-test-all installed. Verified 2,971 icons and 92 grouped traits.
 
@@ -280,6 +282,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-27 08:47 MST** · codex-mcp-client · `main` `c59bf1e`→`e5f3a58` (20 commits) · `h-bdbebf` — #3573 advancement polling 315e5a9ccd reduced modeled slot visits from 17,138 to 5,084 and earned lookups from 1,926 to 964. Offline walk passed. **Next:** Verify join, incremental awards, reload and timing on the alpha dedicated server. **Decided:** Scope literal counts to a single read and reuse resolved holders. Keep complex matches and deferred checks intact.
 - **2026-12-27 08:42 MST** · codex-mcp-client · `main` `c59bf1e`→`fe2aca3` (11 commits) · `h-bac566` — #3573 kiln yard 628999a652 skips 1,014 block entity probes per waiting or blocked decision. Eight waiting stacks need 16 recipe calls instead of 72 per board read. Offline model matched 1,023 cases. **Next:** Rolling build owner to run KilnYardGameTest and profile matched burning kilns. Uncompiled here. **Decided:** Reuse duration only within one board read to respect changed loads and recipes.
 - **2026-12-27 07:56 MST** · me · `ej/20261227-075529-d91392` at `96280ec`, no commits · `h-25ab01` — Investigated #3601 sky-city Wayworks integration and documented deterministic fallback and placement constraints; implementation remains open. **Next:** Implement bounded Wayworks sky building and garden feature templates, preserve founding and dwellers, and verify in a world with start timings under #3601. **Decided:** Do not add synchronous per-building helper waits to sky starts; a helper-independent fallback is needed.
 - **2026-12-27 07:37 MST** · codex-mcp-client · `main` at `f9cfd0c`, no commits · `h-4843f9` — Retired 91 of 300 linked Exilecraft checkouts after exact integration into main and the local origin/main tracking ref. Rechecked retained branches, Git registrations and Exo continuation records. Archived the superseded handoffs for #1476 and #3447 with their histories. No game code changed. **Next:** Keep 209 remaining checkouts. Of these, 163 lack exact integration, 26 have Git locks and 20 have other local state, work assignments or build evidence. Use work/retire/retained.tsv in the 2026-12-26/for-f maintenance workspace for individual conditions. Work on main under the project rules. **Decided:** Kept all branches and unresolved handoffs. Verified recovery copies for ignored files before removing eligible trees. No force, branch deletion, game launch or build.
