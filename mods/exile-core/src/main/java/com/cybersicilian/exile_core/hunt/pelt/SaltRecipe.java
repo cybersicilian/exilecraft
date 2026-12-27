@@ -7,6 +7,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.util.Unit;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CraftingBookCategory;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.CustomRecipe;
@@ -17,6 +18,7 @@ import net.minecraft.world.level.Level;
  * Salting, shapeless: one unsalted thing and one salt ({@code #c:dusts/salt}, or Core's rock salt) make the same
  * thing, salted ({@link Pelts#SALTED}). Two cells, so a crafting stump.
  * <ul>
+ *   <li>Rotten flesh for curing to leather instead of jerky.</li>
  *   <li>A pelt, ready to hang whole on a drying rack; the species stays on it.</li>
  *   <li>A raw cut of meat or fish ({@code #c:foods/raw_meat}, {@code #c:foods/raw_fish}): it keeps
  *       {@link com.cybersicilian.exile_core.food.FoodStacks#SALT_KEEPS} times as long (the food's shelf, its batch
@@ -56,12 +58,14 @@ public final class SaltRecipe extends CustomRecipe {
     }
 
     static boolean isSalt(ItemStack s) {
-        return s.is(SALT) || s.is(com.cybersicilian.exile_core.alchemy.AlchemyRegistry.ROCK_SALT.get());
+        return s.is(SALT) || s.is(com.cybersicilian.exile_core.food.campfire.SaltPanBlock.saltItem())
+                || s.is(com.cybersicilian.exile_core.alchemy.AlchemyRegistry.ROCK_SALT.get());
     }
 
-    /** What salt takes: a pelt or a raw cut, not yet salted. */
+    /** What salt takes: a pelt, rotten flesh or a raw cut, not yet salted. */
     public static boolean saltable(ItemStack s) {
-        return !s.has(Pelts.SALTED.get()) && (s.is(Pelts.PELT.get()) || s.is(RAW_MEAT) || s.is(RAW_FISH));
+        return !s.has(Pelts.SALTED.get()) && (s.is(Pelts.PELT.get()) || s.is(Items.ROTTEN_FLESH)
+                || s.is(RAW_MEAT) || s.is(RAW_FISH));
     }
 
     @Override

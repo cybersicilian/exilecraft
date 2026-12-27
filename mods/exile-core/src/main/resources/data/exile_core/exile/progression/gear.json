@@ -3919,6 +3919,14 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:dry_leather",
+      "act": 0,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 1,
+      "station": "twilightforest:oak_drying_rack"
+    },
+    {
       "id": "exile_core:durian_barrel",
       "act": 1,
       "change": "keep",

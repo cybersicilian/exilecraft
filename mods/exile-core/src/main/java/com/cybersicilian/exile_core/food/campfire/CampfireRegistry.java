@@ -49,6 +49,7 @@ public final class CampfireRegistry {
             new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.3f).build()));
     public static final DeferredItem<Item> DRIED_HERBS = ITEMS.registerSimpleItem("dried_herbs", new Item.Properties());
     public static final DeferredItem<Item> RAW_HIDE = ITEMS.registerSimpleItem("raw_hide", new Item.Properties());
+    public static final DeferredItem<Item> DRY_LEATHER = ITEMS.registerSimpleItem("dry_leather", new Item.Properties());
     public static final DeferredItem<Item> BARKED_HIDE = ITEMS.registerSimpleItem("barked_hide", new Item.Properties());
     public static final DeferredItem<HerbTeaItem> HERB_TEA = ITEMS.register("herb_tea",
             () -> new HerbTeaItem(new Item.Properties().stacksTo(16)
@@ -77,6 +78,7 @@ public final class CampfireRegistry {
                 e.accept(DRIED_HERBS.get());
                 e.accept(RAW_HIDE.get());
                 e.accept(BARKED_HIDE.get());
+                e.accept(DRY_LEATHER.get());
             }
         });
     }

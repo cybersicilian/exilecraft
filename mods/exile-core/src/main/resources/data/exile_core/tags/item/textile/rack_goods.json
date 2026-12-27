@@ -2,6 +2,7 @@
   "replace": false,
   "values": [
     "minecraft:leather",
+    "exile_core:dry_leather",
     "exile_core:pelt_rug",
     {
       "id": "exile_tinkers:rawhide_strip",

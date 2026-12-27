@@ -7200,7 +7200,7 @@
     {
      "from": "exile_tinkers:act0_tools",
      "via": "part",
-     "what": "a knapped knife cuts the top of a log into its crafting stump; two bark strips tan a barked hide",
+     "what": "a knapped knife opens the stump. Pack a hide with bark or salt rotten flesh before hanging it. Dry leather in arid air for cordage. Salt pans adjust room humidity and spread heat or cold",
      "known": true,
      "optional": false
     },
@@ -8451,7 +8451,7 @@
     {
      "to": "exile_core:stations",
      "via": "part",
-     "what": "a knapped knife cuts the top of a log into its crafting stump; two bark strips tan a barked hide"
+     "what": "a knapped knife opens the stump. Pack a hide with bark or salt rotten flesh before hanging it. Dry leather in arid air for cordage. Salt pans adjust room humidity and spread heat or cold"
     },
     {
      "to": "tconstruct:tools",
@@ -33620,9 +33620,9 @@
    "mods": 265
   },
   "ledger": {
-   "rows": 27094,
+   "rows": 27095,
    "byChange": {
-    "keep": 13934,
+    "keep": 13935,
     "loot": 525,
     "cut": 5629,
     "hide": 2651,
@@ -33705,7 +33705,7 @@
     },
     "0": {
      "hide": 1166,
-     "keep": 4077,
+     "keep": 4078,
      "merge": 477,
      "loot": 53,
      "cut": 26,
@@ -33988,7 +33988,7 @@
     },
     "gear": {
      "1": 324,
-     "0": 345,
+     "0": 346,
      "4": 167,
      "8": 99,
      "6": 58,

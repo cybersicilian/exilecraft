@@ -82,6 +82,8 @@ Additional current work is recorded in [the current state archive](docs/handoff/
 
 ## Current state
 
+**2026-12-27 · [Drying rooms](docs/rooms.md#drying-rooms) · [#3719](https://github.com/cybersicilian/exilecraft/issues/3719)** · Plain flesh still makes jerky. Salt first for leather, rehang below 30% humidity for Dry Leather. Pans adjust room air. 69 offline tests and 14 Java source checks passed. Unbuilt. Progression failures tracked in [#3714](https://github.com/cybersicilian/exilecraft/issues/3714).
+
 **2026-12-27 · [Damp cellars](docs/rooms.md#damp-cellars) · [#3720](https://github.com/cybersicilian/exilecraft/issues/3720)** · Humidity now ages exposed timber and soils and grows planted mushrooms. Honeycomb or pressed plant oil seals wood. 58 rules tests and Java analysis passed. No Gradle build or game run.
 
 **2026-12-27 · [Nightly 0.1.0-alpha.20261227.6](http://exo/#/card/c-4b4446) · [#3722](https://github.com/cybersicilian/exilecraft/issues/3722)** · Include all current Exo work and the #3709 system requirement reduction in one release. The private client is separate from main. Integrate it with the launcher and gameplay changes before cutting .6. Keep .5 intact.
@@ -141,6 +143,8 @@ Prior alpha and server ZIP checks in 2026-12-27/break. Keep `refs/rescue/exilecr
 Further current-state details: [current state archive](docs/handoff/current-state-archive.md).
 
 ## Triage
+
+- Blocked, S, [#3719](https://github.com/cybersicilian/exilecraft/issues/3719) — Next authorized pack build, verify rack recipes, reload, pickup and climate pans.
 
 - Blocked, S, [#3720](https://github.com/cybersicilian/exilecraft/issues/3720) — Next requested full-pack build, run the three DampRoomsGameTest cases and check seal persistence.
 
@@ -216,6 +220,8 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Open work
 
+- [#3719](https://github.com/cybersicilian/exilecraft/issues/3719) · Run DryingRackClimateGameTest, SaltPanGameTest and TextileRoomGameTest with Twilight Forest and Chipped. Check a non-oak rack and the two pan controls in Survival.
+
 - [#3720](https://github.com/cybersicilian/exilecraft/issues/3720) · Verify wet and dry cellars, Spawn decay, mushroom beds and survival oil handling after a save and reload.
 
 - [#3722](https://github.com/cybersicilian/exilecraft/issues/3722) · Check off gameplay, artwork, the #3709 compact profile and paired delivery on the [release checklist](http://exo/#/card/c-4b4446). Test join, hover, ordinary play and rejoin. Verify total Windows memory and graphics headroom on an 8 GB PC before changing defaults or published requirements.
@@ -290,15 +296,8 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - Running exile-rules tests without Gradle: see [gotchas](docs/handoff/gotchas.md).
 
 - **The content index in `pack-run` is stale (7 Dec; [#3070](https://github.com/cybersicilian/exilecraft/issues/3070)).** It lacks Vampirism, Burnt, Electrodynamics, Pam's HC2 crops and others, and has no `missing.txt`. So `tools/progression/build.py --write` drops thousands of their progression entries and hidden ids. Until `tools/progression/index_pack.sh` reruns, `--check` lists 27 stale index-dependent outputs on main. Don't land a `--write`: keep its index-free outputs (cuts.md, map/) and patch your own rows into the rest.
-- Default Options writes the pack's keys (`pack/config/defaultoptions/keybindings.txt`) only on an instance's first start: an older instance keeps the mods' defaults, and on 2026-12-11 H still opened Accessories and cut the how-to hold short. The how-to key now claims H in the world (exile_keys/pack.json); applying the plan to old instances is #3319.
-- **ChatGPT drafts: quota trouble passed (2026-12-12).** On 2026-12-11 `draft.sh` failed with a usage limit said to last until 2026-12-15; on 2026-12-12 drafting worked again and waves 1 and 2 of docs/art/queue.md were drawn. If draft.sh fails with a usage limit again, block textures can still be Python designs (tools/textures/README.md, `designs_palette.py`), and item sprites wait for drafts (docs/sprite-style.md). A sheet drawn "5 columns by 4 rows" with fewer icons binds with `item_drafts_bind.py ... --rows 4`.
+- [Build, client, keybinding, texture and world height notes](docs/handoff/gotchas.md#pack-and-build-notes-from-27-december-2026).
 - Recent asset and checkout gotchas (Z-fighting, packwiz cache, loading-screen mouse, lang values and stale working copies): [details](docs/handoff/gotchas.md#recent-asset-language-and-checkout-gotchas-910-december-2026).
-- One root build since #1705. A branch from before it that names a sibling mod by Maven coordinates (`com.cybersicilian.exile_core:exile_core:0.1.0`, `io.github.stainlessstasis:manifold:…`) fails to resolve after merging `main`: write `project(':exile-core')` instead. A new mod is a `mod('<folder>')` line in `settings.gradle`, not an `includeBuild`. A mod's `build.gradle` applies `net.neoforged.moddev` without a version and has no `wrapper` block (the root has both).
-- Two Gradle builds in the same checkout write the same `build/` folders and can fail each other ("Unable to delete directory … New files were found"). The build queue runs one build per checkout ([#1706](https://github.com/cybersicilian/exilecraft/issues/1706)), so it should only happen beside a running game (a run task gives its build slot back).
-- A source edited while a build runs can land in the jar half-done: on 2026-12-07 `exile_core.jar` packed a mixin config naming `GeneratorPowerReadoutMixin` with classes compiled before it existed, and the client died at boot (launcher "exit code 1"). Every mod's jar task now fails when a mixin config names a class the jar lacks (root `build.gradle`); if it trips, build again. Code lands unbuilt by default, so `main` can stop compiling: run one build before installing jars in an instance.
-- The Nether's real height is the generator's, not the dimension type's: Amplified Nether makes its noise 256 high and keeps a logical height of 128, so its roof bedrock is at 251-255. Read it from the noise settings, as `GlobeLayers.roofTop` does.
-- The progression audits read jars from `pack-run`, which a worktree lacks: `check_purpose.py` falls back to the main checkout's, the others take `--run` (#1545). A row for an id another family already has fails `build.py`: edit the row where it lives.
-- A client "not responding" on Singleplayer or a world load is usually a slow data reload, not a deadlock: thread-dump it (`jstack <pid>` from the game's bundled runtime) and look at the busy `Worker-ResourceReload` thread. A mod calling `ResourceManager.listResources` once per registry entry is quadratic in this pack; route it through Exile Compat's `listing/ListingCache` (#1072).
 - Mod-specific gotchas (`build.py --write` reverting others' work, the Boundary Seas wiring, Stockpile sorting, mock GameTest players, Apotheosis loot categories, perk ids, campfire burn stages, kiln hatches, trims, Curios slots, WS&T rain, surface lakes, `KeepsState`): [docs/handoff/gotchas.md](docs/handoff/gotchas.md); more general ones (builds, cloud reach, progression order, ARR forks) are there too.
 - Exile Compat unregistering cut ids of `enabled` namespaces (#1106, #1231, #1297), and one-block GameTest templates forcing only the origin chunk: [docs/handoff/gotchas.md](docs/handoff/gotchas.md#moved-from-handoffmd-on-2026-12-12).
 - Mixins on methods NeoForge overloads must name the full descriptor, or a required injection crashes every client (#519; [gotchas](docs/handoff/gotchas.md)).
@@ -341,6 +340,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-27 16:34 MST** · codex-mcp-client · `h-fd6a5d` — Published and verified 11 Git tags and live changelog links at 4f40f93fa. **Next:** Use --push-tag-from with the exact build commit on the next public release. **Issues:** opened #3721.
 - **2026-12-27 16:32 MST** · codex-mcp-client · `h-0841dc` — Ledger multiblocks group 91 layouts into 56 entries, show uses and layers, pin a personal guide and load plans for construction robots (#3716). **Next:** On next authorized build run PlanGameTest with MineTorio and check hologram alignment, mirrored kilns and robot pickup in Survival (#3716).
 - **2026-12-27 16:22 MST** · codex-mcp-client · `h-ce7a4e` — Heartblood Circle #3712 adds an optional formed altar base, Dusk plan and two Act 1 rites. **Next:** Run HeartbloodAltarGameTest with Frontier and check UI, rejoin and recovery in the next authorized pack.
+- **2026-12-27 16:35 MST** · codex-mcp-client · `h-c99c25` — Drying rooms #3719 preserve jerky, cure salted flesh into leather and finish it in dry air. **Next:** Run rack, pan and textile GameTests with Twilight Forest and Chipped at the next authorized build. **Issues:** opened #3719.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.

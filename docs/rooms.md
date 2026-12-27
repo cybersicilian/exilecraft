@@ -5,6 +5,27 @@ room from what stands in it ([houses.md](houses.md)). This is the list: 32 rooms
 57 more written as data in `mods/exile-commons/src/main/resources/data/exile_commons/exile/room_types.json`, read by
 `room/RoomCatalog` and scored by `RoomTypeRules` beside the rest.
 
+## Drying rooms
+
+Hang plain rotten flesh for monster jerky (5 minutes). Rub it with salt on the stump first to cure it into
+leather (10 minutes). A barked hide still gives leather in 8 minutes. Take the leather and hang it again for
+Dry Leather (4 minutes). Those are base times. Wind, sun, smoke and warmth speed the rack.
+
+The last stage needs **below 30% humidity**, outside or in a room. Direct rain and waterlogging stop it too.
+Progress resumes when the air dries. Sneak and look at a pan or working rack to check the air and the rate.
+Cut one Dry Leather on the stump for two lengths of cordage, or use it in recipes accepting the leathers tag.
+
+| To adjust a closed room | What to do |
+|---|---|
+| Drier | Use the salt you scrape from a salt pan on a dry pan. Add up to six portions. Use an empty hand to get them back. |
+| More humid | Fill a pan with a water bucket. Water covers the salt until it evaporates. Keep the pan away from standing water if you want it to stay dry. |
+| Warmer | Put a pan over a lit campfire. Extinguish the fire to stop heating. |
+| Cooler | Put a pan over a snow or ice block. Remove the cold block to stop cooling. |
+
+In a room of up to 64 open blocks each portion of salt subtracts 10 humidity points. A full water pan adds 30.
+A pan spreads one extra heat or cold source from its support, even when empty. Larger rooms need more pans.
+For example, in a 4 × 4 × 3 loft at 45% humidity, two portions of salt bring the air to 25%.
+
 ## How a data room is judged
 
 - **Needs.** Every line of *Needs* must hold; a line holds when any one thing in it stands in the room. Each line is a

@@ -154,6 +154,13 @@ Check surface biomes at their anchor cells. This keeps cave maps, local scans an
 
 ## by hand, Act 0 (#168)
 
+**Drying racks and climate, 2026-12-27 ([#3719](https://github.com/cybersicilian/exilecraft/issues/3719)).**
+A plain cut of rotten flesh still makes monster jerky. Salting it on the stump chooses a longer leather cure.
+Both hides and salted flesh stop at ordinary leather so the player can take it for bellows. A separate hang in
+the room model’s dry band makes Dry Leather for cordage. Salt pans let a player tune the same air that crops,
+larders and bees read. [Room setup](../rooms.md#drying-rooms).
+
+
 1. **Obsidian is no knapping stone.** Options: (a) an obsidian shard item to knap; (b) cut obsidian from knapping.
    Its heads used flint's material, so it brought no verb of its own (rule 11), and laying it as a stone stopped the
    block placing. Applied: (b); flint is the one sharp stone. Chert, when Frontier supplies the item, knaps as flint too.

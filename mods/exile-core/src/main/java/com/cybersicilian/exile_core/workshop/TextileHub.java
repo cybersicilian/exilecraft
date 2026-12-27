@@ -60,7 +60,7 @@ final class TextileHub {
     /** How often an idle courier looks for its next carry. */
     static final int DECIDE_EVERY = 20;
     /** Why a job waits (keys under {@code exile_core.hub.why.}). */
-    static final String MISSING = "missing", NO_RACK = "no_rack", WET = "wet";
+    static final String MISSING = "missing", NO_RACK = "no_rack";
     /** Stage names, the chips' {@code what}. */
     static final String BARK = "bark", HANG = "hang", DRY = "dry", OUT = "out";
     /** The hand's barking recipe: a raw hide and bark strips make a barked hide, which dries to leather. */
@@ -300,10 +300,21 @@ final class TextileHub {
                 Ingredient in = recipe.get().value().getIngredients().get(0);
                 Optional<Got> direct = Optional.ofNullable(find(stores, List.of(in), new HashMap<>())).map(l -> l.get(0));
                 if (direct.isPresent()) {
+                    // Use the dry part of a mixed yard first. Leave the leather on the shelf if none is dry.
+                    DryingRacks.Rack target = free.get();
+                    if (j.input().is(Items.LEATHER)) {
+                        target = racks.stream().filter(r -> r.empty() && !r.wet()
+                                && com.cybersicilian.exile.rules.CampRules.dryingRate(r.weather(), true) > 0)
+                                .findFirst().orElse(null);
+                        if (target == null) {
+                            jobs.set(i, j.waiting("dry_air"));
+                            continue;
+                        }
+                    }
                     ItemStack hide = direct.get().from().items().extractItem(direct.get().slot(), 1, false);
                     if (hide.isEmpty()) continue;
-                    jobs.set(i, j.moved(QUEUED, hide, free.get().at()));
-                    Carry.start(j.id(), HANG, hide, direct.get().from().at(), free.get().at()).write(hub, reg);
+                    jobs.set(i, j.moved(QUEUED, hide, target.at()));
+                    Carry.start(j.id(), HANG, hide, direct.get().from().at(), target.at()).write(hub, reg);
                     return;
                 }
                 List<Got> makings = barks(level, bark, in) ? find(stores, bark.get().value().getIngredients(), new HashMap<>()) : null;
@@ -397,7 +408,7 @@ final class TextileHub {
                 index = names.indexOf(DRY) + (done ? 1 : 0);
                 left = done ? ProcessJob.MIN_CARRY_TICKS : r.map(DryingRacks.Rack::ticksLeft).orElse(dry);
                 if (r.isPresent() && r.get().total() > 0) dry = (int) Math.ceil(r.get().total() / Math.max(0.1, r.get().rate()));
-                why = r.isPresent() && r.get().wet() && !done ? WET : done ? why : null;
+                why = done ? why : r.map(DryingRacks.Rack::pause).orElse(null);
             } else if (DONE.equals(j.stage())) {
                 index = names.size() - 1;
                 left = 0;
@@ -417,7 +428,7 @@ final class TextileHub {
             int dry = Math.max(1, (int) Math.ceil(Math.max(1, r.total()) / Math.max(0.1, r.rate())));
             List<ProcessJob.Stage> stages = List.of(ProcessJob.Stage.work(DRY, dry), ProcessJob.Stage.collect());
             out.add(new StageBoard.Entry<>(new Hide(product, r.hung().copy(), r.at(), ""),
-                    ProcessJob.restore(stages, done ? 1 : 0, done ? 0 : Math.min(dry, r.ticksLeft()), r.wet() && !done ? WET : null)));
+                    ProcessJob.restore(stages, done ? 1 : 0, done ? 0 : Math.min(dry, r.ticksLeft()), done ? null : r.pause())));
         }
         return out;
     }
@@ -472,7 +483,7 @@ final class TextileHub {
             }
             List<MachinePanel.Chip> chips = job.chips().stream().map(c -> c.kind() == ProcessJob.Kind.WORK
                     && (c.status() == ProcessJob.Status.RUNNING || c.status() == ProcessJob.Status.STOPPED)
-                    ? new MachinePanel.Chip(c.icon(), c.kind(), c.status(), (c.figure() + " " + DryingRacks.rateFigure(rate)).trim(), c.why()) : c).toList();
+                    ? new MachinePanel.Chip(c.icon(), c.kind(), c.status(), rate == 0 ? "×0" : (c.figure() + " " + DryingRacks.rateFigure(rate)).trim(), c.why()) : c).toList();
             out.add(new MachinePanel.Job(job.product(), chips, job.at()));
         }
         return List.copyOf(out);

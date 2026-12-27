@@ -3,6 +3,10 @@ package com.cybersicilian.exile_core.food.client;
 import com.cybersicilian.exile.rules.Spoilage;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.food.Beverages;
+import com.cybersicilian.exile_core.food.campfire.CampfireRegistry;
+import com.cybersicilian.exile_core.hunt.pelt.Pelts;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import com.cybersicilian.exile_core.food.ExileFood;
 import com.cybersicilian.exile_core.food.FoodStamp;
 import com.cybersicilian.exile_core.food.FoodStacks;
@@ -63,6 +67,13 @@ public final class FoodClient {
     }
 
     static void onTooltip(ItemTooltipEvent event) {
+        ItemStack item = event.getItemStack();
+        String tip = null;
+        if (item.is(Items.ROTTEN_FLESH)) tip = item.has(Pelts.SALTED.get()) ? "cure" : "flesh";
+        else if (item.is(Items.LEATHER)) tip = "finish";
+        else if (item.is(CampfireRegistry.DRY_LEATHER.get())) tip = "cordage";
+        else if (item.is(CampfireRegistry.SALT_PAN_ITEM.get())) tip = "pan";
+        if (tip != null) event.getToolTip().add(Component.translatable("exile_core.rack." + tip).withStyle(ChatFormatting.GRAY));
         FoodStamp stamp = event.getItemStack().get(ExileFood.STAMP.get());
         Minecraft mc = Minecraft.getInstance();
         if (event.getItemStack().has(ExileFood.SAVOURY.get()))   // a savoury crop (#1014)
@@ -99,7 +110,7 @@ public final class FoodClient {
             event.getToolTip().add(Component.translatable(nitre ? "exile_core.food.cured_nitre" : "exile_core.food.cured").withStyle(ChatFormatting.GRAY));
         } else if (nitre) {
             event.getToolTip().add(Component.translatable("exile_core.food.nitre").withStyle(ChatFormatting.GRAY));
-        } else if (event.getItemStack().has(com.cybersicilian.exile_core.hunt.pelt.Pelts.SALTED.get())) {
+        } else if (!item.is(Items.ROTTEN_FLESH) && item.has(Pelts.SALTED.get())) {
             event.getToolTip().add(Component.translatable("exile_core.food.salted").withStyle(ChatFormatting.GRAY));
         }
         if (stamp.grade() > 0) {

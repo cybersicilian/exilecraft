@@ -179,10 +179,14 @@
       "kit": "kitchen",
       "in": [
         "exile_core:raw_hide",
-        "exile_tinkers:bark_strip"
+        "exile_tinkers:bark_strip",
+        "minecraft:rotten_flesh",
+        "exile_core:rock_salt"
       ],
       "out": [
-        "minecraft:leather"
+        "minecraft:leather",
+        "exile_core:dry_leather",
+        "twilightforest:monster_jerky"
       ],
       "feeds": [
         "textile"
@@ -196,6 +200,7 @@
       ],
       "tests": [
         "PeltGameTest",
+        "DryingRackClimateGameTest",
         "TextileRoomGameTest"
       ],
       "hub": "textile",

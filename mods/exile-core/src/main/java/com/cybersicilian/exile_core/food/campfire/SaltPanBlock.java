@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.food.campfire;
 
 import com.cybersicilian.exile_core.alchemy.AlchemyRegistry;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.world.RoomClimates;
 import com.cybersicilian.exile_core.cue.Tell;
 import com.cybersicilian.exile_core.work.Step;
 import com.cybersicilian.exile.rules.CampRules;
@@ -86,7 +87,7 @@ public final class SaltPanBlock extends Block implements Tell.Source {
     @Override
     protected boolean isRandomlyTicking(BlockState state) { return true; }
 
-    static Item saltItem() {
+    public static Item saltItem() {
         return BuiltInRegistries.ITEM.getOptional(SALT_ITEM)
                 .orElseGet(() -> BuiltInRegistries.ITEM.get(FALLBACK_SALT));
     }
@@ -109,7 +110,23 @@ public final class SaltPanBlock extends Block implements Tell.Source {
             next = next.setValue(SALT, CampRules.addSalt(state.getValue(SALT), salt))
                     .setValue(BITTERN, state.getValue(BITTERN) || state.getValue(SEAWATER)).setValue(SEAWATER, false);
         }
-        level.setBlock(pos, next, Block.UPDATE_ALL);
+        setPan(level, pos, next, Block.UPDATE_ALL);
+    }
+
+    private static void setPan(Level level, BlockPos pos, BlockState next, int flags) {
+        if (level.setBlock(pos, next, flags)) RoomClimates.panChanged(level, pos);
+    }
+
+    @Override
+    protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState old, boolean moved) {
+        super.onPlace(state, level, pos, old, moved);
+        if (!old.is(this)) RoomClimates.panChanged(level, pos);
+    }
+
+    @Override
+    protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block from, BlockPos source, boolean moved) {
+        super.neighborChanged(state, level, pos, from, source, moved);
+        if (source.equals(pos.below())) RoomClimates.panChanged(level, pos);
     }
 
     /** Takes one water source from beside the pan, if there is one, and fills the pan with it. */
@@ -125,7 +142,7 @@ public final class SaltPanBlock extends Block implements Tell.Source {
             } else {
                 continue;
             }
-            level.setBlock(pos, state.setValue(WATER, CampRules.PAN_WATER).setValue(SEAWATER, seawater(level, at)), Block.UPDATE_ALL);
+            setPan(level, pos, state.setValue(WATER, CampRules.PAN_WATER).setValue(SEAWATER, seawater(level, at)), Block.UPDATE_ALL);
             level.playSound(null, pos, SoundEvents.BUCKET_FILL, SoundSource.BLOCKS, 0.5f, 1.2f);
             return;
         }
@@ -134,13 +151,24 @@ public final class SaltPanBlock extends Block implements Tell.Source {
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
                                               InteractionHand hand, BlockHitResult hit) {
+        // Only the pan's own salt can go back in: scraping it out cannot convert other salts.
+        if (stack.is(saltItem())) {
+            int salt = state.getValue(SALT);
+            if (state.getValue(WATER) > 0 || salt >= CampRules.PAN_SALT_MAX) return ItemInteractionResult.FAIL;
+            if (!level.isClientSide()) {
+                setPan(level, pos, state.setValue(SALT, salt + 1), Block.UPDATE_ALL);
+                stack.consume(1, player);
+                level.playSound(null, pos, SoundEvents.SAND_PLACE, SoundSource.BLOCKS, 0.6f, 1.4f);
+            }
+            return ItemInteractionResult.sidedSuccess(level.isClientSide());
+        }
         // a pan takes a whole bucket of water, of any bucket kind; a part-full one is refused (Measure)
         if (!Measure.holds(stack, Fluids.WATER) || Measure.part(stack)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (state.getValue(WATER) > 0) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (!level.isClientSide()) {
             if (!Measures.pourBucket(player, hand, Fluids.WATER)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
             // A bucket filled nearby: seawater when the pan stands in a salt-water biome.
-            level.setBlock(pos, state.setValue(WATER, CampRules.PAN_WATER).setValue(SEAWATER, seawater(level, pos)), Block.UPDATE_ALL);
+            setPan(level, pos, state.setValue(WATER, CampRules.PAN_WATER).setValue(SEAWATER, seawater(level, pos)), Block.UPDATE_ALL);
             level.playSound(null, pos, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 1f, 1f);
         }
         return ItemInteractionResult.sidedSuccess(level.isClientSide());
@@ -157,7 +185,7 @@ public final class SaltPanBlock extends Block implements Tell.Source {
             }
             ItemStack out = new ItemStack(saltItem(), salt);
             if (!player.getInventory().add(out)) Block.popResource(level, pos.above(), out);
-            level.setBlock(pos, state.setValue(SALT, 0).setValue(BITTERN, false), Block.UPDATE_ALL);
+            setPan(level, pos, state.setValue(SALT, 0).setValue(BITTERN, false), Block.UPDATE_ALL);
             level.playSound(null, pos, SoundEvents.SAND_BREAK, SoundSource.BLOCKS, 0.6f, 1.4f);
         } else {
             // the water in the pan is drawn at its level; a dry pan asks for a bucket
@@ -176,6 +204,7 @@ public final class SaltPanBlock extends Block implements Tell.Source {
             Block.popResource(level, pos, new ItemStack(saltItem(), state.getValue(SALT)));
             if (state.getValue(BITTERN)) Block.popResource(level, pos, new ItemStack(AlchemyRegistry.BITTERN_RESIDUE.get()));
         }
+        if (!state.is(newState.getBlock())) RoomClimates.panChanged(level, pos);
         super.onRemove(state, level, pos, newState, moved);
     }
 
@@ -183,8 +212,12 @@ public final class SaltPanBlock extends Block implements Tell.Source {
     @Override
     public Tell tellAt(net.minecraft.server.level.ServerLevel level, BlockPos pos) {
         int water = level.getBlockState(pos).getValue(WATER), salt = level.getBlockState(pos).getValue(SALT);
-        if (water == 0 && salt > 0) return Tell.Reading.of(null, new Step.Take(new ItemStack(saltItem(), salt)));   // dry: scrape it
-        if (water == 0) return Tell.Reading.of(null, Step.Load.of("water", s -> s.is(Items.WATER_BUCKET), new ItemStack(Items.WATER_BUCKET)));
-        return Tell.Reading.of(Tell.Dial.of(Cue.Gauge.WATER, water / (double) CampRules.PAN_WATER), new Step.Wait(0));
+        Tell.Figure air = CampWeather.airFigure(CampWeather.at(level, pos, 1));
+        if (water > 0) return Tell.Reading.of(Tell.Dial.of(Cue.Gauge.WATER, water / (double) CampRules.PAN_WATER),
+                new Step.Wait(0)).with(air);
+        if (salt > 0) return Tell.Reading.of(null, new Step.Take(new ItemStack(saltItem(), salt)))
+                .with(Tell.Figure.of(Tell.Figure.COUNT, saltItem(), salt + "/" + CampRules.PAN_SALT_MAX), air);
+        return Tell.Reading.of(null, Step.Load.of("water", s -> s.is(Items.WATER_BUCKET) || s.is(saltItem()),
+                new ItemStack(Items.WATER_BUCKET), new ItemStack(saltItem()))).with(air);
     }
 }

@@ -1,6 +1,9 @@
 package com.cybersicilian.exile_core.food.campfire;
 
 import com.cybersicilian.exile_core.sky.LocalSky;
+import com.cybersicilian.exile_core.cue.Tell;
+import java.util.Locale;
+import net.minecraft.world.item.Items;
 import com.cybersicilian.exile_core.world.weather.Sky;
 import com.cybersicilian.exile.rules.CampRules;
 import com.cybersicilian.exile.rules.RoomClimate;
@@ -34,6 +37,12 @@ public final class CampWeather {
         RoomClimate.Reading air = RoomClimates.nearby(level, pos, sky);
         return new CampRules.Weather(sky, LocalSky.dayAt(level, pos), wet, open, fireBelow(level, pos, fireDepth), air.tempC(),
                 air.humidity());
+    }
+
+    /** Round humidity down so every dry reading shows less than 30%. */
+    public static Tell.Figure airFigure(CampRules.Weather air) {
+        return Tell.Figure.of("exile_core:slip_air", Items.WATER_BUCKET,
+                String.format(Locale.ROOT, "%.1f °C  %d%%", air.tempC(), (int) Math.floor(100 * air.humidity())));
     }
 
     /** True when rain or snow is falling on this spot from an open sky. */

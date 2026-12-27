@@ -509,13 +509,13 @@ minecraft,minecraft:glistering_melon_slice,Glistering Melon Slice,item,2,Gold nu
 minecraft,minecraft:golden_carrot,Golden Carrot,item,2,Gold nuggets and a carrot,exile:kitchen,cooking,10,keep,none,,
 minecraft,minecraft:golden_apple,Golden Apple,item,2,Gold ingots and an apple,exile:kitchen,cooking,10,keep,none,,
 minecraft,minecraft:enchanted_golden_apple,Enchanted Golden Apple,item,5,"Loot only (bastions, Act 5)",,,,keep,none,,
-minecraft,minecraft:rotten_flesh,Rotten Flesh,item,0,A mob drop or gathered (Act 0),,,,keep,none,,
+minecraft,minecraft:rotten_flesh,Rotten Flesh,item,0,A mob drop or gathered (Act 0),,,,keep,none,,Hang plain for monster jerky or salt on the stump and hang for leather
 minecraft,minecraft:bone,Bone,item,0,A mob drop or gathered (Act 0),,,,keep,none,,
 minecraft,minecraft:string,String,item,0,A mob drop or gathered (Act 0),,,,keep,none,,"Ties, binds and hangs as #exile_core:cordage with plant cordage and twistytwig; silk, wool and Tinkers' string material stay string (#1631)"
 minecraft,minecraft:spider_eye,Spider Eye,item,0,A mob drop or gathered (Act 0),,,,keep,none,,
 minecraft,minecraft:gunpowder,Gunpowder,item,0,A mob drop or gathered (Act 0),,,,keep,none,,
 minecraft,minecraft:feather,Feather,item,0,A mob drop or gathered (Act 0),,,,keep,none,,"Fletches, quills and stuffs as #c:feathers with raven, emu, roadrunner, penguin and Ignathos feathers (#1631)"
-minecraft,minecraft:leather,Leather,item,0,"Tanned by hand: a raw hide packed with two bark strips on the stump (a barked hide), dried on a drying rack",twilightforest:oak_drying_rack,tailoring,1,recipe,datapack,,"Animals drop exile_core:raw_hide where they dropped leather (Exile Tinkers' mantle:replace_item on entity loot; chest, fishing and trade leather unchanged). The hide-to-leather shortcuts (rabbit hide 2x2, Naturalist hide smelting, Alex's kangaroo hides) are cut; those hides become raw hides. Leather grades wait on Tailoring's Tanning Pits"
+minecraft,minecraft:leather,Leather,item,0,"Hang a barked hide or salted rotten flesh on a drying rack. Rehang the leather in dry air for Dry Leather",twilightforest:oak_drying_rack,tailoring,1,recipe,datapack,,"Animals drop exile_core:raw_hide where they dropped leather (Exile Tinkers' mantle:replace_item on entity loot; chest, fishing and trade leather unchanged). The hide-to-leather shortcuts (rabbit hide 2x2, Naturalist hide smelting, Alex's kangaroo hides) are cut; those hides become raw hides. Leather grades wait on Tailoring's Tanning Pits"
 minecraft,minecraft:rabbit_hide,Rabbit Hide,item,0,A mob drop or gathered (Act 0),,,,keep,none,,Four make a raw hide on the stump (exile_core:raw_hide_from_rabbit_hide)
 minecraft,minecraft:rabbit_foot,Rabbit Foot,item,0,A mob drop or gathered (Act 0),,,,keep,none,,
 minecraft,minecraft:ink_sac,Ink Sac,item,0,A mob drop or gathered (Act 0),,,,keep,none,,

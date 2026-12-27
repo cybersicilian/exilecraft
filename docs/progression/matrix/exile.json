@@ -14,7 +14,7 @@
           "takes": [
             {"from": "exile_core:skills", "via": "gate", "what": "a station's tier opens at a skill level"},
             {"from": "exile_core:racks", "via": "carry", "what": "craft from nearby and the recipe rack draw on what racks and the brew shelf hold (GearRackGameTest)"},
-            {"from": "exile_tinkers:act0_tools", "via": "part", "what": "a knapped knife cuts the top of a log into its crafting stump; two bark strips tan a barked hide"},
+            {"from": "exile_tinkers:act0_tools", "via": "part", "what": "a knapped knife opens the stump. Pack a hide with bark or salt rotten flesh before hanging it. Dry leather in arid air for cordage. Salt pans adjust room humidity and spread heat or cold"},
             {"from": "alloyed:alloys", "via": "material", "what": "steel in the Grand Assembly Table and the vent cap (Act 7); a bronze arc on the sextant (Act 3)", "optional": true}
           ]},
         "body": {"name": "Body: calories, stomach, continence, sickness, adrenaline", "pillar": "survive", "act": 0,
