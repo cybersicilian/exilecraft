@@ -477,6 +477,12 @@
     "exile_wilderness": {
       "name": "Exile Wilderness",
       "subsystems": {
+        "deep_line": {"name": "Deep line", "pillar": "explore", "act": 1,
+          "role": "A hand-worked sounding reel lowers a baited rod into loaded deep water and catches by the sampled Fathom biome (#3686).",
+          "takes": [
+            {"from": "tide:fishing", "via": "hook", "what": "depth meter, bait and exact-biome catch selection"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Fishing gates and catch credit"}
+          ]},
         "redwoods": {"name": "Redwoods", "pillar": "explore", "act": 0,
           "role": "A grove biome of giant trees: a wood set with every wood block, and hollow elders to explore.",
           "takes": [
