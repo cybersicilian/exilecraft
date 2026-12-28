@@ -250,6 +250,28 @@ class AtlasTest(unittest.TestCase):
         self.assertIsNone(atlas.realm_profile(profile|dict(wars=[war|dict(score=150)])))
         self.assertNotIn('age',atlas.realm_profile(profile|dict(ruler='Player ruler')))
 
+    def test_drilldown_reindexes_same_named_areas_and_excludes_fog(self):
+        v=dict(title='Steading of Salt',ruler='Tarn',house='House Birch',lands=[0],age=30,
+               regions=1,legitimacy=90,subtitles=0)
+        w=dict(attacker='House Birch',defender='House Reed',role='Defence',cause='REVOLT',
+               goal=v['title'],score=-30,seasons=4,attack=[0],defence=[1,2],objective=[0],
+               alliesA=['House Flint'],alliesD=[])
+        p=dict(ruler='Rana II',regions=3,legitimacy=95,members=4,founded=-5,vassals=[v],wars=[w],
+               titles=2,houseTitles=3,realms=1,titledMembers=2,personal=[1,2],governed=[0,1,2],family=[0,1,2])
+        area=dict(region='Salt',realm='March of Salt',house='House Reed',arms=14,profile=0)
+        survey=dict(tiles=[dict(x=0,z=0,runs=[512,1,258])],areas=[area]*3,profiles=[p])
+        report=dict(tiles=[[0,0,1,'FF'+'.'*254]],limited=False)
+        atlas.borders(report,survey)
+        t=report['territory']
+        self.assertEqual(len(t['areas']),2)
+        self.assertEqual(t['tiles'],[[0,256,513,2]])
+        profile=t['profiles'][0]
+        self.assertEqual(profile['personal'],[0])
+        self.assertEqual(profile['family'],[0,1])
+        self.assertEqual(profile['vassals'][0]['lands'],[1])
+        self.assertEqual(profile['wars'][0]['objective'],[1])
+        self.assertEqual(profile['wars'][0]['defence'],[0])
+
     def test_territory_requires_ordered_survey_and_discovered_name(self):
         for runs in ([],[1],[0,0],[0,20,19],[256],[0,-1],['bad'],[0]):
             report=dict(tiles=[[0,0,1,'F'*256]],limited=False)

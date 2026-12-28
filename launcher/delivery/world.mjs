@@ -36,16 +36,40 @@ function validBorders(map,visible){
   });
 }
 
-function validProfile(p){
+function validProfile(p,size){
+  const linked=Object.hasOwn(p,"governed");
+  const fields=linked?["personal","governed","family","titles","houseTitles","realms","titledMembers"]:[];
+  const lands=values=>list(values,size,n=>integer(n,0,size-1))&&new Set(values).size===values.length;
+  const allies=values=>list(values,256,name);
   const age=Object.hasOwn(p,"age")?["age"]:[];
   const amount=n=>integer(n,0,10000000);
-  return row(p,["ruler","regions","legitimacy","members","founded","wars","vassals",...age])&&
+  if(linked){
+    if(![p.personal,p.governed,p.family].every(lands)||
+       ![p.titles,p.houseTitles,p.realms,p.titledMembers].every(amount))return false;
+    const family=new Set(p.family),governed=new Set(p.governed);
+    if(p.personal.some(n=>!governed.has(n))||p.governed.some(n=>!family.has(n)))return false;
+  }
+  return row(p,["ruler","regions","legitimacy","members","founded","wars","vassals",...fields,...age])&&
     name(p.ruler)&&(!age.length||(p.ruler!=="Player ruler"&&amount(p.age)))&&
     integer(p.regions,1,10000000)&&integer(p.legitimacy,0,100)&&amount(p.members)&&date(p.founded)&&
-    list(p.vassals,256,v=>row(v,["title","ruler","house"])&&name(v.title)&&name(v.ruler)&&name(v.house))&&
+    list(p.vassals,256,v=>{
+      if(!v||!name(v.title)||!name(v.ruler)||!name(v.house))return false;
+      const base=["title","ruler","house"];
+      if(!linked)return row(v,base);
+      const age=Object.hasOwn(v,"age")?["age"]:[];
+      return row(v,[...base,"lands","regions","legitimacy","subtitles",...age])&&lands(v.lands)&&
+        amount(v.regions)&&amount(v.subtitles)&&integer(v.legitimacy,0,100)&&
+        (!age.length||(v.ruler!=="Player ruler"&&amount(v.age)));
+    })&&
     list(p.wars,256,w=>{
+      const sides=linked?["attack","defence","objective","alliesA","alliesD"]:[];
+      if(linked){
+        if(![w.attack,w.defence,w.objective].every(lands)||![w.alliesA,w.alliesD].every(allies))return false;
+        const attack=new Set(w.attack);
+        if(w.defence.some(n=>attack.has(n)))return false;
+      }
       const goal=Object.hasOwn(w,"goal")?["goal"]:[];
-      return row(w,["attacker","defender","cause","role","score","seasons",...goal])&&
+      return row(w,["attacker","defender","cause","role","score","seasons",...sides,...goal])&&
         name(w.attacker)&&name(w.defender)&&(!goal.length||name(w.goal))&&
         ["CLAIM","CONTEST","REVOLT","CONQUEST","HOSTILITY"].includes(w.cause)&&
         ["Attack","Defence","Attack ally","Defence ally"].includes(w.role)&&
@@ -57,7 +81,8 @@ function validTerritory({territory:t,tiles}){
   if(!t)return false;
   const extra=Object.hasOwn(t,"profiles")?["profiles"]:[];
   const referenced=new Set();
-  if(extra.length&&!list(t.profiles,1024,p=>p&&validProfile(p)))return false;
+  if(!Array.isArray(t.areas)||t.areas.length>1024)return false;
+  if(extra.length&&!list(t.profiles,1024,p=>p&&validProfile(p,t.areas.length)))return false;
   if(!row(t,["areas","tiles",...extra])||!list(t.areas,1024,area=>{
     if(!Array.isArray(area)||!name(area[0])) return false;
     if(area.length===5){

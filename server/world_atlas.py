@@ -385,7 +385,7 @@ def area_label(record, places):
     return (region,realm,house,arms)
 
 
-def realm_profile(raw):
+def realm_profile(raw,visible=None):
     """Allowlist public facts. Scores are signed from the attacking side."""
     def number(record,key,low=0,high=10000000):
         n=record[key]
@@ -397,6 +397,16 @@ def realm_profile(raw):
         if not all(fields.values()): raise ValueError('missing title')
         return fields
 
+    def lands(record,key):
+        values=record[key]
+        if not isinstance(values,list) or any(type(n) is not int for n in values): raise ValueError(key)
+        return sorted({visible[n] for n in values if n in visible})
+
+    def allies(record,key):
+        values=record[key]
+        if not isinstance(values,list) or len(values)>256 or not all(map(label,values)): raise ValueError(key)
+        return values
+
     try:
         profile=names(raw,'ruler')
         if 'age' in raw and profile['ruler']!='Player ruler':
@@ -405,6 +415,14 @@ def realm_profile(raw):
                        members=number(raw,'members'),founded=number(raw,'founded',-10000000))
         if any(not isinstance(raw[k],list) or len(raw[k])>256 for k in ('vassals','wars')): return None
         profile['vassals']=[names(v,'title','ruler','house') for v in raw['vassals']]
+        linked=visible is not None and 'governed' in raw
+        if linked:
+            for key in ('personal','governed','family'): profile[key]=lands(raw,key)
+            for key in ('titles','houseTitles','realms','titledMembers'): profile[key]=number(raw,key)
+            for v,item in zip(raw['vassals'],profile['vassals']):
+                item.update(lands=lands(v,'lands'),regions=number(v,'regions'),
+                            legitimacy=number(v,'legitimacy',0,100),subtitles=number(v,'subtitles'))
+                if 'age' in v and item['ruler']!='Player ruler': item['age']=number(v,'age')
         profile['wars']=[]
         for w in raw['wars']:
             if w['cause'] not in ('CLAIM','CONTEST','REVOLT','CONQUEST','HOSTILITY'): return None
@@ -412,6 +430,9 @@ def realm_profile(raw):
             war=names(w,'attacker','defender','cause','role')
             war.update(score=number(w,'score',-100,100),seasons=number(w,'seasons'))
             if 'goal' in w: war.update(names(w,'goal'))
+            if linked:
+                for key in ('attack','defence','objective'): war[key]=lands(w,key)
+                for key in ('alliesA','alliesD'): war[key]=allies(w,key)
             profile['wars'].append(war)
         return profile
     except (KeyError,TypeError,AttributeError,ValueError):
@@ -424,12 +445,13 @@ def public_territory(ids,rows,survey,report):
     result=dict(areas=[],tiles=rows)
     published,refs=[],{}
     budget=350000
-    for area in ids:
+    visible={source:position-1 for (source,_),position in ids.items()}
+    for _,area in ids:
         row=list(area[:4])
         if len(area)==5:
             ref=area[4]
             if ref not in refs:
-                profile=realm_profile(profiles[ref])
+                profile=realm_profile(profiles[ref],visible)
                 size=len(json.dumps(profile,ensure_ascii=False,separators=(',',':')).encode())+1
                 if profile and size<=budget:
                     refs[ref]=len(published)
@@ -467,6 +489,8 @@ def territories(report, survey, visible, places):
             if area and area[3] is not None:
                 ref=record.get('profile')
                 if type(ref) is int and 0<=ref<count: area+= (ref,)
+            # Same-named regions must remain separate when linked to different holdings.
+            if area: area=(code>>8,area)
             for i in range(start,end):
                 here=area if ink[i]!='.' else None
                 if i==0 or here!=previous: parts.append((i,here))

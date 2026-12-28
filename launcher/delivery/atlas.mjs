@@ -275,7 +275,7 @@ class ExplorerMap extends HTMLElement{
     const dyes=['#eee','#e87a26','#c959c9','#79caff','#ffd74c','#86ca46','#ff9eba','#555','#aaa','#30a7af','#8758d7','#5071e5','#9e6740','#719341','#dd4845','#252525'];
     let W,H,ratio,chosen=null,frame=0;
     const state={layer:picker.value,x:0,z:0,scale:1,auto:true,wide:false,off:[]};
-    const areas=territories(view,maps[surface],territory,dyes,state,surface);
+    const areas=territories(view,maps[surface],territory,dyes,state,surface,fit,draw);
     const destinations=[];
     function add(button,layer,x,z,label,group,local=false){
       const pin=document.createElement('button'),span=document.createElement('span');
@@ -562,7 +562,7 @@ class ExplorerMap extends HTMLElement{
       if(!e.target.closest('button'))zoom(2,...point(e));
     };
     this.onkeydown=e=>{
-      if(e.key==='Escape'&&areas.close())return;
+      if(e.key==='Escape'&&(areas.back()||areas.close()))return;
       if(e.key==='Escape'&&!q('.territory').hidden){areas.hide();return}
       if(e.key==='Escape'&&chosen?.local){select(null);view.focus();draw();return}
       if(e.key==='Escape'&&state.wide){toggle(false);q('[data-cmd=expand]').focus();return}

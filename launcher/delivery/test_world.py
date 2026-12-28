@@ -117,6 +117,16 @@ def check(path):
                     dict(vassals=[vassal|dict(x=12)]),dict(wars=[war|dict(score=-101)]),
                     dict(wars=[war|dict(role='Secret')]),dict(wars=[war|dict(goal='<html>')])]:
             assert send(both|dict(territory=details|dict(profiles=[profile|bad])))==400
+        linked=profile|dict(governed=[0],personal=[0],family=[0],titles=2,houseTitles=3,realms=1,titledMembers=2,
+            vassals=[vassal|dict(lands=[],age=26,regions=1,subtitles=0,legitimacy=90)],
+            wars=[war|dict(attack=[0],defence=[],objective=[],alliesA=['House Salt'],alliesD=[])])
+        assert send(both|dict(territory=details|dict(profiles=[linked])))==204
+        for bad in [dict(governed=[]),dict(personal=[0,0]),dict(family=[1]),dict(titles='private'),
+                    dict(vassals=[linked['vassals'][0]|dict(lands=[-1])]),
+                    dict(wars=[linked['wars'][0]|dict(alliesA=['<html>'])]),
+                    dict(wars=[linked['wars'][0]|dict(defence=[0])]),
+                    dict(wars=[linked['wars'][0]|dict(objective=[1])])]:
+            assert send(both|dict(territory=details|dict(profiles=[linked|bad])))==400
         lines=[[1,[512,1,272]]]
         assert send(both|dict(borders=lines))==204
         assert anon.get(snapshot).json()['atlas']['borders']==lines

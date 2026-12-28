@@ -135,7 +135,7 @@ final class AtlasBorders extends SavedData {
         return result;
     }
 
-    private CompoundTag describe(String region, AtlasRealms realms) {
+    private CompoundTag describe(String region, AtlasRealms realms, int position) {
         CompoundTag area = new CompoundTag();
         Land land = lands.get(region);
         if (land == null) {
@@ -143,6 +143,7 @@ final class AtlasBorders extends SavedData {
             area.putString("discovery", "region:" + region);
             return area;
         }
+        realms.locate(land.id(), position);
         area.putString("region", AtlasRealms.title(land.name()));
         Index ix = lastIndex;
         ix.barony(land.id()).map(ix::top).ifPresent(holding -> realms.describe(area, holding));
@@ -165,7 +166,7 @@ final class AtlasBorders extends SavedData {
             int i = 0;
             for (var run : sample.runs()) {
                 int id = ids.computeIfAbsent(run.region(), region -> {
-                    areas.add(describe(region, realms));
+                    areas.add(describe(region, realms, areas.size()));
                     return areas.size() - 1;
                 });
                 runs[i++] = (id << 8) | run.start();
@@ -173,7 +174,7 @@ final class AtlasBorders extends SavedData {
             tile.putIntArray("runs", runs);
             tiles.add(tile);
         });
-        tag.put("profiles", realms.profiles);
+        tag.put("profiles", realms.profiles());
         tag.put("areas", areas);
         tag.put("tiles", tiles);
         return tag;

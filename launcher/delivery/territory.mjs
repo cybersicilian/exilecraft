@@ -26,6 +26,20 @@ export const territoryStyle=`
 .realm-body p small{margin-top:3px}
 .realm-body strong{display:block;font-weight:550}
 .realm-body em{font-style:normal;color:var(--sky);font-size:12px}
+.realm-body dt,.realm-body dd{align-self:center}
+.realm-body button{position:relative;text-align:left;display:block;width:100%;color:var(--fg);padding:9px 19px 9px 0;line-height:1.4}
+.realm-body dd button{text-align:right;color:var(--sky);padding-block:4px;font-weight:600}
+.realm-body button:hover,.realm-body button:focus-visible{background:#34445266;color:var(--sky)}
+.realm-body button[data-open]::after{content:"›";position:absolute;right:3px;top:50%;transform:translateY(-50%);font-size:21px;color:var(--gold)}
+.realm-body button+button{border-top:1px solid #ffffff1a}
+.realm-body .realm-back{color:var(--sky);font-weight:600;padding:10px 0}
+.realm-body .realm-back::before{content:"←";margin-right:8px}
+.realm-body .realm-subject{font-size:18px;border-top:0;padding-top:4px;display:block}
+.realm-body .realm-key{display:flex;align-items:center;gap:8px;padding:10px 0 4px;font-weight:600}
+.realm-key i{width:17px;height:13px;flex:none;border:1px solid #ffffff80;border-radius:2px;background:var(--tint)}
+.realm-key i.striped{background:repeating-linear-gradient(135deg,var(--tint) 0 4px,#172731 4px 6px)}
+.realm-key i.target{background:repeating-linear-gradient(45deg,var(--tint) 0 2px,#172731 2px 5px)}
+.realm-body .realm-lands{padding:0 0 8px 25px;line-height:1.5;color:var(--dim);font-size:13px}
 .realm-point{position:absolute;z-index:3;pointer-events:none;transform:translate(-50%,-50%);height:17px;width:17px;
   border:2px solid white;border-radius:50%;box-shadow:0 0 0 2px #13202b,inset 0 0 0 2px #13202b}
 .territory .inspect-hint{grid-column:1/-1;color:var(--gold);text-transform:none;font-size:11px;letter-spacing:0}
@@ -58,19 +72,47 @@ export const territoryMarkup=`<div class="territory" role="status" hidden>
 </div>`;
 
 export const territoryClient=String.raw`
-function territories(view,tiles,data,dyes,state,surface){
+function territories(view,tiles,data,dyes,state,surface,fit,draw){
   const tip=view.querySelector('.territory'),shield=tip.querySelector('svg');
   const [realm,house,region]=tip.querySelectorAll('div');
-  const cells=new Map(),paths=new Map();
+  const cells=new Map(),paths=new Map(),regions=new Map();
+  let highlights=[];
+  const shades={gold:'#ffd36e',teal:'#62e2df',red:'#ff7663',blue:'#66baff'};
+  function illuminate(ctx){
+    ctx.globalAlpha=.57;ctx.fillStyle='#06131e';
+    for(const path of paths.values())ctx.fill(path);
+    for(const {ids,color,pattern} of highlights){
+      ctx.fillStyle=color;
+      for(const id of ids){
+        const {path,box:[l,t,r,b]}=regions.get(id);
+        ctx.globalAlpha=.76;
+        if(pattern!=='target')ctx.fill(path);
+        if(pattern){
+          ctx.save();ctx.clip(path);ctx.beginPath();
+          const step=pattern==='target'?6:10;
+          ctx.lineWidth=(pattern==='target'?2:3)/state.scale;
+          ctx.strokeStyle=pattern==='target'?color:'#112337';
+          const x1=Math.max(l,state.x-view.clientWidth/state.scale),x2=Math.min(r,state.x+view.clientWidth/state.scale);
+          const y1=Math.max(t,state.z-view.clientHeight/state.scale),y2=Math.min(b,state.z+view.clientHeight/state.scale);
+          for(let i=x1;i<x2+y2-y1;i+=step/state.scale){
+            ctx.moveTo(i,pattern==='target'?y2:y1);ctx.lineTo(i-y2+y1,pattern==='target'?y1:y2);
+          }
+          ctx.stroke();ctx.restore();
+        }
+      }
+    }
+  }
   const field=a=>a&15,charge=a=>(a>>4)&15;
   const ink=a=>[0,4].includes(field(a))?charge(a):field(a);
   for(const [index,...runs] of data?.tiles||[]){
     const [x,z]=tiles[index];
     cells.set(x+','+z,runs);
     for(let i=0;i<runs.length;i++){
-      const arms=data.areas[(runs[i]>>8)-1]?.[3];
-      if(arms==null)continue;
-      const dye=ink(arms);
+      const id=(runs[i]>>8)-1,arms=data.areas[id]?.[3];
+      if(id<0)continue;
+      if(!regions.has(id))regions.set(id,{path:new Path2D(),box:[Infinity,Infinity,-Infinity,-Infinity]});
+      const area=regions.get(id),bounds=area.box;
+      const dye=arms==null?-1:ink(arms);
       if(!paths.has(dye))paths.set(dye,new Path2D());
       const path=paths.get(dye),end=i+1<runs.length?runs[i+1]&255:256;
       // Coalesce full rows, including a single rectangle for uniform chunks.
@@ -78,6 +120,9 @@ function territories(view,tiles,data,dyes,state,surface){
         const u=start%16,v=start>>4;
         const width=Math.min(16-u,end-start),height=width===16?(end-start)>>4:1;
         path.rect(x+u,z+v,width,height);
+        area.path.rect(x+u,z+v,width,height);
+        bounds[0]=Math.min(bounds[0],x+u);bounds[1]=Math.min(bounds[1],z+v);
+        bounds[2]=Math.max(bounds[2],x+u+width);bounds[3]=Math.max(bounds[3],z+v+height);
         start+=width*height;
       }
     }
@@ -86,7 +131,8 @@ function territories(view,tiles,data,dyes,state,surface){
     sync(x,z);
     if(!paths.size||state.layer!==surface||state.off.includes('Realms'))return;
     ctx.save();ctx.translate(x,z);ctx.scale(state.scale,state.scale);ctx.globalAlpha=.60;
-    for(const [dye,path] of paths){ctx.fillStyle=dyes[dye];ctx.fill(path)}
+    for(const [dye,path] of paths)if(dye>=0){ctx.fillStyle=dyes[dye];ctx.fill(path)}
+    if(highlights.some(group=>group.ids.length))illuminate(ctx);
     ctx.restore();
   }
   function at(x,z){
@@ -143,6 +189,100 @@ function territories(view,tiles,data,dyes,state,surface){
   const count=(n,unit)=>n+' '+unit+(n===1?'':'s');
   const causes={CLAIM:'Claim',CONTEST:'Contested succession',REVOLT:'Revolt',CONQUEST:'Conquest',HOSTILITY:'Hostility'};
   const roles={Attack:'Attacking',Defence:'Defending','Attack ally':'Allied with attacker','Defence ally':'Allied with defender'};
+  function signature(item){
+    return item&&JSON.stringify([item.title,item.ruler,item.house,item.attacker,item.defender,item.cause,item.goal,item.role]);
+  }
+  function action(parent,text,kind,index=0,item){
+    const btn=add(parent,'button',text);
+    btn.type='button';btn.dataset.open=kind+'-'+index;
+    btn.onclick=()=>{
+      const {x,z,auto,scale}=state;
+      state.detail.page={kind,index,key:signature(item),camera:{x,z,scale,auto},top:body.scrollTop};
+      state.detail.scroll=0;render(selected);body.scrollTop=0;
+      const bounds=highlights.flatMap(group=>group.ids.map(id=>regions.get(id).box));
+      if(bounds.length){state.auto=false;fit(bounds)}
+      draw();body.querySelector('.realm-back').focus({preventScroll:true});
+      view.scrollIntoView({block:'nearest',inline:'nearest'});
+    };
+    return btn;
+  }
+  function resetPage(){
+    const d=state.detail;
+    if(!d?.page)return;
+    const page=d.page;
+    if(state.layer===surface)Object.assign(state,page.camera);
+    d.scroll=page.top;delete d.page;highlights=[];
+    return page;
+  }
+  function back(){
+    const page=resetPage();
+    if(!page)return false;
+    render(selected);body.scrollTop=page.top;draw();
+    const btn=body.querySelector('[data-open="'+page.kind+'-'+page.index+'"]');
+    (btn||body).focus({preventScroll:true});
+    return true;
+  }
+  function highlight(label,ids,color,pattern=''){
+    highlights.push({ids,color,pattern});
+    const key=add(body,'div','');key.className='realm-key';
+    const mark=add(key,'i','');mark.style.setProperty('--tint',color);mark.className=pattern;
+    add(key,'span',label+' · '+ids.length);
+    const labels=ids.map(id=>data.areas[id][0]);
+    if(!ids.length||showRegion){
+      const row=add(body,'div',ids.length?labels.join(' · '):'No explored territory');
+      row.className='realm-lands';
+    }
+  }
+  function drill(p,houseName){
+    const page=state.detail.page;
+    if(!page)return false;
+    const {kind,index,key}=page;
+    const list=kind==='war'?p?.wars:kind==='vassal'?p?.vassals:null;
+    const item=list?.[index];
+    // Never inherit a different conflict or oath when a fresh report reorders the rows.
+    if(!p?.governed||signature(item)!==key){
+      resetPage();draw();return false;
+    }
+    const go=add(body,'button','Back to realm');go.className='realm-back';go.onclick=back;
+    const heading=add(body,'h3','');heading.className='realm-subject';
+    const stats=add(body,'dl','');
+    function fact(label,value){add(stats,'dt',label);add(stats,'dd',value)}
+    function mapped(){add(body,'h3','Explored regions')}
+    if(kind==='ruler'){
+      heading.textContent=p.ruler;
+      if(p.age!=null)fact('Age',p.age);
+      fact('House',houseName);fact('Titles held',p.titles);
+      fact('Legitimacy',p.legitimacy+'%');fact('Direct vassal titles',p.vassals.length);
+      const direct=new Set(p.personal);
+      mapped();highlight('Personal holdings',p.personal,shades.gold);
+      highlight('Through vassals',p.governed.filter(id=>!direct.has(id)),shades.teal,'striped');
+    }else if(kind==='house'){
+      heading.textContent=houseName;
+      fact('Founded','Year '+p.founded);fact('Living members',p.members);
+      fact('Titled members',p.titledMembers);fact('Titles held',p.houseTitles);
+      fact('Independent realms',p.realms);fact('Current wars',p.wars.length);
+      mapped();highlight('Under house titles',p.family,shades.gold);
+      const titles=new Set(p.family.map(id=>data.areas[id][1]).filter(Boolean));
+      if(titles.size){add(body,'h3','Realms containing these lands');for(const name of titles)add(body,'p',name)}
+    }else if(kind==='vassal'){
+      heading.textContent=item.title;
+      fact('Holder',item.ruler);if(item.age!=null)fact('Age',item.age);
+      fact('House',item.house);fact('Sworn to',p.ruler);
+      fact('Regions',item.regions);fact('Subordinate titles',item.subtitles);
+      fact('Legitimacy',item.legitimacy+'%');
+      mapped();highlight('Under this title',item.lands,shades.teal);
+    }else{
+      heading.textContent=causes[item.cause]+(item.goal?' · '+item.goal:'');
+      fact('House role',roles[item.role]);fact('Duration',item.seasons?count(item.seasons,'season'):'First season');
+      fact('War score',item.score===0?'Even':(item.score>0?'Attacker':'Defender')+' +'+Math.abs(item.score));
+      fact('Attacker',item.attacker);if(item.alliesA.length)fact('Attacking allies',item.alliesA.join(', '));
+      fact('Defender',item.defender);if(item.alliesD.length)fact('Defending allies',item.alliesD.join(', '));
+      mapped();highlight('Attacking side',item.attack,shades.red);
+      highlight('Defending side',item.defence,shades.blue,'striped');
+      if(item.goal)highlight('War objective',item.objective,shades.gold,'target');
+    }
+    return true;
+  }
   function render(a){
     selected=a;
     const [place,title,houseName,arms,ref]=a,p=data.profiles?.[ref];
@@ -154,11 +294,16 @@ function territories(view,tiles,data,dyes,state,surface){
       const crest=shield.cloneNode(true);
       crest.removeAttribute('hidden');armsOn(crest,arms);head.prepend(crest);
     }
-    body.replaceChildren();
+    body.replaceChildren();highlights=[];
+    if(drill(p,houseName))return;
+    const linked=!!p?.governed;
     const stats=add(body,'dl','');
-    function fact(key,value){add(stats,'dt',key);add(stats,'dd',value)}
-    if(p)fact('Ruler',p.ruler+(p.age==null?'':' · age '+p.age));
-    if(houseName)fact('Ruling house',houseName);
+    function fact(key,value,kind){
+      add(stats,'dt',key);const dd=add(stats,'dd','');
+      if(linked&&kind)action(dd,value,kind);else dd.textContent=value;
+    }
+    if(p)fact('Ruler',p.ruler+(p.age==null?'':' · age '+p.age),'ruler');
+    if(houseName)fact('Ruling house',houseName,'house');
     if(!p){
       add(body,'p',title==='Unclaimed'?'This region has no ruling house.':'Further realm records are unavailable in this save.');
       return;
@@ -169,8 +314,8 @@ function territories(view,tiles,data,dyes,state,surface){
     fact('Legitimacy',p.legitimacy+'%');
     const wars=add(body,'h3','Current wars');add(wars,'span',p.wars.length);
     if(!p.wars.length)add(body,'p','The ruling house is at peace.');
-    for(const w of p.wars){
-      const line=add(body,'p','');
+    for(const [index,w] of p.wars.entries()){
+      const line=linked?action(body,'','war',index,w):add(body,'p','');
       add(line,'em',roles[w.role]+' · '+causes[w.cause]);
       add(line,'strong',w.attacker+' vs '+w.defender);
       if(w.goal)add(line,'small','Over '+w.goal);
@@ -179,13 +324,14 @@ function territories(view,tiles,data,dyes,state,surface){
     }
     const sworn=add(body,'h3','Direct vassal titles');add(sworn,'span',p.vassals.length);
     if(!p.vassals.length)add(body,'p','No direct vassals.');
-    for(const v of p.vassals){
-      const line=add(body,'p',v.title);
+    for(const [index,v] of p.vassals.entries()){
+      const line=linked?action(body,v.title,'vassal',index,v):add(body,'p',v.title);
       add(line,'small',v.ruler+' · '+v.house);
     }
   }
   function close(focus=true){
     if(!state.detail)return false;
+    if(resetPage())draw();
     delete state.detail;selected=null;panel.hidden=dot.hidden=true;hide();
     if(focus)view.focus({preventScroll:true});
     return true;
@@ -198,7 +344,7 @@ function territories(view,tiles,data,dyes,state,surface){
     if(a!==selected||showRegion===state.off.includes('Regions')){
       render(a);panel.hidden=false;body.scrollTop=scroll;
     }
-    dot.hidden=false;
+    dot.hidden=!!state.detail.page;
     dot.style.left=ox+(x+.5)*state.scale+'px';
     dot.style.top=oz+(z+.5)*state.scale+'px';
   }
@@ -208,6 +354,7 @@ function territories(view,tiles,data,dyes,state,surface){
     if(state.layer!==surface||state.off.includes('Realms')||!at(x,z)){
       close(false);show(u,v);return;
     }
+    if(state.detail?.page){highlights=[];draw()}
     hide();state.detail={x,z,scroll:0};selected=null;
     sync(W/2-state.x*state.scale,H/2-state.z*state.scale);
     body.focus({preventScroll:true});
@@ -217,6 +364,6 @@ function territories(view,tiles,data,dyes,state,surface){
   panel.querySelector('button').onclick=()=>close();
   view.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')hide()});
   view.addEventListener('focusout',hide);
-  return {paint,show,hide,open,close,shaded:paths.size>0,available:cells.size>0};
+  return {paint,show,hide,open,close,back,shaded:paths.size>Number(paths.has(-1)),available:cells.size>0};
 }
 `;
