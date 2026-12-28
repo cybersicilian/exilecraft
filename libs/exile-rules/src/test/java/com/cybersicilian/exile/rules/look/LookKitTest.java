@@ -2,6 +2,8 @@ package com.cybersicilian.exile.rules.look;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.cybersicilian.exile.rules.character.Appearance;
@@ -169,6 +171,11 @@ class LookKitTest {
         assertEquals(List.of("c:horns/ram"), LookKit.around(ears, drawn));
         assertEquals(List.of(), LookKit.around(horns, drawn), "the firmest is cut by nothing");
         assertEquals(List.of(), LookKit.around(plates, drawn), "a slot with no firmness is never cut");
+        List<String> repeated = LookKit.around(hair, List.of(horns, ears, horns));
+        assertEquals(List.of("c:horns/ram", "c:ears/fin", "c:horns/ram"), repeated);
+        assertThrows(UnsupportedOperationException.class, () -> repeated.add("extra"));
+        assertThrows(UnsupportedOperationException.class, () -> LookKit.around(horns, drawn).add("extra"));
+        assertNull(LookKit.around(hair, List.of(new LookKit.Worn("unknown", null, none, 2))).getFirst());
     }
 
     @Test
@@ -207,6 +214,19 @@ class LookKitTest {
         for (int i = 0; i <= Appearance.MAX_PICKS; i++) many.put("s" + i, new Pick("p", ""));
         assertFalse(new Appearance(false, false, "fair", "blue", many).wellFormed());
         assertEquals(Pick.NONE, human().with("hair", Pick.NONE).pick("hair"));
+    }
+
+    @Test
+    void appearanceIdsUseShortAsciiLowercaseIdentifiers() {
+        assertTrue(human().withTone("a0_".repeat(10) + "a0").wellFormed());
+        assertFalse(human().withTone("a".repeat(33)).wellFormed());
+        for (String invalid : List.of("A", "-", " ", "é", "\n", "\uD83D\uDE00")) {
+            assertFalse(human().withTone(invalid).wellFormed(), invalid);
+            assertFalse(human().with(invalid, new Pick("part", "")).wellFormed(), invalid);
+            assertFalse(human().with("hair", new Pick(invalid, "")).wellFormed(), invalid);
+            assertFalse(human().with("hair", new Pick("part", invalid)).wellFormed(), invalid);
+        }
+        assertTrue(human().with("hair", new Pick("", "")).wellFormed());
     }
 
     @Test

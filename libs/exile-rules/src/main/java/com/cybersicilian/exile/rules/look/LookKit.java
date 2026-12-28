@@ -3,6 +3,7 @@ package com.cybersicilian.exile.rules.look;
 import com.cybersicilian.exile.rules.character.Appearance;
 import com.cybersicilian.exile.rules.character.Appearance.Pick;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -106,7 +107,14 @@ public record LookKit(List<Tone> tones, Map<String, List<Swatch>> palettes, List
 
     public static List<String> around(Worn w, List<Worn> drawn) {
         if (w.firm() <= 0) return List.of();
-        return drawn.stream().filter(o -> o.firm() > w.firm()).map(Worn::shape).toList();
+        List<String> result = null;
+        for (Worn other : drawn) {
+            if (other.firm() > w.firm()) {
+                if (result == null) result = new ArrayList<>();
+                result.add(other.shape());
+            }
+        }
+        return result == null ? List.of() : Collections.unmodifiableList(result);
     }
 
     /**

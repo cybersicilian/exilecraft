@@ -2,7 +2,6 @@ package com.cybersicilian.exile.rules.character;
 
 import java.util.HashMap;
 import java.util.Map;
-import java.util.regex.Pattern;
 
 /**
  * How a character looks (docs/characters.md, The Look page): the account's own skin, or a look built on the creation
@@ -17,7 +16,6 @@ public record Appearance(boolean own, boolean slender, String tone, String eyes,
     public static final int MAX_ID = 32;
     /** The most slots a look may fill: a bound on what is saved and sent, above any kit's slot count. */
     public static final int MAX_PICKS = 32;
-    private static final Pattern ID = Pattern.compile("[a-z0-9_]{0," + MAX_ID + "}");
 
     /** What fills a slot: a part ("" for none) and its colour ("" for the one the part takes by itself). */
     public record Pick(String part, String colour) {
@@ -56,12 +54,21 @@ public record Appearance(boolean own, boolean slender, String tone, String eyes,
 
     /** Whether every id is a plain short id, and a built look has the body it is drawn on (a tone and eyes). */
     public boolean wellFormed() {
-        if (!ID.matcher(tone).matches() || !ID.matcher(eyes).matches() || picks.size() > MAX_PICKS) return false;
+        if (!validId(tone) || !validId(eyes) || picks.size() > MAX_PICKS) return false;
         for (var e : picks.entrySet()) {
-            if (e.getKey().isEmpty() || !ID.matcher(e.getKey()).matches() || !ID.matcher(e.getValue().part()).matches()
-                    || !ID.matcher(e.getValue().colour()).matches()) return false;
+            if (e.getKey().isEmpty() || !validId(e.getKey()) || !validId(e.getValue().part())
+                    || !validId(e.getValue().colour())) return false;
         }
         return own || (!tone.isEmpty() && !eyes.isEmpty());
+    }
+
+    private static boolean validId(String value) {
+        if (value.length() > MAX_ID) return false;
+        for (int i = 0; i < value.length(); i++) {
+            char c = value.charAt(i);
+            if ((c < 'a' || c > 'z') && (c < '0' || c > '9') && c != '_') return false;
+        }
+        return true;
     }
 
     /** What fills a slot, {@link Pick#NONE} when nothing does. */
