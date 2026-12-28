@@ -1,6 +1,9 @@
-# Compact heap reductions for Nightly .7 and later
+# Client heap reductions for Nightly .7 and later
 
 [Memory work #3709](https://github.com/cybersicilian/exilecraft/issues/3709) · [Combined build #3726](https://github.com/cybersicilian/exilecraft/issues/3726) · 27 December 2026
+
+[Nightly .8](memory-budget.md#nightly-8-priority-for-both-clients) extends the expanded archive,
+model path and Decocraft changes to Standard. The earlier comparisons below document the .7 baseline.
 
 ## Where the heap went
 
@@ -55,7 +58,7 @@ rule saves a further 28 MiB in this workload. The live game also uses native mem
 file cache. Measure its footprint, handle count and GC pauses after a combined build.
 
 This replay used 112 more open file descriptors (369 versus 257). On Unix, if fewer than 1,024
-descriptors remain before staging or the count is unavailable, Compact keeps the old 512 KiB
+descriptors remain before staging or the count is unavailable, the client keeps the old 512 KiB
 minimum and 64-file limit. Windows uses the expanded limits. Confirm handle use, cleanup,
 resource reloads, two joins and sustained play on the actual 8 GB target.
 
@@ -77,7 +80,7 @@ graphics budgets and frame stalls need a new measurement. No 8 GB acceptance cla
   file-backed copy and registers the resulting URI for round trips. The backing path changes,
   while FML still owns parent association, dependency selection and verification. It never adds
   a mod to the discovery pipeline. Retest this behavior on loader upgrades.
-* Compact stages declared direct archives of at least 128 KiB when expanded. The limits are 96
+* Both production client profiles stage declared direct archives of at least 128 KiB when expanded. The limits are 96
   candidates, 128 MiB attempted and at least 256 MiB free at each copy. The .6 test staged 37 files
   totaling 80.18 MiB. Fresh temporary directories avoid reuse of stale binaries. Java removes
   the files on normal exit. A hard kill may leave temporary files. Unavailable storage and the
@@ -86,13 +89,13 @@ graphics budgets and frame stalls need a new measurement. No 8 GB acceptance cla
   only if it round-trips to the listed file. The actual resource selection and metadata stay intact.
 * The Decocraft 3.0.11 client loader skips just BBModelParts.Texture.source. No direct readers
   appeared in 666 installed and nested archives. Audit uses again before expanding the version gate.
-* Standard keeps normal archive opening, model suppliers and Decocraft parsing. No heap increase,
-  server patch, content removal or change to user settings is required.
+* In .8 the dependency locator checks FML distribution and production status before staging.
+  Dedicated servers and development launches keep the original archive strategy.
 
 ## Repeat the archive check
 
 From the checkout with Java 21, set GAME to the absolute path of the managed instance's .minecraft directory. Use the
-existing NeoForge 21.1.267 development classpath. Run the two JVMs sequentially under the local
+existing NeoForge 21.1.267 development classpath. Run the JVMs sequentially under the local
 agent-check wrapper when installed. The test uses NeoForge's real nested archive opener and
 SecureJarHandler with stand-ins for the parent mod and the pipeline receiving the opened jar.
 The full loader still needs a boot test.
@@ -105,28 +108,32 @@ javac -proc:none --release 21 -cp "$cp" -d "$tmp" tools/perf/CheckCompactArchive
   mods/exile-earlywindow/src/main/java/com/cybersicilian/exile_earlywindow/CompactArchives.java
 cd "$tmp"
 check_archives() {
+  local compact=$1 keep=$2
+  shift 2
   java -Xmx1g --add-opens java.base/java.lang.invoke=ALL-UNNAMED -cp "$cp" \
-    -Dexilecraft.compact="$1" CheckCompactArchives "$GAME" "$@"
+    -Dexilecraft.compact="$compact" -Dexilecraft.keepNestedArchives="$keep" CheckCompactArchives "$GAME" "$@"
 }
-stock=$(check_archives false)
+stock=$(check_archives false true false)
 echo "$stock"
-check_archives true "${stock##*hash=}"
+check_archives false false true "${stock##*hash=}"
+check_archives true false true "${stock##*hash=}"
 ```
 
 The .6 lookup digest was `320a1343842fdbad14826cd660c9a47cce7cb03642e441195b7d3b814b6e54cb`.
-Standard, Compact, Compact opt-out and inaccessible temporary storage matched. Only Compact with
-working storage staged files. Normal process exit left the test temp directory empty.
+The .7 inventory produced the same digest in both profiles. Opt-out, unavailable storage,
+`-Dfixture.dist=DEDICATED_SERVER` and `-Dfixture.production=false` each staged zero files.
+The fixture supplies FML's launch flags in an isolated JVM. Normal exit left the test temp directory empty.
 
 For a byte-array count add `-DmeasureArrays=true` to the test JVM, with a writable temporary
 directory. JFR counts objects after collection inside this test process. The fourth argument
 can require an exact staged count after the expected digest. For the .7 fixture, expect 93
-with expanded limits, 37 under the Unix limit and zero for Standard, opt-out or failed staging.
+with expanded limits, 37 under the Unix limit and zero for opt-out, non-production, server or failed staging.
 Run the unavailable-storage control without the JFR option since JFR itself needs temporary space.
 
 ## Combined build checks
 
-Rebuild both exile-earlywindow and exile-core. Check the Compact startup line
-`Compact prepared N file-backed nested archives` with N positive. Check logs for mod discovery,
+Rebuild both exile-earlywindow and exile-core. Check both profiles for the startup line
+`Client prepared N file-backed nested archives` with N positive. Check logs for mod discovery,
 class and resource errors. Verify Decocraft furniture, collision and appearance, external model
 overrides, reload, join, container use, travel and rejoin in the same process. Match resolution,
 DH state, route and Java heap. Compare pause time, full collections, frame stalls, heap after GC

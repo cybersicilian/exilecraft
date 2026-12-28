@@ -13,6 +13,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.PriorityQueue;
 import java.util.regex.Pattern;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.fml.loading.FMLLoader;
 import net.neoforged.jarjar.metadata.MetadataIOHandler;
 import net.neoforged.neoforgespi.locating.IDependencyLocator;
 import net.neoforged.neoforgespi.locating.IDiscoveryPipeline;
@@ -47,7 +49,10 @@ public final class CompactArchives implements IDependencyLocator {
     @Override public int getPriority() { return DEFAULT_PRIORITY + 1; }
 
     @Override public void scanMods(List<IModFile> mods, IDiscoveryPipeline pipeline) {
-        if (!Boolean.getBoolean("exilecraft.compact") || Boolean.getBoolean("exilecraft.keepNestedArchives")) return;
+        // The service jar can also be present on a server. Only use the pinned production
+        // client loader, regardless of graphics profile. FML sets both fields before scanning.
+        if (FMLLoader.getDist() != Dist.CLIENT || !FMLLoader.isProduction()
+                || Boolean.getBoolean("exilecraft.keepNestedArchives")) return;
         // Bound the plan even with extra mods. Small dependencies discovered early
         // must never crowd out the large archives that dominate retained heap.
         boolean expanded = canExpand();
@@ -88,7 +93,7 @@ public final class CompactArchives implements IDependencyLocator {
                 LOG.debug("Using normal nested archive discovery", e);
             }
         }
-        LOG.info("Compact prepared {} file-backed nested archives", count);
+        LOG.info("Client prepared {} file-backed nested archives", count);
     }
 
     private static URI key(Path path) {

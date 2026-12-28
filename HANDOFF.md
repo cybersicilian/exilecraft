@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 21:35 MST, by codex-mcp-client: Reduced shared LookKit.around per-draw allocation using a lazy loop, preserving result behavior; 16 look-kit tests pass. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 21:52 MST, by codex-mcp-client: Prioritized Nightly .8 memory for Standard and Compact (#3709). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**2026-12-27 · Nightly .8 priority [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · [Both profiles](docs/memory-budget.md) now share file-backed archives and avoid redundant model and animation loads. Standard targets oversized CelesTech and Superb Warfare atlas copies. Compact uses a tighter bundled sprite budget. Java 21 offline checks only. Rebuild exile-earlywindow and exile-core together on the next requested build. Compare both against .7 before claiming lower requirements.
 
 **2026-12-27 · Appearance validation [#3709](https://github.com/cybersicilian/exilecraft/issues/3709).** Replaced per-ID regex matchers with an equivalent bounded ASCII scan for both profiles. The Java 21 offline checker covers every UTF-16 code unit and 100,000 seeded identifiers; 16 look-kit tests pass. A four-look fixture measured 882 versus 50 allocated bytes per validation, not a measured in-game saving. Validate character creation and paired .7 Compact/Standard play; see `tools/perf/CheckAppearanceValidation.java`. No Gradle build or client run.
 
@@ -149,6 +151,7 @@ Further current-state details: [current state archive](docs/handoff/current-stat
 
 ## Triage
 
+- Agents, L, [#3709](https://github.com/cybersicilian/exilecraft/issues/3709) — Prioritize .8 Compact and Standard. Compare paired .7 routes, RAM, GC, reload and rejoin. Verify 8 GB Windows headroom with a player.
 - Blocked, S, #3737 — Check .6 fallback and .7 view union.
 - Blocked, S, #3733 — Verify open and closed vents in pack.
 - Blocked, S, #3730 — Test steam and fire rates in pack.
@@ -162,7 +165,6 @@ Further current-state details: [current state archive](docs/handoff/current-stat
 
 - Agents, M, [#3721](https://github.com/cybersicilian/exilecraft/issues/3721) — Audit clean. Exercise choices and verify full Checks on main.
 
-- Human, M, [#3709](https://github.com/cybersicilian/exilecraft/issues/3709) — Verify 8 GB Windows play and headroom.
 - Agents, M, [#3731](https://github.com/cybersicilian/exilecraft/issues/3731) — Restore NTGL login data.
 - Agents, M, [#3732](https://github.com/cybersicilian/exilecraft/issues/3732) — Check Sable UDP errors.
 
@@ -254,7 +256,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 - [#3721](https://github.com/cybersicilian/exilecraft/issues/3721) · 716553790 and gameplay fixes cleared the audit. Check interactive choices and the rest of CI.
 
-- [#3709](https://github.com/cybersicilian/exilecraft/issues/3709) · Match routes on #3726, check tooltips, reconnect in-process and measure 8 GB Windows play.
+- [#3709](https://github.com/cybersicilian/exilecraft/issues/3709) · Compare .8 with .7 in both profiles, check textures, animations and tooltips, reconnect in-process and measure 8 GB Windows play.
 - [#3731](https://github.com/cybersicilian/exilecraft/issues/3731) · Verify NTGL projectile sync on login and rejoin.
 - [#3732](https://github.com/cybersicilian/exilecraft/issues/3732) · Verify Sable UDP or fallback and vehicle physics on Nightly.
 
@@ -363,12 +365,12 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-27 21:52 MST** · codex-mcp-client · `h-a87bba` — Prioritized Nightly .8 memory for Standard and Compact (#3709). **Next:** At next requested build include exile-earlywindow and exile-core together.
+- **2026-12-27 21:36 MST** · codex-mcp-client · `h-5f835a` — #3709 byte-array attribution and bounded archive priority e0e5f0f9fd. **Next:** Rebuild earlywindow for a future client.
 - **2026-12-27 21:35 MST** · codex-mcp-client · `h-53b523` — Reduced shared LookKit.around per-draw allocation using a lazy loop, preserving result behavior; 16 look-kit tests pass. **Next:** Integrate d0649bb1d into post-.7 candidate; verify characters and clothing plus matched .7 Compact/Standard telemetry with owners, and continue largest unclaimed costs under #3709.
 - **2026-12-27 21:30 MST** · codex-mcp-client · `h-0dfcfd` — Reduced Appearance.wellFormed allocation with bounded ASCII scan; offline parity and 16 LookKit tests pass. **Next:** Include commit 895cc8612 in a post-.7 candidate; check creation, Compact and Standard, and compare against unchanged .7 when recorder's paired visits are available.
 - **2026-12-27 20:30 MST** · codex-mcp-client · `h-92f2ad` — Rewrote player guidance across 310 existing hints, all 69 processes, Ponder demos, loading clues, books, Ledger, recipes, advancements, gear and wiki. **Next:** Next requested client check How-to, Ledger, hint journal and book wrapping (#3727, #3337). **Issues:** opened #3738, #3739.
-- **2026-12-27 20:14 MST** · codex-mcp-client · `h-fab4d3` — 0eac643949 · Live /world map and exporter verified against the .6 save with one visited chunk and two pins. **Next:** Verify Discoveries.visited persistence during the next pack test (#3726). **Issues:** opened #3736; closed #3736.
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-27 19:54 MST** · codex-mcp-client · `h-1fbcf7` — Pinned 543 reviewed .7 sprite paths and added the archive SHA-256 to the check (#3726). **Next:** h-1a447c retains the matching .7 receipt.
 <!-- /composite:deltas -->
 
 Earlier 27 December entries are in [the dated archive](docs/handoff/deltas-2026-12-27.md). Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.

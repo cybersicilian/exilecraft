@@ -18,8 +18,8 @@ import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
  * shader packs, docs/sky.md; {@code perception} Perception and {@code monsterexpansion} Monster Expansion: Bravery; {@code quark} Quark: its Extract keeps out of locked rows; {@code sereneseasons} Serene Seasons and {@code dynamictrees} Dynamic
  * Trees' reading of it: local seasons, #1786; {@code jei} JEI: its start held off the join, #3009; {@code chiselsandbits}
  * Chisels & Bits: canonical reflection signatures, #3076; {@code accessories} Accessories: dyed model-drawn pieces, #3181; {@code draconicevolution} Draconic Evolution and {@code avaritia} Re:Avaritia: their machines by hand, design-calls-endgame-1211.md § 5; {@code punchy} Punchy!: its reload parses only mapped models, #3079;
- * {@code geckolib} GeckoLib: share immutable linear animation keys in Compact, #3709;
- * {@code carryon} Carry On: reuse registry key names across wildcard rules in Compact, #3709; {@code werewolves} Werewolves: its forms on each species, #3059; {@code supplementaries} Supplementaries: flags in the wind). Without this, a missing target class is a
+ * {@code geckolib} GeckoLib: share immutable linear animation keys in both profiles, #3709;
+ * {@code carryon} Carry On: reuse registry key names across wildcard rules in both profiles, #3709; {@code werewolves} Werewolves: its forms on each species, #3059; {@code supplementaries} Supplementaries: flags in the wind). Without this, a missing target class is a
  * load error. {@link #postApply} feeds {@link com.cybersicilian.exile_core.compat.MixinAudit}, which reports the
  * {@code require = 0} injectors that found nothing.
  */
@@ -119,11 +119,11 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.startsWith(AVARITIA)) return loaded("avaritia");
         // Decide before linking client classes. Recheck the pinned bakes and their consumers on upgrades.
         if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.decocraft.CompactTextureSourceMixin"))
-            return Boolean.getBoolean("exilecraft.compact") && loaded("decocraft", "3.0.11");
+            return loaded("decocraft", "3.0.11");
         if (mixinClassName.equals(GECKOLIB + "CompactAnimationMixin"))
-            return Boolean.getBoolean("exilecraft.compact") && loaded("geckolib", "4.9.5");
+            return loaded("geckolib", "4.9.5");
         if (mixinClassName.equals(CARRY_ON + "CompactRegistryNamesMixin"))
-            return Boolean.getBoolean("exilecraft.compact") && loaded("carryon");
+            return loaded("carryon", "2.2.6");
         if (mixinClassName.equals(PUNCHY + "CompactTuningMixin"))
             return Boolean.getBoolean("exilecraft.compact") && loaded("punchy");
         if (mixinClassName.startsWith(PUNCHY)) return loaded("punchy");

@@ -8,6 +8,10 @@
     "leaves, weather: Sodium's default | fast | fancy. shader_profile: an Exile Lantern profile (CANDLE, LANTERN, HEARTH, STARGLASS)."
   ],
   "compact_sprites": { "max_edge": 256, "min_edge": 32, "detail_steps": 2 },
+  "bundled_sprites": {
+    "compact": { "max_edge": 128, "min_edge": 16, "detail_steps": 3 },
+    "standard": { "max_edge": 512, "min_edge": 128, "detail_steps": 0 }
+  },
   "tiers": {
     "low": {
       "floor_fps": 30, "render_distance": 6, "simulation_distance": 5, "graphics": "fast", "smooth_lighting": true,

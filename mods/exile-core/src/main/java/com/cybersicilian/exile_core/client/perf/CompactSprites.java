@@ -14,13 +14,40 @@ import net.minecraft.server.packs.resources.ResourceMetadata;
 import net.neoforged.neoforge.client.textures.SpriteContentsConstructor;
 
 /** Use a smaller Minecraft mip as the base level, before stitching or allocating the atlas. */
-public record CompactSprites(SpriteResourceLoader source, SpriteBudget budget) implements SpriteResourceLoader {
+public final class CompactSprites implements SpriteResourceLoader {
+    private final SpriteResourceLoader source;
+    private final SpriteContentsConstructor bundled;
+    private final SpriteContentsConstructor fallback;
+
+    private CompactSprites(SpriteResourceLoader source, SpriteBudget budget, SpriteBudget overrideBudget) {
+        this.source = source;
+        this.bundled = (id, frame, image, meta) -> sprite(id, frame, image, meta, budget, overrideBudget == null);
+        this.fallback = overrideBudget == null ? null
+                : (id, frame, image, meta) -> sprite(id, frame, image, meta, overrideBudget, false);
+    }
+
+    public static SpriteResourceLoader wrap(SpriteResourceLoader source, PerfProfiles profiles, boolean compact) {
+        if (Boolean.getBoolean("exilecraft.fullAtlas")) return source;
+        if (compact) return new CompactSprites(source, profiles.compactBundled(), profiles.spriteBudget());
+        return profiles.standardBundled() == null ? source : new CompactSprites(source, profiles.standardBundled(), null);
+    }
+
     @Override
     public SpriteContents loadSprite(ResourceLocation id, Resource resource) {
         String path = id.getPath();
+        if (fallback == null) {
+            // Standard only targets the two large object sheets audited in the .7 payload.
+            boolean largeObjects = switch (id.getNamespace()) {
+                case "celestech" -> path.startsWith("block/");
+                case "superbwarfare" -> path.startsWith("item/");
+                default -> false;
+            };
+            if (!largeObjects || !bundled(id, resource)) return source.loadSprite(id, resource);
+            return source.loadSprite(id, resource, bundled);
+        }
         if (!path.startsWith("block/") && !path.startsWith("item/") && !path.startsWith("misc/panorama/")
                 && !extraAtlasCopy(id, resource)) return source.loadSprite(id, resource);
-        return source.loadSprite(id, resource, this::sprite);
+        return source.loadSprite(id, resource, bundled(id, resource) ? bundled : fallback);
     }
 
     // Other mods add entire legacy directories to the block atlas, including UI and overlay sheets.
@@ -36,7 +63,13 @@ public record CompactSprites(SpriteResourceLoader source, SpriteBudget budget) i
             case "immersiveengineering" -> path.equals("misc/wiring");
             default -> false;
         };
-        return allowed && resource.source() != null && ("mod/" + id.getNamespace()).equals(resource.sourcePackId());
+        return allowed && bundled(id, resource);
+    }
+
+    private static boolean bundled(ResourceLocation id, Resource resource) {
+        if (resource.source() == null) return false;
+        String pack = resource.sourcePackId();
+        return pack.startsWith("mod/") && pack.length() == 4 + id.getNamespace().length() && pack.endsWith(id.getNamespace());
     }
 
     /** A mod supplying its own constructor can depend on the original pixel grid. */
@@ -45,7 +78,8 @@ public record CompactSprites(SpriteResourceLoader source, SpriteBudget budget) i
         return source.loadSprite(id, resource, constructor);
     }
 
-    private SpriteContents sprite(ResourceLocation id, FrameSize frame, NativeImage image, ResourceMetadata metadata) {
+    private static SpriteContents sprite(ResourceLocation id, FrameSize frame, NativeImage image,
+            ResourceMetadata metadata, SpriteBudget budget, boolean strictCoverage) {
         int steps = budget.reductions(image.getWidth(), image.getHeight(), frame.width(), frame.height());
         if (steps == 0 || metadata.getSection(AnimationMetadataSection.SERIALIZER).isPresent()
                 || image.format() != NativeImage.Format.RGBA)
@@ -58,7 +92,7 @@ public record CompactSprites(SpriteResourceLoader source, SpriteBudget budget) i
                 boolean withinBudget = Math.max(current.getWidth(), current.getHeight()) <= budget.maxEdge();
                 NativeImage next = MipmapGenerator.generateMipLevels(new NativeImage[]{current}, 1)[1];
                 try {
-                    if (!coverage(next).preserves(base, withinBudget)) break;
+                    if (!coverage(next).preserves(base, strictCoverage || withinBudget)) break;
                     current.close();
                     current = next;
                 } finally {

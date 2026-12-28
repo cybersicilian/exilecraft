@@ -5,6 +5,61 @@ system RAM**. Heap, native allocations, graphics, the operating system and other
 The older tests below use an 8 GiB Java heap on larger machines. Multiplayer and singleplayer need separate
 verification. We have not established an 8 GB minimum requirement.
 
+## Nightly .8 priority for both clients
+
+The .8 source targets lower memory at startup, reload and world entry in both Standard (Normal) and
+Compact. Keep the .7 server handshake, saves and content. The following isolated Java 21 replays
+use the same .7 client files (`5724fe596b2b`, 444 active JARs, Distant Horizons parked) on the Mac.
+The first two rows are median **retained heap increases** across three fresh processes per case.
+The last row counts decoded base pixels. These tests measure separate workloads. Do not add the rows
+or infer a system RAM minimum, frame rate or GPU allocation from them.
+
+| MiB | Standard .7 | Standard .8 | Compact .7 | Compact .8 |
+|---|---:|---:|---:|---:|
+| [194 nested archives](compact-archives.md) | 254.37 | 34.58 | 62.55 | 34.62 |
+| AzureLib animation and model load | 268.36 | 4.29 | 50.96 | 4.29 |
+| 91,779 static block and item PNGs | 691.14 | 493.11 | 169.23 | 103.35 |
+
+Both profiles use deferred model paths, Decocraft editor image exclusion (3.0.11), per-scan Carry On
+name reuse (mod version 2.2.6) and shared linear keys for our GeckoLib animations (4.9.5). Standard
+still has its own heap, view distance, shaders and Distant Horizons controls. Check the [archive
+storage and file handle tradeoff](compact-archives.md) before changing launcher defaults.
+
+AzureLib 3.2.10 was also baking GeckoLib resources. The .8 filter checks both namespace and source
+pack before skipping a second bake. Of 722 animation and 812 geometry files, 139 and 39 respectively
+still reach AzureLib's own filtering. The actual AzureLib consumer, Mobs of Mythology, retains both
+caches. Overridden resources and unknown suppliers pass through. The audit scanned 731 archives
+including nested dependencies for direct class references. Recheck reflective consumers on upgrades.
+Use `-Dexilecraft.keepAzureCopies=true` to bypass our filter. The offline replay uses the real parsers
+with a synchronous executor, a resource manager backed by the installed JARs and a logger stand-in
+because live component registration is unavailable. It checks the first mod ID per JAR. It does not
+simulate mod initialization, nested asset packs, concurrent load peaks or resource pack priority.
+
+The block atlas uses smaller Minecraft mips for eligible bundled textures. Standard targets only
+CelesTech block and Superb Warfare item textures above 512 pixels. Compact targets a 128 pixel
+maximum, a 16 pixel minimum and up to three detail steps before further size limits. Coverage,
+divisibility and aspect ratio checks can stop reductions earlier. These copies may look softer.
+Original render textures, animation sheets and custom constructors stay intact. User packs keep
+their previous policy. `bundled_sprites` in `assets/exile_core/perf/profiles.json` is optional for
+existing overrides. `-Dexilecraft.fullAtlas=true` skips base rescaling in either mode. The PNG
+replay uses the NeoForge loader for each valid primary-namespace block or item PNG without a
+metadata sidecar. It omits animations, generated assets, mip chains, stitching and driver overhead.
+
+### Repeating the .8 checks
+
+With Java 21, the cached NeoForge 21.1.267 ModDev client artifacts and matching LWJGL natives,
+run `tools/perf/check-client-memory.sh "$GAME"` from the root under `~/.local/bin/agent-check --`
+where installed. GAME is the absolute .7 instance's .minecraft directory. The installed cache
+filter comes from its exile_core.jar. The candidate comes from source. The sprite control uses the
+same configuration without the optional bundled budgets. Repeat the [archive test](compact-archives.md#repeat-the-archive-check)
+separately. Keep test classes out of mod and game directories.
+
+In the next requested combined build check atlas dimensions, F3+T reload, distant and close-up
+machine surfaces, weapon icons, thin overlays, furniture, mobs and animations. Exercise custom packs,
+inventory, recipes and two joins in one process. Match route, resolution and settings within each profile
+against .7. Include post-GC occupancy, stalls, process footprint, OS paging and dedicated VRAM on
+the target Windows machine. The [8 GB goal](https://github.com/cybersicilian/exilecraft/issues/3709) remains open.
+
 ## 8 GB investigation status (2026-12-27)
 
 **Experimental Compact reaches the server, but the 4 GiB heap is still too full for smooth play.**

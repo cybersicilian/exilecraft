@@ -29,7 +29,8 @@ import net.neoforged.fml.loading.FMLPaths;
  * pack's {@code config/exile_core/perf-profiles.json} in its place. Read once; a malformed file logs and falls back to
  * the jar's.
  */
-public record PerfProfiles(Map<PerfTier, Profile> tiers, Detection detection, SpriteBudget spriteBudget) {
+public record PerfProfiles(Map<PerfTier, Profile> tiers, Detection detection, SpriteBudget spriteBudget,
+                           SpriteBudget compactBundled, SpriteBudget standardBundled) {
     private static final boolean COMPACT = Boolean.getBoolean("exilecraft.compact");
 
     public static boolean compact() { return COMPACT; }
@@ -95,12 +96,18 @@ public record PerfProfiles(Map<PerfTier, Profile> tiers, Detection detection, Sp
         JsonObject c = d.getAsJsonObject("caps");
         Detection.Caps caps = c == null ? Detection.Caps.NONE : new Detection.Caps(c.get("high_min_threads").getAsInt(),
                 c.get("high_min_heap_mb").getAsLong(), c.get("high_min_ram_mb").getAsLong(), c.get("ultra_max_pixels").getAsLong());
-        JsonObject limits = root.getAsJsonObject("compact_sprites");
-        // A custom graphics file from before the compact preset still supplies its own tiers.
-        SpriteBudget budget = limits == null ? new SpriteBudget(256, 32, 2)
-                : new SpriteBudget(limits.get("max_edge").getAsInt(), limits.get("min_edge").getAsInt(),
-                        limits.get("detail_steps").getAsInt());
-        return new PerfProfiles(tiers, new Detection(List.copyOf(gpus), tier(d.get("unknown_gpu").getAsString()), caps), budget);
+        // Older overrides keep the original Compact policy and full-size Standard sprites.
+        SpriteBudget budget = sprites(root, "compact_sprites", new SpriteBudget(256, 32, 2));
+        JsonObject bundled = root.getAsJsonObject("bundled_sprites");
+        return new PerfProfiles(tiers, new Detection(List.copyOf(gpus), tier(d.get("unknown_gpu").getAsString()), caps),
+                budget, sprites(bundled, "compact", budget), sprites(bundled, "standard", null));
+    }
+
+    private static SpriteBudget sprites(JsonObject root, String key, SpriteBudget fallback) {
+        if (root == null || !root.has(key)) return fallback;
+        JsonObject limits = root.getAsJsonObject(key);
+        return new SpriteBudget(limits.get("max_edge").getAsInt(), limits.get("min_edge").getAsInt(),
+                limits.get("detail_steps").getAsInt());
     }
 
     private static Profile profile(JsonObject p) {

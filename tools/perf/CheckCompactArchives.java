@@ -17,6 +17,8 @@ import java.util.zip.ZipFile;
 import java.util.zip.ZipInputStream;
 import jdk.jfr.Recording;
 import jdk.jfr.consumer.RecordingFile;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.fml.loading.FMLLoader;
 import net.neoforged.fml.loading.moddiscovery.locators.JarInJarDependencyLocator;
 import net.neoforged.neoforgespi.locating.IDependencyLocator;
 import net.neoforged.neoforgespi.locating.IDiscoveryPipeline;
@@ -98,6 +100,13 @@ public final class CheckCompactArchives extends JarInJarDependencyLocator {
     }
 
     public static void main(String[] args) throws Exception {
+        // No launch handler runs in this isolated JVM. Supply only its two discovery flags.
+        var dist = FMLLoader.class.getDeclaredField("dist");
+        var production = FMLLoader.class.getDeclaredField("production");
+        dist.setAccessible(true);
+        production.setAccessible(true);
+        dist.set(null, Dist.valueOf(System.getProperty("fixture.dist", "CLIENT")));
+        production.setBoolean(null, Boolean.parseBoolean(System.getProperty("fixture.production", "true")));
         var provider = (UnionFileSystemProvider) FileSystemProvider.installedProviders().stream()
                 .filter(p -> p.getScheme().equals("union")).findFirst().orElseThrow();
         var service = ServiceLoader.load(IDependencyLocator.class).stream()

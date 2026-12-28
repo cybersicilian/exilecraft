@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import software.bernie.geckolib.cache.GeckoLibCache;
 import software.bernie.geckolib.loading.object.BakedAnimations;
 
-/** Compact only. Use the finished bake, including all timing, easing, controller and event data. */
+/** Both client profiles use the finished bake, including all timing, easing, controller and event data. */
 @Mixin(value = GeckoLibCache.class, remap = false)
 abstract class CompactAnimationMixin {
     @ModifyExpressionValue(method = "lambda$loadAnimations$2", require = 0, allow = 1,
