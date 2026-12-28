@@ -241,6 +241,8 @@
     "ferritecore.CompactEmptyPatchMixin",
     "quark.CompactTooltipMixin",
     "iris.CompactSkyMixin",
+    "everycomp.RegistrationRulesMixin",
+    "everycomp.PendingRulesMixin",
     "moonlight.GeneratedFoldersMixin",
     "geckolib.CompactAnimationMixin",
     "geckolib.DeferredBoneMixin",

@@ -252,15 +252,30 @@ public class CheckCaveGL {
         if (System.in.read()!='x') throw new IllegalStateException("No sample acknowledgement");
     }
 
-    // Fresh process per mode. Wait for both initialization and post-use driver allocations to settle.
-    static void sample(String mode) throws Exception {
+    // An idle GL context may acquire transient driver allocations on its first command.
+    // Warm the renderer on both sides before requesting any targets in the measured sequence.
+    private static void background() {
+        for (int i=0;i<3;i++) {
+            Minecraft.main.setClearColor(.25f,.5f,.25f*i,1);
+            Minecraft.main.clear(true);
+        }
+    }
+
+    static void sample(String mode,boolean draw) throws Exception {
         Minecraft.resources=files(false);
         Minecraft.main=new TextureTarget(1708,960,true,true);
         var off=new CaveRegistry(null);
         var on=new CaveRegistry(OfflineMixin.start("caves.json"));
         for (var c:List.of(off,on)) {
             c.reload();
-            for (String name:EFFECTS) c.request(name);
+            for (String name:EFFECTS) {
+                var target=c.request(name);
+                if (draw) {
+                    verifyPattern(target,1);
+                    c.enable(name);
+                }
+            }
+            if (draw) c.process();
             c.clear();
         }
         var c=switch (mode) {
@@ -276,8 +291,26 @@ public class CheckCaveGL {
         mark("idle");
         Thread.sleep(2000);
         mark("settled");
+        if (draw) {
+            background();
+            mark("background");
+        }
+        int index=0;
         for (String name:EFFECTS) {
-            c.request(name);
+            if (draw) {
+                background();
+                c.clearEnabled();
+                glFinish();
+                long start=System.nanoTime();
+                var target=c.request(name);
+                glFinish();
+                System.out.println("REQUEST "+name+" "+(System.nanoTime()-start));
+                verifyPattern(target,index++);
+                c.enable(name);
+                c.process();
+            } else {
+                c.request(name);
+            }
             mark(name);
         }
         Thread.sleep(2000);
@@ -308,7 +341,12 @@ public class CheckCaveGL {
             Tesselator.init();
             System.out.println("GL "+glGetString(GL_VERSION));
             if (args.length==0) check();
-            else sample(args[0]);
+            else if (args.length==2) sample(args[0],switch (args[1]) {
+                case "--mac-footprint" -> true;
+                case "--mac-idle-control" -> false;
+                default -> throw new IllegalArgumentException(args[1]);
+            });
+            else throw new IllegalArgumentException("Expected mode and workload");
         } finally {
             if(win!=0)glfwDestroyWindow(win);
             glfwTerminate();

@@ -14,6 +14,8 @@ public final class CheckOptimizationOptions {
 
     private static final List<Option> OPTIONS = List.of(
             new Option("sableProperties", "sable", "SharedPhysicsMixin", "2.0.6", false),
+            new Option("entryRules", "everycomp", "RegistrationRulesMixin", "1.21-2.11.62", false),
+            new Option("entryRules", "everycomp", "PendingRulesMixin", "1.21-2.11.62", false),
             new Option("voltaicTurns", "voltaic", "VoltaicTurnsMixin", "1.2.2", false),
             new Option("voxelJoins", "neoforge", "AxisMixin", "21.1.267", false),
             new Option("voxelJoins", "neoforge", "GridJoinMixin", "21.1.267", false),

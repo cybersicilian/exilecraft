@@ -17,6 +17,7 @@ enum Optimization {
     DECO("decocraft", "Furniture models", "Skip unused editor images in furniture models.", Rule.SHARED),
     DECO_FACES("decocraftFaces", "Furniture faces", "Share identical texture coordinates on matching furniture faces.", Rule.SHARED),
     DECO_QUADS("decocraftQuads", "Furniture geometry", "Pack finished furniture surfaces into smaller lists.", Rule.SHARED),
+    ENTRY_RULES("entryRules", "Block registration rules", "Skip regular expression compilation for plain wood and leaf names in Every Compat.", Rule.SHARED),
     FOLDERS("generatedFolders", "Generated resource folders", "Reuse folder lookups when Moonlight generates resources.", Rule.SHARED),
     GEN_NAMES("generatedNames", "Generated file names", "Experimental. Keep fewer names after loading. Full listings can temporarily use more memory.", Rule.EXPERIMENTAL),
     VARIANTS("exactVariants", "Block model variants", "Reuse exact matches when loading block state models.", Rule.SHARED),

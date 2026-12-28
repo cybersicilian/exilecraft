@@ -19,6 +19,11 @@ final class CheckOptimizations {
         assert MIPS.auto(AUTO,integrated) && !MIPS.auto(STANDARD,integrated);
         assert Options.AUTO.resolve(AUTO,integrated).args().contains("optimize.mips=true");
         var auto=Options.AUTO;
+        assert auto.enabled(ENTRY_RULES,AUTO,small) && auto.enabled(ENTRY_RULES,AUTO,large);
+        for(var mode:List.of(COMPACT,STANDARD)) {
+            assert auto.enabled(ENTRY_RULES,mode,small);
+            assert auto.with(ENTRY_RULES,Choice.OFF).resolve(mode,small).args().contains("optimize.entryRules=false");
+        }
         for (var o:Optimization.values()) {
             for(var mode:List.of(STANDARD,COMPACT)) {
                 for(var value:List.of(Choice.ON,Choice.OFF)) {

@@ -49,6 +49,7 @@ Read `.exilecraft-optimizations.json` beside `.minecraft`. Schema 1 includes `ma
 | Shared | Furniture models | `decocraft` |
 | Shared | Furniture faces | `decocraftFaces` |
 | Shared | Furniture geometry | `decocraftQuads` |
+| Shared | [Block registration rules](entry-rules.md) | `entryRules` |
 | Shared | Generated resource folders | `generatedFolders` |
 | Experimental, off | [Generated file names](mod-costs.md) | `generatedNames` |
 | Shared | Block model variants | `exactVariants` |

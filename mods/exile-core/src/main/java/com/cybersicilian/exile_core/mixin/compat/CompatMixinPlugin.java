@@ -42,6 +42,7 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
     private static final String VITAE = "com.cybersicilian.exile_core.mixin.compat.vitae.";
     private static final String BOTANIA = "com.cybersicilian.exile_core.mixin.compat.botania.";
     private static final String WEATHERING = "com.cybersicilian.exile_core.mixin.compat.weathering.";
+    private static final String EVERY_COMPAT = "com.cybersicilian.exile_core.mixin.compat.everycomp.";
     private static final String MOONLIGHT = "com.cybersicilian.exile_core.mixin.compat.moonlight.";
     private static final String CELESTECH = "com.cybersicilian.exile_core.mixin.compat.celestech.";
     private static final String ARS = "com.cybersicilian.exile_core.mixin.compat.ars.";
@@ -119,6 +120,9 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.startsWith(WEATHERING)) return loaded("immersive_weathering");
         if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.tconstruct.MaterialModelsMixin"))
             return optimize("materialModels", false) && loaded("tconstruct", "1.21.1-3.12.1-v1.33-dev");
+        if (mixinClassName.equals(EVERY_COMPAT + "RegistrationRulesMixin")
+                || mixinClassName.equals(EVERY_COMPAT + "PendingRulesMixin"))
+            return optimize("entryRules", true) && loaded("everycomp", "1.21-2.11.62");
         if (mixinClassName.equals(MOONLIGHT + "GeneratedFoldersMixin"))
             return optimize("generatedFolders", true) && loaded("moonlight", "1.21.1-3.8.5");
         if (mixinClassName.startsWith(MOONLIGHT)) return loaded("moonlight");
