@@ -67,9 +67,19 @@ export function stops(report,calendar){
 export const timeBar=`<div class="map-years" role="group" aria-label="Territorial history" hidden>
   <output aria-live="polite"></output>
   <button type="button" class="war-key" aria-pressed="true" title="Highlight explored war objectives"><i></i><span></span></button>
-  <div><button type="button" aria-label="Previous survey">‹</button>
+  <div>
+    <button type="button" class="play-map" aria-label="Play history" title="Play history">
+      <svg width="17" height="17" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+        <path d="M5 2 18 10 5 18Z"/><path d="M4 3h4v14H4zM12 3h4v14h-4z"/>
+      </svg>
+    </button>
+    <button type="button" aria-label="Previous survey">‹</button>
     <input type="range" min="0" step="1" aria-label="Territorial history">
     <button type="button" aria-label="Next survey">›</button>
+    <select aria-label="Playback speed" title="Playback speed · 1× shows each survey for two seconds">
+      <option value="0.5">0.5×</option><option selected value="1">1×</option>
+      <option value="2">2×</option><option value="4">4×</option>
+    </select>
     <button type="button" class="today" title="Return to the latest map">Live</button>
   </div>
 </div>`;
@@ -79,7 +89,12 @@ export const timeStyle=`
 .map-years output{padding-left:5px;font-variant-numeric:tabular-nums}
 .map-years>div{display:flex;align-items:center;gap:6px;grid-column:1/-1}
 .map-years button{min-width:30px;justify-content:center;color:var(--sky);font-size:21px;padding:0;min-height:30px}
-.map-years button:disabled{opacity:.36}
+.map-years :disabled{opacity:.4}
+.map-years .play-map{color:var(--gold);background:#304555;border-radius:50%}
+.map-years .play-map[data-playing]{background:var(--gold);color:#132434}
+.play-map:not([data-playing]) path+path,.play-map[data-playing] path:first-child{display:none}
+.map-years select{flex:none;max-width:none;padding:0 4px;height:30px;min-height:30px;
+  font:600 13px system-ui;color:var(--sky);background:#10212d;border-color:#586e7b}
 .map-years input{flex:1;min-width:0;accent-color:var(--gold);cursor:ew-resize;min-height:26px;padding:0}
 .map-years .today{font:650 13px system-ui;padding:0 10px;border:1px solid #627582;border-radius:4px}
 .map-years .today[aria-pressed=true]{background:#29515b;color:white;border-color:#8bc7cf}
@@ -91,6 +106,9 @@ export const timeStyle=`
   .chart:has(.map-years:not([hidden])){height:clamp(404px,54svh,554px)}
   .expanded .chart:has(.map-years:not([hidden])){height:100%}
   .map-years{padding:3px 5px;font-size:11px}
+  .map-years>div{gap:2px}
+  .map-years .today{padding:0 6px}
+  .map-years select{padding:0 1px}
 }
 `;
 
@@ -99,10 +117,11 @@ const savedMaps=new Map();
 function mapTime(bar,stops,state,surface,replace,draw){
   if(!stops.length){const noop=()=>{};return {update:noop,cancel:noop,latest:noop,restore:noop}}
   const slider=bar.querySelector('input'),date=bar.querySelector('output');
-  const [wars,prev,next,live]=bar.querySelectorAll('button');
-  let controller,targets=0,applied=stops.length-1;
+  const [wars,play,prev,next,live]=bar.querySelectorAll('button');
+  const speed=bar.querySelector('select');
+  let targets=0,applied=stops.length-1,timer,pending,loading=false;
   const end=applied;
-  slider.max=end;
+  slider.max=end;play.disabled=speed.disabled=!end;
   function indicate(i){
     const current=i===end;
     slider.value=i;slider.disabled=!end;prev.disabled=!i;next.disabled=current;
@@ -120,44 +139,95 @@ function mapTime(bar,stops,state,surface,replace,draw){
     wars.setAttribute('aria-pressed',String(!state.hideWars));
     wars.disabled=!targets||state.off.includes('Realms');
   }
-  function cancel(){
-    controller?.abort();controller=null;
+  // Only the next survey is prefetched. A slow response holds the current map
+  // and date together. The next interval begins after the new map is applied.
+  function discard(){
+    pending?.controller.abort();pending=null;
+  }
+  function prepare(i){
+    if(pending?.index===i)return;
+    discard();
+    const id=stops[i].id;
+    if(!id||savedMaps.has(id))return;
+    const controller=new AbortController();
+    const ready=fetch('/world/map.json?id='+encodeURIComponent(id),{signal:controller.signal})
+      .then(response=>response.ok?response.json():null).catch(()=>null);
+    pending={index:i,controller,ready};
+  }
+  function playing(on){
+    state.playing=on;
+    play.toggleAttribute('data-playing',on);
+    play.title=on?'Pause history':'Play history';
+    play.setAttribute('aria-label',play.title);
+    date.setAttribute('aria-live',on?'off':'polite');
+  }
+  function pause(){
+    clearTimeout(timer);discard();playing(false);
+    loading=false;bar.removeAttribute('aria-busy');indicate(applied);
+  }
+  function schedule(){
+    clearTimeout(timer);
+    if(!state.playing||loading)return;
+    if(applied===end){pause();return}
+    prepare(applied+1);
+    timer=setTimeout(()=>choose(applied+1),2000/Number(speed.value));
   }
   async function choose(i){
-    cancel();indicate(i);
+    prepare(i);
     const id=stops[i].id;
     let frame=savedMaps.get(id);
-    if(id&&!frame){
-      const request=controller=new AbortController();
-      date.textContent='Loading · '+stops[i].text;
-      try{
-        const response=await fetch('/world/map.json?id='+encodeURIComponent(id),{signal:request.signal});
-        if(!response.ok)throw Error();
-        frame=await response.json();
-        if(request!==controller)return;
-        savedMaps.set(id,frame);
-        if(savedMaps.size>4)savedMaps.delete(savedMaps.keys().next().value);
-      }catch{
-        if(request!==controller)return;
-        indicate(applied);date.textContent='Unavailable · '+stops[applied].text;
-        return;
+    if(pending){
+      const request=pending;
+      loading=true;bar.setAttribute('aria-busy','true');
+      if(!state.playing){
+        indicate(i);date.textContent='Loading · '+stops[i].text;
       }
+      frame=await request.ready;
+      if(request!==pending)return;
+      pending=null;loading=false;bar.removeAttribute('aria-busy');
+      if(!frame){
+        pause();date.textContent='Unavailable · '+stops[applied].text;return;
+      }
+      savedMaps.set(id,frame);
+      if(savedMaps.size>4)savedMaps.delete(savedMaps.keys().next().value);
     }
     indicate(i);
     if(i!==applied){
       applied=i;state.era=id;replace(frame);
     }
+    schedule();
   }
-  slider.oninput=()=>choose(+slider.value);
-  prev.onclick=()=>choose(+slider.value-1);
-  next.onclick=()=>choose(+slider.value+1);
-  live.onclick=()=>choose(end);
+  function seek(i){pause();choose(i)}
+  function start(){
+    if(!end||document.hidden||state.layer!==surface)return;
+    const i=+slider.value;
+    playing(true);
+    if(loading)return;
+    if(i===end)choose(0);
+    else schedule();
+  }
+  play.onclick=()=>state.playing?pause():start();
+  speed.onchange=()=>{state.speed=speed.value;schedule()};
+  slider.oninput=()=>seek(+slider.value);
+  prev.onclick=()=>seek(+slider.value-1);
+  next.onclick=()=>seek(+slider.value+1);
+  live.onclick=()=>seek(end);
   wars.onclick=()=>{state.hideWars=!state.hideWars;update(targets);draw()};
+  const hidden=()=>{if(document.hidden&&state.playing)pause()};
+  document.addEventListener('visibilitychange',hidden);
   indicate(end);
-  return {update,cancel,latest:()=>choose(end),restore(){
+  return {update,latest:()=>seek(end),cancel(){
+    document.removeEventListener('visibilitychange',hidden);
+    pause();
+  },restore(){
+    const resume=state.playing;
+    playing(false);
+    speed.value=state.speed||'1';
     const i=stops.findIndex(d=>d.id===state.era);
-    if(i>=0&&i!==end&&savedMaps.has(state.era))choose(i);
-    else {state.era=undefined;indicate(end)}
+    if(i>=0&&i!==end&&savedMaps.has(state.era)){
+      choose(i);
+      if(resume)start();
+    }else {state.era=undefined;indicate(end)}
   }};
 }
 `;

@@ -142,7 +142,7 @@ export const live=`(function client(){
     filter();year();
   }
   wire();
-  const editing=()=>document.activeElement?.matches("input:not([type=range]),select")||q("explorer-map:active");
+  const editing=()=>document.activeElement?.matches("input:not([type=range]),select:not(.map-years select)")||q('explorer-map:active,.map-years[aria-busy="true"]');
   setInterval(async()=>{
     if(document.hidden||editing()) return;
     try {
@@ -158,7 +158,10 @@ export const live=`(function client(){
       const inTime=focus.closest(".map-years"),inMap=focus.closest(".viewport"),inRealm=focus.closest(".realm-info");
       q("main").replaceWith(next);
       q("explorer-map")?.restore?.(camera);
-      if(inTime) q(".map-years input")?.focus({preventScroll:true});
+      if(inTime){
+        const i=Array.from(inTime.querySelectorAll("button,input,select")).indexOf(focus);
+        q(".map-years")?.querySelectorAll("button,input,select")[i]?.focus({preventScroll:true});
+      }
       if(inMap) q(".viewport")?.focus({preventScroll:true});
       if(inRealm)requestAnimationFrame(()=>{
         const target=q(".realm-info:not([hidden]) "+(focus.matches("button")?"button":".realm-body"));

@@ -228,7 +228,7 @@ function decode([x,z,step,ink]){
     out[i*4+3]=255;
   }
   ctx.putImageData(pixels,0,0);
-  return {x,z,span:n*step,image,box:[x+l*step,z+t*step,x+r*step,z+b*step]};
+  return {x,z,ink,span:n*step,image,box:[x+l*step,z+t*step,x+r*step,z+b*step]};
 }
 class ExplorerMap extends HTMLElement{
   connectedCallback(){
@@ -256,7 +256,14 @@ class ExplorerMap extends HTMLElement{
     function swap(past){
       const rows=past?.tiles??maps[surface];
       survey(rows,past?.borders??borders,past?.territory??territory);
-      tiles=rows.map(decode);boxes=tiles.map(t=>t.box);
+      // Most political changes leave thousands of terrain canvases unchanged.
+      const previous=new Map();
+      for(const tile of tiles)if(tile.span===16)previous.set(tile.x+','+tile.z,tile);
+      tiles=rows.map(row=>{
+        const old=previous.get(row[0]+','+row[1]);
+        return old?.ink===row[3]?old:decode(row);
+      });
+      boxes=tiles.map(t=>t.box);
       for(const p of destinations)p.pin.hidden=true;
       updateFilters();select(null);draw();
     }

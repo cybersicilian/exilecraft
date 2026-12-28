@@ -151,7 +151,10 @@ def check(path):
         assert set(frame)=={'tiles','territory','borders'} and frame['borders']==lines
         assert frame['territory']['profiles']==[linked]
         assert anon.get(site+'/world/map.json?id=../current.json').status_code==404
-        assert 'Territorial history' in anon.get(site+'/world').text
+        html=anon.get(site+'/world').text
+        assert 'Territorial history' in html and 'aria-label="Play history"' in html
+        assert 'aria-label="Playback speed"' in html
+        subprocess.run(['node','test_map_playback.mjs'],cwd=Path(__file__).parent,check=True)
         assert anon.get(url).headers['Cache-Control']=='no-store'
         assert len(survey(1,later,'b'*32))==1 and anon.get(url).status_code==404
         assert send(first)==204 and 'timeline' not in anon.get(snapshot).json()
