@@ -48,3 +48,22 @@ class AlmanacTest(unittest.TestCase):
              patch.object(web,'snapshot',return_value={}),patch.object(web,'status'),patch.object(web,'build_opener') as op:
             web.publish(Path('.'),'https://server.test/v1/world/snapshot',None)
             op.assert_not_called()
+
+    def test_upload_identifies_exporter(self):
+        with TemporaryDirectory() as folder, patch.object(web,'snapshot') as project, \
+             patch.object(web,'status'), patch.object(web,'build_opener') as op:
+            root=Path(folder)
+            (root/'key').write_text('fixture-token\n')
+            op.return_value.open.return_value.__enter__.return_value.status=204
+            for day, folder in enumerate(('generation-old','generation-new'),1):
+                (root/'state.json').write_text(json.dumps({'active':{'folder':folder}}))
+                report={'day':day,'totals':[0,0,0]}
+                project.return_value=report
+                web.publish(root,'https://server.test/v1/world/snapshot',root/'key')
+                self.assertEqual(project.call_args.args[0],root/folder/'game/world')
+                request=op.return_value.open.call_args.args[0]
+                self.assertEqual(request.get_method(),'PUT')
+                self.assertEqual(request.get_header('User-agent'),'Exilecraft-World/1')
+                self.assertEqual(request.get_header('Authorization'),'Bearer fixture-token')
+                self.assertEqual(json.loads(request.data),report)
+            self.assertEqual(op.return_value.open.call_count,2)

@@ -2,12 +2,12 @@
 import collections
 import gzip
 import json
-import os
 from pathlib import Path
 import re
 import socket
 import sys
 import time
+from urllib.error import HTTPError
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 # Same reader as the structure tools. Installed beside this file on the host.
@@ -183,7 +183,8 @@ def publish(root, url, credential):
         return
     token=credential.read_text().strip()
     req=Request(url, data=json.dumps(report,ensure_ascii=False).encode(),method='PUT',
-                headers={'Content-Type':'application/json','Authorization':'Bearer '+token})
+                headers={'Content-Type':'application/json','User-Agent':'Exilecraft-World/1',
+                         'Authorization':'Bearer '+token})
     with build_opener(Direct).open(req,timeout=15) as reply:
         if reply.status!=204:
             raise ValueError('world upload failed')
@@ -195,6 +196,8 @@ if __name__=='__main__':
     while True:
         try:
             publish(Path(root),url,Path(key))
+        except HTTPError as error:
+            print('World refresh skipped: HTTP',error.code,flush=True)
         except Exception as error:
             print('World refresh skipped:',type(error).__name__,flush=True)
         time.sleep(120)

@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 19:22 MST, by codex-mcp-client: Orbit, zoom and roof cuts for Blueprint (#3716). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 19:34 MST, by codex-mcp-client: Seattle world feed live and matched save before and after the empty restart. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,7 +64,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-**2026-12-27 · [World almanac](https://mc.iancaltabiano.com/world) · [#3734](https://github.com/cybersicilian/exilecraft/issues/3734)** · Public Worker live, 13 release links unchanged. [Exporter](server/README.md#public-world-almanac) awaits private VPS login. No live data yet. Desktop and mobile tested with fixtures. [#3735](https://github.com/cybersicilian/exilecraft/issues/3735) · .6 (171ef9b0b235) has the 64px launcher E and new MOTD on disk. Original properties in /var/lib/exilecraft/listing-e_m5s4cu. One player online. exilecraft-listing-once waits for 45 quiet seconds and zero players until 20:51 MST.
+**2026-12-27 · [World almanac](https://mc.iancaltabiano.com/world) · [#3734](https://github.com/cybersicilian/exilecraft/issues/3734)** · Seattle [exporter](server/README.md#public-world-almanac) enabled and publishing every two minutes. Two live refreshes verified. First matched the save projection (2 places, 1 learned story, 0 finds). Desktop and mobile search passed. Keep the explicit Exilecraft-World user agent to avoid HTTP 403. [#3735](https://github.com/cybersicilian/exilecraft/issues/3735) · Empty restart confirmed all dimensions saved. Public Java status verified the lamp MOTD and 64px launcher E on .6 (171ef9b0b235). Original settings in /var/lib/exilecraft/listing-e_m5s4cu.
 
 **2026-12-27 · #3733** · [Ventilation](docs/rooms.md#ventilation) links room heat and humidity through open doors, windows and hatches. 91 tests passed, no Gradle or game.
 
@@ -160,8 +160,6 @@ Further current-state details: [current state archive](docs/handoff/current-stat
 
 ## Triage
 
-- Blocked, S, #3734 — Verify live /world after VPS login.
-- Agents, S, #3735 — Check listing after restart.
 - Blocked, S, #3733 — Verify open and closed vents in pack.
 - Blocked, S, #3730 — Test steam and fire rates in pack.
 - Agents, S, [#3728](https://github.com/cybersicilian/exilecraft/issues/3728) — Restore the installer fixture so all nine backup tests pass.
@@ -244,8 +242,6 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Open work
 
-- [#3734](https://github.com/cybersicilian/exilecraft/issues/3734) — Public world report from known events, discoveries and saved statistics.
-- [#3735](https://github.com/cybersicilian/exilecraft/issues/3735) — Public listing verification when the server is empty.
 - [#3733](https://github.com/cybersicilian/exilecraft/issues/3733) — VentilationGameTest and survival checks.
 - [#3730](https://github.com/cybersicilian/exilecraft/issues/3730) — CombinedClimateGameTest and survival checks.
 - [#3729](https://github.com/cybersicilian/exilecraft/issues/3729) — ThermalRoomsGameTest and survival checks.
@@ -373,6 +369,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-27 19:34 MST** · codex-mcp-client · `h-85dca6` — Seattle world feed live and matched save before and after the empty restart. **Next:** Normal automatic refresh. **Issues:** closed #3734, #3735.
 - **2026-12-27 19:22 MST** · codex-mcp-client · `h-842445` — Orbit, zoom and roof cuts for Blueprint (#3716). **Next:** Check clip, rotation and layers in the next game build.
 - **2026-12-27 19:16 MST** · codex-mcp-client · `h-580711` — Compact #3709 animation, reload and join tests. **Next:** Verify #3726 play, reconnect and 8 GB headroom. **Issues:** opened #3731, #3732.
 - **2026-12-27 19:11 MST** · codex-mcp-client · `h-07f008` — Compact #3709 8785b12dd1. **Next:** Rebuild earlywindow + core in #3726, verify Compact staging, play and rejoin on 8 GB.
