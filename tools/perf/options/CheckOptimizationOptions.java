@@ -33,6 +33,7 @@ public final class CheckOptimizationOptions {
             new Option("fallbackText", "superbwarfare", "ClientLanguageAccess", "0.8.9.2", false),
             new Option("fallbackText", "superbwarfare", "FallbackTextMixin", "0.8.9.2", false),
             new Option("decocraft", "decocraft", "CompactTextureSourceMixin", "3.0.11", false),
+            new Option("decocraft", "decocraft", "CompactFurnitureMixin", "3.0.11", false),
             new Option("punchy", "punchy", "CompactTuningMixin", "3.2c", false),
             new Option("registryNames", "carryon", "CompactRegistryNamesMixin", "2.2.6", false));
 

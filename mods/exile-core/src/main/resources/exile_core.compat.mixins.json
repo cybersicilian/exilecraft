@@ -223,6 +223,7 @@
     "geckolib.CompactAnimationMixin",
     "geckolib.StreamGeometryMixin",
     "decocraft.CompactTextureSourceMixin",
+    "decocraft.CompactFurnitureMixin",
     "werewolves.client.BeastCoatMixin",
     "supplementaries.client.FlagBlockTileRendererMixin"
   ],

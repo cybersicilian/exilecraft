@@ -119,3 +119,62 @@ process memory on both clients before crediting any gain toward the 6 GB process
 Use `-Dexilecraft.optimize.punchySnapshots=false` to disable just this sharing.
 The existing `punchy` option gates the whole tuning mixin, pinned to 3.2c. No changes
 to Punchy Moves, resource pack selection or geometry loading are required.
+
+## Decocraft furniture
+
+[Decocraft 3.0.11](../pack/mods/decocraft.pw.toml) cached 635 unique models in 13 batches
+in the .7 client log. Two independent changes apply in both .8 profiles. The existing editor
+image exclusion stays on for both sides of the replay.
+
+* The stream loader now keeps each cube's six faces in a small array map in source order.
+  Within one model, equal texture indices and four bit-identical UV coordinates can reuse
+  a face. The pinned bakery and animated renderer only read those fields. Recheck that
+  contract on upgrades. There is no global pool. The separate Reader and JSON entry points
+  keep their maps, as do partial or unfamiliar layouts.
+* The model still bakes eagerly. The private list of ordinary untinted single-sprite quads
+  can keep its exact vertex words, direction and shading in LZ4 storage until accessed.
+  The original sprite stays with the model. Counts, empty checks and side lookups do not
+  expand the list. First element access restores the mutable list once and releases the
+  compressed bytes. Reopening has no file I/O, atlas lookup or second bake. Custom quad
+  classes, nonstandard lighting or layouts, and lists outside 24–1,536 stay unchanged.
+
+Run `~/.local/bin/agent-check -- bash tools/perf/check-furniture.sh "$GAME"` under Java 21.
+The harness weaves both installed classes. Each fresh 640 MiB Serial GC JVM uses all 635
+registered models, one unrotated bake per catalog entry and a simulated atlas. Each row
+measures retained heap above the same registry setup after full compaction, in MiB.
+The rows are cumulative stages and must not be added together.
+
+| Stage | Normal before | Normal after | Compact before | Compact after |
+|---|---:|---:|---:|---:|
+| Parsed models | 53.56 | 31.42 | 53.56 | 31.42 |
+| After baking | 225.79 | 108.94 | 225.79 | 108.94 |
+| After opening 881 variants in seeded order | 225.79 | 132.98 | 225.79 | 132.98 |
+| After opening all 3,527 | 225.79 | 203.08 | 225.79 | 203.08 |
+
+The 42,802 cubes started with 256,812 faces and finished with 50,141 distinct faces.
+All four runs matched SHA-256 over the ordered texture indices, UV bits, directions,
+shading, ambient occlusion, tints and vertex words. The test also checks sprite identity,
+concurrent first access, edits, separate loads and fallbacks. Model and variant counts
+are different. Baking all 3,527 catalog entries yields 964,046 quads in this stress test.
+The .6b object count had 833,677 baked quads across **all** mods. Actual blockstate rotations,
+atlas layout, caches, renderer extensions and early list access can all change the result.
+
+The table uses the first full comparison. Of 964,046 quads, 749,818 qualified.
+At the first quarter, p95 first access took 1.20 ms in Normal and 1.60 ms in Compact.
+The slowest observations across all variants were 21.52 and 74.92 ms respectively.
+Baking alone took 3.27 → 6.75 s in Normal and 7.55 → 4.74 s in Compact on a busy Mac.
+The measurements do not establish a load-time improvement.
+
+A second four-way run, adding CPU timers, matched the same geometry digest and saved
+89–93 MiB after opening a quarter and 22.71 MiB at full use. First-quarter CPU p95
+was 0.46 ms (Normal) and 0.21 ms (Compact). The slowest Normal access took 175 ms
+elapsed with 0.083 ms on the calling thread. A Compact **baseline** access also took
+150 ms elapsed with 0.018 ms on that thread. Scheduling, JVM pauses and other sources
+of delay were not separated. Test first use on the actual client before treating this
+as a smooth frame budget.
+
+The launcher furniture option gates both hooks. To isolate either change, set
+`-Dexilecraft.optimize.decocraftFaces=false` or `-Dexilecraft.optimize.decocraftQuads=false`.
+The combined build needs the pinned compile-only Decocraft dependency. Before changing
+requirements check animations, placement, hit boxes, lighting, first draws, shaders, pack
+overrides, two reloads and rejoining. Record process bytes and frame stalls on both profiles.

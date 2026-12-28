@@ -66,13 +66,13 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-27 · [Hardware rendering](docs/hardware-rendering.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · b1f59b9d0 and 6e9f88530 split graphics from RAM. Cloud SIMD and isolated Mac GL passed. Keep GPU flocks and timers opt-in. Check GPU hints on relaunch, real mips, shader fallback, paper and both .8 profiles on Windows.
 
-**2026-12-27 · Nightly .8 [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · [Owners](http://exo/office/o-940d12ed4967) · [6 GB goal](http://exo/#/orchestrator?t=t-e95a3a660d) · One recorder. Compare [.7](docs/client-allocations.md) with two living visits per profile on 8 GB Windows. Hold for [nine checks](docs/static-sprite-memory.md#nine-follow-ups-before-source-cutoff), [atlas opt-in and JFR](docs/atlas-rows.md) and [shared client](docs/shared-client-memory.md). Keep Compact at 4 GiB until reload and rejoin show headroom. [Launcher Auto](docs/launcher-optimizations.md) passed simulated RAM and GPU changes on official and Prism. Atlas layout is opt-in.
+**2026-12-27 · Nightly .8 [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · [Owners](http://exo/office/o-940d12ed4967) · [6 GB goal](http://exo/#/orchestrator?t=t-e95a3a660d) · One recorder. Compare [.7](docs/client-allocations.md) with two living visits per profile on 8 GB Windows. Hold for [nine checks](docs/static-sprite-memory.md#nine-follow-ups-before-source-cutoff), [atlas opt-in and JFR](docs/atlas-rows.md) and [shared client](docs/shared-client-memory.md). Keep Compact at 4 GiB pending reload and rejoin. [Launcher Auto](docs/launcher-optimizations.md) passed simulated RAM and GPU changes on official and Prism. Atlas layout is opt-in. [Decocraft](docs/mesh-memory.md#decocraft-furniture) saved 23 MiB fully used offline. Check first draws.
 
 Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{earlywindow, core, frontier, legends, wilderness} together. Exclude native diagnostics from timings. Verify [states and physics](docs/memory-budget.md), [text](docs/shared-text.md), [model files](docs/model-files.md), [archives](docs/compact-archives.md), [tints](docs/compact-memory.md), [Punchy and meshes](docs/mesh-memory.md), HUD, frames, uploads, scanner logout, overrides, F3+T, shaders, smoke, Ichor and NeoVitae.
 
 **2026-12-27 · [Creation balance](docs/characters.md#boons-and-flaws) · [#3749](https://github.com/cybersicilian/exilecraft/issues/3749)** · [176 trials](docs/creation-playtests.md) cover all choices. Updated abilities, real rations, bead detection, dismount timing and five kits. 84 tests, javac and 126,936 single picks passed. Live play and three GameTests await matching builds.
 
-**2026-12-27 · Appearance [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · 16 look-kit tests pass. Offline bytes fell 882 → 50 per validation and 316 → 52 per shape lookup. See tools/perf/CheckAppearanceValidation.java and CheckLookAround.java. Verify creation and clothes in both clients.
+**2026-12-27 · Appearance [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · 16 tests passed. Offline validation 882 → 50 B, shapes 316 → 52 B. See tools/perf/{CheckAppearanceValidation,CheckLookAround}.java. Test creation and clothes in both clients.
 
 **2026-12-27 · [World almanac](https://mc.iancaltabiano.com/world) · [#3737](https://github.com/cybersicilian/exilecraft/issues/3737)** · One searchable table beside map and Chronicle. Verified live at 1280, 390 and 320 px. .6 still publishing one chunk. After Distance.command login follow h-6e179b to install the [conservative fallback](server/README.md#overworld-map). Verify .7 Discoveries view union on player login.
 
@@ -109,7 +109,7 @@ Further work and its latest recorded status are in the [2026-12-20 status archiv
 Additional current work is recorded in [the current state archive](docs/handoff/current-state-archive.md).
 Additional [earlier Nightly features and test results, mobs and Dynamic Trees](docs/handoff/current-state-2026-12-27-overflow.md).
 
-**2026-12-27 · [Nightly .7](http://exo/#/card/c-39a7a8) · [#3726](https://github.com/cybersicilian/exilecraft/issues/3726)** · [Published](https://github.com/cybersicilian/exilecraft/issues/3726#issuecomment-8138839250) 7001070e1, client 5724fe596b2b and server bc3d113da9fa. Both profiles reached title. Host fetched the exact archive and reopened 21:22 MST (767, 0/8). Status omits hash. .6 retained. Launcher 106 activated .7 on Mac, 14,054 hashes verified. Compact 4 GiB, 444 active JARs, DH parked. [#3709](https://github.com/cybersicilian/exilecraft/issues/3709) · Same process joined in 21.2 s and rejoined in 19.8 s. Death at 51 s, rejoin on death screen. No respawn or playability pass.
+**2026-12-27 · [Nightly .7](docs/handoff/current-state-2026-12-27-overflow.md#nightly-7-release-record) · [#3726](https://github.com/cybersicilian/exilecraft/issues/3726)** · Client 5724fe596b2b, server bc3d113da9fa. Joined twice, died at 51 s, no playability pass.
 
 **2026-12-27 · Nightly .6:** [Release record](docs/handoff/current-state-2026-12-27-overflow.md#nightly-6-release-record).
 
@@ -373,7 +373,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-27 23:37 MST** · codex-mcp-client · `h-06cb8b` — Unified .8 launcher hardware decisions on official and Prism (#3709). **Next:** In the coordinated .8 client, confirm the registered options and actual hooks on launch.
 - **2026-12-27 23:21 MST** · codex-mcp-client · `h-f2b363` — Split RAM and GPU profiles and added .8 cloud SIMD, resident paper, instanced wing animation, fenced uploads and GPU timings (#3709). **Next:** Verify both profiles, mips, frames and memory on Windows.
-- **2026-12-27 23:14 MST** · codex-mcp-client · `h-d7bbd1` — Gated atlasRows in both clients for Sodium UV rounding (#3709). **Next:** Check seams before enabling.
 <!-- /composite:deltas -->
 
 Earlier 27 December entries are in [the dated archive](docs/handoff/deltas-2026-12-27.md). Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.

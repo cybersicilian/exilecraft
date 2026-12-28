@@ -267,6 +267,8 @@ dependencies {
     // Punchy! 3.2c (project 8aoMKplv, version UdhuOSin), as pack/mods/punchy-fpa.pw.toml: compat/punchy forwards anim/Moves
     // to punchy.api.PunchyApi behind ModList (#2883). Punchy! Moves has no Java API, so no dependency for it.
     compileOnly 'maven.modrinth:8aoMKplv:UdhuOSin'
+    // Decocraft 3.0.11 model fields. Same optional client pin as pack/mods/decocraft.pw.toml.
+    compileOnly('maven.modrinth:IZJSgKZe:Z8xm2POI') { transitive = false }
     // Voltaic 1.21.1-1.2.2 (project kzF5itx6, version WLEjmMuR), as pack/mods/voltaic.pw.toml: compat/voltaic gives
     // Nuclear Science's kept machines an FE face behind ModList (#2889).
     compileOnly 'maven.modrinth:kzF5itx6:WLEjmMuR'
