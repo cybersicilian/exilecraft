@@ -1,4 +1,11 @@
 {
+  "hbm.column.heat": "%1$s  %2$s °C",
+  "hbm.column.rod": "  ·  Core %1$s °C  ·  Hull %2$s °C  ·  Fuel %3$s%%",
+  "hbm.column.control": "  ·  Control %1$s%% → %2$s%%",
+  "hbm.column.wet": "  ·  Wet  ·  Boiled %s",
+  "hbm.column.dry": "  ·  Dry  ·  Boiled %s",
+  "hbm.column.outgas": "  ·  Processed %s",
+  "hbm.column.flux": "  ·  Flux %s",
   "itemGroup.hbm.nuclear": "Nuclear",
   "item.hbm.yellowcake": "Yellowcake",
   "item.hbm.fluorspar": "Fluorspar",

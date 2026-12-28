@@ -95,14 +95,13 @@ public final class Fittings extends SimpleJsonResourceReloadListener {
         return Optional.empty();
     }
 
-    public static Optional<Site> fitted(FormedMachine m, String role) {
-        for (Mount mount : of(m).mounts()) {
-            if (!mount.role().equals(role)) continue;
-            var site = site(m, mount).orElse(null);
-            if (site != null && m.level().isLoaded(site.at()) && mount.matches(m.level().getBlockState(site.at())))
-                return Optional.of(site);
-        }
+    public static Optional<Site> port(FormedMachine m, String role) {
+        for (Mount mount : of(m).mounts()) if (mount.role().equals(role)) return site(m, mount);
         return Optional.empty();
+    }
+
+    public static Optional<Site> fitted(FormedMachine m, String role) {
+        return port(m, role).filter(s -> m.level().isLoaded(s.at()) && s.mount().matches(m.level().getBlockState(s.at())));
     }
 
     public static MachinePanel.State required(FormedMachine m, String role, String reason) {
@@ -222,7 +221,7 @@ public final class Fittings extends SimpleJsonResourceReloadListener {
         if (o.has("mounts")) for (var e : o.getAsJsonArray("mounts")) {
             var a = e.getAsJsonObject();
             String role = GsonHelper.getAsString(a, "role");
-            if (!Set.of("chime", "patient", "deliver", "dispatch", "laser", "acid").contains(role)
+            if (!Set.of("chime", "patient", "deliver", "dispatch", "laser", "acid", "brake", "release", "gutter", "exhaust").contains(role)
                     || mounts.stream().anyMatch(m -> m.role().equals(role))) throw new IllegalArgumentException("Invalid role " + role);
             mounts.add(new Mount(role, GsonHelper.getAsString(a,"part"),
                     Objects.requireNonNull(Direction.byName(GsonHelper.getAsString(a,"face"))),

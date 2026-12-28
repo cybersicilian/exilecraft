@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.greenhouse;
 
+import com.cybersicilian.exile_core.multiblock.form.Fittings;
 import com.cybersicilian.exile_core.multiblock.service.ServiceWork;
 import com.cybersicilian.exile.rules.CleanRoom;
 import com.cybersicilian.exile.rules.GrowRoom;
@@ -89,7 +90,8 @@ final class GreenhouseParts {
             BlockState s = level.getBlockState(p);
             if (!s.is(Blocks.FARMLAND) || s.getValue(FarmBlock.MOISTURE) >= WET_BELOW) continue;
             if (owed <= 0) {
-                if (!draw(level, cistern)) { thirsty = true; break; }
+                // Draw roof water first. A full cauldron supplies exactly three paid charges.
+                if (!draw(level, Fittings.fitted(m, "gutter").map(Fittings.Site::at)) && !draw(level, cistern)) { thirsty = true; break; }
                 if (perLevel == 0) perLevel = (int) Math.round(WETS_PER_LEVEL / ServiceWork.costFactor(m));
                 owed += perLevel;
             }

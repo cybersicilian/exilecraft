@@ -1,0 +1,22 @@
+{
+  "__comment": "The formed pulp beater's plunger: state on its body, in the body's space (FormLook.Dress). Written by tools/multiblocks/hand_models.py. Do not edit by hand.",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {"particle": "exile_core:formed/mill/stock_p_b76b45", "t0": "exile_core:formed/mill/stock_p_b76b45", "t1": "exile_core:formed/mill/stock_j_985432"},
+  "elements": [
+    {"from": [19.0, 19.5, 5.5], "to": [19.0156, 24.5, 9.5], "faces": {"west": {"uv": [0, 11.0, 4.0, 16], "texture": "#t0"}}},
+    {"from": [22.9844, 19.5, 5.5], "to": [23.0, 24.5, 9.5], "faces": {"east": {"uv": [0, 11.0, 4.0, 16], "texture": "#t0"}}},
+    {"from": [16.0, 18.0, 3.5], "to": [16.0156, 19.5, 12.5], "faces": {"west": {"uv": [0, 2.0, 9.0, 3.5], "texture": "#t1"}}},
+    {"from": [25.9844, 18.0, 3.5], "to": [26.0, 19.5, 12.5], "faces": {"east": {"uv": [0, 2.0, 9.0, 3.5], "texture": "#t1"}}},
+    {"from": [19.0, 24.4844, 5.5], "to": [23.0, 24.5, 9.5], "faces": {"up": {"uv": [3.0, 0, 7.0, 4.0], "texture": "#t0"}}},
+    {"from": [16.0, 18.0, 3.5], "to": [26.0, 18.0156, 12.5], "faces": {"down": {"uv": [0.0, 0, 10.0, 9.0], "texture": "#t1"}}},
+    {"from": [16.0, 19.4844, 3.5], "to": [26.0, 19.5, 5.5], "faces": {"up": {"uv": [0.0, 12.0, 10.0, 14.0], "texture": "#t1"}}},
+    {"from": [16.0, 19.4844, 5.5], "to": [19.0, 19.5, 9.5], "faces": {"up": {"uv": [0.0, 0, 3.0, 4.0], "texture": "#t1"}}},
+    {"from": [23.0, 19.4844, 5.5], "to": [26.0, 19.5, 9.5], "faces": {"up": {"uv": [7.0, 0, 10.0, 4.0], "texture": "#t1"}}},
+    {"from": [16.0, 19.4844, 9.5], "to": [26.0, 19.5, 12.5], "faces": {"up": {"uv": [0.0, 2.0, 10.0, 5.0], "texture": "#t1"}}},
+    {"from": [19.0, 19.5, 5.5], "to": [23.0, 24.5, 5.5156], "faces": {"north": {"uv": [3.0, 11.0, 7.0, 16], "texture": "#t0"}}},
+    {"from": [19.0, 19.5, 9.4844], "to": [23.0, 24.5, 9.5], "faces": {"south": {"uv": [3.0, 11.0, 7.0, 16], "texture": "#t0"}}},
+    {"from": [16.0, 18.0, 3.5], "to": [26.0, 19.5, 3.5156], "faces": {"north": {"uv": [0.0, 2.0, 10.0, 3.5], "texture": "#t1"}}},
+    {"from": [16.0, 18.0, 12.4844], "to": [26.0, 19.5, 12.5], "faces": {"south": {"uv": [0.0, 2.0, 10.0, 3.5], "texture": "#t1"}}}
+  ]
+}

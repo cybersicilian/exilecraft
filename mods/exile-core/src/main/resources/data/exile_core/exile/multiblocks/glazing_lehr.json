@@ -43,22 +43,37 @@
       "scale": 1,
       "at": [
         8,
-        24,
-        0
+        23,
+        0.5
       ]
     },
     "signature": {
       "part": "fan",
       "model": "exile_core:formed/glazing_lehr_fan",
       "pivot": [
-        8,
-        24,
-        -8
+        22,
+        20,
+        -3
       ],
-      "axis": "z",
+      "axis": "x",
       "motion": "spin",
       "scale": 1
-    }
+    },
+    "dress": [
+      {
+        "model": "exile_core:formed/glazing_lehr_pane",
+        "slide": "$pulse",
+        "axis": "z",
+        "step": 10
+      },
+      {
+        "model": "exile_core:formed/glazing_lehr_live",
+        "when": [
+          "until:stroke_ready"
+        ],
+        "lit": true
+      }
+    ]
   },
   "upgrades": {
     "slots": 4,

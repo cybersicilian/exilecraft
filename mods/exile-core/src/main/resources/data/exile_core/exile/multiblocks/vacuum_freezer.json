@@ -52,25 +52,40 @@
     "mechanism": "basin",
     "model": "exile_core:formed/vacuum_freezer",
     "body": {
-      "scale": 1.6667,
+      "scale": 1.5834,
       "at": [
         8,
-        32,
-        -16
+        29.5,
+        -15
       ]
     },
     "signature": {
       "part": "paddle",
       "model": "exile_core:formed/vacuum_freezer_paddle",
       "pivot": [
-        8,
-        24,
-        -8
+        1,
+        32,
+        -2
       ],
-      "axis": "y",
+      "axis": "z",
       "motion": "spin",
       "scale": 1
-    }
+    },
+    "dress": [
+      {
+        "model": "exile_core:formed/vacuum_freezer_piston",
+        "slide": "$pulse",
+        "axis": "y",
+        "step": 6
+      },
+      {
+        "model": "exile_core:formed/vacuum_freezer_live",
+        "when": [
+          "until:stroke_ready"
+        ],
+        "lit": true
+      }
+    ]
   },
   "upgrades": {
     "slots": 4,

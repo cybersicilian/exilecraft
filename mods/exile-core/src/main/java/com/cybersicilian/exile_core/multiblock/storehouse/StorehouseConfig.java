@@ -6,6 +6,9 @@ import com.google.gson.JsonObject;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import net.minecraft.util.GsonHelper;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * What the storehouse definition says about storage, from the {@code "storehouse"} section of its
@@ -24,6 +27,17 @@ record StorehouseConfig(char interiorKey, int basePerCell, Map<String, Integer> 
         Map<String, Integer> per = new LinkedHashMap<>();
         if (s.has("per_cell_per_addon")) GsonHelper.getAsJsonObject(s, "per_cell_per_addon").entrySet().forEach(e -> per.put(e.getKey(), e.getValue().getAsInt()));
         return new StorehouseConfig(key.charAt(0), Math.max(1, GsonHelper.getAsInt(s, "per_cell", StockpileSizeTable.INSTANCE.perCell())), per);
+    }
+
+    /** Missing or malformed order data disables the bay without disabling the store. */
+    static int orderLimit(MultiblockDefinition def, BlockState above) {
+        var section = def.section("storehouse");
+        if (above.isAir() || !GsonHelper.isObjectNode(section, "order_bay")) return 0;
+        var bay = section.getAsJsonObject("order_bay");
+        if (!GsonHelper.isStringValue(bay, "rack") || !GsonHelper.isNumberValue(bay, "limit")) return 0;
+        var rack = ResourceLocation.tryParse(GsonHelper.getAsString(bay, "rack"));
+        return BuiltInRegistries.BLOCK.getKey(above.getBlock()).equals(rack)
+                ? Math.clamp(GsonHelper.getAsInt(bay, "limit"), 0, 64) : 0;
     }
 
     /** Blocks of one kind a cell holds with these addon counts. */

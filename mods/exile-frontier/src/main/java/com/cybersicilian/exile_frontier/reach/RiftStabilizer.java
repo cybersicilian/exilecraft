@@ -66,6 +66,19 @@ public final class RiftStabilizer implements FormedBehaviour {
     }
 
     @Override
+    public boolean ticks() { return true; }
+
+    @Override
+    public void serverTick(FormedMachine m) {
+        if (!(m.level() instanceof ServerLevel level) || !(m instanceof BlockEntity be)
+                || Math.floorMod(level.getGameTime() + m.controllerPos().asLong(), 20) != 0) return;
+        boolean ready = BeamCharge.covers(be, ServiceWork.cost(m, CROSS_FE)) && rift(m, level).isPresent();
+        if (ready == m.data().getBoolean("gate_ready")) return;
+        m.data().putBoolean("gate_ready", ready);
+        m.changed();
+    }
+
+    @Override
     public ItemInteractionResult use(FormedMachine m, String part, Player player, InteractionHand hand, ItemStack stack, BlockHitResult hit) {
         if (!PLATE.equals(part) || hand != InteractionHand.MAIN_HAND) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (!(m.level() instanceof ServerLevel level) || !(player instanceof ServerPlayer sp)) return ItemInteractionResult.SUCCESS;
@@ -89,6 +102,9 @@ public final class RiftStabilizer implements FormedBehaviour {
         }
         if (ReachTravel.enter(sp, reach.get())) {
             BeamCharge.drain(be, cost);
+            m.data().putLong("work_motion_until", level.getGameTime() + 40);
+            m.data().putBoolean("gate_ready", BeamCharge.covers(be, cost));
+            m.changed();
         } else {
             Cue.no(sp, hit.getBlockPos(), Why.PLACE);
             ExileHints.fire(sp, "exile_frontier:reach_guide", "blocked", HintTip.Where.of(level.getBlockState(hit.getBlockPos()), hit.getBlockPos()));

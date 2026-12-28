@@ -48,25 +48,40 @@
     "mechanism": "drum",
     "model": "exile_core:formed/horizon_scope",
     "body": {
-      "scale": 1.3334,
+      "scale": 1.125,
       "at": [
         8,
-        32,
-        -8
+        27,
+        -7.5
       ]
     },
     "signature": {
       "part": "drum",
       "model": "exile_core:formed/horizon_scope_drum",
       "pivot": [
-        8,
-        24,
-        -8
+        7,
+        44,
+        -11
       ],
       "axis": "x",
       "motion": "spin",
       "scale": 1
-    }
+    },
+    "dress": [
+      {
+        "model": "exile_core:formed/horizon_scope_eyecup",
+        "slide": "$pulse",
+        "axis": "z",
+        "step": 3
+      },
+      {
+        "model": "exile_core:formed/horizon_scope_live",
+        "when": [
+          "until:stroke_ready"
+        ],
+        "lit": true
+      }
+    ]
   },
   "upgrades": {
     "slots": 4,

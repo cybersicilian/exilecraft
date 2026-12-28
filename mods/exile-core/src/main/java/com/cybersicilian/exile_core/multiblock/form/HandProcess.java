@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.multiblock.form;
 
+import com.cybersicilian.exile.rules.multiblock.BlockMatcher;
+import com.cybersicilian.exile_core.multiblock.MultiblockTable;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Tell;
 import com.cybersicilian.exile_core.cue.Why;
@@ -109,7 +111,22 @@ record HandProcess(Item input, int cost, Result result, int recovery) implements
         if (!MachineSettings.running(m)) refusal = Why.CHOOSE;
         else if (ready(m) < 1) refusal = Why.BUSY;
         else if (!stack.is(input) || stack.getCount() < cost) refusal = Why.EMPTY;
-        else refusal = Dispatch.deliver(m, result, player);
+        else {
+            // An aisle or stroke channel may have been filled since formation.
+            // Check only on an otherwise valid request, before sending or charging.
+            var pattern = MultiblockTable.INSTANCE.get(m.definition()).orElseThrow().pattern();
+            var cursor = new net.minecraft.core.BlockPos.MutableBlockPos();
+            for (var cell : m.layout().interior()) {
+                var options = pattern.keys().get(cell.key());
+                if (options == null || !options.contains(BlockMatcher.AIR) || options.contains(BlockMatcher.ANY)) continue;
+                cursor.setWithOffset(m.controllerPos(), cell.dx(), cell.dy(), cell.dz());
+                if (!m.level().isLoaded(cursor) || !m.level().getBlockState(cursor).isAir()) {
+                    if (player instanceof ServerPlayer sp) Cue.no(sp, cursor, Why.PLACE);
+                    return ItemInteractionResult.SUCCESS;
+                }
+            }
+            refusal = Dispatch.deliver(m, result, player);
+        }
         if (refusal == null) {
             stack.consume(cost, player);
             int ticks = MachinePanels.upgrades(m).stats().ticks(recovery);
@@ -124,6 +141,8 @@ record HandProcess(Item input, int cost, Result result, int recovery) implements
                     Cue.stirred(sp.serverLevel(), Fittings.fitted(m, "patient").map(Fittings.Site::at).orElse(hit.getBlockPos()));
                 Cue.glance(sp, hit.getLocation(), Cue.Gauge.PROGRESS, 1, result instanceof Product ? result.display() : payment());
                 ExileHints.fire(sp, WORKED, m.definition().toString());
+                if (!m.spec().group().isEmpty() && !m.spec().group().equals(m.definition().getPath()))
+                    ExileHints.fire(sp, WORKED, m.definition().getNamespace() + ":" + m.spec().group());
             }
             return ItemInteractionResult.SUCCESS;
         }

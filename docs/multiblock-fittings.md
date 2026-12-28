@@ -12,6 +12,11 @@ still strikes and dismantles in the usual way.
 | Create chute on a hand machine | The paid stroke goes directly to the chute. A full chute prevents spending the input. | The operator gets the product. |
 | Stone pressure plate beside a treatment station | Exactly one living player must crouch on the plate. Only a successful dose costs a reagent. | The operator receives the dose. |
 | Create chute on a supported machine outlet | Dispatch one item a second through the machine’s registered extraction face when running and room exists. | Collect by hand or existing automation. |
+| Lever on the windmill tower’s local west face | Power the lever to brake the shaft. | The wind and existing running controls govern the shaft again. |
+| Oak fence gate on the weir stakes | Open to release fish before collection. | Normal fishing resumes. |
+| Fillable Exile cauldron on greenhouse glazing | Draw water from the roof before drawing from the cistern. | The cistern supplies the greenhouse. |
+| Brick wall above the kiln flue | Route smoke and the full pollution load through the clear top. | A missing or obstructed stack vents locally. |
+| Storehouse rack directly above the controller | Use a partial stack on the desk to order up to 16 matching items from accessible, unowned fixed stock. | The desk returns to normal access. |
 | Tuned note block | Ring for a recorded output or a transition into a fault, limited to one note per second. Compatible external recipe events use a note block above the controller. | Work continues quietly. |
 
 The specialist blocks act as physical tools. Their presence changes the machine’s accepted inputs. They do
@@ -32,6 +37,29 @@ A multivessel port cycles through up to eight tanks. Room cards show a nearby sp
 requirements remain. A sweep traces the floor outline. Generated station stamps prefer a clear working side
 within the existing protection and replacement limits. Single-block fallbacks and existing builds stay intact.
 
+Crouch and use an empty hand on an RBMK lid to inspect the column below. The reading follows the column
+type, including fuel and hull temperature, control targets, boiler water or processed material. Watch the
+Factory Hall ports for a flash on a successful transfer. Inspection also covers bee climate, disconnected or
+overloaded kinetic networks, refinery module outputs and the turret target when the native integration is present.
+
+## Industrial layouts
+
+Build the full frame from the ledger. Face the central desk on the long or short front edge as shown in the
+plan and strike the controller with a forming hammer. Load the entire footprint and leave the marked air
+channels open. Check the same channels if a paid stroke fails. Keep the original small layout to use
+a single batch. Both layouts award the same family progression and accept the same attachments.
+
+| Machine | Width × depth × height | Placed blocks | Controller | One stroke | Recovery |
+| --- | --- | ---: | --- | --- | ---: |
+| Storm Ground Works | 43 × 23 × 39 | 1,952 | Lead glass | 48 Fulgurium Wire → 8 Fulgurium Dust | 9 s |
+| Starfire Temper Works | 27 × 47 × 26 | 4,319 | Pyrrhium coil | 4 Blaze Powder → 5 minutes of Strength | 8 s |
+| Prism Veil Works | 35 × 35 × 34 | 1,406 | Calcite | 1 Prismium Dust → 8 minutes of Invisibility | 9 s |
+| Escapement Mill Works | 49 × 19 × 32 | 2,540 | Steel bricks | 16 Raw Tensium → 8 Tensium Dust | 8 s |
+
+Each works has eight base slots. Speed shortens recovery. The numbers above include the controller and
+exclude empty cells and upgrades. The frame defines block collision. Ladders and railings on the formed
+model are visual details. The controller and physical attachments handle interaction.
+
 ## Data contract
 
 Add a JSON object under `data/<namespace>/exile/fittings/`. The keys are namespaced definition or family IDs.
@@ -42,7 +70,7 @@ assets. The server supplies the mount coordinates and stroke samples through the
 | Key | Meaning |
 | --- | --- |
 | `instrument`, optional `gauge` | Named part and zero-based gauge index on the plate. Analog readers get 0–15 for its value. Other cells report idle 1, working 5, starved 9, blocked 12 or hot 15. A watched controller reports 1 plus its fitted count up to 15 while formed. |
-| `mounts` | Each entry names a unique `role`, a `part`, a local `face` and a full block ID. Roles are `laser`, `acid`, `deliver`, `patient`, `dispatch` and `chime`. Job logic owns the capability. |
+| `mounts` | Each entry names a unique `role`, a `part`, a local `face` and a full block ID. Roles are `laser`, `acid`, `deliver`, `patient`, `dispatch`, `chime`, `brake`, `release`, `gutter` and `exhaust`. Job logic owns the capability. |
 | `accepts` | Optional list of ordinary upgrade kinds, filtered before slot accounting. Hand machines use speed and extender. An absent or empty list preserves the general search. |
 | `stroke` | Optional 2–32 equally spaced integer samples in hundredths of a turn or of the declared swing. Start at zero. End spins on a whole turn and slides at zero. The hand operation’s recovery time sets duration. |
 
@@ -50,22 +78,42 @@ Use a south-facing plan. The first matching part on the requested outer plane su
 cells and interior space in the bounds. Rotate the position and face together. Blockage never moves the socket.
 Leave the control face, moving volume and door clear. Use a clear space above a note block or chute for its
 inlay. The lookup checks loaded fittings when used. Site geometry is cached per master and profile.
-The five hand mechanisms are generated from their frame patterns using the existing four era sheets.
+
+### Drawing a mechanism
+
+Edit the source in `tools/multiblocks/workshop/` for compact machines (sixteenths of a block) or
+`tools/multiblocks/works/` for industrial variants (blocks). The origin is the rear left floor corner.
+Use half-open boxes, drums, rings and repeats as described in `hand_models.py`. A drawing declares
+its materials, finish, stationary body, drive with pivot, moving members and secondary layers.
+Use `$stroke` for a linked slide, `$pulse` for an out-and-back action and `$turn` for a second wheel
+on the drive axis. Its step is degrees per sampled turn. A lit layer with `until:stroke_ready` marks
+recovery even when the moving part is partly hidden.
+
+The industrial compiler takes `frame`, `desk` and `clear` from that same drawing. It writes structural
+keys B/S, controller C and checked air X. Spaces are unconstrained. A `_works` file inherits the parent
+job and specifies a batch or duration multiplier, slots and ticks. The group identifies the parent.
+Run `python3 -B tools/multiblocks/hand_models.py` to regenerate plans, meshes and swatches. Use
+`formed_models.py` for the other generated bodies. Reload resources and server data together.
+Re-form existing machines to pick up changes to saved model keys or geometry.
 
 ## Checks
 
-Run from the root with Python and JDK 21.
+Run from the root with Python and JDK 21. Use `check_fittings.py --catalogue` to compare dimensions,
+drives, additional model layers, mount roles and service choices for each layout. A dash in the drive
+column means the definition has no signature part. Some machines use a dedicated renderer.
 
 ```sh
 python3 -B tools/multiblocks/check_fittings.py --motion
 python3 -B tools/multiblocks/check_services.py
 python3 -B tools/multiblocks/hand_models.py --check
+python3 -B tools/multiblocks/check_workshop.py
+python3 -B tools/multiblocks/formed_models.py --check
 python3 -B tools/multiblocks/look_check.py --check
 python3 -B tools/structures/check_hearth_stamps.py
 python3 -B tools/advancements/test_act_multiblocks.py
 ```
 
-Use the coordinated game slot for the `service_fittings` GameTest batch with Create, Oritech, ChemLib and the
+Use the coordinated game slot for the `service_fittings` and `hand_process` GameTest batches with Create, Oritech, ChemLib and the
 progression datapack. This exercises real mounts, removal, cached input simulations and synced coordinates.
 Follow [#3756](https://github.com/cybersicilian/exilecraft/issues/3756) for loaded-stock tests,
 [#3759](https://github.com/cybersicilian/exilecraft/issues/3759) for live acceptance and

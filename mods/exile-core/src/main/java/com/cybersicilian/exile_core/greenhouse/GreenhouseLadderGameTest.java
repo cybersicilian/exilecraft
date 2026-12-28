@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.greenhouse;
 
+import com.cybersicilian.exile_core.multiblock.form.Fittings;
 import com.cybersicilian.exile.rules.GrowRoom;
 import com.cybersicilian.exile.rules.multiblock.BlockMatcher;
 import com.cybersicilian.exile.rules.multiblock.MultiblockPattern;
@@ -91,6 +92,17 @@ public final class GreenhouseLadderGameTest {
             h.assertTrue(GreenhouseParts.water(master, level) == 1, "the cistern wets the dry farmland");
             h.assertTrue(level.getBlockState(soil).getValue(FarmBlock.MOISTURE) == FarmBlock.MAX_MOISTURE, "the bed is wet");
             h.assertTrue(vat.waterLevels() == 2, "the wetting drew a level from the cistern");
+
+            var roof = Fittings.port(master, "gutter").orElseThrow().at();
+            level.setBlockAndUpdate(roof, level.getBlockState(cistern));
+            if (!(level.getBlockEntity(roof) instanceof AlchemistCauldronBlockEntity gutter))
+                throw new AssertionError("missing gutter");
+            h.assertTrue(gutter.fillWater(), "gutter takes plain water");
+            master.data().putInt(GreenhouseParts.OWED, 0);
+            level.setBlockAndUpdate(soil, Blocks.FARMLAND.defaultBlockState().setValue(FarmBlock.MOISTURE, 0));
+            h.assertTrue(GreenhouseParts.water(master, level) == 1 && gutter.waterLevels() == 2 && vat.waterLevels() == 2,
+                    "the gutter should pay once before the cistern");
+            level.removeBlock(roof, false);
 
             EnumSet<GrowRoom.Test> lit = EnumSet.of(GrowRoom.Test.LIT);
             h.assertFalse(GrowRooms.judge(level, crop, lit).passes(), "no grow light, no LIT");

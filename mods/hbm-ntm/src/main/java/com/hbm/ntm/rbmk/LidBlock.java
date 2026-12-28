@@ -55,11 +55,38 @@ public final class LidBlock extends Block {
         return ItemInteractionResult.CONSUME;
     }
 
+    /** Read the addressed column on the server, without moving fuel or awarding training. */
+    private static void inspect(ServerPlayer player, ColumnBlockEntity column) {
+        var s = column.state;
+        var rod = column.peekRod();
+        var readout = net.minecraft.network.chat.Component.translatable("hbm.column.heat",
+                column.getBlockState().getBlock().getName(), Math.round(s.heat));
+        if (rod != null) {
+            readout.append(net.minecraft.network.chat.Component.translatable("hbm.column.rod",
+                    Math.round(rod.core), Math.round(rod.hull), Math.round(100 * rod.enrichment()))
+                    .withStyle(rod.handSafe() ? net.minecraft.ChatFormatting.GREEN : net.minecraft.ChatFormatting.RED));
+        } else switch (column.type()) {
+            case CONTROL, CONTROL_AUTO -> readout.append(net.minecraft.network.chat.Component.translatable(
+                    "hbm.column.control", Math.round(100 * s.level), Math.round(100 * s.target)));
+            case BOILER -> readout.append(net.minecraft.network.chat.Component.translatable(
+                    s.boilerWet ? "hbm.column.wet" : "hbm.column.dry", Math.round(s.boiled)));
+            case OUTGASSER -> readout.append(net.minecraft.network.chat.Component.translatable(
+                    "hbm.column.outgas", s.outgasDone));
+            default -> readout.append(net.minecraft.network.chat.Component.translatable(
+                    "hbm.column.flux", Math.round(s.lastFlux)));
+        }
+        player.displayClientMessage(readout, true);
+    }
+
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!(level.getBlockEntity(pos.below()) instanceof ColumnBlockEntity column)) return InteractionResult.PASS;
         if (level.isClientSide) return InteractionResult.SUCCESS;
         ServerPlayer sp = (ServerPlayer) player;
+        if (player.isShiftKeyDown()) {
+            inspect(sp, column);
+            return InteractionResult.CONSUME;
+        }
         ItemStack out;
         if (column.type() == ColumnType.OUTGASSER) out = column.takeOutgas();
         else {

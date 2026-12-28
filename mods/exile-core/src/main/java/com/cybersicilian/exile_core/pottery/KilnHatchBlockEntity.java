@@ -93,6 +93,24 @@ public class KilnHatchBlockEntity extends BlockEntity implements Workable.Statio
     @Override
     public List<ItemStack> burning() { return lit() ? List.copyOf(fuel) : List.of(); }
 
+    // Transient. Removal, a blocked stack or a sleeping master immediately restores local emissions.
+    private com.cybersicilian.exile_core.multiblock.form.Fittings.Site chimney;
+    private long chimneyUntil;
+
+    void route(com.cybersicilian.exile_core.multiblock.form.Fittings.Site at) {
+        chimney = at;
+        chimneyUntil = level == null ? 0 : level.getGameTime() + KilnForm.CHECK_TICKS;
+    }
+
+    @Override
+    public BlockPos exhaust(BlockPos source) {
+        if (level == null || chimney == null || level.getGameTime() > chimneyUntil
+                || !level.isLoaded(chimney.at()) || !level.isLoaded(chimney.at().above())
+                || !chimney.mount().matches(level.getBlockState(chimney.at()))
+                || !level.isEmptyBlock(chimney.at().above())) return source;
+        return chimney.at().above();
+    }
+
     /** Pieces in against the chamber's room. */
     public int pieceCount() { return count(); }
 

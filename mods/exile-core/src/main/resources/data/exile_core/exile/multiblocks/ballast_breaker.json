@@ -40,25 +40,40 @@
     "mechanism": "drum",
     "model": "exile_core:formed/ballast_breaker",
     "body": {
-      "scale": 1.6667,
+      "scale": 1.625,
       "at": [
         -8,
-        24,
-        0
+        23.75,
+        0.5
       ]
     },
     "signature": {
       "part": "drum",
       "model": "exile_core:formed/ballast_breaker_drum",
       "pivot": [
-        8,
-        24,
-        -8
+        -19,
+        23,
+        3
       ],
-      "axis": "x",
+      "axis": "z",
       "motion": "spin",
       "scale": 1
-    }
+    },
+    "dress": [
+      {
+        "model": "exile_core:formed/ballast_breaker_shoe",
+        "slide": "$pulse",
+        "axis": "x",
+        "step": 10
+      },
+      {
+        "model": "exile_core:formed/ballast_breaker_live",
+        "when": [
+          "until:stroke_ready"
+        ],
+        "lit": true
+      }
+    ]
   },
   "upgrades": {
     "slots": 4,

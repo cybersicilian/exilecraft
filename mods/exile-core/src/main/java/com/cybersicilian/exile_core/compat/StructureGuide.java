@@ -16,6 +16,7 @@ import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -84,7 +85,23 @@ public final class StructureGuide {
             return;
         }
         var id = BuiltInRegistries.BLOCK.getKey(level.getBlockState(at).getBlock());
-        if (id.getNamespace().equals("oritech") && be != null && oritech(p, be)) return;
+        if (be != null && id.getNamespace().equals("oritech") && oritech(p, be)) return;
+        if (be != null && id.getNamespace().equals("create") && query(be, "getSpeed") instanceof Number rpm) {
+            boolean stalled = Boolean.TRUE.equals(query(be, "isOverStressed"));
+            boolean detached = Boolean.FALSE.equals(query(be, "hasNetwork"));
+            if (stalled || detached) Cue.no(p, at, stalled ? Why.BUSY : Why.MISSING);
+            else Cue.mark(p, at);
+            p.displayClientMessage(Component.translatable("exile_core.inspect." +
+                    (stalled ? "overload" : detached ? "detached" : "shaft"), rpm.floatValue()), true);
+            return;
+        }
+        if (id.getNamespace().equals("complicated_bees")) {
+            String[] bands = com.cybersicilian.exile_core.compat.bees.BeeRooms.bandKeys(level, at);
+            if (bands != null) {
+                p.displayClientMessage(Component.translatable("exile_core.inspect.climate",
+                        Component.translatable(bands[0]), Component.translatable(bands[1])), true);
+            }
+        }
         var tier = com.cybersicilian.exile_core.crafting.tier.StationLadders.INSTANCE.forStation(id).isPresent()
                 ? StationTiers.at(level, at, id).orElse(null) : null;
         if (tier != null) {
@@ -153,19 +170,32 @@ public final class StructureGuide {
             return true;
         }
         int count = 0;
+        if (query(be, "getCurrentTarget") instanceof BlockPos target && !target.equals(BlockPos.ZERO)
+                && level.isLoaded(target)) Cue.mark(player, target);
         if (query(be, "getOpenAddonSlots") instanceof List<?> open) {
+            if (query(be, "getConnectedAddons") instanceof List<?> connected && (!open.isEmpty() || !connected.isEmpty()))
+                player.displayClientMessage(Component.translatable("exile_core.inspect.addons", connected.size(), open.size()), true);
             for (var entry : open) {
                 if (!(entry instanceof BlockPos pos) || !level.isLoaded(pos) || !level.getBlockState(pos).canBeReplaced()) continue;
                 Cue.want(player, pos, new ItemStack[0]);
                 if (++count >= 8) break;
             }
         }
-        if (query(be, "getModuleCount") instanceof Number modules && modules.intValue() < 2) {
-            var at = be.getBlockPos().above(2 + modules.intValue());
-            if (!level.isLoaded(at)) return count > 0;
+        if (query(be, "getModuleCount") instanceof Number modules) {
+            // RefineryBlockEntity.refreshModules only counts consecutive active modules at +2 and +3.
+            int active = Math.clamp(modules.intValue(), 0, 2);
             var module = BuiltInRegistries.BLOCK.get(ResourceLocation.parse("oritech:refinery_module_block"));
-            if (level.getBlockState(at).canBeReplaced()) Cue.want(player, at, module);
-            else Cue.no(player, at, Why.PLACE, new ItemStack(module));
+            player.displayClientMessage(Component.translatable("exile_core.inspect.refinery." + active), true);
+            for (int i = 0; i < 2; i++) {
+                var at = pos0.above(2 + i);
+                if (!level.isLoaded(at)) break;
+                if (i < active) Cue.mark(player, at);
+                else if (level.getBlockState(at).canBeReplaced()) Cue.want(player, at, module);
+                else {
+                    Cue.no(player, at, Why.PLACE, new ItemStack(module));
+                    break;
+                }
+            }
             return true;
         }
         return count > 0;

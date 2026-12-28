@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.fishing.weir;
 
+import com.cybersicilian.exile_core.multiblock.form.Fittings;
 import com.cybersicilian.exile.rules.FishingRules;
 import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeStats;
 import com.cybersicilian.exile_core.ExileCore;
@@ -138,6 +139,12 @@ public final class FishWeir implements FormedBehaviour, MachinePanelSource {
         m.changed();
     }
 
+    static Optional<BlockPos> release(FormedMachine m) {
+        return Fittings.fitted(m, "release").map(Fittings.Site::at)
+                .filter(at -> m.level().getBlockState(at).getOptionalValue(
+                        net.minecraft.world.level.block.state.properties.BlockStateProperties.OPEN).orElse(false));
+    }
+
     /**
      * One lift of the trap: in running water with room in the basket and fish in the stock, rolls with {@code roll}
      * and keeps the river fish, one from the stock each; {@code yield} is the chance of a second roll. Returns how many
@@ -146,6 +153,13 @@ public final class FishWeir implements FormedBehaviour, MachinePanelSource {
     static int cycle(FormedMachine m, ServerLevel level, Function<LootParams, List<ItemStack>> roll, boolean running, double yield) {
         Optional<BlockPos> water = water(m, level);
         if (!running || water.isEmpty()) return 0;
+        // Open sluice bypasses the trap before any roll or stock debit. Existing catches stay in the basket.
+        if (release(m).isPresent()) {
+            var at = water.get();
+            level.sendParticles(net.minecraft.core.particles.ParticleTypes.SPLASH, at.getX() + .5,
+                    at.getY() + 1, at.getZ() + .5, 4, .15, .04, .15, .01);
+            return 0;
+        }
         WeirBasket basket = WeirBasket.read(m.data(), level.registryAccess());
         int caught = 0;
         int rolls = 1 + (level.random.nextDouble() < yield ? 1 : 0);

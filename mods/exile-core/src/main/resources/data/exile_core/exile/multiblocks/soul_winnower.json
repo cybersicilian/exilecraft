@@ -46,8 +46,8 @@
       "scale": 1,
       "at": [
         8,
-        24,
-        -8
+        23,
+        -7
       ]
     },
     "signature": {
@@ -55,14 +55,29 @@
       "model": "exile_core:formed/soul_winnower_sieve",
       "pivot": [
         8,
-        24,
-        -8
+        14,
+        -6
       ],
       "axis": "x",
       "motion": "slide",
-      "swing": 2,
+      "swing": 4,
       "scale": 1
-    }
+    },
+    "dress": [
+      {
+        "model": "exile_core:formed/soul_winnower_vane",
+        "slide": "$pulse",
+        "axis": "y",
+        "step": 6
+      },
+      {
+        "model": "exile_core:formed/soul_winnower_live",
+        "when": [
+          "until:stroke_ready"
+        ],
+        "lit": true
+      }
+    ]
   },
   "upgrades": {
     "slots": 4,

@@ -12,4 +12,7 @@ import net.minecraft.world.item.ItemStack;
 public interface Burner {
     /** What is burning now, one stack per kind with its count; empty when cold or unknown (the block's mix stands). */
     List<ItemStack> burning();
+
+    /** Displace the release point only. Fuel, heat, amount and mix still come from this burner. */
+    default net.minecraft.core.BlockPos exhaust(net.minecraft.core.BlockPos source) { return source; }
 }

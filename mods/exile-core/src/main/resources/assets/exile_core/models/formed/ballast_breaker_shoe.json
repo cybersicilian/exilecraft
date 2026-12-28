@@ -1,0 +1,20 @@
+{
+  "__comment": "The formed ballast breaker's shoe: state on its body, in the body's space (FormLook.Dress). Written by tools/multiblocks/hand_models.py. Do not edit by hand.",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {"particle": "exile_core:formed/mill/stock_b_32363f", "t0": "exile_core:formed/mill/stock_b_32363f", "t1": "exile_core:formed/mill/stock_t_f7aa4b"},
+  "elements": [
+    {"from": [16.6154, 6.3077, 6.4615], "to": [16.625, 7.5385, 10.7692], "faces": {"west": {"uv": [0, 9.0, 7.0, 11.0], "texture": "#t0"}}},
+    {"from": [21.5288, 6.3077, 6.4615], "to": [21.5385, 7.5385, 10.7692], "faces": {"east": {"uv": [0, 9.0, 7.0, 11.0], "texture": "#t0"}}},
+    {"from": [17.2308, 7.5385, 6.4615], "to": [17.2404, 8.7692, 10.7692], "faces": {"west": {"uv": [0, 7.0, 7.0, 9.0], "texture": "#t1"}}},
+    {"from": [19.6827, 7.5385, 6.4615], "to": [19.6923, 8.7692, 10.7692], "faces": {"east": {"uv": [0, 7.0, 7.0, 9.0], "texture": "#t1"}}},
+    {"from": [16.6154, 6.3077, 6.4615], "to": [21.5385, 6.3173, 10.7692], "faces": {"down": {"uv": [6.0, 0, 14.0, 7.0], "texture": "#t0"}}},
+    {"from": [16.6154, 7.5288, 6.4615], "to": [17.2308, 7.5385, 10.7692], "faces": {"up": {"uv": [6.0, 0, 7.0, 7.0], "texture": "#t0"}}},
+    {"from": [19.6923, 7.5288, 6.4615], "to": [21.5385, 7.5385, 10.7692], "faces": {"up": {"uv": [11.0, 0, 14.0, 7.0], "texture": "#t0"}}},
+    {"from": [17.2308, 8.7596, 6.4615], "to": [19.6923, 8.7692, 10.7692], "faces": {"up": {"uv": [7.0, 0, 11.0, 7.0], "texture": "#t1"}}},
+    {"from": [16.6154, 6.3077, 6.4615], "to": [21.5385, 7.5385, 6.4712], "faces": {"north": {"uv": [6.0, 9.0, 14.0, 11.0], "texture": "#t0"}}},
+    {"from": [16.6154, 6.3077, 10.7596], "to": [21.5385, 7.5385, 10.7692], "faces": {"south": {"uv": [6.0, 9.0, 14.0, 11.0], "texture": "#t0"}}},
+    {"from": [17.2308, 7.5385, 6.4615], "to": [19.6923, 8.7692, 6.4712], "faces": {"north": {"uv": [7.0, 7.0, 11.0, 9.0], "texture": "#t1"}}},
+    {"from": [17.2308, 7.5385, 10.7596], "to": [19.6923, 8.7692, 10.7692], "faces": {"south": {"uv": [7.0, 7.0, 11.0, 9.0], "texture": "#t1"}}}
+  ]
+}

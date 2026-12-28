@@ -298,6 +298,8 @@ public final class FormGameTest {
             placed.put(p, s);
             if (struck.equals(controller) && !p.equals(controller)) struck = p;
         }
+        if (net.minecraft.util.GsonHelper.getAsBoolean(MultiblockTable.INSTANCE.get(id).orElseThrow().properties(),
+                "strike_controller", false)) struck = controller;
         return new Frame(id, controller, placed, struck, hammer, b);
     }
 

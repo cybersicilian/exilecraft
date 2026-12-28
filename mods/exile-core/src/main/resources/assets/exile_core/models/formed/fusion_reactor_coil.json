@@ -2,7 +2,7 @@
   "__comment": "The formed fusion reactor's coil, its signature part: authored about its pin and drawn at scale 1 (FormLook.Signature). Written by tools/multiblocks/formed_models.py. Do not edit by hand.",
   "render_type": "minecraft:cutout",
   "ambientocclusion": false,
-  "textures": {"particle": "exile_core:formed/star/gilt_conduit", "t0": "exile_core:formed/star/gilt_conduit"},
+  "textures": {"particle": "exile_core:formed/star/stock_t_d4ab65", "t0": "exile_core:formed/star/stock_t_d4ab65"},
   "elements": [
     {"from": [-14.4, 7.0, 7.0], "to": [0.0, 9.0, 9.0], "faces": {"north": {"uv": [1.6, 1.0, 16, 3.0], "texture": "#t0"}, "south": {"uv": [1.6, 1.0, 16, 3.0], "texture": "#t0"}, "west": {"uv": [7.0, 1.0, 9.0, 3.0], "texture": "#t0"}, "down": {"uv": [1.6, 7.0, 16, 9.0], "texture": "#t0"}, "up": {"uv": [1.6, 7.0, 16, 9.0], "texture": "#t0"}}},
     {"from": [0.0, 7.0, 7.0], "to": [16.0, 9.0, 9.0], "faces": {"north": {"uv": [0, 1.0, 16, 3.0], "texture": "#t0"}, "south": {"uv": [0, 1.0, 16, 3.0], "texture": "#t0"}, "down": {"uv": [0, 7.0, 16, 9.0], "texture": "#t0"}, "up": {"uv": [0, 7.0, 16, 9.0], "texture": "#t0"}}},

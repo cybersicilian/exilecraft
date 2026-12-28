@@ -39,22 +39,37 @@
       "scale": 1,
       "at": [
         8,
-        5.75,
-        0
+        2.5,
+        0.5
       ]
     },
     "signature": {
       "part": "drum",
       "model": "exile_core:formed/pulp_beater_drum",
       "pivot": [
-        8,
-        24,
-        -8
+        -3,
+        14,
+        2
       ],
-      "axis": "x",
+      "axis": "z",
       "motion": "spin",
       "scale": 1
-    }
+    },
+    "dress": [
+      {
+        "model": "exile_core:formed/pulp_beater_plunger",
+        "slide": "$pulse",
+        "axis": "y",
+        "step": -4
+      },
+      {
+        "model": "exile_core:formed/pulp_beater_live",
+        "when": [
+          "until:stroke_ready"
+        ],
+        "lit": true
+      }
+    ]
   },
   "upgrades": {
     "slots": 4,

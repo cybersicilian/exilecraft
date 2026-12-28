@@ -2,7 +2,7 @@
   "__comment": "The formed field gantry 9's carriage: state on its body, in the body's space (FormLook.Dress). Written by tools/multiblocks/formed_models.py. Do not edit by hand.",
   "render_type": "minecraft:cutout",
   "ambientocclusion": false,
-  "textures": {"particle": "exile_core:formed/foundry/hazard_stripe", "t0": "exile_core:formed/foundry/hazard_stripe", "t1": "exile_core:formed/foundry/steel_plate", "t2": "exile_core:formed/foundry/chequer_plate", "t3": "exile_core:formed/foundry/steel_hatch", "t4": "exile_core:formed/foundry/pipe_run"},
+  "textures": {"particle": "exile_core:formed/foundry/hazard_stripe", "t0": "exile_core:formed/foundry/hazard_stripe", "t1": "exile_core:formed/foundry/stock_f_68747e", "t2": "exile_core:formed/foundry/chequer_plate", "t3": "exile_core:formed/foundry/steel_hatch", "t4": "exile_core:formed/foundry/stock_p_99acb2"},
   "elements": [
     {"from": [-6.7271, 11.2727, 24.0908], "to": [-2.909, 12.3636, 26.818], "faces": {"north": {"uv": [2.0, 12.0, 16, 16], "texture": "#t0"}, "south": {"uv": [2.0, 12.0, 16, 16], "texture": "#t0"}, "west": {"uv": [3.0, 12.0, 13.0, 16], "texture": "#t0"}, "down": {"uv": [2.0, 3.0, 16, 13.0], "texture": "#t1"}, "up": {"uv": [2.0, 3.0, 16, 13.0], "texture": "#t2"}}},
     {"from": [-2.909, 11.2727, 24.0908], "to": [1.4546, 12.3636, 26.818], "faces": {"north": {"uv": [0, 12.0, 16, 16], "texture": "#t0"}, "south": {"uv": [0, 12.0, 16, 16], "texture": "#t0"}, "down": {"uv": [0, 3.0, 16, 13.0], "texture": "#t1"}, "up": {"uv": [0, 3.0, 16, 13.0], "texture": "#t2"}}},

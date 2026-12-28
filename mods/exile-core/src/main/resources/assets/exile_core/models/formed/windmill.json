@@ -2,7 +2,7 @@
   "__comment": "The formed windmill's still body, in the hearth sheet. Written by tools/multiblocks/formed_models.py from the definition's pattern; authored about its own centre and drawn at scale 2.2709 (FormLook.Body). Do not edit by hand.",
   "render_type": "minecraft:cutout",
   "ambientocclusion": false,
-  "textures": {"particle": "exile_core:formed/hearth/thatch", "t0": "exile_core:formed/hearth/thatch", "t1": "exile_core:formed/hearth/stone_footing", "t2": "exile_core:formed/hearth/clay_hatch", "t3": "exile_core:formed/hearth/plank_deck"},
+  "textures": {"particle": "exile_core:formed/hearth/thatch", "t0": "exile_core:formed/hearth/thatch", "t1": "exile_core:formed/hearth/stock_b_514440", "t2": "exile_core:formed/hearth/clay_hatch", "t3": "exile_core:formed/hearth/plank_deck"},
   "elements": [
     {"from": [-2.5685, 26.2747, 4.4772], "to": [4.4772, 29.7975, 11.5228], "faces": {"north": {"uv": [0.0, 8.0, 16.0, 16.0], "texture": "#t0"}, "south": {"uv": [0.0, 8.0, 16.0, 16.0], "texture": "#t0"}, "west": {"uv": [0.0, 8.0, 16.0, 16.0], "texture": "#t0"}, "east": {"uv": [0.0, 8.0, 16.0, 16.0], "texture": "#t0"}, "down": {"uv": [0.0, 0.0, 16.0, 16.0], "texture": "#t0"}, "up": {"uv": [0.0, 0.0, 16.0, 16.0], "texture": "#t0"}}},
     {"from": [-2.5685, 29.7975, 6.2386], "to": [4.4772, 31.9993, 9.7614], "faces": {"north": {"uv": [0.0, 3.0, 16.0, 8.0], "texture": "#t0"}, "south": {"uv": [0.0, 3.0, 16.0, 8.0], "texture": "#t0"}, "west": {"uv": [4.0, 3.0, 12.0, 8.0], "texture": "#t0"}, "east": {"uv": [4.0, 3.0, 12.0, 8.0], "texture": "#t0"}, "down": {"uv": [0.0, 4.0, 16.0, 12.0], "texture": "#t0"}, "up": {"uv": [0.0, 4.0, 16.0, 12.0], "texture": "#t0"}}},

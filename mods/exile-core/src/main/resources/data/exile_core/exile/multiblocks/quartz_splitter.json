@@ -40,26 +40,41 @@
     "mechanism": "press",
     "model": "exile_core:formed/quartz_splitter",
     "body": {
-      "scale": 1.3334,
+      "scale": 1.25,
       "at": [
         0,
-        24,
-        0
+        22.75,
+        0.5
       ]
     },
     "signature": {
       "part": "ram",
       "model": "exile_core:formed/quartz_splitter_ram",
       "pivot": [
-        8,
-        24,
-        -8
+        0,
+        29,
+        -3
       ],
       "axis": "y",
       "motion": "slide",
-      "swing": 4,
+      "swing": 7,
       "scale": 1
-    }
+    },
+    "dress": [
+      {
+        "model": "exile_core:formed/quartz_splitter_feed",
+        "slide": "$pulse",
+        "axis": "x",
+        "step": 6
+      },
+      {
+        "model": "exile_core:formed/quartz_splitter_live",
+        "when": [
+          "until:stroke_ready"
+        ],
+        "lit": true
+      }
+    ]
   },
   "upgrades": {
     "slots": 4,

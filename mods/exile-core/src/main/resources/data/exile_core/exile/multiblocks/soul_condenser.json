@@ -48,11 +48,11 @@
     "mechanism": "flue",
     "model": "exile_core:formed/soul_condenser",
     "body": {
-      "scale": 1.6667,
+      "scale": 1.625,
       "at": [
         8,
-        32,
-        -8
+        28.25,
+        -7
       ]
     },
     "signature": {
@@ -60,13 +60,28 @@
       "model": "exile_core:formed/soul_condenser_fan",
       "pivot": [
         8,
-        24,
+        29,
         -8
       ],
-      "axis": "z",
+      "axis": "y",
       "motion": "spin",
       "scale": 1
-    }
+    },
+    "dress": [
+      {
+        "model": "exile_core:formed/soul_condenser_droplet",
+        "slide": "$pulse",
+        "axis": "y",
+        "step": -2
+      },
+      {
+        "model": "exile_core:formed/soul_condenser_live",
+        "when": [
+          "until:stroke_ready"
+        ],
+        "lit": true
+      }
+    ]
   },
   "upgrades": {
     "slots": 4,

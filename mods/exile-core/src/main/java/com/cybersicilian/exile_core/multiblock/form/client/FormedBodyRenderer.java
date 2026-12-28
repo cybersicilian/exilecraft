@@ -85,6 +85,12 @@ public final class FormedBodyRenderer {
         return glows ? LightTexture.pack(Math.max(LightTexture.block(light), 11), LightTexture.sky(light)) : light;
     }
 
+    private static float strokePhase(FormedMasterBlockEntity be, Level level, float partial) {
+        int period = Math.max(1, be.data().getInt("stroke_period"));
+        long left = be.data().getLong("stroke_ready") - level.getGameTime();
+        return Mth.clamp(1f - (left - partial) / period, 0f, 1f);
+    }
+
     /**
      * The signature part, in the pose the formed model is drawn in (turned with the machine): moving about its pin while
      * the machine works, still otherwise.
@@ -99,9 +105,7 @@ public final class FormedBodyRenderer {
         float angle = 0f;
         if (be.data().getBoolean("hand_process")) {
             // A real stroke starts immediately. Accelerate, coast, settle exactly at the rest pose, even on a long-lived world.
-            int period = Math.max(1, be.data().getInt("stroke_period"));
-            long left = be.data().getLong("stroke_ready") - level.getGameTime();
-            float t = Mth.clamp(1f - (left - partial) / period, 0f, 1f);
+            float t = strokePhase(be, level, partial);
             if (t > 0 && t < 1) {
                 float phase = t * t * (3 - 2 * t);
                 var track = be.body().stroke();
@@ -155,7 +159,7 @@ public final class FormedBodyRenderer {
      * The state on the body (look rule 4, #2550): each of the look's dressings that shows now, in the pose the formed
      * model is drawn in. A level is drawn up from its base, a slide moved along its axis, a lit one full bright.
      */
-    static void dressings(FormedMasterBlockEntity be, BlockRenderDispatcher blocks, PoseStack pose, MultiBufferSource buffers, int light) {
+    static void dressings(FormedMasterBlockEntity be, BlockRenderDispatcher blocks, float partial, PoseStack pose, MultiBufferSource buffers, int light) {
         Level level = be.getLevel();
         if (level == null || be.body().look().dress().isEmpty()) return;
         long now = level.getGameTime();
@@ -166,7 +170,28 @@ public final class FormedBodyRenderer {
             BakedModel model = FormedMasterRenderer.model(d.model());
             if (model == null) continue;
             pose.pushPose();
-            float by = d.slid(be.data()) / 16f;
+            float by;
+            if (d.slide().equals("$turn") && be.body().look().signature().isPresent()) {
+                var pin = be.body().look().signature().orElseThrow();
+                float t = strokePhase(be, level, partial);
+                float degrees = t > 0 && t < 1 ? d.step() * be.body().stroke().sample(t) : 0;
+                pose.translate(pin.px()/16f, pin.py()/16f, pin.pz()/16f);
+                pose.mulPose(switch (d.axis()) {
+                    case X -> Axis.XP.rotationDegrees(degrees);
+                    case Y -> Axis.YP.rotationDegrees(degrees);
+                    case Z -> Axis.ZP.rotationDegrees(degrees);
+                });
+                pose.translate(-pin.px()/16f, -pin.py()/16f, -pin.pz()/16f);
+                by = 0;
+            } else if (d.slide().equals("$stroke") || d.slide().equals("$pulse")) {
+                float t = strokePhase(be, level, partial);
+                float amount = 0;
+                if (t > 0 && t < 1) {
+                    float rise = Mth.sin(t * Mth.PI);
+                    amount = d.slide().equals("$pulse") ? rise * rise : be.body().stroke().sample(t);
+                }
+                by = d.step() * amount / 16f;
+            } else by = d.slid(be.data()) / 16f;
             if (by != 0f) pose.translate(d.axis() == Direction.Axis.X ? by : 0, d.axis() == Direction.Axis.Y ? by : 0, d.axis() == Direction.Axis.Z ? by : 0);
             if (fill < 1f) {
                 pose.translate(0, d.base() / 16f, 0);
@@ -190,7 +215,8 @@ public final class FormedBodyRenderer {
         BlockState trim = TRIM.get(era);
         BakedModel trimModel = FormedMasterRenderer.model("exile_core:formed/trim_" + era.id());
         BakedModel bracketModel = FormedMasterRenderer.model("exile_core:formed/bracket_" + era.id());
-        trim(be, blocks, pose, buffers, light, trim, trimModel);
+        // Workshop bodies have individual feet, rails or a hearth. Keep the grade on fitted brackets.
+        if (!be.data().getBoolean("hand_process")) trim(be, blocks, pose, buffers, light, trim, trimModel);
         for (BlockPos up : body.fitted()) bracket(be, blocks, pose, buffers, light, trim, bracketModel, up);
         if (body.why() != null && forming(body, level, partial) >= 1f) mark(be, pose, buffers, body.why());
         if (forming(body, level, partial) >= 1f) FittingRenderer.draw(be, level, partial, pose, buffers);

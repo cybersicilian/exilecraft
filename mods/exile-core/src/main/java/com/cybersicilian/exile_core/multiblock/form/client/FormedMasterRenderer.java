@@ -54,9 +54,9 @@ public final class FormedMasterRenderer implements BlockEntityRenderer<FormedMas
             blocks.getModelRenderer().renderModel(pose.last(), buffers.getBuffer(Sheets.cutoutBlockSheet()), null, model,
                     1f, 1f, 1f, glow, OverlayTexture.NO_OVERLAY);
             pose.popPose();
-            if (formed >= 1f) FormedBodyRenderer.dressings(be, blocks, pose, buffers, glow);   // state on the body, once it has settled
+            if (formed >= 1f) FormedBodyRenderer.dressings(be, blocks, partial, pose, buffers, glow);   // state on the body, once it has settled
         }
-        FormedBodyRenderer.signature(be, blocks, partial, pose, buffers, glow);
+        if (formed >= 1f) FormedBodyRenderer.signature(be, blocks, partial, pose, buffers, glow);
         pose.popPose();
         FormedBodyRenderer.dress(be, blocks, partial, pose, buffers, light);
         FormedDressings.draw(be, partial, pose, buffers, light, overlay);
@@ -95,6 +95,18 @@ public final class FormedMasterRenderer implements BlockEntityRenderer<FormedMas
         ModelManager models = Minecraft.getInstance().getModelManager();
         BakedModel model = models.getModel(ModelResourceLocation.standalone(rl));
         return model == models.getMissingModel() ? null : model;
+    }
+
+    // A camera beside the far stack may be looking away from the controller's chunk.
+    @Override
+    public boolean shouldRenderOffScreen(FormedMasterBlockEntity be) {
+        return be.originals().size() > 128;
+    }
+
+    @Override
+    public boolean shouldRender(FormedMasterBlockEntity be, net.minecraft.world.phys.Vec3 camera) {
+        double reach = getViewDistance();
+        return getRenderBoundingBox(be).distanceToSqr(camera) < reach * reach;
     }
 
     @Override

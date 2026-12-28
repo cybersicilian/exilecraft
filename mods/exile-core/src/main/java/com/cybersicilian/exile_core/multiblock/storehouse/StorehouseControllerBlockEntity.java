@@ -61,6 +61,37 @@ public final class StorehouseControllerBlockEntity extends MultiblockControllerB
         if (level != null) level.playSound(null, worldPosition, SoundEvents.NOTE_BLOCK_BELL.value(), SoundSource.BLOCKS, 0.5f, 1.6f);
     }
 
+    /** A rack over the counter opens a sample order. Never look outside this fixed stockpile. */
+    boolean order(net.minecraft.server.level.ServerPlayer who, net.minecraft.world.item.ItemStack sample) {
+        if (!(level instanceof ServerLevel sl) || !isFormed() || !who.mayBuild()
+                || !sl.mayInteract(who, worldPosition) || who.isSpectator()) return false;
+        recheck();
+        var def = definition().orElse(null);
+        if (!isFormed() || def == null) return false;
+        int limit = StorehouseConfig.orderLimit(def, sl.getBlockState(worldPosition.above()));
+        if (limit == 0) return false;
+        var stock = StockpileData.get(sl);
+        var area = stock.byStake(worldPosition);
+        if (area == null || !stock.isFixed(area) || stock.owner(area) != null) return false;
+        var room = cells(StorehouseConfig.of(def).interiorKey());
+        if (room.isEmpty()) return false;
+        for (var at : room) {
+            if (!sl.isLoaded(at) || !sl.mayInteract(who, at) || !area.equals(stock.containing(at))) return false;
+        }
+        int n = Math.min(sample.getMaxStackSize() - sample.getCount(), limit);
+        if (n <= 0) return false;
+        var goods = com.cybersicilian.exile_core.storage.StockpileService.INSTANCE.takeFixed(
+                sl, room.getFirst(), room.getLast(),
+                stack -> net.minecraft.world.item.ItemStack.isSameItemSameComponents(sample, stack), n, false);
+        if (!goods.isEmpty()) {
+            sample.grow(goods.getCount());
+            ring();
+            com.cybersicilian.exile_core.cue.Cue.done(sl, worldPosition.above());
+        } else com.cybersicilian.exile_core.cue.Cue.no(who, worldPosition.above(),
+                com.cybersicilian.exile_core.cue.Why.MISSING, sample);
+        return true;
+    }
+
     /** How full its stockpile is ({@code StockpileWatcher} counts it): the beads show it. */
     public void tally(int used, int capacity) { parts.set(this, FILL, capacity <= 0 ? 0 : used / (float) capacity); }
 

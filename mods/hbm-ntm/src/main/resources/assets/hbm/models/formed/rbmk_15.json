@@ -2,7 +2,7 @@
   "__comment": "The formed rbmk 15's still body, in the star sheet. Written by tools/multiblocks/formed_models.py from the definition's pattern; authored about its own centre and drawn at scale 5.675 (FormLook.Body). Do not edit by hand.",
   "render_type": "minecraft:cutout",
   "ambientocclusion": false,
-  "textures": {"particle": "exile_core:formed/star/dark_ceramic", "t0": "exile_core:formed/star/dark_ceramic", "t1": "exile_core:formed/star/white_ceramic_panel", "t2": "exile_core:formed/star/gilt_conduit", "t3": "exile_core:formed/star/star_port"},
+  "textures": {"particle": "exile_core:formed/star/stock_b_252539", "t0": "exile_core:formed/star/stock_b_252539", "t1": "exile_core:formed/star/stock_f_e4dfcf", "t2": "exile_core:formed/star/stock_t_d4ab65", "t3": "exile_core:formed/star/star_port"},
   "elements": [
     {"from": [-15.9648, 5.1383, -16.0], "to": [-13.1454, 7.9577, -13.1806], "faces": {"north": {"uv": [0, 0, 16, 16], "texture": "#t0"}, "west": {"uv": [0, 0, 16, 16], "texture": "#t0"}, "down": {"uv": [0, 0, 16, 16], "texture": "#t0"}}},
     {"from": [-15.9648, 5.1383, -13.1806], "to": [-13.1454, 7.9577, -10.3612], "faces": {"west": {"uv": [0, 0, 16, 16], "texture": "#t0"}, "east": {"uv": [0, 0, 16, 16], "texture": "#t0"}, "down": {"uv": [0, 0, 16, 16], "texture": "#t0"}}},

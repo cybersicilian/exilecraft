@@ -1,0 +1,20 @@
+{
+  "__comment": "The formed pulp beater's live: state on its body, in the body's space (FormLook.Dress). Written by tools/multiblocks/hand_models.py. Do not edit by hand.",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {"particle": "exile_core:formed/mill/pulp_beater_light", "t0": "exile_core:formed/mill/pulp_beater_light"},
+  "elements": [
+    {"from": [14.0, 14.5, 12.5], "to": [14.0156, 15.0, 16.5], "faces": {"west": {"uv": [5.0, 6.5, 9.0, 7.0], "texture": "#t0"}}},
+    {"from": [26.9844, 14.5, 12.5], "to": [27.0, 15.0, 16.5], "faces": {"east": {"uv": [5.0, 6.5, 9.0, 7.0], "texture": "#t0"}}},
+    {"from": [19.0, 3.5, 21.5], "to": [19.0156, 4.5, 22.5], "faces": {"west": {"uv": [14.0, 1.0, 15.0, 2.0], "texture": "#t0"}}},
+    {"from": [25.9844, 3.5, 21.5], "to": [26.0, 4.5, 22.5], "faces": {"east": {"uv": [14.0, 1.0, 15.0, 2.0], "texture": "#t0"}}},
+    {"from": [14.0, 14.5, 12.5], "to": [27.0, 14.5156, 16.5], "faces": {"down": {"uv": [0, 5.0, 13.0, 9.0], "texture": "#t0"}}},
+    {"from": [14.0, 14.9844, 12.5], "to": [27.0, 15.0, 16.5], "faces": {"up": {"uv": [0, 5.0, 13.0, 9.0], "texture": "#t0"}}},
+    {"from": [19.0, 3.5, 21.5], "to": [26.0, 3.5156, 22.5], "faces": {"down": {"uv": [3.0, 14.0, 10.0, 15.0], "texture": "#t0"}}},
+    {"from": [19.0, 4.4844, 21.5], "to": [26.0, 4.5, 22.5], "faces": {"up": {"uv": [3.0, 14.0, 10.0, 15.0], "texture": "#t0"}}},
+    {"from": [14.0, 14.5, 12.5], "to": [27.0, 15.0, 12.5156], "faces": {"north": {"uv": [0, 6.5, 13.0, 7.0], "texture": "#t0"}}},
+    {"from": [14.0, 14.5, 16.4844], "to": [27.0, 15.0, 16.5], "faces": {"south": {"uv": [0, 6.5, 13.0, 7.0], "texture": "#t0"}}},
+    {"from": [19.0, 3.5, 21.5], "to": [26.0, 4.5, 21.5156], "faces": {"north": {"uv": [3.0, 1.0, 10.0, 2.0], "texture": "#t0"}}},
+    {"from": [19.0, 3.5, 22.4844], "to": [26.0, 4.5, 22.5], "faces": {"south": {"uv": [3.0, 1.0, 10.0, 2.0], "texture": "#t0"}}}
+  ]
+}

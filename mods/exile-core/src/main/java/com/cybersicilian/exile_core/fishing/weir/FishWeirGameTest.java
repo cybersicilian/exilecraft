@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.fishing.weir;
 
+import com.cybersicilian.exile_core.multiblock.form.Fittings;
 import com.cybersicilian.exile.rules.multiblock.BlockMatcher;
 import com.cybersicilian.exile.rules.multiblock.MultiblockPattern;
 import com.cybersicilian.exile_core.ExileCore;
@@ -99,6 +100,12 @@ public final class FishWeirGameTest {
             MachineSettings.set(master, MachineSettings.RUN, 1);
             h.assertFalse(MachineSettings.running(master), "Hold on the panel lifts the basket: the tick skips its lift");
             MachineSettings.set(master, MachineSettings.RUN, 0);
+            var gate = Fittings.port(master, "release").orElseThrow().at();
+            level.setBlockAndUpdate(gate, Blocks.OAK_FENCE_GATE.defaultBlockState().setValue(BlockStateProperties.OPEN, true));
+            int stock = FishWeir.stock(master, level);
+            h.assertTrue(FishWeir.cycle(master, level, x -> { throw new AssertionError("gate rolled catch"); }, true, 0) == 0
+                    && FishWeir.stock(master, level) == stock, "release charged the river");
+            level.removeBlock(gate, false);
             int caught = FishWeir.cycle(master, level, x -> roll, true, 0);
             WeirBasket basket = WeirBasket.read(master.data(), level.registryAccess());
             h.assertTrue(caught == 1 && basket.items() == 1 && basket.stacks().get(0).is(Items.COD), "a lift keeps the cod, not the stick");

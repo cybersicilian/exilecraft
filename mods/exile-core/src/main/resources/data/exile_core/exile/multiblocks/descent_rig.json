@@ -44,11 +44,11 @@
     "mechanism": "screen",
     "model": "exile_core:formed/descent_rig",
     "body": {
-      "scale": 1.6667,
+      "scale": 1.625,
       "at": [
         8,
-        32,
-        0
+        30.5,
+        1.5
       ]
     },
     "signature": {
@@ -56,14 +56,29 @@
       "model": "exile_core:formed/descent_rig_sieve",
       "pivot": [
         8,
-        24,
-        -8
+        23,
+        0
       ],
-      "axis": "x",
+      "axis": "y",
       "motion": "slide",
-      "swing": 2,
+      "swing": 14,
       "scale": 1
-    }
+    },
+    "dress": [
+      {
+        "model": "exile_core:formed/descent_rig_tread",
+        "slide": "$pulse",
+        "axis": "y",
+        "step": -2
+      },
+      {
+        "model": "exile_core:formed/descent_rig_live",
+        "when": [
+          "until:stroke_ready"
+        ],
+        "lit": true
+      }
+    ]
   },
   "upgrades": {
     "slots": 4,

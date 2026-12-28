@@ -48,11 +48,11 @@
     "mechanism": "basin",
     "model": "exile_core:formed/pearl_recovery",
     "body": {
-      "scale": 1.6667,
+      "scale": 1.3334,
       "at": [
         8,
-        32,
-        -8
+        29.5,
+        -5.5
       ]
     },
     "signature": {
@@ -60,13 +60,28 @@
       "model": "exile_core:formed/pearl_recovery_paddle",
       "pivot": [
         8,
-        24,
-        -8
+        32,
+        -10
       ],
       "axis": "y",
       "motion": "spin",
       "scale": 1
-    }
+    },
+    "dress": [
+      {
+        "model": "exile_core:formed/pearl_recovery_catch",
+        "slide": "$pulse",
+        "axis": "x",
+        "step": 11
+      },
+      {
+        "model": "exile_core:formed/pearl_recovery_live",
+        "when": [
+          "until:stroke_ready"
+        ],
+        "lit": true
+      }
+    ]
   },
   "upgrades": {
     "slots": 4,

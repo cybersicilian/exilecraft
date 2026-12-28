@@ -127,9 +127,14 @@ public final class PollutionService implements PollutionAccess {
                 var upgrades = com.cybersicilian.exile_core.multiblock.upgrade.MachineUpgrades.stats(be);
                 if (row != null || upgrades.count() > 0) {
                     double a = p.perStep(table.emitted(row, upgrades.draw()));
-                    out.merge(c.getKey(), a, Double::sum);
+                    long outlet = c.getKey();
+                    if (a > 0 && be instanceof Burner burner) {
+                        long candidate = net.minecraft.world.level.ChunkPos.asLong(burner.exhaust(be.getBlockPos()));
+                        if (chunks.containsKey(candidate) && level.shouldTickBlocksAt(candidate)) outlet = candidate;
+                    }
+                    out.merge(outlet, a, Double::sum);
                     if (a > 0) {
-                        emit(emitted, c.getKey(), a, AirMixes.INSTANCE.smoke(be));
+                        emit(emitted, outlet, a, AirMixes.INSTANCE.smoke(be));
                     } else if (a < 0) {
                         scrubbed.merge(c.getKey(), -a, Double::sum);
                         if (be instanceof ScrubberBlockEntity s) scrubbers.add(new Catch(s, -a));

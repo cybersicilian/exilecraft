@@ -176,12 +176,18 @@ public final class FormedBody {
 
     /** Each cell's own dust as the frame draws in or comes apart (server: everyone near sees it). */
     static void dust(net.minecraft.server.level.ServerLevel level, BlockPos controller, java.util.Map<BlockPos, BlockState> cells) {
-        cells.forEach((offset, state) -> {
-            if (state.isAir()) return;
+        // Bound particle packets for multi-chunk frames.
+        int stride = Math.max(1, (cells.size() + 95) / 96);
+        int index = 0;
+        for (var entry : cells.entrySet()) {
+            if (index++ % stride != 0) continue;
+            BlockPos offset = entry.getKey();
+            BlockState state = entry.getValue();
+            if (state.isAir()) continue;
             net.minecraft.world.phys.Vec3 c = net.minecraft.world.phys.Vec3.atCenterOf(controller.offset(offset));
             level.sendParticles(new net.minecraft.core.particles.BlockParticleOption(net.minecraft.core.particles.ParticleTypes.BLOCK, state),
                     c.x, c.y, c.z, 6, 0.3, 0.3, 0.3, 0.05);
-        });
+        }
     }
 
     CompoundTag save() {

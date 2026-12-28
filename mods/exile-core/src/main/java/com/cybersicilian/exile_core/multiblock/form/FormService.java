@@ -60,8 +60,27 @@ public final class FormService {
      */
     public static final String FORMED_HINT = "exile_core:formed";
 
-    private record Candidate(ResourceLocation id, MultiblockDefinition def, FormSpec spec) {
-        int size() { return def.pattern().cells(0).size(); }
+    private record Candidate(ResourceLocation id, MultiblockDefinition def, FormSpec spec, boolean anchored, int size) {
+        Optional<FormSearch.Result> search(ServerLevel level, BlockPos at, BlockLookup around) {
+            if (!anchored) {
+                int r = 2 * def.reach();
+                if (!level.hasChunksAt(at.offset(-r, 0, -r), at.offset(r, 0, r))) return Optional.empty();
+                return FormSearch.strike(def.pattern(), around);
+            }
+            // A plant may contain thousands of identical blocks. Match four loaded
+            // orientations at its unique desk, never every possible translation.
+            FormSearch.Missing best = null;
+            var pattern = def.pattern();
+            for (int r = 0; r < 4; r++) {
+                var b = pattern.bounds(r);
+                if (!level.hasChunksAt(at.offset(b.minX(), 0, b.minZ()), at.offset(b.maxX(), 0, b.maxZ()))) continue;
+                var placement = new FormSearch.Placement(0, 0, 0, r);
+                var missing = FormSearch.missing(pattern, around, r);
+                if (missing.isEmpty()) return Optional.of(new FormSearch.Found(placement));
+                if (best == null || missing.size() < best.cells().size()) best = new FormSearch.Missing(placement, missing);
+            }
+            return Optional.ofNullable(best);
+        }
     }
 
     /** Whether the stack forms anything at all. */
@@ -92,10 +111,8 @@ public final class FormService {
         BlockLookup around = MultiblockService.lookup(level, struck);
         Candidate bestFor = null;
         FormSearch.Missing best = null;
-        for (Candidate c : candidates(struckWith)) {
-            int r = 2 * c.def().reach();
-            if (!level.hasChunksAt(struck.offset(-r, 0, -r), struck.offset(r, 0, r))) continue;
-            Optional<FormSearch.Result> result = FormSearch.strike(c.def().pattern(), around);
+        for (Candidate c : candidates(struckWith, around)) {
+            Optional<FormSearch.Result> result = c.search(level, struck, around);
             if (result.isEmpty()) continue;
             switch (result.get()) {
                 case FormSearch.Found f -> {
@@ -118,10 +135,8 @@ public final class FormService {
         BlockLookup around = MultiblockService.lookup(level, placed);
         Candidate bestFor = null;
         FormSearch.Missing best = null;
-        for (Candidate c : candidates(spec -> true)) {
-            int r = 2 * c.def().reach();
-            if (!level.hasChunksAt(placed.offset(-r, 0, -r), placed.offset(r, 0, r))) continue;
-            Optional<FormSearch.Result> result = FormSearch.strike(c.def().pattern(), around);
+        for (Candidate c : candidates(spec -> true, around)) {
+            Optional<FormSearch.Result> result = c.search(level, placed, around);
             if (result.isPresent() && result.get() instanceof FormSearch.Missing m
                     && (best == null || m.cells().size() < best.cells().size())) {
                 best = m;
@@ -131,10 +146,16 @@ public final class FormService {
         return best != null && ghosts(level, player, placed, bestFor, best);
     }
 
-    private static List<Candidate> candidates(Predicate<FormSpec> struckWith) {
+    private static List<Candidate> candidates(Predicate<FormSpec> struckWith, BlockLookup around) {
         List<Candidate> out = new ArrayList<>();
         FormTable.INSTANCE.all().forEach((id, spec) -> {
-            if (struckWith.test(spec)) MultiblockTable.INSTANCE.get(id).ifPresent(def -> out.add(new Candidate(id, def, spec)));
+            if (struckWith.test(spec)) MultiblockTable.INSTANCE.get(id).ifPresent(def -> {
+                boolean anchored = net.minecraft.util.GsonHelper.getAsBoolean(def.properties(), "strike_controller", false);
+                var pattern = def.pattern();
+                var key = pattern.keys().get(pattern.controller());
+                if (anchored && (key == null || !BlockMatcher.anyMatches(key, around.at(0,0,0)))) return;
+                out.add(new Candidate(id, def, spec, anchored, pattern.cells(0).size()));
+            });
         });
         out.sort(Comparator.comparingInt(Candidate::size).reversed().thenComparing(c -> c.id().toString()));
         return out;

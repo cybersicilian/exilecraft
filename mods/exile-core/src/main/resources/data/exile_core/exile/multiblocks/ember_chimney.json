@@ -58,11 +58,11 @@
     "mechanism": "flue",
     "model": "exile_core:formed/ember_chimney",
     "body": {
-      "scale": 1.6667,
+      "scale": 1.6146,
       "at": [
         8,
-        40,
-        -16
+        38.75,
+        -16.5
       ]
     },
     "signature": {
@@ -70,13 +70,28 @@
       "model": "exile_core:formed/ember_chimney_fan",
       "pivot": [
         8,
-        24,
-        -8
+        50,
+        -19
       ],
-      "axis": "z",
+      "axis": "y",
       "motion": "spin",
       "scale": 1
-    }
+    },
+    "dress": [
+      {
+        "model": "exile_core:formed/ember_chimney_draft",
+        "slide": "$pulse",
+        "axis": "y",
+        "step": 3
+      },
+      {
+        "model": "exile_core:formed/ember_chimney_live",
+        "when": [
+          "until:stroke_ready"
+        ],
+        "lit": true
+      }
+    ]
   },
   "upgrades": {
     "slots": 4,

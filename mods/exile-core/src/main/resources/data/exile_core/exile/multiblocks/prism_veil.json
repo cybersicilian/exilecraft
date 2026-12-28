@@ -58,11 +58,11 @@
     "mechanism": "basin",
     "model": "exile_core:formed/prism_veil",
     "body": {
-      "scale": 2.3334,
+      "scale": 2.2917,
       "at": [
         8,
-        40,
-        -16
+        37.5,
+        -15.5
       ]
     },
     "signature": {
@@ -70,13 +70,28 @@
       "model": "exile_core:formed/prism_veil_paddle",
       "pivot": [
         8,
-        24,
-        -8
+        35,
+        -17
       ],
       "axis": "y",
       "motion": "spin",
       "scale": 1
-    }
+    },
+    "dress": [
+      {
+        "model": "exile_core:formed/prism_veil_crystal",
+        "slide": "$pulse",
+        "axis": "y",
+        "step": 9
+      },
+      {
+        "model": "exile_core:formed/prism_veil_live",
+        "when": [
+          "until:stroke_ready"
+        ],
+        "lit": true
+      }
+    ]
   },
   "upgrades": {
     "slots": 4,

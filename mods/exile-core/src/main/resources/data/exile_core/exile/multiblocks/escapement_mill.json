@@ -53,11 +53,11 @@
     "mechanism": "drum",
     "model": "exile_core:formed/escapement_mill",
     "body": {
-      "scale": 2.3334,
+      "scale": 2.25,
       "at": [
         8,
-        40,
-        -8
+        38.5,
+        -5.5
       ]
     },
     "signature": {
@@ -65,13 +65,28 @@
       "model": "exile_core:formed/escapement_mill_drum",
       "pivot": [
         8,
-        24,
-        -8
+        45,
+        -2
       ],
-      "axis": "x",
+      "axis": "z",
       "motion": "spin",
-      "scale": 1
-    }
+      "scale": 1.0417
+    },
+    "dress": [
+      {
+        "model": "exile_core:formed/escapement_mill_weight",
+        "slide": "$pulse",
+        "axis": "y",
+        "step": -15
+      },
+      {
+        "model": "exile_core:formed/escapement_mill_live",
+        "when": [
+          "until:stroke_ready"
+        ],
+        "lit": true
+      }
+    ]
   },
   "upgrades": {
     "slots": 4,

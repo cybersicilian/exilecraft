@@ -40,8 +40,8 @@
       "scale": 1,
       "at": [
         8,
-        2,
-        8
+        -0.5,
+        9
       ]
     },
     "signature": {
@@ -49,14 +49,29 @@
       "model": "exile_core:formed/gravel_riddle_sieve",
       "pivot": [
         8,
-        24,
-        8
+        9,
+        6
       ],
       "axis": "x",
       "motion": "slide",
-      "swing": 2,
+      "swing": 3,
       "scale": 1
-    }
+    },
+    "dress": [
+      {
+        "model": "exile_core:formed/gravel_riddle_latch",
+        "slide": "$pulse",
+        "axis": "y",
+        "step": 2
+      },
+      {
+        "model": "exile_core:formed/gravel_riddle_live",
+        "when": [
+          "until:stroke_ready"
+        ],
+        "lit": true
+      }
+    ]
   },
   "upgrades": {
     "slots": 4,

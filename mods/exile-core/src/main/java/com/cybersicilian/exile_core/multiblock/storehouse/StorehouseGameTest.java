@@ -131,6 +131,29 @@ public final class StorehouseGameTest {
         });
     }
 
+    @GameTest(template = "empty", batch = "exile_multiblock_orders")
+    public static void sampleDrawIsLimitedAndCannotTakeClaimedStock(GameTestHelper h) {
+        Built b = build(h, 0);
+        h.setBlock(b.controller().above(), StorehouseRegistry.RACK.get());
+        h.runAfterDelay(SETTLE, () -> {
+            var level = h.getLevel();
+            var desk = controller(h, b);
+            var who = net.neoforged.neoforge.common.util.FakePlayerFactory.getMinecraft(level);
+            var sample = new ItemStack(Items.COBBLESTONE, 1);
+            var left = ExileServices.stockpiles().put(level, h.absolutePos(b.interiorMin()), h.absolutePos(b.interiorMax()),
+                    new ItemStack(Items.COBBLESTONE, 20), false);
+            h.assertTrue(left.isEmpty() && desk.order(who, sample) && sample.getCount() == 17, "one rack order");
+            var data = StockpileData.get(level);
+            var area = data.byStake(desk.controllerPos());
+            data.setOwner(area, java.util.UUID.randomUUID());
+            h.assertFalse(desk.order(who, sample), "order crossed an ownership boundary");
+            data.setOwner(area, null);
+            h.assertTrue(desk.order(who, sample) && sample.getCount() == 21, "only four units should remain");
+            tearDown(h);
+            h.succeed();
+        });
+    }
+
     // --- unforming ----------------------------------------------------------------------------------------------
 
     @GameTest(template = "empty", batch = "exile_multiblock_break")

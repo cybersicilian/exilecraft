@@ -51,6 +51,9 @@ final class WeirPanel {
         if (!(m.level() instanceof ServerLevel level)) return MachinePanel.State.of(MachinePanel.Kind.IDLE, why("still"));
         if (FishWeir.water(m, level).isEmpty() || !FishWeir.running(m, level))
             return MachinePanel.State.of(MachinePanel.Kind.BLOCKED, why("still")).pointing(m.controllerPos(), new ItemStack(Items.WATER_BUCKET));
+        var gate = FishWeir.release(m);
+        if (gate.isPresent()) return MachinePanel.State.of(MachinePanel.Kind.IDLE, why("release"))
+                .pointing(gate.get(), new ItemStack(Items.OAK_FENCE_GATE));
         if (basket(m).full()) return MachinePanel.State.of(MachinePanel.Kind.BLOCKED, why("full")).pointing(m.controllerPos(), ItemStack.EMPTY);
         if (FishWeir.stock(m, level) <= 0) return MachinePanel.State.of(MachinePanel.Kind.STARVED, why("fished_out"));
         return MachinePanel.State.of(MachinePanel.Kind.WORKING, why("trapping"));

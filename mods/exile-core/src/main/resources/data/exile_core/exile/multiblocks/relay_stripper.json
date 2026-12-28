@@ -46,8 +46,8 @@
       "scale": 1,
       "at": [
         8,
-        24,
-        -8
+        23,
+        -6.5
       ]
     },
     "signature": {
@@ -55,13 +55,34 @@
       "model": "exile_core:formed/relay_stripper_drum",
       "pivot": [
         8,
-        24,
-        -8
+        27,
+        -2
       ],
-      "axis": "x",
+      "axis": "z",
       "motion": "spin",
       "scale": 1
-    }
+    },
+    "dress": [
+      {
+        "model": "exile_core:formed/relay_stripper_left",
+        "slide": "$pulse",
+        "axis": "x",
+        "step": 4
+      },
+      {
+        "model": "exile_core:formed/relay_stripper_right",
+        "slide": "$pulse",
+        "axis": "x",
+        "step": -4
+      },
+      {
+        "model": "exile_core:formed/relay_stripper_live",
+        "when": [
+          "until:stroke_ready"
+        ],
+        "lit": true
+      }
+    ]
   },
   "upgrades": {
     "slots": 4,

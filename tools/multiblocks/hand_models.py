@@ -1,171 +1,174 @@
-"""Rebuild hand-fed frames from their block patterns and the four existing era sheets.
+"""Compile hand-machine blueprints into baked models and synchronized look data.
 
-Run python3 tools/multiblocks/hand_models.py [--check]. Each mechanism occupies
-the centre of its frame, with a south-facing plate on the controller.
+Coordinates in sixteenths from the rear left floor corner, +Z faces the operator.
+A box is [material,x0,y0,z0,x1,y1,z1]. Prefix material with x:, y: or z: for
+a drum [centre xyz, radius, length, optional wall]. Repeat with ["repeat",
+count, dx, dy, dz, ...shapes]. See workshop/ and docs/multiblock-fittings.md.
 """
 import argparse
 import json
+from pathlib import Path
 
 import formed_models as fm
+import works
+from workshop_mesh import mortise, skin
+from stock_materials import enamel, stock, swatch
 
-# Bed, frame, moving part, contrast.
-SHEETS = {
-    'hearth': ('stone_footing', 'timber_frame', 'rope_lashing', 'plank_deck'),
-    'mill': ('oak_frame_with_iron_strap', 'riveted_copper_panel', 'iron_strap_grid', 'brass_fitting'),
-    'foundry': ('steel_plate', 'cast_iron_panel', 'steel_grille', 'hazard_stripe'),
-    'star': ('dark_ceramic', 'white_ceramic_panel', 'crystal_lattice', 'gilt_conduit'),
-}
+DRAWINGS = Path(__file__).with_name("workshop")
 
 
-# Insets and wear surfaces, kept on the existing era atlases.
-DETAIL = {
-    'hearth': ('pegged_corner', 'rawhide_panel'),
-    'mill': ('copper_corner', 'banded_hoop'),
-    'foundry': ('bolted_flange', 'chequer_plate'),
-    'star': ('crystal_inlay', 'gold_filigree'),
-}
+def pieces(shape, palette, commands, origin=(0, 0, 0)):
+    for op, *args in commands:
+        if op == 'repeat':
+            n, *rest = args
+            assert 1 <= n <= 24
+            for i in range(n):
+                pieces(shape, palette, rest[3:], tuple(a+i*b for a,b in zip(origin, rest[:3])))
+            continue
+        axis, _, key = op.rpartition(':')
+        tile = palette[key]
+        def box(lo, hi):
+            shape.px((0,0,0), *(v + origin[j] for point in (lo,hi) for j,v in enumerate(point)), tile)
+        if not axis:
+            assert len(args) == 6
+            box(args[:3], args[3:])
+            continue
+        # Octagonal sections with square ends. A ring has a continuous bore.
+        x,y,z,r,length,*wall = args
+        k = 'xyz'.index(axis)
+        a,b = (k+1)%3, (k+2)%3
+        def band(u,v,s,t):
+            lo,hi = [x,y,z], [x,y,z]
+            lo[a] += u
+            hi[a] += v
+            lo[b] += s
+            hi[b] += t
+            lo[k] -= length/2
+            hi[k] += length/2
+            box(lo, hi)
+        # Stair-step the bore and perimeter independently. Each horizontal
+        # span has disjoint interiors, including at the four shoulders.
+        def profile(radius):
+            steps = ((.6, 1), (1, .6)) if r <= 5 else (
+                ((.42, 1), (.82, .82), (1, .42)) if r <= 12 else
+                ((.38, 1), (.67, .9), (.9, .67), (1, .38)))
+            return [(round(radius*f, 3), round(radius*g, 3)) for f,g in steps]
+        outer = profile(r)
+        inner = []
+        if wall:
+            w, = wall
+            assert 0 < w < r
+            inner = profile(r - w)
+        def width(steps, at):
+            return next((width for edge,width in steps if at < edge), 0)
+        start = 0
+        for end in sorted({end for end,_ in outer+inner}):
+            extent = width(outer, start)
+            hole = width(inner, start)
+            spans = [(-extent, -hole), (hole, extent)] if hole else [(-extent, extent)]
+            for left, right in spans:
+                if start == 0:
+                    band(left, right, -end, end)
+                else:
+                    band(left, right, start, end)
+                    band(left, right, -end, -start)
+            start = end
 
 
-def render(p, res):
-    era = fm.era_of(p.data['upgrades']['act'])
-    bed, frame, core, trim = SHEETS[era]
+def geometry(p, spec, palette, era):
     look = fm.Look(p, era)
-    fm.cubes(look, 'C', frame, up=trim)
-    mode = p.form['mechanism']
-    boss, edge = DETAIL[era]
-    x, y, z = p.ctrl
-    cell = (x, y + 1, z - int(p.d > 1))
-    for c in p.cells('B'):
-        if c[1] == 0:
-            look.body.cube(c, side=bed, up=frame)
-        else:
-            look.body.px(c, 0, 2, 0, 16, 14, 16, bed)
-            look.body.px(c, 1, 0, 1, 15, 16, 15, trim)
-    for c in p.cells('S'):
-        if c == cell:  # The central mechanism replaces the upright inside it.
-            continue
-        if mode in ('flue', 'basin'):
-            look.body.px(c, 1, 0, 1, 15, 16, 15, frame)
-            for y in (1, 13):
-                look.body.px(c, 0, y, 0, 16, y+2, 16, trim)
-        else:
-            look.body.post(c, frame, 9)
-            look.body.px(c, 2, 0, 2, 14, 3, 14, trim)
-            look.body.px(c, 2, 13, 2, 14, 16, 14, trim)
+    pieces(look.body, palette, spec['body'])
+    # The front bezel stays anchored on the real control block across irregular footprints.
+    if spec.get('bezel', True):
+        x,y,z = (v*16 for v in p.ctrl)
+        look.body.px((0,0,0), x+1,y+2,z+14, x+15,y+14,z+16, palette['B'])
+        for i in (1,13):
+            look.body.px((0,0,0), x+i,y+1,z+13, x+i+2,y+15,z+15.5, palette['J'])
+    for opening in spec.get('bores', []):
+        mortise(look.body, opening)
+    name,axis,motion,travel,*pin = spec['drive']
+    assert len(pin)==3 and motion in ('slide','spin','rock')
+    rotor = look.signature(name, tuple(v/16 for v in pin), axis, motion, travel)
+    pieces(rotor, palette, spec['moving'])
+    for group in spec.get('layers', []):
+        opts = dict(group)
+        parts = opts.pop('pieces')
+        layer = look.dressing(opts.pop('name'), **opts)
+        pieces(layer, palette, parts)
+    return look
 
-    # The crowns of the frames carry the suspended bays. Bridge the inset caps, leaving
-    # the work opening and its full stroke clear. The post itself stays inside its cell.
-    for (i, j, k), key in p.at.items():
-        if j < 2 or key not in ('B', 'S'):
-            continue
-        for dx, dz in ((1, 0), (0, 1)):
-            if (i+dx, j, k+dz) not in p.at:
-                continue
-            s = look.body
-            if dx:
-                s.px((i,j,k), 11, 5, 6, 21, 10, 10, frame)
-                s.px((i,j,k), 15, 4.5, 5.5, 17, 10.5, 10.5, edge)
-            else:
-                s.px((i,j,k), 6, 5, 11, 10, 10, 21, frame)
-                s.px((i,j,k), 5.5, 4.5, 15, 10.5, 10.5, 17, edge)
 
-    # Keep the plate visible. The mechanism sits on the deck behind it.
-    pin = tuple(v + .5 for v in cell)
-    s = look.body
-    if mode == 'drum':
-        rotor = look.signature('drum', pin, 'x', 'spin')
-        for i in (0, 1):
-            rotor.px(cell, 1, 2+3*i, 5-3*i, 15, 14-3*i, 11+3*i, core)
-        rotor.px(cell, 0, 6, 6, 16, 10, 10, trim)
-        # Two bands carry staggered teeth. Leave a gap under the moving drum.
-        for a in (2, 12):
-            rotor.px(cell, a, 1.5, 5, a+2, 14.5, 11, edge)
-            rotor.px(cell, a, 5, 1.5, a+2, 11, 14.5, edge)
-        for i in range(3):
-            a = 4.5 + 2.5*i
-            rotor.px(cell, a, 13.9, 6+i, a+1.5, 15, 8+i, trim)
-        for a in (-2, 16):
-            s.px(cell, a, 0, 4, a+2, 11, 12, bed)
-            s.px(cell, a-.25, 5, 5, a+2.25, 11.5, 11, boss)
-    elif mode == 'press':
-        head = look.signature('ram', pin, 'y', 'slide', 4)
-        head.px(cell, 1, 2, 1, 15, 6, 15, core)
-        head.px(cell, 6, 6, 6, 10, 20, 10, trim)
-        head.px(cell, 2, 1.5, 2, 14, 2, 14, edge)
-        head.px(cell, 4, 6, 4, 12, 7.5, 12, boss)
-        head.px(cell, 4, 3, 15, 12, 5, 15.5, trim)
-        s.px(cell, -1.5, 13, 0, 17.5, 16, 16, frame)
-        s.px(cell, 4, 12, 4, 12, 13, 12, trim)
-        s.px(cell, 2, 0, 2, 14, 1, 14, bed)
-        for a in (-1.5, 15.5):
-            for b in (0, 14):
-                s.px(cell, a, 0, b, a+2, 13, b+2, edge)
-                s.px(cell, a-.25, 10, b, a+2.25, 12.5, b+2, boss)
-    elif mode == 'screen':
-        tray = look.signature('sieve', pin, 'x', 'slide', 2)
-        for i in range(1, 16, 3):
-            tray.px(cell, i, 5, 1, i+1, 6, 15, core)
-        for i in (4, 8, 12):
-            tray.px(cell, 1, 6, i, 15, 6.65, i+1, edge)
-        for i in (0, 14):
-            tray.px(cell, 0, 4, i, 16, 8, i+2, trim)
-            s.px(cell, i, 0, 0, i+2, 4, 16, bed)
-            tray.px(cell, i, 6, 2, i+2, 8, 14, trim)
-            for a in (1, 12):
-                tray.px(cell, a, 8, i, a+3, 9, i+2, boss)
-        s.px(cell, 2, 0, 1, 14, 1.5, 15, frame)
-    elif mode == 'basin':
-        stir = look.signature('paddle', pin, 'y', 'spin')
-        stir.px(cell, 7, 1, 7, 9, 15, 9, trim)
-        stir.px(cell, 2.5, 2, 7, 13.5, 6, 9, core)
-        stir.px(cell, 6, 10, 6, 10, 12, 10, boss)
-        # An off-centre grip keeps the rotation readable above the lip.
-        stir.px(cell, 6, 13, 6.5, 13, 14.5, 9.5, edge)
-        stir.px(cell, 11, 14.5, 7, 13, 16, 9, boss)
-        stir.px(cell, 3, 4, 9, 5, 7, 10, edge)
-        stir.px(cell, 11, 4, 6, 13, 7, 7, edge)
-        s.px(cell, 6, 0, 6, 10, 1, 10, boss)
-        for a in (0, 14):
-            s.px(cell, a, 0, 0, a+2, 9, 16, frame)
-            s.px(cell, 2, 0, a, 14, 9, a+2, frame)
-            s.px(cell, a, 9, 0, a+2, 10, 16, edge)
-            s.px(cell, 2, 9, a, 14, 10, a+2, edge)
-    elif mode == 'flue':
-        fan = look.signature('fan', pin, 'z', 'spin')
-        fan.px(cell, 2, 7, 8, 14, 9, 10, trim)
-        fan.px(cell, 7, 2, 8, 9, 14, 10, core)
-        # Swept blade tips and a front bearing. The corners stay outside the rotor radius.
-        for a, b in ((2, 9), (9, 11), (11, 4), (4, 2)):
-            fan.px(cell, a, b, 8.25, a+3, b+3, 9.75, edge)
-        fan.px(cell, 6, 6, 7, 10, 10, 11, boss)
-        fan.px(cell, 7, 7, 11, 9, 9, 12, trim)
-        s.px(cell, 0, 0, 0, 16, 16, 7, bed)
-        for a in (0, 14):
-            for b in (0, 14):
-                s.px(cell, a, b, 7, a+2, b+2, 10, trim)
-            s.px(cell, a, 2, 7, a+2, 14, 8, frame)
-    else:
-        raise ValueError(mode)
-    return fm.build(p, look, res)
+def render(p, res, spec=None):
+    drawings = DRAWINGS if p.namespace == 'exile_core' else DRAWINGS / p.namespace
+    spec = spec or json.loads((drawings / (p.name + '.json')).read_text())
+    era = fm.era_of(p.data['upgrades']['act'])
+    colours = stock(era)
+    colours.update(zip('EL', spec['finish'], strict=True))
+    colours.update(spec.get('materials', {}))
+    tiles = {}
+    palette = {}
+    for code, colour in colours.items():
+        name = {'E': p.name + '_enamel', 'L': p.name + '_light'}.get(code, swatch(code, colour))
+        palette[code] = name
+        tile = fm.CORE/'assets/exile_core/textures/formed'/era/(name+'.png')
+        tiles[tile] = enamel(colour, code)
+    look = geometry(p, spec, palette, era)
+    for shape in [look.body, look.sig[1], *(s for _,s,_ in look.dress)]:
+        skin(shape)
+    files, keys = fm.build(p, look, res)
+    for path,text in files.items():
+        lines = text.replace('tools/multiblocks/formed_models.py', 'tools/multiblocks/hand_models.py').splitlines()
+        # Keep the larger cut meshes compact. The editable source lives in workshop/.
+        faces = lines[6:-2]
+        stride = max(1, (len(faces) + 579) // 580)
+        files[path] = '\n'.join(lines[:6] + [''.join(faces[i:i+stride]) for i in range(0,len(faces),stride)] + lines[-2:]) + '\n'
+    return {**files, **tiles}, keys
 
 
 def main(check):
     stale = []
-    for path in sorted((fm.CORE / 'data/exile_core/exile/multiblocks').glob('*.json')):
-        data = json.loads(path.read_text())
-        if 'process' not in data.get('form', {}):
-            continue
-        models, keys = render(fm.Pattern(path.stem, data), fm.CORE)
-        if any(data['form'].get(k) != v for k, v in keys.items()):
-            data['form'].update(keys)
-            models[path] = json.dumps(data, indent=2, ensure_ascii=False) + '\n'
+    used = set()
+    for era in fm.STOCK:
+        for code, colour in stock(era).items():
+            path = fm.CORE/'assets/exile_core/textures/formed'/era/(swatch(code,colour)+'.png')
+            pixels = enamel(colour, code)
+            if not path.exists() or path.read_bytes() != pixels:
+                if check:
+                    stale.append(path.name)
+                else:
+                    path.write_bytes(pixels)
+    paths = set(fm.ROOT.glob('mods/*/src/main/resources/data/*/exile/multiblocks/*.json'))
+    root = fm.CORE/'data/exile_core/exile/multiblocks'
+    paths.update(root/q.name for q in works.DRAWINGS.glob('*.json'))
+    for path in sorted(paths):
+        ns = path.parents[2].name
+        spec = None
+        if ns == 'exile_core' and (works.DRAWINGS/path.name).exists():
+            parent = root/(path.stem.removesuffix('_works')+'.json')
+            data, spec = works.compile_works(works.DRAWINGS/path.name, json.loads(parent.read_text()))
+        else:
+            data = json.loads(path.read_text())
+            if ns == 'exile_core':
+                if 'process' not in data.get('form', {}):
+                    continue
+                used.add(path.stem)
+            elif not (DRAWINGS / ns / path.name).exists():
+                continue
+        models, keys = render(fm.Pattern(path.stem, data, ns), path.parents[4], spec)
+        if 'dress' not in keys:
+            raise ValueError(f'{path.stem}: missing secondary action')
+        data['form'].update(keys)
+        models[path] = works.encode(data) if spec else json.dumps(data, indent=2, ensure_ascii=False) + '\n'
         for target, text in models.items():
-            if target.exists() and target.read_text() == text:
+            content = text if isinstance(text,bytes) else text.encode()
+            if target.exists() and target.read_bytes() == content:
                 continue
             if check:
                 stale.append(target.name)
             else:
-                target.write_text(text)
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(content)
+    assert {p.stem for p in DRAWINGS.glob('*.json')} == used
     if stale:
         raise SystemExit(f'Stale hand process models: {stale}')
 

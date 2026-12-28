@@ -1,0 +1,19 @@
+{
+  "__comment": "The formed glazing lehr's pane: state on its body, in the body's space (FormLook.Dress). Written by tools/multiblocks/hand_models.py. Do not edit by hand.",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {"particle": "exile_core:formed/mill/stock_c_89c8c2", "t0": "exile_core:formed/mill/stock_c_89c8c2", "t1": "exile_core:formed/mill/stock_t_deb168"},
+  "elements": [
+    {"from": [1.0, 3.0, -0.5], "to": [1.0156, 4.0, 11.5], "faces": {"west": {"uv": [0, 13.0, 12.0, 14.0], "texture": "#t0"}}},
+    {"from": [14.9844, 3.0, -0.5], "to": [15.0, 4.0, 11.5], "faces": {"east": {"uv": [0, 13.0, 12.0, 14.0], "texture": "#t0"}}},
+    {"from": [1.0, 4.0, 9.5], "to": [1.0156, 4.5, 11.5], "faces": {"west": {"uv": [2.0, 12.5, 4.0, 13.0], "texture": "#t1"}}},
+    {"from": [14.9844, 4.0, 9.5], "to": [15.0, 4.5, 11.5], "faces": {"east": {"uv": [2.0, 12.5, 4.0, 13.0], "texture": "#t1"}}},
+    {"from": [1.0, 3.0, -0.5], "to": [15.0, 3.0156, 11.5], "faces": {"down": {"uv": [1.0, 0, 15.0, 12.0], "texture": "#t0"}}},
+    {"from": [1.0, 3.9844, -0.5], "to": [15.0, 4.0, 9.5], "faces": {"up": {"uv": [1.0, 0, 15.0, 10.0], "texture": "#t0"}}},
+    {"from": [1.0, 4.4844, 9.5], "to": [15.0, 4.5, 11.5], "faces": {"up": {"uv": [1.0, 2.0, 15.0, 4.0], "texture": "#t1"}}},
+    {"from": [1.0, 3.0, -0.5], "to": [15.0, 4.0, -0.4844], "faces": {"north": {"uv": [1.0, 13.0, 15.0, 14.0], "texture": "#t0"}}},
+    {"from": [1.0, 3.0, 11.4844], "to": [15.0, 4.0, 11.5], "faces": {"south": {"uv": [1.0, 13.0, 15.0, 14.0], "texture": "#t0"}}},
+    {"from": [1.0, 4.0, 9.5], "to": [15.0, 4.5, 9.5156], "faces": {"north": {"uv": [1.0, 12.5, 15.0, 13.0], "texture": "#t1"}}},
+    {"from": [1.0, 4.0, 11.4844], "to": [15.0, 4.5, 11.5], "faces": {"south": {"uv": [1.0, 12.5, 15.0, 13.0], "texture": "#t1"}}}
+  ]
+}

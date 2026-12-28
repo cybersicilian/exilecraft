@@ -48,11 +48,11 @@
     "mechanism": "press",
     "model": "exile_core:formed/void_anchor",
     "body": {
-      "scale": 1.6667,
+      "scale": 1.625,
       "at": [
         8,
-        32,
-        -8
+        29,
+        -6.5
       ]
     },
     "signature": {
@@ -60,14 +60,35 @@
       "model": "exile_core:formed/void_anchor_ram",
       "pivot": [
         8,
-        24,
-        -8
+        30,
+        -9
       ],
       "axis": "y",
       "motion": "slide",
-      "swing": 4,
-      "scale": 1
-    }
+      "swing": -12,
+      "scale": 1.1667
+    },
+    "dress": [
+      {
+        "model": "exile_core:formed/void_anchor_clasp",
+        "slide": "$pulse",
+        "axis": "x",
+        "step": 4
+      },
+      {
+        "model": "exile_core:formed/void_anchor_lock",
+        "slide": "$pulse",
+        "axis": "x",
+        "step": -4
+      },
+      {
+        "model": "exile_core:formed/void_anchor_live",
+        "when": [
+          "until:stroke_ready"
+        ],
+        "lit": true
+      }
+    ]
   },
   "upgrades": {
     "slots": 4,

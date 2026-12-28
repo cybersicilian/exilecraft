@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.pottery;
 
+import com.cybersicilian.exile_core.multiblock.form.Fittings;
 import com.cybersicilian.exile.rules.multiblock.form.FormLayout;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.multiblock.form.FormGameTest;
@@ -68,6 +69,17 @@ public final class KilnFormGameTest {
             h.assertTrue(master.definition().equals(KILN_3), "the kiln formed as " + master.definition() + ", not the largest that fits");
             h.assertTrue(KilnPanel.hatch(master).orElse(null) == kiln, "the formed kiln lost its kept hatch");
             h.assertTrue(FormedGlow.glows(master.definition()), "a formed kiln's bricks don't glow");
+
+            var stack = Fittings.port(master, "exhaust").orElseThrow();
+            var chimneyWall = net.minecraft.world.level.block.Blocks.BRICK_WALL.defaultBlockState();
+            level.setBlockAndUpdate(stack.at(), chimneyWall);
+            kiln.route(Fittings.fitted(master, "exhaust").orElseThrow());
+            h.assertTrue(kiln.exhaust(kiln.getBlockPos()).equals(stack.at().above()), "wrong exhaust cell");
+            level.setBlockAndUpdate(stack.at().above(), chimneyWall);
+            h.assertTrue(kiln.exhaust(kiln.getBlockPos()).equals(kiln.getBlockPos()), "blocked outlet leaked");
+            level.removeBlock(stack.at().above(), false);
+            level.removeBlock(stack.at(), false);
+            h.assertTrue(kiln.exhaust(kiln.getBlockPos()).equals(kiln.getBlockPos()), "removed outlet still routed");
 
             // the load through the hatch, which forming kept exactly as it was
             FormGameTest.useOn(level, h.absolutePos(hatchAt), p, new ItemStack(Items.SAND, 64));

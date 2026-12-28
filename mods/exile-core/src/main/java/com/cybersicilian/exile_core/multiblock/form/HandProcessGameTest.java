@@ -47,6 +47,20 @@ public final class HandProcessGameTest {
                     FormGameTest.useOn(level, stroke, player, pay);
                     h.assertTrue(pay.getCount() == job.cost() * 2, id + " consumed on hold");
                     MachineSettings.set(master, MachineSettings.RUN, 0);
+                    if (master.originals().size() > 128) {
+                        var client = new FormedMasterBlockEntity(at, master.getBlockState());
+                        client.loadAdditional(master.getUpdateTag(level.registryAccess()), level.registryAccess());
+                        h.assertTrue(client.originals().equals(master.originals()), id + " incomplete client frame");
+                        var gap = master.layout().interior().stream().filter(c -> c.key() == 'X').findFirst().orElseThrow();
+                        var pos = at.offset(gap.dx(), gap.dy(), gap.dz());
+                        level.setBlockAndUpdate(pos, net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
+                        try {
+                            FormGameTest.useOn(level, stroke, player, pay);
+                            h.assertTrue(pay.getCount() == job.cost() * 2, id + " charged with a blocked stroke");
+                        } finally {
+                            level.removeBlock(pos, false);
+                        }
+                    }
                     boolean riddle = id.getPath().equals("gravel_riddle");
                     if (riddle) h.assertFalse(credit.isDone(), "forming or refusing awarded work credit");
                     int before = job.result() instanceof HandProcess.Product p ? player.getInventory().countItem(p.item()) : 0;
@@ -64,7 +78,7 @@ public final class HandProcessGameTest {
                     FormGameTest.clear(h, frame);
                 }
             }
-            int expected = net.neoforged.fml.ModList.get().isLoaded("exile_frontier") ? 20 : 18;
+            int expected = net.neoforged.fml.ModList.get().isLoaded("exile_frontier") ? 24 : 20;
             h.assertTrue(checked >= expected, "missing hand processes, loaded " + checked);
             h.succeed();
         } finally {

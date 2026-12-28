@@ -35,6 +35,10 @@ final class FittingRenderer {
             if (eye.distanceToSqr(Vec3.atCenterOf(pos)) > 24 * 24 || !level.isLoaded(pos)) continue;
             var state = level.getBlockState(pos);
             if (!BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString().equals(badge.block())) continue;
+            // The lever, gate, cauldron and stack have their own moving or open faces.
+            switch (badge.role()) {
+                case "brake", "release", "gutter", "exhaust" -> { continue; }
+            }
             boolean pad = badge.role().equals("patient");
             boolean note = badge.role().equals("chime");
             boolean head = badge.role().equals("laser");

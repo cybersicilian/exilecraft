@@ -56,12 +56,13 @@ class ActMultiblocks(unittest.TestCase):
             self.assertGreaterEqual(count, minimum(act), act)
 
     def test_form_or_operation_in_own_act_including_every_size(self):
-        for act, _, key, data in frames():
+        for act, family, key, data in frames():
             tab = self.tabs[act]
             process = data["form"].get("process")
             event = "exile_core:worked_frame" if process else "exile_core:formed"
             goals = [node for node, pattern in targets(tab, self.advs, event)
-                     if pattern and pattern != "*" and fnmatch.fnmatchcase(key, pattern)]
+                     if pattern and pattern != "*" and (fnmatch.fnmatchcase(key, pattern)
+                         or process and fnmatch.fnmatchcase(family, pattern))]
             self.assertTrue(goals, (act, key, event))
             if process:
                 for node in goals:
@@ -70,11 +71,14 @@ class ActMultiblocks(unittest.TestCase):
                                         for c in self.advs[node]["criteria"].values()), key)
 
     def test_ingredients_and_purposes(self):
-        operations = set()
-        for act, _, key, data in frames():
+        operations = {}
+        parents = {key: data for _, _, key, data in frames()}
+        for act, family, key, data in frames():
             job = data["form"].get("process")
             for symbol, value in data["keys"].items():
                 options = value if isinstance(value, list) else [value]
+                if options == ["air"]:
+                    continue
                 rows = [self.ids.look("item", item) for item in options]
                 # Tags, fluids and technical blocks can be absent from the item ledger.
                 self.assertTrue(any(r is None or (r.change not in ("cut", "merge", "hide")
@@ -84,12 +88,22 @@ class ActMultiblocks(unittest.TestCase):
             self.assertNotEqual("output" in job, "effect" in job, key)
             result = job.get("output", job.get("effect"))
             operation = (job["input"], result)
-            self.assertNotIn(operation, operations, key)
-            operations.add(operation)
+            self.assertEqual(operations.setdefault(operation, family), family, key)
+            if family != key:
+                parent = parents[family]["form"]["process"]
+                self.assertEqual(parent["input"], job["input"])
+                self.assertEqual(parent.get("output", parent.get("effect")), result)
+                if "output" in job:
+                    self.assertEqual(parent["cost"] * job["count"], job["cost"] * parent["count"])
+                else:
+                    self.assertEqual(parent["cost"], job["cost"])
+                    self.assertLessEqual(job["seconds"], parent["seconds"] * 2)
             self.assertNotEqual(job["input"], result)
             self.assertGreater(min(job["cost"], job["recovery"], job.get("count", job.get("seconds"))), 0)
             for item in [*data["keys"].values(), job["input"], *([job["output"]] if "output" in job else [])]:
                 item = item[0] if isinstance(item, list) else item
+                if item == "air":
+                    continue
                 row = self.ids.look("item", item)
                 self.assertIsNotNone(row, (key, item))
                 self.assertNotIn(row.change, ("cut", "merge", "hide"), (key, item))
@@ -101,7 +115,7 @@ class ActMultiblocks(unittest.TestCase):
             if "process" not in data["form"]:
                 continue
             cells = {(x, y, z): c for y, layer in enumerate(data["layers"])
-                     for z, row in enumerate(layer) for x, c in enumerate(row) if c != " "}
+                     for z, row in enumerate(layer) for x, c in enumerate(row) if c != " " and data["keys"].get(c) != "air"}
             (plate,) = [p for p, c in cells.items() if c == data["controller"]]
             x, y, z = plate
             self.assertEqual(z, len(data["layers"][0]) - 1, key)
@@ -110,8 +124,9 @@ class ActMultiblocks(unittest.TestCase):
             while todo:
                 here = todo.pop()
                 if cells.pop(here, None):
-                    todo.extend(p for p in cells if sum(abs(a - b) for a, b in zip(p, here)) == 1)
-            self.assertFalse(cells, key)
+                    a, b, c = here
+                    todo.extend([(a+1,b,c),(a-1,b,c),(a,b+1,c),(a,b-1,c),(a,b,c+1),(a,b,c-1)])
+            self.assertEqual(0, len(cells), (key, next(iter(cells), None)))
 
 
 if __name__ == "__main__":

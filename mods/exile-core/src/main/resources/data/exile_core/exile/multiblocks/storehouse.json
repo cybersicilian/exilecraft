@@ -24,6 +24,7 @@
     "plan": { "controller": "exile_core:storehouse_controller" },
     "storehouse": {
       "interior_key": "I",
+      "order_bay": { "rack": "exile_core:storehouse_rack", "limit": 16 },
       "per_cell": 16,
       "per_cell_per_addon": { "rack": 2 }
     }

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.power.wind;
 
+import com.cybersicilian.exile_core.multiblock.form.Fittings;
 import com.cybersicilian.exile.rules.multiblock.form.FormLayout;
 import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeStats;
 import com.cybersicilian.exile_core.ExileCore;
@@ -125,6 +126,9 @@ public final class WindMill implements FormedBehaviour, MachinePanelSource {
         if (!s.hasProperty(BlockStateProperties.FACING) || s.getValue(BlockStateProperties.FACING) != front) return new Reading(0, 0, Halt.SHAFT, shaft);
         float wind = wind(level, shaft.relative(front).above());
         if (!MachineSettings.running(m)) return new Reading(0, wind, Halt.BRAKE, null);
+        var brake = Fittings.fitted(m, "brake").orElse(null);
+        if (brake != null && level.getBlockState(brake.at()).getOptionalValue(BlockStateProperties.POWERED).orElse(false))
+            return new Reading(0, wind, Halt.BRAKE, brake.at());
         if (wind <= 0) return new Reading(0, 0, Halt.SKY, shaft);
         BlockPos blocked = sweepBlocked(level, shaft, front);
         if (blocked != null) return new Reading(0, wind, Halt.SWEEP, blocked);
@@ -203,7 +207,8 @@ public final class WindMill implements FormedBehaviour, MachinePanelSource {
         if (r.halt() == null)
             return MachinePanel.State.of(MachinePanel.Kind.WORKING, Component.translatable(KEY + "why.turning", Math.round(r.rpm())));
         return switch (r.halt()) {
-            case BRAKE -> MachineSettings.stopped(m);
+            case BRAKE -> r.at() == null ? MachineSettings.stopped(m)
+                    : MachinePanel.State.of(MachinePanel.Kind.IDLE, why("brake")).pointing(r.at(), ItemStack.EMPTY);
             case FURLED -> MachinePanel.State.of(MachinePanel.Kind.IDLE, why("furled"));
             case SHAFT -> MachinePanel.State.of(MachinePanel.Kind.BLOCKED, why("shaft")).pointing(r.at(), ItemStack.EMPTY);
             case SKY -> MachinePanel.State.of(MachinePanel.Kind.BLOCKED, why("sky")).pointing(r.at(), ItemStack.EMPTY);

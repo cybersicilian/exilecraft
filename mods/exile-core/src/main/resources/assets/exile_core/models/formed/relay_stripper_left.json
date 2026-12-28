@@ -1,0 +1,22 @@
+{
+  "__comment": "The formed relay stripper's left: state on its body, in the body's space (FormLook.Dress). Written by tools/multiblocks/hand_models.py. Do not edit by hand.",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {"particle": "exile_core:formed/foundry/stock_j_505864", "t0": "exile_core:formed/foundry/stock_j_505864", "t1": "exile_core:formed/foundry/relay_stripper_enamel"},
+  "elements": [
+    {"from": [-11.0, -1.0, 17.5], "to": [-10.9844, 3.0, 22.5], "faces": {"west": {"uv": [3.0, 12.0, 8.0, 16], "texture": "#t0"}}},
+    {"from": [-2.0156, -1.0, 17.5], "to": [-2.0, 3.0, 22.5], "faces": {"east": {"uv": [3.0, 12.0, 8.0, 16], "texture": "#t0"}}},
+    {"from": [-10.0, 3.0, 18.5], "to": [-9.9844, 8.0, 21.5], "faces": {"west": {"uv": [4.0, 9.0, 7.0, 14.0], "texture": "#t1"}}},
+    {"from": [-7.0156, 3.0, 18.5], "to": [-7.0, 8.0, 21.5], "faces": {"east": {"uv": [4.0, 9.0, 7.0, 14.0], "texture": "#t1"}}},
+    {"from": [-11.0, -1.0, 17.5], "to": [-2.0, -0.9844, 22.5], "faces": {"down": {"uv": [5.0, 3.0, 14.0, 8.0], "texture": "#t0"}}},
+    {"from": [-11.0, 2.9844, 17.5], "to": [-2.0, 3.0, 18.5], "faces": {"up": {"uv": [5.0, 3.0, 14.0, 4.0], "texture": "#t0"}}},
+    {"from": [-11.0, 2.9844, 18.5], "to": [-10.0, 3.0, 21.5], "faces": {"up": {"uv": [5.0, 4.0, 6.0, 7.0], "texture": "#t0"}}},
+    {"from": [-7.0, 2.9844, 18.5], "to": [-2.0, 3.0, 21.5], "faces": {"up": {"uv": [9.0, 4.0, 14.0, 7.0], "texture": "#t0"}}},
+    {"from": [-11.0, 2.9844, 21.5], "to": [-2.0, 3.0, 22.5], "faces": {"up": {"uv": [5.0, 7.0, 14.0, 8.0], "texture": "#t0"}}},
+    {"from": [-10.0, 7.9844, 18.5], "to": [-7.0, 8.0, 21.5], "faces": {"up": {"uv": [6.0, 4.0, 9.0, 7.0], "texture": "#t1"}}},
+    {"from": [-11.0, -1.0, 17.5], "to": [-2.0, 3.0, 17.5156], "faces": {"north": {"uv": [5.0, 12.0, 14.0, 16], "texture": "#t0"}}},
+    {"from": [-11.0, -1.0, 22.4844], "to": [-2.0, 3.0, 22.5], "faces": {"south": {"uv": [5.0, 12.0, 14.0, 16], "texture": "#t0"}}},
+    {"from": [-10.0, 3.0, 18.5], "to": [-7.0, 8.0, 18.5156], "faces": {"north": {"uv": [6.0, 9.0, 9.0, 14.0], "texture": "#t1"}}},
+    {"from": [-10.0, 3.0, 21.4844], "to": [-7.0, 8.0, 21.5], "faces": {"south": {"uv": [6.0, 9.0, 9.0, 14.0], "texture": "#t1"}}}
+  ]
+}

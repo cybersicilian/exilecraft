@@ -48,25 +48,40 @@
     "mechanism": "flue",
     "model": "exile_core:formed/charge_retort",
     "body": {
-      "scale": 1.6667,
+      "scale": 1.5,
       "at": [
         8,
-        32,
-        -8
+        31,
+        -6.5
       ]
     },
     "signature": {
       "part": "fan",
       "model": "exile_core:formed/charge_retort_fan",
       "pivot": [
-        8,
-        24,
-        -8
+        -8,
+        37,
+        -11
       ],
-      "axis": "z",
+      "axis": "y",
       "motion": "spin",
       "scale": 1
-    }
+    },
+    "dress": [
+      {
+        "model": "exile_core:formed/charge_retort_plug",
+        "slide": "$pulse",
+        "axis": "y",
+        "step": 4
+      },
+      {
+        "model": "exile_core:formed/charge_retort_live",
+        "when": [
+          "until:stroke_ready"
+        ],
+        "lit": true
+      }
+    ]
   },
   "upgrades": {
     "slots": 4,

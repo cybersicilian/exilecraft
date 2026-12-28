@@ -283,7 +283,11 @@ final class MultiblocksPage {
         c.header(heading, x);
         FrameProjection.receipt(c, f);
         int y = c.top() + 20;
-        if (!custom(f)) y = c.wrap(selected.use, x, y, INK) + 4;
+        if (!custom(f)) {
+            var use = Component.translatableWithFallback(f.id().getNamespace() + ".multiblock.use." + f.id().getPath(),
+                    selected.use.getString());
+            y = c.wrap(use, x, y, INK) + 4;
+        }
         var match = FrameVariantSelection.find(selected.sizes, selected.mirrors, f, FrameGuide::id);
         if (match == null) {
             // A library refresh may have removed the row while its diagram was open.
@@ -376,7 +380,9 @@ final class MultiblocksPage {
         boolean edit = tools && custom(f), organize = edit && blueprints.canFile();
         int count = 1 + (active ? 1 : 0) + (tools ? 2 : 0) + (edit ? 1 : 0) + (organize ? 1 : 0) + (share ? 1 : 0);
         int slot = w() / count;
-        Component hint = custom(f) ? selected.use : tr(f.formed() ? "frames.strike" : "frames.controller");
+        Component hint = custom(f) ? selected.use : Component.translatableWithFallback(
+                f.id().getNamespace() + ".multiblock.finish." + f.id().getPath(),
+                tr(f.formed() ? "frames.strike" : "frames.controller").getString());
         c.hot().add(x, c.top(), w() - 24, 16, null, List.of(selected.name, hint));
         if (organize) {
             BlueprintInk.FOLDER.button(c, x, y, slot - 2, folders.open(), () -> {

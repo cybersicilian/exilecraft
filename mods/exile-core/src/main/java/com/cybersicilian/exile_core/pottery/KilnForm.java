@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.pottery;
 
+import com.cybersicilian.exile_core.multiblock.form.Fittings;
 import com.cybersicilian.exile.rules.pottery.KilnRules;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.fire.FuelTable;
@@ -105,6 +106,11 @@ public final class KilnForm implements FormedBehaviour, MachinePanelSource {
         if (Math.floorMod(machine.level().getGameTime() + machine.controllerPos().asLong(), CHECK_TICKS) != 0) return;
         KilnPanel.hatch(machine).ifPresent(kiln -> {
             kiln.damp(!MachineSettings.running(machine));
+            kiln.route(Fittings.fitted(machine, "exhaust").orElse(null));
+            var outlet = kiln.exhaust(kiln.getBlockPos());
+            if (kiln.lit() && !kiln.damped() && !outlet.equals(kiln.getBlockPos()) && machine.level() instanceof ServerLevel level)
+                level.sendParticles(net.minecraft.core.particles.ParticleTypes.CAMPFIRE_COSY_SMOKE,
+                        outlet.getX() + .5, outlet.getY() + .05, outlet.getZ() + .5, 2, .08, .1, .08, .012);
             CompoundTag data = machine.data();
             if (kiln.fired() == data.getBoolean(WAS_FIRED)) return;
             data.putBoolean(WAS_FIRED, kiln.fired());
@@ -115,7 +121,7 @@ public final class KilnForm implements FormedBehaviour, MachinePanelSource {
 
     @Override
     public void unforming(FormedMachine machine) {
-        KilnPanel.hatch(machine).ifPresent(kiln -> kiln.damp(false));   // unformed, the hatch fires by hand again
+        KilnPanel.hatch(machine).ifPresent(kiln -> { kiln.route(null); kiln.damp(false); });   // unformed, the hatch fires by hand again
     }
 
     // ---- Panel and plate (#2582; KilnPanel) ---------------------------------------------------------------------

@@ -1,0 +1,14 @@
+{
+  "__comment": "The formed void anchor's clasp: state on its body, in the body's space (FormLook.Dress). Written by tools/multiblocks/hand_models.py. Do not edit by hand.",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {"particle": "exile_core:formed/star/void_anchor_enamel", "t0": "exile_core:formed/star/void_anchor_enamel"},
+  "elements": [
+    {"from": [-3.6923, -2.4615, 0.9231], "to": [-3.6827, -0.9231, 12.0], "faces": {"west": {"uv": [0, 1.5, 16, 4.0], "texture": "#t0"}}},
+    {"from": [-1.8558, -2.4615, 0.9231], "to": [-1.8462, -0.9231, 12.0], "faces": {"east": {"uv": [0, 1.5, 16, 4.0], "texture": "#t0"}}},
+    {"from": [-3.6923, -2.4615, 0.9231], "to": [-1.8462, -2.4519, 12.0], "faces": {"down": {"uv": [5.0, 0, 8.0, 16], "texture": "#t0"}}},
+    {"from": [-3.6923, -0.9327, 0.9231], "to": [-1.8462, -0.9231, 12.0], "faces": {"up": {"uv": [5.0, 0, 8.0, 16], "texture": "#t0"}}},
+    {"from": [-3.6923, -2.4615, 0.9231], "to": [-1.8462, -0.9231, 0.9327], "faces": {"north": {"uv": [5.0, 1.5, 8.0, 4.0], "texture": "#t0"}}},
+    {"from": [-3.6923, -2.4615, 11.9904], "to": [-1.8462, -0.9231, 12.0], "faces": {"south": {"uv": [5.0, 1.5, 8.0, 4.0], "texture": "#t0"}}}
+  ]
+}

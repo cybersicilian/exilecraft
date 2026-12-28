@@ -202,7 +202,7 @@ public final class FormedMasterBlockEntity extends BlockEntity implements Formed
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
-        writeShared(tag);
+        writeShared(tag, false);
         if (ownData != null) tag.put("own", ownData.copy());
     }
 
@@ -216,7 +216,10 @@ public final class FormedMasterBlockEntity extends BlockEntity implements Formed
         originals.clear();
         for (Tag t : tag.getList("originals", Tag.TAG_COMPOUND)) {
             CompoundTag c = (CompoundTag) t;
-            originals.put(BlockPos.of(c.getLong("at")), FormedParts.readState(registries, c.getCompound("state")));
+            BlockState state = FormedParts.readState(registries, c.getCompound("state"));
+            if (c.contains("offsets", Tag.TAG_LONG_ARRAY)) {
+                for (long at : c.getLongArray("offsets")) originals.put(BlockPos.of(at), state);
+            } else originals.put(BlockPos.of(c.getLong("at")), state);
         }
         ownData = FormedParts.optional(tag, "own");
         data = tag.getCompound("data");
@@ -227,19 +230,31 @@ public final class FormedMasterBlockEntity extends BlockEntity implements Formed
     @Override
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
         CompoundTag tag = new CompoundTag();
-        writeShared(tag);
+        writeShared(tag, true);
         return tag;
     }
 
     @Override
     public Packet<ClientGamePacketListener> getUpdatePacket() { return ClientboundBlockEntityDataPacket.create(this); }
 
-    private void writeShared(CompoundTag tag) {
+    private void writeShared(CompoundTag tag, boolean network) {
         tag.putString("definition", definition.toString());
         tag.putInt("rotation", rotation);
         tag.putString("model", model);
         ListTag list = new ListTag();
-        originals.forEach((at, state) -> {
+        // Keep the save format stable. On the wire send each repeated block state
+        // just once, even when thousands of frame blocks share it.
+        if (network && originals.size() > 128) {
+            var groups = new LinkedHashMap<BlockState, it.unimi.dsi.fastutil.longs.LongArrayList>();
+            originals.forEach((at, state) -> groups.computeIfAbsent(state,
+                    key -> new it.unimi.dsi.fastutil.longs.LongArrayList()).add(at.asLong()));
+            groups.forEach((state, offsets) -> {
+                CompoundTag c = new CompoundTag();
+                c.putLongArray("offsets", offsets.toLongArray());
+                c.put("state", FormedParts.writeState(state));
+                list.add(c);
+            });
+        } else originals.forEach((at, state) -> {
             CompoundTag c = new CompoundTag();
             c.putLong("at", at.asLong());
             c.put("state", FormedParts.writeState(state));

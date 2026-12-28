@@ -58,11 +58,11 @@
     "mechanism": "press",
     "model": "exile_core:formed/starfire_temper",
     "body": {
-      "scale": 2.3334,
+      "scale": 2.0834,
       "at": [
         8,
-        40,
-        -16
+        36.75,
+        -13.5
       ]
     },
     "signature": {
@@ -70,14 +70,29 @@
       "model": "exile_core:formed/starfire_temper_ram",
       "pivot": [
         8,
-        24,
-        -8
+        32,
+        -18
       ],
       "axis": "y",
       "motion": "slide",
-      "swing": 4,
-      "scale": 1
-    }
+      "swing": 14,
+      "scale": 1.0417
+    },
+    "dress": [
+      {
+        "model": "exile_core:formed/starfire_temper_billet",
+        "slide": "$pulse",
+        "axis": "z",
+        "step": 8
+      },
+      {
+        "model": "exile_core:formed/starfire_temper_live",
+        "when": [
+          "until:stroke_ready"
+        ],
+        "lit": true
+      }
+    ]
   },
   "upgrades": {
     "slots": 4,

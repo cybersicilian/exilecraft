@@ -50,6 +50,17 @@ OWNED = ("model", "body", "signature", "dress")
 EPS = 1e-6
 
 
+# Keep pictorial tiles on deliberate faces only. Common frame members read by
+# material and section, even where a sheet used to repeat a full door every metre.
+STOCK = {
+    "hearth": {"timber_frame":"F", "rope_lashing":"T", "stone_footing":"B"},
+    "mill": {"copper_pipe":"P", "copper_corner":"J", "oak_frame_with_iron_strap":"F",
+             "brass_fitting":"T", "iron_strap_grid":"G", "banded_hoop":"B"},
+    "foundry": {"bolted_flange":"J", "cast_iron_panel":"B", "steel_plate":"F", "pipe_run":"P"},
+    "star": {"dark_ceramic":"B", "white_ceramic_panel":"F", "gilt_conduit":"T", "gilt_corner":"J"},
+}
+
+
 def era_of(act: int) -> str:
     return next(name for name, acts in ERAS if act in acts)
 
@@ -109,6 +120,7 @@ class Shape:
 
     def __init__(self):
         self.boxes: list[tuple] = []
+        self.tile = True  # Continuous materials may stretch across a long face without extra block seams.
         self.cubes: dict[tuple[int, int, int], dict] = {}
 
     def box(self, x0, y0, z0, x1, y1, z1, tex, rot=None, skip=()):
@@ -266,7 +278,7 @@ def model_json(shape: Shape, space: Space, era: str, comment: str, sheet: str = 
 
     elements = []
     for x0, y0, z0, x1, y1, z1, tex, rot, skip in shape.all_boxes():
-        whole = rot is not None   # a turned element is not cut
+        whole = rot is not None or not shape.tile
         xs, ys, zs = ([(x0, x1)] if whole else cuts(x0, x1)), ([(y0, y1)] if whole else cuts(y0, y1)), ([(z0, z1)] if whole else cuts(z0, z1))
         for ax, bx in xs:
             for ay, by in ys:
@@ -1066,6 +1078,13 @@ def build(p: Pattern, look: Look, res: Path):
         dress.append(entry)
     if dress:
         keys["dress"] = dress
+    if look.body.tile:
+        from stock_materials import stock, swatch
+        colours = stock(look.era)
+        for path, text in files.items():
+            for source, code in STOCK[look.era].items():
+                text = text.replace(f'/{source}"', f'/{swatch(code, colours[code])}"')
+            files[path] = text
     return files, keys
 
 

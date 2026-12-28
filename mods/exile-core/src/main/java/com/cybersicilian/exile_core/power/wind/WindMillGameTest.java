@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.power.wind;
 
+import com.cybersicilian.exile_core.multiblock.form.Fittings;
 import com.cybersicilian.exile.rules.multiblock.MultiblockPattern;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.multiblock.MultiblockTable;
@@ -57,6 +58,12 @@ public final class WindMillGameTest {
             return;
         }
         h.assertTrue(WindMill.shaft(master).filter(shaft::equals).isPresent(), "the formed mill lost its kept windshaft");
+        var brake = Fittings.port(master, "brake").orElseThrow();
+        level.setBlockAndUpdate(brake.at(), Blocks.LEVER.defaultBlockState()
+                .setValue(BlockStateProperties.HORIZONTAL_FACING, brake.face()).setValue(BlockStateProperties.POWERED, true));
+        h.assertTrue(WindMill.read(master).halt() == WindMill.Halt.BRAKE && WindMill.read(master).rpm() == 0,
+                "the lever failed to brake the shaft");
+        level.removeBlock(brake.at(), false);
         BlockPos blocker = shaft.relative(Direction.SOUTH).above(2);   // in the sails' disc, in front of the cap
 
         h.startSequence()

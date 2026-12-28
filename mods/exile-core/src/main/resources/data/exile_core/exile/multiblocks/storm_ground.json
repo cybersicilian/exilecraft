@@ -53,11 +53,11 @@
     "mechanism": "screen",
     "model": "exile_core:formed/storm_ground",
     "body": {
-      "scale": 2.3334,
+      "scale": 2.2084,
       "at": [
         8,
-        40,
-        -8
+        39.5,
+        -6
       ]
     },
     "signature": {
@@ -65,14 +65,29 @@
       "model": "exile_core:formed/storm_ground_sieve",
       "pivot": [
         8,
-        24,
-        -8
+        34,
+        -10
       ],
-      "axis": "x",
+      "axis": "y",
       "motion": "slide",
-      "swing": 2,
+      "swing": 9,
       "scale": 1
-    }
+    },
+    "dress": [
+      {
+        "model": "exile_core:formed/storm_ground_rod",
+        "slide": "$pulse",
+        "axis": "y",
+        "step": -7
+      },
+      {
+        "model": "exile_core:formed/storm_ground_live",
+        "when": [
+          "until:stroke_ready"
+        ],
+        "lit": true
+      }
+    ]
   },
   "upgrades": {
     "slots": 4,

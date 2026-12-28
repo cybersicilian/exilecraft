@@ -39,6 +39,20 @@ public final class StorehouseControllerBlock extends MultiblockControllerBlock {
     protected VoxelShape getBlockSupportShape(BlockState state, BlockGetter level, BlockPos pos) { return Shapes.block(); }
 
     @Override
+    protected net.minecraft.world.ItemInteractionResult useItemOn(net.minecraft.world.item.ItemStack sample,
+            BlockState state, Level level, BlockPos pos, Player player, net.minecraft.world.InteractionHand hand, BlockHitResult hit) {
+        if (!sample.isEmpty() && !player.isShiftKeyDown() && !player.isCreative()
+                && level.getBlockEntity(pos) instanceof StorehouseControllerBlockEntity desk
+                && state.getValue(FORMED) && desk.definition()
+                        .map(def -> StorehouseConfig.orderLimit(def, level.getBlockState(pos.above())) > 0).orElse(false)) {
+            if (level.isClientSide()) return net.minecraft.world.ItemInteractionResult.SUCCESS;
+            if (player instanceof net.minecraft.server.level.ServerPlayer sp && desk.order(sp, sample))
+                return net.minecraft.world.ItemInteractionResult.CONSUME;
+        }
+        return super.useItemOn(sample, state, level, pos, player, hand, hit);
+    }
+
+    @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!level.isClientSide() && level.getBlockEntity(pos) instanceof StorehouseControllerBlockEntity be) be.ring();
         return super.useWithoutItem(state, level, pos, player, hit);

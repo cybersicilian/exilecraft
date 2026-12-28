@@ -88,6 +88,26 @@ public final class FactoryPortBlockEntity extends BlockEntity {
         return other.getBlockEntity(twinPos) instanceof FactoryPortBlockEntity t && t.linkedTo(sl.dimension(), worldPosition) ? t : null;
     }
 
+    private long nextPulse;
+
+    /** One short outward trail per pair. Requests, failed transfers and unloaded twins stay quiet. */
+    private void pulse() {
+        if (!(level instanceof ServerLevel sl) || !sl.getServer().isSameThread() || sl.getGameTime() < nextPulse) return;
+        FactoryPortBlockEntity other = twin();
+        if (other == null) return;
+        trail(sl);
+        if (other.level instanceof ServerLevel far) other.trail(far);
+    }
+
+    private void trail(ServerLevel sl) {
+        nextPulse = sl.getGameTime() + 10;
+        var origin = net.minecraft.world.phys.Vec3.atCenterOf(worldPosition);
+        var direction = net.minecraft.world.phys.Vec3.atLowerCornerOf(face.getNormal());
+        var tip = origin.add(direction.scale(.55));
+        sl.sendParticles(net.minecraft.core.particles.ParticleTypes.ELECTRIC_SPARK,
+                tip.x, tip.y, tip.z, 0, direction.x, direction.y, direction.z, .065);
+    }
+
     /** The capability of whatever touches the twin on its far side, or null. */
     @Nullable
     private <T> T far(BlockCapability<T, Direction> cap) {
@@ -112,17 +132,17 @@ public final class FactoryPortBlockEntity extends BlockEntity {
 
     @Nullable
     IItemHandler items() {
-        return twinPos != null && role().items() ? new FactoryPortProxies.Items(() -> far(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK), puts(), takes()) : null;
+        return twinPos != null && role().items() ? new FactoryPortProxies.Items(() -> far(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK), puts(), takes(), this::pulse) : null;
     }
 
     @Nullable
     IFluidHandler fluids() {
-        return twinPos != null && role().fluids() ? new FactoryPortProxies.Fluids(() -> far(net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.BLOCK), puts(), takes()) : null;
+        return twinPos != null && role().fluids() ? new FactoryPortProxies.Fluids(() -> far(net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.BLOCK), puts(), takes(), this::pulse) : null;
     }
 
     @Nullable
     IEnergyStorage energy() {
-        return twinPos != null && role().power() ? new FactoryPortProxies.Energy(() -> far(net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage.BLOCK)) : null;
+        return twinPos != null && role().power() ? new FactoryPortProxies.Energy(() -> far(net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage.BLOCK), this::pulse) : null;
     }
 
     @Override

@@ -2,7 +2,7 @@
   "__comment": "The formed fish weir's basket, its signature part: authored about its pin and drawn at scale 1 (FormLook.Signature). Written by tools/multiblocks/formed_models.py. Do not edit by hand.",
   "render_type": "minecraft:cutout",
   "ambientocclusion": false,
-  "textures": {"particle": "exile_core:formed/hearth/wattle_and_daub_panel", "t0": "exile_core:formed/hearth/wattle_and_daub_panel", "t1": "exile_core:formed/hearth/rope_lashing"},
+  "textures": {"particle": "exile_core:formed/hearth/wattle_and_daub_panel", "t0": "exile_core:formed/hearth/wattle_and_daub_panel", "t1": "exile_core:formed/hearth/stock_t_e3b877"},
   "elements": [
     {"from": [2.0, 1.0, 2.0], "to": [14.0, 2.0, 14.0], "faces": {"north": {"uv": [2.0, 14.0, 14.0, 15.0], "texture": "#t0"}, "south": {"uv": [2.0, 14.0, 14.0, 15.0], "texture": "#t0"}, "west": {"uv": [2.0, 14.0, 14.0, 15.0], "texture": "#t0"}, "east": {"uv": [2.0, 14.0, 14.0, 15.0], "texture": "#t0"}, "down": {"uv": [2.0, 2.0, 14.0, 14.0], "texture": "#t0"}, "up": {"uv": [2.0, 2.0, 14.0, 14.0], "texture": "#t0"}}},
     {"from": [2.0, 2.0, 2.0], "to": [14.0, 10.0, 3.0], "faces": {"north": {"uv": [2.0, 6.0, 14.0, 14.0], "texture": "#t0"}, "south": {"uv": [2.0, 6.0, 14.0, 14.0], "texture": "#t0"}, "west": {"uv": [2.0, 6.0, 3.0, 14.0], "texture": "#t0"}, "east": {"uv": [2.0, 6.0, 3.0, 14.0], "texture": "#t0"}, "down": {"uv": [2.0, 2.0, 14.0, 3.0], "texture": "#t0"}, "up": {"uv": [2.0, 2.0, 14.0, 3.0], "texture": "#t0"}}},

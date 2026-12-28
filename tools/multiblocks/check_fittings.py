@@ -35,6 +35,31 @@ def sample(profiles):
         subprocess.run(['java', '-Xmx64m', '-cp', tmp, 'StrokeTrackCheck', *tracks], check=True)
 
 
+def catalogue():
+    """One review row per layout, including variants whose drives differ from the parent."""
+    profiles = read(DATA / "fittings/works.json")
+    services = {}
+    root = "mods/*/src/main/resources/data/*/exile/"
+    for path in ROOT.glob(root + "machine_services/*.json"):
+        rules = read(path)
+        for rule in rules["assemblies"].values():
+            for group in rule["groups"]:
+                for host in rules["groups"][group]:
+                    services.setdefault(host, set()).add(rule["kind"])
+    print("Family", "Layout", "W×D×H", "Drive", "Layers", "Fittings", "Services", sep="\t")
+    for path in sorted(ROOT.glob(root + "multiblocks/*.json")):
+        data = read(path)
+        form = data.get("form", {})
+        family = path.parents[2].name + ":" + form.get("group", path.stem)
+        layers = data["layers"]
+        size = (len(layers[0][0]), len(layers[0]), len(layers))
+        drive = form.get("signature", {}).get("part", "—")
+        parts = [layer["model"].split("/")[-1].removeprefix(path.stem + "_") for layer in form.get("dress", [])]
+        mounts = [a["role"] for a in profiles.get(family, {}).get("mounts", [])]
+        print(family, path.stem, "×".join(map(str, size)), drive, ", ".join(dict.fromkeys(parts)),
+              ", ".join(mounts or data.get("addons", {})), ", ".join(sorted(services[family])), sep="\t")
+
+
 def check():
     profiles = read(DATA / "fittings/works.json")
     used, count, roles, watched = set(), 0, Counter(), []
@@ -76,7 +101,7 @@ def check():
         if family == 'exile_core:gas_wash_plant':
             assert mounts['acid']['block'] == 'oritech:pump_block'
         roles.update(mounts.keys())
-        assert set(mounts) <= {'chime', 'dispatch', 'deliver', 'patient', 'laser', 'acid'}
+        assert set(mounts) <= {'chime', 'dispatch', 'deliver', 'patient', 'laser', 'acid', 'brake', 'release', 'gutter', 'exhaust'}
         expected = {}
         for turns in range(4):
             occupied = {rotate(pos, turns) for pos in cells}
@@ -107,7 +132,11 @@ def check():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--motion', action='store_true', help='also sample every animation with the Java renderer interpolator')
+    parser.add_argument('--catalogue', action='store_true', help='print a tab-separated layout and service inventory')
     args = parser.parse_args()
+    if args.catalogue:
+        catalogue()
+        raise SystemExit(0)
     check()
     if args.motion:
         sample(read(DATA / "fittings/works.json"))
