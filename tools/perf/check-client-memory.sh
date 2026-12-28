@@ -37,7 +37,7 @@ JAVA
 javac -proc:none --release 21 -sourcepath '' -cp "$cp" -d "$tmp/replay" \
     "$tmp"/{AzureLib,GeckoLibConstants}.java tools/perf/ReplayAzureCache.java
 javac -proc:none --release 21 -sourcepath '' -cp "$cp" -d "$tmp/current" \
-    "$core"/client/perf/{ExactFloats,PackedMeshes,DeferredHashMap,PackedLocations,SkySample}.java \
+    "$core"/client/perf/{ExactFloats,PackedMeshes,DeferredHashMap,ModelFile,PackedLocations,SkySample}.java \
     "$core"/mixin/compat/{celestech/CompactVertexMixin,celestech/CompactMeshMixin,species/CompactModelPrefixMixin}.java \
     "$core"/mixin/compat/{fancymenu/CompactPickerMixin,ferritecore/CompactEmptyPatchMixin}.java \
     "$core"/mixin/compat/{iris/CompactSkyMixin,quark/CompactTooltipMixin}.java \

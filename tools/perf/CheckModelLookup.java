@@ -1,0 +1,78 @@
+import com.cybersicilian.exile_core.client.perf.ModelFile;
+import com.cybersicilian.exile_core.client.perf.ModelFiles;
+import com.cybersicilian.exile_core.mixin.compat.modernfix.ResourceAccess;
+import java.io.*;
+import java.nio.file.*;
+import java.util.*;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.*;
+import net.minecraft.server.packs.resources.*;
+
+/** Verify overlay selection, collisions, exceptions and retained snapshot isolation. */
+public final class CheckModelLookup {
+    private static ResourceLocation id(String ns, String name) {
+        return ResourceLocation.fromNamespaceAndPath(ns, "models/" + name + ".json");
+    }
+
+    private static String read(Resource resource) throws Exception {
+        try (var in = resource.open()) {
+            return new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
+        }
+    }
+
+    private static void check(boolean condition) {
+        if (!condition) throw new AssertionError();
+    }
+
+    public static void main(String[] args) throws Exception {
+        boolean enabled = Boolean.parseBoolean(args[0]);
+        Path dir = Files.createTempDirectory(Path.of("."), "packs");
+        var manager = new FallbackResourceManager(PackType.CLIENT_RESOURCES, "n");
+        for (String label : List.of("a", "b")) {
+            Path root = dir.resolve(label);
+            manager.push(new PathPackResources(new PackLocationInfo(label, null, null, Optional.empty()), root));
+            Path models = Files.createDirectories(root.resolve("assets/n/models"));
+            Files.writeString(models.resolve("aan.json"), label);
+            Files.writeString(models.resolve("ac0.json"), label + "2");
+            Files.writeString(models.resolve("meta.json"), "metadata");
+            Files.writeString(models.resolve("meta.json.mcmeta"), "{}");
+        }
+        var source = new HashMap<>(manager.listResources("models", k -> k.getPath().endsWith(".json")));
+        var first = id("n", "aan");
+        var other = id("n", "ac0");
+        check(first.hashCode() == other.hashCode());
+        var selected = source.get(first).source();
+        check(selected.packId().equals("b"));
+        var stream = ((ResourceAccess) source.get(first)).exile$modelStream();
+        check((stream instanceof ModelFile) == enabled);
+        Path base = dir.resolve("b/assets/n");
+        for (int i = 0; i < 5000; i++) {
+            var key = id("n", "sub/" + i);
+            source.put(key, new Resource(selected, new ModelFile(base, key.getPath()), ResourceMetadata.EMPTY_SUPPLIER));
+        }
+        var custom = new Resource(selected, () -> new ByteArrayInputStream(new byte[]{42}));
+        var secondNs = id("other", "aan");
+        source.put(secondNs, custom);
+        var frozen = Map.copyOf(source);
+        var table = ModelFiles.compact(frozen);
+        check(table != frozen && table.size() == frozen.size());
+        check(Arrays.equals(table.keySet().toArray(), frozen.keySet().toArray()));
+        check(table.get(secondNs) == custom && table.get(id("n", "meta")) == frozen.get(id("n", "meta")));
+        check(table.get(first).source() == selected && read(table.get(first)).equals("b"));
+        check(read(table.get(other)).equals("b2") && table.get(id("unknown", "aan")) == null);
+        check(!table.containsKey(id("n", "missing")) && !table.containsKey("wrong"));
+        check(table.keySet().parallelStream().allMatch(k -> table.get(k).source() == selected));
+        try { table.keySet().remove(first); throw new AssertionError(); }
+        catch (UnsupportedOperationException expected) {}
+        Files.writeString(base.resolve(first.getPath()), "changed");
+        check(read(table.get(first)).equals("changed"));
+        Files.delete(base.resolve(first.getPath()));
+        try (var ignored = table.get(first).open()) { throw new AssertionError(); }
+        catch (NoSuchFileException expected) {}
+        var fresh = manager.listResources("models", k -> k.getPath().endsWith(".json"));
+        check(read(fresh.get(first)).equals("a") && table.get(first).source() == selected);
+        var small = Map.copyOf(fresh);
+        check(ModelFiles.compact(small) == small);
+        System.out.println("PASS overlay, collisions, metadata, concurrency, reload and deletion. modelPaths=" + enabled);
+    }
+}

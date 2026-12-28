@@ -1,9 +1,9 @@
 package com.cybersicilian.exile_core.mixin.perf;
 
+import com.cybersicilian.exile_core.client.perf.ModelFile;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import java.io.InputStream;
-import java.nio.file.Files;
 import java.nio.file.Path;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.PackResources;
@@ -32,6 +32,6 @@ abstract class CompactModelPathsMixin {
         if (!exile$paths || !path.startsWith("models/") || !path.endsWith(".json") || !listed.equals(root.resolve(path))) {
             return original;
         }
-        return () -> Files.newInputStream(root.resolve(path));
+        return new ModelFile(root, path);
     }
 }

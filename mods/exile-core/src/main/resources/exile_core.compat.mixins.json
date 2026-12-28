@@ -208,6 +208,8 @@
     "punchy.ToolTuningAccessor",
     "punchy.SpearChargeMixin",
     "punchy.CompactTuningMixin",
+    "modernfix.ModelIndexMixin",
+    "modernfix.ResourceAccess",
     "superbwarfare.ClientLanguageAccess",
     "superbwarfare.FallbackTextMixin",
     "carryon.CompactRegistryNamesMixin",
