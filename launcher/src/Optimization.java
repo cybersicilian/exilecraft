@@ -18,6 +18,7 @@ enum Optimization {
     DECO_FACES("decocraftFaces", "Furniture faces", "Share identical texture coordinates on matching furniture faces.", Rule.SHARED),
     DECO_QUADS("decocraftQuads", "Furniture geometry", "Pack finished furniture surfaces into smaller lists.", Rule.SHARED),
     FOLDERS("generatedFolders", "Generated resource folders", "Reuse folder lookups when Moonlight generates resources.", Rule.SHARED),
+    GEN_NAMES("generatedNames", "Generated file names", "Experimental. Keep fewer names after loading. Full listings can temporarily use more memory.", Rule.EXPERIMENTAL),
     VARIANTS("exactVariants", "Block model variants", "Reuse exact matches when loading block state models.", Rule.SHARED),
     REGISTRY("registryNames", "Registry names", "Reuse names during Carry On rule checks.", Rule.SHARED),
     PUNCHY("punchy", "Model exports", "Compress the backup copy of Punchy model data.", Rule.SHARED),
@@ -53,6 +54,10 @@ enum Optimization {
     LOCATIONS("locations", "Resource lists", "Store FancyMenu paths in a smaller lookup table.", Rule.COLD),
     TOOLTIPS("tooltips", "Item tooltips", "Reduce temporary data when inspecting items.", Rule.COLD),
     SKY("sky", "Sky rendering", "Reduce allocations while rendering the sky.", Rule.COLD),
+    INSTRUMENTS("instrumentScan", "Instrument checks", "Look for the whole instrument set in one pass through worn and carried items.", Rule.SHARED),
+    SCOPE_PROBE("scopeProbe", "Menu buttons", "Reuse lookups for buttons and sliders on the same menu layer.", Rule.SHARED),
+    FASTENERS("fastenerScan", "Fairy Lights", "Skip unrelated block entities when collecting light connections.", Rule.SHARED),
+    DIMENSION_NAME("dimensionName", "Season checks", "Reuse the dimension name when checking seasonal effects.", Rule.SHARED),
     AIR_SCAN("airScan", "Acoustic scanning", "Reuse search data during AmbientSounds checks.", Rule.SHARED),
     CONTACTS("particleContacts", "Particle collisions", "Use less temporary memory when Sable checks particles near ships.", Rule.SHARED),
     CULLING("culling", "Visibility checks", "Reuse checks for hidden entities.", Rule.SHARED),
@@ -152,7 +157,8 @@ enum Optimization {
             case DECO_FACES, DECO_QUADS -> DECO;
             case AIR_SCAN -> AMBIENCE;
             case SKY, SHADERS -> IRIS;
-            case LOCATIONS -> TITLE;
+            case LOCATIONS, SCOPE_PROBE -> TITLE;
+            case GEN_NAMES -> FOLDERS;
             default -> null;
         };
     }

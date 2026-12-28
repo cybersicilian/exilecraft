@@ -116,8 +116,30 @@ public final class Survey {
         return scanAll(player);
     }
 
+    private static final boolean SINGLE_PASS = Boolean.parseBoolean(
+            System.getProperty("exilecraft.optimize.instrumentScan", "true"));
+
+    private static final Instrument[] ALL = Instrument.values();
+
+    private static boolean collect(ItemStack stack, Set<Instrument> found) {
+        if (stack.isEmpty()) return false;
+        for (Instrument instrument : ALL) {
+            if (!found.contains(instrument) && INSTRUMENTS.get(instrument).test(stack)) found.add(instrument);
+        }
+        if (found.size() == INSTRUMENTS.size()) return true;
+        for (ItemStack part : Fused.partsOf(stack)) if (collect(part, found)) return true;
+        return false;
+    }
+
     private static Set<Instrument> scanAll(Player player) {
         Set<Instrument> out = EnumSet.noneOf(Instrument.class);
+        if (SINGLE_PASS && player.level().isClientSide()) {
+            // Stop only once every instrument is accounted for. This capturing predicate
+            // bypasses the stateless Curios query cache and sees only active worn slots.
+            Predicate<ItemStack> complete = stack -> collect(stack, out);
+            if (!player.getInventory().hasAnyMatching(complete)) worn.test(player, complete);
+            return out;
+        }
         for (Instrument i : Instrument.values()) if (scan(player, i)) out.add(i);
         return out;
     }
@@ -134,7 +156,7 @@ public final class Survey {
         long tick = player.level().getGameTime();
         if (player != clientFor.get() || tick != clientTick) {
             clientSet = java.util.Collections.unmodifiableSet(scanAll(player));
-            clientFor = new java.lang.ref.WeakReference<>(player);
+            if (clientFor.get() != player) clientFor = new java.lang.ref.WeakReference<>(player);
             clientTick = tick;
         }
         return clientSet;

@@ -50,6 +50,7 @@ Read `.exilecraft-optimizations.json` beside `.minecraft`. Schema 1 includes `ma
 | Shared | Furniture faces | `decocraftFaces` |
 | Shared | Furniture geometry | `decocraftQuads` |
 | Shared | Generated resource folders | `generatedFolders` |
+| Experimental, off | [Generated file names](mod-costs.md) | `generatedNames` |
 | Shared | Block model variants | `exactVariants` |
 | Shared | Registry names | `registryNames` |
 | Shared | Model exports | `punchy` |
@@ -79,6 +80,10 @@ Read `.exilecraft-optimizations.json` beside `.minecraft`. Schema 1 includes `ma
 | Cold | Resource lists | `locations` |
 | Cold | Item tooltips | `tooltips` |
 | Cold | Sky rendering | `sky` |
+| Shared | [Instrument checks](mod-costs.md) | `instrumentScan` |
+| Shared | [Menu buttons](mod-costs.md) | `scopeProbe` |
+| Shared | [Fairy Lights](mod-costs.md) | `fastenerScan` |
+| Shared | [Season checks](mod-costs.md) | `dimensionName` |
 | Shared | Acoustic scanning | `airScan` |
 | Shared | Particle collisions (Sable 2.0.6) | `particleContacts` |
 | Shared | Visibility checks | `culling` |

@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 08:00 MST, by codex-mcp-client: Compact cloud retirement 9cbee5749b (#3709). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 08:02 MST, by codex-mcp-client: Audited 448 mod archives and added four automatic client scan patches plus optional generated file names (#3709) Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**2026-12-28 · [448 mod checks](docs/mod-costs.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Auto covers instrument, light, season and menu lookups. Generated file names stays opt-in. The index shrank 12.78 MiB, but retaining a full listing cost 6.04 MiB more. Check both clients and 8 GB Windows play.
 
 **2026-12-28 · [Nightly .8](https://github.com/cybersicilian/exilecraft/issues/3750)** · h-d65612 owns build, delivery and isolated Tester runs. Waiting on new requests. Native memory controls [#3709](docs/native-pressure.md) landed at 46facad659. Streaming long sounds and smaller initial terrain buffers remain opt-in. .7 Compact exhausted 4 GiB in normal and flat integrated worlds. .7 Standard completed two visits with the game unfocused. Compare matched living visits before drawing conclusions.
 
@@ -355,6 +357,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-28 07:52 MST** · codex-mcp-client · `main` `eb9bc05`→`184766d` (5 commits) · `h-0ad2d9` — Nightly .8 Ritual Cairn (#3712) per Ian. Five layers, 25 rites, amethyst guides and direct channeling, storm rod, restrained hostile blood tap and v5 packets. Verified targeted javac, 10 station tests, pure rules and model/Ponder generators. **Next:** #3712. EXILE_GAMETEST_BATCHES=cairn_watch,heartblood_circle with Core. Verify paired clients, pre-update saves, wards and tap in play. Build and publication belong to h-d65612. **Decided:** Preserve legacy station, save keys and four chalices. Upgrade dormant masters on load. Sole release owner h-d65612 holds .8 for this change.
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-28 08:02 MST** · codex-mcp-client · `h-97e2a9` — Audited 448 mod archives and added four automatic client scan patches plus optional generated file names (#3709) **Next:** h-d65612 include Exile Core and launcher together in .8 and measure alive play, integrated and multiplayer.
 - **2026-12-28 08:00 MST** · codex-mcp-client · `h-4c126b` — Compact cloud retirement 9cbee5749b (#3709). **Next:** h-d65612 has SHA for Wilderness #3750.
 - **2026-12-28 07:58 MST** · codex-mcp-client · `h-739490` — Native pressure controls #3709 landed 46facad659. **Next:** h-d65612 to rebuild and verify both packaged profiles at #3750 cutoff.
 - **2026-12-28 07:56 MST** · codex-mcp-client · `h-dd0e38` — #3737 .8 borders in 4edb93427. **Next:** #3750 owner builds Wilderness + Legends, deploys Worker then exporter.

@@ -47,6 +47,10 @@ jvm=(java -Xmx640m -XX:+UseSerialGC -XX:ActiveProcessorCount=2 -ea -cp "$out:$cp
 "${jvm[@]}" CheckExactVariants
 "${jvm[@]}" CheckMaterialModels "$game"
 "${jvm[@]}" CheckGeneratedFolders "$game"
+# Each name representation gets its own process and a warm index before measuring.
+for packed in false true true false; do
+    "${jvm[@]}" -Xms512m -Xmx512m -XX:TieredStopAtLevel=1 CheckGeneratedFolders "$game" "$packed"
+done
 for mode in all handcrafted macaw all; do
     java -Xms384m -Xmx384m -XX:TieredStopAtLevel=1 -XX:+UseSerialGC -XX:ActiveProcessorCount=2 -ea \
         -cp "$out:$cp" CheckFolderOmissions "$game" "$mode"

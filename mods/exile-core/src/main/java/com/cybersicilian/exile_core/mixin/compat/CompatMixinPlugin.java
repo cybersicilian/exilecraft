@@ -143,6 +143,12 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.startsWith(FLYWHEEL)) return loaded("flywheel");
         if (mixinClassName.equals(SPECIES + "CompactModelPrefixMixin"))
             return optimize("modelPrefix", true) && loaded("species", "4.1");
+        if (mixinClassName.equals(FANCYMENU + "ScopeProbeMixin"))
+            return frameOption("scopeProbe") && loaded("fancymenu", "3.11.0");
+        if (mixinClassName.equals(SERENE_SEASONS + "DimensionNameMixin"))
+            return frameOption("dimensionName") && loaded("sereneseasons", "10.1.0.9");
+        if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.fairylights.FastenerScanMixin"))
+            return frameOption("fastenerScan") && loaded("fairylights", "8.0.16");
         if (mixinClassName.equals(FANCYMENU + "CompactPickerMixin"))
             return packColdAssets("locations") && loaded("fancymenu", "3.11.0");
         if (mixinClassName.equals(FERRITECORE + "PropertyLayoutMixin"))

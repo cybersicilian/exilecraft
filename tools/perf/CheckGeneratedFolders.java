@@ -38,7 +38,9 @@ public final class CheckGeneratedFolders extends ClassLoader {
     }
 
     static long heap() {
-        System.gc();
+        for (int i = 0; i < 4; i++) {
+            System.gc();
+        }
         return ManagementFactory.getMemoryMXBean().getHeapMemoryUsage().getUsed();
     }
 
@@ -101,8 +103,11 @@ public final class CheckGeneratedFolders extends ClassLoader {
         var resources = load(path);
         pinned = resources;
         long index = heap() - before;
+        long cpu = BEAN.getCurrentThreadCpuTime();
         pinned = List.of(resources, listing(resources));
-        System.out.printf("%s index %.2f MiB, with listing %.2f MiB%n", label, index / 1048576., (heap()-before)/1048576.);
+        long listingCpu = BEAN.getCurrentThreadCpuTime() - cpu;
+        System.out.printf("%s index %.2f MiB, with listing %.2f MiB, listing %.1f ms CPU%n",
+                label, index / 1048576., (heap()-before)/1048576., listingCpu / 1e6);
     }
 
     public static void main(String[] args) throws Exception {
@@ -112,8 +117,15 @@ public final class CheckGeneratedFolders extends ClassLoader {
         var path = Path.of(args[0], "dynamic-resource-pack-cache", "everycomp-dynamic_resources");
         var tiny = new ResourceLocationSearchTrie();
         assert GeneratedFolders.freeze(tiny) == tiny;
-        stock.compare(changed, path);
-        stock.retained(path, "original");
-        changed.retained(path, "compact index");
+        if (args.length == 1) {
+            System.setProperty("exilecraft.optimize.generatedNames", "true");
+            stock.compare(changed, path);
+            stock.retained(path, "original");
+            return;
+        }
+        boolean packed = Boolean.parseBoolean(args[1]);
+        System.setProperty("exilecraft.optimize.generatedNames", Boolean.toString(packed));
+        changed.retained(path, "warmup");
+        changed.retained(path, packed ? "packed names" : "shared folders");
     }
 }
