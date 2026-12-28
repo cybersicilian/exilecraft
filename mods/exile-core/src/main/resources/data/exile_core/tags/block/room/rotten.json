@@ -29,6 +29,30 @@
     {
       "id": "spawn:cracked_rotten_planks",
       "required": false
+    },
+    {
+      "id": "spawn:rotten_fence",
+      "required": false
+    },
+    {
+      "id": "spawn:rotten_fence_gate",
+      "required": false
+    },
+    {
+      "id": "spawn:rotten_trapdoor",
+      "required": false
+    },
+    {
+      "id": "goety:rotten_fence",
+      "required": false
+    },
+    {
+      "id": "goety:rotten_fence_gate",
+      "required": false
+    },
+    {
+      "id": "goety:rotten_trapdoor",
+      "required": false
     }
   ]
 }

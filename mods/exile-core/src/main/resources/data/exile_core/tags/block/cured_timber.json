@@ -1,0 +1,12 @@
+{
+  "values": [
+    "exile_core:cured_log",
+    "exile_core:cured_planks",
+    "exile_core:cured_stairs",
+    "exile_core:cured_slab",
+    "exile_core:cured_fence",
+    "exile_core:cured_fence_gate",
+    "exile_core:cured_door",
+    "exile_core:cured_trapdoor"
+  ]
+}

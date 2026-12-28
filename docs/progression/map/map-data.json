@@ -10165,7 +10165,7 @@
    "name": "Moss, cracks and rust on every block family",
    "pillar": "build",
    "act": 0,
-   "role": "Buildings age where they stand: stone beside moss or water grows moss, bricks beside heat crack, iron beside water rusts, in vanilla's blocks and in every modded block that has a mossy, cracked or rusty twin.",
+   "role": "Damp rooms grow moss on masonry, rust iron and age thatch. Outdoors, water and moss drive weathering. Heat cracks bricks. Each change uses an existing matching block.",
    "gap": "issue draft: copy block properties in target_self growths (slabs, stairs, walls, pillars); and #510 for rain-driven rust",
    "takes": [
     {
@@ -14682,7 +14682,7 @@
    "name": "Drying racks and banisters",
    "pillar": "survive",
    "act": 0,
-   "role": "The pack's one drying rack, in every wood from Act 0: meat to jerky, mud to clay, barked hides to leather and raw hides to rawhide strips, treated to tanned leather; banisters and hollow logs for every vanilla wood ride along.",
+   "role": "From Act 0 the rack turns meat into jerky, mud into clay, barked hides into leather, raw hides into rawhide strips and treated hides into tanned leather. A closed dry room also lets it cure timber that resists damp. Banisters and hollow logs come in every vanilla wood.",
    "gap": "",
    "takes": [
     {
@@ -33917,9 +33917,9 @@
    "mods": 271
   },
   "ledger": {
-   "rows": 27095,
+   "rows": 27103,
    "byChange": {
-    "keep": 13935,
+    "keep": 13943,
     "loot": 525,
     "cut": 5629,
     "hide": 2651,
@@ -34002,7 +34002,7 @@
     },
     "0": {
      "hide": 1166,
-     "keep": 4078,
+     "keep": 4086,
      "merge": 477,
      "loot": 53,
      "cut": 26,
@@ -34285,7 +34285,7 @@
     },
     "gear": {
      "1": 324,
-     "0": 346,
+     "0": 354,
      "4": 167,
      "8": 99,
      "6": 58,

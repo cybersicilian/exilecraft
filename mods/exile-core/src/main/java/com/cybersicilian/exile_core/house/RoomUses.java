@@ -68,7 +68,11 @@ public final class RoomUses {
     /** Whether using the block at {@code pos} washes the player: a sink, in a bathroom. */
     public static boolean washes(ServerPlayer p, BlockPos pos) {
         FurnitureSpec spec = FurnitureTable.INSTANCE.forBlock(p.level().getBlockState(pos));
-        return spec != null && "sink".equals(spec.category()) && BATHROOM.equals(typeAt(p));
+        if (spec == null || !"sink".equals(spec.category())) return false;
+        return switch (typeAt(p)) {
+            case BATHROOM, "bathhouse", "sauna" -> true;
+            default -> false;
+        };
     }
 
     /** Whether an animal eating now eats in a stable. */

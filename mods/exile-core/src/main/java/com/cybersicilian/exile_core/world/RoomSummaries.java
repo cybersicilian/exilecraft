@@ -1,7 +1,9 @@
 package com.cybersicilian.exile_core.world;
 
 import com.cybersicilian.exile.rules.BlockGrid;
+import com.cybersicilian.exile.rules.IndoorClimate;
 import com.cybersicilian.exile.rules.Pos;
+import com.cybersicilian.exile_core.food.campfire.SaltPanBlock;
 import com.cybersicilian.exile.rules.RoomClimate;
 import com.cybersicilian.exile.rules.RoomScan;
 import com.cybersicilian.exile.rules.RoomSummary;
@@ -95,13 +97,26 @@ public final class RoomSummaries {
 
         Details(RoomScan.Room room) { traits = new HashMap<>(RoomTraits.shape(room)); }
 
+        // A covered pan and its heat source can both be in the shell. Count each pan once.
+        void pan(Level level, BlockPos at, BlockState s) {
+            if (!(s.getBlock() instanceof SaltPanBlock)) return;
+            BlockState below = level.getBlockState(at.below());
+            if (!below.is(RoomClimates.HEAT)) return;
+            traits.merge(IndoorClimate.STOVE, 1, Integer::sum);
+            if (!RoomClimates.Tally.heats(below)) return;
+            traits.merge(IndoorClimate.HEATED, 1, Integer::sum);
+            if (s.getValue(SaltPanBlock.WATER) > 0) traits.merge(IndoorClimate.STEAM, 1, Integer::sum);
+        }
+
         void interior(Level level, BlockPos at, BlockState s) {
+            pan(level, at, s);
             lightSum += level.getBrightness(LightLayer.BLOCK, at);
             if ((s.hasBlockEntity() && !s.is(BlockTags.BEDS)) || s.is(WORK_BLOCKS)) work.add(BuiltInRegistries.BLOCK.getKey(s.getBlock()).toString());
             blockTraits(s, traits);
         }
 
-        void shell(BlockState w) {
+        void shell(Level level, BlockPos at, BlockState w) {
+            pan(level, at, w);
             if (!w.isAir()) materials.merge(BuiltInRegistries.BLOCK.getKey(w.getBlock()).getPath(), 1, Integer::sum);
             blockTraits(w, traits);
         }
@@ -150,7 +165,7 @@ public final class RoomSummaries {
                     BlockState w = level.getBlockState(n);
                     climate.shell(n, w);
                     if (w.is(Blocks.FARMLAND)) crops++;
-                    if (details != null) details.shell(w);
+                    if (details != null) details.shell(level, n, w);
                 }
             }
         }

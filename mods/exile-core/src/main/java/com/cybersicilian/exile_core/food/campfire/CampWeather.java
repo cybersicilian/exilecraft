@@ -28,13 +28,18 @@ public final class CampWeather {
 
     /** The weather at {@code pos}; a fire counts when it is lit and within {@code fireDepth} blocks below. */
     public static CampRules.Weather at(Level level, BlockPos pos, int fireDepth) {
+        return at(level, pos, fireDepth, null);
+    }
+
+    /** Use a freshly validated room reading for processes requiring enclosure. */
+    public static CampRules.Weather at(Level level, BlockPos pos, int fireDepth, RoomClimate.Reading reading) {
         boolean sky = openSky(level, pos);
         boolean wet = Sky.precipitating(level, pos);
         int open = 0;
         for (Direction d : Direction.Plane.HORIZONTAL) {
             if (level.getBlockState(pos.relative(d)).isAir()) open++;
         }
-        RoomClimate.Reading air = RoomClimates.nearby(level, pos, sky);
+        RoomClimate.Reading air = reading != null ? reading : RoomClimates.nearby(level, pos, sky);
         return new CampRules.Weather(sky, LocalSky.dayAt(level, pos), wet, open, fireBelow(level, pos, fireDepth), air.tempC(),
                 air.humidity());
     }

@@ -1,6 +1,11 @@
 package com.cybersicilian.exile_core.workshop;
 
 import com.cybersicilian.exile.rules.CampRules;
+import com.cybersicilian.exile.rules.IndoorClimate;
+import com.cybersicilian.exile.rules.RoomClimate;
+import com.cybersicilian.exile_core.house.RoomCards;
+import com.cybersicilian.exile_core.world.RoomClimates;
+import net.minecraft.world.item.Item;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Tell;
@@ -61,12 +66,19 @@ public final class DryingRacks {
     /** Recipe times read from the recipes' own codec, kept weakly per recipe (a reload makes new ones). */
     private static final Map<Recipe<?>, Integer> TIMES = Collections.synchronizedMap(new WeakHashMap<>());
 
+    private static final TagKey<Item> TIMBER = TagKey.create(Registries.ITEM,
+            ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "dry_room_goods"));
+    private static final TagKey<Item> EXCLUDED = TagKey.create(Registries.ITEM,
+            ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "uncurable_timber"));
+
     private DryingRacks() {}
+
+    public static boolean curing(ItemStack stack) { return stack.is(TIMBER) && !stack.is(EXCLUDED); }
 
     /** A rack as it stands: what hangs, its dry time of the whole, whether it is waterlogged, and its rate now. */
     public record Rack(BlockPos at, IItemHandler slot, ItemStack hung, int dried, int total, boolean wet, double rate,
                        boolean ready, CampRules.Weather weather) {
-        @Nullable public String pause() { return wet ? "wet" : rate == 0 ? "dry_air" : null; }
+        @Nullable public String pause() { return wet ? "wet" : rate != 0 ? null : curing(hung) ? "dry_room" : "dry_air"; }
 
         public boolean empty() { return hung.isEmpty(); }
 
@@ -84,7 +96,22 @@ public final class DryingRacks {
      * mixin adds exactly this to the rack's tick, so the board's figure and the rack's clock are one rule.
      */
     public static double rate(Level level, BlockPos pos, ItemStack stack) {
-        return CampRules.dryingRate(CampWeather.at(level, pos, FIRE_DEPTH), stack.is(Items.LEATHER));
+        return conditions(level, pos, stack, false).rate();
+    }
+
+    private record Conditions(CampRules.Weather weather, double rate) {}
+
+    /** The actual rack and its dial must agree, including immediately after the player opens the roof. */
+    private static Conditions conditions(Level level, BlockPos pos, ItemStack stack, boolean ready) {
+        if (curing(stack) && level instanceof ServerLevel server) {
+            var room = RoomCards.enclosedAt(server, pos);
+            var air = RoomClimate.read(room == null ? RoomClimate.Effects.NONE : room.climate(),
+                    RoomClimates.outdoor(level, pos), RoomClimates.sunNow(level, pos));
+            var weather = CampWeather.at(level, pos, FIRE_DEPTH, air);
+            return new Conditions(weather, IndoorClimate.cureRate(weather, room != null));
+        }
+        var weather = CampWeather.at(level, pos, FIRE_DEPTH);
+        return new Conditions(weather, CampRules.dryingRate(weather, stack.is(Items.LEATHER) && !ready));
     }
 
     /** The rate as the board and the slip write it: "×1.5". */
@@ -104,9 +131,9 @@ public final class DryingRacks {
         boolean wet = state.hasProperty(BlockStateProperties.WATERLOGGED) && state.getValue(BlockStateProperties.WATERLOGGED);
         ItemStack hung = slot.getStackInSlot(0);
         boolean ready = hung.is(Items.LEATHER) && !tag.getBoolean(FINISHING);
-        CampRules.Weather weather = CampWeather.at(level, pos, FIRE_DEPTH);
+        Conditions air = conditions(level, pos, hung, ready);
         return new Rack(pos.immutable(), slot, hung, tag.getInt("dry_time"), tag.getInt("total_dry_time"), wet,
-                CampRules.dryingRate(weather, hung.is(Items.LEATHER) && !ready), ready, weather);
+                air.rate(), ready, air.weather());
     }
 
     /** Whether what hangs on {@code r} is dry: a finished hide or a product with no further recipe. */

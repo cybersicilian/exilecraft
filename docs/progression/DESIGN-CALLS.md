@@ -17960,6 +17960,14 @@ then exercise the gestures, storage boundaries and second explorer in Survival.
 Verify these choices in Survival on the next requested build under #3705. Include a full
 notice board, a failed summon and two visitors with different knowledge.
 
+## Curing, sauna heat and steam (#3723) · 2026-12-27
+
+The [dry room](../rooms.md#curing-timber) makes a building material. One dark cured family keeps
+its resistance through the rack, saw, crafting grid, mine and rebuild cycle. Oil and wax remain the
+way to preserve a timber's original grain in place. The same heated pan can run a sauna. A bench
+makes the room legible, and refilling the pan lets the builder trade a dry cure for a steam bath.
+Use the pack's existing weathering pairs for damp masonry, rust and thatch. Leave cracks to heat.
+
 ## Damp cellars (#3720) · 2026-12-27
 
 Use the room panel's existing Damp band for both the cost of a wet cellar and its crop.

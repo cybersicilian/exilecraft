@@ -73,8 +73,8 @@ abstract class DryingRackWeatherMixin extends BlockEntity {
     @Inject(method = "updateDryingTime", at = @At("TAIL"))
     private void exile$weather(boolean active, CallbackInfo ci) {
         if (!active || level == null || level.isClientSide()) return;
-        // A weather change during the last second must not let a hide finish in wet air.
-        boolean lastStep = exile$finishing && exile$rate > 0
+        // A weather change during the last second must not let leather or timber finish in wet air.
+        boolean lastStep = (exile$finishing || DryingRacks.curing(stack)) && exile$rate > 0
                 && totalDryTime - dryTime <= com.cybersicilian.exile.rules.CampRules.MAX_RATE;
         if (lastStep || Double.isNaN(exile$rate) || Math.floorMod(level.getGameTime() + worldPosition.asLong(), 20L) == 0) {
             exile$rate = DryingRacks.rate(level, worldPosition, stack);
