@@ -3,7 +3,7 @@
   "mod": "exile_frontier",
   "act": 3,
   "title": "First Spark",
-  "description": "Make electricity and string it between buildings, store in drawers and vaults, cook by machine, write your own spells, and empty the Monument.",
+  "description": "Make electricity and string it between buildings, store in drawers and vaults, cook by machine, write your own spells, and hunt among the wrecks of the Ice Maze.",
   "icon": "minecraft:lightning_rod",
   "background": "exile_core:textures/gui/advancements/backgrounds/first_spark.png",
   "signature": {
@@ -305,7 +305,9 @@
       "required": false,
       "icon": "minecraft:wind_charge",
       "title": "Cumulonimbus",
-      "recipe_items": ["legendary_monsters:eye_of_air"],
+      "recipe_items": [
+        "legendary_monsters:eye_of_air"
+      ],
       "description": "Use an Eye of Air to find the Cloudy Temple on high peaks. In a 3×3 grid, center an ender pearl. Put a feather above and below it and a silver ingot on each side. Leave the corners empty.",
       "criteria": [
         {
@@ -424,8 +426,8 @@
       "required": false,
       "hidden": true,
       "icon": "minecraft:mossy_cobblestone",
-      "title": "Jungle Temple",
-      "description": "Find a mossy temple in the jungle and go down its stairs. Mind the traps.",
+      "title": "Overgrown Reliquary",
+      "description": "Search the Frontier jungles for an Overgrown Reliquary. Watch the dart holes and look for the mark above the levers.",
       "criteria": [
         {
           "kind": "raw",
@@ -437,13 +439,13 @@
                 "entity": "this",
                 "predicate": {
                   "location": {
-                    "structures": "betterjungletemples:jungle_temple"
+                    "structures": "#exile_core:jungle_temples"
                   }
                 }
               }
             ]
           },
-          "say": "Enter a jungle temple"
+          "say": "Enter an Overgrown Reliquary"
         }
       ]
     },
@@ -469,8 +471,8 @@
       ],
       "frame": "challenge",
       "icon": "minecraft:prismarine_shard",
-      "title": "The Monument",
-      "description": "Find an ocean monument and kill one of its Elder Guardians. Kills by friends within 48 blocks count.",
+      "title": "The Resonator",
+      "description": "Dive to a Drowned Resonator on the Hardlands sea floor and defeat an Elder Guardian. Kills by friends within 48 blocks count.",
       "criteria": [
         {
           "kind": "kill",
@@ -1972,6 +1974,96 @@
         }
       ]
     },
+    "frame_pulp_beater": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:bamboo",
+      "title": "Pulp Beater",
+      "description": "Hammer the frame shown in the plan. Beat bamboo into sheets for the first printer, even far from cane. Use 6 × Bamboo on the Pulp Beater to get 3 × Paper.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:worked_frame",
+          "match": "exile_core:pulp_beater",
+          "say": "Work the Pulp Beater"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:bronze_bricks",
+        "minecraft:oak_log",
+        "minecraft:bricks",
+        "minecraft:bamboo"
+      ]
+    },
+    "frame_glazing_lehr": {
+      "pillar": "build",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:glass_pane",
+      "title": "Glazing Lehr",
+      "description": "Hammer the frame shown in the plan. Recast spare window panes into whole blocks for greenhouse walls. Use 16 × Glass Pane on the Glazing Lehr to get 4 × Glass.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:worked_frame",
+          "match": "exile_core:glazing_lehr",
+          "say": "Work the Glazing Lehr"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:bronze_bricks",
+        "minecraft:glass",
+        "minecraft:bricks",
+        "minecraft:glass_pane"
+      ]
+    },
+    "frame_milking_parlour": {
+      "pillar": "survive",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:bucket",
+      "title": "Milking Parlour",
+      "description": "Pen dairy animals by the parlour. Leave empty containers in the rack for the kitchen’s milk supply. Assemble the plan and strike the frame with a hammer.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:formed",
+          "match": "exile_core:milking_parlour",
+          "say": "Form the Milking Parlour"
+        }
+      ],
+      "recipe_items": [
+        "minecraft:bucket"
+      ]
+    },
+    "frame_greenhouse": {
+      "pillar": "settle",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:glass",
+      "title": "Greenhouse",
+      "description": "Enclose the beds against frost and fill the cistern with plain water to irrigate dry farmland. Assemble the plan and strike the frame with a hammer.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:formed",
+          "match": "exile_core:greenhouse_*",
+          "say": "Form the Greenhouse"
+        }
+      ],
+      "recipe_items": [
+        "minecraft:glass"
+      ]
+    },
     "route_core": {
       "pillar": "fight",
       "required": true,
@@ -2341,12 +2433,12 @@
       "icon": "minecraft:prismarine_shard",
       "title": "Defeat an Elder Guardian or an Ice Maze creature",
       "frame": "challenge",
-      "description": "Hunt an Elder Guardian inside an ocean monument, or travel beyond the frozen ocean and kill a creature among the wrecks in the Ice Maze.",
+      "description": "Hunt a creature among the wrecks of the Ice Maze beyond the frozen ocean. An Elder Guardian also counts if you reach a Drowned Resonator in the Hardlands.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:first_spark/monument|exile_frontier:first_spark/frozen_sea",
-          "say": "Choose one: The Monument / The Ice Maze"
+          "say": "Choose one: The Resonator / The Ice Maze"
         }
       ],
       "parent": "route_cannon",
@@ -2390,96 +2482,6 @@
       "after": [
         "route_shrine",
         "route_monument"
-      ]
-    },
-    "frame_pulp_beater": {
-      "pillar": "make",
-      "required": false,
-      "after": [
-        "root"
-      ],
-      "icon": "minecraft:bamboo",
-      "title": "Pulp Beater",
-      "description": "Hammer the frame shown in the plan. Beat bamboo into sheets for the first printer, even far from cane. Use 6 × Bamboo on the Pulp Beater to get 3 × Paper.",
-      "criteria": [
-        {
-          "kind": "hint",
-          "trigger": "exile_core:worked_frame",
-          "match": "exile_core:pulp_beater",
-          "say": "Work the Pulp Beater"
-        }
-      ],
-      "recipe_items": [
-        "exile_core:bronze_bricks",
-        "minecraft:oak_log",
-        "minecraft:bricks",
-        "minecraft:bamboo"
-      ]
-    },
-    "frame_glazing_lehr": {
-      "pillar": "build",
-      "required": false,
-      "after": [
-        "root"
-      ],
-      "icon": "minecraft:glass_pane",
-      "title": "Glazing Lehr",
-      "description": "Hammer the frame shown in the plan. Recast spare window panes into whole blocks for greenhouse walls. Use 16 × Glass Pane on the Glazing Lehr to get 4 × Glass.",
-      "criteria": [
-        {
-          "kind": "hint",
-          "trigger": "exile_core:worked_frame",
-          "match": "exile_core:glazing_lehr",
-          "say": "Work the Glazing Lehr"
-        }
-      ],
-      "recipe_items": [
-        "exile_core:bronze_bricks",
-        "minecraft:glass",
-        "minecraft:bricks",
-        "minecraft:glass_pane"
-      ]
-    },
-    "frame_milking_parlour": {
-      "pillar": "survive",
-      "required": false,
-      "after": [
-        "root"
-      ],
-      "icon": "minecraft:bucket",
-      "title": "Milking Parlour",
-      "description": "Pen dairy animals by the parlour. Leave empty containers in the rack for the kitchen’s milk supply. Assemble the plan and strike the frame with a hammer.",
-      "criteria": [
-        {
-          "kind": "hint",
-          "trigger": "exile_core:formed",
-          "match": "exile_core:milking_parlour",
-          "say": "Form the Milking Parlour"
-        }
-      ],
-      "recipe_items": [
-        "minecraft:bucket"
-      ]
-    },
-    "frame_greenhouse": {
-      "pillar": "settle",
-      "required": false,
-      "after": [
-        "root"
-      ],
-      "icon": "minecraft:glass",
-      "title": "Greenhouse",
-      "description": "Enclose the beds against frost and fill the cistern with plain water to irrigate dry farmland. Assemble the plan and strike the frame with a hammer.",
-      "criteria": [
-        {
-          "kind": "hint",
-          "trigger": "exile_core:formed",
-          "match": "exile_core:greenhouse_*",
-          "say": "Form the Greenhouse"
-        }
-      ],
-      "recipe_items": [
-        "minecraft:glass"
       ]
     }
   }

@@ -101,6 +101,10 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.startsWith(VITAE)) return loaded("neovitae");
         if (mixinClassName.startsWith(BOTANIA)) return loaded("botania");
         if (mixinClassName.startsWith(WEATHERING)) return loaded("immersive_weathering");
+        if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.tconstruct.MaterialModelsMixin"))
+            return optimize("materialModels", false) && loaded("tconstruct", "1.21.1-3.12.1-v1.33-dev");
+        if (mixinClassName.equals(MOONLIGHT + "GeneratedFoldersMixin"))
+            return optimize("generatedFolders", true) && loaded("moonlight", "1.21.1-3.8.5");
         if (mixinClassName.startsWith(MOONLIGHT)) return loaded("moonlight");
         if (mixinClassName.equals(CELESTECH + "CompactMeshMixin"))
             return packColdAssets("meshes") && loaded("celestech", "0.601.2");

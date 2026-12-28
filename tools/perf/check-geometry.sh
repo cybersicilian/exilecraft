@@ -36,3 +36,4 @@ for mode in verify baseline candidate; do
     "${jvm[@]}" CheckMeshCache "$game" "$mode"
 done
 "${jvm[@]}" CheckMeshCache "$game" owners
+"${jvm[@]}" CheckMeshCache "$game" counts

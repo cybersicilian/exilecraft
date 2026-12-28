@@ -2048,7 +2048,7 @@
   "exile_core.ledger.balance": "Balance",
   "exile_core.ledger.balance_tip": "How evenly your meals cover the four nutrients.",
   "exile_core.ledger.variety": "Variety",
-  "exile_core.ledger.variety_tip": "Each different cooked dish in the last two days adds a little.",
+  "exile_core.ledger.variety_tip": "Try different dishes. Flavours of one dish share variety credit and count as repeats.",
   "exile_core.ledger.reckoning": "XP multiplier",
   "exile_core.ledger.meals": "Meals",
   "exile_core.ledger.meals_tip": "(0.5 + density) × balance × variety, over the last two days",

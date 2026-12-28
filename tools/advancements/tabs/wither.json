@@ -637,6 +637,9 @@
       "required": false,
       "frame": "task",
       "icon": "oritech:laser_mirror",
+      "exists": [
+        "oritech:laser_mirror"
+      ],
       "title": "Round the Corner, by Light",
       "description": "Place a Laser Mirror. Craft it from silver plates, clear glass and steel. Point its output face where you want the beam to go.",
       "criteria": [
@@ -655,7 +658,7 @@
       "frame": "task",
       "icon": "oritech:target_designator",
       "title": "Aimed",
-      "description": "The laser must be told where to fire. Click the target with a target designator, then the laser; it also links power poles.",
+      "description": "Use the designator on the target, then on the Laser Arm. Keep the path clear. The same tool links power poles.",
       "criteria": [
         {
           "kind": "have",

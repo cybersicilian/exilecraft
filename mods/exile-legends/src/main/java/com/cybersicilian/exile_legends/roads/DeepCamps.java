@@ -55,10 +55,10 @@ public final class DeepCamps extends SavedData {
     static final int SPACING = 256;
     /** How often a deep player's working is looked at for a camp: every ten seconds. */
     static final int CHECK_TICKS = 200;
-    /** The old workings a camp is kept in: vanilla's mineshafts and YUNG's (an absent tag matches nothing). */
-    static final List<TagKey<Structure>> WORKINGS = List.of(
-            TagKey.create(Registries.STRUCTURE, ResourceLocation.withDefaultNamespace("mineshaft")),
-            TagKey.create(Registries.STRUCTURE, ResourceLocation.fromNamespaceAndPath("bettermineshafts", "better_mineshafts")));
+    /** Shared with Underground and cave spider spawns, including mines in old saves. */
+    static final TagKey<Structure> WORKINGS = TagKey.create(Registries.STRUCTURE,
+            ResourceLocation.fromNamespaceAndPath("exile_core", "mine_workings"));
+    static final ResourceLocation OLD_WORKINGS = ResourceLocation.fromNamespaceAndPath("exile_wilderness", "old_workings");
 
     /** One thing sold or bought, priced in copper: sold for coins, or bought for them. */
     record Ware(String item, int count, long copper, boolean sells, String components) {
@@ -124,15 +124,21 @@ public final class DeepCamps extends SavedData {
         if (server.getTickCount() % CHECK_TICKS != 13) return;
         DeepCamps data = get(server);
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
-            if (p.isSpectator() || p.getBlockY() >= DEPTH || !(p.level() instanceof ServerLevel level)) continue;
+            if (p.isSpectator() || !(p.level() instanceof ServerLevel level)) continue;
             if (!inWorkings(level, p.blockPosition()) || data.near(level, p.blockPosition()).isPresent()) continue;
             spot(level, p.blockPosition()).ifPresent(at -> camp(level, at));
         }
     }
 
     static boolean inWorkings(ServerLevel level, BlockPos pos) {
-        for (TagKey<Structure> tag : WORKINGS) if (level.structureManager().getStructureWithPieceAt(pos, tag).isValid()) return true;
-        return false;
+        var start = level.structureManager().getStructureWithPieceAt(pos, WORKINGS);
+        if (!start.isValid()) return false;
+        // The replacement mine is surface-relative. Its floor is two blocks
+        // above the bottom of the piece. Never put a camp at the winch.
+        if (OLD_WORKINGS.equals(level.registryAccess().registryOrThrow(Registries.STRUCTURE).getKey(start.getStructure()))) {
+            return pos.getY() <= start.getBoundingBox().minY() + 6;
+        }
+        return pos.getY() < DEPTH;
     }
 
     /** The camp within {@link #SPACING} of a spot, if any. */

@@ -578,7 +578,7 @@
       "any": true,
       "icon": "minecraft:rail",
       "title": "Underground",
-      "description": "Find an old mineshaft or a monster dungeon and go in. Mineshafts run under most land; dungeons hide in the stone.",
+      "description": "Enter a monster dungeon or look for the timber winch of the Old Workings. The shaft leads down to four rail galleries.",
       "criteria": [
         {
           "kind": "raw",
@@ -590,13 +590,13 @@
                 "entity": "this",
                 "predicate": {
                   "location": {
-                    "structures": "#bettermineshafts:better_mineshafts"
+                    "structures": "#exile_core:mine_workings"
                   }
                 }
               }
             ]
           },
-          "say": "Enter a mineshaft"
+          "say": "Enter the Old Workings"
         },
         {
           "kind": "raw",
@@ -2203,13 +2203,97 @@
         }
       ]
     },
+    "frame_heartblood_circle": {
+      "pillar": "magic",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:heartblood_altar",
+      "title": "The First Pulse",
+      "description": "Center the Sacrificial Plinth on chiseled stone bricks. Add stone bricks on the sides and copper grates at the corners. Set empty pots on the grates. Hammer the base to awaken the plinth.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:formed",
+          "match": "exile_core:heartblood_circle",
+          "say": "Form the Sacrificial Plinth"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:heartblood_altar"
+      ]
+    },
+    "frame_kiln": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:bricks",
+      "title": "Built Kiln",
+      "description": "Fire pottery in a brick chamber. Leave the hatch accessible for loading and the firebox clear for fuel. Assemble the plan and strike the frame with a hammer.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:formed",
+          "match": "exile_core:kiln_*",
+          "say": "Form the Built Kiln"
+        }
+      ],
+      "recipe_items": [
+        "minecraft:bricks"
+      ]
+    },
+    "frame_bloomery": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:blast_furnace",
+      "title": "Bloomery",
+      "description": "Build a shaft above the hearth for iron. Feed the top and pump the bellows at the foot. Assemble the plan and strike the frame with a hammer.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:formed",
+          "match": "exile_core:bloomery_*",
+          "say": "Form the Bloomery"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:blast_furnace"
+      ]
+    },
+    "frame_spring_house": {
+      "pillar": "settle",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:rain_cistern",
+      "title": "Spring House",
+      "description": "Roof a rain cistern to supply the settlement between storms. Humid ground gives a steadier supply. Assemble the plan and strike the frame with a hammer.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:formed",
+          "match": "exile_core:spring_house",
+          "say": "Form the Spring House"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:rain_cistern"
+      ]
+    },
     "route_coke": {
       "pillar": "power",
       "required": true,
       "icon": "tfmg:coal_coke",
       "title": "Coal coke",
       "frame": "task",
-      "description": "Sneak and place up to four coal beside an unfired clay piece in a pit kiln. Fire the kiln and collect the coke. If you have cast iron, placing a coke oven also counts.",
+      "description": "Start with a pit kiln. Sneak-use up to four coal beside an unfired clay piece, fire the kiln and take the coke. If you already have cast iron, placing a coke oven also counts.",
       "criteria": [
         {
           "kind": "advancement",
@@ -2492,7 +2576,7 @@
       "icon": "minecraft:rail",
       "title": "Enter a mine or dungeon, or recover a pottery sherd",
       "frame": "task",
-      "description": "Explore a mineshaft or a dungeon. For a quieter route, make a brush from copper, a feather and a stick, then brush suspicious sand or gravel for a pottery sherd.",
+      "description": "Explore the Old Workings or a dungeon. For a quieter route, make a brush from copper, a feather and a stick, then brush suspicious sand or gravel for a pottery sherd.",
       "criteria": [
         {
           "kind": "advancement",
@@ -2578,7 +2662,7 @@
       "icon": "minecraft:amethyst_shard",
       "title": "Find an amethyst shard",
       "frame": "task",
-      "description": "Amethyst shards turn up in cold camp packs and in geodes underground. Keep one: the tuning fork that calls the Tolling Ring needs it.",
+      "description": "Save an amethyst shard from a camp pack or underground geode for the tuning fork that calls the Tolling Ring.",
       "criteria": [
         {
           "kind": "advancement",
@@ -2624,86 +2708,6 @@
       "parent": "route_fork",
       "after": [
         "route_arms"
-      ]
-    },
-    "frame_heartblood_circle": {
-      "pillar": "magic",
-      "required": false,
-      "after": ["root"],
-      "icon": "exile_core:heartblood_altar",
-      "title": "The First Pulse",
-      "description": "Center the Sacrificial Plinth on chiseled stone bricks. Add stone bricks on the sides and copper grates at the corners. Set empty pots on the grates. Hammer the base to awaken the plinth.",
-      "criteria": [
-        {
-          "kind": "hint",
-          "trigger": "exile_core:formed",
-          "match": "exile_core:heartblood_circle",
-          "say": "Form the Sacrificial Plinth"
-        }
-      ],
-      "recipe_items": ["exile_core:heartblood_altar"]
-    },
-    "frame_kiln": {
-      "pillar": "make",
-      "required": false,
-      "after": [
-        "root"
-      ],
-      "icon": "minecraft:bricks",
-      "title": "Built Kiln",
-      "description": "Fire pottery in a brick chamber. Leave the hatch accessible for loading and the firebox clear for fuel. Assemble the plan and strike the frame with a hammer.",
-      "criteria": [
-        {
-          "kind": "hint",
-          "trigger": "exile_core:formed",
-          "match": "exile_core:kiln_*",
-          "say": "Form the Built Kiln"
-        }
-      ],
-      "recipe_items": [
-        "minecraft:bricks"
-      ]
-    },
-    "frame_bloomery": {
-      "pillar": "make",
-      "required": false,
-      "after": [
-        "root"
-      ],
-      "icon": "exile_core:blast_furnace",
-      "title": "Bloomery",
-      "description": "Build a shaft above the hearth for iron. Feed the top and pump the bellows at the foot. Assemble the plan and strike the frame with a hammer.",
-      "criteria": [
-        {
-          "kind": "hint",
-          "trigger": "exile_core:formed",
-          "match": "exile_core:bloomery_*",
-          "say": "Form the Bloomery"
-        }
-      ],
-      "recipe_items": [
-        "exile_core:blast_furnace"
-      ]
-    },
-    "frame_spring_house": {
-      "pillar": "settle",
-      "required": false,
-      "after": [
-        "root"
-      ],
-      "icon": "exile_core:rain_cistern",
-      "title": "Spring House",
-      "description": "Roof a rain cistern to supply the settlement between storms. Humid ground gives a steadier supply. Assemble the plan and strike the frame with a hammer.",
-      "criteria": [
-        {
-          "kind": "hint",
-          "trigger": "exile_core:formed",
-          "match": "exile_core:spring_house",
-          "say": "Form the Spring House"
-        }
-      ],
-      "recipe_items": [
-        "exile_core:rain_cistern"
       ]
     }
   }

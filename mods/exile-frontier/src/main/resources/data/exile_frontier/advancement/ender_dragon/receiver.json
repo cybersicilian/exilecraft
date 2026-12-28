@@ -3,6 +3,10 @@
     {
       "type": "neoforge:mod_loaded",
       "modid": "oritech"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "oritech:laser_receiver"
     }
   ],
   "parent": "exile_frontier:ender_dragon/battery",

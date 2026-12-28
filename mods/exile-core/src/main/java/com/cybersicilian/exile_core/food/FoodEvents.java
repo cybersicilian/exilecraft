@@ -106,7 +106,8 @@ public final class FoodEvents {
 
         FoodState state = player.getData(ExileFood.STATE);
         double heartsBefore = state.varietyHearts();
-        if (state.recordEaten(food.id(), food.tier()) && state.varietyHearts() > heartsBefore) {
+        state.recordEaten(food.id(), food.tier());
+        if (state.varietyHearts() > heartsBefore) {
             // a new heart from variety: hearts rise off you and a warm chime (the heart itself appears in the bar)
             if (player.level() instanceof net.minecraft.server.level.ServerLevel sl) {
                 Cue.burst(sl, player.position().add(0, 1.6, 0), net.minecraft.sounds.SoundEvents.AMETHYST_BLOCK_RESONATE, 0.6f, 1.4f,
@@ -355,7 +356,7 @@ public final class FoodEvents {
         Food food = FoodStacks.food(result);
         if (food == null || food.tier() == FoodTier.RAW) return;
         if (ExileXp.of(player).starvedOfXp()) return;
-        boolean first = ExileXp.of(player).progress().first("cook:" + food.id()) > 1;
+        boolean first = FoodTable.INSTANCE.firstCook(ExileXp.of(player).progress(), food.id());
         double xp = Cuisine.cookingXp(null, food.tier(), ExileFood.CFG);
         ExileXp.award(player, com.cybersicilian.exile.rules.Skill.COOKING, xp * (first ? SkillRules.FIRST_MULTIPLIER : 1.0));
     }

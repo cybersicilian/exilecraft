@@ -64,11 +64,13 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-28 · [Generated content](docs/mod-overhead.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Both .8 clients share generated folders and select exact variants. All 149,450 generated files matched offline. Tinkers model caching stays opt-in. Verify old saves, reload and actual RAM on both profiles.
+
 **2026-12-27 · [Hardware rendering](docs/hardware-rendering.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · b1f59b9d0 and 6e9f88530 split graphics from RAM. Cloud SIMD and isolated Mac GL passed. Keep GPU flocks and timers opt-in. Check GPU hints on relaunch, real mips, shader fallback, paper and both .8 profiles on Windows.
 
 **2026-12-27 · Nightly .8 [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · [Owners](http://exo/office/o-940d12ed4967) · [6 GB goal](http://exo/#/orchestrator?t=t-e95a3a660d) · One recorder. Compare [.7](docs/client-allocations.md) with two living visits per profile on 8 GB Windows. Hold for [nine checks](docs/static-sprite-memory.md#nine-follow-ups-before-source-cutoff), [atlas opt-in and JFR](docs/atlas-rows.md) and [shared client](docs/shared-client-memory.md). Keep Compact at 4 GiB pending reload and rejoin. [Launcher Auto](docs/launcher-optimizations.md) passed simulated RAM and GPU changes on official and Prism. Atlas layout and Tinkers part-model caching are opt-in. [Decocraft](docs/mesh-memory.md#decocraft-furniture) saved 23 MiB fully used offline. Check first draws.
 
-Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{earlywindow, core, frontier, legends, wilderness} together. Exclude native diagnostics from timings. Verify [states and physics](docs/memory-budget.md), [text](docs/shared-text.md), [model files](docs/model-files.md), [archives](docs/compact-archives.md), [tints](docs/compact-memory.md), [Punchy and meshes](docs/mesh-memory.md), HUD, frames, uploads, scanner logout, overrides, F3+T, shaders, smoke, Ichor and NeoVitae.
+Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{earlywindow, compat, core, frontier, legends, wilderness} together. Exclude native diagnostics from timings. Verify [states and physics](docs/memory-budget.md), [text](docs/shared-text.md), [model files](docs/model-files.md), [archives](docs/compact-archives.md), [tints](docs/compact-memory.md), [Punchy and meshes](docs/mesh-memory.md), HUD, frames, uploads, scanner logout, overrides, F3+T, shaders, [ship smoke](docs/performance.md#sable-particle-contacts), Ichor and NeoVitae.
 
 **2026-12-27 · [Creation balance](docs/characters.md#boons-and-flaws) · [#3749](https://github.com/cybersicilian/exilecraft/issues/3749)** · 91 tests, javac and 204,951 race/flaw/immunity cases passed. Run [176 choices and 12 pairings](docs/creation-playtests.md) and three GameTests on matching builds.
 
@@ -370,11 +372,11 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-28 01:32 MST** · me · `h-ee59d9` — Prevent partial ammo slot writes from consuming entire refill stacks (#3741); coverage added but not compiled. **Next:** Compile and run full-pack disposable-world conservation tests for arrows and rounds, including hand action, plain source, slot settings and relog; do not recommend larger refills until verified.
 - **2026-12-28 01:15 MST** · codex-mcp-client · `h-a93810` — Reduced Sable particle allocations in both .8 clients (#3709). **Next:** Check overlapping ships.
 - **2026-12-28 00:31 MST** · codex-mcp-client · `h-5a6d8d` — Added Tinkers and Sable particle controls to .8 (#3709, 2fb4f4decd). **Next:** Verify actual Tinkers part rendering and Sable particle collisions, resource reload and two playable joins with the shared build.
 - **2026-12-28 00:11 MST** · codex-mcp-client · `h-b7babc` — Balanced creation combinations across combat, recovery, stealth and race costs (#3749). **Next:** Run the matched trials on paired builds (#3749).
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-27 23:37 MST** · codex-mcp-client · `h-10bafd` — Packed the private dynamic model index for .8 behind modelPaths (#3709), f7198b204 and b92fd08b93. **Next:** #3709 combined run should check generatedFolders overlap, F3+T, pack overrides, JEI, reload cost, in-world process memory and GC.
 <!-- /composite:deltas -->
 

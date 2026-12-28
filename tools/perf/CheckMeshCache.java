@@ -85,6 +85,8 @@ public final class CheckMeshCache {
         System.clearProperty("exilecraft.optimize.animationKeys");
         System.clearProperty("exilecraft.optimize.geometry");
         var b = call(factory, tree, factory.constructGeoModel(tree), manager, id);
+        assert !a.topLevelBones().isEmpty() && a.topLevelBones().size() == model.topLevelBones().size();
+        assert count(model.topLevelBones()) == 0;
         try (var pool = Executors.newFixedThreadPool(2)) {
             var one = pool.submit(() -> a.topLevelBones().getFirst());
             var two = pool.submit(() -> a.topLevelBones().getFirst());
@@ -92,6 +94,7 @@ public final class CheckMeshCache {
             assert one.get() == model.topLevelBones().getFirst();
         }
         var first = a.topLevelBones().removeFirst();
+        assert a.topLevelBones().size() == b.topLevelBones().size() - 1;
         a.topLevelBones().add(0, first);
         assert a.topLevelBones().getFirst() == first;
         System.out.println("PASS overrides, custom factory, opt-out, first use, mutation and independent reload");
@@ -159,12 +162,17 @@ public final class CheckMeshCache {
             assert controls && compared == 73556 && vertices == 1414472;
             return;
         }
+        if (mode.equals("counts")) {
+            for (var model : MODELS.values()) assert model.topLevelBones().size() >= 0;
+            System.out.printf("after counting %.2f MiB%n", (used() - start) / 1048576.);
+            return;
+        }
         if (mode.equals("owners")) {
             // Hold all models. Expand only one namespace between successive collections.
             for (String ns : List.of("superbwarfare", "celestech", "exile_frontier", "ntgl", "cgs", "oritech")) {
                 long startOwner = used();
                 MODELS.forEach((id, model) -> {
-                    if (id.getNamespace().equals(ns)) model.topLevelBones().size();
+                    if (id.getNamespace().equals(ns)) model.topLevelBones().iterator();
                 });
                 long growth = used() - startOwner;
                 System.out.printf("%s %d cubes, expanded by %.2f MiB%n", ns, CUBES.get(ns), growth / 1048576.);
@@ -178,7 +186,7 @@ public final class CheckMeshCache {
         for (int i = 0; i < ids.size(); i++) {
             var model = MODELS.get(ids.get(i));
             long t = System.nanoTime();
-            model.topLevelBones().size();
+            model.topLevelBones().iterator();
             long elapsed = System.nanoTime() - t;
             if (model.topLevelBones() instanceof PackedGeometry) times.add(elapsed);
             if (i + 1 == ids.size() / 4) partial = used();

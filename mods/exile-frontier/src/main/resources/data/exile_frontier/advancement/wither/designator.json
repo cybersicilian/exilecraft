@@ -5,7 +5,7 @@
       "modid": "oritech"
     }
   ],
-  "parent": "exile_frontier:wither/mirror",
+  "parent": "exile_frontier:wither/laser",
   "display": {
     "icon": {
       "id": "oritech:target_designator"
@@ -33,7 +33,7 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:wither/mirror"
+          "exile_frontier:wither/laser"
         ],
         "any": false
       }

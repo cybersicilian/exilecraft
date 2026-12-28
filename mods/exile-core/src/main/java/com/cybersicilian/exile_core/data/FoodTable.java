@@ -2,6 +2,8 @@ package com.cybersicilian.exile_core.data;
 
 import com.cybersicilian.exile.rules.Cuisine;
 import com.cybersicilian.exile.rules.Food;
+import com.cybersicilian.exile.rules.DishFamilies;
+import com.cybersicilian.exile.rules.Progress;
 import com.cybersicilian.exile.rules.FoodTier;
 import com.cybersicilian.exile.rules.Nutrients;
 import com.cybersicilian.exile.rules.Spoilage;
@@ -29,6 +31,7 @@ import net.minecraft.world.item.ItemStack;
  *   "tier": "cooked", "group": "bread", "poison": 0, "table_effect": "steady_hands", "minutes": 10 } }</pre>
  * {@code table_effect} names the work verb a dish carries (Skills and perks tab: dishes carry table effects; never a
  * skill boost) for {@code minutes} (10 when absent).
+ * Optional {@code variety} groups flavours for repeats, variety hearts and first-cook credit.
  * {@code group} gives the food tab's shelf life; {@code fresh_days}/{@code rot_days} override it, and the old
  * {@code spoil_days} means rotten at that day. A food with no row falls back to its vanilla nutrition x
  * {@link #FALLBACK_CALORIES_PER_POINT}, all carbs, with its tier from the {@code exile_core:food/<tier>} item tags,
@@ -43,20 +46,38 @@ public final class FoodTable extends SimpleJsonResourceReloadListener {
 
     private final Map<ResourceLocation, Entry> foods = new HashMap<>();
 
+    private DishFamilies families = new DishFamilies(Map.of());
+
+    public DishFamilies families() { return families; }
+    public String dishKey(String item) { return families.key(item); }
+
+    /** Check the original item keys too, so old cooking firsts survive a family merge. */
+    public boolean firstCook(Progress progress, String item) {
+        if (families.seen(item, id -> progress.seen("cook:" + id))) return false;
+        return progress.first("cook:" + item) > 1;
+    }
+
     private FoodTable() { super(new Gson(), "exile/foods"); }
 
     @Override
     protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager rm, ProfilerFiller profiler) {
         foods.clear();
+        Map<String, String> groups = new HashMap<>();
         files.forEach((file, json) -> {
             for (Map.Entry<String, JsonElement> e : json.getAsJsonObject().entrySet()) {
                 try {
-                    foods.put(ResourceLocation.parse(e.getKey()), parse(e.getKey(), e.getValue().getAsJsonObject()));
+                    JsonObject row = e.getValue().getAsJsonObject();
+                    String id = e.getKey();
+                    String group = row.has("variety") ? row.get("variety").getAsString().trim() : "";
+                    foods.put(ResourceLocation.parse(id), parse(id, row));
+                    if (group.isEmpty()) groups.remove(id);
+                    else groups.put(id, group);
                 } catch (RuntimeException ex) {
                     ExileCore.LOGGER.error("Bad food {} in {}: {}", e.getKey(), file, ex.getMessage());
                 }
             }
         });
+        families = new DishFamilies(groups);
         ExileCore.LOGGER.info("Exile Core: {} foods", foods.size());
     }
 

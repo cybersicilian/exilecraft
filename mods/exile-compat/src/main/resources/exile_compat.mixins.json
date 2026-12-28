@@ -103,6 +103,7 @@
     "zeta.SharedWrapperMixin"
   ],
   "client": [
+    "sable.ParticleContactsMixin",
     "benches.BenchModelsMixin",
     "weather2.LeafColorMixin",
     "moreculling.LazyCullShapesMixin",

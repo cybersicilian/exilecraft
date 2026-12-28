@@ -462,7 +462,7 @@
       "ref": "tolling_ring/brush"
      }
     ],
-    "description": "Explore a mineshaft or a dungeon. For a quieter route, make a brush from copper, a feather and a stick, then brush suspicious sand or gravel for a pottery sherd."
+    "description": "Explore the Old Workings or a dungeon. For a quieter route, make a brush from copper, a feather and a stick, then brush suspicious sand or gravel for a pottery sherd."
    },
    {
     "id": "arms",
@@ -1013,7 +1013,7 @@
       "ref": "first_spark/frozen_sea"
      }
     ],
-    "description": "Hunt an Elder Guardian inside an ocean monument, or travel beyond the frozen ocean and kill a creature among the wrecks in the Ice Maze."
+    "description": "Hunt a creature among the wrecks of the Ice Maze beyond the frozen ocean. An Elder Guardian also counts if you reach a Drowned Resonator in the Hardlands."
    },
    {
     "id": "shrine",
