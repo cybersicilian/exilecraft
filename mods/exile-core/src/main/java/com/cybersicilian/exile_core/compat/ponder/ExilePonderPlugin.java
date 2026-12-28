@@ -34,8 +34,7 @@ import net.neoforged.fml.ModList;
  * (Create ships it). Scenes come from assets/exile_core/ponder/scenes.json ({@link ProcessScene}), each tagged with its
  * process family, so Ponder's index groups them as the Ledger does. Two more files are written from data by
  * tools/diegetics: forms.json, every formed frame (data/exile_core/exile/multiblocks) built course by course and struck,
- * and rooms.json, every Commons room type walled in and furnished. A scene whose mod is missing, or an item that isn't
- * there, is left out.
+ * and rooms.json, every Commons room type walled in and furnished. A scene whose required mod is missing is left out; scenes with no registered item or block are reported.
  */
 public final class ExilePonderPlugin implements PonderPlugin {
     private static final List<String> PATHS = List.of("scenes", "forms", "rooms", "skills");
@@ -53,13 +52,12 @@ public final class ExilePonderPlugin implements PonderPlugin {
     /** Hold H on a block: its process's scene, or else the block's own (Create's machines have theirs). */
     private final class Scenes implements HowToKey.Watch {
         @Override
-        public boolean has(String process) { return sceneItem(process) != null; }
+        public boolean has(String process) { return sceneAnchor(process) != null; }
 
         @Override
         public boolean open(@Nullable String process, BlockState at) {
             if (process != null && openFirst(process)) return true;
-            ResourceLocation item = process == null ? null : sceneItem(process);
-            if (item == null) item = BuiltInRegistries.ITEM.getKey(at.getBlock().asItem());
+            ResourceLocation item = BuiltInRegistries.ITEM.getKey(at.getBlock().asItem());
             if (!PonderIndex.getSceneAccess().doScenesExistForId(item)) return false;
             ScreenOpener.transitionTo(PonderUI.of(new ItemStack(BuiltInRegistries.ITEM.get(item))));
             return true;
@@ -109,10 +107,10 @@ public final class ExilePonderPlugin implements PonderPlugin {
         }
 
         @Nullable
-        private ResourceLocation sceneItem(String process) {
+        private ResourceLocation sceneAnchor(String process) {
             for (ProcessScene s : scenes) {
-                ResourceLocation[] items = present(s.components());
-                if (s.process().equals(process) && items.length > 0) return items[0];
+                ResourceLocation[] anchors = anchors(s.components());
+                if (s.process().equals(process) && anchors.length > 0) return anchors[0];
             }
             return null;
         }
@@ -129,8 +127,10 @@ public final class ExilePonderPlugin implements PonderPlugin {
     @Override
     public void registerScenes(PonderSceneRegistrationHelper<ResourceLocation> helper) {
         for (ProcessScene s : scenes) {
-            ResourceLocation[] items = present(s.components());
-            if (items.length > 0) helper.forComponents(items).addStoryBoard(s.id(), s, tag(s.family()));
+            ResourceLocation[] anchors = anchors(s.components());
+            if (anchors.length > 0) helper.forComponents(anchors).addStoryBoard(s.id(), s, tag(s.family()));
+            else ExileCore.LOGGER.error("Ponder scene {} has no registered item or block entry point: {}",
+                    s.id(), s.components());
         }
     }
 
@@ -150,6 +150,13 @@ public final class ExilePonderPlugin implements PonderPlugin {
 
     private static ResourceLocation tag(String family) {
         return ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, family);
+    }
+
+    /** Prefer item anchors; block-only anchors allow direct opening without creating obtainable items. */
+    private static ResourceLocation[] anchors(List<ResourceLocation> components) {
+        ResourceLocation[] items = present(components);
+        if (items.length > 0) return items;
+        return components.stream().filter(BuiltInRegistries.BLOCK::containsKey).toArray(ResourceLocation[]::new);
     }
 
     private static ResourceLocation[] present(List<ResourceLocation> items) {

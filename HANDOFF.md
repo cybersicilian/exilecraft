@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-27 · #3727** · Ponder registers block-only scene anchors and logs scenes with no registered item or block. The pack client, physical key, Ledger and hint-journal paths still need verification; the generator check reports existing sawhorse and crucible mismatches. No Gradle build was run.
+
 **2026-12-27 · #3729** · [Room temperature](docs/rooms.md#freezing-and-thawing) freezes pools and changes snow, ice and cauldrons. 75 tests passed. No Gradle or game.
 
 **2026-12-27 · Checkout maintenance.** Retired 91 clean, integrated Exilecraft checkouts and retained all branches. The 209 remaining linked checkouts include 163 without exact integration and 26 Git locks. Keep local changes and outstanding test assignments intact. See h-4843f9.
