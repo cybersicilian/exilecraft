@@ -483,11 +483,53 @@ Use `-Dexilecraft.optimize.punchySnapshots=false` to disable just this sharing.
 The existing `punchy` option gates the whole tuning mixin, pinned to 3.2c. No changes
 to Punchy Moves, resource pack selection or geometry loading are required.
 
+## Furniture pages
+
+**Furniture pages** (`exilecraft.optimize.furniturePages`) extends **Furniture geometry**
+to Decocraft lists with 1,537–4,608 quads. In both profiles, these lists can use the
+same 85-byte layout as smaller models. The list splits into two or three balanced
+sections. Each holds at most 1,536 faces. One unsupported face anywhere leaves
+the entire original list intact. Disabling Furniture pages restores the previous
+1,536-face limit. Disabling Furniture geometry bypasses both sizes.
+
+Indexed reads open just the requested section. When all sections have been read,
+the renderer gets one flat list without further locking. Iteration and edits
+can also open the whole list. Joining preserves the original order and any
+previously returned objects, including changes to their vertex arrays.
+Unopened sections decode directly into the final list.
+
+Auto enables Furniture pages in Normal and Compact. Set
+`-Dexilecraft.optimize.furniturePages=false` to bypass it. The
+[bounded comparison](#comparing-the-options) on the managed .7 catalog
+uses one bake per variant with a simulated atlas. With all three experimental
+choices off, the measured heap above the warmed baseline after GC was as follows.
+
+| Stage | Normal off | Normal on | Compact off | Compact on |
+| --- | ---: | ---: | ---: | ---: |
+| Baked, MiB | 93.56 | 61.83 | 93.56 | 61.83 |
+| After 881 seeded opens, MiB | 121.57 | 95.26 | 121.57 | 95.27 |
+| Packed quads | 749,818 | 962,858 | 749,818 | 962,858 |
+
+Paging covered 99 more variants, replacing 213,040 eager quads with about
+4.93 MiB of compressed payload. The first 881 opens allocated 40.39 MiB on
+the calling thread with pages and 34.02 MiB without them. Of those opens,
+16 were large models. Restoring their full lists took up to 2.83 ms CPU in
+Normal and 1.58 ms in Compact. For the remaining 83 large models, p95 was
+0.40 ms and 0.39 ms respectively. With paging disabled those lists were
+already open. Timing varied on a busy machine. Measure actual first draws
+in furnished areas, including after reload and reconnect.
+
+The 140 MiB [streaming comparison](#cold-vertex-layout) matched all 964,046
+quads. The six bounded runs matched placement, metadata and ordered geometry.
+The replay releases models after the quarter sample. Savings disappear as
+lists open and overlap with the earlier large furniture trial. These figures
+do not establish a process RAM reduction or FPS improvement.
+
 ## Large furniture models
 
-**Large furniture models** (`exilecraft.optimize.furnitureColumns`) requires **Furniture
-geometry**. It is experimental and off on Auto in both profiles. The default layout
-below still stores 85 bytes per face before compression. This experiment splits the
+**Shared furniture surfaces** (`exilecraft.optimize.furnitureColumns`, previously
+**Large furniture models**) still requires **Furniture geometry**. This separate
+option remains experimental and off on Auto in both profiles. The experiment splits the
 same words into a normal and four XYZ triples, then eight UV words and a flag byte.
 Finishes can share equal compressed geometry through weak references. An exact match
 against the previous raw geometry in the same scratch buffer skips recompression.
@@ -495,9 +537,7 @@ Texture coordinates, sprite and flags stay with each page.
 
 Each bake or read checks out its scratch space exclusively. The collector can reclaim
 idle buffers. First use restores independent editable vertices and releases that page's
-compressed data. Lists from 1,537 to 4,608 quads can use two or three balanced pages.
-Indexed access opens just one page. Iterating or editing opens the whole list, keeping
-previously returned objects. Any unsupported vertex leaves the entire input unchanged.
+compressed data. Furniture pages controls the maximum supported list size for both layouts.
 
 ## Furniture rotations
 
@@ -520,16 +560,17 @@ Custom map types and resource-manager Reader loads keep their original index.
 ### Comparing the options
 
 Run `~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-furniture.sh "$GAME" --bounded`
-with Java 21 and the managed game directory. The 240 MiB test compares all three options
-off and on with the default geometry and face optimizations enabled. It measures after
+with Java 21 and the managed game directory. The 240 MiB test compares the earlier
+size limit, Furniture pages alone and Furniture pages with the three experimental
+options above. Geometry and face optimization stay enabled. It measures after
 collection before opening any furniture and again after 881 seeded opens. It then releases
 the variants as it checks every remaining face. The regular 640 MiB check retains them all.
 Both compare ordered attributes, model metadata, 16 block rotations and a state that
 changes on every face. The atlas is simulated. Test startup, animated seats, placement,
 first draws, reload and reconnect in both profiles before changing defaults.
 
-With the .7 catalog and the 85-byte default, the bounded test measured these heap
-increases in MiB over a warmed baseline. Both profiles had the same rounded values.
+Before Furniture pages, the bounded test measured these heap increases in MiB
+over a warmed baseline with the .7 catalog. Both profiles had the same rounded values.
 
 | Decocraft catalog | Default | All three options on |
 |---|---:|---:|
@@ -559,7 +600,9 @@ image exclusion stays on for both sides of the replay.
   The original sprite stays with the model. Counts, empty checks and side lookups do not
   expand the list. First element access restores the mutable list once and releases the
   compressed bytes. Reopening has no file I/O, atlas lookup or second bake. Custom quad
-  classes, nonstandard lighting or layouts, and lists outside 24–1,536 stay unchanged.
+  classes, nonstandard lighting or layouts and lists below 24 stay unchanged.
+  The upper limit was 1,536 in the original comparison below. See
+  [Furniture pages](#furniture-pages) for the current limit.
 
 Run `~/.local/bin/agent-check -- bash tools/perf/check-furniture.sh "$GAME"` under Java 21.
 The harness weaves both installed classes. Each fresh 640 MiB Serial GC JVM uses all 635

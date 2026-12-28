@@ -20,7 +20,7 @@ enum Optimization {
     DECO_QUADS("decocraftQuads", "Furniture geometry", "Pack finished furniture surfaces into smaller lists.", Rule.SHARED),
     FURNITURE_TRANSFORMS("furnitureTransforms", "Furniture rotations", "Experimental. Reuse rotation matrices while preparing furniture. Requires Furniture models.", Rule.EXPERIMENTAL),
     FURNITURE_INDEX("furnitureIndex", "Furniture parts", "Experimental. Share repeated names and IDs within furniture models. Requires Furniture models.", Rule.EXPERIMENTAL),
-    FURNITURE_COLUMNS("furnitureColumns", "Large furniture models", "Experimental. Use smaller tables for Decocraft surfaces and open large models in sections. Requires Furniture geometry.", Rule.EXPERIMENTAL),
+    FURNITURE_COLUMNS("furnitureColumns", "Shared furniture surfaces", "Experimental. Share identical compressed surfaces between Decocraft finishes. Requires Furniture geometry.", Rule.EXPERIMENTAL),
     ENTRY_RULES("entryRules", "Block registration rules", "Skip regular expression compilation for plain wood and leaf names in Every Compat.", Rule.SHARED),
     FOLDERS("generatedFolders", "Generated resource folders", "Reuse folder lookups when Moonlight generates resources.", Rule.SHARED),
     GEN_NAMES("generatedNames", "Generated file names", "Experimental. Keep fewer names after loading. Full listings can temporarily use more memory.", Rule.EXPERIMENTAL),
@@ -119,7 +119,8 @@ enum Optimization {
     UI("immersiveUi", "Immersive UI", "Animate inventory interactions.", Rule.FEATURE),
     TRAINS("trains", "Train perspective", "Move the camera with Create trains.", Rule.FEATURE),
     LOAD("seamless", "Seamless loading", "Keep the last scene visible during transitions.", Rule.FEATURE),
-    ATTACHMENT_NAMES("attachmentNames", "Weapon attachments", "Reuse common part names when drawing Superb Warfare weapons.", Rule.SHARED);
+    ATTACHMENT_NAMES("attachmentNames", "Weapon attachments", "Reuse common part names when drawing Superb Warfare weapons.", Rule.SHARED),
+    FURNITURE_PAGES("furniturePages", "Furniture pages", "Pack large Decocraft models in sections. Saves memory until first draw. Requires Furniture geometry.", Rule.SHARED);
 
     enum Rule { SHARED, COLD, COMPACT, EXPERIMENTAL, FEATURE }
     enum Choice { AUTO, ON, OFF }
@@ -177,7 +178,7 @@ enum Optimization {
             case DECO_FACES, DECO_QUADS -> DECO;
             case VOLTAIC_BATCHES -> VOLTAIC_TURNS;
             case AIR_SCAN -> AMBIENCE;
-            case FURNITURE_COLUMNS -> DECO_QUADS;
+            case FURNITURE_COLUMNS, FURNITURE_PAGES -> DECO_QUADS;
             case FURNITURE_INDEX, FURNITURE_TRANSFORMS -> DECO;
             case SKY, SHADERS -> IRIS;
             case LOCATIONS, SCOPE_PROBE -> TITLE;

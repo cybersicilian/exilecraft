@@ -57,7 +57,9 @@ public final class PackedQuads extends ForwardingList<BakedQuad> implements Rand
     public static List<BakedQuad> pack(List<BakedQuad> source) {
         boolean columns = Boolean.getBoolean("exilecraft.optimize.furnitureColumns");
         if (source == null || source.getClass() != ArrayList.class || source.size() < 24
-                || source.size() > (columns ? 3 * PAGE : PAGE)) return source;
+                || source.size() > 3 * PAGE) return source;
+        if (source.size() > PAGE && !Boolean.parseBoolean(
+                System.getProperty("exilecraft.optimize.furniturePages", "true"))) return source;
         var first = source.getFirst();
         if (first == null || first.getClass() != BakedQuad.class || first.getSprite() == null) return source;
         var sprite = first.getSprite();
@@ -72,10 +74,10 @@ public final class PackedQuads extends ForwardingList<BakedQuad> implements Rand
         int width = Math.ceilDiv(n, pages.length);
         for (int i = 0; i < pages.length; i++) {
             int offset = width * i;
-            pages[i] = page(source, sprite, offset, Math.min(width, n - offset), true);
+            pages[i] = page(source, sprite, offset, Math.min(width, n - offset), columns);
             if (pages[i] == null) return source;
         }
-        return new PackedQuads(sprite, n, null, true, pages);
+        return new PackedQuads(sprite, n, null, columns, pages);
     }
 
     // Retain at most one idle pair, reclaimable at the next collection. Each
@@ -174,7 +176,16 @@ public final class PackedQuads extends ForwardingList<BakedQuad> implements Rand
             if (pages == null) return open().get(index);
             java.util.Objects.checkIndex(index, count);
             int width = pages[0].count;
-            return pages[index / width].get(index % width);
+            var page = pages[index / width];
+            var opened = page.live;
+            if (opened != null) return opened.get(index % width);
+            var result = page.get(index % width);
+            // Indexed renderers can traverse the entire list without ever asking
+            // for an iterator. Join when the last page opens so subsequent
+            // draws use the same lock-free list as a single-page model.
+            for (var part : pages) if (part.live == null) return result;
+            open();
+            return result;
         }
     }
 
@@ -192,13 +203,27 @@ public final class PackedQuads extends ForwardingList<BakedQuad> implements Rand
 
     private synchronized List<BakedQuad> open() {
         if (live != null) return live;
+        var result = new ArrayList<BakedQuad>(count);
         if (pages != null) {
-            var joined = new ArrayList<BakedQuad>(count);
-            for (var page : pages) joined.addAll(page.delegate());
+            // Child pages never escape this list. Under the parent lock, decode
+            // unopened pages straight into the final array. Keep the objects
+            // already returned by get(), including any edits to their vertices.
+            for (var page : pages) {
+                var opened = page.live;
+                if (opened == null) page.appendTo(result);
+                else result.addAll(opened);
+            }
             pages = null;
-            live = joined;
-            return joined;
+        } else {
+            appendTo(result);
+            geometry = null;
+            packed = null;
         }
+        live = result;
+        return result;
+    }
+
+    private void appendTo(ArrayList<BakedQuad> result) {
         var codec = LZ4Factory.safeInstance().safeDecompressor();
         int boundary = columns ? BODY * count : 0;
         int length = STRIDE * count;
@@ -210,7 +235,7 @@ public final class PackedQuads extends ForwardingList<BakedQuad> implements Rand
                 throw new IllegalStateException("Truncated furniture geometry");
             if (codec.decompress(packed, 0, packed.length, bytes, boundary, length - boundary) != length - boundary)
                 throw new IllegalStateException("Truncated furniture page");
-            return unpack(ByteBuffer.wrap(bytes, 0, length));
+            unpack(ByteBuffer.wrap(bytes, 0, length), result);
         } finally {
             READ.compareAndSet(null, new WeakReference<>(bytes));
         }
@@ -220,9 +245,8 @@ public final class PackedQuads extends ForwardingList<BakedQuad> implements Rand
     // encountered since the last collection. No render thread or atlas references.
     private static final AtomicReference<WeakReference<byte[]>> READ = new AtomicReference<>();
 
-    private List<BakedQuad> unpack(ByteBuffer data) {
+    private void unpack(ByteBuffer data, ArrayList<BakedQuad> result) {
         data.order(ByteOrder.nativeOrder());
-        var result = new ArrayList<BakedQuad>(count);
         int step = count * Integer.BYTES;
         int positionStep = (columns ? 3 : 5) * step;
         int uvStep = (columns ? 2 : 5) * step;
@@ -244,9 +268,5 @@ public final class PackedQuads extends ForwardingList<BakedQuad> implements Rand
             }
             result.add(new BakedQuad(vertices, -1, DIRECTIONS[flags & 7], sprite, (flags & 8) != 0));
         }
-        geometry = null;
-        packed = null;
-        live = result;
-        return result;
     }
 }

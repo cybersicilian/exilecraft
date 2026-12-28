@@ -173,6 +173,10 @@ public final class CheckFurniture {
         System.out.printf("models=%d cubes=%d faces=%d distinct=%d%n", models.size(), cubes, count, seen.size());
     }
 
+    private static boolean pagesEnabled() {
+        return Boolean.parseBoolean(System.getProperty("exilecraft.optimize.furniturePages", "true"));
+    }
+
     private static void bake(List<Variant> entries, boolean enabled) {
         long packed = 0, total = 0;
         for (var entry : entries) {
@@ -186,7 +190,7 @@ public final class CheckFurniture {
             if (list instanceof PackedQuads) packed += list.size();
         }
         assert total == 964046 && (packed != 0) == enabled;
-        if (enabled) assert packed == (Boolean.getBoolean("exilecraft.optimize.furnitureColumns") ? 962858 : 749818) : packed;
+        if (enabled) assert packed == (pagesEnabled() ? 962858 : 749818) : packed;
         System.out.printf("variants=%d quads=%d packed=%d%n", entries.size(), total, packed);
 
     }
@@ -449,7 +453,7 @@ public final class CheckFurniture {
                 faces.add(new BakedQuad(words, -1, Direction.values()[i % 6], sprite, i % 3 == 0));
             }
             var result = PackedQuads.pack(faces);
-            if (n < 24 || n > (Boolean.getBoolean("exilecraft.optimize.furnitureColumns") ? 4608 : 1536)) {
+            if (n < 24 || n > (pagesEnabled() ? 4608 : 1536)) {
                 assert result == faces;
                 continue;
             }
@@ -475,10 +479,23 @@ public final class CheckFurniture {
             list.set(0, bad);
             assert PackedQuads.pack(list) == list;
         }
-        boolean columns = Boolean.getBoolean("exilecraft.optimize.furnitureColumns");
-        var tooBig = new ArrayList<>(Collections.nCopies(columns ? 4609 : 1537, list.get(1)));
+        String option = "exilecraft.optimize.furniturePages";
+        String saved = System.getProperty(option);
+        try {
+            var large = new ArrayList<>(Collections.nCopies(1537, list.get(1)));
+            System.clearProperty(option);
+            var pending = PackedQuads.pack(large);
+            assert pending instanceof PackedQuads;
+            System.setProperty(option, "false");
+            assert PackedQuads.pack(large) == large;
+            assert Arrays.equals(pending.getLast().getVertices(), large.getLast().getVertices());
+        } finally {
+            if (saved == null) System.clearProperty(option);
+            else System.setProperty(option, saved);
+        }
+        var tooBig = new ArrayList<>(Collections.nCopies(pagesEnabled() ? 4609 : 1537, list.get(1)));
         assert PackedQuads.pack(tooBig) == tooBig;
-        if (columns) for (int size : new int[]{1536, 1537, 3072, 3073, 4608}) {
+        if (pagesEnabled()) for (int size : new int[]{1536, 1537, 3072, 3073, 4608}) {
             var medium = new ArrayList<BakedQuad>();
             for (int i = 0; i < size; i++) {
                 var words = new int[32];
@@ -492,6 +509,14 @@ public final class CheckFurniture {
             }
             var result = PackedQuads.pack(medium);
             assert result instanceof PackedQuads && result.size() == size;
+            // Iteration before any indexed read decodes every page directly.
+            var iterated = PackedQuads.pack(medium);
+            int seen = 0;
+            for (var quad : iterated) {
+                assert quad == iterated.get(seen);
+                assert Arrays.equals(quad.getVertices(), medium.get(seen++).getVertices());
+            }
+            assert seen == size;
             var last = result.getLast();
             if (size > 1536) {
                 var field = PackedQuads.class.getDeclaredField("pages");
@@ -503,6 +528,17 @@ public final class CheckFurniture {
                 assert live.get(pages[0]) == null && live.get(pages[pages.length - 1]) != null;
             }
             var head = result.getFirst();
+            if (size > 1536) {
+                var indexed = PackedQuads.pack(medium);
+                var tailQuad = indexed.getLast();
+                tailQuad.getVertices()[0] = 17;
+                for (int i = 0; i < size; i++) assert indexed.get(i) != null;
+                var pages = PackedQuads.class.getDeclaredField("pages");
+                pages.setAccessible(true);
+                assert pages.get(indexed) == null;
+                assert indexed.getLast() == tailQuad && tailQuad.getVertices()[0] == 17;
+                assert indexed.iterator().next() == indexed.getFirst();
+            }
             try (var pool = java.util.concurrent.Executors.newFixedThreadPool(2)) {
                 var gate = new java.util.concurrent.CyclicBarrier(2);
                 var one = pool.submit(() -> { gate.await(); return result.get(size / 2); });
@@ -552,6 +588,8 @@ public final class CheckFurniture {
         controls(z, true);
         var field = PackedQuads.class.getDeclaredField("packed");
         field.setAccessible(true);
+        var pages = PackedQuads.class.getDeclaredField("pages");
+        pages.setAccessible(true);
         var entries = catalog(z);
         assert entries.size() == 3527 && models.size() == 635;
         entries.sort(Comparator.comparing(Variant::model));
@@ -584,17 +622,24 @@ public final class CheckFurniture {
             int count = original.size();
             total += count;
             assert count == actual.size() && original.isEmpty() == actual.isEmpty();
-            assert (actual instanceof PackedQuads) == (count >= 24 && count <= 1536) : entry;
+            assert (actual instanceof PackedQuads) == (count >= 24 && count <= (pagesEnabled() ? 4608 : 1536)) : entry;
             if (actual instanceof PackedQuads) {
                 groups++;
                 eligible += count;
-                byte[] page = (byte[]) field.get(actual);
-                bytes += page.length;
-                digest.update(page);
+                var parts = (PackedQuads[]) pages.get(actual);
+                if (parts == null) parts = new PackedQuads[]{(PackedQuads) actual};
+                for (var part : parts) {
+                    byte[] page = (byte[]) field.get(part);
+                    bytes += page.length;
+                    digest.update(page);
+                }
                 before = counter.getCurrentThreadAllocatedBytes();
                 var first = actual.getFirst();
+                if (parts.length > 1) assert actual.iterator().next() == first;
                 openBytes += counter.getCurrentThreadAllocatedBytes() - before;
-                assert field.get(actual) == null && first == actual.getFirst();
+                assert pages.get(actual) == null && first == actual.getFirst();
+                // Opened root releases its bytes and detaches all private pages.
+                assert field.get(actual) == null;
             }
             for (int i = 0; i < count; i++) {
                 var a = original.get(i);
@@ -605,7 +650,7 @@ public final class CheckFurniture {
                 assert a.getTintIndex() == b.getTintIndex();
             }
         }
-        assert total == 964046 && groups == 3293 && eligible == 749818;
+        assert total == 964046 && groups == (pagesEnabled() ? 3392 : 3293) && eligible == (pagesEnabled() ? 962858 : 749818);
         System.out.printf("variants=%d quads=%d groups=%d eligible=%d coldBytes=%d%n",
                 entries.size(), total, groups, eligible, bytes);
         System.out.printf("pageDigest=%s bakeBytes=%d openBytes=%d%n",

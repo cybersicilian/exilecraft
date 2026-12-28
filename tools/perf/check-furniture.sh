@@ -58,7 +58,7 @@ if [[ ${2:-} == --quads ]]; then
     "${jvm[@]}" CheckFurniture quads "$game"/mods/decocraft-3.0.11-*.jar
     exit 0
 fi
-javac -J-XX:ActiveProcessorCount=1 -J-XX:TieredStopAtLevel=1 -proc:none --release 21 -sourcepath '' -cp "$cp" \
+javac -J-Xmx180m -J-XX:ActiveProcessorCount=1 -J-XX:TieredStopAtLevel=1 -proc:none --release 21 -sourcepath '' -cp "$cp" \
     "$core"/compat/{DeferredScreens,RegistrySuppliers,StateTraitLayout,StateViews}.java \
     -d "$out/options" "$core"/mixin/compat/CompatMixinPlugin.java tools/perf/options/*.java
 cd "$out"
@@ -72,20 +72,21 @@ mv woven standard-hooks
 mv woven rotation-hooks
 if [[ "$heap" == 240m ]]; then
     # Alternate order and release references only after the retained quarter sample.
-    for pair in "true false" "true true" "false true" "false false"; do
-        read -r compact trials <<< "$pair"
+    for pair in "true false false" "true true false" "true true true" \
+                "false true true" "false true false" "false false false"; do
+        read -r compact pages trials <<< "$pair"
         hooks=standard-hooks
         if [[ "$trials" == true ]]; then hooks=rotation-hooks; fi
         mv "$hooks" woven
-        label="$compact-$trials"
-        echo "compact=$compact trials=$trials"
+        label="$compact-$pages-$trials"
+        echo "compact=$compact pages=$pages trials=$trials"
         "${jvm[@]}" -Dexilecraft.compact="$compact" -Dexilecraft.optimize.decocraftFaces=true \
             -Dexilecraft.optimize.decocraftQuads=true -Dexilecraft.optimize.furnitureColumns="$trials" \
-            -Dexilecraft.optimize.furnitureIndex="$trials" \
+            -Dexilecraft.optimize.furniturePages="$pages" -Dexilecraft.optimize.furnitureIndex="$trials" \
             CheckFurniture "$game"/mods/decocraft-3.0.11-*.jar true bounded | tee "$label.log"
         sed -n '/^rotations=/p; s/^index=.* metadata=/metadata=/p; /^sha256=/p' "$label.log" > "$label.sum"
         test "$(wc -l < "$label.sum")" -eq 3
-        cmp true-false.sum "$label.sum"
+        cmp true-false-false.sum "$label.sum"
         mv woven "$hooks"
     done
     exit 0

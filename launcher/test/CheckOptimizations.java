@@ -75,6 +75,16 @@ final class CheckOptimizations {
         assert !auto.enabled(FURNITURE_INDEX,COMPACT,small);
         assert parts.enabled(FURNITURE_INDEX,STANDARD,large);
         assert !parts.with(DECO,Choice.OFF).enabled(FURNITURE_INDEX,COMPACT,small);
+        for (var profile : List.of(COMPACT, STANDARD)) {
+            var off=auto.with(FURNITURE_PAGES,Choice.OFF);
+            assert auto.enabled(FURNITURE_PAGES,profile,small) && auto.enabled(FURNITURE_PAGES,profile,large);
+            assert !auto.resolve(profile,large).args().contains("optimize.furniturePages");
+            assert off.resolve(profile,small).args().contains("-Dexilecraft.optimize.furniturePages=false");
+            assert off.with(FURNITURE_COLUMNS,Choice.ON).enabled(FURNITURE_COLUMNS,profile,small);
+            var on=off.with(FURNITURE_PAGES,Choice.ON);
+            assert !on.with(DECO_QUADS,Choice.OFF).enabled(FURNITURE_PAGES,profile,large);
+            assert !on.with(DECO,Choice.OFF).enabled(FURNITURE_PAGES,profile,large);
+        }
         var furniture=auto.with(FURNITURE_COLUMNS,Choice.ON);
         assert !auto.enabled(FURNITURE_COLUMNS,COMPACT,small);
         assert furniture.enabled(FURNITURE_COLUMNS,STANDARD,large);
@@ -195,6 +205,7 @@ final class CheckOptimizations {
                     CheckPreview.paint(panel,795,540,Path.of(System.getProperty("preview")));
             } catch(Exception e) { throw new AssertionError(e); }
             assert button(panel,"Weapon attachments · Auto · On").isSelected();
+            assert button(panel,"Furniture pages · Auto · On").isSelected();
             var light=button(panel,"Light effects · On");
             assert light.getToolTipText().contains("Applies next launch");
             light.doClick();

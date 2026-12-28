@@ -56,9 +56,10 @@ Read `.exilecraft-optimizations.json` beside `.minecraft`. Schema 1 includes `ma
 | Shared | Furniture models | `decocraft` |
 | Experimental, off. Requires Furniture models. | [Furniture rotations](mesh-memory.md#furniture-rotations) | `furnitureTransforms` |
 | Experimental, off. Requires Furniture models. | [Furniture parts](mesh-memory.md#furniture-parts) | `furnitureIndex` |
-| Experimental, off. Requires Furniture geometry. | [Large furniture models](mesh-memory.md#large-furniture-models) | `furnitureColumns` |
+| Experimental, off. Requires Furniture geometry. | [Shared furniture surfaces](mesh-memory.md#large-furniture-models) | `furnitureColumns` |
 | Shared | Furniture faces | `decocraftFaces` |
 | Shared | Furniture geometry | `decocraftQuads` |
+| Shared. Requires Furniture geometry. | [Furniture pages](mesh-memory.md#furniture-pages) | `furniturePages` |
 | Shared | [Block registration rules](entry-rules.md) | `entryRules` |
 | Shared | Generated resource folders | `generatedFolders` |
 | Experimental, off | [Generated file names](mod-costs.md) | `generatedNames` |
