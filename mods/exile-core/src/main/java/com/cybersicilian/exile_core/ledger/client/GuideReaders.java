@@ -151,7 +151,7 @@ final class GuideReaders {
                 for (String method : List.of("getTitle", "getTitle1", "getTitle2", "getText", "getRecipeId1", "getRecipeId2")) {
                     try {
                         Object part = get(page, method);
-                        if (part instanceof ResourceLocation recipe) b.add(b.source.recipe(recipe.toString()));
+                        if (part instanceof ResourceLocation recipe) b.add(b.recipe(recipe.toString()));
                         else if (part instanceof String s) b.add(s);
                         else if (part != null) b.add((String) get(part, "getString"));
                     } catch (NoSuchMethodException ignored) { /* Each page type exposes different fields. */ }

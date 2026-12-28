@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 11:16 MST, by codex-mcp-client: Replaced currency suffixes with the four bead icons (#3750). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 11:21 MST, by codex-mcp-client: Link guide chapters to Ponder lessons (#3750). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -80,7 +80,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-28 · Tutorial QA** · #3750 requires `7001070e1`, `73be1cd0e` and `b3d23953c`. Resume h-9e708f for #3738 and #3739 when h-d65612 confirms the shared .8 package and slot.
 
-**2026-12-28 · [Journal guides](tools/guides/check_journal.py) · [#3750](https://github.com/cybersicilian/exilecraft/issues/3750)** · J → Diary → Guides reads all 37 titles in the Ledger. Subject order, A–Z glossary, chapter search and links with a return bookmark. Ponder plays inside the book from guide rows, Watch marks and stations. Paired .8 check overlays, pause, replay, return, reload and unlocks.
+**2026-12-28 · [Journal guides](tools/guides/check_journal.py) · [#3750](https://github.com/cybersicilian/exilecraft/issues/3750)** · 37 titles, A–Z, chapter search and return. Ponder plays inside the Ledger from chapters (100 links across 16 guides plus item matches), Watch marks and stations. Paired .8 check Pouring → Moulds, Back, Space, overlays, reload and unlocks.
 
 **2026-12-28 · [Exo archive retention](tools/release_archives/README.md) · [#3757](https://github.com/cybersicilian/exilecraft/issues/3757)** · Seven days minimum plus the newest three source archives per pipeline. Deployed builds and local rollbacks stay. Nine fixtures and the macOS file check passed. Live preview and apply removed zero. Verify approval and first run of `rn-c8fc7a7ff91b9eb6fb3a3c9c`.
 
@@ -347,6 +347,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 
+- **2026-12-28 11:21 MST** · codex-mcp-client · `h-662ba4` — Link guide chapters to Ponder lessons (#3750). **Next:** #3750 paired .8 client check Survivalist → Pouring → Moulds and Crucible, Back, search and Space, reload and locks.
 - **2026-12-28 11:11 MST** · codex-mcp-client · `h-bb0fc7` — Advancement icons across all 32 tabs. **Next:** Normal pack and wiki releases carry the data.
 - **2026-12-28 11:16 MST** · codex-mcp-client · `h-a45936` — Replaced currency suffixes with the four bead icons (#3750). **Next:** Check purse hover and 803-garnet prices on the paired #3750 client.
 - **2026-12-28 11:11 MST** · codex-mcp-client · `h-ef6b16` — Ritual Cairn adds stackable Battle and Peace, allied aid, horn arcs, 27 casting signs, blood inlets and Confluence power (#3712). **Next:** #3750 paired v7 and HeartbloodAltarGameTest.

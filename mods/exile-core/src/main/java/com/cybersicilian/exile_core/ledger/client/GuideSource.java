@@ -56,7 +56,7 @@ final class GuideSource implements GuideBook.Source {
         return language().getOrDefault(name, GuideBook.label(name.substring(name.lastIndexOf('.') + 1)));
     }
 
-    public String recipe(String name) {
+    public String recipe(String name, java.util.function.Consumer<String> resultItem) {
         String fallback = GuideBook.label(name);
         ResourceLocation id = ResourceLocation.tryParse(name);
         if (mc.level == null || id == null) return fallback;
@@ -65,6 +65,7 @@ final class GuideSource implements GuideBook.Source {
             if (holder.isEmpty()) return fallback;
             var recipe = holder.get().value();
             var result = recipe.getResultItem(mc.level.registryAccess());
+            if (!result.isEmpty()) resultItem.accept(result.getItemHolder().getRegisteredName());
             String output = result.isEmpty() ? fallback : result.getHoverName().getString();
             var inputs = new java.util.LinkedHashMap<String, Integer>();
             for (var ingredient : recipe.getIngredients()) {

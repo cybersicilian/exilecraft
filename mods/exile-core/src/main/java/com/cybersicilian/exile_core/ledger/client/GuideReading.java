@@ -7,6 +7,7 @@ import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.*;
 
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.ledger.client.GuideBook.Section;
+import com.cybersicilian.exile_core.ledger.client.GuideReferences.Link;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -22,7 +23,13 @@ import org.lwjgl.glfw.GLFW;
 /** The left leaf indexes an entire volume. The right leaf wraps one chapter over as many pages as needed. */
 final class GuideReading {
     private record Position(int chapter, int page) {}
-    private record Line(FormattedCharSequence words, int link) {}
+    private record Line(FormattedCharSequence words, Runnable action, List<Component> tip) {}
+
+    private final Map<String, List<Link>> lessons = new HashMap<>();
+
+    private List<Link> lessons(Section section) {
+        return lessons.computeIfAbsent(section.id(), id -> references.lessons(entry, section));
+    }
 
     final ListSearch<Section> search = new ListSearch<>(tr("guides.search"), s -> s.title() + " " + s.text(), 1);
     private final GuideBook book;
@@ -101,16 +108,17 @@ final class GuideReading {
             int n = index.get(s.id());
             if (s == current) c.g().fill(x, y - 2, x + w(), y + 9, PAPER_SHADE);
             c.right(Integer.toString(n + 1), x + 23, y, BRASS_DARK);
-            int play = entry.id().equals(GuideReferences.PONDER) ? 15 : 0;
+            List<Link> films = lessons(s);
+            int play = films.isEmpty() ? 0 : 15;
             c.text(Component.literal((s == current ? "› " : "  ") + fit(c, s.title(), w() - 40 - play)),
                     x + 27, y, s == current ? RED_INK : INK);
             c.hot().add(x, y - 1, w() - play, 11, () -> select(n, 0), List.of(Component.literal(s.title())));
             if (play > 0) {
                 c.right("▶", x + w() - 2, y, RED_INK);
                 c.hot().add(x + w() - play, y - 1, play, 11, () -> {
-                    select(n, 0);
-                    references.play(s);
-                }, List.of(tr("guides.scene.watch"), Component.literal(s.title())));
+                    if (s != current) select(n, 0);
+                    films.getFirst().action().run();
+                }, List.of(tr("guides.scene.watch"), films.getFirst().label()));
             }
         }
         search.scroll().arrows(c.g(), c.font(), x, bottom, rows, c.hot());
@@ -131,12 +139,23 @@ final class GuideReading {
             if (id != null && icons.size() < width / 18)
                 BuiltInRegistries.ITEM.getOptional(id).ifPresent(i -> icons.add(new ItemStack(i)));
         }
-        for (var line : c.font().split(Component.literal(current.text()), width)) lines.add(new Line(line, -1));
+        // Let long lesson names and multiple links paginate with the text. Ponder has its own pinned control.
+        if (!entry.id().equals(GuideReferences.PONDER)) {
+            for (Link film : lessons(current)) {
+                var title = Component.literal("▶ ").append(film.label());
+                for (var line : c.font().split(title, width))
+                    lines.add(new Line(line, film.action(), List.of(tr("guides.scene.watch"), film.label())));
+            }
+        }
+        for (var line : c.font().split(Component.literal(current.text()), width)) lines.add(new Line(line, null, null));
         for (String ref : current.links()) {
             Integer target = index.get(ref);
             if (target == null || target == chapter) continue;
             String label = "→ " + book.sections.get(target).title();
-            for (var line : c.font().split(Component.literal(label), width)) lines.add(new Line(line, target));
+            for (var line : c.font().split(Component.literal(label), width)) lines.add(new Line(line, () -> {
+                trail.push(new Position(chapter, page));
+                select(target, 0);
+            }, null));
         }
     }
 
@@ -159,11 +178,8 @@ final class GuideReading {
         page = Math.min(page, pages - 1);
         for (int i = page * count; i < Math.min(lines.size(), (page + 1) * count); i++, y += lineHeight) {
             Line line = lines.get(i);
-            c.g().drawString(c.font(), line.words(), x, y, line.link() >= 0 ? RED_INK : INK, false);
-            if (line.link() >= 0) c.hot().add(x, y, width, lineHeight, () -> {
-                trail.push(new Position(chapter, page));
-                select(line.link(), 0);
-            }, null);
+            c.g().drawString(c.font(), line.words(), x, y, line.action() != null ? RED_INK : INK, false);
+            if (line.action() != null) c.hot().add(x, y, width, lineHeight, line.action(), line.tip());
         }
         if (page > 0 || chapter > 0) {
             c.text(Component.literal("◀"), x, bottom, RED_INK);
@@ -210,8 +226,10 @@ final class GuideReading {
     }
 
     boolean key(int key) {
-        if (key == GLFW.GLFW_KEY_SPACE && entry.id().equals(GuideReferences.PONDER) && !book.sections.isEmpty()) {
-            references.play(book.sections.get(chapter));
+        if (key == GLFW.GLFW_KEY_SPACE && !book.sections.isEmpty()) {
+            List<Link> films = lessons(book.sections.get(chapter));
+            if (films.isEmpty()) return false;
+            films.getFirst().action().run();
             return true;
         }
         switch (key) {

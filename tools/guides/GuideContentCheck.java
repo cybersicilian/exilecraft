@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.ledger.client;
 
+import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -12,17 +13,21 @@ import java.util.Map;
 import java.util.TreeMap;
 import java.util.zip.ZipFile;
 
-/** Offline. Compile beside GuideBook, GuideFiles and GuideWords with Gson, then pass the pinned mods folder.
+/** Offline. Compile GuideBook, GuideFiles, GuideWords and GuideLessons with Gson. Run at repo root with the mods folder.
  * This reads data only. Client unlock APIs, recipe resolution and UI interaction need the live pack. */
 public final class GuideContentCheck implements GuideBook.Source {
     private final Map<String, String> words = new HashMap<>(), resources = new HashMap<>();
     private boolean unlocked;
     private int total;
+    private final Map<String, HashSet<String>> chapters = new HashMap<>();
 
     public Map<String, String> language() { return words; }
     public String locale() { return "en_us"; }
     public String key(String name) { return "binding"; }
-    public String recipe(String name) { return "recipe " + name; }
+    public String recipe(String name, java.util.function.Consumer<String> resultItem) {
+        if (name.equals("test:make_press")) resultItem.accept("create:mechanical_press");
+        return "recipe " + name;
+    }
     public boolean visible(String gate) { return unlocked; }
 
     public Map<String, String> files(String ns, String root, String suffix) {
@@ -86,6 +91,15 @@ public final class GuideContentCheck implements GuideBook.Source {
         long links = b.sections.stream().flatMap(s -> s.links().stream()).filter(ids::contains).count();
         System.out.println(mod + " " + name + " " + ids.size() + " sections, " + links + " internal links");
         require(ids.size() >= minimum, mod + " expected at least " + minimum);
+        String path = switch (mod) {
+            case "ae2" -> "guide";
+            case "immersiveengineering" -> "manual";
+            case "minetorio" -> "guide_book";
+            case "parcool" -> "parcool_guide";
+            case "ars_nouveau" -> "worn_notebook";
+            default -> name;
+        };
+        chapters.put(mod + ":" + path, ids);
         total += ids.size();
         return b;
     }
@@ -139,6 +153,9 @@ public final class GuideContentCheck implements GuideBook.Source {
             b.end();
             if (!b.sections.isEmpty()) {
                 books.add(key.substring(0, key.indexOf("/en_us/")));
+                String[] parts = key.split("/", 6);
+                chapters.computeIfAbsent(parts[0] + ":" + parts[2], k -> new HashSet<>())
+                        .add(parts[5].substring(0, parts[5].length() - 5));
                 entries++;
             }
         }
@@ -146,9 +163,58 @@ public final class GuideContentCheck implements GuideBook.Source {
         require(books.size() >= 10 && entries > 100, "missing Patchouli content");
     }
 
+    private void lessons() throws IOException {
+        var assets = Path.of("mods/exile-core/src/main/resources/assets/exile_core");
+        var bindings = JsonParser.parseString(Files.readString(assets.resolve("guide_lessons/chapters.json"))).getAsJsonObject();
+        var index = new GuideLessons();
+        for (String file : List.of("scenes", "skills", "rooms", "forms")) {
+            var data = JsonParser.parseString(Files.readString(assets.resolve("ponder/" + file + ".json")));
+            data.getAsJsonObject().getAsJsonObject("scenes").entrySet().forEach(e -> {
+                var board = e.getValue().getAsJsonObject();
+                for (var item : board.getAsJsonArray("components"))
+                    index.register(item.getAsString(), "exile_core.ponder." + e.getKey(), board.get("family").getAsString());
+            });
+        }
+        int count = 0;
+        for (String book : bindings.keySet()) {
+            JsonObject rules = bindings.getAsJsonObject(book);
+            for (String id : rules.keySet()) {
+                // Written pages and the live fishing overview are checked by check_journal.py.
+                if (!book.startsWith("exile_core:") && !book.equals("tide:fishing_journal"))
+                    require(chapters.containsKey(book) && chapters.get(book).contains(id), "unknown " + book + " / " + id);
+                var chapter = new GuideBook.Section(id, "Translated", "", List.of(), List.of());
+                var actual = index.resolve(bindings, book, chapter);
+                var expected = rules.getAsJsonArray(id);
+                require(!actual.isEmpty() && actual.size() == expected.size(), "unresolved or duplicate lesson " + id);
+                for (int i = 0; i < actual.size(); i++)
+                    require(actual.get(i).id().equals("exile_core.ponder." + expected.get(i).getAsString()), "order " + id);
+                count += actual.size();
+            }
+        }
+        var blank = new GuideLessons();
+        var page = new GuideBook.Section("exile_core.guide.survivalist.15", "Pouring", "", List.of(), List.of());
+        require(blank.resolve(bindings, "exile_core:survivalist", page).isEmpty(), "missing provider");
+        require(index.resolve(bindings, "other:book", page).isEmpty(), "cross-book leak");
+        var demo = new GuideBook(this, "test");
+        demo.begin("demo", "Press");
+        demo.item("minecraft:stick");
+        demo.item("tconstruct:tinker_station");
+        demo.item("ae2:drive");
+        demo.add(demo.recipe("test:make_press"));
+        demo.item("farmersdelight:cooking_pot");
+        demo.end();
+        var section = demo.sections.getFirst();
+        index.demonstration("create:mechanical_press");
+        var hits = index.resolve(bindings, "test:manual", section);
+        require(hits.equals(List.of(new GuideLessons.Target("create:mechanical_press", true),
+                new GuideLessons.Target("exile_core.ponder.cooking_pot", false))), "recipe, shared or incidental anchors " + hits);
+        System.out.println(count + " chapter links across " + bindings.size() + " guides, ordered and resolved");
+    }
+
     public static void main(String[] args) throws IOException {
         var check = new GuideContentCheck();
         check.load(Path.of(args[0]));
         check.check();
+        check.lessons();
     }
 }

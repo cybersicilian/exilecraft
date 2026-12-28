@@ -4,12 +4,16 @@ import static com.cybersicilian.exile_core.ledger.client.LedgerCtx.tr;
 import static com.cybersicilian.exile_core.ledger.client.LedgerCtx.w;
 import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.Spread.*;
 
+import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.ledger.client.GuideIndex.Entry;
 import com.cybersicilian.exile_core.ledger.client.LedgerScreen.Spread;
 import com.cybersicilian.exile_core.ui.client.dusk.Glossary;
+import com.google.gson.JsonObject;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.function.Consumer;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 
@@ -71,7 +75,42 @@ final class GuideReferences {
         };
     }
 
-    private record Link(Component label, Runnable action) {}
+    record Link(Component label, Runnable action) {}
+
+    private JsonObject bindings;
+    private GuideLessons lessons;
+
+    List<Link> lessons(Entry book, GuideBook.Section section) {
+        if (book.id().equals(INDEX)) return List.of();
+        if (book.id().equals(PONDER))
+            return List.of(new Link(Component.literal(section.title()), () -> play(section)));
+        if (bindings == null) {
+            bindings = new JsonObject();
+            try {
+                if (net.neoforged.fml.ModList.get().isLoaded("ponder")) {
+                    lessons = ledger.sceneLibrary().lessons();
+                    var files = new GuideSource().files("exile_core", "guide_lessons", ".json");
+                    var data = GuideBook.parse(files.getOrDefault("chapters", "{}"));
+                    if (data.isJsonObject()) bindings = data.getAsJsonObject();
+                }
+            } catch (RuntimeException | LinkageError unavailable) {
+                ExileCore.LOGGER.warn("Could not index journal lessons", unavailable);
+            }
+        }
+        if (lessons == null) return List.of();
+        List<Link> links = new ArrayList<>();
+        for (var target : lessons.resolve(bindings, book.id().toString(), section)) {
+            if (target.station()) {
+                ResourceLocation item = ResourceLocation.tryParse(target.id());
+                if (item != null) BuiltInRegistries.ITEM.getOptional(item).ifPresent(i ->
+                        links.add(new Link(i.getDescription(), () -> ledger.watch(LedgerFilm.Request.demonstration(item)))));
+            } else {
+                var title = Component.translatable(target.id() + ".header");
+                links.add(new Link(title, () -> ledger.watch(LedgerFilm.Request.chapter(target.id()))));
+            }
+        }
+        return links;
+    }
 
     private List<Link> links(LedgerCtx c, Entry book, GuideBook.Section section, String creature) {
         if (book.id().equals(INDEX)) {
@@ -116,7 +155,7 @@ final class GuideReferences {
         return y + 15;
     }
 
-    void play(GuideBook.Section section) {
+    private void play(GuideBook.Section section) {
         ledger.watch(LedgerFilm.Request.chapter(section.id()));
     }
 

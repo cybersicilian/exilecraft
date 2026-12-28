@@ -1,0 +1,114 @@
+{
+  "exile_core:survivalist": {
+    "exile_core.guide.survivalist.1": ["knapping", "stump"],
+    "exile_core.guide.survivalist.2": ["skill_foraging", "skill_logging"],
+    "exile_core.guide.survivalist.3": ["knapping"],
+    "exile_core.guide.survivalist.4": ["stump"],
+    "exile_core.guide.survivalist.5": ["carving"],
+    "exile_core.guide.survivalist.6": ["assembly", "stump"],
+    "exile_core.guide.survivalist.7": ["bow_drill", "skill_firemaking"],
+    "exile_core.guide.survivalist.8": ["skill_cooking", "bow_drill"],
+    "exile_core.guide.survivalist.9": ["clay_forming"],
+    "exile_core.guide.survivalist.10": ["clay_forming"],
+    "exile_core.guide.survivalist.11": ["clay_forming", "mould"],
+    "exile_core.guide.survivalist.12": ["pit_kiln", "bow_drill"],
+    "exile_core.guide.survivalist.13": ["pit_kiln"],
+    "exile_core.guide.survivalist.14": ["crucible"],
+    "exile_core.guide.survivalist.15": ["mould", "crucible"],
+    "exile_core.guide.survivalist.16": ["stockpile", "storage_jar"],
+    "exile_core.guide.survivalist.17": ["toilet"]
+  },
+  "exile_core:bug_bible": {
+    "exile_core.guide.bug_bible.1": ["critter_net", "specimen_case"],
+    "exile_core.guide.bug_bible.2": ["critter_net"],
+    "exile_core.guide.bug_bible.3": ["critter_net"],
+    "exile_core.guide.bug_bible.4": ["critter_net"],
+    "exile_core.guide.bug_bible.5": ["specimen_case"],
+    "exile_core.guide.bug_bible.6": ["critter_net", "room_terrarium"],
+    "exile_core.guide.bug_bible.7": ["critter_net", "room_terrarium"],
+    "exile_core.guide.bug_bible.11": ["critter_net"],
+    "exile_core.guide.bug_bible.12": ["critter_net"]
+  },
+  "parcool:parcool_guide": {
+    "actions/breakfall": ["skill_falling", "skill_agility"],
+    "actions/charge_jump": ["skill_jumping"],
+    "actions/climb_up": ["skill_agility"],
+    "actions/dodge": ["skill_dodging", "skill_agility"],
+    "actions/fast_run": ["skill_sprinting"],
+    "actions/fast_swim": ["skill_swimming"],
+    "actions/hang_down": ["skill_agility"],
+    "actions/hang_on": ["skill_agility"],
+    "actions/horizontal_wall_run": ["skill_agility"],
+    "actions/long_jump": ["skill_jumping"],
+    "actions/pole_climb": ["skill_agility"],
+    "actions/skydive": ["skill_falling"],
+    "actions/trick_jump": ["skill_jumping"],
+    "actions/vault": ["skill_agility"],
+    "actions/wall_jump": ["skill_jumping", "skill_agility"],
+    "actions/wall_run": ["skill_agility"]
+  },
+  "tconstruct:materials_and_you": {
+    "intro/tinkerstation": ["assembly"],
+    "intro/tinkerstation2": ["assembly"],
+    "tools/repairing": ["vise"],
+    "tools/part_swapping": ["vise", "salvage"],
+    "tools/recycling": ["salvage"],
+    "tools/tconstruct_fishing_rod": ["skill_fishing", "rod_holder"],
+    "tools/tconstruct_crossbow": ["skill_archery"],
+    "tools/tconstruct_hand_axe": ["skill_logging"],
+    "tools/tconstruct_pickaxe": ["skill_mining"]
+  },
+  "tconstruct:puny_smelting": {
+    "melting/melter": ["skill_smithing"],
+    "casting/intro": ["mould", "crucible"],
+    "worktable/extract_enchantment": ["skill_enchanting"]
+  },
+  "tconstruct:mighty_smelting": {
+    "smeltery/index": ["room_smeltery"],
+    "smeltery/controller": ["room_smeltery"]
+  },
+  "ae2:guide": {
+    "items-blocks-machines/drive": ["room_drive_room"],
+    "items-blocks-machines/storage_cells": ["room_drive_room"]
+  },
+  "ars_nouveau:worn_notebook": {
+    "ritual_brazier": ["room_ritual_chamber", "room_observatory"],
+    "imbuement_chamber": ["room_ritual_chamber"],
+    "enchanting_apparatus": ["room_ritual_chamber"],
+    "scribes_table": ["room_scriptorium"]
+  },
+  "tide:fishing_journal": {
+    "waters": ["skill_fishing", "rod_holder"]
+  },
+  "immersiveengineering:manual": {
+    "basic_wiring": ["wiring"],
+    "crude_blast_furnace": ["room_smeltery"],
+    "improved_blast_furnace": ["room_smeltery"],
+    "sawmill": ["room_sawmill"]
+  },
+  "minetorio:guide_book": {
+    "biters-and-pollution": ["pollution"],
+    "pollution-statistics-alto-or-the-pollution-tab-on-a-pole": ["pollution"]
+  },
+  "apotheosis:apoth_chronicle": {
+    "enchanting/table/info": ["skill_enchanting"],
+    "enchanting/table/infusion": ["skill_enchanting"]
+  },
+  "complicated_bees:field_guide": {
+    "genetics/genetics": ["skill_farming"],
+    "genetics/mutations": ["skill_farming"]
+  },
+  "mysticalagriculture:guide": {
+    "basics/inferium_seeds": ["skill_farming"],
+    "basics/resource_crops": ["skill_farming"]
+  },
+  "twilightdelight:twilight_guide": {
+    "tricks/fiery_cooking_pot": ["cooking_pot"],
+    "tricks/maze_stove": ["stove"],
+    "tricks/fiddlehead_farming": ["skill_farming"],
+    "tricks/lily_farming": ["skill_farming"]
+  },
+  "superbwarfare:superb_warfare_manual": {
+    "weapon/control": ["skill_gunnery"]
+  }
+}

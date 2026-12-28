@@ -17,10 +17,15 @@ public final class LedgerFilm {
         Clip find(Request request);
     }
 
-    public record Request(String chapter, String process, ResourceLocation station) {
-        static Request chapter(String key) { return new Request(key, null, null); }
-        static Request process(String id) { return new Request(null, id, null); }
-        static Request station(ResourceLocation item) { return new Request(null, null, item); }
+    public interface Library extends Source {
+        GuideLessons lessons();
+    }
+
+    public record Request(String chapter, String process, ResourceLocation station, boolean demonstrationsOnly) {
+        static Request demonstration(ResourceLocation item) { return new Request(null, null, item, true); }
+        static Request chapter(String key) { return new Request(key, null, null, false); }
+        static Request process(String id) { return new Request(null, id, null, false); }
+        static Request station(ResourceLocation item) { return new Request(null, null, item, false); }
     }
 
     public interface Clip {

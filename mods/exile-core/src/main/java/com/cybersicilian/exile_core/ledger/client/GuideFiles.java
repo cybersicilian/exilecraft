@@ -141,7 +141,7 @@ final class GuideFiles {
             b.begin(key, title.isEmpty() ? label(key).replace("Tconstruct ", "") : title);
             for (String field : List.of("description", "text", "subText", "properties", "effects", "tooltip")) b.text(page.get(field));
             if (!tool.isEmpty()) b.item(tool);
-            if (!value(page, "recipe").isEmpty()) b.add(b.source.recipe(value(page, "recipe")));
+            if (!value(page, "recipe").isEmpty()) b.add(b.recipe(value(page, "recipe")));
             if (!value(page, "item").isEmpty()) b.add(b.item(value(page, "item")));
             if (page.has("grid")) b.text(page.get("grid"));
             if (page.has("result")) b.text(page.get("result"));

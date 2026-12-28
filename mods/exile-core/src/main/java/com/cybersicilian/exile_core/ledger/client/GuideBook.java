@@ -25,7 +25,7 @@ final class GuideBook {
         String locale();
         Map<String, String> files(String namespace, String root, String suffix);
         String key(String name);
-        String recipe(String name);
+        String recipe(String name, java.util.function.Consumer<String> output);
         boolean visible(String requirement);
     }
 
@@ -97,6 +97,10 @@ final class GuideBook {
         links.add(path);
     }
 
+    String recipe(String name) {
+        return source.recipe(name, items::add);
+    }
+
     String item(String raw) {
         String key = raw.split("[{\\[ ,]", 2)[0];
         if (!key.contains(":")) key = namespace + ":" + key;
@@ -163,7 +167,7 @@ final class GuideBook {
         if (attr.find()) {
             String value = attr.group(1);
             if (tag.startsWith("key ")) return source.key(value);
-            if (tag.startsWith("Recipe ")) return "\n" + source.recipe(value.contains(":") ? value : namespace + ":" + value) + "\n";
+            if (tag.startsWith("Recipe ")) return "\n" + recipe(value.contains(":") ? value : namespace + ":" + value) + "\n";
             if (tag.startsWith("Item") || tag.startsWith("Block") || tag.startsWith("RecipeFor")) {
                 link(value);
                 return tag.startsWith("ItemLink") ? item(value) : "\n" + item(value) + "\n";
@@ -185,7 +189,7 @@ final class GuideBook {
         for (String field : List.of("item", "input", "output", "entity", "recipe", "recipe2", "recipe_id", "multiblock_id")) {
             String v = value(page, field);
             if (v.isEmpty()) continue;
-            if (field.startsWith("recipe")) add(source.recipe(v.contains(":") ? v : namespace + ":" + v));
+            if (field.startsWith("recipe")) add(recipe(v.contains(":") ? v : namespace + ":" + v));
             else if (field.equals("entity")) add(named("entity." + v.replace(':', '.')));
             else if (field.equals("multiblock_id")) add(label(v));
             else add(item(v));

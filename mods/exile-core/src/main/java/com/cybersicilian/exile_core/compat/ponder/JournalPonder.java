@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.compat.ponder;
 
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.ledger.client.GuideLessons;
 import com.cybersicilian.exile_core.ledger.client.LedgerFilm;
 import com.mojang.blaze3d.platform.Lighting;
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -22,7 +23,12 @@ import net.minecraft.resources.ResourceLocation;
 import org.joml.Matrix4f;
 
 /** Optional client adapter. Only the selected board gets a PonderLevel. The index lives with one Ledger. */
-public final class JournalPonder implements LedgerFilm.Source {
+public final class JournalPonder implements LedgerFilm.Library {
+    private final GuideLessons lessons = new GuideLessons();
+
+    @Override
+    public GuideLessons lessons() { return lessons; }
+
     private final Map<String, StoryBoardEntry> chapters = new HashMap<>(), processes = new HashMap<>();
     private final Map<ResourceLocation, List<StoryBoardEntry>> stations = new HashMap<>();
     private final Map<String, ArrayDeque<StoryBoardEntry>> pending = new HashMap<>();
@@ -33,8 +39,11 @@ public final class JournalPonder implements LedgerFilm.Source {
             stations.computeIfAbsent(entry.getComponent(), k -> new ArrayList<>()).add(entry);
             if (entry.getBoard() instanceof ProcessScene process) {
                 processes.putIfAbsent(process.process(), entry);
-                chapters.putIfAbsent(entry.getNamespace() + ".ponder." + process.id(), entry);
+                String key = entry.getNamespace() + ".ponder." + process.id();
+                chapters.putIfAbsent(key, entry);
+                lessons.register(entry.getComponent().toString(), key, process.family());
             } else {
+                lessons.demonstration(entry.getComponent().toString());
                 pending.computeIfAbsent(entry.getNamespace(), k -> new ArrayDeque<>()).add(entry);
             }
         }
@@ -48,6 +57,8 @@ public final class JournalPonder implements LedgerFilm.Source {
     public LedgerFilm.Clip find(LedgerFilm.Request request) {
         if (request.station() != null) {
             List<StoryBoardEntry> group = stations.get(request.station());
+            if (group != null && request.demonstrationsOnly())
+                group = group.stream().filter(entry -> !(entry.getBoard() instanceof ProcessScene)).toList();
             if (group != null && !group.isEmpty()) return new Player(group);
         } else if (request.process() != null) {
             StoryBoardEntry selected = processes.get(request.process());

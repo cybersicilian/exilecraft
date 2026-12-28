@@ -137,7 +137,7 @@ public final class LedgerScreen extends Screen {
     private FishGallery fishGallery;
     private LibraryPage libraryPage;
     private GuidesPage guides;
-    private LedgerFilm.Source sceneIndex;
+    private LedgerFilm.Library sceneIndex;
     private LedgerFilm film;
     private boolean guideBookmark;
     private BrewsPage brewsPage;
@@ -216,10 +216,14 @@ public final class LedgerScreen extends Screen {
         film = new LedgerFilm(this::findScene, request, this::stopFilm);
     }
 
-    private LedgerFilm.Clip findScene(LedgerFilm.Request request) {
+    LedgerFilm.Library sceneLibrary() {
         if (!net.neoforged.fml.ModList.get().isLoaded("ponder")) throw new IllegalStateException("Ponder unavailable");
         if (sceneIndex == null) sceneIndex = new com.cybersicilian.exile_core.compat.ponder.JournalPonder();
-        return sceneIndex.find(request);
+        return sceneIndex;
+    }
+
+    private LedgerFilm.Clip findScene(LedgerFilm.Request request) {
+        return sceneLibrary().find(request);
     }
 
     private void stopFilm() {

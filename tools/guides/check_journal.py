@@ -35,6 +35,15 @@ def check():
             assert (assets / (key + '.nbt')).is_file(), key
             assert lang['exile_core.ponder.' + key + '.header'], key
     print(f'{len(keys)} local storyboards have distinct ids, schematics and guide titles')
+    bindings = json.loads((assets.parent / 'guide_lessons/chapters.json').read_text())
+    for book, chapters in bindings.items():
+        for chapter, targets in chapters.items():
+            assert targets and set(targets) <= keys and len(targets) == len(set(targets)), (book, chapter)
+            if book.startswith('exile_core:'):
+                assert chapter.startswith(book.replace(':', '.guide.') + '.') and lang[chapter + '.title'], chapter
+            if book == 'tide:fishing_journal':
+                assert f'b.begin("{chapter}",' in readers, chapter
+    assert bindings['exile_core:survivalist']['exile_core.guide.survivalist.15'] == ['mould', 'crucible']
     adapter = (LEDGER.parent / 'compat/ponder/JournalPonder.java').read_text()
     player = (client / 'LedgerFilm.java').read_text()
     marks = (client / 'WatchMark.java').read_text() + (client / 'RecipesPage.java').read_text()
