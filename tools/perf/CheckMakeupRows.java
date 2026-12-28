@@ -32,6 +32,8 @@ public final class CheckMakeupRows {
             }
         }
         if (Boolean.parseBoolean(args[0]) && rows.size() != raw.size()) throw new AssertionError();
+        if (Boolean.getBoolean("exilecraft.compact") && Boolean.getBoolean("exilecraft.experiment.makeupSymbols")
+                && symbols.size() != new HashSet<>(symbols).size()) throw new AssertionError("duplicate symbols");
         try { rows.iterator().next().add("X"); throw new AssertionError(); }
         catch (UnsupportedOperationException expected) {}
         System.out.printf("sharing=%s heap=%d items=%d rows=%d strings=%d%n",

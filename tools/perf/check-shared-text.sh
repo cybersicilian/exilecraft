@@ -36,15 +36,34 @@ javac -J-XX:ActiveProcessorCount=1 -proc:none --release 21 -sourcepath '' -cp "$
 cd "$out"
 jvm=(java -ea -Xmx512m -XX:ActiveProcessorCount=1 -XX:+UseG1GC -XX:+UseStringDeduplication)
 "${jvm[@]}" -cp "$out:$cp" CheckSharedText
+for compact in false true; do
+    "${jvm[@]}" -Dexilecraft.compact="$compact" -Dexilecraft.experiment.denseFallback=true \
+        -cp "$out:$cp" CheckSharedText
+done
 "${jvm[@]}" -cp "$out:$cp" CheckFallbackText transform
 "${jvm[@]}" -cp "$out:$cp" CheckFallbackText false
 "${jvm[@]}" -cp "transformed:$out:$cp" CheckFallbackText true
+"${jvm[@]}" -Dexilecraft.compact=true -Dexilecraft.experiment.denseFallback=true \
+    -cp "transformed:$out:$cp" CheckFallbackText true
 "${jvm[@]}" -cp "$out:$cp" com.cybersicilian.exile_core.chemistry.CheckMakeupRows true
+"${jvm[@]}" -Dexilecraft.compact=true -Dexilecraft.experiment.makeupSymbols=true \
+    -cp "$out:$cp" com.cybersicilian.exile_core.chemistry.CheckMakeupRows true
 if [[ ${2:-} == --measure ]]; then
     for lang in en_us es_es; do
         for share in false true true false false true; do
             "${jvm[@]}" --add-opens java.base/java.lang=ALL-UNNAMED -cp "$out:$cp" \
                 CheckSharedText "$game/mods" "$lang" "$share"
         done
+    done
+fi
+if [[ ${2:-} == --retained ]]; then
+    for enabled in false true true false; do
+        printf 'denseFallback=%s\n' "$enabled"
+        "${jvm[@]}" -Dexilecraft.compact=true -Dexilecraft.experiment.denseFallback="$enabled" \
+            --add-opens java.base/java.lang=ALL-UNNAMED -cp "$out:$cp" \
+            CheckSharedText "$game/mods" en_us true
+        printf 'makeupSymbols=%s\n' "$enabled"
+        "${jvm[@]}" -Dexilecraft.compact=true -Dexilecraft.experiment.makeupSymbols="$enabled" \
+            -cp "$out:$cp" com.cybersicilian.exile_core.chemistry.CheckMakeupRows true
     done
 fi

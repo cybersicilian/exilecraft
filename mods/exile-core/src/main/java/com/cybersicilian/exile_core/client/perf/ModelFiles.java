@@ -26,6 +26,9 @@ public final class ModelFiles extends AbstractSet<ResourceLocation> {
     private static final String MODELS = "models/";
     private static final String STATES = "blockstates/";
     private static final String SUFFIX = ".json";
+    // Bytes 0 and 1 cannot occur in a validated ResourceLocation path.
+    private static final String[] DIRECTORIES = {"block/", "item/"};
+    private final boolean encodeDirectories;
     private final String prefix;
     private sealed interface Row permits Origin, Original, Namespace {
         String namespace();
@@ -46,15 +49,28 @@ public final class ModelFiles extends AbstractSet<ResourceLocation> {
         if (source.size() < 4096) return source;
         long bytes = 0;
         int files = 0;
+        boolean encode = Boolean.getBoolean("exilecraft.compact")
+                && Boolean.getBoolean("exilecraft.experiment.modelPrefixes");
         for (var e : source.entrySet()) {
             var id = e.getKey();
             if (file(id, e.getValue()) == null) continue;
             bytes += id.getPath().length() - MODELS.length() - SUFFIX.length();
+            if (encode) {
+                int token = directory(id.getPath());
+                if (token >= 0) bytes -= DIRECTORIES[token].length() - 1;
+            }
             files++;
         }
         if (files < source.size() / 2 || bytes > Integer.MAX_VALUE - 8) return source;
-        var keys = new ModelFiles(source, (int) bytes);
+        var keys = new ModelFiles(source, (int) bytes, encode);
         return Maps.asMap(Collections.unmodifiableSet(keys), keys::resolve);
+    }
+
+    private static int directory(String path) {
+        for (int i = 0; i < DIRECTORIES.length; i++) {
+            if (path.startsWith(DIRECTORIES[i], MODELS.length())) return i;
+        }
+        return -1;
     }
 
     private static ModelFile file(ResourceLocation id, Resource value) {
@@ -77,7 +93,7 @@ public final class ModelFiles extends AbstractSet<ResourceLocation> {
             bytes += path.length() - STATES.length() - SUFFIX.length();
         }
         if (bytes > Integer.MAX_VALUE - 8) return frozen;
-        var keys = new ModelFiles(STATES, frozen.size(), (int) bytes);
+        var keys = new ModelFiles(STATES, frozen.size(), (int) bytes, false);
         var namespaces = new HashMap<String, Namespace>();
         int row = 0;
         for (var id : frozen) {
@@ -87,7 +103,8 @@ public final class ModelFiles extends AbstractSet<ResourceLocation> {
         return Collections.unmodifiableSet(keys);
     }
 
-    private ModelFiles(String prefix, int size, int length) {
+    private ModelFiles(String prefix, int size, int length, boolean encode) {
+        encodeDirectories = encode;
         this.prefix = prefix;
         rows = new Row[size];
         offsets = new int[size + 1];
@@ -95,8 +112,8 @@ public final class ModelFiles extends AbstractSet<ResourceLocation> {
         names = new byte[length];
     }
 
-    private ModelFiles(Map<ResourceLocation, Resource> source, int length) {
-        this(MODELS, source.size(), length);
+    private ModelFiles(Map<ResourceLocation, Resource> source, int length, boolean encode) {
+        this(MODELS, source.size(), length, encode);
         var roots = new IdentityHashMap<Path, Origin>();
         int row = 0;
         for (var e : source.entrySet()) {
@@ -121,7 +138,13 @@ public final class ModelFiles extends AbstractSet<ResourceLocation> {
         int cursor = offsets[row];
         if (!(rows[row] instanceof Original)) {
             String path = id.getPath();
-            for (int i = prefix.length(); i < path.length() - SUFFIX.length(); i++) {
+            int begin = prefix.length();
+            int token = encodeDirectories ? directory(path) : -1;
+            if (token >= 0) {
+                names[cursor++] = (byte) token;
+                begin += DIRECTORIES[token].length();
+            }
+            for (int i = begin; i < path.length() - SUFFIX.length(); i++) {
                 names[cursor++] = (byte) path.charAt(i);
             }
         }
@@ -146,10 +169,16 @@ public final class ModelFiles extends AbstractSet<ResourceLocation> {
 
     private boolean matches(int row, String path) {
         int start = offsets[row], end = offsets[row + 1];
-        if (path.length() != prefix.length() + end - start + SUFFIX.length()
+        int begin = prefix.length();
+        if (encodeDirectories && start < end && names[start] < DIRECTORIES.length) {
+            String directory = DIRECTORIES[names[start++]];
+            if (!path.startsWith(directory, begin)) return false;
+            begin += directory.length();
+        }
+        if (path.length() != begin + end - start + SUFFIX.length()
                 || !path.startsWith(prefix) || !path.endsWith(SUFFIX)) return false;
         for (int p = start; p < end; p++) {
-            if (names[p] != path.charAt(prefix.length() + p - start)) return false;
+            if (names[p] != path.charAt(begin + p - start)) return false;
         }
         return true;
     }
@@ -176,8 +205,11 @@ public final class ModelFiles extends AbstractSet<ResourceLocation> {
                 if (!hasNext()) throw new NoSuchElementException();
                 int row = next++;
                 if (rows[row] instanceof Original original) return original.id;
-                String name = new String(names, offsets[row], offsets[row + 1] - offsets[row], StandardCharsets.US_ASCII);
-                return ResourceLocation.fromNamespaceAndPath(rows[row].namespace(), prefix + name + SUFFIX);
+                int start = offsets[row], end = offsets[row + 1];
+                String directory = encodeDirectories && start < end && names[start] < DIRECTORIES.length
+                        ? DIRECTORIES[names[start++]] : "";
+                String name = new String(names, start, end - start, StandardCharsets.US_ASCII);
+                return ResourceLocation.fromNamespaceAndPath(rows[row].namespace(), prefix + directory + name + SUFFIX);
             }
         };
     }

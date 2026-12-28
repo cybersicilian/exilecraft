@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 10:39 MST, by codex-mcp-client: Distinct beams and moving signs for the six star rites (#3712). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 10:44 MST, by codex-mcp-client: Compact lookup experiments and offline checks (#3709). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**2026-12-28 · [Compact lookups](docs/compact-lookups.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Model prefix tokens, ordered English fallback and chemistry symbol sharing are Compact-only experiments, off by default. Offline overlays, language reloads and all 45,140 chemistry rows passed. [#3750](https://github.com/cybersicilian/exilecraft/issues/3750) holds the game until stable. Verify combined physical bytes on two living visits. Compare Java 25 headers separately.
 
 **2026-12-28 · Tutorial QA** · #3750 requires `7001070e1`, `73be1cd0e` and `b3d23953c`. Resume h-9e708f for #3738 and #3739 when h-d65612 confirms the shared .8 package and slot.
 
@@ -362,6 +364,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-28 10:44 MST** · codex-mcp-client · `h-e076e4` — Compact lookup experiments and offline checks (#3709). **Next:** Once #3750 clears stability hold, h-d65612 owns the single game and recorder.
 - **2026-12-28 10:39 MST** · codex-mcp-client · `h-8d3695` — Distinct beams and moving signs for the six star rites (#3712). **Next:** #3750 check preview, cancellation, indoor signs, both beams, damaged layer and reload in the paired client.
 <!-- /composite:deltas -->
 

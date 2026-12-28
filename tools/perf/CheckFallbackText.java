@@ -51,7 +51,10 @@ public final class CheckFallbackText {
         var field = ClientLanguage.class.getDeclaredField("componentStorage");
         field.setAccessible(true);
         for (int i = 0; i < 3; i++) {
-            var text = ImmutableMap.of(new String("key"), new String(value), "override", "English" + i);
+            var builder = ImmutableMap.<String, String>builder();
+            builder.put(new String("key"), new String(value)).put("override", "English" + i);
+            if (i == 1) for (int j = 0; j < 6000; j++) builder.put("extra" + j, "value" + j);
+            var text = builder.buildOrThrow();
             var input = ctor.newInstance(text, i == 1, components);
             apply.invoke(listener, input, resources, InactiveProfiler.INSTANCE);
             var output = ClientLanguageGetter.getEN_US();
@@ -59,6 +62,12 @@ public final class CheckFallbackText {
                     || field.get(output) != components || (output == input) == enabled
                     || (output.getLanguageData().keySet().iterator().next() == key) != enabled
                     || (output.getLanguageData().get(key) == value) != enabled) throw new AssertionError();
+            if (i == 1) {
+                boolean dense = enabled && Boolean.getBoolean("exilecraft.compact")
+                        && Boolean.getBoolean("exilecraft.experiment.denseFallback");
+                if (!output.getOrDefault("extra5999", "bad").equals("value5999")
+                        || (output.getLanguageData() instanceof ImmutableMap) == dense) throw new AssertionError();
+            }
             primary.put("override", "changed");
             if (!output.getOrDefault("override", "bad").equals("English" + i)) throw new AssertionError();
         }

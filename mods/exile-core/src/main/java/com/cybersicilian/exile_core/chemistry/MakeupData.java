@@ -126,8 +126,17 @@ public final class MakeupData extends SimpleJsonResourceReloadListener {
         if (json != null && json.isJsonObject() && json.getAsJsonObject().has("items")) {
             // Item IDs repeat the same ordered symbols. Split each distinct row once and share its immutable list.
             Map<String, List<String>> rows = new HashMap<>();
+            // The dictionary lives only for this parse. Share equal symbols even across unequal rows.
+            Map<String, String> symbols = Boolean.getBoolean("exilecraft.compact")
+                    && Boolean.getBoolean("exilecraft.experiment.makeupSymbols") ? new HashMap<>() : null;
             for (Map.Entry<String, JsonElement> en : json.getAsJsonObject().getAsJsonObject("items").entrySet()) {
-                out.put(en.getKey(), rows.computeIfAbsent(en.getValue().getAsString(), row -> List.of(row.split(" "))));
+                out.put(en.getKey(), rows.computeIfAbsent(en.getValue().getAsString(), row -> {
+                    String[] parts = row.split(" ");
+                    if (symbols != null) {
+                        for (int i = 0; i < parts.length; i++) parts[i] = symbols.computeIfAbsent(parts[i], s -> s);
+                    }
+                    return List.of(parts);
+                }));
             }
         }
         base = b = Map.copyOf(out);

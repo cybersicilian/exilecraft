@@ -51,10 +51,23 @@ done
 for enabled in false true; do
     "${jvm[@]}" -Dexilecraft.optimize.modelPaths="$enabled" -cp "transformed:$out:$cp" CheckModelLookup "$enabled"
 done
+"${jvm[@]}" -Dexilecraft.compact=true -Dexilecraft.experiment.modelPrefixes=true \
+    -cp "transformed:$out:$cp" CheckModelLookup true
 if [[ ${2:-} == --measure ]]; then
     for index in true false; do
         "${jvm[@]}" --add-opens java.base/java.lang.invoke=ALL-UNNAMED -cp "transformed:$out:$cp" \
             CheckModelFiles "$game" "$index" verify | tee "$index.log"
     done
     diff <(grep '^entries=' true.log) <(grep '^entries=' false.log)
+fi
+if [[ ${2:-} == --prefixes ]]; then
+    for prefixes in false true true false; do
+        printf 'modelPrefixes=%s\n' "$prefixes"
+        "${jvm[@]}" -Dexilecraft.compact=true -Dexilecraft.experiment.modelPrefixes="$prefixes" \
+            --add-opens java.base/java.lang.invoke=ALL-UNNAMED -cp "transformed:$out:$cp" \
+            CheckModelFiles "$game" true verify | tee sample.log
+        grep '^entries=' sample.log > current.digest
+        if [[ -e baseline.digest ]]; then diff baseline.digest current.digest
+        else cp current.digest baseline.digest; fi
+    done
 fi

@@ -40,6 +40,24 @@ public final class CheckSharedText {
         check(SharedText.snapshot(ImmutableMap.of("key", "later"), fallback).equals(fallback));
     }
 
+    static void verifyDense(int size, boolean dense) {
+        var source = ImmutableMap.<String, String>builder();
+        for (int i = 0; i < size; i++) source.put("entry" + i, new String("same"));
+        var frozen = source.buildOrThrow();
+        String value = new String("same");
+        var primary = new HashMap<>(Map.of("entry0", value));
+        var result = SharedText.snapshot(primary, frozen);
+        check((result instanceof ImmutableMap) != dense);
+        check(result.equals(frozen) && frozen.equals(result));
+        check(new ArrayList<>(result.entrySet()).equals(new ArrayList<>(frozen.entrySet())));
+        check(result.values().stream().allMatch(v -> v == value));
+        primary.clear();
+        check(result.get("entry0") == value && result.getOrDefault("missing", "default").equals("default"));
+        try { result.put("new", "bad"); throw new AssertionError(); } catch (UnsupportedOperationException expected) {}
+        try { result.entrySet().iterator().next().setValue("bad"); throw new AssertionError(); }
+        catch (UnsupportedOperationException expected) {}
+    }
+
     static String collect(Path mods, String locale) throws Exception {
         var digest = MessageDigest.getInstance("SHA-256");
         try (var jars = Files.list(mods)) {
@@ -111,7 +129,12 @@ public final class CheckSharedText {
 
     public static void main(String[] args) throws Exception {
         verify();
-        if (args.length == 0) return;
+        if (args.length == 0) {
+            verifyDense(6000, Boolean.getBoolean("exilecraft.compact")
+                    && Boolean.getBoolean("exilecraft.experiment.denseFallback"));
+            verifyDense(4096, false); // Sparse power-of-two allocation would cost too much.
+            return;
+        }
         String hash = collect(Path.of(args[0]), args[1]);
         System.out.printf("%s %s files=%d+%d hash=%s ", args[1], args[2], base.size(), overlay.size(), hash);
         check(!base.isEmpty() && ("en_us".equals(args[1]) || !overlay.isEmpty()));

@@ -85,6 +85,11 @@ public final class CheckModelLookup {
             var key = id("n", "sub/" + i);
             source.put(key, new Resource(selected, new ModelFile(base, key.getPath()), ResourceMetadata.EMPTY_SUPPLIER));
         }
+        var special = List.of("block/a/b", "item/a/b", "block/", "item/", "block", "itemized/q", "", "blocks/foo");
+        for (String name : special) {
+            var key = id("n", name);
+            source.put(key, new Resource(selected, new ModelFile(base, key.getPath()), ResourceMetadata.EMPTY_SUPPLIER));
+        }
         var custom = new Resource(selected, () -> new ByteArrayInputStream(new byte[]{42}));
         var secondNs = id("other", "aan");
         source.put(secondNs, custom);
@@ -92,6 +97,12 @@ public final class CheckModelLookup {
         var table = ModelFiles.compact(frozen);
         check(table != frozen && table.size() == frozen.size());
         check(Arrays.equals(table.keySet().toArray(), frozen.keySet().toArray()));
+        for (String name : special) {
+            var key = id("n", name);
+            var file = (ModelFile) ((ResourceAccess) table.get(key)).exile$modelStream();
+            check(file.path().equals(key.getPath()) && file.root() == base);
+        }
+        check(!table.containsKey(id("n", "block/a")) && !table.containsKey(id("n", "other/a/b")));
         check(table.get(secondNs) == custom && table.get(id("n", "meta")) == frozen.get(id("n", "meta")));
         check(table.get(first).source() == selected && read(table.get(first)).equals("b"));
         check(read(table.get(other)).equals("b2") && table.get(id("unknown", "aan")) == null);
