@@ -5,7 +5,10 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.cybersicilian.exile.rules.forging.ForgeQuality;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.List;
+import java.util.regex.Pattern;
 import org.junit.jupiter.api.Test;
 
 class CarveGridTest {
@@ -67,6 +70,45 @@ class CarveGridTest {
     }
 
     @Test
+    void enclosedWasteCanBeParedWithoutDamagingEitherNeighbour() {
+        PixelMask piece = PixelMask.parse(List.of("", "", "..#.#.........."));
+        CarveGrid.Work work = CarveGrid.Work.lay(piece, true);
+        assertEquals(CarveGrid.Grain.ACROSS, work.grain());
+        CarveGrid.Cut cut = CarveGrid.cut(work, 3, 2);
+        assertFalse(cut.tore());
+        assertEquals(0, cut.work().nicks());
+        assertTrue(cut.work().stock().has(2, 2));
+        assertTrue(cut.work().stock().has(4, 2));
+        assertFalse(cut.work().stock().has(3, 2));
+    }
+
+    @Test
+    void everyShippedWoodPatternCanBeFinishedCleanly() throws Exception {
+        Path root = Path.of("").toAbsolutePath();
+        while (root != null && !Files.isDirectory(root.resolve("mods/exile-tinkers"))) root = root.getParent();
+        assertTrue(root != null, "repository root not found");
+        Path patterns = root.resolve("mods/exile-tinkers/src/main/resources/data/exile_tinkers/exile/knapping");
+        Pattern row = Pattern.compile("\"([.#]{16})\"");
+        int checked = 0;
+        try (var files = Files.list(patterns)) {
+            for (Path file : files.filter(p -> p.toString().endsWith(".json")).toList()) {
+                String json = Files.readString(file);
+                if (!json.matches("(?s).*\"media\"\\s*:\\s*\\[[^]]*\"wood\"[^]]*].*")) continue;
+                var matcher = row.matcher(json);
+                var rows = new java.util.ArrayList<String>();
+                while (matcher.find()) rows.add(matcher.group(1));
+                assertEquals(16, rows.size(), file.toString());
+                CarveGrid.Work w = whittleWithTheGrain(CarveGrid.Work.lay(PixelMask.parse(rows), true));
+                assertTrue(w.done(), file.toString());
+                assertEquals(0, w.nicks(), file.toString());
+                assertFalse(w.tore(), file.toString());
+                checked++;
+            }
+        }
+        assertTrue(checked >= 23, "wood patterns were not found");
+    }
+
+    @Test
     void aNickIsAMissingPixelAndThreeSplitIt() {
         CarveGrid.Work w = CarveGrid.Work.lay(HANDLE, false);
         w = CarveGrid.cut(w, 10, 2).work();
@@ -108,12 +150,21 @@ class CarveGridTest {
                 for (int x = 0; x < PixelMask.SIZE; x++) {
                     boolean waste = w.stock().has(x, y) && !w.piece().has(x, y);
                     boolean outerEnd = !w.stock().has(x - g.dx, y - g.dy) || !w.stock().has(x + g.dx, y + g.dy);
-                    if (waste && outerEnd) {
+                    boolean enclosed = hasPieceAlong(w.piece(), x, y, g.dx, g.dy)
+                            && hasPieceAlong(w.piece(), x, y, -g.dx, -g.dy);
+                    if (waste && (outerEnd || enclosed)) {
                         w = CarveGrid.cut(w, x, y).work();
                     }
                 }
             }
         }
         return w;
+    }
+
+    private static boolean hasPieceAlong(PixelMask piece, int x, int y, int dx, int dy) {
+        for (x += dx, y += dy; x >= 0 && x < PixelMask.SIZE && y >= 0 && y < PixelMask.SIZE; x += dx, y += dy) {
+            if (piece.has(x, y)) return true;
+        }
+        return false;
     }
 }

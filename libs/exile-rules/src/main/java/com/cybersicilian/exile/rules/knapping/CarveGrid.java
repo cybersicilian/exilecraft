@@ -11,7 +11,8 @@ import com.cybersicilian.exile.rules.forging.ForgeQuality;
  *   <li><b>A cut into the piece nicks it</b>: that pixel is gone from the item. {@link #SPLIT_AT} nicks split it.</li>
  *   <li><b>Wood has a grain</b> along the piece's long axis ({@link #grainOf}). A cut with wood still on both sides
  *       along the grain tears the next pixel along it off too, and the piece's pixels beside the tear come out
- *       {@code rough} (splintered). Cut each fibre from its outer end inward and nothing tears. Bone has no grain.</li>
+ *       {@code rough} (splintered). Waste enclosed between retained pixels can be pared cleanly. Cut each fibre
+ *       from its outer end inward and nothing tears. Bone has no grain.</li>
  *   <li><b>A stroke</b> (use held and swept) cuts every cell on the line between two hits, in order.</li>
  * </ul>
  * The piece is done when no stock outside it is left. Its record is what the item shows: the missing pixels and the
@@ -75,7 +76,11 @@ public final class CarveGrid {
         PixelMask stock = w.stock().without(x, y);
         PixelMask rough = w.rough();
         Grain g = w.grain();
-        boolean tore = g != Grain.NONE && w.stock().has(x - g.dx, y - g.dy) && w.stock().has(x + g.dx, y + g.dy);
+        boolean enclosedWaste = g != Grain.NONE && !w.piece().has(x, y)
+                && boundedByPiece(w.piece(), x, y, g.dx, g.dy)
+                && boundedByPiece(w.piece(), x, y, -g.dx, -g.dy);
+        boolean tore = g != Grain.NONE && !enclosedWaste
+                && w.stock().has(x - g.dx, y - g.dy) && w.stock().has(x + g.dx, y + g.dy);
         if (tore) {
             int tx = x + g.dx;
             int ty = y + g.dy;
@@ -90,6 +95,13 @@ public final class CarveGrid {
         }
         Work after = new Work(w.piece(), stock, rough, w.tore() || tore, g);
         return new Cut(outcome(after), after, tore);
+    }
+
+    private static boolean boundedByPiece(PixelMask piece, int x, int y, int dx, int dy) {
+        for (x += dx, y += dy; x >= 0 && x < PixelMask.SIZE && y >= 0 && y < PixelMask.SIZE; x += dx, y += dy) {
+            if (piece.has(x, y)) return true;
+        }
+        return false;
     }
 
     /**

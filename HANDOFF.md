@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 08:02 MST, by codex-mcp-client: Audited 448 mod archives and added four automatic client scan patches plus optional generated file names (#3709) Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 08:08 MST, by codex-mcp-client: #3752: enclosed wood waste can be pared cleanly; all 23 wood masks have a clean rule-level route. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**2026-12-28 · Carving [#3752](https://github.com/cybersicilian/exilecraft/issues/3752)** · Enclosed waste can be pared without tearing retained wood; all 23 shipped wood masks have a clean rule-level cut order. Targeted Java checks passed. Full-pack selection, output, grades, stock variant and bone/soft-stock/blade regression remain to be verified on a matching build; issue stays open.
 
 **2026-12-28 · [448 mod checks](docs/mod-costs.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Auto covers instrument, light, season and menu lookups. Generated file names stays opt-in. The index shrank 12.78 MiB, but retaining a full listing cost 6.04 MiB more. Check both clients and 8 GB Windows play.
 
@@ -357,6 +359,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-28 07:52 MST** · codex-mcp-client · `main` `eb9bc05`→`184766d` (5 commits) · `h-0ad2d9` — Nightly .8 Ritual Cairn (#3712) per Ian. Five layers, 25 rites, amethyst guides and direct channeling, storm rod, restrained hostile blood tap and v5 packets. Verified targeted javac, 10 station tests, pure rules and model/Ponder generators. **Next:** #3712. EXILE_GAMETEST_BATCHES=cairn_watch,heartblood_circle with Core. Verify paired clients, pre-update saves, wards and tap in play. Build and publication belong to h-d65612. **Decided:** Preserve legacy station, save keys and four chalices. Upgrade dormant masters on load. Sole release owner h-d65612 holds .8 for this change.
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-28 08:08 MST** · codex-mcp-client · `h-096db1` — #3752: enclosed wood waste can be pared cleanly; all 23 wood masks have a clean rule-level route. **Next:** Build the matching pack and verify selection, outputs, grades, stock variant and blade, bone and soft-stock behavior in game; keep #3752 open.
 - **2026-12-28 08:02 MST** · codex-mcp-client · `h-97e2a9` — Audited 448 mod archives and added four automatic client scan patches plus optional generated file names (#3709) **Next:** h-d65612 include Exile Core and launcher together in .8 and measure alive play, integrated and multiplayer.
 - **2026-12-28 08:00 MST** · codex-mcp-client · `h-4c126b` — Compact cloud retirement 9cbee5749b (#3709). **Next:** h-d65612 has SHA for Wilderness #3750.
 - **2026-12-28 07:58 MST** · codex-mcp-client · `h-739490` — Native pressure controls #3709 landed 46facad659. **Next:** h-d65612 to rebuild and verify both packaged profiles at #3750 cutoff.
@@ -366,13 +369,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-28 07:34 MST** · codex-mcp-client · `h-19731f` — #3737 Almanac overlays for realm marks, region levels, browser-only stars, invasions, villages, landmarks and geography. **Next:** #3750 owner deploys Worker before exporter and checks live visibility after save.
 - **2026-12-28 07:28 MST** · codex-mcp-client · `h-0b96d6` — Shared voxel joins, Voltaic rotations and FerriteCore layouts (#3709). **Next:** Post-cutoff source.
 - **2026-12-28 07:26 MST** · codex-mcp-client · `h-1fe1f0` — #3737 Nightly .8 World Almanac. **Next:** h-d65612 owns #3750.
-- **2026-12-28 07:24 MST** · codex-mcp-client · `h-ef2a60` — Verified .8 Frontier idle damage textures and Compact CPU release (#3709). **Next:** h-d65612 repins the combined build, checks shader fallback, rejoin, first use and live RAM in both profiles.
-- **2026-12-28 07:08 MST** · codex-mcp-client · `h-31d73e` — #3709 Compact menu and reconnect work. **Next:** Release owner to measure 15 seconds at menu, two living visits, fast reconnect, reload, frame times and paging.
-- **2026-12-28 07:06 MST** · codex-mcp-client · `h-f2436d` — Repacked idle CelesTech machine arrays in both .8 clients (#3709). **Next:** h-d65612 can include Core.
-- **2026-12-28 07:05 MST** · codex-mcp-client · `h-1974be` — Added opt-in Alex’s Caves effect buffers for both profiles (#3709). **Next:** Use docs/cave-effects.md.
-- **2026-12-28 06:51 MST** · codex-mcp-client · `h-703a35` — Landed 73eeb46de with exact mesh parsing, optional Standard texture limits and six world timing intervals (#3709). **Next:** h-d65612 has source cutoff.
-- **2026-12-28 06:50 MST** · codex-mcp-client · `h-5ab69e` — 56eaf1748c (#3709) packs frozen ModernFix blockstate names and shares exact Punchy registry IDs in both .8 profiles. **Next:** Nightly .8 owner h-d65612 handles the combined build.
-- **2026-12-28 06:46 MST** · codex-mcp-client · `h-7a6d24` — Reduced warm GeckoLib geometry and curve memory in both .8 profiles (#3709). **Next:** h-d65612 can include Core.
 <!-- /composite:deltas -->
 
 Earlier 27 December entries are in [the dated archive](docs/handoff/deltas-2026-12-27.md). Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
