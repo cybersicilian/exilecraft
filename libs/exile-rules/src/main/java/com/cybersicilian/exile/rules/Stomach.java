@@ -5,6 +5,7 @@ import java.util.Deque;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
+import java.util.function.UnaryOperator;
 
 /**
  * The recent meals, weighted by calories, and the meals half of the XP multiplier: density x balance x variety
@@ -23,11 +24,17 @@ public final class Stomach {
 
     private final RulesConfig cfg;
     private final FoodConfig food;
+    private final UnaryOperator<String> family;
     private final Deque<Entry> entries = new ArrayDeque<>();
 
     public Stomach(RulesConfig cfg) { this(cfg, FoodConfig.DEFAULTS); }
 
     public Stomach(RulesConfig cfg, FoodConfig food) {
+        this(cfg, food, UnaryOperator.identity());
+    }
+
+    public Stomach(RulesConfig cfg, FoodConfig food, UnaryOperator<String> family) {
+        this.family = family;
         this.cfg = cfg;
         this.food = food;
     }
@@ -36,7 +43,8 @@ public final class Stomach {
 
     /** How much a new serving of {@code foodId} counts for, given the servings of it already in the window. */
     public double repeatFactor(String foodId) {
-        long earlier = entries.stream().filter(e -> e.foodId().equals(foodId)).count();
+        String dish = family.apply(foodId);
+        long earlier = entries.stream().filter(e -> family.apply(e.foodId()).equals(dish)).count();
         return Math.max(food.repeatFloor(), 1.0 - food.repeatStep() * earlier);
     }
 
@@ -92,7 +100,7 @@ public final class Stomach {
     /** Variety factor: each distinct dish with enough calories in the window adds a bonus, up to a cap. Raw food never counts. */
     public double variety() {
         Map<String, Double> byFood = new HashMap<>();
-        for (Entry e : entries) if (e.tier().isDish()) byFood.merge(e.foodId(), e.calories(), Double::sum);
+        for (Entry e : entries) if (e.tier().isDish()) byFood.merge(family.apply(e.foodId()), e.calories(), Double::sum);
         long distinct = byFood.values().stream().filter(c -> c >= cfg.varietyMinCalories()).count();
         long counted = Math.max(0, Math.min(distinct, cfg.varietyMaxDishes()) - 1);
         return 1.0 + cfg.varietyPerDish() * counted;

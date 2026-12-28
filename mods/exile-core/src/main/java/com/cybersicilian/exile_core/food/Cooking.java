@@ -99,7 +99,8 @@ public final class Cooking {
         FoodTable.Entry row = FoodTable.INSTANCE.entry(output.getItem());
         double xp = Cuisine.cookingXp(baseXp != null ? baseXp : row == null ? null : row.xp(), tier, ExileFood.CFG);
         if (xp <= 0) return output;
-        boolean first = ExileXp.of(cook).progress().first("cook:" + (food == null ? output.getItem().toString() : food.id())) > 1;
+        boolean first = FoodTable.INSTANCE.firstCook(ExileXp.of(cook).progress(),
+                food == null ? output.getItem().toString() : food.id());
         ExileXp.award(cook, Skill.COOKING, xp * (output.getCount() + (first ? SkillRules.FIRST_MULTIPLIER - 1.0 : 0.0)));
         return output;
     }

@@ -7,6 +7,19 @@ transferring fall damage, give special attacks kill credit without extra swings,
 heals on the recipient. Keep racial costs when a trait offers immunity. The [combination trials](../creation-playtests.md#combinations)
 cover the resulting tradeoffs. No change to trait points, slots or saved picks.
 
+## Content review, routes and food families (#3751, 2026-12-27)
+
+Let the actual pack determine the route. The designator works without optical routing, so the
+mirror follows it only where that block exists. The jungle and mine tasks use structure tags
+shared with surviving sites. Old Workings traders look near the gallery floor because a fixed
+world height would miss mines dug down from high ground. Keep the Ice Maze option in Act 3.
+The Hardlands Resonator still counts for a traveller who reaches it.
+
+Keep the named flavour and a record of every tasted item. A food row's optional `variety`
+groups repeat penalties, calorie-weighted variety, Cooking firsts and heart credit. The best
+tier in a family pays once. Grandfather every point already earned in an older save.
+A serving still uses its own nutrition, shelf life, table effect, appearance and recipe.
+
 ## Creation choices in play (2026-12-27, #3749)
 
 Keep a choice when it changes a route, loadout, target, resource or timing decision. A class makes that

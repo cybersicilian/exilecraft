@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.food;
 
 import com.cybersicilian.exile.rules.Cuisine;
 import com.cybersicilian.exile.rules.FoodTier;
+import com.cybersicilian.exile_core.data.FoodTable;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import net.minecraft.core.HolderLookup;
@@ -16,17 +17,14 @@ import net.neoforged.neoforge.common.util.INBTSerializable;
  */
 public final class FoodState implements INBTSerializable<CompoundTag> {
     private final Map<String, FoodTier> eatenEver = new LinkedHashMap<>();
+    private final Map<String, FoodTier> credited = new LinkedHashMap<>();
     /** Active table effects: effect id to the game tick it ends. */
     private final Map<String, Long> tableEffects = new LinkedHashMap<>();
     private long secondsStarving;
 
-    /** Records a dish eaten; returns true the first time. Raw food is not a dish and is not recorded. */
+    /** Records a dish eaten and returns true for the first taste of a family. Raw food is not a dish and is not recorded. */
     public boolean recordEaten(String foodId, FoodTier tier) {
-        if (!tier.isDish()) return false;
-        FoodTier old = eatenEver.get(foodId);
-        if (old != null && old.ordinal() >= tier.ordinal()) return false;
-        eatenEver.put(foodId, tier);
-        return old == null;
+        return FoodTable.INSTANCE.families().taste(eatenEver, credited, foodId, tier);
     }
 
     public Map<String, FoodTier> eatenEver() { return eatenEver; }
@@ -47,7 +45,7 @@ public final class FoodState implements INBTSerializable<CompoundTag> {
         return tableEffects;
     }
 
-    public double varietyHearts() { return Cuisine.varietyHearts(Cuisine.heartPoints(eatenEver), ExileFood.CFG); }
+    public double varietyHearts() { return Cuisine.varietyHearts(Cuisine.heartPoints(credited), ExileFood.CFG); }
 
     /** Counts a second at zero calories (or resets the clock); returns the seconds starving so far. */
     public long tickStarving(boolean empty) {
@@ -61,6 +59,9 @@ public final class FoodState implements INBTSerializable<CompoundTag> {
         CompoundTag eaten = new CompoundTag();
         eatenEver.forEach((k, v) -> eaten.putString(k, v.id()));
         tag.put("eaten", eaten);
+        CompoundTag paid = new CompoundTag();
+        credited.forEach((k, v) -> paid.putString(k, v.id()));
+        tag.put("credited", paid);
         CompoundTag effects = new CompoundTag();
         tableEffects.forEach(effects::putLong);
         tag.put("table_effects", effects);
@@ -72,6 +73,10 @@ public final class FoodState implements INBTSerializable<CompoundTag> {
         eatenEver.clear();
         CompoundTag eaten = tag.getCompound("eaten");
         for (String k : eaten.getAllKeys()) FoodTier.byId(eaten.getString(k)).ifPresent(t -> eatenEver.put(k, t));
+        credited.clear();
+        // Before families, each dish in the collection had already paid its full heart points.
+        CompoundTag paid = tag.contains("credited", CompoundTag.TAG_COMPOUND) ? tag.getCompound("credited") : eaten;
+        for (String k : paid.getAllKeys()) FoodTier.byId(paid.getString(k)).ifPresent(t -> credited.put(k, t));
         tableEffects.clear();
         CompoundTag effects = tag.getCompound("table_effects");
         for (String k : effects.getAllKeys()) tableEffects.put(k, effects.getLong(k));

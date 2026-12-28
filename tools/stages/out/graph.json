@@ -52,7 +52,7 @@
    "act": 3,
    "tab": "first_spark",
    "title": "First Spark",
-   "description": "Make electricity and string it between buildings, store in drawers and vaults, cook by machine, write your own spells, and empty the Monument.",
+   "description": "Make electricity and string it between buildings, store in drawers and vaults, cook by machine, write your own spells, and hunt among the wrecks of the Ice Maze.",
    "signature": {
     "node": "overhead",
     "type": "transmission",
@@ -1919,7 +1919,7 @@
    "exists": false,
    "hidden": false,
    "title": "The Air Lure",
-   "description": "A sealed-air tank, three titanium alloy sheets and a prometheum ingot at the Heartblood Altar. Opened at the Shelf's tether stone, it calls the Selenarch.",
+   "description": "A sealed-air tank, three titanium alloy sheets and a prometheum ingot at the Sacrificial Plinth. Opened at the Shelf's tether stone, it calls the Selenarch.",
    "pillar": "fight",
    "criteria": [
     "An Air Lure"
@@ -2188,6 +2188,342 @@
     "give @s exile_frontier:air_lure 1",
     "exile boss selenarch trial",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Selenarch\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:above_the_sky/frame_vacuum_freezer",
+   "tab": "above_the_sky",
+   "tabTitle": "Above the Sky",
+   "node": "frame_vacuum_freezer",
+   "act": 9,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Vacuum Freezer",
+   "description": "Hammer the frame shown in the plan. Freeze snow into portable water for an enclosed lunar base. Use 4 × Snow Block on the Vacuum Freezer to get 1 × Ice.",
+   "pillar": "settle",
+   "criteria": [
+    "Work the Vacuum Freezer"
+   ],
+   "parent": "exile_frontier:above_the_sky/root",
+   "after": [
+    "exile_frontier:above_the_sky/root"
+   ],
+   "stage": "/function exile_stage:above_the_sky/frame_vacuum_freezer",
+   "commands": [
+    "# Vacuum Freezer (exile_frontier:above_the_sky/frame_vacuum_freezer), act 9",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s from exile_frontier:wither/root",
+    "advancement grant @s from exile_frontier:ender_dragon/root",
+    "advancement grant @s only exile_frontier:above_the_sky/root",
+    "advancement grant @s until exile_frontier:above_the_sky/root",
+    "exile trial skill all 65",
+    "give @s minecraft:dragon_breath 4",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Vacuum Freezer\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:above_the_sky/frame_daylight_breeder",
+   "tab": "above_the_sky",
+   "tabTitle": "Above the Sky",
+   "node": "frame_daylight_breeder",
+   "act": 9,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Daylight Breeder",
+   "description": "Leave the glass collectors open to the sky to breed fuel for the fusion reactor. Assemble the plan and strike the frame with a hammer.",
+   "pillar": "power",
+   "criteria": [
+    "Form the Daylight Breeder"
+   ],
+   "parent": "exile_frontier:above_the_sky/root",
+   "after": [
+    "exile_frontier:above_the_sky/root"
+   ],
+   "stage": "/function exile_stage:above_the_sky/frame_daylight_breeder",
+   "commands": [
+    "# Daylight Breeder (exile_frontier:above_the_sky/frame_daylight_breeder), act 9",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s from exile_frontier:wither/root",
+    "advancement grant @s from exile_frontier:ender_dragon/root",
+    "advancement grant @s only exile_frontier:above_the_sky/root",
+    "advancement grant @s until exile_frontier:above_the_sky/root",
+    "exile trial skill all 65",
+    "give @s minecraft:dragon_breath 4",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Daylight Breeder\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:above_the_sky/frame_fusion_reactor",
+   "tab": "above_the_sky",
+   "tabTitle": "Above the Sky",
+   "node": "frame_fusion_reactor",
+   "act": 9,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Fusion Reactor",
+   "description": "Prepare fuel in the daylight breeder and give the reactor a power outlet for the orbital works. Assemble the plan and strike the frame with a hammer.",
+   "pillar": "power",
+   "criteria": [
+    "Form the Fusion Reactor"
+   ],
+   "parent": "exile_frontier:above_the_sky/root",
+   "after": [
+    "exile_frontier:above_the_sky/root"
+   ],
+   "stage": "/function exile_stage:above_the_sky/frame_fusion_reactor",
+   "commands": [
+    "# Fusion Reactor (exile_frontier:above_the_sky/frame_fusion_reactor), act 9",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s from exile_frontier:wither/root",
+    "advancement grant @s from exile_frontier:ender_dragon/root",
+    "advancement grant @s only exile_frontier:above_the_sky/root",
+    "advancement grant @s until exile_frontier:above_the_sky/root",
+    "exile trial skill all 65",
+    "give @s minecraft:dragon_breath 4",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Fusion Reactor\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:above_the_sky/frame_teleporter_pad",
+   "tab": "above_the_sky",
+   "tabTitle": "Above the Sky",
+   "node": "frame_teleporter_pad",
+   "act": 9,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Teleporter Pad",
+   "description": "Power a pair of pads and give both sockets matching keys. Keep the landing space clear. Assemble the plan and strike the frame with a hammer.",
+   "pillar": "move",
+   "criteria": [
+    "Form the Teleporter Pad"
+   ],
+   "parent": "exile_frontier:above_the_sky/root",
+   "after": [
+    "exile_frontier:above_the_sky/root"
+   ],
+   "stage": "/function exile_stage:above_the_sky/frame_teleporter_pad",
+   "commands": [
+    "# Teleporter Pad (exile_frontier:above_the_sky/frame_teleporter_pad), act 9",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s from exile_frontier:wither/root",
+    "advancement grant @s from exile_frontier:ender_dragon/root",
+    "advancement grant @s only exile_frontier:above_the_sky/root",
+    "advancement grant @s until exile_frontier:above_the_sky/root",
+    "exile trial skill all 65",
+    "give @s minecraft:dragon_breath 4",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Teleporter Pad\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:above_the_sky/frame_dissolving_plant",
+   "tab": "above_the_sky",
+   "tabTitle": "Above the Sky",
+   "node": "frame_dissolving_plant",
+   "act": 9,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Dissolving Plant",
+   "description": "Supply hydrochloric acid to the copper tank to separate metals from lunar ore. Assemble the plan and strike the frame with a hammer.",
+   "pillar": "make",
+   "criteria": [
+    "Form the Dissolving Plant"
+   ],
+   "parent": "exile_frontier:above_the_sky/root",
+   "after": [
+    "exile_frontier:above_the_sky/root"
+   ],
+   "stage": "/function exile_stage:above_the_sky/frame_dissolving_plant",
+   "commands": [
+    "# Dissolving Plant (exile_frontier:above_the_sky/frame_dissolving_plant), act 9",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s from exile_frontier:wither/root",
+    "advancement grant @s from exile_frontier:ender_dragon/root",
+    "advancement grant @s only exile_frontier:above_the_sky/root",
+    "advancement grant @s until exile_frontier:above_the_sky/root",
+    "exile trial skill all 65",
+    "give @s minecraft:dragon_breath 4",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Dissolving Plant\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:above_the_sky/frame_reclaimer",
+   "tab": "above_the_sky",
+   "tabTitle": "Above the Sky",
+   "node": "frame_reclaimer",
+   "act": 9,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Reclaimer",
+   "description": "Recover water and growing supplies from scraps and waste for your lunar greenhouse. Assemble the plan and strike the frame with a hammer.",
+   "pillar": "settle",
+   "criteria": [
+    "Form the Reclaimer"
+   ],
+   "parent": "exile_frontier:above_the_sky/root",
+   "after": [
+    "exile_frontier:above_the_sky/root"
+   ],
+   "stage": "/function exile_stage:above_the_sky/frame_reclaimer",
+   "commands": [
+    "# Reclaimer (exile_frontier:above_the_sky/frame_reclaimer), act 9",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s from exile_frontier:wither/root",
+    "advancement grant @s from exile_frontier:ender_dragon/root",
+    "advancement grant @s only exile_frontier:above_the_sky/root",
+    "advancement grant @s until exile_frontier:above_the_sky/root",
+    "exile trial skill all 65",
+    "give @s minecraft:dragon_breath 4",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Reclaimer\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:above_the_sky/frame_sintering_furnace",
+   "tab": "above_the_sky",
+   "tabTitle": "Above the Sky",
+   "node": "frame_sintering_furnace",
+   "act": 9,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Sintering Furnace",
+   "description": "Join the pressing bay to the plasma hearth. Fire carbide powder under argon for cutting tools. Assemble the plan and strike the frame with a hammer.",
+   "pillar": "make",
+   "criteria": [
+    "Form the Sintering Furnace"
+   ],
+   "parent": "exile_frontier:above_the_sky/root",
+   "after": [
+    "exile_frontier:above_the_sky/root"
+   ],
+   "stage": "/function exile_stage:above_the_sky/frame_sintering_furnace",
+   "commands": [
+    "# Sintering Furnace (exile_frontier:above_the_sky/frame_sintering_furnace), act 9",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s from exile_frontier:wither/root",
+    "advancement grant @s from exile_frontier:ender_dragon/root",
+    "advancement grant @s only exile_frontier:above_the_sky/root",
+    "advancement grant @s until exile_frontier:above_the_sky/root",
+    "exile trial skill all 65",
+    "give @s minecraft:dragon_breath 4",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Sintering Furnace\"}]"
    ]
   },
   {
@@ -6429,7 +6765,7 @@
    "route": "alternate",
    "boss": false,
    "challenge": false,
-   "exists": false,
+   "exists": true,
    "hidden": false,
    "title": "Light to Current",
    "description": "Place a Laser Receiver in the path of a beam. Connect wires to draw power from it. The receiver converts three quarters of the beam’s power into electricity.",
@@ -6742,6 +7078,288 @@
    ]
   },
   {
+   "id": "exile_frontier:ender_dragon/frame_descent_rig",
+   "tab": "ender_dragon",
+   "tabTitle": "The Ender Dragon",
+   "node": "frame_descent_rig",
+   "act": 8,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Descent Rig",
+   "description": "Hammer the frame shown in the plan. Rig a slow descent before the Dragon throws you from a tower. Use 1 × Phantom Membrane on the Descent Rig to gain Slow Falling for 3 min.",
+   "pillar": "survive",
+   "criteria": [
+    "Work the Descent Rig"
+   ],
+   "parent": "exile_frontier:ender_dragon/root",
+   "after": [
+    "exile_frontier:ender_dragon/root"
+   ],
+   "stage": "/function exile_stage:ender_dragon/frame_descent_rig",
+   "commands": [
+    "# Descent Rig (exile_frontier:ender_dragon/frame_descent_rig), act 8",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s from exile_frontier:wither/root",
+    "advancement grant @s only exile_frontier:ender_dragon/root",
+    "advancement grant @s until exile_frontier:ender_dragon/root",
+    "exile trial skill all 55",
+    "give @s minecraft:nether_star 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Descent Rig\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:ender_dragon/frame_horizon_scope",
+   "tab": "ender_dragon",
+   "tabTitle": "The Ender Dragon",
+   "node": "frame_horizon_scope",
+   "act": 8,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Horizon Scope",
+   "description": "Hammer the frame shown in the plan. See through the dark while searching the End towers. Use 2 × Golden Carrot on the Horizon Scope to gain Night Vision for 6 min.",
+   "pillar": "explore",
+   "criteria": [
+    "Work the Horizon Scope"
+   ],
+   "parent": "exile_frontier:ender_dragon/root",
+   "after": [
+    "exile_frontier:ender_dragon/root"
+   ],
+   "stage": "/function exile_stage:ender_dragon/frame_horizon_scope",
+   "commands": [
+    "# Horizon Scope (exile_frontier:ender_dragon/frame_horizon_scope), act 8",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s from exile_frontier:wither/root",
+    "advancement grant @s only exile_frontier:ender_dragon/root",
+    "advancement grant @s until exile_frontier:ender_dragon/root",
+    "exile trial skill all 55",
+    "give @s minecraft:nether_star 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Horizon Scope\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:ender_dragon/frame_pearl_recovery",
+   "tab": "ender_dragon",
+   "tabTitle": "The Ender Dragon",
+   "node": "frame_pearl_recovery",
+   "act": 8,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Pearl Recovery",
+   "description": "Hammer the frame shown in the plan. Recover pearls from spare Eyes after opening the portal. Keep them for jumps between ledges. Use 1 × Ender Eye on the Pearl Recovery to get 1 × Ender Pearl.",
+   "pillar": "move",
+   "criteria": [
+    "Work the Pearl Recovery"
+   ],
+   "parent": "exile_frontier:ender_dragon/root",
+   "after": [
+    "exile_frontier:ender_dragon/root"
+   ],
+   "stage": "/function exile_stage:ender_dragon/frame_pearl_recovery",
+   "commands": [
+    "# Pearl Recovery (exile_frontier:ender_dragon/frame_pearl_recovery), act 8",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s from exile_frontier:wither/root",
+    "advancement grant @s only exile_frontier:ender_dragon/root",
+    "advancement grant @s until exile_frontier:ender_dragon/root",
+    "exile trial skill all 55",
+    "give @s minecraft:nether_star 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Pearl Recovery\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:ender_dragon/frame_charge_retort",
+   "tab": "ender_dragon",
+   "tabTitle": "The Ender Dragon",
+   "node": "frame_charge_retort",
+   "act": 8,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Charge Retort",
+   "description": "Hammer the frame shown in the plan. Recover blaze powder from surplus fire charges for Eyes of Ender. Use 3 × Fire Charge on the Charge Retort to get 1 × Blaze Powder.",
+   "pillar": "make",
+   "criteria": [
+    "Work the Charge Retort"
+   ],
+   "parent": "exile_frontier:ender_dragon/root",
+   "after": [
+    "exile_frontier:ender_dragon/root"
+   ],
+   "stage": "/function exile_stage:ender_dragon/frame_charge_retort",
+   "commands": [
+    "# Charge Retort (exile_frontier:ender_dragon/frame_charge_retort), act 8",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s from exile_frontier:wither/root",
+    "advancement grant @s only exile_frontier:ender_dragon/root",
+    "advancement grant @s until exile_frontier:ender_dragon/root",
+    "exile trial skill all 55",
+    "give @s minecraft:nether_star 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Charge Retort\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:ender_dragon/frame_void_anchor",
+   "tab": "ender_dragon",
+   "tabTitle": "The Ender Dragon",
+   "node": "frame_void_anchor",
+   "act": 8,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Void Anchor",
+   "description": "Hammer the frame shown in the plan. Brace for the Dragon’s blows while tearing down the caged crystals. Use 4 × Obsidian on the Void Anchor to gain Resistance for 2 min.",
+   "pillar": "fight",
+   "criteria": [
+    "Work the Void Anchor"
+   ],
+   "parent": "exile_frontier:ender_dragon/root",
+   "after": [
+    "exile_frontier:ender_dragon/root"
+   ],
+   "stage": "/function exile_stage:ender_dragon/frame_void_anchor",
+   "commands": [
+    "# Void Anchor (exile_frontier:ender_dragon/frame_void_anchor), act 8",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s from exile_frontier:wither/root",
+    "advancement grant @s only exile_frontier:ender_dragon/root",
+    "advancement grant @s until exile_frontier:ender_dragon/root",
+    "exile trial skill all 55",
+    "give @s minecraft:nether_star 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Void Anchor\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:ender_dragon/frame_rbmk",
+   "tab": "ender_dragon",
+   "tabTitle": "The Ender Dragon",
+   "node": "frame_rbmk",
+   "act": 8,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "RBMK Reactor",
+   "description": "Build the column grid around the console. Plan cooling and rod control before loading fuel for steam and isotope production. Assemble the plan and strike the frame with a hammer.",
+   "pillar": "power",
+   "criteria": [
+    "Form the RBMK Reactor"
+   ],
+   "parent": "exile_frontier:ender_dragon/root",
+   "after": [
+    "exile_frontier:ender_dragon/root"
+   ],
+   "stage": "/function exile_stage:ender_dragon/frame_rbmk",
+   "commands": [
+    "# RBMK Reactor (exile_frontier:ender_dragon/frame_rbmk), act 8",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s from exile_frontier:wither/root",
+    "advancement grant @s only exile_frontier:ender_dragon/root",
+    "advancement grant @s until exile_frontier:ender_dragon/root",
+    "exile trial skill all 55",
+    "give @s minecraft:nether_star 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"RBMK Reactor\"}]"
+   ]
+  },
+  {
    "id": "exile_core:engineering/crank",
    "tab": "engineering",
    "tabTitle": "Engineering",
@@ -6780,7 +7398,7 @@
    "exists": false,
    "hidden": false,
    "title": "The wrench",
-   "description": "Make a wrench at the workbench. Use it to turn a part; sneak-use to take one back.",
+   "description": "Craft a wrench at a workbench. Use it to rotate a part or sneak and use it to remove the part.",
    "pillar": "",
    "criteria": [
     "Hold a wrench"
@@ -7208,10 +7826,10 @@
    "exists": false,
    "hidden": false,
    "title": "Blueprints",
-   "description": "Record a build on a blueprint and place it again as ghosts to build from.",
+   "description": "Save a design in the journal or obtain a MineTorio blueprint.",
    "pillar": "",
    "criteria": [
-    "A blueprint"
+    "A saved design or a blueprint"
    ],
    "parent": "exile_core:engineering/bench",
    "after": [
@@ -7370,7 +7988,7 @@
    "exists": false,
    "hidden": false,
    "title": "A seed packet",
-   "description": "Carry two stacks of one kind of seed and they fold into a seed packet by themselves. Every line keeps its genes; sneak-use it in the air to pick the line you plant.",
+   "description": "Carry two stacks of the same crop's seeds to form a packet. Each line keeps its genes. Sneak and use the packet in the air to choose a line.",
    "pillar": "",
    "criteria": [
     "A seed packet"
@@ -7398,7 +8016,7 @@
    "exists": false,
    "hidden": false,
    "title": "The seed library",
-   "description": "Make a seed library (3 wooden slabs, 4 planks, 2 paper) and sneak-use it with an empty hand to file every seed you carry. Use it to raise its board and take a packet of any line.",
+   "description": "Craft a seed library with three wooden slabs, four planks and two paper. Sneak and use it empty-handed to store all your seeds. Open the board empty-handed to withdraw a packet.",
    "pillar": "",
    "criteria": [
     "Place a seed library"
@@ -8666,17 +9284,17 @@
    "challenge": false,
    "exists": false,
    "hidden": true,
-   "title": "Jungle Temple",
-   "description": "Find a mossy temple in the jungle and go down its stairs. Mind the traps.",
+   "title": "Overgrown Reliquary",
+   "description": "Search the Frontier jungles for an Overgrown Reliquary. Watch the dart holes and look for the mark above the levers.",
    "pillar": "explore",
    "criteria": [
-    "Enter a jungle temple"
+    "Enter an Overgrown Reliquary"
    ],
    "parent": "exile_frontier:first_spark/root",
    "after": [],
    "stage": "/function exile_stage:first_spark/jungle_temple",
    "commands": [
-    "# Jungle Temple (exile_frontier:first_spark/jungle_temple), act 3",
+    "# Overgrown Reliquary (exile_frontier:first_spark/jungle_temple), act 3",
     "gamemode survival @s",
     "exile flag set boss/tolling_ring",
     "exile flag set boss/splinter_matriarch",
@@ -8685,7 +9303,7 @@
     "advancement grant @s from exile_frontier:shards_and_steam/root",
     "advancement grant @s only exile_frontier:first_spark/root",
     "exile trial skill all 15",
-    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Jungle Temple\"}]"
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Overgrown Reliquary\"}]"
    ]
   },
   {
@@ -8736,8 +9354,8 @@
    "challenge": true,
    "exists": false,
    "hidden": false,
-   "title": "The Monument",
-   "description": "Find an ocean monument and kill one of its Elder Guardians. Kills by friends within 48 blocks count.",
+   "title": "The Resonator",
+   "description": "Dive to a Drowned Resonator on the Hardlands sea floor and defeat an Elder Guardian. Kills by friends within 48 blocks count.",
    "pillar": "fight",
    "criteria": [
     "Kill an Elder Guardian"
@@ -8748,7 +9366,7 @@
    ],
    "stage": "/function exile_stage:first_spark/monument",
    "commands": [
-    "# The Monument (exile_frontier:first_spark/monument), act 3",
+    "# The Resonator (exile_frontier:first_spark/monument), act 3",
     "gamemode survival @s",
     "exile flag set boss/tolling_ring",
     "exile flag set boss/splinter_matriarch",
@@ -8760,7 +9378,7 @@
     "exile trial skill all 15",
     "give @s exile_frontier:splinter_core 1",
     "summon minecraft:elder_guardian ~4 ~ ~",
-    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Monument\"}]"
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Resonator\"}]"
    ]
   },
   {
@@ -10910,6 +11528,150 @@
    ]
   },
   {
+   "id": "exile_frontier:first_spark/frame_pulp_beater",
+   "tab": "first_spark",
+   "tabTitle": "First Spark",
+   "node": "frame_pulp_beater",
+   "act": 3,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Pulp Beater",
+   "description": "Hammer the frame shown in the plan. Beat bamboo into sheets for the first printer, even far from cane. Use 6 × Bamboo on the Pulp Beater to get 3 × Paper.",
+   "pillar": "make",
+   "criteria": [
+    "Work the Pulp Beater"
+   ],
+   "parent": "exile_frontier:first_spark/root",
+   "after": [
+    "exile_frontier:first_spark/root"
+   ],
+   "stage": "/function exile_stage:first_spark/frame_pulp_beater",
+   "commands": [
+    "# Pulp Beater (exile_frontier:first_spark/frame_pulp_beater), act 3",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s only exile_frontier:first_spark/root",
+    "advancement grant @s until exile_frontier:first_spark/root",
+    "exile trial skill all 15",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Pulp Beater\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:first_spark/frame_glazing_lehr",
+   "tab": "first_spark",
+   "tabTitle": "First Spark",
+   "node": "frame_glazing_lehr",
+   "act": 3,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Glazing Lehr",
+   "description": "Hammer the frame shown in the plan. Recast spare window panes into whole blocks for greenhouse walls. Use 16 × Glass Pane on the Glazing Lehr to get 4 × Glass.",
+   "pillar": "build",
+   "criteria": [
+    "Work the Glazing Lehr"
+   ],
+   "parent": "exile_frontier:first_spark/root",
+   "after": [
+    "exile_frontier:first_spark/root"
+   ],
+   "stage": "/function exile_stage:first_spark/frame_glazing_lehr",
+   "commands": [
+    "# Glazing Lehr (exile_frontier:first_spark/frame_glazing_lehr), act 3",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s only exile_frontier:first_spark/root",
+    "advancement grant @s until exile_frontier:first_spark/root",
+    "exile trial skill all 15",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Glazing Lehr\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:first_spark/frame_milking_parlour",
+   "tab": "first_spark",
+   "tabTitle": "First Spark",
+   "node": "frame_milking_parlour",
+   "act": 3,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Milking Parlour",
+   "description": "Pen dairy animals by the parlour. Leave empty containers in the rack for the kitchen’s milk supply. Assemble the plan and strike the frame with a hammer.",
+   "pillar": "survive",
+   "criteria": [
+    "Form the Milking Parlour"
+   ],
+   "parent": "exile_frontier:first_spark/root",
+   "after": [
+    "exile_frontier:first_spark/root"
+   ],
+   "stage": "/function exile_stage:first_spark/frame_milking_parlour",
+   "commands": [
+    "# Milking Parlour (exile_frontier:first_spark/frame_milking_parlour), act 3",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s only exile_frontier:first_spark/root",
+    "advancement grant @s until exile_frontier:first_spark/root",
+    "exile trial skill all 15",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Milking Parlour\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:first_spark/frame_greenhouse",
+   "tab": "first_spark",
+   "tabTitle": "First Spark",
+   "node": "frame_greenhouse",
+   "act": 3,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Greenhouse",
+   "description": "Enclose the beds against frost and fill the cistern with plain water to irrigate dry farmland. Assemble the plan and strike the frame with a hammer.",
+   "pillar": "settle",
+   "criteria": [
+    "Form the Greenhouse"
+   ],
+   "parent": "exile_frontier:first_spark/root",
+   "after": [
+    "exile_frontier:first_spark/root"
+   ],
+   "stage": "/function exile_stage:first_spark/frame_greenhouse",
+   "commands": [
+    "# Greenhouse (exile_frontier:first_spark/frame_greenhouse), act 3",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s only exile_frontier:first_spark/root",
+    "advancement grant @s until exile_frontier:first_spark/root",
+    "exile trial skill all 15",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Greenhouse\"}]"
+   ]
+  },
+  {
    "id": "exile_core:fishing/rod",
    "tab": "fishing",
    "tabTitle": "Fishing",
@@ -12814,7 +13576,7 @@
    "exists": false,
    "hidden": false,
    "title": "The Crucible Kindled",
-   "description": "Bind the Cold Crucible to the Gearwork Heart at the Heartblood Altar to make the Keeper's Crucible.",
+   "description": "Bind the Cold Crucible to the Gearwork Heart at the Sacrificial Plinth to make the Keeper's Crucible.",
    "pillar": "fight",
    "criteria": [
     "The Keeper's Crucible"
@@ -13498,6 +14260,196 @@
     "exile trial skill all 22",
     "give @s exile_frontier:gearwork_heart 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Digging Machine\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:foundry_keeper/frame_abattoir",
+   "tab": "foundry_keeper",
+   "tabTitle": "The Foundry Keeper",
+   "node": "frame_abattoir",
+   "act": 4,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Abattoir",
+   "description": "Separate breeding stock from the slaughter pen. Collect meat and hides from the bin. Assemble the plan and strike the frame with a hammer.",
+   "pillar": "survive",
+   "criteria": [
+    "Form the Abattoir"
+   ],
+   "parent": "exile_frontier:foundry_keeper/root",
+   "after": [
+    "exile_frontier:foundry_keeper/root"
+   ],
+   "stage": "/function exile_stage:foundry_keeper/frame_abattoir",
+   "commands": [
+    "# Abattoir (exile_frontier:foundry_keeper/frame_abattoir), act 4",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s only exile_frontier:foundry_keeper/root",
+    "advancement grant @s until exile_frontier:foundry_keeper/root",
+    "exile trial skill all 22",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Abattoir\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:foundry_keeper/frame_lumber_factory",
+   "tab": "foundry_keeper",
+   "tabTitle": "The Foundry Keeper",
+   "node": "frame_lumber_factory",
+   "act": 4,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Lumber Mill",
+   "description": "Grade timber for building stock and put the offcuts to work. Assemble the plan and strike the frame with a hammer.",
+   "pillar": "build",
+   "criteria": [
+    "Form the Lumber Mill"
+   ],
+   "parent": "exile_frontier:foundry_keeper/root",
+   "after": [
+    "exile_frontier:foundry_keeper/root"
+   ],
+   "stage": "/function exile_stage:foundry_keeper/frame_lumber_factory",
+   "commands": [
+    "# Lumber Mill (exile_frontier:foundry_keeper/frame_lumber_factory), act 4",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s only exile_frontier:foundry_keeper/root",
+    "advancement grant @s until exile_frontier:foundry_keeper/root",
+    "exile trial skill all 22",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Lumber Mill\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:foundry_keeper/frame_biogas_digester",
+   "tab": "foundry_keeper",
+   "tabTitle": "The Foundry Keeper",
+   "node": "frame_biogas_digester",
+   "act": 4,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Biogas Digester",
+   "description": "Turn organic waste into fuel. Leave room at the outlet for the spent solids. Assemble the plan and strike the frame with a hammer.",
+   "pillar": "power",
+   "criteria": [
+    "Form the Biogas Digester"
+   ],
+   "parent": "exile_frontier:foundry_keeper/root",
+   "after": [
+    "exile_frontier:foundry_keeper/root"
+   ],
+   "stage": "/function exile_stage:foundry_keeper/frame_biogas_digester",
+   "commands": [
+    "# Biogas Digester (exile_frontier:foundry_keeper/frame_biogas_digester), act 4",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s only exile_frontier:foundry_keeper/root",
+    "advancement grant @s until exile_frontier:foundry_keeper/root",
+    "exile trial skill all 22",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Biogas Digester\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:foundry_keeper/frame_machine_shop",
+   "tab": "foundry_keeper",
+   "tabTitle": "The Foundry Keeper",
+   "node": "frame_machine_shop",
+   "act": 4,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Machine Shop",
+   "description": "Feed metal bars and power to the shop. Set the panel to make a kit of parts for the next machine. Assemble the plan and strike the frame with a hammer.",
+   "pillar": "make",
+   "criteria": [
+    "Form the Machine Shop"
+   ],
+   "parent": "exile_frontier:foundry_keeper/root",
+   "after": [
+    "exile_frontier:foundry_keeper/root"
+   ],
+   "stage": "/function exile_stage:foundry_keeper/frame_machine_shop",
+   "commands": [
+    "# Machine Shop (exile_frontier:foundry_keeper/frame_machine_shop), act 4",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s only exile_frontier:foundry_keeper/root",
+    "advancement grant @s until exile_frontier:foundry_keeper/root",
+    "exile trial skill all 22",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Machine Shop\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:foundry_keeper/frame_stoneworks_yard",
+   "tab": "foundry_keeper",
+   "tabTitle": "The Foundry Keeper",
+   "node": "frame_stoneworks_yard",
+   "act": 4,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Stoneworks Yard",
+   "description": "Drive the saw shaft and dress quarried stone into matching pieces for the factory floor. Assemble the plan and strike the frame with a hammer.",
+   "pillar": "build",
+   "criteria": [
+    "Form the Stoneworks Yard"
+   ],
+   "parent": "exile_frontier:foundry_keeper/root",
+   "after": [
+    "exile_frontier:foundry_keeper/root"
+   ],
+   "stage": "/function exile_stage:foundry_keeper/frame_stoneworks_yard",
+   "commands": [
+    "# Stoneworks Yard (exile_frontier:foundry_keeper/frame_stoneworks_yard), act 4",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s only exile_frontier:foundry_keeper/root",
+    "advancement grant @s until exile_frontier:foundry_keeper/root",
+    "exile trial skill all 22",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Stoneworks Yard\"}]"
    ]
   },
   {
@@ -15412,7 +16364,7 @@
    "exists": true,
    "hidden": false,
    "title": "The Hollow Star",
-   "description": "Head south from the Landing to the Hollow Star. Watch where its attacks leave solid ground and cross the rubble to defeat it.",
+   "description": "Crouch and use a smithing table with both hands empty to check your gear. Head south from the Landing and cross the rubble where the Star leaves solid ground.",
    "pillar": "fight",
    "criteria": [
     "Kill the Hollow Star"
@@ -15941,7 +16893,7 @@
    "exists": false,
    "hidden": false,
    "title": "Hold the tear open",
-   "description": "Raise four crying obsidian pillars four blocks high under the lintel. Leave a 3×4 window around one rift. Strike the frame with a hammer, aim a laser at the rear port and use the front-left plate.",
+   "description": "Frame one rift in a 3×4 window. Four crying obsidian posts, four high, support the lintel. Hammer the frame. Aim a laser at the rear port. Crouch with both hands empty to check the front-left plate. Stand to cross.",
    "pillar": "move",
    "criteria": [
     "Use a formed rift stabilizer"
@@ -16605,6 +17557,370 @@
     "advancement grant @s until exile_frontier:hollow_star/archon",
     "exile trial skill all 75",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Recurrence\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:hollow_star/frame_escapement_mill",
+   "tab": "hollow_star",
+   "tabTitle": "The Hollow Star",
+   "node": "frame_escapement_mill",
+   "act": 10,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Escapement Mill",
+   "description": "Hammer the frame shown in the plan. Grind ore from the Stillwork for the top layer of the Starlit Lens. Use 2 × Raw Tensium on the Escapement Mill to get 1 × Tensium Dust.",
+   "pillar": "make",
+   "criteria": [
+    "Work the Escapement Mill"
+   ],
+   "parent": "exile_frontier:hollow_star/root",
+   "after": [
+    "exile_frontier:hollow_star/root"
+   ],
+   "stage": "/function exile_stage:hollow_star/frame_escapement_mill",
+   "commands": [
+    "# Escapement Mill (exile_frontier:hollow_star/frame_escapement_mill), act 10",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "exile flag set boss/sapper_leviathan",
+    "exile flag set boss/crane_foreman",
+    "exile flag set boss/iron_harrier",
+    "exile flag set boss/selenarch",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s from exile_frontier:wither/root",
+    "advancement grant @s from exile_frontier:ender_dragon/root",
+    "advancement grant @s from exile_frontier:above_the_sky/root",
+    "advancement grant @s only exile_frontier:hollow_star/root",
+    "advancement grant @s until exile_frontier:hollow_star/root",
+    "exile trial skill all 75",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Escapement Mill\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:hollow_star/frame_ember_chimney",
+   "tab": "hollow_star",
+   "tabTitle": "The Hollow Star",
+   "node": "frame_ember_chimney",
+   "act": 10,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Ember Chimney",
+   "description": "Hammer the frame shown in the plan. Turn Glassmelt heat into a burst of mining speed for the Prismium dig. Use 1 × Pyrrhium Dust on the Ember Chimney to gain Haste for 5 min.",
+   "pillar": "make",
+   "criteria": [
+    "Work the Ember Chimney"
+   ],
+   "parent": "exile_frontier:hollow_star/root",
+   "after": [
+    "exile_frontier:hollow_star/root"
+   ],
+   "stage": "/function exile_stage:hollow_star/frame_ember_chimney",
+   "commands": [
+    "# Ember Chimney (exile_frontier:hollow_star/frame_ember_chimney), act 10",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "exile flag set boss/sapper_leviathan",
+    "exile flag set boss/crane_foreman",
+    "exile flag set boss/iron_harrier",
+    "exile flag set boss/selenarch",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s from exile_frontier:wither/root",
+    "advancement grant @s from exile_frontier:ender_dragon/root",
+    "advancement grant @s from exile_frontier:above_the_sky/root",
+    "advancement grant @s only exile_frontier:hollow_star/root",
+    "advancement grant @s until exile_frontier:hollow_star/root",
+    "exile trial skill all 75",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Ember Chimney\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:hollow_star/frame_storm_ground",
+   "tab": "hollow_star",
+   "tabTitle": "The Hollow Star",
+   "node": "frame_storm_ground",
+   "act": 10,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Storm Ground",
+   "description": "Hammer the frame shown in the plan. Ground spent spire wiring to recover the lower layer of the Starlit Lens. Use 6 × Fulgurium Wire on the Storm Ground to get 1 × Fulgurium Dust.",
+   "pillar": "power",
+   "criteria": [
+    "Work the Storm Ground"
+   ],
+   "parent": "exile_frontier:hollow_star/root",
+   "after": [
+    "exile_frontier:hollow_star/root"
+   ],
+   "stage": "/function exile_stage:hollow_star/frame_storm_ground",
+   "commands": [
+    "# Storm Ground (exile_frontier:hollow_star/frame_storm_ground), act 10",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "exile flag set boss/sapper_leviathan",
+    "exile flag set boss/crane_foreman",
+    "exile flag set boss/iron_harrier",
+    "exile flag set boss/selenarch",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s from exile_frontier:wither/root",
+    "advancement grant @s from exile_frontier:ender_dragon/root",
+    "advancement grant @s from exile_frontier:above_the_sky/root",
+    "advancement grant @s only exile_frontier:hollow_star/root",
+    "advancement grant @s until exile_frontier:hollow_star/root",
+    "exile trial skill all 75",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Storm Ground\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:hollow_star/frame_prism_veil",
+   "tab": "hollow_star",
+   "tabTitle": "The Hollow Star",
+   "node": "frame_prism_veil",
+   "act": 10,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Prism Veil",
+   "description": "Hammer the frame shown in the plan. Scout the Long Noon unseen. Stow visible armour first. Use 1 × Prismium Dust on the Prism Veil to gain Invisibility for 4 min.",
+   "pillar": "explore",
+   "criteria": [
+    "Work the Prism Veil"
+   ],
+   "parent": "exile_frontier:hollow_star/root",
+   "after": [
+    "exile_frontier:hollow_star/root"
+   ],
+   "stage": "/function exile_stage:hollow_star/frame_prism_veil",
+   "commands": [
+    "# Prism Veil (exile_frontier:hollow_star/frame_prism_veil), act 10",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "exile flag set boss/sapper_leviathan",
+    "exile flag set boss/crane_foreman",
+    "exile flag set boss/iron_harrier",
+    "exile flag set boss/selenarch",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s from exile_frontier:wither/root",
+    "advancement grant @s from exile_frontier:ender_dragon/root",
+    "advancement grant @s from exile_frontier:above_the_sky/root",
+    "advancement grant @s only exile_frontier:hollow_star/root",
+    "advancement grant @s until exile_frontier:hollow_star/root",
+    "exile trial skill all 75",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Prism Veil\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:hollow_star/frame_starfire_temper",
+   "tab": "hollow_star",
+   "tabTitle": "The Hollow Star",
+   "node": "frame_starfire_temper",
+   "act": 10,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Starfire Temper",
+   "description": "Hammer the frame shown in the plan. Prepare for the Hollow Star’s close passes with Pyrrhium heat. Use 4 × Blaze Powder on the Starfire Temper to gain Strength for 150 s.",
+   "pillar": "fight",
+   "criteria": [
+    "Work the Starfire Temper"
+   ],
+   "parent": "exile_frontier:hollow_star/root",
+   "after": [
+    "exile_frontier:hollow_star/root"
+   ],
+   "stage": "/function exile_stage:hollow_star/frame_starfire_temper",
+   "commands": [
+    "# Starfire Temper (exile_frontier:hollow_star/frame_starfire_temper), act 10",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "exile flag set boss/sapper_leviathan",
+    "exile flag set boss/crane_foreman",
+    "exile flag set boss/iron_harrier",
+    "exile flag set boss/selenarch",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s from exile_frontier:wither/root",
+    "advancement grant @s from exile_frontier:ender_dragon/root",
+    "advancement grant @s from exile_frontier:above_the_sky/root",
+    "advancement grant @s only exile_frontier:hollow_star/root",
+    "advancement grant @s until exile_frontier:hollow_star/root",
+    "exile trial skill all 75",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Starfire Temper\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:hollow_star/frame_cloning_vat",
+   "tab": "hollow_star",
+   "tabTitle": "The Hollow Star",
+   "node": "frame_cloning_vat",
+   "act": 10,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Cloning Vat",
+   "description": "Supply a genome sample at the reader and keep the growth chamber clear to raise a creature far from its habitat. Assemble the plan and strike the frame with a hammer.",
+   "pillar": "settle",
+   "criteria": [
+    "Form the Cloning Vat"
+   ],
+   "parent": "exile_frontier:hollow_star/root",
+   "after": [
+    "exile_frontier:hollow_star/root"
+   ],
+   "stage": "/function exile_stage:hollow_star/frame_cloning_vat",
+   "commands": [
+    "# Cloning Vat (exile_frontier:hollow_star/frame_cloning_vat), act 10",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "exile flag set boss/sapper_leviathan",
+    "exile flag set boss/crane_foreman",
+    "exile flag set boss/iron_harrier",
+    "exile flag set boss/selenarch",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s from exile_frontier:wither/root",
+    "advancement grant @s from exile_frontier:ender_dragon/root",
+    "advancement grant @s from exile_frontier:above_the_sky/root",
+    "advancement grant @s only exile_frontier:hollow_star/root",
+    "advancement grant @s until exile_frontier:hollow_star/root",
+    "exile trial skill all 75",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Cloning Vat\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:hollow_star/frame_rift_stabilizer",
+   "tab": "hollow_star",
+   "tabTitle": "The Hollow Star",
+   "node": "frame_rift_stabilizer",
+   "act": 10,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Rift Stabilizer",
+   "description": "Anchor a rift on its iron footing. Once the frame stands, use the stabilizer to open a path to the Reaches. Assemble the plan and strike the frame with a hammer.",
+   "pillar": "explore",
+   "criteria": [
+    "Form the Rift Stabilizer"
+   ],
+   "parent": "exile_frontier:hollow_star/root",
+   "after": [
+    "exile_frontier:hollow_star/root"
+   ],
+   "stage": "/function exile_stage:hollow_star/frame_rift_stabilizer",
+   "commands": [
+    "# Rift Stabilizer (exile_frontier:hollow_star/frame_rift_stabilizer), act 10",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "exile flag set boss/sapper_leviathan",
+    "exile flag set boss/crane_foreman",
+    "exile flag set boss/iron_harrier",
+    "exile flag set boss/selenarch",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s from exile_frontier:wither/root",
+    "advancement grant @s from exile_frontier:ender_dragon/root",
+    "advancement grant @s from exile_frontier:above_the_sky/root",
+    "advancement grant @s only exile_frontier:hollow_star/root",
+    "advancement grant @s until exile_frontier:hollow_star/root",
+    "exile trial skill all 75",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Rift Stabilizer\"}]"
    ]
   },
   {
@@ -18256,7 +19572,7 @@
    "exists": false,
    "hidden": false,
    "title": "Awake",
-   "description": "Take flint from the barrels by the south door. If they are empty, look outside for loose andesite, basalt or granite. Each makes a blade.",
+   "description": "Look in the barrels by the south door for flint. If they're empty, gather loose andesite, basalt or granite outside to make a blade.",
    "pillar": "survive",
    "criteria": [
     "Wake up",
@@ -18285,7 +19601,7 @@
    "exists": false,
    "hidden": false,
    "title": "With Bare Hands",
-   "description": "Punch a tree for logs. Break tall grass and ferns for plant fibre (1 in 3 by hand). Pick up a loose rock lying on the ground.",
+   "description": "Punch a tree for logs and pick up a loose rock. Break tall grass or ferns by hand for a one-in-three chance of plant fibre.",
    "pillar": "make",
    "criteria": [
     "3 logs",
@@ -18317,7 +19633,7 @@
    "exists": false,
    "hidden": false,
    "title": "The First Night",
-   "description": "Monsters come out at night. Keep a fire or a wall at your back until morning.",
+   "description": "Light your shelter and stay behind walls until morning to avoid monsters.",
    "pillar": "survive",
    "criteria": [
     "See nightfall"
@@ -18348,7 +19664,7 @@
    "exists": false,
    "hidden": false,
    "title": "First Kill",
-   "description": "Kill a zombie, husk, skeleton, stray, spider or creeper. Hostile monsters drop Garnet Beads, which inlay the stump.",
+   "description": "Kill a zombie, husk, skeleton, stray, spider or creeper. Save the Garnet Beads that monsters drop to unlock more cells on your stump.",
    "pillar": "fight",
    "criteria": [
     "Kill a night monster"
@@ -18378,7 +19694,7 @@
    "exists": false,
    "hidden": false,
    "title": "Patched Up",
-   "description": "When a fall or a bite hurts a limb, hold use for 2 seconds with a Bandage (from the barrels) or a Splint (2 sticks and string). Treating a friend counts.",
+   "description": "Hold Use for two seconds with a Bandage or Splint to treat an injured limb. Find bandages in the barrels or craft a splint with two sticks and string. Treating a friend counts.",
    "pillar": "survive",
    "criteria": [
     "Dress a hurt limb"
@@ -18407,7 +19723,7 @@
    "exists": false,
    "hidden": true,
    "title": "Back for My Things",
-   "description": "When you die you wake in the pod with empty hands. Go back to the gravestone where you fell and break it to get everything back.",
+   "description": "Return to the spot where you died. Break your gravestone to recover your belongings.",
    "pillar": "survive",
    "criteria": [
     "Break open your grave"
@@ -18437,7 +19753,7 @@
    "exists": false,
    "hidden": true,
    "title": "A Cold Camp",
-   "description": "Abandoned camps stand in plains, forests, taiga, meadows and savanna: a lean-to, a dead fire and a pack worth opening. Walk into one.",
+   "description": "Find an abandoned camp in plains, forests, taiga, meadows or savanna. Look for a lean-to, a cold fire and a pack. Walk into the camp.",
    "pillar": "explore",
    "criteria": [
     "Find a cold camp"
@@ -18467,7 +19783,7 @@
    "exists": false,
    "hidden": true,
    "title": "Someone Wrote It Down",
-   "description": "The pack at every cold camp holds an Old Book. Take it and read it.",
+   "description": "Take the Old Book from the pack at a cold camp and read it.",
    "pillar": "explore",
    "criteria": [
     "An Old Book"
@@ -18496,7 +19812,7 @@
    "exists": false,
    "hidden": false,
    "title": "A Shard That Hums",
-   "description": "Amethyst shards turn up in cold camp packs and in geodes underground. Keep one: the tuning fork that calls the Tolling Ring needs it.",
+   "description": "Save an amethyst shard from a camp pack or underground geode for the tuning fork that calls the Tolling Ring.",
    "pillar": "magic",
    "criteria": [
     "An amethyst shard"
@@ -18526,7 +19842,7 @@
    "exists": false,
    "hidden": false,
    "title": "An Edge",
-   "description": "Sneak-use flint or a hard loose rock on a block, cycle to Knife Blade, then chip away the surround with another stone. You can start in daylight.",
+   "description": "Sneak and use flint or a hard loose rock on a solid surface. Repeat to select Knife Blade. Use another stone to chip away everything outside the outline.",
    "pillar": "make",
    "criteria": [
     "Knap a knife blade"
@@ -18559,7 +19875,7 @@
    "exists": false,
    "hidden": false,
    "title": "The Crafting Stump",
-   "description": "Set a log down and use your blade on its top to cut it into a Crafting Stump. Its 2x2 grid is your bench: a log makes 4 planks, 2 planks make 4 sticks.",
+   "description": "Use the bare blade on top of a log to make a Crafting Stump. Place ingredients in the 2×2 grid and use the side to craft. One log makes four planks. Two planks make four sticks.",
    "pillar": "make",
    "criteria": [
     "Cut a crafting stump",
@@ -18590,7 +19906,7 @@
    "exists": false,
    "hidden": false,
    "title": "Cordage",
-   "description": "3 plant fibre on the stump twist into 1 cordage. Cordage binds tools, ropes off stockpiles and strings a bow drill.",
+   "description": "Craft three plant fibres into one cordage on the stump. Use cordage for bindings, stockpile ropes and a bow drill.",
    "pillar": "make",
    "criteria": [
     "2 cordage"
@@ -18620,7 +19936,7 @@
    "exists": false,
    "hidden": false,
    "title": "A Hafted Knife",
-   "description": "Whittle a handle from a stick. Sneak-use a small blade on the top of a crafting stump, add the handle and strike the joint with a loose rock to seat the dagger.",
+   "description": "Sneak and use a stick on a block. Hold Use and sweep a blade around the handle outline. Sneak and place the small blade on a stump. Add the handle and use a loose rock on the joint to assemble a dagger.",
    "pillar": "make",
    "criteria": [
     "A dagger"
@@ -18650,7 +19966,7 @@
    "exists": false,
    "hidden": false,
    "title": "A Bound Axe",
-   "description": "Lay a small axe head, handle and binding on the stump. Bind with two cordage or two bark strips. Use an empty hand to cycle the preview and strike the joint with a loose rock.",
+   "description": "Make a binding from two cordage or two bark strips. Put a small axe head, handle and binding on the stump. Select the axe empty-handed and use a loose rock on the joint.",
    "pillar": "fight",
    "criteria": [
     "A hand axe"
@@ -18683,7 +19999,7 @@
    "exists": false,
    "hidden": false,
    "title": "Fire",
-   "description": "Bind a bow drill with cordage. Put two sticks over two logs on the stump. Place the campfire and hold use with the drill. Any first tool counts.",
+   "description": "Make a bow drill from two sticks and cordage. Put two sticks above two logs on the stump for a campfire. Place the fire and hold Use with the drill to light it. Any first tool counts.",
    "pillar": "survive",
    "criteria": [
     "A bow drill",
@@ -18717,7 +20033,7 @@
    "exists": false,
    "hidden": false,
    "title": "A Stockpile",
-   "description": "Use sticks atop sturdy ground without sneaking to plant 4 posts in a level rectangle, leaving a block between posts. Use cordage on each post in order, then the first to close the loop. Place a basket or crate inside.",
+   "description": "Stand upright and use sticks on level ground to mark four corners of a rectangle. Leave at least one block between posts. Tie cordage to each post in order, then back to the first. Place a basket or crate inside.",
    "pillar": "store",
    "criteria": [
     "Rope off a stockpile",
@@ -18748,7 +20064,7 @@
    "exists": false,
    "hidden": false,
    "title": "Inlay the Stump",
-   "description": "Expand the crafting stump by one slot. Hold 10 Garnet Beads, sneak and use an empty slot next to an unlocked one. Monsters drop the beads. Unlock all five outer slots for a 3×3 grid.",
+   "description": "Hold 10 Garnet Beads from monster drops. Sneak and use a locked stump cell beside an open one to unlock it. Open all five outer cells for a 3×3 grid.",
    "pillar": "make",
    "criteria": [
     "Inlay a stump cell"
@@ -18846,7 +20162,7 @@
    "exists": false,
    "hidden": false,
    "title": "Eat Well",
-   "description": "Eat 3 meals. The barrels hold food to start; meat dries into jerky on a drying rack.",
+   "description": "Eat three meals. Start with food from the barrels or hang meat on a drying rack for jerky.",
    "pillar": "survive",
    "criteria": [
     "Eat 3 times"
@@ -18876,7 +20192,7 @@
    "exists": false,
    "hidden": false,
    "title": "Leather",
-   "description": "Make a Drying Rack (a stick and cordage over 2 planks) and place it. Hang a Barked Hide (raw hide and 2 bark strips) on it: leather in about 8 minutes. Sun, wind and a fire below help.",
+   "description": "Craft a Drying Rack with a stick and cordage above two planks. Combine a raw hide with two bark strips. Hang the Barked Hide for about eight minutes to make leather. Sun, wind or fire below speeds drying.",
    "pillar": "make",
    "criteria": [
     "Place a drying rack",
@@ -18938,7 +20254,7 @@
    "exists": false,
    "hidden": true,
    "title": "In the Saddle",
-   "description": "Mount a horse; a wild one takes patience. Later a Copper Horn (a goat horn from the peaks and 3 copper ingots) calls your horse back.",
+   "description": "Mount a horse. Keep trying if it throws you. To call it back later, craft a Copper Horn from a mountain goat horn and three copper ingots.",
    "pillar": "move",
    "criteria": [
     "Ride a horse"
@@ -19073,7 +20389,7 @@
    "exists": false,
    "hidden": false,
    "title": "Clay",
-   "description": "Dig clay at a riverbank. Sneak-use a ball on the ground to shape a pot, crock, jar or crucible. In a 1-block pit, sneak-use the pieces in, add kindling and fuel, and light it.",
+   "description": "Gather clay at a riverbank. Sneak and use a ball on flat ground to shape a pot, crock, jar or crucible. Sneak and place it in a pit one block deep. Add kindling and fuel, then light the kiln.",
    "pillar": "make",
    "criteria": [
     "4 clay balls",
@@ -19220,7 +20536,7 @@
    "exists": false,
    "hidden": false,
    "title": "Mortar and Pestle",
-   "description": "A fired clay bowl, a kiln-fired stone and a stick make one. It grinds seeds, salt and leaves.",
+   "description": "Combine a fired clay bowl, a kiln-fired stone and a stick to make a mortar and pestle. Grind seeds, salt or leaves.",
    "pillar": "make",
    "criteria": [
     "A mortar and pestle"
@@ -19472,7 +20788,7 @@
    "exists": false,
    "hidden": false,
    "title": "Traveler's Gear",
-   "description": "On an inlaid stump, copper ingots, leather and string make Traveler's armour. The boots cost least: 2 of each.",
+   "description": "Make Travelers' Boots on an inlaid stump with 2 copper ingots, 2 leather and 2 string. Use Dry Leather for Reinforced.",
    "pillar": "fight",
    "criteria": [
     "A piece of Traveler's gear"
@@ -19749,7 +21065,7 @@
    "exists": false,
    "hidden": false,
    "title": "Barrow and Cart",
-   "description": "At a carpentry bench: planks, sticks and a wheel make a wheelbarrow; add a chest, cordage and a second wheel for a hand cart. Its hold takes blocks; sneak-use a barrow at a stockpile to tip the load onto it.",
+   "description": "Craft a wheelbarrow from planks, sticks and a wheel at a carpentry bench. Sneak and use it at a stockpile to unload blocks. Add a chest, cordage and a second wheel to make a hand cart.",
    "pillar": "store",
    "criteria": [
     "A wheelbarrow or a hand cart"
@@ -21408,6 +22724,37 @@
    ]
   },
   {
+   "id": "exile_core:landfall/frame_gravel_riddle",
+   "tab": "landfall",
+   "tabTitle": "Landfall",
+   "node": "frame_gravel_riddle",
+   "act": 0,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Gravel Riddle",
+   "description": "Lay three cobblestones in a row. Put a log above each end and gravel above the centre. Strike with a hammer. Sift flint for knapping. Use 3 × Gravel on the Gravel Riddle to get 1 × Flint.",
+   "pillar": "make",
+   "criteria": [
+    "Work the Gravel Riddle"
+   ],
+   "parent": "exile_core:landfall/root",
+   "after": [
+    "exile_core:landfall/root"
+   ],
+   "stage": "/function exile_stage:landfall/frame_gravel_riddle",
+   "commands": [
+    "# Gravel Riddle (exile_core:landfall/frame_gravel_riddle), act 0",
+    "gamemode survival @s",
+    "advancement grant @s only exile_core:landfall/root",
+    "advancement grant @s until exile_core:landfall/root",
+    "exile trial skill all 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Gravel Riddle\"}]"
+   ]
+  },
+  {
    "id": "exile_core:library/library",
    "tab": "library",
    "tabTitle": "The Library",
@@ -22351,7 +23698,7 @@
    "exists": false,
    "hidden": false,
    "title": "Backpack",
-   "description": "String, leather, 2 iron ingots and a Tuned Core make a backpack: more room, with your hands free.",
+   "description": "Sew a backpack at the loom with 2 Dry Leather, 2 string, 2 iron ingots and a Tuned Core. Hang leather below 30% humidity to dry it.",
    "pillar": "store",
    "criteria": [
     "A backpack"
@@ -23222,7 +24569,7 @@
    "exists": false,
    "hidden": false,
    "title": "Crossbow",
-   "description": "Whittle a bow limb and grip, then cut a bowstring. Sneak-use the first part on a stump, add the other two, cycle to the crossbow with an empty hand and strike the joint.",
+   "description": "Whittle a bow limb and grip, then cut a bowstring. Sneak and place the first part on a stump. Add the other parts, select the crossbow empty-handed and use a hammer on the joint.",
    "pillar": "fight",
    "criteria": [
     "A crossbow"
@@ -23629,7 +24976,7 @@
    "exists": true,
    "hidden": false,
    "title": "The Harmonizer",
-   "description": "Bind a Harmonizer at the Heartblood Altar with the Splinter Matriarch's core and set it against a turning fan or shaft. Stand by while it tunes sour ground back.",
+   "description": "Bind a Harmonizer at the Sacrificial Plinth with the Splinter Matriarch's core and set it against a turning fan or shaft. Stand by while it tunes sour ground back.",
    "pillar": "settle",
    "criteria": [
     "Place a Harmonizer",
@@ -25312,6 +26659,40 @@
    ]
   },
   {
+   "id": "exile_frontier:shards_and_steam/frame_fish_weir",
+   "tab": "shards_and_steam",
+   "tabTitle": "Shards and Steam",
+   "node": "frame_fish_weir",
+   "act": 2,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Fish Weir",
+   "description": "Set a V of stakes in a river with the basket downstream to catch fish for the curing chamber. Assemble the plan and strike the frame with a hammer.",
+   "pillar": "survive",
+   "criteria": [
+    "Form the Fish Weir"
+   ],
+   "parent": "exile_frontier:shards_and_steam/root",
+   "after": [
+    "exile_frontier:shards_and_steam/root"
+   ],
+   "stage": "/function exile_stage:shards_and_steam/frame_fish_weir",
+   "commands": [
+    "# Fish Weir (exile_frontier:shards_and_steam/frame_fish_weir), act 2",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s only exile_frontier:shards_and_steam/root",
+    "advancement grant @s until exile_frontier:shards_and_steam/root",
+    "exile trial skill all 10",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Fish Weir\"}]"
+   ]
+  },
+  {
    "id": "exile_frontier:slag_regent/scorchsteel",
    "tab": "slag_regent",
    "tabTitle": "Heat and Storm",
@@ -25323,7 +26704,7 @@
    "exists": false,
    "hidden": false,
    "title": "Scorchsteel",
-   "description": "The Keeper leaves its cold crucible and scorchsteel. Bind the Gearwork Heart and Cold Crucible at the Heartblood Altar, and pick up the scorchsteel where it fell.",
+   "description": "The Keeper leaves its cold crucible and scorchsteel. Bind the Gearwork Heart and Cold Crucible at the Sacrificial Plinth, and pick up the scorchsteel where it fell.",
    "pillar": "fight",
    "criteria": [
     "The Keeper's Crucible",
@@ -26034,7 +27415,7 @@
    "exists": false,
    "hidden": false,
    "title": "A kindled crucible",
-   "description": "Offer the Keeper's Crucible, four magma cream and a cobalt ingot at the Heartblood Altar. Take the Kindled Crucible and reclaim the vessel. It wakes the Slag Regent.",
+   "description": "Offer the Keeper's Crucible, four magma cream and a cobalt ingot at the Sacrificial Plinth. Take the Kindled Crucible and reclaim the vessel. It wakes the Slag Regent.",
    "pillar": "fight",
    "criteria": [
     "The Kindled Crucible"
@@ -26151,7 +27532,7 @@
    "exists": false,
    "hidden": false,
    "title": "A storm lens",
-   "description": "Bind crystal glass, three cobalt ingots and a lightning rod into a Storm Lens at the Heartblood Altar. It draws a storm's lightning down to one point.",
+   "description": "Bind crystal glass, three cobalt ingots and a lightning rod into a Storm Lens at the Sacrificial Plinth. It draws a storm's lightning down to one point.",
    "pillar": "fight",
    "criteria": [
     "A storm lens"
@@ -26798,6 +28179,206 @@
     "advancement grant @s until exile_frontier:slag_regent/regent",
     "exile trial skill all 30",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Cinder Host\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:slag_regent/frame_ballast_breaker",
+   "tab": "slag_regent",
+   "tabTitle": "Heat and Storm",
+   "node": "frame_ballast_breaker",
+   "act": 5,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Ballast Breaker",
+   "description": "Hammer the frame shown in the plan. Break Nether basalt into gravel to bed the railway. Use 3 × Basalt on the Ballast Breaker to get 3 × Gravel.",
+   "pillar": "move",
+   "criteria": [
+    "Work the Ballast Breaker"
+   ],
+   "parent": "exile_frontier:slag_regent/root",
+   "after": [
+    "exile_frontier:slag_regent/root"
+   ],
+   "stage": "/function exile_stage:slag_regent/frame_ballast_breaker",
+   "commands": [
+    "# Ballast Breaker (exile_frontier:slag_regent/frame_ballast_breaker), act 5",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s only exile_frontier:slag_regent/root",
+    "advancement grant @s until exile_frontier:slag_regent/root",
+    "exile trial skill all 30",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Ballast Breaker\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:slag_regent/frame_soul_winnower",
+   "tab": "slag_regent",
+   "tabTitle": "Heat and Storm",
+   "node": "frame_soul_winnower",
+   "act": 5,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Soul Winnower",
+   "description": "Hammer the frame shown in the plan. Winnow soul soil for a bubble lift or the Wither frame. Use 3 × Soul Soil on the Soul Winnower to get 2 × Soul Sand.",
+   "pillar": "make",
+   "criteria": [
+    "Work the Soul Winnower"
+   ],
+   "parent": "exile_frontier:slag_regent/root",
+   "after": [
+    "exile_frontier:slag_regent/root"
+   ],
+   "stage": "/function exile_stage:slag_regent/frame_soul_winnower",
+   "commands": [
+    "# Soul Winnower (exile_frontier:slag_regent/frame_soul_winnower), act 5",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s only exile_frontier:slag_regent/root",
+    "advancement grant @s until exile_frontier:slag_regent/root",
+    "exile trial skill all 30",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Soul Winnower\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:slag_regent/frame_cinder_bath",
+   "tab": "slag_regent",
+   "tabTitle": "Heat and Storm",
+   "node": "frame_cinder_bath",
+   "act": 5,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Cinder Bath",
+   "description": "Hammer the frame shown in the plan. Take a fire ward before crossing the lava sea. Use 2 × Magma Cream on the Cinder Bath to gain Fire Resistance for 3 min.",
+   "pillar": "survive",
+   "criteria": [
+    "Work the Cinder Bath"
+   ],
+   "parent": "exile_frontier:slag_regent/root",
+   "after": [
+    "exile_frontier:slag_regent/root"
+   ],
+   "stage": "/function exile_stage:slag_regent/frame_cinder_bath",
+   "commands": [
+    "# Cinder Bath (exile_frontier:slag_regent/frame_cinder_bath), act 5",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s only exile_frontier:slag_regent/root",
+    "advancement grant @s until exile_frontier:slag_regent/root",
+    "exile trial skill all 30",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Cinder Bath\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:slag_regent/frame_quartz_splitter",
+   "tab": "slag_regent",
+   "tabTitle": "Heat and Storm",
+   "node": "frame_quartz_splitter",
+   "act": 5,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Quartz Splitter",
+   "description": "Hammer the frame shown in the plan. Split surplus masonry for loose quartz to feed the silicon line. Use 1 × Quartz Block on the Quartz Splitter to get 2 × Quartz.",
+   "pillar": "make",
+   "criteria": [
+    "Work the Quartz Splitter"
+   ],
+   "parent": "exile_frontier:slag_regent/root",
+   "after": [
+    "exile_frontier:slag_regent/root"
+   ],
+   "stage": "/function exile_stage:slag_regent/frame_quartz_splitter",
+   "commands": [
+    "# Quartz Splitter (exile_frontier:slag_regent/frame_quartz_splitter), act 5",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s only exile_frontier:slag_regent/root",
+    "advancement grant @s until exile_frontier:slag_regent/root",
+    "exile trial skill all 30",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Quartz Splitter\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:slag_regent/frame_evaporation_tower",
+   "tab": "slag_regent",
+   "tabTitle": "Heat and Storm",
+   "node": "frame_evaporation_tower",
+   "act": 5,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Evaporation Tower",
+   "description": "Heat brine under glass to collect salt and lithium dust. Leave the cap accessible for collection. Assemble the plan and strike the frame with a hammer.",
+   "pillar": "make",
+   "criteria": [
+    "Form the Evaporation Tower"
+   ],
+   "parent": "exile_frontier:slag_regent/root",
+   "after": [
+    "exile_frontier:slag_regent/root"
+   ],
+   "stage": "/function exile_stage:slag_regent/frame_evaporation_tower",
+   "commands": [
+    "# Evaporation Tower (exile_frontier:slag_regent/frame_evaporation_tower), act 5",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s only exile_frontier:slag_regent/root",
+    "advancement grant @s until exile_frontier:slag_regent/root",
+    "exile trial skill all 30",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Evaporation Tower\"}]"
    ]
   },
   {
@@ -28783,10 +30364,10 @@
    "exists": false,
    "hidden": false,
    "title": "Underground",
-   "description": "Find an old mineshaft or a monster dungeon and go in. Mineshafts run under most land; dungeons hide in the stone.",
+   "description": "Enter a monster dungeon or look for the timber winch of the Old Workings. The shaft leads down to four rail galleries.",
    "pillar": "explore",
    "criteria": [
-    "Enter a mineshaft",
+    "Enter the Old Workings",
     "Enter a dungeon"
    ],
    "parent": "exile_frontier:tolling_ring/root",
@@ -28819,7 +30400,7 @@
    "exists": false,
    "hidden": false,
    "title": "The Tuning Fork",
-   "description": "Make a Heartblood Altar on an inlaid stump. Lay four copper ingots, one brass ingot and an amethyst shard in three wells. Work the side twice to bind the fork.",
+   "description": "Make a Sacrificial Plinth on an inlaid stump. Lay four copper ingots, one brass ingot and an amethyst shard in three wells. Work the side twice to bind the fork.",
    "pillar": "fight",
    "criteria": [
     "A cracked tuning fork"
@@ -30892,6 +32473,134 @@
    ]
   },
   {
+   "id": "exile_frontier:tolling_ring/frame_heartblood_circle",
+   "tab": "tolling_ring",
+   "tabTitle": "The Tolling Ring",
+   "node": "frame_heartblood_circle",
+   "act": 1,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "The First Pulse",
+   "description": "Center the Sacrificial Plinth on chiseled stone bricks. Add stone bricks on the sides and copper grates at the corners. Set empty pots on the grates. Hammer the base to awaken the plinth.",
+   "pillar": "magic",
+   "criteria": [
+    "Form the Sacrificial Plinth"
+   ],
+   "parent": "exile_frontier:tolling_ring/root",
+   "after": [
+    "exile_frontier:tolling_ring/root"
+   ],
+   "stage": "/function exile_stage:tolling_ring/frame_heartblood_circle",
+   "commands": [
+    "# The First Pulse (exile_frontier:tolling_ring/frame_heartblood_circle), act 1",
+    "gamemode survival @s",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s only exile_frontier:tolling_ring/root",
+    "advancement grant @s until exile_frontier:tolling_ring/root",
+    "exile trial skill all 5",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The First Pulse\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:tolling_ring/frame_kiln",
+   "tab": "tolling_ring",
+   "tabTitle": "The Tolling Ring",
+   "node": "frame_kiln",
+   "act": 1,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Built Kiln",
+   "description": "Fire pottery in a brick chamber. Leave the hatch accessible for loading and the firebox clear for fuel. Assemble the plan and strike the frame with a hammer.",
+   "pillar": "make",
+   "criteria": [
+    "Form the Built Kiln"
+   ],
+   "parent": "exile_frontier:tolling_ring/root",
+   "after": [
+    "exile_frontier:tolling_ring/root"
+   ],
+   "stage": "/function exile_stage:tolling_ring/frame_kiln",
+   "commands": [
+    "# Built Kiln (exile_frontier:tolling_ring/frame_kiln), act 1",
+    "gamemode survival @s",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s only exile_frontier:tolling_ring/root",
+    "advancement grant @s until exile_frontier:tolling_ring/root",
+    "exile trial skill all 5",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Built Kiln\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:tolling_ring/frame_bloomery",
+   "tab": "tolling_ring",
+   "tabTitle": "The Tolling Ring",
+   "node": "frame_bloomery",
+   "act": 1,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Bloomery",
+   "description": "Build a shaft above the hearth for iron. Feed the top and pump the bellows at the foot. Assemble the plan and strike the frame with a hammer.",
+   "pillar": "make",
+   "criteria": [
+    "Form the Bloomery"
+   ],
+   "parent": "exile_frontier:tolling_ring/root",
+   "after": [
+    "exile_frontier:tolling_ring/root"
+   ],
+   "stage": "/function exile_stage:tolling_ring/frame_bloomery",
+   "commands": [
+    "# Bloomery (exile_frontier:tolling_ring/frame_bloomery), act 1",
+    "gamemode survival @s",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s only exile_frontier:tolling_ring/root",
+    "advancement grant @s until exile_frontier:tolling_ring/root",
+    "exile trial skill all 5",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Bloomery\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:tolling_ring/frame_spring_house",
+   "tab": "tolling_ring",
+   "tabTitle": "The Tolling Ring",
+   "node": "frame_spring_house",
+   "act": 1,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Spring House",
+   "description": "Roof a rain cistern to supply the settlement between storms. Humid ground gives a steadier supply. Assemble the plan and strike the frame with a hammer.",
+   "pillar": "settle",
+   "criteria": [
+    "Form the Spring House"
+   ],
+   "parent": "exile_frontier:tolling_ring/root",
+   "after": [
+    "exile_frontier:tolling_ring/root"
+   ],
+   "stage": "/function exile_stage:tolling_ring/frame_spring_house",
+   "commands": [
+    "# Spring House (exile_frontier:tolling_ring/frame_spring_house), act 1",
+    "gamemode survival @s",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s only exile_frontier:tolling_ring/root",
+    "advancement grant @s until exile_frontier:tolling_ring/root",
+    "exile trial skill all 5",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Spring House\"}]"
+   ]
+  },
+  {
    "id": "exile_frontier:warden/cinderite",
    "tab": "warden",
    "tabTitle": "The Warden",
@@ -31828,7 +33537,7 @@
    "exists": false,
    "hidden": false,
    "title": "The Sculk Tuning Bell",
-   "description": "At the Heartblood Altar, bind a Sculk Tuning Bell from 4 echo shards, a sculk shrieker and 2 Bellbronze. Rung at the heart of an ancient city, it calls the Warden up.",
+   "description": "At the Sacrificial Plinth, bind a Sculk Tuning Bell from 4 echo shards, a sculk shrieker and 2 Bellbronze. Rung at the heart of an ancient city, it calls the Warden up.",
    "pillar": "fight",
    "criteria": [
     "A Sculk Tuning Bell"
@@ -32358,6 +34067,221 @@
     "advancement grant @s only exile_frontier:warden/root",
     "exile trial skill all 38",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Hush\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:warden/frame_trip_hammer_forge",
+   "tab": "warden",
+   "tabTitle": "The Warden",
+   "node": "frame_trip_hammer_forge",
+   "act": 6,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Trip Hammer Forge",
+   "description": "Bring rotation into the shaft and set an anvil in front of the hearth. The hammer strikes the hot workpiece for you. Assemble the plan and strike the frame with a hammer.",
+   "pillar": "make",
+   "criteria": [
+    "Form the Trip Hammer Forge"
+   ],
+   "parent": "exile_frontier:warden/root",
+   "after": [
+    "exile_frontier:warden/root"
+   ],
+   "stage": "/function exile_stage:warden/frame_trip_hammer_forge",
+   "commands": [
+    "# Trip Hammer Forge (exile_frontier:warden/frame_trip_hammer_forge), act 6",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s only exile_frontier:warden/root",
+    "advancement grant @s until exile_frontier:warden/root",
+    "exile trial skill all 38",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Trip Hammer Forge\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:warden/frame_field_gantry",
+   "tab": "warden",
+   "tabTitle": "The Warden",
+   "node": "frame_field_gantry",
+   "act": 6,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Field Gantry",
+   "description": "Span a field with rails and stock the bin with seed. The carriage harvests and replants each row. Assemble the plan and strike the frame with a hammer.",
+   "pillar": "settle",
+   "criteria": [
+    "Form the Field Gantry"
+   ],
+   "parent": "exile_frontier:warden/root",
+   "after": [
+    "exile_frontier:warden/root"
+   ],
+   "stage": "/function exile_stage:warden/frame_field_gantry",
+   "commands": [
+    "# Field Gantry (exile_frontier:warden/frame_field_gantry), act 6",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s only exile_frontier:warden/root",
+    "advancement grant @s until exile_frontier:warden/root",
+    "exile trial skill all 38",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Field Gantry\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:warden/frame_power_loom",
+   "tab": "warden",
+   "tabTitle": "The Warden",
+   "node": "frame_power_loom",
+   "act": 6,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Power Loom",
+   "description": "Drive the heddles by shaft to work cloth for advanced tailoring. Assemble the plan and strike the frame with a hammer.",
+   "pillar": "make",
+   "criteria": [
+    "Form the Power Loom"
+   ],
+   "parent": "exile_frontier:warden/root",
+   "after": [
+    "exile_frontier:warden/root"
+   ],
+   "stage": "/function exile_stage:warden/frame_power_loom",
+   "commands": [
+    "# Power Loom (exile_frontier:warden/frame_power_loom), act 6",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s only exile_frontier:warden/root",
+    "advancement grant @s until exile_frontier:warden/root",
+    "exile trial skill all 38",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Power Loom\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:warden/frame_great_cauldron",
+   "tab": "warden",
+   "tabTitle": "The Warden",
+   "node": "frame_great_cauldron",
+   "act": 6,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Great Cauldron",
+   "description": "Group the vats over a firebox to brew a whole expedition’s potions together. Assemble the plan and strike the frame with a hammer.",
+   "pillar": "make",
+   "criteria": [
+    "Form the Great Cauldron"
+   ],
+   "parent": "exile_frontier:warden/root",
+   "after": [
+    "exile_frontier:warden/root"
+   ],
+   "stage": "/function exile_stage:warden/frame_great_cauldron",
+   "commands": [
+    "# Great Cauldron (exile_frontier:warden/frame_great_cauldron), act 6",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s only exile_frontier:warden/root",
+    "advancement grant @s until exile_frontier:warden/root",
+    "exile trial skill all 38",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Great Cauldron\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:warden/frame_gas_wash_plant",
+   "tab": "warden",
+   "tabTitle": "The Warden",
+   "node": "frame_gas_wash_plant",
+   "act": 6,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Gas Wash Plant",
+   "description": "Supply oxygen to the manifold, power the port and load ore into the drum to recover more metal. Assemble the plan and strike the frame with a hammer.",
+   "pillar": "make",
+   "criteria": [
+    "Form the Gas Wash Plant"
+   ],
+   "parent": "exile_frontier:warden/root",
+   "after": [
+    "exile_frontier:warden/root"
+   ],
+   "stage": "/function exile_stage:warden/frame_gas_wash_plant",
+   "commands": [
+    "# Gas Wash Plant (exile_frontier:warden/frame_gas_wash_plant), act 6",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s only exile_frontier:warden/root",
+    "advancement grant @s until exile_frontier:warden/root",
+    "exile trial skill all 38",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Gas Wash Plant\"}]"
    ]
   },
   {
@@ -33858,7 +35782,7 @@
    "route": "alternate",
    "boss": false,
    "challenge": false,
-   "exists": false,
+   "exists": true,
    "hidden": false,
    "title": "Round the Corner, by Light",
    "description": "Place a Laser Mirror. Craft it from silver plates, clear glass and steel. Point its output face where you want the beam to go.",
@@ -33905,7 +35829,7 @@
    "exists": false,
    "hidden": false,
    "title": "Aimed",
-   "description": "The laser must be told where to fire. Click the target with a target designator, then the laser; it also links power poles.",
+   "description": "Use the designator on the target, then on the Laser Arm. Keep the path clear. The same tool links power poles.",
    "pillar": "power",
    "criteria": [
     "A target designator"
@@ -34022,6 +35946,276 @@
     "advancement grant @s until exile_frontier:wither/wither_falls",
     "exile trial skill all 46",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Smog Night\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:wither/frame_relay_stripper",
+   "tab": "wither",
+   "tabTitle": "The Wither",
+   "node": "frame_relay_stripper",
+   "act": 7,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Relay Stripper",
+   "description": "Hammer the frame shown in the plan. Recover dust for Fluix crystals from spare timers. Use 2 × 1 Second Timer on the Relay Stripper to get 3 × Cinnabar Dust.",
+   "pillar": "power",
+   "criteria": [
+    "Work the Relay Stripper"
+   ],
+   "parent": "exile_frontier:wither/root",
+   "after": [
+    "exile_frontier:wither/root"
+   ],
+   "stage": "/function exile_stage:wither/frame_relay_stripper",
+   "commands": [
+    "# Relay Stripper (exile_frontier:wither/frame_relay_stripper), act 7",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s only exile_frontier:wither/root",
+    "advancement grant @s until exile_frontier:wither/root",
+    "exile trial skill all 46",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Relay Stripper\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:wither/frame_soul_condenser",
+   "tab": "wither",
+   "tabTitle": "The Wither",
+   "node": "frame_soul_condenser",
+   "act": 7,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Soul Condenser",
+   "description": "Hammer the frame shown in the plan. Draw a healing reserve just before you summon the Wither. Use 1 × Ghast Tear on the Soul Condenser to gain Regeneration for 45 s.",
+   "pillar": "fight",
+   "criteria": [
+    "Work the Soul Condenser"
+   ],
+   "parent": "exile_frontier:wither/root",
+   "after": [
+    "exile_frontier:wither/root"
+   ],
+   "stage": "/function exile_stage:wither/frame_soul_condenser",
+   "commands": [
+    "# Soul Condenser (exile_frontier:wither/frame_soul_condenser), act 7",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s only exile_frontier:wither/root",
+    "advancement grant @s until exile_frontier:wither/root",
+    "exile trial skill all 46",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Soul Condenser\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:wither/frame_deep_bore",
+   "tab": "wither",
+   "tabTitle": "The Wither",
+   "node": "frame_deep_bore",
+   "act": 7,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Deep Bore",
+   "description": "Fit a lens to select the resource before powering the drill head. Keep the outlet clear for spoil. Assemble the plan and strike the frame with a hammer.",
+   "pillar": "make",
+   "criteria": [
+    "Form the Deep Bore"
+   ],
+   "parent": "exile_frontier:wither/root",
+   "after": [
+    "exile_frontier:wither/root"
+   ],
+   "stage": "/function exile_stage:wither/frame_deep_bore",
+   "commands": [
+    "# Deep Bore (exile_frontier:wither/frame_deep_bore), act 7",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s only exile_frontier:wither/root",
+    "advancement grant @s until exile_frontier:wither/root",
+    "exile trial skill all 46",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Deep Bore\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:wither/frame_observatory",
+   "tab": "wither",
+   "tabTitle": "The Wither",
+   "node": "frame_observatory",
+   "act": 7,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Observatory",
+   "description": "Give the telescope open sky. Read the moon phase on the dial before attempting a night working. Assemble the plan and strike the frame with a hammer.",
+   "pillar": "magic",
+   "criteria": [
+    "Form the Observatory"
+   ],
+   "parent": "exile_frontier:wither/root",
+   "after": [
+    "exile_frontier:wither/root"
+   ],
+   "stage": "/function exile_stage:wither/frame_observatory",
+   "commands": [
+    "# Observatory (exile_frontier:wither/frame_observatory), act 7",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s only exile_frontier:wither/root",
+    "advancement grant @s until exile_frontier:wither/root",
+    "exile trial skill all 46",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Observatory\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:wither/frame_latex_works",
+   "tab": "wither",
+   "tabTitle": "The Wither",
+   "node": "frame_latex_works",
+   "act": 7,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Latex Works",
+   "description": "Cure plantation latex into plastic to supply electronics when the refinery is busy. Assemble the plan and strike the frame with a hammer.",
+   "pillar": "make",
+   "criteria": [
+    "Form the Latex Works"
+   ],
+   "parent": "exile_frontier:wither/root",
+   "after": [
+    "exile_frontier:wither/root"
+   ],
+   "stage": "/function exile_stage:wither/frame_latex_works",
+   "commands": [
+    "# Latex Works (exile_frontier:wither/frame_latex_works), act 7",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s only exile_frontier:wither/root",
+    "advancement grant @s until exile_frontier:wither/root",
+    "exile trial skill all 46",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Latex Works\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:wither/frame_grand_assembly",
+   "tab": "wither",
+   "tabTitle": "The Wither",
+   "node": "frame_grand_assembly",
+   "act": 7,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Grand Assembly Table",
+   "description": "Mount the press and deployer above the table ends. Keep the centre open to load the assembly grid. Assemble the plan and strike the frame with a hammer.",
+   "pillar": "make",
+   "criteria": [
+    "Form the Grand Assembly Table"
+   ],
+   "parent": "exile_frontier:wither/root",
+   "after": [
+    "exile_frontier:wither/root"
+   ],
+   "stage": "/function exile_stage:wither/frame_grand_assembly",
+   "commands": [
+    "# Grand Assembly Table (exile_frontier:wither/frame_grand_assembly), act 7",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s only exile_frontier:wither/root",
+    "advancement grant @s until exile_frontier:wither/root",
+    "exile trial skill all 46",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Grand Assembly Table\"}]"
    ]
   }
  ],
@@ -35577,7 +37771,7 @@
       "ref": "tolling_ring/brush"
      }
     ],
-    "description": "Explore a mineshaft or a dungeon. For a quieter route, make a brush from copper, a feather and a stick, then brush suspicious sand or gravel for a pottery sherd.",
+    "description": "Explore the Old Workings or a dungeon. For a quieter route, make a brush from copper, a feather and a stick, then brush suspicious sand or gravel for a pottery sherd.",
     "needs": [
      "1/iron_tool"
     ]
@@ -36335,7 +38529,7 @@
       "ref": "first_spark/frozen_sea"
      }
     ],
-    "description": "Hunt an Elder Guardian inside an ocean monument, or travel beyond the frozen ocean and kill a creature among the wrecks in the Ice Maze.",
+    "description": "Hunt a creature among the wrecks of the Ice Maze beyond the frozen ocean. An Elder Guardian also counts if you reach a Drowned Resonator in the Hardlands.",
     "needs": [
      "2/conduit",
      "3/cannon"

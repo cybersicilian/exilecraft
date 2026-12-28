@@ -63,7 +63,7 @@
       ["otherside_food", "certus", "fluix", "current", "nickel", "oil", "engine", "laser", "silicon"],
       ["extruder", "assembly", "court"], ["sun", "skulls"]
     ],
-    "side": [["silicon", "inscriber", "drive", "crafting_terminal", "p2p", "level_emitter"], ["laser", "mirror", "designator"]]
+    "side": [["silicon", "inscriber", "drive", "crafting_terminal", "p2p", "level_emitter"], ["laser", "designator"], ["designator", "mirror"]]
   },
   "ender_dragon": {
     "route": [

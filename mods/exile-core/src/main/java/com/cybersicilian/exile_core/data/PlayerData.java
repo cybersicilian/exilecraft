@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.data;
 
 import com.cybersicilian.exile.rules.CalorieReserve;
 import com.cybersicilian.exile.rules.FoodTier;
+import com.cybersicilian.exile.rules.FoodConfig;
 import com.cybersicilian.exile.rules.HomeScore;
 import com.cybersicilian.exile.rules.Nutrients;
 import com.cybersicilian.exile.rules.RulesConfig;
@@ -27,7 +28,7 @@ public final class PlayerData implements INBTSerializable<CompoundTag> {
 
     private Progress progress = new Progress();
     private CalorieReserve calories = new CalorieReserve(CFG.maxCalories(), CFG.maxCalories() / 2.0);
-    private Stomach stomach = new Stomach(CFG);
+    private Stomach stomach = new Stomach(CFG, FoodConfig.DEFAULTS, FoodTable.INSTANCE::dishKey);
     /** The score of the player's home (house.Houses keeps the house itself; this copy feeds the multiplier). */
     private double houseScore;
     /** Open main-inventory rows (exile-rules Inventory): always 1 in play (the backpack carries the rest); storage's InventoryLock reads it. */
@@ -141,7 +142,7 @@ public final class PlayerData implements INBTSerializable<CompoundTag> {
         progress = tag.contains("progress") ? ProgressNbt.read(tag.getCompound("progress")) : ProgressNbt.fromLegacyXp(tag.getCompound("xp"));
         com.cybersicilian.exile_core.skills.SkillTable.tree().seed(progress);
         calories = new CalorieReserve(CFG.maxCalories(), tag.contains("calories") ? tag.getDouble("calories") : CFG.maxCalories() / 2.0);
-        stomach = new Stomach(CFG);
+        stomach = new Stomach(CFG, FoodConfig.DEFAULTS, FoodTable.INSTANCE::dishKey);
         ListTag meals = tag.getList("stomach", Tag.TAG_COMPOUND);
         for (int i = 0; i < meals.size(); i++) {
             CompoundTag m = meals.getCompound(i);

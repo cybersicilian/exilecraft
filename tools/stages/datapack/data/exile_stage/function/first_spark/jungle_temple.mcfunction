@@ -1,4 +1,4 @@
-# Jungle Temple (exile_frontier:first_spark/jungle_temple), act 3
+# Overgrown Reliquary (exile_frontier:first_spark/jungle_temple), act 3
 gamemode survival @s
 exile flag set boss/tolling_ring
 exile flag set boss/splinter_matriarch
@@ -7,4 +7,4 @@ advancement grant @s from exile_frontier:tolling_ring/root
 advancement grant @s from exile_frontier:shards_and_steam/root
 advancement grant @s only exile_frontier:first_spark/root
 exile trial skill all 15
-tellraw @s [{"text":"Staged: ","color":"gold"},{"text":"Jungle Temple"}]
+tellraw @s [{"text":"Staged: ","color":"gold"},{"text":"Overgrown Reliquary"}]

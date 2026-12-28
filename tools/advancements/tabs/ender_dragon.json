@@ -573,6 +573,9 @@
       "required": false,
       "frame": "task",
       "icon": "oritech:laser_receiver",
+      "exists": [
+        "oritech:laser_receiver"
+      ],
       "title": "Light to Current",
       "description": "Place a Laser Receiver in the path of a beam. Connect wires to draw power from it. The receiver converts three quarters of the beam’s power into electricity.",
       "criteria": [
