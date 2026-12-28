@@ -80,7 +80,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-28 · [448 mod checks](docs/mod-costs.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Auto covers instruments, light, seasons, menus and two worn-item checks. Auto checks the FPS cap at window end. Test goggles, tanks, slot changes and reconnect in both clients. [Windows checks](docs/performance.md#check-a-windows-multiplayer-session) report exact bytes and observed Compact heap. Packed names stay opt-in because a full listing cost 6.04 MiB more. Physical 8 GB Windows play remains open.
 
-**2026-12-28 · [Nightly .8](https://github.com/cybersicilian/exilecraft/issues/3750)** · h-d65612 owns build, delivery and isolated Tester runs. Waiting on new requests. Native memory controls [#3709](docs/native-pressure.md) landed at 46facad659. Streaming long sounds and smaller initial terrain buffers remain opt-in. .7 Compact exhausted 4 GiB in normal and flat integrated worlds. .7 Standard completed two visits with the game unfocused. Compare matched living visits before drawing conclusions.
+**2026-12-28 · [Nightly .8](https://github.com/cybersicilian/exilecraft/issues/3750)** · h-d65612 owns build, delivery and isolated Tester. Mac restarted at 09:31 and 10:13 MST during separate builds. Cause unknown. Await stability before heavy work. No .8 package or deployment. Include 455f7b7cc and pending Cairn rites and journal. [#3709](docs/native-pressure.md) has focused .7 controls at Compact 6 GiB and Standard 8 GiB. Compact 4 GiB exhausted heap. Leave Garric untouched.
 
 **2026-12-28 · [Ritual Cairn](docs/crafting-stations.md#heartblood-circle) · [#3712](https://github.com/cybersicilian/exilecraft/issues/3712)** · Five courses, 25 rites, rod and tap. One Nether Star or old Beacon tunes a persistent aura. Same station, advancement IDs and paired v5 protocol. Targeted javac, 43 offline tests and all 16 layer masks passed. #3750 owns combined build and play checks.
 
@@ -147,7 +147,7 @@ Further current-state details: [current state archive](docs/handoff/current-stat
 
 ## Triage
 
-- Agents, L, [#3750](https://github.com/cybersicilian/exilecraft/issues/3750) — h-d65612 to verify the paired Nightly .8 deployment and both profiles on the same route as .7.
+- Blocked, L, [#3750](https://github.com/cybersicilian/exilecraft/issues/3750) — h-d65612 to verify Mac stability and source cutoff, then build, test both profiles and verify the paired Nightly release.
 - Agents, L, [#3751](https://github.com/cybersicilian/exilecraft/issues/3751) — Test individual package cuts, building, species and progression against the review. Keep player saves intact.
 - Blocked, S, #3749 — Playtest traits.
 - Agents, L, [#3709](https://github.com/cybersicilian/exilecraft/issues/3709) — Prioritize .8 Compact and Standard. Compare paired .7 routes, RAM, GC, reload and rejoin. Verify 8 GB Windows headroom with a player.
