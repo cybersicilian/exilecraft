@@ -16,6 +16,12 @@ public final class ListScroll {
     /** Back to the first row. */
     public void home() { offset = 0; }
 
+    /** Keep a keyboard-selected row visible without moving a list that already shows it. */
+    void reveal(int row, int rows) {
+        if (row < offset) offset = row;
+        else if (row >= offset + rows) offset = row - rows + 1;
+    }
+
     /** The first row to draw of {@code n}, when {@code rows} fit in the box the list fills; the wheel answers in that box. */
     public int from(int n, int rows, int x, int y, int w, int h) {
         this.x = x;

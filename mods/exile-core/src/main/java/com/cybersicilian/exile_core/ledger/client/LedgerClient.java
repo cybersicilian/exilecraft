@@ -50,9 +50,12 @@ public final class LedgerClient {
     private static void resourcesChanged(net.minecraft.server.packs.resources.ResourceManager manager) {
         RoomSketch.clearFailures();
         AdvancementRecipes.clear();
+        GuideReturn.clear();
+        if (Minecraft.getInstance().screen instanceof LedgerScreen ledger) ledger.reloadGuides();
     }
 
     static void disconnected() {
+        GuideReturn.clear();
         HomeLevels.clear();
         RoomSketch.clearFailures();
         AdvancementRecipes.clear();
@@ -95,6 +98,7 @@ public final class LedgerClient {
         Ledger.onHud = LedgerHud::hud;
         NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post e) -> {
             Minecraft mc = Minecraft.getInstance();
+            GuideReturn.tick(mc);
             // Sneaking at another player, the key reaches out to them instead (docs/companies.md): offer or accept.
             // Sneaking with nobody in view, it turns the quest tracker's view (#2683).
             while (OPEN.consumeClick()) {

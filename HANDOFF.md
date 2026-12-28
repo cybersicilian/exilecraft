@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 10:23 MST, by codex-mcp-client: Exo archive retention (#3757). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 10:27 MST, by codex-mcp-client: Journal guides (#3750). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**2026-12-28 · [Journal guides](tools/guides/check_journal.py) · [#3750](https://github.com/cybersicilian/exilecraft/issues/3750)** · J → Diary → Guides. All 31 shelf titles plus six tutorials indexed offline. Paired client and server check native readers, item safety, search return and reload in .8.
 
 **2026-12-28 · [Exo archive retention](tools/release_archives/README.md) · [#3757](https://github.com/cybersicilian/exilecraft/issues/3757)** · Seven days minimum plus the newest three source archives per pipeline. Deployed builds and local rollbacks stay. Nine fixtures and the macOS file check passed. Live preview and apply removed zero. Verify approval and first run of `rn-c8fc7a7ff91b9eb6fb3a3c9c`.
 
@@ -368,6 +370,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-28 10:27 MST** · codex-mcp-client · `h-cf786e` — Journal guides (#3750). **Next:** #3750 paired .8 test fresh Diary, all readers including Aether, Wilder Nature and Voltaic, search return, unchanged inventory and reload.
 - **2026-12-28 10:23 MST** · codex-mcp-client · `h-ad3f6b` — Exo archive retention (#3757). **Next:** Approve rn-c8fc7a7ff91b9eb6fb3a3c9c in Exo and verify the first scheduled receipt (#3757). **Issues:** opened #3757.
 - **2026-12-28 10:15 MST** · codex-mcp-client · `h-408997` — Sketching Kit draws a 1.5 s quill note on accepted uses (#3750). **Next:** #3750 check paw, leaf, crystal, miss and hidden HUD in paired build.
 - **2026-12-28 10:02 MST** · codex-mcp-client · `h-30da36` — Ritual Cairn replaces vanilla Beacons (#3712). **Next:** #3750 h-d65612 combined Nightly.

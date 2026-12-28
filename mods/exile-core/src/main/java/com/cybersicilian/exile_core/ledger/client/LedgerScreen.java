@@ -92,7 +92,7 @@ public final class LedgerScreen extends Screen {
 
     /** The pages in the order they turn, each in its chapter. */
     enum Spread {
-        DIARY(Chapter.DIARY), TREE(Chapter.DIARY), LAST_PAGE(Chapter.DIARY),
+        DIARY(Chapter.DIARY), GUIDES(Chapter.DIARY), TREE(Chapter.DIARY), LAST_PAGE(Chapter.DIARY),
         SELF(Chapter.SELF), DRAFT(Chapter.SELF), BODY(Chapter.SELF), COMPANY(Chapter.SELF), REALM(Chapter.SELF),
         HOME(Chapter.HOME), MEALS(Chapter.HOME), MULTIBLOCKS(Chapter.HOME), WORKS(Chapter.HOME),
         SKILLS(Chapter.SKILLS), FORMS(Chapter.SKILLS),
@@ -136,6 +136,7 @@ public final class LedgerScreen extends Screen {
     private PlacesPage placesPage;
     private FishGallery fishGallery;
     private LibraryPage libraryPage;
+    private GuidesPage guides;
     private BrewsPage brewsPage;
     private ProcessesPage processesPage;
     private ResearchSpread researchSpread;
@@ -197,6 +198,13 @@ public final class LedgerScreen extends Screen {
     private AdvancementsPage advancementsPage() {
         if (advancementsPage == null) advancementsPage = new AdvancementsPage();
         return advancementsPage;
+    }
+
+    void reloadGuides() { guides = null; }
+
+    private GuidesPage guides() {
+        if (guides == null) guides = new GuidesPage();
+        return guides;
     }
 
     private ProcessesPage processesPage() {
@@ -384,6 +392,7 @@ public final class LedgerScreen extends Screen {
         book.clip(g, k);
         LedgerCtx c = new LedgerCtx(g, font, view, lx, rx, top, bottom, mouseX, mouseY, hotspot, action);
         switch (spread) {
+            case GUIDES -> guides().draw(c);
             case DIARY -> diaryPage.draw(c, () -> turnTo(Spread.PLACES, null));
             case SELF -> selfPage.draw(c, () -> turnTo(Spread.DRAFT, null), skillLink);
             case DRAFT -> growthPage.draw(c, skillLink);
@@ -563,6 +572,7 @@ public final class LedgerScreen extends Screen {
             case PLACES -> placesPage().search;
             case FISHING -> fishGallery().search;
             case LIBRARY -> libraryPage().search;
+            case GUIDES -> guides().reading() ? null : guides().search;
             case CATALOGUE -> CataloguePage.search();
             case BREWS -> brewsPage().search;
             case PROCESSES -> processesPage().search;
@@ -607,6 +617,7 @@ public final class LedgerScreen extends Screen {
             double delta = shift && scrollY == 0 && multiblocks.viewport() != null ? scrollX : scrollY;
             if (multiblocks.scroll(mouseX / k, mouseY / k, delta, shift)) return true;
         }
+        if (spread == Spread.GUIDES && guides().scroll(mouseX / k, mouseY / k, scrollY)) return true;
         if (search != null && search.scrolled(mouseX / k, mouseY / k, scrollY)) return true;
         if (things() != null && things().scrolled(mouseX / k, mouseY / k, scrollY)) return true;
         if (spread == Spread.DRAFT && growthPage.scrolled(mouseX / k, mouseY / k, scrollY)) return true;
@@ -657,6 +668,7 @@ public final class LedgerScreen extends Screen {
     @Override
     public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
         if (settings.keyPressed(spread, keyCode, scanCode)) return true;
+        if (spread == Spread.GUIDES && guides().key(keyCode)) return true;
         ListSearch<?> search = search();
         if (search != null && search.keyPressed(keyCode, scanCode, modifiers)) return true;
         if (things() != null && things().key(keyCode, scanCode, mouseX(), mouseY())) return true;
