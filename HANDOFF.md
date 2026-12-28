@@ -74,6 +74,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-28 · [Resonium crystallization](https://github.com/cybersicilian/exilecraft/issues/3761)** · Act 7 Industrial Chiller, Engineering 46. Power and pipe in 250 mB of Liquid Resonance per dust. Offline checks passed. Full pack smoke pending.
 
+**2026-12-28 · [Every Compat](docs/everycomp-models.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Both .7 offline replays found 142,244 equal wet/dry pairs with distinct parsed variants. No runtime or content change. After [#3750](https://github.com/cybersicilian/exilecraft/issues/3750) clearance h-d65612 can sample full registry and resident models in isolated .8 QA before any sharing trial.
+
 **2026-12-28 · [Compact lookups](docs/compact-lookups.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Model prefix tokens, ordered English fallback and chemistry symbol sharing are Compact-only experiments, off by default. Offline overlays, language reloads and all 45,140 chemistry rows passed. [#3750](https://github.com/cybersicilian/exilecraft/issues/3750) holds the game until stable. Verify combined physical bytes on two living visits. Compare Java 25 headers separately.
 
 **2026-12-28 · Tutorial QA** · #3750 requires `7001070e1`, `73be1cd0e` and `b3d23953c`. Resume h-9e708f for #3738 and #3739 when h-d65612 confirms the shared .8 package and slot.
