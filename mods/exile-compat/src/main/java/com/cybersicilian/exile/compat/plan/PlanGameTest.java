@@ -92,20 +92,70 @@ public final class PlanGameTest {
     }
 
     @GameTest(template = "empty", templateNamespace = ExileCompat.MOD_ID, batch = BATCH)
-    public static void journalAndRobotsShareTheHeldPlan(GameTestHelper helper) {
+    public static void oldPaperIsOnlyABookmark(GameTestHelper helper) {
         var player = com.cybersicilian.exile_core.progress.ProgressGameTest.player(helper, "journal_test");
         var rows = FrameGuide.listing(player).rows();
         helper.assertTrue(rows.stream().allMatch(r -> r.act() == 0), "later act visible to a new player");
         helper.assertTrue(rows.stream().anyMatch(r -> r.id().equals(STOREHOUSE)), "missing Landfall storehouse");
         var stack = new net.minecraft.world.item.ItemStack(Plans.PLAN.get());
-        player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, stack);
-        PlanNetwork.choose(player, STOREHOUSE);
-        helper.assertTrue(Plans.PLAN.get().shows(stack, STOREHOUSE), "could not load the journal plan");
-        helper.assertTrue(Blueprint.count(PlanItem.pageOf(stack)) == PlanBlueprints.plan(STOREHOUSE, b -> 0).orElseThrow().cells().size(),
-                "held blueprint differs from the journal");
-        PlanNetwork.choose(player, ResourceLocation.parse("exile_core:factory_hall"));
-        helper.assertTrue(Plans.PLAN.get().shows(stack, STOREHOUSE), "server accepted a future page");
+        var data = new CompoundTag();
+        data.putString("Plan", STOREHOUSE.toString());
+        stack.set(net.minecraft.core.component.DataComponents.CUSTOM_DATA, net.minecraft.world.item.component.CustomData.of(data));
+        helper.assertTrue(STOREHOUSE.equals(PlanItem.bookmark(stack)), "lost old plan bookmark");
         helper.succeed();
+    }
+
+    @GameTest(template = "empty", templateNamespace = ExileCompat.MOD_ID, batch = "exile_private_designs")
+    public static void copyDraftReopenAndOrder(GameTestHelper h) {
+        clear(h);
+        var p = com.cybersicilian.exile_core.progress.ProgressGameTest.player(h, "designer");
+        var other = com.cybersicilian.exile_core.progress.ProgressGameTest.player(h, "other");
+        var level = h.getLevel();
+        BlockPos a = h.absolutePos(AT);
+        p.setPos(a.getX() + .5, a.getY(), a.getZ() + 2.5);
+        other.setPos(p.getX(), p.getY(), p.getZ());
+        var site = GlobalPos.of(level.dimension(), a);
+        var log = Blocks.OAK_LOG.defaultBlockState().setValue(net.minecraft.world.level.block.RotatedPillarBlock.AXIS, Direction.Axis.X);
+        level.setBlockAndUpdate(a, log);
+        level.setBlockAndUpdate(a.east(), Blocks.CHEST.defaultBlockState());
+        ((net.minecraft.world.level.block.entity.ChestBlockEntity)level.getBlockEntity(a.east()))
+                .setItem(0, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND));
+        var first = new PlanNetwork.Request(PlanNetwork.Action.FIRST, site, PlanNetwork.NONE, "", "", List.of());
+        var last = new PlanNetwork.Request(PlanNetwork.Action.SECOND, GlobalPos.of(level.dimension(), a.east()),
+                PlanNetwork.NONE, "", "", List.of());
+        h.assertTrue(PlanNetwork.handle(p, first, 5).result() == PlanNetwork.Result.LOCKED, "early copy");
+        h.assertTrue(PlanNetwork.handle(p, last, 6).result() == PlanNetwork.Result.RANGE, "missing corner");
+        PlanNetwork.handle(p, first, 6);
+        var result = PlanNetwork.handle(p, last, 6);
+        h.assertTrue(result.result() == PlanNetwork.Result.SAVED && !result.data().toString().contains("diamond"), "copied inventory");
+        var buf = new FriendlyByteBuf(Unpooled.buffer());
+        try {
+            PlanNetwork.Library.CODEC.encode(buf, result);
+            h.assertTrue(PlanNetwork.Library.CODEC.decode(buf).equals(result), "library wire format");
+        } finally { buf.release(); }
+        Design design = result.designs().getFirst();
+        h.assertTrue(design.width() == 2 && design.state('A').equals(log), "lost orientation");
+        h.assertTrue(PlanNetwork.get(other, design.id()) == null, "another player's copy");
+        var order = new Request(11, design.id(), GlobalPos.of(level.dimension(), a.south()), Direction.NORTH,
+                ConstructionOrders.layout(design.guide()));
+        h.assertTrue(new DroneOrders(order).prepare(other, 6) == Status.DENIED, "built another player's copy");
+        var job = new DroneOrders(order);
+        h.assertTrue(job.prepare(p, 6) == Status.QUEUED && job.step(p), "copy did not dispatch");
+        h.assertTrue(level.getBlockEntity(a.south()) instanceof GhostBlockEntity ghost && ghost.target().equals(log), "wrong log axis");
+        p.getInventory().setItem(0, new net.minecraft.world.item.ItemStack(Blocks.STONE));
+        var ids = java.util.stream.IntStream.range(0, 9).mapToObj(i -> BuiltInRegistries.ITEM.getKey(p.getInventory().getItem(i).getItem())).toList();
+        var save = new PlanNetwork.Request(PlanNetwork.Action.SAVE, site, design.id(), "East wall",
+                "A!".concat(" ".repeat(Design.VOLUME - 2)), ids);
+        h.assertTrue(PlanNetwork.handle(p, save, 6).result() == PlanNetwork.Result.RANGE, "no workbench");
+        level.setBlockAndUpdate(a, Plans.BENCH.get().defaultBlockState());
+        var edited = PlanNetwork.handle(p, save, 6);
+        h.assertTrue(edited.result() == PlanNetwork.Result.SAVED && edited.designs().size() == 1
+                && edited.designs().getFirst().state('B').is(Blocks.STONE), "draft failed");
+        h.assertTrue(PlanNetwork.handle(p, save, 6).result() == PlanNetwork.Result.CHANGED, "stale revision accepted");
+        h.assertTrue(new DroneOrders(order).prepare(p, 6) == Status.DENIED, "stale order accepted");
+        var remove = new PlanNetwork.Request(PlanNetwork.Action.REMOVE, site, edited.selected(), "", "", List.of());
+        h.assertTrue(PlanNetwork.handle(p, remove, 6).designs().isEmpty(), "could not remove design");
+        h.succeed();
     }
 
     /** Supply the reached act explicitly so the Core + MineTorio harness needs no Frontier advancement tabs. */

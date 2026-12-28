@@ -146,6 +146,8 @@ public final class FrameProjection {
     @SubscribeEvent
     static void logout(ClientPlayerNetworkEvent.LoggingOut e) {
         clear();
+        if (LedgerClient.blueprints != null) LedgerClient.blueprints.reset();
+        MultiblocksPage.focus(null);
         lastFrame = null;
         outcome = null;
     }
@@ -209,7 +211,9 @@ public final class FrameProjection {
                 BlockPos pos = f.position(site.at, site.facing, x, y, z);
                 if (!world.isLoaded(pos)) { gaps.clear(); return; }
                 BlockState state = world.getBlockState(pos);
-                if (BlockMatcher.anyMatches(tile.options(), seen.computeIfAbsent(state, MultiblockService::info))) continue;
+                var tools = LedgerClient.blueprints;
+                if (tools != null && tools.personal(f.id()) ? tools.matches(f.id(), key, state, site.facing)
+                        : BlockMatcher.anyMatches(tile.options(), seen.computeIfAbsent(state, MultiblockService::info))) continue;
                 gaps.add(new Ghost(pos, key, !state.isAir()));
             }
             if (!gaps.isEmpty()) {

@@ -1,4 +1,5 @@
 """Check the live data contract for the Ledger, including optional mods and unformed controllers."""
+import csv
 import json
 import unittest
 from collections import defaultdict
@@ -20,6 +21,53 @@ class MultiblockJournal(unittest.TestCase):
             group = data.get("form", {}).get("group", path.stem)
             cls.frames[ns, path.stem] = data
             cls.families[ns, group].append(path.stem)
+
+    def test_blueprint_replaces_the_paper_recipe_and_unlocks_with_robots(self):
+        res = ROOT / "mods/exile-compat/src/main/resources"
+        recipe = res / "data/exile_compat/recipe"
+        self.assertFalse((recipe / "multiblock_plan.json").exists())
+        bench = "exile_compat:blueprint_workbench"
+        legacy = "exile_compat:multiblock_plan"
+        self.assertEqual(self.lang["exile_core.ledger.tab.blueprint"], "Blueprint")
+        self.assertFalse(any(self.lang.get("exile_core.ledger.frames." + k) for k in ("load", "hold", "robots")))
+        table = json.loads((recipe / "blueprint_workbench.json").read_text())
+        self.assertEqual(table["result"]["id"], bench)
+        self.assertEqual({c["modid"] for c in table["neoforge:conditions"]}, {"minetorio", "exile_core", "create"})
+        self.assertEqual(set("".join(table["pattern"])) - {" "}, set(table["key"]))
+        ledger = ROOT / "docs/progression/ledger"
+        rows = {}
+        for family in ("gear", "factory-sim"):
+            with (ledger / (family + ".csv")).open() as stream:
+                rows.update((r["item"], r) for r in csv.DictReader(stream))
+        for field in ("act", "skill", "level", "station"):
+            self.assertEqual(rows[bench][field], rows["minetorio:construction_robot"][field])
+        self.assertEqual(rows[legacy]["change"], "hide")
+        data = json.loads((RES / "data/exile_core/exile/progression/gear.json").read_text())
+        gates = {row["id"]: row for row in data["entries"]}
+        self.assertEqual(gates[bench]["act"], 6)
+        self.assertEqual(gates[bench]["level"], 38)
+        self.assertEqual(gates[legacy]["change"], "hide")
+        hidden = ROOT / "datapacks/exile-progression/data/c/tags/item/hidden_from_recipe_viewers.json"
+        self.assertIn({"id": legacy, "required": False}, json.loads(hidden.read_text())["values"])
+
+    def test_workbench_model_and_survival_drops(self):
+        res = ROOT / "mods/exile-compat/src/main/resources"
+        assets = res / "assets/exile_compat"
+        data = res / "data"
+        bench = "exile_compat:blueprint_workbench"
+        loot = json.loads((data / "exile_compat/loot_table/blocks/blueprint_workbench.json").read_text())
+        self.assertEqual(loot["pools"][0]["entries"][0]["name"], bench)
+        tag = json.loads((data / "minecraft/tags/block/mineable/axe.json").read_text())
+        self.assertIn({"id": bench, "required": False}, tag["values"])
+        state = json.loads((assets / "blockstates/blueprint_workbench.json").read_text())
+        item = json.loads((assets / "models/item/blueprint_workbench.json").read_text())
+        self.assertEqual(state["variants"][""]["model"], item["parent"])
+        model = json.loads((assets / "models/block/blueprint_workbench.json").read_text())
+        for element in model["elements"]:
+            for lo, hi in zip(element["from"], element["to"]):
+                self.assertTrue(0 <= lo < hi <= 16)
+            for face in element["faces"].values():
+                self.assertIn(face["texture"][1:], model["textures"])
 
     def test_every_family_has_a_job_and_a_single_first_act(self):
         acts = defaultdict(set)

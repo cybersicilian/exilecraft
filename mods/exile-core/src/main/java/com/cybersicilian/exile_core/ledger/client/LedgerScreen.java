@@ -384,6 +384,7 @@ public final class LedgerScreen extends Screen {
     static Component label(Chapter ch) { return tr("chapter." + ch.id()); }
 
     static Component label(Spread s) {
+        if (s == Spread.MULTIBLOCKS && MultiblocksPage.unlocked()) return tr("tab.blueprint");
         LedgerPages.Page added = LedgerPages.in(s);
         return added != null ? added.label() : tr("tab." + s.name().toLowerCase(Locale.ROOT));
     }

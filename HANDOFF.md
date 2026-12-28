@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 17:02 MST, by me: Guard Draconic crystal ticks in Ponder worlds (#3717). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 17:03 MST, by codex-mcp-client: 3803e13498 · Dry-room rack curing, saunas and wider material weathering (#3723). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -82,6 +82,8 @@ Additional current work is recorded in [the current state archive](docs/handoff/
 
 ## Current state
 
+**2026-12-27 · #3723** · Closed dry rooms cure wood on racks. Stair benches and heated pans make saunas. Damp now weathers joinery, bales, thatch, masonry and metals. See [rooms](docs/rooms.md). 84 tests passed. Pack unbuilt.
+
 **2026-12-27 · [#3722](https://github.com/cybersicilian/exilecraft/issues/3722)** · Pack version above the startup and title footers and below the loading tip. Five launcher receipts and direct imports checked offline. Rebuild exile-earlywindow and check all three labels against the installed .6 version.
 
 **2026-12-27 · [Launcher offload and pack-only updates](launcher/README.md#play) · [#3722](https://github.com/cybersicilian/exilecraft/issues/3722)** · After install, retain active, migration source, known-good and pinned instances. Older managed builds keep all unique files and recover verified shared JARs offline with Restore. On copies of .3/.4/.5, 436 duplicate JARs offloaded, all 445 restored exactly. Pack pins and update guards cover NeoForge, DH and individual mod prompts. Launcher and config tests passed. Release owner checks startup and join in the combined .6 build.
@@ -92,7 +94,7 @@ Additional current work is recorded in [the current state archive](docs/handoff/
 
 **2026-12-27 · [Nightly 0.1.0-alpha.20261227.6](http://exo/#/card/c-4b4446) · [#3722](https://github.com/cybersicilian/exilecraft/issues/3722)** · Include all current Exo work and the #3709 system requirement reduction in one release. The private client is separate from main. Integrate it with the launcher and gameplay changes before cutting .6. Keep .5 intact.
 
-**2026-12-27 · [Journal multiblocks](docs/multiblocks.md#plans-one-viewer-for-every-multiblock) · [#3716](https://github.com/cybersicilian/exilecraft/issues/3716)** · J → Home → Multiblocks. Act 6 now orders MineTorio jobs from a new or pinned hologram, empty-handed. The paper plan stays optional. Sounds and journal receipts replace hidden action-bar messages (#3721). Source checked, unbuilt. Run PlanGameTest with MineTorio and verify both routes, reordering and a supplied roboport in Survival.
+**2026-12-27 · [Journal multiblocks](docs/multiblocks.md#plans-one-viewer-for-every-multiblock) · [#3716](https://github.com/cybersicilian/exilecraft/issues/3716)** · Home → Multiblocks becomes Blueprint in Act 6. Old plans are bookmarks. Draft at the Blueprint Workbench or copy two corners with J, then project and order drones. Source checked, unbuilt. Run PlanGameTest and check saved designs on rejoin.
 
 **2026-12-27 · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Experimental Auto for supported packs up to 8192 MiB. Larger systems use Standard. Preserves custom flags and saves. Private .5-ram8.1 f5b0e2aa0058 on the 128 GiB Mac reached title in 250.6 s with a confirmed 4 GiB heap, 8020 MiB peak physical footprint and 15 full collections. Exited cleanly before connecting. No Windows pass. Coverage guard and label change for #3722 separately compiled and tested. See [memory budgets](docs/memory-budget.md).
 
@@ -130,7 +132,7 @@ Prior alpha and server ZIP checks in 2026-12-27/break. Keep `refs/rescue/exilecr
 
 **2026-12-27 · [#3707](https://github.com/cybersicilian/exilecraft/issues/3707)** · [Contabo](server/README.md) requested f388de544ff4 at 16:00:52 MST, reconfirmed 16:01:05, closed admission and reopened 16:07:07. Previous a050b04262af. Public status lacks running SHA. [#3708](https://github.com/cybersicilian/exilecraft/issues/3708). Pod overflow uses safe hall floor locally. Run WakeArrivalGameTest (#3337). Stopped backup tested. QA 28d61da292c8 unbootable. Rollback simulated.
 
-**2026-12-27 · [#3706](https://github.com/cybersicilian/exilecraft/issues/3706)** · [Player site](https://mc.iancaltabiano.com/) live 68fc3493. All 11 [changelog](https://mc.iancaltabiano.com/changelog) tags verified on GitHub and filters tested at 320, 390 and 1280 px. Nightly .5 and signed 104 unchanged. .5 source f31b0138c, .4 source 58ff7ac05. Preview 1 and launcher 1.0.0 use publication receipts. Downloads and setup first. Tested 320–1920 px and /download bookmarks. Use cloud.py art for icons. Public builds require [verified tags](launcher/delivery/README.md#git-build-tags) and gameplay notes. Use the exact build SHA with `--push-tag-from`. [Map](https://cybersicilian.github.io/exilecraft/advancements.html) live bd4e0d23. Local wiki uses tools/wiki/player and game data. Reference retains design notes. Check test_player.py and links on next Pages run.
+**2026-12-27 · [#3706](https://github.com/cybersicilian/exilecraft/issues/3706)** · [Player site and release notes](docs/handoff/current-state-archive/03a-earlier-checks-before-nightly-5.md#player-site-and-release-notes-27-december).
 
 **2026-12-27 · [#3703](https://github.com/cybersicilian/exilecraft/issues/3703)** · [Launcher](launcher/README.md) 1.1.3 build 104 signed and live. Site favicon and native icons match. Verified all downloads, 1.1.0 upgrade and Apple silicon Dock. Existing installs need a fresh download for Finder or Explorer. 2026-12-27/the/work/release has receipts, for/work/release holds 103. Roll forward only. No OS publisher signatures. Receiver offline.
 
@@ -148,6 +150,7 @@ Further current-state details: [current state archive](docs/handoff/current-stat
 
 ## Triage
 
+- Blocked, S, #3723 — Next requested build: verify curing, sauna and damp transitions in survival.
 - Blocked, S, [#3719](https://github.com/cybersicilian/exilecraft/issues/3719) — Verify racks, pans, armor and packs at the next build.
 - Agents, M, [#3724](https://github.com/cybersicilian/exilecraft/issues/3724) — Recheck 40 station clashes on the release index.
 
@@ -159,7 +162,7 @@ Further current-state details: [current state archive](docs/handoff/current-stat
 
 - Agents, M, [#3709](https://github.com/cybersicilian/exilecraft/issues/3709) — h-580711 measures joins and play on the private client. Verify the combined #3722 release and check Windows headroom on an 8 GB PC.
 
-- Human, M, [#3716](https://github.com/cybersicilian/exilecraft/issues/3716) — Verify machine use and Ledger credit on .5, then holograms and robot orders on the next combined build.
+- Human, M, [#3716](https://github.com/cybersicilian/exilecraft/issues/3716) — Verify machine use and Ledger credit on .5, then Blueprint, copying and drone orders on the next combined build.
 
 - Human, S, [#3715](https://github.com/cybersicilian/exilecraft/issues/3715) — On Nightly .5 verify owner, OP, denied guest and live key changes.
 
@@ -225,6 +228,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Open work
 
+- [#3723](https://github.com/cybersicilian/exilecraft/issues/3723) — Run room and rack GameTests plus survival checks.
 - [#3719](https://github.com/cybersicilian/exilecraft/issues/3719) · Run DryingRackClimateGameTest, SaltPanGameTest, TextileRoomGameTest and PartBuilderByHandGameTest. Check armor layers and loom recipes in Survival.
 - [#3724](https://github.com/cybersicilian/exilecraft/issues/3724) · Resolve pre-existing recipe clashes until check_duplicate_recipes.py passes.
 
@@ -340,11 +344,12 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-27 17:03 MST** · codex-mcp-client · `h-40cc58` — 3803e13498 · Dry-room rack curing, saunas and wider material weathering (#3723). **Next:** Run rack and sauna GameTests and survival checks in the next requested pack build (#3723). **Issues:** opened #3723.
 - **2026-12-27 17:02 MST** · me · `h-3b7c71` — Guard Draconic crystal ticks in Ponder worlds (#3717). **Next:** Build and run the full client: open from guide and crystal, play all beats, close and repeat; test a real linked pair.
 - **2026-12-27 16:59 MST** · codex-mcp-client · `h-3e368a` — Act 6 journal Blueprint replaces paper plans with drafting, copy and direct drone construction (#3716). **Next:** Combined build owner #3722 to run PlanGameTest with MineTorio and check J, bench painting, copy bounds, rotation, rejoin, ownership and supplied roboport on a remote server (#3716).
 - **2026-12-27 16:57 MST** · codex-mcp-client · `h-dcad0a` — Pack version on startup, loading overlay and title screen (#3722). **Next:** Nightly .6 owner to rebuild exile-earlywindow and check the three labels in game.
-- **2026-12-27 16:56 MST** · codex-mcp-client · `h-86acb4` — 19687e6bc · Update offload and offline Restore for Prism and Minecraft. **Next:** Nightly .6 owner h-b90e50 checks startup, menus, join and no mod update prompts in the combined build, then handles paired signing and release (#3722).
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-27 16:56 MST** · codex-mcp-client · `h-86acb4` — 19687e6bc · Update offload and offline Restore for Prism and Minecraft. **Next:** Nightly .6 owner h-b90e50 checks startup, menus, join and no mod update prompts in the combined build, then handles paired signing and release (#3722).
 - **2026-12-27 16:55 MST** · codex-mcp-client · `h-39123d` — Sprite checks at export and .6 publish (#3722). **Next:** Verify .6 final archive.
 - **2026-12-27 16:54 MST** · codex-mcp-client · `h-36367e` — Clarified #3709 whole-system target, recorded the private title-only result and a matched-workload validation protocol in docs/memory-budget.md. **Next:** Owner h-580711 continues candidate measurements; verify paired join, useful play and rejoin and actual 8 GB Windows system headroom before claiming support.
 - **2026-12-27 16:50 MST** · codex-mcp-client · `h-7d7e08` — Landed the rift, smith, coupling, last order and Delve checks at 9380797735, then updated progression at 8c06a6bf43. **Next:** Nightly .6 owner h-b90e50 has both pins on c-4b4446.

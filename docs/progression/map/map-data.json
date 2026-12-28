@@ -6568,6 +6568,11 @@
      "what": "Summoning 30, 38 and 46"
     },
     {
+     "to": "minetorio:blueprints",
+     "via": "gate",
+     "what": "Engineering 38 for the workbench and robots"
+    },
+    {
      "to": "minetorio:spidertron",
      "via": "gate",
      "what": "Engineering 65"
@@ -7489,6 +7494,11 @@
      "to": "minetorio:capsules",
      "via": "gate",
      "what": "the engineering bench"
+    },
+    {
+     "to": "minetorio:blueprints",
+     "via": "gate",
+     "what": "craft the Blueprint Workbench at the workbench"
     },
     {
      "to": "minetorio:spidertron",
@@ -16161,6 +16171,11 @@
      "to": "minetorio:capsules",
      "via": "material",
      "what": "electron tubes and a precision mechanism"
+    },
+    {
+     "to": "minetorio:blueprints",
+     "via": "material",
+     "what": "an electron tube in the drafting surface"
     },
     {
      "to": "minetorio:turrets",
@@ -28282,6 +28297,41 @@
    ]
   },
   {
+   "id": "minetorio:blueprints",
+   "family": "factory-sim",
+   "mod": "minetorio",
+   "modName": "MineTorio",
+   "name": "Blueprints and construction robots",
+   "pillar": "build",
+   "act": 6,
+   "role": "The journal shares one layout with the Blueprint Workbench and construction robots. Copy two corners or draft layers from hotbar blocks.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "exile_core:skills",
+     "via": "gate",
+     "what": "Engineering 38 for the workbench and robots",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:stations",
+     "via": "gate",
+     "what": "craft the Blueprint Workbench at the workbench",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "create:processing",
+     "via": "material",
+     "what": "an electron tube in the drafting surface",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": []
+  },
+  {
    "id": "mr_dungeons_andtavernsancientcityoverhaul:ancient_city",
    "family": "bosses",
    "mod": "mr_dungeons_andtavernsancientcityoverhaul",
@@ -33912,17 +33962,17 @@
  },
  "stats": {
   "matrix": {
-   "subsystems": 537,
-   "links": 1834,
+   "subsystems": 538,
+   "links": 1837,
    "mods": 271
   },
   "ledger": {
-   "rows": 27103,
+   "rows": 27104,
    "byChange": {
     "keep": 13943,
     "loot": 525,
     "cut": 5629,
-    "hide": 2651,
+    "hide": 2652,
     "merge": 1233,
     "retag": 52,
     "recipe": 1759,
@@ -33933,10 +33983,10 @@
    },
    "byActChange": {
     "1": {
-     "keep": 2815,
+     "keep": 2814,
      "merge": 236,
      "recipe": 440,
-     "hide": 459,
+     "hide": 460,
      "loot": 48,
      "cut": 20,
      "worldgen": 33,
@@ -34027,7 +34077,7 @@
      "retag": 10
     },
     "6": {
-     "keep": 487,
+     "keep": 488,
      "retag": 1,
      "loot": 31,
      "recipe": 46,
@@ -34288,7 +34338,7 @@
      "0": 354,
      "4": 167,
      "8": 99,
-     "6": 58,
+     "6": 59,
      "5": 109,
      "2": 107,
      "3": 119,

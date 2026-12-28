@@ -4,7 +4,7 @@ import static com.cybersicilian.exile_core.ledger.client.LedgerCtx.tr;
 import static com.cybersicilian.exile_core.ledger.client.LedgerCtx.w;
 import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.*;
 
-import com.cybersicilian.exile_core.multiblock.ConstructionPlans;
+import static com.cybersicilian.exile_core.ledger.client.LedgerClient.blueprints;
 import com.cybersicilian.exile_core.multiblock.ConstructionOrders;
 import com.cybersicilian.exile_core.multiblock.FrameGuide;
 import com.cybersicilian.exile_core.progress.client.ActCardClient;
@@ -24,6 +24,19 @@ final class MultiblocksPage {
     private static ResourceLocation bookmark;
     private static int savedLayer;
     private int askedAct = -1;
+    private List<FrameGuide> machines, personal;
+    private boolean preview;
+
+    static boolean unlocked() {
+        return blueprints != null && ActCardClient.current() >= ConstructionOrders.firstAct() && FrameProjection.available();
+    }
+
+    static void focus(ResourceLocation id) {
+        bookmark = id;
+        savedLayer = 0;
+    }
+
+    private static boolean custom(FrameGuide f) { return blueprints != null && blueprints.personal(f.id()); }
     private List<Family> families;
     private Family selected;
     private FrameDiagram diagram;
@@ -48,6 +61,7 @@ final class MultiblocksPage {
             }
             sizes.sort(Comparator.comparingInt(f -> f.width() * f.depth() * f.height()));
             FrameGuide first = sizes.getFirst();
+            if (custom(first)) return new Family(Component.literal(first.family()), tr("frames.personal"), first.act(), sizes, mirrors);
             String ns = first.id().getNamespace(), group = first.family();
             String words = Character.toUpperCase(group.charAt(0)) + group.substring(1).replace('_', ' ');
             Component name = Component.translatableWithFallback(ns + ".multiblock." + group,
@@ -58,12 +72,18 @@ final class MultiblocksPage {
     }
 
     void accept(List<FrameGuide> rows) {
+        machines = rows;
+        if (unlocked() && blueprints.designs() == null) return;
+        personal = unlocked() ? blueprints.designs() : List.of();
         Map<String, List<FrameGuide>> groups = new LinkedHashMap<>();
+        for (FrameGuide row : personal) groups.put(row.id().toString(), List.of(row));
         for (FrameGuide row : rows) {
             groups.computeIfAbsent(row.id().getNamespace() + ":" + row.family(), key -> new ArrayList<>()).add(row);
         }
         families = groups.values().stream().map(Family::of)
-                .sorted(Comparator.comparingInt(Family::act).reversed().thenComparing(f -> f.name.getString())).toList();
+                .sorted(Comparator.<Family, Boolean>comparing(f -> !custom(f.sizes.getFirst()))
+                        .thenComparing(Comparator.comparingInt(Family::act).reversed())
+                        .thenComparing(f -> f.name.getString())).toList();
         search.reread();
         selected = null;
         diagram = null;
@@ -86,16 +106,34 @@ final class MultiblocksPage {
     void draw(LedgerCtx c) {
         if (askedAct != ActCardClient.current()) {
             askedAct = ActCardClient.current();
+            machines = null;
+            families = null;
+            if (unlocked()) blueprints.refresh();
             PacketDistributor.sendToServer(new FrameGuide.Ask());
         }
         int x = c.lx();
-        c.header(tr("tab.multiblocks"), x);
+        if (machines != null && unlocked() && personal != blueprints.designs()) accept(machines);
+        c.header(LedgerScreen.label(Spread.MULTIBLOCKS), x);
         if (families == null) {
             c.text(tr("opening"), x, c.top() + 22, FADED);
             return;
         }
         c.right(Integer.toString(families.size()), x + w(), c.top() + 2, FADED);
-        int y = search.draw(c.g(), c.font(), x, c.top() + 20, w(), families, List.of(), c.hot());
+        int top = c.top() + 20;
+        if (unlocked()) {
+            int half = w() / 2;
+            button(c, x, top, half - 2, tr("frames.capture"), "capture_tip", FrameProjection.waiting() ? null : () -> {
+                FrameProjection.clear();
+                blueprints.capture();
+            });
+            boolean bench = blueprints.atBench();
+            button(c, x + half, top, half - 2, tr(bench ? "frames.new" : "frames.bench"), "draft_tip",
+                    bench ? () -> blueprints.draft(null) : null);
+            top += 17;
+        }
+        if (blueprints != null && blueprints.status() != null)
+            top = c.wrap(blueprints.status(), x, top, RED_INK) + 3;
+        int y = search.draw(c.g(), c.font(), x, top, w(), families, List.of(), c.hot());
         List<Family> rows = search.kept();
         if (rows.isEmpty()) {
             c.text(tr("frames.empty"), x, y, FADED);
@@ -112,9 +150,9 @@ final class MultiblocksPage {
             boolean on = f == selected;
             if (on) c.g().fill(x, y - 2, x + w(), y + ROW - 2, PAPER_SHADE);
             c.text(Component.literal(on ? "▶" : "·"), x + 2, y, on ? RED_INK : FADED);
-            c.text(f.name, x + 12, y, on ? RED_INK : INK);
+            c.text(Component.literal(c.font().plainSubstrByWidth(f.name.getString(), w() - 80)), x + 12, y, on ? RED_INK : INK);
             if (f.sizes.size() > 1) c.right("×" + f.sizes.size(), x + w() - 46, y, BRASS_DARK);
-            c.right(tr("processes.act", f.act).getString(), x + w() - 3, y, FADED);
+            c.right(custom(f.sizes.getFirst()) ? "◆" : tr("processes.act", f.act).getString(), x + w() - 3, y, FADED);
             c.hot().add(x, y - 2, w(), ROW, () -> { if (!on) select(f, f.sizes.getFirst(), 0); }, List.of(f.name, f.use));
         }
         search.scroll().arrows(c.g(), c.font(), x + 5, c.bottom() - 10, fit, c.hot());
@@ -127,6 +165,9 @@ final class MultiblocksPage {
         c.header(selected.name, x);
         FrameProjection.receipt(c, f);
         int y = c.wrap(selected.use, x, c.top() + 20, INK) + 5;
+        if (unlocked() && !custom(f)) {
+            y = c.wrap(tr(f.formed() ? "frames.strike" : "frames.controller"), x, y, BRASS_DARK) + 2;
+        }
         boolean mirrored = selected.mirrors.containsValue(f);
         FrameGuide standard = mirrored ? selected.sizes.stream().filter(s -> selected.mirrors.get(s.id()) == f)
                 .findFirst().orElseThrow() : f;
@@ -141,9 +182,22 @@ final class MultiblocksPage {
         if (mirror != null) button(c, end - 82, y, 82, tr(mirrored ? "frames.mirrored" : "frames.normal"),
                 "mirror", () -> select(selected, mirrored ? base : mirror, layer));
         y += 17;
-        stepper(c, x, y, w(), tr("frames.layer", layer + 1, f.height()), layer, f.height(), i -> savedLayer = layer = i);
-        diagram.draw(c, layer, y + 15, c.bottom() - 32);
-        c.text(tr(f.formed() ? "frames.strike" : "frames.controller"), x, c.bottom() - 31, BRASS_DARK);
+        stepper(c, x, y, w(), tr("frames.layer", layer + 1, f.height()), layer, f.height(), i -> {
+            preview = false;
+            savedLayer = layer = i;
+        });
+        boolean tools = unlocked();
+        if (!tools || !preview || !f.complete() || !blueprints.preview(c, f, y + 15, c.bottom() - 32))
+            diagram.draw(c, layer, y + 15, c.bottom() - 32);
+        if (tools) {
+            int slot = w() / (custom(f) ? 3 : 2), row = c.bottom() - 31;
+            button(c, x, row, slot - 2, tr(preview ? "frames.layers" : "frames.preview"), "preview_tip",
+                    f.complete() || preview ? () -> preview = !preview : null);
+            button(c, x + slot, row, slot - 2, tr("frames.export"), "export_tip",
+                    f.complete() ? () -> blueprints.export(f, selected.name) : null);
+            if (custom(f)) button(c, x + slot * 2, row, slot - 2, tr("frames.edit"), "draft_tip",
+                    blueprints.atBench() ? () -> blueprints.draft(f.id()) : null);
+        } else c.text(tr(f.formed() ? "frames.strike" : "frames.controller"), x, c.bottom() - 31, BRASS_DARK);
         actions(c, f);
     }
 
@@ -157,10 +211,7 @@ final class MultiblocksPage {
         }
         boolean active = FrameProjection.active();
         boolean drones = FrameProjection.available() && askedAct >= ConstructionOrders.firstAct();
-        var held = mc.player.getMainHandItem();
-        if (!(held.getItem() instanceof ConstructionPlans.Sheet)) held = mc.player.getOffhandItem();
-        boolean sheetHeld = held.getItem() instanceof ConstructionPlans.Sheet;
-        int width = (w() - (active ? 20 : 0)) / (drones && sheetHeld ? 3 : 2);
+        int width = (w() - (active ? 20 : 0)) / (drones ? 2 : 1);
         button(c, x, y, width - 2, tr("frames.project"), "aim", () -> FrameProjection.begin(diagram));
         x += width;
         if (active) {
@@ -169,22 +220,15 @@ final class MultiblocksPage {
         }
         if (drones) {
             boolean pinned = FrameProjection.pinned(f);
-            button(c, x, y, width - 2, tr(pinned ? "frames.send" : sheetHeld ? "frames.short" : "frames.build"),
+            button(c, x, y, width - 2, tr(pinned ? "frames.send" : "frames.build"),
                     !f.complete() ? "missing" : pinned ? "send_tip" : "build_tip",
                     f.complete() ? () -> FrameProjection.build(diagram) : null);
-            x += width;
-        }
-        if (held.getItem() instanceof ConstructionPlans.Sheet sheet) {
-            boolean ready = sheet.shows(held, f.id());
-            button(c, x, y, width - 2, tr(ready ? "frames.ready" : "frames.load"),
-                    f.complete() ? "robots" : "missing", ready || !f.complete() ? null : () -> sheet.requestPage(f.id()));
-        } else if (!drones) {
-            button(c, x, y, width - 2, tr("frames.hold"), "robots", null);
         }
     }
 
     boolean scroll(double delta) {
         if (diagram == null || delta == 0) return false;
+        preview = false;
         savedLayer = layer = Math.clamp(layer - (int) Math.signum(delta), 0, diagram.frame.height() - 1);
         return true;
     }
@@ -208,6 +252,7 @@ final class MultiblocksPage {
         List<Component> lines = aim || build
                 ? List.of(tr(aim ? "frames.pin" : "frames.confirm", LedgerClient.OPEN.getTranslatedKeyMessage()), help)
                 : List.of(help);
+        if (tip.equals("capture_tip")) lines = List.of(tr("frames.capture_keys", LedgerClient.OPEN.getTranslatedKeyMessage()), help);
         c.hot().add(x, y, width, 13, click, lines);
     }
 }

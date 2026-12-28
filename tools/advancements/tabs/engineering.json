@@ -231,12 +231,12 @@
       ],
       "icon": "minetorio:blueprint",
       "title": "Blueprints",
-      "description": "Record a build on a blueprint and place it again as ghosts to build from.",
+      "description": "Save a design in the journal or obtain a MineTorio blueprint.",
       "criteria": [
         {
           "kind": "have",
           "match": "minetorio:blueprint",
-          "say": "A blueprint"
+          "say": "A saved design or a blueprint"
         }
       ]
     },

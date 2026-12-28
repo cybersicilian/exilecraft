@@ -126,6 +126,14 @@
             {"from": "exile_core:skills", "via": "gate", "what": "Summoning 30, 38 and 46"},
             {"from": "exile_core:stations", "via": "gate", "what": "the engineering bench"}
           ]},
+        "blueprints": {"name": "Blueprints and construction robots", "pillar": "build", "act": 6,
+          "role": "The journal shares one layout with the Blueprint Workbench and construction robots. Copy two corners or draft layers from hotbar blocks.",
+          "leaf": "A supplied roboport builds the confirmed hologram.",
+          "takes": [
+            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 38 for the workbench and robots"},
+            {"from": "exile_core:stations", "via": "gate", "what": "craft the Blueprint Workbench at the workbench"},
+            {"from": "create:processing", "via": "material", "what": "an electron tube in the drafting surface"}
+          ]},
         "spidertron": {"name": "Spidertron and its remote", "pillar": "move", "act": 9,
           "role": "The late legged vehicle: a base-carrying mech that walks over any terrain, driven from afar by its remote.",
           "leaf": "A vehicle.",
