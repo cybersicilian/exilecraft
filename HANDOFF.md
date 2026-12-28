@@ -103,11 +103,11 @@ Further work and its latest recorded status are in the [2026-12-20 status archiv
 Additional current work is recorded in [the current state archive](docs/handoff/current-state-archive.md).
 Additional [earlier Nightly features and test results, mobs and Dynamic Trees](docs/handoff/current-state-2026-12-27-overflow.md).
 
-**2026-12-27 · [Nightly .7](http://exo/#/card/c-39a7a8) · [#3726](https://github.com/cybersicilian/exilecraft/issues/3726)** · [Published](https://github.com/cybersicilian/exilecraft/issues/3726#issuecomment-8138839250) 7001070e1, client 5724fe596b2b and server bc3d113da9fa. Both profiles reached title. Host fetched the exact archive and reopened 21:22 MST (767, 0/8). Status omits hash. .6 retained. Launcher 106 blocked the Mac install while Minecraft Launcher was open. h-36c793 owns exit clearance and two visits after h-1a447c installs.
+**2026-12-27 · [Nightly .7](http://exo/#/card/c-39a7a8) · [#3726](https://github.com/cybersicilian/exilecraft/issues/3726)** · [Published](https://github.com/cybersicilian/exilecraft/issues/3726#issuecomment-8138839250) 7001070e1, client 5724fe596b2b and server bc3d113da9fa. Both profiles reached title. Host fetched the exact archive and reopened 21:22 MST (767, 0/8). Status omits hash. .6 retained. Launcher 106 activated .7 on Mac, 14,054 hashes verified. Compact 4 GiB, 444 active JARs, DH parked. h-36c793 coordinates two visits (#3709).
 
 **2026-12-27 · Nightly .6:** [Release record](docs/handoff/current-state-2026-12-27-overflow.md#nightly-6-release-record).
 
-**2026-12-27 · Title footer** · Core and layout shipped together. Two JUnit and four pack tests passed. Check all four rows at regular and compact scale (#3726).
+**2026-12-27 · Title footer** · Core and layout shipped together. Two JUnit and four pack tests passed. Check both scales (#3746).
 
 **2026-12-27 · Loading screens** · [Aether trivia](pack/config/aether-startup.toml) disabled in .7. Pack tests pin the fix. Lore and title splashes unchanged.
 
@@ -153,7 +153,7 @@ Further current-state details: [current state archive](docs/handoff/current-stat
 - Blocked, S, #3733 — Verify open and closed vents in pack.
 - Blocked, S, #3730 — Test steam and fire rates in pack.
 - Agents, S, [#3728](https://github.com/cybersicilian/exilecraft/issues/3728) — Restore the installer fixture so all nine backup tests pass.
-- Blocked, L, [#3726](https://github.com/cybersicilian/exilecraft/issues/3726) — Verify Mac activation when the idle launcher exits.
+- Human, S, [#3746](https://github.com/cybersicilian/exilecraft/issues/3746) — Verify two accounts on the server list with distinct characters.
 
 - Blocked, S, [#3719](https://github.com/cybersicilian/exilecraft/issues/3719) — Verify racks, pans, armor and packs at the next build.
 - Agents, M, [#3724](https://github.com/cybersicilian/exilecraft/issues/3724) — Recheck 40 station clashes on the release index.
@@ -239,7 +239,8 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 - [#3730](https://github.com/cybersicilian/exilecraft/issues/3730) — CombinedClimateGameTest and survival checks.
 - [#3729](https://github.com/cybersicilian/exilecraft/issues/3729) — ThermalRoomsGameTest and survival checks.
 - [#3728](https://github.com/cybersicilian/exilecraft/issues/3728) — Include the pack version helper in the installer backup test fixture.
-- [#3726](https://github.com/cybersicilian/exilecraft/issues/3726) · Use 2026-12-27/so/work/Update.java with 106 when cleared. Verify with verify_client.py before #3709, then check account portraits and rejoin.
+- [#3746](https://github.com/cybersicilian/exilecraft/issues/3746) · Confirm account isolation, skin refresh and roster after rejoin.
+- [#3745](https://github.com/cybersicilian/exilecraft/issues/3745) · Guide confirmed .7 crashes displaying the first saved blueprint in MultiblocksPage.detail.
 - [#3744](https://github.com/cybersicilian/exilecraft/issues/3744) · Check and repair three Every Compat cured furniture textures in both profiles.
 
 - [#3725](https://github.com/cybersicilian/exilecraft/issues/3725) — DryRoomsGameTest and survival fire checks.
