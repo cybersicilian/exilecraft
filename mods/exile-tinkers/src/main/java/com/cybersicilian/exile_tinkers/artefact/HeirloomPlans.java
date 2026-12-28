@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_tinkers.artefact;
 
+import com.cybersicilian.exile.rules.artifact.ArtRecipe.Wear;
 import com.cybersicilian.exile.rules.forging.ForgeQuality;
 import com.cybersicilian.exile_core.artefact.HeirloomData;
 import com.cybersicilian.exile_core.artefact.Artefacts;
@@ -8,6 +9,7 @@ import com.cybersicilian.exile_tinkers.assembly.PlanSource;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
@@ -21,6 +23,29 @@ import slimeknights.tconstruct.library.tools.item.IModifiable;
 public final class HeirloomPlans implements PlanSource {
     private static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath("exile_tinkers", "inherit");
 
+    private static final String WEAR = "exile_heirloom_wear";
+
+    /** A found item's recipe records its whole life. Older transfers only kept one remembered deed. */
+    public static Wear wear(ItemStack stack) {
+        var tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
+        if (tag.contains(WEAR, Tag.TAG_STRING)) {
+            for (Wear state : Wear.values()) if (state.name().equals(tag.getString(WEAR))) return state;
+        }
+        var art = tag.getList("exile_artifact_art", Tag.TAG_STRING);
+        for (int i = 0; i < art.size(); i++) {
+            String part = art.getString(i);
+            if (part.endsWith("/wear/battered")) return Wear.BATTERED;
+            if (part.endsWith("/wear/tarnished")) return Wear.TARNISHED;
+            if (part.endsWith("/wear/worn")) return Wear.WORN;
+        }
+        if (!art.isEmpty()) return Wear.FINE;
+        return HeirloomData.read(stack).flatMap(roll -> roll.memory()).map(deed -> switch (deed) {
+            case WAR, PLUNDERED -> Wear.BATTERED;
+            case LOST -> Wear.TARNISHED;
+            default -> Wear.WORN;
+        }).orElse(Wear.FINE);
+    }
+
     @Override public boolean starts(ItemStack stack) {
         return donor(stack);
     }
@@ -30,8 +55,12 @@ public final class HeirloomPlans implements PlanSource {
         return HeirloomData.read(stack).isPresent() && Artefacts.mark(stack).isEmpty();
     }
 
+    private static boolean host(ItemStack stack) {
+        return Artefacts.mark(stack).map(mark -> !mark.pending()).orElse(stack.getItem() instanceof IModifiable);
+    }
+
     public static boolean accepts(ItemStack target, List<ItemStack> laid) {
-        return laid.size() == 1 && target.getItem() instanceof IModifiable
+        return laid.size() == 1 && host(target)
                 && !target.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).contains(HeirloomData.ID)
                 && donor(laid.getFirst())
                 && lore(target).size() + story(laid.getFirst()).size() < 256;
@@ -72,11 +101,13 @@ public final class HeirloomPlans implements PlanSource {
                 tag.putInt(HeirloomData.ID, id);
                 tag.putString(HeirloomData.FORM, roll.power().form.name());
                 tag.putString(HeirloomData.POWER, roll.encode());
+                tag.putString(WEAR, wear(donor).name());
                 tag.putInt(HeirloomData.HISTORY, story(donor).size());
             });
-            if (!target.has(DataComponents.CUSTOM_NAME)) result.set(DataComponents.CUSTOM_NAME, donor.getHoverName());
+            boolean keepName = target.has(DataComponents.CUSTOM_NAME) || Artefacts.mark(target).isPresent();
+            if (!keepName) result.set(DataComponents.CUSTOM_NAME, donor.getHoverName());
             var lines = new ArrayList<>(lore(target));
-            if (target.has(DataComponents.CUSTOM_NAME)) lines.add(donor.getHoverName());
+            if (keepName) lines.add(donor.getHoverName());
             lines.addAll(story(donor));
             result.set(DataComponents.LORE, new ItemLore(lines));
             return result;

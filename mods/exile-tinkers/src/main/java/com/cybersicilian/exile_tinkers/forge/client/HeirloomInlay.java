@@ -1,10 +1,11 @@
 package com.cybersicilian.exile_tinkers.forge.client;
 
-import com.cybersicilian.exile.rules.artifact.HeirloomStyle;
 import com.mojang.blaze3d.vertex.PoseStack;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedHashMap;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.List;
 import java.util.Map;
 import net.minecraft.client.Minecraft;
@@ -25,38 +26,60 @@ import org.jetbrains.annotations.Nullable;
 /** Fit the inherited jewel to the actual material layers, including perspective swaps and carved-out pixels. */
 final class HeirloomInlay extends BakedModelWrapper<BakedModel> {
     private static final ResourceLocation WHITE = ResourceLocation.fromNamespaceAndPath("neoforge", "white");
-    private final HeirloomStyle style;
+    private final GearEtching style;
     private final Cache cache;
+    private final boolean gui;
 
-    HeirloomInlay(BakedModel model, HeirloomStyle style, Cache cache) {
+    HeirloomInlay(BakedModel model, GearEtching style, Cache cache, boolean gui) {
         super(model);
         this.style = style;
         this.cache = cache;
+        this.gui = gui;
     }
 
     @Override
     public BakedModel applyTransform(ItemDisplayContext context, PoseStack pose, boolean leftHand) {
         BakedModel view = originalModel.applyTransform(context, pose, leftHand);
-        return view == originalModel ? this : new HeirloomInlay(view, style, cache);
+        boolean inventory = context == ItemDisplayContext.GUI;
+        if (inventory) cache.badge(style.item(), view.isCustomRenderer());
+        return view == originalModel && gui == inventory ? this : new HeirloomInlay(view, style, cache, inventory);
     }
 
     @Override
     public List<BakedModel> getRenderPasses(ItemStack stack, boolean fabulous) {
         List<BakedModel> passes = originalModel.getRenderPasses(stack, fabulous);
-        return passes.isEmpty() ? passes : cache.resolve(passes, style);
+        List<BakedModel> decorated = passes.isEmpty() ? passes : cache.resolve(passes, style);
+        if (gui) cache.badge(style.item(), decorated.size() == passes.size());
+        return decorated;
     }
 
-    private record Key(List<BakedModel> passes, HeirloomStyle style) {}
+    private record Key(List<BakedModel> passes, GearEtching style) {}
 
     /** Owned by one model bake. Preserve all original render types and append one un-tinted layer. */
     static final class Cache {
+        private final Set<String> badges = new HashSet<>();
+        private final Map<GearEtching, int[]> stamps = new LinkedHashMap<>(16, 0.75F, true) {
+            @Override protected boolean removeEldestEntry(Map.Entry<GearEtching, int[]> eldest) {
+                return size() > 128;
+            }
+        };
+
+        void badge(String id, boolean needed) {
+            if (needed) badges.add(id);
+            else badges.remove(id);
+        }
+
+        boolean needsBadge(String id) { return badges.contains(id); }
+
+        int[] seal(GearEtching style) { return stamps.computeIfAbsent(style, GearEtching::badge); }
+
         private final Map<Key, List<BakedModel>> models = new LinkedHashMap<>(16, 0.75f, true) {
             @Override protected boolean removeEldestEntry(Map.Entry<Key, List<BakedModel>> eldest) {
                 return size() > 128;
             }
         };
 
-        synchronized List<BakedModel> resolve(List<BakedModel> passes, HeirloomStyle style) {
+        synchronized List<BakedModel> resolve(List<BakedModel> passes, GearEtching style) {
             return models.computeIfAbsent(new Key(List.copyOf(passes), style), HeirloomInlay::bake);
         }
     }

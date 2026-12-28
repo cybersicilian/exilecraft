@@ -7,7 +7,7 @@ import com.cybersicilian.exile_tinkers.ExileTinkers;
 import com.cybersicilian.exile_tinkers.forge.Carved;
 import com.cybersicilian.exile_tinkers.forge.Forge;
 import com.cybersicilian.exile_tinkers.forge.Forged;
-import com.cybersicilian.exile_tinkers.prefab.Prefabs;
+import com.cybersicilian.exile_tinkers.artefact.HeirloomPlans;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -88,6 +88,7 @@ public final class MarkedModels {
             }
             ModelResourceLocation key = ModelResourceLocation.inventory(BuiltInRegistries.ITEM.getKey(item));
             BakedModel model = event.getModels().get(key);
+            cache.inlays.badge(key.id().toString(), model == null || model.isCustomRenderer());
             if (model != null) {
                 event.getModels().put(key, new Wrapped(model, cache));
                 n++;
@@ -96,22 +97,31 @@ public final class MarkedModels {
         ExileTinkers.LOGGER.info("Carved marks: wrapped {} part and tool models", n);
     }
 
-    /** Animated stand-ins have no baked face to inlay. Keep the same stone visible above the durability bar. */
+    private static @Nullable GearEtching design(ItemStack stack, String id) {
+        var style = HeirloomData.style(stack);
+        if (style.isEmpty()) return null;
+        return new GearEtching(id, style.get(), HeirloomPlans.wear(stack));
+    }
+
+    /** The actual GUI perspective chooses the surface. No second emblem on a flat GUI replacement. */
     @SubscribeEvent
     public static void seals(RegisterItemDecorationsEvent event) {
-        for (String name : Prefabs.HELD_AS.keySet()) {
-            BuiltInRegistries.ITEM.getOptional(ExileTinkers.id(name)).ifPresent(item ->
-                    event.register(item, (graphics, font, stack, x, y) -> {
-                        var style = HeirloomData.style(stack);
-                        if (style.isEmpty()) return false;
-                        for (int row = 0; row < 5; row++) {
-                            for (int col = 0; col < 5; col++) {
-                                int color = style.get().seal(col, row);
-                                if (color != 0) graphics.fill(x + col, y + row, x + col + 1, y + row + 1, 201, color);
-                            }
-                        }
-                        return false;
-                    }));
+        for (Item item : BuiltInRegistries.ITEM) {
+            if (!(item instanceof IModifiable)) continue;
+            String id = BuiltInRegistries.ITEM.getKey(item).toString();
+            event.register(item, (graphics, font, stack, x, y) -> {
+                var cache = currentCache.inlays;
+                if (!cache.needsBadge(id)) return false;
+                GearEtching art = design(stack, id);
+                if (art == null) return false;
+                int[] badge = cache.seal(art);
+                for (int i = 0; i < badge.length; i++) {
+                    if (badge[i] == 0) continue;
+                    int left = x + i % 8, top = y + i / 8;
+                    graphics.fill(left, top, left + 1, top + 1, 201, badge[i]);
+                }
+                return false;
+            });
         }
     }
 
@@ -157,8 +167,9 @@ public final class MarkedModels {
             if (part != null || tool != null || profile != null) {
                 resolved = cache.mark(resolved, stack.getItem(), part, part == null && profile == null ? tool : null, profile);
             }
-            var style = HeirloomData.style(stack);
-            return style.isPresent() ? new HeirloomInlay(resolved, style.get(), cache.inlays) : resolved;
+            if (!stack.has(net.minecraft.core.component.DataComponents.CUSTOM_DATA)) return resolved;
+            GearEtching art = design(stack, BuiltInRegistries.ITEM.getKey(stack.getItem()).toString());
+            return art != null ? new HeirloomInlay(resolved, art, cache.inlays, false) : resolved;
         }
     }
 

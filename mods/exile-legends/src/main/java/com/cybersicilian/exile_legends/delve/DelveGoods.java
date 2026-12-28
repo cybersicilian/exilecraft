@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_legends.delve;
 
 import com.cybersicilian.exile.rules.artifact.ArtifactCard;
+import com.cybersicilian.exile_core.artefact.Artefacts;
 import com.cybersicilian.exile_core.artefact.HeirloomData;
 import com.cybersicilian.exile.rules.artifact.ArtifactProfile;
 import com.cybersicilian.exile.rules.realm.calc.Heirlooms;
@@ -194,7 +195,7 @@ public final class DelveGoods {
         String title = RealmData.heirloomTitle(server, id)
                 .orElseGet(() -> Heirlooms.word(profile.mainMaterialId()) + " " + profile.form().noun);
         // Preserve the chronicle name for quest recognition and identify the actual piece beside it.
-        Component name = profile.kind() == com.cybersicilian.exile.rules.artifact.ArtifactForm.Kind.LEGENDARY
+        Component name = Artefacts.mark(stack).isPresent() || profile.kind() == com.cybersicilian.exile.rules.artifact.ArtifactForm.Kind.LEGENDARY
                 ? stack.getHoverName().copy().append(" • ").append(title)
                 : Component.literal(title);
         stack.set(DataComponents.CUSTOM_NAME, name);
@@ -269,17 +270,19 @@ public final class DelveGoods {
      * ids ({@value #ART} in custom data, bottom layer first) for a renderer that assembles them (ArtSprite).
      */
     private static void carry(ItemStack s, ArtifactCard card) {
+        boolean nativeArt = Artefacts.mark(s).isPresent();
         List<Component> lore = new ArrayList<>();
-        ArtifactCard.wrap(card.trait(), ArtifactCard.LORE_WIDTH)
+        if (nativeArt) lore.addAll(s.getOrDefault(DataComponents.LORE, ItemLore.EMPTY).lines());
+        else ArtifactCard.wrap(card.trait(), ArtifactCard.LORE_WIDTH)
                 .forEach(l -> lore.add(Component.literal(l).withStyle(ChatFormatting.GOLD)));
         int traitLines = lore.size();
         card.history().forEach(h -> ArtifactCard.wrap(h, ArtifactCard.LORE_WIDTH)
                 .forEach(l -> lore.add(Component.literal(l).withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC))));
         s.set(DataComponents.LORE, new ItemLore(lore));
         ListTag art = new ListTag();
-        card.art().forEach(id -> art.add(StringTag.valueOf(id)));
+        if (!nativeArt) card.art().forEach(id -> art.add(StringTag.valueOf(id)));
         CustomData.update(DataComponents.CUSTOM_DATA, s, tag -> {
-            tag.put(ART, art);
+            if (!nativeArt) tag.put(ART, art);
             tag.putInt(HeirloomData.HISTORY, lore.size() - traitLines);
             card.power().ifPresent(p -> tag.putString(HeirloomData.POWER, p.encode()));
         });

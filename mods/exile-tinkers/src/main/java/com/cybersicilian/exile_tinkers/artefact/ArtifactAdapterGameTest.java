@@ -39,10 +39,7 @@ public final class ArtifactAdapterGameTest {
     public static void everyModifiableCanDropAsAnInitializedHeirloom(GameTestHelper h) {
         var server = h.getLevel().getServer();
         var find = new com.cybersicilian.exile_core.artefact.HeirloomData.Find(server, 10, id -> 10);
-        var unique = new java.util.HashMap<Item, com.cybersicilian.exile_core.artefact.ArtefactSpecs.Spec>();
-        for (var spec : com.cybersicilian.exile_core.artefact.ArtefactSpecs.INSTANCE.all().values())
-            unique.put(spec.item(), spec);
-        var pool = HeirloomDrops.pool(find, unique);
+        var pool = HeirloomDrops.pool(find);
         var registry = net.minecraft.core.registries.BuiltInRegistries.ITEM;
         var profile = ArtifactProfile.of(ArtifactGenerator.generate(new ArtifactRequest(
                 37L, Optional.of(ArtifactForm.BLADE), 3, "Arin", "Fen", 9, List.of()), ArtifactMaterials.all()));
@@ -64,7 +61,7 @@ public final class ArtifactAdapterGameTest {
         }
         h.assertTrue(count > 0 && count == pool.size(), "every registered equipment type exactly once");
         var early = new com.cybersicilian.exile_core.artefact.HeirloomData.Find(server, 1, id -> 8);
-        h.assertTrue(!HeirloomDrops.pool(early, unique).contains(net.minecraft.resources.ResourceLocation.parse("tconstruct:slime_wings")),
+        h.assertTrue(!HeirloomDrops.pool(early).contains(net.minecraft.resources.ResourceLocation.parse("tconstruct:slime_wings")),
                 "early loot respects the wings' act");
         h.succeed();
     }
@@ -92,6 +89,8 @@ public final class ArtifactAdapterGameTest {
                     "the same jewel fits the new tool");
             h.assertTrue(result.is(item) && !target.has(net.minecraft.core.component.DataComponents.CUSTOM_NAME),
                     "preview uses a copy");
+            h.assertTrue(HeirloomPlans.wear(result) == com.cybersicilian.exile.rules.artifact.ArtRecipe.Wear.BATTERED,
+                    "battle damage survives transfer");
             var data = result.get(net.minecraft.core.component.DataComponents.CUSTOM_DATA).copyTag();
             h.assertTrue(data.getInt("exile_heirloom") == 17 && !data.contains("unrelated")
                     && data.getString("exile_heirloom_power").equals("THUNDER/WAR"), "only lineage transfers");
@@ -99,6 +98,18 @@ public final class ArtifactAdapterGameTest {
             count++;
         }
         h.assertTrue(count > 0, "Tinkers gear is registered");
+
+        // A native item with an existing token can inherit without tool parts or generated artwork.
+        var nativeItem = new ItemStack(Items.COMPASS);
+        var mark = new Artefacts.Mark(ExileTinkers.id("test_compass"), Optional.of(java.util.UUID.randomUUID()));
+        nativeItem.set(Artefacts.MARK.get(), mark);
+        var heir = source.plans(h.getLevel(), List.of(donor, nativeItem)).getFirst().build();
+        h.assertTrue(heir.is(Items.COMPASS) && Artefacts.mark(heir).orElseThrow().equals(mark)
+                && !source.starts(heir), "native heirloom preserves its claim and cannot be consumed");
+        h.assertTrue(com.cybersicilian.exile_core.artefact.HeirloomData.read(heir).equals(
+                com.cybersicilian.exile_core.artefact.HeirloomData.read(donor))
+                && com.cybersicilian.exile_core.artefact.HeirloomData.style(heir).isEmpty(),
+                "native heirloom carries its power without generated art");
         h.succeed();
     }
 

@@ -56,6 +56,27 @@ The sheet fixes one artifact identity, tests three powers per form against all s
 and checks visible, repeatable inlays with unchanged alpha on the native gear textures. In-game checks
 still cover animated models, actual registry drops, bench transfer and rejoining.
 
+## Engravings for equipment
+
+`GearPatterns` stores the wide and slim cuts and metal palettes. `GearEtching` fits them to the
+resolved model and places wear around the crest. The registry ID selects the host's motifs and
+damage sites. An inherited jewel and wear state travel with the history. Models without a usable
+inventory surface get a small seal. A server-marked unique keeps its own art and claim, including
+when it receives an heirloom power. It cannot be spent as a donor.
+
+Run the following with Java 21, Pillow and the installed mods directory in `MODS` (core as above).
+The test exercises the renderer directly even for types normally carrying a unique mark.
+It uses representative part masks and front projections of boxes. Only a client can check final
+perspectives, model substitutions, materials and decoration ordering.
+
+```sh
+out=$(mktemp -d)
+client=mods/exile-tinkers/src/main/java/com/cybersicilian/exile_tinkers/forge/client
+python3 -B tools/artifacts/gear_masks.py "$MODS" > "$out/masks.tsv" &&
+javac -proc:none -cp "$core" -d "$out" "$client/GearEtching.java" "$client/GearPatterns.java" tools/artifacts/CheckGear.java &&
+java -Xmx256m -cp "$out:$core" com.cybersicilian.exile_tinkers.forge.client.CheckGear "$out/masks.tsv"
+```
+
 ## Alternative draft workflow
 
 Use `fit --into DIR` to experiment separately from the shipped artwork.
