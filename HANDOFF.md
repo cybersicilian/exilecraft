@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 23:37 MST, by codex-mcp-client: Unified .8 launcher hardware decisions on official and Prism (#3709). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 00:31 MST, by codex-mcp-client: Added Tinkers and Sable particle controls to .8 (#3709, 2fb4f4decd). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -66,7 +66,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-27 · [Hardware rendering](docs/hardware-rendering.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · b1f59b9d0 and 6e9f88530 split graphics from RAM. Cloud SIMD and isolated Mac GL passed. Keep GPU flocks and timers opt-in. Check GPU hints on relaunch, real mips, shader fallback, paper and both .8 profiles on Windows.
 
-**2026-12-27 · Nightly .8 [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · [Owners](http://exo/office/o-940d12ed4967) · [6 GB goal](http://exo/#/orchestrator?t=t-e95a3a660d) · One recorder. Compare [.7](docs/client-allocations.md) with two living visits per profile on 8 GB Windows. Hold for [nine checks](docs/static-sprite-memory.md#nine-follow-ups-before-source-cutoff), [atlas opt-in and JFR](docs/atlas-rows.md) and [shared client](docs/shared-client-memory.md). Keep Compact at 4 GiB pending reload and rejoin. [Launcher Auto](docs/launcher-optimizations.md) passed simulated RAM and GPU changes on official and Prism. Atlas layout is opt-in. [Decocraft](docs/mesh-memory.md#decocraft-furniture) saved 23 MiB fully used offline. Check first draws.
+**2026-12-27 · Nightly .8 [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · [Owners](http://exo/office/o-940d12ed4967) · [6 GB goal](http://exo/#/orchestrator?t=t-e95a3a660d) · One recorder. Compare [.7](docs/client-allocations.md) with two living visits per profile on 8 GB Windows. Hold for [nine checks](docs/static-sprite-memory.md#nine-follow-ups-before-source-cutoff), [atlas opt-in and JFR](docs/atlas-rows.md) and [shared client](docs/shared-client-memory.md). Keep Compact at 4 GiB pending reload and rejoin. [Launcher Auto](docs/launcher-optimizations.md) passed simulated RAM and GPU changes on official and Prism. Atlas layout and Tinkers part-model caching are opt-in. [Decocraft](docs/mesh-memory.md#decocraft-furniture) saved 23 MiB fully used offline. Check first draws.
 
 Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{earlywindow, core, frontier, legends, wilderness} together. Exclude native diagnostics from timings. Verify [states and physics](docs/memory-budget.md), [text](docs/shared-text.md), [model files](docs/model-files.md), [archives](docs/compact-archives.md), [tints](docs/compact-memory.md), [Punchy and meshes](docs/mesh-memory.md), HUD, frames, uploads, scanner logout, overrides, F3+T, shaders, smoke, Ichor and NeoVitae.
 
@@ -371,6 +371,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-28 00:31 MST** · codex-mcp-client · `h-5a6d8d` — Added Tinkers and Sable particle controls to .8 (#3709, 2fb4f4decd). **Next:** Verify actual Tinkers part rendering and Sable particle collisions, resource reload and two playable joins with the shared build.
 - **2026-12-28 00:11 MST** · codex-mcp-client · `h-b7babc` — Balanced creation combinations across combat, recovery, stealth and race costs (#3749). **Next:** Run the matched trials on paired builds (#3749).
 - **2026-12-27 23:37 MST** · codex-mcp-client · `h-06cb8b` — Unified .8 launcher hardware decisions on official and Prism (#3709). **Next:** In the coordinated .8 client, confirm the registered options and actual hooks on launch.
 - **2026-12-27 23:21 MST** · codex-mcp-client · `h-f2b363` — Split RAM and GPU profiles and added .8 cloud SIMD, resident paper, instanced wing animation, fenced uploads and GPU timings (#3709). **Next:** Verify both profiles, mips, frames and memory on Windows.
