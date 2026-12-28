@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 from zipfile import ZipFile
 
-from verify_sprites import NIGHTLY_7, ROOT, heirloom_count, required, verify
+from verify_sprites import NIGHTLY_7, ROOT, advancement_resources, heirloom_count, required, verify
 
 
 def jar_bytes(resources):
@@ -55,6 +55,27 @@ class SpriteReleaseTest(unittest.TestCase):
         with ZipFile(io.BytesIO(jar_bytes(files))) as pack:
             with self.assertRaisesRegex(ValueError, "HeirloomInlay.*client-overrides"):
                 verify(pack, {"exile_tinkers.jar": {}})
+
+    def test_advancements_include_roots_and_steps_in_each_shared_mod(self):
+        trees = advancement_resources(ROOT)
+        for ns, tab in (("exile_core", "landfall"), ("exile_commons", "commons"), ("exile_frontier", "warden")):
+            resources = trees[f"{ns}.jar"]
+            self.assertIn(f"data/{ns}/advancement/{tab}/root.json", resources)
+            self.assertGreater(len(resources), 1)
+        path = "data/exile_core/advancement/landfall/route_food.json"
+        self.assertTrue(trees["exile_core.jar"][path].is_file())
+
+    def test_stale_server_tree_cannot_hide_behind_a_current_client(self):
+        path = "data/exile_commons/advancement/commons/root.json"
+        trees = advancement_resources(ROOT)
+        source = trees["exile_commons.jar"][path]
+        expected = {"exile_commons.jar": {path: source}}
+        files = {"overrides/mods/exile_commons.jar": jar_bytes({path: source.read_bytes()}),
+                 "server-overrides/mods/exile_commons.jar": jar_bytes({path: b"old"})}
+        with ZipFile(io.BytesIO(jar_bytes(files))) as pack:
+            self.assertEqual(verify(pack, expected), 1)
+            with self.assertRaisesRegex(ValueError, "server-overrides.*commons/root.json"):
+                verify(pack, expected, side="server")
 
     def test_shared_jar(self):
         self.assertEqual(1, self.check_pack({"overrides/mods/test.jar": jar_bytes({"part.png": b"current"})}))
