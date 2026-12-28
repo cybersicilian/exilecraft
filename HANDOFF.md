@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 23:10 MST, by codex-mcp-client: Trimmed .8 block atlases, cached furniture by block and closed scanner targets (#3709, de2b0e4c7). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 23:14 MST, by codex-mcp-client: Gated atlasRows in both clients for Sodium UV rounding (#3709). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,7 +64,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-**2026-12-27 · Nightly .8 [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · [Owners](http://exo/office/o-940d12ed4967) · [6 GB goal](http://exo/#/orchestrator?t=t-e95a3a660d) · One recorder. Compare [.7](docs/client-allocations.md) with two living visits per profile on 8 GB Windows. Hold for [nine checks](docs/static-sprite-memory.md#nine-follow-ups-before-source-cutoff), [atlas and JFR](docs/atlas-rows.md) and [shared client](docs/shared-client-memory.md). Keep Compact at 4 GiB until reload and rejoin show headroom.
+**2026-12-27 · Nightly .8 [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · [Owners](http://exo/office/o-940d12ed4967) · [6 GB goal](http://exo/#/orchestrator?t=t-e95a3a660d) · One recorder. Compare [.7](docs/client-allocations.md) with two living visits per profile on 8 GB Windows. Hold for [nine checks](docs/static-sprite-memory.md#nine-follow-ups-before-source-cutoff), [atlas opt-in and JFR](docs/atlas-rows.md) and [shared client](docs/shared-client-memory.md). Keep Compact at 4 GiB until reload and rejoin show headroom.
 
 Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{earlywindow, core, frontier, legends, wilderness} together. Exclude native diagnostics from timings. Verify [states and physics](docs/memory-budget.md), [text](docs/shared-text.md), [archives](docs/compact-archives.md), [tints](docs/compact-memory.md), [Punchy and meshes](docs/mesh-memory.md), HUD, frames, uploads, scanner logout, overrides, F3+T, shaders, smoke, Ichor and NeoVitae.
 
@@ -369,6 +369,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-27 23:14 MST** · codex-mcp-client · `h-d7bbd1` — Gated atlasRows in both clients for Sodium UV rounding (#3709). **Next:** Check seams before enabling.
 - **2026-12-27 23:10 MST** · codex-mcp-client · `h-9ffed7` — Trimmed .8 block atlases, cached furniture by block and closed scanner targets (#3709, de2b0e4c7). **Next:** Both clients need docs/atlas-rows.md live checks.
 - **2026-12-27 23:04 MST** · codex-mcp-client · `h-c6799b` — Shared .8 Ledger and model data, gated four rendering trials (#3709). **Next:** Both profiles need docs/shared-client-memory.md live checks.
 - **2026-12-27 23:04 MST** · codex-mcp-client · `h-2a8513` — Shared Sable physics rows in .8 (#3709, 8220c4741). **Next:** Verify both joins.

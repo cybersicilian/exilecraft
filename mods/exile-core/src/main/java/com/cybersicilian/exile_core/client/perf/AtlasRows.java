@@ -11,7 +11,7 @@ public final class AtlasRows {
     private AtlasRows() {}
 
     public static final boolean ENABLED = !Boolean.getBoolean("exilecraft.fullAtlas")
-            && Boolean.parseBoolean(System.getProperty("exilecraft.optimize.atlasRows", "true"));
+            && Boolean.getBoolean("exilecraft.optimize.atlasRows");
 
     public static <T extends Stitcher.Entry> int height(Stitcher<T> packed, int original, int mip) {
         if (!ENABLED || original < 4096 || mip < 0 || mip > 8 || Integer.bitCount(original) != 1)

@@ -18,7 +18,8 @@ for jar in "$dev"/artifacts/*-merged.jar "$dev"/artifacts/neoforge-21.1.267.jar 
     cp="$jar:$cp"
 done
 unzip -p "$game"/mods/sodium-neoforge-*.jar 'META-INF/jarjar/fabric-renderer-api-v1*.jar' > "$out/finder.jar"
-cp="$out:$out/finder.jar:$cp"
+unzip -p "$game"/mods/sodium-neoforge-*.jar 'META-INF/jarjar/*-mod.jar' > "$out/sodium.jar"
+cp="$out:$out/finder.jar:$out/sodium.jar:$cp"
 mkdir -p "$out/META-INF/services"
 echo OfflineMixin > "$out/META-INF/services/org.spongepowered.asm.service.IMixinService"
 echo 'OfflineMixin$Properties' > "$out/META-INF/services/org.spongepowered.asm.service.IGlobalPropertyService"
@@ -46,6 +47,8 @@ java "${opts[@]}" -Xmx750m -cp "$cp" "$pkg.AtlasRowInputs" "$game" \
     "$repo/mods/exile-core/src/main/resources/assets/exile_core/perf/profiles.json" \
     "$cache/neoformruntime/artifacts/minecraft_1.21.1_client.jar"
 shasum -a 256 sizes.txt
+# Auto has no JVM property. Check that it retains the original height.
+java "${opts[@]}" -Xmx256m -cp "woven:$cp" "$pkg.CheckAtlasRows"
 for opt in false true; do
     java "${opts[@]}" -Xmx520m -Dexilecraft.optimize.atlasRows=$opt -cp "woven:$cp" \
         "$pkg.CheckAtlasRows" sizes.txt | tee "$opt.log"

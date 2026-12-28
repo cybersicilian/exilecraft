@@ -2,11 +2,13 @@
 
 [#3709](https://github.com/cybersicilian/exilecraft/issues/3709) · [Owners](http://exo/office/o-940d12ed4967) · [Combined acceptance](static-sprite-memory.md#combined-nightly-8-release-checks)
 
+**Experimental in both profiles.** Auto preserves the original dimensions. Use the Atlas layout switch or `-Dexilecraft.optimize.atlasRows=true` only for controlled comparisons. Sodium packs terrain UVs into 15 bits. A smaller texture can shift a boundary across a sprite edge even if every floating-point lookup is correct.
+
 ## What changed
 
-Both profiles keep the packer's exact sprite positions. After stitching, Exile Core walks the placements once more and rounds the occupied height up to a 256-row boundary. The loader still applies its minimum dimensions. Only the block atlas is eligible, with a power-of-two starting height of at least 4096, and mip levels 0 through 8. A missing, out-of-bounds or misaligned placement fails conservatively. No image is cropped or resampled by this step.
+With trimming enabled, both profiles keep the packer's exact sprite positions. After stitching, Exile Core walks the placements once more and rounds the occupied height up to a 256-row boundary. The loader still applies its minimum dimensions. Only the block atlas is eligible, with a power-of-two starting height of at least 4096, and mip levels 0 through 8. A missing, out-of-bounds or misaligned placement fails conservatively. No image is cropped or resampled by this step.
 
-Fabric, Applied Energistics 2 and GuideME use normalized UV quadtrees. Simply shrinking the texture drove one Compact finder from roughly 7 to 352 MiB of heap in an early local probe. Many edges crossed a split at every depth. The three trees now index and query V in power-of-two units, with a scale local to each finder across reloads. Rendered UVs still address the real texture. The off control keeps all original dimensions and lookup units. Use the launcher's **Atlas layout** switch or `-Dexilecraft.optimize.atlasRows=false`. The broader `-Dexilecraft.fullAtlas=true` also disables this change.
+Fabric, Applied Energistics 2 and GuideME use normalized UV quadtrees. Simply shrinking the texture drove one Compact finder from roughly 7 to 352 MiB of heap in an early local probe. Many edges crossed a split at every depth. The three trees now index and query V in power-of-two units, with a scale local to each finder across reloads. Rendered UVs still address the real texture. The off control keeps all original dimensions and lookup units. The broader `-Dexilecraft.fullAtlas=true` also disables this change.
 
 ## Reproduce locally
 
@@ -24,6 +26,10 @@ The replay applies the three actual client mixins to seven target classes offlin
 | Normal (Standard) | 16384 × 16384 → 16384 × 12288 | 0–4 | 341.00 MiB | 55,742 → 55,742 |
 
 Client `5724fe596b2b`, 30 directory prefixes, 102,762 distinct sprites after 12 panorama exclusions. Each switch position passed 1,849,716 queries. Frame table SHA-256 `849ef5c1f573d2788787f8f11446b11e96d92fd31486073ca460cb3ac0682af8`. These differences describe one modeled texture. The real resource set may cross a different size boundary. Never subtract them from physical footprint or add them to separate image tests.
+
+## Packed terrain vertices
+
+Sodium 0.8.13 rounds the coordinate to 1/32768, moves it one step toward the quad center and encodes the direction. Its default terrain shader compensates using the texture size and the device's subtexel precision. At eight subtexel bits, a sweep of mip-aligned starting rows gives outward shifts of up to 0.067 texel at 4864 and 0.122 texel at 12288. The power-of-two controls stay 1/256 texel inside. The hardware may use a different precision. These checks model full-sprite boundaries. Visible seams require an in-game check.
 
 ## Five checks for the combined client
 
