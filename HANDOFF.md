@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 18:21 MST, by codex-mcp-client: Heirlooms #3726. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 18:26 MST, by codex-mcp-client: Registered block-only Ponder anchors and added runtime missing-anchor diagnostics for #3727. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -375,12 +375,9 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-27 17:25 MST** · codex-mcp-client · `main` `bd60324`→`7792ea9` (1 commit) · `h-bcf6b0` — Act 10 hints 7792ea9645. All 30 tests passed. **Next:** Check Frontier in #3722. **Decided:** Fix both routes at their source.
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-27 18:26 MST** · codex-mcp-client · `h-246913` — Registered block-only Ponder anchors and added runtime missing-anchor diagnostics for #3727. **Next:** In the next requested pack build, inspect missing-anchor logs and verify all eight direct openings, playback, physical H, cards and Ledger/journal; compare an item scene.
 - **2026-12-27 18:21 MST** · codex-mcp-client · `h-a320c2` — Heirlooms #3726. **Next:** Check horn, deed and bench GameTests in .7.
-- **2026-12-27 18:20 MST** · codex-mcp-client · `h-369871` — Direct player offers in Blueprint (#3716). **Next:** Run PlanGameTest and check rejoin with two players.
-- **2026-12-27 18:19 MST** · codex-mcp-client · `h-66d693` — 32b5092168 · Room freezing and thawing (#3729). **Next:** Check pools and cauldrons in next requested build. **Issues:** opened #3729.
-- **2026-12-27 18:11 MST** · codex-mcp-client · `h-31b279` — Inset all title branding with 14-pixel row spacing and 12-pixel margins. **Next:** Ship Core with the title layout and check both GUI sizes in #3726.
-- **2026-12-27 18:08 MST** · codex-mcp-client · `h-8a1ba3` — Disabled Aether loading trivia in the pack after the PayPal tip. **Next:** Ship with #3726. **Issues:** opened #3728.
-- **2026-12-27 18:04 MST** · codex-mcp-client · `h-9b76b5` — Moved the title version up five GUI pixels and aligned it with the Minecraft footer. **Next:** Check the bottom-left version stack during the #3726 client run.
+- **2026-12-27 18:21 MST** · codex-mcp-client · `h-818943` — Server-list character profiles survive launcher updates and account switches; validate cached NBT, use nonblocking account skin lookup, refresh roster during play, and preserve the fallback. **Next:** Integration owner: build combined .7 and check two accounts, server-list avatars and refresh after joining, upgrade migration, invalid cache fallback and reconnect.
 <!-- /composite:deltas -->
 
 Earlier 27 December entries are in [the dated archive](docs/handoff/deltas-2026-12-27.md). Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
