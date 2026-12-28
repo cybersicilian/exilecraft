@@ -40,7 +40,7 @@
       "houseHeads": ["the Far ", "the High ", "the Long "],
       "houseTails": ["Watch", "Vigil", "Orrery"]
     },
-    "materials": ["#c:gems/quartz"],
+    "materials": ["#c:gems/quartz", "#c:gems/starglass", "#c:ingots/starsteel"],
     "settlesBy": ["PEAK"]
   }
 }

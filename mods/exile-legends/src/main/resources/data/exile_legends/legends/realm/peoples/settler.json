@@ -44,7 +44,7 @@
       "houseHeads": ["Ash", "Cold", "Stone", "Wren", "Grey", "Dusk", "Lark", "Thorn", "Salt", "Ember", "Hart", "Brack", "Fen", "Holl", "Oak", "Rook", "Tarn", "Wether", "Elder", "Marl"],
       "houseTails": ["fall", "grove", "water", "reach", "hollow", "mantle", "mere", "spire", "wick", "moor", "ford", "field", "holt", "combe", "ley", "stead", "wood", "gate", "crest", "well"]
     },
-    "materials": ["#c:ingots/iron", "#c:ingots/silver", "#c:gems/amethyst"],
+    "materials": ["#c:ingots/iron", "#c:ingots/silver", "#c:gems/amethyst", "#c:ingots/bronze", "#c:ingots/gold"],
     "settlesBy": ["FORD", "CONFLUENCE", "HARBOUR", "RIVER"]
   }
 }

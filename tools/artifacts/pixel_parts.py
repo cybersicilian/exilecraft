@@ -8,7 +8,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from artparts import HERE, LIBRARY, SIZE, library, load
+from artparts import HERE, LIBRARY, SIZE, drawing_library, load
 
 LAYOUTS = load(HERE / "layouts.json")
 MATERIALS = load(HERE / "materials.json")
@@ -257,6 +257,9 @@ PIECES = {
 # Local tool marks. A dot keeps the light from the shape, + and - raise or cut it.
 # These repeat inside each piece, leaving its silhouette and holes intact.
 FINISH = {
+    "amethyst": ".+.../+.--./...+./..+..",
+    "quartz": ".+..-/+..-./..-../.-..+",
+    "starglass": "...+./..+5+/...+./-....",
     "oak": "..-/..-/..+/.../..-",
     "dragon_bone": "...++/++.../..---/...++/++...",
     "moonhorn": "..+./.+../+..-/-..+",
@@ -326,9 +329,128 @@ BUDGETS = {
 }
 
 
+# The culture's material can be the primary part even when it usually
+# only fills a socket. Crystal blades have a stepped edge, the cut bowl
+# sits on a taller foot, and square signets leave room for the round gem.
+CRYSTAL = {"amethyst", "obsidian", "quartz", "starglass"}
+CUT_STONE = {
+    "blade": """
+        .......000
+        ......0550
+        .....05430
+        ....054321
+        ...0054310
+        ..0544310.
+        .0544310..
+        0544310...
+        044310....
+        00000.....""",
+    "ring": """
+        ..00000000..
+        .0554443320.
+        054332221320
+        043300003220
+        0430....0320
+        0420....0420
+        0410....0310
+        0320....0210
+        032000000320
+        043332223210
+        .0432222210.
+        ..00000000..""",
+    "crown": """
+        ...0...00...0...
+        ..050.0550.050..
+        .0540054400430..
+        .05440544304330.
+        0544435443323320
+        0544334333222230
+        .04432111123320.
+        .04321111112310.
+        .05555544444320.
+        ..043332222210..
+        ...0000000000...""",
+    "chalice": """
+        000000000000
+        055554444330
+        042111111120
+        054444333330
+        .0434332320.
+        .0433322320.
+        .0433322320.
+        ..04332220..
+        ...043220...
+        ....0420....
+        ....0520....
+        ....0430....
+        ...054320...
+        ..05444320..
+        ..04333210..
+        ..00000000..""",
+}
+
+# A culture's standard hangs from its ordinary pole. Plate scales, crystal
+# fringe and rounded brocade give the three weights distinct hems.
+STANDARDS = {
+    "scales": """
+        00000000000
+        05455445540
+        04322332220
+        04435443430
+        03221222120
+        05445544430
+        04322332220
+        04435443430
+        03221222120
+        05544444330
+        04333222210
+        00000000000""",
+    "fringe": """
+        00000000000
+        05544444330
+        04433443320
+        04533442320
+        04332442320
+        04533442320
+        04332442320
+        04331442220
+        05430443020
+        04200432010
+        .00..030.0.
+        ......0....""",
+    "brocade": """
+        00000000000
+        05554444430
+        04323333210
+        04234444320
+        04234333220
+        04234333220
+        04234333220
+        04233333210
+        04322222310
+        .054444320.
+        ..0433320..
+        ...00000...""",
+}
+
+
+def outline(form, slot, material):
+    if slot == "gem":
+        return SOCKETS[form].split("/")
+    if form == "banner" and slot == "cloth" and material not in {"leather", "dreadvelvet"}:
+        if material in CRYSTAL:
+            return STANDARDS["fringe"].split()
+        if material in {"gold", "rose_gold", "silver", "electrum", "starsteel"}:
+            return STANDARDS["brocade"].split()
+        return STANDARDS["scales"].split()
+    if material in CRYSTAL and slot in {"head", "setting"} and form in CUT_STONE:
+        return CUT_STONE[form].split()
+    return PIECES[f"{form}/{slot}"].split()
+
+
 def piece(form, slot, material):
     gem = slot == "gem"
-    design = SOCKETS[form].split("/") if gem else PIECES[f"{form}/{slot}"].split()
+    design = outline(form, slot, material)
     relief = (FACETS if gem else FINISH)[material].split("/")
     x0, y0, x1, y1 = LAYOUTS[form][slot]["box"]
     assert len(design) == y1 - y0 and all(len(row) == x1 - x0 for row in design), (form, slot)
@@ -352,77 +474,90 @@ def piece(form, slot, material):
     return pixels
 
 
-# Read across in groups of three. Each motif has four different incisions.
-SIGILS = {
-    "house_mark": ("75752", "75572", "75772", "75722"),
-    "battle":     ("55275", "57252", "52257", "52725"),
-    "knot":       ("25752", "65253", "35256", "25252"),
-    "chain":      ("64113", "36413", "34613", "65213"),
-    "star":       ("22722", "02720", "25720", "02752"),
+# Row masks read left to right. Use full-size crests on broad surfaces and
+# narrower cuts on blades, bands and mounts. All variants keep a dark recess.
+WIDE = {
+    "house_mark": [(31, 17, 31, 10, 4), (31, 21, 21, 10, 4), (21, 31, 17, 10, 4), (31, 17, 21, 14, 4)],
+    "battle": [(17, 10, 4, 10, 17), (19, 10, 4, 10, 25), (25, 10, 4, 10, 19), (27, 10, 4, 10, 27)],
+    "knot": [(14, 17, 14, 17, 14), (10, 21, 10, 21, 10), (6, 9, 14, 18, 12), (12, 18, 14, 9, 6)],
+    "chain": [(12, 16, 17, 1, 6), (6, 1, 17, 16, 12), (24, 17, 2, 20, 3), (3, 17, 8, 5, 24)],
+    "star": [(4, 4, 31, 4, 4), (4, 14, 27, 14, 4), (4, 14, 31, 14, 4), (4, 10, 17, 10, 4)],
+}
+SLIM = {
+    "house_mark": [(7, 5, 7, 5, 2), (7, 5, 5, 7, 2), (5, 7, 5, 5, 2), (7, 7, 5, 7, 2)],
+    "battle": [(5, 5, 2, 5, 5), (5, 2, 2, 5, 5), (5, 5, 2, 2, 5), (5, 2, 5, 2, 5)],
+    "knot": [(2, 5, 2, 5, 2), (6, 5, 2, 5, 3), (3, 5, 2, 5, 6), (2, 5, 7, 5, 2)],
+    "chain": [(6, 4, 0, 1, 3), (3, 1, 0, 4, 6), (6, 4, 1, 5, 3), (3, 1, 4, 5, 6)],
+    "star": [(2, 2, 7, 2, 2), (2, 7, 2, 2, 2), (2, 2, 2, 7, 2), (2, 7, 5, 7, 2)],
 }
 
-# On narrow surfaces keep the incision within three rows.
-SMALL = {
-    "house_mark": ("752", "772", "572", "757"),
-    "battle": ("525", "527", "725", "522"),
-    "knot": ("252", "656", "353", "653"),
-    "chain": ("641", "346", "163", "463"),
-    "star": ("272", "262", "232", "727"),
+# First row and centreline. The pendant carries a horizontal cut under the stone.
+CUTS = {
+    "blade": (2, [13, 12, 11, 10, 9]), "axe": (2, [12, 12, 12, 12, 12]),
+    "helm": (2, [4] * 5), "ring": (8, [4] * 5), "amulet": (12, [7] * 5),
+    "crown": (7, [4] * 5), "chalice": (3, [4] * 5), "idol": (8, [7] * 5),
+    "banner": (4, [9] * 5), "book": (5, [7] * 5), "instrument": (6, [9, 9, 8, 7, 6]),
 }
 
-# Centre of each three-pixel row. Narrow or curved surfaces bend the stripe.
-LINES = {
-    "blade": [(13, 2), (12, 3), (11, 4), (10, 5), (9, 6)],
-    "axe": [(11, 1), (11, 2), (12, 3), (13, 4), (14, 5)],
-    "helm": [(5, 2), (5, 3), (5, 4), (5, 5), (5, 6)],
-    "ring": [(3, 8), (3, 9), (3, 10), (3, 11), (4, 12)],
-    "amulet": [(6, 10), (7, 11), (7, 12), (8, 13), (8, 14)],
-    "crown": [(3, 7), (3, 8), (3, 9), (3, 10), (3, 11)],
-    "chalice": [(4, 3), (4, 4), (4, 5), (4, 6), (4, 7)],
-    "idol": [(8, 8), (8, 9), (8, 10), (8, 11), (8, 12)],
-    "banner": [(9, 4), (9, 5), (9, 6), (9, 7), (9, 8)],
-    "book": [(8, 4), (8, 5), (8, 6), (8, 7), (8, 8)],
-    "instrument": [(10, 6), (10, 7), (9, 8), (8, 9), (7, 10)],
-}
 
-# Two exposed edges of each object, kept away from the engraving and stone.
-WEAR = {
-    "blade": ((13, 1), (7, 8)), "axe": ((13, 7), (8, 4)), "helm": ((11, 5), (4, 10)),
-    "ring": ((12, 9), (8, 14)), "amulet": ((9, 7), (10, 12)), "crown": ((12, 9), (7, 12)),
-    "chalice": ((11, 4), (6, 14)), "idol": ((9, 1), (5, 13)), "banner": ((12, 3), (6, 10)),
-    "book": ((12, 2), (4, 11)), "instrument": ((12, 5), (4, 12)),
+def inlay_cells(form):
+    broad = form in {"helm", "idol", "banner", "book"}
+    width = 5 if broad else 3
+    y, centres = CUTS[form]
+    for row, cx in enumerate(centres):
+        for col in range(width):
+            x = cx + col - width // 2
+            point = (cx + row - 2, y + col) if form == "amulet" else (x, y + row)
+            yield point, row, col, width
+
+
+def engraving(form, name):
+    motif, variant = name.rsplit("_", 1)
+    gold, glint, dark = colour("starglass", 3), colour("gold", 5), colour("ink", 0)
+    pixels = {}
+    for point, row, col, width in inlay_cells(form):
+        bits = (WIDE if width == 5 else SLIM)[motif][int(variant)][row]
+        lit = bits & (1 << (width - col - 1))
+        highlight = row < 2 or col == width // 2
+        pixels[point] = (glint if highlight else gold) if lit else dark
+    return pixels
+
+
+# Anchor an exposed edge and a second scrape, away from the gem and the inlay.
+# Local x can run either way so the cuts face into the object.
+SCARS = {
+    "blade": ((15, 0, -1), (8, 7, 1)), "axe": ((14, 4, 1), (9, 3, -1)),
+    "helm": ((12, 3, -1), (3, 9, 1)), "ring": ((12, 8, -1), (8, 13, 1)),
+    "amulet": ((11, 8, -1), (4, 9, 1)), "crown": ((13, 7, -1), (7, 11, 1)),
+    "chalice": ((12, 4, -1), (5, 13, 1)), "idol": ((10, 2, 1), (5, 13, 1)),
+    "banner": ((12, 3, 1), (6, 9, 1)), "book": ((12, 3, -1), (4, 10, 1)),
+    "instrument": ((14, 5, -1), (3, 10, 1)),
+}
+# Bright paired scores, a branching fracture, or a spreading oxide bloom.
+WEATHERING = {
+    "worn": (("silver", 5), ("silver", 0), ("..X/.Xo/Xo.", ".X./Xo./o..")),
+    "battered": (("ink", 0), ("silver", 5), ("XXo/.XX/Xo.", "Xo./XXo/.X.")),
+    "tarnished": (("chord_teal", 3), ("verdigris", 1), ("oXo/XXo/Xo.", "oX./XXo/oX.")),
 }
 
 
 def marks(form, slot, name):
-    pixels = {}
     if slot == "engraving":
-        motif, variant = name.rsplit("_", 1)
-        small = form in {"blade", "axe", "amulet", "chalice", "ring", "crown", "instrument"}
-        lines = LINES[form]
-        if small:
-            lines = lines[2:] if form == "amulet" else lines[1:4]
-        drawing = (SMALL if small else SIGILS)[motif][int(variant)]
-        for (cx, cy), bits in zip(lines, drawing):
-            for col in range(3):
-                if int(bits) & (4 >> col):
-                    x = cx + col - 1
-                    pixels.setdefault((x, cy + 1), colour("ink", 1))
-                    pixels[x, cy] = colour("gold", 5 if col == 1 else 3)
-    else:
-        (x, y), (u, v) = WEAR[form]
-        if name == "worn":
-            pixels[x, y] = pixels[u, v] = colour("silver", 4)
-            pixels[x - 1, y + 1] = colour("silver", 3)
-        elif name == "battered":
-            pixels[x, y] = pixels[x - 1, y] = pixels[u, v] = colour("ink", 0)
-            pixels[x - 1, y + 1] = pixels[u + 1, v] = colour("silver", 5)
-        elif name == "tarnished":
-            pixels[x, y] = pixels[u, v] = pixels[u + 1, v] = colour("verdigris", 2)
-            pixels[x - 1, y] = pixels[u, v - 1] = colour("verdigris", 3)
-            pixels[x - 1, y + 1] = colour("verdigris", 3)
-        else:
-            raise ValueError(name)
+        return engraving(form, name)
+    light, shadow, cuts = WEATHERING[name]
+    colours = {"X": colour(*light), "o": colour(*shadow)}
+    protected = {point for point, *_ in inlay_cells(form)}
+    if form in SOCKETS:
+        x0, y0, _, _ = LAYOUTS[form]["gem"]["box"]
+        protected.update((x0 + x, y0 + y) for y, row in enumerate(SOCKETS[form].split("/"))
+                         for x, cell in enumerate(row) if cell != ".")
+    pixels = {}
+    for (cx, cy, dx), cut in zip(SCARS[form], cuts):
+        for y, row in enumerate(cut.split("/")):
+            for x, cell in enumerate(row):
+                point = (cx + dx * x, cy + y)
+                if cell != "." and point not in protected:
+                    pixels[point] = colours[cell]
     return pixels
 
 
@@ -446,13 +581,14 @@ def main():
     mode.add_argument("--into", type=Path)
     args = parser.parse_args()
     stale = []
-    for ids in library().values():
+    for ids in drawing_library().values():
         for pid in ids:
             path = (args.into or LIBRARY) / f"{pid}.png"
             image = draw(pid)
+            if path.exists() and Image.open(path).convert("RGBA") == image:
+                continue
             if args.check:
-                if not path.exists() or Image.open(path).convert("RGBA") != image:
-                    stale.append(pid)
+                stale.append(pid)
             else:
                 path.parent.mkdir(parents=True, exist_ok=True)
                 image.save(path)

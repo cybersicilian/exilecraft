@@ -14,15 +14,20 @@ image model runs in game.
 - **Stacking:** a part is drawn over what is beneath; engravings and wear are clipped to the ink beneath. A missing
   engraving drawing falls back to that motif's `_0`; a missing material part is left out and reported, never
   recoloured from another material (the block-art rule).
-- **What must exist** is listed in `library.txt` and checked against `ArtLibrary.required(ArtifactMaterials.all())`.
-  The pack uses 497 layers across 11 forms (244 material parts, 220 engravings and 33 wear layers).
+- **Ordinary rolls** use the 497 ids in `library.txt`, checked against `ArtLibrary.required(ArtifactMaterials.all())`.
   Run `python3 tools/artifacts/gen_library.py --write` after changing the material table.
+- **Realm commissions** use the materials in `legends/realm/peoples/*.json`. `Making` chooses the material and
+  `Heirlooms.main` allows it for the main part even when the ordinary table uses it only as a gem.
+  `artparts.drawing_library()` adds these combinations for blades, banners, crowns, rings and chalices (relics).
+  The shipped library now has 543 layers. Regenerate the drawings after changing a culture's material list.
+  Keep the five forms in sync with `Heirlooms.form`.
 
 ## Shipped artwork
 
 `pixel_parts.py` holds the original 16px drawings. Each line of a piece is a row in its layout box.
 The surface patterns carve wood grain, facets, highlights and seams inside the joins. Stones have socket-specific
-cuts. Engravings follow each surface in three or five rows, with separate wear points away from the inlay.
+cuts. Engravings use a dark recess under a bright 3×5 or 5×5 motif.
+Wear follows the edges in paired scratches, chips and patina without covering the inlay or gem.
 The colour budgets allow for every layer in a finished item. Rendering requires Pillow and NumPy.
 
 ```sh

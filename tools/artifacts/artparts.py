@@ -2,7 +2,7 @@
 
 For the shipped pixel drawings see pixel_parts.py. The draft workflow below is optional.
 
-Every part an artifact's recipe can name is listed in library.txt (generated from ArtLibrary.required; ArtSpriteTest
+The ordinary generator's parts are listed in library.txt (generated from ArtLibrary.required; ArtSpriteTest
 keeps the two equal). Each form has two draft sheets in drafts/: `<form>_parts` (each part in each material, drawn in
 that material, never recoloured) and `<form>_marks` (engravings and wear). A sheet is drawn by ChatGPT (codex exec,
 image_gen) in the pack's sprite style (docs/sprite-style.md), then fitted by sprite_fit's rules into the part's box on
@@ -210,8 +210,58 @@ def cmd_fit(forms: list[str], into: Path) -> int:
     return 0
 
 
+def drawing_library() -> dict[str, list[str]]:
+    """The regular recipe ids plus each culture's commissioned primary parts."""
+    out = library()
+    # Making takes the culture's material even if it is only a gem in the
+    # generic table. Heirlooms.main adds that form's primary slot at runtime.
+    # Keep these extra drawings out of the ordinary generator's roll table.
+    people = ROOT / "mods/exile-legends/src/main/resources/data/exile_legends/legends/realm/peoples"
+    materials = set()
+    for path in sorted(people.glob("*.json")):
+        for tag in load(path)["culture"]["materials"] or ["#c:ingots/iron"]:
+            materials.add(tag.split(":")[-1].split("/")[-1].lower())
+    for form in ("blade", "banner", "crown", "ring", "chalice"):
+        ids = out[form]
+        prefix = ids[0].rsplit("/", 1)[0]
+        for material in sorted(materials):
+            pid = f"{prefix}/{material}"
+            if pid not in ids:
+                ids.append(pid)
+    return out
+
+
+def check_marks(ids: list[str], pixels: dict[str, bytes]) -> None:
+    """Test the marks on every base, including empty sockets and cultural commissions."""
+    layers = {}
+    for pid in ids:
+        layers.setdefault(pid.split("/")[1], []).append(np.frombuffer(pixels[pid], dtype=np.uint32))
+    engravings = layers.pop("engraving")
+    damage = layers.pop("wear")
+    if "gem" in layers:
+        socket = np.any(layers["gem"], axis=0)
+        if any(np.any(socket & (mark != 0)) for mark in engravings + damage):
+            raise ValueError(f"{ids[0]}: mark covers a gem")
+        layers["gem"].append(np.zeros(SIZE * SIZE, np.uint32))
+    # Library order is the recipe order. Stack the Cartesian product one part at a time.
+    bases = np.zeros((1, SIZE * SIZE), np.uint32)
+    for choices in layers.values():
+        bases = np.vstack([np.where(layer, layer, bases) for layer in choices])
+    ink = bases != 0
+    for wear in damage:
+        if any(np.any((wear != 0) & (mark != 0)) for mark in engravings):
+            raise ValueError(f"{ids[0]}: wear covers an engraving")
+        changed = ink & (wear != 0) & (bases != wear)
+        if np.any(changed.sum(axis=1) < 5):
+            raise ValueError(f"{ids[0]}: wear changes fewer than five pixels")
+    for shape in np.unique(ink, axis=0):
+        cuts = {mark[shape].tobytes() for mark in engravings}
+        if len(cuts) != len(engravings):
+            raise ValueError(f"{ids[0]}: engravings coincide after clipping")
+
+
 def cmd_check() -> int:
-    lib = library()
+    lib = drawing_library()
     want = {i for ids in lib.values() for i in ids}
     have = {str(p.relative_to(LIBRARY))[:-4] for p in LIBRARY.rglob("*.png")} if LIBRARY.exists() else set()
     for form, ids in lib.items():
@@ -219,9 +269,10 @@ def cmd_check() -> int:
         print(f"{form:11} {n:3}/{len(ids)}")
     stray = sorted(have - want)
     for s in stray:
-        print("stray (not in library.txt):", s)
+        print("stray (outside the drawing library):", s)
     print(f"{len(want & have)}/{len(want)} parts drawn")
     seen = {}
+    pixels = {}
     invalid = False
     for pid in sorted(want & have):
         with Image.open(LIBRARY / f"{pid}.png") as image:
@@ -230,11 +281,16 @@ def cmd_check() -> int:
                     or set(rgba.getchannel("A").tobytes()) != {0, 255}):
                 print("expected a nonempty 16px cutout:", pid)
                 invalid = True
-            other = seen.setdefault(rgba.tobytes(), pid)
+            pixels[pid] = rgba.tobytes()
+            other = seen.setdefault(pixels[pid], pid)
             if other != pid:
                 print("duplicate artwork:", pid, other)
                 invalid = True
-    return int(invalid or want != have)
+    if invalid or want != have:
+        return 1
+    for ids in lib.values():
+        check_marks(ids, pixels)
+    return 0
 
 
 def part(pid: str) -> np.ndarray | None:
@@ -281,7 +337,7 @@ def samples(form: str, ids: list[str], n: int, rng: np.random.Generator) -> list
 
 def cmd_preview(out: Path, per: int, scale: int) -> int:
     rng = np.random.default_rng(1425)
-    rows = [(f, samples(f, ids, per, rng)) for f, ids in library().items()]
+    rows = [(f, samples(f, ids, per, rng)) for f, ids in drawing_library().items()]
     rows = [(f, s) for f, s in rows if any(len(r) > 1 for r in s)]
     if not rows:
         print("nothing drawn yet")

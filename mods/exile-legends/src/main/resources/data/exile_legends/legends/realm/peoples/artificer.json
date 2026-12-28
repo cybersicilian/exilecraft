@@ -44,7 +44,7 @@
       "houseHeads": ["Brass", "Copper", "Iron", "Tin", "Lantern", "Spring", "Gear", "Bolt", "Cog", "Anvil", "Kettle", "Chain"],
       "houseTails": ["well", "line", "wright", "works", "house", "forge", "hall", "gate", "smith", "mark", "ward", "crank"]
     },
-    "materials": ["#c:ingots/copper", "#c:ingots/brass"],
+    "materials": ["#c:ingots/copper", "#c:ingots/brass", "#c:ingots/rose_gold", "#c:ingots/electrum"],
     "settlesBy": ["ORE", "PASS", "HARBOUR"]
   }
 }

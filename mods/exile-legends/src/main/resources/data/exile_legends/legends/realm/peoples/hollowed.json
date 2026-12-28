@@ -41,7 +41,7 @@
       "houseHeads": ["the Ashen ", "the Quiet ", "the Pale ", "the Silent ", "the Hollow ", "the Last ", "the Cold ", "the Sunken ", "the Veiled ", "the Bleak ", "the Waning ", "the Grey "],
       "houseTails": ["Choir", "Ring", "Bell", "Lantern", "Vigil", "Crown", "Mask", "Hand", "Door", "Well", "Tide", "Lamp"]
     },
-    "materials": ["#c:ingots/lead", "#c:gems/obsidian"],
+    "materials": ["#c:ingots/lead", "#c:gems/obsidian", "#c:ingots/cast_iron", "#c:ingots/steel"],
     "settlesBy": ["CAVE", "CRATER", "MARSH"]
   }
 }
