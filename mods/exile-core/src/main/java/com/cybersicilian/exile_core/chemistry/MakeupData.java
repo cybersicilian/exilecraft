@@ -124,8 +124,10 @@ public final class MakeupData extends SimpleJsonResourceReloadListener {
         Map<String, List<String>> out = new HashMap<>();
         JsonElement json = jar(BASE);
         if (json != null && json.isJsonObject() && json.getAsJsonObject().has("items")) {
+            // Item IDs repeat the same ordered symbols. Split each distinct row once and share its immutable list.
+            Map<String, List<String>> rows = new HashMap<>();
             for (Map.Entry<String, JsonElement> en : json.getAsJsonObject().getAsJsonObject("items").entrySet()) {
-                out.put(en.getKey(), List.of(en.getValue().getAsString().split(" ")));
+                out.put(en.getKey(), rows.computeIfAbsent(en.getValue().getAsString(), row -> List.of(row.split(" "))));
             }
         }
         base = b = Map.copyOf(out);

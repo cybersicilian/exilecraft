@@ -207,6 +207,8 @@
     "punchy.ToolTuningAccessor",
     "punchy.SpearChargeMixin",
     "punchy.CompactTuningMixin",
+    "superbwarfare.ClientLanguageAccess",
+    "superbwarfare.FallbackTextMixin",
     "carryon.CompactRegistryNamesMixin",
     "species.CompactModelPrefixMixin",
     "celestech.CompactMeshMixin",

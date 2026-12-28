@@ -1,0 +1,27 @@
+package com.cybersicilian.exile_core.client.perf;
+
+import com.google.common.collect.ImmutableMap;
+import it.unimi.dsi.fastutil.objects.ObjectOpenHashSet;
+import java.util.HashMap;
+import java.util.Map;
+
+/** Share immutable text across dictionaries without retaining another dictionary or a global pool. */
+public final class SharedText {
+    private SharedText() {}
+
+    public static Map<String, String> snapshot(Map<String, String> primary, Map<String, String> fallback) {
+        // Don't enumerate lazy translations or replace an editable dictionary.
+        if (primary == fallback || !(fallback instanceof ImmutableMap) || fallback.isEmpty()
+                || (primary.getClass() != HashMap.class && !(primary instanceof ImmutableMap))
+                || primary.isEmpty()) return fallback;
+
+        var pool = new ObjectOpenHashSet<String>(2 * primary.size(), 0.85f);
+        primary.forEach((key, value) -> {
+            pool.add(key);
+            pool.add(value);
+        });
+        var copy = ImmutableMap.<String, String>builderWithExpectedSize(fallback.size());
+        fallback.forEach((key, value) -> copy.put(pool.addOrGet(key), pool.addOrGet(value)));
+        return copy.buildOrThrow();
+    }
+}

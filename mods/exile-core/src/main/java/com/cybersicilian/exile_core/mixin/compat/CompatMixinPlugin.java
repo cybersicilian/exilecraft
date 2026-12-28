@@ -153,6 +153,9 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
             return optimize("streamGeometry", true) && !Boolean.getBoolean("exilecraft.fullGeometryStrings")
                     && loaded("geckolib", "4.9.5");
         if (mixinClassName.startsWith(GECKOLIB)) return loaded("geckolib", "4.9.5");
+        if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.superbwarfare.ClientLanguageAccess")
+                || mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.superbwarfare.FallbackTextMixin"))
+            return optimize("fallbackText", true) && loaded("superbwarfare", "0.8.9.2");
         if (mixinClassName.equals(CARRY_ON + "CompactRegistryNamesMixin"))
             return optimize("registryNames", true) && loaded("carryon", "2.2.6");
         if (mixinClassName.equals(PUNCHY + "CompactTuningMixin"))
