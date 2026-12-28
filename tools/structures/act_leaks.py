@@ -132,6 +132,9 @@ def dropped_pool(raw: bytes, prefix: str) -> tuple[bytes, int]:
     keep = [e for e in pool["elements"] if not e["element"].get("location", "").startswith(prefix)]
     n = len(pool["elements"]) - len(keep)
     pool["elements"] = keep
+    # The upstream processor list leaves with the provider. Keep the pool conditional too.
+    owner = pool["name"].split(":")[0]
+    pool.setdefault("neoforge:conditions", []).append({"type": "neoforge:mod_loaded", "modid": owner})
     return (json.dumps(pool, indent=2) + "\n").encode("utf-8"), n
 
 

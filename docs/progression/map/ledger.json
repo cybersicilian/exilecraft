@@ -8863,7 +8863,7 @@
 ["fauna","mob:naturalist:deer","Deer","mob",0,"Found in forest; level band 1","keep","","","",""],
 ["fauna","mob:naturalist:desert_scorpion","Desert Scorpion","mob",3,"Found in desert; level band 300","keep","","","",""],
 ["fauna","mob:naturalist:dragonfly","Dragonfly","mob",1,"Found in swamp; level band 100","keep","","","",""],
-["fauna","mob:naturalist:duck","Duck","mob",0,"Found in river; level band 1","keep","","","",""],
+["fauna","mob:naturalist:duck","Duck","mob",0,"Overworld spawn blacklisted","worldgen","","","","duckling:duck"],
 ["fauna","mob:naturalist:elephant","Elephant","mob",1,"Found in savanna; level band 100 (spawn removed)","worldgen","","","","alexsmobs:elephant (carries a chest, trades)"],
 ["fauna","mob:naturalist:firefly","Firefly","mob",1,"Found in swamp; level band 100","keep","","","",""],
 ["fauna","mob:naturalist:giant_isopod","Giant Isopod","mob",3,"Found in deep ocean; level band 300","keep","","","",""],

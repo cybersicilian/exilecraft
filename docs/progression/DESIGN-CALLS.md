@@ -7,6 +7,23 @@ transferring fall damage, give special attacks kill credit without extra swings,
 heals on the recipient. Keep racial costs when a trait offers immunity. The [combination trials](../creation-playtests.md#combinations)
 cover the resulting tradeoffs. No change to trait points, slots or saved picks.
 
+## Single-package comparisons (#3751, 2026-12-28)
+
+Keep vanilla cities off even when Ancient City Overhaul leaves. Only install the
+jungle room pool with its processor provider. Naturalist's blacklist already
+covers the Overworld. Keep old ducks identifiable and check the river's resolved
+spawns with the content_trials batch. Duckling owns the wild duck.
+
+Run `python3 pack/tools/content_trials.py --cache PATH_TO_MODS` and supply local
+jars via repeated `--inspect PATH_TO_JAR`. Use `--stage PIN --out NEW_DIRECTORY`
+for external inputs only. Do each omission separately. Pair with matching
+first-party builds, current data packs and configuration before launch.
+Compare fresh terrain and copies of populated worlds. Check restart, chunk
+boundaries, tags, existing wrenches and stations, passenger directions, traps,
+camp depth, cave spiders, guardian loot, Aquathorn, city chests, consoles and
+Otherside. Reject any loss of mappings or credit. Keep the unmodified release
+as rollback. Metadata, placement and recipe checks cannot authorize save migration.
+
 ## Rescue trials (#3751, 2026-12-28)
 
 Start with both gamerules false. Compare a held totem on its own with

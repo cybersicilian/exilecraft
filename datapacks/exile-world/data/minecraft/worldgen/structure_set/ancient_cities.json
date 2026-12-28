@@ -1,11 +1,5 @@
 {
   "_comment": "tools/worldgen/structure_spread.py (switched off): rebuilt as an Exile Wilderness landmark (#157; docs/worldgen.md, \"Vanilla structures, rebuilt\"). Rerun the script to change it; don't edit by hand.",
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:mod_loaded",
-      "modid": "mr_dungeons_andtavernsancientcityoverhaul"
-    }
-  ],
   "structures": [
     {
       "structure": "minecraft:ancient_city",

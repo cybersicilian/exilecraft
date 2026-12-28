@@ -808,6 +808,11 @@ def own_data(world, sid, source):
 
 def mods_needed(world, sid, eff):
     """The mods whose jars hold the set and its structures: a created override must go when they leave the pack."""
+    # An add-on can override both of these vanilla entries. Removing its jar
+    # must not restore vanilla cities alongside the Hushed City (#3751).
+    if sid == "minecraft:ancient_cities" and eff.get("structures") == [
+            {"structure": "minecraft:ancient_city", "weight": 1}]:
+        return []
     need = set()
     for kind, rid in [("worldgen/structure_set", sid)] + [("worldgen/structure", e.get("structure"))
                                                           for e in eff.get("structures", []) if isinstance(e, dict)]:

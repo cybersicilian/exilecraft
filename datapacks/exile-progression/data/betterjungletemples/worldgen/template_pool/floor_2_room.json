@@ -310,5 +310,11 @@
         "element_type": "yungsapi:yung_single_element"
       }
     }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "betterjungletemples"
+    }
   ]
 }

@@ -278,7 +278,7 @@ naturalist,mob:naturalist:crab,Crab,mob,0,Found in beach; level band 1 (spawn re
 naturalist,mob:naturalist:deer,Deer,mob,0,Found in forest; level band 1,,,,keep,none,,Scientific name Odocoileus virginianus
 naturalist,mob:naturalist:desert_scorpion,Desert Scorpion,mob,3,Found in desert; level band 300,,,,keep,none,,Scientific name Hadrurus arizonensis
 naturalist,mob:naturalist:dragonfly,Dragonfly,mob,1,Found in swamp; level band 100,,,,keep,none,,Scientific name Anax junius
-naturalist,mob:naturalist:duck,Duck,mob,0,Found in river; level band 1,,,,keep,none,,Scientific name Anas platyrhynchos
+naturalist,mob:naturalist:duck,Duck,mob,0,Overworld spawn blacklisted,,,,worldgen,datapack,duckling:duck,Anas platyrhynchos. Keep page for eggs and kin. Check the resolved river list in content_trials (#3751).
 naturalist,mob:naturalist:elephant,Elephant,mob,1,Found in savanna; level band 100 (spawn removed),,,,worldgen,datapack,"alexsmobs:elephant (carries a chest, trades)",Duplicate animal; Loxodonta africana. Page kept for eggs and kin
 naturalist,mob:naturalist:firefly,Firefly,mob,1,Found in swamp; level band 100,,,,keep,none,,Scientific name Photinus pyralis
 naturalist,mob:naturalist:giant_isopod,Giant Isopod,mob,3,Found in deep ocean; level band 300,,,,keep,none,,Scientific name Bathynomus giganteus

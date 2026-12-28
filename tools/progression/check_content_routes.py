@@ -11,7 +11,7 @@ from check_foods import load_dir
 def checks(index):
     recipes = {r.id: r for r in comparison.live_recipes(index)}
     extended = "pamhc2foodextended:"
-    for rid in ["minecraft:iron_trapdoor", "alloyed:crafting/steel_trapdoor",
+    for rid in ["create:crafting/kinetics/wrench", "minecraft:iron_trapdoor", "alloyed:crafting/steel_trapdoor",
                 "exile_core:dedupe/handcrafted/terracotta_thick_pot", "pamhc2foodcore:tool_bakeware",
                 "pamhc2foodcore:cookiesandmilkitem", "pamhc2foodcore:glowberryjuiceitem",
                 "farmersdelight:cake_from_milk_bottle", "burnt:burnt_bamboo_mosaic_craft",
