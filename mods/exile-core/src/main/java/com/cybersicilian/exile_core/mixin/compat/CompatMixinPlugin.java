@@ -5,8 +5,10 @@ import java.util.Set;
 import net.neoforged.fml.loading.LoadingModList;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.tree.ClassNode;
+import org.objectweb.asm.tree.FieldInsnNode;
 import org.objectweb.asm.tree.InsnList;
 import org.objectweb.asm.tree.MethodInsnNode;
+import org.objectweb.asm.tree.TypeInsnNode;
 import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
 import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 
@@ -250,6 +252,8 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
             return optimize("streamGeometry", true) && !Boolean.getBoolean("exilecraft.fullGeometryStrings")
                     && loaded("geckolib", "4.9.5");
         if (mixinClassName.startsWith(GECKOLIB)) return loaded("geckolib", "4.9.5");
+        if (mixinClassName.equals(BAKE_KEYS))
+            return sharedTrial("bakeKeys") && loaded("modernfix", "5.28.0+mc1.21.1");
         if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.modernfix.ModelIndexMixin")
                 || mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.modernfix.ResourceAccess"))
             return optimize("modelPaths", true) && loaded("modernfix", "5.28.0+mc1.21.1");
@@ -312,6 +316,39 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
     @Override public List<String> getMixins() { return null; }
     @Override public void preApply(String targetClassName, ClassNode targetClass, String mixinClassName, IMixinInfo mixinInfo) {}
 
+    private static final String BAKE_KEYS = "com.cybersicilian.exile_core.mixin.compat.modernfix.BakeKeysMixin";
+
+    // ModernFix writes an insertion-ordered Set, then publishes read-only views of it.
+    // Change the allocation in place so the large original backing arrays never exist.
+    private static void indexBakeKeys(ClassNode owner) {
+        if (!owner.name.equals("org/embeddedt/modernfix/neoforge/dynresources/ModelBakeEventHelper")) return;
+        String field = "topLevelModelLocations";
+        if (owner.fields.stream().noneMatch(f -> field.equals(f.name) && f.desc.equals("Ljava/util/Set;")
+                && f.access == (Opcodes.ACC_PRIVATE | Opcodes.ACC_FINAL))) return;
+        String stock = "it/unimi/dsi/fastutil/objects/ObjectLinkedOpenHashSet";
+        for (var method : owner.methods) {
+            if (!method.name.equals("<init>") || !method.desc.equals("(Ljava/util/Map;)V")) continue;
+            TypeInsnNode allocation = null;
+            MethodInsnNode init = null;
+            for (var op : method.instructions) {
+                if (op instanceof TypeInsnNode type && type.getOpcode() == Opcodes.NEW && type.desc.equals(stock)) {
+                    if (allocation != null || type.getNext() == null || type.getNext().getOpcode() != Opcodes.DUP) return;
+                    allocation = type;
+                }
+                if (op instanceof MethodInsnNode call && call.owner.equals(stock)) {
+                    if (allocation == null || init != null || call.getOpcode() != Opcodes.INVOKESPECIAL
+                            || !call.name.equals("<init>") || !call.desc.equals("(I)V")
+                            || !(call.getNext() instanceof FieldInsnNode write) || write.getOpcode() != Opcodes.PUTFIELD
+                            || !write.owner.equals(owner.name) || !write.name.equals(field)
+                            || !write.desc.equals("Ljava/util/Set;")) return;
+                    init = call;
+                }
+            }
+            if (init != null)
+                allocation.desc = init.owner = "com/cybersicilian/exile_core/client/perf/AppendOnlySet";
+        }
+    }
+
     // ModernFix merges a renamed redirect with the same descriptor as two vanilla methods.
     // Match its exact stack-listing sequence, never the other Set.copyOf calls. Stack type unchanged.
     private static void indexStateNames(ClassNode target) {
@@ -342,6 +379,7 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
 
     /** Queues the mixin for the audit logged at server start (#1383), checked once the target is finished (#1413). */
     @Override public void postApply(String targetClassName, ClassNode targetClass, String mixinClassName, IMixinInfo mixinInfo) {
+        if (BAKE_KEYS.equals(mixinClassName)) indexBakeKeys(targetClass);
         if (REGISTRY_SUPPLIERS.equals(mixinClassName))
             com.cybersicilian.exile_core.compat.RegistrySuppliers.apply(targetClass);
         if (mixinClassName.equals(ORITECH + "DeferredScreensMixin")

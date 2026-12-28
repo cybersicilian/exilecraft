@@ -2,7 +2,7 @@
 
 [Memory #3709](https://github.com/cybersicilian/exilecraft/issues/3709) · [Release checks](play-measurements.md) · [Class and texture diagnostics](compact-residency.md)
 
-These four independent client trials are off by default. Compact accepts the individual
+These five independent client trials are off by default. Compact accepts the individual
 flags below. Standard additionally needs `-Dexilecraft.experiment.shared=true`
 ([shared trials](content-consolidation.md)). They use Exile Core
 and the stock pack pins. No launcher setting, registry entry, asset, mod or heap limit
@@ -14,6 +14,7 @@ changes. Omit the property and relaunch to disable each trial.
 | `-Dexilecraft.experiment.smallSelectors=true` | NeoForge 21.1.267, start multipart selector maps at capacity for four entries | Extra resizing on complex models |
 | `-Dexilecraft.experiment.deferredScreens=true` | Oritech 1.2.14, link typed factories on first use | First menu latency and extra wrappers after all menus open |
 | `-Dexilecraft.experiment.registrySuppliers=true` | NeoForge 21.1.267, shared block and item factory classes | Registry compatibility, first invocation |
+| `-Dexilecraft.experiment.bakeKeys=true` | ModernFix 5.28.0, insertion-ordered model keys during reload | Index growth and event compatibility |
 
 ## Offline evidence
 
@@ -129,3 +130,54 @@ temporary objects. Neither is a measured process saving. Recheck on the target J
 Before enabling, compare registration and sync IDs, all recipes, creative tabs, Macaw’s
 furniture and roofs, Pam’s crops and foods, server joins, full startup, GC and frame
 times in the same profiles. Measure the total footprint on the live client separately.
+
+## Model keys during baking
+
+ModernFix 5.28.0+mc1.21.1 constructs a ModelBakeEventHelper for ModifyBakingResult
+and another for BakingCompleted. Each prepares an ordered set of block, item and
+additional model locations. Its registry wrappers expose read-only or filtered views.
+The .7 Compact debug log records the Alex's Caves visibility restriction in both passes.
+
+With `bakeKeys` the client plugin changes only the allocation of the private final
+`topLevelModelLocations` set. It checks the owner, field, constructor and assignment
+before substituting AppendOnlySet. The keys, insertion order, namespace filter and
+on-demand model supplier stay with ModernFix. FerriteCore already shares variant strings.
+No extra string pool, model bake, frame callback or cross-reload cache is involved.
+
+AppendOnlySet keeps original objects in insertion order in 4,096-entry pages. Its
+power-of-two hash table stores one integer per slot. The low bits hold the one-based
+position and the spare high bits reject most unrelated keys before reading a page.
+A load limit below capacity keeps every position representable. More locations than
+expected can grow the table. This collection requires a single writer, stable key hashes,
+no removal and safe publication before concurrent reads. Recheck the event wrappers on
+any upgrade, particularly their mutation paths and assumptions about specific set types.
+
+Run `~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-bake-keys.sh "$GAME"`
+with Java 21, the .7 client census and generated Every Compat resources. The check
+verifies the installed ModernFix hash and the transformed constructor with the real
+plugin and a mock mod list. It tests the pinned lazy entry iterator with a stand-in
+registry, including key-only scans with zero value reads, explicit access and writes.
+The registry size tracks registered models even when the iterator sees more keys.
+
+The offline replay used 2,405,090 states plus 65,442 items from the census. It used
+404,440 actual generated Handcrafted variant keys and filled the remaining slots with
+synthetic model IDs. Other event-specific additions and overlaps were not reconstructed.
+A Java agent sized the set and all backing arrays, excluding the identical key objects.
+The two passes reversed measurement order. Timings are thread CPU with tier 1 compilation.
+
+| Per set, 2,470,532 locations | Original | Trial |
+|---|---:|---:|
+| Index storage | 48.00 MiB | 25.45 MiB |
+| Insert all | 473–480 ms | 191–192 ms |
+| Iterate all in order | 295–299 ms | 15–19 ms |
+| Look up all existing keys | 626–639 ms | 186–202 ms |
+
+An earlier version without hash tags cost about 125 ms more than stock to populate.
+Timing varied across runs. The current version saved **22.55 MiB per event set** in
+the fixture. The two lifetimes may be disjoint. Do not double this number or count it
+as retained play memory. No FPS or process delta has been measured.
+
+After #3750 clearance, confirm both transformations and compare cold start, resource
+reload, peak footprint, GC, world entry, alive play, reconnect and frame times.
+Check mod visibility, item overrides, missing-model warnings, alternate packs and
+rendering with Sodium and Iris. Keep the switch off until these checks pass.

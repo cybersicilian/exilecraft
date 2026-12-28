@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 13:30 MST, by codex-mcp-client: Compressed GeckoLib face and corner records in both profiles, saving 6.7 MiB cold and 4.8 MiB at quarter use offline (#3709). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 14:25 MST, by codex-mcp-client: Reduced the ModernFix bake-event key set by 22.55 MiB in a 2.47M-key replay (#3709). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -70,7 +70,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-28 · [Industrial layouts](docs/multiblock-fittings.md) · [#3760](https://github.com/cybersicilian/exilecraft/issues/3760)** · Four Act 10 works and 20 compact drives. Test full-scale assembly, motion and chunk reload in #3759.
 
-**2026-12-28 · [States, models and menus](docs/state-memory.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Four trials off by default. Replay kept 8,244 registrations with 27 supplier classes. Replaying 30 installed mixins measured 128 → 88 bytes per state plus 48 per shared row. Test pistons, lava, drops, menus, RAM and FPS after #3750 clearance. [Decocraft](docs/mesh-memory.md#cold-vertex-layout) saved 15.63 MiB across unopened lists in replay. Recheck first draws.
+**2026-12-28 · [States, models and menus](docs/state-memory.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Five trials off by default. Bake keys saved 22.55 MiB per event set in replay. Replay kept 8,244 registrations with 27 supplier classes. Replaying 30 installed mixins measured 128 → 88 bytes per state plus 48 per shared row. Test pistons, lava, drops, menus, RAM and FPS after #3750 clearance. [Decocraft](docs/mesh-memory.md#cold-vertex-layout) saved 15.63 MiB across unopened lists in replay. Recheck first draws.
 
 **2026-12-28 · [Power conversions](docs/progression/design-calls-laser-power.md) · [#267](https://github.com/cybersicilian/exilecraft/issues/267)** · Fork only for lasers. Stock 160 electrical → 128 beam → 96 electrical. Offline javac, rate sweep and gates passed. Ian kept upstream 1.2.14 pinned.
 
@@ -353,6 +353,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-28 14:25 MST** · codex-mcp-client · `h-035c49` — Reduced the ModernFix bake-event key set by 22.55 MiB in a 2.47M-key replay (#3709). **Next:** After #3750 clearance verify two baking events, reload, visibility, model parity, peak RAM and alive FPS.
 - **2026-12-28 13:30 MST** · codex-mcp-client · `h-254585` — Compressed GeckoLib face and corner records in both profiles, saving 6.7 MiB cold and 4.8 MiB at quarter use offline (#3709). **Next:** #3750 h-d65612 include this source.
 - **2026-12-28 13:21 MST** · codex-mcp-client · `h-bb48da` — Shared supplier linkage across 27 Macaw and Pam registries in an opt-in client trial (#3709). **Next:** After #3750 clearance check full startup, registration IDs, creative tabs, sync, memory, FPS and joins on both profiles.
 - **2026-12-28 13:13 MST** · `h-fae7f3` — Pre-join reports (#3709).

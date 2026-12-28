@@ -143,6 +143,7 @@ public final class CheckOptimizationOptions {
             var experiments = List.of(
                     new Option("deferredScreens", "oritech", "DeferredScreensMixin", "1.2.14", true),
                     new Option("stateMatrix", "ferritecore", "StateMatrixMixin", "7.0.3", true),
+                    new Option("bakeKeys", "modernfix", "BakeKeysMixin", "5.28.0+mc1.21.1", true),
                     new Option("stateTraits", "neoforge", "StateTraitsMixin", "21.1.267", true),
                     new Option("smallSelectors", "neoforge", "SelectorCapacityMixin", "21.1.267", true));
             for (var experiment : experiments) System.clearProperty("exilecraft.experiment." + experiment.key());
