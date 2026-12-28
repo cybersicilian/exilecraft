@@ -83,13 +83,13 @@ final class Offload {
                 || Files.exists(old.dir().resolve(INDEX), NOFOLLOW_LINKS)) return;
         Path from = mods(old), keep = mods(fresh);
         // A later Compact launch can park this JAR, so it cannot back another build's restore.
-        String optional=CompactMod.pinned().name();
+        var optional=ClientFeatures.catalog().names();
         var shared = new JsonObject();
         try (var files = Files.newDirectoryStream(from)) {
             for (Path file : files) {
                 String name = file.getFileName().toString();
                 Path copy = keep.resolve(name);
-                if (name.equals(optional) || !jar(name) || !Files.isRegularFile(file, NOFOLLOW_LINKS)
+                if (optional.contains(name) || !jar(name) || !Files.isRegularFile(file, NOFOLLOW_LINKS)
                         || !Files.isRegularFile(copy, NOFOLLOW_LINKS) || Files.size(file) != Files.size(copy)) continue;
                 String digest = hashes.get(name);
                 if (digest == null) {
@@ -171,9 +171,14 @@ final class Offload {
             if (Files.isRegularFile(output, NOFOLLOW_LINKS) && digest.equals(sha(output, "SHA-256"))) return;
             throw new IOException("Modified file in archive: " + output);
         }
+        var optional=ClientFeatures.catalog().names();
         for (var source : sources) {
+            if (!Files.isDirectory(source.game(),NOFOLLOW_LINKS)) continue;
             Path dir = source.game().resolve("mods");
             Path file = dir.resolve(output.getFileName());
+            // Older archive indexes can still point at a file parked by a later launcher.
+            if (Files.notExists(file,NOFOLLOW_LINKS) && optional.contains(output.getFileName().toString()))
+                file=ClientFeatures.parked(source.game(),output.getFileName().toString());
             if (!Files.isDirectory(dir, NOFOLLOW_LINKS) || !Files.isRegularFile(file, NOFOLLOW_LINKS)
                     || !digest.equals(sha(file, "SHA-256"))) continue;
             Path temp = Files.createTempFile(output.getParent(), ".restore-", ".tmp");

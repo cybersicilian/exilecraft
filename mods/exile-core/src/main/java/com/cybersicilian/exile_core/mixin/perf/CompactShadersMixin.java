@@ -12,6 +12,6 @@ import org.spongepowered.asm.mixin.injection.At;
 abstract class CompactShadersMixin {
     @ModifyReturnValue(method = "areShadersEnabled()Z", at = @At("RETURN"), require = 0)
     private boolean exile$skipShaderPack(boolean enabled) {
-        return enabled && !PerfProfiles.compact();
+        return enabled && !PerfProfiles.skipShaders();
     }
 }

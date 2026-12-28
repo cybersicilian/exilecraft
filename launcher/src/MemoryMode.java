@@ -39,12 +39,15 @@ enum MemoryMode {
     // Only the pack can provide compact rendering. Do not lower the heap on earlier releases.
     MemoryMode forGame(Path game) {
         if (effective() != COMPACT) return STANDARD;
+        return supports(game,SUPPORT) ? COMPACT : STANDARD;
+    }
+    static boolean supports(Path game,String marker) {
         Path mod = game.resolve("mods/exile_core.jar");
-        if (!Files.isRegularFile(mod, LinkOption.NOFOLLOW_LINKS)) return STANDARD;
+        if (!Files.isRegularFile(mod, LinkOption.NOFOLLOW_LINKS)) return false;
         try (var jar = new ZipFile(mod.toFile())) {
-            return jar.getEntry(SUPPORT) == null ? STANDARD : COMPACT;
+            return jar.getEntry(marker)!=null;
         } catch (IOException unavailable) {
-            return STANDARD;
+            return false;
         }
     }
 

@@ -33,12 +33,20 @@ public record PerfProfiles(Map<PerfTier, Profile> tiers, Detection detection, Sp
                            SpriteBudget compactBundled, SpriteBudget standardBundled) {
     private static final boolean COMPACT = Boolean.getBoolean("exilecraft.compact");
 
+    private static final boolean DISTANCE = launchOption("distance", COMPACT);
+    private static final boolean SKIP_SHADERS = launchOption("shaders", COMPACT);
+
+    public static boolean launchOption(String key, boolean fallback) {
+        return Boolean.parseBoolean(System.getProperty("exilecraft.optimize." + key, Boolean.toString(fallback)));
+    }
+
     public static boolean compact() { return COMPACT; }
+    public static boolean skipShaders() { return SKIP_SHADERS; }
 
     public Profile compactProfile() { return profile(PerfTier.LOW); }
 
     public static int capDistance(int chunks) {
-        return COMPACT ? Math.min(chunks, get().compactProfile().renderDistance()) : chunks;
+        return DISTANCE ? Math.min(chunks, get().compactProfile().renderDistance()) : chunks;
     }
 
     /** Sodium's three-way quality switches (leaves, weather), named without loading Sodium. */

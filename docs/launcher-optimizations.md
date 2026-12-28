@@ -1,0 +1,92 @@
+# Hardware Auto and per-launch controls
+
+Nightly .8, [#3709](https://github.com/cybersicilian/exilecraft/issues/3709). These are experimental multiplayer settings. The 8 GB Windows target still needs a gameplay test.
+
+Open **Optimizations** beside the Java heap slider. The selected dot shows the saved choice. The Auto button shows the hardware recommendation even when a manual choice wins. Settings save immediately and take effect when you open a supported game through Exilecraft. **All auto** clears individual choices and leaves the memory selector and heap slider alone. To recover the normal visual settings, choose Standard and reset the individual choices. Use the same launcher to restore parked files before switching to another launcher version.
+
+## Policy
+
+* Memory Auto selects Compact up to 8,192 MiB of detected physical RAM, otherwise Standard. Compact defaults to a 4 GiB maximum Java heap, Standard to 8 GiB. A manual heap is independent. When RAM is unknown and no custom heap is selected, preserve existing settings. Pick a profile to override detection.
+* Shared optimizations run in both profiles. Cold assets use less resident storage in Compact, at up to 12,288 MiB RAM or with at most four CPU threads. Standard keeps visual detail. A known low GPU under Memory Auto also enables the view, mipmap, lighting and shader caps. The game records a coarse tier from the active GL renderer under `~/.exilecraft/render-tier`. The launcher ignores mismatched RAM, unknown renderers and hints older than 30 days. First launch can use RAM and CPU alone.
+* In the three client mod sections, On loads a feature and Off parks its files. Auto keeps the presentation features, except Distant Horizons in Compact. A missing optional Distant Horizons file remains absent in Auto. Keeping Iris available while pausing shader packs is intentional. Removing Iris is experimental because other mods reference it.
+* In the three optimization sections On applies the saving. Off disables it. For example, **Pause shaders** On temporarily suppresses packs. Off lets the saved shader setting take effect if Iris is available. An option requiring an absent feature stays inactive with its preference intact. Existing safety exclusions and mod version checks still win.
+
+## Reversibility
+
+The settings live in `~/.exilecraft/optimizations`. The launcher generates a marker and a matching set of Java arguments for the official launcher and Prism. Edits to the generated arguments make the profile custom. No automatic rewrite or feature moves persist for a custom profile. Older builds keep their previous launch policy. New client capabilities are marked by `META-INF/exilecraft/optimizations-v1` and `client-features-v1` in Exile Core.
+
+[Feature groups](../launcher/feature-groups.json) use client-only pack pins. Verify SHA-512, both possible locations, and the listed libraries before moving any file. Keep FancyMenu with Drippy, Iris with both bridges and CreativeCore whenever AmbientSounds or ItemPhysic Lite needs it. Keep the lunar events core, libraries, controls, resource packs, gameplay and networking. Static screens use the pack logo, label and early loading lore. Punchy hand and body animations can be turned off separately. Fluid & Foolish stays installed.
+
+Saved JARs live beside `.minecraft` as `.exilecraft-compact-<filename>.disabled`. Registration rolls file moves back on failure. Retry interrupted switches through Exilecraft. Resolve conflicts without overwriting player files. A changed pin needs a matching launcher. Dependency checks cover the shipped roster. Third-party additions may still require an optional feature.
+
+## Matched runs
+
+Use the same build, machine, heap, route, resolution, render distance, shader settings and warm-up. Start with Compact and All auto. Change one option in the panel or set one line such as `airScan=off` in the settings file while the launcher is closed. Valid values are `on` and `off`. Omit the line for Auto. A feature change can also deactivate dependent optimizations. Compare the full report each time.
+
+Read `.exilecraft-optimizations.json` beside `.minecraft`. Schema 1 includes `managed`, `buildSha256` from the release receipt when present, `profile`, `heapMiB`, `physicalMiB`, `threads`, `gpuTier` and `options.<key>.{choice,enabled,kind}`. Use only the latest successful managed registration. This is launcher intent and file state. Confirm loaded mods, applied hooks, real atlas dimensions and shader state in the running client. Compare two playable joins including reconnect, terrain traversal, menus, animations, first-use stalls and resource reloads. Record frame times, GC pauses, physical memory, swap and available system memory. Exclude death screens and failed joins from gameplay comparisons.
+
+| Auto rule | Setting | Key |
+| --- | --- | --- |
+| Shared | File-backed mods | `archives` |
+| Shared | Model paths | `modelPaths` |
+| Shared | Animation imports | `azure` |
+| Shared | GeckoLib meshes | `geometry` |
+| Shared | Punchy model loading | `punchyGeometry` |
+| Shared | Stream models | `streamGeometry` |
+| Shared | Animation keys | `animationKeys` |
+| Shared | Furniture models | `decocraft` |
+| Shared | Registry names | `registryNames` |
+| Shared | Model exports | `punchy` |
+| Shared | Block state IDs | `stateIds` |
+| Shared | Smaller chunk buffers | `chunkBuffers` |
+| Shared | On-demand armor inlays | `inlays` |
+| Shared | Guide backgrounds | `guideLayers` |
+| Shared | Boss damage | `damageSheets` |
+| Shared | Release static mipmaps | `spriteMips` |
+| Compact | Release painted pixels | `uploadOnly` |
+| Compact | Skin layer cache | `layers` |
+| Cold | Defer meshes | `meshes` |
+| Cold | Resource lists | `locations` |
+| Cold | Item tooltips | `tooltips` |
+| Cold | Sky rendering | `sky` |
+| Shared | Acoustic scanning | `airScan` |
+| Shared | Visibility checks | `culling` |
+| Shared | Sky textures | `skyKeys` |
+| Shared | Vertex data | `vertex` |
+| Shared | Item data | `emptyPatch` |
+| Shared | Model names | `modelPrefix` |
+| Shared | HUD drawing | `hud` |
+| Shared | Seasonal tints | `tints` |
+| Compact | Smaller textures | `textures` |
+| Compact | Smaller effects | `effects` |
+| Compact | Limit mipmaps | `mips` |
+| Compact | Short view | `distance` |
+| Compact | Pause shaders | `shaders` |
+| Compact | Simpler lighting | `vortex` |
+| Loaded | Animated menus | `title` |
+| Loaded | First-person animation | `firstPerson` |
+| Loaded | Third-person animation | `thirdPerson` |
+| Loaded | Shader support | `iris` |
+| Standard only | Distant Horizons | `horizons` |
+| Loaded | Sound physics | `soundPhysics` |
+| Loaded | Particle Rain | `rain` |
+| Loaded | Particular | `particular` |
+| Loaded | Explosion effects | `explosions` |
+| Loaded | Presence Footsteps | `footsteps` |
+| Loaded | AmbientSounds | `ambience` |
+| Loaded | Cosy Critters | `critters` |
+| Loaded | Perception | `perception` |
+| Loaded | 3D skin layers | `skins` |
+| Loaded | Better Animations | `animations` |
+| Loaded | ItemPhysic Lite | `items` |
+| Loaded | Immersive UI | `immersiveUi` |
+| Loaded | Train perspective | `trains` |
+| Loaded | Seamless loading | `seamless` |
+
+## Checks and release
+
+With JDK 21, run `python3 launcher/build.py --test` in a disposable output location. Set `EXILE_TEST_FEATURE_GAME` to a matching managed .minecraft directory for a read-only source of real client pins. The test switches copies in temporary official and Prism profiles, compares restored bytes and checks the report.
+
+Run `bash tools/perf/check-texture-reloads.sh /path/to/.minecraft` using the cached NeoForge development artifacts. The 384-layer 128×128 synthetic cache test holds 8 MiB of native pixels with the budget and 24 MiB without. A single oversized borrow can exceed the budget until the next miss. The reload tests use real files with stand-ins for GPU uploads. Neither measurement predicts total process savings. Check generated map, alchemy and heirloom uploads on a real renderer.
+
+Include the launcher, exile-earlywindow, exile-core, exile-frontier, exile-legends and exile-wilderness in the shared .8 build. Retest after pack changes. Keep the minimum spec experimental until the 8 GB target passes.

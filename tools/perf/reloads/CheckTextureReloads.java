@@ -82,6 +82,11 @@ public final class CheckTextureReloads {
                 count++;
             }
         }
+        if (!Boolean.parseBoolean(System.getProperty("exilecraft.optimize.guideLayers", "true"))) {
+            assert count == 21 && targets.size() == 21;
+            System.out.println("PASS independent guide layers");
+            return;
+        }
         assert count == 21 && targets.size() == 3;
         var custom = new FallbackResourceManager(PackType.CLIENT_RESOURCES, "neovitae");
         custom.push(mod);

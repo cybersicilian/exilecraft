@@ -48,6 +48,7 @@ public final class CheckCrackSteps {
         var resources = new FallbackResourceManager(PackType.CLIENT_RESOURCES, "exile_frontier");
         resources.push(new PathPackResources(new PackLocationInfo("mod/exile_frontier", null, null, Optional.empty()), root));
         var textures = new Tracking(resources);
+        boolean lazy = Boolean.parseBoolean(System.getProperty("exilecraft.optimize.damageSheets", "true"));
         int maps = 0;
         ResourceLocation last = null;
         var folder = root.resolve("assets/exile_frontier");
@@ -62,7 +63,7 @@ public final class CheckCrackSteps {
                     for (int k : new int[]{5, 1, 8, 2, 3, 7, 4, 6}) {
                         var at = CrackSteps.sheet(map, k, resources, textures);
                         assert at != null && at.equals(CrackSteps.sheet(map, k, ResourceProvider.EMPTY, textures));
-                        assert textures.registered == before + ++requests;
+                        assert textures.registered == before + (lazy ? ++requests : 8);
                         compare(src, textures.at(at).getPixels(), k);
                     }
                 }
@@ -85,7 +86,7 @@ public final class CheckCrackSteps {
                 var at = CrackSteps.sheet(last, k, resources, textures);
                 var generated = textures.at(at);
                 compare(image, generated.getPixels(), k);
-                assert textures.registered - textures.released == 1;
+                assert textures.registered - textures.released == (lazy ? 1 : 8);
                 CrackSteps.clear(textures);
                 CrackSteps.clear(textures);
                 assert generated.getPixels() == null && textures.at(at) == null;

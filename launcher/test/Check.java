@@ -111,6 +111,8 @@ public class Check {
             CheckOffload.run(root);
             CheckVersions.run(root);
             CheckMemory.run(root);
+            CheckOptimizations.run(root);
+            CheckClientFeatures.run(root);
             CheckReuse.run(root);
             CheckUpdate.run(root);
             CheckServers.run(root);

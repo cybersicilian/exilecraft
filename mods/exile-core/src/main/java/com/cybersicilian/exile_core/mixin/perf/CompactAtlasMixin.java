@@ -33,7 +33,7 @@ abstract class CompactAtlasMixin {
     // The first resource load runs before the title screen can choose the graphics tier.
     @ModifyVariable(method = "stitch", at = @At("HEAD"), argsOnly = true, ordinal = 0, require = 1)
     private int exile$firstMipLimit(int mipLevel) {
-        return PerfProfiles.compact() && location.equals(TextureAtlas.LOCATION_BLOCKS)
+        return PerfProfiles.launchOption("mips", PerfProfiles.compact()) && location.equals(TextureAtlas.LOCATION_BLOCKS)
                 ? Math.min(mipLevel, PerfProfiles.get().compactProfile().mipmaps()) : mipLevel;
     }
 }

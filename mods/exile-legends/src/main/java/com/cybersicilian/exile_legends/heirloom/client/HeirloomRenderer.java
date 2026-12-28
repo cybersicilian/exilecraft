@@ -21,7 +21,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.texture.DynamicTexture;
+import com.cybersicilian.exile_core.client.perf.GeneratedTexture;
 import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.Resource;
@@ -138,7 +138,7 @@ public final class HeirloomRenderer extends BlockEntityWithoutLevelRenderer {
                 }
                 ResourceLocation id = ResourceLocation.fromNamespaceAndPath(ExileLegends.MOD_ID,
                         "dynamic/heirloom_" + (nextId++));
-                Minecraft.getInstance().getTextureManager().register(id, new DynamicTexture(img));
+                Minecraft.getInstance().getTextureManager().register(id, GeneratedTexture.create(img));
                 return new Entry(id, true, HeirloomSprite.edges(argb));
             }
         }

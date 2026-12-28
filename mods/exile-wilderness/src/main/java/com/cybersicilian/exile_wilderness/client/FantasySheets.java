@@ -8,7 +8,8 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import javax.annotation.Nullable;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.texture.DynamicTexture;
+import com.cybersicilian.exile_core.client.perf.GeneratedTexture;
+import net.minecraft.client.renderer.texture.AbstractTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.saveddata.maps.MapId;
@@ -37,7 +38,7 @@ final class FantasySheets {
     private static final int DEEP = 0x8FA197, RIPPLE = 0x6F8378, COAST = 0x3B2A18;
 
     /** One map painted: its texture, the ground under each map pixel, and the map's colours when it was painted. */
-    record Painted(ResourceLocation tex, DynamicTexture texture, byte[] ground, int hash, long checked) {}
+    record Painted(ResourceLocation tex, AbstractTexture texture, byte[] ground, int hash, long checked) {}
 
     private static final Map<Integer, Painted> PAINTED = new LinkedHashMap<>(16, 0.75f, true);
 
@@ -107,9 +108,14 @@ final class FantasySheets {
     private static Painted paint(int id, byte[] colours, @Nullable Painted had, int hash, long now) {
         byte[] ground = new byte[PX * PX];
         for (int i = 0; i < ground.length; i++) ground[i] = ground(colours[i]);
-        DynamicTexture texture = had != null ? had.texture() : new DynamicTexture(SIZE, SIZE, false);
-        NativeImage image = texture.getPixels();
-        if (image == null) throw new IllegalStateException("a painted sheet without pixels");
+        var texture = GeneratedTexture.repaint(had == null ? null : had.texture(), SIZE,
+                image -> draw(image, ground, colours));
+        ResourceLocation tex = had != null ? had.tex() : ResourceLocation.fromNamespaceAndPath("exile_wilderness", "fantasy_sheet/" + Integer.toUnsignedString(id));
+        if (had == null) Minecraft.getInstance().getTextureManager().register(tex, texture);
+        return new Painted(tex, texture, ground, hash, now);
+    }
+
+    private static void draw(NativeImage image, byte[] ground, byte[] colours) {
         for (int j = 0; j < PX; j++) {
             for (int i = 0; i < PX; i++) {
                 for (int dy = 0; dy < K; dy++) {
@@ -120,10 +126,6 @@ final class FantasySheets {
                 }
             }
         }
-        texture.upload();
-        ResourceLocation tex = had != null ? had.tex() : ResourceLocation.fromNamespaceAndPath("exile_wilderness", "fantasy_sheet/" + Integer.toUnsignedString(id));
-        if (had == null) Minecraft.getInstance().getTextureManager().register(tex, texture);
-        return new Painted(tex, texture, ground, hash, now);
     }
 
     /** One texel's ARGB: texel (x, y) of map pixel (i, j), at (dx, dy) inside it. */

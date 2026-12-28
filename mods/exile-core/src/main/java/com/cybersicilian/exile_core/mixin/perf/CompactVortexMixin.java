@@ -17,6 +17,6 @@ abstract class CompactVortexMixin {
     @ModifyExpressionValue(method = {"init", "enabled"}, require = 0, allow = 2,
             at = @At(value = "INVOKE", target = "Lcom/maxenonyme/vortexengine/VortexStartup;enabled()Z"))
     private static boolean exile$allowVortexEffects(boolean enabled) {
-        return enabled && !PerfProfiles.compact();
+        return enabled && !PerfProfiles.launchOption("vortex", PerfProfiles.compact());
     }
 }

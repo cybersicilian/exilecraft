@@ -4,6 +4,8 @@ import com.cybersicilian.exile.rules.look.Layers;
 import com.cybersicilian.exile_core.ExileCore;
 import com.mojang.blaze3d.platform.NativeImage;
 import java.io.InputStream;
+import com.cybersicilian.exile_core.client.perf.LayerCache;
+import com.cybersicilian.exile_core.client.perf.PerfProfiles;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -64,8 +66,9 @@ public final class LookBaker {
     }
 
     private static final Map<Layers, Baked> BAKED = new HashMap<>();
-    /** Each layer texture as read once from the resources (empty when it is missing or unreadable). */
-    private static final Map<String, Optional<NativeImage>> PARTS = new HashMap<>();
+    /** Decoded source layers only. Finished skins remain readable for mesh extraction. */
+    private static final LayerCache PARTS = new LayerCache(
+            PerfProfiles.launchOption("layers", PerfProfiles.compact()) ? 8L << 20 : Long.MAX_VALUE);
     private static final Map<String, ResourceLocation> IDS = new HashMap<>();
     /** Ids of released looks, for the next bakes. */
     private static final ArrayDeque<ResourceLocation> FREE = new ArrayDeque<>();
@@ -276,7 +279,7 @@ public final class LookBaker {
     }
 
     private static Optional<NativeImage> part(String texture) {
-        return PARTS.computeIfAbsent(texture, LookBaker::read);
+        return PARTS.get(texture, LookBaker::read);
     }
 
     /** A layer texture read and decoded afresh; the caller owns it. Safe off the render thread (no shared caches). */
@@ -299,8 +302,7 @@ public final class LookBaker {
         PENDING.clear();
         BAKED.values().forEach(LookBaker::release);
         BAKED.clear();
-        PARTS.values().forEach(image -> image.ifPresent(NativeImage::close));
-        PARTS.clear();
+        PARTS.close();
     }
 
     private static void release(Baked baked) {

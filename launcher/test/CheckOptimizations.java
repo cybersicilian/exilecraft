@@ -1,0 +1,103 @@
+package exile;
+
+import java.nio.file.*;
+import java.util.List;
+import java.util.zip.*;
+import javax.swing.*;
+import static exile.Optimization.*;
+import static exile.MemoryMode.*;
+
+final class CheckOptimizations {
+    static void run(Path root) throws Exception {
+        var small=new Machine(7900,12);
+        var large=new Machine(32768,16);
+        var hint=root.resolve("render-hint");
+        Files.writeString(hint,"32768\nLOW");
+        var integrated=new Machine(32768,8,Machine.readGpu(hint,32768));
+        assert Machine.readGpu(hint,8192)==Gpu.UNKNOWN;
+        assert MIPS.auto(AUTO,integrated) && !MIPS.auto(STANDARD,integrated);
+        assert Options.AUTO.resolve(AUTO,integrated).args().contains("optimize.mips=true");
+        var auto=Options.AUTO;
+        for (var o:Optimization.values()) {
+            for(var mode:List.of(STANDARD,COMPACT)) {
+                for(var value:List.of(Choice.ON,Choice.OFF)) {
+                    var prefs=auto.with(o,value);
+                    assert prefs.enabled(o,mode,small)==(value==Choice.ON) : o;
+                    var limit=new HeapLimit(mode,0,prefs.resolve(mode,small));
+                    assert HeapLimit.generated(limit.official()) : o;
+                    assert limit.equals(HeapLimit.managedPrism(limit.prismSettings())) : o;
+                }
+            }
+        }
+        assert auto.with(TEXTURES,Choice.OFF).resolve(STANDARD,small).args().contains("optimize.textures=false");
+        assert !auto.with(TITLE,Choice.OFF).resolve(COMPACT,small,false).args().contains("optimize.title=false");
+        assert DISTANCE.auto(AUTO,small) && !DISTANCE.auto(AUTO,large);
+        assert !DISTANCE.auto(STANDARD,small) && DISTANCE.auto(COMPACT,large);
+        assert !TEXTURES.auto(AUTO,new Machine(0,0));
+        assert LOCATIONS.auto(AUTO,new Machine(16384,4)) && !LOCATIONS.auto(AUTO,large);
+        assert ARCHIVES.auto(AUTO,large);
+        Path file=root.resolve("opt/settings");
+        assert Options.read(file).equals(auto);
+        Files.createDirectories(file.getParent());
+        Files.writeString(file,"future=on");
+        try { auto.save(file); throw new AssertionError(); } catch(java.io.IOException expected) {}
+        assert Files.readString(file).equals("future=on");
+        Files.writeString(file,"iris=on\niris=off");
+        assert !Options.valid(file);
+        Files.delete(file);
+        var choices=auto.with(ARCHIVES,Choice.OFF).with(EFFECTS,Choice.ON);
+        choices.save(file);
+        assert Options.read(file).equals(choices);
+        assert !choices.enabled(ARCHIVES,COMPACT,small) && choices.enabled(EFFECTS,STANDARD,large);
+        var all=auto;
+        for(var o:Optimization.values()) all=all.with(o,Choice.OFF);
+        for(var mode:List.of(STANDARD,COMPACT)) {
+            for(var prefs:List.of(auto,choices,all)) for(int heap:List.of(0,6,32)) {
+                var flags=prefs.resolve(mode,small);
+                var limit=new HeapLimit(mode,heap,flags);
+                assert HeapLimit.generated(limit.official()) : limit;
+                assert limit.equals(HeapLimit.managedPrism(limit.prismSettings()));
+                assert !HeapLimit.generated(limit.official()+" -Dcustom=true");
+                assert HeapLimit.managedPrism(limit.prismSettings().replace("JvmArgs=","JvmArgs=-Dmine=1 "))==null;
+                if(!flags.flags().isEmpty()) {
+                    assert !HeapLimit.generated(limit.official().replace("optimize.","edited."));
+                    assert !HeapLimit.generated(limit.official().replace("tuning=","tuning=+unknown,"));
+                }
+            }
+        }
+        var prism=Files.createDirectory(root.resolve("Optimize Prism"));
+        Files.writeString(prism.resolve("prismlauncher.cfg"),"");
+        var release=Check.sample(root,"tune","mods/tune.jar");
+        var seed=Files.createDirectories(root.resolve("opt-seed/mods"));
+        Files.writeString(seed.resolve("dependency.jar"),"mod");
+        for(var target:List.of(Check.official(root.resolve("Optimize MC")),new Target(prism,null,()->false))) {
+            var machine=target.withMemory(COMPACT).withHeap(6).withOptions(choices);
+            var a=Instances.install(machine,release,seed.getParent(),false,s->{});
+            var settings=target.prism()?a.dir().resolve("instance.cfg"):target.profiles();
+            assert !Files.readString(settings).contains("exilecraft.optimize.");
+            try(var jar=new ZipOutputStream(Files.newOutputStream(a.game().resolve("mods/exile_core.jar")))) {
+                jar.putNextEntry(new ZipEntry(SUPPORT)); jar.closeEntry();
+                jar.putNextEntry(new ZipEntry(Target.TUNING)); jar.closeEntry();
+            }
+            assert machine.register(a.game(),a.id(),a.title())==Target.Registration.MANAGED;
+            var applied=Files.readString(settings);
+            assert applied.contains("exilecraft.optimize.archives=false") && applied.contains("heapGiB=6");
+            assert machine.withOptions(auto).register(a.game(),a.id(),a.title())==Target.Registration.MANAGED;
+            assert !Files.readString(settings).contains("exilecraft.optimize.archives");
+            Files.writeString(settings,applied.replace("archives=false","archives=true"));
+            assert machine.register(a.game(),a.id(),a.title())==Target.Registration.CUSTOM;
+            assert Files.readString(settings).contains("archives=true");
+        }
+        SwingUtilities.invokeAndWait(()->{
+            var panel=new OptimizationPanel(small,AUTO,choices,file,v->{});
+            try {
+                if(System.getProperty("preview")!=null)
+                    CheckPreview.paint(panel,795,540,Path.of(System.getProperty("preview")));
+            } catch(Exception e) { throw new AssertionError(e); }
+            var top=(JPanel) panel.getComponent(0);
+            ((JButton)top.getComponent(1)).doClick();
+            assert Options.read(file).equals(Options.AUTO);
+        });
+        System.out.println("PASS hardware Auto, optimization overrides, managed profile upgrades, reset and custom flags");
+    }
+}

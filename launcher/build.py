@@ -40,6 +40,27 @@ def build(temp, out, tests, https, delivery, access=None):
     if dh["side"] != "client" or not dh["option"]["optional"] or dh["download"]["hash-format"] != "sha512":
         raise ValueError("Check Compact exclusions before shipping a changed Distant Horizons dependency")
     (classes/"compact-mod.json").write_text(json.dumps(dict(name=dh["filename"], sha512=dh["download"]["hash"])))
+    features = json.loads((ROOT/"feature-groups.json").read_text())
+    pins = {}
+    for key, slugs in features.items():
+        for slug in slugs:
+            mod = tomllib.loads((ROOT.parent/"pack/mods"/(slug + ".pw.toml")).read_text())
+            if mod["side"] != "client" or mod["download"]["hash-format"] != "sha512":
+                raise ValueError("Recheck client-only feature " + slug)
+            name = mod["filename"]
+            if name in pins:
+                raise ValueError("Duplicate optional file " + name)
+            pins[name] = {"option": key, "sha512": mod["download"]["hash"]}
+    (classes/"client-features.json").write_text(json.dumps(pins))
+    requirements = {
+        "title": ["konkrete", "melody"],
+        "iris": ["sodium", "enhanced-celestials-2-core", "data-anchor", "corgilib", "create"],
+        "trains": ["create"], "animations": ["puzzles-lib"], "seamless": ["yacl"],
+        "perception": ["shatterbyte-lib", "architectury-api"], "immersiveUi": ["shatterbyte-lib"],
+    }
+    required = {k: [tomllib.loads((ROOT.parent/"pack/mods"/(slug+".pw.toml")).read_text())["filename"]
+                    for slug in names] for k, names in requirements.items()}
+    (classes/"feature-dependencies.json").write_text(json.dumps(required))
     with zipfile.ZipFile(gson(temp)) as lib:
         lib.extractall(classes, [n for n in lib.namelist() if n.startswith("com/google/gson/")])
     shutil.copy(ROOT / "LICENSE-Gson.txt", classes)

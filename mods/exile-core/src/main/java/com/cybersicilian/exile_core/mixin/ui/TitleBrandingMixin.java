@@ -1,15 +1,11 @@
 package com.cybersicilian.exile_core.mixin.ui;
 
 import com.cybersicilian.exile_core.ui.client.TitleFooter;
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.LinkOption;
-import java.nio.file.Path;
+import com.cybersicilian.exile_core.ui.client.InstalledLabel;
 import java.util.List;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
-import net.neoforged.fml.loading.FMLPaths;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
@@ -34,7 +30,7 @@ abstract class TitleBrandingMixin {
         ci.cancel();
         int alpha = Math.round(255 * opacity);
         if (alpha < 4) return; // Minecraft treats near-zero text alpha as opaque.
-        if (exile$version == null) exile$version = exile$packLabel();
+        if (exile$version == null) exile$version = InstalledLabel.packLabel();
         int widest = font.width(exile$version);
         for (Component line : lines) widest = Math.max(widest, font.width(line));
         TitleFooter box = TitleFooter.fit(g.guiWidth(), g.guiHeight(), lines.size() + 1, widest, font.lineHeight);
@@ -51,20 +47,5 @@ abstract class TitleBrandingMixin {
         } finally {
             g.pose().popPose();
         }
-    }
-
-    /** The early window has already resolved the installed receipt into this single line. */
-    @Unique
-    private static Component exile$packLabel() {
-        Path path = FMLPaths.CONFIGDIR.get().resolve("exile_core/pack_version.txt");
-        try {
-            if (Files.isRegularFile(path, LinkOption.NOFOLLOW_LINKS) && Files.size(path) <= 128) {
-                String label = Files.readString(path).strip();
-                if (label.startsWith("Exilecraft ") && label.lines().count() == 1) return Component.literal(label);
-            }
-        } catch (IOException | SecurityException ignored) {
-            // A missing or unreadable label must not block the menu.
-        }
-        return Component.literal("Exilecraft (unversioned)");
     }
 }

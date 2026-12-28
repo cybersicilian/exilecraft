@@ -20,7 +20,8 @@ abstract class CompactGeometryMixin {
             at = @At(value = "INVOKE", target = "Lnet/minecraft/server/packs/resources/ResourceManager;"
                     + "listResources(Ljava/lang/String;Ljava/util/function/Predicate;)Ljava/util/Map;"))
     private static Map<ResourceLocation, Resource> exile$singleGeometryCache(Map<ResourceLocation, Resource> all) {
-        if (Boolean.getBoolean("exilecraft.keepAzureCopies")) return all;
+        if (!Boolean.parseBoolean(System.getProperty("exilecraft.optimize.azure", "true"))
+                || Boolean.getBoolean("exilecraft.keepAzureCopies")) return all;
         Map<ResourceLocation, Resource> kept = null;
         for (var item : all.entrySet()) {
             String namespace = item.getKey().getNamespace();

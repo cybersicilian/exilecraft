@@ -1,0 +1,65 @@
+{
+  "title": [
+    "fancymenu",
+    "drippy-loading-screen"
+  ],
+  "firstPerson": [
+    "punchy-fpa"
+  ],
+  "thirdPerson": [
+    "punchymoves"
+  ],
+  "iris": [
+    "iris",
+    "iris-flw-compat",
+    "enhanced-celestials-2-shader-support"
+  ],
+  "horizons": [
+    "distanthorizons"
+  ],
+  "soundPhysics": [
+    "sound-physics-remastered"
+  ],
+  "rain": [
+    "particle-rain"
+  ],
+  "particular": [
+    "particular-reforged"
+  ],
+  "explosions": [
+    "explosive-enhancement-forge"
+  ],
+  "footsteps": [
+    "presence-footsteps-forge"
+  ],
+  "ambience": [
+    "ambientsounds"
+  ],
+  "critters": [
+    "cosy-critters"
+  ],
+  "perception": [
+    "perception"
+  ],
+  "skins": [
+    "3dskinlayers"
+  ],
+  "animations": [
+    "better-animations-collection"
+  ],
+  "items": [
+    "itemphysic-lite"
+  ],
+  "immersiveUi": [
+    "immersive-ui"
+  ],
+  "trains": [
+    "create-train-perspective"
+  ],
+  "seamless": [
+    "seamless-loading-screen"
+  ],
+  "creativecore": [
+    "creativecore"
+  ]
+}

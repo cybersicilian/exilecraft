@@ -1,0 +1,218 @@
+package exile;
+
+import java.io.IOException;
+import java.nio.file.*;
+import java.util.*;
+import java.util.stream.Collectors;
+
+/** The key is shared with the client and the settings file. Keep old keys readable across upgrades. */
+enum Optimization {
+    ARCHIVES("archives", "File-backed mods", "Read nested mods from disk to keep fewer copies in Java.", Rule.SHARED),
+    PATHS("modelPaths", "Model paths", "Resolve model files when opened instead of keeping every path.", Rule.SHARED),
+    AZURE("azure", "Animation imports", "Skip duplicate model and animation imports in AzureLib.", Rule.SHARED),
+    GEOMETRY("geometry", "GeckoLib meshes", "Pack eligible geometry until the renderer needs its vertices.", Rule.SHARED),
+    PUNCHY_GEO("punchyGeometry", "Punchy model loading", "Read unmapped Punchy models only when requested.", Rule.SHARED),
+    STREAM("streamGeometry", "Stream models", "Read model JSON in small pieces while loading.", Rule.SHARED),
+    KEYS("animationKeys", "Animation keys", "Share identical animation keys without changing timing.", Rule.SHARED),
+    DECO("decocraft", "Furniture models", "Skip unused editor images in furniture models.", Rule.SHARED),
+    REGISTRY("registryNames", "Registry names", "Reuse names during Carry On rule checks.", Rule.SHARED),
+    PUNCHY("punchy", "Model exports", "Compress the backup copy of Punchy model data.", Rule.SHARED),
+    STATE_IDS("stateIds", "Block state IDs", "Look up block states without a second large table.", Rule.SHARED),
+    CHUNKS("chunkBuffers", "Smaller chunk buffers", "Start terrain mesh buffers smaller and grow when needed.", Rule.SHARED),
+    INLAYS("inlays", "On-demand armor inlays", "Upload Tinkers trim overlays when first worn.", Rule.SHARED),
+    GUIDE("guideLayers", "Guide backgrounds", "Share identical guide layers until a resource pack changes them.", Rule.SHARED),
+    DAMAGE("damageSheets", "Boss damage", "Draw each damage stage when it first appears.", Rule.SHARED),
+    SPRITES("spriteMips", "Release static mipmaps", "Rebuild lower resolution copies of static sprites on demand.", Rule.SHARED),
+    UPLOAD("uploadOnly", "Release painted pixels", "Free map and crafted artwork pixels after uploading them.", Rule.COMPACT),
+    LAYERS("layers", "Skin layer cache", "Keep up to 8 MiB of recently used layers between paints.", Rule.COMPACT),
+    MESHES("meshes", "Defer meshes", "Unpack seldom-used CelesTech meshes on demand.", Rule.COLD),
+    LOCATIONS("locations", "Resource lists", "Store FancyMenu paths in a smaller lookup table.", Rule.COLD),
+    TOOLTIPS("tooltips", "Item tooltips", "Reduce temporary data when inspecting items.", Rule.COLD),
+    SKY("sky", "Sky rendering", "Reduce allocations while rendering the sky.", Rule.COLD),
+    AIR_SCAN("airScan", "Acoustic scanning", "Reuse search data during AmbientSounds checks.", Rule.SHARED),
+    CULLING("culling", "Visibility checks", "Reuse checks for hidden entities.", Rule.SHARED),
+    SKY_KEYS("skyKeys", "Sky textures", "Reuse the names of CelesTech sky textures.", Rule.SHARED),
+    VERTEX("vertex", "Vertex data", "Reduce temporary objects when drawing CelesTech models.", Rule.SHARED),
+    PATCH("emptyPatch", "Item data", "Reuse empty item data where supported.", Rule.SHARED),
+    PREFIX("modelPrefix", "Model names", "Avoid rebuilding Species model names.", Rule.SHARED),
+    HUD("hud", "HUD drawing", "Combine matching runs of interface pixels.", Rule.SHARED),
+    TINTS("tints", "Seasonal tints", "Skip empty colour lookups while keeping seasonal changes.", Rule.SHARED),
+    TEXTURES("textures", "Smaller textures", "Reduce eligible block and item textures. Fine detail may soften.", Rule.COMPACT),
+    EFFECTS("effects", "Smaller effects", "Use smaller particles and fluid frames with the same timing.", Rule.COMPACT),
+    MIPS("mips", "Limit mipmaps", "Use at most two extra levels of block textures.", Rule.COMPACT),
+    DISTANCE("distance", "Short view", "Cap the view and chunk requests at the low preset distance.", Rule.COMPACT),
+    SHADERS("shaders", "Pause shaders", "Keep your saved shader pack off until a later launch.", Rule.COMPACT),
+    VORTEX("vortex", "Simpler lighting", "Skip optional submarine lighting effects.", Rule.COMPACT),
+    TITLE("title", "Animated menus", "Use FancyMenu and Drippy instead of the static screens.", Rule.FEATURE),
+    FIRST("firstPerson", "First-person animation", "Use Punchy hand animations instead of the default hands.", Rule.FEATURE),
+    THIRD("thirdPerson", "Third-person animation", "Use Punchy Moves. The Fluid & Foolish pack stays installed.", Rule.FEATURE),
+    IRIS("iris", "Shader support", "Load Iris and both bridges. Turning this off is experimental.", Rule.FEATURE),
+    HORIZONS("horizons", "Distant Horizons", "Load distant terrain support. The in-game switch controls drawing.", Rule.FEATURE),
+    PHYSICS("soundPhysics", "Sound physics", "Simulate echoes and sound through walls.", Rule.FEATURE),
+    RAIN("rain", "Particle Rain", "Draw weather with particle effects.", Rule.FEATURE),
+    PARTICLES("particular", "Particular", "Add small environmental particles.", Rule.FEATURE),
+    EXPLOSIONS("explosions", "Explosion effects", "Draw additional explosion particles. Damage stays the same.", Rule.FEATURE),
+    FOOTSTEPS("footsteps", "Presence Footsteps", "Play surface-specific footsteps.", Rule.FEATURE),
+    AMBIENCE("ambience", "AmbientSounds", "Play extra layers of environmental sound.", Rule.FEATURE),
+    CRITTERS("critters", "Cosy Critters", "Show cosmetic wildlife effects.", Rule.FEATURE),
+    PERCEPTION("perception", "Perception", "Show extra sensory effects.", Rule.FEATURE),
+    SKINS("skins", "3D skin layers", "Draw the outer layer of skins with depth.", Rule.FEATURE),
+    ANIMATIONS("animations", "Better Animations", "Add extra creature animations.", Rule.FEATURE),
+    ITEMS("items", "ItemPhysic Lite", "Animate dropped items. Pickup rules stay the same.", Rule.FEATURE),
+    UI("immersiveUi", "Immersive UI", "Animate inventory interactions.", Rule.FEATURE),
+    TRAINS("trains", "Train perspective", "Move the camera with Create trains.", Rule.FEATURE),
+    LOAD("seamless", "Seamless loading", "Keep the last scene visible during transitions.", Rule.FEATURE);
+
+    enum Rule { SHARED, COLD, COMPACT, FEATURE }
+    enum Choice { AUTO, ON, OFF }
+    final String key, title, hint;
+    final Rule rule;
+    Optimization(String key, String title, String hint, Rule rule) {
+        this.key=key; this.title=title; this.hint=hint; this.rule=rule;
+    }
+
+    enum Gpu { UNKNOWN, LOW, MEDIUM, HIGH, ULTRA }
+    record Machine(long ramMiB, int threads, Gpu gpu) {
+        Machine(long ramMiB,int threads) { this(ramMiB,threads,Gpu.UNKNOWN); }
+        static Gpu readGpu(Path path, long ramMiB) {
+            try {
+                if (!Files.isRegularFile(path,LinkOption.NOFOLLOW_LINKS) || Files.size(path)>64 ||
+                        Files.getLastModifiedTime(path).toMillis()<System.currentTimeMillis()-30L*86400000L)
+                    return Gpu.UNKNOWN;
+                var lines=Files.readAllLines(path);
+                if (lines.size()==2 && ramMiB>0 && Long.toString(ramMiB).equals(lines.getFirst()))
+                    return Gpu.valueOf(lines.getLast());
+            } catch (IOException | IllegalArgumentException ignored) { }
+            return Gpu.UNKNOWN;
+        }
+        static Machine detect() {
+            long ram=MemoryMode.systemMiB();
+            return new Machine(ram, Runtime.getRuntime().availableProcessors(),
+                    readGpu(Target.HOME.resolve(".exilecraft/render-tier"),ram));
+        }
+    }
+    boolean auto(MemoryMode profile, Machine machine) {
+        if (rule==Rule.SHARED) return true;
+        if (rule==Rule.FEATURE) {
+            // Preserve presentation until the live benchmark clears a specific exclusion.
+            if (this==HORIZONS) return profile.resolve(machine.ramMiB)!=MemoryMode.COMPACT;
+            return true;
+        }
+        if (profile.resolve(machine.ramMiB)==MemoryMode.COMPACT) return true;
+        if (profile==MemoryMode.AUTO && machine.gpu==Gpu.LOW &&
+                (this==MIPS || this==DISTANCE || this==VORTEX || this==SHADERS)) return true;
+        // Leave visual detail alone in Standard. Reduce caches on memory- or CPU-limited PCs.
+        return rule==Rule.COLD && ((machine.ramMiB>0 && machine.ramMiB<=12288)
+                || (machine.threads>0 && machine.threads<=4));
+    }
+
+    Optimization requires() {
+        return switch(this) {
+            case PUNCHY, PUNCHY_GEO -> FIRST;
+            case AIR_SCAN -> AMBIENCE;
+            case SKY, SHADERS -> IRIS;
+            case LOCATIONS -> TITLE;
+            default -> null;
+        };
+    }
+
+    /** Store only explicit overrides. Auto is recalculated before every registration. */
+    record Options(Map<Optimization,Choice> overrides) {
+        static final Options AUTO=new Options(Map.of());
+        Options { overrides=Map.copyOf(overrides); }
+        Choice choice(Optimization option) { return overrides.getOrDefault(option,Choice.AUTO); }
+        Options with(Optimization option, Choice value) {
+            var result=new EnumMap<Optimization,Choice>(Optimization.class);
+            result.putAll(overrides);
+            if (value==Choice.AUTO) result.remove(option);
+            else result.put(option,value);
+            return new Options(result);
+        }
+        boolean enabled(Optimization option, MemoryMode profile, Machine machine) {
+            if(option.requires()!=null && !enabled(option.requires(),profile,machine)) return false;
+            return switch (choice(option)) {
+                case AUTO -> option.auto(profile,machine);
+                case ON -> true;
+                case OFF -> false;
+            };
+        }
+        static boolean valid(Path path) {
+            try {
+                if(Files.notExists(path,LinkOption.NOFOLLOW_LINKS)) return true;
+                if(!Files.isRegularFile(path,LinkOption.NOFOLLOW_LINKS) || Files.size(path)>4096) return false;
+                var seen=new HashSet<String>();
+                for(String line:Files.readAllLines(path)) {
+                    if(line.isBlank()) continue;
+                    String[] parts=line.split("=", -1);
+                    if(parts.length!=2 || !seen.add(parts[0]) || !Set.of("on","off").contains(parts[1])
+                            || Arrays.stream(values()).noneMatch(o->o.key.equals(parts[0]))) return false;
+                }
+                return true;
+            } catch(IOException ignored) { return false; }
+        }
+        static Options read(Path path) {
+            try {
+                if (!Files.isRegularFile(path,LinkOption.NOFOLLOW_LINKS) || Files.size(path)>4096) return AUTO;
+                var lines=Files.readAllLines(path);
+                var result=AUTO;
+                for (var o:values()) {
+                    boolean yes=lines.contains(o.key+"=on"), no=lines.contains(o.key+"=off");
+                    if (yes!=no) result=result.with(o,yes ? Choice.ON : Choice.OFF);
+                }
+                return result;
+            } catch (IOException ignored) { return AUTO; }
+        }
+        void save(Path path) throws IOException {
+            if(!valid(path)) throw new IOException("Unknown or conflicting optimization choices. Check "+path);
+            MemoryMode.write(path,Arrays.stream(values()).filter(o->choice(o)!=Choice.AUTO)
+                    .map(o->o.key+(choice(o)==Choice.ON?"=on":"=off")).collect(Collectors.joining("\n")));
+        }
+
+        // Send only deviations from unconfigured game defaults, even when all controls are Auto.
+        Flags resolve(MemoryMode mode, Machine machine) { return resolve(mode,machine,true); }
+        Flags resolve(MemoryMode mode, Machine machine, boolean supported) {
+            var flags=new EnumMap<Optimization,Boolean>(Optimization.class);
+            for (var option:values()) {
+                if (!supported && (option.rule==Rule.FEATURE || option.requires()!=null)) continue;
+                boolean enabled=enabled(option,mode,machine);
+                if (option.rule==Rule.FEATURE && option!=TITLE) continue;
+                boolean baseline=option==TITLE || option.rule==Rule.SHARED || mode.resolve(machine.ramMiB)==MemoryMode.COMPACT;
+                if (enabled!=baseline || option==TEXTURES && choice(option)==Choice.OFF)
+                    flags.put(option,enabled);
+            }
+            return new Flags(flags);
+        }
+    }
+
+    /** A separate signature protects hand-edited profile arguments from future launcher updates. */
+    record Flags(Map<Optimization,Boolean> flags) {
+        static final Flags EMPTY=new Flags(Map.of());
+        static final String MARKER=" -Dexilecraft.tuning=";
+        Flags { flags=Map.copyOf(flags); }
+        String args() {
+            if(flags.isEmpty()) return "";
+            StringBuilder signature=new StringBuilder(MARKER), args=new StringBuilder();
+            for (var o:values()) if(flags.containsKey(o)) {
+                if(signature.length()>MARKER.length()) signature.append(',');
+                boolean value=flags.get(o);
+                signature.append(value?'+':'-').append(o.key);
+                args.append(" -Dexilecraft.optimize.").append(o.key).append('=').append(value);
+            }
+            return signature.append(args).toString();
+        }
+        static Flags parse(String args) {
+            int at=args.indexOf(MARKER);
+            if(at<0) return EMPTY;
+            String raw=args.substring(at+MARKER.length()).split("\\s",2)[0];
+            if(raw.length()>1024) return EMPTY;
+            var tokens=Arrays.asList(raw.split(","));
+            var result=new EnumMap<Optimization,Boolean>(Optimization.class);
+            for(var o:values()) {
+                if(o.rule==Rule.FEATURE && o!=TITLE) continue;
+                if(tokens.contains("+"+o.key)) result.put(o,true);
+                if(tokens.contains("-"+o.key)) result.put(o,false);
+            }
+            return new Flags(result);
+        }
+    }
+}

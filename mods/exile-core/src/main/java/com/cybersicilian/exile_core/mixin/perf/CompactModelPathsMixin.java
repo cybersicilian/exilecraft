@@ -19,6 +19,9 @@ import org.spongepowered.asm.mixin.injection.At;
  */
 @Mixin(PathPackResources.class)
 abstract class CompactModelPathsMixin {
+    @org.spongepowered.asm.mixin.Unique
+    private static final boolean exile$paths = Boolean.parseBoolean(System.getProperty("exilecraft.optimize.modelPaths", "true"));
+
     @ModifyExpressionValue(method = "lambda$listPath$5", require = 0, allow = 1,
             at = @At(value = "INVOKE", target = "Lnet/minecraft/server/packs/resources/IoSupplier;"
                     + "create(Ljava/nio/file/Path;)Lnet/minecraft/server/packs/resources/IoSupplier;"))
@@ -26,7 +29,7 @@ abstract class CompactModelPathsMixin {
             Path root, String namespace, PackResources.ResourceOutput output, Path listed,
             @Local ResourceLocation id) {
         String path = id.getPath();
-        if (!path.startsWith("models/") || !path.endsWith(".json") || !listed.equals(root.resolve(path))) {
+        if (!exile$paths || !path.startsWith("models/") || !path.endsWith(".json") || !listed.equals(root.resolve(path))) {
             return original;
         }
         return () -> Files.newInputStream(root.resolve(path));

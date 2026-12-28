@@ -71,7 +71,7 @@ final class PerfSettings {
     }
 
     static boolean iris() {
-        return ModList.get().isLoaded("iris");
+        return !PerfProfiles.skipShaders() && ModList.get().isLoaded("iris");
     }
 
     static String text(Object v) {

@@ -22,6 +22,10 @@ neoForge {
 
 // The service layer starts before mods load. Bundle the same public lines under this jar's own path.
 tasks.named('processResources') {
+    from(rootProject.file('pack/config/fancymenu/assets/exilecraft_logo.png')) {
+        into 'exile_earlywindow'
+    }
+
     from(rootProject.file('mods/exile-core/src/main/resources/assets/exile_core/lore/loading_discoveries.txt')) {
         into 'exile_earlywindow'
     }

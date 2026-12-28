@@ -56,10 +56,11 @@ final class CrackSteps {
     }
 
     /** One owned texture per requested level. Never replace a pack asset or release another owner's registration. */
+    private static final boolean LAZY = Boolean.parseBoolean(System.getProperty("exilecraft.optimize.damageSheets", "true"));
     private record Sheet(ResourceLocation id, DynamicTexture texture) {}
     private static final class Levels {
         final Sheet[] sheets = new Sheet[LEVELS + 1];
-        boolean unreadable;
+        boolean unreadable, prepared;
     }
 
     static @Nullable RenderType type(ResourceLocation map, int k) {
@@ -72,6 +73,16 @@ final class CrackSteps {
      * even a one-step boss needs neither a retained source image nor seven unused textures. */
     static @Nullable ResourceLocation sheet(ResourceLocation map, int k, ResourceProvider resources, TextureManager textures) {
         Levels levels = SHEETS.computeIfAbsent(map, ignored -> new Levels());
+        if (!LAZY && !levels.prepared) {
+            levels.prepared = true;
+            for (int step = 1; step <= LEVELS; step++)
+                if (step != k) load(map, step, resources, textures, levels);
+        }
+        return load(map, k, resources, textures, levels);
+    }
+
+    private static @Nullable ResourceLocation load(ResourceLocation map, int k, ResourceProvider resources,
+            TextureManager textures, Levels levels) {
         Sheet cached = levels.sheets[k];
         if (cached != null) return textures.getTexture(cached.id, null) == cached.texture ? cached.id : null;
         if (levels.unreadable) return null;

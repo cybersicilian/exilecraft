@@ -12,7 +12,7 @@ import java.util.Map;
 import java.util.Random;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.renderer.texture.DynamicTexture;
+import com.cybersicilian.exile_core.client.perf.GeneratedTexture;
 import net.minecraft.resources.ResourceLocation;
 
 /**
@@ -85,7 +85,7 @@ public final class SchemeSheet {
             if (rose != null && size >= 4 * rose.getWidth()) stamp(img, rose, 4, 4);   // a Ledger chart has no room for it
         }
         ResourceLocation tex = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, BASE + radius + "_" + clear + "_" + inner);
-        Minecraft.getInstance().getTextureManager().register(tex, new DynamicTexture(img));
+        Minecraft.getInstance().getTextureManager().register(tex, GeneratedTexture.create(img));
         return tex;
     }
 

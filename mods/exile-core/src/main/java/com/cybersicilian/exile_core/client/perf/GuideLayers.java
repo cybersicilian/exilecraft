@@ -51,6 +51,8 @@ public final class GuideLayers implements PreparableReloadListener {
     }
 
     private static Snapshot inspect(ResourceManager resources) {
+        if (!Boolean.parseBoolean(System.getProperty("exilecraft.optimize.guideLayers", "true")))
+            return new Snapshot(Map.of());
         var aliases = new HashMap<ResourceLocation, ResourceLocation>();
         for (String suffix : new String[]{"_base.png", "_layer_1.png", "_layer_2.png"}) {
             byte[] reference = null;

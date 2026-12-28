@@ -32,6 +32,7 @@ json.dump(dict(required=True, minVersion=config["minVersion"], package=config["p
 PYTHON
 # Compile production code and tests against the real client classes.
 javac -J-XX:ActiveProcessorCount=2 -proc:none --release 21 -sourcepath '' -cp "$cp" -d "$out" \
+    "$core"/client/perf/LayerCache.java tools/perf/CheckLayerCache.java \
     "$core"/client/perf/GuideLayers.java "$core"/mixin/perf/GuideLayerMixin.java "$front"/CrackSteps.java \
     tools/perf/frames/OfflineMixin.java tools/perf/reloads/*.java
 # Only replace the OpenGL upload and the missing-texture singleton that needs a live Minecraft.
@@ -60,7 +61,11 @@ public final class MissingTextureAtlasSprite {
 JAVA
 javac -proc:none --release 21 -sourcepath '' -cp "$cp" -d "$out" "$out"/{DynamicTexture,MissingTextureAtlasSprite}.java
 cd "$out"
+java -ea -XX:ActiveProcessorCount=2 -Xmx512m -cp "$out:$cp" CheckLayerCache
 for compact in false true; do
     java -ea -XX:ActiveProcessorCount=2 -Xmx512m -Dexilecraft.compact="$compact" -cp "$out:$cp" \
         CheckTextureReloads "$game"/mods/neovitae-*.jar "$game"/mods/exile_frontier.jar
 done
+java -ea -XX:ActiveProcessorCount=2 -Xmx512m -Dexilecraft.optimize.damageSheets=false \
+    -Dexilecraft.optimize.guideLayers=false -cp "$out:$cp" \
+    CheckTextureReloads "$game"/mods/neovitae-*.jar "$game"/mods/exile_frontier.jar

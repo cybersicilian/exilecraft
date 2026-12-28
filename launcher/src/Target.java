@@ -11,18 +11,29 @@ import java.util.function.BooleanSupplier;
 import static exile.Release.*;
 import static java.nio.file.StandardCopyOption.*;
 
-record Target(Path root, Path profiles, BooleanSupplier busy, MemoryMode memory, int heapGiB) {
+record Target(Path root, Path profiles, BooleanSupplier busy, MemoryMode memory, int heapGiB,
+              Optimization.Options options) {
+    static final String TUNING="META-INF/exilecraft/optimizations-v1";
+    Target(Path root, Path profiles, BooleanSupplier busy, MemoryMode memory, int heapGiB) {
+        this(root,profiles,busy,memory,heapGiB,Optimization.Options.AUTO);
+    }
+    Target withOptions(Optimization.Options value) { return new Target(root,profiles,busy,memory,heapGiB,value); }
     Target(Path root, Path profiles, BooleanSupplier busy, MemoryMode mode) { this(root,profiles,busy,mode,0); }
-    Target withHeap(int gib) { return new Target(root,profiles,busy,memory,gib); }
+    Target withHeap(int gib) { return new Target(root,profiles,busy,memory,gib,options); }
     private HeapLimit limit(Path game) {
+        return limit(game,Optimization.Machine.detect());
+    }
+    private HeapLimit limit(Path game, Optimization.Machine hardware) {
         var preset=memory.forGame(game);
-        return new HeapLimit(preset,preset==memory.effective()?heapGiB:0);
+        var flags=MemoryMode.supports(game,TUNING)
+                ? options.resolve(memory,hardware,MemoryMode.supports(game,ClientFeatures.SUPPORT)) : Optimization.Flags.EMPTY;
+        return new HeapLimit(preset,preset==memory.effective()?heapGiB:0,flags);
     }
     private static final BooleanSupplier RUNNING = Target::running;
 
     Target(Path root, Path profiles) { this(root, profiles, RUNNING); }
     Target(Path root, Path profiles, BooleanSupplier busy) { this(root, profiles, busy, MemoryMode.AUTO); }
-    Target withMemory(MemoryMode requested) { return new Target(root, profiles, busy, requested,heapGiB); }
+    Target withMemory(MemoryMode requested) { return new Target(root, profiles, busy, requested,heapGiB,options); }
 
     static final String MC = "1.21.1", NEO = "21.1.267", LOADER = "neoforge-" + NEO;
     static final String INSTALLER_HASH = "25bbe66e82205abeccdfd23bdac61e6a8e9ff1333885f3c9f31d392a5ec97e60";
@@ -178,7 +189,7 @@ record Target(Path root, Path profiles, BooleanSupplier busy, MemoryMode memory,
     }
 
     enum Registration {
-        MANAGED(""), CUSTOM("Custom Java settings kept"), LEGACY("This version uses Standard memory"),
+        MANAGED(""), NO_REPORT("Settings applied, report unavailable"), CUSTOM("Custom Java settings kept"), LEGACY("This version uses Standard memory"),
         UNDETECTED("RAM unavailable, previous settings kept");
         final String notice;
         Registration(String notice) { this.notice = notice; }
@@ -189,8 +200,23 @@ record Target(Path root, Path profiles, BooleanSupplier busy, MemoryMode memory,
     }
 
     Registration register(Path game, String id, String title, Instances.Installed source) throws IOException {
-        var preset = limit(game);
+        var hardware=Optimization.Machine.detect();
+        var preset = limit(game,hardware);
         if (memory.unknown() && heapGiB==0) return registerSettings(game,id,title,source,preset);
+        if (MemoryMode.supports(game,TUNING) && MemoryMode.supports(game,ClientFeatures.SUPPORT)) {
+            requireClosed();
+            var plan=new ClientFeatures.Plan(memory,hardware,options);
+            Path receipt=game.resolveSibling(".exilecraft-optimizations.json");
+            // Invalidate a previous measurement before attempting a new profile.
+            MemoryMode.write(receipt,JSON.toJson(plan.manifest(preset,false)));
+            var outcome=ClientFeatures.catalog().configure(this,game,plan,
+                    ()->registerSettings(game,id,title,source,preset));
+            if(outcome==Registration.MANAGED) {
+                try { MemoryMode.write(receipt,JSON.toJson(plan.manifest(preset,true,game))); }
+                catch(IOException unavailable) { return Registration.NO_REPORT; }
+            }
+            return outcome;
+        }
         return CompactMod.pinned().configure(this,game,preset.mode()==MemoryMode.COMPACT,
                 ()->registerSettings(game,id,title,source,preset));
     }

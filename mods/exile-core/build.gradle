@@ -514,6 +514,12 @@ var simModuleResource = tasks.register('simModuleResource', Sync) {
     into layout.buildDirectory.dir('generated/simModule/exile_core/sim')
 }
 sourceSets.main.resources.srcDir(layout.buildDirectory.dir('generated/simModule'))
+tasks.named('processResources') {
+    from(rootProject.file('pack/config/fancymenu/assets/exilecraft_logo.png')) {
+        into 'assets/exile_core/textures/gui/title'
+    }
+}
+
 tasks.named('processResources') { dependsOn simModuleResource }
 
 // Modlab installs dist/<mod_id>.jar (a stable name) into the instance's mods folder.

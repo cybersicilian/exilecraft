@@ -52,6 +52,7 @@ public final class CompactArchives implements IDependencyLocator {
         // The service jar can also be present on a server. Only use the pinned production
         // client loader, regardless of graphics profile. FML sets both fields before scanning.
         if (FMLLoader.getDist() != Dist.CLIENT || !FMLLoader.isProduction()
+                || !Boolean.parseBoolean(System.getProperty("exilecraft.optimize.archives", "true"))
                 || Boolean.getBoolean("exilecraft.keepNestedArchives")) return;
         // Bound the plan even with extra mods. Small dependencies discovered early
         // must never crowd out the large archives that dominate retained heap.

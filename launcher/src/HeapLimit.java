@@ -4,7 +4,8 @@ import java.util.List;
 import java.util.regex.Pattern;
 
 /** Heap size is independent of the renderer. Zero means use the selected profile's default. */
-record HeapLimit(MemoryMode mode, int gib) {
+record HeapLimit(MemoryMode mode, int gib, Optimization.Flags tuning) {
+    HeapLimit(MemoryMode mode,int gib) { this(mode,gib,Optimization.Flags.EMPTY); }
     static final int MIN=4, MAX=32;
     private static final String MARKER=" -Dexilecraft.heapGiB=";
     HeapLimit {
@@ -14,7 +15,7 @@ record HeapLimit(MemoryMode mode, int gib) {
         return physicalMiB<=0 ? 8 : (int)Math.clamp(physicalMiB/1024 - 2,MIN,MAX);
     }
     int size() { return gib==0 ? mode.maxMiB()/1024 : gib; }
-    String jvm() { return mode.jvm() + (gib==0 ? "" : MARKER+gib); }
+    String jvm() { return mode.jvm() + (gib==0 ? "" : MARKER+gib) + tuning.args(); }
     String official() { return "-Xmx"+size()+"G "+jvm(); }
     String prismSettings() {
         return "OverrideMemory=true\nMinMemAlloc=" + mode.minMiB() + "\nMaxMemAlloc=" + size()*1024
@@ -25,12 +26,13 @@ record HeapLimit(MemoryMode mode, int gib) {
         int n=0;
         int index=value.indexOf(MARKER);
         if(index>=0) {
-            String raw=value.substring(index+MARKER.length()).lines().findFirst().orElse("");
+            String raw=value.substring(index+MARKER.length()).split("\\s",2)[0];
             if(!raw.matches("[0-9]{1,2}")) return List.of();
             n=Integer.parseInt(raw);
             if(n<MIN || n>MAX) return List.of();
         }
-        return List.of(new HeapLimit(MemoryMode.COMPACT,n),new HeapLimit(MemoryMode.STANDARD,n));
+        var tuning=Optimization.Flags.parse(value);
+        return List.of(new HeapLimit(MemoryMode.COMPACT,n,tuning),new HeapLimit(MemoryMode.STANDARD,n,tuning));
     }
     static boolean generated(String args) {
         return args!=null && candidates(args).stream().anyMatch(candidate->candidate.official().equals(args));

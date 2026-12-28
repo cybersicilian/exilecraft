@@ -49,6 +49,7 @@ final class ExileScene {
     private final Text text;
     private final String pack = PackLabel.load(FMLPaths.GAMEDIR.get());
     private final String versions;
+    private static final boolean ANIMATED = Boolean.parseBoolean(System.getProperty("exilecraft.optimize.title", "true"));
     private final LogoAnimation logo;
     private Texture backdrop;
     private Texture atlas;
@@ -73,7 +74,7 @@ final class ExileScene {
 
     /** The era showing now: the bars and the memory gauge borrow its colours. */
     private LogoAnimation.Era era() {
-        return logo.eraOf(logo.frameNow());
+        return logo.eraOf(ANIMATED ? logo.frameNow() : 0);
     }
 
     // The backdrop and the logo. Their textures load on the first frame, when GL's context is current.
@@ -84,7 +85,7 @@ final class ExileScene {
         try {
             if (backdrop == null) {
                 backdrop = Texture.load("exile_earlywindow/backdrop.png", 12);
-                atlas = Texture.load("exile_earlywindow/logo_atlas.png", 13);
+                atlas = Texture.load(ANIMATED ? "exile_earlywindow/logo_atlas.png" : "exile_earlywindow/exilecraft_logo.png", 13);
             }
         } catch (RuntimeException e) {
             broken = true; // the bars and footer still draw, over black
@@ -96,9 +97,8 @@ final class ExileScene {
         Quads.image(bb, 0, 0, ctx.scaledWidth(), ctx.scaledHeight(), 0f, 0f, 1f, 1f, fade.alpha());
         bb.draw();
 
-        int frame = logo.frameNow();
-        float[] uv = logo.cell(frame, atlas.width, atlas.height);
-        float h = LOGO_W * (float) logo.frameHeight / logo.frameWidth;
+        float[] uv = ANIMATED ? logo.cell(logo.frameNow(), atlas.width, atlas.height) : new float[]{0f, 0f, 1f, 1f};
+        float h = LOGO_W * (ANIMATED ? (float) logo.frameHeight / logo.frameWidth : (float) atlas.height / atlas.width);
         float x0 = (ctx.width() - LOGO_W) / 2f;
         atlas.bind();
         Quads.textured(bb, ctx, atlas.unit);

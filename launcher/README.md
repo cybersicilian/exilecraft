@@ -2,6 +2,8 @@
 
 [GTNH's installation guide](https://wiki.gtnewhorizons.com/wiki/Installing_and_Migrating#Updating) recommends Prism and migrating to a fresh instance. Exilecraft automates that workflow for Prism and the official Minecraft Java launcher. Keep the private pack and its forks within the group.
 
+See [hardware Auto and individual optimizations](../docs/launcher-optimizations.md) for .8 settings, diagnostics and offline checks.
+
 ## Launcher access
 
 Use the group's download page. **Windows x64** users can keep Exilecraft-Windows.exe anywhere and double-click it. On a **Mac**, choose Apple silicon for an M-series chip or Intel for an Intel processor. Check About This Mac if unsure. Unzip, drag Exilecraft.app to Applications and open it. The launcher includes its own Java 21 runtime on both platforms. These builds lack verified publisher signatures, so the OS may block first launch. Only open a trusted copy.

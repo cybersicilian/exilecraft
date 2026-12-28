@@ -35,9 +35,11 @@ public final class Launcher {
     private final JLabel version = label("Minecraft " + Target.MC + "  ·  NeoForge " + Target.NEO, SMALL, GOLD);
     private final JComboBox<MemoryMode> memory = new JComboBox<>(MemoryMode.values());
     private HeapSlider heap;
+    private Optimization.Options options;
+    private final JButton tune = button("Optimizations…",false);
     final JPanel pane = new Landscape();
     private final JProgressBar progress = new JProgressBar();
-    private final List<JComponent> controls = List.of(targets, builds, memory, source, update, play, check, pick, locate, folder, carry, old, channels, mark, revert);
+    private final List<JComponent> controls = List.of(targets, builds, memory, tune, source, update, play, check, pick, locate, folder, carry, old, channels, mark, revert);
     private final Reports diagnostics;
     private Release release;
     private Path custom;
@@ -55,6 +57,14 @@ public final class Launcher {
         memory.getAccessibleContext().setAccessibleName("Computer memory profile");
         memory.setToolTipText("Select a rendering profile. The RAM slider sets the Java heap separately.");
         heap=new HeapSlider(pref.resolveSibling("heap-gib"),mode(),MemoryMode.systemMiB(),this::message);
+        var tuning=pref.resolveSibling("optimizations");
+        options=Optimization.Options.read(tuning);
+        if(!Optimization.Options.valid(tuning)) tune.setText("⚠ Optimizations…");
+        tune.setToolTipText("Automatic hardware choices and individual overrides for the next launch");
+        tune.addActionListener(e->OptimizationPanel.open(pane,mode(),options,tuning,next->{
+            options=next;
+            message("Optimizations saved · applies on next supported launch");
+        }));
         memory.addActionListener(e -> {
             var choice=mode();
             heap.profile(choice);
@@ -97,7 +107,7 @@ public final class Launcher {
         var settings=new JPanel(new BorderLayout(0,9));
         settings.setOpaque(false);
         settings.add(selection,BorderLayout.CENTER);
-        settings.add(heap,BorderLayout.SOUTH);
+        settings.add(band(heap,tune),BorderLayout.SOUTH);
         panel.add(settings,BorderLayout.CENTER);
         var foot = new JPanel(new BorderLayout(0,6));
         foot.setOpaque(false);
@@ -294,7 +304,7 @@ public final class Launcher {
     private MemoryMode mode() { return (MemoryMode) memory.getSelectedItem(); }
     private Target target() {
         var t=(Target) targets.getSelectedItem();
-        return t==null ? null : t.withMemory(mode()).withHeap(heap.selection());
+        return t==null ? null : t.withMemory(mode()).withHeap(heap.selection()).withOptions(options);
     }
     private Installed selected() { return (Installed) builds.getSelectedItem(); }
     private Path origin() { return custom != null ? custom : selected() == null || selected().archived() ? null : selected().game(); }

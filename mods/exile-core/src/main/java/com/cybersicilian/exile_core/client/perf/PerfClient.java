@@ -81,7 +81,7 @@ public final class PerfClient {
     public static boolean compact() { return PerfProfiles.compact(); }
 
     public static Component compactHelp() {
-        return Component.translatable("exile_core.graphics.compact_help", PerfProfiles.get().compactProfile().renderDistance());
+        return Component.translatable("exile_core.graphics.compact_help");
     }
 
     /** The choice shown in Video Settings. */
@@ -91,7 +91,7 @@ public final class PerfClient {
     }
 
     /** Whether shader packs can be chosen (Iris is loaded). */
-    public static boolean hasShaders() { return !PerfProfiles.compact() && PerfSettings.iris(); }
+    public static boolean hasShaders() { return PerfSettings.iris(); }
 
     /**
      * Sodium's video settings as Ledger leaves, one per {@link VideoTopic} (Quality, Effects, Culling, Performance,
@@ -146,16 +146,41 @@ public final class PerfClient {
     private static void startup() {
         if (started) return;
         started = true;
+        lastHardware = HardwareProbe.read();
+        saveRendererTier(lastHardware);
         if (compact()) {
-            ExileCore.LOGGER.info("Graphics: compact multiplayer on {}", HardwareProbe.read().describe());
+            ExileCore.LOGGER.info("Graphics: compact multiplayer on {}", lastHardware.describe());
             return;
         }
         state = PerfState.load();
-        lastHardware = HardwareProbe.read();
         if (state == null || (state.auto() && !state.fingerprint().equals(HardwareProbe.fingerprint(lastHardware)))) {
             detectAndApply();
         } else {
             ExileCore.LOGGER.info("Graphics: {} {} on {}", state.auto() ? "Auto," : "fixed", state.tier().id(), lastHardware.describe());
+        }
+    }
+
+    // Only the running game's GL context knows the active renderer. Remember a coarse tier,
+    // never a renderer string, account or device identifier. Unknown and stale hints are ignored.
+    private static void saveRendererTier(Hardware hw) {
+        if (hw.totalRamMb() <= 0) return;
+        try {
+            var dir = java.nio.file.Path.of(System.getProperty("user.home"), ".exilecraft");
+            if (!java.nio.file.Files.isDirectory(dir, java.nio.file.LinkOption.NOFOLLOW_LINKS)) return;
+            var rules = PerfProfiles.get().detection();
+            String gpu = hw.renderer().toLowerCase(Locale.ROOT);
+            var tier = rules.gpus().stream().filter(r -> java.util.regex.Pattern.compile(r.pattern()).matcher(gpu).find())
+                    .map(Detection.GpuRule::tier).map(Enum::name).findFirst().orElse("UNKNOWN");
+            var temp = java.nio.file.Files.createTempFile(dir, "render-tier-", ".tmp");
+            try {
+                java.nio.file.Files.writeString(temp, hw.totalRamMb() + "\n" + tier);
+                java.nio.file.Files.move(temp, dir.resolve("render-tier"), java.nio.file.StandardCopyOption.ATOMIC_MOVE,
+                        java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            } finally {
+                java.nio.file.Files.deleteIfExists(temp);
+            }
+        } catch (java.io.IOException | RuntimeException ignored) {
+            // An unavailable launcher preference must never prevent a client from starting.
         }
     }
 
