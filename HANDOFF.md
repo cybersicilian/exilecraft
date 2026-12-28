@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 06:36 MST, by me: Fixed #3745 ledger variant lookup by stable ID and guarded missing selections; added standalone regression coverage. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 06:40 MST, by codex-mcp-client: Silver Tongue cancels Notorious for standing (#3749). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -74,7 +74,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{earlywindow, compat, core, frontier, legends, tinkers, wilderness} together. Exclude native diagnostics from timings. Five [native rendering](docs/native-rendering.md) hooks passed offline. Check both clients live. Verify [states and physics](docs/memory-budget.md), [shape sharing](docs/memory-budget.md#block-shape-caches), [text](docs/shared-text.md), [model files](docs/model-files.md), [archives](docs/compact-archives.md), [tints](docs/compact-memory.md), [Punchy and meshes](docs/mesh-memory.md), HUD, frames, uploads, scanner logout, overrides, F3+T, shaders, [ship smoke](docs/performance.md#sable-particle-contacts), Ichor and NeoVitae.
 
-**2026-12-27 · [Creation balance](docs/characters.md#boons-and-flaws) · [#3749](https://github.com/cybersicilian/exilecraft/issues/3749)** · 91 tests, javac and 204,951 race/flaw/immunity cases passed. Run [176 choices and 12 pairings](docs/creation-playtests.md) and three GameTests on matching builds.
+**2026-12-28 · [Creation balance](docs/characters.md#boons-and-flaws) · [#3749](https://github.com/cybersicilian/exilecraft/issues/3749)** · Silver Tongue and Notorious cancel for standing. Run [paired trials](docs/creation-playtests.md) and three GameTests on matching builds.
 
 **2026-12-27 · Appearance [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · 16 tests passed. Offline validation 882 → 50 B, shapes 316 → 52 B. See tools/perf/{CheckAppearanceValidation,CheckLookAround}.java. Test creation and clothes in both clients.
 
@@ -382,6 +382,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-28 03:08 MST** · codex-mcp-client · `h-a7d79e` — Integrated .8 native rendering changes and checked both Compact GPU paths (#3709, ad2599912f). **Next:** Verify the packaged client, reloads, actual block and trim atlases, ship and armor visuals, and two living visits per profile on 8 GB Windows.
 - **2026-12-28 01:33 MST** · codex-mcp-client · `h-5bcc80` — Landed b93ff0ff4c for #3709 on main. **Next:** h-d65612 and h-50ed83 own combined release and recorder.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-28 06:40 MST** · codex-mcp-client · `h-43afe2` — Silver Tongue cancels Notorious for standing (#3749). **Next:** Check the paired town trial in #3749.
 - **2026-12-28 01:32 MST** · me · `h-ee59d9` — Prevent partial ammo slot writes from consuming entire refill stacks (#3741); coverage added but not compiled. **Next:** Compile and run full-pack disposable-world conservation tests for arrows and rounds, including hand action, plain source, slot settings and relog; do not recommend larger refills until verified.
 <!-- /composite:deltas -->
 

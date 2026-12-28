@@ -158,7 +158,7 @@
     {
       "id": "silver_tongue",
       "name": "Silver Tongue",
-      "text": "Gain 20 town standing, capped at half a kin penalty. If Notorious, lose 10 instead. Crouch with paper or a book and quill to spot townsfolk within 24 blocks."
+      "text": "Gain 20 town standing, capped at half a kin penalty. With Notorious, both standing effects cancel. Crouch with paper or a book and quill to spot townsfolk within 24 blocks."
     },
     {
       "id": "quick_draw",

@@ -6,18 +6,20 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.Test;
 
 class TraitBalanceTest {
-    @Test void silverHelpsButDoesNotClearANotoriousName() {
+    @Test void opposingTraitsCancelAtEveryStartingStanding() {
         assertEquals(0, TraitBalance.townStanding(0, false, false));
         assertEquals(20, TraitBalance.townStanding(0, true, false));
         assertEquals(-20, TraitBalance.townStanding(0, false, true));
-        assertEquals(-10, TraitBalance.townStanding(0, true, true));
+        for (int base = -100; base <= 100; base++) {
+            assertEquals(base, TraitBalance.townStanding(base, true, true));
+        }
     }
 
-    @Test void speechCannotEraseKinPenaltiesOrMakeNotorietyFree() {
+    @Test void silverAloneStillRespectsKinPenalties() {
         for (int base : new int[]{-20, -30, -50, -60}) {
             int silver = TraitBalance.townStanding(base, true, false);
             assertTrue(silver > base && silver < 0);
-            assertTrue(TraitBalance.townStanding(base, true, true) < base);
+            assertEquals(base - 20, TraitBalance.townStanding(base, false, true));
         }
     }
 

@@ -241,7 +241,7 @@
         {"id": "minecraft:brush", "count": 1},
         {"id": "minecraft:spyglass", "count": 1}],
       "boon": "diver",
-      "flaw": "notorious", "flaw_text": "Notorious. Lose 20 town standing, or 10 with Silver Tongue."
+      "flaw": "notorious", "flaw_text": "Notorious. Lose 20 town standing. Silver Tongue cancels this penalty."
     },
     {
       "id": "skin_changer", "name": "Skin-changer", "group": "adventurer", "head_start": ["disguise", "hunting"],
@@ -250,7 +250,7 @@
         {"id": "tconstruct:husk_head", "count": 1},
         {"id": "exile_core:raw_hide", "count": 4}],
       "boon": "beast_friend",
-      "flaw": "notorious", "flaw_text": "Notorious. Lose 20 town standing, or 10 with Silver Tongue."
+      "flaw": "notorious", "flaw_text": "Notorious. Lose 20 town standing. Silver Tongue cancels this penalty."
     },
     {
       "id": "unremembered", "name": "Unremembered", "group": "adventurer", "head_start": [],
@@ -322,7 +322,7 @@
         {"id": "exile_core:lockpick", "count": 3},
         {"id": "tconstruct:dagger", "count": 1, "materials": ["tconstruct:flint"]}],
       "boon": "cats_feet",
-      "flaw": "notorious", "flaw_text": "Notorious. Lose 20 town standing, or 10 with Silver Tongue."
+      "flaw": "notorious", "flaw_text": "Notorious. Lose 20 town standing. Silver Tongue cancels this penalty."
     },
     {
       "id": "smuggler", "name": "Smuggler", "group": "rogue", "head_start": ["smuggling", "helm"],

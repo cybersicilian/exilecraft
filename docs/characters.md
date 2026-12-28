@@ -661,7 +661,8 @@ separately and never spend or grant optional points. The player can still choose
 choose a route, ration, weapon or moment to rest.
 
 - Start with the species' standing. Silver Tongue grants up to 20, capped at half of any kin penalty.
-  With Notorious the pair instead costs 10 on top of the species' standing. Fair Speech applies last.
+  Silver Tongue and Notorious cancel each other before the kin cap applies. You keep the species'
+  standing and can still spot townsfolk. Fair Speech applies last.
 - Knitting, Idle Mending and sun dances share a limit of half a heart every two seconds per player.
   Revenari can save half their normal kill heal for Idle Mending, up to 1½ hearts. Only actual healing
   spends the reserve. A dance, bed or an ally cannot refill it. A trial reset still restores the body.
@@ -729,7 +730,7 @@ Boons are the feats table (`exile/feats/feats.json`); what each does is `exile/c
 | Stingproof | Bee stings never hurt you, and smoke never gives you lung sickness. | Beekeeper |
 | Cat's Feet | Falls of up to 10 blocks never hurt you. | Burglar |
 | Wader | Water doesn't slow you down. | Smuggler |
-| Silver Tongue | Gain 20 town standing, capped at half a kin penalty. If Notorious, lose 10 instead. Crouch with paper or a book and quill to spot townsfolk within 24 blocks. | Con artist |
+| Silver Tongue | Gain 20 town standing, capped at half a kin penalty. With Notorious, both standing effects cancel. Crouch with paper or a book and quill to spot townsfolk within 24 blocks. | Con artist |
 | Quick Draw | Every 6 seconds, double a swing against a non-boss mob targeting someone else or nobody. Add fist bonuses afterward. | Highwayman |
 | Hard-headed | Ignore falling blocks, anvils and dripstone. Hit a common monster while falling to launch it back every 10 seconds. | Stuntman |
 | Always Room | You can eat when you're full. | Gourmand |
@@ -762,7 +763,7 @@ and a restorative flask still cures it outright.
 | Sickly | Untreated wounds get infected twice as fast. Food poisoning lasts twice as long. | Wrought, Graven | Sexton, Ratcatcher |
 | Nearsighted | You can't see past 48 blocks, except through a spyglass. | nobody | Field engineer, Layabout |
 | Picky eater | You won't eat the same food twice in a row. | Barrowkin | Homesteader, Gourmand |
-| Notorious | Lose 20 town standing, or 10 with Silver Tongue. | nobody | Relic hunter, Skin-changer, Burglar |
+| Notorious | Lose 20 town standing. Silver Tongue cancels this penalty. | nobody | Relic hunter, Skin-changer, Burglar |
 | Heavy-footed | Foes notice you from 50% farther away, or about 28% farther if you are a Kobold. Stock Still only halves their range. | Capran | Blood-oathed, Stockman, Highwayman |
 | Rootless | A bed brings you back once per sleep. Stamina refills at half speed while moving under cover. | nobody | Drifter, Caravan guard |
 | Powder-deaf | You can't hear foes more than 8 blocks away. | nobody | Gunhand, Garrison artificer |

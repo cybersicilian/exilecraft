@@ -5,10 +5,9 @@ public final class TraitBalance {
     private TraitBalance() {}
 
     public static int townStanding(int base, boolean silver, boolean notorious) {
-        int standing = base - (notorious ? 20 : 0);
-        if (!silver) return standing;
-        if (notorious) return standing + 10;
-        return standing + (standing < 0 ? Math.min(20, -standing / 2) : 20);
+        if (silver == notorious) return base;
+        if (notorious) return base - 20;
+        return base + (base < 0 ? Math.min(20, -base / 2) : 20);
     }
 
     /** Drinking magic already halves the incoming hit. The ward then stops a quarter of the rest. */
