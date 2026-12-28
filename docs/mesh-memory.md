@@ -278,3 +278,42 @@ The launcher furniture option gates both hooks. To isolate either change, set
 The combined build needs the pinned compile-only Decocraft dependency. Before changing
 requirements check animations, placement, hit boxes, lighting, first draws, shaders, pack
 overrides, two reloads and rejoining. Record process bytes and frame stalls on both profiles.
+
+### Cold vertex layout
+
+This comparison starts from the **already compressed** .8 source at `4b9d2a615`.
+The earlier heap table above predates this layout. The new buffer stores one normal
+per quad and groups corresponding positions and UVs for LZ4. It only omits repeated
+normals, opaque white color and zero packed light after verifying every vertex.
+A single exception keeps the entire original list. The temporary buffer uses native
+byte order and stays inside one JVM. Each face needs 85 bytes of scratch instead of 129.
+The live objects, first-access lock, size thresholds and controls stay the same.
+
+Run `~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-furniture.sh "$GAME" --quads`
+for the 140 MiB streaming check. It weaves the installed 3.0.11 classes and compares
+paired bakes, switching only the quad hook. All 964,046 faces across 3,527 variants
+matched in order, including sprite identity, raw vertex words, tint, direction, shade
+and ambient occlusion. The fixture also tests concurrent first reads, mutable output,
+separate loads, nonstandard words and both size boundaries.
+
+In two fresh single-processor Java 21 Serial GC replays, the old and new helpers
+packed the same original lists directly. The order alternated by variant and flipped
+between runs. Each run warmed both helpers on the first 70 entries. The atlas was
+simulated, with one unrotated bake per catalog entry. The timers cover calling-thread
+CPU through the first element read of each unopened list, excluding comparison work.
+
+| All 3,293 eligible lists, 749,818 quads | Previous | New |
+|---|---:|---:|
+| Sum of compressed payloads, bytes | 36,325,643 | 19,936,883 |
+| Total pack CPU, ms | 547 / 490 | 305 / 263 |
+| Total first-open CPU, ms | 216 / 189 | 121 / 108 |
+| First-open p95, µs | 202 / 170 | 109 / 98 |
+| First-open p99, µs | 368 / 287 | 211 / 175 |
+| Cumulative thread allocation on open, bytes | 232,072,016 | 199,080,480 |
+
+No eligible list grew in this fixture. A simpler transpose of all 32 words used
+20,933,519 bytes but increased first-open CPU in both runs, so we discarded it.
+The 15.63 MiB payload difference assumes every eligible list is resident and unopened.
+It vanishes as lists open. Allocation totals count transient work and cannot be
+added to retained memory. Neither replay measures process footprint or FPS. Repeat
+the client checks above with the renderer mixins active after #3750 clearance.

@@ -30,7 +30,7 @@ for name in names:
 json.dump(dict(required=True, minVersion=config["minVersion"], package=config["package"],
                compatibilityLevel=config["compatibilityLevel"], mixins=names), sys.stdout)
 PYTHON
-javac -J-XX:ActiveProcessorCount=1 -J-XX:TieredStopAtLevel=1 -proc:none --release 21 -sourcepath '' -cp "$cp" -d "$out" \
+javac -J-Xmx165m -J-XX:ActiveProcessorCount=1 -J-XX:TieredStopAtLevel=1 -proc:none --release 21 -sourcepath '' -cp "$cp" -d "$out" \
     "$core"/client/{optional/DecoFaces,perf/DecoModelFields,perf/PackedQuads}.java \
     "$core"/mixin/compat/decocraft/*.java tools/perf/frames/OfflineMixin.java
 # Only the texture atlas is simulated. Keep the stub out of the production compile and game.
@@ -46,8 +46,15 @@ public final class TextureAtlasSprite {
     public float getV(float f) { return v + f / 64; }
 }
 JAVA
-javac -J-XX:ActiveProcessorCount=1 -J-XX:TieredStopAtLevel=1 -proc:none --release 21 -sourcepath '' -cp "$out:$cp" -d "$out" \
+javac -J-Xmx165m -J-XX:ActiveProcessorCount=1 -J-XX:TieredStopAtLevel=1 -proc:none --release 21 -sourcepath '' -cp "$out:$cp" -d "$out" \
     "$out/TextureAtlasSprite.java" tools/perf/CheckFurniture.java
+if [[ ${2:-} == --quads ]]; then
+    cd "$out"
+    jvm=(java -ea -XX:ActiveProcessorCount=1 -XX:+UseSerialGC -Xmx140m -cp "$out/woven:$out:$cp")
+    "${jvm[@]}" CheckFurniture weave
+    "${jvm[@]}" CheckFurniture quads "$game"/mods/decocraft-3.0.11-*.jar
+    exit 0
+fi
 javac -J-XX:ActiveProcessorCount=1 -J-XX:TieredStopAtLevel=1 -proc:none --release 21 -sourcepath '' -cp "$cp" \
     "$core"/compat/{DeferredScreens,StateTraitLayout}.java \
     -d "$out/options" "$core"/mixin/compat/CompatMixinPlugin.java tools/perf/options/*.java

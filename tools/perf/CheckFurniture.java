@@ -198,6 +198,7 @@ public final class CheckFurniture {
         for (int i = 0; i < 64; i++) {
             int[] words = new int[32];
             words[0] = i;
+            for (int j = 3; j < 32; j += 8) words[j] = -1;
             list.add(new BakedQuad(words, -1, Direction.NORTH, sprite, i % 2 == 0));
         }
         var packed = PackedQuads.pack(list);
@@ -212,6 +213,40 @@ public final class CheckFurniture {
         assert packed.getFirst().getVertices()[0] == -42 && list.getFirst().getVertices()[0] == 0;
         packed.clear();
         assert packed.isEmpty() && packed.size() == 0;
+        for (int n : new int[]{23, 24, 25, 255, 256, 1536, 1537}) {
+            var faces = new ArrayList<BakedQuad>();
+            for (int i = 0; i < n; i++) {
+                var words = new int[32];
+                for (int j = 0; j < 32; j += 8) {
+                    words[j] = 0x7fc00001 + j;
+                    words[j + 1] = Integer.MIN_VALUE;
+                    words[j + 2] = i;
+                    words[j + 3] = -1;
+                    words[j + 4] = ~j;
+                    words[j + 5] = i ^ j;
+                    words[j + 7] = ~i;
+                }
+                faces.add(new BakedQuad(words, -1, Direction.values()[i % 6], sprite, i % 3 == 0));
+            }
+            var result = PackedQuads.pack(faces);
+            if (n < 24 || n > 1536) {
+                assert result == faces;
+                continue;
+            }
+            assert result instanceof PackedQuads;
+            for (int i = 0; i < n; i++) {
+                assert Arrays.equals(faces.get(i).getVertices(), result.get(i).getVertices());
+                assert faces.get(i).getDirection() == result.get(i).getDirection();
+                assert faces.get(i).isShade() == result.get(i).isShade();
+            }
+            // One nonstandard word at the very end must preserve the entire original list.
+            int[] last = faces.getLast().getVertices();
+            for (int lane : new int[]{27, 30, 31}) {
+                last[lane] ^= 1;
+                assert PackedQuads.pack(faces) == faces;
+                last[lane] ^= 1;
+            }
+        }
         for (var bad : List.of(new BakedQuad(new int[32], 0, Direction.UP, sprite, false),
                 new BakedQuad(new int[32], -1, Direction.UP, new TextureAtlasSprite(2), true),
                 new BakedQuad(new int[32], -1, Direction.UP, sprite, false, false),
@@ -225,8 +260,69 @@ public final class CheckFurniture {
         assert PackedQuads.pack(List.of()).isEmpty();
     }
 
+    // Keep one model and two bakes at a time. Exercise the installed class with its hook off and on.
+    private static void streamQuads(ZipFile z) throws Exception {
+        controls(z, true);
+        var field = PackedQuads.class.getDeclaredField("packed");
+        field.setAccessible(true);
+        var entries = catalog(z);
+        assert entries.size() == 3527 && models.size() == 635;
+        entries.sort(Comparator.comparing(Variant::model));
+        var loader = new BBModelLoader();
+        String previous = null;
+        BBModel model = null;
+        int total = 0, groups = 0, eligible = 0;
+        long bytes = 0;
+        for (var entry : entries) {
+            if (!entry.model.equals(previous)) {
+                try (var in = z.getInputStream(z.getEntry(ROOT + "models/bbmodel/" + entry.model + ".bbmodel"))) {
+                    model = loader.loadModel(in);
+                }
+                previous = entry.model;
+            }
+            var settings = new BlockbenchSetting(ResourceLocation.fromNamespaceAndPath("decocraft", entry.model),
+                    entry.scale, false, "decocraft:block/" + entry.material);
+            var sprite = new TextureAtlasSprite(entry.material.hashCode());
+            System.setProperty("exilecraft.optimize.decocraftQuads", "false");
+            var original = new BlockbenchModel(settings, model, k -> sprite).getQuads(null, null, null);
+            assert !(original instanceof PackedQuads);
+            System.setProperty("exilecraft.optimize.decocraftQuads", "true");
+            var bakedModel = new BlockbenchModel(settings, model, k -> sprite);
+            for (var side : Direction.values()) assert bakedModel.getQuads(null, side, null).isEmpty();
+            var actual = bakedModel.getQuads(null, null, null);
+            int count = original.size();
+            total += count;
+            assert count == actual.size() && original.isEmpty() == actual.isEmpty();
+            assert (actual instanceof PackedQuads) == (count >= 24 && count <= 1536) : entry;
+            if (actual instanceof PackedQuads) {
+                groups++;
+                eligible += count;
+                bytes += ((byte[]) field.get(actual)).length;
+                var first = actual.getFirst();
+                assert field.get(actual) == null && first == actual.getFirst();
+            }
+            for (int i = 0; i < count; i++) {
+                var a = original.get(i);
+                var b = actual.get(i);
+                assert Arrays.equals(a.getVertices(), b.getVertices()) : entry;
+                assert a.getSprite() == b.getSprite() && a.getDirection() == b.getDirection();
+                assert a.isShade() == b.isShade() && a.hasAmbientOcclusion() == b.hasAmbientOcclusion();
+                assert a.getTintIndex() == b.getTintIndex();
+            }
+        }
+        assert total == 964046 && groups == 3293 && eligible == 749818;
+        System.out.printf("variants=%d quads=%d groups=%d eligible=%d coldBytes=%d%n",
+                entries.size(), total, groups, eligible, bytes);
+    }
+
     public static void main(String[] args) throws Exception {
         if (!CheckFurniture.class.desiredAssertionStatus()) throw new IllegalArgumentException("Use -ea");
+        if (args[0].equals("quads")) {
+            try (var z = new ZipFile(args[1])) {
+                streamQuads(z);
+            }
+            return;
+        }
         if (args[0].equals("weave")) {
             weave();
             return;
