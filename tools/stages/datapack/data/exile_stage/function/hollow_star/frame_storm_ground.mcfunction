@@ -1,4 +1,4 @@
-# Storm Ground (exile_frontier:hollow_star/frame_storm_ground), act 10
+# Storm Ground Works (exile_frontier:hollow_star/frame_storm_ground), act 10
 gamemode survival @s
 exile flag set boss/tolling_ring
 exile flag set boss/splinter_matriarch
@@ -24,4 +24,4 @@ advancement grant @s from exile_frontier:above_the_sky/root
 advancement grant @s only exile_frontier:hollow_star/root
 advancement grant @s until exile_frontier:hollow_star/root
 exile trial skill all 75
-tellraw @s [{"text":"Staged: ","color":"gold"},{"text":"Storm Ground"}]
+tellraw @s [{"text":"Staged: ","color":"gold"},{"text":"Storm Ground Works"}]

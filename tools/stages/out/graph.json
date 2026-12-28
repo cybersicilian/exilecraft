@@ -17569,11 +17569,11 @@
    "challenge": false,
    "exists": false,
    "hidden": false,
-   "title": "Escapement Mill",
-   "description": "Hammer the frame shown in the plan. Grind ore from the Stillwork for the top layer of the Starlit Lens. Use 2 × Raw Tensium on the Escapement Mill to get 1 × Tensium Dust.",
+   "title": "Escapement Mill Works",
+   "description": "Build the full Escapement Mill Works and hammer the front centre controller. Grind 16 Raw Tensium into 8 Tensium Dust for the top layer of the Starlit Lens.",
    "pillar": "make",
    "criteria": [
-    "Work the Escapement Mill"
+    "Operate the Escapement Mill Works"
    ],
    "parent": "exile_frontier:hollow_star/root",
    "after": [
@@ -17581,7 +17581,7 @@
    ],
    "stage": "/function exile_stage:hollow_star/frame_escapement_mill",
    "commands": [
-    "# Escapement Mill (exile_frontier:hollow_star/frame_escapement_mill), act 10",
+    "# Escapement Mill Works (exile_frontier:hollow_star/frame_escapement_mill), act 10",
     "gamemode survival @s",
     "exile flag set boss/tolling_ring",
     "exile flag set boss/splinter_matriarch",
@@ -17607,7 +17607,7 @@
     "advancement grant @s only exile_frontier:hollow_star/root",
     "advancement grant @s until exile_frontier:hollow_star/root",
     "exile trial skill all 75",
-    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Escapement Mill\"}]"
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Escapement Mill Works\"}]"
    ]
   },
   {
@@ -17673,11 +17673,11 @@
    "challenge": false,
    "exists": false,
    "hidden": false,
-   "title": "Storm Ground",
-   "description": "Hammer the frame shown in the plan. Ground spent spire wiring to recover the lower layer of the Starlit Lens. Use 6 × Fulgurium Wire on the Storm Ground to get 1 × Fulgurium Dust.",
+   "title": "Storm Ground Works",
+   "description": "Build the full Storm Ground Works and hammer the front centre controller. Recover 8 Fulgurium Dust from 48 Fulgurium Wire for the lower layer of the Starlit Lens.",
    "pillar": "power",
    "criteria": [
-    "Work the Storm Ground"
+    "Operate the Storm Ground Works"
    ],
    "parent": "exile_frontier:hollow_star/root",
    "after": [
@@ -17685,7 +17685,7 @@
    ],
    "stage": "/function exile_stage:hollow_star/frame_storm_ground",
    "commands": [
-    "# Storm Ground (exile_frontier:hollow_star/frame_storm_ground), act 10",
+    "# Storm Ground Works (exile_frontier:hollow_star/frame_storm_ground), act 10",
     "gamemode survival @s",
     "exile flag set boss/tolling_ring",
     "exile flag set boss/splinter_matriarch",
@@ -17711,7 +17711,7 @@
     "advancement grant @s only exile_frontier:hollow_star/root",
     "advancement grant @s until exile_frontier:hollow_star/root",
     "exile trial skill all 75",
-    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Storm Ground\"}]"
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Storm Ground Works\"}]"
    ]
   },
   {
@@ -17725,11 +17725,11 @@
    "challenge": false,
    "exists": false,
    "hidden": false,
-   "title": "Prism Veil",
-   "description": "Hammer the frame shown in the plan. Scout the Long Noon unseen. Stow visible armour first. Use 1 × Prismium Dust on the Prism Veil to gain Invisibility for 4 min.",
+   "title": "Prism Veil Works",
+   "description": "Build the full Prism Veil Works and hammer the front centre controller. Spend 1 Prismium Dust for 8 minutes of Invisibility. Stow visible armour before scouting the Long Noon.",
    "pillar": "explore",
    "criteria": [
-    "Work the Prism Veil"
+    "Operate the Prism Veil Works"
    ],
    "parent": "exile_frontier:hollow_star/root",
    "after": [
@@ -17737,7 +17737,7 @@
    ],
    "stage": "/function exile_stage:hollow_star/frame_prism_veil",
    "commands": [
-    "# Prism Veil (exile_frontier:hollow_star/frame_prism_veil), act 10",
+    "# Prism Veil Works (exile_frontier:hollow_star/frame_prism_veil), act 10",
     "gamemode survival @s",
     "exile flag set boss/tolling_ring",
     "exile flag set boss/splinter_matriarch",
@@ -17763,7 +17763,7 @@
     "advancement grant @s only exile_frontier:hollow_star/root",
     "advancement grant @s until exile_frontier:hollow_star/root",
     "exile trial skill all 75",
-    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Prism Veil\"}]"
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Prism Veil Works\"}]"
    ]
   },
   {
@@ -17777,11 +17777,11 @@
    "challenge": false,
    "exists": false,
    "hidden": false,
-   "title": "Starfire Temper",
-   "description": "Hammer the frame shown in the plan. Prepare for the Hollow Star’s close passes with Pyrrhium heat. Use 4 × Blaze Powder on the Starfire Temper to gain Strength for 150 s.",
+   "title": "Starfire Temper Works",
+   "description": "Build the full Starfire Temper Works and hammer the front centre controller. Spend 4 Blaze Powder for 5 minutes of Strength before the Hollow Star’s close passes.",
    "pillar": "fight",
    "criteria": [
-    "Work the Starfire Temper"
+    "Operate the Starfire Temper Works"
    ],
    "parent": "exile_frontier:hollow_star/root",
    "after": [
@@ -17789,7 +17789,7 @@
    ],
    "stage": "/function exile_stage:hollow_star/frame_starfire_temper",
    "commands": [
-    "# Starfire Temper (exile_frontier:hollow_star/frame_starfire_temper), act 10",
+    "# Starfire Temper Works (exile_frontier:hollow_star/frame_starfire_temper), act 10",
     "gamemode survival @s",
     "exile flag set boss/tolling_ring",
     "exile flag set boss/splinter_matriarch",
@@ -17815,7 +17815,7 @@
     "advancement grant @s only exile_frontier:hollow_star/root",
     "advancement grant @s until exile_frontier:hollow_star/root",
     "exile trial skill all 75",
-    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Starfire Temper\"}]"
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Starfire Temper Works\"}]"
    ]
   },
   {

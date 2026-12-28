@@ -78,7 +78,13 @@ public final class HandProcessGameTest {
                     FormGameTest.clear(h, frame);
                 }
             }
-            int expected = net.neoforged.fml.ModList.get().isLoaded("exile_frontier") ? 24 : 20;
+            // Two Works use Frontier inputs. The other eighteen processes load in Core alone.
+            int expected = net.neoforged.fml.ModList.get().isLoaded("exile_frontier") ? 20 : 18;
+            for (String family : java.util.List.of("storm_ground", "prism_veil", "starfire_temper", "escapement_mill")) {
+                var compact = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, family);
+                h.assertTrue(com.cybersicilian.exile_core.multiblock.MultiblockTable.INSTANCE.get(compact).isEmpty()
+                        && FormTable.INSTANCE.get(compact).isEmpty(), "unexpected compact plan " + family);
+            }
             h.assertTrue(checked >= expected, "missing hand processes, loaded " + checked);
             h.succeed();
         } finally {

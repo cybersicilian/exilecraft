@@ -58,6 +58,7 @@
       "count": 8
     },
     "mechanism": "flywheel",
+    "group": "escapement_mill",
     "model": "exile_core:formed/escapement_mill_works",
     "body": {
       "scale": 16.3334,
@@ -105,8 +106,7 @@
         ],
         "lit": true
       }
-    ],
-    "group": "escapement_mill"
+    ]
   },
   "upgrades": {
     "slots": 8,

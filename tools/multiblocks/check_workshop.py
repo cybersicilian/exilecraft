@@ -56,10 +56,10 @@ def check():
     for path in sorted(h.DRAWINGS.glob('*.json')) + sorted(h.works.DRAWINGS.glob('*.json')):
         industrial = path.parent == h.works.DRAWINGS
         family = path.stem.removesuffix('_works') if industrial else path.stem
-        data = json.loads((definitions/'multiblocks'/(family+'.json')).read_text())
         if industrial:
-            data, spec = h.works.compile_works(path, data)
+            data, spec = h.works.compile_works(path)
         else:
+            data = json.loads((definitions/'multiblocks'/path.name).read_text())
             spec = json.loads(path.read_text())
         p = h.fm.Pattern(path.stem, data)
         look = h.geometry(p, spec, {k:k for k in 'BFGTJPCAEL'}, h.fm.era_of(p.data['upgrades']['act']))
@@ -85,10 +85,8 @@ def check():
                 swept = [sweep(box, 'xyz'.index(axis2), step2, pin) if step2 is not None else box for box in pixels(other)]
                 hits = list(clashes(pixels(shape), swept, 'xyz'.index(k), span, pin))
                 assert not hits, (path.stem, label, label2, hits[:1])
-        values = [pixels(look.body), pixels(look.sig[1]), spec['finish']]
-        if not industrial:  # Variants reuse the family stroke profile.
-            values.append(track)
-        for seen, value in zip(distinct[:len(values)], values, strict=True):
+        values = [pixels(look.body), pixels(look.sig[1]), spec['finish'], track]
+        for seen, value in zip(distinct, values, strict=True):
             key = sha256(json.dumps(value).encode()).digest()
             assert key not in seen, (path, 'duplicate body, mechanism, timing or finish')
             seen.add(key)

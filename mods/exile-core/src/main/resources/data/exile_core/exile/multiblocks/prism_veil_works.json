@@ -53,6 +53,7 @@
       "seconds": 480
     },
     "mechanism": "iris",
+    "group": "prism_veil",
     "model": "exile_core:formed/prism_veil_works",
     "body": {
       "scale": 11.72,
@@ -94,8 +95,7 @@
         ],
         "lit": true
       }
-    ],
-    "group": "prism_veil"
+    ]
   },
   "upgrades": {
     "slots": 8,

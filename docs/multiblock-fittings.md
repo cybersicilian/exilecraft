@@ -46,8 +46,8 @@ overloaded kinetic networks, refinery module outputs and the turret target when 
 
 Build the full frame from the ledger. Face the central desk on the long or short front edge as shown in the
 plan and strike the controller with a forming hammer. Load the entire footprint and leave the marked air
-channels open. Check the same channels if a paid stroke fails. Keep the original small layout to use
-a single batch. Both layouts award the same family progression and accept the same attachments.
+channels open. Check the same channels if a paid stroke fails. Each of these four Act 10 machines requires the entire
+structure. Complete one operation to earn its advancement.
 
 | Machine | Width × depth × height | Placed blocks | Controller | One stroke | Recovery |
 | --- | --- | ---: | --- | --- | ---: |
@@ -82,7 +82,7 @@ inlay. The lookup checks loaded fittings when used. Site geometry is cached per 
 ### Drawing a mechanism
 
 Edit the source in `tools/multiblocks/workshop/` for compact machines (sixteenths of a block) or
-`tools/multiblocks/works/` for industrial variants (blocks). The origin is the rear left floor corner.
+`tools/multiblocks/works/` for industrial machines (blocks). The origin is the rear left floor corner.
 Use half-open boxes, drums, rings and repeats as described in `hand_models.py`. A drawing declares
 its materials, finish, stationary body, drive with pivot, moving members and secondary layers.
 Use `$stroke` for a linked slide, `$pulse` for an out-and-back action and `$turn` for a second wheel
@@ -90,8 +90,9 @@ on the drive axis. Its step is degrees per sampled turn. A lit layer with `until
 recovery even when the moving part is partly hidden.
 
 The industrial compiler takes `frame`, `desk` and `clear` from that same drawing. It writes structural
-keys B/S, controller C and checked air X. Spaces are unconstrained. A `_works` file inherits the parent
-job and specifies a batch or duration multiplier, slots and ticks. The group identifies the parent.
+keys B/S, controller C and checked air X. Spaces are unconstrained. Each `_works` drawing specifies its structural
+materials, upgrades and full process, including the recovery in ticks. Its group identifies the family
+for fittings and services.
 Run `python3 -B tools/multiblocks/hand_models.py` to regenerate plans, meshes and swatches. Use
 `formed_models.py` for the other generated bodies. Reload resources and server data together.
 Re-form existing machines to pick up changes to saved model keys or geometry.

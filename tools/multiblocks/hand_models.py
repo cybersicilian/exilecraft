@@ -144,8 +144,7 @@ def main(check):
         ns = path.parents[2].name
         spec = None
         if ns == 'exile_core' and (works.DRAWINGS/path.name).exists():
-            parent = root/(path.stem.removesuffix('_works')+'.json')
-            data, spec = works.compile_works(works.DRAWINGS/path.name, json.loads(parent.read_text()))
+            data, spec = works.compile_works(works.DRAWINGS/path.name)
         else:
             data = json.loads(path.read_text())
             if ns == 'exile_core':

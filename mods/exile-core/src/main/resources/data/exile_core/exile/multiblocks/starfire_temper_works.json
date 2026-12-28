@@ -61,6 +61,7 @@
       "seconds": 300
     },
     "mechanism": "hammer",
+    "group": "starfire_temper",
     "model": "exile_core:formed/starfire_temper_works",
     "body": {
       "scale": 15.72,
@@ -97,8 +98,7 @@
         ],
         "lit": true
       }
-    ],
-    "group": "starfire_temper"
+    ]
   },
   "upgrades": {
     "slots": 8,

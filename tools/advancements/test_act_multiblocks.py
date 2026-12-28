@@ -70,9 +70,35 @@ class ActMultiblocks(unittest.TestCase):
                     self.assertTrue(any(tab["root"] in c.get("conditions", {}).get("advancements", [])
                                         for c in self.advs[node]["criteria"].values()), key)
 
+    def test_industrial_works_require_the_full_frame(self):
+        # A second definition can otherwise form with a fraction of the materials and fire the family hint.
+        dimensions = {
+            "escapement_mill": (49, 19, 32),
+            "storm_ground": (43, 23, 39),
+            "prism_veil": (35, 35, 34),
+            "starfire_temper": (27, 47, 26),
+        }
+        layouts = list(frames())
+        scenes = json.loads((ROOT / "mods/exile-core/src/main/resources/assets/exile_core/ponder/forms.json")
+                            .read_text())["scenes"]
+        goals = list(targets(self.tabs[10], self.advs, "exile_core:worked_frame"))
+        for name, size in dimensions.items():
+            family = "exile_core:" + name
+            works = family + "_works"
+            choices = {key: data for _, group, key, data in layouts if group == family or key == family}
+            self.assertEqual(set(choices), {works}, family)
+            data = choices[works]
+            layers = data["layers"]
+            self.assertEqual((len(layers[0][0]), len(layers[0]), len(layers)), size, name)
+            self.assertTrue(data["properties"]["strike_controller"])
+            self.assertEqual([match for node, match in goals if node.endswith("/frame_" + name)], [works])
+            scene = scenes["frame_" + name]
+            self.assertEqual(scene["plate"], max(size[:2]) + 2)
+            placed = sum(c != " " and data["keys"][c] != "air" for layer in layers for row in layer for c in row)
+            self.assertEqual(sum(len(beat.get("show", [])) for beat in scene["beats"]), placed, name)
+
     def test_ingredients_and_purposes(self):
         operations = {}
-        parents = {key: data for _, _, key, data in frames()}
         for act, family, key, data in frames():
             job = data["form"].get("process")
             for symbol, value in data["keys"].items():
@@ -89,15 +115,6 @@ class ActMultiblocks(unittest.TestCase):
             result = job.get("output", job.get("effect"))
             operation = (job["input"], result)
             self.assertEqual(operations.setdefault(operation, family), family, key)
-            if family != key:
-                parent = parents[family]["form"]["process"]
-                self.assertEqual(parent["input"], job["input"])
-                self.assertEqual(parent.get("output", parent.get("effect")), result)
-                if "output" in job:
-                    self.assertEqual(parent["cost"] * job["count"], job["cost"] * parent["count"])
-                else:
-                    self.assertEqual(parent["cost"], job["cost"])
-                    self.assertLessEqual(job["seconds"], parent["seconds"] * 2)
             self.assertNotEqual(job["input"], result)
             self.assertGreater(min(job["cost"], job["recovery"], job.get("count", job.get("seconds"))), 0)
             for item in [*data["keys"].values(), job["input"], *([job["output"]] if "output" in job else [])]:

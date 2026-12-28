@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 15:08 MST, by codex-mcp-client: Shared Frontier key sequences and indexed playback under Animation keys, retaining 2.50 MiB less after playback offline in both profiles (#3709). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 15:32 MST, by codex-mcp-client: Removed all four compact Act 10 alternatives and made the full Works drawings self-contained (#3760). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -68,7 +68,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-28 · Davy lamp [#3758](https://github.com/cybersicilian/exilecraft/issues/3758)** · Prior change makes low reachable and refreshes a held lamp on a sky cut. GameTest and fresh Survival verification remain open: the restricted sandbox denies `ps`, so the game-slot tool refuses to inspect or launch. Run both with normal process access; keep the issue open.
 
-**2026-12-28 · [Industrial layouts](docs/multiblock-fittings.md) · [#3760](https://github.com/cybersicilian/exilecraft/issues/3760)** · Four Act 10 works and 20 compact drives. Test full-scale assembly, motion and chunk reload in #3759.
+**2026-12-28 · [Industrial layouts](docs/multiblock-fittings.md) · [#3760](https://github.com/cybersicilian/exilecraft/issues/3760)** · Storm Ground, Prism Veil, Starfire Temper and Escapement Mill require full Works. Their drawings own the process and materials. The Ledger, Ponder and worked-frame goals use the full builds. Test assembly, motion, old-save dismantling and chunk reload in #3759.
 
 **2026-12-28 · [States, models and menus](docs/state-memory.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Five trials off by default. Bake keys saved 22.55 MiB per event set in replay. Replay kept 8,244 registrations with 27 supplier classes. Replaying 30 installed mixins measured 128 → 88 bytes per state plus 48 per shared row. Test pistons, lava, drops, menus, RAM and FPS after #3750 clearance. [Decocraft](docs/mesh-memory.md#cold-vertex-layout) saved 15.63 MiB across unopened lists in replay. Recheck first draws.
 
@@ -353,17 +353,12 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- **2026-12-28 15:08 MST** · codex-mcp-client · `h-09dcb7` — Shared Frontier key sequences and indexed playback under Animation keys, retaining 2.50 MiB less after playback offline in both profiles (#3709). **Next:** #3750 h-d65612 include the new controller mixin. Verify boss transitions, reloads, RAM and frame times in matched play after clearance.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-28 15:32 MST** · codex-mcp-client · `h-4a0803` — Removed all four compact Act 10 alternatives and made the full Works drawings self-contained (#3760). **Next:** Check full-scale assembly, operation, old-save dismantling and reload in #3759.
+- **2026-12-28 15:08 MST** · codex-mcp-client · `h-09dcb7` — Shared Frontier key sequences and indexed playback under Animation keys, retaining 2.50 MiB less after playback offline in both profiles (#3709). **Next:** #3750 h-d65612 include the new controller mixin.
 - **2026-12-28 14:25 MST** · codex-mcp-client · `h-035c49` — Reduced the ModernFix bake-event key set by 22.55 MiB in a 2.47M-key replay (#3709). **Next:** After #3750 clearance verify two baking events, reload, visibility, model parity, peak RAM and alive FPS.
 - **2026-12-28 13:30 MST** · codex-mcp-client · `h-254585` — Compressed GeckoLib face and corner records in both profiles, saving 6.7 MiB cold and 4.8 MiB at quarter use offline (#3709). **Next:** #3750 h-d65612 include this source.
 - **2026-12-28 13:21 MST** · codex-mcp-client · `h-bb48da` — Shared supplier linkage across 27 Macaw and Pam registries in an opt-in client trial (#3709). **Next:** After #3750 clearance check full startup, registration IDs, creative tabs, sync, memory, FPS and joins on both profiles.
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-28 13:13 MST** · `h-fae7f3` — Pre-join reports (#3709).
-- **2026-12-28 13:12 MST** · me · `h-dcd2a3` — Corrected keg temperature guidance and red wine teaching kit (#3766). **Next:** Run isolated Survival checks for hand input, dial, tankards, both wine batches and XP at low and trained Fermentation; keep #3766 open.
-- **2026-12-28 13:08 MST** · codex-mcp-client · `h-d83692` — Reused Decocraft buffers in both profiles, cutting replay allocations by 157–165 MiB with identical compressed bytes (#3709). **Next:** #3750 h-d65612 include after 3770c701d.
-- **2026-12-28 12:49 MST** · codex-mcp-client · `h-3493f8` — Packed piston and lava flags and shared mining speed in the 88-byte state trial (#3709). **Next:** Keep the trial off until #3750 clearance for piston, ignition, mining, memory and FPS comparisons in both profiles.
-- **2026-12-28 12:46 MST** · codex-mcp-client · `h-26ba11` — Combined 10 opt-in model and rendering controls with the 85-byte Decocraft default for both profiles (#3709). **Next:** #3750 h-d65612 include this source and ten keys in the combined review.
-- **2026-12-28 12:45 MST** · me · `h-b3a9e3` — Made Davy low flame reachable in fresh deep stone and refresh on sky cuts (#3758). **Next:** Run DeepMineGameTest and demonstrate all three readings in a fresh survival world; keep #3758 open until verified.
 <!-- /composite:deltas -->
 
 Earlier 27 December entries are in [the dated archive](docs/handoff/deltas-2026-12-27.md). Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.

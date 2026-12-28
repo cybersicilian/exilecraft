@@ -58,6 +58,7 @@
       "count": 8
     },
     "mechanism": "arrester",
+    "group": "storm_ground",
     "model": "exile_core:formed/storm_ground_works",
     "body": {
       "scale": 14.3334,
@@ -94,8 +95,7 @@
         ],
         "lit": true
       }
-    ],
-    "group": "storm_ground"
+    ]
   },
   "upgrades": {
     "slots": 8,

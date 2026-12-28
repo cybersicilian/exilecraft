@@ -26,7 +26,7 @@
       "trigger": "exile_core:hint",
       "conditions": {
         "trigger": "exile_core:worked_frame",
-        "match": "exile_core:storm_ground",
+        "match": "exile_core:storm_ground_works",
         "count": 1
       }
     },

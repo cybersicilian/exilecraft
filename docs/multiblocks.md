@@ -31,7 +31,7 @@ buildings add to what players can use.
 | 7 | 6 | 7 | Relay Stripper, Soul Condenser |
 | 8 | 6 | 6 | Descent Rig, Horizon Scope, Pearl Recovery, Charge Retort, Void Anchor |
 | 9 | 7 | 7 | Vacuum Freezer |
-| 10 | 7 | 7 | Escapement Mill, Ember Chimney, Storm Ground, Prism Veil, Starfire Temper |
+| 10 | 7 | 7 | Escapement Mill Works, Ember Chimney, Storm Ground Works, Prism Veil Works, Starfire Temper Works |
 
 The Act 7 [Catalytic Plant](catalytic-plant.md) uses power and Liquid Resonance to grow batches from a reusable sample.
 

@@ -1,6 +1,7 @@
 """Check the live data contract for the Ledger, including optional mods and unformed controllers."""
 import csv
 import json
+import re
 import unittest
 from collections import defaultdict
 from pathlib import Path
@@ -109,6 +110,8 @@ class MultiblockJournal(unittest.TestCase):
         self.assertIn("kiln_2_mirrored", self.families["exile_core", "kiln"])
 
     def test_every_layer_has_a_legend_including_controller_cells(self):
+        diagram = RES.parent / "java/com/cybersicilian/exile_core/ledger/client/FrameDiagram.java"
+        window = int(re.search(r"int WINDOW = (\d+);", diagram.read_text()).group(1))
         for name, data in self.frames.items():
             keys = dict(data["keys"])
             plan = data.get("properties", {}).get("plan", {})
@@ -121,9 +124,18 @@ class MultiblockJournal(unittest.TestCase):
                 self.assertTrue(all(keys[k] for k in symbols), name)
                 self.assertEqual(len(layer), len(layers[0]))
                 self.assertTrue(all(len(row) == len(layers[0][0]) for row in layer))
-                # Minimum 360px Ledger canvas, allowance for headers, three text lines and controls.
-                available = 292 - 52 - 32 - 14 - 32 - 13 * ((len(symbols) + 1) // 2)
-                self.assertGreaterEqual(available // len(layer), 6, name)
+                # FrameDiagram pans large plans and bounds the two-column key to leave 6px per tile.
+                width, depth = len(layer[0]), len(layer)
+                nav = 14 if max(width, depth) > window else 0
+                available = 292 - 52 - 32 - 14 - 32 - nav
+                for z in range(0, depth, window):
+                    visible = min(window, depth - z)
+                    legend = min((len(symbols) + 1) // 2, max(0, (available - visible * 6) // 13))
+                    self.assertGreaterEqual((available - 13 * legend) // visible, 6, name)
+                # Even a partial last page must expose every instruction, including checked air.
+                paged = [row[x:x + window] for z in range(0, depth, window)
+                         for row in layer[z:z + window] for x in range(0, width, window)]
+                self.assertEqual("".join(paged), "".join(layer), name)
 
 
 if __name__ == "__main__":
