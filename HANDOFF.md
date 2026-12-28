@@ -64,27 +64,18 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-**Sea towns [#3675](https://github.com/cybersicilian/exilecraft/issues/3675), 2026-12-27:** A deterministic bounded site-survey rule and fail-closed water-breather predicate are in progress. Offline model checks pass; they are not Java or worldgen execution. Integrate persisted selection, structure placement, founding and breathing; compile and visit/reload in game before closing.
 
-**2026-12-27 · Tread roads [#3678](https://github.com/cybersicilian/exilecraft/issues/3678):** Bounded floor search, route and visited-waystation persistence, a loaded-block floor probe and an additive discovery hook are in source. Java GameTests cover pending, obstacles, limits, duplicates and reload but have not run; no JVM or Gradle was authorized. Path orchestration, Via Romana, lamps and caravans remain to be integrated. Resume h-35d2c8.
 
 **2026-12-27 · Checkout maintenance.** Retired 91 clean, integrated Exilecraft checkouts and retained all branches. The 209 remaining linked checkouts include 163 without exact integration and 26 Git locks. Keep local changes and outstanding test assignments intact. See h-4843f9.
 
-**2026-12-26 · Local main 0f8eca0ae.** [Plan](http://exo/office/o-6d8b58abd03c) · [Trials](http://exo/office/o-3c1053ab7bd4) · [Teams](http://exo/office/o-f47d9e8ff5bb). Caretaker spares, grazing rest, freight receipts and Reach returns. Check the standing body before entry. Hints follow the level. A Take expires with its page. 24 Java files parsed, 4 JSON checked, 93 other entries preserved. No Gradle or game.
 
-**Act 0 alternatives [#3700](https://github.com/cybersicilian/exilecraft/issues/3700):** Guide descriptions and the act map now name later guide dependencies after alternate route credit; full-pack model regression checks cover the reported blockers and both final alternatives. Survival discovery, actual production and Act 1 opening remain unverified: the game-slot guard could not inspect processes in this sandbox.
 
-#3701 · fg27-test-all installed. Verified 2,971 icons and 92 grouped traits.
 
-#3573 · Spawn lookup passed offline. Boot pending.
 
 [Landfall](http://exo/office/o-1bb1597d7059) · Act 1 reached in simulation only.
 
-**2026-12-23 · [#3698](https://github.com/cybersicilian/exilecraft/issues/3698)**. Installer binds rollbacks to name, file identity and SHA-256. Retain changed, failed, pinned and ambiguous archives. Nine temporary-profile tests. No live install or build.
 
-**Kitchen pot [#3132](https://github.com/cybersicilian/exilecraft/issues/3132):** Separate ingredient slots, correct output detection and cold clock; expanded GameTest unrun. Verify with and without FD; multi-serving containers and collection remain open.
 
-**Person opinion [#2314](https://github.com/cybersicilian/exilecraft/issues/2314):** Not implemented; [plan](docs/plans/ck3-layer.md) records attribution constraints and build queue denial.
 
 **Magnesium [#3536](https://github.com/cybersicilian/exilecraft/issues/3536):** Details and remaining checks are in [recent work](docs/handoff/recent-work-2026-12-22.md).
 
@@ -94,45 +85,27 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **Narwhal [#3648](https://github.com/cybersicilian/exilecraft/issues/3648):** Details and remaining checks are in [recent work](docs/handoff/recent-work-2026-12-22.md).
 
-**Third-party Fathom spawns [#3681](https://github.com/cybersicilian/exilecraft/issues/3681):** Inventoried all 11 configured creatures and inspected several native predicate methods in `docs/fathom.md` using SHA-512 verified pinned jars. Placement registration, inherited checks and natural spawning remain unverified; the game-slot guard cannot inspect processes. Complete inspection and collect client evidence per creature.
-**Landmark ledger [#3696](https://github.com/cybersicilian/exilecraft/issues/3696):** Reconciled; [details and remaining play checks](docs/handoff/notes-2026-12-11.md).
 
-**Sea farming art [#3506](https://github.com/cybersicilian/exilecraft/issues/3506) (12/21):** The pen float models now add a rope cradle using Exile Core’s fish-pot rope texture, with both fed states generated from `gen_sea_farming.py`; JSON and bounds checked. The eleven requested textures remain stand-ins and the float has not been inspected in game. Redraw the full set and review at 16 px and in a client before closing.
 
 **Long Noon [#3300](https://github.com/cybersicilian/exilecraft/issues/3300):** See [current state detail](docs/handoff/current-state-archive.md).
 
 **December 20 client and economy check:** See [current state detail](docs/handoff/current-state-archive.md).
-**Overworld Abyssal Chasm [#3682](https://github.com/cybersicilian/exilecraft/issues/3682):** Disabled its Alex’s Caves biome placement and removed its explicit ring-pass entry; retained the biome for existing chunks. Pack hashes and Fathom spawn modifier data checked. New-world generation, existing-world reload and natural Fathom spawns remain unverified: game-slot process inspection was denied in this sandbox. Keep #3682 open; spawn verification also belongs to #3681.
 
-**Fathom sound beds [#3687](https://github.com/cybersicilian/exilecraft/issues/3687):** All three biomes are added to AmbientSounds’ ocean region, with generated resources checked. Client listening and transitions remain open: the game-slot guard could not inspect processes in this sandbox.
 
-**Fathom places [#3690](https://github.com/cybersicilian/exilecraft/issues/3690):** Six sea-floor structures have stage graph entries and progression ledger rows. The act 5 placement is organizational; depth, air and pressure are soft access constraints, not a boss flag. Generated maps and locate functions pass static checks; pressure bands and hull ratings remain under #3689, and in-game verification remains in the Fathom follow-up issues.
 
-**Fathom pressure [#3689](https://github.com/cybersicilian/exilecraft/issues/3689), 27 December:** Fathom exposure and sounding use a seam-matching curve, the submarine has an inclusive 800-block rating, and periodic warnings identify exposure and the hull limit. Existing air refuge, decay and sealed-room sleep remain. Three offline data/contract checks pass; Java, actual hull flooding/leaks, crossing, riders, old saves and recovery have not been compiled or played. A damage/leak state is not wired: inspect the real submarine contract before implementing it. Details and verification cases in `docs/fathom.md`; keep the issue open.
+**Fathom pressure [#3689](https://github.com/cybersicilian/exilecraft/issues/3689):** Seam-matched pressure, an 800-block submarine rating and damage-state adapter are in source. Java and gameplay remain unverified. Test damage, repair, riders, crossing, air, recovery and old saves; see `docs/fathom.md` and h-614fe4. Keep the issue open.
 
-**Hole audit [#3694](https://github.com/cybersicilian/exilecraft/issues/3694):** Item-stack components and Tinkers material selectors no longer produce item-registry false positives; their actual item matches and ordinary item tags remain checked. Representative Python tests pass, and the full audit no longer reports reach foci or anvil_metals. Other audit findings remain under #3498.
 
-**Cut loot [#3693](https://github.com/cybersicilian/exilecraft/issues/3693):** Applied existing gear and ledger loot scrub passes to eleven Fossils Legacy and Vampirism tables; the hole audit now reports no cut-loot. Pools retain entries and gear scrub tests pass. In-game loot loading and rolls remain unverified: game-slot process inspection was denied in this sandbox. Keep #3693 open.
 
-**Progression reconciliation [#3697](https://github.com/cybersicilian/exilecraft/issues/3697):** Regenerated 17 stale bestiary mob spans and folded three recipe removal overrides into their existing namespace rules. Both progression checks and the shared recipe-rule cases pass; no build or game boot was run for these data-only changes.
 
-**December 21, 2026 · [#3574](https://github.com/cybersicilian/exilecraft/issues/3574).** Gloom Skink and Stonewasp habitats now include Quark glimmering weald and seven Terralith cave biomes; the Knocker family also includes Deep Dark. The existing habitat audit reports 54 modifier mobs and zero registered-biome faults, but does not prove biome occurrence at a particular Y or natural spawning. Still needed: observe a Knocker in a cave and Frontier mobs among vanilla mobs at night on Terralith ground. Game-slot status was refused because process inspection is unavailable in this sandbox; no game was launched.
 
-**Towns of fifty [#3584](https://github.com/cybersicilian/exilecraft/issues/3584):** Kept ordinary hubs small at founding; cavern floor-room settlers are additional to the ten-person blueprint cap. Existing crowd timing covers NPC entity CPU, and its single task snapshot does not establish sustained productive work. Generated Wayworks town over 24, sustained busy workload under 8 ms, and full-pack play/profile remain open. Game-slot status could not inspect processes in this sandbox. See `docs/performance.md`.
 
-**Leafy Sea Dragon [#3651](https://github.com/cybersicilian/exilecraft/issues/3651):** Finds nearby wet, unobstructed shelter on any side of kelp and holds beside stalks or tops; GameTest added but unrun. Kelp forest spawn entry, jar catchability and generated art checked statically. Compile and run LeafySeaDragonGameTest, observe natural spawning and inspect model, animation, egg and behavior in a client; game-slot process inspection was denied in this sandbox. Shelter search is local and periodic; no special death drop was specified.
 
-**Humpback whale [#3654](https://github.com/cybersicilian/exilecraft/issues/3654):** Breaches require an unobstructed water column to air within four blocks; GameTest covers clearance, seasonal choices and krill feeding but is unrun. Generated modifiers list all three intended waters. Compile and run HumpbackWhaleGameTest, observe natural seasonal spawning, and inspect the model, animation, egg and behavior in a client; the sandbox denied game-slot process inspection. Migration remains a seasonal spawn rule, not a journey; no special drop was specified.
 
-**Market wind stall [#3448](https://github.com/cybersicilian/exilecraft/issues/3448):** Weather2 Sky uses global/gust/event speed instead of positional terrain sampling, and Wind Sense is checked before visibility wind. Java remains uncompiled. Profile settlement layout and repeat seed 27 market reload and clean quit at render 7/simulation 5 with and without the perk; game-slot process inspection is denied in this sandbox. Wind no longer includes Weather2’s local height adjustment.
 
-**Man o' War [#3656](https://github.com/cybersicilian/exilecraft/issues/3656):** Sting now includes native sea creatures in water, excluding its own kind; a boundary GameTest was added. Sargasso spawn modifier and regenerated roster checked statically. Compile and run the GameTest, observe natural spawning, and inspect the model, animation, egg and behavior in a client; game-slot process inspection was denied in the sandbox. The drift uses random water targets rather than wind, the sting is a rectangular volume, and the longest model thread is shorter than the five-block sting; review appearance under #3628. No special drop specified.
 
-**Moray [#3659](https://github.com/cybersicilian/exilecraft/issues/3659):** Ambush targets swimmers near its saved home and returns there after a bite; GameTest added but unrun. Generated reef spawn entry matches roster. Compile, run MorayGameTest, observe natural reef spawning, and inspect model, animation, egg and behavior in a client; game-slot process inspection is denied in the sandbox. Home is an anchor, not a physical reef hole; no special drop was selected.
 
-**Cuttlefish [#3660](https://github.com/cybersicilian/exilecraft/issues/3660):** Camouflage samples the first non-water, non-air block down to the world floor instead of only five blocks; a GameTest covers deep sampling and changing substrate. Generated roster and skins pass checks, and both intended biome modifiers list it. Compilation, GameTest, natural spawning and client inspection remain open: sandbox denied the build queue and game-slot process inspection. Map colour is a single uniform tint, not a texture or pattern; no special drop was specified.
 
-- [#3667](https://github.com/cybersicilian/exilecraft/issues/3667): Vampire Squid escape has a brief visible cloak pose and reload visibility fix; compile, GameTest, natural Fathom spawn and client appearance/behavior inspection remain unverified. Escape uses a random nearby water target.
 
 Further open work and recent verification: [20 December current-state overflow](docs/handoff/current-state-2026-12-20-overflow.md).
 
@@ -141,7 +114,6 @@ Further work and its latest recorded status are in the [2026-12-20 status archiv
 Additional current work is recorded in [the current state archive](docs/handoff/current-state-archive.md).
 Additional [weapon and mob, boss health and Dynamic Trees status](docs/handoff/current-state-2026-12-27-overflow.md).
 
-## Current state
 
 **2026-12-27 · [Nightly .7](http://exo/#/card/c-39a7a8) · [#3726](https://github.com/cybersicilian/exilecraft/issues/3726)** · Hold until all active chats finish per Ian. h-1a447c owns integration in 2026-12-27/so/work. .6 remains live. Changes through 37815e7cd include 15 rites, building sharing, rooms, 128 splashes, crystal guard and hints. Signed 105 runs Compact on the same pack.
 
@@ -203,11 +175,7 @@ Prior alpha and server ZIP checks in 2026-12-27/break. Keep `refs/rescue/exilecr
 
 **2026-12-27 · [Fathom and roads](docs/handoff/current-state-archive/01-current-state-detail.md#fathom-and-roads)** · #3675/#3676 sea founding, #3686 deep fishing and #3678 caravans await real tests. Keep paving disabled where provenance is unknown.
 
-**2026-12-27 · Checkout maintenance.** Retired 91 clean, integrated Exilecraft checkouts and retained all branches. The 209 remaining linked checkouts include 163 without exact integration and 26 Git locks. Keep local changes and outstanding test assignments intact. See h-4843f9.
-
 2026-12-27 #1733 #3701 [#3285](https://github.com/cybersicilian/exilecraft/issues/3285) · 41 icons, 497 layers, 256,400 recipes. Export checks client JARs via pack/tools/verify_sprites.py. Check live in .6 (#3722).
-
-[Landfall](http://exo/office/o-1bb1597d7059) · Act 1 reached in simulation only.
 
 [Earlier checks before Nightly 5](docs/handoff/current-state-archive/03a-earlier-checks-before-nightly-5.md#earlier-checks-before-nightly-5) · Installer, kitchen, combat, landmarks, Fathom and Tread.
 
@@ -418,11 +386,11 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-27 17:04 MST** · codex-mcp-client · `h-65910b` — Sacrificial Plinth #3712 · Nine tiered rituals, offhand sacrifices, storage-only chalices, portable Blood Vessels and animated Dusk UI. Post-.6 freeze, unbuilt.
 - **2026-12-27 17:25 MST** · codex-mcp-client · `main` `bd60324`→`7792ea9` (1 commit) · `h-bcf6b0` — Act 10 hints 7792ea9645. All 30 tests passed. **Next:** Check Frontier in #3722. **Decided:** Fix both routes at their source.
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-27 17:39 MST** · codex-mcp-client · `h-cdd007` — UUID blueprint libraries, whole buildings and M1 sharing (#3716). **Next:** Post-.6 run PlanGameTest, verify migration, restart, codes and drones with two players.
 - **2026-12-27 17:37 MST** · codex-mcp-client · `h-b90e50` — Nightly .6 and launcher 105 shipped. **Next:** RAM UI owns the two joins. **Issues:** closed #3714.
 - **2026-12-27 17:36 MST** · codex-mcp-client · `h-1de3e4` — Expanded the title rotation from 48 to 128 unique MOTDs. **Next:** Included in source for the next regular pack release.
 - **2026-12-27 17:35 MST** · codex-mcp-client · `h-6f449b` — 8bf36fdb9 · Parched rooms dry mud, roots, sponges and moss and raise fire odds (#3725). **Next:** Verify DryRoomsGameTest and survival fire recovery in the next requested build. **Issues:** opened #3725.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-27 17:33 MST** · codex-mcp-client · `h-b41c41` — Refreshed Exilecraft MOTDs with 48 title lines, reload rotation, compact placement and two-line private and playtest greetings. **Next:** Include the pack config in the next regular release.
 - **2026-12-27 17:25 MST** · codex-mcp-client · `h-bcf6b0` — Act 10 hints 7792ea9645. **Next:** Check Frontier in #3722.
 - **2026-12-27 17:25 MST** · me · `h-676bf1` — Refreshed progression coverage and matrix reports for #3714 against an isolated current-source index; earlier commit 716553790 fixed ledger and matrix references. **Next:** Complete #3714 with a full current pack index including immersivelanterns-1.0.7.jar; the shared default index is stale.

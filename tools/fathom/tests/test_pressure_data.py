@@ -33,7 +33,7 @@ class PressureDataTest(unittest.TestCase):
         area = (JAVA / 'AreaExposure.java').read_text()
         source = (JAVA / 'SicknessSources.java').read_text()
         self.assertIn('Pressure.bands(depth)', area)
-        self.assertIn('Pressure.sealed(depth, w.hullRating(), false)', area)
+        self.assertIn('Pressure.sealed(depth, w.hullRating(), FathomHull.leaking(vehicle))', area)
         self.assertIn('w.area().bands(here)', area)
         self.assertIn('AreaExposure.breathe(player, s, bands)', source)
         self.assertIn('sicknesses.airOut(1, ExileBody.cfg(), topped)', source)
