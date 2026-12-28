@@ -8,7 +8,7 @@ dev="$PWD/mods/exile-core/build/moddev"
 deps="${GRADLE_USER_HOME:-$HOME/.gradle}/caches/modules-2/files-2.1"
 cp="$(paste -sd: "$dev/gameTestServerLegacyClasspath.txt")"
 for jar in "$dev"/artifacts/*-merged.jar "$deps"/io.github.llamalad7/mixinextras-neoforge/0.5.5/*/*.jar \
-    "$game"/mods/modernfix-neoforge-5.28.0+mc1.21.1.jar; do
+    "$game"/mods/exile_core.jar "$game"/mods/modernfix-neoforge-5.28.0+mc1.21.1.jar; do
     [[ -f "$jar" ]] || { echo "Missing dependency $jar" >&2; exit 1; }
     cp="$jar:$cp"
 done
@@ -28,7 +28,10 @@ def config(file, target, names):
         if data['client'].count(name) != 1 or name in data['mixins']:
             raise SystemExit('Expected client-only mixin ' + name)
     keys = ('required', 'minVersion', 'package', 'compatibilityLevel')
-    (out / target).write_text(json.dumps({**{k: data[k] for k in keys}, 'mixins': names}))
+    test = {**{k: data[k] for k in keys}, 'mixins': names}
+    if target == 'index.json':
+        test['plugin'] = 'CheckModelTransform'
+    (out / target).write_text(json.dumps(test))
 config('exile_core.compat.mixins.json', 'index.json', ['modernfix.ModelIndexMixin', 'modernfix.ResourceAccess'])
 config('exile_core.mixins.json', 'paths.json', ['perf.CompactModelPathsMixin'])
 PYTHON
@@ -37,7 +40,7 @@ cat > "$out/modern.json" <<'JSON'
  "package":"org.embeddedt.modernfix.common.mixin.perf.dynamic_resources","mixins":["ModelManagerMixin"]}
 JSON
 javac -J-XX:ActiveProcessorCount=1 -proc:none --release 21 -sourcepath '' -cp "$cp" -d "$out" \
-    "$core"/mixin/compat/modernfix/{ModelIndexMixin,ResourceAccess}.java "$core/mixin/perf/CompactModelPathsMixin.java" \
+    "$core/mixin/compat/CompatMixinPlugin.java" "$core"/mixin/compat/modernfix/{ModelIndexMixin,ResourceAccess}.java "$core/mixin/perf/CompactModelPathsMixin.java" \
     "$core"/client/perf/{ModelFile,ModelFiles}.java tools/perf/frames/OfflineMixin.java \
     tools/perf/{CheckModelFiles,CheckModelTransform,CheckModelLookup}.java
 cd "$out"

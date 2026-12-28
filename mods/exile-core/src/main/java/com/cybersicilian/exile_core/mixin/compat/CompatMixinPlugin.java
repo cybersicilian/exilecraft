@@ -3,7 +3,10 @@ package com.cybersicilian.exile_core.mixin.compat;
 import java.util.List;
 import java.util.Set;
 import net.neoforged.fml.loading.LoadingModList;
+import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.tree.ClassNode;
+import org.objectweb.asm.tree.InsnList;
+import org.objectweb.asm.tree.MethodInsnNode;
 import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
 import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 
@@ -222,8 +225,39 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
     @Override public void acceptTargets(Set<String> myTargets, Set<String> otherTargets) {}
     @Override public List<String> getMixins() { return null; }
     @Override public void preApply(String targetClassName, ClassNode targetClass, String mixinClassName, IMixinInfo mixinInfo) {}
+
+    // ModernFix merges a renamed redirect with the same descriptor as two vanilla methods.
+    // Match its exact stack-listing sequence, never the other Set.copyOf calls. Stack type unchanged.
+    private static void indexStateNames(ClassNode target) {
+        InsnList targetCode = null;
+        MethodInsnNode freeze = null;
+        for (var method : target.methods) {
+            if (!method.name.startsWith("redirect$") || !method.name.endsWith("$deferBlockStateLoad")
+                    || !method.desc.equals("(Lnet/minecraft/server/packs/resources/ResourceManager;"
+                            + "Ljava/util/concurrent/Executor;)Ljava/util/concurrent/CompletableFuture;")) continue;
+            for (var insn : method.instructions) {
+                if (!(insn instanceof MethodInsnNode call) || !call.owner.equals("java/util/Set")
+                        || !call.name.equals("copyOf") || !call.desc.equals("(Ljava/util/Collection;)Ljava/util/Set;")
+                        || !(call.getPrevious() instanceof MethodInsnNode keys) || !keys.owner.equals("java/util/Map")
+                        || !keys.name.equals("keySet") || !(keys.getPrevious() instanceof MethodInsnNode list)
+                        || !list.owner.equals("net/minecraft/resources/FileToIdConverter")
+                        || !list.name.equals("listMatchingResourceStacks")) continue;
+                if (freeze != null) return;
+                targetCode = method.instructions;
+                freeze = call;
+            }
+        }
+        if (freeze != null) {
+            targetCode.insert(freeze, new MethodInsnNode(Opcodes.INVOKESTATIC,
+                    "com/cybersicilian/exile_core/client/perf/ModelFiles", "compactStates",
+                    "(Ljava/util/Set;)Ljava/util/Set;", false));
+        }
+    }
+
     /** Queues the mixin for the audit logged at server start (#1383), checked once the target is finished (#1413). */
     @Override public void postApply(String targetClassName, ClassNode targetClass, String mixinClassName, IMixinInfo mixinInfo) {
+        if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.modernfix.ModelIndexMixin")
+                && targetClassName.equals("net.minecraft.client.resources.model.ModelManager")) indexStateNames(targetClass);
         try {
             com.cybersicilian.exile_core.compat.MixinAudit.applied(mixinClassName, mixinInfo.getClassNode(0), targetClass);
         } catch (RuntimeException e) {

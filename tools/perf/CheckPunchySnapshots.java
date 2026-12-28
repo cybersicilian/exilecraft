@@ -67,9 +67,15 @@ public final class CheckPunchySnapshots {
             var node = new ClassNode();
             new ClassReader(bytes).accept(node, 0);
             var sites = new HashSet<String>();
-            int reads = 0;
+            int reads = 0, ids = 0;
             for (var m : node.methods) for (var insn : m.instructions) {
                 if (!(insn instanceof MethodInsnNode call)) continue;
+                if (call.name.endsWith("exile$registeredId")) {
+                    assert m.name.equals("applyData");
+                    assert call.getPrevious() instanceof MethodInsnNode parse
+                            && Set.of("tryParse", "resolveSpecificItemId").contains(parse.name);
+                    ids++;
+                }
                 if (call.name.contains("exile$packCapture")) assert sites.add(m.name);
                 if (call.name.contains("exile$compareCapture")) {
                     assert m.name.equals("computeDelta");
@@ -78,12 +84,13 @@ public final class CheckPunchySnapshots {
             }
             assert sites.equals(Set.of("loadAndApplyBase", "reloadActiveProfileFast", "applyLoadedDefaultsOnly",
                     "applyProfileFromFileLight", "rememberBaseline")) : sites;
+            assert ids == 2 : ids;
             assert reads == 5 : reads;
             // The next isolated JVM runs the transformed computeDelta, including the private map reads.
             var path = java.nio.file.Path.of("woven", file);
             java.nio.file.Files.createDirectories(path.getParent());
             java.nio.file.Files.write(path, bytes);
-            System.out.println("PASS transformed 5 captures and 5 delta reads");
+            System.out.println("PASS transformed 2 ID reads, 5 captures and 5 delta reads");
         }
     }
 

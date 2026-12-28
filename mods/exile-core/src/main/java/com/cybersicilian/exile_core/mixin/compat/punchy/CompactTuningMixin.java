@@ -8,7 +8,11 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import java.io.IOException;
 import java.util.Map;
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import punchy.client.renderer.layer.VanillaFirstPersonItemLayer.ToolKind;
 import punchy.config.PunchyTuningConfig;
@@ -18,6 +22,26 @@ import punchy.config.PunchyTuningConfig.SpecificEntry;
 /** Punchy 3.2c. Keep the live rules and the editor's working copies intact. */
 @Mixin(value = PunchyTuningConfig.class, remap = false)
 abstract class CompactTuningMixin {
+    // Both the expanded group and explicit rule paths parse a fresh ID. Never remap an alias
+    // or turn a missing ID into the default item. Keep the live maps and their values independent.
+    @ModifyExpressionValue(method = "applyData(Lpunchy/config/PunchyTuningConfig$Data;Z)V", require = 0, allow = 2,
+            at = {
+                @At(value = "INVOKE", target = "Lnet/minecraft/resources/ResourceLocation;"
+                        + "tryParse(Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;"),
+                @At(value = "INVOKE", target = "Lpunchy/config/PunchyTuningConfig;"
+                        + "resolveSpecificItemId(Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;")
+            })
+    private static ResourceLocation exile$registeredId(ResourceLocation id) {
+        return id == null ? null : exile$exactId(id, BuiltInRegistries.ITEM.getHolder(id).orElse(null));
+    }
+
+    @Unique
+    private static ResourceLocation exile$exactId(ResourceLocation id, Holder.Reference<?> holder) {
+        if (holder == null) return id;
+        var registered = holder.key().location();
+        return id.equals(registered) ? registered : id;
+    }
+
     // Ordinary group selectors can miss the enum lookup. Avoid an exception per non-match.
     // The caller keeps the kind override, whitespace, ROOT casing and null behavior.
     @WrapOperation(method = "resolvePatternKind(Ljava/lang/String;Lpunchy/config/PunchyTuningConfig$GroupEntry;)"

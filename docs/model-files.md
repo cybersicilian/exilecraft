@@ -1,6 +1,6 @@
 # Model file paths in Nightly .8
 
-[Memory work #3709](https://github.com/cybersicilian/exilecraft/issues/3709) · 27 December 2026
+[Memory work #3709](https://github.com/cybersicilian/exilecraft/issues/3709) · 28 December 2026
 
 ## Which paths are safe to shrink
 
@@ -14,8 +14,8 @@ owners and do not measure reclaimable space.
 | ModernFix model file listing | 20.16 | Pack eligible names and preserve the original pack and namespace root. |
 | FancyMenu resource picker | 14.98 | All four reference chains combined. The [existing picker setting](client-allocations.md) already defers expansion. |
 | Fluid sprites | 6.06 | NeoForge 21.1.267 sets `FluidSpriteCache.textureLookup` to `atlas.getTextures()`, a read-only view of the live atlas. Dropping the view would free no keys. |
-| Blockstate filenames | 3.24 | Kept separate. ModernFix looks up resource stacks here, including all contributing packs. |
-| Punchy item rules | 2.42 | Live lookup keys. |
+| Blockstate filenames | 3.24 | Pack the frozen name set. Resolve all contributing packs on demand. |
+| Punchy item rules | 2.42 | Reuse the exact registered item ID when available. |
 | Recipe holders | 2.11 | Required by recipe lookup and synchronization. |
 | Sound, atlas, registry, book and dynamic pack entries | 3.36 | Keep the live keys. |
 
@@ -33,7 +33,7 @@ membership, ordered enumeration and on-demand file opens. The actual parser and 
   their original keys and resources. A fresh reload gets a separate index. No global pool.
 * Skip small listings (under 4,096 entries) or those with fewer than half eligible. The
   version gate requires ModernFix 5.28.0+mc1.21.1. With dynamic loading disabled the hook has
-  no target. `-Dexilecraft.optimize.modelPaths=false` disables both the index and the earlier
+  no target. `-Dexilecraft.optimize.modelPaths=false` disables both indexes and the earlier
   PathPackResources supplier. The before measurements below keep that earlier saving enabled.
 
 ## Offline measurements
@@ -86,6 +86,49 @@ indexing cost was 192 ms of thread CPU time. A membership check plus a successfu
 132 ns before and 776 ns after indexing in the warm loop. This deliberately omits opening and parsing.
 ModernFix caches parsed models. Check actual reload and frame timing before judging this tradeoff.
 
+## Remaining 11.13 MiB of paths
+
+The blockstate and Punchy rows account for 5.66 MiB of the old path arrays.
+The other 5.47 MiB splits into recipes (2.11), sound files and events (1.27),
+registry and registration data (0.96), the sprite-to-atlas lookup (0.82),
+book resources (0.17) and generated textures (0.14). The snapshot shows no
+verified replacement for those keys. Recipe IDs survive synchronization and
+sound events and sound files use different names. Keep the active lookups.
+
+Both profiles keep the existing switches and mod version checks.
+
+* **Model paths** packs only the ordered filenames from ModernFix's frozen
+  `Set.copyOf` after listing blockstate stacks. The redirect name is generated,
+  so the post-apply hook requires one matching redirect sequence. Other methods
+  with the same descriptor are left alone. Small or unexpected listings pass
+  through. Each lookup still calls the original loader on a cache miss.
+* **Punchy** reuses the registry holder's immutable location for group and
+  individual rules in 3.2c. Neither missing items nor aliases change identity.
+  All rule values remain independently editable. No extra pool outlives a reload.
+  Use `-Dexilecraft.optimize.punchy=false` to bypass this and the other tuning changes.
+
+### Paired retained heap replay
+
+| Change | Replay input | Median saved |
+|---|---|---:|
+| Frozen blockstate names | 51,050 distinct .7 mod and generated pack paths | 0.96 MiB |
+| Punchy keys | 45,140 packaged item names used as a proxy for matching rules | 3.10 MiB |
+| Both | Eight paired trials across two warmed JVMs | 4.06 MiB |
+
+Combined savings ranged from 4.03 to 4.11 MiB. The two four-pair medians
+were 4.06 and 4.05 MiB. The Java 21 test uses G1, string deduplication, one active processor and a 512 MiB
+heap. It samples used heap after five explicit collections per step, alternating
+which change runs first. The baseline uses the original frozen set and reparsed
+rule keys. A second list keeps 11,465 Every Compat keys reachable to model sharing
+with the generated pack. The item test uses the installed makeup list, stand-in
+registry holders, the real Punchy rule map and synthetic poses. Actual rule coverage,
+shared strings and generated content can differ in play.
+
+These deltas include Java objects and index overhead. The original 11.13 MiB
+counts only backing arrays. Do not subtract one figure from the other or treat
+this as a process footprint measurement. Compare actual rule matches, pack reload,
+frame time and GC in matched live visits under #3709.
+
 ## Reproduction
 
 Run with Java 21, cached ModDev dependencies and `GAME` set to the managed .7 `.minecraft`
@@ -96,7 +139,16 @@ and can take several minutes on a busy Mac.
 ~/.local/bin/agent-check --gib 2 -- bash tools/perf/check-model-files.sh "$GAME" --measure
 ```
 
-Omit `--measure` for the focused checks. The tests weave ModernFix and Exile Core offline, verify
+Run the blockstate and item replay independently. It prints the input hashes,
+raw heap bytes and paired differences. The focused checks also cover stack order
+and deletion across two packs, the two item parse sites, aliases and unknown IDs.
+
+```sh
+~/.local/bin/agent-check --gib 2 -- bash tools/perf/check-path-heap.sh "$GAME"
+~/.local/bin/agent-check --gib 2 -- bash tools/perf/check-punchy-snapshots.sh "$GAME" 2048
+```
+
+Omit `--measure` from the model script for the focused checks. The tests weave ModernFix and Exile Core offline, verify
 the unique post-copy call with dynamic loading and zero calls without it, and cover both switch
 values, equal hashes, namespaces, concurrent reads, metadata, pack priority, edits, deletion,
 missing lookups and fresh reloads. The option suite in `tools/perf/options` also covers missing
