@@ -22,8 +22,15 @@ import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 public final class ResourceScannerClientEvents {
 
     @SubscribeEvent
-    static void onLogout(ClientPlayerNetworkEvent.LoggingIn event) {
+    static void onLogin(ClientPlayerNetworkEvent.LoggingIn event) {
         ClientResourceScanState.clear();
+    }
+
+    @SubscribeEvent
+    static void onLogout(ClientPlayerNetworkEvent.LoggingOut event) {
+        // Minecraft.disconnect fires this on the render thread, even without a player.
+        ClientResourceScanState.clear();
+        ScanEffectRenderer.INSTANCE.close();
     }
 
     @SubscribeEvent

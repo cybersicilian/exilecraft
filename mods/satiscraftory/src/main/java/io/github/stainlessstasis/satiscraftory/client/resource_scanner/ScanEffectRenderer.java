@@ -39,7 +39,10 @@ public final class ScanEffectRenderer {
 
     /** Draws the pulse; {@code projection} and {@code modelView} are the level's matrices for this frame. */
     public void render(float scanRange, float scanDurationMillis, Matrix4f projection, Matrix4f modelView, Vec3 camera) {
-        if (!ScanPingRadius.isActive(pingStartMillis, scanDurationMillis)) return;
+        if (!ScanPingRadius.isActive(pingStartMillis, scanDurationMillis)) {
+            if (depthCopy != null) close();
+            return;
+        }
         ShaderInstance shader = ScanEffectShaders.scanEffect();
         if (shader == null) return;
 
@@ -64,6 +67,7 @@ public final class ScanEffectRenderer {
         RenderSystem.enableBlend();
         RenderSystem.blendFunc(GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ONE);
         RenderSystem.setShader(() -> shader);
+        int previousTexture = RenderSystem.getShaderTexture(0);
         RenderSystem.setShaderTexture(0, depthCopy.getDepthTextureId());
         shader.setSampler("DepthTex", depthCopy.getDepthTextureId());
         shader.safeGetUniform("InvViewProjMat").set(invViewProj);
@@ -78,6 +82,7 @@ public final class ScanEffectRenderer {
         buf.addVertex(-1, 1, 0);
         BufferUploader.drawWithShader(buf.buildOrThrow());
 
+        RenderSystem.setShaderTexture(0, previousTexture);
         RenderSystem.defaultBlendFunc();
         RenderSystem.disableBlend();
         RenderSystem.depthMask(true);
@@ -89,9 +94,21 @@ public final class ScanEffectRenderer {
     }
 
     public void close() {
-        if (depthCopy != null) {
-            depthCopy.destroyBuffers();
-            depthCopy = null;
-        }
+        pingStartMillis = -1;
+        pingCenter = Vec3.ZERO;
+        if (depthCopy == null) return;
+        // destroyBuffers unbinds both framebuffers and the active texture. Leave the
+        // caller's render pass intact, including a shader pack's non-default targets.
+        RenderSystem.assertOnRenderThread();
+        int read = GL30.glGetInteger(GL30.GL_READ_FRAMEBUFFER_BINDING);
+        int draw = GL30.glGetInteger(GL30.GL_DRAW_FRAMEBUFFER_BINDING);
+        int texture = GL30.glGetInteger(GL30.GL_TEXTURE_BINDING_2D);
+        int id = depthCopy.frameBufferId;
+        boolean owned = texture == depthCopy.getColorTextureId() || texture == depthCopy.getDepthTextureId();
+        depthCopy.destroyBuffers();
+        depthCopy = null;
+        if (read != id) GlStateManager._glBindFramebuffer(GL30.GL_READ_FRAMEBUFFER, read);
+        if (draw != id) GlStateManager._glBindFramebuffer(GL30.GL_DRAW_FRAMEBUFFER, draw);
+        if (!owned) GlStateManager._bindTexture(texture);
     }
 }

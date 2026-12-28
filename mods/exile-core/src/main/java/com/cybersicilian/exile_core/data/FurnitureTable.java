@@ -36,8 +36,11 @@ public final class FurnitureTable extends SimpleJsonResourceReloadListener {
     private final List<Map.Entry<TagKey<Block>, FurnitureSpec>> byTag = new ArrayList<>();
     private final Map<String, FurnitureSpec> byNamespace = new HashMap<>();
 
-    /** Each state's row as first looked up: a room scan asks for every cell, and a miss walks every tag. */
-    private final Map<BlockState, java.util.Optional<FurnitureSpec>> found = new java.util.concurrent.ConcurrentHashMap<>();
+    // A block shares its ID, tags and namespace across all its states. Keep one cache entry
+    // even for misses. Only blocks with explicit property rules need to inspect a state.
+    private record Rows(List<Map.Entry<Map<String, String>, FurnitureSpec>> rules, FurnitureSpec fallback) {}
+    private static final Rows MISS = new Rows(null, null);
+    private final Map<Block, Rows> found = new java.util.concurrent.ConcurrentHashMap<>();
 
     private FurnitureTable() { super(new Gson(), "exile/furniture"); }
 
@@ -93,21 +96,33 @@ public final class FurnitureTable extends SimpleJsonResourceReloadListener {
         return byBlock.get(key);
     }
 
-    /** Block tags were bound anew (they are after this table loads): look every state up again. */
+    /** Block tags were bound anew (they are after this table loads): resolve block fallbacks again. */
     public void tagsChanged() { found.clear(); }
 
     public FurnitureSpec forBlock(BlockState state) {
-        return found.computeIfAbsent(state, s -> java.util.Optional.ofNullable(lookUp(s))).orElse(null);
+        Block block = state.getBlock();
+        Rows rows = found.get(block);
+        if (rows == null) rows = found.computeIfAbsent(block, this::resolve);
+        if (rows.rules != null) {
+            for (var rule : rows.rules) if (matches(state, rule.getKey())) return rule.getValue();
+        }
+        return rows.fallback;
     }
 
-    private FurnitureSpec lookUp(BlockState state) {
-        ResourceLocation id = BuiltInRegistries.BLOCK.getKey(state.getBlock());
-        List<Map.Entry<Map<String, String>, FurnitureSpec>> states = byState.get(id);
-        if (states != null) for (Map.Entry<Map<String, String>, FurnitureSpec> e : states) if (matches(state, e.getKey())) return e.getValue();
-        FurnitureSpec s = byBlock.get(id);
-        if (s != null) return s;
-        for (Map.Entry<TagKey<Block>, FurnitureSpec> t : byTag) if (state.is(t.getKey())) return t.getValue();
-        return byNamespace.isEmpty() ? null : byNamespace.get(id.getNamespace());
+    private Rows resolve(Block block) {
+        ResourceLocation id = BuiltInRegistries.BLOCK.getKey(block);
+        var rules = byState.get(id);
+        FurnitureSpec fallback = byBlock.get(id);
+        if (fallback == null) {
+            for (var tag : byTag) {
+                if (block.builtInRegistryHolder().is(tag.getKey())) {
+                    fallback = tag.getValue();
+                    break;
+                }
+            }
+        }
+        if (fallback == null && !byNamespace.isEmpty()) fallback = byNamespace.get(id.getNamespace());
+        return rules == null && fallback == null ? MISS : new Rows(rules, fallback);
     }
 
     /**
