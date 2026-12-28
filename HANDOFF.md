@@ -64,7 +64,6 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-**2026-12-28 · Davy lamp [#3758](https://github.com/cybersicilian/exilecraft/issues/3758)** · Deep stone can reach low before seam firedamp turns the lamp blue; a fresh sky-ventilated cut refreshes its stored reading. Pure rules checked; run the added GameTest and verify a fresh Survival world before closing. BC27 remains unchanged.
 
 **2026-12-28 · [Industrial layouts](docs/multiblock-fittings.md) · [#3760](https://github.com/cybersicilian/exilecraft/issues/3760)** · Four Act 10 works and 20 compact drives. Test full-scale assembly, motion and chunk reload in #3759.
 
@@ -100,7 +99,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-28 · [Compact compression](docs/compact-compression.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Three opt-in paths preserve gameplay. State identity, streamed mip pixels and unsupported GPU fallback passed offline. #3750 check packaging, two live visits, resource reload and supported BC7 on Windows.
 
-**2026-12-28 · [One-game recording](docs/play-capture.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · [#3750](https://github.com/cybersicilian/exilecraft/issues/3750) needs launcher and Core together. Diagnostics → Record & play saves one local .jsonl.gz. The reader recovered samples after a forced JVM exit. Offline launcher, frame replay, simulated Win64 and reader passed. Verify both packaged JARs and a Windows join, rejoin and normal launch.
+**2026-12-28 · [One-game recording](docs/play-capture.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · [#3750](https://github.com/cybersicilian/exilecraft/issues/3750) needs launcher and Core together. Diagnostics → Record & play stays local. [Windows invitation](docs/play-capture.md#windows-playtest-invitation) needs paired Core, launcher, Worker and separate EXE. Check Play & share, /perfwatch and /stopperf after clearance. The reader recovered samples after a forced JVM exit. Offline launcher, frame replay, simulated Win64 and reader passed. Verify both packaged JARs and a Windows join, rejoin and normal launch.
 
 **2026-12-28 · [Compact pacing](docs/compact-pacing.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · 14 simulated hardware profiles and texture reload checks passed. 102 launcher options. Four adaptive levels control idle meshes, layers, spare buffers, terrain, Auto view and particles. Native fixture and simulated [Windows timeline](docs/performance.md#check-a-windows-multiplayer-session) passed. Compare actions, paging and p99 on the actual PC. Opt-in Light keeps Auto skins and parks five groups. Both launchers verified 23 copied pins. [Five remote trials](docs/play-measurements.md#compact-multiplayer-trials-on-8) await #3750 clearance and h-d65612. [Exo](http://exo/#/schedule?tab=routines&routine=rn-0c3f46f0564701b442eb0344) · 4096 MiB, 60 FPS. No .8 RAM credit. Check both players and 8 GB Windows.
 
@@ -353,7 +352,11 @@ One line per piece of work lives in the issues; the full open-work list (every i
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - **2026-12-28 12:45 MST** · me · `h-b3a9e3` — Made Davy low flame reachable in fresh deep stone and refresh on sky cuts (#3758). **Next:** Run DeepMineGameTest and demonstrate all three readings in a fresh survival world; keep #3758 open until verified.
 - **2026-12-28 12:44 MST** · codex-mcp-client · `h-57fc19` — Windows playtest invitation and automatic performance samples (#3709). **Next:** Keep #3750 hold.
-- **2026-12-28 12:41 MST** · codex-mcp-client · `h-d9f4ce` — Added paired .8 furniture, recipe and logout trials and a full cut audit (#3709). **Next:** h-d65612 runs docs/content-consolidation.md after #3750 clearance.
+- **2026-12-28 12:41 MST** · codex-mcp-client · `h-d9f4ce` — Paired .8 trials and cut audit (#3709); h-d65612 runs docs/content-consolidation.md after #3750.
+- **2026-12-28 12:33 MST** · codex-mcp-client · `h-825ebe` — Decocraft vertex bytes down 45% offline (#3709); live checks await #3750.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-28 12:30 MST** · codex-mcp-client · `h-ecdec0` — Fixed single-arm Observatory output and chute cadence (#3759). **Next:** Full-pack Survival and multiplayer visibility remain under #3759.
+- **2026-12-28 12:24 MST** · codex-mcp-client · `h-67c475` — Adaptive memory and Windows timeline (#3709); compare pacing after #3750.
 <!-- /composite:deltas -->
 
 Earlier 27 December entries are in [the dated archive](docs/handoff/deltas-2026-12-27.md). Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.

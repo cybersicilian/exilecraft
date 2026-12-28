@@ -12,10 +12,20 @@ import static java.nio.file.LinkOption.NOFOLLOW_LINKS;
 final class PlayReports {
     private PlayReports() {}
 
-    static boolean supported(Instances.Installed item) {
+    static final boolean TRIAL = Target.WIN && "windows-v1".equals(System.getenv("EXILECRAFT_PLAYTEST"));
+
+    static boolean supported(Instances.Installed item) { return supports(item, PlayRequest.MARKER); }
+
+    static void armTrial(Instances.Installed item) throws IOException {
+        if (!supports(item, PlayRequest.TRIAL_MARKER))
+            throw new IOException("Update Exilecraft to join the Windows playtest.");
+        PlayRequest.armTrial(item.game(),item.hash());
+    }
+
+    private static boolean supports(Instances.Installed item, String marker) {
         if (item == null || item.archived()) return false;
         try (var jar = new ZipFile(item.game().resolve("mods/exile_core.jar").toFile())) {
-            return jar.getEntry(PlayRequest.MARKER) != null;
+            return jar.getEntry(marker) != null;
         } catch (IOException unavailable) { return false; }
     }
 

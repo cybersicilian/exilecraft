@@ -234,3 +234,17 @@ The client checks D1 authorization on each private request. The Worker serves no
 Run `python3 -B -m unittest test_cloud test_build_tags` and `python3 -B test_delivery.py`. In the repository, `python3 launcher/build.py --delivery --https` adds the desktop callback, migrations, corrupt download and diagnostics tests. For a full pack test add `--smoke FILE.mrpack --reuse GAME_DIR` with the 445-mod preview. These use Miniflare, disposable TLS, an isolated D1 database, local R2 and simulated provider responses. The live setup needs a real browser authorization and one friend in each tested state. Verify a bare Worker request returns 401, direct r2.dev and custom domains are disabled, uploads and rollback read back correctly, and revocation blocks all subsequent checks. Never publish production credentials or user logs as test evidence.
 
 The initial preview has about 397 MB of unique private blobs and 398 required Modrinth entries. Each clean install may consume about 13,000 R2 reads, grouped into hundreds of Worker requests. D1 is also queried per private request. The supplied $0–5 USD/month figure is a planning estimate excluding compute and domain. Monitor actual account usage, retained history, retries, D1 and free-tier limits. No charge or free-tier eligibility can be inferred from local tests.
+
+
+## Windows playtest invitation
+
+After release clearance, deploy the updated Worker and paired client and server, then share the signed launcher ZIP as usual. Verify that the launcher includes the Windows playtest notice and that both copies of Exile Core contain `net/TrialSample` and `net/TrialInbox`. The client also needs `client/perf/WindowsTrial`. Use the same JAR, cache and tools as the regular native build. Run from the repository root.
+
+```sh
+python3 launcher/native/package.py "$JAR" "$CACHE" dist/playtest --playtest
+python3 -B launcher/delivery/cloud.py --owner "$OWNER" native dist/playtest --playtest
+```
+
+This publishes just Exilecraft-Windows-Playtest.exe and verifies the invitation download byte for byte. It prints the direct invitation link. Keep it private and give testers the [disclosure](../../docs/play-capture.md#windows-playtest-invitation) first. Anyone with the private invitation can use it. The public route rejects this filename. The regular Windows EXE and macOS apps remain separate. Both editions use the same signed Java updates. The verified bootstrap ZIP comment selects the playtest, so renaming a normal EXE cannot activate it.
+
+Run `node launcher/delivery/test_playtest.mjs` to test the download policy. Test the Windows bootstrap with Go, the launcher with its offline suite and the client and server packet with the play capture test. No public read route for performance data is added.

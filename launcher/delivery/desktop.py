@@ -8,11 +8,12 @@ from zipfile import ZipFile
 import requests
 from signing import metadata
 
+PLAYTEST = "Exilecraft-Windows-Playtest.exe"
 FILES = ("Exilecraft-Mac-Apple-Silicon.zip", "Exilecraft-Mac-Intel.zip", "Exilecraft-Windows.exe")
 
 
 def validate(name, raw, jar):
-    if name not in FILES or not 0<len(raw)<=95*1024*1024:
+    if name not in (*FILES, PLAYTEST) or not 0<len(raw)<=95*1024*1024:
         raise ValueError("Invalid native file")
     windows=name.endswith(".exe")
     root="Exilecraft.app/Contents/"
@@ -28,6 +29,8 @@ def validate(name, raw, jar):
         required.update(root+s for s in ("MacOS/Exilecraft", "Info.plist", "Resources/Exilecraft.icns",
                                          "_CodeSignature/CodeResources"))
     with ZipFile(BytesIO(raw)) as z:
+        if windows and z.comment != (b"Exilecraft Windows playtest v1" if name == PLAYTEST else b""):
+            raise ValueError("Wrong Windows launcher edition")
         files={e.filename for e in z.infolist() if not e.is_dir()}
         if (len(z.infolist())!=len(set(z.namelist())) or z.read(prefix+"Exilecraft.jar")!=jar or
                 {n for n in files if not n.startswith(prefix+"runtime/")}!=required or
@@ -63,7 +66,7 @@ def publish_art(pub,endpoint,home,file):
             print("Published",name)
 
 
-def publish_desktop(pub, endpoint, home, folder):
+def publish_desktop(pub, endpoint, home, folder, playtest=False):
     base=endpoint+"/get/"+(home/"launcher-link.key").read_text().strip()
     with requests.Session() as anon:
         anon.trust_env=False
@@ -84,17 +87,21 @@ def publish_desktop(pub, endpoint, home, folder):
         if reader.call("GET","updates/latest").decode()!=signed:
             raise ValueError("Launcher signature mismatch")
         builds={}
-        for name in FILES:
+        if playtest:
+            with ZipFile(BytesIO(jar)) as z:
+                if b"EXILECRAFT_PLAYTEST" not in z.read("exile/PlayReports.class"):
+                    raise ValueError("Signed launcher lacks playtest support")
+        for name in ((PLAYTEST,) if playtest else FILES):
             raw=(folder/name).read_bytes()
             validate(name,raw,jar)
             builds[name]=raw
         page=read("")
         for name,raw in builds.items():
-            if name.encode() not in page:
+            if name != PLAYTEST and name.encode() not in page:
                 raise RuntimeError("Download page missing native build")
             digest=sha256(raw).hexdigest()
             pub.call("PUT","native/"+name,raw,headers={"X-Content-SHA256":digest})
             if read(name)!=raw:
                 raise RuntimeError("Download verification failed")
             print("Verified",name,digest,flush=True)
-        print(base+"/")
+        print(base+"/" + (PLAYTEST if playtest else ""))

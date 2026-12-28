@@ -18,7 +18,8 @@ final class PlayCapture {
     static void init() {
         try {
             var request = PlayRequest.claim(FMLPaths.GAMEDIR.get());
-            if (request != null) new PlayCapture(request);
+            if (request != null && request.trial()) WindowsTrial.start(request);
+            else if (request != null) new PlayCapture(request);
         } catch (IOException | RuntimeException | LinkageError unavailable) {
             ExileCore.LOGGER.warn("Local performance recording unavailable ({})",unavailable.getClass().getSimpleName());
         }

@@ -99,16 +99,23 @@ public final class CompactPacing {
     public static int lookQueue(int max) { return Math.max(1, max >> PRESSURE.level.ordinal()); }
     static int meshIdleTicks() { return PRESSURE.level.ordinal() >= 2 ? 100 : 300; }
 
+    record Reading(int level, long gc, long layers, long spares, long meshes, long uploads, long particles, int cap, int p99) {}
+    static volatile java.util.function.Consumer<Reading> observer;
+
     // Numeric schema shared with Watch-Exilecraft. Drain deltas exactly once, even across reconnects.
     static String snapshot(long free) {
         long window = WINDOW.published;
         int p99 = window == lastWindow ? -1 : (int)(window & 255);
         lastWindow = window;
+        Level level = PRESSURE.level;
+        var r = new Reading(level.ordinal(), PRESSURE.gcDelta, layers.getAndSet(0), spares.getAndSet(0),
+                meshes.getAndSet(0), paced.getAndSet(0), particles.getAndSet(0), viewCap, p99);
+        var sink = observer;
+        if (sink != null) sink.accept(r);
         return "Adaptive v1 " + ProcessHandle.current().pid() + " " + (++sequence) + " "
-                + System.currentTimeMillis() + " " + PRESSURE.level + " " + (free < 0 ? -1 : free >> 20)
-                + " " + PRESSURE.gcDelta + " " + layers.getAndSet(0) + " " + spares.getAndSet(0)
-                + " " + meshes.getAndSet(0) + " " + paced.getAndSet(0) + " " + particles.getAndSet(0)
-                + " " + viewCap + " " + p99;
+                + System.currentTimeMillis() + " " + level + " " + (free < 0 ? -1 : free >> 20)
+                + " " + r.gc + " " + r.layers + " " + r.spares + " " + r.meshes + " " + r.uploads
+                + " " + r.particles + " " + r.cap + " " + r.p99;
     }
 
     static void reset() { WINDOW.reset(); }
