@@ -103,7 +103,9 @@ public final class CheckAtlasRows {
         return (n + mask) & ~mask;
     }
 
-    private static void check(List<Tile> tiles, int mip) throws Exception {
+    private static void check(String profile, List<Tile> tiles, int mip) throws Exception {
+        long aligned = 0;
+        for (var t : tiles) aligned += (long) align(t.width, mip) * align(t.height, mip);
         tiles.sort(Comparator.comparingInt((Tile t) -> align(t.height, mip))
                 .thenComparingInt(t -> align(t.width, mip)).reversed().thenComparing(Tile::name));
         for (int[] dims : new int[][]{{8192,8192}, {16384,8192}, {16384,16384}}) {
@@ -125,8 +127,13 @@ public final class CheckAtlasRows {
                     }
                 };
                 int crop = AtlasRows.height(pack, h, mip);
-                long saved = 0;
-                for (int m = 0; m <= mip; m++) saved += 4L * (w >> m) * ((h - crop) >> m);
+                long saved = 0, bytes = 0;
+                for (int m = 0; m <= mip; m++) {
+                    bytes += 4L * (w >> m) * (crop >> m);
+                    saved += 4L * (w >> m) * ((h - crop) >> m);
+                }
+                System.out.printf("%s: %,d tiles, aligned base %.3f MiB, allocated RGBA8 %.3f MiB%n",
+                        profile, tiles.size(), aligned / 262144., bytes / 1048576.);
                 System.out.printf("mip=%d %dx%d -> %dx%d, raw %.2f MiB saved%n", mip, w, h, w, crop, saved / 1048576.);
                 var frames = new HashMap<Long, SpriteContents>();
                 var occupied = new BitSet((w >> mip) * (crop >> mip));
@@ -174,7 +181,13 @@ public final class CheckAtlasRows {
                 String[] f = row.split(" ");
                 tiles.add(new Tile(Integer.parseInt(f[i]), Integer.parseInt(f[i+1]), ResourceLocation.parse(f[4])));
             }
-            check(tiles, i == 0 ? 4 : 2);
+            if (i == 0) {
+                check("Standard", tiles, 4);
+            } else {
+                // A dedicated GPU can lift the cap next launch. Start both sorts from the same order.
+                check("Compact capped", new ArrayList<>(tiles), 2);
+                check("Compact uncapped", tiles, 4);
+            }
         }
     }
 }

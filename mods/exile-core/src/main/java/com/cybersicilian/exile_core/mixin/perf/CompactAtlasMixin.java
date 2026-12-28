@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.mixin.perf;
 
 import com.cybersicilian.exile_core.client.perf.CompactSprites;
+import com.cybersicilian.exile_core.client.perf.PanoramaCopies;
 import com.cybersicilian.exile_core.client.perf.PerfProfiles;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import net.minecraft.client.renderer.texture.SpriteLoader;
@@ -27,7 +28,8 @@ abstract class CompactAtlasMixin {
         if (location.equals(TextureAtlas.LOCATION_PARTICLES))
             return CompactSprites.particles(original, PerfProfiles.get(), PerfProfiles.compact());
         return location.equals(TextureAtlas.LOCATION_BLOCKS)
-                ? CompactSprites.wrap(original, PerfProfiles.get(), PerfProfiles.compact()) : original;
+                ? PanoramaCopies.filter(CompactSprites.wrap(original, PerfProfiles.get(), PerfProfiles.compact()))
+                : original;
     }
 
     // The first resource load runs before the title screen can choose the graphics tier.

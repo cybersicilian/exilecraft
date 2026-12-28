@@ -26,6 +26,8 @@
   ],
   "client": [
     "client.ArmorLookLayerMixin",
+    "client.InlayAtlasMixin",
+    "client.InlayTextureMixin",
     "client.ModifierIconManagerAccessor",
     "client.TinkerStationLayoutsMixin",
     "client.SlotButtonHoverMixin",

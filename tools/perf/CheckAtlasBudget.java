@@ -109,6 +109,7 @@ public final class CheckAtlasBudget {
         var compact = new Duplicates();
         var fullMips = new CheckSpriteMips(4);
         var compactMips = new CheckSpriteMips(2);
+        var uncappedMips = new CheckSpriteMips(4);
         long[] pixels = new long[4];
         int files = 0;
         try (var paths = Files.list(Path.of(args[1], "mods"))) {
@@ -143,6 +144,12 @@ public final class CheckAtlasBudget {
                                 if (n == 3) {
                                     compact.accept(image);
                                     compactMips.accept(sprite);
+                                    // Release and rebuild mutate the sprite. Replay the other launch with fresh pixels.
+                                    try (var fresh = loaders.get(n).loadSprite(id, resource)) {
+                                        assert fresh != null && fresh.name().equals(id) && fresh.width() == sprite.width()
+                                                && fresh.height() == sprite.height() : id;
+                                        uncappedMips.accept(fresh);
+                                    }
                                 }
                                 pixels[n] += (long) sprite.width() * sprite.height();
                             }
@@ -156,7 +163,8 @@ public final class CheckAtlasBudget {
         standard.report("Standard");
         compact.report("Compact");
         fullMips.report("Standard");
-        compactMips.report("Compact");
+        compactMips.report("Compact capped");
+        uncappedMips.report("Compact uncapped");
         assert pixels[1] == pixels[0] && pixels[3] < pixels[2];
     }
 }

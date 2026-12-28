@@ -22,10 +22,17 @@ The replay applies the three actual client mixins to seven target classes offlin
 
 | Modeled input | Padded → trimmed | Mip levels included | Raw RGBA8 difference | Nodes per finder off → on |
 |---|---|---|---:|---:|
-| Compact | 8192 × 8192 → 8192 × 4864 | 0–2 | 136.50 MiB | 149,179 → 149,179 |
+| Compact, cap on | 8192 × 8192 → 8192 × 4864 | 0–2 | 136.50 MiB | 149,179 → 149,179 |
+| Compact, cap off | 8192 × 8192 → 8192 × 4864 | 0–4 | 138.53 MiB | 39,419 → 39,419 |
 | Normal (Standard) | 16384 × 16384 → 16384 × 12288 | 0–4 | 341.00 MiB | 55,742 → 55,742 |
 
-Client `5724fe596b2b`, 30 directory prefixes, 102,762 distinct sprites after 12 panorama exclusions. Each switch position passed 1,849,716 queries. Frame table SHA-256 `849ef5c1f573d2788787f8f11446b11e96d92fd31486073ca460cb3ac0682af8`. These differences describe one modeled texture. The real resource set may cross a different size boundary. Never subtract them from physical footprint or add them to separate image tests.
+Client `5724fe596b2b`, 30 directory prefixes, 102,762 distinct sprites after 12 panorama exclusions. Each switch position passed 2,774,574 queries. Frame table SHA-256 `849ef5c1f573d2788787f8f11446b11e96d92fd31486073ca460cb3ac0682af8`. These differences describe one modeled texture. The real resource set may cross a different size boundary. Never subtract them from physical footprint or add them to separate image tests.
+
+### Compact after hardware detection
+
+On an 8 GB machine, [Auto can lift the mip cap](hardware-rendering.md) on the next launch after detecting a dedicated GPU. With trimming off, the same 102,762 Compact frames at mip 2 and mip 4 fit 8192 × 8192 in both cases. Mip alignment raised base area from 144.255 to 144.696 MiB. Full RGBA8 storage rose from 336 to 341 MiB. Each tested lookup tree needed 109,760 fewer nodes with the coarser alignment. Tree shape depends on placement. These counts measure neither live heap savings nor VRAM residency.
+
+The separate `tools/perf/check-client-memory.sh "$GAME" --atlas-only` replay checks CPU image ownership on 91,779 static PNGs. It reloads the Compact sprite from the original resource for each depth. The simulated first upload released 32.29 MiB from 91,765 sprites with the cap, and 34.30 MiB from 91,735 sprites without it. Rebuilt levels matched the saved pixels at each depth. Unsupported sizes retain the chain. Verify the full generated atlas, reload peak and frame pacing on the target before attributing a process memory difference to this switch.
 
 ## Packed terrain vertices
 
