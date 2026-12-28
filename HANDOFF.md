@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 21:53 MST, by codex-mcp-client: Published and installed Nightly .7 via 106. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 22:04 MST, by codex-mcp-client: Shared .8 Punchy and tint optimizations. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,7 +64,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-**2026-12-27 · Nightly .8 priority [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · [Both profiles](docs/memory-budget.md) now share file-backed archives and avoid redundant model and animation loads. Standard targets oversized CelesTech and Superb Warfare atlas copies. Compact uses a tighter bundled sprite budget. Java 21 offline checks only. Rebuild exile-earlywindow and exile-core together on the next requested build. Compare both against .7 before claiming lower requirements.
+**2026-12-27 · Nightly .8 priority [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · [Both profiles](docs/memory-budget.md) share archive, model, animation, registry, tint and Punchy savings. Standard keeps full textures by default. Compact alone reduces bundled sprites. Offline duplicate audit found 8.50/2.34 MiB in static sprites. No runtime sharing. Check NeoVitae residency and reloads. Java 21 offline checks only. Rebuild exile-earlywindow and exile-core together on the next requested build. Compare both against .7 before claiming lower requirements.
 
 **2026-12-27 · Appearance validation [#3709](https://github.com/cybersicilian/exilecraft/issues/3709).** Replaced per-ID regex matchers with an equivalent bounded ASCII scan for both profiles. The Java 21 offline checker covers every UTF-16 code unit and 100,000 seeded identifiers; 16 look-kit tests pass. A four-look fixture measured 882 versus 50 allocated bytes per validation, not a measured in-game saving. Validate character creation and paired .7 Compact/Standard play; see `tools/perf/CheckAppearanceValidation.java`. No Gradle build or client run.
 
@@ -366,11 +366,11 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-27 22:04 MST** · codex-mcp-client · `h-b32e1e` — Shared .8 Punchy and tint optimizations. **Next:** Check both clients, custom packs and NeoVitae residency.
 - **2026-12-27 21:53 MST** · codex-mcp-client · `h-1a447c` — Published and installed Nightly .7 via 106. **Next:** h-36c793 and h-9bbaf1 own both live visits under #3709. **Issues:** opened #3726, #3744, #3746; closed #3726.
 - **2026-12-27 21:52 MST** · codex-mcp-client · `h-a87bba` — Prioritized Nightly .8 memory for Standard and Compact (#3709). **Next:** At next requested build include exile-earlywindow and exile-core together.
 - **2026-12-27 21:36 MST** · codex-mcp-client · `h-5f835a` — #3709 byte-array attribution and bounded archive priority e0e5f0f9fd. **Next:** Rebuild earlywindow for a future client.
 - **2026-12-27 21:35 MST** · codex-mcp-client · `h-53b523` — Reduced shared LookKit.around per-draw allocation using a lazy loop, preserving result behavior; 16 look-kit tests pass. **Next:** Integrate d0649bb1d into post-.7 candidate; verify characters and clothing plus matched .7 Compact/Standard telemetry with owners, and continue largest unclaimed costs under #3709.
-- **2026-12-27 21:30 MST** · codex-mcp-client · `h-0dfcfd` — Reduced Appearance.wellFormed allocation with bounded ASCII scan; offline parity and 16 LookKit tests pass. **Next:** Include commit 895cc8612 in a post-.7 candidate; check creation, Compact and Standard, and compare against unchanged .7 when recorder's paired visits are available.
 <!-- /composite:deltas -->
 
 Earlier 27 December entries are in [the dated archive](docs/handoff/deltas-2026-12-27.md). Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.

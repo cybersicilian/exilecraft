@@ -18,11 +18,14 @@ or infer a system RAM minimum, frame rate or GPU allocation from them.
 |---|---:|---:|---:|---:|
 | [194 nested archives](compact-archives.md) | 254.37 | 34.58 | 62.55 | 34.62 |
 | AzureLib animation and model load | 268.36 | 4.29 | 50.96 | 4.29 |
-| 91,779 static block and item PNGs | 691.14 | 493.11 | 169.23 | 103.35 |
+| 91,779 static block and item PNGs | 691.14 | 691.14 | 169.23 | 103.35 |
 
 Both profiles use deferred model paths, Decocraft editor image exclusion (3.0.11), per-scan Carry On
-name reuse (mod version 2.2.6) and shared linear keys for our GeckoLib animations (4.9.5). Standard
-still has its own heap, view distance, shaders and Distant Horizons controls. Check the [archive
+name reuse (mod version 2.2.6) and shared linear keys for our GeckoLib animations (4.9.5).
+Both skip empty seasonal color override allocations and compress the detached Punchy 3.2c
+export map from 1,024 entries up. The offline checks exercise late tint registrations, selector
+misses, small-map fallback and an independent, editable export in both modes.
+Standard still has its own heap, view distance, shaders and Distant Horizons controls. Check the [archive
 storage and file handle tradeoff](compact-archives.md) before changing launcher defaults.
 
 AzureLib 3.2.10 was also baking GeckoLib resources. The .8 filter checks both namespace and source
@@ -35,8 +38,10 @@ with a synchronous executor, a resource manager backed by the installed JARs and
 because live component registration is unavailable. It checks the first mod ID per JAR. It does not
 simulate mod initialization, nested asset packs, concurrent load peaks or resource pack priority.
 
-The block atlas uses smaller Minecraft mips for eligible bundled textures. Standard targets only
-CelesTech block and Superb Warfare item textures above 512 pixels. Compact targets a 128 pixel
+Standard uses the original sprite loader by default, including for oversized CelesTech and
+Superb Warfare assets. The proposed 512 pixel cap reduced detail and was removed from the
+built-in profile. A custom profile can still explicitly set `bundled_sprites.standard`.
+Compact targets a 128 pixel
 maximum, a 16 pixel minimum and up to three detail steps before further size limits. Coverage,
 divisibility and aspect ratio checks can stop reductions earlier. These copies may look softer.
 Original render textures, animation sheets and custom constructors stay intact. User packs keep
@@ -44,6 +49,26 @@ their previous policy. `bundled_sprites` in `assets/exile_core/perf/profiles.jso
 existing overrides. `-Dexilecraft.fullAtlas=true` skips base rescaling in either mode. The PNG
 replay uses the NeoForge loader for each valid primary-namespace block or item PNG without a
 metadata sidecar. It omits animations, generated assets, mip chains, stitching and driver overhead.
+
+### Lossless texture sharing investigation
+
+The offline loader check requires the original loader object in Standard. It groups images by dimensions
+and a SHA-256 digest of every decoded RGBA channel, including transparent pixels, separately for each .8 profile.
+Of 91,779 eligible PNGs, repeated copies beyond the first accounted for 2,317 images (8.50 MiB)
+in Standard and 2,320 (2.34 MiB) in Compact. These are raw base pixels across files. Actual
+atlas residency and GPU savings depend on resource selection, packing and mipmaps.
+
+Keep the audit offline. NeoForge 21.1.267 SpriteContents exposes mutable image data and closes
+its own mip chain. Sharing a buffer could couple separate edits or leave an invalid image after
+reload. Identical pixels also need independent IDs for resource pack overrides.
+
+A separate inventory of the .7 Standard 445 top-level JARs found 1,496 byte-identical repeats
+among 29,329 distinct PNG paths outside block/ and item/ with no metadata sidecar. Counting
+width × height × 4 per extra copy gives 59.55 MiB if all are decoded together. NeoVitae's
+parallax backgrounds account for 21 MiB across three groups of eight 512 × 512 images.
+Under [#3709](https://github.com/cybersicilian/exilecraft/issues/3709), measure which are
+simultaneously resident before considering sharing at the renderer. Preserve per-path overrides
+and test F3+T with one changed layer. No runtime texture sharing is enabled.
 
 ### Repeating the .8 checks
 

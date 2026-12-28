@@ -6,6 +6,9 @@ import java.io.ByteArrayInputStream;
 import java.lang.reflect.Proxy;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.security.MessageDigest;
+import java.util.HashSet;
+import java.util.HexFormat;
 import java.util.List;
 import java.util.zip.ZipFile;
 import net.minecraft.client.renderer.texture.SpriteContents;
@@ -32,6 +35,7 @@ public final class CheckAtlasBudget {
         var normal = CompactSprites.wrap(SOURCE, profiles, false);
         var compact = CompactSprites.wrap(SOURCE, profiles, true);
         var legacy = CompactSprites.wrap(SOURCE, old, true);
+        assert normal == SOURCE : "Standard must preserve the original loader and full pixel grid";
         assert CompactSprites.wrap(SOURCE, old, false) == SOURCE;
         var id = ResourceLocation.parse("celestech:block/test");
         byte[] png;
@@ -49,7 +53,7 @@ public final class CheckAtlasBudget {
              var e = legacy.loadSprite(id, custom); var f = compact.loadSprite(id, builtin, SpriteContents::new);
              var g = normal.loadSprite(ResourceLocation.parse("celestech:item/test"), builtin);
              var h = compact.loadSprite(id, animated); var i = normal.loadSprite(id, animated)) {
-            assert a.width() == 512 && b.width() == 128;
+            assert a.width() == 1024 && b.width() == 128;
             assert c.width() == 1024 && d.width() == e.width() && e.width() == 256;
             assert f.width() == 1024 && g.width() == 1024;
             assert h.width() == 512 && h.getOriginalImage().getWidth() == 1024;
@@ -60,6 +64,41 @@ public final class CheckAtlasBudget {
         assert CompactSprites.wrap(SOURCE, profiles, false) == SOURCE;
         System.clearProperty("exilecraft.fullAtlas");
         System.out.println("PASS profile, pack, path, animation, constructor and opt-out controls");
+    }
+
+    // Estimate duplicate base pixels without retaining textures or changing their ownership.
+    // Include dimensions and every channel, even RGB underneath fully transparent pixels.
+    private static final class Duplicates {
+        private record Image(int width, int height, String digest) {}
+        private final HashSet<Image> seen = new HashSet<>();
+        private final MessageDigest digest;
+        private int copies;
+        private long bytes;
+
+        Duplicates() throws java.security.NoSuchAlgorithmException {
+            digest = MessageDigest.getInstance("SHA-256");
+        }
+
+        void accept(NativeImage image) {
+            int w = image.getWidth(), h = image.getHeight();
+            if (image.format() != NativeImage.Format.RGBA) throw new AssertionError(image.format());
+            byte[] row = new byte[w * 4];
+            for (int y = 0; y < h; y++) {
+                for (int x = 0; x < w; x++) {
+                    int rgba = image.getPixelRGBA(x, y);
+                    for (int c = 0; c < 4; c++) row[4 * x + c] = (byte) (rgba >>> (8 * c));
+                }
+                digest.update(row);
+            }
+            if (!seen.add(new Image(w, h, HexFormat.of().formatHex(digest.digest())))) {
+                copies++;
+                bytes += 4L * w * h;
+            }
+        }
+
+        void report(String profile) {
+            System.out.printf("%s: %,d repeated images, %.2f MiB duplicate base RGBA%n", profile, copies, bytes / 1048576.);
+        }
     }
 
     public static void main(String[] args) throws Exception {
@@ -73,6 +112,8 @@ public final class CheckAtlasBudget {
 
         var loaders = List.of(SOURCE, CompactSprites.wrap(SOURCE, profiles, false),
                 CompactSprites.wrap(SOURCE, old, true), CompactSprites.wrap(SOURCE, profiles, true));
+        var standard = new Duplicates();
+        var compact = new Duplicates();
         long[] pixels = new long[4];
         int files = 0;
         try (var paths = Files.list(Path.of(args[1], "mods"))) {
@@ -101,6 +142,8 @@ public final class CheckAtlasBudget {
                         for (int n = 0; n < loaders.size(); n++) {
                             try (var sprite = loaders.get(n).loadSprite(id, resource)) {
                                 if (sprite == null || !sprite.name().equals(id)) throw new AssertionError(id);
+                                if (n == 1) standard.accept(sprite.getOriginalImage());
+                                if (n == 3) compact.accept(sprite.getOriginalImage());
                                 pixels[n] += (long) sprite.width() * sprite.height();
                             }
                         }
@@ -110,6 +153,8 @@ public final class CheckAtlasBudget {
         }
         System.out.printf("%d PNGs, base RGBA MiB Standard %.2f -> %.2f, Compact %.2f -> %.2f%n", files,
                 pixels[0] / 262144., pixels[1] / 262144., pixels[2] / 262144., pixels[3] / 262144.);
-        assert pixels[1] < pixels[0] && pixels[3] < pixels[2];
+        standard.report("Standard");
+        compact.report("Compact");
+        assert pixels[1] == pixels[0] && pixels[3] < pixels[2];
     }
 }

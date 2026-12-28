@@ -9,8 +9,7 @@
   ],
   "compact_sprites": { "max_edge": 256, "min_edge": 32, "detail_steps": 2 },
   "bundled_sprites": {
-    "compact": { "max_edge": 128, "min_edge": 16, "detail_steps": 3 },
-    "standard": { "max_edge": 512, "min_edge": 128, "detail_steps": 0 }
+    "compact": { "max_edge": 128, "min_edge": 16, "detail_steps": 3 }
   },
   "tiers": {
     "low": {

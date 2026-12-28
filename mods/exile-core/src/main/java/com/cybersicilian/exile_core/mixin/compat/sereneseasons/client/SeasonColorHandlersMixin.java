@@ -1,6 +1,5 @@
 package com.cybersicilian.exile_core.mixin.compat.sereneseasons.client;
 
-import com.cybersicilian.exile_core.client.perf.PerfProfiles;
 import com.cybersicilian.exile_core.compat.sereneseasons.Seasons;
 import com.google.common.collect.Multimap;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
@@ -33,7 +32,7 @@ public abstract class SeasonColorHandlersMixin {
             at = @At(value = "INVOKE", target = "Lcom/google/common/collect/Multimap;get(Ljava/lang/Object;)Ljava/util/Collection;"))
     private static Collection<?> exile$colorOverrides(Multimap<?, ?> overrides, Object type,
             Operation<Collection<?>> original) {
-        if (PerfProfiles.compact() && !overrides.containsKey(type)) return Collections.emptySet();
+        if (!overrides.containsKey(type)) return Collections.emptySet();
         return original.call(overrides, type);
     }
 }

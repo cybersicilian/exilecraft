@@ -125,7 +125,7 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.equals(CARRY_ON + "CompactRegistryNamesMixin"))
             return loaded("carryon", "2.2.6");
         if (mixinClassName.equals(PUNCHY + "CompactTuningMixin"))
-            return Boolean.getBoolean("exilecraft.compact") && loaded("punchy");
+            return loaded("punchy", "3.2c");
         if (mixinClassName.startsWith(PUNCHY)) return loaded("punchy");
         if (mixinClassName.startsWith(SUPPLEMENTARIES)) return loaded("supplementaries");
         if (mixinClassName.startsWith(WEREWOLVES)) return loaded("werewolves");

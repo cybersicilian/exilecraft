@@ -1,7 +1,6 @@
 package com.cybersicilian.exile_core.mixin.compat.punchy;
 
 import com.cybersicilian.exile_core.client.optional.PunchyExportSnapshot;
-import com.cybersicilian.exile_core.client.perf.PerfProfiles;
 import com.google.common.base.Enums;
 import com.google.gson.JsonIOException;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
@@ -28,7 +27,6 @@ abstract class CompactTuningMixin {
                     + "valueOf(Ljava/lang/String;)Lpunchy/client/renderer/layer/VanillaFirstPersonItemLayer$ToolKind;"),
             require = 0, allow = 1)
     private static ToolKind exile$lookupKind(String name, Operation<ToolKind> original) {
-        if (!PerfProfiles.compact()) return original.call(name);
         return Enums.getIfPresent(ToolKind.class, name).or(ToolKind.INGREDIENT);
     }
 
@@ -37,7 +35,7 @@ abstract class CompactTuningMixin {
                     + "Lpunchy/config/PunchyTuningConfig$Data;)Lpunchy/config/PunchyTuningConfig$Data;"),
             require = 0, allow = 1)
     private static Data exile$smallExport(Data source, Operation<Data> original) {
-        if (PerfProfiles.compact() && source != null && source.itemSpecific != null
+        if (source != null && source.itemSpecific != null
                 && source.itemSpecific.size() >= 1024) {
             try {
                 return PunchyExportSnapshot.copy(source);
