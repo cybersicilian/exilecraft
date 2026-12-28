@@ -12,30 +12,35 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import org.lwjgl.glfw.GLFW;
 
-/** A two-page contents spread. A title opens its own reader. Written guides stay on the paper,
- * with a second contents list for jumping straight to a chapter. */
+/** A two-page contents spread. Keep the directory and its filters while a volume is open. */
 final class GuidesPage {
-    private static final int LINE = 13;
     private final List<Entry> books = GuideIndex.load();
     private final List<ListSearch.Filter<Entry>> filters = Arrays.stream(Topic.values())
             .map(t -> new ListSearch.Filter<Entry>("topic", t.name(), t.icon, t.label(), e -> e.topic() == t)).toList();
     final ListSearch<Entry> search = new ListSearch<>(tr("guides.find"), Entry::words, 1);
-    private final ListScroll chapters = new ListScroll();
-    private Entry written;
-    private int page, pages;
+    private final GuideReferences references;
+    private GuideReading reading, glossary;
+
+    GuidesPage(LedgerScreen ledger) {
+        references = new GuideReferences(ledger, books, this::open);
+    }
     private Runnable first;
-    private int chapterRows;
+
+    ListSearch<?> activeSearch() { return reading == null ? search : reading.search; }
 
     void draw(LedgerCtx c) {
         first = null;
-        if (written != null) {
-            read(c);
+        if (reading != null) {
+            reading.draw(c);
             return;
         }
         int x = c.lx(), right = c.rx(), top = c.top();
-        c.header(tr("guides.contents"), x);
+        c.header(Component.literal(fit(c, tr("guides.contents").getString(), w() * 4 / 5)), x);
+        Component index = tr("guides.index");
+        c.text(Component.literal(fit(c, index.getString(), w())), x, top + 17, RED_INK);
+        c.hot().add(x, top + 16, w(), 11, () -> open(references.index()), List.of(index));
         int y = search.draw(c.g(), c.font(), right, top + 1, w(), books, filters, c.hot());
-        y = Math.max(y, top + 18) + 4;
+        y = Math.max(y, top + 27) + 4;
         List<Entry> kept = search.kept();
         if (kept.isEmpty()) {
             c.wrap(tr("guides.empty"), x, y, FADED);
@@ -53,7 +58,7 @@ final class GuidesPage {
         column(c, kept, from, split, x, y);
         column(c, kept, split, end, right, y);
         Entry lead = kept.get(from);
-        first = () -> open(c, lead);
+        first = () -> open(lead);
         search.scroll().arrows(c.g(), c.font(), x, c.bottom() - 9, step, c.hot());
         c.right(tr("guides.range", from + 1, end, kept.size()).getString(), right + w(), c.bottom() - 9, FADED);
     }
@@ -100,85 +105,38 @@ final class GuidesPage {
             for (int dx = left + 17 + c.font().width(title); dx < edge - 3; dx += 3)
                 c.g().fill(dx, row + 7, dx + 1, row + 8, PAPER_EDGE);
             c.right(mod, left + w(), row + 1, BRASS_DARK);
-            c.hot().add(left, row, w(), 10, () -> open(c, book), List.of(book.title(), Component.literal(book.mod())));
+            c.hot().add(left, row, w(), 10, () -> open(book), List.of(book.title(), Component.literal(book.mod())));
             row += 11;
         }
     }
 
-    private static String fit(LedgerCtx c, String text, int width) {
+    static String fit(LedgerCtx c, String text, int width) {
         return c.font().width(text) <= width ? text : c.font().plainSubstrByWidth(text, width - c.font().width("…")) + "…";
     }
 
-    private void open(LedgerCtx c, Entry entry) {
+    private void open(Entry entry) {
         search.focus(false);
-        if (entry.chapters().isEmpty()) {
-            GuideReturn.open(c, entry);
-            return;
+        if (reading != null) reading.search.focus(false);
+        boolean fromIndex = reading != null && reading == glossary;
+        if (entry.id().equals(GuideReferences.INDEX)) {
+            if (glossary == null) glossary = new GuideReading(entry, references, false, () -> reading = null);
+            reading = glossary;
+        } else {
+            reading = new GuideReading(entry, references, fromIndex, () -> reading = fromIndex ? glossary : null);
         }
-        written = entry;
-        page = 1;
-        chapters.home();
-        pages = entry.chapters().size();
-    }
-
-    private void read(LedgerCtx c) {
-        int x = c.lx(), y = c.top() + 21;
-        c.header(written.title(), x);
-        int rows = Math.max(1, (c.bottom() - y - 14) / LINE);
-        chapterRows = rows;
-        int from = chapters.from(pages, rows, x, y, w(), c.bottom() - y);
-        for (int i = from; i < Math.min(pages, from + rows); i++, y += LINE) {
-            int n = i + 1;
-            Component title = written.chapters().get(i).title();
-            c.right(Integer.toString(n), x + 16, y, BRASS_DARK);
-            c.text(Component.literal((n == page ? "› " : "  ") + fit(c, title.getString(), w() - 34)), x + 21, y, n == page ? RED_INK : INK);
-            c.hot().add(x, y - 1, w(), 11, () -> page = n, List.of(title));
-        }
-        y = c.bottom() - 10;
-        chapters.arrows(c.g(), c.font(), x, y, rows, c.hot());
-        Component back = tr("guides.back");
-        c.right(back.getString(), x + w(), y, RED_INK);
-        int bw = c.font().width(back);
-        c.hot().add(x + w() - bw, y - 1, bw, 11, () -> written = null, null);
-        x = c.rx();
-        c.header(written.chapters().get(page - 1).title(), x);
-        c.wrap(written.chapters().get(page - 1).text(), x, c.top() + 23, INK);
-        if (page > 1) {
-            c.text(Component.literal("◀"), x, y, RED_INK);
-            c.hot().add(x, y - 1, 20, 11, () -> turn(-1), null);
-        }
-        if (page < pages) {
-            c.right("▶", x + w(), y, RED_INK);
-            c.hot().add(x + w() - 20, y - 1, 20, 11, () -> turn(1), null);
-        }
-        c.g().drawCenteredString(c.font(), page + " / " + pages, x + w() / 2, y, FADED);
-    }
-
-    private void turn(int by) {
-        page = Math.clamp(page + by, 1, pages);
-        chapters.reveal(page - 1, chapterRows);
     }
 
     boolean scroll(double x, double y, double dy) {
-        if (written == null) return false;
-        if (!chapters.scrolled(x, y, dy)) turn(dy < 0 ? 1 : -1);
-        return true;
+        return reading != null && reading.scroll(x, y, dy);
     }
 
-    boolean reading() { return written != null; }
-
-    boolean key(int key) {
-        if (!reading()) {
-            if (first == null || (key != GLFW.GLFW_KEY_ENTER && key != GLFW.GLFW_KEY_KP_ENTER)) return false;
-            first.run();
+    boolean key(int key, int scan, int modifiers) {
+        if (key == GLFW.GLFW_KEY_ENTER || key == GLFW.GLFW_KEY_KP_ENTER) {
+            if (reading != null) reading.chooseFirst();
+            else if (first != null) first.run();
             return true;
         }
-        switch (key) {
-            case GLFW.GLFW_KEY_ESCAPE, GLFW.GLFW_KEY_BACKSPACE -> written = null;
-            case GLFW.GLFW_KEY_RIGHT, GLFW.GLFW_KEY_DOWN -> turn(1);
-            case GLFW.GLFW_KEY_LEFT, GLFW.GLFW_KEY_UP -> turn(-1);
-            default -> { return false; }
-        }
-        return true;
+        if (activeSearch().keyPressed(key, scan, modifiers)) return true;
+        return reading != null && reading.key(key);
     }
 }

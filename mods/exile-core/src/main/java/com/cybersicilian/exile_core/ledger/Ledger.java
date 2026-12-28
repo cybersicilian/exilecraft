@@ -67,7 +67,7 @@ public final class Ledger {
     /** HISTORY_YEARS's arg is "from,to" (the chosen years of the History page) or "" for every year (#1726). */
     /** BREW_*'s arg is a remembered brew's key (#1220, the Alchemy page). */
     /** RESEARCH_*'s arg is a technology id (e.g. {@code exile:act1/create_core}, #3256). */
-    public enum Action { DRAFT, BACKGROUND, LEGENDARY, FLAW, CONTEST_ROOM, READ_BOOK, BREW_BOOKMARK, BREW_REPEAT, BREW_CARD, HISTORY_YEARS, RESEARCH_QUEUE, RESEARCH_DEQUEUE, DESIGNATOR_MARK, OPEN_GUIDE }
+    public enum Action { DRAFT, BACKGROUND, LEGENDARY, FLAW, CONTEST_ROOM, READ_BOOK, BREW_BOOKMARK, BREW_REPEAT, BREW_CARD, HISTORY_YEARS, RESEARCH_QUEUE, RESEARCH_DEQUEUE, DESIGNATOR_MARK }
 
     private static final ResourceLocation HBM_DESIGNATOR = ResourceLocation.fromNamespaceAndPath("hbm", "designator");
     public static final String DESIGNATOR_TARGET = "hbm_target";
@@ -263,10 +263,6 @@ public final class Ledger {
     // ---- Choices ----------------------------------------------------------------------------------------------
 
     static void act(ServerPlayer player, Act act) {
-        if (act.action() == Action.OPEN_GUIDE) {
-            GuideMenus.open(player, act.arg());
-            return;
-        }
         if (act.action() == Action.READ_BOOK) {
             if (!LibraryPage.watch(player, act.arg())) com.cybersicilian.exile_core.lore.LoreBooks.open(player, act.arg());
             return;
