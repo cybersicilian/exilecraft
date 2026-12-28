@@ -395,8 +395,8 @@
     "skill_fermentation": {
       "family": "skills", "title": "Fermentation", "components": ["brewinandchewin:keg", "vinery:fermentation_barrel"], "plate": 5, "ground": ["minecraft:grass_block"],
       "beats": [
-        {"show": [{"id": "brewinandchewin:keg[facing=south]", "at": [1, 1, 1]}], "focus": [1, 1, 1], "say": "Keg · Ferment drinks over several days.", "item": "minecraft:water_bucket"},
-        {"show": [{"id": "vinery:fermentation_barrel", "at": [3, 1, 1]}], "focus": [3, 1, 1], "say": "Fermentation barrel · Ferment juice into wine over several days.", "item": "vinery:apple_juice"},
+        {"show": [{"id": "brewinandchewin:keg[facing=south]", "at": [1, 1, 1]}], "focus": [1, 1, 1], "say": "Keg · Ferment drinks in a keg.", "item": "minecraft:water_bucket"},
+        {"show": [{"id": "vinery:fermentation_barrel", "at": [3, 1, 1]}], "focus": [3, 1, 1], "say": "Fermentation barrel · Ferment juice into wine.", "item": "vinery:apple_juice"},
         {"focus": [2, 1, 2], "say": "Earn Fermentation XP for finishing batches in kegs and wine barrels."}
       ]
     },

@@ -842,8 +842,8 @@
     "blocks": [
       {"at": [0, 0, 0], "block": "vinery:fermentation_barrel"}
     ],
-    "items": ["vinery:apple_juice 16", "vinery:wine_bottle 4"],
-    "note": "use apple juice on the barrel's top to pour it in, then one apple juice on its side (apple wine), wait, then take the wine bare-handed; no screen opens"
+    "items": ["vinery:red_grapejuice", "minecraft:sugar 2", "vinery:wine_bottle"],
+    "note": "pour red grapejuice into the top, then add sugar on the side; the returned bottle makes the first red wine. Take it bare-handed, then add sugar and the spare wine bottle for the next batch; no screen opens"
   },
   "exile_core:process_tea_kettle": {
     "blocks": [

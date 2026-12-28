@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 13:08 MST, by codex-mcp-client: Reused Decocraft buffers in both profiles, cutting replay allocations by 157–165 MiB with identical compressed bytes (#3709). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 13:12 MST, by me: Corrected keg temperature guidance and red wine teaching kit (#3766). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**2026-12-28 · Fermentation teaching [#3766](https://github.com/cybersicilian/exilecraft/issues/3766)** · Keg guidance uses the recipe temperature range; the barrel kit teaches red wine and the returned bottle. Generated kits are current. Isolated Survival hand input, dial, tankards, wine, repeat batch and XP at low and trained Fermentation remain unverified: game-slot cannot inspect processes in this sandbox.
 
 **2026-12-28 · Davy lamp [#3758](https://github.com/cybersicilian/exilecraft/issues/3758)** · Prior change makes low reachable and refreshes a held lamp on a sky cut. GameTest and fresh Survival verification remain open: the restricted sandbox denies `ps`, so the game-slot tool refuses to inspect or launch. Run both with normal process access; keep the issue open.
 
@@ -351,16 +353,12 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-28 13:12 MST** · me · `h-dcd2a3` — Corrected keg temperature guidance and red wine teaching kit (#3766). **Next:** Run isolated Survival checks for hand input, dial, tankards, both wine batches and XP at low and trained Fermentation; keep #3766 open.
 - **2026-12-28 13:08 MST** · codex-mcp-client · `h-d83692` — Reused Decocraft buffers in both profiles, cutting replay allocations by 157–165 MiB with identical compressed bytes (#3709). **Next:** #3750 h-d65612 include after 3770c701d.
 - **2026-12-28 12:49 MST** · codex-mcp-client · `h-3493f8` — Packed piston and lava flags and shared mining speed in the 88-byte state trial (#3709). **Next:** Keep the trial off until #3750 clearance for piston, ignition, mining, memory and FPS comparisons in both profiles.
 - **2026-12-28 12:46 MST** · codex-mcp-client · `h-26ba11` — Combined 10 opt-in model and rendering controls with the 85-byte Decocraft default for both profiles (#3709). **Next:** #3750 h-d65612 include this source and ten keys in the combined review.
 - **2026-12-28 12:45 MST** · me · `h-b3a9e3` — Made Davy low flame reachable in fresh deep stone and refresh on sky cuts (#3758). **Next:** Run DeepMineGameTest and demonstrate all three readings in a fresh survival world; keep #3758 open until verified.
-- **2026-12-28 12:44 MST** · codex-mcp-client · `h-57fc19` — Windows playtest invitation and automatic performance samples (#3709). **Next:** Keep #3750 hold.
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-28 12:41 MST** · codex-mcp-client · `h-d9f4ce` — Paired .8 trials and cut audit (#3709); h-d65612 runs docs/content-consolidation.md after #3750.
-- **2026-12-28 12:33 MST** · codex-mcp-client · `h-825ebe` — Decocraft vertex bytes down 45% offline (#3709); live checks await #3750.
-- **2026-12-28 12:30 MST** · codex-mcp-client · `h-ecdec0` — Fixed single-arm Observatory output and chute cadence (#3759). **Next:** Full-pack Survival and multiplayer visibility remain under #3759.
-- **2026-12-28 12:24 MST** · codex-mcp-client · `h-67c475` — Adaptive memory and Windows timeline (#3709); compare pacing after #3750.
 <!-- /composite:deltas -->
 
 Earlier 27 December entries are in [the dated archive](docs/handoff/deltas-2026-12-27.md). Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
