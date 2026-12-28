@@ -64,7 +64,6 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-
 **2026-12-28 · [Industrial layouts](docs/multiblock-fittings.md) · [#3760](https://github.com/cybersicilian/exilecraft/issues/3760)** · Four Act 10 works and 20 compact drives. Test full-scale assembly, motion and chunk reload in #3759.
 
 **2026-12-28 · [States, models and menus](docs/state-memory.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · All three trials default off. Replaying 30 installed mixins measured 128 → 88 bytes per state plus 48 per shared row. Test pistons, lava, drops, menus, RAM and FPS after #3750 clearance. [Decocraft](docs/mesh-memory.md#cold-vertex-layout) saved 15.63 MiB across unopened lists in replay. Recheck first draws.
@@ -354,9 +353,9 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-28 12:46 MST** · codex-mcp-client · `h-26ba11` — Combined 10 opt-in model and rendering controls with the 85-byte Decocraft default for both profiles (#3709). **Next:** #3750 h-d65612 include this source and ten keys in the combined review.
 - **2026-12-28 12:45 MST** · me · `h-b3a9e3` — Made Davy low flame reachable in fresh deep stone and refresh on sky cuts (#3758). **Next:** Run DeepMineGameTest and demonstrate all three readings in a fresh survival world; keep #3758 open until verified.
 - **2026-12-28 12:44 MST** · codex-mcp-client · `h-57fc19` — Windows playtest invitation and automatic performance samples (#3709). **Next:** Keep #3750 hold.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-28 12:41 MST** · codex-mcp-client · `h-d9f4ce` — Paired .8 trials and cut audit (#3709); h-d65612 runs docs/content-consolidation.md after #3750.
 - **2026-12-28 12:33 MST** · codex-mcp-client · `h-825ebe` — Decocraft vertex bytes down 45% offline (#3709); live checks await #3750.
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-28 12:30 MST** · codex-mcp-client · `h-ecdec0` — Fixed single-arm Observatory output and chute cadence (#3759). **Next:** Full-pack Survival and multiplayer visibility remain under #3759.
 - **2026-12-28 12:24 MST** · codex-mcp-client · `h-67c475` — Adaptive memory and Windows timeline (#3709); compare pacing after #3750.
 <!-- /composite:deltas -->
