@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 07:54 MST, by codex-mcp-client: Seattle private DB live after restart. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 07:56 MST, by codex-mcp-client: #3737 .8 borders in 4edb93427. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -86,7 +86,7 @@ Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{early
 
 **2026-12-27 · Appearance [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · 16 tests passed. Offline validation 882 → 50 B, shapes 316 → 52 B. See tools/perf/{CheckAppearanceValidation,CheckLookAround}.java. Test creation and clothes in both clients.
 
-**2026-12-28 · [World Almanac](https://mc.iancaltabiano.com/world) · [#3737](https://github.com/cybersicilian/exilecraft/issues/3737)** · .8 layer views eb9bc0504a and [exporter](server/README.md#world-almanac-layers) verified offline. #3750 owner deploys Worker then exporter. Check real visits after save. Seven overlays use saved realm marks, regional levels, browser-local pins and chunk-level alerts. No simulated borders.
+**2026-12-28 · [World Almanac](https://mc.iancaltabiano.com/world) · [#3737](https://github.com/cybersicilian/exilecraft/issues/3737)** · .8 layer views eb9bc0504a and [exporter](server/README.md#world-almanac-layers) verified offline. #3750 owner deploys Worker then exporter. Check real visits after save. Seven overlays use saved realm marks, regional levels, browser-local pins and chunk-level alerts. 4edb93427 traces real regional and ruling-house borders on explored Overworld terrain. Verify on a live frontier.
 
 **2026-12-27 · [World map](https://mc.iancaltabiano.com/world#atlas) · [#3736](https://github.com/cybersicilian/exilecraft/issues/3736)** · [Map exporter](server/README.md#overworld-map) live on Seattle .6. Verified one witnessed chunk and two pins against the save, mobile and desktop selection, and automatic refresh. Game stayed up. Rollback /opt/exilecraft/world-rollback.MpXXBhVb. During [#3726](https://github.com/cybersicilian/exilecraft/issues/3726) verify Discoveries.visited grows on a new Overworld visit and survives a save.
 
@@ -128,7 +128,7 @@ Further current-state details: [current state archive](docs/handoff/current-stat
 - Agents, L, [#3751](https://github.com/cybersicilian/exilecraft/issues/3751) — Test individual package cuts, building, species and progression against the review. Keep player saves intact.
 - Blocked, S, #3749 — Playtest traits.
 - Agents, L, [#3709](https://github.com/cybersicilian/exilecraft/issues/3709) — Prioritize .8 Compact and Standard. Compare paired .7 routes, RAM, GC, reload and rejoin. Verify 8 GB Windows headroom with a player.
-- Blocked, S, #3737 — Verify .8 layer saves and web rollout.
+- Blocked, S, #3737 — Verify .8 layer saves, borders and web rollout.
 - Blocked, S, #3733 — Verify open and closed vents in pack.
 - Blocked, S, #3730 — Test steam and fire rates in pack.
 - Agents, S, [#3728](https://github.com/cybersicilian/exilecraft/issues/3728) — Restore the installer fixture so all nine backup tests pass.
@@ -216,7 +216,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 - [#3738](https://github.com/cybersicilian/exilecraft/issues/3738) · Next requested client only. Run the shop_counter kit and check the stock, then try the kitchen and apothecary.
 - [#3739](https://github.com/cybersicilian/exilecraft/issues/3739) · Next requested client only. Play Ballast Breaker, Lumber Mill and Sauna. Check the item links and client log.
 
-- [#3737](https://github.com/cybersicilian/exilecraft/issues/3737) — Verify Worker and exilecraft-world rollout, saved layer visits and fog. Check live realm seats, region labels, invasion alerts and private marks.
+- [#3737](https://github.com/cybersicilian/exilecraft/issues/3737) — Verify Worker and exilecraft-world rollout, saved layer visits and fog. Check shared borders after a change of ruler, region labels, invasion alerts and private marks.
 - [#3733](https://github.com/cybersicilian/exilecraft/issues/3733) — VentilationGameTest and survival checks.
 - [#3730](https://github.com/cybersicilian/exilecraft/issues/3730) — CombinedClimateGameTest and survival checks.
 - [#3729](https://github.com/cybersicilian/exilecraft/issues/3729) — ThermalRoomsGameTest and survival checks.
@@ -345,6 +345,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-28 07:56 MST** · codex-mcp-client · `main` `184766d`→`0e8cd91` (3 commits) · `h-dd0e38` — #3737 .8 borders in 4edb93427. Verified focused Java compile, 2,097,152 fixture edge comparisons, 16 Python tests, Worker and 1300/390/320 px toggles. **Next:** #3750 owner builds Wilderness + Legends, deploys Worker then exporter. Verify real border crossing and transfer after a save. **Decided:** Trace authoritative block edges asynchronously. Refresh ruler changes from the live holdings index and require visible terrain on both sides.
 - **2026-12-28 07:54 MST** · codex-mcp-client · `main` `eb9bc05`→`46facad` (6 commits) · `h-337335` — Seattle private DB live after restart. #3707 **Next:** Preserve storage.py and /var/backups/exile-spacetime/{before,linked}.tar. **Decided:** Unlinked save. Kept all IDs. Paired restore passed.
 - **2026-12-28 07:34 MST** · codex-mcp-client · `main` `7a8faf3`→`384802d` (1 commit) · `h-19731f` — #3737 Almanac overlays for realm marks, region levels, browser-only stars, invasions, villages, landmarks and geography. Verified 15 offline tests, Worker and synthetic browser views at 1300/390/320 px. **Next:** #3750 owner deploys Worker before exporter and checks live visibility after save. No extra pack build. **Decided:** Use saved seat heraldry, boundary stones, capitals and toll posts. Exact ownership and region outlines are runtime data. Mask extra marks by visible terrain and show assaults only to chunk precision.
 - **2026-12-28 07:28 MST** · codex-mcp-client · `main` `b5a201e`→`7a8faf3` (10 commits) · `h-0b96d6` — Shared voxel joins, Voltaic rotations and FerriteCore layouts (#3709). **Next:** Post-cutoff source. Rebuild Core and launcher together for #3750. Verify joins and RAM. **Decided:** Both clients use three independent controls. Full isolated shape comparisons matched. Repeated layout replay retained 4.81 MiB less. Tiny Lithium cases can cost CPU. Check in-game before claiming any process savings.
