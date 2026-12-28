@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 17:45 MST · Nightly .7 waiting for chat completion. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 18:04 MST, by codex-mcp-client: Expanded the title pool to 256, including Terraria and classic Minecraft references. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,18 +64,9 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-
-
 **2026-12-27 · Checkout maintenance.** Retired 91 clean, integrated Exilecraft checkouts and retained all branches. The 209 remaining linked checkouts include 163 without exact integration and 26 Git locks. Keep local changes and outstanding test assignments intact. See h-4843f9.
 
-
-
-
-
 [Landfall](http://exo/office/o-1bb1597d7059) · Act 1 reached in simulation only.
-
-
-
 
 **Magnesium [#3536](https://github.com/cybersicilian/exilecraft/issues/3536):** Details and remaining checks are in [recent work](docs/handoff/recent-work-2026-12-22.md).
 
@@ -85,27 +76,11 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **Narwhal [#3648](https://github.com/cybersicilian/exilecraft/issues/3648):** Details and remaining checks are in [recent work](docs/handoff/recent-work-2026-12-22.md).
 
-
-
 **Long Noon [#3300](https://github.com/cybersicilian/exilecraft/issues/3300):** See [current state detail](docs/handoff/current-state-archive.md).
 
 **December 20 client and economy check:** See [current state detail](docs/handoff/current-state-archive.md).
 
-
-
 **Fathom pressure [#3689](https://github.com/cybersicilian/exilecraft/issues/3689):** Seam-matched pressure, an 800-block submarine rating and damage-state adapter are in source. Java and gameplay remain unverified. Test damage, repair, riders, crossing, air, recovery and old saves; see `docs/fathom.md` and h-614fe4. Keep the issue open.
-
-
-
-
-
-
-
-
-
-
-
-
 
 Further open work and recent verification: [20 December current-state overflow](docs/handoff/current-state-2026-12-20-overflow.md).
 
@@ -114,14 +89,13 @@ Further work and its latest recorded status are in the [2026-12-20 status archiv
 Additional current work is recorded in [the current state archive](docs/handoff/current-state-archive.md).
 Additional [weapon and mob, boss health and Dynamic Trees status](docs/handoff/current-state-2026-12-27-overflow.md).
 
-
 **2026-12-27 · [Nightly .7](http://exo/#/card/c-39a7a8) · [#3726](https://github.com/cybersicilian/exilecraft/issues/3726)** · Hold until all active chats finish per Ian. h-1a447c owns integration in 2026-12-27/so/work. .6 remains live. Changes through 37815e7cd include 15 rites, building sharing, rooms, 128 splashes, crystal guard and hints. Signed 105 runs Compact on the same pack.
 
 **2026-12-27 · [Nightly .6](http://exo/#/card/c-4b4446) · [#3722](https://github.com/cybersicilian/exilecraft/issues/3722)** · Published [modpack 64f38a66c](https://github.com/cybersicilian/exilecraft/tree/modpack-v0.1.0-alpha.20261227.6) and [launcher 1.1.4 build 105](https://github.com/cybersicilian/exilecraft/tree/launcher-v1.1.4-b105). Inputs through 9d7d75ffa plus the preview world audit baseline. Later Plinth, Blueprint and sauna changes belong to a future release. Mac d0ee349d7cf4 verified 14,053 files. VPS requested 171ef9b0b235 and rechecked, then public Java status recovered. No direct VPS state read. Keep .5 rollback, private trial and the signed builds in ~/Documents/Codex/2026-12-27/ok/work. 1,124 tests passed, one replay skipped. #3714 clean with 470-entry index including Immersive Lanterns. #3721 audit passed. See [changelog](https://mc.iancaltabiano.com/changelog).
 
 **2026-12-27 · #3725** · Below 15% humidity, [parched rooms](docs/rooms.md#parched-rooms) dry mud, roots, sponges and mossy masonry. Exposed fuels raise existing fire odds after three samples. 72 tests passed. No Gradle or game.
 
-**2026-12-27 · MOTDs** · [128 title splashes](pack/config/fancymenu/assets/exilecraft_splashes.txt) redraw on menu reload. New private and playtest servers have two-line greetings. Existing private MOTDs and Chronicle loading lore stay intact. 22 pack tests and 128 font checks passed. No build or deploy.
+**2026-12-27 · MOTDs** · [256 title splashes](pack/config/fancymenu/assets/exilecraft_splashes.txt) redraw on menu reload. Added 80 Exilecraft lines, 24 Terraria nods and 24 classic Minecraft nods. Minceraft is intentional. 22 pack tests, all 256 font checks and packwiz hashes passed. No build or deploy.
 
 **2026-12-27 · #3723** · Closed dry rooms cure wood on racks. Stair benches and heated pans make saunas. Damp now weathers joinery, bales, thatch, masonry and metals. See [rooms](docs/rooms.md). 84 tests passed. Pack unbuilt.
 
@@ -386,16 +360,17 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-27 17:04 MST** · codex-mcp-client · `h-65910b` — Sacrificial Plinth #3712 · Nine tiered rituals, offhand sacrifices, storage-only chalices, portable Blood Vessels and animated Dusk UI. Post-.6 freeze, unbuilt.
 - **2026-12-27 17:25 MST** · codex-mcp-client · `main` `bd60324`→`7792ea9` (1 commit) · `h-bcf6b0` — Act 10 hints 7792ea9645. All 30 tests passed. **Next:** Check Frontier in #3722. **Decided:** Fix both routes at their source.
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-27 18:04 MST** · codex-mcp-client · `h-ea4c49` — Expanded the title pool to 256, including Terraria and classic Minecraft references. **Next:** Ready for the regular pack build.
+- **2026-12-27 17:42 MST** · codex-mcp-client · `h-c558dd` — Sacrificial Plinth #3712 · Illustrated grimoire, temporary allies, Soul Stitch and Sky rites. **Next:** Paired v4 client/server GameTest, effects and rejoin.
 - **2026-12-27 17:39 MST** · codex-mcp-client · `h-cdd007` — UUID blueprint libraries, whole buildings and M1 sharing (#3716). **Next:** Post-.6 run PlanGameTest, verify migration, restart, codes and drones with two players.
 - **2026-12-27 17:37 MST** · codex-mcp-client · `h-b90e50` — Nightly .6 and launcher 105 shipped. **Next:** RAM UI owns the two joins. **Issues:** closed #3714.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-27 17:36 MST** · codex-mcp-client · `h-1de3e4` — Expanded the title rotation from 48 to 128 unique MOTDs. **Next:** Included in source for the next regular pack release.
 - **2026-12-27 17:35 MST** · codex-mcp-client · `h-6f449b` — 8bf36fdb9 · Parched rooms dry mud, roots, sponges and moss and raise fire odds (#3725). **Next:** Verify DryRoomsGameTest and survival fire recovery in the next requested build. **Issues:** opened #3725.
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-27 17:33 MST** · codex-mcp-client · `h-b41c41` — Refreshed Exilecraft MOTDs with 48 title lines, reload rotation, compact placement and two-line private and playtest greetings. **Next:** Include the pack config in the next regular release.
 - **2026-12-27 17:25 MST** · codex-mcp-client · `h-bcf6b0` — Act 10 hints 7792ea9645. **Next:** Check Frontier in #3722.
 - **2026-12-27 17:25 MST** · me · `h-676bf1` — Refreshed progression coverage and matrix reports for #3714 against an isolated current-source index; earlier commit 716553790 fixed ledger and matrix references. **Next:** Complete #3714 with a full current pack index including immersivelanterns-1.0.7.jar; the shared default index is stale.
-- **2026-12-27 17:03 MST** · codex-mcp-client · `h-40cc58` — 3803e13498 · Dry-room rack curing, saunas and wider material weathering (#3723). **Next:** Run rack and sauna GameTests and survival checks in the next requested pack build (#3723). **Issues:** opened #3723.
-- **2026-12-27 17:02 MST** · me · `h-3b7c71` — Guard Draconic crystal ticks in Ponder worlds (#3717). **Next:** Build and run the full client: open from guide and crystal, play all beats, close and repeat; test a real linked pair.
+- **2026-12-27 17:04 MST** · codex-mcp-client · `h-65910b` — Sacrificial Plinth #3712 · Nine tiered rituals, offhand sacrifices, storage-only chalices, portable Blood Vessels and animated Dusk UI.
 <!-- /composite:deltas -->
 
 Earlier 27 December entries are in [the dated archive](docs/handoff/deltas-2026-12-27.md). Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
