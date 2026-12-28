@@ -193,6 +193,13 @@ public final class CheckMeshCache {
         }
         long full = used();
         System.out.printf("25%%=%.2f MiB all=%.2f MiB%n", (partial - start) / 1048576., (full - start) / 1048576.);
+        int tracked = 0;
+        for (int pass = 0; pass < 2; pass++) {
+            tracked = 0;
+            for (var model : MODELS.values()) tracked += CheckBoneMatrices.track(model.topLevelBones());
+            assert tracked == 19102;
+        }
+        System.out.printf("tracked twice=%d retained=%.2f MiB%n", tracked, (used() - start) / 1048576.);
         if (!times.isEmpty()) {
             assert cold < partial && partial < full;
             Collections.sort(times);

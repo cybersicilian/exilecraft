@@ -30,7 +30,7 @@ Storing the parsed tree instead took more heap in an initial test and required r
 
 Only the built-in factory and audited mod sources qualify. Models outside 16–2,048 cubes and
 unsupported face layouts keep their original lists. In the replay 374 of 812 models qualified.
-The scratch buffer is bounded to 475 bytes per cube. LZ4 uses the Java implementation already
+The byte buffer uses 477 bytes per cube plus four per nonempty cube list. LZ4 uses the Java implementation already
 in Minecraft. The test checks all 73,556 packed cubes and 1,414,472 vertices, including raw
 floating-point bits, UVs, missing faces and identity sharing between corners. It exercises concurrent
 first access, mutation, independent reloads, custom factories and pack overrides.
@@ -43,10 +43,45 @@ first access, mutation, independent reloads, custom factories and pack overrides
 
 Two pairs of fresh JVMs used Serial GC and a 384 MiB heap, before and after adding the default-on switches. The baseline's drift shows the
 noise in process-wide heap deltas. The seeded sample illustrates partial use. A real route may
-load a different mix. Expect negligible savings after every mesh has been accessed. First access
+load a different mix. This initial version recovered little after every mesh had been accessed. First access
 to a packed model took 1.38–1.76 ms at p95. The slowest observations were 8.59 and 12.37 ms in these low-priority replays. Check simultaneous first
 draws in inventory and combat, especially on a slower CPU. Packing adds temporary allocation
 and CPU during reload. No frame-rate improvement or whole-game peak reduction is established here.
+
+## Warm models and animations
+
+This follow-up compares the earlier .8 code at `dd2ca4f9b` with the same packed models
+and linear key sharing enabled on both sides. Each pair used fresh Java 21 processes,
+384 MiB heaps, one processor and Serial GC with full compaction at every sample.
+These are increases in **retained Java heap** in two separate offline replays.
+Keep them separate from each other and from live process measurements.
+
+| Post-GC MiB | Normal before | Normal after | Compact before | Compact after |
+|---|---:|---:|---:|---:|
+| 812 models loaded | 39.92 | 35.94 | 39.92 | 35.94 |
+| Seeded quarter opened | 60.98 | 55.32 | 60.98 | 55.32 |
+| All models opened | 113.64 | 103.69 | 113.64 | 103.69 |
+| All 19,102 bones tracked twice | 113.64 | 107.23 | 113.64 | 107.23 |
+| 258 animation files, nine mods | 26.21 | 21.82 | 26.21 | 21.82 |
+
+The mesh encoder indexes immutable pivots, rotations and dimensions within one model.
+It drops the hash table after packing. The first draw uses a dense array of references
+and keeps editable normals and corners separate. Lists lose unused capacity. For the
+374 packed models, untracked built-in bones release three identity matrices before
+publication. A first matrix read or write restores the three together, once per bone.
+Frontier bosses can enable tracking for an entire skeleton. Forcing this on every bone
+spent 3.54 MiB of the initial 9.95 MiB warm saving. The other 6.41 MiB survived.
+First access p95 was 1.64 ms in Normal and 1.48 ms in Compact in the matched pair.
+Timing varied with host load. Check first draws and boss attachments live.
+
+The animation replay covers the nine additional namespaces listed in
+[memory budgets](memory-budget.md#nightly-8-mod-loading-and-effects). It preserves all
+344,130 positions. The 340,735 replacements include 44,190 Catmull-Rom positions with
+two constant control points and 74,258 other newly eligible positions. Sharing requires
+the same built-in curve, endpoint and control point identities, argument order and
+duration bits. Scripted values, custom curves, step keys and pack overrides stay separate.
+The test samples the real interpolator at a quarter and three quarters of each replaced
+key. The dictionary lives only during a file bake.
 
 ## Punchy geometry
 
@@ -67,13 +102,14 @@ full traversal matched 19,102 bones and tested overrides, mappings and failed pa
 Run `tools/perf/check-geometry.sh "$GAME"` with Java 21, the cached NeoForge 21.1.267 ModDev
 artifacts and the .7 managed .minecraft directory. Use the local agent-check wrapper where
 installed. The tests use the pinned jars, a logger stand-in, simulated packs and direct hook
-calls. They do not simulate mixin transformation or third-party factory registration. Counts
+calls. The bone check transforms the actual GeckoLib class in isolation. Other hooks
+run directly and third-party factory registration remains a live check. Counts
 are pinned to the measured corpus. The animation control logs the four existing .7 parse errors listed in [memory budgets](memory-budget.md#nightly-8-mod-loading-and-effects). Recheck the consumers, version gates and limits on upgrades.
 
 | JVM property, default true | Set false to disable |
 |---|---|
-| `exilecraft.optimize.geometry` | Cold mesh packing |
-| `exilecraft.optimize.animationKeys` | Linear animation key sharing |
+| `exilecraft.optimize.geometry` | Mesh packing, vector sharing and deferred bone matrices |
+| `exilecraft.optimize.animationKeys` | Constant animation key sharing, including built-in curves |
 | `exilecraft.optimize.punchyGeometry` | Deferral of unmapped Punchy geometry |
 
 The diagnostic overrides `-Dexilecraft.eagerMeshes=true` and `-Dexilecraft.eagerPunchyGeometry=true`

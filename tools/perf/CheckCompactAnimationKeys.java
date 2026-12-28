@@ -42,6 +42,12 @@ public final class CheckCompactAnimationKeys {
         var x = new ObjectArrayList<>(List.of(a, b, key(1), key(+0d), key(-0d), scripted, stepped, curved, withArgs));
         var y = List.of(a, b, key(1));
         var z = new ObjectArrayList<>(List.of(key(1)));
+        var other = new Keyframe<MathValue>(1, START, END, EasingType.CATMULLROM, args.reversed());
+        var dynamic = new Keyframe<MathValue>(1, START, END, EasingType.CATMULLROM, List.of(START, expression));
+        EasingType custom = unused -> value -> value;
+        var extension = new Keyframe<MathValue>(1, START, END, custom);
+        var sine = new Keyframe<MathValue>(1, START, END, EasingType.EASE_IN_SINE);
+        z.addAll(List.of(curved, other, dynamic, extension, sine, sine));
         var stack = new KeyframeStack<>(x, y, z);
         var bone = new BoneAnimation("test", stack, new KeyframeStack<>(), new KeyframeStack<>());
         var events = new Animation.Keyframes(new SoundKeyframeData[0], new ParticleKeyframeData[0],
@@ -54,7 +60,13 @@ public final class CheckCompactAnimationKeys {
         assert x.get(3) != x.get(4);
         assert Double.doubleToRawLongBits(x.get(4).length()) == Double.doubleToRawLongBits(-0d);
         assert x.get(5) == scripted && reads.get() == 0;
-        assert x.get(6) == stepped && x.get(7) == curved && x.get(8) == withArgs;
+        assert x.get(6) == stepped && x.get(7) != curved && x.get(7) == z.get(1) && x.get(8) == withArgs;
+        assert z.get(2) != z.get(1) && z.get(2).easingArgs().getFirst() == args.getLast();
+        assert z.get(3) == dynamic && z.get(4) == extension && reads.get() == 0;
+        assert z.get(5) == z.get(6) && z.get(5) != sine && z.get(5) != z.getFirst();
+        var first = args.getFirst();
+        args.set(0, START);
+        assert z.get(1).easingArgs().getFirst() == first;
         assert curved.easingArgs() == args && withArgs.easingArgs() == args;
         assert y.get(0) == a && y.get(1) == b;
         assert animation.keyFrames() == events && animation.loopType() == Animation.LoopType.HOLD_ON_LAST_FRAME;

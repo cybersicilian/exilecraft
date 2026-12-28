@@ -226,6 +226,7 @@
     "iris.CompactSkyMixin",
     "moonlight.GeneratedFoldersMixin",
     "geckolib.CompactAnimationMixin",
+    "geckolib.DeferredBoneMixin",
     "tconstruct.MaterialModelsMixin",
     "geckolib.StreamGeometryMixin",
     "decocraft.CompactTextureSourceMixin",
