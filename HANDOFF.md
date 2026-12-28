@@ -130,7 +130,7 @@ Prior alpha and server ZIP checks in 2026-12-27/break. Keep `refs/rescue/exilecr
 
 **2026-12-27 · [#3707](https://github.com/cybersicilian/exilecraft/issues/3707)** · [Contabo](server/README.md) requested f388de544ff4 at 16:00:52 MST, reconfirmed 16:01:05, closed admission and reopened 16:07:07. Previous a050b04262af. Public status lacks running SHA. [#3708](https://github.com/cybersicilian/exilecraft/issues/3708). Pod overflow uses safe hall floor locally. Run WakeArrivalGameTest (#3337). Stopped backup tested. QA 28d61da292c8 unbootable. Rollback simulated.
 
-**2026-12-27 · [#3706](https://github.com/cybersicilian/exilecraft/issues/3706)** · [Player site](https://mc.iancaltabiano.com/) live 68fc3493. All 11 [changelog](https://mc.iancaltabiano.com/changelog) tags verified on GitHub and filters tested at 320, 390 and 1280 px. Nightly .5 and signed 104 unchanged. .5 source f31b0138c, .4 source 58ff7ac05. Preview 1 and launcher 1.0.0 use publication receipts. Downloads and setup first. Tested 320–1920 px and /download bookmarks. Use cloud.py art for icons. Public builds require [verified tags](launcher/delivery/README.md#git-build-tags) and gameplay notes. Use the exact build SHA with `--push-tag-from`. [Map](https://cybersicilian.github.io/exilecraft/advancements.html) live bd4e0d23. Local wiki uses tools/wiki/player and game data. Reference retains design notes. Check test_player.py and links on next Pages run.
+**2026-12-27 · [#3706](https://github.com/cybersicilian/exilecraft/issues/3706)** · [Player site and release notes](docs/handoff/current-state-archive/03a-earlier-checks-before-nightly-5.md#player-site-and-release-notes-27-december).
 
 **2026-12-27 · [#3703](https://github.com/cybersicilian/exilecraft/issues/3703)** · [Launcher](launcher/README.md) 1.1.3 build 104 signed and live. Site favicon and native icons match. Verified all downloads, 1.1.0 upgrade and Apple silicon Dock. Existing installs need a fresh download for Finder or Explorer. 2026-12-27/the/work/release has receipts, for/work/release holds 103. Roll forward only. No OS publisher signatures. Receiver offline.
 
@@ -340,11 +340,11 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-27 16:57 MST** · codex-mcp-client · `h-dcad0a` — Pack version on startup, loading overlay and title screen (#3722). **Next:** Nightly .6 owner to rebuild exile-earlywindow and check the three labels in game.
 - **2026-12-27 16:55 MST** · codex-mcp-client · `h-a414a9` — Dry Leather #3719 reinforces Travelers’ gear and makes pack panels, saddles and accessories. **Next:** Run PartBuilderByHandGameTest and inspect armor and loom recipes at the next build. **Issues:** opened #3724.
 - **2026-12-27 16:55 MST** · codex-mcp-client · `h-39123d` — Sprite checks at export and .6 publish (#3722). **Next:** Verify .6 final archive.
 - **2026-12-27 16:50 MST** · codex-mcp-client · `h-7d7e08` — Landed the rift, smith, coupling, last order and Delve checks at 9380797735, then updated progression at 8c06a6bf43. **Next:** Nightly .6 owner h-b90e50 has both pins on c-4b4446.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-27 16:45 MST** · codex-mcp-client · `h-93cfc9` — Demon Altar #3712: four chalices, sacrifices, two deeper foundations, channeled Resonance rites, animation and UI. **Next:** #3722 combined build owner to include Heartblood on main, check GameTest with Frontier + Iron’s, multiplayer, rejoin and VFX.
 - **2026-12-27 16:43 MST** · codex-mcp-client · `h-c978e5` — Act 6 holograms can order MineTorio construction drones empty-handed. **Next:** Release owner h-b90e50 handles combined .6 build (#3722).
 - **2026-12-27 16:42 MST** · codex-mcp-client · `h-3e47bd` — 41 stand-ins replaced, 497 heirloom layers shipped in local JARs (#3285). **Next:** Nightly .6 owner picks up main (#3722).
