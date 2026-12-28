@@ -111,7 +111,7 @@ Additional [earlier Nightly features and test results, mobs and Dynamic Trees](d
 
 **2026-12-27 · [Journal multiblocks](docs/multiblocks.md#plans-one-viewer-for-every-multiblock)** · Grid, orbit, zoom, cutaways, folders and sharing. Shipped in .7 (#3716).
 
-**2026-12-27 · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · [.6 Compact](docs/memory-budget.md) joined twice in separate processes. First minute 9.69 / 8.54 GiB, 80 / 61% GC pauses. DH and resolution varied. [RAM goal](http://exo/#/orchestrator?t=t-e95a3a660d) follows .7 with both rebuilt and 37 file-backed archives. Verify [archives and models](docs/compact-archives.md), [tints](docs/compact-memory.md), lighting, atlas, reloads and animation sharing. 8 GB unverified.
+**2026-12-27 · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · [.6 Compact](docs/memory-budget.md) joined twice in separate processes. First minute 9.69 / 8.54 GiB, 80 / 61% GC pauses. DH and resolution varied. [RAM goal](http://exo/#/orchestrator?t=t-e95a3a660d) follows .7 with both rebuilt and 37 file-backed archives. After .7, [archive priority](docs/compact-archives.md) saved another 28 MiB in isolation. Verify handle count, models, [tints](docs/compact-memory.md), lighting, atlas, reloads and animation sharing. 8 GB unverified.
 
 **2026-12-27 · [Foundry Keeper](docs/bosses/06-foundry-keeper.md)** · The Archivist requires the caller's own Act 4 or later and local night. Offline Java analysis and 264 simulated cases passed. Run FoundryGameTest on the next authorized build and check mixed-act visitors in [#3702](https://github.com/cybersicilian/exilecraft/issues/3702).
 

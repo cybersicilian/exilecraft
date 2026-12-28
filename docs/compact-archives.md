@@ -1,4 +1,4 @@
-# Compact heap reductions for Nightly .7
+# Compact heap reductions for Nightly .7 and later
 
 [Memory work #3709](https://github.com/cybersicilian/exilecraft/issues/3709) · [Combined build #3726](https://github.com/cybersicilian/exilecraft/issues/3726) · 27 December 2026
 
@@ -15,7 +15,51 @@ These are aggregate first strong paths, with a 128 KiB reporting threshold. Shar
 other owners. The private snapshot was deleted after analysis. Exclude its eight-second capture from
 play measurements. See also [process and native memory](compact-memory.md).
 
-## Java 21 offline results
+## Which byte arrays Compact can shed
+
+The earlier .6b JFR count was 823.3 MiB. Grouping the later sanitized paths by the field referencing
+each byte array gives **759.55 MiB across 3,957,494 arrays** in reported groups. The 128 KiB cutoff
+applied to each path group, including groups containing many small arrays. The difference from the
+earlier count cannot be assigned exactly because the timestamps also differ.
+
+| First owner observed | MiB | Action |
+|---|---:|---|
+| Nested archive channels | 342.66 | Replace duplicate heap copies with verified local files. Keep the archives available. |
+| String backing arrays | 181.31 | Includes 52.33 MiB of resource paths and 12.03 MiB of Decocraft texture text. Only the proven unused texture field is skipped in .7. |
+| ZipFS central directories | 102.25 | Keep for open resource and class lookups. |
+| ZipFS entry names | 76.68 | Keep the filename index. Removing entries risks missing resources. |
+| Unix path storage | 32.98 | Includes 31.46 MiB under model suppliers. .7 reconstructs eligible paths on demand. |
+| Other reported owners | 23.67 | Includes ZIP, network, occlusion, chunk lighting and audio buffers. No blanket cache clearing. |
+
+Of the nested archive channels, 471 lead to UnionFS embedded file metadata (220.60 MiB)
+and 283 to ZipFS channels under JarJar (122.06 MiB). A separate 0.92 MiB byte channel
+served an active looping sound. These are attribution figures, not guaranteed savings.
+
+## After .7: prioritize the largest nested archives
+
+The .7 package has 194 direct nested JARs. Expanding the file-backed set from 37 to 93 uses
+94.20 MiB of temporary storage instead of 80.18 MiB. The policy caps attempted bytes at 128 MiB.
+A bounded queue orders eligible archives by size before staging. This keeps late large files
+from losing their slots to small files. NeoForge still discovers the mods in its original order.
+
+| Isolated replay of .7 dependencies | Staged | Retained heap increase | Byte arrays within that increase |
+|---|---:|---:|---:|
+| Standard | 0 | 253.84 MiB | 213.57 MiB |
+| Shipped .7 Compact | 37 | 62.08 MiB | 53.32 MiB |
+| Expanded Compact | 93 | 34.06 MiB | 25.33 MiB |
+
+The two Compact rows are medians of three separate Java 21 processes each. Timed staging took
+1.82 s and 1.90 s respectively at the median with substantial variation. All 35,198 entries,
+29,547 class entries and the multi-release lookup produced the original digest. The expanded
+rule saves a further 28 MiB in this workload. The live game also uses native memory and OS
+file cache. Measure its footprint, handle count and GC pauses after a combined build.
+
+This replay used 112 more open file descriptors (369 versus 257). On Unix, if fewer than 1,024
+descriptors remain before staging or the count is unavailable, Compact keeps the old 512 KiB
+minimum and 64-file limit. Windows uses the expanded limits. Confirm handle use, cleanup,
+resource reloads, two joins and sustained play on the actual 8 GB target.
+
+## Java 21 offline results for .7
 
 | Isolated workload | Original heap | Compact heap | Content check |
 | --- | ---: | ---: | --- |
@@ -33,8 +77,8 @@ graphics budgets and frame stalls need a new measurement. No 8 GB acceptance cla
   file-backed copy and registers the resulting URI for round trips. The backing path changes,
   while FML still owns parent association, dependency selection and verification. It never adds
   a mod to the discovery pipeline. Retest this behavior on loader upgrades.
-* Compact stages declared direct archives of at least 512 KiB. The limits are 64 successful
-  copies, 128 MiB attempted and at least 256 MiB free at each copy. The .6 test staged 37 files
+* Compact stages declared direct archives of at least 128 KiB when expanded. The limits are 96
+  candidates, 128 MiB attempted and at least 256 MiB free at each copy. The .6 test staged 37 files
   totaling 80.18 MiB. Fresh temporary directories avoid reuse of stale binaries. Java removes
   the files on normal exit. A hard kill may leave temporary files. Unavailable storage and the
   JVM option `-Dexilecraft.keepNestedArchives=true` use ordinary discovery.
@@ -72,6 +116,12 @@ check_archives true "${stock##*hash=}"
 The .6 lookup digest was `320a1343842fdbad14826cd660c9a47cce7cb03642e441195b7d3b814b6e54cb`.
 Standard, Compact, Compact opt-out and inaccessible temporary storage matched. Only Compact with
 working storage staged files. Normal process exit left the test temp directory empty.
+
+For a byte-array count add `-DmeasureArrays=true` to the test JVM, with a writable temporary
+directory. JFR counts objects after collection inside this test process. The fourth argument
+can require an exact staged count after the expected digest. For the .7 fixture, expect 93
+with expanded limits, 37 under the Unix limit and zero for Standard, opt-out or failed staging.
+Run the unavailable-storage control without the JFR option since JFR itself needs temporary space.
 
 ## Combined build checks
 

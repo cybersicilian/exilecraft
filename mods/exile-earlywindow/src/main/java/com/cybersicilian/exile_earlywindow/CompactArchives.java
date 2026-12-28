@@ -1,13 +1,17 @@
 package com.cybersicilian.exile_earlywindow;
 
 import cpw.mods.niofs.union.UnionFileSystemProvider;
+import java.io.File;
 import java.io.IOException;
+import java.lang.management.ManagementFactory;
 import java.net.URI;
 import java.nio.file.FileSystems;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
+import java.util.PriorityQueue;
 import java.util.regex.Pattern;
 import net.neoforged.jarjar.metadata.MetadataIOHandler;
 import net.neoforged.neoforgespi.locating.IDependencyLocator;
@@ -26,12 +30,31 @@ public final class CompactArchives implements IDependencyLocator {
     private static final Pattern ENTRY = Pattern.compile("META-INF/jarjar/[a-zA-Z0-9_][a-zA-Z0-9_.+-]*\\.jar");
     private static final long BUDGET = 128L << 20;
 
+    // On Unix each extra staged JAR can cost two open descriptors. Keep .7 limits
+    // when the process has little headroom for the rest of startup and gameplay.
+    private static boolean canExpand() {
+        if (File.separatorChar == '\\') return true;
+        try {
+            return ManagementFactory.getOperatingSystemMXBean() instanceof com.sun.management.UnixOperatingSystemMXBean os
+                    && os.getMaxFileDescriptorCount() - os.getOpenFileDescriptorCount() >= 1024;
+        } catch (RuntimeException | LinkageError unavailable) {
+            return false;
+        }
+    }
+
+    private record Candidate(UnionFileSystemProvider provider, Path jar, long size) {}
+
     @Override public int getPriority() { return DEFAULT_PRIORITY + 1; }
 
     @Override public void scanMods(List<IModFile> mods, IDiscoveryPipeline pipeline) {
         if (!Boolean.getBoolean("exilecraft.compact") || Boolean.getBoolean("exilecraft.keepNestedArchives")) return;
-        long available = BUDGET;
-        int count = 0;
+        // Bound the plan even with extra mods. Small dependencies discovered early
+        // must never crowd out the large archives that dominate retained heap.
+        boolean expanded = canExpand();
+        int limit = expanded ? 96 : 64;
+        long minimum = (expanded ? 128L : 512L) << 10;
+        var bySize = Comparator.comparingLong(Candidate::size);
+        var largest = new PriorityQueue<>(bySize);
         for (var mod : mods) {
             try {
                 Path meta = mod.findResource("META-INF/jarjar/metadata.json");
@@ -45,11 +68,22 @@ public final class CompactArchives implements IDependencyLocator {
                         Path jar = mod.findResource(entry.path());
                         if (!Files.isRegularFile(jar)) continue;
                         long size = Files.size(jar);
-                        if (size < 512 * 1024 || size > available || count >= 64) continue;
-                        available -= size;
-                        if (stage(provider, jar, size)) count++;
+                        if (size < minimum || size > BUDGET) continue;
+                        largest.add(new Candidate(provider, jar, size));
+                        if (largest.size() > limit) largest.remove();
                     }
                 }
+            } catch (IOException | RuntimeException e) {
+                LOG.debug("Using normal nested archive discovery", e);
+            }
+        }
+        long available = BUDGET;
+        int count = 0;
+        for (var entry : largest.stream().sorted(bySize.reversed()).toList()) {
+            if (entry.size() > available) continue;
+            available -= entry.size();
+            try {
+                if (stage(entry.provider(), entry.jar(), entry.size())) count++;
             } catch (IOException | RuntimeException e) {
                 LOG.debug("Using normal nested archive discovery", e);
             }

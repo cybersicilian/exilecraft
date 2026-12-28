@@ -15,6 +15,8 @@ import java.util.ServiceLoader;
 import java.util.TreeSet;
 import java.util.zip.ZipFile;
 import java.util.zip.ZipInputStream;
+import jdk.jfr.Recording;
+import jdk.jfr.consumer.RecordingFile;
 import net.neoforged.fml.loading.moddiscovery.locators.JarInJarDependencyLocator;
 import net.neoforged.neoforgespi.locating.IDependencyLocator;
 import net.neoforged.neoforgespi.locating.IDiscoveryPipeline;
@@ -73,6 +75,28 @@ public final class CheckCompactArchives extends JarInJarDependencyLocator {
         }
     }
 
+    // Record class totals in this offline test JVM only. Never inspect another process.
+    private static long arrays() throws Exception {
+        Path dest = Files.createTempFile(Path.of("."), "totals-", ".jfr");
+        try (Recording recording = new Recording()) {
+            recording.enable("jdk.ObjectCountAfterGC");
+            recording.start();
+            System.gc();
+            recording.stop();
+            recording.dump(dest);
+            long total = -1;
+            for (var event : RecordingFile.readAllEvents(dest)) {
+                if ("jdk.ObjectCountAfterGC".equals(event.getEventType().getName())
+                        && "[B".equals(event.getClass("objectClass").getName()))
+                    total = event.getLong("totalSize");
+            }
+            if (total < 0) throw new AssertionError("No byte-array count");
+            return total;
+        } finally {
+            Files.deleteIfExists(dest);
+        }
+    }
+
     public static void main(String[] args) throws Exception {
         var provider = (UnionFileSystemProvider) FileSystemProvider.installedProviders().stream()
                 .filter(p -> p.getScheme().equals("union")).findFirst().orElseThrow();
@@ -96,8 +120,13 @@ public final class CheckCompactArchives extends JarInJarDependencyLocator {
                 }
             }
         }
+        boolean measure = Boolean.getBoolean("measureArrays");
+        long arraysBefore = measure ? arrays() : 0;
         long before = used();
+        long start = System.nanoTime();
         service.scanMods(List.copyOf(mods), pipeline);
+        long elapsed = (System.nanoTime() - start) / 1_000_000;
+        System.out.printf("stage ms=%d%n", elapsed);
         var digest = MessageDigest.getInstance("SHA-256");
         for (var path : jars) {
             loader.loadModFileFrom(parent(path.getFileSystem().getPath("/")),
@@ -105,8 +134,12 @@ public final class CheckCompactArchives extends JarInJarDependencyLocator {
             check(OPEN.getLast(), path, digest);
         }
         String hash = HexFormat.of().formatHex(digest.digest());
+        long delta = used() - before;
+        if (measure) System.out.printf("byte arrays %.2f MiB delta%n", (arrays() - arraysBefore) / 1048576.);
         System.out.printf("archives=%d staged=%d entries=%d classes=%d overlays=%d heap=%.2f MiB hash=%s%n",
-                OPEN.size(), backed, files, classes, overlays, (used() - before) / 1048576., hash);
+                OPEN.size(), backed, files, classes, overlays, delta / 1048576., hash);
+        if (args.length > 3 && backed != Integer.parseInt(args[3]))
+            throw new AssertionError("Unexpected staged count: " + backed);
         if (files == 0 || OPEN.size() != jars.size() || (backed > 0) != Boolean.parseBoolean(args[1]))
             throw new AssertionError("Unexpected inventory or backing");
         if (args.length > 2 && !hash.equals(args[2])) throw new AssertionError("Lookup results differ");
