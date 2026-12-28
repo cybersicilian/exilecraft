@@ -1,7 +1,35 @@
 {
-  "build": 105,
-  "version": "1.1.4",
+  "build": 106,
+  "version": "1.1.5",
   "entries": [
+    {
+      "name": "Modpack 0.1.0-alpha.20261227.7",
+      "versionId": "0.1.0-alpha.20261227.7",
+      "manifest": "5724fe596b2bd2c7b5c0f675cf9cd15566115b2a3f91c24a886ed312d4d33760",
+      "archive": "bc3d113da9fa7da7239640a986bc5b97dab71a830bee80f84d110942d59dd5de",
+      "date": "27 DEC 2026",
+      "items": [
+        "Open the Sacrificial Plinth’s illustrated book to choose from 15 rites. Carry blood, call a wolf or golem, change the weather or bind a soul to your gear.",
+        "Draft a blueprint, copy a whole building and save designs in a private server library. Rotate and zoom the isometric view or peel back the roof to see inside. Organize builds with folders, icons and favorites. Send a copy to another player, even while they’re offline. It waits in their journal.",
+        "Open doors and windows to exchange heat and moisture between rooms and the outdoors. Cure timber on indoor drying racks, build a sauna and watch heat, cold and humidity change exposed materials. Heat speeds up rot in damp rooms and makes dry rooms more flammable.",
+        "Read clearer rift directions in Act 10 and inspect the Draconic Crystals demonstration with its new preview fix.",
+        "Look for 256 rotating title messages and a more spacious version footer. Aether’s loading tips are disabled.",
+        "Roll 33 powers across 11 heirloom forms and find heirloom drops across the full range of supported Tinkers gear. Realm commissions now have 46 more illustrated parts.",
+        "The server list remembers characters by account and address. First-time servers show “Join to load.” The launcher carries your saved roster forward when you update.",
+        "Compact uses less memory for nested mods, animations and models and does less work during login. It skips extra submarine lighting effects and remains experimental on 8 GB systems.",
+        "Explore the Overworld to uncover terrain on the World Almanac map. Select a discovered place to see its marker.",
+        "Follow clearer steps for 69 processes in the Ledger, demonstrations and in-game books, alongside 310 revised hints."
+      ]
+    },
+    {
+      "name": "Launcher 1.1.5",
+      "date": "27 DEC 2026",
+      "items": [
+        "Adjust the Java heap with the RAM slider. Reset it to use the selected profile’s default. Custom settings in Minecraft Launcher and Prism are preserved.",
+        "Compact excludes Distant Horizons before launch. Standard restores the same verified mod without changing your worlds or terrain data.",
+        "Keep saved character profiles and pending deletions when carrying player data to a new release."
+      ]
+    },
     {
       "name": "Modpack 0.1.0-alpha.20261227.6",
       "versionId": "0.1.0-alpha.20261227.6",

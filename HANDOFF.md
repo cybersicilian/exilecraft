@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 20:30 MST, by codex-mcp-client: Rewrote player guidance across 310 existing hints, all 69 processes, Ponder demos, loading clues, books, Ledger, recipes, advancements, gear and wiki. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 20:42 MST · .7 assembled, testing. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -99,7 +99,7 @@ Further work and its latest recorded status are in the [2026-12-20 status archiv
 Additional current work is recorded in [the current state archive](docs/handoff/current-state-archive.md).
 Additional [earlier Nightly features and test results, mobs and Dynamic Trees](docs/handoff/current-state-2026-12-27-overflow.md).
 
-**2026-12-27 · [Nightly .7](http://exo/#/card/c-39a7a8) · [#3726](https://github.com/cybersicilian/exilecraft/issues/3726)** · h-1a447c owns 2026-12-27/so/work. Await guide and active edits before cut. Through 0eac64394, includes atlas, blueprint cuts, Compact #3709, roster carry, DH switch and RAM slider. .6 and 105 are live. Verify one paired build plus signed launcher, then h-36c793 coordinates two Compact joins. Check two-account portraits separately.
+**2026-12-27 · [Nightly .7](http://exo/#/card/c-39a7a8) · [#3726](https://github.com/cybersicilian/exilecraft/issues/3726)** · h-1a447c owns 2026-12-27/so/work. Ian authorized the cut after committed changes and a free slot. Built 7001070e1, client 5724fe596b2b and host bc3d113da9fa. 391 shared JARs agree, all 543 layers and 18 help assets checked. .6 remains live pending launch checks, launcher 106 and paired delivery. h-36c793 coordinates two live joins.
 
 **2026-12-27 · Nightly .6:** [Release record](docs/handoff/current-state-2026-12-27-overflow.md#nightly-6-release-record).
 
@@ -149,7 +149,7 @@ Further current-state details: [current state archive](docs/handoff/current-stat
 - Blocked, S, #3733 — Verify open and closed vents in pack.
 - Blocked, S, #3730 — Test steam and fire rates in pack.
 - Agents, S, [#3728](https://github.com/cybersicilian/exilecraft/issues/3728) — Restore the installer fixture so all nine backup tests pass.
-- Blocked, L, [#3726](https://github.com/cybersicilian/exilecraft/issues/3726) — Wait for chats, then verify paired .7, both profiles and rollback.
+- Blocked, L, [#3726](https://github.com/cybersicilian/exilecraft/issues/3726) — Verify paired .7, both profiles and rollback before publishing.
 
 - Blocked, S, [#3719](https://github.com/cybersicilian/exilecraft/issues/3719) — Verify racks, pans, armor and packs at the next build.
 - Agents, M, [#3724](https://github.com/cybersicilian/exilecraft/issues/3724) — Recheck 40 station clashes on the release index.
