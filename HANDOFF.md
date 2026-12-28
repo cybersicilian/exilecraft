@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 15:42 MST, by codex-mcp-client: Codified multiblock size in the progression principles and linked the seven scalable families and four fixed Works (#3760). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 15:50 MST, by codex-mcp-client: Fixed Oritech mask and formed body lighting (#3759, #268). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -82,7 +82,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-28 · Bead icons · [#3750](https://github.com/cybersicilian/exilecraft/issues/3750)** · Purse and town amounts share inline item art. Hover a purse row for its bead name. Targeted javac, economy tests and font preview passed. Check 803 garnets on the paired client for 8 topaz and 3 garnet icons.
 
-**2026-12-28 · [Machine services](docs/machine-services.md)** · #3759. Single-arm night output and vault cadence fixed. Core + Frontier built, 97 Core tests and 7 service_fittings passed. Isolated client with Oritech 1.2.14 checked all three grades on 11 specialist families, mixed fan, both transfer axes, sparks and lamps. Use Create Additions and progression item/block/fluid tags on the test server.
+**2026-12-28 · [Machine services](docs/machine-services.md)** · #3759. Fixed Oritech glow masks (#268) and formed body lighting. Full pack with private 1.2.15 (release still 1.2.14), seeded Survival, one client and a second player's packets. All three grades, 11 specialists, shared fans, two chute axes, bench, lamps and sparks checked. Powered pairs took 84/77/72 ticks vs 100. Core + Wilderness 471 passed, one replay skipped. Rebuild Wilderness with Legends for surfaceVisitsSince.
 
 **2026-12-28 · [Every Compat](docs/everycomp-models.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · [.8 consolidation](docs/content-consolidation.md) shared 142,244 wet/dry model pairs in replay. All trials off, zero IDs pruned. After #3750 clearance h-d65612 tests both profiles, registry audit, RAM, shaders, packs and rejoin.
 
@@ -140,7 +140,7 @@ Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{early
 
 - Blocked, M, [#267](https://github.com/cybersicilian/exilecraft/issues/267) — Keep the pack pin. On an approved fork build verify LaserGridGameTest and one receiver driving a 256 RPM motor.
 
-- Human, M, [#3759](https://github.com/cybersicilian/exilecraft/issues/3759) — Check full-pack Survival placement, inspection, motion and multiplayer visibility.
+- Human, M, [#3759](https://github.com/cybersicilian/exilecraft/issues/3759) — Check remaining layouts, motion, reload and independent remote rendering on a dedicated server.
 
 - Human, S, [#3757](https://github.com/cybersicilian/exilecraft/issues/3757) — Confirm Exo approval and a successful first daily retention receipt, including a safe no-op.
 
@@ -352,6 +352,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-28 15:50 MST** · codex-mcp-client · `h-229de1` — Fixed Oritech mask and formed body lighting (#3759, #268). **Next:** Keep #3759 open for remaining layouts, reload and dedicated client visuals.
 - **2026-12-28 15:42 MST** · codex-mcp-client · `h-cba2a9` — Codified multiblock size in the progression principles and linked the seven scalable families and four fixed Works (#3760). **Next:** Apply the principle when reviewing new multiblock layouts.
 - **2026-12-28 15:41 MST** · codex-mcp-client · `h-9e9fc6` — CelesTech retained 51.25 MiB less after direct machine uploads and 45 MiB less at 240 simulated ticks in both offline profiles (#3709). **Next:** #3750 h-d65612 include MachineUploadMixin and the two Defer meshes hooks together after clearance.
 - **2026-12-28 15:39 MST** · `h-fb858e` #3760 · 28 drawings, service covers, upgrades and build book. Live checks in #3759.

@@ -7,6 +7,7 @@ import java.util.Map;
 import javax.annotation.Nullable;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LevelRenderer;
+import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.block.BlockRenderDispatcher;
@@ -17,6 +18,7 @@ import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.client.resources.model.ModelManager;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.RenderShape;
@@ -42,6 +44,7 @@ public final class FormedMasterRenderer implements BlockEntityRenderer<FormedMas
         com.cybersicilian.exile_core.ui.client.machine.MachinePlate.draw(be, pose, buffers);   // the control part's plate (#2552)
         BakedModel model = model(be.model());
         float formed = FormedBodyRenderer.ease(FormedBodyRenderer.forming(be.body(), level, partial));   // #2547
+        light = surfaceLight(level, be.getBlockPos(), light);
         int glow = FormedBodyRenderer.light(be.body(), light);
         if (model == null || formed < 1f) frame(be, level, pose, buffers, light, model == null ? 1f + 0.12f * (1f - formed) : 1f - formed);
         pose.pushPose();
@@ -85,6 +88,24 @@ public final class FormedMasterRenderer implements BlockEntityRenderer<FormedMas
             pose.popPose();
         }
     }
+
+    // The controller can be an opaque cell with zero light inside. Sample its faces for the
+    // shared model and fittings, keeping daylight and nearby lamps independent of one another.
+    private static int surfaceLight(Level level, BlockPos pos, int light) {
+        int block = LightTexture.block(light);
+        int sky = LightTexture.sky(light);
+        BlockPos.MutableBlockPos sample = new BlockPos.MutableBlockPos();
+        for (Direction face : FACES) {
+            sample.setWithOffset(pos, face);
+            if (!level.hasChunkAt(sample)) continue;
+            int adjacent = LevelRenderer.getLightColor(level, sample);
+            block = Math.max(block, LightTexture.block(adjacent));
+            sky = Math.max(sky, LightTexture.sky(adjacent));
+        }
+        return LightTexture.pack(block, sky);
+    }
+
+    private static final Direction[] FACES = Direction.values();
 
     /** The baked formed model, or null when there is none (or it failed to load) and the frame is drawn instead. */
     @Nullable

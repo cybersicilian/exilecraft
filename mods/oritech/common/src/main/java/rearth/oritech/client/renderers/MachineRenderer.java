@@ -58,7 +58,9 @@ public class MachineRenderer<T extends BlockEntity & GeoAnimatable> extends GeoB
             if (this.renderer.getGeoModel() instanceof MachineModel<T> machineModel) {
                 var basePath = machineModel.getBaseTexturePath(animatable);
                 var path = GeoAbstractTexture.appendToPath(basePath, "_glowmask");
-                return AutoGlowingTexture.getRenderType(path);
+                // This is already a finished mask. GeckoLib would append _glowmask again
+                // and its automatic glow pass can obscure the casing under Iris.
+                return RenderType.entityTranslucentEmissive(path, false);
             }
             
             return AutoGlowingTexture.getRenderType(getTextureResource(animatable));
