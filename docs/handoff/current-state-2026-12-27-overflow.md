@@ -9,3 +9,11 @@
 ## Nightly .6 release record
 
 **2026-12-27 · [Nightly .6](http://exo/#/card/c-4b4446) · [#3722](https://github.com/cybersicilian/exilecraft/issues/3722)** · Published [modpack 64f38a66c](https://github.com/cybersicilian/exilecraft/tree/modpack-v0.1.0-alpha.20261227.6) and [launcher 1.1.4 build 105](https://github.com/cybersicilian/exilecraft/tree/launcher-v1.1.4-b105). Inputs through 9d7d75ffa plus the preview world audit baseline. Later Plinth, Blueprint and sauna changes belong to a future release. Mac d0ee349d7cf4 verified 14,053 files. VPS requested 171ef9b0b235 and rechecked, then public Java status recovered. No direct VPS state read. Keep .5 rollback, private trial and the signed builds in ~/Documents/Codex/2026-12-27/ok/work. 1,124 tests passed, one replay skipped. #3714 clean with 470-entry index including Immersive Lanterns. #3721 audit passed. See [changelog](https://mc.iancaltabiano.com/changelog).
+
+## Recent room and title updates
+
+**2026-12-27 · #3725** · Below 15% humidity, [parched rooms](docs/rooms.md#parched-rooms) dry mud, roots, sponges and mossy masonry. Exposed fuels raise existing fire odds after three samples. 72 tests passed. No Gradle or game.
+**2026-12-27 · MOTDs** · [256 title splashes](pack/config/fancymenu/assets/exilecraft_splashes.txt) redraw on menu reload. Added 80 Exilecraft lines, 24 Terraria nods and 24 classic Minecraft nods. Minceraft is intentional. 22 pack tests, all 256 font checks and packwiz hashes passed. No build or deploy.
+**2026-12-27 · #3723** · Closed dry rooms cure wood on racks. Stair benches and heated pans make saunas. Damp now weathers joinery, bales, thatch, masonry and metals. See [rooms](docs/rooms.md). 84 tests passed. Pack unbuilt.
+**2026-12-27 · [Drying rooms](docs/rooms.md#drying-rooms) · [#3719](https://github.com/cybersicilian/exilecraft/issues/3719)** · Plain flesh makes jerky, salted flesh cures to leather. Rehang below 30% for Dry Leather. Reinforced Travelers’ gear, pack panels, saddles and accessories. Shipped .6.
+**2026-12-27 · [Damp cellars](docs/rooms.md#damp-cellars) · [#3720](https://github.com/cybersicilian/exilecraft/issues/3720)** · Humidity now ages exposed timber and soils and grows planted mushrooms. Honeycomb or pressed plant oil seals wood. 58 rules tests passed. Shipped .6.

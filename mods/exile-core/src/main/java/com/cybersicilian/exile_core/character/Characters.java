@@ -90,6 +90,7 @@ public final class Characters {
             if (e.getEntity() instanceof ServerPlayer p && p.tickCount % 20 == 0) {
                 applyLevers(p);
                 CharacterVerbs.tick(p);
+                if (!(p instanceof FakePlayer) && p.tickCount % 1200 == 0) Sleepers.refreshList(p);
             }
         });
         CharacterVerbs.init(modBus);

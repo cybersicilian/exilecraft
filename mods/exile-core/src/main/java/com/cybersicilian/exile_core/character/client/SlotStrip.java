@@ -87,12 +87,12 @@ public final class SlotStrip {
             if (v.pending()) {   // the save's register is still being read off the render thread
                 frame(g, x, w, FILL, EDGE);
                 String dots = "…";
-                g.drawString(font, dots, x + (w - font.width(dots)) / 2, top + (H - 8) / 2, GREY, false);
+                g.drawString(font, dots, x + (w - font.width(dots)) / 2, this.top + (H - 8) / 2, GREY, false);
                 continue;
             }
             if (i >= v.cards().size()) {
                 frame(g, x, w, FILL, lit ? HOVER : EDGE);
-                empty(g, font, x, w, lit);
+                empty(g, font, x, w, lit, v.known());
                 if (lit) tip = List.of(Component.translatable(v.known() ? "exile_core.door.new_tip" : "exile_core.door.first_visit")
                         .getVisualOrderText());
                 continue;
@@ -133,8 +133,10 @@ public final class SlotStrip {
                 tx, top + H - 11, GREY, false);
     }
 
-    private void empty(GuiGraphics g, Font font, int x, int w, boolean lit) {
-        String text = "+ " + Component.translatable("exile_core.door.new").getString();
+    private void empty(GuiGraphics g, Font font, int x, int w, boolean lit, boolean known) {
+        String text = known ? "+ " + Component.translatable("exile_core.door.new").getString()
+                : Component.translatable("exile_core.door.first_visit_label").getString();
+        text = fit(font, text, w - 6);
         g.drawString(font, text, x + (w - font.width(text)) / 2, top + (H - 8) / 2, lit ? WHITE : GREY, false);
     }
 

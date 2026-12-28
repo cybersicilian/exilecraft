@@ -93,25 +93,17 @@ Further work and its latest recorded status are in the [2026-12-20 status archiv
 Additional current work is recorded in [the current state archive](docs/handoff/current-state-archive.md).
 Additional [weapon and mob, boss health and Dynamic Trees status](docs/handoff/current-state-2026-12-27-overflow.md).
 
+**2026-12-27 · #3726 character list** · The launcher carries the roster and pending-deletion files with selected player data. The client validates per-account, per-address rosters, safely falls back on bad data, uses Minecraft's existing nonblocking account-profile request for avatars and refreshes the cached roster approximately once a minute during play. Isolated launcher and roster tests and standalone compilation passed; no Gradle or Minecraft run. h-1a447c should check the multiplayer rows, skins, refresh and account switch on the combined client. Compact DH exclusion and the RAM slider have separate owners.
+
 **2026-12-27 · [Nightly .7](http://exo/#/card/c-39a7a8) · [#3726](https://github.com/cybersicilian/exilecraft/issues/3726)** · Hold until all active chats finish per Ian. h-1a447c owns integration in 2026-12-27/so/work. .6 remains live. Changes through 37815e7cd include 15 rites, building sharing, rooms, 128 splashes, crystal guard and hints. Signed 105 runs Compact on the same pack.
 
 **2026-12-27 · Nightly .6:** [Release record](docs/handoff/current-state-2026-12-27-overflow.md#nightly-6-release-record).
-
-**2026-12-27 · #3725** · Below 15% humidity, [parched rooms](docs/rooms.md#parched-rooms) dry mud, roots, sponges and mossy masonry. Exposed fuels raise existing fire odds after three samples. 72 tests passed. No Gradle or game.
 
 **2026-12-27 · Title footer** · [Core](mods/exile-core/src/main/java/com/cybersicilian/exile_core/mixin/ui/TitleBrandingMixin.java) now lays out the installed label and live branding together. Ship the title layout and Core together. Two isolated JUnit tests and four pack tests passed. Check the four rows at regular and compact scale in [#3726](https://github.com/cybersicilian/exilecraft/issues/3726).
 
 **2026-12-27 · Loading screens** · [Aether trivia](pack/config/aether-startup.toml) is disabled in source for [#3726](https://github.com/cybersicilian/exilecraft/issues/3726). The mod supplied the PayPal tip. Pack tests pin the setting. Exilecraft lore and title splashes are unchanged.
 
-**2026-12-27 · MOTDs** · [256 title splashes](pack/config/fancymenu/assets/exilecraft_splashes.txt) redraw on menu reload. Added 80 Exilecraft lines, 24 Terraria nods and 24 classic Minecraft nods. Minceraft is intentional. 22 pack tests, all 256 font checks and packwiz hashes passed. No build or deploy.
-
-**2026-12-27 · #3723** · Closed dry rooms cure wood on racks. Stair benches and heated pans make saunas. Damp now weathers joinery, bales, thatch, masonry and metals. See [rooms](docs/rooms.md). 84 tests passed. Pack unbuilt.
-
 **2026-12-27 · [Launcher](launcher/README.md#play)** · Build 105 protects active, migration, rollback and pinned instances. Restore recovered all 445 test JARs. Updates follow the pack.
-
-**2026-12-27 · [Drying rooms](docs/rooms.md#drying-rooms) · [#3719](https://github.com/cybersicilian/exilecraft/issues/3719)** · Plain flesh makes jerky, salted flesh cures to leather. Rehang below 30% for Dry Leather. Reinforced Travelers’ gear, pack panels, saddles and accessories. Shipped .6.
-
-**2026-12-27 · [Damp cellars](docs/rooms.md#damp-cellars) · [#3720](https://github.com/cybersicilian/exilecraft/issues/3720)** · Humidity now ages exposed timber and soils and grows planted mushrooms. Honeycomb or pressed plant oil seals wood. 58 rules tests passed. Shipped .6.
 
 **2026-12-27 · [Journal multiblocks](docs/multiblocks.md#plans-one-viewer-for-every-multiblock)** · Act 6 Blueprint has UUID libraries, M1 codes and direct offers. Unbuilt (#3716).
 
@@ -372,8 +364,8 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - **2026-12-27 18:26 MST** · codex-mcp-client · `h-246913` — Registered block-only Ponder anchors and added runtime missing-anchor diagnostics for #3727. **Next:** In the next requested pack build, inspect missing-anchor logs and verify all eight direct openings, playback, physical H, cards and Ledger/journal; compare an item scene.
-- **2026-12-27 18:21 MST** · codex-mcp-client · `h-a320c2` — Heirlooms #3726. **Next:** Check horn, deed and bench GameTests in .7.
 - **2026-12-27 18:21 MST** · codex-mcp-client · `h-818943` — Server-list character profiles survive launcher updates and account switches; validate cached NBT, use nonblocking account skin lookup, refresh roster during play, and preserve the fallback. **Next:** Integration owner: build combined .7 and check two accounts, server-list avatars and refresh after joining, upgrade migration, invalid cache fallback and reconnect.
+- **2026-12-27 18:21 MST** · codex-mcp-client · `h-a320c2` — Heirlooms #3726. **Next:** Check horn, deed and bench GameTests in .7.
 - **2026-12-27 18:20 MST** · codex-mcp-client · `h-369871` — Direct player offers in Blueprint (#3716). **Next:** Run PlanGameTest and check rejoin with two players.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-27 18:19 MST** · codex-mcp-client · `h-66d693` — 32b5092168 · Room freezing and thawing (#3729). **Next:** Check pools and cauldrons in next requested build. **Issues:** opened #3729.
