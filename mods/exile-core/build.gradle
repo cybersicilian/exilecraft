@@ -1,3 +1,4 @@
+import java.security.MessageDigest
 plugins {
     id 'java-library'
     id 'net.neoforged.moddev'
@@ -268,7 +269,22 @@ dependencies {
     // to punchy.api.PunchyApi behind ModList (#2883). Punchy! Moves has no Java API, so no dependency for it.
     compileOnly 'maven.modrinth:8aoMKplv:UdhuOSin'
     // Decocraft 3.0.11 model fields. Same optional client pin as pack/mods/decocraft.pw.toml.
-    compileOnly('maven.modrinth:IZJSgKZe:Z8xm2POI') { transitive = false }
+    // A release host may already have the pack's exact jar. Avoid a second 89 MiB download.
+    def localDecocraft = providers.gradleProperty('exileDecocraftJar').orNull
+    if (localDecocraft) {
+        def jarFile = file(localDecocraft)
+        def pin = rootProject.file('pack/mods/decocraft.pw.toml').readLines('UTF-8')
+        def sha = MessageDigest.getInstance('SHA-512')
+        jarFile.withInputStream { stream ->
+            byte[] block = new byte[65536]
+            for (int n = stream.read(block); n != -1; n = stream.read(block)) sha.update(block, 0, n)
+        }
+        if (!pin.contains('hash-format = "sha512"') || !pin.contains('hash = "' + sha.digest().encodeHex() + '"'))
+            throw new GradleException('exileDecocraftJar does not match the pack pin')
+        compileOnly files(jarFile)
+    } else {
+        compileOnly('maven.modrinth:IZJSgKZe:Z8xm2POI') { transitive = false }
+    }
     // Voltaic 1.21.1-1.2.2 (project kzF5itx6, version WLEjmMuR), as pack/mods/voltaic.pw.toml: compat/voltaic gives
     // Nuclear Science's kept machines an FE face behind ModList (#2889).
     compileOnly 'maven.modrinth:kzF5itx6:WLEjmMuR'
