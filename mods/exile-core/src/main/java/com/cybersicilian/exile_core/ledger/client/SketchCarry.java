@@ -6,6 +6,7 @@ import javax.annotation.Nullable;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;
 import net.neoforged.neoforge.common.NeoForge;
 
@@ -17,6 +18,9 @@ final class SketchCarry {
     private SketchCarry() {}
 
     static void init() {
+        NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> {
+            clear();
+        });
         NeoForge.EVENT_BUS.addListener(SketchCarry::draw);
         NeoForge.EVENT_BUS.addListener(SketchCarry::click);
     }
@@ -24,6 +28,11 @@ final class SketchCarry {
     /** Whether a screen has anywhere to put a sketch of the thing. */
     static boolean offers(@Nullable Screen screen, Thing t) {
         return screen != null && !RecipeBook.targets(screen, t).isEmpty();
+    }
+
+    private static void clear() {
+        sketch = null;
+        on = null;
     }
 
     static void take(Screen screen, Thing t) {
@@ -35,7 +44,7 @@ final class SketchCarry {
     private static void draw(ScreenEvent.Render.Post e) {
         if (sketch == null) return;
         if (e.getScreen() != on) {
-            sketch = null;
+            clear();
             return;
         }
         GuiGraphics g = e.getGuiGraphics();
@@ -53,7 +62,7 @@ final class SketchCarry {
         if (e.getButton() == 0) {
             RecipeBook.targets(on, sketch).stream().filter(t -> t.in(e.getMouseX(), e.getMouseY())).findFirst().ifPresent(t -> t.take().run());
         }
-        sketch = null;
+        clear();
         e.setCanceled(true);
     }
 }

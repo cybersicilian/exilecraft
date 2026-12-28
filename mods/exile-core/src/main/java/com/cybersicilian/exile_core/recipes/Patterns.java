@@ -49,6 +49,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 
 /**
  * Learned patterns (#2570; the design bible's "Production lines and research", #22): a machine runs a crafting recipe
@@ -83,6 +84,13 @@ public final class Patterns {
     private static final Map<GlobalPos, Long> TOLD = new HashMap<>();
     private static RecipeManager handIndexed;
     private static Map<Item, List<ResourceLocation>> handByItem = Map.of();
+
+    @SubscribeEvent
+    public static void onStopped(ServerStoppedEvent e) {
+        handIndexed = null;
+        handByItem = Map.of();
+        TOLD.clear();
+    }
 
     /** One file's rule. */
     public record Rule(int crafts, int least, int perLevels, @Nullable Skill skill, IdPatterns recipes) {

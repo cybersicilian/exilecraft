@@ -32,6 +32,7 @@ import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.player.AdvancementEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
@@ -68,6 +69,10 @@ public final class ProgressTriggers {
     private ProgressTriggers() {}
 
     public static void init(IEventBus modBus) {
+        NeoForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> {
+            indexed = null;
+            hintsInUse = Set.of();
+        });
         TRIGGERS.register(modBus);
         ATTACHMENTS.register(modBus);
         ProgressSounds.init(modBus);

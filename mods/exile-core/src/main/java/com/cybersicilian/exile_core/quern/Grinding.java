@@ -16,6 +16,8 @@ import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.item.crafting.RecipeType;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 
 /**
  * What grain grinds into at the quern (docs/progression/processing-ladders.md, grain; #2331). A grain is an item in
@@ -31,6 +33,15 @@ public final class Grinding {
 
     private static RecipeManager known;
     private static final Map<Item, ItemStack> GROUND = new HashMap<>();
+
+    static {
+        NeoForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> {
+            synchronized (Grinding.class) {
+                known = null;
+                GROUND.clear();
+            }
+        });
+    }
 
     private Grinding() {}
 

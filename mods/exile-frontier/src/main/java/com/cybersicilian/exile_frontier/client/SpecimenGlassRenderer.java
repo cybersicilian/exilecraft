@@ -21,6 +21,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.Level;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.level.LevelEvent;
 
 /**
  * Turns a small figure of one of the viewer's studied creatures inside the Specimen Glass, moving on to the next
@@ -37,6 +39,14 @@ public class SpecimenGlassRenderer implements BlockEntityRenderer<SpecimenGlassB
 
     private static final Map<ResourceLocation, Optional<Entity>> FIGURES = new HashMap<>();
     private static Level figuresFor;
+
+    static {
+        NeoForge.EVENT_BUS.addListener((LevelEvent.Unload e) -> {
+            if (!e.getLevel().isClientSide() || e.getLevel() != figuresFor) return;
+            figuresFor = null;
+            FIGURES.clear();
+        });
+    }
     private static long lastAsk = Long.MIN_VALUE;
 
     public SpecimenGlassRenderer(BlockEntityRendererProvider.Context context) {

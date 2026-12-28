@@ -46,6 +46,7 @@ import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.ShapedRecipe;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.common.NeoForge;
 
@@ -150,16 +151,29 @@ public final class Ae2Screens implements RecipeBook.Screens {
                     mc.gameMode.handleInventoryMouseClick(menu.containerId, s.index, 0, ClickType.QUICK_MOVE, mc.player);
                 }));
             }
-            if (!listening) NeoForge.EVENT_BUS.addListener(Patterns::tick);
-            listening = true;
+            if (!listening) {
+                NeoForge.EVENT_BUS.addListener(Patterns::tick);
+                NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> clear());
+                listening = true;
+            }
+        }
+
+        private static void clear() {
+            WORK.clear();
+            at = null;
+            wait = 0;
         }
 
         private static void tick(ClientTickEvent.Post e) {
-            if (WORK.isEmpty() || ++wait < EVERY) return;
+            if (at == null || ++wait < EVERY) return;
             wait = 0;
             Minecraft mc = Minecraft.getInstance();
-            if (mc.player == null || mc.player.containerMenu != at) WORK.clear();   // the terminal was closed
-            else WORK.poll().run();
+            if (mc.player == null || mc.player.containerMenu != at || WORK.isEmpty()) {
+                clear();
+                return;
+            }
+            WORK.remove().run();
+            if (WORK.isEmpty()) clear();
         }
     }
 

@@ -21,6 +21,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.Level;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.level.LevelEvent;
 
 /**
  * Draws a specimen case's pins: each insect lies still on the board, back up, in a 3 by 2 grid, with its Systema name
@@ -32,6 +34,14 @@ public class SpecimenCaseRenderer implements BlockEntityRenderer<SpecimenCaseBlo
     /** One still model per pinned kind, made once per level. */
     private static final Map<ResourceLocation, Entity> MODELS = new HashMap<>();
     private static Level modelsOf;
+
+    static {
+        NeoForge.EVENT_BUS.addListener((LevelEvent.Unload e) -> {
+            if (!e.getLevel().isClientSide() || e.getLevel() != modelsOf) return;
+            modelsOf = null;
+            MODELS.clear();
+        });
+    }
 
     private final EntityRenderDispatcher entities;
     private final Font font;

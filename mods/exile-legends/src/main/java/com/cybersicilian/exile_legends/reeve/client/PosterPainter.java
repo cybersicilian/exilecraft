@@ -24,6 +24,8 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.level.LevelEvent;
 
 /**
  * Draws on one sheet in its own units: from its upper left corner, y down, {@code z} out toward the reader. The pose
@@ -41,6 +43,14 @@ final class PosterPainter {
     /** Portraits' sitters by entity type, made once per world; empty for a type that cannot be made or drawn. */
     private static final Map<String, Optional<LivingEntity>> SITTERS = new HashMap<>();
     @Nullable private static ClientLevel sittersOf;
+
+    static {
+        NeoForge.EVENT_BUS.addListener((LevelEvent.Unload e) -> {
+            if (!e.getLevel().isClientSide() || e.getLevel() != sittersOf) return;
+            sittersOf = null;
+            SITTERS.clear();
+        });
+    }
 
     private final PoseStack pose;
     private final MultiBufferSource buffers;

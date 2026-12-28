@@ -2,6 +2,8 @@ package com.cybersicilian.exile.compat.cctweaked;
 
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.item.CreativeModeTabs;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
 
 /**
@@ -17,6 +19,12 @@ import net.neoforged.neoforge.server.ServerLifecycleHooks;
  */
 public final class TabsOnDemand {
     private static volatile MinecraftServer builtFor;
+
+    static {
+        NeoForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> {
+            if (builtFor == e.getServer()) builtFor = null;
+        });
+    }
 
     private TabsOnDemand() {
     }

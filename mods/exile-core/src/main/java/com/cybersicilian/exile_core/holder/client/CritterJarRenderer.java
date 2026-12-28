@@ -34,6 +34,8 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.level.LevelEvent;
 
 /**
  * The critter jar drawn alive (#2714, docs/holders.md): the jar's own sprite ({@code item/critter_jar_glass}), and in
@@ -68,6 +70,14 @@ public final class CritterJarRenderer extends BlockEntityWithoutLevelRenderer {
         }
     };
     @Nullable private static Level madeIn;
+
+    static {
+        NeoForge.EVENT_BUS.addListener((LevelEvent.Unload e) -> {
+            if (!e.getLevel().isClientSide() || e.getLevel() != madeIn) return;
+            madeIn = null;
+            MADE.clear();
+        });
+    }
 
     private CritterJarRenderer() {
         super(Minecraft.getInstance().getBlockEntityRenderDispatcher(), Minecraft.getInstance().getEntityModels());

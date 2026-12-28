@@ -16,7 +16,9 @@ import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.item.crafting.RecipeType;
+import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 
 /**
  * What ore dresses into (docs/progression/processing-ladders.md, ore; #2336). Every rung reads the recipe Create's own
@@ -39,6 +41,16 @@ public final class OreDressing {
     private static RecipeManager known;
     private static final Map<Item, ItemStack> BROKEN = new HashMap<>();
     private static final Map<Item, ItemStack> WASHED = new HashMap<>();
+
+    static {
+        NeoForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> {
+            synchronized (OreDressing.class) {
+                known = null;
+                BROKEN.clear();
+                WASHED.clear();
+            }
+        });
+    }
 
     private OreDressing() {}
 

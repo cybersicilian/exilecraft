@@ -4,6 +4,8 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.fml.ModList;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.level.LevelEvent;
 
 /** The atlas a player carries: the one in its Curios slot if Curios is here, else the first in the inventory. */
 public final class AtlasFinder {
@@ -13,6 +15,15 @@ public final class AtlasFinder {
     private static Player cachedFor;
     private static int cachedTick = -1;
     private static ItemStack cached = ItemStack.EMPTY;
+
+    static {
+        NeoForge.EVENT_BUS.addListener((LevelEvent.Unload e) -> {
+            if (!e.getLevel().isClientSide() || cachedFor == null || cachedFor.level() != e.getLevel()) return;
+            cachedFor = null;
+            cached = ItemStack.EMPTY;
+            cachedTick = -1;
+        });
+    }
 
     private AtlasFinder() {
     }

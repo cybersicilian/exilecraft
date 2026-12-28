@@ -18,7 +18,9 @@ import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.item.crafting.RecipeType;
+import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 
 /**
  * What metal stock works into (docs/progression/processing-ladders.md, metal stock; #2337). Every rung reads the recipe
@@ -46,6 +48,16 @@ public final class MetalStock {
     private static RecipeManager known;
     private static final Map<Item, ItemStack> PRESSED = new HashMap<>();
     private static final Map<Item, ItemStack> ROLLED = new HashMap<>();
+
+    static {
+        NeoForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> {
+            synchronized (MetalStock.class) {
+                known = null;
+                PRESSED.clear();
+                ROLLED.clear();
+            }
+        });
+    }
 
     private MetalStock() {}
 

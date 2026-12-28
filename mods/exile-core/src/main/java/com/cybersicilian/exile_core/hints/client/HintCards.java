@@ -35,6 +35,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import org.joml.Matrix4f;
@@ -220,6 +221,10 @@ public final class HintCards {
     private HintCards() {}
 
     public static void init() {
+        NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> {
+            syncLevel(null);
+            lastFrame = 0;
+        });
         ExileHints.onTip = HintCards::arrive;
         NeoForge.EVENT_BUS.addListener(HintCards::render);
     }

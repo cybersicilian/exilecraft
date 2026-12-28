@@ -23,6 +23,8 @@ import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.item.crafting.RecipeType;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 
 /**
  * Craftsfolk make what the builders lack (docs/commissions.md; Ian, 2026-12-18: "Craftsfolk are the ones who can turn
@@ -107,6 +109,15 @@ public final class BuildCrafts {
     private static final Map<UUID, Held> HELD = new HashMap<>();
     /** Towns with nothing to make, and when to look again: a look reads every store in the town. */
     private static final Map<UUID, Long> QUIET = new HashMap<>();
+
+    static {
+        NeoForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> {
+            INDEX.clear();
+            HELD.clear();
+            QUIET.clear();
+        });
+    }
+
     static final int HOLD = 1200, RELOOK = 200;
 
     /**

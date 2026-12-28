@@ -14,6 +14,8 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
+import net.neoforged.neoforge.common.NeoForge;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix4f;
 import org.joml.Quaternionf;
@@ -47,6 +49,10 @@ public final class ClientSky {
     }
 
     public static void init() {
+        NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> {
+            level = null;
+            view = null;
+        });
         LocalSky.installClient(l -> {
             Sky.View v = view(l);
             return v == null ? Double.NaN : v.timeOfDay();

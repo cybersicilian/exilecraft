@@ -20,6 +20,8 @@ import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 
 /**
  * Where machine mods report a finished recipe to {@link MachineBuilding#firstRun} (#81). Their recipes no longer carry
@@ -61,6 +63,14 @@ public final class MachineRuns {
     };
     private static RecipeManager indexed;
     private static Map<Recipe<?>, ResourceLocation> ids = Map.of();
+
+    static {
+        NeoForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> {
+            indexed = null;
+            ids = Map.of();
+            TICKING.remove();
+        });
+    }
 
     private MachineRuns() {}
 

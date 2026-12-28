@@ -36,6 +36,8 @@ import net.minecraft.world.level.levelgen.placement.PlacementModifier;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement;
 import net.minecraft.world.level.levelgen.structure.placement.StructurePlacement;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
@@ -75,6 +77,15 @@ public final class SurveyReadings {
     private static long cratersSeed;
     private static RegistryAccess depositsFor;
     private static List<Deposit> deposits = List.of();
+
+    static {
+        NeoForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> {
+            depositsFor = null;
+            deposits = List.of();
+            CRATERS.clear();
+            ASKED.clear();
+        });
+    }
 
     /** Set by the client layer. */
     public static volatile Consumer<Answer> onAnswer = a -> {
