@@ -60,6 +60,7 @@ public final class PerfClient {
     private PerfClient() {}
 
     public static void init() {
+        MenuMemory.init();
         // The first screen once loading is done: the title screen, or on a fresh install the accessibility screen.
         // Not any screen with no overlay: Minecraft's constructor opens one before it sets the loading overlay, and
         // applying a profile there (graphics mode -> LevelRenderer.allChanged) reached FramedBlocks' model-cache hook

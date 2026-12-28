@@ -78,6 +78,17 @@ final class CheckOptimizations {
         assert standardArgs.contains("-XX:ActiveProcessorCount=4") && !standardArgs.contains("-Dexilecraft.compact=true");
         assert auto.with(TEXTURES,Choice.OFF).resolve(STANDARD,small).args().contains("optimize.textures=false");
         assert !auto.with(TITLE,Choice.OFF).resolve(COMPACT,small,false).args().contains("optimize.title=false");
+        for (var option : List.of(MENU_HEAP, SPARE_BUFFERS)) {
+            assert option.auto(AUTO,small) && !option.auto(AUTO,large);
+            assert option.auto(COMPACT,large) && !option.auto(STANDARD,small);
+            for (var profile : List.of(COMPACT, STANDARD)) {
+                var choice = profile==COMPACT ? Choice.OFF : Choice.ON;
+                var value = auto.with(option,choice).resolve(profile,small);
+                assert value.args().contains("-Dexilecraft.optimize."+option.key+"="+(choice==Choice.ON));
+                assert new HeapLimit(profile,0,value).maxMiB()==profile.maxMiB();
+            }
+        }
+        assert !CAVE_EFFECTS.auto(COMPACT,small) && !CAVE_EFFECTS.auto(STANDARD,large);
         assert DISTANCE.auto(AUTO,small) && !DISTANCE.auto(AUTO,large);
         assert !DISTANCE.auto(STANDARD,small) && DISTANCE.auto(COMPACT,large);
         assert !TEXTURES.auto(AUTO,new Machine(0,0));

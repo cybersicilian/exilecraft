@@ -168,14 +168,15 @@ public class CheckSharedClient {
 
     static void strips(Path mods) throws Exception {
         int checked = 0, changed = 0, frames = 0, saved = 0;
+        var liquids = new java.util.TreeSet<String>();
         var loader = SpriteResourceLoader.create(List.of(AnimationMetadataSection.SERIALIZER));
         try (var jars = Files.list(mods)) {
             for (var jar : jars.filter(p -> p.getFileName().toString().matches(
-                    "(?i)(simplehats|legendary_monsters|electrodynamics|nuclearscience).*\\.jar")).toList()) {
+                    "(?i)(simplehats|legendary_monsters|electrodynamics|nuclearscience|createdieselgenerators|delightfulcreators|createcafe|garnished).*\\.jar")).toList()) {
                 try (var zip = new ZipFile(jar.toFile())) {
                     for (var file : Collections.list(zip.entries())) {
                         String path = file.getName();
-                        if (!path.matches("assets/[^/]+/textures/(item|block)/.*\\.png\\.mcmeta")) continue;
+                        if (!path.matches("assets/[^/]+/textures/(item|block|fluid)/.*\\.png\\.mcmeta")) continue;
                         String[] parts = path.split("/", 4);
                         var id = ResourceLocation.fromNamespaceAndPath(parts[1], parts[3].replace(".png.mcmeta", ""));
                         var pack = InstalledAssets.pack("mod/" + parts[1]);
@@ -194,6 +195,8 @@ public class CheckSharedClient {
                             int size = old.width();
                             if (old.getOriginalImage().getHeight() == now.getOriginalImage().getHeight()) continue;
                             changed++;
+                            if (id.getPath().endsWith("_flow") || id.getPath().endsWith("_still"))
+                                liquids.add(id.getNamespace());
                             var section = old.metadata().getSection(AnimationMetadataSection.SERIALIZER).orElseThrow();
                             assert !section.isInterpolatedFrames();
                             section.forEachFrame((i, t) -> { throw new AssertionError("explicit"); });
@@ -231,6 +234,8 @@ public class CheckSharedClient {
             }
         }
         assert changed > 0;
+        assert liquids.containsAll(List.of("createcafe", "createdieselgenerators", "delightfulcreators", "garnished"));
+        System.out.println("Fluid sources repacked: " + liquids);
         System.out.printf("%d strips checked, %d repacked, %d timed frames, five levels matched, %d image bytes removed%n",
                 checked, changed, frames, saved);
     }

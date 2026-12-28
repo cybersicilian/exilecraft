@@ -56,6 +56,8 @@ public final class TellRenderer {
         return l == null || l.folding || !l.show.pos().equals(pos) || l.show.step().isEmpty() ? null : l.show.step();
     }
 
+    static void clear() { live = null; }
+
     static void show(Tells.Show s) {
         long now = System.currentTimeMillis();
         Live was = live;

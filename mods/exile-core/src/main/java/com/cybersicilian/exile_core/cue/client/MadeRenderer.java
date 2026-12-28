@@ -53,11 +53,13 @@ public final class MadeRenderer {
     private MadeRenderer() {}
 
     public static void init() {
-        Made.onShow = s -> {
-            LIVE.add(new Live(s, System.currentTimeMillis()));
-            while (LIVE.size() > MAX_LIVE) LIVE.remove(0);
-        };
+        Made.onShow = MadeRenderer::show;
         NeoForge.EVENT_BUS.addListener(MadeRenderer::render);
+    }
+
+    static void show(Made.Show s) {
+        LIVE.add(new Live(s, System.currentTimeMillis()));
+        while (LIVE.size() > MAX_LIVE) LIVE.remove(0);
     }
 
     static void render(RenderLevelStageEvent e) {

@@ -15,7 +15,7 @@ Enable them for QA with the JVM properties below. Check the running JVM argument
 |---|---|---|
 | `-Dexilecraft.optimize.smallAtlases=true` | Mip-zero vanilla GUI, paintings, particles and mob effects. Repack only when a complete layout fits half the original area. Keep gather order and power-of-two dimensions. | Compare actual atlas sizes, GUI edges, paintings, effect icons, particle UVs and animation. Separately verify the block/item layout from h-9ffed7. |
 | `-Dexilecraft.optimize.shrinkAtlas=true` | Remove the previous size floor for those four atlases and blocks. Keep the full new stitch size. | Large → small → large pack changes and repeated F3+T. Check GPU allocations, stale sprites, Sodium UVs, shader maps and seams. |
-| `-Dexilecraft.optimize.frameStrips=true` | Match every RGBA byte within a sheet, preserve the timed sequence and leave one image and ticker per sprite. Selected Simple Hats, Legendary Monsters, Electrodynamics and Nuclear Science paths only. Skip explicit sequences, interpolation, custom loaders, foreign packs or metadata and detected companion maps. | Inspect hats including pohatoe, the soul great sword and machines. Compare frame order, timing, transparency, item edges and every mip. Change PNG and metadata independently, add companion maps, remove overrides and reload. |
+| `-Dexilecraft.optimize.frameStrips=true` | Match every RGBA byte within a sheet, preserve the timed sequence and leave one image and ticker per sprite. Selected hats, weapons and machines plus bundled fluids from Create Diesel Generators, Delightful Creators, Create Cafe and Garnished. Skip explicit sequences, interpolation, custom loaders, foreign packs or metadata and detected companion maps. | Inspect flowing and still fluids, hats including pohatoe, the soul great sword and machines. Compare frame order, timing, transparency, item edges and every mip. Change PNG and metadata independently, add companion maps, remove overrides and reload. |
 | `-Dexilecraft.optimize.shareTargets=true` | Lend an idle, size-matched sketch target to a cinematic hold. Overlapping uses have independent targets. | Visit a Ledger sketch, trigger boss holds, resize, draw pages during a hold, repeat, switch shaders, disconnect and rejoin. Check depth, color, frame pacing and target counts. |
 
 ## Shared changes active in both profiles
@@ -32,8 +32,8 @@ Run `~/.local/bin/agent-check -- bash tools/perf/check-shared-client.sh "$GAME"`
 Java 21 and the prepared moddev classpath. Both values of the Compact property run with the mip limiter
 disabled to isolate the new layout policy. No window or GL context is created.
 
-The .7 asset replay checked 210 strips. It repacked 19 and compared 232 timed frames at levels 0–4,
-saving 2,752,552 decoded pixel bytes in that fixture. It also checked PNG, metadata and normal map bypasses.
+The extended .7 asset replay checked 320 strips. It repacked 86 and compared 2,376 timed frames at levels 0–4,
+saving 7,182,824 decoded pixel bytes in that fixture (4,430,272 more than before). It also checked PNG, metadata and normal map bypasses.
 Of 512 seeded layouts, 128 fit half the area. All retained gather order, bounds and non-overlap.
 The woven NeoForge loader passed 18 size checks. Other checks cover target ownership with a mock texture,
 immutable model data, ordered recipe queries, home cache release and four projections of 3,000 cells.

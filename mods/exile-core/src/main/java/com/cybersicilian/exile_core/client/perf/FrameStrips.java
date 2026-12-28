@@ -41,6 +41,9 @@ public record FrameStrips(SpriteResourceLoader source, ResourceManager resources
         boolean audited = switch (id.getNamespace()) {
             case "simplehats" -> path.startsWith("item/hats/") && !path.endsWith("_e");
             case "legendary_monsters" -> path.equals("item/soul_great_sword_3d");
+            case "createdieselgenerators", "delightfulcreators", "createcafe" ->
+                    path.startsWith("block/") && (path.endsWith("_flow") || path.endsWith("_still"));
+            case "garnished" -> path.startsWith("fluid/") && (path.endsWith("_flow") || path.endsWith("_still"));
             case "electrodynamics", "nuclearscience" -> path.startsWith("block/model/");
             default -> false;
         };

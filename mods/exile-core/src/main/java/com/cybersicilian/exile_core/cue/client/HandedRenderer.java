@@ -45,7 +45,9 @@ public final class HandedRenderer {
         NeoForge.EVENT_BUS.addListener(HandedRenderer::render);
     }
 
-    private static void add(Handed.Fly fly) {
+    static void clear() { LIVE.clear(); }
+
+    static void add(Handed.Fly fly) {
         long leaves = System.currentTimeMillis();
         for (Handed.Piece p : fly.pieces()) {
             if (LIVE.size() >= MAX_LIVE) return;
@@ -54,7 +56,7 @@ public final class HandedRenderer {
         }
     }
 
-    private static void render(RenderLevelStageEvent e) {
+    static void render(RenderLevelStageEvent e) {
         if (e.getStage() != RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS || LIVE.isEmpty()) return;
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null) {

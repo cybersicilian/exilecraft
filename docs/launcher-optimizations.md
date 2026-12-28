@@ -95,6 +95,10 @@ Read `.exilecraft-optimizations.json` beside `.minecraft`. Schema 1 includes `ma
 | Experimental, off | Smaller sprite sheets | `smallAtlases` |
 | Experimental, off | Shrink sheets on reload | `shrinkAtlas` |
 | Experimental, off | Repeated animation frames | `frameStrips` |
+| Shared | [Load world cues on demand](menu-memory.md) | `worldCues` |
+| Compact | [Return idle memory](menu-memory.md) | `menuHeap` |
+| Compact | [Limit spare terrain buffers](menu-memory.md) | `spareBuffers` |
+| Experimental, off | Defer cave effects | `caveEffects` |
 | Experimental, off | Share frame buffers | `shareTargets` |
 | Experimental, off | [Oversized textures](pack-hardware.md) | `largeSprites` |
 | Shared | Cloud shading | `cloudVectors` |
