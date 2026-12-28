@@ -122,10 +122,10 @@ class HeartbloodAltar(unittest.TestCase):
             detail = "star.range" if name.startswith("star_") else name + ".detail"
             self.assertIn("exile_core.heartblood." + detail, lang)
 
-    def test_each_layer_adds_five_recognizable_rites_and_a_steeper_sacrifice(self):
+    def test_each_layer_adds_recognizable_rites_and_a_steeper_sacrifice(self):
         props = read(DATA / "exile/multiblocks/heartblood_circle.json")["properties"]
         rites = props["rites"]
-        self.assertEqual(Counter(r["tier"] for k,r in rites.items() if not k.startswith("star_")), {n: 5 for n in range(1, 6)})
+        self.assertEqual(Counter(r["tier"] for k,r in rites.items() if not k.startswith("star_")), {1:5, 2:5, 3:7, 4:5, 5:5})
         patterns = set()
         for name, r in rites.items():
             self.assertEqual(list(map(len, r["pattern"])), [3, 3])
@@ -184,9 +184,16 @@ class HeartbloodAltar(unittest.TestCase):
             self.assertEqual(rite["blood"],rite["tier"])
             self.assertTrue(all(props["focus"][k] != "minecraft:nether_star" for k in "".join(rite["pattern"])))
 
+    def test_battle_and_peace(self):
+        rites = read(DATA / "exile/multiblocks/heartblood_circle.json")["properties"]["rites"]
+        for key in ("battle", "peace"):
+            r = rites[key]
+            self.assertEqual((r["radius"], r["seconds"], r["tier"]), (48, 600, 3))
+        self.assertIn("world.CairnSpawnMixin", read(DATA.parents[1] / "exile_core.mixins.json")["mixins"])
+
     def test_world_rites_and_book(self):
         rites = read(DATA / "exile/multiblocks/heartblood_circle.json")["properties"]["rites"]
-        self.assertEqual([r["tier"] for k,r in rites.items() if not k.startswith("star_")], [n for n in range(1, 6) for _ in range(5)])
+        self.assertEqual([r["tier"] for k,r in rites.items() if not k.startswith("star_")], [n for n in range(1, 6) for _ in range(7 if n == 3 else 5)])
         for key, tier in (("wolf_call",1),("sunbreak",1),("rain_song",2),("soul_stitch",2),
                           ("iron_oath",3),("tempest",3)):
             self.assertEqual(rites[key]["tier"],tier)

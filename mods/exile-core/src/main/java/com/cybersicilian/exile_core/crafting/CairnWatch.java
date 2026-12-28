@@ -19,7 +19,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.vehicle.Boat;
 import net.minecraft.world.entity.vehicle.Minecart;
@@ -51,7 +50,7 @@ final class CairnWatch {
         for (Direction d : Direction.Plane.HORIZONTAL) {
             var at=m.controllerPos().relative(d,3);
             if (m.level().hasChunkAt(at) && m.level().getBlockState(at).is(Blocks.IRON_BARS)
-                    && m.level().getBlockState(at.below()).is(Blocks.REDSTONE_BLOCK)) return at;
+                    && m.level().getBlockState(at.below()).is(Blocks.BONE_BLOCK)) return at;
         }
         return null;
     }
@@ -83,7 +82,7 @@ final class CairnWatch {
         if (tier>=2 && rod(m)==null) Cue.show(player,center.relative(d,2),new ItemStack(Items.LIGHTNING_ROD));
         if (tier>=3 && tap(m)==null) {
             var column=center.relative(d,3);
-            Cue.show(player,column.below(),new ItemStack(Items.REDSTONE_BLOCK));
+            Cue.show(player,column.below(),new ItemStack(Items.BONE_BLOCK));
             Cue.show(player,column,new ItemStack(Items.IRON_BARS));
         }
         if (tier==5) return;
@@ -104,8 +103,9 @@ final class CairnWatch {
     static Tell reading(FormedMachine m, String part) {
         int filled=Integer.bitCount(HeartbloodCircle.cups(m));
         var vial=new ItemStack(CraftingRegistry.BLOOD_VESSEL.get());
-        var dial=Tell.Dial.of(Cue.Gauge.PROGRESS,filled/4.,vial);
-        if (part.equals("chalice")) return Tell.Reading.of(dial);
+        var dial=Tell.Dial.of(Cue.Gauge.PROGRESS,ChaliceInlet.amount(m)/(4.*RitualRules.CUP_MB),vial);
+        if (part.equals("chalice")) return new Tell.Reading(dial,null,java.util.List.of(
+                new Tell.Figure(Tell.Figure.COUNT,vial,Component.literal(ChaliceInlet.amount(m)+" / 1000 mB"))));
         var lines=new java.util.ArrayList<Tell.Figure>();
         lines.add(new Tell.Figure(Tell.Figure.COUNT,vial,Component.literal(filled+"/4")));
         if (rod(m)!=null) {
@@ -116,6 +116,15 @@ final class CairnWatch {
         }
         if (tap(m)!=null) lines.add(Tell.Figure.of(Tell.Figure.TIME,Items.IRON_BARS,
                 Tell.Figure.time((int)Math.max(0,m.data().getLong(REST)-m.level().getGameTime()))));
+        int links=Integer.bitCount(CairnConfluence.linked(m));
+        if (links>0) lines.add(new Tell.Figure(Tell.Figure.COUNT,new ItemStack(Items.RED_STAINED_GLASS),
+                Component.translatable(HeartbloodCircle.KEY+"confluence",links,links*10)));
+        for (Action a : java.util.List.of(Action.BATTLE,Action.PEACE)) {
+            int count=CairnSpawns.count(m,a);
+            if (count>0) lines.add(new Tell.Figure(Tell.Figure.COUNT,
+                    new ItemStack(a==Action.BATTLE ? Items.IRON_SWORD : Items.LILY_OF_THE_VALLEY),
+                    Component.translatable(HeartbloodCircle.KEY+a.key()).append(" ×"+count)));
+        }
         lines.add(StarAura.reading(m));
         return new Tell.Reading(dial,null,lines);
     }
@@ -131,7 +140,7 @@ final class CairnWatch {
     static void pulse(FormedMachine m, HeartbloodLayout rules, boolean free) {
         if (!(m.level() instanceof ServerLevel level)) return;
         BlockPos rod=rod(m), tap=tap(m);
-        if (rod==null && tap==null && Math.floorMod(beat(m),100)!=0) return;
+        if (rod==null && tap==null && m.data().contains("cairn_tier") && Math.floorMod(beat(m),100)!=0) return;
         BlockPos altar=m.controllerPos().above();
         int tier=rules.tier(level,altar);
         if (tier!=m.data().getInt("cairn_tier")) {
@@ -186,8 +195,7 @@ final class CairnWatch {
 
     private static boolean eligible(Mob mob) {
         return mob.isAlive() && mob instanceof Enemy && !mob.isInvulnerable() && !mob.isSpectator()
-                && (mob.getTeam()==null || mob.level().players().stream().noneMatch(mob::isAlliedTo))
-                && !(mob instanceof TamableAnimal t && t.isTame()) && PlinthRites.eligible(mob);
+                && !CairnFriends.allied(mob) && PlinthRites.eligible(mob);
     }
 
     static boolean threat(Mob mob) {
@@ -201,7 +209,7 @@ final class CairnWatch {
 
     private static void draw(ServerLevel level, FormedMachine m, BlockPos tap) {
         long now=level.getGameTime();
-        int cup=RitualRules.firstCup(HeartbloodCircle.cups(m),false);
+        int cup=ChaliceInlet.available(m);
         if (cup<0 || now<m.data().getLong(REST)) return;
         Vec3 mouth=Vec3.atCenterOf(tap).add(0,1.05,0);
         level.sendParticles(ParticleTypes.CRIMSON_SPORE,mouth.x,mouth.y,mouth.z,2,.08,.1,.08,.01);
@@ -235,8 +243,8 @@ final class CairnWatch {
                 if (second!=null && second.hurt(level.damageSources().magic(),4))
                     trace(level,hit,second.getBoundingBox().getCenter(),ParticleTypes.ELECTRIC_SPARK);
             }
-            case RED_BRIAR -> level.players().stream()
-                    .filter(p -> p.isAlive() && !p.isSpectator() && p.getHealth()<p.getMaxHealth() && p.distanceToSqr(source)<=64)
+            case RED_BRIAR -> CairnFriends.targets(level,source,8).stream()
+                    .filter(p -> p.getHealth()<p.getMaxHealth())
                     .min(Comparator.comparingDouble(p -> p.distanceToSqr(source))).ifPresent(p -> {
                         p.heal(2);
                         trace(level,hit,p.getEyePosition(),ParticleTypes.HEART);
@@ -248,8 +256,7 @@ final class CairnWatch {
     static boolean aid(ServerLevel level, BlockPos altar, Spell spell) {
         boolean helped=false;
         Vec3 center=Vec3.atCenterOf(altar);
-        for (ServerPlayer p : level.players()) {
-            if (!p.isAlive() || p.isSpectator() || p.distanceToSqr(center)>spell.radius()*spell.radius()) continue;
+        for (var p : CairnFriends.targets(level,center,spell.radius())) {
             boolean changed=false;
             if (spell.action()==Action.RALLY) changed=p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE,spell.seconds()*20));
             else for (var effect : java.util.List.of(MobEffects.POISON,MobEffects.WITHER,MobEffects.WEAKNESS,MobEffects.BLINDNESS))

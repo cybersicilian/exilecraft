@@ -94,7 +94,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-28 · [Nightly .8](https://github.com/cybersicilian/exilecraft/issues/3750)** · h-d65612 owns build, delivery and isolated Tester. Mac restarted at 09:31 and 10:13 MST during separate builds. Cause unknown. Await stability before heavy work. No .8 package or deployment. Include 455f7b7cc and pending Cairn rites and journal. [#3709](docs/native-pressure.md) has focused .7 controls at Compact 6 GiB and Standard 8 GiB. Compact 4 GiB exhausted heap. Leave Garric untouched.
 
-**2026-12-28 · [Ritual Cairn](docs/crafting-stations.md#heartblood-circle) · [#3712](https://github.com/cybersicilian/exilecraft/issues/3712)** · 31 rites on six pages. A Nether Star unlocks six aura rites. Saved primary IDs persist, Regeneration needs its own rite. Five animated layers, six distinct beams and moving signs. Regeneration adds a rose companion beam. Paired v6 required. Focused javac, 13 contracts and 1,440 motion samples passed. #3750 owns combined build and live checks.
+**2026-12-28 · [Ritual Cairn](docs/crafting-stations.md#heartblood-circle) · [#3712](https://github.com/cybersicilian/exilecraft/issues/3712)** · 33 rites, horn arcs, NPC aid, piped cups, Confluence and tier V coil. Tier III Battle and Peace stack locally. Paired v7. Swap redstone tap blocks for bone blocks and dust foci for lapis. Star and cup saves persist. Focused Java, motion and 14 offline checks passed. #3750 owns live checks.
 
 **2026-12-28 · [Seattle](server/README.md#private-simulation-on-the-seattle-server)** · Private DB restored. 12 towns and 52 residents verified. Keep storage.py on updates.
 
@@ -150,7 +150,7 @@ Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{early
 
 - Human, S, #3715 — On Nightly .6 verify owner, OP, denied guest and live key changes.
 
-- Human, S, #3712 — Check star migration, six beams, Gaia, six grimoire pages, steps, tap, defenses, two-player souls, summons and weather.
+- Human, M, #3712 — Verify paired v7, horn effects, allied aid, pipes and FE. Compare Battle and Peace spawn rates at each stack.
 
 - Human, S, #3713 — On Nightly .6 follow Lead, Silver and Dissonance with two players and verify private arrows and one gift per player.
 
@@ -253,7 +253,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 - [#3715](https://github.com/cybersicilian/exilecraft/issues/3715) · Run ApiKeysTest and OpenAiWriterTest, then verify model probes, isolation, rotation and writing on integrated and dedicated hosts. See [host settings](docs/exile-ai.md#server-api-keys).
 
-- [#3712](https://github.com/cybersicilian/exilecraft/issues/3712) · Run HeartbloodAltarGameTest with Frontier and Iron’s. Check old Beacon → Cairn, single refund, reloaded aura, Gaia and route credit. Test v6 on paired client/server, pre-update formed saves, star light previews, cancellation, indoor signs, paired beams and course seals, moving corners, sparks and gaps, amethyst hints/cancel, hit charges and rejoin, walls, mounted donors and cooldowns, soul binding and rejoin, safe spawning and expiry, vanilla and Weather2 sky, cancellation, chalices and boss tray.
+- [#3712](https://github.com/cybersicilian/exilecraft/issues/3712) · Run HeartbloodAltarGameTest with Frontier and Iron’s. Check old Beacon → Cairn, one refund, saved stars, Gaia and route credit. On paired v7 check six pages, horn and companion beams, course damage, hostile vs townsperson aid, cancellation, amethyst cues, tap, rod hits, soul binding, summons, weather and boss tray. Check real pipe faces, partial saves, glass arms and keyed coil. Verify NaturalSpawner mixin at startup and compare uncapped natural monster attempts inside and outside 48 m for 0–3 stacks, opposition, overlap, expiry, reload and teardown. Check spawners and passive mobs stay unchanged.
 
 - [#3713](https://github.com/cybersicilian/exilecraft/issues/3713) · Run CompassBearingGameTest and paired Survival checks, including full inventory, rejoin and Waymark.
 
@@ -341,6 +341,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 
+- **2026-12-28 11:11 MST** · codex-mcp-client · `h-ef6b16` — Ritual Cairn adds stackable Battle and Peace, allied aid, horn arcs, 27 casting signs, blood inlets and Confluence power (#3712). **Next:** #3750 paired v7 and HeartbloodAltarGameTest.
 - **2026-12-28 11:09 MST** · codex-mcp-client · `h-03789f` — Play Ponder lessons inside the Ledger (#3750). **Next:** #3750 paired .8 client test J → Diary → Guides → Ponder, a silent lesson, a captioned one, Watch marks and recipe stations.
 - **2026-12-28 11:06 MST** · codex-mcp-client · `h-dc770d` — Shared machine services on 3e9be24076 (#3759, #3760). **Next:** Run service_fittings in the coordinated build.
 - **2026-12-28 11:03 MST** · codex-mcp-client · `main` `c64b6a7`→`f599b84` (6 commits) · `h-51a4b8` — Act 7 Industrial Chiller crystallizes 250 mB Liquid Resonance into one Resonium Dust (#3761). Three offline recipe tests, ledger, matrix and map passed. **Next:** Next pack smoke check: pipe one bucket into an empty powered chiller and extract four dust, then confirm it stops. No Gradle or game run. **Decided:** Reuse the Engineering 46 machine. A crater supplies four dust per day. Keep Starglass milling. **Issues:** opened #3761.

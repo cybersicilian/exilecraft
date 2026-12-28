@@ -99,6 +99,56 @@ public enum StarMotion {
         }
     };
 
+    /** Short, forked flashes crawl from alternating horns to the seal or the beam.
+     * Hold the joints for two to three ticks so the shape reads even at high frame rates. */
+    public static void crackle(double t, boolean beam, Lights lights) {
+        int step=(int)floor(t*8);
+        double fade=1-.5*fract(t*8);
+        for (int i=0;i<(step%3==0 ? 2 : 1);i++) {
+            double a=PI/4+(step/2+2*i)*PI/2, x=cos(a), z=sin(a);
+            double start=sqrt(2)*(24-4.625)/16;
+            double px=x*start, py=.3125, pz=z*start;
+            double end=beam ? JOIN : 1.15;
+            for (int j=1;j<=10;j++) {
+                double u=j*.1, envelope=sin(PI*u);
+                double seed=step*71.31+i*33.1+j*37.27;
+                double r=start*(1-u)+envelope*(.29+.16*cos(seed));
+                double side=envelope*(.27*sin(seed*5.3)+.18*cos(13*u));
+                double nx=x*r-z*side, nz=z*r+x*side;
+                double ny=.3125+(end-.3125)*u+envelope*(.21+.13*sin(seed));
+                bolt(lights,px,py,pz,nx,ny,nz,.029*fade);
+                if (j==3 || j==7) {
+                    double sign=j==3 ? 1 : -1;
+                    double bx=nx-z*.29*sign, bz=nz+x*.29*sign;
+                    bolt(lights,nx,ny,nz,bx,ny+.12,bz,.022*fade);
+                    bolt(lights,bx,ny+.12,bz,bx-.17*x,ny+.32,bz-.17*z,.017*fade);
+                }
+                px=nx; py=ny; pz=nz;
+            }
+        }
+    }
+
+    private static void bolt(Lights lights,double x,double y,double z,double ex,double ey,double ez,double size) {
+        double dx=ex-x,dy=ey-y,dz=ez-z;
+        int n=(int)ceil(sqrt(dx*dx+dy*dy+dz*dz)/.042);
+        for (int k=0;k<n;k++) lights.at(x+dx*k/n,y+dy*k/n,z+dz*k/n,size);
+    }
+
+    /** Four horn tips at 4.625/16 from their outer edges, 21/16 above the altar floor. */
+    public static final double JOIN = 2.42;
+    public static void horns(double t, Lights lights) {
+        for (int i=0;i<4;i++) {
+            double a=PI/4+i*PI/2;
+            for (int j=0;j<=34;j++) {
+                double u=j/34.;
+                double r=sqrt(2)*(24-4.625)/16*(1-smooth(u));
+                double turn=.24*sin(PI*u)*sin(t*PI+i*PI/2);
+                double pulse=pow(.5+.5*cos(TAU*(u*2-t)),5);
+                lights.polar(a+turn,.3125+(JOIN-.3125)*u,r,.034+.03*pulse);
+            }
+        }
+    }
+
     public final int color;
     StarMotion(int color) { this.color=color; }
 

@@ -7463,7 +7463,7 @@
     {
      "to": "exile_frontier:bosses",
      "via": "place",
-     "what": "The Ritual Cairn binds boss calls and trophies. Five layers open 25 rites. A Nether Star enables six more aura rites. Fit a lightning rod for defense and iron bars over a redstone block to draw blood from captives. Blood Vessels move blood between chalices."
+     "what": "The Ritual Cairn binds boss calls and trophies. Five layers open 27 rites, including Battle and Peace for natural monster spawns. A Nether Star enables six more aura rites. Fit a lightning rod for defense and iron bars over a bone block to draw blood. Pipes feed the chalices. Link a blood altar, pool or jar with red stained glass for faster rites. A linked blood altar and End-rod-keyed Resonance Coil turn spare blood into FE at layer V."
     },
     {
      "to": "manifold:grid_interface",
@@ -17885,7 +17885,7 @@
     {
      "from": "exile_core:stations",
      "via": "place",
-     "what": "The Ritual Cairn binds boss calls and trophies. Five layers open 25 rites. A Nether Star enables six more aura rites. Fit a lightning rod for defense and iron bars over a redstone block to draw blood from captives. Blood Vessels move blood between chalices.",
+     "what": "The Ritual Cairn binds boss calls and trophies. Five layers open 27 rites, including Battle and Peace for natural monster spawns. A Nether Star enables six more aura rites. Fit a lightning rod for defense and iron bars over a bone block to draw blood. Pipes feed the chalices. Link a blood altar, pool or jar with red stained glass for faster rites. A linked blood altar and End-rod-keyed Resonance Coil turn spare blood into FE at layer V.",
      "known": true,
      "optional": false
     },

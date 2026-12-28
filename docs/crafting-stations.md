@@ -179,7 +179,7 @@ dismantled and re-formed with the pots. Breaking a base block leaves the altar a
 but empties the chalices. The side still works boss recipes on the free-standing altar.
 
 **Supercharging.** Fit one Nether Star to the front basin or a formed base stone. The unbound star casts
-a gold beam under open sky. Indoors the rites work just as well. An old Beacon fits in place of
+four gold strands from the horns that join into one beam under open sky. Indoors the rites work just as well. An old Beacon fits in place of
 the star. Dismantle the base to reclaim the star.
 
 Each completed course gains carved edging and a corner stone above each socket. Count the gilt strokes
@@ -193,19 +193,20 @@ rite spends its own blood, sacrifice and Resonance. The reusable well items stay
 | Layer | Aura | Far / near | Blood | Offhand sacrifice | Resonance |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Haste | TFT / CAC | 1 | — | 18 over 3s |
-| 1 | Speed | FAF / RCR | 1 | — | 18 over 3s |
+| 1 | Speed | FAF / LCL | 1 | — | 18 over 3s |
 | 2 | Jump Boost | FCF / FAF | 2 | 1 × feather | 26 over 4s |
 | 2 | Resistance | CFC / TAT | 2 | 1 × copper ingot | 30 over 4.5s |
 | 3 | Strength | BFB / GAG | 3 | 2 × blaze powder | 40 over 5.5s |
 | 4 | Regeneration | DFD / GWG | 4 | 3 × honeycomb | 52 over 7s |
 
+Forks of light jump from the horns to the casting seal or the beam. Each rite traces its own sign over the basin and in the open book during channeling.
 The beam previews the rite as you channel. Cancel to restore the previous light. The moving sign
 above the basin remains visible indoors. Haste turns an amber gear. Speed sends two cyan comets
 around the star. Jump Boost raises lime arrows. Resistance forms a violet shield. Strength strikes
 in red bursts. Regeneration beats in rose hearts, with a thinner rose beam circling any active primary.
 
 A new primary rite replaces the previous primary on release. Regeneration binds separately and can run
-alongside any primary. The aura refreshes every five seconds for players within 20, 30, 40, 50 or 60 blocks
+alongside any primary. The aura refreshes every five seconds for players and allied units within 20, 30, 40, 50 or 60 blocks
 at layers I through V. Layer V raises the primary to level II. Breaking a course pauses any rite that needs it.
 Repairing the course restores it. Auras fade within nine seconds of leaving. Look at the base to see the effect and range.
 
@@ -221,7 +222,7 @@ bottle. A channel locks withdrawals. Empty the chalices before dismantling the b
 **Rites.** Use the basin with an empty hand. Select a seal to inspect its pattern. Looking from
 the basin, set one focus per well in the far row and then the near row. Gilt marks show matches.
 C is copper ingot, A amethyst shard, F feather, S snowball, K kelp, D dandelion, B blaze powder,
-I ink sac and G gold ingot, N bone, W wheat, T iron ingot and R redstone dust. The school must be open even when the layer is complete.
+I ink sac and G gold ingot, N bone, W wheat, T iron ingot and L lapis lazuli. The school must be open even when the layer is complete.
 
 | Tier | Rite | School | Far / near | Blood | Offhand sacrifice | Resonance |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -239,13 +240,15 @@ I ink sac and G gold ingot, N bone, W wheat, T iron ingot and R redstone dust. T
 | 3 | Night Veil | evocation | IFI / ACA | 3 | 2 × phantom membrane | 38 over 5s |
 | 3 | Heart Ward | blood | GFG / CAC | 4 | 2 × congealed blood | 44 over 6s |
 | 3 | Iron Oath | evocation | TFT / TNT | 4 | 2 × iron ingot | 48 over 6s |
-| 3 | Tempest | lightning | CRC / FAF | 4 | 2 × gold ingot | 46 over 6s |
+| 3 | Tempest | lightning | CLC / FAF | 4 | 2 × gold ingot | 46 over 6s |
+| 3 | Battle | blood | TNT / BFB | 3 | 2 × blaze powder | 48 over 6s |
+| 3 | Peace | holy | DFD / WAW | 3 | 2 × honeycomb | 48 over 6s |
 | 4 | Frost Thorn | ice | SFS / TAT | 4 | 3 × snowball | 48 over 7s |
 | 4 | Gale Nail | evocation | FCF / TAT | 4 | 3 × feather | 48 over 7s |
-| 4 | Bell Brand | lightning | GCG / FRF | 4 | 3 × gold ingot | 52 over 7s |
+| 4 | Bell Brand | lightning | GCG / FLF | 4 | 3 × gold ingot | 52 over 7s |
 | 4 | Owl Eye | nature | IFI / NAN | 4 | 3 × golden carrot | 46 over 7s |
 | 4 | Deep Pick | evocation | TAT / CFC | 4 | 3 × iron ingot | 50 over 7s |
-| 5 | Forked Sky | lightning | RCR / AFA | 4 | 4 × amethyst shard | 64 over 8s |
+| 5 | Forked Sky | lightning | LCL / AFA | 4 | 4 × amethyst shard | 64 over 8s |
 | 5 | Red Briar | blood | NBN / GFG | 4 | 4 × congealed blood | 68 over 8s |
 | 5 | Hollow Bell | eldritch | INI / FTF | 4 | 4 × echo shard | 60 over 8s |
 | 5 | Rally | holy | GTG / DFD | 4 | 4 × gold ingot | 64 over 8s |
@@ -260,8 +263,10 @@ Storm Sight reveals nearby foes and Rime Bind slows them. Windstep accelerates m
 slows descent, Tide Lung gives water breathing, Bloom regenerates health, Cinder Skin resists fire,
 Night Veil grants invisibility and Heart Ward adds four temporary hearts. Owl Eye grants four
 minutes of night vision and Deep Pick gives three minutes of Haste. Hollow Bell weakens hostiles
-within 24 blocks for 45 seconds. Rally gives players within 16 blocks 90 seconds of Resistance.
+within 24 blocks for 45 seconds. Rally gives players and allies within 16 blocks 90 seconds of Resistance.
 White Ash lifts poison, wither, weakness and blindness in that same circle.
+Allies include enlisted and commandable units, bound servants, tamed companions, player-built iron
+golems and mobs on a present player's team. Units attacking a player receive no aid.
 
 **Summoning.** Moon Hound calls a wolf for 90/120/150/180/210 seconds. Iron Oath calls a golem for
 120 seconds. Leave clear ground two to four blocks from the center. The companion follows and
@@ -277,6 +282,45 @@ on one bound item held in either hand, main hand first. The binding remains on t
 clear weather, Rain Song to bring rain or snow, or Tempest to call thunder. Weather cycling
 must be enabled. The book shows whether the change is local or Overworld-wide. A shared one-minute
 cooldown keeps competing rites from reversing each other. Unchanged weather costs nothing.
+
+#### Battle and Peace
+
+Channel either rite at layer III or higher. Each cast affects natural monster spawns within 48 blocks
+of the basin for ten minutes of world time. Cast again to add a stack. A fourth cast renews the oldest
+of that kind. Inspect the basin for the number of active stacks. Overlapping Cairns add their stacks.
+Battle and Peace cancel one for one at each position, with up to three remaining stacks taking effect.
+
+| Stacks | Battle attempts per eligible chunk | Peace chance to pass |
+|---|---|---|
+| 1 | Up to 4 | 1 in 4 |
+| 2 | Up to 8 | 1 in 8 |
+| 3 | Up to 12 | 1 in 12 |
+
+Battle retries misses until one pack succeeds. Population limits, darkness and player distance still apply.
+Peace leaves existing monsters in place. Spawners, summons, eggs, animals and world generation are unaffected.
+
+#### Blood pipes and the Confluence
+
+Connect an input pipe to any formed chalice. All four share 1,000 mB. Each 250 mB completes one
+cup. Partial measures stay in the Cairn and count toward the next cup. A glass bottle draws only a
+complete cup. Pipes accept Essentia Vitae, blood in the common blood tag and Liquid Resonance,
+the fluid the blood altar supplies to pipes. The ribbed sacs pulse when fed. Empty the cups before
+dismantling the base, which also discards any partial measure.
+
+**Confluence.** At the height of the basin, place a blood altar (Ara Vitae), Resonance pool
+or Resonance jar 6–12 blocks directly north, south, east or west of the center. Fill every gap
+from the edge of the 3 × 3 dais to that station with red stained glass, beginning two blocks
+from the center. Motes along the glass mark a complete arm. Build other arms on different sides.
+Each different kind of station cuts channel time by 10%, up to 30%. Each station remains usable
+and keeps its contents. Connect a pipe separately for automatic filling. Removing an arm that
+a rite depends on interrupts the channel.
+
+**Power generation.** On a five-layer Cairn, fit a Nether Star and connect a blood altar as above.
+At the middle of an exposed outer edge of layer V, build up from the ledge with a purpur pillar,
+a Resonance Coil and an End rod. Connect a cable to the coil. With all four cups full and no
+channel running, the coil takes one spare cup when it has room. The other three stay available.
+One cup supplies 250 mB, worth 12,500 FE at the base rate of 100 FE/t. The coil retains its
+builder's Arcana bonus. Lift the End rod to stop new transfers. The coil finishes its stored fuel.
 
 #### Layers and ledges
 
@@ -313,11 +357,11 @@ another. Taking the rod down or losing the required layer pauses the remaining c
 | Gale Nail | Throws the target away from the basin. |
 | Bell Brand | Seeks fliers first and outlines the target for 12 seconds. |
 | Forked Sky | Arcs to a second visible foe within six blocks for four magic damage. |
-| Red Briar | Restores one heart to the nearest wounded player within eight blocks. |
+| Red Briar | Restores one heart to the nearest wounded player or ally within eight blocks. |
 
 #### Drawing from a captive
 
-At the middle of any exposed edge of III, three blocks out, set a **redstone block** and
+At the middle of any exposed edge of III, three blocks out, set a **bone block** and
 stand **iron bars** on top. Bring a hostile in a boat or ordinary minecart within five blocks
 of the bars and keep a clear line to the top. A crimson trail follows the draw into a chalice.
 Each draw trades one heart for one cup and leaves at least one heart. Both the tap and the

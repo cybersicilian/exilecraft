@@ -163,6 +163,8 @@ public final class HeartbloodAltarGameTest {
             lay(altar,rules.rites().get(1));
             h.assertTrue(rules.identify(altar)==HeartbloodMessages.Action.FEATHERFALL,"feathers far");
             HeartbloodCircle.cast(player,request);
+            h.assertTrue(HeartbloodCircle.casting(master,h.getLevel().getGameTime()).sign==RiteMotion.FEATHERFALL,
+                    "ordinary channels show their own sign without a star");
             h.assertFalse(player.hasEffect(MobEffects.SLOW_FALLING),"never instant");
             circle.use(master,"chalice",player,hand,player.getMainHandItem(),hit);
             h.assertTrue(player.getMainHandItem().is(Items.GLASS_BOTTLE) && HeartbloodCircle.cups(master)==8,
@@ -242,7 +244,7 @@ public final class HeartbloodAltarGameTest {
             Arena.clear(h,at,20);
             Arena.open(h,at.offset(-5,-5,-5),at.offset(5,2,5));
             var rules=HeartbloodLayout.rules();
-            h.assertTrue(rules!=null && rules.rites().size()==31,"five course pages and six star rites");
+            h.assertTrue(rules!=null && rules.rites().size()==33,"five course pages and six star rites");
             for(int r=2;r<=5;r++) {
                 var layer=rules.layers().get(r-2);
                 for(int x=-r;x<=r;x++) for(int z=-r;z<=r;z++)
@@ -260,6 +262,17 @@ public final class HeartbloodAltarGameTest {
             var pos=h.absolutePos(at);
             var m=HeartbloodCircle.master(level,pos);
             h.assertTrue(m!=null && rules.tier(level,pos)==5,"complete cairn");
+            checkInlet(h,m);
+            var battle=rules.rites().stream().filter(f -> f.action()==HeartbloodMessages.Action.BATTLE).findFirst().orElseThrow().spell(5);
+            var peace=rules.rites().stream().filter(f -> f.action()==HeartbloodMessages.Action.PEACE).findFirst().orElseThrow().spell(5);
+            for (int i=0;i<4;i++) CairnSpawns.cast(m,battle);
+            h.assertTrue(CairnSpawns.pressure(level,pos.east(48))==3 && CairnSpawns.pressure(level,pos.east(49))==0
+                    && CairnSpawns.attempts(level,new net.minecraft.world.level.ChunkPos(pos))==12,"stack and radius");
+            CairnSpawns.remove(m);
+            h.assertTrue(CairnSpawns.pressure(level,pos)==0,"unformed field");
+            CairnSpawns.refresh(m);
+            CairnSpawns.cast(m,peace);
+            h.assertTrue(CairnSpawns.pressure(level,pos)==2 && !CairnSpawns.bonus(level,pos,8),"opposed stack");
             var cart=h.spawn(EntityType.MINECART,at.east(5));
             var prisoner=h.spawn(EntityType.ZOMBIE,at.east(5));
             var attacker=h.spawn(EntityType.ZOMBIE,at.north(5));
@@ -274,7 +287,7 @@ public final class HeartbloodAltarGameTest {
                 CairnWatch.pulse(m,rules);
                 h.assertTrue(prisoner.getHealth()==before,"iron alone cannot draw");
                 h.assertTrue(m.data().getBoolean("course_5"),"all course marks lit");
-                h.setBlock(bars.below(),Blocks.REDSTONE_BLOCK);
+                h.setBlock(bars.below(),Blocks.BONE_BLOCK);
                 for(int i=0;i<4;i++) HeartbloodCircle.fill(m,i,true);
                 CairnWatch.pulse(m,rules);
                 h.assertTrue(prisoner.getHealth()==before,"full cups cannot draw");
@@ -314,6 +327,7 @@ public final class HeartbloodAltarGameTest {
                     HeartbloodCircle.basin(keeper,pos,stars);
                     HeartbloodCircle.basin(keeper,pos,stars);
                     h.assertTrue(stars.getCount()==1 && StarAura.active(level,pos),"one paid star per formed base");
+                    checkConfluence(h,at,m,rules);
                     var might=HeartbloodMessages.Action.STAR_MIGHT;
                     var renewal=HeartbloodMessages.Action.STAR_RENEWAL;
                     var focus=new ItemStack(Items.BLAZE_POWDER);
@@ -332,6 +346,17 @@ public final class HeartbloodAltarGameTest {
                     h.assertTrue(new StarAura.Display(StarMotion.MIGHT,true).equals(StarAura.display(level,pos)),
                             "a second beam keeps the primary visible");
                     h.assertTrue(keeper.hasEffect(MobEffects.REGENERATION) && CairnWatch.shots(m)==15,"independent rites");
+                    var ally=h.spawn(EntityType.WOLF,at.south(3));
+                    try {
+                        ally.tame(keeper);
+                        StarAura.pulse(level,m,5);
+                        h.assertTrue(ally.hasEffect(MobEffects.DAMAGE_BOOST) && ally.hasEffect(MobEffects.REGENERATION)
+                                && !attacker.hasEffect(MobEffects.DAMAGE_BOOST),"both auras reach allies only");
+                        ally.removeEffect(MobEffects.DAMAGE_BOOST);
+                        ally.setPos(pos.getX()+61,pos.getY(),pos.getZ());
+                        StarAura.pulse(level,m,5);
+                        h.assertTrue(!ally.hasEffect(MobEffects.DAMAGE_BOOST),"ally outside the radius");
+                    } finally { ally.discard(); }
                     keeper.removeEffect(MobEffects.DAMAGE_BOOST);
                     keeper.removeEffect(MobEffects.REGENERATION);
                     h.setBlock(at.below(2),Blocks.AIR);
@@ -370,6 +395,60 @@ public final class HeartbloodAltarGameTest {
             }
             h.succeed();
         });
+    }
+
+    private static void checkInlet(GameTestHelper h, com.cybersicilian.exile_core.multiblock.form.FormedMasterBlockEntity m) {
+        var level=h.getLevel();
+        var fluid=net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.BLOCK;
+        var simulate=net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.SIMULATE;
+        var execute=net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE;
+        h.assertTrue(level.getCapability(fluid,m.controllerPos(),null)==null,"no pipe on the controller");
+        var water=new net.neoforged.neoforge.fluids.FluidStack(net.minecraft.world.level.material.Fluids.WATER,500);
+        for (int i=0;i<4;i++) {
+            var face=level.getCapability(fluid,HeartbloodCircle.cupPos(m,i),net.minecraft.core.Direction.UP);
+            h.assertTrue(face!=null && face.fill(water,execute)==0 && face.drain(500,execute).isEmpty(),"blood inlet only");
+        }
+        var blood=com.cybersicilian.exile_core.compat.resonance.LiquidResonance.stack(1000);
+        if (blood.isEmpty()) return;
+        var a=level.getCapability(fluid,HeartbloodCircle.cupPos(m,0),net.minecraft.core.Direction.NORTH);
+        var b=level.getCapability(fluid,HeartbloodCircle.cupPos(m,3),net.minecraft.core.Direction.SOUTH);
+        h.assertTrue(a.fill(blood,simulate)==1000 && ChaliceInlet.amount(m)==0,"simulation is inert");
+        h.assertTrue(a.fill(blood.copyWithAmount(249),execute)==249 && HeartbloodCircle.cups(m)==0,"keep partial blood");
+        h.assertTrue(b.fill(blood.copyWithAmount(1),execute)==1 && HeartbloodCircle.cups(m)==1,"both faces feed the same cups");
+        h.assertTrue(a.fill(blood,execute)==750 && b.fill(blood,execute)==0 && HeartbloodCircle.cups(m)==15,"no overflow");
+        for (int i=0;i<4;i++) HeartbloodCircle.fill(m,i,false);
+    }
+
+    private static void checkConfluence(GameTestHelper h, BlockPos at,
+            com.cybersicilian.exile_core.multiblock.form.FormedMasterBlockEntity m, HeartbloodLayout rules) {
+        var level=h.getLevel();
+        var target=net.minecraft.core.registries.BuiltInRegistries.BLOCK.getOptional(ResourceLocation.parse("neovitae:ara_vitae"));
+        if (target.isEmpty()) return;
+        var basin=h.absolutePos(at);
+        h.setBlock(at.south(6),target.get());
+        for(int i=2;i<=5;i++) h.setBlock(at.south(i),Blocks.RED_STAINED_GLASS);
+        h.assertTrue(CairnConfluence.scan(level,basin,false)==1,"intact altar arm");
+        h.setBlock(at.south(3),Blocks.AIR);
+        h.assertTrue(CairnConfluence.scan(level,basin,false)==0,"a gap disconnects the arm");
+        h.setBlock(at.south(3),Blocks.RED_STAINED_GLASS);
+        if (!com.cybersicilian.exile_core.compat.resonance.LiquidResonance.stack(250).isEmpty()) {
+            var socket=at.south(5).below(3);
+            h.setBlock(socket.below(),Blocks.PURPUR_PILLAR);
+            h.setBlock(socket,com.cybersicilian.exile_core.power.ResonanceCoil.BLOCK.get());
+            var coil=(com.cybersicilian.exile_core.power.ResonanceCoilBlockEntity)h.getBlockEntity(socket);
+            for(int i=0;i<4;i++) HeartbloodCircle.fill(m,i,true);
+            CairnConfluence.tick(m,rules,true);
+            h.assertTrue(coil.resonance()==0,"unkeyed coil cannot take blood");
+            h.setBlock(socket.above(),Blocks.END_ROD);
+            CairnConfluence.tick(m,rules,false);
+            h.assertTrue(coil.resonance()==0,"channels reserve all four cups");
+            CairnConfluence.tick(m,rules,true);
+            h.assertTrue(coil.resonance()==250 && HeartbloodCircle.cups(m)==7,"one spare cup fuels the coil");
+            coil.tick(level,h.absolutePos(socket));
+            h.assertTrue(coil.energy()>0 && coil.resonance()<250,"real coil generates FE");
+            for(int i=-1;i<=1;i++) h.setBlock(socket.above(i),Blocks.AIR);
+        }
+        for(int i=2;i<=6;i++) h.setBlock(at.south(i),Blocks.AIR);
     }
 
     private static void checkBinding(GameTestHelper h, com.cybersicilian.exile_core.multiblock.form.FormedMachine master,

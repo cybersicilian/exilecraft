@@ -44,6 +44,8 @@ final class PlinthArt {
             case HOLLOW_BELL -> Items.ECHO_SHARD;
             case RALLY -> Items.GOLD_BLOCK;
             case WHITE_ASH -> Items.WHITE_TULIP;
+            case BATTLE -> Items.IRON_SWORD;
+            case PEACE -> Items.LILY_OF_THE_VALLEY;
             default -> null;
         };
         if (symbol!=null) {
@@ -87,14 +89,7 @@ final class PlinthArt {
 
     static int ink(Action a) {
         if (a.star()) return a.motion.color & 0xffffff;
-        return switch(a) {
-            case WINDSTEP, BLOOM, OWL_EYE, GALE_NAIL -> 0xB3DE93;
-            case SOUL_STITCH, TIDE_LUNG, RAIN_SONG -> 0x83EAD7;
-            case NIGHT_VEIL, HOLLOW_BELL -> 0xDAAEFF;
-            case CINDER_SKIN, SUNBREAK, IRON_OATH, DEEP_PICK, RALLY, BELL_BRAND -> 0xFFCB72;
-            case HEART_WARD, RED_BRIAR -> ROSE;
-            default -> 0xB4DAFF;
-        };
+        return a.sign==null ? 0xB4DAFF : a.sign.color;
     }
 
     static void stars(GuiGraphics g,int x,int y,Action a,float t,float progress) {

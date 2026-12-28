@@ -15,6 +15,7 @@ TILES = {
     'bronze': ('683025', '9e5031', 'c5703a', 'e39851', 'f6c77d'),
     'horn': ('876154', 'b98e6b', 'd9b689', 'efd4a0', 'fff1c3'),
     'wine': ('380c1d', '601025', '8d172d', 'b6213c', 'e8424a'),
+    'sinew': ('320e24','5c1532','901d3b','c25158','f39480'),
     'blood': ('7e092e', 'be0c34', 'e21d39', 'fa3c43', 'ff8968'),
 }
 
@@ -33,6 +34,8 @@ def tile(key, palette):
                 value += (1, 1, 0, 0, 0, 0, -1, -1)[(x + y // 6) % 8]
             if key == 'basalt' and y % 8 == 7:
                 value -= 1
+            if key == 'sinew':
+                value += (1, 0, -1, -2, 0, 1, 0, 0)[(x + y//2 + y//5) % 8]
             if key == 'blood' and (x + y // 3) % 9 < 2:
                 value += 1
             rows.extend(rgb[max(0, min(4, value))])
@@ -41,7 +44,7 @@ def tile(key, palette):
 
 
 def sculpt(p, k):
-    stone, iron, gold, horn, wine, blood = ['hb_' + key for key in TILES]
+    stone, iron, gold, horn, wine, sinew, blood = ['hb_' + key for key in TILES]
     b = k.body
     eyes = k.dressing('eyes', lit=True)
     awake = k.dressing('veins', when=['key:awakened'], lit=True)
@@ -105,16 +108,40 @@ def sculpt(p, k):
         for a,Y,d,w,tex in [(0,3,0,6,iron),(3,5,.25,5.5,gold),(5,8,.5,5,horn),(8,11,0,4,horn),
                              (11,14,0,3,horn),(14,17,1,2.5,horn),(17,19,2.5,2,horn),(19,21,4,1.25,horn)]:
             corner(b,d,a,d,d+w,Y,d+w,tex)
-        for y,Y,w,tex in [(0,1,5,iron),(1,2,4.5,gold),(2,3,3,iron),(3,6,1.8,gold),
-                           (4,5,2.4,wine),(6,7,3,gold),(7,8,4,wine),(8,9,4.75,iron)]:
+        # A ribbed heart and paired brass cannulas meet the centre of each outward pipe face.
+        for y,Y,w,tex in [(0,1,5,iron),(1,2,4.5,gold),(2,3,3,wine),
+                           (3,7,2.55,sinew),(7,8,4,wine),(8,9,4.75,sinew)]:
             corner(b,10-w,y,10-w,10+w,Y,10+w,tex)
-        for y,Y,w,tex in [(9,11,5,wine),(11,12,5.5,gold)]:
-            for a in (-1,1):
-                lo,hi=(10-w,6) if a==-1 else (14,10+w)
+        for transpose in (False,True):
+            def side(s,x,y,z,X,Y,Z,tex):
+                if transpose:
+                    corner(s,z,y,x,Z,Y,X,tex)
+                else:
+                    corner(s,x,y,z,X,Y,Z,tex)
+            side(b,6.6,6.6,.85,9.4,9.4,7,wine)
+            for w,z,Z,tex in [(2.35,.3,1.45,gold),(1.8,.16,.32,iron),(1.12,.04,.17,sinew)]:
+                side(b,8-w,8-w,z,8+w,8+w,Z,tex)
+            side(b,7,7,2,9,9,3,horn)
+            for delta in (-1,1):
+                x=10+delta*3.4
+                side(b,x-.58,2,8.2,x+.58,5.2,10.9,horn)
+                side(b,x-.63,5.2,7.5,x+.63,7.9,11.6,sinew)
+                side(b,x-.7,7.9,6.35,x+.7,9.6,10,horn)
+        # Enamel fangs alternate with veins along a raised lip.
+        for y,Y,w,tex in [(9,11,5,sinew),(11,12,5.5,horn)]:
+            for sign in (-1,1):
+                lo,hi=(10-w,6) if sign==-1 else (14,10+w)
                 corner(b,lo,y,10-w,hi,Y,10+w,tex)
                 corner(b,6,y,lo,14,Y,hi,tex)
+        for x in (5.35,13.55):
+            for z in (5.35,13.55):
+                corner(b,x,12,z,x+1.1,13.6,z+1.1,horn)
+                corner(b,x+.25,13.6,z+.25,x+.85,14.3,z+.85,horn)
         fluid = k.dressing('cup_'+str(i), when=['key:cup_'+str(i)], lit=True)
         corner(fluid,6,9,6,14,11.65,14,blood)
+        for x in (8,11):
+            corner(fluid,x,9,4.8,x+.78,11.5,5.1,blood)
+            corner(fluid,4.8,9,x,5.1,11.5,x+.78,blood)
     return k
 
 

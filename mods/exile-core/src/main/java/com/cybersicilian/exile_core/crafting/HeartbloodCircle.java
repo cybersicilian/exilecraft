@@ -50,7 +50,7 @@ public final class HeartbloodCircle implements FormedBehaviour {
     public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "heartblood_circle");
     public static final String KEY = "exile_core.heartblood.";
     private record Channel(FormedMasterBlockEntity master, CraftingStumpBlockEntity tray,
-                           HeartbloodLayout rules, Action action, Spell spell, int tier, long start, Draw draw,
+                           HeartbloodLayout rules, Action action, Spell spell, int tier, int links, long start, Draw draw,
                            PlinthRites.Binding binding) {}
 
     /** One outstanding draw per player. Limit returns to the real bar so a cancel cannot farm overflow. */
@@ -81,7 +81,7 @@ public final class HeartbloodCircle implements FormedBehaviour {
     }
     private static final Map<UUID, Channel> channels = new HashMap<>();
 
-    static FormedMasterBlockEntity master(Level level, BlockPos altar) {
+    public static FormedMasterBlockEntity master(Level level, BlockPos altar) {
         if (!level.hasChunkAt(altar) || CraftingStumpBlock.kind(level.getBlockState(altar)) != StationKind.HEARTBLOOD_ALTAR
                 || !(level.getBlockEntity(altar.below()) instanceof FormedMasterBlockEntity m)
                 || !ID.equals(m.definition()) || m.originals().size() != 13) return null;
@@ -93,6 +93,10 @@ public final class HeartbloodCircle implements FormedBehaviour {
         int x = i%2*2-1, z = i/2*2-1;
         for (int n=0; n<m.rotation(); n++) { int old = x; x = -z; z = old; }
         return m.controllerPos().offset(x,1,z);
+    }
+
+    public static float partialCup(FormedMachine m) {
+        return ChaliceInlet.partial(m)/(float)RitualRules.CUP_MB;
     }
 
     static int cups(FormedMachine m) {
@@ -107,7 +111,7 @@ public final class HeartbloodCircle implements FormedBehaviour {
         m.changed();
     }
 
-    @Override public void unforming(FormedMachine m) { StarAura.release(m); }
+    @Override public void unforming(FormedMachine m) { CairnSpawns.remove(m); StarAura.release(m); }
 
     @Override public boolean ticks() { return true; }
 
@@ -115,8 +119,10 @@ public final class HeartbloodCircle implements FormedBehaviour {
         if (!CairnWatch.due(m)) return;
         var rules = HeartbloodLayout.rules();
         if (rules == null || master(m.level(),m.controllerPos().above()) != m) return;
-        // Only the tap and rod compete with an active channel for blood.
-        CairnWatch.pulse(m, rules, channels.values().stream().noneMatch(c -> c.master == m));
+        boolean free = channels.values().stream().noneMatch(c -> c.master == m);
+        CairnSpawns.refresh(m);
+        CairnWatch.pulse(m,rules,free);
+        CairnConfluence.tick(m,rules,free);
     }
 
     @Override public Tell tell(FormedMachine m, String part) {
@@ -166,6 +172,7 @@ public final class HeartbloodCircle implements FormedBehaviour {
                     new ItemStack(full ? CraftingRegistry.BLOOD_VESSEL.get() : Items.GLASS_BOTTLE));
             return;
         }
+        if (!draw && ChaliceInlet.available(m)<0) { Cue.no(p,pos,Why.FULL); return; }
         if (draw != full) { Cue.no(p,pos,full ? Why.FULL : Why.EMPTY); return; }
         if (draw && channels.values().stream().anyMatch(c -> c.master == m)) { Cue.no(p,pos,Why.BUSY); return; }
         if (!ItemStack.isSameItemSameComponents(held,new ItemStack(held.getItem()))) {
@@ -205,7 +212,7 @@ public final class HeartbloodCircle implements FormedBehaviour {
             }
         }
         if (m == null || rules == null || !rules.sacrifices().contains(held.getItem())) { open(p,pos); return; }
-        int i = RitualRules.firstCup(cups(m),false);
+        int i = ChaliceInlet.available(m);
         if (i < 0) { Cue.no(p,pos,Why.FULL); return; }
         if (!ItemStack.isSameItemSameComponents(held,new ItemStack(held.getItem()))) {
             Cue.no(p,pos,Why.WRONG_TOOL); return;
@@ -226,7 +233,7 @@ public final class HeartbloodCircle implements FormedBehaviour {
         if (event.getEntity() instanceof ServerPlayer dead) interrupt(dead);
         if (!(event.getEntity() instanceof Mob mob) || !(mob instanceof Enemy)
                 || !(event.getSource().getEntity() instanceof ServerPlayer sp) || sp instanceof FakePlayer
-                || sp.isSpectator() || mob.isAlliedTo(sp) || sp.level() != mob.level() || !PlinthRites.eligible(mob)) return;
+                || sp.isSpectator() || CairnFriends.allied(mob) || mob.isAlliedTo(sp) || sp.level() != mob.level() || !PlinthRites.eligible(mob)) return;
         PlinthRites.mend(sp,mob);
         BlockPos feet = mob.blockPosition();
         for (int dy=0; dy<=1; dy++) for (int x=-1; x<=1; x++) for (int z=-1; z<=1; z++) {
@@ -236,7 +243,7 @@ public final class HeartbloodCircle implements FormedBehaviour {
             if (m == null || !reachable(sp,at)) continue;
             if (channels.values().stream().noneMatch(c -> c.master == m && c.action == Action.SOUL_STITCH))
                 PlinthRites.remember(m,sp,mob);
-            int i = RitualRules.firstCup(cups(m),false);
+            int i = ChaliceInlet.available(m);
             if (i >= 0) collect(sp,m,i);
             return;
         }
@@ -291,7 +298,8 @@ public final class HeartbloodCircle implements FormedBehaviour {
         int tier = m == null ? 1 : courses.tier();
         var tray = p.level().getBlockEntity(pos);
         Action match = rules.identify(tray);
-        var rites = rules.rites().stream().map(r -> r.spell(tier)).toList();
+        int links = m==null ? 0 : CairnConfluence.scan(p.level(),pos,false);
+        var rites = rules.rites().stream().map(r -> r.spell(tier,links)).toList();
         var spell = rites.stream().filter(r -> r.action()==match).findFirst().orElse(null);
         long now = p.serverLevel().getGameTime();
         var mine = channels.get(p.getUUID());
@@ -299,12 +307,11 @@ public final class HeartbloodCircle implements FormedBehaviour {
         State state = own ? State.CHANNEL : mine != null || channels.values().stream().anyMatch(c -> c.master == m)
                 ? State.BUSY : ready(p,m,match,spell,tier,0);
         if (state == State.READY && match == request && tray instanceof CraftingStumpBlockEntity stump) {
-            channels.put(p.getUUID(), new Channel(m,stump,rules,match,spell,tier,now,new Draw(p),
+            channels.put(p.getUUID(), new Channel(m,stump,rules,match,spell,tier,links,now,new Draw(p),
                     match==Action.SOUL_STITCH ? PlinthRites.Binding.start(m,p) : null));
             m.data().putLong("cairn_start",now);
             m.data().putInt("cairn_duration",spell.ticks());
-            if (match.star()) m.data().putString("cairn_cast",match.key());
-            else m.data().remove("cairn_cast");
+            m.data().putString("cairn_cast",match.key());
             m.changed();
             state = State.CHANNEL;
             stump.sound(SoundEvents.AMETHYST_BLOCK_CHIME,1f,.65f);
@@ -315,6 +322,16 @@ public final class HeartbloodCircle implements FormedBehaviour {
                 m!=null && CairnWatch.rod(m)!=null,m!=null && CairnWatch.tap(m)!=null,CairnWatch.ward(m),CairnWatch.shots(m),
                 PlinthRites.soul(m,p),com.cybersicilian.exile_core.world.weather.Sky.source(p.level()).local(),
                 StarAura.charged(m),StarAura.primary(m),StarAura.bound(m,Action.STAR_RENEWAL)));
+    }
+
+    public static Action casting(FormedMachine m, long now) {
+        int duration=m.data().getInt("cairn_duration");
+        long age=now-m.data().getLong("cairn_start");
+        if (duration>0 && age>=0 && age<duration) {
+            String key=m.data().getString("cairn_cast");
+            for (Action a : HeartbloodMessages.RITES) if (a.key().equals(key)) return a;
+        }
+        return Action.NONE;
     }
 
     /** The client interpolates one synchronized start instead of receiving per-frame updates. */
@@ -365,6 +382,7 @@ public final class HeartbloodCircle implements FormedBehaviour {
                 && c.rules.identify(c.tray) == c.action && age >= 0 && age <= c.spell.ticks()+1;
         if (sound && (age%5 == 0 || finish)) {
             sound = c.rules.tier(p.level(),pos) == c.tier
+                    && (CairnConfluence.scan(p.level(),pos,false) & c.links)==c.links
                     && ready(p,c.master,c.action,c.spell,c.tier,c.draw.paid) == State.READY;
         }
         if (sound) sound = c.draw.advance(p,c.spell,age);
@@ -415,6 +433,8 @@ public final class HeartbloodCircle implements FormedBehaviour {
             CairnWatch.prime(c.master,c.spell);
         } else if (c.action.aid()) {
             if (!CairnWatch.aid(p.serverLevel(),pos,c.spell)) return State.QUIET;
+        } else if (c.action.spawns()) {
+            CairnSpawns.cast(c.master,c.spell);
         } else if (c.action.worldly()) {
             State result=PlinthRites.release(p,c.master,c.spell,c.binding);
             if (result!=State.DONE) return result;
@@ -423,7 +443,7 @@ public final class HeartbloodCircle implements FormedBehaviour {
             int r = c.spell.radius();
             Vec3 at = Vec3.atCenterOf(pos);
             for (Mob target : p.serverLevel().getEntitiesOfClass(Mob.class,new AABB(pos).inflate(r),
-                    m -> m instanceof Enemy && !com.cybersicilian.exile_core.skills.Servants.isServant(m) && m.isAlive() && !m.isAlliedTo(p) && m.distanceToSqr(at) <= r*r)) {
+                    m -> m instanceof Enemy && !CairnFriends.allied(m) && m.isAlive() && !m.isAlliedTo(p) && m.distanceToSqr(at) <= r*r)) {
                 if (!target.hasEffect(effect) && target.addEffect(new MobEffectInstance(effect,ticks,amplifier),p)) count++;
             }
             if (count == 0) return State.QUIET;

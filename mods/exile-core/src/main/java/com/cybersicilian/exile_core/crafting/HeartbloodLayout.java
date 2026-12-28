@@ -29,10 +29,11 @@ record HeartbloodLayout(List<Focus> rites, List<Item> sacrifices, List<Layer> la
                     || count > offering.getDefaultMaxStackSize() || (offering == net.minecraft.world.item.Items.AIR) != (count == 0))
                 throw new IllegalArgumentException("Invalid sacrifice for " + action);
         }
-        Spell spell(int tier) {
+        Spell spell(int tier) { return spell(tier,0); }
+        Spell spell(int tier, int links) {
             var power = pattern.power(Math.max(tier, minimum) - minimum + 1);
             return new Spell(action, school, pattern.wells(), power.seconds(),
-                    action.star() ? new RitualRules.Aura(Math.max(tier, minimum)).radius() : power.radius(), power.resonance(), power.ticks(),
+                    action.star() ? new RitualRules.Aura(Math.max(tier, minimum)).radius() : power.radius(), power.resonance(), RitualRules.channelTicks(power.ticks(),links),
                     minimum, blood, offering, count);
         }
     }
@@ -107,13 +108,13 @@ record HeartbloodLayout(List<Focus> rites, List<Item> sacrifices, List<Layer> la
                 layers.add(new Layer(block(o, "field"), block(o, "corners")));
             }
             var rites = HeartbloodMessages.RITES.stream().map(action -> focus(def,action)).toList();
-            // Five normal rows per course. The separate Star leaf fits six compact rows.
+            // The folio fits up to seven rows per course and six on the Star leaf.
             if (rites.stream().filter(r -> r.action().star()).count()!=6)
                 throw new IllegalArgumentException("Expected six star rites");
             for (int tier=1; tier<=5; tier++) {
                 int count=0;
                 for (Focus rite : rites) if (!rite.action().star() && rite.minimum()==tier) count++;
-                if (count!=5) throw new IllegalArgumentException("Expected five rites per tier");
+                if (count<1 || count>7) throw new IllegalArgumentException("Course needs one to seven rites");
             }
             if (layers.size()!=4 || sacrifices.isEmpty() ||
                     rites.stream().map(r -> r.pattern.wells()).distinct().count() != rites.size())
@@ -150,7 +151,7 @@ record HeartbloodLayout(List<Focus> rites, List<Item> sacrifices, List<Layer> la
         var base = new RitualRules.Power(o.get("seconds").getAsInt(), o.get("radius").getAsInt(),
                 o.get("resonance").getAsInt(), o.get("ticks").getAsInt());
         var pattern = new RitualRules.Pattern<>(wells, base, o.get("extra_seconds").getAsInt(), o.get("extra_radius").getAsInt());
-        boolean field = action == Action.STORM_SIGHT || action == Action.RIME_BIND || action == Action.HOLLOW_BELL || action.aid();
+        boolean field = action == Action.STORM_SIGHT || action == Action.RIME_BIND || action == Action.HOLLOW_BELL || action.aid() || action.spawns();
         if (action.star() && (base.seconds()<=5 || pattern.extraSeconds()!=0 || pattern.extraRadius()!=0))
             throw new IllegalArgumentException("Star effects must outlast the five-second pulse and use the shared range");
         if (field != (base.radius()>0)) throw new IllegalArgumentException(name);

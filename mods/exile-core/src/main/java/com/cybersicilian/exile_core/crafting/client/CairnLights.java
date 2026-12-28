@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.crafting.client;
 
 import com.cybersicilian.exile_core.crafting.CraftingStumpBlockEntity;
 import com.cybersicilian.exile_core.crafting.StarAura;
+import com.cybersicilian.exile_core.crafting.HeartbloodCircle;
 import com.cybersicilian.exile_core.crafting.StarMotion;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -19,30 +20,49 @@ final class CairnLights {
     static void draw(CraftingStumpBlockEntity be, float partial, PoseStack pose, MultiBufferSource buffers) {
         var level = be.getLevel();
         if (level == null) return;
-        var light = StarAura.display(level,be.getBlockPos());
-        if (light == null) return;
         long now = level.getGameTime();
+        var master = HeartbloodCircle.master(level,be.getBlockPos());
+        if (master==null) return;
+        var cast = HeartbloodCircle.casting(master,now);
+        var light = StarAura.display(master,cast);
+        if (light==null && cast.sign==null) return;
         double t = (Math.floorMod(now,240)+partial)/20.;
-        if (level.canSeeSky(be.getBlockPos().above())) {
-            beam(pose,buffers,partial,now,light.main().color,.07f);
+        if (light!=null && level.canSeeSky(be.getBlockPos().above())) {
+            pose.pushPose();
+            pose.translate(0,StarMotion.JOIN,0);
+            beam(pose,buffers,partial,now,light.main().color,.072f);
             if (light.companion()) {
-                pose.pushPose();
                 pose.translate(.23*Math.cos(Math.PI*t),0,.23*Math.sin(Math.PI*t));
                 beam(pose,buffers,partial,now,StarMotion.RENEWAL.color,.032f);
-                pose.popPose();
             }
+            pose.popPose();
         }
         var camera = Minecraft.getInstance().gameRenderer.getMainCamera();
-        if (light.main()==StarMotion.GOLD || !be.getBlockPos().closerToCenterThan(camera.getPosition(),48)) return;
+        if (!be.getBlockPos().closerToCenterThan(camera.getPosition(),64)) return;
         var right = new Vector3f(1,0,0).rotate(camera.rotation());
         var up = new Vector3f(0,1,0).rotate(camera.rotation());
         var v = buffers.getBuffer(RenderType.lightning());
         pose.pushPose();
         pose.translate(.5,1,.5);
-        light.main().draw(t,new Sparks(v,pose.last().pose(),right,up,light.main().color));
-        if (light.companion()) {
-            pose.translate(0,1.22,0);
-            StarMotion.RENEWAL.draw(t,new Sparks(v,pose.last().pose(),right,up,StarMotion.RENEWAL.color));
+        int tint=cast.sign!=null ? cast.sign.color : light.main().color;
+        int arc=0x7f7f7f+((tint & 0xfefefe)>>1);
+        StarMotion.crackle(t,cast.sign==null,new Sparks(v,pose.last().pose(),right,up,arc));
+        if (light!=null) {
+            var sparks = new Sparks(v,pose.last().pose(),right,up,light.main().color);
+            StarMotion.horns(t,sparks);
+            if (cast.sign==null) {
+                light.main().draw(t,sparks);
+                if (light.companion()) {
+                    pose.translate(0,1.22,0);
+                    StarMotion.RENEWAL.draw(t,new Sparks(v,pose.last().pose(),right,up,StarMotion.RENEWAL.color));
+                }
+            }
+        }
+        if (cast.sign!=null) {
+            var sign = new Sparks(v,pose.last().pose(),right,up,cast.sign.color);
+            // Keep the seal readable from any side while its depth and orbit stay in the world.
+            cast.sign.draw(HeartbloodCircle.channelPhase(master,now,partial),
+                    (x,y,z,r) -> sign.at(x*right.x-z*right.z,y,x*right.z+z*right.x,r));
         }
         pose.popPose();
     }

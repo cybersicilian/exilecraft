@@ -96,6 +96,13 @@ def models():
     m.box(HORN,-.7,1.5,-.7,1.4,1.5,1.4)
     yield "ember",m
     m = Model()
+    m.box(WINE,-3,-1.9,-3,6,3.8,6)
+    m.box(BLOOD,-3.25,-1,-3.25,6.5,2,6.5)
+    yield "pulse",m
+    m = Model()
+    m.box(BLOOD,-4,-.22,-4,8,.44,8)
+    yield "meniscus",m
+    m = Model()
     for x,z in ((-6,-1),(4,-1),(-1,-6),(-1,4)):
         m.box(BRONZE,x,-1,z,2,2,2)
         m.box(HORN,x+.4,1,z+.4,1.2,2,1.2)

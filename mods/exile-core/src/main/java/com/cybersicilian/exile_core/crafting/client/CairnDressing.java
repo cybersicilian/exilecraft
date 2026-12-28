@@ -22,6 +22,7 @@ import net.minecraft.world.phys.AABB;
 /** The stone stays mineable. A completed course gets four carved faces and a keystone on each corner. */
 final class CairnDressing implements FormedDressings.Dressing {
     private static final ModelResourceLocation EMBER = id("ember"), ORBIT = id("orbit");
+    private static final ModelResourceLocation PULSE = id("pulse"), SURFACE = id("meniscus");
     private record Course(int tier, ModelResourceLocation ledge, ModelResourceLocation key) {
         Course(int tier) { this(tier,id("ledge_"+tier),id("keystone_"+tier)); }
     }
@@ -76,6 +77,25 @@ final class CairnDressing implements FormedDressings.Dressing {
             }
             pose.popPose();
         }
+        int partialCup = -1;
+        for (int i=0;i<4;i++) if (!data.getBoolean("cup_"+i)) { partialCup=i; break; }
+        float fraction = HeartbloodCircle.partialCup(be);
+        for (int i=0;i<4;i++) {
+            boolean full = data.getBoolean("cup_"+i);
+            if (!full && (i!=partialCup || fraction<=0)) continue;
+            var d = HeartbloodCircle.cupPos(be,i).subtract(be.controllerPos());
+            pose.pushPose();
+            pose.translate(d.getX()*.875,1+5./16,d.getZ()*.875);
+            float beat = (float)Math.pow(Math.max(0,Math.cos(t*12+i*.48)),4);
+            var sac = models.getModel(PULSE);
+            if (sac!=models.getMissingModel()) drawPart(sac,pose,buffers,LightTexture.FULL_BRIGHT,.91f+.18f*beat);
+            if (!full) {
+                pose.translate(0,(4.25+2.35*fraction)/16,0);
+                var surface=models.getModel(SURFACE);
+                if (surface!=models.getMissingModel()) drawPart(surface,pose,buffers,LightTexture.FULL_BRIGHT,1);
+            }
+            pose.popPose();
+        }
         if (awake) {
             var ember = models.getModel(EMBER);
             for (int i=0;i<4;i++) {
@@ -83,7 +103,7 @@ final class CairnDressing implements FormedDressings.Dressing {
                 var d = HeartbloodCircle.cupPos(be,i).subtract(be.controllerPos());
                 pose.pushPose();
                 pose.mulPose(Axis.YP.rotation((float)(phase*Math.PI*2)));
-                pose.translate(d.getX()*(1-phase),2.03+.09*Math.sin(t*4+i*Math.PI/2)+phase*.9,d.getZ()*(1-phase));
+                pose.translate(d.getX()*.875*(1-phase),2.03+.09*Math.sin(t*4+i*Math.PI/2)+phase*.9,d.getZ()*.875*(1-phase));
                 pose.mulPose(Axis.YP.rotation((float)(3*t)));
                 drawPart(ember,pose,buffers,glow,1);
                 pose.popPose();

@@ -15,22 +15,46 @@ import net.minecraft.world.item.Item;
 public final class HeartbloodMessages {
     private HeartbloodMessages() {}
     public enum Action { NONE, CANCEL, REFRESH,
-        STORM_SIGHT, FEATHERFALL, WINDSTEP, WOLF_CALL, SUNBREAK,
-        RIME_BIND, TIDE_LUNG, BLOOM, RAIN_SONG, SOUL_STITCH,
-        CINDER_SKIN, NIGHT_VEIL, HEART_WARD, IRON_OATH, TEMPEST,
-        FROST_THORN, GALE_NAIL, BELL_BRAND, OWL_EYE, DEEP_PICK,
-        FORKED_SKY, RED_BRIAR, HOLLOW_BELL, RALLY, WHITE_ASH,
+        STORM_SIGHT(RiteMotion.STORM_SIGHT),
+        FEATHERFALL(RiteMotion.FEATHERFALL),
+        WINDSTEP(RiteMotion.WINDSTEP),
+        WOLF_CALL(RiteMotion.WOLF_CALL),
+        SUNBREAK(RiteMotion.SUNBREAK),
+        RIME_BIND(RiteMotion.RIME_BIND),
+        TIDE_LUNG(RiteMotion.TIDE_LUNG),
+        BLOOM(RiteMotion.BLOOM),
+        RAIN_SONG(RiteMotion.RAIN_SONG),
+        SOUL_STITCH(RiteMotion.SOUL_STITCH),
+        CINDER_SKIN(RiteMotion.CINDER_SKIN),
+        NIGHT_VEIL(RiteMotion.NIGHT_VEIL),
+        HEART_WARD(RiteMotion.HEART_WARD),
+        IRON_OATH(RiteMotion.IRON_OATH),
+        TEMPEST(RiteMotion.TEMPEST),
+        FROST_THORN(RiteMotion.FROST_THORN),
+        GALE_NAIL(RiteMotion.GALE_NAIL),
+        BELL_BRAND(RiteMotion.BELL_BRAND),
+        OWL_EYE(RiteMotion.OWL_EYE),
+        DEEP_PICK(RiteMotion.DEEP_PICK),
+        FORKED_SKY(RiteMotion.FORKED_SKY),
+        RED_BRIAR(RiteMotion.RED_BRIAR),
+        HOLLOW_BELL(RiteMotion.HOLLOW_BELL),
+        RALLY(RiteMotion.RALLY),
+        WHITE_ASH(RiteMotion.WHITE_ASH),
         STAR_HASTE(StarMotion.HASTE), STAR_SPEED(StarMotion.SPEED), STAR_LEAP(StarMotion.LEAP),
-        STAR_GUARD(StarMotion.GUARD), STAR_MIGHT(StarMotion.MIGHT), STAR_RENEWAL(StarMotion.RENEWAL);
+        STAR_GUARD(StarMotion.GUARD), STAR_MIGHT(StarMotion.MIGHT), STAR_RENEWAL(StarMotion.RENEWAL),
+        BATTLE(RiteMotion.BATTLE), PEACE(RiteMotion.PEACE);
 
         public final StarMotion motion;
         private final String key = name().toLowerCase(java.util.Locale.ROOT);
+        public final RiteMotion sign;
         Action() { this(StarMotion.GOLD); }
-        Action(StarMotion motion) { this.motion = motion; }
+        Action(StarMotion motion) { this.motion = motion; sign = null; }
+        Action(RiteMotion sign) { this.sign = sign; motion = StarMotion.GOLD; }
         public boolean star() { return motion != StarMotion.GOLD; }
         public boolean ward() {
             return this==FROST_THORN || this==GALE_NAIL || this==BELL_BRAND || this==FORKED_SKY || this==RED_BRIAR;
         }
+        public boolean spawns() { return this==BATTLE || this==PEACE; }
         public boolean aid() { return this==RALLY || this==WHITE_ASH; }
         public boolean weather() { return this==SUNBREAK || this==RAIN_SONG || this==TEMPEST; }
         public boolean summon() { return this==WOLF_CALL || this==IRON_OATH; }
@@ -76,7 +100,7 @@ public final class HeartbloodMessages {
     public record Panel(BlockPos pos, boolean open, List<Spell> rites, int act, State state, Action matched,
                         int tier, int cups, int mana, int elapsed, int pots, List<Course> courses, boolean rod, boolean tap, Action ward, int shots,
                         String soul, boolean localSky, boolean charged, Action primary, boolean renewal) implements CustomPacketPayload {
-        public static final Type<Panel> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "heartblood_panel_v6"));
+        public static final Type<Panel> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "heartblood_panel_v7"));
         public static final StreamCodec<RegistryFriendlyByteBuf, Panel> CODEC = StreamCodec.of(
                 (b, m) -> {
                     b.writeBlockPos(m.pos); b.writeBoolean(m.open);
@@ -98,7 +122,7 @@ public final class HeartbloodMessages {
     }
 
     public record Cast(BlockPos pos, Action action) implements CustomPacketPayload {
-        public static final Type<Cast> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "heartblood_cast_v6"));
+        public static final Type<Cast> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "heartblood_cast_v7"));
         public static final StreamCodec<RegistryFriendlyByteBuf, Cast> CODEC = StreamCodec.of(
                 (b, m) -> { b.writeBlockPos(m.pos); b.writeEnum(m.action); },
                 b -> new Cast(b.readBlockPos(), b.readEnum(Action.class)));

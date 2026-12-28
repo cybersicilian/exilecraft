@@ -142,6 +142,9 @@ public final class CraftingRegistry {
     public static void init(IEventBus modBus) {
         var circle = new HeartbloodCircle();
         com.cybersicilian.exile_core.multiblock.form.FormBehaviours.register(HeartbloodCircle.ID, circle);
+        com.cybersicilian.exile_core.multiblock.form.FormedFluidFaces.register(circle,
+                (m,level,part) -> part.equals("chalice") ? new ChaliceInlet(m) : null);
+        NeoForge.EVENT_BUS.addListener(CairnSpawns::checkPeace);
         NeoForge.EVENT_BUS.register(circle);
         // patterns up to the biggest grid: vanilla's own 3x3 menus still match only what fits them
         ShapedRecipePattern.setCraftingSize(GridShapedRecipe.MAX, GridShapedRecipe.MAX);

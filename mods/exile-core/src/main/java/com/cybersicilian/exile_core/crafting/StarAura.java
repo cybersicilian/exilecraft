@@ -45,14 +45,18 @@ public final class StarAura {
     @javax.annotation.Nullable
     public static Display display(Level level, BlockPos altar) {
         var m = HeartbloodCircle.master(level,altar);
+        return m==null ? null : display(m,HeartbloodCircle.casting(m,level.getGameTime()));
+    }
+
+    @javax.annotation.Nullable
+    public static Display display(FormedMachine m, Action cast) {
         if (!charged(m)) return null;
+        if (cast.star()) return new Display(cast.motion,false);
         var data = m.data();
-        long age = level.getGameTime()-data.getLong("cairn_start");
-        boolean preview = data.contains("cairn_cast") && age>=0 && age<data.getInt("cairn_duration");
-        String key = data.getString(preview ? "cairn_cast" : LIGHT);
+        String key = data.getString(LIGHT);
         for (Action a : HeartbloodMessages.RITES)
             if (a.star() && a.key().equals(key))
-                return new Display(a.motion,!preview && data.getBoolean(COMPANION));
+                return new Display(a.motion,data.getBoolean(COMPANION));
         return new Display(StarMotion.GOLD,false);
     }
 
@@ -168,8 +172,7 @@ public final class StarAura {
         if (main==0 && heal==0) return;
         var center = Vec3.atCenterOf(m.controllerPos().above());
         var aura = new RitualRules.Aura(tier);
-        for (ServerPlayer player : level.players()) {
-            if (!player.isAlive() || player.isSpectator() || !aura.reaches(player.distanceToSqr(center))) continue;
+        for (var player : CairnFriends.targets(level,center,aura.radius())) {
             if (main>0) player.addEffect(new MobEffectInstance(effect(primary),main,aura.amplifier(),true,false,true));
             if (heal>0) player.addEffect(new MobEffectInstance(MobEffects.REGENERATION,heal,0,true,false,true));
         }

@@ -1,0 +1,7 @@
+{
+  "values": [
+    {"id": "neovitae:essentia_vitae", "required": false},
+    {"id": "create_enchantment_industry:experience", "required": false},
+    {"id": "#c:blood", "required": false}
+  ]
+}

@@ -104,13 +104,14 @@ final class HeartbloodScreen extends Screen {
 
     private void refresh() {
         int n=0;
+        int count=(int)panel.rites().stream().filter(s -> s.leaf()==leaf).count();
         for(int i=0;i<tiers.length;i++) tiers[i].active=!channel() || leaf==i+1;
         for(int i=0;i<rows.length;i++) {
             var s=panel.rites().get(i);
             var row=rows[i];
             row.visible=s.leaf()==leaf;
             if(!row.visible) continue;
-            row.setHeight(s.action().star() ? 18 : 22);
+            row.setHeight(Math.min(22,112/Math.max(1,count)));
             row.setY(y+58+row.getHeight()*n++);
             row.active=!channel() || i==selected;
             row.setMessage(label(s.action().key()));
@@ -133,7 +134,7 @@ final class HeartbloodScreen extends Screen {
         var s=spell();
         var narration=title.copy().append(" ").append(detail(s)).append(" ").append(label("speak",label(s.action().key()),status(),
                 Integer.bitCount(panel.cups()),s.blood(),s.cost(),offering(s)));
-        if(s.action().ward() || s.action().aid()) narration.append(" ").append(label(s.action().key()+".help",s.seconds(),s.radius()));
+        if(s.action().ward() || s.action().aid() || s.action().spawns()) narration.append(" ").append(label(s.action().key()+".help",s.seconds(),s.radius()));
         if(s.action().star()) narration.append(" ").append(label("star.help"));
         if(s.action().ward()) narration.append(" ").append(label("ward_help"));
         return narration;
@@ -174,7 +175,10 @@ final class HeartbloodScreen extends Screen {
         center(g,title,x+88,y+27,RED);
         g.fill(x+40,y+172,x+136,y+173,0x70622D1C);
         DuskArt.diamond(g,x+88,y+172,2,opaque(RED));
-        if(page==1) blood(g,time+pt);
+        if(page==1) {
+            blood(g,time+pt);
+            if(inside(mx,my,x+180,y+35,104,75)) hint=label("pipe_help");
+        }
         else if(page==2) layers(g,mx,my);
         else if(page==3) fittings(g,mx,my);
         else ritual(g,mx,my,time+pt);
@@ -202,7 +206,12 @@ final class HeartbloodScreen extends Screen {
         float progress=elapsed/s.ticks();
         DuskArt.spaced(g,font,label(s.action().key()),cx,y+25,opaque(Dusk.GILT_HI),1);
         stars(g,cx,y+65,s.action(),t,progress);
-        emblem(g,cx,y+65,54,s.action());
+        if (channel() && s.action().sign!=null) {
+            s.action().sign.draw(progress,(dx,dy,dz,size)->{
+                int l=cx+(int)Math.round(19*dx), top=y+65-(int)Math.round(19*(dy-1.16)-4*dz);
+                g.fill(l-1,top-1,l+1,top+1,opaque(accent));
+            });
+        } else emblem(g,cx,y+65,54,s.action());
         center(g,detail(s),cx,y+98,Dusk.TEXT);
         Component line=s.action().ward() ? label("ward") : s.action().weather() ? label(panel.localSky() ? "local" : "world") :
                 s.action()==Action.SOUL_STITCH ? soulName() : s.count()>0 ? new ItemStack(s.offering()).getHoverName() :
@@ -217,7 +226,7 @@ final class HeartbloodScreen extends Screen {
         if(inside(mx,my,cx-56,y+35,112,84)) {
             if(s.action().star()) hint=label("star.help");
             else if(s.action().ward()) hint=label(s.action().key()+".help").copy().append(" ").append(label("ward_help"));
-            else if(s.action().aid()) hint=label(s.action().key()+".help",s.seconds(),s.radius());
+            else if(s.action().aid() || s.action().spawns()) hint=label(s.action().key()+".help",s.seconds(),s.radius());
             else hint=s.action()==Action.SOUL_STITCH ? label("soul_help") :
                     s.action().weather() ? label("sky_help") : label("reusable");
         }
@@ -284,14 +293,17 @@ final class HeartbloodScreen extends Screen {
         center(g,label("rounds",panel.shots()+(ward==Action.NONE ? 4*Integer.bitCount(panel.cups()) : 0)),cx,y+79,Dusk.GILT_HI);
         if(inside(mx,my,cx-54,y+38,108,52)) hint=label("rod_help");
         g.renderItem(new ItemStack(Items.IRON_BARS),cx-50,y+98);
-        g.renderItem(new ItemStack(Items.REDSTONE_BLOCK),cx-50,y+114);
+        g.renderItem(new ItemStack(Items.BONE_BLOCK),cx-50,y+114);
         text(g,label("tap"),cx-29,y+100,Dusk.GILT_HI,84);
         text(g,fit(panel.tap(),3),cx-29,y+112,Dusk.TEXT,84);
         text(g,label("tap_rate"),cx-29,y+124,Dusk.TEXT,84);
         if(inside(mx,my,cx-54,y+95,108,42)) hint=label("tap_help");
+        g.renderItem(new ItemStack(Items.RED_STAINED_GLASS),cx-39,y+149);
+        g.renderItem(new ItemStack(Items.END_ROD),cx+23,y+149);
         g.renderItem(new ItemStack(Items.AMETHYST_SHARD),cx-8,y+149);
         center(g,label("chime_short"),cx,y+171,Dusk.GILT_HI);
-        if(inside(mx,my,cx-54,y+141,108,46)) hint=label("chime");
+        if(inside(mx,my,cx-54,y+141,108,46))
+            hint=label(mx<cx-17 ? "link_help" : mx>cx+17 ? "coil_help" : "chime");
     }
 
     private Component fit(boolean present,int tier) {

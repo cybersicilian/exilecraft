@@ -6,6 +6,50 @@ import java.util.List;
 final class RitualRules {
     private RitualRules() {}
 
+    // Each cast has its own expiry. At capacity renew only the earliest one.
+    static long[] stack(long[] saved,long expires) {
+        long[] slots=java.util.Arrays.copyOf(saved,3);
+        java.util.Arrays.sort(slots);
+        slots[0]=expires;
+        return slots;
+    }
+
+    static int active(long[] timers,long now) {
+        int count=0;
+        for (long expiry:timers) if (expiry>now) count++;
+        return Math.min(3,count);
+    }
+
+    static int factor(int stacks) { return Math.max(1,4*Math.clamp(stacks,0,3)); }
+
+    static final int CUP_MB = 250;
+    record Fill(int cups, int partial, int accepted) {}
+
+    static int volume(int cups, int partial) { return Integer.bitCount(cups)*CUP_MB+partial; }
+
+    /** A whole vessel can displace a partial measure into another empty socket, never discard it. */
+    static int openCup(int cups, int partial) {
+        return volume(cups,partial)>3*CUP_MB ? -1 : firstCup(cups,false);
+    }
+
+    static Fill pump(int cups, int partial, int offered) {
+        int accepted = Math.clamp(offered,0,4*CUP_MB-volume(cups,partial));
+        int total = partial+accepted;
+        while (total>=CUP_MB) {
+            cups |= 1<<firstCup(cups,false);
+            total -= CUP_MB;
+        }
+        return new Fill(cups,total,accepted);
+    }
+
+    static int channelTicks(int ticks, int links) {
+        return Math.max(10,(ticks*(10-Integer.bitCount(links))+9)/10);
+    }
+
+    static boolean canGenerate(int tier, boolean star, boolean altar, boolean free, int cups) {
+        return tier==5 && star && altar && free && cups==15;
+    }
+
     record Power(int seconds, int radius, int resonance, int ticks) {
         Power {
             if (seconds < 1 || seconds > 600 || radius < 0 || radius > 48
