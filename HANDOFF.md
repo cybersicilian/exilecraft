@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 18:32 MST · Nightly .7 integrated through ab9b598fa, still on hold. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 18:48 MST, by codex-mcp-client: b35df07bec · Combined heat, humidity, decay and fire risk (#3730). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,9 +64,10 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-27 · #3730** · [Room climate](docs/rooms.md#heat-and-humidity-together) ties rot, drying and fire to heat. 83 tests passed, no Gradle or game.
+
 **2026-12-27 · #3727** · Ponder registers block-only scene anchors and logs scenes with no registered item or block. The pack client, physical key, Ledger and hint-journal paths still need verification; the generator check reports existing sawhorse and crucible mismatches. No Gradle build was run.
 
-**2026-12-27 · #3729** · [Room temperature](docs/rooms.md#freezing-and-thawing) freezes pools and changes snow, ice and cauldrons. 75 tests passed. No Gradle or game.
 
 **2026-12-27 · Checkout maintenance.** Retired 91 clean, integrated Exilecraft checkouts and retained all branches. The 209 remaining linked checkouts include 163 without exact integration and 26 Git locks. Keep local changes and outstanding test assignments intact. See h-4843f9.
 
@@ -159,16 +160,17 @@ Further current-state details: [current state archive](docs/handoff/current-stat
 
 ## Triage
 
-- Blocked, S, #3729 — Next requested build: verify freezing, thawing and meltwater.
+- Blocked, S, #3730 — Test steam and fire rates in pack.
+- Blocked, S, #3729 — Test freeze and thaw in pack.
 - Agents, S, [#3728](https://github.com/cybersicilian/exilecraft/issues/3728) — Restore the installer fixture so all nine backup tests pass.
 - Blocked, L, [#3726](https://github.com/cybersicilian/exilecraft/issues/3726) — Wait for chats, then verify paired .7, both profiles and rollback.
 
-- Blocked, S, #3725 — Next requested pack build: verify dry materials, fire odds and recovery.
-- Blocked, S, #3723 — Next requested build: verify curing, sauna and damp transitions in survival.
+- Blocked, S, #3725 — Test drying and ignition in pack.
+- Blocked, S, #3723 — Test curing and saunas in pack.
 - Blocked, S, [#3719](https://github.com/cybersicilian/exilecraft/issues/3719) — Verify racks, pans, armor and packs at the next build.
 - Agents, M, [#3724](https://github.com/cybersicilian/exilecraft/issues/3724) — Recheck 40 station clashes on the release index.
 
-- Blocked, S, [#3720](https://github.com/cybersicilian/exilecraft/issues/3720) — Next requested full-pack build, run the three DampRoomsGameTest cases and check seal persistence.
+- Blocked, S, #3720 — Test cellar rot and seals in pack.
 
 - Human, M, [#3722](https://github.com/cybersicilian/exilecraft/issues/3722) — Check .6 title, join, hover, ordinary play and rejoin (#3708, #3710).
 
@@ -241,6 +243,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Open work
 
+- [#3730](https://github.com/cybersicilian/exilecraft/issues/3730) — CombinedClimateGameTest and survival checks.
 - [#3729](https://github.com/cybersicilian/exilecraft/issues/3729) — ThermalRoomsGameTest and survival checks.
 - [#3728](https://github.com/cybersicilian/exilecraft/issues/3728) — Include the pack version helper in the installer backup test fixture.
 - [#3726](https://github.com/cybersicilian/exilecraft/issues/3726) · Reconcile #3709 follow-up and artwork with the [chat list](http://exo/#/card/c-39a7a8) before tagging.
@@ -363,6 +366,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-27 18:48 MST** · codex-mcp-client · `h-4a047f` — b35df07bec · Combined heat, humidity, decay and fire risk (#3730). **Next:** Verify in survival with the next requested build. **Issues:** opened #3730.
 - **2026-12-27 18:26 MST** · codex-mcp-client · `h-246913` — Registered block-only Ponder anchors and added runtime missing-anchor diagnostics for #3727. **Next:** In the next requested pack build, inspect missing-anchor logs and verify all eight direct openings, playback, physical H, cards and Ledger/journal; compare an item scene.
 - **2026-12-27 18:21 MST** · codex-mcp-client · `h-818943` — Server-list character profiles survive launcher updates and account switches; validate cached NBT, use nonblocking account skin lookup, refresh roster during play, and preserve the fallback. **Next:** Integration owner: build combined .7 and check two accounts, server-list avatars and refresh after joining, upgrade migration, invalid cache fallback and reconnect.
 - **2026-12-27 18:21 MST** · codex-mcp-client · `h-a320c2` — Heirlooms #3726. **Next:** Check horn, deed and bench GameTests in .7.
