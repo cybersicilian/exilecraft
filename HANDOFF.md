@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 18:26 MST, by codex-mcp-client: Registered block-only Ponder anchors and added runtime missing-anchor diagnostics for #3727. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 18:32 MST · Nightly .7 integrated through ab9b598fa, still on hold. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -93,9 +93,9 @@ Further work and its latest recorded status are in the [2026-12-20 status archiv
 Additional current work is recorded in [the current state archive](docs/handoff/current-state-archive.md).
 Additional [weapon and mob, boss health and Dynamic Trees status](docs/handoff/current-state-2026-12-27-overflow.md).
 
-**2026-12-27 · #3726 character list** · The launcher carries the roster and pending-deletion files with selected player data. The client validates per-account, per-address rosters, safely falls back on bad data, uses Minecraft's existing nonblocking account-profile request for avatars and refreshes the cached roster approximately once a minute during play. Isolated launcher and roster tests and standalone compilation passed; no Gradle or Minecraft run. h-1a447c should check the multiplayer rows, skins, refresh and account switch on the combined client. Compact DH exclusion and the RAM slider have separate owners.
+**2026-12-27 · #3726 character list** · The launcher carries the roster and pending-deletion files with selected player data. The client validates per-account, per-address rosters, safely falls back on bad data, uses Minecraft's existing nonblocking account-profile request for avatars and refreshes the cached roster approximately once a minute during play. Isolated launcher and roster tests and standalone compilation passed; no Gradle or Minecraft run. h-1a447c should check the multiplayer rows, skins, refresh and account switch on the combined client. See the .7 checklist for launcher checks.
 
-**2026-12-27 · [Nightly .7](http://exo/#/card/c-39a7a8) · [#3726](https://github.com/cybersicilian/exilecraft/issues/3726)** · Hold until all active chats finish per Ian. h-1a447c owns integration in 2026-12-27/so/work. .6 remains live. Changes through 37815e7cd include 15 rites, building sharing, rooms, 128 splashes, crystal guard and hints. Signed 105 runs Compact on the same pack.
+**2026-12-27 · [Nightly .7](http://exo/#/card/c-39a7a8) · [#3726](https://github.com/cybersicilian/exilecraft/issues/3726)** · Hold until all active chats finish per Ian. h-1a447c owns integration in 2026-12-27/so/work. .6 remains live. Through ab9b598fa, 256 splashes, Plinth, player blueprint sharing, temperature and humidity, Ponder, hints, 33 powers and 543 artwork layers are in main. Launcher source includes RAM slider and verified Compact DH exclusion on the shared pack. Official and Prism passed mode switches. Live 105 predates those changes. Wait for #3709 final patch and #3705 guide, then verify client, host and signed launcher.
 
 **2026-12-27 · Nightly .6:** [Release record](docs/handoff/current-state-2026-12-27-overflow.md#nightly-6-release-record).
 
