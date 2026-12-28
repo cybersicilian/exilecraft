@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 10:56 MST, by codex-mcp-client: Read mod guides inside the Ledger with ordered chapters, an A–Z glossary and journal links (#3750). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 11:00 MST, by codex-mcp-client: 276 sprite variants on main bf2a083f5 (#3750). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -74,15 +74,13 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-28 · Sketching Kit · [#3750](https://github.com/cybersicilian/exilecraft/issues/3750)** · A quill draws a paw, leaf or crystal on accepted uses. Seven files compiled with cached dependencies. In the paired client check all three, a miss and hidden HUD.
 
-**2026-12-28 · [Sprite pass](tools/textures/README.md) · [#3750](https://github.com/cybersicilian/exilecraft/issues/3750)** · `0e38c855f2` · 556 textures checked offline. Verify dark slots, animated seeds, cut gems and mod_look in the combined client.
+**2026-12-28 · [Sprites](tools/textures/README.md) · [#3750](https://github.com/cybersicilian/exilecraft/issues/3750)** · `678fb53a68` grist, `0e38c855f2` 556 textures, `bf2a083f5` 276 distinct icons including 43 crop pairs. Offline checks only. In the combined client check dark slots, seeds, gems, stone/amethyst recipes, flowers, steps, cards and mod_look.
 
 **2026-12-28 · [Compact compression](docs/compact-compression.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Three opt-in paths preserve gameplay. State identity, streamed mip pixels and unsupported GPU fallback passed offline. #3750 check packaging, two live visits, resource reload and supported BC7 on Windows.
 
 **2026-12-28 · [One-game recording](docs/play-capture.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · [#3750](https://github.com/cybersicilian/exilecraft/issues/3750) needs launcher and Core together. Diagnostics → Record & play saves one local .jsonl.gz. The reader recovered samples after a forced JVM exit. Offline launcher, frame replay, simulated Win64 and reader passed. Verify both packaged JARs and a Windows join, rejoin and normal launch.
 
 **2026-12-28 · [Compact pacing](docs/compact-pacing.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · 14 simulated hardware profiles and texture reload checks passed. 102 launcher options. Compact Auto paces terrain and trims caches under pressure. Light effects is opt-in. Verify with #3750 on both clients and on 8 GB Windows.
-
-**2026-12-28 · Crop grist** · `678fb53a68` gives 106 materials and 9 tint templates distinct 16 px silhouettes. [Generator](tools/textures/mystical_grist.py) and 125 frames checked. [#3750](https://github.com/cybersicilian/exilecraft/issues/3750) owns the live stone and amethyst recipe check.
 
 **2026-12-28 · Carving [#3752](https://github.com/cybersicilian/exilecraft/issues/3752)** · Enclosed waste can be pared without tearing retained wood; all 23 shipped wood masks have a clean rule-level cut order. Targeted Java checks passed. Full-pack selection, output, grades, stock variant and bone/soft-stock/blade regression remain to be verified on a matching build; issue stays open.
 
@@ -362,6 +360,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [28 December through 10:29 MST](docs/handoff/deltas-2026-12-28-am.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-28 11:00 MST** · codex-mcp-client · `h-4a766d` — 276 sprite variants on main bf2a083f5 (#3750). **Next:** Combined Core, Compat, Frontier, Tide and Wilderness client.
 - **2026-12-28 10:56 MST** · codex-mcp-client · `h-e68131` — Read mod guides inside the Ledger with ordered chapters, an A–Z glossary and journal links (#3750). **Next:** #3750 paired .8 check J → Diary → Guides, locked chapters and read progress, recipe and Bestiary links, bookmark, long pages and reload.
 - **2026-12-28 10:44 MST** · codex-mcp-client · `h-e076e4` — Compact lookup experiments and offline checks (#3709). **Next:** Once #3750 clears stability hold, h-d65612 owns the single game and recorder.
 - **2026-12-28 10:39 MST** · codex-mcp-client · `h-8d3695` — Distinct beams and moving signs for the six star rites (#3712). **Next:** #3750 check preview, cancellation, indoor signs, both beams, damaged layer and reload in the paired client.
