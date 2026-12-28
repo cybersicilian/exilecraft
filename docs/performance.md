@@ -28,14 +28,18 @@ Low, Medium, High and Ultra. The same choices work as the chat command `/graphic
    RTX x070 and up, RX 6800 and up give Ultra; Apple Pro chips, other RTX cards, GTX 1070/1080 and RX x600/x700
    give High; base Apple M chips, Iris Xe, Arc iGPUs, GTX 1060/1650 and RX 580 give Medium; older Intel HD/UHD,
    Vega APUs, MX cards and software renderers give Low). An unknown GPU gets Medium.
-2. The rest of the machine can only lower it. Fewer than 6 CPU threads, a heap under 5.5 GB or under 12 GB of RAM
-   caps the profile at Medium.
+2. In [.8](hardware-rendering.md), the world budget limits view, simulation, entity distance, particles and
+   biome blending independently. Fewer than 6 visible CPU threads, a heap under 5,500 MiB or under 12,000 MiB
+   of RAM caps that budget at Medium. Compact Auto uses the Low world budget. Recognized dedicated cards
+   can keep a higher visual tier, capped at High when the host budget rules out Ultra. Integrated or unknown
+   GPUs use the host ceiling, with Low in Compact. Fixed graphics tiers remain selectable in both profiles.
+   Launch caps take priority over the requested values.
 3. In a world, Auto watches the frame rate. When the median fps of a 30-second window stays under the profile's
    floor for two windows in a row, it drops one profile and shows a toast. It skips the first minute after joining
    or changing profile, and it only counts frames that are focused, unpaused and with no screen open. The floor is
    never above 85% of the fps cap or vsync rate. Auto never raises the profile; picking Auto again re-detects.
 
-Auto runs again on its own only when the machine changes (GPU, CPU threads, heap or RAM). A fixed profile is never
+Auto rechecks after a machine, memory profile or shader pause change. A fixed profile is never
 re-applied at launch, so a player's own changes to single settings stay.
 
 **Auto respects the player's own settings.** Every time Auto applies a profile it records each setting's value.
@@ -62,7 +66,7 @@ neither watches the frame rate nor changes anything again until Auto is picked.
 
 The goal of [#3709](https://github.com/cybersicilian/exilecraft/issues/3709) is a signed-in player on the dedicated server with **8 GB of system RAM**. An 8 GiB Java heap leaves no room for native allocations or the OS. A 4 GiB heap is a test condition. A successful launch on a larger computer alone cannot establish minimum requirements.
 
-When the pack has the `META-INF/exilecraft/compact-v1` marker, [the Exilecraft launcher](../launcher/README.md#computer-memory) can choose compact mode before the first resource reload. The built-in settings cap the requested and visible radius at six chunks and use up to two block-atlas mip levels. Large static sprites can use smaller Minecraft mips as their base. Animated textures, custom sprite constructors and gameplay registries keep their original data. Iris shaders are suppressed for this launch. The compact Distant Horizons preference starts off and remains separate from the regular setting. Full game content, the connection protocol and the server remain the same.
+When the pack has the `META-INF/exilecraft/compact-v1` marker, [the Exilecraft launcher](../launcher/README.md#computer-memory) can choose compact mode before the first resource reload. Default Compact caps the requested and visible radius at six chunks. A recognized Medium or stronger dedicated GPU can lift the two-level block-atlas mip limit on the next managed launch. Large static sprites can use smaller Minecraft mips as their base. Animated textures, custom sprite constructors and gameplay registries keep their original data. Iris shaders are suppressed for this launch. The compact Distant Horizons preference starts off and remains separate from the regular setting. Full game content, the connection protocol and the server remain the same.
 
 ### Check a Windows multiplayer session
 

@@ -6,7 +6,7 @@ import java.util.Random;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.texture.DynamicTexture;
+import com.cybersicilian.exile_core.client.perf.GeneratedTexture;
 import net.minecraft.resources.ResourceLocation;
 
 /**
@@ -112,7 +112,6 @@ final class AtlasPaper {
         if (made) {
             return;
         }
-        made = true;
         Random r = new Random(0x9A9E8L); // the same paper every time
         float[] tone = new float[SIZE * SIZE];
         float[] broad = lattice(r, 8);
@@ -138,11 +137,7 @@ final class AtlasPaper {
         for (int i = 0; i < SIZE * SIZE / 300; i++) { // flecks: dark specks of bark and grit, a few pale ones
             tone[r.nextInt(SIZE * SIZE)] += r.nextInt(4) == 0 ? -0.7f : 1.1f;
         }
-        DynamicTexture texture = new DynamicTexture(SIZE, SIZE, false);
-        NativeImage image = texture.getPixels();
-        if (image == null) {
-            return;
-        }
+        NativeImage image = new NativeImage(SIZE, SIZE, false);
         for (int y = 0; y < SIZE; y++) {
             for (int x = 0; x < SIZE; x++) {
                 float t = tone[y * SIZE + x];
@@ -151,8 +146,8 @@ final class AtlasPaper {
                 image.setPixelRGBA(x, y, a << 24 | (rgb & 0xFF) << 16 | (rgb & 0xFF00) | (rgb >> 16 & 0xFF)); // ABGR
             }
         }
-        texture.upload();
-        Minecraft.getInstance().getTextureManager().register(GRAIN, texture);
+        Minecraft.getInstance().getTextureManager().register(GRAIN, GeneratedTexture.create(image));
+        made = true;
     }
 
     /** Random values on a {@code cells}-square lattice that wraps, for tileable noise. */

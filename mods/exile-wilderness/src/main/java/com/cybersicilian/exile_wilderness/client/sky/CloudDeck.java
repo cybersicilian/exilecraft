@@ -25,6 +25,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ViewportEvent;
 
 /**
@@ -61,6 +62,13 @@ public final class CloudDeck {
     private static final DeckBuffer UNDERSIDE = new DeckBuffer();
     private static Key seaKey;
     private static Key undersideKey;
+
+    @SubscribeEvent
+    static void disconnect(ClientPlayerNetworkEvent.LoggingOut event) {
+        SEA.close();
+        UNDERSIDE.close();
+        seaKey = undersideKey = null;
+    }
 
     private CloudDeck() {
     }

@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_wilderness.client.sky;
 
 import com.mojang.blaze3d.systems.RenderSystem;
+import com.cybersicilian.exile_wilderness.client.gpu.DrawStats;
 import com.mojang.blaze3d.vertex.MeshData;
 import com.mojang.blaze3d.vertex.VertexBuffer;
 import net.minecraft.world.phys.Vec3;
@@ -12,6 +13,15 @@ import org.joml.Matrix4f;
  * (at most once a tick, or every frame while lightning is lit), not on every frame. Render thread only.
  */
 final class DeckBuffer {
+    private final DrawStats stats = new DrawStats("cloud-deck");
+
+    void close() {
+        stats.close();
+        if (buffer != null) buffer.close();
+        buffer = null;
+        empty = true;
+    }
+
     private final Matrix4f view = new Matrix4f();
     private VertexBuffer buffer;
     private boolean empty = true;
@@ -32,6 +42,7 @@ final class DeckBuffer {
             buffer = new VertexBuffer(VertexBuffer.Usage.DYNAMIC);
         }
         buffer.bind();
+        if (DrawStats.enabled()) stats.uploaded(mesh.vertexBuffer().remaining());
         buffer.upload(mesh);
         VertexBuffer.unbind();
         empty = false;
@@ -45,7 +56,12 @@ final class DeckBuffer {
         view.set(RenderSystem.getModelViewMatrix())
                 .translate((float) (ox - cam.x), (float) (oy - cam.y), (float) (oz - cam.z));
         buffer.bind();
-        buffer.drawWithShader(view, RenderSystem.getProjectionMatrix(), RenderSystem.getShader());
-        VertexBuffer.unbind();
+        stats.begin();
+        try {
+            buffer.drawWithShader(view, RenderSystem.getProjectionMatrix(), RenderSystem.getShader());
+        } finally {
+            stats.end();
+            VertexBuffer.unbind();
+        }
     }
 }

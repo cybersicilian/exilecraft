@@ -2,6 +2,11 @@ package com.cybersicilian.exile_wilderness.client.migrants;
 
 import com.cybersicilian.exile.rules.migration.Migration;
 import com.cybersicilian.exile_core.sky.LocalSeasons;
+import com.cybersicilian.exile_core.client.perf.PerfClient;
+import com.cybersicilian.exile_wilderness.client.gpu.DrawStats;
+import net.minecraft.resources.ResourceLocation;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
+import org.lwjgl.opengl.GL;
 import com.cybersicilian.exile_wilderness.ExileWilderness;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
@@ -38,6 +43,58 @@ public final class Flocks {
     private static final int LOW = 150, HIGH = 200;
     private static final double SEEN = 320;
 
+    private static final boolean INSTANCES = Boolean.getBoolean("exilecraft.optimize.flockInstances");
+    private static final DrawStats CPU = new DrawStats("flock-vanilla");
+    private static final BirdBatch BATCH = INSTANCES ? new BirdBatch() : null;
+    private static FlockRenderer renderer;
+    private static boolean failed, vanillaShader;
+    private static java.lang.ref.WeakReference<net.minecraft.client.renderer.ShaderInstance> checked =
+            new java.lang.ref.WeakReference<>(null);
+
+    @SubscribeEvent
+    static void disconnect(ClientPlayerNetworkEvent.LoggingOut event) {
+        if (renderer != null) renderer.close();
+        renderer = null;
+        CPU.close();
+        failed = false;
+    }
+
+    private static boolean supported() {
+        if (!INSTANCES || failed || !GL.getCapabilities().OpenGL33 || PerfClient.shadersOn()) return false;
+        // Minecraft replaces the shader object on resource reload. Never retain the previous generation.
+        var current = GameRenderer.getPositionColorShader();
+        if (current == null) return false;
+        if (checked.get() != current) {
+            vanillaShader = matchesVanilla();
+            checked = new java.lang.ref.WeakReference<>(current);
+        }
+        return vanillaShader;
+    }
+
+    private static boolean matchesVanilla() {
+        var resources = Minecraft.getInstance().getResourceManager();
+        for (String ext : new String[]{"vsh", "fsh", "json"}) {
+            var id = ResourceLocation.withDefaultNamespace("shaders/core/position_color." + ext);
+            var shader = resources.getResource(id);
+            if (shader.isEmpty() || !shader.get().sourcePackId().equals("vanilla")) return false;
+        }
+        return true;
+    }
+
+    private static boolean drawInstances() {
+        try {
+            if (renderer == null) renderer = new FlockRenderer();
+            return renderer.draw(BATCH, RenderSystem.getModelViewMatrix(), RenderSystem.getProjectionMatrix(),
+                    RenderSystem.getShaderColor());
+        } catch (RuntimeException | LinkageError error) {
+            failed = true;
+            if (renderer != null) renderer.close();
+            renderer = null;
+            ExileWilderness.LOGGER.warn("GPU flocks disabled until reconnect", error);
+            return false;
+        }
+    }
+
     private Flocks() {
     }
 
@@ -53,6 +110,8 @@ public final class Flocks {
         if (heading == 0) return;
         long time = level.getGameTime();
         BufferBuilder b = null;
+        boolean instances = false;
+        int birds = 0;
         int cx = Mth.floor(cam.x / CELL), cz = Mth.floor(cam.z / CELL);
         for (int dx = -1; dx <= 1; dx++) {
             for (int dz = -1; dz <= 1; dz++) {
@@ -66,22 +125,49 @@ public final class Flocks {
                 // Faint at the ends of its path and the edge of sight, so it comes and goes out of the haze.
                 double shown = Math.min(1, Math.min(flown, PATH - flown) / 80) * Math.min(1, (SEEN - far) / 80);
                 if (shown <= 0.02) continue;
-                if (b == null) b = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
+                if (birds == 0) {
+                    instances = supported();
+                    if (instances) BATCH.clear();
+                    else b = begin();
+                }
+                birds += f.birds;
                 draw(b, f, lead.subtract(cam), time + partial, (int) (shown * 255));
             }
         }
-        MeshData mesh = b == null ? null : b.build();
-        if (mesh == null) return;
+        if (birds == 0) return;
         RenderSystem.setShader(GameRenderer::getPositionColorShader);
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
         RenderSystem.enableDepthTest();
         RenderSystem.depthMask(false);
         RenderSystem.disableCull();
-        BufferUploader.drawWithShader(mesh);
-        RenderSystem.enableCull();
-        RenderSystem.depthMask(true);
-        RenderSystem.disableBlend();
+        try {
+            if (instances) {
+                if (drawInstances()) return;
+                // Busy ring or rejected program. Preserve every bird in this same frame.
+                b = begin();
+                for (int i = 0; i < birds; i++) {
+                    Vector3f fwd = new Vector3f(BATCH.get(i,3), 0, BATCH.get(i,4));
+                    bird(b, new Vector3f(BATCH.get(i,0), BATCH.get(i,1), BATCH.get(i,2)), fwd,
+                            new Vector3f(-fwd.z, 0, fwd.x), BATCH.get(i,5), Math.round(BATCH.get(i,6)*255));
+                }
+            }
+            MeshData mesh = b.build();
+            if (mesh != null) {
+                if (DrawStats.enabled()) CPU.uploaded(mesh.vertexBuffer().remaining());
+                CPU.begin();
+                try { BufferUploader.drawWithShader(mesh); }
+                finally { CPU.end(); }
+            }
+        } finally {
+            RenderSystem.enableCull();
+            RenderSystem.depthMask(true);
+            RenderSystem.disableBlend();
+        }
+    }
+
+    private static BufferBuilder begin() {
+        return Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
     }
 
     /** A flock's path over a cell: its middle, the way it flies, how many birds and when in the period it sets out. */
@@ -108,12 +194,17 @@ public final class Flocks {
             Vector3f p = at.toVector3f().add(new Vector3f(fwd).mul(-2.2f * rank)).add(new Vector3f(side).mul(wing * (1.9f * rank + sway)));
             p.y += Mth.sin(time * 0.07f + i * 2) * 0.2f;
             float beat = Mth.sin(time * 0.45f + i * 1.3f) * 0.55f;
-            quad(b, p, fwd, side, -0.75f, -0.05f, 0, -0.75f, 0.05f, 0, 0.35f, 0.16f, 0, 0.35f, -0.16f, 0, 0x6B5F52, alpha);
-            quad(b, p, fwd, side, 0.35f, -0.07f, 0, 0.35f, 0.07f, 0, 1.0f, 0.05f, 0.06f, 1.0f, -0.05f, 0.06f, 0x4A4038, alpha);
-            for (int s = -1; s <= 1; s += 2) {
-                quad(b, p, fwd, side, 0.3f, s * 0.1f, 0.02f, -0.2f, s * 0.1f, 0.02f, -0.25f, s * 0.6f, beat * 0.5f, 0.3f, s * 0.6f, beat * 0.5f, 0x7A6E60, alpha);
-                quad(b, p, fwd, side, 0.3f, s * 0.6f, beat * 0.5f, -0.25f, s * 0.6f, beat * 0.5f, -0.25f, s * 1.15f, beat, -0.05f, s * 1.15f, beat, 0x4F463D, alpha);
-            }
+            if (b == null) BATCH.add(p.x, p.y, p.z, fwd.x, fwd.z, beat, alpha);
+            else bird(b, p, fwd, side, beat, alpha);
+        }
+    }
+
+    static void bird(BufferBuilder b, Vector3f p, Vector3f fwd, Vector3f side, float beat, int alpha) {
+        quad(b, p, fwd, side, -0.75f, -0.05f, 0, -0.75f, 0.05f, 0, 0.35f, 0.16f, 0, 0.35f, -0.16f, 0, 0x6B5F52, alpha);
+        quad(b, p, fwd, side, 0.35f, -0.07f, 0, 0.35f, 0.07f, 0, 1.0f, 0.05f, 0.06f, 1.0f, -0.05f, 0.06f, 0x4A4038, alpha);
+        for (int s = -1; s <= 1; s += 2) {
+            quad(b, p, fwd, side, 0.3f, s * 0.1f, 0.02f, -0.2f, s * 0.1f, 0.02f, -0.25f, s * 0.6f, beat * 0.5f, 0.3f, s * 0.6f, beat * 0.5f, 0x7A6E60, alpha);
+            quad(b, p, fwd, side, 0.3f, s * 0.6f, beat * 0.5f, -0.25f, s * 0.6f, beat * 0.5f, -0.25f, s * 1.15f, beat, -0.05f, s * 1.15f, beat, 0x4F463D, alpha);
         }
     }
 

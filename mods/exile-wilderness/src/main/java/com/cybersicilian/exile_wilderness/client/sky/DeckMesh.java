@@ -15,9 +15,9 @@ final class DeckMesh {
     /** The light of a flash inside the cloud. */
     private static final float GLOW_R = 0.97f, GLOW_G = 0.97f, GLOW_B = 1f;
     /** The underside's shade where the cloud is thick, and where it thins out. */
-    private static final float THICK = 0.72f, THIN = 0.92f;
+    static final float THICK = 0.72f, THIN = 0.92f;
     /** Blocks the underside rises where the cloud thins out, so the layer's edges curl up into it. */
-    private static final float CURL = 6f;
+    static final float CURL = 6f;
     /**
      * The share of the radius over which the underside fades out at its rim, so the sheet never ends in a hard line
      * across the sky (Ian, 2026-12-11, bands low in the sky).
@@ -26,7 +26,8 @@ final class DeckMesh {
     /** The shader discards fragments fainter than this: a cell this faint all round is left out. */
     private static final float FAINT = 0.1f;
     /** The grid's points, one frame's: height, red, green, blue, alpha (render thread only). */
-    private static final float[] POINTS = new float[(GRID + 1) * (GRID + 1) * 5];
+    private static final CloudGrid POINTS = new CloudGrid(GRID);
+    private static final boolean VECTORS = Boolean.parseBoolean(System.getProperty("exilecraft.optimize.cloudVectors", "true"));
 
     private DeckMesh() {
     }
@@ -62,7 +63,7 @@ final class DeckMesh {
             for (int j = 0; j < n; j++) {
                 weather.at(ox - radius + i * cell, oz - radius + j * cell, w);
                 float lit = 1 - w[0];
-                set((i * n + j) * 5, y + w[2], lerp((float) c.x * lit, GLOW_R, w[1]),
+                set(i * n + j, y + w[2], lerp((float) c.x * lit, GLOW_R, w[1]),
                         lerp((float) c.y * lit, GLOW_G, w[1]), lerp((float) c.z * lit, GLOW_B, w[1]), alpha);
             }
         }
@@ -82,11 +83,16 @@ final class DeckMesh {
         for (int i = 0; i < n; i++) {
             for (int j = 0; j < n; j++) {
                 float k = cover.at(ox - radius + i * cell, oz - radius + j * cell);
+                if (VECTORS) {
+                    POINTS.alpha[i * n + j] = k;
+                    continue;
+                }
                 float shade = lerp(THIN, THICK, k);
-                set((i * n + j) * 5, base + CURL * (1 - k), (float) c.x * shade, (float) c.y * shade,
+                set(i * n + j, base + CURL * (1 - k), (float) c.x * shade, (float) c.y * shade,
                         (float) c.z * shade, k * alpha * rim(i * cell - radius, j * cell - radius, radius));
             }
         }
+        if (VECTORS) POINTS.shade(radius, base, (float)c.x, (float)c.y, (float)c.z, alpha);
         quads(b, ox, oz, drift, radius, -1, true);
     }
 
@@ -103,11 +109,11 @@ final class DeckMesh {
     }
 
     private static void set(int k, float y, float r, float g, float bl, float a) {
-        POINTS[k] = y;
-        POINTS[k + 1] = r;
-        POINTS[k + 2] = g;
-        POINTS[k + 3] = bl;
-        POINTS[k + 4] = a;
+        POINTS.height[k] = y;
+        POINTS.red[k] = r;
+        POINTS.green[k] = g;
+        POINTS.blue[k] = bl;
+        POINTS.alpha[k] = a;
     }
 
     /** The grid's quads from {@link #POINTS}; with {@code skipFaint}, cells too faint at every corner are left out. */
@@ -118,12 +124,12 @@ final class DeckMesh {
         float d = cell / CloudDeck.TILE;
         for (int i = 0; i < GRID; i++) {
             for (int j = 0; j < GRID; j++) {
-                int k00 = (i * n + j) * 5;
-                int k10 = ((i + 1) * n + j) * 5;
-                int k11 = ((i + 1) * n + j + 1) * 5;
-                int k01 = (i * n + j + 1) * 5;
-                if (skipFaint && POINTS[k00 + 4] < FAINT && POINTS[k10 + 4] < FAINT
-                        && POINTS[k11 + 4] < FAINT && POINTS[k01 + 4] < FAINT) {
+                int k00 = i * n + j;
+                int k10 = (i + 1) * n + j;
+                int k11 = (i + 1) * n + j + 1;
+                int k01 = i * n + j + 1;
+                if (skipFaint && POINTS.alpha[k00] < FAINT && POINTS.alpha[k10] < FAINT
+                        && POINTS.alpha[k11] < FAINT && POINTS.alpha[k01] < FAINT) {
                     continue;
                 }
                 float x0 = -radius + i * cell;
@@ -139,8 +145,8 @@ final class DeckMesh {
     }
 
     private static void point(VertexConsumer b, float x, float z, float u, float v, int k, int ny) {
-        b.addVertex(x, POINTS[k], z).setUv(u, v)
-                .setColor(POINTS[k + 1], POINTS[k + 2], POINTS[k + 3], POINTS[k + 4])
+        b.addVertex(x, POINTS.height[k], z).setUv(u, v)
+                .setColor(POINTS.red[k], POINTS.green[k], POINTS.blue[k], POINTS.alpha[k])
                 .setNormal(0, ny, 0);
     }
 
