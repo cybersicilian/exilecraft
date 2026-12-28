@@ -52,6 +52,7 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
     private static final String CIF = "com.cybersicilian.exile_core.mixin.compat.cif.";
     private static final String CREATE = "com.cybersicilian.exile_core.mixin.compat.create.";
     private static final String IRONS = "com.cybersicilian.exile_core.mixin.compat.irons.";
+    private static final String MENU_SCREENS = "com.cybersicilian.exile_core.mixin.compat.registry.MenuScreensMixin";
     private static final String REGISTRY_SUPPLIERS = "com.cybersicilian.exile_core.mixin.compat.registry.RegistrySuppliersMixin";
     private static final String ORITECH = "com.cybersicilian.exile_core.mixin.compat.oritech.";
     private static final String SODIUM = "com.cybersicilian.exile_core.mixin.compat.sodium.";
@@ -158,6 +159,9 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.startsWith(CIF)) return loaded("create_integrated_farming");
         if (mixinClassName.startsWith(CREATE)) return loaded("create");
         if (mixinClassName.startsWith(IRONS)) return loaded("irons_spellbooks");
+        if (MENU_SCREENS.equals(mixinClassName))
+            return sharedTrial("menuScreens") && loaded("neoforge", "21.1.267")
+                    && com.cybersicilian.exile_core.compat.DeferredScreens.NeoForge.supported(targetClassName, CompatMixinPlugin::loaded);
         if (REGISTRY_SUPPLIERS.equals(mixinClassName))
             return sharedTrial("registrySuppliers") && loaded("neoforge", "21.1.267")
                     && com.cybersicilian.exile_core.compat.RegistrySuppliers.supported(targetClassName, CompatMixinPlugin::loaded);
@@ -394,6 +398,8 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.equals(FERRITECORE + "ViewFactoryMixin"))
             com.cybersicilian.exile_core.compat.StateViews.factory(targetClass);
         if (BAKE_KEYS.equals(mixinClassName)) indexBakeKeys(targetClass);
+        if (MENU_SCREENS.equals(mixinClassName))
+            com.cybersicilian.exile_core.compat.DeferredScreens.NeoForge.apply(targetClass);
         if (REGISTRY_SUPPLIERS.equals(mixinClassName))
             com.cybersicilian.exile_core.compat.RegistrySuppliers.apply(targetClass);
         if (mixinClassName.equals(ORITECH + "DeferredScreensMixin")

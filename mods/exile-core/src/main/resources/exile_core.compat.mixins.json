@@ -173,6 +173,7 @@
     "neoforge.RecipeTextMixin",
     "neoforge.TagBindingsMixin",
     "neoforge.TagSnapshotMixin",
+    "registry.MenuScreensMixin",
     "registry.RegistrySuppliersMixin",
     "oritech.DeferredScreensMixin",
     "neoforge.StateTraitsMixin",

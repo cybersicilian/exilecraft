@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 16:35 MST, by codex-mcp-client: Reduced temporary allocation during Superb Warfare attachment checks in both profiles (#3709). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 16:47 MST, by codex-mcp-client: Deferred 298 screen classes in an opt-in client trial across 23 mods (#3709). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -70,7 +70,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-28 · [Frames](docs/multiblock-fittings.md) · [Guide](docs/machine-services.md#construction-data-and-previews) #3760** · 92 layouts, 57 families, 37 upgrades. Full Act 10 Works, seven variable families and [15 modules for 13 full builds](docs/multiblocks.md#modular-expansions). Java and offline checks passed. Live assembly and reload #3759, expansion trials #3769.
 
-**2026-12-28 · [States, models and menus](docs/state-memory.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Seven trials off. Face sharing saved 16.78 MiB across the full Handcrafted replay with extra bake CPU. 16 bytes per unopened state map. Bake keys saved 22.55 MiB per event. 8,244 registrations used 27 supplier classes. 30 mixins measured 128 → 88 bytes per state plus 48 per row. Test pistons, lava, drops, menus, RAM, first draws and FPS after #3750 clearance. [Decocraft](docs/mesh-memory.md#cold-vertex-layout) saved 15.63 MiB across unopened lists.
+**2026-12-28 · [States, models and menus](docs/state-memory.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Eight trials off. Replay savings were 5.75 MiB deferring 298 screens, 16.78 MiB sharing Handcrafted faces (extra CPU), 16 B per unopened map and 22.55 MiB per bake. 8,244 registrations, 27 supplier classes. 30 mixins, 128 → 88 B per state plus 48 per row. After #3750 test pistons, lava, drops, menus, RAM, first draws and FPS. [Decocraft](docs/mesh-memory.md#cold-vertex-layout) saved 15.63 MiB across unopened lists.
 
 **2026-12-28 · [Power conversions](docs/progression/design-calls-laser-power.md) · [#267](https://github.com/cybersicilian/exilecraft/issues/267)** · Fork only for lasers. Stock 160 electrical → 128 beam → 96 electrical. Offline javac, rate sweep and gates passed. Ian kept upstream 1.2.14 pinned.
 
@@ -355,6 +355,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-28 16:47 MST** · codex-mcp-client · `h-5bdc29` — Deferred 298 screen classes in an opt-in client trial across 23 mods (#3709). **Next:** Keep off.
 - **2026-12-28 16:35 MST** · codex-mcp-client · `h-ce0db4` — Reduced temporary allocation during Superb Warfare attachment checks in both profiles (#3709). **Next:** #3750 h-d65612 holds unchanged.
 - **2026-12-28 16:25 MST** · codex-mcp-client · `h-2c3acd` — Kept unused Superb Warfare attachments compressed in both profiles (#3709). **Next:** #3750 h-d65612 holds.
 - **2026-12-28 16:15 MST** · codex-mcp-client · `h-74b165` — Shared matching baked faces in an opt-in client trial. **Next:** Keep off.

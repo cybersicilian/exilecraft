@@ -2,7 +2,7 @@
 
 [Memory #3709](https://github.com/cybersicilian/exilecraft/issues/3709) · [Release checks](play-measurements.md) · [Class and texture diagnostics](compact-residency.md)
 
-These seven independent client trials are off by default. Compact accepts the individual
+These eight independent client trials are off by default. Compact accepts the individual
 flags below. Standard additionally needs `-Dexilecraft.experiment.shared=true`
 ([shared trials](content-consolidation.md)). They use Exile Core
 and the stock pack pins. No launcher setting, registry entry, asset, mod or heap limit
@@ -13,6 +13,7 @@ changes. Omit the property and relaunch to disable each trial.
 | `-Dexilecraft.experiment.stateTraits=true` | NeoForge 21.1.267, share eleven values and pack two flags in BlockStateBase | Additional read, private field compatibility |
 | `-Dexilecraft.experiment.stateViews=true` | FerriteCore 7.0.3, defer full property maps | Private field access, concurrent first use and warmed lookup cost |
 | `-Dexilecraft.experiment.smallSelectors=true` | NeoForge 21.1.267, start multipart selector maps at capacity for four entries | Extra resizing on complex models |
+| `-Dexilecraft.experiment.menuScreens=true` | NeoForge 21.1.267, defer 298 screens from 23 mods | First menu latency |
 | `-Dexilecraft.experiment.deferredScreens=true` | Oritech 1.2.14, link typed factories on first use | First menu latency and extra wrappers after all menus open |
 | `-Dexilecraft.experiment.registrySuppliers=true` | NeoForge 21.1.267, shared block and item factory classes | Registry compatibility, first invocation |
 | `-Dexilecraft.experiment.quadFaces=true` | FerriteCore 7.0.3, share identical baked faces | Extra bake CPU, object identity and cache mutations |
@@ -329,3 +330,88 @@ times, chunk rebuilds and process memory with the option off and on. Include
 shader changes, resource reloads and rejoin. Check for consumers that attach
 data by face identity or modify a face after insertion, especially cache resets.
 Reject a regression in rendering, frame time or first-use latency.
+
+## Deferring NeoForge menu screens
+
+The client trial covers 305 direct constructor registrations in 23 pinned mods.
+Each menu retains its original key and registration order. Two constructors stay
+eager. For the other 303 registrations a shared factory class per owner captures
+an index. Creating a screen links that branch’s original typed factory through
+the JVM, preserving its argument casts. Every request still creates a new screen.
+There is no background loading, saved GUI instance, frame hook or registry edit.
+
+`DeferredScreens.NeoForge` lists the owners, mod versions, methods and site counts.
+It requires NeoForge 21.1.267. The largest groups include Electrodynamics (60),
+CelesTech (32), Immersive Engineering (27) and Nuclear Science (21). Custom
+factories and wrapper calls stay unchanged. Unexpected constructor shapes, missing
+eager exceptions, changed counts or a previously transformed method bypass the
+rewrite for that owner. The Oritech experiment uses a separate flag and API.
+
+### Reproduce the linkage checks
+
+From the root, use Java 21, Python 3.11+, the cached ModDev artifacts and the
+private .7 Compact game directory as `$GAME`. Run the checks sequentially.
+
+```sh
+~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-menu-screens.sh "$GAME"
+~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-menu-screens.sh "$GAME" --cold
+~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-state-memory.sh "$GAME"
+```
+
+The first comparison checks Compact gating and preloads InventoryScreen and the
+291 menu parameter classes, inspecting their constructors without initialization.
+The .7 debug log showed InventoryScreen and AbstractContainerScreen about 45 seconds
+before the Tinker Station and CelesTech surgery screen mixins. It does not establish
+that all menu types loaded early. The cold comparison uses the Standard shared
+opt-in without preloading those types. Both use the same dependencies. The two
+conditions measure sensitivity to class loading order, not a profile difference.
+
+The test verifies the mod files against pack hashes and uses a mock mod list.
+It applies Ice and Fire’s exact LivingEntity access rule in the temporary test
+directory. It runs the Mixin plugin on each owner, verifies the changed methods,
+then restores just the factory sites in memory and compares the registration
+instruction traces with the originals. For timing it extracts the actual factory
+expressions and new dispatchers into isolated owners. Registry writes become
+callbacks. Two passes link all deferred factories, stopping before GUI construction.
+JVM class logs check zero target screens before registration, 300 on the original
+path, two on the trial path, three after the first deferred request and all 300
+after all requests.
+
+### What the JVM retained
+
+A first version delayed all 300 screen classes. In a cold replay the first link
+of Aether’s accessories screen took 17.38 ms of thread CPU, and Draconic Evolution’s
+generator screen took 32.62 ms. Both now use their original eager registrations.
+The number of factory classes at registration falls from 305 to 25. These classes
+are distinct from the actual screens.
+
+One paired replay per condition, before an unrelated Superb Warfare gate change,
+provided the timings below. The table reports the change in used JVM Metaspace between baseline and trial
+while registering the isolated owners. First-use costs are thread CPU times
+for the first pass through 303 deferred sites. Times include dispatch, class
+logging and the test callback. They exclude rendering, GUI construction and
+the time spent waiting for I/O.
+
+| Shared classes | Metaspace saved at registration | Median | p95 | Slowest |
+|---|---:|---:|---:|---:|
+| Preloaded | 5.75 MiB | 0.367 ms | 1.411 ms | 2.89 ms |
+| Cold | 8.94 MiB | 0.295 ms | 1.239 ms | 3.66 ms |
+
+A private replay found the same savings to two decimals and maximum link costs
+of 1.61 ms preloaded and 6.23 ms cold. With the additional gate, a preloaded
+repeat saved 5.75 MiB with a 6.06 ms maximum. The extra cold run was interrupted
+when checks slowed down. It contributes no data.
+
+After linking every deferred factory twice, the trial used 60 KiB more Metaspace with
+dependencies preloaded and 3 KiB less with cold dependencies. The opportunity
+is in menus a player never opens. Other code may load the same classes earlier.
+The measurement excludes transformation and registry overhead. It cannot be
+subtracted from game process memory.
+
+Keep this opt-in until #3750 permits matched .8 play. Check first and repeat opens
+for both eager exceptions, a CelesTech workstation, Tinker Station, Electrodynamics
+and each remaining owner. Verify the inventory, screen controls, rejoin and resource
+reload. Compare first-interactive latency, p95 and p99 frame times, FPS and physical
+process memory on the same alive route and with identical content and settings.
+Collect class logs separately from frame timings. Reject the change if first use
+or frame pacing regresses. Do not enable it based on a registration replay alone.
