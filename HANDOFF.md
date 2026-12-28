@@ -64,7 +64,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-**2026-12-27 · Nightly .8 [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · [Owners](http://exo/office/o-940d12ed4967) · [RAM goal](http://exo/#/orchestrator?t=t-e95a3a660d) · One recorder. [.7 Compact](docs/client-allocations.md) first-minute medians 8.81 / 8.64 GiB on Mac, GC 0.57 s on first visit. Death screen on rejoin. Check forks before edits. Test both .8 profiles on 8 GB Windows, two living visits each, 6 GB process target.
+**2026-12-27 · Nightly .8 [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · [Owners](http://exo/office/o-940d12ed4967) · [RAM goal](http://exo/#/orchestrator?t=t-e95a3a660d) · Hold .8 for [nine checks](docs/static-sprite-memory.md#nine-follow-ups-before-source-cutoff) from h-9ffed7 and h-c6799b. One recorder. [.7 data](docs/client-allocations.md). Both profiles need two living visits each on 8 GB Windows, 6 GB target.
 
 [State IDs](docs/memory-budget.md#neoforge-block-state-ids) saved 14–32 MiB offline. [Static images and combined QA](docs/static-sprite-memory.md#combined-nightly-8-release-checks) Compact 222 → 103 MiB, Standard 921 → 691. [Launcher Auto](docs/launcher-optimizations.md) covers both targets. All 23 client pins restored byte for byte offline. Rebuild launcher, exile-earlywindow, exile-core, exile-frontier, exile-legends and exile-wilderness together. Confirm hook availability, static screens and generated uploads. Ian has no Windows target yet. Check registry sync, [handles](docs/compact-archives.md), [tints](docs/compact-memory.md), [meshes](docs/mesh-memory.md), HUD, frames, first use, F3+T, overrides, shaders, smoke, Ichor and NeoVitae.
 

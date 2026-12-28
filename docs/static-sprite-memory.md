@@ -100,6 +100,33 @@ Track both profiles under [#3709](https://github.com/cybersicilian/exilecraft/is
 [Owners and measurements](http://exo/office/o-940d12ed4967) · [Recorded .7 visits](client-allocations.md) ·
 [Guide and overlay tests](memory-budget.md#guide-layers-and-damage-overlays-in-8)
 
+### Nine follow-ups before source cutoff
+
+- [ ] Collect `h-9ffed7` for lossless atlas packing and `h-c6799b` for the other eight rows
+  before freezing .8. Both were working at the 22:51 MST check on 27 December. Record their
+  final commits, exact offline commands, results, packaged classes, flags and outstanding gates.
+  Verify each change against the chosen source and payload. Flag missing or rejected candidates
+  in [#3709](https://github.com/cybersicilian/exilecraft/issues/3709) instead of counting them as included.
+- [ ] For each row use the live matrix below. Compare enabled and original behavior at matched
+  settings wherever independently switchable. Check visuals, feature parity, peak and steady RAM,
+  first-use latency, GC and frame pacing. Record evidence in each profile column. Investigate
+  regressions or missing coverage before marking a row passed.
+
+| Follow-up | Required comparison | Standard .8 | Compact .8 |
+|---|---|---|---|
+| Lossless atlas packing | Full .7/.8 inputs, occupied and allocated area, overlaps, UV precision under Sodium, seams, animated frames, mip and shader sampling | Open | Open |
+| Shrink on reload | Large → small → large pack switches, GPU allocation recovery, texture placement and stale references | Open | Open |
+| Compatible buffer sharing | Concurrent owners, different formats and sizes, independent writes, lifetime through upload, release and reload | Open | Open |
+| Immutable state data | State IDs, properties, shapes and registry sync across worlds, isolated mutable values | Open | Open |
+| Recipe and resource indexes | Result IDs, ordering, tags, pack priority and invalidation on replacement, removal and rejoin | Open | Open |
+| Class loading | Loaded classes, metaspace, startup and first use of deferred features, optional mod compatibility | Open | Open |
+| Session caches | Disconnect, different world, repeat join, retained heap and native growth, correct fresh state | Open | Open |
+| Duplicate animation frames | Exact pixels, frame order, duration, interpolation, pack overrides and independent playback | Open | Open |
+| Draw allocations | Matched movement and HUD scenes, pixel output, draw ordering, allocations per frame, CPU and GPU time | Open | Open |
+
+Report the whole-process target in bytes. 6 GB is 6,000,000,000 bytes. Also show the
+6 GiB comparison at 6,442,450,944 bytes. Keep GPU accounting separate where appropriate.
+
 ### Release package
 
 - [x] Confirmed local main contains `86af3bbaf`, `163629cff`, `e7930c18c`, `866041a129` and
