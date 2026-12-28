@@ -147,7 +147,7 @@ public final class ServiceCore extends Block {
         ServiceLink first = null;
         boolean shared = false;
         for (var side : ServiceLink.SIDES) {
-            var eye = pos.relative(side);
+            var eye = pos.relative(side.getOpposite());
             if (!level.isLoaded(eye) || !level.getBlockState(eye).is(Blocks.OBSERVER)) continue;
             connected = true;
             var link = ServiceLink.from(level, pos, side);

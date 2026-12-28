@@ -126,16 +126,34 @@ public final class ServiceGameTest {
     }
 
     @GameTest(template = "empty", templateNamespace = ExileCore.MODID, batch = "service_fittings")
+    public static void vaultKeepsPaceAcrossPages(GameTestHelper h) {
+        var input = new net.neoforged.neoforge.items.ItemStackHandler(20);
+        var output = new net.neoforged.neoforge.items.ItemStackHandler(20);
+        input.setStackInSlot(0, new ItemStack(Items.APPLE, 9));
+        for (int phase = 0; phase < 9; phase++)
+            h.assertTrue(ServiceTransfer.move(input, output, phase).moved(), "missed vault cycle " + phase);
+        h.assertTrue(output.getStackInSlot(0).getCount() == 9, "split the leading stack");
+        int full = Math.min(output.getSlotLimit(0), new ItemStack(Items.APPLE).getMaxStackSize());
+        for (int i = 0; i < 19; i++) output.setStackInSlot(i, new ItemStack(Items.APPLE, full));
+        input.setStackInSlot(9, new ItemStack(Items.APPLE));
+        for (int phase = 0; phase < 9; phase++) ServiceTransfer.move(input, output, phase);
+        h.assertTrue(input.getStackInSlot(9).isEmpty() && output.getStackInSlot(19).getCount() == 1,
+                "late filtered slot unreachable");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", templateNamespace = ExileCore.MODID, batch = "service_fittings")
     public static void meteringRespectsBackpressure(GameTestHelper h) {
         var input = new net.neoforged.neoforge.items.ItemStackHandler(1);
         var output = new net.neoforged.neoforge.items.ItemStackHandler(1);
         input.setStackInSlot(0, new ItemStack(Items.APPLE, 2));
-        output.setStackInSlot(0, new ItemStack(Items.APPLE, 64));
+        int full = Math.min(output.getSlotLimit(0), new ItemStack(Items.APPLE).getMaxStackSize());
+        output.setStackInSlot(0, new ItemStack(Items.APPLE, full));
         h.assertTrue(!ServiceTransfer.move(input, output, 0).moved() && input.getStackInSlot(0).getCount() == 2,
                 "full output took input");
         output.extractItem(0, 1, false);
         h.assertTrue(ServiceTransfer.move(input, output, 1).moved() && input.getStackInSlot(0).getCount() == 1
-                && output.getStackInSlot(0).getCount() == 64, "meter did not conserve stacks");
+                && output.getStackInSlot(0).getCount() == full, "meter did not conserve stacks");
         h.succeed();
     }
 

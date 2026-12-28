@@ -44,13 +44,18 @@ final class ServiceTransfer {
     static Transfer move(IItemHandler input, IItemHandler output, long phase) {
         int n = input.getSlots(), m = output.getSlots();
         if (n <= 0 || m <= 0 || input == output) return new Transfer(false, ItemStack.EMPTY);
-        long pages = 1L + (m - 1) / WINDOW;
-        int from = (int)((phase / pages) % (1L + (n - 1) / WINDOW)) * WINDOW;
-        int to = (int)(phase % pages) * WINDOW;
-        for (int i = from; i < n && i - from < WINDOW; i++) {
+        // Keep the first stack accessible every second. Sweep the remaining slots in
+        // page pairs so even a large filtered receiver gets every source page.
+        int width = WINDOW - 1;
+        long pages = 1L + (m - 2) / width;
+        int from = (int)((phase / pages) % (1L + (n - 2) / width)) * width;
+        int to = (int)(phase % pages) * width;
+        for (int x = 0; x < Math.min(WINDOW, n - from); x++) {
+            int i = x == 0 ? 0 : from + x;
             var preview = input.extractItem(i, 1, true);
             if (preview.isEmpty() || preview.getCount() != 1) continue;
-            for (int j = to; j < m && j - to < WINDOW; j++) {
+            for (int y = 0; y < Math.min(WINDOW, m - to); y++) {
+                int j = y == 0 ? 0 : to + y;
                 if (!output.insertItem(j, preview.copy(), true).isEmpty()) continue;
                 var taken = input.extractItem(i, 1, false);
                 if (taken.isEmpty()) return new Transfer(false, ItemStack.EMPTY);
