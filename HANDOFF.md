@@ -357,8 +357,8 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-28 14:25 MST** · codex-mcp-client · `h-035c49` — Reduced the ModernFix bake-event key set by 22.55 MiB in a 2.47M-key replay (#3709). **Next:** After #3750 clearance verify two baking events, reload, visibility, model parity, peak RAM and alive FPS.
 - **2026-12-28 13:30 MST** · codex-mcp-client · `h-254585` — Compressed GeckoLib face and corner records in both profiles, saving 6.7 MiB cold and 4.8 MiB at quarter use offline (#3709). **Next:** #3750 h-d65612 include this source.
 - **2026-12-28 13:21 MST** · codex-mcp-client · `h-bb48da` — Shared supplier linkage across 27 Macaw and Pam registries in an opt-in client trial (#3709). **Next:** After #3750 clearance check full startup, registration IDs, creative tabs, sync, memory, FPS and joins on both profiles.
-- **2026-12-28 13:13 MST** · `h-fae7f3` — Pre-join reports (#3709).
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-28 13:13 MST** · `h-fae7f3` — Pre-join reports (#3709).
 - **2026-12-28 13:12 MST** · me · `h-dcd2a3` — Corrected keg temperature guidance and red wine teaching kit (#3766). **Next:** Run isolated Survival checks for hand input, dial, tankards, both wine batches and XP at low and trained Fermentation; keep #3766 open.
 - **2026-12-28 13:08 MST** · codex-mcp-client · `h-d83692` — Reused Decocraft buffers in both profiles, cutting replay allocations by 157–165 MiB with identical compressed bytes (#3709). **Next:** #3750 h-d65612 include after 3770c701d.
 - **2026-12-28 12:49 MST** · codex-mcp-client · `h-3493f8` — Packed piston and lava flags and shared mining speed in the 88-byte state trial (#3709). **Next:** Keep the trial off until #3750 clearance for piston, ignition, mining, memory and FPS comparisons in both profiles.
