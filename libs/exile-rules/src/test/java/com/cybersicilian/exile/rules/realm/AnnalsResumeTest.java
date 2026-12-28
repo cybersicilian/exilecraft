@@ -36,6 +36,9 @@ class AnnalsResumeTest {
         History.Outcome half = History.run(f.genesis(), f.world(), f.config(), BEFORE, (r, w) -> r.events().forEach(first::line));
         Annals resumed = new Annals(half.state(), f.lands(), f.config(), -300);
         resumed.recall(first.titles());
+        resumed.resume(first.cards(), first.profiles());
+        assertEquals(first.cards(), resumed.cards());
+        assertEquals(first.profiles(), resumed.profiles());
         List<String> told = new ArrayList<>();
         History.run(half.state(), half.world(), f.config(), AFTER, (r, w) -> {
             for (RealmEvent e : r.events()) resumed.line(e).ifPresent(told::add);

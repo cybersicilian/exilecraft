@@ -40,12 +40,47 @@ public final class Heirlooms {
 
     /** The generator's form for a realm form; a relic is a chalice. */
     public static ArtifactForm form(Artifact.Form f) {
-        return switch (f) {
-            case CROWN -> ArtifactForm.CROWN;
-            case BLADE -> ArtifactForm.BLADE;
-            case BANNER -> ArtifactForm.BANNER;
-            case RING -> ArtifactForm.RING;
-            case RELIC -> ArtifactForm.CHALICE;
+        return f == Artifact.Form.RELIC ? ArtifactForm.CHALICE : ArtifactForm.valueOf(f.name());
+    }
+
+    /** Both simulations send five traditional commission families. Resolve a physical item once at the
+     * game boundary so old servers, new histories and ledger readers all use the same recipe. */
+    public static Artifact commissioned(Artifact a, long seed) {
+        int draw = new java.util.SplittableRandom(seed * 0x9E3779B97F4A7C15L + a.id().v() + 123).nextInt(6);
+        Artifact.Form shape = commission(a.form(), draw);
+        return new Artifact(a.id(), shape, commissionMaterial(shape, a.materialTag()), a.maker(),
+                a.holder(), a.lostAt(), a.lostIn(), a.life());
+    }
+
+    /** Keep the occasion and the old form ids. A six-way draw divides evenly into pairs and triples. */
+    public static Artifact.Form commission(Artifact.Form traditional, int draw) {
+        return switch (traditional) {
+            case CROWN -> draw % 2 == 0 ? traditional : Artifact.Form.HELM;
+            case RING -> draw % 2 == 0 ? traditional : Artifact.Form.AMULET;
+            case BLADE, BANNER -> switch (draw % 3) {
+                case 1 -> Artifact.Form.AXE;
+                case 2 -> Artifact.Form.INSTRUMENT;
+                default -> traditional;
+            };
+            case RELIC -> switch (draw % 3) {
+                case 1 -> Artifact.Form.BOOK;
+                case 2 -> Artifact.Form.IDOL;
+                default -> traditional;
+            };
+            default -> traditional;
+        };
+    }
+
+    /** Never request an unpainted combination such as an iron book or a leather axe. */
+    public static String commissionMaterial(Artifact.Form form, String preferred) {
+        Part part = form(form).mainPart();
+        List<ArtifactMaterial> table = ArtifactMaterials.all();
+        String id = id(preferred);
+        if (table.stream().anyMatch(m -> m.id().equals(id) && m.fills(part))) return preferred;
+        return switch (part) {
+            case CLOTH -> "minecraft:leather";
+            case FRAME -> "oak";
+            default -> "#c:ingots/iron";
         };
     }
 

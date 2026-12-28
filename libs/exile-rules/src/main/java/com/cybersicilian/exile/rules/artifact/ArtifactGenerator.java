@@ -59,12 +59,13 @@ public final class ArtifactGenerator {
         String name = ArtifactNames.coin(new SplittableRandom(rng.nextLong()), taken);
         String epithet = ArtifactNames.epithet(main, form, req.house(), req.life());
         String title = ArtifactNames.title(name, main, form, epithet);
-        Artifact.Stats stats = stats(form, req.act(), rarity, materials, main, rng);
+        HeirloomPower.Roll power = HeirloomPower.roll(form, id, req.life());
+        Artifact.Stats stats = stats(form, req.act(), rarity, materials, main, power.power(), rng);
         List<String> history = ArtifactHistory.write(req, form, materials, rng);
         ArtRecipe art = ArtRecipe.of(form, materials, motif(form, req.life()),
                 rng.nextInt(ArtLibrary.ENGRAVING_VARIANTS), wear(req.life()));
         return new Artifact(id, form, req.act(), level, rarity, materials, name, epithet, title, trait, stats, history,
-                art);
+                art, power);
     }
 
     /**
@@ -107,7 +108,7 @@ public final class ArtifactGenerator {
     private static int weight(ArtifactMaterial m) { return 1 + 2 * m.act(); }
 
     private static Artifact.Stats stats(ArtifactForm form, int act, Scaling.Rarity rarity,
-                                        List<Artifact.PartMaterial> materials, ArtifactMaterial main,
+                                        List<Artifact.PartMaterial> materials, ArtifactMaterial main, HeirloomPower power,
                                         SplittableRandom rng) {
         return switch (form.kind) {
             case LEGENDARY -> new Artifact.Legendary(materials, modifierSlots(act));
@@ -122,10 +123,11 @@ public final class ArtifactGenerator {
             }
             case REGALIA -> {
                 AccessoryAffix a = form.affixes.get(rng.nextInt(form.affixes.size()));
-                String text = capital(form.verb.text()) + "." + main.use(form.family)
+                var verb = new ArtifactForm.Verb(power.name().toLowerCase(Locale.ROOT), power.effect);
+                String text = verb.text() + main.use(form.family)
                         .map(use -> " Its " + main.word().toLowerCase(Locale.ROOT) + " lends it " + use + ".")
                         .orElse("");
-                yield new Artifact.Regalia(form.verb, text, new Artifact.Affix(a, PASSIVE_TIER, form.id()));
+                yield new Artifact.Regalia(verb, text, new Artifact.Affix(a, PASSIVE_TIER, form.id()));
             }
         };
     }
@@ -145,9 +147,5 @@ public final class ArtifactGenerator {
         if (life.stream().anyMatch(e -> e.deed() == Deed.LOST)) return Wear.TARNISHED;
         if (life.stream().anyMatch(e -> e.deed() == Deed.WAR || e.deed() == Deed.PLUNDERED)) return Wear.BATTERED;
         return life.isEmpty() ? Wear.FINE : Wear.WORN;
-    }
-
-    private static String capital(String s) {
-        return s.isEmpty() ? s : Character.toUpperCase(s.charAt(0)) + s.substring(1);
     }
 }

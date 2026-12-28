@@ -1,0 +1,79 @@
+package com.cybersicilian.exile_tinkers.artefact;
+
+import com.cybersicilian.exile.rules.forging.ForgeQuality;
+import com.cybersicilian.exile_core.artefact.HeirloomData;
+import com.cybersicilian.exile_tinkers.assembly.Plan;
+import com.cybersicilian.exile_tinkers.assembly.PlanSource;
+import java.util.ArrayList;
+import java.util.List;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.item.component.ItemLore;
+import net.minecraft.world.level.Level;
+import slimeknights.tconstruct.library.tools.item.IModifiable;
+
+/** The donor is consumed at lock. Use the player's actual tool so its progression, parts and modifiers survive. */
+public final class HeirloomPlans implements PlanSource {
+    private static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath("exile_tinkers", "inherit");
+
+    @Override public boolean starts(ItemStack stack) {
+        return HeirloomData.read(stack).isPresent();
+    }
+
+    public static boolean accepts(ItemStack target, List<ItemStack> laid) {
+        return laid.size() == 1 && target.getItem() instanceof IModifiable
+                && !target.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).contains(HeirloomData.ID)
+                && HeirloomData.read(laid.getFirst()).isPresent()
+                && lore(target).size() + story(laid.getFirst()).size() < 256;
+    }
+
+    private static List<Component> lore(ItemStack stack) {
+        return stack.getOrDefault(DataComponents.LORE, ItemLore.EMPTY).lines();
+    }
+
+    private static List<Component> story(ItemStack donor) {
+        var lines = lore(donor);
+        var tag = donor.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
+        // Only pass down the recorded history. A previous host's traits and extra lore belong to that host.
+        int count = tag.contains(HeirloomData.HISTORY) ? tag.getInt(HeirloomData.HISTORY) : lines.size();
+        return lines.subList(lines.size() - Math.clamp(count, 0, lines.size()), lines.size());
+    }
+
+    @Override public boolean lays(ItemStack stack, List<ItemStack> laid) {
+        return laid.isEmpty() ? starts(stack) : accepts(stack, laid);
+    }
+
+    @Override public List<Plan> plans(Level level, List<ItemStack> laid) {
+        if (laid.size() != 2 || !accepts(laid.getLast(), laid.subList(0, 1))) return List.of();
+        return List.of(new Inherit(laid.getFirst(), laid.getLast()));
+    }
+
+    private record Inherit(ItemStack donor, ItemStack target) implements Plan {
+        @Override public ResourceLocation id() { return ID; }
+        @Override public Item output() { return target.getItem(); }
+        @Override public List<ItemStack> ordered() { return List.of(target); }
+        @Override public ItemStack finish(ForgeQuality fit) { return build(); }
+
+        @Override public ItemStack build() {
+            var roll = HeirloomData.read(donor).orElseThrow();
+            int id = donor.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getInt(HeirloomData.ID);
+            ItemStack result = target.copyWithCount(1);
+            CustomData.update(DataComponents.CUSTOM_DATA, result, tag -> {
+                tag.putInt(HeirloomData.ID, id);
+                tag.putString(HeirloomData.FORM, roll.power().form.name());
+                tag.putString(HeirloomData.POWER, roll.encode());
+                tag.putInt(HeirloomData.HISTORY, story(donor).size());
+            });
+            if (!target.has(DataComponents.CUSTOM_NAME)) result.set(DataComponents.CUSTOM_NAME, donor.getHoverName());
+            var lines = new ArrayList<>(lore(target));
+            if (target.has(DataComponents.CUSTOM_NAME)) lines.add(donor.getHoverName());
+            lines.addAll(story(donor));
+            result.set(DataComponents.LORE, new ItemLore(lines));
+            return result;
+        }
+    }
+}

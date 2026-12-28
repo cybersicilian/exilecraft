@@ -17,7 +17,7 @@ import java.util.Optional;
  */
 public record Artifact(ArtifactId id, Form form, String materialTag, PersonId maker, Optional<HouseId> holder,
                        Optional<LandId> lostAt, Optional<SiteId> lostIn, List<Cause> life) {
-    public enum Form { CROWN, BLADE, BANNER, RING, RELIC }
+    public enum Form { CROWN, BLADE, BANNER, RING, RELIC, AXE, HELM, AMULET, IDOL, BOOK, INSTRUMENT }
 
     public Artifact {
         life = List.copyOf(life);

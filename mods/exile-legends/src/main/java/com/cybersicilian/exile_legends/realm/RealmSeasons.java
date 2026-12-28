@@ -175,6 +175,7 @@ final class RealmSeasons {
             SimService.Spec spec = Prehistory.spec(server.overworld().getSeed(), survey, RealmPeoples.INSTANCE.peoples(),
                     PeopleNames.peoples(), ages.get());
             teller = new Prehistory.Teller(opened.get(), spec, survey, ages.get(), reckoning).recall(data.titles());
+            data.resume(teller);
         }
         List<Prehistory.Line> lines = teller.tell(new SimService.Past(s.turn(), s.events()));
         data.titles(teller.titles());
