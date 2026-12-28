@@ -35,12 +35,8 @@ public final class SodiumPerfPage implements ConfigEntryPoint {
                                 .addOption(b.createEnumOption(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "graphics_profile"),
                                                 PerfClient.Choice.class)
                                         .setName(Component.translatable("exile_core.graphics.option"))
-                                        .setEnabled(!PerfClient.compact())
-                                        .setTooltip(c -> PerfClient.compact() ? PerfClient.compactHelp()
-                                                : Component.translatable("exile_core.graphics.tooltip." + id(c)))
-                                        .setElementNameProvider(c -> PerfClient.compact()
-                                                ? Component.translatable("exile_core.graphics.compact")
-                                                : c == PerfClient.Choice.AUTO
+                                        .setTooltip(c -> Component.translatable("exile_core.graphics.tooltip." + id(c)))
+                                        .setElementNameProvider(c -> c == PerfClient.Choice.AUTO
                                                 ? Component.translatable("exile_core.graphics.choice.auto_with", PerfClient.tierName(PerfClient.tier()))
                                                 : Component.translatable("exile_core.graphics.tier." + id(c)))
                                         .setImpact(OptionImpact.VARIES)

@@ -52,6 +52,9 @@ enum Optimization {
     DISTANCE("distance", "Short view", "Cap the view and chunk requests at the low preset distance.", Rule.COMPACT),
     SHADERS("shaders", "Pause shaders", "Keep your saved shader pack off until a later launch.", Rule.COMPACT),
     VORTEX("vortex", "Simpler lighting", "Skip optional submarine lighting effects.", Rule.COMPACT),
+    CLOUD_VECTORS("cloudVectors", "Cloud shading", "Batch cloud grid calculations for CPU vector instructions.", Rule.SHARED),
+    FLOCK_INSTANCES("flockInstances", "GPU flocks", "Experimental. Animate migrating birds on compatible GPUs without shader packs.", Rule.EXPERIMENTAL),
+    GPU_TIMERS("gpuTimers", "GPU measurements", "Experimental. Log sampled cloud and flock draw times and upload sizes.", Rule.EXPERIMENTAL),
     TITLE("title", "Animated menus", "Use FancyMenu and Drippy instead of the static screens.", Rule.FEATURE),
     FIRST("firstPerson", "First-person animation", "Use Punchy hand animations instead of the default hands.", Rule.FEATURE),
     THIRD("thirdPerson", "Third-person animation", "Use Punchy Moves. The Fluid & Foolish pack stays installed.", Rule.FEATURE),
@@ -72,7 +75,7 @@ enum Optimization {
     TRAINS("trains", "Train perspective", "Move the camera with Create trains.", Rule.FEATURE),
     LOAD("seamless", "Seamless loading", "Keep the last scene visible during transitions.", Rule.FEATURE);
 
-    enum Rule { SHARED, COLD, COMPACT, FEATURE }
+    enum Rule { SHARED, COLD, COMPACT, EXPERIMENTAL, FEATURE }
     enum Choice { AUTO, ON, OFF }
     final String key, title, hint;
     final Rule rule;
@@ -81,26 +84,30 @@ enum Optimization {
     }
 
     enum Gpu { UNKNOWN, LOW, MEDIUM, HIGH, ULTRA }
-    record Machine(long ramMiB, int threads, Gpu gpu) {
+    record Machine(long ramMiB, int threads, Gpu gpu, boolean dedicated) {
         Machine(long ramMiB,int threads) { this(ramMiB,threads,Gpu.UNKNOWN); }
-        static Gpu readGpu(Path path, long ramMiB) {
+        Machine(long ramMiB,int threads,Gpu gpu) { this(ramMiB,threads,gpu,false); }
+        static Gpu readGpu(Path path,long ramMiB) { return fromHint(path,ramMiB,0).gpu; }
+        static Machine fromHint(Path path,long ramMiB,int threads) {
+            var unknown=new Machine(ramMiB,threads);
             try {
                 if (!Files.isRegularFile(path,LinkOption.NOFOLLOW_LINKS) || Files.size(path)>64 ||
                         Files.getLastModifiedTime(path).toMillis()<System.currentTimeMillis()-30L*86400000L)
-                    return Gpu.UNKNOWN;
+                    return unknown;
                 var lines=Files.readAllLines(path);
-                if (lines.size()==2 && ramMiB>0 && Long.toString(ramMiB).equals(lines.getFirst()))
-                    return Gpu.valueOf(lines.getLast());
+                boolean card=lines.size()==3 && lines.getLast().equals("dedicated");
+                if ((lines.size()==2 || card) && ramMiB>0 && Long.toString(ramMiB).equals(lines.getFirst()))
+                    return new Machine(ramMiB,threads,Gpu.valueOf(lines.get(1)),card);
             } catch (IOException | IllegalArgumentException ignored) { }
-            return Gpu.UNKNOWN;
+            return unknown;
         }
         static Machine detect() {
-            long ram=MemoryMode.systemMiB();
-            return new Machine(ram, Runtime.getRuntime().availableProcessors(),
-                    readGpu(Target.HOME.resolve(".exilecraft/render-tier"),ram));
+            return fromHint(Target.HOME.resolve(".exilecraft/render-tier"), MemoryMode.systemMiB(),
+                    Runtime.getRuntime().availableProcessors());
         }
     }
     boolean auto(MemoryMode profile, Machine machine) {
+        if (rule==Rule.EXPERIMENTAL) return false;
         if (rule==Rule.SHARED) return true;
         if (rule==Rule.FEATURE) {
             // Preserve presentation until the live benchmark clears a specific exclusion.
@@ -108,9 +115,9 @@ enum Optimization {
             return true;
         }
         if (this==WORKERS && machine.threads>0 && machine.threads<4) return false;
+        if (this==MIPS || this==DISTANCE || this==VORTEX || this==SHADERS)
+            return GraphicsPolicy.cap(this,profile,machine);
         if (profile.resolve(machine.ramMiB)==MemoryMode.COMPACT) return true;
-        if (profile==MemoryMode.AUTO && machine.gpu==Gpu.LOW &&
-                (this==MIPS || this==DISTANCE || this==VORTEX || this==SHADERS)) return true;
         // Leave visual detail alone in Standard. Reduce caches on memory- or CPU-limited PCs.
         return rule==Rule.COLD && ((machine.ramMiB>0 && machine.ramMiB<=12288)
                 || (machine.threads>0 && machine.threads<=4));
@@ -185,10 +192,12 @@ enum Optimization {
             var flags=new EnumMap<Optimization,Boolean>(Optimization.class);
             for (var option:values()) {
                 if (option==CLOSE) continue; // Only the launcher acts on this preference.
-                if (!supported && (option.rule==Rule.FEATURE || option.requires()!=null)) continue;
+                if (!supported && (option.rule==Rule.FEATURE || option.requires()!=null
+                        || option.rule==Rule.EXPERIMENTAL || option==CLOUD_VECTORS)) continue;
                 boolean enabled=enabled(option,mode,machine);
                 if (option.rule==Rule.FEATURE && option!=TITLE) continue;
-                boolean baseline=option==TITLE || option.rule==Rule.SHARED || mode.resolve(machine.ramMiB)==MemoryMode.COMPACT;
+                boolean baseline=option==TITLE || option.rule==Rule.SHARED ||
+                        (option.rule!=Rule.EXPERIMENTAL && mode.resolve(machine.ramMiB)==MemoryMode.COMPACT);
                 if (enabled!=baseline || option==TEXTURES && choice(option)==Choice.OFF)
                     flags.put(option,enabled);
             }

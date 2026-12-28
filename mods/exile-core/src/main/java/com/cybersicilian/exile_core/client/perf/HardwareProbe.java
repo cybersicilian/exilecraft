@@ -18,7 +18,7 @@ final class HardwareProbe {
 
     /** What decides whether Auto should look again: a new GPU, CPU, heap or memory (not the window's size). */
     static String fingerprint(Hardware hw) {
-        return hw.renderer() + "|" + hw.cpuThreads() + "|" + hw.maxHeapMb() + "|" + hw.totalRamMb();
+        return "split1|" + PerfProfiles.compact() + "|" + PerfProfiles.skipShaders() + "|" + hw.renderer() + "|" + hw.cpuThreads() + "|" + hw.maxHeapMb() + "|" + hw.totalRamMb();
     }
 
     private static String gl(int name) {

@@ -9,6 +9,7 @@ import static exile.MemoryMode.*;
 
 final class CheckOptimizations {
     static void run(Path root) throws Exception {
+        CheckGraphicsPolicy.run(root);
         var small=new Machine(7900,12);
         var large=new Machine(32768,16);
         var hint=root.resolve("render-hint");

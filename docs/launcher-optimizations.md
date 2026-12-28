@@ -8,7 +8,8 @@ Open **Optimizations** beside the Java heap slider. The selected dot shows the s
 
 * Memory Auto selects Compact up to 8,192 MiB of detected physical RAM, otherwise Standard. Compact defaults to a 4 GiB maximum Java heap, Standard to 8 GiB. A manual heap is independent. When RAM is unknown and no custom heap is selected, preserve existing settings. Pick a profile to override detection.
 * Compact normally reports four processors to Java and lets soft caches expire sooner. Auto leaves the processor count alone on smaller CPUs. Both profiles share identical Java strings by default. Each setting can be changed without altering the heap limit.
-* Shared optimizations run in both profiles. Cold assets use less resident storage in Compact, at up to 12,288 MiB RAM or with at most four CPU threads. Standard keeps visual detail. A known low GPU under Memory Auto also enables the view, mipmap, lighting and shader caps. The game records a coarse tier from the active GL renderer under `~/.exilecraft/render-tier`. The launcher ignores mismatched RAM, unknown renderers and hints older than 30 days. First launch can use RAM and CPU alone.
+* Shared optimizations run in both profiles. Cold assets use less resident storage in Compact, at up to 12,288 MiB RAM or with at most four CPU threads. Standard keeps visual detail. A known low GPU under Memory Auto also enables the view, mipmap, lighting and shader caps. The game records a coarse tier and an optional dedicated-card hint from the active GL renderer under `~/.exilecraft/render-tier`. The launcher ignores mismatched RAM, unknown renderers and hints older than 30 days. First launch can use RAM and CPU alone.
+* Graphics Auto selects the active renderer in either memory profile. On the next managed launch a recognized Medium or better dedicated card can lift the Compact mipmap limit. Compact still budgets host-side assets and chunks separately. Manual switches win. Choose a fixed graphics tier in the game with the usual launcher safety limits. See [hardware checks](hardware-rendering.md).
 * In the three client mod sections, On loads a feature and Off parks its files. Auto keeps the presentation features, except Distant Horizons in Compact. A missing optional Distant Horizons file remains absent in Auto. Keeping Iris available while pausing shader packs is intentional. Removing Iris is experimental because other mods reference it.
 * In the three optimization sections On applies the saving. Off disables it. For example, **Pause shaders** On temporarily suppresses packs. Off lets the saved shader setting take effect if Iris is available. An option requiring an absent feature stays inactive with its preference intact. Existing safety exclusions and mod version checks still win.
 
@@ -79,10 +80,13 @@ Read `.exilecraft-optimizations.json` beside `.minecraft`. Schema 1 includes `ma
 | Shared | Seasonal tints | `tints` |
 | Compact | Smaller textures | `textures` |
 | Compact | Smaller effects | `effects` |
-| Compact | Limit mipmaps | `mips` |
+| GPU and memory | Limit mipmaps | `mips` |
 | Compact | Short view | `distance` |
 | Compact | Pause shaders | `shaders` |
 | Compact | Simpler lighting | `vortex` |
+| Shared | Cloud shading | `cloudVectors` |
+| Experimental, off | GPU flocks | `flockInstances` |
+| Experimental, off | GPU measurements | `gpuTimers` |
 | Loaded | Animated menus | `title` |
 | Loaded | First-person animation | `firstPerson` |
 | Loaded | Third-person animation | `thirdPerson` |

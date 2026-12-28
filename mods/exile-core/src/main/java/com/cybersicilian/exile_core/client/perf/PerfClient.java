@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.client.perf;
 import com.cybersicilian.exile.rules.perf.Detection;
 import com.cybersicilian.exile.rules.perf.FpsWatch;
 import com.cybersicilian.exile.rules.perf.Hardware;
+import com.cybersicilian.exile.rules.perf.GraphicsBudget;
 import com.cybersicilian.exile.rules.perf.ManualPins;
 import com.cybersicilian.exile.rules.perf.PerfTier;
 import com.cybersicilian.exile_core.ExileCore;
@@ -77,12 +78,8 @@ public final class PerfClient {
         NeoForge.EVENT_BUS.addListener(PerfClient::registerCommand);
     }
 
-    /** Compact is a launch option. It does not apply a tier to the saved video settings. */
+    /** The memory profile is independent of the selected graphics tier. */
     public static boolean compact() { return PerfProfiles.compact(); }
-
-    public static Component compactHelp() {
-        return Component.translatable("exile_core.graphics.compact_help");
-    }
 
     /** The choice shown in Video Settings. */
     public static Choice choice() {
@@ -132,7 +129,6 @@ public final class PerfClient {
 
     /** A player's choice: Auto reads the machine again; a tier applies as is. */
     public static void choose(Choice c) {
-        if (compact()) return;
         if (c == Choice.AUTO) {
             detectAndApply();
         } else {
@@ -148,10 +144,6 @@ public final class PerfClient {
         started = true;
         lastHardware = HardwareProbe.read();
         saveRendererTier(lastHardware);
-        if (compact()) {
-            ExileCore.LOGGER.info("Graphics: compact multiplayer on {}", lastHardware.describe());
-            return;
-        }
         state = PerfState.load();
         if (state == null || (state.auto() && !state.fingerprint().equals(HardwareProbe.fingerprint(lastHardware)))) {
             detectAndApply();
@@ -168,9 +160,9 @@ public final class PerfClient {
             var dir = java.nio.file.Path.of(System.getProperty("user.home"), ".exilecraft");
             if (!java.nio.file.Files.isDirectory(dir, java.nio.file.LinkOption.NOFOLLOW_LINKS)) return;
             var rules = PerfProfiles.get().detection();
-            String gpu = hw.renderer().toLowerCase(Locale.ROOT);
-            var tier = rules.gpus().stream().filter(r -> java.util.regex.Pattern.compile(r.pattern()).matcher(gpu).find())
-                    .map(Detection.GpuRule::tier).map(Enum::name).findFirst().orElse("UNKNOWN");
+            PerfTier match = GraphicsBudget.match(rules, hw);
+            String tier = match == null ? "UNKNOWN" : match.name();
+            if (match != null && GraphicsBudget.dedicated(hw.renderer())) tier += "\ndedicated";
             var temp = java.nio.file.Files.createTempFile(dir, "render-tier-", ".tmp");
             try {
                 java.nio.file.Files.writeString(temp, hw.totalRamMb() + "\n" + tier);
@@ -184,9 +176,13 @@ public final class PerfClient {
         }
     }
 
+    private static GraphicsBudget budget() {
+        return GraphicsBudget.choose(PerfProfiles.get().detection(), lastHardware, compact());
+    }
+
     private static void detectAndApply() {
         lastHardware = HardwareProbe.read();
-        lastVerdict = PerfProfiles.get().detection().pick(lastHardware);
+        lastVerdict = budget().explain(PerfProfiles.get().detection(), lastHardware);
         PerfTier t = lastVerdict.tier();
         ExileCore.LOGGER.info("Graphics: Auto picked {} for {} ({})", t.id(), lastHardware.describe(), String.join("; ", lastVerdict.reasons()));
         applyAuto(t, t, HardwareProbe.fingerprint(lastHardware));
@@ -196,8 +192,20 @@ public final class PerfClient {
     private static void applyAuto(PerfTier tier, PerfTier detected, String fingerprint) {
         Set<String> pinned = state == null ? Set.of() : ManualPins.update(state.pinned(), state.applied(), PerfSettings.now());
         if (!pinned.isEmpty()) ExileCore.LOGGER.info("Graphics: Auto leaves the player's own {} alone", pinned);
-        Map<String, String> applied = PerfApplier.apply(PerfProfiles.get().profile(tier), pinned);
+        var profiles = PerfProfiles.get();
+        var profile = profiles.profile(tier);
+        var world = profiles.profile(tier.min(budget().world()));
+        Map<String, String> applied = PerfApplier.apply(autoProfile(profile, world), pinned);
         setState(new PerfState(true, tier, detected, fingerprint, applied, pinned));
+    }
+
+    // The view and simulation load chunks into host memory. Lighting, filtering and clouds
+    // can still use a stronger GPU. Launch caps and the player's manual pins remain in force.
+    static PerfProfiles.Profile autoProfile(PerfProfiles.Profile visual, PerfProfiles.Profile world) {
+        return new PerfProfiles.Profile(visual.floorFps(), world.renderDistance(), world.simulationDistance(),
+                visual.graphics(), visual.smoothLighting(), world.biomeBlend(), world.particles(),
+                world.entityDistance(), visual.entityShadows(), visual.mipmaps(), visual.clouds(),
+                visual.leaves(), visual.weather(), visual.shaders(), visual.shaderProfile());
     }
 
     /** The settings Auto leaves alone because the player set them. */
@@ -273,12 +281,8 @@ public final class PerfClient {
 
     /** The /graphics command's answer, through its own source (docs/feedback.md: commands reply, nothing else does). */
     private static void report(CommandSourceStack source, Minecraft mc) {
-        if (compact()) {
-            source.sendSuccess(PerfClient::compactHelp, false);
-            return;
-        }
         if (lastHardware == null) lastHardware = HardwareProbe.read();
-        if (lastVerdict == null) lastVerdict = PerfProfiles.get().detection().pick(lastHardware);
+        if (lastVerdict == null) lastVerdict = budget().explain(PerfProfiles.get().detection(), lastHardware);
         Component tiers = Component.translatable("exile_core.graphics.report",
                 choice() == Choice.AUTO ? Component.translatable("exile_core.graphics.choice.auto") : tierName(tier()),
                 tierName(tier()), tierName(lastVerdict.tier()), mc.getFps());
