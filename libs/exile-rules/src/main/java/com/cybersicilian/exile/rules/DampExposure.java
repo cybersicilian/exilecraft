@@ -29,6 +29,16 @@ public final class DampExposure {
         return enclosed && air.wetness() == RoomClimate.Wetness.DAMP;
     }
 
+    /** Allow a full queue of 256 scans, but never count a missed minute or a clock rollback. */
+    static boolean recent(long sample, long now) {
+        long last = sample >>> 8;
+        return sample != 0 && now >= last && now - last < INTERVAL + 300;
+    }
+
+    public static long consecutive(long previous, long now) {
+        return sample(recent(previous, now) ? previous : 0, now);
+    }
+
     /** Low byte holds minutes, upper bits the last sample tick. Two rooms may share one wall. */
     public static long sample(long previous, long tick) {
         long last = previous >>> 8;

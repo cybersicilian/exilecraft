@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-27 · #3729** · [Room temperature](docs/rooms.md#freezing-and-thawing) freezes pools and changes snow, ice and cauldrons. 75 tests passed. No Gradle or game.
+
 **2026-12-27 · Checkout maintenance.** Retired 91 clean, integrated Exilecraft checkouts and retained all branches. The 209 remaining linked checkouts include 163 without exact integration and 26 Git locks. Keep local changes and outstanding test assignments intact. See h-4843f9.
 
 [Landfall](http://exo/office/o-1bb1597d7059) · Act 1 reached in simulation only.
@@ -97,7 +99,9 @@ Additional [weapon and mob, boss health and Dynamic Trees status](docs/handoff/c
 
 **2026-12-27 · #3725** · Below 15% humidity, [parched rooms](docs/rooms.md#parched-rooms) dry mud, roots, sponges and mossy masonry. Exposed fuels raise existing fire odds after three samples. 72 tests passed. No Gradle or game.
 
-**2026-12-27 · Title footer** · [Pack version](pack/config/fancymenu/customization/exilecraft_title_screen.txt) aligns with Minecraft and sits 12 GUI pixels above it. Four offline tests and pack hashes passed. Check the menu in [#3726](https://github.com/cybersicilian/exilecraft/issues/3726).
+**2026-12-27 · Title footer** · [Core](mods/exile-core/src/main/java/com/cybersicilian/exile_core/mixin/ui/TitleBrandingMixin.java) now lays out the installed label and live branding together. Ship the title layout and Core together. Two isolated JUnit tests and four pack tests passed. Check the four rows at regular and compact scale in [#3726](https://github.com/cybersicilian/exilecraft/issues/3726).
+
+**2026-12-27 · Loading screens** · [Aether trivia](pack/config/aether-startup.toml) is disabled in source for [#3726](https://github.com/cybersicilian/exilecraft/issues/3726). The mod supplied the PayPal tip. Pack tests pin the setting. Exilecraft lore and title splashes are unchanged.
 
 **2026-12-27 · MOTDs** · [256 title splashes](pack/config/fancymenu/assets/exilecraft_splashes.txt) redraw on menu reload. Added 80 Exilecraft lines, 24 Terraria nods and 24 classic Minecraft nods. Minceraft is intentional. 22 pack tests, all 256 font checks and packwiz hashes passed. No build or deploy.
 
@@ -161,6 +165,8 @@ Further current-state details: [current state archive](docs/handoff/current-stat
 
 ## Triage
 
+- Blocked, S, #3729 — Next requested build: verify freezing, thawing and meltwater.
+- Agents, S, [#3728](https://github.com/cybersicilian/exilecraft/issues/3728) — Restore the installer fixture so all nine backup tests pass.
 - Blocked, L, [#3726](https://github.com/cybersicilian/exilecraft/issues/3726) — Wait for chats, then verify paired .7, both profiles and rollback.
 
 - Blocked, S, #3725 — Next requested pack build: verify dry materials, fire odds and recovery.
@@ -241,6 +247,8 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Open work
 
+- [#3729](https://github.com/cybersicilian/exilecraft/issues/3729) — ThermalRoomsGameTest and survival checks.
+- [#3728](https://github.com/cybersicilian/exilecraft/issues/3728) — Include the pack version helper in the installer backup test fixture.
 - [#3726](https://github.com/cybersicilian/exilecraft/issues/3726) · Reconcile #3709 follow-up and artwork with the [chat list](http://exo/#/card/c-39a7a8) before tagging.
 
 - [#3725](https://github.com/cybersicilian/exilecraft/issues/3725) — DryRoomsGameTest and survival fire checks.
@@ -364,12 +372,14 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-27 17:04 MST** · codex-mcp-client · `h-65910b` — Sacrificial Plinth #3712 · Nine tiered rituals, offhand sacrifices, storage-only chalices, portable Blood Vessels and animated Dusk UI. Post-.6 freeze, unbuilt.
 - **2026-12-27 17:25 MST** · codex-mcp-client · `main` `bd60324`→`7792ea9` (1 commit) · `h-bcf6b0` — Act 10 hints 7792ea9645. All 30 tests passed. **Next:** Check Frontier in #3722. **Decided:** Fix both routes at their source.
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-27 18:21 MST** · codex-mcp-client · `h-818943` — Server-list character profiles survive launcher updates and account switches; validate cached NBT, use nonblocking account skin lookup, refresh roster during play, and preserve the fallback. **Next:** Integration owner: build combined .7 and check two accounts, server-list avatars and refresh after joining, upgrade migration, invalid cache fallback and reconnect.
 - **2026-12-27 18:20 MST** · codex-mcp-client · `h-369871` — Direct player offers in Blueprint (#3716). **Next:** Run PlanGameTest and check rejoin with two players.
 - **2026-12-27 18:19 MST** · codex-mcp-client · `h-66d693` — 32b5092168 · Room freezing and thawing (#3729). **Next:** Check pools and cauldrons in next requested build. **Issues:** opened #3729.
 - **2026-12-27 18:11 MST** · codex-mcp-client · `h-31b279` — Inset all title branding with 14-pixel row spacing and 12-pixel margins. **Next:** Ship Core with the title layout and check both GUI sizes in #3726.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-27 18:08 MST** · codex-mcp-client · `h-8a1ba3` — Disabled Aether loading trivia in the pack after the PayPal tip. **Next:** Ship with #3726. **Issues:** opened #3728.
+- **2026-12-27 18:04 MST** · codex-mcp-client · `h-9b76b5` — Moved the title version up five GUI pixels and aligned it with the Minecraft footer. **Next:** Check the bottom-left version stack during the #3726 client run.
+- **2026-12-27 18:04 MST** · codex-mcp-client · `h-ea4c49` — Expanded the title pool to 256, including Terraria and classic Minecraft references. **Next:** Ready for the regular pack build.
 <!-- /composite:deltas -->
 
 Earlier 27 December entries are in [the dated archive](docs/handoff/deltas-2026-12-27.md). Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.

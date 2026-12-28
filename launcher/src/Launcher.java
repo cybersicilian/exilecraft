@@ -34,6 +34,7 @@ public final class Launcher {
     private final JLabel status = label(" ", BASE, TEXT), available = label(" ", BASE.deriveFont(Font.BOLD,21f), TEXT);
     private final JLabel version = label("Minecraft " + Target.MC + "  ·  NeoForge " + Target.NEO, SMALL, GOLD);
     private final JComboBox<MemoryMode> memory = new JComboBox<>(MemoryMode.values());
+    private HeapSlider heap;
     final JPanel pane = new Landscape();
     private final JProgressBar progress = new JProgressBar();
     private final List<JComponent> controls = List.of(targets, builds, memory, source, update, play, check, pick, locate, folder, carry, old, channels, mark, revert);
@@ -52,13 +53,14 @@ public final class Launcher {
         int memoryWidth = memory.getFontMetrics(memory.getFont()).stringWidth(MemoryMode.AUTO.display(8192)) + 64;
         memory.setPreferredSize(new Dimension(memoryWidth,34));
         memory.getAccessibleContext().setAccessibleName("Computer memory profile");
-        memory.setToolTipText(mode().description());
+        memory.setToolTipText("Select a rendering profile. The RAM slider sets the Java heap separately.");
+        heap=new HeapSlider(pref.resolveSibling("heap-gib"),mode(),MemoryMode.systemMiB(),this::message);
         memory.addActionListener(e -> {
             var choice=mode();
-            memory.setToolTipText(choice.description());
+            heap.profile(choice);
             try {
                 choice.save(pref);
-                message(choice.description() + " · applies on next launch");
+                message("Java heap "+new HeapLimit(choice,heap.selection()).size()+" GiB · applies on next launch");
             } catch (IOException error) { message("Could not save memory preference."); }
         });
         var user = row(label("Memory",SMALL,GOLD),memory,access,account);
@@ -92,7 +94,11 @@ public final class Launcher {
         versions.add(fresh,BorderLayout.WEST);
         versions.add(builds,BorderLayout.CENTER);
         selection.add(field("INSTANCE",band(versions,row(folder,old))));
-        panel.add(selection, BorderLayout.CENTER);
+        var settings=new JPanel(new BorderLayout(0,9));
+        settings.setOpaque(false);
+        settings.add(selection,BorderLayout.CENTER);
+        settings.add(heap,BorderLayout.SOUTH);
+        panel.add(settings,BorderLayout.CENTER);
         var foot = new JPanel(new BorderLayout(0,6));
         foot.setOpaque(false);
         progress.setBorderPainted(false);
@@ -288,7 +294,7 @@ public final class Launcher {
     private MemoryMode mode() { return (MemoryMode) memory.getSelectedItem(); }
     private Target target() {
         var t=(Target) targets.getSelectedItem();
-        return t==null ? null : t.withMemory(mode());
+        return t==null ? null : t.withMemory(mode()).withHeap(heap.selection());
     }
     private Installed selected() { return (Installed) builds.getSelectedItem(); }
     private Path origin() { return custom != null ? custom : selected() == null || selected().archived() ? null : selected().game(); }
@@ -319,6 +325,8 @@ public final class Launcher {
     }
     private void sync() {
         for (var control : controls) control.setEnabled(!busy);
+        heap.slider.setEnabled(!busy);
+        heap.reset.setEnabled(!busy);
         boolean authenticated = remote!=null && !bundled() && remote.login.signedIn();
         account.setVisible(!bundled() && Files.isRegularFile(deliveryConfig));
         access.setVisible(!bundled());

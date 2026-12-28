@@ -15,13 +15,13 @@ final class ProfileMemory {
 
     private ProfileMemory() {}
 
-    static String official(JsonObject entries, Instances.Installed source, MemoryMode next) {
+    static String official(JsonObject entries, Instances.Installed source, HeapLimit next) {
         if (source == null || !(entries.get(source.id()) instanceof JsonObject old)
                 || !source.game().toString().equals(value(old.get("gameDir")))
                 || !Target.LOADER.equals(value(old.get("lastVersionId")))) return next.official();
         String flags = value(old.get("javaArgs"));
         if (flags == null) return next.official();
-        return next.generated(flags) ? next.official() : flags;
+        return HeapLimit.generated(flags) ? next.official() : flags;
     }
 
     private static String value(JsonElement field) {
@@ -30,7 +30,7 @@ final class ProfileMemory {
     }
 
     // Do not copy unrelated Prism settings (e.g. launch hooks or account and runtime paths).
-    static String prism(Instances.Installed source, MemoryMode next) throws IOException {
+    static String prism(Instances.Installed source, HeapLimit next) throws IOException {
         if (source == null) return next.prismSettings();
         Path cfg = source.dir().resolve("instance.cfg");
         if (!Files.isRegularFile(cfg, NOFOLLOW_LINKS)) return next.prismSettings();
@@ -46,7 +46,7 @@ final class ProfileMemory {
         }
         if (values.isEmpty()) return next.prismSettings();
         String result = String.join("\n", values.values()) + "\n";
-        return MemoryMode.STANDARD.matchesPrism(result) || MemoryMode.COMPACT.matchesPrism(result)
+        return HeapLimit.managedPrism(result)!=null
                 ? next.prismSettings() : result;
     }
 }

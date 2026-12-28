@@ -61,6 +61,10 @@ file = "config/aether-server.toml"
 hash = "95be4e1cbf853032d728c78704d243e3f6aa95b7be1b431b308fd45ba767c941"
 
 [[files]]
+file = "config/aether-startup.toml"
+hash = "eeee1c645e879d919f8c2486a5b774069e3f0ea9be29aef45180f17b5d5a7843"
+
+[[files]]
 file = "config/alexscaves-general.toml"
 hash = "2a9389987ab52e96577f31de080a4a79237ec62e3ece84c478a1c7eeb2e44e95"
 
@@ -458,7 +462,7 @@ hash = "adf3a64e1c6b23cca5ab3fa9b5421ec0c41999e210c2bf0e515e6866dcb9416b"
 
 [[files]]
 file = "config/fancymenu/customization/exilecraft_title_screen.txt"
-hash = "b7140e50af244a086f4b218eeddbec6704b373f7c946d05181c31fa4fcca7b85"
+hash = "1879a1fc4ba103cadf7014cec5ea5847e45511e846430c10deac5d4eb9241abe"
 
 [[files]]
 file = "config/fancymenu/options.txt"

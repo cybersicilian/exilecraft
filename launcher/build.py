@@ -7,6 +7,7 @@ import re
 import shutil
 import subprocess
 import tempfile
+import tomllib
 import urllib.request
 import zipfile
 
@@ -35,6 +36,10 @@ def gson(temp):
 def build(temp, out, tests, https, delivery, access=None):
     classes = temp / "classes"
     classes.mkdir()
+    dh = tomllib.loads((ROOT.parent/"pack/mods/distanthorizons.pw.toml").read_text())
+    if dh["side"] != "client" or not dh["option"]["optional"] or dh["download"]["hash-format"] != "sha512":
+        raise ValueError("Check Compact exclusions before shipping a changed Distant Horizons dependency")
+    (classes/"compact-mod.json").write_text(json.dumps(dict(name=dh["filename"], sha512=dh["download"]["hash"])))
     with zipfile.ZipFile(gson(temp)) as lib:
         lib.extractall(classes, [n for n in lib.namelist() if n.startswith("com/google/gson/")])
     shutil.copy(ROOT / "LICENSE-Gson.txt", classes)

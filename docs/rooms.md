@@ -55,6 +55,28 @@ Fixtures with no block entity of their own (arrow racks, note blocks, Exile Core
 mills, moulds and baskets, Legends' notice board, toll post and disco ball) were added to `#exile_core:work_blocks`, so
 the room scan sees them.
 
+## Freezing and thawing
+
+Read the temperature on the room panel. To freeze a pool, chill a closed room with ice or a pan
+over ice. Leave air above still water and keep bright lights away. To thaw it, light campfires or
+add magma blocks. Ice and snow cool the room themselves, so a large store takes more heat.
+
+| Room temperature | Exposed material | Result | Consecutive room checks |
+| --- | --- | --- | --- |
+| 0 °C or below | Still water with room air above | Ice | 3 |
+| 0 °C or below | Water cauldron | Powder snow cauldron, same fill | 3 |
+| 26 °C or above | Loose snow | One fewer layer | 1 |
+| 26 °C or above | Powder snow or powder snow cauldron | Water, preserving cauldron fill | 2 |
+| 26 °C or above | Ice, frosted ice or snow block | Water source | 3, or 2 at 40 °C |
+| 40 °C or above | Packed ice | Ordinary ice, which can then melt | 6 |
+
+A loaded room gets one check per minute. Temperature and humidity act independently. A missed
+check or unloading the chunk interrupts a freeze or thaw. The room can change up to eight blocks
+per temperature check. Plan a basin for meltwater. Loose snow leaves no water, and open meltwater
+evaporates in ultrawarm dimensions. Blue ice stays solid. Flowing water, waterlogged blocks and
+covered pools do not freeze. A block light level of 12 or higher prevents freezing. A swimmer or
+other entity in the water keeps its space clear. Vanilla weather and light can still act independently.
+
 ## Curing timber
 
 Hang an untreated log, wood block, plank, stair or slab on a drying rack **inside a closed room

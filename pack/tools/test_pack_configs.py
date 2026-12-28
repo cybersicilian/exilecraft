@@ -29,6 +29,8 @@ PINS = [
         "An individual mod must never replace its own JAR."),
     Pin("config/CSC/config.toml", "online.UpdateInfo", False, "CSC reminders belong with pack maintenance."),
     Pin("config/codxlib.json", "updateNotifications", False, "No player-join update messages."),
+    Pin("config/aether-startup.toml", "Gui.Enables random trivia", False,
+        "Keep third-party pro tips off Exilecraft loading screens."),
     Pin("config/create_submarine-client.toml", "client.disableStartupScreens", True, "No Deep Seas update UI."),
     Pin("config/serilum/collective.json", "enableUpdateChecker.value", False, "Skip Serilum update checks."),
     Pin("config/particular-common.toml", "general.enabledEffects.updateNotice", False, "No mod changelog in chat."),

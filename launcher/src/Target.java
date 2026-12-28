@@ -11,12 +11,18 @@ import java.util.function.BooleanSupplier;
 import static exile.Release.*;
 import static java.nio.file.StandardCopyOption.*;
 
-record Target(Path root, Path profiles, BooleanSupplier busy, MemoryMode memory) {
+record Target(Path root, Path profiles, BooleanSupplier busy, MemoryMode memory, int heapGiB) {
+    Target(Path root, Path profiles, BooleanSupplier busy, MemoryMode mode) { this(root,profiles,busy,mode,0); }
+    Target withHeap(int gib) { return new Target(root,profiles,busy,memory,gib); }
+    private HeapLimit limit(Path game) {
+        var preset=memory.forGame(game);
+        return new HeapLimit(preset,preset==memory.effective()?heapGiB:0);
+    }
     private static final BooleanSupplier RUNNING = Target::running;
 
     Target(Path root, Path profiles) { this(root, profiles, RUNNING); }
     Target(Path root, Path profiles, BooleanSupplier busy) { this(root, profiles, busy, MemoryMode.AUTO); }
-    Target withMemory(MemoryMode requested) { return new Target(root, profiles, busy, requested); }
+    Target withMemory(MemoryMode requested) { return new Target(root, profiles, busy, requested,heapGiB); }
 
     static final String MC = "1.21.1", NEO = "21.1.267", LOADER = "neoforge-" + NEO;
     static final String INSTALLER_HASH = "25bbe66e82205abeccdfd23bdac61e6a8e9ff1333885f3c9f31d392a5ec97e60";
@@ -156,7 +162,7 @@ record Target(Path root, Path profiles, BooleanSupplier busy, MemoryMode memory)
                 Map.of("uid","net.neoforged","version",NEO,"important",true));
         Files.writeString(dir.resolve("mmc-pack.json"), JSON.toJson(Map.of("formatVersion",1,"components",components)));
         Files.writeString(dir.resolve("instance.cfg"), "[General]\nInstanceType=OneSix\nname=" + title +
-                "\n" + ProfileMemory.prism(source, memory.forGame(dir.resolve(".minecraft"))));
+                "\n" + ProfileMemory.prism(source, limit(dir.resolve(".minecraft"))));
     }
 
     // Only migrate the old generated name when the receipt still matches it exactly.
@@ -183,15 +189,23 @@ record Target(Path root, Path profiles, BooleanSupplier busy, MemoryMode memory)
     }
 
     Registration register(Path game, String id, String title, Instances.Installed source) throws IOException {
-        var preset = memory.forGame(game);
-        var outcome = preset == memory.effective() ? Registration.MANAGED : Registration.LEGACY;
+        var preset = limit(game);
+        if (memory.unknown() && heapGiB==0) return registerSettings(game,id,title,source,preset);
+        return CompactMod.pinned().configure(this,game,preset.mode()==MemoryMode.COMPACT,
+                ()->registerSettings(game,id,title,source,preset));
+    }
+
+    private Registration registerSettings(Path game, String id, String title, Instances.Installed source,
+                                          HeapLimit preset) throws IOException {
+        boolean unknown = memory.unknown() && heapGiB==0;
+        var outcome = preset.mode() == memory.effective() ? Registration.MANAGED : Registration.LEGACY;
         if (prism()) {
             String prior = priorName(game,id);
             Path cfg = game.getParent().resolve("instance.cfg");
             if (!Files.isRegularFile(cfg,LinkOption.NOFOLLOW_LINKS)) return Registration.CUSTOM;
             String before = Files.readString(cfg);
-            String updated = memory.unknown() ? before : preset.updatePrism(before);
-            if (memory.unknown()) outcome = Registration.UNDETECTED;
+            String updated = unknown ? before : preset.updatePrism(before);
+            if (unknown) outcome = Registration.UNDETECTED;
             else if (!preset.matchesPrism(updated)) outcome = Registration.CUSTOM;
             if (prior != null) updated = updated.replaceFirst("(?m)^name=" + java.util.regex.Pattern.quote(prior) + "$",
                     java.util.regex.Matcher.quoteReplacement("name=" + title));
@@ -219,15 +233,15 @@ record Target(Path root, Path profiles, BooleanSupplier busy, MemoryMode memory)
             String prior = priorName(game,id);
             boolean rename = prior != null && old.has("name") && prior.equals(old.get("name").getAsString());
             String flags = old.has("javaArgs") && old.get("javaArgs").isJsonPrimitive() ? old.get("javaArgs").getAsString() : "";
-            if (memory.unknown()) outcome = Registration.UNDETECTED;
-            else if (!preset.generated(flags)) outcome = Registration.CUSTOM;
-            boolean change = !memory.unknown() && preset.generated(flags) && !preset.official().equals(flags);
+            if (unknown) outcome = Registration.UNDETECTED;
+            else if (!HeapLimit.generated(flags)) outcome = Registration.CUSTOM;
+            boolean change = !unknown && HeapLimit.generated(flags) && !preset.official().equals(flags);
             if (!rename && !change) return outcome;
             if (rename) old.addProperty("name", title);
             if (change) old.addProperty("javaArgs", preset.official());
         } else {
             var flags = ProfileMemory.official(entries, source, preset);
-            if (!preset.generated(flags)) outcome = Registration.CUSTOM;
+            if (!HeapLimit.generated(flags)) outcome = Registration.CUSTOM;
             entries.add(id, JSON.toJsonTree(Map.of("type","custom","name",title,"created",Instant.now().toString(),
                     "lastVersionId",LOADER,"gameDir",game.toString(),"icon","Furnace","javaArgs",flags)));
         }

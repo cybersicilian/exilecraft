@@ -30,7 +30,7 @@ linked or oversized list is left untouched. Close the game and retry after repai
 
 ## Play
 
-1. Open Prism or the Minecraft Launcher once and sign in. For the official launcher, run Java Edition 1.21.1 once. Close Minecraft and its launcher before installing. The pack uses Java 21 with an 8 GB heap. Allow at least 16 GB of system memory and enough free disk for both versions and the worlds you copy.
+1. Open Prism or the Minecraft Launcher once and sign in. For the official launcher, run Java Edition 1.21.1 once. Close Minecraft and its launcher before installing. The pack uses Java 21 with an 8 GiB heap by default in Standard mode. Allow at least 16 GB of system memory and enough free disk for both versions and the worlds you copy.
 2. Open **Exilecraft** or run `java -jar Exilecraft.jar` on Linux. A local preview without bundled access can open an adjacent release.json. **Release…** also accepts a trusted private HTTPS release.json URL or a local .mrpack.
 3. Choose **Install Exilecraft**. The detected launcher appears in the first selector. **Locate…** accepts a custom data folder containing prismlauncher.cfg or launcher_profiles.json. Prism manages its own loader. If required, the official launcher path offers a verified NeoForge 21.1.267 client installation. Official launcher profiles are backed up before editing.
 4. **Play** opens the selected Prism instance. **Open Minecraft** opens the official launcher, where you select the named Exilecraft installation and press Play. Accounts, licensing and sign-in stay in Minecraft or Prism. Neither the CurseForge app nor a CurseForge API key is required.
@@ -54,7 +54,11 @@ On builds that include the memory selector, leave **Memory** on **Auto**. Exilec
 | 8 GB PC · Experimental | 4 GiB maximum Java heap and compact graphics | Standard |
 | Standard | 8 GiB maximum Java heap | Standard |
 
-If the reading is unavailable, Auto keeps existing settings. New profiles default to Standard. The Java heap is one part of the game's total memory use. **8 GB PC** is an experimental multiplayer setting. [Validation and limits](../docs/performance.md#multiplayer-on-an-8-gb-computer) cover the hardware check.
+Compact (including Auto on a low-memory PC) moves the pack’s verified Distant Horizons JAR out of the mods folder before launch. Standard puts it back. Both modes share the same install, worlds, terrain data and mod settings. A modified JAR or conflicting copy stops the switch and stays untouched. Use Exilecraft to switch back before starting Minecraft directly.
+
+Use **RAM · JAVA HEAP** to set the heap separately from graphics. The slider saves when you release it and applies on the next install or launch. It starts at 4 GiB and stops at 32 GiB or 2 GiB below detected whole GiB of system memory, whichever comes first. If memory detection fails, the slider stops at 8 GiB. **↺** restores the profile default in the table. Custom Java settings still take priority. Unsupported packs use the Standard default when Compact is requested.
+
+If the reading is unavailable and the slider is at its default, Auto keeps existing settings. New profiles default to Standard. The Java heap is one part of the game's total memory use. **8 GB PC** is an experimental multiplayer setting. [Validation and limits](../docs/performance.md#multiplayer-on-an-8-gb-computer) cover the hardware check.
 
 Close the game and its launcher before changing modes. Open **Exilecraft**, select the build, then choose **Open Minecraft** and select the same named installation before **Play**, or choose **Play** for Prism. You can return to **Standard** the same way. No pack download or new world is necessary.
 

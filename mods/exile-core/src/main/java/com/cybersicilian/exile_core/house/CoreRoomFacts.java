@@ -6,6 +6,7 @@ import com.cybersicilian.exile.rules.GrowRoom;
 import com.cybersicilian.exile.rules.RoomClimate;
 import com.cybersicilian.exile.rules.RoomSummary;
 import com.cybersicilian.exile.rules.Spoilage;
+import com.cybersicilian.exile.rules.ThermalExposure;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.house.RoomCard.Fact;
@@ -86,8 +87,11 @@ final class CoreRoomFacts {
             case HOT -> "minecraft:blaze_powder";
         };
         String degrees = String.format(Locale.ROOT, "%.0f", r.tempC());
-        out.add(Fact.of(icon, degrees + "°", tr("climate", Component.translatable("exile_core.ledger.warmth." + w.name().toLowerCase(Locale.ROOT)),
-                Component.translatable("exile_core.ledger.wetness." + r.wetness().name().toLowerCase(Locale.ROOT)), degrees), Tone.PLAIN));
+        var line = tr("climate", Component.translatable("exile_core.ledger.warmth." + w.name().toLowerCase(Locale.ROOT)),
+                Component.translatable("exile_core.ledger.wetness." + r.wetness().name().toLowerCase(Locale.ROOT)), degrees).copy();
+        var thermal = ThermalExposure.of(s.climate().enclosed(), r);
+        if (thermal != ThermalExposure.NONE) line.append(" ").append(tr("thermal." + thermal.name().toLowerCase(Locale.ROOT)));
+        out.add(Fact.of(icon, degrees + "°", line, Tone.PLAIN));
         if ("sauna".equals(h.type())) {
             var mode = Sauna.mode(s, r);
             String iconId = switch (mode) {

@@ -10,6 +10,7 @@ import com.cybersicilian.exile.rules.RoomSummary;
 import com.cybersicilian.exile.rules.RoomTraits;
 import com.cybersicilian.exile_core.ExileCore;
 import java.util.HashMap;
+import java.util.function.BiConsumer;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.HashSet;
@@ -86,7 +87,13 @@ public final class RoomSummaries {
 
     /** Climate-only walks skip animal queries, room grading and every mod's workshop traits. */
     public static RoomClimate.Effects climate(Level level, RoomScan.Room room, Set<BlockPos> shell) {
-        return walk(level, room, shell, null);
+        return climate(level, room, shell, null);
+    }
+
+    /** Visit each non-air cell and exposed surface once. The position is borrowed, copy it to retain it. */
+    public static RoomClimate.Effects climate(Level level, RoomScan.Room room, Set<BlockPos> shell,
+            BiConsumer<BlockPos, BlockState> visitor) {
+        return walk(level, room, shell, null, visitor);
     }
 
     private static final class Details {
@@ -130,7 +137,7 @@ public final class RoomSummaries {
             hints.merge(p.spec().roomHint(), 1, Integer::sum);
         }
         Details details = new Details(room);
-        RoomClimate.Effects effects = walk(level, room, new HashSet<>(), details);
+        RoomClimate.Effects effects = walk(level, room, new HashSet<>(), details, null);
         int light = room.interior().isEmpty() ? 0 : (int) (details.lightSum / room.interior().size());
         int animals = animals(level, room);
         if (animals > 0) details.traits.put(RoomTraits.ANIMAL, animals);
@@ -148,7 +155,8 @@ public final class RoomSummaries {
     }
 
     /** One definition of exposure for both the room panel and weathering. */
-    private static RoomClimate.Effects walk(Level level, RoomScan.Room room, Set<BlockPos> shell, Details details) {
+    private static RoomClimate.Effects walk(Level level, RoomScan.Room room, Set<BlockPos> shell, Details details,
+            BiConsumer<BlockPos, BlockState> visitor) {
         shell.clear();
         int crops = 0;
         RoomClimates.Tally climate = new RoomClimates.Tally(level);
@@ -157,6 +165,7 @@ public final class RoomSummaries {
             at.set(p.x(), p.y(), p.z());
             BlockState s = level.getBlockState(at);
             climate.interior(at, s);
+            if (visitor != null && !s.isAir()) visitor.accept(at, s);
             if (s.getBlock() instanceof CropBlock || s.is(Blocks.FARMLAND)) crops++;
             if (details != null) details.interior(level, at, s);
             for (Direction d : Direction.values()) {
@@ -164,6 +173,7 @@ public final class RoomSummaries {
                 if (!room.interior().contains(new Pos(n.getX(), n.getY(), n.getZ())) && shell.add(n)) {
                     BlockState w = level.getBlockState(n);
                     climate.shell(n, w);
+                    if (visitor != null && !w.isAir()) visitor.accept(n, w);
                     if (w.is(Blocks.FARMLAND)) crops++;
                     if (details != null) details.shell(level, n, w);
                 }
