@@ -17,11 +17,26 @@ import net.neoforged.neoforge.client.textures.SpriteContentsConstructor;
 public record CompactSprites(SpriteResourceLoader source, SpriteBudget budget) implements SpriteResourceLoader {
     @Override
     public SpriteContents loadSprite(ResourceLocation id, Resource resource) {
-        // Some packs also list menu panoramas in this atlas. The standalone skybox texture is untouched.
         String path = id.getPath();
-        if (!path.startsWith("block/") && !path.startsWith("item/") && !path.startsWith("misc/panorama/"))
-            return source.loadSprite(id, resource);
+        if (!path.startsWith("block/") && !path.startsWith("item/") && !path.startsWith("misc/panorama/")
+                && !extraAtlasCopy(id, resource)) return source.loadSprite(id, resource);
         return source.loadSprite(id, resource, this::sprite);
+    }
+
+    // Other mods add entire legacy directories to the block atlas, including UI and overlay sheets.
+    // Only reduce known object textures from the supplying mod. Never change a separate render texture.
+    private static boolean extraAtlasCopy(ResourceLocation id, Resource resource) {
+        String path = id.getPath();
+        boolean allowed = switch (id.getNamespace()) {
+            case "apotheosis" -> path.equals("blocks/basic_gem_case") || path.equals("blocks/ender_gem_case")
+                    || path.equals("blocks/gem_case") || path.equals("blocks/gem_cutting_table");
+            case "weather2" -> path.equals("blocks/wind_vane") || path.equals("blocks/te/wind_vane")
+                    || path.equals("blocks/wind_turbine") || path.equals("blocks/te/wind_turbine");
+            case "celestisynth" -> path.equals("misc/keres_carnage_0") || path.equals("misc/keres_carnage_2");
+            case "immersiveengineering" -> path.equals("misc/wiring");
+            default -> false;
+        };
+        return allowed && resource.source() != null && ("mod/" + id.getNamespace()).equals(resource.sourcePackId());
     }
 
     /** A mod supplying its own constructor can depend on the original pixel grid. */

@@ -201,6 +201,8 @@
     "punchy.MappedModelBonesMixin",
     "punchy.ToolTuningAccessor",
     "punchy.SpearChargeMixin",
+    "punchy.CompactTuningMixin",
+    "carryon.CompactRegistryNamesMixin",
     "werewolves.client.BeastCoatMixin",
     "supplementaries.client.FlagBlockTileRendererMixin"
   ],

@@ -269,6 +269,7 @@
     "perf.CompactDistanceMixin",
     "perf.CompactGeometryMixin",
     "perf.CompactShadersMixin",
+    "perf.CompactVortexMixin",
     "perf.QuietAmbientBiomeMixin",
     "paint.ModelBlockRendererPaintMixin",
     "paint.SectionCompilerPaintMixin",

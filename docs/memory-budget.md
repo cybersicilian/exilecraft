@@ -1,26 +1,67 @@
 # Memory budgets
 
 The target in [#3709](https://github.com/cybersicilian/exilecraft/issues/3709) is a computer with **8 GB total
-system RAM**, not an 8 GiB Java heap. Heap, native allocations, graphics, the operating system and other processes
-must fit together. The older measurements below used an 8 GiB heap on a larger machine; they do not establish this
-target. Multiplayer and singleplayer need separate verification. No 8 GB minimum requirement is established yet.
+system RAM**. Heap, native allocations, graphics, the operating system and other processes must fit together.
+The older tests below use an 8 GiB Java heap on larger machines. Multiplayer and singleplayer need separate
+verification. We have not established an 8 GB minimum requirement.
 
 ## 8 GB investigation status (2026-12-27)
 
-The public Nightly .5 remains unchanged. A private .5-ram8.1 client (archive SHA-256 prefix `f5b0e2aa0058`)
-was run on a 128 GiB macOS machine with a 4 GiB maximum heap. Its measured macOS physical footprint peaked at
-**7.832 GiB** during startup and had a **7.698 GiB median** over 23 title-screen samples; startup to title was
-about 247 seconds. It exited before connection, so this is neither a gameplay result nor a whole-system pass. It
-leaves too little space for the OS on an 8 GB machine. The raw phase summary is preserved at
-`/Users/iancaltabiano/Documents/Codex/2026-12-27/resu/work/first-live.txt`; the private trial is not a release.
-A heap cap on a larger machine is not a simulation of 8 GB physical RAM, unified graphics pressure, or paging.
-The target Windows Ryzen 5 3600 / RX 580 discrete-GPU configuration has not been runtime-tested here.
+**Experimental Compact reaches the server, but the 4 GiB heap is still too full for smooth play.**
+Both signed-in visits below used Exilecraft 1.1.4 build 105, Nightly `0.1.0-alpha.20261227.6`
+(managed digest `d0ee349d7cf4`), Java 21 with G1, four processors and a 4 GiB maximum heap.
+The test computer was a 128 GiB Apple M5 Max Mac. The target Windows Ryzen 5 3600 with an RX 580 and
+8 GB of system RAM still needs a hardware test.
+
+| Measurement | First visit | Fresh launch without Distant Horizons |
+|---|---:|---:|
+| Active client jars | 445 | 444 |
+| Screenshot dimensions in pixels | 3456 × 2168 | 1708 × 960 |
+| Startup to title | 197.899 s | 195.355 s |
+| Sampled startup peak, game process | 7.956 GiB | 7.930 GiB |
+| Successful connection to in-game | 111.548 s | 75.885 s |
+| Sampled connection peak, game process | 9.617 GiB | 8.541 GiB |
+| First minute median / peak, game process | 9.691 / 9.767 GiB | 8.535 / 8.550 GiB |
+| First minute median used heap, periodic | 4048.0 MiB | 4016.4 MiB |
+| First minute median used heap after full collection | 4035.8 MiB | 4011.3 MiB |
+| Full collections in first minute | 32 | 25 |
+| First minute paused for GC | 48.098 s (80.16%) | 36.433 s (60.72%) |
+
+The game process figures are macOS physical footprint at roughly one-second intervals. Heap, RSS and
+graphics allocations overlap. The first-minute windows start at ModernFix's in-game event after player
+sync, at 18:04:14.589 and 18:44:04.077 MST. They contain 55 and 58 valid process samples. JFR pause
+durations are clipped to each window. Idle time between startup and connecting is excluded. Both windows
+include menus. The second operator check confirmed unobscured terrain and HUD at 18:44:57.478.
+
+The first game ended by force quit before disconnect. The second client returned to the server list after
+1.514 seconds on its initial attempt and reached the world on retry. These were two separate Java processes.
+Both window size and the mod list changed, so the comparison cannot isolate the effect of Distant Horizons.
+Neither visit reproduced the original oversized frame. Both logged
+[NTGL projectile sync](https://github.com/cybersicilian/exilecraft/issues/3731),
+[Sable transport](https://github.com/cybersicilian/exilecraft/issues/3732) and the
+[known catwalk mapping](https://github.com/cybersicilian/exilecraft/issues/3638).
+See [#3709](https://github.com/cybersicilian/exilecraft/issues/3709) for the measurement record.
+
+### Changes awaiting an in-game comparison
+
+The next Compact client skips the optional Vortex lighting index and effects, reuses registry names during
+Carry On wildcard scans and avoids exceptions on Punchy selector misses. It compresses a large, rarely
+read Punchy export copy until first access. AzureLib avoids a second parse of built-in GeckoLib resources
+from three more mods while allowing custom pack overrides. Eleven additional object textures can use the
+existing atlas size and alpha checks. These changes apply to the client and preserve the server protocol.
+
+In isolated tests the 211-rule Carry On scan over 39,249 blockstate resource names allocated 260.31 MiB
+originally and 5.83 MiB with name reuse. The median AzureLib load retained 67.40 MiB originally and
+55.27 MiB with the extra filtering. Eleven atlas images saved 8.83 MiB decoded. These figures cover
+different types of memory and must be measured together in the running game. Check Standard, Compact,
+custom resource overrides, Punchy export, lighting, terrain, inventory and rejoining the same server.
+Preserve the Exilecraft launcher path and share the game slot with other tests.
 
 For the next controlled comparison, use the same pinned client and paired server release, account, world, view,
 render and simulation distances, and a repeatable route for both regular and candidate profiles. Record OS and
 version, CPU, GPU and VRAM, physical RAM, Java and launcher versions, release hashes and effective JVM/graphics
 settings. Sample whole-system available/committed memory, swap or pagefile use and graphics memory alongside the
-client's physical footprint and heap; record baseline, startup peak, post-collection retained heap, time to title and
+client's physical footprint and heap. Record baseline, startup peak, post-collection retained heap, time to title and
 world, GC pause counts and durations, and stalls during a timed route and interactions. Include resource loading,
 join, useful play (inventory, recipes, terrain and progression), disconnect, save and rejoin. Record failures and
 settings changes, and restore the original profile and user settings afterward. Repeat on real 8 GB hardware before
