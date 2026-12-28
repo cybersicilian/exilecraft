@@ -357,9 +357,9 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-28 13:13 MST** · `h-fae7f3` — Pre-join reports (#3709).
 - **2026-12-28 13:12 MST** · me · `h-dcd2a3` — Corrected keg temperature guidance and red wine teaching kit (#3766). **Next:** Run isolated Survival checks for hand input, dial, tankards, both wine batches and XP at low and trained Fermentation; keep #3766 open.
 - **2026-12-28 13:08 MST** · codex-mcp-client · `h-d83692` — Reused Decocraft buffers in both profiles, cutting replay allocations by 157–165 MiB with identical compressed bytes (#3709). **Next:** #3750 h-d65612 include after 3770c701d.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-28 12:49 MST** · codex-mcp-client · `h-3493f8` — Packed piston and lava flags and shared mining speed in the 88-byte state trial (#3709). **Next:** Keep the trial off until #3750 clearance for piston, ignition, mining, memory and FPS comparisons in both profiles.
 - **2026-12-28 12:46 MST** · codex-mcp-client · `h-26ba11` — Combined 10 opt-in model and rendering controls with the 85-byte Decocraft default for both profiles (#3709). **Next:** #3750 h-d65612 include this source and ten keys in the combined review.
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-28 12:45 MST** · me · `h-b3a9e3` — Made Davy low flame reachable in fresh deep stone and refresh on sky cuts (#3758). **Next:** Run DeepMineGameTest and demonstrate all three readings in a fresh survival world; keep #3758 open until verified.
 <!-- /composite:deltas -->
 
