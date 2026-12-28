@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 19:11 MST, by codex-mcp-client: Compact #3709 8785b12dd1. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 19:16 MST, by codex-mcp-client: Compact #3709 animation, reload and join tests. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -108,7 +108,7 @@ Additional [weapon and mob, boss health and Dynamic Trees status](docs/handoff/c
 
 **2026-12-27 · [Journal multiblocks](docs/multiblocks.md#plans-one-viewer-for-every-multiblock)** · Grid/cube views, private folders, icons, stars and sharing. Unbuilt (#3716).
 
-**2026-12-27 · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · [Two .6 Compact entries](docs/memory-budget.md) reached the server in separate processes. First-minute median physical footprint 9.69 and 8.54 GiB, GC stopped 80% and 61% of play. DH and window size changed together. [Memory breakdown](docs/compact-memory.md). [Archive and model fixes](docs/compact-archives.md) passed isolated checks. Rebuild exile-earlywindow and exile-core together. Verify seasonal tints, model, lighting, atlas and reload fixes in #3726. No 8 GB hardware pass.
+**2026-12-27 · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · [.6 Compact](docs/memory-budget.md) joined twice in separate processes. First minute 9.69 / 8.54 GiB, 80 / 61% GC pauses. DH and resolution varied. #3726 rebuild exile-earlywindow and exile-core. Verify [archives and models](docs/compact-archives.md), [tints](docs/compact-memory.md), lighting, atlas, reloads and animation sharing. 8 GB unverified.
 
 **2026-12-27 · [Foundry Keeper](docs/bosses/06-foundry-keeper.md)** · The Archivist requires the caller's own Act 4 or later and local night. Offline Java analysis and 264 simulated cases passed. Run FoundryGameTest on the next authorized build and check mixed-act visitors in [#3702](https://github.com/cybersicilian/exilecraft/issues/3702).
 
@@ -175,9 +175,9 @@ Further current-state details: [current state archive](docs/handoff/current-stat
 
 - Agents, M, [#3721](https://github.com/cybersicilian/exilecraft/issues/3721) — Audit clean. Exercise choices and verify full Checks on main.
 
-- Human, M, [#3709](https://github.com/cybersicilian/exilecraft/issues/3709) — Verify 8 GB Windows headroom and play after Compact fixes.
-- Agents, M, [#3731](https://github.com/cybersicilian/exilecraft/issues/3731) — Restore NTGL projectile data on dedicated login.
-- Agents, M, [#3732](https://github.com/cybersicilian/exilecraft/issues/3732) — Check Sable transport after UDP errors.
+- Human, M, [#3709](https://github.com/cybersicilian/exilecraft/issues/3709) — Verify 8 GB Windows play and headroom.
+- Agents, M, [#3731](https://github.com/cybersicilian/exilecraft/issues/3731) — Restore NTGL login data.
+- Agents, M, [#3732](https://github.com/cybersicilian/exilecraft/issues/3732) — Check Sable UDP errors.
 
 - Human, M, [#3716](https://github.com/cybersicilian/exilecraft/issues/3716) — Check machine credit, grid/cube, filing, migration, M1, offline offers and drones.
 
@@ -263,9 +263,9 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 - [#3721](https://github.com/cybersicilian/exilecraft/issues/3721) · 716553790 and gameplay fixes cleared the audit. Check interactive choices and the rest of CI.
 
-- [#3709](https://github.com/cybersicilian/exilecraft/issues/3709) · Test #3726 Compact on a matched route, check tooltips and reconnect in one process. Measure 8 GB Windows headroom.
-- [#3731](https://github.com/cybersicilian/exilecraft/issues/3731) · Verify NTGL client manager initialization and projectile sync on login and rejoin.
-- [#3732](https://github.com/cybersicilian/exilecraft/issues/3732) · Verify Sable UDP or supported fallback on Nightly and test vehicle physics.
+- [#3709](https://github.com/cybersicilian/exilecraft/issues/3709) · Match routes on #3726, check tooltips, reconnect in-process and measure 8 GB Windows play.
+- [#3731](https://github.com/cybersicilian/exilecraft/issues/3731) · Verify NTGL projectile sync on login and rejoin.
+- [#3732](https://github.com/cybersicilian/exilecraft/issues/3732) · Verify Sable UDP or fallback and vehicle physics on Nightly.
 
 - [#3716](https://github.com/cybersicilian/exilecraft/issues/3716) · Run HandProcessGameTest, GreenhouseLadderGameTest and CloningVatGameTest with Frontier. Verify all acts in Survival, including remote client and rejoin.
 
@@ -373,12 +373,11 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-27 19:16 MST** · codex-mcp-client · `h-580711` — Compact #3709 animation, reload and join tests. **Next:** Verify #3726 play, reconnect and 8 GB headroom. **Issues:** opened #3731, #3732.
 - **2026-12-27 19:11 MST** · codex-mcp-client · `h-07f008` — Compact #3709 8785b12dd1. **Next:** Rebuild earlywindow + core in #3726, verify Compact staging, play and rejoin on 8 GB.
 - **2026-12-27 19:09 MST** · codex-mcp-client · `h-452453` — Seven Exo sprite reviews. **Next:** h-1a447c checks the final .7 archive.
 - **2026-12-27 19:04 MST** · codex-mcp-client · `h-8183b2` — Deployed public /world and isolated upload endpoint. **Next:** After World.command login, from Documents/Codex/2026-12-27/let-3 run python3 -B work/world/install.py after checking the active host. **Issues:** opened #3734.
 - **2026-12-27 19:04 MST** · codex-mcp-client · `h-1cf2ce` — Installed and verified Seattle MOTD and launcher E on disk, backup retained (#3735). **Next:** Check public Java status after quiet restart. **Issues:** opened #3735.
-- **2026-12-27 19:04 MST** · codex-mcp-client · `h-45cb1b` — Randomized heirloom art #3726. **Next:** Check direct and inherited art in .7 on rejoin, carved and animated gear.
-- **2026-12-27 19:03 MST** · codex-mcp-client · `h-a332b1` — Grid/cube switch and private blueprint folders, icons and stars (#3716). **Next:** Run PlanGameTest and verify rotation, filing, rejoin and sharing.
 <!-- /composite:deltas -->
 
 Earlier 27 December entries are in [the dated archive](docs/handoff/deltas-2026-12-27.md). Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.

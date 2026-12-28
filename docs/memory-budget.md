@@ -57,6 +57,29 @@ different types of memory and must be measured together in the running game. Che
 custom resource overrides, Punchy export, lighting, terrain, inventory and rejoining the same server.
 Preserve the Exilecraft launcher path and share the game slot with other tests.
 
+GeckoLib 4.9.5 now shares identical constant, linear keys within each bundled Exile Core and Frontier
+animation file in Compact. A per-file table compares the exact duration bits and canonical endpoint objects.
+The cache disappears after each bake. Scripted values, easing curves, events, other mods and custom resource
+packs keep their original data. Recheck the pinned version and all readers of easing arguments on upgrades.
+
+In three paired Java 21 runs with the same 136 files, median retained heap for this load fell from 69.45 to
+36.62 MiB. The extra work increased total allocation during loading by about 25 MiB. The measured animations
+kept all 1,086,003 key positions, durations and values. Sharing reduced distinct key objects to 382,571.
+A custom pack control kept every original object. Verify animated mobs, item poses and resource reloads
+in the combined build. See also the [archive and model checks](compact-archives.md).
+
+Run `tools/perf/CheckCompactAnimationKeys.java` with Java 21 and assertions enabled. Set `CP` to the
+client's GeckoLib 4.9.5 JAR and the NeoForge development classpath, including FastUtil.
+From the repository root, use a fresh disposable output directory.
+
+```sh
+out="$(mktemp -d)"
+javac -proc:none --release 21 -cp "$CP" -d "$out" \
+  mods/exile-core/src/main/java/com/cybersicilian/exile_core/client/optional/CompactAnimationKeys.java \
+  tools/perf/CheckCompactAnimationKeys.java
+java -ea -cp "$out:$CP" CheckCompactAnimationKeys
+```
+
 For the next controlled comparison, use the same pinned client and paired server release, account, world, view,
 render and simulation distances, and a repeatable route for both regular and candidate profiles. Record OS and
 version, CPU, GPU and VRAM, physical RAM, Java and launcher versions, release hashes and effective JVM/graphics
@@ -298,8 +321,8 @@ What else holds memory, and where it is tracked:
 
 ## For players
 
-The currently shipped launcher configures an 8192 MiB maximum heap. That allocation requires additional system
-memory for native allocations, graphics and the operating system; it is **not suitable evidence of support for an
-8 GB computer**. A smaller heap alone has not yet passed the launch, play and rejoin checks above. A .mrpack carries
-no memory setting. Keep existing user settings and saves when testing any candidate, and use the launcher's default
-Java 21 flags unless a controlled experiment records a change. Hosting adds an integrated server workload.
+Exilecraft launcher 1.1.4 defaults to Auto. It selects experimental Compact on systems reporting at most
+8192 MiB of physical memory and Standard on larger machines. The default maximum heaps are 4096 MiB
+and 8192 MiB respectively. Check the actual profile for existing overrides. Compact still needs the play
+and rejoin checks above on an 8 GB machine. A .mrpack carries no memory setting. Preserve player settings
+and saves when testing. Hosting adds an integrated server workload.

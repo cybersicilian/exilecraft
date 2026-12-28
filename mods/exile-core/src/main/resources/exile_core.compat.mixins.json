@@ -203,6 +203,7 @@
     "punchy.SpearChargeMixin",
     "punchy.CompactTuningMixin",
     "carryon.CompactRegistryNamesMixin",
+    "geckolib.CompactAnimationMixin",
     "decocraft.CompactTextureSourceMixin",
     "werewolves.client.BeastCoatMixin",
     "supplementaries.client.FlagBlockTileRendererMixin"

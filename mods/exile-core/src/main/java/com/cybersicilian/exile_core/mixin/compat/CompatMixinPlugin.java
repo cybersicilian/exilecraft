@@ -18,6 +18,7 @@ import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
  * shader packs, docs/sky.md; {@code perception} Perception and {@code monsterexpansion} Monster Expansion: Bravery; {@code quark} Quark: its Extract keeps out of locked rows; {@code sereneseasons} Serene Seasons and {@code dynamictrees} Dynamic
  * Trees' reading of it: local seasons, #1786; {@code jei} JEI: its start held off the join, #3009; {@code chiselsandbits}
  * Chisels & Bits: canonical reflection signatures, #3076; {@code accessories} Accessories: dyed model-drawn pieces, #3181; {@code draconicevolution} Draconic Evolution and {@code avaritia} Re:Avaritia: their machines by hand, design-calls-endgame-1211.md § 5; {@code punchy} Punchy!: its reload parses only mapped models, #3079;
+ * {@code geckolib} GeckoLib: share immutable linear animation keys in Compact, #3709;
  * {@code carryon} Carry On: reuse registry key names across wildcard rules in Compact, #3709; {@code werewolves} Werewolves: its forms on each species, #3059; {@code supplementaries} Supplementaries: flags in the wind). Without this, a missing target class is a
  * load error. {@link #postApply} feeds {@link com.cybersicilian.exile_core.compat.MixinAudit}, which reports the
  * {@code require = 0} injectors that found nothing.
@@ -65,6 +66,7 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
     private static final String DRACONIC = "com.cybersicilian.exile_core.mixin.compat.draconicevolution.";
     private static final String AVARITIA = "com.cybersicilian.exile_core.mixin.compat.avaritia.";
     private static final String CARRY_ON = "com.cybersicilian.exile_core.mixin.compat.carryon.";
+    private static final String GECKOLIB = "com.cybersicilian.exile_core.mixin.compat.geckolib.";
     private static final String PUNCHY = "com.cybersicilian.exile_core.mixin.compat.punchy.";
     private static final String SUPPLEMENTARIES = "com.cybersicilian.exile_core.mixin.compat.supplementaries.";
     private static final String WEREWOLVES = "com.cybersicilian.exile_core.mixin.compat.werewolves.";
@@ -115,13 +117,11 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.equals(DRACONIC + "client.CrystalPonderMixin")) return loaded("draconicevolution") && loaded("ponder");
         if (mixinClassName.startsWith(DRACONIC)) return loaded("draconicevolution");
         if (mixinClassName.startsWith(AVARITIA)) return loaded("avaritia");
-        if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.decocraft.CompactTextureSourceMixin")) {
-            if (!Boolean.getBoolean("exilecraft.compact")) return false;
-            var file = LoadingModList.get().getModFileById("decocraft");
-            return file != null && file.getMods().stream().anyMatch(mod ->
-                    "decocraft".equals(mod.getModId()) && "3.0.11".equals(mod.getVersion().toString()));
-        }
-        // Decide before linking client classes. Leave both mods' reload paths untouched in Standard.
+        // Decide before linking client classes. Recheck the pinned bakes and their consumers on upgrades.
+        if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.decocraft.CompactTextureSourceMixin"))
+            return Boolean.getBoolean("exilecraft.compact") && loaded("decocraft", "3.0.11");
+        if (mixinClassName.equals(GECKOLIB + "CompactAnimationMixin"))
+            return Boolean.getBoolean("exilecraft.compact") && loaded("geckolib", "4.9.5");
         if (mixinClassName.equals(CARRY_ON + "CompactRegistryNamesMixin"))
             return Boolean.getBoolean("exilecraft.compact") && loaded("carryon");
         if (mixinClassName.equals(PUNCHY + "CompactTuningMixin"))
@@ -130,6 +130,12 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.startsWith(SUPPLEMENTARIES)) return loaded("supplementaries");
         if (mixinClassName.startsWith(WEREWOLVES)) return loaded("werewolves");
         return true;
+    }
+
+    private static boolean loaded(String modId, String version) {
+        var file = LoadingModList.get().getModFileById(modId);
+        return file != null && file.getMods().stream().anyMatch(mod ->
+                modId.equals(mod.getModId()) && version.equals(mod.getVersion().toString()));
     }
 
     private static boolean loaded(String modId) {
