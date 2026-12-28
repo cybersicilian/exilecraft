@@ -139,7 +139,12 @@ public final class ExileBody {
 
     /** Sets a sickness in at once (for example food poisoning from a spoiled meal). Returns false if already sick. */
     public static boolean sicken(ServerPlayer player, Sickness sickness) {
-        double scale = com.cybersicilian.exile_core.character.Characters.sicknessScale(player, sickness);
+        return sicken(player, sickness, 0);
+    }
+
+    /** A source can impose a minimum duration even on a body immune to ordinary food poisoning. */
+    public static boolean sicken(ServerPlayer player, Sickness sickness, double minimum) {
+        double scale = Math.max(minimum, com.cybersicilian.exile_core.character.Characters.sicknessScale(player, sickness));
         boolean set = data(player).sicknesses.sicken(sickness, cfg(), scale);
         if (set) feel(player, true);
         return set;
@@ -260,16 +265,21 @@ public final class ExileBody {
         return restored;
     }
 
-    /** Whether no care mends this body, only its own nature ({@link #knit}). */
+    /** Whether no care mends this body, only a kill ({@link #restore}). */
     private static boolean unmendable(ServerPlayer p) {
         return com.cybersicilian.exile_core.character.Characters.has(p, com.cybersicilian.exile_core.character.CharacterVerbs.UNMENDABLE);
     }
 
-    /** True while {@link #knit} heals, so what refuses other heals lets this one by. Server thread only. */
+    /** True while {@link #restore} heals, so what refuses other heals lets this one by. Server thread only. */
     public static boolean knitting() { return knitting; }
 
     /** Closes wounds by the body's own nature: the most hurt parts first (or the hearts). Returns the health restored. */
     public static double knit(ServerPlayer player, float amount) {
+        return unmendable(player) ? 0 : restore(player, amount);
+    }
+
+    /** Bypasses the healing restriction. Only for kill-earned health and explicit trial resets. */
+    public static double restore(ServerPlayer player, float amount) {
         BodyHealth body = backend.read(player);
         knitting = true;
         try {

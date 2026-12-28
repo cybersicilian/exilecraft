@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.character;
 
+import com.cybersicilian.exile.rules.character.TraitBalance;
 import com.cybersicilian.exile_core.body.ExileBody;
 import com.cybersicilian.exile_core.compat.resonance.ResonancePool;
 import com.cybersicilian.exile_core.cue.Cue;
@@ -141,16 +142,13 @@ public final class BoonVerbs {
     /** You rise within 32 blocks of where you died, and no bed or anchor takes your spawn. */
     static final String SHALLOW_GRAVE = "shallow_grave";
 
-    private static final String WARD = "ward_of_faith", HARD_HEAD = "hard_headed", FROST_BEARD = "frost_beard";
+    static final String WARD = "ward_of_faith";
+    private static final String HARD_HEAD = "hard_headed", FROST_BEARD = "frost_beard";
     static final int RALLY_EVERY = 20 * 60, CATCH_EVERY = 40, STAND_TICKS = 20 * 6, STAGGER_TICKS = 30, STAGGER_EVERY = 20 * 4;
     static final double RALLY_RANGE = 12, GRUDGE_RANGE = 32, MAGPIE_RANGE = 5, SLEEP_WATCH = 16;
     /** How far from the death a shallow grave may be; looked for from {@link #GRAVE_AWAY} out first, then nearer. */
     static final int GRAVE_REACH = 32, GRAVE_AWAY = 6, GRAVE_DEPTH = 24;
-    static final float FIST_HARM = 3f, STAND_LEFT = 6f, FIRE_SECONDS = 4f;
-    /** How much of a fall passes to what it lands on, over the fall's own harm. */
-    static final float LANDING_EXTRA = 2f;
-    /** Foes see someone stock still from this share of as far. */
-    static final double STILL_SEEN = 0.1;
+    static final float STAND_LEFT = 6f, FIRE_SECONDS = 4f;
     private static final List<Holder<MobEffect>> SHAKES = List.of(MobEffects.CONFUSION, MobEffects.BLINDNESS, MobEffects.DARKNESS);
     private static final String GRUDGE_TAG = "exile_core:grudge", STAND_TAG = "exile_core:last_stand", GRIP_TAG = "exile_core:death_grip",
             HOME_TAG = "exile_core:went_home", GRAVE_TAG = "exile_core:shallow_grave";
@@ -339,48 +337,51 @@ public final class BoonVerbs {
                 return;
             }
         }
-        if (bareBlow(src) instanceof ServerPlayer) e.setAmount(e.getAmount() + FIST_HARM);
     }
 
-    /** Who struck this blow with a bare hand and the boon for it, or null. */
-    private static Player bareBlow(DamageSource src) {
-        return src.getDirectEntity() instanceof ServerPlayer p && src.getEntity() == p && src.is(DamageTypes.PLAYER_ATTACK)
-                && p.getMainHandItem().isEmpty() && has(p, BAREHANDED) ? p : null;
+    static boolean bare(ServerPlayer p) {
+        return p.getMainHandItem().isEmpty() && has(p, BAREHANDED);
     }
 
     @SubscribeEvent
     public void onHit(LivingDamageEvent.Post e) {
         if (e.getNewDamage() <= 0 || !e.getEntity().isAlive()) return;
-        DamageSource src = e.getSource();
+        ServerPlayer p = StrikeVerbs.swing(e.getSource());
         LivingEntity struck = e.getEntity();
-        Player boxer = bareBlow(src);
-        if (boxer != null && !struck.getType().is(Tags.EntityTypes.BOSSES) && StrikeVerbs.ready(boxer, BAREHANDED)) {
-            StrikeVerbs.spend(boxer, BAREHANDED, STAGGER_EVERY);
+        if (p == null || p == struck) return;
+        if (bare(p) && !struck.getType().is(Tags.EntityTypes.BOSSES) && StrikeVerbs.ready(p, BAREHANDED)) {
+            StrikeVerbs.spend(p, BAREHANDED, STAGGER_EVERY);
             struck.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, STAGGER_TICKS, 2));
             struck.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, STAGGER_TICKS, 0));
         }
-        if (src.getDirectEntity() instanceof ServerPlayer p && src.is(DamageTypes.PLAYER_ATTACK) && p.fallDistance > 0 && !p.onGround()
+        if (p.fallDistance > 0 && !p.onGround()
                 && has(p, HARD_HEAD) && struck instanceof Mob mob && mob instanceof Enemy && !p.isAlliedTo(mob)
                 && !mob.getType().is(Tags.EntityTypes.BOSSES) && StrikeVerbs.ready(p, HARD_HEAD)) {
             StrikeVerbs.spend(p, HARD_HEAD, 20 * 10);
             mob.knockback(1.2, p.getX() - mob.getX(), p.getZ() - mob.getZ());
             Cue.burst(p.serverLevel(), mob.position(), SoundEvents.GOAT_RAM_IMPACT, 0.7f, 1f, ParticleTypes.CRIT, 6);
         }
-        if (src.getDirectEntity() instanceof ServerPlayer p && src.is(DamageTypes.PLAYER_ATTACK) && p.isCrouching()
+        if (p.isCrouching()
                 && p.getMainHandItem().isEmpty() && has(p, FLINT_FINGERS) && struck instanceof Enemy
                 && !struck.fireImmune() && !struck.isInWaterRainOrBubble() && StrikeVerbs.ready(p, FLINT_FINGERS)) {
             StrikeVerbs.spend(p, FLINT_FINGERS, 20 * 8);
             struck.igniteForSeconds(3);
             Cue.burst(p.serverLevel(), struck.position(), SoundEvents.FLINTANDSTEEL_USE, 0.7f, 1f, ParticleTypes.FLAME, 5);
         }
-        if (src.getDirectEntity() instanceof ServerPlayer p && p != struck && p.isOnFire() && has(p, FIRE_BLOODED)) struck.igniteForSeconds(FIRE_SECONDS);
+        if (p.isOnFire() && has(p, FIRE_BLOODED) && !struck.fireImmune() && !struck.isInWaterRainOrBubble()
+                && StrikeVerbs.ready(p, FIRE_BLOODED)) {
+            StrikeVerbs.spend(p, FIRE_BLOODED, 20 * 6);
+            struck.igniteForSeconds(FIRE_SECONDS);
+        }
     }
 
-    @SubscribeEvent
+    // Resolve protection (including Dismount Roll) before transferring any harm.
+    @SubscribeEvent(priority = EventPriority.LOWEST)
     public void onFall(LivingFallEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || !has(p, HARD_LANDING)) return;
         float harm = (e.getDistance() - (float) p.getAttributeValue(Attributes.SAFE_FALL_DISTANCE)) * e.getDamageMultiplier();
-        if (harm <= 0) return;
+        float impact = TraitBalance.landing(harm);
+        if (impact <= 0) return;
         LivingEntity under = null;
         for (LivingEntity l : p.serverLevel().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(0.5, 0.8, 0.5),
                 l -> l != p && l.isAlive() && !l.isAlliedTo(p) && !(l instanceof Player o && !p.canHarmPlayer(o)))) {
@@ -388,7 +389,7 @@ public final class BoonVerbs {
         }
         if (under == null) return;
         e.setDamageMultiplier(e.getDamageMultiplier() / 2);
-        under.hurt(p.damageSources().playerAttack(p), harm + LANDING_EXTRA);
+        under.hurt(new StrikeVerbs.Technique(p), impact);
         Cue.burst(p.serverLevel(), p.position(), SoundEvents.PLAYER_ATTACK_CRIT, 1f, 0.7f, ParticleTypes.CRIT, 12);
     }
 
@@ -440,8 +441,9 @@ public final class BoonVerbs {
         return true;
     }
 
-    @SubscribeEvent
+    @SubscribeEvent(priority = EventPriority.LOWEST)
     public void onKill(LivingDeathEvent e) {
+        if (e.isCanceled()) return;
         if (!(e.getSource().getEntity() instanceof ServerPlayer p) || p == e.getEntity()) return;
         if (!(e.getEntity() instanceof Enemy) && !(e.getEntity() instanceof Player)) return;
         if (STANDING.remove(p.getUUID()) != null) {

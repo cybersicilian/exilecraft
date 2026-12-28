@@ -10,6 +10,27 @@ Record the build, the action the player changed and whether they could tell why.
 that never influences the choice of route, gear, timing, target or supplies still needs attention.
 See [creation rules](characters.md#boons-and-flaws) for costs, saves and slot limits.
 
+## Combinations
+
+Use the same world and repeat each test with just one effect removed. Measure damage before armour
+or other gear modifiers. Recreate the combination with the class grant and the optional pick
+where both routes exist. Include a save and reload halfway through the recovery trials.
+
+| Pairing | What to compare |
+|---|---|
+| Kobold or Deep One, Silver Tongue, Notorious | Before Fair Speech, compare −20 base, −10 with speech alone, −40 with the flaw alone and −30 together. |
+| Pipkin, Iron Stomach | Compare a spoiled plant meal, cooked fish and meat. Only the latter two cause half-duration sickness. |
+| Revenari Layabout | At zero reserve, try rest, a dance and an allied heal. Kill a 20 HP mob and rest while wounded. Expect 4 HP now and at most 2 HP later. A cancelled death earns nothing. |
+| Grendeli Layabout with two Umvuthana | Stagger the dances. Count at most 1 HP per two seconds and one dance per six seconds. Repeat alone and hungry. |
+| Opossari, Stock Still, Quick Draw | At half health, hide and shoot or strike. Normal mobs can target you for six seconds after each hit. Bosses ignore Play Dead. |
+| Kobold, Heavy-footed, Stock Still | Compare sight range moving and crouched still with a neutral control. Check the Caprini version too. |
+| Piglin Pit fighter with Quick Draw | Gore an unaware mob empty-handed. Expect 4 damage and no stagger. A fresh 1-damage ambush punch deals 5, then 4. Repeat on an Illager and watch for execution chains. |
+| Threadwalker, Dismount Roll, Barehanded | Land on a foe inside and outside the roll window. Blocked falls deal zero. A long fall caps the attack at 12 HP and still halves the jumper's damage. |
+| Ignari, Fire-Blooded, Old wound | Hit two targets while burning. Only one ignites in six seconds. Compare speed in rain with and without the limp. Repeat the limp test as a Draconi in snow. |
+| Kristari or Ifriti Penitent | An 8 HP magic hit costs a Kristari 3 HP before gear. The Ifriti still pays 2 HP to refill Resonance. |
+| Sickly, Iron Stomach or Weak lungs, Stingproof | Treat an open wound or time stamina recovery. Infection and the doubled recovery delay still matter. |
+| Formici, Threadwalker | Riding a moving boat still weakens you. Compare a Pit fighter's substitute for Old wound and verify it cannot be bought twice. |
+
 ## Boons
 
 | Choice | ID | Trial |

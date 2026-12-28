@@ -13,7 +13,7 @@
       "id": "smallfolk", "name": "Pipkin", "culture": "settler",
       "text": "People half a settler's height.",
       "verb": "Small", "verb_text": "Half height: fit through one-block gaps, at a full-sized run.",
-      "price": "Grazer", "price_text": "Meat and fish make you sick.",
+      "price": "Grazer", "price_text": "Meat and fish make you sick, even with Iron Stomach.",
       "recommended": ["footpad", "cartographer", "woodsman", "drifter", "burglar", "gourmand"],
       "effects": {"verbs": ["grazer"], "attributes": [
         {"attribute": "minecraft:generic.scale", "amount": -0.5, "operation": "add_value"}]}
@@ -120,7 +120,7 @@
     {
       "id": "umvuthana", "name": "Umvuthana", "culture": "settler", "kin": "exile_legends:umvuthana",
       "text": "One of the masked sun-grove tribes.",
-      "verb": "Kin of the Grove", "verb_text": "Umvuthana leave you be unless struck, their healers like you, and your gifts count double. Crouch still in open daylight to heal players within 6 blocks every 6 seconds, after 5 seconds unhurt.",
+      "verb": "Kin of the Grove", "verb_text": "Umvuthana leave you be unless struck, their healers like you, and your gifts count double. Crouch still in open daylight to heal players within 6 blocks after 5 seconds unhurt. Each can benefit once per 6 seconds.",
       "price": "Masked stranger", "price_text": "Townsfolk start wary of you.",
       "regard": {"townsfolk": -30},
       "recommended": ["pit_fighter", "woodsman", "chorister", "ember_acolyte"],
@@ -242,7 +242,7 @@
     {
       "id": "gravewoken", "name": "Revenari", "culture": "hollowed",
       "text": "People who died in the Fall and rose again.",
-      "verb": "Fed by death", "verb_text": "Each kill mends your wounds.",
+      "verb": "Fed by death", "verb_text": "Kills mend your wounds. With Idle Mending, save half as much again for rest, up to 1½ hearts.",
       "price": "Unmendable", "price_text": "No medicine, brew or spell heals you.",
       "recommended": ["pit_fighter", "cloistered", "sexton", "potholer", "blood_oathed", "penitent", "gravecheat"],
       "effects": {"verbs": ["fed_by_death", "unmendable"]}
@@ -250,7 +250,7 @@
     {
       "id": "smokeborn", "name": "Ifriti", "culture": "starwatch",
       "text": "People of smoke around an ember.",
-      "verb": "Blood-fire", "verb_text": "Below a quarter Resonance, your hearts burn into it, down to half health.",
+      "verb": "Blood-fire", "verb_text": "Below a quarter Resonance, burn a heart to refill it, down to half health. Ward of Faith cannot reduce the cost.",
       "price": "Guttering", "price_text": "Your Resonance never refills by itself.",
       "recommended": ["hedge_mage", "stormcaller", "ember_acolyte", "threadwalker"],
       "effects": {"verbs": ["blood_fire"], "attributes": [{"attribute": "irons_spellbooks:mana_regen", "amount": -1, "operation": "add_multiplied_total"}]}
@@ -327,7 +327,7 @@
       "id": "capran", "name": "Caprini", "culture": "settler",
       "text": "Goat people of the high crags.",
       "verb": "Sure-hoofed", "verb_text": "You walk straight up one-block steps and land safely from 6 blocks.",
-      "price": "Bleater", "price_text": "Foes notice you from half again as far.",
+      "price": "Bleater", "price_text": "Foes notice you from 50% farther away. Stock Still only halves their range.",
       "recommended": ["stuntman", "caravan_guard", "woodsman", "potholer", "cartographer"],
       "effects": {"verbs": ["heavy_footed"], "attributes": [
         {"attribute": "minecraft:generic.safe_fall_distance", "amount": 3, "operation": "add_value"},
@@ -352,7 +352,7 @@
     {
       "id": "possumkin", "name": "Opossari", "culture": "settler",
       "text": "Possum people of the hedgerows.",
-      "verb": "Play dead", "verb_text": "Crouch still under half health and foes lose sight of you.",
+      "verb": "Play dead", "verb_text": "Crouch still at half health or less to lose non-boss foes. Dealing damage reveals you for 6 seconds.",
       "price": "Skittish", "price_text": "Hits of 3 hearts or more knock your held item loose or cost a roll of stamina if empty-handed. Once every 10 seconds.",
       "recommended": ["con_artist", "layabout", "footpad", "burglar", "gravecheat"],
       "effects": {"verbs": ["play_dead", "butterfingers"]}

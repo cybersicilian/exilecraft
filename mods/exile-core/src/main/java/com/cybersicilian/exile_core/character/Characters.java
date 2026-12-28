@@ -7,6 +7,7 @@ import com.cybersicilian.exile.rules.character.Effects;
 import com.cybersicilian.exile.rules.character.Flaw;
 import com.cybersicilian.exile.rules.character.Roster;
 import com.cybersicilian.exile.rules.character.Species;
+import com.cybersicilian.exile.rules.character.TraitBalance;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.skills.SkillTable;
@@ -152,8 +153,10 @@ public final class Characters {
         Species s = server == null ? null : species(server, character);
         ServerPlayer awake = server == null ? null : awake(server, character);
         int regard = s == null ? 0 : s.regard(people);
-        if (people.equals(Species.TOWNSFOLK) && awake != null && has(awake, FlawVerbs.NOTORIOUS)) regard -= FlawVerbs.NOTORIETY;
-        if (people.equals(Species.TOWNSFOLK) && awake != null && has(awake, OddVerbs.SILVER_TONGUE)) regard += OddVerbs.SILVER;
+        if (people.equals(Species.TOWNSFOLK) && awake != null) {
+            regard = TraitBalance.townStanding(regard, has(awake, OddVerbs.SILVER_TONGUE),
+                    has(awake, FlawVerbs.NOTORIOUS));
+        }
         // a linguist who speaks their tongue well is half forgiven for the rest (docs/languages.md, Fair Speech)
         return regard < 0 && com.cybersicilian.exile_core.tongue.Hearing.speaksFair(awake, people) ? regard / 2 : regard;
     }
@@ -269,9 +272,13 @@ public final class Characters {
             return;
         }
         DamageSource src = e.getSource();
+        if (src instanceof CharacterVerbs.BloodCost) return;
         double scale = effects(p).damageScale(
                 id -> src.is(ResourceKey.create(Registries.DAMAGE_TYPE, ResourceLocation.parse(id))),
                 tag -> src.is(TagKey.create(Registries.DAMAGE_TYPE, ResourceLocation.parse(tag))));
+        if (scale < 1 && has(p, BoonVerbs.WARD) && StrikeVerbs.magic(src)) {
+            scale = TraitBalance.wardScale(scale, has(p, CharacterVerbs.DRINKS_MAGIC));
+        }
         if (scale == 1) return;
         if (scale <= 0) e.setCanceled(true);
         else e.setAmount((float) (e.getAmount() * scale));

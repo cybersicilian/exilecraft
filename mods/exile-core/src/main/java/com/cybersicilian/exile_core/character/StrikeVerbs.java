@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.character;
 
+import com.cybersicilian.exile.rules.character.TraitBalance;
 import static com.cybersicilian.exile_core.character.CharacterVerbs.BREATH;
 import static com.cybersicilian.exile_core.character.CharacterVerbs.COILS;
 import static com.cybersicilian.exile_core.character.CharacterVerbs.DRINKS_MAGIC;
@@ -103,12 +104,16 @@ final class StrikeVerbs {
         Cue.burst(p.serverLevel(), p.position().add(0, 1, 0), SoundEvents.SHIELD_BLOCK, 0.8f, 0.7f, ParticleTypes.CRIT, 8);
     }
 
+    static boolean magic(DamageSource src) {
+        return src.is(SkillEffects.SPELLS) || src.is(Tags.DamageTypes.IS_MAGIC);
+    }
+
     /** After armour and the levers have had their say: half of what magic would do is drunk instead. */
     @SubscribeEvent(priority = EventPriority.LOW)
     public void onMagic(LivingIncomingDamageEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || !Characters.has(p, DRINKS_MAGIC)) return;
         DamageSource src = e.getSource();
-        if (!src.is(SkillEffects.SPELLS) && !src.is(Tags.DamageTypes.IS_MAGIC)) return;
+        if (!magic(src)) return;
         float drunk = e.getAmount() / 2;
         if (drunk <= 0) return;
         e.setAmount(e.getAmount() - drunk);
@@ -125,7 +130,7 @@ final class StrikeVerbs {
             spend(p, HORNS, HORN_EVERY);
             butt(p, striker);
         }
-        if (striker instanceof ServerPlayer p && Characters.has(p, COILS) && ready(p, COILS)
+        if (striker instanceof ServerPlayer p && swing(src) == p && Characters.has(p, COILS) && ready(p, COILS)
                 && e.getEntity().isAlive() && !e.getEntity().getType().is(Tags.EntityTypes.BOSSES)) {
             spend(p, COILS, COIL_EVERY);
             e.getEntity().addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, COIL_TICKS, COIL_HOLD), p);
@@ -143,10 +148,27 @@ final class StrikeVerbs {
     @SubscribeEvent
     public void onSeen(LivingEvent.LivingVisibilityEvent e) {
         if (!(e.getEntity() instanceof Player p)) return;
-        if (Characters.has(p, UNNOTICED)) e.modifyVisibility(0.7);
-        if (Characters.has(p, FlawVerbs.HEAVY_FOOTED)) e.modifyVisibility(FlawVerbs.HEAVY_SEEN);
+        e.modifyVisibility(TraitBalance.visibility(Characters.has(p, UNNOTICED), Characters.has(p, FlawVerbs.HEAVY_FOOTED),
+                Characters.has(p, BoonVerbs.STOCK_STILL) && concealed(p)));
         if (PeopleVerbs.lit(p)) e.modifyVisibility(PeopleVerbs.LIT_SEEN);
-        if (Characters.has(p, BoonVerbs.STOCK_STILL) && CharacterVerbs.still(p)) e.modifyVisibility(BoonVerbs.STILL_SEEN);
+    }
+
+    static void reveal(Player p) {
+        spend(p, "revealed", 20 * 6);
+    }
+
+    static boolean concealed(Player p) {
+        return CharacterVerbs.still(p) && ready(p, "revealed");
+    }
+
+    /** Player credit and vanilla damage tags without treating a gore, execution or landing as a swing. */
+    static final class Technique extends DamageSource {
+        Technique(ServerPlayer p) { super(p.damageSources().playerAttack(p).typeHolder(), p); }
+    }
+
+    static ServerPlayer swing(DamageSource src) {
+        return !(src instanceof Technique) && src.is(DamageTypes.PLAYER_ATTACK)
+                && src.getDirectEntity() instanceof ServerPlayer p && src.getEntity() == p ? p : null;
     }
 
     // ---- breath ----------------------------------------------------------------------------------------------------

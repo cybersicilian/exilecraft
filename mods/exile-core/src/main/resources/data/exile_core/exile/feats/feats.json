@@ -3,7 +3,7 @@
     {
       "id": "iron_stomach",
       "name": "Iron Stomach",
-      "text": "Raw meat and turned food never make you sick."
+      "text": "Ignore food poisoning and hunger from meals. Meat and fish still sicken Pipkin for half the usual time."
     },
     {
       "id": "night_eyes",
@@ -88,12 +88,12 @@
     {
       "id": "hard_landing",
       "name": "Hard Landing",
-      "text": "Land on a foe and it takes your fall's damage. You take half."
+      "text": "Land on a foe during a harmful fall. You take half damage. They take the full hit plus 1 heart, up to 6 hearts."
     },
     {
       "id": "stock_still",
       "name": "Stock Still",
-      "text": "Crouch still, and foes notice you from a tenth as far."
+      "text": "Crouch still to cut detection range to a tenth, or half if Heavy-footed. Dealing damage reveals you for 6 seconds."
     },
     {
       "id": "beast_friend",
@@ -133,7 +133,7 @@
     {
       "id": "fire_blooded",
       "name": "Fire-Blooded",
-      "text": "Fire hurts you half as much, and while you burn, what you strike burns."
+      "text": "Fire hurts half as much. While burning, a melee hit lights a foe for 4 seconds, once every 6 seconds."
     },
     {
       "id": "arrow_catcher",
@@ -158,12 +158,12 @@
     {
       "id": "silver_tongue",
       "name": "Silver Tongue",
-      "text": "Townsfolk start 20 points warmer. Crouch holding paper or a book and quill to spot them within 24 blocks."
+      "text": "Gain 20 town standing, capped at half a kin penalty. If Notorious, lose 10 instead. Crouch with paper or a book and quill to spot townsfolk within 24 blocks."
     },
     {
       "id": "quick_draw",
       "name": "Quick Draw",
-      "text": "Once every 6 seconds, deal double melee damage to a non-boss foe that isn't targeting you."
+      "text": "Every 6 seconds, double a swing against a non-boss mob targeting someone else or nobody. Add fist bonuses afterward."
     },
     {
       "id": "hard_headed",
@@ -178,12 +178,12 @@
     {
       "id": "idle_mending",
       "name": "Idle Mending",
-      "text": "Stand still and take no damage for 10 seconds to start healing."
+      "text": "Stand still and unhurt for 10 seconds to heal half a heart every 2 seconds. Grendeli need food. Revenari spend healing saved from kills."
     },
     {
       "id": "terrier",
       "name": "Terrier",
-      "text": "Crouch to spot vermin through walls within 12 blocks. A melee hit kills silverfish, endermites, rats and cave spiders."
+      "text": "Crouch to spot vermin within 12 blocks through walls. One swing kills wild silverfish, endermites, rats and cave spiders, except bosses."
     },
     {
       "id": "marked",
@@ -193,7 +193,7 @@
     {
       "id": "ward_of_faith",
       "name": "Ward of Faith",
-      "text": "Take half magic damage. Crouch still holding a candle to clear wither or poison every 30 seconds."
+      "text": "Halve magic damage. Kristari block a quarter of what gets through their own defense. Crouch still with a candle to clear wither or poison every 30 seconds."
     },
     {
       "id": "road_hardened",

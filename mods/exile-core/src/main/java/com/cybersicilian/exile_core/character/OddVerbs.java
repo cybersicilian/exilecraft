@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.character;
 
+import com.cybersicilian.exile.rules.character.TraitBalance;
 import com.cybersicilian.exile_core.body.ExileBody;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.sky.LocalSky;
@@ -18,7 +19,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
@@ -71,8 +71,6 @@ public final class OddVerbs {
     /** Possumkin: crouched still under half health, foes lose sight of you. */
     static final String PLAY_DEAD = "play_dead";
 
-    /** How much warmer a silver tongue starts townsfolk, the Notorious flaw's figure the other way. */
-    static final int SILVER = FlawVerbs.NOTORIETY;
     static final int QUICK_EVERY = 20 * 6, IDLE_SECONDS = 10, MARK_TICKS = 20 * 60, PUFF_TICKS = 40, PUFF_EVERY = 20 * 8;
     static final double MARK_RANGE = 48, PUFF_REACH = 4, DEAD_WATCH = 24;
     /** A biome's base temperature above which a Floekin overheats: deserts, savannas and badlands. */
@@ -107,7 +105,7 @@ public final class OddVerbs {
         int still = was != null && was.distanceToSqr(p.position()) < 0.01 ? IDLE.merge(id, 1, Integer::sum) : 0;
         if (still == 0) IDLE.put(id, 0);
         if (still >= IDLE_SECONDS && still % 2 == 0 && p.isAlive() && p.getHealth() < p.getMaxHealth()
-                && ExileBody.unhurtTicks(p) >= IDLE_SECONDS * 20) ExileBody.knit(p, 1f);
+                && ExileBody.unhurtTicks(p) >= IDLE_SECONDS * 20) BodyVerbs.pulse(p, true);
     }
 
     private static boolean inHotCountry(ServerPlayer p) {
@@ -117,7 +115,7 @@ public final class OddVerbs {
     }
 
     private static boolean playingDead(Player p) {
-        return CharacterVerbs.still(p) && p.getHealth() <= p.getMaxHealth() / 2;
+        return StrikeVerbs.concealed(p) && p.getHealth() <= p.getMaxHealth() / 2;
     }
 
     /** The foe this player marked, while the mark lasts and it is near; shown through walls to that player alone. */
@@ -134,24 +132,20 @@ public final class OddVerbs {
 
     // ---- a fight -----------------------------------------------------------------------------------------------------
 
-    /** Who struck this blow by hand (not by arrow or spell), or null. */
-    private static ServerPlayer handBlow(DamageSource src) {
-        return src.getDirectEntity() instanceof ServerPlayer p && src.getEntity() == p ? p : null;
-    }
-
     @SubscribeEvent
     public void onHarm(LivingIncomingDamageEvent e) {
-        ServerPlayer p = handBlow(e.getSource());
+        ServerPlayer p = StrikeVerbs.swing(e.getSource());
         LivingEntity struck = e.getEntity();
-        if (p == null || p == struck) return;
-        if (has(p, TERRIER) && struck.getType().is(VERMIN)) {
+        if (p == null || p == struck || e.getAmount() <= 0) return;
+        if (has(p, TERRIER) && struck.getType().is(VERMIN) && !struck.getType().is(Tags.EntityTypes.BOSSES)
+                && !(struck instanceof TamableAnimal pet && pet.isTame())) {
             e.setAmount(Math.max(e.getAmount(), struck.getHealth() + struck.getAbsorptionAmount() + 100));
-        } else if (has(p, QUICK_DRAW) && e.getSource().is(DamageTypes.PLAYER_ATTACK) && e.getAmount() > 0
-                && struck instanceof Mob m && m.getTarget() != p && !m.getType().is(Tags.EntityTypes.BOSSES)
-                && StrikeVerbs.ready(p, QUICK_DRAW)) {
-            StrikeVerbs.spend(p, QUICK_DRAW, QUICK_EVERY);
-            e.setAmount(e.getAmount() * 2);
+            return;
         }
+        boolean ambush = has(p, QUICK_DRAW) && struck instanceof Mob m && m.getTarget() != p
+                && !m.getType().is(Tags.EntityTypes.BOSSES) && StrikeVerbs.ready(p, QUICK_DRAW);
+        if (ambush) StrikeVerbs.spend(p, QUICK_DRAW, QUICK_EVERY);
+        e.setAmount(TraitBalance.melee(e.getAmount(), ambush, BoonVerbs.bare(p)));
     }
 
     @SubscribeEvent
@@ -159,12 +153,16 @@ public final class OddVerbs {
         if (e.getNewDamage() <= 0) return;
         DamageSource src = e.getSource();
         LivingEntity struck = e.getEntity();
-        ServerPlayer p = handBlow(src);
+        ServerPlayer p = StrikeVerbs.swing(src);
+        if (src.getEntity() instanceof ServerPlayer attacker && attacker != struck
+                && (has(attacker, PLAY_DEAD) || has(attacker, BoonVerbs.STOCK_STILL))) {
+            StrikeVerbs.reveal(attacker);
+        }
         if (src.getEntity() instanceof ServerPlayer hunter && struck instanceof Mob && struck.isAlive()
                 && !hunter.isAlliedTo(struck) && has(hunter, MARKED)) {
             MARKS.put(hunter.getUUID(), new Mark(struck.getUUID(), hunter.level().getGameTime() + MARK_TICKS));
         }
-        if (p != null && src.is(DamageTypes.PLAYER_ATTACK) && struck instanceof Mob foe && foe instanceof Enemy && foe.isAlive()
+        if (p != null && struck instanceof Mob foe && foe instanceof Enemy && foe.isAlive()
                 && has(p, VERMIN_KIN) && p.isCrouching() && StrikeVerbs.ready(p, VERMIN_KIN)
                 && !foe.getType().is(VERMIN) && !foe.getType().is(Tags.EntityTypes.BOSSES) && !foe.isAlliedTo(p)) {
             callVermin(p, foe);

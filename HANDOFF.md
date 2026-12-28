@@ -70,7 +70,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{earlywindow, core, frontier, legends, wilderness} together. Exclude native diagnostics from timings. Verify [states and physics](docs/memory-budget.md), [text](docs/shared-text.md), [model files](docs/model-files.md), [archives](docs/compact-archives.md), [tints](docs/compact-memory.md), [Punchy and meshes](docs/mesh-memory.md), HUD, frames, uploads, scanner logout, overrides, F3+T, shaders, smoke, Ichor and NeoVitae.
 
-**2026-12-27 · [Creation balance](docs/characters.md#boons-and-flaws) · [#3749](https://github.com/cybersicilian/exilecraft/issues/3749)** · [176 trials](docs/creation-playtests.md) cover all choices. Updated abilities, real rations, bead detection, dismount timing and five kits. 84 tests, javac and 126,936 single picks passed. Live play and three GameTests await matching builds.
+**2026-12-27 · [Creation balance](docs/characters.md#boons-and-flaws) · [#3749](https://github.com/cybersicilian/exilecraft/issues/3749)** · 91 tests, javac and 204,951 race/flaw/immunity cases passed. Run [176 choices and 12 pairings](docs/creation-playtests.md) and three GameTests on matching builds.
 
 **2026-12-27 · Appearance [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · 16 tests passed. Offline validation 882 → 50 B, shapes 316 → 52 B. See tools/perf/{CheckAppearanceValidation,CheckLookAround}.java. Test creation and clothes in both clients.
 
@@ -371,6 +371,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-28 00:11 MST** · codex-mcp-client · `h-b7babc` — Balanced creation combinations across combat, recovery, stealth and race costs (#3749). **Next:** Run the matched trials on paired builds (#3749).
 - **2026-12-27 23:37 MST** · codex-mcp-client · `h-06cb8b` — Unified .8 launcher hardware decisions on official and Prism (#3709). **Next:** In the coordinated .8 client, confirm the registered options and actual hooks on launch.
 - **2026-12-27 23:21 MST** · codex-mcp-client · `h-f2b363` — Split RAM and GPU profiles and added .8 cloud SIMD, resident paper, instanced wing animation, fenced uploads and GPU timings (#3709). **Next:** Verify both profiles, mips, frames and memory on Windows.
 <!-- /composite:deltas -->

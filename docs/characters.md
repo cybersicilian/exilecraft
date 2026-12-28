@@ -376,7 +376,7 @@ English ids (`smallfolk`, `tidekin`), and the code's comments still call species
 | Species | Verb | Price | People |
 |---|---|---|---|
 | Adami (`human`) | Many hands: one more trait point | none | settler |
-| Pipkin (`smallfolk`) | Small: half height, upright through one-block gaps, at a full-sized run | Grazer: meat and fish make them sick | settler |
+| Pipkin (`smallfolk`) | Small: half height, upright through one-block gaps, at a full-sized run | Grazer: even with Iron Stomach, meat and fish make them sick | settler |
 | Automari (`wrought`) | Riveted: immune to lung, pressure and wound sickness. Crouch still on a powered block to recharge stamina | Heavy in water (swim speed −40%) | artificer |
 | Sylvani (`mosskin`) | Sun-fed: daylight under open sky slowly fills calories | Kindling: once alight, burns until in water or crouched 2 seconds | settler |
 | Merrow (`tidekin`) | Gills: breathe under water, swim +50% | Dries out: after twenty minutes dry, slow and weak until wet | settler |
@@ -402,8 +402,8 @@ Duskfolk were called Delvers until 1 Dec 2026; "the delver" is the kobolds' envo
 | Carcini (`crustfolk`) | Armoured shell: 3 armour and underwater breathing. A bare punch in water slows and weakens a submerged non-boss monster for 3 seconds every 5 seconds | Heavy: a larger body and 20% slower movement | holdfolk |
 | Formici (`myrmid`) | Mandibles: bare hands dig as a stone pick and shovel do, as iron from level 15 and diamond from 35 | Set pace: nothing hastens you, slows you or moves you from place to place by magic | artificer |
 | Ankhari (`barrowkin`) | Unfed: you never hunger or starve | Dry: no brew can be drunk, and no meal gives you hearts or experience | starwatch |
-| Revenari (`gravewoken`) | Fed by death: each kill mends your wounds | Unmendable: no medicine, brew or spell heals you | hollowed |
-| Ifriti (`smokeborn`) | Blood-fire: when your Resonance runs below a quarter, your hearts burn into it, never past half | Guttering: your Resonance never refills by itself | starwatch |
+| Revenari (`gravewoken`) | Fed by death: each kill mends your wounds. Idle Mending saves half as much again, up to 1½ hearts | Unmendable: no medicine, brew or spell heals you | hollowed |
+| Ifriti (`smokeborn`) | Blood-fire: below a quarter Resonance, spend a heart to refill it, down to half health. Ward of Faith cannot reduce the cost | Guttering: your Resonance never refills by itself | starwatch |
 | Infernari (`fellborn`) | Turning blood: pass your fire to a monster in melee every 15 seconds. A boon wakes at levels 10, 25 and 45 | Tainted: a flaw wakes in you at levels 10 and 45 | hollowed |
 | Grendeli (`fenhulk`) | Knitting flesh: your wounds close by themselves, slowly, while you are fed | Bottomless: calories burn twice as fast | settler |
 | Jotnar (`torfolk`) | Towering: a quarter taller than a settler, you reach a block further with tools and blows | Too big: no animal can carry you, and you go through a two-block doorway only crouching | hollowed |
@@ -426,10 +426,10 @@ Their verbs are new; their prices reuse levers other species and flaws already h
 | Testudi (`shellback`) | Shell: half projectile damage. Crouch within half a second before impact to block one shot every 6 seconds | Plodding: you walk 10% slower | settler |
 | Myconi (`sporeling`) | Spore puff: foes that strike you up close are blinded and slowed for 2 seconds | Dries out: twenty minutes without water or rain leave you slow and weak until you are wet | settler |
 | Pingari (`floekin`) | Frost-fat: frost and powder snow never hurt you, swim 25% faster | Overheats: in hot lands under open sky by day, you are slow and weak | settler |
-| Caprini (`capran`) | Sure-hoofed: you walk straight up one-block steps and land safely from 6 blocks | Bleater: foes notice you from half again as far | settler |
+| Caprini (`capran`) | Sure-hoofed: you walk straight up one-block steps and land safely from 6 blocks | Bleater: foes notice you from half again as far. Stock Still only halves their range | settler |
 | Medvedi (`ursan`) | Hibernate: a night's sleep mends all your wounds | Bottomless: calories burn twice as fast | settler |
 | Skritchi (`gnawling`) | Vermin-kin: vermin ignore you unless struck. Crouch and hit a common monster to call up to three idle vermin within 12 blocks every 15 seconds | Plague-bitten: wounds get infected twice as fast | settler |
-| Opossari (`possumkin`) | Play dead: crouch still under half health and foes lose sight of you | Skittish: heavy hits knock your item loose or cost a roll of stamina empty-handed, at most once every 10 seconds | settler |
+| Opossari (`possumkin`) | Play dead: crouch still at half health or less to lose non-boss foes. Dealing damage reveals you for 6 seconds | Skittish: heavy hits knock your item loose or cost a roll of stamina empty-handed, at most once every 10 seconds | settler |
 | Bandari (`ringtail`) | Light paws: you move at a crouch as fast as you walk | Night creature: open daylight weakens you | settler |
 
 How they work: the shell halves anything in `#minecraft:is_projectile`; a spore puff blinds and slows the striker for
@@ -446,7 +446,7 @@ body trait, and its price is how townsfolk first take it.
 |---|---|---|---|
 | Deep One (`deep_one`) | Deep Ones (open) | digs under water as fast as on land | −20, uneasy |
 | Kobold (`kobold`) | Kobolds (open) | foes notice you from 30% closer | −20, uneasy |
-| Umvuthana | Umvuthana (open) | crouching still in open daylight heals players within 6 blocks every 6 seconds after 5 seconds unhurt | −30, wary |
+| Umvuthana | Umvuthana (open) | crouching still in open daylight heals players within 6 blocks after 5 seconds unhurt, once per recipient per 6 seconds | −30, wary |
 | Piglin (`piglin`) | Cinder Host (locked) | sprinting into a foe gores and throws it, every 8 s | −50, wary |
 | Endling (`endling`) | Gleaning (locked) | sneak and use an empty hand: blinks up to 10 blocks, every 30 s | −50, wary |
 | Illager (`illager`) | Hollowed (locked) | its blows finish any common foe left at 15% health or less | −60, hostile |
@@ -657,6 +657,27 @@ A character with no free point can take Packrat for two ordinary flaws or for Ne
 can take it for one ordinary flaw. A second boon still fits if the points cover it. Class traits balance
 separately and never spend or grant optional points. The player can still choose extra flaws deliberately.
 
+**When effects meet.** A perk can soften a price. A player who takes both still needs to
+choose a route, ration, weapon or moment to rest.
+
+- Start with the species' standing. Silver Tongue grants up to 20, capped at half of any kin penalty.
+  With Notorious the pair instead costs 10 on top of the species' standing. Fair Speech applies last.
+- Knitting, Idle Mending and sun dances share a limit of half a heart every two seconds per player.
+  Revenari can save half their normal kill heal for Idle Mending, up to 1½ hearts. Only actual healing
+  spends the reserve. A dance, bed or an ally cannot refill it. A trial reset still restores the body.
+- Only a swing can trigger fist, ambush or weapon effects from creation. Landing, goring and executing
+  keep kill credit. A protected dismount has no impact to transfer. Extra fall height beyond the attack
+  cap still increases the risk to the jumper.
+- Kobold stealth and Stock Still use the stronger concealment. Heavy-footed raises detection range
+  to 127.5% for moving Kobolds and 50% for anyone using Stock Still. A hit, including a ranged hit,
+  interrupts both Stock Still and Play Dead for six seconds. A Kristari's glow still doubles range.
+- A warded Kristari takes 37.5% of a hit covered by both defenses. A ward cannot discount Blood-fire.
+  A grazer with Iron Stomach still pays half the usual sickness duration for meat and fish.
+
+Run `python3 -B tools/skills/check_combinations.py` alongside `check_traits.py`. It groups legal sheets
+by race, charged flaws and sickness immunities, including class substitutes and distinct random pairs.
+Use the [matched trials](creation-playtests.md#combinations) for timing, equipment and group interactions.
+
 The server sends prices and class substitutes from `characters/trait_groups.json` with creation view v2.
 A spared class flaw becomes its listed equal-value substitute, shown before creation. The chosen class flaw
 is saved as `class_flaw`. Older saves retain their original class prices via `legacy_class_flaws`. Buying off
@@ -673,7 +694,7 @@ Boons are the feats table (`exile/feats/feats.json`); what each does is `exile/c
 
 | Boon | What it does | Background |
 |---|---|---|
-| Iron Stomach | Raw meat and turned food never make you sick. | Hedge chemist |
+| Iron Stomach | Ignore food poisoning and hunger from meals. Meat and fish still sicken Pipkin for half the usual time. | Hedge chemist |
 | Night Eyes | See in the dark outdoors at night, whenever the moon is up. | Hexshot |
 | Diver | See far under water, and hold your breath three times as long. | Relic hunter |
 | Light Sleeper | Sleep with monsters near, and wake when one comes for you. | Vigilkeeper |
@@ -690,8 +711,8 @@ Boons are the feats table (`exile/feats/feats.json`); what each does is `exile/c
 | Barehanded | Bare fists deal 3 extra damage. Once every 4 seconds they also stagger a non-boss foe. | Pit fighter |
 | Hardy Traveller | A night's sleep anywhere rests you as well as one at home. | Drifter |
 | Last Stand | Once a day, a killing blow gives you 6 seconds on your feet, unhurt. Kill a foe in them and you live. | Sellsword |
-| Hard Landing | Land on a foe and it takes your fall's damage. You take half. | Threadwalker |
-| Stock Still | Crouch still, and foes notice you from a tenth as far. | Woodsman |
+| Hard Landing | Land on a foe during a harmful fall. You take half damage. They take the full hit plus 1 heart, up to 6 hearts. | Threadwalker |
+| Stock Still | Crouch still to cut detection range to a tenth, or half if Heavy-footed. Dealing damage reveals you for 6 seconds. | Woodsman |
 | Beast Friend | Wild animals never attack you unless you strike them first. | Skin-changer |
 | Loyal Beasts | A tamed animal that would die goes home to your bed instead, once a day each. | Stockman |
 | Flint Fingers | Crouch empty-handed to light campfires and candles. Punch a monster this way to set it alight every 8 seconds. | Smith's apprentice |
@@ -699,21 +720,21 @@ Boons are the feats table (`exile/feats/feats.json`); what each does is `exile/c
 | Sapper | Ignore your own explosions. Crouch to block another blast once every 20 seconds. | Garrison artificer |
 | Death Grip | Keep your held item on death. Crouch holding an item to resist one knockback every 6 seconds. | Sexton |
 | Magpie | Dropped items within 5 blocks fly to you. | Jeweller |
-| Fire-Blooded | Fire hurts you half as much, and while you burn, what you strike burns. | Ember acolyte |
+| Fire-Blooded | Fire hurts half as much. While burning, a melee hit lights a foe for 4 seconds, once every 6 seconds. | Ember acolyte |
 | Arrow Catcher | With an empty hand, catch arrows from in front, one every 2 seconds. | Cloistered |
 | Light Step | Pressure plates and tripwires don't feel you, and you never trample crops. | Footpad |
 | Marked | Track the last creature you hit through walls for a minute within 48 blocks. Ranged hits count. | Bounty hunter |
-| Ward of Faith | Take half magic damage. Crouch still holding a candle to clear wither or poison every 30 seconds. | Penitent |
+| Ward of Faith | Halve magic damage. Kristari block a quarter of what gets through their own defense. Crouch still with a candle to clear wither or poison every 30 seconds. | Penitent |
 | Road-hardened | Soul sand, honey and other dragging ground don't slow you. | Caravan guard |
 | Stingproof | Bee stings never hurt you, and smoke never gives you lung sickness. | Beekeeper |
 | Cat's Feet | Falls of up to 10 blocks never hurt you. | Burglar |
 | Wader | Water doesn't slow you down. | Smuggler |
-| Silver Tongue | Townsfolk start 20 points warmer. Crouch holding paper or a book and quill to spot them within 24 blocks. | Con artist |
-| Quick Draw | Once every 6 seconds, deal double melee damage to a non-boss foe that isn't targeting you. | Highwayman |
+| Silver Tongue | Gain 20 town standing, capped at half a kin penalty. If Notorious, lose 10 instead. Crouch with paper or a book and quill to spot townsfolk within 24 blocks. | Con artist |
+| Quick Draw | Every 6 seconds, double a swing against a non-boss mob targeting someone else or nobody. Add fist bonuses afterward. | Highwayman |
 | Hard-headed | Ignore falling blocks, anvils and dripstone. Hit a common monster while falling to launch it back every 10 seconds. | Stuntman |
 | Always Room | You can eat when you're full. | Gourmand |
-| Idle Mending | Stand still and take no damage for 10 seconds to start healing. | Layabout |
-| Terrier | Crouch to spot vermin through walls within 12 blocks. A melee hit kills silverfish, endermites, rats and cave spiders. | Ratcatcher |
+| Idle Mending | Stand still and unhurt for 10 seconds to heal half a heart every 2 seconds. Grendeli need food. Revenari spend healing saved from kills. | Layabout |
+| Terrier | Crouch to spot vermin within 12 blocks through walls. One swing kills wild silverfish, endermites, rats and cave spiders, except bosses. | Ratcatcher |
 | Shallow Grave | Rise near your death instead of a bed or anchor. Crouch on dirt or grass to see undead within 12 blocks. | Gravecheat |
 
 **Sun Dial** points toward the last open sky. Crouch and look up underground, then turn to follow the sparks.
@@ -741,13 +762,13 @@ and a restorative flask still cures it outright.
 | Sickly | Untreated wounds get infected twice as fast. Food poisoning lasts twice as long. | Wrought, Graven | Sexton, Ratcatcher |
 | Nearsighted | You can't see past 48 blocks, except through a spyglass. | nobody | Field engineer, Layabout |
 | Picky eater | You won't eat the same food twice in a row. | Barrowkin | Homesteader, Gourmand |
-| Notorious | Townsfolk start 20 points warier of you. | nobody | Relic hunter, Skin-changer, Burglar |
-| Heavy-footed | Foes notice you from half again as far. | Capran | Blood-oathed, Stockman, Highwayman |
+| Notorious | Lose 20 town standing, or 10 with Silver Tongue. | nobody | Relic hunter, Skin-changer, Burglar |
+| Heavy-footed | Foes notice you from 50% farther away, or about 28% farther if you are a Kobold. Stock Still only halves their range. | Capran | Blood-oathed, Stockman, Highwayman |
 | Rootless | A bed brings you back once per sleep. Stamina refills at half speed while moving under cover. | nobody | Drifter, Caravan guard |
 | Powder-deaf | You can't hear foes more than 8 blocks away. | nobody | Gunhand, Garrison artificer |
 | Soft hands | A minute of digging or chopping blisters your hands. You work at half speed until they rest 20 seconds. | nobody | Chorister |
 | Claustrophobic | In tunnels less than 3 blocks wide your stamina refills at half speed. Crouch still to catch your breath. | nobody | Woodsman, Fisher, Smuggler |
-| Old wound | Rain and snow make you limp. | Myrmid | Pit fighter, Bounty hunter |
+| Old wound | Rain and snow make you limp. The limp worsens if the weather already slows you. | Myrmid | Pit fighter, Bounty hunter |
 | Butterfingers | Hits of 3 hearts or more knock your held item loose or cost a roll of stamina if empty-handed. Once every 10 seconds. | Possumkin | Sellsword, Unremembered |
 | Afraid of the dark | In near darkness you are slow and weak. | nobody | Vigilkeeper, Penitent |
 | Squeamish | Killing an animal up close leaves you sick and weak for 10 seconds. | nobody | Cloistered, Con artist |

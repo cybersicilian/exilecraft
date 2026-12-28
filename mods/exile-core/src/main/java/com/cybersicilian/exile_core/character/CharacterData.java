@@ -51,6 +51,8 @@ public final class CharacterData implements INBTSerializable<CompoundTag> {
     Appearance look = Appearance.OWN;
     /** Ticks since a Tidekin was last wet ({@link CharacterVerbs}); saved so a relog doesn't dry them for free. */
     int dryTicks;
+    /** Unspent healing earned by a Revenari with Idle Mending. */
+    float deathReserve;
     /** Deaths a Grimalkin's nine lives have taken back ({@link BodyVerbs}); saved. */
     int livesSpent;
     /** How often a Fellborn's blood has turned ({@link CharacterVerbs}); saved, and synced so its horns grow (#1744). */
@@ -92,6 +94,7 @@ public final class CharacterData implements INBTSerializable<CompoundTag> {
         t.put("flaws", fl);
         t.putBoolean("created", created);
         if (dryTicks > 0) t.putInt("dry", dryTicks);
+        if (deathReserve > 0) t.putFloat("death_reserve", deathReserve);
         if (livesSpent > 0) t.putInt("lives_spent", livesSpent);
         if (turnings > 0) t.putInt("turnings", turnings);
         if (onePattern) t.putBoolean("one_pattern", true);
@@ -111,6 +114,7 @@ public final class CharacterData implements INBTSerializable<CompoundTag> {
         for (Tag f : t.getList("flaws", Tag.TAG_STRING)) flaws.add(f.getAsString());
         created = t.getBoolean("created");
         dryTicks = t.getInt("dry");
+        deathReserve = t.getFloat("death_reserve");
         livesSpent = t.getInt("lives_spent");
         turnings = t.getInt("turnings");
         onePattern = t.getBoolean("one_pattern");

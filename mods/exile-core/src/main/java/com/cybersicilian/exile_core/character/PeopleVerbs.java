@@ -17,7 +17,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
@@ -60,7 +59,7 @@ final class PeopleVerbs {
 
     static final int DANCE_TICKS = 20 * 6, GORE_EVERY = 20 * 8, BLINK_EVERY = 20 * 30, IRON_AT = 15, DIAMOND_AT = 35;
     static final double DANCE_RANGE = 6, BLINK_REACH = 10, LIT_SEEN = 2, LIT_ABOVE = 0.5, THROWN = 2, GORE_PUSH = 1.4;
-    static final float DANCE_HEALS = 1f, GORE_HARM = 4f, FINISH_UNDER = 0.15f;
+    static final float GORE_HARM = 4f, FINISH_UNDER = 0.15f;
 
     private static final Set<UUID> LIT = ConcurrentHashMap.newKeySet();
     /** A finishing blow is landing: what outlives it is not finished again by its own finish. */
@@ -102,8 +101,9 @@ final class PeopleVerbs {
     private static void dance(ServerPlayer p) {
         for (ServerPlayer near : p.serverLevel().players()) {
             if (near.distanceTo(p) > DANCE_RANGE || !near.isAlive() || ExileBody.unhurtTicks(near) < 20 * 5
-                    || Characters.has(near, CharacterVerbs.UNMENDABLE)) continue;
-            if (ExileBody.knit(near, DANCE_HEALS) > 0) Cue.motes(p.serverLevel(), near.position().add(0, 1.6, 0), ParticleTypes.WAX_ON, 4, 0.3);
+                    || !StrikeVerbs.ready(near, SUN_DANCE) || !BodyVerbs.pulse(near, false)) continue;
+            StrikeVerbs.spend(near, SUN_DANCE, DANCE_TICKS);
+            Cue.motes(p.serverLevel(), near.position().add(0, 1.6, 0), ParticleTypes.WAX_ON, 4, 0.3);
         }
     }
 
@@ -115,7 +115,7 @@ final class PeopleVerbs {
         for (LivingEntity l : p.serverLevel().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().move(ahead).inflate(0.2, 0, 0.2),
                 l -> l != p && l.isAlive() && (l instanceof Enemy || l instanceof Mob m && m.getTarget() == p) && !l.isAlliedTo(p))) {
             StrikeVerbs.spend(p, TUSKS, GORE_EVERY);
-            l.hurt(p.damageSources().playerAttack(p), GORE_HARM);
+            l.hurt(new StrikeVerbs.Technique(p), GORE_HARM);
             l.knockback(GORE_PUSH, -ahead.x, -ahead.z);
             p.level().playSound(null, p.blockPosition(), SoundEvents.GOAT_RAM_IMPACT, SoundSource.PLAYERS, 1f, 0.8f);
             return;
@@ -125,14 +125,15 @@ final class PeopleVerbs {
     @SubscribeEvent
     public void onHit(LivingDamageEvent.Post e) {
         LivingEntity struck = e.getEntity();
-        if (!(e.getSource().getEntity() instanceof ServerPlayer p) || e.getSource().getDirectEntity() != p || !Characters.has(p, FINISHER)) return;
+        ServerPlayer p = StrikeVerbs.swing(e.getSource());
+        if (p == null || !Characters.has(p, FINISHER)) return;
         if (e.getNewDamage() <= 0 || !struck.isAlive() || struck instanceof Player || struck.getType().is(Tags.EntityTypes.BOSSES)) return;
         if (struck.getHealth() > struck.getMaxHealth() * FINISH_UNDER) return;
         if (finishing) return;
         finishing = true;
         try {
             struck.invulnerableTime = 0;
-            struck.hurt(p.damageSources().playerAttack(p), struck.getMaxHealth() * 10);
+            struck.hurt(new StrikeVerbs.Technique(p), struck.getMaxHealth() * 10);
         } finally {
             finishing = false;
         }
@@ -159,8 +160,8 @@ final class PeopleVerbs {
 
     @SubscribeEvent
     public void closeCombat(LivingDamageEvent.Post e) {
-        if (e.getNewDamage() <= 0 || !e.getSource().is(DamageTypes.PLAYER_ATTACK)
-                || !(e.getSource().getDirectEntity() instanceof ServerPlayer p)
+        ServerPlayer p = StrikeVerbs.swing(e.getSource());
+        if (p == null || e.getNewDamage() <= 0
                 || !(e.getEntity() instanceof Mob m) || !(m instanceof Enemy) || !m.isAlive() || p.isAlliedTo(m)) return;
         if (Characters.has(p, CLAW) && p.getMainHandItem().isEmpty() && p.isInWater() && m.isInWater()
                 && !m.getType().is(Tags.EntityTypes.BOSSES) && StrikeVerbs.ready(p, CLAW)) {

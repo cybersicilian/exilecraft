@@ -86,7 +86,7 @@ public final class Trials {
     /** Sets a player on their feet as a fresh life: every part whole, no fire, no harmful effect. */
     static void revive(ServerPlayer p) {
         ExileBody.keepAlive(p, p.getMaxHealth());
-        ExileBody.knit(p, 10_000F);
+        ExileBody.restore(p, 10_000F);
         p.setHealth(p.getMaxHealth());
         p.clearFire();
         p.setTicksFrozen(0);

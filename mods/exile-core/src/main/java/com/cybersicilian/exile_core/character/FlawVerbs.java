@@ -91,8 +91,6 @@ public final class FlawVerbs {
     /** At a long drop, a creep. */
     static final String VERTIGO = "vertigo";
 
-    static final int NOTORIETY = 20;
-    static final double HEAVY_SEEN = 1.5;
     static final float FUMBLE_AT = 6f;
     static final int FUMBLE_EVERY = 20 * 10, FLINCH_EVERY = 20 * 20;
     static final int LAME_TICKS = 20 * 15, SICK_TICKS = 20 * 10, DARK_AT = 3, DROP = 10, STARTLE_SECONDS = 240,

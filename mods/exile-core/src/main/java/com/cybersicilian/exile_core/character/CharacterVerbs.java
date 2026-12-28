@@ -5,7 +5,6 @@ import com.cybersicilian.exile.rules.Progress;
 import com.cybersicilian.exile.rules.character.Flaw;
 import com.cybersicilian.exile_core.accessory.AccessoryPool;
 import com.cybersicilian.exile_core.alchemy.SenseVerbs;
-import com.cybersicilian.exile_core.body.ExileBody;
 import com.cybersicilian.exile_core.body.Needs;
 import com.cybersicilian.exile_core.compat.resonance.ResonancePool;
 import com.cybersicilian.exile_core.cue.Cue;
@@ -15,6 +14,7 @@ import com.cybersicilian.exile_core.hints.ExileHints;
 import com.cybersicilian.exile_core.net.PrivateGlow;
 import com.cybersicilian.exile_core.skills.SkillTable;
 import com.cybersicilian.exile_core.sky.LocalSky;
+import com.cybersicilian.exile_core.world.weather.Sky;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashSet;
@@ -30,6 +30,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -172,7 +173,7 @@ public final class CharacterVerbs {
         }
         if (has(p, BLOOD_FIRE) && p.tickCount % 40 == 0) bloodFire(p);
         if (has(p, TURNING_BLOOD)) turn(p);
-        if (has(p, KNITTING) && p.tickCount % KNIT_TICKS == 0) knit(p);
+        if (has(p, KNITTING) && p.tickCount % KNIT_TICKS == 0 && p.isAlive() && fed(p)) BodyVerbs.pulse(p, false);
         ExileXp.of(p).calories().setBurn(has(p, EATS_FOR_TWO) ? BURNS : 1);
         outline(p);
         PeopleVerbs.tick(p);
@@ -221,7 +222,10 @@ public final class CharacterVerbs {
     /** A species' price that saps strength for as long as its condition holds (and slows too, if {@code slow}). */
     static void sap(ServerPlayer p, boolean slow) {
         p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 0, true, false, true));
-        if (slow) p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 0, true, false, true));
+        if (slow) {
+            boolean limp = has(p, FlawVerbs.OLD_WOUND) && Sky.wetFromSky(p.level(), p.blockPosition());
+            p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, limp ? 1 : 0, true, false, true));
+        }
     }
 
     private static void sunFeed(ServerPlayer p) {
@@ -247,12 +251,17 @@ public final class CharacterVerbs {
         p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 0, true, false, true));
     }
 
+    /** Still magic for death messages, but a price rather than an incoming spell. */
+    static final class BloodCost extends DamageSource {
+        BloodCost(ServerPlayer p) { super(p.damageSources().source(DamageTypes.MAGIC).typeHolder()); }
+    }
+
     /** Below a quarter of the bar a heart burns into it, never past half of what the body holds. */
     private static void bloodFire(ServerPlayer p) {
         int cap = ResonancePool.capacity(p);
         if (cap <= 0 || ResonancePool.amount(p) >= cap * FIRE_BELOW || p.isCreative() || p.isSpectator()) return;
         if (p.getHealth() - FIRE_COST < p.getMaxHealth() / 2) return;
-        if (!p.hurt(p.damageSources().source(DamageTypes.MAGIC), FIRE_COST)) return;
+        if (!p.hurt(new BloodCost(p), FIRE_COST)) return;
         ResonancePool.add(p, Math.max(1, (int) (cap * FIRE_GIVES)));
         Cue.motes(p.serverLevel(), p.position().add(0, 1.2, 0), ParticleTypes.SOUL_FIRE_FLAME, 8, 0.3);
         ExileHints.fire(p, "exile_core:character", "blood_fire");
@@ -285,9 +294,9 @@ public final class CharacterVerbs {
         Characters.reapply(p);
     }
 
-    private static void knit(ServerPlayer p) {
+    static boolean fed(ServerPlayer p) {
         PlayerData data = ExileXp.of(p);
-        if (p.isAlive() && (data.needsOff() || !data.calories().empty())) ExileBody.knit(p, 1f);
+        return data.needsOff() || !data.calories().empty();
     }
 
     /** Notes whether the player has stayed put at a crouch since the last second. */

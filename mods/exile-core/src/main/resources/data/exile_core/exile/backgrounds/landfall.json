@@ -36,7 +36,7 @@
         {"id": "exile_tinkers:throwing_knife", "count": 2, "materials": ["tconstruct:flint"]},
         {"id": "tconstruct:travelers_helmet", "count": 1}],
       "boon": "barehanded",
-      "flaw": "old_wound", "flaw_text": "Old wound. Rain and snow make you limp."
+      "flaw": "old_wound", "flaw_text": "Old wound. Rain and snow make you limp. The limp worsens if the weather already slows you."
     },
     {
       "id": "footpad", "name": "Footpad", "group": "warrior", "head_start": ["lockpicking", "throwing"],
@@ -64,7 +64,7 @@
         {"id": "tconstruct:sword", "count": 1, "materials": ["tconstruct:flint"]},
         {"id": "exile_tinkers:cordage", "count": 6}],
       "boon": "marked",
-      "flaw": "old_wound", "flaw_text": "Old wound. Rain and snow make you limp."
+      "flaw": "old_wound", "flaw_text": "Old wound. Rain and snow make you limp. The limp worsens if the weather already slows you."
     },
     {
       "id": "chorister", "name": "Chorister", "group": "zealot", "head_start": ["performance", "warding"],
@@ -92,7 +92,7 @@
         {"id": "tconstruct:dagger", "count": 2, "materials": ["tconstruct:flint"]},
         {"id": "minecraft:beef", "count": 4}],
       "boon": "overreach",
-      "flaw": "heavy_footed", "flaw_text": "Heavy-footed. Foes notice you from half again as far."
+      "flaw": "heavy_footed", "flaw_text": "Heavy-footed. Foes notice you from 50% farther away, or about 28% farther if you are a Kobold. Stock Still only halves their range."
     },
     {
       "id": "vigilkeeper", "name": "Vigilkeeper", "group": "zealot", "head_start": ["watchkeeping", "warding"],
@@ -222,7 +222,7 @@
         {"id": "minecraft:lead", "count": 2},
         {"id": "minecraft:wheat", "count": 12}],
       "boon": "loyal_beasts",
-      "flaw": "heavy_footed", "flaw_text": "Heavy-footed. Foes notice you from half again as far."
+      "flaw": "heavy_footed", "flaw_text": "Heavy-footed. Foes notice you from 50% farther away, or about 28% farther if you are a Kobold. Stock Still only halves their range."
     },
     {
       "id": "potholer", "name": "Potholer", "group": "adventurer", "head_start": ["spelunking", "mining"],
@@ -241,7 +241,7 @@
         {"id": "minecraft:brush", "count": 1},
         {"id": "minecraft:spyglass", "count": 1}],
       "boon": "diver",
-      "flaw": "notorious", "flaw_text": "Notorious. Townsfolk start 20 points warier of you."
+      "flaw": "notorious", "flaw_text": "Notorious. Lose 20 town standing, or 10 with Silver Tongue."
     },
     {
       "id": "skin_changer", "name": "Skin-changer", "group": "adventurer", "head_start": ["disguise", "hunting"],
@@ -250,7 +250,7 @@
         {"id": "tconstruct:husk_head", "count": 1},
         {"id": "exile_core:raw_hide", "count": 4}],
       "boon": "beast_friend",
-      "flaw": "notorious", "flaw_text": "Notorious. Townsfolk start 20 points warier of you."
+      "flaw": "notorious", "flaw_text": "Notorious. Lose 20 town standing, or 10 with Silver Tongue."
     },
     {
       "id": "unremembered", "name": "Unremembered", "group": "adventurer", "head_start": [],
@@ -322,7 +322,7 @@
         {"id": "exile_core:lockpick", "count": 3},
         {"id": "tconstruct:dagger", "count": 1, "materials": ["tconstruct:flint"]}],
       "boon": "cats_feet",
-      "flaw": "notorious", "flaw_text": "Notorious. Townsfolk start 20 points warier of you."
+      "flaw": "notorious", "flaw_text": "Notorious. Lose 20 town standing, or 10 with Silver Tongue."
     },
     {
       "id": "smuggler", "name": "Smuggler", "group": "rogue", "head_start": ["smuggling", "helm"],
@@ -349,7 +349,7 @@
         {"id": "tconstruct:sword", "count": 1, "materials": ["tconstruct:flint"]},
         {"id": "minecraft:lead", "count": 1}],
       "boon": "quick_draw",
-      "flaw": "heavy_footed", "flaw_text": "Heavy-footed. Foes notice you from half again as far."
+      "flaw": "heavy_footed", "flaw_text": "Heavy-footed. Foes notice you from 50% farther away, or about 28% farther if you are a Kobold. Stock Still only halves their range."
     },
     {
       "id": "stuntman", "name": "Stuntman", "group": "oddball", "head_start": ["falling", "jumping"],

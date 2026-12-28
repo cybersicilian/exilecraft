@@ -1,5 +1,12 @@
 # Design calls from the progression ledger
 
+## Creation combinations (2026-12-27, #3749)
+
+Keep useful pairings selectable and keep the cost present in play. Resolve protections before
+transferring fall damage, give special attacks kill credit without extra swings, and limit group
+heals on the recipient. Keep racial costs when a trait offers immunity. The [combination trials](../creation-playtests.md#combinations)
+cover the resulting tradeoffs. No change to trait points, slots or saved picks.
+
 ## Creation choices in play (2026-12-27, #3749)
 
 Keep a choice when it changes a route, loadout, target, resource or timing decision. A class makes that

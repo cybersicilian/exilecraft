@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.character;
 
+import com.cybersicilian.exile.rules.character.TraitBalance;
 import static com.cybersicilian.exile_core.character.CharacterVerbs.DRY;
 import static com.cybersicilian.exile_core.character.CharacterVerbs.FED_BY_DEATH;
 import static com.cybersicilian.exile_core.character.CharacterVerbs.GRAZER;
@@ -71,11 +72,33 @@ final class BodyVerbs {
         ExileHints.fire(p, "exile_core:character", d.livesSpent >= LIVES ? "last_life" : "nine_lives");
     }
 
-    @SubscribeEvent
+    @SubscribeEvent(priority = EventPriority.LOWEST)
     public void onKill(LivingDeathEvent e) {
+        if (e.isCanceled()) return;
         if (!(e.getSource().getEntity() instanceof ServerPlayer p) || p == e.getEntity() || !Characters.has(p, FED_BY_DEATH)) return;
-        ExileBody.knit(p, Math.min(DEATH_MOST, e.getEntity().getMaxHealth() * DEATH_SHARE));
+        float heal = Math.min(DEATH_MOST, e.getEntity().getMaxHealth() * DEATH_SHARE);
+        ExileBody.restore(p, heal);
+        if (Characters.has(p, OddVerbs.IDLE_MENDING)) {
+            CharacterData d = p.getData(Characters.DATA);
+            d.deathReserve = TraitBalance.bank(d.deathReserve, heal);
+        }
         Cue.motes(p.serverLevel(), p.position().add(0, 1, 0), ParticleTypes.SOUL, 4, 0.3);
+    }
+
+    /** One recovery pulse per recipient per two seconds, however many sources are nearby. */
+    static boolean pulse(ServerPlayer p, boolean idle) {
+        if (!StrikeVerbs.ready(p, "recovery_pulse")) return false;
+        boolean needsKill = Characters.has(p, UNMENDABLE);
+        if (needsKill && !idle) return false;
+        CharacterData d = p.getData(Characters.DATA);
+        float amount = TraitBalance.idlePulse(needsKill, d.deathReserve, idle && Characters.has(p, CharacterVerbs.KNITTING)
+                && !CharacterVerbs.fed(p));
+        if (amount <= 0) return false;
+        double healed = needsKill ? ExileBody.restore(p, amount) : ExileBody.knit(p, amount);
+        if (healed <= 0) return false;
+        if (needsKill) d.deathReserve = Math.max(0, d.deathReserve - (float) healed);
+        StrikeVerbs.spend(p, "recovery_pulse", 40);
+        return true;
     }
 
     /** Nothing but a kill mends the dead: every other heal stops here (body treatments in {@link ExileBody}). */
@@ -117,7 +140,7 @@ final class BodyVerbs {
     @SubscribeEvent
     public void onEaten(LivingEntityUseItemEvent.Finish e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || !Characters.has(p, GRAZER)) return;
-        if (FLESH.stream().anyMatch(e.getItem()::is)) ExileBody.sicken(p, Sickness.FOOD_POISONING);
+        if (FLESH.stream().anyMatch(e.getItem()::is)) ExileBody.sicken(p, Sickness.FOOD_POISONING, 0.5);
     }
 
     /** How fast bare mandibles dig this, as the pick or shovel they have hardened to would; 0 when they can't. */
