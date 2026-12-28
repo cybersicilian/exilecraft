@@ -2,6 +2,7 @@ import com.cybersicilian.exile_core.client.perf.StateTraits;
 import com.cybersicilian.exile_core.compat.StateTraitLayout;
 import net.minecraft.world.level.block.state.BlockBehaviour.StatePredicate;
 import java.util.Map;
+import net.minecraft.world.level.material.PushReaction;
 import org.objectweb.asm.*;
 import org.objectweb.asm.tree.*;
 import org.objectweb.asm.tree.analysis.*;
@@ -22,12 +23,12 @@ public class CheckTraits extends ClassLoader {
             for(var op:method.instructions) {
                 if(op instanceof MethodInsnNode call && call.owner.endsWith("/StateTraits")) {
                     assert call.getOpcode()==INVOKESTATIC;
-                    if(method.name.equals("<init>")) assert call.name.equals("snapshot");
+                    if(method.name.equals("<init>")) assert call.name.equals("snapshot") || call.name.equals("packReaction");
                     n++;
                 }
             }
         }
-        if(n!=12)throw new AssertionError("hooks "+n);
+        if(n!=16)throw new AssertionError("hooks "+n);
         assert !StateTraitLayout.apply(state);
     }
     static long[] checks(String[] configs) throws Exception {
@@ -50,8 +51,34 @@ public class CheckTraits extends ClassLoader {
         long before = size(nodes);
         if(!StateTraitLayout.apply(node))throw new AssertionError("pinned target refused");
         verify(node);
+        new TraitCallbacks().check(node);
         long after = size(nodes);
-        assert node.fields.stream().anyMatch(field -> field.name.equals("canOcclude"));
+        for (String unchanged : new String[]{"canOcclude", "mapColor", "liquid"})
+            assert node.fields.stream().anyMatch(field -> field.name.equals(unchanged));
+        var events = new java.util.ArrayList<String>();
+        for (var m : node.methods) if (m.name.equals("<init>")) for (var op : m.instructions) {
+            if (op instanceof FieldInsnNode field && field.getOpcode()==PUTFIELD)
+                events.add(field.name);
+            if (op instanceof MethodInsnNode call && call.owner.equals("java/util/function/Function")
+                    && call.name.equals("apply")) events.add("callback");
+        }
+        int cursor = -1;
+        for (String event : new String[]{"liquid", "exile$reaction", "callback", "mapColor", "canOcclude", "exile$traits"}) {
+            assert events.indexOf(event) > cursor : events;
+            cursor = events.indexOf(event);
+        }
+        for (String between : new String[]{"liquid", "destroySpeed"}) {
+            var broken = original();
+            for (var m : broken.methods) for (var op : m.instructions)
+                if (op instanceof FieldInsnNode field && field.name.equals(between) && field.getOpcode()==PUTFIELD)
+                    m.instructions.insert(field, new InsnNode(NOP));
+            assert !StateTraitLayout.apply(broken);
+            assert broken.fields.stream().noneMatch(field -> field.name.startsWith("exile$"));
+        }
+        var changedSource = original();
+        for (var m : changedSource.methods) for (var op : m.instructions)
+            if (op instanceof FieldInsnNode field && field.name.equals("destroyTime")) field.name="otherSpeed";
+        assert !StateTraitLayout.apply(changedSource);
         var altered = original();
         for (var m : altered.methods) for (var op : m.instructions) {
             if (op instanceof FieldInsnNode field && field.name.equals("canOcclude") && field.getOpcode()==PUTFIELD)
@@ -72,12 +99,12 @@ public class CheckTraits extends ClassLoader {
                    && field.getOpcode()==PUTFIELD) { m.instructions.insert(field,new InsnNode(NOP));break; }
         }
         assert !StateTraitLayout.apply(modified);
-        System.out.println("PASS pinned state, eleven reads + snapshot, original occlusion, bypass changed visibility, extra write and intervening operation");
+        System.out.println("PASS pinned state, fourteen reads + two writes, original callback order, bypass changed visibility, extra write and intervening operation");
         return new long[]{before,after};
     }
     static final StatePredicate a=(s,w,p)->true, b=(s,w,p)->false, c=(s,w,p)->true, d=(s,w,p)->false, e=(s,w,p)->true;
     static StateTraits sample(StatePredicate a, StatePredicate b, StatePredicate c, StatePredicate d, StatePredicate e) {
-        return StateTraits.snapshot(true,a,b,c,d,e,null,true,null,false);
+        return StateTraits.snapshot(1.0f,true,a,b,c,d,e,null,true,null,false);
     }
     static void identity() {
         var row=sample(a,b,c,d,e);
@@ -119,15 +146,29 @@ public class CheckTraits extends ClassLoader {
     }
     static void values() throws Exception {
         var row = sample(a,b,c,d,e);
+        assert StateTraits.speed(null)==0.0f && StateTraits.speed(row)==1.0f;
+        assert !StateTraits.ignited((byte)0) && StateTraits.reaction((byte)0)==null;
+        var reactions = java.util.Arrays.copyOf(PushReaction.values(), PushReaction.values().length + 1);
+        assert reactions.length == 6;
+        for (var reaction : reactions) for (boolean lava : new boolean[]{true,false}) {
+            byte flags = StateTraits.packReaction(lava,reaction);
+            assert StateTraits.ignited(flags)==lava && StateTraits.reaction(flags)==reaction;
+        }
+        for (int bits : new int[]{0,0x80000000,0x7fc00002,0x7fc00003,0xff800000,0x7f800000}) {
+            float speed = Float.intBitsToFloat(bits);
+            var current = StateTraits.snapshot(speed,true,a,b,c,d,e,null,true,null,false);
+            assert Float.floatToRawIntBits(StateTraits.speed(current))==bits;
+            assert current==StateTraits.snapshot(speed,true,a,b,c,d,e,null,true,null,false);
+        }
         assert StateTraits.sound(null)==null && StateTraits.offset(null)==null;
         assert !StateTraits.particles(null) && !StateTraits.replaceable(null);
         assert StateTraits.particles(row);
         assert !StateTraits.replaceable(row);
         var snapshot = java.util.Arrays.stream(StateTraits.class.getMethods())
                 .filter(m -> m.getName().equals("snapshot")).findFirst().orElseThrow();
-        var arguments = new Object[]{true,a,b,c,d,e,null,true,null,false};
+        var arguments = new Object[]{1.0f,true,a,b,c,d,e,null,true,null,false};
         var offset = (net.minecraft.world.level.block.state.BlockBehaviour.OffsetFunction) (state,level,pos) -> null;
-        var others = new Object[]{false,b,c,d,e,a,offset,false,null,true};
+        var others = new Object[]{-1.0f,false,b,c,d,e,a,offset,false,null,true};
         for (int i=0; i<others.length; i++) {
             if (others[i] == null) continue; // avoid initializing the vanilla sound registry
             var changed = arguments.clone();
@@ -146,7 +187,7 @@ public class CheckTraits extends ClassLoader {
         long stock = sizes[0], shared = sizes[1], row = Sizes.size(sample(a,b,c,d,e));
         assert shared < stock;
         if (args.length > 0) {
-            assert stock == 128 && shared == 96 && row == 48 : stock + "/" + shared + "/" + row;
+            assert stock == 128 && shared == 88 && row == 48 : stock + "/" + shared + "/" + row;
             System.out.printf("Modeled one row per .7 block: %.2f MiB%n",
                     ((stock-shared)*2405090.0 - row*51697)/1048576);
         }
