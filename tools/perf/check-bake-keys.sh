@@ -20,7 +20,7 @@ mkdir -p "$out/META-INF/services"
 echo OfflineMixin > "$out/META-INF/services/org.spongepowered.asm.service.IMixinService"
 echo 'OfflineMixin$Properties' > "$out/META-INF/services/org.spongepowered.asm.service.IGlobalPropertyService"
 compiler=(javac -J-Xmx168m -J-XX:ActiveProcessorCount=1 -J-XX:TieredStopAtLevel=1 -proc:none --release 21 -sourcepath '')
-"${compiler[@]}" -cp "$cp" -d "$out" "$root/$core"/compat/{DeferredScreens,RegistrySuppliers,StateTraitLayout}.java \
+"${compiler[@]}" -cp "$cp" -d "$out" "$root/$core"/compat/{DeferredScreens,RegistrySuppliers,StateTraitLayout,StateViews}.java \
     "$core"/client/perf/AppendOnlySet.java "$core"/mixin/compat/{CompatMixinPlugin,modernfix/BakeKeysMixin}.java \
     "$root"/tools/perf/{frames/OfflineMixin,state-memory/Sizes}.java
 "${compiler[@]}" -cp "$out:$cp" -d "$out" "$root"/tools/perf/options/{ModFileInfo,LoadingModList}.java \

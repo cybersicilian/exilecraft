@@ -31,7 +31,7 @@ for name, hook in [("selector","neoforge.SelectorCapacityMixin"), ("traits","neo
     (Path(sys.argv[1]) / (name+".json")).write_text(json.dumps(mini))
 PY
 compiler=(javac -J-Xmx180m -J-XX:ActiveProcessorCount=1 -J-XX:TieredStopAtLevel=1 -proc:none --release 21 -sourcepath '')
-"${compiler[@]}" -cp "$cp" -d "$out" "$core"/compat/{DeferredScreens,RegistrySuppliers,StateTraitLayout}.java \
+"${compiler[@]}" -cp "$cp" -d "$out" "$core"/compat/{DeferredScreens,RegistrySuppliers,StateTraitLayout,StateViews}.java \
     "$core"/client/perf/StateTraits.java "$core"/mixin/compat/CompatMixinPlugin.java \
     "$core"/mixin/compat/oritech/DeferredScreensMixin.java "$core"/mixin/compat/neoforge/{StateTraits,SelectorCapacity}Mixin.java \
     "$root/tools/perf/frames/OfflineMixin.java" tools/perf/state-memory/*.java

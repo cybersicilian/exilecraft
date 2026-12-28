@@ -49,10 +49,21 @@ public class CheckTraits extends ClassLoader {
                 assert nodes.values().stream().anyMatch(n -> n.fields.stream().anyMatch(f -> f.name.equals(field))) : field;
         }
         long before = size(nodes);
+        if (configs.length > 0) checkViewFlag(nodes, before);
         if(!StateTraitLayout.apply(node))throw new AssertionError("pinned target refused");
         verify(node);
+        assert node.fields.stream().noneMatch(f -> f.name.equals("isAir"));
+        var withReader=original();
+        var reader=new MethodNode(ACC_PRIVATE, "readFlag", "()Z", null, null);
+        reader.visitVarInsn(ALOAD,0);
+        reader.visitFieldInsn(GETFIELD,withReader.name,"isAir","Z");
+        reader.visitInsn(IRETURN);
+        withReader.methods.add(reader);
+        assert StateTraitLayout.apply(withReader);
+        assert withReader.fields.stream().anyMatch(f -> f.name.equals("isAir"));
         new TraitCallbacks().check(node);
         long after = size(nodes);
+        if (configs.length > 0) checkViewFlag(nodes, after);
         for (String unchanged : new String[]{"canOcclude", "mapColor", "liquid"})
             assert node.fields.stream().anyMatch(field -> field.name.equals(unchanged));
         var events = new java.util.ArrayList<String>();
@@ -139,6 +150,17 @@ public class CheckTraits extends ClassLoader {
         writer.visitEnd();
         var bytes = writer.toByteArray();
         return defineClass(name.replace('/','.'),bytes,0,bytes.length);
+    }
+    // FerriteCore's array-map to map-interface rewrite has the same reference width.
+    // The per-holder mode flag is the only instance field added by stateViews.
+    static void checkViewFlag(Map<String,ClassNode> nodes, long base) throws Exception {
+        var holder=nodes.get("net/minecraft/world/level/block/state/StateHolder");
+        var flag=new FieldNode(ACC_PRIVATE | ACC_SYNTHETIC,"exile$stateView$direct","Z",null,null);
+        holder.fields.add(flag);
+        long withFlag=size(nodes);
+        holder.fields.remove(flag);
+        System.out.println("stateViews layout "+base+" -> "+withFlag);
+        assert base==withFlag;
     }
     static long size(Map<String,ClassNode> nodes) throws Exception {
         var model = new CheckTraits().layout("net/minecraft/world/level/block/state/BlockState",nodes);

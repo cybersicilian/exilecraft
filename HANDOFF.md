@@ -70,7 +70,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-28 · [Frames](docs/multiblock-fittings.md) · [Guide](docs/machine-services.md#construction-data-and-previews) #3760** · 92 layouts, 57 families, 37 upgrades. [Size principle](docs/progression/README.md#multiblock-size) · Full Works for four Act 10 machines. Seven families vary in size for scaling or practical benefits. Offline checks passed. Verify assembly, motion, old-save dismantling and reload in #3759.
 
-**2026-12-28 · [States, models and menus](docs/state-memory.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Five trials off by default. Bake keys saved 22.55 MiB per event set in replay. Replay kept 8,244 registrations with 27 supplier classes. Replaying 30 installed mixins measured 128 → 88 bytes per state plus 48 per shared row. Test pistons, lava, drops, menus, RAM and FPS after #3750 clearance. [Decocraft](docs/mesh-memory.md#cold-vertex-layout) saved 15.63 MiB across unopened lists in replay. Recheck first draws.
+**2026-12-28 · [States, models and menus](docs/state-memory.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Six trials default off. Replay saved 16 bytes per unopened map with slower warm reads. Bake keys saved 22.55 MiB per event. 8,244 registrations used 27 supplier classes. 30 mixins measured 128 → 88 bytes per state plus 48 per row. Test pistons, lava, drops, menus, RAM and FPS after #3750 clearance. [Decocraft](docs/mesh-memory.md#cold-vertex-layout) saved 15.63 MiB across unopened lists. Recheck first draws.
 
 **2026-12-28 · [Power conversions](docs/progression/design-calls-laser-power.md) · [#267](https://github.com/cybersicilian/exilecraft/issues/267)** · Fork only for lasers. Stock 160 electrical → 128 beam → 96 electrical. Offline javac, rate sweep and gates passed. Ian kept upstream 1.2.14 pinned.
 
@@ -351,6 +351,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-28 15:48 MST** · codex-mcp-client · `h-b48360` — Deferred full FerriteCore property views in an off-by-default client trial (#3709). **Next:** Keep off.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-28 15:50 MST** · codex-mcp-client · `h-229de1` — Fixed Oritech mask and formed body lighting (#3759, #268). **Next:** Keep #3759 open for remaining layouts, reload and dedicated client visuals.
 - **2026-12-28 15:42 MST** · codex-mcp-client · `h-cba2a9` — Codified multiblock size in the progression principles and linked the seven scalable families and four fixed Works (#3760). **Next:** Apply the principle when reviewing new multiblock layouts.

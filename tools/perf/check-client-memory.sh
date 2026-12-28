@@ -46,7 +46,7 @@ javac -proc:none --release 21 -sourcepath '' -cp "$cp" -d "$tmp/current" \
     "$core"/client/{optional/PunchyExportSnapshot,perf/PackedMap}.java \
     "$core"/mixin/compat/{punchy/CompactTuningMixin,sereneseasons/client/SeasonColorHandlersMixin}.java \
     "$core"/mixin/perf/{CompactAtlasMixin,CompactGeometryMixin,CompactModelPathsMixin}.java \
-    "$core"/compat/{DeferredScreens,RegistrySuppliers,StateTraitLayout}.java \
+    "$core"/compat/{DeferredScreens,RegistrySuppliers,StateTraitLayout,StateViews}.java \
     "$core"/mixin/compat/{CompatMixinPlugin,geckolib/CompactAnimationMixin,geckolib/StreamGeometryMixin}.java \
     "$core"/client/perf/StaticSprite.java tools/perf/CheckSpriteMips.java \
     libs/exile-rules/src/main/java/com/cybersicilian/exile/rules/perf/*.java \

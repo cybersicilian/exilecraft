@@ -255,6 +255,8 @@
     "fancymenu.ScopeProbeMixin",
     "fancymenu.CompactPickerMixin",
     "ferritecore.StateMatrixMixin",
+    "ferritecore.StateViewsMixin",
+    "ferritecore.ViewFactoryMixin",
     "ferritecore.StateDefinitionMixin",
     "sodium.StripTickerMixin",
     "neoforge.StandaloneBc7Mixin",

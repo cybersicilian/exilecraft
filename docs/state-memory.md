@@ -2,7 +2,7 @@
 
 [Memory #3709](https://github.com/cybersicilian/exilecraft/issues/3709) · [Release checks](play-measurements.md) · [Class and texture diagnostics](compact-residency.md)
 
-These five independent client trials are off by default. Compact accepts the individual
+These six independent client trials are off by default. Compact accepts the individual
 flags below. Standard additionally needs `-Dexilecraft.experiment.shared=true`
 ([shared trials](content-consolidation.md)). They use Exile Core
 and the stock pack pins. No launcher setting, registry entry, asset, mod or heap limit
@@ -11,6 +11,7 @@ changes. Omit the property and relaunch to disable each trial.
 | JVM argument for one isolated comparison | Scope | Main risk |
 |---|---|---|
 | `-Dexilecraft.experiment.stateTraits=true` | NeoForge 21.1.267, share eleven values and pack two flags in BlockStateBase | Additional read, private field compatibility |
+| `-Dexilecraft.experiment.stateViews=true` | FerriteCore 7.0.3, defer full property maps | Private field access, concurrent first use and warmed lookup cost |
 | `-Dexilecraft.experiment.smallSelectors=true` | NeoForge 21.1.267, start multipart selector maps at capacity for four entries | Extra resizing on complex models |
 | `-Dexilecraft.experiment.deferredScreens=true` | Oritech 1.2.14, link typed factories on first use | First menu latency and extra wrappers after all menus open |
 | `-Dexilecraft.experiment.registrySuppliers=true` | NeoForge 21.1.267, shared block and item factory classes | Registry compatibility, first invocation |
@@ -41,6 +42,10 @@ and game initialization. Recheck with a new pin and log after dependency changes
 
   The constructor now stores the lava ignition flag and piston reaction in one byte
   before the map-color callback. The five pinned piston reactions and null all round-trip.
+  With stateTraits, NeoForge's private isAir copy can also be omitted when the
+  constructor is the only field user and isAir() delegates to Block.isAir(state).
+  The original property read and public method stay in place. A new field reader,
+  changed access or annotations keep the field. Check reflective access on upgrades.
   The original piston override runs before consulting that byte. Liquid, map color and
   occlusion keep their own fields. Quark 4.1-489 exposes mapColor to LeafCarpetBlock and
   More Culling reads canOcclude. The eleven later values still come from the properties
@@ -181,3 +186,80 @@ After #3750 clearance, confirm both transformations and compare cold start, reso
 reload, peak footprint, GC, world entry, alive play, reconnect and frame times.
 Check mod visibility, item overrides, missing-model warnings, alternate packs and
 rendering with Sodium and Iris. Keep the switch off until these checks pass.
+
+## Deferred property maps
+
+FerriteCore 7.0.3 assigns each multi-state holder a shared property table, a row
+index and an individual FastMapEntryMap pointing back to that holder. Point lookups
+on the map read the table and row. The stateViews client trial defers the wrapper
+until a caller requests a full map. It leaves every state, row, property, owner,
+codec, matrix and registry ID in place. The changes apply to StateHolder, including
+fluid states and the integrated server on a client.
+
+The StateHolder rewrite runs after FerriteCore converts the original array-map field
+to the map interface. It checks all nine field reads and both writes before adding a
+marker interface. The neighbor builder independently verifies the exact allocation
+and uses the deferred path only for marked holders. If either transformation is missing,
+the factory keeps allocating the original view. Single-state definitions still use
+FerriteCore's empty map. Disabling property replacement retains the original maps.
+
+A per-state flag keeps reads of individual values, membership and property names
+on the same direct table path before and after first use. A full map request publishes a real
+FastMapEntryMap once per state using a volatile field and synchronized first access.
+The public and FerriteCore getters return the same instance. Explicit replacements
+return point lookups to the replacement map. No global map tracks the states. Reflection on the private field and
+other transformations added after these checks require separate compatibility review.
+
+Run `~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-state-views.sh "$GAME"`
+with Java 21 and the pinned client. The harness checks three JAR hashes and four
+FerriteCore settings. It applies the actual Accessories, Create and FerriteCore mixins,
+FerriteCore's post-apply rewrite and the client plugin, using a mock mod list.
+It substitutes the verified configuration constants for game configuration queries
+in the isolated neighbor builder. Integer and Boolean properties form synthetic grids.
+
+The 4,096-state transition replay covers property identity, optional reads, invalid
+values, empty maps and explicit replacement. Four readers race first access via both
+getters. The fixture also checks each half of the transformation on its own.
+The 30-mixin layout check in `check-state-memory.sh "$GAME" --stack` accounts for the
+additional mode flag. The original layout stayed at 128 bytes. With stateTraits the
+flag initially pushed 88 bytes to 96. Omitting the unused air copy restored 88.
+
+| 262,144 synthetic holders | Original wrappers | Deferred wrappers | Wrapper space saved |
+|---|---:|---:|---:|
+| No map requests | 262,144 | 0 | 4 MiB |
+| A quarter opened | 262,144 | 65,536 | 3 MiB |
+| All opened | 262,144 | 262,144 | 0 |
+
+Java 21 measured 16 bytes per wrapper. At 2,405,090 block states, the absolute ceiling
+from removing one such wrapper per state is 36.70 MiB, before excluding single-state
+blocks and maps opened by other mods. Actual coverage and process savings are unknown.
+Do not add this upper bound to the layout estimate as measured savings.
+
+**Keep this experiment off in normal play.** A first version that branched on the
+map reference itself slowed warmed reads. With the separate mode flag, the paired
+test below shows a smaller penalty after opening maps. Two more variants using
+virtual calls on the holder or a narrower property argument also took longer at
+full use. The retained version follows FerriteCore's interface calls.
+
+| Full maps opened | Original median CPU | Trial median CPU |
+|---|---:|---:|
+| 0% | 39.76 ms | 34.11 ms |
+| 25% | 28.08 ms | 30.16 ms |
+| 100% | 27.81 ms | 29.41 ms |
+
+Each timing covers 1,048,576 iterations of two point reads and a membership check.
+The comparison warms both implementations and alternates order with four samples per side
+in the same isolated JVM. Cold-map observations overlapped widely. The full-use
+difference was about 1.6 ms per million iterations on this run. Neither this result
+nor smaller retained heap establishes a frame-rate improvement.
+
+A shared-checkout repeat measured 17.61 → 19.12 ms unopened, 20.55 → 19.75 ms
+at quarter use and 19.75 → 20.41 ms fully open. Total heap growth after collection
+went from 16.63 → 12.69 MiB unopened, 16.63 → 13.69 MiB at quarter use and
+14.84 → 14.90 MiB fully open. Those totals include surrounding objects and GC noise.
+Only the wrapper counts above isolate their contribution.
+
+After #3750 clearance, measure the actual fraction of opened maps and both remote
+and integrated play. Compare startup, reload, reconnect, property cycling, fluid
+updates, collisions, rendering, registry synchronization, peak and steady memory,
+frame times and tick times. Reject any regression before considering a default.

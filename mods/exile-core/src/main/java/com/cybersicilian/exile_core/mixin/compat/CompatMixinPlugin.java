@@ -177,6 +177,9 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.equals(SODIUM + "StripTickerMixin"))
             return Boolean.getBoolean("exilecraft.compact") && Boolean.getBoolean("exilecraft.experiment.ichor")
                     && loaded("sodium", "0.8.13+mc1.21.1") && loaded("the_sift", "2.0.6");
+        if (mixinClassName.equals(FERRITECORE + "StateViewsMixin")
+                || mixinClassName.equals(FERRITECORE + "ViewFactoryMixin"))
+            return sharedTrial("stateViews") && loaded("ferritecore", "7.0.3");
         if (mixinClassName.equals(FERRITECORE + "StateDefinitionMixin")
                 || mixinClassName.equals(FERRITECORE + "StateMatrixMixin"))
             return sharedTrial("stateMatrix")
@@ -382,6 +385,10 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
 
     /** Queues the mixin for the audit logged at server start (#1383), checked once the target is finished (#1413). */
     @Override public void postApply(String targetClassName, ClassNode targetClass, String mixinClassName, IMixinInfo mixinInfo) {
+        if (mixinClassName.equals(FERRITECORE + "StateViewsMixin"))
+            com.cybersicilian.exile_core.compat.StateViews.apply(targetClass);
+        if (mixinClassName.equals(FERRITECORE + "ViewFactoryMixin"))
+            com.cybersicilian.exile_core.compat.StateViews.factory(targetClass);
         if (BAKE_KEYS.equals(mixinClassName)) indexBakeKeys(targetClass);
         if (REGISTRY_SUPPLIERS.equals(mixinClassName))
             com.cybersicilian.exile_core.compat.RegistrySuppliers.apply(targetClass);
