@@ -15,7 +15,13 @@ import java.util.Random;
 import java.util.TreeMap;
 import java.util.concurrent.Executors;
 import java.util.zip.ZipFile;
+import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.phys.Vec3;
+import org.joml.Vector3f;
+import software.bernie.geckolib.cache.object.GeoCube;
+import software.bernie.geckolib.cache.object.GeoQuad;
+import software.bernie.geckolib.cache.object.GeoVertex;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
 import software.bernie.geckolib.cache.object.BakedGeoModel;
@@ -67,10 +73,63 @@ public final class CheckMeshCache {
         return (BakedGeoModel) hook.invoke(null, factory, tree, original, manager, id);
     }
 
+    private static GeoBone fixture() {
+        var bone = new GeoBone(null, "corners", false, 0d, false, false);
+        for (int i = 0; i < 16; i++) {
+            var points = new Vector3f[8];
+            for (int j = 0; j < 8; j++)
+                points[j] = new Vector3f((j & 1) == 0 ? -0f : 0f, j & 2, j & 4);
+            // Two distinct vectors with identical bits must remain independently editable.
+            points[7].set(points[6]);
+            var faces = new GeoQuad[6];
+            for (int f = 0; f < 5; f++) {
+                var direction = Direction.values()[f];
+                var normal = direction.step();
+                if (f == 1) normal.x = -normal.x;
+                if (f == 3) normal.y = 0.75f;
+                float u = f == 2 ? Math.nextUp(0.5f) : -0f;
+                float v = f == 4 ? Float.intBitsToFloat(0x7fc00123) : 0.25f;
+                int offset = f % 2 * 4;
+                var vertices = new GeoVertex[]{
+                        new GeoVertex(points[offset], u, v),
+                        new GeoVertex(points[offset + 1], u, f == 4 ? -7f : 1f),
+                        new GeoVertex(points[offset + 2], 1f, 1f),
+                        new GeoVertex(points[offset + 3], 1f, v)};
+                if ((i & 1) != 0) {
+                    var tmp = vertices[1];
+                    vertices[1] = vertices[3];
+                    vertices[3] = tmp;
+                }
+                faces[f] = new GeoQuad(vertices, normal, direction);
+            }
+            bone.getCubes().add(new GeoCube(faces, Vec3.ZERO, Vec3.ZERO, Vec3.ZERO, -0d, false));
+        }
+        return bone;
+    }
+
+    private static void layouts(BakedGeoModel model) {
+        var expected = List.of(fixture());
+        var restored = PackedGeometry.pack(new BakedGeoModel(List.of(fixture()), model.properties()));
+        assert restored.topLevelBones() instanceof PackedGeometry;
+        assert MeshParity.same(expected, restored.topLevelBones(), null) == 320;
+        var cubes = restored.topLevelBones().getFirst().getCubes();
+        cubes.getFirst().quads()[0].normal().x = 77f;
+        assert cubes.get(1).quads()[0].normal().x != 77f;
+
+        // Reject a ninth distinct corner at the last face before releasing any list.
+        var tooMany = fixture();
+        var last = tooMany.getCubes().getLast().quads()[4];
+        last.vertices()[3] = new GeoVertex(new Vector3f(), 1f, 0f);
+        var input = new BakedGeoModel(List.of(tooMany), model.properties());
+        assert PackedGeometry.pack(input) == input && tooMany.getCubes().size() == 16;
+        System.out.println("PASS rectangle windings, raw UVs, normals, mutable aliases and fallback");
+    }
+
     private static void controls(GeometryTree tree, ResourceManager manager, ResourceLocation id, ZipFile zip)
             throws Exception {
         var factory = BakedModelFactory.DEFAULT_FACTORY;
         var model = factory.constructGeoModel(tree);
+        layouts(model);
         assert call(factory, tree, model, manager("file/control", zip), id) == model;
         assert call(new BakedModelFactory.Builtin(), tree, model, manager, id) == model;
         System.setProperty("exilecraft.eagerMeshes", "true");
@@ -182,13 +241,21 @@ public final class CheckMeshCache {
         var ids = new ArrayList<>(MODELS.keySet());
         Collections.shuffle(ids, new Random(3709));
         var times = new ArrayList<Long>();
-        long partial = 0;
+        var stats = ManagementFactory.getPlatformMXBean(com.sun.management.ThreadMXBean.class);
+        long partial = 0, allocated = 0;
+        var cpu = new ArrayList<Long>();
         for (int i = 0; i < ids.size(); i++) {
             var model = MODELS.get(ids.get(i));
+            long startCpu = stats.getCurrentThreadCpuTime();
+            long before = stats.getCurrentThreadAllocatedBytes();
             long t = System.nanoTime();
             model.topLevelBones().iterator();
             long elapsed = System.nanoTime() - t;
-            if (model.topLevelBones() instanceof PackedGeometry) times.add(elapsed);
+            if (model.topLevelBones() instanceof PackedGeometry) {
+                allocated += stats.getCurrentThreadAllocatedBytes() - before;
+                cpu.add(stats.getCurrentThreadCpuTime() - startCpu);
+                times.add(elapsed);
+            }
             if (i + 1 == ids.size() / 4) partial = used();
         }
         long full = used();
@@ -202,6 +269,9 @@ public final class CheckMeshCache {
         System.out.printf("tracked twice=%d retained=%.2f MiB%n", tracked, (used() - start) / 1048576.);
         if (!times.isEmpty()) {
             assert cold < partial && partial < full;
+            Collections.sort(cpu);
+            System.out.printf("first use CPU p95=%.3f ms allocated=%.2f MiB%n",
+                    cpu.get(cpu.size() * 95 / 100) / 1e6, allocated / 1048576.);
             Collections.sort(times);
             System.out.printf("first use p95=%.3f max=%.3f ms%n", times.get(times.size() * 95 / 100) / 1e6, times.getLast() / 1e6);
         }

@@ -130,6 +130,7 @@ public final class CompactAnimationKeys {
      */
     public static final class PackedGeometry extends ForwardingList<GeoBone> implements RandomAccess {
         private static final Direction[] DIRECTIONS = Direction.values();
+        // Worst case with all components explicit. No compressed form needs extra flag bytes.
         // 10 doubles + mirror + three short vector IDs, six faces (direction, normal, four corner IDs and UVs),
         // and up to eight distinct mutable position vectors per cube.
         private static final int MAX_BYTES = 87 + 6 * (13 + 4 * 9) + 8 * 12;
@@ -144,7 +145,7 @@ public final class CompactAnimationKeys {
             roots = Suppliers.memoize(() -> {
                 var raw = LZ4Factory.safeInstance().safeDecompressor().decompress(packed, size);
                 ByteBuffer in = ByteBuffer.wrap(raw);
-                var corners = new Vector3f[8];
+                var corners = new Corners();
                 // One temporary table per expansion. Mutable normals and corners stay private.
                 var vectors = new Vec3[vectorCount];
                 for (var cubes : parts) {
@@ -229,42 +230,155 @@ public final class CompactAnimationKeys {
                     out.put((byte) -1);
                     continue;
                 }
-                if (face.vertices().length != 4) return false;
-                out.put((byte) face.direction().ordinal());
-                put(out, face.normal());
-                for (var vertex : face.vertices()) {
+                var vertices = face.vertices();
+                if (vertices.length != 4) return false;
+                int type = layout(face);
+                out.put((byte) (type | face.direction().ordinal()));
+                if (type == 0) put(out, face.normal());
+                else {
+                    uv(out, vertices[0], type);
+                    uv(out, vertices[2], type);
+                }
+                for (var vertex : vertices) {
                     // Preserve aliases from GeoVertex.withUVs. Coincident corners can be distinct.
                     int slot = 0;
                     while (slot < used && corners[slot] != vertex.position()) slot++;
                     if (slot == corners.length) return false;
-                    out.put((byte) slot);
-                    if (slot == used) {
+                    if (slot < used) out.put((byte) slot);
+                    else {
+                        putCorner(out, vertex.position(), corners, used);
                         corners[used++] = vertex.position();
-                        put(out, vertex.position());
                     }
-                    out.putFloat(vertex.texU()).putFloat(vertex.texV());
+                    if (type == 0) out.putFloat(vertex.texU()).putFloat(vertex.texV());
                 }
             }
             return true;
         }
 
-        private static GeoCube readCube(ByteBuffer in, Vector3f[] corners, Vec3[] vectors) {
+        // 0..7 refer to a previously seen mutable corner. A new corner has a
+        // marker and two bits per axis. Copy only equal component bits, never
+        // the vector object, from the first or most recent distinct corner.
+        private static final int NEW_CORNER = 64;
+
+        private static int source(float value, float first, float last) {
+            return same(value, first) ? 1 : same(value, last) ? 2 : 0;
+        }
+
+        private static void putCorner(ByteBuffer out, Vector3f v, Vector3f[] corners, int n) {
+            if (n == 0) {
+                out.put((byte) NEW_CORNER);
+                put(out, v);
+                return;
+            }
+            var a = corners[0];
+            var b = corners[n - 1];
+            int x = source(v.x, a.x, b.x), y = source(v.y, a.y, b.y), z = source(v.z, a.z, b.z);
+            out.put((byte) (NEW_CORNER | x | y << 2 | z << 4));
+            if (x == 0) out.putFloat(v.x);
+            if (y == 0) out.putFloat(v.y);
+            if (z == 0) out.putFloat(v.z);
+        }
+
+        private static final class Corners {
+            final Vector3f[] values = new Vector3f[8];
+            int count;
+
+            Vector3f read(ByteBuffer in) {
+                int code = in.get();
+                if (code < NEW_CORNER) return values[code];
+                if (code == NEW_CORNER) return values[count++] = position(in);
+                var a = values[0];
+                var b = values[count - 1];
+                return values[count++] = new Vector3f(component(in, code, a.x, b.x),
+                        component(in, code >> 2, a.y, b.y), component(in, code >> 4, a.z, b.z));
+            }
+
+            private static float component(ByteBuffer in, int code, float a, float b) {
+                return switch (code & 3) {
+                    case 1 -> a;
+                    case 2 -> b;
+                    default -> in.getFloat();
+                };
+            }
+        }
+
+        // Negative marks a missing face. Bits 0..2 hold the direction. With
+        // RECT, UVs precede the corners and SWAP selects the other winding.
+        private static final int RECT = 8, SWAP = 16, MIRROR = 32, HALF = 64;
+
+        private static boolean same(float a, float b) {
+            return Float.floatToRawIntBits(a) == Float.floatToRawIntBits(b);
+        }
+
+        // Check the actual axis normal and opposite UV corners, including
+        // negative zero. Keep the full record for any other layout.
+        private static int layout(GeoQuad face) {
+            var d = face.direction();
+            var n = face.normal();
+            if (!same(n.y, d.getStepY()) || !same(n.z, d.getStepZ())) return 0;
+            int flags = RECT;
+            if (!same(n.x, d.getStepX())) {
+                if (!same(n.x, -(float) d.getStepX())) return 0;
+                flags |= MIRROR;
+            }
+            var v = face.vertices();
+            var a = v[0];
+            var c = v[2];
+            if (!matches(v[1], a, c) || !matches(v[3], c, a)) {
+                if (!matches(v[3], a, c) || !matches(v[1], c, a)) return 0;
+                flags |= SWAP;
+            }
+            if (fits(a.texU()) && fits(a.texV()) && fits(c.texU()) && fits(c.texV())) flags |= HALF;
+            return flags;
+        }
+
+        private static boolean matches(GeoVertex point, GeoVertex u, GeoVertex v) {
+            return same(point.texU(), u.texU()) && same(point.texV(), v.texV());
+        }
+
+        private static boolean fits(float f) {
+            return Float.isFinite(f) && same(f, Float.float16ToFloat(Float.floatToFloat16(f)));
+        }
+
+        private static void uv(ByteBuffer out, GeoVertex v, int type) {
+            if ((type & HALF) != 0) {
+                out.putShort(Float.floatToFloat16(v.texU())).putShort(Float.floatToFloat16(v.texV()));
+            } else {
+                out.putFloat(v.texU()).putFloat(v.texV());
+            }
+        }
+
+        private static float uv(ByteBuffer in, int type) {
+            return (type & HALF) != 0 ? Float.float16ToFloat(in.getShort()) : in.getFloat();
+        }
+
+        private static GeoCube readCube(ByteBuffer in, Corners corners, Vec3[] vectors) {
             Vec3 pivot = vector(in, vectors), rotation = vector(in, vectors), size = vector(in, vectors);
             double inflate = in.getDouble();
             boolean mirror = in.get() != 0;
             var faces = new GeoQuad[6];
-            int used = 0;
+            corners.count = 0;
             for (int i = 0; i < faces.length; i++) {
-                int direction = in.get();
-                if (direction < 0) continue;
-                var normal = position(in);
+                int type = in.get();
+                if (type < 0) continue;
+                var direction = DIRECTIONS[type & 7];
                 var vertices = new GeoVertex[4];
-                for (int j = 0; j < vertices.length; j++) {
-                    int slot = in.get();
-                    if (slot == used) corners[used++] = position(in);
-                    vertices[j] = new GeoVertex(corners[slot], in.getFloat(), in.getFloat());
+                Vector3f normal;
+                if ((type & RECT) == 0) {
+                    normal = position(in);
+                    for (int j = 0; j < 4; j++)
+                        vertices[j] = new GeoVertex(corners.read(in), in.getFloat(), in.getFloat());
+                } else {
+                    float x = direction.getStepX();
+                    normal = new Vector3f((type & MIRROR) == 0 ? x : -x, direction.getStepY(), direction.getStepZ());
+                    float u = uv(in, type), v = uv(in, type), s = uv(in, type), t = uv(in, type);
+                    boolean swap = (type & SWAP) != 0;
+                    vertices[0] = new GeoVertex(corners.read(in), u, v);
+                    vertices[1] = new GeoVertex(corners.read(in), swap ? s : u, swap ? v : t);
+                    vertices[2] = new GeoVertex(corners.read(in), s, t);
+                    vertices[3] = new GeoVertex(corners.read(in), swap ? u : s, swap ? t : v);
                 }
-                faces[i] = new GeoQuad(vertices, normal, DIRECTIONS[direction]);
+                faces[i] = new GeoQuad(vertices, normal, direction);
             }
             return new GeoCube(faces, pivot, rotation, size, inflate, mirror);
         }

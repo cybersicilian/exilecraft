@@ -35,14 +35,24 @@ assert config["client"].count(name) == 1
 json.dump(dict(required=True, minVersion=config["minVersion"], package=config["package"],
                compatibilityLevel=config["compatibilityLevel"], mixins=[name]), sys.stdout)
 PYTHON
-javac -J-XX:ActiveProcessorCount=1 -proc:none -sourcepath '' --release 21 -cp "$cp" -d "$tmp" \
+javac -J-Xmx170m -J-XX:TieredStopAtLevel=1 -J-XX:ActiveProcessorCount=1 -proc:none -sourcepath '' --release 21 -cp "$cp" -d "$tmp" \
     "$tmp/GeckoLibConstants.java" "$core"/client/optional/{CompactAnimationKeys,ColdClips,PunchyGeometry}.java \
     "$core"/mixin/compat/{geckolib/CompactAnimationMixin,geckolib/DeferredBoneMixin,geckolib/StreamGeometryMixin,punchy/MappedModelBonesMixin}.java \
     tools/perf/{frames/OfflineMixin,CheckBoneMatrices,InstalledAssets,MeshParity,CheckAnimationLoad,CheckMeshCache,CheckPunchyGeometry,CheckCompactAnimationKeys,CheckColdClips}.java
 cd "$tmp"
-jvm=(java -ea -Xmx384m -XX:+UseSerialGC -XX:ActiveProcessorCount=1 -XX:MarkSweepAlwaysCompactCount=1 -cp "$tmp/woven:$tmp:$cp")
+heap=384m
+if [[ ${2:-} == --meshes ]]; then heap=220m; fi
+jvm=(java -ea "-Xmx$heap" -XX:+UseSerialGC -XX:ActiveProcessorCount=1 -XX:MarkSweepAlwaysCompactCount=1 -cp "$tmp/woven:$tmp:$cp")
 "${jvm[@]}" CheckBoneMatrices weave
 "${jvm[@]}" CheckBoneMatrices
+if [[ ${2:-} == --meshes ]]; then
+    "${jvm[@]}" CheckMeshCache "$game" verify
+    for compact in false true; do
+        echo "compact=$compact"
+        "${jvm[@]}" -Dexilecraft.compact="$compact" CheckMeshCache "$game" candidate
+    done
+    exit 0
+fi
 "${jvm[@]}" CheckCompactAnimationKeys
 "${jvm[@]}" CheckColdClips
 "${jvm[@]}" CheckAnimationLoad "$game" candidate

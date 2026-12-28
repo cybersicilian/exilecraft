@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 13:21 MST, by codex-mcp-client: Shared supplier linkage across 27 Macaw and Pam registries in an opt-in client trial (#3709). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 13:30 MST, by codex-mcp-client: Compressed GeckoLib face and corner records in both profiles, saving 6.7 MiB cold and 4.8 MiB at quarter use offline (#3709). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -104,7 +104,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-28 · [Windows invitation](docs/play-capture.md#windows-playtest-invitation) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · After #3750 verify pre-join exit via cloud.py trials and /perfwatch on join.
 
-**2026-12-28 · [Compact pacing](docs/compact-pacing.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · 14 simulated hardware profiles and texture reload checks passed. 112 launcher options include ten new [opt-ins](docs/launcher-optimizations.md). [Decocraft](docs/mesh-memory.md#furniture-buffer-allocation) keeps its 85-byte default and allocated 157–165 MiB less in replay. Retained heap was unchanged. Four adaptive levels control idle meshes, layers, spare buffers, terrain, Auto view and particles. Native fixture and simulated [Windows timeline](docs/performance.md#check-a-windows-multiplayer-session) passed. Compare actions, paging and p99 on the actual PC. Opt-in Light keeps Auto skins and parks five groups. Both launchers verified 23 copied pins. [Five remote trials](docs/play-measurements.md#compact-multiplayer-trials-on-8) await #3750 clearance and h-d65612. [Exo](http://exo/#/schedule?tab=routines&routine=rn-0c3f46f0564701b442eb0344) · 4096 MiB, 60 FPS. No .8 RAM credit. Check both players and 8 GB Windows.
+**2026-12-28 · [Compact pacing](docs/compact-pacing.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · 14 simulated hardware profiles and texture reload checks passed. 112 launcher options include ten new [opt-ins](docs/launcher-optimizations.md). [Decocraft](docs/mesh-memory.md#furniture-buffer-allocation) keeps its 85-byte default and allocated 157–165 MiB less in replay. Retained heap was unchanged. [GeckoLib](docs/mesh-memory.md#geckolib-face-and-corner-storage) saved 6.7 MiB cold and 4.8 MiB at quarter use in both profiles. Four adaptive levels control idle meshes, layers, spare buffers, terrain, Auto view and particles. Native fixture and simulated [Windows timeline](docs/performance.md#check-a-windows-multiplayer-session) passed. Compare actions, paging and p99 on the actual PC. Opt-in Light keeps Auto skins and parks five groups. Both launchers verified 23 copied pins. [Five remote trials](docs/play-measurements.md#compact-multiplayer-trials-on-8) await #3750 clearance and h-d65612. [Exo](http://exo/#/schedule?tab=routines&routine=rn-0c3f46f0564701b442eb0344) · 4096 MiB, 60 FPS. No .8 RAM credit. Check both players and 8 GB Windows.
 
 **2026-12-28 · Carving [#3752](https://github.com/cybersicilian/exilecraft/issues/3752)** · Enclosed waste can be pared without tearing retained wood; all 23 shipped wood masks have a clean rule-level cut order. Targeted Java checks passed. Full-pack selection, output, grades, stock variant and bone/soft-stock/blade regression remain to be verified on a matching build; issue stays open.
 
@@ -353,6 +353,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-28 13:30 MST** · codex-mcp-client · `h-254585` — Compressed GeckoLib face and corner records in both profiles, saving 6.7 MiB cold and 4.8 MiB at quarter use offline (#3709). **Next:** #3750 h-d65612 include this source.
 - **2026-12-28 13:21 MST** · codex-mcp-client · `h-bb48da` — Shared supplier linkage across 27 Macaw and Pam registries in an opt-in client trial (#3709). **Next:** After #3750 clearance check full startup, registration IDs, creative tabs, sync, memory, FPS and joins on both profiles.
 - **2026-12-28 13:13 MST** · `h-fae7f3` — Pre-join reports (#3709).
 - **2026-12-28 13:12 MST** · me · `h-dcd2a3` — Corrected keg temperature guidance and red wine teaching kit (#3766). **Next:** Run isolated Survival checks for hand input, dial, tankards, both wine batches and XP at low and trained Fermentation; keep #3766 open.

@@ -30,7 +30,7 @@ Storing the parsed tree instead took more heap in an initial test and required r
 
 Only the built-in factory and audited mod sources qualify. Models outside 16–2,048 cubes and
 unsupported face layouts keep their original lists. In the replay 374 of 812 models qualified.
-The byte buffer uses 477 bytes per cube plus four per nonempty cube list. LZ4 uses the Java implementation already
+The byte buffer reserves up to 477 bytes per cube plus four per nonempty cube list. LZ4 uses the Java implementation already
 in Minecraft. The test checks all 73,556 packed cubes and 1,414,472 vertices, including raw
 floating-point bits, UVs, missing faces and identity sharing between corners. It exercises concurrent
 first access, mutation, independent reloads, custom factories and pack overrides.
@@ -82,6 +82,41 @@ the same built-in curve, endpoint and control point identities, argument order a
 duration bits. Scripted values, custom curves, step keys and pack overrides stay separate.
 The test samples the real interpolator at a quarter and three quarters of each replaced
 key. The dictionary lives only during a file bake.
+
+## GeckoLib face and corner storage
+
+Both profiles use this layout with the existing **GeckoLib meshes** option
+(`exilecraft.optimize.geometry`). A rectangular face can store two opposite UV
+pairs and its winding. Each pair uses 16-bit floats only if all four values
+round-trip to the identical 32-bit words. The normal must match the direction
+exactly, allowing a mirrored X component. Other faces retain full normals and UVs.
+New corners can reuse identical coordinate bits from the first or most recent
+corner. A separate index preserves which vertices share a mutable position.
+No recalculation from model dimensions or disk cache is involved.
+
+Run `~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-geometry.sh "$GAME" --meshes`
+on the pinned installation with Java 21. The check compares every packed model with
+an independent bake. It also covers swapped UVs, signed zeros, a NaN payload, custom
+normals, missing faces, coincident corners and a rejected ninth corner. The same
+374 models qualified out of 812, with 73,556 packed cubes and 1,414,472 vertices.
+
+Using this harness with the helper from `fe8e7ba63` and then the new helper gave
+these retained heap increases in MiB. Each sample used a fresh 220 MiB Serial GC
+JVM per profile with one processor. Compare within this table, since the class
+loading baseline differs from the older measurements above.
+
+| Model use | Normal before | Normal after | Compact before | Compact after |
+|---|---:|---:|---:|---:|
+| Loaded | 31.62 | 24.88 | 31.61 | 24.88 |
+| Seeded quarter opened | 50.99 | 46.22 | 51.00 | 46.22 |
+| All opened | 99.37 | 99.37 | 99.37 | 99.37 |
+
+The layout probe measured 13,258,362 → 6,206,523 compressed bytes. Opening every
+packed model allocated 106.47 → 90.80 MiB on the calling thread. First-use CPU p95
+was 1.15 → 1.07 ms in Normal and 1.41 → 1.04 ms in Compact. Wall times varied
+widely, including a 1.17 s outlier in the Normal control. Test first draws and
+reloads in combat on the combined client. These runs establish neither FPS nor
+whole-process RAM on an 8 GB computer.
 
 ## CelesTech machine meshes
 
