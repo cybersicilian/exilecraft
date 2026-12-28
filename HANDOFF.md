@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 22:51 MST, by codex-mcp-client: Wired 60 launcher controls across Compact and Standard (#3709). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 22:53 MST, by codex-mcp-client: Shared Punchy save poses in .8 (#3709). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,7 +64,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-**2026-12-27 · Nightly .8 [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · [Owners](http://exo/office/o-940d12ed4967) · [RAM goal](http://exo/#/orchestrator?t=t-e95a3a660d) · Hold .8 for [nine checks](docs/static-sprite-memory.md#nine-follow-ups-before-source-cutoff) from h-9ffed7 and h-c6799b. One recorder. [.7 data](docs/client-allocations.md). Both profiles need two living visits each on 8 GB Windows, 6 GB target.
+**2026-12-27 · Nightly .8 [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · [Owners](http://exo/office/o-940d12ed4967) · [RAM goal](http://exo/#/orchestrator?t=t-e95a3a660d) · Hold .8 for [nine checks](docs/static-sprite-memory.md#nine-follow-ups-before-source-cutoff) from h-9ffed7 and h-c6799b. One recorder. [.7 data](docs/client-allocations.md). [Punchy](docs/mesh-memory.md#punchy-profile-snapshots) saved 63 MiB offline with repeated poses until edited. Both profiles need two living visits each on 8 GB Windows, 6 GB target.
 
 [State IDs](docs/memory-budget.md#neoforge-block-state-ids) saved 14–32 MiB offline. [Static images and combined QA](docs/static-sprite-memory.md#combined-nightly-8-release-checks) Compact 222 → 103 MiB, Standard 921 → 691. [Launcher Auto](docs/launcher-optimizations.md) covers both targets. All 23 client pins restored byte for byte offline. Rebuild launcher, exile-earlywindow, exile-core, exile-frontier, exile-legends and exile-wilderness together. Confirm hook availability, static screens and generated uploads. Ian has no Windows target yet. Check registry sync, [handles](docs/compact-archives.md), [tints](docs/compact-memory.md), [meshes](docs/mesh-memory.md), HUD, frames, first use, F3+T, overrides, shaders, smoke, Ichor and NeoVitae.
 
@@ -369,11 +369,11 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-27 22:53 MST** · codex-mcp-client · `h-685097` — Shared Punchy save poses in .8 (#3709). **Next:** Test both profiles live.
 - **2026-12-27 22:51 MST** · codex-mcp-client · `h-a94831` — Wired 60 launcher controls across Compact and Standard (#3709). **Next:** Verify combined hooks, RAM, frames and two playable joins.
 - **2026-12-27 22:46 MST** · codex-mcp-client · `h-4a9228` — Added combined .8 package and live QA matrix (#3709). **Next:** Record both profiles, shaders, RAM and reloads in docs/static-sprite-memory.md.
 - **2026-12-27 22:46 MST** · codex-mcp-client · `h-9c02d6` — Both .8 clients reuse block IDs (#3709). **Next:** Test sync, rejoin, RAM and frame times.
 - **2026-12-27 22:44 MST** · codex-mcp-client · `h-6c3492` — Organized 18 Codex threads and six sidechats, verified .7 and linked #3709 owners and results in Office o-940d12ed4967. **Next:** Check current owners, then compare live .8 and .7 in both profiles.
-- **2026-12-27 22:44 MST** · codex-mcp-client · `h-9bbaf1` — Measured .7 Compact and added .8 client allocation, HUD and profile controls (#3709). **Next:** Benchmark focused, living play and rejoin.
 <!-- /composite:deltas -->
 
 Earlier 27 December entries are in [the dated archive](docs/handoff/deltas-2026-12-27.md). Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.

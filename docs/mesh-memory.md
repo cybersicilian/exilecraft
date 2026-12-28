@@ -81,3 +81,41 @@ take precedence. Neither changes the JSON streaming switch. Verify both profiles
 combined build, including F3+T twice, a custom pack, different weapons, Frontier bosses and
 CelesTech machines. Compare matched joins, active gameplay near new models, post-GC heap,
 paging and frame stalls on 8 GB Windows hardware before revising player requirements.
+
+## Punchy profile snapshots
+
+The .6b Compact object count included 196,144 Punchy tuning entries and 394,007 poses after
+collection. That count alone cannot tell us how many were identical or which maps owned them.
+The .7 recording has no comparable object count.
+
+In 3.2c the initial and baseline snapshots persist for profile comparisons. Both .8 profiles
+now share identical entries within each privately owned capture of at least 1,024 items.
+The index accepts up to 4,096 templates per capture. Exact comparisons include both hands,
+item and arm transforms, signed zeros, kinds and flags. Custom selectors, extended payloads
+and nonfinite poses stay separate. Rendering continues to use Punchy's live objects. The
+existing compressed export and read-only delta calculation can use the shared entries.
+Direct mutable access restores independent objects in place, preserving iteration order.
+
+Run `~/.local/bin/agent-check -- bash tools/perf/check-punchy-snapshots.sh "$GAME" 98072`
+with Java 21 and the same cached dependencies as the geometry tests. The test transforms
+the installed mod in isolation and checks five capture sites and five delta reads. It uses
+real tuning, capture and delta methods with generated IDs and 29 repeating arm offsets.
+Every 256th item has a tool override. Two maps of 98,072 entries reproduce the earlier
+entry count by construction. Their 116 distinct templates are specific to this fixture.
+
+| Post-GC heap added in MiB | Normal before | Normal after | Compact before | Compact after |
+|---|---:|---:|---:|---:|
+| Captures and export | 81.17 | 18.27 | 81.18 | 18.28 |
+| All item lookups and two profile comparisons | 81.14 | 18.24 | 81.15 | 18.25 |
+| Direct mutable access to both snapshots | 81.14 | 81.14 | 81.15 | 81.15 |
+
+Each fresh 512 MiB Serial GC JVM measures from a populated live registry, with full compaction
+at each sample. Export compression stays enabled in both arms. Opening both maps took 26–27 ms
+and spent the savings. All-unique inputs kept the original map. Capture plus export timings
+varied with machine load, from 1.46 to 1.33 s in Normal and 2.36 to 3.43 s in Compact.
+Check reload latency, profile changes, save, export, first-person animation and post-GC
+process memory on both clients before crediting any gain toward the 6 GB process target.
+
+Use `-Dexilecraft.optimize.punchySnapshots=false` to disable just this sharing.
+The existing `punchy` option gates the whole tuning mixin, pinned to 3.2c. No changes
+to Punchy Moves, resource pack selection or geometry loading are required.
