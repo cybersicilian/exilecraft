@@ -35,6 +35,7 @@ public final class Plans {
             com.cybersicilian.exile.compat.plan.client.PlanPreview.install();
         DroneOrders.install(modBus);
         modBus.addListener(PlanNetwork::register);
+        com.cybersicilian.exile_core.progress.Acts.listen(BlueprintSharing::sync);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(BlueprintSharing::login);
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) e.accept(TABLE.get());

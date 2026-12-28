@@ -112,7 +112,7 @@ public final class PlanNetwork {
         if (!eligible(p, act)) return reply(req.action == Action.LIST ? Result.LIST : Result.LOCKED, site, NONE);
         var lib = DesignLibrary.of(p);
         if (req.action == Action.LIST) {
-            BlueprintSharing.sync(p, lib);
+            BlueprintSharing.sync(p, act);
             List<Title> titles = lib.titles();
             int start = 0;
             while (titles.size() - start > Library.BATCH) {

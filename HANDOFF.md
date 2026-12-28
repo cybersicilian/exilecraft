@@ -106,7 +106,7 @@ Additional [weapon and mob, boss health and Dynamic Trees status](docs/handoff/c
 
 **2026-12-27 · [Launcher](launcher/README.md#play)** · Build 105 protects active, migration, rollback and pinned instances. Restore recovered all 445 test JARs. Updates follow the pack.
 
-**2026-12-27 · [Journal multiblocks](docs/multiblocks.md#plans-one-viewer-for-every-multiblock)** · Act 6 Blueprint has UUID libraries, M1 codes and direct offers. Unbuilt (#3716).
+**2026-12-27 · [Journal multiblocks](docs/multiblocks.md#plans-one-viewer-for-every-multiblock)** · Act 6 Blueprint has UUID libraries, M1 and online/offline offers. Unbuilt (#3716).
 
 **2026-12-27 · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Ian chose Experimental Auto on eligible packs at up to 8192 MiB. Offline .6 Mac title in 241 s at 7.56 GiB peak sampled RSS with 4 GiB heap, 12 full GCs. Standard 149 s at 18.86 GiB. No 8 GB hardware claim. Title labels checked in files only.
 
@@ -178,7 +178,7 @@ Further current-state details: [current state archive](docs/handoff/current-stat
 
 - Human, M, [#3709](https://github.com/cybersicilian/exilecraft/issues/3709) — Measure multiplayer headroom on a physical 8 GB Windows PC.
 
-- Human, M, [#3716](https://github.com/cybersicilian/exilecraft/issues/3716) — Check machine credit, blueprint migration, M1, two-player offers, rejoin and drones.
+- Human, M, [#3716](https://github.com/cybersicilian/exilecraft/issues/3716) — Check machine credit, blueprint migration, M1, offline offers on rejoin and drones.
 
 - Human, S, [#3715](https://github.com/cybersicilian/exilecraft/issues/3715) — On Nightly .6 verify owner, OP, denied guest and live key changes.
 
@@ -366,6 +366,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-27 18:46 MST** · codex-mcp-client · `h-4b467a` — Offline Blueprint offers (#3716). **Next:** Run PlanGameTest and rejoin after an offline offer.
 - **2026-12-27 18:48 MST** · codex-mcp-client · `h-4a047f` — b35df07bec · Combined heat, humidity, decay and fire risk (#3730). **Next:** Verify in survival with the next requested build. **Issues:** opened #3730.
 - **2026-12-27 18:26 MST** · codex-mcp-client · `h-246913` — Registered block-only Ponder anchors and added runtime missing-anchor diagnostics for #3727. **Next:** In the next requested pack build, inspect missing-anchor logs and verify all eight direct openings, playback, physical H, cards and Ledger/journal; compare an item scene.
 - **2026-12-27 18:21 MST** · codex-mcp-client · `h-818943` — Server-list character profiles survive launcher updates and account switches; validate cached NBT, use nonblocking account skin lookup, refresh roster during play, and preserve the fallback. **Next:** Integration owner: build combined .7 and check two accounts, server-list avatars and refresh after joining, upgrade migration, invalid cache fallback and reconnect.

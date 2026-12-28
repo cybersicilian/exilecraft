@@ -156,8 +156,11 @@ Leave cells marked **Leave clear** open unless using a listed alternative.
    Paint with hotbar blocks. Right drag erases and middle click picks. Lighter cells show support below.
    Change layers above the palette. Use the four arrows under the grid to move the 16-block window.
    Save to the journal or confirm deletion. New drafts trim empty margins. Copies retain the selected box.
-6. **Share a build.** In Blueprint, choose **Share** and select an online player. Both players need
-   Act 6 and the selected layout unlocked. A page turn and a ◆ on Blueprint signal an offer.
+6. **Share a build.** In Blueprint, choose **Share** and search for a player on this server.
+   **● Send** delivers immediately to an online player. **○ Offline · Queue** leaves an offer
+   in their journal for their next login, even if you leave the server. Both players need Act 6
+   and the selected layout unlocked. Offline offers wait for the recipient to reach that Act.
+   Look for ◆ on Blueprint. A page turn signals a live offer.
    Choose **Save copy** for a private design, **Open** for the exact built-in size and mirror, or
    **Decline**. Offers survive logout. Changing or deleting the original withdraws an unsaved design.
    A saved copy stays yours. Sharing never starts construction or changes a pinned hologram.
@@ -182,13 +185,16 @@ Run `PlanGameTest` with MineTorio to check rotation, empty hands, stale requests
 
 The optional `LedgerBlueprints` adapter keeps MineTorio out of Core. The server stores a separate
 `data/exile_blueprints_<UUID>.dat` in the overworld for each owner, with no design-count cap.
+The offline picker remembers account UUIDs and last login names in overworld saved data.
+On upgrade it matches existing player data files against the local profile cache. Players without
+a cached name appear after their next login. The server checks unlocks at delivery and acceptance.
 Existing player-tag pages migrate on access. Unresolved legacy pages stay in the old tag.
 Opening the journal sends names in batches and fetches geometry only for the selected design.
 `Places` encodes the same delta offsets and palette indices as MineTorio. Uploads carry bounded
 geometry only. The server validates every palette and offset, assigns a fresh revision, and resolves
 orders against the authenticated player's own library. A workbench edit also checks the old revision,
 reach and hotbar. Capture and drone preflight run in batches. Run `PlanGameTest` with MineTorio and
-check two UUIDs, direct offers, migration, restart, copy codes and supplied roboports on a remote server (#3716).
+check two UUIDs, live and offline offers, migration, restart, copy codes and supplied roboports on a remote server (#3716).
 
 ## Block by block
 

@@ -169,6 +169,54 @@ public final class PlanGameTest {
         h.succeed();
     }
 
+    @GameTest(template = "empty", templateNamespace = ExileCompat.MOD_ID, batch = BATCH)
+    public static void offlineSharesWaitForTheRightAccount(GameTestHelper h) {
+        var sender = com.cybersicilian.exile_core.progress.ProgressGameTest.player(h, "drafter");
+        var recipient = com.cybersicilian.exile_core.progress.ProgressGameTest.player(h, "returning");
+        var target = recipient.getUUID();
+        var registries = h.getLevel().registryAccess();
+        var directory = BlueprintRecipients.of(sender.server);
+        h.assertTrue(sender.server.getPlayerList().getPlayer(target) == null, "recipient should be offline");
+        h.assertTrue(BlueprintSharing.queue(sender, target, STOREHOUSE, 6).result() == Result.UNAVAILABLE, "unknown UUID");
+        directory.remember(sender.getGameProfile());
+        directory.remember(recipient.getGameProfile());
+        var renamed = new com.mojang.authlib.GameProfile(target, "renamed");
+        directory.remember(renamed);
+        var restored = BlueprintRecipients.read(directory.save(new CompoundTag(), registries), registries);
+        h.assertTrue("renamed".equals(restored.name(target)), "account rename was lost");
+        var buf = new FriendlyByteBuf(Unpooled.buffer());
+        try {
+            var batch = new BlueprintRecipients.Batch(true, List.of(renamed));
+            BlueprintRecipients.Batch.CODEC.encode(buf, batch);
+            h.assertTrue(BlueprintRecipients.Batch.CODEC.decode(buf).equals(batch), "offline picker wire format");
+        } finally {
+            buf.release();
+        }
+        h.assertTrue(BlueprintSharing.queue(sender, sender.getUUID(), STOREHOUSE, 6).result() == Result.UNAVAILABLE, "self");
+        h.assertTrue(BlueprintSharing.queue(sender, target, STOREHOUSE, 5).result() == Result.LOCKED, "sender Act");
+        h.assertTrue(BlueprintSharing.queue(sender, target, Design.fresh(), 6).result() == Result.UNAVAILABLE, "not owned");
+        var builder = new Design.Builder(1, 1, 1);
+        builder.add(0, 0, 0, Blocks.STONE.defaultBlockState());
+        var design = builder.finish(Design.fresh(), "Tower");
+        DesignLibrary.of(sender).put(design);
+        var queued = BlueprintSharing.queue(sender, target, design.id(), 6);
+        h.assertTrue(queued.result() == Result.QUEUED && queued.player().equals("renamed"), "offline receipt");
+        h.assertTrue(BlueprintSharing.queue(sender, target, design.id(), 6).result() == Result.ALREADY, "duplicate");
+        var saved = DesignLibrary.of(sender.server, target).save(new CompoundTag(), registries);
+        var mailbox = DesignLibrary.read(saved, registries);
+        var pending = mailbox.find(queued.token());
+        h.assertTrue(mailbox.titles().isEmpty() && pending.sender().equals(sender.getUUID())
+                && pending.design().equals(design.id()), "offer not persisted privately");
+        h.assertTrue(!BlueprintSharing.unlocked(pending.design(), 5) && BlueprintSharing.unlocked(pending.design(), 6),
+                "premature delivery");
+        h.assertTrue(BlueprintSharing.answer(sender, queued.token(), true, 6).result() == Result.GONE, "wrong UUID");
+        h.assertTrue(BlueprintSharing.answer(recipient, queued.token(), true, 5).result() == Result.LOCKED, "early accept");
+        var copy = BlueprintSharing.answer(recipient, queued.token(), true, 6);
+        h.assertTrue(copy.result() == Result.SAVED && !copy.design().equals(design.id())
+                && DesignLibrary.of(recipient).inbox().isEmpty(), "accept after rejoin");
+        h.succeed();
+    }
+
     @GameTest(template = "empty", templateNamespace = ExileCompat.MOD_ID, batch = "exile_private_designs")
     public static void copyDraftReopenAndOrder(GameTestHelper h) {
         clear(h);

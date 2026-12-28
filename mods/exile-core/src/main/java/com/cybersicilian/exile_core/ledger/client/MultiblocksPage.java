@@ -202,10 +202,16 @@ final class MultiblocksPage {
         c.text(tr("frames.pick_player"), x + 58, top + 3, INK);
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.getConnection() == null) return;
-        var online = mc.getConnection().getListedOnlinePlayers().stream().map(info -> info.getProfile())
+        var connection = mc.getConnection();
+        var online = connection.getListedOnlinePlayers().stream().map(info -> info.getProfile())
                 .filter(p -> !p.getId().equals(mc.player.getUUID()) && !mc.getPlayerSocialManager().shouldHideMessageFrom(p.getId()))
                 .sorted(Comparator.comparing(GameProfile::getName, String.CASE_INSENSITIVE_ORDER)).toList();
-        int y = recipients.draw(c.g(), c.font(), x, top + 19, w(), online, List.of(), c.hot());
+        var players = new ArrayList<>(online);
+        for (GameProfile p : blueprints.offlineRecipients()) {
+            if (connection.getPlayerInfo(p.getId()) == null && !mc.getPlayerSocialManager().shouldHideMessageFrom(p.getId()))
+                players.add(p);
+        }
+        int y = recipients.draw(c.g(), c.font(), x, top + 19, w(), players, List.of(), c.hot());
         var rows = recipients.kept();
         if (rows.isEmpty()) c.text(tr("frames.no_players"), x, y, FADED);
         int fit = Math.max(1, (c.bottom() - y - 13) / ROW);
@@ -214,12 +220,15 @@ final class MultiblocksPage {
             GameProfile player = rows.get(i);
             if (c.mouseX() >= x && c.mouseX() < x + w() && c.mouseY() >= y - 2 && c.mouseY() < y + ROW - 2)
                 c.g().fill(x, y - 2, x + w(), y + ROW - 2, PAPER_SHADE);
-            c.text(Component.literal(player.getName()), x + 3, y, INK);
-            c.right(tr("frames.send_offer").getString(), x + w() - 3, y, BRASS_DARK);
+            boolean offline = connection.getPlayerInfo(player.getId()) == null;
+            String action = tr(offline ? "frames.queue_offer" : "frames.send_offer").getString();
+            String name = (offline ? "○ " : "● ") + player.getName();
+            c.text(Component.literal(c.font().plainSubstrByWidth(name, w() - c.font().width(action) - 12)), x + 3, y, INK);
+            c.right(action, x + w() - 3, y, BRASS_DARK);
             c.hot().add(x, y - 2, w(), ROW, () -> {
                 blueprints.share(frame.id(), player.getId());
                 sharing = false;
-            }, List.of(tr("frames.send_offer_tip", selected.name, player.getName())));
+            }, List.of(tr(offline ? "frames.queue_offer_tip" : "frames.send_offer_tip", selected.name, player.getName())));
         }
         recipients.scroll().arrows(c.g(), c.font(), x + 5, c.bottom() - 10, fit, c.hot());
     }
@@ -265,7 +274,13 @@ final class MultiblocksPage {
             if (custom(f)) button(c, x + slot * 2, row, slot - 2, tr("frames.edit"), "draft_tip",
                     blueprints.atBench() ? () -> blueprints.draft(f.id()) : null);
             if (share) button(c, x + slot * (slots - 1), row, slot - 2, tr(sharing ? "frames.back" : "frames.share"),
-                    sharing ? "back_tip" : "share_tip", () -> sharing = !sharing);
+                    sharing ? "back_tip" : "share_tip", () -> {
+                        sharing = !sharing;
+                        if (sharing) {
+                            recipients.reread();
+                            blueprints.requestRecipients();
+                        }
+                    });
         } else c.text(tr(f.formed() ? "frames.strike" : "frames.controller"), x, c.bottom() - 31, BRASS_DARK);
         actions(c, f);
     }

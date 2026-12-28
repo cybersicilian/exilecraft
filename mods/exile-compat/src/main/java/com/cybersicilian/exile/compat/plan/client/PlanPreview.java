@@ -1,6 +1,8 @@
 package com.cybersicilian.exile.compat.plan.client;
 
+import com.cybersicilian.exile.compat.plan.BlueprintRecipients;
 import com.cybersicilian.exile.compat.plan.BlueprintSharing;
+import com.mojang.authlib.GameProfile;
 import com.cybersicilian.exile.compat.plan.Design;
 import com.cybersicilian.exile.compat.plan.DesignTransfer;
 import com.cybersicilian.exile_core.multiblock.ConstructionOrders;
@@ -44,6 +46,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 /** One adapter for the journal, workbench and corner selection. Never assembles an inventory item. */
 public final class PlanPreview implements LedgerBlueprints {
     private static final PlanPreview INSTANCE = new PlanPreview();
+    private final List<GameProfile> offline = new ArrayList<>();
     private final List<Offer> offers = new ArrayList<>();
     private final List<FrameGuide> incoming = new ArrayList<>();
     private final DesignTransfer.Inbox download = new DesignTransfer.Inbox();
@@ -67,6 +70,7 @@ public final class PlanPreview implements LedgerBlueprints {
     static Component text(String key, Object... args) { return Component.translatable("exile_compat.draft." + key, args); }
 
     @Override public void reset() {
+        offline.clear();
         offers.clear();
         incoming.clear();
         download.clear();
@@ -219,6 +223,20 @@ public final class PlanPreview implements LedgerBlueprints {
         return connection != null && connection.hasChannel(BlueprintSharing.Request.TYPE)
                 && connection.hasChannel(BlueprintSharing.Notice.TYPE);
     }
+
+    @Override public void requestRecipients() {
+        var mc = Minecraft.getInstance();
+        if (mc.player != null && mc.getConnection() != null && mc.getConnection().hasChannel(BlueprintRecipients.Batch.TYPE))
+            PacketDistributor.sendToServer(new BlueprintSharing.Request(BlueprintSharing.Action.DIRECTORY,
+                    mc.player.getUUID(), PlanNetwork.NONE));
+    }
+
+    public static void receive(BlueprintRecipients.Batch batch) {
+        if (batch.first()) INSTANCE.offline.clear();
+        INSTANCE.offline.addAll(batch.players());
+    }
+
+    @Override public List<GameProfile> offlineRecipients() { return offline; }
 
     @Override public List<Offer> offers() { return offers; }
 

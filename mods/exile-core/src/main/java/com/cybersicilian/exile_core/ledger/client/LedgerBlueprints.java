@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.ledger.client;
 
 import com.cybersicilian.exile_core.multiblock.FrameGuide;
+import com.mojang.authlib.GameProfile;
 import java.util.List;
 import java.util.UUID;
 import net.minecraft.core.Direction;
@@ -19,6 +20,8 @@ public interface LedgerBlueprints {
     record Offer(UUID token, UUID sender, String from, ResourceLocation design, String name) {}
     List<Offer> offers();
     boolean canShare();
+    void requestRecipients();
+    List<GameProfile> offlineRecipients();
     void share(ResourceLocation design, UUID recipient);
     void answer(UUID token, boolean accept);
     void paste();

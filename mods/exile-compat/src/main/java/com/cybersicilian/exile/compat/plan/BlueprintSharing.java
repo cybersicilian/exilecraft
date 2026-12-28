@@ -22,11 +22,11 @@ import net.neoforged.neoforge.network.handling.IPayloadHandler;
 public final class BlueprintSharing {
     private BlueprintSharing() {}
 
-    public enum Action { OFFER, ACCEPT, DECLINE }
-    public enum Result { SENT, RECEIVED, PENDING, SAVED, OPEN, DECLINED, GONE, UNAVAILABLE, ALREADY, BUSY, LOCKED, FULL }
+    public enum Action { OFFER, ACCEPT, DECLINE, DIRECTORY }
+    public enum Result { SENT, RECEIVED, PENDING, SAVED, OPEN, DECLINED, GONE, UNAVAILABLE, ALREADY, BUSY, LOCKED, FULL, QUEUED }
     private static final Map<ServerPlayer, Integer> NEXT = new WeakHashMap<>();
 
-    /** For OFFER the UUID identifies an online recipient. For answers it identifies an entry in the caller's inbox. */
+    /** For OFFER the UUID identifies a known account. For answers it identifies an entry in the caller's inbox. */
     public record Request(Action action, UUID target, ResourceLocation design) implements CustomPacketPayload {
         public static final Type<Request> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(ExileCompat.MOD_ID, "share_blueprint"));
         static final StreamCodec<FriendlyByteBuf, Request> CODEC = StreamCodec.of((b, r) -> {
@@ -58,22 +58,32 @@ public final class BlueprintSharing {
         IPayloadHandler<Notice> receive = FMLEnvironment.dist == Dist.CLIENT
                 ? (msg, ctx) -> ctx.enqueueWork(() -> com.cybersicilian.exile.compat.plan.client.PlanPreview.receive(msg))
                 : (msg, ctx) -> {};
+        IPayloadHandler<BlueprintRecipients.Batch> directory = FMLEnvironment.dist == Dist.CLIENT
+                ? (msg, ctx) -> ctx.enqueueWork(() -> com.cybersicilian.exile.compat.plan.client.PlanPreview.receive(msg))
+                : (msg, ctx) -> {};
         event.registrar("1").optional()
+                .playToClient(BlueprintRecipients.Batch.TYPE, BlueprintRecipients.Batch.CODEC, directory)
                 .playToClient(Notice.TYPE, Notice.CODEC, receive)
                 .playToServer(Request.TYPE, Request.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
-                    if (ctx.player() instanceof ServerPlayer p && p.connection.hasChannel(Notice.TYPE))
-                        PacketDistributor.sendToPlayer(p, handle(p, msg));
+                    if (!(ctx.player() instanceof ServerPlayer p) || !p.connection.hasChannel(Notice.TYPE)) return;
+                    if (msg.action == Action.DIRECTORY) {
+                        if (p.connection.hasChannel(BlueprintRecipients.Batch.TYPE) && !p.isSpectator()
+                                && p.isAlive() && Acts.of(p) >= DroneOrders.FIRST_ACT)
+                            BlueprintRecipients.of(p.server).send(p);
+                    } else PacketDistributor.sendToPlayer(p, handle(p, msg));
                 }));
     }
 
     static void login(PlayerEvent.PlayerLoggedInEvent event) {
-        if (event.getEntity() instanceof ServerPlayer p && Acts.of(p) >= DroneOrders.FIRST_ACT && !p.isSpectator())
-            sync(p, DesignLibrary.of(p));
+        if (!(event.getEntity() instanceof ServerPlayer p)) return;
+        BlueprintRecipients.of(p.server).remember(p.getGameProfile());
+        sync(p, Acts.of(p));
     }
 
-    static void sync(ServerPlayer p, DesignLibrary lib) {
-        if (p.connection == null || !p.connection.hasChannel(Notice.TYPE)) return;
-        for (var pending : lib.inbox()) PacketDistributor.sendToPlayer(p, notice(Result.PENDING, pending));
+    static void sync(ServerPlayer p, int act) {
+        if (act < DroneOrders.FIRST_ACT || p.isSpectator() || p.connection == null || !p.connection.hasChannel(Notice.TYPE)) return;
+        for (var pending : DesignLibrary.of(p).inbox())
+            if (unlocked(pending.design, act)) PacketDistributor.sendToPlayer(p, notice(Result.PENDING, pending));
     }
 
     private static Notice notice(Result result, Offer offer) {
@@ -91,7 +101,11 @@ public final class BlueprintSharing {
         if (p.tickCount < NEXT.getOrDefault(p, 0)) return reply(Result.BUSY, msg.target);
         NEXT.put(p, p.tickCount + 20);
         var recipient = p.server.getPlayerList().getPlayer(msg.target);
-        if (recipient == null || !recipient.connection.hasChannel(Notice.TYPE)) return reply(Result.UNAVAILABLE, msg.target);
+        if (recipient == null) {
+            if (!p.connection.hasChannel(BlueprintRecipients.Batch.TYPE)) return reply(Result.UNAVAILABLE, msg.target);
+            return queue(p, msg.target, msg.design, act);
+        }
+        if (!recipient.connection.hasChannel(Notice.TYPE)) return reply(Result.UNAVAILABLE, msg.target);
         Notice result = offer(p, recipient, msg.design, act, Acts.of(recipient));
         if (result.result != Result.RECEIVED) return result;
         PacketDistributor.sendToPlayer(recipient, result);
@@ -99,7 +113,17 @@ public final class BlueprintSharing {
                 result.design, result.name);
     }
 
-    private static boolean unlocked(ResourceLocation design, int act) {
+    // Resolve offline accounts against this world before opening any UUID library. The recipient's
+    // active character can change while away, so check their unlocks on delivery and acceptance.
+    static Notice queue(ServerPlayer from, UUID target, ResourceLocation id, int act) {
+        String player = BlueprintRecipients.of(from.server).name(target);
+        if (player == null || target.equals(from.getUUID()) || from.isSpectator()) return reply(Result.UNAVAILABLE, target);
+        var result = storeOffer(from, target, id, act);
+        return result.result == Result.RECEIVED
+                ? new Notice(Result.QUEUED, result.token, target, player, id, result.name) : result;
+    }
+
+    static boolean unlocked(ResourceLocation design, int act) {
         return act >= DroneOrders.FIRST_ACT && (Design.personal(design)
                 || MultiblockTable.INSTANCE.get(design).filter(def -> def.act() <= act).isPresent());
     }
@@ -107,12 +131,17 @@ public final class BlueprintSharing {
     static Notice offer(ServerPlayer from, ServerPlayer to, ResourceLocation id, int sourceAct, int targetAct) {
         if (from.getUUID().equals(to.getUUID()) || from.server != to.server || from.isSpectator() || to.isSpectator())
             return reply(Result.UNAVAILABLE, to.getUUID());
-        if (!unlocked(id, sourceAct) || !unlocked(id, targetAct)) return reply(Result.LOCKED, to.getUUID());
+        if (!unlocked(id, targetAct)) return reply(Result.LOCKED, to.getUUID());
+        return storeOffer(from, to.getUUID(), id, sourceAct);
+    }
+
+    private static Notice storeOffer(ServerPlayer from, UUID target, ResourceLocation id, int sourceAct) {
+        if (!unlocked(id, sourceAct)) return reply(Result.LOCKED, target);
         String name = Design.personal(id) ? DesignLibrary.of(from).name(id) : Design.clean(id.getPath().replace('_', ' '));
-        if (name == null) return reply(Result.UNAVAILABLE, to.getUUID());
+        if (name == null) return reply(Result.UNAVAILABLE, target);
         var offer = new Offer(UUID.randomUUID(), from.getUUID(), from.getGameProfile().getName(), id, name);
-        var result = DesignLibrary.of(to).offer(offer);
-        if (result != Result.RECEIVED) return reply(result, to.getUUID());
+        var result = DesignLibrary.of(from.server, target).offer(offer);
+        if (result != Result.RECEIVED) return reply(result, target);
         return notice(Result.RECEIVED, offer);
     }
 
