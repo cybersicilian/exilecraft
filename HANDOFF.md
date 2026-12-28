@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 23:04 MST, by codex-mcp-client: Shared Sable physics rows in .8 (#3709, 8220c4741). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 23:10 MST, by codex-mcp-client: Trimmed .8 block atlases, cached furniture by block and closed scanner targets (#3709, de2b0e4c7). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,11 +64,9 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-**2026-12-27 · [Shared text](docs/shared-text.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · English and chemistry saved 13.96 MiB offline. Check live overrides, reload and RAM.
+**2026-12-27 · Nightly .8 [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · [Owners](http://exo/office/o-940d12ed4967) · [6 GB goal](http://exo/#/orchestrator?t=t-e95a3a660d) · One recorder. Compare [.7](docs/client-allocations.md) with two living visits per profile on 8 GB Windows. Hold for [nine checks](docs/static-sprite-memory.md#nine-follow-ups-before-source-cutoff), [atlas and JFR](docs/atlas-rows.md) and [shared client](docs/shared-client-memory.md). Keep Compact at 4 GiB until reload and rejoin show headroom.
 
-**2026-12-27 · Nightly .8 [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · [Owners](http://exo/office/o-940d12ed4967) · [RAM goal](http://exo/#/orchestrator?t=t-e95a3a660d) · Hold .8 for [nine checks](docs/static-sprite-memory.md#nine-follow-ups-before-source-cutoff) from h-9ffed7 and [h-c6799b](docs/shared-client-memory.md). One recorder. [.7 data](docs/client-allocations.md). [Punchy](docs/mesh-memory.md#punchy-profile-snapshots) saved 63 MiB offline with repeated poses until edited. Both profiles need two living visits each on 8 GB Windows, 6 GB target.
-
-[State IDs](docs/memory-budget.md#neoforge-block-state-ids) saved 14–32 MiB and [Sable](docs/memory-budget.md#sable-block-physics) ~5.7 MiB in separate replays. Check physics on reconnect. [Static images and combined QA](docs/static-sprite-memory.md#combined-nightly-8-release-checks) Compact 222 → 103 MiB, Standard 921 → 691. [Launcher Auto](docs/launcher-optimizations.md) releases the idle launcher after Compact opens. Exclude native diagnostics from timings. All 23 pins restored offline. Rebuild launcher, exile-earlywindow, exile-core, exile-frontier, exile-legends and exile-wilderness together. Verify hooks, static screens and generated uploads. Windows target pending. Check registry sync, [handles](docs/compact-archives.md), [tints](docs/compact-memory.md), [meshes](docs/mesh-memory.md), HUD, frames, first use, F3+T, overrides, shaders, smoke, Ichor and NeoVitae.
+Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{earlywindow, core, frontier, legends, wilderness} together. Exclude native diagnostics from timings. Verify [states and physics](docs/memory-budget.md), [text](docs/shared-text.md), [archives](docs/compact-archives.md), [tints](docs/compact-memory.md), [Punchy and meshes](docs/mesh-memory.md), HUD, frames, uploads, scanner logout, overrides, F3+T, shaders, smoke, Ichor and NeoVitae.
 
 **2026-12-27 · [Creation balance](docs/characters.md#boons-and-flaws) · [#3749](https://github.com/cybersicilian/exilecraft/issues/3749)** · [176 trials](docs/creation-playtests.md) cover all choices. Updated abilities, real rations, bead detection, dismount timing and five kits. 84 tests, javac and 126,936 single picks passed. Live play and three GameTests await matching builds.
 
@@ -371,6 +369,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-27 23:10 MST** · codex-mcp-client · `h-9ffed7` — Trimmed .8 block atlases, cached furniture by block and closed scanner targets (#3709, de2b0e4c7). **Next:** Both clients need docs/atlas-rows.md live checks.
 - **2026-12-27 23:04 MST** · codex-mcp-client · `h-c6799b` — Shared .8 Ledger and model data, gated four rendering trials (#3709). **Next:** Both profiles need docs/shared-client-memory.md live checks.
 - **2026-12-27 23:04 MST** · codex-mcp-client · `h-2a8513` — Shared Sable physics rows in .8 (#3709, 8220c4741). **Next:** Verify both joins.
 - **2026-12-27 23:02 MST** · codex-mcp-client · `h-6695b0` — Released idle launcher memory on Compact startup and added opt-in NMT diagnostics (#3709, 062efd554). **Next:** Verify startup, cancellation, matched RAM and playable joins on 8 GB Windows.

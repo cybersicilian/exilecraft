@@ -1,0 +1,42 @@
+# Nightly .8 · block atlas and shared memory checks
+
+[#3709](https://github.com/cybersicilian/exilecraft/issues/3709) · [Owners](http://exo/office/o-940d12ed4967) · [Combined acceptance](static-sprite-memory.md#combined-nightly-8-release-checks)
+
+## What changed
+
+Both profiles keep the packer's exact sprite positions. After stitching, Exile Core walks the placements once more and rounds the occupied height up to a 256-row boundary. The loader still applies its minimum dimensions. Only the block atlas is eligible, with a power-of-two starting height of at least 4096, and mip levels 0 through 8. A missing, out-of-bounds or misaligned placement fails conservatively. No image is cropped or resampled by this step.
+
+Fabric, Applied Energistics 2 and GuideME use normalized UV quadtrees. Simply shrinking the texture drove one Compact finder from roughly 7 to 352 MiB of heap in an early local probe. Many edges crossed a split at every depth. The three trees now index and query V in power-of-two units, with a scale local to each finder across reloads. Rendered UVs still address the real texture. The off control keeps all original dimensions and lookup units. Use the launcher's **Atlas layout** switch or `-Dexilecraft.optimize.atlasRows=false`. The broader `-Dexilecraft.fullAtlas=true` also disables this change.
+
+## Reproduce locally
+
+Use JDK 21, the populated NeoForge 21.1.267 ModDev caches and the pinned game directory. No game or GL context is needed.
+
+```sh
+~/.local/bin/agent-check -- bash tools/perf/check-atlas-rows.sh "/path/to/.minecraft"
+```
+
+The replay applies the three actual client mixins to seven target classes offline. It models directory sources in the vanilla client and the installed .7 client’s top-level jars with .8 sprite policies, then runs STB packing at candidate sizes. It compares on/off runs with identical input and checks bounds, overlap, mip alignment, UV round trips, tree sizes and three queries on every sprite in each finder. It does not reproduce the complete resource stack, generated and single sources, nested packs, live ordering, reload minima, GPU allocation or other transformations on the targets.
+
+| Modeled input | Padded → trimmed | Mip levels included | Raw RGBA8 difference | Nodes per finder off → on |
+|---|---|---|---:|---:|
+| Compact | 8192 × 8192 → 8192 × 4864 | 0–2 | 136.50 MiB | 149,179 → 149,179 |
+| Normal (Standard) | 16384 × 16384 → 16384 × 12288 | 0–4 | 341.00 MiB | 55,742 → 55,742 |
+
+Client `5724fe596b2b`, 30 directory prefixes, 102,762 distinct sprites after 12 panorama exclusions. Each switch position passed 1,849,716 queries. Frame table SHA-256 `849ef5c1f573d2788787f8f11446b11e96d92fd31486073ca460cb3ac0682af8`. These differences describe one modeled texture. The real resource set may cross a different size boundary. Never subtract them from physical footprint or add them to separate image tests.
+
+## Five checks for the combined client
+
+1. **Atlas and native images.** Include Exile Core and the shared launcher setting. Record the live block atlas dimensions at boot and after two reloads. Compare the on/off switch at the same mip level. Inspect animated blocks and items, models using UV lookup, AE2, GuideME, shader packs and texture overrides. Watch both native memory and retained heap. Keep the original layout if either grows or sprites break.
+2. **Class metadata.** The .7 recording provides aggregate counts and about 1,058 MiB of metaspace. Count class space once. A scan of 3,078 FancyMenu and Drippy classes on disk gives no loaded-class cost. Keep features available. Sample loaded/unloaded classes and used/committed metaspace at equivalent phases. Profile the paired menu switch separately if attribution is needed.
+3. **Block states.** Alongside [state IDs and physics](memory-budget.md), FurnitureTable now caches one result per encountered block including misses. Check two property variants of the same block, ordered tag and namespace fallbacks, then rebind tags and reload rules. ID and save data stay unchanged.
+4. **Renderer.** Include Satiscraftory. Verify a scan, expiration, another scan, resize, disconnect mid-pulse and rejoin. The private full-screen color/depth target should be released on the first inactive frame or logout. Check framebuffers, shader textures, post-disconnect plateau and second-join peak. This only helps when the scanner ran.
+5. **Heap and actual RAM.** The .7 reconnect full collection left 3,673 MiB live. Keep Compact at 4 GiB by default. Require measured headroom and healthy frame times and pauses through reload and rejoin before testing 3,840 then 3,584 MiB separately. Match the .7 machine, window, scene and living time. Report the first 50 s separately from sustained play and from the second visit. The goal is 6,000,000,000 bytes for the game process. Also show 6 GiB separately. Track launcher, paging and pressure on an actual 8 GB machine independently.
+
+## Check a saved flight recording
+
+Run `python3 tools/perf/jfr_headroom.py heap.jfr` on a single client recording. Use `--start` and `--end` with ISO timestamps including the offset for matched phases. Use `--timeline` for individual collections and `--caps` to model the selected profile's heap sizes in MiB. The script joins events by GC ID and reports the prior class sample with its own time. It skips incomplete groups. A missing full collection stays unknown.
+
+The .7 two-join file gave 305 paired collections and 71 class samples. Immediately after young collection 303, heap use reached 4,093.9 MiB, only 2.1 MiB below the cap. Full collection 304 paused for 1.150 s and left 3,673.1 MiB, 89.1 MiB over the proposed 3,584 MiB cap. The maximum observed post-collection metaspace was 1,058.6 MiB including 226.7 MiB of class space. Separate young occupancy from full-GC retention. A positive arithmetic margin alone says nothing about allocation bursts, JVM ergonomics, resident pages or smooth play.
+
+In a separate mock registry check, 3,000 furniture queries required three cache rows, preserving property priority, ordered tags, namespace fallback, misses and invalidation. Verify the actual datapack and tag lifecycle in game.
