@@ -26,22 +26,47 @@ public final class ServiceBook extends SimpleJsonResourceReloadListener {
     private ServiceBook() { super(new Gson(), "exile/machine_services"); }
     @SubscribeEvent public static void register(AddReloadListenerEvent e) { e.addListener(INSTANCE); }
 
-    record Module(String name, Upgrade upgrade, Set<ResourceLocation> hosts) {}
-    record Table(Set<ResourceLocation> hosts, Map<ResourceLocation,Module> caps, Set<ResourceLocation> bridges) {
+    record Tier(double scale, int units) {
+        static final Tier BASE = new Tier(1, 1);
+        Tier {
+            if (!(scale >= 1 && scale <= 4) || units < 1 || units > 4)
+                throw new IllegalArgumentException("Invalid service tier");
+        }
+    }
+    record Module(String name, Upgrade upgrade, Set<ResourceLocation> hosts) {
+        Upgrade at(Tier tier) {
+            if (tier.equals(Tier.BASE)) return upgrade;
+            var e = upgrade.effect();
+            double k = tier.scale();
+            return new Upgrade(upgrade.kind(), upgrade.act(), new UpgradeEffect(
+                    e.speed()*k, e.efficiency()*k, e.capacity()*k, e.chambers()*tier.units(),
+                    Math.min(1, e.yield()*k), false));
+        }
+    }
+    record Table(Set<ResourceLocation> hosts, Map<ResourceLocation,Module> caps, Set<ResourceLocation> bridges,
+                 Map<ResourceLocation,Tier> tiers) {
+        Tier tier(ResourceLocation core) { return tiers.getOrDefault(core, Tier.BASE); }
         Module match(ResourceLocation host, ResourceLocation cap) {
             var m = caps.get(cap);
             return m != null && m.hosts.contains(host) ? m : null;
         }
     }
-    private static volatile Table table = new Table(Set.of(), Map.of(), Set.of());
+    private static volatile Table table = new Table(Set.of(), Map.of(), Set.of(), Map.of());
     static Table current() { return table; }
 
     static Table parse(Map<ResourceLocation,JsonElement> files) {
         var hosts = new HashSet<ResourceLocation>();
         var caps = new HashMap<ResourceLocation,Module>();
         var bridges = new HashSet<ResourceLocation>();
+        var tiers = new HashMap<ResourceLocation,Tier>();
         for (var file : new TreeMap<>(files).entrySet()) {
             var root = file.getValue().getAsJsonObject();
+            if (root.has("tiers")) for (var entry : root.getAsJsonObject("tiers").entrySet()) {
+                var id = ResourceLocation.parse(entry.getKey());
+                var json = entry.getValue().getAsJsonObject();
+                var tier = new Tier(GsonHelper.getAsDouble(json, "scale"), json.get("units").getAsBigDecimal().intValueExact());
+                if (tiers.putIfAbsent(id, tier) != null) throw new IllegalArgumentException("Duplicate tier " + id);
+            }
             if (root.has("bridges")) for (var b : root.getAsJsonArray("bridges")) bridges.add(ResourceLocation.parse(b.getAsString()));
             var groups = new HashMap<String,Set<ResourceLocation>>();
             for (var group : root.getAsJsonObject("groups").entrySet()) {
@@ -79,7 +104,7 @@ public final class ServiceBook extends SimpleJsonResourceReloadListener {
             }
         }
         if (bridges.stream().anyMatch(caps::containsKey)) throw new IllegalArgumentException("A bridge cannot also be a cap");
-        return new Table(Set.copyOf(hosts), Map.copyOf(caps), Set.copyOf(bridges));
+        return new Table(Set.copyOf(hosts), Map.copyOf(caps), Set.copyOf(bridges), Map.copyOf(tiers));
     }
 
     @Override protected void apply(Map<ResourceLocation,JsonElement> files, ResourceManager manager, ProfilerFiller profiler) {

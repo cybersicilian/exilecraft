@@ -21,7 +21,40 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 
 /** Existing cores still work in frames. A core behind an observer repeats the watched face. */
 public final class ServiceCore extends Block {
-    public ServiceCore(Properties properties) { super(properties); }
+    private static final net.minecraft.world.level.block.state.properties.IntegerProperty POWER =
+            net.minecraft.world.level.block.state.properties.BlockStateProperties.POWER;
+
+    public ServiceCore(Properties properties) {
+        super(properties.lightLevel(s -> s.getValue(POWER) / 2));
+        registerDefaultState(stateDefinition.any().setValue(POWER, 0));
+    }
+
+    @Override protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<Block, BlockState> builder) {
+        builder.add(POWER);
+    }
+
+    @Override protected boolean isSignalSource(BlockState state) { return state.getValue(POWER) > 0; }
+    @Override protected int getSignal(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos, Direction side) {
+        return state.getValue(POWER);
+    }
+
+    /** Draw over the observer casing. A short single, double or triple stitch also reads without colour. */
+    static void trace(ServerLevel level, ServiceLink link, boolean inward) {
+        int count = ServiceLink.tier(level, link.core()).units();
+        var side = link.side();
+        var eye = link.target().relative(side);
+        for (int i = 0; i < count; i++) {
+            double offset = .23 * (i - (count - 1) * .5);
+            double v = inward ? .055 : -.055;
+            level.sendParticles(net.minecraft.core.particles.ParticleTypes.ELECTRIC_SPARK,
+                    eye.getX() + .5 + offset * side.getStepZ(), eye.getY() + 1.06,
+                    eye.getZ() + .5 + offset * side.getStepX(), 0, side.getStepX() * v, .006, side.getStepZ() * v, 1);
+        }
+    }
+
+    private static String grade(ServerLevel level, BlockPos pos) {
+        return "I".repeat(ServiceLink.tier(level, pos).units()) + "  ";
+    }
 
     @Override protected boolean hasAnalogOutputSignal(BlockState state) { return true; }
     @Override protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
@@ -50,21 +83,22 @@ public final class ServiceCore extends Block {
         if (ServiceBook.current().bridges().contains(ServiceLink.id(server.getBlockState(pos.above())))) {
             for (var side : ServiceLink.SIDES) {
                 var link = ServiceLink.from(server, pos, side);
-                if (link != null) Cue.mark(who, link.target());
+                if (link != null) { Cue.mark(who, link.target()); trace(server, link, true); }
             }
-            who.displayClientMessage(Component.translatableWithFallback("exile_core.service.bridge", "North → South   •   West → East"), true);
+            who.displayClientMessage(Component.translatableWithFallback("exile_core.service.bridge", grade(server, pos) + "North → South   •   West → East"), true);
             return InteractionResult.CONSUME;
         }
         if (ServiceLink.isolated(server, pos)) {
             Cue.mark(who, pos.above());
             return InteractionResult.CONSUME;
         }
-        var text = Component.empty();
+        var text = Component.literal(grade(server, pos));
         boolean found = false;
         for (Direction side : ServiceLink.SIDES) {
             var link = ServiceLink.from(server, pos, side);
             if (link == null) continue;
             Cue.mark(who, link.target());
+            trace(server, link, true);
             if (found) text.append("  ·  ");
             found = true;
             text.append(Component.translatableWithFallback(link.host().getNamespace() + ".multiblock." + link.host().getPath(),
@@ -109,10 +143,24 @@ public final class ServiceCore extends Block {
     }
     @Override protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         boolean connected = false;
+        int signal = 0;
+        ServiceLink first = null;
+        boolean shared = false;
         for (var side : ServiceLink.SIDES) {
             var eye = pos.relative(side);
-            if (level.isLoaded(eye) && level.getBlockState(eye).is(Blocks.OBSERVER)) connected = true;
+            if (!level.isLoaded(eye) || !level.getBlockState(eye).is(Blocks.OBSERVER)) continue;
+            connected = true;
+            var link = ServiceLink.from(level, pos, side);
+            if (link == null || link.module(level) == null) continue;
+            signal = Math.max(signal, ServiceWork.nightSignal(level, link));
+            if (first == null) first = link;
+            else if (Math.floorMod(level.getGameTime() / 20 + pos.asLong(), 4) == 0) {
+                if (!shared) trace(level, first, false);
+                shared = true;
+                trace(level, link, false);
+            }
         }
+        if (signal != state.getValue(POWER)) level.setBlockAndUpdate(pos, state.setValue(POWER, signal));
         level.updateNeighbourForOutputSignal(pos, this);
         if (connected) {
             ServiceTransfer.tick(level, pos);

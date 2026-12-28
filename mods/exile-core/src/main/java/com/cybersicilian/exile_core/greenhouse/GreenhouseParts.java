@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.greenhouse;
 
+import com.cybersicilian.exile_core.multiblock.service.ServiceWork;
 import com.cybersicilian.exile.rules.CleanRoom;
 import com.cybersicilian.exile.rules.GrowRoom;
 import com.cybersicilian.exile.rules.GrowRoom.Test;
@@ -80,6 +81,7 @@ final class GreenhouseParts {
      */
     static int water(FormedMachine m, ServerLevel level) {
         Optional<BlockPos> cistern = cell(m, CISTERN);
+        int perLevel = 0;
         int wetted = 0, owed = m.data().getInt(OWED);
         boolean thirsty = false;
         for (MultiblockPattern.Cell c : m.layout().interior()) {
@@ -88,7 +90,8 @@ final class GreenhouseParts {
             if (!s.is(Blocks.FARMLAND) || s.getValue(FarmBlock.MOISTURE) >= WET_BELOW) continue;
             if (owed <= 0) {
                 if (!draw(level, cistern)) { thirsty = true; break; }
-                owed += WETS_PER_LEVEL;
+                if (perLevel == 0) perLevel = (int) Math.round(WETS_PER_LEVEL / ServiceWork.costFactor(m));
+                owed += perLevel;
             }
             level.setBlock(p, s.setValue(FarmBlock.MOISTURE, FarmBlock.MAX_MOISTURE), Block.UPDATE_CLIENTS);
             owed--;

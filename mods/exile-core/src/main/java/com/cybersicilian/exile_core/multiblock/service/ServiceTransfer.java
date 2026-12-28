@@ -9,7 +9,7 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.items.IItemHandler;
 
 /** A real Create chute bridges two opposed ports through the core.
- * A single item per axis per second, bounded work even for a vault. No intermediate inventory. */
+ * One item per tier per axis per second, bounded work even for a vault. No intermediate inventory. */
 final class ServiceTransfer {
     private ServiceTransfer() {}
     private static final int WINDOW = 8;
@@ -26,14 +26,24 @@ final class ServiceTransfer {
             var input = level.getCapability(Capabilities.ItemHandler.BLOCK, a.target(), a.side());
             var output = level.getCapability(Capabilities.ItemHandler.BLOCK, b.target(), b.side());
             if (input == null || output == null || input == output) continue;
-            var left = pass(input, output, level.getGameTime()/20);
-            if (!left.isEmpty()) Block.popResource(level, core.above(2), left);
+            int limit = ServiceLink.tier(level, core).units();
+            for (int i = 0; i < limit; i++) {
+                var result = move(input, output, level.getGameTime()/20);
+                if (!result.left().isEmpty()) Block.popResource(level, core.above(2), result.left());
+                if (!result.moved()) break;
+                if (i == 0) {
+                    ServiceCore.trace(level, a, true);
+                    ServiceCore.trace(level, b, false);
+                }
+            }
         }
     }
 
-    static ItemStack pass(IItemHandler input, IItemHandler output, long phase) {
+    record Transfer(boolean moved, ItemStack left) {}
+
+    static Transfer move(IItemHandler input, IItemHandler output, long phase) {
         int n = input.getSlots(), m = output.getSlots();
-        if (n <= 0 || m <= 0 || input == output) return ItemStack.EMPTY;
+        if (n <= 0 || m <= 0 || input == output) return new Transfer(false, ItemStack.EMPTY);
         long pages = 1L + (m - 1) / WINDOW;
         int from = (int)((phase / pages) % (1L + (n - 1) / WINDOW)) * WINDOW;
         int to = (int)(phase % pages) * WINDOW;
@@ -43,13 +53,13 @@ final class ServiceTransfer {
             for (int j = to; j < m && j - to < WINDOW; j++) {
                 if (!output.insertItem(j, preview.copy(), true).isEmpty()) continue;
                 var taken = input.extractItem(i, 1, false);
-                if (taken.isEmpty()) return ItemStack.EMPTY;
+                if (taken.isEmpty()) return new Transfer(false, ItemStack.EMPTY);
                 var left = taken.getCount() == 1 && ItemStack.isSameItemSameComponents(preview, taken)
                         ? output.insertItem(j, taken, false) : taken;
-                if (left.isEmpty()) return ItemStack.EMPTY;
-                return i < input.getSlots() ? input.insertItem(i, left, false) : left;
+                if (left.isEmpty()) return new Transfer(true, ItemStack.EMPTY);
+                return new Transfer(false, i < input.getSlots() ? input.insertItem(i, left, false) : left);
             }
         }
-        return ItemStack.EMPTY;
+        return new Transfer(false, ItemStack.EMPTY);
     }
 }

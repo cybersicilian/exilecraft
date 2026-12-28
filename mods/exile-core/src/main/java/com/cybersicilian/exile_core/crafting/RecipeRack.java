@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.crafting;
 
+import com.cybersicilian.exile_core.multiblock.service.ServiceWork;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile.rules.CraftGrid;
 import com.cybersicilian.exile_core.net.ToClient;
@@ -373,6 +374,8 @@ public final class RecipeRack {
         for (BlockPos q : BlockPos.betweenClosed(pos.offset(-reach, -reach, -reach), pos.offset(reach, reach, reach))) {
             if (!q.equals(pos) && level.getBlockEntity(q) != null) places.add(q.immutable());
         }
+        if (station.equals(StationKind.GRAND_ASSEMBLY_TABLE.id()) && level instanceof net.minecraft.server.level.ServerLevel server)
+            ServiceWork.shelves(server, pos, reach, places);
         places.addAll(StationRooms.shelves(level, pos));   // a shop's or study's shelves, however far along the room (#1187, #1185)
         Set<BlockPos> skip = new HashSet<>();
         for (BlockPos at : places) {

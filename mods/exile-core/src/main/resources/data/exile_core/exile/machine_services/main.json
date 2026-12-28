@@ -68,17 +68,6 @@
       "exile_core:teleporter_pad"
     ],
     "instruments": [
-      "exile_core:factory_hall",
-      "exile_core:curing_chamber",
-      "exile_core:spring_house",
-      "exile_core:heartblood_circle",
-      "exile_core:greenhouse",
-      "exile_core:great_cauldron",
-      "exile_core:grand_assembly",
-      "exile_core:observatory",
-      "hbm:rbmk",
-      "exile_core:fusion_reactor",
-      "exile_frontier:rift_stabilizer",
       "exile_core:factory_port"
     ],
     "oritech_work": [
@@ -265,6 +254,31 @@
       "draconicevolution:energy_core",
       "draconicevolution:reactor_core",
       "draconicevolution:reactor_injector"
+    ],
+    "ventilation": [
+      "exile_core:factory_hall",
+      "exile_core:curing_chamber"
+    ],
+    "irrigation": [
+      "exile_core:spring_house"
+    ],
+    "economy": [
+      "exile_core:greenhouse",
+      "exile_core:fusion_reactor",
+      "exile_frontier:rift_stabilizer"
+    ],
+    "bottling": [
+      "exile_core:great_cauldron"
+    ],
+    "supply": [
+      "exile_core:grand_assembly",
+      "exile_core:heartblood_circle"
+    ],
+    "night": [
+      "exile_core:observatory"
+    ],
+    "reactor": [
+      "hbm:rbmk"
     ]
   },
   "assemblies": {
@@ -283,7 +297,9 @@
         "mechanical",
         "furnaces",
         "oritech_work",
-        "stations"
+        "stations",
+        "ventilation",
+        "reactor"
       ]
     },
     "auxiliary_chamber": {
@@ -293,7 +309,10 @@
       "groups": [
         "cutting",
         "work",
-        "wet"
+        "wet",
+        "bottling",
+        "night",
+        "reactor"
       ]
     },
     "heat_exchanger": {
@@ -304,7 +323,9 @@
         "heat",
         "cutting",
         "beam",
-        "oritech_work"
+        "oritech_work",
+        "economy",
+        "reactor"
       ]
     },
     "recovery_assembly": {
@@ -312,7 +333,8 @@
       "kind": "yield",
       "value": 0.1,
       "groups": [
-        "salvage"
+        "salvage",
+        "reactor"
       ]
     },
     "condenser": {
@@ -322,7 +344,8 @@
       "groups": [
         "condensing",
         "wet",
-        "oritech_work"
+        "oritech_work",
+        "irrigation"
       ]
     },
     "pressure_vessel": {
@@ -333,11 +356,26 @@
         "storage",
         "cutting",
         "wet",
-        "condensing"
+        "condensing",
+        "supply"
       ]
     }
   },
   "bridges": [
     "create:chute"
-  ]
+  ],
+  "tiers": {
+    "exile_core:brass_machine_core": {
+      "scale": 1,
+      "units": 1
+    },
+    "exile_core:bronze_machine_core": {
+      "scale": 1.5,
+      "units": 2
+    },
+    "exile_core:cobalt_machine_core": {
+      "scale": 2,
+      "units": 3
+    }
+  }
 }

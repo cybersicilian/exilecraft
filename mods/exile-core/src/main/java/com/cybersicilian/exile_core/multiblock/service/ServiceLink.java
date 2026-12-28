@@ -60,6 +60,10 @@ public record ServiceLink(BlockPos core, BlockPos target, Direction side, Resour
         return id != null && ServiceBook.current().hosts().contains(id) ? new ServiceLink(core.immutable(), at, side, id) : null;
     }
 
+    static ServiceBook.Tier tier(ServerLevel level, BlockPos core) {
+        return ServiceBook.current().tier(id(level.getBlockState(core)));
+    }
+
     ServiceBook.Module module(ServerLevel level) {
         var cap = core.above();
         return level.isLoaded(cap) ? ServiceBook.current().match(host, id(level.getBlockState(cap))) : null;
@@ -73,7 +77,7 @@ public record ServiceLink(BlockPos core, BlockPos target, Direction side, Resour
         if (!cells.contains(new UpgradeSearch.Pos(target.getX(), target.getY(), target.getZ()))) return null;
         var link = from(level, eye.relative(into.getOpposite()), into.getOpposite());
         var module = link == null ? null : link.module(level);
-        return module == null ? null : module.upgrade();
+        return module == null ? null : module.at(tier(level, link.core));
     }
 
     /** Oritech owns its addon slots. Read only our outside service heads, never its addon list. */
@@ -89,7 +93,7 @@ public record ServiceLink(BlockPos core, BlockPos target, Direction side, Resour
             var module = link == null ? null : link.module(level);
             if (module != null) {
                 if (effects == null) effects = new ArrayList<>(2);
-                effects.add(module.upgrade().effect());
+                effects.add(module.at(tier(level, link.core)).effect());
             }
         }
         return effects == null ? UpgradeStats.NONE : UpgradeStats.of(effects);

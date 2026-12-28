@@ -44,11 +44,15 @@ def audit(root, files):
     required = families | stations | {'oritech:'+block for block in ORITECH}
     assert layouts and hand and stations and caps
     assert not required - hosts, sorted(required - hosts)
-    assert 'exile_core:heartblood_circle' not in uses
+    assert not families - uses.keys(), sorted(families - uses.keys())
+    profiles = json.loads((root / 'mods/exile-core/src/main/resources/data/exile_core/exile/fittings/works.json').read_text())
+    for host in families:
+        accepts = profiles.get(host, {}).get('accepts')
+        assert not accepts or uses[host] <= set(accepts), (host, uses[host], accepts)
     print(f'{layouts} layouts, {len(families)} families, {len(hand)} hand processes, '
           f'{len(stations)} ladder stations, {len(hosts)} hosts, {len(caps)} service caps')
     print('Native families with additional cap effects:', len(families & uses.keys()))
-    print('Native meter / exposed ports only:', ', '.join(sorted(families - uses.keys())))
+    print('All native families have an eligible assembly.')
 
 
 if __name__ == '__main__':

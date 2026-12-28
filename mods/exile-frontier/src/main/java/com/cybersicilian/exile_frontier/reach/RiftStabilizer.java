@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.reach;
 
+import com.cybersicilian.exile_core.multiblock.service.ServiceWork;
 import com.cybersicilian.exile.rules.units.LaserPower;
 import com.cybersicilian.exile_core.compat.FormedBeams;
 import com.cybersicilian.exile_core.compat.ae2.BeamCharge;
@@ -79,14 +80,15 @@ public final class RiftStabilizer implements FormedBehaviour {
             ExileHints.fire(sp, "exile_frontier:reach_guide", "window", HintTip.Where.of(level.getBlockState(hit.getBlockPos()), hit.getBlockPos()));
             return ItemInteractionResult.CONSUME;
         }
+        long cost = ServiceWork.cost(m, CROSS_FE);
         // A real crossing is held even before the first beam charge arrives.
         ExileHints.fire(sp, HINT, "formed");
-        if (!(m instanceof BlockEntity be) || !BeamCharge.covers(be, CROSS_FE)) {
+        if (!(m instanceof BlockEntity be) || !BeamCharge.covers(be, cost)) {
             Cue.no(sp, m.controllerPos(), Why.EMPTY);
             return ItemInteractionResult.CONSUME;
         }
         if (ReachTravel.enter(sp, reach.get())) {
-            BeamCharge.drain(be, CROSS_FE);
+            BeamCharge.drain(be, cost);
         } else {
             Cue.no(sp, hit.getBlockPos(), Why.PLACE);
             ExileHints.fire(sp, "exile_frontier:reach_guide", "blocked", HintTip.Where.of(level.getBlockState(hit.getBlockPos()), hit.getBlockPos()));
@@ -104,7 +106,7 @@ public final class RiftStabilizer implements FormedBehaviour {
             Reach destination = window.reach();
             lines.add(Component.translatable("exile_frontier.stabilizer.bound",
                     Component.translatable("exile_frontier.stabilizer.reach." + destination.id)));
-            if (!(m instanceof BlockEntity be) || !BeamCharge.covers(be, CROSS_FE)) {
+            if (!(m instanceof BlockEntity be) || !BeamCharge.covers(be, ServiceWork.cost(m, CROSS_FE))) {
                 lines.add(Component.translatable("exile_frontier.stabilizer.charge"));
             }
             ReachTravel.Entry entry = ReachTravel.preflight(player, destination, false);

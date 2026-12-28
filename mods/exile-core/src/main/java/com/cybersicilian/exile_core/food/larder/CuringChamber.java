@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.food.larder;
 
+import com.cybersicilian.exile_core.multiblock.service.ServiceWork;
 import com.cybersicilian.exile.rules.RoomClimate;
 import com.cybersicilian.exile.rules.Spoilage;
 import com.cybersicilian.exile.rules.multiblock.form.FormLayout;
@@ -87,7 +88,7 @@ public final class CuringChamber implements FormedBehaviour, MachinePanelSource 
             }
             level.playSound(null, chain, SoundEvents.CHAIN_PLACE, SoundSource.BLOCKS, 0.8f, 0.9f);
         } else {
-            rack.advance(today, room(m, level));
+            rack.advance(today, room(m, level), ServiceWork.rate(m));
             boolean readyOnly = CuringPanel.readyOnly(m);
             ItemStack cut = readyOnly ? rack.takeDown(level, cook, s -> true, true) : rack.takeDown(level, cook);
             if (cut.isEmpty()) {
@@ -121,7 +122,8 @@ public final class CuringChamber implements FormedBehaviour, MachinePanelSource 
         Supplier<Spoilage.Storage> once = () -> room[0] != null ? room[0] : (room[0] = roomNow.get());
         ChamberRacks racks = ChamberRacks.read(m.data(), m.level().registryAccess());
         boolean moved = false;
-        for (CuringRack rack : racks.all().values()) moved |= rack.advance(today, once);
+        double speed = ServiceWork.rate(m);
+        for (CuringRack rack : racks.all().values()) moved |= rack.advance(today, once, speed);
         m.data().putLong(ChamberRacks.DAY, today);
         if (moved) racks.write(m.data(), m.level().registryAccess());
         m.changed();
@@ -141,8 +143,9 @@ public final class CuringChamber implements FormedBehaviour, MachinePanelSource 
         ChamberRacks racks = ChamberRacks.read(m.data(), level.registryAccess());
         Supplier<Spoilage.Storage> room = room(m, level);
         long today = FoodStacks.today(level);
+        double speed = ServiceWork.rate(m);
         racks.all().forEach((offset, rack) -> {
-            rack.advance(today, room);
+            rack.advance(today, room, speed);
             BlockPos at = m.controllerPos().offset(offset);
             List<ItemStack> cuts = rack.release(level);
             for (ItemStack cut : cuts) Containers.dropItemStack(level, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, cut);

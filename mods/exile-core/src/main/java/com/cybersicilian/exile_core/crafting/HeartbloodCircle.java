@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.crafting;
 
+import com.cybersicilian.exile_core.multiblock.service.ServiceWork;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.crafting.HeartbloodMessages.Action;
 import com.cybersicilian.exile_core.crafting.HeartbloodMessages.Cast;
@@ -420,7 +421,7 @@ public final class HeartbloodCircle implements FormedBehaviour {
     /** Commit blood and the caster’s offering only after a successful effect. Never write to shared wells. */
     private static State release(ServerPlayer p, Channel c) {
         BlockPos pos = c.tray.getBlockPos();
-        int ticks = c.spell.seconds()*20;
+        int ticks = ServiceWork.ritualDuration(c.master, c.spell.seconds()*20);
         int count = 0;
 
         int amplifier = c.action == Action.HEART_WARD || c.action == Action.RIME_BIND ? 1 : 0;

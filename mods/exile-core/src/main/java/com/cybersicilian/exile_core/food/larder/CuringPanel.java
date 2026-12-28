@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.food.larder;
 
+import com.cybersicilian.exile_core.multiblock.service.ServiceWork;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.food.ExileFood;
 import com.cybersicilian.exile_core.food.FoodStacks;
@@ -104,9 +105,10 @@ final class CuringPanel {
         Item kind = kinds.get(index);
         ChamberRacks racks = ChamberRacks.read(m.data(), level.registryAccess());
         long today = FoodStacks.today(level);
+        double speed = ServiceWork.rate(m);
         for (Map.Entry<BlockPos, CuringRack> e : racks.all().entrySet()) {
             CuringRack rack = e.getValue();
-            rack.advance(today, CuringChamber.room(m, level));
+            rack.advance(today, CuringChamber.room(m, level), speed);
             ItemStack cut = rack.takeDown(level, player, s -> s.is(kind), cured);
             if (cut.isEmpty()) continue;
             if (cut.has(ExileFood.CURED.get())) MachineRecord.add(m, 1);

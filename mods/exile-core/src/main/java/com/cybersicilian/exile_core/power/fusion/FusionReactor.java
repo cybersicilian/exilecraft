@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.power.fusion;
 
+import com.cybersicilian.exile_core.multiblock.service.ServiceWork;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.compat.FormedBeams;
 import com.cybersicilian.exile_core.compat.ae2.BeamCharge;
@@ -130,7 +131,7 @@ public final class FusionReactor implements FormedBehaviour {
 
     /** Why the plasma can't be lit now, or empty when it can: no beam charge for the ignition, or no tritium at hand. */
     public static Optional<Why> cannotIgnite(FormedMachine m, Fuel fuel) {
-        if (beam(m) < igniteFe()) return Optional.of(Why.MISSING);
+        if (beam(m) < ServiceWork.cost(m, igniteFe())) return Optional.of(Why.MISSING);
         return fuel.held() > 0 ? Optional.empty() : Optional.of(Why.MISSING);
     }
 
@@ -138,7 +139,7 @@ public final class FusionReactor implements FormedBehaviour {
     public static boolean ignite(FormedMachine m, Fuel fuel) {
         if (lit(m)) return true;
         if (cannotIgnite(m, fuel).isPresent() || !(m instanceof BlockEntity be)) return false;
-        BeamCharge.drain(be, igniteFe());
+        BeamCharge.drain(be, ServiceWork.cost(m, igniteFe()));
         m.data().putBoolean(LIT, true);
         m.data().putInt(BURN, 0);
         m.changed();
@@ -210,7 +211,7 @@ public final class FusionReactor implements FormedBehaviour {
     @Override
     public Tell tell(FormedMachine m, String part) {
         if (POWER_PORT.equals(part)) return Tell.Reading.of(Tell.Dial.of(Cue.Gauge.FUEL, energy(m) / (double) bufferCap(), new ItemStack(Items.REDSTONE)));
-        if (LASER_PORT.equals(part)) return Tell.Reading.of(Tell.Dial.of(Cue.Gauge.HEAT, lit(m) ? 1.0 : Math.min(1.0, beam(m) / (double) igniteFe()), new ItemStack(Items.BLAZE_POWDER)));
+        if (LASER_PORT.equals(part)) return Tell.Reading.of(Tell.Dial.of(Cue.Gauge.HEAT, lit(m) ? 1.0 : Math.min(1.0, beam(m) / (double) ServiceWork.cost(m, igniteFe())), new ItemStack(Items.BLAZE_POWDER)));
         return null;
     }
 

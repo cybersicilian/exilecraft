@@ -80,7 +80,7 @@ public final class FactoryControllerBlockEntity extends MultiblockControllerBloc
     @Override
     public void serverTick() {
         super.serverTick();
-        if (held && level != null && level.getGameTime() % VENT_TICKS == 0) vent();
+        if (held && level != null && level.getGameTime() % upgrades().ticks(VENT_TICKS) == 0) vent();
     }
 
     @Nullable

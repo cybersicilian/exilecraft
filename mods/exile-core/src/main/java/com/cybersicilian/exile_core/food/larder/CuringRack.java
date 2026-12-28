@@ -120,13 +120,20 @@ public final class CuringRack {
 
     /** Brings every hook up to {@code today}; the room is asked once, and only when a hook needs it. True when any moved. */
     public boolean advance(long today, Supplier<Spoilage.Storage> roomNow) {
+        return advance(today, roomNow, 1);
+    }
+
+    boolean advance(long today, Supplier<Spoilage.Storage> roomNow, double speed) {
         Spoilage.Storage room = null;
         boolean changed = false;
         for (int i = 0; i < hooks.length; i++) {
             Curing.Hook h = hooks[i];
             if (h == null || h.lastDay() >= today) continue;
             if (room == null) room = roomNow.get();
-            hooks[i] = h.advance(today, room);
+            var elapsed = h.advance(today, room);
+            // Only cool time accelerates. Spoilage and time actually hung stay on the calendar.
+            hooks[i] = new Curing.Hook(today, h.coolDays() + (elapsed.coolDays() - h.coolDays()) * speed,
+                    elapsed.keptDays(), elapsed.hungDays());
             changed = true;
         }
         return changed;

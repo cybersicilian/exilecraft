@@ -39,6 +39,26 @@ public final class ServiceGameTest {
     }
 
     @GameTest(template = "empty", templateNamespace = ExileCore.MODID, batch = "service_fittings")
+    public static void chamberAddsBatchesUntilRemoved(GameTestHelper h) {
+        var id = com.cybersicilian.exile_core.alchemy.GreatCauldron.ID;
+        if (!ModList.get().isLoaded("create") || !FormGameTest.placeable(id)) { h.succeed(); return; }
+        var frame = FormGameTest.build(h, id, FormGameTest.hammer());
+        h.assertTrue(FormGameTest.strikeAt(h, frame.struck(), frame.hammer()) == FormService.Outcome.FORMED, "cauldron");
+        var level = h.getLevel();
+        var at = h.absolutePos(frame.controller());
+        var vat = at.east();
+        var core = fit(h, at, Direction.SOUTH);
+        int before = com.cybersicilian.exile_core.alchemy.GreatCauldron.batch(level, vat);
+        level.setBlockAndUpdate(core.above(), block("create:brass_casing").defaultBlockState());
+        h.assertTrue(com.cybersicilian.exile_core.alchemy.GreatCauldron.batch(level, vat) == before + 1, "brass bottles");
+        level.setBlockAndUpdate(core, block("exile_core:cobalt_machine_core").defaultBlockState());
+        h.assertTrue(com.cybersicilian.exile_core.alchemy.GreatCauldron.batch(level, vat) == before + 3, "cobalt bottles");
+        level.removeBlock(core.above(), false);
+        h.assertTrue(com.cybersicilian.exile_core.alchemy.GreatCauldron.batch(level, vat) == before, "chamber removed");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", templateNamespace = ExileCore.MODID, batch = "service_fittings")
     public static void serviceFollowsTheEye(GameTestHelper h) {
         if (!ModList.get().isLoaded("create")) { h.succeed(); return; }
         var frame = FormGameTest.build(h, ResourceLocation.parse("exile_core:gravel_riddle"), FormGameTest.hammer());
@@ -53,6 +73,10 @@ public final class ServiceGameTest {
         h.assertTrue(MachinePanels.upgrades(m).stats().count() == 0, "riddle cannot parallelize");
         l.setBlockAndUpdate(core.above(), block("create:encased_fan").defaultBlockState());
         h.assertTrue(MachinePanels.upgrades(m).stats().ticks(120) == 100, "missing fan bonus");
+        l.setBlockAndUpdate(core, block("exile_core:bronze_machine_core").defaultBlockState());
+        h.assertTrue(MachinePanels.upgrades(m).stats().ticks(130) == 100, "bronze fan");
+        l.setBlockAndUpdate(core, block("exile_core:cobalt_machine_core").defaultBlockState());
+        h.assertTrue(MachinePanels.upgrades(m).stats().ticks(140) == 100, "cobalt fan");
         l.setBlockAndUpdate(at.south(), Blocks.OBSERVER.defaultBlockState().setValue(ObserverBlock.FACING, side));
         h.assertTrue(MachinePanels.upgrades(m).stats().count() == 0, "backwards eye counted");
         h.succeed();
@@ -82,15 +106,21 @@ public final class ServiceGameTest {
             ServiceTransfer.tick(l, core);
             h.assertTrue(original.getStackInSlot(0).isEmpty() && destination.getStackInSlot(0).getCount() == 1,
                     "west to east handoff");
-            h.assertTrue(port.insertItem(0, new ItemStack(Items.APPLE), false).isEmpty(), "second insertion");
+            l.setBlockAndUpdate(core, block("exile_core:cobalt_machine_core").defaultBlockState());
+            original.insertItem(0, new ItemStack(Items.APPLE, 4), false);
+            ServiceTransfer.tick(l, core);
+            h.assertTrue(original.getStackInSlot(0).getCount() == 1 && destination.getStackInSlot(0).getCount() == 4,
+                    "cobalt moves exactly three");
+            var current = l.getCapability(Capabilities.ItemHandler.BLOCK, core, Direction.EAST);
+            h.assertTrue(current != null, "cobalt port unavailable");
             var valve = Blocks.LEVER.defaultBlockState()
                     .setValue(net.minecraft.world.level.block.LeverBlock.FACE, net.minecraft.world.level.block.state.properties.AttachFace.FLOOR);
             l.setBlockAndUpdate(core.above(), valve.setValue(net.minecraft.world.level.block.LeverBlock.POWERED, true));
-            h.assertTrue(port.getSlots() == 0 && port.extractItem(0, 1, false).isEmpty(), "isolation valve");
+            h.assertTrue(current.getSlots() == 0 && current.extractItem(0, 1, false).isEmpty(), "isolation valve");
             l.setBlockAndUpdate(core.above(), valve);
-            h.assertTrue(port.getStackInSlot(0).getCount() == 1, "port did not reopen");
+            h.assertTrue(current.getStackInSlot(0).getCount() == 1, "port did not reopen");
             l.removeBlock(at.east(), false);
-            h.assertTrue(port.extractItem(0, 1, false).isEmpty() && original.getStackInSlot(0).getCount() == 1, "cached link survived");
+            h.assertTrue(current.extractItem(0, 1, false).isEmpty() && original.getStackInSlot(0).getCount() == 1, "cached link survived");
             h.succeed();
         });
     }
@@ -101,10 +131,10 @@ public final class ServiceGameTest {
         var output = new net.neoforged.neoforge.items.ItemStackHandler(1);
         input.setStackInSlot(0, new ItemStack(Items.APPLE, 2));
         output.setStackInSlot(0, new ItemStack(Items.APPLE, 64));
-        h.assertTrue(ServiceTransfer.pass(input, output, 0).isEmpty() && input.getStackInSlot(0).getCount() == 2,
+        h.assertTrue(!ServiceTransfer.move(input, output, 0).moved() && input.getStackInSlot(0).getCount() == 2,
                 "full output took input");
         output.extractItem(0, 1, false);
-        h.assertTrue(ServiceTransfer.pass(input, output, 1).isEmpty() && input.getStackInSlot(0).getCount() == 1
+        h.assertTrue(ServiceTransfer.move(input, output, 1).moved() && input.getStackInSlot(0).getCount() == 1
                 && output.getStackInSlot(0).getCount() == 64, "meter did not conserve stacks");
         h.succeed();
     }
@@ -125,6 +155,19 @@ public final class ServiceGameTest {
             var after = ((Number)speed.invoke(be)).doubleValue();
             h.assertTrue(Math.abs(after * 1.2 - before) < .0001 && ((java.util.List<?>)slots.invoke(be)).isEmpty(),
                     "service did not apply exactly once");
+            var other = core.east(2);
+            l.setBlockAndUpdate(other, block("oritech:pulverizer_block").defaultBlockState());
+            var second = l.getBlockEntity(other);
+            var baseline = ((Number)speed.invoke(second)).doubleValue();
+            l.setBlockAndUpdate(core.east(), Blocks.OBSERVER.defaultBlockState().setValue(ObserverBlock.FACING, Direction.EAST));
+            l.setBlockAndUpdate(core, block("exile_core:cobalt_machine_core").defaultBlockState());
+            h.assertTrue(Math.abs(((Number)speed.invoke(be)).doubleValue() * 1.4 - before) < .0001
+                    && Math.abs(((Number)speed.invoke(second)).doubleValue() * 1.4 - baseline) < .0001,
+                    "both arms share the same cobalt fan");
+            l.removeBlock(core.east(), false);
+            h.assertTrue(Math.abs(((Number)speed.invoke(second)).doubleValue() - baseline) < .0001
+                    && Math.abs(((Number)speed.invoke(be)).doubleValue() * 1.4 - before) < .0001,
+                    "removing one eye must leave the other arm working");
             l.removeBlock(core, false);
             h.assertTrue(Math.abs(((Number)speed.invoke(be)).doubleValue() - before) < .0001, "lingering service");
             h.succeed();

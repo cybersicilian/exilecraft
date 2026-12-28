@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.greenhouse;
 
+import com.cybersicilian.exile_core.multiblock.service.ServiceWork;
 import com.cybersicilian.exile.rules.GrowRoom;
 import com.cybersicilian.exile.rules.multiblock.MultiblockPattern;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
@@ -73,18 +74,19 @@ public final class HydroponicLoop {
         IItemHandler food = nutrients(m, level);
         if (water == null) return want(m, Want.WATER, 0);
         if (food == null) return want(m, Want.FERTILISER, 0);
+        int dose = (int) ServiceWork.cost(m, WATER_PER_FEED);
         int fed = 0;
         Want lacks = Want.NONE;
         for (BlockPos t : trays) {
             BlockState s = level.getBlockState(t);
             if (!(s.getBlock() instanceof HydroponicTrayBlock) || s.getValue(HydroponicTrayBlock.NUTRIENT) > HydroponicTrayBlock.MAX - DOSES) continue;
             int slot = slot(food);
-            FluidStack drawn = water.drain(WATER_PER_FEED, IFluidHandler.FluidAction.SIMULATE);
-            if (slot < 0 || drawn.getAmount() < WATER_PER_FEED || !drawn.is(FluidTags.WATER)) {
+            FluidStack drawn = water.drain(dose, IFluidHandler.FluidAction.SIMULATE);
+            if (slot < 0 || drawn.getAmount() < dose || !drawn.is(FluidTags.WATER)) {
                 lacks = slot < 0 ? Want.FERTILISER : Want.WATER;
                 break;
             }
-            water.drain(WATER_PER_FEED, IFluidHandler.FluidAction.EXECUTE);
+            water.drain(dose, IFluidHandler.FluidAction.EXECUTE);
             food.extractItem(slot, 1, false);
             level.setBlock(t, s.setValue(HydroponicTrayBlock.NUTRIENT, s.getValue(HydroponicTrayBlock.NUTRIENT) + DOSES), Block.UPDATE_CLIENTS);
             fed++;

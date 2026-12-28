@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.alchemy;
 
+import com.cybersicilian.exile_core.multiblock.service.ServiceWork;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.multiblock.MultiblockTable;
 import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
@@ -55,7 +56,8 @@ public final class GreatCauldron implements FormedBehaviour {
      * cauldron (its master is a block away, corners too), else 1.
      */
     public static int batch(Level level, BlockPos pos) {
-        return machineOf(level, pos).isPresent() ? batchSize() : 1;
+        return machineOf(level, pos).map(m -> batchSize() + Math.min(3,
+                ServiceWork.stats(m).jobs() - 1)).orElse(1);
     }
 
     /** The definition's {@code properties.great_cauldron.batch}, 3 when unset; 1 at least. */

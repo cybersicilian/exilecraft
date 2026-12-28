@@ -35,6 +35,38 @@ public final class ServiceBookTest {
         check(table.match(id("oritech:refinery_block"), id("create:fluid_tank")) != null, "refinery condenser");
         var speed = table.match(host, fan).upgrade();
         var jobs = table.match(host, bay).upgrade();
+        var bronze = table.tier(id("exile_core:bronze_machine_core"));
+        var cobalt = table.tier(id("exile_core:cobalt_machine_core"));
+        check(table.tier(id("exile_core:brass_machine_core")).equals(ServiceBook.Tier.BASE)
+                && bronze.units() == 2 && cobalt.units() == 3, "service tier order");
+        for (var module : table.caps().values()) {
+            var a0 = module.upgrade().effect();
+            var a1 = module.at(bronze).effect();
+            var a2 = module.at(cobalt).effect();
+            check(!a0.equals(a1) && !a1.equals(a2), "each grade changes " + module.name());
+        }
+        check(table.match(id("exile_core:observatory"), bay).at(cobalt).effect().chambers() == 3, "night output");
+        check(table.match(id("exile_core:great_cauldron"), bay).at(bronze).effect().chambers() == 2, "batch");
+        check(table.match(id("hbm:rbmk"), bay) != null, "existing reactor grid adapter");
+        var vault = id("create:item_vault");
+        for (String name : List.of("grand_assembly", "heartblood_circle"))
+            check(table.match(id("exile_core:" + name), vault).at(cobalt).effect().capacity() == .5, name);
+        for (String name : List.of("exile_core:greenhouse", "exile_core:fusion_reactor", "exile_frontier:rift_stabilizer", "hbm:rbmk")) {
+            var cost = table.match(id(name), id("minecraft:copper_grate")).at(cobalt).effect();
+            check(Math.round(250 * UpgradeStats.of(List.of(cost)).fuel()) == 192, name);
+        }
+        for (String name : List.of("factory_hall", "curing_chamber"))
+            check(table.match(id("exile_core:" + name), fan).at(cobalt).effect().speed() == .4, name);
+        check(table.match(id("exile_core:spring_house"), id("create:fluid_tank")).at(cobalt).effect().speed() == .4, "spring");
+        check(table.match(processor, fan).at(cobalt).effect().speed() == .4, "Oritech tier");
+        for (int invalid : new int[]{0, 5}) {
+            var broken = file.deepCopy();
+            broken.getAsJsonObject().getAsJsonObject("tiers").getAsJsonObject("exile_core:cobalt_machine_core").addProperty("units", invalid);
+            try {
+                ServiceBook.parse(Map.of(id("test:broken"), broken));
+                throw new AssertionError("Invalid tier accepted");
+            } catch (IllegalArgumentException expected) {}
+        }
         var center = new UpgradeSearch.Pos(0,0,0);
         var a = new UpgradeSearch.Pos(1,0,0);
         var b = new UpgradeSearch.Pos(-1,0,0);
@@ -61,6 +93,6 @@ public final class ServiceBookTest {
             ServiceBook.parse(Map.of(id("test:a"), file, id("test:b"), file));
             throw new AssertionError("Ambiguous caps accepted");
         } catch (IllegalArgumentException expected) {}
-        System.out.println("OK: " + table.hosts().size() + " hosts, " + table.caps().size() + " assemblies, shared/per-host effects, budgets, invalid data");
+        System.out.println("OK: " + table.hosts().size() + " hosts, " + table.caps().size() + " assemblies, three grades, eleven specialist families, shared/per-host effects, budgets, invalid data");
     }
 }

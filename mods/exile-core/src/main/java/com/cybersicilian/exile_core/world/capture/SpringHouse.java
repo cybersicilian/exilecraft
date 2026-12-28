@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.world.capture;
 
+import com.cybersicilian.exile_core.multiblock.service.ServiceWork;
 import com.cybersicilian.exile.rules.RoomClimate;
 import com.cybersicilian.exile.rules.WaterCapture;
 import com.cybersicilian.exile_core.ExileCore;
@@ -118,9 +119,10 @@ public final class SpringHouse implements FormedBehaviour, MachinePanelSource {
         BlockPos at = m.controllerPos();
         if (Math.floorMod(level.getGameTime() + at.asLong(), PASS) != 0) return;
         Seep s = seep(level, at);
-        m.data().putInt(RATE, s.mbMinute());
+        int rate = (int) Math.round(s.mbMinute() * ServiceWork.rate(m));
+        m.data().putInt(RATE, rate);
         m.data().putBoolean(FROZEN, s.frozen());
-        fill(m, s.mbMinute() * (double) PASS / WaterCapture.MINUTE_TICKS);
+        fill(m, rate * (double) PASS / WaterCapture.MINUTE_TICKS);
         if (MachineSettings.running(m)) pour(m, level);
         m.changed();
     }

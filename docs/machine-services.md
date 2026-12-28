@@ -16,26 +16,56 @@ Use the core with an empty hand to highlight each watched face and preview match
 
 One core can serve multiple sides. Each side repeats only the machine directly opposite. For example, put a mill north of the core and a wash plant west of it with one outward-looking observer on each arm. Connect the mill's output to the plant's input with a belt or pipe between the south and east faces. Each machine retains its inventory. A transfer still needs a transport system. Remove an eye to disconnect that side.
 
-**Direct handoff.** Put a Create Chute on the core and aim two eyes outward on opposite sides. The machine on the north side feeds the south side, and west feeds east. Each pair transfers at most one item per second. Each attempt checks up to eight input and eight output slots, cycling through large inventories. A full receiver leaves the product at its source. The chute is the fitting and its own inventory is separate. Use belts and funnels for high throughput.
+**Direct handoff.** Put a Create Chute on the core and aim two eyes outward on opposite sides. The machine on the north side feeds the south side, and west feeds east. Each pair transfers up to one, two or three items per second according to core grade. Each item attempt checks up to eight input and eight output slots, cycling through large inventories. A full receiver leaves the product at its source. The chute is the fitting and its own inventory is separate. Use belts and funnels for high throughput.
 
 ## Fit a cap
 
-Place one of these blocks on top of the core. A single cap can serve compatible machines on multiple arms. A machine can also take a different assembly on another side. Use an exposed exterior face. On Oritech, place the eye against the controller for a rate change, or a configured port core to extend its connection.
+Place one of these blocks on top of the core. The table gives brass values. A single cap can serve compatible machines on multiple arms. A machine can also take a different assembly on another side. Use an exposed exterior face. On Oritech, place the eye against the controller for a rate change, or a configured port core to extend its connection.
 
 | Assembly | Cap | Effect on compatible machines |
 |---|---|---|
 | Air handler | Create Encased Fan | 20% more work rate |
 | Auxiliary chamber | Create Brass Casing | One additional job per cycle, subject to normal materials, output space and power |
 | Heat exchanger | Copper Grate | 1.15 times the work per unit of fuel or charge |
-| Recovery assembly | Create Millstone | 10 percentage points of recovery on the Fish Weir and Abattoir |
+| Recovery assembly | Create Millstone | 10 percentage points of recovery on the Fish Weir and Abattoir, or improved reactor recovery |
 | Condenser | Create Fluid Tank | 20% more work rate on wet processes |
 | Pressure vessel | Create Item Vault | 25% additional local capacity |
 
 These are passive upgrades. Caps use existing upgrade effects. They do not create gas, simulate heat transfer or manufacture byproducts. A tank or vault used as a cap keeps its own contents separate. Disconnecting a port never copies stacks or moves them on its own.
 
+## Grade and connections
+
+Replace only the Machine Core to change grade. Use an empty hand on it to see the grade and trace each connection. The short sparks above the observers show direction during a chute transfer. A shared cap pulses toward its compatible faces every four seconds. The number of sparks matches the grade. A connection shows physical compatibility. Each machine still decides which upgrades fit its budget.
+
+| Core | Fan or condenser | Exchanger work per unit | Vault | Recovery | Chamber jobs or chute items per second per axis |
+|---|---:|---:|---:|---:|---:|
+| Brass I | +20% | +15% | +25% | +10 points | 1 |
+| Bronze II | +30% | +22.5% | +37.5% | +15 points | 2 |
+| Cobalt III | +40% | +30% | +50% | +20 points | 3 |
+
+One air handler between the Factory Hall controller and a Curing Chamber wall serves both. Set their faces four blocks apart with the core halfway between them. The two observers face away from each other. Add the fan above the core and leave the two other sides open for piping or inspection.
+
+## Specialist uses
+
+| Family | Assembly | What changes |
+|---|---|---|
+| Factory Hall | Air handler on the controller | Vents the interior more frequently. The full pollution still moves outside. |
+| Curing Chamber | Air handler | Cool days cure and age food faster, up to twice the normal rate. Warm days and spoilage use the normal calendar. |
+| Spring House | Condenser | Collects more seep water, up to twice the local rate. Climate and overflow still apply. |
+| Greenhouse | Heat exchanger | More wettings per cistern level and less water per hydroponic dose. The seal and fertiliser requirements stay in force. |
+| Fusion Reactor | Heat exchanger | Reduces ignition charge. A burner still needs tritium. |
+| Rift Stabilizer | Heat exchanger | Reduces charge per successful crossing. Window and landing checks still apply. |
+| Great Cauldron | Auxiliary chamber | Adds one to three extra batches when bottling starts, up to three extra in total. Each vial still needs a container. |
+| Grand Assembly | Pressure vessel | Draws ingredients from containers two, three or four blocks beyond normal reach along the four straight horizontal lines through the table. Multiple vessels reach up to eight extra blocks. |
+| Heartblood Circle | Pressure vessel | The strongest vessel extends timed potion effects by up to 50%. Costs, offering, channel time and zero ordinary slots stay the same. |
+| Observatory | Auxiliary chamber | The core glows and outputs redstone strength 5, 10 or 15 on clear lines of sight to the local night sky. Run dust to another machine's redstone input for a night shift. It checks once a second. |
+| RBMK | Air handler, exchanger, chamber or recovery assembly | Uses the reactor's existing rod speed, burnup, grid size and recovery rules. One chamber already reaches the grid limit of 19. |
+
+The exchanger can at most halve water and beam costs on these specialist machines. A cobalt exchanger, for example, takes a 250 mB hydroponic dose down to 192 mB. The tank on a condenser and the vault on a pressure vessel retain their own storage.
+
 ## Compatibility and tests
 
-- The reloadable catalog lives in `data/exile_core/exile/machine_services/main.json`. Groups list formed family IDs (group shared by all sizes), controller definitions and exact physical block IDs. Membership grants the meter and access to available sided ports. Only listed assembly groups receive the associated stat. Keep optional mod IDs in data.
+- The reloadable catalog lives in `data/exile_core/exile/machine_services/main.json`. Groups list formed family IDs (group shared by all sizes), controller definitions and exact physical block IDs. Membership grants the meter and access to available sided ports. Only listed assembly groups receive the associated stat. Keep optional mod IDs in data. Each tier defines a fractional effect multiplier (scale) and a whole throughput count (units). The base tier defaults to one of each.
 - A cap block identifies exactly one assembly across packs. Invalid data retains the previous table. Override the file at the same location to change it. Support new effects by implementing the consumer first. Do not grant speed or extra output to machines with no matching operation.
 - Exile uses the existing upgrade budget and kind filter. Oritech processors apply external speed and efficiency to their native rate once. Native slots, extenders, ownership and recipe choices remain with Oritech. Third-party machines without an upgrade reader retain the port and meter only.
 - Run `python3 -B tools/multiblocks/check_services.py` and the standalone `ServiceBookTest` with the catalog path. On the combined game build run `ServiceGameTest` with Create and Oritech installed. Verify rotation, full outputs, multiple arms, cap removal, unload, reload and disconnected pipes on a real server.
