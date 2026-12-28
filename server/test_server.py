@@ -1,5 +1,6 @@
 """Offline tests. The subprocess emulates console traffic, never starts Minecraft."""
 import asyncio
+import gzip
 import hashlib
 from io import BytesIO
 from types import SimpleNamespace
@@ -84,6 +85,28 @@ class Fixture:
 
 
 class Packaging(Fixture, unittest.TestCase):
+    def test_sim_home_moves_only_on_managed_promotion(self):
+        old = self.store.game(self.candidate())
+        new = self.store.game(self.candidate())
+        path = Path("world/data/exile_core_sim.dat")
+        (old / path).parent.mkdir(parents=True)
+        def saved(home):
+            value = str(home.resolve() / "world").encode("ascii")
+            return (b"\x0a\0\0\x0a\0\x04data\x08\0\x04home" + len(value).to_bytes(2, "big")
+                    + value + b"\x08\0\x05token\0\x03abc\x03\0\x05taken\0\0\0\x05\0\0")
+        original = gzip.compress(saved(old))
+        (old / path).write_bytes(original)
+        migrate(old, new)
+        self.assertEqual(gzip.decompress((new / path).read_bytes()), saved(new))
+        self.assertEqual((old / path).read_bytes(), original)
+        (old / path).write_bytes(gzip.compress(saved(self.tmp / "other")))
+        with self.assertRaisesRegex(ValueError, "previous simulation home"):
+            migrate(old, new)
+        (old / path).write_bytes(original)
+        (new.parent / ".managed").unlink()
+        with self.assertRaisesRegex(ValueError, "sibling managed"):
+            migrate(old, new)
+
     def test_local_channel_without_cloud_tools(self):
         sha, source = self.publish()
         mirror = self.tmp / "private"

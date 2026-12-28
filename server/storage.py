@@ -1,5 +1,6 @@
 """Only a healthy, sealed generation can become the active game."""
 import fcntl
+import gzip
 import json
 import os
 from pathlib import Path
@@ -87,6 +88,32 @@ def migrate(old, new):
         dst = new / rel
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(src, dst)
+    _move_sim_home(old, new)
+
+
+def _move_sim_home(old, new):
+    """Only a sealed, single-writer promotion moves the original. Ordinary copies stay guarded."""
+    target = new / "world/data/exile_core_sim.dat"
+    if not target.is_file():
+        return
+    if (old.parent.parent != new.parent.parent or old.parent == new.parent
+            or not all((game.parent / ".managed").is_file() for game in (old, new))):
+        raise ValueError("Simulation migration requires sibling managed generations")
+
+    # SimData.home is a TAG_String. Only change that exact old absolute path in the
+    # candidate. Preserve the token, outbox, turn, unknown fields and rollback bytes.
+    def field(game):
+        path = str(game.resolve() / "world").encode("ascii")
+        return b"\x08\x00\x04home" + len(path).to_bytes(2, "big") + path
+
+    limit = 32 * MIB
+    with gzip.open(target, "rb") as stream:
+        raw = stream.read(limit + 1)
+    source = field(old)
+    if len(raw) > limit or not raw.startswith(b"\x0a") or raw.count(source) != 1:
+        raise ValueError("Cannot confirm the previous simulation home")
+    with gzip.open(target, "wb") as stream:
+        stream.write(raw.replace(source, field(new), 1))
 
 
 class Store:

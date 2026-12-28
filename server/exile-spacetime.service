@@ -1,0 +1,37 @@
+[Unit]
+Description=Exilecraft private SpacetimeDB
+After=local-fs.target
+Before=exilecraft.service
+RequiresMountsFor=/var/lib/exile-spacetime
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+User=exile-sim
+Group=exile-sim
+WorkingDirectory=/var/lib/exile-spacetime
+StateDirectory=exile-spacetime
+StateDirectoryMode=0700
+UMask=0077
+ExecStart=/opt/exile-spacetime/spacetimedb-standalone start --listen-addr 127.0.0.1:3198 --data-dir /var/lib/exile-spacetime/data --jwt-priv-key-path /var/lib/exile-spacetime/k.priv --jwt-pub-key-path /var/lib/exile-spacetime/k.pub --non-interactive
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=120
+CPUWeight=50
+MemoryHigh=2G
+MemoryMax=4G
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+PrivateTmp=true
+PrivateDevices=true
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+IPAddressDeny=any
+IPAddressAllow=localhost
+
+[Install]
+WantedBy=multi-user.target

@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 07:34 MST, by codex-mcp-client: #3737 Almanac overlays for realm marks, region levels, browser-only stars, invasions, villages, landmarks and geography. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 07:54 MST, by codex-mcp-client: Seattle private DB live after restart. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -40,7 +40,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `libs/exile-rules/`: the pack's pure rules in plain Java (XP curve, calories and stomach, spoilage, crafting grid cells, room scan, home score,
   multiplier, scaling, coins, inventory). No Minecraft classes; tested with `cd libs/exile-rules && ../../gradlew test`.
   Exile Core compiles these sources into its jar (`srcDir` in its `build.gradle`).
-- `libs/exile-sim/`: the simulation in Rust, outside Gradle: `rules` (`cargo test`), `module` (the SpacetimeDB database; `local.sh`), `view` (its web page, `preview.sh`) and the finished `spike`. The game's half: `rules.sim` in `libs/exile-rules`, `exile_core/sim/`. Each server (a launcher instance counts) has one database, `exile-<uuid>` on Maincloud under tpd-ian, holding history and economy: `libs/exile-sim/new-server.sh GAME_DIR` publishes or updates it and writes `GAME_DIR/exile-sim.key` and `config/exile_core-sim.toml`; with no url/database there the link is off and towns run in the game.
+- `libs/exile-sim/` (Rust rules, module, view) ↔ `rules.sim`, `exile_core/sim/`. [Seattle](server/README.md#private-simulation-on-the-seattle-server) uses loopback. `new-server.sh` defaults to Maincloud.
 - `mods/exile-commons/`: settlements, market, coins, townspeople, chunk keeping (see its README). First slice merged
   2026-11-28: builds and passes 25 tests on the Mac; not yet run in a server (#24).
 - `mods/oritech/`: our private Oritech fork (upstream 1.2.15, CC0), its own Gradle build: `cd mods/oritech && ./gradlew :neoforge:build` (about 5 min warm; `:neoforge:runServer` boots in about 3 min, run dir `neoforge/run`, gitignored). FORK.md lists every pack change. Recipe cuts for Oritech live in `user/Ian`'s `datapacks/exile-progression`, not in the fork.
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**2026-12-28 · [Seattle](server/README.md#private-simulation-on-the-seattle-server)** · Private DB restored. 12 towns and 52 residents verified. Keep storage.py on updates.
 
 **2026-12-28 · [Boss damage](docs/memory-budget.md#guide-layers-and-damage-overlays-in-8) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Both .8 clients retire idle fallback damage levels and clear on logout. Compact releases CPU pixels after synchronous upload. Java 21 replay passed both profiles and rollback. Mac GL verified 752 sheets per profile. h-d65612 owns repin, build and shader/rejoin checks. No whole-process credit yet.
 
@@ -343,6 +345,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-28 07:54 MST** · codex-mcp-client · `main` `eb9bc05`→`46facad` (6 commits) · `h-337335` — Seattle private DB live after restart. #3707 **Next:** Preserve storage.py and /var/backups/exile-spacetime/{before,linked}.tar. **Decided:** Unlinked save. Kept all IDs. Paired restore passed.
 - **2026-12-28 07:34 MST** · codex-mcp-client · `main` `7a8faf3`→`384802d` (1 commit) · `h-19731f` — #3737 Almanac overlays for realm marks, region levels, browser-only stars, invasions, villages, landmarks and geography. Verified 15 offline tests, Worker and synthetic browser views at 1300/390/320 px. **Next:** #3750 owner deploys Worker before exporter and checks live visibility after save. No extra pack build. **Decided:** Use saved seat heraldry, boundary stones, capitals and toll posts. Exact ownership and region outlines are runtime data. Mask extra marks by visible terrain and show assaults only to chunk precision.
 - **2026-12-28 07:28 MST** · codex-mcp-client · `main` `b5a201e`→`7a8faf3` (10 commits) · `h-0b96d6` — Shared voxel joins, Voltaic rotations and FerriteCore layouts (#3709). **Next:** Post-cutoff source. Rebuild Core and launcher together for #3750. Verify joins and RAM. **Decided:** Both clients use three independent controls. Full isolated shape comparisons matched. Repeated layout replay retained 4.81 MiB less. Tiny Lithium cases can cost CPU. Check in-game before claiming any process savings.
 - **2026-12-28 07:26 MST** · codex-mcp-client · `main` `837c71f`→`a420671` (2 commits) · `h-1fe1f0` — #3737 Nightly .8 World Almanac. eb9bc0504a saves independent globe visits. Layer menus, roofed terrain and marker jumps passed 14 server tests, local Worker and browser checks at 1300, 390 and 320 px. **Next:** h-d65612 owns #3750. Deploy Worker then exporter per server/README.md, verify real visits and save persistence. Additional overlay request follows separately. **Decided:** Use DimensionBorders.onGlobe, keep .7 surface data and share report limits fairly.

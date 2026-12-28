@@ -213,6 +213,49 @@ six and survival. The supervisor reserves the loopback bind, game port, online
 authentication, enforced allowlist, world name, command blocks, query, RCON and
 e4mc host configuration. Both e4mc hosting modes are disabled at every boot.
 
+## Private simulation on the Seattle server
+
+The Seattle JVM talks to SpacetimeDB 2.4.1 on loopback port 3198. The game
+names its database in `config/exile_core-sim.toml`. An empty URL or name turns
+off the simulation. Avoid running `/exile sim setup` on a blank configuration.
+It defaults to a new Maincloud database. Use `/exile sim` for status only.
+
+The initial Seattle world already had local settlements and records. It had
+no database identity or realm ledger. Commons sends its own snapshot on
+first connection. RealmHistory leaves existing worlds' histories alone.
+The player save, calendar and chronicle remain part of the Minecraft world.
+
+### Operations and recovery
+
+* Check `systemctl status exile-spacetime exilecraft`, the loopback-only listener
+  with `ss -lnt 'sport = :3198'`, and `curl -fsS http://127.0.0.1:3198/v1/ping`.
+  The game service waits for the database. The private unit runs from
+  `/opt/exile-spacetime` as `exile-sim`. Keep its signing keys and data together
+  in `/var/lib/exile-spacetime`. Keep the owner credential, gate and name in
+  `/etc/exile-spacetime` readable only by root. Never publish them in a pack,
+  paste tokens in logs or open a database port on the firewall.
+* Before a paired backup, pause Nightly, check for zero players and pending
+  connections, close the join socket and check again. Stop the game cleanly
+  and confirm all dimensions saved, then stop the database. Preserve the
+  selected generation including the whole world, `exile-sim.key`, configuration,
+  supervisor state, database directory, owner directory and systemd units.
+  Verify hashes and restore under a separate root. Keep backups private.
+  Start the database first, check its contract and economy, then the game.
+  Confirm the saved identity owns the same economy and that joins work before
+  resuming updates. Keep an independent off-host backup.
+* On a **managed** update, only the new generation's saved simulation home
+  changes. The copied-save guard stays active for ordinary copies. Keep only
+  one game writer. Verify the same token, town and resident identifiers before
+  and after promotion. Recheck the bundled WASM against the deployed module
+  when its contract changes. A pack update does not publish database code.
+* A manual game rollback alone cannot rewind the database. Restore a verified
+  matching pair with both services stopped. Stage separately, preserve the
+  displaced pair, and check paths and ownership before activating. To return
+  to pre-link operation use the complete unlinked generation and matching
+  supervisor state from the stopped backup, with the simulation dependency
+  removed. This loses later progress unless separately reconciled. Never pick
+  a fresh ledger for an existing linked world or overwrite a live world.
+
 ## Paired Nightly and optional direct join
 
 The current Contabo setup follows the [paired publisher](../launcher/delivery/README.md#pair-nightly-with-a-dedicated-server).
