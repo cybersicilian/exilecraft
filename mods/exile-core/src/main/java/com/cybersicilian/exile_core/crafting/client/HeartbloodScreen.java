@@ -134,7 +134,7 @@ final class HeartbloodScreen extends Screen {
         var s=spell();
         var narration=title.copy().append(" ").append(detail(s)).append(" ").append(label("speak",label(s.action().key()),status(),
                 Integer.bitCount(panel.cups()),s.blood(),s.cost(),offering(s)));
-        if(s.action().ward() || s.action().aid() || s.action().spawns()) narration.append(" ").append(label(s.action().key()+".help",s.seconds(),s.radius()));
+        if(s.action().ward() || s.action().aid() || s.action().spawns()) narration.append(" ").append(help(s));
         if(s.action().star()) narration.append(" ").append(label("star.help"));
         if(s.action().ward()) narration.append(" ").append(label("ward_help"));
         return narration;
@@ -186,7 +186,14 @@ final class HeartbloodScreen extends Screen {
         if(hint!=null) g.renderTooltip(font,hint,mx,my);
     }
 
+    private Component help(Spell s) {
+        if (!s.action().spawns()) return label(s.action().key()+".help",s.seconds(),s.radius());
+        return label(s.action().key()+".help",s.seconds(),s.radius()).copy().append(" ")
+                .append(panel.charged() ? label("spawn.bound") : label("spawn.timed",s.seconds()));
+    }
+
     private Component detail(Spell s) {
+        if (s.action().spawns() && panel.charged()) return label("spawn.range",s.radius());
         if (s.action().star()) return label("star.range",s.radius(),
                 panel.tier()==5 && s.action()!=Action.STAR_RENEWAL ? "II" : "I");
         return label(s.action().key()+".detail",s.seconds(),s.radius());
@@ -226,7 +233,7 @@ final class HeartbloodScreen extends Screen {
         if(inside(mx,my,cx-56,y+35,112,84)) {
             if(s.action().star()) hint=label("star.help");
             else if(s.action().ward()) hint=label(s.action().key()+".help").copy().append(" ").append(label("ward_help"));
-            else if(s.action().aid() || s.action().spawns()) hint=label(s.action().key()+".help",s.seconds(),s.radius());
+            else if(s.action().aid() || s.action().spawns()) hint=help(s);
             else hint=s.action()==Action.SOUL_STITCH ? label("soul_help") :
                     s.action().weather() ? label("sky_help") : label("reusable");
         }

@@ -30,6 +30,18 @@ class RiteMotionTest {
         assertEquals(27,shapes.size());
     }
 
+    @Test void sustainedStacks() {
+        long[] battle={100,200,300}, peace={90,110,0};
+        assertEquals(2,RitualRules.balance(battle,peace,99));
+        assertEquals(2,RitualRules.balance(battle,peace,110));
+        assertEquals(-2,RitualRules.balance(peace,battle,110));
+        assertEquals(0,RitualRules.balance(battle,peace,300));
+        for (int n=-3;n<=3;n++) {
+            assertEquals(Math.min(3,n+1),RitualRules.shift(n,true));
+            assertEquals(Math.max(-3,n-1),RitualRules.shift(n,false));
+        }
+    }
+
     @Test void burstsAndStacks() {
         for (boolean beam:new boolean[]{false,true}) {
             var steps=new HashSet<List<Point>>();

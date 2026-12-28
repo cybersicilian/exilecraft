@@ -58,6 +58,8 @@ final class FrameEvents {
         long sequence;
         long pid;
         long processStart;
+        String javaVersion;
+        boolean attribution;
         long heapLimit;
         long heapUsed;
         long heapCommitted;
@@ -72,7 +74,16 @@ final class FrameEvents {
         long renderCpuNanos = -1;
         long renderAllocatedBytes = -1;
 
+        // Evaluate only for the opt-in state event. Never record the argument list, keys or log paths.
+        private static final boolean ATTRIBUTION = System.getProperty("exilecraft.diagnostic.textureKeys") != null
+                || ManagementFactory.getRuntimeMXBean().getInputArguments().stream().anyMatch(arg ->
+                    arg.equals("-verbose:class") || (arg.startsWith("-Xlog:")
+                        && (arg.contains("class+load") || arg.contains("load+class"))));
+        private static final String VERSION = Runtime.version().toString();
+
         void sampleJvm() {
+            javaVersion = VERSION;
+            attribution = ATTRIBUTION;
             pid = ProcessHandle.current().pid();
             processStart = ManagementFactory.getRuntimeMXBean().getStartTime();
             var rt = Runtime.getRuntime();

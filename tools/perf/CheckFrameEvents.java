@@ -68,6 +68,10 @@ public final class CheckFrameEvents {
                 types.add(name);
                 check(!Set.of("jdk.JVMInformation", "jdk.InitialSystemProperty", "jdk.InitialEnvironmentVariable",
                         "jdk.ProcessStart", "jdk.FileRead", "jdk.SocketRead").contains(name));
+                if (name.equals("exilecraft.ClientState")) {
+                    check(e.getString("javaVersion").equals(Runtime.version().toString()));
+                    check(e.getBoolean("attribution") == Boolean.getBoolean("expectAttribution"));
+                }
                 if (name.equals("exilecraft.ClientFrame")) {
                     // RecordingFile iterates buffers, not necessarily in commit order.
                     int i = Math.toIntExact(e.getLong("sequence")) - 1;

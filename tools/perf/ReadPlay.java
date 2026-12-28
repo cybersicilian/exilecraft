@@ -27,10 +27,14 @@ public final class ReadPlay {
                     e.getString("world"), e.getBoolean("alive"), e.getBoolean("moving"), e.getBoolean("hud"),
                     e.getInt("width"), e.getInt("height"), e.getInt("camera"), e.getInt("distance"),
                     e.getInt("limit"), e.getBoolean("vsync"));
-            case "exilecraft.ClientState" -> row("state", ns, e.getLong("sequence"), e.getLong("pid"),
+            case "exilecraft.ClientState" -> {
+                if (e.hasField("attribution"))
+                    row("runtime", ns, e.getString("javaVersion"), e.getBoolean("attribution"));
+                row("state", ns, e.getLong("sequence"), e.getLong("pid"),
                     e.getLong("processStart"), e.getLong("heapLimit"), e.getLong("heapUsed"), e.getLong("heapCommitted"),
                     e.getInt("processors"), e.getBoolean("compact"), e.getInt("entities"), e.getInt("sections"),
                     e.getString("shaders"), e.getString("graphics"), e.getLong("renderCpuNanos"), e.getLong("renderAllocatedBytes"), e.getLong("serverTickNanos"), e.getString("mods"));
+            }
             case "jdk.DataLoss" -> row("loss", ns, e.getLong("amount"));
             case "jdk.SystemGC" -> row("forced", ns);
             case "jdk.GCPhasePause" -> row("pause", ns, e.getDuration().toNanos());

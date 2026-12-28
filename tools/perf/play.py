@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import sys
 
+from playbench.compact import compact_trials
 from playbench.phases import evidence, phases
 from playbench.physical import Physical
 from playbench.profile import Registration, groups, load, verify
@@ -28,6 +29,8 @@ def run(args):
         physical = Physical.read(folder / "os.csv", receipt.manifest["buildSha256"])
         recording = Recording.read(folder / "play.jfr", args.java)
         return summarize(receipt, recording, physical, load(folder / "exercise.json"), folder)
+    if args.action == "compact":
+        return compact_trials([load(path) for path in args.reports])
     if args.action == "diagnostic":
         return diagnostic(load(args.normal),load(args.tracked))
     return compare([load(path) for path in args.reports])
@@ -51,10 +54,12 @@ def main():
     report.add_argument("--java", default="java", help="JDK 21 java executable")
     pairs = actions.add_parser("compare", help="compare four or more saved reports, OFF minus ON")
     pairs.add_argument("reports", nargs="+", type=Path)
+    compact = actions.add_parser("compact", help="stock, Light, ambience, combined and repeat stock")
+    compact.add_argument("reports", nargs=5, type=Path)
     diag = actions.add_parser("diagnostic", help="separate comparison of matched runs without and with NMT")
     diag.add_argument("normal", type=Path)
     diag.add_argument("tracked", type=Path)
-    for cmd in (plan,check,report,pairs,diag,inspect):
+    for cmd in (plan,check,report,pairs,compact,diag,inspect):
         cmd.add_argument("--out", type=Path, help="new JSON path, defaults to standard output")
     args = parser.parse_args()
     try:

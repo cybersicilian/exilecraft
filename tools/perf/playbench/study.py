@@ -44,7 +44,12 @@ def summarize(registration, trace, physical, exercise, snapshot_dir=None):
             "Use anonymous machine, route, condition and feature labels and a server archive hash")
     context = exercise["context"]
     require(context["feature"] in m["options"], "Unknown test switch")
+    runtime = trace.events.get("runtime", [])
+    versions = {version for _, version, _ in runtime}
+    require(not runtime or (len(versions) == 1 and len(runtime) == len(trace.states)), "Inconsistent JDK metadata")
     phases, problems = {}, []
+    if any(probe != "false" for _, _, probe in runtime):
+        problems.append("Class or texture diagnostics active, exclude from timings")
     require(context["world"] in ("remote","integrated"), "Expected remote or integrated world")
     confirmation = "publicServer" if context["world"] == "remote" else "isolatedWorld"
     if not all(exercise.get(k) is True for k in (confirmation,"sameRoute","triggerObserved","normalDisconnect")):
@@ -58,6 +63,10 @@ def summarize(registration, trace, physical, exercise, snapshot_dir=None):
         row = phases[label] = {"durationMs": (end-start)/1_000_000, **trace.memory(start,end)}
         try:
             row.update(physical.summary(start, end))
+            if label == "reload" and context["feature"] == "lightEffects":
+                frames = [f for f in trace.frames if start <= f.when < end]
+                require(any(f.scene == "overlay" and f.visit == 1 for f in frames)
+                        and all(f.active and f.focused for f in frames), "Missing focused reload overlay")
             if nmt:
                 require("JVM total" in row["nmtCommittedMedianBytes"], "Missing native sample")
             if "snapshotMs" in step:
@@ -92,7 +101,7 @@ def summarize(registration, trace, physical, exercise, snapshot_dir=None):
         if not any(a*1_000_000 <= f.when < b*1_000_000 and f.visit == 0 and f.world == "none" for f in trace.frames):
             problems.append("No observed disconnect")
     high = physical.rows[-1].highwater
-    return {"schema":1, "version":registration.version, "registration":m, "runtimeGroups":loaded,
+    return {"schema":1, "version":registration.version, "registration":m, "runtimeGroups":loaded, "javaVersion":next(iter(versions),None),
             "profile":m["profile"], "heapMiB":m["heapMiB"], "runtimeCpus":state.cpus, "context":context,
             "pid":state.pid, "processStartMs":state.started, "lastSampleMs":physical.rows[-1].at//1_000_000,
             "metric":physical.kind, "diagnostic":nmt, "observedHighWaterBytes":high, **thresholds(high),
@@ -110,9 +119,13 @@ def difference(a, b):
     return out
 
 
-def matching(a,b,key):
+LIGHT = {"title", "soundPhysics", "rain", "particular", "explosions"}
+
+
+def matching(a,b,key, *, extra=frozenset()):
     for field in ("version","context","metric","profile","heapMiB","runtimeCpus"):
         require(a[field] == b[field], "Changed benchmark context: "+field)
+    require(a.get("javaVersion") == b.get("javaVersion"), "Different JDK versions")
     x,y = a["registration"], b["registration"]
     for v in (x,y):
         observed = a["runtimeGroups"] if v is x else b["runtimeGroups"]
@@ -133,25 +146,35 @@ def matching(a,b,key):
                     require("on" not in (left["shaders"],right["shaders"]), "Active shader pack confounds Iris")
             else:
                 require(left["shaders"] == right["shaders"], "Shader state changed")
-    affected = {key}
+    requested = {key} | extra
+    affected = set(requested)
+    if key == "lightEffects":
+        require(a["profile"] == "COMPACT", "Light effects requires Compact")
+        for name in LIGHT:
+            for options in (opts, other):
+                if options[name]["choice"] == "AUTO":
+                    require(options[name]["enabled"] != options[key]["enabled"], "Incorrect Light preset")
+            affected.add(name)
     for option in opts:
         left, right = opts[option], other[option]
         require(left["kind"] == right["kind"] and left.get("requires") == right.get("requires"),
                 "Different dependency graph")
-        if option == key:
+        if option in requested:
             continue
         require(left["choice"] == right["choice"], "More than one requested change")
+        if option in affected:
+            continue
         parent = left.get("requires")
-        while parent and parent != key:
+        while parent and parent not in affected:
             parent = opts[parent].get("requires")
-        if parent == key and key is not None:
+        if parent and parent in affected:
             affected.add(option)
         else:
             require(left["enabled"] == right["enabled"], "Unrelated effective change")
     for k in a["runtimeGroups"].keys() | b["runtimeGroups"].keys():
-        if k == "creativecore" and key in ("ambience","items"):
+        if k == "creativecore" and requested & {"ambience","items"}:
             continue
-        require(k == key or a["runtimeGroups"][k] == b["runtimeGroups"][k], "Unrelated mod change")
+        require(k in affected or a["runtimeGroups"][k] == b["runtimeGroups"][k], "Unrelated mod change")
     return sorted(k for k in affected if k and opts[k]["enabled"] != other[k]["enabled"])
 
 

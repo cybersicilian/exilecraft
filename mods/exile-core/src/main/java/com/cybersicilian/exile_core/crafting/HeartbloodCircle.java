@@ -119,10 +119,13 @@ public final class HeartbloodCircle implements FormedBehaviour {
     @Override public void serverTick(FormedMachine m) {
         if (!CairnWatch.due(m)) return;
         var rules = HeartbloodLayout.rules();
-        if (rules == null || master(m.level(),m.controllerPos().above()) != m) return;
+        if (rules == null || master(m.level(),m.controllerPos().above()) != m) {
+            CairnSpawns.remove(m);
+            return;
+        }
         boolean free = channels.values().stream().noneMatch(c -> c.master == m);
-        CairnSpawns.refresh(m);
         CairnWatch.pulse(m,rules,free);
+        CairnSpawns.refresh(m);
         CairnConfluence.tick(m,rules,free);
     }
 
@@ -261,6 +264,7 @@ public final class HeartbloodCircle implements FormedBehaviour {
         if (match == Action.NONE) return State.PATTERN;
         if (!p.isCreative() && Acts.of(p) < spell.school().openAct()) return State.LOCKED;
         if (tier < spell.tier()) return State.TIER;
+        if (match.spawns() && CairnSpawns.full(m,match)) return State.ACTIVE;
         if (match.star()) {
             if (!StarAura.charged(m)) return State.STAR;
             if (StarAura.bound(m,match)) return State.ACTIVE;

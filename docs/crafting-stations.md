@@ -285,9 +285,17 @@ cooldown keeps competing rites from reversing each other. Unchanged weather cost
 
 #### Battle and Peace
 
-Channel either rite at layer III or higher. Each cast affects natural monster spawns within 48 blocks
-of the basin for ten minutes of world time. Cast again to add a stack. A fourth cast renews the oldest
-of that kind. Inspect the basin for the number of active stacks. Overlapping Cairns add their stacks.
+Channel either rite at layer III or higher to affect natural monster spawns within 48 blocks.
+Without a star, each stack lasts ten minutes of world time. A fourth cast renews the oldest of that kind.
+
+**With a Nether Star**, the Cairn sustains up to three stacks indefinitely alongside its primary aura
+and Regeneration. Fit the star before casting or while the rites are active to bind their current balance.
+Each cast costs the usual offerings once. Cast the opposite rite to remove one stack. At zero the field
+ends. A damaged course pauses the field until repaired. Inspect the basin for the count and ✦ mark.
+
+Battle sends crimson blades crashing together in a shower of sparks. Peace opens a jade lotus that
+releases floating seeds. With another aura active, the field's beam orbits the central beam.
+Overlapping Cairns add their stacks.
 Battle and Peace cancel one for one at each position, with up to three remaining stacks taking effect.
 
 | Stacks | Battle attempts per eligible chunk | Peace chance to pass |

@@ -80,7 +80,7 @@ def validate(manifest, expected, keys):
             seen.add(parent)
             parent = options[parent].get("requires")
         blocked = any(not options[k]["enabled"] for k in seen - {key})
-        if blocked:
+        if blocked or (key == "lightEffects" and manifest["profile"] == "STANDARD"):
             require(not option["enabled"], "Enabled switch with unavailable parent")
         elif option["choice"] != "AUTO":
             require(option["enabled"] == (option["choice"] == "ON"), "Unresolved explicit choice")

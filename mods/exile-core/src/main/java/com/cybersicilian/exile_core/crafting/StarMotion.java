@@ -82,6 +82,44 @@ public enum StarMotion {
             }
         }
     },
+    BATTLE(0xffed1046) {
+        // Three scything blades close on the axis, throwing out a shower of embers at impact.
+        public void draw(double t, Lights lights) {
+            double phase=fract(t/1.5);
+            double clash=pow(.5+.5*cos(TAU*phase),6);
+            for (int i=0;i<3;i++) {
+                double a=TAU*(i/3.+t/3)+.43*sin(TAU*phase);
+                for (int j=0;j<=16;j++) {
+                    double u=j/16., edge=sin(PI*u);
+                    double r=1.22-.94*u*u-.27*clash;
+                    double y=.51+1.19*u-.21*clash;
+                    lights.polar(a+u*.92,y,r,.06-.021*u);
+                    if (j>0 && j<16) lights.polar(a+u*.92,y-.09*edge,r-.18*edge,.046);
+                }
+                for (int j=0;j<8;j++) {
+                    double u=min(1,phase*(2.1+.12*j));
+                    lights.polar(a+j*.25,1.46+.42*sin(PI*u)-.86*u*u,.04+1.22*u,.074*(1-u));
+                }
+            }
+        }
+    },
+    PEACE(0xff4cff97) {
+        // A six-petalled lotus opens slowly as seeds float up through its centre.
+        public void draw(double t, Lights lights) {
+            double bloom=.5-.5*cos(TAU*t/6);
+            for (int i=0;i<6;i++) {
+                double a=TAU*(i/6.+t/12);
+                for (int j=0;j<18;j++) {
+                    double u=.5-.5*cos(TAU*j/18);
+                    double r=.16+u*(.51+.61*bloom);
+                    double y=.64+u*(1.18-.73*bloom)+.12*sin(PI*u);
+                    lights.polar(a+.39*sin(TAU*j/18),y,r,.044+.012*u);
+                }
+                double u=fract(t/3+i/6.);
+                lights.polar(a+u*PI,1+u,.2+.11*sin(u*PI),.076*sin(PI*u));
+            }
+        }
+    },
     RENEWAL(0xffff66aa) {
         // Two heart outlines turn around the stem and beat twice in quick succession.
         public void draw(double t, Lights lights) {

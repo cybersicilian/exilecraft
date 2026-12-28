@@ -123,7 +123,9 @@ final class CairnWatch {
             int count=CairnSpawns.count(m,a);
             if (count>0) lines.add(new Tell.Figure(Tell.Figure.COUNT,
                     new ItemStack(a==Action.BATTLE ? Items.IRON_SWORD : Items.LILY_OF_THE_VALLEY),
-                    Component.translatable(HeartbloodCircle.KEY+a.key()).append(" ×"+count)));
+                    Component.translatable(HeartbloodCircle.KEY+a.key()).append(" ×"+count)
+                            .append(CairnSpawns.paused(m) ? Component.literal(" · ").append(Component.translatable(HeartbloodCircle.KEY+"dormant"))
+                                    : Component.literal(StarAura.charged(m) ? " ✦" : ""))));
         }
         lines.add(StarAura.reading(m));
         return new Tell.Reading(dial,null,lines);
