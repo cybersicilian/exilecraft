@@ -16,6 +16,7 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.FogRenderer;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.core.SectionPos;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
@@ -60,6 +61,7 @@ public final class CloudDeck {
 
     private static final DeckBuffer SEA = new DeckBuffer();
     private static final DeckBuffer UNDERSIDE = new DeckBuffer();
+    private static ResourceKey<Level> lastDimension;
     private static Key seaKey;
     private static Key undersideKey;
 
@@ -68,6 +70,7 @@ public final class CloudDeck {
         SEA.close();
         UNDERSIDE.close();
         seaKey = undersideKey = null;
+        lastDimension = null;
     }
 
     private CloudDeck() {
@@ -116,13 +119,22 @@ public final class CloudDeck {
         }
         Minecraft mc = Minecraft.getInstance();
         ClientLevel level = mc.level;
+        if (DeckBuffer.RETIRE_UNUSED) {
+            var dimension = level == null ? null : level.dimension();
+            if (lastDimension != dimension) {
+                seaKey = undersideKey = null;
+                lastDimension = dimension;
+            }
+        }
         if (level == null || !layered(level)) {
+            retireInactive(false, false);
             return;
         }
         boolean welkin = Welkin.is(level);
         Vec3 cam = event.getCamera().getPosition();
         // Seen from outside only: inside the cloud there is fog, not a sheet.
         float shown = welkin ? DeckRules.seaShown(cam.y) : DeckRules.undersideShown(cam.y);
+        retireInactive(shown > 0f && welkin, shown > 0f && !welkin);
         if (shown <= 0f) {
             return;
         }
@@ -181,6 +193,16 @@ public final class CloudDeck {
         RenderSystem.setShaderFogStart(fogStart);
         RenderSystem.setShaderFogEnd(fogEnd);
         RenderSystem.setShaderFogShape(fogShape);
+    }
+
+    /** Keep active keys in sync with their buffers so returning to a retired deck rebuilds it. */
+    private static void retireInactive(boolean seaActive, boolean undersideActive) {
+        if (!DeckBuffer.RETIRE_UNUSED) return;
+        long now = System.nanoTime();
+        if (seaActive) SEA.active();
+        else if (SEA.inactive(now)) seaKey = null;
+        if (undersideActive) UNDERSIDE.active();
+        else if (UNDERSIDE.inactive(now)) undersideKey = null;
     }
 
     /** Whether the level has the cloud layer: the overworld under it, the Welkin over it. */
