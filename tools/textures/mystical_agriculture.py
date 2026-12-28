@@ -4,7 +4,7 @@
 Reads tools/textures/mystical_agriculture.json (ramps, members, per-crop kinds and ramps, model overrides) and
 writes PNGs (and .mcmeta for animations, glow overlays, LabPBR maps for full cubes) under
 <root>/assets/mysticalagriculture/, which Exile Core ships and loads after MA. Designs live in
-mystical_agriculture_items.py (grist, seeds, compounds, small items), mystical_agriculture_crops.py (growth stages
+mystical_grist.py (crop samples), mystical_agriculture_items.py (tiers, seeds, compounds, small items), mystical_agriculture_crops.py (growth stages
 and heads) and mystical_agriculture_blocks.py (storage, altar, machines); primitives in sprite_kit.py.
 
     uv run --with pillow --with numpy python3 tools/textures/mystical_agriculture.py [--ma MA.jar|assets dir]
@@ -32,6 +32,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import mystical_agriculture_blocks as B  # noqa: E402
 import mystical_agriculture_crops as C  # noqa: E402
 import mystical_agriculture_items as I  # noqa: E402
+from mystical_grist import crop_grist, grist_ramp  # noqa: E402
 import pbr  # noqa: E402
 from build_families import GLOW_META, Out, glow_model, glow_strip  # noqa: E402
 from mystical_agriculture_derive import derive, write_crops  # noqa: E402
@@ -45,7 +46,7 @@ Design = tuple[Canvas, np.ndarray | None]
 Row = tuple[str, list[tuple[str, Image.Image | None]]]
 
 DRAW: dict[str, Callable[..., Design]] = {
-    "grist": I.grist, "crop_grist": I.crop_grist, "seeds": I.seeds, "seed_blank": I.seed_blank,
+    "grist": I.grist, "crop_grist": crop_grist, "seeds": I.seeds, "seed_blank": I.seed_blank,
     "compound": I.compound, "star_grit": I.star_grit, "fertilizer_pouch": I.fertilizer_pouch,
     "fertile_grist": I.fertile_grist, "watering_can": I.watering_can, "altar_striker": I.altar_striker,
     "crop_stage": C.crop_stage, "head": C.head, "pressed_cakes": B.pressed_cakes,
@@ -155,8 +156,10 @@ class Builder:
         seed = sum(map(ord, name))
         rows: list[tuple[str, Image.Image | None]] = [("vanilla", self.vanilla(crop.get("compare")))]
         if crop.get("essence", True):
-            c, _ = I.crop_grist(crop["kind"], mat, seed)
-            imgs, meta = frames_of(c, self.ramps, anim, self.spec["crops"])
+            c, _ = crop_grist(crop["kind"], mat, seed)
+            palettes = crop.get("frames", [crop["ramp"]])
+            imgs = [c.render({mat: grist_ramp(name, shades)}) for shades in palettes]
+            meta = anim_meta(crop["frametime"]) if anim else None
             self.emit(f"item/essence/{name}_essence", imgs, meta, "per-crop grist")
             rows += [("before", self.ma.texture(f"item/essence/{name}_essence")), ("grist", imgs[0])]
         c, _ = I.seeds(mat, seed)

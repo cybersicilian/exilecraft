@@ -1,7 +1,7 @@
 """Mystical Agriculture item sprites, our own designs (see mystical_agriculture.py for the build).
 
 Grist (MA's essences): a heap of granular grist, lit from the top-left, with grains of a second material. Per-crop
-grist is a smaller heap carrying a small emblem of the material's kind (ingot, gem, rod...). Seeds: a large and a
+grist lives in mystical_grist.py. Seeds: a large and a
 small husked seed with the material at the tip. Compounds (agglomeratios): a pressed puck with flecks. Plus the
 star grit, seed blank, star fertilizer pouch, steel watering can and the altar striker.
 
@@ -94,97 +94,6 @@ def grist(base: str, grain: str, seed: int, lumpy: bool = False, share: float = 
     speckle(c, m & (c.idx > 1), grain, seed + 3, share, grain_shades)
     for x, y in glints:
         sparkle(c, x, y, "resonance", 4)
-    return c, None
-
-
-# ---------------------------------------------------------------- per-crop grist: small heap + kind emblem
-
-EMBLEMS: dict[str, tuple[list[str], int, int]] = {  # art (shade digits), x, y of its top-left
-    "ingot": (["..666665.",
-               ".65555543",
-               "544444432",
-               "433333321",
-               ".2222221."], 3, 6),
-    "gem": (["..565..",
-             ".56654.",
-             "5665543",
-             "4554432",
-             ".43321.",
-             "..321.."], 4, 4),
-    "diamond": ([".566665.",
-                 "56655543",
-                 "45544332",
-                 ".433322.",
-                 "..3321..",
-                 "...21..."], 4, 4),
-    "tall_gem": (["..5..",
-                  ".565.",
-                  ".654.",
-                  "56543",
-                  "56543",
-                  "56443",
-                  "45432",
-                  ".432.",
-                  "..2.."], 5, 2),
-    "quartz": (["....5..",
-                "...563.",
-                ".5.653.",
-                "565643.",
-                "565542.",
-                "465432.",
-                ".4532..",
-                "..32..."], 4, 3),
-    "rock": (["..5665..",
-              ".566544.",
-              "56554433",
-              "45443332",
-              ".433322.",
-              "..2221.."], 4, 5),
-    "rod": ([".....56",
-             "....564",
-             "...563.",
-             "..563..",
-             ".563...",
-             "542....",
-             "32....."], 5, 3),
-    "flame": (["...5...",
-               "..56...",
-               "..654..",
-               ".56543.",
-               ".665432",
-               "5654432",
-               "4543321",
-               ".33221."], 4, 3),
-    "dust": (["...5....",
-              "........",
-              ".5...6..",
-              "........",
-              "...6..5.",
-              "..5565..",
-              ".566554.",
-              "56655443"], 4, 3),
-}
-
-
-def emblem(c: Canvas, kind: str, mat: str) -> Mask:
-    art, ox, oy = EMBLEMS[kind]
-    m = np.zeros((N, N), bool)
-    for dy, row in enumerate(art):
-        for dx, ch in enumerate(row):
-            if ch.isdigit():
-                c.mat[oy + dy, ox + dx], c.idx[oy + dy, ox + dx], c.alpha[oy + dy, ox + dx] = mat, int(ch), 255
-                m[oy + dy, ox + dx] = True
-    return m
-
-
-def crop_grist(kind: str, mat: str, seed: int) -> Design:
-    """Per-crop grist: an emblem of the material's kind (shades 1-6) half buried in a low heap of its grist
-    (shades 0-4, a step darker so the emblem reads)."""
-    c = Canvas(mat, 0)
-    c.alpha[:] = 0
-    emblem(c, kind, mat)
-    m = heap(c, SMALL_HEAP, mat, seed, (0, 4))
-    speckle(c, m & (c.idx >= 2), mat, seed + 3, 0.12, (1, 4))
     return c, None
 
 
