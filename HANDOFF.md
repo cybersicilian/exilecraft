@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 22:39 MST, by codex-mcp-client: Rebalanced species and classes, weighted traits independently of slots and added active uses for six boons, Testudi and Skritchi (#3749). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 22:43 MST, by codex-mcp-client: Freed secondary CPU sprite images for .8 (#3709, 866041a129 and 028fa26b22). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -66,7 +66,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-27 · [Creation balance](docs/characters.md#boons-and-flaws) · [#3749](https://github.com/cybersicilian/exilecraft/issues/3749)** · One slot per trait. Packrat, Last Stand and Idle Mending cost two. Species actions, kits and class flaws updated. 84 tests, 17,630 rolls across all 1,763 pairs, codec, save probes and standalone javac passed. Playtest creation view v2 with matching builds.
 
-**2026-12-27 · Nightly .8 [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · [Both profiles](docs/memory-budget.md) share archive, model, animation, registry, tint and Punchy savings. [Cold geometry](docs/mesh-memory.md) saved ~70 MiB unopened. [Frame loops](docs/memory-budget.md#shared-frame-loops) reuse AmbientSounds directions, CelesTech sky keys and EntityCulling rule order. Standard keeps full textures. Compact halves offline particle atlas area. [Guide layers and lazy damage overlays](docs/memory-budget.md#guide-layers-and-damage-overlays-in-8) passed offline. Next build needs exile-earlywindow, exile-core and exile-frontier. Compare to .7 including first use, F3+T, pack overrides, shaders, smoke, Ichor and NeoVitae residency.
+**2026-12-27 · Nightly .8 [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · [Both profiles](docs/memory-budget.md) save [cold meshes](docs/mesh-memory.md), [frame work](docs/memory-budget.md#shared-frame-loops) and [guide/overlay memory](docs/memory-budget.md#guide-layers-and-damage-overlays-in-8). [Static images](docs/static-sprite-memory.md) offline, MiB Compact 222 → 103, Standard 921 → 691. Rebuild exile-earlywindow, exile-core and exile-frontier. Compare .7 joins, RAM, frames, first use, F3+T, overrides, shaders, smoke, Ichor and NeoVitae.
 
 **2026-12-27 · Appearance [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · 16 look-kit tests pass. Offline bytes fell 882 → 50 per validation and 316 → 52 per shape lookup. See tools/perf/CheckAppearanceValidation.java and CheckLookAround.java. Verify creation and clothes in both clients.
 
@@ -117,7 +117,7 @@ Additional [earlier Nightly features and test results, mobs and Dynamic Trees](d
 
 **2026-12-27 · [Journal multiblocks](docs/multiblocks.md#plans-one-viewer-for-every-multiblock)** · Grid, orbit, zoom, cutaways, folders and sharing. Shipped in .7 (#3716).
 
-**2026-12-27 · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · [.6 Compact](docs/memory-budget.md) joined twice in separate processes. First minute 9.69 / 8.54 GiB, 80 / 61% GC pauses. DH and resolution varied. [RAM goal](http://exo/#/orchestrator?t=t-e95a3a660d) follows .7 with both rebuilt and 37 file-backed archives. After .7, [archive priority](docs/compact-archives.md) saved another 28 MiB in isolation. Verify handle count, models, [tints](docs/compact-memory.md), lighting, atlas, reloads and animation sharing. 8 GB unverified.
+**2026-12-27 · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · [.6 data](docs/memory-budget.md) · [RAM goal](http://exo/#/orchestrator?t=t-e95a3a660d) · [archive priority](docs/compact-archives.md) saved 28 MiB offline. Verify handles, models, [tints](docs/compact-memory.md), lighting, atlas and animations. 8 GB unverified.
 
 **2026-12-27 · [Foundry Keeper](docs/bosses/06-foundry-keeper.md)** · The Archivist requires the caller's own Act 4 or later and local night. Offline Java analysis and 264 simulated cases passed. Run FoundryGameTest on the next authorized build and check mixed-act visitors in [#3702](https://github.com/cybersicilian/exilecraft/issues/3702).
 
@@ -369,11 +369,11 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-27 22:43 MST** · codex-mcp-client · `h-a3cc84` — Freed secondary CPU sprite images for .8 (#3709, 866041a129 and 028fa26b22). **Next:** Verify graphics, reload, joins and frame times in both clients.
 - **2026-12-27 22:39 MST** · codex-mcp-client · `h-9e9d0c` — Rebalanced species and classes, weighted traits independently of slots and added active uses for six boons, Testudi and Skritchi (#3749). **Next:** Check timing and usefulness on the next paired client and server with creation view v2 (#3749).
 - **2026-12-27 22:39 MST** · codex-mcp-client · `h-72a569` — Nightly .8 guide aliases and lazy Frontier overlays in both profiles (#3709). **Next:** Test F3+T, pack overrides and shaders with rebuilt Core and Frontier.
 - **2026-12-27 22:31 MST** · codex-mcp-client · `h-b14f0c` — Shared .8 frame loops for both profiles under #3709. **Next:** Compare alive-player frame times on both profiles.
 - **2026-12-27 22:29 MST** · codex-mcp-client · `h-8ceec4` — Both .8 profiles pack unused meshes and defer unmapped Punchy geo reads (#3709). **Next:** h-a94831 can use all three controls.
-- **2026-12-27 22:26 MST** · codex-mcp-client · `h-9228df` — Balanced five creation boons and six flaws. **Next:** Verify against the next authorized paired build, including the Gnawling Ratcatcher infection timer and timing of cooldowns (#3749). **Issues:** opened #3749.
 <!-- /composite:deltas -->
 
 Earlier 27 December entries are in [the dated archive](docs/handoff/deltas-2026-12-27.md). Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
