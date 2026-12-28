@@ -32,11 +32,61 @@ public final class CompactSprites implements SpriteResourceLoader {
         this.particles = particles;
         this.fullSize = releaseMips ? StaticSprite::create : SpriteContents::new;
         this.ichor = stripBudget == null ? null
-                : (id, frame, image, meta) -> reduce(id, frame, image, meta, stripBudget, true, true, SpriteContents::new);
+                : (id, frame, image, meta) -> reduce(id, frame, image, meta, stripBudget, true, true, CompactSprites::strip);
         this.bundled = budget == null ? fullSize
                 : (id, frame, image, meta) -> reduce(id, frame, image, meta, budget, overrideBudget == null, false, fullSize);
         this.fallback = overrideBudget == null ? null
                 : (id, frame, image, meta) -> reduce(id, frame, image, meta, overrideBudget, false, false, SpriteContents::new);
+    }
+
+    private static SpriteContents strip(ResourceLocation id, FrameSize frame, NativeImage image, ResourceMetadata metadata) {
+        if (Boolean.getBoolean("exilecraft.compact") && Boolean.getBoolean("exilecraft.experiment.ichor")
+                && frame.width()==64 && frame.height()==64 && image.getWidth()==64 && image.getHeight()==4096)
+            return new AuditedStrip(id, frame, image, metadata);
+        return new SpriteContents(id, frame, image, metadata);
+    }
+
+    /** Only the two bundled, reduced Sift strips can reach this constructor. Restore the full
+     * chain before a later upload or another ticker. Original pixels remain readable throughout. */
+    public static final class AuditedStrip extends SpriteContents {
+        private Runnable restore;
+        private boolean uploaded;
+
+        private AuditedStrip(ResourceLocation id, FrameSize frame, NativeImage image, ResourceMetadata metadata) {
+            super(id,frame,image,metadata);
+        }
+        public boolean ready() { return uploaded && restore == null; }
+        public void releaseAfterUpload(Runnable rebuild) {
+            if (!ready()) throw new IllegalStateException("Strip already in use");
+            restore = rebuild;
+            var old = byMipLevel;
+            byMipLevel = new NativeImage[]{getOriginalImage()};
+            for (int i=1; i<old.length; i++) old[i].close();
+        }
+        public void restoreChain() {
+            if (restore != null) {
+                restore.run();
+                restore = null;
+            }
+        }
+        @Override public void uploadFirstFrame(int x, int y) {
+            restoreChain();
+            super.uploadFirstFrame(x,y);
+            uploaded = com.mojang.blaze3d.systems.RenderSystem.isOnRenderThread();
+        }
+        @Override public net.minecraft.client.renderer.texture.SpriteTicker createTicker() {
+            restoreChain();
+            return super.createTicker();
+        }
+        @Override public void increaseMipLevel(int n) {
+            restoreChain();
+            super.increaseMipLevel(n);
+        }
+        @Override public void close() {
+            restore = null;
+            uploaded = false;
+            super.close();
+        }
     }
 
     public static SpriteResourceLoader wrap(SpriteResourceLoader source, PerfProfiles profiles, boolean compact) {

@@ -148,6 +148,16 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.startsWith(CREATE)) return loaded("create");
         if (mixinClassName.startsWith(IRONS)) return loaded("irons_spellbooks");
         if (mixinClassName.startsWith(ORITECH)) return loaded("oritech");
+        if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.StandaloneBc7Mixin"))
+            return Boolean.getBoolean("exilecraft.compact") && Boolean.getBoolean("exilecraft.experiment.bc7")
+                    && loaded("neoforge", "21.1.267");
+        if (mixinClassName.equals(SODIUM + "StripTickerMixin"))
+            return Boolean.getBoolean("exilecraft.compact") && Boolean.getBoolean("exilecraft.experiment.ichor")
+                    && loaded("sodium", "0.8.13+mc1.21.1") && loaded("the_sift", "2.0.6");
+        if (mixinClassName.equals(FERRITECORE + "StateDefinitionMixin")
+                || mixinClassName.equals(FERRITECORE + "StateMatrixMixin"))
+            return Boolean.getBoolean("exilecraft.compact") && Boolean.getBoolean("exilecraft.experiment.stateMatrix")
+                    && loaded("ferritecore", "7.0.3");
         if (mixinClassName.equals(SODIUM + "UploadPacingMixin"))
             return compactOption("framePacing") && loaded("sodium", "0.8.13+mc1.21.1");
         if (mixinClassName.equals(SODIUM + "RegionBudgetMixin"))
