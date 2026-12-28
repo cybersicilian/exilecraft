@@ -23,12 +23,26 @@ public final class GeckoLibConstants {
     public static final Logger LOGGER = LogManager.getLogger("geckolib");
 }
 JAVA
+mkdir -p "$tmp/META-INF/services"
+echo OfflineMixin > "$tmp/META-INF/services/org.spongepowered.asm.service.IMixinService"
+echo 'OfflineMixin$Properties' > "$tmp/META-INF/services/org.spongepowered.asm.service.IGlobalPropertyService"
+python3 - mods/exile-core/src/main/resources/exile_core.compat.mixins.json > "$tmp/bones.json" <<'PYTHON'
+import json, sys
+with open(sys.argv[1]) as source:
+    config = json.load(source)
+name = "geckolib.DeferredBoneMixin"
+assert config["client"].count(name) == 1
+json.dump(dict(required=True, minVersion=config["minVersion"], package=config["package"],
+               compatibilityLevel=config["compatibilityLevel"], mixins=[name]), sys.stdout)
+PYTHON
 javac -J-XX:ActiveProcessorCount=1 -proc:none -sourcepath '' --release 21 -cp "$cp" -d "$tmp" \
     "$tmp/GeckoLibConstants.java" "$core"/client/optional/{CompactAnimationKeys,PunchyGeometry}.java \
-    "$core"/mixin/compat/{geckolib/CompactAnimationMixin,geckolib/StreamGeometryMixin,punchy/MappedModelBonesMixin}.java \
-    tools/perf/{InstalledAssets,MeshParity,CheckAnimationLoad,CheckMeshCache,CheckPunchyGeometry,CheckCompactAnimationKeys}.java
+    "$core"/mixin/compat/{geckolib/CompactAnimationMixin,geckolib/DeferredBoneMixin,geckolib/StreamGeometryMixin,punchy/MappedModelBonesMixin}.java \
+    tools/perf/{frames/OfflineMixin,CheckBoneMatrices,InstalledAssets,MeshParity,CheckAnimationLoad,CheckMeshCache,CheckPunchyGeometry,CheckCompactAnimationKeys}.java
 cd "$tmp"
-jvm=(java -ea -Xmx384m -XX:+UseSerialGC -XX:ActiveProcessorCount=1 -cp "$tmp:$cp")
+jvm=(java -ea -Xmx384m -XX:+UseSerialGC -XX:ActiveProcessorCount=1 -XX:MarkSweepAlwaysCompactCount=1 -cp "$tmp/woven:$tmp:$cp")
+"${jvm[@]}" CheckBoneMatrices weave
+"${jvm[@]}" CheckBoneMatrices
 "${jvm[@]}" CheckCompactAnimationKeys
 "${jvm[@]}" CheckAnimationLoad "$game" candidate
 for mode in verify baseline candidate; do
