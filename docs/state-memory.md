@@ -2,7 +2,7 @@
 
 [Memory #3709](https://github.com/cybersicilian/exilecraft/issues/3709) · [Release checks](play-measurements.md) · [Class and texture diagnostics](compact-residency.md)
 
-These six independent client trials are off by default. Compact accepts the individual
+These seven independent client trials are off by default. Compact accepts the individual
 flags below. Standard additionally needs `-Dexilecraft.experiment.shared=true`
 ([shared trials](content-consolidation.md)). They use Exile Core
 and the stock pack pins. No launcher setting, registry entry, asset, mod or heap limit
@@ -15,6 +15,7 @@ changes. Omit the property and relaunch to disable each trial.
 | `-Dexilecraft.experiment.smallSelectors=true` | NeoForge 21.1.267, start multipart selector maps at capacity for four entries | Extra resizing on complex models |
 | `-Dexilecraft.experiment.deferredScreens=true` | Oritech 1.2.14, link typed factories on first use | First menu latency and extra wrappers after all menus open |
 | `-Dexilecraft.experiment.registrySuppliers=true` | NeoForge 21.1.267, shared block and item factory classes | Registry compatibility, first invocation |
+| `-Dexilecraft.experiment.quadFaces=true` | FerriteCore 7.0.3, share identical baked faces | Extra bake CPU, object identity and cache mutations |
 | `-Dexilecraft.experiment.bakeKeys=true` | ModernFix 5.28.0, insertion-ordered model keys during reload | Index growth and event compatibility |
 
 ## Offline evidence
@@ -263,3 +264,68 @@ After #3750 clearance, measure the actual fraction of opened maps and both remot
 and integrated play. Compare startup, reload, reconnect, property cycling, fluid
 updates, collisions, rendering, registry synchronization, peak and steady memory,
 frame times and tick times. Reject any regression before considering a default.
+
+## Sharing baked faces
+
+FerriteCore already shares equal vertex arrays. This experiment checks whether the
+whole face can be reused just before SimpleBakedModel.Builder appends it to a list.
+Draws, model lookups and mesh traversal have no new hooks. List order, multiplicity,
+face culling and all models stay intact. Enable only for an isolated comparison.
+
+A match requires the same 32-int array and sprite by identity, the same direction,
+tint, shading and ambient occlusion, and identical Sodium flags, cached normal,
+normal face and More Culling translucency. Only plain BakedQuad instances qualify.
+The builder resolves the four private fields once. A different instance field count
+or unavailable handles disable sharing. An 8,192-slot weak table cannot keep faces or
+sprites alive. A competing vertex array must miss twice in a slot to displace a
+live entry. A hash or racing write can influence retention, never establish equality.
+The first version replaced every collision. It saved 17.53 MiB on the full input
+but allocated an extra 0.98 MiB per 32,768 distinct insertions. Waiting for another
+miss reduced that overhead to 0.036 MiB.
+
+### Offline test
+
+Run `~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-quad-pool.sh "$GAME"`
+with the .7 Compact control. The fixture verifies the four mod archives against pack
+hashes. It applies Sodium 0.8.13, FerriteCore 7.0.3 and More Culling 1.0.11 to
+BakedQuad, FerriteCore to the real builder and Handcrafted 4.0.3 to the element
+parser. It uses the NeoForge face baker and normal packing in isolated Java 21
+processes. The option checks simulate the mod list. This excludes game startup,
+a real atlas, other loader hooks, shaders, world rotations and dynamic eviction.
+
+Of 12,109 Handcrafted block model files, 11,903 supplied elements directly or through
+in-pack parents. The test bakes those elements once at identity rotation, assigning
+synthetic atlas tiles by texture name. It checks every output against its source,
+including the complete vertex array, and obtains the same stream checksum on both
+paths. The catalog uses unculled insertion. Separate checks cover both insertions,
+eleven mismatches, four concurrent callers, weak collection, reload, and an extra
+unknown field that must disable sharing.
+
+| Models held in file order | Unique vertex arrays, both | Face objects before | Face objects after | Face storage saved |
+|---|---:|---:|---:|---:|
+| All 11,903 | 26,490 | 471,450 | 98,092 | 17.09 MiB |
+| First 1,000 | 7,790 | 39,630 | 10,042 | 1.35 MiB |
+| None | 0 | 0 | 0 | 0 MiB |
+
+The table uses 48 bytes per transformed face, excluding the table itself. Slot
+assignment depends on identity hashes. In the shared-checkout run, whole test
+heap after collection went from 48.282 to 31.505 MiB with all models held.
+With none held, heap grew from 24.721 to 25.034 MiB, consistent with the index
+and its cleared 32-byte references. The 1,000-model intermediate heap reading
+included other objects, so use face counts for that comparison. An alternative
+weak vertex pool cost about 0.8 MiB with the full set live and saved 2.8 MiB once
+all models were dropped. That alternative remains outside the client.
+
+The builder microbenchmark includes fresh quads and cloned arrays. Each median
+covers seven batches of 32,768 insertions after four warmups. With 256 repeating
+arrays, thread CPU increased from 2.65 to 3.33 ms. With distinct arrays it rose
+from 3.89 to 5.02 ms. The private repeat showed penalties of 1.41 and 2.20 ms.
+This cost can affect on-demand bakes. Do not infer a change in FPS or physical
+footprint from the full-catalog stress test. ModernFix loads only needed models.
+
+Before changing defaults, check both profiles on the same live furniture route
+after #3750 clearance. Compare retained faces, first draws, p95 and p99 frame
+times, chunk rebuilds and process memory with the option off and on. Include
+shader changes, resource reloads and rejoin. Check for consumers that attach
+data by face identity or modify a face after insertion, especially cache resets.
+Reject a regression in rendering, frame time or first-use latency.

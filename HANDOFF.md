@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 16:12 MST, by codex-mcp-client: GeckoLib kept meshes packed during skeleton lookups in both profiles, avoiding 74.45 MiB of expansion across 812 models offline (#3709). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 16:15 MST, by codex-mcp-client: Shared matching baked faces in an opt-in client trial. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -70,7 +70,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-28 · [Frames](docs/multiblock-fittings.md) · [Guide](docs/machine-services.md#construction-data-and-previews) #3760** · 92 layouts, 57 families, 37 upgrades. Full Act 10 Works, seven variable families and [15 modules for 13 full builds](docs/multiblocks.md#modular-expansions). Java and offline checks passed. Live assembly and reload #3759, expansion trials #3769.
 
-**2026-12-28 · [States, models and menus](docs/state-memory.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Six trials default off. Replay saved 16 bytes per unopened map with slower warm reads. Bake keys saved 22.55 MiB per event. 8,244 registrations used 27 supplier classes. 30 mixins measured 128 → 88 bytes per state plus 48 per row. Test pistons, lava, drops, menus, RAM and FPS after #3750 clearance. [Decocraft](docs/mesh-memory.md#cold-vertex-layout) saved 15.63 MiB across unopened lists. Recheck first draws.
+**2026-12-28 · [States, models and menus](docs/state-memory.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Seven trials off. Face sharing saved 16.78 MiB across the full Handcrafted replay with extra bake CPU. 16 bytes per unopened state map. Bake keys saved 22.55 MiB per event. 8,244 registrations used 27 supplier classes. 30 mixins measured 128 → 88 bytes per state plus 48 per row. Test pistons, lava, drops, menus, RAM, first draws and FPS after #3750 clearance. [Decocraft](docs/mesh-memory.md#cold-vertex-layout) saved 15.63 MiB across unopened lists.
 
 **2026-12-28 · [Power conversions](docs/progression/design-calls-laser-power.md) · [#267](https://github.com/cybersicilian/exilecraft/issues/267)** · Fork only for lasers. Stock 160 electrical → 128 beam → 96 electrical. Offline javac, rate sweep and gates passed. Ian kept upstream 1.2.14 pinned.
 
@@ -355,6 +355,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-28 16:15 MST** · codex-mcp-client · `h-74b165` — Shared matching baked faces in an opt-in client trial. **Next:** Keep off.
 - **2026-12-28 16:12 MST** · codex-mcp-client · `h-d289df` — GeckoLib kept meshes packed during skeleton lookups in both profiles, avoiding 74.45 MiB of expansion across 812 models offline (#3709). **Next:** After #3750 clearance include CompactAnimationKeys and DeferredBoneMixin together.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-28 16:09 MST** · codex-mcp-client · `h-7fe3c0` — Added 15 repeatable modules across 13 full machines, with an expandable-only build book, ledger hints and two GameTest scenarios. **Next:** Run the new fusion and catalytic GameTests and verify in-world costs, clearance, partial loading and dismantling under #3769 with the next authorized build. **Issues:** opened #3769.

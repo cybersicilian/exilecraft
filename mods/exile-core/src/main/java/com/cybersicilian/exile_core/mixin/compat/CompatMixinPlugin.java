@@ -177,6 +177,8 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.equals(SODIUM + "StripTickerMixin"))
             return Boolean.getBoolean("exilecraft.compact") && Boolean.getBoolean("exilecraft.experiment.ichor")
                     && loaded("sodium", "0.8.13+mc1.21.1") && loaded("the_sift", "2.0.6");
+        if (mixinClassName.equals(FERRITECORE + "QuadFacesMixin"))
+            return sharedTrial("quadFaces") && loaded("ferritecore", "7.0.3");
         if (mixinClassName.equals(FERRITECORE + "StateViewsMixin")
                 || mixinClassName.equals(FERRITECORE + "ViewFactoryMixin"))
             return sharedTrial("stateViews") && loaded("ferritecore", "7.0.3");

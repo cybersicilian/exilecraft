@@ -255,6 +255,7 @@
     "fancymenu.ScopeProbeMixin",
     "fancymenu.CompactPickerMixin",
     "ferritecore.StateMatrixMixin",
+    "ferritecore.QuadFacesMixin",
     "ferritecore.StateViewsMixin",
     "ferritecore.ViewFactoryMixin",
     "ferritecore.StateDefinitionMixin",
