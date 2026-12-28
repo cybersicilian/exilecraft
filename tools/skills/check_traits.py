@@ -122,6 +122,28 @@ def class_prices(need, species, backgrounds, feats, flaws):
             need(points.get(fid, 1) == cost, f"{sid}/{bid} pays the wrong price for its boon")
 
 
+def playtest_coverage(need, tables):
+    """A named trial per selectable ID. Coverage does not establish that the trial passes."""
+    sections = {}
+    group = ""
+    for line in (ROOT / "docs/creation-playtests.md").read_text(encoding="utf-8").splitlines():
+        if line.startswith("## "):
+            group = line[3:]
+        row = re.fullmatch(r"\| ([^|]+) \| `([a-z0-9_]+)` \| (.+) \|", line)
+        if row:
+            name, key, trial = row.groups()
+            covered = sections.setdefault(group, {})
+            need(key not in covered, f"{group}: duplicate trial for {key}")
+            need(trial.strip(), f"{group}: empty trial for {key}")
+            covered[key] = name
+    need(set(sections) == set(tables), "creation playtests: check headings")
+    for group, choices in tables.items():
+        covered = sections.get(group, {})
+        need(set(choices) == set(covered), f"{group}: update trials for {sorted(set(choices) ^ set(covered))}")
+        for key, choice in choices.items():
+            need(covered.get(key) == choice["name"], f"{group}: missing or outdated trial for {key}")
+
+
 def main():
     wrong = []
 
@@ -181,6 +203,7 @@ def main():
             for k in keys:
                 need(not NOT_FOR_PLAYERS.search(e.get(k, "")), f"{kind} {eid}: a design note in {k}: {e.get(k)!r}")
 
+    playtest_coverage(need, {"Boons": feats, "Flaws": flaws, "Species": species, "Classes": backgrounds})
     class_prices(need, species, backgrounds, feats, flaws)
     trait_groups(need, feats, flaws)
     tags = dialogue_tags(need, species, backgrounds, feats, flaws, origins)

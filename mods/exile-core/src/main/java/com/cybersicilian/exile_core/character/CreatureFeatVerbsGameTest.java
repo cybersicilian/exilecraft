@@ -4,6 +4,7 @@ import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.api.MockPlayers;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.gametest.Arena;
+import com.cybersicilian.exile_core.purse.Purse;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -43,6 +44,44 @@ public final class CreatureFeatVerbsGameTest {
         for (String feat : feats) ExileXp.of(p).progress().restoreFeat(feat);
         Characters.reapply(p);
         return p;
+    }
+
+    @GameTest(template = "empty", templateNamespace = "exile_core", batch = "perk_verbs")
+    public static void emergencyFoodFeedsTheReserve(GameTestHelper h) {
+        ServerPlayer plain = player(h, "fare_plain", new BlockPos(1, 1, 3));
+        ServerPlayer eater = player(h, "fare_eater", new BlockPos(3, 1, 3), "chewer", "second_stomach", "bone_cracker");
+        MockPlayers.check(h, List.of(plain, eater), () -> {
+            for (ServerPlayer p : List.of(plain, eater)) {
+                var reserve = ExileXp.of(p).calories();
+                reserve.drain(reserve.max());
+                for (var item : List.of(Items.BONE, Items.OAK_LEAVES, Items.LEATHER)) {
+                    p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(item, 2));
+                    NeoForge.EVENT_BUS.post(new PlayerInteractEvent.RightClickItem(p, InteractionHand.MAIN_HAND));
+                    if (p.getMainHandItem().getCount() != (p == plain ? 2 : 1)) return "wrong consumption for " + item;
+                }
+                if (reserve.calories() != (p == plain ? 0 : 330)) return "emergency food bypassed the calorie reserve";
+            }
+            return null;
+        });
+    }
+
+    @GameTest(template = "empty", templateNamespace = "exile_core", batch = "perk_verbs")
+    public static void dismountNeedsAnActualRecentRide(GameTestHelper h) {
+        h.assertTrue(!WrittenFeatVerbs.recentDismount(200, Long.MIN_VALUE), "never rode");
+        h.assertTrue(!WrittenFeatVerbs.recentDismount(200, 201), "future time");
+        h.assertTrue(WrittenFeatVerbs.recentDismount(200, 160), "last protected tick");
+        h.assertTrue(!WrittenFeatVerbs.recentDismount(201, 160), "window expired");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", templateNamespace = "exile_core", batch = "perk_verbs")
+    public static void finderRecognisesPurseBeads(GameTestHelper h) {
+        for (var kind : Purse.Kind.values()) {
+            ItemStack bead = Purse.coin(kind, 1);
+            if (!bead.isEmpty()) h.assertTrue(CreatureFeatVerbs.coinOrKey(bead), "missing " + kind);
+        }
+        h.assertTrue(!CreatureFeatVerbs.coinOrKey(new ItemStack(Items.STICK)), "ordinary drops lit up");
+        h.succeed();
     }
 
     @GameTest(template = "empty", templateNamespace = "exile_core", batch = "perk_verbs")

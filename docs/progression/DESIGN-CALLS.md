@@ -1,5 +1,13 @@
 # Design calls from the progression ledger
 
+## Creation choices in play (2026-12-27, #3749)
+
+Keep a choice when it changes a route, loadout, target, resource or timing decision. A class makes that
+choice available through its starting boon and kit. The [playtest roster](../creation-playtests.md) pairs
+every selectable ID with a trial, checked by `tools/skills/check_traits.py`. Use the actual calorie reserve,
+purse and shared private outlines. Give death-related choices a use before the first death and respect
+the single-pattern rule. Keep the existing prices until paired testing measures the changes.
+
 ## Species, classes and trait prices (2026-12-27, #3749)
 
 Ian approved higher prices for stronger traits, especially the extra inventory row. This supersedes the

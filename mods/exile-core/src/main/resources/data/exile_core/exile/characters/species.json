@@ -21,10 +21,11 @@
     {
       "id": "wrought", "name": "Automari", "culture": "artificer",
       "text": "Minds in bodies of brass and rivets.",
-      "verb": "Riveted", "verb_text": "You never get lung, pressure or wound sickness.",
+      "verb": "Riveted", "verb_text": "Immune to lung, pressure and wound sickness. Crouch still on a powered block to regain a roll of stamina each second.",
       "price": "Heavy in water", "price_text": "You swim 40% slower.",
       "recommended": ["garrison_artificer", "field_engineer", "gunhand", "smith_s_apprentice"],
       "effects": {
+        "verbs": ["wind_up"],
         "sickness": {"lung_sickness": 0, "pressure_sickness": 0, "infection": 0},
         "attributes": [{"attribute": "neoforge:swim_speed", "amount": -0.4, "operation": "add_multiplied_total"}]}
     },
@@ -51,11 +52,11 @@
     {
       "id": "starborn", "name": "Astrali", "culture": "starwatch",
       "text": "People with Resonance in the blood.",
-      "verb": "Light-bodied", "verb_text": "Fall slower, land softer and jump a little higher.",
+      "verb": "Light-bodied", "verb_text": "Fall slower, land softer and jump higher. Crouch mid-fall to spend a roll of stamina and float for 2 seconds, every 12 seconds.",
       "price": "Tossed about", "price_text": "Blows throw you twice as far.",
       "recommended": ["hedge_mage", "stormcaller", "hexshot", "cartographer", "vigilkeeper"],
       "effects": {
-        "verbs": ["light_thrown"],
+        "verbs": ["catch_wind", "light_thrown"],
         "attributes": [
           {"attribute": "minecraft:generic.gravity", "amount": -0.25, "operation": "add_multiplied_base"},
           {"attribute": "minecraft:generic.safe_fall_distance", "amount": 4, "operation": "add_value"}]}
@@ -214,10 +215,10 @@
     {
       "id": "crustfolk", "name": "Carcini", "culture": "holdfolk",
       "text": "Crab and lobster kin of the deep Holds and the Tread.",
-      "verb": "Armoured shell", "verb_text": "Your shell lends armour, and you breathe underwater.",
+      "verb": "Armoured shell", "verb_text": "Gain armour and breathe underwater. Punch a submerged monster while in water to slow and weaken it for 3 seconds, every 5 seconds. Bosses resist.",
       "price": "Heavy", "price_text": "Your great body moves slowly.",
       "recommended": ["sellsword", "pit_fighter", "fisher", "smith_s_apprentice"],
-      "effects": {"verbs": ["deep_gills"], "attributes": [
+      "effects": {"verbs": ["shell_claw", "deep_gills"], "attributes": [
         {"attribute": "minecraft:generic.scale", "amount": 0.3, "operation": "add_value"},
         {"attribute": "minecraft:generic.armor", "amount": 3, "operation": "add_value"},
         {"attribute": "minecraft:generic.movement_speed", "amount": -0.2, "operation": "add_multiplied_total"}]}
@@ -257,10 +258,10 @@
     {
       "id": "fellborn", "name": "Infernari", "culture": "hollowed",
       "text": "People whose tainted blood turns as they grow.",
-      "verb": "Turning blood", "verb_text": "You gain a 1-point boon at character levels 10, 25 and 45.",
+      "verb": "Turning blood", "verb_text": "Melee a monster while burning to pass it your fire every 15 seconds. Gain a 1-point boon at levels 10, 25 and 45.",
       "price": "Tainted", "price_text": "You gain a 1-point flaw at levels 10 and 45.",
       "recommended": ["pit_fighter", "sellsword", "sexton", "hedge_mage", "ember_acolyte", "blood_oathed"],
-      "effects": {"verbs": ["turning_blood"]}
+      "effects": {"verbs": ["pass_flame", "turning_blood"]}
     },
     {
       "id": "fenhulk", "name": "Grendeli", "culture": "settler",
@@ -352,7 +353,7 @@
       "id": "possumkin", "name": "Opossari", "culture": "settler",
       "text": "Possum people of the hedgerows.",
       "verb": "Play dead", "verb_text": "Crouch still under half health and foes lose sight of you.",
-      "price": "Skittish", "price_text": "A hit of 3 hearts or more knocks what you hold out of your hand, at most once every 10 seconds.",
+      "price": "Skittish", "price_text": "Hits of 3 hearts or more knock your held item loose or cost a roll of stamina if empty-handed. Once every 10 seconds.",
       "recommended": ["con_artist", "layabout", "footpad", "burglar", "gravecheat"],
       "effects": {"verbs": ["play_dead", "butterfingers"]}
     },

@@ -377,10 +377,10 @@ English ids (`smallfolk`, `tidekin`), and the code's comments still call species
 |---|---|---|---|
 | Adami (`human`) | Many hands: one more trait point | none | settler |
 | Pipkin (`smallfolk`) | Small: half height, upright through one-block gaps, at a full-sized run | Grazer: meat and fish make them sick | settler |
-| Automari (`wrought`) | Riveted: never takes lung, pressure or wound sickness | Heavy in water (swim speed −40%) | artificer |
+| Automari (`wrought`) | Riveted: immune to lung, pressure and wound sickness. Crouch still on a powered block to recharge stamina | Heavy in water (swim speed −40%) | artificer |
 | Sylvani (`mosskin`) | Sun-fed: daylight under open sky slowly fills calories | Kindling: once alight, burns until in water or crouched 2 seconds | settler |
 | Merrow (`tidekin`) | Gills: breathe under water, swim +50% | Dries out: after twenty minutes dry, slow and weak until wet | settler |
-| Astrali (`starborn`) | Light-bodied: falls slower, lands softer | Tossed about: blows throw them twice as far | starwatch |
+| Astrali (`starborn`) | Light-bodied: fall slower, land softer and crouch in midair to trade a roll of stamina for two seconds of slow fall every 12 seconds | Tossed about: blows throw them twice as far | starwatch |
 | Umbrani (`duskfolk`) | Darksight: sees in the dark with no sky overhead | Sun-sapped: weak in open daylight | settler |
 | Ignari (`cinderborn`) | Fireproof: flame, embers and magma never burn (lava does) | Doused: weak and slow while wet | settler |
 | Lithari (`graven`) | Stone-fleshed: no poison, wither, wound sickness or knockback | Earthbound: can hardly jump, steps up a block instead | artificer |
@@ -399,12 +399,12 @@ Duskfolk were called Delvers until 1 Dec 2026; "the delver" is the kobolds' envo
 | Ssarith (`coilkin`) | Coils: a foe you strike up close is held fast for a moment | Legless: no leggings or boots fit you | starwatch |
 | Draconi (`drakekin`) | Breath: sneak and use an empty hand to breathe a cone of flame, once in thirty seconds | Cold-blooded: under open sky where snow falls you are slow and weak | hollowed |
 | Krakeni (`mantlefolk`) | Eight arms: all six accessory slots are open to you from the start | Soft-bodied: no armour but a helm fits you | settler |
-| Carcini (`crustfolk`) | Armoured shell: 3 armour and underwater breathing | Heavy: a larger body and 20% slower movement | holdfolk |
+| Carcini (`crustfolk`) | Armoured shell: 3 armour and underwater breathing. A bare punch in water slows and weakens a submerged non-boss monster for 3 seconds every 5 seconds | Heavy: a larger body and 20% slower movement | holdfolk |
 | Formici (`myrmid`) | Mandibles: bare hands dig as a stone pick and shovel do, as iron from level 15 and diamond from 35 | Set pace: nothing hastens you, slows you or moves you from place to place by magic | artificer |
 | Ankhari (`barrowkin`) | Unfed: you never hunger or starve | Dry: no brew can be drunk, and no meal gives you hearts or experience | starwatch |
 | Revenari (`gravewoken`) | Fed by death: each kill mends your wounds | Unmendable: no medicine, brew or spell heals you | hollowed |
 | Ifriti (`smokeborn`) | Blood-fire: when your Resonance runs below a quarter, your hearts burn into it, never past half | Guttering: your Resonance never refills by itself | starwatch |
-| Infernari (`fellborn`) | Turning blood: a boon wakes in you at character levels 10, 25 and 45 | Tainted: a flaw wakes in you at levels 10 and 45 | hollowed |
+| Infernari (`fellborn`) | Turning blood: pass your fire to a monster in melee every 15 seconds. A boon wakes at levels 10, 25 and 45 | Tainted: a flaw wakes in you at levels 10 and 45 | hollowed |
 | Grendeli (`fenhulk`) | Knitting flesh: your wounds close by themselves, slowly, while you are fed | Bottomless: calories burn twice as fast | settler |
 | Jotnar (`torfolk`) | Towering: a quarter taller than a settler, you reach a block further with tools and blows | Too big: no animal can carry you, and you go through a two-block doorway only crouching | hollowed |
 | Canidi (`scentfolk`) | Keen nose: crouch still a moment, and living things within sixteen blocks show through walls | Thunder-shy: thunder overhead leaves you slow and weak unless you have a roof over you | settler |
@@ -429,7 +429,7 @@ Their verbs are new; their prices reuse levers other species and flaws already h
 | Caprini (`capran`) | Sure-hoofed: you walk straight up one-block steps and land safely from 6 blocks | Bleater: foes notice you from half again as far | settler |
 | Medvedi (`ursan`) | Hibernate: a night's sleep mends all your wounds | Bottomless: calories burn twice as fast | settler |
 | Skritchi (`gnawling`) | Vermin-kin: vermin ignore you unless struck. Crouch and hit a common monster to call up to three idle vermin within 12 blocks every 15 seconds | Plague-bitten: wounds get infected twice as fast | settler |
-| Opossari (`possumkin`) | Play dead: crouch still under half health and foes lose sight of you | Skittish: a hit of 3 hearts or more knocks what you hold out of your hand, at most once every 10 seconds | settler |
+| Opossari (`possumkin`) | Play dead: crouch still under half health and foes lose sight of you | Skittish: heavy hits knock your item loose or cost a roll of stamina empty-handed, at most once every 10 seconds | settler |
 | Bandari (`ringtail`) | Light paws: you move at a crouch as fast as you walk | Night creature: open daylight weakens you | settler |
 
 How they work: the shell halves anything in `#minecraft:is_projectile`; a spore puff blinds and slows the striker for
@@ -525,13 +525,13 @@ belongs to one background. The sheet calls these **classes** (above).
 | Warriors | Pit fighter | Warrior and throwing | two throwing knives and a traveller's helmet | Barehanded | Old wound |
 | Warriors | Footpad | Lockpicking and throwing | four lockpicks and a throwing knife | Light Step | Jumpy |
 | Warriors | Cloistered | Agility and dodging | bandages and herb tea | Arrow Catcher | Squeamish |
-| Warriors | Bounty hunter | Bounty hunting and looting | a flint sword and cordage | Marked | Old wound |
+| Warriors | Bounty hunter | Bounty hunting and looting | a flint sword, a throwing knife and cordage | Marked | Old wound |
 | Zealots | Chorister | Performance and warding | a flute and two bandages | Rally | Soft hands |
 | Zealots | Ember acolyte | Warrior and firemaking | a bow drill, torches and charcoal | Fire-Blooded | Burn-scarred |
 | Zealots | Blood-oathed | Warrior and last legs | a pair of flint daggers and raw beef | Overreach | Heavy-footed |
 | Zealots | Vigilkeeper | Watchkeeping and warding | torches, a bandage and herb tea | Light Sleeper | Afraid of the dark |
-| Zealots | Penitent | Fasting and bravery | candles and herb tea | Ward of Faith | Afraid of the dark |
-| Spellblades | Garrison artificer | Summoning and siegecraft | four clay soldiers | Sapper | Powder-deaf |
+| Zealots | Penitent | Fasting and bravery | candles, a bow drill and herb tea | Ward of Faith | Afraid of the dark |
+| Spellblades | Garrison artificer | Summoning and siegecraft | four clay soldiers and gunpowder | Sapper | Powder-deaf |
 | Spellblades | Spellsword | Warrior and channeling | a flint sword and two Magic Missile scrolls | Grudge | Thin-blooded |
 | Spellblades | Hexshot | Archery and arcana | a sling and two Firebolt scrolls | Night Eyes | Glass bones |
 | Spellblades | Threadwalker | Channeling and dodging | a flint dagger and two Teleport scrolls | Hard Landing | Queasy |
@@ -542,7 +542,7 @@ belongs to one background. The sheet calls these **classes** (above).
 | Adventurers | Cartographer | Exploration and agility | a sketching kit, a compass and eight torches | Wayfinder | Vertigo |
 | Adventurers | Drifter | Tailoring and trade | a sleeping bag and a cloak | Hardy Traveller | Rootless |
 | Adventurers | Fisher | Fishing and throwing | a fishing rod and cordage | Weatherwise | Claustrophobic |
-| Adventurers | Stockman | Husbandry and hunting | two leads and wheat | Loyal Beasts | Heavy-footed |
+| Adventurers | Stockman | Husbandry and hunting | two leads, wheat and bones | Loyal Beasts | Heavy-footed |
 | Adventurers | Potholer | Spelunking and mining | a flint pick, torches and cordage | Sure-Footed | Weak lungs |
 | Adventurers | Relic hunter | Salvage and exploration | a brush and a spyglass | Diver | Notorious |
 | Adventurers | Skin-changer | Disguise and hunting | a husk's head and raw hides | Beast Friend | Notorious |
@@ -558,7 +558,7 @@ belongs to one background. The sheet calls these **classes** (above).
 | Rogues | Con artist | Lying and forgery | a book and quill and a sheaf of paper | Silver Tongue | Squeamish |
 | Rogues | Highwayman | Highway robbery and riding | a flint sword and a lead | Quick Draw | Heavy-footed |
 | Oddballs | Stuntman | Falling and jumping | a water bucket and two hay bales | Hard-headed | Glass bones |
-| Oddballs | Gourmand | Eating and licking | a cake and four loaves of bread | Always Room | Picky eater |
+| Oddballs | Gourmand | Eating and licking | a cake, two loaves and two apples | Always Room | Picky eater |
 | Oddballs | Layabout | Napping and standing still | a sleeping bag and herb tea | Idle Mending | Nearsighted |
 | Oddballs | Ratcatcher | Pest control and trapfinding | a flint dagger and torches | Terrier | Sickly |
 | Oddballs | Gravecheat | Recovery and resilience | bandages and candles | Shallow Grave | Thin-blooded |
@@ -646,6 +646,8 @@ text under the figure. Any species may still take any background.
 
 Ian, 2 Dec 2026: "more unique and interesting boons and penalties … that are more balanced. Same with races and classes."
 
+[Playtest each creation choice](creation-playtests.md) with a matched character on the same route.
+
 **One slot per choice.** Two dots mark a two-point trait. **Packrat**, **Last Stand** and **Idle Mending**
 cost two points each. **Nearsighted** and **Butterfingers** give two each. Everything else costs or gives one.
 Packrat buys a whole row for the entire campaign, Last Stand can reverse a death each day, and Idle Mending
@@ -693,33 +695,38 @@ Boons are the feats table (`exile/feats/feats.json`); what each does is `exile/c
 | Beast Friend | Wild animals never attack you unless you strike them first. | Skin-changer |
 | Loyal Beasts | A tamed animal that would die goes home to your bed instead, once a day each. | Stockman |
 | Flint Fingers | Crouch empty-handed to light campfires and candles. Punch a monster this way to set it alight every 8 seconds. | Smith's apprentice |
-| Grudge | The kind of foe that last killed you shows through walls, within 32 blocks. | Spellsword |
-| Sapper | Explosions you set off never hurt you. | Garrison artificer |
-| Death Grip | Keep what's in your main hand when you die. | Sexton |
+| Grudge | See the kind of foe that last killed you within 32 blocks. Before that, track the mob that just hurt you. | Spellsword |
+| Sapper | Ignore your own explosions. Crouch to block another blast once every 20 seconds. | Garrison artificer |
+| Death Grip | Keep your held item on death. Crouch holding an item to resist one knockback every 6 seconds. | Sexton |
 | Magpie | Dropped items within 5 blocks fly to you. | Jeweller |
 | Fire-Blooded | Fire hurts you half as much, and while you burn, what you strike burns. | Ember acolyte |
 | Arrow Catcher | With an empty hand, catch arrows from in front, one every 2 seconds. | Cloistered |
 | Light Step | Pressure plates and tripwires don't feel you, and you never trample crops. | Footpad |
-| Marked | A foe you strike shows through walls to you for a minute. | Bounty hunter |
-| Ward of Faith | Harming brews, witches and evoker fangs do you half harm. | Penitent |
+| Marked | Track the last creature you hit through walls for a minute within 48 blocks. Ranged hits count. | Bounty hunter |
+| Ward of Faith | Take half magic damage. Crouch still holding a candle to clear wither or poison every 30 seconds. | Penitent |
 | Road-hardened | Soul sand, honey and other dragging ground don't slow you. | Caravan guard |
 | Stingproof | Bee stings never hurt you, and smoke never gives you lung sickness. | Beekeeper |
 | Cat's Feet | Falls of up to 10 blocks never hurt you. | Burglar |
 | Wader | Water doesn't slow you down. | Smuggler |
-| Silver Tongue | Townsfolk start 20 points warmer to you. | Con artist |
+| Silver Tongue | Townsfolk start 20 points warmer. Crouch holding paper or a book and quill to spot them within 24 blocks. | Con artist |
 | Quick Draw | Once every 6 seconds, deal double melee damage to a non-boss foe that isn't targeting you. | Highwayman |
-| Hard-headed | Falling blocks, anvils and dripstone never hurt you. | Stuntman |
+| Hard-headed | Ignore falling blocks, anvils and dripstone. Hit a common monster while falling to launch it back every 10 seconds. | Stuntman |
 | Always Room | You can eat when you're full. | Gourmand |
 | Idle Mending | Stand still and take no damage for 10 seconds to start healing. | Layabout |
-| Terrier | Silverfish, endermites, rats and cave spiders die to one blow from you. | Ratcatcher |
-| Shallow Grave | When you die, you rise within 32 blocks of where you fell. No bed or anchor can hold your spawn. | Gravecheat |
+| Terrier | Crouch to spot vermin through walls within 12 blocks. A melee hit kills silverfish, endermites, rats and cave spiders. | Ratcatcher |
+| Shallow Grave | Rise near your death instead of a bed or anchor. Crouch on dirt or grass to see undead within 12 blocks. | Gravecheat |
 
-Other selectable feats include **Sun Dial** (crouch and look up underground, then turn to follow sparks toward the last open sky.
-They show the direction until you stand, even through solid rock), **Moon Calf** (see mobs hunting you at night within 8–16 blocks as the moon waxes),
+**Sun Dial** points toward the last open sky. Crouch and look up underground, then turn to follow the sparks.
+They show the direction until you stand, even through solid rock. Other selectable feats include
+**Moon Calf** (see mobs hunting you at night within 8–16 blocks as the moon waxes),
 **Weather Hair** (a two-second burst of speed when a creeper swells close by, once every 15 seconds) and
 **Death Watch** (see up to four creatures or teammates under a quarter health within 16 blocks).
 
-Flaws are `exile/characters/flaws.json`. Claustrophobic and Thin-blooded together still leave half the usual stamina recovery.
+**Emergency food** restores calories without meal bonuses. Second Stomach gives 30 for greenery,
+Bone Cracker gives 120 for a bone and Chewer gives 180 for leather or hides. Crouch to eat boots.
+Bodies without hunger gain one dodge roll of stamina instead. Picky Eater still checks the last bite.
+
+Flaws are `exile/characters/flaws.json`. Rootless, Claustrophobic and Thin-blooded share the same half-speed recovery floor.
 Jumpy costs the same stamina as one dodge, including Agility savings. A missed attack or environmental damage cannot trigger it.
 Sickly cannot fund a boon for species immune to infection, even if they have yet to learn Iron Stomach. A Gnawling's
 Plague-bitten and Sickly both accelerate infection, so dress the wound promptly. Food poisoning starts immediately
@@ -736,12 +743,12 @@ and a restorative flask still cures it outright.
 | Picky eater | You won't eat the same food twice in a row. | Barrowkin | Homesteader, Gourmand |
 | Notorious | Townsfolk start 20 points warier of you. | nobody | Relic hunter, Skin-changer, Burglar |
 | Heavy-footed | Foes notice you from half again as far. | Capran | Blood-oathed, Stockman, Highwayman |
-| Rootless | Your bed brings you back once. Sleep in it again before the next death. | nobody | Drifter, Caravan guard |
+| Rootless | A bed brings you back once per sleep. Stamina refills at half speed while moving under cover. | nobody | Drifter, Caravan guard |
 | Powder-deaf | You can't hear foes more than 8 blocks away. | nobody | Gunhand, Garrison artificer |
 | Soft hands | A minute of digging or chopping blisters your hands. You work at half speed until they rest 20 seconds. | nobody | Chorister |
 | Claustrophobic | In tunnels less than 3 blocks wide your stamina refills at half speed. Crouch still to catch your breath. | nobody | Woodsman, Fisher, Smuggler |
 | Old wound | Rain and snow make you limp. | Myrmid | Pit fighter, Bounty hunter |
-| Butterfingers | A hit of 3 hearts or more knocks what you hold out of your hand, at most once every 10 seconds. | Possumkin | Sellsword, Unremembered |
+| Butterfingers | Hits of 3 hearts or more knock your held item loose or cost a roll of stamina if empty-handed. Once every 10 seconds. | Possumkin | Sellsword, Unremembered |
 | Afraid of the dark | In near darkness you are slow and weak. | nobody | Vigilkeeper, Penitent |
 | Squeamish | Killing an animal up close leaves you sick and weak for 10 seconds. | nobody | Cloistered, Con artist |
 | Jumpy | You hear phantom foes. Once every 20 seconds a foe's hit costs a dodge roll's stamina. Crouch to brace. | nobody | Footpad, Stormcaller, Beekeeper |
@@ -793,7 +800,7 @@ any one being enough: `species`, `group`, `background`, `boon`, `flaw`. A shared
 | Linguist | the Polyglot boon |
 | Notorious | the Notorious flaw (gone once it is bought off) |
 
-A human Sellsword carries Human, Warrior, Sellsword, Soldier and Notorious; a Kobold Fisher carries Kobold, Stranger,
+A new human Sellsword carries Human, Warrior, Sellsword and Soldier, with Butterfingers as its class flaw. A Kobold Fisher carries Kobold, Stranger,
 Adventurer, Fisher, Seafolk and Outlander.
 
 **A test is one line** (`TagGate`): terms separated by spaces must all hold; `a|b` is any of them; `!a` is none of them.

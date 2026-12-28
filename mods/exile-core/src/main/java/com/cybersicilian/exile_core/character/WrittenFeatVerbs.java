@@ -1,10 +1,14 @@
 package com.cybersicilian.exile_core.character;
 
+import com.cybersicilian.exile_core.body.Needs;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.event.NicheActs;
+import com.cybersicilian.exile_core.food.campfire.CampfireRegistry;
 import com.cybersicilian.exile_core.skills.BlockSense;
 import com.cybersicilian.exile_core.skills.Stance;
 import com.cybersicilian.exile_core.sky.LocalSky;
+import com.cybersicilian.exile_core.stamina.Stamina;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -51,24 +55,9 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
- * Verbs for feats written for the pool (#2232) and brought into play by #3461; each verb is the feat's id, granted
- * through {@code exile/characters/feats.json} and read with {@link Characters#has}:
- * <ul>
- *   <li><b>Bone Cracker</b>, <b>Second Stomach</b>, <b>Chewer</b>: use bones; grass, leaves or bark; leather or hide in
- *       the air, while hungry, and you eat them for a little food ({@link #FARE}).</li>
- *   <li><b>Dreamless</b>: phantoms never come, however long you stay awake.</li>
- *   <li><b>Hiss</b>, <b>Growl</b>: crouch looking at a creeper and it stops swelling and backs off; at a wolf and a tame one
- *       sits, an angry one calms.</li>
- *   <li><b>Cluck</b>: chickens near you follow you without seed.</li>
- *   <li><b>Water Witch</b>: water hidden a few blocks under your feet is felt, a dial for how near.</li>
- *   <li><b>Gold Itch</b>, <b>Rust Nose</b>, <b>Weather Hair</b>: gold, iron (doors, bars, ore, chests) or a charged creeper
- *       a few blocks off is marked, with an itch, a sniff or a crackle.</li>
- *   <li><b>Death Watch</b>: a ticking from anyone near you who is close to death.</li>
- *   <li><b>Sun Dial</b>, <b>Moon Calf</b>: crouch a moment looking up and a clock dial shows the hour by day, the moon's
- *       fullness by night, underground or not.</li>
- *   <li><b>Dismount Roll</b>: thrown or stepping off a mount, the landing does not hurt.</li>
- * </ul>
- * Frost Beard is a lever only (freezing does no harm, feats.json).
+ * Food, calls, field senses and dismounts. The active entries of feats/written.json describe the gestures.
+ * characters/feats.json grants the matching verbs, checked through Characters.has. Scout outlines are
+ * combined once per second by CharacterVerbs so one sense cannot clear another player's or trait's marks.
  */
 public final class WrittenFeatVerbs {
     private static final String SKY_POS = "exile_core:sky_pos", SKY_DIM = "exile_core:sky_dim";
@@ -77,14 +66,15 @@ public final class WrittenFeatVerbs {
             GOLD_ITCH = "gold_itch", RUST_NOSE = "rust_nose", WEATHER_HAIR = "weather_hair", DEATH_WATCH = "death_watch",
             SUN_DIAL = "sun_dial", MOON_CALF = "moon_calf", DISMOUNT_ROLL = "dismount_roll";
 
-    /** What a feat lets you eat, and the food and saturation one bite gives. */
-    record Fare(String feat, Predicate<ItemStack> eats, int food, float saturation) {}
+    /** Emergency calories only. These are no substitute for the nutrients or variety of a meal. */
+    record Fare(String feat, Predicate<ItemStack> eats, int calories) {}
 
     static final List<Fare> FARE = List.of(
-            new Fare(BONE_CRACKER, s -> s.is(Items.BONE), 2, 0.3f),
-            new Fare(SECOND_STOMACH, s -> s.is(ItemTags.LEAVES) || s.is(Items.SHORT_GRASS) || s.is(Items.TALL_GRASS)
-                    || s.is(Items.FERN) || BuiltInRegistries.ITEM.getKey(s.getItem()).getPath().contains("bark"), 1, 0.1f),
-            new Fare(CHEWER, s -> s.is(Items.LEATHER) || s.is(Items.RABBIT_HIDE) || s.is(Items.LEATHER_BOOTS), 2, 0.1f));
+            new Fare(BONE_CRACKER, s -> s.is(Items.BONE), 120),
+            new Fare(SECOND_STOMACH, s -> s.is(Items.SHORT_GRASS) || s.is(Items.TALL_GRASS) || s.is(ItemTags.LEAVES)
+                    || BuiltInRegistries.ITEM.getKey(s.getItem()).getPath().matches("(?:.*_)?bark"), 30),
+            new Fare(CHEWER, s -> s.is(Items.LEATHER) || s.is(Items.RABBIT_HIDE) || s.is(CampfireRegistry.RAW_HIDE.get())
+                    || s.is(Items.LEATHER_BOOTS), 180));
 
     static TagKey<Block> c(String path) { return TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("c", path)); }
 
@@ -120,14 +110,25 @@ public final class WrittenFeatVerbs {
 
     private static Feel feel(ServerPlayer p) { return FEEL.computeIfAbsent(p.getUUID(), k -> new Feel()); }
 
-    /** The odd fare: one bite of what the feat lets you eat, when hungry. */
+    /** Pay the same calorie reserve work drains. Needs-free bodies get a stamina bite instead. */
     private static void onItemUse(PlayerInteractEvent.RightClickItem e) {
-        if (e.getHand() != InteractionHand.MAIN_HAND || !(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)
-                || !p.getFoodData().needsFood()) return;
-        ItemStack held = p.getMainHandItem();
+        if (e.getHand() != InteractionHand.MAIN_HAND || !(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
+        ItemStack held = e.getItemStack();
+        if (held.is(Items.LEATHER_BOOTS) && !p.isShiftKeyDown()) return;
         for (Fare f : FARE) {
-            if (!f.eats().test(held) || !has(p, f.feat()) || p.getCooldowns().isOnCooldown(held.getItem())) continue;
-            p.getFoodData().eat(f.food(), f.saturation());
+            if (!has(p, f.feat()) || !f.eats().test(held)) continue;
+            if (p.getCooldowns().isOnCooldown(held.getItem())) return;
+            boolean exempt = Needs.off(p);
+            var reserve = ExileXp.of(p).calories();
+            if (exempt ? Stamina.fraction(p) >= 1 : reserve.fraction() >= 1) return;
+            if (!FlawVerbs.acceptBite(p, held)) {
+                e.setCanceled(true);
+                e.setCancellationResult(InteractionResult.FAIL);
+                return;
+            }
+            if (exempt) Stamina.restore(p, Stamina.ROLL_COST);
+            else reserve.eat(f.calories());
+            FlawVerbs.rememberBite(p, held);
             Item item = held.getItem();
             if (!p.getAbilities().instabuild) held.shrink(1);
             p.getCooldowns().addCooldown(item, 20);
@@ -149,9 +150,7 @@ public final class WrittenFeatVerbs {
         }
         if (p.tickCount % 20 != 0) return;
         if (has(p, CLUCK)) {
-            for (Chicken c : level.getEntitiesOfClass(Chicken.class, p.getBoundingBox().inflate(FOLLOW_REACH), Chicken::isAlive)) {
-                if (c.distanceToSqr(p) > 9) c.getNavigation().moveTo(p, 1.0);
-            }
+            CreatureFeatVerbs.call(p, Chicken.class, FOLLOW_REACH, chicken -> true, 1.0);
         }
         if (has(p, WATER_WITCH)) waterWitch(p, level);
         if (has(p, SUN_DIAL)) rememberSky(p, level);
@@ -186,15 +185,18 @@ public final class WrittenFeatVerbs {
         p.serverLevel().playSound(null, p.blockPosition(), SoundEvents.CAT_HISS, SoundSource.PLAYERS, 0.8f, 0.8f);
     }
 
-    /** Growl: a tame wolf looked at sits; an angry one calms. */
+    /** The caller can seat their own dog or calm a wild wolf attacking them. */
     private static void growl(ServerPlayer p) {
         Wolf w = looked(p, Wolf.class);
         if (w == null) return;
         if (w.isTame()) {
+            if (!w.isOwnedBy(p)) return;
             w.setOrderedToSit(true);
             w.setInSittingPose(true);
         } else if (w.isAngry()) {
+            if (w.getTarget() != p) return;
             w.stopBeingAngry();
+            w.setTarget(null);
         } else {
             return;
         }
@@ -245,6 +247,13 @@ public final class WrittenFeatVerbs {
         Feel f = feel(p);
         BlockPos feet = p.blockPosition();
         long column = BlockPos.asLong(feet.getX(), 0, feet.getZ());
+        if (p.isCrouching() && p.getMainHandItem().is(Items.BUCKET) && p.tickCount % 40 == 0) {
+            var springs = BlockSense.near(level, feet, 8, s -> s.is(Blocks.WATER) && s.getFluidState().isSource(), 1);
+            if (!springs.isEmpty()) {
+                Cue.mark(p, springs.getFirst());
+                BoonVerbs.pointTo(p, springs.getFirst(), ParticleTypes.SPLASH);
+            }
+        }
         if (!p.onGround() || column == f.dowsed) return;
         f.dowsed = column;
         boolean under = false;
@@ -317,14 +326,22 @@ public final class WrittenFeatVerbs {
 
     /** Dismount Roll: remember when the rider came off. */
     private static void onMount(EntityMountEvent e) {
-        if (e.isDismounting() && e.getEntityMounting() instanceof ServerPlayer p && has(p, DISMOUNT_ROLL)) {
+        if (!e.isCanceled() && e.isDismounting() && e.getEntityMounting() instanceof ServerPlayer p && has(p, DISMOUNT_ROLL)) {
             feel(p).dismounted = p.level().getGameTime();
+            if (StrikeVerbs.ready(p, DISMOUNT_ROLL) && Stamina.fraction(p) < 1) {
+                StrikeVerbs.spend(p, DISMOUNT_ROLL, 20 * 15);
+                Stamina.restore(p, Stamina.ROLL_COST);
+            }
         }
+    }
+
+    static boolean recentDismount(long now, long last) {
+        return last >= 0 && last <= now && now - last <= ROLL_WINDOW;
     }
 
     private static void onFall(LivingFallEvent e) {
         if (e.getEntity() instanceof ServerPlayer p && has(p, DISMOUNT_ROLL)
-                && p.level().getGameTime() - feel(p).dismounted <= ROLL_WINDOW) {
+                && recentDismount(p.level().getGameTime(), feel(p).dismounted)) {
             e.setDamageMultiplier(0f);
         }
     }

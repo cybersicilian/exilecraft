@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 22:58 MST, by codex-mcp-client: Restored 21 Ponder frames and the sauna (#3739). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 23:00 MST, by codex-mcp-client: Audited all 176 creation choices, strengthened field actions and kits, corrected food, money and fall behavior (#3749). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -70,7 +70,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 [State IDs](docs/memory-budget.md#neoforge-block-state-ids) saved 14–32 MiB offline. [Static images and combined QA](docs/static-sprite-memory.md#combined-nightly-8-release-checks) Compact 222 → 103 MiB, Standard 921 → 691. [Launcher Auto](docs/launcher-optimizations.md) covers both targets. All 23 client pins restored byte for byte offline. Rebuild launcher, exile-earlywindow, exile-core, exile-frontier, exile-legends and exile-wilderness together. Confirm hook availability, static screens and generated uploads. Ian has no Windows target yet. Check registry sync, [handles](docs/compact-archives.md), [tints](docs/compact-memory.md), [meshes](docs/mesh-memory.md), HUD, frames, first use, F3+T, overrides, shaders, smoke, Ichor and NeoVitae.
 
-**2026-12-27 · [Creation balance](docs/characters.md#boons-and-flaws) · [#3749](https://github.com/cybersicilian/exilecraft/issues/3749)** · One slot per trait. Packrat, Last Stand and Idle Mending cost two. Species actions, kits and class flaws updated. 84 tests, 17,630 rolls across all 1,763 pairs, codec, save probes and standalone javac passed. Playtest creation view v2 with matching builds.
+**2026-12-27 · [Creation balance](docs/characters.md#boons-and-flaws) · [#3749](https://github.com/cybersicilian/exilecraft/issues/3749)** · [176 trials](docs/creation-playtests.md) cover all choices. Updated abilities, real rations, bead detection, dismount timing and five kits. 84 tests, javac and 126,936 single picks passed. Live play and three GameTests await matching builds.
 
 **2026-12-27 · Appearance [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · 16 look-kit tests pass. Offline bytes fell 882 → 50 per validation and 316 → 52 per shape lookup. See tools/perf/CheckAppearanceValidation.java and CheckLookAround.java. Verify creation and clothes in both clients.
 
@@ -371,6 +371,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-27 23:00 MST** · codex-mcp-client · `h-53f442` — Audited all 176 creation choices, strengthened field actions and kits, corrected food, money and fall behavior (#3749). **Next:** Run the three new GameTests and compare matched characters using docs/creation-playtests.md on matching builds (#3749).
 - **2026-12-27 22:58 MST** · codex-mcp-client · `h-bf1f83` — Restored 21 Ponder frames and the sauna (#3739). **Next:** Next requested client: play Ballast Breaker, Lumber Mill and Sauna, check anchors and logs.
 - **2026-12-27 22:58 MST** · codex-mcp-client · `h-3a8c2f` — Repaired creative kit coverage (#3738). **Next:** Next requested client: test shop_counter, cooks_kitchen and apothecary.
 - **2026-12-27 22:53 MST** · codex-mcp-client · `h-685097` — Shared Punchy save poses in .8 (#3709). **Next:** Test both profiles live.

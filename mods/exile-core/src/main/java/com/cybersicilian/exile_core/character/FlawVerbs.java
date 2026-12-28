@@ -111,17 +111,20 @@ public final class FlawVerbs {
     private static final Map<UUID, Integer> BURNING_LOW = new ConcurrentHashMap<>();
     private static final Map<UUID, Vec3> RODE = new ConcurrentHashMap<>();
     private static final Set<UUID> ILL = ConcurrentHashMap.newKeySet(), TIGHT = ConcurrentHashMap.newKeySet();
+    private static final Map<UUID, Vec3> LAST_COVER = new ConcurrentHashMap<>();
+    private static final Set<UUID> RESTLESS = ConcurrentHashMap.newKeySet();
     private final Set<UUID> died = new HashSet<>();
 
     private static Holder<SoundEvent> sound(SoundEvent e) { return BuiltInRegistries.SOUND_EVENT.wrapAsHolder(e); }
 
     private static boolean has(Player p, String verb) { return Characters.has(p, verb); }
 
-    /** Both conditions halve recovery. Together they still leave a way to recover. */
+    /** Conditions overlap without multiplying the penalty. Stopping lets a rootless traveller recover indoors. */
     public static float recovery(Player p) {
         boolean cramped = TIGHT.contains(p.getUUID()) && !CharacterVerbs.still(p);
         boolean weak = p.getHealth() <= p.getMaxHealth() / 2 && has(p, THIN_BLOODED);
-        return cramped || weak ? 0.5f : 1f;
+        boolean restless = RESTLESS.contains(p.getUUID());
+        return cramped || weak || restless ? 0.5f : 1f;
     }
 
     // ---- once a second -----------------------------------------------------------------------------------------------
@@ -137,6 +140,14 @@ public final class FlawVerbs {
         if (has(p, JUMPY) && p.getRandom().nextInt(STARTLE_SECONDS) == 0) startle(p);
         if (has(p, CLAUSTROPHOBIC) && narrow(p)) TIGHT.add(p.getUUID());
         else TIGHT.remove(p.getUUID());
+        if (has(p, ROOTLESS) && !p.level().canSeeSky(p.blockPosition().above())) {
+            Vec3 was = LAST_COVER.put(p.getUUID(), p.position());
+            if (was != null && was.distanceToSqr(p.position()) >= 0.01) RESTLESS.add(p.getUUID());
+            else RESTLESS.remove(p.getUUID());
+        } else {
+            LAST_COVER.remove(p.getUUID());
+            RESTLESS.remove(p.getUUID());
+        }
         ride(p);
         blisters(p);
     }
@@ -233,16 +244,24 @@ public final class FlawVerbs {
 
     @SubscribeEvent
     public void onBite(LivingEntityUseItemEvent.Start e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || !has(p, PICKY_EATER) || !e.getItem().has(DataComponents.FOOD)) return;
-        if (!BoonVerbs.kept(p).getString(ATE_TAG).equals(id(e.getItem()))) return;
-        e.setCanceled(true);
+        if (e.getEntity() instanceof ServerPlayer p && e.getItem().has(DataComponents.FOOD) && !acceptBite(p, e.getItem())) {
+            e.setCanceled(true);
+        }
+    }
+
+    static boolean acceptBite(ServerPlayer p, ItemStack food) {
+        if (!has(p, PICKY_EATER) || !BoonVerbs.kept(p).getString(ATE_TAG).equals(id(food))) return true;
         Cue.no(p, Why.TURNED);
+        return false;
     }
 
     @SubscribeEvent
     public void onEaten(LivingEntityUseItemEvent.Finish e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || !has(p, PICKY_EATER) || !e.getItem().has(DataComponents.FOOD)) return;
-        BoonVerbs.kept(p).putString(ATE_TAG, id(e.getItem()));
+        if (e.getEntity() instanceof ServerPlayer p && e.getItem().has(DataComponents.FOOD)) rememberBite(p, e.getItem());
+    }
+
+    static void rememberBite(ServerPlayer p, ItemStack food) {
+        if (has(p, PICKY_EATER)) BoonVerbs.kept(p).putString(ATE_TAG, id(food));
     }
 
     private static String id(ItemStack s) { return BuiltInRegistries.ITEM.getKey(s.getItem()).toString(); }
@@ -256,8 +275,12 @@ public final class FlawVerbs {
             StrikeVerbs.spend(p, JUMPY, FLINCH_EVERY);
             Stamina.spend(p, Stamina.ROLL_COST);
         }
-        if (e.getNewDamage() >= FUMBLE_AT && has(p, BUTTERFINGERS) && !p.getMainHandItem().isEmpty()
-                && StrikeVerbs.ready(p, BUTTERFINGERS)) {
+        if (e.getNewDamage() >= FUMBLE_AT && has(p, BUTTERFINGERS) && StrikeVerbs.ready(p, BUTTERFINGERS)) {
+            if (p.getMainHandItem().isEmpty()) {
+                Stamina.spend(p, Stamina.ROLL_COST);
+                StrikeVerbs.spend(p, BUTTERFINGERS, FUMBLE_EVERY);
+                return;
+            }
             ItemEntity dropped = p.drop(p.getMainHandItem(), true, true);
             if (dropped == null) return;
             p.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
@@ -290,6 +313,8 @@ public final class FlawVerbs {
     @SubscribeEvent
     public void onLogout(PlayerEvent.PlayerLoggedOutEvent e) {
         UUID id = e.getEntity().getUUID();
+        LAST_COVER.remove(id);
+        RESTLESS.remove(id);
         DIGGING.remove(id);
         BURNING_LOW.remove(id);
         RODE.remove(id);

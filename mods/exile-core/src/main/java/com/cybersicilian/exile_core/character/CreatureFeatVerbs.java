@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.character;
 
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.event.NicheActs;
+import com.cybersicilian.exile_core.purse.Purse;
 import com.cybersicilian.exile_core.skills.BlockSense;
 import java.util.List;
 import java.util.Map;
@@ -20,12 +21,16 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.FluidTags;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ambient.Bat;
 import net.minecraft.world.entity.animal.Cat;
+import net.minecraft.world.entity.animal.Chicken;
 import net.minecraft.world.entity.animal.Dolphin;
 import net.minecraft.world.entity.animal.Ocelot;
 import net.minecraft.world.entity.animal.Pig;
@@ -33,8 +38,10 @@ import net.minecraft.world.entity.animal.Sheep;
 import net.minecraft.world.entity.animal.allay.Allay;
 import net.minecraft.world.entity.animal.goat.Goat;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.monster.Strider;
 import net.minecraft.world.entity.animal.Bee;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -94,6 +101,8 @@ public final class CreatureFeatVerbs {
     private CreatureFeatVerbs() {}
 
     public static void init() {
+        CharacterVerbs.sight(CreatureFeatVerbs::scout);
+        NeoForge.EVENT_BUS.addListener(CreatureFeatVerbs::onSpeed);
         NeoForge.EVENT_BUS.addListener(CreatureFeatVerbs::onTick);
         NeoForge.EVENT_BUS.addListener(CreatureFeatVerbs::onTarget);
         NeoForge.EVENT_BUS.addListener(CreatureFeatVerbs::onBlockUse);
@@ -112,6 +121,9 @@ public final class CreatureFeatVerbs {
     private static void onTick(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p) || !p.isAlive() || p.tickCount % 20 != 0) return;
         ServerLevel level = p.serverLevel();
+        if (has(p, BEE_BEARD) && p.getMainHandItem().is(ItemTags.FLOWERS)) {
+            call(p, Bee.class, 24, b -> b.getTarget() == null && !b.hasStung(), 1.1);
+        }
         if (has(p, PURR)) {
             call(p, Cat.class, PURR_REACH, c -> !c.isTame(), 1.0);
             call(p, Ocelot.class, PURR_REACH, o -> true, 1.0);
@@ -134,7 +146,14 @@ public final class CreatureFeatVerbs {
         if (has(p, STRIDER_FRIEND) && !BlockSense.near(level, p.blockPosition(), 2, s -> s.getFluidState().is(FluidTags.LAVA), 1).isEmpty()) {
             call(p, Strider.class, STRIDER_CALL, m -> !m.isVehicle(), 1.0);
         }
-        if (has(p, DOLPHIN_FRIEND) && p.isUnderWater()) call(p, Dolphin.class, DOLPHIN_CALL, m -> true, 1.2);
+        if (has(p, DOLPHIN_FRIEND) && p.isUnderWater()) {
+            call(p, Dolphin.class, DOLPHIN_CALL, m -> true, 1.2);
+            if (!level.getEntitiesOfClass(Dolphin.class, p.getBoundingBox().inflate(5),
+                    m -> m.isAlive() && m.distanceToSqr(p) <= 25 && m.hasLineOfSight(p)).isEmpty()) {
+                p.addEffect(new MobEffectInstance(MobEffects.DOLPHINS_GRACE, 50, 0, true, false));
+                p.setAirSupply(Math.min(p.getMaxAirSupply(), p.getAirSupply() + 30));
+            }
+        }
         if (has(p, FINDERS_EYE)) glint(p, level);
         if (p.tickCount % 40 != 0) return;
         if (has(p, NEST_FINDER)) nest(p, level);
@@ -143,28 +162,55 @@ public final class CreatureFeatVerbs {
 
     /** Each {@code type} within {@code reach} that {@code who} lets come walks (or swims) to the player. */
     static <T extends Mob> void call(ServerPlayer p, Class<T> type, double reach, Predicate<T> who, double speed) {
-        for (T m : p.serverLevel().getEntitiesOfClass(type, p.getBoundingBox().inflate(reach), m -> m.isAlive() && who.test(m))) {
+        for (T m : p.serverLevel().getEntitiesOfClass(type, p.getBoundingBox().inflate(reach),
+                m -> m.isAlive() && !m.isVehicle() && !m.isPassenger() && m.distanceToSqr(p) <= reach * reach && who.test(m))) {
             if (m.distanceToSqr(p) > CLOSE_ENOUGH * CLOSE_ENOUGH && !m.isLeashed()) m.getNavigation().moveTo(p, speed);
+        }
+    }
+
+    /** Private outlines use the same channel as Keen Nose. No bats means no echo. */
+    private static List<Mob> scout(ServerPlayer p) {
+        if (!p.isShiftKeyDown()) return List.of();
+        boolean hens = has(p, EGG_FINDER);
+        boolean echo = has(p, TONGUE_CLICK) && !p.serverLevel().getEntitiesOfClass(Bat.class,
+                p.getBoundingBox().inflate(8), b -> b.isAlive() && b.distanceToSqr(p) <= 64).isEmpty();
+        if (!hens && !echo) return List.of();
+        return p.serverLevel().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(hens ? EGG_REACH : 12),
+                m -> m.isAlive() && (hens && m instanceof Chicken && m.distanceToSqr(p) <= EGG_REACH * EGG_REACH
+                        || echo && m instanceof Enemy && m.distanceToSqr(p) <= 144));
+    }
+
+    private static void onSpeed(PlayerEvent.BreakSpeed e) {
+        Player p = e.getEntity();
+        if (p.getMainHandItem().isEmpty() && e.getState().is(Blocks.COBWEB) && Characters.has(p, SILK_HAND)) {
+            e.setNewSpeed(Math.max(e.getNewSpeed(), 15f));
         }
     }
 
     /** Finder's Eye: a glint over each dropped coin or key near the player, sent to them alone. */
     private static void glint(ServerPlayer p, ServerLevel level) {
+        ItemEntity nearest = null;
         for (ItemEntity it : level.getEntitiesOfClass(ItemEntity.class, p.getBoundingBox().inflate(GLINT_REACH),
-                i -> coinOrKey(i.getItem()))) {
+                i -> i.isAlive() && i.distanceToSqr(p) <= GLINT_REACH * GLINT_REACH && coinOrKey(i.getItem()))) {
+            if (nearest == null || it.distanceToSqr(p) < nearest.distanceToSqr(p)) nearest = it;
             level.sendParticles(p, ParticleTypes.WAX_OFF, true, it.getX(), it.getY() + 0.4, it.getZ(), 2, 0.1, 0.1, 0.1, 0.0);
         }
+        if (nearest != null && p.isShiftKeyDown()) BoonVerbs.pointTo(p, nearest.blockPosition(), ParticleTypes.WAX_OFF);
     }
 
     static boolean coinOrKey(ItemStack s) {
         String path = BuiltInRegistries.ITEM.getKey(s.getItem()).getPath();
-        return path.contains("coin") || path.endsWith("key") || path.contains("_key_");
+        return Purse.value(s) > 0 || path.contains("coin") || path.equals("key") || path.endsWith("_key") || path.contains("_key_");
     }
 
     /** Nest Finder: the nearest nest in reach (a bee nest, or any block named a nest) is marked, once a while. */
     private static void nest(ServerPlayer p, ServerLevel level) {
-        List<BlockPos> nests = BlockSense.near(level, p.blockPosition(), NEST_REACH, CreatureFeatVerbs::isNest, 1);
+        Predicate<BlockState> target = p.isShiftKeyDown()
+                ? s -> s.getBlock() instanceof BeehiveBlock && s.getValue(BeehiveBlock.HONEY_LEVEL) == FULL_HIVE
+                : CreatureFeatVerbs::isNest;
+        List<BlockPos> nests = BlockSense.near(level, p.blockPosition(), NEST_REACH, target, 1);
         if (nests.isEmpty()) return;
+        if (p.isShiftKeyDown()) BoonVerbs.pointTo(p, nests.getFirst(), ParticleTypes.WAX_ON);
         Seen s = seen(p);
         long now = level.getGameTime(), at = nests.get(0).asLong();
         if (at == s.nest && now - s.nestAt < RESENSE) return;
@@ -175,7 +221,7 @@ public final class CreatureFeatVerbs {
     }
 
     static boolean isNest(BlockState s) {
-        return s.is(Blocks.BEE_NEST) || BuiltInRegistries.BLOCK.getKey(s.getBlock()).getPath().contains("nest");
+        return s.getBlock() instanceof BeehiveBlock || BuiltInRegistries.BLOCK.getKey(s.getBlock()).getPath().contains("nest");
     }
 
     /** Egg Finder: the nearest laid egg on the ground is marked, once a while. */
@@ -255,7 +301,7 @@ public final class CreatureFeatVerbs {
     }
 
     private static void onBreak(BlockEvent.BreakEvent e) {
-        if (!(e.getPlayer() instanceof ServerPlayer p) || !e.getState().is(Blocks.COBWEB) || !p.getMainHandItem().isEmpty()
+        if (e.isCanceled() || !(e.getPlayer() instanceof ServerPlayer p) || !e.getState().is(Blocks.COBWEB) || !p.getMainHandItem().isEmpty()
                 || p.isCreative() || !has(p, SILK_HAND)) return;
         Block.popResource(p.serverLevel(), e.getPos(), new ItemStack(Items.COBWEB));
     }

@@ -113,17 +113,17 @@
     {
       "id": "grudge",
       "name": "Grudge",
-      "text": "The kind of foe that last killed you shows through walls, within 32 blocks."
+      "text": "See the kind of foe that last killed you within 32 blocks. Before that, track the mob that just hurt you."
     },
     {
       "id": "sapper",
       "name": "Sapper",
-      "text": "Explosions you set off never hurt you."
+      "text": "Ignore your own explosions. Crouch to block another blast once every 20 seconds."
     },
     {
       "id": "death_grip",
       "name": "Death Grip",
-      "text": "Keep what's in your main hand when you die."
+      "text": "Keep your held item on death. Crouch holding an item to resist one knockback every 6 seconds."
     },
     {
       "id": "magpie",
@@ -158,7 +158,7 @@
     {
       "id": "silver_tongue",
       "name": "Silver Tongue",
-      "text": "Townsfolk start 20 points warmer to you."
+      "text": "Townsfolk start 20 points warmer. Crouch holding paper or a book and quill to spot them within 24 blocks."
     },
     {
       "id": "quick_draw",
@@ -168,7 +168,7 @@
     {
       "id": "hard_headed",
       "name": "Hard-headed",
-      "text": "Falling blocks, anvils and dripstone never hurt you."
+      "text": "Ignore falling blocks, anvils and dripstone. Hit a common monster while falling to launch it back every 10 seconds."
     },
     {
       "id": "always_room",
@@ -183,17 +183,17 @@
     {
       "id": "terrier",
       "name": "Terrier",
-      "text": "Silverfish, endermites, rats and cave spiders die to one blow from you."
+      "text": "Crouch to spot vermin through walls within 12 blocks. A melee hit kills silverfish, endermites, rats and cave spiders."
     },
     {
       "id": "marked",
       "name": "Marked",
-      "text": "A foe you strike shows through walls to you for a minute."
+      "text": "Track the last creature you hit through walls for a minute within 48 blocks. Ranged hits count."
     },
     {
       "id": "ward_of_faith",
       "name": "Ward of Faith",
-      "text": "Harming brews, witches and evoker fangs do you half harm."
+      "text": "Take half magic damage. Crouch still holding a candle to clear wither or poison every 30 seconds."
     },
     {
       "id": "road_hardened",
@@ -208,7 +208,7 @@
     {
       "id": "shallow_grave",
       "name": "Shallow Grave",
-      "text": "When you die, you rise within 32 blocks of where you fell. No bed or anchor can hold your spawn."
+      "text": "Rise near your death instead of a bed or anchor. Crouch on dirt or grass to see undead within 12 blocks."
     }
   ]
 }

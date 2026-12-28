@@ -5,6 +5,7 @@ import com.cybersicilian.exile_core.compat.resonance.ResonancePool;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.house.Houses;
 import com.cybersicilian.exile_core.house.Sleep;
+import com.cybersicilian.exile_core.pickpocket.Pickpocket;
 import com.cybersicilian.exile_core.stamina.Stamina;
 import com.cybersicilian.exile_core.world.weather.Sky;
 import java.util.List;
@@ -21,7 +22,9 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
@@ -42,6 +45,7 @@ import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.block.CampfireBlock;
@@ -62,6 +66,7 @@ import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingFallEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.LivingKnockBackEvent;
 import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
 import net.neoforged.neoforge.event.entity.player.CanPlayerSleepEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
@@ -136,6 +141,7 @@ public final class BoonVerbs {
     /** You rise within 32 blocks of where you died, and no bed or anchor takes your spawn. */
     static final String SHALLOW_GRAVE = "shallow_grave";
 
+    private static final String WARD = "ward_of_faith", HARD_HEAD = "hard_headed", FROST_BEARD = "frost_beard";
     static final int RALLY_EVERY = 20 * 60, CATCH_EVERY = 40, STAND_TICKS = 20 * 6, STAGGER_TICKS = 30, STAGGER_EVERY = 20 * 4;
     static final double RALLY_RANGE = 12, GRUDGE_RANGE = 32, MAGPIE_RANGE = 5, SLEEP_WATCH = 16;
     /** How far from the death a shallow grave may be; looked for from {@link #GRAVE_AWAY} out first, then nearer. */
@@ -170,8 +176,44 @@ public final class BoonVerbs {
                 && p.level().canSeeSky(p.blockPosition().above()) && Sky.thunderingAt(p.level(), p.blockPosition())) {
             ResonancePool.add(p, 1);
         }
+        if (has(p, WARD)) ward(p);
+        if (has(p, FROST_BEARD) && p.getTicksFrozen() > 0) p.setTicksFrozen(0);
         if (has(p, WAYFINDER) && CharacterVerbs.still(p)) pointHome(p);
         if (has(p, LIGHT_SLEEPER) && p.isSleeping() && hunted(p)) p.stopSleepInBed(true, true);
+    }
+
+    /** Hold the relevant tool to search. Share the player's private outline with other senses. */
+    static List<LivingEntity> scout(ServerPlayer p) {
+        if (!p.isShiftKeyDown()) return List.of();
+        boolean people = has(p, OddVerbs.SILVER_TONGUE)
+                && (p.getMainHandItem().is(Items.PAPER) || p.getMainHandItem().is(Items.WRITABLE_BOOK));
+        boolean vermin = has(p, OddVerbs.TERRIER);
+        boolean grave = has(p, SHALLOW_GRAVE) && p.level().getBlockState(p.blockPosition().below()).is(BlockTags.DIRT);
+        if (!people && !vermin && !grave) return List.of();
+        return p.serverLevel().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(people ? 24 : 12),
+                m -> m.isAlive() && !(m instanceof Player) && (people && m.getType().is(Pickpocket.TOWNSFOLK) && m.distanceToSqr(p) <= 576
+                        || m.distanceToSqr(p) <= 144 && (vermin && m.getType().is(OddVerbs.VERMIN)
+                        || grave && m.getType().is(EntityTypeTags.UNDEAD))));
+    }
+
+    /** Standing firm needs a hand committed to the grip. */
+    @SubscribeEvent
+    public void onKnockback(LivingKnockBackEvent e) {
+        if (e.getEntity() instanceof ServerPlayer p && has(p, DEATH_GRIP) && p.isCrouching()
+                && !p.getMainHandItem().isEmpty() && StrikeVerbs.ready(p, DEATH_GRIP)) {
+            e.setCanceled(true);
+            StrikeVerbs.spend(p, DEATH_GRIP, 20 * 6);
+            Cue.motes(p.serverLevel(), p.position(), ParticleTypes.CRIT, 4, 0.3);
+        }
+    }
+
+    /** A held candle lets the penitent burn off one curse. The ward doesn't consume the candle. */
+    private static void ward(ServerPlayer p) {
+        if (!CharacterVerbs.still(p) || !p.getMainHandItem().is(Items.CANDLE) || !StrikeVerbs.ready(p, WARD)) return;
+        if (p.removeEffect(MobEffects.WITHER) || p.removeEffect(MobEffects.POISON)) {
+            StrikeVerbs.spend(p, WARD, 20 * 30);
+            Cue.burst(p.serverLevel(), p.position().add(0, 1, 0), SoundEvents.FIRE_EXTINGUISH, 0.5f, 1.4f, ParticleTypes.FLAME, 5);
+        }
     }
 
     private static boolean hunted(ServerPlayer p) {
@@ -194,10 +236,14 @@ public final class BoonVerbs {
         }
     }
 
-    /** The living things a grudge shows the player: the kind that last killed it. */
+    /** Before the first death, the recent attacker. Afterwards, every nearby mob of the killer's kind. */
     static List<LivingEntity> grudged(ServerPlayer p) {
         if (!has(p, GRUDGE)) return List.of();
         EntityType<?> kind = EntityType.byString(kept(p).getString(GRUDGE_TAG)).orElse(null);
+        if (kind == null && p.getLastHurtByMob() instanceof Mob attacker && attacker.isAlive()
+                && attacker.level() == p.level() && attacker.distanceToSqr(p) <= GRUDGE_RANGE * GRUDGE_RANGE) {
+            return List.of(attacker);
+        }
         if (kind == null) return List.of();
         return p.serverLevel().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(GRUDGE_RANGE),
                 l -> l.getType() == kind && l.isAlive() && l.distanceTo(p) <= GRUDGE_RANGE);
@@ -282,7 +328,13 @@ public final class BoonVerbs {
         if (e.getEntity() instanceof ServerPlayer p) {
             boolean mine = src.is(DamageTypeTags.IS_EXPLOSION) && src.getEntity() == p && has(p, SAPPER);
             boolean standing = STANDING.containsKey(p.getUUID()) && !src.is(DamageTypeTags.BYPASSES_INVULNERABILITY);
-            if (mine || standing) {
+            boolean braced = src.is(DamageTypeTags.IS_EXPLOSION) && has(p, SAPPER) && p.isCrouching()
+                    && !src.is(DamageTypeTags.BYPASSES_INVULNERABILITY) && StrikeVerbs.ready(p, SAPPER);
+            if (mine || standing || braced) {
+                if (braced && !mine && !standing) {
+                    StrikeVerbs.spend(p, SAPPER, 20 * 20);
+                    Cue.motes(p.serverLevel(), p.position(), ParticleTypes.CRIT, 8, 0.4);
+                }
                 e.setCanceled(true);
                 return;
             }
@@ -306,6 +358,13 @@ public final class BoonVerbs {
             StrikeVerbs.spend(boxer, BAREHANDED, STAGGER_EVERY);
             struck.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, STAGGER_TICKS, 2));
             struck.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, STAGGER_TICKS, 0));
+        }
+        if (src.getDirectEntity() instanceof ServerPlayer p && src.is(DamageTypes.PLAYER_ATTACK) && p.fallDistance > 0 && !p.onGround()
+                && has(p, HARD_HEAD) && struck instanceof Mob mob && mob instanceof Enemy && !p.isAlliedTo(mob)
+                && !mob.getType().is(Tags.EntityTypes.BOSSES) && StrikeVerbs.ready(p, HARD_HEAD)) {
+            StrikeVerbs.spend(p, HARD_HEAD, 20 * 10);
+            mob.knockback(1.2, p.getX() - mob.getX(), p.getZ() - mob.getZ());
+            Cue.burst(p.serverLevel(), mob.position(), SoundEvents.GOAT_RAM_IMPACT, 0.7f, 1f, ParticleTypes.CRIT, 6);
         }
         if (src.getDirectEntity() instanceof ServerPlayer p && src.is(DamageTypes.PLAYER_ATTACK) && p.isCrouching()
                 && p.getMainHandItem().isEmpty() && has(p, FLINT_FINGERS) && struck instanceof Enemy

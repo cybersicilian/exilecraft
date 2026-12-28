@@ -160,8 +160,9 @@ public final class OddVerbs {
         DamageSource src = e.getSource();
         LivingEntity struck = e.getEntity();
         ServerPlayer p = handBlow(src);
-        if (p != null && p != struck && struck.isAlive() && !(struck instanceof Player) && has(p, MARKED)) {
-            MARKS.put(p.getUUID(), new Mark(struck.getUUID(), p.level().getGameTime() + MARK_TICKS));
+        if (src.getEntity() instanceof ServerPlayer hunter && struck instanceof Mob && struck.isAlive()
+                && !hunter.isAlliedTo(struck) && has(hunter, MARKED)) {
+            MARKS.put(hunter.getUUID(), new Mark(struck.getUUID(), hunter.level().getGameTime() + MARK_TICKS));
         }
         if (p != null && src.is(DamageTypes.PLAYER_ATTACK) && struck instanceof Mob foe && foe instanceof Enemy && foe.isAlive()
                 && has(p, VERMIN_KIN) && p.isCrouching() && StrikeVerbs.ready(p, VERMIN_KIN)
@@ -220,7 +221,8 @@ public final class OddVerbs {
     /** A night slept through (not a bed left early) mends every wound. */
     @SubscribeEvent
     public void onWake(PlayerWakeUpEvent e) {
-        if (e.wakeImmediately() || !(e.getEntity() instanceof ServerPlayer p) || !has(p, HIBERNATE) || !p.isAlive()) return;
+        if (e.wakeImmediately() || e.updateLevel() || !(e.getEntity() instanceof ServerPlayer p)
+                || !p.isSleepingLongEnough() || !has(p, HIBERNATE) || !p.isAlive()) return;
         ExileBody.knit(p, p.getMaxHealth());
         Cue.motes(p.serverLevel(), p.position().add(0, 1, 0), ParticleTypes.HEART, 4, 0.3);
     }
