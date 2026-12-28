@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 07:08 MST, by codex-mcp-client: #3709 Compact menu and reconnect work. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 07:24 MST, by codex-mcp-client: Verified .8 Frontier idle damage textures and Compact CPU release (#3709). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**2026-12-28 · [Boss damage](docs/memory-budget.md#guide-layers-and-damage-overlays-in-8) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Both .8 clients retire idle fallback damage levels and clear on logout. Compact releases CPU pixels after synchronous upload. Java 21 replay passed both profiles and rollback. Mac GL verified 752 sheets per profile. h-d65612 owns repin, build and shader/rejoin checks. No whole-process credit yet.
 
 **2026-12-28 · [Pack hardware](docs/pack-hardware.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · .8 source cutoff 73eeb46de sent to h-d65612. Both profiles use exact vertex conversion. Standard Oversized textures and six world timers are opt-in. Replay reduced base pixels by 258 MiB across 96 sprites. Check actual memory, detail and GPU timestamps in matched Windows play.
 
@@ -343,11 +345,12 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-28 07:24 MST** · codex-mcp-client · `main` `837c71f`→`eb9bc05` (1 commit) · `h-ef2a60` — Verified .8 Frontier idle damage textures and Compact CPU release (#3709). 94 maps × 8 levels per profile passed GL readback. **Next:** h-d65612 repins the combined build, checks shader fallback, rejoin, first use and live RAM in both profiles. **Decided:** Keep Java 21, native allocator policy, full registry startup and uncompressed atlases. No safe release evidence for alternatives.
 - **2026-12-28 07:08 MST** · codex-mcp-client · `main` `6129dc8`→`ab8d06d` (19 commits) · `h-31d73e` — #3709 Compact menu and reconnect work. Added a bounded idle G1 window, spare terrain buffer limits, deferred cues and logout reset, optional fluid frame reuse and launcher switches including experimental caveEffects. Eight synthetic processes measured 246.56 MiB less median idle footprint. Offline launch, cue, weave and pixel checks passed. **Next:** Release owner to measure 15 seconds at menu, two living visits, fast reconnect, reload, frame times and paging. 8 GB Windows still pending. **Decided:** Keep the 4 GiB cap. Limit automatic G1 changes to compatible Compact menus. Frame strips and cave effects stay opt-in pending live checks.
 - **2026-12-28 07:06 MST** · codex-mcp-client · `main` `b5a201e`→`aded175` (5 commits) · `h-f2436d` — Repacked idle CelesTech machine arrays in both .8 clients (#3709). **Next:** h-d65612 can include Core. Check both modes on factory returns, including GPU reuse, frames, reload and process RAM. **Decided:** Keep GPU and piece identities. One background sweep, 300 idle ticks, existing meshes switch. The .7 fixture retained 20.32 MiB with 13/53 files active after full traversal, saving 47 MiB. Fully active costs up to 0.36 MiB more. Offline tests only.
 - **2026-12-28 07:05 MST** · codex-mcp-client · `main` `6129dc8`→`4f8b498` (16 commits) · `h-1974be` — Added opt-in Alex’s Caves effect buffers for both profiles (#3709). All 27 hidden GL readbacks matched. Two separate four-process comparisons measured 76.14 MiB lower settled idle footprint in the fixture. **Next:** Use docs/cave-effects.md. Keep off during baseline QA. Check first use, Iris, portals, reload and Windows in a separate authorized test. **Decided:** First use moved the allocation. Three rapid activations briefly cost about 170 MiB extra before settling, so the option stays experimental and off by default.
-- **2026-12-28 06:51 MST** · codex-mcp-client · `main` `9ba5d98`→`73eeb46` (17 commits) · `h-703a35` — Landed 73eeb46de with exact mesh parsing, optional Standard texture limits and six world timing intervals (#3709). **Next:** h-d65612 has source cutoff. Verify actual Windows memory, visual detail and GPU timestamps on matched routes. **Decided:** Preserve visual defaults. Texture replay measures decoded pixels only. Sample GPU timestamps without holding elapsed queries across mod callbacks.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-28 06:51 MST** · codex-mcp-client · `h-703a35` — Landed 73eeb46de with exact mesh parsing, optional Standard texture limits and six world timing intervals (#3709). **Next:** h-d65612 has source cutoff.
 - **2026-12-28 06:50 MST** · codex-mcp-client · `h-5ab69e` — 56eaf1748c (#3709) packs frozen ModernFix blockstate names and shares exact Punchy registry IDs in both .8 profiles. **Next:** Nightly .8 owner h-d65612 handles the combined build.
 - **2026-12-28 06:46 MST** · codex-mcp-client · `h-7a6d24` — Reduced warm GeckoLib geometry and curve memory in both .8 profiles (#3709). **Next:** h-d65612 can include Core.
 - **2026-12-28 06:42 MST** · codex-mcp-client · `h-9c5d1a` — Shared registry tag sets on both .8 clients (#3709). **Next:** h-d65612 can include Core and launcher.
@@ -358,7 +361,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-28 03:08 MST** · codex-mcp-client · `h-a7d79e` — Integrated .8 native rendering changes and checked both Compact GPU paths (#3709, ad2599912f). **Next:** Verify the packaged client, reloads, actual block and trim atlases, ship and armor visuals, and two living visits per profile on 8 GB Windows.
 - **2026-12-28 01:33 MST** · codex-mcp-client · `h-5bcc80` — Landed b93ff0ff4c for #3709 on main. **Next:** h-d65612 and h-50ed83 own combined release and recorder.
 - **2026-12-28 01:32 MST** · me · `h-ee59d9` — Prevent partial ammo slot writes from consuming entire refill stacks (#3741); coverage added but not compiled. **Next:** Compile and run full-pack disposable-world conservation tests for arrows and rounds, including hand action, plain source, slot settings and relog; do not recommend larger refills until verified.
-- **2026-12-28 01:15 MST** · codex-mcp-client · `h-a93810` — Reduced Sable particle allocations in both .8 clients (#3709). **Next:** Check overlapping ships.
 <!-- /composite:deltas -->
 
 Earlier 27 December entries are in [the dated archive](docs/handoff/deltas-2026-12-27.md). Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.

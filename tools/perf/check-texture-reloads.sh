@@ -34,10 +34,30 @@ PYTHON
 # Compile production code and tests against the real client classes.
 javac -J-XX:ActiveProcessorCount=2 -proc:none --release 21 -sourcepath '' -cp "$cp" -d "$out" \
     "$core"/ui/client/InstalledLabel.java "$core"/mixin/ui/StaticLogoMixin.java \
+    libs/exile-rules/src/main/java/com/cybersicilian/exile/rules/perf/*.java \
+    "$core"/client/perf/{GeneratedTexture,PerfProfiles}.java \
     "$core"/client/perf/LayerCache.java tools/perf/CheckLayerCache.java \
     "$core"/client/perf/GuideLayers.java "$core"/mixin/perf/GuideLayerMixin.java "$front"/CrackSteps.java \
     tools/perf/frames/OfflineMixin.java tools/perf/reloads/*.java
-# Only replace the OpenGL upload and the missing-texture singleton that needs a live Minecraft.
+# MissingTextureAtlasSprite asks the absent game singleton for its texture manager.
+cat > "$out/MissingTextureAtlasSprite.java" <<'JAVA'
+package net.minecraft.client.renderer.texture;
+public final class MissingTextureAtlasSprite {
+    public static DynamicTexture getTexture() { return null; }
+}
+JAVA
+if [[ ${2:-} == --gl ]]; then
+    javac -proc:none --release 21 -sourcepath '' -cp "$cp" -d "$out" "$out/MissingTextureAtlasSprite.java"
+    args=(-ea -XX:ActiveProcessorCount=2 -Xmx512m -cp "$out:$cp")
+    if [[ $(uname -s) == Darwin ]]; then args+=(-XstartOnFirstThread); fi
+    cd "$out"
+    for compact in false true; do
+        java "${args[@]}" -Dexilecraft.compact="$compact" \
+            com.cybersicilian.exile_frontier.client.CheckDamageGL "$game"/mods/exile_frontier.jar
+    done
+    exit 0
+fi
+# Without a GL context retain the canvas for pixel comparisons.
 cat > "$out/DynamicTexture.java" <<'JAVA'
 package net.minecraft.client.renderer.texture;
 import com.mojang.blaze3d.platform.NativeImage;
@@ -55,17 +75,11 @@ public class DynamicTexture extends AbstractTexture {
     }
 }
 JAVA
-cat > "$out/MissingTextureAtlasSprite.java" <<'JAVA'
-package net.minecraft.client.renderer.texture;
-public final class MissingTextureAtlasSprite {
-    public static DynamicTexture getTexture() { return null; }
-}
-JAVA
 javac -proc:none --release 21 -sourcepath '' -cp "$cp" -d "$out" "$out"/{DynamicTexture,MissingTextureAtlasSprite}.java
 cd "$out"
 java -ea -XX:ActiveProcessorCount=2 -Xmx512m -cp "$out:$cp" CheckLayerCache
 for compact in false true; do
-    java -ea -XX:ActiveProcessorCount=2 -Xmx512m -Dexilecraft.compact="$compact" -cp "$out:$cp" \
+    java -ea -XX:ActiveProcessorCount=2 -Xmx512m -Dexilecraft.compact="$compact" -Dexilecraft.optimize.uploadOnly=false -cp "$out:$cp" \
         CheckTextureReloads "$game"/mods/neovitae-*.jar "$game"/mods/exile_frontier.jar
 done
 java -ea -XX:ActiveProcessorCount=2 -Xmx512m -Dexilecraft.optimize.damageSheets=false \

@@ -262,10 +262,20 @@ and changed bytes keep their own names. A failed barrier leaves redirects off, a
 reload cannot overwrite a newer selection.
 
 Frontier's fallback for shader packs or an unavailable boss shader generates a cutout when a bone
-first needs that damage level. The private RGBA decode becomes the new sheet. At 1024 × 1024
-the first level costs 4 MiB of pixels instead of 32 MiB for eight. All eight can still accumulate
-until the next reload. Each first use decodes the source again. Check frame times during damage
-transitions. Only owned registrations are released. The native shader path is unchanged.
+first needs that damage level. A 1024 × 1024 cutout has 4 MiB of RGBA pixels. The Boss damage
+option (`damageSheets`, both profiles) now retires unused levels after a full idle interval.
+Every 30 seconds after rendering, forget usage marks and release only owned levels untouched
+since the previous check. A level used in the current frame stays active. Logging out or
+reloading clears the cache. Returning to an evicted level decodes it again. With Boss damage
+off, all eight levels load together and stay until reload. The native boss shader is unchanged.
+
+Release painted pixels (`uploadOnly`, Compact by default) also releases the private CPU image
+of each on-demand cutout after synchronous upload. Off or queued uploads keep a DynamicTexture.
+To test actual uploads, append `--gl` to the command below in a desktop session. This separate
+test uses a hidden OpenGL context with only the missing-texture singleton stubbed. On macOS
+both profiles matched all pixels and deleted idle textures on 752 uploads from the .7 Frontier
+jar. Those uploads passed 639,631,360 bytes in sequence. Compact held no CPU canvas after each
+upload. Standard held one until eviction. These are cumulative test bytes, not process savings.
 
 Run `~/.local/bin/agent-check -- bash tools/perf/check-texture-reloads.sh "$GAME"` with the Java
 setup below. This offline test weaves the real guide class, alternates pack selection through
@@ -279,7 +289,8 @@ For [#3709](https://github.com/cybersicilian/exilecraft/issues/3709), build Core
 together. In each profile tour all categories, override `alchemy_array_base.png` and only the
 metadata of `altar_base.png`, then reload and remove the pack. Check each chapter independently.
 Repeat F3+T with a damaged boss, replace its `_cracks.png`, toggle shaders and confirm the
-original art returns on pack removal. Check first-use stalls and graphics residency.
+original art returns on pack removal. Leave the boss out of view for two 30-second intervals,
+return, disconnect and rejoin. Check first-use stalls, stale textures and graphics residency.
 
 ### Repeating the .8 checks
 

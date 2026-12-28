@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.client;
 
+import com.cybersicilian.exile_core.client.perf.GeneratedTexture;
 import com.cybersicilian.exile_frontier.boss.parts.Cracks;
 import com.mojang.blaze3d.platform.NativeImage;
 import java.io.IOException;
@@ -9,11 +10,17 @@ import java.util.List;
 import java.util.Map;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.texture.AbstractTexture;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceProvider;
 import net.minecraft.util.Mth;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
+import net.neoforged.neoforge.client.event.RenderFrameEvent;
 import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.cache.object.BakedGeoModel;
 import software.bernie.geckolib.cache.object.GeoBone;
@@ -25,7 +32,8 @@ import software.bernie.geckolib.cache.object.GeoBone;
  * each bone draws through the sheet its own damage has reached. Any pack's ordinary alpha cut draws those right, with
  * no rule of its own. The steps lose the growing edge's glint and the molten glow, which only the shader draws.
  */
-final class CrackSteps {
+@EventBusSubscriber(modid = "exile_frontier", value = Dist.CLIENT)
+public final class CrackSteps {
     private CrackSteps() {}
 
     /** Steps of damage: each one an eighth of the way to cracked through. */
@@ -57,10 +65,14 @@ final class CrackSteps {
 
     /** One owned texture per requested level. Never replace a pack asset or release another owner's registration. */
     private static final boolean LAZY = Boolean.parseBoolean(System.getProperty("exilecraft.optimize.damageSheets", "true"));
-    private record Sheet(ResourceLocation id, DynamicTexture texture) {}
+    private record Sheet(ResourceLocation id, AbstractTexture texture) {}
+    private static final long SWEEP_NANOS = 30_000_000_000L;
+    private static long lastSweep;
+    private static boolean armed;
     private static final class Levels {
         final Sheet[] sheets = new Sheet[LEVELS + 1];
         boolean unreadable, prepared;
+        int used;
     }
 
     static @Nullable RenderType type(ResourceLocation map, int k) {
@@ -78,7 +90,9 @@ final class CrackSteps {
             for (int step = 1; step <= LEVELS; step++)
                 if (step != k) load(map, step, resources, textures, levels);
         }
-        return load(map, k, resources, textures, levels);
+        var result = load(map, k, resources, textures, levels);
+        if (result != null) levels.used |= 1 << k;
+        return result;
     }
 
     private static @Nullable ResourceLocation load(ResourceLocation map, int k, ResourceProvider resources,
@@ -99,7 +113,7 @@ final class CrackSteps {
             LOGGER.warn("Could not read the damage map {}: {}", map, failure.getMessage());
             return null;
         }
-        DynamicTexture texture = null;
+        AbstractTexture texture = null;
         try {
             int threshold = Math.round(255.0F * (1.0F - (float) k / LEVELS));
             for (int y = 0; y < image.getHeight(); y++) {
@@ -109,7 +123,7 @@ final class CrackSteps {
                     image.setPixelRGBA(x, y, alpha > 0 && alpha >= threshold ? pixel | 0xFF000000 : 0);
                 }
             }
-            texture = new DynamicTexture(image);
+            texture = LAZY ? GeneratedTexture.create(image) : new DynamicTexture(image);
             textures.register(id, texture);
             levels.sheets[k] = new Sheet(id, texture);
             return id;
@@ -119,16 +133,52 @@ final class CrackSteps {
         }
     }
 
+    // Only retire textures after the frame has flushed. A sheet has to miss an entire
+    // sweep interval. Active bones thus keep their sheets even on very slow frames.
+    @SubscribeEvent
+    public static void afterFrame(RenderFrameEvent.Post event) {
+        if (!LAZY || SHEETS.isEmpty()) return;
+        long now = System.nanoTime();
+        if (armed && now - lastSweep < SWEEP_NANOS) return;
+        armed = true;
+        lastSweep = now;
+        sweep(Minecraft.getInstance().getTextureManager());
+    }
+
+    @SubscribeEvent
+    public static void onLogout(ClientPlayerNetworkEvent.LoggingOut event) {
+        if (LAZY && !SHEETS.isEmpty()) clear();
+    }
+
+    static void sweep(TextureManager textures) {
+        if (!LAZY) return;
+        var iterator = SHEETS.values().iterator();
+        while (iterator.hasNext()) {
+            Levels levels = iterator.next();
+            for (int k = 1; k <= LEVELS; k++) {
+                if ((levels.used & (1 << k)) != 0) continue;
+                release(textures, levels.sheets[k]);
+                levels.sheets[k] = null;
+            }
+            // Failed reads stay negative until reload, avoiding retries every frame.
+            if (levels.used == 0 && !levels.unreadable) iterator.remove();
+            levels.used = 0;
+        }
+    }
+
+    private static void release(TextureManager textures, @Nullable Sheet sheet) {
+        if (sheet != null && textures.getTexture(sheet.id, null) == sheet.texture) textures.release(sheet.id);
+    }
+
     static void clear() {
         clear(Minecraft.getInstance().getTextureManager());
     }
 
     static void clear(TextureManager textures) {
         for (Levels levels : SHEETS.values()) {
-            for (Sheet sheet : levels.sheets) {
-                if (sheet != null && textures.getTexture(sheet.id, null) == sheet.texture) textures.release(sheet.id);
-            }
+            for (Sheet sheet : levels.sheets) release(textures, sheet);
         }
         SHEETS.clear();
+        armed = false;
     }
 }

@@ -31,7 +31,7 @@ public final class CheckCrackSteps {
         DynamicTexture at(ResourceLocation id) { return (DynamicTexture) getTexture(id, null); }
     }
 
-    private static void compare(NativeImage src, NativeImage actual, int k) {
+    static void compare(NativeImage src, NativeImage actual, int k) {
         assert src.getWidth() == actual.getWidth() && src.getHeight() == actual.getHeight();
         int threshold = Math.round(255f * (1f - k / 8f));
         for (int y = 0; y < src.getHeight(); y++) {
@@ -67,11 +67,32 @@ public final class CheckCrackSteps {
                         compare(src, textures.at(at).getPixels(), k);
                     }
                 }
+                var hot = CrackSteps.sheet(map, 5, resources, textures);
+                var cold = CrackSteps.sheet(map, 8, resources, textures);
+                var held = textures.at(hot);
+                var unused = textures.at(cold);
+                CrackSteps.sweep(textures);
+                assert textures.registered - textures.released == 8;
+                for (int i = 0; i < 3; i++) {
+                    assert hot.equals(CrackSteps.sheet(map, 5, ResourceProvider.EMPTY, textures));
+                    CrackSteps.sweep(textures);
+                    assert textures.at(hot) == held;
+                    assert textures.registered - textures.released == (lazy ? 1 : 8);
+                }
+                assert (unused.getPixels() == null) == lazy;
+                assert cold.equals(CrackSteps.sheet(map, 8, resources, textures));
+                try (var src = NativeImage.read(resources.open(map))) {
+                    compare(src, textures.at(cold).getPixels(), 8);
+                }
+                CrackSteps.sweep(textures);
+                CrackSteps.sweep(textures);
+                assert textures.registered - textures.released == (lazy ? 0 : 8);
                 CrackSteps.clear(textures);
                 assert textures.released == textures.registered;
             }
         }
         assert maps > 0;
+        System.out.println("PASS idle sweep, active retention and full reactivation for " + maps + " maps");
         var pack = Path.of("pack-" + Boolean.getBoolean("exilecraft.compact"));
         Path target = pack.resolve("assets/exile_frontier").resolve(last.getPath());
         Files.createDirectories(target.getParent());
@@ -100,6 +121,8 @@ public final class CheckCrackSteps {
         var replacement = new DynamicTexture(new NativeImage(4, 4, true));
         textures.register(at, replacement);
         assert CrackSteps.sheet(last, 2, resources, textures) == null;
+        CrackSteps.sweep(textures);
+        CrackSteps.sweep(textures);
         CrackSteps.clear(textures);
         assert textures.at(at) == replacement && replacement.getPixels() != null;
         textures.release(at);
