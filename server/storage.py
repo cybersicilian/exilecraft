@@ -9,7 +9,7 @@ import tempfile
 
 from release import CONFIG, CONTENT, MIB, PACKS, digest
 
-DEFAULTS = """motd=Exilecraft | Private
+DEFAULTS = """motd=Exilecraft | BC27 | Private\\nWe kept a lamp lit for you.
 max-players=8
 view-distance=8
 simulation-distance=6
