@@ -35,9 +35,9 @@ Recipe links (3 or more recipes) between two placed mods that the matrix doesn't
 | exile_core | exile_frontier | 18 | `#c:ores/prismium`, `#c:ores/pyrrhium`, `#c:ores/tensium`, `#c:raw_materials/prismium` |
 | exile_wilderness | create | 18 | `#c:ingots/brass`, `create:cut_asurine_bricks`, `create:cut_crimsite_bricks`, `create:cut_ochrum_bricks` |
 | pamhc2foodcore | pamhc2foodextended | 15 | `#c:cookingoil` |
-| hbm | chemlib | 14 | `#c:dusts/boron`, `#c:dusts/graphite`, `#c:ingots/beryllium`, `#c:ingots/platinum` |
 | exile_core | undergarden | 13 | `undergarden:grongle_planks`, `undergarden:rogdorium`, `undergarden:smogstem_planks`, `undergarden:wigglewood_planks` |
 | pamhc2foodcore | create_confectionery | 13 | `create_confectionery:caramel`, `create_confectionery:cocoa_powder`, `create_confectionery:marshmallow` |
+| hbm | chemlib | 12 | `#c:dusts/boron`, `#c:dusts/graphite`, `#c:ingots/beryllium`, `#c:ingots/platinum` |
 | pamhc2foodextended | brewery | 12 | `brewery:mashed_potatoes`, `brewery:sausage` |
 | exile_core | astikorcartsredux | 11 | `astikorcartsredux:wheel` |
 | createcafe | pamhc2trees | 10 | `#c:fruits/apricot`, `#c:fruits/dragonfruit`, `#c:fruits/gooseberry`, `#c:fruits/grapefruit` |
