@@ -53,7 +53,7 @@ public final class CheckOptimizationOptions {
             new Option("registryNames", "carryon", "CompactRegistryNamesMixin", "2.2.6", false));
 
     private static int cases;
-    private static IModInfo mod(String id, String version) {
+    static IModInfo mod(String id, String version) {
         var v = new DefaultArtifactVersion(version);
         return (IModInfo) Proxy.newProxyInstance(CheckOptimizationOptions.class.getClassLoader(),
                 new Class<?>[]{IModInfo.class}, (instance, method, args) -> switch (method.getName()) {

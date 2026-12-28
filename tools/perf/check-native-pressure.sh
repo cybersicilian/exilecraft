@@ -30,7 +30,7 @@ Path(sys.argv[1],"pressure.json").write_text(json.dumps(dict(subset,mixins=names
 PY
 javac -J-Xmx220m -J-XX:ActiveProcessorCount=1 --release 21 -proc:none -sourcepath '' -cp "$cp" -d "$out" \
     "$core"/client/perf/{MenuMemory,CavePostChain,TargetBindings,LongSounds}.java "$root/$core"/client/perf/{MenuHeap,PerfProfiles}.java \
-    "$core"/compat/{DeferredScreens,StateTraitLayout}.java \
+    "$core"/compat/{DeferredScreens,RegistrySuppliers,StateTraitLayout}.java \
     "$core"/mixin/compat/{CompatMixinPlugin,sodium/RegionBudgetMixin,neoforge/StreamLongSoundsMixin}.java \
     "$root"/tools/perf/{InstalledAssets,frames/OfflineMixin}.java tools/perf/pressure/CheckPressure.java
 javac -J-Xmx192m -J-XX:ActiveProcessorCount=1 --release 21 -proc:none -sourcepath '' -cp "$root/mods/exile-core/build/sodium-api/sodium-neoforge-mod.jar" -d "$out/mock" \

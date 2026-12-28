@@ -30,7 +30,7 @@ pathlib.Path(sys.argv[1]).write_text(json.dumps(subset))
 PYTHON
 javac -J-Xmx192m -J-XX:ActiveProcessorCount=1 -J-XX:TieredStopAtLevel=1 -proc:none --release 21 -sourcepath '' -cp "$cp" -d "$out" \
     "$core"/mixin/compat/moonlight/SwapInputMixin.java "$core"/mixin/compat/neoforge/{IngredientCheck,TemplatePosition,RecipeText,LocalDistance}Mixin.java \
-    "$core"/compat/{DeferredScreens,StateTraitLayout}.java \
+    "$core"/compat/{DeferredScreens,RegistrySuppliers,StateTraitLayout}.java \
     "$core"/budget/{TemplatePositions,RecipeText,SwapInput}.java "$core"/mixin/compat/CompatMixinPlugin.java \
     "$root"/tools/perf/{frames/OfflineMixin,InstalledAssets}.java tools/perf/{CheckIngredients,CheckWorldHeap}.java
 launcher=()

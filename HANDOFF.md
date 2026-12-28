@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 13:13 MST, by codex-mcp-client: Pre-join reports (#3709).
+**Last updated:** 2026-12-28 13:21 MST, by codex-mcp-client: Shared supplier linkage across 27 Macaw and Pam registries in an opt-in client trial (#3709). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -70,7 +70,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-28 · [Industrial layouts](docs/multiblock-fittings.md) · [#3760](https://github.com/cybersicilian/exilecraft/issues/3760)** · Four Act 10 works and 20 compact drives. Test full-scale assembly, motion and chunk reload in #3759.
 
-**2026-12-28 · [States, models and menus](docs/state-memory.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · All three trials default off. Replaying 30 installed mixins measured 128 → 88 bytes per state plus 48 per shared row. Test pistons, lava, drops, menus, RAM and FPS after #3750 clearance. [Decocraft](docs/mesh-memory.md#cold-vertex-layout) saved 15.63 MiB across unopened lists in replay. Recheck first draws.
+**2026-12-28 · [States, models and menus](docs/state-memory.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Four trials off by default. Replay kept 8,244 registrations with 27 supplier classes. Replaying 30 installed mixins measured 128 → 88 bytes per state plus 48 per shared row. Test pistons, lava, drops, menus, RAM and FPS after #3750 clearance. [Decocraft](docs/mesh-memory.md#cold-vertex-layout) saved 15.63 MiB across unopened lists in replay. Recheck first draws.
 
 **2026-12-28 · [Power conversions](docs/progression/design-calls-laser-power.md) · [#267](https://github.com/cybersicilian/exilecraft/issues/267)** · Fork only for lasers. Stock 160 electrical → 128 beam → 96 electrical. Offline javac, rate sweep and gates passed. Ian kept upstream 1.2.14 pinned.
 
@@ -353,6 +353,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-28 13:21 MST** · codex-mcp-client · `h-bb48da` — Shared supplier linkage across 27 Macaw and Pam registries in an opt-in client trial (#3709). **Next:** After #3750 clearance check full startup, registration IDs, creative tabs, sync, memory, FPS and joins on both profiles.
 - **2026-12-28 13:13 MST** · `h-fae7f3` — Pre-join reports (#3709).
 - **2026-12-28 13:12 MST** · me · `h-dcd2a3` — Corrected keg temperature guidance and red wine teaching kit (#3766). **Next:** Run isolated Survival checks for hand input, dial, tankards, both wine batches and XP at low and trained Fermentation; keep #3766 open.
 - **2026-12-28 13:08 MST** · codex-mcp-client · `h-d83692` — Reused Decocraft buffers in both profiles, cutting replay allocations by 157–165 MiB with identical compressed bytes (#3709). **Next:** #3750 h-d65612 include after 3770c701d.

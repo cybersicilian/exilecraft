@@ -1,8 +1,8 @@
-# Block states, multipart models and screen classes
+# Block states, multipart models and class loading
 
 [Memory #3709](https://github.com/cybersicilian/exilecraft/issues/3709) · [Release checks](play-measurements.md) · [Class and texture diagnostics](compact-residency.md)
 
-These three independent client trials are off by default. Compact accepts the individual
+These four independent client trials are off by default. Compact accepts the individual
 flags below. Standard additionally needs `-Dexilecraft.experiment.shared=true`
 ([shared trials](content-consolidation.md)). They use Exile Core
 and the stock pack pins. No launcher setting, registry entry, asset, mod or heap limit
@@ -13,6 +13,7 @@ changes. Omit the property and relaunch to disable each trial.
 | `-Dexilecraft.experiment.stateTraits=true` | NeoForge 21.1.267, share eleven values and pack two flags in BlockStateBase | Additional read, private field compatibility |
 | `-Dexilecraft.experiment.smallSelectors=true` | NeoForge 21.1.267, start multipart selector maps at capacity for four entries | Extra resizing on complex models |
 | `-Dexilecraft.experiment.deferredScreens=true` | Oritech 1.2.14, link typed factories on first use | First menu latency and extra wrappers after all menus open |
+| `-Dexilecraft.experiment.registrySuppliers=true` | NeoForge 21.1.267, shared block and item factory classes | Registry compatibility, first invocation |
 
 ## Offline evidence
 
@@ -83,3 +84,48 @@ multipart fences and furniture in motion. Compare first and repeat opens of ever
 machine, including the centrifuge. Reject any content difference, first-use hitch,
 worse frame-time tails, reduced FPS or increase in steady process memory. Use physical
 footprint for the 6,000,000,000-byte Mac target. Windows still needs direct validation.
+
+## Sharing registration factory classes
+
+The fourth experiment addresses generated classes at startup. It targets 4,815 item
+and 3,429 block registrations in 27 classes from 11 Macaw’s and four Pam’s HarvestCraft 2
+mods. Each still registers a distinct supplier under the original key. Each owner now
+uses a single lambda call site. A supplier captures its index and invokes the same private
+method on every request. The choice is made in the registry class, without reflection,
+a global lookup or a cache of game objects. The item's or block's code is unchanged.
+
+The client marker checks the mod version and NeoForge pin. The rewrite requires the
+expected count, uncaptured local synthetic bodies, exact types, constant keys and
+adjacent typed registration calls. Changed or missing sites cause that owner to skip
+the transformation. The creative tab in Food Core uses another overload and stays
+unchanged. Keep this experiment off for the dedicated server and release defaults.
+
+Run `~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-registry-suppliers.sh "$GAME"`.
+The Java 21 check verifies the installed JARs against the pack, uses a mock mod list
+and runs the actual plugin with Mixin. It verifies the full initializers and new
+methods with ASM. A separate class loader then executes just the supplier linkage
+and dispatch with observable callbacks in place of registry writes and constructors.
+It checks key and body order, unique supplier identities, deferred invocation, repeat
+calls, exception propagation, changed shapes, version mismatches and profile gates.
+
+| Isolated fixture, fresh JVMs | Original | Shared |
+|---|---:|---:|
+| Supplier classes | 8,244 | 27 |
+| Metaspace growth through two passes | 14.47 MiB | 2.79 MiB |
+| Allocation on the linking thread | 62.66 MiB | 1.42 MiB |
+| Link CPU, Compact / Standard | 351 / 312 ms | 36 / 28 ms |
+| First calls CPU, Compact / Standard | 15.4 / 16.5 ms | 11.7 / 9.8 ms |
+| Repeat calls CPU, Compact / Standard | 0.9 / 1.5 ms | 1.6 / 0.9 ms |
+
+The table uses the split-timer replay. A previous Standard trial took 304 ms for both
+passes together. That outlier did not recur in the split run and remains unexplained.
+A second split replay in the shared checkout measured 8.7 ms versus 11.0–11.5 ms for
+first calls. Repeating all 8,244 callbacks took 7.1–7.7 ms versus 1.1–1.3 ms in
+the control. NeoForge's DeferredRegister passes these factories to the registry
+event during startup. No render or tick method was changed.
+
+The **11.68 MiB** difference excludes transformation work. The allocation delta includes
+temporary objects. Neither is a measured process saving. Recheck on the target JDK.
+Before enabling, compare registration and sync IDs, all recipes, creative tabs, Macaw’s
+furniture and roofs, Pam’s crops and foods, server joins, full startup, GC and frame
+times in the same profiles. Measure the total footprint on the live client separately.

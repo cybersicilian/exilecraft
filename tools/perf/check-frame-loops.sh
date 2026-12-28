@@ -31,7 +31,7 @@ json.dump(dict(required=True, minVersion=config["minVersion"], package=config["p
                compatibilityLevel=config["compatibilityLevel"], mixins=names), sys.stdout)
 PYTHON
 javac -J-XX:ActiveProcessorCount=2 -proc:none --release 21 -sourcepath '' -cp "$cp" -d "$out" \
-    "$core"/compat/{DeferredScreens,StateTraitLayout}.java \
+    "$core"/compat/{DeferredScreens,RegistrySuppliers,StateTraitLayout}.java \
     "$core"/mixin/compat/{CompatMixinPlugin,ambientsounds/AirPocketScannerMixin,celestech/SkySpriteKeysMixin,entityculling/CullingRulesMixin}.java \
     tools/perf/frames/*.java
 cd "$out"
