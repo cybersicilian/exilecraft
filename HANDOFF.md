@@ -381,6 +381,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-28 06:40 MST** · codex-mcp-client · `h-50ed83` — Added opt-in frame, GC and process recording for .8 and isolated .7 comparison (#3709). **Next:** h-d65612 owns all .7/.8 sessions.
 - **2026-12-28 06:40 MST** · codex-mcp-client · `h-43afe2` — Silver Tongue cancels Notorious for standing (#3749). **Next:** Check the paired town trial in #3749.
 - **2026-12-28 06:36 MST** · me · `h-29b200` — Fixed #3745 ledger variant lookup by stable ID and guarded missing selections; added standalone regression coverage. **Next:** Run regression check and clean client save/reopen/edit verification of all 32 cells and built-in mirrored variants; issue #3745 remains open until verified.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-28 05:47 MST** · codex-mcp-client · `h-84ee54` — Shared matching block shape caches in both .8 clients (#3709). **Next:** Rebuild Core and launcher together.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-28 03:08 MST** · codex-mcp-client · `h-a7d79e` — Integrated .8 native rendering changes and checked both Compact GPU paths (#3709, ad2599912f). **Next:** Verify the packaged client, reloads, actual block and trim atlases, ship and armor visuals, and two living visits per profile on 8 GB Windows.
