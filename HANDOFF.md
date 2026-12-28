@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 23:00 MST, by codex-mcp-client: Audited all 176 creation choices, strengthened field actions and kits, corrected food, money and fall behavior (#3749). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 23:02 MST, by codex-mcp-client: Released idle launcher memory on Compact startup and added opt-in NMT diagnostics (#3709, 062efd554). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -68,7 +68,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-27 · Nightly .8 [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · [Owners](http://exo/office/o-940d12ed4967) · [RAM goal](http://exo/#/orchestrator?t=t-e95a3a660d) · Hold .8 for [nine checks](docs/static-sprite-memory.md#nine-follow-ups-before-source-cutoff) from h-9ffed7 and h-c6799b. One recorder. [.7 data](docs/client-allocations.md). [Punchy](docs/mesh-memory.md#punchy-profile-snapshots) saved 63 MiB offline with repeated poses until edited. Both profiles need two living visits each on 8 GB Windows, 6 GB target.
 
-[State IDs](docs/memory-budget.md#neoforge-block-state-ids) saved 14–32 MiB offline. [Static images and combined QA](docs/static-sprite-memory.md#combined-nightly-8-release-checks) Compact 222 → 103 MiB, Standard 921 → 691. [Launcher Auto](docs/launcher-optimizations.md) covers both targets. All 23 client pins restored byte for byte offline. Rebuild launcher, exile-earlywindow, exile-core, exile-frontier, exile-legends and exile-wilderness together. Confirm hook availability, static screens and generated uploads. Ian has no Windows target yet. Check registry sync, [handles](docs/compact-archives.md), [tints](docs/compact-memory.md), [meshes](docs/mesh-memory.md), HUD, frames, first use, F3+T, overrides, shaders, smoke, Ichor and NeoVitae.
+[State IDs](docs/memory-budget.md#neoforge-block-state-ids) saved 14–32 MiB offline. [Static images and combined QA](docs/static-sprite-memory.md#combined-nightly-8-release-checks) Compact 222 → 103 MiB, Standard 921 → 691. [Launcher Auto](docs/launcher-optimizations.md) releases the idle launcher after Compact opens. Both profiles support separate native diagnostics. Exclude tracked runs from timing pairs. All 23 client pins restored byte for byte offline. Rebuild launcher, exile-earlywindow, exile-core, exile-frontier, exile-legends and exile-wilderness together. Confirm hook availability, static screens and generated uploads. Ian has no Windows target yet. Check registry sync, [handles](docs/compact-archives.md), [tints](docs/compact-memory.md), [meshes](docs/mesh-memory.md), HUD, frames, first use, F3+T, overrides, shaders, smoke, Ichor and NeoVitae.
 
 **2026-12-27 · [Creation balance](docs/characters.md#boons-and-flaws) · [#3749](https://github.com/cybersicilian/exilecraft/issues/3749)** · [176 trials](docs/creation-playtests.md) cover all choices. Updated abilities, real rations, bead detection, dismount timing and five kits. 84 tests, javac and 126,936 single picks passed. Live play and three GameTests await matching builds.
 
@@ -371,6 +371,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-27 23:02 MST** · codex-mcp-client · `h-6695b0` — Released idle launcher memory on Compact startup and added opt-in NMT diagnostics (#3709, 062efd554). **Next:** Verify startup, cancellation, matched RAM and playable joins on 8 GB Windows.
 - **2026-12-27 23:00 MST** · codex-mcp-client · `h-53f442` — Audited all 176 creation choices, strengthened field actions and kits, corrected food, money and fall behavior (#3749). **Next:** Run the three new GameTests and compare matched characters using docs/creation-playtests.md on matching builds (#3749).
 - **2026-12-27 22:58 MST** · codex-mcp-client · `h-bf1f83` — Restored 21 Ponder frames and the sauna (#3739). **Next:** Next requested client: play Ballast Breaker, Lumber Mill and Sauna, check anchors and logs.
 - **2026-12-27 22:58 MST** · codex-mcp-client · `h-3a8c2f` — Repaired creative kit coverage (#3738). **Next:** Next requested client: test shop_counter, cooks_kitchen and apothecary.
