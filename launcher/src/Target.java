@@ -30,7 +30,8 @@ record Target(Path root, Path profiles, BooleanSupplier busy, MemoryMode memory,
         var heap=new HeapLimit(preset,preset==memory.effective()?heapGiB:0,flags);
         if(memory.unknown() || !MemoryMode.supports(game,TUNING) || !MemoryMode.supports(game,ClientFeatures.SUPPORT))
             return heap;
-        return heap.benchmark(System.getProperty("exilecraft.trialHeapMiB"));
+        return heap.benchmark(System.getProperty("exilecraft.trialHeapMiB"))
+                .diagnostics(System.getProperty("exilecraft.benchmarkNmt"));
     }
     private static final BooleanSupplier RUNNING = Target::running;
 

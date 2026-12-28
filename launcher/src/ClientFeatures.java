@@ -92,6 +92,7 @@ final class ClientFeatures {
             data.addProperty("profile",profile.resolve(machine.ramMiB()).name());
             data.addProperty("heapMiB",heap.maxMiB());
             data.addProperty("managed",managed);
+            data.addProperty("nativeMemoryTracking", heap.trackNative() ? "summary" : "off");
             data.addProperty("physicalMiB",machine.ramMiB());
             data.addProperty("threads",machine.threads());
             data.addProperty("gpuTier",machine.gpu().name());
@@ -99,6 +100,7 @@ final class ClientFeatures {
             for(var o:values()) {
                 var state=new JsonObject();
                 state.addProperty("choice",options.choice(o).name());
+                if (o.requires()!=null) state.addProperty("requires",o.requires().key);
                 boolean active=enabled(o);
                 if (o==HORIZONS && active && managed && game!=null) {
                     active=Files.isRegularFile(game.resolve("mods").resolve(CompactMod.pinned().name()),NOFOLLOW_LINKS);

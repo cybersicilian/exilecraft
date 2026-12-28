@@ -1,5 +1,6 @@
 package exile;
 
+import com.cybersicilian.exile_earlywindow.GameStart;
 import java.awt.*;
 import java.io.*;
 import java.net.URI;
@@ -44,6 +45,8 @@ public final class Launcher {
     private Release release;
     private Path custom;
     private boolean busy;
+    private GameStart pending;
+    private record Opened(String message, GameStart start) {}
     private String operation = "launcher";
 
     private void layout() {
@@ -61,10 +64,13 @@ public final class Launcher {
         options=Optimization.Options.read(tuning);
         if(!Optimization.Options.valid(tuning)) tune.setText("⚠ Optimizations…");
         tune.setToolTipText("Automatic hardware choices and individual overrides for the next launch");
-        tune.addActionListener(e->OptimizationPanel.open(pane,mode(),options,tuning,next->{
-            options=next;
-            message("Optimizations saved · applies on next supported launch");
-        }));
+        tune.addActionListener(e->{
+            if (pending!=null) { keepOpen(); sync(); }
+            OptimizationPanel.open(pane,mode(),options,tuning,next->{
+                options=next;
+                message("Optimizations saved · applies on next supported launch");
+            });
+        });
         memory.addActionListener(e -> {
             var choice=mode();
             heap.profile(choice);
@@ -281,6 +287,12 @@ public final class Launcher {
         });
         update.addActionListener(e -> installRelease());
         play.addActionListener(e -> {
+            if (pending != null) {
+                keepOpen();
+                message("Exilecraft will stay open.");
+                sync();
+                return;
+            }
             Installed item = selected();
             if (!item.archived()) { launch(); return; }
             operation = "restore";
@@ -377,8 +389,9 @@ public final class Launcher {
         carry.setVisible(origin() != null);
         old.setToolTipText("Select a game folder to copy saves and settings from on install.");
         update.setEnabled(target() != null && release != null && !installed);
-        play.setText(archived ? "↓ Restore" : target() != null && target().prism() ? "▶ Play" : "Open Minecraft");
+        play.setText(pending != null ? "Keep open" : archived ? "↓ Restore" : target() != null && target().prism() ? "▶ Play" : "Open Minecraft");
         play.setEnabled(selected() != null);
+        play.setToolTipText(pending == null ? null : "Exilecraft will close once the game starts. Click to keep it open.");
         folder.setEnabled(selected() != null);
         carry.setEnabled(origin() != null);
         carry.setText(custom == null ? "Keep saves" : "Import saves");
@@ -455,15 +468,61 @@ public final class Launcher {
             if (!Files.isRegularFile(item.game().resolve("mods/exile_core.jar"))) throw new IOException("Exile Core missing.");
             var result = target.register(item.game(), item.id(), item.title());
             ServerList.invite(target, item.game());
-            Process process = new ProcessBuilder(target.command(item.id())).redirectOutput(ProcessBuilder.Redirect.DISCARD)
-                    .redirectError(ProcessBuilder.Redirect.DISCARD).start();
-            if (process.waitFor(2, java.util.concurrent.TimeUnit.SECONDS) && process.exitValue() != 0)
-                throw new IOException("Could not open launcher. Start it manually and select " + item.title());
-            diagnostics.event("opened", item.hash(), null);
-            String next = target.prism() ? "Launch requested from Prism" : "Select " + item.title() + " and press Play.";
-            return result.notice.isEmpty() ? next : result.notice + " · " + next;
-        }, this::message);
+            var start = prepareStart(target,item.game(),result);
+            try {
+                Process process = new ProcessBuilder(target.command(item.id())).redirectOutput(ProcessBuilder.Redirect.DISCARD)
+                        .redirectError(ProcessBuilder.Redirect.DISCARD).start();
+                if (process.waitFor(2, java.util.concurrent.TimeUnit.SECONDS) && process.exitValue() != 0)
+                    throw new IOException("Could not open launcher. Start it manually and select " + item.title());
+                diagnostics.event("opened", item.hash(), null);
+                String next = target.prism() ? "Launch requested from Prism" : "Select " + item.title() + " and press Play.";
+                return new Opened(result.notice.isEmpty() ? next : result.notice + " · " + next,start);
+            } catch (Exception failure) {
+                if (start != null) start.close();
+                throw failure;
+            }
+        }, opened -> {
+            message(opened.message());
+            if (opened.start() != null) monitor(opened.start(),item,target);
+        });
     }
+
+    static GameStart prepareStart(Target target,Path game,Target.Registration result) {
+        if (result != Target.Registration.MANAGED || !MemoryMode.supports(game,ClientFeatures.SUPPORT)
+                || !MemoryMode.supports(game,Target.TUNING)
+                || !target.options().enabled(Optimization.CLOSE,target.memory(),Optimization.Machine.detect())) return null;
+        return GameStart.request(game);
+    }
+
+    private void keepOpen() {
+        if (pending == null) return;
+        var old=pending;
+        pending=null;
+        Thread.startVirtualThread(old::close);
+    }
+
+    static boolean canClose(boolean started, boolean working, boolean signingIn, boolean sameSelection, boolean dialog) {
+        return started && !working && !signingIn && sameSelection && !dialog;
+    }
+
+    private void monitor(GameStart start, Installed item, Target owner) {
+        pending=start;
+        Thread.startVirtualThread(() -> {
+            boolean ready;
+            try (start) { ready=start.await(); }
+            SwingUtilities.invokeLater(() -> {
+                if (pending != start) return;
+                pending=null;
+                var window=SwingUtilities.getWindowAncestor(pane);
+                if (window != null && window.isShowing()
+                        && canClose(ready,busy,signingIn,item.equals(selected()) && owner.equals(target()),
+                            java.util.Arrays.stream(window.getOwnedWindows()).anyMatch(Window::isShowing))) {
+                    window.dispose();
+                } else sync();
+            });
+        });
+    }
+
     private void message(String text) {
         if (!SwingUtilities.isEventDispatchThread()) {
             SwingUtilities.invokeLater(()->message(text));
@@ -483,6 +542,7 @@ public final class Launcher {
         JOptionPane.showMessageDialog(pane, detail, "Exilecraft", JOptionPane.ERROR_MESSAGE);
     }
     private <T> void run(Callable<T> work, Consumer<T> done) {
+        keepOpen();
         busy = true;
         sync();
         Thread.startVirtualThread(() -> {
@@ -533,7 +593,7 @@ public final class Launcher {
             frame.addWindowListener(new java.awt.event.WindowAdapter() {
                 public void windowClosing(java.awt.event.WindowEvent e) {
                     if (ui.signingIn) ui.remote.login.cancel();
-                    else if (!ui.busy) frame.dispose();
+                    else if (!ui.busy) { ui.keepOpen(); frame.dispose(); }
                     else ui.message("Wait for the current operation to finish.");
                 }
             });

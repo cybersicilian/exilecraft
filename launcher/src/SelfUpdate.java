@@ -135,11 +135,21 @@ final class SelfUpdate {
         } catch (IOException ignored) { /* The parent also checks process state. */ }
     }
 
+    // A signed self-update starts a separate JVM. Forward only the two bounded lab choices.
+    static List<String> labOptions(String heap, String tracking) {
+        var lab=new ArrayList<String>();
+        if ("3840".equals(heap) || "3584".equals(heap)) lab.add("-Dexilecraft.trialHeapMiB="+heap);
+        if ("summary".equals(tracking)) lab.add("-Dexilecraft.benchmarkNmt=summary");
+        return lab;
+    }
+
     private static boolean launch(Path jar,String[] args) throws Exception {
         String ticket=UUID.randomUUID().toString();
         Path java=Path.of(System.getProperty("java.home"),"bin",Target.WIN ? "javaw.exe" : "java");
         var command=new ArrayList<>(List.of(java.toString(),"-D"+CHILD+"="+ticket,
-                "-Duser.home="+Target.HOME,"-Dexile.status="+status,"-jar",jar.toString()));
+                "-Duser.home="+Target.HOME,"-Dexile.status="+status));
+        command.addAll(labOptions(System.getProperty("exilecraft.trialHeapMiB"),System.getProperty("exilecraft.benchmarkNmt")));
+        Collections.addAll(command,"-jar",jar.toString());
         Collections.addAll(command,args);
         Process child=new ProcessBuilder(command).inheritIO().start();
         if (args.length>0 && args[0].startsWith("--")) {

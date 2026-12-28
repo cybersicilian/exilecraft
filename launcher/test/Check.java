@@ -113,6 +113,7 @@ public class Check {
             CheckMemory.run(root);
             CheckOptimizations.run(root);
             CheckClientFeatures.run(root);
+            CheckGameStart.run(root);
             CheckReuse.run(root);
             CheckUpdate.run(root);
             CheckServers.run(root);

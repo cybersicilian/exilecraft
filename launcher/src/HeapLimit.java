@@ -4,7 +4,16 @@ import java.util.List;
 import java.util.regex.Pattern;
 
 /** Heap size is independent of the renderer. Zero means use the selected profile's default. */
-record HeapLimit(MemoryMode mode, int gib, Optimization.Flags tuning, int trialMiB) {
+record HeapLimit(MemoryMode mode, int gib, Optimization.Flags tuning, int trialMiB, boolean trackNative) {
+    private static final String NMT=" -Dexilecraft.benchmarkNmt=summary -XX:NativeMemoryTracking=summary";
+    HeapLimit(MemoryMode mode,int gib,Optimization.Flags tuning,int trialMiB) {
+        this(mode,gib,tuning,trialMiB,false);
+    }
+    HeapLimit diagnostics(String request) {
+        if(request==null || request.equals("off")) return this;
+        if(!request.equals("summary")) throw new IllegalArgumentException("Native memory tracking expects summary or off");
+        return new HeapLimit(mode,gib,tuning,trialMiB,true);
+    }
     HeapLimit(MemoryMode mode,int gib,Optimization.Flags tuning) { this(mode,gib,tuning,0); }
     private static final String TRIAL=" -Dexilecraft.trialHeapMiB=";
     HeapLimit(MemoryMode mode,int gib) { this(mode,gib,Optimization.Flags.EMPTY); }
@@ -15,7 +24,7 @@ record HeapLimit(MemoryMode mode, int gib, Optimization.Flags tuning, int trialM
     HeapLimit benchmark(String value) {
         if(value==null || gib!=0) return this;
         if(!value.matches("3[0-9]{3}")) throw new IllegalArgumentException("Invalid trial heap in MiB");
-        return new HeapLimit(mode,0,tuning,Integer.parseInt(value));
+        return new HeapLimit(mode,0,tuning,Integer.parseInt(value),trackNative);
     }
     HeapLimit {
         if(trialMiB!=0 && (gib!=0 || (trialMiB!=3840 && trialMiB!=3584)))
@@ -27,7 +36,7 @@ record HeapLimit(MemoryMode mode, int gib, Optimization.Flags tuning, int trialM
     }
     int size() { return gib==0 ? mode.maxMiB()/1024 : gib; }
     int maxMiB() { return trialMiB==0 ? size()*1024 : trialMiB; }
-    String jvm() { return mode.jvm(tuning) + (trialMiB!=0 ? TRIAL+trialMiB : gib==0 ? "" : MARKER+gib) + tuning.args(); }
+    String jvm() { return mode.jvm(tuning) + (trialMiB!=0 ? TRIAL+trialMiB : gib==0 ? "" : MARKER+gib) + tuning.args() + (trackNative ? NMT : ""); }
     String official() { return "-Xmx"+(trialMiB==0 ? size()+"G" : trialMiB+"M")+" "+jvm(); }
     String prismSettings() {
         return "OverrideMemory=true\nMinMemAlloc=" + mode.minMiB() + "\nMaxMemAlloc=" + maxMiB()
@@ -46,7 +55,9 @@ record HeapLimit(MemoryMode mode, int gib, Optimization.Flags tuning, int trialM
         var tuning=Optimization.Flags.parse(value);
         int trial=value.contains(TRIAL+"3840") ? 3840 : value.contains(TRIAL+"3584") ? 3584 : 0;
         if(n!=0 && trial!=0) return List.of();
-        return List.of(new HeapLimit(MemoryMode.COMPACT,n,tuning,trial),new HeapLimit(MemoryMode.STANDARD,n,tuning,trial));
+        boolean tracked=value.contains(NMT);
+        return List.of(new HeapLimit(MemoryMode.COMPACT,n,tuning,trial,tracked),
+                new HeapLimit(MemoryMode.STANDARD,n,tuning,trial,tracked));
     }
     static boolean generated(String args) {
         return args!=null && candidates(args).stream().anyMatch(candidate->candidate.official().equals(args));

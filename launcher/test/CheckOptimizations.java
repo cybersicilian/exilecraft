@@ -42,6 +42,31 @@ final class CheckOptimizations {
             }
             try { stock.benchmark("2048"); throw new AssertionError(); } catch(IllegalArgumentException expected) {}
         }
+        assert auto.enabled(CLOSE,AUTO,small) && !auto.enabled(CLOSE,STANDARD,small);
+        assert auto.with(CLOSE,Choice.OFF).resolve(COMPACT,small).args().equals(auto.resolve(COMPACT,small).args());
+        var poses=auto.with(SNAPSHOTS,Choice.ON);
+        assert poses.enabled(SNAPSHOTS,STANDARD,large);
+        assert !poses.with(FIRST,Choice.OFF).enabled(SNAPSHOTS,COMPACT,small);
+        assert !poses.with(PUNCHY,Choice.OFF).enabled(SNAPSHOTS,STANDARD,large);
+        assert poses.with(FIRST,Choice.OFF).resolve(COMPACT,small).args().contains("optimize.punchySnapshots=false");
+        for(var profile:List.of(COMPACT,STANDARD)) {
+            var normal=new HeapLimit(profile,0,auto.with(ARCHIVES,Choice.OFF).resolve(profile,small));
+            assert !normal.official().contains("NativeMemoryTracking");
+            for(var base:List.of(normal,normal.benchmark("3840"),new HeapLimit(profile,6))) {
+                var measured=base.diagnostics("summary");
+                assert measured.official().endsWith("-XX:NativeMemoryTracking=summary");
+                assert HeapLimit.generated(measured.official());
+                assert !HeapLimit.generated(base.official()+" -XX:NativeMemoryTracking=summary");
+                assert !HeapLimit.generated(measured.official().replace("Tracking=summary","Tracking=detail"));
+                assert HeapLimit.managedPrism(measured.prismSettings()).equals(measured);
+                assert base.updatePrism(measured.prismSettings()).equals(base.prismSettings());
+            }
+            try { normal.diagnostics("other"); throw new AssertionError(); } catch(IllegalArgumentException expected) {}
+        }
+        assert SelfUpdate.labOptions(null,null).isEmpty();
+        assert SelfUpdate.labOptions("1024","detail").isEmpty();
+        assert SelfUpdate.labOptions("3840","summary").equals(
+                List.of("-Dexilecraft.trialHeapMiB=3840","-Dexilecraft.benchmarkNmt=summary"));
         assert !WORKERS.auto(COMPACT,new Machine(7900,2));
         var adjusted=auto.with(STRINGS,Choice.OFF).with(WORKERS,Choice.OFF).with(SOFT,Choice.OFF);
         var compactArgs=new HeapLimit(COMPACT,0,adjusted.resolve(COMPACT,small)).official();

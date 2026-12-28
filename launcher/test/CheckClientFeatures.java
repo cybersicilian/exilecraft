@@ -17,6 +17,14 @@ final class CheckClientFeatures {
         var compact=new ClientFeatures.Plan(MemoryMode.AUTO,hardware,Options.AUTO);
         assert !compact.loaded("horizons") && normal.loaded("horizons");
         assert compact.loaded("iris") && compact.enabled(SHADERS);
+        var snapshotOff=Options.AUTO.with(FIRST,Choice.OFF).with(SNAPSHOTS,Choice.ON);
+        var graph=new ClientFeatures.Plan(MemoryMode.COMPACT,hardware,snapshotOff)
+                .manifest(new HeapLimit(MemoryMode.COMPACT,0),true).getAsJsonObject("options");
+        assert graph.getAsJsonObject("punchySnapshots").get("requires").getAsString().equals("punchy");
+        assert graph.getAsJsonObject("punchy").get("requires").getAsString().equals("firstPerson");
+        assert !graph.getAsJsonObject("punchySnapshots").get("enabled").getAsBoolean();
+        assert graph.getAsJsonObject("punchySnapshots").get("choice").getAsString().equals("ON");
+        assert !graph.getAsJsonObject("firstPerson").has("requires");
         assert compact.loaded("creativecore");
         var off=Options.AUTO.with(IRIS,Choice.OFF).with(AMBIENCE,Choice.OFF);
         assert new ClientFeatures.Plan(MemoryMode.AUTO,hardware,off).loaded("creativecore");
@@ -130,6 +138,18 @@ final class CheckClientFeatures {
                 Path file=source.resolve("mods").resolve(name);
                 assert Files.mismatch(Files.exists(file)?file:ClientFeatures.parked(source,name),mods.resolve(name))==-1;
             }
+            String old=System.setProperty("exilecraft.benchmarkNmt","summary");
+            try {
+                assert standard.register(game,a.id(),a.title())==MANAGED;
+                assert Files.readString(settings).contains("-XX:NativeMemoryTracking=summary");
+                assert Release.parse(Files.newInputStream(receipt),32768).get("nativeMemoryTracking").getAsString().equals("summary");
+            } finally {
+                if(old==null) System.clearProperty("exilecraft.benchmarkNmt");
+                else System.setProperty("exilecraft.benchmarkNmt",old);
+            }
+            assert standard.register(game,a.id(),a.title())==MANAGED;
+            assert !Files.readString(settings).contains("NativeMemoryTracking");
+            assert Release.parse(Files.newInputStream(receipt),32768).get("nativeMemoryTracking").getAsString().equals("off");
             Files.delete(dh);
             assert standard.register(game,a.id(),a.title())==MANAGED;
             assert !Release.parse(Files.newInputStream(receipt),32768).getAsJsonObject("options")

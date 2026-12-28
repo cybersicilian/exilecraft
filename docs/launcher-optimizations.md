@@ -12,6 +12,12 @@ Open **Optimizations** beside the Java heap slider. The selected dot shows the s
 * In the three client mod sections, On loads a feature and Off parks its files. Auto keeps the presentation features, except Distant Horizons in Compact. A missing optional Distant Horizons file remains absent in Auto. Keeping Iris available while pausing shader packs is intentional. Removing Iris is experimental because other mods reference it.
 * In the three optimization sections On applies the saving. Off disables it. For example, **Pause shaders** On temporarily suppresses packs. Off lets the saved shader setting take effect if Iris is available. An option requiring an absent feature stays inactive with its preference intact. Existing safety exclusions and mod version checks still win.
 
+## Releasing launcher memory
+
+In Compact, **Close Exilecraft on game start** waits up to ten minutes for the selected instance’s early loading window. Choose **Keep open** while waiting or set the option to Off. Automatic close only disposes the idle Exilecraft window. Open dialogs, sign-in, other operations, another instance and custom profiles prevent it. Minecraft and Prism are left alone. Live launcher diagnostics pause while the launcher is closed. The next open scans recent reports again.
+
+An isolated macOS Java 21 test created the launcher panel with a temporary home, two CPUs, a 512 MiB heap limit and an 890×540 offscreen paint. One second after painting, three fresh JVMs had physical footprints of 86,476,168, 86,246,768 and 86,279,512 bytes (median 82.3 MiB). The real window, updater and diagnostics can change this. Report any released launcher memory separately from game process measurements.
+
 ## Reversibility
 
 The settings live in `~/.exilecraft/optimizations`. The launcher generates a marker and a matching set of Java arguments for the official launcher and Prism. Edits to the generated arguments make the profile custom. No automatic rewrite or feature moves persist for a custom profile. Older builds keep their previous launch policy. New client capabilities are marked by `META-INF/exilecraft/optimizations-v1` and `client-features-v1` in Exile Core.
@@ -26,7 +32,9 @@ Use the same build, machine, heap, route, resolution, render distance, shader se
 
 For a separate lab trial only, first establish post-GC headroom with the unchanged 4 GiB Compact heap. On supported managed builds and with the heap slider reset, passing `-Dexilecraft.trialHeapMiB=3840` to the launcher JVM before `-jar` requests a marked 3,840 MiB heap for either profile. A second 3,584 MiB step is available after measuring the first. These sizes can cause long pauses or failure. The option is never automatic. Check the reported heap before recording. Re-register through Exilecraft without this JVM option to restore the profile default. Direct launches from the underlying launcher retain the last registered settings.
 
-Read `.exilecraft-optimizations.json` beside `.minecraft`. Schema 1 includes `managed`, `buildSha256` from the release receipt when present, `profile`, `heapMiB`, `physicalMiB`, `threads`, `gpuTier` and `options.<key>.{choice,enabled,kind}`. Use only the latest successful managed registration. This is launcher intent and file state. Confirm loaded mods, applied hooks, real atlas dimensions and shader state in the running client. Compare two playable joins including reconnect, terrain traversal, menus, animations, first-use stalls and resource reloads. Record frame times, GC pauses, physical memory, swap and available system memory. Exclude death screens and failed joins from gameplay comparisons.
+To break down HotSpot native memory, use the explicit launcher JVM argument `-Dexilecraft.benchmarkNmt=summary` before `-jar`. Only supported, managed game profiles get `-XX:NativeMemoryTracking=summary` and the accompanying marker. Confirm `nativeMemoryTracking` is `summary` in the registration report. Exclude instrumented runs from ordinary performance pairs. Register again without the argument and confirm `off`. Both bench options survive a signed launcher update from this version.
+
+Read `.exilecraft-optimizations.json` beside `.minecraft`. Schema 1 includes `managed`, `buildSha256` from the release receipt when present, `profile`, `heapMiB`, `physicalMiB`, `threads`, `gpuTier` and `options.<key>.{choice,enabled,kind}`. A dependent entry also names its immediate prerequisite in `requires`. For example, `punchySnapshots` needs `punchy`, which needs `firstPerson`. `closeLauncher` is a launcher preference only. Check whether the launcher actually closed before counting the benefit. Use only the latest successful managed registration. This is launcher intent and file state. Confirm loaded mods, applied hooks, real atlas dimensions and shader state in the running client. Compare two playable joins including reconnect, terrain traversal, menus, animations, first-use stalls and resource reloads. Record frame times, GC pauses, physical memory, swap and available system memory. Exclude death screens and failed joins from gameplay comparisons.
 
 | Auto rule | Setting | Key |
 | --- | --- | --- |
@@ -40,6 +48,9 @@ Read `.exilecraft-optimizations.json` beside `.minecraft`. Schema 1 includes `ma
 | Shared | Furniture models | `decocraft` |
 | Shared | Registry names | `registryNames` |
 | Shared | Model exports | `punchy` |
+| Shared | Atlas layout | `atlasRows` |
+| Shared | Punchy pose snapshots | `punchySnapshots` |
+| Compact | Close Exilecraft on game start | `closeLauncher` |
 | Shared | Share Java strings | `strings` |
 | Compact | Expire soft caches sooner | `softRefs` |
 | Compact | Four Java processors | `workers` |
@@ -97,4 +108,4 @@ With JDK 21, run `python3 launcher/build.py --test` in a disposable output locat
 
 Run `bash tools/perf/check-texture-reloads.sh /path/to/.minecraft` using the cached NeoForge development artifacts. The 384-layer 128×128 synthetic cache test holds 8 MiB of native pixels with the budget and 24 MiB without. A single oversized borrow can exceed the budget until the next miss. The reload tests use real files with stand-ins for GPU uploads. Neither measurement predicts total process savings. Check generated map, alchemy and heirloom uploads on a real renderer.
 
-Include the launcher, exile-earlywindow, exile-core, exile-frontier, exile-legends and exile-wilderness in the shared .8 build. Retest after pack changes. Keep the minimum spec experimental until the 8 GB target passes.
+Include the launcher, exile-earlywindow, exile-core, exile-frontier, exile-legends, exile-tinkers and exile-wilderness in the shared .8 build. Retest after pack changes. Keep the minimum spec experimental until the 8 GB target passes.

@@ -17,6 +17,9 @@ enum Optimization {
     DECO("decocraft", "Furniture models", "Skip unused editor images in furniture models.", Rule.SHARED),
     REGISTRY("registryNames", "Registry names", "Reuse names during Carry On rule checks.", Rule.SHARED),
     PUNCHY("punchy", "Model exports", "Compress the backup copy of Punchy model data.", Rule.SHARED),
+    ATLAS_ROWS("atlasRows", "Atlas layout", "Fit the same block and item pixels into less texture space.", Rule.SHARED),
+    SNAPSHOTS("punchySnapshots", "Punchy pose snapshots", "Share equal item poses until the animation editor needs them.", Rule.SHARED),
+    CLOSE("closeLauncher", "Close Exilecraft on game start", "Free launcher memory. Minecraft and Prism stay open.", Rule.COMPACT),
     STRINGS("strings", "Share Java strings", "Let Java reuse storage for equal text after collection.", Rule.SHARED),
     SOFT("softRefs", "Expire soft caches sooner", "Let Java reclaim older soft references more quickly.", Rule.COMPACT),
     WORKERS("workers", "Four Java processors", "Report four processors to Java to limit parallel workers.", Rule.COMPACT),
@@ -115,6 +118,7 @@ enum Optimization {
     Optimization requires() {
         return switch(this) {
             case PUNCHY, PUNCHY_GEO -> FIRST;
+            case SNAPSHOTS -> PUNCHY;
             case AIR_SCAN -> AMBIENCE;
             case SKY, SHADERS -> IRIS;
             case LOCATIONS -> TITLE;
@@ -179,6 +183,7 @@ enum Optimization {
         Flags resolve(MemoryMode mode, Machine machine, boolean supported) {
             var flags=new EnumMap<Optimization,Boolean>(Optimization.class);
             for (var option:values()) {
+                if (option==CLOSE) continue; // Only the launcher acts on this preference.
                 if (!supported && (option.rule==Rule.FEATURE || option.requires()!=null)) continue;
                 boolean enabled=enabled(option,mode,machine);
                 if (option.rule==Rule.FEATURE && option!=TITLE) continue;
@@ -214,7 +219,7 @@ enum Optimization {
             var tokens=Arrays.asList(raw.split(","));
             var result=new EnumMap<Optimization,Boolean>(Optimization.class);
             for(var o:values()) {
-                if(o.rule==Rule.FEATURE && o!=TITLE) continue;
+                if(o==CLOSE || (o.rule==Rule.FEATURE && o!=TITLE)) continue;
                 if(tokens.contains("+"+o.key)) result.put(o,true);
                 if(tokens.contains("-"+o.key)) result.put(o,false);
             }
