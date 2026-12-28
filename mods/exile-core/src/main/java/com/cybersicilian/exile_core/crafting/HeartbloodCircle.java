@@ -31,6 +31,7 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
@@ -86,7 +87,7 @@ public final class HeartbloodCircle implements FormedBehaviour {
         return m;
     }
 
-    private static BlockPos cupPos(FormedMachine m, int i) {
+    static BlockPos cupPos(FormedMachine m, int i) {
         int x = i%2*2-1, z = i/2*2-1;
         for (int n=0; n<m.rotation(); n++) { int old = x; x = -z; z = old; }
         return m.controllerPos().offset(x,1,z);
@@ -117,24 +118,60 @@ public final class HeartbloodCircle implements FormedBehaviour {
         if (hand != InteractionHand.MAIN_HAND || !(player instanceof ServerPlayer sp) || sp.isSpectator())
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         BlockPos pos = machine.controllerPos().above();
-        if (stack.isEmpty()) {
-            if (master(sp.level(),pos) == null) Cue.no(sp,pos,Why.MISSING);
-            else open(sp,pos);
+        if (master(sp.level(),pos) != machine || !reachable(sp,pos)) return ItemInteractionResult.FAIL;
+        if (!part.equals("chalice")) {
+            if (!stack.isEmpty()) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+            open(sp,pos);
             return ItemInteractionResult.SUCCESS;
         }
-        var rules = HeartbloodLayout.rules();
-        if (!part.equals("chalice") || rules == null || !rules.sacrifices().contains(stack.getItem()))
-            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-        if (master(sp.level(),pos) != machine || !reachable(sp,pos)) return ItemInteractionResult.FAIL;
         for (int i=0; i<4; i++) if (cupPos(machine,i).equals(hit.getBlockPos())) {
-            if ((cups(machine) & (1<<i)) != 0) Cue.no(sp,hit.getBlockPos(),Why.FULL);
-            else {
-                stack.consume(1,sp);
-                collect(sp,machine,i);
-            }
+            vessel(sp,machine,i,stack);
             break;
         }
         return ItemInteractionResult.SUCCESS;
+    }
+
+    /** Chalices only store blood. A glass bottle trades places with exactly one sealed vessel. */
+    private static void vessel(ServerPlayer p, FormedMachine m, int i, ItemStack held) {
+        var pos = cupPos(m,i);
+        boolean full = (cups(m) & 1<<i) != 0;
+        boolean draw = held.is(Items.GLASS_BOTTLE);
+        if (!draw && !held.is(CraftingRegistry.BLOOD_VESSEL.get())) {
+            Cue.glance(p,pos,Cue.Gauge.PROGRESS,full ? 1 : 0,
+                    new ItemStack(full ? CraftingRegistry.BLOOD_VESSEL.get() : Items.GLASS_BOTTLE));
+            return;
+        }
+        if (draw != full) { Cue.no(p,pos,full ? Why.FULL : Why.EMPTY); return; }
+        if (draw && channels.values().stream().anyMatch(c -> c.master == m)) { Cue.no(p,pos,Why.BUSY); return; }
+        if (!ItemStack.isSameItemSameComponents(held,new ItemStack(held.getItem()))) {
+            Cue.no(p,pos,Why.WRONG_TOOL); return;
+        }
+        var output = new ItemStack(draw ? CraftingRegistry.BLOOD_VESSEL.get() : Items.GLASS_BOTTLE);
+        // No drops or lost bottles if the other slots are full.
+        if (held.getCount() == 1) p.setItemInHand(InteractionHand.MAIN_HAND,output);
+        else {
+            if (!p.getInventory().add(output)) { Cue.no(p,pos,Why.FULL); return; }
+            held.shrink(1);
+        }
+        if (!draw) collect(p,m,i);
+        else {
+            fill(m,i,false);
+            Cue.burst(p.serverLevel(),Vec3.atCenterOf(pos),SoundEvents.BOTTLE_FILL,.6f,1.3f,ParticleTypes.CRIMSON_SPORE,6);
+        }
+    }
+
+    static void basin(ServerPlayer p, BlockPos pos, ItemStack held) {
+        if (!reachable(p,pos)) return;
+        var rules = HeartbloodLayout.rules();
+        var m = master(p.level(),pos);
+        if (m == null || rules == null || !rules.sacrifices().contains(held.getItem())) { open(p,pos); return; }
+        int i = RitualRules.firstCup(cups(m),false);
+        if (i < 0) { Cue.no(p,pos,Why.FULL); return; }
+        if (!ItemStack.isSameItemSameComponents(held,new ItemStack(held.getItem()))) {
+            Cue.no(p,pos,Why.WRONG_TOOL); return;
+        }
+        held.consume(1,p);
+        collect(p,m,i);
     }
 
     /** A real player's hostile kill on the dais fills at most one empty cup. No passive or player deaths. */
@@ -162,12 +199,15 @@ public final class HeartbloodCircle implements FormedBehaviour {
                 && CraftingStumpBlock.kind(p.level().getBlockState(pos)) == StationKind.HEARTBLOOD_ALTAR;
     }
 
-    private static State ready(ServerPlayer p, FormedMachine m, Action match, Spell spell, int paid) {
+    private static State ready(ServerPlayer p, FormedMachine m, Action match, Spell spell, int tier, int paid) {
         if (m == null) return State.BUILD;
         if (match == Action.NONE) return State.PATTERN;
         if (!p.isCreative() && Acts.of(p) < spell.school().openAct()) return State.LOCKED;
-        if (match == Action.FEATHERFALL && p.hasEffect(MobEffects.SLOW_FALLING)) return State.ACTIVE;
-        if (cups(m) == 0) return State.EMPTY;
+        if (tier < spell.tier()) return State.TIER;
+        if (spell.radius() == 0 && p.hasEffect(effect(match))) return State.ACTIVE;
+        if (RitualRules.remaining(cups(m),spell.blood()) < 0) return State.EMPTY;
+        if (spell.count() > 0 && (p.getOffhandItem().getCount() < spell.count() ||
+                !ItemStack.isSameItemSameComponents(p.getOffhandItem(),new ItemStack(spell.offering())))) return State.OFFERING;
         if (!p.isCreative() && !(Spellcraft.body().mana(p) >= spell.cost() - paid)) return State.LOW;
         return State.READY;
     }
@@ -193,23 +233,24 @@ public final class HeartbloodCircle implements FormedBehaviour {
         int tier = m == null ? 1 : courses.tier();
         var tray = p.level().getBlockEntity(pos);
         Action match = rules.identify(tray);
-        var storm = rules.storm().spell(tier);
-        var feather = rules.feather().spell(tier);
-        var spell = match == Action.FEATHERFALL ? feather : storm;
+        var rites = rules.rites().stream().map(r -> r.spell(tier)).toList();
+        var spell = rites.stream().filter(r -> r.action()==match).findFirst().orElse(null);
         long now = p.serverLevel().getGameTime();
         var mine = channels.get(p.getUUID());
         boolean own = mine != null && mine.master == m;
         State state = own ? State.CHANNEL : mine != null || channels.values().stream().anyMatch(c -> c.master == m)
-                ? State.BUSY : ready(p,m,match,spell,0);
+                ? State.BUSY : ready(p,m,match,spell,tier,0);
         if (state == State.READY && match == request && tray instanceof CraftingStumpBlockEntity stump) {
             channels.put(p.getUUID(), new Channel(m,stump,rules,match,spell,tier,now,new Draw(p)));
             state = State.CHANNEL;
             stump.sound(SoundEvents.AMETHYST_BLOCK_CHIME,1f,.65f);
         }
-        int mana = p.isCreative() ? spell.cost() : (int)Spellcraft.body().mana(p);
-        ToClient.send(p,new Panel(pos,open,storm,feather,result == null ? state : result,match,
+        int mana = p.isCreative() ? 1000 : (int)Spellcraft.body().mana(p);
+        ToClient.send(p,new Panel(pos,open,rites,p.isCreative() ? 10 : Acts.of(p),result == null ? state : result,match,
                 tier,cups(m),mana,own ? (int)(now-mine.start) : 0,courses.pots(),courses.lower(),courses.bottom()));
     }
+
+    static boolean channeling(ServerPlayer p) { return channels.containsKey(p.getUUID()); }
 
     static void interrupt(ServerPlayer p) {
         Channel c = channels.remove(p.getUUID());
@@ -227,7 +268,7 @@ public final class HeartbloodCircle implements FormedBehaviour {
     }
     @SubscribeEvent public void stop(ServerStoppedEvent e) { channels.clear(); }
     @SubscribeEvent public void tick(PlayerTickEvent.Post e) {
-        if (e.getEntity() instanceof ServerPlayer p && channels.containsKey(p.getUUID())) advance(p);
+        if (e.getEntity() instanceof ServerPlayer p && channeling(p)) advance(p);
     }
 
     static void advance(ServerPlayer p) {
@@ -241,7 +282,7 @@ public final class HeartbloodCircle implements FormedBehaviour {
                 && c.rules.identify(c.tray) == c.action && age >= 0 && age <= c.spell.ticks()+1;
         if (sound && (age%5 == 0 || finish)) {
             sound = c.rules.survey(p.level(),pos,true).tier() == c.tier
-                    && ready(p,c.master,c.action,c.spell,c.draw.paid) == State.READY;
+                    && ready(p,c.master,c.action,c.spell,c.tier,c.draw.paid) == State.READY;
         }
         if (sound) sound = c.draw.advance(p,c.spell,age);
         if (sound && !finish) {
@@ -256,21 +297,44 @@ public final class HeartbloodCircle implements FormedBehaviour {
         if (c.tray.getLevel() == p.level()) panel(p,pos,false,null,result);
     }
 
-    /** Spend one cup only after an effect lands. Never write to the shared six wells. */
+    private static net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect> effect(Action rite) {
+        return switch (rite) {
+            case STORM_SIGHT -> MobEffects.GLOWING;
+            case FEATHERFALL -> MobEffects.SLOW_FALLING;
+            case WINDSTEP -> MobEffects.MOVEMENT_SPEED;
+            case RIME_BIND -> MobEffects.MOVEMENT_SLOWDOWN;
+            case TIDE_LUNG -> MobEffects.WATER_BREATHING;
+            case BLOOM -> MobEffects.REGENERATION;
+            case CINDER_SKIN -> MobEffects.FIRE_RESISTANCE;
+            case NIGHT_VEIL -> MobEffects.INVISIBILITY;
+            case HEART_WARD -> MobEffects.ABSORPTION;
+            default -> throw new IllegalArgumentException("No rite for " + rite);
+        };
+    }
+
+    /** Commit blood and the caster’s offering only after a successful effect. Never write to shared wells. */
     private static State release(ServerPlayer p, Channel c) {
         BlockPos pos = c.tray.getBlockPos();
         int ticks = c.spell.seconds()*20;
         int count = 0;
-        if (c.action == Action.STORM_SIGHT) {
+        var effect = effect(c.action);
+        int amplifier = c.action == Action.HEART_WARD || c.action == Action.RIME_BIND ? 1 : 0;
+        int before = cups(c.master);
+        int after = RitualRules.remaining(before,c.spell.blood());
+        if (after < 0) return State.BROKEN;
+        if (c.spell.radius() > 0) {
             int r = c.spell.radius();
             Vec3 at = Vec3.atCenterOf(pos);
             for (Mob target : p.serverLevel().getEntitiesOfClass(Mob.class,new AABB(pos).inflate(r),
                     m -> m instanceof Enemy && m.isAlive() && !m.isAlliedTo(p) && m.distanceToSqr(at) <= r*r)) {
-                if (!target.hasEffect(MobEffects.GLOWING) && target.addEffect(new MobEffectInstance(MobEffects.GLOWING,ticks),p)) count++;
+                if (!target.hasEffect(effect) && target.addEffect(new MobEffectInstance(effect,ticks,amplifier),p)) count++;
             }
             if (count == 0) return State.QUIET;
-        } else if (!p.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING,ticks),p)) return State.BROKEN;
-        fill(c.master,RitualRules.firstCup(cups(c.master),true),false);
+        } else if (!p.addEffect(new MobEffectInstance(effect,ticks,amplifier),p)) return State.BROKEN;
+        if (c.spell.count()>0) p.getOffhandItem().consume(c.spell.count(),p);
+        for (int i=0; i<4; i++) if (((before ^ after) & 1<<i)!=0) c.master.data().putBoolean("cup_"+i,false);
+        c.master.data().putBoolean("awakened",after!=0);
+        c.master.changed();
         Spellcraft.mark(p,List.of(c.spell.school()));
         HeartbloodEffects.release(p,pos,c.action);
         Cue.glance(p,pos,Cue.Gauge.PROGRESS,1,new ItemStack(c.spell.pattern().get(0)));

@@ -25,26 +25,39 @@ import net.neoforged.neoforge.network.PacketDistributor;
 
 import static com.cybersicilian.exile_core.ui.client.dusk.DuskArt.opaque;
 
-/** Both arrangements stay visible. Only the pattern actually in the world may channel. */
+import com.cybersicilian.exile_core.crafting.CraftingRegistry;
+import net.minecraft.world.item.Items;
+import static com.cybersicilian.exile_core.crafting.client.PlinthArt.*;
+
+/** Browse without changing the physical pattern. Only the recognized rite can debit the plinth. */
 final class HeartbloodScreen extends Screen {
-    private static final int W=312,H=216, RUBY=0xE85462, PALE=0xFFB2A2;
+    private static final int W=316,H=226;
+    private static final String[] ROMAN={"–","I","II","III"};
+    private static final String[] TABS={"rites","blood","layers"};
     private Panel panel;
-    private boolean plan;
-    private int x,y,time,received,notice;
-    private ActionButton toggle,cast;
+    private int page,selected,x,y,time,received,notice;
+    private final Control[] rows=new Control[com.cybersicilian.exile_core.crafting.HeartbloodMessages.RITES.size()];
+    private Control cast;
     private Component hint;
 
     private HeartbloodScreen(Panel snapshot) {
         super(label("title"));
         panel=snapshot;
-        plan=snapshot.state()==State.BUILD;
+        page=snapshot.state()==State.BUILD ? 2 : 0;
+        follow();
+    }
+
+    private void follow() {
+        for (int i=0;i<panel.rites().size();i++) if (panel.rites().get(i).action()==panel.matched()) selected=i;
     }
 
     static void show(Panel p) {
         Minecraft mc=Minecraft.getInstance();
         if (p.open()) mc.setScreen(new HeartbloodScreen(p));
         else if (mc.screen instanceof HeartbloodScreen s && s.panel.pos().equals(p.pos())) {
+            boolean follow=p.matched()!=s.panel.matched() || p.state()==State.CHANNEL;
             s.panel=p;
+            if (follow) s.follow();
             s.received=s.time;
             if (p.state()==State.DONE || p.state()==State.QUIET || p.state()==State.BROKEN) s.notice=s.time+35;
             s.refresh();
@@ -55,37 +68,56 @@ final class HeartbloodScreen extends Screen {
         return Component.translatable(HeartbloodCircle.KEY+key,args);
     }
 
-    private static String name(Action action) { return action.name().toLowerCase(Locale.ROOT); }
     private boolean channel() { return panel.state()==State.CHANNEL; }
-    private boolean storm() { return panel.matched()==Action.STORM_SIGHT; }
-    private Spell spell() { return storm() ? panel.storm() : panel.feather(); }
-    private boolean matched() { return storm() || panel.matched()==Action.FEATHERFALL; }
-    private Component status() { return label("state."+panel.state().name().toLowerCase(Locale.ROOT)); }
+    private Spell spell() { return panel.rites().get(selected); }
+    private boolean locked(Spell s) { return s.tier()>panel.tier() || s.school().openAct()>panel.act(); }
+    private Component status() {
+        Spell s=spell();
+        if (panel.state()==State.BUILD) return label("state.build");
+        if (s.tier()>panel.tier()) return label("state.tier",ROMAN[s.tier()]);
+        if (s.school().openAct()>panel.act()) return label("state.locked",s.school().openAct());
+        if (s.action()!=panel.matched()) return label("state.pattern");
+        return label("state."+panel.state().name().toLowerCase(Locale.ROOT));
+    }
 
     @Override protected void init() {
         x=(width-W)/2;
         y=(height-H)/2;
-        toggle=addRenderableWidget(new ActionButton(x+228,y+8,72,16,()->{plan=!plan; refresh();}));
-        cast=addRenderableWidget(new ActionButton(x+132,y+105,166,19,()->{
-            cast.active=false;
-            send(channel() ? Action.CANCEL : panel.matched());
-        }));
+        for(int i=0;i<3;i++) addRenderableWidget(new Control(x+157+49*i,y+7,49,17,i,label(TABS[i])));
+        for(int i=0;i<rows.length;i++) {
+            Spell s=panel.rites().get(i);
+            rows[i]=addRenderableWidget(new Control(x+10,y+43+i*16+i/3*14,94,16,3+i,label(s.action().key())));
+        }
+        cast=addRenderableWidget(new Control(x+119,y+194,184,20,-1,status()));
         refresh();
     }
 
     private void refresh() {
-        toggle.setMessage(label(plan ? "rites" : "layers"));
-        cast.visible=!plan;
-        cast.active=channel() || panel.state()==State.READY;
+        for(int i=0;i<rows.length;i++) {
+            rows[i].visible=page==0;
+            rows[i].active=!channel() || i==selected;
+            var s=panel.rites().get(i);
+            rows[i].setTooltip(Tooltip.create(label("inspect",label(s.action().key()),ROMAN[s.tier()],s.school().openAct())));
+        }
+        cast.visible=page==0;
+        cast.active=channel() || panel.state()==State.READY && spell().action()==panel.matched();
         cast.setMessage(status());
-        cast.setTooltip(Tooltip.create(label(channel() ? "cancel_tip" : "cast_tip")));
+        cast.setTooltip(Tooltip.create(channel() ? label("cancel_tip") :
+                spell().count()>0 && (cast.active || panel.state()==State.OFFERING) ? offering(spell()) :
+                label(cast.active ? "cast_tip" : "reusable")));
     }
 
     private void send(Action action) { PacketDistributor.sendToServer(new Cast(panel.pos(),action)); }
 
     @Override public Component getNarrationMessage() {
-        return title.copy().append(" ").append(plan ? label("plan") :
-                label("speak",label(name(panel.matched())),status(),Integer.bitCount(panel.cups()),panel.mana()));
+        if(page!=0) return title.copy().append(" ").append(label(page==2 ? "plan" : "transfer"));
+        var s=spell();
+        return title.copy().append(" ").append(label("speak",label(s.action().key()),status(),
+                Integer.bitCount(panel.cups()),s.blood(),s.cost(),offering(s)));
+    }
+
+    private Component offering(Spell s) {
+        return s.count()==0 ? label("basic") : label("offhand",s.count(),new ItemStack(s.offering()).getHoverName());
     }
     @Override public boolean isPauseScreen() { return false; }
     @Override public void tick() {
@@ -112,86 +144,101 @@ final class HeartbloodScreen extends Screen {
     @Override public void render(GuiGraphics g,int mx,int my,float partial) {
         hint=null;
         DuskArt.panel(g,x,y,W,H,251);
-        DuskArt.diamond(g,x+20,y+16,6,opaque(Dusk.GILT_DIM));
-        DuskArt.diamond(g,x+20,y+16,4,opaque(Dusk.HEALTH));
-        DuskArt.diamond(g,x+19,y+15,1,opaque(PALE));
-        DuskArt.spaced(g,font,title,x+92,y+12,opaque(Dusk.GILT_HI),1);
-        for (int i=0;i<3;i++)
-            DuskArt.diamond(g,x+170+i*11,y+16,3,opaque(panel.state()!=State.BUILD && i<panel.tier() ? Dusk.GILT : Dusk.MARK));
+
+        seal(g,x+19,y+15,Action.HEART_WARD,ROSE);
+        DuskArt.spaced(g,font,title,x+88,y+12,opaque(Dusk.GILT_HI),1);
         DuskArt.rule(g,x+11,y+28,W-22);
-        if (plan) foundations(g,mx,my);
-        else ritual(g,mx,my,partial);
+        if(page==2) foundations(g,mx,my);
+        else if(page==1) blood(g,time+partial);
+        else ritual(g,mx,my,time+partial);
         super.render(g,mx,my,partial);
         if (hint!=null) g.renderTooltip(font,hint,mx,my);
     }
 
-    private void ritual(GuiGraphics g,int mx,int my,float partial) {
-        var block=minecraft.level.getBlockEntity(panel.pos());
-        if (!(block instanceof CraftingStumpBlockEntity tray)) return;
-        int accent=!matched() ? Dusk.GILT : storm() ? Dusk.RARE : Dusk.UNCOMMON;
-        g.drawCenteredString(font,label("wells"),x+62,y+36,opaque(Dusk.HEADING));
-        for (int i=0;i<6;i++) {
-            int l=x+22+28*(i%3),t=y+49+25*(i/3);
-            DuskArt.slot(g,l,t,25,23);
-            var item=tray.item(i/3,i%3);
-            if (!item.isEmpty()) {
-                g.renderItem(item,l+4,t+3);
-                if (item.getCount()>1) g.renderItemDecorations(font,item,l+4,t+3);
-                DuskArt.box(g,l,t,25,23,opaque(matched() ? accent : Dusk.GILT_DIM));
-                if (inside(mx,my,l,t,25,23)) hint=item.getHoverName();
+    private void center(GuiGraphics g,Component c,int cx,int top,int color) {
+        g.drawString(font,c,cx-font.width(c)/2,top,opaque(color),false);
+    }
+    private boolean inside(int mx,int my,int l,int top,int w,int h) {
+        return mx>=l && mx<l+w && my>=top && my<top+h;
+    }
+
+    private void ritual(GuiGraphics g,int mx,int my,float t) {
+        if (!(minecraft.level.getBlockEntity(panel.pos()) instanceof CraftingStumpBlockEntity tray)) return;
+        g.fill(x+109,y+35,x+110,y+214,opaque(Dusk.SLOT_EDGE));
+        for(int i=0;i<3;i++) {
+            int top=y+36+i*62;
+            boolean built=panel.state()!=State.BUILD && i<panel.tier();
+            DuskArt.diamond(g,x+16,top+2,2,opaque(built ? Dusk.GILT : Dusk.MARK));
+            text(g,label("tier",ROMAN[i+1]),x+23,top-1,built ? Dusk.HEADING : Dusk.MUTED,64);
+            g.fill(x+64,top+3,x+101,top+4,opaque(built ? Dusk.GILT_DIM : Dusk.SLOT_EDGE));
+        }
+        Spell s=spell();
+        int ink=ink(s.action()),cx=x+211,cy=y+111;
+        DuskArt.spaced(g,font,label(s.action().key()),cx,y+35,opaque(ink),1);
+        center(g,label(s.action().key()+".detail",s.seconds(),s.radius()),cx,y+48,Dusk.TEXT);
+        float elapsed=channel() ? Math.min(s.ticks(),panel.elapsed()+Math.min(5,t-received)) : 0;
+        float progress=elapsed/s.ticks();
+        dial(g,cx,cy,ink,t,progress,panel.cups());
+        for(int i=0;i<4;i++) {
+            int l=cx+(i%2==0 ? -70 : 70),top=cy+(i<2 ? -25 : 25);
+            boolean full=(panel.cups() & 1<<i)!=0;
+            chalice(g,l,top,full,t);
+            if(inside(mx,my,l-9,top-9,19,19)) hint=label(full ? "draw" : "pour");
+        }
+        for(int i=0;i<6;i++) {
+            int l=cx-35+i%3*25,top=cy-22+i/3*24;
+            ItemStack need=new ItemStack(s.pattern().get(i));
+            ItemStack actual=tray.item(i/3,i%3);
+            boolean fit=actual.is(need.getItem()) && actual.getCount()==1;
+            DuskArt.slot(g,l,top,21,21);
+            g.renderItem(need,l+3,top+3);
+            if(fit) {
+                DuskArt.box(g,l,top,21,21,opaque(Dusk.GILT_DIM));
+                DuskArt.diamond(g,l+18,top+18,1,opaque(ink));
+            } else {
+                g.fill(l+1,top+1,l+20,top+20,0x64090504);
+                if(!actual.isEmpty()) DuskArt.box(g,l,top,21,21,opaque(Dusk.HEALTH));
             }
+            if(inside(mx,my,l,top,21,21)) hint=label(fit ? "set" : "place",need.getHoverName());
         }
-        g.fill(x+117,y+34,x+118,y+126,opaque(Dusk.SLOT_EDGE));
-        for (int i=0;i<4;i++) chalice(g,x+21+22*i,y+104,(panel.cups() & 1<<i)!=0);
-        if (inside(mx,my,x+15,y+99,95,27)) hint=label("sacrifice");
-        text(g,label(name(panel.matched())),x+132,y+37,accent,101);
-        if (matched()) right(g,Component.translatable("exile_core.spellcraft.school."+spell().school().id()),x+297,y+37,Dusk.MUTED);
-        text(g,matched() ? label(name(panel.matched())+".detail",spell().seconds(),spell().radius()) :
-                label("arrange"),x+132,y+51,Dusk.TEXT,167);
-        int elapsed=channel() ? Math.min(spell().ticks(),panel.elapsed()+time-received) : 0;
-        int cost=matched() ? spell().cost() : 0;
-        int drawn=channel() ? elapsed*cost/spell().ticks() : 0;
-        text(g,label(channel() ? "channel" : "resonance"),x+132,y+68,Dusk.RARE,94);
-        right(g,matched() ? label("ratio",channel() ? drawn : panel.mana(),cost) :
-                Component.literal(Integer.toString(panel.mana())),x+297,y+68,Dusk.TEXT);
-        float f=channel() ? (elapsed+partial)/spell().ticks() : cost>0 ? (float)panel.mana()/cost : 0;
-        DuskArt.bar(g,x+133,y+80,163,5,Math.min(1f,f),Dusk.MANA,false);
-        if (channel()) DuskArt.diamond(g,x+133+Math.round(Math.min(1f,f)*163),y+82,3,opaque(Dusk.GILT_HI));
-        text(g,label("blood",Integer.bitCount(panel.cups())),x+132,y+91,PALE,166);
-        DuskArt.rule(g,x+11,y+132,W-22);
-        recipe(g,panel.storm(),Action.STORM_SIGHT,x+11,y+140,Dusk.RARE,mx,my);
-        recipe(g,panel.feather(),Action.FEATHERFALL,x+158,y+140,Dusk.UNCOMMON,mx,my);
-        DuskArt.rule(g,x+11,y+188,W-22);
-        text(g,label(channel() ? "hold" : panel.cups()==0 ? "feed" : "reusable"),x+14,y+196,Dusk.TEXT,285);
-    }
-
-    private static boolean inside(int mx,int my,int left,int top,int w,int h) {
-        return mx>=left && my>=top && mx<left+w && my<top+h;
-    }
-
-    private static void chalice(GuiGraphics g,int l,int t,boolean full) {
-        int metal=opaque(full ? Dusk.GILT : Dusk.GILT_DIM);
-        g.fill(l,t,l+16,t+2,metal);
-        g.fill(l+1,t+2,l+15,t+8,metal);
-        g.fill(l+4,t+8,l+12,t+10,metal);
-        g.fill(l+7,t+10,l+9,t+15,metal);
-        g.fill(l+3,t+15,l+13,t+17,metal);
-        g.fill(l+2,t+1,l+14,t+7,opaque(full ? Dusk.HEALTH : Dusk.SLOT));
-        if (full) g.fill(l+3,t+1,l+13,t+3,opaque(RUBY));
-    }
-
-    private void recipe(GuiGraphics g,Spell spec,Action action,int l,int t,int color,int mx,int my) {
-        if (panel.matched()==action) DuskArt.box(g,l,t,143,42,opaque(color));
-        for (int i=0;i<6;i++) {
-            int a=l+4+(i%3)*18,b=t+4+i/3*18;
-            DuskArt.slot(g,a,b,17,17);
-            ItemStack item=new ItemStack(spec.pattern().get(i));
-            g.renderItem(item,a+1,b+1);
-            if (inside(mx,my,a,b,17,17)) hint=item.getHoverName();
+        int top=y+167;
+        int balance=Integer.bitCount(panel.cups());
+        seal(g,x+126,top+4,Action.HEART_WARD,ROSE);
+        text(g,label("count",s.blood()),x+135,top+1,balance>=s.blood() ? Dusk.TEXT : ROSE,35);
+        if(inside(mx,my,x+119,top-3,45,17)) hint=label("cost",balance,s.blood());
+        if(s.count()>0) {
+            g.renderItem(new ItemStack(s.offering()),x+164,top-4);
+            text(g,label("count",s.count()),x+182,top+1,panel.state()==State.OFFERING ? ROSE : Dusk.TEXT,23);
+            if(inside(mx,my,x+164,top-4,40,18)) hint=offering(s);
         }
-        text(g,label(name(action)),l+62,t+7,color,78);
-        text(g,label("price",spec.cost()),l+62,t+20,Dusk.TEXT,78);
-        text(g,label("time",spec.ticks()/20f),l+62,t+30,Dusk.MUTED,78);
+        DuskArt.diamond(g,x+211,top+4,4,opaque(Dusk.MANA));
+        DuskArt.diamond(g,x+211,top+4,1,opaque(Dusk.SLOT));
+        int paid=(int)(s.cost()*progress);
+        text(g,channel() ? label("ratio",paid,s.cost()) : label("price",s.cost()),x+220,top+1,Dusk.RARE,49);
+        if(inside(mx,my,x+205,top-4,57,18)) hint=label("mana",panel.mana(),s.cost());
+        right(g,label("time",String.format(Locale.ROOT,"%.1f",(s.ticks()-elapsed)/20f)),x+301,top+1,Dusk.TEXT);
+        if(channel()) DuskArt.bar(g,x+120,y+183,182,4,progress,ink,false);
+        else DuskArt.rule(g,x+121,y+185,180);
+    }
+
+    private void blood(GuiGraphics g,float t) {
+        int cx=x+158;
+        DuskArt.spaced(g,font,label("stored",Integer.bitCount(panel.cups())),cx,y+40,opaque(Dusk.GILT_HI),1);
+        for(int i=0;i<4;i++) chalice(g,cx-48+32*i,y+65,(panel.cups()&1<<i)!=0,t);
+        DuskArt.rule(g,x+28,y+85,260);
+        g.renderItem(new ItemStack(Items.ROTTEN_FLESH),x+23,y+100);
+        g.renderItem(new ItemStack(Items.SPIDER_EYE),x+42,y+100);
+        text(g,label("basin"),x+69,y+95,Dusk.HEADING,230);
+        text(g,label("feed"),x+69,y+108,Dusk.TEXT,230);
+        text(g,label("hunt"),x+69,y+120,Dusk.TEXT,230);
+        DuskArt.rule(g,x+28,y+137,260);
+        g.renderItem(new ItemStack(Items.GLASS_BOTTLE),x+23,y+151);
+        g.renderItem(new ItemStack(CraftingRegistry.BLOOD_VESSEL.get()),x+42,y+151);
+        text(g,label("vessel"),x+69,y+147,Dusk.HEADING,230);
+        text(g,label("draw"),x+69,y+160,Dusk.TEXT,230);
+        text(g,label("pour"),x+69,y+172,Dusk.TEXT,230);
+        DuskArt.rule(g,x+28,y+190,260);
+        center(g,label("consent"),cx,y+201,Dusk.MUTED);
     }
 
     private void foundations(GuiGraphics g,int mx,int my) {
@@ -210,7 +257,7 @@ final class HeartbloodScreen extends Screen {
         text(g,label("base",ready),x+96,y+40,Dusk.GILT_HI,201);
         text(g,label("pots",panel.pots()),x+96,y+55,Dusk.TEXT,201);
         text(g,label("center"),x+96,y+70,Dusk.TEXT,201);
-        text(g,label(formed ? "formed" : "strike"),x+96,y+87,formed ? Dusk.UNCOMMON : PALE,201);
+        text(g,label(formed ? "formed" : "strike"),x+96,y+87,formed ? Dusk.UNCOMMON : ROSE,201);
         DuskArt.rule(g,x+11,y+112,W-22);
         course(g,2,panel.lower(),25,Blocks.POLISHED_DEEPSLATE,Blocks.GOLD_BLOCK,y+120);
         course(g,3,panel.bottom(),49,Blocks.BLACKSTONE,Blocks.OBSIDIAN,y+155);
@@ -227,16 +274,52 @@ final class HeartbloodScreen extends Screen {
         DuskArt.bar(g,x+56,top+24,240,3,done/(float)total,Dusk.GILT,false);
     }
 
-    private final class ActionButton extends AbstractButton {
-        private final Runnable click;
-        ActionButton(int l,int t,int w,int h,Runnable click) { super(l,t,w,h,Component.empty()); this.click=click; }
-        @Override public void onPress() { if (active) click.run(); }
+    private final class Control extends AbstractButton {
+        private final int id;
+        Control(int l,int top,int w,int h,int id,Component message) {
+            super(l,top,w,h,message);
+            this.id=id;
+        }
+        @Override public void onPress() {
+            if(!active) return;
+            if(id<0) {
+                active=false;
+                send(channel() ? Action.CANCEL : panel.matched());
+                return;
+            }
+            if(id<3) page=id;
+            else selected=id-3;
+            refresh();
+        }
         @Override protected void renderWidget(GuiGraphics g,int mx,int my,float pt) {
-            int l=getX(),t=getY();
+            int l=getX(),top=getY();
             boolean lit=isHoveredOrFocused() && active;
-            g.fill(l,t,l+width,t+height,opaque(lit ? Dusk.BUTTON_LIT : Dusk.BUTTON_DARK));
-            DuskArt.box(g,l,t,width,height,opaque(lit ? Dusk.GILT_HI : active ? Dusk.GILT_DIM : Dusk.SLOT_EDGE));
-            g.drawCenteredString(font,getMessage(),l+width/2,t+(height-8)/2,opaque(active ? Dusk.GILT_HI : Dusk.TEXT));
+            if(id>=3) {
+                Spell s=panel.rites().get(id-3);
+                boolean chosen=id-3==selected;
+                int ink=ink(s.action());
+                if(lit || chosen) g.fill(l,top,l+width,top+height,opaque(lit ? Dusk.BUTTON_LIT : Dusk.SLOT_HI));
+                if(chosen) g.fill(l,top+1,l+2,top+height-1,opaque(ink));
+                seal(g,l+10,top+7,s.action(),locked(s) && !chosen ? Dusk.MUTED : ink);
+                text(g,getMessage(),l+19,top+4,chosen ? Dusk.GILT_HI : locked(s) ? Dusk.MUTED : Dusk.TEXT,69);
+                if(s.action()==panel.matched() && !locked(s)) DuskArt.diamond(g,l+89,top+8,2,opaque(ink));
+                else if(locked(s)) {
+                    DuskArt.box(g,l+87,top+4,5,6,opaque(Dusk.MUTED));
+                    g.fill(l+86,top+7,l+93,top+12,opaque(Dusk.MUTED));
+                }
+                return;
+            }
+            if(id>=0) {
+                if(id==page || lit) g.fill(l+5,top+height,l+width-5,top+height+1,opaque(Dusk.GILT));
+                center(g,getMessage(),l+width/2,top+5,id==page || lit ? Dusk.GILT_HI : Dusk.MUTED);
+                return;
+            }
+            g.fill(l,top,l+width,top+height,opaque(lit ? Dusk.BUTTON_LIT : Dusk.BUTTON_DARK));
+            DuskArt.box(g,l,top,width,height,opaque(lit ? Dusk.GILT_HI : active ? Dusk.GILT_DIM : Dusk.SLOT_EDGE));
+            int color=active ? Dusk.GILT_HI : Dusk.TEXT;
+            center(g,getMessage(),l+width/2,top+6,color);
+            if(active) for(int sign : new int[]{-1,1})
+                DuskArt.diamond(g,l+width/2+sign*79,top+9,2,opaque(ink(spell().action())));
         }
         @Override protected void updateWidgetNarration(NarrationElementOutput out) { defaultButtonNarrationText(out); }
     }

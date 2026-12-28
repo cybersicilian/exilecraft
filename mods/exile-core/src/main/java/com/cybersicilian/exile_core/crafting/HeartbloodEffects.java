@@ -38,6 +38,23 @@ final class HeartbloodEffects {
                         level.random.nextGaussian()*.055,level.random.nextGaussian()*.04));
                 if (i<4) point(level,ParticleTypes.END_ROD,fork.add(.08*i,.12*i,-.08*i));
             }
+        } else if (action != Action.FEATHERFALL) {
+            // Follow the motion of each spell: a tightening frost ring, a rising tide, a closing ward.
+            for (int i=0; i<6; i++) {
+                double a = i*Math.PI/3;
+                double spin = a + phase*2*Math.PI;
+                double rad = 1.25-phase;
+                Vec3 at = switch (action) {
+                    case WINDSTEP -> center.add(Math.cos(spin),.2*Math.sin(2*spin),Math.sin(spin));
+                    case RIME_BIND -> center.add(rad*Math.cos(a),.1,rad*Math.sin(a));
+                    case TIDE_LUNG -> center.add(.7*Math.cos(a),(phase*2+i*.17)%1.5,.7*Math.sin(a));
+                    case BLOOM -> center.add(phase*Math.cos(a),Math.sin(phase*Math.PI),phase*Math.sin(a));
+                    case CINDER_SKIN -> center.add(rad*Math.cos(spin),phase*1.5,rad*Math.sin(spin));
+                    case NIGHT_VEIL -> center.add(.75*Math.cos(spin),1.6*(1-phase),.75*Math.sin(spin));
+                    default -> center.add(rad*Math.cos(a),.9+rad*Math.sin(a),.2*Math.sin(spin));
+                };
+                point(level,mote(action),at);
+            }
         } else {
             for (int arm=0; arm<2; arm++) {
                 double angle = phase*4*Math.PI+arm*Math.PI;
@@ -47,6 +64,19 @@ final class HeartbloodEffects {
                 if (tick%6==0) point(level,new ItemParticleOption(ParticleTypes.ITEM,new ItemStack(Items.FEATHER)),at);
             }
         }
+    }
+
+    private static ParticleOptions mote(Action action) {
+        return switch (action) {
+            case WINDSTEP -> ParticleTypes.CLOUD;
+            case RIME_BIND -> ParticleTypes.SNOWFLAKE;
+            case TIDE_LUNG -> ParticleTypes.FALLING_WATER;
+            case BLOOM -> ParticleTypes.CHERRY_LEAVES;
+            case CINDER_SKIN -> ParticleTypes.FLAME;
+            case NIGHT_VEIL -> ParticleTypes.REVERSE_PORTAL;
+            case HEART_WARD -> ParticleTypes.CRIMSON_SPORE;
+            default -> throw new IllegalArgumentException("Missing particle for " + action);
+        };
     }
 
     private static void point(ServerLevel level, ParticleOptions particle, Vec3 at) {
@@ -63,6 +93,9 @@ final class HeartbloodEffects {
                 // A count of zero sends one directional particle, preserving its outward velocity.
                 level.sendParticles(ParticleTypes.END_ROD,origin.x,origin.y,origin.z,0,Math.cos(a),0,Math.sin(a),.43);
             }
+        } else if (action != Action.FEATHERFALL) {
+            Cue.burst(level,action == Action.RIME_BIND ? origin : player.position().add(0,1,0),
+                    SoundEvents.AMETHYST_BLOCK_RESONATE,.65f,1.1f,mote(action),24);
         } else {
             Cue.burst(level,origin,SoundEvents.ELYTRA_FLYING,.6f,1.5f,ParticleTypes.GUST,1);
             for (int i=0; i<14; i++) {

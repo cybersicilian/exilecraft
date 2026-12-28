@@ -27,6 +27,11 @@
       "change": "cut"
     },
     {
+      "id": "exile_core:blood_vessel",
+      "act": 1,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:heartblood_altar",
       "act": 1,
       "change": "keep",

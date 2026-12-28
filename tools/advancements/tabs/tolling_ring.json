@@ -640,7 +640,7 @@
       ],
       "icon": "exile_frontier:cracked_tuning_fork",
       "title": "The Tuning Fork",
-      "description": "Make a Heartblood Altar on an inlaid stump. Lay four copper ingots, one brass ingot and an amethyst shard in three wells. Work the side twice to bind the fork.",
+      "description": "Make a Sacrificial Plinth on an inlaid stump. Lay four copper ingots, one brass ingot and an amethyst shard in three wells. Work the side twice to bind the fork.",
       "criteria": [
         {
           "kind": "have",
@@ -2594,7 +2594,7 @@
       "icon": "exile_frontier:cracked_tuning_fork",
       "title": "Make the Cracked Tuning Fork",
       "frame": "task",
-      "description": "Make a Heartblood Altar on an inlaid stump. Lay four copper ingots, one brass ingot and an amethyst shard in three wells. Work the side twice to bind the fork.",
+      "description": "Make a Sacrificial Plinth on an inlaid stump. Lay four copper ingots, one brass ingot and an amethyst shard in three wells. Work the side twice to bind the fork.",
       "criteria": [
         {
           "kind": "advancement",
@@ -2632,13 +2632,13 @@
       "after": ["root"],
       "icon": "exile_core:heartblood_altar",
       "title": "The First Pulse",
-      "description": "Center the Heartblood Altar on chiseled stone bricks. Add stone bricks on the sides and copper grates at the corners. Set empty pots on the grates. Hammer the base to form the Demon Altar.",
+      "description": "Center the Sacrificial Plinth on chiseled stone bricks. Add stone bricks on the sides and copper grates at the corners. Set empty pots on the grates. Hammer the base to awaken the plinth.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "exile_core:formed",
           "match": "exile_core:heartblood_circle",
-          "say": "Form the Heartblood Circle"
+          "say": "Form the Sacrificial Plinth"
         }
       ],
       "recipe_items": ["exile_core:heartblood_altar"]

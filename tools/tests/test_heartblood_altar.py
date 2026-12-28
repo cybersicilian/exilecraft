@@ -1,4 +1,4 @@
-"""Offline station, recipe and model contracts for the Heartblood Altar (#3712)."""
+"""Offline station, recipe and model contracts for the Sacrificial Plinth (#3712)."""
 import json
 import sys
 import unittest
@@ -106,18 +106,49 @@ class HeartbloodAltar(unittest.TestCase):
         spells = props["rites"]
         self.assertEqual(spells["storm_sight"]["pattern"], ["CAC", "FAF"])
         self.assertEqual(spells["featherfall"]["pattern"], ["FAF", "CAC"])
-        self.assertEqual(props["focus"], {"C":"minecraft:copper_ingot","A":"minecraft:amethyst_shard","F":"minecraft:feather"})
+        self.assertEqual({k: props["focus"][k] for k in "CAF"}, {"C":"minecraft:copper_ingot","A":"minecraft:amethyst_shard","F":"minecraft:feather"})
         self.assertEqual(set(props["sacrifices"]), {"minecraft:rotten_flesh", "minecraft:spider_eye"})
         # All focus sets contain feathers. No altar-owned boss bill can accept one.
         for rid in self.recipes:
             bill = read(FRONTIER / (rid.split(":")[1] + ".json"))
             self.assertNotIn("feather", json.dumps(bill), rid)
         for name, rite in spells.items():
-            self.assertIn(rite["school"], ("evocation", "lightning"))
+            self.assertIn(rite["school"], ("evocation", "lightning", "ice", "nature", "holy", "blood", "fire"))
+            self.assertIn("F", "".join(rite["pattern"]))
             self.assertTrue(0 < rite["resonance"] <= rite["ticks"])
             lang = read(ASSETS / "lang/en_us.json")
             for suffix in ("", ".detail"):
                 self.assertIn("exile_core.heartblood." + name + suffix, lang)
+
+    def test_each_layer_adds_three_recognizable_rites_and_a_steeper_sacrifice(self):
+        props = read(DATA / "exile/multiblocks/heartblood_circle.json")["properties"]
+        rites = props["rites"]
+        self.assertEqual(Counter(r["tier"] for r in rites.values()), {1: 3, 2: 3, 3: 3})
+        patterns = set()
+        for name, r in rites.items():
+            self.assertEqual(list(map(len, r["pattern"])), [3, 3])
+            pattern = tuple(props["focus"][k] for k in "".join(r["pattern"]))
+            self.assertNotIn(pattern, patterns)
+            patterns.add(pattern)
+            self.assertLessEqual(r["tier"], r["blood"])
+            self.assertLessEqual(r["blood"], 4)
+            self.assertEqual(r.get("count", 0), r["tier"] - 1)
+            self.assertEqual("offering" in r, r["tier"] > 1)
+            for tier in range(r["tier"], 4):
+                self.assertLessEqual(r["radius"] + (tier-r["tier"])*r["extra_radius"], 48)
+                self.assertLessEqual(r["seconds"] + (tier-r["tier"])*r["extra_seconds"], 600)
+        self.assertEqual(rites["heart_ward"]["offering"], "exile_core:congealed_blood")
+        self.assertEqual(rites["heart_ward"]["school"], "blood")
+
+    def test_storage_and_station_identity(self):
+        lang = read(ASSETS / "lang/en_us.json")
+        for k in ["block.exile_core.heartblood_altar", "exile_core.heartblood.title",
+                  "exile_core.multiblock.heartblood_circle", "recipe_kind.exile_core.station.exile_core.heartblood_altar"]:
+            self.assertEqual(lang[k], "Sacrificial Plinth")
+        self.assertEqual(lang["item.exile_core.blood_vessel"], "Blood Vessel")
+        self.assertEqual(self.ledger["exile_core:blood_vessel"]["act"], 1)
+        for tex in read(ASSETS / "models/item/blood_vessel.json")["textures"].values():
+            self.assertTrue((ASSETS / ("textures/" + tex.split(":")[1] + ".png")).is_file())
 
     def test_two_complete_lower_courses(self):
         props = read(DATA / "exile/multiblocks/heartblood_circle.json")["properties"]

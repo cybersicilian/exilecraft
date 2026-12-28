@@ -389,7 +389,7 @@
       "frame": "goal",
       "icon": "exile_frontier:sculk_tuning_bell",
       "title": "The Sculk Tuning Bell",
-      "description": "At the Heartblood Altar, bind a Sculk Tuning Bell from 4 echo shards, a sculk shrieker and 2 Bellbronze. Rung at the heart of an ancient city, it calls the Warden up.",
+      "description": "At the Sacrificial Plinth, bind a Sculk Tuning Bell from 4 echo shards, a sculk shrieker and 2 Bellbronze. Rung at the heart of an ancient city, it calls the Warden up.",
       "criteria": [
         {
           "kind": "have",
@@ -979,7 +979,7 @@
       "icon": "exile_frontier:sculk_tuning_bell",
       "title": "The Sculk Tuning Bell",
       "frame": "task",
-      "description": "At the Heartblood Altar, bind a Sculk Tuning Bell from 4 echo shards, a sculk shrieker and 2 Bellbronze. Rung at the heart of an ancient city, it calls the Warden up.",
+      "description": "At the Sacrificial Plinth, bind a Sculk Tuning Bell from 4 echo shards, a sculk shrieker and 2 Bellbronze. Rung at the heart of an ancient city, it calls the Warden up.",
       "criteria": [
         {
           "kind": "advancement",

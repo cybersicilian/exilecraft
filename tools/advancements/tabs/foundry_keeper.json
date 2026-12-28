@@ -399,7 +399,7 @@
       "required": false,
       "icon": "exile_frontier:keepers_crucible",
       "title": "The Crucible Kindled",
-      "description": "Bind the Cold Crucible to the Gearwork Heart at the Heartblood Altar to make the Keeper's Crucible.",
+      "description": "Bind the Cold Crucible to the Gearwork Heart at the Sacrificial Plinth to make the Keeper's Crucible.",
       "criteria": [
         {
           "kind": "have",

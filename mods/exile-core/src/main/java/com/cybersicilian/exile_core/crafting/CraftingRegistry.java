@@ -114,6 +114,8 @@ public final class CraftingRegistry {
     public static final DeferredBlock<CraftingStumpBlock> PREP_TABLE = BLOCKS.registerBlock("prep_table",
             p -> new CraftingStumpBlock(p, StationKind.PREP_TABLE),
             BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.0f).sound(SoundType.WOOD).noOcclusion());
+    public static final DeferredItem<net.minecraft.world.item.Item> BLOOD_VESSEL =
+            ITEMS.registerSimpleItem("blood_vessel", new net.minecraft.world.item.Item.Properties().stacksTo(16));
     public static final DeferredItem<BlockItem> PREP_TABLE_ITEM = ITEMS.registerSimpleBlockItem(PREP_TABLE);
 
     public static final Supplier<BlockEntityType<CraftingStumpBlockEntity>> STUMP_BE = BLOCK_ENTITIES.register("crafting_stump",

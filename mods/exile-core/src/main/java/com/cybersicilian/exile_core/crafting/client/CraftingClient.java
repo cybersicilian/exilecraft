@@ -19,6 +19,8 @@ public final class CraftingClient {
     private CraftingClient() {}
 
     public static void init(IEventBus modBus) {
+        modBus.addListener((net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.Item e) ->
+                e.register((stack,tint) -> tint == 0 ? 0xFFDA243D : 0xFFFFFFFF, CraftingRegistry.BLOOD_VESSEL.get()));
         modBus.addListener((EntityRenderersEvent.RegisterRenderers e) ->
                 e.registerBlockEntityRenderer(CraftingRegistry.STUMP_BE.get(), StumpRenderer::new));
         modBus.addListener((TextureAtlasStitchedEvent e) -> {

@@ -7463,7 +7463,7 @@
     {
      "to": "exile_frontier:bosses",
      "via": "place",
-     "what": "The Heartblood Altar binds boss calls and trophies. Its Act 1 Heartblood Circle teaches Lightning and Evocation through Storm Sight and Featherfall."
+     "what": "The Sacrificial Plinth binds boss calls and trophies. Three layers open nine rites. Blood Vessels move blood between chalices."
     },
     {
      "to": "manifold:grid_interface",
@@ -17885,7 +17885,7 @@
     {
      "from": "exile_core:stations",
      "via": "place",
-     "what": "The Heartblood Altar binds boss calls and trophies. Its Act 1 Heartblood Circle teaches Lightning and Evocation through Storm Sight and Featherfall.",
+     "what": "The Sacrificial Plinth binds boss calls and trophies. Three layers open nine rites. Blood Vessels move blood between chalices.",
      "known": true,
      "optional": false
     },
@@ -33967,9 +33967,9 @@
    "mods": 271
   },
   "ledger": {
-   "rows": 27104,
+   "rows": 27105,
    "byChange": {
-    "keep": 13943,
+    "keep": 13944,
     "loot": 525,
     "cut": 5629,
     "hide": 2652,
@@ -33983,7 +33983,7 @@
    },
    "byActChange": {
     "1": {
-     "keep": 2814,
+     "keep": 2815,
      "merge": 236,
      "recipe": 440,
      "hide": 460,
@@ -34177,7 +34177,7 @@
      "5": 134,
      "0": 124,
      "3": 121,
-     "1": 122,
+     "1": 123,
      "6": 43,
      "4": 57,
      "8": 52,

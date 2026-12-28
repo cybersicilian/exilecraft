@@ -40,6 +40,13 @@ final class RitualRules {
         return first < 25 ? 1 : second < 49 ? 2 : 3;
     }
 
+    /** Drain in stable corner order. An insufficient balance can never produce a partial debit. */
+    static int remaining(int mask, int cost) {
+        if (mask < 0 || mask > 15 || cost < 1 || cost > Integer.bitCount(mask)) return -1;
+        for (int i=0; i<cost; i++) mask &= mask-1;
+        return mask;
+    }
+
     static int firstCup(int mask, boolean filled) {
         for (int n = 0; n < 4; n++) if (((mask & (1 << n)) != 0) == filled) return n;
         return -1;

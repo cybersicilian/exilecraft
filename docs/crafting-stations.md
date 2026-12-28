@@ -148,7 +148,7 @@ yet: a wand's deck laid along the tray (#1518). Tested by `crafting/ArcanaStudyG
 | 3 | Bench at a scribe's desk | 5 | Arcana 45 | 9 | Superior | an inscription table, scroll forge or scribe's table (by tag), the workroom | The same block |
 | 4 | Observatory (multiblock) | 7 | Arcana 70 | 12 | Masterwork | the formed observatory against the bench (#2303), a ritual brazier (the ritual circle), the open sky over the bench (glass counts), the workroom | Workings at night or under a moon phase (`exile/sky_workings`) |
 
-### Heartblood Altar (Act 1)
+### Sacrificial Plinth (Act 1)
 
 On the inlaid stump, set red dye between two copper ingots above an amethyst shard surrounded on the sides
 and below by five stone bricks. The altar trains Arcana. Use its side to see recipe cards. Each of the six
@@ -160,7 +160,9 @@ in a third. Two beats make the Cracked Tuning Fork. Use iron in place of brass i
 The altar also works boss trophies such as the Cold Crucible and Gearwork Heart. The Sounding Charge still
 needs a five-wide engineering grid, and Create's pressed, mixed and mechanical summons keep their machinery.
 
-#### Heartblood Circle
+<a id="heartblood-circle"></a>
+
+#### Forming the plinth
 
 Touch the front basin for a live plan. Build the plinth one block below the altar. The gilt diamonds mark
 the blocks already in place. The center block sits directly beneath the altar.
@@ -172,27 +174,38 @@ the blocks already in place. The center block sits directly beneath the altar.
 | Copper grate | Stone bricks | Copper grate |
 
 Put an **empty flower pot over each copper grate**, then strike a base block with a forming hammer.
-The four pots become blood chalices when the Demon Altar forms. An older nine-block plinth must be
+The four pots become chalices when the plinth forms. An older nine-block plinth must be
 dismantled and re-formed with the pots. Breaking a base block leaves the altar and its wells in place
 but empties the chalices. The side still works boss recipes on the free-standing altar.
 
-**Sacrifice.** Use one rotten flesh or spider eye on an empty cup. Alternatively, defeat a hostile mob
-on the dais while standing within reach. A qualifying kill fills one cup. A full cup refuses the item.
-No player health, livestock or followers are required. Blood magic itself still opens in Act 5.
+**Blood.** Use rotten flesh or a spider eye on the central basin, or kill a hostile on the dais while
+standing within reach. Each fills one empty chalice. The four chalices only store blood. Use a glass
+bottle on a full chalice to draw a Blood Vessel. Use the vessel on an empty chalice to recover the
+bottle. A channel locks withdrawals. Empty the chalices before dismantling the base.
 
-**Rites.** Look toward the wells from the red basin. Put one item in each well. Both rows have an
-amethyst shard in the middle. The row with copper ingots on the ends determines the spell.
+**Rites.** Use the basin with an empty hand. Select a seal to inspect its pattern. Looking from
+the basin, set one focus per well in the far row and then the near row. Gilt marks show matches.
+C is copper ingot, A amethyst shard, F feather, S snowball, K kelp, D dandelion, B blaze powder,
+I ink sac and G gold ingot. The school must be open even when the layer is complete.
 
-| Rite | Far row | Near row | Channel | Result at tiers I / II / III |
-| --- | --- | --- | --- | --- |
-| Storm Sight | Copper · shard · copper | Feather · shard · feather | 16 Resonance over 3 seconds | Reveal enemies within 20 / 28 / 36 blocks for 12 / 16 / 20 seconds |
-| Featherfall | Feather · shard · feather | Copper · shard · copper | 12 Resonance over 2.5 seconds | Slow your descent for 45 / 65 / 85 seconds |
+| Tier | Rite | School | Far / near | Blood | Offhand sacrifice | Resonance |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | Storm Sight | lightning | CAC / FAF | 1 | — | 16 over 3s |
+| 1 | Featherfall | evocation | FAF / CAC | 1 | — | 12 over 2.5s |
+| 1 | Windstep | evocation | FCF / ACA | 1 | — | 14 over 2.5s |
+| 2 | Rime Bind | ice | SAS / FCF | 2 | 1 × snowball | 24 over 4s |
+| 2 | Tide Lung | nature | KFK / ACA | 2 | 1 × pufferfish | 24 over 3.5s |
+| 2 | Bloom | holy | DFD / ACA | 2 | 1 × honeycomb | 28 over 4.5s |
+| 3 | Cinder Skin | fire | BFB / CAC | 3 | 2 × magma cream | 36 over 5s |
+| 3 | Night Veil | evocation | IFI / ACA | 3 | 2 × phantom membrane | 38 over 5s |
+| 3 | Heart Ward | blood | GFG / CAC | 4 | 2 × congealed blood | 44 over 6s |
 
-Use the basin or an empty hand on the formed base. The panel shows the recognized spell, current
-Resonance, cup count and ritual patterns. Channel it and stay close. You can close the panel to watch
-the lightning branch and expand in a ring, or see two rising feather spirals. Cancel from the panel.
-If you move away, change a focus, lose a tier or find no new targets, the draw returns up to the
-normal cap. Success consumes one shared cup and earns a school mark. All six foci stay in their wells.
+Stay nearby while channeling. You can close the panel to watch the release. A successful rite spends
+the listed blood and offhand sacrifice and awards a school mark. No rite takes a focus. If you cancel,
+lose the pattern, offering or tier, or find no new targets, the draw returns up to your normal cap.
+Storm Sight reveals nearby foes and Rime Bind slows them. Windstep accelerates movement, Featherfall
+slows descent, Tide Lung gives water breathing, Bloom regenerates health, Cinder Skin resists fire,
+Night Veil grants invisibility and Heart Ward adds four temporary hearts.
 
 **Layers.** Build solid squares centered on the altar, one block down per tier. Add 21 polished
 deepslate and four gold block corners directly beneath the 3×3. Below that, add 45 blackstone and

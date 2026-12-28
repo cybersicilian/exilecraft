@@ -18,14 +18,21 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
 /** Immutable rules cached by reload identity. The server reads complete horizontal courses, never a block count alone. */
-record HeartbloodLayout(Focus storm, Focus feather, List<Item> sacrifices, List<Layer> layers) {
+record HeartbloodLayout(List<Focus> rites, List<Item> sacrifices, List<Layer> layers) {
     private static MultiblockDefinition source;
     private static HeartbloodLayout current;
 
-    record Focus(School school, RitualRules.Pattern<Item> pattern) {
+    record Focus(Action action, School school, RitualRules.Pattern<Item> pattern, int minimum, int blood,
+                 Item offering, int count) {
+        Focus {
+            if (minimum < 1 || minimum > 3 || blood < minimum || blood > 4 || count < minimum-1
+                    || count > offering.getDefaultMaxStackSize() || (offering == net.minecraft.world.item.Items.AIR) != (count == 0))
+                throw new IllegalArgumentException("Invalid sacrifice for " + action);
+        }
         Spell spell(int tier) {
-            var power = pattern.power(tier);
-            return new Spell(school, pattern.wells(), power.seconds(), power.radius(), power.resonance(), power.ticks());
+            var power = pattern.power(Math.max(tier, minimum) - minimum + 1);
+            return new Spell(action, school, pattern.wells(), power.seconds(), power.radius(), power.resonance(), power.ticks(),
+                    minimum, blood, offering, count);
         }
     }
 
@@ -63,8 +70,7 @@ record HeartbloodLayout(Focus storm, Focus feather, List<Item> sacrifices, List<
             if (stack.getCount() != 1) return Action.NONE;
             items.add(stack.getItem());
         }
-        if (storm.pattern.matches(items)) return Action.STORM_SIGHT;
-        if (feather.pattern.matches(items)) return Action.FEATHERFALL;
+        for (Focus focus : rites) if (focus.pattern.matches(items)) return focus.action;
         return Action.NONE;
     }
 
@@ -82,11 +88,11 @@ record HeartbloodLayout(Focus storm, Focus feather, List<Item> sacrifices, List<
                 var o = e.getAsJsonObject();
                 layers.add(new Layer(block(o, "field"), block(o, "corners")));
             }
-            var a = focus(def, "storm_sight");
-            var b = focus(def, "featherfall");
-            if (layers.size()!=2 || sacrifices.isEmpty() || a.pattern.wells().equals(b.pattern.wells())
-                    || a.spell(1).radius() == 0) throw new IllegalArgumentException("Invalid circle");
-            current = new HeartbloodLayout(a, b, List.copyOf(sacrifices), List.copyOf(layers));
+            var rites = HeartbloodMessages.RITES.stream().map(action -> focus(def,action)).toList();
+            if (layers.size()!=2 || sacrifices.isEmpty() ||
+                    rites.stream().map(r -> r.pattern.wells()).distinct().count() != rites.size())
+                throw new IllegalArgumentException("Invalid foundations, sacrifices or duplicate rite");
+            current = new HeartbloodLayout(rites, List.copyOf(sacrifices), List.copyOf(layers));
         } catch (RuntimeException bad) {
             com.cybersicilian.exile_core.ExileCore.LOGGER.error("Invalid Heartblood definition", bad);
         }
@@ -105,7 +111,8 @@ record HeartbloodLayout(Focus storm, Focus feather, List<Item> sacrifices, List<
         return b;
     }
 
-    private static Focus focus(MultiblockDefinition def, String name) {
+    private static Focus focus(MultiblockDefinition def, Action action) {
+        String name = action.key();
         var o = def.section("rites").getAsJsonObject(name);
         var keys = def.section("focus");
         var wells = new ArrayList<Item>();
@@ -117,7 +124,13 @@ record HeartbloodLayout(Focus storm, Focus feather, List<Item> sacrifices, List<
         var base = new RitualRules.Power(o.get("seconds").getAsInt(), o.get("radius").getAsInt(),
                 o.get("resonance").getAsInt(), o.get("ticks").getAsInt());
         var pattern = new RitualRules.Pattern<>(wells, base, o.get("extra_seconds").getAsInt(), o.get("extra_radius").getAsInt());
-        pattern.power(3);
-        return new Focus(School.byId(o.get("school").getAsString()).orElseThrow(), pattern);
+        boolean field = action == Action.STORM_SIGHT || action == Action.RIME_BIND;
+        if (field != (base.radius()>0)) throw new IllegalArgumentException(name);
+        var result = new Focus(action, School.byId(o.get("school").getAsString()).orElseThrow(), pattern,
+                o.get("tier").getAsInt(), o.get("blood").getAsInt(),
+                o.has("offering") ? item(o.get("offering").getAsString()) : net.minecraft.world.item.Items.AIR,
+                o.has("count") ? o.get("count").getAsInt() : 0);
+        result.spell(3);
+        return result;
     }
 }

@@ -4,19 +4,18 @@
 
 Keep [favours](../dialogue/favours.md) alongside daily town errands. A completed title leaves one permanent receipt per character and settlement. Renown counts those receipts to unlock work even as personal regard drifts. Trading still uses ordinary regard. Waiving the giver’s available copper earns extra local recognition. Only the first distinct capital above a town shares credit, using realm membership before generated hubs. A trade route alone never establishes a parent.
 
-## 2026-12-27 · Heartblood Altar
+## 2026-12-27 · Sacrificial Plinth
 
 Bind boss calls, equipment and trophy assemblies on a dedicated Arcana tray. Its copper, stone, dye and
 amethyst are available before the first call. Moving the Sounding Weight here also removes its late bench
 requirement. The heartbeat works the existing ingredients, so an injured party can prepare a rematch.
 Keep the Neo Vitae altar, industrial recipes and material conversions in their existing roles.
 
-The optional [Heartblood Circle](../crafting-stations.md#heartblood-circle) forms a horned Demon Altar.
-Four flower pots become chalices. Mob offerings or hostile kills on the altar charge the next rite.
-Two arrangements of the same six reusable foci train Lightning and Evocation. The caster channels
-Resonance from the existing bar. Only successful rites consume a shared cup. This keeps the boss
-tray safe, rewards physical construction through two deeper courses and preserves the Act 5 opening
-for Neo Vitae blood magic.
+The [Sacrificial Plinth](../crafting-stations.md#heartblood-circle) keeps the existing station ID
+and the six-well tray. Each completed course adds three choices. The basin receives sacrifices,
+chalices only store blood and a Blood Vessel moves one unit. An offhand offering makes the higher
+rites deliberate without taking ingredients from a shared work surface. School gates still apply.
+Heart Ward uses Act 5 congealed blood so the early plinth cannot bypass Neo Vitae.
 
 > 2026-11-29: L_Ender's Cataclysm left the pack; calls about it below are void.
 

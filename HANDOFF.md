@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 17:03 MST, by codex-mcp-client: 3803e13498 · Dry-room rack curing, saunas and wider material weathering (#3723). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 17:04 MST, by codex-mcp-client: Sacrificial Plinth #3712. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -110,7 +110,7 @@ Additional current work is recorded in [the current state archive](docs/handoff/
 
 **2026-12-27 · [#3700](https://github.com/cybersicilian/exilecraft/issues/3700)** · Advancement recipes use a generated item index, pack grids in the wiki and live read-only examples in the Ledger. Eye of Air and Many Ribs include placement text. 26 Python tests passed. Focused wiki checks at 390 and 1280 px passed. Built in .5. Check Cumulonimbus before discovery and cycle the two First Spark outputs.
 
-**2026-12-27 · Heartblood Altar [#3712](https://github.com/cybersicilian/exilecraft/issues/3712)** · Nightly .5 keeps the boss tray. Unbuilt [Demon Altar](docs/crafting-stations.md#heartblood-circle) adds four chalices, sacrifices, two foundation tiers, six-well spells, Resonance channeling, animated effects and a panel. 10 offline tests and 2,173 pure cases passed, nine Java files analyzed. Include in #3722.
+**2026-12-27 · Sacrificial Plinth [#3712](https://github.com/cybersicilian/exilecraft/issues/3712)** · [Nine rites](docs/crafting-stations.md#heartblood-circle), storage chalices, portable blood, tier and offhand gates, animated Dusk panel. Post-.6 freeze, unbuilt. 12 tests and 1,600 simulated cases passed. #3714 index drift independent.
 
 **2026-12-27 · Brass Compass [#3713](https://github.com/cybersicilian/exilecraft/issues/3713)** · One at Shards and Steam or next login if missed. Use in open air for five metals or five surface biomes. Seven files type-checked against existing jars, ring data checked on three seeds, Acts 0–10 walked. Built in .5.
 
@@ -166,7 +166,7 @@ Further current-state details: [current state archive](docs/handoff/current-stat
 
 - Human, S, [#3715](https://github.com/cybersicilian/exilecraft/issues/3715) — On Nightly .5 verify owner, OP, denied guest and live key changes.
 
-- Human, S, [#3712](https://github.com/cybersicilian/exilecraft/issues/3712) — Check six wells, chalices, both spells and tier loss with two players in the combined build.
+- Human, S, [#3712](https://github.com/cybersicilian/exilecraft/issues/3712) — Test plinth transfers, tier loss and cancellation with two players.
 
 - Human, S, [#3713](https://github.com/cybersicilian/exilecraft/issues/3713) — On Nightly .5 follow Lead, Silver and Dissonance with two players and verify private arrows and one gift per player.
 - Agents, M, [#3714](https://github.com/cybersicilian/exilecraft/issues/3714) — Reconcile Fathom ledger and compatibility rows until both progression checks pass.
@@ -244,7 +244,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 - [#3715](https://github.com/cybersicilian/exilecraft/issues/3715) · Run ApiKeysTest and OpenAiWriterTest, then verify model probes, isolation, rotation and writing on integrated and dedicated hosts. See [host settings](docs/exile-ai.md#server-api-keys).
 
-- [#3712](https://github.com/cybersicilian/exilecraft/issues/3712) · Run HeartbloodAltarGameTest with Frontier and Iron’s. Verify hammer forming with pots, kill/item sacrifice, rejoin, canceled draw refunds, cues, layer loss, both animations and boss recovery. Older unbuilt circles require re-forming. Offline check `python3 -B tools/tests/test_heartblood_altar.py`.
+- [#3712](https://github.com/cybersicilian/exilecraft/issues/3712) · Next paired Core/Frontier build with Iron’s, run HeartbloodAltarGameTest, check v3 panel, nine effects, sacrifices, storage on rejoin and boss recovery. Older nine-block bases need four pots and re-forming.
 
 - [#3713](https://github.com/cybersicilian/exilecraft/issues/3713) · Run CompassBearingGameTest and paired Survival checks, including full inventory, rejoin and Waymark.
 - [#3714](https://github.com/cybersicilian/exilecraft/issues/3714) · Separate audit failures in depths.csv and the compatibility matrix. Recheck the current index.
@@ -343,6 +343,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - Older decisions: [docs/handoff/decisions-archive.md](docs/handoff/decisions-archive.md).
 ## Deltas
 
+- **2026-12-27 17:04 MST** · codex-mcp-client · `h-65910b` — Sacrificial Plinth #3712 · Nine tiered rituals, offhand sacrifices, storage-only chalices, portable Blood Vessels and animated Dusk UI. Post-.6 freeze, unbuilt.
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - **2026-12-27 17:03 MST** · codex-mcp-client · `h-40cc58` — 3803e13498 · Dry-room rack curing, saunas and wider material weathering (#3723). **Next:** Run rack and sauna GameTests and survival checks in the next requested pack build (#3723). **Issues:** opened #3723.
 - **2026-12-27 16:57 MST** · codex-mcp-client · `h-dcad0a` — Pack version on startup, loading overlay and title screen (#3722). **Next:** Nightly .6 owner to rebuild exile-earlywindow and check the three labels in game.

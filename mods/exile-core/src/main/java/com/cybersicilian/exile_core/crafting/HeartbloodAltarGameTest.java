@@ -122,15 +122,47 @@ public final class HeartbloodAltarGameTest {
             var hit=new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(cup),
                     net.minecraft.core.Direction.UP,cup,false);
             var circle=new HeartbloodCircle();
-            for(int i=0;i<2;i++) circle.use(master,"chalice",player,net.minecraft.world.InteractionHand.MAIN_HAND,offer,hit);
-            h.assertTrue(offer.getCount()==1 && Integer.bitCount(HeartbloodCircle.cups(master))==1,"full cups reject sacrifices");
-            lay(altar,rules.storm());
+            var hand=net.minecraft.world.InteractionHand.MAIN_HAND;
+            circle.use(master,"chalice",player,hand,offer,hit);
+            h.assertTrue(offer.getCount()==2 && HeartbloodCircle.cups(master)==0,"chalices never take sacrifices");
+            HeartbloodCircle.basin(player,pos,offer);
+            h.assertTrue(offer.getCount()==1 && HeartbloodCircle.cups(master)==1,"the basin feeds storage");
+            HeartbloodCircle.fill(master,0,false);
+            HeartbloodCircle.fill(master,3,true);
+            BlockPos stored=HeartbloodCircle.cupPos(master,3);
+            hit=new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(stored),
+                    net.minecraft.core.Direction.UP,stored,false);
+            for(int slot=0;slot<36;slot++) player.getInventory().setItem(slot,new ItemStack(Items.STONE,64));
+            player.setItemInHand(hand,new ItemStack(Items.GLASS_BOTTLE,2));
+            circle.use(master,"chalice",player,hand,player.getMainHandItem(),hit);
+            h.assertTrue(player.getMainHandItem().getCount()==2 && HeartbloodCircle.cups(master)==8,
+                    "no space for the vessel preserves the bottle and blood");
+            player.getInventory().clearContent();
+            player.setItemInHand(hand,new ItemStack(Items.GLASS_BOTTLE));
+            circle.use(master,"chalice",player,hand,player.getMainHandItem(),hit);
+            h.assertTrue(player.getMainHandItem().is(CraftingRegistry.BLOOD_VESSEL.get()) &&
+                    HeartbloodCircle.cups(master)==0,"one vessel per stored unit");
+            circle.use(master,"chalice",player,hand,player.getMainHandItem(),hit);
+            h.assertTrue(player.getMainHandItem().is(Items.GLASS_BOTTLE) &&
+                    HeartbloodCircle.cups(master)==8,"decant returns the bottle");
+            for (var focus : rules.rites()) {
+                lay(altar,focus);
+                h.assertTrue(rules.identify(altar)==focus.action(),"each arrangement has one meaning");
+                if (focus.minimum()>1) {
+                    HeartbloodCircle.cast(player,new HeartbloodMessages.Cast(pos,focus.action()));
+                    h.assertTrue(!HeartbloodCircle.channeling(player),"higher rites need deeper layers");
+                }
+            }
+            lay(altar,rules.rites().get(0));
             h.assertTrue(rules.identify(altar)==HeartbloodMessages.Action.STORM_SIGHT,"metal far");
-            lay(altar,rules.feather());
+            lay(altar,rules.rites().get(1));
             h.assertTrue(rules.identify(altar)==HeartbloodMessages.Action.FEATHERFALL,"feathers far");
             HeartbloodCircle.cast(player,request);
             h.assertFalse(player.hasEffect(MobEffects.SLOW_FALLING),"never instant");
-            h.runAfterDelay(rules.feather().spell(1).ticks()+3,()->{
+            circle.use(master,"chalice",player,hand,player.getMainHandItem(),hit);
+            h.assertTrue(player.getMainHandItem().is(Items.GLASS_BOTTLE) && HeartbloodCircle.cups(master)==8,
+                    "a channel locks withdrawals");
+            h.runAfterDelay(rules.rites().get(1).spell(1).ticks()+3,()->{
                 try {
                     h.assertTrue(player.hasEffect(MobEffects.SLOW_FALLING) && HeartbloodCircle.cups(master)==0,
                             "release spends the full cup");
