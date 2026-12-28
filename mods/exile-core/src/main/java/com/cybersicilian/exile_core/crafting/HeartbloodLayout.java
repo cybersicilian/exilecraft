@@ -25,7 +25,7 @@ record HeartbloodLayout(List<Focus> rites, List<Item> sacrifices, List<Layer> la
     record Focus(Action action, School school, RitualRules.Pattern<Item> pattern, int minimum, int blood,
                  Item offering, int count) {
         Focus {
-            if (minimum < 1 || minimum > 3 || blood < minimum || blood > 4 || count < minimum-1
+            if (minimum < 1 || minimum > 5 || blood < Math.min(4, minimum) || blood > 4 || count < minimum-1
                     || count > offering.getDefaultMaxStackSize() || (offering == net.minecraft.world.item.Items.AIR) != (count == 0))
                 throw new IllegalArgumentException("Invalid sacrifice for " + action);
         }
@@ -37,19 +37,33 @@ record HeartbloodLayout(List<Focus> rites, List<Item> sacrifices, List<Layer> la
     }
 
     record Layer(Block field, Block corners) {
+        Block material(int x, int z, int radius) {
+            return RitualRules.corner(x,z,radius) ? corners : field;
+        }
+
         int placed(Level level, BlockPos altar, int radius) {
             int count = 0;
             for (int x=-radius; x<=radius; x++) for (int z=-radius; z<=radius; z++) {
                 BlockPos pos = altar.offset(x, -radius, z);
-                Block need = RitualRules.corner(x, z, radius) ? corners : field;
+                Block need = material(x,z,radius);
                 if (level.hasChunkAt(pos) && level.getBlockState(pos).is(need)) count++;
             }
             return count;
         }
     }
 
-    record Courses(int pots, int lower, int bottom) {
-        int tier() { return RitualRules.tier(lower, bottom); }
+    record Courses(int pots, List<HeartbloodMessages.Course> rows) {
+        int tier() { return RitualRules.tier(rows.stream().map(HeartbloodMessages.Course::placed).toList()); }
+    }
+
+    /** Background fittings need only the uninterrupted tier. Reserve partial counts for the book. */
+    int tier(Level level, BlockPos altar) {
+        int tier=1;
+        for (Layer layer : layers) {
+            if (layer.placed(level,altar,tier+1)!=RitualRules.area(tier+1)) break;
+            tier++;
+        }
+        return tier;
     }
 
     Courses survey(Level level, BlockPos altar, boolean formed) {
@@ -58,7 +72,10 @@ record HeartbloodLayout(List<Focus> rites, List<Item> sacrifices, List<Layer> la
             BlockPos pos = altar.offset((i%2)*2-1, 0, (i/2)*2-1);
             if (formed || level.hasChunkAt(pos) && level.getBlockState(pos).is(Blocks.FLOWER_POT)) pots++;
         }
-        return new Courses(pots, layers.get(0).placed(level, altar, 2), layers.get(1).placed(level, altar, 3));
+        var rows = new ArrayList<HeartbloodMessages.Course>(layers.size());
+        for (Layer layer : layers) rows.add(new HeartbloodMessages.Course(layer.placed(level, altar, rows.size()+2),
+                layer.field().asItem(),layer.corners().asItem()));
+        return new Courses(pots, List.copyOf(rows));
     }
 
     Action identify(BlockEntity block) {
@@ -90,12 +107,12 @@ record HeartbloodLayout(List<Focus> rites, List<Item> sacrifices, List<Layer> la
             }
             var rites = HeartbloodMessages.RITES.stream().map(action -> focus(def,action)).toList();
             // Five entries fit each book leaf. A pack may rearrange them but cannot hide one below the page.
-            for (int tier=1; tier<=3; tier++) {
+            for (int tier=1; tier<=5; tier++) {
                 int count=0;
                 for (Focus rite : rites) if (rite.minimum()==tier) count++;
                 if (count!=5) throw new IllegalArgumentException("Expected five rites per tier");
             }
-            if (layers.size()!=2 || sacrifices.isEmpty() ||
+            if (layers.size()!=4 || sacrifices.isEmpty() ||
                     rites.stream().map(r -> r.pattern.wells()).distinct().count() != rites.size())
                 throw new IllegalArgumentException("Invalid foundations, sacrifices or duplicate rite");
             current = new HeartbloodLayout(rites, List.copyOf(sacrifices), List.copyOf(layers));
@@ -130,13 +147,13 @@ record HeartbloodLayout(List<Focus> rites, List<Item> sacrifices, List<Layer> la
         var base = new RitualRules.Power(o.get("seconds").getAsInt(), o.get("radius").getAsInt(),
                 o.get("resonance").getAsInt(), o.get("ticks").getAsInt());
         var pattern = new RitualRules.Pattern<>(wells, base, o.get("extra_seconds").getAsInt(), o.get("extra_radius").getAsInt());
-        boolean field = action == Action.STORM_SIGHT || action == Action.RIME_BIND;
+        boolean field = action == Action.STORM_SIGHT || action == Action.RIME_BIND || action == Action.HOLLOW_BELL || action.aid();
         if (field != (base.radius()>0)) throw new IllegalArgumentException(name);
         var result = new Focus(action, School.byId(o.get("school").getAsString()).orElseThrow(), pattern,
                 o.get("tier").getAsInt(), o.get("blood").getAsInt(),
                 o.has("offering") ? item(o.get("offering").getAsString()) : net.minecraft.world.item.Items.AIR,
                 o.has("count") ? o.get("count").getAsInt() : 0);
-        result.spell(3);
+        result.spell(5);
         return result;
     }
 }

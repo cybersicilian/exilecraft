@@ -228,18 +228,26 @@ and infection immunity rules it out as a voluntary flaw. See [the trait table](.
 
 Keep [favours](../dialogue/favours.md) alongside daily town errands. A completed title leaves one permanent receipt per character and settlement. Renown counts those receipts to unlock work even as personal regard drifts. Trading still uses ordinary regard. Waiving the giver’s available copper earns extra local recognition. Only the first distinct capital above a town shares credit, using realm membership before generated hubs. A trade route alone never establishes a parent.
 
-## 2026-12-27 · Sacrificial Plinth
+## 2026-12-28 · Ritual Cairn defenses
+
+Keep the original tray, formed stones, chalices and soul memory intact. Two more full courses
+extend the five-rites-per-layer rule. Visible, removable fittings let players decide where to
+spend blood. The rod uses the turret priority rules. Channels reserve the whole cairn and paid
+shots survive a missing layer. Only restrained hostiles supply the tap, with a shared donor
+cooldown and a one-heart floor. This keeps the hunt, bottling and the Neo Vitae crafting path useful.
+
+## 2026-12-27 · Ritual Cairn
 
 Bind boss calls, equipment and trophy assemblies on a dedicated Arcana tray. Its copper, stone, dye and
 amethyst are available before the first call. Moving the Sounding Weight here also removes its late bench
 requirement. The heartbeat works the existing ingredients, so an injured party can prepare a rematch.
 Keep the Neo Vitae altar, industrial recipes and material conversions in their existing roles.
 
-The [Sacrificial Plinth](../crafting-stations.md#heartblood-circle) keeps the existing station ID
+The [Ritual Cairn](../crafting-stations.md#heartblood-circle) keeps the existing station ID
 and the six-well tray. Each course adds five choices. Summons use Servants, weather uses Sky and Soul Stitch stores only the enemy type. The basin receives sacrifices,
 chalices only store blood and a Blood Vessel moves one unit. An offhand offering makes the higher
 rites deliberate without taking ingredients from a shared work surface. School gates still apply.
-Heart Ward uses Act 5 congealed blood so the early plinth cannot bypass Neo Vitae.
+Heart Ward uses Act 5 congealed blood so the early cairn cannot bypass Neo Vitae.
 
 > 2026-11-29: L_Ender's Cataclysm left the pack; calls about it below are void.
 

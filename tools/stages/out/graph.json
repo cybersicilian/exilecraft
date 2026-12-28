@@ -1919,7 +1919,7 @@
    "exists": false,
    "hidden": false,
    "title": "The Air Lure",
-   "description": "A sealed-air tank, three titanium alloy sheets and a prometheum ingot at the Sacrificial Plinth. Opened at the Shelf's tether stone, it calls the Selenarch.",
+   "description": "A sealed-air tank, three titanium alloy sheets and a prometheum ingot at the Ritual Cairn. Opened at the Shelf's tether stone, it calls the Selenarch.",
    "pillar": "fight",
    "criteria": [
     "An Air Lure"
@@ -13576,7 +13576,7 @@
    "exists": false,
    "hidden": false,
    "title": "The Crucible Kindled",
-   "description": "Bind the Cold Crucible to the Gearwork Heart at the Sacrificial Plinth to make the Keeper's Crucible.",
+   "description": "Bind the Cold Crucible to the Gearwork Heart at the Ritual Cairn to make the Keeper's Crucible.",
    "pillar": "fight",
    "criteria": [
     "The Keeper's Crucible"
@@ -24976,7 +24976,7 @@
    "exists": true,
    "hidden": false,
    "title": "The Harmonizer",
-   "description": "Bind a Harmonizer at the Sacrificial Plinth with the Splinter Matriarch's core and set it against a turning fan or shaft. Stand by while it tunes sour ground back.",
+   "description": "Bind a Harmonizer at the Ritual Cairn with the Splinter Matriarch's core and set it against a turning fan or shaft. Stand by while it tunes sour ground back.",
    "pillar": "settle",
    "criteria": [
     "Place a Harmonizer",
@@ -26704,7 +26704,7 @@
    "exists": false,
    "hidden": false,
    "title": "Scorchsteel",
-   "description": "The Keeper leaves its cold crucible and scorchsteel. Bind the Gearwork Heart and Cold Crucible at the Sacrificial Plinth, and pick up the scorchsteel where it fell.",
+   "description": "The Keeper leaves its cold crucible and scorchsteel. Bind the Gearwork Heart and Cold Crucible at the Ritual Cairn, and pick up the scorchsteel where it fell.",
    "pillar": "fight",
    "criteria": [
     "The Keeper's Crucible",
@@ -27415,7 +27415,7 @@
    "exists": false,
    "hidden": false,
    "title": "A kindled crucible",
-   "description": "Offer the Keeper's Crucible, four magma cream and a cobalt ingot at the Sacrificial Plinth. Take the Kindled Crucible and reclaim the vessel. It wakes the Slag Regent.",
+   "description": "Offer the Keeper's Crucible, four magma cream and a cobalt ingot at the Ritual Cairn. Take the Kindled Crucible and reclaim the vessel. It wakes the Slag Regent.",
    "pillar": "fight",
    "criteria": [
     "The Kindled Crucible"
@@ -27532,7 +27532,7 @@
    "exists": false,
    "hidden": false,
    "title": "A storm lens",
-   "description": "Bind crystal glass, three cobalt ingots and a lightning rod into a Storm Lens at the Sacrificial Plinth. It draws a storm's lightning down to one point.",
+   "description": "Bind crystal glass, three cobalt ingots and a lightning rod into a Storm Lens at the Ritual Cairn. It draws a storm's lightning down to one point.",
    "pillar": "fight",
    "criteria": [
     "A storm lens"
@@ -30400,7 +30400,7 @@
    "exists": false,
    "hidden": false,
    "title": "The Tuning Fork",
-   "description": "Make a Sacrificial Plinth on an inlaid stump. Lay four copper ingots, one brass ingot and an amethyst shard in three wells. Work the side twice to bind the fork.",
+   "description": "Make a Ritual Cairn on an inlaid stump. Lay four copper ingots, one brass ingot and an amethyst shard in three wells. Work the side twice to bind the fork.",
    "pillar": "fight",
    "criteria": [
     "A cracked tuning fork"
@@ -32484,10 +32484,10 @@
    "exists": false,
    "hidden": false,
    "title": "The First Pulse",
-   "description": "Center the Sacrificial Plinth on chiseled stone bricks. Add stone bricks on the sides and copper grates at the corners. Set empty pots on the grates. Hammer the base to awaken the plinth.",
+   "description": "Center the Ritual Cairn on chiseled stone bricks. Add stone bricks on the sides and copper grates at the corners. Set empty pots on the grates. Hammer the base to awaken the plinth.",
    "pillar": "magic",
    "criteria": [
-    "Form the Sacrificial Plinth"
+    "Form the Ritual Cairn"
    ],
    "parent": "exile_frontier:tolling_ring/root",
    "after": [
@@ -33537,7 +33537,7 @@
    "exists": false,
    "hidden": false,
    "title": "The Sculk Tuning Bell",
-   "description": "At the Sacrificial Plinth, bind a Sculk Tuning Bell from 4 echo shards, a sculk shrieker and 2 Bellbronze. Rung at the heart of an ancient city, it calls the Warden up.",
+   "description": "At the Ritual Cairn, bind a Sculk Tuning Bell from 4 echo shards, a sculk shrieker and 2 Bellbronze. Rung at the heart of an ancient city, it calls the Warden up.",
    "pillar": "fight",
    "criteria": [
     "A Sculk Tuning Bell"

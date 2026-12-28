@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-28 · [Ritual Cairn](docs/crafting-stations.md#heartblood-circle) · [#3712](https://github.com/cybersicilian/exilecraft/issues/3712)** · Nightly .8 source requested by Ian. Five courses, 25 rites, amethyst placement and casting, storm rod and captive blood tap. Same registry and save keys. Paired v5 packets required. Targeted javac, offline station, rule and model checks passed. Combined build, migration and play checks pending.
+
 **2026-12-28 · [Seattle](server/README.md#private-simulation-on-the-seattle-server)** · Private DB restored. 12 towns and 52 residents verified. Keep storage.py on updates.
 
 **2026-12-28 · [Boss damage](docs/memory-budget.md#guide-layers-and-damage-overlays-in-8) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Both .8 clients retire idle fallback damage levels and clear on logout. Compact releases CPU pixels after synchronous upload. Java 21 replay passed both profiles and rollback. Mac GL verified 752 sheets per profile. h-d65612 owns repin, build and shader/rejoin checks. No whole-process credit yet.
@@ -148,7 +150,7 @@ Further current-state details: [current state archive](docs/handoff/current-stat
 
 - Human, S, #3715 — On Nightly .6 verify owner, OP, denied guest and live key changes.
 
-- Human, S, #3712 — Check the grimoire at game scale and verify two-player soul ownership, summons and weather.
+- Human, S, #3712 — Check all five grimoire pages, steps, tap, defenses, two-player souls, summons and weather.
 
 - Human, S, #3713 — On Nightly .6 follow Lead, Silver and Dissonance with two players and verify private arrows and one gift per player.
 
@@ -244,7 +246,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 - [#3715](https://github.com/cybersicilian/exilecraft/issues/3715) · Run ApiKeysTest and OpenAiWriterTest, then verify model probes, isolation, rotation and writing on integrated and dedicated hosts. See [host settings](docs/exile-ai.md#server-api-keys).
 
-- [#3712](https://github.com/cybersicilian/exilecraft/issues/3712) · Run HeartbloodAltarGameTest with Frontier and Iron’s. Test v4 on paired client/server, soul binding and rejoin, safe spawning and expiry, vanilla and Weather2 sky, cancellation, chalices and boss tray.
+- [#3712](https://github.com/cybersicilian/exilecraft/issues/3712) · Run HeartbloodAltarGameTest with Frontier and Iron’s. Test v5 on paired client/server, pre-update formed saves, course marks and gaps, amethyst hints/cancel, hit charges and rejoin, walls, mounted donors and cooldowns, soul binding and rejoin, safe spawning and expiry, vanilla and Weather2 sky, cancellation, chalices and boss tray.
 
 - [#3713](https://github.com/cybersicilian/exilecraft/issues/3713) · Run CompassBearingGameTest and paired Survival checks, including full inventory, rejoin and Waymark.
 
@@ -344,6 +346,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - Older decisions: [docs/handoff/decisions-archive.md](docs/handoff/decisions-archive.md).
 ## Deltas
 
+- **2026-12-28 07:52 MST** · codex-mcp-client · `main` `eb9bc05`→`184766d` (5 commits) · `h-0ad2d9` — Nightly .8 Ritual Cairn (#3712) per Ian. Five layers, 25 rites, amethyst guides and direct channeling, storm rod, restrained hostile blood tap and v5 packets. Verified targeted javac, 10 station tests, pure rules and model/Ponder generators. **Next:** #3712. EXILE_GAMETEST_BATCHES=cairn_watch,heartblood_circle with Core. Verify paired clients, pre-update saves, wards and tap in play. Build and publication belong to h-d65612. **Decided:** Preserve legacy station, save keys and four chalices. Upgrade dormant masters on load. Sole release owner h-d65612 holds .8 for this change.
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - **2026-12-28 07:56 MST** · codex-mcp-client · `main` `184766d`→`0e8cd91` (3 commits) · `h-dd0e38` — #3737 .8 borders in 4edb93427. Verified focused Java compile, 2,097,152 fixture edge comparisons, 16 Python tests, Worker and 1300/390/320 px toggles. **Next:** #3750 owner builds Wilderness + Legends, deploys Worker then exporter. Verify real border crossing and transfer after a save. **Decided:** Trace authoritative block edges asynchronously. Refresh ruler changes from the live holdings index and require visible terrain on both sides.
 - **2026-12-28 07:54 MST** · codex-mcp-client · `main` `eb9bc05`→`46facad` (6 commits) · `h-337335` — Seattle private DB live after restart. #3707 **Next:** Preserve storage.py and /var/backups/exile-spacetime/{before,linked}.tar. **Decided:** Unlinked save. Kept all IDs. Paired restore passed.

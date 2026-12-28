@@ -227,8 +227,14 @@ public final class TurretBlockEntity extends BlockEntity implements Moves, Keeps
 
     /** The hostile to shoot first by {@code priority}, or {@code null}. */
     static LivingEntity target(ServerLevel level, Vec3 muzzle, double range, Turrets.Priority priority) {
+        return target(level, muzzle, range, priority, m -> true);
+    }
+
+    /** Apply launcher exclusions before ranking so an ineligible target cannot shield a raid. */
+    public static Mob target(ServerLevel level, Vec3 muzzle, double range, Turrets.Priority priority,
+                             Predicate<Mob> allowed) {
         List<Mob> mobs = level.getEntitiesOfClass(Mob.class, AABB.ofSize(muzzle, range * 2, range * 2, range * 2),
-                m -> m.isAlive() && m instanceof Enemy);
+                m -> m.isAlive() && m instanceof Enemy && allowed.test(m));
         List<Turrets.Candidate> candidates = new ArrayList<>(mobs.size());
         for (Mob m : mobs) {
             Vec3 at = m.getBoundingBox().getCenter();
@@ -246,11 +252,11 @@ public final class TurretBlockEntity extends BlockEntity implements Moves, Keeps
     }
 
     /** An invasion's army, or a vanilla raid's. */
-    static boolean raider(Mob m) {
+    public static boolean raider(Mob m) {
         return m.getPersistentData().hasUUID(INVADER) || m instanceof Raider r && r.hasActiveRaid();
     }
 
-    static boolean inSight(ServerLevel level, Vec3 from, Vec3 to) {
+    public static boolean inSight(ServerLevel level, Vec3 from, Vec3 to) {
         return level.clip(new ClipContext(from, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE,
                 net.minecraft.world.phys.shapes.CollisionContext.empty())).getType() == HitResult.Type.MISS;
     }

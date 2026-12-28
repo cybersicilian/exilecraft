@@ -663,7 +663,7 @@
       "required": false,
       "icon": "exile_frontier:air_lure",
       "title": "The Air Lure",
-      "description": "A sealed-air tank, three titanium alloy sheets and a prometheum ingot at the Sacrificial Plinth. Opened at the Shelf's tether stone, it calls the Selenarch.",
+      "description": "A sealed-air tank, three titanium alloy sheets and a prometheum ingot at the Ritual Cairn. Opened at the Shelf's tether stone, it calls the Selenarch.",
       "criteria": [
         {
           "kind": "have",
@@ -1173,7 +1173,7 @@
       "icon": "exile_frontier:air_lure",
       "title": "An Air Lure",
       "frame": "task",
-      "description": "A sealed-air tank, three titanium alloy sheets and a prometheum ingot at the Sacrificial Plinth. Opened at the Shelf's tether stone, it calls the Selenarch.",
+      "description": "A sealed-air tank, three titanium alloy sheets and a prometheum ingot at the Ritual Cairn. Opened at the Shelf's tether stone, it calls the Selenarch.",
       "criteria": [
         {
           "kind": "advancement",

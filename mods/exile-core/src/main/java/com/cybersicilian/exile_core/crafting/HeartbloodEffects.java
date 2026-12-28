@@ -45,6 +45,10 @@ final class HeartbloodEffects {
                 double spin = a + phase*2*Math.PI;
                 double rad = 1.25-phase;
                 Vec3 at = switch (action) {
+                    case FROST_THORN, GALE_NAIL, BELL_BRAND, FORKED_SKY, RED_BRIAR ->
+                            center.add(rad*Math.cos(spin),phase*(1.5+.5*Math.sin(a)),rad*Math.sin(spin));
+                    case HOLLOW_BELL, RALLY, WHITE_ASH -> center.add(phase*2*Math.cos(a),.2+phase,phase*2*Math.sin(a));
+                    case OWL_EYE, DEEP_PICK -> center.add(Math.cos(spin),phase*1.2,Math.sin(spin)*.45);
                     case WOLF_CALL, IRON_OATH -> center.add(Math.cos(spin)*phase*2,.15+Math.sin(phase*Math.PI),Math.sin(spin)*phase*2);
                     case SOUL_STITCH -> center.add(rad*Math.cos(spin),1.4*phase,rad*Math.sin(spin));
                     case TEMPEST, SUNBREAK, RAIN_SONG -> center.add(Math.cos(a)*rad, (action==Action.RAIN_SONG ? 1-phase : phase)*4,Math.sin(a)*rad);
@@ -69,8 +73,18 @@ final class HeartbloodEffects {
         }
     }
 
-    private static ParticleOptions mote(Action action) {
+    static ParticleOptions mote(Action action) {
         return switch (action) {
+            case FROST_THORN -> ParticleTypes.SNOWFLAKE;
+            case GALE_NAIL -> ParticleTypes.CLOUD;
+            case BELL_BRAND -> ParticleTypes.GLOW;
+            case FORKED_SKY -> ParticleTypes.ELECTRIC_SPARK;
+            case RED_BRIAR -> ParticleTypes.CRIMSON_SPORE;
+            case OWL_EYE -> ParticleTypes.ENCHANT;
+            case DEEP_PICK -> ParticleTypes.WAX_ON;
+            case HOLLOW_BELL -> ParticleTypes.SOUL;
+            case RALLY -> ParticleTypes.TOTEM_OF_UNDYING;
+            case WHITE_ASH -> ParticleTypes.WHITE_ASH;
             case WOLF_CALL -> ParticleTypes.SOUL_FIRE_FLAME;
             case IRON_OATH -> ParticleTypes.WAX_ON;
             case SOUL_STITCH -> ParticleTypes.SOUL;
@@ -103,7 +117,7 @@ final class HeartbloodEffects {
                 level.sendParticles(ParticleTypes.END_ROD,origin.x,origin.y,origin.z,0,Math.cos(a),0,Math.sin(a),.43);
             }
         } else if (action != Action.FEATHERFALL) {
-            Cue.burst(level,action == Action.RIME_BIND || action.weather() ? origin : player.position().add(0,1,0),
+            Cue.burst(level,action.ward() || action.aid() || action == Action.HOLLOW_BELL || action == Action.RIME_BIND || action.weather() ? origin : player.position().add(0,1,0),
                     SoundEvents.AMETHYST_BLOCK_RESONATE,.65f,1.1f,mote(action),24);
         } else {
             Cue.burst(level,origin,SoundEvents.ELYTRA_FLYING,.6f,1.5f,ParticleTypes.GUST,1);

@@ -3,6 +3,8 @@ package com.cybersicilian.exile_core.crafting.client;
 import com.cybersicilian.exile_core.crafting.HeartbloodMessages.Action;
 import com.cybersicilian.exile_core.ui.client.dusk.Dusk;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.resources.ResourceLocation;
 
@@ -25,6 +27,33 @@ final class PlinthArt {
     }
 
     static void emblem(GuiGraphics g,int x,int y,int size,Action action) {
+        var symbol=switch(action) {
+            case FROST_THORN -> Items.SNOWBALL;
+            case GALE_NAIL -> Items.FEATHER;
+            case BELL_BRAND -> Items.BELL;
+            case OWL_EYE -> Items.GOLDEN_CARROT;
+            case DEEP_PICK -> Items.DEEPSLATE_TILES;
+            case FORKED_SKY -> Items.LIGHTNING_ROD;
+            case RED_BRIAR -> Items.SWEET_BERRIES;
+            case HOLLOW_BELL -> Items.ECHO_SHARD;
+            case RALLY -> Items.GOLD_BLOCK;
+            case WHITE_ASH -> Items.WHITE_TULIP;
+            default -> null;
+        };
+        if (symbol!=null) {
+            int radius=size/2;
+            for(int n=0;n<8;n++) {
+                double a=n*Math.PI/4;
+                diamond(g,x+(int)(radius*Math.cos(a)),y+(int)(radius*Math.sin(a)),size/26,opaque(n%2==0 ? Dusk.GILT : ink(action)));
+            }
+            float scale=size/22f;
+            g.pose().pushPose();
+            g.pose().translate(x,y,0);
+            g.pose().scale(scale,scale,1);
+            g.renderItem(new ItemStack(symbol),-8,-8);
+            g.pose().popPose();
+            return;
+        }
         int i=switch(action) {
             case STORM_SIGHT -> 0;
             case FEATHERFALL -> 1;
@@ -52,11 +81,11 @@ final class PlinthArt {
 
     static int ink(Action a) {
         return switch(a) {
-            case WINDSTEP, BLOOM -> 0xB3DE93;
+            case WINDSTEP, BLOOM, OWL_EYE, GALE_NAIL -> 0xB3DE93;
             case SOUL_STITCH, TIDE_LUNG, RAIN_SONG -> 0x83EAD7;
-            case NIGHT_VEIL -> 0xDAAEFF;
-            case CINDER_SKIN, SUNBREAK, IRON_OATH -> 0xFFCB72;
-            case HEART_WARD -> ROSE;
+            case NIGHT_VEIL, HOLLOW_BELL -> 0xDAAEFF;
+            case CINDER_SKIN, SUNBREAK, IRON_OATH, DEEP_PICK, RALLY, BELL_BRAND -> 0xFFCB72;
+            case HEART_WARD, RED_BRIAR -> ROSE;
             default -> 0xB4DAFF;
         };
     }

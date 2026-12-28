@@ -149,6 +149,12 @@ public final class FormedMasterBlockEntity extends BlockEntity implements Formed
         if (!(level instanceof ServerLevel server) || definition.equals(UNFORMED)) return;
         server.getServer().tell(new TickTask(server.getServer().getTickCount(), () -> {
             if (isRemoved() || unforming || knownLayout().isEmpty()) return;
+            // A saved frame can gain a ticking behaviour in a later version. Keep its data and originals.
+            if (!getBlockState().getValue(FormedMasterBlock.TICKING)
+                    && FormBehaviours.of(definition).filter(FormedBehaviour::ticks).isPresent()
+                    && server.hasChunkAt(worldPosition) && server.getBlockEntity(worldPosition)==this)
+                server.setBlock(worldPosition,getBlockState().setValue(FormedMasterBlock.TICKING,true),
+                        Block.UPDATE_CLIENTS);
             MachinePlates.refresh(this);
             boolean relooked = body.relook(this);
             if (body.read(this, true) || relooked) changed();

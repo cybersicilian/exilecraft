@@ -12,6 +12,7 @@ for base defense too."
 | Item storage | Exile Core `storage/StorageBoxBlock` (basket, hide sack, crates) | Items-only boxes; nearby storage reads every `#exile_core:items_only` block within 4 |
 | Munition tags | Create Big Cannons | `big_cannon_projectiles`, `big_cannon_propellant`, `autocannon_cartridges`, `autocannon_rounds`, `autocannon_ammo_containers` |
 | Turrets | Create Guardian Beam Defense (Act 3 and 5), Ars spell turrets (Act 3 and 4) | Beam and spell turrets; neither fires ammunition |
+| [Ritual Cairn](crafting-stations.md#guarding-a-gate) | Storm rod on layer II | One cup per four magic strikes. Fit a blood tap on III or enchant shots on IV and V. |
 | Mounted guns | Create Big Cannons (Act 3) | Aimed and fired by hand, by redstone and by Create kinetics; no targeting of its own |
 
 So two gaps: nothing stores ammunition by kind, and nothing defends a base before Act 3 (the Hollowed Muster, the

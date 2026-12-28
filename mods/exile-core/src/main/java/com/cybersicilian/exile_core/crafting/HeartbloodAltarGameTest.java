@@ -9,6 +9,9 @@ import com.cybersicilian.exile_core.progress.ProgressTabs;
 import com.cybersicilian.exile_core.spellcraft.Spellcraft;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.level.block.Blocks;
+import com.cybersicilian.exile_core.gametest.Arena;
 import com.cybersicilian.exile_core.api.MockPlayers;
 import com.cybersicilian.exile_core.crafting.tier.StationTiers;
 import java.util.List;
@@ -184,6 +187,96 @@ public final class HeartbloodAltarGameTest {
             MockPlayers.leave(player);
             throw failure;
         }
+    }
+
+    @GameTest(template = "empty", templateNamespace = ExileCore.MODID, batch = "cairn_watch", timeoutTicks = 400)
+    public static void fiveCoursesAndFittings(GameTestHelper h) {
+        BlockPos at=new BlockPos(6,7,6);
+        Arena.whenLoaded(h,at.offset(-6,-5,-6),at.offset(6,3,6),()->{
+            Arena.clear(h,at,20);
+            Arena.open(h,at.offset(-5,-5,-5),at.offset(5,2,5));
+            var rules=HeartbloodLayout.rules();
+            h.assertTrue(rules!=null && rules.rites().size()==25,"five pages of five rites");
+            for(int r=2;r<=5;r++) {
+                var layer=rules.layers().get(r-2);
+                for(int x=-r;x<=r;x++) for(int z=-r;z<=r;z++)
+                    h.setBlock(at.offset(x,-r,z),RitualRules.corner(x,z,r) ? layer.corners() : layer.field());
+            }
+            for(int x=-1;x<=1;x++) for(int z=-1;z<=1;z++) {
+                boolean corner=RitualRules.corner(x,z,1);
+                h.setBlock(at.offset(x,-1,z),corner ? Blocks.COPPER_GRATE :
+                        x==0 && z==0 ? Blocks.CHISELED_STONE_BRICKS : Blocks.STONE_BRICKS);
+                if(corner) h.setBlock(at.offset(x,0,z),Blocks.FLOWER_POT);
+            }
+            h.setBlock(at,CraftingRegistry.STATIONS.get(StationKind.HEARTBLOOD_ALTAR).get());
+            h.assertTrue(FormGameTest.strikeAt(h,at.below(),FormGameTest.hammer())==FormService.Outcome.FORMED,"form on the courses");
+            var level=h.getLevel();
+            var pos=h.absolutePos(at);
+            var m=HeartbloodCircle.master(level,pos);
+            h.assertTrue(m!=null && rules.tier(level,pos)==5,"complete cairn");
+            var cart=h.spawn(EntityType.MINECART,at.east(5));
+            var prisoner=h.spawn(EntityType.ZOMBIE,at.east(5));
+            var attacker=h.spawn(EntityType.ZOMBIE,at.north(5));
+            try {
+                prisoner.setNoAi(true);
+                attacker.setNoAi(true);
+                h.assertTrue(prisoner.startRiding(cart,true) && CairnWatch.captive(prisoner)
+                        && !CairnWatch.threat(prisoner) && !CairnWatch.captive(attacker),"captives and attackers are disjoint");
+                float before=prisoner.getHealth(), hp=attacker.getHealth();
+                var bars=at.below().east(3);
+                h.setBlock(bars,Blocks.IRON_BARS);
+                CairnWatch.pulse(m,rules);
+                h.assertTrue(prisoner.getHealth()==before,"iron alone cannot draw");
+                h.assertTrue(m.data().getBoolean("course_5"),"all course marks lit");
+                h.setBlock(bars.below(),Blocks.REDSTONE_BLOCK);
+                for(int i=0;i<4;i++) HeartbloodCircle.fill(m,i,true);
+                CairnWatch.pulse(m,rules);
+                h.assertTrue(prisoner.getHealth()==before,"full cups cannot draw");
+                for(int i=0;i<4;i++) HeartbloodCircle.fill(m,i,false);
+                CairnWatch.pulse(m,rules);
+                h.assertTrue(prisoner.getHealth()==before-2 && HeartbloodCircle.cups(m)==1,"one heart buys one cup");
+                h.setBlock(at.below().west(2),Blocks.LIGHTNING_ROD);
+                h.setBlock(at.below(2),Blocks.AIR);
+                CairnWatch.pulse(m,rules);
+                h.assertTrue(rules.tier(level,pos)==1 && attacker.getHealth()==hp && !m.data().getBoolean("course_5"),
+                        "a gap suspends all higher layers and their marks");
+                h.setBlock(at.below(2),rules.layers().getFirst().field());
+                h.setBlock(at.north(3).above(),Blocks.STONE);
+                h.setBlock(at.north(3),Blocks.STONE);
+                CairnWatch.pulse(m,rules);
+                h.assertTrue(attacker.getHealth()==hp && HeartbloodCircle.cups(m)==1,"no firing through walls");
+                h.setBlock(at.north(3).above(),Blocks.AIR);
+                h.setBlock(at.north(3),Blocks.AIR);
+                CairnWatch.pulse(m,rules);
+                h.assertTrue(attacker.getHealth()<hp && HeartbloodCircle.cups(m)==0 && CairnWatch.shots(m)==3,
+                        "a clear hit opens one cup and banks three strikes");
+                h.assertTrue(prisoner.getHealth()==before-2,"the donor rests and the rod spares it");
+                var frost=rules.rites().stream().filter(r -> r.action()==HeartbloodMessages.Action.FROST_THORN)
+                        .findFirst().orElseThrow().spell(5);
+                CairnWatch.prime(m,frost);
+                attacker.invulnerableTime=0;
+                CairnWatch.pulse(m,rules);
+                h.assertTrue(CairnWatch.shots(m)==15 && attacker.hasEffect(MobEffects.MOVEMENT_SLOWDOWN),
+                        "one enchanted hit from prepaid charges");
+                h.setBlock(at.below().west(2),Blocks.AIR);
+                CairnWatch.pulse(m,rules);
+                h.assertTrue(CairnWatch.shots(m)==15,"lifting the rod pauses the volley");
+            } finally {
+                prisoner.discard();
+                cart.discard();
+                attacker.discard();
+                h.setBlock(at.below(),Blocks.AIR);
+                for(int r=1;r<=5;r++) for(int x=-r;x<=r;x++) for(int z=-r;z<=r;z++)
+                    h.setBlock(at.offset(x,-r,z),Blocks.AIR);
+                for(int x=-1;x<=1;x++) for(int z=-1;z<=1;z++) h.setBlock(at.offset(x,0,z),Blocks.AIR);
+                h.setBlock(at.below().west(2),Blocks.AIR);
+                h.setBlock(at.below().east(3),Blocks.AIR);
+                h.setBlock(at.below(2).east(3),Blocks.AIR);
+                h.setBlock(at.north(3).above(),Blocks.AIR);
+                h.setBlock(at.north(3),Blocks.AIR);
+            }
+            h.succeed();
+        });
     }
 
     private static void checkBinding(GameTestHelper h, com.cybersicilian.exile_core.multiblock.form.FormedMachine master,

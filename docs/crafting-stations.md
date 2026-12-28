@@ -148,7 +148,7 @@ yet: a wand's deck laid along the tray (#1518). Tested by `crafting/ArcanaStudyG
 | 3 | Bench at a scribe's desk | 5 | Arcana 45 | 9 | Superior | an inscription table, scroll forge or scribe's table (by tag), the workroom | The same block |
 | 4 | Observatory (multiblock) | 7 | Arcana 70 | 12 | Masterwork | the formed observatory against the bench (#2303), a ritual brazier (the ritual circle), the open sky over the bench (glass counts), the workroom | Workings at night or under a moon phase (`exile/sky_workings`) |
 
-### Sacrificial Plinth (Act 1)
+### Ritual Cairn (Act 1)
 
 On the inlaid stump, set red dye between two copper ingots above an amethyst shard surrounded on the sides
 and below by five stone bricks. The altar trains Arcana. Use its side to see recipe cards. Each of the six
@@ -162,9 +162,9 @@ needs a five-wide engineering grid, and Create's pressed, mixed and mechanical s
 
 <a id="heartblood-circle"></a>
 
-#### Forming the plinth
+#### Forming the cairn
 
-Touch the front basin for a live plan. Build the plinth one block below the altar. The gilt diamonds mark
+Touch the front basin for a live plan. Build the cairn one block below the altar. The gilt diamonds mark
 the blocks already in place. The center block sits directly beneath the altar.
 
 | Left | Center | Right |
@@ -174,7 +174,7 @@ the blocks already in place. The center block sits directly beneath the altar.
 | Copper grate | Stone bricks | Copper grate |
 
 Put an **empty flower pot over each copper grate**, then strike a base block with a forming hammer.
-The four pots become chalices when the plinth forms. An older nine-block plinth must be
+The four pots become chalices when the cairn forms. An older nine-block cairn must be
 dismantled and re-formed with the pots. Breaking a base block leaves the altar and its wells in place
 but empties the chalices. The side still works boss recipes on the free-standing altar.
 
@@ -205,19 +205,34 @@ I ink sac and G gold ingot, N bone, W wheat, T iron ingot and R redstone dust. T
 | 3 | Heart Ward | blood | GFG / CAC | 4 | 2 × congealed blood | 44 over 6s |
 | 3 | Iron Oath | evocation | TFT / TNT | 4 | 2 × iron ingot | 48 over 6s |
 | 3 | Tempest | lightning | CRC / FAF | 4 | 2 × gold ingot | 46 over 6s |
+| 4 | Frost Thorn | ice | SFS / TAT | 4 | 3 × snowball | 48 over 7s |
+| 4 | Gale Nail | evocation | FCF / TAT | 4 | 3 × feather | 48 over 7s |
+| 4 | Bell Brand | lightning | GCG / FRF | 4 | 3 × gold ingot | 52 over 7s |
+| 4 | Owl Eye | nature | IFI / NAN | 4 | 3 × golden carrot | 46 over 7s |
+| 4 | Deep Pick | evocation | TAT / CFC | 4 | 3 × iron ingot | 50 over 7s |
+| 5 | Forked Sky | lightning | RCR / AFA | 4 | 4 × amethyst shard | 64 over 8s |
+| 5 | Red Briar | blood | NBN / GFG | 4 | 4 × congealed blood | 68 over 8s |
+| 5 | Hollow Bell | eldritch | INI / FTF | 4 | 4 × echo shard | 60 over 8s |
+| 5 | Rally | holy | GTG / DFD | 4 | 4 × gold ingot | 64 over 8s |
+| 5 | White Ash | holy | DBD / AFA | 4 | 4 × honeycomb | 56 over 8s |
 
-Stay nearby while channeling. You can close the panel to watch the release. A successful rite spends
+Touch the basin with an **amethyst shard** to sound the pattern without opening the book.
+The shard stays in your hand. Touch again to cancel. Use the book for Soul Stitch so you can
+hold the gear you want to bind. Stay nearby while channeling. You can close the panel to watch the release. A successful rite spends
 the listed blood and offhand sacrifice and awards a school mark. No rite takes a focus. If you cancel,
 lose the pattern, offering or tier, or find no new targets, the draw returns up to your normal cap.
 Storm Sight reveals nearby foes and Rime Bind slows them. Windstep accelerates movement, Featherfall
 slows descent, Tide Lung gives water breathing, Bloom regenerates health, Cinder Skin resists fire,
-Night Veil grants invisibility and Heart Ward adds four temporary hearts.
+Night Veil grants invisibility and Heart Ward adds four temporary hearts. Owl Eye grants four
+minutes of night vision and Deep Pick gives three minutes of Haste. Hollow Bell weakens hostiles
+within 24 blocks for 45 seconds. Rally gives players within 16 blocks 90 seconds of Resistance.
+White Ash lifts poison, wither, weakness and blindness in that same circle.
 
-**Summoning.** Moon Hound calls a wolf for 90/120/150 seconds. Iron Oath calls a golem for
+**Summoning.** Moon Hound calls a wolf for 90/120/150/180/210 seconds. Iron Oath calls a golem for
 120 seconds. Leave clear ground two to four blocks from the center. The companion follows and
 fights alongside you, then dissipates without loot. One call per caster until its term expires.
 
-**Soul Stitch.** Slay a hostile on the dais. The plinth remembers one soul for five minutes, even
+**Soul Stitch.** Slay a hostile on the dais. The cairn remembers one soul for five minutes, even
 with full chalices. Only the slayer can bind or replace it. Bosses and servants leave no soul.
 Hold one unbound, damageable item in your main hand and an amethyst shard in your offhand.
 Channel the rite without switching gear. Each subsequent kill of that species mends 12 durability
@@ -228,14 +243,58 @@ clear weather, Rain Song to bring rain or snow, or Tempest to call thunder. Weat
 must be enabled. The book shows whether the change is local or Overworld-wide. A shared one-minute
 cooldown keeps competing rites from reversing each other. Unchanged weather costs nothing.
 
-**Layers.** Build solid squares centered on the altar, one block down per tier. Add 21 polished
-deepslate and four gold block corners directly beneath the 3×3. Below that, add 45 blackstone and
-four obsidian corners. The Layers panel counts both courses. A missing block drops the bonus to the
-last complete course. No further hammer strike is required.
+#### Layers and ledges
+
+Center each solid square one block beneath the last. Leave each rim exposed. The Layers page
+counts every course. Each complete layer lights another pair of ivory marks along the channels. Touch a base stone with an **amethyst shard** to see the nearest four
+missing stones and the fittings on that side. No further hammer strike is needed.
+
+| Layer | Footprint | Fill | Four corners | New use |
+| --- | --- | --- | --- | --- |
+| I | 3×3 | Chiseled center and four stone bricks | Copper grates | Wells and chalices |
+| II | 5×5 | 21 polished deepslate | Gold blocks | Storm rod |
+| III | 7×7 | 45 blackstone | Obsidian | Blood tap |
+| IV | 9×9 | 77 deepslate tiles | Amethyst blocks | Frost, wind and marking bolts |
+| V | 11×11 | 117 polished blackstone bricks | Crying obsidian | Chain lightning, healing and group rites |
+
+A missing stone leaves only the continuous layers above it in use. Restore it to wake deeper
+layers. Look at a base stone for the blood dial. Crouch while looking for the shot count and
+tap timer. Both fittings rest while someone channels.
+
+#### Guarding a gate
+
+Stand a **lightning rod** at the middle of any exposed edge of II, two blocks out from the
+center. Leave the space above the basin clear. Sparks run from the tip to the basin, then to a
+visible foe. The rod favors raiders, fires once a second and deals six magic damage. Its reach is
+12 blocks at II, then 14, 16 and 18. A cup pays for four successful hits. Misses and quiet nights
+cost nothing. Remove the rod to save blood for a rite. Extra rods give no extra shots.
+
+A rod rite spends four cups up front for **16 enchanted hits**. Finish one before starting
+another. Taking the rod down or losing the required layer pauses the remaining charges.
+
+| Rite | What the strike does |
+| --- | --- |
+| Frost Thorn | Slows the target for five seconds. |
+| Gale Nail | Throws the target away from the basin. |
+| Bell Brand | Seeks fliers first and outlines the target for 12 seconds. |
+| Forked Sky | Arcs to a second visible foe within six blocks for four magic damage. |
+| Red Briar | Restores one heart to the nearest wounded player within eight blocks. |
+
+#### Drawing from a captive
+
+At the middle of any exposed edge of III, three blocks out, set a **redstone block** and
+stand **iron bars** on top. Bring a hostile in a boat or ordinary minecart within five blocks
+of the bars and keep a clear line to the top. A crimson trail follows the draw into a chalice.
+Each draw trades one heart for one cup and leaves at least one heart. Both the tap and the
+donor rest for 30 seconds. Full chalices stop the draw. Remove either fitting to stop it by hand.
+
+The rod spares passengers and leashed mobs. The tap skips active raiders. Neither takes players,
+livestock, tame companions, servants or bosses. A captive gives blood only. Soul Stitch still
+requires a player kill on the dais.
 
 Edit the pattern, power, costs, sacrifices and layer materials in
-`exile/multiblocks/heartblood_circle.json`. Update the English construction guide if changing materials.
-The server logic lives in `crafting/HeartbloodCircle`, `HeartbloodLayout` and `RitualRules`.
+`exile/multiblocks/heartblood_circle.json`. The book reads course materials from the server.
+The server logic lives in `crafting/HeartbloodCircle`, `HeartbloodLayout`, `CairnWatch` and `RitualRules`.
 Regenerate the hearth tiles with `python3 tools/multiblocks/heartblood.py` and the body with
 `python3 tools/multiblocks/formed_models.py`.
 

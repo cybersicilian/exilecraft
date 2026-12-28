@@ -20,7 +20,7 @@ buildings add to what players can use.
 | Act | Minimum | Formed families | New hand-fed machines |
 | --- | ---: | ---: | --- |
 | 0 | 2 | 2 | Gravel Riddle |
-| 1 | 3 | 4 | [Sacrificial Plinth](crafting-stations.md#heartblood-circle) |
+| 1 | 3 | 4 | [Ritual Cairn](crafting-stations.md#heartblood-circle) |
 | 2 | 3 | 3 | — |
 | 3 | 4 | 4 | Pulp Beater, Glazing Lehr |
 | 4 | 4 | 5 | — |
@@ -36,9 +36,9 @@ log on a row of three cobblestones. Strike with any forming hammer. Use three gr
 formed riddle for one flint. Open the journal to see the layout.
 Open a control plate with an empty hand to see the cost, result and recovery gauge.
 
-The Sacrificial Plinth keeps the placed altar above its nine-block base. Four empty pots become
-chalices for blood storage. The plinth reads the six wells, channels Resonance and gains power over
-complete 5×5 and 7×7 foundations. Touch the basin for patterns and a live plan.
+The Ritual Cairn keeps the placed altar above its nine-block base. Four empty pots become
+chalices for blood storage. The cairn reads the six wells, channels Resonance and gains power over
+complete 5×5, 7×7, 9×9 and 11×11 foundations. Touch the basin for patterns and a live plan.
 
 Each single-operation hand-fed frame has one `form.process` in its multiblock JSON. Use its `input` with
 at least `cost` in the main hand. A stroke pays out `count` of `output` or grants `effect`

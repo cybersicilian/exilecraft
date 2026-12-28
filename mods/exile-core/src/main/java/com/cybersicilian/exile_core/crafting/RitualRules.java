@@ -26,8 +26,8 @@ final class RitualRules {
         }
         boolean matches(List<T> actual) { return wells.equals(actual); }
         Power power(int tier) {
-            if (tier < 1 || tier > 3) throw new IllegalArgumentException("Invalid tier");
-            return new Power(base.seconds + (tier - 1) * extraSeconds, base.radius + (tier - 1) * extraRadius,
+            if (tier < 1 || tier > 5) throw new IllegalArgumentException("Invalid tier");
+            return new Power(base.seconds + (tier - 1) * extraSeconds, Math.min(48, base.radius + (tier - 1) * extraRadius),
                     base.resonance, base.ticks);
         }
     }
@@ -36,8 +36,22 @@ final class RitualRules {
         return Math.abs(x) == radius && Math.abs(z) == radius;
     }
 
-    static int tier(int first, int second) {
-        return first < 25 ? 1 : second < 49 ? 2 : 3;
+    static int area(int tier) {
+        int width = 2 * tier + 1;
+        return width * width;
+    }
+
+    static int tier(List<Integer> courses) {
+        int tier = 1;
+        for (int placed : courses) {
+            if (placed != area(tier + 1)) break;
+            tier++;
+        }
+        return tier;
+    }
+
+    static boolean canDraw(float health, long now, long nextDraw) {
+        return health >= 4 && now >= nextDraw;
     }
 
     /** Drain in stable corner order. An insufficient balance can never produce a partial debit. */

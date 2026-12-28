@@ -7,6 +7,7 @@ import com.cybersicilian.exile_core.crafting.HeartbloodMessages.Panel;
 import com.cybersicilian.exile_core.crafting.HeartbloodMessages.Spell;
 import com.cybersicilian.exile_core.crafting.HeartbloodMessages.State;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Tell;
 import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
 import com.cybersicilian.exile_core.multiblock.form.FormedMasterBlockEntity;
@@ -44,7 +45,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
-/** The controller persists only the filled cups. Incomplete channels return their draw to the caster’s bar. */
+/** The controller saves blood, soul and rod charges. Incomplete channels return their draw to the caster’s bar. */
 public final class HeartbloodCircle implements FormedBehaviour {
     static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "heartblood_circle");
     public static final String KEY = "exile_core.heartblood.";
@@ -106,6 +107,18 @@ public final class HeartbloodCircle implements FormedBehaviour {
         m.changed();
     }
 
+    @Override public boolean ticks() { return true; }
+
+    @Override public void serverTick(FormedMachine m) {
+        if (!CairnWatch.due(m) || channels.values().stream().anyMatch(c -> c.master == m)) return;
+        var rules = HeartbloodLayout.rules();
+        if (rules != null && master(m.level(),m.controllerPos().above()) == m) CairnWatch.pulse(m,rules);
+    }
+
+    @Override public Tell tell(FormedMachine m, String part) {
+        return CairnWatch.reading(m,part);
+    }
+
     private static void collect(ServerPlayer sp, FormedMachine m, int i) {
         fill(m, i, true);
         Cue.burst(sp.serverLevel(), Vec3.atCenterOf(cupPos(m,i)).add(0,.25,0), SoundEvents.BOTTLE_FILL,
@@ -121,6 +134,11 @@ public final class HeartbloodCircle implements FormedBehaviour {
         BlockPos pos = machine.controllerPos().above();
         if (master(sp.level(),pos) != machine || !reachable(sp,pos)) return ItemInteractionResult.FAIL;
         if (!part.equals("chalice")) {
+            if (stack.is(Items.AMETHYST_SHARD)) {
+                var rules=HeartbloodLayout.rules();
+                if (rules!=null) CairnWatch.guide(sp,machine,rules,hit.getBlockPos());
+                return ItemInteractionResult.SUCCESS;
+            }
             if (!stack.isEmpty()) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
             open(sp,pos);
             return ItemInteractionResult.SUCCESS;
@@ -165,6 +183,20 @@ public final class HeartbloodCircle implements FormedBehaviour {
         if (!reachable(p,pos)) return;
         var rules = HeartbloodLayout.rules();
         var m = master(p.level(),pos);
+        if (m != null && rules != null && held.is(Items.AMETHYST_SHARD)) {
+            var existing = channels.get(p.getUUID());
+            if (existing != null && existing.master == m) {
+                interrupt(p);
+                Cue.no(p,pos,Why.TURNED);
+                return;
+            }
+            Action pattern = rules.identify(p.level().getBlockEntity(pos));
+            if (pattern != Action.NONE) {
+                panel(p,pos,false,pattern,null);
+                if (!channeling(p) || channels.get(p.getUUID()).master != m) open(p,pos);
+                return;
+            }
+        }
         if (m == null || rules == null || !rules.sacrifices().contains(held.getItem())) { open(p,pos); return; }
         int i = RitualRules.firstCup(cups(m),false);
         if (i < 0) { Cue.no(p,pos,Why.FULL); return; }
@@ -214,7 +246,10 @@ public final class HeartbloodCircle implements FormedBehaviour {
         if (match == Action.NONE) return State.PATTERN;
         if (!p.isCreative() && Acts.of(p) < spell.school().openAct()) return State.LOCKED;
         if (tier < spell.tier()) return State.TIER;
-        if (match.worldly()) {
+        if (match.ward()) {
+            if (CairnWatch.rod(m) == null) return State.ROD;
+            if (CairnWatch.ward(m) != Action.NONE) return State.PRIMED;
+        } else if (match.worldly()) {
             var check=PlinthRites.ready(p,m,match);
             if (check!=State.READY) return check;
         } else if (spell.radius() == 0 && p.hasEffect(effect(match))) return State.ACTIVE;
@@ -261,7 +296,8 @@ public final class HeartbloodCircle implements FormedBehaviour {
         }
         int mana = p.isCreative() ? 1000 : (int)Spellcraft.body().mana(p);
         ToClient.send(p,new Panel(pos,open,rites,p.isCreative() ? 10 : Acts.of(p),result == null ? state : result,match,
-                tier,cups(m),mana,own ? (int)(now-mine.start) : 0,courses.pots(),courses.lower(),courses.bottom(),
+                tier,cups(m),mana,own ? (int)(now-mine.start) : 0,courses.pots(),courses.rows(),
+                m!=null && CairnWatch.rod(m)!=null,m!=null && CairnWatch.tap(m)!=null,CairnWatch.ward(m),CairnWatch.shots(m),
                 PlinthRites.soul(m,p),com.cybersicilian.exile_core.world.weather.Sky.source(p.level()).local()));
     }
 
@@ -297,7 +333,7 @@ public final class HeartbloodCircle implements FormedBehaviour {
                 && (c.binding==null || c.binding.unchanged(c.master,p))
                 && c.rules.identify(c.tray) == c.action && age >= 0 && age <= c.spell.ticks()+1;
         if (sound && (age%5 == 0 || finish)) {
-            sound = c.rules.survey(p.level(),pos,true).tier() == c.tier
+            sound = c.rules.tier(p.level(),pos) == c.tier
                     && ready(p,c.master,c.action,c.spell,c.tier,c.draw.paid) == State.READY;
         }
         if (sound) sound = c.draw.advance(p,c.spell,age);
@@ -315,6 +351,9 @@ public final class HeartbloodCircle implements FormedBehaviour {
 
     private static net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect> effect(Action rite) {
         return switch (rite) {
+            case OWL_EYE -> MobEffects.NIGHT_VISION;
+            case DEEP_PICK -> MobEffects.DIG_SPEED;
+            case HOLLOW_BELL -> MobEffects.WEAKNESS;
             case STORM_SIGHT -> MobEffects.GLOWING;
             case FEATHERFALL -> MobEffects.SLOW_FALLING;
             case WINDSTEP -> MobEffects.MOVEMENT_SPEED;
@@ -338,7 +377,11 @@ public final class HeartbloodCircle implements FormedBehaviour {
         int before = cups(c.master);
         int after = RitualRules.remaining(before,c.spell.blood());
         if (after < 0) return State.BROKEN;
-        if (c.action.worldly()) {
+        if (c.action.ward()) {
+            CairnWatch.prime(c.master,c.spell);
+        } else if (c.action.aid()) {
+            if (!CairnWatch.aid(p.serverLevel(),pos,c.spell)) return State.QUIET;
+        } else if (c.action.worldly()) {
             State result=PlinthRites.release(p,c.master,c.spell,c.binding);
             if (result!=State.DONE) return result;
         } else if (c.spell.radius() > 0) {
