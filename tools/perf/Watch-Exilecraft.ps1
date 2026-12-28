@@ -203,6 +203,11 @@ function Watch-Client {
         if ($client.HasExited) { break }
         $row = [pscustomobject]@{
             Session=$session
+            # Match an opt-in JFR interval without recording the command line or account.
+            UnixMillis=[DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()
+            GamePid=$client.Id
+            WorkingSetBytes=$client.WorkingSet64
+            PeakWorkingSetBytes=$client.PeakWorkingSet64
             BuildSHA256=$build.Build
             ElapsedSeconds=$clock.Elapsed.TotalSeconds.ToString('F3', [cultureinfo]::InvariantCulture)
             Phase=$state.Phase
@@ -235,6 +240,7 @@ function Watch-Client {
     # Never turn an exit into a fake sample of zero (or stale) memory.
     if (Test-Path -LiteralPath $file) {
         $row.ElapsedSeconds = $clock.Elapsed.TotalSeconds.ToString('F3', [cultureinfo]::InvariantCulture)
+        $row.UnixMillis = [DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()
         $row.Phase = 'end'
         $row.PublicServer = $state.Public
         $row.Attempts = $state.Attempts
@@ -244,7 +250,7 @@ function Watch-Client {
         $row.ObservedHeapMiB = $state.Heap
         $row.ObservedProcessors = $state.JavaThreads
         $row.InitialPixels = $state.Pixels
-        foreach ($field in 'AvailableMiB','SystemCommitMiB','SystemCommitLimitMiB','PagesInputPerSec',
+        foreach ($field in 'WorkingSetBytes','PeakWorkingSetBytes','AvailableMiB','SystemCommitMiB','SystemCommitLimitMiB','PagesInputPerSec',
                 'WorkingSetMiB','PeakWorkingSetMiB','PrivateCommitMiB','GpuDedicatedMiB','GpuSharedMiB') {
             $row.$field = $null
         }

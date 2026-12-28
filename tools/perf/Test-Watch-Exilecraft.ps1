@@ -139,6 +139,9 @@ try {
         $row = $rows[0]
         Assert-Test ($rows.Count -eq 2 -and $row.Session -ceq $rows[1].Session) 'one session and one closing marker'
         Assert-Test ($rows[1].Phase -eq 'end' -and !$rows[1].WorkingSetMiB) 'no fake sample on exit'
+        Assert-Test ($row.GamePid -eq '12345' -and [long]$row.UnixMillis -gt 0) 'frame recording alignment'
+        Assert-Test ([long]$row.WorkingSetBytes -eq 4GB -and [long]$row.PeakWorkingSetBytes -eq 5GB) 'exact working set bytes'
+        Assert-Test (!$rows[1].WorkingSetBytes -and !$rows[1].PeakWorkingSetBytes) 'no byte sample on exit'
         Assert-Test ($row.ErrorSeen -eq 'False' -and $rows[1].ErrorSeen -eq 'True') 'late packet error'
         Assert-Test ($row.CompactRequested -eq 'True' -and $row.CompactObserved -eq 'True' -and $row.HeapLimitMiB -eq 4096) 'requested and observed mode'
         Assert-Test ($row.ObservedHeapMiB -eq 4096 -and $row.ObservedProcessors -eq 4 -and $row.InitialPixels -eq 1639680) 'numeric runtime evidence'

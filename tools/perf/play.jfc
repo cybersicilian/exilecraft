@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration version="2.0" label="Exilecraft play" description="Opt-in frames, memory and pauses, without user commands, paths, screenshots or allocation stacks" provider="Exilecraft">
+  <event name="exilecraft.ClientFrame"><setting name="enabled">true</setting><setting name="stackTrace">false</setting></event>
+  <event name="exilecraft.ClientState"><setting name="enabled">true</setting><setting name="stackTrace">false</setting></event>
+  <event name="jdk.GarbageCollection"><setting name="enabled">true</setting><setting name="threshold">0 ms</setting></event>
+  <event name="jdk.GCPhasePause"><setting name="enabled">true</setting><setting name="threshold">0 ms</setting></event>
+  <event name="jdk.GCHeapSummary"><setting name="enabled">true</setting></event>
+  <event name="jdk.MetaspaceSummary"><setting name="enabled">true</setting></event>
+  <event name="jdk.DirectBufferStatistics"><setting name="enabled">true</setting><setting name="period">2 s</setting></event>
+  <event name="jdk.CodeCacheStatistics"><setting name="enabled">true</setting><setting name="period">5 s</setting></event>
+  <event name="jdk.GCConfiguration"><setting name="enabled">true</setting><setting name="period">everyChunk</setting></event>
+  <event name="jdk.ClassLoadingStatistics"><setting name="enabled">true</setting><setting name="period">2 s</setting></event>
+  <event name="jdk.DataLoss"><setting name="enabled">true</setting></event>
+  <event name="jdk.SystemGC"><setting name="enabled">true</setting><setting name="threshold">0 ms</setting><setting name="stackTrace">false</setting></event>
+  <event name="jdk.NativeMemoryUsage"><setting name="enabled">true</setting><setting name="period">2 s</setting></event>
+  <event name="jdk.NativeMemoryUsageTotal"><setting name="enabled">true</setting><setting name="period">2 s</setting></event>
+</configuration>

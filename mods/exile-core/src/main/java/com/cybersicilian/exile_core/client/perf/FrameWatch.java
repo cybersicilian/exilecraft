@@ -31,6 +31,8 @@ public final class FrameWatch {
     private FrameWatch() {}
 
     public static void init() {
+        // The benchmark is opt-in and should also tolerate a stripped runtime.
+        if (ModuleLayer.boot().findModule("jdk.jfr").isPresent()) ClientFrameTrace.init();
         NeoForge.EVENT_BUS.addListener((RenderFrameEvent.Pre e) -> {
             if (render == null) start(Thread.currentThread());
             frameAt = System.nanoTime();
