@@ -38,6 +38,7 @@ public final class ExileCore {
 
     public ExileCore(IEventBus modBus, ModContainer container) {
         ExileAttachments.TYPES.register(modBus);
+        com.cybersicilian.exile_core.net.TrialInbox.init(modBus);
         com.cybersicilian.exile_core.world.update.WorldUpdates.init(modBus);
         com.cybersicilian.exile_core.lore.LoreBooks.init(modBus);
         com.cybersicilian.exile_core.tongue.Hearing.init(modBus);   // Linguistics: who understands whom (docs/languages.md)

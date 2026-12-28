@@ -17,6 +17,17 @@ final class CheckPlayReports {
             jar.closeEntry();
         }
         assert PlayReports.supported(item);
+        try { PlayReports.armTrial(item); throw new AssertionError("legacy client"); }
+        catch (java.io.IOException expected) { }
+        try (var jar = new ZipOutputStream(Files.newOutputStream(mods.resolve("exile_core.jar")))) {
+            jar.putNextEntry(new ZipEntry(PlayRequest.TRIAL_MARKER));
+            jar.closeEntry();
+        }
+        PlayReports.armTrial(item);
+        var trial = PlayRequest.folder(game).resolve(".record-next-game");
+        assert Files.readString(trial).equals(item.hash()+":windows-v1");
+        PlayReports.clear(game);
+        assert !Files.exists(trial);
         Files.writeString(dir.resolve(Instances.RECEIPT), "{\"sha256\":\""+item.hash()+"\"}");
         var plan = new ClientFeatures.Plan(MemoryMode.COMPACT, Optimization.Machine.detect(), Optimization.Options.AUTO);
         var data = plan.manifest(new HeapLimit(MemoryMode.COMPACT,0),true,game);

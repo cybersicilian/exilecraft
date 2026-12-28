@@ -6,6 +6,25 @@ Join the multiplayer server and play normally with the game in front. If possibl
 
 The recording stays in the instance’s `.minecraft/Exilecraft Reports` folder. Delete it whenever you want. It is separate from automatic error reporting. It excludes account details, chat, raw logs, file paths, server addresses, coordinates and save names. Recording stops at game exit, 30 minutes or 12 MiB before compression. Collection begins when Exile Core initializes. A failure before then can leave no file. In that case, tell the tester which screen you reached.
 
+## Windows playtest invitation
+
+The separate Windows playtest launcher has a **Play & share** button. Tell each tester about the requirement before sharing the invitation. The regular launcher and **Diagnostics → Record & play** keep their existing behavior. The invitation applies to anyone using that test executable. Never use the regular Windows download for this trial.
+
+The notice for testers is below.
+
+> This Windows playtest shares performance measurements with Exilecraft server admins. Open the playtest launcher and select Play & share. If Minecraft Launcher opens, start the selected installation within 15 minutes. Join the usual Exilecraft server. You can play normally and reconnect. You don’t need to send us a file.
+>
+> For up to 30 minutes from game initialization, the game measures memory, system paging, GPU usage, frame times, garbage collection and cache activity. It sends numbers and a build identifier only while connected to our server. The server knows your signed-in player and keeps measurements in its logs. No chat, files, raw logs or stack traces are sent. Use /stopperf to end sharing for this launch or use the regular launcher for ordinary play.
+
+### Checking the results
+
+Run `/perfwatch` in the dedicated server console or as a level 4 operator. Only the caller sees the response. It includes the latest sample per tester, its age, accumulated layer, spare and mesh bytes, received readings and sequence gaps. Up to 16 recent testers are shown for an hour after the last update or until server shutdown. Online players are identified by their server account. Offline entries show the trial ID. The server logs numeric lines beginning with `Windows playtest trial=` for historical review under the normal server log retention policy. Keep them private.
+
+* The game takes a Windows sample about every five seconds. A trial ID lasts one launch. The visit number changes on reconnect. Peak bytes cover the lifetime of the game process, including loading. Other memory readings are snapshots. Dedicated and shared GPU values stay separate. Page-ins are system-wide.
+* Each report gives the worst p99 from completed focused, living frame windows during that interval. Pressure 0–3 is the highest [adaptive level](compact-pacing.md#adaptive-memory-controller) observed, from normal to critical. GC milliseconds and action counts are interval totals. Layer closures, spare deletions and mesh compression are separate logical byte counters. Check actual working set and paging before claiming a saving. A minus one or question mark means unavailable. Missing pressure data can mean Frame pacing is disabled.
+* The game sends only over the encrypted, negotiated Exilecraft multiplayer connection on the two official hostnames. A local world or another server ends the trial. There is no upload on exit, offline queue or retrospective delivery of samples from other worlds. No connection means no server report. The newest pending sample replaces older ones if the client stalls. The next received sequence exposes gaps. Client reports are diagnostic evidence, never a basis for gameplay decisions.
+* Verify the [separate download](../launcher/delivery/README.md#windows-playtest-invitation) after the paired build. Check the Play notice, a signed-in Windows visit, reconnect, /stopperf, a normal launch and a local recording. Confirm the operator sees advancing samples only in the test case. Check that ordinary players cannot run /perfwatch.
+
 ## Reviewing the file
 
 Run `python3 -B tools/perf/read_capture.py FILE.jsonl.gz` on the returned file. The reader also accepts earlier plain JSONL. The game flushes the gzip stream after each sample. If a crash interrupts compression, the reader recovers complete lines and flags the recording as partial. A checksum mismatch is an error. A missing end marker means partial data. A shutdown marker only means the JVM ran its shutdown hook. It does not confirm a successful disconnect.

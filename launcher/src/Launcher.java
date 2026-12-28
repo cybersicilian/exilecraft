@@ -97,7 +97,18 @@ public final class Launcher {
         targets.getAccessibleContext().setAccessibleName("Launcher");
         builds.getAccessibleContext().setAccessibleName("Installed versions");
         carry.setOpaque(false);
-        panel.add(band(caption,row(channels,pick,check,update,play)),BorderLayout.NORTH);
+        var actions = band(caption,row(channels,pick,check,update,play));
+        if (PlayReports.TRIAL) {
+            var notice = new JPanel(new BorderLayout(0,5));
+            notice.setOpaque(false);
+            notice.add(actions, BorderLayout.CENTER);
+            var disclosure = new JPanel(new GridLayout(2,1));
+            disclosure.setOpaque(false);
+            disclosure.add(label("Windows playtest · Share game memory, paging, GPU, frames and cache activity with Exilecraft admins.", SMALL,GOLD));
+            disclosure.add(label("Only while connected, up to 30 minutes. No chat or raw logs. Use /stopperf to stop or open the regular launcher.", SMALL,TEXT));
+            notice.add(disclosure, BorderLayout.SOUTH);
+            panel.add(notice,BorderLayout.NORTH);
+        } else panel.add(actions,BorderLayout.NORTH);
         var selection = new JPanel(new BorderLayout(22,0));
         selection.setOpaque(false);
         selection.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createMatteBorder(1,0,1,0,DIM),
@@ -392,7 +403,7 @@ public final class Launcher {
         carry.setVisible(origin() != null);
         old.setToolTipText("Select a game folder to copy saves and settings from on install.");
         update.setEnabled(target() != null && release != null && !installed);
-        play.setText(pending != null ? "Keep open" : archived ? "↓ Restore" : target() != null && target().prism() ? "▶ Play" : "Open Minecraft");
+        play.setText(pending != null ? "Keep open" : archived ? "↓ Restore" : PlayReports.TRIAL ? "▶ Play & share" : target() != null && target().prism() ? "▶ Play" : "Open Minecraft");
         play.setEnabled(selected() != null);
         play.setToolTipText(pending == null ? null : "Exilecraft will close once the game starts. Click to keep it open.");
         folder.setEnabled(selected() != null);
@@ -477,8 +488,11 @@ public final class Launcher {
                     if (!PlayReports.supported(item)) throw new IOException("Update the game before recording.");
                     PlayRequest.arm(item.game(), item.hash(), PlayReports.flags(item, result));
                     PlayReports.open(item.game());
-                } else PlayReports.clear(item.game());
-                Process process = new ProcessBuilder(target.command(item.id())).redirectOutput(ProcessBuilder.Redirect.DISCARD)
+                } else if (PlayReports.TRIAL) PlayReports.armTrial(item);
+                else PlayReports.clear(item.game());
+                var builder = new ProcessBuilder(target.command(item.id()));
+                builder.environment().remove("EXILECRAFT_PLAYTEST");
+                Process process = builder.redirectOutput(ProcessBuilder.Redirect.DISCARD)
                         .redirectError(ProcessBuilder.Redirect.DISCARD).start();
                 if (process.waitFor(2, java.util.concurrent.TimeUnit.SECONDS) && process.exitValue() != 0)
                     throw new IOException("Could not open launcher. Start it manually and select " + item.title());
@@ -487,7 +501,7 @@ public final class Launcher {
                 return new Opened(result.notice.isEmpty() ? next : result.notice + " · " + next,start);
             } catch (Exception failure) {
                 if (start != null) start.close();
-                if (record) PlayReports.clear(item.game());
+                if (record || PlayReports.TRIAL) PlayReports.clear(item.game());
                 throw failure;
             }
         }, opened -> {

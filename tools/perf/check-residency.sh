@@ -17,7 +17,7 @@ trap 'rm -rf -- "$out"' EXIT
 export PYTHONPATH="$PWD/tools/perf"
 python3 -B tools/perf/residency.py "$game" "$build" > "$out/args"
 javac -J-XX:ActiveProcessorCount=1 -J-Xmx192m -proc:none --release 21 -sourcepath '' -cp "$cp" -d "$out" \
-    "$core"/{CompactPacing,FrameWatch,FrameEvents,ClientFrameTrace,PlayCapture,PlayRequest,PlayFrames,PlayRecorder,WindowsMemory}.java \
+    "$core"/{CompactPacing,FrameWatch,FrameEvents,ClientFrameTrace,PlayCapture,PlayRequest,PlayFrames,PlayRecorder,WindowsMemory,WindowsTrial}.java "$core"/../../net/{TrialSample,TrialInbox}.java \
     tools/perf/CheckTextureProbe.java
 settings=$PWD/tools/perf/play.jfc
 cd "$out"

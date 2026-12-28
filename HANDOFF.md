@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 12:41 MST, by codex-mcp-client: Added paired .8 furniture, recipe and logout trials and a full cut audit (#3709). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 12:44 MST, by codex-mcp-client: Windows playtest invitation and automatic performance samples (#3709). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -98,7 +98,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-28 · [Compact compression](docs/compact-compression.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Three opt-in paths preserve gameplay. State identity, streamed mip pixels and unsupported GPU fallback passed offline. #3750 check packaging, two live visits, resource reload and supported BC7 on Windows.
 
-**2026-12-28 · [One-game recording](docs/play-capture.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · [#3750](https://github.com/cybersicilian/exilecraft/issues/3750) needs launcher and Core together. Diagnostics → Record & play saves one local .jsonl.gz. The reader recovered samples after a forced JVM exit. Offline launcher, frame replay, simulated Win64 and reader passed. Verify both packaged JARs and a Windows join, rejoin and normal launch.
+**2026-12-28 · [One-game recording](docs/play-capture.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · [#3750](https://github.com/cybersicilian/exilecraft/issues/3750) needs launcher and Core together. Diagnostics → Record & play stays local. [Windows invitation](docs/play-capture.md#windows-playtest-invitation) needs paired Core, launcher, Worker and separate EXE. Check Play & share, /perfwatch and /stopperf after clearance. The reader recovered samples after a forced JVM exit. Offline launcher, frame replay, simulated Win64 and reader passed. Verify both packaged JARs and a Windows join, rejoin and normal launch.
 
 **2026-12-28 · [Compact pacing](docs/compact-pacing.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · 14 simulated hardware profiles and texture reload checks passed. 102 launcher options. Four adaptive levels control idle meshes, layers, spare buffers, terrain, Auto view and particles. Native fixture and simulated [Windows timeline](docs/performance.md#check-a-windows-multiplayer-session) passed. Compare actions, paging and p99 on the actual PC. Opt-in Light keeps Auto skins and parks five groups. Both launchers verified 23 copied pins. [Five remote trials](docs/play-measurements.md#compact-multiplayer-trials-on-8) await #3750 clearance and h-d65612. [Exo](http://exo/#/schedule?tab=routines&routine=rn-0c3f46f0564701b442eb0344) · 4096 MiB, 60 FPS. No .8 RAM credit. Check both players and 8 GB Windows.
 
@@ -350,11 +350,11 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-28 12:44 MST** · codex-mcp-client · `h-57fc19` — Windows playtest invitation and automatic performance samples (#3709). **Next:** Keep #3750 hold.
 - **2026-12-28 12:41 MST** · codex-mcp-client · `h-d9f4ce` — Added paired .8 furniture, recipe and logout trials and a full cut audit (#3709). **Next:** h-d65612 runs docs/content-consolidation.md after #3750 clearance.
 - **2026-12-28 12:33 MST** · codex-mcp-client · `h-825ebe` — Reduced Decocraft unopened vertex bytes by 45% with faster first reads in offline trials (#3709). **Next:** After #3750 clearance measure real first draws, lighting, reloads, process bytes and frame tails on both profiles.
 - **2026-12-28 12:30 MST** · codex-mcp-client · `h-ecdec0` — Fixed single-arm Observatory output and chute cadence (#3759). **Next:** Full-pack Survival and multiplayer visibility remain under #3759.
 - **2026-12-28 12:24 MST** · codex-mcp-client · `h-67c475` — Adaptive memory and Windows action timeline (#3709). **Next:** After #3750 clearance compare focused Compact sessions with Frame pacing on and off on 8 GB Windows.
-- **2026-12-28 12:20 MST** · codex-mcp-client · `h-bbac17` — Recovered eight more bytes per block state in the mixed Compact layout (#3709). **Next:** Keep trials off.
 <!-- /composite:deltas -->
 
 Earlier 27 December entries are in [the dated archive](docs/handoff/deltas-2026-12-27.md). Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.

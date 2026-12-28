@@ -28,6 +28,7 @@ public final class CheckPlayCapture {
             var game = Files.createDirectory(root.resolve("private-world"));
             var other = Files.createDirectory(root.resolve("other"));
             String build = "a".repeat(64);
+            CheckTrial.run(game,build);
             assert PlayRequest.claim(game) == null;
             var marker = PlayRequest.arm(game,build,"101");
             Files.setLastModifiedTime(marker,FileTime.fromMillis(System.currentTimeMillis()-1_000_000));

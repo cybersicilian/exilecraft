@@ -269,7 +269,9 @@ def commands():
     for name in ("check","deploy","list"):
         sub.add_parser(name)
     sub.add_parser("art").add_argument("file",type=Path)
-    sub.add_parser("native").add_argument("folder",type=Path)
+    native = sub.add_parser("native")
+    native.add_argument("folder",type=Path)
+    native.add_argument("--playtest", action="store_true", help="Publish only the invitation-only Windows playtest")
     def tag_option(action):
         action.add_argument("--push-tag-from",metavar="COMMIT",help="Push a public build tag from an exact commit SHA")
     share_cmd=sub.add_parser("share")
@@ -345,7 +347,7 @@ def main():
         if pin["mode"]!="launcher":
             raise ValueError("Sharing requires launcher mode")
         from desktop import publish_desktop
-        return publish_desktop(pub,endpoint,home,args.folder)
+        return publish_desktop(pub,endpoint,home,args.folder,args.playtest)
     if args.verb=="share":
         if pin["mode"]!="launcher":
             raise ValueError("Sharing requires launcher mode")

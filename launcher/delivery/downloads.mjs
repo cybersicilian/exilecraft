@@ -5,7 +5,8 @@ import {secret} from "./friends.mjs";
 const headers = {"Cache-Control":"private, no-store","X-Content-Type-Options":"nosniff",
   "X-Robots-Tag":"noindex, nofollow, noarchive","Referrer-Policy":"no-referrer"};
 const empty = status => new Response(null,{status,headers});
-const native = name => builds.some(([file])=>file===name);
+const trial = "Exilecraft-Windows-Playtest.exe";
+const native = name => name===trial || builds.some(([file])=>file===name);
 
 const art = new Map([["exilecraft_title.jpg","image/jpeg"],["exilecraft_logo.png","image/png"],
   ["favicon.ico","image/x-icon"],["apple-touch-icon.png","image/png"]]);
@@ -24,6 +25,7 @@ if(navigator.clipboard) {
 export async function download(request,env,link,name,key) {
   const host=env.PUBLIC_HOST;
   const direct=link===null && host && new URL(request.url).hostname===host;
+  if (direct && name===trial) return empty(404);
   if (env.IDENTITY_MODE!=="launcher" || !env.LAUNCHER_READ ||
       (!direct && (!link || !secret("Bearer "+link,env.DOWNLOAD_ID)))) return empty(404);
   if (!["GET","HEAD"].includes(request.method)) return empty(405);

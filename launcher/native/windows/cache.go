@@ -12,6 +12,13 @@ import (
 	"path/filepath"
 )
 
+func playtestMode(z *zip.Reader) string {
+	if z.Comment == "Exilecraft Windows playtest v1" {
+		return "windows-v1"
+	}
+	return "off"
+}
+
 // The Windows image carries a ZIP overlay. Verify it before extracting any entry.
 func payload(file *os.File, size int64, expected string) (*zip.Reader, error) {
 	info, err := file.Stat()

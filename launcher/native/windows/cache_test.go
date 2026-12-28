@@ -72,3 +72,11 @@ func TestOverlayAndRepair(t *testing.T) {
 		t.Fatal("accepted traversal")
 	}
 }
+
+func TestPlaytestMode(t *testing.T) {
+	for comment, want := range map[string]string{"": "off", "unknown": "off", "Exilecraft Windows playtest v1": "windows-v1"} {
+		if playtestMode(&zip.Reader{Comment: comment}) != want {
+			t.Fatal(comment)
+		}
+	}
+}

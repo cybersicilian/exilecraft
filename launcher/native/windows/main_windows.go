@@ -39,6 +39,8 @@ func start() error {
 	}
 	args := append([]string{"-jar", filepath.Join(dir, "Exilecraft.jar")}, os.Args[1:]...)
 	cmd := exec.Command(filepath.Join(dir, "runtime", "bin", "javaw.exe"), args...)
+	// Only the verified ZIP overlay can opt this bootstrap into the playtest.
+	cmd.Env = append(os.Environ(), "EXILECRAFT_PLAYTEST="+playtestMode(z))
 	cmd.Dir = dir
 	return cmd.Start()
 }

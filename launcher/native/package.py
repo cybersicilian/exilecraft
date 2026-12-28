@@ -94,10 +94,12 @@ def mac(tmp, source, jar, version, dest, arch):
     run("ditto", "-c", "-k", "--norsrc", "--keepParent", app, dest)
 
 
-def windows(tmp, source, jar, dest):
+def windows(tmp, source, jar, dest, playtest=False):
     payload = tmp/"payload.zip"
     hashes = {}
     with ZipFile(source) as jre, ZipFile(payload, "w", ZIP_DEFLATED, compresslevel=5) as z:
+        if playtest:
+            z.comment = b"Exilecraft Windows playtest v1"
         def add(name, contents):
             z.writestr(name, contents)
             hashes[name] = sha256(contents).hexdigest()
@@ -127,7 +129,12 @@ def main():
     parser.add_argument("cache", type=Path)
     parser.add_argument("out", type=Path)
     parser.add_argument("--target", choices=LOCK)
+    parser.add_argument("--playtest", action="store_true", help="Build only the separate Windows performance invitation")
     args = parser.parse_args()
+    if args.playtest:
+        if args.target and args.target != "windows-x64":
+            parser.error("Playtest requires Windows x64")
+        args.target = "windows-x64"
     with ZipFile(args.jar) as z:
         version = json.loads(z.read("changes.json"))["version"]
         if json.loads(z.read("launcher-access.json"))["mode"] != "launcher" or not z.read("update.pub"):
@@ -144,7 +151,9 @@ def main():
             source = runtime(args.cache, key)
             dest = tmp/("Exilecraft-"+name)
             if key == "windows-x64":
-                windows(tmp, source, args.jar, dest)
+                if args.playtest:
+                    dest = tmp/"Exilecraft-Windows-Playtest.exe"
+                windows(tmp, source, args.jar, dest, args.playtest)
             else:
                 mac(tmp, source, args.jar, version, dest, "arm64" if key=="mac-aarch64" else "x86_64")
             print(sha256(dest.read_bytes()).hexdigest(), dest.name, flush=True)
