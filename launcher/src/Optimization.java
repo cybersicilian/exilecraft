@@ -17,6 +17,11 @@ enum Optimization {
     DECO("decocraft", "Furniture models", "Skip unused editor images in furniture models.", Rule.SHARED),
     REGISTRY("registryNames", "Registry names", "Reuse names during Carry On rule checks.", Rule.SHARED),
     PUNCHY("punchy", "Model exports", "Compress the backup copy of Punchy model data.", Rule.SHARED),
+    STRINGS("strings", "Share Java strings", "Let Java reuse storage for equal text after collection.", Rule.SHARED),
+    SOFT("softRefs", "Expire soft caches sooner", "Let Java reclaim older soft references more quickly.", Rule.COMPACT),
+    WORKERS("workers", "Four Java processors", "Report four processors to Java to limit parallel workers.", Rule.COMPACT),
+    FALLBACK("fallbackText", "Fallback translations", "Share matching text with the English fallback dictionary.", Rule.SHARED),
+    PANORAMAS("panoramaCopies", "Skip menu copies", "Keep menu panoramas out of the block texture atlas.", Rule.SHARED),
     STATE_IDS("stateIds", "Block state IDs", "Look up block states without a second large table.", Rule.SHARED),
     CHUNKS("chunkBuffers", "Smaller chunk buffers", "Start terrain mesh buffers smaller and grow when needed.", Rule.SHARED),
     INLAYS("inlays", "On-demand armor inlays", "Upload Tinkers trim overlays when first worn.", Rule.SHARED),
@@ -98,6 +103,7 @@ enum Optimization {
             if (this==HORIZONS) return profile.resolve(machine.ramMiB)!=MemoryMode.COMPACT;
             return true;
         }
+        if (this==WORKERS && machine.threads>0 && machine.threads<4) return false;
         if (profile.resolve(machine.ramMiB)==MemoryMode.COMPACT) return true;
         if (profile==MemoryMode.AUTO && machine.gpu==Gpu.LOW &&
                 (this==MIPS || this==DISTANCE || this==VORTEX || this==SHADERS)) return true;

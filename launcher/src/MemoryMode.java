@@ -13,11 +13,6 @@ enum MemoryMode {
     private static final long MIB = 1024L * 1024;
     private static final long PHYSICAL_MIB = systemMiB();
     static final String SUPPORT = "META-INF/exilecraft/compact-v1";
-    private static final String NORMAL_JVM =
-            "-XX:ReservedCodeCacheSize=512m -XX:+UseStringDeduplication -XX:SoftRefLRUPolicyMSPerMB=100";
-    private static final String COMPACT_JVM =
-            "-XX:ReservedCodeCacheSize=512m -XX:+UseStringDeduplication -XX:SoftRefLRUPolicyMSPerMB=10 " +
-            "-XX:ActiveProcessorCount=4 -Dexilecraft.compact=true";
 
     MemoryMode(String label) { this.label = label; }
 
@@ -62,7 +57,16 @@ enum MemoryMode {
         return effective()==COMPACT ? "Experimental · 4 GiB Java heap for multiplayer on an 8 GB PC"
                                     : "Standard · 8 GiB Java heap";
     }
-    String jvm() { return effective()==COMPACT ? COMPACT_JVM : NORMAL_JVM; }
+    String jvm() { return jvm(Optimization.Flags.EMPTY); }
+    String jvm(Optimization.Flags tuning) {
+        var settings=tuning.flags();
+        boolean compact=effective()==COMPACT;
+        return "-XX:ReservedCodeCacheSize=512m"
+                + (settings.getOrDefault(Optimization.STRINGS,true) ? " -XX:+UseStringDeduplication" : " -XX:-UseStringDeduplication")
+                + " -XX:SoftRefLRUPolicyMSPerMB=" + (settings.getOrDefault(Optimization.SOFT,compact) ? "10" : "100")
+                + (settings.getOrDefault(Optimization.WORKERS,compact) ? " -XX:ActiveProcessorCount=4" : "")
+                + (compact ? " -Dexilecraft.compact=true" : "");
+    }
     String official() { return (effective()==COMPACT ? "-Xmx4G " : "-Xmx8G ") + jvm(); }
     int maxMiB() { return effective()==COMPACT ? 4096 : 8192; }
     int minMiB() { return effective()==COMPACT ? 512 : 1024; }

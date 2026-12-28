@@ -90,7 +90,7 @@ final class ClientFeatures {
                 }
             }
             data.addProperty("profile",profile.resolve(machine.ramMiB()).name());
-            data.addProperty("heapMiB",heap.size()*1024);
+            data.addProperty("heapMiB",heap.maxMiB());
             data.addProperty("managed",managed);
             data.addProperty("physicalMiB",machine.ramMiB());
             data.addProperty("threads",machine.threads());

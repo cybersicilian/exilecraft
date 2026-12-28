@@ -29,6 +29,27 @@ final class CheckOptimizations {
                 }
             }
         }
+        for(var profile:List.of(COMPACT,STANDARD)) {
+            var stock=new HeapLimit(profile,0);
+            for(String size:List.of("3840","3584")) {
+                var trial=stock.benchmark(size);
+                assert trial.official().contains("-Xmx"+size+"M ");
+                assert HeapLimit.generated(trial.official());
+                assert trial.equals(HeapLimit.managedPrism(trial.prismSettings()));
+                assert stock.updatePrism(trial.prismSettings()).equals(stock.prismSettings());
+                assert !HeapLimit.generated(trial.official().replace("-Xmx"+size+"M","-Xmx2G"));
+                assert new HeapLimit(profile,6).benchmark(size).maxMiB()==6144;
+            }
+            try { stock.benchmark("2048"); throw new AssertionError(); } catch(IllegalArgumentException expected) {}
+        }
+        assert !WORKERS.auto(COMPACT,new Machine(7900,2));
+        var adjusted=auto.with(STRINGS,Choice.OFF).with(WORKERS,Choice.OFF).with(SOFT,Choice.OFF);
+        var compactArgs=new HeapLimit(COMPACT,0,adjusted.resolve(COMPACT,small)).official();
+        assert compactArgs.contains("-XX:-UseStringDeduplication") && !compactArgs.contains("ActiveProcessorCount=");
+        assert compactArgs.contains("SoftRefLRUPolicyMSPerMB=100") && compactArgs.contains("-Dexilecraft.compact=true");
+        assert !HeapLimit.generated(compactArgs.replace("MSPerMB=100","MSPerMB=10"));
+        var standardArgs=new HeapLimit(STANDARD,0,auto.with(WORKERS,Choice.ON).resolve(STANDARD,large)).official();
+        assert standardArgs.contains("-XX:ActiveProcessorCount=4") && !standardArgs.contains("-Dexilecraft.compact=true");
         assert auto.with(TEXTURES,Choice.OFF).resolve(STANDARD,small).args().contains("optimize.textures=false");
         assert !auto.with(TITLE,Choice.OFF).resolve(COMPACT,small,false).args().contains("optimize.title=false");
         assert DISTANCE.auto(AUTO,small) && !DISTANCE.auto(AUTO,large);

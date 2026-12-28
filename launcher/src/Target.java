@@ -27,7 +27,10 @@ record Target(Path root, Path profiles, BooleanSupplier busy, MemoryMode memory,
         var preset=memory.forGame(game);
         var flags=MemoryMode.supports(game,TUNING)
                 ? options.resolve(memory,hardware,MemoryMode.supports(game,ClientFeatures.SUPPORT)) : Optimization.Flags.EMPTY;
-        return new HeapLimit(preset,preset==memory.effective()?heapGiB:0,flags);
+        var heap=new HeapLimit(preset,preset==memory.effective()?heapGiB:0,flags);
+        if(memory.unknown() || !MemoryMode.supports(game,TUNING) || !MemoryMode.supports(game,ClientFeatures.SUPPORT))
+            return heap;
+        return heap.benchmark(System.getProperty("exilecraft.trialHeapMiB"));
     }
     private static final BooleanSupplier RUNNING = Target::running;
 

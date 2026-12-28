@@ -7,6 +7,7 @@ Open **Optimizations** beside the Java heap slider. The selected dot shows the s
 ## Policy
 
 * Memory Auto selects Compact up to 8,192 MiB of detected physical RAM, otherwise Standard. Compact defaults to a 4 GiB maximum Java heap, Standard to 8 GiB. A manual heap is independent. When RAM is unknown and no custom heap is selected, preserve existing settings. Pick a profile to override detection.
+* Compact normally reports four processors to Java and lets soft caches expire sooner. Auto leaves the processor count alone on smaller CPUs. Both profiles share identical Java strings by default. Each setting can be changed without altering the heap limit.
 * Shared optimizations run in both profiles. Cold assets use less resident storage in Compact, at up to 12,288 MiB RAM or with at most four CPU threads. Standard keeps visual detail. A known low GPU under Memory Auto also enables the view, mipmap, lighting and shader caps. The game records a coarse tier from the active GL renderer under `~/.exilecraft/render-tier`. The launcher ignores mismatched RAM, unknown renderers and hints older than 30 days. First launch can use RAM and CPU alone.
 * In the three client mod sections, On loads a feature and Off parks its files. Auto keeps the presentation features, except Distant Horizons in Compact. A missing optional Distant Horizons file remains absent in Auto. Keeping Iris available while pausing shader packs is intentional. Removing Iris is experimental because other mods reference it.
 * In the three optimization sections On applies the saving. Off disables it. For example, **Pause shaders** On temporarily suppresses packs. Off lets the saved shader setting take effect if Iris is available. An option requiring an absent feature stays inactive with its preference intact. Existing safety exclusions and mod version checks still win.
@@ -23,6 +24,8 @@ Saved JARs live beside `.minecraft` as `.exilecraft-compact-<filename>.disabled`
 
 Use the same build, machine, heap, route, resolution, render distance, shader settings and warm-up. Start with Compact and All auto. Change one option in the panel or set one line such as `airScan=off` in the settings file while the launcher is closed. Valid values are `on` and `off`. Omit the line for Auto. A feature change can also deactivate dependent optimizations. Compare the full report each time.
 
+For a separate lab trial only, first establish post-GC headroom with the unchanged 4 GiB Compact heap. On supported managed builds and with the heap slider reset, passing `-Dexilecraft.trialHeapMiB=3840` to the launcher JVM before `-jar` requests a marked 3,840 MiB heap for either profile. A second 3,584 MiB step is available after measuring the first. These sizes can cause long pauses or failure. The option is never automatic. Check the reported heap before recording. Re-register through Exilecraft without this JVM option to restore the profile default. Direct launches from the underlying launcher retain the last registered settings.
+
 Read `.exilecraft-optimizations.json` beside `.minecraft`. Schema 1 includes `managed`, `buildSha256` from the release receipt when present, `profile`, `heapMiB`, `physicalMiB`, `threads`, `gpuTier` and `options.<key>.{choice,enabled,kind}`. Use only the latest successful managed registration. This is launcher intent and file state. Confirm loaded mods, applied hooks, real atlas dimensions and shader state in the running client. Compare two playable joins including reconnect, terrain traversal, menus, animations, first-use stalls and resource reloads. Record frame times, GC pauses, physical memory, swap and available system memory. Exclude death screens and failed joins from gameplay comparisons.
 
 | Auto rule | Setting | Key |
@@ -37,6 +40,11 @@ Read `.exilecraft-optimizations.json` beside `.minecraft`. Schema 1 includes `ma
 | Shared | Furniture models | `decocraft` |
 | Shared | Registry names | `registryNames` |
 | Shared | Model exports | `punchy` |
+| Shared | Share Java strings | `strings` |
+| Compact | Expire soft caches sooner | `softRefs` |
+| Compact | Four Java processors | `workers` |
+| Shared | Fallback translations | `fallbackText` |
+| Shared | Skip menu copies | `panoramaCopies` |
 | Shared | Block state IDs | `stateIds` |
 | Shared | Smaller chunk buffers | `chunkBuffers` |
 | Shared | On-demand armor inlays | `inlays` |

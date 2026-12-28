@@ -143,10 +143,11 @@ final class Offload {
         if (Files.exists(index, NOFOLLOW_LINKS)) {
             if (!Files.isRegularFile(index, NOFOLLOW_LINKS)) throw new IOException("Invalid archive index");
             var shared = parse(Files.newInputStream(index), LIMIT);
+            var optional=ClientFeatures.catalog().names();
             for (var entry : shared.entrySet()) {
                 String name = entry.getKey(), digest = entry.getValue().getAsString();
                 if (!jar(name) || !digest.matches("[0-9a-f]{64}")) throw new IOException("Invalid shared JAR");
-                recover(dir.resolve(name), digest, sources);
+                recover(dir.resolve(name), digest, sources, optional);
             }
         }
         if (!Files.isRegularFile(dir.resolve("exile_core.jar"), NOFOLLOW_LINKS))
@@ -166,12 +167,11 @@ final class Offload {
         return restored;
     }
 
-    private static void recover(Path output, String digest, List<Installed> sources) throws IOException {
+    private static void recover(Path output, String digest, List<Installed> sources, Set<String> optional) throws IOException {
         if (Files.exists(output, NOFOLLOW_LINKS)) {
             if (Files.isRegularFile(output, NOFOLLOW_LINKS) && digest.equals(sha(output, "SHA-256"))) return;
             throw new IOException("Modified file in archive: " + output);
         }
-        var optional=ClientFeatures.catalog().names();
         for (var source : sources) {
             if (!Files.isDirectory(source.game(),NOFOLLOW_LINKS)) continue;
             Path dir = source.game().resolve("mods");

@@ -51,6 +51,19 @@ public final class CheckTextureReloads {
             }
         }
         assert calls == 2 && hooks == 1 : calls + " redirects and " + hooks + " handlers";
+        String logo = "net.minecraft.client.gui.components.LogoRenderer";
+        var renderer = new ClassNode();
+        try (var in = ClassLoader.getSystemResourceAsStream(logo.replace('.', '/') + ".class")) {
+            new ClassReader(transformer.transformClassBytes(logo, logo, in.readAllBytes())).accept(renderer, 0);
+        }
+        int injected = 0;
+        for (var method : renderer.methods) {
+            if (!method.name.equals("renderLogo")) continue;
+            for (var op : method.instructions)
+                if (op instanceof MethodInsnNode call && call.name.contains("exile$drawLogo")) injected++;
+        }
+        assert injected == 1 : "Expected one static title hook";
+        System.out.println("PASS static title hook in LogoRenderer");
     }
 
     private static CompletableFuture<Void> reload(ResourceManager resources, CompletableFuture<Void> ready) {

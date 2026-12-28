@@ -24,14 +24,16 @@ python3 - mods/exile-core/src/main/resources/exile_core.mixins.json > "$out/laye
 import json, sys
 with open(sys.argv[1]) as source:
     config = json.load(source)
-name = "perf.GuideLayerMixin"
-if config["client"].count(name) != 1:
-    raise SystemExit("Expected client mixin " + name)
+names = ["perf.GuideLayerMixin", "ui.StaticLogoMixin"]
+for name in names:
+    if config["client"].count(name) != 1:
+        raise SystemExit("Expected client mixin " + name)
 json.dump(dict(required=True, minVersion=config["minVersion"], package=config["package"],
-               compatibilityLevel=config["compatibilityLevel"], mixins=[name]), sys.stdout)
+               compatibilityLevel=config["compatibilityLevel"], mixins=names), sys.stdout)
 PYTHON
 # Compile production code and tests against the real client classes.
 javac -J-XX:ActiveProcessorCount=2 -proc:none --release 21 -sourcepath '' -cp "$cp" -d "$out" \
+    "$core"/ui/client/InstalledLabel.java "$core"/mixin/ui/StaticLogoMixin.java \
     "$core"/client/perf/LayerCache.java tools/perf/CheckLayerCache.java \
     "$core"/client/perf/GuideLayers.java "$core"/mixin/perf/GuideLayerMixin.java "$front"/CrackSteps.java \
     tools/perf/frames/OfflineMixin.java tools/perf/reloads/*.java
