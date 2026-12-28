@@ -1,0 +1,71 @@
+package com.cybersicilian.exile_core.client.perf;
+
+import com.mojang.blaze3d.pipeline.RenderTarget;
+import java.io.IOException;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.PostChain;
+import net.minecraft.client.renderer.texture.TextureManager;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.resources.ResourceProvider;
+
+/** Alex's Caves 1.1.3. Compile at reload and expand the two private buffers just before their first draw. */
+public final class CavePostChain extends PostChain {
+    private int width, height;
+    private boolean used;
+
+    public static PostChain create(TextureManager textures, ResourceProvider provider, RenderTarget screen,
+                                   ResourceLocation id) throws IOException {
+        if (screen.viewWidth > 1 && screen.viewHeight > 1 && bundled(provider, id))
+            return new CavePostChain(textures, provider, screen, id);
+        return new PostChain(textures, provider, screen, id);
+    }
+
+    private static boolean bundled(ResourceProvider provider, ResourceLocation id) {
+        if (!"alexscaves".equals(id.getNamespace())) return false;
+        return switch (id.getPath()) {
+            case "shaders/post/irradiated.json", "shaders/post/hologram.json", "shaders/post/purple_witch.json" -> {
+                var resource = provider.getResource(id).orElse(null);
+                yield resource != null && resource.source() != null && "mod/alexscaves".equals(resource.sourcePackId());
+            }
+            default -> false;
+        };
+    }
+
+    private CavePostChain(TextureManager textures, ResourceProvider provider, RenderTarget screen,
+                          ResourceLocation id) throws IOException {
+        super(textures, provider, screen, id);
+        width = screen.viewWidth;
+        height = screen.viewHeight;
+    }
+
+    @Override public void addTempTarget(String name, int w, int h) {
+        // Called virtually by PostChain's constructor. Its full-size list excludes these two
+        // placeholders. Keep the original target identities, depth, stencil and pass references.
+        if (width == 0 && ("swap".equals(name) || "final".equals(name)))
+            super.addTempTarget(name, 1, 1);
+        else super.addTempTarget(name, w, h);
+    }
+
+    @Override public void resize(int w, int h) {
+        super.resize(w, h); // Keep projection and pass matrices current even while idle.
+        width = w;
+        height = h;
+        if (used) resizeTargets();
+    }
+
+    private void resizeTargets() {
+        getTempTarget("swap").resize(width, height, Minecraft.ON_OSX);
+        getTempTarget("final").resize(width, height, Minecraft.ON_OSX);
+    }
+
+    public void prepareForDraw() {
+        if (used) return;
+        TargetBindings.preserving(this::resizeTargets);
+        used = true;
+    }
+
+    @Override public void process(float time) {
+        prepareForDraw(); // A queued effect can run without an earlier getRenderTargetFor.
+        super.process(time);
+    }
+}

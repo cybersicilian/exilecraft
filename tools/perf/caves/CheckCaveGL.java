@@ -1,0 +1,317 @@
+import com.mojang.blaze3d.pipeline.RenderTarget;
+import com.mojang.blaze3d.platform.GlStateManager;
+import com.mojang.blaze3d.pipeline.TextureTarget;
+import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.vertex.Tesselator;
+import java.lang.reflect.InvocationHandler;
+import java.lang.reflect.Proxy;
+import java.util.*;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.PostChain;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.PackResources;
+import net.minecraft.server.packs.resources.Resource;
+import net.minecraft.server.packs.resources.ResourceManager;
+import org.lwjgl.opengl.GL;
+import static org.lwjgl.glfw.GLFW.*;
+import static org.lwjgl.opengl.GL32C.*;
+
+public class CheckCaveGL {
+    static final String[] EFFECTS = {"irradiated","hologram","purple_witch"};
+
+    @SuppressWarnings("unchecked")
+    static <T> T stub(Class<T> type, InvocationHandler call) {
+        return (T) Proxy.newProxyInstance(type.getClassLoader(), new Class[]{type}, call);
+    }
+
+    static ResourceManager files(boolean custom) {
+        var source = stub(PackResources.class, (o, m, args) -> {
+            if ("packId".equals(m.getName())) return custom ? "user" : "mod/alexscaves";
+            throw new UnsupportedOperationException(m.toString());
+        });
+        return stub(ResourceManager.class, (o, m, args) -> {
+            if (m.isDefault()) return InvocationHandler.invokeDefault(o,m,args);
+            if (!"getResource".equals(m.getName())) throw new UnsupportedOperationException(m.toString());
+            var id=(ResourceLocation)args[0];
+            var url=CheckCaveGL.class.getResource("/assets/"+id.getNamespace()+"/"+id.getPath());
+            return url == null ? Optional.empty() : Optional.of(new Resource(source,url::openStream));
+        });
+    }
+
+    static long imageBytes(int tex, int w, int h) {
+        GlStateManager._bindTexture(tex);
+        assert glGetTexLevelParameteri(GL_TEXTURE_2D,0,GL_TEXTURE_WIDTH)==w;
+        assert glGetTexLevelParameteri(GL_TEXTURE_2D,0,GL_TEXTURE_HEIGHT)==h;
+        int bits=0;
+        for (int property : new int[]{GL_TEXTURE_RED_SIZE, GL_TEXTURE_GREEN_SIZE, GL_TEXTURE_BLUE_SIZE,
+                                     GL_TEXTURE_ALPHA_SIZE, GL_TEXTURE_DEPTH_SIZE, GL_TEXTURE_STENCIL_SIZE})
+            bits+=glGetTexLevelParameteri(GL_TEXTURE_2D,0,property);
+        GlStateManager._bindTexture(0);
+        assert bits>=24 : bits;
+        return (long)w*h*bits/8;
+    }
+
+    static long bytes(CaveRegistry c, Set<String> hot) throws Exception {
+        long result=0;
+        for (var name : EFFECTS) {
+            var chain=c.chain(name);
+            int w=hot.contains(name)?Minecraft.main.width:1;
+            int h=hot.contains(name)?Minecraft.main.height:1;
+            for (var key : List.of("swap","final")) {
+                var t=chain.getTempTarget(key);
+                assert t.width==w && t.height==h && t.viewWidth==w && t.viewHeight==h;
+                assert t.useDepth && t.isStencilEnabled()==Minecraft.main.isStencilEnabled();
+                assert glIsFramebuffer(t.frameBufferId);
+                result+=imageBytes(t.getColorTextureId(),w,h)+imageBytes(t.getDepthTextureId(),w,h);
+            }
+        }
+        assert glGetError()==GL_NO_ERROR;
+        return result;
+    }
+
+    static String state() {
+        int[] viewport=new int[4],mask=new int[4];
+        float[] color=new float[4];
+        glGetIntegerv(GL_VIEWPORT,viewport);
+        glGetIntegerv(GL_COLOR_WRITEMASK,mask);
+        glGetFloatv(GL_COLOR_CLEAR_VALUE,color);
+        return List.of(Arrays.toString(viewport),Arrays.toString(mask),Arrays.toString(color),
+            glGetDouble(GL_DEPTH_CLEAR_VALUE),glIsEnabled(GL_DEPTH_TEST),glGetBoolean(GL_DEPTH_WRITEMASK),
+            glIsEnabled(GL_SCISSOR_TEST),glGetInteger(GL_READ_FRAMEBUFFER_BINDING),
+            glGetInteger(GL_DRAW_FRAMEBUFFER_BINDING),glGetInteger(GL_ACTIVE_TEXTURE),
+            glGetInteger(GL_TEXTURE_BINDING_2D),glGetInteger(GL_PIXEL_UNPACK_BUFFER_BINDING)).toString();
+    }
+
+    static RenderTarget activate(CaveRegistry c,String name) throws Exception {
+        int unpack=glGenBuffers();
+        glBindBuffer(GL_PIXEL_UNPACK_BUFFER,unpack);
+        GlStateManager._activeTexture(GL_TEXTURE3);
+        GlStateManager._bindTexture(Minecraft.main.getColorTextureId());
+        GlStateManager._glBindFramebuffer(GL_READ_FRAMEBUFFER,Minecraft.main.frameBufferId);
+        GlStateManager._glBindFramebuffer(GL_DRAW_FRAMEBUFFER,0);
+        GlStateManager._disableDepthTest();
+        GlStateManager._depthMask(false);
+        GlStateManager._colorMask(false,true,false,true);
+        GlStateManager._viewport(2,3,48,39);
+        GlStateManager._clearColor(.125f,.5f,.75f,.875f);
+        GlStateManager._clearDepth(.5);
+        GlStateManager._enableScissorTest();
+        glScissor(2,4,1,1);
+        String before=state();
+        RenderTarget t=c.request(name);
+        assert state().equals(before) : before+" vs "+state();
+        assert t==c.before(name) && t==c.request(name);
+        assert glGetError()==GL_NO_ERROR;
+        GlStateManager._disableScissorTest();
+        GlStateManager._depthMask(true);
+        GlStateManager._colorMask(true,true,true,true);
+        GlStateManager._clearDepth(1);
+        GlStateManager._enableDepthTest();
+        GlStateManager._bindTexture(0);
+        GlStateManager._activeTexture(GL_TEXTURE0);
+        glBindBuffer(GL_PIXEL_UNPACK_BUFFER,0);
+        glDeleteBuffers(unpack);
+        return t;
+    }
+
+    static byte[] read(RenderTarget target) {
+        GlStateManager._glBindFramebuffer(GL_READ_FRAMEBUFFER,target.frameBufferId);
+        assert glCheckFramebufferStatus(GL_READ_FRAMEBUFFER)==GL_FRAMEBUFFER_COMPLETE;
+        var pixels=org.lwjgl.system.MemoryUtil.memAlloc(target.width*target.height*4);
+        try {
+            glReadPixels(0,0,target.width,target.height,GL_RGBA,GL_UNSIGNED_BYTE,pixels);
+            var bytes=new byte[pixels.remaining()];
+            pixels.get(bytes);
+            return bytes;
+        } finally {
+            org.lwjgl.system.MemoryUtil.memFree(pixels);
+            GlStateManager._glBindFramebuffer(GL_READ_FRAMEBUFFER,0);
+        }
+    }
+
+    static void verifyPattern(RenderTarget t, int index) {
+        t.copyDepthFrom(Minecraft.main);
+        t.bindWrite(true);
+        GlStateManager._enableScissorTest();
+        for (int n=0;n<5;n++) {
+            glScissor(9+n*13,11+index*5,7,19+n);
+            GlStateManager._clearColor(.7f,.13f*n,.1f*index,1f);
+            glClear(GL_COLOR_BUFFER_BIT);
+        }
+        GlStateManager._disableScissorTest();
+        t.unbindWrite();
+    }
+
+    static List<byte[]> pixels(CaveRegistry c, boolean deferred) throws Exception {
+        c.resize(113,89);
+        c.reload();
+        c.resize(114,98);
+        assert c.request("unknown")==null;
+        Set<String> hot = new HashSet<>();
+        if (!deferred) hot.addAll(List.of(EFFECTS));
+        bytes(c,hot);
+        // Run an enabled effect before requesting its final target. Its blank input stays transparent.
+        c.enable(EFFECTS[0]);
+        c.process();
+        hot.add(EFFECTS[0]);
+        bytes(c,hot);
+        c.clearEnabled();
+        c.reload();
+        if (deferred) hot.clear();
+        List<byte[]> results=new ArrayList<>();
+        for (int step=0;step<4;step++) {
+            if (step==2) c.resize(157,111);
+            c.clearEnabled();
+            for (int i=0;i<Math.min(step+1,3);i++) {
+                String name=EFFECTS[i];
+                var t=activate(c,name);
+                hot.add(name);
+                bytes(c,hot);
+                assert Arrays.equals(read(t),new byte[t.width*t.height*4]) : "incomplete clear";
+                verifyPattern(t,i);
+                c.enable(name);
+            }
+            c.process();
+            for (int i=0;i<Math.min(step+1,3);i++) {
+                var out=read(c.before(EFFECTS[i]));
+                assert !Arrays.equals(out,new byte[out.length]) : EFFECTS[i]+" blank";
+                results.add(out);
+            }
+            assert glGetError()==GL_NO_ERROR;
+        }
+        var target=c.before(EFFECTS[0]);
+        c.clear();
+        assert target.frameBufferId==-1 && target.getColorTextureId()==-1 && target.getDepthTextureId()==-1;
+        return results;
+    }
+
+    static void footprint(CaveRegistry c,boolean deferred) throws Exception {
+        c.resize(1708,960);
+        c.reload();
+        Set<String> hot = new HashSet<>();
+        if (!deferred) hot.addAll(List.of(EFFECTS));
+        var retained=new ArrayList<Long>();
+        var firstUse=new ArrayList<Long>();
+        retained.add(bytes(c,hot));
+        for (String name : EFFECTS) {
+            glFinish();
+            long before=System.nanoTime();
+            c.request(name);
+            glFinish();
+            firstUse.add((System.nanoTime()-before)/1000);
+            hot.add(name);
+            retained.add(bytes(c,hot));
+        }
+        c.clear();
+        System.out.println((deferred?"deferred":"original")+" attachment bytes "+retained+" first-use us "+firstUse);
+    }
+
+    static void check() throws Exception {
+        Minecraft.resources=files(false);
+        var off=new CaveRegistry(null);
+        var on=new CaveRegistry(OfflineMixin.start("caves.json"));
+        for (int stencil : new int[]{0,1,2}) {
+            Minecraft.main=new TextureTarget(96,80,true,true);
+            if(stencil>0) {
+                var field=net.neoforged.neoforge.common.ModConfigSpec.ConfigValue.class.getDeclaredField("cachedValue");
+                field.setAccessible(true);
+                field.set(net.neoforged.neoforge.common.NeoForgeConfig.CLIENT.useCombinedDepthStencilAttachment,stencil==2);
+                Minecraft.main.enableStencil();
+            }
+            var a=pixels(off,false);
+            var b=pixels(on,true);
+            assert a.size()==9 && b.size()==a.size();
+            for(int i=0;i<a.size();i++) assert Arrays.equals(a.get(i),b.get(i)) : "pixel diff "+i;
+            System.out.println("pixel matches "+a.size()+" stencil mode "+stencil);
+            if(stencil==0 || stencil==2) {
+                footprint(off,false);
+                footprint(on,true);
+            }
+            Minecraft.resources=files(true);
+            on.reload();
+            for(String name:EFFECTS)assert on.chain(name).getClass()==PostChain.class;
+            on.clear();
+            Minecraft.resources=files(false);
+            on.reload();
+            var old=on.before(EFFECTS[1]);
+            assert old.width==1;
+            on.reload();
+            assert old.frameBufferId==-1;
+            on.clear();
+            Minecraft.main.destroyBuffers();
+            assert glGetError()==GL_NO_ERROR;
+        }
+        System.out.println("PASS three chains, 27 readbacks, reload, override, resize, masks, scissor, depth and cleanup");
+    }
+
+    private static void mark(String label) throws Exception {
+        glFinish();
+        assert glGetError()==GL_NO_ERROR;
+        System.out.println("SNAP "+label);
+        System.out.flush();
+        if (System.in.read()!='x') throw new IllegalStateException("No sample acknowledgement");
+    }
+
+    // Fresh process per mode. Wait for both initialization and post-use driver allocations to settle.
+    static void sample(String mode) throws Exception {
+        Minecraft.resources=files(false);
+        Minecraft.main=new TextureTarget(1708,960,true,true);
+        var off=new CaveRegistry(null);
+        var on=new CaveRegistry(OfflineMixin.start("caves.json"));
+        for (var c:List.of(off,on)) {
+            c.reload();
+            for (String name:EFFECTS) c.request(name);
+            c.clear();
+        }
+        var c=switch (mode) {
+            case "original" -> off;
+            case "deferred" -> on;
+            default -> throw new IllegalArgumentException(mode);
+        };
+        glFinish();
+        Thread.sleep(2100);
+        mark("empty");
+        c.reload();
+        bytes(c,c==off ? Set.of(EFFECTS) : Set.of());
+        mark("idle");
+        Thread.sleep(2000);
+        mark("settled");
+        for (String name:EFFECTS) {
+            c.request(name);
+            mark(name);
+        }
+        Thread.sleep(2000);
+        mark("hot");
+        c.clear();
+        glFinish();
+        Thread.sleep(2000);
+        mark("released");
+        Minecraft.main.destroyBuffers();
+    }
+
+    public static void main(String[] args) throws Exception {
+        glfwInitHint(GLFW_COCOA_MENUBAR,GLFW_FALSE);
+        if (!glfwInit()) throw new IllegalStateException("GLFW unavailable");
+        long win=0;
+        try {
+            glfwWindowHint(GLFW_VISIBLE,GLFW_FALSE);
+            glfwWindowHint(GLFW_FOCUSED,GLFW_FALSE);
+            glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR,4);
+            glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR,1);
+            glfwWindowHint(GLFW_OPENGL_PROFILE,GLFW_OPENGL_CORE_PROFILE);
+            glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT,GLFW_TRUE);
+            win=glfwCreateWindow(96,96,"Post effect test",0,0);
+            if(win==0) throw new IllegalStateException("No GL context");
+            glfwMakeContextCurrent(win);
+            GL.createCapabilities();
+            RenderSystem.initRenderThread();
+            Tesselator.init();
+            System.out.println("GL "+glGetString(GL_VERSION));
+            if (args.length==0) check();
+            else sample(args[0]);
+        } finally {
+            if(win!=0)glfwDestroyWindow(win);
+            glfwTerminate();
+        }
+    }
+}

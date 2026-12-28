@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+# Java 21, Python 3.11+, hidden desktop GL context. No launcher or game.
+set -euo pipefail
+cd "$(dirname "$0")/../.."
+game=$(cd "${1:?Pass the .minecraft directory or a matching mods fixture root}" && pwd)
+core=mods/exile-core/src/main/java/com/cybersicilian/exile_core
+dev="$PWD/mods/exile-core/build/moddev"
+deps="${GRADLE_USER_HOME:-$HOME/.gradle}/caches/modules-2/files-2.1"
+out=$(mktemp -d)
+trap 'rm -rf -- "$out"' EXIT
+jar="$game/mods/alexscaves-1.1.3-neoforge+1.21.1.jar"
+cp="$out:$jar:$(paste -sd: "$dev/gameTestServerLegacyClasspath.txt")"
+mkdir -p "$out/META-INF/services" "$out/test"
+echo OfflineMixin > "$out/META-INF/services/org.spongepowered.asm.service.IMixinService"
+echo 'OfflineMixin$Properties' > "$out/META-INF/services/org.spongepowered.asm.service.IGlobalPropertyService"
+python3 -B - "$out" "$jar" <<'PY'
+import hashlib, json, pathlib, sys, tomllib, zipfile
+out, jar = map(pathlib.Path, sys.argv[1:])
+pin = tomllib.loads(pathlib.Path("pack/mods/alexs-caves-continued.pw.toml").read_text())
+with jar.open("rb") as f:
+    assert jar.name == pin["filename"] and hashlib.file_digest(f,"sha512").hexdigest() == pin["download"]["hash"]
+with zipfile.ZipFile(jar) as z:
+    for name in ("irradiated","hologram","purple_witch"):
+        chain = json.loads(z.read("assets/alexscaves/shaders/post/"+name+".json"))
+        assert chain["targets"] == ["swap","final"]
+        assert [(p["intarget"],p["outtarget"]) for p in chain["passes"]] == [("final","swap"),("swap","final")] * 2
+        assert not any("auxtargets" in p for p in chain["passes"])
+source = json.loads(pathlib.Path("mods/exile-core/src/main/resources/exile_core.compat.mixins.json").read_text())
+hooks = ["alexscaves.CavePostChainMixin", "alexscaves.CaveTargetMixin"]
+for h in hooks:
+    assert source["client"].count(h)==1 and h not in source["mixins"]
+cfg = {k:source[k] for k in ("required", "minVersion", "package", "compatibilityLevel")}
+(out/"caves.json").write_text(json.dumps(dict(cfg,mixins=hooks)))
+PY
+for entry in "$dev"/artifacts/neoforge-21.1.267{,-merged,-client-extra-aka-minecraft-resources}.jar \
+    "$deps"/org.lwjgl/lwjgl*/3.3.3/*/*.jar "$deps"/io.github.llamalad7/mixinextras-neoforge/0.5.5/*/*.jar; do
+    [[ -f "$entry" ]] || { echo "Missing dependency $entry" >&2; exit 1; }
+    cp="$cp:$entry"
+done
+compile=(javac -J-Xmx320m -J-XX:ActiveProcessorCount=1 -proc:none --release 21 -sourcepath '' -cp "$cp")
+"${compile[@]}" -d "$out" "$core"/client/perf/{CavePostChain,TargetBindings}.java \
+    "$core"/mixin/compat/alexscaves/{CavePostChainMixin,CaveTargetMixin}.java tools/perf/frames/OfflineMixin.java
+"${compile[@]}" -d "$out/test" tools/perf/caves/*.java
+if [[ ${2:-} == --mac-footprint ]]; then
+    perf="$PWD/tools/perf"
+    cd "$out"
+    python3 -B "$perf/cave_physical.py" "$out/test:$cp"
+    exit
+fi
+cd "$out"
+args=(-Xmx320m -XX:ActiveProcessorCount=1 -ea -Djava.awt.headless=true)
+if [[ $(uname -s) == Darwin ]]; then args+=(-XstartOnFirstThread); fi
+java "${args[@]}" -cp "$out/test:$cp" CheckCaveGL

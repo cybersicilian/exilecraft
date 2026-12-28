@@ -162,6 +162,8 @@
     "sable.SharedPhysicsMixin",
     "neoforge.StateRegistryMixin",
     "draconicevolution.client.CrystalPonderMixin",
+    "alexscaves.CavePostChainMixin",
+    "alexscaves.CaveTargetMixin",
     "ambientsounds.AirPocketScannerMixin",
     "celestech.SkySpriteKeysMixin",
     "entityculling.CullingRulesMixin",
