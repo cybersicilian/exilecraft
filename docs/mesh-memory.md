@@ -378,6 +378,32 @@ It vanishes as lists open. Allocation totals count transient work and cannot be
 added to retained memory. Neither replay measures process footprint or FPS. Repeat
 the client checks above with the renderer mixins active after #3750 clearance.
 
+### Furniture buffer allocation
+
+With **Furniture geometry** enabled, both profiles now reuse one pair of bake
+buffers and one read buffer. Only one caller can borrow each at a time. Concurrent
+calls can allocate independently. Idle buffers have weak references and grow only
+to fit the largest page seen since collection. A full page needs 130,560 raw bytes.
+The stored page owns its compressed bytes. Changing the layout cannot reuse a stale
+geometry match.
+
+Two pairs of Java 21 `--quads` runs compared the previous 85-byte layout with the
+same layout using scratch buffers. The second pair reversed the order and included
+concurrent bakes and layout changes in setup. Each pair used a fresh 140 MiB JVM per
+side. These are cumulative allocations on the calling thread in MiB.
+
+| Stage | Previous | Reused buffers |
+|---|---:|---:|
+| Construct all 3,527 models from catalog entries | 1,118.75 / 1,116.98 | 1,008.07 / 1,013.84 |
+| First read of all 3,293 packed lists | 189.86 / 189.86 | 135.36 / 135.77 |
+
+The compressed pages totaled 19,936,883 bytes with the same SHA-256 in all four runs.
+The `--bounded` comparisons also matched every restored vertex, rotation and metadata
+digest across Compact and Normal with the three trials on and off. Default retained
+heap after baking stayed at 93.56 MiB above baseline. The 157–165 MiB reduction in
+allocation across both stages measures less temporary work. It gives no estimate
+of process RAM or FPS.
+
 ### Punchy snapshot names
 
 The experimental **Punchy snapshot names** switch (`exilecraft.optimize.poseKeys`) requires

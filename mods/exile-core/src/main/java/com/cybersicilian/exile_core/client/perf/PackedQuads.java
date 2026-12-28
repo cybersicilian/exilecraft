@@ -84,28 +84,31 @@ public final class PackedQuads extends ForwardingList<BakedQuad> implements Rand
         static final AtomicReference<WeakReference<Buffers>> available = new AtomicReference<>();
         Geometry previous;
         int boundary;
-        final byte[] raw = new byte[STRIDE * PAGE];
-        final byte[] compressed = new byte[LZ4Factory.safeInstance().fastCompressor().maxCompressedLength(raw.length)];
+        final byte[] raw;
+        final byte[] compressed;
+
+        Buffers(int length) {
+            raw = new byte[length];
+            compressed = new byte[LZ4Factory.safeInstance().fastCompressor().maxCompressedLength(length)];
+        }
     }
 
     private static PackedQuads page(List<BakedQuad> source, TextureAtlasSprite sprite,
                                     int start, int n, boolean columns) {
-        if (!columns) return encode(source, sprite, start, n, null);
         var ref = Buffers.available.getAndSet(null);
         var pair = ref == null ? null : ref.get();
-        if (pair == null) pair = new Buffers();
+        if (pair == null || pair.raw.length < STRIDE * n) pair = new Buffers(STRIDE * n);
         try {
-            return encode(source, sprite, start, n, pair);
+            return encode(source, sprite, start, n, columns, pair);
         } finally {
             Buffers.available.compareAndSet(null, new WeakReference<>(pair));
         }
     }
 
     private static PackedQuads encode(List<BakedQuad> source, TextureAtlasSprite sprite,
-                                      int start, int n, Buffers pair) {
+                                      int start, int n, boolean columns, Buffers pair) {
         int length = STRIDE * n;
-        boolean columns = pair != null;
-        byte[] bytes = columns ? pair.raw : new byte[length];
+        byte[] bytes = pair.raw;
         var data = ByteBuffer.wrap(bytes).order(ByteOrder.nativeOrder());
         int step = n * Integer.BYTES;
         int positionStep = (columns ? 3 : 5) * step;
@@ -134,13 +137,14 @@ public final class PackedQuads extends ForwardingList<BakedQuad> implements Rand
             }
         }
         var codec = LZ4Factory.safeInstance().fastCompressor();
+        byte[] scratch = pair.compressed;
+        // Either layout may overwrite the cached raw body, even on a failed pack.
+        Geometry body = pair.previous;
+        pair.previous = null;
         if (columns) {
             int boundary = BODY * n;
-            byte[] scratch = pair.compressed;
             // The previous body lives in the front of the idle scratch array.
             // Only reuse it on a full byte match, even across reloads and rotations.
-            Geometry body = pair.previous;
-            pair.previous = null;
             if (body == null || pair.boundary != boundary
                     || !Arrays.equals(bytes, 0, boundary, scratch, 0, boundary)) {
                 int size = codec.compress(bytes, 0, boundary, scratch, 0, scratch.length);
@@ -157,8 +161,8 @@ public final class PackedQuads extends ForwardingList<BakedQuad> implements Rand
             page.geometry = body;
             return page;
         }
-        byte[] compressed = codec.compress(bytes);
-        return compressed.length < length ? new PackedQuads(sprite, n, compressed, false, null) : null;
+        int size = codec.compress(bytes, 0, length, scratch, 0, scratch.length);
+        return size < length ? new PackedQuads(sprite, n, Arrays.copyOf(scratch, size), false, null) : null;
     }
 
     // Indexed access need only thaw one page. A mutable view or iterator opens
@@ -196,17 +200,17 @@ public final class PackedQuads extends ForwardingList<BakedQuad> implements Rand
             return joined;
         }
         var codec = LZ4Factory.safeInstance().safeDecompressor();
-        if (!columns) return unpack(ByteBuffer.wrap(codec.decompress(packed, count * STRIDE)));
-        int boundary = BODY * count, length = STRIDE * count;
+        int boundary = columns ? BODY * count : 0;
+        int length = STRIDE * count;
         var ref = READ.getAndSet(null);
         byte[] bytes = ref == null ? null : ref.get();
         if (bytes == null || bytes.length < length) bytes = new byte[length];
         try {
-            byte[] body = geometry.bytes;
-            if (codec.decompress(body, 0, body.length, bytes, 0, boundary) != boundary
-                    || codec.decompress(packed, 0, packed.length, bytes, boundary, length - boundary) != length - boundary)
+            if (columns && codec.decompress(geometry.bytes, 0, geometry.bytes.length, bytes, 0, boundary) != boundary)
+                throw new IllegalStateException("Truncated furniture geometry");
+            if (codec.decompress(packed, 0, packed.length, bytes, boundary, length - boundary) != length - boundary)
                 throw new IllegalStateException("Truncated furniture page");
-            return unpack(ByteBuffer.wrap(bytes));
+            return unpack(ByteBuffer.wrap(bytes, 0, length));
         } finally {
             READ.compareAndSet(null, new WeakReference<>(bytes));
         }

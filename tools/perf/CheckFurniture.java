@@ -278,6 +278,36 @@ public final class CheckFurniture {
         System.out.println("PASS identity, nonidentity and custom comparison");
     }
 
+    // Interleave both formats on the same thread. Open after the option changes,
+    // so a retained page must own its bytes and remember its original layout.
+    private static void mixedPages(ArrayList<BakedQuad> source) {
+        String key = "exilecraft.optimize.furnitureColumns";
+        String saved = System.getProperty(key);
+        try {
+            var small = new ArrayList<>(source.subList(0, 24));
+            var pending = new ArrayList<List<BakedQuad>>();
+            for (boolean split : new boolean[]{true, false, true}) {
+                System.setProperty(key, Boolean.toString(split));
+                pending.add(PackedQuads.pack(source));
+                if (!split) pending.add(PackedQuads.pack(small));
+            }
+            System.setProperty(key, "false");
+            for (var page : pending) {
+                assert page instanceof PackedQuads;
+                for (int i = 0; i < page.size(); i++) {
+                    var expected = source.get(i);
+                    var restored = page.get(i);
+                    assert restored.getSprite() == expected.getSprite();
+                    assert restored.isShade() == expected.isShade();
+                    assert Arrays.equals(restored.getVertices(), expected.getVertices());
+                }
+            }
+        } finally {
+            if (saved == null) System.clearProperty(key);
+            else System.setProperty(key, saved);
+        }
+    }
+
     private static void variants(List<BakedQuad> source, PackedQuads first) throws Exception {
         var sprite = new TextureAtlasSprite(774);
         var other = new ArrayList<BakedQuad>();
@@ -377,6 +407,7 @@ public final class CheckFurniture {
             for (int j = 3; j < 32; j += 8) words[j] = -1;
             list.add(new BakedQuad(words, -1, Direction.NORTH, sprite, i % 2 == 0));
         }
+        mixedPages(list);
         var packed = PackedQuads.pack(list);
         assert packed instanceof PackedQuads && !packed.isEmpty() && packed.size() == list.size();
         if (Boolean.getBoolean("exilecraft.optimize.furnitureColumns"))
@@ -386,6 +417,16 @@ public final class CheckFurniture {
             var one = pool.submit(() -> { gate.await(); return packed.get(0); });
             var two = pool.submit(() -> { gate.await(); return packed.get(0); });
             assert one.get() == two.get();
+            var separate = new ArrayList<>(list.reversed());
+            var left = pool.submit(() -> { gate.await(); return PackedQuads.pack(list); });
+            var right = pool.submit(() -> { gate.await(); return PackedQuads.pack(separate); });
+            var forward = left.get();
+            var reverse = right.get();
+            assert forward instanceof PackedQuads && reverse instanceof PackedQuads;
+            for (int i = 0; i < list.size(); i++) {
+                assert forward.get(i).getVertices()[0] == i;
+                assert reverse.get(i).getVertices()[0] == list.size() - i - 1;
+            }
         }
         assert packed.getFirst().getVertices()[0] == 0;
         packed.get(0).getVertices()[0] = -42;
@@ -518,7 +559,9 @@ public final class CheckFurniture {
         String previous = null;
         BBModel model = null;
         int total = 0, groups = 0, eligible = 0;
-        long bytes = 0;
+        var counter = (com.sun.management.ThreadMXBean) java.lang.management.ManagementFactory.getThreadMXBean();
+        var digest = MessageDigest.getInstance("SHA-256");
+        long bytes = 0, bakeBytes = 0, openBytes = 0;
         for (var entry : entries) {
             if (!entry.model.equals(previous)) {
                 try (var in = z.getInputStream(z.getEntry(ROOT + "models/bbmodel/" + entry.model + ".bbmodel"))) {
@@ -533,7 +576,9 @@ public final class CheckFurniture {
             var original = new BlockbenchModel(settings, model, k -> sprite).getQuads(null, null, null);
             assert !(original instanceof PackedQuads);
             System.setProperty("exilecraft.optimize.decocraftQuads", "true");
+            long before = counter.getCurrentThreadAllocatedBytes();
             var bakedModel = new BlockbenchModel(settings, model, k -> sprite);
+            bakeBytes += counter.getCurrentThreadAllocatedBytes() - before;
             for (var side : Direction.values()) assert bakedModel.getQuads(null, side, null).isEmpty();
             var actual = bakedModel.getQuads(null, null, null);
             int count = original.size();
@@ -543,8 +588,12 @@ public final class CheckFurniture {
             if (actual instanceof PackedQuads) {
                 groups++;
                 eligible += count;
-                bytes += ((byte[]) field.get(actual)).length;
+                byte[] page = (byte[]) field.get(actual);
+                bytes += page.length;
+                digest.update(page);
+                before = counter.getCurrentThreadAllocatedBytes();
                 var first = actual.getFirst();
+                openBytes += counter.getCurrentThreadAllocatedBytes() - before;
                 assert field.get(actual) == null && first == actual.getFirst();
             }
             for (int i = 0; i < count; i++) {
@@ -559,6 +608,8 @@ public final class CheckFurniture {
         assert total == 964046 && groups == 3293 && eligible == 749818;
         System.out.printf("variants=%d quads=%d groups=%d eligible=%d coldBytes=%d%n",
                 entries.size(), total, groups, eligible, bytes);
+        System.out.printf("pageDigest=%s bakeBytes=%d openBytes=%d%n",
+                HexFormat.of().formatHex(digest.digest()), bakeBytes, openBytes);
     }
 
     public static void main(String[] args) throws Exception {
