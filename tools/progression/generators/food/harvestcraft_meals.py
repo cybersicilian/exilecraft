@@ -89,4 +89,3 @@ def balance(index, folder, ingredients, meals):
         if stem.endswith("popsicle"):
             meal.update(row(110, 6, 0, 0, 3, "cooked", "fruit"))
             meal.pop("table_effect", None)
-

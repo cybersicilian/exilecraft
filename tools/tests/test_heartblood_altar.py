@@ -140,6 +140,18 @@ class HeartbloodAltar(unittest.TestCase):
         self.assertEqual(rites["heart_ward"]["offering"], "exile_core:congealed_blood")
         self.assertEqual(rites["heart_ward"]["school"], "blood")
 
+    def test_heart_ward_requires_one_act_five_altar_batch(self):
+        ward = read(DATA / "exile/multiblocks/heartblood_circle.json")["properties"]["rites"]["heart_ward"]
+        rows = read(DATA / "exile/progression/materials.json")["entries"]
+        material = next(r for r in rows if r["id"] == ward["offering"])
+        self.assertEqual((material["act"], material["station"]), (5, "neovitae:ara_vitae"))
+        recipe = read(ROOT / "datapacks/exile-progression/data/exile_core/recipe/roles/congealed_blood.json")
+        self.assertEqual(recipe["type"], "neovitae:ara_vitae_recipe")
+        self.assertEqual((recipe["minTier"], recipe["bloodNeeded"]), (1, 500))
+        self.assertEqual(recipe["input"], {"tag": "c:dusts/salt"})
+        self.assertEqual(recipe["output"], {"id": ward["offering"], "count": ward["count"]})
+        self.assertEqual(ward["count"], 2)
+
     def test_world_rites_and_book(self):
         rites = read(DATA / "exile/multiblocks/heartblood_circle.json")["properties"]["rites"]
         self.assertEqual([r["tier"] for r in rites.values()], [1]*5 + [2]*5 + [3]*5)

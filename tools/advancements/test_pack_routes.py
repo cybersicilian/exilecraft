@@ -56,4 +56,3 @@ class PackRoutes(unittest.TestCase):
         spawns = json.loads((CORE / "exile/structure_spawns/mineshafts.json").read_text())["spawns"]
         self.assertEqual([(s["structures"], s["entity"]) for s in spawns],
                          [("#exile_core:mine_workings", "minecraft:cave_spider")])
-
