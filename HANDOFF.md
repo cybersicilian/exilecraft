@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 08:54 MST, by codex-mcp-client: #3737 Playback 3a36f97f4. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 08:55 MST, by codex-mcp-client: Crop grist art 678fb53a68. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
