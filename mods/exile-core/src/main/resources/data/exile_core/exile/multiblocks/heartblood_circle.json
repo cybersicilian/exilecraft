@@ -46,7 +46,13 @@
       "red_briar": {"school":"blood","pattern":["NBN","GFG"],"seconds":1,"radius":0,"resonance":68,"ticks":160,"extra_seconds":0,"extra_radius":0,"tier":5,"blood":4,"offering":"exile_core:congealed_blood","count":4},
       "hollow_bell": {"school":"eldritch","pattern":["INI","FTF"],"seconds":45,"radius":24,"resonance":60,"ticks":160,"extra_seconds":0,"extra_radius":0,"tier":5,"blood":4,"offering":"minecraft:echo_shard","count":4},
       "rally": {"school":"holy","pattern":["GTG","DFD"],"seconds":90,"radius":16,"resonance":64,"ticks":160,"extra_seconds":0,"extra_radius":0,"tier":5,"blood":4,"offering":"minecraft:gold_ingot","count":4},
-      "white_ash": {"school":"holy","pattern":["DBD","AFA"],"seconds":1,"radius":16,"resonance":56,"ticks":160,"extra_seconds":0,"extra_radius":0,"tier":5,"blood":4,"offering":"minecraft:honeycomb","count":4}
+      "white_ash": {"school":"holy","pattern":["DBD","AFA"],"seconds":1,"radius":16,"resonance":56,"ticks":160,"extra_seconds":0,"extra_radius":0,"tier":5,"blood":4,"offering":"minecraft:honeycomb","count":4},
+      "star_haste": {"school":"evocation","pattern":["TFT","CAC"],"seconds":9,"radius":0,"resonance":18,"ticks":60,"extra_seconds":0,"extra_radius":0,"tier":1,"blood":1},
+      "star_speed": {"school":"evocation","pattern":["FAF","RCR"],"seconds":9,"radius":0,"resonance":18,"ticks":60,"extra_seconds":0,"extra_radius":0,"tier":1,"blood":1},
+      "star_leap": {"school":"evocation","pattern":["FCF","FAF"],"seconds":9,"radius":0,"resonance":26,"ticks":80,"extra_seconds":0,"extra_radius":0,"tier":2,"blood":2,"offering":"minecraft:feather","count":1},
+      "star_guard": {"school":"holy","pattern":["CFC","TAT"],"seconds":9,"radius":0,"resonance":30,"ticks":90,"extra_seconds":0,"extra_radius":0,"tier":2,"blood":2,"offering":"minecraft:copper_ingot","count":1},
+      "star_might": {"school":"fire","pattern":["BFB","GAG"],"seconds":9,"radius":0,"resonance":40,"ticks":110,"extra_seconds":0,"extra_radius":0,"tier":3,"blood":3,"offering":"minecraft:blaze_powder","count":2},
+      "star_renewal": {"school":"holy","pattern":["DFD","GWG"],"seconds":9,"radius":0,"resonance":52,"ticks":140,"extra_seconds":0,"extra_radius":0,"tier":4,"blood":4,"offering":"minecraft:honeycomb","count":3}
     },
     "focus": {"C":"minecraft:copper_ingot","A":"minecraft:amethyst_shard","F":"minecraft:feather","S":"minecraft:snowball","K":"minecraft:kelp","D":"minecraft:dandelion","B":"minecraft:blaze_powder","I":"minecraft:ink_sac","G":"minecraft:gold_ingot","N":"minecraft:bone","W":"minecraft:wheat","T":"minecraft:iron_ingot","R":"minecraft:redstone"},
     "sacrifices": ["minecraft:rotten_flesh", "minecraft:spider_eye"],

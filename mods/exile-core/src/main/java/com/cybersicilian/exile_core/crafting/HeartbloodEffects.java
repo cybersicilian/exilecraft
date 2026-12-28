@@ -74,6 +74,7 @@ final class HeartbloodEffects {
     }
 
     static ParticleOptions mote(Action action) {
+        if (action.star()) return ParticleTypes.END_ROD;
         return switch (action) {
             case FROST_THORN -> ParticleTypes.SNOWFLAKE;
             case GALE_NAIL -> ParticleTypes.CLOUD;
@@ -117,7 +118,7 @@ final class HeartbloodEffects {
                 level.sendParticles(ParticleTypes.END_ROD,origin.x,origin.y,origin.z,0,Math.cos(a),0,Math.sin(a),.43);
             }
         } else if (action != Action.FEATHERFALL) {
-            Cue.burst(level,action.ward() || action.aid() || action == Action.HOLLOW_BELL || action == Action.RIME_BIND || action.weather() ? origin : player.position().add(0,1,0),
+            Cue.burst(level,action.star() || action.ward() || action.aid() || action == Action.HOLLOW_BELL || action == Action.RIME_BIND || action.weather() ? origin : player.position().add(0,1,0),
                     SoundEvents.AMETHYST_BLOCK_RESONATE,.65f,1.1f,mote(action),24);
         } else {
             Cue.burst(level,origin,SoundEvents.ELYTRA_FLYING,.6f,1.5f,ParticleTypes.GUST,1);

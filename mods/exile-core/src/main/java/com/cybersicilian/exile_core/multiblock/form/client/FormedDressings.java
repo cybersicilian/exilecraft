@@ -6,6 +6,7 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.phys.AABB;
 
 /**
  * What a formed machine holds, drawn over its model or frame (#2374): a curing chamber's cuts on their chains, a
@@ -16,6 +17,7 @@ public final class FormedDressings {
     /** Draws what the machine holds; the pose is at the controller cell's corner, world axes (not turned). */
     @FunctionalInterface
     public interface Dressing {
+        default AABB bounds(FormedMasterBlockEntity be, AABB box) { return box; }
         void draw(FormedMasterBlockEntity be, float partial, PoseStack pose, MultiBufferSource buffers, int light, int overlay);
     }
 
@@ -24,6 +26,11 @@ public final class FormedDressings {
     private FormedDressings() {}
 
     public static void register(ResourceLocation definition, Dressing dressing) { BY_DEFINITION.put(definition, dressing); }
+
+    static AABB bounds(FormedMasterBlockEntity be) {
+        Dressing d = BY_DEFINITION.get(be.definition());
+        return d == null ? be.renderBox() : d.bounds(be,be.renderBox());
+    }
 
     static void draw(FormedMasterBlockEntity be, float partial, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
         Dressing d = BY_DEFINITION.get(be.definition());

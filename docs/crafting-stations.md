@@ -178,23 +178,31 @@ The four pots become chalices when the cairn forms. An older nine-block cairn mu
 dismantled and re-formed with the pots. Breaking a base block leaves the altar and its wells in place
 but empties the chalices. The side still works boss recipes on the free-standing altar.
 
-**Supercharging.** Use one Nether Star on the front basin or a formed base stone. Sparks rise from
-the working Cairn. Under open sky a golden beam marks it from afar. It grants Haste to nearby players, even indoors. Look at the base to read the
-effect and range. The star stays in place through rites and reloads. Dismantling the base drops it.
-An old Beacon can be mined and used on the altar in place of the star.
+**Supercharging.** Fit one Nether Star to the front basin or a formed base stone. A golden beam marks
+the charged Cairn under open sky. Indoors the rites work just as well. An old Beacon fits in place of
+the star. Dismantle the base to reclaim the star.
 
-Touch the basin or a formed stone with a focus to tune the aura. Keep the focus. No blood or
-resonance is spent. The aura refreshes every five seconds and fades within nine seconds of leaving.
+Each completed course gains carved edging and a corner stone above each socket. Count the gilt strokes
+on the middle seal to read the layer. Filled cups lift red sparks. As you channel, they spiral inward
+toward the basin. A turning crown marks a fitted star even under a roof.
 
-| Complete layers | Radius | New options |
-| --- | --- | --- |
-| 1 | 20 blocks | Iron ingot for Haste, sugar for Speed |
-| 2 | 30 blocks | Feather for Jump Boost, copper ingot for Resistance |
-| 3 | 40 blocks | Blaze powder for Strength |
-| 4 | 50 blocks | Regeneration alongside the selected effect |
-| 5 | 60 blocks | The selected effect rises to level II |
+**Star rites.** Open the book at the basin and choose the Nether Star tab. Arrange the six wells, fill the
+chalices, hold the sacrifice in your offhand and channel at the basin. A fitted star stays put. Each successful
+rite spends its own blood, sacrifice and Resonance. The reusable well items stay in place.
 
-A gap in the foundations shortens the range. Haste replaces a locked effect until the layer is repaired.
+| Layer | Aura | Far / near | Blood | Offhand sacrifice | Resonance |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Haste | TFT / CAC | 1 | — | 18 over 3s |
+| 1 | Speed | FAF / RCR | 1 | — | 18 over 3s |
+| 2 | Jump Boost | FCF / FAF | 2 | 1 × feather | 26 over 4s |
+| 2 | Resistance | CFC / TAT | 2 | 1 × copper ingot | 30 over 4.5s |
+| 3 | Strength | BFB / GAG | 3 | 2 × blaze powder | 40 over 5.5s |
+| 4 | Regeneration | DFD / GWG | 4 | 3 × honeycomb | 52 over 7s |
+
+A new primary rite replaces the previous primary on release. Regeneration binds separately and can run
+alongside any primary. The aura refreshes every five seconds for players within 20, 30, 40, 50 or 60 blocks
+at layers I through V. Layer V raises the primary to level II. Breaking a course pauses any rite that needs it.
+Repairing the course restores it. Auras fade within nine seconds of leaving. Look at the base to see the effect and range.
 
 For the Gaia Guardian, keep a flat, clear arena around the charged altar. Place a Gaia Pylon at each
 of the four corners four blocks east or west and four north or south, one block above altar height.

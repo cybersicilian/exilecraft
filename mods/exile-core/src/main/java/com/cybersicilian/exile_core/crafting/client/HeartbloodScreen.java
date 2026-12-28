@@ -37,7 +37,7 @@ final class HeartbloodScreen extends Screen {
     private int page,leaf=1,selected,x,y,time,received,notice;
     private final Control[] rows=new Control[com.cybersicilian.exile_core.crafting.HeartbloodMessages.RITES.size()];
     private Control cast;
-    private final Control[] tiers=new Control[5];
+    private final Control[] tiers=new Control[6];
     private Component hint;
 
     private HeartbloodScreen(Panel snapshot) {
@@ -50,7 +50,7 @@ final class HeartbloodScreen extends Screen {
     private void follow() {
         for (int i=0;i<panel.rites().size();i++) if (panel.rites().get(i).action()==panel.matched()) {
             selected=i;
-            leaf=spell().tier();
+            leaf=spell().leaf();
         }
     }
 
@@ -73,12 +73,17 @@ final class HeartbloodScreen extends Screen {
 
     private boolean channel() { return panel.state()==State.CHANNEL; }
     private Spell spell() { return panel.rites().get(selected); }
-    private boolean locked(Spell s) { return panel.state()==State.BUILD || s.tier()>panel.tier() || s.school().openAct()>panel.act(); }
+    private boolean locked(Spell s) { return panel.state()==State.BUILD || s.tier()>panel.tier() || s.school().openAct()>panel.act() || s.action().star() && !panel.charged(); }
+    private boolean bound(Spell s) {
+        return s.action()==Action.STAR_RENEWAL ? panel.renewal() : s.action()==panel.primary();
+    }
     private Component status() {
         Spell s=spell();
         if (panel.state()==State.BUILD) return label("state.build");
         if (s.tier()>panel.tier()) return label("state.tier",ROMAN[s.tier()]);
         if (s.school().openAct()>panel.act()) return label("state.locked",s.school().openAct());
+        if (s.action().star() && !panel.charged()) return label("state.star");
+        if (s.action().star() && bound(s) && panel.state()!=State.DONE) return label("star.bound");
         if (s.action()!=panel.matched()) return label("state.pattern");
         if(panel.state()==State.READY) return label("state.ready",String.format(Locale.ROOT,"%.1f",s.ticks()/20f));
         return label("state."+panel.state().name().toLowerCase(Locale.ROOT));
@@ -87,11 +92,12 @@ final class HeartbloodScreen extends Screen {
     @Override protected void init() {
         x=(width-W)/2;
         y=(height-H)/2;
-        for(int i=0;i<tiers.length;i++) tiers[i]=addRenderableWidget(new Control(x+30+23*i,y+41,23,15,10+i,label("tier",ROMAN[i+1])));
+        for(int i=0;i<tiers.length;i++) tiers[i]=addRenderableWidget(new Control(x+29+20*i,y+41,20,15,10+i,i==5 ? label("star.tab") : label("tier",ROMAN[i+1])));
         for(int i=0;i<rows.length;i++) rows[i]=addRenderableWidget(new Control(x+30,y+58,119,22,20+i,Component.empty()));
         addRenderableWidget(new Control(x+29,y+176,34,16,1,label("blood")));
         addRenderableWidget(new Control(x+63,y+176,39,16,2,label("layers")));
         addRenderableWidget(new Control(x+102,y+176,46,16,3,label("fittings")));
+        tiers[5].setTooltip(Tooltip.create(label("star.help")));
         cast=addRenderableWidget(new Control(x+181,y+177,103,16,-1,status()));
         refresh();
     }
@@ -102,9 +108,10 @@ final class HeartbloodScreen extends Screen {
         for(int i=0;i<rows.length;i++) {
             var s=panel.rites().get(i);
             var row=rows[i];
-            row.visible=s.tier()==leaf;
+            row.visible=s.leaf()==leaf;
             if(!row.visible) continue;
-            row.setY(y+58+22*n++);
+            row.setHeight(s.action().star() ? 18 : 22);
+            row.setY(y+58+row.getHeight()*n++);
             row.active=!channel() || i==selected;
             row.setMessage(label(s.action().key()));
             row.setTooltip(Tooltip.create(label("inspect",row.getMessage(),ROMAN[s.tier()],s.school().openAct())));
@@ -127,6 +134,7 @@ final class HeartbloodScreen extends Screen {
         var narration=title.copy().append(" ").append(detail(s)).append(" ").append(label("speak",label(s.action().key()),status(),
                 Integer.bitCount(panel.cups()),s.blood(),s.cost(),offering(s)));
         if(s.action().ward() || s.action().aid()) narration.append(" ").append(label(s.action().key()+".help",s.seconds(),s.radius()));
+        if(s.action().star()) narration.append(" ").append(label("star.help"));
         if(s.action().ward()) narration.append(" ").append(label("ward_help"));
         return narration;
     }
@@ -175,6 +183,8 @@ final class HeartbloodScreen extends Screen {
     }
 
     private Component detail(Spell s) {
+        if (s.action().star()) return label("star.range",s.radius(),
+                panel.tier()==5 && s.action()!=Action.STAR_RENEWAL ? "II" : "I");
         return label(s.action().key()+".detail",s.seconds(),s.radius());
     }
 
@@ -197,12 +207,16 @@ final class HeartbloodScreen extends Screen {
         Component line=s.action().ward() ? label("ward") : s.action().weather() ? label(panel.localSky() ? "local" : "world") :
                 s.action()==Action.SOUL_STITCH ? soulName() : s.count()>0 ? new ItemStack(s.offering()).getHoverName() :
                 label("focus_hint");
+        if(s.action().star()) line=label(!panel.charged() ? "state.star" : bound(s) ?
+                (panel.tier()<s.tier() ? "dormant" : "star.bound") :
+                s.action()==Action.STAR_RENEWAL ? "star.secondary" : "star.primary");
         if(channel() && !s.action().weather() && s.action()!=Action.SOUL_STITCH)
             line=label("time",String.format(Locale.ROOT,"%.1f",(s.ticks()-elapsed)/20f));
         if(font.width(line)>115) line=Component.literal(font.plainSubstrByWidth(line.getString(),107)+"…");
         center(g,line,cx,y+109,accent);
         if(inside(mx,my,cx-56,y+35,112,84)) {
-            if(s.action().ward()) hint=label(s.action().key()+".help").copy().append(" ").append(label("ward_help"));
+            if(s.action().star()) hint=label("star.help");
+            else if(s.action().ward()) hint=label(s.action().key()+".help").copy().append(" ").append(label("ward_help"));
             else if(s.action().aid()) hint=label(s.action().key()+".help",s.seconds(),s.radius());
             else hint=s.action()==Action.SOUL_STITCH ? label("soul_help") :
                     s.action().weather() ? label("sky_help") : label("reusable");
@@ -331,9 +345,9 @@ final class HeartbloodScreen extends Screen {
                 if(id>=20) selected=id-20;
                 else {
                     leaf=id-9;
-                    if(spell().tier()!=leaf) for(int i=0;i<rows.length;i++)
-                        if(panel.rites().get(i).tier()==leaf){ selected=i; break; }
-                    if(panel.rites().stream().anyMatch(s -> s.tier()==leaf && s.action()==panel.matched())) follow();
+                    if(spell().leaf()!=leaf) for(int i=0;i<rows.length;i++)
+                        if(panel.rites().get(i).leaf()==leaf){ selected=i; break; }
+                    if(panel.rites().stream().anyMatch(s -> s.leaf()==leaf && s.action()==panel.matched())) follow();
                 }
                 page=0;
             } else page=page==id ? 0 : id;
@@ -345,20 +359,22 @@ final class HeartbloodScreen extends Screen {
             if(id>=20) {
                 Spell s=panel.rites().get(id-20);
                 boolean chosen=id-20==selected && page==0;
-                if(chosen) ribbon(g,l,top+1,width,20,lit);
-                else if(lit) g.fill(l,top+1,l+width,top+21,0x307D3017);
-                emblem(g,l+12,top+11,19,s.action());
-                text(g,getMessage(),l+26,top+7,chosen ? Dusk.GILT_HI : locked(s) ? FADED : INK,80);
-                int x0=l+109,yy=top+10,color=opaque(chosen ? Dusk.GILT_HI : RED);
+                if(chosen) ribbon(g,l,top+1,width,height-2,lit);
+                else if(lit) g.fill(l,top+1,l+width,top+height-1,0x307D3017);
+                emblem(g,l+12,top+height/2,height-3,s.action());
+                text(g,getMessage(),l+26,top+height/2-4,chosen ? Dusk.GILT_HI : locked(s) ? FADED : INK,80);
+                int x0=l+109,yy=top+height/2,color=opaque(chosen ? Dusk.GILT_HI : RED);
                 if(locked(s)) {
                     DuskArt.box(g,x0-2,yy-4,5,6,color);
                     g.fill(x0-3,yy,x0+4,yy+5,color);
-                } else if(s.action()==panel.matched()) DuskArt.diamond(g,x0,yy,2,color);
+                } else if(s.action().star() && bound(s)) DuskArt.diamond(g,x0,yy,4,color);
+                else if(s.action()==panel.matched()) DuskArt.diamond(g,x0,yy,2,color);
                 return;
             }
             if(id>=0) {
                 boolean selectedTab=id>=10 ? id-9==leaf && page==0 : id==page;
-                center(g,getMessage(),l+width/2,top+4,selectedTab || lit ? RED : INK);
+                if(id==15) g.renderItem(new ItemStack(Items.NETHER_STAR),l+2,top-1);
+                else center(g,getMessage(),l+width/2,top+4,selectedTab || lit ? RED : INK);
                 if(selectedTab || lit) g.fill(l+5,top+height-1,l+width-5,top+height,opaque(RED));
                 return;
             }

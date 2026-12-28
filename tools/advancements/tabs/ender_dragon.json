@@ -43,7 +43,7 @@
       "icon": "exile_core:heartblood_altar",
       "title": "A Star in Stone",
       "recipe_items": ["exile_core:heartblood_altar"],
-      "description": "Use a Nether Star on the front basin of a formed Ritual Cairn. Its aura reaches farther with each complete layer.",
+      "description": "Use a Nether Star on the front basin of a formed Ritual Cairn. Channel a rite from the Star page to bind an aura. Each layer extends its reach.",
       "criteria": [
         {
           "kind": "hint",
@@ -705,7 +705,7 @@
       "icon": "exile_core:heartblood_altar",
       "title": "Supercharge the Cairn",
       "frame": "task",
-      "description": "Use a Nether Star on the front basin of a formed Ritual Cairn. Its aura reaches farther with each complete layer.",
+      "description": "Use a Nether Star on the front basin of a formed Ritual Cairn. Channel a rite from the Star page to bind an aura. Each layer extends its reach.",
       "criteria": [
         {
           "kind": "advancement",

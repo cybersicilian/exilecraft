@@ -28,6 +28,12 @@ final class PlinthArt {
 
     static void emblem(GuiGraphics g,int x,int y,int size,Action action) {
         var symbol=switch(action) {
+            case STAR_HASTE -> Items.IRON_INGOT;
+            case STAR_SPEED -> Items.SUGAR;
+            case STAR_LEAP -> Items.FEATHER;
+            case STAR_GUARD -> Items.COPPER_INGOT;
+            case STAR_MIGHT -> Items.BLAZE_POWDER;
+            case STAR_RENEWAL -> Items.HONEYCOMB;
             case FROST_THORN -> Items.SNOWBALL;
             case GALE_NAIL -> Items.FEATHER;
             case BELL_BRAND -> Items.BELL;

@@ -1,0 +1,109 @@
+package com.cybersicilian.exile_core.crafting.client;
+
+import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.crafting.HeartbloodCircle;
+import com.cybersicilian.exile_core.crafting.CraftingStumpBlock;
+import com.cybersicilian.exile_core.crafting.StarAura;
+import com.cybersicilian.exile_core.crafting.StationKind;
+import com.cybersicilian.exile_core.multiblock.form.FormedMasterBlockEntity;
+import com.cybersicilian.exile_core.multiblock.form.client.FormedDressings;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Axis;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.Sheets;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.client.resources.model.BakedModel;
+import net.minecraft.client.resources.model.ModelResourceLocation;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.phys.AABB;
+
+/** The stone stays mineable. A completed course gets four carved faces and a keystone on each corner. */
+final class CairnDressing implements FormedDressings.Dressing {
+    private static final ModelResourceLocation EMBER = id("ember"), ORBIT = id("orbit");
+    private record Course(int tier, ModelResourceLocation ledge, ModelResourceLocation key) {
+        Course(int tier) { this(tier,id("ledge_"+tier),id("keystone_"+tier)); }
+    }
+    private static final Course[] COURSES = {new Course(2),new Course(3),new Course(4),new Course(5)};
+
+    static void register() {
+        FormedDressings.register(HeartbloodCircle.ID,new CairnDressing());
+    }
+
+    private static ModelResourceLocation id(String name) {
+        return ModelResourceLocation.standalone(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID,"formed/heartblood_"+name));
+    }
+
+    @Override public AABB bounds(FormedMasterBlockEntity be, AABB box) {
+        // Includes the 11-wide bottom course and the moving seal over the basin.
+        return box.minmax(new AABB(be.getBlockPos()).inflate(5.5,4.5,5.5));
+    }
+
+    @Override public void draw(FormedMasterBlockEntity be, float partial, PoseStack pose, MultiBufferSource buffers,
+                               int light, int overlay) {
+        var level = be.getLevel();
+        if (level==null || CraftingStumpBlock.kind(level.getBlockState(be.controllerPos().above()))
+                != StationKind.HEARTBLOOD_ALTAR) return;
+        var data = be.data();
+        var models = Minecraft.getInstance().getModelManager();
+        int tier = data.getInt("cairn_tier");
+        boolean star = StarAura.charged(be);
+        long now = level.getGameTime();
+        double t = ((now % 240)+partial)*Math.PI/120;
+        float phase = HeartbloodCircle.channelPhase(be,now,partial);
+        boolean awake = star || phase>0 || data.getBoolean("awakened");
+        int glow = awake ? LightTexture.FULL_BRIGHT : light;
+        pose.pushPose();
+        pose.translate(.5,0,.5);
+        for (Course c : COURSES) {
+            if (tier<c.tier) break;
+            var ledge = models.getModel(c.ledge);
+            var key = models.getModel(c.key);
+            if (ledge==models.getMissingModel() || key==models.getMissingModel()) continue;
+            pose.pushPose();
+            pose.translate(0,2-c.tier,0);
+            for (int side=0;side<4;side++) {
+                drawPart(ledge,pose,buffers,light,4);
+                pose.pushPose();
+                double wave = t*4 - c.tier*Math.PI/2 + side*Math.PI/2;
+                double lift = awake ? .28+.12*Math.sin(wave)+phase*.35 : 0;
+                pose.translate(c.tier,.26+(c.tier+1)/16.0+lift,c.tier);
+                if (awake) pose.mulPose(Axis.YP.rotation((float)((t+phase*Math.PI)*(c.tier%2==0 ? 1 : -1))));
+                drawPart(key,pose,buffers,glow,1);
+                pose.popPose();
+                pose.mulPose(Axis.YP.rotationDegrees(90));
+            }
+            pose.popPose();
+        }
+        if (awake) {
+            var ember = models.getModel(EMBER);
+            for (int i=0;i<4;i++) {
+                if (!data.getBoolean("cup_"+i) || ember==models.getMissingModel()) continue;
+                var d = HeartbloodCircle.cupPos(be,i).subtract(be.controllerPos());
+                pose.pushPose();
+                pose.mulPose(Axis.YP.rotation((float)(phase*Math.PI*2)));
+                pose.translate(d.getX()*(1-phase),2.03+.09*Math.sin(t*4+i*Math.PI/2)+phase*.9,d.getZ()*(1-phase));
+                pose.mulPose(Axis.YP.rotation((float)(3*t)));
+                drawPart(ember,pose,buffers,glow,1);
+                pose.popPose();
+            }
+        }
+        if (star || phase>0) {
+            var orbit = models.getModel(ORBIT);
+            pose.translate(0,2.42+.1*Math.sin(3*t)+phase*.55,0);
+            pose.mulPose(Axis.YP.rotation((float)(2*t+phase*2*Math.PI)));
+            if (orbit!=models.getMissingModel()) drawPart(orbit,pose,buffers,glow,1.45f-phase*.6f);
+        }
+        pose.popPose();
+    }
+
+    private static void drawPart(BakedModel model, PoseStack pose, MultiBufferSource buffers, int light, float scale) {
+        pose.pushPose();
+        pose.scale(scale,scale,scale);
+        pose.translate(-.5,-.5,-.5);
+        Minecraft.getInstance().getBlockRenderer().getModelRenderer().renderModel(pose.last(),
+                buffers.getBuffer(Sheets.cutoutBlockSheet()),null,model,1,1,1,light,OverlayTexture.NO_OVERLAY);
+        pose.popPose();
+    }
+}

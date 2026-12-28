@@ -118,13 +118,14 @@ class HeartbloodAltar(unittest.TestCase):
             self.assertIn("F", "".join(rite["pattern"]))
             self.assertTrue(0 < rite["resonance"] <= rite["ticks"])
             lang = read(ASSETS / "lang/en_us.json")
-            for suffix in ("", ".detail"):
-                self.assertIn("exile_core.heartblood." + name + suffix, lang)
+            self.assertIn("exile_core.heartblood." + name, lang)
+            detail = "star.range" if name.startswith("star_") else name + ".detail"
+            self.assertIn("exile_core.heartblood." + detail, lang)
 
     def test_each_layer_adds_five_recognizable_rites_and_a_steeper_sacrifice(self):
         props = read(DATA / "exile/multiblocks/heartblood_circle.json")["properties"]
         rites = props["rites"]
-        self.assertEqual(Counter(r["tier"] for r in rites.values()), {n: 5 for n in range(1, 6)})
+        self.assertEqual(Counter(r["tier"] for k,r in rites.items() if not k.startswith("star_")), {n: 5 for n in range(1, 6)})
         patterns = set()
         for name, r in rites.items():
             self.assertEqual(list(map(len, r["pattern"])), [3, 3])
@@ -155,9 +156,37 @@ class HeartbloodAltar(unittest.TestCase):
         self.assertEqual(recipe["output"], {"id": ward["offering"], "count": ward["count"]})
         self.assertEqual(ward["count"], 2)
 
+    def test_course_models_fit_the_baker_and_keep_their_corner_materials(self):
+        formed = ASSETS / "models/formed"
+        layers = read(DATA / "exile/multiblocks/heartblood_circle.json")["properties"]["foundations"]
+        for tier, layer in enumerate(layers,2):
+            for part in ("ledge","keystone"):
+                model = read(formed / f"heartblood_{part}_{tier}.json")
+                self.assertIn(layer["corners"].replace(":",":block/"),model["textures"].values())
+                for e in model["elements"]:
+                    for lo, hi in zip(e["from"],e["to"]):
+                        self.assertTrue(-16 <= lo < hi <= 32)
+                    for face in e["faces"].values():
+                        self.assertIn(face["texture"][1:],model["textures"])
+        for part in ("ember","orbit"):
+            self.assertTrue(read(formed / f"heartblood_{part}.json")["elements"])
+
+    def test_star_page_uses_the_same_six_wells_and_payments(self):
+        props = read(DATA / "exile/multiblocks/heartblood_circle.json")["properties"]
+        labels = read(ASSETS / "lang/en_us.json")
+        stars = {k:v for k,v in props["rites"].items() if k.startswith("star_")}
+        self.assertEqual({labels["exile_core.heartblood."+k]:r["tier"] for k,r in stars.items()},
+                         {"Haste":1, "Speed":1, "Jump Boost":2, "Resistance":2, "Strength":3, "Regeneration":4})
+        for rite in stars.values():
+            self.assertEqual(rite["seconds"],9)
+            self.assertGreater(rite["resonance"],0)
+            self.assertGreater(rite["ticks"],0)
+            self.assertEqual(rite["blood"],rite["tier"])
+            self.assertTrue(all(props["focus"][k] != "minecraft:nether_star" for k in "".join(rite["pattern"])))
+
     def test_world_rites_and_book(self):
         rites = read(DATA / "exile/multiblocks/heartblood_circle.json")["properties"]["rites"]
-        self.assertEqual([r["tier"] for r in rites.values()], [n for n in range(1, 6) for _ in range(5)])
+        self.assertEqual([r["tier"] for k,r in rites.items() if not k.startswith("star_")], [n for n in range(1, 6) for _ in range(5)])
         for key, tier in (("wolf_call",1),("sunbreak",1),("rain_song",2),("soul_stitch",2),
                           ("iron_oath",3),("tempest",3)):
             self.assertEqual(rites[key]["tier"],tier)

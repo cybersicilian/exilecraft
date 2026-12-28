@@ -189,6 +189,50 @@ public final class HeartbloodAltarGameTest {
         }
     }
 
+    @GameTest(template = "empty", templateNamespace = ExileCore.MODID, batch = "heartblood_star", timeoutTicks = 250)
+    public static void channelAStarRite(GameTestHelper h) {
+        var f = FormGameTest.build(h,HeartbloodCircle.ID,FormGameTest.hammer());
+        h.assertTrue(FormGameTest.strike(h,f)==FormService.Outcome.FORMED,"form the circle");
+        BlockPos pos = h.absolutePos(f.controller().above());
+        var altar = (CraftingStumpBlockEntity) h.getLevel().getBlockEntity(pos);
+        var m = HeartbloodCircle.master(h.getLevel(),pos);
+        var rules = HeartbloodLayout.rules();
+        var haste = HeartbloodMessages.Action.STAR_HASTE;
+        var focus = rules.rites().stream().filter(r -> r.action()==haste).findFirst().orElseThrow();
+        var cast = new HeartbloodMessages.Cast(pos,haste);
+        lay(altar,focus);
+        HeartbloodCircle.fill(m,0,true);
+        var player = MockPlayers.join(h,"star_keeper");
+        try {
+            player.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
+            player.setPos(pos.getX()+1.5,pos.getY()+.1,pos.getZ()+.5);
+            HeartbloodCircle.cast(player,cast);
+            h.assertFalse(HeartbloodCircle.channeling(player),"the focus alone cannot power a star rite");
+            StarAura.install(player,m,new ItemStack(Items.NETHER_STAR));
+            HeartbloodCircle.cast(player,cast);
+            h.assertTrue(HeartbloodCircle.channeling(player) && !StarAura.bound(m,haste),"no instant aura");
+            HeartbloodCircle.cast(player,new HeartbloodMessages.Cast(pos,HeartbloodMessages.Action.CANCEL));
+            h.assertTrue(!HeartbloodCircle.channeling(player) && !StarAura.bound(m,haste)
+                    && HeartbloodCircle.cups(m)==1 && !m.data().contains("cairn_duration"),"cancel preserves the cup");
+            HeartbloodCircle.cast(player,cast);
+            h.runAfterDelay(focus.spell(1).ticks()+3,()->{
+                try {
+                    h.assertTrue(StarAura.bound(m,haste) && player.hasEffect(MobEffects.DIG_SPEED)
+                            && HeartbloodCircle.cups(m)==0 && rules.identify(altar)==haste,
+                            "release sustains Haste, spends the cup and keeps all six foci");
+                } finally {
+                    HeartbloodCircle.interrupt(player);
+                    MockPlayers.leave(player);
+                }
+                h.succeed();
+            });
+        } catch (RuntimeException | Error failure) {
+            HeartbloodCircle.interrupt(player);
+            MockPlayers.leave(player);
+            throw failure;
+        }
+    }
+
     @GameTest(template = "empty", templateNamespace = ExileCore.MODID, batch = "cairn_watch", timeoutTicks = 400)
     public static void fiveCoursesAndFittings(GameTestHelper h) {
         BlockPos at=new BlockPos(6,7,6);
@@ -196,7 +240,7 @@ public final class HeartbloodAltarGameTest {
             Arena.clear(h,at,20);
             Arena.open(h,at.offset(-5,-5,-5),at.offset(5,2,5));
             var rules=HeartbloodLayout.rules();
-            h.assertTrue(rules!=null && rules.rites().size()==25,"five pages of five rites");
+            h.assertTrue(rules!=null && rules.rites().size()==31,"five course pages and six star rites");
             for(int r=2;r<=5;r++) {
                 var layer=rules.layers().get(r-2);
                 for(int x=-r;x<=r;x++) for(int z=-r;z<=r;z++)
@@ -268,21 +312,32 @@ public final class HeartbloodAltarGameTest {
                     HeartbloodCircle.basin(keeper,pos,stars);
                     HeartbloodCircle.basin(keeper,pos,stars);
                     h.assertTrue(stars.getCount()==1 && StarAura.active(level,pos),"one paid star per formed base");
+                    var might=HeartbloodMessages.Action.STAR_MIGHT;
+                    var renewal=HeartbloodMessages.Action.STAR_RENEWAL;
                     var focus=new ItemStack(Items.BLAZE_POWDER);
                     HeartbloodCircle.basin(keeper,pos,focus);
                     StarAura.pulse(level,m,5);
-                    h.assertTrue(focus.getCount()==1 && keeper.getEffect(MobEffects.DAMAGE_BOOST).getAmplifier()==1
-                            && keeper.hasEffect(MobEffects.REGENERATION) && CairnWatch.shots(m)==15,
-                            "reusable focus, independent strength II and regeneration");
+                    h.assertTrue(focus.getCount()==1 && StarAura.primary(m)==HeartbloodMessages.Action.NONE
+                            && !keeper.hasEffect(MobEffects.DIG_SPEED) && !keeper.hasEffect(MobEffects.REGENERATION),
+                            "a star or a single focus cannot grant an aura");
+                    h.assertTrue(StarAura.bind(m,might) && !StarAura.bind(m,might),"reject duplicate binding");
+                    StarAura.pulse(level,m,5);
+                    h.assertTrue(keeper.hasEffect(MobEffects.DAMAGE_BOOST)
+                            && keeper.getEffect(MobEffects.DAMAGE_BOOST).getAmplifier()==1
+                            && !keeper.hasEffect(MobEffects.REGENERATION),"primary alone at full power");
+                    h.assertTrue(StarAura.bind(m,renewal),"renewal binds independently");
+                    StarAura.pulse(level,m,5);
+                    h.assertTrue(keeper.hasEffect(MobEffects.REGENERATION) && CairnWatch.shots(m)==15,"independent rites");
                     keeper.removeEffect(MobEffects.DAMAGE_BOOST);
                     keeper.removeEffect(MobEffects.REGENERATION);
                     h.setBlock(at.below(2),Blocks.AIR);
                     StarAura.pulse(level,m,rules.tier(level,pos));
-                    h.assertTrue(keeper.hasEffect(MobEffects.DIG_SPEED) && !keeper.hasEffect(MobEffects.DAMAGE_BOOST)
-                            && !keeper.hasEffect(MobEffects.REGENERATION),"a broken course lowers the aura");
+                    h.assertTrue(!keeper.hasEffect(MobEffects.DIG_SPEED) && !keeper.hasEffect(MobEffects.DAMAGE_BOOST)
+                            && !keeper.hasEffect(MobEffects.REGENERATION),"a gap pauses the bound rites");
                     h.setBlock(at.below(2),rules.layers().getFirst().field());
                     StarAura.pulse(level,m,rules.tier(level,pos));
-                    h.assertTrue(keeper.hasEffect(MobEffects.DAMAGE_BOOST),"repair restores tuning");
+                    h.assertTrue(keeper.hasEffect(MobEffects.DAMAGE_BOOST) && keeper.hasEffect(MobEffects.REGENERATION),
+                            "repair restores both rites");
                     h.setBlock(at.below(),Blocks.AIR);
                     StarAura.release(m);
                     var dropped=level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,

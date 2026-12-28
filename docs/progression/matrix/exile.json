@@ -310,7 +310,7 @@
         "bosses": {"name": "Act bosses", "pillar": "fight", "act": 1,
           "role": "The summoned bosses that open each act (Tolling Ring, Splinter Matriarch, Mossback Engine, Foundry Keeper, Slag Regent): their drops are the act's keystone materials. Hundredcar pins show two stages of wear apart from exposure and tail length. A fitting preview compares the natural armour slot before a Hollow Star fight (#3078, #3200). The tuning stone holds the Mended Fork only after a successful call. Replacing the occupied stone returns its fork once (#3199). Check Draw, Glassfall, Arc Chain and Glare protection at a smithing table. On Hundredcar a second crossbar marks the exposed cut that leaves exactly eleven cars (#3078, #3450).",
           "takes": [
-            {"from": "exile_core:stations", "via": "place", "what": "The Ritual Cairn binds boss calls and trophies. Five layers open 25 rites. Fit a lightning rod for defense and iron bars over a redstone block to draw blood from captives. Blood Vessels move blood between chalices."},
+            {"from": "exile_core:stations", "via": "place", "what": "The Ritual Cairn binds boss calls and trophies. Five layers open 25 rites. A Nether Star enables six more aura rites. Fit a lightning rod for defense and iron bars over a redstone block to draw blood from captives. Blood Vessels move blood between chalices."},
             {"from": "exile_frontier:foundry", "via": "place", "what": "boss halls"},
             {"from": "exile_tinkers:modifiers", "via": "gate", "what": "gear good enough to win"}
           ]},

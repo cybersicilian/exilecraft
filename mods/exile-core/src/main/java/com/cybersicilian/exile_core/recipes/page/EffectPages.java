@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.recipes.page;
 
 import com.cybersicilian.exile_core.crafting.CraftingRegistry;
 import com.cybersicilian.exile_core.crafting.StationKind;
+import com.cybersicilian.exile_core.crafting.StarAura;
 import com.cybersicilian.exile_core.recipes.EffectThing;
 import com.cybersicilian.exile_core.recipes.ItemThing;
 import com.cybersicilian.exile_core.recipes.PageKind;
@@ -25,7 +26,6 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.component.SuspiciousStewEffects;
 import net.minecraft.world.level.block.SuspiciousEffectHolder;
-import net.minecraft.world.level.block.entity.BeaconBlockEntity;
 
 /** Each status effect: what it does, and what gives it. */
 final class EffectPages {
@@ -44,7 +44,7 @@ final class EffectPages {
             if (flower != null) for (SuspiciousStewEffects.Entry e : flower.getSuspiciousEffects().effects()) add(from, e.createEffectInstance(), new ItemStack(item));
         }
         var cairn = new ItemStack(CraftingRegistry.STATIONS.get(StationKind.HEARTBLOOD_ALTAR).get());
-        BeaconBlockEntity.BEACON_EFFECTS.forEach(tier -> tier.forEach(e -> add(from, new MobEffectInstance(e), cairn)));
+        StarAura.effects().forEach(e -> add(from, new MobEffectInstance(e), cairn));
         BuiltInRegistries.MOB_EFFECT.holders().forEach(e -> w.page(page(new EffectThing(e), from.getOrDefault(e, List.of()))));
     }
 

@@ -19,6 +19,7 @@ public final class CraftingClient {
     private CraftingClient() {}
 
     public static void init(IEventBus modBus) {
+        CairnDressing.register();
         modBus.addListener((net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.Item e) ->
                 e.register((stack,tint) -> tint == 0 ? 0xFFDA243D : 0xFFFFFFFF, CraftingRegistry.BLOOD_VESSEL.get()));
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.ItemTooltipEvent e) -> {

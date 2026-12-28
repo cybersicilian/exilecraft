@@ -47,7 +47,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /** The controller saves blood, soul and rod charges. Incomplete channels return their draw to the caster’s bar. */
 public final class HeartbloodCircle implements FormedBehaviour {
-    static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "heartblood_circle");
+    public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "heartblood_circle");
     public static final String KEY = "exile_core.heartblood.";
     private record Channel(FormedMasterBlockEntity master, CraftingStumpBlockEntity tray,
                            HeartbloodLayout rules, Action action, Spell spell, int tier, long start, Draw draw,
@@ -89,7 +89,7 @@ public final class HeartbloodCircle implements FormedBehaviour {
         return m;
     }
 
-    static BlockPos cupPos(FormedMachine m, int i) {
+    public static BlockPos cupPos(FormedMachine m, int i) {
         int x = i%2*2-1, z = i/2*2-1;
         for (int n=0; n<m.rotation(); n++) { int old = x; x = -z; z = old; }
         return m.controllerPos().offset(x,1,z);
@@ -139,7 +139,7 @@ public final class HeartbloodCircle implements FormedBehaviour {
         if (master(sp.level(),pos) != machine || !reachable(sp,pos)) return ItemInteractionResult.FAIL;
         if (!part.equals("chalice")) {
             var layout = HeartbloodLayout.rules();
-            if (layout != null && StarAura.use(sp,machine,stack,layout)) return ItemInteractionResult.SUCCESS;
+            if (layout != null && StarAura.install(sp,machine,stack)) return ItemInteractionResult.SUCCESS;
             if (stack.is(Items.AMETHYST_SHARD)) {
                 var rules=HeartbloodLayout.rules();
                 if (rules!=null) CairnWatch.guide(sp,machine,rules,hit.getBlockPos());
@@ -189,7 +189,7 @@ public final class HeartbloodCircle implements FormedBehaviour {
         if (!reachable(p,pos)) return;
         var rules = HeartbloodLayout.rules();
         var m = master(p.level(),pos);
-        if (m != null && rules != null && StarAura.use(p,m,held,rules)) return;
+        if (m != null && rules != null && StarAura.install(p,m,held)) return;
         if (m != null && rules != null && held.is(Items.AMETHYST_SHARD)) {
             var existing = channels.get(p.getUUID());
             if (existing != null && existing.master == m) {
@@ -253,7 +253,10 @@ public final class HeartbloodCircle implements FormedBehaviour {
         if (match == Action.NONE) return State.PATTERN;
         if (!p.isCreative() && Acts.of(p) < spell.school().openAct()) return State.LOCKED;
         if (tier < spell.tier()) return State.TIER;
-        if (match.ward()) {
+        if (match.star()) {
+            if (!StarAura.charged(m)) return State.STAR;
+            if (StarAura.bound(m,match)) return State.ACTIVE;
+        } else if (match.ward()) {
             if (CairnWatch.rod(m) == null) return State.ROD;
             if (CairnWatch.ward(m) != Action.NONE) return State.PRIMED;
         } else if (match.worldly()) {
@@ -298,6 +301,9 @@ public final class HeartbloodCircle implements FormedBehaviour {
         if (state == State.READY && match == request && tray instanceof CraftingStumpBlockEntity stump) {
             channels.put(p.getUUID(), new Channel(m,stump,rules,match,spell,tier,now,new Draw(p),
                     match==Action.SOUL_STITCH ? PlinthRites.Binding.start(m,p) : null));
+            m.data().putLong("cairn_start",now);
+            m.data().putInt("cairn_duration",spell.ticks());
+            m.changed();
             state = State.CHANNEL;
             stump.sound(SoundEvents.AMETHYST_BLOCK_CHIME,1f,.65f);
         }
@@ -305,14 +311,29 @@ public final class HeartbloodCircle implements FormedBehaviour {
         ToClient.send(p,new Panel(pos,open,rites,p.isCreative() ? 10 : Acts.of(p),result == null ? state : result,match,
                 tier,cups(m),mana,own ? (int)(now-mine.start) : 0,courses.pots(),courses.rows(),
                 m!=null && CairnWatch.rod(m)!=null,m!=null && CairnWatch.tap(m)!=null,CairnWatch.ward(m),CairnWatch.shots(m),
-                PlinthRites.soul(m,p),com.cybersicilian.exile_core.world.weather.Sky.source(p.level()).local()));
+                PlinthRites.soul(m,p),com.cybersicilian.exile_core.world.weather.Sky.source(p.level()).local(),
+                StarAura.charged(m),StarAura.primary(m),StarAura.bound(m,Action.STAR_RENEWAL)));
+    }
+
+    /** The client interpolates one synchronized start instead of receiving per-frame updates. */
+    public static float channelPhase(FormedMachine m, long now, float partial) {
+        int duration=m.data().getInt("cairn_duration");
+        if (duration<=0) return 0;
+        long age=now-m.data().getLong("cairn_start");
+        return age>=0 && age<duration ? (age+partial)/duration : 0;
+    }
+
+    private static void stopMotion(Channel c) {
+        c.master.data().remove("cairn_duration");
+        c.master.data().remove("cairn_start");
+        if (!c.master.isRemoved()) c.master.changed();
     }
 
     static boolean channeling(ServerPlayer p) { return channels.containsKey(p.getUUID()); }
 
     static void interrupt(ServerPlayer p) {
         Channel c = channels.remove(p.getUUID());
-        if (c != null) c.draw.refund(p);
+        if (c != null) { stopMotion(c); c.draw.refund(p); }
     }
 
     @SubscribeEvent public void logout(PlayerEvent.PlayerLoggedOutEvent e) {
@@ -350,6 +371,7 @@ public final class HeartbloodCircle implements FormedBehaviour {
             return;
         }
         channels.remove(p.getUUID());
+        stopMotion(c);
         State result = sound ? release(p,c) : State.BROKEN;
         if (result != State.DONE) c.draw.refund(p);
         if (result != State.DONE) Cue.no(p,result == State.QUIET ? Why.EMPTY : Why.TURNED);
@@ -384,7 +406,9 @@ public final class HeartbloodCircle implements FormedBehaviour {
         int before = cups(c.master);
         int after = RitualRules.remaining(before,c.spell.blood());
         if (after < 0) return State.BROKEN;
-        if (c.action.ward()) {
+        if (c.action.star()) {
+            if (!StarAura.bind(c.master,c.action)) return State.BROKEN;
+        } else if (c.action.ward()) {
             CairnWatch.prime(c.master,c.spell);
         } else if (c.action.aid()) {
             if (!CairnWatch.aid(p.serverLevel(),pos,c.spell)) return State.QUIET;
@@ -405,6 +429,7 @@ public final class HeartbloodCircle implements FormedBehaviour {
         for (int i=0; i<4; i++) if (((before ^ after) & 1<<i)!=0) c.master.data().putBoolean("cup_"+i,false);
         c.master.data().putBoolean("awakened",after!=0);
         c.master.changed();
+        if (c.action.star()) StarAura.pulse(p.serverLevel(),c.master,c.tier);
         Spellcraft.mark(p,List.of(c.spell.school()));
         HeartbloodEffects.release(p,pos,c.action);
         Cue.glance(p,pos,Cue.Gauge.PROGRESS,1,new ItemStack(c.spell.pattern().get(0)));

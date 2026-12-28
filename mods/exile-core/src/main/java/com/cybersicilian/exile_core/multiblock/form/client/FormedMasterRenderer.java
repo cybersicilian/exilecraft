@@ -98,5 +98,5 @@ public final class FormedMasterRenderer implements BlockEntityRenderer<FormedMas
     }
 
     @Override
-    public AABB getRenderBoundingBox(FormedMasterBlockEntity be) { return be.renderBox(); }
+    public AABB getRenderBoundingBox(FormedMasterBlockEntity be) { return FormedDressings.bounds(be); }
 }

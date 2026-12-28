@@ -1102,8 +1102,9 @@ have been loaded in a game yet.
 4. **Ender chest.**
    - Options: Act 8 with a shulker shell; or cut it, since dimensional storage is Act 9.
    - Applied: Act 8.
-5. **Ritual Cairn replaces the Beacon.** Fit the Wither's star to the existing formed stone. One reusable
-   focus selects the aura, and each intact course extends its reach. The four chalices and six wells stay free.
+5. **Ritual Cairn replaces the Beacon.** Fit the Wither's star to the existing formed stone. Six star
+   rites use the shared wells, chalices, offerings and channel. Only a completed rite binds an aura. Regeneration
+   has its own binding so it can run beside the primary. A gap pauses an affected rite until repaired.
    Keep advancement IDs and accept an old Beacon in the socket so established worlds keep their investment.
 6. **Vanilla cobblestone generator** (flowing lava meeting water).
    - Options: allowed; or blocked, so Create's is the one.

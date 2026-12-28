@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 10:27 MST, by codex-mcp-client: Journal guides (#3750). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 10:29 MST, by codex-mcp-client: Six star rites and animated Ritual Cairn courses (#3712). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -86,7 +86,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-28 · [Nightly .8](https://github.com/cybersicilian/exilecraft/issues/3750)** · h-d65612 owns build, delivery and isolated Tester. Mac restarted at 09:31 and 10:13 MST during separate builds. Cause unknown. Await stability before heavy work. No .8 package or deployment. Include 455f7b7cc and pending Cairn rites and journal. [#3709](docs/native-pressure.md) has focused .7 controls at Compact 6 GiB and Standard 8 GiB. Compact 4 GiB exhausted heap. Leave Garric untouched.
 
-**2026-12-28 · [Ritual Cairn](docs/crafting-stations.md#heartblood-circle) · [#3712](https://github.com/cybersicilian/exilecraft/issues/3712)** · Five courses, 25 rites, rod and tap. One Nether Star or old Beacon tunes a persistent aura. Same station, advancement IDs and paired v5 protocol. Targeted javac, 43 offline tests and all 16 layer masks passed. #3750 owns combined build and play checks.
+**2026-12-28 · [Ritual Cairn](docs/crafting-stations.md#heartblood-circle) · [#3712](https://github.com/cybersicilian/exilecraft/issues/3712)** · 31 rites on six pages. A Nether Star unlocks six aura rites. Saved primary IDs persist, Regeneration needs its own rite. Ten baked parts animate the five layers. Paired v6 required. Targeted javac, 13 tests and model checks passed. #3750 owns combined build and live checks.
 
 **2026-12-28 · [Seattle](server/README.md#private-simulation-on-the-seattle-server)** · Private DB restored. 12 towns and 52 residents verified. Keep storage.py on updates.
 
@@ -165,7 +165,7 @@ Further current-state details: [current state archive](docs/handoff/current-stat
 
 - Human, S, #3715 — On Nightly .6 verify owner, OP, denied guest and live key changes.
 
-- Human, S, #3712 — Check star migration, beam, Gaia, five grimoire pages, steps, tap, defenses, two-player souls, summons and weather.
+- Human, S, #3712 — Check star migration, beam, Gaia, six grimoire pages, steps, tap, defenses, two-player souls, summons and weather.
 
 - Human, S, #3713 — On Nightly .6 follow Lead, Silver and Dissonance with two players and verify private arrows and one gift per player.
 
@@ -264,7 +264,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 - [#3715](https://github.com/cybersicilian/exilecraft/issues/3715) · Run ApiKeysTest and OpenAiWriterTest, then verify model probes, isolation, rotation and writing on integrated and dedicated hosts. See [host settings](docs/exile-ai.md#server-api-keys).
 
-- [#3712](https://github.com/cybersicilian/exilecraft/issues/3712) · Run HeartbloodAltarGameTest with Frontier and Iron’s. Check old Beacon → Cairn, single refund, reloaded aura, Gaia and route credit. Test v5 on paired client/server, pre-update formed saves, course marks and gaps, amethyst hints/cancel, hit charges and rejoin, walls, mounted donors and cooldowns, soul binding and rejoin, safe spawning and expiry, vanilla and Weather2 sky, cancellation, chalices and boss tray.
+- [#3712](https://github.com/cybersicilian/exilecraft/issues/3712) · Run HeartbloodAltarGameTest with Frontier and Iron’s. Check old Beacon → Cairn, single refund, reloaded aura, Gaia and route credit. Test v6 on paired client/server, pre-update formed saves, interrupted and completed star rites, course seals, moving corners, sparks and gaps, amethyst hints/cancel, hit charges and rejoin, walls, mounted donors and cooldowns, soul binding and rejoin, safe spawning and expiry, vanilla and Weather2 sky, cancellation, chalices and boss tray.
 
 - [#3713](https://github.com/cybersicilian/exilecraft/issues/3713) · Run CompassBearingGameTest and paired Survival checks, including full inventory, rejoin and Waymark.
 
@@ -370,6 +370,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-28 10:29 MST** · codex-mcp-client · `h-6b4f41` — Six star rites and animated Ritual Cairn courses (#3712). **Next:** #3750 paired v6.
 - **2026-12-28 10:27 MST** · codex-mcp-client · `h-cf786e` — Journal guides (#3750). **Next:** #3750 paired .8 test fresh Diary, all readers including Aether, Wilder Nature and Voltaic, search return, unchanged inventory and reload.
 - **2026-12-28 10:23 MST** · codex-mcp-client · `h-ad3f6b` — Exo archive retention (#3757). **Next:** Approve rn-c8fc7a7ff91b9eb6fb3a3c9c in Exo and verify the first scheduled receipt (#3757). **Issues:** opened #3757.
 - **2026-12-28 10:15 MST** · codex-mcp-client · `h-408997` — Sketching Kit draws a 1.5 s quill note on accepted uses (#3750). **Next:** #3750 check paw, leaf, crystal, miss and hidden HUD in paired build.

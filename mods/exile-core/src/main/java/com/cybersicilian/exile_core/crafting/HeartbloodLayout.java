@@ -31,7 +31,8 @@ record HeartbloodLayout(List<Focus> rites, List<Item> sacrifices, List<Layer> la
         }
         Spell spell(int tier) {
             var power = pattern.power(Math.max(tier, minimum) - minimum + 1);
-            return new Spell(action, school, pattern.wells(), power.seconds(), power.radius(), power.resonance(), power.ticks(),
+            return new Spell(action, school, pattern.wells(), power.seconds(),
+                    action.star() ? new RitualRules.Aura(Math.max(tier, minimum)).radius() : power.radius(), power.resonance(), power.ticks(),
                     minimum, blood, offering, count);
         }
     }
@@ -106,10 +107,12 @@ record HeartbloodLayout(List<Focus> rites, List<Item> sacrifices, List<Layer> la
                 layers.add(new Layer(block(o, "field"), block(o, "corners")));
             }
             var rites = HeartbloodMessages.RITES.stream().map(action -> focus(def,action)).toList();
-            // Five entries fit each book leaf. A pack may rearrange them but cannot hide one below the page.
+            // Five normal rows per course. The separate Star leaf fits six compact rows.
+            if (rites.stream().filter(r -> r.action().star()).count()!=6)
+                throw new IllegalArgumentException("Expected six star rites");
             for (int tier=1; tier<=5; tier++) {
                 int count=0;
-                for (Focus rite : rites) if (rite.minimum()==tier) count++;
+                for (Focus rite : rites) if (!rite.action().star() && rite.minimum()==tier) count++;
                 if (count!=5) throw new IllegalArgumentException("Expected five rites per tier");
             }
             if (layers.size()!=4 || sacrifices.isEmpty() ||
@@ -148,6 +151,8 @@ record HeartbloodLayout(List<Focus> rites, List<Item> sacrifices, List<Layer> la
                 o.get("resonance").getAsInt(), o.get("ticks").getAsInt());
         var pattern = new RitualRules.Pattern<>(wells, base, o.get("extra_seconds").getAsInt(), o.get("extra_radius").getAsInt());
         boolean field = action == Action.STORM_SIGHT || action == Action.RIME_BIND || action == Action.HOLLOW_BELL || action.aid();
+        if (action.star() && (base.seconds()<=5 || pattern.extraSeconds()!=0 || pattern.extraRadius()!=0))
+            throw new IllegalArgumentException("Star effects must outlast the five-second pulse and use the shared range");
         if (field != (base.radius()>0)) throw new IllegalArgumentException(name);
         var result = new Focus(action, School.byId(o.get("school").getAsString()).orElseThrow(), pattern,
                 o.get("tier").getAsInt(), o.get("blood").getAsInt(),

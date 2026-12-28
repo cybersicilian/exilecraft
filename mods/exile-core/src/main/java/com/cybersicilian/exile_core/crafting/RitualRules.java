@@ -57,7 +57,6 @@ final class RitualRules {
         }
         int radius() { return 10 + 10 * tier; }
         boolean reaches(double distanceSquared) { return distanceSquared <= radius() * radius(); }
-        boolean regeneration() { return tier >= 4; }
         int amplifier() { return tier == 5 ? 1 : 0; }
     }
 

@@ -5,7 +5,7 @@ import com.cybersicilian.exile_core.cue.Tell;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.hints.ExileHints;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
-import java.util.List;
+import com.cybersicilian.exile_core.crafting.HeartbloodMessages.Action;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleTypes;
@@ -16,23 +16,15 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.phys.Vec3;
 
-/** One socket in the formed stone. Tuning never borrows a well, a chalice or a caster's resonance. */
+/** One star sustains one primary rite plus Renewal. All costs and release checks belong to the circle. */
 public final class StarAura {
-    private static final String SOCKET = "cairn_star", PAID = "cairn_star_paid";
-    private record Tone(Item focus, Holder<MobEffect> effect, int course) {}
-    private static final List<Tone> TONES = List.of(
-            new Tone(Items.IRON_INGOT, MobEffects.DIG_SPEED, 1),
-            new Tone(Items.SUGAR, MobEffects.MOVEMENT_SPEED, 1),
-            new Tone(Items.FEATHER, MobEffects.JUMP, 2),
-            new Tone(Items.COPPER_INGOT, MobEffects.DAMAGE_RESISTANCE, 2),
-            new Tone(Items.BLAZE_POWDER, MobEffects.DAMAGE_BOOST, 3));
+    private static final String SOCKET = "cairn_star", PAID = "cairn_star_paid", RENEWAL = "cairn_renewal";
 
     private StarAura() {}
 
@@ -41,48 +33,66 @@ public final class StarAura {
         return m != null && charged(m);
     }
 
-    static boolean charged(FormedMachine m) {
-        return m.data().contains(SOCKET);
+    public static boolean charged(FormedMachine m) {
+        return m != null && m.data().contains(SOCKET);
     }
 
-    /** Damage to the foundation lowers the effect without losing the chosen setting. */
-    private static Tone tone(FormedMachine m, int tier) {
+    public static java.util.stream.Stream<Holder<MobEffect>> effects() {
+        return HeartbloodMessages.RITES.stream().filter(Action::star).map(StarAura::effect);
+    }
+
+    private static Holder<MobEffect> effect(Action action) {
+        return switch (action) {
+            case STAR_HASTE -> MobEffects.DIG_SPEED;
+            case STAR_SPEED -> MobEffects.MOVEMENT_SPEED;
+            case STAR_LEAP -> MobEffects.JUMP;
+            case STAR_GUARD -> MobEffects.DAMAGE_RESISTANCE;
+            case STAR_MIGHT -> MobEffects.DAMAGE_BOOST;
+            case STAR_RENEWAL -> MobEffects.REGENERATION;
+            default -> throw new IllegalArgumentException("Not a star rite: "+action);
+        };
+    }
+
+    /** Preserve saved effect IDs. An empty socket value means a star with no primary rite yet. */
+    static Action primary(FormedMachine m) {
+        if (!charged(m)) return Action.NONE;
         var key = m.data().getString(SOCKET);
-        for (Tone t : TONES) if (t.course <= tier && t.effect.getRegisteredName().equals(key)) return t;
-        return TONES.getFirst();
+        for (Action a : HeartbloodMessages.RITES)
+            if (a.star() && a!=Action.STAR_RENEWAL && effect(a).getRegisteredName().equals(key)) return a;
+        return Action.NONE;
     }
 
-    static boolean use(ServerPlayer p, FormedMachine m, ItemStack held, HeartbloodLayout rules) {
-        boolean install = held.is(Items.NETHER_STAR) || held.is(Items.BEACON);
-        if (!install && !charged(m)) return false;
+    static boolean bound(FormedMachine m, Action action) {
+        return charged(m) && action.star() && (action==Action.STAR_RENEWAL
+                ? m.data().getBoolean(RENEWAL) : primary(m)==action);
+    }
+
+    /** Called only at release. The circle saves this together with the chalice debit. */
+    static boolean bind(FormedMachine m, Action action) {
+        if (!action.star() || !charged(m) || bound(m,action)) return false;
+        if (action==Action.STAR_RENEWAL) m.data().putBoolean(RENEWAL,true);
+        else m.data().putString(SOCKET,effect(action).getRegisteredName());
+        return true;
+    }
+
+    static boolean install(ServerPlayer p, FormedMachine m, ItemStack held) {
+        if (!held.is(Items.NETHER_STAR) && !held.is(Items.BEACON)) return false;
         var pos = m.controllerPos().above();
-        Tone selected = TONES.getFirst();
-        if (install) {
-            if (charged(m)) { Cue.no(p,pos,Why.FULL); return true; }
-            // A named or enhanced star may be unique. Never turn it into a plain item on unforming.
-            if (held.is(Items.NETHER_STAR) && !ItemStack.isSameItemSameComponents(held,new ItemStack(Items.NETHER_STAR))) {
-                Cue.no(p,pos,Why.WRONG_TOOL);
-                return true;
-            }
-            if (!p.getAbilities().instabuild) {
-                held.shrink(1);
-                m.data().putBoolean(PAID, true);
-            }
-        } else {
-            selected = TONES.stream().filter(t -> held.is(t.focus)).findFirst().orElse(null);
-            if (selected == null) return false;
-            if (selected.course > rules.tier(m.level(), pos)) {
-                p.displayClientMessage(Component.translatable(HeartbloodCircle.KEY+"star.course", selected.course),true);
-                return true;
-            }
+        if (charged(m)) { Cue.no(p,pos,Why.FULL); return true; }
+        if (held.is(Items.NETHER_STAR) && !ItemStack.isSameItemSameComponents(held,new ItemStack(Items.NETHER_STAR))) {
+            Cue.no(p,pos,Why.WRONG_TOOL);
+            return true;
         }
-        m.data().putString(SOCKET, selected.effect.getRegisteredName());
+        if (!p.getAbilities().instabuild) {
+            held.shrink(1);
+            m.data().putBoolean(PAID,true);
+        }
+        m.data().putString(SOCKET,"");
         m.changed();
-        if (install) ExileHints.fire(p, "supercharge", m.level().getBlockState(pos), pos);
-        Cue.burst(p.serverLevel(), Vec3.atCenterOf(pos).add(0,.65,0), SoundEvents.BEACON_ACTIVATE,
-                .75f, install ? 1f : 1.5f, ParticleTypes.END_ROD, 18);
-        p.displayClientMessage(Component.translatable(HeartbloodCircle.KEY+(install ? "star.set" : "star.tuned"),
-                selected.effect.value().getDisplayName()), true);
+        ExileHints.fire(p,"supercharge",m.level().getBlockState(pos),pos);
+        Cue.burst(p.serverLevel(),Vec3.atCenterOf(pos).add(0,.65,0),SoundEvents.BEACON_ACTIVATE,
+                .75f,1f,ParticleTypes.END_ROD,18);
+        p.displayClientMessage(Component.translatable(HeartbloodCircle.KEY+"star.set"),true);
         return true;
     }
 
@@ -91,30 +101,47 @@ public final class StarAura {
         boolean paid = m.data().getBoolean(PAID);
         m.data().remove(SOCKET);
         m.data().remove(PAID);
+        m.data().remove(RENEWAL);
         if (paid) Block.popResource(level, m.controllerPos().above(2), new ItemStack(Items.NETHER_STAR));
     }
 
+    /** A damaged course pauses its rite. Repairs restore it without granting a different effect. */
+    private static int duration(Action action, int tier) {
+        var rules = HeartbloodLayout.rules();
+        if (rules != null && action.star()) for (var focus : rules.rites())
+            if (focus.action()==action && focus.minimum()<=tier) return focus.pattern().base().seconds()*20;
+        return 0;
+    }
+
     static Tell.Figure reading(FormedMachine m) {
-        int tier = Math.clamp(m.data().getInt("cairn_tier"), 1, 5);
-        if (!charged(m)) return new Tell.Figure(Tell.Figure.COUNT, new ItemStack(Items.NETHER_STAR),
-                Component.translatable(HeartbloodCircle.KEY+"star.socket"));
+        var icon = new ItemStack(Items.NETHER_STAR);
+        if (!charged(m)) return new Tell.Figure(Tell.Figure.COUNT,icon,Component.translatable(HeartbloodCircle.KEY+"star.socket"));
+        int tier = Math.clamp(m.data().getInt("cairn_tier"),1,5);
         var aura = new RitualRules.Aura(tier);
-        Tone current = tone(m,tier);
-        return new Tell.Figure(Tell.Figure.COUNT, new ItemStack(current.focus),
-                Component.literal("✦ ").append(current.effect.value().getDisplayName())
-                        .append((aura.amplifier() == 1 ? " II" : "") + (aura.regeneration() ? " + ♥" : "") + " · " + aura.radius() + " m"));
+        var primary = primary(m);
+        boolean main = duration(primary,tier)>0;
+        boolean heal = bound(m,Action.STAR_RENEWAL) && duration(Action.STAR_RENEWAL,tier)>0;
+        if (!main && !heal) return new Tell.Figure(Tell.Figure.COUNT,icon,Component.translatable(HeartbloodCircle.KEY+
+                (primary==Action.NONE && !bound(m,Action.STAR_RENEWAL) ? "star.cast" : "dormant")));
+        var label = Component.literal("✦ ").append(effect(main ? primary : Action.STAR_RENEWAL).value().getDisplayName());
+        if (main && aura.amplifier()==1) label.append(" II");
+        if (main && heal) label.append(" + ♥");
+        return new Tell.Figure(Tell.Figure.COUNT,icon,label.append(" · "+aura.radius()+" m"));
     }
 
     static void pulse(ServerLevel level, FormedMachine m, int tier) {
         if (!charged(m)) return;
+        var primary = primary(m);
+        int main = duration(primary,tier);
+        int heal = bound(m,Action.STAR_RENEWAL) ? duration(Action.STAR_RENEWAL,tier) : 0;
+        if (main==0 && heal==0) return;
         var center = Vec3.atCenterOf(m.controllerPos().above());
-        var primary = tone(m,tier).effect;
         var aura = new RitualRules.Aura(tier);
         for (ServerPlayer player : level.players()) {
             if (!player.isAlive() || player.isSpectator() || !aura.reaches(player.distanceToSqr(center))) continue;
-            player.addEffect(new MobEffectInstance(primary, 180, aura.amplifier(), true, false, true));
-            if (aura.regeneration()) player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 180, 0, true, false, true));
+            if (main>0) player.addEffect(new MobEffectInstance(effect(primary),main,aura.amplifier(),true,false,true));
+            if (heal>0) player.addEffect(new MobEffectInstance(MobEffects.REGENERATION,heal,0,true,false,true));
         }
-        level.sendParticles(ParticleTypes.END_ROD, center.x, center.y+1, center.z, 8, .08, .35, .08, .015);
+        level.sendParticles(ParticleTypes.END_ROD,center.x,center.y+1,center.z,8,.08,.35,.08,.015);
     }
 }
