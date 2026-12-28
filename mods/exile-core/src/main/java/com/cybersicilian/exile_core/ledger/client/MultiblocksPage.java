@@ -280,10 +280,17 @@ final class MultiblocksPage {
         FrameProjection.receipt(c, f);
         int y = c.top() + 20;
         if (!custom(f)) y = c.wrap(selected.use, x, y, INK) + 4;
-        boolean mirrored = selected.mirrors.containsValue(f);
-        FrameGuide standard = mirrored ? selected.sizes.stream().filter(s -> selected.mirrors.get(s.id()) == f)
-                .findFirst().orElseThrow() : f;
-        int at = selected.sizes.indexOf(standard);
+        var match = FrameVariantSelection.find(selected.sizes, selected.mirrors, f, FrameGuide::id);
+        if (match == null) {
+            // A library refresh may have removed the row while its diagram was open.
+            selected = null;
+            diagram = null;
+            model = null;
+            cancelDrag();
+            return;
+        }
+        boolean mirrored = match.mirrored();
+        int at = match.index();
         FrameGuide base = selected.sizes.get(at), mirror = selected.mirrors.get(base.id());
         int sizeWidth = mirror == null ? w() : w() - 27;
         Component size = tr("frames.size", f.width(), f.depth(), f.height());
