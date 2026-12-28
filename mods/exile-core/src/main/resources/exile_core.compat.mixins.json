@@ -241,6 +241,7 @@
     "modernfix.BakeKeysMixin",
     "modernfix.ModelIndexMixin",
     "modernfix.ResourceAccess",
+    "superbwarfare.AttachmentNameMixin",
     "superbwarfare.ClientLanguageAccess",
     "superbwarfare.FallbackTextMixin",
     "carryon.CompactRegistryNamesMixin",

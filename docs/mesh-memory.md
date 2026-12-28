@@ -243,6 +243,35 @@ The savings overlap with unopened model savings. Check actual attachment
 switching and frame times in the game before drawing conclusions about FPS
 or process memory on an 8 GB PC.
 
+### Attachment name checks
+
+**Weapon attachments** is on in Compact and Standard Auto. The Superb Warfare
+0.8.9.2 client checks numbered bone names every time it draws a weapon. Four
+calls to `String.split` can reuse the text of known prefixes and indices.
+The table has a fixed 31 entries, including defaults. Each check gets a
+fresh array. Unknown names and changed expressions go through the original
+splitter. The mod still reads equipment, parses indices and sets visibility.
+Disable with `-Dexilecraft.optimize.attachmentNames=false` or use the group
+diagnostic `-Dexilecraft.originalFrameLoops=true`. Mesh storage is independent.
+
+Run `~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-attachment-names.sh "$GAME"`
+with Java 21. The replay transforms the installed helper and uses the real
+attachment enum and GeckoLib bones. Fixtures supply equipment and ammo indices.
+Both profiles matched all 143,948 visibility and child visibility results,
+including unknown names, malformed indices and previous visibility states.
+
+| Full sweep of 5,015 bone names | Normal CPU ms | Compact CPU ms | Allocated bytes in either profile |
+| --- | ---: | ---: | ---: |
+| Inventory | 0.082 → 0.064 | 0.080 → 0.061 | 235,272 → 5,064 |
+| Held | 0.090 → 0.066 | 0.089 → 0.060 | 235,272 → 5,064 |
+
+The sweep visits all 85 models in the managed .7 jar. It covers 211 matching
+bones with 23 distinct names. Each measurement averages 96 sweeps after 32
+warmups. Compact reverses the process order. The allocation count covers
+temporary objects on the calling thread. A frame normally draws a subset of
+these models. Measure inventory and combat in the client for actual FPS,
+garbage collection and process memory.
+
 ## CelesTech machine meshes
 
 CelesTech 0.601.2 keeps loaded machine geometry across visits to different areas.

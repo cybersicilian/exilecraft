@@ -118,7 +118,8 @@ enum Optimization {
     ITEMS("items", "ItemPhysic Lite", "Animate dropped items. Pickup rules stay the same.", Rule.FEATURE),
     UI("immersiveUi", "Immersive UI", "Animate inventory interactions.", Rule.FEATURE),
     TRAINS("trains", "Train perspective", "Move the camera with Create trains.", Rule.FEATURE),
-    LOAD("seamless", "Seamless loading", "Keep the last scene visible during transitions.", Rule.FEATURE);
+    LOAD("seamless", "Seamless loading", "Keep the last scene visible during transitions.", Rule.FEATURE),
+    ATTACHMENT_NAMES("attachmentNames", "Weapon attachments", "Reuse common part names when drawing Superb Warfare weapons.", Rule.SHARED);
 
     enum Rule { SHARED, COLD, COMPACT, EXPERIMENTAL, FEATURE }
     enum Choice { AUTO, ON, OFF }

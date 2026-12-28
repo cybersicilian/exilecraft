@@ -265,6 +265,8 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.modernfix.ModelIndexMixin")
                 || mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.modernfix.ResourceAccess"))
             return optimize("modelPaths", true) && loaded("modernfix", "5.28.0+mc1.21.1");
+        if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.superbwarfare.AttachmentNameMixin"))
+            return frameOption("attachmentNames") && loaded("superbwarfare", "0.8.9.2");
         if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.superbwarfare.ClientLanguageAccess")
                 || mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.superbwarfare.FallbackTextMixin"))
             return optimize("fallbackText", true) && loaded("superbwarfare", "0.8.9.2");

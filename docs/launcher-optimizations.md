@@ -101,6 +101,7 @@ Read `.exilecraft-optimizations.json` beside `.minecraft`. Schema 1 includes `ma
 | Cold | Item tooltips | `tooltips` |
 | Cold | Sky rendering | `sky` |
 | Shared | [Accessory checks](mod-costs.md) | `slotNames` |
+| Shared | [Weapon attachments](mesh-memory.md#attachment-name-checks) | `attachmentNames` |
 | Shared | [Accessory sorting](mod-costs.md) | `slotOrder` |
 | Shared | [Instrument checks](mod-costs.md) | `instrumentScan` |
 | Shared | [Menu buttons](mod-costs.md) | `scopeProbe` |

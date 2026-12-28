@@ -31,6 +31,13 @@ final class CheckOptimizations {
         assert MIPS.auto(AUTO,integrated) && !MIPS.auto(STANDARD,integrated);
         assert Options.AUTO.resolve(AUTO,integrated).args().contains("optimize.mips=true");
         var auto=Options.AUTO;
+        for (var profile : List.of(COMPACT, STANDARD)) {
+            assert auto.enabled(ATTACHMENT_NAMES, profile, small) && auto.enabled(ATTACHMENT_NAMES, profile, large);
+            assert !auto.resolve(profile, small).args().contains("optimize.attachmentNames");
+            var off = auto.with(ATTACHMENT_NAMES, Choice.OFF);
+            assert off.resolve(profile, small).args().contains("-Dexilecraft.optimize.attachmentNames=false");
+            assert off.with(ATTACHMENT_NAMES, Choice.ON).enabled(ATTACHMENT_NAMES, profile, small);
+        }
         assert auto.enabled(ENTRY_RULES,AUTO,small) && auto.enabled(ENTRY_RULES,AUTO,large);
         for(var mode:List.of(COMPACT,STANDARD)) {
             assert auto.enabled(ENTRY_RULES,mode,small);
@@ -187,6 +194,7 @@ final class CheckOptimizations {
                 if(System.getProperty("preview")!=null)
                     CheckPreview.paint(panel,795,540,Path.of(System.getProperty("preview")));
             } catch(Exception e) { throw new AssertionError(e); }
+            assert button(panel,"Weapon attachments · Auto · On").isSelected();
             var light=button(panel,"Light effects · On");
             assert light.getToolTipText().contains("Applies next launch");
             light.doClick();

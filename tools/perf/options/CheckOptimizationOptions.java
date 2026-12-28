@@ -47,6 +47,7 @@ public final class CheckOptimizationOptions {
             new Option("streamGeometry", "geckolib", "StreamGeometryMixin", "4.9.5", false),
             new Option("modelPaths", "modernfix", "ModelIndexMixin", "5.28.0+mc1.21.1", false),
             new Option("modelPaths", "modernfix", "ResourceAccess", "5.28.0+mc1.21.1", false),
+            new Option("attachmentNames", "superbwarfare", "AttachmentNameMixin", "0.8.9.2", false),
             new Option("fallbackText", "superbwarfare", "ClientLanguageAccess", "0.8.9.2", false),
             new Option("fallbackText", "superbwarfare", "FallbackTextMixin", "0.8.9.2", false),
             new Option("decocraft", "decocraft", "CompactTextureSourceMixin", "3.0.11", false),
@@ -105,7 +106,7 @@ public final class CheckOptimizationOptions {
             if (strings && item.key().equals("streamGeometry")) enabled = false;
             if (Boolean.getBoolean("exilecraft.originalFrameLoops") && switch (item.key()) {
                 case "slotNames", "slotOrder", "fastenerScan", "scopeProbe", "dimensionName" -> true;
-                case "airScan", "culling", "skyKeys" -> true;
+                case "airScan", "culling", "skyKeys", "attachmentNames" -> true;
                 default -> false;
             }) enabled = false;
             check(item, enabled);
