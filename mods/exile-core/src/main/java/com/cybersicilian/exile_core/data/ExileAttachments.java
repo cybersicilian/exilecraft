@@ -33,6 +33,10 @@ public final class ExileAttachments {
     public static final Supplier<AttachmentType<Long2LongOpenHashMap>> OTHERS_BEDS =
             TYPES.register("others_beds", ExileAttachments::longMap);
 
+    /** Short continuous spells only. Unloading a chunk resets freezing and melting. */
+    public static final Supplier<AttachmentType<Long2LongOpenHashMap>> THERMAL_EXPOSURE =
+            TYPES.register("thermal_exposure", () -> AttachmentType.builder(() -> new Long2LongOpenHashMap()).build());
+
     /** Drying a material persists. A temporary fire hazard expires on unload and never dirties the chunk. */
     public static final Supplier<AttachmentType<Long2LongOpenHashMap>> DRY_EXPOSURE =
             TYPES.register("dry_exposure", ExileAttachments::longMap);

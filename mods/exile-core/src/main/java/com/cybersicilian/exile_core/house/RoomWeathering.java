@@ -93,6 +93,8 @@ public final class RoomWeathering {
         if (dry != null && dry.remove(pos.asLong()) != 0) chunk.setUnsaved(true);
         var fuel = chunk.getExistingDataOrNull(ExileAttachments.DRY_FUEL.get());
         if (fuel != null) fuel.remove(pos.asLong());
+        var thermal = chunk.getExistingDataOrNull(ExileAttachments.THERMAL_EXPOSURE.get());
+        if (thermal != null) thermal.remove(pos.asLong());
     }
 
     static void clearDamp(LevelChunk chunk, BlockPos pos) {

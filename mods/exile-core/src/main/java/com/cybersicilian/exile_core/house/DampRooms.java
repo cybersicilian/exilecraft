@@ -5,6 +5,7 @@ import com.cybersicilian.exile.rules.DryExposure;
 import com.cybersicilian.exile.rules.Pos;
 import com.cybersicilian.exile.rules.RoomClimate;
 import com.cybersicilian.exile.rules.RoomScan;
+import com.cybersicilian.exile.rules.ThermalExposure;
 import com.cybersicilian.exile_core.world.LoadedBlockGrid;
 import com.cybersicilian.exile_core.world.RoomClimates;
 import com.cybersicilian.exile_core.world.RoomSummaries;
@@ -44,10 +45,15 @@ final class DampRooms {
         // A light is in the interior but cannot start a fill. Prefer the same open cell from every doorway.
         LoadedBlockGrid grid = new LoadedBlockGrid(level);
         long first = Long.MAX_VALUE;
+        long air = Long.MAX_VALUE;
         for (Pos p : room.interior()) {
             long key = BlockPos.asLong(p.x(), p.y(), p.z());
-            if (key < first && Buildings.open(grid, p)) first = key;
+            if (key >= air || !LoadedBlockGrid.ready(level, p.x(), p.z())) continue;
+            if (level.getBlockState(BlockPos.of(key)).isAir()) air = key;
+            else if (key < first && Buildings.open(grid, p)) first = key;
         }
+        // Prefer air. An open pool can freeze solid between pulses.
+        if (air != Long.MAX_VALUE) return BlockPos.of(air);
         return first == Long.MAX_VALUE ? null : BlockPos.of(first);
     }
 
@@ -77,11 +83,13 @@ final class DampRooms {
             return false;
         }
         var shell = new HashSet<BlockPos>();
-        var effects = RoomSummaries.climate(level, room, shell);
+        var thermal = new ThermalWeathering();
+        var effects = RoomSummaries.climate(level, room, shell, thermal::visit);
         var air = RoomClimate.read(effects, RoomClimates.outdoor(level, start), RoomClimates.sunNow(level, start));
+        boolean ongoing = thermal.apply(level, room, ThermalExposure.of(effects.enclosed(), air), now);
         if (DampExposure.active(effects.enclosed(), air)) RoomWeathering.apply(level, room, shell, now);
         else if (DryExposure.active(effects.enclosed(), air)) DryWeathering.apply(level, shell, now);
-        else return false;
+        else return ongoing;
         return true;
     }
 }
