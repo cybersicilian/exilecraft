@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 18:54 MST · .7 held for chats. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 18:58 MST, by codex-mcp-client: 028cb5e31a · Room ventilation (#3733). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,7 +64,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-**2026-12-27 · #3730** · [Room climate](docs/rooms.md#heat-and-humidity-together) ties rot, drying and fire to heat. 83 tests passed, no Gradle or game.
+**2026-12-27 · #3733** · [Ventilation](docs/rooms.md#ventilation) links room heat and humidity through open doors, windows and hatches. 91 tests passed, no Gradle or game.
 
 **2026-12-27 · #3727** · Ponder registers block-only scene anchors and logs scenes with no registered item or block. The pack client, physical key, Ledger and hint-journal paths still need verification; the generator check reports existing sawhorse and crucible mismatches. No Gradle build was run.
 
@@ -158,17 +158,14 @@ Further current-state details: [current state archive](docs/handoff/current-stat
 
 ## Triage
 
+- Blocked, S, #3733 — Verify open and closed vents in pack.
 - Blocked, S, #3730 — Test steam and fire rates in pack.
-- Blocked, S, #3729 — Test freeze and thaw in pack.
 - Agents, S, [#3728](https://github.com/cybersicilian/exilecraft/issues/3728) — Restore the installer fixture so all nine backup tests pass.
 - Blocked, L, [#3726](https://github.com/cybersicilian/exilecraft/issues/3726) — Wait for chats, then verify paired .7, both profiles and rollback.
 
-- Blocked, S, #3725 — Test drying and ignition in pack.
-- Blocked, S, #3723 — Test curing and saunas in pack.
 - Blocked, S, [#3719](https://github.com/cybersicilian/exilecraft/issues/3719) — Verify racks, pans, armor and packs at the next build.
 - Agents, M, [#3724](https://github.com/cybersicilian/exilecraft/issues/3724) — Recheck 40 station clashes on the release index.
 
-- Blocked, S, #3720 — Test cellar rot and seals in pack.
 
 - Human, M, [#3722](https://github.com/cybersicilian/exilecraft/issues/3722) — Check .6 title, join, hover, ordinary play and rejoin (#3708, #3710).
 
@@ -243,6 +240,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Open work
 
+- [#3733](https://github.com/cybersicilian/exilecraft/issues/3733) — VentilationGameTest and survival checks.
 - [#3730](https://github.com/cybersicilian/exilecraft/issues/3730) — CombinedClimateGameTest and survival checks.
 - [#3729](https://github.com/cybersicilian/exilecraft/issues/3729) — ThermalRoomsGameTest and survival checks.
 - [#3728](https://github.com/cybersicilian/exilecraft/issues/3728) — Include the pack version helper in the installer backup test fixture.
@@ -368,6 +366,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-27 18:58 MST** · codex-mcp-client · `h-dd73ae` — 028cb5e31a · Room ventilation (#3733). **Next:** Check openings and cache refresh in the next requested build. **Issues:** opened #3733.
 - **2026-12-27 18:46 MST** · codex-mcp-client · `h-4b467a` — Offline Blueprint offers (#3716). **Next:** Run PlanGameTest and rejoin after an offline offer.
 - **2026-12-27 18:48 MST** · codex-mcp-client · `h-4a047f` — b35df07bec · Combined heat, humidity, decay and fire risk (#3730). **Next:** Verify in survival with the next requested build. **Issues:** opened #3730.
 - **2026-12-27 18:26 MST** · codex-mcp-client · `h-246913` — Registered block-only Ponder anchors and added runtime missing-anchor diagnostics for #3727. **Next:** In the next requested pack build, inspect missing-anchor logs and verify all eight direct openings, playback, physical H, cards and Ledger/journal; compare an item scene.
