@@ -66,6 +66,17 @@ final class CheckMemory {
             assert changed.contains(target.prism()?"MaxMemAlloc=4096":"-Xmx4G ");
             low.register(a.game(),a.id(),a.title());
             assert changed.equals(Files.readString(settings));
+            var manual=low.withHeap(6);
+            assert manual.register(a.game(),a.id(),a.title())==Target.Registration.MANAGED;
+            String six=Files.readString(settings);
+            assert six.contains(target.prism()?"MaxMemAlloc=6144":"-Xmx6G ");
+            assert six.contains("-Dexilecraft.compact=true");
+            assert six.contains("-Dexilecraft.heapGiB=6");
+            String customSize=six.replace(target.prism()?"6144":"-Xmx6G",target.prism()?"7168":"-Xmx7G");
+            Files.writeString(settings,customSize);
+            assert low.register(a.game(),a.id(),a.title())==Target.Registration.CUSTOM;
+            assert Files.readString(settings).equals(customSize);
+            Files.writeString(settings,six);
             normal.register(a.game(),a.id(),a.title());
             assert named.equals(Files.readString(settings));
             for(String custom : List.of(named.replace(STANDARD.jvm(),"-Dcustom=true"),
@@ -78,6 +89,7 @@ final class CheckMemory {
             assert Files.isDirectory(a.game());
         }
         CheckCarry.run(root);
+        CheckHeap.run(root);
         assert COMPACT.updatePrism(STANDARD.prismSettings()+"MaxMemAlloc=12\n").endsWith("MaxMemAlloc=12\n");
         System.out.println("PASS memory mode detection, persistence, official + Prism, safe round trip, custom settings and busy lock");
     }

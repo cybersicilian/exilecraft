@@ -62,9 +62,10 @@ final class Theme {
             int room = h - getComponent(0).getHeight() - 30;
             g.setPaint(new GradientPaint(0, room/3, new Color(0,0,0,0), 0,h,new Color(7,4,3,210)));
             g.fillRect(0,0,w,h);
-            int logoWidth = Math.min(w*57/100, (room-58)*3);
+            int top=getComponentCount()>1 ? getComponent(1).getHeight()+8 : 8;
+            int logoWidth = Math.min(w*57/100, Math.max(1,room-top-14)*logo.getWidth()/logo.getHeight());
             int logoHeight = logoWidth*logo.getHeight()/logo.getWidth();
-            int y = (room-logoHeight)/2-8;
+            int y = top + (room-top-logoHeight)/2;
             g.drawImage(logo,(w-logoWidth)/2,y,logoWidth,logoHeight,null);
             g.dispose();
         }

@@ -3,8 +3,6 @@ package exile;
 import java.io.IOException;
 import java.lang.management.ManagementFactory;
 import java.nio.file.*;
-import java.util.List;
-import java.util.regex.Pattern;
 import java.util.zip.ZipFile;
 
 /** Machine-local launch policy. The pack hash and game directory stay unchanged. */
@@ -66,35 +64,10 @@ enum MemoryMode {
     int maxMiB() { return effective()==COMPACT ? 4096 : 8192; }
     int minMiB() { return effective()==COMPACT ? 512 : 1024; }
 
-    // Only migrate settings the launcher still owns. Respect player-edited flags and memory overrides.
-    boolean generated(String args) { return STANDARD.official().equals(args) || COMPACT.official().equals(args); }
-
-    String prismSettings() {
-        return "OverrideMemory=true\nMinMemAlloc=" + minMiB() + "\nMaxMemAlloc=" + maxMiB()
-                + "\nOverrideJavaArgs=true\nJvmArgs=" + jvm() + "\n";
-    }
-
-    boolean matchesPrism(String before) {
-        var lines = before.lines().toList();
-        for (String line : prismSettings().lines().toList()) {
-            String key = line.substring(0, line.indexOf('=') + 1);
-            if (!lines.contains(line) || lines.stream().filter(s -> s.startsWith(key)).count() != 1) return false;
-        }
-        return true;
-    }
-
-    String updatePrism(String before) {
-        for (var from : List.of(STANDARD,COMPACT)) {
-            if (from==effective()) continue;
-            var keys=from.prismSettings().lines().toList();
-            var replacement=prismSettings().lines().toList();
-            if (!from.matchesPrism(before)) continue;
-            for (int i=0;i<keys.size();i++)
-                before=before.replaceFirst("(?m)^"+Pattern.quote(keys.get(i))+"$",replacement.get(i));
-            return before;
-        }
-        return before;
-    }
+    boolean generated(String args) { return HeapLimit.generated(args); }
+    String prismSettings() { return new HeapLimit(this,0).prismSettings(); }
+    boolean matchesPrism(String before) { return new HeapLimit(this,0).matchesPrism(before); }
+    String updatePrism(String before) { return new HeapLimit(this,0).updatePrism(before); }
 
     static MemoryMode read(Path path) {
         if (Files.isRegularFile(path, LinkOption.NOFOLLOW_LINKS)) {
@@ -104,11 +77,12 @@ enum MemoryMode {
         }
         return AUTO;
     }
-    void save(Path path) throws IOException {
+    void save(Path path) throws IOException { write(path,name()); }
+    static void write(Path path,String value) throws IOException {
         Path folder=Files.createDirectories(path.getParent());
         Path temp=Files.createTempFile(folder,"memory-",".tmp");
         try {
-            Files.writeString(temp,name());
+            Files.writeString(temp,value);
             Files.move(temp,path,StandardCopyOption.ATOMIC_MOVE,StandardCopyOption.REPLACE_EXISTING);
         } finally { Files.deleteIfExists(temp); }
     }
