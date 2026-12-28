@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 22:44 MST, by codex-mcp-client: Measured .7 Compact and added .8 client allocation, HUD and profile controls (#3709). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 22:44 MST, by codex-mcp-client: Organized 18 Codex threads and six sidechats, verified .7 and linked #3709 owners and results in Office o-940d12ed4967. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**2026-12-27 · [Optimization owners and measurements](http://exo/office/o-940d12ed4967) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Compare both .8 profiles to shipped .7. Compact first-minute medians 8.81 / 8.64 GiB on Mac. Reconnect showed the death screen. Keep one recorder. Check current forks before touching Auto, HUD, native images, Punchy, block IDs or Sodium and trims. Physical 8 GB Windows play remains open.
 
 **2026-12-27 · [Creation balance](docs/characters.md#boons-and-flaws) · [#3749](https://github.com/cybersicilian/exilecraft/issues/3749)** · One slot per trait. Packrat, Last Stand and Idle Mending cost two. Species actions, kits and class flaws updated. 84 tests, 17,630 rolls across all 1,763 pairs, codec, save probes and standalone javac passed. Playtest creation view v2 with matching builds.
 
@@ -369,11 +371,11 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-27 22:44 MST** · codex-mcp-client · `h-6c3492` — Organized 18 Codex threads and six sidechats, verified .7 and linked #3709 owners and results in Office o-940d12ed4967. **Next:** Check current owners, then compare live .8 and .7 in both profiles.
 - **2026-12-27 22:44 MST** · codex-mcp-client · `h-9bbaf1` — Measured .7 Compact and added .8 client allocation, HUD and profile controls (#3709). **Next:** Benchmark focused, living play and rejoin.
 - **2026-12-27 22:43 MST** · codex-mcp-client · `h-a3cc84` — Freed secondary CPU sprite images for .8 (#3709, 866041a129 and 028fa26b22). **Next:** Verify graphics, reload, joins and frame times in both clients.
 - **2026-12-27 22:39 MST** · codex-mcp-client · `h-9e9d0c` — Rebalanced species and classes, weighted traits independently of slots and added active uses for six boons, Testudi and Skritchi (#3749). **Next:** Check timing and usefulness on the next paired client and server with creation view v2 (#3749).
 - **2026-12-27 22:39 MST** · codex-mcp-client · `h-72a569` — Nightly .8 guide aliases and lazy Frontier overlays in both profiles (#3709). **Next:** Test F3+T, pack overrides and shaders with rebuilt Core and Frontier.
-- **2026-12-27 22:31 MST** · codex-mcp-client · `h-b14f0c` — Shared .8 frame loops for both profiles under #3709. **Next:** Compare alive-player frame times on both profiles.
 <!-- /composite:deltas -->
 
 Earlier 27 December entries are in [the dated archive](docs/handoff/deltas-2026-12-27.md). Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
