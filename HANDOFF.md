@@ -370,15 +370,12 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - Older decisions: [docs/handoff/decisions-archive.md](docs/handoff/decisions-archive.md).
 ## Deltas
 
-- **2026-12-27 17:42 MST** · codex-mcp-client · `h-c558dd` — Sacrificial Plinth #3712 · Illustrated grimoire, temporary allies, Soul Stitch and Sky rites. **Next:** Paired v4 client/server GameTest, effects and rejoin.
-- **2026-12-27 17:04 MST** · codex-mcp-client · `h-65910b` — Sacrificial Plinth #3712 · Nine tiered rituals, offhand sacrifices, storage-only chalices, portable Blood Vessels and animated Dusk UI. Post-.6 freeze, unbuilt.
-- **2026-12-27 17:25 MST** · codex-mcp-client · `main` `bd60324`→`7792ea9` (1 commit) · `h-bcf6b0` — Act 10 hints 7792ea9645. All 30 tests passed. **Next:** Check Frontier in #3722. **Decided:** Fix both routes at their source.
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-27 18:26 MST** · codex-mcp-client · `h-246913` — Registered block-only Ponder anchors and added runtime missing-anchor diagnostics for #3727. **Next:** In the next requested pack build, inspect missing-anchor logs and verify all eight direct openings, playback, physical H, cards and Ledger/journal; compare an item scene.
 - **2026-12-27 18:21 MST** · codex-mcp-client · `h-a320c2` — Heirlooms #3726. **Next:** Check horn, deed and bench GameTests in .7.
 - **2026-12-27 18:21 MST** · codex-mcp-client · `h-818943` — Server-list character profiles survive launcher updates and account switches; validate cached NBT, use nonblocking account skin lookup, refresh roster during play, and preserve the fallback. **Next:** Integration owner: build combined .7 and check two accounts, server-list avatars and refresh after joining, upgrade migration, invalid cache fallback and reconnect.
 - **2026-12-27 18:20 MST** · codex-mcp-client · `h-369871` — Direct player offers in Blueprint (#3716). **Next:** Run PlanGameTest and check rejoin with two players.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-27 18:19 MST** · codex-mcp-client · `h-66d693` — 32b5092168 · Room freezing and thawing (#3729). **Next:** Check pools and cauldrons in next requested build. **Issues:** opened #3729.
 - **2026-12-27 18:11 MST** · codex-mcp-client · `h-31b279` — Inset all title branding with 14-pixel row spacing and 12-pixel margins. **Next:** Ship Core with the title layout and check both GUI sizes in #3726.
 - **2026-12-27 18:08 MST** · codex-mcp-client · `h-8a1ba3` — Disabled Aether loading trivia in the pack after the PayPal tip. **Next:** Ship with #3726. **Issues:** opened #3728.
