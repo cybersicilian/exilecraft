@@ -180,6 +180,8 @@
     "jumpoverfences.client.FenceHopMixin",
     "irons.client.SpellWheelKitMixin",
     "sodium.BlockRendererPaintMixin",
+    "sodium.SpareArenaAccess",
+    "sodium.SpareArenaMixin",
     "sodium.MeshingTaskPaintMixin",
     "sodium.OcclusionCachePaintMixin",
     "flywheel.ColoredLitInstancePaintMixin",
