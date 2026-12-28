@@ -131,6 +131,31 @@ def check(path):
         assert send(both|dict(borders=lines))==204
         assert anon.get(snapshot).json()['atlas']['borders']==lines
         assert 'class="line-key"' in anon.get(site+'/world').text
+        series='a'*32
+        def survey(day,record,key=series):
+            body=report|dict(atlas=record,saved=day+1,day=day,date=day)
+            assert anon.put(put,json=body,headers=auth|{'X-Atlas-Series':key}).status_code==204
+            response=anon.get(snapshot)
+            assert key not in response.text
+            return response.json()['timeline']
+        first=both|dict(territory=details|dict(profiles=[linked]),borders=lines)
+        past=survey(1,first)
+        assert len(past)==1 and survey(2,first)==past
+        calm=linked|dict(wars=[],ruler='Ana')
+        later=both|dict(territory=details|dict(profiles=[calm],areas=[['Salt Bay','Kingdom of Salt','House New',11,0]]))
+        history=survey(4,later)
+        assert len(history)==2 and history[0]==past[0]
+        assert len(survey(43,later))==3
+        url=site+'/world/map.json?id='+past[0]['id']
+        frame=anon.get(url).json()
+        assert set(frame)=={'tiles','territory','borders'} and frame['borders']==lines
+        assert frame['territory']['profiles']==[linked]
+        assert anon.get(site+'/world/map.json?id=../current.json').status_code==404
+        assert 'Territorial history' in anon.get(site+'/world').text
+        assert anon.get(url).headers['Cache-Control']=='no-store'
+        assert len(survey(1,later,'b'*32))==1 and anon.get(url).status_code==404
+        assert send(first)==204 and 'timeline' not in anon.get(snapshot).json()
+        print('PASS map history, seasonal stops, privacy and world isolation')
         print('PASS world rendering, fallback, calendar boundaries, host and write isolation, private-field rejection')
 
 

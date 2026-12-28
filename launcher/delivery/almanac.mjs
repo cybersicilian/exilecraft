@@ -99,7 +99,7 @@ export function almanac(s){
   <title>World almanac · Exilecraft</title><link rel="icon" href="/favicon.ico"><style>${style}${atlasStyle}</style>
   <body><header><nav><a href="/" aria-label="Exilecraft home"><img src="/download/exilecraft_logo.png" alt="Exilecraft"></a>
   <a href="/world" aria-current="page">World</a><a href="/wiki">Wiki</a><a href="/changelog">Changelog</a><a class="play" href="/downloads">Play ↗</a></nav></header>
-  <main data-update="${s?.updated??0}">${banner(s)}${s?atlas(s,registry(s)+chronicle(s)):""}
+  <main data-update="${s?.updated??0}">${banner(s)}${s?atlas(s,registry(s)+chronicle(s),calendar):""}
   ${s?`<footer><span>Saved ${relative(s.saved)} · Checked ${relative(s.updated)}</span>
     <span><a href="/world">Refresh</a><a href="/downloads">Join server ↗</a></span></footer>`:""}
   </main><script defer src="/world/atlas.js"></script><script defer src="/world/live.js"></script></body></html>`;
@@ -142,7 +142,7 @@ export const live=`(function client(){
     filter();year();
   }
   wire();
-  const editing=()=>document.activeElement?.matches("input,select")||q("explorer-map:active");
+  const editing=()=>document.activeElement?.matches("input:not([type=range]),select")||q("explorer-map:active");
   setInterval(async()=>{
     if(document.hidden||editing()) return;
     try {
@@ -155,9 +155,10 @@ export const live=`(function client(){
       const old=q("#order")?.title==="Oldest first";
       const positions=Array.from(document.querySelectorAll(".scroll"),el=>el.scrollTop);
       const camera=q("explorer-map")?.camera?.();
-      const inMap=focus.closest(".viewport"),inRealm=focus.closest(".realm-info");
+      const inTime=focus.closest(".map-years"),inMap=focus.closest(".viewport"),inRealm=focus.closest(".realm-info");
       q("main").replaceWith(next);
       q("explorer-map")?.restore?.(camera);
+      if(inTime) q(".map-years input")?.focus({preventScroll:true});
       if(inMap) q(".viewport")?.focus({preventScroll:true});
       if(inRealm)requestAnimationFrame(()=>{
         const target=q(".realm-info:not([hidden]) "+(focus.matches("button")?"button":".realm-body"));

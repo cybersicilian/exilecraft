@@ -2,6 +2,9 @@
 import collections
 import gzip
 import json
+import os
+import secrets
+import tempfile
 from pathlib import Path
 import re
 import socket
@@ -189,6 +192,37 @@ class Direct(HTTPRedirectHandler):
         return None
 
 
+def map_series(root,world):
+    """Private continuity token for this save. A normal promotion copies the prior world."""
+    directory=os.environ.get('STATE_DIRECTORY')
+    if not directory: return None
+    file=Path(directory)/'atlas-series.json'
+    state=read(root/'state.json',nbt=False)
+    active=state['active']
+    if active['folder']!=world.parent.parent.name: return None
+    current=[active['folder'],world.stat().st_ino]
+    old={}
+    if file.is_file() and not file.is_symlink() and file.stat().st_size<1024:
+        try:
+            old=json.loads(file.read_bytes())
+            if not isinstance(old,dict): old={}
+        except ValueError:
+            pass
+    prior=old.get('world')
+    token=old.get('token')
+    valid=isinstance(token,str) and re.fullmatch('[0-9a-f]{32}',token)
+    if valid and current==prior: return token
+    previous=state.get('previous') or {}
+    promoted=(active.get('sha') and state.get('history',[])[-1:]==[active['sha']]
+              and previous.get('folder') and isinstance(prior,list) and len(prior)==2
+              and previous['folder']==prior[0] and current[0]!=prior[0])
+    if not (valid and promoted): token=secrets.token_hex(16)
+    with tempfile.NamedTemporaryFile(dir=directory,mode='w',delete=False) as out:
+        json.dump(dict(world=current,token=token),out)
+    os.replace(out.name,file)
+    return token
+
+
 def publish(root, url, credential):
     def active():
         folder=read(root/'state.json',nbt=False)['active']['folder']
@@ -206,6 +240,10 @@ def publish(root, url, credential):
     req=Request(url, data=json.dumps(report,ensure_ascii=False,separators=(',',':')).encode(),method='PUT',
                 headers={'Content-Type':'application/json','User-Agent':'Exilecraft-World/1',
                          'Authorization':'Bearer '+token})
+    if 'atlas' in report:
+        series=map_series(root,world)
+        if series: req.add_header('X-Atlas-Series',series)
+        if world!=active(): return
     with build_opener(Direct).open(req,timeout=15) as reply:
         if reply.status!=204:
             raise ValueError('world upload failed')

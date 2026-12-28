@@ -1,3 +1,4 @@
+import {publishMap,readMap} from "./map_history.mjs";
 import {secret} from "./friends.mjs";
 import {atlasClient,globe,surface,symbols} from "./atlas.mjs";
 import {almanac,live} from "./almanac.mjs";
@@ -198,13 +199,18 @@ export async function world(req,env,path) {
     let payload;
     try {payload=await req.json(); if (!valid(payload)) return empty(400);}
     catch {return empty(400);}
-    await env.PACK.put(key,JSON.stringify({...payload,updated:Math.floor(Date.now()/1000)}));
+    await publishMap(env.PACK,key,payload,req.headers.get("X-Atlas-Series"));
     return empty(204);
   }
   if (!["GET","HEAD"].includes(req.method)) return empty(405);
   const reply=(body,type)=>new Response(req.method==="HEAD"?null:body,{headers:{...headers,"Content-Type":type+"; charset=utf-8"}});
   if (path==="/world/atlas.js") return reply(atlasClient,"text/javascript");
   if (path==="/world/live.js") return reply(live,"text/javascript");
+  if(path==="/world/map.json"){
+    const id=new URL(req.url).searchParams.get("id");
+    const frame=await readMap(env.PACK,key,id);
+    return frame?reply(frame,"application/json"):empty(404);
+  }
   const file=await env.PACK.get(key);
   const snapshot=file?await file.json():null;
   if (path==="/world/snapshot.json") return reply(JSON.stringify(snapshot),"application/json");

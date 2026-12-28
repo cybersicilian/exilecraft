@@ -1,3 +1,4 @@
+import {timeBar,timeClient,timeStyle,stops} from "./map_history.mjs";
 import {realmMarkup,territoryStyle,territoryMarkup,territoryClient} from "./territory.mjs";
 // The browser receives sparse, already masked tiles. '.' never paints a pixel.
 // Sky to centre, then the parallel 1:1 world. Scales follow rings/dimensions.json.
@@ -65,7 +66,7 @@ export function pinIcon(kind){
 function control(action,title){
   return `<button type="button" data-cmd="${action}" aria-label="${title}" title="${title}">${icon(action)}</button>`;
 }
-export function atlas(s,directory){
+export function atlas(s,directory,calendar){
   const {tiles=[],layers={},limited}=s.atlas??{};
   const maps={[surface]:tiles,...Object.fromEntries(Object.entries(layers).map(([id,m])=>[id,m.tiles]))};
   const options=Object.entries(globe).map(([id,{name,scale,parallel}])=>{
@@ -82,7 +83,7 @@ export function atlas(s,directory){
     })).join("");
   return `<section class="world-map" aria-labelledby="map-title" id="atlas">
     <explorer-map>
-      <template>${JSON.stringify({maps,borders:s.atlas?.borders??[],territory:s.atlas?.territory})}</template>
+      <template>${JSON.stringify({maps,borders:s.atlas?.borders??[],territory:s.atlas?.territory,dates:stops(s,calendar)})}</template>
       <div class="chart">
       <div class="layer-bar">
         <h2 id="map-title"><label>${icon("layers")}<select aria-label="Map layer">${options}</select></label></h2>
@@ -111,6 +112,7 @@ export function atlas(s,directory){
         <div class="fogkey"><i></i>Unexplored</div>
         <p class="unknown" hidden>${s.atlas?"Explore this layer to reveal its terrain.":"Waiting for the first map report from the server."}</p>
       </div>
+      ${timeBar}
       ${limited?'<p class="caption">Some terrain or marks exceed the map limit.</p>':""}
       </div>
       ${realmMarkup}<div class="directory">${directory}</div>
@@ -118,7 +120,7 @@ export function atlas(s,directory){
   </section>`;
 }
 
-export const atlasStyle=territoryStyle+`
+export const atlasStyle=timeStyle+territoryStyle+`
 explorer-map{display:grid;grid-template-columns:minmax(0,1fr) minmax(366px,35%);gap:18px;--height:clamp(474px,calc(100svh - 262px),760px)}
 .chart{display:flex;flex-direction:column;min-width:0;min-height:var(--height)}
 .layer-bar,.layer-bar label{display:flex;align-items:center;gap:6px}
@@ -207,7 +209,7 @@ body:has(.expanded){overflow:hidden}
 }
 `;
 
-export const atlasClient=territoryClient+String.raw`
+export const atlasClient=timeClient+territoryClient+String.raw`
 const palette=['','#aebe68','#568b57','#dfc18c','#ac8159','#a19d92','#996242','#e2f0ec','#449bb2','#ec9042'];
 const shade=[.84,1,1.15,.66];
 const clamp=(x,min,max)=>Math.max(min,Math.min(x,max));
@@ -228,44 +230,13 @@ function decode([x,z,step,ink]){
   ctx.putImageData(pixels,0,0);
   return {x,z,span:n*step,image,box:[x+l*step,z+t*step,x+r*step,z+b*step]};
 }
-// Chain adjacent unit edges so dashes follow the boundary through turns and chunk seams.
-function linework(tiles,borders,realm){
-  const graph=new Map();
-  function link(a,b){
-    if(!graph.has(a))graph.set(a,new Set());
-    graph.get(a).add(b);
-  }
-  for(const [index,codes] of borders){
-    const [x,z]=tiles[index];
-    for(const code of codes){
-      if(realm!==Boolean(code&512))continue;
-      const u=x+(code&15),v=z+((code>>4)&15);
-      const a=u+','+v,b=(code&256)?(u+1)+','+v:u+','+(v+1);
-      link(a,b);link(b,a);
-    }
-  }
-  if(!graph.size)return null;
-  const path=new Path2D();
-  function follow(start){
-    let current=start;
-    path.moveTo(...start.split(',').map(Number));
-    while(graph.get(current).size){
-      const next=graph.get(current).values().next().value;
-      graph.get(current).delete(next);graph.get(next).delete(current);
-      path.lineTo(...next.split(',').map(Number));current=next;
-    }
-  }
-  for(const [point,links] of graph)if(links.size===1)follow(point);
-  for(const [point,links] of graph)while(links.size)follow(point);
-  return path;
-}
 class ExplorerMap extends HTMLElement{
   connectedCallback(){
     if(!this.querySelector('canvas')) return;
     const q=s=>this.querySelector(s), view=q('.viewport'),canvas=q('canvas'),ctx=canvas.getContext('2d');
-    const {maps,borders,territory}=JSON.parse(q('template').content.textContent);
+    const {maps,borders,territory,dates}=JSON.parse(q('template').content.textContent);
     const surface='minecraft:overworld';
-    const political=linework(maps[surface],borders,true),internal=linework(maps[surface],borders,false);
+    let political,internal,areas;
     const keyRealm=q('.line-key span'),keyRegion=q('.line-key span+span');
     const picker=q('.layer-bar select'),up=q('[data-cmd=up]'),down=q('[data-cmd=down]');
     const options=new Map(Array.from(picker.options,o=>[o.value,o]));
@@ -275,7 +246,20 @@ class ExplorerMap extends HTMLElement{
     const dyes=['#eee','#e87a26','#c959c9','#79caff','#ffd74c','#86ca46','#ff9eba','#555','#aaa','#30a7af','#8758d7','#5071e5','#9e6740','#719341','#dd4845','#252525'];
     let W,H,ratio,chosen=null,frame=0;
     const state={layer:picker.value,x:0,z:0,scale:1,auto:true,wide:false,off:[]};
-    const areas=territories(view,maps[surface],territory,dyes,state,surface,fit,draw);
+    const time=mapTime(q('.map-years'),dates,state,surface,swap,draw);
+    function survey(rows,edges,data){
+      areas?.dispose();
+      political=linework(rows,edges,true);internal=linework(rows,edges,false);
+      areas=territories(view,rows,data,dyes,state,surface,fit,draw);
+    }
+    survey(maps[surface],borders,territory);
+    function swap(past){
+      const rows=past?.tiles??maps[surface];
+      survey(rows,past?.borders??borders,past?.territory??territory);
+      tiles=rows.map(decode);boxes=tiles.map(t=>t.box);
+      for(const p of destinations)p.pin.hidden=true;
+      updateFilters();select(null);draw();
+    }
     const destinations=[];
     function add(button,layer,x,z,label,group,local=false){
       const pin=document.createElement('button'),span=document.createElement('span');
@@ -322,9 +306,11 @@ class ExplorerMap extends HTMLElement{
       updateFilters();
     }
     function updateFilters(){
+      time.update(areas.targets);
+      q('[data-cmd=mark]').disabled=!!state.era;
       keyRealm.hidden=state.layer!==surface||!political||state.off.includes('Realms');
       keyRegion.hidden=state.layer!==surface||!(internal||(political&&keyRealm.hidden))||state.off.includes('Regions');
-      const here=destinations.filter(p=>p.layer===state.layer);
+      const here=state.era?[]:destinations.filter(p=>p.layer===state.layer);
       for(const button of filters){
         const group=button.dataset.filter;
         const count=here.filter(p=>p.group===group).length;
@@ -375,6 +361,7 @@ class ExplorerMap extends HTMLElement{
       q('.readout').replaceChildren(undo);
     };
     function changeLayer(id){
+      time.latest();
       const old=options.get(state.layer);
       loadLayer(id);
       // A manually chosen point stays at the same latitude and longitude.
@@ -488,6 +475,7 @@ class ExplorerMap extends HTMLElement{
       }else info.textContent=summary;
     }
     function pick(p){
+      time.latest();
       if(p.layer!==state.layer) loadLayer(p.layer);
       if(state.off.includes(p.group)){state.off=state.off.filter(g=>g!==p.group);updateFilters()}
       state.x=p.x;state.z=p.z;state.auto=false;
@@ -583,6 +571,7 @@ class ExplorerMap extends HTMLElement{
       if(!value)return;
       Object.assign(state,value);
       if(picker.value!==state.layer) loadLayer(state.layer);else updateFilters();
+      time.restore();
       if(state.wide)toggle(true);
       const saved=value.selection;
       select(saved&&places.find(p=>p.x===saved[0]&&p.z===saved[1]&&p.label===saved[2]&&p.group===saved[3]));
@@ -590,7 +579,7 @@ class ExplorerMap extends HTMLElement{
     };
     loadLayer(state.layer);select(null);resize();
     const observer=new ResizeObserver(resize);observer.observe(view);
-    this.dispose=()=>{observer.disconnect();cancelAnimationFrame(frame)};
+    this.dispose=()=>{time.cancel();areas.dispose();observer.disconnect();cancelAnimationFrame(frame)};
   }
   disconnectedCallback(){this.dispose?.()}
 }

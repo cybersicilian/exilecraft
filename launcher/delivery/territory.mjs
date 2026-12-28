@@ -72,16 +72,50 @@ export const territoryMarkup=`<div class="territory" role="status" hidden>
 </div>`;
 
 export const territoryClient=String.raw`
+// Chain adjacent unit edges so dashes follow the boundary through turns and chunk seams.
+function linework(tiles,borders,realm){
+  const graph=new Map();
+  function link(a,b){
+    if(!graph.has(a))graph.set(a,new Set());
+    graph.get(a).add(b);
+  }
+  for(const [index,codes] of borders){
+    const [x,z]=tiles[index];
+    for(const code of codes){
+      if(realm!==Boolean(code&512))continue;
+      const u=x+(code&15),v=z+((code>>4)&15);
+      const a=u+','+v,b=(code&256)?(u+1)+','+v:u+','+(v+1);
+      link(a,b);link(b,a);
+    }
+  }
+  if(!graph.size)return null;
+  const path=new Path2D();
+  function follow(start){
+    let current=start;
+    path.moveTo(...start.split(',').map(Number));
+    while(graph.get(current).size){
+      const next=graph.get(current).values().next().value;
+      graph.get(current).delete(next);graph.get(next).delete(current);
+      path.lineTo(...next.split(',').map(Number));current=next;
+    }
+  }
+  for(const [point,links] of graph)if(links.size===1)follow(point);
+  for(const [point,links] of graph)while(links.size)follow(point);
+  return path;
+}
 function territories(view,tiles,data,dyes,state,surface,fit,draw){
   const tip=view.querySelector('.territory'),shield=tip.querySelector('svg');
   const [realm,house,region]=tip.querySelectorAll('div');
   const cells=new Map(),paths=new Map(),regions=new Map();
   let highlights=[];
   const shades={gold:'#ffd36e',teal:'#62e2df',red:'#ff7663',blue:'#66baff'};
-  function illuminate(ctx){
-    ctx.globalAlpha=.57;ctx.fillStyle='#06131e';
-    for(const path of paths.values())ctx.fill(path);
-    for(const {ids,color,pattern} of highlights){
+  const targets=[...new Set((data?.profiles??[]).flatMap(p=>p.wars.flatMap(w=>w.objective??[])))];
+  function illuminate(ctx,groups){
+    if(groups===highlights){
+      ctx.globalAlpha=.57;ctx.fillStyle='#06131e';
+      for(const path of paths.values())ctx.fill(path);
+    }
+    for(const {ids,color,pattern} of groups){
       ctx.fillStyle=color;
       for(const id of ids){
         const {path,box:[l,t,r,b]}=regions.get(id);
@@ -132,7 +166,9 @@ function territories(view,tiles,data,dyes,state,surface,fit,draw){
     if(!paths.size||state.layer!==surface||state.off.includes('Realms'))return;
     ctx.save();ctx.translate(x,z);ctx.scale(state.scale,state.scale);ctx.globalAlpha=.60;
     for(const [dye,path] of paths)if(dye>=0){ctx.fillStyle=dyes[dye];ctx.fill(path)}
-    if(highlights.some(group=>group.ids.length))illuminate(ctx);
+    if(highlights.some(group=>group.ids.length))illuminate(ctx,highlights);
+    else if(!state.hideWars&&targets.length&&!state.detail?.page)
+      illuminate(ctx,[{ids:targets,color:shades.gold,pattern:'target'}]);
     ctx.restore();
   }
   function at(x,z){
@@ -260,7 +296,7 @@ function territories(view,tiles,data,dyes,state,surface,fit,draw){
       heading.textContent=houseName;
       fact('Founded','Year '+p.founded);fact('Living members',p.members);
       fact('Titled members',p.titledMembers);fact('Titles held',p.houseTitles);
-      fact('Independent realms',p.realms);fact('Current wars',p.wars.length);
+      fact('Independent realms',p.realms);fact(state.era?'Wars at this date':'Current wars',p.wars.length);
       mapped();highlight('Under house titles',p.family,shades.gold);
       const titles=new Set(p.family.map(id=>data.areas[id][1]).filter(Boolean));
       if(titles.size){add(body,'h3','Realms containing these lands');for(const name of titles)add(body,'p',name)}
@@ -312,7 +348,7 @@ function territories(view,tiles,data,dyes,state,surface,fit,draw){
     fact('Living members',p.members);
     fact('Regions',p.regions);
     fact('Legitimacy',p.legitimacy+'%');
-    const wars=add(body,'h3','Current wars');add(wars,'span',p.wars.length);
+    const wars=add(body,'h3',state.era?'Wars at this date':'Current wars');add(wars,'span',p.wars.length);
     if(!p.wars.length)add(body,'p','The ruling house is at peace.');
     for(const [index,w] of p.wars.entries()){
       const line=linked?action(body,'','war',index,w):add(body,'p','');
@@ -362,8 +398,10 @@ function territories(view,tiles,data,dyes,state,surface,fit,draw){
   }
   body.onscroll=()=>{if(state.detail)state.detail.scroll=body.scrollTop};
   panel.querySelector('button').onclick=()=>close();
-  view.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')hide()});
-  view.addEventListener('focusout',hide);
-  return {paint,show,hide,open,close,back,shaded:paths.size>Number(paths.has(-1)),available:cells.size>0};
+  const events=new AbortController();
+  view.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')hide()},{signal:events.signal});
+  view.addEventListener('focusout',hide,{signal:events.signal});
+  function dispose(){events.abort();dot.remove();hide()}
+  return {dispose,targets:targets.length,paint,show,hide,open,close,back,shaded:paths.size>Number(paths.has(-1)),available:cells.size>0};
 }
 `;

@@ -119,7 +119,7 @@ export default {
       return Response.redirect(url.href,308);
     }
     if (publicHost && env.IDENTITY_MODE==="launcher" &&
-        ["/world","/world/","/world/live.js","/world/atlas.js","/world/snapshot.json","/v1/world/snapshot"].includes(url.pathname)) {
+        ["/world","/world/","/world/live.js","/world/atlas.js","/world/snapshot.json","/world/map.json","/v1/world/snapshot"].includes(url.pathname)) {
       try { return await world(request,env,url.pathname); }
       catch { return response(503); }
     }

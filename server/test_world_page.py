@@ -43,6 +43,25 @@ class AlmanacTest(unittest.TestCase):
         self.assertIsNone(web.label('123, 42'))
         self.assertIsNone(web.label('<b>name</b>'))
 
+    def test_map_series_is_private_and_follows_only_promoted_world(self):
+        with TemporaryDirectory() as folder,patch.dict('os.environ',STATE_DIRECTORY=folder):
+            root=Path(folder)
+            def record(name,previous=None,history=None):
+                world=root/('generation-'+name)/'game/world'
+                world.mkdir(exist_ok=True,parents=True)
+                state=dict(active=dict(folder='generation-'+name,sha=name),
+                           previous=dict(folder='generation-'+previous) if previous else None,
+                           history=history or [name])
+                (root/'state.json').write_text(json.dumps(state))
+                return web.map_series(root,world)
+            token=record('a')
+            self.assertRegex(token,'^[a-f0-9]{32}$')
+            self.assertEqual(token,record('a'))
+            self.assertEqual(token,record('b','a',['a','b']))
+            self.assertNotEqual(token,record('a','b',['a','b']))
+            self.assertNotEqual(token,record('c'))
+            self.assertIsNone(web.map_series(root,root/'generation-b/game/world'))
+
     def test_no_upload_after_generation_switch(self):
         with patch.object(web,'read',side_effect=[{'active':{'folder':'generation-'+s}} for s in 'ab']), \
              patch.object(web,'snapshot',return_value={}),patch.object(web,'status'),patch.object(web,'build_opener') as op:
