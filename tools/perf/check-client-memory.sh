@@ -42,7 +42,7 @@ javac -proc:none --release 21 -sourcepath '' -cp "$cp" -d "$tmp/current" \
     "$core"/mixin/compat/{fancymenu/CompactPickerMixin,ferritecore/CompactEmptyPatchMixin}.java \
     "$core"/mixin/compat/{iris/CompactSkyMixin,quark/CompactTooltipMixin}.java \
     tools/perf/{CheckCompactClient,CheckCompactMeshes}.java \
-    "$core"/client/perf/{CompactSprites,PanoramaCopies,PerfProfiles}.java "$core"/client/optional/{CompactAnimationKeys,ColdClips}.java \
+    "$core"/client/perf/{CompactSprites,PanoramaCopies,PerfProfiles}.java "$core"/client/optional/{CompactAnimationKeys,ColdClips,PackedKeyframes}.java \
     "$core"/client/{optional/PunchyExportSnapshot,perf/PackedMap}.java \
     "$core"/mixin/compat/{punchy/CompactTuningMixin,sereneseasons/client/SeasonColorHandlersMixin}.java \
     "$core"/mixin/perf/{CompactAtlasMixin,CompactGeometryMixin,CompactModelPathsMixin}.java \

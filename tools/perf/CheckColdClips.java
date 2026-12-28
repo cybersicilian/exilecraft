@@ -1,4 +1,5 @@
 import com.cybersicilian.exile_core.client.optional.ColdClips;
+import com.cybersicilian.exile_core.client.optional.PackedKeyframes;
 import com.cybersicilian.exile_core.client.perf.InstalledAssets;
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
@@ -53,6 +54,22 @@ public final class CheckColdClips {
         var file = sample(512, EasingType.LINEAR);
         System.clearProperty("exilecraft.optimize.coldClips");
         assert apply(file, ns, pack) == file;
+        var first = file.getAnimation("one").boneAnimations()[0].rotationKeyFrames();
+        var second = file.getAnimation("two").boneAnimations()[0].rotationKeyFrames();
+        assert first.xKeyframes() instanceof PackedKeyframes;
+        assert first.xKeyframes().getFirst() == second.xKeyframes().getFirst();
+        assert ((PackedKeyframes) first.xKeyframes()).locate(0).keyframe() == first.xKeyframes().getLast();
+        assert ((PackedKeyframes) first.xKeyframes()).locate(-1).keyframe() == first.xKeyframes().getFirst();
+        first.xKeyframes().clear();
+        first.yKeyframes().add(second.xKeyframes().getFirst());
+        assert second.xKeyframes().size() == 512 && second.yKeyframes().isEmpty();
+        var unsupported = sample(512, EasingType.STEP);
+        var stepped = unsupported.getAnimation("one").boneAnimations()[0].rotationKeyFrames().xKeyframes();
+        assert apply(unsupported, ns, pack).getAnimation("one").boneAnimations()[0]
+                .rotationKeyFrames().xKeyframes() == stepped;
+        file = sample(512, EasingType.LINEAR);
+        assert apply(file, ns, "file/override").getAnimation("one").boneAnimations()[0]
+                .rotationKeyFrames().xKeyframes() instanceof ObjectArrayList;
         System.setProperty("exilecraft.optimize.coldClips", "true");
         System.setProperty("exilecraft.optimize.animationKeys", "false");
         assert apply(file, ns, pack) == file;

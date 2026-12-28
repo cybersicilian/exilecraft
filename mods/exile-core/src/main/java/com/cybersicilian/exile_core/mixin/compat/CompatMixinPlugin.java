@@ -248,6 +248,8 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.decocraft.CompactTextureSourceMixin")
                 || mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.decocraft.CompactFurnitureMixin"))
             return optimize("decocraft", true) && loaded("decocraft", "3.0.11");
+        if (mixinClassName.equals(GECKOLIB + "IndexedPlaybackMixin"))
+            return optimize("animationKeys", true) && loaded("geckolib", "4.9.5");
         if (mixinClassName.equals(GECKOLIB + "StreamGeometryMixin"))
             return optimize("streamGeometry", true) && !Boolean.getBoolean("exilecraft.fullGeometryStrings")
                     && loaded("geckolib", "4.9.5");

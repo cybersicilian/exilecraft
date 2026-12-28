@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.mixin.compat.geckolib;
 import com.cybersicilian.exile_core.client.optional.ColdClips;
 import com.cybersicilian.exile_core.client.optional.CompactAnimationKeys;
 import com.cybersicilian.exile_core.client.optional.CompactAnimationKeys.PackedGeometry;
+import com.cybersicilian.exile_core.client.optional.PackedKeyframes;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -29,8 +30,10 @@ abstract class CompactAnimationMixin {
         if (Boolean.parseBoolean(System.getProperty("exilecraft.optimize.animationKeys", "true"))
                 && CompactAnimationKeys.bundled(manager, id) != null) {
             CompactAnimationKeys.compact(file);
-            if (id.getNamespace().equals("exile_frontier") && Boolean.getBoolean("exilecraft.optimize.coldClips"))
-                return ColdClips.pack(file);
+            if (id.getNamespace().equals("exile_frontier")) {
+                if (Boolean.getBoolean("exilecraft.optimize.coldClips")) return ColdClips.pack(file);
+                PackedKeyframes.compact(file);
+            }
         }
         return file;
     }

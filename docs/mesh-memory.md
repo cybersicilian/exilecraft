@@ -83,6 +83,39 @@ duration bits. Scripted values, custom curves, step keys and pack overrides stay
 The test samples the real interpolator at a quarter and three quarters of each replaced
 key. The dictionary lives only during a file bake.
 
+## Frontier animation playback
+
+On both profiles, **Animation keys** now shares identical sequences inside a
+bundled Exile Frontier file as well as individual constant keys. Each axis owns
+its list. The first edit copies that axis and returns it to GeckoLib's ordinary
+scanner. Linear axes of 24 keys or more store the exact accumulated times after
+every eight keys. A binary search skips completed groups. The original controller
+still evaluates rotation, values and easing. Empty, edited and unsupported lists
+use its original lookup. Custom resource packs keep their own data. The experimental
+**Frontier animations** setting selects the separate cold clip implementation.
+
+Run `~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-geometry.sh "$GAME" --playback`
+with Java 21, GeckoLib 4.9.5 and the managed .7 installation. The replay uses 124
+files with 1,057,314 key positions. It compares the selected key by identity and
+the local tick by raw bits at every boundary and both adjacent doubles. It also
+checks edits, zero durations, pack overrides and playback through the transformed
+controller on ordinary lists. The control uses the original controller with the
+previous per-file constant key sharing.
+
+| Metric | Normal before | Normal after | Compact before | Compact after |
+|---|---:|---:|---:|---:|
+| Retained heap after load, MiB | 36.81 | 34.30 | 36.81 | 34.30 |
+| Retained heap after playback, MiB | 36.84 | 34.34 | 36.84 | 34.34 |
+| Thread CPU per 696,204 animation points, ms | 21.91 | 16.55 | 14.36 | 10.00 |
+
+Fresh 224 MiB Serial GC JVMs used one processor and synchronous compilation.
+The CPU figures are medians of the last five of seven passes, sampling each
+nonempty axis at twelve ticks spanning its duration. Both profiles produced the
+same checksum. The transformed controller with ordinary lists took 17.76 ms in
+a separate control. Timing varies with host load. These figures exclude rendering
+and do not predict frame rate. Check boss transitions, interrupts, reloads and
+actual frame times on the combined client after #3750 clearance.
+
 ## GeckoLib face and corner storage
 
 Both profiles use this layout with the existing **GeckoLib meshes** option

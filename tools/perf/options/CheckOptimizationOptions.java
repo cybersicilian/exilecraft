@@ -42,6 +42,7 @@ public final class CheckOptimizationOptions {
             new Option("tooltips", "quark", "CompactTooltipMixin", "4.1-489", true),
             new Option("sky", "iris", "CompactSkyMixin", "1.8.14-beta.1+mc1.21.1", true),
             new Option("animationKeys", "geckolib", "CompactAnimationMixin", "4.9.5", false),
+            new Option("animationKeys", "geckolib", "IndexedPlaybackMixin", "4.9.5", false),
             new Option("streamGeometry", "geckolib", "StreamGeometryMixin", "4.9.5", false),
             new Option("modelPaths", "modernfix", "ModelIndexMixin", "5.28.0+mc1.21.1", false),
             new Option("modelPaths", "modernfix", "ResourceAccess", "5.28.0+mc1.21.1", false),
@@ -76,7 +77,7 @@ public final class CheckOptimizationOptions {
 
     private static void check(Option item, boolean enabled) {
         // Geometry and animation hooks share this mixin. Its animation option applies inside the method.
-        if (item.key().equals("animationKeys")) enabled = true;
+        if (item.hook().equals("CompactAnimationMixin")) enabled = true;
         var id = item.mod();
         var hook = item.hook();
         var version = item.version();

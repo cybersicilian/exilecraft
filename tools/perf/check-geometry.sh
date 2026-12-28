@@ -26,20 +26,39 @@ JAVA
 mkdir -p "$tmp/META-INF/services"
 echo OfflineMixin > "$tmp/META-INF/services/org.spongepowered.asm.service.IMixinService"
 echo 'OfflineMixin$Properties' > "$tmp/META-INF/services/org.spongepowered.asm.service.IGlobalPropertyService"
-python3 - mods/exile-core/src/main/resources/exile_core.compat.mixins.json > "$tmp/bones.json" <<'PYTHON'
+python3 - mods/exile-core/src/main/resources/exile_core.compat.mixins.json "$tmp" > "$tmp/bones.json" <<'PYTHON'
 import json, sys
 with open(sys.argv[1]) as source:
     config = json.load(source)
-name = "geckolib.DeferredBoneMixin"
-assert config["client"].count(name) == 1
-json.dump(dict(required=True, minVersion=config["minVersion"], package=config["package"],
-               compatibilityLevel=config["compatibilityLevel"], mixins=[name]), sys.stdout)
+def write_mixin(hook, stream):
+    assert config["client"].count(hook) == 1
+    json.dump(dict(required=True, minVersion=config["minVersion"], package=config["package"],
+                   compatibilityLevel=config["compatibilityLevel"], mixins=[hook]), stream)
+write_mixin("geckolib.DeferredBoneMixin", sys.stdout)
+with open(sys.argv[2] + "/play.json", "w") as stream:
+    write_mixin("geckolib.IndexedPlaybackMixin", stream)
 PYTHON
 javac -J-Xmx170m -J-XX:TieredStopAtLevel=1 -J-XX:ActiveProcessorCount=1 -proc:none -sourcepath '' --release 21 -cp "$cp" -d "$tmp" \
-    "$tmp/GeckoLibConstants.java" "$core"/client/optional/{CompactAnimationKeys,ColdClips,PunchyGeometry}.java \
-    "$core"/mixin/compat/{geckolib/CompactAnimationMixin,geckolib/DeferredBoneMixin,geckolib/StreamGeometryMixin,punchy/MappedModelBonesMixin}.java \
-    tools/perf/{frames/OfflineMixin,CheckBoneMatrices,InstalledAssets,MeshParity,CheckAnimationLoad,CheckMeshCache,CheckPunchyGeometry,CheckCompactAnimationKeys,CheckColdClips}.java
+    "$tmp/GeckoLibConstants.java" "$core"/client/optional/{CompactAnimationKeys,ColdClips,PackedKeyframes,PunchyGeometry}.java \
+    "$core"/mixin/compat/{geckolib/CompactAnimationMixin,geckolib/DeferredBoneMixin,geckolib/IndexedPlaybackMixin,geckolib/StreamGeometryMixin,punchy/MappedModelBonesMixin}.java \
+    tools/perf/{frames/OfflineMixin,CheckBoneMatrices,InstalledAssets,MeshParity,CheckAnimationLoad,CheckMeshCache,CheckPlayback,CheckPunchyGeometry,CheckCompactAnimationKeys,CheckColdClips}.java
 cd "$tmp"
+if [[ ${2:-} == --playback ]]; then
+    front="$game/mods/exile_frontier.jar"
+    play=(java -ea -Xbatch -Xmx224m -XX:+UseSerialGC -XX:ActiveProcessorCount=1 -XX:MarkSweepAlwaysCompactCount=1)
+    "${play[@]}" -cp "$tmp:$cp" CheckColdClips
+    "${play[@]}" -cp "$tmp:$cp" CheckCompactAnimationKeys
+    "${play[@]}" -cp "$tmp:$cp" CheckPlayback weave
+    "${play[@]}" -cp "$tmp/woven:$tmp:$cp" CheckPlayback verify "$front"
+    for pair in "false base" "false index" "true index" "true base" "false fallback"; do
+        read -r compact mode <<< "$pair"
+        path="$tmp:$cp"
+        if [[ $mode != base ]]; then path="$tmp/woven:$path"; fi
+        echo "compact=$compact mode=$mode"
+        "${play[@]}" -Dexilecraft.compact="$compact" -cp "$path" CheckPlayback "$mode" "$front"
+    done
+    exit 0
+fi
 heap=384m
 if [[ ${2:-} == --meshes ]]; then heap=220m; fi
 jvm=(java -ea "-Xmx$heap" -XX:+UseSerialGC -XX:ActiveProcessorCount=1 -XX:MarkSweepAlwaysCompactCount=1 -cp "$tmp/woven:$tmp:$cp")

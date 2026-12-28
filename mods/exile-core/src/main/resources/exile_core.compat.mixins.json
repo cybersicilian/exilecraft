@@ -267,6 +267,7 @@
     "everycomp.PendingRulesMixin",
     "moonlight.GeneratedFoldersMixin",
     "geckolib.CompactAnimationMixin",
+    "geckolib.IndexedPlaybackMixin",
     "geckolib.DeferredBoneMixin",
     "tconstruct.MaterialModelsMixin",
     "geckolib.StreamGeometryMixin",
