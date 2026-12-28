@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-28 · [Generated content](docs/mod-overhead.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Both .8 clients share generated folders and select exact variants. All 149,450 generated files matched offline. Tinkers model caching stays opt-in. Verify old saves, reload and actual RAM on both profiles.
+
 **2026-12-27 · [Hardware rendering](docs/hardware-rendering.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · b1f59b9d0 and 6e9f88530 split graphics from RAM. Cloud SIMD and isolated Mac GL passed. Keep GPU flocks and timers opt-in. Check GPU hints on relaunch, real mips, shader fallback, paper and both .8 profiles on Windows.
 
 **2026-12-27 · Nightly .8 [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · [Owners](http://exo/office/o-940d12ed4967) · [6 GB goal](http://exo/#/orchestrator?t=t-e95a3a660d) · One recorder. Compare [.7](docs/client-allocations.md) with two living visits per profile on 8 GB Windows. Hold for [nine checks](docs/static-sprite-memory.md#nine-follow-ups-before-source-cutoff), [atlas opt-in and JFR](docs/atlas-rows.md) and [shared client](docs/shared-client-memory.md). Keep Compact at 4 GiB pending reload and rejoin. [Launcher Auto](docs/launcher-optimizations.md) passed simulated RAM and GPU changes on official and Prism. Atlas layout and Tinkers part-model caching are opt-in. [Decocraft](docs/mesh-memory.md#decocraft-furniture) saved 23 MiB fully used offline. Check first draws.

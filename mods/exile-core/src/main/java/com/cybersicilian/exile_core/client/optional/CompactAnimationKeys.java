@@ -111,8 +111,10 @@ public final class CompactAnimationKeys {
         private static final int MAX_BYTES = 81 + 6 * (13 + 4 * 9) + 8 * 12;
         private static final int MAX_CUBES = 2048;
         private final Supplier<List<GeoBone>> roots;
+        private final List<GeoBone> skeleton;
 
         private PackedGeometry(List<GeoBone> bones, List<List<GeoCube>> parts, int size, byte[] packed) {
+            skeleton = bones;
             // Guava's non-serializable memoizer releases its supplier and compressed bytes
             // after first access. Concurrent readers see one complete, editable model.
             roots = Suppliers.memoize(() -> {
@@ -127,6 +129,10 @@ public final class CompactAnimationKeys {
             });
         }
 
+        // Counting roots or checking for an empty model never needs faces or vertex buffers.
+        // Use the actual mutable list so edits after materialization stay visible.
+        @Override public int size() { return skeleton.size(); }
+        @Override public boolean isEmpty() { return skeleton.isEmpty(); }
         @Override protected List<GeoBone> delegate() {
             return roots.get();
         }

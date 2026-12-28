@@ -273,6 +273,7 @@
     "perf.GuideLayerMixin",
     "perf.DhConfigSaveMixin",
     "perf.CompactDistanceMixin",
+    "perf.ExactVariantMixin",
     "perf.CompactGeometryMixin",
     "perf.CompactModelPathsMixin",
     "perf.CompactShadersMixin",
