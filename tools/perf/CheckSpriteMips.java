@@ -73,8 +73,15 @@ final class CheckSpriteMips {
                 img.setPixelRGBA(x, y, x * 0x01020409 ^ y * 0x0a105301);
             bytes = img.asByteArray();
         }
+        // A solid texture is always eligible. The alpha gradient above can trip coverage guards.
+        byte[] solid;
+        try (var image = new NativeImage(256, 256, true)) {
+            image.fillRect(0, 0, 256, 256, -1);
+            solid = image.asByteArray();
+        }
         var id = ResourceLocation.parse("sample:block/check");
         var pack = InstalledAssets.pack("mod/sample");
+        var reducible = new Resource(pack, () -> new ByteArrayInputStream(solid));
         var original = new Resource(pack, () -> new ByteArrayInputStream(bytes));
         var user = new Resource(InstalledAssets.pack("file/check.zip"), original::open);
         var animated = new Resource(pack, original::open, () -> ResourceMetadata.fromJsonStream(
@@ -110,11 +117,26 @@ final class CheckSpriteMips {
                 assert images == queued.byMipLevel && images.length == 3;
                 images[2].getPixelRGBA(0, 0);
             }
+            for (boolean reduce : new boolean[]{false, true}) {
+                for (boolean release : new boolean[]{false, true}) {
+                    System.setProperty("exilecraft.optimize.textures", Boolean.toString(reduce));
+                    System.setProperty("exilecraft.optimize.spriteMips", Boolean.toString(release));
+                    try (var sprite = CompactSprites.wrap(SOURCE, profiles, compact).loadSprite(id, reducible)) {
+                        assert (sprite instanceof StaticSprite) == release;
+                        assert sprite.width() == (reduce ? 32 : 256) : sprite.width();
+                    } finally {
+                        System.clearProperty("exilecraft.optimize.textures");
+                        System.clearProperty("exilecraft.optimize.spriteMips");
+                    }
+                }
+            }
+            System.setProperty("exilecraft.optimize.spriteMips", "true");
             System.setProperty("exilecraft.keepSpriteMips", "true");
             try (var sprite = CompactSprites.wrap(SOURCE, profiles, compact).loadSprite(id, original)) {
                 assert sprite.getClass() == SpriteContents.class;
             } finally {
                 System.clearProperty("exilecraft.keepSpriteMips");
+                System.clearProperty("exilecraft.optimize.spriteMips");
             }
         }
         System.out.println("PASS repeated upload, exact pixels, close, no mips, custom constructor, packs, animations and bypass");

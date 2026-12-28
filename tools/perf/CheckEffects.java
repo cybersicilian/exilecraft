@@ -34,6 +34,19 @@ public final class CheckEffects {
         try (var base = SOURCE.loadSprite(id, resource)) {
             base.increaseMipLevel(2);
             for (boolean compact : new boolean[]{false, true}) {
+                for (boolean effects : new boolean[]{false, true}) {
+                    System.setProperty("exilecraft.optimize.textures", Boolean.toString(!effects));
+                    System.setProperty("exilecraft.optimize.effects", Boolean.toString(effects));
+                    try (var sprite = CompactSprites.wrap(SOURCE, profiles, compact).loadSprite(id, resource)) {
+                        assert sprite.width() == (effects ? 64 : 256);
+                        assert (CompactSprites.particles(SOURCE, profiles, compact) != SOURCE) == effects;
+                    } finally {
+                        System.clearProperty("exilecraft.optimize.textures");
+                        System.clearProperty("exilecraft.optimize.effects");
+                    }
+                }
+            }
+            for (boolean compact : new boolean[]{false, true}) {
                 var loader = CompactSprites.wrap(SOURCE, profiles, compact);
                 try (var original = loader.loadSprite(id, override); var sprite = loader.loadSprite(id, resource);
                      var custom = loader.loadSprite(id, resource, SpriteContents::new)) {

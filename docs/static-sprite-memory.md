@@ -47,6 +47,18 @@ constructor, and Sodium's interpolation needs animated images. Direct access to 
 levels by a future mod could break this assumption. Use `-Dexilecraft.keepSpriteMips=true`
 to disable release independently. `-Dexilecraft.fullAtlas=true` bypasses the sprite wrapper.
 
+The launcher can set these JVM properties independently. When a property is absent, the
+table gives the default. Disable a switch explicitly with `false` and enable it with `true`.
+
+| Property | Compact | Standard | Scope |
+|---|---|---|---|
+| `exilecraft.optimize.spriteMips` | On | On | Release secondary CPU images after upload |
+| `exilecraft.optimize.textures` | On | Off | Apply Compact block and item budgets |
+| `exilecraft.optimize.effects` | On | Off | Apply particle and Ichor budgets |
+
+An explicit Standard pack budget still applies when the texture property is absent.
+The diagnostic flags above take priority. `exilecraft.fullEffects` disables both effects.
+
 ## Offline evidence
 
 Run `~/.local/bin/agent-check -- bash tools/perf/check-client-memory.sh "$GAME" --atlas-only`

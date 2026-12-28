@@ -22,12 +22,13 @@ public final class CompactSprites implements SpriteResourceLoader {
     private final boolean particles;
     private final SpriteContentsConstructor fullSize;
 
-    private CompactSprites(SpriteResourceLoader source, SpriteBudget budget, SpriteBudget overrideBudget, boolean particles) {
-        this.particles = particles;
-        fullSize = particles || Boolean.getBoolean("exilecraft.keepSpriteMips") ? SpriteContents::new : StaticSprite::create;
-        this.ichor = overrideBudget == null || Boolean.getBoolean("exilecraft.fullEffects") ? null
-                : (id, frame, image, meta) -> reduce(id, frame, image, meta, overrideBudget, true, true, SpriteContents::new);
+    private CompactSprites(SpriteResourceLoader source, SpriteBudget budget, SpriteBudget overrideBudget,
+            SpriteBudget stripBudget, boolean particles, boolean releaseMips) {
         this.source = source;
+        this.particles = particles;
+        this.fullSize = releaseMips ? StaticSprite::create : SpriteContents::new;
+        this.ichor = stripBudget == null ? null
+                : (id, frame, image, meta) -> reduce(id, frame, image, meta, stripBudget, true, true, SpriteContents::new);
         this.bundled = budget == null ? fullSize
                 : (id, frame, image, meta) -> reduce(id, frame, image, meta, budget, overrideBudget == null, false, fullSize);
         this.fallback = overrideBudget == null ? null
@@ -36,15 +37,25 @@ public final class CompactSprites implements SpriteResourceLoader {
 
     public static SpriteResourceLoader wrap(SpriteResourceLoader source, PerfProfiles profiles, boolean compact) {
         if (Boolean.getBoolean("exilecraft.fullAtlas")) return source;
-        if (compact) return new CompactSprites(source, profiles.compactBundled(), profiles.spriteBudget(), false);
-        if (profiles.standardBundled() == null && Boolean.getBoolean("exilecraft.keepSpriteMips")) return source;
-        return new CompactSprites(source, profiles.standardBundled(), null, false);
+        boolean releaseMips = !Boolean.getBoolean("exilecraft.keepSpriteMips")
+                && Boolean.parseBoolean(System.getProperty("exilecraft.optimize.spriteMips", "true"));
+        String textures = System.getProperty("exilecraft.optimize.textures");
+        boolean reduce = textures == null ? compact : Boolean.parseBoolean(textures);
+        // Preserve an explicit Standard pack budget in Auto. Off always keeps the original dimensions.
+        SpriteBudget budget = reduce ? profiles.compactBundled() : textures == null ? profiles.standardBundled() : null;
+        SpriteBudget strips = effects(compact) ? profiles.spriteBudget() : null;
+        if (budget == null && strips == null && !releaseMips) return source;
+        return new CompactSprites(source, budget, reduce ? profiles.spriteBudget() : null, strips, false, releaseMips);
+    }
+
+    private static boolean effects(boolean compact) {
+        return !Boolean.getBoolean("exilecraft.fullEffects")
+                && Boolean.parseBoolean(System.getProperty("exilecraft.optimize.effects", Boolean.toString(compact)));
     }
 
     public static SpriteResourceLoader particles(SpriteResourceLoader source, PerfProfiles profiles, boolean compact) {
-        if (!compact || Boolean.getBoolean("exilecraft.fullAtlas") || Boolean.getBoolean("exilecraft.fullEffects"))
-            return source;
-        return new CompactSprites(source, profiles.spriteBudget(), null, true);
+        if (Boolean.getBoolean("exilecraft.fullAtlas") || !effects(compact)) return source;
+        return new CompactSprites(source, profiles.spriteBudget(), null, null, true, false);
     }
 
     @Override
