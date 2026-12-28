@@ -1,28 +1,18 @@
 import com.cybersicilian.exile_core.client.perf.ExactFloats;
 import com.cybersicilian.exile_core.client.perf.PackedMeshes;
-import java.lang.invoke.MethodHandles;
+import java.util.ArrayDeque;
 import java.util.HashMap;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.Random;
 import java.util.concurrent.Callable;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.Executors;
+import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.IntStream;
-import net.minecraft.resources.ResourceLocation;
 
-/** Exercises the record schema, storage and parse contracts without loading a game or a third-party mod. */
+/** Exercises the vertex storage and parse contracts without loading a game or a third-party mod. */
 public final class CheckCompactMeshes {
-    private record Pieza(ResourceLocation textura, float[] datos, int[] inicio, float[] cajas, float[] normales) {}
-    private record Other(float[] values) {}
-    private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath("test", "block/a");
-
-    private static Map<String, Object[]> pack(Map<String, Object[]> map) {
-        return PackedMeshes.pack(MethodHandles.lookup(), map);
-    }
-
     private static void checkNumber(ExactFloats cache, String text) {
         assert Float.floatToRawIntBits(Float.parseFloat(text)) == Float.floatToRawIntBits(cache.parse(text));
     }
@@ -64,41 +54,48 @@ public final class CheckCompactMeshes {
     }
 
     private static void rows() throws Exception {
-        var source = new HashMap<String, Object[]>();
-        assert pack(null) == null && pack(source) == source;
-        source.put("row", new Other[] {new Other(new float[50000])});
-        assert pack(source) == source;
-        var starts = new int[] {0, 3};
-        var boxes = new float[] {1, 2};
+        assert PackedMeshes.pack(null, 1) == null;
+        assert PackedMeshes.pack(new float[255], 1) == null;
+        assert PackedMeshes.pack(new float[8192], 3) == null;
+        assert PackedMeshes.pack(new float[300001], 1) == null;
         var random = new Random(42);
-        for (int size : new int[] {0, 1, 8191, 8192, 8193, 16383, 16384, 16385, 32769, 50000}) {
-            var values = new float[size];
-            for (int i = 0; i < values.length; i += 7) values[i] = Float.intBitsToFloat(random.nextInt());
-            var normals = new float[] {-0.0F, 0, Float.intBitsToFloat(0x7fc10011), Float.MIN_VALUE};
-            source.put("row", new Pieza[] {new Pieza(TEXTURE, values, starts, boxes, normals)});
-            var packed = pack(source);
-            if (size < 8192) assert packed == source;
-            if (size > 16383) assert packed != source;
-            var subclass = new LinkedHashMap<>(source);
-            assert pack(subclass) == subclass;
+        var noise = new float[8192];
+        for (int i = 0; i < noise.length; i++) noise[i] = Float.intBitsToFloat(random.nextInt());
+        assert PackedMeshes.pack(noise, 1) == null;
+        for (int distinct : new int[]{4, 255, 256, 257, 1000}) {
+            float[] data = new float[36000];
+            var values = new float[distinct];
+            for (int i = 0; i < values.length; i++) values[i] = Float.intBitsToFloat(random.nextInt());
+            values[0] = -0f;
+            values[1] = 0f;
+            values[2] = Float.intBitsToFloat(0x7fc10011);
+            values[3] = Float.MIN_VALUE;
+            for (int i = 0; i < data.length; i++) data[i] = values[i % distinct];
+            var packed = PackedMeshes.pack(data, 9);
+            assert packed != null;
             var start = new CountDownLatch(1);
-            Callable<Object[]> read = () -> {
+            Callable<float[]> read = () -> {
                 if (!start.await(5, TimeUnit.SECONDS)) throw new AssertionError("Timed out");
-                return packed.get("row");
+                return packed.read();
             };
             try (var pool = Executors.newFixedThreadPool(4)) {
                 var tasks = IntStream.range(0, 8).mapToObj(i -> pool.submit(read)).toList();
                 start.countDown();
-                var row = (Pieza[]) tasks.getFirst().get(10, TimeUnit.SECONDS);
-                for (var task : tasks) assert task.get(10, TimeUnit.SECONDS) == row;
-                assert row[0].inicio() == starts && row[0].cajas() == boxes && row[0].textura() == TEXTURE;
-                bits(values, row[0].datos());
-                bits(normals, row[0].normales());
-                if (size > 16383) {
-                    assert row != source.get("row") && row[0].datos() != values;
-                    assert pack(source).get("row") != row;
-                }
+                var first = tasks.getFirst().get(10, TimeUnit.SECONDS);
+                for (var task : tasks) assert task.get(10, TimeUnit.SECONDS) == first;
+                bits(data, first);
+                assert first != data;
             }
+            var jobs = new ArrayDeque<Runnable>();
+            for (int i = 0; i < 300; i++) PackedMeshes.tick(job -> { throw new RejectedExecutionException(); });
+            for (int i = 0; i < 500; i++) PackedMeshes.tick(jobs::add);
+            assert jobs.size() == 1;
+            var current = packed.read();
+            jobs.remove().run(); // Reopened before queued work started.
+            assert packed.read() == current;
+            for (int i = 0; i < 400; i++) PackedMeshes.tick(Runnable::run);
+            assert packed.read() == current; // A caller still holds the old array.
+            bits(data, packed.read());
         }
     }
 
@@ -106,6 +103,6 @@ public final class CheckCompactMeshes {
         if (!CheckCompactMeshes.class.desiredAssertionStatus()) throw new IllegalStateException("Pass -ea");
         numbers();
         rows();
-        System.out.println("PASS exact float cache, cold mesh records, fallback, concurrent reads and reloads");
+        System.out.println("PASS exact float cache, palette widths, rejection, idle eviction and concurrent reads");
     }
 }

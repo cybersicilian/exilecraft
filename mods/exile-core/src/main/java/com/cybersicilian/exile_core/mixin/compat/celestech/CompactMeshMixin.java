@@ -1,22 +1,42 @@
 package com.cybersicilian.exile_core.mixin.compat.celestech;
 
 import com.cybersicilian.exile_core.client.perf.PackedMeshes;
-import com.google.gson.stream.JsonReader;
-import java.lang.invoke.MethodHandles;
-import java.util.Map;
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
-/** Snapshot just the newly parsed vertex records. The parser, asset validation and reload still run. */
-@Mixin(targets = "com.crist.celestech.cliente.comun.MallasMaquina", remap = false)
+/** CelesTech 0.601.2 reads the post-split arrays only through datos() and normales().
+ * Keep the actual package-private record and its row stable for MallasGpu's identity keys. */
+@Mixin(targets = "com.crist.celestech.cliente.comun.MallasMaquina$Pieza", remap = false)
 abstract class CompactMeshMixin {
-    @Inject(method = "leerHuesosEnFlujo", at = @At("RETURN"), cancellable = true, require = 0, allow = 1)
-    private static void exile$packVertices(String namespace, JsonReader reader,
-            CallbackInfoReturnable<Map<String, Object[]>> out) {
-        var original = out.getReturnValue();
-        var packed = PackedMeshes.pack(MethodHandles.lookup(), original);
-        if (packed != original) out.setReturnValue(packed);
+    @Unique private PackedMeshes exile$vertices;
+    @Unique private PackedMeshes exile$normals;
+
+    // After the delegating constructor has computed normals. A distinct, empty array
+    // preserves identity-based record equality without retaining the original buffer.
+    @ModifyVariable(method = "<init>(Lnet/minecraft/resources/ResourceLocation;[F[I[F[F)V",
+            at = @At("LOAD"), argsOnly = true, index = 2, require = 1, allow = 1)
+    private float[] exile$store(float[] data) {
+        exile$vertices = PackedMeshes.pack(data, 9);
+        return exile$vertices == null ? data : new float[0];
+    }
+
+    @ModifyReturnValue(method = "datos", at = @At("RETURN"), require = 1, allow = 1)
+    private float[] exile$read(float[] data) {
+        return exile$vertices == null ? data : exile$vertices.read();
+    }
+
+    @ModifyVariable(method = "<init>(Lnet/minecraft/resources/ResourceLocation;[F[I[F[F)V",
+            at = @At("LOAD"), argsOnly = true, index = 5, require = 1, allow = 1)
+    private float[] exile$storeNormals(float[] data) {
+        exile$normals = PackedMeshes.pack(data, 3);
+        return exile$normals == null ? data : new float[0];
+    }
+
+    @ModifyReturnValue(method = "normales", at = @At("RETURN"), require = 1, allow = 1)
+    private float[] exile$readNormals(float[] data) {
+        return exile$normals == null ? data : exile$normals.read();
     }
 }

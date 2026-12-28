@@ -1,146 +1,167 @@
 package com.cybersicilian.exile_core.client.perf;
 
-import com.google.common.collect.ForwardingMap;
-import java.io.ByteArrayOutputStream;
-import java.io.IOException;
-import java.io.OutputStream;
-import java.lang.invoke.MethodHandle;
-import java.lang.invoke.MethodHandles;
-import java.lang.invoke.MethodType;
-import java.lang.reflect.Array;
+import it.unimi.dsi.fastutil.ints.Int2IntOpenHashMap;
+import java.lang.ref.WeakReference;
 import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.zip.DataFormatException;
-import java.util.zip.Deflater;
-import java.util.zip.DeflaterOutputStream;
-import java.util.zip.Inflater;
-import net.minecraft.resources.ResourceLocation;
+import java.util.ArrayDeque;
+import java.util.concurrent.Executor;
+import java.util.concurrent.RejectedExecutionException;
+import net.jpountz.lz4.LZ4Factory;
 
-/** Store cold, loader-owned meshes without retaining a pack, file handle or rendering context. */
-public final class PackedMeshes extends ForwardingMap<String, Object[]> {
-    private record Piece(ResourceLocation texture, int[] starts, float[] boxes, int vertices, int normals) {}
-    private record Bone(String name, Piece[] pieces) {}
-    private record Cold(List<Bone> bones, MethodHandle create, byte[] bytes) {}
-    private Cold cold;
-    private volatile Map<String, Object[]> live;
-
-    private PackedMeshes(Cold cold) {
-        this.cold = cold;
+/** Exact storage for read-only float arrays. Keep one representation per live piece. */
+public final class PackedMeshes {
+    private static final int IDLE_TICKS = 300;
+    private static final int VISITS = 64;
+    private static final int FLOATS_PER_TICK = 65536;
+    private record Block(byte[] bytes, int rawSize) {
+        private static final LZ4Factory CODEC = LZ4Factory.safeInstance();
     }
 
-    /** Only the loader's own ordinary access is used for its package-local record class. */
-    public static Map<String, Object[]> pack(MethodHandles.Lookup owner, Map<String, Object[]> original) {
-        if (original == null || original.getClass() != HashMap.class || original.isEmpty()) return original;
-        try {
-            var type = original.values().iterator().next().getClass().getComponentType();
-            if (!type.isRecord() || type.getDeclaringClass() != owner.lookupClass() || !type.getSimpleName().equals("Pieza"))
-                return original;
-            var create = owner.findConstructor(type, MethodType.methodType(void.class,
-                    ResourceLocation.class, float[].class, int[].class, float[].class, float[].class));
-            var texture = owner.findVirtual(type, "textura", MethodType.methodType(ResourceLocation.class));
-            var data = owner.findVirtual(type, "datos", MethodType.methodType(float[].class));
-            var start = owner.findVirtual(type, "inicio", MethodType.methodType(int[].class));
-            var boxes = owner.findVirtual(type, "cajas", MethodType.methodType(float[].class));
-            var normal = owner.findVirtual(type, "normales", MethodType.methodType(float[].class));
-            var bones = new ArrayList<Bone>(original.size());
-            var output = new ByteArrayOutputStream();
-            var deflater = new Deflater(Deflater.BEST_SPEED);
-            var scratch = buffer();
-            long raw = 0;
-            try (var zip = new DeflaterOutputStream(output, deflater, 8192)) {
-                for (var entry : original.entrySet()) {
-                    var row = entry.getValue();
-                    if (row.getClass().componentType() != type) return original;
-                    var pieces = new Piece[row.length];
-                    for (int n = 0; n < row.length; n++) {
-                        var piece = row[n];
-                        var vertices = (float[]) data.invoke(piece);
-                        var normals = (float[]) normal.invoke(piece);
-                        raw += 4L * vertices.length + 4L * normals.length;
-                        pieces[n] = new Piece((ResourceLocation) texture.invoke(piece), (int[]) start.invoke(piece),
-                                (float[]) boxes.invoke(piece), vertices.length, normals.length);
-                        write(zip, scratch, vertices);
-                        write(zip, scratch, normals);
-                    }
-                    bones.add(new Bone(entry.getKey(), pieces));
-                }
-            } finally {
-                deflater.end();
+    private static final ArrayDeque<WeakReference<PackedMeshes>> ACTIVE = new ArrayDeque<>();
+    private static volatile int tick;
+    private static volatile boolean pending;
+
+    private final int length;
+    private final int stride;
+    private Block block;
+    private WeakReference<float[]> previous;
+    private volatile float[] live;
+    private volatile int touched;
+
+    private PackedMeshes(int length, int stride, Block block) {
+        this.length = length;
+        this.stride = stride;
+        this.block = block;
+    }
+
+    public static PackedMeshes pack(float[] values, int stride) {
+        if (values == null || values.length < 256 || values.length > 300000
+                || stride < 1 || stride > 16 || values.length % stride != 0) return null;
+        Block block = encode(values, stride);
+        if (block == null || block.bytes.length + 128 >= values.length * Float.BYTES) return null;
+        return new PackedMeshes(values.length, stride, block);
+    }
+
+    // Repeated coordinates and UVs are common. Use raw bits so signed zero and NaN
+    // payloads survive. Consecutive values of one attribute compress better together.
+    private static Block encode(float[] values, int stride) {
+        var ids = new Int2IntOpenHashMap(256);
+        ids.defaultReturnValue(-1);
+        var raw = ByteBuffer.allocate(values.length * Float.BYTES);
+        raw.putInt(0);
+        for (float f : values) {
+            int bits = Float.floatToRawIntBits(f);
+            if (ids.putIfAbsent(bits, ids.size()) == -1) {
+                if (ids.size() > 65536 || raw.remaining() < Integer.BYTES) return null;
+                raw.putInt(bits);
             }
-            if (output.size() + 32768L >= raw) return original;
-            return new PackedMeshes(new Cold(bones, create, output.toByteArray()));
-        } catch (Throwable incompatible) {
-            if (incompatible instanceof Error error) throw error;
-            return original;
         }
-    }
-
-    private static ByteBuffer buffer() {
-        return ByteBuffer.allocate(32768).order(ByteOrder.LITTLE_ENDIAN);
-    }
-
-    private static void write(OutputStream stream, ByteBuffer scratch, float[] values) throws IOException {
-        var copy = scratch.asFloatBuffer();
-        for (int i = 0; i < values.length; i += copy.capacity()) {
-            int count = Math.min(values.length - i, copy.capacity());
-            copy.clear().put(values, i, count);
-            stream.write(scratch.array(), 0, count * 4);
-        }
-    }
-
-    private static float[] read(Inflater stream, ByteBuffer scratch, int size) throws DataFormatException {
-        var result = new float[size];
-        var copy = scratch.asFloatBuffer();
-        for (int i = 0; i < size; i += copy.capacity()) {
-            int count = Math.min(size - i, copy.capacity());
-            int offset = 0;
-            while (offset < count * 4) {
-                int bytes = stream.inflate(scratch.array(), offset, count * 4 - offset);
-                if (bytes == 0) throw new DataFormatException("Truncated vertices");
-                offset += bytes;
+        raw.putInt(0, ids.size());
+        boolean narrow = ids.size() <= 256;
+        if (raw.remaining() < values.length * (narrow ? 1 : 2)) return null;
+        for (int column = 0; column < stride; column++) {
+            for (int i = column; i < values.length; i += stride) {
+                int id = ids.get(Float.floatToRawIntBits(values[i]));
+                if (narrow) raw.put((byte) id);
+                else raw.putShort((short) id);
             }
-            copy.clear().get(result, i, count);
         }
-        return result;
+        return new Block(Block.CODEC.fastCompressor().compress(raw.array(), 0, raw.position()), raw.position());
     }
 
-    @Override
-    protected Map<String, Object[]> delegate() {
-        var ready = live;
-        return ready != null ? ready : restore();
+    private float[] decode() {
+        // Only our own bounded, in-memory block can reach this decoder.
+        var raw = ByteBuffer.wrap(Block.CODEC.fastDecompressor().decompress(block.bytes, block.rawSize));
+        var palette = new float[raw.getInt()];
+        for (int i = 0; i < palette.length; i++) palette[i] = Float.intBitsToFloat(raw.getInt());
+        var values = new float[length];
+        for (int column = 0; column < stride; column++) {
+            for (int i = column; i < length; i += stride)
+                values[i] = palette[palette.length <= 256 ? Byte.toUnsignedInt(raw.get()) : Short.toUnsignedInt(raw.getShort())];
+        }
+        return values;
     }
 
-    private synchronized Map<String, Object[]> restore() {
+    public float[] read() {
+        int now = tick;
+        if (touched != now) touched = now;
+        var current = live;
+        return current != null ? current : open();
+    }
+
+    private synchronized float[] open() {
         if (live != null) return live;
-        var result = LinkedHashMap.<String, Object[]>newLinkedHashMap(cold.bones.size());
-        var scratch = buffer();
-        var zip = new Inflater();
-        try {
-            zip.setInput(cold.bytes);
-            for (var bone : cold.bones) {
-                var row = (Object[]) Array.newInstance(cold.create.type().returnType(), bone.pieces.length);
-                for (int n = 0; n < row.length; n++) {
-                    var p = bone.pieces[n];
-                    row[n] = cold.create.invoke(p.texture, read(zip, scratch, p.vertices),
-                            p.starts, p.boxes, read(zip, scratch, p.normals));
-                }
-                result.put(bone.name, row);
-            }
-            if (zip.inflate(scratch.array(), 0, 1) != 0 || !zip.finished() || zip.getRemaining() != 0)
-                throw new DataFormatException("Unexpected vertex block size");
-        } catch (Throwable failure) {
-            if (failure instanceof Error error) throw error;
-            throw new IllegalStateException("Mesh restore failed", failure);
-        } finally {
-            zip.end();
+        var values = previous == null ? null : previous.get();
+        if (values == null) values = decode();
+        block = null;
+        previous = null;
+        live = values;
+        synchronized (ACTIVE) {
+            ACTIVE.addLast(new WeakReference<>(this));
         }
-        cold = null;
-        live = result;
-        return result;
+        return values;
+    }
+
+    private boolean cool(int now) {
+        if (now - touched < IDLE_TICKS) return false;
+        // No lock during compression. The renderer can still read these immutable floats.
+        Block packed = encode(live, stride);
+        synchronized (this) {
+            if (now - touched < IDLE_TICKS) return false;
+            if (packed == null || packed.bytes.length + 128 >= length * Float.BYTES) return true;
+            block = packed;
+            previous = new WeakReference<>(live);
+            live = null;
+            return true;
+        }
+    }
+
+    /** One caller on the client thread. Never queue behind another pending sweep. */
+    public static void tick(Executor worker) {
+        int now = ++tick;
+        if (pending) return;
+        synchronized (ACTIVE) {
+            int count = Math.min(VISITS, ACTIVE.size());
+            for (int i = 0; i < count; i++) {
+                var ref = ACTIVE.getFirst();
+                var mesh = ref.get();
+                if (mesh != null && now - mesh.touched >= IDLE_TICKS) {
+                    pending = true;
+                    break;
+                }
+                ACTIVE.removeFirst();
+                if (mesh != null) ACTIVE.addLast(ref);
+            }
+        }
+        if (!pending) return;
+        try {
+            worker.execute(PackedMeshes::sweep);
+        } catch (RejectedExecutionException stopping) {
+            pending = false;
+        }
+    }
+
+    private static void sweep() {
+        try {
+            int now = tick;
+            int budget = FLOATS_PER_TICK;
+            for (int i = 0; i < VISITS && budget > 0; i++) {
+                WeakReference<PackedMeshes> ref;
+                synchronized (ACTIVE) {
+                    ref = ACTIVE.pollFirst();
+                }
+                if (ref == null) break;
+                var mesh = ref.get();
+                if (mesh == null) continue;
+                if (mesh.cool(now)) budget -= mesh.length;
+                else {
+                    synchronized (ACTIVE) {
+                        ACTIVE.addLast(ref);
+                    }
+                }
+            }
+        } finally {
+            pending = false;
+        }
     }
 }

@@ -83,6 +83,70 @@ duration bits. Scripted values, custom curves, step keys and pack overrides stay
 The test samples the real interpolator at a quarter and three quarters of each replaced
 key. The dictionary lives only during a file bake.
 
+## CelesTech machine meshes
+
+CelesTech 0.601.2 keeps loaded machine geometry across visits to different areas.
+Previously the first lookup expanded an entire file until the next reload. Both clients
+now compress the arrays of each piece separately. Repeated raw float values get a
+palette index. Each column of indices is stored together and compressed with LZ4.
+Positions, UVs, normals and signed zeros retain their original bits.
+Small or poorly compressible arrays stay in their original form.
+
+The package-private piece and its containing row retain their identities for GPU
+lookups. Only the read-only arrays returned by `datos()` and `normales()` may be
+recreated after collection. The four-argument constructor computes face normals
+before the hook runs. Recheck direct readers, mutability and record construction
+on upgrades. A scan of 731 .7 archives found references to the piece type only
+inside CelesTech. Keep the loader, textures, split bounds, culling and GPU uploads intact.
+
+Opening a buffer releases its packed copy. After 300 client ticks without a read,
+one task at a time on Minecraft's background executor can compress idle arrays.
+Each sweep visits at most 64 entries and stops after processing at least 65,536
+floats or exhausting its scan. It finishes the last array, capped at 300,000 floats.
+The queue uses weak references so old assets can be collected after reload. A piece
+read again during compression stays live. A rejected job leaves the data available.
+
+### Retained heap in the machine replay
+
+| MiB above warmed baseline | Normal before | Normal after | Compact before | Compact after |
+|---|---:|---:|---:|---:|
+| Fresh catalogue | 13.91 | 13.74 | 13.90 | 13.73 |
+| All opened | 67.49 | 67.83 | 67.48 | 67.84 |
+| Keep using 13 of 53 files | 67.49 | 20.32 | 67.48 | 20.32 |
+| Reopen everything, then leave idle | 67.49 | 13.76 | 67.48 | 13.76 |
+| Reopen everything again | 67.49 | 67.70 | 67.48 | 67.71 |
+
+Each column used a fresh Java 21 process with one processor, 384 MiB and compacting
+Serial GC. Each process parsed and traversed the installed catalogue once to warm
+the classes, then released it before measuring. Each active or idle interval simulated
+1,200 ticks with a seeded selection. The harness drained each queued job after timing
+the tick callback. The 47 MiB saving depends on the active subset. Keeping every piece
+in use costs up to 0.36 MiB more here.
+
+Opening all pieces of one file after eviction took 2.31–11.40 ms at p95 across
+the replays, with an 18.46 ms maximum. The previous implementation kept the arrays
+and reopened them in under 0.02 ms. The callback p99 was at most 0.044 ms but one
+sample reached 23.24 ms. Background work took 261–1,507 ms total per interval.
+These are host-dependent elapsed times in a synthetic loop. Check actual frame
+pacing, CPU contention, post-GC heap and process RAM with the game running. Visit
+a factory, leave it for at least a minute, return and check transparent materials,
+animated assembly and GPU reuse. Repeat after F3+T and a same-process rejoin.
+
+### Reproduce
+
+Run `~/.local/bin/agent-check -- bash tools/perf/check-machine-meshes.sh "$GAME" --compare`
+with Java 21, cached ModDev dependencies and the .7 installation. The comparison
+builds the previous mesh hook from `73eeb46de` in a temporary directory. It transforms
+the installed mod in isolation with each implementation. The same 53 machine files,
+1,500 bones and 2,596 pieces produced the same ordered digest of textures, vertices,
+bounds, start indices and normals before and after idle collection and reopening.
+
+The launcher option **Defer meshes** is on in Compact and in Normal Auto on an
+8 GB computer. In Normal Auto it also applies with up to 12 GiB detected RAM or
+up to four hardware threads. The replay explicitly enables the option in both modes.
+Disable with `-Dexilecraft.optimize.meshes=false`. The existing
+`-Dexilecraft.eagerClientAssets=true` diagnostic also takes precedence.
+
 ## Punchy geometry
 
 Punchy 3.2c also reads every geo file for its own bone lookup. The .7 scan of 731 archives
