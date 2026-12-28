@@ -147,7 +147,8 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.equals(MOONLIGHT + "GeneratedFoldersMixin"))
             return optimize("generatedFolders", true) && loaded("moonlight", "1.21.1-3.8.5");
         if (mixinClassName.startsWith(MOONLIGHT)) return loaded("moonlight");
-        if (mixinClassName.equals(CELESTECH + "CompactMeshMixin"))
+        if (mixinClassName.equals(CELESTECH + "CompactMeshMixin")
+                || mixinClassName.equals(CELESTECH + "MachineUploadMixin"))
             return packColdAssets("meshes") && loaded("celestech", "0.601.2");
         if (mixinClassName.equals(CELESTECH + "CompactVertexMixin"))
             return optimize("vertex", true) && loaded("celestech", "0.601.2");

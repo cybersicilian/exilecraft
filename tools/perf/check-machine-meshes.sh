@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Java 21, offline replay. Pass --compare to also transform the previous whole-model hook.
+# Java 21 offline replay. --compare includes the previous whole-model hook.
+# --uploads compares CPU reads with the two GPU upload sites. No graphics context required.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 game=$(cd "${1:?Pass the managed .minecraft directory}" && pwd)
@@ -26,16 +27,21 @@ with zipfile.ZipFile(sys.argv[2]) as jar:
     assert re.search(rb'(?m)^version\s*=\s*"0\.601\.2"', jar.read("META-INF/neoforge.mods.toml"))
 with open(sys.argv[1]) as source:
     config = json.load(source)
-name = "celestech.CompactMeshMixin"
-assert config["client"].count(name) == 1
+names = ["celestech.CompactMeshMixin", "celestech.MachineUploadMixin"]
+assert all(config["client"].count(name) == 1 for name in names)
 json.dump(dict(required=True, minVersion=config["minVersion"], package=config["package"],
-               compatibilityLevel=config["compatibilityLevel"], mixins=[name]), sys.stdout)
+               compatibilityLevel=config["compatibilityLevel"], mixins=names), sys.stdout)
 PY
-javac=(javac -J-XX:ActiveProcessorCount=1 -J-XX:TieredStopAtLevel=1 -proc:none --release 21 -sourcepath '' -cp "$cp")
+javac=(javac -J-Xmx165m -J-XX:ActiveProcessorCount=1 -J-XX:TieredStopAtLevel=1 -proc:none --release 21 -sourcepath '' -cp "$cp")
 "${javac[@]}" -d "$tmp" "$core"/client/perf/{ExactFloats,PackedMeshes,MachineMeshTicks,CompactPacing}.java \
-    "$core"/mixin/compat/celestech/CompactMeshMixin.java \
+    "$core"/mixin/compat/celestech/{CompactMeshMixin,MachineUploadMixin}.java \
     tools/perf/{frames/OfflineMixin,WeaveMachine,CheckCompactMeshes,CheckMachineUsage}.java
 modes=(new)
+heap=384m
+if [[ ${2:-} == --uploads ]]; then
+    modes=(uploads)
+    heap=224m
+fi
 if [[ ${2:-} == --compare ]]; then
     mkdir -p "$tmp/old"
     git show "73eeb46de:$core/client/perf/PackedMeshes.java" > "$tmp/old/PackedMeshes.java"
@@ -44,7 +50,7 @@ if [[ ${2:-} == --compare ]]; then
     modes=(old new)
 fi
 cd "$tmp"
-jvm=(java -ea -Xmx384m -XX:+UseSerialGC -XX:ActiveProcessorCount=1 -XX:MarkSweepAlwaysCompactCount=1)
+jvm=(java -ea -Xmx"$heap" -XX:+UseSerialGC -XX:ActiveProcessorCount=1 -XX:MarkSweepAlwaysCompactCount=1)
 "${jvm[@]}" -cp "$tmp:$cp" CheckCompactMeshes
 "${jvm[@]}" -cp "$tmp:$cp" WeaveMachine
 if [[ -d old ]]; then

@@ -167,7 +167,8 @@ before the hook runs. Recheck direct readers, mutability and record construction
 on upgrades. A scan of 731 .7 archives found references to the piece type only
 inside CelesTech. Keep the loader, textures, split bounds, culling and GPU uploads intact.
 
-Opening a buffer releases its packed copy. After 300 client ticks without a read,
+Opening a buffer for CPU drawing releases its packed copy. After 300 client ticks
+without a read (100 at higher adaptive pressure),
 one task at a time on Minecraft's background executor can compress idle arrays.
 Each sweep visits at most 64 entries and stops after processing at least 65,536
 floats or exhausting its scan. It finishes the last array, capped at 300,000 floats.
@@ -199,6 +200,41 @@ These are host-dependent elapsed times in a synthetic loop. Check actual frame
 pacing, CPU contention, post-GC heap and process RAM with the game running. Visit
 a factory, leave it for at least a minute, return and check transparent materials,
 animated assembly and GPU reuse. Repeat after F3+T and a same-process rejoin.
+
+### Uploading machine vertices
+
+In CelesTech 0.601.2 the stationary and moving upload paths both pass the vertices
+straight to the buffer writer. A one-off upload now leaves compressed vertices in
+place. A weak reference lets another reader reuse the identical array while a caller
+holds it. If the collector reclaims it between uploads less than 40 ticks apart,
+the next upload keeps the array live to prevent repeated decoding.
+
+When CPU rendering already opened the vertices, the last upload makes them eligible
+for background compression after 40 quiet ticks. The next CPU read restores the
+ordinary window immediately, even on the same tick. Face normals keep their own
+CPU access history. The worker limits, GPU buffers and cache keys stay unchanged.
+
+| MiB after collection | Normal direct | Normal upload | Compact direct | Compact upload |
+|---|---:|---:|---:|---:|
+| Fresh catalogue | 13.71 | 13.71 | 13.70 | 13.71 |
+| Read vertices only | 65.03 | 13.78 | 65.03 | 13.78 |
+| All CPU arrays opened | 67.75 | 67.76 | 67.76 | 67.77 |
+| After 240 ticks with 13 of 53 files active | 67.75 | 22.73 | 67.76 | 22.73 |
+| Reopened, then idle for 1,200 ticks | 13.82 | 13.82 | 13.82 | 13.83 |
+
+Run `~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-machine-meshes.sh "$GAME" --uploads`
+with the same inputs as below. Each profile uses one Java 21 process with a 224 MiB
+heap and Serial GC. The replay checks both call sites in the transformed class and
+calls the injected reader with initialization disabled. It compares this with calling
+`datos()` directly on an independently parsed copy. It checks each raw vertex word,
+then the full catalogue digest after CPU rendering resumes and after idle recovery.
+
+The table measures retained heap over a warmed baseline after forced collections.
+The 240-tick case first opens all arrays, uploads every piece and then keeps 13 files
+in active CPU use. Jobs drain synchronously after each tick. Savings overlap with
+ordinary idle compression. They depend on uploads, collection and worker availability.
+Check repeated uploads, frame times and process footprint in both clients. This
+offline test exercises neither the graphics driver nor the game loop.
 
 ### Reproduce
 

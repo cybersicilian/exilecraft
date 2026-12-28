@@ -10,7 +10,11 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 /** CelesTech 0.601.2 reads the post-split arrays only through datos() and normales().
  * Keep the actual package-private record and its row stable for MallasGpu's identity keys. */
 @Mixin(targets = "com.crist.celestech.cliente.comun.MallasMaquina$Pieza", remap = false)
-abstract class CompactMeshMixin {
+abstract class CompactMeshMixin implements PackedMeshes.Source {
+    @Override public float[] exile$verticesForUpload() {
+        return exile$vertices == null ? null : exile$vertices.upload();
+    }
+
     @Unique private PackedMeshes exile$vertices;
     @Unique private PackedMeshes exile$normals;
 

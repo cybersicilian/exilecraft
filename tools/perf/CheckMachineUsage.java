@@ -3,6 +3,7 @@ package com.crist.celestech.cliente.comun;
 import com.crist.celestech.cliente.comun.MallasMaquina.Lectura;
 import com.crist.celestech.cliente.comun.MallasMaquina.Pieza;
 import com.cybersicilian.exile_core.client.perf.PackedMeshes;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import java.io.BufferedReader;
 import java.io.DataOutputStream;
 import java.io.InputStreamReader;
@@ -92,8 +93,8 @@ public final class CheckMachineUsage {
         System.out.printf("Open p95=%.3f max=%.3f ms%n", times[50] / 1e6, times[52] / 1e6);
     }
 
-    private static void play(int active, boolean enabled) {
-        long[] times = new long[1200];
+    private static void play(int active, boolean enabled, int ticks) {
+        long[] times = new long[ticks];
         var order = new ArrayList<>(CATALOG);
         Collections.shuffle(order, new Random(3709));
         var rows = new ArrayList<Pieza[]>();
@@ -116,7 +117,65 @@ public final class CheckMachineUsage {
         for (var asset : order) for (var row : asset.huesos().values()) assert rows.get(index++) == row;
         Arrays.sort(times);
         System.out.printf("Ticks total=%.2f p99=%.3f max=%.3f ms, worker total %.2f ms%n",
-                total / 1e6, times[1187] / 1e6, times[1199] / 1e6, work / 1e6);
+                total / 1e6, times[(ticks * 99 - 1) / 100] / 1e6, times[ticks - 1] / 1e6, work / 1e6);
+    }
+
+    private static String vertices(boolean upload) throws Exception {
+        var method = Arrays.stream(MallasGpu.class.getDeclaredMethods())
+                .filter(m -> m.getName().contains("exile$upload")).findFirst().orElseThrow();
+        method.setAccessible(true);
+        Object other = new Object();
+        float[] raw = {42};
+        Operation<float[]> original = args -> args[0] == other ? raw : ((Pieza) args[0]).datos();
+        assert method.invoke(null, other, original) == raw;
+        var digest = MessageDigest.getInstance("SHA-256");
+        try (var out = new DataOutputStream(new java.io.BufferedOutputStream(
+                new DigestOutputStream(OutputStream.nullOutputStream(), digest)))) {
+            for (var asset : CATALOG) for (var row : asset.huesos().values()) for (var piece : row) {
+                var values = upload ? (float[]) method.invoke(null, piece, original) : piece.datos();
+                if (upload) assert values == method.invoke(null, piece, original);
+                out.writeInt(values.length);
+                for (float f : values) out.writeInt(Float.floatToRawIntBits(f));
+            }
+        }
+        return HexFormat.of().formatHex(digest.digest());
+    }
+
+    private static void uploads(String file) throws Exception {
+        String expected = vertices(false);
+        assert expected.equals(vertices(true));
+        System.out.println("Upload vertices " + expected);
+        long baselineCold = 0, baselineWarm = 0;
+        for (boolean upload : List.of(false, true)) {
+            CATALOG.clear();
+            used();
+            play(0, true, 100); // drain unreachable weak entries
+            long start = used();
+            load(file);
+            long packed = used();
+            assert expected.equals(vertices(upload));
+            long cold = used();
+            verify(); // CPU draws resume
+            long full = used();
+            assert expected.equals(vertices(upload));
+            play(13, true, 240);
+            long warm = used();
+            verify();
+            play(0, true, 1200);
+            long idle = used();
+            verify();
+            System.out.printf("MiB upload=%s packed=%.2f vertices=%.2f all=%.2f quarter240=%.2f idle=%.2f%n",
+                    upload, (packed-start)/MIB, (cold-start)/MIB, (full-start)/MIB, (warm-start)/MIB, (idle-start)/MIB);
+            assert Math.abs(idle - packed) < 2 * MIB;
+            if (!upload) {
+                baselineCold = cold - packed;
+                baselineWarm = warm - full;
+            } else {
+                assert Math.abs(cold - packed) < 2 * MIB;
+                assert baselineCold - (cold - packed) > 20 * MIB;
+                assert baselineWarm - (warm - full) > 10 * MIB;
+            }
+        }
     }
 
     public static void main(String[] args) throws Exception {
@@ -125,6 +184,10 @@ public final class CheckMachineUsage {
         // Warm the parser and codecs. Do not charge lazy class loading to the data.
         load(args[0]);
         verify();
+        if (args[1].equals("uploads")) {
+            uploads(args[0]);
+            return;
+        }
         CATALOG.clear();
         long start = used();
         load(args[0]);
@@ -132,11 +195,11 @@ public final class CheckMachineUsage {
         open();
         verify();
         long full = used();
-        play(13, enabled);
+        play(13, enabled, 1200);
         long partial = used();
         open();
         verify();
-        play(0, enabled);
+        play(0, enabled, 1200);
         long idle = used();
         open();
         verify();

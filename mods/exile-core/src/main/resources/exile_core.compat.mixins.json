@@ -246,6 +246,7 @@
     "carryon.CompactRegistryNamesMixin",
     "species.CompactModelPrefixMixin",
     "celestech.CompactMeshMixin",
+    "celestech.MachineUploadMixin",
     "celestech.CompactVertexMixin",
     "accessories.SlotNameMixin",
     "accessories_compat_layer.SlotOrderMixin",

@@ -33,6 +33,7 @@ public final class CheckOptimizationOptions {
             new Option("skyKeys", "celestech", "SkySpriteKeysMixin", "0.601.2", false),
             new Option("modelPrefix", "species", "CompactModelPrefixMixin", "4.1", false),
             new Option("meshes", "celestech", "CompactMeshMixin", "0.601.2", true),
+            new Option("meshes", "celestech", "MachineUploadMixin", "0.601.2", true),
             new Option("vertex", "celestech", "CompactVertexMixin", "0.601.2", false),
             new Option("locations", "fancymenu", "CompactPickerMixin", "3.11.0", true),
             new Option("propertyLayouts", "ferritecore", "PropertyLayoutMixin", "7.0.3", false),

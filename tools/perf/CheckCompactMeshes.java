@@ -99,10 +99,48 @@ public final class CheckCompactMeshes {
         }
     }
 
+    private static void uploads() throws Exception {
+        var live = PackedMeshes.class.getDeclaredField("live");
+        live.setAccessible(true);
+        var packed = PackedMeshes.pack(new float[3600], 9);
+        var held = packed.upload();
+        assert live.get(packed) == null && held == packed.upload();
+        assert held == packed.read() && held == packed.upload();
+        var jobs = new ArrayDeque<Runnable>();
+        for (int i = 0; i < 39; i++) PackedMeshes.tick(jobs::add);
+        assert jobs.isEmpty();
+        PackedMeshes.tick(jobs::add);
+        assert held == packed.read();
+        jobs.remove().run();
+        assert live.get(packed) == held;
+        assert held == packed.upload() && held == packed.read(); // same tick CPU use wins
+        for (int i = 0; i < 299; i++) PackedMeshes.tick(Runnable::run);
+        assert live.get(packed) == held;
+        assert held == packed.upload();
+        for (int i = 0; i < 40; i++) PackedMeshes.tick(Runnable::run);
+        assert live.get(packed) == null && held == packed.upload() && held == packed.read();
+
+        // Model collection between uploads without relying on GC timing.
+        var previous = PackedMeshes.class.getDeclaredField("previous");
+        previous.setAccessible(true);
+        var repeat = PackedMeshes.pack(new float[3600], 9);
+        repeat.upload();
+        ((java.lang.ref.Reference<?>) previous.get(repeat)).clear();
+        for (int i = 0; i < 40; i++) PackedMeshes.tick(Runnable::run);
+        repeat.upload();
+        assert live.get(repeat) == null;
+        ((java.lang.ref.Reference<?>) previous.get(repeat)).clear();
+        var hot = repeat.upload();
+        assert live.get(repeat) == hot;
+        for (int i = 0; i < 40; i++) PackedMeshes.tick(Runnable::run);
+        assert live.get(repeat) == null && repeat.read() == hot;
+    }
+
     public static void main(String[] args) throws Exception {
         if (!CheckCompactMeshes.class.desiredAssertionStatus()) throw new IllegalStateException("Pass -ea");
         numbers();
+        uploads();
         rows();
-        System.out.println("PASS exact float cache, palette widths, rejection, idle eviction and concurrent reads");
+        System.out.println("PASS exact float cache, palette widths, rejection, upload reuse, idle eviction and concurrent reads");
     }
 }
