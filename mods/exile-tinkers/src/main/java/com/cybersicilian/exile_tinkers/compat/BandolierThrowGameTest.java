@@ -45,7 +45,7 @@ public final class BandolierThrowGameTest {
         h.onEachTick(p::doTick);
         ItemStack knife = FightVerbsGameTest.build(h, ExileTinkers.MODID + ":throwing_knife", "tconstruct:iron", "tconstruct:leather");
         h.assertTrue(knife.is(KnifeBandolier.KNIVES), "the throwing knife is a bandolier knife");
-        h.assertTrue(AmmoSlots.put(p, Ammo.Kind.ARROWS, 0, knife), "it rides the arrow ammo slot");
+        h.assertTrue(AmmoSlots.put(p, Ammo.Kind.ARROWS, 0, knife) == 1, "the ammo slot accepts one throwing knife");
         h.assertFalse(KnifeBandolier.throwsKnife(p), "no bandolier worn, no throw");
 
         p.setItemSlot(EquipmentSlot.CHEST, new ItemStack(ClassAccessories.KNIFE_BANDOLIER.get()));
