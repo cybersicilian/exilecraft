@@ -1,3 +1,6 @@
 {
-  "parent": "mysticalagriculture:item/essence_rock"
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "mysticalagriculture:item/essence/gravitite_essence"
+  }
 }

@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/handheld",
   "textures": {
-    "layer0": "bellsandwhistles:block/metal_rails/bogie_steps_copper"
+    "layer0": "exile_compat:item/train_parts/iron_bogie_steps"
   }
 }

@@ -25,6 +25,7 @@ ROOT = HERE.parent.parent
 sys.path.insert(0, str(HERE))
 
 import oritech_blocks as ob  # noqa: E402
+from item_drafts import drawn  # noqa: E402
 import oritech_items as oi  # noqa: E402
 from pixel_style import Canvas, clumps, streaks  # noqa: E402
 
@@ -273,6 +274,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--check", action="store_true")
     args = ap.parse_args()
+    drafted = drawn()
 
     ramps = json.loads((HERE / "palette.json").read_text(encoding="utf-8"))["ramps"]
     stale: list[str] = []
@@ -332,7 +334,7 @@ def main() -> int:
         lang_adds.setdefault(b_ns, {})[f"block.{b_ns}.{b_path}"] = f"Block of {title}"
 
         # 2. Nugget texture (if owned here) + item model + lang
-        if m["nugget_seed"] is not None:
+        if m["nugget_seed"] is not None and f"{n_ns}:item/{n_path}" not in drafted:
             nugget_im = oi.draw("nugget", m["ramp"], m["nugget_seed"]).render(ramps)
             write_png(asset_base(n_ns, "textures") / "textures/item" / f"{n_path}.png", nugget_im, args.check, stale)
 

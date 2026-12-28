@@ -25,10 +25,10 @@ def grades(sheet: str, number: int, size: int):
         return field if size == 14 else np.pad(field, 1, constant_values=-1)
     part = samples(sheet)[number - 1].copy()
     # Preserve the deep blue facets just above the ink threshold.
-    if sheet == "precious":
+    if sheet in ("precious", "arcane_grist"):
         part[..., :3] = 44 + part[..., :3] * .82
     colours = [ramp("222222 555555 888888 aaaaaa cccccc eeeeee".split())]
-    if sheet == "kernels":
+    if sheet == "kernels" or (sheet == "arcane_kernels" and number in (9, 16, 22, 25, 26, 30)):
         colours = [ramp("301414 793513 b85d19 e99427 ffc443 fff5ce".split()),
                    ramp("132b14 3f6215 799924 a8c431 d4e841 ffffad".split())]
     mat, value = vote(part, colours, size)

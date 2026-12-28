@@ -67,13 +67,13 @@ def mark(rows: list[str], ramp: str) -> Callable[[Canvas], None]:
         for y, row in enumerate(rows):
             for x, ch in enumerate(row):
                 if ch != ".":
-                    c.put(x, 10 + y, ramp, int(ch), True)
+                    c.put(x, 16 - len(rows) + y, ramp, int(ch), True)
     return draw
 
 
 SPRITES: dict[str, Callable[[Canvas], None]] = {
-    "casing_sticky": mark([".000..", "06650.", "065540", "045430", ".0430.", "..00.."], "hide_glue"),
-    "casing_bouncy": mark([".0000.", "065430", "054330", "043320", "033220", ".0000."], "garnet"),
+    "casing_sticky": mark(["...00...", "..0650..", ".065540.", "06554430", "05433320", "04300420", ".00.0320", ".....00."], "gold"),
+    "casing_bouncy": mark([".000000.", "06555540", ".000430.", "..0430..", ".0540...", "0650000.", "05444430", ".000000."], "garnet"),
 }
 
 

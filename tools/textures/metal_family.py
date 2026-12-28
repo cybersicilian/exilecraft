@@ -48,6 +48,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 sys.path.insert(0, str(HERE))
 
+from item_drafts import drawn  # noqa: E402
 import oritech_items as oi  # noqa: E402
 from pixel_style import Canvas  # noqa: E402
 
@@ -752,6 +753,7 @@ def main() -> int:
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--sheet", help="write every icon at 8x on a dark slot to this PNG, for review")
     args = ap.parse_args()
+    drafted = drawn()
     ramps = json.loads((HERE / "palette.json").read_text(encoding="utf-8"))["ramps"]
     out = Out(args.check)
 
@@ -764,9 +766,13 @@ def main() -> int:
         for form in forms:
             word, folder, member = FORMS[form]
             path = f"{metal}_{form}"
-            im = draw(metal, form, ramp, 1826 + 7 * n).render(ramps)
+            texture = RES / f"assets/{NS}/textures/item/{path}.png"
+            if f"{NS}:item/{path}" in drafted:
+                im = Image.open(texture).convert("RGBA")
+            else:
+                im = draw(metal, form, ramp, 1826 + 7 * n).render(ramps)
+                out.png(texture, im)
             icons.append(im)
-            out.png(RES / f"assets/{NS}/textures/item/{path}.png", im)
             out.json(RES / f"assets/{NS}/models/item/{path}.json",
                      {"parent": "minecraft:item/generated", "textures": {"layer0": f"{NS}:item/{path}"}})
             lang[f"item.{NS}.{path}"] = f"{title} {word}"

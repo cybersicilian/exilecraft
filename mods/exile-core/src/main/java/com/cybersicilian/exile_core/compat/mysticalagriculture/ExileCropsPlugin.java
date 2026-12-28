@@ -49,7 +49,9 @@ public final class ExileCropsPlugin implements IMysticalAgriculturePlugin {
             if (!ModList.get().isLoaded(spec.requires())) continue;
             LazyIngredient material = spec.isTag() ? LazyIngredient.tag(spec.materialId()) : LazyIngredient.item(spec.materialId());
             Crop crop = new Crop(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, spec.name()), tier(spec.tier()),
-                    CropType.RESOURCE, textures(spec.look()), spec.color(), material);
+                    CropType.RESOURCE, textures(spec.look()), material);
+            // The item textures carry their own highlights and leaf colours. Only the flower uses MA tint.
+            crop.setFlowerColor(spec.color());
             registry.register(crop);
             if (spec.tier() == INSANIUM) insanium.add(crop);
             n++;

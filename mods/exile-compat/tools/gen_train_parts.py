@@ -279,6 +279,34 @@ def write_tracks(out: Out, assets: Assets, table: dict, lang: dict, tags: dict) 
             tags.setdefault(tag, []).append(block)
 
 
+def bogie_steps(metal: str, ramp: np.ndarray) -> Image.Image:
+    """Side brackets, two projecting treads and the pair of mounting lugs."""
+    lug = {
+        "tin":  ("00000", "05430", "03210"),
+        "zinc": ("..000", ".0540", "04320"),
+        "lead": (".000.", "05430", "04320"),
+        "silver": ("000..", "0540.", "04320"),
+        "gold": ("..00.", ".0550", "05430"),
+        "iron": ("0000.", "0540.", "0320."),
+        "bronze": (".0000", "05430", "0320."),
+        "steel": ("00000", "05410", ".0320"),
+        "cast_iron": ("0000.", "05430", "04320"),
+    }[metal]
+    rows = [f".{line}....{line[::-1]}." for line in lug] + [
+        "..040......030..", "..040......030..", ".00000000000000.",
+        "0544444444444320", "0433333333333210", ".01000000000110.",
+        ".040........030.", ".040........030.", ".040........030.",
+        "0000000000000000", "0554444444444430", "0433333333333210", ".00000000000000.",
+    ]
+    shades = ramp[np.linspace(0, len(ramp) - 1, 6).round().astype(int)]
+    img = Image.new("RGBA", (16, 16))
+    for y, line in enumerate(rows):
+        for x, ch in enumerate(line):
+            if ch != ".":
+                img.putpixel((x, y), (*map(int, shades[int(ch)]), 255))
+    return img
+
+
 def write_metal_parts(out: Out, assets: Assets, table: dict, lang: dict, tags: dict) -> None:
     ramps = json.load(open(PALETTE))["ramps"]
     bw_lang = assets.json("assets/bellsandwhistles/lang/en_us.json") or {}
@@ -301,6 +329,10 @@ def write_metal_parts(out: Out, assets: Assets, table: dict, lang: dict, tags: d
                               {f"\"{model_ref}\"": f"\"{NS}:block/train_parts/{name}\""}))
             item = assets.json(f"assets/bellsandwhistles/models/item/copper_{suffix}.json")
             item = replaced(item, {**swaps, f"\"{model_ref}\"": f"\"{NS}:block/train_parts/{name}\""})
+            if suffix == "bogie_steps":
+                # Its handheld layer uses a different copper texture from the block.
+                item["textures"]["layer0"] = f"{NS}:item/train_parts/{name}"
+                out.png(f"{A}/textures/item/train_parts/{name}.png", bogie_steps(metal, ramp))
             out.json(f"{A}/models/item/{name}.json", item)
             out.json(f"{D}/{NS}/loot_table/blocks/{name}.json", loot(block))
             lang[f"block.{NS}.{name}"] = bw_lang.get(f"block.{bw_block.replace(':', '.')}", "").replace("Copper", m["name"]) \

@@ -23,7 +23,7 @@ RAMPS = {
     "cream": ["6f6550", "8b8069", "b3a88e", "d3c9b0", "e9e2cf", "f8f4e8"],
     "ink": ["342c2b", "4a423e", "857a6e", "a39787", "bdb2a2", "e0d8ca"],
     "green_white": ["63664c", "878a6c", "afb193", "d0d2b6", "e7e8d4", "f7f8ec"],
-    "truffle": ["1a1210", "2c201b", "443329", "5f4a3a", "7c6550"],
+    "truffle": ["231523", "503234", "835343", "bc865b", "ecc294", "ffe8c7"],
 }
 # Texture: the draft's cell in reading order, its ramps. The death cap is the puffball's drawing, a shade greener: both are
 # a "White Button" until a spore print tells them apart (#1776), so the draft's own death cap (cells 4 and 10) is not used. The
@@ -54,7 +54,7 @@ def sprites() -> dict[str, Image.Image]:
             raise SystemExit(f"no drawing for {name}")
         im = fit(part, [ramp(RAMPS[r]) for r in ramps])
         if name == "block/mushroom/ink_cap":
-            small = standing(fit(part, [ramp(RAMPS[r]) for r in ramps], 11))
+            small = standing(fit(part, [ramp(RAMPS[r]) for r in ramps], size=11))
             im = ImageChops.offset(im, -3, 0)
             im.alpha_composite(small, (6, 5))
         out[name] = standing(im) if name.startswith("block") else im

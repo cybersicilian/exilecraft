@@ -43,10 +43,29 @@ CARD = """
 
 # The order is LogicCard.Kind's and Check's, which the item property encodes.
 KINDS = {
-    "branch": ["P...P", ".P.P."],
-    "seek": [".PPP.", "P.P.P"],
-    "repeat": ["PP.PP", "PP.PP"],
+    "branch": ("19463e", "24816b", (
+        "DDDDDDDDDDDDDDDD", "DggwggggggggwggD", ".DggwwwggwwwggD.",
+        "..DggggwwggggD..", "...DgggwwgggD...", "....DDDDDDDD....")),
+    "seek": ("62301c", "b85820", (
+        "..DDDDDDDDDD....", ".DgggggwwwggD...", ".DggggwgggwggD..",
+        ".DgggggwwwggggD.", ".DggggggggwwgD..", "..DDDDDDDDDDD...")),
+    "repeat": ("192e58", "355eb4", (
+        "...DDDDDDDDDD...", "..DggwwwwwgggD..", "..DgwgggggwggD..",
+        "..DggwggggwggD..", "..DgwwwwwwgggD..", "...DDDDDDDDDD...")),
 }
+
+
+def ribbon(kind):
+    shadow, silk, rows = KINDS[kind]
+    shades = {"D": shadow, "g": silk, "w": PAL["w"]}
+    im = Image.new("RGBA", (16, 16))
+    for y, row in enumerate(rows, 10):
+        for x, ch in enumerate(row):
+            if ch != ".":
+                im.putpixel((x, y), rgba(shades[ch]))
+    return im
+
+
 CHECKS = {
     "foe": ["P.....P", ".P...P.", "..P.P..", "...P...", "..P.P..", ".P...P.", "P.....P"],
     "ally": [".PP.PP.", "PPPPPPP", "PPPPPPP", ".PPPPP.", "..PPP..", "...P...", "......."],
@@ -96,8 +115,8 @@ def main():
             if ch != ".":
                 card.putpixel((x, y), rgba(PAL[ch]))
     save(card, ASSETS / "textures/item/logic_card.png")
-    for kind, rows in KINDS.items():
-        save(ink(rows, 5, 11), TEX / f"kind_{kind}.png")
+    for kind in KINDS:
+        save(ribbon(kind), TEX / f"kind_{kind}.png")
     for check, rows in CHECKS.items():
         save(ink(rows, 4, 3), TEX / f"check_{check}.png")
     slash = Image.new("RGBA", (16, 16))

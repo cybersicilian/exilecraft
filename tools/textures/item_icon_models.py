@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Resolve item model lookups from the 1.21.1 pack without replacing upstream models.
+"""Resolve item model lookups and override the four elemental crop pairs on 1.21.1.
 
 python3 tools/textures/item_icon_models.py [--check] [--jar mods/exile-core/dist/exile_core.jar]
-The pack's crop registry drives the tinted models. The remaining mappings bridge
+The pack's crop registry drives the custom models. The remaining mappings bridge
 specific missing names in the pinned mods. Recheck these on dependency upgrades.
 """
 import argparse
@@ -15,13 +15,18 @@ RES = ROOT / 'mods/exile-core/src/main/resources'
 CROPS = 'data/exile_core/exile/mystical_crops.json'
 
 
+ELEMENTS = ('air', 'earth', 'water', 'fire')
+
+
 def models(crops):
     ma = 'mysticalagriculture'
+    for name in [c['name'] for c in crops] + list(ELEMENTS):
+        for kind in ('seeds', 'essence'):
+            item = f'{name}_{kind}'
+            yield f'{ma}/models/item/{item}.json', {
+                'parent': 'minecraft:item/generated', 'textures': {'layer0': f'{ma}:item/{kind}/{item}'}}
     for crop in crops:
         name, look = crop['name'], crop['look']
-        # Keep MA's item color handlers and the pack's neutral texture overrides.
-        yield f'{ma}/models/item/{name}_seeds.json', {'parent': f'{ma}:item/mystical_seeds'}
-        yield f'{ma}/models/item/{name}_essence.json', {'parent': f'{ma}:item/essence_{look}'}
         # CropTextures.GEM_CROP_TEXTURES uses the rock flower, not a gem flower.
         flower = 'rock' if look == 'gem' else look
         stages = [f'mystical_resource_crop_{i}' for i in range(7)] + [f'flower_{flower}_resource']
@@ -69,8 +74,12 @@ def main():
     parser.add_argument('--jar', type=Path, help='also verify a packaged Core without writing')
     args = parser.parse_args()
     crops = json.loads((RES / CROPS).read_bytes())['crops']
-    expected = {f'assets/{path}': obj for path, obj in models(crops)}
-    if len(expected) != 3 * len(crops) + 56:
+    # MA already supplies the four elemental models. Override them above the mod jars.
+    overrides = {f'mysticalagriculture/models/item/{n}_{kind}.json'
+                 for n in ELEMENTS for kind in ('seeds', 'essence')}
+    expected = {('resourcepacks/mod_look/' if path in overrides else '') + 'assets/' + path: obj
+                for path, obj in models(crops)}
+    if len(expected) != 3 * len(crops) + 56 + 2 * len(ELEMENTS):
         raise SystemExit('Duplicate crop or incomplete icon mapping')
     if args.jar:
         with ZipFile(args.jar) as z:
@@ -86,7 +95,7 @@ def main():
         elif not target.exists() or target.read_text() != data:
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(data)
-    print(f'{len(expected)} resources, including {len(crops)} crop families')
+    print(f'{len(expected)} resources, including {len(crops) + len(ELEMENTS)} crop families')
 
 
 if __name__ == '__main__':

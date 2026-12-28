@@ -163,13 +163,19 @@ def main() -> None:
         return
     stale = []
     for name, im in imgs.items():
-        file = item_drafts.path(name)
+        # Whole skill drawings are inputs to skill_icons.py, which ships them with its other icons.
+        prefix = "exile_core:gui/sprites/"
+        if name.startswith(prefix):
+            file = HERE.parent / "skills/icons/whole" / (name.removeprefix(prefix) + ".png")
+        else:
+            file = item_drafts.path(name)
         if args.out:
             file = args.out / file.relative_to(item_drafts.ROOT)
             file.parent.mkdir(parents=True, exist_ok=True)
         if not file.exists() or not np.array_equal(np.array(Image.open(file).convert("RGBA")), np.array(im)):
             stale.append(name)
             if not args.check:
+                file.parent.mkdir(parents=True, exist_ok=True)
                 im.save(file)
     if args.check:
         sys.exit("stale: " + ", ".join(stale) if stale else 0)
