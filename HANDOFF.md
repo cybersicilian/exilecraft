@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 18:52 MST, by codex-mcp-client: Direct heirloom drops #3726. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 18:54 MST · .7 held for chats. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -94,9 +94,7 @@ Further work and its latest recorded status are in the [2026-12-20 status archiv
 Additional current work is recorded in [the current state archive](docs/handoff/current-state-archive.md).
 Additional [weapon and mob, boss health and Dynamic Trees status](docs/handoff/current-state-2026-12-27-overflow.md).
 
-**2026-12-27 · #3726 character list** · The launcher carries the roster and pending-deletion files with selected player data. The client validates per-account, per-address rosters, safely falls back on bad data, uses Minecraft's existing nonblocking account-profile request for avatars and refreshes the cached roster approximately once a minute during play. Isolated launcher and roster tests and standalone compilation passed; no Gradle or Minecraft run. h-1a447c should check the multiplayer rows, skins, refresh and account switch on the combined client. See the .7 checklist for launcher checks.
-
-**2026-12-27 · [Nightly .7](http://exo/#/card/c-39a7a8) · [#3726](https://github.com/cybersicilian/exilecraft/issues/3726)** · Hold until all active chats finish per Ian. h-1a447c owns integration in 2026-12-27/so/work. .6 remains live. Through ab9b598fa, 256 splashes, Plinth, player blueprint sharing, temperature and humidity, Ponder, hints, 33 powers and 543 artwork layers are in main. Launcher source includes RAM slider and verified Compact DH exclusion on the shared pack. Official and Prism passed mode switches. Live 105 predates those changes. Wait for #3709 final patch and #3705 guide, then verify client, host and signed launcher.
+**2026-12-27 · [Nightly .7](http://exo/#/card/c-39a7a8) · [#3726](https://github.com/cybersicilian/exilecraft/issues/3726)** · Ian requires all active chats finished before cut. h-1a447c owns 2026-12-27/so/work. .6 and launcher 105 live. Main through 477d2f9db includes ba139bda9. Isolated roster carry and Compact DH / RAM switches passed on official and Prism. Recheck #3709, ventilation, #3716, #3734 and guide. Verify paired build, signed launcher, two-account rows, skins and refresh.
 
 **2026-12-27 · Nightly .6:** [Release record](docs/handoff/current-state-2026-12-27-overflow.md#nightly-6-release-record).
 
