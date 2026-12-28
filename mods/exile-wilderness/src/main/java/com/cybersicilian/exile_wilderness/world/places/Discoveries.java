@@ -4,10 +4,12 @@ import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_wilderness.ExileWilderness;
 import com.cybersicilian.exile_wilderness.geo.DiscoveryXp;
 import com.cybersicilian.exile_wilderness.geo.Geography;
+import com.cybersicilian.exile_wilderness.world.border.DimensionBorders;
 import com.cybersicilian.exile_wilderness.world.landmark.LandmarkDiscovery;
 import com.cybersicilian.exile_wilderness.world.rings.RingInstaller;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import it.unimi.dsi.fastutil.longs.LongSet;
+import java.util.HashMap;
 import java.util.Map;
 import java.util.WeakHashMap;
 import java.util.function.BiConsumer;
@@ -15,6 +17,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ChunkTrackingView;
 import net.minecraft.server.level.ServerPlayer;
@@ -39,25 +42,53 @@ public final class Discoveries extends SavedData {
     private final CompoundTag firsts;
 
     // Only the union is saved. Views belong to this world and expire with the player object.
-    private final Map<ServerPlayer, ChunkTrackingView> lastViews = new WeakHashMap<>();
-    private final LongSet visited = new LongOpenHashSet();
+    private record LastView(ResourceLocation dimension, ChunkTrackingView.Positioned area) {}
+    private final Map<ServerPlayer, LastView> lastViews = new WeakHashMap<>();
+    private final Map<ResourceLocation, LongSet> visited = new HashMap<>();
+    private final CompoundTag ceilings = new CompoundTag();
+    private static final ResourceLocation SURFACE = net.minecraft.world.level.Level.OVERWORLD.location();
 
-    private static Discoveries load(CompoundTag tag, HolderLookup.Provider registries) {
+    static Discoveries load(CompoundTag tag, HolderLookup.Provider registries) {
         Discoveries data = new Discoveries(tag.getCompound("firsts"));
-        for (long pos : tag.getLongArray("visited")) data.visited.add(pos);
+        data.restore(SURFACE, tag.getLongArray("visited"));
+        CompoundTag layers = tag.getCompound("visitedLayers");
+        for (String key : layers.getAllKeys()) {
+            ResourceLocation dimension = ResourceLocation.tryParse(key);
+            if (dimension == null || SURFACE.equals(dimension)) continue;
+            CompoundTag layer = layers.getCompound(key);
+            data.restore(dimension, layer.getLongArray("chunks"));
+            data.ceilings.putBoolean(key, layer.getBoolean("ceiling"));
+        }
         return data;
     }
 
+    private void restore(ResourceLocation dimension, long[] cells) {
+        visited.put(dimension, new LongOpenHashSet(cells));
+    }
+
     static void visit(ServerPlayer player) {
-        if (player.serverLevel() != player.server.overworld() || player.isSpectator()
-                || player instanceof net.neoforged.neoforge.common.util.FakePlayer) return;
-        Discoveries data = of(player.server);
+        if (player.isSpectator() || player instanceof net.neoforged.neoforge.common.util.FakePlayer) return;
+        var level = player.serverLevel();
+        ResourceLocation dimension = level.dimension().location();
+        if (!SURFACE.equals(dimension) && DimensionBorders.onGlobe(dimension).isEmpty()) return;
         // ChunkMap already clamps each client's request to the server limit. The
         // tracking border includes an extra loading ring, outside the actual view.
         ChunkTrackingView view = player.getChunkTrackingView();
         if (!(view instanceof ChunkTrackingView.Positioned area) || !area.center().equals(player.chunkPosition())) return;
-        if (view.equals(data.lastViews.put(player, view))) return;
-        if (reveal(area, data.visited)) data.setDirty();
+        Discoveries data = of(player.server);
+        LastView last = data.lastViews.get(player);
+        if (last != null && last.dimension().equals(dimension) && last.area().equals(area)) return;
+        data.lastViews.put(player, new LastView(dimension, area));
+        data.recordView(dimension, level.dimensionType().hasCeiling(), area);
+    }
+
+    void recordView(ResourceLocation dimension, boolean ceiling, ChunkTrackingView.Positioned area) {
+        if (!SURFACE.equals(dimension)) {
+            String key = dimension.toString();
+            if (ceilings.getBoolean(key) != ceiling) setDirty();
+            ceilings.putBoolean(key, ceiling);
+        }
+        if (reveal(area, visited.computeIfAbsent(dimension, k -> new LongOpenHashSet()))) setDirty();
     }
 
     /** Merge only the inner tracking view. No generation, level lookups or interpolation between centres. */
@@ -84,7 +115,17 @@ public final class Discoveries extends SavedData {
     @Override
     public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
         tag.put("firsts", firsts.copy());
-        tag.putLongArray("visited", visited.toLongArray());
+        // Keep the .7 union readable by older exporters. Other dimensions never share its coordinates.
+        tag.putLongArray("visited", visited.containsKey(SURFACE) ? visited.get(SURFACE).toLongArray() : new long[0]);
+        CompoundTag layers = new CompoundTag();
+        visited.forEach((dimension, cells) -> {
+            if (SURFACE.equals(dimension)) return;
+            CompoundTag layer = new CompoundTag();
+            layer.putLongArray("chunks", cells.toLongArray());
+            layer.putBoolean("ceiling", ceilings.getBoolean(dimension.toString()));
+            layers.put(dimension.toString(), layer);
+        });
+        tag.put("visitedLayers", layers);
         return tag;
     }
 

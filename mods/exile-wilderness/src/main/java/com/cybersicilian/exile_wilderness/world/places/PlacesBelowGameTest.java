@@ -39,6 +39,30 @@ public final class PlacesBelowGameTest {
     }
 
     @GameTest(template = "empty")
+    public static void globeVisitsRoundTripWithoutMergingLayers(GameTestHelper helper) {
+        var registry = helper.getLevel().registryAccess();
+        CompoundTag legacy = new CompoundTag();
+        legacy.putLongArray("visited", new long[]{ChunkPos.asLong(-17, 5)});
+        Discoveries log = Discoveries.load(legacy, registry);
+        var area = new ChunkTrackingView.Positioned(new ChunkPos(5, -2), 2);
+        log.recordView(Level.NETHER.location(), true, area);
+        log.recordView(GlobeLayers.HIVE.location(), false, area);
+        Discoveries again = Discoveries.load(log.save(new CompoundTag(), registry), registry);
+        again.recordView(Level.NETHER.location(), true, new ChunkTrackingView.Positioned(new ChunkPos(6, -2), 2));
+        CompoundTag saved = again.save(new CompoundTag(), registry);
+        CompoundTag layers = saved.getCompound("visitedLayers");
+        CompoundTag nether = layers.getCompound(Level.NETHER.location().toString());
+        CompoundTag hive = layers.getCompound(GlobeLayers.HIVE.location().toString());
+        if (!java.util.Arrays.equals(legacy.getLongArray("visited"), saved.getLongArray("visited"))
+                || nether.getLongArray("chunks").length != 30 || !nether.getBoolean("ceiling")
+                || hive.getLongArray("chunks").length != 25 || hive.getBoolean("ceiling")) {
+            helper.fail("Same coordinates on separate layers must retain independent views and roof rules");
+            return;
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
     public static void publicMapUnionsInnerViewsAndLeavesTheLoadingRingHidden(GameTestHelper helper) {
         LongOpenHashSet seen = new LongOpenHashSet();
         var near = new ChunkTrackingView.Positioned(new ChunkPos(-4, 5), 2);
