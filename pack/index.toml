@@ -61,6 +61,10 @@ file = "config/aether-server.toml"
 hash = "95be4e1cbf853032d728c78704d243e3f6aa95b7be1b431b308fd45ba767c941"
 
 [[files]]
+file = "config/aether-startup.toml"
+hash = "eeee1c645e879d919f8c2486a5b774069e3f0ea9be29aef45180f17b5d5a7843"
+
+[[files]]
 file = "config/alexscaves-general.toml"
 hash = "2a9389987ab52e96577f31de080a4a79237ec62e3ece84c478a1c7eeb2e44e95"
 

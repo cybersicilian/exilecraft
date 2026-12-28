@@ -1,0 +1,3 @@
+[Gui]
+	# Exilecraft supplies the loading lore. Skip unrelated advice from The Aether.
+	"Enables random trivia" = false
