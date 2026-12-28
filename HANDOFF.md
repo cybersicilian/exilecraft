@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 19:54 MST, by codex-mcp-client: Pinned 543 reviewed .7 sprite paths and added the archive SHA-256 to the check (#3726). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 20:14 MST, by codex-mcp-client: 0eac643949 · Live /world map and exporter verified against the .6 save with one visited chunk and two pins. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,7 +64,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-**2026-12-27 · [World map](https://mc.iancaltabiano.com/world#atlas) · [#3736](https://github.com/cybersicilian/exilecraft/issues/3736)** · Controls live. Existing report still lacks map data. After private Map.command login, check and upgrade only exilecraft-world per [map notes](server/README.md#overworld-map) and h-fab4d3. Ten exporter tests, local Worker suites and browser fixtures passed. Anonymous chunk recording awaits the next requested build.
+**2026-12-27 · [World map](https://mc.iancaltabiano.com/world#atlas) · [#3736](https://github.com/cybersicilian/exilecraft/issues/3736)** · [Map exporter](server/README.md#overworld-map) live on Seattle .6. Verified one witnessed chunk and two pins against the save, mobile and desktop selection, and automatic refresh. Game stayed up. Rollback /opt/exilecraft/world-rollback.MpXXBhVb. During [#3726](https://github.com/cybersicilian/exilecraft/issues/3726) verify Discoveries.visited grows on a new Overworld visit and survives a save.
 
 **2026-12-27 · [World almanac](https://mc.iancaltabiano.com/world) · [#3734](https://github.com/cybersicilian/exilecraft/issues/3734)** · Seattle [exporter](server/README.md#public-world-almanac) enabled and publishing every two minutes. Two live refreshes verified. First matched the save projection (2 places, 1 learned story, 0 finds). Desktop and mobile search passed. Keep the explicit Exilecraft-World user agent to avoid HTTP 403. [#3735](https://github.com/cybersicilian/exilecraft/issues/3735) · Empty restart confirmed all dimensions saved. Public Java status verified the lamp MOTD and 64px launcher E on .6 (171ef9b0b235). Original settings in /var/lib/exilecraft/listing-e_m5s4cu.
 
@@ -143,7 +143,6 @@ Further current-state details: [current state archive](docs/handoff/current-stat
 
 ## Triage
 
-- Blocked, S, #3736 — Verify live map after login.
 - Blocked, S, #3733 — Verify open and closed vents in pack.
 - Blocked, S, #3730 — Test steam and fire rates in pack.
 - Agents, S, [#3728](https://github.com/cybersicilian/exilecraft/issues/3728) — Restore the installer fixture so all nine backup tests pass.
@@ -225,7 +224,6 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Open work
 
-- [#3736](https://github.com/cybersicilian/exilecraft/issues/3736) — Install the map exporter, verify masked terrain and pins, then check logged chunks in the next pack.
 - [#3733](https://github.com/cybersicilian/exilecraft/issues/3733) — VentilationGameTest and survival checks.
 - [#3730](https://github.com/cybersicilian/exilecraft/issues/3730) — CombinedClimateGameTest and survival checks.
 - [#3729](https://github.com/cybersicilian/exilecraft/issues/3729) — ThermalRoomsGameTest and survival checks.
@@ -352,6 +350,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-27 20:14 MST** · codex-mcp-client · `main` `bb1b9af`→`0112658` (3 commits) · `h-fab4d3` — 0eac643949 · Live /world map and exporter verified against the .6 save with one visited chunk and two pins. Mobile refresh retained selection, viewport and filter. **Next:** Verify Discoveries.visited persistence during the next pack test (#3726). **Decided:** Only witnessed chunks and bound atlas ink authorize terrain. A discovered place centre authorizes just a marker. Upgraded the exporter without restarting gameplay and closed temporary login. **Issues:** opened #3736; closed #3736.
 - **2026-12-27 19:54 MST** · codex-mcp-client · `main` at `84ae308`, no commits · `h-1fbcf7` — Pinned 543 reviewed .7 sprite paths and added the archive SHA-256 to the check (#3726). **Next:** h-1a447c retains the matching .7 receipt. **Decided:** Use existing assembly and publication steps so verification runs against the exact pack without another build.
 - **2026-12-27 19:34 MST** · codex-mcp-client · `h-85dca6` — Seattle world feed live and matched save before and after the empty restart. **Next:** Normal automatic refresh. **Issues:** closed #3734, #3735.
 - **2026-12-27 19:22 MST** · codex-mcp-client · `h-842445` — Orbit, zoom and roof cuts for Blueprint (#3716). **Next:** Check clip, rotation and layers in the next game build.
