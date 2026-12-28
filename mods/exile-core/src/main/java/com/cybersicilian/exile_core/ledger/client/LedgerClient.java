@@ -1,6 +1,14 @@
 package com.cybersicilian.exile_core.ledger.client;
 
 import com.cybersicilian.exile_core.bestiary.BestiaryInit;
+import com.cybersicilian.exile_core.ledger.ChartPage;
+import com.cybersicilian.exile_core.ledger.FishingPage;
+import com.cybersicilian.exile_core.ledger.HistoryPage;
+import com.cybersicilian.exile_core.ledger.LastPage;
+import com.cybersicilian.exile_core.ledger.RealmPage;
+import com.cybersicilian.exile_core.ledger.ResearchPage;
+import com.cybersicilian.exile_core.ledger.TonguesPage;
+import com.cybersicilian.exile_core.ledger.WantedPage;
 import com.cybersicilian.exile_core.ledger.Ledger;
 import com.cybersicilian.exile_core.ledger.LedgerView;
 import com.cybersicilian.exile_core.storage.nearby.client.NearbyPanel;
@@ -38,22 +46,46 @@ public final class LedgerClient {
 
     private LedgerClient() {}
 
+    private static void resourcesChanged(net.minecraft.server.packs.resources.ResourceManager manager) {
+        RoomSketch.clearFailures();
+        AdvancementRecipes.clear();
+    }
+
+    static void disconnected() {
+        HomeLevels.clear();
+        RoomSketch.clearFailures();
+        AdvancementRecipes.clear();
+        if (latest == null) return;
+        latest = null;
+        FishingPage.latest = FishingPage.EMPTY;
+        ChartPage.latest = ChartPage.EMPTY;
+        HistoryPage.latest = HistoryPage.EMPTY;
+        TonguesPage.latest = new TonguesPage(java.util.List.of());
+        RealmPage.latest = RealmPage.EMPTY;
+        WantedPage.latest = WantedPage.EMPTY;
+        ResearchPage.accept(ResearchPage.EMPTY);
+        LastPage.latest = LastPage.Snapshot.EMPTY;
+    }
+
     public static void init(IEventBus modBus) {
         com.cybersicilian.exile_core.multiblock.FrameGuide.onList = rows -> {
             if (Minecraft.getInstance().screen instanceof LedgerScreen s) s.multiblocks.accept(rows);
         };
+        modBus.addListener((net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent e) ->
+                e.registerReloadListener((net.minecraft.server.packs.resources.ResourceManagerReloadListener)
+                        LedgerClient::resourcesChanged));
         WorksPage.install();   // the Works page's lists (#2553)
         modBus.addListener((RegisterKeyMappingsEvent e) -> e.register(OPEN));
         Ledger.onPages = p -> {
             latest = LedgerView.read(p.data());
-            com.cybersicilian.exile_core.ledger.FishingPage.latest = com.cybersicilian.exile_core.ledger.FishingPage.read(p.data().getCompound("fishing"));
-            com.cybersicilian.exile_core.ledger.ChartPage.latest = com.cybersicilian.exile_core.ledger.ChartPage.read(p.data().getCompound("chart"));
-            com.cybersicilian.exile_core.ledger.HistoryPage.latest = com.cybersicilian.exile_core.ledger.HistoryPage.read(p.data().getCompound("history"));
-            com.cybersicilian.exile_core.ledger.TonguesPage.latest = com.cybersicilian.exile_core.ledger.TonguesPage.read(p.data());
-            com.cybersicilian.exile_core.ledger.RealmPage.latest = com.cybersicilian.exile_core.ledger.RealmPage.read(p.data().getCompound(com.cybersicilian.exile_core.ledger.RealmPage.KEY));
-            com.cybersicilian.exile_core.ledger.WantedPage.latest = com.cybersicilian.exile_core.ledger.WantedPage.read(p.data().getCompound(com.cybersicilian.exile_core.ledger.WantedPage.KEY));
-            com.cybersicilian.exile_core.ledger.ResearchPage.accept(com.cybersicilian.exile_core.ledger.ResearchPage.read(p.data().getCompound(com.cybersicilian.exile_core.ledger.ResearchPage.KEY)));
-            com.cybersicilian.exile_core.ledger.LastPage.latest = com.cybersicilian.exile_core.ledger.LastPage.read(p.data().getCompound(com.cybersicilian.exile_core.ledger.LastPage.KEY));
+            FishingPage.latest = FishingPage.read(p.data().getCompound("fishing"));
+            ChartPage.latest = ChartPage.read(p.data().getCompound("chart"));
+            HistoryPage.latest = HistoryPage.read(p.data().getCompound("history"));
+            TonguesPage.latest = TonguesPage.read(p.data());
+            RealmPage.latest = RealmPage.read(p.data().getCompound(RealmPage.KEY));
+            WantedPage.latest = WantedPage.read(p.data().getCompound(WantedPage.KEY));
+            ResearchPage.accept(ResearchPage.read(p.data().getCompound(ResearchPage.KEY)));
+            LastPage.latest = LastPage.read(p.data().getCompound(LastPage.KEY));
             if (Minecraft.getInstance().screen instanceof LedgerScreen s) s.update(latest);
         };
         BestiaryInit.openBook = LedgerClient::openBestiary;

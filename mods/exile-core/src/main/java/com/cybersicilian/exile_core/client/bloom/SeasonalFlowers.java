@@ -36,6 +36,13 @@ import org.jetbrains.annotations.Nullable;
  */
 public final class SeasonalFlowers extends BakedModelWrapper<BakedModel> {
     static final ModelProperty<BloomStage> STAGE = new ModelProperty<>();
+    private static final ModelData[] STAGE_ONLY;
+    static {
+        BloomStage[] stages = BloomStage.values();
+        STAGE_ONLY = new ModelData[stages.length];
+        for (BloomStage stage : stages)
+            STAGE_ONLY[stage.ordinal()] = ModelData.EMPTY.derive().with(STAGE, stage).build();
+    }
 
     private final BloomStage.Window window;
     private final ModelResourceLocation bud, seed;
@@ -67,7 +74,8 @@ public final class SeasonalFlowers extends BakedModelWrapper<BakedModel> {
         ClientLevel world = Minecraft.getInstance().level;
         if (world == null) return base;
         BloomStage stage = Blooms.stage(world, pos, window);
-        return stage == BloomStage.BLOOM ? base : base.derive().with(STAGE, stage).build();
+        if (stage == BloomStage.BLOOM) return base;
+        return base == ModelData.EMPTY ? STAGE_ONLY[stage.ordinal()] : base.derive().with(STAGE, stage).build();
     }
 
     @Override

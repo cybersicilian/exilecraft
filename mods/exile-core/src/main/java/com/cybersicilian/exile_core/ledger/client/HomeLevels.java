@@ -23,6 +23,11 @@ final class HomeLevels {
     private static LedgerView.Home read;
     private static HomeLevels of;
 
+    static void clear() {
+        read = null;
+        of = null;
+    }
+
     final Storeys storeys;
     private final List<Sheet> sheets = new ArrayList<>();
     private final int[][] area;

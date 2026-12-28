@@ -113,6 +113,8 @@ public final class SceneClient {
         });
         Cinematics.add(SceneClient::active, SceneClient::render);
         NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post e) -> tick());
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent.LoggingOut e) ->
+                FreezeFrame.disconnected());
         NeoForge.EVENT_BUS.addListener((ViewportEvent.ComputeFov e) -> {
             if (now == null || !e.usedConfiguredFov()) return;
             pose((float) e.getPartialTick()).ifPresent(p -> e.setFOV(e.getFOV() * p.fov()));

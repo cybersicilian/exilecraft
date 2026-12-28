@@ -345,27 +345,46 @@ public final class RecipeBook {
         private final Map<PageKind, List<Page>> pages;
         private final Map<ResourceLocation, List<Things>> makers;
         private final List<Predicate<Leaf>> drops;
-        private final Map<String, Map<PageKind, Set<Leaf>>> making = new LinkedHashMap<>(), using = new LinkedHashMap<>();
+        private final Map<String, Map<PageKind, Collection<Leaf>>> making = new LinkedHashMap<>(), using = new LinkedHashMap<>();
 
         Written(Writer w) {
             pages = w.pages;
             makers = w.makers;
             drops = w.drops;
-            pages.forEach((kind, list) -> list.forEach(p -> {
-                p.outputs().forEach(o -> index(making, o, p));
-                p.inputs().forEach(i -> index(using, i, p));
-                p.catalysts().forEach(c -> index(using, c, p));
-            }));
-            pages.forEach((kind, list) -> makers.getOrDefault(kind.id(), List.of()).forEach(m -> list.forEach(p -> index(using, m, p))));
+            for (var list : pages.values()) for (Page p : list) {
+                for (Things o : p.outputs()) index(making, o, p);
+                for (Things i : p.inputs()) index(using, i, p);
+                for (Things c : p.catalysts()) index(using, c, p);
+            }
+            // Stations follow ingredients in the original encounter order.
+            for (var group : pages.entrySet()) {
+                for (Things maker : makers.getOrDefault(group.getKey().id(), List.of()))
+                    for (Page p : group.getValue()) index(using, maker, p);
+            }
+            freeze(making);
+            freeze(using);
         }
 
-        private static void index(Map<String, Map<PageKind, Set<Leaf>>> to, Things what, Page p) {
+        // Sets are useful only during construction. Replace each in place to limit peak heap.
+        private static void freeze(Map<String, Map<PageKind, Collection<Leaf>>> index) {
+            for (var group : index.entrySet()) {
+                var kinds = group.getValue();
+                if (kinds.size() == 1) {
+                    var only = kinds.entrySet().iterator().next();
+                    group.setValue(Map.of(only.getKey(), List.copyOf(only.getValue())));
+                } else {
+                    for (var kind : kinds.entrySet()) kind.setValue(List.copyOf(kind.getValue()));
+                }
+            }
+        }
+
+        private static void index(Map<String, Map<PageKind, Collection<Leaf>>> to, Things what, Page p) {
             for (Thing t : what.options()) {
                 to.computeIfAbsent(t.key(), k -> new LinkedHashMap<>()).computeIfAbsent(p.kind(), k -> new LinkedHashSet<>()).add(p);
             }
         }
 
-        private Map<PageKind, Set<Leaf>> found(Thing t, Look look) {
+        private Map<PageKind, Collection<Leaf>> found(Thing t, Look look) {
             return (look == Look.MAKING ? making : using).getOrDefault(t.key(), Map.of());
         }
 
@@ -374,7 +393,7 @@ public final class RecipeBook {
 
         @Override
         public List<Leaf> leaves(PageKind kind, @Nullable Thing t, Look look) {
-            return List.copyOf(t == null ? pages.getOrDefault(kind, List.of()) : found(t, look).getOrDefault(kind, Set.of()));
+            return List.copyOf(t == null ? pages.getOrDefault(kind, List.of()) : found(t, look).getOrDefault(kind, List.of()));
         }
 
         @Override

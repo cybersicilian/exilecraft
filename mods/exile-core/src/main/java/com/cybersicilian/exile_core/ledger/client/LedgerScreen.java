@@ -133,18 +133,18 @@ public final class LedgerScreen extends Screen {
     private final SpecimenPage herbarium = new SpecimenPage(Specimen.Book.HERBARIUM), lapidary = new SpecimenPage(Specimen.Book.LAPIDARY);
     private final GrowthPage growthPage = new GrowthPage();
     private final SkillPages skillPages = new SkillPages();
-    private final PlacesPage placesPage = new PlacesPage();
-    private final FishGallery fishGallery = new FishGallery();
-    private final LibraryPage libraryPage = new LibraryPage();
-    private final BrewsPage brewsPage = new BrewsPage();
-    private final ProcessesPage processesPage = new ProcessesPage();
-    private final ResearchSpread researchSpread = new ResearchSpread();
-    private final MarksPage marksPage = new MarksPage();
-    private final AdvancementsPage advancementsPage = new AdvancementsPage();
+    private PlacesPage placesPage;
+    private FishGallery fishGallery;
+    private LibraryPage libraryPage;
+    private BrewsPage brewsPage;
+    private ProcessesPage processesPage;
+    private ResearchSpread researchSpread;
+    private MarksPage marksPage;
+    private AdvancementsPage advancementsPage;
     final MultiblocksPage multiblocks = new MultiblocksPage();
     private final WorksPage worksPage = new WorksPage();
-    private final ChartSpread chartSpread = new ChartSpread();
-    private final HistorySpread historySpread = new HistorySpread();
+    private ChartSpread chartSpread;
+    private HistorySpread historySpread;
     private final CataloguePage cataloguePage = new CataloguePage(this);
     private final RecipesPage recipesPage = new RecipesPage(this);
     private final PlanPage planPage = new PlanPage(this);
@@ -157,13 +157,73 @@ public final class LedgerScreen extends Screen {
     /** Screen units per canvas unit, snapped to whole screen pixels. */
     private float k = 1f;
     private final List<Hotspot> hotspots = new ArrayList<>();
+    private final BestiaryPage.Hot hotspot = this::hot;
+    private final java.util.function.BiConsumer<Ledger.Action, String> action = this::send;
+    private final java.util.function.Consumer<Skill> skillLink = this::toSkill;
+    private final java.util.function.Consumer<String> readBook = id -> send(Ledger.Action.READ_BOOK, id);
+    private BestiaryPage.Links natureLinks;
 
     LedgerScreen(LedgerView view) {
         super(Component.translatable("exile_core.ledger.title"));
         this.view = view;
     }
 
-    void update(LedgerView v) { this.view = v; }
+    void update(LedgerView v) {
+        this.view = v;
+        natureLinks = null;
+    }
+
+    // Settings and ordinary book reads do not need the other spreads or their search indexes.
+    private ChartSpread chartSpread() {
+        if (chartSpread == null) chartSpread = new ChartSpread();
+        return chartSpread;
+    }
+
+    private HistorySpread historySpread() {
+        if (historySpread == null) historySpread = new HistorySpread();
+        return historySpread;
+    }
+
+    private FishGallery fishGallery() {
+        if (fishGallery == null) fishGallery = new FishGallery();
+        return fishGallery;
+    }
+
+    private BrewsPage brewsPage() {
+        if (brewsPage == null) brewsPage = new BrewsPage();
+        return brewsPage;
+    }
+
+    private AdvancementsPage advancementsPage() {
+        if (advancementsPage == null) advancementsPage = new AdvancementsPage();
+        return advancementsPage;
+    }
+
+    private ProcessesPage processesPage() {
+        if (processesPage == null) processesPage = new ProcessesPage();
+        return processesPage;
+    }
+
+    private LibraryPage libraryPage() {
+        if (libraryPage == null) libraryPage = new LibraryPage();
+        return libraryPage;
+    }
+
+    private ResearchSpread researchSpread() {
+        if (researchSpread == null) researchSpread = new ResearchSpread();
+        return researchSpread;
+    }
+
+    private MarksPage marksPage() {
+        if (marksPage == null) marksPage = new MarksPage();
+        return marksPage;
+    }
+
+    private PlacesPage placesPage() {
+        if (placesPage == null) placesPage = new PlacesPage();
+        return placesPage;
+    }
+
 
     /** The Ledger open on its settings, from {@code parent} (the pause menu) and back to it on close. */
     static LedgerScreen settings(Screen parent) {
@@ -315,25 +375,25 @@ public final class LedgerScreen extends Screen {
         hotspots.clear();
         int overX = mouseX, overY = mouseY;
         if (book.hover(mouseX, mouseY)) mouseX = mouseY = -1;   // a fan covers the page: the page has no mouse
-        book.draw(g, spread, pageNumber(), this::hot);
+        book.draw(g, spread, pageNumber(), hotspot);
         int top = book.top, bottom = book.bottom;
         if (view == null && !spread.settings() && !spread.things()) {
             g.drawCenteredString(font, tr("opening"), book.centreX(), book.centreY(), FADED);
             return null;
         }
         book.clip(g, k);
-        LedgerCtx c = new LedgerCtx(g, font, view, lx, rx, top, bottom, mouseX, mouseY, this::hot, this::send);
+        LedgerCtx c = new LedgerCtx(g, font, view, lx, rx, top, bottom, mouseX, mouseY, hotspot, action);
         switch (spread) {
             case DIARY -> diaryPage.draw(c, () -> turnTo(Spread.PLACES, null));
-            case SELF -> selfPage.draw(c, () -> turnTo(Spread.DRAFT, null), this::toSkill);
-            case DRAFT -> growthPage.draw(c, this::toSkill);
+            case SELF -> selfPage.draw(c, () -> turnTo(Spread.DRAFT, null), skillLink);
+            case DRAFT -> growthPage.draw(c, skillLink);
             case SKILLS -> {
                 if (open != null) skillPages.skill(c, open, () -> turnTo(Spread.SKILLS, null));
-                else skillPages.list(c, this::toSkill);
+                else skillPages.list(c, skillLink);
             }
             case FORMS -> {   // a form's trees on their own spread, only while in the form (#1110)
                 if (open != null) skillPages.skill(c, open, () -> turnTo(Spread.FORMS, null));
-                else skillPages.forms(c, this::toSkill);
+                else skillPages.forms(c, skillLink);
             }
             case MEALS -> MealsPage.draw(c);
             case HOME -> HomePage.draw(c);
@@ -342,24 +402,24 @@ public final class LedgerScreen extends Screen {
             case BODY -> BodyPage.draw(c);
             case COMPANY -> CompanySpread.draw(c);
             case REALM -> RealmSpread.draw(c);
-            case PLACES -> placesPage.draw(c);
-            case FISHING -> fishGallery.draw(c, this::toBestiary);
+            case PLACES -> placesPage().draw(c);
+            case FISHING -> fishGallery().draw(c, this::toBestiary);
             case CATALOGUE, RECIPES, PLAN -> things().draw(c);
-            case BREWS -> brewsPage.draw(g, font, lx, rx, top, bottom, this::hot, this::send);
-            case PROCESSES -> processesPage.draw(c);
-            case RESEARCH -> researchSpread.draw(c);
-            case MARKS -> marksPage.draw(c);
-            case CHART -> chartSpread.draw(g, font, lx, rx, top, bottom, this::hot);
-            case HISTORY -> historySpread.draw(c);
+            case BREWS -> brewsPage().draw(g, font, lx, rx, top, bottom, hotspot, action);
+            case PROCESSES -> processesPage().draw(c);
+            case RESEARCH -> researchSpread().draw(c);
+            case MARKS -> marksPage().draw(c);
+            case CHART -> chartSpread().draw(g, font, lx, rx, top, bottom, hotspot);
+            case HISTORY -> historySpread().draw(c);
             case TONGUES -> TonguesSpread.draw(c);
-            case LIBRARY -> libraryPage.draw(g, font, view.library(), lx, rx, top, bottom, this::hot, id -> send(Ledger.Action.READ_BOOK, id));
+            case LIBRARY -> libraryPage().draw(g, font, view.library(), lx, rx, top, bottom, hotspot, readBook);
             case WANTED -> WantedSpread.draw(c);
-            case BESTIARY -> bestiaryPage.draw(g, font, view.bestiary(), lx, rx + pageW - 6, top, bottom, this::hot, links());
-            case HERBARIUM -> herbarium.draw(g, font, view.specimens(), lx, rx + pageW - 6, top, bottom, this::hot, links());
-            case LAPIDARY -> lapidary.draw(g, font, view.specimens(), lx, rx + pageW - 6, top, bottom, this::hot, links());
+            case BESTIARY -> bestiaryPage.draw(g, font, view.bestiary(), lx, rx + pageW - 6, top, bottom, hotspot, links());
+            case HERBARIUM -> herbarium.draw(g, font, view.specimens(), lx, rx + pageW - 6, top, bottom, hotspot, links());
+            case LAPIDARY -> lapidary.draw(g, font, view.specimens(), lx, rx + pageW - 6, top, bottom, hotspot, links());
             case SOUND, SIGHT, VIDEO, PACKS, KEYS, CHAT, COMFORT, EXTRAS, GAME -> settings.draw(c, spread);
             case ADDED_NATURE, ADDED_WORLD -> LedgerPages.draw(spread, c);
-            case TREE -> advancementsPage.draw(c);
+            case TREE -> advancementsPage().draw(c);
             case LAST_PAGE -> LastPageSpread.draw(c);
         }
         g.disableScissor();
@@ -367,18 +427,22 @@ public final class LedgerScreen extends Screen {
         if (under != null && under.click != null && under.y >= top && under.y + under.h <= bottom + 2) {   // the page's, not the book's
             g.fill(under.x, under.y + under.h - 1, under.x + under.w, under.y + under.h, 0x553A2A1A);
         }
-        book.drawOver(g, waiting(Spread.DRAFT), mouseX, mouseY, this::hot, () -> turnTo(Spread.DRAFT, null), () -> turn(-1), () -> turn(1));
+        book.drawOver(g, waiting(Spread.DRAFT), mouseX, mouseY, hotspot, () -> turnTo(Spread.DRAFT, null), () -> turn(-1), () -> turn(1));
         under = under(overX, overY);
         return under == null ? null : under.tip;
     }
 
     /** What else of the Ledger a nature page leads to. */
     private BestiaryPage.Links links() {
-        return new BestiaryPage.Links(view.library(), view.skills().stream().map(LedgerView.SkillPage::skill).toList(),
-                id -> send(Ledger.Action.READ_BOOK, id), this::toSkill);
+        if (natureLinks == null) natureLinks = new BestiaryPage.Links(view.library(), view.skills().stream().map(LedgerView.SkillPage::skill).toList(),
+                readBook, skillLink);
+        return natureLinks;
     }
 
-    private Hotspot under(int x, int y) { return hotspots.stream().filter(h -> h.in(x, y)).findFirst().orElse(null); }
+    private Hotspot under(int x, int y) {
+        for (Hotspot spot : hotspots) if (spot.in(x, y)) return spot;
+        return null;
+    }
 
     // ---- Chapters and pages ----------------------------------------------------------------------------------
 
@@ -496,14 +560,14 @@ public final class LedgerScreen extends Screen {
             case BESTIARY -> bestiaryPage.search;
             case HERBARIUM -> herbarium.search;
             case LAPIDARY -> lapidary.search;
-            case PLACES -> placesPage.search;
-            case FISHING -> fishGallery.search;
-            case LIBRARY -> libraryPage.search;
+            case PLACES -> placesPage().search;
+            case FISHING -> fishGallery().search;
+            case LIBRARY -> libraryPage().search;
             case CATALOGUE -> CataloguePage.search();
-            case BREWS -> brewsPage.search;
-            case PROCESSES -> processesPage.search;
-            case RESEARCH -> researchSpread.search;
-            case HISTORY -> historySpread.search;
+            case BREWS -> brewsPage().search;
+            case PROCESSES -> processesPage().search;
+            case RESEARCH -> researchSpread().search;
+            case HISTORY -> historySpread().search;
             case MULTIBLOCKS -> multiblocks.activeSearch();
             case WORKS -> worksPage.search;
             case HOME -> HomePage.SEARCH;
@@ -569,7 +633,7 @@ public final class LedgerScreen extends Screen {
                 && multiblocks.viewport().move(mouseX / k, mouseY / k, button)) return true;
         return settings.mouseDragged(mouseX / k, mouseY / k, dragX / k, dragY / k)
                 || LedgerPages.dragged(spread, mouseX / k, mouseY / k, dragX / k, dragY / k)
-                || spread == Spread.TREE && advancementsPage.dragged(mouseX / k, mouseY / k, dragX / k, dragY / k)
+                || spread == Spread.TREE && advancementsPage().dragged(mouseX / k, mouseY / k, dragX / k, dragY / k)
                 || super.mouseDragged(mouseX, mouseY, button, dragX, dragY);
     }
 

@@ -39,10 +39,36 @@ public final class SketchFrame {
     private static @Nullable ShaderInstance shader;
     private static @Nullable RenderTarget canvas;
 
+    private static int active;
+
     private SketchFrame() {}
+
+    /** Exclusive transfer. A cinematic never writes a target still being drawn or sampled. */
+    public static @Nullable TextureTarget takeIdle(int width, int height) {
+        if (active != 0 || !(canvas instanceof TextureTarget target) || target.width != width || target.height != height)
+            return null;
+        canvas = null;
+        return target;
+    }
+
+    public static boolean restoreIdle(TextureTarget target) {
+        if (canvas != null || !target.useDepth) return false;
+        canvas = target;
+        return true;
+    }
+
+    private static void disconnected(net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent.LoggingOut event) {
+        if (!RenderSystem.isOnRenderThread() || active != 0) return;
+        if (canvas != null) {
+            canvas.destroyBuffers();
+            canvas = null;
+            Minecraft.getInstance().getMainRenderTarget().bindWrite(false);
+        }
+    }
 
     public static void init(IEventBus modBus) {
         modBus.addListener(SketchFrame::registerShaders);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(SketchFrame::disconnected);
     }
 
     static void registerShaders(RegisterShadersEvent e) {
@@ -79,18 +105,23 @@ public final class SketchFrame {
             return;
         }
         Window window = mc.getWindow();
-        RenderTarget target = canvas(window.getWidth(), window.getHeight());
-        g.flush();
-        target.setClearColor(0f, 0f, 0f, 0f);
-        target.clear(Minecraft.ON_OSX);
-        target.bindWrite(true);
+        active++;
         try {
-            scene.accept(g);
+            RenderTarget target = canvas(window.getWidth(), window.getHeight());
             g.flush();
+            target.setClearColor(0f, 0f, 0f, 0f);
+            target.clear(Minecraft.ON_OSX);
+            target.bindWrite(true);
+            try {
+                scene.accept(g);
+                g.flush();
+            } finally {
+                mc.getMainRenderTarget().bindWrite(true);
+            }
+            blit(g, sketch, target, window, x, y, w, h, ink, pen, wash);
         } finally {
-            mc.getMainRenderTarget().bindWrite(true);
+            active--;
         }
-        blit(g, sketch, target, window, x, y, w, h, ink, pen, wash);
     }
 
     private static RenderTarget canvas(int width, int height) {

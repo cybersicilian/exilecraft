@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.scene.client;
 
+import com.cybersicilian.exile_core.ui.client.SketchFrame;
 import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.pipeline.TextureTarget;
 import com.mojang.blaze3d.platform.GlStateManager;
@@ -19,13 +20,14 @@ public final class FreezeFrame {
     @Nullable
     private static TextureTarget still;
     private static boolean held;
+    private static final boolean SHARE = Boolean.getBoolean("exilecraft.optimize.shareTargets");
 
     private FreezeFrame() {}
 
     /** Holds the world's image this frame if {@code hold}, else lets it go. */
     public static void hold(GuiGraphics g, boolean hold) {
         if (!hold) {
-            held = false;
+            release();
             return;
         }
         RenderTarget main = Minecraft.getInstance().getMainRenderTarget();
@@ -35,8 +37,9 @@ public final class FreezeFrame {
             copy(still, main);
         } else {
             // A new hold, or the window changed size under one: take the frame now on screen.
+            if (still == null && SHARE) still = SketchFrame.takeIdle(main.width, main.height);
             if (still == null) still = new TextureTarget(main.width, main.height, false, Minecraft.ON_OSX);
-            else if (!fits) still.resize(main.width, main.height, Minecraft.ON_OSX);
+            else if (still.width != main.width || still.height != main.height) still.resize(main.width, main.height, Minecraft.ON_OSX);
             copy(main, still);
             held = true;
         }
@@ -44,7 +47,19 @@ public final class FreezeFrame {
     }
 
     /** Lets any hold go: the next {@link #hold} takes a fresh frame. */
-    public static void release() { held = false; }
+    public static void release() {
+        held = false;
+        // A sketch during the hold needed its own canvas. Keep both warm in that case.
+        if (SHARE && still != null && SketchFrame.restoreIdle(still)) still = null;
+    }
+
+    static void disconnected() {
+        held = false;
+        if (still == null || !com.mojang.blaze3d.systems.RenderSystem.isOnRenderThread()) return;
+        still.destroyBuffers();
+        still = null;
+        Minecraft.getInstance().getMainRenderTarget().bindWrite(false);
+    }
 
     private static void copy(RenderTarget from, RenderTarget to) {
         GlStateManager._glBindFramebuffer(GL30.GL_READ_FRAMEBUFFER, from.frameBufferId);

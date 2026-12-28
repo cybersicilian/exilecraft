@@ -33,6 +33,7 @@ import org.jetbrains.annotations.Nullable;
  */
 final class HiddenWhileSwinging extends BakedModelWrapper<BakedModel> {
     static final ModelProperty<Boolean> HIDDEN = new ModelProperty<>();
+    private static final ModelData HIDDEN_ONLY = ModelData.EMPTY.derive().with(HIDDEN, true).build();
 
     private HiddenWhileSwinging(BakedModel original) {
         super(original);
@@ -41,7 +42,8 @@ final class HiddenWhileSwinging extends BakedModelWrapper<BakedModel> {
     @Override
     public ModelData getModelData(BlockAndTintGetter level, BlockPos pos, BlockState state, ModelData data) {
         ModelData base = super.getModelData(level, pos, state, data);
-        return Swings.hides(pos, state) ? base.derive().with(HIDDEN, true).build() : base;
+        if (!Swings.hides(pos, state)) return base;
+        return base == ModelData.EMPTY ? HIDDEN_ONLY : base.derive().with(HIDDEN, true).build();
     }
 
     @Override

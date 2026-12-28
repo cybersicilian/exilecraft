@@ -33,7 +33,11 @@ public final class Catalogue {
         public String mod() {
             if (mod == null) {
                 String ns = thing.id().getNamespace();
-                mod = Search.plain(ns + " " + modName(ns));
+                mod = MOD_WORDS.get(ns);
+                if (mod == null) {
+                    mod = Search.plain(ns + " " + modName(ns));
+                    MOD_WORDS.putIfAbsent(ns, mod);
+                }
             }
             return mod;
         }
@@ -65,8 +69,12 @@ public final class Catalogue {
 
     private Catalogue() {}
 
+    private static final java.util.concurrent.ConcurrentMap<String, String> MOD_WORDS =
+            new java.util.concurrent.ConcurrentHashMap<>();
+
     /** A disconnect invalidates the source even when the next server reuses the same library (or none). */
     static void releaseSources() {
+        MOD_WORDS.clear();
         from = null;
         everything = null;
         rawItems = rawEffects = null;

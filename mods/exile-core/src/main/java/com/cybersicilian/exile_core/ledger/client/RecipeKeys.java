@@ -52,6 +52,7 @@ public final class RecipeKeys {
         });
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> {
             Known.forget();
+            LedgerClient.disconnected();
             CataloguePage.disconnected();
             RecipesPage.disconnected();
             SlotDimmer.disconnected();

@@ -30,30 +30,40 @@ final class AdvancementRecipes {
     }
 
     private final List<Example> examples = new ArrayList<>();
-    private Map<ResourceLocation, List<ResourceLocation>> targets;
+    // Render-thread only. Keep one immutable index per active pack set, including across book reopens.
+    private static Map<ResourceLocation, List<ResourceLocation>> targets;
+    private static int generation;
+    private int seen = -1;
+
+    static void clear() {
+        targets = null;
+        generation++;
+    }
+
     private ResourceLocation step;
     private int edition = -1, cursor, index;
     @Nullable private RecipeView pending;
 
     private static Map<ResourceLocation, List<ResourceLocation>> load() {
         Map<ResourceLocation, List<ResourceLocation>> out = new HashMap<>();
-        Minecraft.getInstance().getResourceManager().getResource(FILE).ifPresent(resource -> {
-            try (Reader in = resource.openAsReader()) {
-                JsonParser.parseReader(in).getAsJsonObject().entrySet().forEach(entry -> {
-                    List<ResourceLocation> ids = new ArrayList<>();
-                    entry.getValue().getAsJsonArray().forEach(id -> ids.add(ResourceLocation.parse(id.getAsString())));
-                    out.put(ResourceLocation.parse(entry.getKey()), ids);
-                });
-            } catch (Exception ex) {
-                LogUtils.getLogger().warn("Can't read {}", FILE, ex);
+        var resource = Minecraft.getInstance().getResourceManager().getResource(FILE).orElse(null);
+        if (resource == null) return Map.of();
+        try (Reader in = resource.openAsReader()) {
+            for (var entry : JsonParser.parseReader(in).getAsJsonObject().entrySet()) {
+                List<ResourceLocation> ids = new ArrayList<>();
+                for (var id : entry.getValue().getAsJsonArray()) ids.add(ResourceLocation.parse(id.getAsString()));
+                out.put(ResourceLocation.parse(entry.getKey()), List.copyOf(ids));
             }
-        });
-        return out;
+        } catch (Exception ex) {
+            LogUtils.getLogger().warn("Can't read {}", FILE, ex);
+        }
+        return Map.copyOf(out);
     }
 
     /** Spend at most one RecipeView slice per frame, even on a route with many alternatives. */
     private void read(ResourceLocation id) {
-        if (!id.equals(step) || edition != RecipeBook.edition()) {
+        if (seen != generation || !id.equals(step) || edition != RecipeBook.edition()) {
+            seen = generation;
             step = id;
             edition = RecipeBook.edition();
             cursor = index = 0;
@@ -63,10 +73,10 @@ final class AdvancementRecipes {
         if (targets == null) targets = load();
         List<ResourceLocation> ids = targets.getOrDefault(id, List.of());
         while (pending == null && cursor < ids.size()) {
-            BuiltInRegistries.ITEM.getOptional(ids.get(cursor++)).ifPresent(item -> {
-                var stack = item.getDefaultInstance();
-                if (!stack.isEmpty()) pending = RecipeView.guide(ItemThing.of(stack));
-            });
+            var item = BuiltInRegistries.ITEM.getOptional(ids.get(cursor++)).orElse(null);
+            if (item == null) continue;
+            var stack = item.getDefaultInstance();
+            if (!stack.isEmpty()) pending = RecipeView.guide(ItemThing.of(stack));
         }
         if (pending == null) return;
         pending.read();

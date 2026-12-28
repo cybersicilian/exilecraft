@@ -39,11 +39,14 @@ final class RoomSketch {
 
     private RoomSketch() {}
 
+    static void clearFailures() { UNDRAWN.clear(); }
+
     /** Draws the room inside the box; false when there is no sketch of it or no room for one. */
     static boolean draw(LedgerCtx c, LedgerView.Home h, int index, int x, int y, int w, int height) {
         RoomCutaway cut = h.rooms().get(index).room().cutaway();
         if (cut.cells().length == 0 || height < LEAST) return false;
-        View v = View.of(cut, HomeLevels.of(h), HomePlan.shown(HomeLevels.of(h), index), x, y, w, height);
+        HomeLevels levels = HomeLevels.of(h);
+        View v = View.of(cut, levels, HomePlan.shown(levels, index), x, y, w, height);
         if (v == null) return false;
         PlateInk.draw(c.g(), x, y, w, height, (g, at) -> {
             at.scissor(g, x, y, w, height);
@@ -65,15 +68,22 @@ final class RoomSketch {
                 low = low == Integer.MIN_VALUE ? under : Math.min(low, under);
             }
             View v = new View(cut, -45 + 90 * turn, low, high, 1, 0, 0);
+            double a = Math.toRadians(v.angle), t = Math.toRadians(TILT);
+            double sin = Math.sin(a), cos = Math.cos(a), tiltSin = Math.sin(t), tiltCos = Math.cos(t);
+            int corner = RoomCutaway.corner(sin < 0 ? 1 : -1, cos > 0 ? 1 : -1);
             float x0 = Float.MAX_VALUE, y0 = Float.MAX_VALUE, x1 = -Float.MAX_VALUE, y1 = -Float.MAX_VALUE;
             for (int i = 0; i < cut.cells().length; i++) {
-                if (!v.seen(i)) continue;
+                if (!v.seen(i, corner)) continue;
+                int bx = v.bx(i), by = v.by(i), bz = v.bz(i);
                 for (int k = 0; k < 8; k++) {
-                    float[] p = v.project(v.bx(i) + (k & 1), v.by(i) + (k >> 1 & 1), v.bz(i) + (k >> 2));
-                    x0 = Math.min(x0, p[0]);
-                    x1 = Math.max(x1, p[0]);
-                    y0 = Math.min(y0, p[1]);
-                    y1 = Math.max(y1, p[1]);
+                    int dx = bx + (k & 1), dy = by + (k >> 1 & 1), dz = bz + (k >> 2);
+                    double near = dz * cos - dx * sin;
+                    float px = (float) (dx * cos + dz * sin);
+                    float py = (float) -(dy * tiltCos - near * tiltSin);
+                    x0 = Math.min(x0, px);
+                    x1 = Math.max(x1, px);
+                    y0 = Math.min(y0, py);
+                    y1 = Math.max(y1, py);
                 }
             }
             if (x1 <= x0 || y1 <= y0) return null;
@@ -87,17 +97,9 @@ final class RoomSketch {
 
         private int bz(int i) { return cut.cells()[i] & 0xFF; }
 
-        private boolean seen(int i) {
+        private boolean seen(int i, int corner) {
             int y = cut.y() + by(i);
-            double a = Math.toRadians(angle);
-            return y >= low && y < high && (cut.hidden()[i] & RoomCutaway.corner(Math.sin(a) < 0 ? 1 : -1, Math.cos(a) > 0 ? 1 : -1)) == 0;
-        }
-
-        /** Where a point falls, y down, at one unit to a block. */
-        private float[] project(float x, float y, float z) {
-            double a = Math.toRadians(angle), t = Math.toRadians(TILT);
-            double near = z * Math.cos(a) - x * Math.sin(a);
-            return new float[] {(float) (x * Math.cos(a) + z * Math.sin(a)), (float) -(y * Math.cos(t) - near * Math.sin(t))};
+            return y >= low && y < high && (cut.hidden()[i] & corner) == 0;
         }
 
         void draw(GuiGraphics g, PlateInk.Page at) {
@@ -109,8 +111,10 @@ final class RoomSketch {
             pose.mulPose(Axis.XP.rotationDegrees(TILT));
             pose.mulPose(Axis.YP.rotationDegrees(angle));
             Lighting.setupFor3DItems();
+            double a = Math.toRadians(angle);
+            int corner = RoomCutaway.corner(Math.sin(a) < 0 ? 1 : -1, Math.cos(a) > 0 ? 1 : -1);
             for (int i = 0; i < cut.cells().length; i++) {
-                if (!seen(i)) continue;
+                if (!seen(i, corner)) continue;
                 pose.pushPose();
                 pose.translate(bx(i), by(i), bz(i));
                 block(cut.palette().get(Math.min(cut.cells()[i] >>> 24, cut.palette().size() - 1)), pose, g.bufferSource());
