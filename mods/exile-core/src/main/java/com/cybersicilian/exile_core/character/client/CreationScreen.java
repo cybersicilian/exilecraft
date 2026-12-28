@@ -362,7 +362,7 @@ final class CreationScreen extends Screen implements CoversWorld {
                 lines.add(SheetPanel.headStart(b));
                 lines.add(Component.translatable("exile_core.creation.kit", b.kit()));
                 lines.add(SheetPanel.boon(b));
-                lines.add(Component.translatable("exile_core.creation.flaw", b.flawText()));
+                lines.add(Component.translatable("exile_core.creation.flaw", draft.flawText(b)));
             });
             case "origin" -> draft.view.origins().stream().filter(o -> o.id().equals(id)).findFirst().ifPresent(o -> {
                 head(lines, o.name(), o.text(), TIP_GOLD);
@@ -385,7 +385,7 @@ final class CreationScreen extends Screen implements CoversWorld {
                 lines.add(Component.translatable("exile_core.creation.tag_text").withStyle(st -> st.withColor(TIP_FADED)));
             });
             default -> draft.flaw(id).ifPresentOrElse(l -> trait(l, false, lines), () -> {
-                if (draft.background != null && draft.background.flaw().equals(id)) lines.add(Component.literal(draft.background.flawText()));
+                if (draft.background != null && draft.classFlaw(draft.background).equals(id)) lines.add(Component.literal(draft.background.flawText()));
             });
         }
     }
@@ -394,7 +394,8 @@ final class CreationScreen extends Screen implements CoversWorld {
     private void trait(Line l, boolean boon, List<Component> lines) {
         String closed = draft.closed(boon, l.id());
         Component note = "background".equals(closed) ? why(closed)
-                : Component.translatable(boon ? "exile_core.creation.boon_cost" : "exile_core.creation.flaw_gain");
+                : Component.translatable((boon ? "exile_core.creation.boon_cost" : "exile_core.creation.flaw_gain")
+                        + (draft.view.traits().value(l.id()) == 2 ? "_two" : ""));
         lines.add(Component.literal(l.name()).withStyle(st -> st.withColor(boon ? TIP_GOLD : TIP_RED))
                 .append(Component.literal("  ").append(note.copy().withStyle(st -> st.withColor(TIP_FADED)))));
         lines.add(Component.literal(l.text()));

@@ -28,7 +28,7 @@
     {
       "id": "weatherwise",
       "name": "Weatherwise",
-      "text": "Feel a storm coming a day ahead."
+      "text": "Sense storms a day ahead. Crouch to avoid blowing sand and blizzard chill."
     },
     {
       "id": "sure_footed",
@@ -108,7 +108,7 @@
     {
       "id": "flint_fingers",
       "name": "Flint Fingers",
-      "text": "Sneak and use an empty hand to light campfires and candles."
+      "text": "Crouch empty-handed to light campfires and candles. Punch a monster this way to set it alight every 8 seconds."
     },
     {
       "id": "grudge",

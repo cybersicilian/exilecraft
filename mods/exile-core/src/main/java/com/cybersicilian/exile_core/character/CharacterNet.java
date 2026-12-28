@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.character;
 
+import com.cybersicilian.exile.rules.character.TraitRules;
 import com.cybersicilian.exile.rules.Background;
 import com.cybersicilian.exile.rules.Feats;
 import com.cybersicilian.exile.rules.Skill;
@@ -89,7 +90,7 @@ public final class CharacterNet {
      */
     public record CreationView(boolean first, List<SpeciesLine> species, List<BackgroundLine> backgrounds, List<Line> feats,
                                List<Line> flaws, int maxBoons, int maxFlaws, List<HomeLine> homes,
-                               List<OriginLine> origins, List<DialogueTags.Tag> tags) implements CustomPacketPayload {
+                               List<OriginLine> origins, List<DialogueTags.Tag> tags, TraitRules traits) implements CustomPacketPayload {
         public static final Type<CreationView> TYPE = payloadType("creation_view");
         public static final StreamCodec<FriendlyByteBuf, CreationView> CODEC = StreamCodec.of((b, v) -> {
             b.writeBoolean(v.first);
@@ -112,6 +113,8 @@ public final class CharacterNet {
             });
             list(b, v.origins, (o, l) -> strings(o, l.id, l.name, l.text, l.headStart, l.keepsake));
             list(b, v.tags, CharacterNet::writeTag);
+            b.writeMap(v.traits.points(), FriendlyByteBuf::writeUtf, FriendlyByteBuf::writeVarInt);
+            b.writeMap(v.traits.substitutes(), FriendlyByteBuf::writeUtf, (o, id) -> o.writeUtf(id));
         }, b -> new CreationView(b.readBoolean(),
                 list(b, i -> new SpeciesLine(s(i), s(i), s(i), s(i), s(i), s(i), s(i), s(i), i.readVarInt(), i.readFloat(),
                         list(i, CharacterNet::s), list(i, CharacterNet::s), list(i, CharacterNet::s))),
@@ -121,7 +124,9 @@ public final class CharacterNet {
                 b.readVarInt(), b.readVarInt(),
                 list(b, CharacterNet::home),
                 list(b, i -> new OriginLine(s(i), s(i), s(i), s(i), s(i))),
-                list(b, CharacterNet::readTag)));
+                list(b, CharacterNet::readTag),
+                new TraitRules(b.readMap(CharacterNet::s, FriendlyByteBuf::readVarInt),
+                        b.readMap(CharacterNet::s, CharacterNet::s))));
 
         @Override
         public Type<? extends CustomPacketPayload> type() { return TYPE; }
@@ -297,7 +302,7 @@ public final class CharacterNet {
                         (msg, ctx) -> ctx.enqueueWork(() -> com.cybersicilian.exile_core.character.client.CharacterClient.open(msg)));
                 r.playToClient(Slots.TYPE, Slots.CODEC,
                         (msg, ctx) -> ctx.enqueueWork(() -> com.cybersicilian.exile_core.character.client.DoorSlots.remember(msg.roster())));
-                r.playToClient(CreationView.TYPE, CreationView.CODEC,
+                e.registrar("2").playToClient(CreationView.TYPE, CreationView.CODEC,
                         (msg, ctx) -> ctx.enqueueWork(() -> com.cybersicilian.exile_core.character.client.CharacterClient.open(msg)));
                 r.playToClient(RegisterView.TYPE, RegisterView.CODEC,
                         (msg, ctx) -> ctx.enqueueWork(() -> com.cybersicilian.exile_core.character.client.CharacterClient.open(msg)));
@@ -311,7 +316,7 @@ public final class CharacterNet {
                 r.playToClient(Slots.TYPE, Slots.CODEC, (msg, ctx) -> {});
                 r.playToClient(Faces.TYPE, Faces.CODEC, (msg, ctx) -> {});
                 r.playToClient(Rules.TYPE, Rules.CODEC, (msg, ctx) -> {});
-                r.playToClient(CreationView.TYPE, CreationView.CODEC, (msg, ctx) -> {});
+                e.registrar("2").playToClient(CreationView.TYPE, CreationView.CODEC, (msg, ctx) -> {});
                 r.playToClient(RegisterView.TYPE, RegisterView.CODEC, (msg, ctx) -> {});
             }
             r.configurationToServer(Arrival.TYPE, Arrival.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
@@ -388,7 +393,7 @@ public final class CharacterNet {
         for (Origin o : CharacterTable.origins().values()) origins.add(new OriginLine(o.id(), o.name(), o.text(),
                 skills(o.headStart()), o.keepsakeText()));
         ToClient.send(p, new CreationView(first, species, backgrounds, feats, flaws, Creation.MAX_BOONS, Creation.MAX_FLAWS,
-                Homes.lines(p), origins, List.copyOf(CharacterTable.dialogueTags().all().values())));
+                Homes.lines(p), origins, List.copyOf(CharacterTable.dialogueTags().all().values()), CharacterTable.traits()));
     }
 
     private static Line trait(String id, String name, String text) {

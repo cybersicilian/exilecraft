@@ -181,13 +181,16 @@ public final class BoonVerbs {
     /** Motes only this player sees, a few blocks of the way to its bed. */
     private static void pointHome(ServerPlayer p) {
         BlockPos bed = Houses.bed(p, p.level().dimension());
-        if (bed == null) return;
-        Vec3 from = p.position().add(0, 0.8, 0), way = Vec3.atCenterOf(bed).subtract(from);
+        if (bed != null) pointTo(p, bed, ParticleTypes.END_ROD);
+    }
+
+    static void pointTo(ServerPlayer p, BlockPos target, net.minecraft.core.particles.SimpleParticleType particle) {
+        Vec3 from = p.position().add(0, 0.8, 0), way = Vec3.atCenterOf(target).subtract(from);
         if (way.length() < 2) return;
         Vec3 step = way.normalize();
         for (int i = 2; i <= 12; i++) {
             Vec3 at = from.add(step.scale(i * 0.5));
-            p.serverLevel().sendParticles(p, ParticleTypes.END_ROD, true, at.x, at.y, at.z, 1, 0, 0, 0, 0);
+            p.serverLevel().sendParticles(p, particle, true, at.x, at.y, at.z, 1, 0, 0, 0, 0);
         }
     }
 
@@ -303,6 +306,13 @@ public final class BoonVerbs {
             StrikeVerbs.spend(boxer, BAREHANDED, STAGGER_EVERY);
             struck.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, STAGGER_TICKS, 2));
             struck.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, STAGGER_TICKS, 0));
+        }
+        if (src.getDirectEntity() instanceof ServerPlayer p && src.is(DamageTypes.PLAYER_ATTACK) && p.isCrouching()
+                && p.getMainHandItem().isEmpty() && has(p, FLINT_FINGERS) && struck instanceof Enemy
+                && !struck.fireImmune() && !struck.isInWaterRainOrBubble() && StrikeVerbs.ready(p, FLINT_FINGERS)) {
+            StrikeVerbs.spend(p, FLINT_FINGERS, 20 * 8);
+            struck.igniteForSeconds(3);
+            Cue.burst(p.serverLevel(), struck.position(), SoundEvents.FLINTANDSTEEL_USE, 0.7f, 1f, ParticleTypes.FLAME, 5);
         }
         if (src.getDirectEntity() instanceof ServerPlayer p && p != struck && p.isOnFire() && has(p, FIRE_BLOODED)) struck.igniteForSeconds(FIRE_SECONDS);
     }

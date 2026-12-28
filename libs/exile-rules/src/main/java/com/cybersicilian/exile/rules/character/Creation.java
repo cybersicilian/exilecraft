@@ -13,8 +13,8 @@ import java.util.Set;
 
 /**
  * Character creation's rules (docs/characters.md). A character picks a species, a background and up to
- * {@link #MAX_BOONS} boons, which are feats from the feats table taken at once. Boons cost a trait point each; points
- * come from the species ({@link Effects#traitPoints}, a Human's one) and from flaws, one each, up to
+ * {@link #MAX_BOONS} boons, which are feats from the feats table taken at once. Prices are independent of slots. Points
+ * come from the species ({@link Effects#traitPoints}, a Human's one) and from flaws, up to
  * {@link #MAX_FLAWS}. A flaw must act in play, on that species too ({@link Flaw#pickable(String)}); neither a boon nor a
  * flaw can be the background's own.
  */
@@ -29,13 +29,22 @@ public final class Creation {
      * Background page). With no origins loaded a sheet needs none.
      */
     public record Catalog(Map<String, Species> species, Map<String, Background> backgrounds, Set<String> feats,
-                          Map<String, Flaw> flaws, Map<String, Origin> origins) {
+                          Map<String, Flaw> flaws, Map<String, Origin> origins, TraitRules traits) {
         public Catalog {
             species = ordered(species);
             backgrounds = ordered(backgrounds);
             feats = Collections.unmodifiableSet(new LinkedHashSet<>(feats));
             flaws = ordered(flaws);
             origins = ordered(origins == null ? Map.of() : origins);
+        }
+
+        public Catalog(Map<String, Species> species, Map<String, Background> backgrounds, Set<String> feats,
+                       Map<String, Flaw> flaws, Map<String, Origin> origins) {
+            this(species, backgrounds, feats, flaws, origins, TraitRules.STANDARD);
+        }
+
+        public String classFlaw(Background background, String species) {
+            return traits.classFlaw(background.flaw(), id -> flaws.containsKey(id) && flaws.get(id).spares().contains(species));
         }
 
         public Catalog(Map<String, Species> species, Map<String, Background> backgrounds, Set<String> feats, Map<String, Flaw> flaws) {
@@ -48,19 +57,11 @@ public final class Creation {
         return Collections.unmodifiableMap(new LinkedHashMap<>(in));
     }
 
-    /** The trait points a sheet has: its species' plus one per flaw. */
-    public static int budget(Species species, int flaws) {
-        return (species == null ? 0 : species.effects().traitPoints()) + flaws;
-    }
-
-    /** With one point per pick, roll only the flaws needed for the available boon slots. */
-    public static int rolledFlaws(int innatePoints, int boonSlots, int flawSlots) {
-        return Math.min(flawSlots, Math.max(0, boonSlots - innatePoints));
-    }
-
     /** The points left after the sheet's boons; below zero when it spends too much. */
     public static int left(Sheet sheet, Catalog catalog) {
-        return budget(catalog.species().get(sheet.species()), sheet.flaws().size()) - sheet.boons().size();
+        Species species = catalog.species().get(sheet.species());
+        int innate = species == null ? 0 : species.effects().traitPoints();
+        return innate + catalog.traits().total(sheet.flaws()) - catalog.traits().total(sheet.boons());
     }
 
     /**
@@ -84,8 +85,9 @@ public final class Creation {
         if (!distinctAndKnown(sheet.boons(), catalog.feats()) || sheet.boons().contains(background.boon())) return Optional.of("boon");
         if (sheet.flaws().size() > MAX_FLAWS) return Optional.of("flaws");
         if (!distinctAndKnown(sheet.flaws(), catalog.flaws().keySet())) return Optional.of("flaw");
+        String classFlaw = catalog.classFlaw(background, species.id());
         for (String id : sheet.flaws()) {
-            if (!catalog.flaws().get(id).pickable(species.id()) || id.equals(background.flaw())) return Optional.of("flaw");
+            if (!catalog.flaws().get(id).pickable(species.id()) || id.equals(classFlaw)) return Optional.of("flaw");
         }
         if (left(sheet, catalog) < 0) return Optional.of("points");
         return Optional.empty();
@@ -93,10 +95,14 @@ public final class Creation {
 
     /** The flaws a character with this background may take as traits, in the table's order. */
     public static List<Flaw> pickableFlaws(Catalog catalog, String background) {
+        return pickableFlaws(catalog, background, "");
+    }
+
+    public static List<Flaw> pickableFlaws(Catalog catalog, String background, String species) {
         Background b = catalog.backgrounds().get(background);
+        String own = b == null ? "" : catalog.classFlaw(b, species);
         return catalog.flaws().values().stream()
-                .filter(Flaw::pickable)
-                .filter(f -> b == null || !f.id().equals(b.flaw()))
+                .filter(f -> f.pickable(species) && !f.id().equals(own))
                 .toList();
     }
 

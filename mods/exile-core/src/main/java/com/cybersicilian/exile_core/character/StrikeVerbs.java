@@ -10,6 +10,7 @@ import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.compat.resonance.ResonancePool;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
+import com.cybersicilian.exile_core.skills.Stance;
 import com.cybersicilian.exile_core.skills.SkillEffects;
 import java.util.HashMap;
 import java.util.Map;
@@ -23,6 +24,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
@@ -46,9 +48,10 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
 /** The species verbs of a fight: horns, coils, breath, drunk magic and how far off foes notice ({@link CharacterVerbs}). */
 final class StrikeVerbs {
+    static final String SHELL_GUARD = "shell_guard";
     static final float HORN_HARM = 3f;
     static final double HORN_PUSH = 0.8;
-    static final int HORN_EVERY = 20, COIL_EVERY = 80, COIL_TICKS = 30, COIL_HOLD = 6, BREATH_EVERY = 20 * 30;
+    static final int HORN_EVERY = 20 * 3, COIL_EVERY = 80, COIL_TICKS = 40, COIL_HOLD = 6, BREATH_EVERY = 20 * 30;
     /** Breath: a cone this long, this wide (the cosine at its edge), hurting and lighting what it reaches. */
     static final double BREATH_REACH = 6, BREATH_EDGE = 0.75;
     static final float BREATH_HARM = 4f, BREATH_BURN = 4f;
@@ -88,6 +91,17 @@ final class StrikeVerbs {
 
     @SubscribeEvent
     public void onLogout(PlayerEvent.PlayerLoggedOutEvent e) { READY.remove(e.getEntity().getUUID()); }
+
+    /** A timed duck catches one projectile on the shell. Ordinary hits still use the passive damage scale. */
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public void guard(LivingIncomingDamageEvent e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || e.getAmount() <= 0 || !Characters.has(p, SHELL_GUARD)
+                || !e.getSource().is(DamageTypeTags.IS_PROJECTILE) || e.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)
+                || !Stance.crouchedWithin(p, 10) || !ready(p, SHELL_GUARD)) return;
+        spend(p, SHELL_GUARD, 20 * 6);
+        e.setCanceled(true);
+        Cue.burst(p.serverLevel(), p.position().add(0, 1, 0), SoundEvents.SHIELD_BLOCK, 0.8f, 0.7f, ParticleTypes.CRIT, 8);
+    }
 
     /** After armour and the levers have had their say: half of what magic would do is drunk instead. */
     @SubscribeEvent(priority = EventPriority.LOW)
@@ -129,7 +143,7 @@ final class StrikeVerbs {
     @SubscribeEvent
     public void onSeen(LivingEvent.LivingVisibilityEvent e) {
         if (!(e.getEntity() instanceof Player p)) return;
-        if (Characters.has(p, UNNOTICED)) e.modifyVisibility(0.5);
+        if (Characters.has(p, UNNOTICED)) e.modifyVisibility(0.7);
         if (Characters.has(p, FlawVerbs.HEAVY_FOOTED)) e.modifyVisibility(FlawVerbs.HEAVY_SEEN);
         if (PeopleVerbs.lit(p)) e.modifyVisibility(PeopleVerbs.LIT_SEEN);
         if (Characters.has(p, BoonVerbs.STOCK_STILL) && CharacterVerbs.still(p)) e.modifyVisibility(BoonVerbs.STILL_SEEN);

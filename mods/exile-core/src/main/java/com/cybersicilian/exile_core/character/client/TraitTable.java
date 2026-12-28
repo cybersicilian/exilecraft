@@ -124,6 +124,13 @@ final class TraitTable {
             Icon icon = c.boon() ? Icon.boon(c.id()) : Icon.flaw(c.id());
             if (own) icon = icon.badged(Icon.background(draft.background.id()));
             icon.draw(g, c.x() + 1, cy + 1);
+            if (!own && draft.view.traits().value(c.id()) == 2) {
+                // A pair of pips on the lower edge marks two points without adding a slot.
+                int right = c.x() + CELL - 1, bottomEdge = cy + CELL - 1;
+                g.fill(right - 7, bottomEdge - 4, right, bottomEdge, PAPER);
+                g.fill(right - 6, bottomEdge - 3, right - 4, bottomEdge - 1, INK);
+                g.fill(right - 3, bottomEdge - 3, right - 1, bottomEdge - 1, INK);
+            }
             if (why != null && !own) g.fill(c.x() + 1, cy + 1, c.x() + CELL - 1, cy + CELL - 1, 0x99EADCB8);
         }
         g.disableScissor();
@@ -174,12 +181,12 @@ final class TraitTable {
      * them; then how many are left (or over).
      */
     static void purse(GuiGraphics g, Font font, Draft d, int x, int y) {
-        int budget = d.budget(), spent = d.boons.size(), n = coins(d);
+        int budget = d.budget(), spent = d.spent(), n = coins(d);
         for (int i = 0; i < n; i++) coin(g, x + i * COIN, y, i >= budget ? RED_INK : i < spent ? PAPER_EDGE : GOLD, i < spent && i < budget);
         g.drawString(font, purseText(d), x + n * COIN + 2, y, d.pointsLeft() < 0 ? RED_INK : INK, false);
     }
 
-    private static int coins(Draft d) { return Math.max(d.budget(), d.boons.size()); }
+    private static int coins(Draft d) { return Math.max(d.budget(), d.spent()); }
 
     private static Component purseText(Draft d) {
         int left = d.pointsLeft();

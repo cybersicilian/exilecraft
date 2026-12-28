@@ -51,9 +51,9 @@ final class PeopleVerbs {
     /** Scentfolk: thunder overhead slows and weakens, out from under a roof. */
     static final String THUNDER_SHY = "thunder_shy";
 
-    static final int DANCE_TICKS = 80, GORE_EVERY = 20 * 5, BLINK_EVERY = 20 * 30, IRON_AT = 15, DIAMOND_AT = 35;
+    static final int DANCE_TICKS = 20 * 6, GORE_EVERY = 20 * 8, BLINK_EVERY = 20 * 30, IRON_AT = 15, DIAMOND_AT = 35;
     static final double DANCE_RANGE = 6, BLINK_REACH = 10, LIT_SEEN = 2, LIT_ABOVE = 0.5, THROWN = 2, GORE_PUSH = 1.4;
-    static final float DANCE_HEALS = 1f, GORE_HARM = 5f, FINISH_UNDER = 0.2f;
+    static final float DANCE_HEALS = 1f, GORE_HARM = 4f, FINISH_UNDER = 0.15f;
 
     private static final Set<UUID> LIT = ConcurrentHashMap.newKeySet();
     /** A finishing blow is landing: what outlives it is not finished again by its own finish. */
@@ -88,7 +88,8 @@ final class PeopleVerbs {
 
     private static void dance(ServerPlayer p) {
         for (ServerPlayer near : p.serverLevel().players()) {
-            if (near.distanceTo(p) > DANCE_RANGE || !near.isAlive() || Characters.has(near, CharacterVerbs.UNMENDABLE)) continue;
+            if (near.distanceTo(p) > DANCE_RANGE || !near.isAlive() || ExileBody.unhurtTicks(near) < 20 * 5
+                    || Characters.has(near, CharacterVerbs.UNMENDABLE)) continue;
             if (ExileBody.knit(near, DANCE_HEALS) > 0) Cue.motes(p.serverLevel(), near.position().add(0, 1.6, 0), ParticleTypes.WAX_ON, 4, 0.3);
         }
     }

@@ -1,5 +1,5 @@
 {
-  "_doc": "Backgrounds, the creation sheet's classes (docs/characters.md): two skills at level 5 (none listed: drawn at random), a kit handed over at creation, one boon (exile/feats; none listed: two drawn at random) and one flaw (characters/flaws.json). Kept by hand. A kit is item stacks, components and all (kit.StarterKits); an item with no components comes as its maker makes it, of \"materials\" where they fit. Listed in the sheet's order, by group.",
+  "_doc": "Backgrounds, the creation sheet's classes (docs/characters.md): two skills at level 5 (none listed: drawn at random), a kit handed over at creation, one boon (exile/feats; none listed: two one-point boons drawn at random) and one flaw (characters/flaws.json). Kept by hand. A kit is item stacks, components and all (kit.StarterKits); an item with no components comes as its maker makes it, of \"materials\" where they fit. Listed in the sheet's order, by group.",
   "backgrounds": [
     {
       "id": "sellsword", "name": "Sellsword", "group": "warrior", "head_start": ["warrior", "sentinel"],
@@ -8,7 +8,7 @@
         {"id": "tconstruct:sword", "count": 1, "materials": ["tconstruct:flint"]},
         {"id": "exile_core:bandage", "count": 2}],
       "boon": "last_stand",
-      "flaw": "notorious", "flaw_text": "Notorious. Townsfolk start 20 points warier of you."
+      "flaw": "butterfingers", "flaw_text": "Butterfingers. A hit of 3 hearts or more knocks what you hold out of your hand, at most once every 10 seconds."
     },
     {
       "id": "woodsman", "name": "Woodsman", "group": "warrior", "head_start": ["logging", "archery"],
@@ -21,8 +21,9 @@
     },
     {
       "id": "gunhand", "name": "Gunhand", "group": "warrior", "head_start": ["gunnery", "gunsmithing"],
-      "kit_text": "a gun lock and gunpowder",
+      "kit_text": "a gun lock, gunpowder and a flint throwing knife",
       "kit": [
+        {"id": "exile_tinkers:throwing_knife", "count": 1, "materials": ["tconstruct:flint"]},
         {"id": "exile_tinkers:gun_lock", "count": 1},
         {"id": "minecraft:gunpowder", "count": 8}],
       "boon": "unshaken",
@@ -66,8 +67,9 @@
     },
     {
       "id": "chorister", "name": "Chorister", "group": "zealot", "head_start": ["performance", "warding"],
-      "kit_text": "a flute",
+      "kit_text": "a flute and two bandages",
       "kit": [
+        {"id": "exile_core:bandage", "count": 2},
         {"id": "immersive_melodies:flute", "count": 1}],
       "boon": "rally",
       "flaw": "soft_hands", "flaw_text": "Soft hands. A minute of digging or chopping blisters your hands. You work at half speed until they rest 20 seconds."
@@ -183,8 +185,9 @@
     },
     {
       "id": "cartographer", "name": "Cartographer", "group": "adventurer", "head_start": ["exploration", "agility"],
-      "kit_text": "a sketching kit and a compass",
+      "kit_text": "a sketching kit, a compass and eight torches",
       "kit": [
+        {"id": "minecraft:torch", "count": 8},
         {"id": "exile_core:sketching_kit", "count": 1},
         {"id": "minecraft:compass", "count": 1}],
       "boon": "wayfinder",
@@ -234,7 +237,7 @@
         {"id": "minecraft:brush", "count": 1},
         {"id": "minecraft:spyglass", "count": 1}],
       "boon": "diver",
-      "flaw": "butterfingers", "flaw_text": "Butterfingers. A hit of 3 hearts or more knocks what you hold out of your hand, at most once every 10 seconds."
+      "flaw": "notorious", "flaw_text": "Notorious. Townsfolk start 20 points warier of you."
     },
     {
       "id": "skin_changer", "name": "Skin-changer", "group": "adventurer", "head_start": ["disguise", "hunting"],
@@ -248,7 +251,7 @@
     {
       "id": "unremembered", "name": "Unremembered", "group": "adventurer", "head_start": [],
       "kit_text": "another background's, at random",
-      "flaw": "sickly", "flaw_text": "Sickly. Untreated wounds get infected twice as fast. Food poisoning lasts twice as long."
+      "flaw": "butterfingers", "flaw_text": "Butterfingers. A hit of 3 hearts or more knocks what you hold out of your hand, at most once every 10 seconds."
     },
     {
       "id": "caravan_guard", "name": "Caravan guard", "group": "adventurer", "head_start": ["caravaneering", "navigation"],
@@ -369,7 +372,7 @@
         {"id": "camping:sleeping_bag_brown", "count": 1},
         {"id": "exile_core:herb_tea", "count": 2}],
       "boon": "idle_mending",
-      "flaw": "soft_hands", "flaw_text": "Soft hands. A minute of digging or chopping blisters your hands. You work at half speed until they rest 20 seconds."
+      "flaw": "nearsighted", "flaw_text": "Nearsighted. You can't see past 48 blocks, except through a spyglass."
     },
     {
       "id": "ratcatcher", "name": "Ratcatcher", "group": "oddball", "head_start": ["pest_control", "trapfinding"],

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.ledger;
 
+import com.cybersicilian.exile_core.character.CharacterTable;
 import com.cybersicilian.exile.rules.Attribute;
 import com.cybersicilian.exile.rules.Background;
 import com.cybersicilian.exile.rules.CharacterLevel;
@@ -313,7 +314,7 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
                 bt.putString("name", b.name());
                 bt.putString("head", String.join(",", b.headStart().stream().map(Skill::id).toList()));
                 bt.putString("trait", b.kitText());
-                bt.putString("flaw", b.flawText());
+                bt.putString("flaw", CharacterTable.flawText(b, player.getData(Characters.DATA).species()));
                 bgs.add(bt);
             }
         }

@@ -23,6 +23,8 @@ public final class BackgroundPick {
         Progress progress = ExileXp.of(p).progress();
         List<Skill> pool = Arrays.stream(Skill.values()).filter(s -> !s.isSuper()).toList();
         if (!progress.chooseBackground(b, b.draw(pool, rng))) return false;
+        CharacterData d = p.getData(Characters.DATA);
+        d.classFlaw = CharacterTable.classFlaw(b, d.species());
         SkillTable.tree().open(progress);   // the superskills over its head start, which began there
         Background kit = b;
         if (b.draws()) {   // what an unremembered life left in its hands was some other one's
@@ -45,7 +47,7 @@ public final class BackgroundPick {
     private static void drawBoons(ServerPlayer p, RandomGenerator rng) {
         Progress progress = ExileXp.of(p).progress();
         List<String> pool = new ArrayList<>(SkillTable.feats().keySet());
-        pool.removeIf(progress::hasFeat);
+        pool.removeIf(id -> progress.hasFeat(id) || CharacterTable.traits().value(id) != 1);
         for (int i = 0; i < Background.RANDOM_BOONS && !pool.isEmpty(); i++) progress.takeBoon(pool.remove(rng.nextInt(pool.size())));
     }
 }

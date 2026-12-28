@@ -37,7 +37,7 @@ public record Trait(boolean gain, String name, String text, String icon, boolean
             if (f != null) all.add(of(false, f.name(), f.text(), "flaw/" + id));
         }
         if (bg != null) {
-            Flaw f = CharacterTable.flaws().get(bg.flaw());
+            Flaw f = CharacterTable.flaws().get(p.getData(Characters.DATA).classFlaw(bg));
             all.add(new Trait(false, f == null ? bg.flawText() : f.name(), f == null ? "" : f.text(),
                     f == null ? "" : "flaw/" + f.id(), progress.flawBoughtOff(),
                     progress.canBuyOffFlaw()));

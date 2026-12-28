@@ -105,6 +105,8 @@ public final class WeatherHazards {
         Storm s = Sky.whiteoutAt(level, at);
         boolean openSky = level.canSeeSky(at.above());
         Exposure.Hazard h = s == null ? Exposure.Hazard.NONE : Exposure.hazard(c, s.kind(), s.intensity(), openSky);
+        // A practiced traveller can wait out a whiteout, but must stay crouched to keep the shelter.
+        if (h != Exposure.Hazard.NONE && p.isCrouching() && forecasts(p)) h = Exposure.Hazard.NONE;
         FROST.put(p.getUUID(), h == Exposure.Hazard.CHILL ? (int) Math.min(Exposure.FULLY_FROZEN, Exposure.frostCap(c, s.intensity(), warm(p))
                 * com.cybersicilian.exile_core.resist.Resistances.lands(p, com.cybersicilian.exile.rules.resist.Resist.COLD)) : 0);
         if (h == Exposure.Hazard.SCOUR && level.getGameTime() % c.scourTicks() < 20) scour(p, c);

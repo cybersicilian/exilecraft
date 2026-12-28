@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.skills;
 
+import com.cybersicilian.exile_core.character.Characters;
+import com.cybersicilian.exile_core.character.CharacterTable;
 import com.cybersicilian.exile.rules.Background;
 import com.cybersicilian.exile.rules.Draft;
 import com.cybersicilian.exile.rules.Perks;
@@ -112,8 +114,10 @@ public final class SkillCommands {
     }
 
     static int listBackgrounds(CommandContext<CommandSourceStack> c) {
+        ServerPlayer viewer = c.getSource().getPlayer();
+        String species = viewer == null ? "" : viewer.getData(Characters.DATA).species();
         for (Background b : SkillTable.backgrounds().values()) {
-            say(c, "exile_core.cmd.background", b.id(), b.name(), CharacterNet.headStart(b), b.kitText(), b.flawText());
+            say(c, "exile_core.cmd.background", b.id(), b.name(), CharacterNet.headStart(b), b.kitText(), CharacterTable.flawText(b, species));
         }
         return 1;
     }

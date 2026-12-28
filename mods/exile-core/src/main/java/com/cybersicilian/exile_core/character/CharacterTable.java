@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.character;
 
+import com.cybersicilian.exile.rules.character.TraitRules;
 import com.cybersicilian.exile.rules.Background;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.body.Sickness;
@@ -54,7 +55,8 @@ public final class CharacterTable extends SimpleJsonResourceReloadListener {
     private volatile DialogueTags dialogueTags = DialogueTags.NONE;
     /** The origins (the sheet's Background page) as loaded, in the table's order; their skills are resolved when asked. */
     private volatile Map<String, JsonObject> origins = Map.of();
-    /** The trait group of each boon and flaw by id, in the order the groups and their traits are shown. */
+    private volatile TraitRules traits = TraitRules.STANDARD;
+    private volatile Map<String, String> legacyFlaws = Map.of();
     private volatile Map<String, String> traitGroups = Map.of();
 
     private CharacterTable() { super(new Gson(), "exile/characters"); }
@@ -111,9 +113,23 @@ public final class CharacterTable extends SimpleJsonResourceReloadListener {
         return species().keySet().stream().findFirst().orElse("human");
     }
 
+    public static TraitRules traits() { return INSTANCE.traits; }
+
+    /** Older characters have no stored class flaw. Preserve the original price, including after a buyoff. */
+    static String legacyFlaw(Background b) { return INSTANCE.legacyFlaws.getOrDefault(b.id(), b.flaw()); }
+
+    public static String classFlaw(Background b, String species) {
+        return traits().classFlaw(b.flaw(), id -> flaws().containsKey(id) && flaws().get(id).spares().contains(species));
+    }
+
+    public static String flawText(Background b, String species) {
+        Flaw f = flaws().get(classFlaw(b, species));
+        return f == null ? b.flawText() : f.name() + ". " + f.text();
+    }
+
     /** Everything creation chooses from, as loaded now. */
     public static Creation.Catalog catalog() {
-        return new Creation.Catalog(species(), SkillTable.backgrounds(), SkillTable.feats().keySet(), flaws(), origins());
+        return new Creation.Catalog(species(), SkillTable.backgrounds(), SkillTable.feats().keySet(), flaws(), origins(), traits());
     }
 
     @Override
@@ -123,6 +139,8 @@ public final class CharacterTable extends SimpleJsonResourceReloadListener {
         Map<String, Effects> ft = new HashMap<>();
         Map<String, Map<String, Garment>> cl = new HashMap<>();
         Map<String, DialogueTags.Tag> tg = new LinkedHashMap<>();
+        Map<String, Integer> prices = new HashMap<>();
+        Map<String, String> substitutes = new HashMap<>(), legacy = new HashMap<>();
         Map<String, String> gr = new LinkedHashMap<>();
         Map<String, JsonObject> or = new LinkedHashMap<>();
         files.entrySet().stream()
@@ -145,6 +163,12 @@ public final class CharacterTable extends SimpleJsonResourceReloadListener {
                                 .forEach(f -> ft.put(f.getKey(), effects(f.getValue().getAsJsonObject())));
                         if (root.has("clothes")) root.getAsJsonObject("clothes").entrySet()
                                 .forEach(b -> cl.put(b.getKey(), garments(b.getValue().getAsJsonObject())));
+                        if (root.has("trait_points")) root.getAsJsonObject("trait_points").entrySet()
+                                .forEach(v -> prices.put(v.getKey(), v.getValue().getAsBigDecimal().intValueExact()));
+                        if (root.has("class_substitutes")) root.getAsJsonObject("class_substitutes").entrySet()
+                                .forEach(v -> substitutes.put(v.getKey(), v.getValue().getAsString()));
+                        if (root.has("legacy_class_flaws")) root.getAsJsonObject("legacy_class_flaws").entrySet()
+                                .forEach(v -> legacy.put(v.getKey(), v.getValue().getAsString()));
                         if (root.has("trait_groups")) for (JsonElement j : root.getAsJsonArray("trait_groups")) {
                             JsonObject o = j.getAsJsonObject();
                             for (String kind : List.of("boons", "flaws")) for (String id : strings(o, kind)) gr.put(id, str(o, "id"));
@@ -161,6 +185,8 @@ public final class CharacterTable extends SimpleJsonResourceReloadListener {
                         ExileCore.LOGGER.error("Bad character table {}: {}", e.getKey(), ex.getMessage());
                     }
                 });
+        traits = new TraitRules(prices, substitutes);
+        legacyFlaws = Map.copyOf(legacy);
         species = java.util.Collections.unmodifiableMap(sp);
         flaws = java.util.Collections.unmodifiableMap(fl);
         feats = Map.copyOf(ft);

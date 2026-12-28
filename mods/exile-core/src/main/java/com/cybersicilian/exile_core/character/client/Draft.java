@@ -2,7 +2,7 @@ package com.cybersicilian.exile_core.character.client;
 
 import com.cybersicilian.exile.rules.Naming;
 import com.cybersicilian.exile.rules.character.Appearance;
-import com.cybersicilian.exile.rules.character.Creation;
+import com.cybersicilian.exile.rules.character.TraitRules;
 import com.cybersicilian.exile.rules.character.DialogueTags;
 import com.cybersicilian.exile.rules.character.Garment;
 import com.cybersicilian.exile.rules.character.Sheet;
@@ -81,7 +81,7 @@ final class Draft {
 
     Draft(CharacterNet.LookView view) {
         this(new CharacterNet.CreationView(false, List.of(new SpeciesLine(view.species(), "", "", "", "", "", "", "", 0,
-                view.scale(), List.of(), List.of(), List.of())), List.of(), List.of(), List.of(), 0, 0, List.of(), List.of(), List.of()));
+                view.scale(), List.of(), List.of(), List.of())), List.of(), List.of(), List.of(), 0, 0, List.of(), List.of(), List.of(), TraitRules.STANDARD));
         look = view.look();
     }
 
@@ -97,6 +97,7 @@ final class Draft {
         }
         species = view.species().stream().filter(s -> s.id().equals(id)).findFirst().orElse(species);
         if (species != null) flaws.removeAll(species.spared());
+        flaws.remove(classFlaw(background));
         for (String slot : kit().form(speciesId()).bare()) shed.put(slot, whole.pick(slot));
         look = kit().become(whole, from, speciesId(), rng);
         renameIfRolled();
@@ -113,9 +114,18 @@ final class Draft {
         return homes().stream().filter(h -> h.key().equals(home)).findFirst();
     }
 
+    String classFlaw(BackgroundLine b) {
+        if (b == null) return "";
+        return view.traits().classFlaw(b.flaw(), id -> species != null && species.spared().contains(id));
+    }
+
+    String flawText(BackgroundLine b) {
+        return flaw(classFlaw(b)).map(f -> f.name() + ". " + f.text()).orElse(b.flawText());
+    }
+
     void background(String id) {
         background = view.backgrounds().stream().filter(b -> b.id().equals(id)).findFirst().orElse(background);
-        flaws.remove(background.flaw());
+        flaws.remove(classFlaw(background));
         boons.remove(background.boon());
         redress();
     }
@@ -234,11 +244,10 @@ final class Draft {
         List<Line> boonPool = new ArrayList<>(view.feats());
         boonPool.removeIf(f -> background != null && f.id().equals(background.boon()));
         Collections.shuffle(boonPool, rng);
-        int slots = Math.min(view.maxBoons(), boonPool.size());
-        int flawCount = Creation.rolledFlaws(budget(), slots, Math.min(view.maxFlaws(), flawPool.size()));
-        for (int i = 0; i < flawCount; i++) flaws.add(flawPool.get(i).id());
-        int boonCount = Math.min(slots, Math.max(0, budget()));
-        for (int i = 0; i < boonCount; i++) boons.add(boonPool.get(i).id());
+        TraitRules.Roll roll = view.traits().roll(budget(), boonPool.stream().map(Line::id).toList(), view.maxBoons(),
+                flawPool.stream().map(Line::id).toList(), view.maxFlaws());
+        boons.addAll(roll.boons());
+        flaws.addAll(roll.flaws());
         look = kit().roll(speciesId(), rng);
         dressed = false;
         redress();
@@ -247,11 +256,13 @@ final class Draft {
         home = offered.isEmpty() ? "" : offered.get(rng.nextInt(offered.size())).key();
     }
 
-    /** Trait points: the species' plus one per flaw. */
-    int budget() { return (species == null ? 0 : species.points()) + flaws.size(); }
+    /** Trait points: the species' plus the value of each selected flaw. */
+    int budget() { return (species == null ? 0 : species.points()) + view.traits().total(flaws); }
+
+    int spent() { return view.traits().total(boons); }
 
     /** Trait points left after the boons. */
-    int pointsLeft() { return budget() - boons.size(); }
+    int pointsLeft() { return budget() - spent(); }
 
     /**
      * Why a boon or flaw can't be taken now, as a lang key suffix ({@code exile_core.creation.why.}): "background" when
@@ -259,7 +270,7 @@ final class Draft {
      * it can, or is taken.
      */
     String closed(boolean boon, String id) {
-        if (background != null && id.equals(boon ? background.boon() : background.flaw())) return "background";
+        if (background != null && id.equals(boon ? background.boon() : classFlaw(background))) return "background";
         if (!boon && species != null && species.spared().contains(id)) return "spared";
         Set<String> set = boon ? boons : flaws;
         return !set.contains(id) && set.size() >= (boon ? view.maxBoons() : view.maxFlaws()) ? "full" : null;
@@ -273,7 +284,7 @@ final class Draft {
 
     /** Whether a flaw is neither the background's own nor one the species is spared. */
     private boolean open(String flaw) {
-        return (background == null || !background.flaw().equals(flaw)) && (species == null || !species.spared().contains(flaw));
+        return (background == null || !classFlaw(background).equals(flaw)) && (species == null || !species.spared().contains(flaw));
     }
 
     /** What stops the sheet now, as a lang key suffix, or null when it can be woken. */
@@ -308,7 +319,8 @@ final class Draft {
     Map<String, DialogueTags.Given> tags() {
         List<String> withBoons = new ArrayList<>(boons), withFlaws = new ArrayList<>(flaws);
         if (background != null && !background.boon().isEmpty()) withBoons.add(background.boon());
-        if (background != null && !background.flaw().isEmpty()) withFlaws.add(background.flaw());
+        String price = classFlaw(background);
+        if (!price.isEmpty()) withFlaws.add(price);
         return tagTable.given(new DialogueTags.Who(speciesId(), background == null ? "" : background.id(),
                 background == null ? "" : background.group(), origin == null ? "" : origin.id(), withBoons, withFlaws));
     }
@@ -327,7 +339,7 @@ final class Draft {
             case GROUP, BACKGROUND -> background == null ? id : background.name();
             case ORIGIN -> origin == null ? id : origin.name();
             case BOON -> feat(id).map(Line::name).orElse(id);
-            case FLAW -> flaw(id).map(Line::name).orElse(background != null && background.flaw().equals(id)
+            case FLAW -> flaw(id).map(Line::name).orElse(background != null && classFlaw(background).equals(id)
                     ? background.flawText().split("\\.")[0] : id);
         };
     }

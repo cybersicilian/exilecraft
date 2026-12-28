@@ -264,14 +264,16 @@ public final class CharacterVerbs {
         if (d.turnings >= TURN_AT.length || progress.characterLevel() < TURN_AT[d.turnings]) return;
         boolean flawToo = TURN_FLAW[d.turnings++];
         List<String> boons = new ArrayList<>();
-        for (Feats.Feat f : SkillTable.feats().values()) if (!progress.hasFeat(f.id())) boons.add(f.id());
+        for (Feats.Feat f : SkillTable.feats().values()) {
+            if (!progress.hasFeat(f.id()) && CharacterTable.traits().value(f.id()) == 1) boons.add(f.id());
+        }
         if (!boons.isEmpty()) progress.takeBoon(boons.get(p.getRandom().nextInt(boons.size())));
         if (flawToo) {
             List<String> flaws = new ArrayList<>();
             String own = SkillTable.backgrounds().containsKey(progress.background())
-                    ? SkillTable.backgrounds().get(progress.background()).flaw() : "";
+                    ? d.classFlaw(SkillTable.backgrounds().get(progress.background())) : "";
             for (Flaw f : CharacterTable.flaws().values()) {
-                if (f.pickable(d.species) && !d.flaws.contains(f.id()) && !f.id().equals(own)) flaws.add(f.id());
+                if (f.pickable(d.species) && CharacterTable.traits().value(f.id()) == 1 && !d.flaws.contains(f.id()) && !f.id().equals(own)) flaws.add(f.id());
             }
             if (!flaws.isEmpty()) d.flaws.add(flaws.get(p.getRandom().nextInt(flaws.size())));
         }

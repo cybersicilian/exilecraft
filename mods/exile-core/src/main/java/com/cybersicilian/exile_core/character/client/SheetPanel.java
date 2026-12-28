@@ -224,9 +224,10 @@ final class SheetPanel {
         }
         taken(out, font, true);
         caption(out, font, "flaws");
-        if (b != null && !b.flaw().isEmpty()) {
-            named(out, font, name(draft.flaw(b.flaw()), b.flawText().split("\\.")[0]), RED_INK,
-                    Icon.flaw(b.flaw()).badged(Icon.background(b.id())), "flaw:" + b.flaw(), null);
+        String flaw = draft.classFlaw(b);
+        if (!flaw.isEmpty()) {
+            named(out, font, name(draft.flaw(flaw), b.flawText().split("\\.")[0]), RED_INK,
+                    Icon.flaw(flaw).badged(Icon.background(b.id())), "flaw:" + flaw, null);
         }
         taken(out, font, false);
     }

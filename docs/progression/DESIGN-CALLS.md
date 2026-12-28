@@ -1,5 +1,13 @@
 # Design calls from the progression ledger
 
+## Species, classes and trait prices (2026-12-27, #3749)
+
+Ian approved higher prices for stronger traits, especially the extra inventory row. This supersedes the
+single-price rule below. Keep two optional slots on each side. Each choice occupies one, regardless of price.
+The class pair funds itself, including when a species needs a substitute. Protect earlier saves and leave
+level-up drafts unchanged. Give slow travellers some speed back, temper repeat control and faction combat,
+and make the weaker starting kits useful on day one. See [character rules](../characters.md#boons-and-flaws).
+
 ## Creation traits (2026-12-27)
 
 Keep one point per choice. Roll boons against the species allowance first. A fighter can open with Quick Draw

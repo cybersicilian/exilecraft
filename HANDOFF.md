@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 22:39 MST, by codex-mcp-client: Nightly .8 guide aliases and lazy Frontier overlays in both profiles (#3709). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 22:39 MST, by codex-mcp-client: Rebalanced species and classes, weighted traits independently of slots and added active uses for six boons, Testudi and Skritchi (#3749). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,7 +64,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-**2026-12-27 · [Creation balance](docs/characters.md#boons-and-flaws) · [#3749](https://github.com/cybersicilian/exilecraft/issues/3749)** · Five boons and six flaws adjusted, one point each. Adami rolls spend their free point first. 82 tests passed, 1,763 species/class samples accepted, catalog and standalone javac passed. Awaiting paired playtest.
+**2026-12-27 · [Creation balance](docs/characters.md#boons-and-flaws) · [#3749](https://github.com/cybersicilian/exilecraft/issues/3749)** · One slot per trait. Packrat, Last Stand and Idle Mending cost two. Species actions, kits and class flaws updated. 84 tests, 17,630 rolls across all 1,763 pairs, codec, save probes and standalone javac passed. Playtest creation view v2 with matching builds.
 
 **2026-12-27 · Nightly .8 [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · [Both profiles](docs/memory-budget.md) share archive, model, animation, registry, tint and Punchy savings. [Cold geometry](docs/mesh-memory.md) saved ~70 MiB unopened. [Frame loops](docs/memory-budget.md#shared-frame-loops) reuse AmbientSounds directions, CelesTech sky keys and EntityCulling rule order. Standard keeps full textures. Compact halves offline particle atlas area. [Guide layers and lazy damage overlays](docs/memory-budget.md#guide-layers-and-damage-overlays-in-8) passed offline. Next build needs exile-earlywindow, exile-core and exile-frontier. Compare to .7 including first use, F3+T, pack overrides, shaders, smoke, Ichor and NeoVitae residency.
 
@@ -369,11 +369,11 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-27 22:39 MST** · codex-mcp-client · `h-9e9d0c` — Rebalanced species and classes, weighted traits independently of slots and added active uses for six boons, Testudi and Skritchi (#3749). **Next:** Check timing and usefulness on the next paired client and server with creation view v2 (#3749).
 - **2026-12-27 22:39 MST** · codex-mcp-client · `h-72a569` — Nightly .8 guide aliases and lazy Frontier overlays in both profiles (#3709). **Next:** Test F3+T, pack overrides and shaders with rebuilt Core and Frontier.
 - **2026-12-27 22:31 MST** · codex-mcp-client · `h-b14f0c` — Shared .8 frame loops for both profiles under #3709. **Next:** Compare alive-player frame times on both profiles.
 - **2026-12-27 22:29 MST** · codex-mcp-client · `h-8ceec4` — Both .8 profiles pack unused meshes and defer unmapped Punchy geo reads (#3709). **Next:** h-a94831 can use all three controls.
 - **2026-12-27 22:26 MST** · codex-mcp-client · `h-9228df` — Balanced five creation boons and six flaws. **Next:** Verify against the next authorized paired build, including the Gnawling Ratcatcher infection timer and timing of cooldowns (#3749). **Issues:** opened #3749.
-- **2026-12-27 22:19 MST** · codex-mcp-client · `h-36c793` — Verified two .7 Compact connections (#3709). **Next:** Measure safe, focused play.
 <!-- /composite:deltas -->
 
 Earlier 27 December entries are in [the dated archive](docs/handoff/deltas-2026-12-27.md). Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.character;
 
+import com.cybersicilian.exile.rules.Background;
 import com.cybersicilian.exile.rules.Naming;
 import com.cybersicilian.exile.rules.character.Appearance;
 import com.cybersicilian.exile_core.net.ToClient;
@@ -39,6 +40,10 @@ public final class CharacterData implements INBTSerializable<CompoundTag> {
     String species = "";
     /** The origin picked on the sheet's Background page; "" for a character made before it. */
     String origin = "";
+    /** The actual class price at selection. Older saves use their original class table. */
+    String classFlaw = "";
+    public String classFlaw(Background b) { return classFlaw.isEmpty() ? CharacterTable.legacyFlaw(b) : classFlaw; }
+
     final List<String> flaws = new ArrayList<>();
     /** Made: creation finished (or the character predates creation). Until then the body waits in the pod. */
     boolean created;
@@ -81,6 +86,7 @@ public final class CharacterData implements INBTSerializable<CompoundTag> {
         t.putString("name", name);
         t.putString("species", species);
         if (!origin.isEmpty()) t.putString("origin", origin);
+        if (!classFlaw.isEmpty()) t.putString("class_flaw", classFlaw);
         ListTag fl = new ListTag();
         for (String f : flaws) fl.add(StringTag.valueOf(f));
         t.put("flaws", fl);
@@ -100,6 +106,7 @@ public final class CharacterData implements INBTSerializable<CompoundTag> {
         name = Naming.clean(t.getString("name")).orElse("");
         species = t.getString("species");
         origin = t.getString("origin");
+        classFlaw = t.getString("class_flaw");
         flaws.clear();
         for (Tag f : t.getList("flaws", Tag.TAG_STRING)) flaws.add(f.getAsString());
         created = t.getBoolean("created");

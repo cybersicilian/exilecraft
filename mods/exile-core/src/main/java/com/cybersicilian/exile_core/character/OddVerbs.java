@@ -25,6 +25,8 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.TamableAnimal;
+import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
@@ -71,7 +73,7 @@ public final class OddVerbs {
 
     /** How much warmer a silver tongue starts townsfolk, the Notorious flaw's figure the other way. */
     static final int SILVER = FlawVerbs.NOTORIETY;
-    static final int QUICK_EVERY = 20 * 6, IDLE_SECONDS = 10, MARK_TICKS = 20 * 60, PUFF_TICKS = 40, PUFF_EVERY = 20 * 3;
+    static final int QUICK_EVERY = 20 * 6, IDLE_SECONDS = 10, MARK_TICKS = 20 * 60, PUFF_TICKS = 40, PUFF_EVERY = 20 * 8;
     static final double MARK_RANGE = 48, PUFF_REACH = 4, DEAD_WATCH = 24;
     /** A biome's base temperature above which a Floekin overheats: deserts, savannas and badlands. */
     static final float HOT = 1.0f;
@@ -161,6 +163,11 @@ public final class OddVerbs {
         if (p != null && p != struck && struck.isAlive() && !(struck instanceof Player) && has(p, MARKED)) {
             MARKS.put(p.getUUID(), new Mark(struck.getUUID(), p.level().getGameTime() + MARK_TICKS));
         }
+        if (p != null && src.is(DamageTypes.PLAYER_ATTACK) && struck instanceof Mob foe && foe instanceof Enemy && foe.isAlive()
+                && has(p, VERMIN_KIN) && p.isCrouching() && StrikeVerbs.ready(p, VERMIN_KIN)
+                && !foe.getType().is(VERMIN) && !foe.getType().is(Tags.EntityTypes.BOSSES) && !foe.isAlliedTo(p)) {
+            callVermin(p, foe);
+        }
         if (struck instanceof ServerPlayer victim && has(victim, SPORE_PUFF) && src.getDirectEntity() instanceof LivingEntity striker
                 && src.getEntity() == striker && striker != victim && striker.distanceTo(victim) <= PUFF_REACH
                 && StrikeVerbs.ready(victim, SPORE_PUFF)) {
@@ -171,6 +178,21 @@ public final class OddVerbs {
             Cue.burst(victim.serverLevel(), victim.position().add(0, 1, 0), SoundEvents.PUFFER_FISH_BLOW_OUT, 0.8f, 0.8f,
                     ParticleTypes.SPORE_BLOSSOM_AIR, 30);
         }
+    }
+
+    /** Only idle wild kin join a fight. No spawning, stealing another target or ordering a player's pets. */
+    private static void callVermin(ServerPlayer p, Mob foe) {
+        int called = 0;
+        for (Mob m : p.serverLevel().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(12),
+                m -> m.isAlive() && m.getType().is(VERMIN) && m.getTarget() == null && m.distanceToSqr(p) <= 144)) {
+            if (m instanceof TamableAnimal pet && pet.isTame() || !m.canAttack(foe) || m.isAlliedTo(foe)
+                    || m.getLastHurtByMob() == p || !m.hasLineOfSight(foe)) continue;
+            m.setTarget(foe);
+            if (m.getTarget() != foe) continue;
+            Cue.motes(p.serverLevel(), m.position().add(0, m.getBbHeight(), 0), ParticleTypes.ANGRY_VILLAGER, 2, 0.2);
+            if (++called == 3) break;
+        }
+        if (called > 0) StrikeVerbs.spend(p, VERMIN_KIN, 20 * 15);
     }
 
     @SubscribeEvent

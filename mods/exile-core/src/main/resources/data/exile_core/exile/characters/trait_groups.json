@@ -1,5 +1,14 @@
 {
-  "_doc": "The groups the creation sheet's Traits page sorts boons and flaws into (docs/characters.md § Boons and flaws), in the order it shows them; each group's boons and flaws in their order. Every boon and every pickable flaw is in exactly one group (tools/skills/check_traits.py). A group's name is the lang line exile_core.creation.trait_group.<id>.",
+  "_doc": "The groups the creation sheet's Traits page sorts boons and flaws into (docs/characters.md § Boons and flaws), in the order it shows them; each group's boons and flaws in their order. Every boon and every pickable flaw is in exactly one group (tools/skills/check_traits.py). Unpriced traits are worth 1. Class substitutes apply only when the species is spared. Legacy flaws preserve pre-pricing saves. A group's name is the lang line exile_core.creation.trait_group.<id>.",
+  "trait_points": {"packrat": 2, "last_stand": 2, "idle_mending": 2, "nearsighted": 2, "butterfingers": 2},
+  "class_substitutes": {
+    "burn_scarred": "weak_lungs", "glass_bones": "jumpy", "sickly": "thin_blooded",
+    "picky_eater": "soft_hands", "heavy_footed": "notorious", "old_wound": "weak_lungs",
+    "butterfingers": "nearsighted", "vertigo": "afraid_of_the_dark"
+  },
+  "legacy_class_flaws": {
+    "sellsword": "notorious", "layabout": "soft_hands", "relic_hunter": "butterfingers", "unremembered": "sickly"
+  },
   "trait_groups": [
     {"id": "body", "boons": ["iron_stomach", "thick_skin", "unshaken", "resonant_body", "fire_blooded", "hard_headed", "ward_of_faith", "stingproof", "dreamless", "second_stomach", "bone_cracker", "chewer", "frost_beard"],
      "flaws": ["burn_scarred", "weak_lungs", "thin_blooded", "glass_bones", "sickly", "old_wound"]},

@@ -22,11 +22,11 @@
       "id": "wrought", "name": "Automari", "culture": "artificer",
       "text": "Minds in bodies of brass and rivets.",
       "verb": "Riveted", "verb_text": "You never get lung, pressure or wound sickness.",
-      "price": "Heavy in water", "price_text": "You swim slowly and can hardly rise.",
+      "price": "Heavy in water", "price_text": "You swim 40% slower.",
       "recommended": ["garrison_artificer", "field_engineer", "gunhand", "smith_s_apprentice"],
       "effects": {
         "sickness": {"lung_sickness": 0, "pressure_sickness": 0, "infection": 0},
-        "attributes": [{"attribute": "neoforge:swim_speed", "amount": -0.6, "operation": "add_multiplied_total"}]}
+        "attributes": [{"attribute": "neoforge:swim_speed", "amount": -0.4, "operation": "add_multiplied_total"}]}
     },
     {
       "id": "mosskin", "name": "Sylvani", "culture": "settler",
@@ -110,7 +110,7 @@
     {
       "id": "kobold", "name": "Kobold", "culture": "settler", "kin": "exile_legends:kobolds",
       "text": "A runaway from the Kobold Warrens.",
-      "verb": "Kin of the Warrens", "verb_text": "Kobolds leave you be unless struck, their delvers like you, and your gifts count double. Foes notice you from half as far.",
+      "verb": "Kin of the Warrens", "verb_text": "Kobolds leave you be unless struck, their delvers like you, and your gifts count double. Foes must come 30% closer to notice you.",
       "price": "Sneak-thief's name", "price_text": "Townsfolk start uneasy with you.",
       "regard": {"townsfolk": -20},
       "recommended": ["footpad", "sellsword", "hexshot", "jeweller", "potholer", "burglar", "ratcatcher"],
@@ -119,7 +119,7 @@
     {
       "id": "umvuthana", "name": "Umvuthana", "culture": "settler", "kin": "exile_legends:umvuthana",
       "text": "One of the masked sun-grove tribes.",
-      "verb": "Kin of the Grove", "verb_text": "Umvuthana leave you be unless struck, their healers like you, and your gifts count double. Crouch still in daylight to heal yourself and everyone within 6 blocks.",
+      "verb": "Kin of the Grove", "verb_text": "Umvuthana leave you be unless struck, their healers like you, and your gifts count double. Crouch still in open daylight to heal players within 6 blocks every 6 seconds, after 5 seconds unhurt.",
       "price": "Masked stranger", "price_text": "Townsfolk start wary of you.",
       "regard": {"townsfolk": -30},
       "recommended": ["pit_fighter", "woodsman", "chorister", "ember_acolyte"],
@@ -128,7 +128,7 @@
     {
       "id": "piglin", "name": "Piglin", "culture": "settler", "kin": "exile_legends:cinder_host",
       "text": "A deserter or freed captive of the Cinder Host.",
-      "verb": "Kin of the Cinder Host", "verb_text": "The Host's brutes, blazes and wildfires leave you be unless struck. Sprint into a foe to gore and throw it, every 5 seconds.",
+      "verb": "Kin of the Cinder Host", "verb_text": "The Host's brutes, blazes and wildfires leave you be unless struck. Sprint into a foe to gore and throw it, every 8 seconds.",
       "price": "Cinder-marked", "price_text": "Townsfolk start wary of you, and are slow to warm.",
       "regard": {"townsfolk": -50},
       "recommended": ["sellsword", "pit_fighter", "ember_acolyte", "gunhand", "blood_oathed", "highwayman"],
@@ -146,7 +146,7 @@
     {
       "id": "illager", "name": "Illager", "culture": "hollowed", "kin": "exile_legends:hollowed",
       "text": "Born to the Hollowed, and left their camps.",
-      "verb": "Kin of the Hollowed", "verb_text": "Pillagers, vindicators and evokers leave you be unless struck, even in a raid. Your blows finish any foe left under a fifth of its health, but not bosses.",
+      "verb": "Kin of the Hollowed", "verb_text": "Pillagers, vindicators and evokers leave you be unless struck, even in a raid. Your blows finish any foe left at 15% health or less, but not bosses.",
       "price": "Raider's face", "price_text": "Townsfolk start hostile, and won't serve you until you win them over.",
       "regard": {"townsfolk": -60},
       "recommended": ["sellsword", "hexshot", "sexton", "footpad", "highwayman", "con_artist"],
@@ -172,17 +172,17 @@
       "id": "marshling", "name": "Ranari", "culture": "settler",
       "text": "Frog people of the reed flats.",
       "verb": "Leap", "verb_text": "Jump two blocks high and a long way, and land soft.",
-      "price": "Ungainly", "price_text": "You walk a fifth slower.",
+      "price": "Ungainly", "price_text": "You walk 10% slower.",
       "recommended": ["sellsword", "spellsword", "hexshot", "garrison_artificer", "fisher", "stuntman"],
       "effects": {"attributes": [
         {"attribute": "minecraft:generic.jump_strength", "amount": 0.2, "operation": "add_value"},
         {"attribute": "minecraft:generic.safe_fall_distance", "amount": 5, "operation": "add_value"},
-        {"attribute": "minecraft:generic.movement_speed", "amount": -0.2, "operation": "add_multiplied_base"}]}
+        {"attribute": "minecraft:generic.movement_speed", "amount": -0.1, "operation": "add_multiplied_base"}]}
     },
     {
       "id": "aurochs", "name": "Taurani", "culture": "settler",
       "text": "Horned hill people.",
-      "verb": "Horns", "verb_text": "Foes that strike you up close are knocked back and hurt.",
+      "verb": "Horns", "verb_text": "Foes that strike you up close are knocked back and hurt once every 3 seconds.",
       "price": "Crowned", "price_text": "No helm fits you.",
       "recommended": ["sellsword", "pit_fighter", "cloistered", "woodsman", "blood_oathed"],
       "effects": {"verbs": ["horns", "bare_head"]}
@@ -190,7 +190,7 @@
     {
       "id": "coilkin", "name": "Ssarith", "culture": "starwatch",
       "text": "People with a serpent's body from the waist down.",
-      "verb": "Coils", "verb_text": "Foes you strike up close are held for a moment.",
+      "verb": "Coils", "verb_text": "Foes you strike up close are held for 2 seconds, once every 4 seconds. Bosses break free.",
       "price": "Legless", "price_text": "No leggings or boots fit you.",
       "recommended": ["sellsword", "skin_changer", "hedge_chemist", "hedge_mage", "ember_acolyte"],
       "effects": {"verbs": ["coils", "bare_legs", "bare_feet"]}
@@ -257,8 +257,8 @@
     {
       "id": "fellborn", "name": "Infernari", "culture": "hollowed",
       "text": "People whose tainted blood turns as they grow.",
-      "verb": "Turning blood", "verb_text": "You gain a boon at character levels 10, 25 and 45.",
-      "price": "Tainted", "price_text": "You gain a flaw at levels 10 and 45.",
+      "verb": "Turning blood", "verb_text": "You gain a 1-point boon at character levels 10, 25 and 45.",
+      "price": "Tainted", "price_text": "You gain a 1-point flaw at levels 10 and 45.",
       "recommended": ["pit_fighter", "sellsword", "sexton", "hedge_mage", "ember_acolyte", "blood_oathed"],
       "effects": {"verbs": ["turning_blood"]}
     },
@@ -300,15 +300,15 @@
     {
       "id": "shellback", "name": "Testudi", "culture": "settler",
       "text": "Tortoise people, slow and armoured.",
-      "verb": "Shell", "verb_text": "Arrows, bolts and thrown things do you half harm.",
-      "price": "Plodding", "price_text": "You walk a fifth slower.",
+      "verb": "Shell", "verb_text": "Take half projectile damage. Crouch just before impact to block one shot completely every 6 seconds.",
+      "price": "Plodding", "price_text": "You walk 10% slower.",
       "recommended": ["layabout", "penitent", "caravan_guard", "cloistered", "homesteader"],
-      "effects": {"damage": {"#minecraft:is_projectile": 0.5}, "attributes": [{"attribute": "minecraft:generic.movement_speed", "amount": -0.2, "operation": "add_multiplied_base"}]}
+      "effects": {"verbs": ["shell_guard"], "damage": {"#minecraft:is_projectile": 0.5}, "attributes": [{"attribute": "minecraft:generic.movement_speed", "amount": -0.1, "operation": "add_multiplied_base"}]}
     },
     {
       "id": "sporeling", "name": "Myconi", "culture": "settler",
       "text": "Mushroom people of the damp woods.",
-      "verb": "Spore puff", "verb_text": "Foes that strike you up close are blinded and slowed for 2 seconds.",
+      "verb": "Spore puff", "verb_text": "Foes that strike you up close are blinded and slowed for 2 seconds, once every 8 seconds.",
       "price": "Dries out", "price_text": "Twenty minutes without water or rain leave you slow and weak until you are wet.",
       "recommended": ["beekeeper", "layabout", "hedge_chemist", "sexton", "homesteader"],
       "effects": {"verbs": ["spore_puff", "dries_out"]}
@@ -316,18 +316,21 @@
     {
       "id": "floekin", "name": "Pingari", "culture": "settler",
       "text": "Penguin people of the ice shelves.",
-      "verb": "Frost-fat", "verb_text": "Frost and powder snow never hurt you.",
+      "verb": "Frost-fat", "verb_text": "Frost and powder snow never hurt you. You swim 25% faster.",
       "price": "Overheats", "price_text": "In hot lands under open sky by day, you are slow and weak.",
       "recommended": ["smuggler", "fisher", "stuntman", "caravan_guard"],
-      "effects": {"verbs": ["overheats"], "damage": {"minecraft:freeze": 0}}
+      "effects": {"verbs": ["overheats"], "damage": {"minecraft:freeze": 0},
+        "attributes": [{"attribute": "neoforge:swim_speed", "amount": 0.25, "operation": "add_multiplied_base"}]}
     },
     {
       "id": "capran", "name": "Caprini", "culture": "settler",
       "text": "Goat people of the high crags.",
-      "verb": "Sure-hoofed", "verb_text": "You walk straight up one-block steps.",
+      "verb": "Sure-hoofed", "verb_text": "You walk straight up one-block steps and land safely from 6 blocks.",
       "price": "Bleater", "price_text": "Foes notice you from half again as far.",
       "recommended": ["stuntman", "caravan_guard", "woodsman", "potholer", "cartographer"],
-      "effects": {"verbs": ["heavy_footed"], "attributes": [{"attribute": "minecraft:generic.step_height", "amount": 0.5, "operation": "add_value"}]}
+      "effects": {"verbs": ["heavy_footed"], "attributes": [
+        {"attribute": "minecraft:generic.safe_fall_distance", "amount": 3, "operation": "add_value"},
+        {"attribute": "minecraft:generic.step_height", "amount": 0.5, "operation": "add_value"}]}
     },
     {
       "id": "ursan", "name": "Medvedi", "culture": "settler",
@@ -340,7 +343,7 @@
     {
       "id": "gnawling", "name": "Skritchi", "culture": "settler",
       "text": "Rat people of cellars and sewers.",
-      "verb": "Vermin-kin", "verb_text": "Silverfish, endermites, rats and cave spiders leave you be unless struck.",
+      "verb": "Vermin-kin", "verb_text": "Vermin leave you be unless struck. Crouch and hit a common monster to call up to 3 nearby vermin against it every 15 seconds.",
       "price": "Plague-bitten", "price_text": "Wounds get infected twice as fast.",
       "recommended": ["ratcatcher", "burglar", "smuggler", "potholer", "sexton"],
       "effects": {"verbs": ["vermin_kin"], "sickness": {"infection": 2}}

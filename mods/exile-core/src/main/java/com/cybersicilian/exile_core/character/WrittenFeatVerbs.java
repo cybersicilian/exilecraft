@@ -11,6 +11,8 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Predicate;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.protocol.game.ClientboundSoundPacket;
@@ -25,6 +27,8 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.animal.Chicken;
@@ -67,6 +71,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  * Frost Beard is a lever only (freezing does no harm, feats.json).
  */
 public final class WrittenFeatVerbs {
+    private static final String SKY_POS = "exile_core:sky_pos", SKY_DIM = "exile_core:sky_dim";
     static final String BONE_CRACKER = "bone_cracker", SECOND_STOMACH = "second_stomach", CHEWER = "chewer",
             DREAMLESS = "dreamless", HISS = "hiss", GROWL = "growl", CLUCK = "cluck", WATER_WITCH = "water_witch",
             GOLD_ITCH = "gold_itch", RUST_NOSE = "rust_nose", WEATHER_HAIR = "weather_hair", DEATH_WATCH = "death_watch",
@@ -94,7 +99,7 @@ public final class WrittenFeatVerbs {
 
     /** Per player: the last column dowsed, metal last marked and when, the crouch last read, the last dismount. */
     private static final class Feel {
-        long dowsed = Long.MIN_VALUE, metal = Long.MIN_VALUE, metalAt, skyFor = -1, dismounted = Long.MIN_VALUE;
+        long dowsed = Long.MIN_VALUE, metal = Long.MIN_VALUE, metalAt, skyFor = -1, bearingFor = -1, dismounted = Long.MIN_VALUE;
     }
 
     private static final Map<UUID, Feel> FEEL = new ConcurrentHashMap<>();
@@ -102,6 +107,8 @@ public final class WrittenFeatVerbs {
     private WrittenFeatVerbs() {}
 
     public static void init() {
+        CharacterVerbs.sight(WrittenFeatVerbs::moonHunters);
+        CharacterVerbs.sight(WrittenFeatVerbs::deathWatch);
         NeoForge.EVENT_BUS.addListener(WrittenFeatVerbs::onItemUse);
         NeoForge.EVENT_BUS.addListener(WrittenFeatVerbs::onTick);
         NeoForge.EVENT_BUS.addListener(WrittenFeatVerbs::onMount);
@@ -134,6 +141,7 @@ public final class WrittenFeatVerbs {
     private static void onTick(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p) || p.tickCount % 10 != 0) return;
         ServerLevel level = p.serverLevel();
+        if (has(p, WEATHER_HAIR)) weatherHair(p, level);
         if (p.isShiftKeyDown()) {
             if (has(p, HISS)) hiss(p);
             if (has(p, GROWL)) growl(p);
@@ -146,11 +154,10 @@ public final class WrittenFeatVerbs {
             }
         }
         if (has(p, WATER_WITCH)) waterWitch(p, level);
-        if (has(p, DEATH_WATCH)) deathWatch(p, level);
+        if (has(p, SUN_DIAL)) rememberSky(p, level);
         if (p.tickCount % 40 != 0) return;
         if (has(p, GOLD_ITCH)) metal(p, level, GOLD, SoundEvents.AMETHYST_BLOCK_CHIME);
         if (has(p, RUST_NOSE)) metal(p, level, IRON, SoundEvents.FOX_SNIFF);
-        if (has(p, WEATHER_HAIR)) weatherHair(p, level);
         if (p.tickCount % 100 == 0 && has(p, DREAMLESS)) p.resetStat(Stats.CUSTOM.get(Stats.TIME_SINCE_REST));
     }
 
@@ -206,6 +213,33 @@ public final class WrittenFeatVerbs {
         Cue.glance(p, Cue.hands(p), Cue.Gauge.TIME, share, new ItemStack(Items.CLOCK));
     }
 
+    /** Keep the last open-sky bearing on the sleeper, even across a logout or an overnight expedition. */
+    private static void rememberSky(ServerPlayer p, ServerLevel level) {
+        if (!level.dimensionType().hasSkyLight()) return;
+        CompoundTag tag = BoonVerbs.kept(p);
+        String dimension = level.dimension().location().toString();
+        if (level.canSeeSky(p.blockPosition().above())) {
+            tag.putString(SKY_DIM, dimension);
+            tag.putLong(SKY_POS, p.blockPosition().asLong());
+        } else if (p.isCrouching() && dimension.equals(tag.getString(SKY_DIM))) {
+            // Keep the bearing visible while the player turns to follow it, until they stand up.
+            long since = Stance.crouchStartedAt(p);
+            if (since < 0) return;
+            Feel f = feel(p);
+            if (p.getXRot() <= LOOK_UP) f.bearingFor = since;
+            if (f.bearingFor == since) BoonVerbs.pointTo(p, BlockPos.of(tag.getLong(SKY_POS)), ParticleTypes.WAX_ON);
+        }
+    }
+
+    /** Only the viewer sees the hunters. The full moon doubles the new moon's reach. */
+    private static List<Mob> moonHunters(ServerPlayer p) {
+        if (!has(p, MOON_CALF) || !p.level().dimensionType().hasSkyLight()
+                || LocalSky.dayAt(p.level(), p.blockPosition())) return List.of();
+        double reach = 8 + 8 * p.level().getMoonBrightness();
+        return p.serverLevel().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(reach),
+                m -> m.isAlive() && m.getTarget() == p && m.distanceToSqr(p) <= reach * reach);
+    }
+
     /** Water Witch: on a new column, water hidden a few blocks below is felt; open water is not. */
     private static void waterWitch(ServerPlayer p, ServerLevel level) {
         Feel f = feel(p);
@@ -243,24 +277,42 @@ public final class WrittenFeatVerbs {
         Cue.mark(p, best);
     }
 
-    /** Weather Hair: a charged creeper within reach is marked, with a crackle. */
+    /** A primed creeper gives a short escape window. Keep the long-range charged-creeper warning. */
     private static void weatherHair(ServerPlayer p, ServerLevel level) {
-        for (Creeper c : level.getEntitiesOfClass(Creeper.class, p.getBoundingBox().inflate(WEATHER_REACH), Creeper::isPowered)) {
+        boolean warn = p.tickCount % 40 == 0;
+        boolean ready = StrikeVerbs.ready(p, WEATHER_HAIR);
+        if (!warn && !ready) return;
+        int radius = warn ? WEATHER_REACH : 8;
+        Creeper charged = null;
+        for (Creeper c : level.getEntitiesOfClass(Creeper.class, p.getBoundingBox().inflate(radius), Creeper::isAlive)) {
+            if (ready && c.getSwellDir() > 0 && c.distanceToSqr(p) <= 64) {
+                StrikeVerbs.spend(p, WEATHER_HAIR, 20 * 15);
+                p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 1));
+                charged = c;
+                break;
+            }
+            if (warn && c.isPowered()) charged = c;
+        }
+        if (charged != null) {
             p.playNotifySound(SoundEvents.BEEHIVE_WORK, SoundSource.PLAYERS, 0.4f, 2.0f);
-            Cue.mark(p, c.blockPosition());
-            return;
+            Cue.mark(p, charged.blockPosition());
         }
     }
 
-    /** Death Watch: a tick heard from each creature near death within reach (four at most). */
-    private static void deathWatch(ServerPlayer p, ServerLevel level) {
-        int heard = 0;
-        for (LivingEntity x : level.getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(DEATH_REACH),
-                m -> m != p && m.isAlive() && m.getHealth() < m.getMaxHealth() * NEAR_DEATH)) {
+    /** Keep the directional heartbeat. Outline up to four injured creatures and allies, never reveal enemy players. */
+    private static List<LivingEntity> deathWatch(ServerPlayer p) {
+        if (!has(p, DEATH_WATCH)) return List.of();
+        List<LivingEntity> hurt = new java.util.ArrayList<>();
+        for (LivingEntity x : p.serverLevel().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(DEATH_REACH),
+                m -> m != p && m.isAlive() && (!(m instanceof ServerPlayer) || p.isAlliedTo(m))
+                        && m.getHealth() < m.getMaxHealth() * NEAR_DEATH
+                        && m.distanceToSqr(p) <= DEATH_REACH * DEATH_REACH)) {
             p.connection.send(new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.COMPARATOR_CLICK),
                     SoundSource.PLAYERS, x.getX(), x.getY() + 1, x.getZ(), 0.5f, 1.8f, p.getRandom().nextLong()));
-            if (++heard >= 4) return;
+            hurt.add(x);
+            if (hurt.size() >= 4) break;
         }
+        return hurt;
     }
 
     /** Dismount Roll: remember when the rider came off. */

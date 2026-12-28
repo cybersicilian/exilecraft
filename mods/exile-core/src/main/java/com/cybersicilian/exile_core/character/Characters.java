@@ -223,7 +223,10 @@ public final class Characters {
         if (p instanceof ServerPlayer sp) {
             Progress progress = ExileXp.of(sp).progress();
             Background bg = progress.background() == null ? null : SkillTable.backgrounds().get(progress.background());
-            if (bg != null && !progress.flawBoughtOff() && flaws.containsKey(bg.flaw())) parts.add(flaws.get(bg.flaw()).effects());
+            if (bg != null && !progress.flawBoughtOff()) {
+                Flaw price = flaws.get(d.classFlaw(bg));
+                if (price != null) parts.add(price.effects());
+            }
             for (String feat : progress.feats()) parts.add(CharacterTable.feat(feat));
             for (String feat : progress.boons()) parts.add(CharacterTable.feat(feat));
         }

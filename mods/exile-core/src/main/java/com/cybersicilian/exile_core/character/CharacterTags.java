@@ -49,7 +49,7 @@ public final class CharacterTags {
         Background bg = background(p);
         Progress progress = ExileXp.of(p).progress();
         List<String> flaws = new ArrayList<>(d.flaws());
-        if (bg != null && !progress.flawBoughtOff()) flaws.add(bg.flaw());
+        if (bg != null && !progress.flawBoughtOff()) flaws.add(d.classFlaw(bg));
         List<String> boons = new ArrayList<>(progress.boons());
         boons.addAll(progress.feats());
         return CharacterTable.dialogueTags().given(new DialogueTags.Who(d.species(), bg == null ? "" : bg.id(),

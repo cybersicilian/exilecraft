@@ -98,6 +98,30 @@ def trait_groups(need, feats, flaws):
     need(all(n == 1 for n in seen.values()), f"in two trait groups: {sorted(k for k, n in seen.items() if n > 1)}")
 
 
+def class_prices(need, species, backgrounds, feats, flaws):
+    """Classes pay for their own boons, including on bodies immune to their usual flaw."""
+    data = load("characters/trait_groups.json")
+    points = data.get("trait_points", {})
+    replacements = data.get("class_substitutes", {})
+    for key, price in points.items():
+        need(key in feats or key in flaws, f"unknown priced trait {key}")
+        need(type(price) is int and price in (1, 2), f"invalid price for {key}")
+    need(not (set(feats) & set(flaws)), "shared boon and flaw id")
+    for key, alt in replacements.items():
+        need(key in flaws and alt in flaws and points.get(key, 1) == points.get(alt, 1),
+             f"invalid substitute {key} -> {alt}")
+    for bid, old in data.get("legacy_class_flaws", {}).items():
+        need(bid in backgrounds and old in flaws, f"unknown legacy class or flaw {bid} -> {old}")
+    for bid, b in backgrounds.items():
+        cost = 2 if bid in DRAWS else points.get(b.get("boon"), 1)
+        for sid in species:
+            fid = b["flaw"]
+            if sid in flaws.get(fid, {}).get("spares", []):
+                fid = replacements.get(fid, fid)
+            need(fid in flaws and sid not in flaws[fid].get("spares", []), f"{sid}/{bid} skips {fid}")
+            need(points.get(fid, 1) == cost, f"{sid}/{bid} pays the wrong price for its boon")
+
+
 def main():
     wrong = []
 
@@ -157,6 +181,7 @@ def main():
             for k in keys:
                 need(not NOT_FOR_PLAYERS.search(e.get(k, "")), f"{kind} {eid}: a design note in {k}: {e.get(k)!r}")
 
+    class_prices(need, species, backgrounds, feats, flaws)
     trait_groups(need, feats, flaws)
     tags = dialogue_tags(need, species, backgrounds, feats, flaws, origins)
 
