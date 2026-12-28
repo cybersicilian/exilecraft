@@ -359,11 +359,9 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - Older decisions: [docs/handoff/decisions-archive.md](docs/handoff/decisions-archive.md).
 ## Deltas
 
-
 [28 December through 10:29 MST](docs/handoff/deltas-2026-12-28-am.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-28 10:56 MST** · codex-mcp-client · `h-e68131` — Read mod guides inside the Ledger with ordered chapters, an A–Z glossary and journal links (#3750). **Next:** #3750 paired .8 check J → Diary → Guides, locked chapters and read progress, recipe and Bestiary links, bookmark, long pages and reload.
 - **2026-12-28 10:44 MST** · codex-mcp-client · `h-e076e4` — Compact lookup experiments and offline checks (#3709). **Next:** Once #3750 clears stability hold, h-d65612 owns the single game and recorder.
 - **2026-12-28 10:39 MST** · codex-mcp-client · `h-8d3695` — Distinct beams and moving signs for the six star rites (#3712). **Next:** #3750 check preview, cancellation, indoor signs, both beams, damaged layer and reload in the paired client.
