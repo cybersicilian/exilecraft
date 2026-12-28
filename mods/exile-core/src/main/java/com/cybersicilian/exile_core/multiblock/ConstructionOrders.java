@@ -5,6 +5,10 @@ import com.cybersicilian.exile_core.net.ToClient;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 import net.minecraft.core.Direction;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.ItemStack;
+import com.cybersicilian.exile_core.progress.Acts;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
@@ -20,6 +24,20 @@ public final class ConstructionOrders {
 
     public static volatile Consumer<Reply> onReply = reply -> {};
     private static int firstAct = Integer.MAX_VALUE;
+
+    public static final String SHEET_PREFIX = "exileplan_";
+
+    public static boolean allowed(ServerPlayer p, BlockPos pos) {
+        var level = p.serverLevel();
+        return level.isInWorldBounds(pos) && level.isLoaded(pos) && level.getWorldBorder().isWithinBounds(pos)
+                && level.mayInteract(p, pos) && p.mayUseItemAt(pos, Direction.UP, ItemStack.EMPTY);
+    }
+
+    public static boolean canFire(ServerLevel level, String owner, BlockPos target) {
+        var p = level.getServer().getPlayerList().getPlayerByName(owner);
+        return p != null && p.serverLevel() == level && p.isAlive() && !p.isSpectator() && p.mayBuild()
+                && Acts.of(p) >= firstAct && allowed(p, target) && level.getBlockState(target).isAir();
+    }
 
     public static int firstAct() { return firstAct; }
 

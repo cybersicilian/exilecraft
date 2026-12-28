@@ -7,6 +7,30 @@ transferring fall damage, give special attacks kill credit without extra swings,
 heals on the recipient. Keep racial costs when a trait offers immunity. The [combination trials](../creation-playtests.md#combinations)
 cover the resulting tradeoffs. No change to trait points, slots or saved picks.
 
+## One workshop plan (#3716, #3751, 2026-12-28)
+
+The journal counts whole-design items against carried stock, groups facings
+and marks hand work. A double slab costs two slabs. A bed or door counts
+once. Water counts source cells. A matching robot order keeps the layer
+open until the actual block arrives. Drones still draw from the roboport.
+
+From Act 6, import an owned local Create sheet into a fresh design, or send
+the automatic subset to a new north-facing file. Import reads the original
+file orientation, never the deployed transform. Dry, single-palette boxes
+up to 32,768 cells can cross. Entities, inventories, settings and stored
+power stay behind. Keep hand work in the journal and leave native capture
+available. Effortless Building keeps simple shapes. ME can supply the site
+through normal stock interfaces.
+
+The schematic table takes the blank sheet. The cannon owns fuel and paid
+stock. Files named exileplan_*.nbt require an eligible online builder in
+the dimension, access and an empty target before firing and on impact.
+A shot denied in flight is spent. Placement cancellation restores the
+target. Ordinary sheets keep Create's rules. Check #3751 with a real
+workshop, protection changes mid-shot, reload, all rotations and a preexisting
+sheet before considering any removal. The new GameTest covers the geometry
+boundary, not a live shot.
+
 ## Machine parts and retained Create processes (#3751, 2026-12-28)
 
 Ordinary use of a hopper keeps the part and explains placement. Crouch to

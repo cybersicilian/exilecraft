@@ -114,6 +114,7 @@
     "create.SteamEngineFirstWorkMixin",
     "create.BoilerUpgradesMixin",
     "create.SchematicannonFirstWorkMixin",
+    "create.JournalShotMixin",
     "create.TrainBuilderMixin",
     "create.TrainTownRunMixin",
     "create.ContraptionPaintMixin",

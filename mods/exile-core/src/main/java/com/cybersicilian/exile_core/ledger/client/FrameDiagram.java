@@ -26,11 +26,14 @@ final class FrameDiagram {
     private static final int WINDOW = 16;
     private int colStart, rowStart;
     final FrameGuide frame;
+    final FrameMaterials materials = new FrameMaterials();
+    final int layout;
     final Map<Character, Tile> tiles = new HashMap<>();
     private final List<Map<Character, Integer>> counts = new ArrayList<>();
 
     FrameDiagram(FrameGuide frame) {
         this.frame = frame;
+        layout = com.cybersicilian.exile_core.multiblock.ConstructionOrders.layout(frame);
         Map<Character, Integer> total = new HashMap<>();
         for (var rows : frame.layers()) {
             Map<Character, Integer> layer = new LinkedHashMap<>();
@@ -49,7 +52,17 @@ final class FrameDiagram {
             Component name = choice.isEmpty() ? openName(material) : nameOf(choice);
             List<Component> tip = new ArrayList<>();
             tip.add(name);
-            tip.add(tr("frames.total", total.getOrDefault(key, 0)));
+            int cells = total.getOrDefault(key, 0);
+            tip.add(tr("frames.total", cells));
+            var provider = LedgerClient.blueprints;
+            var exact = provider == null ? null : provider.state(frame.id(), key);
+            var state = exact == null ? block.defaultBlockState() : exact;
+            if (block != Blocks.AIR || !choice.isEmpty() && !"minecraft:air".equals(choice)
+                    || choice.isEmpty() && material.options().stream()
+                    .noneMatch(m -> m.kind() == BlockMatcher.Kind.ANY || m.kind() == BlockMatcher.Kind.AIR)) {
+                int units = materials.add(state, icon, cells, provider != null && !provider.automatic(state));
+                if (units != cells) tip.add(tr("frames.units", units));
+            }
             for (BlockMatcher option : material.options()) {
                 if (option.kind() == BlockMatcher.Kind.EXACT && !option.value().equals(choice)) tip.add(nameOf(option.value()));
                 if (option.kind() == BlockMatcher.Kind.TAG) tip.add(Component.literal("#" + option.value()));

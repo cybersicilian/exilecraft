@@ -266,6 +266,41 @@ public final class PlanPreview implements LedgerBlueprints {
             LedgerClient.openBlueprint(n.design());
     }
 
+    @Override public BlockState order(net.minecraft.world.level.block.entity.BlockEntity entity) {
+        return entity instanceof com.projectreddog.minetorio.blueprint.GhostBlockEntity ghost ? ghost.target() : null;
+    }
+
+    @Override public boolean automatic(BlockState state) {
+        return Design.automatic(state);
+    }
+
+    @Override public boolean schematics() {
+        return net.neoforged.fml.ModList.get().isLoaded("create");
+    }
+
+    @Override public void readSheet() {
+        var mc = Minecraft.getInstance();
+        if (mc.level == null || mc.player == null || !schematics()) return;
+        try {
+            var design = JournalSheets.read(mc.player.getMainHandItem(), mc.player.getGameProfile().getName());
+            DesignTransfer.upload(DesignTransfer.Mode.IMPORT, GlobalPos.of(mc.level.dimension(), BlockPos.ZERO),
+                    PlanNetwork.NONE, design, part -> PacketDistributor.sendToServer(part));
+            status = text("importing");
+        } catch (java.io.IOException | RuntimeException invalid) {
+            status = Component.translatable("exile_core.ledger.frames.bad_sheet");
+        }
+    }
+
+    @Override public void writeSheet(FrameGuide frame) {
+        if (!schematics() || !frame.complete()) return;
+        try {
+            String file = JournalSheets.write(frame, key -> state(frame.id(), key));
+            status = Component.translatable("exile_core.ledger.frames.sheet_saved", file);
+        } catch (java.io.IOException | RuntimeException invalid) {
+            status = Component.translatable("exile_core.ledger.frames.no_sheet");
+        }
+    }
+
     @Override public void paste() {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null) return;

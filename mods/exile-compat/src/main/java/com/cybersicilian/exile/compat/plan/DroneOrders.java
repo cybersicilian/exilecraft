@@ -10,19 +10,15 @@ import com.cybersicilian.exile_core.multiblock.FrameGuide;
 import com.cybersicilian.exile_core.multiblock.MultiblockService;
 import com.cybersicilian.exile_core.multiblock.MultiblockTable;
 import com.cybersicilian.exile_core.progress.Acts;
-import com.projectreddog.minetorio.belt.SplitterBlock;
 import com.projectreddog.minetorio.blueprint.Blueprint;
 import com.projectreddog.minetorio.blueprint.GhostBlock;
 import com.projectreddog.minetorio.blueprint.GhostBlockEntity;
-import com.projectreddog.minetorio.machine.MultiCell;
 import java.util.ArrayDeque;
 import java.util.Map;
 import java.util.WeakHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.util.BlockSnapshot;
@@ -84,9 +80,7 @@ final class DroneOrders {
     }
 
     static boolean allowed(ServerPlayer p, BlockPos pos) {
-        var level = p.serverLevel();
-        return level.isInWorldBounds(pos) && level.isLoaded(pos) && level.getWorldBorder().isWithinBounds(pos)
-                && level.mayInteract(p, pos) && p.mayUseItemAt(pos, Direction.UP, ItemStack.EMPTY);
+        return ConstructionOrders.allowed(p, pos);
     }
 
     Status prepare(ServerPlayer p, int act) {
@@ -125,8 +119,7 @@ final class DroneOrders {
             if (p.level().getBlockEntity(pos) instanceof GhostBlockEntity existing
                     && BlockMatcher.anyMatches(options, MultiblockService.info(existing.target()))) continue;
             // Never overwrite obstructions or create extra parts outside the validated footprint.
-            var block = entry.state().getBlock();
-            if (!state.isAir() || block.asItem() == Items.AIR || block instanceof MultiCell || block instanceof SplitterBlock)
+            if (!state.isAir() || !Design.automatic(entry.state()))
                 skipped++;
             else pending.add(entry);
         }

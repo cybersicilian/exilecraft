@@ -29,6 +29,7 @@ final class MultiblocksPage {
     private int askedAct = -1;
     private List<FrameGuide> machines, personal;
     private static boolean isometric;
+    private boolean stock;
     private BlueprintCamera viewport;
     private FrameIsometric model;
     private final BlueprintFolders folders = new BlueprintFolders();
@@ -156,14 +157,17 @@ final class MultiblocksPage {
         sharing = false;
         int top = c.top() + 20;
         if (unlocked()) {
-            int slot = filing ? 30 : w() / 3;
+            boolean sheets = blueprints.schematics();
+            int tools = sheets ? 4 : 3;
+            int slot = filing ? 90 / tools : w() / tools;
             BlueprintInk.CAPTURE.button(c, x, top, slot - 2, false, FrameProjection.waiting() ? null : () -> {
                 FrameProjection.clear();
                 blueprints.capture();
             });
             BlueprintInk.BENCH.button(c, x + slot, top, slot - 2, false, blueprints.atBench() ? () -> blueprints.draft(null) : null);
             BlueprintInk.PASTE.button(c, x + 2 * slot, top, slot - 2, false, blueprints::paste);
-            if (filing) folders.filters(c, x + 3 * slot + 3, top + 1, w() - 3 * slot - 3, () -> search.scroll().home());
+            if (sheets) button(c, x + 3 * slot, top + 1, slot - 2, Component.literal("↓"), "read_sheet", blueprints::readSheet);
+            if (filing) folders.filters(c, x + tools * slot + 3, top + 1, w() - tools * slot - 3, () -> search.scroll().home());
             top += 20;
             if (!blueprints.offers().isEmpty()) top = drawOffer(c, x, top, blueprints.offers());
         }
@@ -301,13 +305,27 @@ final class MultiblocksPage {
         if (mirror != null) BlueprintInk.MIRROR.button(c, end - 24, y - 1, 24, mirrored,
                 () -> select(selected, mirrored ? base : mirror, layer));
         y += 16;
-        BlueprintInk.GRID.button(c, x, y, 27, !isometric, () -> {
+        BlueprintInk.GRID.button(c, x, y, 18, !stock && !isometric, () -> {
+            stock = false;
             cancelDrag();
             isometric = false;
         });
-        BlueprintInk.ISO.button(c, x + 29, y, 27, isometric, () -> isometric = true);
+        BlueprintInk.ISO.button(c, x + 20, y, 18, !stock && isometric, () -> {
+            stock = false;
+            isometric = true;
+        });
+        BlueprintInk.STOCK.button(c, x + 40, y, 18, stock, () -> {
+            cancelDrag();
+            stock = true;
+        });
         int top = y + 18, bottom = c.bottom() - (unlocked() ? 20 : 17);
-        if (isometric) {
+        if (stock) {
+            c.text(tr("frames.stock"), x + 62, y + 4, INK);
+            if (unlocked() && blueprints.schematics())
+                button(c, end - 58, y + 1, 58, tr("frames.sheet"), "write_sheet",
+                        f.complete() ? () -> blueprints.writeSheet(f) : null);
+            diagram.materials.draw(c, top, bottom);
+        } else if (isometric) {
             if (model == null) model = new FrameIsometric(f);
             viewport = model.camera;
             viewport.layout(x, top, w(), bottom - top);
@@ -402,6 +420,7 @@ final class MultiblocksPage {
 
     boolean scroll(double x, double y, double delta, boolean shift) {
         if (diagram == null || delta == 0) return false;
+        if (stock) return diagram.materials.scroll.scrolled(x, y, delta);
         if (isometric) {
             if (viewport != null) viewport.scroll(x, y, delta, shift);
             return true; // Never turn the page while zooming across the edge.

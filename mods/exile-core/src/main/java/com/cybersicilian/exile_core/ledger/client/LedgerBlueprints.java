@@ -26,6 +26,11 @@ public interface LedgerBlueprints {
     void share(ResourceLocation design, UUID recipient);
     void answer(UUID token, boolean accept);
     void paste();
+    default BlockState order(net.minecraft.world.level.block.entity.BlockEntity entity) { return null; }
+    default boolean automatic(BlockState state) { return true; }
+    default boolean schematics() { return false; }
+    default void readSheet() {}
+    default void writeSheet(FrameGuide frame) {}
     void capture();
     boolean confirm();
     BlockState state(ResourceLocation design, char symbol);

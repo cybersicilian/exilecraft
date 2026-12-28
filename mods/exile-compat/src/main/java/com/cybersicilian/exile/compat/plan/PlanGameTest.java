@@ -51,6 +51,43 @@ public final class PlanGameTest {
     private PlanGameTest() {}
 
     @GameTest(template = "empty", templateNamespace = ExileCompat.MOD_ID, batch = BATCH)
+    public static void workshopCarriesGeometryOnly(GameTestHelper h) {
+        var slab = Blocks.STONE_SLAB.defaultBlockState().setValue(net.minecraft.world.level.block.SlabBlock.TYPE,
+                net.minecraft.world.level.block.state.properties.SlabType.DOUBLE);
+        var head = Blocks.RED_BED.defaultBlockState().setValue(net.minecraft.world.level.block.BedBlock.PART,
+                net.minecraft.world.level.block.state.properties.BedPart.HEAD);
+        var door = Blocks.OAK_DOOR.defaultBlockState();
+        var lit = Blocks.FURNACE.defaultBlockState().setValue(net.minecraft.world.level.block.AbstractFurnaceBlock.LIT, true);
+        var chest = Blocks.CHEST.defaultBlockState().setValue(net.minecraft.world.level.block.ChestBlock.FACING, Direction.WEST);
+        var builder = new Design.Builder(6, 2, 2);
+        int x = 0;
+        for (var s : List.of(slab, head, door, lit, chest)) h.assertTrue(builder.add(x++, 0, 0, s), "capture " + s);
+        var workshop = builder.finish(Design.fresh(), "Workshop");
+        var file = JournalSchematic.write(workshop.guide(), workshop::state);
+        var nativePlan = new net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate();
+        nativePlan.load(BuiltInRegistries.BLOCK.asLookup(), file);
+        h.assertTrue(nativePlan.getSize().getX() == 6, "lost empty margin");
+        var cells = file.getList("blocks", net.minecraft.nbt.Tag.TAG_COMPOUND);
+        h.assertTrue(cells.size() == 2 && !cells.getCompound(1).contains("nbt"), "hand cells or inventory in cannon file");
+        var contents = new CompoundTag();
+        contents.putString("Items", "private");
+        contents.putInt("Energy", 1000);
+        cells.getCompound(1).put("nbt", contents);
+        var copy = JournalSchematic.read(file, "Imported");
+        h.assertTrue(copy.states().equals(List.of(Blocks.FURNACE.defaultBlockState(), chest)), "power or facing changed");
+        var clean = JournalSchematic.write(copy.guide(), copy::state);
+        h.assertTrue(!clean.toString().contains("private") && !clean.toString().contains("Energy"), "copied contents");
+        h.assertTrue(!ConstructionOrders.canFire(h.getLevel(), "", h.absolutePos(AT)), "ownerless shot");
+        cells.add(cells.getCompound(0).copy());
+        boolean rejected = false;
+        try { JournalSchematic.read(file, "Duplicate"); }
+        catch (IllegalArgumentException invalid) { rejected = true; }
+        h.assertTrue(rejected, "duplicate cell accepted");
+        h.succeed();
+    }
+
+
+    @GameTest(template = "empty", templateNamespace = ExileCompat.MOD_ID, batch = BATCH)
     public static void everyMultiblockHasACompletePlan(GameTestHelper helper) {
         List<String> incomplete = new ArrayList<>();
         for (ResourceLocation id : MultiblockTable.INSTANCE.ids()) {

@@ -86,7 +86,8 @@ public final class FrameProjection {
     static boolean waiting() { return pending != 0; }
 
     static boolean pinned(FrameGuide f) {
-        return fixed != null && diagram != null && f.id().equals(diagram.frame.id());
+        return fixed != null && diagram != null && f.id().equals(diagram.frame.id())
+                && (f == diagram.frame || ConstructionOrders.layout(f) == diagram.layout);
     }
 
     static void build(FrameDiagram plan) {
@@ -234,7 +235,14 @@ public final class FrameProjection {
                 BlockState state = world.getBlockState(pos);
                 if (matcher != null ? matcher.matches(key, state, site.facing)
                         : BlockMatcher.anyMatches(tile.options(), seen.computeIfAbsent(state, MultiblockService::info))) continue;
-                gaps.add(new Ghost(pos, key, !state.isAir()));
+                boolean blocked = !state.isAir();
+                if (blocked && state.hasBlockEntity() && LedgerClient.blueprints != null) {
+                    BlockState order = LedgerClient.blueprints.order(world.getBlockEntity(pos));
+                    if (order != null && (matcher != null ? matcher.matches(key, order, site.facing)
+                            : BlockMatcher.anyMatches(tile.options(), seen.computeIfAbsent(order, MultiblockService::info))))
+                        blocked = false; // Keep the layer open until the drone actually finishes.
+                }
+                gaps.add(new Ghost(pos, key, blocked));
             }
             if (!gaps.isEmpty()) {
                 if (fixed != null && shown != y + 1) {

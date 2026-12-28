@@ -62,6 +62,10 @@ public record Design(ResourceLocation id, String name, int width, int height, in
                 && s.getDestroySpeed(net.minecraft.world.level.EmptyBlockGetter.INSTANCE, BlockPos.ZERO) >= 0;
     }
 
+    public static boolean automatic(BlockState s) {
+        return supported(s) && !manual(s);
+    }
+
     static boolean manual(BlockState s) {
         return s.hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF) || s.hasProperty(BlockStateProperties.BED_PART)
                 || s.getBlock() instanceof SlabBlock && s.getValue(SlabBlock.TYPE) == SlabType.DOUBLE;
