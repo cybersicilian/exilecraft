@@ -203,6 +203,7 @@
     "punchy.SpearChargeMixin",
     "punchy.CompactTuningMixin",
     "carryon.CompactRegistryNamesMixin",
+    "decocraft.CompactTextureSourceMixin",
     "werewolves.client.BeastCoatMixin",
     "supplementaries.client.FlagBlockTileRendererMixin"
   ],

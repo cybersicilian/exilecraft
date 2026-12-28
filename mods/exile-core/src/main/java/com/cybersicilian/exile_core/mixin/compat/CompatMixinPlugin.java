@@ -115,6 +115,12 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.equals(DRACONIC + "client.CrystalPonderMixin")) return loaded("draconicevolution") && loaded("ponder");
         if (mixinClassName.startsWith(DRACONIC)) return loaded("draconicevolution");
         if (mixinClassName.startsWith(AVARITIA)) return loaded("avaritia");
+        if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.decocraft.CompactTextureSourceMixin")) {
+            if (!Boolean.getBoolean("exilecraft.compact")) return false;
+            var file = LoadingModList.get().getModFileById("decocraft");
+            return file != null && file.getMods().stream().anyMatch(mod ->
+                    "decocraft".equals(mod.getModId()) && "3.0.11".equals(mod.getVersion().toString()));
+        }
         // Decide before linking client classes. Leave both mods' reload paths untouched in Standard.
         if (mixinClassName.equals(CARRY_ON + "CompactRegistryNamesMixin"))
             return Boolean.getBoolean("exilecraft.compact") && loaded("carryon");
