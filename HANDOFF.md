@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 19:09 MST, by codex-mcp-client: Seven Exo sprite reviews. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 19:11 MST, by codex-mcp-client: Compact #3709 8785b12dd1. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -108,7 +108,7 @@ Additional [weapon and mob, boss health and Dynamic Trees status](docs/handoff/c
 
 **2026-12-27 · [Journal multiblocks](docs/multiblocks.md#plans-one-viewer-for-every-multiblock)** · Grid/cube views, private folders, icons, stars and sharing. Unbuilt (#3716).
 
-**2026-12-27 · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · [Two .6 Compact entries](docs/memory-budget.md) reached the server in separate processes. First-minute median physical footprint 9.69 and 8.54 GiB, GC stopped 80% and 61% of play. DH and window size changed together. [Memory breakdown](docs/compact-memory.md). Verify seasonal tints, model, lighting, atlas and reload fixes in #3726. No 8 GB hardware pass.
+**2026-12-27 · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · [Two .6 Compact entries](docs/memory-budget.md) reached the server in separate processes. First-minute median physical footprint 9.69 and 8.54 GiB, GC stopped 80% and 61% of play. DH and window size changed together. [Memory breakdown](docs/compact-memory.md). [Archive and model fixes](docs/compact-archives.md) passed isolated checks. Rebuild exile-earlywindow and exile-core together. Verify seasonal tints, model, lighting, atlas and reload fixes in #3726. No 8 GB hardware pass.
 
 **2026-12-27 · [Foundry Keeper](docs/bosses/06-foundry-keeper.md)** · The Archivist requires the caller's own Act 4 or later and local night. Offline Java analysis and 264 simulated cases passed. Run FoundryGameTest on the next authorized build and check mixed-act visitors in [#3702](https://github.com/cybersicilian/exilecraft/issues/3702).
 
@@ -373,6 +373,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-27 19:11 MST** · codex-mcp-client · `h-07f008` — Compact #3709 8785b12dd1. **Next:** Rebuild earlywindow + core in #3726, verify Compact staging, play and rejoin on 8 GB.
 - **2026-12-27 19:09 MST** · codex-mcp-client · `h-452453` — Seven Exo sprite reviews. **Next:** h-1a447c checks the final .7 archive.
 - **2026-12-27 19:04 MST** · codex-mcp-client · `h-8183b2` — Deployed public /world and isolated upload endpoint. **Next:** After World.command login, from Documents/Codex/2026-12-27/let-3 run python3 -B work/world/install.py after checking the active host. **Issues:** opened #3734.
 - **2026-12-27 19:04 MST** · codex-mcp-client · `h-1cf2ce` — Installed and verified Seattle MOTD and launcher E on disk, backup retained (#3735). **Next:** Check public Java status after quiet restart. **Issues:** opened #3735.
