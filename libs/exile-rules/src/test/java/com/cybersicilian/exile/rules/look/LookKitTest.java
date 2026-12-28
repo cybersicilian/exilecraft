@@ -210,6 +210,19 @@ class LookKitTest {
     }
 
     @Test
+    void appearanceIdsUseShortAsciiLowercaseIdentifiers() {
+        assertTrue(human().withTone("a0_".repeat(10) + "a0").wellFormed());
+        assertFalse(human().withTone("a".repeat(33)).wellFormed());
+        for (String invalid : List.of("A", "-", " ", "é", "\n", "\uD83D\uDE00")) {
+            assertFalse(human().withTone(invalid).wellFormed(), invalid);
+            assertFalse(human().with(invalid, new Pick("part", "")).wellFormed(), invalid);
+            assertFalse(human().with("hair", new Pick(invalid, "")).wellFormed(), invalid);
+            assertFalse(human().with("hair", new Pick("part", invalid)).wellFormed(), invalid);
+        }
+        assertTrue(human().with("hair", new Pick("", "")).wellFormed());
+    }
+
+    @Test
     void looksFromBeforeSlotsAreKept() {
         Appearance a = Appearance.beforeSlots(true, "fair", "blue", "long", "black", "tunic");
         assertEquals(human(), a);
