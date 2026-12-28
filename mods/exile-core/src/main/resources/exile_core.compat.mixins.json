@@ -204,6 +204,7 @@
     "punchy.CompactTuningMixin",
     "carryon.CompactRegistryNamesMixin",
     "geckolib.CompactAnimationMixin",
+    "geckolib.StreamGeometryMixin",
     "decocraft.CompactTextureSourceMixin",
     "werewolves.client.BeastCoatMixin",
     "supplementaries.client.FlagBlockTileRendererMixin"

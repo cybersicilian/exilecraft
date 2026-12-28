@@ -21,7 +21,8 @@ or infer a system RAM minimum, frame rate or GPU allocation from them.
 | 91,779 static block and item PNGs | 691.14 | 691.14 | 169.23 | 103.35 |
 
 Both profiles use deferred model paths, Decocraft editor image exclusion (3.0.11), per-scan Carry On
-name reuse (mod version 2.2.6) and shared linear keys for our GeckoLib animations (4.9.5).
+name reuse (mod version 2.2.6), streamed GeckoLib JSON and shared linear keys for eleven
+bundled namespaces (GeckoLib 4.9.5).
 Both skip empty seasonal color override allocations and compress the detached Punchy 3.2c
 export map from 1,024 entries up. The offline checks exercise late tint registrations, selector
 misses, small-map fallback and an independent, editable export in both modes.
@@ -44,11 +45,49 @@ built-in profile. A custom profile can still explicitly set `bundled_sprites.sta
 Compact targets a 128 pixel
 maximum, a 16 pixel minimum and up to three detail steps before further size limits. Coverage,
 divisibility and aspect ratio checks can stop reductions earlier. These copies may look softer.
-Original render textures, animation sheets and custom constructors stay intact. User packs keep
+Original render textures, custom constructors and animation sheets except the two Ichor strips
+below stay intact. User packs keep
 their previous policy. `bundled_sprites` in `assets/exile_core/perf/profiles.json` is optional for
 existing overrides. `-Dexilecraft.fullAtlas=true` skips base rescaling in either mode. The PNG
 replay uses the NeoForge loader for each valid primary-namespace block or item PNG without a
 metadata sidecar. It omits animations, generated assets, mip chains, stitching and driver overhead.
+
+### Nightly .8 mod loading and effects
+
+These comparisons use the same .7 inputs as above. They represent different memory costs.
+The Java 21 checks call the hooks directly, outside the game and without a mixin transformation.
+
+| Isolated workload | Before | .8 Normal | .8 Compact |
+|---|---:|---:|---:|
+| 839 GeckoLib JSON files, cumulative thread allocation | 889.53 MiB | 646.47 MiB | 646.47 MiB |
+| 258 animation files, median retained heap increase | 42.36 MiB | 33.45 MiB | 33.45 MiB |
+| 4,175 static particle PNGs, decoded base images | 38.05 MiB | 38.05 MiB | 19.17 MiB |
+| Two animated Ichor strips, decoded base images | 32 MiB | 32 MiB | 2 MiB |
+
+The first two rows measure one shared code path. The loader now passes a UTF-8 reader to the
+same Gson adapter, avoiding a complete string copy for each animation and geometry file. The
+allocation probe warms the adapter, counts allocations around each parse with ThreadMXBean
+and compares the ordered JSON serialization outside the count. Both readers produced identical
+output on all 839 files. Use `-Dexilecraft.fullGeometryStrings=true` to restore the original reader.
+
+The key comparison isolates the nine additions to Core and Frontier. CelesTech, Superb Warfare,
+NeoVitae, NTGL, Oritech, Iron's Spells, Mowzie's Mobs, CGS and Terramity now use the same
+per-file sharing. The baseline loads these nine without sharing. Three pairs of fresh JVMs
+(1 GiB heap, two processors) released the temporary GeckoLib constant cache before measuring
+retained heap. All 344,130 key positions survived. The 222,287 replacements match on raw duration
+bits and endpoint identity. That count includes the first immutable copy of each unique linear key.
+The replay uses GeckoLib's parser with a logger stand-in. Both sides logged the same four existing
+clip errors (`attack_single`, `supernova`, `animation.qbz_95.edit`, `animation.vector.edit`).
+The custom pack control bypassed both changes. Recheck the client consumers of easing arguments
+when updating mods. The .7 audit covered 731 archives, including nested JARs.
+
+Compact uses the existing `compact_sprites` limits on selected built-in effects. The particle
+test stitches primary-namespace PNGs without sidecars at mip level zero. That subset went from
+4096 × 4096 to 4096 × 2048 in Minecraft's stitcher. The live atlas also has generated and
+pack-specific inputs. The Sift's two strips retain all 64 frames, eight-tick timing and interpolation.
+Each reduced frame matches Minecraft mip 2 pixel for pixel, with coverage checked per frame.
+Expect softer particles and Ichor in Compact. `-Dexilecraft.fullEffects=true` disables these
+two reductions. Standard keeps the original particle loader and full-resolution strips.
 
 ### Lossless texture sharing investigation
 
@@ -77,10 +116,13 @@ run `tools/perf/check-client-memory.sh "$GAME"` from the root under `~/.local/bi
 where installed. GAME is the absolute .7 instance's .minecraft directory. The installed cache
 filter comes from its exile_core.jar. The candidate comes from source. The sprite control uses the
 same configuration without the optional bundled budgets. Repeat the [archive test](compact-archives.md#repeat-the-archive-check)
-separately. Keep test classes out of mod and game directories.
+separately. Add `--effects-only` after the game path for the animation and effects subset.
+The sample counts and stitch dimensions are pinned to the .7 corpus. Re-audit when it changes.
+Keep test classes out of mod and game directories.
 
 In the next requested combined build check atlas dimensions, F3+T reload, distant and close-up
-machine surfaces, weapon icons, thin overlays, furniture, mobs and animations. Exercise custom packs,
+machine surfaces, weapon icons, thin overlays, furniture, mobs, animations, ritual particles,
+weapon smoke and flowing and still Ichor. Exercise custom packs,
 inventory, recipes and two joins in one process. Match route, resolution and settings within each profile
 against .7. Include post-GC occupancy, stalls, process footprint, OS paging and dedicated VRAM on
 the target Windows machine. The [8 GB goal](https://github.com/cybersicilian/exilecraft/issues/3709) remains open.
@@ -137,8 +179,8 @@ different types of memory and must be measured together in the running game. Che
 custom resource overrides, Punchy export, lighting, terrain, inventory and rejoining the same server.
 Preserve the Exilecraft launcher path and share the game slot with other tests.
 
-GeckoLib 4.9.5 now shares identical constant, linear keys within each bundled Exile Core and Frontier
-animation file in Compact. A per-file table compares the exact duration bits and canonical endpoint objects.
+The initial Compact optimization shared identical constant, linear keys within each bundled
+Exile Core and Frontier animation file in GeckoLib 4.9.5. The .8 changes above extend it to both profiles. A per-file table compares the exact duration bits and canonical endpoint objects.
 The cache disappears after each bake. Scripted values, easing curves, events, other mods and custom resource
 packs keep their original data. Recheck the pinned version and all readers of easing arguments on upgrades.
 

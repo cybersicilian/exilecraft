@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
-/** Budget the block atlas independently of the Compact-only mip limit. */
+/** Budget the block and particle atlases independently of the Compact-only mip limit. */
 @Mixin(SpriteLoader.class)
 abstract class CompactAtlasMixin {
     @Shadow @Final private ResourceLocation location;
@@ -24,6 +24,8 @@ abstract class CompactAtlasMixin {
             target = "Lnet/minecraft/client/renderer/texture/atlas/SpriteResourceLoader;create(Ljava/util/Collection;)Lnet/minecraft/client/renderer/texture/atlas/SpriteResourceLoader;"),
             require = 1, allow = 1)
     private SpriteResourceLoader exile$compactSprites(SpriteResourceLoader original) {
+        if (location.equals(TextureAtlas.LOCATION_PARTICLES))
+            return CompactSprites.particles(original, PerfProfiles.get(), PerfProfiles.compact());
         return location.equals(TextureAtlas.LOCATION_BLOCKS)
                 ? CompactSprites.wrap(original, PerfProfiles.get(), PerfProfiles.compact()) : original;
     }

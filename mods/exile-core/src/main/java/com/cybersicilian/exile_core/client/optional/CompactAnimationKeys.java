@@ -4,6 +4,10 @@ import it.unimi.dsi.fastutil.Hash;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import it.unimi.dsi.fastutil.objects.ObjectOpenCustomHashSet;
 import java.util.List;
+import javax.annotation.Nullable;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.resources.Resource;
+import net.minecraft.server.packs.resources.ResourceManager;
 import software.bernie.geckolib.animation.EasingType;
 import software.bernie.geckolib.animation.keyframe.Keyframe;
 import software.bernie.geckolib.animation.keyframe.KeyframeStack;
@@ -11,9 +15,24 @@ import software.bernie.geckolib.loading.math.MathValue;
 import software.bernie.geckolib.loading.math.value.Constant;
 import software.bernie.geckolib.loading.object.BakedAnimations;
 
-/** Share the immutable, linear samples in a single file of our own baked animations. */
+/** Share the immutable, linear samples in a single audited animation file. */
 public final class CompactAnimationKeys {
     private CompactAnimationKeys() {}
+
+    @Nullable
+    public static Resource bundled(ResourceManager manager, ResourceLocation id) {
+        String namespace = id.getNamespace();
+        // The pinned clients only read linear keys after baking. Audit easing argument
+        // consumers before expanding this list. Preserve custom packs even in these namespaces.
+        switch (namespace) {
+            case "exile_frontier", "exile_core", "celestech", "superbwarfare", "neovitae", "ntgl",
+                 "oritech", "irons_spellbooks", "mowziesmobs", "cgs", "terramity" -> {}
+            default -> { return null; }
+        }
+        var origin = manager.getResource(id).orElse(null);
+        return origin != null && origin.source() != null && ("mod/" + namespace).equals(origin.sourcePackId())
+                ? origin : null;
+    }
 
     // GeckoLib 4.9.5 Keyframe.equals compares hashes. Compare the duration bits and the loader's
     // canonical Constant objects directly so a collision can never change a pose or its timing.

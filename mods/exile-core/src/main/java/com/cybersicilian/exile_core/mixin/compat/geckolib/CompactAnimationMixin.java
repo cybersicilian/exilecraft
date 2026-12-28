@@ -18,11 +18,7 @@ abstract class CompactAnimationMixin {
                     + "Lnet/minecraft/server/packs/resources/ResourceManager;)"
                     + "Lsoftware/bernie/geckolib/loading/object/BakedAnimations;"))
     private static BakedAnimations exile$shareAnimationKeys(BakedAnimations file, ResourceManager manager, ResourceLocation id) {
-        String namespace = id.getNamespace();
-        if (!namespace.equals("exile_frontier") && !namespace.equals("exile_core")) return file;
-        var origin = manager.getResource(id).orElse(null);
-        if (origin != null && origin.source() != null && ("mod/" + namespace).equals(origin.sourcePackId()))
-            CompactAnimationKeys.compact(file);
+        if (CompactAnimationKeys.bundled(manager, id) != null) CompactAnimationKeys.compact(file);
         return file;
     }
 }

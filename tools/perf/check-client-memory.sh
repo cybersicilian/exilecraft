@@ -26,19 +26,34 @@ public final class AzureLib {
     public static final Marker MAIN_MARKER = MarkerManager.getMarker("main");
 }
 JAVA
-javac -proc:none --release 21 -sourcepath '' -cp "$cp" -d "$tmp/replay" "$tmp/AzureLib.java" tools/perf/ReplayAzureCache.java
+# GeckoLib also registers game components at initialization. Isolate its logger in the test classpath.
+cat > "$tmp/GeckoLibConstants.java" <<'JAVA'
+package software.bernie.geckolib;
+import org.apache.logging.log4j.*;
+public final class GeckoLibConstants {
+    public static final Logger LOGGER = LogManager.getLogger("geckolib");
+}
+JAVA
+javac -proc:none --release 21 -sourcepath '' -cp "$cp" -d "$tmp/replay" \
+    "$tmp"/{AzureLib,GeckoLibConstants}.java tools/perf/ReplayAzureCache.java
 javac -proc:none --release 21 -sourcepath '' -cp "$cp" -d "$tmp/current" \
     "$core"/client/perf/{CompactSprites,PerfProfiles}.java "$core"/client/optional/CompactAnimationKeys.java \
     "$core"/client/{optional/PunchyExportSnapshot,perf/PackedMap}.java \
     "$core"/mixin/compat/{punchy/CompactTuningMixin,sereneseasons/client/SeasonColorHandlersMixin}.java \
     "$core"/mixin/perf/{CompactAtlasMixin,CompactGeometryMixin,CompactModelPathsMixin}.java \
-    "$core"/mixin/compat/{CompatMixinPlugin,geckolib/CompactAnimationMixin}.java \
+    "$core"/mixin/compat/{CompatMixinPlugin,geckolib/CompactAnimationMixin,geckolib/StreamGeometryMixin}.java \
     libs/exile-rules/src/main/java/com/cybersicilian/exile/rules/perf/*.java \
+    tools/perf/{InstalledAssets,CheckEffects,CheckAnimationLoad}.java \
     tools/perf/{CheckGeometryBudget,CheckAtlasBudget,CheckSharedReload,CheckCompactAnimationKeys}.java
 profiles="$PWD/$assets/profiles.json"
 cd "$tmp"
 jvm=(java -ea -Xmx1500m -XX:ActiveProcessorCount=2)
 "${jvm[@]}" -cp "current:$cp" CheckCompactAnimationKeys
+"${jvm[@]}" -cp "current:$cp" com.cybersicilian.exile_core.client.perf.CheckEffects "$profiles" "$game"
+for mode in stream before candidate; do
+    "${jvm[@]}" -cp "current:replay:$cp" CheckAnimationLoad "$game" "$mode"
+done
+if [[ ${2:-} == --effects-only ]]; then exit 0; fi
 "${jvm[@]}" -cp "current:$cp" CheckGeometryBudget "$game"
 "${jvm[@]}" -cp "current:$cp" com.cybersicilian.exile_core.client.perf.CheckAtlasBudget "$profiles" "$game"
 for compact in false true; do

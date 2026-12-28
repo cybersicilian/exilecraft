@@ -120,7 +120,7 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         // Decide before linking client classes. Recheck the pinned bakes and their consumers on upgrades.
         if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.decocraft.CompactTextureSourceMixin"))
             return loaded("decocraft", "3.0.11");
-        if (mixinClassName.equals(GECKOLIB + "CompactAnimationMixin"))
+        if (mixinClassName.startsWith(GECKOLIB))
             return loaded("geckolib", "4.9.5");
         if (mixinClassName.equals(CARRY_ON + "CompactRegistryNamesMixin"))
             return loaded("carryon", "2.2.6");

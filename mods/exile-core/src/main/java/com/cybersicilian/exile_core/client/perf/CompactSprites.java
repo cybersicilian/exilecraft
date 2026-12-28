@@ -18,23 +18,48 @@ public final class CompactSprites implements SpriteResourceLoader {
     private final SpriteResourceLoader source;
     private final SpriteContentsConstructor bundled;
     private final SpriteContentsConstructor fallback;
+    private final SpriteContentsConstructor ichor;
+    private final boolean particles;
 
-    private CompactSprites(SpriteResourceLoader source, SpriteBudget budget, SpriteBudget overrideBudget) {
+    private CompactSprites(SpriteResourceLoader source, SpriteBudget budget, SpriteBudget overrideBudget, boolean particles) {
+        this.particles = particles;
+        this.ichor = overrideBudget == null || Boolean.getBoolean("exilecraft.fullEffects") ? null
+                : (id, frame, image, meta) -> reduce(id, frame, image, meta, overrideBudget, true, true);
         this.source = source;
-        this.bundled = (id, frame, image, meta) -> sprite(id, frame, image, meta, budget, overrideBudget == null);
+        this.bundled = (id, frame, image, meta) -> reduce(id, frame, image, meta, budget, overrideBudget == null, false);
         this.fallback = overrideBudget == null ? null
-                : (id, frame, image, meta) -> sprite(id, frame, image, meta, overrideBudget, false);
+                : (id, frame, image, meta) -> reduce(id, frame, image, meta, overrideBudget, false, false);
     }
 
     public static SpriteResourceLoader wrap(SpriteResourceLoader source, PerfProfiles profiles, boolean compact) {
         if (Boolean.getBoolean("exilecraft.fullAtlas")) return source;
-        if (compact) return new CompactSprites(source, profiles.compactBundled(), profiles.spriteBudget());
-        return profiles.standardBundled() == null ? source : new CompactSprites(source, profiles.standardBundled(), null);
+        if (compact) return new CompactSprites(source, profiles.compactBundled(), profiles.spriteBudget(), false);
+        return profiles.standardBundled() == null ? source : new CompactSprites(source, profiles.standardBundled(), null, false);
+    }
+
+    public static SpriteResourceLoader particles(SpriteResourceLoader source, PerfProfiles profiles, boolean compact) {
+        if (!compact || Boolean.getBoolean("exilecraft.fullAtlas") || Boolean.getBoolean("exilecraft.fullEffects"))
+            return source;
+        return new CompactSprites(source, profiles.spriteBudget(), null, true);
     }
 
     @Override
     public SpriteContents loadSprite(ResourceLocation id, Resource resource) {
         String path = id.getPath();
+        if (particles) {
+            // Particle atlas IDs lack the particle/ prefix. Only touch a mod's own textures.
+            boolean allowed = switch (id.getNamespace()) {
+                case "neovitae", "superbwarfare", "alexscaves", "goety", "particlerain", "spawn",
+                     "railways", "monsterexpansion", "legendary_monsters", "bettercombat",
+                     "draconicevolution", "alexsmobs" -> true;
+                default -> false;
+            };
+            return allowed && bundled(id, resource) ? source.loadSprite(id, resource, bundled)
+                    : source.loadSprite(id, resource);
+        }
+        if (ichor != null && id.getNamespace().equals("the_sift")
+                && (path.equals("block/ichor_still") || path.equals("block/ichor_flow")) && bundled(id, resource))
+            return source.loadSprite(id, resource, ichor);
         if (fallback == null) {
             // Standard only targets the two large object sheets audited in the .7 payload.
             boolean largeObjects = switch (id.getNamespace()) {
@@ -78,38 +103,51 @@ public final class CompactSprites implements SpriteResourceLoader {
         return source.loadSprite(id, resource, constructor);
     }
 
-    private static SpriteContents sprite(ResourceLocation id, FrameSize frame, NativeImage image,
-            ResourceMetadata metadata, SpriteBudget budget, boolean strictCoverage) {
-        int steps = budget.reductions(image.getWidth(), image.getHeight(), frame.width(), frame.height());
-        if (steps == 0 || metadata.getSection(AnimationMetadataSection.SERIALIZER).isPresent()
-                || image.format() != NativeImage.Format.RGBA)
+    private static SpriteContents reduce(ResourceLocation id, FrameSize frame, NativeImage image,
+            ResourceMetadata metadata, SpriteBudget budget, boolean strictCoverage, boolean strip) {
+        // The Sift 2.0.6 ships two 64-frame vertical strips. Power-of-two frame edges
+        // keep every mip sample inside its frame. Reject unknown layouts and fixed-size metadata.
+        int w = image.getWidth(), h = image.getHeight();
+        int steps = budget.reductions(w, strip ? w : h, frame.width(), frame.height());
+        if (steps == 0 || image.format() != NativeImage.Format.RGBA)
+            return new SpriteContents(id, frame, image, metadata);
+        var animation = metadata.getSection(AnimationMetadataSection.SERIALIZER).orElse(null);
+        if (strip ? animation == null || w != 256 || h != 16384 : animation != null)
             return new SpriteContents(id, frame, image, metadata);
 
         NativeImage current = image;
         try {
-            var base = coverage(image);
+            var base = new Coverage[h / frame.height()];
+            for (int j = 0; j < base.length; j++) base[j] = coverage(image, j, frame.height());
             for (int i = 0; i < steps; i++) {
-                boolean withinBudget = Math.max(current.getWidth(), current.getHeight()) <= budget.maxEdge();
+                int width = current.getWidth() / 2, height = current.getHeight() / 2;
+                var nextFrame = strip ? animation.calculateFrameSize(width, height) : new FrameSize(width, height);
+                if (nextFrame.width() != width || nextFrame.height() * base.length != height) break;
+                boolean strict = strictCoverage || Math.max(current.getWidth(), current.getHeight()) <= budget.maxEdge();
                 NativeImage next = MipmapGenerator.generateMipLevels(new NativeImage[]{current}, 1)[1];
                 try {
-                    if (!coverage(next).preserves(base, strictCoverage || withinBudget)) break;
+                    boolean safe = true;
+                    for (int j = 0; j < base.length && safe; j++)
+                        safe = coverage(next, j, nextFrame.height()).preserves(base[j], strict);
+                    if (!safe) break;
                     current.close();
                     current = next;
+                    frame = nextFrame;
                 } finally {
                     if (current != next) next.close();
                 }
             }
-            return new SpriteContents(id, new FrameSize(current.getWidth(), current.getHeight()), current, metadata);
+            return new SpriteContents(id, frame, current, metadata);
         } catch (RuntimeException | Error failure) {
             current.close();
             throw failure;
         }
     }
 
-    private static Coverage coverage(NativeImage image) {
-        int w = image.getWidth(), h = image.getHeight();
+    private static Coverage coverage(NativeImage image, int frame, int h) {
+        int w = image.getWidth(), top = frame * h;
         int visible = 0, cutout = 0, solid = 0;
-        for (int y = 0; y < h; y++) {
+        for (int y = top; y < top + h; y++) {
             for (int x = 0; x < w; x++) {
                 int alpha = image.getPixelRGBA(x, y) >>> 24;
                 if (alpha != 0) visible++;
