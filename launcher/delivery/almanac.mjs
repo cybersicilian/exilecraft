@@ -1,4 +1,4 @@
-import {atlas,atlasStyle,pinIcon} from "./atlas.mjs";
+import {atlas,atlasStyle,pinIcon,globe,surface} from "./atlas.mjs";
 // Standard game calendar from Reckonings.FALL. The event date and overworld day can diverge.
 const months="Thaw Sowing Blossom Haying Highsun Reaping Cider Leaffall Salting Frost Longnight Hunger".split(" ");
 const seasons=["Spring","Summer","Autumn","Winter"];
@@ -50,7 +50,10 @@ function banner(s){
 
 function registry(s) {
   const categories=["Places","Blocks","Crafts","Creatures"],rows=[...s.sites,...s.items];
-  const mapped=new Map((s.atlas?.pins??[]).map(([i,x,z])=>[i,[x,z]]));
+  const mapped=new Map();
+  for(const [id,map] of Object.entries({[surface]:s.atlas,...s.atlas?.layers})){
+    for(const [i,x,z] of map?.pins??[]) mapped.set(i,{id,x,z});
+  }
   const verbs={Blocks:"Mined",Crafts:"Crafted",Creatures:"Defeated"};
   const cut=s.totals[0]>s.sites.length||s.totals[2]>s.items.length;
   return `<section id="finds" aria-labelledby="find-title">
@@ -66,10 +69,10 @@ function registry(s) {
     <div class="scroll"><table aria-label="Shared discoveries"><thead><tr><th>Discovery</th><th>Record</th></tr></thead><tbody>
     ${rows.map((r,i)=>{
       const place="day" in r, key=place?"Places":r.kind;
-      const symbol=place?pinIcon(r.kind):icon(key);
-      const title=symbol+`<span><b>${esc(r.name)}</b><small>${place?r.kind:verbs[key]}</small></span>`;
       const coords=mapped.get(i);
-      const name=coords?`<button class="destination" data-site="${i}" data-jump="${i}" data-x="${coords[0]}" data-z="${coords[1]}" title="Locate on map" aria-label="Locate ${esc(r.name)} on map">${title}</button>`:`<div>${title}</div>`;
+      const symbol=place?pinIcon(r.kind):icon(key);
+      const title=symbol+`<span><b>${esc(r.name)}</b><small>${place?r.kind+(coords?" · "+globe[coords.id].name:""):verbs[key]}</small></span>`;
+      const name=coords?`<button class="destination" data-site="${i}" data-jump="${i}" data-layer="${coords.id}" data-x="${coords.x}" data-z="${coords.z}" title="Locate in ${globe[coords.id].name}" aria-label="Locate ${esc(r.name)} in ${globe[coords.id].name}">${title}</button>`:`<div>${title}</div>`;
       return `<tr data-kind="${key}"><td>${name}</td><td>${place?"Day "+fmt(r.day):"× "+fmt(r.count)}</td></tr>`;
     }).join("")}</tbody></table>
     <p class="blank" id="empty" ${rows.length?"hidden":""}>${rows.length?"No matching discoveries.":"The first find will appear after the world saves."}</p></div>
@@ -115,7 +118,7 @@ export const live=`(function client(){
   }
   function year(){
     for(const el of document.querySelectorAll("li[data-year]"))
-      el.hidden=!!q("select").value && el.dataset.year!==q("select").value;
+      el.hidden=!!q("#history select").value && el.dataset.year!==q("#history select").value;
   }
   function reverse(){
     const button=q("#order"), list=q("ol");
@@ -134,7 +137,7 @@ export const live=`(function client(){
     q("#order").onclick=reverse;
     for(const jump of document.querySelectorAll("[data-jump]")) jump.onclick=()=>q("explorer-map")?.jump(jump.dataset.jump);
     q("input").oninput=filter;
-    q("select").onchange=year;
+    q("#history select").onchange=year;
     filter();year();
   }
   wire();
@@ -147,7 +150,7 @@ export const live=`(function client(){
       const next=new DOMParser().parseFromString(await res.text(),"text/html").querySelector("main");
       if(!next||editing()) return;
       const focus=document.activeElement;
-      const cat=q("[aria-pressed=true]")?.dataset.group||"All",term=q("input")?.value||"",y=q("select")?.value;
+      const cat=q("[aria-pressed=true]")?.dataset.group||"All",term=q("input")?.value||"",y=q("#history select")?.value;
       const old=q("#order")?.title==="Oldest first";
       const positions=Array.from(document.querySelectorAll(".scroll"),el=>el.scrollTop);
       const camera=q("explorer-map")?.camera?.();
@@ -157,8 +160,8 @@ export const live=`(function client(){
       if(inMap) q(".viewport")?.focus({preventScroll:true});
       if(!q("input")) return;
       q("input").value=term;
-      if(y) q("select").value=y;
-      if(q("select").selectedIndex<0) q("select").selectedIndex=0;
+      if(y) q("#history select").value=y;
+      if(q("#history select").selectedIndex<0) q("#history select").selectedIndex=0;
       wire();
       const current=q('[data-group="'+cat+'"]');
       current.click();if(old) reverse();

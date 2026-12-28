@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 07:24 MST, by codex-mcp-client: Verified .8 Frontier idle damage textures and Compact CPU release (#3709). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 07:26 MST, by codex-mcp-client: #3737 Nightly .8 World Almanac. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -84,11 +84,11 @@ Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{early
 
 **2026-12-27 · Appearance [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · 16 tests passed. Offline validation 882 → 50 B, shapes 316 → 52 B. See tools/perf/{CheckAppearanceValidation,CheckLookAround}.java. Test creation and clothes in both clients.
 
-**2026-12-27 · [World almanac](https://mc.iancaltabiano.com/world) · [#3737](https://github.com/cybersicilian/exilecraft/issues/3737)** · One searchable table beside map and Chronicle. Verified live at 1280, 390 and 320 px. .6 still publishing one chunk. After Distance.command login follow h-6e179b to install the [conservative fallback](server/README.md#overworld-map). Verify .7 Discoveries view union on player login.
+**2026-12-28 · [World Almanac](https://mc.iancaltabiano.com/world) · [#3737](https://github.com/cybersicilian/exilecraft/issues/3737)** · .8 layer views eb9bc0504a and [exporter](server/README.md#world-almanac-layers) verified offline. #3750 owner deploys Worker then exporter. Check real visits after save. Overlay follow-up pending.
 
 **2026-12-27 · [World map](https://mc.iancaltabiano.com/world#atlas) · [#3736](https://github.com/cybersicilian/exilecraft/issues/3736)** · [Map exporter](server/README.md#overworld-map) live on Seattle .6. Verified one witnessed chunk and two pins against the save, mobile and desktop selection, and automatic refresh. Game stayed up. Rollback /opt/exilecraft/world-rollback.MpXXBhVb. During [#3726](https://github.com/cybersicilian/exilecraft/issues/3726) verify Discoveries.visited grows on a new Overworld visit and survives a save.
 
-**2026-12-27 · [World almanac](https://mc.iancaltabiano.com/world) · [#3734](https://github.com/cybersicilian/exilecraft/issues/3734)** · Seattle [exporter](server/README.md#public-world-almanac) enabled and publishing every two minutes. Two live refreshes verified. First matched the save projection (2 places, 1 learned story, 0 finds). Desktop and mobile search passed. Keep the explicit Exilecraft-World user agent to avoid HTTP 403. [#3735](https://github.com/cybersicilian/exilecraft/issues/3735) · Empty restart confirmed all dimensions saved. Public Java status verified the lamp MOTD and 64px launcher E on .6 (171ef9b0b235). Original settings in /var/lib/exilecraft/listing-e_m5s4cu.
+**2026-12-28 · [World Almanac](https://mc.iancaltabiano.com/world) · [#3737](https://github.com/cybersicilian/exilecraft/issues/3737)** · .8 layer views eb9bc0504a and [exporter](server/README.md#world-almanac-layers) verified offline. #3750 owner deploys Worker then exporter. Check real visits after save. Overlay follow-up pending.
 
 **2026-12-27 · #3733** · [Ventilation](docs/rooms.md#ventilation) links room heat and humidity through open doors, windows and hatches. 91 tests passed, no Gradle or game.
 
@@ -128,7 +128,7 @@ Further current-state details: [current state archive](docs/handoff/current-stat
 - Agents, L, [#3751](https://github.com/cybersicilian/exilecraft/issues/3751) — Test individual package cuts, building, species and progression against the review. Keep player saves intact.
 - Blocked, S, #3749 — Playtest traits.
 - Agents, L, [#3709](https://github.com/cybersicilian/exilecraft/issues/3709) — Prioritize .8 Compact and Standard. Compare paired .7 routes, RAM, GC, reload and rejoin. Verify 8 GB Windows headroom with a player.
-- Blocked, S, #3737 — Check .6 fallback and .7 view union.
+- Blocked, S, #3737 — Verify .8 layer saves and web rollout.
 - Blocked, S, #3733 — Verify open and closed vents in pack.
 - Blocked, S, #3730 — Test steam and fire rates in pack.
 - Agents, S, [#3728](https://github.com/cybersicilian/exilecraft/issues/3728) — Restore the installer fixture so all nine backup tests pass.
@@ -216,7 +216,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 - [#3738](https://github.com/cybersicilian/exilecraft/issues/3738) · Next requested client only. Run the shop_counter kit and check the stock, then try the kitchen and apothecary.
 - [#3739](https://github.com/cybersicilian/exilecraft/issues/3739) · Next requested client only. Play Ballast Breaker, Lumber Mill and Sauna. Check the item links and client log.
 
-- [#3737](https://github.com/cybersicilian/exilecraft/issues/3737) — Upgrade only exilecraft-world and verify .6 minimum view. Check per-player view changes, hidden preload ring and persistence with #3726.
+- [#3737](https://github.com/cybersicilian/exilecraft/issues/3737) — Verify Worker and exilecraft-world rollout, saved layer visits and fog. Add realm, region, invasion and point overlays.
 - [#3733](https://github.com/cybersicilian/exilecraft/issues/3733) — VentilationGameTest and survival checks.
 - [#3730](https://github.com/cybersicilian/exilecraft/issues/3730) — CombinedClimateGameTest and survival checks.
 - [#3729](https://github.com/cybersicilian/exilecraft/issues/3729) — ThermalRoomsGameTest and survival checks.
@@ -345,11 +345,12 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-28 07:26 MST** · codex-mcp-client · `main` `837c71f`→`a420671` (2 commits) · `h-1fe1f0` — #3737 Nightly .8 World Almanac. eb9bc0504a saves independent globe visits. Layer menus, roofed terrain and marker jumps passed 14 server tests, local Worker and browser checks at 1300, 390 and 320 px. **Next:** h-d65612 owns #3750. Deploy Worker then exporter per server/README.md, verify real visits and save persistence. Additional overlay request follows separately. **Decided:** Use DimensionBorders.onGlobe, keep .7 surface data and share report limits fairly.
 - **2026-12-28 07:24 MST** · codex-mcp-client · `main` `837c71f`→`eb9bc05` (1 commit) · `h-ef2a60` — Verified .8 Frontier idle damage textures and Compact CPU release (#3709). 94 maps × 8 levels per profile passed GL readback. **Next:** h-d65612 repins the combined build, checks shader fallback, rejoin, first use and live RAM in both profiles. **Decided:** Keep Java 21, native allocator policy, full registry startup and uncompressed atlases. No safe release evidence for alternatives.
 - **2026-12-28 07:08 MST** · codex-mcp-client · `main` `6129dc8`→`ab8d06d` (19 commits) · `h-31d73e` — #3709 Compact menu and reconnect work. Added a bounded idle G1 window, spare terrain buffer limits, deferred cues and logout reset, optional fluid frame reuse and launcher switches including experimental caveEffects. Eight synthetic processes measured 246.56 MiB less median idle footprint. Offline launch, cue, weave and pixel checks passed. **Next:** Release owner to measure 15 seconds at menu, two living visits, fast reconnect, reload, frame times and paging. 8 GB Windows still pending. **Decided:** Keep the 4 GiB cap. Limit automatic G1 changes to compatible Compact menus. Frame strips and cave effects stay opt-in pending live checks.
 - **2026-12-28 07:06 MST** · codex-mcp-client · `main` `b5a201e`→`aded175` (5 commits) · `h-f2436d` — Repacked idle CelesTech machine arrays in both .8 clients (#3709). **Next:** h-d65612 can include Core. Check both modes on factory returns, including GPU reuse, frames, reload and process RAM. **Decided:** Keep GPU and piece identities. One background sweep, 300 idle ticks, existing meshes switch. The .7 fixture retained 20.32 MiB with 13/53 files active after full traversal, saving 47 MiB. Fully active costs up to 0.36 MiB more. Offline tests only.
-- **2026-12-28 07:05 MST** · codex-mcp-client · `main` `6129dc8`→`4f8b498` (16 commits) · `h-1974be` — Added opt-in Alex’s Caves effect buffers for both profiles (#3709). All 27 hidden GL readbacks matched. Two separate four-process comparisons measured 76.14 MiB lower settled idle footprint in the fixture. **Next:** Use docs/cave-effects.md. Keep off during baseline QA. Check first use, Iris, portals, reload and Windows in a separate authorized test. **Decided:** First use moved the allocation. Three rapid activations briefly cost about 170 MiB extra before settling, so the option stays experimental and off by default.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-28 07:05 MST** · codex-mcp-client · `h-1974be` — Added opt-in Alex’s Caves effect buffers for both profiles (#3709). **Next:** Use docs/cave-effects.md.
 - **2026-12-28 06:51 MST** · codex-mcp-client · `h-703a35` — Landed 73eeb46de with exact mesh parsing, optional Standard texture limits and six world timing intervals (#3709). **Next:** h-d65612 has source cutoff.
 - **2026-12-28 06:50 MST** · codex-mcp-client · `h-5ab69e` — 56eaf1748c (#3709) packs frozen ModernFix blockstate names and shares exact Punchy registry IDs in both .8 profiles. **Next:** Nightly .8 owner h-d65612 handles the combined build.
 - **2026-12-28 06:46 MST** · codex-mcp-client · `h-7a6d24` — Reduced warm GeckoLib geometry and curve memory in both .8 profiles (#3709). **Next:** h-d65612 can include Core.
@@ -360,7 +361,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-28 05:47 MST** · codex-mcp-client · `h-84ee54` — Shared matching block shape caches in both .8 clients (#3709). **Next:** Rebuild Core and launcher together.
 - **2026-12-28 03:08 MST** · codex-mcp-client · `h-a7d79e` — Integrated .8 native rendering changes and checked both Compact GPU paths (#3709, ad2599912f). **Next:** Verify the packaged client, reloads, actual block and trim atlases, ship and armor visuals, and two living visits per profile on 8 GB Windows.
 - **2026-12-28 01:33 MST** · codex-mcp-client · `h-5bcc80` — Landed b93ff0ff4c for #3709 on main. **Next:** h-d65612 and h-50ed83 own combined release and recorder.
-- **2026-12-28 01:32 MST** · me · `h-ee59d9` — Prevent partial ammo slot writes from consuming entire refill stacks (#3741); coverage added but not compiled. **Next:** Compile and run full-pack disposable-world conservation tests for arrows and rounds, including hand action, plain source, slot settings and relog; do not recommend larger refills until verified.
 <!-- /composite:deltas -->
 
 Earlier 27 December entries are in [the dated archive](docs/handoff/deltas-2026-12-27.md). Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.

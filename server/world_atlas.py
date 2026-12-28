@@ -1,6 +1,7 @@
 """A public atlas made only from player evidence. No sweep of generated regions."""
 from collections import OrderedDict
 from hashlib import blake2s
+from itertools import repeat, zip_longest
 import json
 import math
 import os
@@ -10,6 +11,18 @@ import struct
 import zlib
 
 OVERWORLD = 'minecraft:overworld'
+# Explicit public subset, checked against rings/dimensions.json. Never build
+# paths from saved keys. Vanilla stores the Nether outside dimensions/.
+ROOTS = {
+    OVERWORLD: '',
+    'aether:the_aether': 'dimensions/aether/the_aether',
+    'exile_wilderness:welkin': 'dimensions/exile_wilderness/welkin',
+    'deeperdarker:otherside': 'dimensions/deeperdarker/otherside',
+    'minetorio:biter_dimension': 'dimensions/minetorio/biter_dimension',
+    'undergarden:undergarden': 'dimensions/undergarden/undergarden',
+    'minecraft:the_nether': 'DIM-1',
+    'exile_wilderness:core': 'dimensions/exile_wilderness/core',
+}
 MAX_TILES = 4096
 MAX_SHEETS = 48
 
@@ -19,7 +32,7 @@ def overworld(body):
 
 
 def point(entry):
-    if (not isinstance(entry,dict) or entry.get('charted') or entry.get('dim',OVERWORLD)!=OVERWORLD
+    if (not isinstance(entry,dict) or entry.get('charted') or entry.get('dim',OVERWORLD) not in ROOTS
             or any(type(entry.get(k)) is not int or abs(entry[k])>30000000 for k in ('x','z'))):
         return None
     return entry['x'],entry['z']
@@ -31,10 +44,10 @@ def sheet_refs(obj):
         component=obj.get('exile_wilderness:atlas')
         if isinstance(component,dict):
             for sheet in component.get('maps',[]):
-                if (isinstance(sheet,dict) and sheet.get('dimension')==OVERWORLD
+                if (isinstance(sheet,dict) and sheet.get('dimension') in ROOTS
                         and type(sheet.get('scale')) is int
                         and type(sheet.get('id')) is int and sheet['id']>=0 and point(sheet)):
-                    yield (sheet['id'],sheet['x'],sheet['z'],sheet.get('scale'))
+                    yield (sheet['id'],sheet['x'],sheet['z'],sheet.get('scale'),sheet['dimension'])
         for value in obj.values():
             if isinstance(value,(list,dict)):
                 yield from sheet_refs(value)
@@ -46,8 +59,8 @@ def sheet_refs(obj):
 
 def sheet_tile(reference, data):
     # Mirror PlaceMaps.explored. Never fill in holes, derive border pixels, or forward decorations.
-    _,x,z,scale=reference
-    if (type(scale) is not int or scale not in range(5) or data.get('dimension')!=OVERWORLD
+    _,x,z,scale,dimension=reference
+    if (type(scale) is not int or scale not in range(5) or data.get('dimension')!=dimension
             or data.get('locked') or data.get('unlimitedTracking')
             or (data.get('xCenter'),data.get('zCenter'),data.get('scale'))!=(x,z,scale)):
         return None
@@ -69,7 +82,7 @@ def sheet_tile(reference, data):
 _rendered=OrderedDict()
 
 
-def read_chunk(world,cx,cz,decode):
+def read_chunk(world,cx,cz,decode,ceiling=False):
     # Same Anvil format as tools/worldgen/world_blocks.py, but read only the selected sector range.
     path=world/'region'/f'r.{cx>>5}.{cz>>5}.mca'
     if path.is_symlink() or not path.is_file():
@@ -86,7 +99,7 @@ def read_chunk(world,cx,cz,decode):
         raw=f.read(length-1)
         if len(raw)!=length-1:
             return None
-    key=cx,cz,kind,blake2s(raw).digest()
+    key=ceiling,cx,cz,kind,blake2s(raw).digest()
     if key in _rendered:
         _rendered.move_to_end(key)
         return _rendered[key]
@@ -99,7 +112,7 @@ def read_chunk(world,cx,cz,decode):
     if ((chunk.get('xPos'),chunk.get('zPos'))!=(cx,cz)
             or chunk.get('Status') not in ('minecraft:full','full')):
         return None
-    pixels=surface(chunk)
+    pixels=surface(chunk,ceiling)
     _rendered[key]=pixels
     if len(_rendered)>MAX_TILES:
         _rendered.popitem(last=False)
@@ -120,15 +133,25 @@ def material(name):
     return 5
 
 
-def surface(chunk):
-    """Topmost non-air material only. No block IDs, interiors, ores, entities or structure starts."""
+def surface(chunk,ceiling=False):
+    """Top material, or the first floor below a roof as in CaveFloor. No block IDs, interiors, ores, entities or structure starts."""
     ink=[0]*256
     heights=[None]*256
     left=256
+    roof=[False]*256
+    opened=[not ceiling]*256
+    previous=None
     for section in sorted(chunk['sections'],key=lambda s:s['Y'],reverse=True):
         states=section.get('block_states',{})
         palette=[material(p['Name']) for p in states.get('palette',[])]
-        if not any(palette): continue
+        if ceiling:
+            # Empty or omitted air sections count only after we passed a roof.
+            if previous is not None and previous-section['Y']>1:
+                opened=roof.copy()
+            previous=section['Y']
+        if not any(palette):
+            if ceiling: opened=roof.copy()
+            continue
         words=states.get('data',[])
         bits=max(4,(len(palette)-1).bit_length())
         per,mask=64//bits,(1<<bits)-1
@@ -137,7 +160,11 @@ def surface(chunk):
             for y in range(15,-1,-1):
                 idx=y*256+i
                 offset=(words[idx//per]>>(idx%per*bits))&mask if len(palette)>1 else 0
-                if palette[offset]:
+                if not palette[offset]:
+                    if ceiling and roof[i]: opened[i]=True
+                elif not opened[i]:
+                    roof[i]=True
+                else:
                     ink[i]=palette[offset]
                     heights[i]=16*section['Y']+y
                     left-=1
@@ -165,14 +192,23 @@ def minimum_view(centres):
             if -1875000<=x+dx<1875000 and -1875000<=z+dz<1875000}
 
 
+def interleave(groups):
+    # A long surface expedition must not crowd every smaller layer out of the report.
+    for batch in zip_longest(*(zip(repeat(dim), sorted(rows)) for dim,rows in groups.items())):
+        yield from (item for item in batch if item is not None)
+
+
 class Exploration:
     def __init__(self):
         self.chunks=set()
-        self.sheets=set()
+        self.layers={}
+        self.ceilings=set()
+        self.sheets={}
         self.pins={}
 
     def learn(self,body):
-        self.sheets.update(sheet_refs(body))
+        for ref in sheet_refs(body):
+            self.sheets.setdefault(ref[-1],set()).add(ref)
         # Keep centre cells separate until the save format is known. Never persist identity or exact position.
         pos=body.get('Pos',[])
         if (overworld(body) and len(pos)==3 and all(isinstance(n,(float,int)) and abs(n)<=30000000 for n in pos)):
@@ -181,13 +217,21 @@ class Exploration:
     def place(self,ident,entry):
         location=point(entry)
         if location and not ident.startswith('charted@'):
-            self.pins.setdefault(ident,location)
+            self.pins.setdefault(ident,(entry.get('dim',OVERWORLD),location))
 
-    def visit_log(self,packed):
+    def visit_layers(self,records):
+        for dim,record in records.items():
+            if dim==OVERWORLD or dim not in ROOTS or not isinstance(record,dict): continue
+            if record.get('ceiling') not in (0,1): continue
+            if record['ceiling']: self.ceilings.add(dim)
+            self.visit_log(record.get('chunks',()),dim)
+
+    def visit_log(self,packed,dimension=OVERWORLD):
+        cells=self.chunks if dimension==OVERWORLD else self.layers.setdefault(dimension,set())
         for value in packed:
             cx,cz=struct.unpack('<ii',struct.pack('<q',value))
             if abs(cx)<1875000 and abs(cz)<1875000:
-                self.chunks.add((cx,cz))
+                cells.add((cx,cz))
 
     def retain(self, world):
         # Older packs do not have the visit log. Retain anonymous occupied chunk
@@ -210,27 +254,49 @@ class Exploration:
         os.replace(out.name,file)
 
     def render(self,world,listed,read,decode):
-        markers=[[index,*self.pins[ident]] for index,ident in enumerate(listed) if ident in self.pins]
-        tiles=[]
+        maps={dim:dict(tiles=[],pins=[]) for dim in ROOTS}
+        for index,ident in enumerate(listed):
+            if ident in self.pins:
+                dim,location=self.pins[ident]
+                maps[dim]['pins'].append([index,*location])
         limited=False
         errors=(OSError,ValueError,KeyError,IndexError,TypeError,EOFError,zlib.error,struct.error)
-        for ref in sorted(self.sheets,reverse=True):
-            if len(tiles)>=MAX_SHEETS:
+        count=0
+        for dim,ref in interleave(self.sheets):
+            if count>=MAX_SHEETS:
                 limited=True
                 break
             try:
                 tile=sheet_tile(ref,read(world/'data'/f'map_{ref[0]}.dat')['data'])
-                if tile: tiles.append(tile)
+                if tile:
+                    maps[dim]['tiles'].append(tile)
+                    count+=1
             except errors:
                 continue
-        # View evidence determines all reads. Generated chunks, saved centres of regions and
-        # discovery labels never authorize terrain. Never interpolate between two positions.
-        for x,z in sorted(self.chunks)[:MAX_TILES]:
+        # Read only witnessed cells. A discovery or a generated neighbour grants no terrain.
+        roots={}
+        for dim in (OVERWORLD,*self.layers):
+            root=world
+            for part in (*Path(ROOTS[dim]).parts,'region'):
+                root=root/part
+                if root.is_symlink(): break
+            else:
+                roots[dim]=root.parent
+        for i,(dim,(x,z)) in enumerate(interleave({OVERWORLD:self.chunks,**self.layers})):
+            if i>=MAX_TILES:
+                limited=True
+                break
+            if dim not in roots: continue
             try:
-                pixels=read_chunk(world,x,z,decode)
+                pixels=read_chunk(roots[dim],x,z,decode,dim in self.ceilings)
                 if pixels and pixels.strip('.'):
-                    tiles.append([16*x,16*z,1,pixels])
+                    maps[dim]['tiles'].append([16*x,16*z,1,pixels])
             except errors:
                 continue
-        tiles.sort(key=lambda tile:-tile[2])
-        return dict(tiles=tiles,pins=markers,limited=limited or len(self.chunks)>MAX_TILES)
+        for layer in maps.values():
+            layer['tiles'].sort(key=lambda tile:-tile[2])
+        result=maps.pop(OVERWORLD)
+        result['limited']=limited
+        layers={k:v for k,v in maps.items() if v['tiles'] or v['pins']}
+        if layers: result['layers']=layers
+        return result

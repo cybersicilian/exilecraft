@@ -149,6 +149,7 @@ def snapshot(world, online):
     else:
         # The game's union is already masked per player. Never expand it a second time.
         atlas.visit_log(discoveries['visited'])
+        atlas.visit_layers(discoveries.get('visitedLayers',{}))
     geography=atlas.render(world,[ident for ident,_ in sites[:250]],read,read_nbt)
     events = timeline(saved('exile_legends_chronicle').get('entries', []), known)
     items, distance = finds(read(p, nbt=False)['stats'] for p in sorted(world.glob('stats/*.json')))

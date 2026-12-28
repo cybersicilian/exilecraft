@@ -1,11 +1,20 @@
 from pathlib import Path
 from tempfile import TemporaryDirectory
+import json
+import subprocess
 import requests
 import secrets
 from test_delivery import worker
 
 
 def check(path):
+    root=Path(__file__).resolve().parents[2]
+    rules=json.loads((root/'mods/exile-wilderness/src/main/resources/data/exile_wilderness/rings/dimensions.json').read_text())['dimensions']
+    expected={key:rule['scale'] for key,rule in rules.items()
+              if not rule.get('exempt') and rule.get('centre')!='origin' and rule.get('shape')!='square'}
+    script="import {globe} from './atlas.mjs';console.log(JSON.stringify(globe))"
+    layers=json.loads(subprocess.check_output(['node','--input-type=module','-e',script],cwd=Path(__file__).parent))
+    assert {key:v['scale'] for key,v in layers.items()}==expected|{'minecraft:overworld':1}
     write=secrets.token_urlsafe(48)
     server=secrets.token_urlsafe(48)
     with worker(path,'launcher',server,world=write) as (publisher,player):
@@ -53,6 +62,21 @@ def check(path):
         assert html.count('class="destination"')==1 and html.count('Salt Bay</b>')==1
         assert html.index('<explorer-map>')<html.index('id="finds"')<html.index('id="history"')
         assert 'aria-label="Places"' in html and 'aria-label="Search discoveries"' in html
+        dim='minecraft:the_nether'
+        layer=dict(tiles=tiles,pins=pins)
+        layered=dict(tiles=tiles,pins=[],limited=False,layers={dim:layer})
+        def send(a):
+            return anon.put(put,json=report|dict(atlas=a),headers=auth).status_code
+        for bad in [dict(layers={'minecraft:the_end':layer}),dict(layers={'minecraft:overworld':layer}),
+                    dict(layers={dim:layer|dict(uuid='private')}),dict(pins=pins),
+                    dict(layers={dim:layer|dict(tiles=[[0,0,1,'<'*256]])}),
+                    dict(layers={dim:layer|dict(tiles=tiles*4096)}),dict(layers=[])]:
+            assert send(layered|bad)==400
+        assert send(layered)==204
+        assert anon.get(snapshot).json()['atlas']==layered
+        html=anon.get(site+'/world').text
+        assert 'data-layer="minecraft:the_nether"' in html and 'Region · Nether' in html
+        assert 'aria-label="Map layer"' in html and 'value="exile_wilderness:core"' in html
         print('PASS world rendering, fallback, calendar boundaries, host and write isolation, private-field rejection')
 
 

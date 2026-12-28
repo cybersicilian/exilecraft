@@ -1,9 +1,22 @@
 // The browser receives sparse, already masked tiles. '.' never paints a pixel.
+// Sky to centre, then the parallel 1:1 world. Scales follow rings/dimensions.json.
+export const surface="minecraft:overworld";
+export const globe={
+  "aether:the_aether":{name:"Aether",scale:1},
+  "exile_wilderness:welkin":{name:"Welkin",scale:1},
+  [surface]:{name:"Overworld",scale:1},
+  "minetorio:biter_dimension":{name:"Hive",scale:1/2},
+  "undergarden:undergarden":{name:"Undergarden",scale:1/4},
+  "minecraft:the_nether":{name:"Nether",scale:1/8},
+  "exile_wilderness:core":{name:"Core",scale:1/16},
+  "deeperdarker:otherside":{name:"Otherside",scale:1,parallel:true}
+};
 const glyphs={
+  layers:"M2 7l10-5 10 5-10 5Zm0 5 10 5 10-5M2 17l10 5 10-5",
+  up:"m5 15 7-7 7 7",down:"m5 9 7 7 7-7",
   zoomIn:"M4 12h16M12 4v16",zoomOut:"M4 12h16",fit:"M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5M9 12h6m-3-3v6",
   expand:"M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6",
   mountain:"M2 19 9 5l4 8 3-6 6 12ZM6 11l3 2 2-3",
-  map:"M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3ZM9 2v17m6-14v17",
   flag:"M5 22V3m0 1c5-5 9 4 15 0v10c-6 4-10-5-15 0",home:"M3 10l9-7 9 7v11H3ZM9 21v-8h6v8",
   water:"M2 8q3-4 7 0t7 0q3-4 6 0M2 15q3-4 7 0t7 0q3-4 6 0",
   locate:"M12 2v4m0 12v4M2 12h4m12 0h4M4 12a8 8 0 1 0 16 0 8 8 0 1 0-16 0M11 12h2"
@@ -20,12 +33,22 @@ function control(action,title){
   return `<button type="button" data-cmd="${action}" aria-label="${title}" title="${title}">${icon(action)}</button>`;
 }
 export function atlas(s,directory){
-  const {pins,tiles,limited}=s.atlas??{pins:[],tiles:[]};
+  const {tiles=[],layers={},limited}=s.atlas??{};
+  const maps={[surface]:tiles,...Object.fromEntries(Object.entries(layers).map(([id,m])=>[id,m.tiles]))};
+  const options=Object.entries(globe).map(([id,{name,scale,parallel}])=>{
+    const label=name+(scale===1?"":" · 1∶"+1/scale);
+    const option=`<option data-scale="${scale}" data-name="${name}" value="${id}" ${id===surface?"selected":""}>${label}</option>`;
+    return parallel?`<optgroup label="Parallel world">${option}</optgroup>`:option;
+  }).join("");
   return `<section class="world-map" aria-labelledby="map-title" id="atlas">
     <explorer-map>
-      <template>${JSON.stringify(tiles)}</template>
+      <template>${JSON.stringify(maps)}</template>
       <div class="chart">
-      <h2 id="map-title">${icon("map")}Overworld<span class="readout" aria-live="polite"></span></h2>
+      <div class="layer-bar">
+        <h2 id="map-title"><label>${icon("layers")}<select aria-label="Map layer">${options}</select></label></h2>
+        ${control("up","Layer above")}${control("down","Layer below")}
+        <span class="readout" aria-live="polite"></span>
+      </div>
       <div class="viewport" aria-label="Overworld. Arrow keys pan, plus and minus zoom, Home fits the map." tabindex="0">
         <svg class="mist" aria-hidden="true" width="100%" height="100%">
           <filter id="clouds" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
@@ -38,7 +61,7 @@ export function atlas(s,directory){
         <div class="tools">${control("zoomIn","Zoom in")}${control("zoomOut","Zoom out")}${control("fit","Show all discoveries")}${control("expand","Expand map")}</div>
         <div class="ruler"><span></span><i></i></div>
         <div class="fogkey"><i></i>Unexplored</div>
-        ${!s.atlas?'<p class="unknown">Waiting for the first map report from the server.</p>':tiles.length||pins.length?"":'<p class="unknown">The terrain will appear as players explore.</p>'}
+        <p class="unknown" hidden>${s.atlas?"Explore this layer to reveal its terrain.":"Waiting for the first map report from the server."}</p>
       </div>
       ${limited?'<p class="caption">Some explored terrain exceeds the map limit.</p>':""}
       </div>
@@ -50,7 +73,12 @@ export function atlas(s,directory){
 export const atlasStyle=`
 explorer-map{display:grid;grid-template-columns:minmax(0,1fr) minmax(366px,35%);gap:18px;--height:clamp(474px,calc(100svh - 262px),760px)}
 .chart{display:flex;flex-direction:column;min-width:0;min-height:var(--height)}
-.chart h2{padding:0 14px;min-height:46px;flex-wrap:wrap;gap:8px}
+.layer-bar,.layer-bar label{display:flex;align-items:center;gap:6px}
+.layer-bar{padding:5px 12px;min-height:46px;flex-wrap:wrap}
+.layer-bar select{max-width:none;color:var(--fg);font-size:15px}
+.layer-bar button{color:var(--gold);border:1px solid var(--rule);min-width:34px;justify-content:center}
+.layer-bar button:disabled{opacity:.32;cursor:default}
+.layer-bar option,.layer-bar optgroup{background:var(--night)}
 .readout{margin-left:auto;color:var(--dim);font-weight:500;font-size:12px;letter-spacing:0;overflow-wrap:anywhere}
 .readout b{color:var(--sky);margin-right:10px}
 .directory{display:flex;min-width:0;flex-direction:column;gap:14px;height:var(--height)}
@@ -92,7 +120,8 @@ body:has(.expanded){overflow:hidden}
 @media(max-width:830px){
   explorer-map{grid-template-columns:minmax(0,1fr);gap:12px}
   .chart{min-height:0;height:clamp(340px,47svh,492px)}
-  .chart h2{min-height:40px;padding:4px 10px;font-size:16px}
+  .layer-bar{padding:4px 8px;gap:4px}
+  .layer-bar select{font-size:14px}
   .expanded .chart{height:100%}
   .directory{height:auto;gap:12px}
   .readout{font-size:11px}
@@ -131,25 +160,53 @@ class ExplorerMap extends HTMLElement{
   connectedCallback(){
     if(!this.querySelector('canvas')) return;
     const q=s=>this.querySelector(s), view=q('.viewport'),canvas=q('canvas'),ctx=canvas.getContext('2d');
-    const tiles=JSON.parse(q('template').content.textContent).map(decode);
-    const places=Array.from(this.querySelectorAll('.destination'),button=>{
+    const maps=JSON.parse(q('template').content.textContent);
+    const picker=q('.layer-bar select'),up=q('[data-cmd=up]'),down=q('[data-cmd=down]');
+    const options=new Map(Array.from(picker.options,o=>[o.value,o]));
+    const stack=Array.from(options.values()).filter(o=>!o.closest('optgroup'));
+    const destinations=Array.from(this.querySelectorAll('.destination'),button=>{
       const label=button.querySelector('b').textContent;
       const pin=document.createElement('button'),span=document.createElement('span');
       span.textContent=label;
       pin.className='map-pin';pin.title=label;pin.setAttribute('aria-label','Locate '+label);
       pin.append(button.querySelector('svg').cloneNode(true),span);q('.pins').append(pin);
-      const item={x:+button.dataset.x,z:+button.dataset.z,button,pin,label};
+      const item={layer:button.dataset.layer,x:+button.dataset.x,z:+button.dataset.z,button,pin,label};
       pin.onclick=()=>pick(item);
       return item;
     });
     let W,H,ratio,chosen=null,frame=0;
-    const state=this.initial||{x:0,z:0,scale:1,auto:true,wide:false};
+    const state={layer:picker.value,x:0,z:0,scale:1,auto:true,wide:false};
     const project=(x,z)=>[(x-state.x)*state.scale+W/2,(z-state.z)*state.scale+H/2];
-    const boxes=tiles.map(t=>t.box);
-    const chunks=tiles.filter(t=>t.span===16).length;
-    const summary=[[chunks,'chunk'],[tiles.length-chunks,'sheet']].filter(([n])=>n)
-      .map(([n,unit])=>n.toLocaleString('en-US')+' '+unit+(n===1?'':'s')).join(' · ');
-    const all=boxes.concat(places.map(p=>[p.x,p.z,p.x,p.z]));
+    let tiles,places,boxes,all,summary;
+    function loadLayer(id){
+      state.layer=picker.value=id;
+      const opt=picker.selectedOptions[0],index=stack.indexOf(opt);
+      up.disabled=index<=0;down.disabled=index<0||index===stack.length-1;
+      view.setAttribute('aria-label',opt.dataset.name+'. Arrow keys pan, plus and minus zoom, Home fits the map.');
+      for(const p of destinations) p.pin.hidden=true;
+      places=destinations.filter(p=>p.layer===id);
+      tiles=(maps[id]||[]).map(decode);
+      boxes=tiles.map(t=>t.box);
+      all=boxes.concat(places.map(p=>[p.x,p.z,p.x,p.z]));
+      const chunks=tiles.filter(t=>t.span===16).length;
+      summary=[[chunks,'chunk'],[tiles.length-chunks,'sheet']].filter(([n])=>n)
+        .map(([n,unit])=>n.toLocaleString('en-US')+' '+unit+(n===1?'':'s')).join(' · ');
+      q('.unknown').hidden=all.length>0;
+      if(!all.length) summary='Unexplored';
+    }
+    function changeLayer(id){
+      const old=options.get(state.layer);
+      loadLayer(id);
+      // A manually chosen point stays at the same latitude and longitude.
+      const factor=Number(picker.selectedOptions[0].dataset.scale)/Number(old.dataset.scale);
+      state.x*=factor;state.z*=factor;state.scale=clamp(state.scale/factor,.000001,32);
+      if(state.auto) overview();
+      select(null);draw();
+    }
+    picker.onchange=()=>changeLayer(picker.value);
+    const step=n=>changeLayer(stack[stack.indexOf(picker.selectedOptions[0])+n].value);
+    up.onclick=()=>step(-1);
+    down.onclick=()=>step(1);
     function fit(bounds){
       if(!bounds.length) return;
       const x1=Math.min(...bounds.map(b=>b[0])),z1=Math.min(...bounds.map(b=>b[1]));
@@ -206,7 +263,7 @@ class ExplorerMap extends HTMLElement{
     function select(p){
       chosen=p;
       const info=q('.readout');info.replaceChildren();
-      for(const item of places){
+      for(const item of destinations){
         item.button.classList.toggle('active',item===p);
         item.pin.classList.toggle('active',item===p);
         item.button.setAttribute('aria-current',item===p?'location':'false');
@@ -220,6 +277,7 @@ class ExplorerMap extends HTMLElement{
       }else info.textContent=summary;
     }
     function pick(p){
+      if(p.layer!==state.layer) loadLayer(p.layer);
       state.x=p.x;state.z=p.z;state.auto=false;
       state.scale=Math.max(state.scale,Math.min(6,W/60));select(p);draw();
     }
@@ -229,7 +287,7 @@ class ExplorerMap extends HTMLElement{
       state.x+=(x-W/2)*(1/prev-1/state.scale);
       state.z+=(y-H/2)*(1/prev-1/state.scale);draw();
     }
-    function home(){state.auto=false;fit(all);select(null);draw()}
+    function home(){state.auto=true;fit(all);select(null);draw()}
     function expand(wide){
       state.wide=wide;this.classList.toggle('expanded',wide);
       const button=q('[data-cmd=expand]');
@@ -295,16 +353,17 @@ class ExplorerMap extends HTMLElement{
       e.preventDefault();
     };
     this.camera=()=>({...state,selection:chosen&&[chosen.x,chosen.z,chosen.label]});
-    this.jump=id=>{const p=places.find(p=>p.button.dataset.site===id);if(p){pick(p);view.focus({preventScroll:true});if(view.getBoundingClientRect().bottom<100||view.getBoundingClientRect().top<0)view.scrollIntoView({block:'center'})}};
+    this.jump=id=>{const p=destinations.find(p=>p.button.dataset.site===id);if(p){pick(p);view.focus({preventScroll:true});if(view.getBoundingClientRect().bottom<100||view.getBoundingClientRect().top<0)view.scrollIntoView({block:'center'})}};
     this.restore=value=>{
       if(!value)return;
       Object.assign(state,value);
+      if(picker.value!==state.layer) loadLayer(state.layer);
       if(state.wide)toggle(true);
       const saved=value.selection;
       select(saved&&places.find(p=>p.x===saved[0]&&p.z===saved[1]&&p.label===saved[2]));
       resize();
     };
-    select(null);resize();
+    loadLayer(state.layer);select(null);resize();
     const observer=new ResizeObserver(resize);observer.observe(view);
     this.dispose=()=>{observer.disconnect();cancelAnimationFrame(frame)};
   }

@@ -1,5 +1,5 @@
 import {secret} from "./friends.mjs";
-import {atlasClient} from "./atlas.mjs";
+import {atlasClient,globe,surface} from "./atlas.mjs";
 import {almanac,live} from "./almanac.mjs";
 
 const key="world/current.json";
@@ -15,21 +15,28 @@ const date=n=>integer(n,-10000000,10000000);
 function validAtlas(a,sites) {
   const coord=n=>integer(n,-30002048,30002048);
   const ids=new Set();
-  if (!row(a,["pins","tiles","limited"]) || typeof a.limited!=="boolean") return false;
-  if (!list(a.pins,sites.length,p=>{
-    if (!Array.isArray(p)||p.length!==3||!integer(p[0],0,sites.length-1)||ids.has(p[0])) return false;
-    ids.add(p[0]);
-    return coord(p[1]) && coord(p[2]);
-  })) return false;
   let sheets=0,chunks=0;
-  return list(a.tiles,4144,t=>{
-    if (!Array.isArray(t)||t.length!==4) return false;
-    const [x,z,step,ink]=t;
-    if (!coord(x)||!coord(z)||![1,2,4,8,16].includes(step)||typeof ink!=="string") return false;
-    if (ink.length===16384) {if (++sheets>48) return false;}
-    else if (ink.length!==256||step!==1||x%16||z%16||++chunks>4096) return false;
-    return /^[.E-h]+$/.test(ink) && /[E-h]/.test(ink);
-  });
+  function layer(map){
+    if (!list(map.pins,sites.length,p=>{
+      if (!Array.isArray(p)||p.length!==3||!integer(p[0],0,sites.length-1)||ids.has(p[0])) return false;
+      ids.add(p[0]);
+      return coord(p[1]) && coord(p[2]);
+    })) return false;
+    return list(map.tiles,4144,t=>{
+      if (!Array.isArray(t)||t.length!==4) return false;
+      const [x,z,step,ink]=t;
+      if (!coord(x)||!coord(z)||![1,2,4,8,16].includes(step)||typeof ink!=="string") return false;
+      if (ink.length===16384) {if (++sheets>48) return false;}
+      else if (ink.length!==256||step!==1||x%16||z%16||++chunks>4096) return false;
+      return /^[.E-h]+$/.test(ink) && /[E-h]/.test(ink);
+    });
+  }
+  const fields=["pins","tiles","limited"];
+  if (!a||typeof a.limited!=="boolean"||!layer(a)) return false;
+  if (row(a,fields)) return true;
+  return row(a,[...fields,"layers"]) && a.layers && typeof a.layers==="object" && !Array.isArray(a.layers) &&
+    Object.entries(a.layers).every(([id,m])=>id!==surface && Object.hasOwn(globe,id) &&
+      row(m,["pins","tiles"]) && layer(m));
 }
 
 // Reject unknown fields at every level. The public route cannot select arbitrary bucket keys.

@@ -24,7 +24,8 @@ class AtlasTest(unittest.TestCase):
         with patch.object(atlas,'read_chunk') as chunk:
             result=seen.render(Path('.'),['river:1','region:2','charted@x','peak:1'],None,None)
             chunk.assert_not_called()
-        self.assertEqual(result,dict(tiles=[],pins=[[1,8192,-5012]],limited=False))
+        self.assertEqual(result,dict(tiles=[],pins=[[1,8192,-5012]],limited=False,
+                                     layers={"minecraft:the_nether":dict(tiles=[],pins=[[3,0,0]])}))
 
     def test_only_occupied_overworld_cells(self):
         seen=atlas.Exploration()
@@ -103,6 +104,10 @@ class AtlasTest(unittest.TestCase):
             data['exile_wilderness_discoveries.dat']['data']['visited']=[3]
             report=world_page.snapshot(root,[1,8])
             self.assertEqual([t[:2] for t in report['atlas']['tiles']],[[-16,16],[48,0]])
+            data['exile_wilderness_discoveries.dat']['data']['visitedLayers']={
+                'minecraft:the_nether':dict(chunks=[5],ceiling=1)}
+            report=world_page.snapshot(root,[1,8])
+            self.assertEqual(report['atlas']['layers']['minecraft:the_nether']['tiles'][0][:2],[80,0])
             for text in ['Unknown','112.5','village:1','a.dat','90.0']:
                 self.assertNotIn(text,json.dumps(report))
 
@@ -121,6 +126,62 @@ class AtlasTest(unittest.TestCase):
         self.assertEqual(seen.chunks,cells)
         self.assertTrue({(-6,3),(48,0)}<=seen.chunks)
         self.assertFalse({(-7,5),(49,0),(48,8),(15,0)} & seen.chunks)
+
+    def test_globe_matches_dimension_borders_and_caps_are_shared(self):
+        config=Path(__file__).resolve().parents[1]/'mods/exile-wilderness/src/main/resources/data/exile_wilderness/rings/dimensions.json'
+        rules=json.loads(config.read_text())['dimensions']
+        globe={k for k,v in rules.items() if not v.get('exempt') and v.get('centre')!='origin'
+               and v.get('shape')!='square'}
+        self.assertEqual(set(atlas.ROOTS),globe|{atlas.OVERWORLD})
+        seen=atlas.Exploration()
+        seen.visit_log(range(50))
+        seen.visit_layers({k:dict(chunks=[0],ceiling=0) for k in [*globe,'minecraft:the_end','../../private',atlas.OVERWORLD]})
+        with patch.object(atlas,'MAX_TILES',8),patch.object(atlas,'read_chunk',return_value='F'*256) as read:
+            report=seen.render(Path('world'),[],None,None)
+        self.assertTrue(report['limited'])
+        self.assertEqual(set(report['layers']),globe)
+        self.assertEqual(len(report['tiles']),1)
+        self.assertEqual(read.call_count,8)
+        self.assertEqual({c.args[0] for c in read.call_args_list},
+                         {Path('world')/path for path in atlas.ROOTS.values()})
+
+    def test_nether_roof_and_surface_are_independent(self):
+        dim='minecraft:the_nether'
+        def section(y,name):
+            return dict(Y=y,block_states=dict(palette=[dict(Name=name)]))
+        chunk=dict(sections=[section(4,'air'),section(3,'bedrock'),section(1,'lava')],
+                   xPos=0,zPos=0,Status='minecraft:full')
+        raw=zlib.compress(json.dumps(chunk).encode())
+        header=bytearray(8192)
+        struct.pack_into('>I',header,0,(2<<8)|1)
+        with TemporaryDirectory() as folder:
+            world=Path(folder)
+            for root in (world,world/'DIM-1'):
+                (root/'region').mkdir(parents=True)
+                (root/'region/r.0.0.mca').write_bytes(header+struct.pack('>IB',len(raw)+1,2)+raw)
+            seen=atlas.Exploration()
+            seen.visit_log([0])
+            seen.visit_layers({dim:dict(chunks=[0],ceiling=1)})
+            report=seen.render(world,[],None,json.loads)
+            self.assertEqual(report['tiles'][0][3],chr(65+5*4+1)*256)
+            self.assertEqual(report['layers'][dim]['tiles'][0][3],chr(65+9*4+1)*256)
+        chunk['sections'].insert(2,section(2,'stone'))
+        self.assertEqual(atlas.surface(chunk,True),'.'*256)
+        chunk['sections'][2]=section(2,'air')
+        self.assertEqual(atlas.surface(chunk,True),chr(65+9*4+1)*256)
+
+    def test_layer_sheet_cannot_paint_overworld(self):
+        dim='exile_wilderness:welkin'
+        ref=dict(dimension=dim,scale=0,id=4,x=0,z=0)
+        seen=atlas.Exploration()
+        seen.learn({'exile_wilderness:atlas':{'maps':[ref]}})
+        data=dict(dimension=dim,xCenter=0,zCenter=0,scale=0,colors=bytes([48])+bytes(16383))
+        def report():
+            return seen.render(Path('.'),[],lambda _:dict(data=data),None)
+        self.assertFalse(report()['tiles'])
+        self.assertEqual(report()['layers'][dim]['tiles'][0][3].count('.'),16383)
+        data['dimension']=atlas.OVERWORLD
+        self.assertNotIn('layers',report())
 
     def test_visits_stay_with_world(self):
         with TemporaryDirectory() as folder,patch.dict(os.environ,STATE_DIRECTORY=folder):
