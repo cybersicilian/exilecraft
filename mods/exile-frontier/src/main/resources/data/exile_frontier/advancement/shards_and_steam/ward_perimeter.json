@@ -1,0 +1,81 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_core"
+    }
+  ],
+  "parent": "exile_frontier:shards_and_steam/ward_apothecary",
+  "display": {
+    "icon": {
+      "id": "minecraft:iron_door"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.shards_and_steam.ward_perimeter"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.shards_and_steam.ward_perimeter.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "minecraft:iron_door",
+        "count": 1
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "minecraft:bell",
+        "count": 1
+      }
+    },
+    "c2": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "exile_core:chime_lily",
+        "count": 1
+      }
+    },
+    "c3": {
+      "trigger": "exile_core:where",
+      "conditions": {
+        "biome": "exile_frontier:dissonance"
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:shards_and_steam/ward_apothecary"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "c1"
+    ],
+    [
+      "c2"
+    ],
+    [
+      "c3"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

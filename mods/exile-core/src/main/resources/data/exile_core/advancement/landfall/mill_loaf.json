@@ -1,0 +1,61 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "parent": "exile_core:landfall/flour",
+  "display": {
+    "icon": {
+      "id": "exile_core:ash_flatbread"
+    },
+    "title": {
+      "translate": "exile_core.adv.landfall.mill_loaf"
+    },
+    "description": {
+      "translate": "exile_core.adv.landfall.mill_loaf.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "create:dough",
+        "count": 1
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "eat",
+        "match": "exile_core:ash_flatbread",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_core:landfall/flour"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "c1"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

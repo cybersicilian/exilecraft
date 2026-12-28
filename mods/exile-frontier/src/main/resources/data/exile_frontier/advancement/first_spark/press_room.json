@@ -1,0 +1,61 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "computercraft"
+    }
+  ],
+  "parent": "exile_frontier:first_spark/courier_disk",
+  "display": {
+    "icon": {
+      "id": "computercraft:printer"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.first_spark.press_room"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.first_spark.press_room.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "computercraft:printer",
+        "count": 1
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "computercraft:printed_page",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:first_spark/courier_disk"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "c1"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

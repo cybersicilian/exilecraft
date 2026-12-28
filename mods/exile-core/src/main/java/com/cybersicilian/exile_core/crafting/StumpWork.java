@@ -242,7 +242,7 @@ final class StumpWork {
      */
     static void beat(Worker who, StationKind kind) {
         if (kind == StationKind.PREP_TABLE) Beats.beat(who, WorkBeat.KNEAD, "kitchen");
-        else if (kind == StationKind.ARCANA_BENCH) Beats.beat(who, WorkBeat.INSCRIBE, "arcana");
+        else if (kind == StationKind.ARCANA_BENCH || kind == StationKind.HEARTBLOOD_ALTAR) Beats.beat(who, WorkBeat.INSCRIBE, "arcana");
         else if (kind == StationKind.SEWING_TABLE) Beats.beat(who, WorkBeat.BIND, "textile");   // needle and thread (#1809)
         else Beats.beat(who, WorkBeat.TAP, "joinery");
     }

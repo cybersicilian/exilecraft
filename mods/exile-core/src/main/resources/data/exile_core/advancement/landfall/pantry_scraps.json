@@ -1,0 +1,56 @@
+{
+  "parent": "exile_core:landfall/pantry_row",
+  "display": {
+    "icon": {
+      "id": "exile_core:lined_landfill"
+    },
+    "title": {
+      "translate": "exile_core.adv.landfall.pantry_scraps"
+    },
+    "description": {
+      "translate": "exile_core.adv.landfall.pantry_scraps.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "craft",
+        "match": "exile_core:landfill",
+        "count": 1
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "exile_core:lined_landfill",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_core:landfall/pantry_row"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "c1"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

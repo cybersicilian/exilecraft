@@ -1,7 +1,7 @@
-Redstone Probe Connector
+Signal Probe Connector
 Comparatively exciting
-Probe Connectors are a compact device with many functions of the §2redstone comparator§r.<br>
-Comparator signal levels will be output on the redstone wire connected. Additionally, a §lsignal thresholds§r can be set where the probe will only output if the signal is above the given threshold.<br>
+Probe Connectors are a compact device with many functions of the §2signal comparator§r.<br>
+Comparator signal levels will be output on the signal wire connected. Additionally, a §lsignal thresholds§r can be set where the probe will only output if the signal is above the given threshold.<br>
 These probes can operate on two channels, sending their read signal on one while still receiving and outputting signals on another. All these settings are configured by using the Engineer's Screwdriver.<br>
 Note that many multiblocks feature comparator-support, as described on the following pages. Where available, the power control surface of the multiblock is the designated spot to connect a comparator or probe connector.<np>
 §lTank: §rAs detailed in its <link;tank;manual entry>

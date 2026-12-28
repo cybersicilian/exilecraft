@@ -29,11 +29,23 @@
         "match": "celestech:magnetic_rolling_mill",
         "count": 1
       }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:above_the_sky/plasma_arc"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
     [
       "c0"
+    ],
+    [
+      "after"
     ]
   ]
 }

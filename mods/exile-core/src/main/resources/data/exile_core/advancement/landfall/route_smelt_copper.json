@@ -1,5 +1,5 @@
 {
-  "parent": "exile_core:landfall/route_find_copper",
+  "parent": "exile_core:landfall/route_bellows",
   "display": {
     "icon": {
       "id": "exile_core:crucible"
@@ -35,6 +35,15 @@
         ],
         "any": false
       }
+    },
+    "after:exile_core:landfall/route_bellows": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_core:landfall/route_bellows"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
@@ -43,6 +52,9 @@
     ],
     [
       "after"
+    ],
+    [
+      "after:exile_core:landfall/route_bellows"
     ]
   ]
 }

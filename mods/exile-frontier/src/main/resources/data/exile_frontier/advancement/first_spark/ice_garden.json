@@ -1,0 +1,61 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "aquamirae"
+    }
+  ],
+  "parent": "exile_frontier:first_spark/frozen_sea",
+  "display": {
+    "icon": {
+      "id": "aquamirae:wisteria_niveis"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.first_spark.ice_garden"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.first_spark.ice_garden.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "aquamirae:wisteria_niveis",
+        "count": 1
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "aquamirae:oxyhelium",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:first_spark/frozen_sea",
+          "exile_frontier:first_spark/root"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "c1"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

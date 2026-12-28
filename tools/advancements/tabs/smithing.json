@@ -150,7 +150,7 @@
       ],
       "icon": "alloyed:steel_ingot",
       "title": "Steel",
-      "description": "Steel comes from the blast furnace. At Smithing 20 the anvil works ring 4 parts, and steel is their metal.",
+      "description": "Reach Smithing level 20. Get a steel ingot from a blast furnace. Forge parts or cast metal at a smeltery to train Smithing.",
       "criteria": [
         {
           "kind": "have",
@@ -161,7 +161,7 @@
           "kind": "skill",
           "skill": "smithing",
           "level": 20,
-          "say": "Smithing 20"
+          "say": "Reach Smithing level 20"
         }
       ]
     },
@@ -221,7 +221,7 @@
       "frame": "goal",
       "icon": "tconstruct:sledge_hammer",
       "title": "The trip hammer",
-      "description": "At Smithing 70, build the trip-hammer forge beside the anvil and turn its shaft: rotation strikes for you.",
+      "description": "Reach Smithing level 70. Form a Trip-Hammer Forge beside the anvil. Connect a rotating shaft to power the hammer. Forging parts and casting metal train Smithing.",
       "criteria": [
         {
           "kind": "hint",
@@ -233,7 +233,7 @@
           "kind": "skill",
           "skill": "smithing",
           "level": 70,
-          "say": "Smithing 70"
+          "say": "Reach Smithing level 70"
         }
       ]
     },
@@ -274,13 +274,13 @@
       "frame": "challenge",
       "icon": "minecraft:netherite_upgrade_smithing_template",
       "title": "Maker's mark",
-      "description": "Reach Smithing 99 and quench a forged part.",
+      "description": "Reach Smithing level 99. Heat a part at the forge, hammer it to shape and quench it. Forging and casting metal at a smeltery both train Smithing.",
       "criteria": [
         {
           "kind": "skill",
           "skill": "smithing",
           "level": 99,
-          "say": "Smithing 99"
+          "say": "Reach Smithing level 99"
         },
         {
           "kind": "hint",

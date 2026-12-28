@@ -39,6 +39,24 @@
         ],
         "any": false
       }
+    },
+    "after:exile_frontier:tolling_ring/route_smeltery": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:tolling_ring/route_smeltery"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:tolling_ring/route_cast_iron": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:tolling_ring/route_cast_iron"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
@@ -47,6 +65,12 @@
     ],
     [
       "after"
+    ],
+    [
+      "after:exile_frontier:tolling_ring/route_smeltery"
+    ],
+    [
+      "after:exile_frontier:tolling_ring/route_cast_iron"
     ]
   ]
 }

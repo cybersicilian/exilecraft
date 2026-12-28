@@ -39,10 +39,16 @@ public final class RoomClimate {
      * @param skyGlass   glass in the shell with open sky above it (a glass roof)
      * @param cover      solid blocks between the room's ceiling and the sky
      * @param insulation the shell's average insulation, 0 (glass) to 1 (wool)
+     * @param control    adjustable sources in the room, before spreading their effect over its volume
      * @param lamps      lit grow lights inside or in the shell, for the grow room's LIT test ({@link GrowRoom})
      */
     public record Effects(boolean enclosed, int volume, int floorArea, int heat, int cold, int water, int crops,
-                          int skyGlass, int cover, double insulation, int lamps) {
+                          int skyGlass, int cover, double insulation, int lamps, Control control) {
+        public Effects(boolean enclosed, int volume, int floorArea, int heat, int cold, int water, int crops,
+                       int skyGlass, int cover, double insulation, int lamps) {
+            this(enclosed, volume, floorArea, heat, cold, water, crops, skyGlass, cover, insulation, lamps, Control.NONE);
+        }
+
         /** No scan: the room reads as outdoors. */
         public static final Effects NONE = new Effects(false, 0, 0, 0, 0, 0, 0, 0, 0, 0.0, 0);
 
@@ -50,6 +56,20 @@ public final class RoomClimate {
         public Effects(boolean enclosed, int volume, int floorArea, int heat, int cold, int water, int crops,
                        int skyGlass, int cover, double insulation) {
             this(enclosed, volume, floorArea, heat, cold, water, crops, skyGlass, cover, insulation, 0);
+        }
+    }
+
+    /** Signed heat sources and percentage points of humidity per reference volume. */
+    public record Control(int heat, int moisture) {
+        public static final Control NONE = new Control(0, 0);
+
+        public Control plus(Control other) {
+            return new Control(heat + other.heat, moisture + other.moisture);
+        }
+
+        /** A shallow pan spreads the heat or chill beneath it. Water covers the salt until it evaporates. */
+        public static Control pan(int water, int salt, boolean heated, boolean chilled) {
+            return new Control((heated ? 1 : 0) - (chilled ? 1 : 0), water > 0 ? 10 * water : -10 * salt);
         }
     }
 
@@ -115,12 +135,12 @@ public final class RoomClimate {
         double spread = REF_VOLUME / Math.max(REF_VOLUME, e.volume());
         double kept = 0.5 + 0.5 * shelter;
         double t = out.tempC() + (GROUND_C - out.tempC()) * shelter;
-        t += PER_SOURCE_C * spread * kept * (e.heat() - e.cold());
+        t += PER_SOURCE_C * spread * kept * (e.heat() - e.cold() + e.control().heat());
         double roof = e.floorArea() <= 0 ? 0 : Math.min(1.0, (double) e.skyGlass() / e.floorArea());
         t += SUN_C * roof * clamp(sun, 0, 1);
         double depth = depthShelter(e);
         double h = out.humidity() + (0.5 - out.humidity()) * shelter + 0.2 * depth;
-        h += spread * (0.1 * e.water() + 0.02 * e.crops() - 0.05 * e.heat());
+        h += spread * (0.1 * e.water() + 0.02 * e.crops() - 0.05 * e.heat() + e.control().moisture() / 100.0);
         return new Reading(clamp(t, -30, 60), clamp(h, 0, 1));
     }
 

@@ -45,6 +45,15 @@
         ],
         "any": false
       }
+    },
+    "after:exile_frontier:tolling_ring/route_anvil": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:tolling_ring/route_anvil"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
@@ -53,6 +62,9 @@
     ],
     [
       "after"
+    ],
+    [
+      "after:exile_frontier:tolling_ring/route_anvil"
     ]
   ]
 }

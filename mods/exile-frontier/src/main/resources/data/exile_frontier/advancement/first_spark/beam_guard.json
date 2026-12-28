@@ -1,0 +1,77 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "creategbd"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "createbigcannons:solid_shot"
+    }
+  ],
+  "parent": "exile_frontier:first_spark/cannon",
+  "display": {
+    "icon": {
+      "id": "creategbd:guardian_beam_capacitor"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.first_spark.beam_guard"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.first_spark.beam_guard.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:slain",
+      "conditions": {
+        "match": "minecraft:guardian",
+        "count": 1
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "creategbd:guardian_beam_capacitor",
+        "count": 1
+      }
+    },
+    "c2": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "creategbd:basic_laser_turret",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:first_spark/cannon",
+          "exile_frontier:first_spark/root",
+          "exile_frontier:first_spark/monument"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "c1"
+    ],
+    [
+      "c2"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

@@ -39,7 +39,11 @@
       "farmersdelight:cutting_board",
       "minecraft:smooth_stone_slab"
     ],
-    "B": "minecraft:barrel",
+    "B": [
+      "exile_core:oak_chest",
+      "#c:chests/wooden",
+      "minecraft:barrel"
+    ],
     "G": [
       "minecraft:spruce_fence_gate",
       "#minecraft:fence_gates"

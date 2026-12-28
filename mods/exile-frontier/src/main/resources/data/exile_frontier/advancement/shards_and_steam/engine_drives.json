@@ -1,0 +1,77 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create_connected"
+    }
+  ],
+  "parent": "exile_frontier:shards_and_steam/engine_isolation",
+  "display": {
+    "icon": {
+      "id": "create_connected:freewheel_clutch"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.shards_and_steam.engine_drives"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.shards_and_steam.engine_drives.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "create_connected:freewheel_clutch",
+        "count": 1
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "create_connected:centrifugal_clutch",
+        "count": 1
+      }
+    },
+    "c2": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "create:gearbox",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:shards_and_steam/engine_isolation"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "c1"
+    ],
+    [
+      "c2"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

@@ -3,7 +3,8 @@
   "script": "deepsong",
   "people": "exile_legends:deep_ones",
   "species": [
-    "deep_one"
+    "deep_one",
+    "crustfolk"
   ],
   "kin": [
     "tide"

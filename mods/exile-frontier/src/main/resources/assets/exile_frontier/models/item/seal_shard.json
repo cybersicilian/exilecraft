@@ -1,7 +1,6 @@
 {
-  "_comment": "Stand-in: vanilla textures until its own art is drawn (docs/sprite-style.md; #2295).",
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "minecraft:item/amethyst_shard"
+    "layer0": "exile_frontier:item/seal_shard"
   }
 }

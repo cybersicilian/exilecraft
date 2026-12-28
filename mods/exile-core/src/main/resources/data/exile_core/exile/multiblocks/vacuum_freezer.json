@@ -1,0 +1,79 @@
+{
+  "_comment": "Freeze snow into portable water for an enclosed lunar base. Use 4 × Snow Block on the Vacuum Freezer to get 1 × Ice.",
+  "controller": "C",
+  "layers": [
+    [
+      "BBBBB",
+      "BBBBB",
+      "BBBBB",
+      "BBCBB"
+    ],
+    [
+      "SSSSS",
+      "S   S",
+      "S   S",
+      "     "
+    ],
+    [
+      "S   S",
+      "S   S",
+      "S   S",
+      "     "
+    ],
+    [
+      "BBBBB",
+      " BBB ",
+      "     ",
+      "     "
+    ]
+  ],
+  "keys": {
+    "B": "minecraft:purpur_block",
+    "S": "exile_core:lead_glass",
+    "C": "minecraft:end_stone_bricks"
+  },
+  "form": {
+    "parts": {
+      "C": "plate",
+      "S": "frame",
+      "B": "bed"
+    },
+    "control": {
+      "part": "plate",
+      "face": "south"
+    },
+    "process": {
+      "input": "minecraft:snow_block",
+      "cost": 4,
+      "recovery": 130,
+      "output": "minecraft:ice",
+      "count": 1
+    },
+    "mechanism": "basin",
+    "model": "exile_core:formed/vacuum_freezer",
+    "body": {
+      "scale": 1.6667,
+      "at": [
+        8,
+        32,
+        -16
+      ]
+    },
+    "signature": {
+      "part": "paddle",
+      "model": "exile_core:formed/vacuum_freezer_paddle",
+      "pivot": [
+        8,
+        24,
+        -8
+      ],
+      "axis": "y",
+      "motion": "spin",
+      "scale": 1
+    }
+  },
+  "upgrades": {
+    "slots": 4,
+    "act": 9
+  }
+}

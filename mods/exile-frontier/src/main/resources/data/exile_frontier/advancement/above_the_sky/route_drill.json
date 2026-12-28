@@ -5,7 +5,7 @@
       "modid": "oritech"
     }
   ],
-  "parent": "exile_frontier:above_the_sky/route_carbide",
+  "parent": "exile_frontier:above_the_sky/route_moon_home",
   "display": {
     "icon": {
       "id": "oritech:deep_drill_block"
@@ -39,6 +39,15 @@
         ],
         "any": false
       }
+    },
+    "after:exile_frontier:above_the_sky/route_carbide": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:above_the_sky/route_carbide"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
@@ -47,6 +56,9 @@
     ],
     [
       "after"
+    ],
+    [
+      "after:exile_frontier:above_the_sky/route_carbide"
     ]
   ]
 }

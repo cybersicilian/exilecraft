@@ -1,0 +1,29 @@
+{
+  "station": "exile_core:heartblood_altar",
+  "skill": "arcana",
+  "xp_per_ingredient": 1.0,
+  "reach": 4,
+  "recipes": [
+    "exile_frontier:air_lure",
+    "exile_frontier:cannon_frame",
+    "exile_frontier:cracked_tuning_fork",
+    "exile_frontier:cracked_tuning_fork_without_create",
+    "exile_frontier:crucible_harness",
+    "exile_frontier:fulgurium_fuse_plate",
+    "exile_frontier:glazed_crown",
+    "exile_frontier:harmonizer",
+    "exile_frontier:keepers_crucible",
+    "exile_frontier:kindled_crucible",
+    "exile_frontier:mended_fork",
+    "exile_frontier:sculk_tuning_bell",
+    "exile_frontier:seal_harness",
+    "exile_frontier:sounding_weight",
+    "exile_frontier:starfire_lure",
+    "exile_frontier:starwatch_chart_chord",
+    "exile_frontier:starwatch_chart_fall",
+    "exile_frontier:starwatch_chart_voice",
+    "exile_frontier:storm_lens",
+    "exile_frontier:tinted_lens",
+    "exile_frontier:uncapping_knife"
+  ]
+}

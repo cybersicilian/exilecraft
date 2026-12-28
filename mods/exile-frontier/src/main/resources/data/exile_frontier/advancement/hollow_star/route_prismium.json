@@ -1,5 +1,5 @@
 {
-  "parent": "exile_frontier:hollow_star/root",
+  "parent": "exile_frontier:hollow_star/route_residents",
   "display": {
     "icon": {
       "id": "exile_frontier:prismium_ingot"
@@ -25,38 +25,29 @@
         "any": false
       }
     },
-    "after:exile_frontier:hollow_star/route_escapement": {
+    "after": {
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:hollow_star/route_escapement"
+          "exile_frontier:hollow_star/route_coil"
         ],
         "any": false
       }
     },
-    "after:exile_frontier:hollow_star/route_wyrm": {
+    "after:exile_frontier:hollow_star/route_reach_light": {
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:hollow_star/route_wyrm"
+          "exile_frontier:hollow_star/route_reach_light"
         ],
         "any": false
       }
     },
-    "after:exile_frontier:hollow_star/route_tyrant": {
+    "after:exile_frontier:hollow_star/route_residents": {
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:hollow_star/route_tyrant"
-        ],
-        "any": false
-      }
-    },
-    "after:exile_frontier:hollow_star/route_choir": {
-      "trigger": "exile_core:earned",
-      "conditions": {
-        "advancements": [
-          "exile_frontier:hollow_star/route_choir"
+          "exile_frontier:hollow_star/route_residents"
         ],
         "any": false
       }
@@ -67,16 +58,13 @@
       "c0"
     ],
     [
-      "after:exile_frontier:hollow_star/route_escapement"
+      "after"
     ],
     [
-      "after:exile_frontier:hollow_star/route_wyrm"
+      "after:exile_frontier:hollow_star/route_reach_light"
     ],
     [
-      "after:exile_frontier:hollow_star/route_tyrant"
-    ],
-    [
-      "after:exile_frontier:hollow_star/route_choir"
+      "after:exile_frontier:hollow_star/route_residents"
     ]
   ]
 }

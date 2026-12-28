@@ -23,6 +23,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
@@ -45,15 +46,10 @@ public final class ReachTravel {
 
     /** Record the home and spend the plate charge only after the player actually arrives. */
     public static boolean enter(ServerPlayer player, Reach reach) {
+        if (preflight(player, reach, true) != Entry.READY) return false;
         ServerLevel to = player.server.getLevel(reach.dimension);
-        if (to == null) {
-            ExileFrontier.LOG.warn("No level for the Reach {}; is its dimension data loaded?", reach.id);
-            return false;
-        }
-        // A second door cannot overwrite the one way home.
-        if (player.serverLevel() == to || (Reach.of(player.level()).isPresent()
-                && player.getPersistentData().contains(FROM))) return false;
-        ReachLanding.Arrival arrival = ReachLanding.arrive(to, player.getDimensions(Pose.STANDING));
+        var body = player.getDimensions(Pose.STANDING);
+        ReachLanding.Arrival arrival = ReachLanding.arrive(to, body);
         if (arrival == null) return false;
         BlockPos landing = arrival.marker();
         BlockPos feet = arrival.feet();
@@ -71,6 +67,26 @@ public final class ReachTravel {
         ExileHints.fire(player, "exile_frontier:reach_guide", "landing",
                 new HintTip.Where(Component.translatable(KEY + "landing", landing.getY()), HintTip.Anchor.block(landing)));
         return true;
+    }
+
+    enum Entry { READY, NO_LEVEL, ALREADY_BOUND, UNSAFE_HOME }
+
+    /** Read-only checks shared by the plate's inspection and the actual crossing. */
+    static Entry preflight(ServerPlayer player, Reach reach, boolean load) {
+        ServerLevel to = player.server.getLevel(reach.dimension);
+        if (to == null) {
+            if (load) {
+                ExileFrontier.LOG.warn("No level for the Reach {}; is its dimension data loaded?", reach.id);
+            }
+            return Entry.NO_LEVEL;
+        }
+        // A second door cannot overwrite the one way home.
+        if (player.serverLevel() == to || (Reach.of(player.level()).isPresent()
+                && player.getPersistentData().contains(FROM))) return Entry.ALREADY_BOUND;
+        if (!ReturnFooting.safe(player.serverLevel(), player.position(), player.getDimensions(Pose.STANDING), player, load)) {
+            return Entry.UNSAFE_HOME;
+        }
+        return Entry.READY;
     }
 
     private static boolean move(ServerPlayer player, ServerLevel to, double x, double y, double z) {
@@ -108,17 +124,22 @@ public final class ReachTravel {
             home = player.server.getLevel(ResourceKey.create(Registries.DIMENSION, id));
             if (home == null) return false; // An unavailable dimension can come back.
         }
+        var body = player.getDimensions(Pose.STANDING);
         double y = from.getDouble("y");
-        boolean arrived;
+        Vec3 feet;
         if (home != null && home != player.serverLevel()
-                && y >= home.getMinBuildHeight() && y + player.getBbHeight() <= home.getMaxBuildHeight()) {
-            arrived = transfer.move(player, home, from.getDouble("x"), y, from.getDouble("z"));
+                && y >= home.getMinBuildHeight() && y < home.getMaxBuildHeight()) {
+            Vec3 exact = new Vec3(from.getDouble("x"), y, from.getDouble("z"));
+            boolean recover = player.isShiftKeyDown() && player.getMainHandItem().isEmpty()
+                    && player.getOffhandItem().isEmpty();
+            feet = ReturnFooting.choose(home, exact, body, recover);
         } else {
-            // No usable departure, including an address that points straight back into this Reach.
+            // No usable address. Even the old spawn fallback needs a safe, supported arrival.
             home = player.server.overworld();
-            BlockPos spawn = home.getSharedSpawnPos();
-            arrived = transfer.move(player, home, spawn.getX() + 0.5, spawn.getY(), spawn.getZ() + 0.5);
+            feet = ReturnFooting.choose(home, Vec3.atBottomCenterOf(home.getSharedSpawnPos()), body, true);
         }
+        if (feet == null) return false;
+        boolean arrived = transfer.move(player, home, feet.x, feet.y, feet.z);
         if (arrived) player.getPersistentData().remove(FROM);
         return arrived;
     }

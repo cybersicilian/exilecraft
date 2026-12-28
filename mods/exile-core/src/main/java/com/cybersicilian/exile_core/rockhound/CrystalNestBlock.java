@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.rockhound;
 
+import com.cybersicilian.exile_core.hints.GameplayDiscovery;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -33,7 +34,10 @@ public class CrystalNestBlock extends AmethystClusterBlock implements EntityBloc
         if (level instanceof ServerLevel server && player instanceof ServerPlayer finder && tool.canPerformAction(ItemAbilities.PICKAXE_DIG)
                 && be instanceof CrystalNestBlockEntity nest) {
             nest.find().map(f -> f.found(finder, server, pos, server.random)).filter(s -> !s.isEmpty())
-                    .ifPresent(s -> popResource(level, pos, s));
+                    .ifPresent(s -> {
+                        popResource(level, pos, s);
+                        GameplayDiscovery.GEMS.record(finder);
+                    });
         }
     }
 }

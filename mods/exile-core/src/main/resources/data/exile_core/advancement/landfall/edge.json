@@ -5,7 +5,7 @@
       "modid": "tconstruct"
     }
   ],
-  "parent": "exile_core:landfall/first_night",
+  "parent": "exile_core:landfall/awake",
   "display": {
     "icon": {
       "id": "tconstruct:small_blade"
@@ -33,8 +33,8 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_core:landfall/first_night",
-          "exile_core:landfall/hands"
+          "exile_core:landfall/awake",
+          "exile_core:landfall/route_hands"
         ],
         "any": false
       }

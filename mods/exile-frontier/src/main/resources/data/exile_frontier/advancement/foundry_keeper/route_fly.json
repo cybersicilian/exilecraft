@@ -5,7 +5,7 @@
       "modid": "create_jetpack"
     }
   ],
-  "parent": "exile_frontier:foundry_keeper/route_steel",
+  "parent": "exile_frontier:foundry_keeper/root",
   "display": {
     "icon": {
       "id": "create_jetpack:jetpack"
@@ -40,6 +40,15 @@
         ],
         "any": false
       }
+    },
+    "after:exile_frontier:foundry_keeper/route_steel": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:foundry_keeper/route_steel"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
@@ -48,6 +57,9 @@
     ],
     [
       "after"
+    ],
+    [
+      "after:exile_frontier:foundry_keeper/route_steel"
     ]
   ]
 }

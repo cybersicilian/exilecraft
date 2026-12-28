@@ -5,7 +5,7 @@
       "modid": "createhorsepower"
     }
   ],
-  "parent": "exile_frontier:tolling_ring/cart",
+  "parent": "exile_frontier:tolling_ring/press",
   "display": {
     "icon": {
       "id": "createhorsepower:horse_crank"
@@ -34,8 +34,7 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_core:landfall/turning",
-          "exile_core:landfall/ride"
+          "exile_core:landfall/turning"
         ],
         "any": false
       }

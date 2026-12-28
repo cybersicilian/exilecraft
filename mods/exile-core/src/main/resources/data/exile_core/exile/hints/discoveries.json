@@ -1,0 +1,96 @@
+{
+  "discovery_olla": {
+    "trigger": "look",
+    "match": "exile_core:olla",
+    "text": "exile_core.hint.discovery_olla",
+    "tooltip": true
+  },
+  "discovery_drip_line": {
+    "trigger": "look",
+    "match": "exile_core:drip_line",
+    "text": "exile_core.hint.discovery_drip_line",
+    "tooltip": true
+  },
+  "discovery_milk": {
+    "trigger": "look_entity",
+    "match": "minecraft:cow|minecraft:goat",
+    "text": "exile_core.hint.discovery_milk"
+  },
+  "discovery_brood": {
+    "trigger": "look_entity",
+    "match": "minecraft:chicken",
+    "text": "exile_core.hint.discovery_brood"
+  },
+  "discovery_field_guide": {
+    "trigger": "look_entity",
+    "match": "minecraft:fox|minecraft:wolf|minecraft:polar_bear",
+    "text": "exile_core.hint.discovery_field_guide"
+  },
+  "discovery_signs": {
+    "trigger": "look",
+    "match": "#minecraft:all_signs",
+    "text": "exile_core.hint.discovery_signs"
+  },
+  "discovery_fertiliser": {
+    "trigger": "pickup",
+    "match": "exile_core:night_soil",
+    "text": "exile_core.hint.discovery_fertiliser"
+  },
+  "discovery_curing": {
+    "trigger": "pickup",
+    "match": "exile_core:sea_salt",
+    "text": "exile_core.hint.discovery_curing"
+  },
+  "discovery_pickles": {
+    "trigger": "pickup",
+    "match": "minecraft:egg",
+    "text": "exile_core.hint.discovery_pickles"
+  },
+  "discovery_night_lines": {
+    "trigger": "pickup",
+    "match": "minecraft:cod|minecraft:salmon",
+    "text": "exile_core.hint.discovery_night_lines"
+  },
+  "discovery_survey": {
+    "trigger": "craft",
+    "match": "exile_core:brass_compass|exile_core:survey_chain",
+    "text": "exile_core.hint.discovery_survey"
+  },
+  "discovery_specimens": {
+    "trigger": "craft",
+    "match": "exile_core:sketching_kit",
+    "text": "exile_core.hint.discovery_specimens",
+    "tooltip": true
+  },
+  "discovery_field_medicine": {
+    "trigger": "craft",
+    "match": "exile_core:bandage|exile_core:splint",
+    "text": "exile_core.hint.discovery_field_medicine",
+    "tooltip": true
+  },
+  "discovery_worn_flask": {
+    "trigger": "pickup",
+    "match": "exile_core:flask",
+    "text": "exile_core.hint.discovery_worn_flask"
+  },
+  "discovery_star": {
+    "trigger": "pickup",
+    "match": "exile_core:fallen_star",
+    "text": "exile_core.hint.discovery_star"
+  },
+  "discovery_colour": {
+    "trigger": "pickup",
+    "match": "minecraft:honeycomb",
+    "text": "exile_core.hint.discovery_colour"
+  },
+  "discovery_citrine": {
+    "trigger": "pickup",
+    "match": "minecraft:amethyst_shard",
+    "text": "exile_core.hint.discovery_citrine"
+  },
+  "discovery_warmth": {
+    "trigger": "pickup",
+    "match": "#minecraft:wool",
+    "text": "exile_core.hint.discovery_warmth"
+  }
+}

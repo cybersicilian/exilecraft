@@ -149,6 +149,7 @@ public final class Houses {
         List<RoomScore> scores = new ArrayList<>();
         List<HomeScore.HouseRoom> scored = new ArrayList<>();
         for (RoomScan.Room room : house.rooms()) {
+            DampRooms.observe(level, room);
             RoomSummary summary = RoomSummaries.of(level, room);
             int[] rb = HouseScan.bounds(room);
             RoomTyper.Typed typed;

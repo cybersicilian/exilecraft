@@ -1,0 +1,247 @@
+{
+  "start": "start",
+  "keys": "exile_legends.neighbours.road_3.",
+  "nodes": {
+    "start": {
+      "line": [
+        {
+          "line": ".route_core",
+          "unless": [
+            "earned:exile_frontier:first_spark/route_core"
+          ]
+        },
+        {
+          "line": ".route_spark",
+          "unless": [
+            "earned:exile_frontier:first_spark/route_spark"
+          ]
+        },
+        {
+          "line": ".route_bronze",
+          "unless": [
+            "earned:exile_frontier:first_spark/route_bronze"
+          ]
+        },
+        {
+          "line": ".route_wires",
+          "unless": [
+            "earned:exile_frontier:first_spark/route_wires"
+          ]
+        },
+        {
+          "line": ".route_magnetic",
+          "unless": [
+            "earned:exile_frontier:first_spark/route_magnetic"
+          ]
+        },
+        {
+          "line": ".route_magnet",
+          "unless": [
+            "earned:exile_frontier:first_spark/route_magnet"
+          ]
+        },
+        {
+          "line": ".route_overhead",
+          "unless": [
+            "earned:exile_frontier:first_spark/route_overhead"
+          ]
+        },
+        {
+          "line": ".route_generator",
+          "unless": [
+            "earned:exile_frontier:first_spark/route_generator"
+          ]
+        },
+        {
+          "line": ".route_facade",
+          "unless": [
+            "earned:exile_frontier:first_spark/route_facade"
+          ]
+        },
+        {
+          "line": ".route_drawers",
+          "unless": [
+            "earned:exile_frontier:first_spark/route_drawers"
+          ]
+        },
+        {
+          "line": ".route_controller",
+          "unless": [
+            "earned:exile_frontier:first_spark/route_controller"
+          ]
+        },
+        {
+          "line": ".route_vault",
+          "unless": [
+            "earned:exile_frontier:first_spark/route_vault"
+          ]
+        },
+        {
+          "line": ".route_computer",
+          "unless": [
+            "earned:exile_frontier:first_spark/route_computer"
+          ]
+        },
+        {
+          "line": ".route_logic",
+          "unless": [
+            "earned:exile_frontier:first_spark/route_logic"
+          ]
+        },
+        {
+          "line": ".route_wheels",
+          "unless": [
+            "earned:exile_frontier:first_spark/route_wheels"
+          ]
+        },
+        {
+          "line": ".route_cannon",
+          "unless": [
+            "earned:exile_frontier:first_spark/route_cannon"
+          ]
+        },
+        {
+          "line": ".route_kitchen",
+          "unless": [
+            "earned:exile_frontier:first_spark/route_kitchen"
+          ]
+        },
+        {
+          "line": ".route_library",
+          "unless": [
+            "earned:exile_frontier:first_spark/route_library"
+          ]
+        },
+        {
+          "line": ".route_mana",
+          "unless": [
+            "earned:exile_frontier:first_spark/route_mana"
+          ]
+        },
+        {
+          "line": ".route_novice",
+          "unless": [
+            "earned:exile_frontier:first_spark/route_novice"
+          ]
+        },
+        {
+          "line": ".route_upgrade",
+          "unless": [
+            "earned:exile_frontier:first_spark/route_upgrade"
+          ]
+        },
+        {
+          "line": ".route_monument",
+          "unless": [
+            "earned:exile_frontier:first_spark/route_monument"
+          ]
+        },
+        {
+          "line": ".route_shrine",
+          "unless": [
+            "earned:exile_frontier:first_spark/route_shrine"
+          ]
+        },
+        {
+          "line": ".route_mossback",
+          "unless": [
+            "earned:exile_frontier:first_spark/route_mossback"
+          ]
+        },
+        ".complete"
+      ],
+      "answers": [
+        {
+          "label": ".ask_topic_1",
+          "to": "topic_1"
+        },
+        {
+          "label": ".ask_topic_2",
+          "to": "topic_2"
+        },
+        {
+          "label": ".ask_topic_3",
+          "to": "topic_3"
+        },
+        {
+          "label": ".ask_topic_4",
+          "to": "topic_4"
+        },
+        {
+          "label": ".ask_topic_5",
+          "to": "topic_5"
+        }
+      ]
+    },
+    "topic_1": {
+      "line": ".topic_1",
+      "answers": [
+        {
+          "label": ".ask_more_1",
+          "to": "more_1"
+        }
+      ],
+      "answers_from": "start"
+    },
+    "more_1": {
+      "line": ".more_1",
+      "answers_from": "start"
+    },
+    "topic_2": {
+      "line": ".topic_2",
+      "answers": [
+        {
+          "label": ".ask_more_2",
+          "to": "more_2"
+        }
+      ],
+      "answers_from": "start"
+    },
+    "more_2": {
+      "line": ".more_2",
+      "answers_from": "start"
+    },
+    "topic_3": {
+      "line": ".topic_3",
+      "answers": [
+        {
+          "label": ".ask_more_3",
+          "to": "more_3"
+        }
+      ],
+      "answers_from": "start"
+    },
+    "more_3": {
+      "line": ".more_3",
+      "answers_from": "start"
+    },
+    "topic_4": {
+      "line": ".topic_4",
+      "answers": [
+        {
+          "label": ".ask_more_4",
+          "to": "more_4"
+        }
+      ],
+      "answers_from": "start"
+    },
+    "more_4": {
+      "line": ".more_4",
+      "answers_from": "start"
+    },
+    "topic_5": {
+      "line": ".topic_5",
+      "answers": [
+        {
+          "label": ".ask_more_5",
+          "to": "more_5"
+        }
+      ],
+      "answers_from": "start"
+    },
+    "more_5": {
+      "line": ".more_5",
+      "answers_from": "start"
+    }
+  }
+}

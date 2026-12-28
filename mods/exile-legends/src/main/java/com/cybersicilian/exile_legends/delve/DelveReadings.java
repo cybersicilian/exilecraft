@@ -10,9 +10,31 @@ import net.minecraft.nbt.Tag;
 
 /** Per character and site. A reading records no roles, inventory, words, tags or entitlement to a deed. */
 final class DelveReadings {
-    static final int SCAR = 1, STORY = 2, BURIAL = 4, KIN = 8, AFTER = 16, PENDING = 32;
-    private static final int ALL = SCAR | STORY | BURIAL | KIN | AFTER | PENDING;
+    static final int SCAR = 1, STORY = 2, BURIAL = 4, KIN = 8, AFTER = 16, PENDING = 32, HOARD = 64;
+    private static final int VISITED = 128, RETURNED = 256;
+    private static final int SHARED = SCAR | STORY;
+    private static final int PERSONAL = SHARED | BURIAL | KIN | AFTER | PENDING | HOARD;
+    private static final int ALL = PERSONAL | VISITED | RETURNED;
     private final Map<UUID, Integer> seen = new HashMap<>();
+
+    /** Record an entry, treating pre-existing readings as evidence of an earlier visit. */
+    boolean visit(UUID who) {
+        int old = seen.getOrDefault(who, 0);
+        boolean returning = old != 0;
+        seen.put(who, old | VISITED | (returning ? RETURNED : 0));
+        return returning;
+    }
+
+    boolean returned(UUID who) { return (seen.getOrDefault(who, 0) & RETURNED) != 0; }
+
+    int lines(UUID who) { return seen.getOrDefault(who, 0) & PERSONAL; }
+
+    /** Only the public room accounts are shared; kinship and other personal readings stay private. */
+    int sharedLines() {
+        int shared = 0;
+        for (int flags : seen.values()) shared |= flags & SHARED;
+        return shared;
+    }
 
     /** The new lines at this visit. Never offer an interaction with a closed site or the slain. */
     int enter(UUID who, Quest q, int room, boolean kin) {
@@ -28,6 +50,7 @@ final class DelveReadings {
                 here |= q.open() ? PENDING : AFTER;
             }
         }
+        if (room == q.hoardRoom && q.open() && q.deadSlain() && q.hasPrize()) here |= HOARD;
         if (here == 0) return 0;
         int old = seen.getOrDefault(who, 0);
         int fresh = here & ~old;
@@ -35,12 +58,19 @@ final class DelveReadings {
         return fresh;
     }
 
+    /** Carry the witnesses' history forward. Only the clue to a changed prize needs to be read again. */
+    void copyWithoutHoard(DelveReadings target) {
+        seen.forEach((reader, flags) -> {
+            if ((flags & ~HOARD) != 0) target.seen.put(reader, flags & ~HOARD);
+        });
+    }
+
     ListTag save() {
         ListTag entries = new ListTag();
         seen.forEach((id, flags) -> {
             CompoundTag row = new CompoundTag();
             row.putUUID("reader", id);
-            row.putByte("lines", flags.byteValue());
+            row.putInt("lines", flags);
             entries.add(row);
         });
         return entries;
@@ -49,7 +79,7 @@ final class DelveReadings {
     void load(ListTag entries) {
         for (Tag entry : entries) {
             if (!(entry instanceof CompoundTag row) || !row.hasUUID("reader")) continue;
-            int flags = row.getByte("lines") & ALL;
+            int flags = row.getInt("lines") & ALL;
             if (flags != 0) seen.merge(row.getUUID("reader"), flags, (a, b) -> a | b);
         }
     }

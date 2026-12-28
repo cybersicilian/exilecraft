@@ -1,7 +1,10 @@
 package com.cybersicilian.exile_core.world;
 
 import com.cybersicilian.exile.rules.BlockGrid;
+import com.cybersicilian.exile.rules.IndoorClimate;
 import com.cybersicilian.exile.rules.Pos;
+import com.cybersicilian.exile_core.food.campfire.SaltPanBlock;
+import com.cybersicilian.exile.rules.RoomClimate;
 import com.cybersicilian.exile.rules.RoomScan;
 import com.cybersicilian.exile.rules.RoomSummary;
 import com.cybersicilian.exile.rules.RoomTraits;
@@ -81,6 +84,44 @@ public final class RoomSummaries {
         return null;
     }
 
+    /** Climate-only walks skip animal queries, room grading and every mod's workshop traits. */
+    public static RoomClimate.Effects climate(Level level, RoomScan.Room room, Set<BlockPos> shell) {
+        return walk(level, room, shell, null);
+    }
+
+    private static final class Details {
+        final Map<String, Integer> materials = new HashMap<>();
+        final Map<String, Integer> traits;
+        final Set<String> work = new HashSet<>();
+        long lightSum;
+
+        Details(RoomScan.Room room) { traits = new HashMap<>(RoomTraits.shape(room)); }
+
+        // A covered pan and its heat source can both be in the shell. Count each pan once.
+        void pan(Level level, BlockPos at, BlockState s) {
+            if (!(s.getBlock() instanceof SaltPanBlock)) return;
+            BlockState below = level.getBlockState(at.below());
+            if (!below.is(RoomClimates.HEAT)) return;
+            traits.merge(IndoorClimate.STOVE, 1, Integer::sum);
+            if (!RoomClimates.Tally.heats(below)) return;
+            traits.merge(IndoorClimate.HEATED, 1, Integer::sum);
+            if (s.getValue(SaltPanBlock.WATER) > 0) traits.merge(IndoorClimate.STEAM, 1, Integer::sum);
+        }
+
+        void interior(Level level, BlockPos at, BlockState s) {
+            pan(level, at, s);
+            lightSum += level.getBrightness(LightLayer.BLOCK, at);
+            if ((s.hasBlockEntity() && !s.is(BlockTags.BEDS)) || s.is(WORK_BLOCKS)) work.add(BuiltInRegistries.BLOCK.getKey(s.getBlock()).toString());
+            blockTraits(s, traits);
+        }
+
+        void shell(Level level, BlockPos at, BlockState w) {
+            pan(level, at, w);
+            if (!w.isAir()) materials.merge(BuiltInRegistries.BLOCK.getKey(w.getBlock()).getPath(), 1, Integer::sum);
+            blockTraits(w, traits);
+        }
+    }
+
     public static RoomSummary of(Level level, RoomScan.Room room) {
         Map<String, Integer> furniture = new HashMap<>();
         Map<String, Integer> hints = new HashMap<>();
@@ -88,38 +129,13 @@ public final class RoomSummaries {
             furniture.merge(p.spec().category(), 1, Integer::sum);
             hints.merge(p.spec().roomHint(), 1, Integer::sum);
         }
-        Map<String, Integer> materials = new HashMap<>();
-        Map<String, Integer> traits = new HashMap<>(RoomTraits.shape(room));
-        Set<String> work = new HashSet<>();
-        Set<BlockPos> shell = new HashSet<>();
-        long lightSum = 0;
-        int crops = 0;
-        RoomClimates.Tally climate = new RoomClimates.Tally(level);
-        BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
-        for (Pos p : room.interior()) {
-            at.set(p.x(), p.y(), p.z());
-            BlockState s = level.getBlockState(at);
-            climate.interior(at, s);
-            lightSum += level.getBrightness(LightLayer.BLOCK, at);
-            if (s.getBlock() instanceof CropBlock || s.is(Blocks.FARMLAND)) crops++;
-            if ((s.hasBlockEntity() && !s.is(BlockTags.BEDS)) || s.is(WORK_BLOCKS)) work.add(BuiltInRegistries.BLOCK.getKey(s.getBlock()).toString());
-            blockTraits(s, traits);
-            for (Direction d : Direction.values()) {
-                BlockPos n = at.relative(d);
-                if (!room.interior().contains(new Pos(n.getX(), n.getY(), n.getZ())) && shell.add(n)) {
-                    BlockState w = level.getBlockState(n);
-                    climate.shell(n, w);
-                    if (!w.isAir()) materials.merge(BuiltInRegistries.BLOCK.getKey(w.getBlock()).getPath(), 1, Integer::sum);
-                    if (w.is(Blocks.FARMLAND)) crops++;
-                    blockTraits(w, traits);
-                }
-            }
-        }
-        int light = room.interior().isEmpty() ? 0 : (int) (lightSum / room.interior().size());
+        Details details = new Details(room);
+        RoomClimate.Effects effects = walk(level, room, new HashSet<>(), details);
+        int light = room.interior().isEmpty() ? 0 : (int) (details.lightSum / room.interior().size());
         int animals = animals(level, room);
-        if (animals > 0) traits.put(RoomTraits.ANIMAL, animals);
-        RoomSummary summary = new RoomSummary(room.volume(), furniture, hints, materials, work, light, room.windows(),
-                room.doorCount(), crops, climate.effects(room, crops), traits);
+        if (animals > 0) details.traits.put(RoomTraits.ANIMAL, animals);
+        RoomSummary summary = new RoomSummary(room.volume(), furniture, hints, details.materials, details.work, light, room.windows(),
+                room.doorCount(), effects.crops(), effects, details.traits);
         Map<String, Integer> found = new HashMap<>();
         for (TraitSource t : TRAITS) {
             try {
@@ -129,6 +145,31 @@ public final class RoomSummaries {
             }
         }
         return summary.withTraits(found);
+    }
+
+    /** One definition of exposure for both the room panel and weathering. */
+    private static RoomClimate.Effects walk(Level level, RoomScan.Room room, Set<BlockPos> shell, Details details) {
+        shell.clear();
+        int crops = 0;
+        RoomClimates.Tally climate = new RoomClimates.Tally(level);
+        BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
+        for (Pos p : room.interior()) {
+            at.set(p.x(), p.y(), p.z());
+            BlockState s = level.getBlockState(at);
+            climate.interior(at, s);
+            if (s.getBlock() instanceof CropBlock || s.is(Blocks.FARMLAND)) crops++;
+            if (details != null) details.interior(level, at, s);
+            for (Direction d : Direction.values()) {
+                BlockPos n = at.relative(d);
+                if (!room.interior().contains(new Pos(n.getX(), n.getY(), n.getZ())) && shell.add(n)) {
+                    BlockState w = level.getBlockState(n);
+                    climate.shell(n, w);
+                    if (w.is(Blocks.FARMLAND)) crops++;
+                    if (details != null) details.shell(level, n, w);
+                }
+            }
+        }
+        return climate.effects(room, crops);
     }
 
     /** A block's traits: the workroom families its tags put it in, and whether it is a hive. */

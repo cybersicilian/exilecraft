@@ -1,0 +1,76 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "immersiveengineering"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "createaddition:alternator"
+    }
+  ],
+  "parent": "exile_frontier:first_spark/overhead",
+  "display": {
+    "icon": {
+      "id": "immersiveengineering:connector_lv_relay"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.first_spark.line_crew"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.first_spark.line_crew.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "immersiveengineering:connector_lv_relay",
+        "count": 1
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "immersiveengineering:voltmeter",
+        "count": 1
+      }
+    },
+    "c2": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "immersiveengineering:wirecutter",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:first_spark/overhead",
+          "exile_frontier:first_spark/root"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "c1"
+    ],
+    [
+      "c2"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

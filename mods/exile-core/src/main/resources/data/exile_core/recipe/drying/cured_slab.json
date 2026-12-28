@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "type": "twilightforest:drying",
+  "filter_time": 3000,
+  "input": {
+    "type": "neoforge:difference",
+    "base": {
+      "tag": "minecraft:wooden_slabs"
+    },
+    "subtracted": {
+      "tag": "exile_core:uncurable_timber"
+    }
+  },
+  "result": {
+    "id": "exile_core:cured_slab",
+    "count": 1
+  }
+}

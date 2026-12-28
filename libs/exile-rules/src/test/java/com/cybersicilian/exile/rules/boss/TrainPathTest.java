@@ -114,6 +114,17 @@ class TrainPathTest {
     }
 
     @Test
+    void aShorterRejoinKeepsTheFrontHistory() {
+        TrainPath path = straight(100);
+        Point last = path.car(49), next = path.car(50);
+        path.splitAfter(49);
+        path.join(1);
+        assertEquals(51, path.cars());
+        assertEquals(0, last.distance(path.car(49)), EPS);
+        assertEquals(0, next.distance(path.car(50)), EPS);
+    }
+
+    @Test
     void joinedCarsLieAlongTheTailAndKeepThePath() {
         TrainPath path = straight(20);
         Point head = path.head(), last = path.car(19);

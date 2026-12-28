@@ -9,7 +9,7 @@
       "modid": "exile_core"
     }
   ],
-  "parent": "exile_frontier:first_spark/root",
+  "parent": "exile_frontier:first_spark/route_library",
   "display": {
     "icon": {
       "id": "ars_nouveau:novice_spell_book"
@@ -44,6 +44,15 @@
         ],
         "any": false
       }
+    },
+    "after:exile_frontier:first_spark/route_mana": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:first_spark/route_mana"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
@@ -52,6 +61,9 @@
     ],
     [
       "after"
+    ],
+    [
+      "after:exile_frontier:first_spark/route_mana"
     ]
   ]
 }

@@ -28,10 +28,20 @@ public final class LedgerClient {
             GLFW.GLFW_KEY_J, "key.categories.exile_core");
 
     static LedgerView latest;
+    public static LedgerBlueprints blueprints;
+
+    public static void openBlueprint(net.minecraft.resources.ResourceLocation id) {
+        MultiblocksPage.focus(id);
+        LedgerScreen.lastSpread = LedgerScreen.Spread.MULTIBLOCKS;
+        open();
+    }
 
     private LedgerClient() {}
 
     public static void init(IEventBus modBus) {
+        com.cybersicilian.exile_core.multiblock.FrameGuide.onList = rows -> {
+            if (Minecraft.getInstance().screen instanceof LedgerScreen s) s.multiblocks.accept(rows);
+        };
         WorksPage.install();   // the Works page's lists (#2553)
         modBus.addListener((RegisterKeyMappingsEvent e) -> e.register(OPEN));
         Ledger.onPages = p -> {
@@ -55,7 +65,9 @@ public final class LedgerClient {
             // Sneaking at another player, the key reaches out to them instead (docs/companies.md): offer or accept.
             // Sneaking with nobody in view, it turns the quest tracker's view (#2683).
             while (OPEN.consumeClick()) {
-                if (mc.player == null || mc.screen != null || com.cybersicilian.exile_core.company.client.CompanyClient.reached(mc)) continue;
+                if (mc.player == null || mc.screen != null) continue;
+                if (blueprints != null && blueprints.confirm()) continue;
+                if (FrameProjection.confirm(mc) || com.cybersicilian.exile_core.company.client.CompanyClient.reached(mc)) continue;
                 if (mc.player.isShiftKeyDown()) com.cybersicilian.exile_core.ask.client.QuestTracker.turn();
                 else open();
             }

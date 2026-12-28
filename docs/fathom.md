@@ -150,9 +150,13 @@ Dimstair). The bestiary's Abyssal Chasm entries now list the Fathom's zones as h
 **Stand-ins.** Hold shell is calcite and smooth quartz, lamp polyps are froglights, and the Deep Ones' stone falls
 back to blackstone without Alex's Caves. Their own blocks, with the growing-on-a-frame verb, are #3617.
 
+### Living shell and lamps (#3674, 2026-12-27)
+
+Hold shell and lamp polyps are implemented in `block/hold`. Salvage shell and polyps at Holds or lamp gardens; craft growth frames from wooden rods, place shell and frames in water, and wet shell grows into adjacent wet frames one cell at a time. A polyp on shell matures underwater; feed it kelp to advance a stage, and harvest a mature one for a new polyp while its parent regrows. Light rises with its age. Dead Holds retain holes and have dark dead polyps; the waystation ceiling lamp is dry. The truth table and generated 16 px resource graph have offline checks; compilation, growth, frame loss, lighting, drops, fluid behavior and visual appearance remain unverified in a game under #3674.
+
 ### Shell and polyp implementation notes (#3674, 2026-12-21)
 
-No new blocks or art have been implemented. `SeaLineBlock` is a vertical hanging crop: it requires support above,
+At the time of this earlier investigation, no new blocks or art had been implemented. `SeaLineBlock` is a vertical hanging crop: it requires support above,
 increments age in place under tagged salt water, and harvests back to age zero. It does not grow a solid wall along
 a planned frame. Its salt-water biome tag currently contains ocean and beach tags, not the Fathom biomes; adding a
 Fathom crop requires explicitly supporting those waters without accidentally changing oyster or kelp behavior.
@@ -206,7 +210,7 @@ and catch table come from the biome as everywhere else.
 - **Places.** The Trench whale cache and the Vent Field's smokers move down with their biomes. The landmark kit
   (`SeaLandmarks`, marker floats, the keeper's log) already knows how to stand a thing on a sea floor and mark it from
   above; a float over a trench is the tell that the Fathom is under you.
-- **Fishing (planned, #3686).** Tide's depth meter reads the angler's depth; it does not lower a line. Tide's hook bobs at the local fluid surface and is discarded beyond about 35 blocks from its owner. A deep line and its cross-dimension behavior therefore still need an implementation before zone catches can be fished from the surface. Tide's `found_in` condition also accepts a nearby biome, so zone-exclusive catches need an exact-biome condition or equivalent. No zone catch tables have been added yet.
+- **Fishing (#3686, source implemented; runtime unverified).** Craft a Deep Line from Tide’s depth meter and fishing line, rope and iron. Hold it with a baited Tinkers rod in the other hand: use on water to deploy, sneak-use to lower in 64-block soundings, use to reel after a short wait, or sneak-use while looking away to cancel. The reel checks loaded water continuously across the seam, reports depth and exact biome, and rolls Tide’s fish with the angler’s normal gates and credit. The midnight grouper and plain abyss angler need Fishing 10; the hadal tripodfish needs Fishing 30. The line takes wear if the angler leaves it or its water is obstructed. Tide’s ordinary short surface hook remains unchanged. Build, seam, chunk-ticket, catch and client checks are still open.
 - **A boss of the bottom** is not in this proposal. The Hullbreaker fills the seat until one is wanted.
 
 ## The peoples of the deep
@@ -252,6 +256,8 @@ Wave 2 (`SeaLineBlock`): hang a frame, seed it, come back later.
   is a second road to the plain and the trench beside the submarine, by the many-roads rule: build a hull or befriend
   one.
 - **Shell and chitin gear** come in as Tinkers materials with their own verb, not as a tier.
+  Source increment (#3685): the Dead Hold main barrel also supplies living hold shell in a separate pool. Shell has an optional Wilderness-dependent Tinkers shield-plating recipe and Shellward trait intended to reduce projectile damage; this is data-checked only, not compiled or observed in game. Chitin and both signature finds remain open.
+  Warren follow-up (#3685): barrels guarantee chitin for a Tinkers binding with Trench Hunter against named trench threats. Offline-checked only; compilation, damage behavior, icon and signature finds remain open.
 
 ### Structures
 
@@ -264,6 +270,10 @@ Wave 2 (`SeaLineBlock`): hang a frame, seed it, come back later.
 | **Waystation and way-lamps** | Plain | A small air pocket on the caravan road; the lamps are the road. Roads are Via Romana's, laid on the floor |
 | **Fighting pit** | Holds | Where the shelled people settle rank. A hold's arena, and a place for a mini boss |
 | **Deep One warren** | Hadal | Where nobody from the Holds goes. The Hullbreaker's water |
+
+### Sea Hold source (#3675, 2026-12-27)
+
+A sea settlement source path now lays calcite shell chambers and covered galleries with beds and a ledger; the capital has four households and an open-water landing. A saved, seed-ordered plain-floor survey nominates one Throne Hold chunk; ordinary Holds keep clear of it. Gilled Merrow households are founded through Commons, which supplies the existing Deepsong and trade systems. The source uses calcite and froglight stand-ins and has not been compiled or visited. The bounded survey can return no site, and existing occupied town columns can refuse founding; an unconditional capital is not yet established. The planned styles, court and succession remain unimplemented. The new Python checks are source and model checks, not Minecraft execution. Compile, test actual terrain selection and chunk order, tour entry and trading, check underwater survival, and reload the same world before closing #3675.
 
 ### The surface and the deep
 

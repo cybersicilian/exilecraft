@@ -1,0 +1,10 @@
+{
+  "neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "exile_wilderness"}],
+  "type": "exile_command:settlement",
+  "size": "hub",
+  "site": "sea",
+  "biomes": "#exile_command:has_structure/sea_hold",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

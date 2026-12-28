@@ -157,6 +157,8 @@ SPECIES_TONES: dict[str, tuple[str, list[str]]] = {
     "hedgerow": ("possumkin", ["3a3430", "524a44", "6c625a", "867c72", "a0968c", "bab0a6"]),
     "raccoon": ("ringtail", ["2e2c2a", "44403c", "5c5650", "766e66", "90887e", "aaa298"]),
     "ringed": ("ringtail", ["3a3026", "524434", "6c5a46", "86725a", "a08c70", "b8a688"]),
+    "abyss_shell": ("crustfolk", ["301d20", "4a2b30", "653d40", "805052", "9b6665", "b77e7b"]),
+    "vent_shell": ("crustfolk", ["302b26", "494038", "63564a", "7e6c5d", "998372", "b49c88"]),
 }
 
 SPECIES_IRISES: dict[str, list[str]] = {
@@ -174,6 +176,7 @@ SPECIES_EYES: dict[str, list[str]] = {
     "endling": ["void", "violet"], "illager": ["grey", "brown"],
     "grimalkin": ["gold", "green"], "aerieborn": ["gold", "grey"], "marshling": ["amber", "gold"],
     "aurochs": ["brown", "red"], "coilkin": ["amber", "green"], "drakekin": ["ember", "gold"],
+    "crustfolk": ["amber", "red"],
     "mantlefolk": ["sea", "pale"], "myrmid": ["violet", "red"], "barrowkin": ["lamp", "pale"],
     "gravewoken": ["glass", "pale"], "smokeborn": ["ember", "lamp"], "fellborn": ["red", "void"],
     "fenhulk": ["amber", "red"], "torfolk": ["grey", "gold"], "scentfolk": ["amber", "brown"],

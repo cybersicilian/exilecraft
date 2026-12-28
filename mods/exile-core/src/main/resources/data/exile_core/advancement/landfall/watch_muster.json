@@ -1,0 +1,72 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tconstruct"
+    }
+  ],
+  "parent": "exile_core:landfall/watch_lance",
+  "display": {
+    "icon": {
+      "id": "tconstruct:travelers_shield"
+    },
+    "title": {
+      "translate": "exile_core.adv.landfall.watch_muster"
+    },
+    "description": {
+      "translate": "exile_core.adv.landfall.watch_muster.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "tconstruct:travelers_shield",
+        "count": 1
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "exile_core:copper_lantern",
+        "count": 2
+      }
+    },
+    "c2": {
+      "trigger": "exile_core:slain",
+      "conditions": {
+        "match": "minecraft:zombie|minecraft:skeleton",
+        "count": 3
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_core:landfall/watch_lance",
+          "exile_core:landfall/watch_cloth"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "c1"
+    ],
+    [
+      "c2"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

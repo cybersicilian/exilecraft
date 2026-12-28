@@ -1,0 +1,81 @@
+{
+  "_comment": "Ground spent spire wiring to recover the lower layer of the Starlit Lens. Use 6 × Fulgurium Wire on the Storm Ground to get 1 × Fulgurium Dust.",
+  "controller": "C",
+  "layers": [
+    [
+      "BBBBBBB",
+      " BBBBB ",
+      "  BCB  "
+    ],
+    [
+      "S S S S",
+      "  S S  ",
+      "       "
+    ],
+    [
+      "S S S S",
+      "       ",
+      "       "
+    ],
+    [
+      "S B B S",
+      "       ",
+      "       "
+    ],
+    [
+      "  S S  ",
+      "       ",
+      "       "
+    ]
+  ],
+  "keys": {
+    "B": "minecraft:cut_copper",
+    "S": "minecraft:iron_bars",
+    "C": "exile_core:lead_glass"
+  },
+  "form": {
+    "parts": {
+      "C": "plate",
+      "S": "frame",
+      "B": "bed"
+    },
+    "control": {
+      "part": "plate",
+      "face": "south"
+    },
+    "process": {
+      "input": "exile_frontier:fulgurium_wire",
+      "cost": 6,
+      "recovery": 140,
+      "output": "exile_core:fulgurium_dust",
+      "count": 1
+    },
+    "mechanism": "screen",
+    "model": "exile_core:formed/storm_ground",
+    "body": {
+      "scale": 2.3334,
+      "at": [
+        8,
+        40,
+        -8
+      ]
+    },
+    "signature": {
+      "part": "sieve",
+      "model": "exile_core:formed/storm_ground_sieve",
+      "pivot": [
+        8,
+        24,
+        -8
+      ],
+      "axis": "x",
+      "motion": "slide",
+      "swing": 2,
+      "scale": 1
+    }
+  },
+  "upgrades": {
+    "slots": 4,
+    "act": 10
+  }
+}

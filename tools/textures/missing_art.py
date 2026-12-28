@@ -41,6 +41,15 @@ def _assets(folder: str, ext: str) -> list[tuple[str, str, str]]:
     return out
 
 
+def _disabled_seed(ns: str, item: str) -> bool:
+    """Dynamic Trees can supply a translation while explicitly disabling the seed item."""
+    if not item.endswith("_seed"):
+        return False
+    species = item.removesuffix("_seed")
+    return any(_json(path).get("generate_seed") is False for res in RES
+               for path in glob.glob(f"{res}/trees/{ns}/species/{species}.json"))
+
+
 def gaps() -> list[str]:
     os.chdir(ROOT)
     textures = {f"{ns}:{rel}" for _, ns, rel in _assets("textures", ".png")}
@@ -65,7 +74,7 @@ def gaps() -> list[str]:
             parts = key.split(".")
             if len(parts) == 3 and parts[0] == "item" and parts[1].startswith(OURS) and "%" not in str(name):
                 rl = f"{parts[1]}:{parts[2]}"
-                if rl not in models and rl not in items:
+                if rl not in models and rl not in items and not _disabled_seed(parts[1], parts[2]):
                     out.append(f"no model: {rl}")
     return sorted(set(out))
 

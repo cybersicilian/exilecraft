@@ -79,6 +79,8 @@ public enum RoomType {
     HUNTING_LODGE(MUSEUM),
     /** A harbour's store: a cargo hoist among its crates (calls dashboard csea-2, 2026-12-14). A storehouse to the town. */
     QUAY_HOUSE(STOREHOUSE),
+    /** A heated pan beside a bench. Water on the pan turns a hot room into a steam bath. */
+    SAUNA(BATHROOM),
     /** Valid room the rules and judge couldn't place. */
     UNKNOWN;
 

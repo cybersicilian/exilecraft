@@ -10,7 +10,7 @@ cutter out and becomes a second train. So the group cuts it near the tail, where
 the middle.
 
 **Read the cut (#3078).** Aim below the raised post on a surfaced joint. A crossbar means fewer than twelve cars
-trail it. A plain shaft leaves enough cars for another head. A hit rattles high or low respectively. A clang means
+trail it. Two stacked crossbars mark exactly eleven cars behind the joint: the largest short tail. A plain shaft leaves at least twelve cars behind, enough for another head. A hit rattles high or low respectively. A clang means
 the joint was shut at impact. The post follows the last server tick that had a live coupling box. It cannot promise
 a hit after the train moves. The older amber lamps still show which part of the train to follow.
 
@@ -330,3 +330,11 @@ compiled or booted; the fight's numbers are flat until a playtest.
 - **Placement** is settled: an Act 7 side boss (Ian, 2026-12-09: "Keep Act 7"). Act 8 was declined.
 - **Does its drop open anything?** Default: no core, a trophy side boss with a material, like Anu. A Sounding Charge
   that finds a certus seam once it falls is the cheapest option if Ian wants one.
+
+### Reading a pin during the fight (#3078, 2026-12-27)
+
+Read the collars on the pin for damage. One appears at a third of its break threshold and a
+second at two thirds. An open pin can close again. Check the bend or Coil before the next
+strike. The amber crossbar answers a separate question about the length of the rear piece.
+A cut carries the surviving wear to the matching pin on its new piece. Joining adds fresh
+pins. A late arrival sees the current bands. Saving and reopening a fight resets pin damage.

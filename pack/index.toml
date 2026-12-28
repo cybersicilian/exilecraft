@@ -2,11 +2,11 @@ hash-format = "sha256"
 
 [[files]]
 file = "config/CSC/config.toml"
-hash = "66e3e35633ef6ad69c572876519ea8c34d0f59584bcaeafa63cd66e09b542940"
+hash = "6e09ebd4230208a36d1cf29fbf74631f757cd400517b096d1d066ffdb53161dd"
 
 [[files]]
 file = "config/DistantHorizons.toml"
-hash = "0e6dc2cca606a47915ae4248080e3d58765e4b1c80d4674b174f54992b48afd4"
+hash = "9e9335148cbf57a80cc901ea31755ff43805d16fb771cbce46282171a038ad6f"
 
 [[files]]
 file = "config/Weather2/Misc.toml"
@@ -82,7 +82,7 @@ hash = "4b0e2eb9318e39a40a011adb1c033c394d49a607624eab1d266d3175f800cb80"
 
 [[files]]
 file = "config/almostunified/unification/materials.json"
-hash = "0740a05c04270bbadc11db583eed444599913deabfaf8be56c3dc8e160c95204"
+hash = "6c229ad14a58fa0d34e9bcfadf473c211d00533faf89fab89f8ced9150141f98"
 
 [[files]]
 file = "config/alpinewhispers-common.toml"
@@ -229,6 +229,10 @@ file = "config/celestech-server.toml"
 hash = "ea532eb9f54e6df0192a7e3399f37445e3200d7dcc231e6f01c0f62190b38e87"
 
 [[files]]
+file = "config/codxlib.json"
+hash = "8253be32ab97beabe3b058f60c4517b8c4200b8a6a5b865fb63fe10d6dd01d45"
+
+[[files]]
 file = "config/copycats-common.toml"
 hash = "cf6db785660e4af9d1e02845b8d627ad91ad3f1fe80d597cc03aefe6664d0932"
 
@@ -279,6 +283,10 @@ hash = "f4fdb32d6621cc0ffc17788bca1b124a9621779208eda06e9a8ba809709b7380"
 [[files]]
 file = "config/create_mobile_packages-server.toml"
 hash = "1cc81f57f47cb8db06cd47a2fc069593d4596bf45fb71453121886227f9c72b1"
+
+[[files]]
+file = "config/create_submarine-client.toml"
+hash = "e38558c715f01ec08abda913b77deb52ef8d024f6749127f0f89b67be68749fd"
 
 [[files]]
 file = "config/createaddition-common.toml"
@@ -430,7 +438,7 @@ hash = "24276c446eaf3d4baba2b4fb52330b5c10e61b0b3de812313a83e5e5c8030df2"
 
 [[files]]
 file = "config/fancymenu/assets/exilecraft_splashes.txt"
-hash = "5ea6f15de5251ade9337a9f6315330053dc9449dbbe89a7a6e93e25bb123c08b"
+hash = "faada4b4ab6e9260d3671a303279d019c0bdae9324290d563475aa19f02546e0"
 
 [[files]]
 file = "config/fancymenu/assets/exilecraft_title.jpg"
@@ -446,11 +454,11 @@ hash = "ae1922ff3e34481bfeb856e8b0be55c51168ba9a7bb404f38aca4ee8d6f5bbce"
 
 [[files]]
 file = "config/fancymenu/customization/exilecraft_loading_overlay.txt"
-hash = "e3b787cf7c93366a01184ea71e69ebbe94f35a6e484df2f27b509fe6a639dd82"
+hash = "adf3a64e1c6b23cca5ab3fa9b5421ec0c41999e210c2bf0e515e6866dcb9416b"
 
 [[files]]
 file = "config/fancymenu/customization/exilecraft_title_screen.txt"
-hash = "380ae67ac504f98fb97997cd58549d386381176a108d1e26c9673923675bac31"
+hash = "5b0d27353b2cc614eedf86105759ebcfcff0686305ebb7cd0d4a24ec9356fb94"
 
 [[files]]
 file = "config/fancymenu/options.txt"
@@ -478,7 +486,7 @@ hash = "00e6bca666fc7aec1cb824fcd53fcd94197f9a999c56226ea7053b0ab078b413"
 
 [[files]]
 file = "config/fml.toml"
-hash = "94898d6cefb129a5418f7825edbbee53ef9bb5dd3f75b0b0b2a9f4a9b7300fcb"
+hash = "d1be09d99b44a0753e9b08a0f5cb5cb27f27cd28c19268ca1ba42c5265b8db67"
 
 [[files]]
 file = "config/foundation-common.toml"
@@ -610,7 +618,7 @@ hash = "97793f6d17ca887f4f4a42f99aaa85a3f60fd5f8b7183ba1085aebb1a9d56ebb"
 
 [[files]]
 file = "config/particular-common.toml"
-hash = "27176e7046a0e73afc9717ab6dd43916a8ed9e3a27c173425e5c521fe42f8a98"
+hash = "fc4f1a9df70cd5c8e4f39a87e614dfe20757aff2e8bb1a00fb2adc1cff1b57e7"
 
 [[files]]
 file = "config/perception.yaml"
@@ -623,6 +631,10 @@ hash = "dd44f3a41d89b9cfd1d28c8cf6109556b4366e7a49d1c6d212a0ccbce7a380e6"
 [[files]]
 file = "config/petrolsparts-server.toml"
 hash = "3cbc806270915da4da1e8a3d44112deafc1628a66d3690f79647e03eadd7e666"
+
+[[files]]
+file = "config/presencefootsteps/updater.json"
+hash = "8ce1248d63f1205a45611024f7055c23143492963c51ed1336be0492ca5cfb14"
 
 [[files]]
 file = "config/punchy_moves/camera.json"
@@ -671,6 +683,10 @@ hash = "a2b8d2a3bb98519fad6774b41d34cb9458343a32b4a9687daf28cad16224acc5"
 [[files]]
 file = "config/sereneseasons/seasons.toml"
 hash = "f6901033e11175fdf6e72700893e0f8816c681f4862a6cc00593bae722454226"
+
+[[files]]
+file = "config/serilum/collective.json"
+hash = "7afbd9d2ba98b5f3224fbb7f48ddafb5f4c052ebb7c41bd44b9af2a908c5b7d4"
 
 [[files]]
 file = "config/serilum/healingcampfire.json"

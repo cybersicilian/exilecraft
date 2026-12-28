@@ -1,4 +1,4 @@
-# One thing, without end (exile_frontier:ender_dragon/bulk_cell), act 8
+# Storage for Blocks (exile_frontier:ender_dragon/bulk_cell), act 8
 gamemode survival @s
 exile flag set boss/tolling_ring
 exile flag set boss/splinter_matriarch
@@ -21,4 +21,4 @@ exile trial skill all 55
 give @s minecraft:nether_star 1
 give @s ae2:controller 1
 give @s ae2:drive 1
-tellraw @s [{"text":"Staged: ","color":"gold"},{"text":"One thing, without end"}]
+tellraw @s [{"text":"Staged: ","color":"gold"},{"text":"Storage for Blocks"}]

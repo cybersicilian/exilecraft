@@ -49,19 +49,73 @@ public final class HollowGear {
         return true;
     }
 
-    /** Tensium (spring steel) boots: the Draw on their wearer is halved. */
-    public static boolean tensium(Player p) {
-        ItemStack boots = p.getItemBySlot(EquipmentSlot.FEET);
-        return !boots.isEmpty() && (boots.is(DRAW_BOOTS) || springSoles.test(boots));
+    private static final EquipmentSlot[] ARMOUR = {EquipmentSlot.HEAD, EquipmentSlot.CHEST,
+            EquipmentSlot.LEGS, EquipmentSlot.FEET};
+
+    private static boolean fits(Player p, EquipmentSlot slot, ItemStack stack) {
+        return !stack.isEmpty() && p.getEquipmentSlotForItem(stack) == slot;
     }
 
-    /** A Pyrrhium lining in any piece of armour worn: Glassfall is halved. */
+    private static boolean springs(Player p, ItemStack boots) {
+        return fits(p, EquipmentSlot.FEET, boots) && (boots.is(DRAW_BOOTS) || springSoles.test(boots));
+    }
+
+    private static boolean lines(Player p, EquipmentSlot slot, ItemStack worn) {
+        return fits(p, slot, worn) && (worn.is(HEAT_LINING) || lining.test(worn));
+    }
+
+    /** Tensium (spring steel) boots: the Draw on their wearer is halved. */
+    public static boolean tensium(Player p) {
+        return springs(p, p.getItemBySlot(EquipmentSlot.FEET));
+    }
+
+    /** One or more correctly worn linings halve direct Glassfall once. Ignition is independent. */
     public static boolean lined(Player p) {
-        for (EquipmentSlot slot : new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET}) {
-            ItemStack worn = p.getItemBySlot(slot);
-            if (!worn.isEmpty() && (worn.is(HEAT_LINING) || lining.test(worn))) return true;
+        for (EquipmentSlot slot : ARMOUR) {
+            if (lines(p, slot, p.getItemBySlot(slot))) return true;
         }
         return false;
+    }
+
+    /** The same gates used by the fight, captured without changing equipment. */
+    public record Protection(boolean draw, boolean heat, boolean arc, boolean glare) {}
+
+    public static Protection protection(Player player) {
+        return new Protection(tensium(player), lined(player), grounded(player), lens(player));
+    }
+
+    public enum Change { NONE, GAIN, KEEP, LOSE, SPARE }
+
+    public record Comparison(Change draw, Change heat) {
+        private static final Comparison NONE = new Comparison(Change.NONE, Change.NONE);
+    }
+
+    static Change delta(boolean old, boolean next, boolean elsewhere) {
+        if (next && elsewhere) return Change.SPARE;
+        if (next) return old ? Change.KEEP : Change.GAIN;
+        if (old) return elsewhere ? Change.KEEP : Change.LOSE;
+        return Change.NONE;
+    }
+
+    /** Project a single natural-slot replacement. Reuse the same gates as the fight. Never equip or change a stack. */
+    public static Comparison compare(Player player, ItemStack candidate) {
+        if (candidate.isEmpty()) return Comparison.NONE;
+        EquipmentSlot slot = player.getEquipmentSlotForItem(candidate);
+        if (slot != EquipmentSlot.HEAD && slot != EquipmentSlot.CHEST
+                && slot != EquipmentSlot.LEGS && slot != EquipmentSlot.FEET) return Comparison.NONE;
+        ItemStack old = player.getItemBySlot(slot);
+        Change draw = slot == EquipmentSlot.FEET ? delta(springs(player, old), springs(player, candidate), false) : Change.NONE;
+        boolean before = lines(player, slot, old), after = lines(player, slot, candidate);
+        boolean elsewhere = false;
+        if (before || after) {
+            for (EquipmentSlot other : ARMOUR) {
+                if (other != slot && lines(player, other, player.getItemBySlot(other))) {
+                    elsewhere = true;
+                    break;
+                }
+            }
+        }
+        return new Comparison(draw, delta(before, after, elsewhere));
     }
 
     /** A Grounding band carried (or the Strikefields' other groundings): Arc Chain is halved. */

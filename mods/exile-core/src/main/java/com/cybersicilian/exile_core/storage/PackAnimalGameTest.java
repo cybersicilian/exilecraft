@@ -77,6 +77,8 @@ public final class PackAnimalGameTest {
                 helper.fail("Stacking 5 cobblestone back left " + left + " outside, packs hold " + donkey.getInventory().getItem(1));
                 return;
             }
+            helper.assertTrue(!StockpileService.INSTANCE.fixedContents(helper.getLevel(), at.offset(-2,-2,-2),
+                    at.offset(2,2,2)).orElseThrow().containsKey(COBBLE), "a visiting pack raised the town's stock");
             for (boolean simulate : new boolean[] {true, false}) {
                 ItemStack offered = new ItemStack(Items.STICK, 3);
                 helper.assertTrue(StockpileService.INSTANCE.putFixedNear(helper.getLevel(), at, 1, offered, simulate)

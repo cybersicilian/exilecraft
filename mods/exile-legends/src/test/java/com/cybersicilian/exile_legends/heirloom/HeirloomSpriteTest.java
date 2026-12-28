@@ -23,16 +23,18 @@ class HeirloomSpriteTest {
 
     @Test
     void recipeAndFormParseFromLibraryIds() {
-        List<String> ids = List.of("crown/wear/worn", "crown/band/silver", "crown/gem/ruby", "crown/engraving/star_2");
+        List<String> ids = List.of("crown/wear/worn", "crown/setting/silver", "crown/gem/ruby", "crown/engraving/star_2");
         assertEquals(Optional.of("crown"), HeirloomSprite.formOf(ids));
         Optional<ArtRecipe> recipe = HeirloomSprite.recipeOf(ids);
         assertTrue(recipe.isPresent());
         // Layers are ordered bottom-first by ArtSlot regardless of input order.
         List<ArtSlot> slots = recipe.get().layers().stream().map(ArtRecipe.Layer::slot).toList();
         assertEquals(ArtSlot.WEAR, slots.get(slots.size() - 1));
+        assertEquals(ArtSlot.BODY, slots.get(0));
+        assertTrue(HeirloomSprite.recipeOf(List.of("crown/band/silver")).isEmpty());
         assertTrue(HeirloomSprite.recipeOf(List.of()).isEmpty());
-        assertTrue(HeirloomSprite.recipeOf(List.of("crown/band/silver", "crown/unknown/x")).isEmpty());
-        assertTrue(HeirloomSprite.recipeOf(List.of("crown/band/Invalid")).isEmpty());
+        assertTrue(HeirloomSprite.recipeOf(List.of("crown/setting/silver", "crown/unknown/x")).isEmpty());
+        assertTrue(HeirloomSprite.recipeOf(List.of("crown/setting/Invalid")).isEmpty());
         assertTrue(HeirloomSprite.formOf(List.of()).isEmpty());
     }
 

@@ -102,7 +102,7 @@ public class HundredcarRenderer extends BossGeoRenderer<HundredcarEntity> {
                 draw(car, head, pose, buffers, RenderType.entityTranslucentEmissive(CAR_GLOW), partial, LightTexture.FULL_BRIGHT);
                 pose.popPose();
                 if (n > 0 && piece.open(n - 1)) {
-                    pin(level, pose, buffers, origin, piece.car(n - 1), at, turn, piece.amber(n - 1));
+                    pin(level, pose, buffers, origin, piece.car(n - 1), at, turn, piece.amber(n - 1), piece.lastShortPin(n - 1), piece.wear(n - 1));
                 }
             }
         }
@@ -118,9 +118,9 @@ public class HundredcarRenderer extends BossGeoRenderer<HundredcarEntity> {
 
     /** A single post at the hit box. A short rear gets a cross head visible from either side or end. */
     private void pin(Level level, PoseStack pose, MultiBufferSource buffers, Vec3 origin, Vec3 a, Vec3 b,
-            float turn, boolean shortRear) {
+            float turn, boolean shortRear, boolean lastShort, int wear) {
         Vec3 at = a.add(b).scale(0.5);
-        BlockPos top = BlockPos.containing(at.add(0, 1.52, 0));
+        BlockPos top = BlockPos.containing(at.add(0, lastShort ? 1.82 : 1.52, 0));
         if (!clear(level, BlockPos.containing(a.add(0, 0.9, 0))) || !clear(level, BlockPos.containing(at))
                 || !clear(level, BlockPos.containing(at.add(0, 0.9, 0))) || !clear(level, top)) return;
         int light = LevelRenderer.getLightColor(level, top);
@@ -128,9 +128,16 @@ public class HundredcarRenderer extends BossGeoRenderer<HundredcarEntity> {
         pose.translate(at.x - origin.x, at.y - origin.y, at.z - origin.z);
         pose.mulPose(Axis.YP.rotationDegrees(180.0F - turn));
         iron(pose, buffers, light, 0.57F, 0.16F, shortRear ? 0.80F : 0.95F, 0.16F);
+        // Count low collars without mistaking them for the wide cross-head of a short tail.
+        for (int i = 0; i < wear; i++) iron(pose, buffers, light, 0.72F + i * 0.30F, 0.37F, 0.12F, 0.37F);
         if (shortRear) {
             iron(pose, buffers, light, 1.37F, 0.82F, 0.15F, 0.18F);
             iron(pose, buffers, light, 1.38F, 0.18F, 0.13F, 0.82F);
+            // A second, higher cross marks exactly eleven cars behind this pin.
+            if (lastShort) {
+                iron(pose, buffers, light, 1.67F, 0.82F, 0.15F, 0.18F);
+                iron(pose, buffers, light, 1.68F, 0.18F, 0.13F, 0.82F);
+            }
         }
         pose.popPose();
     }

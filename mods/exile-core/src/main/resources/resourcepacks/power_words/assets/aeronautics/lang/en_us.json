@@ -1,7 +1,9 @@
 {
+  "aeronautics.ponder.gyroscopic_propeller_bearing_redstone.header": "Controlling Gyroscopic Propeller Bearings with Power",
   "aeronautics.ponder.gyroscopic_propeller_bearing_redstone.text_2": "Applying power will reset the Tilt to zero",
   "aeronautics.ponder.hot_air_burner.text_2": "When Powered, the Hot Air Burner will gradually fill the Balloon above itself",
   "aeronautics.ponder.hot_air_burner.text_4": "Adjusting the Power Input will scale the selected output proportionally",
+  "aeronautics.ponder.mounted_potato_cannon.text_5": "After the Cannon is fully charged, power it with power to fire",
   "aeronautics.ponder.steam_vent.text_2": "When Powered, the Steam Vent will gradually fill the Balloon above itself",
   "aeronautics.ponder.steam_vent.text_5": "Adjusting the Power Input will scale the selected output proportionally"
 }

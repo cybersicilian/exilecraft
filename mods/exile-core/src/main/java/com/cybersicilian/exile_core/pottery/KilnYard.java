@@ -85,7 +85,10 @@ final class KilnYard {
             int idle = yard.getInt(IDLE);   // counted here, not from the game time, so a GameTest can tick it in a loop
             if (idle > 0) yard.putInt(IDLE, idle - 1);
             else {
-                String why = plan(level, kiln, yard, mode, bins(level, kiln), kiln.next());
+                Step step = kiln.next();
+                // Waiting and blocked kilns still update the reason and idle clock, but need no containers.
+                List<HubStores.Bin> nearby = step instanceof Step.Wait || step instanceof Step.Blocked ? List.of() : bins(level, kiln);
+                String why = plan(level, kiln, yard, mode, nearby, step);
                 changed |= yard.contains(CARRY) || !why.equals(yard.getString(WHY));
                 yard.putString(WHY, why);
                 yard.putInt(IDLE, DECIDE_EVERY);
@@ -179,13 +182,15 @@ final class KilnYard {
         List<HubStores.Bin> bins = bins(level, kiln);
         List<StageBoard.Entry<Piece>> out = new ArrayList<>();
         int out0 = bins.isEmpty() ? ProcessJob.MIN_CARRY_TICKS : Courier.ticks(hatch, bins.get(0).at());
+        // All waiting stacks share the slowest piece's time. Resolve it once for this board read.
+        int fire = 0;
         for (ItemStack s : kiln.pieces()) {
             if (kiln.fired()) {
                 out.add(entry(new Piece(s.copy(), s.copy(), hatch), 0, out0, 2, out0, CHESTS_FULL.equals(why) ? why : null));
             } else if (kiln.lit()) {
                 out.add(entry(new Piece(s.copy(), fired(level, s), hatch), 0, kiln.burnLeft(), 1, kiln.burnLeft(), kiln.damped() ? HELD : null));
             } else {
-                int fire = kiln.firingTicks(kiln.pieces());
+                if (fire == 0) fire = kiln.firingTicks(kiln.pieces());
                 out.add(entry(new Piece(s.copy(), fired(level, s), hatch), 0, fire, 1, fire, why.isEmpty() ? null : why));
             }
         }

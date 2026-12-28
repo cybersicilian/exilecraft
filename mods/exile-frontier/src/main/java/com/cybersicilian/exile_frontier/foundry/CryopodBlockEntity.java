@@ -79,6 +79,10 @@ public class CryopodBlockEntity extends BlockEntity {
         return cycle >= 0;
     }
 
+    boolean waking(ServerPlayer player) {
+        return busy() && player.getUUID().equals(sleeper);
+    }
+
     Direction facing() {
         return getBlockState().getValue(CryopodBlock.FACING);
     }

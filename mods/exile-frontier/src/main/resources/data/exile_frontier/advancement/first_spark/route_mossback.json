@@ -5,7 +5,7 @@
       "item": "exile_frontier:gearwork_heart"
     }
   ],
-  "parent": "exile_frontier:first_spark/root",
+  "parent": "exile_frontier:first_spark/route_shrine",
   "display": {
     "icon": {
       "id": "exile_frontier:gearwork_heart"
@@ -40,6 +40,33 @@
         ],
         "any": false
       }
+    },
+    "after:exile_frontier:first_spark/root": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:first_spark/root"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:first_spark/route_upgrade": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:first_spark/route_upgrade"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:first_spark/route_novice": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:first_spark/route_novice"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
@@ -48,6 +75,15 @@
     ],
     [
       "after"
+    ],
+    [
+      "after:exile_frontier:first_spark/root"
+    ],
+    [
+      "after:exile_frontier:first_spark/route_upgrade"
+    ],
+    [
+      "after:exile_frontier:first_spark/route_novice"
     ]
   ]
 }

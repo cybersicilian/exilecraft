@@ -5,7 +5,7 @@
       "modid": "rocketnautics"
     }
   ],
-  "parent": "exile_frontier:above_the_sky/root",
+  "parent": "exile_frontier:above_the_sky/route_shulker",
   "display": {
     "icon": {
       "id": "rocketnautics:titanium_alloy"
@@ -30,11 +30,24 @@
         ],
         "any": false
       }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:above_the_sky/root",
+          "exile_frontier:above_the_sky/route_enderite"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
     [
       "c0"
+    ],
+    [
+      "after"
     ]
   ]
 }

@@ -1,5 +1,16 @@
 # Decisions archive
 
+## December 23-26
+
+- 2026-12-26 · #3641 keeps the actual return height on the trip. Crouching empty-handed recovers an old or damaged marker at the origin. The server retains the address until transfer succeeds.
+
+- 2026-12-26 · [Spares, grazing and freight](docs/progression/DESIGN-CALLS.md#spares-grazing-and-freight-2026-12-26) use existing stock and species data. A displayed action belongs to one conversation. A receipt ends it to prevent duplicate clicks from reversing the transfer.
+
+- 2026-12-26 · Separate paid construction inventory from public or mobile chests. A funded workpiece is consumed when the matching builder succeeds. A hand carrier takes the actual goods and a saved quote. Read the 1.3.16 client data with `python3 tools/progression/route_costs.py` on Python 3.11+. Bulk ethanol doubles the yield at the same 400 recipe ticks.
+**2026-12-23 · [#3573](https://github.com/cybersicilian/exilecraft/issues/3573)**. Core's LocalMobCapMixin reuses the last nearby-player list within a single spawn calculation and skips an intermediate table resize on larger scans. Local javac and tools/perf/SpawnLookupBench passed. In three JVMs the synthetic radius-8, five-category scan made 356 vs 1,145 map calls and used 21–29% less CPU. Smaller one-category scans cost up to 0.56 µs extra. No pack build or in-game measurement yet.
+
+- 2026-12-23 · #3698. A remount can change the device number. Allow this only after reading the same file and matching its saved digest. Keep old markers unchanged and require exact legacy identity with readable gzip before rotation.
+
 ## Moved 2026-12-15
 
 - 2026-12-12 · [#3445](https://github.com/cybersicilian/exilecraft/issues/3445) · Preserve the pack's unrelated entries and the former jar. Use a throwaway instance for camera controls and edit markers to protect player saves.

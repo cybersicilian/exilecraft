@@ -39,6 +39,24 @@
         ],
         "any": false
       }
+    },
+    "after:exile_frontier:foundry_keeper/root": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:foundry_keeper/root"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:foundry_keeper/route_steel": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:foundry_keeper/route_steel"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
@@ -47,6 +65,12 @@
     ],
     [
       "after"
+    ],
+    [
+      "after:exile_frontier:foundry_keeper/root"
+    ],
+    [
+      "after:exile_frontier:foundry_keeper/route_steel"
     ]
   ]
 }

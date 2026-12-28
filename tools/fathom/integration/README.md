@@ -1,0 +1,7 @@
+# Fathom offline integration
+
+Run `python3 tools/fathom/integration/test_expedition.py` from the repository root. The suite exits nonzero on a missing contract, missing file, invalid data, or failed child check; it does not silently skip absent features. It reads the working tree, so compare `git status` and the exact main commit before claiming a result. The included source assertions are deliberately narrow and must be revised when production APIs change. They do not execute Java or prove gameplay.
+
+The suite joins dimension coordinates and depth zones, town site rules, frame assets and growth, waystation/route server wiring, line sampling and Tide's catch tables, and pressure registration. Negative fixtures exercise fail-closed checks. The existing scripts supply their own truth tables and data checks. This is an integration gate, not a replacement for the Java tests or a game run.
+
+When a build is requested, compile the affected modules together and run their targeted Java tests and GameTests through the project's build and game slots. In a real server, verify an old save and a new one: capital uniqueness and resident breathing, real seafloor routing and trade, growth and harvest, line sampling across the seam and zone catches, and pressure/vehicle warnings, leaks and recovery with multiple players. Confirm no duplicate catch credit or incompatible event-hook effects. No such runtime result is implied by this suite.

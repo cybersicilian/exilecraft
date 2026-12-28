@@ -37,6 +37,7 @@ public final class Atlases {
         NeoForge.EVENT_BUS.addListener(AtlasTicker::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(AtlasTicker::onLogout);
         NeoForge.EVENT_BUS.addListener(AtlasTicker::onClone);
+        CompassBearing.init(modBus);
         modBus.addListener(AtlasBind::register);
         modBus.addListener(SurveyReadings::register); // the theodolite's and star chart's layers (#1790)
     }

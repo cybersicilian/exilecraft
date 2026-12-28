@@ -1,0 +1,48 @@
+{
+  "_comment": "Four empty flower pots form into the Sacrificial Plinth's storage chalices. Keep the working altar and its boss tray.",
+  "controller": "C",
+  "layers": [
+    ["GSG", "SCS", "GSG"],
+    ["P P", " A ", "P P"]
+  ],
+  "keys": {
+    "C": "minecraft:chiseled_stone_bricks",
+    "G": "minecraft:copper_grate",
+    "S": "minecraft:stone_bricks",
+    "P": "minecraft:flower_pot",
+    "A": "exile_core:heartblood_altar"
+  },
+  "form": {
+    "model": "exile_core:formed/heartblood_circle",
+    "body": {"scale": 1.0521, "at": [8, 18.5, 8]},
+    "dress": [{"model": "exile_core:formed/heartblood_circle_eyes", "lit": true}, {"model": "exile_core:formed/heartblood_circle_veins", "when": ["key:awakened"], "lit": true}, {"model": "exile_core:formed/heartblood_circle_cup_0", "when": ["key:cup_0"], "lit": true}, {"model": "exile_core:formed/heartblood_circle_cup_1", "when": ["key:cup_1"], "lit": true}, {"model": "exile_core:formed/heartblood_circle_cup_2", "when": ["key:cup_2"], "lit": true}, {"model": "exile_core:formed/heartblood_circle_cup_3", "when": ["key:cup_3"], "lit": true}],
+    "keep": ["A"],
+    "parts": {"C": "heart", "G": "coil", "S": "channel", "A": "altar", "P": "chalice"}
+  },
+  "upgrades": {"slots": 0, "act": 1},
+  "properties": {
+    "rites": {
+      "storm_sight": {"school":"lightning","pattern":["CAC","FAF"],"seconds":12,"radius":20,"resonance":16,"ticks":60,"extra_seconds":4,"extra_radius":8,"tier":1,"blood":1},
+      "featherfall": {"school":"evocation","pattern":["FAF","CAC"],"seconds":45,"radius":0,"resonance":12,"ticks":50,"extra_seconds":20,"extra_radius":0,"tier":1,"blood":1},
+      "windstep": {"school":"evocation","pattern":["FCF","ACA"],"seconds":45,"radius":0,"resonance":14,"ticks":50,"extra_seconds":15,"extra_radius":0,"tier":1,"blood":1},
+      "wolf_call": {"school":"evocation","pattern":["NFN","ACA"],"seconds":90,"radius":0,"resonance":20,"ticks":80,"extra_seconds":30,"extra_radius":0,"tier":1,"blood":1},
+      "sunbreak": {"school":"lightning","pattern":["DFD","CGC"],"seconds":300,"radius":0,"resonance":20,"ticks":80,"extra_seconds":0,"extra_radius":0,"tier":1,"blood":1},
+      "rime_bind": {"school":"ice","pattern":["SAS","FCF"],"seconds":15,"radius":14,"resonance":24,"ticks":80,"extra_seconds":5,"extra_radius":4,"tier":2,"blood":2,"offering":"minecraft:snowball","count":1},
+      "tide_lung": {"school":"nature","pattern":["KFK","ACA"],"seconds":120,"radius":0,"resonance":24,"ticks":70,"extra_seconds":45,"extra_radius":0,"tier":2,"blood":2,"offering":"minecraft:pufferfish","count":1},
+      "bloom": {"school":"holy","pattern":["DFD","ACA"],"seconds":12,"radius":0,"resonance":28,"ticks":90,"extra_seconds":4,"extra_radius":0,"tier":2,"blood":2,"offering":"minecraft:honeycomb","count":1},
+      "rain_song": {"school":"nature","pattern":["KFK","WCW"],"seconds":180,"radius":0,"resonance":28,"ticks":100,"extra_seconds":30,"extra_radius":0,"tier":2,"blood":2,"offering":"minecraft:lapis_lazuli","count":1},
+      "soul_stitch": {"school":"holy","pattern":["NAN","FIF"],"seconds":1,"radius":0,"resonance":32,"ticks":100,"extra_seconds":0,"extra_radius":0,"tier":2,"blood":2,"offering":"minecraft:amethyst_shard","count":1},
+      "cinder_skin": {"school":"fire","pattern":["BFB","CAC"],"seconds":150,"radius":0,"resonance":36,"ticks":100,"extra_seconds":0,"extra_radius":0,"tier":3,"blood":3,"offering":"minecraft:magma_cream","count":2},
+      "night_veil": {"school":"evocation","pattern":["IFI","ACA"],"seconds":90,"radius":0,"resonance":38,"ticks":100,"extra_seconds":0,"extra_radius":0,"tier":3,"blood":3,"offering":"minecraft:phantom_membrane","count":2},
+      "heart_ward": {"school":"blood","pattern":["GFG","CAC"],"seconds":150,"radius":0,"resonance":44,"ticks":120,"extra_seconds":0,"extra_radius":0,"tier":3,"blood":4,"offering":"exile_core:congealed_blood","count":2},
+      "iron_oath": {"school":"evocation","pattern":["TFT","TNT"],"seconds":120,"radius":0,"resonance":48,"ticks":120,"extra_seconds":0,"extra_radius":0,"tier":3,"blood":4,"offering":"minecraft:iron_ingot","count":2},
+      "tempest": {"school":"lightning","pattern":["CRC","FAF"],"seconds":300,"radius":0,"resonance":46,"ticks":120,"extra_seconds":0,"extra_radius":0,"tier":3,"blood":4,"offering":"minecraft:gold_ingot","count":2}
+    },
+    "focus": {"C":"minecraft:copper_ingot","A":"minecraft:amethyst_shard","F":"minecraft:feather","S":"minecraft:snowball","K":"minecraft:kelp","D":"minecraft:dandelion","B":"minecraft:blaze_powder","I":"minecraft:ink_sac","G":"minecraft:gold_ingot","N":"minecraft:bone","W":"minecraft:wheat","T":"minecraft:iron_ingot","R":"minecraft:redstone"},
+    "sacrifices": ["minecraft:rotten_flesh", "minecraft:spider_eye"],
+    "foundations": [
+      {"field":"minecraft:polished_deepslate", "corners":"minecraft:gold_block"},
+      {"field":"minecraft:blackstone", "corners":"minecraft:obsidian"}
+    ]
+  }
+}

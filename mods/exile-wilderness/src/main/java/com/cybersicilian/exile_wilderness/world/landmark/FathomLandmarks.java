@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_wilderness.world.landmark;
 
 import com.cybersicilian.exile_wilderness.ExileWilderness;
+import com.cybersicilian.exile_wilderness.block.hold.HoldBlocks;
+import com.cybersicilian.exile_wilderness.block.hold.HoldPolypBlock;
 import com.cybersicilian.exile_wilderness.world.decor.DecorStyles;
 import java.util.function.Function;
 import net.minecraft.core.Direction;
@@ -11,7 +13,6 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.RotatedPillarBlock;
-import net.minecraft.world.level.block.SeaPickleBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.storage.loot.LootTable;
@@ -20,13 +21,12 @@ import net.minecraft.world.level.storage.loot.LootTable;
  * The places of the Fathom's floor (docs/fathom.md, "Structures"): what the Holds and the Tread left on the abyssal
  * plain, what the Deep Ones keep in the trench, and what fell from above. The Holds grow their walls instead of
  * building them, so their places are shells: domes of pale shell, lit by lamp polyps, a breath of air held under the
- * dome and entered from below through a pool. The shell and the polyps stand in as calcite and froglights until they
- * are their own blocks (#3617). Everything here lies on the sea floor ({@link LandmarkKind#seabed}).
+ * dome and entered from below through a pool. The shell and polyps are their own living blocks (#3674). Everything here lies on the sea floor ({@link LandmarkKind#seabed}).
  */
 final class FathomLandmarks {
     private static final BlockState WATER = Blocks.WATER.defaultBlockState();
-    private static final BlockState SHELL = Blocks.CALCITE.defaultBlockState();
-    private static final BlockState LAMP = Blocks.PEARLESCENT_FROGLIGHT.defaultBlockState();
+    private static final BlockState SHELL = HoldBlocks.SHELL.get().defaultBlockState();
+    private static final BlockState LAMP = HoldBlocks.POLYP.get().defaultBlockState().setValue(HoldPolypBlock.AGE, 3);
     private static final BlockState BONE = Blocks.BONE_BLOCK.defaultBlockState();
 
     private FathomLandmarks() {
@@ -46,8 +46,7 @@ final class FathomLandmarks {
 
     /** Living shell: pale, with the odd ridge of old growth. */
     static BlockState shell(RandomSource rnd) {
-        int r = rnd.nextInt(10);
-        return (r < 6 ? Blocks.CALCITE : r < 9 ? Blocks.SMOOTH_QUARTZ : Blocks.DEAD_HORN_CORAL_BLOCK).defaultBlockState();
+        return SHELL;
     }
 
     /** Dead shell: greyed, and holed where the sea came in. */
@@ -90,7 +89,7 @@ final class FathomLandmarks {
             pl.set(x, y, z, SHELL);
         }
         pl.footing(x, 0, z, SHELL, 6);
-        pl.set(x, height, z, lamp);
+        pl.set(x, height, z, lamp.setValue(HoldPolypBlock.WATERLOGGED, true));
     }
 
     /**
@@ -124,14 +123,14 @@ final class FathomLandmarks {
 
     /** Abyssal plain: a lamp garden. Rows of lamp polyps grown on their stalks for the road, and the tender's basket. */
     static void lampGarden(LandmarkPiece piece, Placer pl, RandomSource rnd) {
-        BlockState green = Blocks.VERDANT_FROGLIGHT.defaultBlockState();
+        BlockState green = LAMP.setValue(HoldPolypBlock.WATERLOGGED, true);
         for (int x = -6; x <= 6; x += 3) {
             for (int z = -3; z <= 3; z += 3) {
-                lampPost(pl, x, z, 2 + rnd.nextInt(4), rnd.nextInt(10) < 7 ? LAMP : green);
+                lampPost(pl, x, z, 2 + rnd.nextInt(4), green);
                 // Young polyps set out between the stalks, on a bed of shell.
                 pl.set(x + 1, 0, z + 1, SHELL);
                 pl.footing(x + 1, 0, z + 1, SHELL, 6);
-                pl.set(x + 1, 1, z + 1, Blocks.SEA_PICKLE.defaultBlockState().setValue(SeaPickleBlock.PICKLES, 1 + rnd.nextInt(4)));
+                pl.set(x + 1, 1, z + 1, green.setValue(HoldPolypBlock.AGE, rnd.nextInt(3)));
             }
         }
         pl.set(0, 0, -5, SHELL);
@@ -157,7 +156,7 @@ final class FathomLandmarks {
             tube(pl, chambers[i][0], chambers[i][1], rnd, true);
         }
         // The court: dark polyps, the warden's count, the hold's chest.
-        BlockState dark = Blocks.DEAD_BUBBLE_CORAL_BLOCK.defaultBlockState();
+        BlockState dark = HoldBlocks.DEAD_POLYP.get().defaultBlockState();
         for (int[] p : new int[][] {{-3, -3}, {3, -3}, {-3, 3}, {3, 3}}) {
             pl.set(p[0], 0, p[1], SHELL);
             pl.set(p[0], 1, p[1], dark);

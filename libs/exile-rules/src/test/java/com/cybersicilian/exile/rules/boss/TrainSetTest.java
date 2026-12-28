@@ -35,6 +35,49 @@ class TrainSetTest {
     }
 
     @Test
+    void scaledPinsCarryTheirOwnWarningBands() {
+        TrainSet set = whole(false, false);
+        Piece head = set.pieces().get(0);
+        set.hitPins(head, 55, 0.005, 0.015, true);
+        assertEquals(1, head.wear(55));
+        set.hitPins(head, 55, 0.005, 0.015, true);
+        set.hitPins(head, 54, 0.010, 0.030, true);
+        assertEquals(2, head.wear(55));
+        assertEquals(1, head.wear(54));
+        set.cut(head, 49);
+        Piece rear = set.pieces().get(1);
+        assertEquals(2, rear.wear(5));
+        assertEquals(1, rear.wear(4));
+        assertEquals(Event.Kind.CUT, set.hitPins(rear, 5, 0.005, 0.015, true).get(0).kind());
+    }
+
+    @Test
+    void damageMovesWithItsCouplingAcrossACutButNotOntoANewPin() {
+        TrainSet set = whole(false, false);
+        Piece head = set.pieces().get(0);
+        assertTrue(set.hitPins(head, 88, 0.00999, TrainRules.PIN_SHARE, true).isEmpty());
+        assertEquals(0, head.wear(88));
+        set.hitPins(head, 88, 0.00002, TrainRules.PIN_SHARE, true);
+        assertEquals(1, head.wear(88));
+        set.hitPins(head, 87, 0.01, TrainRules.PIN_SHARE, true);
+        assertEquals(1, head.wear(87));
+        set.hitPins(head, 87, 0.01, TrainRules.PIN_SHARE, false);
+        assertEquals(1, head.wear(87), "shut pins do not take another blow");
+        set.hitPins(head, 87, 0.01, TrainRules.PIN_SHARE, true);
+        assertEquals(2, head.wear(87));
+        set.hitPins(head, 4, 0.02, TrainRules.PIN_SHARE, true);
+        set.cut(head, 49);
+        Piece rear = set.pieces().get(1);
+        assertEquals(2, head.wear(4));
+        assertEquals(0, head.wear(87));
+        assertEquals(2, rear.wear(37));
+        assertEquals(1, rear.wear(38));
+        assertTrue(set.join(head, 1));
+        assertEquals(0, head.wear(49));
+        assertEquals(0, head.wear(-1));
+    }
+
+    @Test
     void anAmberCutBurnsElevenCarsOffTheBar() {
         TrainSet set = whole(false, false);
         Piece train = set.pieces().get(0);

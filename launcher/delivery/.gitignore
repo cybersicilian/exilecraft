@@ -1,0 +1,13 @@
+node_modules/
+.wrangler/
+.env*
+.dev.vars*
+owner.json
+operator-secrets.json
+delivery.json
+launcher-read.key
+launcher-access.json
+launcher-link.key
+launcher-signing.key
+server-read.key
+server-address.txt

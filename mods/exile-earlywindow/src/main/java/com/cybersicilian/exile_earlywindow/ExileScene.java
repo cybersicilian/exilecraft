@@ -1,8 +1,18 @@
 package com.cybersicilian.exile_earlywindow;
 
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
 import net.neoforged.fml.earlydisplay.RenderElement;
 import net.neoforged.fml.earlydisplay.SimpleBufferBuilder;
+import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.fml.loading.progress.ProgressMeter;
 import net.neoforged.fml.loading.progress.StartupNotificationManager;
 import org.slf4j.Logger;
@@ -12,7 +22,7 @@ import org.slf4j.LoggerFactory;
  * What the startup window shows: the night-camp backdrop, the Exilecraft logo animating through the tech ladder, and
  * under it NeoForge's progress as brass-framed bars, each labelled with the step it counts. A bar's fill takes the
  * colours of the era the logo is in, so the bars change material with the letters. Memory in use sits small in the
- * bottom-right corner, the game and loader versions in the bottom-left. Before the first bar exists, the newest
+ * bottom-right corner, the pack, game and loader versions in the bottom-left. Before the first bar exists, the newest
  * loader message stands where the bars will be.
  *
  * <p>Laid out on the window's logical 854 x 480 grid ({@link #u}), the stock window's own, which NeoForge scales to
@@ -33,7 +43,11 @@ final class ExileScene {
     private static final int INDETERMINATE_MS = 1600;
     private static final long GB = 1L << 30;
 
+    private final List<String> discoveries = readDiscoveries();
+    private long discoverySince;
+    private int discoveryIndex = -1;
     private final Text text;
+    private final String pack = PackLabel.load(FMLPaths.GAMEDIR.get());
     private final String versions;
     private final LogoAnimation logo;
     private Texture backdrop;
@@ -146,11 +160,73 @@ final class ExileScene {
         bb.draw();
     }
 
+    // Core has not loaded yet. Use only keys from the last local profile, never text from a server.
+    private static List<String> readDiscoveries() {
+        try (InputStream in = ExileScene.class.getResourceAsStream("/exile_earlywindow/loading_discoveries.txt")) {
+            if (in == null) return List.of();
+            Map<String, String> lines = new LinkedHashMap<>();
+            for (String row : new String(in.readAllBytes(), StandardCharsets.UTF_8).lines().toList()) {
+                String[] fields = row.split("\t", 4);
+                if (fields.length == 4 && !fields[0].isBlank() && fields[0].length() <= 64 && !fields[3].isBlank()) {
+                    lines.putIfAbsent(fields[0], fields[3]);
+                }
+            }
+            return order(lines);
+        } catch (IOException e) {
+            LOGGER.warn("Could not load startup discoveries", e);
+            return List.of();
+        }
+    }
+
+    /** Same weighted shuffle as Core, isolated from mod classes on the early service layer. */
+    private static List<String> order(Map<String, String> lines) {
+        List<String> tickets = new ArrayList<>();
+        try {
+            var config = FMLPaths.CONFIGDIR.get();
+            var file = (config == null ? FMLPaths.CONFIGDIR.relative() : config).resolve("exile_core/loading_topics.txt");
+            if (Files.isRegularFile(file) && Files.size(file) <= 32768) tickets.addAll(Files.readAllLines(file));
+        } catch (IOException | RuntimeException ignored) {
+            // First run or loader paths not ready. All clues remain available.
+        }
+        List<String> pool = new ArrayList<>();
+        for (String key : lines.keySet()) {
+            int count = Collections.frequency(tickets, key);
+            pool.addAll(Collections.nCopies(count == 1 || count == 2 ? count : 4, key));
+        }
+        Collections.shuffle(pool);
+        return new LinkedHashSet<>(pool).stream().map(lines::get).toList();
+    }
+
+    private void discovery(SimpleBufferBuilder bb, RenderElement.DisplayContext ctx, Painter.Fade fade) {
+        if (discoveries.isEmpty()) return;
+        long now = System.nanoTime();
+        if (discoveryIndex < 0 || now - discoverySince >= 12_000_000_000L) {
+            discoveryIndex = (discoveryIndex + 1) % discoveries.size();
+            discoverySince = now;
+        }
+        int centre = ctx.scaledWidth() / 2;
+        int width = ctx.scaledWidth() - u(ctx, 48);
+        int top = u(ctx, 364);
+        int bottom = ctx.scaledHeight() - u(ctx, 20) - 2 * text.height();
+        String clue = discoveries.get(discoveryIndex);
+        int split = text.width(clue) <= width ? -1 : clue.lastIndexOf(' ', clue.length() / 2);
+        int h = split < 0 ? text.height() : 2 * text.height() + u(ctx, 3);
+        if (bottom - top < h || width <= 0) return;
+        int y = (top + bottom - h) / 2;
+        int alpha = fade.of(245);
+        if (split < 0) {
+            text.centred(bb, ctx, centre, y, clue, width, PARCHMENT, alpha);
+        } else {
+            text.centred(bb, ctx, centre, y, clue.substring(0, split), width, PARCHMENT, alpha);
+            text.centred(bb, ctx, centre, y + text.height() + u(ctx, 3), clue.substring(split + 1), width, PARCHMENT, alpha);
+        }
+    }
+
     // Memory in use, bottom right; the versions, bottom left. Small and dim, out of the way of the bars.
     private void footer(SimpleBufferBuilder bb, RenderElement.DisplayContext ctx, Painter.Fade fade) {
+        discovery(bb, ctx, fade);
         int margin = u(ctx, 10);
         int base = ctx.scaledHeight() - margin;
-        text.draw(bb, ctx, margin, base - text.height(), versions, DIM, fade.of(200));
 
         Runtime rt = Runtime.getRuntime();
         long used = rt.totalMemory() - rt.freeMemory();
@@ -159,6 +235,11 @@ final class ExileScene {
         String label = String.format("Memory %.1f / %.1f GB", used / (double) GB, max / (double) GB);
         int gaugeW = u(ctx, 120);
         int right = ctx.scaledWidth() - margin;
+        int leftWidth = right - Math.max(gaugeW, text.width(label)) - 2 * margin;
+        int row = base - text.height();
+        text.draw(bb, ctx, margin, row, text.fit(versions, leftWidth), DIM, fade.of(200));
+        text.draw(bb, ctx, margin, row - text.height() - u(ctx, 3), text.fit(pack, leftWidth), PARCHMENT, fade.of(245));
+
         int gaugeTop = base - u(ctx, 4);
         text.draw(bb, ctx, right - text.width(label), gaugeTop - text.height() - u(ctx, 3), label, DIM, fade.of(200));
         LogoAnimation.Era era = era();

@@ -41,7 +41,7 @@ import net.minecraft.world.level.Level;
 public class WorkpieceRenderer implements BlockEntityRenderer<WorkpieceBlockEntity> {
     /** The part lies flat: its pixels are a sixteenth thick, centred this high. */
     private static final float LIE = 1.0F / 32.0F + 0.002F;
-    private static final float TOP = 2 * LIE + 0.002F;
+    private static final float TOP = WorkpieceBlock.FACE;
 
     public WorkpieceRenderer(BlockEntityRendererProvider.Context context) {
     }
@@ -90,13 +90,35 @@ public class WorkpieceRenderer implements BlockEntityRenderer<WorkpieceBlockEnti
         burrs(facing, draw, model.getParticleIcon(), pose, buffers, lit, overlay);
         VertexConsumer lines = buffers.getBuffer(RenderType.lines());
         PixelCells.outline(facing, draw.piece(), TOP, pose, lines);
-        marks(facing, draw, pose, lines);
+        marks(facing, draw, pose, lines, entity.workable(level.getGameTime()));
+        aim(entity, facing, draw, pose, lines);
         TargetGhost.render(entity.target(), Component.empty(), entity.getBlockPos(), TOP, partialTick, level, pose,
                 buffers, light, overlay);
     }
 
-    /** Chalk ticks on the drawable edge and a filled progress bar along the near edge of the anvil. */
-    private static void marks(Direction facing, DrawGrid.Work draw, PoseStack pose, VertexConsumer lines) {
+    /** Frame the actual cell under the hammer, even at an angle. No hint about which blow is best. */
+    private static void aim(WorkpieceBlockEntity entity, Direction facing, DrawGrid.Work draw,
+                            PoseStack pose, VertexConsumer lines) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null || !mc.player.getMainHandItem().is(Forge.HAMMERS)
+                || !(mc.hitResult instanceof net.minecraft.world.phys.BlockHitResult hit)
+                || hit.getType() != net.minecraft.world.phys.HitResult.Type.BLOCK
+                || !hit.getBlockPos().equals(entity.getBlockPos())) return;
+        int[] at = WorkpieceBlock.pixel(entity.getBlockState(), hit.getBlockPos(), hit.getLocation());
+        int[] block = PixelFace.toBlock(facing, at[0], at[1]);
+        float c = PixelCells.CELL, x = block[0] * c, z = block[1] * c, y = TOP + 0.008f;
+        int ink = 0xFFFFDB78;
+        PoseStack.Pose p = pose.last();
+        PixelCells.line(lines, p, ink, x, y, z, x + c, y, z);
+        PixelCells.line(lines, p, ink, x + c, y, z, x + c, y, z + c);
+        PixelCells.line(lines, p, ink, x + c, y, z + c, x, y, z + c);
+        PixelCells.line(lines, p, ink, x, y, z + c, x, y, z);
+        if (!draw.piece().has(at[0], at[1]) || draw.metal().has(at[0], at[1]))
+            PixelCells.line(lines, p, ink, x, y, z, x + c, y, z + c);
+    }
+
+    /** Chalk ticks on the drawable edge become short dashes when the work needs reheating. */
+    private static void marks(Direction facing, DrawGrid.Work draw, PoseStack pose, VertexConsumer lines, boolean workable) {
         PoseStack.Pose last = pose.last();
         float c = PixelCells.CELL;
         float h = TOP + 0.004F;
@@ -108,7 +130,7 @@ public class WorkpieceRenderer implements BlockEntityRenderer<WorkpieceBlockEnti
                 float cx = (cell[0] + 0.5F) * c;
                 float cz = (cell[1] + 0.5F) * c;
                 PixelCells.line(lines, last, cx - c * 0.22F, h, cz, cx + c * 0.22F, h, cz);
-                PixelCells.line(lines, last, cx, h, cz - c * 0.22F, cx, h, cz + c * 0.22F);
+                if (workable) PixelCells.line(lines, last, cx, h, cz - c * 0.22F, cx, h, cz + c * 0.22F);
             }
         }
         // Keep the bar outside the 16x16 working face, on the smith's side.

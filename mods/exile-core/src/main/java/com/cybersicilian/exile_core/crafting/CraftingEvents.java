@@ -57,7 +57,9 @@ public final class CraftingEvents {
             if (stump.justCut()) return;
             stump.refreshTier();   // the tier its room carries now: a tray's places, a grid's ring
             int r = cell[0], c = cell[1];
-            if (stump.kind().tray() && !stump.owns(r, c)) {
+            if (stump.kind() == StationKind.HEARTBLOOD_ALTAR && r == 2 && stump.item(r, c).isEmpty()) {
+                HeartbloodCircle.basin(sp, pos, held);
+            } else if (stump.kind().tray() && !stump.owns(r, c)) {
                 // past the tray's places: the bare work surface (what a lower tier left there can be taken back)
                 if (!stump.item(r, c).isEmpty()) stump.take(sp, r, c);
                 else Cue.no(sp, pos, Why.EMPTY);

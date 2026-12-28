@@ -111,6 +111,7 @@ public final class RoadsManager {
             return;
         }
         if (!(event.getEntity() instanceof TravelerEntity t)) return;
+        if (RoadsInit.TREAD_TRADER != null && t.getType() == RoadsInit.TREAD_TRADER.get()) return; // persistent Tread traders own their route state
         if (t.actor().isPresent()) {   // one of the story's people (#1660): this session's only, as a walker is
             if (!com.cybersicilian.exile_legends.story.StoryActors.known(t)) event.setCanceled(true);
             return;

@@ -8,7 +8,7 @@ const ORES = [
   ['Copper', 0, -16, 112],
   ['Iron', 1, -24, 72],
   ['Zinc', 1, -16, 64],
-  ['Redstone', 1, -64, 16],
+  ['Cinnabar', 1, -64, 16],
   ['Tin (cassiterite)', 1, -16, 80],
   ['Gold', 2, -64, 32],
   ['Emerald', 2, -16, 256, 'mountain'],
@@ -45,7 +45,7 @@ const STONES = [
 ].map(([name, act, y0, y1, where = null]) => ({ name, act, y: [y0, y1], where, group: 'Stones and corundum' }));
 
 /** Rich deposits: the ring each first appears in (they appear there and in every ring beyond). */
-const DEPOSIT_RING = { Coal: 2, Copper: 2, Iron: 2, Zinc: 2, Redstone: 2, 'Tin (cassiterite)': 2, Gold: 2, Lapis: 2, Diamond: 3, Nickel: 4, Lead: 2 };
+const DEPOSIT_RING = { Coal: 2, Copper: 2, Iron: 2, Zinc: 2, Cinnabar: 2, 'Tin (cassiterite)': 2, Gold: 2, Lapis: 2, Diamond: 3, Nickel: 4, Lead: 2 };
 const LEAD = { name: 'Lead', act: 2, y: [-16, 64], where: null, group: 'Ores', depositOnly: true };
 
 export const ORE_ROWS = [...ORES.slice(0, 15), LEAD, ...ORES.slice(15), ...STONES];

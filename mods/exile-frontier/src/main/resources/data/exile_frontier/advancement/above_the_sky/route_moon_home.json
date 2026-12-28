@@ -1,5 +1,5 @@
 {
-  "parent": "exile_frontier:above_the_sky/route_moon",
+  "parent": "exile_frontier:above_the_sky/route_shulker",
   "display": {
     "icon": {
       "id": "minecraft:red_bed"
@@ -24,11 +24,23 @@
         ],
         "any": false
       }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:above_the_sky/route_moon"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
     [
       "c0"
+    ],
+    [
+      "after"
     ]
   ]
 }

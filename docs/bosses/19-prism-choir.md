@@ -34,7 +34,9 @@ the Belfry's centre it lodges there and rings; anywhere else it fizzles with `Cu
 The Long Noon's sky stands at fixed noon, so it can be used at any time. The eight inner mirrors rise from the floor
 (40 ticks), then the Choir comes down through the dome's open oculus over 100 ticks, untargetable, and the bar appears
 ("The Prism Choir", white, `NOTCHED_10`) for everyone within 40 blocks. **The fork is spent only on a kill.** If the
-fight resets, the fork is returned from the tuning stone.
+fight resets, the fork is returned from the tuning stone. If the world refuses the summon or
+the stone changes before the Choir arrives, the caller keeps the fork. Replacing an occupied
+stone releases its lodged fork immediately. A later reset cannot release a second one.
 
 **Shape and size.** A round floor of radius 24 in polished Chantry glass under a crystal-lattice dome 22 blocks
 high. The only door is the south arch. Floor lamps light it to level 12.

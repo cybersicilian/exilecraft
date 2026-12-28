@@ -44,7 +44,7 @@
       "price": "Dries out", "price_text": "Twenty minutes without water or rain leave you slow and weak until you are wet.",
       "regard": {"exile_legends:deep_ones": 10},
       "recommended": ["fisher", "pit_fighter", "skin_changer", "garrison_artificer", "smuggler"],
-      "effects": {"verbs": ["dries_out"], "attributes": [
+      "effects": {"verbs": ["dries_out", "deep_gills"], "attributes": [
         {"attribute": "minecraft:generic.oxygen_bonus", "amount": 100, "operation": "add_value"},
         {"attribute": "neoforge:swim_speed", "amount": 0.5, "operation": "add_multiplied_base"}]}
     },
@@ -210,6 +210,17 @@
       "price": "Soft-bodied", "price_text": "Only helms fit you.",
       "recommended": ["footpad", "skin_changer", "hedge_mage", "hedge_chemist", "potholer"],
       "effects": {"verbs": ["eight_arms", "bare_chest", "bare_legs", "bare_feet"]}
+    },
+    {
+      "id": "crustfolk", "name": "Carcini", "culture": "holdfolk",
+      "text": "Crab and lobster kin of the deep Holds and the Tread.",
+      "verb": "Armoured shell", "verb_text": "Your shell lends armour, and you breathe underwater.",
+      "price": "Heavy", "price_text": "Your great body moves slowly.",
+      "recommended": ["sellsword", "pit_fighter", "fisher", "smith_s_apprentice"],
+      "effects": {"verbs": ["deep_gills"], "attributes": [
+        {"attribute": "minecraft:generic.scale", "amount": 0.3, "operation": "add_value"},
+        {"attribute": "minecraft:generic.armor", "amount": 3, "operation": "add_value"},
+        {"attribute": "minecraft:generic.movement_speed", "amount": -0.2, "operation": "add_multiplied_total"}]}
     },
     {
       "id": "myrmid", "name": "Formici", "culture": "artificer",

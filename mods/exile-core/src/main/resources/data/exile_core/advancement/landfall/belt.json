@@ -5,7 +5,7 @@
       "modid": "create"
     }
   ],
-  "parent": "exile_core:landfall/turning",
+  "parent": "exile_core:landfall/gearbox",
   "display": {
     "icon": {
       "id": "create:belt_connector"
@@ -37,6 +37,15 @@
         ],
         "any": false
       }
+    },
+    "after:exile_core:landfall/gearbox": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_core:landfall/gearbox"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
@@ -45,6 +54,9 @@
     ],
     [
       "after"
+    ],
+    [
+      "after:exile_core:landfall/gearbox"
     ]
   ]
 }

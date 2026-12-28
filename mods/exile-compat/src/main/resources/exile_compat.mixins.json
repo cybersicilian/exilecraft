@@ -7,6 +7,7 @@
   "mixins": [
     "alexsmobs.NoPupfishSearchMixin",
     "thesift.SingerBarterMixin",
+    "updates.DeepSeasUpdateMixin",
     "SableIdlePhysicsMixin",
     "benches.BenchBlockMixin",
     "benches.BenchCarryOnMixin",
@@ -107,6 +108,9 @@
     "moreculling.LazyCullShapesMixin",
     "cosycritters.DaytimeMothGateMixin",
     "thesift.SiftUpdateNotifierMixin",
+    "updates.DistantHorizonsUpdateMixin",
+    "updates.PunchyMovesUpdateMixin",
+    "updates.IrisUpdateMixin",
     "seamless.LeaveScreenshotMixin",
     "pause.PauseSaveDelayMixin",
     "electricity.PortInfoHudMixin",

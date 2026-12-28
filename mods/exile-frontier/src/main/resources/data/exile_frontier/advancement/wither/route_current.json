@@ -39,6 +39,24 @@
         ],
         "any": false
       }
+    },
+    "after:exile_frontier:wither/root": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:wither/root"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:wither/route_fluix": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:wither/route_fluix"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
@@ -47,6 +65,12 @@
     ],
     [
       "after"
+    ],
+    [
+      "after:exile_frontier:wither/root"
+    ],
+    [
+      "after:exile_frontier:wither/route_fluix"
     ]
   ]
 }

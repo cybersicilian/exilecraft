@@ -201,6 +201,11 @@ public final class RecipeBook {
     /** Counts every time there was more to tell. */
     public static int told() { return told; }
 
+    /** Passive illustrations use local pages only. No server lookups for loot or locations. */
+    public static List<Source> guideSources() {
+        return library == null ? List.of(written()) : List.of(written(), library);
+    }
+
     /** The active recipe sources in canonical order (pack pages, extra sources, then external library) (#3074). */
     public static List<Source> sourceList() {
         List<Source> out = new ArrayList<>(SOURCES.size() + 2);
@@ -301,15 +306,31 @@ public final class RecipeBook {
 
     // ---- what shows --------------------------------------------------------------------------------------------
 
+    /** A visible step can teach an item before the player has made it. Never unlock it in the catalogue. */
+    public static boolean illustrates(Leaf leaf, Thing target) {
+        return available(leaf) && !hidden(target) && leaf.outputs().stream().anyMatch(o -> o.takes(target))
+                && !leaf.inputs().isEmpty() && leaf.inputs().stream().noneMatch(i -> i.takes(target))
+                // A material tag may contain both the pack's chosen ingot and hidden duplicates.
+                && Stream.of(leaf.inputs(), leaf.catalysts()).flatMap(List::stream)
+                        .noneMatch(slot -> !slot.isEmpty() && slot.options().stream().allMatch(RecipeBook::hidden));
+    }
+
+    /** Respect pack removals and hidden outputs in every view. */
+    private static boolean available(Leaf leaf) {
+        if (!(leaf instanceof Page) && written().drops.stream().anyMatch(d -> d.test(leaf))) return false;
+        List<Things> out = leaf.outputs();
+        if (!out.isEmpty() && out.stream().allMatch(o -> !o.isEmpty() && o.options().stream().allMatch(RecipeBook::hidden))) return false;
+        return true;
+    }
+
     /**
      * Not dropped, not only making hidden things, and wholly of what the character has met, made where they have met,
      * making at least one thing they have met (as {@link MakeNow} asks): a recipe for only unmet things stays hidden.
      */
     public static boolean shows(Leaf leaf) {
-        if (!(leaf instanceof Page) && written().drops.stream().anyMatch(d -> d.test(leaf))) return false;
-        List<Things> out = leaf.outputs();
-        if (!out.isEmpty() && out.stream().allMatch(o -> !o.isEmpty() && o.options().stream().allMatch(RecipeBook::hidden))) return false;
+        if (!available(leaf)) return false;
         if (!Known.on()) return true;
+        List<Things> out = leaf.outputs();
         if (!out.isEmpty() && out.stream().noneMatch(Known::knows)) return false;
         if (!leaf.inputs().stream().allMatch(Known::knows)) return false;
         List<Things> needs = leaf.catalysts();

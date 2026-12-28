@@ -56,6 +56,7 @@ public final class PrepPanel {
                 + PAD - 2;
         int y = LoadPanel.top(height, h);
         LoadPanel.frame(g, x, y, w, h);
+        LoadingDiscoveries.draw(g, font, x, w, y + h, height, false);
         int cy = y + PAD;
 
         LoadPanel.title(g, font, title, x, cy, w, scale);

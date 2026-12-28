@@ -4,8 +4,7 @@ import java.net.URI;
 
 /**
  * The judge's tunables (design bible: Jev, the one judge; HANDOFF decision of 2026-11-28: about 50 calls a day).
- * Exile Core fills this from its server config. The API key is never here: it is read from the server environment
- * ({@code TYPESAFE_API_KEY}) at call time.
+ * Exile Core fills this from its server config. The API key is never here: the host supplies it at call time.
  *
  * @param baseUrl        API root; requests go to {@code <baseUrl>/v1/systemone}
  * @param model          model name, e.g. {@code jev-latest}

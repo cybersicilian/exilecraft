@@ -14,11 +14,28 @@ image model runs in game.
 - **Stacking:** a part is drawn over what is beneath; engravings and wear are clipped to the ink beneath. A missing
   engraving drawing falls back to that motif's `_0`; a missing material part is left out and reported, never
   recoloured from another material (the block-art rule).
-- **What must exist:** `library.txt`, generated from `ArtLibrary.required(ArtifactMaterials.STARTER)` (357 ids: 104
-  material parts, 220 engravings, 33 wear layers). `ArtSpriteTest` fails when the two differ. To regenerate it, run
-  `ArtSpriteTest.main` and write its output to `library.txt`.
+- **What must exist** is listed in `library.txt` and checked against `ArtLibrary.required(ArtifactMaterials.all())`.
+  The pack uses 497 layers across 11 forms (244 material parts, 220 engravings and 33 wear layers).
+  Run `python3 tools/artifacts/gen_library.py --write` after changing the material table.
 
-## The tool
+## Shipped artwork
+
+`pixel_parts.py` holds the original 16px drawings. Each line of a piece is a row in its layout box.
+The surface patterns carve wood grain, facets, highlights and seams inside the joins. Stones have socket-specific
+cuts. Engravings follow each surface in three or five rows, with separate wear points away from the inlay.
+The colour budgets allow for every layer in a finished item. Rendering requires Pillow and NumPy.
+
+```sh
+python3 tools/artifacts/gen_library.py --check
+python3 tools/artifacts/pixel_parts.py --write  # or --into DIR for a trial library
+python3 tools/artifacts/pixel_parts.py --check  # compare every pixel with the source drawings
+python3 tools/artifacts/artparts.py check       # exact coverage, dimensions, transparency and distinct artwork
+python3 tools/artifacts/artparts.py preview
+```
+
+## Alternative draft workflow
+
+Use `fit --into DIR` to experiment separately from the shipped artwork.
 
 ```
 uv run --with pillow --with numpy tools/artifacts/artparts.py prompts [FORM...]  # drafts/<form>_{parts,marks}_prompt.txt
@@ -41,6 +58,5 @@ its material's ramps (`materials.json`, ramps in `tools/textures/palette.json`) 
   sword. A whole-object generator does not draw separable parts, so those drafts are not library parts and were not
   fitted. The standalone pieces (a gem, an engraving of crossed swords) came out fine and fit cleanly
   (`drafts/blade/`).
-- **Next method (#3285):** draw one base sprite per form, then for each part and material *inpaint* only that part's
-  region of the base with the material's words, and cut the part out by its mask. The parts line up by construction,
-  and each is still drawn in its own material, not recoloured. Engravings, wear and gems can stay one-part drafts.
+- **Shipped method (#3285)** draws directly inside each layout box at inventory resolution. The source maps,
+  material cuts and mark placements in `pixel_parts.py` keep the mating edges aligned without resampling.

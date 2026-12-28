@@ -1,0 +1,8 @@
+{
+  "discovery_lapidary_wheel": {
+    "trigger": "look",
+    "match": "exile_tinkers:lapidary_wheel",
+    "text": "exile_tinkers.hint.discovery_lapidary_wheel",
+    "tooltip": true
+  }
+}

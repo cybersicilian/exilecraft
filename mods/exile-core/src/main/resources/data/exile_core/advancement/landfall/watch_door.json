@@ -1,0 +1,65 @@
+{
+  "parent": "exile_core:landfall/first_night",
+  "display": {
+    "icon": {
+      "id": "minecraft:bone"
+    },
+    "title": {
+      "translate": "exile_core.adv.landfall.watch_door"
+    },
+    "description": {
+      "translate": "exile_core.adv.landfall.watch_door.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "minecraft:oak_door|minecraft:birch_door",
+        "count": 1
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:slain",
+      "conditions": {
+        "match": "minecraft:zombie",
+        "count": 1
+      }
+    },
+    "c2": {
+      "trigger": "exile_core:slain",
+      "conditions": {
+        "match": "minecraft:skeleton",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_core:landfall/first_night"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "c1"
+    ],
+    [
+      "c2"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

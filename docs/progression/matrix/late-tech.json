@@ -22,7 +22,10 @@
             {"from": "exile_core:stations", "via": "gate", "what": "the engineering bench"},
             {"from": "create:processing", "via": "part", "what": "Create's crushed ore enters the fragment forge and pulverizer mid-chain, worth the raw ore (weave, #759)", "items": ["create:crushed_raw_iron", "oritech:iron_clump"]},
             {"from": "tfmg:industry", "via": "part", "what": "fireproof bricks line the powered furnace and the foundry (weave)", "items": ["tfmg:fireproof_bricks", "oritech:foundry_block"]},
-            {"from": "pantographsandwires:graphite", "via": "material", "what": "graphite electrodes in the foundry"}
+            {"from": "pantographsandwires:graphite", "via": "material", "what": "graphite electrodes in the foundry"},
+            {"from": "exile_core:beam_work", "via": "material", "what": "A laser cuts silicon into wafers for machine components."},
+            {"from": "oritech:deep_drill", "via": "material", "what": "Raw ores from bedrock nodes supplement mined ore for processing.", "optional": true},
+            {"from": "exile_core:fusion_reactor", "via": "power", "what": "Fusion supplies FE for powered machines after ignition.", "optional": true}
           ]},
         "power": {"name": "FE generators, cables and storage", "pillar": "power", "act": 7,
           "role": "The one FE network from Act 7: energy cables, batteries and the flux gate, fed by the basic and lava generators and later big solar and the bio generator; the grid AE2 and CelesTech run on.",
@@ -49,7 +52,8 @@
             {"from": "chemlib:elements", "via": "material", "what": "platinum (End ore) and uranium in the Act 8 parts"},
             {"from": "exile_core:skills", "via": "gate", "what": "Engineering 55 (65 for prometheum and core 7)"},
             {"from": "ae2:network", "via": "part", "what": "the advanced computing engine thinks with an AE2 calculation processor (weave, #759)", "items": ["ae2:calculation_processor", "oritech:advanced_computing_engine"]},
-            {"from": "celestech:space", "via": "part", "what": "the dubious container holds a CelesTech containment crystal (weave, #759)", "items": ["celestech:containment_crystal", "oritech:dubios_container"]}
+            {"from": "celestech:space", "via": "part", "what": "the dubious container holds a CelesTech containment crystal (weave, #759)", "items": ["celestech:containment_crystal", "oritech:dubios_container"]},
+            {"from": "hbm:fuel", "via": "fluid", "what": "Uranium hexafluoride for isotope separation."}
           ]},
         "reactor": {"name": "Uranium reactor", "pillar": "power", "act": 8,
           "role": "The one fission reactor (Ian's ruling): rods, ports, walls and vents turn uranium and plutonium pellets into FE, with radiation that lead lining blocks (hook 4).",

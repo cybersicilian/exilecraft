@@ -1,5 +1,5 @@
 {
-  "parent": "exile_core:landfall/first_night",
+  "parent": "exile_core:landfall/awake",
   "display": {
     "icon": {
       "id": "minecraft:rotten_flesh"
@@ -27,7 +27,7 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_core:landfall/first_night"
+          "exile_core:landfall/awake"
         ],
         "any": false
       }

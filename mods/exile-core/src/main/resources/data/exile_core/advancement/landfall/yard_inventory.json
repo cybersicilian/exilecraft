@@ -1,0 +1,56 @@
+{
+  "parent": "exile_core:landfall/yard_crank",
+  "display": {
+    "icon": {
+      "id": "exile_core:storehouse_controller"
+    },
+    "title": {
+      "translate": "exile_core.adv.landfall.yard_inventory"
+    },
+    "description": {
+      "translate": "exile_core.adv.landfall.yard_inventory.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "exile_core:storehouse_controller",
+        "count": 1
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "exile_core:storehouse_rack",
+        "count": 4
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_core:landfall/yard_crank"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "c1"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

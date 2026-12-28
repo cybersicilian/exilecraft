@@ -9,7 +9,7 @@
       "modid": "exile_core"
     }
   ],
-  "parent": "exile_frontier:first_spark/route_novice",
+  "parent": "exile_frontier:first_spark/route_library",
   "display": {
     "icon": {
       "id": "botania:mana_pool"
@@ -34,11 +34,23 @@
         ],
         "any": false
       }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:first_spark/route_library"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
     [
       "c0"
+    ],
+    [
+      "after"
     ]
   ]
 }

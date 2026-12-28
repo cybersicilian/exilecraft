@@ -1,0 +1,86 @@
+{
+  "_comment": "Prepare for the Hollow Star’s close passes with Pyrrhium heat. Use 4 × Blaze Powder on the Starfire Temper to gain Strength for 150 s.",
+  "controller": "C",
+  "layers": [
+    [
+      "BBBBBBB",
+      "BB   BB",
+      "BBBBBBB",
+      "  BCB  "
+    ],
+    [
+      " S S S ",
+      "S     S",
+      " S   S ",
+      "       "
+    ],
+    [
+      " S S S ",
+      "S     S",
+      " S   S ",
+      "       "
+    ],
+    [
+      " SSBSS ",
+      "       ",
+      "       ",
+      "       "
+    ],
+    [
+      "   S   ",
+      "       ",
+      "       ",
+      "       "
+    ]
+  ],
+  "keys": {
+    "B": "minecraft:obsidian",
+    "S": "minecraft:smooth_quartz",
+    "C": "exile_core:pyrrhium_coil"
+  },
+  "form": {
+    "parts": {
+      "C": "plate",
+      "S": "frame",
+      "B": "bed"
+    },
+    "control": {
+      "part": "plate",
+      "face": "south"
+    },
+    "process": {
+      "input": "minecraft:blaze_powder",
+      "cost": 4,
+      "recovery": 140,
+      "effect": "minecraft:strength",
+      "seconds": 150
+    },
+    "mechanism": "press",
+    "model": "exile_core:formed/starfire_temper",
+    "body": {
+      "scale": 2.3334,
+      "at": [
+        8,
+        40,
+        -16
+      ]
+    },
+    "signature": {
+      "part": "ram",
+      "model": "exile_core:formed/starfire_temper_ram",
+      "pivot": [
+        8,
+        24,
+        -8
+      ],
+      "axis": "y",
+      "motion": "slide",
+      "swing": 4,
+      "scale": 1
+    }
+  },
+  "upgrades": {
+    "slots": 4,
+    "act": 10
+  }
+}

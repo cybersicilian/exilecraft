@@ -1,5 +1,5 @@
 {
-  "parent": "exile_frontier:slag_regent/route_foundry",
+  "parent": "exile_frontier:slag_regent/route_fortress",
   "display": {
     "icon": {
       "id": "minecraft:netherite_ingot"
@@ -33,6 +33,15 @@
         ],
         "any": false
       }
+    },
+    "after:exile_frontier:slag_regent/route_foundry": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:slag_regent/route_foundry"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
@@ -41,6 +50,9 @@
     ],
     [
       "after"
+    ],
+    [
+      "after:exile_frontier:slag_regent/route_foundry"
     ]
   ]
 }

@@ -141,6 +141,12 @@ final class PotteryRenderers {
             net.minecraft.client.renderer.texture.TextureAtlasSprite s = Boxes.sprite(CLAY);
             PoseStack.Pose p = pose.last();
             int o = OverlayTexture.NO_OVERLAY, white = 0xFFFFFFFF;
+            // Raised grips match the two pickable ears on CrucibleBlock.
+            for (int x = 2; x <= 12; x += 10) {
+                Boxes.box(vc, p, s, x * P, 6 * P, 6 * P, (x + 2) * P, 11 * P, 10 * P, white, light, o, Boxes.ALL);
+                Boxes.box(vc, p, s, (x - 0.02f) * P, 9 * P, 5.98f * P, (x + 2.02f) * P, 10 * P, 10.02f * P,
+                        0xFF995840, light, o, Boxes.ALL);
+            }
             Boxes.box(vc, p, s, 4 * P, 0, 4 * P, 12 * P, 8 * P, 5 * P, white, light, o, Boxes.ALL);      // north wall
             Boxes.box(vc, p, s, 4 * P, 0, 11 * P, 12 * P, 8 * P, 12 * P, white, light, o, Boxes.ALL);    // south wall
             Boxes.box(vc, p, s, 4 * P, 0, 5 * P, 5 * P, 8 * P, 11 * P, white, light, o, Boxes.ALL);      // west wall
@@ -172,8 +178,12 @@ final class PotteryRenderers {
     static final class Mould implements BlockEntityRenderer<MouldBlockEntity> {
         private static final ResourceLocation CAST = ResourceLocation.withDefaultNamespace("block/iron_block");
         private static final float LO = 2 / 16f, HI = 14 / 16f, LEVEL = 3.6f / 16f, FLOOR = 1.05f / 16f;
-        /** The stream: 1 px wide, from the top of the block down into the cavity (kept inside the block so its UVs stay on the sprite). */
-        private static final float STREAM_LO = 7.5f / 16f, STREAM_HI = 8.5f / 16f, STREAM_TOP = 0.98f;
+        private static final float LIP = 0.62f;
+
+        @Override
+        public AABB getRenderBoundingBox(MouldBlockEntity be) {
+            return new AABB(be.getBlockPos()).inflate(0.1, 0.25, 0);
+        }
 
         @Override
         public void render(MouldBlockEntity be, float partialTick, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
@@ -189,9 +199,23 @@ final class PotteryRenderers {
                 molten(pose, buffers, ((int) (0xF0 * heat) << 24) | c, LO, LO, HI, HI, level);
             }
             if (fill < 1f) {
+                // Keep the low rim over the sprue as the vessel tips. Taper the last thread of metal.
+                float flow = Math.min(1f, Math.min(fill * 8, (1 - fill) * 5));
+                float radius = (0.12f + 0.48f * flow) / 16f;
+                pose.pushPose();
+                pose.translate(0.5, LIP, 0.5);
+                pose.mulPose(Axis.ZP.rotationDegrees(-55f - 28f * fill));
+                pose.scale(0.78f, 0.78f, 0.78f);
+                pose.translate(-0.25, -0.5, 0);
+                pose.mulPose(Axis.YP.rotationDegrees(90));
+                pose.translate(-0.5, 0, -0.5);
+                Crucible.pot(pose, buffers, light);
+                // The last bright sliver narrows to the pouring edge.
+                molten(pose, buffers, 0xF0000000 | c, 5 / 16f, (5 + 5 * fill) / 16f, 11 / 16f, 11 / 16f, 7.95f / 16f);
+                pose.popPose();
                 int sides = Boxes.ALL & ~(1 << net.minecraft.core.Direction.UP.ordinal() | 1 << net.minecraft.core.Direction.DOWN.ordinal());
                 Boxes.box(buffers.getBuffer(Sheets.translucentCullBlockSheet()), pose.last(), Boxes.sprite(Boxes.LAVA),
-                        STREAM_LO, level, STREAM_LO, STREAM_HI, STREAM_TOP, STREAM_HI, 0xF0000000 | c, Boxes.FULL_BRIGHT,
+                        0.5f - radius, level, 0.5f - radius, 0.5f + radius, LIP, 0.5f + radius, 0xF0000000 | c, Boxes.FULL_BRIGHT,
                         OverlayTexture.NO_OVERLAY, sides);
             }
         }

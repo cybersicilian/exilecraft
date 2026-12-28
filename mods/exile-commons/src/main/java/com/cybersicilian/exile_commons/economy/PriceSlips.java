@@ -6,6 +6,7 @@ import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_commons.world.TownShop;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.food.FoodStacks;
+import com.cybersicilian.exile_core.hints.GameplayDiscovery;
 import com.cybersicilian.exile_core.shop.PriceSlip;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -43,6 +44,7 @@ public final class PriceSlips {
         inv.getItem(sheet).shrink(1);
         ItemStack slip = slip(level, town).write();
         if (!inv.add(slip)) p.drop(slip, false);
+        GameplayDiscovery.PRICES.record(p);
         level.playSound(null, at, SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.8F, 1.1F);
         return true;
     }

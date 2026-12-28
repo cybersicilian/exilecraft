@@ -1,3 +1,7 @@
 {
+  "block.petrolsparts.redstone_transmission": "Signal Transmission",
+  "petrolsparts.ponder.overload_clutch.text_4": "Powering the Overload Clutch with Power will reduced the conveyed Stress...",
+  "petrolsparts.ponder.redstone_transmission.header": "Kinetic control with the Signal Transmission",
+  "petrolsparts.ponder.redstone_transmission.text_1": "(Small) Coaxial Cogwheels can be placed on Signal Transmissions",
   "petrolsparts.ponder.redstone_transmission.text_3": "Each additional Power level will move the Cogwheel by a third of a block"
 }

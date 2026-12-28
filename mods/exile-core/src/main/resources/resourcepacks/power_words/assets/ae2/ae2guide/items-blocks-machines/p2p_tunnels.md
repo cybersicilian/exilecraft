@@ -43,7 +43,7 @@ However, two barrels next to each other will not transfer items between each oth
   <IsometricCamera yaw="195" pitch="30" />
 </GameScene>
 
-There are also other variants like Redstone P2P.
+There are also other variants like Signal P2P.
 
 <GameScene zoom="4" background="transparent">
   <ImportStructure src="../assets/assemblies/p2p_redstone.snbt" />
@@ -67,7 +67,7 @@ And ME P2P, which moves channels.
 There are many types of P2P tunnel. Only the ME P2P tunnel is directly craftable, the others are made by right-clicking other
 P2P tunnels with certain items:
 - ME P2P tunnels are selected by right-clicking with any [cable](../items-blocks-machines/cables.md).
-- Redstone P2P tunnels are selected by right-clicking with a variety of redstone components.
+- Signal P2P tunnels are selected by right-clicking with a variety of signal components.
 - Item P2P tunnels are selected by right-clicking with a chest or hopper.
 - Fluid P2P tunnels are selected by right-clicking with a bucket or bottle.
 - Energy P2P tunnels are selected by right-clicking with almost any energy-containing item.
@@ -112,7 +112,7 @@ to touch up:
 However, you cannot use this to send infinite channels through a single cable. The channel for a ME P2P tunnel will not
 pass through another ME P2P tunnel, so you cannot recursively nest them. Observe how the outer layer of ME P2P tunnels
 on the red cables are offline. Note that this only applies to ME P2P tunnels, other P2P tunnel types can pass through a ME P2P tunnel,
-as seen by the Redstone P2P tunnels working fine.
+as seen by the Signal P2P tunnels working fine.
 
 <GameScene zoom="4" background="transparent">
   <ImportStructure src="../assets/assemblies/p2p_nesting.snbt" />

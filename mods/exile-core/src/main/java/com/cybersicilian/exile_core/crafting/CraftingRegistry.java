@@ -60,6 +60,11 @@ public final class CraftingRegistry {
     public static final DeferredRegister.DataComponents COMPONENTS =
             DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, ExileCore.MODID);
 
+    /** Entity type only. Never persist a killed mob's NBT or equipment on gear. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<net.minecraft.resources.ResourceLocation>> BOUND_SOUL =
+            COMPONENTS.registerComponentType("bound_soul", b -> b.persistent(net.minecraft.resources.ResourceLocation.CODEC)
+                    .networkSynchronized(net.minecraft.resources.ResourceLocation.STREAM_CODEC));
+
     /** A stump's owned cells (a {@link com.cybersicilian.exile.rules.CraftGrid} bit set), kept on the item when broken. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Long>> CELLS =
             COMPONENTS.registerComponentType("craft_cells", b -> b.persistent(Codec.LONG).networkSynchronized(ByteBufCodecs.VAR_LONG));
@@ -95,6 +100,7 @@ public final class CraftingRegistry {
         station(StationKind.ENGINEERING_BENCH, MapColor.METAL, SoundType.COPPER, 3.5f);
         station(StationKind.GRAND_ASSEMBLY_TABLE, MapColor.METAL, SoundType.NETHERITE_BLOCK, 5.0f);
         station(StationKind.ARCANA_BENCH, MapColor.COLOR_BROWN, SoundType.WOOD, 2.5f);
+        station(StationKind.HEARTBLOOD_ALTAR, MapColor.STONE, SoundType.DEEPSLATE, 3.5f);
         station(StationKind.SEWING_TABLE, MapColor.WOOD, SoundType.WOOD, 2.5f);
     }
 
@@ -113,6 +119,8 @@ public final class CraftingRegistry {
     public static final DeferredBlock<CraftingStumpBlock> PREP_TABLE = BLOCKS.registerBlock("prep_table",
             p -> new CraftingStumpBlock(p, StationKind.PREP_TABLE),
             BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.0f).sound(SoundType.WOOD).noOcclusion());
+    public static final DeferredItem<net.minecraft.world.item.Item> BLOOD_VESSEL =
+            ITEMS.registerSimpleItem("blood_vessel", new net.minecraft.world.item.Item.Properties().stacksTo(16));
     public static final DeferredItem<BlockItem> PREP_TABLE_ITEM = ITEMS.registerSimpleBlockItem(PREP_TABLE);
 
     public static final Supplier<BlockEntityType<CraftingStumpBlockEntity>> STUMP_BE = BLOCK_ENTITIES.register("crafting_stump",
@@ -132,6 +140,9 @@ public final class CraftingRegistry {
             SERIALIZERS.register("tool_shapeless", ToolShapelessRecipe.Serializer::new);
 
     public static void init(IEventBus modBus) {
+        var circle = new HeartbloodCircle();
+        com.cybersicilian.exile_core.multiblock.form.FormBehaviours.register(HeartbloodCircle.ID, circle);
+        NeoForge.EVENT_BUS.register(circle);
         // patterns up to the biggest grid: vanilla's own 3x3 menus still match only what fits them
         ShapedRecipePattern.setCraftingSize(GridShapedRecipe.MAX, GridShapedRecipe.MAX);
         SERIALIZERS.register(modBus);
@@ -150,6 +161,12 @@ public final class CraftingRegistry {
             e.accept(PREP_TABLE_ITEM.get());
         });
         modBus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1")
+                .playToClient(HeartbloodMessages.Panel.TYPE, HeartbloodMessages.Panel.CODEC,
+                        (msg, ctx) -> ctx.enqueueWork(() -> CraftingClient.openRites(msg)))
+                .playToServer(HeartbloodMessages.Cast.TYPE, HeartbloodMessages.Cast.CODEC,
+                        (msg, ctx) -> ctx.enqueueWork(() -> {
+                            if (ctx.player() instanceof ServerPlayer sp) HeartbloodCircle.cast(sp, msg);
+                        }))
                 .playToClient(RackPayloads.Cards.TYPE, RackPayloads.Cards.CODEC,
                         (msg, ctx) -> ctx.enqueueWork(() -> CraftingClient.openRack(msg)))
                 .playToServer(RackPayloads.Pick.TYPE, RackPayloads.Pick.CODEC,

@@ -47,7 +47,12 @@
       "minecraft:tinted_glass",
       "minecraft:glass"
     ],
-    "O": "minecraft:barrel",
+    "O": [
+      "exile_core:oak_chest",
+      "#c:chests/wooden",
+      "minecraft:hopper",
+      "minecraft:barrel"
+    ],
     "W": "create:fluid_tank"
   },
   "form": {

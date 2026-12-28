@@ -14,7 +14,7 @@
           "takes": [
             {"from": "exile_core:skills", "via": "gate", "what": "a station's tier opens at a skill level"},
             {"from": "exile_core:racks", "via": "carry", "what": "craft from nearby and the recipe rack draw on what racks and the brew shelf hold (GearRackGameTest)"},
-            {"from": "exile_tinkers:act0_tools", "via": "part", "what": "a knapped knife cuts the top of a log into its crafting stump; two bark strips tan a barked hide"},
+            {"from": "exile_tinkers:act0_tools", "via": "part", "what": "a knapped knife opens the stump. Pack a hide with bark or salt rotten flesh before hanging it. Dry leather in arid air for cordage. Salt pans adjust room humidity and spread heat or cold"},
             {"from": "alloyed:alloys", "via": "material", "what": "steel in the Grand Assembly Table and the vent cap (Act 7); a bronze arc on the sextant (Act 3)", "optional": true}
           ]},
         "body": {"name": "Body: calories, stomach, continence, sickness, adrenaline", "pillar": "survive", "act": 0,
@@ -47,7 +47,8 @@
             {"from": "expandeddelight:crops", "via": "material", "what": "cinnamon (#c:dusts/cinnamon) in cola and butterbeer; cinnamon wood has its crate"},
             {"from": "fruitsdelight:orchard", "via": "material", "what": "its fruit in the food table; a sheared leaf is the scion that grafts each species' seed (exile_core:<fruit>_seed)"},
             {"from": "dustydecorations:props", "via": "material", "what": "its bratwurst links, raw, smoked and in a hot dog (the pack's one sausage link)"},
-            {"from": "mobs_of_mythology:mobs", "via": "drop", "what": "chupacabra meat"}
+            {"from": "mobs_of_mythology:mobs", "via": "drop", "what": "chupacabra meat"},
+            {"from": "exile_wilderness:deep_line", "via": "drop", "what": "Biome-specific fish caught by retrieving a baited line."}
           ]},
         "fire": {"name": "Fire and heat levels", "pillar": "make", "act": 0,
           "role": "One heat ladder (Fire, Hot, Blazing, Starfire) and one fuel table that every furnace, kiln, burner and boiler reads.",
@@ -85,7 +86,7 @@
             {"from": "exile_core:alchemy", "via": "host", "what": "brews stacked on the shelf and stood on surfaces (#686)"}
           ]},
         "stockpiles": {"name": "Stockpiles", "pillar": "store", "act": 0,
-          "role": "Act 0-1 storage: marked piles in the world that settlements and recipes can read, before any chest network.",
+          "role": "Act 0-1 storage: marked piles in the world that settlements and recipes can read, before any chest network. Settlement counts and trades use fixed public stores across the full height of the town. Packs, portable contents, personal yards and remote links stay outside the count (#3091).",
           "takes": [
             {"from": "exile_core:home", "via": "hook", "what": "piles inside a home's bounds"},
             {"from": "bloomingnature:biomes", "via": "part", "what": "a crate from each Blooming Nature wood's planks (#1025)", "items": ["bloomingnature:aspen_planks", "exile_core:aspen_crate"]},
@@ -158,7 +159,7 @@
           "leaf": "A rule that shapes the others."},
         "finite": {"name": "Finite world", "pillar": "explore", "act": 0,
           "root": "A world rule.",
-          "role": "No infinite fluid, ore or mob farm before Act 7: every source runs dry, so the player has to move and trade. Fresh tracks and wheat let a player rest the salt licks for one depleted species in its region without accelerating recovery (#3341).",
+          "role": "No infinite fluid, ore or mob farm before Act 7: every source runs dry, so the player has to move and trade. At a salt lick, one wheat buys a full rest on fresh tracks or half a rest on faded tracks. See the shorter term before spending. Herd recovery proceeds at its ordinary pace (#3341).",
           "leaf": "A rule that shapes the others."},
         "home": {"name": "Rooms and home score", "pillar": "settle", "act": 0,
           "role": "One room rule (enclosed, lit, furnished) and a home score that towns, residents and comfort read.",
@@ -238,7 +239,8 @@
           "role": "Washes raw ore with gas (#2340): a formed plant's drum takes raw ore and oxygen and gives three of its metal; at its Act 7 grade, hydrochloric acid gives four. Default placement, Ian may overrule (DESIGN-CALLS, #3390).",
           "takes": [
             {"from": "exile_core:stations", "via": "gate", "what": "the engineering bench"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 38"}
+            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 38"},
+            {"from": "oritech:deep_drill", "via": "material", "what": "Bedrock nodes provide a later source of raw ore.", "optional": true}
           ]},
         "dissolving_plant": {"name": "Dissolving plant", "pillar": "make", "act": 9,
           "role": "Dissolves the Moon's wolframite and bauxite in hydrochloric acid into tungsten powder and aluminium dust (#2343): a formed acid tank, washer and crystallizer column. Default placement, Ian may overrule (DESIGN-CALLS, #3390).",
@@ -263,12 +265,13 @@
       "name": "Exile Commons",
       "subsystems": {
         "towns": {"name": "Settlements and townspeople", "pillar": "settle", "act": 1,
-          "role": "Towns with needs, moods and jobs grow from the rooms players build; townspeople are the pack's villagers. A generated town's Town Ledger stands in a Town Hall room of its own, beside its hall. A carrier can select one order at the named recipient, store a partial load and collect the quoted wage on completion (#3091).",
+          "role": "Towns with needs, moods and jobs grow from the rooms players build; townspeople are the pack's villagers. A generated town's Town Ledger stands in a Town Hall room of its own, beside its hall. A carrier can select one order at the named recipient, store a partial load and collect the quoted wage on completion (#3091). A new delivery is counted immediately. Unknown shelves stay reserved across restarts. A buyer may still draw on the workshop (#3091). The builders quote a full or half load. The seller keeps the odd item, and the treasury pays for what fits. A partial shelf count keeps the initial book allowance separate from later arrivals (#3091).",
           "takes": [
             {"from": "exile_core:home", "via": "hook", "what": "rooms"},
             {"from": "exile_core:stockpiles", "via": "hook", "what": "the town's stores"},
             {"from": "exile_frontier:residents", "via": "hook", "what": "town folk move in and work"},
-            {"from": "dustydecorations:nautilus_golem", "via": "hook", "what": "with a charged Resonance cell it guards a harbour: 5 Safety in the town it stands in (automata/guard tag, docs/automata.md)"}
+            {"from": "dustydecorations:nautilus_golem", "via": "hook", "what": "with a charged Resonance cell it guards a harbour: 5 Safety in the town it stands in (automata/guard tag, docs/automata.md)"},
+            {"from": "exile_command:town_growth", "via": "hook", "what": "Completed construction stages place buildings in the settlement."}
           ]},
         "market": {"name": "Market and the four coins", "pillar": "settle", "act": 0,
           "role": "Garnet, topaz, sapphire and diamond beads with prices from supply and need; coins only come from loot, drops, trade and bounties.",
@@ -305,8 +308,9 @@
       "name": "Exile Frontier",
       "subsystems": {
         "bosses": {"name": "Act bosses", "pillar": "fight", "act": 1,
-          "role": "The summoned bosses that open each act (Tolling Ring, Splinter Matriarch, Mossback Engine, Foundry Keeper, Slag Regent): their drops are the act's keystone materials.",
+          "role": "The summoned bosses that open each act (Tolling Ring, Splinter Matriarch, Mossback Engine, Foundry Keeper, Slag Regent): their drops are the act's keystone materials. Hundredcar pins show two stages of wear apart from exposure and tail length. A fitting preview compares the natural armour slot before a Hollow Star fight (#3078, #3200). The tuning stone holds the Mended Fork only after a successful call. Replacing the occupied stone returns its fork once (#3199). Check Draw, Glassfall, Arc Chain and Glare protection at a smithing table. On Hundredcar a second crossbar marks the exposed cut that leaves exactly eleven cars (#3078, #3450).",
           "takes": [
+            {"from": "exile_core:stations", "via": "place", "what": "The Sacrificial Plinth binds boss calls and trophies. Three layers open fifteen rites including summons, weather and soul binding. Blood Vessels move blood between chalices."},
             {"from": "exile_frontier:foundry", "via": "place", "what": "boss halls"},
             {"from": "exile_tinkers:modifiers", "via": "gate", "what": "gear good enough to win"}
           ]},
@@ -360,13 +364,13 @@
             {"from": "exile_core:taxonomy", "via": "hook", "what": "a page's scientific name, kin and weaknesses come from the Systema"}
           ]},
         "reach_gates": {"name": "The Reach doors: a rift held open by the Rift Stabilizer", "pillar": "power", "act": 10,
-          "role": "Each Reach is entered through a rift that a formed Rift Stabilizer holds open on a laser's beam (exile_frontier:rift_stabilizer, #2378); the Reach's own rule (rotation only, free heat, current from the sky, power as light) is what proves its tech line. The four mega-multiblock gates were dropped in the redraft (#2286; #461 to #463 closed unbuilt). The Stellar Cannon is charged by its own four chargers (#1962).",
+          "role": "Each Reach is entered through a rift that a formed Rift Stabilizer holds open on a laser's beam (exile_frontier:rift_stabilizer, #2378); the Reach's own rule (rotation only, free heat, current from the sky, power as light) is what proves its tech line. The four mega-multiblock gates were dropped in the redraft (#2286; #461 to #463 closed unbuilt). The Stellar Cannon is charged by its own four chargers (#1962). Check footing before departure and return. Inspect a partial seal for the nearest missing condition. Keep the shard in the off hand to inspect safely (#2377, #3641). Crouch with both hands empty at the formed plate to read the held Reach, charge, return footing and current landing. An unloaded landing stays unverified. Standing use checks the crossing again (#2378).",
           "gap": "#3450: landed, never compiled or seen in play",
           "takes": [
             {"from": "oritech:machines", "via": "power", "what": "an Enderic Laser's beam on the stabilizer's port: a minute of one laser a crossing"}
           ]},
         "reaches": {"name": "The four Reaches: the Stillwork, the Glassmelt, the Strikefields and the Long Noon", "pillar": "explore", "act": 10,
-          "role": "Four flat, bounded dimensions played in any order, each with one rule for how a base works, its exotic (Tensium, Pyrrhium, Fulgurium, Prismium) and a keeper that drops a key (acts/act-10-reaches.md).",
+          "role": "Four flat, bounded dimensions played in any order, each with one rule for how a base works, its exotic (Tensium, Pyrrhium, Fulgurium, Prismium) and a keeper that drops a key (acts/act-10-reaches.md). Follow one Long Noon collector with an amethyst shard and read its latest pulse at the receiver (#3300).",
           "gap": "#3450: landed, never compiled or seen in play",
           "takes": [
             {"from": "exile_frontier:reach_gates", "via": "gate", "what": "each Reach opens on a stabilized rift"},
@@ -387,7 +391,7 @@
       "name": "Exile Legends",
       "subsystems": {
         "chronicle": {"name": "Chronicle, memorials, the Founding Record", "pillar": "settle", "act": 0,
-          "role": "What happened is written down: boss kills, deaths, place names, memorial stones; authored lore bound to real sites.",
+          "role": "What happened is written down: boss kills, deaths, place names, memorial stones; authored lore bound to real sites. After combat, each explorer may read the missing prize. One person carrying the right heirloom in its room settles a single deed for the party (#2391). On returning to the site, compare the shared account with your own discoveries. Kinship and prize clues stay personal. Reading again leaves deeds alone (#2391). A public line shows whether you had seen it. The choice expires when the character or the room instance changes (#2391).",
           "leaf": "A record.",
           "takes": [
             {"from": "exile_frontier:bosses", "via": "hook", "what": "boss kills"}
@@ -470,20 +474,27 @@
             {"from": "exile_frontier:bosses", "via": "material", "what": "bellbronze, scorchsteel and cinderite, the boss metals"},
             {"from": "chemlib:elements", "via": "material", "what": "lithium and titanium"},
             {"from": "botania:materials", "via": "material", "what": "manasteel, elementium, terrasteel and Gaia ingots (Acts 4-8)", "optional": true},
-            {"from": "rocketnautics:alloy", "via": "material", "what": "titanium alloy (Act 9)", "optional": true}
+            {"from": "rocketnautics:alloy", "via": "material", "what": "titanium alloy (Act 9)", "optional": true},
+            {"from": "exile_core:gas_wash_plant", "via": "material", "what": "Washed metals can enter the melt alongside metals from other processing routes.", "optional": true}
           ]}
       }
     },
     "exile_wilderness": {
       "name": "Exile Wilderness",
       "subsystems": {
+        "deep_line": {"name": "Deep line", "pillar": "explore", "act": 1,
+          "role": "A hand-worked sounding reel lowers a baited rod into loaded deep water and catches by the sampled Fathom biome (#3686).",
+          "takes": [
+            {"from": "tide:fishing", "via": "hook", "what": "depth meter, bait and exact-biome catch selection"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Fishing gates and catch credit"}
+          ]},
         "redwoods": {"name": "Redwoods", "pillar": "explore", "act": 0,
           "role": "A grove biome of giant trees: a wood set with every wood block, and hollow elders to explore.",
           "takes": [
             {"from": "terralith:biomes", "via": "place", "what": "the biome map"}
           ]},
         "ores": {"name": "Cassiterite, echo ore and enderite ore", "pillar": "explore", "act": 1,
-          "role": "The pack's own ores, placed by exile-ores: cassiterite in stone, the one tin source (Act 1), echo ore in sculk-veined deepslate (Act 6) and enderite ore in the outer End's end stone (Act 8).",
+          "role": "The pack's own ores, placed by exile-ores: cassiterite in stone, the one tin source (Act 1), echo ore in sculk-veined deepslate (Act 6) and enderite ore in the outer End's end stone (Act 8). At the start of Act 2 the Brass Compass points toward likely ore country or a chosen surface biome (#3713).",
           "takes": [
             {"from": "minecraft:terrain", "via": "place", "what": "stone, deepslate and the outer End's end stone"}
           ]},

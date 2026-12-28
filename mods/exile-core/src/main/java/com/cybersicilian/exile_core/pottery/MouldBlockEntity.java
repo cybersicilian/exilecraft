@@ -75,6 +75,10 @@ public class MouldBlockEntity extends BlockEntity implements Tell {
 
     public int coolLeft() { return coolLeft; }
 
+    private int remaining() {
+        return coolLeft + (level == null ? 0 : (int) Math.max(0, pouredAt + fillTicks - level.getGameTime()));
+    }
+
     /** 1 just poured, 0 cold. */
     public float heat() { return coolTotal <= 0 ? 0f : (float) coolLeft / coolTotal; }
 
@@ -88,16 +92,22 @@ public class MouldBlockEntity extends BlockEntity implements Tell {
     /** Empty: pour metal in from a crucible. Hot: wait for it to cool. Cold: break it open and take the casting. */
     @Override
     public @Nullable Step next() {
-        if (hot()) return new Step.Wait(coolLeft + (filling() && level != null ? (int) Math.max(0, pouredAt + fillTicks - level.getGameTime()) : 0));
+        if (hot()) return new Step.Wait(remaining());
         if (!empty()) return new Step.Take(cast.copy());
         if (PotteryTables.anyCasting(getBlockState().getBlock().asItem()) == null) return null;
-        return Step.Load.of("metal", s -> s.has(PotteryRegistry.MOLTEN.get()),
-                new ItemStack(PotteryRegistry.CRUCIBLE.get()));
+        return Step.Load.of("metal", this::accepts, new ItemStack(PotteryRegistry.CRUCIBLE.get()));
+    }
+
+    boolean accepts(ItemStack stack) {
+        Molten m = stack.get(PotteryRegistry.MOLTEN.get());
+        if (!empty() || m == null || !(stack.getItem() instanceof CrucibleItem)) return false;
+        PotteryTables.Casting c = PotteryTables.casting(getBlockState().getBlock().asItem(), m.fluid());
+        return c != null && m.amount() >= c.amount() && !c.result().make().isEmpty();
     }
 
     @Override
     public List<Tell.Figure> figures() {
-        return hot() ? List.of(Tell.Figure.of(Tell.Figure.TIME, Items.CLOCK, Tell.Figure.time(coolLeft))) : List.of();
+        return hot() ? List.of(Tell.Figure.of(Tell.Figure.TIME, Items.CLOCK, Tell.Figure.time(remaining()))) : List.of();
     }
 
     /** Pours from a crucible stack held in hand; returns true when metal went in. */
@@ -105,7 +115,8 @@ public class MouldBlockEntity extends BlockEntity implements Tell {
         Molten m = crucible.get(PotteryRegistry.MOLTEN.get());
         if (m == null || m.amount() <= 0) return false;
         if (!empty()) {
-            Cue.no(player, worldPosition, Why.FULL);
+            if (hot()) showWait(player);
+            else Cue.no(player, worldPosition, Why.FULL);
             return true;
         }
         PotteryTables.Casting c = PotteryTables.casting(getBlockState().getBlock().asItem(), m.fluid());
@@ -150,6 +161,11 @@ public class MouldBlockEntity extends BlockEntity implements Tell {
                 && ExileSkills.has(player, TWIN_CAST);
     }
 
+    private void showWait(ServerPlayer player) {
+        if (filling()) Cue.glance(player, worldPosition, Cue.Gauge.FILL, fill(0f), cast);
+        else Cue.glance(player, worldPosition, Cue.Gauge.HEAT, heat(), cast);
+    }
+
     /** An empty hand on a cold casting breaks the mould open and hands over the casting. */
     public void open(ServerPlayer player) {
         if (empty()) {
@@ -162,7 +178,7 @@ public class MouldBlockEntity extends BlockEntity implements Tell {
         if (hot()) {
             // still glowing: the heat dial runs down as it cools, and it hisses at your hand
             if (level != null) level.playSound(null, worldPosition, SoundEvents.LAVA_EXTINGUISH, SoundSource.BLOCKS, 0.3f, 1.8f);
-            Cue.glance(player, worldPosition, Cue.Gauge.HEAT, heat(), cast);
+            showWait(player);
             return;
         }
         ItemStack out = cast;

@@ -25,6 +25,8 @@
       "#minecraft:fences"
     ],
     "B": [
+      "exile_core:oak_barrel",
+      "#c:barrels/wooden",
       "farmersdelight:wooden_basket",
       "minecraft:barrel"
     ],

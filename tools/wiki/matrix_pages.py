@@ -12,6 +12,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from views import esc
+from player_text import gameplay_text
 
 ROOT = Path(__file__).resolve().parents[2]
 MATRIX = ROOT / "docs" / "progression" / "matrix"
@@ -26,10 +27,13 @@ def _load() -> list[dict]:
 def sections(data: dict) -> Sections:
     mod_slug = {p["m"]: p["s"] for p in data["pages"] if p["k"] == "mod" and p.get("m")}
     families = _load()
-    quiet = set() if data["meta"].get("reference") else {"exile_core:skills"}  # links whose 'what' names a skill
+    reference = data["meta"].get("reference")
 
     def what(t: dict) -> str:
-        return "" if t.get("from") in quiet else t.get("what", "")
+        text = t.get("what", "")
+        if reference:
+            return text
+        return "" if t.get("from") == "exile_core:skills" else gameplay_text(text)
 
     names: dict[str, str] = {}  # "ns:sub" -> subsystem name
     feeds: dict[str, list[tuple[str, str, str]]] = defaultdict(list)  # "ns:sub" -> [(consumer, via, what)]
@@ -62,14 +66,15 @@ def sections(data: dict) -> Sections:
                 key = f"{ns}:{sk}"
                 takes = [(t["from"], t.get("via", ""), what(t)) for t in s.get("takes", [])]
                 fed = links(feeds.get(key, []))
-                if fed == "—" and s.get("leaf"):
+                if reference and fed == "—" and s.get("leaf"):
                     fed = f"<i>{esc(s['leaf'])}</i>"
-                note = f"<br><i>Gap: {esc(s['gap'])}</i>" if isinstance(s.get("gap"), str) else ""
+                note = f"<br><i>Gap: {esc(s['gap'])}</i>" if reference and isinstance(s.get("gap"), str) else ""
+                role = s["role"] if reference else gameplay_text(s["role"])
                 body.append(f"<tr><td>{esc(s['name'])}</td><td>{esc(s['pillar'])}</td><td>{s['act']}</td>"
-                            f"<td>{esc(s['role'])}{note}</td><td>{links(takes)}</td><td>{fed}</td></tr>")
+                            f"<td>{esc(role)}{note}</td><td>{links(takes)}</td><td>{fed}</td></tr>")
             body.append("</tbody></table></div>")
             out[slug].append(("Place in the pack", "".join(body)))
         for ns, why in (fam.get("excluded") or {}).items():
-            if ns in mod_slug:
+            if reference and ns in mod_slug:
                 out[mod_slug[ns]].append(("Cut from the pack", f"<p>{esc(why)}</p>"))
     return dict(out)

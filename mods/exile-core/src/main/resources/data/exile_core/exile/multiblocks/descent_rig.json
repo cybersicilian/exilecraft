@@ -1,0 +1,72 @@
+{
+  "_comment": "Rig a slow descent before the Dragon throws you from a tower. Use 1 × Phantom Membrane on the Descent Rig to gain Slow Falling for 3 min.",
+  "controller": "C",
+  "layers": [
+    [
+      "BBBBB",
+      " BCB "
+    ],
+    [
+      "S   S",
+      " S S "
+    ],
+    [
+      "S   S",
+      "     "
+    ],
+    [
+      "SSBSS",
+      "     "
+    ]
+  ],
+  "keys": {
+    "B": "exile_core:lead_bricks",
+    "S": "minecraft:iron_bars",
+    "C": "minecraft:end_stone"
+  },
+  "form": {
+    "parts": {
+      "C": "plate",
+      "S": "frame",
+      "B": "bed"
+    },
+    "control": {
+      "part": "plate",
+      "face": "south"
+    },
+    "process": {
+      "input": "minecraft:phantom_membrane",
+      "cost": 1,
+      "recovery": 120,
+      "effect": "minecraft:slow_falling",
+      "seconds": 180
+    },
+    "mechanism": "screen",
+    "model": "exile_core:formed/descent_rig",
+    "body": {
+      "scale": 1.6667,
+      "at": [
+        8,
+        32,
+        0
+      ]
+    },
+    "signature": {
+      "part": "sieve",
+      "model": "exile_core:formed/descent_rig_sieve",
+      "pivot": [
+        8,
+        24,
+        -8
+      ],
+      "axis": "x",
+      "motion": "slide",
+      "swing": 2,
+      "scale": 1
+    }
+  },
+  "upgrades": {
+    "slots": 4,
+    "act": 8
+  }
+}

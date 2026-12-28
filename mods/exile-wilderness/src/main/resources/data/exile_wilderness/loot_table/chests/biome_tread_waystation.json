@@ -100,7 +100,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:pearlescent_froglight",
+          "name": "exile_wilderness:lamp_polyp",
           "weight": 2,
           "functions": [
             {

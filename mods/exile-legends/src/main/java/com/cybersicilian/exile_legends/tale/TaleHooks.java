@@ -6,6 +6,8 @@ import com.cybersicilian.exile_commons.town.Settlement;
 import com.cybersicilian.exile_commons.town.Townsperson;
 import com.cybersicilian.exile_commons.world.DailyTick;
 import com.cybersicilian.exile_commons.world.SettlementData;
+import com.cybersicilian.exile_core.character.Characters;
+import com.cybersicilian.exile_core.hints.GameplayDiscovery;
 import com.cybersicilian.exile_legends.family.FamilyData;
 import com.cybersicilian.exile_legends.family.FamilyTree;
 import com.cybersicilian.exile_legends.folk.Folk;
@@ -88,6 +90,7 @@ public final class TaleHooks {
     /** Both sides think the better of whoever made peace between them, and the Chronicle names them. */
     static void madePeace(MinecraftServer server, SettlementData.Town town, Tale t, UUID by, String byName) {
         for (UUID id : List.of(t.a, t.b)) town.settlement.person(id).ifPresent(p -> p.feel(by, Relationship.Event.RAPPORT));
+        GameplayDiscovery.PEACE.record(Characters.awake(server, by));
         chronicle(server, town, t, "brokered", byName);
         FolkData.get(server).setDirty();
         SettlementData.get(server).setDirty();

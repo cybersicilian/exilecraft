@@ -1,0 +1,80 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_core"
+    }
+  ],
+  "parent": "exile_frontier:shards_and_steam/assay_lab",
+  "display": {
+    "icon": {
+      "id": "exile_core:lead_gear"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.shards_and_steam.assay_cast"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.shards_and_steam.assay_cast.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "exile_core:lead_gear",
+        "count": 1
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "exile_core:silver_gear",
+        "count": 1
+      }
+    },
+    "c2": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "exile_core:gold_gear",
+        "count": 1
+      }
+    },
+    "c3": {
+      "trigger": "exile_core:skill",
+      "conditions": {
+        "skill": "engineering",
+        "level": 10
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:shards_and_steam/assay_lab"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "c1"
+    ],
+    [
+      "c2"
+    ],
+    [
+      "c3"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

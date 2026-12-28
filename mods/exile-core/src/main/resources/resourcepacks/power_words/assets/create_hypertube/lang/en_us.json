@@ -1,3 +1,5 @@
 {
-  "create_hypertube.ponder.attachments.text_3": "The Redstone Detector Attachment allows you to change the Accelerator/Entrance mode with power."
+  "create_hypertube.ponder.attachments.text_3": "The Signal Detector Attachment allows you to change the Accelerator/Entrance mode with power.",
+  "create_hypertube.ponder.splitter.text_6": "A Signal Detector Attachment can toggle between both forced modes.",
+  "item.create_hypertube.redstone_detector_tube_attachment": "Signal Detector Tube Attachment"
 }

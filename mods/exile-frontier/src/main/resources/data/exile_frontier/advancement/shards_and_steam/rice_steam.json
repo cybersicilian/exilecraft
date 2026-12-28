@@ -1,0 +1,71 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "wok_and_bowl"
+    }
+  ],
+  "parent": "exile_frontier:shards_and_steam/rice_kitchen",
+  "display": {
+    "icon": {
+      "id": "wok_and_bowl:steamed_rice"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.shards_and_steam.rice_steam"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.shards_and_steam.rice_steam.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "wok_and_bowl:steamed_rice",
+        "count": 1
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "wok_and_bowl:steamed_sticky_rice",
+        "count": 1
+      }
+    },
+    "c2": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "eat",
+        "match": "wok_and_bowl:sweet_rice_cake",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:shards_and_steam/rice_kitchen"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "c1"
+    ],
+    [
+      "c2"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

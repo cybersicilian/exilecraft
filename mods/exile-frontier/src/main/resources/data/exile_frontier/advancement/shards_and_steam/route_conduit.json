@@ -1,5 +1,5 @@
 {
-  "parent": "exile_frontier:shards_and_steam/route_cave",
+  "parent": "exile_frontier:shards_and_steam/root",
   "display": {
     "icon": {
       "id": "minecraft:heart_of_the_sea"
@@ -24,11 +24,23 @@
         ],
         "any": false
       }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:shards_and_steam/route_cave"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
     [
       "c0"
+    ],
+    [
+      "after"
     ]
   ]
 }

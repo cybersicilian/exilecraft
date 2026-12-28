@@ -1,0 +1,193 @@
+"""Offline station, recipe and model contracts for the Sacrificial Plinth (#3712)."""
+import json
+import sys
+import unittest
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "tools/progression"))
+from recipe_stations import StationModel
+
+CORE = ROOT / "mods/exile-core/src/main/resources"
+DATA = CORE / "data/exile_core"
+ASSETS = CORE / "assets/exile_core"
+FRONTIER = ROOT / "mods/exile-frontier/src/main/resources/data/exile_frontier/recipe"
+ALTAR = "exile_core:heartblood_altar"
+
+
+def read(path):
+    return json.loads(path.read_text())
+
+
+class NoTags:
+    """Exercise exact assignments and general grid fallback without loading a pack index."""
+    def items(self, tag):
+        return ()
+
+
+class HeartbloodAltar(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.stations = StationModel(NoTags(), [CORE / "data"])
+        cls.recipes = read(DATA / "exile/stations/heartblood_altar.json")["recipes"]
+        cls.tier = read(DATA / "exile/station_ladders/heartblood.json")["tiers"][0]
+        cls.ledger = {r["id"]: r for r in read(DATA / "exile/progression/bosses.json")["entries"]}
+
+    def test_first_call_needs_no_boss_drop(self):
+        build = read(DATA / "recipe/station/heartblood_altar.json")
+        self.assertEqual(build["result"]["id"], ALTAR)
+        self.assertEqual({v for entry in build["key"].values() for v in entry.values()},
+                         {"c:ingots/copper", "c:dyes/red", "c:gems/amethyst", "minecraft:stone_bricks"})
+        self.assertEqual(self.stations.assign("exile_core:station/heartblood_altar", ALTAR, 3)[0],
+                         "exile_core:crafting_stump")
+        self.assertEqual(self.tier["station"], ALTAR)
+        self.assertEqual(self.tier["places"], 6)
+        self.assertEqual(self.tier["act"], self.ledger[ALTAR]["act"])
+        self.assertEqual(self.tier["act"], 1)
+        self.assertFalse(self.tier["parts"] or self.tier["workroom"])
+        for name in ("cracked_tuning_fork", "cracked_tuning_fork_without_create", "sounding_weight"):
+            self.assertIn("exile_frontier:" + name, self.recipes)
+        for suffix in ("", "_without_create"):
+            fork = read(FRONTIER / ("cracked_tuning_fork" + suffix + ".json"))
+            units = "".join(fork["pattern"]).replace(" ", "")
+            self.assertEqual(sorted(Counter(units).values()), [1, 1, 4])
+            self.assertEqual(self.tier["units_per_stroke"], 3)
+
+    def test_only_altar_owns_each_call_and_every_bill_fits(self):
+        assignments = Counter(r for path in (DATA / "exile/stations").glob("*.json")
+                              for r in read(path).get("recipes", []))
+        self.assertEqual(self.stations.grids(ALTAR), {ALTAR})
+        outputs = set()
+        for rid in self.recipes:
+            with self.subTest(recipe=rid):
+                r = read(FRONTIER / (rid.split(":")[1] + ".json"))
+                self.assertIn(r["type"], {"minecraft:crafting_shaped", "minecraft:crafting_shapeless"})
+                ingredients = r["ingredients"] if "ingredients" in r else r["key"].values()
+                self.assertLessEqual(len({json.dumps(i, sort_keys=True) for i in ingredients}), self.tier["places"])
+                output = r["result"]["id"]
+                outputs.add(output)
+                self.assertEqual(assignments[rid], 1)
+                self.assertEqual(self.stations.assign(rid, output, 3), (ALTAR, True))
+                self.assertGreaterEqual(self.ledger[output]["act"], self.tier["act"])
+        self.assertEqual(outputs, {key for key, v in self.ledger.items() if v.get("station") == "exile:heartblood_altar"})
+        self.assertTrue({"exile_frontier:" + name for name in
+                         ("keepers_crucible", "seal_harness", "starwatch_chart_voice", "cannon_frame")} <= outputs)
+        self.assertEqual(self.stations.assign("exile_frontier:sounding_charge", "exile_frontier:sounding_charge", 5)[0],
+                         "exile_core:engineering_bench")
+        for name in ("winding_key", "work_order", "gorging_cask", "hangar_key", "fulgurium_wire"):
+            self.assertNotIn("exile_frontier:" + name, self.recipes)
+
+    def test_circle_keeps_the_real_altar_and_matches_the_plan(self):
+        frame = read(DATA / "exile/multiblocks/heartblood_circle.json")
+        self.assertEqual(frame["layers"], [["GSG", "SCS", "GSG"], ["P P", " A ", "P P"]])
+        self.assertEqual(frame["controller"], "C")
+        self.assertEqual(frame["keys"], {"A": ALTAR, "G": "minecraft:copper_grate", "P": "minecraft:flower_pot",
+                                         "S": "minecraft:stone_bricks", "C": "minecraft:chiseled_stone_bricks"})
+        self.assertEqual(frame["form"]["keep"], ["A"])
+        self.assertEqual(frame["upgrades"]["act"], self.tier["act"])
+        self.assertEqual(frame["form"]["parts"]["P"], "chalice")
+        decorations = frame["form"]["dress"]
+        self.assertTrue({f"key:cup_{i}" for i in range(4)} <= {k for d in decorations for k in d.get("when", [])})
+        body = frame["form"]["body"]
+        for piece in [frame["form"], *decorations]:
+            model = read(ASSETS / ("models/" + piece["model"].split(":")[1] + ".json"))
+            for tex in model["textures"].values():
+                self.assertTrue((ASSETS / ("textures/" + tex.split(":")[1] + ".png")).is_file(), tex)
+            for e in model["elements"]:
+                lo, hi = [[(v-8)*body["scale"]+offset for v,offset in zip(e[k],body["at"])]
+                          for k in ("from", "to")]
+                if hi[1] > 16.01:
+                    self.assertTrue(hi[0] < .01 or lo[0] > 15.99 or hi[2] < .01 or lo[2] > 15.99,
+                                    (piece["model"], lo, hi, "keep the altar accessible"))
+
+    def test_physical_patterns_are_reversals_and_keep_boss_recipes_distinct(self):
+        props = read(DATA / "exile/multiblocks/heartblood_circle.json")["properties"]
+        spells = props["rites"]
+        self.assertEqual(spells["storm_sight"]["pattern"], ["CAC", "FAF"])
+        self.assertEqual(spells["featherfall"]["pattern"], ["FAF", "CAC"])
+        self.assertEqual({k: props["focus"][k] for k in "CAF"}, {"C":"minecraft:copper_ingot","A":"minecraft:amethyst_shard","F":"minecraft:feather"})
+        self.assertEqual(set(props["sacrifices"]), {"minecraft:rotten_flesh", "minecraft:spider_eye"})
+        # All focus sets contain feathers. No altar-owned boss bill can accept one.
+        for rid in self.recipes:
+            bill = read(FRONTIER / (rid.split(":")[1] + ".json"))
+            self.assertNotIn("feather", json.dumps(bill), rid)
+        for name, rite in spells.items():
+            self.assertIn(rite["school"], ("evocation", "lightning", "ice", "nature", "holy", "blood", "fire"))
+            self.assertIn("F", "".join(rite["pattern"]))
+            self.assertTrue(0 < rite["resonance"] <= rite["ticks"])
+            lang = read(ASSETS / "lang/en_us.json")
+            for suffix in ("", ".detail"):
+                self.assertIn("exile_core.heartblood." + name + suffix, lang)
+
+    def test_each_layer_adds_five_recognizable_rites_and_a_steeper_sacrifice(self):
+        props = read(DATA / "exile/multiblocks/heartblood_circle.json")["properties"]
+        rites = props["rites"]
+        self.assertEqual(Counter(r["tier"] for r in rites.values()), {1: 5, 2: 5, 3: 5})
+        patterns = set()
+        for name, r in rites.items():
+            self.assertEqual(list(map(len, r["pattern"])), [3, 3])
+            pattern = tuple(props["focus"][k] for k in "".join(r["pattern"]))
+            self.assertNotIn(pattern, patterns)
+            patterns.add(pattern)
+            self.assertLessEqual(r["tier"], r["blood"])
+            self.assertLessEqual(r["blood"], 4)
+            self.assertEqual(r.get("count", 0), r["tier"] - 1)
+            self.assertEqual("offering" in r, r["tier"] > 1)
+            for tier in range(r["tier"], 4):
+                self.assertLessEqual(r["radius"] + (tier-r["tier"])*r["extra_radius"], 48)
+                self.assertLessEqual(r["seconds"] + (tier-r["tier"])*r["extra_seconds"], 600)
+        self.assertEqual(rites["heart_ward"]["offering"], "exile_core:congealed_blood")
+        self.assertEqual(rites["heart_ward"]["school"], "blood")
+
+    def test_world_rites_and_book(self):
+        rites = read(DATA / "exile/multiblocks/heartblood_circle.json")["properties"]["rites"]
+        self.assertEqual([r["tier"] for r in rites.values()], [1]*5 + [2]*5 + [3]*5)
+        for key, tier in (("wolf_call",1),("sunbreak",1),("rain_song",2),("soul_stitch",2),
+                          ("iron_oath",3),("tempest",3)):
+            self.assertEqual(rites[key]["tier"],tier)
+        self.assertEqual(rites["soul_stitch"]["offering"], "minecraft:amethyst_shard")
+        for name, size in [("folio",(1536,1024)), ("illuminations",(1254,1254))]:
+            file = ASSETS / "textures/gui/plinth" / (name+".png")
+            import struct
+            self.assertEqual(struct.unpack(">II",file.read_bytes()[16:24]),size)
+            self.assertTrue(read(Path(str(file)+".mcmeta"))["texture"]["blur"])
+
+    def test_storage_and_station_identity(self):
+        lang = read(ASSETS / "lang/en_us.json")
+        for k in ["block.exile_core.heartblood_altar", "exile_core.heartblood.title",
+                  "exile_core.multiblock.heartblood_circle", "recipe_kind.exile_core.station.exile_core.heartblood_altar"]:
+            self.assertEqual(lang[k], "Sacrificial Plinth")
+        self.assertEqual(lang["item.exile_core.blood_vessel"], "Blood Vessel")
+        self.assertEqual(self.ledger["exile_core:blood_vessel"]["act"], 1)
+        for tex in read(ASSETS / "models/item/blood_vessel.json")["textures"].values():
+            self.assertTrue((ASSETS / ("textures/" + tex.split(":")[1] + ".png")).is_file())
+
+    def test_two_complete_lower_courses(self):
+        props = read(DATA / "exile/multiblocks/heartblood_circle.json")["properties"]
+        self.assertEqual(props["foundations"], [
+            {"field":"minecraft:polished_deepslate","corners":"minecraft:gold_block"},
+            {"field":"minecraft:blackstone","corners":"minecraft:obsidian"}])
+        for key, prop, expected in [("storm_sight","radius",[20,28,36]), ("storm_sight","seconds",[12,16,20]),
+                                    ("featherfall","seconds",[45,65,85])]:
+            r = props["rites"][key]
+            self.assertEqual([r[prop] + i*r["extra_" + prop] for i in range(3)], expected)
+
+    def test_model_tracks_the_six_hit_centres(self):
+        model = read(ASSETS / "models/block/heartblood_altar.json")
+        for texture in model["textures"].values():
+            self.assertTrue((ASSETS / "textures" / (texture.split(":")[1] + ".png")).is_file(), texture)
+        centres = set()
+        for box in model["elements"]:
+            for face in box["faces"].values():
+                self.assertIn(face["texture"][1:], model["textures"])
+            if box["faces"].get("up", {}).get("texture") == "#kerf":
+                centres.add(tuple((box["from"][i] + box["to"][i]) / 2 for i in (0, 2)))
+        self.assertEqual(centres, {(x, z) for z in (8, 12) for x in (4, 8, 12)})
+        variants = read(ASSETS / "blockstates/heartblood_altar.json")["variants"]
+        for i, facing in enumerate(("north", "east", "south", "west")):
+            self.assertEqual(variants["facing=" + facing].get("y", 0), i * 90)
+
+
+if __name__ == "__main__":
+    unittest.main()

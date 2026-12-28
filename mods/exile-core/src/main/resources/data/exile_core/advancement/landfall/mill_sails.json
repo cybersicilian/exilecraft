@@ -1,0 +1,51 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "parent": "exile_core:landfall/mill_loading",
+  "display": {
+    "icon": {
+      "id": "create:white_sail"
+    },
+    "title": {
+      "translate": "exile_core.adv.landfall.mill_sails"
+    },
+    "description": {
+      "translate": "exile_core.adv.landfall.mill_sails.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "craft",
+        "match": "create:white_sail",
+        "count": 8
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_core:landfall/mill_loading"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

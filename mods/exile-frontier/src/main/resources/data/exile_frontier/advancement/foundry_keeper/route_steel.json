@@ -45,6 +45,15 @@
         ],
         "any": false
       }
+    },
+    "after:exile_frontier:foundry_keeper/root": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:foundry_keeper/root"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
@@ -53,6 +62,9 @@
     ],
     [
       "after"
+    ],
+    [
+      "after:exile_frontier:foundry_keeper/root"
     ]
   ]
 }

@@ -1,0 +1,56 @@
+{
+  "parent": "exile_core:landfall/bank_line",
+  "display": {
+    "icon": {
+      "id": "exile_core:fish_pot"
+    },
+    "title": {
+      "translate": "exile_core.adv.landfall.bank_pot"
+    },
+    "description": {
+      "translate": "exile_core.adv.landfall.bank_pot.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "craft",
+        "match": "exile_core:cut_bait",
+        "count": 1
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "exile_core:fish_pot",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_core:landfall/bank_line"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "c1"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "type": "tconstruct:material",
+  "ingredient": {
+    "type": "neoforge:difference",
+    "base": {
+      "tag": "c:leathers"
+    },
+    "subtracted": {
+      "item": "exile_core:dry_leather"
+    }
+  },
+  "material": "tconstruct:leather",
+  "needed": 1,
+  "value": 1
+}

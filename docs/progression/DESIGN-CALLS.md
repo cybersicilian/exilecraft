@@ -1,5 +1,22 @@
 # Design calls from the progression ledger
 
+## Stories & favours (#3702, 2026-12-27)
+
+Keep [favours](../dialogue/favours.md) alongside daily town errands. A completed title leaves one permanent receipt per character and settlement. Renown counts those receipts to unlock work even as personal regard drifts. Trading still uses ordinary regard. Waiving the giver’s available copper earns extra local recognition. Only the first distinct capital above a town shares credit, using realm membership before generated hubs. A trade route alone never establishes a parent.
+
+## 2026-12-27 · Sacrificial Plinth
+
+Bind boss calls, equipment and trophy assemblies on a dedicated Arcana tray. Its copper, stone, dye and
+amethyst are available before the first call. Moving the Sounding Weight here also removes its late bench
+requirement. The heartbeat works the existing ingredients, so an injured party can prepare a rematch.
+Keep the Neo Vitae altar, industrial recipes and material conversions in their existing roles.
+
+The [Sacrificial Plinth](../crafting-stations.md#heartblood-circle) keeps the existing station ID
+and the six-well tray. Each course adds five choices. Summons use Servants, weather uses Sky and Soul Stitch stores only the enemy type. The basin receives sacrifices,
+chalices only store blood and a Blood Vessel moves one unit. An offhand offering makes the higher
+rites deliberate without taking ingredients from a shared work surface. School gates still apply.
+Heart Ward uses Act 5 congealed blood so the early plinth cannot bypass Neo Vitae.
+
 > 2026-11-29: L_Ender's Cataclysm left the pack; calls about it below are void.
 
 Every real choice the 15 family audits made that changes the game (not balance numbers). Each has the options, the
@@ -8,6 +25,16 @@ ledger and generator. Collected from `families/*.md` on 2026-11-29; the family n
 
 Ruled by Ian, 2026-11-29: **fission** is Oritech's uranium reactor. New Age's thorium reactor, fuel and thorium ore are cut (create-power ledger), and its heat pipe stays for the solar heating plate. This overrides the create-power and late-tech defaults below.
 Rulings R1-R12 that settled cross-family conflicts are in `WAVE2.md`.
+
+## Brass Compass at Shards and Steam (#3713, 2026-12-27)
+
+Give a Brass Compass once when Act 2 opens, before the first cupel. Anyone who made one earlier can already
+take a bearing. Use it in open air to choose a metal or biome in one click. The gold arrow lasts twenty minutes
+or until another lead replaces it. A personal waymark stays put.
+
+A single rock can host several ores, and a biome name alone cannot tell you where lead forms. Use the atlas's
+ring and rock filters for rich deposits, show the depth range and let the player search for ore-bearing boulders.
+Check surface biomes at their anchor cells. This keeps cave maps, local scans and the theodolite useful.
 
 ## automata (Modular Golems, Summoning's constructs, #629)
 
@@ -126,6 +153,18 @@ Rulings R1-R12 that settled cross-family conflicts are in `WAVE2.md`.
 
 
 ## by hand, Act 0 (#168)
+
+**Drying racks and climate, 2026-12-27 ([#3719](https://github.com/cybersicilian/exilecraft/issues/3719)).**
+A plain cut of rotten flesh still makes monster jerky. Salting it on the stump chooses a longer leather cure.
+Both hides and salted flesh stop at ordinary leather so the player can take it for bellows. A separate hang in
+the room model’s dry band makes Dry Leather. Salt pans let a player tune the same air that crops,
+larders and bees read. [Room setup](../rooms.md#drying-rooms).
+
+Keep the first armor accessible in wet climates. Both grades fit Travelers’ gear, with Reinforced as the reward
+for drying. The Tinkers material lookups are disjoint even though both grades share the general leather tag.
+Stiff gear needs Dry Leather. Two finished panels replace four hides in the first backpack to offset rack time.
+The iron, Tuned Core and tailoring gates stay. Saddles, upgrade bases and load-bearing accessories use it too.
+
 
 1. **Obsidian is no knapping stone.** Options: (a) an obsidian shard item to knap; (b) cut obsidian from knapping.
    Its heads used flint's material, so it brought no verb of its own (rule 11), and laying it as a stone stopped the
@@ -17875,3 +17914,84 @@ On the next requested build, run TalkOffersGameTest, WakeSparesGameTest, SaltRes
 CarryReceiptGameTest. In Survival, race two players for one named blade and rejoin. Compare two species
 at adjacent licks across the region boundary and the expiry tick. Then fill the receiving store partway,
 deliver from two distinct contracts, reload and finish one. Recheck the quantity left and the copper paid.
+
+## 2026-12-27 · What can an explorer rely on after walking away?
+
+- **Follow one beam (#3300).** A shard can follow one loaded collector across a long route.
+  People watching the same source share its pulse. The reading gives the last destination,
+  the total delivered and a location. An unavailable controller receives nothing. Secondary
+  use in the air stays available for spells. Leaving the Reach clears the selection.
+- **Read damage separately from opportunity (#3078, #3200).** Pin wear belongs to the
+  coupling through a cut. The bands use its actual break threshold. The amber tail warning
+  and exposed pins keep their own meanings. Fittings preview the change in protection
+  from one legal equipment swap. Wrong-slot armour does not protect.
+- **Read before sealing (#2377, #3641).** Mark the missing side of a wool pair, an unlit
+  fire, an obstruction to the sun or a grounding problem. A changed door is checked again.
+  Validate the traveller's full standing body at both ends. Keep charge on refusal and
+  preserve the home address until a successful return.
+- **Keep the shown decision (#3337, #3341).** A held number must be released before the next
+  Caretaker choice. A changed herd sign refreshes the reading and keeps the wheat.
+- **Keep one physical count (#3091).** A carrier adds the quantity received to the shelf
+  expectation, even for the first shipment. Sales need accessible goods for the physical
+  portion. Only a complete census can take a shortage off the books or refill a shelf.
+  The saved minimum never assumes that a workshop balance is physically present.
+- **Keep history personal and the deed shared (#2391).** Once guardians fall, the coffer
+  gives each explorer a chance to read the recovery prompt. The named item must be in a
+  player's inventory in its hoard room. Nobody loses an item or a personal share when the
+  party earns its deed. A site without a stocked prize keeps the ordinary clearing path.
+
+These are source decisions. The next requested game build should run the scoped GameTests,
+then exercise the gestures, storage boundaries and second explorer in Survival.
+
+## 2026-12-27 · A second choice on the same object
+
+- **Builders.** Put the half load beside the full price on the notice board. Crouching remains
+  inspection. At capacity keep taken jobs and full orders first. The smallest sale is one item.
+- **Herds.** Fresh tracks earn the longer rest. Reading the faded offer first keeps wheat
+  from buying a shorter rest by surprise. Neither offer produces animals.
+- **Delves.** A returning character can compare a shared story with private knowledge.
+  Resolve the visitor and site again when the player chooses a line. Recall changes no deed.
+- **Stores.** Freeze the initial allowance. Test the same sack seen twice and two different
+  sacks seen together, across a save. A complete census retires the estimate once.
+- **Prism Choir.** Let the world accept the Choir before committing the fork. A replaced
+  stone can return one lodged fork, even if the encounter later resets.
+
+Verify these choices in Survival on the next requested build under #3705. Include a full
+notice board, a failed summon and two visitors with different knowledge.
+
+## Curing, sauna heat and steam (#3723) · 2026-12-27
+
+The [dry room](../rooms.md#curing-timber) makes a building material. One dark cured family keeps
+its resistance through the rack, saw, crafting grid, mine and rebuild cycle. Oil and wax remain the
+way to preserve a timber's original grain in place. The same heated pan can run a sauna. A bench
+makes the room legible, and refilling the pan lets the builder trade a dry cure for a steam bath.
+Use the pack's existing weathering pairs for damp masonry, rust and thatch. Leave cracks to heat.
+
+## Damp cellars (#3720) · 2026-12-27
+
+Use the room panel's existing Damp band for both the cost of a wet cellar and its crop.
+[Room rules and timings](../rooms.md#damp-cellars) reuse the progression ledger's Spawn rotten
+timber (fauna, Act 0), Create Diesel Generators plant oil (create-power, Act 1 mechanical press),
+honeycomb and vanilla caps. A bucket treats a face with the paint roller's footprint. A single comb
+covers one piece before the press. The clear coat lives with paint so builders keep the wood's
+grain, shape and colour. No new oil, recipes or parallel lumber family. Save exposure by block,
+never by observer. Give the player a visible rotten stage and time to seal it before a hole opens.
+
+## 2026-12-27 · Read the risk before committing
+
+- **Rift stabilizer.** The plate names the actual window. A reading can discover a safe
+  arrival in ready chunks. It cannot request a landing, place a marker or spend a trip.
+  A crossing repeats the checks. The first landing may still need a real visit.
+- **Hollow Star.** Give the existing smithing table one deliberate gesture. Share the
+  fight's four gear checks so wrong-slot pieces and spare linings cannot promise extra cover.
+- **Hundredcar.** Put the second crossbar on the last short cut. The server still decides
+  which pins are hittable. The mark needs neither sound nor color.
+- **Delves.** Attribute a public memory to the visitor or to unnamed others. Recheck
+  character, room and return status on the click. A reload retires old choices.
+- **Town orders.** Preserve the current price and receipt rules. Challenge two sellers
+  competing for the last paid delivery and reject changed terms before taking goods.
+
+On the next requested build, check both plate orientations with a cold landing, inspect
+the same boots in the wrong and correct slots, cut an eleven-car tail beside a twelve-car
+one, switch characters at an old prompt and race a real store for one remaining order.
+Keep Survival acceptance on #3705.

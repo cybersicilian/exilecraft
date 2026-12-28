@@ -110,6 +110,7 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.startsWith(JEI)) return loaded("jei");
         if (mixinClassName.startsWith(CHISELS_AND_BITS)) return loaded("chiselsandbits");
         if (mixinClassName.startsWith(ACCESSORIES)) return loaded("accessories");
+        if (mixinClassName.equals(DRACONIC + "client.CrystalPonderMixin")) return loaded("draconicevolution") && loaded("ponder");
         if (mixinClassName.startsWith(DRACONIC)) return loaded("draconicevolution");
         if (mixinClassName.startsWith(AVARITIA)) return loaded("avaritia");
         if (mixinClassName.startsWith(PUNCHY)) return loaded("punchy");

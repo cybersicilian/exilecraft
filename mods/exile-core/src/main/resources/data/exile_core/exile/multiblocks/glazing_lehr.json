@@ -1,0 +1,67 @@
+{
+  "_comment": "Recast spare window panes into whole blocks for greenhouse walls. Use 16 × Glass Pane on the Glazing Lehr to get 4 × Glass.",
+  "controller": "C",
+  "layers": [
+    [
+      "BBB",
+      "BCB"
+    ],
+    [
+      "S S",
+      "S S"
+    ],
+    [
+      "SBS",
+      "   "
+    ]
+  ],
+  "keys": {
+    "B": "minecraft:bricks",
+    "S": "minecraft:glass",
+    "C": "exile_core:bronze_bricks"
+  },
+  "form": {
+    "parts": {
+      "C": "plate",
+      "S": "frame",
+      "B": "bed"
+    },
+    "control": {
+      "part": "plate",
+      "face": "south"
+    },
+    "process": {
+      "input": "minecraft:glass_pane",
+      "cost": 16,
+      "recovery": 70,
+      "output": "minecraft:glass",
+      "count": 4
+    },
+    "mechanism": "flue",
+    "model": "exile_core:formed/glazing_lehr",
+    "body": {
+      "scale": 1,
+      "at": [
+        8,
+        24,
+        0
+      ]
+    },
+    "signature": {
+      "part": "fan",
+      "model": "exile_core:formed/glazing_lehr_fan",
+      "pivot": [
+        8,
+        24,
+        -8
+      ],
+      "axis": "z",
+      "motion": "spin",
+      "scale": 1
+    }
+  },
+  "upgrades": {
+    "slots": 4,
+    "act": 3
+  }
+}

@@ -5,6 +5,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.monster.Endermite;
+import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.monster.Phantom;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
@@ -29,7 +30,7 @@ public final class Summons {
     }
 
     private static void attributes(EntityAttributeCreationEvent event) {
-        event.put(WYRMLING.get(), Phantom.createAttributes().build());
+        event.put(WYRMLING.get(), Monster.createMonsterAttributes().build());
         event.put(BEAD_SERPENT.get(), Endermite.createAttributes().build());
     }
 }

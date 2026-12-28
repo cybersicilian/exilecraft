@@ -22,7 +22,7 @@ It can be rotated with a <ItemLink id="certus_quartz_wrench" />.
 ## Settings
 
 *   The IO Port can be set to move the cell to the output slots when the cell is empty, full, or when the work is done.
-*   If a <ItemLink id="redstone_card" /> is inserted, there will be options for various redstone conditions
+*   If a <ItemLink id="redstone_card" /> is inserted, there will be options for various cinnabar conditions
 *   In the center of the GUI, there is an arrow to set which direction to transfer items, from the cell to [network storage](../ae2-mechanics/import-export-storage.md),
     or from storage to the cell.
 

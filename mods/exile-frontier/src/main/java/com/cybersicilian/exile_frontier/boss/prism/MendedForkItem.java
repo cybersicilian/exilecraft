@@ -20,6 +20,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import org.jetbrains.annotations.Nullable;
 
@@ -52,13 +53,21 @@ public class MendedForkItem extends Item {
         if (com.cybersicilian.exile_frontier.reach.Reach.of(server).orElse(null) == com.cybersicilian.exile_frontier.reach.Reach.LONG_NOON) {
             com.cybersicilian.exile_frontier.reach.LongNoonHall.ensure(server, pos.below());
         }
-        if (!TuningStoneBlock.ready(server.getBlockState(pos))
-                || !server.getEntitiesOfClass(PrismChoirEntity.class, new AABB(pos).inflate(ONE_NEAR)).isEmpty()) {
-            // Resting after a reset, or a fork is lodged and the Choir is here already.
-            fizzle(player, server.getBlockState(pos).getValue(TuningStoneBlock.REST) > 0 ? Why.TIME : Why.BUSY);
+        BlockState stone = server.getBlockState(pos);
+        if (!(stone.getBlock() instanceof TuningStoneBlock)) {
+            fizzle(player, Why.PLACE);
             return InteractionResult.FAIL;
         }
-        if (call(server, player, pos) == null) return InteractionResult.FAIL;
+        if (!TuningStoneBlock.ready(stone)
+                || !server.getEntitiesOfClass(PrismChoirEntity.class, new AABB(pos).inflate(ONE_NEAR)).isEmpty()) {
+            // Resting after a reset, or a fork is lodged and the Choir is here already.
+            fizzle(player, stone.getValue(TuningStoneBlock.REST) > 0 ? Why.TIME : Why.BUSY);
+            return InteractionResult.FAIL;
+        }
+        if (call(server, player, pos) == null) {
+            fizzle(player, Why.BUSY);
+            return InteractionResult.FAIL;
+        }
         context.getItemInHand().consume(1, player);
         return InteractionResult.CONSUME;
     }
@@ -76,13 +85,23 @@ public class MendedForkItem extends Item {
      * the stone is checked.
      */
     public static @Nullable PrismChoirEntity call(ServerLevel server, Player player, BlockPos stone) {
+        return call(server, player, stone, server::addFreshEntity);
+    }
+
+    static @Nullable PrismChoirEntity call(ServerLevel server, Player player, BlockPos stone,
+                                          java.util.function.Predicate<PrismChoirEntity> spawn) {
         PrismChoirEntity choir = FrontierRegistries.PRISM_CHOIR.get().create(server);
         if (choir == null) return null;
         choir.moveTo(stone.getX() + 0.5, stone.getY() + OVER, stone.getZ() + 0.5, 0.0F, 0.0F);
         choir.setStone(stone);
         choir.setTarget(player);
-        TuningStoneBlock.lodge(server, stone);
-        server.addFreshEntity(choir);
+        // Commit the fork only after the world accepts the Choir. A rejected spawn must not consume it.
+        if (!spawn.test(choir)) return null;
+        // Spawn hooks may have changed the stone while accepting the entity.
+        if (choir.isRemoved() || !TuningStoneBlock.lodge(server, stone)) {
+            choir.discard();
+            return null;
+        }
         choir.reveal(); // its reveal scene and theme, cut to its descend clip
         server.playSound(null, stone, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.HOSTILE, 3.0F, 1.2F);
         return choir;
@@ -110,7 +129,7 @@ public class MendedForkItem extends Item {
         choir.moveTo(from.getX() + 0.5, from.getY() + OVER, from.getZ() + 0.5, 0.0F, 0.0F);
         choir.setTarget(player);
         choir.setPersistenceRequired();
-        server.addFreshEntity(choir);
+        if (!server.addFreshEntity(choir)) return null;
         choir.reveal();
         server.playSound(null, from, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.HOSTILE, 3.0F, 1.2F);
         return choir;

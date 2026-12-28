@@ -43,6 +43,24 @@
         ],
         "any": false
       }
+    },
+    "after:exile_frontier:shards_and_steam/route_cupel": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:shards_and_steam/route_cupel"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:shards_and_steam/route_grey": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:shards_and_steam/route_grey"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
@@ -51,6 +69,12 @@
     ],
     [
       "after"
+    ],
+    [
+      "after:exile_frontier:shards_and_steam/route_cupel"
+    ],
+    [
+      "after:exile_frontier:shards_and_steam/route_grey"
     ]
   ]
 }

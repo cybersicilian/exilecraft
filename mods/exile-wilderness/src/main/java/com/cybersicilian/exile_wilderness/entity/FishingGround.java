@@ -24,7 +24,9 @@ public final class FishingGround {
     public static boolean good(LevelReader level, BlockPos water) {
         if (!level.getFluidState(water).is(net.minecraft.tags.FluidTags.WATER)) return false;
         if (level.getBiome(water).is(GOOD)) return true;
-        for (BlockPos p : BlockPos.betweenClosed(water.offset(-BED, -BED, -BED), water.offset(BED, 0, BED))) {
+        BlockPos min = water.offset(-BED, -BED, -BED), max = water.offset(BED, 0, BED);
+        if (!TargetBlocks.mayContain(level, min, max, state -> state.is(LOCAL_WATERS))) return false;
+        for (BlockPos p : BlockPos.betweenClosed(min, max)) {
             if (level.hasChunkAt(p) && level.getBlockState(p).is(LOCAL_WATERS)) return true;
         }
         return false;

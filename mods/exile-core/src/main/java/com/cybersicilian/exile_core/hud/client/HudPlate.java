@@ -248,23 +248,22 @@ public final class HudPlate {
             seenFor = p;
             FIRST_SEEN.clear();
         }
-        int rightRows = 0;
-        int leftShown = rows(p, now, HudSide.LEFT).size(), rightShown = rows(p, now, HudSide.RIGHT).size();
-        HudWing.frame(g, w, h, leftShown, rightShown);   // the plate first: every piece stands on it
+        // Sample each gauge once so the frame, bands and quill all use the same readings.
+        List<Row> leftRows = rows(p, now, HudSide.LEFT), rightRows = rows(p, now, HudSide.RIGHT);
+        HudWing.frame(g, w, h, leftRows.size(), rightRows.size());
         for (HudSide side : HudSide.values()) {
             boolean left = side == HudSide.LEFT;
             List<Row> vitals = vitals(p, now, side);
             for (int i = 0; i < vitals.size() && i < 2; i++) vital(g, vitals.get(i), i == 0, left, w, h, dt, now);
-            List<Row> rows = rows(p, now, side);
+            List<Row> rows = left ? leftRows : rightRows;
             for (int i = 0; i < rows.size(); i++) row(g, rows.get(i), i, left, w, h, dt, now);
-            if (side == HudSide.RIGHT) rightRows = rows.size();   // the quill sits above them; read once a frame (#1880)
         }
         middle(g, w, h, dt, now);
-        HudWing.ornaments(g, w, h, leftShown, rightShown);
+        HudWing.ornaments(g, w, h, leftRows.size(), rightRows.size());
         SkillRows.render(g, w, h, now);
         body(g, p, CrownLayout.figureX(w), h - CrownLayout.FIG_H - 2, now);
         HudStrip.render(g, HudStrip.read(p, delta.getGameTimeDeltaPartialTick(true)), CrownLayout.badgesX(w), h - 2);
-        int[] quill = CrownLayout.quill(w, h, rightRows);
+        int[] quill = CrownLayout.quill(w, h, rightRows.size());
         LedgerHud.quillAbove(g, quill[0], quill[1], now);
         int[] at = CrownLayout.standing(w, h);
         leftWing = new Bounds(at[0], at[1], at[2]);

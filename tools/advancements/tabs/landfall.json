@@ -3,7 +3,7 @@
   "mod": "exile_core",
   "act": 0,
   "title": "Landfall",
-  "description": "Make tools from flint and wood, light a fire, find food and a roof, fire clay and cast copper. It ends when a water wheel turns a millstone.",
+  "description": "Wake, shape tools and make a home. Cast copper and power a millstone with a water wheel. Mill flour or form a windmill to finish.",
   "icon": "minecraft:flint",
   "background": "exile_core:textures/gui/advancements/backgrounds/landfall.png",
   "sequence": true,
@@ -21,7 +21,7 @@
       "pillar": "survive",
       "icon": "exile_core:oak_barrel",
       "title": "Awake",
-      "description": "You wake in a pod in Wake Hall. The barrels by its south door hold food, bandages and 2-4 flint: take the flint.",
+      "description": "Take flint from the barrels by the south door. If they are empty, look outside for loose andesite, basalt or granite. Each makes a blade.",
       "criteria": [
         {
           "kind": "hint",
@@ -30,8 +30,8 @@
         },
         {
           "kind": "have",
-          "match": "minecraft:flint",
-          "say": "Flint"
+          "match": "minecraft:flint|#exile_tinkers:hard_knapping_stones",
+          "say": "Flint or a hard knapping stone"
         }
       ],
       "notes": [
@@ -91,7 +91,7 @@
     },
     "first_kill": {
       "pillar": "fight",
-      "parent": "first_night",
+      "parent": "awake",
       "required": false,
       "icon": "minecraft:rotten_flesh",
       "title": "First Kill",
@@ -197,14 +197,14 @@
     },
     "edge": {
       "pillar": "make",
-      "parent": "first_night",
+      "parent": "awake",
       "after": [
-        "hands"
+        "route_hands"
       ],
       "frame": "goal",
       "icon": "tconstruct:small_blade",
       "title": "An Edge",
-      "description": "Sneak-use flint on top of a block to lay it, sneak-use it again until it shows Knife Blade, then use it with a stone in hand to chip off everything outside the outline.",
+      "description": "Sneak-use flint or a hard loose rock on a block, cycle to Knife Blade, then chip away the surround with another stone. You can start in daylight.",
       "criteria": [
         {
           "kind": "have",
@@ -270,7 +270,7 @@
       "parent": "stump",
       "icon": "tconstruct:dagger",
       "title": "A Hafted Knife",
-      "description": "Whittle a Tool Handle (knife in off-hand, sneak-use a stick on a block), then join it to your blade on the crafting stump for a Dagger.",
+      "description": "Whittle a handle from a stick. Sneak-use a small blade on the top of a crafting stump, add the handle and strike the joint with a loose rock to seat the dagger.",
       "criteria": [
         {
           "kind": "have",
@@ -287,23 +287,16 @@
       "pillar": "fight",
       "parent": "stump",
       "after": [
-        "twist",
-        "hafted"
+        "twist"
       ],
       "icon": "tconstruct:hand_axe",
       "title": "A Bound Axe",
-      "description": "Knap an Axe Head and join it to a handle with a Tool Binding (2 cordage or 2 bark strips) at the Tinker Station. Use a log with an empty hand to peel bark strips.",
+      "description": "Lay a small axe head, handle and binding on the stump. Bind with two cordage or two bark strips. Use an empty hand to cycle the preview and strike the joint with a loose rock.",
       "criteria": [
         {
           "kind": "have",
           "match": "tconstruct:hand_axe",
           "say": "A hand axe"
-        },
-        {
-          "kind": "have",
-          "match": "exile_tinkers:bark_strip",
-          "count": 2,
-          "say": "2 bark strips"
         }
       ],
       "notes": [
@@ -314,16 +307,14 @@
     },
     "fire": {
       "pillar": "survive",
-      "parent": "bound",
+      "parent": "stump",
       "after": [
-        "twist",
-        "hafted",
-        "bound"
+        "route_first_tool"
       ],
       "frame": "goal",
       "icon": "exile_core:bow_drill",
       "title": "Fire",
-      "description": "Make a bow drill and campfire; hold use on the campfire with the drill to light it. Fire credit also needs A Hafted Knife and A Bound Axe, even if a spear satisfied your first tool.",
+      "description": "Bind a bow drill with cordage. Put two sticks over two logs on the stump. Place the campfire and hold use with the drill. Any first tool counts.",
       "criteria": [
         {
           "kind": "have",
@@ -381,7 +372,7 @@
       "required": false,
       "icon": "exile_commons:garnet_bead",
       "title": "Inlay the Stump",
-      "description": "The stump's grid starts at 2x2. Sneak-use a bare outer cell with 3 Garnet Beads to inlay it; 5 cells make a full 3x3. Monsters drop beads. Beds and paragliders need it.",
+      "description": "Expand the crafting stump by one slot. Hold 10 Garnet Beads, sneak and use an empty slot next to an unlocked one. Monsters drop the beads. Unlock all five outer slots for a 3×3 grid.",
       "criteria": [
         {
           "kind": "hint",
@@ -414,7 +405,7 @@
       "parent": "fire",
       "icon": "minecraft:leather",
       "title": "The Hunt",
-      "description": "Kill cows, sheep, pigs or goats with your dagger for rawhide strips and raw hide. 3 hides and a cordage make a Hide Sack.",
+      "description": "Kill two grazing animals such as cows, sheep or goats. Collect two rawhide strips. Combine three raw hides with one cordage to make a Hide Sack.",
       "criteria": [
         {
           "kind": "kill",
@@ -462,7 +453,7 @@
     },
     "dry": {
       "pillar": "make",
-      "parent": "hunt",
+      "parent": "route_food",
       "frame": "goal",
       "required": false,
       "icon": "minecraft:leather",
@@ -484,11 +475,11 @@
     },
     "glide": {
       "pillar": "move",
-      "parent": "dry",
+      "parent": "inlay",
       "required": false,
       "icon": "paraglider:paraglider",
       "title": "Paraglider",
-      "description": "On an inlaid stump: 3 wool, then stick, string, stick, then leather. String comes from spiders and cobwebs, wool from sheep. Heat rising off a fire lifts it.",
+      "description": "Make a Paraglider on a 3×3 crafting stump. Fill the top row with wool. Put string between two sticks in the middle row and leather in the bottom centre. Fires create rising air that lifts you.",
       "criteria": [
         {
           "kind": "have",
@@ -497,7 +488,7 @@
         }
       ],
       "after": [
-        "inlay"
+        "route_leather"
       ]
     },
     "ride": {
@@ -552,7 +543,7 @@
       "required": false,
       "icon": "botania:white_mystical_petal",
       "title": "Glowing Petals",
-      "description": "Mystical Flowers grow wild in 16 bright colours. Pick one and put it on the stump: each flower gives 2 Mystical Petals.",
+      "description": "Collect four Mystical Petals. Pick two Mystical Flowers and put them on the crafting stump. Each flower gives two petals.",
       "criteria": [
         {
           "kind": "have",
@@ -564,20 +555,19 @@
     },
     "charcoal": {
       "pillar": "power",
-      "parent": "table",
+      "parent": "fire",
       "after": [
-        "keep",
-        "roof",
-        "hunt",
-        "table",
-        "sown",
-        "petals",
-        "inlay"
+        "route_keep",
+        "route_home",
+        "route_food",
+        "route_eat",
+        "route_sow",
+        "route_inlay"
       ],
       "frame": "goal",
       "icon": "minecraft:charcoal",
       "title": "Charcoal",
-      "description": "Cover stacked logs with dirt or stone except the top face; light it with a bow drill. Credit also needs Stockpile, Home, Hunt, Eat Well, Something Growing, Glowing Petals and Inlay the Stump.",
+      "description": "Cover stacked logs with dirt or stone except the top face, then light them with the bow drill. Finish storage, home, food, meals, planting and stump work by any listed route.",
       "criteria": [
         {
           "kind": "hint",
@@ -642,7 +632,7 @@
       "frame": "goal",
       "icon": "exile_core:crucible",
       "title": "Copper",
-      "description": "Knap a Pick Head and make a pickaxe at the Tinker Station; mine copper ore. Melt raw copper in your crucible on a lit campfire, lift it (sneak, empty hand) and pour into a clay mould, shaped and fired like a pot.",
+      "description": "Fit a pick head, handle and binding on the stump. Mine copper, melt it in a crucible over a campfire, then take it by a raised grip with an empty hand and pour it into a fired mould.",
       "criteria": [
         {
           "kind": "have",
@@ -676,17 +666,17 @@
     },
     "turning": {
       "pillar": "power",
-      "parent": "copper",
+      "parent": "alloy",
       "after": [
         "clay",
-        "copper",
-        "glide"
+        "route_gear_up",
+        "route_alloy"
       ],
       "frame": "challenge",
       "required": true,
       "icon": "create:water_wheel",
       "title": "The Wheel Turns",
-      "description": "Set a water wheel in flowing water and run a shaft to a millstone. Credit also needs Clay, Copper and Paraglider; Traveler’s Gear alone does not complete Paraglider.",
+      "description": "Surround a shaft with eight planks for a water wheel. Stack a cogwheel, andesite casing and stone for a millstone. Place the wheel in flowing water and connect the millstone to its shaft.",
       "criteria": [
         {
           "kind": "have",
@@ -713,7 +703,7 @@
       "required": false,
       "icon": "exile_tinkers:spear",
       "title": "A Longer Reach",
-      "description": "Knap a Spearhead and join it to a handle and a binding at the Tinker Station. It strikes from further off than a dagger.",
+      "description": "Lay a small blade, handle and binding on the stump. Cycle the preview with an empty hand until it shows a spear. Strike the joint with a loose rock.",
       "criteria": [
         {
           "kind": "have",
@@ -743,7 +733,7 @@
       "required": false,
       "icon": "exile_core:bellows",
       "title": "Bellows",
-      "description": "Plank, leather, plank over a stick, on an inlaid stump. Pump them on a fire or a hearth to make it burn hotter.",
+      "description": "Make bellows on a 3×3 crafting stump. Put leather between two planks with a stick underneath the leather. Use the bellows on a fire or hearth to raise its temperature.",
       "criteria": [
         {
           "kind": "have",
@@ -789,7 +779,7 @@
       "required": false,
       "icon": "exile_core:chemists_bench",
       "title": "Chemist's Bench",
-      "description": "Brick, slab, brick over log, gap, log, on an inlaid stump. At the bench you break stones and ores down into what they are made of.",
+      "description": "Place a Chemist’s Bench. On a 3×3 crafting stump, put a slab between two bricks and a log under each brick. Use the bench to break down stones and ores.",
       "criteria": [
         {
           "kind": "hint",
@@ -820,7 +810,7 @@
       "required": false,
       "icon": "create:windmill_bearing",
       "title": "Windmill",
-      "description": "Build a tower mill: a 3x3 tower five high with a door, a timber cap with a Windmill Bearing facing out of its front, and strike it with a hammer. Its sails turn shafts wherever there is wind, no river needed.",
+      "description": "Build a 3×3 tower five blocks high with a door. Cap it with timber and a windmill bearing facing out. Strike it with a hammer to form the tower mill. Its sails appear when the tower forms.",
       "criteria": [
         {
           "kind": "hint",
@@ -852,7 +842,7 @@
       "required": false,
       "icon": "tconstruct:travelers_chestplate",
       "title": "Traveler's Gear",
-      "description": "On an inlaid stump, copper ingots, leather and string make Traveler's armour. The boots cost least: 2 of each.",
+      "description": "Make Travelers' Boots on an inlaid stump with 2 copper ingots, 2 leather and 2 string. Use Dry Leather for Reinforced.",
       "criteria": [
         {
           "kind": "have",
@@ -930,7 +920,7 @@
       "frame": "task",
       "icon": "create:andesite_alloy",
       "title": "Andesite Alloy",
-      "description": "Every machine here is cased in it. Andesite and copper nuggets make andesite alloy; alloy on a stripped log makes an andesite casing, the shell of a gearbox, depot or millstone.",
+      "description": "At the workbench, put two andesite blocks on opposite corners of a 2×2 square. Fill the other corners with copper or iron nuggets. Take the alloy, then use it on a stripped log to make a casing.",
       "criteria": [
         {
           "kind": "have",
@@ -968,7 +958,7 @@
       "frame": "task",
       "icon": "create:belt_connector",
       "title": "A Belt Between Shafts",
-      "description": "Carrying everything by hand wears you out. Dried kelp makes a belt connector: click one shaft, then another in line, and the belt turns with them and carries what lies on it.",
+      "description": "Dry six kelp and lay them in two rows of three at the workbench. Take the belt connector and use it on two parallel shafts to carry goods between them.",
       "criteria": [
         {
           "kind": "have",
@@ -984,7 +974,7 @@
       "frame": "task",
       "icon": "create:depot",
       "title": "Depot and Funnel",
-      "description": "A depot holds one stack where a machine can reach it. An andesite funnel on a block's face pulls items out of it, or pushes them in when it faces the other way.",
+      "description": "Combine andesite alloy with a casing for a depot. Put alloy above dried kelp to make funnels. Place a depot beside your belt and fit a funnel to move items onto it.",
       "criteria": [
         {
           "kind": "hint",
@@ -1018,7 +1008,7 @@
     },
     "samples": {
       "pillar": "explore",
-      "parent": "hands",
+      "parent": "awake",
       "required": false,
       "icon": "exile_core:loose_copper",
       "title": "Ore Samples",
@@ -1029,427 +1019,6 @@
           "match": "exile_core:loose_copper",
           "say": "A copper sample"
         }
-      ]
-    },
-    "route_awake": {
-      "pillar": "survive",
-      "required": true,
-      "icon": "exile_core:oak_barrel",
-      "title": "Wake in the pod",
-      "frame": "task",
-      "description": "Core step 1 of 25. Any one way does it: Awake (Landfall).",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_core:landfall/awake",
-          "say": "Any way: Awake"
-        }
-      ]
-    },
-    "route_hands": {
-      "pillar": "make",
-      "required": true,
-      "icon": "exile_tinkers:plant_fibre",
-      "title": "Gather by hand: logs, fibre, a loose stone",
-      "frame": "task",
-      "description": "Core step 2 of 25. Any one way does it: With Bare Hands (Landfall), Herbs (Foraging).",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_core:landfall/hands|exile_core:foraging/herbs",
-          "say": "Any way: With Bare Hands / Herbs"
-        }
-      ],
-      "parent": "route_awake"
-    },
-    "route_edge": {
-      "pillar": "make",
-      "required": true,
-      "icon": "tconstruct:small_blade",
-      "title": "Knap an edge",
-      "frame": "task",
-      "description": "Core step 3 of 25. Any one way does it: An Edge (Landfall).",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_core:landfall/edge",
-          "say": "Any way: An Edge"
-        }
-      ],
-      "parent": "route_hands"
-    },
-    "route_stump": {
-      "pillar": "make",
-      "required": true,
-      "icon": "exile_core:oak_crafting_stump",
-      "title": "Cut a crafting stump",
-      "frame": "task",
-      "description": "Core step 4 of 25. Any one way does it: The Crafting Stump (Landfall).",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_core:landfall/stump",
-          "say": "Any way: The Crafting Stump"
-        }
-      ],
-      "parent": "route_edge"
-    },
-    "route_cordage": {
-      "pillar": "make",
-      "required": true,
-      "icon": "exile_tinkers:cordage",
-      "title": "Twist cordage",
-      "frame": "task",
-      "description": "Core step 5 of 25. Any one way does it: Cordage (Landfall).",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_core:landfall/twist",
-          "say": "Any way: Cordage"
-        }
-      ],
-      "parent": "route_hands"
-    },
-    "route_first_tool": {
-      "pillar": "make",
-      "required": true,
-      "icon": "tconstruct:dagger",
-      "title": "A first tool: knife, hand axe or spear",
-      "frame": "task",
-      "description": "Core step 6 of 25. Any one way does it: A Hafted Knife (Landfall), A Bound Axe (Landfall), A Longer Reach (Landfall).",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_core:landfall/hafted|exile_core:landfall/bound|exile_core:landfall/spear",
-          "say": "Any way: A Hafted Knife / A Bound Axe /…"
-        }
-      ],
-      "parent": "route_stump",
-      "after": [
-        "route_cordage"
-      ]
-    },
-    "route_fire": {
-      "pillar": "survive",
-      "required": true,
-      "icon": "exile_core:bow_drill",
-      "title": "Make fire",
-      "frame": "task",
-      "description": "Core step 7 of 25. Any one way does it: Fire (Landfall).",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_core:landfall/fire",
-          "say": "Any way: Fire"
-        }
-      ],
-      "parent": "route_first_tool"
-    },
-    "route_night": {
-      "pillar": "survive",
-      "required": true,
-      "icon": "minecraft:torch",
-      "title": "Live through the first night",
-      "frame": "task",
-      "description": "Core step 8 of 25. Any one way does it: The First Night (Landfall), First Kill (Landfall).",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_core:landfall/first_night|exile_core:landfall/first_kill",
-          "say": "Any way: The First Night / First Kill"
-        }
-      ],
-      "parent": "route_fire"
-    },
-    "route_home": {
-      "pillar": "settle",
-      "required": true,
-      "icon": "minecraft:red_bed",
-      "title": "Claim a home",
-      "frame": "task",
-      "description": "Core step 9 of 25. Any one way does it: A Home (Landfall), A bedroom (Construction).",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_core:landfall/roof|exile_core:construction/bedroom",
-          "say": "Any way: A Home / A bedroom"
-        }
-      ],
-      "parent": "route_fire"
-    },
-    "route_keep": {
-      "pillar": "store",
-      "required": true,
-      "icon": "exile_core:basket",
-      "title": "Set up a stockpile",
-      "frame": "task",
-      "description": "Core step 10 of 25. Any one way does it: A Stockpile (Landfall).",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_core:landfall/keep",
-          "say": "Any way: A Stockpile"
-        }
-      ],
-      "parent": "route_home"
-    },
-    "route_food": {
-      "pillar": "fight",
-      "required": true,
-      "icon": "minecraft:leather",
-      "title": "Get food: hunt, forage or fish",
-      "frame": "task",
-      "description": "Core step 11 of 25. Any one way does it: The Hunt (Landfall), Mushrooms (Foraging), A bite (Fishing).",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_core:landfall/hunt|exile_core:foraging/mushrooms|exile_core:fishing/rod",
-          "say": "Any way: The Hunt / Mushrooms / A bite"
-        }
-      ],
-      "parent": "route_first_tool"
-    },
-    "route_eat": {
-      "pillar": "survive",
-      "required": true,
-      "icon": "exile_core:ash_flatbread",
-      "title": "Eat well",
-      "frame": "task",
-      "description": "Core step 12 of 25. Any one way does it: Eat Well (Landfall), The cutting board (The Kitchen).",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_core:landfall/table|exile_core:kitchen/board",
-          "say": "Any way: Eat Well / The cutting board"
-        }
-      ],
-      "parent": "route_food",
-      "after": [
-        "route_fire"
-      ]
-    },
-    "route_leather": {
-      "pillar": "make",
-      "required": true,
-      "icon": "minecraft:leather",
-      "title": "Make leather",
-      "frame": "task",
-      "description": "Core step 13 of 25. Any one way does it: Leather (Landfall), A pelt (Hunting).",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_core:landfall/dry|exile_core:hunting/pelt",
-          "say": "Any way: Leather / A pelt"
-        }
-      ],
-      "parent": "route_food",
-      "after": [
-        "route_cordage"
-      ]
-    },
-    "route_inlay": {
-      "pillar": "make",
-      "required": true,
-      "icon": "exile_commons:garnet_bead",
-      "title": "Inlay the stump",
-      "frame": "task",
-      "description": "Core step 14 of 25. Any one way does it: Inlay the Stump (Landfall).",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_core:landfall/inlay",
-          "say": "Any way: Inlay the Stump"
-        }
-      ],
-      "parent": "route_stump"
-    },
-    "route_sow": {
-      "pillar": "settle",
-      "required": true,
-      "icon": "minecraft:wheat_seeds",
-      "title": "Plant crops",
-      "frame": "task",
-      "description": "Core step 15 of 25. Any one way does it: Something Growing (Landfall), Sown (The Fields).",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_core:landfall/sown|exile_core:fields/sow",
-          "say": "Any way: Something Growing / Sown"
-        }
-      ],
-      "parent": "route_first_tool"
-    },
-    "route_charcoal": {
-      "pillar": "power",
-      "required": true,
-      "icon": "minecraft:charcoal",
-      "title": "Burn charcoal",
-      "frame": "task",
-      "description": "Core step 16 of 25. Any one way does it: Charcoal (Landfall).",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_core:landfall/charcoal",
-          "say": "Any way: Charcoal"
-        }
-      ],
-      "parent": "route_fire"
-    },
-    "route_clay": {
-      "pillar": "make",
-      "required": true,
-      "icon": "minecraft:clay_ball",
-      "title": "Fire clay in a pit kiln",
-      "frame": "task",
-      "description": "Core step 17 of 25. Any one way does it: Clay (Landfall).",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_core:landfall/clay",
-          "say": "Any way: Clay"
-        }
-      ],
-      "parent": "route_charcoal"
-    },
-    "route_find_copper": {
-      "pillar": "explore",
-      "required": true,
-      "icon": "exile_core:loose_copper",
-      "title": "Find copper",
-      "frame": "task",
-      "description": "Core step 18 of 25. Any one way does it: Ore Samples (Landfall), Copper (Mining).",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_core:landfall/samples|exile_core:mining/copper",
-          "say": "Any way: Ore Samples / Copper"
-        }
-      ],
-      "parent": "route_first_tool"
-    },
-    "route_smelt_copper": {
-      "pillar": "make",
-      "required": true,
-      "icon": "exile_core:crucible",
-      "title": "Smelt copper in a crucible",
-      "frame": "task",
-      "description": "Core step 19 of 25. Any one way does it: Copper (Landfall).",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_core:landfall/copper",
-          "say": "Any way: Copper"
-        }
-      ],
-      "parent": "route_find_copper",
-      "after": [
-        "route_clay",
-        "route_charcoal"
-      ]
-    },
-    "route_cast_part": {
-      "pillar": "make",
-      "required": true,
-      "icon": "exile_core:ingot_mould",
-      "title": "Cast a tool part in copper",
-      "frame": "task",
-      "description": "Core step 20 of 25. Any one way does it: Cast in clay (Smithing).",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_core:smithing/cast",
-          "say": "Any way: Cast in clay"
-        }
-      ],
-      "parent": "route_smelt_copper"
-    },
-    "route_bellows": {
-      "pillar": "power",
-      "required": true,
-      "icon": "exile_core:bellows",
-      "title": "Hotter fire: bellows",
-      "frame": "task",
-      "description": "Core step 21 of 25. Any one way does it: Bellows (Landfall).",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_core:landfall/bellows",
-          "say": "Any way: Bellows"
-        }
-      ],
-      "parent": "route_leather",
-      "after": [
-        "route_charcoal"
-      ]
-    },
-    "route_gear_up": {
-      "pillar": "fight",
-      "required": true,
-      "icon": "tconstruct:travelers_chestplate",
-      "title": "Dress for the road",
-      "frame": "task",
-      "description": "Core step 22 of 25. Any one way does it: Traveler's Gear (Landfall), Paraglider (Landfall).",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_core:landfall/dressed|exile_core:landfall/glide",
-          "say": "Any way: Traveler's Gear / Paraglider"
-        }
-      ],
-      "parent": "route_leather"
-    },
-    "route_alloy": {
-      "pillar": "make",
-      "required": true,
-      "icon": "create:andesite_alloy",
-      "title": "Andesite alloy",
-      "frame": "task",
-      "description": "Core step 23 of 25. Any one way does it: Andesite Alloy (Landfall).",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_core:landfall/alloy",
-          "say": "Any way: Andesite Alloy"
-        }
-      ],
-      "parent": "route_cast_part"
-    },
-    "route_wheel": {
-      "pillar": "power",
-      "required": true,
-      "icon": "create:water_wheel",
-      "title": "The Wheel Turns",
-      "frame": "challenge",
-      "description": "Core step 24 of 25. Any one way does it: The Wheel Turns (Landfall).",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_core:landfall/turning",
-          "say": "Any way: The Wheel Turns"
-        }
-      ],
-      "parent": "route_alloy",
-      "after": [
-        "route_inlay"
-      ]
-    },
-    "route_flour": {
-      "pillar": "survive",
-      "required": true,
-      "icon": "create:wheat_flour",
-      "title": "Grind flour at the millstone",
-      "frame": "task",
-      "description": "Core step 25 of 25. Any one way does it: Flour (Landfall), Windmill (Landfall).",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_core:landfall/flour|exile_core:landfall/windmill",
-          "say": "Any way: Flour / Windmill"
-        }
-      ],
-      "parent": "route_wheel",
-      "after": [
-        "route_sow"
       ]
     },
     "barrow": {
@@ -1465,6 +1034,1702 @@
           "match": "exile_core:wheelbarrow|astikorcartsredux:*_hand_cart",
           "say": "A wheelbarrow or a hand cart"
         }
+      ]
+    },
+    "trail_blaze": {
+      "pillar": "explore",
+      "parent": "hands",
+      "required": false,
+      "icon": "minecraft:torch",
+      "title": "Follow the Lights",
+      "description": "Go beyond the grass into a forest or birch wood. Leave a trail of four standing torches for the way back.",
+      "frame": "task",
+      "criteria": [
+        {
+          "kind": "biome",
+          "match": "minecraft:forest|minecraft:birch_forest|minecraft:flower_forest",
+          "say": "Enter a forest"
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "say": "Set 4 standing torches",
+          "match": "minecraft:torch",
+          "count": 4
+        }
+      ]
+    },
+    "trail_press": {
+      "pillar": "magic",
+      "parent": "trail_blaze",
+      "required": false,
+      "icon": "exile_core:yarrow",
+      "title": "Flowers for the Healer",
+      "description": "Break oxeye daisies for yarrow and lilies of the valley for meadowsweet. Gather a sample of each.",
+      "frame": "task",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_core:yarrow",
+          "say": "Gather yarrow"
+        },
+        {
+          "kind": "have",
+          "match": "exile_core:meadowsweet",
+          "say": "Gather meadowsweet"
+        }
+      ]
+    },
+    "trail_tea": {
+      "pillar": "survive",
+      "parent": "trail_press",
+      "required": false,
+      "icon": "exile_core:herb_tea",
+      "title": "Tea Before the Climb",
+      "description": "Hang cornflowers on a drying rack. Mix the dried herbs with a bottle of water for tea.",
+      "frame": "task",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_core:dried_herbs",
+          "say": "Dry herbs"
+        },
+        {
+          "kind": "hint",
+          "trigger": "craft",
+          "say": "Make herb tea",
+          "match": "exile_core:herb_tea"
+        }
+      ]
+    },
+    "trail_paper": {
+      "pillar": "settle",
+      "parent": "trail_blaze",
+      "required": false,
+      "icon": "exile_core:sketching_kit",
+      "title": "The Surveyor’s Pack",
+      "description": "Plant cane along the bank. Turn the cut cane into paper and put it with a feather and a stick for a sketching kit.",
+      "frame": "task",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "say": "Plant cane along water",
+          "match": "minecraft:sugar_cane",
+          "count": 3
+        },
+        {
+          "kind": "hint",
+          "trigger": "craft",
+          "say": "Make a sketching kit",
+          "match": "exile_core:sketching_kit"
+        }
+      ]
+    },
+    "trail_under": {
+      "pillar": "explore",
+      "parent": "trail_paper",
+      "required": false,
+      "icon": "minecraft:ladder",
+      "title": "The Dark Stair",
+      "description": "Mark a way down to the deep slate. Lay six ladders for the climb out and bring up stone from below.",
+      "frame": "task",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "say": "Place 6 ladders",
+          "match": "minecraft:ladder",
+          "count": 6
+        },
+        {
+          "kind": "have",
+          "match": "minecraft:cobbled_deepslate",
+          "say": "Collect cobbled deepslate",
+          "count": 4
+        }
+      ]
+    },
+    "trail_geode": {
+      "pillar": "explore",
+      "parent": "trail_under",
+      "required": false,
+      "icon": "minecraft:amethyst_cluster",
+      "title": "Inside the Geode",
+      "description": "Search underground for the layers of a geode. Take a sample of calcite and an amethyst shard, then grind calcite into rock salt.",
+      "frame": "challenge",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "minecraft:calcite",
+          "say": "Collect calcite"
+        },
+        {
+          "kind": "have",
+          "match": "minecraft:amethyst_shard",
+          "say": "Collect a shard"
+        },
+        {
+          "kind": "hint",
+          "trigger": "craft",
+          "say": "Grind rock salt",
+          "match": "exile_core:rock_salt"
+        }
+      ]
+    },
+    "watch_twist": {
+      "pillar": "fight",
+      "parent": "first_night",
+      "required": false,
+      "icon": "minecraft:string",
+      "title": "Spider Silk",
+      "description": "Hunt spiders for string and bind two sticks into a splint for the night watch.",
+      "frame": "task",
+      "criteria": [
+        {
+          "kind": "kill",
+          "match": "minecraft:spider",
+          "say": "Defeat a spider"
+        },
+        {
+          "kind": "hint",
+          "trigger": "craft",
+          "say": "Make a splint",
+          "match": "exile_core:splint"
+        }
+      ]
+    },
+    "watch_cloth": {
+      "pillar": "survive",
+      "parent": "watch_twist",
+      "required": false,
+      "icon": "exile_core:bandage",
+      "title": "First Aid Post",
+      "description": "Use paper and string for bandages, keep a splint to hand and leave a basket for supplies.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "craft",
+          "say": "Make bandages",
+          "match": "exile_core:bandage"
+        },
+        {
+          "kind": "have",
+          "match": "exile_core:splint",
+          "say": "Keep a splint"
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "say": "Place a supply basket",
+          "match": "exile_core:basket"
+        }
+      ]
+    },
+    "watch_door": {
+      "pillar": "fight",
+      "parent": "first_night",
+      "required": false,
+      "icon": "minecraft:bone",
+      "title": "At the Gate",
+      "description": "Hang an oak or birch door and hold off the two kinds of undead outside. Nearby friends can help with the kills.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "say": "Place an oak or birch door",
+          "match": "minecraft:oak_door|minecraft:birch_door"
+        },
+        {
+          "kind": "kill",
+          "match": "minecraft:zombie",
+          "say": "Defeat a zombie"
+        },
+        {
+          "kind": "kill",
+          "match": "minecraft:skeleton",
+          "say": "Defeat a skeleton"
+        }
+      ]
+    },
+    "watch_racks": {
+      "pillar": "store",
+      "parent": "watch_door",
+      "required": false,
+      "icon": "exile_core:weapon_rack",
+      "title": "Ready at the Door",
+      "description": "Build a weapon rack from sticks and planks. Lash a second frame with cordage for an armour rack.",
+      "frame": "task",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "say": "Place a weapon rack",
+          "match": "exile_core:weapon_rack"
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "say": "Place an armour rack",
+          "match": "exile_core:armour_rack"
+        }
+      ]
+    },
+    "watch_lance": {
+      "pillar": "fight",
+      "parent": "watch_racks",
+      "required": false,
+      "icon": "tconstruct:javelin",
+      "title": "Keep Your Distance",
+      "description": "Take a javelin into the field. Try it against a creeper and recover gunpowder for the settlement.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "tconstruct:javelin",
+          "say": "Arm yourself with a javelin"
+        },
+        {
+          "kind": "kill",
+          "match": "minecraft:creeper",
+          "say": "Defeat a creeper"
+        },
+        {
+          "kind": "have",
+          "match": "minecraft:gunpowder",
+          "say": "Recover gunpowder"
+        }
+      ]
+    },
+    "watch_muster": {
+      "pillar": "fight",
+      "parent": "watch_lance",
+      "required": false,
+      "icon": "tconstruct:travelers_shield",
+      "title": "The Second Watch",
+      "description": "Raise a Traveler’s Shield, light the watch with copper lanterns and drive off three of the walking dead. Stock the first aid post too.",
+      "frame": "challenge",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "tconstruct:travelers_shield",
+          "say": "Carry a Traveler’s Shield"
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "say": "Place 2 copper lanterns",
+          "match": "exile_core:copper_lantern",
+          "count": 2
+        },
+        {
+          "kind": "kill",
+          "match": "minecraft:zombie|minecraft:skeleton",
+          "say": "Defeat 3 undead in total",
+          "count": 3
+        }
+      ],
+      "after": [
+        "watch_cloth"
+      ]
+    },
+    "yard_bench": {
+      "pillar": "build",
+      "parent": "stump",
+      "required": false,
+      "icon": "exile_core:workbench",
+      "title": "A Joiner’s Corner",
+      "description": "Lash planks and logs together for a workbench. Add a chest for spare tool parts.",
+      "frame": "task",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "say": "Place a workbench",
+          "match": "exile_core:workbench"
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "say": "Place a part chest",
+          "match": "tconstruct:part_chest"
+        }
+      ]
+    },
+    "yard_saw": {
+      "pillar": "make",
+      "parent": "yard_bench",
+      "required": false,
+      "icon": "exile_core:sawhorse",
+      "title": "Across the Grain",
+      "description": "Build a sawhorse from planks and sticks, set a log on it and work it with a saw. Save twelve planks for the next wall.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "say": "Place a sawhorse",
+          "match": "exile_core:sawhorse"
+        },
+        {
+          "kind": "have",
+          "match": "exile_tinkers:saw",
+          "say": "Hold a saw"
+        },
+        {
+          "kind": "have",
+          "match": "#minecraft:planks",
+          "say": "Carry 12 planks",
+          "count": 12
+        }
+      ]
+    },
+    "yard_crank": {
+      "pillar": "power",
+      "parent": "yard_saw",
+      "required": false,
+      "icon": "exile_core:crank_sawmill",
+      "title": "The Saw Carriage",
+      "description": "Fit a saw into a crank sawmill. Load the carriage and turn the crank. Take sawdust from the tray.",
+      "frame": "task",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "say": "Place a crank sawmill",
+          "match": "exile_core:crank_sawmill"
+        },
+        {
+          "kind": "have",
+          "match": "#c:dusts/wood",
+          "say": "Collect sawdust"
+        }
+      ]
+    },
+    "yard_spares": {
+      "pillar": "store",
+      "parent": "yard_bench",
+      "required": false,
+      "icon": "exile_core:parts_pouch",
+      "title": "The Travelling Joiner",
+      "description": "Tie three hides into a parts pouch. Pack a spare tool handle and a fresh blade for repairs away from home.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "craft",
+          "say": "Sew a parts pouch",
+          "match": "exile_core:parts_pouch"
+        },
+        {
+          "kind": "have",
+          "match": "tconstruct:tool_handle",
+          "say": "Hold a tool handle"
+        },
+        {
+          "kind": "have",
+          "match": "tconstruct:small_blade",
+          "say": "Hold a small blade"
+        }
+      ]
+    },
+    "yard_inventory": {
+      "pillar": "store",
+      "parent": "yard_crank",
+      "required": false,
+      "icon": "exile_core:storehouse_controller",
+      "title": "A Wall of Bins",
+      "description": "Make the storehouse controller with logs, planks and a paper tally sheet. Frame the first four storage racks around it.",
+      "frame": "task",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "say": "Set the storehouse controller",
+          "match": "exile_core:storehouse_controller"
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "say": "Set 4 storehouse racks",
+          "match": "exile_core:storehouse_rack",
+          "count": 4
+        }
+      ]
+    },
+    "yard_barracks": {
+      "pillar": "build",
+      "parent": "yard_inventory",
+      "required": false,
+      "icon": "minecraft:red_bed",
+      "title": "The Bunkhouse",
+      "description": "Give three arrivals a place to sleep. Place three beds, two hinged doors and glass panes for daylight. Keep repair parts packed.",
+      "frame": "challenge",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "say": "Install 3 beds",
+          "match": "#minecraft:beds",
+          "count": 3
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "say": "Hang 2 wooden doors",
+          "match": "#minecraft:wooden_doors",
+          "count": 2
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "say": "Fit 4 clear panes",
+          "match": "minecraft:glass_pane",
+          "count": 4
+        }
+      ],
+      "after": [
+        "yard_spares"
+      ]
+    },
+    "field_rows": {
+      "pillar": "settle",
+      "parent": "sown",
+      "required": false,
+      "icon": "minecraft:carrot",
+      "title": "Three Rows",
+      "description": "Grow grain, carrots and potatoes side by side. The barrels at the Hall can start the roots.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "say": "Sow wheat",
+          "match": "minecraft:wheat"
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "say": "Plant a carrot",
+          "match": "minecraft:carrots"
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "say": "Plant a potato",
+          "match": "minecraft:potatoes"
+        }
+      ]
+    },
+    "field_turn": {
+      "pillar": "settle",
+      "parent": "field_rows",
+      "required": false,
+      "icon": "minecraft:wheat",
+      "title": "Save the Seed",
+      "description": "Right-click ripe wheat to harvest and replant in one motion. Bring six ears back to the farmhouse.",
+      "frame": "task",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:replant",
+          "say": "Replant 4 ripe wheat crops",
+          "match": "minecraft:wheat",
+          "count": 4
+        },
+        {
+          "kind": "have",
+          "match": "minecraft:wheat",
+          "say": "Carry 6 wheat",
+          "count": 6
+        }
+      ]
+    },
+    "field_water": {
+      "pillar": "build",
+      "parent": "field_rows",
+      "required": false,
+      "icon": "exile_core:dew_cairn",
+      "title": "Water from the Air",
+      "description": "Pile cobblestone into a dew cairn for dawn and place a rain cistern under open sky to catch storms.",
+      "frame": "task",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "say": "Set a dew cairn",
+          "match": "exile_core:dew_cairn"
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "say": "Place a rain cistern",
+          "match": "exile_core:rain_cistern"
+        }
+      ]
+    },
+    "field_garden": {
+      "pillar": "settle",
+      "parent": "field_water",
+      "required": false,
+      "icon": "exile_core:olla",
+      "title": "Garden in the Dust",
+      "description": "Make two ollas from terracotta and bury them between rows. Save plant scraps for a composter beside the garden.",
+      "frame": "task",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "say": "Bury 2 ollas",
+          "match": "exile_core:olla",
+          "count": 2
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "say": "Place a composter",
+          "match": "minecraft:composter"
+        }
+      ]
+    },
+    "field_lambs": {
+      "pillar": "settle",
+      "parent": "field_turn",
+      "required": false,
+      "icon": "minecraft:egg",
+      "title": "The Barnyard",
+      "description": "Fence a pen and feed a breeding pair. Look after chickens for eggs and clip wool for the house.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "raw",
+          "trigger": "minecraft:bred_animals",
+          "say": "Breed a pair of animals"
+        },
+        {
+          "kind": "have",
+          "match": "minecraft:egg",
+          "say": "Collect an egg"
+        },
+        {
+          "kind": "have",
+          "match": "#minecraft:wool",
+          "say": "Carry 3 wool",
+          "count": 3
+        }
+      ]
+    },
+    "field_season": {
+      "pillar": "survive",
+      "parent": "field_lambs",
+      "required": false,
+      "icon": "minecraft:baked_potato",
+      "title": "Supper at Harvest",
+      "description": "Bring the garden through its growing season. Harvest six crops in season and eat both a carrot and a potato baked on the fire.",
+      "frame": "challenge",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:in_season",
+          "say": "Harvest 6 crops in season",
+          "count": 6
+        },
+        {
+          "kind": "hint",
+          "trigger": "eat",
+          "say": "Eat a carrot",
+          "match": "minecraft:carrot"
+        },
+        {
+          "kind": "hint",
+          "trigger": "eat",
+          "say": "Eat a baked potato",
+          "match": "minecraft:baked_potato"
+        }
+      ],
+      "after": [
+        "field_garden"
+      ]
+    },
+    "bank_dough": {
+      "pillar": "explore",
+      "parent": "twist",
+      "required": false,
+      "icon": "exile_core:dough_ball",
+      "title": "Down to the River",
+      "description": "Carry two wheat to the stump for four balls of hook bait. Find a river where you can cast.",
+      "frame": "task",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "craft",
+          "say": "Knead dough bait",
+          "match": "exile_core:dough_ball"
+        },
+        {
+          "kind": "biome",
+          "match": "minecraft:river|minecraft:frozen_river",
+          "say": "Enter a river biome"
+        }
+      ]
+    },
+    "bank_line": {
+      "pillar": "survive",
+      "parent": "bank_dough",
+      "required": false,
+      "icon": "tconstruct:fishing_rod",
+      "title": "The First Shoal",
+      "description": "Fish with a Tinkers rod. Keep an eye on line tension as you bring three catches to shore.",
+      "frame": "task",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "tconstruct:fishing_rod",
+          "say": "Ready a fishing rod"
+        },
+        {
+          "kind": "hint",
+          "trigger": "exile_core:catch",
+          "say": "Land 3 fish on a hook",
+          "count": 3
+        }
+      ]
+    },
+    "bank_pot": {
+      "pillar": "make",
+      "parent": "bank_line",
+      "required": false,
+      "icon": "exile_core:fish_pot",
+      "title": "Still Water",
+      "description": "Cut a fish into bait. Weave sticks and string into a fish pot and sink it in still water near the bank.",
+      "frame": "task",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "craft",
+          "say": "Cut a fish into bait",
+          "match": "exile_core:cut_bait"
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "say": "Set a fish pot",
+          "match": "exile_core:fish_pot"
+        }
+      ]
+    },
+    "bank_box": {
+      "pillar": "explore",
+      "parent": "bank_pot",
+      "required": false,
+      "icon": "exile_core:box_trap",
+      "title": "A Live Catch",
+      "description": "Set a box trap on dry ground. Bait it with wheat or an apple near a small ground creature. Lift the catch with an empty net.",
+      "frame": "task",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "say": "Place a box trap",
+          "match": "exile_core:box_trap"
+        },
+        {
+          "kind": "have",
+          "match": "exile_core:netted_critter",
+          "say": "Collect a netted critter"
+        }
+      ]
+    },
+    "bank_fry": {
+      "pillar": "survive",
+      "parent": "bank_line",
+      "required": false,
+      "icon": "farmersdelight:cutting_board",
+      "title": "Fish for Breakfast",
+      "description": "Put a cutting board by the fire. Slice cod or salmon with your dagger and eat a cooked slice.",
+      "frame": "task",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "say": "Place a cutting board",
+          "match": "farmersdelight:cutting_board"
+        },
+        {
+          "kind": "hint",
+          "trigger": "eat",
+          "say": "Eat cooked cod or salmon slices",
+          "match": "farmersdelight:cooked_cod_slice|farmersdelight:cooked_salmon_slice"
+        }
+      ]
+    },
+    "bank_pair": {
+      "pillar": "explore",
+      "parent": "bank_fry",
+      "required": false,
+      "icon": "tide:pike",
+      "title": "The Angler’s Return",
+      "description": "Set a rod holder at camp. Fish for a pike, perch or bass and also a carp or trout. Bring a live catch back from the land trap.",
+      "frame": "challenge",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "say": "Set a rod holder",
+          "match": "exile_core:rod_holder"
+        },
+        {
+          "kind": "have",
+          "match": "tide:pike|tide:yellow_perch|tide:largemouth_bass",
+          "say": "Pike, perch or largemouth bass"
+        },
+        {
+          "kind": "have",
+          "match": "tide:carp|tide:brook_trout|tide:rainbow_trout",
+          "say": "Carp or trout"
+        }
+      ],
+      "after": [
+        "bank_box"
+      ]
+    },
+    "pantry_counter": {
+      "pillar": "build",
+      "parent": "clay",
+      "required": false,
+      "icon": "exile_core:prep_table",
+      "title": "Two Working Heights",
+      "description": "Fit a prep table of slabs on logs and a cook’s table with a bowl. Leave space next to them for a fire.",
+      "frame": "task",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "say": "Place a prep table",
+          "match": "exile_core:prep_table"
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "say": "Place a cook’s table",
+          "match": "exile_core:cooks_table"
+        }
+      ]
+    },
+    "pantry_pots": {
+      "pillar": "make",
+      "parent": "pantry_counter",
+      "required": false,
+      "icon": "exile_core:clay_cooking_pot",
+      "title": "The Cook’s Commission",
+      "description": "Shape a cooking pot from river clay, fire it in a pit kiln and make a ladle from a bowl and a stick.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_core:unfired_cooking_pot",
+          "say": "Shape an unfired cooking pot"
+        },
+        {
+          "kind": "have",
+          "match": "exile_core:clay_cooking_pot",
+          "say": "Recover a fired clay cooking pot"
+        },
+        {
+          "kind": "hint",
+          "trigger": "craft",
+          "say": "Make a ladle",
+          "match": "exile_core:ladle"
+        }
+      ]
+    },
+    "pantry_row": {
+      "pillar": "store",
+      "parent": "pantry_counter",
+      "required": false,
+      "icon": "exile_core:storage_jar",
+      "title": "The Pantry Shelf",
+      "description": "Fire a pair of storage jars and a crock. Set them out in the pantry for ingredients and leftovers.",
+      "frame": "task",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "say": "Place 2 storage jars",
+          "match": "exile_core:storage_jar",
+          "count": 2
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "say": "Place a crock",
+          "match": "exile_core:crock"
+        }
+      ]
+    },
+    "pantry_scraps": {
+      "pillar": "settle",
+      "parent": "pantry_row",
+      "required": false,
+      "icon": "exile_core:lined_landfill",
+      "title": "Under a Clay Seal",
+      "description": "Make a landfill from coarse dirt, line it with four clay balls and bury it away from the pantry. Save spoiled food for compost.",
+      "frame": "task",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "craft",
+          "say": "Make a landfill",
+          "match": "exile_core:landfill"
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "say": "Place a lined landfill",
+          "match": "exile_core:lined_landfill"
+        }
+      ]
+    },
+    "pantry_salt": {
+      "pillar": "survive",
+      "parent": "pantry_pots",
+      "required": false,
+      "icon": "exile_core:larder",
+      "title": "Salt and Hooks",
+      "description": "Make a larder from two logs and two bones. Dry salt in a salt pan by the sea or grind calcite. Salt two raw cuts.",
+      "frame": "task",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "say": "Place a larder",
+          "match": "exile_core:larder"
+        },
+        {
+          "kind": "hint",
+          "trigger": "exile_core:salted",
+          "say": "Salt 2 cuts",
+          "count": 2
+        }
+      ]
+    },
+    "pantry_pass": {
+      "pillar": "survive",
+      "parent": "pantry_salt",
+      "required": false,
+      "icon": "minecraft:beetroot_soup",
+      "title": "Lean Season",
+      "description": "Hang a salted cut in a cool larder and take it down once cured. Cook beetroot soup and eat an apple. Finish the lined waste pit.",
+      "frame": "challenge",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:cured",
+          "say": "Take down a cured cut"
+        },
+        {
+          "kind": "hint",
+          "trigger": "eat",
+          "say": "Eat beetroot soup",
+          "match": "minecraft:beetroot_soup"
+        },
+        {
+          "kind": "hint",
+          "trigger": "eat",
+          "say": "Eat an apple",
+          "match": "minecraft:apple"
+        }
+      ],
+      "after": [
+        "pantry_scraps"
+      ]
+    },
+    "quarry_coal": {
+      "pillar": "explore",
+      "parent": "samples",
+      "required": false,
+      "icon": "exile_core:loose_coal",
+      "title": "Read the Black Flecks",
+      "description": "Look for coal samples among loose stones. Use a pick to follow the dark flecks down and bring up four coal.",
+      "frame": "task",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_core:loose_coal",
+          "say": "Collect a coal sample"
+        },
+        {
+          "kind": "have",
+          "match": "minecraft:coal",
+          "say": "Hold 4 coal",
+          "count": 4
+        }
+      ]
+    },
+    "quarry_spall": {
+      "pillar": "make",
+      "parent": "quarry_coal",
+      "required": false,
+      "icon": "exile_core:spalling_stone",
+      "title": "Break the Ore",
+      "description": "Build a spalling stone from flint and cobble. Bring raw copper, lay a piece on top and strike it with a hammerstone. Keep the gravel.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "say": "Place a spalling stone",
+          "match": "exile_core:spalling_stone"
+        },
+        {
+          "kind": "have",
+          "match": "minecraft:raw_copper",
+          "say": "Carry 4 raw copper",
+          "count": 4
+        },
+        {
+          "kind": "have",
+          "match": "minecraft:gravel",
+          "say": "Collect gravel"
+        }
+      ]
+    },
+    "quarry_rocker": {
+      "pillar": "make",
+      "parent": "quarry_spall",
+      "required": false,
+      "icon": "exile_core:rocker_box",
+      "title": "Heavy in the Riffles",
+      "description": "Set a rocker box beside water. Load crushed copper and rock with an empty hand. Keep a handful of copper nuggets.",
+      "frame": "task",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "say": "Place a rocker box",
+          "match": "exile_core:rocker_box"
+        },
+        {
+          "kind": "have",
+          "match": "create:copper_nugget",
+          "say": "Hold 6 copper nuggets",
+          "count": 6
+        }
+      ]
+    },
+    "quarry_forms": {
+      "pillar": "make",
+      "parent": "copper",
+      "required": false,
+      "icon": "exile_core:axe_head_mould",
+      "title": "Two Casting Patterns",
+      "description": "Shape and fire two different casting moulds, one for blades and one for axe heads. Set aside copper for the next pour.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_core:blade_mould",
+          "say": "Hold a fired blade mould"
+        },
+        {
+          "kind": "have",
+          "match": "exile_core:axe_head_mould",
+          "say": "Hold a fired axe head mould"
+        },
+        {
+          "kind": "have",
+          "match": "minecraft:copper_ingot",
+          "say": "Keep 3 copper ingots",
+          "count": 3
+        }
+      ]
+    },
+    "quarry_tub": {
+      "pillar": "magic",
+      "parent": "quarry_forms",
+      "required": false,
+      "icon": "exile_core:leaching_tub",
+      "title": "Dark Liquor",
+      "description": "Place a leaching tub beside the Chemist’s Bench. Soak two bark strips in water and draw off tannin.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "say": "Place a leaching tub",
+          "match": "exile_core:leaching_tub"
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "say": "Set up the Chemist’s Bench",
+          "match": "exile_core:chemists_bench"
+        },
+        {
+          "kind": "have",
+          "match": "exile_core:tannin",
+          "say": "Collect tannin"
+        }
+      ]
+    },
+    "quarry_display": {
+      "pillar": "explore",
+      "parent": "quarry_rocker",
+      "required": false,
+      "icon": "exile_core:quartz_point",
+      "title": "The Prospector’s Cabinet",
+      "description": "Mine with a pick by hand. Search stone for quartz points and pyrite, and copper ore for malachite. Complete the leaching work too.",
+      "frame": "challenge",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_core:quartz_point",
+          "say": "Find a quartz point"
+        },
+        {
+          "kind": "have",
+          "match": "exile_core:pyrite_cube",
+          "say": "Find a pyrite cube"
+        },
+        {
+          "kind": "have",
+          "match": "exile_core:malachite",
+          "say": "Find malachite"
+        }
+      ],
+      "after": [
+        "quarry_tub"
+      ]
+    },
+    "mill_handle": {
+      "pillar": "power",
+      "parent": "alloy",
+      "required": false,
+      "icon": "create:hand_crank",
+      "title": "By Hand",
+      "description": "Stack two andesite alloy at the workbench for eight shafts. Set three planks over one alloy to make a hand crank. Place the crank and connect two shafts.",
+      "frame": "task",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "say": "Place a hand crank",
+          "match": "create:hand_crank"
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "say": "Place 2 shafts",
+          "match": "create:shaft",
+          "count": 2
+        }
+      ]
+    },
+    "mill_ratio": {
+      "pillar": "power",
+      "parent": "mill_handle",
+      "required": false,
+      "icon": "create:large_cogwheel",
+      "title": "Two Speeds",
+      "description": "Combine a shaft with one plank for a small cogwheel and another with two planks for a large one. Set them diagonally so the teeth mesh. Turn the large one to speed up the small one.",
+      "frame": "task",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "say": "Place a large cogwheel",
+          "match": "create:large_cogwheel"
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "say": "Place a small cogwheel",
+          "match": "create:cogwheel"
+        }
+      ]
+    },
+    "mill_loft": {
+      "pillar": "move",
+      "parent": "mill_ratio",
+      "required": false,
+      "icon": "create:turntable",
+      "title": "The Turning Floor",
+      "description": "Set four cogwheels against the sides of an andesite casing to make a gearbox. Craft it into a vertical gearbox to send power upstairs. Fit a wooden slab over a shaft for a turntable and mount it on top.",
+      "frame": "task",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "create:vertical_gearbox",
+          "say": "Hold a vertical gearbox"
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "say": "Set a turntable",
+          "match": "create:turntable"
+        }
+      ]
+    },
+    "mill_loaf": {
+      "pillar": "survive",
+      "parent": "flour",
+      "required": false,
+      "icon": "exile_core:ash_flatbread",
+      "title": "Baked on the Coals",
+      "description": "Mix your wheat flour with water for dough. Bake it on the campfire and eat the ash flatbread.",
+      "frame": "task",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "create:dough",
+          "say": "Knead wheat dough"
+        },
+        {
+          "kind": "hint",
+          "trigger": "eat",
+          "say": "Eat ash flatbread",
+          "match": "exile_core:ash_flatbread"
+        }
+      ]
+    },
+    "mill_loading": {
+      "pillar": "store",
+      "parent": "depot",
+      "required": false,
+      "icon": "create:andesite_tunnel",
+      "title": "The Loading Bay",
+      "description": "Lay two andesite alloy over two dried kelp to make tunnels. Set a tunnel over the belt to guide goods through. Add a second depot at the exit. Use it to collect flour from a second millstone.",
+      "frame": "task",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "say": "Set an andesite tunnel",
+          "match": "create:andesite_tunnel"
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "say": "Place 2 depots",
+          "match": "create:depot",
+          "count": 2
+        }
+      ]
+    },
+    "mill_sails": {
+      "pillar": "power",
+      "parent": "mill_loading",
+      "required": false,
+      "icon": "create:white_sail",
+      "title": "Craft Eight Sails",
+      "description": "To power the second millstone, shear sheep for four wool. At the workbench, put wool and a stick in the top row, then a stick and andesite alloy below. Each batch makes two sails. Craft four batches.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "craft",
+          "match": "create:white_sail",
+          "say": "Craft 8 sails",
+          "count": 8
+        }
+      ]
+    },
+    "mill_bearing": {
+      "pillar": "power",
+      "parent": "mill_sails",
+      "required": false,
+      "icon": "create:windmill_bearing",
+      "title": "A Hub for the Sails",
+      "description": "Stack a wooden slab, stone and a shaft from top to bottom at the workbench. Take the windmill bearing. Its front holds the sails and the shaft behind it drives the mill.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "craft",
+          "match": "create:windmill_bearing",
+          "say": "Craft a windmill bearing"
+        }
+      ]
+    },
+    "mill_coop": {
+      "pillar": "power",
+      "parent": "mill_bearing",
+      "required": false,
+      "icon": "create:millstone",
+      "title": "When the River Runs Low",
+      "description": "Set the bearing facing out from the loft. Mount eight sails on its front and connect a second millstone to the rear shaft. Start the bearing to catch the wind.",
+      "frame": "challenge",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "say": "Fit a windmill bearing",
+          "match": "create:windmill_bearing"
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "say": "Place 8 sails",
+          "match": "create:*_sail",
+          "count": 8
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "say": "Place 2 millstones",
+          "match": "create:millstone",
+          "count": 2
+        }
+      ],
+      "after": [
+        "mill_loft"
+      ]
+    },
+    "route_awake": {
+      "pillar": "survive",
+      "required": true,
+      "icon": "exile_core:oak_barrel",
+      "title": "Wake in the pod",
+      "frame": "task",
+      "description": "Take flint from the barrels by the south door. If they are empty, look outside for loose andesite, basalt or granite. Each makes a blade.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:landfall/awake",
+          "say": "Awake"
+        }
+      ]
+    },
+    "route_hands": {
+      "pillar": "make",
+      "required": true,
+      "icon": "exile_tinkers:plant_fibre",
+      "title": "Gather materials or wild herbs",
+      "frame": "task",
+      "description": "Gather 3 logs, 3 plant fibre and a loose stone, or pick a wild herb such as mandrake. Save the stone for knapping and the fibre for binding your tool.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:landfall/hands|exile_core:foraging/herbs",
+          "say": "Choose one: With Bare Hands / Herbs"
+        }
+      ],
+      "parent": "route_awake"
+    },
+    "route_edge": {
+      "pillar": "make",
+      "required": true,
+      "icon": "tconstruct:small_blade",
+      "title": "Knap an edge",
+      "frame": "task",
+      "description": "Sneak-use flint or a hard loose rock on a block, cycle to Knife Blade, then chip away the surround with another stone. You can start in daylight.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:landfall/edge",
+          "say": "An Edge"
+        }
+      ],
+      "parent": "route_hands"
+    },
+    "route_stump": {
+      "pillar": "make",
+      "required": true,
+      "icon": "exile_core:oak_crafting_stump",
+      "title": "Cut a crafting stump",
+      "frame": "task",
+      "description": "Set a log down and use your blade on its top to cut it into a Crafting Stump. Its 2x2 grid is your bench: a log makes 4 planks, 2 planks make 4 sticks.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:landfall/stump",
+          "say": "The Crafting Stump"
+        }
+      ],
+      "parent": "route_edge"
+    },
+    "route_cordage": {
+      "pillar": "make",
+      "required": true,
+      "icon": "exile_tinkers:cordage",
+      "title": "Twist cordage",
+      "frame": "task",
+      "description": "3 plant fibre on the stump twist into 1 cordage. Cordage binds tools, ropes off stockpiles and strings a bow drill.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:landfall/twist",
+          "say": "Cordage"
+        }
+      ],
+      "parent": "route_hands"
+    },
+    "route_first_tool": {
+      "pillar": "make",
+      "required": true,
+      "icon": "tconstruct:dagger",
+      "title": "A first tool: knife, hand axe or spear",
+      "frame": "task",
+      "description": "Whittle a handle from a stick. On the stump, fit a blade for a dagger, or bind a blade or axe head to the handle for a spear or hand axe. Strike the joint with a loose rock.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:landfall/hafted|exile_core:landfall/bound|exile_core:landfall/spear",
+          "say": "Choose one: A Hafted Knife / A Bound Ax…"
+        }
+      ],
+      "parent": "route_stump",
+      "after": [
+        "route_cordage"
+      ]
+    },
+    "route_fire": {
+      "pillar": "survive",
+      "required": true,
+      "icon": "exile_core:bow_drill",
+      "title": "Make fire",
+      "frame": "task",
+      "description": "Bind a bow drill with cordage. Put two sticks over two logs on the stump. Place the campfire and hold use with the drill. Any first tool counts.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:landfall/fire",
+          "say": "Fire"
+        }
+      ],
+      "parent": "route_first_tool"
+    },
+    "route_night": {
+      "pillar": "survive",
+      "required": true,
+      "icon": "minecraft:torch",
+      "title": "See nightfall or kill a night monster",
+      "frame": "task",
+      "description": "Stay near your fire until night falls, or hunt a night monster. A zombie, skeleton, stray, husk, spider or creeper drops the beads you’ll need to inlay your stump.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:landfall/first_night|exile_core:landfall/first_kill",
+          "say": "Choose one: The First Night / First Kill"
+        }
+      ],
+      "parent": "route_fire"
+    },
+    "route_keep": {
+      "pillar": "store",
+      "required": true,
+      "icon": "exile_core:basket",
+      "title": "Set up a stockpile",
+      "frame": "task",
+      "description": "Use sticks atop sturdy ground without sneaking to plant 4 posts in a level rectangle, leaving a block between posts. Use cordage on each post in order, then the first to close the loop. Place a basket or crate inside.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:landfall/keep",
+          "say": "A Stockpile"
+        }
+      ],
+      "parent": "route_fire"
+    },
+    "route_food": {
+      "pillar": "fight",
+      "required": true,
+      "icon": "minecraft:leather",
+      "title": "Get food: hunt, forage or fish",
+      "frame": "task",
+      "description": "Pick a mushroom in a shady forest, reel in a fish, or hunt two grazing animals. For the hunting route, collect two rawhide strips and bind three hides with cordage to make a sack.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:landfall/hunt|exile_core:foraging/mushrooms|exile_core:fishing/rod",
+          "say": "Choose one: The Hunt / Mushrooms / A bi…"
+        }
+      ],
+      "parent": "route_first_tool"
+    },
+    "route_eat": {
+      "pillar": "survive",
+      "required": true,
+      "icon": "exile_core:ash_flatbread",
+      "title": "Eat well",
+      "frame": "task",
+      "description": "Eat three meals as you get hungry, or place a cutting board. Use a knife on the board to prepare food for the next meal.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:landfall/table|exile_core:kitchen/board",
+          "say": "Choose one: Eat Well / The cutting board"
+        }
+      ],
+      "parent": "route_food",
+      "after": [
+        "route_fire"
+      ]
+    },
+    "route_leather": {
+      "pillar": "make",
+      "required": true,
+      "icon": "minecraft:leather",
+      "title": "Dry leather or collect a pelt",
+      "frame": "task",
+      "description": "Place a drying rack and hang raw hide on it until you can take leather, or hunt a furred animal and collect its pelt. Save the leather for your bellows.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:landfall/dry|exile_core:hunting/pelt",
+          "say": "Choose one: Leather / A pelt"
+        }
+      ],
+      "parent": "route_food",
+      "after": [
+        "route_cordage"
+      ]
+    },
+    "route_inlay": {
+      "pillar": "make",
+      "required": true,
+      "icon": "exile_commons:garnet_bead",
+      "title": "Inlay the stump",
+      "frame": "task",
+      "description": "Expand the crafting stump by one slot. Hold 10 Garnet Beads, sneak and use an empty slot next to an unlocked one. Monsters drop the beads. Unlock all five outer slots for a 3×3 grid.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:landfall/inlay",
+          "say": "Inlay the Stump"
+        }
+      ],
+      "parent": "route_stump"
+    },
+    "route_home": {
+      "pillar": "settle",
+      "required": true,
+      "icon": "minecraft:red_bed",
+      "title": "Claim a home",
+      "frame": "task",
+      "description": "Build a roofed room with a door and a bed. Claim it as your home, or add light so the room scan recognizes a bedroom.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:landfall/roof|exile_core:construction/bedroom",
+          "say": "Choose one: A Home / A bedroom"
+        }
+      ],
+      "parent": "route_keep",
+      "after": [
+        "route_inlay"
+      ]
+    },
+    "route_sow": {
+      "pillar": "settle",
+      "required": true,
+      "icon": "minecraft:wheat_seeds",
+      "title": "Plant crops",
+      "frame": "task",
+      "description": "Fit a hoe blade to a handle for a kama. Till soil near water and plant four crops. Plant eight to earn the Fields milestone as well.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:landfall/sown|exile_core:fields/sow",
+          "say": "Choose one: Something Growing / Sown"
+        }
+      ],
+      "parent": "route_first_tool"
+    },
+    "route_charcoal": {
+      "pillar": "power",
+      "required": true,
+      "icon": "minecraft:charcoal",
+      "title": "Burn charcoal",
+      "frame": "task",
+      "description": "Cover stacked logs with dirt or stone except the top face, then light them with the bow drill. Finish storage, home, food, meals, planting and stump work by any listed route.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:landfall/charcoal",
+          "say": "Charcoal"
+        }
+      ],
+      "parent": "route_fire"
+    },
+    "route_clay": {
+      "pillar": "make",
+      "required": true,
+      "icon": "minecraft:clay_ball",
+      "title": "Fire clay in a pit kiln",
+      "frame": "task",
+      "description": "Dig clay at a riverbank. Sneak-use a ball on the ground to shape a pot, crock, jar or crucible. In a 1-block pit, sneak-use the pieces in, add kindling and fuel, and light it.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:landfall/clay",
+          "say": "Clay"
+        }
+      ],
+      "parent": "route_charcoal"
+    },
+    "route_find_copper": {
+      "pillar": "explore",
+      "required": true,
+      "icon": "exile_core:loose_copper",
+      "title": "Find copper",
+      "frame": "task",
+      "description": "Look for green flecks in loose stones. Pick up a copper sample, or dig into the vein below with a stone pick and collect eight raw copper.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:landfall/samples|exile_core:mining/copper",
+          "say": "Choose one: Ore Samples / Copper"
+        }
+      ],
+      "parent": "route_first_tool"
+    },
+    "route_smelt_copper": {
+      "pillar": "make",
+      "required": true,
+      "icon": "exile_core:crucible",
+      "title": "Smelt copper in a crucible",
+      "frame": "task",
+      "description": "Fit a pick head, handle and binding on the stump. Mine copper, melt it in a crucible over a campfire, then take it by a raised grip with an empty hand and pour it into a fired mould.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:landfall/copper",
+          "say": "Copper"
+        }
+      ],
+      "parent": "route_find_copper",
+      "after": [
+        "route_clay",
+        "route_charcoal"
+      ]
+    },
+    "route_cast_part": {
+      "pillar": "make",
+      "required": true,
+      "icon": "exile_core:ingot_mould",
+      "title": "Cast copper in a clay mould",
+      "frame": "task",
+      "description": "Fire a clay mould in the pit kiln, melt copper in the crucible over a fire, and pour it into the mould.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:smithing/cast",
+          "say": "Cast in clay"
+        }
+      ],
+      "parent": "route_smelt_copper"
+    },
+    "route_bellows": {
+      "pillar": "power",
+      "required": true,
+      "icon": "exile_core:bellows",
+      "title": "Hotter fire: bellows",
+      "frame": "task",
+      "description": "Make bellows on a 3×3 crafting stump. Put leather between two planks with a stick underneath the leather. Use the bellows on a fire or hearth to raise its temperature.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:landfall/bellows",
+          "say": "Bellows"
+        }
+      ],
+      "parent": "route_leather",
+      "after": [
+        "route_charcoal"
+      ]
+    },
+    "route_gear_up": {
+      "pillar": "fight",
+      "required": true,
+      "icon": "tconstruct:travelers_chestplate",
+      "title": "Dress for the road",
+      "frame": "task",
+      "description": "Use the inlaid stump to make a piece of Traveler’s gear from copper, leather and string, or make a paraglider from wool, sticks, string and leather.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:landfall/dressed|exile_core:landfall/glide",
+          "say": "Choose one: Traveler's Gear / Paraglider"
+        }
+      ],
+      "parent": "route_leather"
+    },
+    "route_alloy": {
+      "pillar": "make",
+      "required": true,
+      "icon": "create:andesite_alloy",
+      "title": "Andesite alloy",
+      "frame": "task",
+      "description": "At the workbench, put two andesite blocks on opposite corners of a 2×2 square. Fill the other corners with copper or iron nuggets. Take the alloy, then use it on a stripped log to make a casing.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:landfall/alloy",
+          "say": "Andesite Alloy"
+        }
+      ],
+      "parent": "route_cast_part"
+    },
+    "route_wheel": {
+      "pillar": "power",
+      "required": true,
+      "icon": "create:water_wheel",
+      "title": "The Wheel Turns",
+      "frame": "challenge",
+      "description": "Surround a shaft with eight planks for a water wheel. Stack a cogwheel, andesite casing and stone for a millstone. Place the wheel in flowing water and connect the millstone to its shaft.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:landfall/turning",
+          "say": "The Wheel Turns"
+        }
+      ],
+      "parent": "route_alloy",
+      "after": [
+        "route_inlay"
+      ]
+    },
+    "route_flour": {
+      "pillar": "survive",
+      "required": true,
+      "icon": "create:wheat_flour",
+      "title": "Mill flour or form a windmill",
+      "frame": "task",
+      "description": "Feed wheat into your spinning millstone and collect the flour. You can also finish Landfall by building a tower mill and striking its timber cap with a hammer.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:landfall/flour|exile_core:landfall/windmill",
+          "say": "Choose one: Flour / Windmill"
+        }
+      ],
+      "parent": "route_wheel",
+      "after": [
+        "route_sow"
+      ]
+    },
+    "frame_gravel_riddle": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:gravel",
+      "title": "Gravel Riddle",
+      "description": "Lay three cobblestones in a row. Put a log above each end and gravel above the centre. Strike with a hammer. Sift flint for knapping. Use 3 × Gravel on the Gravel Riddle to get 1 × Flint.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:worked_frame",
+          "match": "exile_core:gravel_riddle",
+          "say": "Work the Gravel Riddle"
+        }
+      ],
+      "recipe_items": [
+        "minecraft:gravel",
+        "minecraft:oak_log",
+        "minecraft:cobblestone"
       ]
     }
   }

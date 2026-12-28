@@ -13,6 +13,7 @@ import base64
 import hashlib
 import json
 import os
+import re
 import shutil
 import sys
 import time
@@ -22,6 +23,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
+sys.path.insert(0, str(HERE.parent / "lang"))
+from power_terms import display  # noqa: E402
+from advancements import Atlas  # noqa: E402
 import icons  # noqa: E402
 import layout  # noqa: E402
 from views import RESERVED, Site, cat_slug  # noqa: E402
@@ -122,6 +126,26 @@ def _art(art: dict[str, str], out: Path):
     return get
 
 
+# The wiki also reads upstream jar names, ledger prose and cached snapshots.
+# Change only visible spans and accessible labels. URLs, IDs and slugs route
+# existing pages, including the in-game lookup key and the search index.
+_LABEL = re.compile(r'(\b(?:alt|title|content|aria-label|data-about)=")([^"]*)"|(data-cyc=\')([^\']*)\'')
+_SPAN = re.compile(r"<[^>]*>|[^<]+")
+
+
+def player_page(page: str) -> str:
+    if "redstone" not in page.lower():
+        return page
+
+    def span(match):
+        text = match[0]
+        if not text.startswith("<"):
+            return display(text)
+        return _LABEL.sub(lambda m: m[1] + display(m[2]) + '"' if m[1] else m[3] + display(m[4]) + "'", text)
+
+    return _SPAN.sub(span, page)
+
+
 def write_site(data: dict, tex: dict[str, bytes], quads: dict[str, list], art: dict[str, str], out: Path,
                extra: dict[str, list[tuple[str, str]]] | None = None) -> dict:
     """Render everything into out/ (cleared first). Returns counts for the build report."""
@@ -132,6 +156,7 @@ def write_site(data: dict, tex: dict[str, bytes], quads: dict[str, list], art: d
         if p["s"] in RESERVED:
             p["s"] += "-page"
     specs = {icons.key(x["sp"]): x["sp"] for x in data["pages"] + list(data["items"].values()) if x.get("sp")}
+    specs.update((icons.key(sp), sp) for sp in data.get("adv_icons", {}).values())
     names = render_icons(list(specs.values()), tex, quads, out)
     site = Site(data, lambda sp: names.get(icons.key(sp)) if sp else None, extra)
     get_art = _art(art, out)
@@ -143,8 +168,13 @@ def write_site(data: dict, tex: dict[str, bytes], quads: dict[str, list], art: d
     rail = layout.rail(site)
     title = data["meta"].get("title", "Starfall Wiki")
 
+    written = set()
+
     def write(name: str, page_title: str, body: str, desc: str = "", cls: str = "") -> None:
-        (out / name).write_text(layout.shell(page_title, body, rail, name, rev, desc, cls), encoding="utf-8")
+        if name.casefold() in written:
+            raise ValueError(f"Duplicate wiki URL: {name}")
+        written.add(name.casefold())
+        (out / name).write_text(player_page(layout.shell(page_title, body, rail, name, rev, desc, cls)), encoding="utf-8")
 
     t0 = time.time()
     for p in data["pages"]:
@@ -164,6 +194,8 @@ def write_site(data: dict, tex: dict[str, bytes], quads: dict[str, list], art: d
     idx = [[p["t"], p["s"], site.sub(p) + (f' · Act {p["a"]}' if p.get("a") is not None else ""), names.get(icons.key(p["sp"])) if p.get("sp") else "",
             " ".join(dict.fromkeys([p.get("id") or ""] + [v[0] for v in p.get("var") or []] + held.get(p["s"], [])))] for p in data["pages"]]
     idx += [[g["t"], g["s"], "Guide", "", ""] for g in data["guides"]]
+    idx += Atlas(site).write(write, title)
+    idx = [[display(name), slug, display(kind), *rest] for name, slug, kind, *rest in idx]
     (out / "search.json").write_text(json.dumps(idx, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     n_html = sum(1 for _ in out.glob("*.html"))
     print(f"pages: {n_html} HTML files in {time.time() - t0:.0f}s", file=sys.stderr)

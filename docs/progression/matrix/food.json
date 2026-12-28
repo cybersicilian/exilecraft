@@ -108,12 +108,12 @@
           "takes": [
             {"from": "garnished:nuts", "via": "material", "what": "nuts"},
             {"from": "create:processing", "via": "part", "what": "wheat and cinder flour, bar of chocolate, pulp"},
-            {"from": "chemlib:elements", "via": "part", "what": "salt (#c:dusts/sodium_chloride)"},
+            {"from": "chemlib:elements", "via": "material", "what": "Sodium chloride dust supplies #c:dusts/salt for salad and almond cheese."},
             {"from": "farmersdelight:kitchen", "via": "part", "what": "apple cider, cooked rice", "items": ["farmersdelight:cooked_rice", "garnished:glow_ink_roll"]},
             {"from": "exile_core:stations", "via": "gate", "what": "exile:kitchen"},
             {"from": "exile_core:skills", "via": "gate", "what": "Cooking 15, complex dishes 20"},
             {"from": "exile_core:food", "via": "hook", "what": "calories and spoilage; variety groups nut mixes as one flavour"},
-            {"from": "expandeddelight:crops", "via": "part", "what": "peanuts, garnished and in the shining dish"}
+            {"from": "expandeddelight:crops", "via": "material", "what": "Peanuts for #c:crops/peanut and the shining dish."}
           ]},
         "far_cuisine": {"name": "Nether and End cuisine", "pillar": "survive", "act": 4,
           "role": "The only dishes made from Nether and End flora (sepia fungus, crimson tusk, soul roots, chorus, ender jelly), so food keeps a new verb in each later dimension.",

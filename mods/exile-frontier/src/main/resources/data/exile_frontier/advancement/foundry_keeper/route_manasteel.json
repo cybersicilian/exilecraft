@@ -9,7 +9,7 @@
       "modid": "exile_core"
     }
   ],
-  "parent": "exile_frontier:foundry_keeper/route_apparatus",
+  "parent": "exile_frontier:foundry_keeper/root",
   "display": {
     "icon": {
       "id": "botania:manasteel_ingot"
@@ -35,11 +35,23 @@
         ],
         "any": true
       }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:foundry_keeper/route_apparatus"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
     [
       "c0"
+    ],
+    [
+      "after"
     ]
   ]
 }

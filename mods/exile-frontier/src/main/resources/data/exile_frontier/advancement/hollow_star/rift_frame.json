@@ -1,0 +1,32 @@
+{
+  "parent": "exile_frontier:hollow_star/stellar_cannon",
+  "display": {
+    "icon": {
+      "id": "minecraft:iron_block"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.hollow_star.rift_frame"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.hollow_star.rift_frame.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "minecraft:crying_obsidian",
+        "count": 16
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

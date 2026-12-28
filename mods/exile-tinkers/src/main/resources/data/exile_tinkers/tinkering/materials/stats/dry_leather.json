@@ -1,0 +1,16 @@
+{
+  "stats": {
+    "tconstruct:binding": {},
+    "tconstruct:bowstring": {},
+    "tconstruct:cuirass": {},
+    "tconstruct:maille": {},
+    "tconstruct:repair_kit": {},
+    "tconstruct:laces": {
+      "repair_amount": 97
+    },
+    "exile_tinkers:vessel_binding": {
+      "recharge": 35,
+      "burn": 1.0
+    }
+  }
+}

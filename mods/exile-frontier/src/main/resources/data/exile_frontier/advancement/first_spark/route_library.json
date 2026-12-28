@@ -5,7 +5,7 @@
       "modid": "exile_core"
     }
   ],
-  "parent": "exile_frontier:first_spark/route_novice",
+  "parent": "exile_frontier:first_spark/root",
   "display": {
     "icon": {
       "id": "exile_core:arcana_bench"
@@ -30,11 +30,35 @@
         ],
         "any": false
       }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:shards_and_steam/route_tome"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:first_spark/root": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:first_spark/root"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
     [
       "c0"
+    ],
+    [
+      "after"
+    ],
+    [
+      "after:exile_frontier:first_spark/root"
     ]
   ]
 }

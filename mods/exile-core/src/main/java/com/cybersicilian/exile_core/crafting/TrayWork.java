@@ -14,6 +14,7 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
@@ -34,6 +35,7 @@ import net.minecraft.world.item.crafting.ShapelessRecipe;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import org.joml.Vector3f;
 
 /**
  * The parts tray of a station past the stump (docs/crafting-stations.md; Ian, 2026-12-03: "I don't want any system at
@@ -237,6 +239,10 @@ final class TrayWork {
     /** One stroke's sound and chips; returns the strokes on this set so far. */
     private static int strokeOnce(CraftingStumpBlockEntity be, Fit fit) {
         int done = be.stroked(fit.holder().id());
+        if (be.kind() == StationKind.HEARTBLOOD_ALTAR) {
+            pulse(be, done / (float) strokesFor(be, fit));
+            return done;
+        }
         be.sound(SoundEvents.WOOD_HIT, 0.8f, 0.7f + 0.1f * (done % 3));
         if (be.getLevel() instanceof ServerLevel sl) {
             BlockPos pos = be.getBlockPos();
@@ -244,6 +250,22 @@ final class TrayWork {
                     3, 0.15, 0.02, 0.15, 0.05);
         }
         return done;
+    }
+
+    private static final DustParticleOptions BLOOD = new DustParticleOptions(new Vector3f(0.93f, 0.03f, 0.12f), 0.8f);
+
+    /** The seal closes around the preview as the work progresses. No ticking particle emitter. */
+    private static void pulse(CraftingStumpBlockEntity be, float progress) {
+        if (!(be.getLevel() instanceof ServerLevel level)) return;
+        be.sound(SoundEvents.WARDEN_HEARTBEAT, 1.2f, 0.8f + 0.5f * progress);
+        BlockPos pos = be.getBlockPos();
+        double radius = 0.55 - 0.4 * progress;
+        for (int i = 0; i < 12; i++) {
+            double angle = i * Math.PI / 6;
+            level.sendParticles(BLOOD, pos.getX() + 0.5 + radius * Math.cos(angle),
+                    pos.getY() + be.kind().top() + 0.08 + 0.24 * progress,
+                    pos.getZ() + 0.5 + radius * Math.sin(angle), 1, 0, 0, 0, 0);
+        }
     }
 
     // ---- Upgrade in place ----------------------------------------------------------------------------------

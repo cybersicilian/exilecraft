@@ -51,6 +51,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 public final class CharacterVerbs {
     /** Mosskin: standing in daylight under open sky feeds you. */
     static final String SUN_FED = "sun_fed";
+    static final String DEEP_GILLS = "deep_gills";
     /** Tidekin: twenty minutes out of water and rain leave you slow and weak until you are wet again. */
     static final String DRIES_OUT = "dries_out";
     /** Duskfolk: out from under the sky (underground, indoors) you see in the dark. */
@@ -158,6 +159,9 @@ public final class CharacterVerbs {
         stand(p);
         if (has(p, SUN_FED)) sunFeed(p);
         if (has(p, DRIES_OUT)) dryOut(p);
+        if (has(p, DEEP_GILLS) && p.isEyeInFluid(net.minecraft.tags.FluidTags.WATER)
+                && !p.hasEffect(MobEffects.WATER_BREATHING))
+            p.addEffect(new MobEffectInstance(MobEffects.WATER_BREATHING, 60, 0, true, false, false));
         if (has(p, DARKSIGHT) || has(p, BoonVerbs.NIGHT_EYES) || darkEyed(p)) darksight(p);
         if (has(p, SUN_BLIND) && underOpenDay(p)) sap(p, false);
         if (has(p, DOUSED) && p.isInWaterRainOrBubble()) sap(p, true);

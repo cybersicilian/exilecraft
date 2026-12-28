@@ -1,5 +1,5 @@
 {
-  "_comment": "Timber props: one standing up to the roof holds a wide span within prop_reach (#321, mine/CaveIns).",
+  "_comment": "Timber props: a continuous upright column from a sturdy floor to the rock roof holds a wide span within prop_reach (#321, mine/CaveIns).",
   "replace": false,
   "values": [
     "#minecraft:logs",

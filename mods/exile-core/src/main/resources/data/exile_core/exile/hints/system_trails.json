@@ -1,0 +1,174 @@
+{
+  "trail_party": {
+    "trigger": "look_entity",
+    "match": "minecraft:player",
+    "text": "exile_core.hint.trail_party"
+  },
+  "trail_house": {
+    "trigger": "craft",
+    "match": "#minecraft:banners",
+    "text": "exile_core.hint.trail_house"
+  },
+  "trail_cloak": {
+    "trigger": "look",
+    "match": "minecraft:loom",
+    "text": "exile_core.hint.trail_cloak"
+  },
+  "trail_feud": {
+    "trigger": "look_entity",
+    "match": "exile_commons:townsperson",
+    "text": "exile_core.hint.trail_feud"
+  },
+  "trail_rooms": {
+    "trigger": "look",
+    "match": "minecraft:bell",
+    "text": "exile_core.hint.trail_rooms"
+  },
+  "trail_realtor": {
+    "trigger": "craft",
+    "match": "minecraft:painting",
+    "text": "exile_core.hint.trail_realtor"
+  },
+  "trail_home": {
+    "trigger": "place",
+    "match": "#minecraft:wooden_doors",
+    "text": "exile_core.hint.trail_home"
+  },
+  "trail_tongues": {
+    "trigger": "look",
+    "match": "minecraft:lectern",
+    "text": "exile_core.hint.trail_tongues"
+  },
+  "trail_trade_routes": {
+    "trigger": "craft",
+    "match": "minecraft:writable_book",
+    "text": "exile_core.hint.trail_trade_routes"
+  },
+  "trail_market": {
+    "trigger": "look",
+    "match": "exile_commons:market_board",
+    "text": "exile_core.hint.trail_market",
+    "tooltip": true
+  },
+  "trail_relief": {
+    "trigger": "look",
+    "match": "minecraft:lightning_rod",
+    "text": "exile_core.hint.trail_relief"
+  },
+  "trail_annals": {
+    "trigger": "pickup",
+    "match": "minecraft:written_book",
+    "text": "exile_core.hint.trail_annals"
+  },
+  "trail_air": {
+    "trigger": "pickup",
+    "match": "minecraft:cobbled_deepslate",
+    "text": "exile_core.hint.trail_air"
+  },
+  "trail_props": {
+    "trigger": "look",
+    "match": "minecraft:deepslate_iron_ore|minecraft:deepslate_gold_ore",
+    "text": "exile_core.hint.trail_props"
+  },
+  "trail_fans": {
+    "trigger": "look",
+    "match": "create:encased_fan",
+    "text": "exile_core.hint.trail_fans"
+  },
+  "trail_vug": {
+    "trigger": "pickup",
+    "match": "minecraft:granite|minecraft:diorite|minecraft:andesite",
+    "text": "exile_core.hint.trail_vug"
+  },
+  "trail_gilt": {
+    "trigger": "craft",
+    "match": "minecraft:brush",
+    "text": "exile_core.hint.trail_gilt"
+  },
+  "trail_museum": {
+    "trigger": "pickup",
+    "match": "exile_core:pelt",
+    "text": "exile_core.hint.trail_museum"
+  },
+  "trail_crab": {
+    "trigger": "look",
+    "match": "minecraft:pointed_dripstone",
+    "text": "exile_core.hint.trail_crab"
+  },
+  "trail_sky": {
+    "trigger": "pickup",
+    "match": "minecraft:feather",
+    "text": "exile_core.hint.trail_sky"
+  },
+  "trail_net": {
+    "trigger": "look_entity",
+    "match": "minecraft:bat",
+    "text": "exile_core.hint.trail_net"
+  },
+  "trail_clone": {
+    "trigger": "look_entity",
+    "match": "minecraft:mooshroom",
+    "text": "exile_core.hint.trail_clone"
+  },
+  "trail_trophies": {
+    "trigger": "pickup",
+    "match": "minecraft:bone",
+    "text": "exile_core.hint.trail_trophies"
+  },
+  "trail_ward": {
+    "trigger": "pickup",
+    "match": "minecraft:rotten_flesh",
+    "text": "exile_core.hint.trail_ward"
+  },
+  "trail_weather_magic": {
+    "trigger": "craft",
+    "match": "minecraft:bucket",
+    "text": "exile_core.hint.trail_weather_magic"
+  },
+  "trail_scan": {
+    "trigger": "craft",
+    "match": "minecraft:glass_pane",
+    "text": "exile_core.hint.trail_scan"
+  },
+  "trail_seep": {
+    "trigger": "look",
+    "match": "ae2:sky_stone_block",
+    "text": "exile_core.hint.trail_seep"
+  },
+  "trail_golem": {
+    "trigger": "look",
+    "match": "minecraft:carved_pumpkin",
+    "text": "exile_core.hint.trail_golem"
+  },
+  "trail_guards": {
+    "trigger": "look_entity",
+    "match": "minecraft:iron_golem",
+    "text": "exile_core.hint.trail_guards"
+  },
+  "trail_smoke": {
+    "trigger": "pickup",
+    "match": "minecraft:coal",
+    "text": "exile_core.hint.trail_smoke"
+  },
+  "trail_loadout": {
+    "trigger": "look_entity",
+    "match": "minecraft:armor_stand",
+    "text": "exile_core.hint.trail_loadout",
+    "tooltip": true
+  },
+  "trail_fusion": {
+    "trigger": "pickup",
+    "match": "artifacts:bunny_hoppers|artifacts:cloud_in_a_bottle",
+    "text": "exile_core.hint.trail_fusion"
+  },
+  "trail_pads": {
+    "trigger": "place",
+    "match": "minecraft:quartz_block",
+    "text": "exile_core.hint.trail_pads"
+  },
+  "trail_research": {
+    "trigger": "look",
+    "match": "create:mechanical_arm",
+    "text": "exile_core.hint.trail_research"
+  }
+}

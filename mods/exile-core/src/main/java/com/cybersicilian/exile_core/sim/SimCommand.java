@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.sim;
 
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile.rules.sim.SimContract;
 import com.cybersicilian.exile.rules.sim.SimService;
 import com.cybersicilian.exile.rules.sim.SpacetimeLink;
@@ -95,8 +96,8 @@ final class SimCommand {
         if (!(player instanceof ServerPlayer p) || SimSetup.copiedFrom().isEmpty()) return;
         MinecraftServer server = p.getServer();
         if (server == null || !(p.hasPermissions(4) || server.isSingleplayerOwner(p.getGameProfile()))) return;
-        p.sendSystemMessage(Component.literal("This world is a copy of the save in " + SimSetup.copiedFrom().get()
-                + ", so its simulation is not linked (two copies would rewind each other)." + COPY_HOW));
+        Cue.read(p, List.of(Component.literal("This world is a copy of the save in " + SimSetup.copiedFrom().get()
+                + ", so its simulation is not linked (two copies would rewind each other)." + COPY_HOW)));
     }
 
     /**
@@ -108,12 +109,15 @@ final class SimCommand {
         if (s.state() != SimService.State.REFUSED) return;
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
             if (!(p.hasPermissions(4) || server.isSingleplayerOwner(p.getGameProfile())) || !WARNED.add(p.getUUID())) continue;
-            p.sendSystemMessage(Component.literal("The world's history and its realms are not running: " + s.why() + "."));
-            if (!s.why().endsWith(SimContract.OLD_DATABASE) || SimSetup.annalEnabled()) continue;
-            p.sendSystemMessage(Component.literal("[Update the database]").withStyle(t -> t.withColor(ChatFormatting.AQUA)
+            Component warning = Component.literal("The world's history and its realms are not running: " + s.why() + ".");
+            if (!s.why().endsWith(SimContract.OLD_DATABASE) || SimSetup.annalEnabled()) {
+                Cue.read(p, List.of(warning));
+                continue;
+            }
+            Cue.read(p, List.of(warning, Component.literal("[Update the database]").withStyle(t -> t.withColor(ChatFormatting.AQUA)
                             .withUnderlined(true).withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/exile sim setup")))
                     .append(Component.literal(" publishes this game's version to your SpacetimeDB account. "
-                            + REOPEN).withStyle(ChatFormatting.RESET)));
+                            + REOPEN).withStyle(ChatFormatting.RESET))));
         }
     }
 

@@ -111,6 +111,12 @@ final class InkFlow {
         c.text(Component.translatable("exile_core.graphics.option"), x, y, INK);
         int wx = x;
         y += 11;
+        if (PerfClient.compact()) {
+            Component label = Component.translatable("exile_core.graphics.compact");
+            c.text(label, x, y, RED_INK);
+            c.hot().add(x, y - 2, c.font().width(label), 11, null, List.of(PerfClient.compactHelp()));
+            return y + 11;
+        }
         for (PerfClient.Choice ch : PerfClient.Choice.values()) {
             String id = ch.name().toLowerCase(Locale.ROOT);
             Component word = Component.translatable(ch == PerfClient.Choice.AUTO ? "exile_core.graphics.choice.auto" : "exile_core.graphics.tier." + id);

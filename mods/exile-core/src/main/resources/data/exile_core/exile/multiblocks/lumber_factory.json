@@ -21,6 +21,8 @@
       "exile_core:sawhorse"
     ],
     "T": [
+      "exile_core:oak_crafting_stump",
+      "#exile_core:crafting_stumps",
       "minecraft:crafting_table",
       "minecraft:barrel"
     ],

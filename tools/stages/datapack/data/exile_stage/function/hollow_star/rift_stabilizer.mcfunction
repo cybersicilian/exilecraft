@@ -22,5 +22,7 @@ advancement grant @s from exile_frontier:wither/root
 advancement grant @s from exile_frontier:ender_dragon/root
 advancement grant @s from exile_frontier:above_the_sky/root
 advancement grant @s only exile_frontier:hollow_star/root
+advancement grant @s until exile_frontier:hollow_star/rift_frame
 exile trial skill all 75
+give @s minecraft:crying_obsidian 16
 tellraw @s [{"text":"Staged: ","color":"gold"},{"text":"Hold the tear open"}]

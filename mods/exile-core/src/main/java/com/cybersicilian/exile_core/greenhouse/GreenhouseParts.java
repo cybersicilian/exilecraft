@@ -6,6 +6,7 @@ import com.cybersicilian.exile.rules.GrowRoom.Test;
 import com.cybersicilian.exile.rules.GrowRoom.Verdict;
 import com.cybersicilian.exile.rules.multiblock.MultiblockPattern;
 import com.cybersicilian.exile.rules.multiblock.form.FormLayout;
+import com.cybersicilian.exile_core.alchemy.AlchemistCauldronBlockEntity;
 import com.cybersicilian.exile_core.multiblock.form.ControlPart;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
 import com.cybersicilian.exile_core.world.CleanRooms;
@@ -104,6 +105,11 @@ final class GreenhouseParts {
     /** Takes one level from the cistern if it holds water. */
     private static boolean draw(ServerLevel level, Optional<BlockPos> cistern) {
         if (cistern.isEmpty() || !level.isLoaded(cistern.get())) return false;
+        if (level.getBlockEntity(cistern.get()) instanceof AlchemistCauldronBlockEntity vat) {
+            if (!vat.plainWater() || vat.waterLevels() <= 0) return false;
+            vat.drawWater();
+            return true;
+        }
         BlockState s = level.getBlockState(cistern.get());
         if (!s.is(Blocks.WATER_CAULDRON)) return false;
         LayeredCauldronBlock.lowerFillLevel(s, level, cistern.get());
@@ -114,6 +120,8 @@ final class GreenhouseParts {
     static float cisternShare(FormedMachine m) {
         Optional<BlockPos> c = cell(m, CISTERN);
         if (c.isEmpty()) return 0f;
+        if (m.level().getBlockEntity(c.get()) instanceof AlchemistCauldronBlockEntity vat)
+            return vat.plainWater() ? vat.waterLevels() / (float) AlchemistCauldronBlockEntity.WATER_FULL : 0f;
         BlockState s = m.level().getBlockState(c.get());
         return s.is(Blocks.WATER_CAULDRON) ? s.getValue(LayeredCauldronBlock.LEVEL) / (float) LayeredCauldronBlock.MAX_FILL_LEVEL : 0f;
     }

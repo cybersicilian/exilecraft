@@ -292,7 +292,8 @@ public final class TownShop {
 
     /**
      * Sells out every lot the town can't move right now: goods sold must be in its stock (on its shelves, in its stores
-     * or on its books, {@link TownStock#refresh}); goods bought always find room, on the keeper's shelves, in the stores
+     * or in a workshop, {@link TownStock#refresh}). A known physical unit needs a real source even when another chunk
+     * is unloaded. A sale from the workshop still works with no shelves in sight. Also, goods bought always find room, on the keeper's shelves, in the stores
      * or in the workshop (2026-12-11; until then a sale had to come out of a stockpile, so a town with its goods on the
      * books sold nothing, #1002). A vanilla trade hands its goods over before {@link #settle} runs and can't be undone, so the
      * townsperson checks this each time the trade screen asks for the offers ({@code getOffers}), which it does just
@@ -310,7 +311,12 @@ public final class TownShop {
     }
 
     private static boolean movable(ServerLevel level, SettlementData.Town town, ShopLots.Lot lot) {
-        if (lot.side() == ShopLots.Side.SELLS) return town.settlement.market.stock(lot.commodity()) >= lot.units();
+        if (lot.side() == ShopLots.Side.SELLS) {
+            double books = town.settlement.market.stock(lot.commodity());
+            if (!(books >= lot.units())) return false;
+            int needed = town.shelves.required(lot.commodity(), books, lot.units());
+            return needed == 0 || TownStock.take(level, town, lot.commodity(), needed, true) == needed;
+        }
         return goods(lot.commodity()).isPresent();
     }
 

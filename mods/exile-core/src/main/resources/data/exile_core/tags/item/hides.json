@@ -1,6 +1,7 @@
 {
   "values": [
     "minecraft:leather",
+    "exile_core:dry_leather",
     "minecraft:rabbit_hide",
     "exile_core:raw_hide",
     {

@@ -5,7 +5,7 @@
       "modid": "create"
     }
   ],
-  "parent": "exile_frontier:shards_and_steam/precision",
+  "parent": "exile_frontier:shards_and_steam/boiler",
   "display": {
     "icon": {
       "id": "create:fluid_tank"
@@ -45,13 +45,38 @@
         "count": 2
       }
     },
-    "after": {
+    "after:exile_frontier:shards_and_steam/bellbronze": {
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:shards_and_steam/bellbronze",
-          "exile_frontier:shards_and_steam/precision",
+          "exile_frontier:shards_and_steam/bellbronze"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:shards_and_steam/precision": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:shards_and_steam/precision"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:shards_and_steam/grey_metals": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
           "exile_frontier:shards_and_steam/grey_metals"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:shards_and_steam/route_boiler": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:shards_and_steam/route_boiler"
         ],
         "any": false
       }
@@ -68,7 +93,16 @@
       "c2"
     ],
     [
-      "after"
+      "after:exile_frontier:shards_and_steam/bellbronze"
+    ],
+    [
+      "after:exile_frontier:shards_and_steam/precision"
+    ],
+    [
+      "after:exile_frontier:shards_and_steam/grey_metals"
+    ],
+    [
+      "after:exile_frontier:shards_and_steam/route_boiler"
     ]
   ]
 }

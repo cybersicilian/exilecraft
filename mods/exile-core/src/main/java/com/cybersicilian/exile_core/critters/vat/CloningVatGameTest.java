@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.critters.vat;
 import com.cybersicilian.exile.rules.multiblock.BlockMatcher;
 import com.cybersicilian.exile.rules.multiblock.MultiblockPattern;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.api.MockPlayers;
 import com.cybersicilian.exile_core.compat.ae2.BeamCharge;
 import com.cybersicilian.exile_core.multiblock.MultiblockTable;
 import com.cybersicilian.exile_core.multiblock.form.FormRegistry;
@@ -24,11 +25,9 @@ import net.minecraft.world.entity.animal.Bee;
 import net.minecraft.world.entity.animal.Cow;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Zombie;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
-import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -88,10 +87,10 @@ public final class CloningVatGameTest {
         MultiblockPattern p = pattern.get();
         MultiblockPattern.Bounds b = p.bounds(0);
         BlockPos controller = h.absolutePos(new BlockPos(1 - b.minX(), 1 - b.minY(), 1 - b.minZ()));
+        var player = MockPlayers.join(h, "vat_feeder");
         try {
             build(level, p, controller);
             BlockPos roof = controller.offset(1, 0, 0);
-            Player player = h.makeMockPlayer(GameType.SURVIVAL);
             h.assertTrue(FormService.strike(level, roof, player, hammer.get()) == FormService.Outcome.FORMED, "the vat didn't form");
             if (!(level.getBlockEntity(controller) instanceof FormedMasterBlockEntity master)) throw new AssertionError("no master at the port");
 
@@ -132,14 +131,16 @@ public final class CloningVatGameTest {
             calves.get(0).discard();
 
             BlockPos barrelAt = CloningVat.cell(master, CloningVat.FEED_PART).orElseThrow();
+            BlockState feeder = level.getBlockState(barrelAt);
             level.destroyBlock(roof, true);
             h.assertFalse(level.getBlockState(controller).is(FormRegistry.MASTER.get()), "breaking the roof unforms the vat");
-            h.assertTrue(level.getBlockState(barrelAt).is(Blocks.BARREL), "the feed barrel stands");
+            h.assertTrue(level.getBlockState(barrelAt).equals(feeder), "the feed barrel stands");
             boolean dropped = !level.getEntitiesOfClass(ItemEntity.class, new AABB(controller).inflate(6),
                     e -> e.getItem().is(Genomes.SWAB.get())).isEmpty();
             h.assertTrue(dropped, "the sample drops");
             h.succeed();
         } finally {
+            MockPlayers.leave(player);
             for (BlockPos q : BlockPos.betweenClosed(controller.offset(b.minX() - 1, b.minY(), b.minZ() - 1),
                     controller.offset(b.maxX() + 1, b.maxY() + 1, b.maxZ() + 1))) level.removeBlock(q, false);
             h.killAllEntitiesOfClass(ItemEntity.class);

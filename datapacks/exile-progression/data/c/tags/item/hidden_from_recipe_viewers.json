@@ -27666,6 +27666,10 @@
       "required": false
     },
     {
+      "id": "exile_compat:multiblock_plan",
+      "required": false
+    },
+    {
       "id": "exile_compat:snuffed",
       "required": false
     },
@@ -38427,6 +38431,10 @@
     },
     {
       "id": "irons_spellbooks:template_large_sword",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:template_open_spell_book_model",
       "required": false
     },
     {

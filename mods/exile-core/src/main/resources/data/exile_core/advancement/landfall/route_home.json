@@ -1,5 +1,5 @@
 {
-  "parent": "exile_core:landfall/route_fire",
+  "parent": "exile_core:landfall/route_keep",
   "display": {
     "icon": {
       "id": "minecraft:red_bed"
@@ -30,7 +30,8 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_core:landfall/route_fire"
+          "exile_core:landfall/route_keep",
+          "exile_core:landfall/route_inlay"
         ],
         "any": false
       }

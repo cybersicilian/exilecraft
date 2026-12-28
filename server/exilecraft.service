@@ -1,0 +1,35 @@
+[Unit]
+Description=Exilecraft private dedicated server
+After=network-online.target
+Wants=network-online.target
+RequiresMountsFor=/var/lib/exilecraft
+ConditionPathExists=/var/lib/exilecraft/state.json
+
+[Service]
+Type=simple
+User=exilecraft
+Group=exilecraft
+WorkingDirectory=/var/lib/exilecraft
+Environment=FEED=/srv/exilecraft/releases/release.json
+EnvironmentFile=-/etc/exilecraft/channel
+ExecStart=/usr/bin/python3 -Bu /opt/exilecraft/manage.py run ${FEED}
+Restart=on-failure
+RestartSec=120
+KillMode=mixed
+TimeoutStopSec=6min
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/exilecraft
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target

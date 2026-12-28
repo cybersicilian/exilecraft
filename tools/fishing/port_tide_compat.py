@@ -53,11 +53,22 @@ def found_in(biomes):
     return edit
 
 
+def fathom_trench(data):
+    # The native Abyssal Chasm route remains; the exact Fathom biome is its second, deep-line route (#3686).
+    exact = {"type": "tide:exact_biome", "biomes": ["exile_wilderness:hadal_trench"]}
+    data["conditions"] = [c if c["type"] == "tide:fluid" else {"type": "tide:either", "a": c, "b": exact}
+                          for c in data["conditions"]]
+    data["conditions"].append({"type": "tide:either",
+                               "a": {"type": "tide:dimension", "dimensions": ["minecraft:overworld"]},
+                               "b": {"type": "tide:dimension", "dimensions": ["exile_wilderness:fathom"]}})
+
+
 def drop_bucket(data):
     data.pop("bucket", None)  # a bucket the pack has no item for (the item id would fail the whole file)
 
 
 EDITS = {
+    "alexscaves/fishing/fish/saltwater/tripodfish.json": fathom_trench,
     # Koi live in ponds and slow rivers: our streams and lakes lie in land biomes, so the warm and temperate regions too.
     "crittersandcompanions/fishing/fish/freshwater/koi_fish.json": found_in(FRESH),
     "crittersandcompanions/fishing/loot/clam_treasure.json": found_in(FRESH),

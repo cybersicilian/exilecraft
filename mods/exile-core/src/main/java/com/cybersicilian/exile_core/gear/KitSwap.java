@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.gear;
 
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.hints.GameplayDiscovery;
 import com.cybersicilian.exile_core.vanity.VanityContainer;
 import com.cybersicilian.exile_core.vanity.VanityItems;
 import java.util.List;
@@ -90,12 +91,14 @@ public final class KitSwap {
 
     /** Trades {@code player}'s kit with the one {@code stand} holds. */
     public static void swap(ServerPlayer player, ArmorStand stand) {
+        boolean swapped = false;
         for (EquipmentSlot slot : ARMOUR) {
             ItemStack mine = player.getItemBySlot(slot), its = stand.getItemBySlot(slot);
             if (mine.isEmpty() && its.isEmpty() || !its.isEmpty() && !its.canEquip(slot, player)) continue;
             if (!player.isCreative() && EnchantmentHelper.has(mine, EnchantmentEffectComponents.PREVENT_ARMOR_CHANGE)) continue;
             player.setItemSlot(slot, its);
             stand.setItemSlot(slot, mine);
+            swapped = true;
         }
         HolderLookup.Provider reg = player.registryAccess();
         CompoundTag kit = stand.getPersistentData().getCompound(KIT);
@@ -110,6 +113,7 @@ public final class KitSwap {
                     if (mine.isEmpty() && its.isEmpty() || !its.isEmpty() && !s.fits(player, kind, i, its)) continue;
                     s.set(player, kind, i, its);
                     held.set(i, mine);
+                    swapped = true;
                 }
                 acc.put(kind, write(held, reg));
             }
@@ -123,9 +127,11 @@ public final class KitSwap {
             if (mine.isEmpty() && its.isEmpty() || !its.isEmpty() && !vanity.canPlaceItem(i, its)) continue;
             vanity.setItem(i, its);
             looks.set(i, mine);
+            swapped = true;
         }
         kit.put(VANITY, write(looks, reg));
         stand.getPersistentData().put(KIT, kit);
+        if (swapped) GameplayDiscovery.LOADOUT.record(player);
     }
 
     /** Stacks from a list where each sits at its own index; a gap is an empty stack. */

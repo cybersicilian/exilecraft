@@ -1,0 +1,12 @@
+{
+  "values": [
+    "#minecraft:mushroom_grow_block",
+    "#minecraft:dirt",
+    "minecraft:mud",
+    "#exile_core:room/rotten",
+    {
+      "id": "farmersdelight:rich_soil",
+      "required": false
+    }
+  ]
+}

@@ -2128,10 +2128,17 @@
       "change": "cut"
     },
     {
+      "id": "exile_compat:blueprint_workbench",
+      "act": 6,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:workbench"
+    },
+    {
       "id": "exile_compat:multiblock_plan",
       "act": 1,
-      "change": "keep",
-      "station": "exile:workbench"
+      "change": "hide"
     },
     {
       "id": "exile_core:abattoir",
@@ -3710,6 +3717,46 @@
       "level": 1
     },
     {
+      "id": "exile_core:cured_door",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:cured_fence",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:cured_fence_gate",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:cured_log",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:cured_planks",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:cured_slab",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:cured_stairs",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:cured_trapdoor",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:curing_chamber",
       "act": 2,
       "change": "keep"
@@ -3917,6 +3964,14 @@
       "id": "exile_core:drip_line",
       "act": 3,
       "change": "keep"
+    },
+    {
+      "id": "exile_core:dry_leather",
+      "act": 0,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 1,
+      "station": "twilightforest:oak_drying_rack"
     },
     {
       "id": "exile_core:durian_barrel",
@@ -5888,6 +5943,12 @@
       "change": "keep"
     },
     {
+      "id": "exile_tinkers:black_gem_powder",
+      "act": 3,
+      "change": "keep",
+      "station": "create:millstone"
+    },
+    {
       "id": "exile_tinkers:bloomwrap_boots",
       "act": 1,
       "change": "keep",
@@ -5918,6 +5979,12 @@
       "skill": "tailoring",
       "level": 1,
       "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:blue_gem_powder",
+      "act": 3,
+      "change": "keep",
+      "station": "create:millstone"
     },
     {
       "id": "exile_tinkers:bogshade_boots",
@@ -6003,6 +6070,12 @@
       "skill": "smithing",
       "level": 1,
       "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:brown_gem_powder",
+      "act": 3,
+      "change": "keep",
+      "station": "create:millstone"
     },
     {
       "id": "exile_tinkers:burrowers_horn",
@@ -6163,6 +6236,12 @@
       "id": "exile_tinkers:crystal_keepers_staff",
       "act": 8,
       "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:cyan_gem_powder",
+      "act": 3,
+      "change": "keep",
+      "station": "create:millstone"
     },
     {
       "id": "exile_tinkers:damper_crossbow",
@@ -6996,6 +7075,18 @@
       "change": "keep"
     },
     {
+      "id": "exile_tinkers:gray_gem_powder",
+      "act": 3,
+      "change": "keep",
+      "station": "create:millstone"
+    },
+    {
+      "id": "exile_tinkers:green_gem_powder",
+      "act": 3,
+      "change": "keep",
+      "station": "create:millstone"
+    },
+    {
       "id": "exile_tinkers:guardians_lash",
       "act": 5,
       "change": "keep",
@@ -7310,12 +7401,30 @@
       "station": "exile_tinkers:assembly"
     },
     {
+      "id": "exile_tinkers:light_blue_gem_powder",
+      "act": 3,
+      "change": "keep",
+      "station": "create:millstone"
+    },
+    {
+      "id": "exile_tinkers:light_gray_gem_powder",
+      "act": 3,
+      "change": "keep",
+      "station": "create:millstone"
+    },
+    {
       "id": "exile_tinkers:lightning_rod_crossbow",
       "act": 10,
       "change": "keep",
       "skill": "smithing",
       "level": 1,
       "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:lime_gem_powder",
+      "act": 3,
+      "change": "keep",
+      "station": "create:millstone"
     },
     {
       "id": "exile_tinkers:look_template",
@@ -7387,6 +7496,12 @@
       "skill": "smithing",
       "level": 5,
       "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:magenta_gem_powder",
+      "act": 3,
+      "change": "keep",
+      "station": "create:millstone"
     },
     {
       "id": "exile_tinkers:mask_song_staff",
@@ -7717,6 +7832,12 @@
       "change": "keep"
     },
     {
+      "id": "exile_tinkers:orange_gem_powder",
+      "act": 3,
+      "change": "keep",
+      "station": "create:millstone"
+    },
+    {
       "id": "exile_tinkers:orrery_staff",
       "act": 5,
       "change": "keep"
@@ -7738,6 +7859,12 @@
       "skill": "smithing",
       "level": 1,
       "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:pink_gem_powder",
+      "act": 3,
+      "change": "keep",
+      "station": "create:millstone"
     },
     {
       "id": "exile_tinkers:piston_crossbow",
@@ -7793,6 +7920,12 @@
       "skill": "smithing",
       "level": 15,
       "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:purple_gem_powder",
+      "act": 3,
+      "change": "keep",
+      "station": "create:millstone"
     },
     {
       "id": "exile_tinkers:pyrometer_wand",
@@ -7869,6 +8002,12 @@
       "id": "exile_tinkers:rawhide_strip",
       "act": 0,
       "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:red_gem_powder",
+      "act": 3,
+      "change": "keep",
+      "station": "create:millstone"
     },
     {
       "id": "exile_tinkers:regolith_staff",
@@ -8600,6 +8739,12 @@
       "station": "exile_tinkers:assembly"
     },
     {
+      "id": "exile_tinkers:white_gem_powder",
+      "act": 3,
+      "change": "keep",
+      "station": "create:millstone"
+    },
+    {
       "id": "exile_tinkers:wing_membrane",
       "act": 8,
       "change": "keep"
@@ -8721,6 +8866,12 @@
       "id": "exile_tinkers:wyvern_undying_matrix",
       "act": 7,
       "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:yellow_gem_powder",
+      "act": 3,
+      "change": "keep",
+      "station": "create:millstone"
     },
     {
       "id": "exile_tinkers:yoke_mace",

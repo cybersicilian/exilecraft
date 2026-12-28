@@ -52,13 +52,13 @@ mkdir -p "$LEVEL/datapacks" logs config/e4mc
 rsync -a --delete "$ROOT/tools/diegetics/pack/" "$LEVEL/datapacks/diegetics/"
 
 set_key() { # file key value
-  touch "$1"; grep -v "^$2 *=" "$1" > "$1.new" || true; echo "$2=$3" >> "$1.new"; mv "$1.new" "$1"; }
+  touch "$1"; grep -v "^$2 *=" "$1" > "$1.new" || true; printf '%s=%s\n' "$2" "$3" >> "$1.new"; mv "$1.new" "$1"; }
 set_key server.properties server-port "$PORT"
 set_key server.properties level-name "$LEVEL"
 set_key server.properties allow-flight true        # gliders, jetpacks and contraptions
 set_key server.properties max-tick-time -1         # a busy Mac must not trip the watchdog
 set_key server.properties region-file-compression lz4  # chunks load and save faster than deflate (larger files)
-set_key server.properties motd "Exilecraft playtest $(git -C "$ROOT" rev-parse --short HEAD)"
+set_key server.properties motd "Exilecraft playtest $(git -C "$ROOT" rev-parse --short HEAD)\nHear ticking? Take notes."
 set_key config/e4mc/e4mc.toml hostEnabled false
 set_key config/e4mc/e4mc.toml dialtoneHostEnabled false
 if [ -n "${PLAY_OP:-}" ]; then

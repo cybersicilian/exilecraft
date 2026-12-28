@@ -43,7 +43,7 @@
       "frame": "goal",
       "icon": "createaddition:capacitor",
       "title": "First Spark",
-      "description": "Make a Capacitor (a copper sheet, a zinc sheet, paper and a redstone torch) and place an LV Wire Connector (a copper ingot and 4 terracotta, at the Workbench).",
+      "description": "Make a Capacitor (a copper sheet, a zinc sheet, paper and a signal torch) and place an LV Wire Connector (a copper ingot and 4 terracotta, at the Workbench).",
       "criteria": [
         {
           "kind": "have",
@@ -67,7 +67,7 @@
       "parent": "spark",
       "icon": "exile_core:red_wire",
       "title": "Energy Wires",
-      "description": "5 conduit binder, 2 copper wire, a dye and a lead plate make 8 energy wire. Each colour carries its own current. Binder is clay, gravel and sand, smelted.",
+      "description": "Collect 16 energy wires. Make two batches of eight. Each batch uses five conduit binder, two copper wires, a dye and a lead plate. Smelt a mixture of clay, gravel and sand to make binder.",
       "criteria": [
         {
           "kind": "have",
@@ -84,7 +84,7 @@
       "required": false,
       "icon": "createdieselgenerators:burner",
       "title": "Plant Oil Burner",
-      "description": "Press seeds in a basin for plant oil (100 mB a seed) and bucket it. Build a Burner at the Workbench: it runs on oil instead of coal.",
+      "description": "Place a Burner and fill a bucket with plant oil. Press ten seeds in a basin for 100 mB of oil each. Craft the Burner at the Workbench.",
       "criteria": [
         {
           "kind": "hint",
@@ -136,7 +136,7 @@
       "required": false,
       "icon": "computercraft:computer_normal",
       "title": "Computer",
-      "description": "At the Workbench, make a Computer (iron and tin sheets, glass panes, an electron tube, copper wire, redstone) and Monitors (iron sheets, glass panes, a tube). Place both.",
+      "description": "At the Workbench, make a Computer (iron and tin sheets, glass panes, an electron tube, copper wire, cinnabar) and Monitors (iron sheets, glass panes, a tube). Place both.",
       "criteria": [
         {
           "kind": "hint",
@@ -160,7 +160,7 @@
       "frame": "goal",
       "icon": "storagedrawers:oak_full_drawers_1",
       "title": "Drawers",
-      "description": "Planks, a chest and resonium (an amethyst shard will do) make a drawer. It shows what it holds and how many.",
+      "description": "Mill Starglass into resonium dust. Combine the dust with a chest and seven planks for a drawer. Keep more dust for the controller.",
       "criteria": [
         {
           "kind": "have",
@@ -176,7 +176,7 @@
       "frame": "goal",
       "icon": "storagedrawers:controller",
       "title": "Drawer Controller",
-      "description": "6 stone, 2 brass ingots, a drawer, a precision mechanism and 2 resonium, at the Workbench. Set it among your drawers: hand it items and it files them.",
+      "description": "Place a Drawer Controller beside your drawers to sort items into them. Craft it at the Workbench with six stone, two brass ingots, a drawer, a precision mechanism and two resonium dust.",
       "criteria": [
         {
           "kind": "hint",
@@ -189,10 +189,10 @@
     },
     "overhead": {
       "pillar": "power",
-      "parent": "wiring",
+      "parent": "magnet",
       "icon": "immersiveengineering:wirecoil_copper",
       "title": "Power Across the Yard",
-      "description": "An Alternator (neodymium magnets, copper spools, graphite) turned by your engine makes current. String LV wire coils on treated-wood posts to a machine in another building.",
+      "description": "Build an alternator with neodymium magnets, copper spools and graphite. Place it on a powered shaft. Set a treated post and run eight LV wire coils across the yard.",
       "criteria": [
         {
           "kind": "hint",
@@ -248,7 +248,7 @@
       "required": false,
       "icon": "createbigcannons:solid_shot",
       "title": "Cannon",
-      "description": "A Cannon Mount (cast iron sheets, shafts, cogwheels, gunpowder) at the Workbench, and Solid Shot (4 iron ingots, 2 iron nuggets, a wooden slab). Load it, sit at it and fire.",
+      "description": "Place a Cannon Mount. Craft Solid Shot from four iron ingots, two iron nuggets and a wooden slab. Load the cannon, sit in its seat and fire.",
       "criteria": [
         {
           "kind": "hint",
@@ -270,15 +270,15 @@
     },
     "magnet": {
       "pillar": "make",
-      "parent": "wheels",
+      "parent": "magnetic",
       "required": false,
       "icon": "alexscaves:scarlet_magnet",
       "title": "Magnets",
-      "description": "Bring raw neodymium up from the Magnetic Caves, make it into ingots with iron, and make a magnet at the Workbench. Red ones pull, blue ones push.",
+      "description": "Set a scarlet or azure neodymium ingot between two iron ingots vertically to make two alternator magnets. The large red and blue cave magnets also count.",
       "criteria": [
         {
           "kind": "have",
-          "match": "alexscaves:scarlet_magnet|alexscaves:azure_magnet",
+          "match": "alexscaves:scarlet_magnet|alexscaves:azure_magnet|tfmg:magnet",
           "say": "A magnet"
         }
       ]
@@ -305,7 +305,8 @@
       "required": false,
       "icon": "minecraft:wind_charge",
       "title": "Cumulonimbus",
-      "description": "It lives in the Cloudy Temple on high peaks. An Eye of Air (2 feathers, 2 silver ingots, an ender pearl) finds the way.",
+      "recipe_items": ["legendary_monsters:eye_of_air"],
+      "description": "Use an Eye of Air to find the Cloudy Temple on high peaks. In a 3×3 grid, center an ender pearl. Put a feather above and below it and a silver ingot on each side. Leave the corners empty.",
       "criteria": [
         {
           "kind": "kill",
@@ -378,7 +379,7 @@
       "required": false,
       "icon": "ars_nouveau:novice_spell_book",
       "title": "Novice Spell Book",
-      "description": "At the Arcana Bench (Arcana 15): a book, 2 source gems, leather, a gold ingot and common ink. A source gem is an amethyst shard left in a mana pool at 5,000 mana; an Endoflame burning fuel fills it via a spreader.",
+      "description": "Mill Starglass for resonium dust. Infuse each dust with 5,000 mana in a pool. Take two source gems, a book, leather, gold and common ink to the Arcana Bench.",
       "criteria": [
         {
           "kind": "have",
@@ -448,7 +449,7 @@
     },
     "magnetic": {
       "pillar": "explore",
-      "parent": "magnet",
+      "parent": "spark",
       "required": false,
       "icon": "alexscaves:scarlet_neodymium_ingot",
       "title": "Magnetic Caves",
@@ -502,21 +503,21 @@
     "mossback": {
       "pillar": "fight",
       "after": [
-        "splinter_core",
-        "spark",
-        "wiring",
-        "bronze",
-        "facade",
-        "computer",
-        "drawers",
-        "drawer_controller",
-        "magnet",
-        "overhead",
-        "wheels",
-        "machine_kitchen",
-        "novice",
-        "vault",
-        "monument"
+        "route_core",
+        "route_spark",
+        "route_wires",
+        "route_bronze",
+        "route_facade",
+        "route_computer",
+        "route_drawers",
+        "route_controller",
+        "route_magnet",
+        "route_overhead",
+        "route_wheels",
+        "route_kitchen",
+        "route_novice",
+        "route_vault",
+        "route_monument"
       ],
       "frame": "challenge",
       "exists": [
@@ -751,18 +752,1238 @@
         }
       ]
     },
+    "courier_disk": {
+      "pillar": "store",
+      "parent": "computer",
+      "after": [
+        "computer",
+        "root"
+      ],
+      "frame": "task",
+      "required": false,
+      "icon": "computercraft:disk_drive",
+      "title": "Sneakernet",
+      "description": "Fit a disk drive beside the computer. Make a floppy from paper, dye and cinnabar dust to carry a program to the next workshop.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "match": "computercraft:disk_drive",
+          "say": "Place a disk drive",
+          "trigger": "place"
+        },
+        {
+          "kind": "have",
+          "match": "computercraft:disk",
+          "say": "A floppy disk"
+        }
+      ]
+    },
+    "press_room": {
+      "pillar": "make",
+      "parent": "courier_disk",
+      "after": [
+        "courier_disk"
+      ],
+      "frame": "goal",
+      "required": false,
+      "icon": "computercraft:printer",
+      "title": "The First Edition",
+      "description": "Place a printer by the computer. Supply dye and paper, then print a page with the printer peripheral. Take the page from the output tray.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "match": "computercraft:printer",
+          "say": "Place a computer printer",
+          "trigger": "place"
+        },
+        {
+          "kind": "have",
+          "match": "computercraft:printed_page",
+          "say": "A printed page"
+        }
+      ]
+    },
+    "town_manual": {
+      "pillar": "settle",
+      "parent": "press_room",
+      "after": [
+        "press_room"
+      ],
+      "frame": "challenge",
+      "required": false,
+      "icon": "computercraft:printed_pages",
+      "title": "The Town Handbook",
+      "description": "Bind printed pages with string, then add leather for a book. Put a lectern in town so others can read the manual.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "computercraft:printed_pages",
+          "say": "Bind pages with string"
+        },
+        {
+          "kind": "have",
+          "match": "computercraft:printed_book",
+          "say": "A printed book"
+        },
+        {
+          "kind": "hint",
+          "match": "minecraft:lectern",
+          "say": "Place a lectern",
+          "trigger": "place"
+        }
+      ]
+    },
+    "factory_bell": {
+      "pillar": "build",
+      "parent": "computer",
+      "after": [
+        "computer",
+        "root"
+      ],
+      "frame": "goal",
+      "required": false,
+      "icon": "computercraft:speaker",
+      "title": "Shift Bell",
+      "description": "Install a speaker, a computer signal relay and networking cable. A program can sound the speaker when the relay reads a signal.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "match": "computercraft:speaker",
+          "say": "Place a speaker",
+          "trigger": "place"
+        },
+        {
+          "kind": "hint",
+          "match": "computercraft:redstone_relay",
+          "say": "Place a computer signal relay",
+          "trigger": "place"
+        },
+        {
+          "kind": "hint",
+          "match": "computercraft:cable",
+          "say": "Lay networking cable",
+          "trigger": "place"
+        }
+      ]
+    },
+    "dispatch": {
+      "pillar": "settle",
+      "parent": "factory_bell",
+      "after": [
+        "factory_bell",
+        "town_manual"
+      ],
+      "frame": "challenge",
+      "required": false,
+      "icon": "computercraft:wireless_modem_normal",
+      "title": "Field Dispatch",
+      "description": "Install a wireless modem for field reports. Take a pocket computer and add a digital adapter to read the factory from the computer network.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "match": "computercraft:wireless_modem_normal",
+          "say": "Place a wireless modem",
+          "trigger": "place"
+        },
+        {
+          "kind": "have",
+          "match": "computercraft:pocket_computer_normal",
+          "say": "A pocket computer"
+        },
+        {
+          "kind": "hint",
+          "match": "createaddition:digital_adapter",
+          "say": "Place a digital adapter",
+          "trigger": "place"
+        }
+      ]
+    },
+    "line_crew": {
+      "pillar": "power",
+      "parent": "overhead",
+      "after": [
+        "overhead",
+        "root"
+      ],
+      "frame": "task",
+      "required": false,
+      "icon": "immersiveengineering:connector_lv_relay",
+      "title": "Line Crew",
+      "description": "Fit an LV relay between buildings. Bring a voltmeter to check the run and a wirecutter to take down bad spans.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "match": "immersiveengineering:connector_lv_relay",
+          "say": "Fit an LV relay",
+          "trigger": "place"
+        },
+        {
+          "kind": "have",
+          "match": "immersiveengineering:voltmeter",
+          "say": "A voltmeter"
+        },
+        {
+          "kind": "have",
+          "match": "immersiveengineering:wirecutter",
+          "say": "Wirecutters"
+        }
+      ],
+      "exists": [
+        "createaddition:alternator"
+      ]
+    },
+    "pump_house": {
+      "pillar": "power",
+      "parent": "line_crew",
+      "after": [
+        "line_crew"
+      ],
+      "frame": "goal",
+      "required": false,
+      "icon": "createaddition:electric_pump",
+      "title": "Pump House",
+      "description": "Install an electric pump with a smart fluid pipe to filter its intake. Place a tank for the water.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "match": "createaddition:electric_pump",
+          "say": "Place an electric pump",
+          "trigger": "place"
+        },
+        {
+          "kind": "hint",
+          "match": "create:smart_fluid_pipe",
+          "say": "Fit a smart fluid pipe",
+          "trigger": "place"
+        },
+        {
+          "kind": "hint",
+          "match": "create:fluid_tank",
+          "say": "Place a fluid tank",
+          "trigger": "place"
+        }
+      ],
+      "exists": [
+        "createaddition:alternator",
+        "immersiveengineering:connector_lv_relay"
+      ]
+    },
+    "salt_works": {
+      "pillar": "make",
+      "parent": "pump_house",
+      "after": [
+        "pump_house",
+        "bronze"
+      ],
+      "frame": "challenge",
+      "required": false,
+      "icon": "exile_core:electrolysis_cell",
+      "title": "Salt and Current",
+      "description": "Put an electrolysis cell at the Chemist’s lab. Feed water and brine in separate runs under power, then collect the oxygen and chlorine buckets.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "match": "exile_core:electrolysis_cell",
+          "say": "Place an electrolysis cell",
+          "trigger": "place"
+        },
+        {
+          "kind": "have",
+          "match": "chemlib:oxygen_bucket",
+          "say": "Collect an oxygen bucket"
+        },
+        {
+          "kind": "have",
+          "match": "chemlib:chlorine_bucket",
+          "say": "Collect a chlorine bucket"
+        }
+      ],
+      "exists": [
+        "create:smart_fluid_pipe",
+        "createaddition:alternator",
+        "createaddition:electric_pump",
+        "immersiveengineering:connector_lv_relay"
+      ]
+    },
+    "wire_kiln": {
+      "pillar": "survive",
+      "parent": "line_crew",
+      "after": [
+        "line_crew"
+      ],
+      "frame": "goal",
+      "required": false,
+      "icon": "exile_core:electric_heater",
+      "title": "A Smokeless Kitchen",
+      "description": "Set an electric heater under a basin, then fit a mechanical mixer overhead. The heater draws power when a recipe calls for heat.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "match": "exile_core:electric_heater",
+          "say": "Place an electric heater",
+          "trigger": "place"
+        },
+        {
+          "kind": "hint",
+          "match": "create:basin",
+          "say": "Place a basin",
+          "trigger": "place"
+        },
+        {
+          "kind": "hint",
+          "match": "create:mechanical_mixer",
+          "say": "Place a mechanical mixer",
+          "trigger": "place"
+        }
+      ],
+      "exists": [
+        "createaddition:alternator",
+        "immersiveengineering:connector_lv_relay"
+      ]
+    },
+    "relay_oven": {
+      "pillar": "power",
+      "parent": "wire_kiln",
+      "after": [
+        "wire_kiln",
+        "machine_kitchen"
+      ],
+      "frame": "challenge",
+      "required": false,
+      "icon": "exile_core:timer_3s",
+      "title": "The Night Shift",
+      "description": "Place a three-second timer. Make blue signal wire and actuators for a timed gate at the kitchen, then set a breaker switch on the electrical supply.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "match": "exile_core:timer_3s",
+          "say": "Place a 3 second timer",
+          "trigger": "place"
+        },
+        {
+          "kind": "have",
+          "match": "exile_core:blue_signal_wire",
+          "say": "Blue signal wire"
+        },
+        {
+          "kind": "have",
+          "match": "exile_core:actuator",
+          "say": "An actuator"
+        },
+        {
+          "kind": "hint",
+          "match": "immersiveengineering:breaker_switch",
+          "say": "Place a breaker switch",
+          "trigger": "place"
+        }
+      ],
+      "exists": [
+        "create:basin",
+        "createaddition:alternator",
+        "immersiveengineering:connector_lv_relay"
+      ]
+    },
+    "drive_train": {
+      "pillar": "move",
+      "parent": "wheels",
+      "after": [
+        "wheels",
+        "root"
+      ],
+      "frame": "task",
+      "required": false,
+      "icon": "simulated:throttle_lever",
+      "title": "From the Driver’s Seat",
+      "description": "Fit a throttle lever and directional gearshift to the vehicle so the driver can change speed and direction.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "match": "simulated:throttle_lever",
+          "say": "Fit a throttle lever",
+          "trigger": "place"
+        },
+        {
+          "kind": "hint",
+          "match": "simulated:directional_gearshift",
+          "say": "Fit a directional gearshift",
+          "trigger": "place"
+        }
+      ]
+    },
+    "suspension": {
+      "pillar": "move",
+      "parent": "drive_train",
+      "after": [
+        "drive_train"
+      ],
+      "frame": "goal",
+      "required": false,
+      "icon": "simulated:swivel_bearing",
+      "title": "Rough Roads",
+      "description": "Mount a swivel bearing and a spring on the chassis. Add a torsion spring to resist twisting as the cart crosses uneven ground.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "match": "simulated:swivel_bearing",
+          "say": "Fit a swivel bearing",
+          "trigger": "place"
+        },
+        {
+          "kind": "hint",
+          "match": "simulated:spring",
+          "say": "Fit a spring",
+          "trigger": "place"
+        },
+        {
+          "kind": "hint",
+          "match": "simulated:torsion_spring",
+          "say": "Fit a torsion spring",
+          "trigger": "place"
+        }
+      ]
+    },
+    "tow_rig": {
+      "pillar": "move",
+      "parent": "suspension",
+      "after": [
+        "suspension"
+      ],
+      "frame": "challenge",
+      "required": false,
+      "icon": "simulated:rope_winch",
+      "title": "Roadside Rescue",
+      "description": "Fit a winch and rope connector for a recovery line. Carry a rope coupling for joining separate assemblies.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "match": "simulated:rope_winch",
+          "say": "Mount a rope winch",
+          "trigger": "place"
+        },
+        {
+          "kind": "hint",
+          "match": "simulated:rope_connector",
+          "say": "Fit a rope connector",
+          "trigger": "place"
+        },
+        {
+          "kind": "have",
+          "match": "simulated:rope_coupling",
+          "say": "A rope coupling"
+        }
+      ]
+    },
+    "road_survey": {
+      "pillar": "explore",
+      "parent": "drive_train",
+      "after": [
+        "drive_train"
+      ],
+      "frame": "goal",
+      "required": false,
+      "icon": "simulated:navigation_table",
+      "title": "Road Survey",
+      "description": "Place a navigation table for planning the route. Install altitude and velocity sensors to compare hills and level stretches.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "match": "simulated:navigation_table",
+          "say": "Place a navigation table",
+          "trigger": "place"
+        },
+        {
+          "kind": "hint",
+          "match": "simulated:altitude_sensor",
+          "say": "Place an altitude sensor",
+          "trigger": "place"
+        },
+        {
+          "kind": "hint",
+          "match": "simulated:velocity_sensor",
+          "say": "Place a velocity sensor",
+          "trigger": "place"
+        }
+      ]
+    },
+    "prop_trial": {
+      "pillar": "make",
+      "parent": "road_survey",
+      "after": [
+        "road_survey"
+      ],
+      "frame": "challenge",
+      "required": false,
+      "icon": "aeronautics:propeller_bearing",
+      "title": "Propeller Trials",
+      "description": "Set up a propeller bearing on a test stand. Fit a wooden propeller, prepare an andesite replacement and install an analog transmission to vary shaft speed.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "match": "aeronautics:propeller_bearing",
+          "say": "Mount a propeller bearing",
+          "trigger": "place"
+        },
+        {
+          "kind": "hint",
+          "match": "aeronautics:wooden_propeller",
+          "say": "Fit a wooden propeller",
+          "trigger": "place"
+        },
+        {
+          "kind": "have",
+          "match": "aeronautics:andesite_propeller",
+          "say": "An andesite propeller"
+        },
+        {
+          "kind": "hint",
+          "match": "simulated:analog_transmission",
+          "say": "Fit an analog transmission",
+          "trigger": "place"
+        }
+      ]
+    },
+    "opposite_poles": {
+      "pillar": "make",
+      "parent": "magnetic",
+      "after": [
+        "magnetic",
+        "root"
+      ],
+      "frame": "task",
+      "required": false,
+      "icon": "alexscaves:scarlet_magnet",
+      "title": "Opposite Poles",
+      "description": "Process both colours of neodymium with iron. Set a scarlet magnet and an azure magnet apart to compare their effects on loose iron.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "match": "alexscaves:scarlet_magnet",
+          "say": "Set a scarlet magnet",
+          "trigger": "place"
+        },
+        {
+          "kind": "hint",
+          "match": "alexscaves:azure_magnet",
+          "say": "Set an azure magnet",
+          "trigger": "place"
+        }
+      ]
+    },
+    "swarf_yard": {
+      "pillar": "make",
+      "parent": "opposite_poles",
+      "after": [
+        "opposite_poles"
+      ],
+      "frame": "goal",
+      "required": false,
+      "icon": "alexscaves:ferrouslime_ball",
+      "title": "Scrap Merchant",
+      "description": "Hunt a Ferrouslime. Mix a slime ball from it with gravel and raw iron to make metal swarf, then smelt the swarf for scrap.",
+      "criteria": [
+        {
+          "kind": "kill",
+          "match": "alexscaves:ferrouslime",
+          "say": "Defeat a Ferrouslime"
+        },
+        {
+          "kind": "have",
+          "match": "alexscaves:ferrouslime_ball",
+          "say": "A Ferrouslime ball"
+        },
+        {
+          "kind": "have",
+          "match": "alexscaves:metal_swarf",
+          "say": "Make metal swarf"
+        }
+      ]
+    },
+    "floating_track": {
+      "pillar": "move",
+      "parent": "swarf_yard",
+      "after": [
+        "swarf_yard"
+      ],
+      "frame": "challenge",
+      "required": false,
+      "icon": "alexscaves:magnetic_activator",
+      "title": "The Floating Line",
+      "description": "Make a magnetic activator with scrap and cinnabar. Lay four magnetic levitation rails and bring a minecart for the first run.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "match": "alexscaves:magnetic_activator",
+          "say": "Place a magnetic activator",
+          "trigger": "place"
+        },
+        {
+          "kind": "hint",
+          "match": "alexscaves:magnetic_levitation_rail",
+          "say": "Lay 4 levitation rails",
+          "trigger": "place",
+          "count": 4
+        },
+        {
+          "kind": "have",
+          "match": "minecraft:minecart",
+          "say": "A minecart"
+        }
+      ]
+    },
+    "notor_beacon": {
+      "pillar": "explore",
+      "parent": "magnetic",
+      "after": [
+        "magnetic",
+        "root"
+      ],
+      "frame": "goal",
+      "required": false,
+      "icon": "alexscaves:notor_gizmo",
+      "title": "Stolen Light",
+      "description": "Track a Notor through the Magnetic Caves. Recover its gizmo and combine it with iron to build a magnetic light for the passage.",
+      "criteria": [
+        {
+          "kind": "kill",
+          "match": "alexscaves:notor",
+          "say": "Defeat a Notor"
+        },
+        {
+          "kind": "have",
+          "match": "alexscaves:notor_gizmo",
+          "say": "Recover a Notor gizmo"
+        },
+        {
+          "kind": "hint",
+          "match": "alexscaves:magnetic_light",
+          "say": "Install a magnetic light",
+          "trigger": "place"
+        }
+      ]
+    },
+    "iron_hunt": {
+      "pillar": "fight",
+      "parent": "notor_beacon",
+      "after": [
+        "notor_beacon",
+        "floating_track"
+      ],
+      "frame": "challenge",
+      "required": false,
+      "icon": "alexscaves:heart_of_iron",
+      "title": "The Iron Hunt",
+      "description": "Find a Teletor, a Boundroid and a Magnetron in the Magnetic Caves. Bring down all three and recover the Magnetron’s Heart of Iron.",
+      "criteria": [
+        {
+          "kind": "kill",
+          "match": "alexscaves:teletor",
+          "say": "Defeat a Teletor"
+        },
+        {
+          "kind": "kill",
+          "match": "alexscaves:boundroid",
+          "say": "Defeat a Boundroid"
+        },
+        {
+          "kind": "kill",
+          "match": "alexscaves:magnetron",
+          "say": "Defeat a Magnetron"
+        },
+        {
+          "kind": "have",
+          "match": "alexscaves:heart_of_iron",
+          "say": "Recover a Heart of Iron"
+        }
+      ]
+    },
+    "ice_garden": {
+      "pillar": "explore",
+      "parent": "frozen_sea",
+      "after": [
+        "frozen_sea",
+        "root"
+      ],
+      "frame": "task",
+      "required": false,
+      "icon": "aquamirae:wisteria_niveis",
+      "title": "Above and Below",
+      "description": "Look for Wisteria Niveis growing on the Ice Maze. Dive beneath the ice to gather oxyhelium on the other side.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "aquamirae:wisteria_niveis",
+          "say": "Gather Wisteria Niveis"
+        },
+        {
+          "kind": "have",
+          "match": "aquamirae:oxyhelium",
+          "say": "Gather oxyhelium"
+        }
+      ]
+    },
+    "ice_shelter": {
+      "pillar": "build",
+      "parent": "ice_garden",
+      "after": [
+        "ice_garden"
+      ],
+      "frame": "goal",
+      "required": false,
+      "icon": "aquamirae:logbook",
+      "title": "Lamplight on the Ice",
+      "description": "Search a pirate ship or shelter for a logbook. Gather esca, take it back with oxyhelium and a stick, and set a luminescent lamp at your shelter.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "aquamirae:logbook",
+          "say": "Find a logbook"
+        },
+        {
+          "kind": "have",
+          "match": "aquamirae:esca",
+          "say": "Gather esca"
+        },
+        {
+          "kind": "hint",
+          "match": "aquamirae:luminescent_lamp",
+          "say": "Place a luminescent lamp",
+          "trigger": "place"
+        }
+      ]
+    },
+    "ice_supper": {
+      "pillar": "survive",
+      "parent": "ice_garden",
+      "after": [
+        "ice_garden"
+      ],
+      "frame": "goal",
+      "required": false,
+      "icon": "aquamirae:cooked_spinefish",
+      "title": "A Hot Supper",
+      "description": "Hunt Spinefish below the ice. Cook one for dinner and save another for sea stew with a fin and oxyhelium.",
+      "criteria": [
+        {
+          "kind": "kill",
+          "match": "aquamirae:spinefish",
+          "say": "Defeat a Spinefish"
+        },
+        {
+          "kind": "hint",
+          "match": "aquamirae:cooked_spinefish",
+          "say": "Eat a cooked Spinefish",
+          "trigger": "eat"
+        },
+        {
+          "kind": "have",
+          "match": "aquamirae:sea_stew",
+          "say": "Make sea stew"
+        }
+      ]
+    },
+    "ice_watch": {
+      "pillar": "fight",
+      "parent": "ice_shelter",
+      "after": [
+        "ice_shelter",
+        "ice_supper"
+      ],
+      "frame": "challenge",
+      "required": false,
+      "icon": "aquamirae:sharp_bones",
+      "title": "Watch on the Floes",
+      "description": "Patrol the ice for Scuttlers, the shallows for Shellbacks and the open water for a Maw. Bring back sharp bones from the hunt.",
+      "criteria": [
+        {
+          "kind": "kill",
+          "match": "aquamirae:scuttler",
+          "say": "Defeat a Scuttler"
+        },
+        {
+          "kind": "kill",
+          "match": "aquamirae:shellback",
+          "say": "Defeat a Shellback"
+        },
+        {
+          "kind": "kill",
+          "match": "aquamirae:maw",
+          "say": "Defeat a Maw"
+        },
+        {
+          "kind": "have",
+          "match": "aquamirae:sharp_bones",
+          "say": "Recover sharp bones"
+        }
+      ]
+    },
+    "bronze_gun": {
+      "pillar": "make",
+      "parent": "cannon",
+      "after": [
+        "cannon",
+        "root"
+      ],
+      "frame": "goal",
+      "required": false,
+      "icon": "createbigcannons:cannon_drill",
+      "title": "Bore and Breech",
+      "description": "Cast bronze cannon parts and set up a cannon drill. Finish a bronze barrel and a bronze chamber for the gun.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "match": "createbigcannons:cannon_drill",
+          "say": "Place a cannon drill",
+          "trigger": "place"
+        },
+        {
+          "kind": "have",
+          "match": "createbigcannons:bronze_cannon_barrel",
+          "say": "A bored bronze barrel"
+        },
+        {
+          "kind": "have",
+          "match": "createbigcannons:bronze_cannon_chamber",
+          "say": "A bored bronze chamber"
+        }
+      ]
+    },
+    "powder_room": {
+      "pillar": "store",
+      "parent": "bronze_gun",
+      "after": [
+        "bronze_gun"
+      ],
+      "frame": "goal",
+      "required": false,
+      "icon": "exile_core:munitions_rack",
+      "title": "Powder Room",
+      "description": "Set a munitions rack behind the gun. Prepare shot balls and a bag of grapeshot, then install a cannon loader at the breech.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "match": "exile_core:munitions_rack",
+          "say": "Set a munitions rack",
+          "trigger": "place"
+        },
+        {
+          "kind": "have",
+          "match": "createbigcannons:shot_balls",
+          "say": "Shot balls"
+        },
+        {
+          "kind": "have",
+          "match": "createbigcannons:bag_of_grapeshot",
+          "say": "A bag of grapeshot"
+        },
+        {
+          "kind": "hint",
+          "match": "createbigcannons:cannon_loader",
+          "say": "Fit a cannon loader",
+          "trigger": "place"
+        }
+      ]
+    },
+    "gun_watch": {
+      "pillar": "settle",
+      "parent": "powder_room",
+      "after": [
+        "powder_room"
+      ],
+      "frame": "challenge",
+      "required": false,
+      "icon": "exile_core:rumble_sac",
+      "title": "Guard the Wall",
+      "description": "Make a listening drum with a rumble sac from a cave or dripstone creeper. Place it near the foundations and install fire control by a cannon mount with ammunition nearby.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_core:rumble_sac",
+          "say": "A rumble sac"
+        },
+        {
+          "kind": "hint",
+          "match": "exile_core:listening_drum",
+          "say": "Place a listening drum",
+          "trigger": "place"
+        },
+        {
+          "kind": "hint",
+          "match": "exile_core:fire_control",
+          "say": "Install fire control",
+          "trigger": "place"
+        }
+      ],
+      "exists": [
+        "createbigcannons:shot_balls"
+      ]
+    },
+    "beam_guard": {
+      "pillar": "fight",
+      "parent": "cannon",
+      "after": [
+        "cannon",
+        "root",
+        "monument"
+      ],
+      "frame": "challenge",
+      "required": false,
+      "icon": "creategbd:guardian_beam_capacitor",
+      "title": "Guardian Battery",
+      "description": "Hunt ordinary guardians at an ocean monument for a beam capacitor. Build and install a basic laser turret to defend the shore.",
+      "criteria": [
+        {
+          "kind": "kill",
+          "match": "minecraft:guardian",
+          "say": "Defeat a guardian"
+        },
+        {
+          "kind": "have",
+          "match": "creategbd:guardian_beam_capacitor",
+          "say": "Recover a guardian beam capacitor"
+        },
+        {
+          "kind": "hint",
+          "match": "creategbd:basic_laser_turret",
+          "say": "Install a basic laser turret",
+          "trigger": "place"
+        }
+      ],
+      "exists": [
+        "createbigcannons:solid_shot"
+      ]
+    },
+    "mana_loom": {
+      "pillar": "magic",
+      "parent": "novice",
+      "after": [
+        "novice",
+        "root"
+      ],
+      "frame": "task",
+      "required": false,
+      "icon": "botania:mana_string",
+      "title": "The Mana Loom",
+      "description": "Drop string into a charged mana pool. Weave the resulting mana string into manaweave cloth at the bench.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "botania:mana_string",
+          "say": "Infuse string in a mana pool"
+        },
+        {
+          "kind": "have",
+          "match": "botania:manaweave_cloth",
+          "say": "Weave manaweave cloth"
+        }
+      ],
+      "exists": [
+        "ars_nouveau:novice_spell_book"
+      ]
+    },
+    "rain_garden": {
+      "pillar": "magic",
+      "parent": "mana_loom",
+      "after": [
+        "mana_loom"
+      ],
+      "frame": "goal",
+      "required": false,
+      "icon": "botania:teru_teru_bozu",
+      "title": "A Charm for Rain",
+      "description": "Make a Teru Teru Bozu from manaweave cloth and a sunflower. Set it by your garden and infuse grass in the pool for pasture seeds.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "match": "botania:teru_teru_bozu",
+          "say": "Set a Teru Teru Bozu",
+          "trigger": "place"
+        },
+        {
+          "kind": "have",
+          "match": "botania:pasture_seeds",
+          "say": "Infuse pasture seeds"
+        }
+      ],
+      "exists": [
+        "ars_nouveau:novice_spell_book"
+      ]
+    },
+    "petal_nursery": {
+      "pillar": "settle",
+      "parent": "rain_garden",
+      "after": [
+        "rain_garden"
+      ],
+      "frame": "challenge",
+      "required": false,
+      "icon": "botania:flower_pouch",
+      "title": "The Travelling Garden",
+      "description": "Make a flower pouch with wool and petals, then add mana powder for a petal pouch. Infuse a dead bush and a mushroom separately to take two habitats on the road.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "botania:flower_pouch",
+          "say": "A flower pouch"
+        },
+        {
+          "kind": "have",
+          "match": "botania:petal_pouch",
+          "say": "Upgrade to a petal pouch"
+        },
+        {
+          "kind": "have",
+          "match": "botania:boreal_seeds",
+          "say": "Infuse boreal seeds"
+        },
+        {
+          "kind": "have",
+          "match": "botania:infestation_spores",
+          "say": "Infuse infestation spores"
+        }
+      ],
+      "exists": [
+        "ars_nouveau:novice_spell_book"
+      ]
+    },
+    "mana_clock": {
+      "pillar": "power",
+      "parent": "novice",
+      "after": [
+        "novice",
+        "root"
+      ],
+      "frame": "goal",
+      "required": false,
+      "icon": "botania:mana_detector",
+      "title": "Reading the Pulse",
+      "description": "Put a Mana Detector across a burst’s path. Infuse dye for mana powder and use it on a signal torch recipe to make an Animated Torch for the signal.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "match": "botania:mana_detector",
+          "say": "Place a Mana Detector",
+          "trigger": "place"
+        },
+        {
+          "kind": "have",
+          "match": "botania:mana_powder",
+          "say": "Infuse mana powder"
+        },
+        {
+          "kind": "hint",
+          "match": "botania:animated_torch",
+          "say": "Place an Animated Torch",
+          "trigger": "place"
+        }
+      ],
+      "exists": [
+        "ars_nouveau:novice_spell_book"
+      ]
+    },
+    "burst_lab": {
+      "pillar": "build",
+      "parent": "mana_clock",
+      "after": [
+        "mana_clock"
+      ],
+      "frame": "challenge",
+      "required": false,
+      "icon": "botania:spreader_turntable",
+      "title": "Around the Corner",
+      "description": "Use a spreader turntable to redirect a burst. Fit managlass panes as a viewing window and place a Tiny Planet block to bend the path of bursts.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "match": "botania:spreader_turntable",
+          "say": "Place a spreader turntable",
+          "trigger": "place"
+        },
+        {
+          "kind": "hint",
+          "match": "botania:managlass_pane",
+          "say": "Fit a managlass pane",
+          "trigger": "place"
+        },
+        {
+          "kind": "hint",
+          "match": "botania:tiny_planet_block",
+          "say": "Place a Tiny Planet block",
+          "trigger": "place"
+        }
+      ],
+      "exists": [
+        "ars_nouveau:novice_spell_book"
+      ]
+    },
+    "parts_wall": {
+      "pillar": "store",
+      "parent": "drawer_controller",
+      "after": [
+        "drawer_controller",
+        "root"
+      ],
+      "frame": "task",
+      "required": false,
+      "icon": "storagedrawers:oak_full_drawers_2",
+      "title": "Every Part in Place",
+      "description": "Build an oak parts wall at the carpentry bench. Place a two-compartment drawer beside a four-compartment one and use oak trim to bridge the gap to the controller.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "match": "storagedrawers:oak_full_drawers_2",
+          "say": "Place a two slot oak drawer",
+          "trigger": "place"
+        },
+        {
+          "kind": "hint",
+          "match": "storagedrawers:oak_full_drawers_4",
+          "say": "Place a four slot oak drawer",
+          "trigger": "place"
+        },
+        {
+          "kind": "hint",
+          "match": "storagedrawers:oak_trim",
+          "say": "Place oak trim",
+          "trigger": "place"
+        }
+      ]
+    },
+    "receiving_dock": {
+      "pillar": "store",
+      "parent": "parts_wall",
+      "after": [
+        "parts_wall"
+      ],
+      "frame": "goal",
+      "required": false,
+      "icon": "storagedrawers:controller_io",
+      "title": "Receiving Dock",
+      "description": "Add a controller input below the parts wall. Fit a smart chute and a brass funnel to control what reaches the drawers.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "match": "storagedrawers:controller_io",
+          "say": "Place a controller IO",
+          "trigger": "place"
+        },
+        {
+          "kind": "hint",
+          "match": "create:smart_chute",
+          "say": "Install a smart chute",
+          "trigger": "place"
+        },
+        {
+          "kind": "hint",
+          "match": "create:brass_funnel",
+          "say": "Install a brass funnel",
+          "trigger": "place"
+        }
+      ]
+    },
+    "night_counter": {
+      "pillar": "store",
+      "parent": "receiving_dock",
+      "after": [
+        "receiving_dock"
+      ],
+      "frame": "challenge",
+      "required": false,
+      "icon": "storagedrawers:illumination_upgrade",
+      "title": "Counting by Lamplight",
+      "description": "Make an illumination upgrade for the drawers and a keyring for the keeper. Place a smart observer to signal when the next load arrives.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "storagedrawers:illumination_upgrade",
+          "say": "An illumination upgrade"
+        },
+        {
+          "kind": "have",
+          "match": "storagedrawers:keyring",
+          "say": "A drawer keyring"
+        },
+        {
+          "kind": "hint",
+          "match": "create:content_observer",
+          "say": "Fit a smart observer",
+          "trigger": "place"
+        }
+      ]
+    },
+    "mobile_store": {
+      "pillar": "move",
+      "parent": "vault",
+      "after": [
+        "vault",
+        "root"
+      ],
+      "frame": "goal",
+      "required": false,
+      "icon": "create:portable_storage_interface",
+      "title": "Moving Stock",
+      "description": "Set a portable storage interface on a moving contraption and a second at its stop. Add a brass tunnel to divide goods on the unloading belt.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "match": "create:portable_storage_interface",
+          "say": "Place 2 storage interfaces",
+          "trigger": "place",
+          "count": 2
+        },
+        {
+          "kind": "hint",
+          "match": "create:brass_tunnel",
+          "say": "Place a brass tunnel",
+          "trigger": "place"
+        }
+      ]
+    },
+    "field_service": {
+      "pillar": "survive",
+      "parent": "mobile_store",
+      "after": [
+        "mobile_store",
+        "receiving_dock"
+      ],
+      "frame": "challenge",
+      "required": false,
+      "icon": "create:mechanical_harvester",
+      "title": "From Field to Store",
+      "description": "Fit a mechanical harvester and plough to a field machine. Give the moving machine and the depot a portable energy interface each for charging at the stop.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "match": "create:mechanical_harvester",
+          "say": "Fit a mechanical harvester",
+          "trigger": "place"
+        },
+        {
+          "kind": "hint",
+          "match": "create:mechanical_plough",
+          "say": "Fit a mechanical plough",
+          "trigger": "place"
+        },
+        {
+          "kind": "hint",
+          "match": "createaddition:portable_energy_interface",
+          "say": "Fit 2 portable energy interfaces",
+          "trigger": "place",
+          "count": 2
+        }
+      ]
+    },
     "route_core": {
       "pillar": "fight",
       "required": true,
       "icon": "exile_frontier:splinter_core",
       "title": "The Splinter Core",
       "frame": "task",
-      "description": "Core step 1 of 24. Any one way does it: The Splinter Core (First Spark).",
+      "description": "The Splinter Matriarch drops it. Pick it up where she fell.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:first_spark/splinter_core",
-          "say": "Any way: The Splinter Core"
+          "say": "The Splinter Core"
         }
       ],
       "exists": [
@@ -775,12 +1996,12 @@
       "icon": "createaddition:capacitor",
       "title": "First spark",
       "frame": "task",
-      "description": "Core step 2 of 24. Any one way does it: First Spark (First Spark).",
+      "description": "Make a Capacitor (a copper sheet, a zinc sheet, paper and a signal torch) and place an LV Wire Connector (a copper ingot and 4 terracotta, at the Workbench).",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:first_spark/spark",
-          "say": "Any way: First Spark"
+          "say": "First Spark"
         }
       ],
       "after": [
@@ -794,12 +2015,12 @@
       "icon": "alloyed:bronze_ingot",
       "title": "Bronze",
       "frame": "task",
-      "description": "Core step 3 of 24. Any one way does it: Bronze (First Spark), Bronze (Smithing).",
+      "description": "Mine tin in stone between Y −16 and 80 and smelt it. Heat three copper ingots and one tin ingot in a mixer to produce four bronze ingots.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:first_spark/bronze|exile_core:smithing/bronze",
-          "say": "Any way: Bronze / Bronze"
+          "say": "Choose one: Bronze / Bronze"
         }
       ],
       "parent": "route_spark",
@@ -813,12 +2034,12 @@
       "icon": "exile_core:red_wire",
       "title": "Energy wires",
       "frame": "task",
-      "description": "Core step 4 of 24. Any one way does it: Energy Wires (First Spark).",
+      "description": "Collect 16 energy wires. Make two batches of eight. Each batch uses five conduit binder, two copper wires, a dye and a lead plate. Smelt a mixture of clay, gravel and sand to make binder.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:first_spark/wiring",
-          "say": "Any way: Energy Wires"
+          "say": "Energy Wires"
         }
       ],
       "parent": "route_spark",
@@ -826,22 +2047,55 @@
         "exile_frontier:tolling_ring/route_wire"
       ]
     },
+    "route_magnetic": {
+      "pillar": "explore",
+      "required": true,
+      "icon": "alexscaves:scarlet_neodymium_ingot",
+      "title": "The Magnetic Caves",
+      "frame": "task",
+      "description": "Go down into the Magnetic Caves, where loose iron floats and red and blue stone pull at each other.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:first_spark/magnetic",
+          "say": "Magnetic Caves"
+        }
+      ],
+      "parent": "route_spark"
+    },
+    "route_magnet": {
+      "pillar": "make",
+      "required": true,
+      "icon": "alexscaves:scarlet_magnet",
+      "title": "Magnets",
+      "frame": "task",
+      "description": "Set a scarlet or azure neodymium ingot between two iron ingots vertically to make two alternator magnets. The large red and blue cave magnets also count.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:first_spark/magnet",
+          "say": "Magnets"
+        }
+      ],
+      "parent": "route_magnetic"
+    },
     "route_overhead": {
       "pillar": "power",
       "required": true,
       "icon": "immersiveengineering:wirecoil_copper",
       "title": "Power across the yard",
       "frame": "challenge",
-      "description": "Core step 5 of 24. Any one way does it: Power Across the Yard (First Spark).",
+      "description": "Build an alternator with neodymium magnets, copper spools and graphite. Place it on a powered shaft. Set a treated post and run eight LV wire coils across the yard.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:first_spark/overhead",
-          "say": "Any way: Power Across the Yard"
+          "say": "Power Across the Yard"
         }
       ],
       "parent": "route_wires",
       "after": [
+        "route_magnet",
         "exile_frontier:shards_and_steam/route_steam"
       ]
     },
@@ -851,12 +2105,12 @@
       "icon": "createdieselgenerators:burner",
       "title": "Burn plant oil for power",
       "frame": "task",
-      "description": "Core step 6 of 24. Any one way does it: Plant Oil Burner (First Spark).",
+      "description": "Place a Burner and fill a bucket with plant oil. Press ten seeds in a basin for 100 mB of oil each. Craft the Burner at the Workbench.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:first_spark/diesel",
-          "say": "Any way: Plant Oil Burner"
+          "say": "Plant Oil Burner"
         }
       ],
       "parent": "route_wires"
@@ -867,12 +2121,12 @@
       "icon": "exile_core:conduit_facade",
       "title": "Conduit facade",
       "frame": "task",
-      "description": "Core step 7 of 24. Any one way does it: Conduit Facade (First Spark).",
+      "description": "8 conduit binder in a ring make a facade. It hides a wire run in the wall behind the look of a block.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:first_spark/facade",
-          "say": "Any way: Conduit Facade"
+          "say": "Conduit Facade"
         }
       ],
       "parent": "route_wires"
@@ -883,12 +2137,12 @@
       "icon": "storagedrawers:oak_full_drawers_1",
       "title": "Drawers",
       "frame": "task",
-      "description": "Core step 8 of 24. Any one way does it: Drawers (First Spark).",
+      "description": "Mill Starglass into resonium dust. Combine the dust with a chest and seven planks for a drawer. Keep more dust for the controller.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:first_spark/drawers",
-          "say": "Any way: Drawers"
+          "say": "Drawers"
         }
       ],
       "after": [
@@ -901,12 +2155,12 @@
       "icon": "storagedrawers:controller",
       "title": "Drawer controller",
       "frame": "task",
-      "description": "Core step 9 of 24. Any one way does it: Drawer Controller (First Spark).",
+      "description": "Place a Drawer Controller beside your drawers to sort items into them. Craft it at the Workbench with six stone, two brass ingots, a drawer, a precision mechanism and two resonium dust.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:first_spark/drawer_controller",
-          "say": "Any way: Drawer Controller"
+          "say": "Drawer Controller"
         }
       ],
       "parent": "route_drawers"
@@ -917,12 +2171,12 @@
       "icon": "create:item_vault",
       "title": "Item vault",
       "frame": "task",
-      "description": "Core step 10 of 24. Any one way does it: Item Vault (First Spark).",
+      "description": "An iron sheet, a barrel and an iron ingot make a vault. Vaults set side by side join into one store that a funnel or chute can fill.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:first_spark/vault",
-          "say": "Any way: Item Vault"
+          "say": "Item Vault"
         }
       ],
       "parent": "route_controller"
@@ -933,12 +2187,12 @@
       "icon": "computercraft:computer_normal",
       "title": "A computer",
       "frame": "task",
-      "description": "Core step 11 of 24. Any one way does it: Computer (First Spark).",
+      "description": "At the Workbench, make a Computer (iron and tin sheets, glass panes, an electron tube, copper wire, cinnabar) and Monitors (iron sheets, glass panes, a tube). Place both.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:first_spark/computer",
-          "say": "Any way: Computer"
+          "say": "Computer"
         }
       ],
       "parent": "route_spark"
@@ -947,14 +2201,14 @@
       "pillar": "make",
       "required": true,
       "icon": "exile_core:and_gate",
-      "title": "Logic: breakers and gates",
+      "title": "Wire logic gates or make a breaker switch",
       "frame": "task",
-      "description": "Core step 12 of 24. Any one way does it: Logic (Engineering), On a breaker (Engineering).",
+      "description": "Make a breaker switch to cut power without breaking the line. Learning to wire logic gates through engineering practice also counts.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_core:engineering/logic|exile_core:engineering/breaker",
-          "say": "Any way: Logic / On a breaker"
+          "say": "Choose one: Logic / On a breaker"
         }
       ],
       "parent": "route_computer"
@@ -965,12 +2219,12 @@
       "icon": "simulated:steering_wheel",
       "title": "On wheels",
       "frame": "task",
-      "description": "Core step 13 of 24. Any one way does it: On Wheels (First Spark).",
+      "description": "Build a contraption with a Physics Assembler and a Steering Wheel on it, and it comes loose from the ground and drives where you steer.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:first_spark/wheels",
-          "say": "Any way: On Wheels"
+          "say": "On Wheels"
         }
       ],
       "parent": "route_bronze",
@@ -978,50 +2232,18 @@
         "exile_frontier:shards_and_steam/route_battery"
       ]
     },
-    "route_magnet": {
-      "pillar": "make",
-      "required": true,
-      "icon": "alexscaves:scarlet_magnet",
-      "title": "Magnets",
-      "frame": "task",
-      "description": "Core step 14 of 24. Any one way does it: Magnets (First Spark).",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:first_spark/magnet",
-          "say": "Any way: Magnets"
-        }
-      ],
-      "parent": "route_wheels"
-    },
-    "route_magnetic": {
-      "pillar": "explore",
-      "required": true,
-      "icon": "alexscaves:scarlet_neodymium_ingot",
-      "title": "The Magnetic Caves",
-      "frame": "task",
-      "description": "Core step 15 of 24. Any one way does it: Magnetic Caves (First Spark).",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:first_spark/magnetic",
-          "say": "Any way: Magnetic Caves"
-        }
-      ],
-      "parent": "route_magnet"
-    },
     "route_cannon": {
       "pillar": "fight",
       "required": true,
       "icon": "createbigcannons:solid_shot",
       "title": "Fire a cannon",
       "frame": "task",
-      "description": "Core step 16 of 24. Any one way does it: Cannon (First Spark).",
+      "description": "Place a Cannon Mount. Craft Solid Shot from four iron ingots, two iron nuggets and a wooden slab. Load the cannon, sit in its seat and fire.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:first_spark/cannon",
-          "say": "Any way: Cannon"
+          "say": "Cannon"
         }
       ],
       "parent": "route_bronze"
@@ -1032,34 +2254,16 @@
       "icon": "create:spout",
       "title": "Machine kitchen",
       "frame": "task",
-      "description": "Core step 17 of 24. Any one way does it: Machine Kitchen (First Spark).",
+      "description": "Place a Spout. Mix 2 sugar and water in a heated mixer for caramel and spout it into a bucket, or mix fruit, milk and caramel into milk tea and spout it into a cup.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:first_spark/machine_kitchen",
-          "say": "Any way: Machine Kitchen"
+          "say": "Machine Kitchen"
         }
       ],
       "after": [
         "exile_frontier:shards_and_steam/route_feast"
-      ]
-    },
-    "route_novice": {
-      "pillar": "magic",
-      "required": true,
-      "icon": "ars_nouveau:novice_spell_book",
-      "title": "Novice spell book",
-      "frame": "task",
-      "description": "Core step 18 of 24. Any one way does it: Novice Spell Book (First Spark), Source (Glyphcraft).",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:first_spark/novice|exile_core:glyphcraft/source",
-          "say": "Any way: Novice Spell Book / Source"
-        }
-      ],
-      "after": [
-        "exile_frontier:shards_and_steam/route_tome"
       ]
     },
     "route_library": {
@@ -1068,15 +2272,17 @@
       "icon": "exile_core:arcana_bench",
       "title": "A library",
       "frame": "task",
-      "description": "Core step 19 of 24. Any one way does it: The library (The Library).",
+      "description": "Place an Arcana bench and eight bookshelves near it. Use the bench with lapis to enchant; more shelves, stronger enchantments.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_core:library/library",
-          "say": "Any way: The library"
+          "say": "The library"
         }
       ],
-      "parent": "route_novice"
+      "after": [
+        "exile_frontier:shards_and_steam/route_tome"
+      ]
     },
     "route_mana": {
       "pillar": "make",
@@ -1084,15 +2290,34 @@
       "icon": "botania:mana_pool",
       "title": "A mana pool",
       "frame": "task",
-      "description": "Core step 20 of 24. Any one way does it: A pool of light (Botany).",
+      "description": "Make a Mana Spreader and place a Mana Pool. The spreader carries mana from the flowers to the pool.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_core:botany/mana_pool",
-          "say": "Any way: A pool of light"
+          "say": "A pool of light"
         }
       ],
-      "parent": "route_novice"
+      "parent": "route_library"
+    },
+    "route_novice": {
+      "pillar": "magic",
+      "required": true,
+      "icon": "ars_nouveau:novice_spell_book",
+      "title": "Make a novice spell book or place a source jar",
+      "frame": "task",
+      "description": "Place a Source Jar to store Source, or infuse milled Starglass in a mana pool for source gems. Take two gems, a book, leather, gold and common ink to the Arcana Bench for a novice spell book.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:first_spark/novice|exile_core:glyphcraft/source",
+          "say": "Choose one: Novice Spell Book / Source"
+        }
+      ],
+      "parent": "route_mana",
+      "after": [
+        "exile_frontier:shards_and_steam/route_tome"
+      ]
     },
     "route_upgrade": {
       "pillar": "make",
@@ -1100,12 +2325,12 @@
       "icon": "exile_core:bronze_speed_upgrade",
       "title": "Bronze machine upgrade",
       "frame": "task",
-      "description": "Core step 21 of 24. Any one way does it: Bronze upgrades (Engineering).",
+      "description": "Make a bronze speed, capacity, efficiency, processing or yield upgrade at the workbench. Fit it against a machine to improve the job it does.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_core:engineering/bronze_upgrade",
-          "say": "Any way: Bronze upgrades"
+          "say": "Bronze upgrades"
         }
       ],
       "parent": "route_bronze"
@@ -1114,14 +2339,14 @@
       "pillar": "fight",
       "required": true,
       "icon": "minecraft:prismarine_shard",
-      "title": "An ocean feat",
+      "title": "Defeat an Elder Guardian or an Ice Maze creature",
       "frame": "challenge",
-      "description": "Core step 22 of 24. Any one way does it: The Monument (First Spark), The Ice Maze (First Spark).",
+      "description": "Hunt an Elder Guardian inside an ocean monument, or travel beyond the frozen ocean and kill a creature among the wrecks in the Ice Maze.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:first_spark/monument|exile_frontier:first_spark/frozen_sea",
-          "say": "Any way: The Monument / The Ice Maze"
+          "say": "Choose one: The Monument / The Ice Maze"
         }
       ],
       "parent": "route_cannon",
@@ -1135,12 +2360,12 @@
       "icon": "minecraft:mossy_cobblestone",
       "title": "Find the Mossback shrine",
       "frame": "task",
-      "description": "Core step 23 of 24. Any one way does it: The Sunken Shrine (First Spark).",
+      "description": "In the Verdigris Wilds, jungle 3,000-5,400 blocks out from the Foundry, a mossy shrine sinks into the ground. A great boulder lies curled on it.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:first_spark/shrine",
-          "say": "Any way: The Sunken Shrine"
+          "say": "The Sunken Shrine"
         }
       ],
       "parent": "route_magnetic"
@@ -1151,12 +2376,12 @@
       "icon": "exile_frontier:gearwork_heart",
       "title": "The Mossback Engine falls",
       "frame": "challenge",
-      "description": "Core step 24 of 24. Any one way does it: The Mossback Engine (First Spark).",
+      "description": "In the sunken shrine of the Verdigris Wilds, jungle 3,000-5,400 blocks out from the Foundry, fit 2 cogwheels, a shaft and a bronze ingot on the plinth, then turn the crank. The boulder uncurls.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:first_spark/mossback",
-          "say": "Any way: The Mossback Engine"
+          "say": "The Mossback Engine"
         }
       ],
       "exists": [
@@ -1165,6 +2390,96 @@
       "after": [
         "route_shrine",
         "route_monument"
+      ]
+    },
+    "frame_pulp_beater": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:bamboo",
+      "title": "Pulp Beater",
+      "description": "Hammer the frame shown in the plan. Beat bamboo into sheets for the first printer, even far from cane. Use 6 × Bamboo on the Pulp Beater to get 3 × Paper.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:worked_frame",
+          "match": "exile_core:pulp_beater",
+          "say": "Work the Pulp Beater"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:bronze_bricks",
+        "minecraft:oak_log",
+        "minecraft:bricks",
+        "minecraft:bamboo"
+      ]
+    },
+    "frame_glazing_lehr": {
+      "pillar": "build",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:glass_pane",
+      "title": "Glazing Lehr",
+      "description": "Hammer the frame shown in the plan. Recast spare window panes into whole blocks for greenhouse walls. Use 16 × Glass Pane on the Glazing Lehr to get 4 × Glass.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:worked_frame",
+          "match": "exile_core:glazing_lehr",
+          "say": "Work the Glazing Lehr"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:bronze_bricks",
+        "minecraft:glass",
+        "minecraft:bricks",
+        "minecraft:glass_pane"
+      ]
+    },
+    "frame_milking_parlour": {
+      "pillar": "survive",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:bucket",
+      "title": "Milking Parlour",
+      "description": "Pen dairy animals by the parlour. Leave empty containers in the rack for the kitchen’s milk supply. Assemble the plan and strike the frame with a hammer.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:formed",
+          "match": "exile_core:milking_parlour",
+          "say": "Form the Milking Parlour"
+        }
+      ],
+      "recipe_items": [
+        "minecraft:bucket"
+      ]
+    },
+    "frame_greenhouse": {
+      "pillar": "settle",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:glass",
+      "title": "Greenhouse",
+      "description": "Enclose the beds against frost and fill the cistern with plain water to irrigate dry farmland. Assemble the plan and strike the frame with a hammer.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:formed",
+          "match": "exile_core:greenhouse_*",
+          "say": "Form the Greenhouse"
+        }
+      ],
+      "recipe_items": [
+        "minecraft:glass"
       ]
     }
   }

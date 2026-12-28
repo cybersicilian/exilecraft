@@ -47,6 +47,8 @@ final class SlotDimmer {
         NeoForge.EVENT_BUS.addListener(SlotDimmer::onKey);
     }
 
+    static void disconnected() { FOUND.clear(); }
+
     /** The Catalogue's search as it stands. */
     private static Query query() {
         String now = CataloguePage.search().typed();

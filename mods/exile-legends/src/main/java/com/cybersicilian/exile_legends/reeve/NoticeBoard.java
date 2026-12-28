@@ -131,7 +131,8 @@ public final class NoticeBoard {
             all.addAll(GreatHunts.posters(level, player));   // one per monster, by act (#1472)
         }
         for (ErrandBoard.Posting p : ErrandBoard.postings(player, town)) all.add(errand(p));
-        for (BuildAsks.Posting p : BuildAsks.postings(player, town)) all.add(build(town, p));
+        List<BuildAsks.Posting> orders = BuildAsks.postings(player, town);
+        for (BuildAsks.Posting p : orders) all.add(build(town, p));
         for (Undertakings.Card c : Undertakings.cards(player, town.center)) {   // what the town has word of (#1660)
             all.add(new Poster(c.id(), Poster.Kind.TALE, c.title(), c.hook(), Component.empty(), hint(false, false), c.icon(),
                     ItemStack.EMPTY, "", 0, 0, 0, false, false));
@@ -141,7 +142,37 @@ public final class NoticeBoard {
         List<Poster> out = new ArrayList<>(all.stream().filter(Poster::taken).toList());
         all.removeIf(Poster::taken);
         out.addAll(Spread.of(all, Poster::kind, NoticePayloads.MOST, Math.max(0, NoticePayloads.MOST - out.size())));
+        // Crouching remains a free review on the rack and the wall.
+        for (BuildAsks.Posting p : orders) {
+            int n = p.smallerHandIn();
+            if (n == 0) continue;
+            for (int i = 0; i < out.size(); i++) {
+                if (!out.get(i).id().equals(p.id())) continue;
+                long pay = p.lot().payment(n);
+                Component what = p.icon().getHoverName();
+                insertOption(out, i, new Poster(p.smallerId(), Poster.Kind.BUILD,
+                        Component.translatable("exile_legends.poster.half", what),
+                        Component.translatable("exile_legends.poster.keep", town.settlement.name, n, what, p.onHand() - n),
+                        Component.empty(), Component.translatable("exile_legends.poster.hint.sell_load", n, Coins.format(pay)),
+                        p.icon(), ItemStack.EMPTY, "", n, pay, 0, false, true));
+                break;
+            }
+        }
         return out;
+    }
+
+    /** Keep the full price, every claimed job and the other original orders.
+     * Give up the last optional notice if the board is already full. */
+    static void insertOption(List<Poster> visible, int order, Poster option) {
+        if (visible.size() > NoticePayloads.MOST) return;
+        if (visible.size() == NoticePayloads.MOST) {
+            int drop = visible.size() - 1;
+            while (drop >= 0 && (visible.get(drop).taken() || visible.get(drop).kind() == Poster.Kind.BUILD)) drop--;
+            if (drop < 0) return;
+            visible.remove(drop);
+            if (drop < order) order--;
+        }
+        visible.add(order + 1, option);
     }
 
     /** Relief, then the reeve's asks while the town has one: what it is short of, how many, and by when. */

@@ -130,7 +130,7 @@
       "frame": "goal",
       "icon": "ae2:fluix_crystal",
       "title": "Fluix",
-      "description": "Charge certus under a spout of Liquid Resonance, then drop it in water with redstone and nether quartz. It turns to fluix, the network's crystal.",
+      "description": "Charge certus under a spout of Liquid Resonance, then drop it in water with cinnabar dust and nether quartz. It turns to fluix, the network's crystal.",
       "criteria": [
         {
           "kind": "have",
@@ -442,7 +442,7 @@
       "frame": "task",
       "icon": "ae2:inscriber",
       "title": "Pressed Circuits",
-      "description": "Every processor is stamped. An inscriber (steel and nickel on a mechanical press) presses silicon, gold and certus between the presses found in a fallen star.",
+      "description": "Place an Inscriber. Make it with steel and nickel on a Mechanical Press. Find the inscriber presses inside a fallen meteorite.",
       "criteria": [
         {
           "kind": "hint",
@@ -459,7 +459,7 @@
       "frame": "task",
       "icon": "ae2:drive",
       "title": "Goods in Cells",
-      "description": "A network keeps its goods in cells. An ME drive holds 10 storage cells; a 1k cell holds only things that can't be placed, so blocks still go to drawers and vaults.",
+      "description": "Place an ME Drive and get a 1k storage cell. Each drive holds up to ten cells.",
       "criteria": [
         {
           "kind": "hint",
@@ -506,7 +506,7 @@
       "frame": "task",
       "icon": "ae2:crafting_terminal",
       "title": "Your Grid at a Distance",
-      "description": "A crafting terminal is your own crafting grid at a distance: it draws on the network's cells and makes only what your own hands could make.",
+      "description": "Place a Crafting Terminal on your network. Use its grid to craft with materials stored in the network’s cells.",
       "criteria": [
         {
           "kind": "hint",
@@ -539,7 +539,7 @@
       "frame": "task",
       "icon": "ae2:level_emitter",
       "title": "Only When Low",
-      "description": "A level emitter gives redstone when the network holds more or less of a thing than you set: the machine runs only while the stock is low.",
+      "description": "Set a level emitter to send a signal above or below a stock limit. For example, start a machine when supplies run low.",
       "criteria": [
         {
           "kind": "have",
@@ -621,7 +621,7 @@
       "frame": "task",
       "icon": "oritech:pump_block",
       "title": "Water That Never Runs Out",
-      "description": "Every pond drains in the end. A pump lowered into a body of water draws from it without emptying it: the first water that never runs out.",
+      "description": "Place a pump in a body of water. It draws water without draining the source.",
       "criteria": [
         {
           "kind": "hint",
@@ -638,7 +638,7 @@
       "frame": "task",
       "icon": "oritech:laser_mirror",
       "title": "Round the Corner, by Light",
-      "description": "A beam runs straight. A laser mirror (silver plates, clear glass, steel) sends it out of the face it points, on to the next block in the way.",
+      "description": "Place a Laser Mirror. Craft it from silver plates, clear glass and steel. Point its output face where you want the beam to go.",
       "criteria": [
         {
           "kind": "hint",
@@ -703,12 +703,12 @@
       "icon": "deeperdarker:heart_of_the_deep",
       "title": "The Heart of the Deep",
       "frame": "task",
-      "description": "Core step 1 of 25. Any one way does it: The Heart of the Deep (The Wither).",
+      "description": "The Warden drops the Heart of the Deep. Pick it up where it fell.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:wither/heart_of_the_deep",
-          "say": "Any way: The Heart of the Deep"
+          "say": "The Heart of the Deep"
         }
       ]
     },
@@ -718,12 +718,12 @@
       "icon": "deeperdarker:heart_of_the_deep",
       "title": "The Otherside",
       "frame": "task",
-      "description": "Core step 2 of 25. Any one way does it: The Otherside (The Wither).",
+      "description": "Set the Heart of the Deep in the frame at the centre of an ancient city to open the Otherside. Go through.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:wither/otherside",
-          "say": "Any way: The Otherside"
+          "say": "The Otherside"
         }
       ],
       "parent": "route_heart"
@@ -734,12 +734,12 @@
       "icon": "deeperdarker:bloom_berries",
       "title": "Forage the Otherside",
       "frame": "task",
-      "description": "Core step 3 of 25. Any one way does it: Bloom berries (Foraging).",
+      "description": "Collect bloom berries in the Otherside. Look for berries hanging from sculk.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_core:foraging/otherside",
-          "say": "Any way: Bloom berries"
+          "say": "Bloom berries"
         }
       ],
       "parent": "route_otherside"
@@ -750,12 +750,12 @@
       "icon": "ae2:certus_quartz_crystal",
       "title": "Certus",
       "frame": "task",
-      "description": "Core step 4 of 25. Any one way does it: Certus (The Wither).",
+      "description": "Certus quartz grows in a pool of Liquid Resonance, like frost on glass. Grow a crystal.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:wither/certus",
-          "say": "Any way: Certus"
+          "say": "Certus"
         }
       ],
       "parent": "route_otherside"
@@ -766,12 +766,12 @@
       "icon": "ae2:fluix_crystal",
       "title": "Fluix",
       "frame": "task",
-      "description": "Core step 5 of 25. Any one way does it: Fluix (The Wither).",
+      "description": "Charge certus under a spout of Liquid Resonance, then drop it in water with cinnabar dust and nether quartz. It turns to fluix, the network's crystal.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:wither/fluix",
-          "say": "Any way: Fluix"
+          "say": "Fluix"
         }
       ],
       "parent": "route_certus"
@@ -782,12 +782,12 @@
       "icon": "oritech:powered_furnace_block",
       "title": "Current",
       "frame": "task",
-      "description": "Core step 6 of 25. Any one way does it: Current (The Wither).",
+      "description": "Place an electric machine that runs off a wire: a powered furnace, pulverizer, centrifuge, assembler or foundry.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:wither/current",
-          "say": "Any way: Current"
+          "say": "Current"
         }
       ],
       "after": [
@@ -800,12 +800,12 @@
       "icon": "oritech:raw_nickel",
       "title": "Nickel",
       "frame": "task",
-      "description": "Core step 7 of 25. Any one way does it: Nickel and certus (Mining).",
+      "description": "Nickel ore and certus quartz: the ores the machines of Act 7 are built from.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_core:mining/nickel",
-          "say": "Any way: Nickel and certus"
+          "say": "Nickel and certus"
         }
       ],
       "parent": "route_current"
@@ -816,12 +816,12 @@
       "icon": "oritech:refinery_block",
       "title": "Crude oil and a refinery",
       "frame": "task",
-      "description": "Core step 8 of 25. Any one way does it: Crude (The Wither).",
+      "description": "Crude oil wells up from the ground in places. Bucket some and place a Refinery to split it into fuels.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:wither/refinery",
-          "say": "Any way: Crude"
+          "say": "Crude"
         }
       ],
       "parent": "route_current"
@@ -832,12 +832,12 @@
       "icon": "createdieselgenerators:diesel_engine",
       "title": "Combustion",
       "frame": "task",
-      "description": "Core step 9 of 25. Any one way does it: Combustion (The Wither).",
+      "description": "Place a Diesel Engine and run it on the oil's light fuel. A large engine, built longer cylinder by cylinder, turns a shaft hardest.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:wither/diesel_engine",
-          "say": "Any way: Combustion"
+          "say": "Combustion"
         }
       ],
       "parent": "route_oil"
@@ -848,12 +848,12 @@
       "icon": "createdieselgenerators:asphalt_block",
       "title": "A paved road",
       "frame": "task",
-      "description": "Core step 10 of 25. Any one way does it: A paved road (The Wither).",
+      "description": "Bind gravel with the heavy end of the oil into asphalt. Gather 8 blocks: a road of it doesn't rut.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:wither/asphalt",
-          "say": "Any way: A paved road"
+          "say": "A paved road"
         }
       ],
       "parent": "route_oil"
@@ -864,12 +864,12 @@
       "icon": "pantographsandwires:pantograph",
       "title": "Under the wire",
       "frame": "task",
-      "description": "Core step 11 of 25. Any one way does it: Under the wire (The Wither).",
+      "description": "String overhead wire above the track with wire coils and put a Pantograph on the train's roof. It draws power as it runs.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:wither/catenary",
-          "say": "Any way: Under the wire"
+          "say": "Under the wire"
         }
       ],
       "parent": "route_current"
@@ -880,12 +880,12 @@
       "icon": "oritech:laser_arm_block",
       "title": "Power as light",
       "frame": "task",
-      "description": "Core step 12 of 25. Any one way does it: Power as light (The Wither).",
+      "description": "Place a Laser Arm. It carries power as a beam across open air, where no wire runs.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:wither/laser",
-          "say": "Any way: Power as light"
+          "say": "Power as light"
         }
       ],
       "parent": "route_current"
@@ -896,12 +896,12 @@
       "icon": "ae2:silicon",
       "title": "Silicon",
       "frame": "task",
-      "description": "Core step 13 of 25. Any one way does it: Silicon (The Wither).",
+      "description": "Reduce quartz, carbon and sand in a furnace to silicon, the wafer processors are printed on.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:wither/silicon",
-          "say": "Any way: Silicon"
+          "say": "Silicon"
         }
       ],
       "parent": "route_current"
@@ -912,12 +912,12 @@
       "icon": "ae2:inscriber",
       "title": "Seal a clean room",
       "frame": "task",
-      "description": "Core step 14 of 25. Any one way does it: A Clean Room (The Wither).",
+      "description": "Seal a room with few doors, filter its air, and line it with plastic, concrete, glass or sheet metal. The scan names it a clean room.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:wither/clean_room",
-          "say": "Any way: A Clean Room"
+          "say": "A Clean Room"
         }
       ],
       "parent": "route_silicon"
@@ -928,12 +928,12 @@
       "icon": "ae2:logic_processor",
       "title": "Printed in a clean room",
       "frame": "challenge",
-      "description": "Core step 15 of 25. Any one way does it: Printed in a clean room (The Wither).",
+      "description": "Press circuits onto silicon in an Inscriber inside a sealed, filtered clean room for a logic, calculation or engineering processor.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:wither/processor",
-          "say": "Any way: Printed in a clean room"
+          "say": "Printed in a clean room"
         }
       ],
       "parent": "route_cleanroom",
@@ -947,12 +947,12 @@
       "icon": "create_mechanical_extruder:mechanical_extruder",
       "title": "Stone without end",
       "frame": "task",
-      "description": "Core step 16 of 25. Any one way does it: Stone without end (The Wither).",
+      "description": "Place a Mechanical Extruder where lava and water meet. It pushes out stone without end, a quarry that never empties.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:wither/extruder",
-          "say": "Any way: Stone without end"
+          "say": "Stone without end"
         }
       ],
       "parent": "route_processor"
@@ -963,12 +963,12 @@
       "icon": "tconstruct:sledge_hammer",
       "title": "Trip hammer",
       "frame": "task",
-      "description": "Core step 17 of 25. Any one way does it: The trip hammer (Smithing).",
+      "description": "Reach Smithing level 70. Form a Trip-Hammer Forge beside the anvil. Connect a rotating shaft to power the hammer. Forging parts and casting metal train Smithing.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_core:smithing/trip_hammer",
-          "say": "Any way: The trip hammer"
+          "say": "The trip hammer"
         }
       ],
       "after": [
@@ -981,12 +981,12 @@
       "icon": "exile_core:grand_assembly_table",
       "title": "Grand assembly",
       "frame": "task",
-      "description": "Core step 18 of 25. Any one way does it: The grand assembly (Engineering).",
+      "description": "Reach Engineering level 70. Build and repair machines to train Engineering. Assemble the Grand Assembly Table with its press and arm, then use a hammer to form it.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_core:engineering/grand_assembly",
-          "say": "Any way: The grand assembly"
+          "say": "The grand assembly"
         }
       ],
       "parent": "route_processor",
@@ -1000,12 +1000,12 @@
       "icon": "irons_spellbooks:legendary_ink",
       "title": "Legendary ink",
       "frame": "task",
-      "description": "Core step 19 of 25. Any one way does it: Legendary ink (The Wither), Legendary ink (Spellcraft).",
+      "description": "Feed a blaze cake to the burner under a mixer. While the flame is blue, mix epic ink with certus to make legendary ink for your next spell book.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:wither/legendary_ink|exile_core:spellcraft/legendary_ink",
-          "say": "Any way: Legendary ink / Legendary ink"
+          "say": "Choose one: Legendary ink / Legendary i…"
         }
       ],
       "after": [
@@ -1018,12 +1018,12 @@
       "icon": "exile_core:rough_opal",
       "title": "Opal",
       "frame": "task",
-      "description": "Core step 20 of 25. Any one way does it: Opal (Gemcutting).",
+      "description": "Break the heart of a petrified trunk in the Stonewood Barrens with a pick: one in seven holds rough opal.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_core:gemcutting/opal",
-          "say": "Any way: Opal"
+          "say": "Opal"
         }
       ],
       "after": [
@@ -1036,12 +1036,12 @@
       "icon": "minecraft:iron_bars",
       "title": "The Lost Castle",
       "frame": "task",
-      "description": "Core step 21 of 25. Any one way does it: The Lost Castle (The Wither).",
+      "description": "Far past the settled lands stands the Lost Castle, its keep shut. Find it.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:wither/lost_castle",
-          "say": "Any way: The Lost Castle"
+          "say": "The Lost Castle"
         }
       ],
       "after": [
@@ -1054,12 +1054,12 @@
       "icon": "aether:hellfire_stone",
       "title": "The Sun Spirit",
       "frame": "challenge",
-      "description": "Core step 22 of 25. Any one way does it: The Sun Spirit (The Wither).",
+      "description": "The Sun Spirit keeps the gold dungeon at the top of the Aether. Kill it.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:wither/sun_spirit",
-          "say": "Any way: The Sun Spirit"
+          "say": "The Sun Spirit"
         }
       ],
       "parent": "route_castle"
@@ -1070,12 +1070,12 @@
       "icon": "minecraft:nether_bricks",
       "title": "Find the Tithe Court",
       "frame": "task",
-      "description": "Core step 23 of 25. Any one way does it: The Tithe Court (The Wither).",
+      "description": "Some Nether fortresses carry a round court on a bridge junction, floored in tithe brick, with a steel-rimmed dais at its centre. The Wither can be called nowhere else.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:wither/tithe_court",
-          "say": "Any way: The Tithe Court"
+          "say": "The Tithe Court"
         }
       ],
       "parent": "route_otherside"
@@ -1086,12 +1086,12 @@
       "icon": "minecraft:wither_skeleton_skull",
       "title": "Three skulls",
       "frame": "task",
-      "description": "Core step 24 of 25. Any one way does it: Three Skulls (The Wither).",
+      "description": "Wither skeletons in Nether fortresses sometimes drop their skulls. Gather 3 skulls and 4 soul sand.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:wither/three_skulls",
-          "say": "Any way: Three Skulls"
+          "say": "Three Skulls"
         }
       ],
       "parent": "route_court"
@@ -1102,15 +1102,147 @@
       "icon": "minecraft:wither_skeleton_skull",
       "title": "The Wither falls",
       "frame": "challenge",
-      "description": "Core step 25 of 25. Any one way does it: The Wither (The Wither).",
+      "description": "On the Tithe Court's dais, set 4 soul sand in a T and the 3 skulls on top to call the Wither. It can't be fought from outside the court. Kill it.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:wither/wither_falls",
-          "say": "Any way: The Wither"
+          "say": "The Wither"
         }
       ],
       "parent": "route_skulls"
+    },
+    "frame_relay_stripper": {
+      "pillar": "power",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:timer_1s",
+      "title": "Relay Stripper",
+      "description": "Hammer the frame shown in the plan. Recover dust for Fluix crystals from spare timers. Use 2 × 1 Second Timer on the Relay Stripper to get 3 × Cinnabar Dust.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:worked_frame",
+          "match": "exile_core:relay_stripper",
+          "say": "Work the Relay Stripper"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:lead_glass",
+        "minecraft:copper_block",
+        "exile_core:steel_bricks",
+        "exile_core:timer_1s"
+      ]
+    },
+    "frame_soul_condenser": {
+      "pillar": "fight",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:ghast_tear",
+      "title": "Soul Condenser",
+      "description": "Hammer the frame shown in the plan. Draw a healing reserve just before you summon the Wither. Use 1 × Ghast Tear on the Soul Condenser to gain Regeneration for 45 s.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:worked_frame",
+          "match": "exile_core:soul_condenser",
+          "say": "Work the Soul Condenser"
+        }
+      ],
+      "recipe_items": [
+        "minecraft:soul_sand",
+        "exile_core:lead_glass",
+        "minecraft:polished_blackstone",
+        "minecraft:ghast_tear"
+      ]
+    },
+    "frame_deep_bore": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "create:mechanical_drill",
+      "title": "Deep Bore",
+      "description": "Fit a lens to select the resource before powering the drill head. Keep the outlet clear for spoil. Assemble the plan and strike the frame with a hammer.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:formed",
+          "match": "exile_core:deep_bore",
+          "say": "Form the Deep Bore"
+        }
+      ],
+      "recipe_items": [
+        "create:mechanical_drill"
+      ]
+    },
+    "frame_observatory": {
+      "pillar": "magic",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:spyglass",
+      "title": "Observatory",
+      "description": "Give the telescope open sky. Read the moon phase on the dial before attempting a night working. Assemble the plan and strike the frame with a hammer.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:formed",
+          "match": "exile_core:observatory",
+          "say": "Form the Observatory"
+        }
+      ],
+      "recipe_items": [
+        "minecraft:spyglass"
+      ]
+    },
+    "frame_latex_works": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:cauldron",
+      "title": "Latex Works",
+      "description": "Cure plantation latex into plastic to supply electronics when the refinery is busy. Assemble the plan and strike the frame with a hammer.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:formed",
+          "match": "exile_core:latex_works",
+          "say": "Form the Latex Works"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:cauldron"
+      ]
+    },
+    "frame_grand_assembly": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "create:mechanical_press",
+      "title": "Grand Assembly Table",
+      "description": "Mount the press and deployer above the table ends. Keep the centre open to load the assembly grid. Assemble the plan and strike the frame with a hammer.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:formed",
+          "match": "exile_core:grand_assembly",
+          "say": "Form the Grand Assembly Table"
+        }
+      ],
+      "recipe_items": [
+        "create:mechanical_press"
+      ]
     }
   }
 }

@@ -1,0 +1,6 @@
+{
+  "_comment": "Replace the broad material lookup with two disjoint recipes. Dry Leather still belongs to #c:leathers for general crafting.",
+  "remove": [
+    "tconstruct:tools/materials/leather"
+  ]
+}

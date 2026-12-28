@@ -1,7 +1,7 @@
 {
   "ars_nouveau": {
     "ars_nouveau.augment_desc.glyph_redstone_signal_glyph_sensitive": "Sets the target block as a power source, powering itself and its neighbors.",
-    "ars_nouveau.glyph_desc.glyph_redstone_signal": "Places a temporary block of redstone with configurable power and duration. Augment with Sensitive to set the target block as a power source for itself and surrounding blocks. Dampen and Amplify will adjust the power from the base value of 10.",
+    "ars_nouveau.glyph_desc.glyph_redstone_signal": "Places a temporary cinnabar block with configurable power and duration. Augment with Sensitive to set the target block as a power source for itself and surrounding blocks. Dampen and Amplify will adjust the power from the base value of 10.",
     "ars_nouveau.glyph_name.glyph_redstone_signal": "Power Source",
     "ars_nouveau.page1.basic_spell_turret": "Turrets can be used to cast spells when powered, functioning like a dispenser. Turrets will accept spells that use Touch and Projectile. Spells may be set using an inscribed piece of Spell Parchment. To cast spells, turrets will draw Resonance from linked or nearby Resonance Jars. Turrets may use Item Pickup and Place Block as long as an inventory is placed adjacent to this block.",
     "ars_nouveau.page3.wixie_charm": "The Wixie will select the recipe for crafting based on the inventories nearby, you need not specify the exact materials for the recipe. For example, if you want to craft Sticks, the Wixie will mix and match planks from nearby chests in order to fulfill the recipe. Each craft requires a small amount of Resonance and will be drained from nearby Resonance Jars. Powering the cauldron will stop crafting."
@@ -11,7 +11,7 @@
     "botania.page.incense5": "For incense lovers who're also automation junkies, the $(item)Incense Plate$(0) can receive items through $(item)Hoppers$(0) or other inputs. It'll output a $(item)Comparator$(0) power level of 1 when it has a stick and 2 when it's burning it, and if a $(thing)Resonance Burst$(0) with a $(l:Resonance/lens)$(item)Kindle Lens$(0)$(/l) hits a plate with an unlit stick, it'll light it.",
     "botania.page.manaDetector0": "The $(item)Resonance Detector$(0) detects when a $(thing)Resonance Burst$(0) flows through it (bursts pass through this block like air) and gives off power for the occasion.",
     "botania.page.poolCart2": "$(thing)Resonance$(0) will flow from the blue side of the pump in the direction of the arrow.$(p)The pump can be turned off by powering it, and an attached $(item)Comparator$(0) will measure the amount of $(thing)Resonance$(0) in the cart.$(p)Lastly, a pool on a cart serves purely for transport, and can not receive, send, transfer, or infuse any items with its $(thing)Resonance$(0).",
-    "botania.page.redstoneSpreader0": "By combining a $(l:Resonance/spreader)$(item)Resonance Spreader$(0)$(/l) with a piece of $(item)Redstone$(0), a $(item)Pulse Resonance Spreader$(0) is created, which (as the name implies) fires when given a $(thing)pulse of power$(0), regardless of target.$(p)Keep in mind that it still won't shoot a burst until the last one dissipates or is absorbed.",
+    "botania.page.redstoneSpreader0": "By combining a $(l:Resonance/spreader)$(item)Resonance Spreader$(0)$(/l) with a pinch of $(item)Cinnabar Dust$(0), a $(item)Pulse Resonance Spreader$(0) is created, which (as the name implies) fires when given a $(thing)pulse of power$(0), regardless of target.$(p)Keep in mind that it still won't shoot a burst until the last one dissipates or is absorbed.",
     "botania.page.runeAltar20": "Right clicking the $(item)Runic Altar$(0) with an empty hand while it's not accepting Resonance will pull out the last item input.$(p)Additionally, an attached $(item)Comparator$(0) will put out power $(thing)1$(0) if the altar is accepting $(thing)Resonance$(0), and power $(thing)2$(0) if it's ready to craft the rune.",
     "botania.page.sparkChanger1": "When the $(item)Spark Tinkerer$(0) is powered, it'll randomly pick an adjacent connected $(l:Resonance/sparks)$(item)Spark$(0)$(/l) with a different augment and swap the augment on that $(item)Spark$(0) with the one stored in the Tinkerer.$(p)The stored augment can be withdrawn or deposited with $(item)Hoppers$(0) or other automation methods. $(item)Comparators$(0) can read the type of augment stored.",
     "botania.page.spreader11": "Applying $(thing)Power$(0) to a spreader will pause its firing of bursts. If finer control is required, a $(l:Resonance/redstone_spreader)$(item)Pulse Resonance Spreader$(0)$(/l) is recommended, as it fires when powered in lieu of a target.",
@@ -25,6 +25,73 @@
     "book.neovitae.guide.altar.vitae_link.orb_link.text": "A cousin of the Link, the [#](8B0000)Orb Vitae Link[#]() does not craft; it [#](8B0000)charges[#](). Seat a single [#](8B0000)Orb of Vitae[#]() within it (use with an orb in hand, use empty-handed to take it back), and it pulls [#](4A0080)Resonance[#]() from its bound altar straight into the orb owner's [#](8B0000)Anima[#](), at the altar's [#](8B0000)full tier[#]() and runes, until the network is full.\\\n\\\n[#](2E8B57)It sits lowest in the chain: it draws only while the altar is idle and no Vitae Link is crafting, sipping the leftover essence so it never starves a working.[#]()\\\n\\\nTo make the most of those idle moments, the Link draws at [#](8B0000)five times[#]() the rate an orb resting on the altar would, raised further by [#](8B0000)Speed Runes[#](). Several Orb Vitae Links on one altar [#](8B0000)share[#]() that rate between them, so a second Link charges no faster than the first.\\\n\\\nFeed it [#](8B0000)power[#]() to pause it: while powered, the Link stops charging until the signal drops, letting you gate it off your altar's own comparator.",
     "book.neovitae.guide.utility.teleposer.redstone.text": "[#](2E8B57)Any power will rouse the Teleposer: a wire running into its side, a powered lever or button upon it, even an adjacent charged cell.[#]()\\\n\\\n[#](4A0080)Resonance[#]() is not free, so the Teleposer fires but once per pulse. The current must fall away entirely before it will fire again. Precision in all things.",
     "jei.neovitae.effect.signal.desc": "Puts out power proportional to owner's R",
-    "tooltip.neovitae.array_effect.signal": "Puts out power 0-15 based on the owner's R level."
+    "tooltip.neovitae.array_effect.signal": "Puts out power 0-15 based on the owner's R level.",
+    "book.neovitae.guide.alchemy_arrays.name": "Sigils",
+    "book.neovitae.guide.alchemy_arrays.sigil_divination.activation_intro.text": "[#](8B0000)Toggleable[#]() sigils, such as the [#](8B0000)Sigil of the Frozen Lake[#]() and the [#](8B0000)Sigil of Suppression[#](), keep their effect while held active and draw [#](4A0080)R[#]() at a steady upkeep. Toggle one with sneak and [Use] into open air.",
+    "book.neovitae.guide.alchemy_arrays.sigil_divination.description": "A lens into the unseen: reads the state of an Ara Vitae.",
+    "book.neovitae.guide.alchemy_arrays.sigil_divination.intro.text": "The [#](8B0000)Divination Sigil[#]() is the first lens through which a Vitaemancer peers into the invisible currents of [#](4A0080)Resonance[#](). It is made at the [#](8B0000)Enchanting Apparatus[#]() from a slate, cinnabar dust and a blood vial.",
+    "book.neovitae.guide.alchemy_arrays.sigil_divination.usage.text": "Aim the sigil at an [#](8B0000)Ara Vitae[#]() to read the altar's tier, the [#](4A0080)Resonance[#]() within and its capacity.",
+    "book.neovitae.guide.alchemy_arrays.sigil_ice.description": "Walk upon water frozen solid beneath your feet.",
+    "book.neovitae.guide.altar.ara_vitae.tier2_text.text": "[#](B8860B)Tier 1[#]() demands 8 [#](8B0000)Blank Runes[#]() arranged in a ring around the Ara Vitae.",
+    "book.neovitae.guide.altar.ara_vitae.tier4_text.text": "[#](B8860B)Tier 3[#]() widens the octagon to five runes a straight edge, another level down and two blocks further out. Four-block pillars rise at each corner, crowned with [#](8B0000)Bloodstone Bricks[#]().",
+    "book.neovitae.guide.altar.ara_vitae.tier5_text.text": "[#](B8860B)Tier 4[#]() calls for a far broader octagon, three blocks out from the previous ring, with a one-block gap at each end. [#](8B0000)Blocks of Platinum[#]() anchor the corners. The Ara Vitae now commands fearsome energies.",
+    "book.neovitae.guide.altar.ara_vitae.tier6_text.text": "[#](B8860B)Tier 5[#](), the apex of the art. The widest octagon yet sprawls outward, three blocks beyond the last ring. No corner blocks at rune level; instead, pillars ascend one tier higher, crowned with [#](8B0000)Crystal Clusters[#]() that sing with resonant energy. A monument to mastery.\\\n\\\nCrystal Clusters are made at the [#](8B0000)Enchanting Apparatus[#]().",
+    "book.neovitae.guide.altar.slates.blank_reinforced.text": "[#](B8860B)Tabula Rasa[#](): Drop deepslate into a [#](8B0000)Mana Pool[#]().\\\n\\\n[#](B8860B)Tabula Robur[#](): Drop a Tabula Rasa into a Mana Pool.\\\n\\\n[#](B8860B)Tabula Animata[#](): Drop a Tabula Robur into a Mana Pool.",
+    "book.neovitae.guide.altar.slates.description": "Inscribed stone tablets steeped in a Mana Pool.",
+    "book.neovitae.guide.altar.slates.intro.text": "[#](8B0000)Slates[#]() are inscribed stone tablets, the foundation of most vitaemantic work. Each one is steeped in a [#](8B0000)Mana Pool[#]().",
+    "book.neovitae.guide.utility.blood_lantern.intro.text": "The [#](8B0000)Blood Lantern[#]() is a soul lantern steeped in a [#](8B0000)Mana Pool[#](), its pale fire stained crimson. It hangs and stands like any lantern, and waterlogs all the same.\\\n\\\nWhere it burns, passive creatures and ambient drifters cannot spawn within sixteen blocks of its flame.",
+    "book.neovitae.guide.utility.essentia_vitae_bucket.intro.text": "[#](4A0080)Resonance[#]() is potent within the Ara Vitae, where it fuels crafting. To carry it out into the world, place an empty Bucket in the Ara Vitae while it holds at least 1,000 [#](4A0080)Resonance[#](). The altar fills the vessel in moments. One unit of R equals one millibucket.",
+    "book.neovitae.guide.utility.glossary.blood.text": "[#](8B0000)Blood[#]() is the raw, unrefined substance found coursing through every living creature. When you offer your own vitality, or when a creature dies on spikes beside the altar, it is this crude vitality you offer to the Ara Vitae for purification.",
+    "book.neovitae.guide.utility.glossary.essentia_vitae.text": "[#](4A0080)Resonance[#]() is blood that has been sanctified within the Ara Vitae - refined into a luminous crimson fluid of considerable power. It pools in the altar's basin, can be drawn into a bucket, and is consumed in altar crafting.\\\n\\\nWhen this grimoire speaks of the altar's capacity or contents, it refers to Resonance.",
+    "book.neovitae.guide.utility.glossary.lp.text": "Throughout this grimoire, [#](4A0080)Resonance[#]() is often shortened to [#](4A0080)R[#](). It pools in the basin of your Ara Vitae and is spent in altar crafting and by sigils.",
+    "book.neovitae.guide.utility.glossary.refinement.text": "To distill the essence of this lexicon:\\\n\\\n- [#](8B0000)Blood[#]() (raw): torn from living flesh by blade or sacrifice\n- [#](4A0080)Resonance[#]() (refined): sanctified within the [#](8B0000)Ara Vitae[#](), pooling as luminous crimson fluid\\\n\\\nThe Ara Vitae transmutes blood into R."
+  },
+  "minecraft": {
+    "advMode.mode.redstoneTriggered": "Needs Power",
+    "block.minecraft.comparator": "Signal Comparator",
+    "block.minecraft.deepslate_redstone_ore": "Deepslate Cinnabar Ore",
+    "block.minecraft.redstone_block": "Cinnabar Block",
+    "block.minecraft.redstone_lamp": "Test Lamp",
+    "block.minecraft.redstone_ore": "Cinnabar Ore",
+    "block.minecraft.redstone_torch": "Signal Torch",
+    "block.minecraft.redstone_wall_torch": "Signal Wall Torch",
+    "block.minecraft.redstone_wire": "Cinnabar Wire",
+    "block.minecraft.repeater": "Signal Repeater",
+    "flat_world_preset.minecraft.redstone_ready": "Circuit Workshop",
+    "item.minecraft.redstone": "Cinnabar Dust",
+    "itemGroup.redstone": "Signal Components",
+    "trim_material.minecraft.redstone": "Cinnabar Material"
+  },
+  "supplementaries": {
+    "supplementaries.configuration.redstone": "Signals"
+  },
+  "frogport_overhaul": {
+    "frogport_overhaul.tooltip.section.redstone": "SIGNAL"
+  },
+  "createaddition": {
+    "block.createaddition.redstone_relay": "Electrical Relay",
+    "block.createaddition.redstone_relay.tooltip": "Electrical Relay"
+  },
+  "c": {
+    "tag.block.c.ores.redstone": "Cinnabar Ores",
+    "tag.block.c.storage_blocks.redstone": "Cinnabar Storage Blocks",
+    "tag.item.c.dusts.redstone": "Cinnabar Dusts",
+    "tag.item.c.ores.redstone": "Cinnabar Ores",
+    "tag.item.c.storage_blocks.redstone": "Cinnabar Storage Blocks"
+  },
+  "computercraft": {
+    "block.computercraft.redstone_relay": "Computer Signal Relay"
+  },
+  "celestech": {
+    "block.celestech.stellar_cannon": "Portable Stellar Cannon",
+    "contenedor.celestech.canon": "Portable Stellar Cannon",
+    "mensaje.celestech.canon.sin_estructura": "The Portable Stellar Cannon is not formed: use the Holotablet on the controller to project its blueprint",
+    "gui.celestech.canon.titulo": "PORTABLE STELLAR CANNON",
+    "hud.celestech.camara.canon": "PORTABLE STELLAR CANNON - FIRE CONTROL OPTIC",
+    "jei.celestech.canon": "Portable Stellar Cannon",
+    "jei.celestech.nota.canon": "The Portable Stellar Cannon, aimed with the stellar tablet, breaks apart a star of this type: it gives its stellar matter (the amount varies) and, if it has one, its signature material.",
+    "celestech.configuration.canon": "Portable Stellar Cannon",
+    "celestech.configuration.canon.tooltip": "Portable Stellar Cannon: breaks up a star with a beam and gives stellar matter",
+    "mision.celestech.estrella_deshecha.desc": "Put the loaded tablet in the portable stellar cannon and hold the beam until the star breaks apart."
   }
 }

@@ -29,11 +29,23 @@
         "match": "storagedrawers:compacting_drawers_3|storagedrawers:compacting_half_drawers_2",
         "count": 1
       }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:first_spark/drawers"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
     [
       "c0"
+    ],
+    [
+      "after"
     ]
   ]
 }

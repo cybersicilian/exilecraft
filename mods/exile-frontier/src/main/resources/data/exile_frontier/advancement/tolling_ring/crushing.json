@@ -5,7 +5,7 @@
       "modid": "create"
     }
   ],
-  "parent": "exile_frontier:tolling_ring/press",
+  "parent": "exile_frontier:tolling_ring/crushing_wheels",
   "display": {
     "icon": {
       "id": "create:crushed_raw_iron"

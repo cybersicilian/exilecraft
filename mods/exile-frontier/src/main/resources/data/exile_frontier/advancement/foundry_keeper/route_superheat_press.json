@@ -1,5 +1,5 @@
 {
-  "parent": "exile_frontier:foundry_keeper/route_forge",
+  "parent": "exile_frontier:foundry_keeper/root",
   "display": {
     "icon": {
       "id": "minecraft:diamond_block"
@@ -24,11 +24,23 @@
         ],
         "any": false
       }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:foundry_keeper/route_forge"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
     [
       "c0"
+    ],
+    [
+      "after"
     ]
   ]
 }

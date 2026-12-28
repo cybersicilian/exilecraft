@@ -5,7 +5,7 @@
       "modid": "ae2"
     }
   ],
-  "parent": "exile_frontier:above_the_sky/route_orbit",
+  "parent": "exile_frontier:above_the_sky/route_shulker",
   "display": {
     "icon": {
       "id": "ae2:spatial_storage_cell_2"
@@ -39,6 +39,15 @@
         ],
         "any": false
       }
+    },
+    "after:exile_frontier:above_the_sky/route_orbit": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:above_the_sky/route_orbit"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
@@ -47,6 +56,9 @@
     ],
     [
       "after"
+    ],
+    [
+      "after:exile_frontier:above_the_sky/route_orbit"
     ]
   ]
 }

@@ -5,7 +5,7 @@
       "modid": "storagedrawers"
     }
   ],
-  "parent": "exile_frontier:first_spark/drawers",
+  "parent": "exile_frontier:first_spark/drawer_upgrades",
   "display": {
     "icon": {
       "id": "storagedrawers:drawer_key"
@@ -28,11 +28,23 @@
         "match": "storagedrawers:drawer_key|storagedrawers:quantify_key",
         "count": 1
       }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:first_spark/drawer_upgrades"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
     [
       "c0"
+    ],
+    [
+      "after"
     ]
   ]
 }

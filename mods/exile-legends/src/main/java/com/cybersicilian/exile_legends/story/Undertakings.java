@@ -519,7 +519,7 @@ public final class Undertakings {
     }
 
     static boolean holdsHeirloom(ServerPlayer p, int artifact) {
-        return slot(p, s -> DelveGoods.heirloomId(s).stream().anyMatch(id -> id == artifact)) >= 0;
+        return DelveGoods.carries(p, artifact);
     }
 
     private static boolean paper(Objective.Carry c) {

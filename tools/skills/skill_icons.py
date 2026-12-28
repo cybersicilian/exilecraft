@@ -7,7 +7,7 @@ boon, flaw, background and origin of the creation sheet, and each species' gift 
     python3 tools/skills/skill_icons.py --sheet out.png [mining cooking ...]   # every icon (or these skills') at 4x
 
 The pictures are in tools/skills/icons: shapes/*.txt draws the things (one letter per material, ramps from
-tools/textures/palette.json, shaded by modifier_icons.paint), tables/*.txt says which entry wears which. A shape with a
+tools/textures/palette.json, shaded by icon_paint.paint), tables/*.txt says which entry wears which. A shape with a
 ChatGPT draft (tools/textures/icon_drafts.py) takes its form and light from that; its letters give materials and size. An entry's
 icon is a shape, and up to two corner marks that say what is done to it:
 
@@ -35,7 +35,7 @@ from check_pool import active_feats
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools/textures"))
 from icon_drafts import Grid, redrawn  # noqa: E402
-from modifier_icons import N, RAMPS, paint, png  # noqa: E402
+from icon_paint import N, RAMPS, paint, png  # noqa: E402
 from modifier_icons_art import ICONS, LETTERS  # noqa: E402
 from modifier_icons_traits import TRAITS  # noqa: E402
 

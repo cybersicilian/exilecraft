@@ -209,6 +209,62 @@ function theme() {
   });
 }
 
+// Keep links native. Start a mouse drag only after movement, and let touch scroll normally.
+function advancementTree() {
+  const view = $(".adv-window");
+  if (!view) return;
+  const root = $(".adv-node", view), info = $(".adv-info"), home = $("[data-home]");
+  const center = node => {
+    const plane = node.offsetParent;
+    view.scrollLeft = plane.offsetLeft - view.offsetLeft + node.offsetLeft - view.clientWidth * (node === root ? .18 : .5);
+    view.scrollTop = node.offsetTop - view.clientHeight / 2;
+  };
+  let recipePreview = null;
+  const explain = node => {
+    if (recipePreview) recipePreview.hidden = true;
+    recipePreview = document.getElementById(node.id.replace(/^node-/, "make-"));
+    if (recipePreview) recipePreview.hidden = false;
+    $("b", info).textContent = node.getAttribute("aria-label");
+    $("span", info).textContent = node.dataset.about || "See your Ledger for the skill requirement.";
+  };
+  for (const node of view.querySelectorAll("a")) {
+    node.addEventListener("mouseenter", () => explain(node));
+    node.addEventListener("focus", () => explain(node));
+  }
+  const selected = $(".adv-tabs [aria-current]");
+  if (selected) selected.parentElement.scrollLeft = selected.offsetLeft - selected.parentElement.offsetLeft - selected.parentElement.clientWidth / 2;
+  function locate() {
+    const target = $(".adv-node:target");
+    center(target || root);
+    if (target) explain(target);
+  }
+  locate();
+  window.addEventListener("hashchange", locate);
+  home.hidden = false;
+  home.addEventListener("click", () => { center(root); explain(root); });
+  let start = null;
+  view.addEventListener("dragstart", e => e.preventDefault());
+  view.addEventListener("pointerdown", e => {
+    if (e.pointerType !== "mouse" || e.button !== 0) return;
+    start = { x: e.clientX, y: e.clientY, left: view.scrollLeft, top: view.scrollTop };
+  });
+  view.addEventListener("pointermove", e => {
+    if (!start || !(e.buttons & 1)) return;
+    const dx = e.clientX - start.x, dy = e.clientY - start.y;
+    if (!view.hasPointerCapture(e.pointerId)) {
+      if (Math.hypot(dx, dy) < 5) return;
+      view.setPointerCapture(e.pointerId);
+      view.classList.add("dragging");
+    }
+    view.scrollTo(start.left - dx, start.top - dy);
+  });
+  const end = () => { start = null; view.classList.remove("dragging"); };
+  window.addEventListener("pointerup", end);
+  view.addEventListener("lostpointercapture", end);
+}
+advancementTree();
+
+
 logo(); theme(); setupSearch(); cyclers(); actFilter(); chart(); sky(); overheard(); resultsPage(); random();
 const mb = $("#menu-btn");
 if (mb) mb.addEventListener("click", () => $("#rail").classList.toggle("open"));

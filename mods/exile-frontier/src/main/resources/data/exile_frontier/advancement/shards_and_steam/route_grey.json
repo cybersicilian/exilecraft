@@ -5,7 +5,7 @@
       "modid": "chemlib"
     }
   ],
-  "parent": "exile_frontier:shards_and_steam/root",
+  "parent": "exile_frontier:shards_and_steam/route_bellbronze",
   "display": {
     "icon": {
       "id": "chemlib:lead_ingot"
@@ -39,6 +39,15 @@
         ],
         "any": false
       }
+    },
+    "after:exile_frontier:shards_and_steam/route_cupel": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:shards_and_steam/route_cupel"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
@@ -47,6 +56,9 @@
     ],
     [
       "after"
+    ],
+    [
+      "after:exile_frontier:shards_and_steam/route_cupel"
     ]
   ]
 }

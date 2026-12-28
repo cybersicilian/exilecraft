@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "type": "twilightforest:drying",
+  "filter_time": 6000,
+  "input": {
+    "type": "neoforge:difference",
+    "base": {
+      "item": "minecraft:rotten_flesh"
+    },
+    "subtracted": {
+      "type": "neoforge:components",
+      "items": "minecraft:rotten_flesh",
+      "components": {
+        "exile_core:salted": {}
+      }
+    }
+  },
+  "result": {
+    "id": "twilightforest:monster_jerky",
+    "count": 1
+  }
+}

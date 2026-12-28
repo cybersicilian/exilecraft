@@ -202,10 +202,24 @@ public final class HintJournal {
         Entry shown = all.get(open ? front : 0);
         boolean headed = !open || shown.process() != null, clears = mc.screen instanceof ChatScreen;
         List<FormattedCharSequence> head = headed ? headline(font, shown) : List.of();
-        List<Entry> others = open ? all.stream().filter(e -> e != shown).toList() : List.of();
+        // Keep each wrapped headline for drawing this frame, so measuring the slip only lays it out once.
+        record Row(Entry entry, List<FormattedCharSequence> lines) {}
+        List<Row> others = List.of();
         int w = W, h = 2 * PAD - 2 + height(head) + body.size() * LINE;
-        if (!open) w = 2 * PAD + ICON + GAP + head.stream().mapToInt(font::width).max().orElse(0) + (clears ? GAP + font.width(CLEAR) : 0);
-        if (!others.isEmpty()) h += 2 * GAP + others.stream().mapToInt(e -> height(headline(font, e))).sum();
+        if (!open) {
+            int widest = 0;
+            for (FormattedCharSequence line : head) widest = Math.max(widest, font.width(line));
+            w = 2 * PAD + ICON + GAP + widest + (clears ? GAP + font.width(CLEAR) : 0);
+        } else if (all.size() > 1) {
+            others = new ArrayList<>(all.size() - 1);
+            for (Entry e : all) {
+                if (e == shown) continue;
+                List<FormattedCharSequence> rows = headline(font, e);
+                others.add(new Row(e, rows));
+                h += height(rows);
+            }
+            if (!others.isEmpty()) h += 2 * GAP;
+        }
         float in = Mth.clamp((now - turnedAt) / (float) SLIDE_MS, 0f, 1f);
         int x = X - Math.round((w + X) * (1 - in) * (1 - in)), y = top(w, h, g.guiHeight());
         LedgerInk.slip(g, x, y, w, h, false);
@@ -223,7 +237,7 @@ public final class HintJournal {
         ty += GAP;
         g.fill(tx, ty - 1, x + w - PAD, ty, LedgerScreen.FADED);
         ty += GAP;
-        for (Entry e : others) ty = lines(g, font, e.icon(0), headline(font, e), tx, ty, LedgerScreen.FADED);
+        for (Row row : others) ty = lines(g, font, row.entry().icon(0), row.lines(), tx, ty, LedgerScreen.FADED);
     }
 
     /**

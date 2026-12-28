@@ -33,6 +33,24 @@
         ],
         "any": false
       }
+    },
+    "after:exile_frontier:warden/route_echo": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:warden/route_echo"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:warden/route_shelf": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:warden/route_shelf"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
@@ -41,6 +59,12 @@
     ],
     [
       "after"
+    ],
+    [
+      "after:exile_frontier:warden/route_echo"
+    ],
+    [
+      "after:exile_frontier:warden/route_shelf"
     ]
   ]
 }

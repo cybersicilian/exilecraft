@@ -106,12 +106,12 @@ Goal: Charges thrown, stuck, bounced or buried as mines.
 
 ### Forging and quench
 
-Goal: Hammers hot metal into graded tool parts, then tempers them.
+Goal: Draws metal into tool parts. Copper, silver and bronze can be worked cold. Iron needs heat.
 
-- [ ] 1. Use an ingot on an anvil's top.
-- [ ] 2. With both hands empty, sneak-use to lift it, and hold use toward a fire to heat it; it glows above 550 °C.
-- [ ] 3. Use a hammer on the chalked outline; too cold and it can crack.
-- [ ] 4. Quench it in a bath; how long sets its temper.
+- [ ] 1. Lay ingots or a blank on the anvil. Tap loose stock with a hammer to chalk the shape. Sneak-use the hammer to change it.
+- [ ] 2. Keep tongs in your off hand. Sneak-use with an empty main hand to lift the piece. Hold it over the fire with Use until it flares.
+- [ ] 3. Lay it back down. Strike the chalk crosses with a hammer. Dashes mean the metal needs reheating.
+- [ ] 4. Fit the finished part at the station. For steel, quench first. Its heat as it enters the bath sets the temper.
 - [ ] Card stands on first look; steps listed; tooltip goal line; Ledger ticks it met
 
 ### Quenching steel
@@ -480,9 +480,9 @@ Goal: Melts copper and ore, pours tool heads and ingots.
 
 - [ ] 1. Set the crucible on a lit campfire or a burning pit kiln. It sits down into the fire.
 - [ ] 2. Use copper or ore on it. It takes the stack and melts it one piece at a time; the metal rises inside.
-- [ ] 3. When no pieces are left in it, use its side with both hands empty. You pick it up, metal and all.
+- [ ] 3. Use the mouth to check the melt. When the last piece sinks, use a raised grip with an empty hand to lift the pot.
 - [ ] 4. Holding it, use it on a fired mould. A head or blade takes 180 mB (two raw copper), an ingot 90.
-- [ ] 5. The metal runs in and cools. When the mould stops glowing, use it with an empty hand to break out the casting.
+- [ ] 5. Wait for the hiss and the glow to fade. Use an empty hand to break out the casting. Breaking it hot spills the metal.
 - [ ] Card stands on first look; steps listed; tooltip goal line; Ledger ticks it met
 
 ## process/bench_vise

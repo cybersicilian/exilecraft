@@ -1,5 +1,5 @@
 {
-  "parent": "exile_frontier:slag_regent/route_nether",
+  "parent": "exile_frontier:slag_regent/route_fireproof",
   "display": {
     "icon": {
       "id": "minecraft:nether_bricks"
@@ -24,11 +24,24 @@
         ],
         "any": false
       }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:slag_regent/route_nether",
+          "exile_frontier:slag_regent/route_blaze"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
     [
       "c0"
+    ],
+    [
+      "after"
     ]
   ]
 }

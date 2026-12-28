@@ -1,0 +1,54 @@
+{
+  "parent": "exile_core:landfall/hands",
+  "display": {
+    "icon": {
+      "id": "minecraft:torch"
+    },
+    "title": {
+      "translate": "exile_core.adv.landfall.trail_blaze"
+    },
+    "description": {
+      "translate": "exile_core.adv.landfall.trail_blaze.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:where",
+      "conditions": {
+        "biome": "minecraft:forest|minecraft:birch_forest|minecraft:flower_forest"
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "minecraft:torch",
+        "count": 4
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_core:landfall/hands"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "c1"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

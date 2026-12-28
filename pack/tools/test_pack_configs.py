@@ -24,14 +24,35 @@ class Pin(NamedTuple):
 
 
 PINS = [
+    Pin("config/fml.toml", "versionCheck", False, "The launcher owns mod updates, including NeoForge badges."),
+    Pin("config/DistantHorizons.toml", "client.advanced.autoUpdater.enableSilentUpdates", False,
+        "An individual mod must never replace its own JAR."),
+    Pin("config/CSC/config.toml", "online.UpdateInfo", False, "CSC reminders belong with pack maintenance."),
+    Pin("config/codxlib.json", "updateNotifications", False, "No player-join update messages."),
+    Pin("config/create_submarine-client.toml", "client.disableStartupScreens", True, "No Deep Seas update UI."),
+    Pin("config/serilum/collective.json", "enableUpdateChecker.value", False, "Skip Serilum update checks."),
+    Pin("config/particular-common.toml", "general.enabledEffects.updateNotice", False, "No mod changelog in chat."),
+    Pin("config/presencefootsteps/updater.json", "enabled", False, "No Presence Footsteps update prompt."),
+    Pin("config/additionalstructures-client.toml", "general.update-checker", False, "No spawn update chat."),
+    Pin("config/defaultoptions/extra/config/iris.properties", "disableUpdateMessage", "true",
+        "Iris must skip both beta and stable update checks."),
     Pin("config/seamless_loading_screen.json", "disableCamera", False,
         "Seamless Loading Screen cancels every mouse move while its join fade is unfinished; the creation sheet opens "
         "over 'Loading terrain' before the fade starts, so the mouse froze and clicks missed (2026-12-10, 23b88bc1)."),
-    Pin("config/DistantHorizons.toml", "common.worldGenerator.generatorPlan", "SURFACE_THEN_CHUNKS",
-        "Rough surface fills far terrain first and FEATURES chunk gen replaces it with real blocks and trees."),
+    Pin("config/DistantHorizons.toml", "common.worldGenerator.generatorPlan", "CHUNKS_ONLY",
+        "Use the real chunk generator where surface approximation is unsupported."),
     Pin("config/DistantHorizons.toml", "common.worldGenerator.chunkGeneratorMode", "FEATURES",
-        "PRE_EXISTING_ONLY disabled DH 3.4.1's chunk LOD builder under SURFACE_THEN_CHUNKS, leaving missing-chunk "
-        "holes in partially-visited 64x64 sections and solid-white rough snow monoliths on cold peaks (2026-12-11)."),
+        "Include the trees and structures on previously unexplored land."),
+    Pin("config/DistantHorizons.toml", "common.multiThreading.numberOfThreads", 2,
+        "Leave CPU time for rendering and gameplay."),
+    Pin("config/DistantHorizons.toml", "common.multiThreading.threadRunTimeRatio", "0.5",
+        "Limit the two terrain workers to half duty."),
+    Pin("config/DistantHorizons.toml", "client.advanced.autoUpdater.enableAutoUpdater", False,
+        "The Exilecraft launcher supplies the matching DH version."),
+    Pin("config/DistantHorizons.toml", "client.advanced.graphics.quality.lodChunkRenderDistanceRadius", 128,
+        "Budget distant terrain on machines with limited memory."),
+    Pin("config/DistantHorizons.toml", "client.advanced.graphics.quality.horizontalQuality", "LOW",
+        "Keep the shipped terrain quality budget."),
     Pin("config/DistantHorizons.toml", "client.advanced.graphics.genericRendering.enableGenericRendering", False,
         "DH 3.4.1 builds no generic shader program on macOS and NPEs binding null on frame 1 (2026-12-11, 791271e65)."),
 ]
@@ -45,6 +66,9 @@ def index_hashes() -> dict[str, str]:
 def load_config(path: Path) -> dict:
     if path.suffix == ".toml":
         return tomllib.loads(path.read_text())
+    if path.suffix == ".properties":
+        return dict(line.split("=", 1) for line in path.read_text().splitlines()
+                    if "=" in line and not line.startswith(("#", "!")))
     return json.loads(path.read_text())
 
 

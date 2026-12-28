@@ -1,5 +1,5 @@
 {
-  "parent": "exile_frontier:wither/route_otherside",
+  "parent": "exile_frontier:wither/root",
   "display": {
     "icon": {
       "id": "minecraft:nether_bricks"
@@ -24,11 +24,24 @@
         ],
         "any": false
       }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:wither/route_otherside",
+          "exile_frontier:wither/route_assembly"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
     [
       "c0"
+    ],
+    [
+      "after"
     ]
   ]
 }

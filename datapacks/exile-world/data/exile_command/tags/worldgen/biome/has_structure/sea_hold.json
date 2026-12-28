@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "exile_wilderness:fathom",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:abyssal_plain",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:hadal_trench",
+      "required": false
+    }
+  ]
+}

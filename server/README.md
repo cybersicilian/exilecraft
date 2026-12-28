@@ -1,0 +1,346 @@
+# Exilecraft server
+
+The [Linux VPS setup](#install-on-a-linux-vps) uses SSH for release delivery and private access.
+The Linux supervisor follows the [launcher](../launcher/README.md) full-pack channel.
+It starts one Java 21 NeoForge server at a time. No Gradle checkout, client launcher,
+RCON password, public game port or scheduled agent is required on the host.
+
+## What gets updated
+
+Every 15 minutes the running service checks a trusted `release.json` and stages a changed
+SHA-256 in a fresh directory. It checks the archive, verifies required Modrinth downloads
+by size and SHA-512, reuses matching local files, and applies shared then server overrides.
+It needs the complete Exilecraft or Exilecraft • Private Alpha export for Minecraft
+1.21.1 and NeoForge 21.1.267, including Exile Core, host-only Writer and the four pack
+data packs. It puts these under `world/datapacks` like the dedicated boot script.
+New loaders, pack names or data pack layouts need review. Update the supervisor itself
+separately. Never point this at a client-only Cloudflare channel or a server ZIP.
+
+The loopback entry port must be idle for five minutes. A pending connection, even a
+server-list ping, resets the timer. The supervisor reconfirms the channel, checks
+`list`, closes admission and checks again. Missing or nonzero counts defer the switch.
+After a confirmed save and clean exit it copies the old world's data into the staged
+game. The old directory is the backup. The candidate must report Done and answer
+two empty console probes 30 seconds apart before the service switches its state file
+atomically and opens admission. After Done, NeoForge can still be preparing
+dimensions. The first console probe allows 180 seconds for that work. The second
+probe and all live player checks time out after 20 seconds. Allow several minutes
+of empty-server downtime.
+
+A failed trial quarantines that digest and restarts the old game. An interrupted trial
+leaves the old selection intact. The supervisor remembers deployed digests so a stale
+channel cannot downgrade a world. Labels and pack version strings need not increase.
+Only publish world-compatible updates. Automated readiness cannot detect gameplay or
+migration mistakes. A later crash restarts the selected game to protect player progress.
+
+## Install on a Linux VPS
+
+The selected target is Contabo Cloud VPS 8 in US West with 8 vCPUs, 24 GB RAM,
+150 GB NVMe and daily provider backups. These are planning values. Verify the
+delivered host before installation. Keep the pack's 8 GiB heap for the first run.
+The remaining memory covers native allocations, the OS and file cache. Measure
+tick times with actual players before changing the heap or player limit.
+
+* Confirm SSH key access and the host key with the VPS owner. Use a non-root
+  operator with sudo. Limit SSH ingress to trusted sources or a VPN. Keep both
+  TCP 25565 and 25566 closed externally on IPv4 and IPv6, including the provider
+  firewall. The host may have a public IP. Only loopback accepts game traffic.
+* Allow outbound DNS and HTTPS for Modrinth, NeoForge, Maven dependencies,
+  Mojang libraries and authentication, plus Ubuntu package repositories.
+  No Google account, service key, web server or public download link is needed.
+* Reserve disk for three full games (active, previous and candidate), the loader,
+  approved uploads and logs. The advertised capacity is about 140 GiB before
+  filesystem and OS space. Staging requires 14 GiB free and checks again for a
+  world and configuration copy plus 1 GiB before migration. Monitor
+  `df -h /var/lib/exilecraft /srv/exilecraft` and keep independent off-host backups.
+  Never use a live world for initial acceptance.
+
+### 1. Check the image and separate administrator access
+
+Contabo may provide an initial root login. Verify the host key through a trusted
+channel before connecting. Use that login only for bootstrap. On any provider,
+inspect the actual system and available space first.
+
+```sh
+cat /etc/os-release
+uname -m
+nproc
+free -h
+df -h / /var /srv
+ps -p 1 -o comm=
+```
+
+These commands target Ubuntu Server 24.04 LTS, Python 3.12, OpenJDK 21 and
+systemd. The supervisor requires Python 3.11 or newer. If another Ubuntu version
+is installed, check package availability with `apt-cache policy python3 openjdk-21-jre-headless`
+and verify the installed versions and unit before proceeding. If PID 1 is not
+systemd or the image lacks supported packages, use a supported image first.
+
+If a named sudo operator already exists, skip account creation. Otherwise use
+the initial root session to create a named administrator. Supply the operator's
+own public key in the editor, never a private key. Use a unique password for
+sudo. On a minimal image install the Ubuntu `sudo` package first if needed.
+
+```sh
+adduser packadmin
+usermod -aG sudo packadmin
+install -d -o packadmin -g packadmin -m 0700 /home/packadmin/.ssh
+install -o packadmin -g packadmin -m 0600 /dev/null /home/packadmin/.ssh/authorized_keys
+editor /home/packadmin/.ssh/authorized_keys
+```
+
+Keep the bootstrap session open until a second connection succeeds with
+`ssh -o PasswordAuthentication=no packadmin@YOUR_VPS_HOST` and `sudo -v`.
+Confirm recovery console access before tightening SSH login policy. Use the
+named operator for releases and setup. Never run the supervisor as root.
+
+### 2. Install the supervisor without starting a game
+
+From the repository root on the trusted operator's machine, copy only the small
+server kit. Set `VPS` to a verified SSH destination. Use the same account for
+installation and future uploads. Replace `packadmin` if the image uses another login.
+
+```bash
+VPS=packadmin@YOUR_VPS_HOST
+ssh "$VPS" 'install -d -m 0700 "$HOME/exilecraft-kit"'
+scp server/{manage,release,runtime,storage}.py server/exilecraft.service "$VPS:exilecraft-kit/"
+ssh "$VPS"
+```
+
+On the **fresh VPS**, run the following in Bash as that non-root operator. The
+operator owns the release directory. Its setgid bit gives new files the game
+group. Only the game account owns the private game state. For later supervisor
+upgrades, stop when empty, replace the code and unit, verify and reload systemd.
+Skip user creation and init when restoring an existing installation.
+
+```bash
+cd "$HOME/exilecraft-kit"
+sudo apt-get update
+sudo apt-get install --no-install-recommends python3 openjdk-21-jre-headless ca-certificates
+python3 --version
+java -version
+systemctl --version
+sudo useradd --system --user-group --home-dir /var/lib/exilecraft --shell /usr/sbin/nologin exilecraft
+sudo install -d /opt/exilecraft /etc/exilecraft /srv/exilecraft
+sudo install -d -o "$(id -un)" -g exilecraft -m 2750 /srv/exilecraft/releases
+sudo install -d -o exilecraft -g exilecraft -m 0700 /var/lib/exilecraft
+sudo install -m 0644 manage.py release.py runtime.py storage.py /opt/exilecraft/
+sudo install -m 0644 exilecraft.service /etc/systemd/system/
+sudo systemd-analyze verify /etc/systemd/system/exilecraft.service
+sudo systemctl daemon-reload
+sudo -u exilecraft python3 /opt/exilecraft/manage.py init
+sudo -u exilecraft python3 /opt/exilecraft/manage.py status
+```
+
+Check that `java -version` reports 21. If multiple JREs are installed, select
+Java 21 for the service before starting. Init requires an empty state directory
+and writes `eula=false`. No service starts during these steps.
+
+### 3. Deliver approved full releases over SSH
+
+The default service reads `/srv/exilecraft/releases/release.json`. No environment
+file is required. On an existing host check `/etc/exilecraft/channel` for a
+previous override first. A trusted release operator must approve each full export.
+The player-only Cloudflare channel lacks server files.
+
+A game-only SSH key cannot publish updates. If no permanent release key was
+authorized, use a separate administrator session to run the same receiver as the
+mirror owner (for example, `sudo -u packadmin python3 /opt/exilecraft/manage.py
+receive "$sha" < "$pack"` on the VPS with a locally staged archive). Compare
+the digest with the one calculated on the operator's machine. The service polls
+the local feed even when the administrator is disconnected.
+
+For the initial pack and each subsequent approved release, run the following on
+the **operator's machine** in Bash from the repo root. Use the same `VPS` as above.
+The last command changes the private feed, so use it only for an approved release.
+
+```bash
+pack=/path/to/approved.mrpack
+sha=$(python3 server/manage.py manifest "$pack" | python3 -c 'import json,sys; print(json.load(sys.stdin)["sha256"])') &&
+  ssh -T "$VPS" "python3 /opt/exilecraft/manage.py receive $sha" < "$pack"
+```
+
+The receiver checks the streamed bytes against the supplied SHA-256, checks the
+pack layout, installs an immutable digest-named archive and replaces the pointer
+last. Interrupted uploads leave the last pointer in place. Compare the returned
+hash to the approved digest. SSH authenticates the operator and host. A hash alone
+doesn't identify the publisher. The service checks for changes automatically.
+No restart is needed for later releases. Only trusted operators should have write
+access to the mirror because it supplies executable code. Uploaded archives are
+retained separately from the game generations. Monitor space and archive older
+exports off-host before removing any unreferenced copies.
+
+On the VPS, check the first delivery as the service user before enabling the unit.
+The verification downloads dependencies into disposable storage without running
+Java. Use a temporary directory on disk with sufficient space.
+
+```bash
+sudo -u exilecraft test -r /srv/exilecraft/releases/release.json
+sudo -u exilecraft test ! -w /srv/exilecraft/releases
+sudo -u exilecraft env TMPDIR=/var/lib/exilecraft python3 /opt/exilecraft/manage.py verify /srv/exilecraft/releases/release.json
+```
+
+### 4. Approve and start
+
+**The service refuses to start until the operator accepts the EULA.** Read the
+[Minecraft EULA](https://www.minecraft.net/eula). Only if you accept it yourself,
+edit `/var/lib/exilecraft/eula.txt` to contain the single line `eula=true`.
+The supervisor copies this operator decision to each game. No release can supply it.
+
+```sh
+sudo systemctl enable --now exilecraft
+sudo journalctl -fu exilecraft
+```
+
+Wait for `Serving` and the expected digest. On first run the supervisor installs the
+pinned NeoForge runtime and creates a fresh world with an empty allowlist. For the
+following admin commands run in Bash on the VPS.
+
+```sh
+exileadmin() { sudo -u exilecraft python3 /opt/exilecraft/manage.py "$@"; }
+exileadmin status
+sudo systemctl stop exilecraft
+game=$(exileadmin where)
+sudoedit "$game/whitelist.json"
+sudo systemctl start exilecraft
+```
+
+Use a JSON array of objects with each approved player's actual online UUID and
+`name`, for example `[{"uuid":"<hyphenated UUID>","name":"<Minecraft name>"}]`.
+Keep ops empty unless specifically authorized. Edit the active game's settings only
+while stopped. Defaults are eight players, view distance eight, simulation distance
+six and survival. The supervisor reserves the loopback bind, game port, online
+authentication, enforced allowlist, world name, command blocks, query, RCON and
+e4mc host configuration. Both e4mc hosting modes are disabled at every boot.
+
+## Paired Nightly and optional direct join
+
+The current Contabo setup follows the [paired publisher](../launcher/delivery/README.md#pair-nightly-with-a-dedicated-server).
+The private SSH mirror remains available for recovery. The remaining private setup
+instructions describe the defaults. The public entry and account policy are independent.
+
+* Set `FEED=https://YOUR-WORKER/v1/host/release.json` in /etc/exilecraft/channel.
+  Install the publisher's **server-read.key only** as /etc/exilecraft/server-read.key,
+  root-owned mode 0600. Install nightly.conf in /etc/systemd/system/exilecraft.service.d/.
+  systemd supplies the credential to the supervisor. Verify the hash before switching.
+  Remove this drop-in and the channel override to go back to the local feed.
+* Direct join uses the supplied exilecraft-join@.socket and exilecraft-join@.service
+  templates in /etc/systemd/system. After daemon-reload, enable and start
+  `exilecraft-join@YOUR_PUBLIC_IPV4.socket` with the actual assigned IPv4 address.
+  It forwards only TCP 25565 through the same admission gate. Keep 25566, query,
+  RCON and UDP closed. Clients appear local to Java. Moderate by authenticated UUID.
+  Disable and stop both the socket and its service to return to tunnels only.
+* By default only allowlisted accounts can join. To admit every authenticated Java
+  player, use a separate access.conf drop-in with a [Service] section and
+  `Environment=EXILECRAFT_ACCESS=authenticated`. Anyone with a valid account and
+  compatible pack can then alter the world. Preserve a clean backup before opening.
+  Remove that setting to enforce the existing whitelist.json again. Apply service
+  changes with daemon-reload and a clean restart when empty. Both modes force
+  online-mode=true. Neither grants operator privileges.
+* Check `systemctl is-enabled`, the Serving hash, game status over the real entry
+  and the generated server.properties after each change. If a public server-list
+  monitor repeatedly pings the gate it can defer updates. Use the service journal
+  for ongoing checks. A pending switch waits for the quiet interval.
+
+## Connect privately
+
+Only forward **127.0.0.1 port 25565** through a trusted SSH tunnel or equivalent
+private access layer. From a trusted player machine use the restricted SSH
+login provided by the operator. Leave this session open while playing.
+
+```sh
+ssh -NT -o ExitOnForwardFailure=yes -L 127.0.0.1:25565:127.0.0.1:25565 PLAYER_LOGIN@YOUR_VPS_HOST
+```
+
+Join `127.0.0.1:25565` with the matching pack. On the VPS check
+`sudo ss -ltnp | grep -E ':(25565|25566) '` after readiness. Both listeners must
+be on 127.0.0.1 only. Test connections from outside the tunnel separately.
+
+Keep backend port 25566 private even from player forwarding. Bypassing the gate
+breaks admission control. Use a restricted forwarding account limited to port 25565
+for players, never grant shell or cloud admin access merely to play. The proxy
+makes clients appear local, so use authenticated player UUIDs for moderation.
+
+For OpenSSH, give each player a separate key and forwarding-only account.
+One option is a dedicated `exileplayers` group with the following block at the
+end of `/etc/ssh/sshd_config`. Exclude administrators, the uploader and the game
+account from this group. Keep a working admin session open, validate with
+`sudo sshd -t` and review effective settings for a player before reloading SSH.
+
+```text
+Match Group exileplayers
+    AuthenticationMethods publickey
+    AllowTcpForwarding local
+    PermitOpen 127.0.0.1:25565
+    AllowStreamLocalForwarding no
+    AllowAgentForwarding no
+    X11Forwarding no
+    PermitTunnel no
+    MaxSessions 0
+```
+
+Confirm a player can forward the entry port, cannot forward the backend and
+cannot start a shell. Keep Minecraft's allowlist enabled as a second check.
+
+## Operate and recover
+
+* `exileadmin pause` suspends automatic changes. `exileadmin resume` resumes polling.
+  To tune the defaults use `--interval 900 --quiet 300` in ExecStart, in seconds.
+  A stop or manual restart can disconnect players. Schedule it when empty.
+* World data, allowlist, bans, ops, custom data packs and edited config files carry
+  forward. Untouched pack defaults follow the publisher. The four managed data
+  packs, mods, loader, generated caches, e4mc settings and logs are per generation.
+  Keep custom mods in the release. Review configuration differences after upgrades.
+* `exileadmin status` lists selections and rejected hashes. Inspect
+  `journalctl -u exilecraft` for failures. An unconfirmed save pauses updates. Check disk and world
+  health before resuming. A bad download retries without stopping the game.
+  A different digest can replace a failed trial. After fixing the underlying cause,
+  stop the unit and use `exileadmin retry` to clear all trial rejections.
+* For a manual rollback, stop the unit and back up the whole state directory first.
+  `exileadmin rollback` swaps active and previous and pauses updates. Start the unit
+  again and verify the world. This restores the old save, including its old allowlist
+  and ops. Review access before reconnecting. Later progress remains in the other
+  generation until a new promotion. Repeat the swap to undo it. Resume when ready.
+* Only the selected and previous copies survive cleanup. Never put other files in
+  managed generation directories as a backup. Maintain separate protected off-disk
+  backups of the stopped state directory and test restores on an isolated host.
+  The local rollback copy cannot protect against disk loss. Confirm that the
+  selected daily provider backups are enabled, that they cover the data disk,
+  and how long they are retained. A running VM snapshot can capture an in-progress
+  save. Keep a separate clean stopped backup and restore it on a disposable host
+  before inviting players. Never restore over a live world.
+
+## Alternate release feeds
+
+The SSH workflow above needs no cloud credentials on the game server. Other
+operators can instead use `launcher/build.py` or `manage.py manifest` to generate
+the same pointer. Put the complete named archive beside the pointer first and
+replace `release.json` last. Set a single `FEED=...` line in a root-managed
+`/etc/exilecraft/channel`. A new source takes effect after a service restart when
+the server is empty. Use one of the following options.
+
+* An absolute local path readable by the service, such as `/srv/releases/release.json`.
+* Private HTTPS without redirects, credentials in the URL or query strings.
+  For bearer authentication set a root:exilecraft 0640 token file and use
+  `sudo systemctl edit exilecraft` with the override below. The token is sent
+  only to the channel. Use the same token-file argument with `verify`.
+* On Compute Engine, `gs://BUCKET/approved/release.json` works with the Google
+  Cloud CLI, GNU timeout and a read-only VM identity limited to release objects.
+  Use simple object names without spaces, query strings or wildcards. This option
+  is independent of the OVH setup.
+
+```ini
+[Service]
+ExecStart=
+ExecStart=/usr/bin/python3 -Bu /opt/exilecraft/manage.py run ${FEED} --token-file /etc/exilecraft/read-token
+```
+
+Remove the bearer override before switching back to SSH or Cloud Storage.
+
+## Validation
+
+Run `python3 -B -m unittest discover -s server -v` from the repository root. Tests use
+temporary state, a console simulator and loopback sockets. On the shared Mac all
+real game launches must pass the repository game slot. Follow
+[#3707](https://github.com/cybersicilian/exilecraft/issues/3707) for authorized
+Linux service, two-release world migration, signed-in join and recovery acceptance.

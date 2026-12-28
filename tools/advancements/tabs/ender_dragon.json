@@ -12,7 +12,7 @@
   "signature": {
     "node": "autocraft",
     "type": "recursion",
-    "challenge": "Teach, don't make: give the system a pattern once and it crafts the thing, and the parts of the thing, whenever it is asked. Two roads: AE2's assembler and pattern provider, or Create's factory gauges and redstone requester.",
+    "challenge": "Teach, don't make: give the system a pattern once and it crafts the thing, and the parts of the thing, whenever it is asked. Two roads: AE2's assembler and pattern provider, or Create's factory gauges and signal requester.",
     "keystones": [
       "ae2:molecular_assembler",
       "ae2:pattern_provider",
@@ -187,14 +187,14 @@
     "bulk_cell": {
       "pillar": "store",
       "parent": "network",
-      "icon": "megacells:bulk_item_cell",
-      "title": "One thing, without end",
-      "description": "Make a Bulk Item Cell. Keyed to one item, it holds as much of it as you can dig.",
+      "icon": "ae2:item_storage_cell_4k",
+      "title": "Storage for Blocks",
+      "description": "Build a 4k ME item storage cell at the engineering bench with a resonium component. Slot it into the drive to store building blocks. A bulk item cell also counts if you have one.",
       "criteria": [
         {
           "kind": "have",
-          "match": "megacells:bulk_item_cell",
-          "say": "A bulk item cell"
+          "match": "ae2:item_storage_cell_4k|megacells:bulk_item_cell",
+          "say": "A 4k ME item cell or a bulk item cell"
         }
       ],
       "required": false
@@ -487,7 +487,7 @@
       "required": false,
       "icon": "exile_frontier:starwake_crust",
       "title": "The Starwake",
-      "description": "With the Seal broken, fresh Second Starfall craters bleed alien matter across the land. It overtakes the Dissonance where they meet; a Harmonizer or bellbronze edging holds it back.",
+      "description": "Gather Starwake matter at a fresh Second Starfall crater after the Seal breaks. Use a Harmonizer or a border of bellbronze to keep it from spreading.",
       "criteria": [
         {
           "kind": "have",
@@ -525,7 +525,7 @@
       "frame": "task",
       "icon": "megacells:compression_card",
       "title": "Ingot or Block, as Asked",
-      "description": "A compression card (a matter ball) lets a bulk cell hand out what it holds as nuggets, ingots or blocks, whichever is asked for.",
+      "description": "Craft a compression card with a matter ball. Save it for the bulk cell in Above the Sky to withdraw the same metal as nuggets, ingots or blocks.",
       "criteria": [
         {
           "kind": "have",
@@ -574,7 +574,7 @@
       "frame": "task",
       "icon": "oritech:laser_receiver",
       "title": "Light to Current",
-      "description": "A laser receiver takes a beam in and gives three quarters of it out to the wires around it: the step down from light to current.",
+      "description": "Place a Laser Receiver in the path of a beam. Connect wires to draw power from it. The receiver converts three quarters of the beam’s power into electricity.",
       "criteria": [
         {
           "kind": "hint",
@@ -683,12 +683,12 @@
       "icon": "minecraft:nether_star",
       "title": "The Nether Star",
       "frame": "task",
-      "description": "Core step 1 of 23. Any one way does it: The Star (The Ender Dragon).",
+      "description": "The Wither drops the Nether Star. Pick it up where it fell.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:ender_dragon/nether_star",
-          "say": "Any way: The Star"
+          "say": "The Star"
         }
       ],
       "after": [
@@ -701,12 +701,12 @@
       "icon": "minecraft:beacon",
       "title": "A beacon",
       "frame": "task",
-      "description": "Core step 2 of 23. Any one way does it: A Light Upward (The Ender Dragon).",
+      "description": "Make a beacon from glass, obsidian and the Nether Star, and place it on a stepped base of metal blocks.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:ender_dragon/beacon",
-          "say": "Any way: A Light Upward"
+          "say": "A Light Upward"
         }
       ],
       "parent": "route_star"
@@ -717,12 +717,12 @@
       "icon": "exile_tinkers:starsteel_ingot",
       "title": "Starsteel",
       "frame": "task",
-      "description": "Core step 3 of 23. Any one way does it: Starsteel (Smithing).",
+      "description": "Pour 720 mB of molten steel over a Nether Star in a casting basin: eight starsteel ingots, and the star is spent.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_core:smithing/starsteel",
-          "say": "Any way: Starsteel"
+          "say": "Starsteel"
         }
       ],
       "parent": "route_star"
@@ -733,12 +733,12 @@
       "icon": "mysticalagriculture:infusion_altar",
       "title": "Ore from a seed",
       "frame": "task",
-      "description": "Core step 4 of 23. Any one way does it: Ore from a seed (The Ender Dragon).",
+      "description": "Place an Infusion Altar of steel and obsidian. On it a seed takes in a metal's essence, and grows it back each season.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:ender_dragon/essence_seeds",
-          "say": "Any way: Ore from a seed"
+          "say": "Ore from a seed"
         }
       ],
       "parent": "route_star"
@@ -749,12 +749,12 @@
       "icon": "exile_core:geiger_counter",
       "title": "Clicks: a Geiger counter",
       "frame": "task",
-      "description": "Core step 5 of 23. Any one way does it: Clicks (The Ender Dragon).",
+      "description": "Make a Geiger counter. It clicks faster near radiation: warm ore, fuel and reactors make you sick over a long day.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:ender_dragon/geiger",
-          "say": "Any way: Clicks"
+          "say": "Clicks"
         }
       ],
       "after": [
@@ -767,12 +767,12 @@
       "icon": "chemlib:lead_ingot",
       "title": "Lined with lead",
       "frame": "task",
-      "description": "Core step 6 of 23. Any one way does it: Lined with lead (The Ender Dragon).",
+      "description": "Work a lead sheet into your armour's lining at the worktable and wear it. It stops most of the dose.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:ender_dragon/lead_lining",
-          "say": "Any way: Lined with lead"
+          "say": "Lined with lead"
         }
       ],
       "parent": "route_geiger"
@@ -783,12 +783,12 @@
       "icon": "ae2:certus_quartz_crystal",
       "title": "The ME network",
       "frame": "task",
-      "description": "Core step 7 of 23. Any one way does it: The Network (The Ender Dragon).",
+      "description": "Place an ME Controller (it takes the Nether Star) and an ME Drive with storage cells. The network holds items and knows where each one is.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:ender_dragon/network",
-          "say": "Any way: The Network"
+          "say": "The Network"
         }
       ],
       "parent": "route_star",
@@ -802,12 +802,12 @@
       "icon": "ae2:storage_bus",
       "title": "Every store, one index",
       "frame": "task",
-      "description": "Core step 8 of 23. Any one way does it: Every store, one index (The Ender Dragon).",
+      "description": "Make a Storage Bus and put it on a vault, chest or drawer wall. The network counts what that store holds.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:ender_dragon/storage_bus",
-          "say": "Any way: Every store, one index"
+          "say": "Every store, one index"
         }
       ],
       "parent": "route_network"
@@ -815,15 +815,15 @@
     "route_bulk": {
       "pillar": "store",
       "required": true,
-      "icon": "megacells:bulk_item_cell",
-      "title": "A bulk cell",
+      "icon": "ae2:item_storage_cell_4k",
+      "title": "Make a storage cell for blocks",
       "frame": "task",
-      "description": "Core step 9 of 23. Any one way does it: One thing, without end (The Ender Dragon).",
+      "description": "Build a 4k ME item storage cell at the engineering bench with a resonium component. Slot it into the drive to store building blocks. A bulk item cell also counts if you have one.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:ender_dragon/bulk_cell",
-          "say": "Any way: One thing, without end"
+          "say": "Storage for Blocks"
         }
       ],
       "parent": "route_network"
@@ -834,12 +834,12 @@
       "icon": "ae2:molecular_assembler",
       "title": "Made to order",
       "frame": "challenge",
-      "description": "Core step 10 of 23. Any one way does it: Made to order (The Ender Dragon).",
+      "description": "Place a Molecular Assembler with patterns and the network crafts what you ask for; or a Factory Gauge, which orders a part's parts on the factory floor.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:ender_dragon/autocraft",
-          "say": "Any way: Made to order"
+          "say": "Made to order"
         }
       ],
       "parent": "route_network"
@@ -850,12 +850,12 @@
       "icon": "merequester:requester",
       "title": "Kept in stock",
       "frame": "task",
-      "description": "Core step 11 of 23. Any one way does it: Kept in stock (The Ender Dragon).",
+      "description": "Place a Requester on the network. It watches an item's count and orders more the moment it runs low.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:ender_dragon/requester",
-          "say": "Any way: Kept in stock"
+          "say": "Kept in stock"
         }
       ],
       "parent": "route_autocraft"
@@ -866,12 +866,12 @@
       "icon": "schematicenergistics:cannon_interface",
       "title": "Printed from the network",
       "frame": "task",
-      "description": "Core step 12 of 23. Any one way does it: Printed from the network (The Ender Dragon).",
+      "description": "Place a Cannon Interface by a schematicannon. Wired to the network, it feeds the cannon and has the network craft what's missing.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:ender_dragon/cannon_interface",
-          "say": "Any way: Printed from the network"
+          "say": "Printed from the network"
         }
       ],
       "parent": "route_network"
@@ -882,12 +882,12 @@
       "icon": "oritech:raw_uranium",
       "title": "Uranium",
       "frame": "task",
-      "description": "Core step 13 of 23. Any one way does it: Hot rock (Mining).",
+      "description": "Uranium and platinum ore. Carry a Geiger counter: raw uranium is radioactive.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_core:mining/uranium",
-          "say": "Any way: Hot rock"
+          "say": "Hot rock"
         }
       ],
       "parent": "route_lining"
@@ -898,12 +898,12 @@
       "icon": "oritech:reactor_controller",
       "title": "Fission",
       "frame": "task",
-      "description": "Core step 14 of 23. Any one way does it: Fission (The Ender Dragon).",
+      "description": "Place a Reactor Controller to build a fission reactor. Fuel rods behind thick walls give more power than any engine, and punish carelessness.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:ender_dragon/reactor",
-          "say": "Any way: Fission"
+          "say": "Fission"
         }
       ],
       "parent": "route_uranium"
@@ -914,12 +914,12 @@
       "icon": "oritech:advanced_battery",
       "title": "Power to carry",
       "frame": "task",
-      "description": "Core step 15 of 23. Any one way does it: Power to carry (The Ender Dragon).",
+      "description": "Make an Advanced Battery: a lithium cell that rides in a vehicle or on your back and runs what you plug into it.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:ender_dragon/battery",
-          "say": "Any way: Power to carry"
+          "say": "Power to carry"
         }
       ],
       "parent": "route_reactor"
@@ -930,12 +930,12 @@
       "icon": "aeronautics:levitite",
       "title": "An airship",
       "frame": "task",
-      "description": "Core step 16 of 23. Any one way does it: Airship (The Ender Dragon).",
+      "description": "Place levitite in an assembled ship. It floats on its own and holds the ship up with no burner lit.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:ender_dragon/airship",
-          "say": "Any way: Airship"
+          "say": "Airship"
         }
       ],
       "parent": "route_starsteel"
@@ -946,12 +946,12 @@
       "icon": "ars_nouveau:archmage_spell_book",
       "title": "Archmage's book",
       "frame": "task",
-      "description": "Core step 17 of 23. Any one way does it: The archmage book (Glyphcraft), The netherite tome (Spellcraft).",
+      "description": "Upgrade your spell book to the archmage tier to hold every glyph and form. A netherite spell book also completes this step.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_core:glyphcraft/archmage|exile_core:spellcraft/netherite_book",
-          "say": "Any way: The archmage book / The nether…"
+          "say": "Choose one: The archmage book / The net…"
         }
       ],
       "parent": "route_beacon",
@@ -965,12 +965,12 @@
       "icon": "minecraft:ender_eye",
       "title": "Eyes in the frame",
       "frame": "task",
-      "description": "Core step 18 of 23. Any one way does it: Eyes in the Frame (The Ender Dragon).",
+      "description": "Make eyes of ender from ender pearls and blaze powder. Thrown, one flies toward the Sealed Gate and drops near it. Gather 12.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:ender_dragon/eyes",
-          "say": "Any way: Eyes in the Frame"
+          "say": "Eyes in the Frame"
         }
       ],
       "parent": "route_star"
@@ -981,12 +981,12 @@
       "icon": "minecraft:mossy_stone_bricks",
       "title": "The stronghold",
       "frame": "task",
-      "description": "Core step 19 of 23. Any one way does it: The stronghold (The Ender Dragon).",
+      "description": "Follow thrown eyes to the Sealed Gate in the Hardlands: a gatehouse over a stair down to a vault of twelve frames round a lava well.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:ender_dragon/stronghold",
-          "say": "Any way: The stronghold"
+          "say": "The stronghold"
         }
       ],
       "parent": "route_eyes"
@@ -997,12 +997,12 @@
       "icon": "minecraft:end_portal_frame",
       "title": "Pass the Sealed Gate",
       "frame": "task",
-      "description": "Core step 20 of 23. Any one way does it: The Gate Unsealed (The Ender Dragon).",
+      "description": "The Wither's fall unseals every Sealed Gate. Until then the frames refuse eyes. After it, set an eye of ender in a frame of the gate's vault.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:ender_dragon/gate_open",
-          "say": "Any way: The Gate Unsealed"
+          "say": "The Gate Unsealed"
         }
       ],
       "parent": "route_stronghold"
@@ -1013,12 +1013,12 @@
       "icon": "minecraft:end_stone",
       "title": "The End",
       "frame": "task",
-      "description": "Core step 21 of 23. Any one way does it: The End (The Ender Dragon).",
+      "description": "Set an eye in each of the Sealed Gate's twelve frames to open the way to the End, an island of pale stone over nothing. Go through.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:ender_dragon/the_end",
-          "say": "Any way: The End"
+          "say": "The End"
         }
       ],
       "parent": "route_gate"
@@ -1029,12 +1029,12 @@
       "icon": "minecraft:dragon_egg",
       "title": "The Ender Dragon falls",
       "frame": "challenge",
-      "description": "Core step 22 of 23. Any one way does it: The Ender Dragon (The Ender Dragon).",
+      "description": "The Ender Dragon circles the End's island, healed by crystals on the pillars. Break the crystals, then kill it.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:ender_dragon/dragon_falls",
-          "say": "Any way: The Ender Dragon"
+          "say": "The Ender Dragon"
         }
       ],
       "parent": "route_end"
@@ -1045,15 +1045,155 @@
       "icon": "minecraft:end_crystal",
       "title": "Repel the Eclipse",
       "frame": "challenge",
-      "description": "Core step 23 of 23. Any one way does it: The Eclipse (The Ender Dragon).",
+      "description": "With the Seal broken, some days the sun goes dark at noon and the Starborn hunt. Their leader takes a trick from each crater it crosses. Drive them off before the light returns.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:ender_dragon/eclipse",
-          "say": "Any way: The Eclipse"
+          "say": "The Eclipse"
         }
       ],
       "parent": "route_dragon"
+    },
+    "frame_descent_rig": {
+      "pillar": "survive",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:phantom_membrane",
+      "title": "Descent Rig",
+      "description": "Hammer the frame shown in the plan. Rig a slow descent before the Dragon throws you from a tower. Use 1 × Phantom Membrane on the Descent Rig to gain Slow Falling for 3 min.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:worked_frame",
+          "match": "exile_core:descent_rig",
+          "say": "Work the Descent Rig"
+        }
+      ],
+      "recipe_items": [
+        "minecraft:end_stone",
+        "minecraft:iron_bars",
+        "exile_core:lead_bricks",
+        "minecraft:phantom_membrane"
+      ]
+    },
+    "frame_horizon_scope": {
+      "pillar": "explore",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:golden_carrot",
+      "title": "Horizon Scope",
+      "description": "Hammer the frame shown in the plan. See through the dark while searching the End towers. Use 2 × Golden Carrot on the Horizon Scope to gain Night Vision for 6 min.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:worked_frame",
+          "match": "exile_core:horizon_scope",
+          "say": "Work the Horizon Scope"
+        }
+      ],
+      "recipe_items": [
+        "minecraft:end_stone",
+        "minecraft:quartz_block",
+        "exile_core:lead_glass",
+        "minecraft:golden_carrot"
+      ]
+    },
+    "frame_pearl_recovery": {
+      "pillar": "move",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:ender_eye",
+      "title": "Pearl Recovery",
+      "description": "Hammer the frame shown in the plan. Recover pearls from spare Eyes after opening the portal. Keep them for jumps between ledges. Use 1 × Ender Eye on the Pearl Recovery to get 1 × Ender Pearl.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:worked_frame",
+          "match": "exile_core:pearl_recovery",
+          "say": "Work the Pearl Recovery"
+        }
+      ],
+      "recipe_items": [
+        "minecraft:end_stone",
+        "minecraft:glass",
+        "minecraft:obsidian",
+        "minecraft:ender_eye"
+      ]
+    },
+    "frame_charge_retort": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:fire_charge",
+      "title": "Charge Retort",
+      "description": "Hammer the frame shown in the plan. Recover blaze powder from surplus fire charges for Eyes of Ender. Use 3 × Fire Charge on the Charge Retort to get 1 × Blaze Powder.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:worked_frame",
+          "match": "exile_core:charge_retort",
+          "say": "Work the Charge Retort"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:lead_glass",
+        "exile_core:lead_bricks",
+        "minecraft:obsidian",
+        "minecraft:fire_charge"
+      ]
+    },
+    "frame_void_anchor": {
+      "pillar": "fight",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:obsidian",
+      "title": "Void Anchor",
+      "description": "Hammer the frame shown in the plan. Brace for the Dragon’s blows while tearing down the caged crystals. Use 4 × Obsidian on the Void Anchor to gain Resistance for 2 min.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:worked_frame",
+          "match": "exile_core:void_anchor",
+          "say": "Work the Void Anchor"
+        }
+      ],
+      "recipe_items": [
+        "minecraft:end_stone",
+        "minecraft:iron_block",
+        "minecraft:obsidian"
+      ]
+    },
+    "frame_rbmk": {
+      "pillar": "power",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "hbm:rbmk_console",
+      "title": "RBMK Reactor",
+      "description": "Build the column grid around the console. Plan cooling and rod control before loading fuel for steam and isotope production. Assemble the plan and strike the frame with a hammer.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:formed",
+          "match": "hbm:rbmk_*",
+          "say": "Form the RBMK Reactor"
+        }
+      ],
+      "recipe_items": [
+        "hbm:rbmk_console"
+      ]
     }
   }
 }

@@ -1,5 +1,5 @@
 {
-  "parent": "exile_frontier:shards_and_steam/route_ranged",
+  "parent": "exile_frontier:shards_and_steam/route_bellbronze",
   "display": {
     "icon": {
       "id": "minecraft:bell"
@@ -24,11 +24,23 @@
         ],
         "any": false
       }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:shards_and_steam/route_ranged"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
     [
       "c0"
+    ],
+    [
+      "after"
     ]
   ]
 }

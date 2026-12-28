@@ -1,0 +1,75 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_core"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tide"
+    }
+  ],
+  "parent": "exile_frontier:shards_and_steam/angler_dark",
+  "display": {
+    "icon": {
+      "id": "tide:dripstone_darter"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.shards_and_steam.angler_limestone"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.shards_and_steam.angler_limestone.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "exile_core:catch",
+        "match": "tide:dripstone_darter",
+        "count": 1
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "exile_core:catch",
+        "match": "tide:crystal_shrimp",
+        "count": 1
+      }
+    },
+    "c2": {
+      "trigger": "exile_core:where",
+      "conditions": {
+        "biome": "minecraft:dripstone_caves"
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:shards_and_steam/angler_dark"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "c1"
+    ],
+    [
+      "c2"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

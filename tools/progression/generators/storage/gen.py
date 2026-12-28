@@ -319,9 +319,9 @@ for g in ["storagedrawers:meta_*", "storagedrawers:upgrade_conversion", "storage
 
 # ================================================================== Sophisticated Backpacks and Core
 LOOM, TAI = "exile:loom", "tailoring"
-row("sophisticatedbackpacks", "sophisticatedbackpacks:*", 1, "Upgrade base (leather, string, iron) at the loom", "keep", LOOM, TAI,
+row("sophisticatedbackpacks", "sophisticatedbackpacks:*", 1, "Upgrade base (Dry Leather, string, iron) at the loom", "keep", LOOM, TAI,
     notes="Default for upgrades; rows below override")
-row("sophisticatedbackpacks", "sophisticatedbackpacks:backpack", 1, "Leather, string, brass and the Tuned Core (Act 1)", "hook", LOOM, TAI,
+row("sophisticatedbackpacks", "sophisticatedbackpacks:backpack", 1, "2 Dry Leather, 2 string, 2 iron ingots and the Tuned Core (Act 1)", "hook", LOOM, TAI,
     mechanism="core-hook", notes="Worn in the Curios back slot; 9 slots (18 -> 27). Core clamps the player inventory to 18 (#95, #16)")
 row("sophisticatedbackpacks", "sophisticatedbackpacks:iron_backpack", 4, "Steel and the Keeper's Crucible (Act 4)", "recipe", LOOM, TAI,
     notes="18 slots (-> 36), 2 upgrade slots")
@@ -334,7 +334,7 @@ row("sophisticatedbackpacks", "sophisticatedbackpacks:copper_backpack", "-", "me
 row("sophisticatedbackpacks", "sophisticatedbackpacks:gold_backpack", "-", "merge", "merge", replaced_by="sophisticatedbackpacks:diamond_backpack",
     notes="Four tiers on the four inventory steps")
 SB = "sophisticatedbackpacks:"
-for i, a, g in [("upgrade_base", 1, "Leather, string, iron"), ("pickup_upgrade", 1, "Sticky piston, string"),
+for i, a, g in [("upgrade_base", 1, "Dry Leather, string, iron"), ("pickup_upgrade", 1, "Sticky piston, string"),
                 ("filter_upgrade", 1, "String, redstone"), ("deposit_upgrade", 1, "Piston, crate, iron"),
                 ("restock_upgrade", 1, "Sticky piston, crate"), ("refill_upgrade", 1, "Ender pearl, crate"),
                 ("advanced_filter_upgrade", 2, "Gold (Act 2)"), ("magnet_upgrade", 3, "Lapis (Act 3)"),
@@ -497,8 +497,9 @@ edit_key("storagedrawers:copper_storage_upgrade", {"#": I("minecraft:echo_shard"
 edit_key("storagedrawers:iron_storage_upgrade", {"#": T("c:gems/certus_quartz"), "/": T("c:ingots/nickel"), "R": RES}, ["/R/", "#X#", "///"])
 # Sophisticated Backpacks
 o = json.loads(json.dumps(R[SB + "backpack"]))
-o["key"] = {"S": T("c:strings"), "L": T("c:leathers"), "B": T("c:ingots/brass"), "C": I("exile_frontier:tuned_core")}
-o["pattern"] = ["SLS", "BCB", "LLL"]; put(SB + "backpack", o)
+o["key"] = {"S": T("c:strings"), "L": I("exile_core:dry_leather"), "B": T("c:ingots/iron"), "C": I("exile_frontier:tuned_core")}
+o["pattern"] = ["SLS", "BCB", " L "]; put(SB + "backpack", o)
+edit_key(SB + "upgrade_base", {"L": I("exile_core:dry_leather")})
 o = json.loads(json.dumps(R[SB + "iron_backpack"]))
 o["key"] = {"B": I(SB + "backpack"), "S": T("c:ingots/steel"), "K": I("exile_frontier:keepers_crucible")}
 o["pattern"] = ["SKS", "SBS", "SSS"]; put(SB + "iron_backpack", o)

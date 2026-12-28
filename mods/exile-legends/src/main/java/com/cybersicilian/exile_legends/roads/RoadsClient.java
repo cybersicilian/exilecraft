@@ -20,5 +20,6 @@ public final class RoadsClient {
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(RoadsInit.PEDDLER.get(), FolkRenderer::of);
         event.registerEntityRenderer(RoadsInit.WAYFARER.get(), FolkRenderer::of);
+        if (RoadsInit.TREAD_TRADER != null) event.registerEntityRenderer(RoadsInit.TREAD_TRADER.get(), FolkRenderer::of);
     }
 }

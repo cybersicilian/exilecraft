@@ -5,7 +5,7 @@
       "modid": "exile_commons"
     }
   ],
-  "parent": "exile_frontier:tolling_ring/route_road",
+  "parent": "exile_frontier:tolling_ring/route_pack_goods",
   "display": {
     "icon": {
       "id": "exile_commons:garnet_bead"
@@ -31,11 +31,23 @@
         ],
         "any": true
       }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:tolling_ring/route_road"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
     [
       "c0"
+    ],
+    [
+      "after"
     ]
   ]
 }

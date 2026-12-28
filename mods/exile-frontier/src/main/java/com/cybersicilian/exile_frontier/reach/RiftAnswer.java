@@ -17,10 +17,19 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 final class RiftAnswer {
     enum Way { WAIT, HELD, SHARD, QUIET, HEARTH, DRIVE, COOL, GROUND, SUN }
 
-    record Reading(Way way, boolean ready) {
+    enum Gap { NONE, OPPOSITE, UNLIT, SHADED, INSULATE }
+
+    record Reading(Way way, boolean ready, Gap gap, BlockPos focus) {
+        Reading(Way way, boolean ready) { this(way, ready, Gap.NONE, null); }
+
+        static Reading missing(Way way, Gap gap, BlockPos focus) {
+            return new Reading(way, false, gap, focus.immutable());
+        }
+
         Component direction() {
             if (ready) return Component.translatable("exile_frontier.rift.ready");
-            return Component.translatable("exile_frontier.rift." + way.name().toLowerCase(Locale.ROOT));
+            String key = gap == Gap.NONE ? way.name() : gap.name();
+            return Component.translatable("exile_frontier.rift." + key.toLowerCase(Locale.ROOT));
         }
     }
 
@@ -44,36 +53,56 @@ final class RiftAnswer {
 
     static Reading inspect(ServerLevel level, BlockPos pos, BlockState state, ServerPlayer player) {
         Way way = way(level, pos, state);
-        boolean ready = switch (way) {
-            case WAIT, HELD, SHARD -> false;
-            case QUIET -> muffled(level, pos);
-            case COOL -> GlassmeltRule.isCooled(level, pos);
-            case GROUND -> adjacent(level, pos, way) && StrikefieldsRule.isGrounded(player);
-            case HEARTH, DRIVE, SUN -> adjacent(level, pos, way);
+        return switch (way) {
+            case WAIT, HELD, SHARD -> new Reading(way, false);
+            case QUIET -> wool(level, pos);
+            case COOL -> new Reading(way, GlassmeltRule.isCooled(level, pos));
+            case HEARTH, DRIVE, SUN, GROUND -> adjacent(level, pos, way, player);
         };
-        return new Reading(way, ready);
     }
 
-    static boolean muffled(ServerLevel level, BlockPos pos) {
+    /** Two wool faces at a corner are not an opposite pair. Mark the actual missing face. */
+    static Reading wool(ServerLevel level, BlockPos pos) {
+        Reading partial = new Reading(Way.QUIET, false);
         for (Direction d : new Direction[] {Direction.NORTH, Direction.EAST}) {
-            if (level.getBlockState(pos.relative(d)).is(BlockTags.WOOL)
-                    && level.getBlockState(pos.relative(d.getOpposite())).is(BlockTags.WOOL)) return true;
+            BlockPos first = pos.relative(d), other = pos.relative(d.getOpposite());
+            boolean left = level.getBlockState(first).is(BlockTags.WOOL);
+            boolean right = level.getBlockState(other).is(BlockTags.WOOL);
+            if (left && right) return new Reading(Way.QUIET, true);
+            if (left || right) partial = Reading.missing(Way.QUIET, Gap.OPPOSITE, left ? other : first);
         }
-        return false;
+        return partial;
     }
 
-    private static boolean adjacent(ServerLevel level, BlockPos pos, Way way) {
+    /** A usable site wins over an earlier partial match on any other face. */
+    private static Reading adjacent(ServerLevel level, BlockPos pos, Way way, ServerPlayer player) {
+        Reading partial = new Reading(way, false);
         for (Direction d : Direction.values()) {
             BlockPos p = pos.relative(d);
             BlockState b = level.getBlockState(p);
-            if (switch (way) {
-                case HEARTH -> b.is(BlockTags.CAMPFIRES) && b.getOptionalValue(BlockStateProperties.LIT).orElse(false);
-                case DRIVE -> KineticSpeed.at(level, p) > 0;
-                case GROUND -> b.is(Blocks.LIGHTNING_ROD);
-                case SUN -> LongNoonRule.isMirror(b) && level.canSeeSky(p.above());
-                default -> false;
-            }) return true;
+            switch (way) {
+                case HEARTH -> {
+                    if (!b.is(BlockTags.CAMPFIRES)) continue;
+                    if (b.getOptionalValue(BlockStateProperties.LIT).orElse(false)) return new Reading(way, true);
+                    partial = Reading.missing(way, Gap.UNLIT, p);
+                }
+                case DRIVE -> {
+                    if (KineticSpeed.at(level, p) > 0) return new Reading(way, true);
+                }
+                case GROUND -> {
+                    if (b.is(Blocks.LIGHTNING_ROD)) {
+                        return StrikefieldsRule.isGrounded(player) ? new Reading(way, true)
+                                : Reading.missing(way, Gap.INSULATE, p);
+                    }
+                }
+                case SUN -> {
+                    if (!LongNoonRule.isMirror(b)) continue;
+                    if (level.canSeeSky(p.above())) return new Reading(way, true);
+                    partial = Reading.missing(way, Gap.SHADED, p);
+                }
+                default -> { }
+            }
         }
-        return false;
+        return partial;
     }
 }

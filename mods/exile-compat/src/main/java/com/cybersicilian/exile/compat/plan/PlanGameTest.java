@@ -5,6 +5,14 @@ import com.cybersicilian.exile.rules.multiblock.BlockMatcher;
 import com.cybersicilian.exile.rules.multiblock.plan.BlockPlan;
 import com.cybersicilian.exile_core.api.FormedMultiblock;
 import com.cybersicilian.exile_core.multiblock.MultiblockTable;
+import com.cybersicilian.exile_core.multiblock.FrameGuide;
+import com.cybersicilian.exile_core.multiblock.ConstructionOrders;
+import com.cybersicilian.exile_core.multiblock.ConstructionOrders.Request;
+import com.cybersicilian.exile_core.multiblock.ConstructionOrders.Status;
+import net.minecraft.core.GlobalPos;
+import com.projectreddog.minetorio.blueprint.GhostBlockEntity;
+import io.netty.buffer.Unpooled;
+import net.minecraft.network.FriendlyByteBuf;
 import com.projectreddog.minetorio.blueprint.Blueprint;
 import java.util.ArrayList;
 import java.util.List;
@@ -46,12 +54,218 @@ public final class PlanGameTest {
         for (ResourceLocation id : MultiblockTable.INSTANCE.ids()) {
             Optional<BlockPlan> plan = PlanBlueprints.plan(id, b -> 0);
             if (plan.isEmpty()) { incomplete.add(id.toString()); continue; }
+            BlockPlan layout = plan.get();
+            FrameGuide guide = FrameGuide.of(MultiblockTable.INSTANCE.get(id).orElseThrow(), layout);
+            FriendlyByteBuf buf = new FriendlyByteBuf(Unpooled.buffer());
+            try {
+                var listing = new FrameGuide.Listing(List.of(guide));
+                FrameGuide.Listing.CODEC.encode(buf, listing);
+                helper.assertTrue(FrameGuide.Listing.CODEC.decode(buf).equals(listing), "guide round trip " + id);
+            } finally {
+                buf.release();
+            }
+            for (var cell : layout.cells()) {
+                char key = guide.layers().get(cell.y()).get(cell.z()).charAt(cell.x());
+                helper.assertTrue(cell.key() == key && guide.palette().get(key).chosen().equals(cell.block()), "wrong layer " + id);
+            }
+            if (layout.complete()) {
+                var blueprint = PlanBlueprints.blueprint(layout);
+                for (Direction facing : Direction.Plane.HORIZONTAL) {
+                    var corner = Blueprint.stampCorner(blueprint, AT, facing);
+                    var rotation = Blueprint.rotation(blueprint, facing);
+                    var entries = Blueprint.entries(helper.getLevel(), blueprint, corner, rotation);
+                    var places = new java.util.HashSet<BlockPos>();
+                    for (var entry : entries) places.add(entry.offset());
+                    for (var cell : layout.cells()) {
+                        helper.assertTrue(places.remove(guide.position(AT, facing, cell.x(), cell.y(), cell.z())),
+                                "hologram differs from construction blueprint " + id + " " + facing);
+                    }
+                    helper.assertTrue(places.isEmpty(), "extra robot cells " + id);
+                }
+            }
             List<Character> missing = plan.get().unresolved().stream().filter(k -> !onlyAbsentMods(id, k)).toList();
             if (!missing.isEmpty() || plan.get().cells().isEmpty()) incomplete.add(id + " " + missing);
         }
         helper.assertTrue(!MultiblockTable.INSTANCE.ids().isEmpty(), "no multiblock definitions loaded");
         helper.assertTrue(incomplete.isEmpty(), "plans with keys no block was found for: " + incomplete);
         helper.succeed();
+    }
+
+    @GameTest(template = "empty", templateNamespace = ExileCompat.MOD_ID, batch = BATCH)
+    public static void oldPaperIsOnlyABookmark(GameTestHelper helper) {
+        var player = com.cybersicilian.exile_core.progress.ProgressGameTest.player(helper, "journal_test");
+        var rows = FrameGuide.listing(player).rows();
+        helper.assertTrue(rows.stream().allMatch(r -> r.act() == 0), "later act visible to a new player");
+        helper.assertTrue(rows.stream().anyMatch(r -> r.id().equals(STOREHOUSE)), "missing Landfall storehouse");
+        var stack = new net.minecraft.world.item.ItemStack(Plans.PLAN.get());
+        var data = new CompoundTag();
+        data.putString("Plan", STOREHOUSE.toString());
+        stack.set(net.minecraft.core.component.DataComponents.CUSTOM_DATA, net.minecraft.world.item.component.CustomData.of(data));
+        helper.assertTrue(STOREHOUSE.equals(PlanItem.bookmark(stack)), "lost old plan bookmark");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", templateNamespace = ExileCompat.MOD_ID, batch = "exile_private_designs")
+    public static void copyDraftReopenAndOrder(GameTestHelper h) {
+        clear(h);
+        var p = com.cybersicilian.exile_core.progress.ProgressGameTest.player(h, "designer");
+        var other = com.cybersicilian.exile_core.progress.ProgressGameTest.player(h, "other");
+        var level = h.getLevel();
+        BlockPos a = h.absolutePos(AT);
+        p.setPos(a.getX() + .5, a.getY(), a.getZ() + 2.5);
+        other.setPos(p.getX(), p.getY(), p.getZ());
+        var site = GlobalPos.of(level.dimension(), a);
+        var log = Blocks.OAK_LOG.defaultBlockState().setValue(net.minecraft.world.level.block.RotatedPillarBlock.AXIS, Direction.Axis.X);
+        level.setBlockAndUpdate(a, log);
+        level.setBlockAndUpdate(a.east(), Blocks.CHEST.defaultBlockState());
+        ((net.minecraft.world.level.block.entity.ChestBlockEntity)level.getBlockEntity(a.east()))
+                .setItem(0, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND));
+        var first = new PlanNetwork.Request(PlanNetwork.Action.FIRST, site, PlanNetwork.NONE);
+        var last = new PlanNetwork.Request(PlanNetwork.Action.SECOND, GlobalPos.of(level.dimension(), a.east()),
+                PlanNetwork.NONE);
+        h.assertTrue(PlanNetwork.handle(p, first, 5).result() == PlanNetwork.Result.LOCKED, "early copy");
+        h.assertTrue(PlanNetwork.handle(p, last, 6).result() == PlanNetwork.Result.RANGE, "missing corner");
+        PlanNetwork.handle(p, first, 6);
+        var result = PlanNetwork.handle(p, last, 6);
+        h.assertTrue(result.result() == PlanNetwork.Result.SAVED && !DesignLibrary.of(p).get(result.selected()).page().toString().contains("diamond"), "copied inventory");
+        var buf = new FriendlyByteBuf(Unpooled.buffer());
+        try {
+            PlanNetwork.Library.CODEC.encode(buf, result);
+            h.assertTrue(PlanNetwork.Library.CODEC.decode(buf).equals(result), "library wire format");
+        } finally { buf.release(); }
+        Design design = DesignLibrary.of(p).get(result.selected());
+        h.assertTrue(design.width() == 2 && design.state('A').equals(log), "lost orientation");
+        h.assertTrue(DesignLibrary.of(other).get(design.id()) == null, "another player's copy");
+        var order = new Request(11, design.id(), GlobalPos.of(level.dimension(), a.south()), Direction.NORTH,
+                ConstructionOrders.layout(design.guide()));
+        h.assertTrue(new DroneOrders(order).prepare(other, 6) == Status.DENIED, "built another player's copy");
+        var job = new DroneOrders(order);
+        h.assertTrue(job.prepare(p, 6) == Status.QUEUED && job.step(p), "copy did not dispatch");
+        h.assertTrue(level.getBlockEntity(a.south()) instanceof GhostBlockEntity ghost && ghost.target().equals(log), "wrong log axis");
+        p.getInventory().setItem(0, new net.minecraft.world.item.ItemStack(Blocks.STONE));
+        var draft = new Design.Builder(2, 1, 1);
+        draft.add(0, 0, 0, log);
+        draft.add(1, 0, 0, Blocks.STONE.defaultBlockState());
+        var save = new DesignTransfer(DesignTransfer.Mode.SAVE, site, design.id(), 0, true,
+                DesignData.encode(draft.finish(Design.fresh(), "East wall")));
+        h.assertTrue(PlanNetwork.upload(p, save, 6).result() == PlanNetwork.Result.RANGE, "no workbench");
+        level.setBlockAndUpdate(a, Plans.BENCH.get().defaultBlockState());
+        var edited = PlanNetwork.upload(p, save, 6);
+        h.assertTrue(edited.result() == PlanNetwork.Result.SAVED && DesignLibrary.of(p).titles().size() == 1
+                && DesignLibrary.of(p).get(edited.selected()).state('B').is(Blocks.STONE), "draft failed");
+        h.assertTrue(PlanNetwork.upload(p, save, 6).result() == PlanNetwork.Result.CHANGED, "stale revision accepted");
+        h.assertTrue(new DroneOrders(order).prepare(p, 6) == Status.DENIED, "stale order accepted");
+        var remove = new PlanNetwork.Request(PlanNetwork.Action.REMOVE, site, edited.selected());
+        PlanNetwork.handle(p, remove, 6);
+        h.assertTrue(DesignLibrary.of(p).titles().isEmpty(), "could not remove design");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", templateNamespace = ExileCompat.MOD_ID, batch = BATCH)
+    public static void buildingLibraryAndShareCodes(GameTestHelper h) {
+        var p = com.cybersicilian.exile_core.progress.ProgressGameTest.player(h, "builder");
+        var other = com.cybersicilian.exile_core.progress.ProgressGameTest.player(h, "recipient");
+        var site = GlobalPos.of(h.getLevel().dimension(), h.absolutePos(AT));
+        var lib = DesignLibrary.of(p);
+        var block = Blocks.STONE.defaultBlockState();
+        var archived = new CompoundTag();
+        var legacy = new CompoundTag();
+        var palette = new net.minecraft.nbt.ListTag();
+        palette.add(net.minecraft.nbt.NbtUtils.writeBlockState(block));
+        legacy.put("Palette", palette);
+        var legacyId = Design.fresh();
+        legacy.putString("Id", legacyId.toString());
+        legacy.putString("Name", "Original");
+        legacy.putInt("Width", 1);
+        legacy.putInt("Height", 1);
+        legacy.putInt("Depth", 1);
+        legacy.putString("Cells", "A");
+        var originals = new net.minecraft.nbt.ListTag();
+        originals.add(legacy);
+        archived.put("exile_compat:designs", originals);
+        p.getPersistentData().put(net.minecraft.world.entity.player.Player.PERSISTED_NBT_TAG, archived);
+        h.assertTrue(DesignLibrary.of(p).get(legacyId).state('A').equals(block) && originals.isEmpty(), "old journal migration");
+        var tower = new Design.Builder(48, 32, 40);
+        for (int y = 0; y < 32; y++) for (int z = 0; z < 40; z++) for (int x = 0; x < 48; x++)
+            if (y % 4 == 0 || x == 0 || x == 47 || z == 0 || z == 39) tower.add(x, y, z, block);
+        var hall = tower.finish(Design.fresh(), "Great hall");
+        lib.put(hall);
+        for (int i = 0; i < 40; i++) {
+            var one = new Design.Builder(1, 1, 1);
+            one.add(0, 0, 0, block);
+            lib.put(one.finish(Design.fresh(), "House " + i));
+        }
+        var lookup = h.getLevel().registryAccess();
+        var reloaded = DesignLibrary.read(lib.save(new CompoundTag(), lookup), lookup);
+        h.assertTrue(reloaded.titles().size() == 42 && reloaded.get(hall.id()).guide().equals(hall.guide()), "lost building after reload");
+        String code = com.projectreddog.minetorio.blueprint.BlueprintCode.of(hall.page());
+        var contents = com.projectreddog.minetorio.blueprint.BlueprintCode.read(code, BuiltInRegistries.BLOCK.asLookup());
+        var shared = Design.fromPage(contents.blueprint());
+        h.assertTrue(shared != null && shared.guide().layers().equals(hall.guide().layers()), "MineTorio code round trip");
+        var parts = new ArrayList<DesignTransfer>();
+        DesignTransfer.upload(DesignTransfer.Mode.IMPORT, site, hall.id(), shared, parts::add);
+        h.assertTrue(parts.size() > 1, "expected multiple payloads");
+        h.assertTrue(PlanNetwork.upload(other, parts.getFirst(), 5).result() == PlanNetwork.Result.LOCKED, "early import");
+        h.assertTrue(PlanNetwork.upload(other, parts.getLast(), 6).result() == PlanNetwork.Result.INVALID, "truncated transfer");
+        PlanNetwork.Library answer = null;
+        for (var part : parts) answer = PlanNetwork.upload(other, part, 6);
+        h.assertTrue(answer != null && answer.result() == PlanNetwork.Result.SAVED && !answer.selected().equals(hall.id()), "share ID");
+        var copy = DesignLibrary.of(other).get(answer.selected());
+        h.assertTrue(copy.guide().layers().equals(hall.guide().layers()) && !DesignLibrary.of(other).contains(hall.id()), "private copy");
+        h.assertTrue(!PlanNetwork.fits(BlockPos.ZERO, BlockPos.ZERO.above(Design.HEIGHT)), "overheight");
+        h.assertTrue(!PlanNetwork.fits(BlockPos.ZERO, BlockPos.ZERO.east(Design.SIDE)), "overwidth");
+        h.succeed();
+    }
+
+    /** Supply the reached act explicitly so the Core + MineTorio harness needs no Frontier advancement tabs. */
+    @GameTest(template = "empty", templateNamespace = ExileCompat.MOD_ID, batch = "exile_drone_orders")
+    public static void emptyHandsOrderMissingCellsAtTheHologram(GameTestHelper h) {
+        clear(h);
+        var player = com.cybersicilian.exile_core.progress.ProgressGameTest.player(h, "drone_test");
+        var level = h.getLevel();
+        BlockPos at = h.absolutePos(AT);
+        player.setPos(at.getX() + 0.5, at.getY(), at.getZ() + 2.5);
+        h.assertTrue(player.getMainHandItem().isEmpty() && player.getOffhandItem().isEmpty(), "empty hands");
+        var id = ResourceLocation.parse("exile_core:gravel_riddle");
+        var layout = PlanBlueprints.plan(id, b -> 0).orElseThrow();
+        var frame = FrameGuide.of(MultiblockTable.INSTANCE.get(id).orElseThrow(), layout);
+        var site = GlobalPos.of(level.dimension(), at);
+        var order = new Request(7, id, site, Direction.EAST, ConstructionOrders.layout(frame));
+        FriendlyByteBuf buf = new FriendlyByteBuf(Unpooled.buffer());
+        try {
+            Request.CODEC.encode(buf, order);
+            h.assertTrue(Request.CODEC.decode(buf).equals(order), "order round trip");
+            var reply = new ConstructionOrders.Reply(7, Status.QUEUED, 4, 1);
+            ConstructionOrders.Reply.CODEC.encode(buf, reply);
+            h.assertTrue(ConstructionOrders.Reply.CODEC.decode(buf).equals(reply), "reply round trip");
+        } finally {
+            buf.release();
+        }
+        h.assertTrue(new DroneOrders(order).prepare(player, 5) == Status.DENIED, "robots before Act 6");
+        var future = new Request(8, ResourceLocation.parse("exile_core:factory_hall"), site, Direction.EAST, 0);
+        h.assertTrue(new DroneOrders(future).prepare(player, 6) == Status.DENIED, "future frame");
+        var stale = new Request(9, id, site, Direction.EAST, order.layout() + 1);
+        h.assertTrue(new DroneOrders(stale).prepare(player, 6) == Status.STALE, "stale materials");
+        var far = new Request(10, id, GlobalPos.of(level.dimension(), at.east(50)), Direction.NORTH, order.layout());
+        h.assertTrue(new DroneOrders(far).prepare(player, 6) == Status.RANGE, "out of reach");
+        level.setBlockAndUpdate(at, Blocks.COBBLESTONE.defaultBlockState());
+        var job = new DroneOrders(order);
+        h.assertTrue(job.prepare(player, 6) == Status.QUEUED, "could not send the projection");
+        // A real block arrives between confirmation and the first tick. It must survive.
+        level.setBlockAndUpdate(at.above(), Blocks.GOLD_BLOCK.defaultBlockState());
+        h.assertTrue(job.step(player), "six cells fit in a single tick");
+        h.assertTrue(level.getBlockState(at).is(Blocks.COBBLESTONE)
+                && level.getBlockState(at.above()).is(Blocks.GOLD_BLOCK), "overwrote a real block");
+        for (var cell : layout.cells()) {
+            var pos = frame.position(at, Direction.EAST, cell.x(), cell.y(), cell.z());
+            if (pos.equals(at) || pos.equals(at.above())) continue;
+            h.assertTrue(level.getBlockEntity(pos) instanceof GhostBlockEntity ghost && ghost.wantsRobot(level.getGameTime())
+                    && BuiltInRegistries.BLOCK.getKey(ghost.target().getBlock()).toString().equals(cell.block()),
+                    "wrong robot target at " + pos);
+        }
+        level.setBlockAndUpdate(at.above(), Blocks.GRAVEL.defaultBlockState());
+        h.assertTrue(new DroneOrders(order).prepare(player, 6) == Status.NOTHING, "duplicate jobs");
+        h.succeed();
     }
 
     @GameTest(template = "empty", templateNamespace = ExileCompat.MOD_ID, batch = GHOST_BATCH)
@@ -62,6 +276,9 @@ public final class PlanGameTest {
         Blueprint.stamp(helper.getLevel(), page, helper.absolutePos(AT), Direction.NORTH, false, null, Long.MAX_VALUE);
         helper.runAfterDelay(2, () -> {
             int ghosts = count(helper, pos -> BuiltInRegistries.BLOCK.getKey(helper.getLevel().getBlockState(pos).getBlock()).equals(GHOST));
+            int jobs = count(helper, pos -> helper.getLevel().getBlockEntity(pos) instanceof GhostBlockEntity ghost
+                    && ghost.wantsRobot(helper.getLevel().getGameTime()));
+            helper.assertTrue(jobs == plan.cells().size(), "construction robots can see " + jobs + " of " + plan.cells().size());
             helper.assertTrue(ghosts == plan.cells().size(), "ghosts " + ghosts + ", planned " + plan.cells().size());
             helper.succeed();
         });

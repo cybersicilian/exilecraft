@@ -5,7 +5,7 @@
       "modid": "twilightforest"
     }
   ],
-  "parent": "exile_frontier:slag_regent/route_twilight",
+  "parent": "exile_frontier:slag_regent/route_tw_metals",
   "display": {
     "icon": {
       "id": "twilightforest:naga_scale"
@@ -39,6 +39,15 @@
         ],
         "any": false
       }
+    },
+    "after:exile_frontier:slag_regent/route_twilight": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:slag_regent/route_twilight"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
@@ -47,6 +56,9 @@
     ],
     [
       "after"
+    ],
+    [
+      "after:exile_frontier:slag_regent/route_twilight"
     ]
   ]
 }

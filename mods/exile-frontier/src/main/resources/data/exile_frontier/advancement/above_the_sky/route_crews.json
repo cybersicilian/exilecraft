@@ -5,7 +5,7 @@
       "modid": "mobs_of_mythology"
     }
   ],
-  "parent": "exile_frontier:above_the_sky/root",
+  "parent": "exile_frontier:above_the_sky/route_moon_home",
   "display": {
     "icon": {
       "id": "mobs_of_mythology:gear"
@@ -39,6 +39,33 @@
         ],
         "any": false
       }
+    },
+    "after:exile_frontier:above_the_sky/root": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:above_the_sky/root"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:above_the_sky/route_leviathan": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:above_the_sky/route_leviathan"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:above_the_sky/route_foreman": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:above_the_sky/route_foreman"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
@@ -47,6 +74,15 @@
     ],
     [
       "after"
+    ],
+    [
+      "after:exile_frontier:above_the_sky/root"
+    ],
+    [
+      "after:exile_frontier:above_the_sky/route_leviathan"
+    ],
+    [
+      "after:exile_frontier:above_the_sky/route_foreman"
     ]
   ]
 }

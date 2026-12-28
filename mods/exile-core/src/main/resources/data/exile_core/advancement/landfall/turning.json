@@ -5,7 +5,7 @@
       "modid": "create"
     }
   ],
-  "parent": "exile_core:landfall/copper",
+  "parent": "exile_core:landfall/alloy",
   "display": {
     "icon": {
       "id": "create:water_wheel"
@@ -45,13 +45,38 @@
         "count": 1
       }
     },
-    "after": {
+    "after:exile_core:landfall/alloy": {
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_core:landfall/clay",
-          "exile_core:landfall/copper",
-          "exile_core:landfall/glide"
+          "exile_core:landfall/alloy"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_core:landfall/clay": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_core:landfall/clay"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_core:landfall/route_gear_up": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_core:landfall/route_gear_up"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_core:landfall/route_alloy": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_core:landfall/route_alloy"
         ],
         "any": false
       }
@@ -68,7 +93,16 @@
       "c2"
     ],
     [
-      "after"
+      "after:exile_core:landfall/alloy"
+    ],
+    [
+      "after:exile_core:landfall/clay"
+    ],
+    [
+      "after:exile_core:landfall/route_gear_up"
+    ],
+    [
+      "after:exile_core:landfall/route_alloy"
     ]
   ]
 }

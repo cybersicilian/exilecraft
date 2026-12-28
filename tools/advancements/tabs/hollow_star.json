@@ -211,6 +211,27 @@
       ],
       "required": true
     },
+    "landing": {
+      "pillar": "move",
+      "parent": "cannon_fired",
+      "required": false,
+      "icon": "minecraft:ender_pearl",
+      "title": "The Landing",
+      "description": "The shot opens the muzzle for one night. Watch the firing to travel through, or step from the crown into the muzzle. You arrive on the Landing in the Dark Realm.",
+      "criteria": [
+        {
+          "kind": "raw",
+          "trigger": "minecraft:changed_dimension",
+          "conditions": {
+            "to": "exile_frontier:dark_realm"
+          },
+          "say": "Enter the Dark Realm"
+        }
+      ],
+      "exists": [
+        "exile_frontier:cannon_frame"
+      ]
+    },
     "hollow_star": {
       "pillar": "fight",
       "after": [
@@ -227,7 +248,7 @@
       ],
       "icon": "minecraft:heavy_core",
       "title": "The Hollow Star",
-      "description": "Set the four Reaches' keys in the Stellar Cannon's chargers. When the Cannon fires, cross the drifting rubble to the Landing and kill the Hollow Star.",
+      "description": "Crouch and use a smithing table with both hands empty to check your gear. Head south from the Landing and cross the rubble where the Star leaves solid ground.",
       "criteria": [
         {
           "kind": "kill",
@@ -385,19 +406,36 @@
         }
       ]
     },
+    "rift_frame": {
+      "pillar": "build",
+      "parent": "stellar_cannon",
+      "required": false,
+      "icon": "minecraft:iron_block",
+      "title": "Frame a Rift",
+      "description": "Follow the Lodestar to a rift. Gather 16 crying obsidian for the four pillars. Set aside 65 iron blocks for a 7×7 base and a hollow 5×5 lintel. Leave the rift inside the front window.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "minecraft:crying_obsidian",
+          "say": "Gather 16 crying obsidian",
+          "count": 16
+        }
+      ]
+    },
     "rift_stabilizer": {
       "pillar": "move",
       "required": false,
       "icon": "minecraft:crying_obsidian",
       "title": "Hold the tear open",
-      "description": "Build a rift stabilizer round a rift: a 7x7 iron footing, four crying-obsidian anchors round a window, an iron lintel with a laser port, struck with any hammer. Feed it a laser and use its plate to step through.",
+      "description": "Frame one rift in a 3×4 window. Four crying obsidian posts, four high, support the lintel. Hammer the frame. Aim a laser at the rear port. Crouch with both hands empty to check the front-left plate. Stand to cross.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "exile_frontier:rift_stabilizer",
           "say": "Use a formed rift stabilizer"
         }
-      ]
+      ],
+      "parent": "rift_frame"
     },
     "reach_foci": {
       "pillar": "magic",
@@ -530,442 +568,6 @@
         }
       ]
     },
-    "route_cores": {
-      "pillar": "fight",
-      "required": true,
-      "icon": "exile_frontier:leviathan_core",
-      "title": "The three engine cores",
-      "frame": "task",
-      "description": "Core step 1 of 22. Any one way does it: The Leviathan Core (The Hollow Star), The Foreman Core (The Hollow Star), The Harrier Core (The Hollow Star).",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:hollow_star/leviathan_core|exile_frontier:hollow_star/foreman_core|exile_frontier:hollow_star/harrier_core",
-          "say": "Any way: The Leviathan Core / The Forem…"
-        }
-      ],
-      "exists": [
-        "exile_frontier:leviathan_core"
-      ],
-      "after": [
-        "exile_frontier:above_the_sky/route_leviathan",
-        "exile_frontier:above_the_sky/route_foreman",
-        "exile_frontier:above_the_sky/route_harrier"
-      ]
-    },
-    "route_lodestar": {
-      "pillar": "explore",
-      "required": true,
-      "icon": "exile_frontier:lodestar",
-      "title": "The Lodestar",
-      "frame": "task",
-      "description": "Core step 2 of 22. Any one way does it: The Lodestar (The Hollow Star).",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:hollow_star/lodestar",
-          "say": "Any way: The Lodestar"
-        }
-      ],
-      "after": [
-        "exile_frontier:above_the_sky/route_selenarch"
-      ]
-    },
-    "route_cannon": {
-      "pillar": "explore",
-      "required": true,
-      "icon": "minecraft:lodestone",
-      "title": "Reach the Stellar Cannon",
-      "frame": "task",
-      "description": "Core step 3 of 22. Any one way does it: The Stellar Cannon (The Hollow Star).",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:hollow_star/stellar_cannon",
-          "say": "Any way: The Stellar Cannon"
-        }
-      ],
-      "parent": "route_lodestar"
-    },
-    "route_frame": {
-      "pillar": "build",
-      "required": true,
-      "icon": "exile_frontier:cannon_frame",
-      "title": "Build the Cannon's frame from the cores",
-      "frame": "task",
-      "description": "Core step 4 of 22. Any one way does it: The Cannon's Frame (The Hollow Star).",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:hollow_star/cannon_frame",
-          "say": "Any way: The Cannon's Frame"
-        }
-      ],
-      "exists": [
-        "exile_frontier:cannon_frame"
-      ],
-      "after": [
-        "route_cannon",
-        "route_cores"
-      ]
-    },
-    "route_coil": {
-      "pillar": "make",
-      "required": true,
-      "icon": "exile_core:pyrrhium_coil",
-      "title": "A Pyrrhium coil",
-      "frame": "task",
-      "description": "Core step 5 of 22. Any one way does it: Heat without fuel (The Hollow Star).",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:hollow_star/pyrrhium_coil",
-          "say": "Any way: Heat without fuel"
-        }
-      ],
-      "exists": [
-        "exile_core:pyrrhium_coil"
-      ],
-      "after": [
-        "route_frame"
-      ]
-    },
-    "route_rifts": {
-      "pillar": "make",
-      "required": true,
-      "icon": "minecraft:map",
-      "title": "Rifts erupt; ward your base",
-      "frame": "task",
-      "description": "Core step 6 of 22, not in the pack yet: Rifts erupt; ward your base.",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:hollow_star/root",
-          "say": "Not in the pack yet"
-        }
-      ],
-      "exists": [
-        "exile_core:route_10_rifts_pending"
-      ],
-      "after": [
-        "route_cannon"
-      ]
-    },
-    "route_stabilizer": {
-      "pillar": "move",
-      "required": true,
-      "icon": "minecraft:crying_obsidian",
-      "title": "Stabilize a rift",
-      "frame": "task",
-      "description": "Core step 7 of 22. Any one way does it: Hold the tear open (The Hollow Star).",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:hollow_star/rift_stabilizer",
-          "say": "Any way: Hold the tear open"
-        }
-      ],
-      "after": [
-        "route_rifts"
-      ]
-    },
-    "route_reach_motion": {
-      "pillar": "explore",
-      "required": true,
-      "icon": "minecraft:clock",
-      "title": "Enter the Reach of motion",
-      "frame": "task",
-      "description": "Core step 8 of 22. Any one way does it: The Stillwork, Reach of the Hour (The Hollow Star).",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:hollow_star/reach_stillwork",
-          "say": "Any way: The Stillwork, Reach of the Ho…"
-        }
-      ],
-      "parent": "route_stabilizer"
-    },
-    "route_escapement": {
-      "pillar": "fight",
-      "required": true,
-      "icon": "minecraft:clock",
-      "title": "The Escapement falls",
-      "frame": "challenge",
-      "description": "Core step 9 of 22. Any one way does it: The Escapement (The Hollow Star).",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:hollow_star/escapement",
-          "say": "Any way: The Escapement"
-        }
-      ],
-      "exists": [
-        "exile_frontier:key_of_motion"
-      ],
-      "after": [
-        "route_reach_motion"
-      ]
-    },
-    "route_reach_heat": {
-      "pillar": "explore",
-      "required": true,
-      "icon": "minecraft:magma_block",
-      "title": "Enter the Reach of heat",
-      "frame": "task",
-      "description": "Core step 10 of 22. Any one way does it: The Glassmelt, Reach of the Hearth (The Hollow Star).",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:hollow_star/reach_glassmelt",
-          "say": "Any way: The Glassmelt, Reach of the He…"
-        }
-      ],
-      "parent": "route_stabilizer"
-    },
-    "route_wyrm": {
-      "pillar": "fight",
-      "required": true,
-      "icon": "minecraft:magma_block",
-      "title": "The Crucible Wyrm falls",
-      "frame": "challenge",
-      "description": "Core step 11 of 22. Any one way does it: The Crucible Wyrm (The Hollow Star).",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:hollow_star/crucible_wyrm",
-          "say": "Any way: The Crucible Wyrm"
-        }
-      ],
-      "exists": [
-        "exile_frontier:key_of_heat"
-      ],
-      "after": [
-        "route_reach_heat"
-      ]
-    },
-    "route_reach_current": {
-      "pillar": "explore",
-      "required": true,
-      "icon": "minecraft:lightning_rod",
-      "title": "Enter the Reach of current",
-      "frame": "task",
-      "description": "Core step 12 of 22. Any one way does it: The Strikefields, Reach of the Word (The Hollow Star).",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:hollow_star/reach_strikefields",
-          "say": "Any way: The Strikefields, Reach of the…"
-        }
-      ],
-      "parent": "route_stabilizer"
-    },
-    "route_tyrant": {
-      "pillar": "fight",
-      "required": true,
-      "icon": "minecraft:lightning_rod",
-      "title": "The Arc Tyrant falls",
-      "frame": "challenge",
-      "description": "Core step 13 of 22. Any one way does it: The Arc Tyrant (The Hollow Star).",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:hollow_star/arc_tyrant",
-          "say": "Any way: The Arc Tyrant"
-        }
-      ],
-      "exists": [
-        "exile_frontier:key_of_current"
-      ],
-      "after": [
-        "route_reach_current"
-      ]
-    },
-    "route_reach_light": {
-      "pillar": "explore",
-      "required": true,
-      "icon": "minecraft:smooth_quartz",
-      "title": "Enter the Reach of light",
-      "frame": "task",
-      "description": "Core step 14 of 22. Any one way does it: The Long Noon, Reach of the Way (The Hollow Star).",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:hollow_star/reach_long_noon",
-          "say": "Any way: The Long Noon, Reach of the Way"
-        }
-      ],
-      "parent": "route_stabilizer"
-    },
-    "route_choir": {
-      "pillar": "fight",
-      "required": true,
-      "icon": "minecraft:amethyst_cluster",
-      "title": "The Prism Choir falls",
-      "frame": "challenge",
-      "description": "Core step 15 of 22. Any one way does it: The Prism Choir (The Hollow Star).",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:hollow_star/prism_choir",
-          "say": "Any way: The Prism Choir"
-        }
-      ],
-      "exists": [
-        "exile_frontier:key_of_light"
-      ],
-      "after": [
-        "route_reach_light"
-      ]
-    },
-    "route_residents": {
-      "pillar": "settle",
-      "required": true,
-      "icon": "minecraft:clock",
-      "title": "Bring the Reach residents home",
-      "frame": "task",
-      "description": "Core step 16 of 22. Any one way does it: Stranded Iterations (The Hollow Star).",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:hollow_star/reach_residents",
-          "say": "Any way: Stranded Iterations"
-        }
-      ],
-      "after": [
-        "route_escapement",
-        "route_wyrm",
-        "route_tyrant",
-        "route_choir"
-      ]
-    },
-    "route_prismium": {
-      "pillar": "make",
-      "required": true,
-      "icon": "exile_frontier:prismium_ingot",
-      "title": "Prismium",
-      "frame": "task",
-      "description": "Core step 17 of 22. Any one way does it: Prismium (The Hollow Star).",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:hollow_star/prismium",
-          "say": "Any way: Prismium"
-        }
-      ],
-      "after": [
-        "route_escapement",
-        "route_wyrm",
-        "route_tyrant",
-        "route_choir"
-      ]
-    },
-    "route_lens": {
-      "pillar": "make",
-      "required": true,
-      "icon": "exile_frontier:starlit_lens",
-      "title": "The Starlit Lens",
-      "frame": "challenge",
-      "description": "Core step 18 of 22. Any one way does it: The Cannon's Lens (The Hollow Star).",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:hollow_star/lens",
-          "say": "Any way: The Cannon's Lens"
-        }
-      ],
-      "exists": [
-        "exile_frontier:starlit_lens"
-      ],
-      "after": [
-        "route_prismium"
-      ]
-    },
-    "route_chargers": {
-      "pillar": "make",
-      "required": true,
-      "icon": "minecraft:map",
-      "title": "Set the four keys in the chargers",
-      "frame": "task",
-      "description": "Core step 19 of 22, not in the pack yet: Set the four keys in the chargers.",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:hollow_star/root",
-          "say": "Not in the pack yet"
-        }
-      ],
-      "exists": [
-        "exile_core:route_10_chargers_pending"
-      ],
-      "after": [
-        "route_frame",
-        "route_coil",
-        "route_lens"
-      ]
-    },
-    "route_fire": {
-      "pillar": "fight",
-      "required": true,
-      "icon": "minecraft:end_rod",
-      "title": "Fire the Cannon",
-      "frame": "challenge",
-      "description": "Core step 20 of 22. Any one way does it: The Stellar Cannon Fires (The Hollow Star).",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:hollow_star/cannon_fired",
-          "say": "Any way: The Stellar Cannon Fires"
-        }
-      ],
-      "exists": [
-        "exile_frontier:cannon_frame"
-      ],
-      "after": [
-        "route_chargers"
-      ]
-    },
-    "route_landing": {
-      "pillar": "make",
-      "required": true,
-      "icon": "minecraft:map",
-      "title": "Cross to the Landing",
-      "frame": "task",
-      "description": "Core step 21 of 22, not in the pack yet: The approach and the Landing (#3200).",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:hollow_star/root",
-          "say": "Not in the pack yet"
-        }
-      ],
-      "exists": [
-        "exile_core:route_10_landing_pending"
-      ],
-      "after": [
-        "route_fire"
-      ]
-    },
-    "route_star": {
-      "pillar": "fight",
-      "required": true,
-      "icon": "minecraft:heavy_core",
-      "title": "The Hollow Star falls",
-      "frame": "challenge",
-      "description": "Core step 22 of 22. Any one way does it: The Hollow Star (The Hollow Star).",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:hollow_star/hollow_star",
-          "say": "Any way: The Hollow Star"
-        }
-      ],
-      "exists": [
-        "exile_frontier:hollow_star_spawn_egg"
-      ],
-      "after": [
-        "route_landing"
-      ]
-    },
     "reach_hazards": {
       "pillar": "survive",
       "frame": "goal",
@@ -1075,6 +677,603 @@
           "match": "learned",
           "say": "Clear the Recurrence"
         }
+      ]
+    },
+    "route_cores": {
+      "pillar": "fight",
+      "required": true,
+      "icon": "exile_frontier:leviathan_core",
+      "title": "The three engine cores",
+      "frame": "task",
+      "description": "Collect a core from each of the three war engines. Take the Leviathan, Foreman and Harrier cores to the Cannon and keep them together for its tungsten frame.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:hollow_star/leviathan_core",
+          "say": "The Leviathan Core"
+        },
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:hollow_star/foreman_core",
+          "say": "The Foreman Core"
+        },
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:hollow_star/harrier_core",
+          "say": "The Harrier Core"
+        }
+      ],
+      "exists": [
+        "exile_frontier:leviathan_core"
+      ],
+      "after": [
+        "exile_frontier:above_the_sky/route_leviathan",
+        "exile_frontier:above_the_sky/route_foreman",
+        "exile_frontier:above_the_sky/route_harrier"
+      ]
+    },
+    "route_lodestar": {
+      "pillar": "explore",
+      "required": true,
+      "icon": "exile_frontier:lodestar",
+      "title": "The Lodestar",
+      "frame": "task",
+      "description": "The Selenarch's core: every fighter at its first kill gets one. It points like a compass to the four Reach stars.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:hollow_star/lodestar",
+          "say": "The Lodestar"
+        }
+      ],
+      "after": [
+        "exile_frontier:above_the_sky/route_selenarch"
+      ]
+    },
+    "route_cannon": {
+      "pillar": "explore",
+      "required": true,
+      "icon": "minecraft:lodestone",
+      "title": "Reach the Stellar Cannon",
+      "frame": "task",
+      "description": "Reach the Stellar Cannon at the south pole: sail due south from the Foundry to the Boundary Seas, or climb the Rising. Its four chargers on the crown take the Reaches' keys.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:hollow_star/stellar_cannon",
+          "say": "The Stellar Cannon"
+        }
+      ],
+      "parent": "route_lodestar"
+    },
+    "route_frame": {
+      "pillar": "build",
+      "required": true,
+      "icon": "exile_frontier:cannon_frame",
+      "title": "Build the Cannon's frame from the cores",
+      "frame": "task",
+      "description": "Cage the three war engines' cores in tungsten and seat the frame on the Stellar Cannon's crown. It is the gun's firing seat, and the Starlit Lens is set in it.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:hollow_star/cannon_frame",
+          "say": "The Cannon's Frame"
+        }
+      ],
+      "exists": [
+        "exile_frontier:cannon_frame"
+      ],
+      "after": [
+        "route_cannon",
+        "route_cores"
+      ]
+    },
+    "route_coil": {
+      "pillar": "make",
+      "required": true,
+      "icon": "exile_core:pyrrhium_coil",
+      "title": "A Pyrrhium coil",
+      "frame": "task",
+      "description": "Wind Pyrrhium dust round a copper spool at the Engineering bench. Close eight coils round one block and every coil of the ring burns at Starfire with nothing to feed it.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:hollow_star/pyrrhium_coil",
+          "say": "Heat without fuel"
+        }
+      ],
+      "exists": [
+        "exile_core:pyrrhium_coil"
+      ],
+      "after": [
+        "route_frame"
+      ]
+    },
+    "route_rifts": {
+      "pillar": "build",
+      "required": true,
+      "icon": "minecraft:iron_block",
+      "title": "Prepare a rift frame",
+      "frame": "task",
+      "description": "Follow the Lodestar to a rift. Gather 16 crying obsidian for the four pillars. Set aside 65 iron blocks for a 7×7 base and a hollow 5×5 lintel. Leave the rift inside the front window.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:hollow_star/rift_frame",
+          "say": "Frame a Rift"
+        }
+      ],
+      "parent": "route_cannon"
+    },
+    "route_stabilizer": {
+      "pillar": "move",
+      "required": true,
+      "icon": "minecraft:crying_obsidian",
+      "title": "Stabilize a rift",
+      "frame": "task",
+      "description": "Frame one rift in a 3×4 window. Four crying obsidian posts, four high, support the lintel. Hammer the frame. Aim a laser at the rear port. Crouch with both hands empty to check the front-left plate. Stand to cross.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:hollow_star/rift_stabilizer",
+          "say": "Hold the tear open"
+        }
+      ],
+      "parent": "route_rifts"
+    },
+    "route_reach_motion": {
+      "pillar": "explore",
+      "required": true,
+      "icon": "minecraft:clock",
+      "title": "Enter the Reach of motion",
+      "frame": "task",
+      "description": "Step through a stabilized rift into the Stillwork, a plain of stopped clockwork where the great wheels move one tooth an hour. Only rotation works well here.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:hollow_star/reach_stillwork",
+          "say": "The Stillwork, Reach of the Hour"
+        }
+      ],
+      "parent": "route_stabilizer"
+    },
+    "route_escapement": {
+      "pillar": "fight",
+      "required": true,
+      "icon": "minecraft:clock",
+      "title": "The Escapement falls",
+      "frame": "challenge",
+      "description": "The Escapement walks the Great Dial above the Gearward. Wound, it stops time, and only what it lays down moves. Kill it.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:hollow_star/escapement",
+          "say": "The Escapement"
+        }
+      ],
+      "exists": [
+        "exile_frontier:key_of_motion"
+      ],
+      "after": [
+        "route_reach_motion"
+      ]
+    },
+    "route_reach_heat": {
+      "pillar": "explore",
+      "required": true,
+      "icon": "minecraft:magma_block",
+      "title": "Enter the Reach of heat",
+      "frame": "task",
+      "description": "Step through a stabilized rift into the Glassmelt, a crust of dark glass over a molten floor. Heat is free here; cooling is the cost.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:hollow_star/reach_glassmelt",
+          "say": "The Glassmelt, Reach of the Hearth"
+        }
+      ],
+      "parent": "route_stabilizer"
+    },
+    "route_wyrm": {
+      "pillar": "fight",
+      "required": true,
+      "icon": "minecraft:magma_block",
+      "title": "The Crucible Wyrm falls",
+      "frame": "challenge",
+      "description": "The Crucible Wyrm swims the molten sea of the Kiln's drowned harbour. Nothing reaches it from the decks: ride it. Kill it.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:hollow_star/crucible_wyrm",
+          "say": "The Crucible Wyrm"
+        }
+      ],
+      "exists": [
+        "exile_frontier:key_of_heat"
+      ],
+      "after": [
+        "route_reach_heat"
+      ]
+    },
+    "route_reach_current": {
+      "pillar": "explore",
+      "required": true,
+      "icon": "minecraft:lightning_rod",
+      "title": "Enter the Reach of current",
+      "frame": "task",
+      "description": "Step through a stabilized rift into the Strikefields, copper country under a storm that never ends. Current comes only from the sky.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:hollow_star/reach_strikefields",
+          "say": "The Strikefields, Reach of the Word"
+        }
+      ],
+      "parent": "route_stabilizer"
+    },
+    "route_tyrant": {
+      "pillar": "fight",
+      "required": true,
+      "icon": "minecraft:lightning_rod",
+      "title": "The Arc Tyrant falls",
+      "frame": "challenge",
+      "description": "The Arc Tyrant leaps between the spires of the Switchhouse roof, in the Stormwire's endless storm. Throw the breaker first and it lands on earth. Kill it.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:hollow_star/arc_tyrant",
+          "say": "The Arc Tyrant"
+        }
+      ],
+      "exists": [
+        "exile_frontier:key_of_current"
+      ],
+      "after": [
+        "route_reach_current"
+      ]
+    },
+    "route_reach_light": {
+      "pillar": "explore",
+      "required": true,
+      "icon": "minecraft:smooth_quartz",
+      "title": "Enter the Reach of light",
+      "frame": "task",
+      "description": "Step through a stabilized rift into the Long Noon, a salt flat where the sun stands at noon. Power travels only as light.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:hollow_star/reach_long_noon",
+          "say": "The Long Noon, Reach of the Way"
+        }
+      ],
+      "parent": "route_stabilizer"
+    },
+    "route_choir": {
+      "pillar": "fight",
+      "required": true,
+      "icon": "minecraft:amethyst_cluster",
+      "title": "The Prism Choir falls",
+      "frame": "challenge",
+      "description": "In the Prism's belfry the Tolling Ring hangs again, grown in crystal, and sings in light. Its mirrors send the song back to it. Kill it.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:hollow_star/prism_choir",
+          "say": "The Prism Choir"
+        }
+      ],
+      "exists": [
+        "exile_frontier:key_of_light"
+      ],
+      "after": [
+        "route_reach_light"
+      ]
+    },
+    "route_residents": {
+      "pillar": "settle",
+      "required": true,
+      "icon": "minecraft:clock",
+      "title": "Bring the Reach residents home",
+      "frame": "task",
+      "description": "Each Reach holds one Iteration who fell with its star: the Horologist, the Glassblower, the Lineman and the Lens-grinder. Once the Reach's keeper falls, talk to them and they come home to a town.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:hollow_star/reach_residents",
+          "say": "Stranded Iterations"
+        }
+      ],
+      "after": [
+        "route_escapement",
+        "route_wyrm",
+        "route_tyrant",
+        "route_choir"
+      ]
+    },
+    "route_prismium": {
+      "pillar": "make",
+      "required": true,
+      "icon": "exile_frontier:prismium_ingot",
+      "title": "Prismium",
+      "frame": "task",
+      "description": "Mine Prismium ore in the Long Noon's crust and alloy four raw Prismium with Pyrrhium dust at a roasting hearth standing at Starfire heat: only a closed ring of Pyrrhium coils gives it.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:hollow_star/prismium",
+          "say": "Prismium"
+        }
+      ],
+      "parent": "route_reach_light",
+      "after": [
+        "route_coil"
+      ]
+    },
+    "route_lens": {
+      "pillar": "make",
+      "required": true,
+      "icon": "exile_frontier:starlit_lens",
+      "title": "The Starlit Lens",
+      "frame": "challenge",
+      "description": "Alloy Prismium from the Long Noon at Starfire heat, then grind it on an inscriber in a clean room between Tensium and Fulgurium dust: the lens the Cannon's crown is missing.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:hollow_star/lens",
+          "say": "The Cannon's Lens"
+        }
+      ],
+      "exists": [
+        "exile_frontier:starlit_lens"
+      ],
+      "after": [
+        "route_prismium"
+      ]
+    },
+    "route_chargers": {
+      "pillar": "power",
+      "required": true,
+      "icon": "exile_frontier:key_of_light",
+      "title": "Set the four keys in the chargers",
+      "frame": "task",
+      "description": "Wake each of the crown's four chargers with star matter, then set a Reach key in each cradle: Motion, Heat, Current and Light.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:hollow_star/cannon_charged",
+          "say": "Four Keys, Four Chargers"
+        }
+      ],
+      "exists": [
+        "exile_frontier:key_of_motion"
+      ],
+      "after": [
+        "route_frame",
+        "route_coil",
+        "route_lens"
+      ]
+    },
+    "route_fire": {
+      "pillar": "fight",
+      "required": true,
+      "icon": "minecraft:end_rod",
+      "title": "Fire the Cannon",
+      "frame": "challenge",
+      "description": "With the lens in the frame and the four keys in the chargers, fire the Stellar Cannon from its frame. The shot opens the way to the Hollow Star.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:hollow_star/cannon_fired",
+          "say": "The Stellar Cannon Fires"
+        }
+      ],
+      "exists": [
+        "exile_frontier:cannon_frame"
+      ],
+      "after": [
+        "route_chargers"
+      ]
+    },
+    "route_landing": {
+      "pillar": "move",
+      "required": true,
+      "icon": "minecraft:ender_pearl",
+      "title": "Cross to the Landing",
+      "frame": "task",
+      "description": "The shot opens the muzzle for one night. Watch the firing to travel through, or step from the crown into the muzzle. You arrive on the Landing in the Dark Realm.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:hollow_star/landing",
+          "say": "The Landing"
+        }
+      ],
+      "exists": [
+        "exile_frontier:cannon_frame"
+      ],
+      "parent": "route_fire"
+    },
+    "route_star": {
+      "pillar": "fight",
+      "required": true,
+      "icon": "minecraft:heavy_core",
+      "title": "The Hollow Star falls",
+      "frame": "challenge",
+      "description": "Crouch and use a smithing table with both hands empty to check your gear. Head south from the Landing and cross the rubble where the Star leaves solid ground.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:hollow_star/hollow_star",
+          "say": "The Hollow Star"
+        }
+      ],
+      "exists": [
+        "exile_frontier:hollow_star_spawn_egg"
+      ],
+      "after": [
+        "route_landing"
+      ]
+    },
+    "frame_escapement_mill": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_frontier:raw_tensium",
+      "title": "Escapement Mill",
+      "description": "Hammer the frame shown in the plan. Grind ore from the Stillwork for the top layer of the Starlit Lens. Use 2 × Raw Tensium on the Escapement Mill to get 1 × Tensium Dust.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:worked_frame",
+          "match": "exile_core:escapement_mill",
+          "say": "Work the Escapement Mill"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:steel_bricks",
+        "minecraft:copper_block",
+        "minecraft:polished_blackstone",
+        "exile_frontier:raw_tensium"
+      ]
+    },
+    "frame_ember_chimney": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:pyrrhium_dust",
+      "title": "Ember Chimney",
+      "description": "Hammer the frame shown in the plan. Turn Glassmelt heat into a burst of mining speed for the Prismium dig. Use 1 × Pyrrhium Dust on the Ember Chimney to gain Haste for 5 min.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:worked_frame",
+          "match": "exile_core:ember_chimney",
+          "say": "Work the Ember Chimney"
+        }
+      ],
+      "recipe_items": [
+        "minecraft:tinted_glass",
+        "minecraft:magma_block",
+        "minecraft:polished_basalt",
+        "exile_core:pyrrhium_dust"
+      ]
+    },
+    "frame_storm_ground": {
+      "pillar": "power",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_frontier:fulgurium_wire",
+      "title": "Storm Ground",
+      "description": "Hammer the frame shown in the plan. Ground spent spire wiring to recover the lower layer of the Starlit Lens. Use 6 × Fulgurium Wire on the Storm Ground to get 1 × Fulgurium Dust.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:worked_frame",
+          "match": "exile_core:storm_ground",
+          "say": "Work the Storm Ground"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:lead_glass",
+        "minecraft:iron_bars",
+        "minecraft:cut_copper",
+        "exile_frontier:fulgurium_wire"
+      ]
+    },
+    "frame_prism_veil": {
+      "pillar": "explore",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:prismium_dust",
+      "title": "Prism Veil",
+      "description": "Hammer the frame shown in the plan. Scout the Long Noon unseen. Stow visible armour first. Use 1 × Prismium Dust on the Prism Veil to gain Invisibility for 4 min.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:worked_frame",
+          "match": "exile_core:prism_veil",
+          "say": "Work the Prism Veil"
+        }
+      ],
+      "recipe_items": [
+        "minecraft:calcite",
+        "minecraft:tinted_glass",
+        "minecraft:smooth_quartz",
+        "exile_core:prismium_dust"
+      ]
+    },
+    "frame_starfire_temper": {
+      "pillar": "fight",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:blaze_powder",
+      "title": "Starfire Temper",
+      "description": "Hammer the frame shown in the plan. Prepare for the Hollow Star’s close passes with Pyrrhium heat. Use 4 × Blaze Powder on the Starfire Temper to gain Strength for 150 s.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:worked_frame",
+          "match": "exile_core:starfire_temper",
+          "say": "Work the Starfire Temper"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:pyrrhium_coil",
+        "minecraft:smooth_quartz",
+        "minecraft:obsidian",
+        "minecraft:blaze_powder"
+      ]
+    },
+    "frame_cloning_vat": {
+      "pillar": "settle",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "create:content_observer",
+      "title": "Cloning Vat",
+      "description": "Supply a genome sample at the reader and keep the growth chamber clear to raise a creature far from its habitat. Assemble the plan and strike the frame with a hammer.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:formed",
+          "match": "exile_core:cloning_vat",
+          "say": "Form the Cloning Vat"
+        }
+      ],
+      "recipe_items": [
+        "create:content_observer"
+      ]
+    },
+    "frame_rift_stabilizer": {
+      "pillar": "explore",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:crying_obsidian",
+      "title": "Rift Stabilizer",
+      "description": "Anchor a rift on its iron footing. Once the frame stands, use the stabilizer to open a path to the Reaches. Assemble the plan and strike the frame with a hammer.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:formed",
+          "match": "exile_frontier:rift_stabilizer",
+          "say": "Form the Rift Stabilizer"
+        }
+      ],
+      "recipe_items": [
+        "minecraft:crying_obsidian"
       ]
     }
   }

@@ -1,0 +1,70 @@
+{
+  "_comment": "Recover dust for Fluix crystals from spare timers. Use 2 × 1 Second Timer on the Relay Stripper to get 3 × Cinnabar Dust.",
+  "controller": "C",
+  "layers": [
+    [
+      "BBB",
+      "BBB",
+      "BCB"
+    ],
+    [
+      " S ",
+      "S S",
+      "   "
+    ],
+    [
+      " S ",
+      "SSS",
+      "   "
+    ]
+  ],
+  "keys": {
+    "B": "exile_core:steel_bricks",
+    "S": "minecraft:copper_block",
+    "C": "exile_core:lead_glass"
+  },
+  "form": {
+    "parts": {
+      "C": "plate",
+      "S": "frame",
+      "B": "bed"
+    },
+    "control": {
+      "part": "plate",
+      "face": "south"
+    },
+    "process": {
+      "input": "exile_core:timer_1s",
+      "cost": 2,
+      "recovery": 110,
+      "output": "minecraft:redstone",
+      "count": 3
+    },
+    "mechanism": "drum",
+    "model": "exile_core:formed/relay_stripper",
+    "body": {
+      "scale": 1,
+      "at": [
+        8,
+        24,
+        -8
+      ]
+    },
+    "signature": {
+      "part": "drum",
+      "model": "exile_core:formed/relay_stripper_drum",
+      "pivot": [
+        8,
+        24,
+        -8
+      ],
+      "axis": "x",
+      "motion": "spin",
+      "scale": 1
+    }
+  },
+  "upgrades": {
+    "slots": 4,
+    "act": 7
+  }
+}

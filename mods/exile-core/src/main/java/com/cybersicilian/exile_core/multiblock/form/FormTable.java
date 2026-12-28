@@ -28,6 +28,9 @@ public final class FormTable extends SimpleJsonResourceReloadListener {
     private volatile Map<ResourceLocation, FormSpec> specs = Map.of();
     private volatile Map<ResourceLocation, ControlPart> controls = Map.of();
     private volatile Map<ResourceLocation, FormLook> looks = Map.of();
+    private volatile Map<ResourceLocation, HandProcess> processes = Map.of();
+
+    Optional<FormedBehaviour> process(ResourceLocation id) { return Optional.ofNullable(processes.get(id)); }
 
     private FormTable() { super(new Gson(), "exile/multiblocks"); }
 
@@ -47,11 +50,20 @@ public final class FormTable extends SimpleJsonResourceReloadListener {
         Map<ResourceLocation, FormSpec> out = new LinkedHashMap<>();
         Map<ResourceLocation, ControlPart> controlParts = new LinkedHashMap<>();
         Map<ResourceLocation, FormLook> lookOf = new LinkedHashMap<>();
+        Map<ResourceLocation, HandProcess> jobs = new LinkedHashMap<>();
         files.forEach((id, json) -> {
             if (!json.isJsonObject() || !json.getAsJsonObject().has("form")) return;
             try {
                 JsonObject form = GsonHelper.getAsJsonObject(json.getAsJsonObject(), "form");
-                out.put(id, parse(form));
+                FormSpec spec = parse(form);
+                if (form.has("process")) {
+                    JsonObject job = GsonHelper.getAsJsonObject(form, "process");
+                    // A Core-only world can lack a material supplied by a companion mod.
+                    String ns = ResourceLocation.parse(GsonHelper.getAsString(job, "input")).getNamespace();
+                    if (!ns.equals("minecraft") && !net.neoforged.fml.ModList.get().isLoaded(ns)) return;
+                    jobs.put(id, HandProcess.parse(job));
+                }
+                out.put(id, spec);
                 ControlPart.parse(form).ifPresent(c -> controlParts.put(id, c));
                 FormLook look = FormLook.parse(form);
                 if (!look.isEmpty()) lookOf.put(id, look);
@@ -59,6 +71,7 @@ public final class FormTable extends SimpleJsonResourceReloadListener {
                 ExileCore.LOGGER.error("Bad form block in multiblock file {}: {}", id, ex.getMessage());
             }
         });
+        processes = Collections.unmodifiableMap(jobs);
         specs = Collections.unmodifiableMap(out);
         controls = Collections.unmodifiableMap(controlParts);
         looks = Collections.unmodifiableMap(lookOf);

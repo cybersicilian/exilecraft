@@ -43,7 +43,11 @@
       "#minecraft:wooden_fences"
     ],
     "T": "animal_feeding_trough:feeding_trough",
-    "B": "minecraft:barrel",
+    "B": [
+      "exile_core:oak_chest",
+      "#c:chests/wooden",
+      "minecraft:barrel"
+    ],
     "G": [
       "minecraft:spruce_fence_gate",
       "#minecraft:fence_gates"

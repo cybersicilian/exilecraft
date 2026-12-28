@@ -31,9 +31,32 @@ final class ReachLanding extends SavedData {
     static Arrival arrive(ServerLevel level) { return arrive(level, STANDARD); }
 
     static Arrival arrive(ServerLevel level, EntityDimensions standing) {
+        return arrive(level, space(standing));
+    }
+
+    private static Space space(EntityDimensions standing) {
         // A centred traveller occupies adjacent cells as soon as the width exceeds one block.
         int radius = Math.max(0, (int) Math.ceil((standing.width() - 1.0) / 2.0));
-        return arrive(level, new Space(radius, Math.max(2, (int) Math.ceil(standing.height()))));
+        return new Space(radius, Math.max(2, (int) Math.ceil(standing.height())));
+    }
+
+    enum Inspection { READY, BLOCKED, UNLOADED }
+
+    /** Inspect only an already loaded origin; never place or bind a marker. */
+    static Inspection inspect(ServerLevel level, EntityDimensions standing) {
+        // A ticket can be pending. Never start discovery until the full origin chunk is readable.
+        if (!LoadedBlockGrid.ready(level, 0, 0)) return Inspection.UNLOADED;
+        Space space = space(standing);
+        ReachLanding data = level.getDataStorage().get(FACTORY, NAME);
+        BlockPos at = data != null && data.anchor != null ? data.anchor : discover(level);
+        if (at == null || !within(level, at) || !supported(level, at)) return Inspection.BLOCKED;
+        if (!level.getBlockState(at).is(Blocks.LODESTONE) && !level.isEmptyBlock(at)) return Inspection.BLOCKED;
+        // fits() already checks readiness before every read. A usable southeast pad is sufficient
+        // even when another candidate straddles an unloaded boundary. Wider bodies cover the marker.
+        if (arrivalCell(level, at, space) != null) return Inspection.READY;
+        if (space.radius() == 1 && (!LoadedBlockGrid.ready(level, -1, 2)
+                || !LoadedBlockGrid.ready(level, 2, -1))) return Inspection.UNLOADED;
+        return Inspection.BLOCKED;
     }
 
     private static Arrival arrive(ServerLevel level, Space space) {
@@ -75,9 +98,7 @@ final class ReachLanding extends SavedData {
         BlockPos floor = pos.below();
         if (!level.getWorldBorder().isWithinBounds(pos) || !LoadedBlockGrid.ready(level, floor)) return false;
         var state = level.getBlockState(floor);
-        return state.isFaceSturdy(level, floor, Direction.UP) && state.getFluidState().isEmpty()
-                && !state.is(Blocks.MAGMA_BLOCK) && !state.is(Blocks.CACTUS)
-                && !state.is(Blocks.CAMPFIRE) && !state.is(Blocks.SOUL_CAMPFIRE);
+        return state.isFaceSturdy(level, floor, Direction.UP) && !ReturnFooting.hazardous(state);
     }
 
     static boolean clear(ServerLevel level, BlockPos pos) {

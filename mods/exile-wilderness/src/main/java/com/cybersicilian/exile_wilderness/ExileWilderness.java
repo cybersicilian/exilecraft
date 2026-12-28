@@ -48,10 +48,12 @@ public final class ExileWilderness {
         // Other mods' monotone masonry ruins weather as they are placed (#3434).
         com.cybersicilian.exile_wilderness.world.motif.Weathering.register();
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.weather.BiomeLightning::onPlayerTick);
+        com.cybersicilian.exile_wilderness.fathom.WarrenFinds.bootstrap(); // Warren salvage (#3685)
         WakeBlocks.bootstrap();
         com.cybersicilian.exile_wilderness.block.RingBlocks.bootstrap(); // the ring biomes' blocks: peat (#1708)
         com.cybersicilian.exile_wilderness.block.SeaBlocks.bootstrap(); // the sea and coast biomes' blocks (#1667)
         com.cybersicilian.exile_wilderness.block.sea.SeaFarmBlocks.bootstrap(); // sea farming and the tide (docs/oceans.md wave 2)
+        com.cybersicilian.exile_wilderness.block.hold.HoldBlocks.bootstrap(); // Fathom living shell and lamps (#3674)
         com.cybersicilian.exile_wilderness.block.PaletteStones.bootstrap(); // Create palette stones' missing looks (#2932)
         com.cybersicilian.exile_wilderness.block.CavernStones.bootstrap(); // Larvikite Caverns and Marble Galleries stones
         com.cybersicilian.exile_wilderness.block.PeriodGlass.bootstrap(); // crude and crystal glass
@@ -112,6 +114,12 @@ public final class ExileWilderness {
         com.cybersicilian.exile_core.sky.LocalSky.shareOverworldSky(com.cybersicilian.exile_wilderness.world.sky.Welkin.LEVEL.location());
         NeoForge.EVENT_BUS.addListener(LandmarkDiscovery::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.tread.TreadDiscovery::onPlayerTick);
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.tread.TreadPlanner::onLevelTick);
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.tread.TreadBuilder::onLevelTick);
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerStoppedEvent e) ->
+                com.cybersicilian.exile_wilderness.world.tread.TreadBuilder.onServerStopped());
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerStoppedEvent e) ->
+                com.cybersicilian.exile_wilderness.world.tread.TreadPlanner.onServerStopped());
         // Wayworks plans towns on the host as the world is explored (#3488)
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.wayworks.LiveTowns::beforeStart);
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.wayworks.LiveTowns::onStarted);

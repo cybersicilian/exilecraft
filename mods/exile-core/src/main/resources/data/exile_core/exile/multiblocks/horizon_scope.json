@@ -1,0 +1,75 @@
+{
+  "_comment": "See through the dark while searching the End towers. Use 2 × Golden Carrot on the Horizon Scope to gain Night Vision for 6 min.",
+  "controller": "C",
+  "layers": [
+    [
+      "SSS",
+      "SSS",
+      "SCS"
+    ],
+    [
+      " B ",
+      "   ",
+      "   "
+    ],
+    [
+      " B ",
+      "BBB",
+      "   "
+    ],
+    [
+      " S ",
+      "   ",
+      "   "
+    ]
+  ],
+  "keys": {
+    "B": "exile_core:lead_glass",
+    "S": "minecraft:quartz_block",
+    "C": "minecraft:end_stone"
+  },
+  "form": {
+    "parts": {
+      "C": "plate",
+      "S": "frame",
+      "B": "bed"
+    },
+    "control": {
+      "part": "plate",
+      "face": "south"
+    },
+    "process": {
+      "input": "minecraft:golden_carrot",
+      "cost": 2,
+      "recovery": 120,
+      "effect": "minecraft:night_vision",
+      "seconds": 360
+    },
+    "mechanism": "drum",
+    "model": "exile_core:formed/horizon_scope",
+    "body": {
+      "scale": 1.3334,
+      "at": [
+        8,
+        32,
+        -8
+      ]
+    },
+    "signature": {
+      "part": "drum",
+      "model": "exile_core:formed/horizon_scope_drum",
+      "pivot": [
+        8,
+        24,
+        -8
+      ],
+      "axis": "x",
+      "motion": "spin",
+      "scale": 1
+    }
+  },
+  "upgrades": {
+    "slots": 4,
+    "act": 8
+  }
+}

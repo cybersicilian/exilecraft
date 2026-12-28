@@ -693,7 +693,7 @@
       "beats": [
         {"show": [{"id": "exile_core:listening_drum", "at": [2, 1, 2]}, {"id": "minecraft:stone_bricks", "from": [0, 1, 0], "to": [4, 2, 0]}], "focus": [2, 1, 2], "say": "Set it near your wall."},
         {"entity": [{"id": "minecraft:zombie", "at": [2, 1, 4]}], "focus": [2, 1, 2], "say": "When a raiders' sapper digs within 24 blocks, its skin shivers, the peas jump and the needle points at the digging."},
-        {"show": [{"id": "minecraft:redstone_wire", "at": [3, 1, 2]}, {"id": "exile_command:alarm_bell", "at": [4, 1, 2]}], "focus": [3, 1, 2], "say": "While it hears, it gives a redstone signal, stronger the nearer the dig: wire it to an alarm."},
+        {"show": [{"id": "exile_command:alarm_bell", "at": [3, 1, 2]}], "focus": [3, 1, 2], "say": "Set an alarm bell beside the drum to catch its signal, which grows stronger as the digging gets closer."},
         {"focus": [2, 1, 2], "say": "It doesn't hear your own digging."}
       ]
     },
@@ -707,7 +707,7 @@
     "alarm_bell": {
       "family": "town", "skill": "commanding", "title": "Alarm Bell", "card": "exile_command.hint.process.alarm_bell", "components": ["exile_command:alarm_bell"], "plate": 5, "ground": ["minecraft:grass_block"],
       "beats": [
-        {"show": [{"id": "exile_command:alarm_bell", "at": [2, 2, 2]}, {"id": "minecraft:oak_fence", "at": [2, 1, 2]}], "item": "minecraft:arrow", "focus": [2, 2, 2], "say": "Use it, shoot it with an arrow, or power it with redstone to call the town to arms."},
+        {"show": [{"id": "exile_command:alarm_bell", "at": [2, 2, 2]}, {"id": "minecraft:oak_fence", "at": [2, 1, 2]}], "item": "minecraft:arrow", "focus": [2, 2, 2], "say": "Ring it by hand, hit it with an arrow or send it a pulse of power to call the town to arms."},
         {"entity": [{"id": "minecraft:villager", "at": [1, 1, 3]}, {"id": "minecraft:pillager", "at": [4, 1, 3]}], "focus": [2, 2, 2], "say": "Guards gather at the bell, everyone else takes shelter, and invaders within 48 blocks glow."}
       ]
     },
@@ -1019,7 +1019,7 @@
       "family": "power", "skill": "engineering", "title": "Draconic Energy Core", "card": "draconicevolution.hint.process.energy_core", "components": ["draconicevolution:energy_core"], "plate": 5, "ground": ["minecraft:deepslate_bricks"],
       "beats": [
         {"show": [{"id": "draconicevolution:energy_core", "at": [2, 2, 2]}], "focus": [2, 2, 2], "say": "An Energy Core."},
-        {"show": [{"id": "minecraft:redstone_block", "at": [2, 1, 2]}, {"id": "draconicevolution:energy_core_stabilizer", "at": [0, 2, 2]}, {"id": "draconicevolution:energy_core_stabilizer", "at": [4, 2, 2]}], "focus": [0, 2, 2], "say": "Build its frame around it from draconium and redstone blocks, then set four stabilizers level with it, one on each side."},
+        {"show": [{"id": "minecraft:redstone_block", "at": [2, 1, 2]}, {"id": "draconicevolution:energy_core_stabilizer", "at": [0, 2, 2]}, {"id": "draconicevolution:energy_core_stabilizer", "at": [4, 2, 2]}], "focus": [0, 2, 2], "say": "Build its frame around it from draconium and cinnabar blocks, then set four stabilizers level with it, one on each side."},
         {"focus": [2, 2, 2], "say": "Use the core with an empty hand to light it; on a broken frame it knocks and shows where blocks are missing."},
         {"focus": [2, 2, 2], "say": "Use a lit core to see how full it is."},
         {"show": [{"id": "draconicevolution:energy_pylon", "at": [2, 1, 4]}, {"id": "minecraft:glass", "at": [2, 2, 4]}], "focus": [2, 1, 4], "say": "A pylon on glass beside it moves power in and out."},

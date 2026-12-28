@@ -5,7 +5,7 @@
       "modid": "satiscraftory"
     }
   ],
-  "parent": "exile_frontier:warden/route_sample",
+  "parent": "exile_frontier:warden/route_cinderite",
   "display": {
     "icon": {
       "id": "satiscraftory:resource_scanner"
@@ -30,11 +30,23 @@
         ],
         "any": false
       }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:warden/route_sample"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
     [
       "c0"
+    ],
+    [
+      "after"
     ]
   ]
 }

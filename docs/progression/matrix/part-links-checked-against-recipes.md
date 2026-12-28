@@ -6,11 +6,6 @@ _A part of [matrix.md](../matrix.md), split there to stay under the size limit._
 
 | | Consumer | Supplier | What | Recipes |
 | --- | --- | --- | --- | --- |
-| MISSING | `complicated_bees:apiary` | `chemlib:elements` | silver (stand-in for the Royal Comb) | no recipe of the consumer takes a part of the supplier |
-| MISSING | `complicated_bees:mellarium` | `alloyed:alloys` | bronze plates | no recipe of the consumer takes a part of the supplier |
-| MISSING | `createaddition:power` | `alexscaves:tech` | scarlet and azure neodymium ingots: the magnets of the alternator and electric motor (material roles C6, #404) | createaddition:mechanical_crafting/alternator |
-| MISSING | `garnished:kitchen` | `chemlib:elements` | salt (#c:dusts/sodium_chloride) | no recipe of the consumer takes a part of the supplier |
-| MISSING | `garnished:kitchen` | `expandeddelight:crops` | peanuts, garnished and in the shining dish | no recipe of the consumer takes a part of the supplier |
 | OK | `accdelight:dishes` | `naturalist:animals` | fat in the confit and jerky | 2 recipes, e.g. `naturalist:fat` |
 | OK | `ae2:certus` | `mysticalagriculture:resource_crops` | certus, fluix and sky stone grow as resource crops | 9 recipes, e.g. `mysticalagriculture:certus_quartz_essence`, `mysticalagriculture:fluix_essence`, `mysticalagriculture:sky_stone_essence` |
 | OK | `ae2:certus` | `oritech:machines` | the charger charges by induction through an Oritech coil (weave) | `ae2:network/blocks/crystal_processing_charger` (Act 7 into Act 7) |
@@ -89,6 +84,7 @@ _A part of [matrix.md](../matrix.md), split there to stay under the size limit._
 | OK | `create_train_parts:train_parts` | `create:kinetics` | andesite, brass, copper and railway casings | 20 recipes, e.g. `create:andesite_casing`, `create:belt_connector`, `create:brass_casing` |
 | OK | `createaddition:cakes` | `create:food` | Create dough in the cake base | `createaddition:compacting/cake_base` (Act 0 into Act 1) |
 | OK | `createaddition:power` | `create:kinetics` | andesite alloy in the alternator | `createaddition:mechanical_crafting/alternator` (Act 0 into Act 3) |
+| OK | `createaddition:power` | `tfmg:industry` | Magnets for the alternator and electric motor | `createaddition:mechanical_crafting/alternator` (Act 3 into Act 3) |
 | OK | `createaddition:rolling` | `create:kinetics` | andesite alloy and a shaft in the rolling mill | `createaddition:crafting/rolling_mill` (Act 0 into Act 1) |
 | OK | `createarscompact:sorcerer_burner` | `ars_nouveau:apparatus` | the source tube is made at the enchanting apparatus | 8 recipes, e.g. `#c:gems/source`, `ars_nouveau:fire_essence`, `ars_nouveau:sourcestone` |
 | OK | `createarscompact:sorcerer_burner` | `create:processing` | a precision mechanism and electron tube in the engine and tubes | 8 recipes, e.g. `#c:ingots/brass`, `#c:plates/brass`, `create:electron_tube` |
@@ -241,7 +237,7 @@ _A part of [matrix.md](../matrix.md), split there to stay under the size limit._
 | UNCHECKED | `exile_core:food` | `farm_and_charm:kitchen` | yeast in every keg ferment; wild nettle in nettle beer | our mods' recipes are not indexed |
 | UNCHECKED | `exile_core:heater` | `createaddition:rolling` | two copper spools, the coil | our mods' recipes are not indexed |
 | UNCHECKED | `exile_core:heater` | `tfmg:industry` | fireproof bricks, the lining | our mods' recipes are not indexed |
-| UNCHECKED | `exile_core:stations` | `exile_tinkers:act0_tools` | a knapped knife cuts the top of a log into its crafting stump; two bark strips tan a barked hide | our mods' recipes are not indexed |
+| UNCHECKED | `exile_core:stations` | `exile_tinkers:act0_tools` | a knapped knife opens the stump. Pack a hide with bark or salt rotten flesh before hanging it. Dry leather in arid air for cordage. Salt pans adjust room humidity and spread heat or cold | our mods' recipes are not indexed |
 | UNCHECKED | `exile_tinkers:act0_tools` | `exile_core:pottery` | copper cast in moulds | our mods' recipes are not indexed |
 | UNCHECKED | `exile_tinkers:assembly` | `butterflies:bugs` | silk moth silk in the Hexalia prefabs | our mods' recipes are not indexed |
 | UNCHECKED | `exile_tinkers:assembly` | `hexalia:herbcraft` | Hexalia's herbs, resin, element nodes and celestial crystal are the fittings of its twenty prefabs (the athame first, #1497) | our mods' recipes are not indexed |

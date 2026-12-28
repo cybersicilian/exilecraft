@@ -5,7 +5,7 @@
       "item": "exile_frontier:cannon_frame"
     }
   ],
-  "parent": "exile_frontier:hollow_star/root",
+  "parent": "exile_frontier:hollow_star/route_prismium",
   "display": {
     "icon": {
       "id": "minecraft:end_rod"
@@ -39,6 +39,24 @@
         ],
         "any": false
       }
+    },
+    "after:exile_frontier:hollow_star/root": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:hollow_star/root"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:hollow_star/route_lens": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:hollow_star/route_lens"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
@@ -47,6 +65,12 @@
     ],
     [
       "after"
+    ],
+    [
+      "after:exile_frontier:hollow_star/root"
+    ],
+    [
+      "after:exile_frontier:hollow_star/route_lens"
     ]
   ]
 }

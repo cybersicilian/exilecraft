@@ -1,0 +1,43 @@
+"""Phrases heard at work, with the exact term to pick out. The first lesson belongs to the speaker's trade."""
+from __future__ import annotations
+
+# The player hears a complete request. Three pictured or written nouns compete, only one occurs in the phrase.
+# Keep the noun as it is actually said. Tongue.word distinguishes a plural from its singular.
+LESSONS = {
+    "farmer": ("grain", "We need grain.", "Save the seed before you take the grain to the mill."),
+    "fisher": ("fish", "I sell fish.", "Bring a rod if you want your own catch. A fisher needs open water."),
+    "gardener": ("berries", "You pick berries.", "Take the ripe berries and leave the bush for another picking."),
+    "shepherd": ("wool", "We cut wool.", "Three pieces of wool go on a bed. Save three more for your glider."),
+    "hunter": ("hide", "I dry hide.", "Strip bark off a log. Two strips go on a hide before you hang it."),
+    "cook": ("meat", "We cook meat.", "If the fire is busy, hang the meat on a rack for jerky."),
+    "butcher": ("pig", "I feed the pig.", "Leave a breeding pair if you want meat next season."),
+    "preserver": ("salt", "We need salt.", "Take salt to the preserver. It buys your meat a longer winter."),
+    "salter": ("fire", "I need fire.", "A salter needs fuel. Ask the collier before you empty the smith’s bin."),
+    "brewer": ("fruit", "You bring fruit.", "The brewer buys produce and grain. Leave the baker a share."),
+    "woodcutter": ("timber", "We carry timber.", "A builder buys timber. A collier can turn that same load into fuel."),
+    "collier": ("charcoal", "I make charcoal.", "Cover the sides of your log pile before you put a spark to it."),
+    "mason": ("stone", "I cut stone.", "A mason can work a pit between stretches of road. Leave a pick in stores."),
+    "builder": ("bed", "We need a bed.", "Give the bed a room of its own. A spare bed alone won’t bring a newcomer."),
+    "miner": ("ore", "We carry ore.", "Your smith needs fuel with that ore. Check both bins before a long dig."),
+    "smith": ("iron", "I heat iron.", "Keep a little iron for the press. Sheets open up a lot of work."),
+    "armorer": ("armor", "I mend armor.", "Check the armorer’s supply of ingots before you count on fresh parts."),
+    "weaponsmith": ("blade", "I make a blade.", "A bare knife blade will cut a stump before you give it a handle."),
+    "toolsmith": ("axe", "You need an axe.", "A hand axe takes a binding. Peel bark with an empty hand."),
+    "fletcher": ("arrows", "I sell arrows.", "Hunters use arrow parts. Get timber to the fletcher before the next hunt."),
+    "mechanic": ("wheel", "We turn the wheel.", "Follow the shaft from the wheel all the way to the millstone."),
+    "tailor": ("cloth", "I make cloth.", "The tailor buys wool. Find a shepherd if the loom stands idle."),
+    "dyer": ("flowers", "I gather flowers.", "Mystical flowers give two petals each. Take a pair to your stump."),
+    "glassblower": ("glass", "We sell glass.", "Ask the glassblower about fuel. The cleric needs that glass for flasks."),
+    "scribe": ("paper", "I need paper.", "Save five sheets and a book for a charter. Lay planks beneath them."),
+    "bookbinder": ("book", "We make a book.", "A book on five planks makes the desk where a town keeps its accounts."),
+    "cartographer": ("map", "I read a map.", "Ask which place a map shows before you pay. A cabin is a good first lead."),
+    "cleric": ("water", "I need water.", "Set a clay cauldron on a campfire. Pour water before you add the herbs."),
+    "guard": ("gate", "We watch the gate.", "Leave a clear route between the gate and the houses for the watch."),
+    "lamplighter": ("lamp", "I light the lamp.", "Below ground, count the lamps. A lighter can tend twenty-four."),
+    "local": ("home", "I walk home.", "Use a bed under a sound roof to make that room your home."),
+    "market": ("bread", "You buy bread.", "A shop without goods can still tell you what the town is missing."),
+    "field": ("seed", "I plant seed.", "Start with four crops near water. Grass gives wheat seed."),
+    "wood": ("bark", "I peel bark.", "Use a bare hand on a log. Keep the strips for bindings and hides."),
+    "bank": ("clay", "We dig clay.", "Search a riverbank. Bring enough for a crucible and a mould."),
+    "tower": ("bell", "I hear a bell.", "Look for a tuning tower. A book there gives the bell a meaning."),
+}

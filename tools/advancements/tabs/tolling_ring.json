@@ -26,7 +26,7 @@
       "required": false,
       "icon": "tfmg:coal_coke",
       "title": "Coal Coke",
-      "description": "Charcoal won't melt iron. Load a pit kiln with a clay piece, sneak-use up to 4 coal in beside it and fire it: the coal comes out as coal coke, the fuel a blast furnace burns.",
+      "description": "Make coal coke in a pit kiln. Load a piece of clay, sneak and use up to four coal on the kiln, then fire it. Collect the coke to fuel a blast furnace.",
       "criteria": [
         {
           "kind": "have",
@@ -41,7 +41,7 @@
       "required": false,
       "icon": "tfmg:fireclay_ball",
       "title": "Fireclay",
-      "description": "Pale fireclay lies in seams in the stone between y -30 and 70. Fired in a kiln, a ball becomes a Fireproof Brick, the lining for hot kilns and burners.",
+      "description": "Collect four fireclay balls. Look for pale seams in stone from Y −30 to 70. Fire the balls in a kiln to make Fireproof Bricks.",
       "criteria": [
         {
           "kind": "have",
@@ -57,7 +57,7 @@
       "required": false,
       "icon": "tconstruct:smeltery_controller",
       "title": "Smeltery",
-      "description": "Fire grout (clay, sand, gravel) into seared bricks, build a melter and heater, and cast a Smeltery Controller from molten copper. Wall it in seared bricks with a lava tank.",
+      "description": "Place a Smeltery Controller. Fire grout made of clay, sand and gravel into seared bricks. Build a melter and heater, then cast the controller from molten copper.",
       "criteria": [
         {
           "kind": "hint",
@@ -89,7 +89,7 @@
       "required": false,
       "icon": "tfmg:coke_oven",
       "title": "Coke Oven",
-      "description": "4 cast iron ingots round a block of industrial iron make 2 coke ovens. Feed one coal and it bakes coke slowly, with no kiln to tend.",
+      "description": "Place a Coke Oven. Put four cast iron ingots around a block of industrial iron to make two ovens. Feed an oven coal to produce coke.",
       "criteria": [
         {
           "kind": "hint",
@@ -127,7 +127,7 @@
       "required": false,
       "icon": "exile_core:retort",
       "title": "Retort",
-      "description": "A copper ingot over a glass pane, a glass bottle and a glass pane. Set it touching your Chemist's Bench, with a fire lit, to distil what heat drives off.",
+      "description": "Place a Retort against your Chemist’s Bench near a lit fire. To craft it, put a glass bottle between two glass panes and a copper ingot above the bottle.",
       "criteria": [
         {
           "kind": "hint",
@@ -166,7 +166,7 @@
       "required": false,
       "icon": "create:mechanical_press",
       "title": "Mechanical Press",
-      "description": "A shaft, an andesite casing and three iron ingots, stacked. Turn it from your water wheel and it presses ingots on a depot below into sheets, and packs goods in a basin below into blocks.",
+      "description": "Place a Mechanical Press. Craft it with a shaft above an andesite casing and three iron ingots below. Connect it to a wheel. Use a depot for sheets or a basin for blocks.",
       "criteria": [
         {
           "kind": "hint",
@@ -192,7 +192,7 @@
         {
           "kind": "have",
           "match": "minecraft:redstone_block|minecraft:bone_block|minecraft:lapis_block",
-          "say": "A wet-pressed block (redstone)"
+          "say": "A wet-pressed block (cinnabar)"
         },
         {
           "kind": "have",
@@ -208,7 +208,7 @@
       "required": true,
       "icon": "create:brass_ingot",
       "title": "Brass",
-      "description": "A Blaze Burner is 4 iron sheets round a campfire at the Workbench, then a pressed coal block; feed it coal. Set a Mechanical Mixer over a basin on it: 2 copper and 1 zinc make 3 brass. Zinc ore lies at y -16 to 64.",
+      "description": "Place a Blaze Burner under a basin and a Mechanical Mixer above it. Feed the burner coal. Mix two copper ingots and one zinc ingot to get three brass ingots. Mine zinc between Y −16 and 64.",
       "criteria": [
         {
           "kind": "hint",
@@ -227,15 +227,18 @@
           "match": "create:brass_ingot",
           "say": "A brass ingot"
         }
+      ],
+      "after": [
+        "route_zinc"
       ]
     },
     "crushing": {
       "pillar": "make",
-      "parent": "press",
+      "parent": "crushing_wheels",
       "required": false,
       "icon": "create:crushed_raw_iron",
       "title": "Crushed Ore",
-      "description": "Crushing wheels break raw ore into crushed ore that yields more metal. They are built at a mechanical crafter (brass casing, an electron tube of glass pane, copper wire and iron sheet), so they come after brass.",
+      "description": "Feed raw copper, iron or zinc between two Crushing Wheels and collect the crushed ore. Make the wheels in a grid of Mechanical Crafters.",
       "criteria": [
         {
           "kind": "have",
@@ -246,11 +249,11 @@
     },
     "wire": {
       "pillar": "make",
-      "parent": "press",
+      "parent": "brass",
       "required": false,
       "icon": "createaddition:copper_wire",
       "title": "Copper Wire",
-      "description": "Build a Rolling Mill (iron sheets, shafts, andesite alloy, a casing) and turn it. Press copper ingots into sheets; each sheet rolls into 2 copper wire.",
+      "description": "Place a Rolling Mill and collect four copper wires. Press two copper ingots into sheets and feed them into the powered mill. Each sheet makes two wires.",
       "criteria": [
         {
           "kind": "hint",
@@ -272,7 +275,7 @@
       "required": false,
       "icon": "create:encased_fan",
       "title": "Encased Fan",
-      "description": "A shaft, an andesite casing and a propeller. Blowing through water it washes ore; through fire it smokes food; through lava it smelts.",
+      "description": "Place an Encased Fan. Craft it from a shaft, an andesite casing and a propeller. Blow air through water to wash ore, fire to smoke food or lava to smelt items.",
       "criteria": [
         {
           "kind": "hint",
@@ -288,7 +291,7 @@
       "required": false,
       "icon": "create:mechanical_pump",
       "title": "Pipes and Tanks",
-      "description": "Fluid pipes (copper sheets and an ingot), a Mechanical Pump (a cogwheel on a pipe) and a Fluid Tank (copper sheets round a barrel) move and hold liquids.",
+      "description": "Place a Mechanical Pump and a Fluid Tank. Fit a cogwheel to a fluid pipe to make the pump. Surround a barrel with copper sheets to make the tank.",
       "criteria": [
         {
           "kind": "hint",
@@ -310,7 +313,7 @@
       "required": false,
       "icon": "create:schematicannon",
       "title": "Schematicannon",
-      "description": "An iron block, logs, smooth stone and a deployer. Load a schematic and it builds the plan from the blocks you give it.",
+      "description": "Place a Schematicannon. Make it from an iron block, logs, smooth stone and a deployer. Load a schematic and supply the blocks to build it.",
       "criteria": [
         {
           "kind": "hint",
@@ -371,13 +374,12 @@
     "horse_crank": {
       "pillar": "power",
       "after": [
-        "exile_core:landfall/turning",
-        "exile_core:landfall/ride"
+        "exile_core:landfall/turning"
       ],
       "required": false,
       "icon": "createhorsepower:horse_crank",
       "title": "Horsepower",
-      "description": "Fence over cordage, cogwheel, cordage over stone, iron ingot, stone. Leash a horse to it and it walks in circles, turning a shaft anywhere.",
+      "description": "Place a Horse Crank. Put a fence above a cogwheel, cordage on each side of the cogwheel and an iron ingot between two stone blocks below. Leash a horse to the crank to turn a shaft.",
       "criteria": [
         {
           "kind": "hint",
@@ -386,7 +388,7 @@
           "say": "Place a horse crank"
         }
       ],
-      "parent": "cart"
+      "parent": "press"
     },
     "chisel": {
       "pillar": "build",
@@ -624,21 +626,21 @@
     "night_bells": {
       "pillar": "fight",
       "after": [
-        "heat",
-        "smeltery",
-        "coke",
-        "blast",
-        "brass",
-        "wire",
-        "pipes",
-        "cart",
-        "market",
-        "brew",
-        "delve"
+        "route_coke",
+        "route_smeltery",
+        "route_cast_iron",
+        "route_bloom",
+        "route_brass",
+        "route_wire",
+        "route_fluids",
+        "route_road",
+        "route_market",
+        "route_draught",
+        "route_delve"
       ],
       "icon": "exile_frontier:cracked_tuning_fork",
       "title": "The Tuning Fork",
-      "description": "On an inlaid stump, 4 copper ingots round a brass ingot over an amethyst shard make a Cracked Tuning Fork. It calls the Tolling Ring: do this act's other steps first.",
+      "description": "Make a Sacrificial Plinth on an inlaid stump. Lay four copper ingots, one brass ingot and an amethyst shard in three wells. Work the side twice to bind the fork.",
       "criteria": [
         {
           "kind": "have",
@@ -745,7 +747,7 @@
       "frame": "task",
       "icon": "create:mechanical_harvester",
       "title": "Reaping by Machine",
-      "description": "A big field takes all day to cut. A mechanical harvester moved past ripe crops on a contraption reaps them and leaves them growing again; a plough beside it tills the ground.",
+      "description": "Place a Mechanical Harvester or a Mechanical Plough. Move the harvester through ripe crops to harvest them, or use the plough to till soil.",
       "criteria": [
         {
           "kind": "hint",
@@ -779,12 +781,12 @@
     },
     "crushing_wheels": {
       "pillar": "make",
-      "parent": "crushing",
+      "parent": "wire",
       "required": false,
       "frame": "task",
       "icon": "create:crushing_wheel",
       "title": "Crushing Wheels",
-      "description": "Ore yields more when it is broken first. Two crushing wheels side by side, turning toward each other, crush whatever falls between them; crushed ore washes or smelts to extra metal.",
+      "description": "Arrange 21 mechanical crafters in a 5×5 square without corners. Put stone in the centre, four planks against its sides and 16 andesite alloy around them. Place the two wheels so they spin inward.",
       "criteria": [
         {
           "kind": "hint",
@@ -801,7 +803,7 @@
       "frame": "task",
       "icon": "create:stressometer",
       "title": "Reading the Shaft",
-      "description": "Every machine draws stress from what turns it, and too much stalls them all. A stressometer on the line shows what is left; a speedometer, how fast it turns.",
+      "description": "Place a Stressometer or a Speedometer on a rotating shaft. The first shows how much load the line can handle. The second shows how fast the shaft turns.",
       "criteria": [
         {
           "kind": "hint",
@@ -834,7 +836,7 @@
       "frame": "task",
       "icon": "create:chute",
       "title": "Chute",
-      "description": "A chute (iron) drops items straight down from floor to floor; an encased fan under one blows them back up instead.",
+      "description": "Place a Chute to drop items straight down. To move items upward, put an Encased Fan underneath and blow air up through the chute.",
       "criteria": [
         {
           "kind": "hint",
@@ -850,7 +852,7 @@
       "required": false,
       "icon": "tconstruct:pickaxe",
       "title": "Iron at the Anvil",
-      "description": "Pour iron parts in the smeltery or forge them on an Iron Anvil, then assemble a pick, axe or shovel at the anvil. An iron head breaks what copper can't.",
+      "description": "Cast or forge an iron head. Lay it with a handle and binding on a stump or anvil and strike the joint. A pick or hand axe counts.",
       "criteria": [
         {
           "kind": "raw",
@@ -878,7 +880,7 @@
               }
             ]
           },
-          "say": "An iron tool from the tool station"
+          "say": "A harvesting tool with an iron part"
         }
       ]
     },
@@ -916,7 +918,1288 @@
               }
             ]
           },
-          "say": "An iron weapon from the tool station"
+          "say": "A melee weapon with an iron part"
+        }
+      ]
+    },
+    "ring_cutoff": {
+      "pillar": "power",
+      "parent": "press",
+      "after": [
+        "press",
+        "root"
+      ],
+      "required": false,
+      "frame": "task",
+      "icon": "create:clutch",
+      "title": "Stop the Press",
+      "description": "Place a clutch in the shaft feeding the press. Put a lever against the clutch and throw it to stop the shaft.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "create:clutch",
+          "say": "Install a clutch"
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "minecraft:lever",
+          "say": "Fit a lever"
+        }
+      ]
+    },
+    "ring_reverse": {
+      "pillar": "power",
+      "parent": "ring_cutoff",
+      "after": [
+        "ring_cutoff"
+      ],
+      "required": false,
+      "frame": "goal",
+      "icon": "create:gearshift",
+      "title": "Reverse Gear",
+      "description": "Place a gearshift in a second branch. A signal torch reverses its output. Keep the press on the first branch.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "create:gearshift",
+          "say": "Fit a gearshift"
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "minecraft:redstone_torch",
+          "say": "Place a signal torch"
+        }
+      ]
+    },
+    "ring_parallel": {
+      "pillar": "power",
+      "parent": "ring_reverse",
+      "after": [
+        "ring_reverse"
+      ],
+      "required": false,
+      "frame": "goal",
+      "icon": "create:encased_chain_drive",
+      "title": "Side by Side",
+      "description": "Set two encased chain drives side by side to take the same rotation to a parallel shaft. Add a speedometer to read the result.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "create:encased_chain_drive",
+          "count": 2,
+          "say": "Place 2 encased chain drives"
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "create:speedometer",
+          "say": "Add a speedometer"
+        }
+      ]
+    },
+    "ring_switchboard": {
+      "pillar": "power",
+      "parent": "ring_parallel",
+      "after": [
+        "ring_parallel"
+      ],
+      "required": false,
+      "frame": "challenge",
+      "icon": "create:powered_latch",
+      "title": "Keep the Mill Running",
+      "description": "Feed a powered latch from a pair of stone buttons. Wire it to the clutch and put a stressometer on the live shaft so a stalled press can be isolated.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "create:powered_latch",
+          "say": "Place a powered latch"
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "minecraft:stone_button",
+          "count": 2,
+          "say": "Fit 2 stone buttons"
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "create:stressometer",
+          "say": "Install a stressometer"
+        }
+      ]
+    },
+    "ring_sump": {
+      "pillar": "store",
+      "parent": "pipes",
+      "after": [
+        "pipes",
+        "root"
+      ],
+      "required": false,
+      "frame": "task",
+      "icon": "create:hose_pulley",
+      "title": "Below the Waterline",
+      "description": "Place a hose pulley by a pool. Turn its shaft to lower the hose. Use at least four fluid pipes to carry the water back.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "create:hose_pulley",
+          "say": "Place a hose pulley"
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "create:fluid_pipe",
+          "count": 4,
+          "say": "Lay 4 fluid pipes"
+        }
+      ]
+    },
+    "ring_isolate": {
+      "pillar": "power",
+      "parent": "ring_sump",
+      "after": [
+        "ring_sump"
+      ],
+      "required": false,
+      "frame": "goal",
+      "icon": "create:fluid_valve",
+      "title": "Shut the Sluice",
+      "description": "Fit a fluid valve between the hose and the workshop. Use a hand crank to turn its shaft and close off the flow.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "create:fluid_valve",
+          "say": "Place a fluid valve"
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "create:hand_crank",
+          "say": "Place a hand crank"
+        }
+      ]
+    },
+    "ring_decant": {
+      "pillar": "store",
+      "parent": "ring_isolate",
+      "after": [
+        "ring_isolate"
+      ],
+      "required": false,
+      "frame": "challenge",
+      "icon": "create:item_drain",
+      "title": "Return the Bucket",
+      "description": "Feed a water bucket to an Item Drain. Set an andesite funnel to collect the empty bucket at the far side.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "create:item_drain",
+          "say": "Install an Item Drain"
+        },
+        {
+          "kind": "have",
+          "match": "minecraft:water_bucket",
+          "say": "Fill a water bucket"
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "create:andesite_funnel",
+          "say": "Place an andesite funnel"
+        }
+      ]
+    },
+    "ring_brine": {
+      "pillar": "make",
+      "parent": "ring_decant",
+      "after": [
+        "ring_decant"
+      ],
+      "required": false,
+      "frame": "challenge",
+      "icon": "exile_core:brine_bucket",
+      "title": "Salt Works",
+      "description": "Run the pipe into a basin beneath a mixer. Mix water and salt to get brine. Fill a bucket of it and build a two-block tank for the next batch.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "create:basin",
+          "say": "Place a basin"
+        },
+        {
+          "kind": "have",
+          "match": "exile_core:brine_bucket",
+          "say": "Fill a bucket with brine"
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "create:fluid_tank",
+          "count": 2,
+          "say": "Place 2 tank blocks"
+        }
+      ]
+    },
+    "ring_hoist": {
+      "pillar": "move",
+      "parent": "brass",
+      "after": [
+        "brass",
+        "root"
+      ],
+      "required": false,
+      "frame": "task",
+      "icon": "create:rope_pulley",
+      "title": "Quarry Hoist",
+      "description": "Set a rope pulley above a quarry. Use Super Glue to keep the lift platform together as the pulley turns.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "create:rope_pulley",
+          "say": "Install a rope pulley"
+        },
+        {
+          "kind": "have",
+          "match": "create:super_glue",
+          "say": "Bring Super Glue"
+        }
+      ]
+    },
+    "ring_traverse": {
+      "pillar": "move",
+      "parent": "ring_hoist",
+      "after": [
+        "ring_hoist"
+      ],
+      "required": false,
+      "frame": "goal",
+      "icon": "create:gantry_carriage",
+      "title": "Across the Pit",
+      "description": "Lay four gantry shafts in a line. Face a gantry carriage onto them to move a second tool across the pit.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "create:gantry_shaft",
+          "count": 4,
+          "say": "Place 4 gantry shafts"
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "create:gantry_carriage",
+          "say": "Fit the carriage"
+        }
+      ]
+    },
+    "ring_landing": {
+      "pillar": "store",
+      "parent": "ring_traverse",
+      "after": [
+        "ring_traverse"
+      ],
+      "required": false,
+      "frame": "goal",
+      "icon": "create:portable_storage_interface",
+      "title": "Meet at the Landing",
+      "description": "Put one Portable Storage Interface on the lift and the other facing it on the landing. Set a chute to take ore down to the floor.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "create:portable_storage_interface",
+          "count": 2,
+          "say": "Fit 2 storage interfaces"
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "create:chute",
+          "say": "Set a chute at the landing"
+        }
+      ]
+    },
+    "ring_moving_face": {
+      "pillar": "make",
+      "parent": "ring_landing",
+      "after": [
+        "ring_landing"
+      ],
+      "required": false,
+      "frame": "challenge",
+      "icon": "create:mechanical_drill",
+      "title": "The Moving Face",
+      "description": "Fit three drills to the carriage, brace them with iron bars and mark each end of the run with a signal contact. Reverse the gantry to bring the carriage home.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "create:mechanical_drill",
+          "count": 3,
+          "say": "Fit 3 drills"
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "minecraft:iron_bars",
+          "say": "Place iron bars"
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "create:redstone_contact",
+          "count": 2,
+          "say": "Place 2 contacts"
+        }
+      ]
+    },
+    "ring_gas_watch": {
+      "pillar": "explore",
+      "parent": "route_delve",
+      "after": [
+        "route_delve",
+        "root"
+      ],
+      "required": false,
+      "frame": "task",
+      "icon": "exile_core:davy_lamp",
+      "title": "Watch the Flame",
+      "description": "Take a Davy lamp below ground and look closely at cinnabar ore. Turn back when the flame rises blue or sinks low.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_core:davy_lamp",
+          "say": "Bring a Davy lamp"
+        },
+        {
+          "kind": "hint",
+          "trigger": "look",
+          "match": "minecraft:redstone_ore|minecraft:deepslate_redstone_ore",
+          "say": "Inspect cinnabar ore up close"
+        }
+      ]
+    },
+    "ring_safe_exit": {
+      "pillar": "build",
+      "parent": "ring_gas_watch",
+      "after": [
+        "ring_gas_watch"
+      ],
+      "required": false,
+      "frame": "challenge",
+      "icon": "minecraft:ladder",
+      "title": "A Second Way Out",
+      "description": "Build a ladder on a stone brick wall out of the mine. Hang a lantern at the surface exit.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "minecraft:ladder",
+          "count": 6,
+          "say": "Place 6 ladder sections"
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "minecraft:stone_bricks",
+          "say": "Build with stone bricks"
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "minecraft:lantern",
+          "say": "Hang a lantern"
+        }
+      ]
+    },
+    "ring_seam": {
+      "pillar": "explore",
+      "parent": "ring_safe_exit",
+      "after": [
+        "ring_safe_exit"
+      ],
+      "required": false,
+      "frame": "challenge",
+      "icon": "create:raw_zinc",
+      "title": "Read the Seam",
+      "description": "Inspect zinc ore up close. Collect raw zinc and raw iron to compare the two seams before you smelt either.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "look",
+          "match": "create:zinc_ore|create:deepslate_zinc_ore",
+          "say": "Inspect zinc ore up close"
+        },
+        {
+          "kind": "have",
+          "match": "create:raw_zinc",
+          "say": "Collect raw zinc"
+        },
+        {
+          "kind": "have",
+          "match": "minecraft:raw_iron",
+          "say": "Collect raw iron"
+        }
+      ]
+    },
+    "ring_pithead": {
+      "pillar": "build",
+      "parent": "ring_seam",
+      "after": [
+        "ring_seam"
+      ],
+      "required": false,
+      "frame": "challenge",
+      "icon": "minecraft:rail",
+      "title": "Pithead Loading Bay",
+      "description": "Lay eight rails at the pithead. Install a Cart Assembler and fit an Item Hatch for loading the cart workshop.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "minecraft:rail",
+          "count": 8,
+          "say": "Lay 8 rails"
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "create:cart_assembler",
+          "say": "Place a Cart Assembler"
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "create:item_hatch",
+          "say": "Fit an Item Hatch"
+        }
+      ]
+    },
+    "ring_twin_pours": {
+      "pillar": "make",
+      "parent": "smeltery",
+      "after": [
+        "smeltery",
+        "root"
+      ],
+      "required": false,
+      "frame": "challenge",
+      "icon": "tconstruct:seared_basin",
+      "title": "Two Streams",
+      "description": "Set a casting basin and a casting table under separate seared faucets. Use the basin for blocks and the table for parts.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "tconstruct:seared_basin",
+          "say": "Set a casting basin"
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "tconstruct:seared_table",
+          "say": "Set a casting table"
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "tconstruct:seared_faucet",
+          "count": 2,
+          "say": "Fit 2 seared faucets"
+        }
+      ]
+    },
+    "ring_broad_forge": {
+      "pillar": "make",
+      "parent": "ring_twin_pours",
+      "after": [
+        "ring_twin_pours"
+      ],
+      "required": false,
+      "frame": "challenge",
+      "icon": "tconstruct:hammer_head",
+      "title": "Heavy Forging",
+      "description": "Work a hammer head at the forge. Quench a forged part, then assemble a sledge hammer at the anvil.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "tconstruct:hammer_head",
+          "say": "Make a hammer head"
+        },
+        {
+          "kind": "hint",
+          "trigger": "exile_tinkers:quench",
+          "say": "Quench a forged part"
+        },
+        {
+          "kind": "have",
+          "match": "tconstruct:sledge_hammer",
+          "say": "Assemble a sledge hammer"
+        }
+      ]
+    },
+    "ring_rescue": {
+      "pillar": "make",
+      "parent": "ring_broad_forge",
+      "after": [
+        "ring_broad_forge"
+      ],
+      "required": false,
+      "frame": "goal",
+      "icon": "tconstruct:repair_kit",
+      "title": "Repairs in the Field",
+      "description": "Make a repair kit for the hammer and carry it to a working face. Recover sixteen raw iron to replace worn equipment.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "tconstruct:repair_kit",
+          "say": "Make a repair kit"
+        },
+        {
+          "kind": "have",
+          "match": "minecraft:raw_iron",
+          "count": 16,
+          "say": "Gather 16 raw iron"
+        }
+      ]
+    },
+    "ring_plate_order": {
+      "pillar": "make",
+      "parent": "ring_rescue",
+      "after": [
+        "ring_rescue"
+      ],
+      "required": false,
+      "frame": "challenge",
+      "icon": "tconstruct:plate_chestplate",
+      "title": "A Suit for the Watch",
+      "description": "Make maille and shape the plating. Assemble a plate chestpiece and a plate helmet for the town watch.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "tconstruct:maille",
+          "say": "Make maille"
+        },
+        {
+          "kind": "have",
+          "match": "tconstruct:plate_chestplate",
+          "say": "Fit a plate chestpiece"
+        },
+        {
+          "kind": "have",
+          "match": "tconstruct:plate_helmet",
+          "say": "Fit a plate helmet"
+        }
+      ]
+    },
+    "ring_casting_bank": {
+      "pillar": "explore",
+      "parent": "route_survey",
+      "after": [
+        "route_survey",
+        "root"
+      ],
+      "required": false,
+      "frame": "task",
+      "icon": "tide:iron_line",
+      "title": "The Casting Bank",
+      "description": "Bring an iron line to the water. Cast your rod and land three catches.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "tide:iron_line",
+          "say": "Make an iron line"
+        },
+        {
+          "kind": "hint",
+          "trigger": "exile_core:catch",
+          "count": 3,
+          "say": "Land 3 catches"
+        }
+      ]
+    },
+    "ring_warm_survey": {
+      "pillar": "explore",
+      "parent": "ring_casting_bank",
+      "after": [
+        "ring_casting_bank"
+      ],
+      "required": false,
+      "frame": "goal",
+      "icon": "tide:climate_gauge",
+      "title": "Warm Water",
+      "description": "Read the climate gauge and fish a warm or temperate stretch for bluegill or largemouth bass.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "tide:climate_gauge",
+          "say": "Bring a climate gauge"
+        },
+        {
+          "kind": "have",
+          "match": "tide:bluegill|tide:largemouth_bass",
+          "say": "Catch bluegill or largemouth bass"
+        }
+      ]
+    },
+    "ring_cold_survey": {
+      "pillar": "explore",
+      "parent": "ring_warm_survey",
+      "after": [
+        "ring_warm_survey"
+      ],
+      "required": false,
+      "frame": "goal",
+      "icon": "tide:depth_meter",
+      "title": "Cold Water",
+      "description": "Take a depth meter upstream. Fish boreal water for pike or try upland water for rainbow trout.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "tide:depth_meter",
+          "say": "Bring a depth meter"
+        },
+        {
+          "kind": "have",
+          "match": "tide:pike|tide:rainbow_trout",
+          "say": "Catch pike or rainbow trout"
+        }
+      ]
+    },
+    "ring_fish_supper": {
+      "pillar": "survive",
+      "parent": "ring_cold_survey",
+      "after": [
+        "ring_cold_survey"
+      ],
+      "required": false,
+      "frame": "challenge",
+      "icon": "farmersdelight:grilled_salmon",
+      "title": "From Hook to Hearth",
+      "description": "Return with an iron bobber, catch six fish in all and make a hot fish dinner. Eat grilled salmon or baked cod stew.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "tide:iron_bobber",
+          "say": "Make an iron bobber"
+        },
+        {
+          "kind": "hint",
+          "trigger": "exile_core:catch",
+          "count": 6,
+          "say": "Land 6 catches"
+        },
+        {
+          "kind": "hint",
+          "trigger": "eat",
+          "match": "farmersdelight:grilled_salmon|farmersdelight:baked_cod_stew",
+          "say": "Eat grilled salmon or baked cod stew"
+        }
+      ]
+    },
+    "ring_breakfast": {
+      "pillar": "survive",
+      "parent": "stove",
+      "after": [
+        "stove",
+        "root"
+      ],
+      "required": false,
+      "frame": "task",
+      "icon": "farmersdelight:skillet",
+      "title": "Early Shift",
+      "description": "Place a skillet over heat. Feed the early shift with bacon and eggs or an egg sandwich. Eat a serving.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "farmersdelight:skillet",
+          "say": "Set down a skillet"
+        },
+        {
+          "kind": "hint",
+          "trigger": "eat",
+          "match": "farmersdelight:bacon_and_eggs|farmersdelight:egg_sandwich",
+          "say": "Eat bacon and eggs or an egg sandwich"
+        }
+      ]
+    },
+    "ring_kitchen_garden": {
+      "pillar": "settle",
+      "parent": "ring_breakfast",
+      "after": [
+        "ring_breakfast"
+      ],
+      "required": false,
+      "frame": "challenge",
+      "icon": "farmersdelight:organic_compost",
+      "title": "Back to the Soil",
+      "description": "Lay organic compost in the garden. Right-click ripe crops to replant them and bring back onions for the kitchen.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "farmersdelight:organic_compost",
+          "say": "Place organic compost"
+        },
+        {
+          "kind": "hint",
+          "trigger": "exile_core:replant",
+          "count": 4,
+          "say": "Replant 4 times at harvest"
+        },
+        {
+          "kind": "have",
+          "match": "farmersdelight:onion",
+          "say": "Collect an onion"
+        }
+      ]
+    },
+    "ring_soup": {
+      "pillar": "survive",
+      "parent": "ring_kitchen_garden",
+      "after": [
+        "ring_kitchen_garden"
+      ],
+      "required": false,
+      "frame": "challenge",
+      "icon": "farmersdelight:onion_soup",
+      "title": "The Soup Counter",
+      "description": "Place a cutting board and a Cook’s Table near the stove. Cook and eat a bowl of onion soup.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "farmersdelight:cutting_board",
+          "say": "Set up a cutting board"
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "exile_core:cooks_table",
+          "say": "Place a Cook’s Table"
+        },
+        {
+          "kind": "hint",
+          "trigger": "eat",
+          "match": "farmersdelight:onion_soup",
+          "say": "Eat onion soup"
+        }
+      ]
+    },
+    "ring_provisions": {
+      "pillar": "survive",
+      "parent": "ring_soup",
+      "after": [
+        "ring_soup"
+      ],
+      "required": false,
+      "frame": "challenge",
+      "icon": "farmersdelight:stuffed_potato",
+      "title": "Packed for the Pass",
+      "description": "Salt a cut of meat and hang it on a larder hook. Take it down cured after three cool days. Pickle produce in a crock and eat a stuffed potato before you leave.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:salted",
+          "say": "Salt a cut"
+        },
+        {
+          "kind": "hint",
+          "trigger": "exile_core:cured",
+          "say": "Take down a cured cut"
+        },
+        {
+          "kind": "hint",
+          "trigger": "exile_core:pickled",
+          "say": "Take out a pickled batch"
+        },
+        {
+          "kind": "hint",
+          "trigger": "eat",
+          "match": "farmersdelight:stuffed_potato",
+          "say": "Eat a stuffed potato"
+        }
+      ]
+    },
+    "ring_exchange": {
+      "pillar": "settle",
+      "parent": "route_market",
+      "after": [
+        "route_market",
+        "root"
+      ],
+      "required": false,
+      "frame": "task",
+      "icon": "exile_commons:market_board",
+      "title": "Show the Prices",
+      "description": "Make a market board with planks, paper and a sign. Put it beside a market stall where buyers can compare offers.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "exile_commons:market_board",
+          "say": "Place a market board"
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "exile_commons:market_stall",
+          "say": "Set up a market stall"
+        }
+      ]
+    },
+    "ring_merchant": {
+      "pillar": "settle",
+      "parent": "ring_exchange",
+      "after": [
+        "ring_exchange"
+      ],
+      "required": false,
+      "frame": "goal",
+      "icon": "exile_commons:town_ledger",
+      "title": "Accounts in Order",
+      "description": "Place a town ledger at your counter and trade three times with shopkeepers. Open the ledger to review the town.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "exile_commons:town_ledger",
+          "say": "Set down a town ledger"
+        },
+        {
+          "kind": "hint",
+          "trigger": "exile_commons:trade",
+          "count": 3,
+          "say": "Complete 3 trades"
+        }
+      ]
+    },
+    "ring_roadside": {
+      "pillar": "settle",
+      "parent": "ring_merchant",
+      "after": [
+        "ring_merchant"
+      ],
+      "required": false,
+      "frame": "challenge",
+      "icon": "exile_commons:trade_post",
+      "title": "The Roadside Post",
+      "description": "Place an Export Post to send goods to a nearby town. Hang two lanterns from chains so the post can be seen after dark.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "exile_commons:trade_post",
+          "say": "Place an Export Post"
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "minecraft:chain",
+          "count": 2,
+          "say": "Hang 2 chains"
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "minecraft:lantern",
+          "count": 2,
+          "say": "Place 2 lanterns"
+        }
+      ]
+    },
+    "ring_supplier": {
+      "pillar": "settle",
+      "parent": "ring_roadside",
+      "after": [
+        "ring_roadside"
+      ],
+      "required": false,
+      "frame": "challenge",
+      "icon": "exile_commons:garnet_bead",
+      "title": "The Reeve’s Supplier",
+      "description": "Fill an ask on the reeve’s board, trade five times in total and save eight Garnet Beads so you can buy stock for the next order.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_legends:ask_done",
+          "say": "Complete a reeve’s ask"
+        },
+        {
+          "kind": "hint",
+          "trigger": "exile_commons:trade",
+          "count": 5,
+          "say": "Complete 5 trades"
+        },
+        {
+          "kind": "have",
+          "match": "exile_commons:garnet_bead",
+          "count": 8,
+          "say": "Save 8 Garnet Beads"
+        }
+      ]
+    },
+    "ring_iron_pot": {
+      "pillar": "magic",
+      "parent": "route_draught",
+      "after": [
+        "route_draught",
+        "root"
+      ],
+      "required": false,
+      "frame": "task",
+      "icon": "exile_core:cauldron",
+      "title": "The Iron Pot",
+      "description": "Forge a cauldron from seven iron ingots. Set it above a campfire and shape a glass flask body on the stump.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "exile_core:cauldron",
+          "say": "Place an iron cauldron"
+        },
+        {
+          "kind": "have",
+          "match": "exile_core:flask_body",
+          "say": "Shape a flask body"
+        }
+      ]
+    },
+    "ring_tannery": {
+      "pillar": "make",
+      "parent": "ring_iron_pot",
+      "after": [
+        "ring_iron_pot"
+      ],
+      "required": false,
+      "frame": "goal",
+      "icon": "exile_core:leaching_tub",
+      "title": "Bark and Water",
+      "description": "Set out a leaching tub in the laboratory. Soak bark strips in water to collect tannin.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "exile_core:leaching_tub",
+          "say": "Place a leaching tub"
+        },
+        {
+          "kind": "have",
+          "match": "exile_core:tannin",
+          "say": "Collect tannin"
+        }
+      ]
+    },
+    "ring_fixative": {
+      "pillar": "make",
+      "parent": "ring_tannery",
+      "after": [
+        "ring_tannery"
+      ],
+      "required": false,
+      "frame": "challenge",
+      "icon": "exile_core:alum",
+      "title": "A Clear Solution",
+      "description": "Set up a retort. Leach wood ash over heat for potash. Add potash, sulfur and clay to a heated leaching tub for alum.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "exile_core:retort",
+          "say": "Set up a retort"
+        },
+        {
+          "kind": "have",
+          "match": "chemlib:potassium_carbonate_dust",
+          "say": "Leach wood ash for potash"
+        },
+        {
+          "kind": "have",
+          "match": "exile_core:alum",
+          "say": "Collect alum"
+        }
+      ]
+    },
+    "ring_field_case": {
+      "pillar": "magic",
+      "parent": "ring_fixative",
+      "after": [
+        "ring_fixative"
+      ],
+      "required": false,
+      "frame": "challenge",
+      "icon": "exile_core:brew_bandolier",
+      "title": "A Field Apothecary",
+      "description": "Set out an Alchemy Bench. Dip a flask body into a flask brew and a bottle into an oil brew for a coating. Make two brews of one family to form a bandolier.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "exile_core:alchemy_bench",
+          "say": "Place an Alchemy Bench"
+        },
+        {
+          "kind": "have",
+          "match": "exile_core:flask",
+          "say": "Fill a flask"
+        },
+        {
+          "kind": "have",
+          "match": "exile_core:coating",
+          "say": "Bottle a coating"
+        },
+        {
+          "kind": "have",
+          "match": "exile_core:brew_bandolier",
+          "say": "Form a brew bandolier"
+        }
+      ]
+    },
+    "ring_guard": {
+      "pillar": "fight",
+      "parent": "route_arms",
+      "after": [
+        "route_arms",
+        "root"
+      ],
+      "required": false,
+      "frame": "task",
+      "icon": "tconstruct:plate_shield",
+      "title": "Behind the Shield",
+      "description": "Assemble a plate shield with a shield core. Bring down three skeletons with your patrol.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "tconstruct:plate_shield",
+          "say": "Make a plate shield"
+        },
+        {
+          "kind": "kill",
+          "match": "minecraft:skeleton",
+          "count": 3,
+          "say": "Defeat 3 skeletons"
+        }
+      ]
+    },
+    "ring_spider": {
+      "pillar": "fight",
+      "parent": "ring_guard",
+      "after": [
+        "ring_guard"
+      ],
+      "required": false,
+      "frame": "challenge",
+      "icon": "minecraft:string",
+      "title": "Clear the Rafters",
+      "description": "Hunt spiders near the surface and cave spiders in old mineshafts. Keep a little string for repairs.",
+      "criteria": [
+        {
+          "kind": "kill",
+          "match": "minecraft:spider",
+          "count": 2,
+          "say": "Defeat 2 spiders"
+        },
+        {
+          "kind": "kill",
+          "match": "minecraft:cave_spider",
+          "say": "Defeat a cave spider"
+        },
+        {
+          "kind": "have",
+          "match": "minecraft:string",
+          "count": 3,
+          "say": "Save 3 string"
+        }
+      ]
+    },
+    "ring_patrol": {
+      "pillar": "fight",
+      "parent": "ring_spider",
+      "after": [
+        "ring_spider"
+      ],
+      "required": false,
+      "frame": "goal",
+      "icon": "tconstruct:longbow",
+      "title": "A Watch on the Road",
+      "description": "Build a longbow from limbs, grip and string. Use the open road to spot pillager patrols and defeat two pillagers.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "tconstruct:longbow",
+          "say": "Assemble a longbow"
+        },
+        {
+          "kind": "kill",
+          "match": "minecraft:pillager",
+          "count": 2,
+          "say": "Defeat 2 pillagers"
+        }
+      ]
+    },
+    "ring_garrison": {
+      "pillar": "fight",
+      "parent": "ring_patrol",
+      "after": [
+        "ring_patrol"
+      ],
+      "required": false,
+      "frame": "challenge",
+      "icon": "tconstruct:plate_boots",
+      "title": "All Roads Home",
+      "description": "Finish your watch with plate boots and leggings. Clear the river crossing of drowned and the road of creepers.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "tconstruct:plate_boots",
+          "say": "Make plate boots"
+        },
+        {
+          "kind": "have",
+          "match": "tconstruct:plate_leggings",
+          "say": "Make plate leggings"
+        },
+        {
+          "kind": "kill",
+          "match": "minecraft:drowned",
+          "say": "Defeat a drowned"
+        },
+        {
+          "kind": "kill",
+          "match": "minecraft:creeper",
+          "count": 2,
+          "say": "Defeat 2 creepers"
+        }
+      ]
+    },
+    "ring_stage": {
+      "pillar": "build",
+      "parent": "route_fork",
+      "after": [
+        "route_fork",
+        "root"
+      ],
+      "required": false,
+      "frame": "task",
+      "icon": "create:brass_ladder",
+      "title": "The Bell Tower",
+      "description": "Leave the centre of the arena open to the night sky. Build a lookout at its edge with a brass ladder and brass scaffolding.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "create:brass_ladder",
+          "count": 3,
+          "say": "Place 3 brass ladders"
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "create:brass_scaffolding",
+          "say": "Fit brass scaffolding"
+        }
+      ]
+    },
+    "ring_gate": {
+      "pillar": "build",
+      "parent": "ring_stage",
+      "after": [
+        "ring_stage"
+      ],
+      "required": false,
+      "frame": "goal",
+      "icon": "create:brass_door",
+      "title": "A Gate for the Watch",
+      "description": "Install a brass door below the lookout. Place brass bars on either side to leave a clear line of sight.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "create:brass_door",
+          "say": "Fit a brass door"
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "create:brass_bars",
+          "count": 2,
+          "say": "Fit 2 brass bars"
+        }
+      ]
+    },
+    "ring_recovery": {
+      "pillar": "store",
+      "parent": "ring_gate",
+      "after": [
+        "ring_gate"
+      ],
+      "required": false,
+      "frame": "challenge",
+      "icon": "exile_core:oak_barrel",
+      "title": "Recovery Station",
+      "description": "Set a barrel and a basket in the shelter beside the arena. Place a campfire and light it for the returning party.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "exile_core:*_barrel",
+          "say": "Place a barrel"
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "exile_core:basket",
+          "say": "Place a basket"
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "minecraft:campfire",
+          "say": "Place a campfire"
+        }
+      ]
+    },
+    "ring_bellkeeper": {
+      "pillar": "fight",
+      "parent": "ring_recovery",
+      "after": [
+        "ring_recovery"
+      ],
+      "required": false,
+      "frame": "challenge",
+      "icon": "exile_frontier:cracked_tuning_fork",
+      "title": "The Bell Keeper",
+      "description": "At night under an open sky, strike the Cracked Tuning Fork yourself. Defeat the Ring with your party and return with a brass sheet to patch up the tower.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_frontier:fork_struck",
+          "match": "tolling_ring",
+          "say": "Call the Tolling Ring"
+        },
+        {
+          "kind": "kill",
+          "match": "exile_frontier:tolling_ring",
+          "say": "Defeat the Tolling Ring"
+        },
+        {
+          "kind": "have",
+          "match": "create:brass_sheet",
+          "say": "Bring a brass sheet"
         }
       ]
     },
@@ -926,12 +2209,12 @@
       "icon": "tfmg:coal_coke",
       "title": "Coal coke",
       "frame": "task",
-      "description": "Core step 1 of 24. Any one way does it: Coal Coke (The Tolling Ring), Coke Oven (The Tolling Ring).",
+      "description": "Start with a pit kiln. Sneak-use up to four coal beside an unfired clay piece, fire the kiln and take the coke. If you already have cast iron, placing a coke oven also counts.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:tolling_ring/heat|exile_frontier:tolling_ring/coke_oven",
-          "say": "Any way: Coal Coke / Coke Oven"
+          "say": "Choose one: Coal Coke / Coke Oven"
         }
       ],
       "after": [
@@ -942,14 +2225,14 @@
       "pillar": "power",
       "required": true,
       "icon": "tfmg:fireclay_ball",
-      "title": "Fireclay bricks",
+      "title": "Collect four fireclay",
       "frame": "task",
-      "description": "Core step 2 of 24. Any one way does it: Fireclay (The Tolling Ring).",
+      "description": "Collect four fireclay balls. Look for pale seams in stone from Y −30 to 70. Fire the balls in a kiln to make Fireproof Bricks.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:tolling_ring/fireclay",
-          "say": "Any way: Fireclay"
+          "say": "Fireclay"
         }
       ],
       "after": [
@@ -962,12 +2245,12 @@
       "icon": "exile_core:blast_furnace",
       "title": "First iron: a bloom or a blast furnace",
       "frame": "task",
-      "description": "Core step 3 of 24. Any one way does it: The bloomery (Smithing), Blast Furnace (The Tolling Ring).",
+      "description": "Form a bloomery over a blast furnace hearth, or place the hearth and work the bellows to smelt raw iron with coke. Take an iron ingot for the press.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_core:smithing/bloomery|exile_frontier:tolling_ring/blast",
-          "say": "Any way: The bloomery / Blast Furnace"
+          "say": "Choose one: The bloomery / Blast Furnace"
         }
       ],
       "parent": "route_coke",
@@ -976,21 +2259,72 @@
         "exile_core:landfall/route_bellows"
       ]
     },
+    "route_press": {
+      "pillar": "make",
+      "required": true,
+      "icon": "create:mechanical_press",
+      "title": "Mechanical press",
+      "frame": "task",
+      "description": "Place a Mechanical Press. Craft it with a shaft above an andesite casing and three iron ingots below. Connect it to a wheel. Use a depot for sheets or a basin for blocks.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:tolling_ring/press",
+          "say": "Mechanical Press"
+        }
+      ],
+      "parent": "route_bloom",
+      "after": [
+        "exile_core:landfall/route_wheel"
+      ]
+    },
+    "route_zinc": {
+      "pillar": "make",
+      "required": true,
+      "icon": "create:raw_zinc",
+      "title": "Mine zinc or eight raw iron",
+      "frame": "task",
+      "description": "Mine raw zinc alongside iron, or collect eight raw iron. Look for zinc between Y −16 and 64 before you mix brass.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:mining/zinc|exile_core:mining/iron",
+          "say": "Choose one: Zinc / Iron"
+        }
+      ],
+      "parent": "route_bloom"
+    },
+    "route_pack_goods": {
+      "pillar": "make",
+      "required": true,
+      "icon": "minecraft:hay_block",
+      "title": "Press goods into blocks (cold, wet, hot)",
+      "frame": "task",
+      "description": "No block of anything is packed by hand. Put nine in a basin under the press: crops and coal cold, powders with water in the basin, ingots and raw ore over a lit blaze burner.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:tolling_ring/press_goods",
+          "say": "Pressed Goods"
+        }
+      ],
+      "parent": "route_press"
+    },
     "route_anvil": {
       "pillar": "make",
       "required": true,
       "icon": "tconstruct:tinkers_anvil",
       "title": "Work iron on an anvil",
       "frame": "task",
-      "description": "Core step 4 of 24. Any one way does it: The anvil (Smithing), Heat, shape, quench (Smithing).",
+      "description": "Hot-press iron blocks for an anvil and set it beside the forge. If you already have an anvil, heat a part, hammer it to shape and quench it.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_core:smithing/anvil|exile_core:smithing/quench",
-          "say": "Any way: The anvil / Heat, shape, quench"
+          "say": "Choose one: The anvil / Heat, shape, qu…"
         }
       ],
-      "parent": "route_bloom"
+      "parent": "route_press"
     },
     "route_smeltery": {
       "pillar": "make",
@@ -998,12 +2332,12 @@
       "icon": "tconstruct:smeltery_controller",
       "title": "The smeltery",
       "frame": "task",
-      "description": "Core step 5 of 24. Any one way does it: Smeltery (The Tolling Ring).",
+      "description": "Place a Smeltery Controller. Fire grout made of clay, sand and gravel into seared bricks. Build a melter and heater, then cast the controller from molten copper.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:tolling_ring/smeltery",
-          "say": "Any way: Smeltery"
+          "say": "Smeltery"
         }
       ],
       "parent": "route_fireclay",
@@ -1017,12 +2351,12 @@
       "icon": "tfmg:cast_iron_ingot",
       "title": "Cast iron",
       "frame": "task",
-      "description": "Core step 6 of 24. Any one way does it: Cast Iron (The Tolling Ring).",
+      "description": "Pour 90 mB of molten iron from the smeltery onto coal or charcoal on a Casting Table. Stoves and coke ovens need cast iron.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:tolling_ring/coke",
-          "say": "Any way: Cast Iron"
+          "say": "Cast Iron"
         }
       ],
       "parent": "route_smeltery",
@@ -1035,14 +2369,14 @@
       "pillar": "make",
       "required": true,
       "icon": "tconstruct:pickaxe",
-      "title": "An iron tool from the tool station",
+      "title": "Assemble an iron harvesting tool",
       "frame": "task",
-      "description": "Core step 7 of 24. Any one way does it: Iron at the Anvil (The Tolling Ring).",
+      "description": "Cast or forge an iron head. Lay it with a handle and binding on a stump or anvil and strike the joint. A pick or hand axe counts.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:tolling_ring/iron_tool",
-          "say": "Any way: Iron at the Anvil"
+          "say": "Iron at the Anvil"
         }
       ],
       "parent": "route_smeltery",
@@ -1050,69 +2384,18 @@
         "route_anvil"
       ]
     },
-    "route_zinc": {
-      "pillar": "make",
-      "required": true,
-      "icon": "create:raw_zinc",
-      "title": "Mine zinc and tin",
-      "frame": "task",
-      "description": "Core step 8 of 24. Any one way does it: Zinc (Mining), Iron (Mining).",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_core:mining/zinc|exile_core:mining/iron",
-          "say": "Any way: Zinc / Iron"
-        }
-      ],
-      "parent": "route_iron_tool"
-    },
-    "route_press": {
-      "pillar": "make",
-      "required": true,
-      "icon": "create:mechanical_press",
-      "title": "Mechanical press",
-      "frame": "task",
-      "description": "Core step 9 of 24. Any one way does it: Mechanical Press (The Tolling Ring).",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:tolling_ring/press",
-          "say": "Any way: Mechanical Press"
-        }
-      ],
-      "parent": "route_anvil",
-      "after": [
-        "exile_core:landfall/route_wheel"
-      ]
-    },
-    "route_pack_goods": {
-      "pillar": "make",
-      "required": true,
-      "icon": "minecraft:hay_block",
-      "title": "Press goods into blocks (cold, wet, hot)",
-      "frame": "task",
-      "description": "Core step 10 of 24. Any one way does it: Pressed Goods (The Tolling Ring).",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:tolling_ring/press_goods",
-          "say": "Any way: Pressed Goods"
-        }
-      ],
-      "parent": "route_press"
-    },
     "route_brass": {
       "pillar": "make",
       "required": true,
       "icon": "create:brass_ingot",
       "title": "Brass",
       "frame": "challenge",
-      "description": "Core step 11 of 24. Any one way does it: Brass (The Tolling Ring).",
+      "description": "Place a Blaze Burner under a basin and a Mechanical Mixer above it. Feed the burner coal. Mix two copper ingots and one zinc ingot to get three brass ingots. Mine zinc between Y −16 and 64.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:tolling_ring/brass",
-          "say": "Any way: Brass"
+          "say": "Brass"
         }
       ],
       "parent": "route_zinc",
@@ -1126,12 +2409,12 @@
       "icon": "createaddition:copper_wire",
       "title": "Copper wire",
       "frame": "task",
-      "description": "Core step 12 of 24. Any one way does it: Copper Wire (The Tolling Ring).",
+      "description": "Place a Rolling Mill and collect four copper wires. Press two copper ingots into sheets and feed them into the powered mill. Each sheet makes two wires.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:tolling_ring/wire",
-          "say": "Any way: Copper Wire"
+          "say": "Copper Wire"
         }
       ],
       "parent": "route_brass"
@@ -1142,12 +2425,12 @@
       "icon": "create:mechanical_pump",
       "title": "Pipes and tanks",
       "frame": "task",
-      "description": "Core step 13 of 24. Any one way does it: Pipes and Tanks (The Tolling Ring).",
+      "description": "Place a Mechanical Pump and a Fluid Tank. Fit a cogwheel to a fluid pipe to make the pump. Surround a barrel with copper sheets to make the tank.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:tolling_ring/pipes",
-          "say": "Any way: Pipes and Tanks"
+          "say": "Pipes and Tanks"
         }
       ],
       "parent": "route_cast_iron",
@@ -1161,12 +2444,12 @@
       "icon": "create:encased_fan",
       "title": "Encased fan: wash and bulk-smelt",
       "frame": "task",
-      "description": "Core step 14 of 24. Any one way does it: Encased Fan (The Tolling Ring).",
+      "description": "Place an Encased Fan. Craft it from a shaft, an andesite casing and a propeller. Blow air through water to wash ore, fire to smoke food or lava to smelt items.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:tolling_ring/fan",
-          "say": "Any way: Encased Fan"
+          "say": "Encased Fan"
         }
       ],
       "parent": "route_press"
@@ -1175,14 +2458,14 @@
       "pillar": "move",
       "required": true,
       "icon": "astikorcartsredux:oak_supply_cart",
-      "title": "Take to the road with a cart",
+      "title": "Build a supply cart or a horse crank",
       "frame": "task",
-      "description": "Core step 15 of 24. Any one way does it: Supply Cart (The Tolling Ring), Horsepower (The Tolling Ring).",
+      "description": "Make two wheels by surrounding planks with sticks and build a supply cart, or place a horse crank and leash a horse to it for shaft power.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:tolling_ring/cart|exile_frontier:tolling_ring/horse_crank",
-          "say": "Any way: Supply Cart / Horsepower"
+          "say": "Choose one: Supply Cart / Horsepower"
         }
       ],
       "parent": "route_anvil"
@@ -1193,12 +2476,12 @@
       "icon": "exile_commons:garnet_bead",
       "title": "Trade in town",
       "frame": "task",
-      "description": "Core step 16 of 24. Any one way does it: Market Day (The Tolling Ring), Beads (The Commons).",
+      "description": "Trade with a shopkeeper in town. A trade with a townsperson also counts if you collect a garnet bead. Save beads for your next purchase.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:tolling_ring/market|exile_commons:commons/town",
-          "say": "Any way: Market Day / Beads"
+          "say": "Choose one: Market Day / Beads"
         }
       ],
       "parent": "route_road"
@@ -1207,14 +2490,14 @@
       "pillar": "explore",
       "required": true,
       "icon": "minecraft:rail",
-      "title": "Go underground",
+      "title": "Enter a mine or dungeon, or recover a pottery sherd",
       "frame": "task",
-      "description": "Core step 17 of 24. Any one way does it: Underground (The Tolling Ring), Brushed Clean (The Tolling Ring).",
+      "description": "Explore a mineshaft or a dungeon. For a quieter route, make a brush from copper, a feather and a stick, then brush suspicious sand or gravel for a pottery sherd.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:tolling_ring/delve|exile_frontier:tolling_ring/brush",
-          "say": "Any way: Underground / Brushed Clean"
+          "say": "Choose one: Underground / Brushed Clean"
         }
       ],
       "parent": "route_iron_tool"
@@ -1225,12 +2508,12 @@
       "icon": "tconstruct:sword",
       "title": "Arm yourself: a gun or an iron blade",
       "frame": "task",
-      "description": "Core step 18 of 24. Any one way does it: An Iron Edge (The Tolling Ring), Powder and Shot (The Tolling Ring), A flintlock (Gunsmithing).",
+      "description": "Fit an iron blade to a melee weapon at the anvil, or assemble a flintlock or musket from a barrel, lock and stock. Put copper over gunpowder for bullets.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:tolling_ring/iron_blade|exile_frontier:tolling_ring/first_gun|exile_core:gunsmithing/flintlock",
-          "say": "Any way: An Iron Edge / Powder and Shot…"
+          "say": "Choose one: An Iron Edge / Powder and S…"
         }
       ],
       "parent": "route_anvil",
@@ -1244,12 +2527,12 @@
       "icon": "apotheosis:gem",
       "title": "Set a gem in a socket",
       "frame": "task",
-      "description": "Core step 19 of 24. Any one way does it: A Gem in a Socket (The Tolling Ring), Set in a socket (Gemcutting).",
+      "description": "Clamp gear with an empty socket in the gunsmith’s vise. Fit a gem to the socket and strike it with a hammer.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:tolling_ring/socket|exile_core:gemcutting/socket",
-          "say": "Any way: A Gem in a Socket / Set in a s…"
+          "say": "Choose one: A Gem in a Socket / Set in…"
         }
       ],
       "parent": "route_delve",
@@ -1261,14 +2544,14 @@
       "pillar": "magic",
       "required": true,
       "icon": "exile_core:draught",
-      "title": "Brew a draught",
+      "title": "Brew a draught or make a flask",
       "frame": "task",
-      "description": "Core step 20 of 24. Any one way does it: Something in the Pot (The Tolling Ring), The flask (Alchemy).",
+      "description": "Fill a fired clay cauldron over a campfire with water. Brew a new draught with herbs, or bottle a brew in a flask to carry several drinks.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:tolling_ring/brew|exile_core:alchemy/flask",
-          "say": "Any way: Something in the Pot / The fla…"
+          "say": "Choose one: Something in the Pot / The…"
         }
       ],
       "parent": "route_market"
@@ -1279,12 +2562,12 @@
       "icon": "exile_core:survey_chain",
       "title": "Survey the ground",
       "frame": "task",
-      "description": "Core step 21 of 24. Any one way does it: Surveying (The Tolling Ring).",
+      "description": "8 iron nuggets round a brass nugget make a Survey Chain; a glass pane, 3 brass ingots and an iron nugget make a Brass Compass. Both measure out land.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:tolling_ring/survey",
-          "say": "Any way: Surveying"
+          "say": "Surveying"
         }
       ],
       "parent": "route_brass"
@@ -1295,12 +2578,12 @@
       "icon": "minecraft:amethyst_shard",
       "title": "Find an amethyst shard",
       "frame": "task",
-      "description": "Core step 22 of 24. Any one way does it: A Shard That Hums (Landfall).",
+      "description": "Amethyst shards turn up in cold camp packs and in geodes underground. Keep one: the tuning fork that calls the Tolling Ring needs it.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_core:landfall/hum",
-          "say": "Any way: A Shard That Hums"
+          "say": "A Shard That Hums"
         }
       ],
       "parent": "route_delve"
@@ -1311,12 +2594,12 @@
       "icon": "exile_frontier:cracked_tuning_fork",
       "title": "Make the Cracked Tuning Fork",
       "frame": "task",
-      "description": "Core step 23 of 24. Any one way does it: The Tuning Fork (The Tolling Ring).",
+      "description": "Make a Sacrificial Plinth on an inlaid stump. Lay four copper ingots, one brass ingot and an amethyst shard in three wells. Work the side twice to bind the fork.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:tolling_ring/night_bells",
-          "say": "Any way: The Tuning Fork"
+          "say": "The Tuning Fork"
         }
       ],
       "parent": "route_brass",
@@ -1330,17 +2613,97 @@
       "icon": "exile_frontier:bell_shard",
       "title": "The Tolling Ring falls",
       "frame": "challenge",
-      "description": "Core step 24 of 24. Any one way does it: The Ring Falls (The Tolling Ring).",
+      "description": "At night under open sky, use the fork. The Ring appears overhead: jump each toll, and when 4 bells break off, kill them first. Friends within 48 blocks share the kill.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:tolling_ring/ring_falls",
-          "say": "Any way: The Ring Falls"
+          "say": "The Ring Falls"
         }
       ],
       "parent": "route_fork",
       "after": [
         "route_arms"
+      ]
+    },
+    "frame_heartblood_circle": {
+      "pillar": "magic",
+      "required": false,
+      "after": ["root"],
+      "icon": "exile_core:heartblood_altar",
+      "title": "The First Pulse",
+      "description": "Center the Sacrificial Plinth on chiseled stone bricks. Add stone bricks on the sides and copper grates at the corners. Set empty pots on the grates. Hammer the base to awaken the plinth.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:formed",
+          "match": "exile_core:heartblood_circle",
+          "say": "Form the Sacrificial Plinth"
+        }
+      ],
+      "recipe_items": ["exile_core:heartblood_altar"]
+    },
+    "frame_kiln": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:bricks",
+      "title": "Built Kiln",
+      "description": "Fire pottery in a brick chamber. Leave the hatch accessible for loading and the firebox clear for fuel. Assemble the plan and strike the frame with a hammer.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:formed",
+          "match": "exile_core:kiln_*",
+          "say": "Form the Built Kiln"
+        }
+      ],
+      "recipe_items": [
+        "minecraft:bricks"
+      ]
+    },
+    "frame_bloomery": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:blast_furnace",
+      "title": "Bloomery",
+      "description": "Build a shaft above the hearth for iron. Feed the top and pump the bellows at the foot. Assemble the plan and strike the frame with a hammer.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:formed",
+          "match": "exile_core:bloomery_*",
+          "say": "Form the Bloomery"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:blast_furnace"
+      ]
+    },
+    "frame_spring_house": {
+      "pillar": "settle",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:rain_cistern",
+      "title": "Spring House",
+      "description": "Roof a rain cistern to supply the settlement between storms. Humid ground gives a steadier supply. Assemble the plan and strike the frame with a hammer.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:formed",
+          "match": "exile_core:spring_house",
+          "say": "Form the Spring House"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:rain_cistern"
       ]
     }
   }

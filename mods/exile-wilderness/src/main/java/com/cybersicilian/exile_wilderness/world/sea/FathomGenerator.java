@@ -3,12 +3,15 @@ package com.cybersicilian.exile_wilderness.world.sea;
 import com.cybersicilian.exile_wilderness.ExileWilderness;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import java.util.Arrays;
 import java.util.EnumSet;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.WorldGenRegion;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.LevelHeightAccessor;
+import net.minecraft.world.level.NoiseColumn;
 import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.biome.BiomeSource;
 import net.minecraft.world.level.block.state.BlockState;
@@ -77,6 +80,38 @@ public final class FathomGenerator extends NoiseBasedChunkGenerator {
             }
         }
         return false;
+    }
+
+    // Match the all-rock shortcut at chunk granularity, including negative chunk coordinates.
+    @Override
+    public int getBaseHeight(int x, int z, Heightmap.Types type, LevelHeightAccessor level, RandomState random) {
+        if (nearAbyss(new ChunkPos(x >> 4, z >> 4))) {
+            return heightOf(super.getBaseColumn(x, z, level, random), type, level);
+        }
+        return type.isOpaque().test(generatorSettings().value().defaultBlock())
+                ? level.getMaxBuildHeight() : level.getMinBuildHeight();
+    }
+
+    /** Heightmaps name the first matching block from the top, plus one; water is only ground for
+     * predicates that actually include it. Use the very same noise column returned to callers, rather
+     * than an analytic floor (which misses interpolated edges and overhangs) or a shared height cache. */
+    static int heightOf(NoiseColumn column, Heightmap.Types type, LevelHeightAccessor level) {
+        if (column != null) {
+            for (int y = level.getMaxBuildHeight() - 1; y >= level.getMinBuildHeight(); y--) {
+                if (type.isOpaque().test(column.getBlock(y))) return y + 1;
+            }
+        }
+        return level.getMinBuildHeight();
+    }
+
+    @Override
+    public NoiseColumn getBaseColumn(int x, int z, LevelHeightAccessor level, RandomState random) {
+        if (nearAbyss(new ChunkPos(x >> 4, z >> 4))) {
+            return super.getBaseColumn(x, z, level, random);
+        }
+        BlockState[] blocks = new BlockState[level.getHeight()];
+        Arrays.fill(blocks, generatorSettings().value().defaultBlock());
+        return new NoiseColumn(level.getMinBuildHeight(), blocks);
     }
 
     @Override

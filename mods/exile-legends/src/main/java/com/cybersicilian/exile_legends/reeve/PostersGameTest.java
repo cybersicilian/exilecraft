@@ -35,6 +35,38 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public final class PostersGameTest {
     private PostersGameTest() {}
 
+    private static Poster note(String id, Poster.Kind kind, boolean taken) {
+        var label = net.minecraft.network.chat.Component.literal(id);
+        var empty = net.minecraft.world.item.ItemStack.EMPTY;
+        return new Poster(id, kind, label, label, label, label, empty, empty, "", 1, 1, 0, taken, true);
+    }
+
+    @GameTest(template = "empty")
+    public static void aFullBoardKeepsThePriceAndReservedJobs(GameTestHelper h) {
+        var full = note("build|price", Poster.Kind.BUILD, false);
+        var half = note("build|price|half", Poster.Kind.BUILD, false);
+        var claimed = note("taken", Poster.Kind.NEED, true);
+        var last = note("town", Poster.Kind.NOTICE, false);
+        for (boolean before : new boolean[]{true, false}) {
+            var board = new java.util.ArrayList<>(java.util.Collections.nCopies(NoticePayloads.MOST - 2, claimed));
+            board.add(before ? last : full);
+            board.add(before ? full : last);
+            NoticeBoard.insertOption(board, board.indexOf(full), half);
+            h.assertTrue(board.size() == NoticePayloads.MOST && !board.contains(last)
+                    && board.indexOf(half) == board.indexOf(full) + 1 && board.contains(full)
+                    && java.util.Collections.frequency(board, claimed) == NoticePayloads.MOST - 2,
+                    "board hid a price, displaced a claim or exceeded capacity");
+            NoticeBoard.insertOption(board, board.indexOf(full), half);
+            h.assertTrue(board.size() == NoticePayloads.MOST && java.util.Collections.frequency(board, half) == 1,
+                    "a second option displaced a protected order");
+        }
+        for (boolean old : new boolean[]{true, false}) {
+            h.assertFalse(NoticePayloads.transfer(half.id(), true, true, old), "inspection sold half a load");
+            h.assertTrue(NoticePayloads.transfer(half.id(), true, false, old), "explicit half sale not available");
+        }
+        h.succeed();
+    }
+
     @GameTest(template = "empty")
     public static void aCrouchedReadDoesNotCommitGoods(GameTestHelper h) {
         for (boolean old : new boolean[] {false, true}) {

@@ -1,14 +1,8 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:item_exists",
-      "item": "exile_core:route_9_selenarch_pending"
-    }
-  ],
-  "parent": "exile_frontier:above_the_sky/root",
+  "parent": "exile_frontier:above_the_sky/route_lure",
   "display": {
     "icon": {
-      "id": "minecraft:map"
+      "id": "exile_frontier:lodestar"
     },
     "title": {
       "translate": "exile_frontier.adv.above_the_sky.route_selenarch"
@@ -16,9 +10,9 @@
     "description": {
       "translate": "exile_frontier.adv.above_the_sky.route_selenarch.desc"
     },
-    "frame": "task",
+    "frame": "challenge",
     "show_toast": true,
-    "announce_to_chat": false,
+    "announce_to_chat": true,
     "hidden": false
   },
   "criteria": {
@@ -26,7 +20,7 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:above_the_sky/root"
+          "exile_frontier:above_the_sky/selenarch"
         ],
         "any": false
       }

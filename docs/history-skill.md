@@ -69,3 +69,42 @@ credited to a historian of that world named by the Peoples (the same one per ent
 it quotes the last world played. Before any world, or with fewer than six learned lines, the canon lines in
 `assets/exile_core/lore/loading_canon.txt` fill the file; they keep to what everyone knows at the Wake (no act spoilers).
 Lines are sent at login and every five minutes once something new is learned.
+
+### Discovering other systems while loading
+
+The early window and the world, terrain and connection panels share short public clues in
+`assets/exile_core/lore/loading_discoveries.txt`. Keep each line self-contained, plain ASCII for the startup
+font, and short enough to read in 12 seconds. Early Window copies the file into its own jar at resource
+processing time because it starts before Core. Rows contain four tab-separated fields in order — stable
+topic key, space-separated tutorial IDs, space-separated evidence keys, and the public clue. Either list
+can be empty. Each renderer draws without replacement, so every clue still gets a turn.
+
+A topic starts with weight 4. An account tutorial lowers that to 2. Evidence for the current character
+(a tool encountered, a recorded first, or a relevant state like a lease) takes precedence at weight 1.
+These weights favor unfamiliar systems early in a pass. All 36 topics have character evidence.
+Nine use explicit `discovery:<topic>` firsts recorded by server gameplay through `GameplayDiscovery`.
+They grant no XP and persist with normal character progress. Old saves start recording these actions
+on the next success. Reading a clue or receiving a tutorial never writes a gameplay first.
+
+| Topic | What records discovery |
+| --- | --- |
+| props | Complete an unbroken column of upright logs or wooden fences from a sturdy floor to a cave-in roof. |
+| prices | Copy a town's prices onto paper. |
+| gems | Mine a crystal nest with a pick and extract a gem. |
+| loadout | Exchange at least one armour, accessory or vanity slot with a stand. |
+| relief | Deliver any accepted amount toward disaster relief. |
+| livestock | Hand-breed livestock under cover near water, or harvest stock whose yield a roof or water protected. |
+| peace | Broker a feud settlement through talk, an errand or a letter. |
+| storm | Cast lightning on a wet target and damage a second creature with the chain. |
+| ward | Successfully lay a salt line. |
+
+Core checks on login, character wake and every five seconds, sending changed priorities to compatible
+clients. Progress updates preserve the current pass. A new character starts a fresh pass. Until login,
+startup and connection use the last profile in `config/exile_core/loading_topics.txt`. This holds only
+repeated public topic keys, with no player or server identifiers. Missing history gives equal odds.
+
+Consecutive in-game screens share one reading interval. The clue sits above the wait panel to
+leave Cancel clear, or below the world preparation panel. It disappears if there is too little room.
+
+These clues describe things anyone can try. Leave character history to FancyMenu's historian slot. Reading
+a loading clue never marks the corresponding one-time hint in `exile/hints/system_trails.json` as seen.

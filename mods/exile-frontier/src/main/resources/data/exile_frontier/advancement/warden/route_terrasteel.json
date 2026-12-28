@@ -43,6 +43,15 @@
         ],
         "any": false
       }
+    },
+    "after:exile_frontier:warden/root": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:warden/root"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
@@ -51,6 +60,9 @@
     ],
     [
       "after"
+    ],
+    [
+      "after:exile_frontier:warden/root"
     ]
   ]
 }

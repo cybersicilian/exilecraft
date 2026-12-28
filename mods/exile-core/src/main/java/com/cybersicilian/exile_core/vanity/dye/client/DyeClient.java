@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.vanity.dye.client;
 
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.food.campfire.CampfireRegistry;
 import com.cybersicilian.exile_core.vanity.dye.Dyes;
 import com.cybersicilian.exile_core.vanity.dye.WearableDyeItem;
 import net.minecraft.client.renderer.item.ItemProperties;
@@ -22,6 +23,9 @@ public final class DyeClient {
 
     public static void init(IEventBus modBus) {
         modBus.addListener(DyeShader::register);
+        // The same neutral hide as dyed leather, in a sun-bleached tan.
+        modBus.addListener((RegisterColorHandlersEvent.Item e) -> e.register(
+                (stack, tint) -> 0xFFFFCF86, CampfireRegistry.DRY_LEATHER.get()));
         modBus.addListener((RegisterColorHandlersEvent.Item e) -> e.register(
                 (stack, tint) -> tint == 0 ? 0xFF000000 | WearableDyeItem.liquid(stack) : 0xFFFFFFFF, Dyes.WEARABLE_DYE.get()));
         modBus.addListener((RegisterColorHandlersEvent.Item e) -> e.register((stack, tint) -> {

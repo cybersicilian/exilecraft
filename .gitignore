@@ -28,3 +28,6 @@ __pycache__/
 *.orig
 javac.*.args
 tools/worldgen/biome_content/scan.json
+
+# Per-world service credentials live only on the host.
+.exile-keys/

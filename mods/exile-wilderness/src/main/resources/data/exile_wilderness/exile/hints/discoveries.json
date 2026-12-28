@@ -1,0 +1,48 @@
+{
+  "discovery_tidewater": {
+    "trigger": "look",
+    "match": "exile_wilderness:tidewater",
+    "text": "exile_wilderness.hint.discovery_tidewater",
+    "tooltip": true
+  },
+  "discovery_oyster_rope": {
+    "trigger": "look",
+    "match": "exile_wilderness:oyster_rope",
+    "text": "exile_wilderness.hint.discovery_oyster_rope",
+    "tooltip": true
+  },
+  "discovery_kelp_line": {
+    "trigger": "look",
+    "match": "exile_wilderness:kelp_line",
+    "text": "exile_wilderness.hint.discovery_kelp_line",
+    "tooltip": true
+  },
+  "discovery_pen_float": {
+    "trigger": "look",
+    "match": "exile_wilderness:pen_float",
+    "text": "exile_wilderness.hint.discovery_pen_float",
+    "tooltip": true
+  },
+  "discovery_lamp_polyp": {
+    "trigger": "look",
+    "match": "exile_wilderness:lamp_polyp",
+    "text": "exile_wilderness.hint.discovery_lamp_polyp",
+    "tooltip": true
+  },
+  "discovery_shoal": {
+    "trigger": "look_entity",
+    "match": "minecraft:cod|minecraft:salmon|minecraft:tropical_fish",
+    "text": "exile_wilderness.hint.discovery_shoal"
+  },
+  "discovery_oyster_bed": {
+    "trigger": "pickup",
+    "match": "exile_wilderness:rock_oyster",
+    "text": "exile_wilderness.hint.discovery_oyster_bed"
+  },
+  "discovery_atlas": {
+    "trigger": "craft",
+    "match": "exile_wilderness:atlas",
+    "text": "exile_wilderness.hint.discovery_atlas",
+    "tooltip": true
+  }
+}

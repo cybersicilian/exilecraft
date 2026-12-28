@@ -5,7 +5,7 @@
       "modid": "createdieselgenerators"
     }
   ],
-  "parent": "exile_frontier:wither/route_oil",
+  "parent": "exile_frontier:wither/root",
   "display": {
     "icon": {
       "id": "createdieselgenerators:diesel_engine"
@@ -30,11 +30,23 @@
         ],
         "any": false
       }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:wither/route_oil"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
     [
       "c0"
+    ],
+    [
+      "after"
     ]
   ]
 }

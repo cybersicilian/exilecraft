@@ -5,7 +5,7 @@
       "modid": "exile_core"
     }
   ],
-  "parent": "exile_frontier:tolling_ring/route_brass",
+  "parent": "exile_frontier:tolling_ring/route_bloom",
   "display": {
     "icon": {
       "id": "exile_core:survey_chain"
@@ -30,11 +30,24 @@
         ],
         "any": false
       }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:tolling_ring/route_brass",
+          "exile_frontier:tolling_ring/route_wire"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
     [
       "c0"
+    ],
+    [
+      "after"
     ]
   ]
 }

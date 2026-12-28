@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.house;
 
 import com.cybersicilian.exile.rules.CleanRoom;
+import com.cybersicilian.exile.rules.DryExposure;
 import com.cybersicilian.exile.rules.GrowRoom;
 import com.cybersicilian.exile.rules.RoomClimate;
 import com.cybersicilian.exile.rules.RoomSummary;
@@ -87,6 +88,27 @@ final class CoreRoomFacts {
         String degrees = String.format(Locale.ROOT, "%.0f", r.tempC());
         out.add(Fact.of(icon, degrees + "°", tr("climate", Component.translatable("exile_core.ledger.warmth." + w.name().toLowerCase(Locale.ROOT)),
                 Component.translatable("exile_core.ledger.wetness." + r.wetness().name().toLowerCase(Locale.ROOT)), degrees), Tone.PLAIN));
+        if ("sauna".equals(h.type())) {
+            var mode = Sauna.mode(s, r);
+            String iconId = switch (mode) {
+                case COLD -> "minecraft:flint_and_steel";
+                case HEAT -> "minecraft:campfire";
+                case STEAM -> "minecraft:water_bucket";
+            };
+            out.add(Fact.of(iconId, mode.seconds == 0 ? "" : mode.seconds + "s",
+                    tr("sauna." + mode.name().toLowerCase(Locale.ROOT)),
+                    mode.seconds == 0 ? Tone.LACK : Tone.GOOD));
+        }
+        if (r.wetness() == RoomClimate.Wetness.DRY && s.workBlocks().stream().anyMatch(id -> id.endsWith("drying_rack"))) {
+            out.add(Fact.of("exile_core:cured_planks", "", tr("curing"), Tone.GOOD));
+        }
+        if (DryExposure.active(s.climate().enclosed(), r)) {
+            out.add(Fact.of("minecraft:flint_and_steel", (int) (r.humidity() * 100) + "%", tr("parched"), Tone.LACK));
+        }
+        if (r.wetness() == RoomClimate.Wetness.DAMP) {
+            out.add(Fact.of("minecraft:brown_mushroom", "", tr("damp_beds"), Tone.GOOD));
+            out.add(Fact.of("minecraft:honeycomb", "", tr("damp_timber"), Tone.LACK));
+        }
         Spoilage.Storage keeps = r.storage();
         if (keeps == Spoilage.Storage.CELLAR || keeps == Spoilage.Storage.ICEBOX || keeps == Spoilage.Storage.COLD_ROOM) {
             String id = keeps.name().toLowerCase(Locale.ROOT);

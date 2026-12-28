@@ -9,7 +9,7 @@
       "modid": "exile_wilderness"
     }
   ],
-  "parent": "exile_frontier:above_the_sky/route_outer",
+  "parent": "exile_frontier:above_the_sky/route_shulker",
   "display": {
     "icon": {
       "id": "exile_wilderness:enderite_ingot"
@@ -35,11 +35,24 @@
         ],
         "any": true
       }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:above_the_sky/route_outer",
+          "exile_frontier:above_the_sky/route_shulker"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
     [
       "c0"
+    ],
+    [
+      "after"
     ]
   ]
 }

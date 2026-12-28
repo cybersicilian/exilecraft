@@ -1,0 +1,16 @@
+{
+  "advMode.mode.redstoneTriggered": "Needs Power",
+  "block.minecraft.comparator": "Signal Comparator",
+  "block.minecraft.deepslate_redstone_ore": "Deepslate Cinnabar Ore",
+  "block.minecraft.redstone_block": "Cinnabar Block",
+  "block.minecraft.redstone_lamp": "Test Lamp",
+  "block.minecraft.redstone_ore": "Cinnabar Ore",
+  "block.minecraft.redstone_torch": "Signal Torch",
+  "block.minecraft.redstone_wall_torch": "Signal Wall Torch",
+  "block.minecraft.redstone_wire": "Cinnabar Wire",
+  "block.minecraft.repeater": "Signal Repeater",
+  "flat_world_preset.minecraft.redstone_ready": "Circuit Workshop",
+  "item.minecraft.redstone": "Cinnabar Dust",
+  "itemGroup.redstone": "Signal Components",
+  "trim_material.minecraft.redstone": "Cinnabar Material"
+}

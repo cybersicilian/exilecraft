@@ -9,7 +9,7 @@
       "modid": "immersiveengineering"
     }
   ],
-  "parent": "exile_frontier:first_spark/wiring",
+  "parent": "exile_frontier:first_spark/magnet",
   "display": {
     "icon": {
       "id": "immersiveengineering:wirecoil_copper"

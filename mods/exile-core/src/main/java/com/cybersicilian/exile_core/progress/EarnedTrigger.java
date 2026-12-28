@@ -33,10 +33,10 @@ public final class EarnedTrigger extends SimpleCriterionTrigger<EarnedTrigger.In
             if (advancements.isEmpty()) return true;
             boolean anyKnown = false;
             for (ResourceLocation id : advancements) {
-                boolean known = player.server.getAdvancements().get(id) != null;
-                if (!known) continue;
+                var adv = player.server.getAdvancements().get(id);
+                if (adv == null) continue;
                 anyKnown = true;
-                boolean has = Progress.has(player, id);
+                boolean has = Progress.hasKnown(player, adv);
                 if (any && has) return true;
                 if (!any && !has) return false;
             }

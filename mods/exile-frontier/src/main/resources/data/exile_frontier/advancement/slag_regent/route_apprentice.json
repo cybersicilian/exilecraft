@@ -5,7 +5,7 @@
       "modid": "ars_nouveau"
     }
   ],
-  "parent": "exile_frontier:slag_regent/route_blaze",
+  "parent": "exile_frontier:slag_regent/route_fireproof",
   "display": {
     "icon": {
       "id": "ars_nouveau:apprentice_spell_book"
@@ -39,6 +39,15 @@
         ],
         "any": false
       }
+    },
+    "after:exile_frontier:slag_regent/route_blaze": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:slag_regent/route_blaze"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
@@ -47,6 +56,9 @@
     ],
     [
       "after"
+    ],
+    [
+      "after:exile_frontier:slag_regent/route_blaze"
     ]
   ]
 }

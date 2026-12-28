@@ -33,6 +33,24 @@
         ],
         "any": false
       }
+    },
+    "after:exile_frontier:hollow_star/root": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:hollow_star/root"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:hollow_star/route_cores": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:hollow_star/route_cores"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
@@ -41,6 +59,12 @@
     ],
     [
       "after"
+    ],
+    [
+      "after:exile_frontier:hollow_star/root"
+    ],
+    [
+      "after:exile_frontier:hollow_star/route_cores"
     ]
   ]
 }

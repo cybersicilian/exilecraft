@@ -1,5 +1,5 @@
 {
-  "parent": "exile_frontier:hollow_star/root",
+  "parent": "exile_frontier:hollow_star/route_reach_motion",
   "display": {
     "icon": {
       "id": "minecraft:clock"
@@ -60,6 +60,15 @@
         ],
         "any": false
       }
+    },
+    "after:exile_frontier:hollow_star/root": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:hollow_star/root"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
@@ -77,6 +86,9 @@
     ],
     [
       "after:exile_frontier:hollow_star/route_choir"
+    ],
+    [
+      "after:exile_frontier:hollow_star/root"
     ]
   ]
 }

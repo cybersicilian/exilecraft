@@ -27,9 +27,21 @@
       "change": "cut"
     },
     {
+      "id": "exile_core:blood_vessel",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:heartblood_altar",
+      "act": 1,
+      "change": "keep",
+      "station": "exile:crafting_stump"
+    },
+    {
       "id": "exile_frontier:air_lure",
       "act": 9,
-      "change": "recipe"
+      "change": "recipe",
+      "station": "exile:heartblood_altar"
     },
     {
       "id": "exile_frontier:amberwax",
@@ -125,7 +137,8 @@
     {
       "id": "exile_frontier:cannon_frame",
       "act": 10,
-      "change": "keep"
+      "change": "keep",
+      "station": "exile:heartblood_altar"
     },
     {
       "id": "exile_frontier:canopic_heart",
@@ -332,7 +345,7 @@
       "id": "exile_frontier:cracked_tuning_fork",
       "act": 1,
       "change": "recipe",
-      "station": "exile:crafting_stump"
+      "station": "exile:heartblood_altar"
     },
     {
       "id": "exile_frontier:crane_foreman_spawn_egg",
@@ -342,7 +355,8 @@
     {
       "id": "exile_frontier:crucible_harness",
       "act": 4,
-      "change": "recipe"
+      "change": "recipe",
+      "station": "exile:heartblood_altar"
     },
     {
       "id": "exile_frontier:cryopod",
@@ -594,7 +608,7 @@
       "id": "exile_frontier:fulgurium_fuse_plate",
       "act": 10,
       "change": "keep",
-      "station": "minecraft:crafting_table"
+      "station": "exile:heartblood_altar"
     },
     {
       "id": "exile_frontier:fulgurium_ingot",
@@ -640,7 +654,8 @@
     {
       "id": "exile_frontier:glazed_crown",
       "act": 9,
-      "change": "keep"
+      "change": "keep",
+      "station": "exile:heartblood_altar"
     },
     {
       "id": "exile_frontier:glow_propolis",
@@ -692,7 +707,8 @@
     {
       "id": "exile_frontier:harmonizer",
       "act": 2,
-      "change": "keep"
+      "change": "keep",
+      "station": "exile:heartblood_altar"
     },
     {
       "id": "exile_frontier:harrier_core",
@@ -752,7 +768,8 @@
     {
       "id": "exile_frontier:keepers_crucible",
       "act": 4,
-      "change": "keep"
+      "change": "keep",
+      "station": "exile:heartblood_altar"
     },
     {
       "id": "exile_frontier:key_of_current",
@@ -777,7 +794,8 @@
     {
       "id": "exile_frontier:kindled_crucible",
       "act": 5,
-      "change": "recipe"
+      "change": "recipe",
+      "station": "exile:heartblood_altar"
     },
     {
       "id": "exile_frontier:leviathan_core",
@@ -818,7 +836,7 @@
       "id": "exile_frontier:mended_fork",
       "act": 10,
       "change": "recipe",
-      "station": "exile:crafting_stump"
+      "station": "exile:heartblood_altar"
     },
     {
       "id": "exile_frontier:merlin_spawn_egg",
@@ -1098,7 +1116,8 @@
     {
       "id": "exile_frontier:sculk_tuning_bell",
       "act": 6,
-      "change": "recipe"
+      "change": "recipe",
+      "station": "exile:heartblood_altar"
     },
     {
       "id": "exile_frontier:sculptor_core",
@@ -1108,7 +1127,8 @@
     {
       "id": "exile_frontier:seal_harness",
       "act": 8,
-      "change": "recipe"
+      "change": "recipe",
+      "station": "exile:heartblood_altar"
     },
     {
       "id": "exile_frontier:seal_of_the_seneschal",
@@ -1217,7 +1237,7 @@
       "id": "exile_frontier:sounding_weight",
       "act": 1,
       "change": "keep",
-      "station": "exile:crafting_stump"
+      "station": "exile:heartblood_altar"
     },
     {
       "id": "exile_frontier:sour_shardglass",
@@ -1278,7 +1298,7 @@
       "id": "exile_frontier:starfire_lure",
       "act": 10,
       "change": "keep",
-      "station": "minecraft:crafting_table"
+      "station": "exile:heartblood_altar"
     },
     {
       "id": "exile_frontier:starlit_lens",
@@ -1291,19 +1311,19 @@
       "id": "exile_frontier:starwatch_chart_chord",
       "act": 10,
       "change": "recipe",
-      "station": "exile:crafting_stump"
+      "station": "exile:heartblood_altar"
     },
     {
       "id": "exile_frontier:starwatch_chart_fall",
       "act": 10,
       "change": "recipe",
-      "station": "exile:crafting_stump"
+      "station": "exile:heartblood_altar"
     },
     {
       "id": "exile_frontier:starwatch_chart_voice",
       "act": 10,
       "change": "recipe",
-      "station": "exile:crafting_stump"
+      "station": "exile:heartblood_altar"
     },
     {
       "id": "exile_frontier:stilled_canopic_heart",
@@ -1313,7 +1333,8 @@
     {
       "id": "exile_frontier:storm_lens",
       "act": 5,
-      "change": "recipe"
+      "change": "recipe",
+      "station": "exile:heartblood_altar"
     },
     {
       "id": "exile_frontier:swell_vent",
@@ -1349,7 +1370,7 @@
       "id": "exile_frontier:tinted_lens",
       "act": 10,
       "change": "recipe",
-      "station": "exile:crafting_stump"
+      "station": "exile:heartblood_altar"
     },
     {
       "id": "exile_frontier:tithe_brick",
@@ -1395,7 +1416,7 @@
       "id": "exile_frontier:uncapping_knife",
       "act": 2,
       "change": "recipe",
-      "station": "exile:crafting_stump"
+      "station": "exile:heartblood_altar"
     },
     {
       "id": "exile_frontier:vein_bulb",

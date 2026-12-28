@@ -74,6 +74,14 @@ public final class SaltPanGameTest {
             }
             helper.assertTrue(p.getInventory().countItem(AlchemyRegistry.BITTERN_RESIDUE.get()) == 1
                     && !helper.getBlockState(pan).getValue(SaltPanBlock.BITTERN), "seawater yields one bittern residue and clears it");
+            // Refill a dry pan a pinch at a time, then recover the same salt with an empty hand.
+            ItemStack pinch = new ItemStack(salt);
+            p.setItemInHand(InteractionHand.MAIN_HAND, pinch);
+            p.gameMode.useItemOn(p, level, pinch, InteractionHand.MAIN_HAND, top);
+            helper.assertTrue(helper.getBlockState(pan).getValue(SaltPanBlock.SALT) == 1, "pan accepts its own salt");
+            p.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+            p.gameMode.useItemOn(p, level, ItemStack.EMPTY, InteractionHand.MAIN_HAND, top);
+            helper.assertTrue(helper.getBlockState(pan).getValue(SaltPanBlock.SALT) == 0, "take the salt back");
             helper.succeed();
         } finally {
             MockPlayers.leave(p);

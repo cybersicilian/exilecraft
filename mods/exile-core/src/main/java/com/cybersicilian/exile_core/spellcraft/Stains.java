@@ -3,11 +3,14 @@ package com.cybersicilian.exile_core.spellcraft;
 import com.cybersicilian.exile.rules.spellcraft.Reactions;
 import com.cybersicilian.exile.rules.spellcraft.School;
 import com.cybersicilian.exile.rules.spellcraft.Stain;
+import com.cybersicilian.exile_core.hints.GameplayDiscovery;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.Set;
+import javax.annotation.Nullable;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -57,21 +60,28 @@ public final class Stains {
 
     /** A spell of {@code school} hits {@code target} for {@code damage}: the damage after reactions. */
     public static float spellHit(LivingEntity target, School school, float damage) {
-        return react(target, new Reactions.Hit.Words(school), damage);
+        return spellHit(target, school, damage, null);
+    }
+
+    /** Keep the caster through reaction resolution so only a real chain hit earns discovery. */
+    public static float spellHit(LivingEntity target, School school, float damage, @Nullable LivingEntity caster) {
+        ServerPlayer source = school == School.LIGHTNING && caster instanceof ServerPlayer player ? player : null;
+        return react(target, new Reactions.Hit.Words(school), damage, source);
     }
 
     /** A liquid, the weather or a coating puts {@code stain} on {@code target}, with whatever reactions follow. */
     public static void apply(LivingEntity target, Stain stain) {
-        react(target, new Reactions.Hit.Applied(stain), 0);
+        react(target, new Reactions.Hit.Applied(stain), 0, null);
     }
 
-    private static float react(LivingEntity target, Reactions.Hit hit, float damage) {
+    private static float react(LivingEntity target, Reactions.Hit hit, float damage, @Nullable ServerPlayer lightningCaster) {
         Set<Stain> before = on(target);
         boolean undead = target.getType().is(EntityTypeTags.UNDEAD);
         Reactions.Outcome o = Reactions.resolve(StainReactions.INSTANCE.table(), before, hit, damage, undead);
         for (Stain s : before) if (!o.stains().contains(s)) remove(target, s);
         for (Stain s : o.stains()) if (!before.contains(s) || hitLeaves(hit, s)) put(target, s);
-        for (Reactions.Effect fx : o.effects()) carryOut(target, fx, o.damage());
+        ServerPlayer wetStrike = before.contains(Stain.WET) ? lightningCaster : null;
+        for (Reactions.Effect fx : o.effects()) carryOut(target, fx, o.damage(), wetStrike);
         return o.damage();
     }
 
@@ -80,11 +90,14 @@ public final class Stains {
         return Reactions.leaves(hit).filter(s::equals).isPresent();
     }
 
-    private static void carryOut(LivingEntity target, Reactions.Effect fx, float damage) {
+    private static void carryOut(LivingEntity target, Reactions.Effect fx, float damage, @Nullable ServerPlayer wetStrike) {
         if (!(target.level() instanceof ServerLevel level)) return;
         switch (fx) {
-            case CHAIN -> near(target, 4).stream().findFirst()
-                    .ifPresent(n -> n.hurt(level.damageSources().lightningBolt(), Math.max(1, damage / 2)));
+            case CHAIN -> near(target, 4).stream().findFirst().ifPresent(n -> {
+                if (n.hurt(level.damageSources().lightningBolt(), Math.max(1, damage / 2))) {
+                    GameplayDiscovery.STORM.record(wetStrike);
+                }
+            });
             case STUN -> target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 20, 9));
             case STEAM -> {
                 target.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 30));

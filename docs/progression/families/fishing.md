@@ -176,8 +176,8 @@ is a collision (the Angler Earring was cut for it).
 
 | Piece | Made from | What it does |
 |---|---|---|
-| Tackle Belt | 2 leather, string, 2 iron nuggets | A fish leaves the bait on the hook half the time |
-| Casting Glove | 2 leather, string, copper ingot | The cast goes 1.6 times as far |
+| Tackle Belt | 2 Dry Leather, string, 2 iron nuggets | A fish leaves the bait on the hook half the time |
+| Casting Glove | 2 Dry Leather, string, copper ingot | The cast goes 1.6 times as far |
 | Tandem Rig | 2 string, 2 iron nuggets, gold nugget | A fish brings a second roll of the same water; it uses bait again and wears the rod once more. No bait left, no second fish; crates bring none |
 
 **Angler's Kit** (combination, `datapacks/exile-progression/.../recipe/combo/anglers_kit.json`): the three pieces, a

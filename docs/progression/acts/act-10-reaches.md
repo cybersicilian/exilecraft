@@ -175,6 +175,11 @@ Parts: the **anchors** (crying obsidian, the eldritch-end palette's "holds a tea
 lintel's back middle: an Enderic Laser fills its beam charge, as the teleporter pad's) and the **plate** (the
 front-left foot).
 
+- **Check the plate.** Crouch with both hands empty and use the front-left plate.
+  One stable rift must sit inside the rotated window. A nearby tear, a brief split or two
+  openings cannot choose a destination. Read the name first, then check the charge and
+  your footing for the way home. An unloaded landing stays unverified. The reading spends
+  no charge and places no lodestone. Stand and use the plate to check again and cross.
 - **Which Reach.** The rift in the window says: a rift block leads to the Reach whose tag
   `#exile_frontier:rifts/<reach>` holds it. With no rift in the window the plate says "no rift to hold".
 - **The raw rift** (#2377, only what the stabilizer needs): four blocks, `exile_frontier:<reach>_rift`, bodiless and
@@ -186,13 +191,17 @@ front-left foot).
   Act 8-9 rifts stay on #2377.
 - **Holding it open** costs beam charge: each crossing pays a minute of one fully fed laser from the port's charge,
   so a Reach door is a load on the Act 9 laser grid, not a free portal.
+- **Before crossing.** Stand on dry, safe footing with room to straighten up. The check uses
+  your actual height and width, even while crouched. An unsupported departure keeps the charge.
 - **Through.** A use on the plate sends the player to the Reach's landing; the return is the landing's lodestone
   (`reach/ReachLanding`). Use it with an empty main hand to return to the stabilizer. The arrival cue
   marks its height on a first-visit card. Keep a compass in either hand for ordinary compass use.
   An old trip or a lost marker requires a deliberate return. Crouch with both hands empty at
   a replacement lodestone at X 0, Z 0. A working original takes precedence over a second one.
   Inspecting the return never creates a block. A missing dimension or a failed transfer keeps
-  the saved departure. An invalid address falls back to world spawn. Bosses never go.
+  the saved departure. If construction blocks the exact return, crouch with both hands
+  empty at the marker to try nearby footing up to two blocks away and one level up or down.
+  A missing or invalid address can use safe footing near world spawn. Bosses never go.
 - **Landing space.** The stabilizer first checks two blocks south, then south, east, southeast
   and two east. The whole standing body must fit over a dry, sturdy surface, even when the
   player crouches on the plate. Leave at least two air blocks and more for tall visitors.
@@ -200,6 +209,16 @@ front-left foot).
   A real crossing can restore an empty original marker cell.
   It cannot move it onto a stacked decoy, replace someone’s structure or spend charge on a
   refused transfer. In a world without an address, leave just one usable landing on the column.
+- **Field sealing.** An empty main hand reads the rim. A mark can point to the missing
+  opposite wool block, an unlit campfire, a shaded collector or an incomplete ground.
+  Crouch with both hands empty only when ready to close it. Keep a seal in the off hand
+  to inspect it safely. A main-hand seal is a commitment. An anchored door stays open.
+- **Following sunlight.** In Long Noon, crouch and touch a collector with an amethyst
+  shard and an empty off hand. Stand and use it in open air to see the last pulse.
+  The mark follows the last receiver or the stop. The energy shown is the whole pulse.
+  Each observer reads the same transfer. A stop can mean a shaded source, a turn back,
+  an unloaded section, a blocked face or no further reach. Return to the collector
+  to stop following it, or choose another one.
 - **Soft gate.** Nothing refuses: the stabilizer is the only door, and the Reaches open in any order.
 
 ### The four Reaches as data

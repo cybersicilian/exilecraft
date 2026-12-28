@@ -4,7 +4,8 @@
 Reads tools/stages/spine.json (each act's core steps and their ways) and tools/stages/needs.txt (each step's natural
 prerequisites), and for every core step puts one node `route_<step>` into its act's tab in tools/advancements/tabs/:
 
-  - earned by any one of its ways (an `advancement` criterion, alternatives joined by `|`);
+  - earned by one of its ways, or each way for an explicit `all` step. A single way supplies its own instructions.
+    For multiple ways the spine gives a concise player-facing `description` covering all choices;
   - `required`, with `after` naming the route nodes of its prerequisites, so the act opens the next one only when its
     whole core route is done, in the order the materials allow; every other node of an act tab becomes optional;
   - a step with no way in the pack yet carries `exists` on a placeholder id, so it is dropped (and counts as met)
@@ -69,7 +70,7 @@ def main():
         for k, n in nodes.items():
             n["required"] = k == sig   # the act's signature challenge stays required (signatures.py)
         local = {}
-        for i, st in enumerate(sts):
+        for st in sts:
             ways = [(w["ref"],) + node_of(w["ref"]) for w in st["ways"] if w.get("ref") and node_of(w["ref"])[1]]
             ids = [f"{wt['mod']}:{wt['tab']}/{w.split('/', 1)[1]}" for w, wt, _ in ways]
             first = ways[0][2] if ways else None
@@ -79,16 +80,21 @@ def main():
                     "frame": "challenge" if any(n.get("frame") == "challenge" for _, _, n in ways) else "goal"
                     if "signature" in st["title"] else "task"}
             if ways:
-                names = ", ".join(f"{n['title']} ({wt['title']})" for _, wt, n in ways)
-                node["description"] = short(f"Core step {i + 1} of {len(sts)}. Any one way does it: {names}.", 220)
-                node["criteria"] = [{"kind": "advancement", "match": "|".join(ids),
-                                     "say": short("Any way: " + " / ".join(n["title"] for _, _, n in ways), 40)}]
+                if len(ways) > 1 and not st.get("description"):
+                    sys.exit(f"Act {a}/{st['id']}: explain how to complete the alternatives in description")
+                node["description"] = st.get("description") or first["description"]
+                if st.get("all"):
+                    node["criteria"] = [{"kind": "advancement", "match": ident, "say": short(n["title"], 40)}
+                                        for ident, (_, _, n) in zip(ids, ways)]
+                else:
+                    label = first["title"] if len(ways) == 1 else "Choose one: " + " / ".join(n["title"] for _, _, n in ways)
+                    node["criteria"] = [{"kind": "advancement", "match": "|".join(ids), "say": short(label, 40)}]
                 every = [set(n.get("exists", [])) for _, _, n in ways]
                 if all(every):
                     node["exists"] = sorted(set.intersection(*every)) or sorted(every[0])
             else:
                 pending = next(w["new"] for w in st["ways"] if w.get("new")) if any(w.get("new") for w in st["ways"]) else st["title"]
-                node["description"] = short(f"Core step {i + 1} of {len(sts)}, not in the pack yet: {pending}.", 220)
+                node["description"] = short(pending, 220)
                 root = f"{t['mod']}:{t['tab']}/root"   # never read: the node is dropped until its content exists
                 node["criteria"] = [{"kind": "advancement", "match": root, "say": "Not in the pack yet"}]
                 node["exists"] = [f"exile_core:{PREFIX}{a}_{st['id']}_pending"]

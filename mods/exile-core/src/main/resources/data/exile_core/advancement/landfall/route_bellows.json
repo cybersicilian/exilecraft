@@ -1,5 +1,5 @@
 {
-  "parent": "exile_core:landfall/route_leather",
+  "parent": "exile_core:landfall/route_clay",
   "display": {
     "icon": {
       "id": "exile_core:bellows"
@@ -34,6 +34,15 @@
         ],
         "any": false
       }
+    },
+    "after:exile_core:landfall/route_clay": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_core:landfall/route_clay"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
@@ -42,6 +51,9 @@
     ],
     [
       "after"
+    ],
+    [
+      "after:exile_core:landfall/route_clay"
     ]
   ]
 }

@@ -10,6 +10,53 @@ Status: **decided** by Ian's card, 2026-12-05 (`docs/progression/design-calls-mu
 form step; the five ladder top tiers plus the built kiln and the bloomery; the Engineer's Hammer as the forming tool;
 the trip-hammer forge first.
 
+## Multiblocks by act
+
+Count each native formed family once when it enters progression. Variations with a shared
+`form.group` (sizes, mirrored layouts and reactor grids) share one place. The minimum for
+act *a* is **2 + ⌈a / 2⌉**, including Landfall at zero. Other technology mods and unformed
+buildings add to what players can use.
+
+| Act | Minimum | Formed families | New hand-fed machines |
+| --- | ---: | ---: | --- |
+| 0 | 2 | 2 | Gravel Riddle |
+| 1 | 3 | 4 | [Sacrificial Plinth](crafting-stations.md#heartblood-circle) |
+| 2 | 3 | 3 | — |
+| 3 | 4 | 4 | Pulp Beater, Glazing Lehr |
+| 4 | 4 | 5 | — |
+| 5 | 5 | 5 | Ballast Breaker, Soul Winnower, Cinder Bath, Quartz Splitter |
+| 6 | 5 | 5 | — |
+| 7 | 6 | 6 | Relay Stripper, Soul Condenser |
+| 8 | 6 | 6 | Descent Rig, Horizon Scope, Pearl Recovery, Charge Retort, Void Anchor |
+| 9 | 7 | 7 | Vacuum Freezer |
+| 10 | 7 | 7 | Escapement Mill, Ember Chimney, Storm Ground, Prism Veil, Starfire Temper |
+
+The act Ledger describes each machine’s job. On Landfall, put a log, gravel and a second
+log on a row of three cobblestones. Strike with any forming hammer. Use three gravel on the
+formed riddle for one flint. Open the journal to see the layout.
+Open a control plate with an empty hand to see the cost, result and recovery gauge.
+
+The Sacrificial Plinth keeps the placed altar above its nine-block base. Four empty pots become
+chalices for blood storage. The plinth reads the six wells, channels Resonance and gains power over
+complete 5×5 and 7×7 foundations. Touch the basin for patterns and a live plan.
+
+Each single-operation hand-fed frame has one `form.process` in its multiblock JSON. Use its `input` with
+at least `cost` in the main hand. A stroke pays out `count` of `output` or grants `effect`
+for `seconds`. The machine then recovers for `recovery` ticks modified by work speed.
+Existing Run/Hold, signal settings, upgrade slots and output records apply. A successful
+stroke earns `exile_core:worked_frame` credit for the operator. The new goals wait for the
+act root and are optional. Material dependencies still determine when a frame can be used.
+The two Lens machines reclaim or grind dust. The Starfire alloy and clean-room steps remain.
+
+Edit the pattern and mechanism in the definition, then run
+`python3 tools/multiblocks/hand_models.py` to regenerate the body and moving part.
+Add the objective in `tools/advancements/tabs` and run `python3 tools/advancements/gen.py`.
+Verify with `python3 -B tools/advancements/test_act_multiblocks.py`,
+`python3 -B tools/multiblocks/hand_models.py --check` and
+`python3 -B tools/multiblocks/look_check.py --check`. The server test is
+`HandProcessGameTest`. [#3716](https://github.com/cybersicilian/exilecraft/issues/3716)
+tracks the combined pack check.
+
 ## What the pack has today
 
 | Framework | Where | What it does | What it lacks |
@@ -77,35 +124,63 @@ Ian, 2026-12-05: "we do need a standard way to go ahead and actually start facil
 sort of blueprint viewer (ooh, can we use minetorio's blueprint system?)". Then, by card: **plans from Act 1**.
 Issue [#2376](https://github.com/cybersicilian/exilecraft/issues/2376).
 
-**MineTorio's blueprints are the viewer and the builder.** MineTorio (an upstream jar, so we integrate rather than
-change it) already has stored layouts, a 3D tooltip preview, a library, import strings, and ghost blocks that the player
-fills by hand or that construction robots fill. Exile writes no viewer of its own.
+**J → Home → Multiblocks** opens a searchable list from Landfall through your current act.
+Choose a machine by name or purpose, then use the size arrows and mirror switch where available.
+Read the diagram from the bottom layer up, with the front facing you. Scroll over the diagram
+to change layers. Hover a symbol for alternatives and its total count. Blank spaces are unrestricted.
+Leave cells marked **Leave clear** open unless using a listed alternative.
 
-1. **One source.** The definitions in `exile/multiblocks/` (with #2298's sized templates) are turned into MineTorio
-   blueprints by an adapter in `exile-compat`. Nobody writes a blueprint by hand. Each pattern key names a tag. When the
-   plan is placed, the adapter uses the tag member the player carries the most of, or the tag's first member if they
-   carry none.
-2. **The plan, from Act 1.** It is a book of read-only pages, one per multiblock and one per size for the kiln and
-   bloomery. Paper and charcoal at the workbench (default). A page shows the 3D preview and the blocks it needs. Using
-   it places the shape as ghosts, which the player fills by hand. Then any hammer forms it.
-3. **Act 6 keeps the rest.** Capturing and editing layouts, and robots building them, stay with MineTorio's own
-   blueprint, book and planners (#1336, Engineering 38). Robots will also fill a plan's ghosts once you have them. A
-   page can be copied out as a blueprint code into a book or the library.
-4. **Unfinished frames** still get the cue kit's `want` ghosts (step 2 above). The plan is the way to get the whole
-   shape in advance; the ghosts are for frames the player started without one.
+1. **Build by hand.** Select **Hologram**, face into the build and aim at the centre of its front edge.
+   Press the journal key to pin, or sneak and press it to cancel. A double outline marks a blocked cell.
+   The guide shows the lowest unfinished layer and accepts matching alternatives. Remove it with × beside
+   Hologram. It is private. Large builds show nearby cells and a footprint. Use × to clear a guide
+   that extends beyond your view. All guides clear when you disconnect or change worlds.
+2. **Build with drones from Act 6.** Choose **Build with drones**, aim the hologram and press the journal key
+   to order the build. Sneak and press it to cancel. Already pinned the layout? Stand by its front edge
+   and select **Send to pin** in the journal. Both work with empty hands. A chime confirms the order.
+   Hover the mark by the machine name for the job count or the reason an order failed.
+   A supplied roboport in range sends construction drones to the missing blocks. Clear obstructions and
+   fill unsupported cells such as water by hand. Strike the finished frame with a forming hammer where indicated.
+3. **Act 6 upgrades Home → Multiblocks to Home → Blueprint.** The same machine list, size and
+   mirror controls stay available. Toggle **3D preview** or use **Copy code** to export to MineTorio.
+   Old paper plans open the bookmarked machine. There is no paper plan recipe or held item requirement.
+4. **Copy a structure.** Choose **Copy build**. Aim at opposite corner blocks and press the journal
+   key at each. Sneak and press it to cancel. Both corners are included. Stay near the build while
+   the server checks it. Protected or unloaded cells cancel the copy. A double outline marks a box
+   beyond MineTorio's 512 wide, 512 deep or 64 high limits. Up to 1,048,576 placed blocks and 4,096
+   distinct block states fit in one design. Air does not count. The server reports skipped cells.
+   Copied layouts preserve orientation and leave empty spaces alone. Add fluids, unsupported machine
+   parts, doors, beds and double slabs by hand. Containers start empty and powered blocks start fresh.
+5. **Draw or edit.** Craft a Blueprint Workbench at Engineering 38 with four planks, two paper,
+   blue dye and an electron tube. Use it, then choose **New blueprint** or **Edit** on a ◆ saved build.
+   Paint with hotbar blocks. Right drag erases and middle click picks. Lighter cells show support below.
+   Change layers above the palette. Use the four arrows under the grid to move the 16-block window.
+   Save to the journal or confirm deletion. New drafts trim empty margins. Copies retain the selected box.
+6. **Share a build.** Choose **Copy code** and send the resulting MineTorio M1 text to another player.
+   The recipient copies that text and uses **Paste code** under Blueprint in Act 6. This imports one
+   independent design, including its name, without granting access to either library. No blocks are
+   placed until the recipient orders construction. Codes require compatible blocks in both packs.
+7. **Extend the guide.** Add a definition to `exile/multiblocks`. Set `act` for the first act
+   (defaults to `upgrades.act`). Sizes share `form.group`, with a `_mirrored` suffix on alternate layouts.
+   Supply `<namespace>.multiblock.use.<group>` in the language file, using the definition path for
+   ungrouped builds. Run `python3 -B tools/tests/test_multiblock_journal.py`.
 
-**Where the code is** (#2376, built 2026-12-05). The layout rule is pure and tested: `exile-rules`
-`multiblock/plan/BlockPlan` (the pattern at rotation 0, one block per cell counted from the box's corner; open keys
-left out; each key's block chosen by what the builder carries, else the first allowed; blocks this game lacks
-skipped). The MineTorio side is `exile-compat` `plan/`: `PlanBlueprints` writes MineTorio's unpacked blueprint tag
-(`Size`, `Facing` north, `Blocks`) and stamps it; `PlanItem` is the plan (`exile_compat:multiblock_plan`, paper and
-charcoal, ledger row in `gear.csv`), its page kept in the stack's custom data so a client draws the preview without the
-definitions; `client/PlanPreview` hands the page to MineTorio's tooltip preview; `PlanGameTest` (`-PwithMinetorio`).
-A pattern with no key for its controller cell names the controller block in `properties.plan.controller` (the
-storehouse and factory hall). Use in the air opens the page picker (`client/PlanPicker`, `PlanNetwork`, #2429, not
-compiled): a searchable table of every page (name, act, size, blocks) beside MineTorio's preview; a click turns the
-plan; "Copy as blueprint code" puts the page's MineTorio import string on the clipboard. Left for later: the plan's own sprite (it borrows MineTorio's
-blueprint picture, [#2430](https://github.com/cybersicilian/exilecraft/issues/2430)).
+Exile Core's `ConstructionPlans.resolve` selects the same blocks for the journal and MineTorio.
+`FrameGuide` sends eligible layouts and alternatives only when the page opens.
+`ConstructionOrders` sends the definition ID, site, facing and a preview consistency check.
+`DroneOrders` resolves the server blueprint again, checks the act, reach and build rights, and posts
+up to 32 missing ghosts per tick per player. Matching blocks and existing jobs stay in place.
+Run `PlanGameTest` with MineTorio to check rotation, empty hands, stale requests, conflicts and robot pickup eligibility.
+
+The optional `LedgerBlueprints` adapter keeps MineTorio out of Core. The server stores a separate
+`data/exile_blueprints_<UUID>.dat` in the overworld for each owner, with no design-count cap.
+Existing player-tag pages migrate on access. Unresolved legacy pages stay in the old tag.
+Opening the journal sends names in batches and fetches geometry only for the selected design.
+`Places` encodes the same delta offsets and palette indices as MineTorio. Uploads carry bounded
+geometry only. The server validates every palette and offset, assigns a fresh revision, and resolves
+orders against the authenticated player's own library. A workbench edit also checks the old revision,
+reach and hotbar. Capture and drone preflight run in batches. Run `PlanGameTest` with MineTorio and
+check two UUIDs, migration, restart, copy codes and supplied roboports on a remote server (#3716).
 
 ## Block by block
 

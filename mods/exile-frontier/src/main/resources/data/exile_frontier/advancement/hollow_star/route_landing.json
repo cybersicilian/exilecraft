@@ -2,13 +2,13 @@
   "neoforge:conditions": [
     {
       "type": "neoforge:item_exists",
-      "item": "exile_core:route_10_landing_pending"
+      "item": "exile_frontier:cannon_frame"
     }
   ],
-  "parent": "exile_frontier:hollow_star/root",
+  "parent": "exile_frontier:hollow_star/route_fire",
   "display": {
     "icon": {
-      "id": "minecraft:map"
+      "id": "minecraft:ender_pearl"
     },
     "title": {
       "translate": "exile_frontier.adv.hollow_star.route_landing"
@@ -26,7 +26,7 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:hollow_star/root"
+          "exile_frontier:hollow_star/landing"
         ],
         "any": false
       }

@@ -11,6 +11,7 @@ illager.verb=axe+people illager.price=bandit+no grimalkin.verb=warding_heart+paw
 aerieborn.verb=hang_glider+wing aerieborn.price=feathers+bone marshling.verb=frog+up marshling.price=frog+slow
 aurochs.verb=bull+burst aurochs.price=helm+no coilkin.verb=rope_coil+chain coilkin.price=greaves+no
 drakekin.verb=fang+flame drakekin.price=thermometer_cold+snow mantlefolk.verb=arm+plus mantlefolk.price=cuirass+no
+crustfolk.verb=cuirass~s:copper+bubbly crustfolk.price=@heavy+down
 myrmid.verb=beetle+pick myrmid.price=metronome+lock barrowkin.verb=empty_bowl+check barrowkin.price=brew_flask+no
 gravewoken.verb=skull+heart gravewoken.price=bandage+no smokeborn.verb=bandaged_heart+flame smokeborn.price=candle+down
 fellborn.verb=vial+blood fellborn.price=vial+venom fenhulk.verb=needle_thread+heart fenhulk.price=empty_bowl+loop

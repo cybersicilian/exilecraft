@@ -1,0 +1,12 @@
+{
+  "discovery_bunkroom": {
+    "trigger": "place",
+    "match": "#minecraft:beds",
+    "text": "exile_commons.hint.discovery_bunkroom"
+  },
+  "discovery_archive": {
+    "trigger": "place",
+    "match": "minecraft:bookshelf",
+    "text": "exile_commons.hint.discovery_archive"
+  }
+}

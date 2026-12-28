@@ -37,6 +37,9 @@ public final class Settlements {
     /** A sky bridge between two of a sky settlement's isles (#3589). */
     public static final DeferredHolder<StructurePieceType, StructurePieceType> SKY_BRIDGE =
             PIECES.register("settlement_sky_bridge", () -> SkyBridgePiece::new);
+    /** A sea hold and its households (#3675). */
+    public static final DeferredHolder<StructurePieceType, StructurePieceType> SEA_HOLD =
+            PIECES.register("settlement_sea_hold", () -> SeaHoldPiece::new);
     /** A generated settlement's streets, worn to a dirt path as they generate (#2808). */
     public static final DeferredHolder<StructurePieceType, StructurePieceType> STREET =
             PIECES.register("settlement_street", () -> StreetPiece::new);
@@ -59,7 +62,7 @@ public final class Settlements {
      * #3589). Everything else about the town is the same every way.
      */
     public enum Site implements StringRepresentable {
-        SURFACE, CAVERN, SKY;
+        SURFACE, CAVERN, SKY, SEA;
 
         public static final Codec<Site> CODEC = StringRepresentable.fromEnum(Site::values);
 

@@ -5,7 +5,7 @@
       "modid": "tconstruct"
     }
   ],
-  "parent": "exile_frontier:foundry_keeper/route_forge",
+  "parent": "exile_frontier:foundry_keeper/route_superheat_press",
   "display": {
     "icon": {
       "id": "tconstruct:plate_chestplate"
@@ -30,11 +30,24 @@
         ],
         "any": false
       }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:foundry_keeper/route_forge",
+          "exile_frontier:foundry_keeper/route_superheat_press"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
     [
       "c0"
+    ],
+    [
+      "after"
     ]
   ]
 }

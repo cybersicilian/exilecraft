@@ -36,6 +36,11 @@ library's `leads` package, `tools/leads`), and every advancement of vanilla and 
   past them, unless a node is `hidden` (then it shows only once earned: the stumbled-on subjects). Earned steps are
   drawn in colour in an inked frame, the rest as pencil shapes; a goal's frame has cut corners, a challenge's is doubled
   in gold. A tree wider or taller than the page is dragged about it; a click on a step writes it out on the left.
+- **Reading the route.** A filled diamond and heavy line mark the main path. A fork marks a choice
+  that can satisfy a route step. A hollow square and dashed line mark a side quest. These marks also appear
+  on the wiki map. They are independent of challenge frames and completion. A trade can contain a main step.
+  The Ledger centers the next ready route marker when possible. Pick a node to keep reading it while panning.
+  Use the arrows above a long tab list to reach later acts and trades.
 - **The grounds**: every tab sits on a quiet tile of our own, one family at one value and low chroma (acts a dark
   speckled stone, trades a lighter grained hide), the hue its only character, so the node frames stay the loudest thing
   on screen. Not vanilla block textures: honeycomb beside redstone beside purpur was a hideous pairing (Ian,
@@ -46,6 +51,9 @@ library's `leads` package, `tools/leads`), and every advancement of vanilla and 
   requirements lists its criteria as a checklist, a box inked in when done: each criterion's `say`, and
   `After: <title>` for the earlier steps it waits on. The lines keep the lang key the old tree screen read,
   `betteradvancements.criterion.<advancement>.<criterion>`.
+- **Skill goals.** Start with the checklist line, e.g. “Reach Mining level 20.” Follow with a way to train it and
+  any other actions that count. The public wiki hides that first sentence. For item goals, check the recipe,
+  station assignments and actual skill rules before naming a requirement. Keep optional usage tips separate.
 - **Run ahead freely.** Every criterion counts from the first login, whether its node shows yet or not; a node whose
   `after` was not yet earned completes the moment it is. Criteria are sticky.
 - **The toast** (`client/progress/ExileToast`): a parchment slip top right, the node's icon and title in ink, a wax
@@ -71,6 +79,21 @@ before it is parsed, by the rules in `data/exile_core/exile/advancement_filter.j
   such advancements as switches.
 - Everything else is dropped, recipe unlocks (`*:recipes/*`) included (the Ledger is the pack's recipe viewer). The log
   states how many were kept, silenced and dropped.
+
+## Ordering steps within an act
+
+Keep material prerequisites in `tools/stages/needs.txt`. The advancement generator restores each route
+marker’s display parent as a real prerequisite and anchors independent starts to their act. Edit
+`tools/advancements/journeys.json` for additional narrative order. Each adjacent pair adds a prerequisite.
+Use bare spine IDs in `route` and tab node IDs in `side`. A side path may branch from a main step.
+Only the record waits. Early actions still count, alternative ways stay grouped and machine locks do not change.
+The display tree follows the deepest ancestor whose resource conditions the child satisfies. The checklist shows
+the full requirements even when the tree skips a conditional parent. Existing combined checklist keys stay
+intact. Additional prerequisites can delay credit on existing saves until the chain catches up.
+
+Regenerate with `python3 -B tools/advancements/gen.py`. It writes the route order and roles to the client tab
+index for the Ledger and map. Check with `python3 -B -m unittest discover -s tools/advancements` and
+`python3 -B tools/wiki/test_map_roles.py`.
 
 ## Authoring a tab
 
@@ -116,6 +139,7 @@ the tab's sidecar and the lang, and `--check` fails when anything is stale. Neve
 | `gaps` (tab) | `{"<pillar>" or "required": "why"}`: why an act tab has no node for a pillar whose ladder cell is built or wired that act, or fewer than 15 required nodes. An entry that no longer holds, or has no reason, fails the check. |
 | `give` | `item` or `item*count`, given when earned (a generated function reward). Rare; never XP or coins. |
 | `icon` | Required on every node; the item the tree and toast draw. |
+| `recipe_items` | Optional ordered list of output IDs, e.g. `["legendary_monsters:eye_of_air"]` for a boss locator. Overrides item criteria and linked route choices. Use `[]` to omit previews. Run `tools/advancements/gen.py` to update `assets/exile_core/progress/recipes.json`. The wiki and Ledger look up the actual ingredients and process independently. |
 | `description` | What to do and how, in plain words with numbers: where it is found, what makes it, which key. No diary voice, aphorism or design note. Every tab keeps it within 220 characters (`labels.py`). |
 
 Criteria (`kind`), using the pack's **match grammar**: an id, a glob with `*`, a `#tag`, alternatives joined by `|`.

@@ -5,7 +5,7 @@
       "modid": "createaddition"
     }
   ],
-  "parent": "exile_frontier:tolling_ring/press",
+  "parent": "exile_frontier:tolling_ring/brass",
   "display": {
     "icon": {
       "id": "createaddition:copper_wire"

@@ -249,14 +249,14 @@ storagedrawers,storagedrawers:tape,,,3,"Internal id (model, state or bound form)
 storagedrawers,storagedrawers:keybutton_personel,,,3,"Internal id (model, state or bound form)",,,,hide,datapack,,Not offered
 storagedrawers,storagedrawers:detached_drawer_full,,,3,"Internal id (model, state or bound form)",,,,hide,datapack,,Not offered
 storagedrawers,storagedrawers:remote_*upgrade_bound,,,3,"Internal id (model, state or bound form)",,,,hide,datapack,,Not offered
-sophisticatedbackpacks,sophisticatedbackpacks:*,,,1,"Upgrade base (leather, string, iron) at the loom",exile:loom,tailoring,5,keep,none,,Default for upgrades; rows below override
-sophisticatedbackpacks,sophisticatedbackpacks:backpack,Backpack,,1,"Leather, string, iron and the Tuned Core (Act 1; C10e, #404)",exile:loom,tailoring,5,keep,core-hook,,"Worn in the Curios back slot; 9 slots (18 -> 27). Core clamps the player inventory to 18 (#95, #16); Built (#95, #16); flipped from hook (#2644)"
+sophisticatedbackpacks,sophisticatedbackpacks:*,,,1,"Upgrade base (Dry Leather, string, iron) at the loom",exile:loom,tailoring,5,keep,none,,Default for upgrades; rows below override
+sophisticatedbackpacks,sophisticatedbackpacks:backpack,Backpack,,1,"2 Dry Leather, 2 string, 2 iron ingots and the Tuned Core (Act 1; C10e, #404)",exile:loom,tailoring,5,keep,core-hook,,"Worn in the Curios back slot; 9 slots (18 -> 27). Core clamps the player inventory to 18 (#95, #16); Built (#95, #16); flipped from hook (#2644)"
 sophisticatedbackpacks,sophisticatedbackpacks:iron_backpack,Iron Backpack,,4,"Iron and the Keeper's Crucible (Act 4; C10e, #404)",exile:loom,tailoring,22,recipe,datapack,,"18 slots (-> 36), 2 upgrade slots"
 sophisticatedbackpacks,sophisticatedbackpacks:diamond_backpack,Diamond Backpack,,7,"Brass and a Nether Star (Act 7; C10e, #404)",exile:loom,tailoring,46,recipe,datapack,,"27 slots (-> 45), 4 upgrade slots"
 sophisticatedbackpacks,sophisticatedbackpacks:netherite_backpack,Netherite Backpack,,9,"Prometheum and ender pearls (Act 9, dimensional pockets)",exile:loom,tailoring,65,recipe,datapack,,"36 slots (-> 54), 6 upgrade slots; netherite smithing template gone"
 sophisticatedbackpacks,sophisticatedbackpacks:copper_backpack,Copper Backpack,,1,Merged into its replacement,,,,merge,datapack,sophisticatedbackpacks:iron_backpack,Four tiers on the four inventory steps (design 'Inventory')
 sophisticatedbackpacks,sophisticatedbackpacks:gold_backpack,Gold Backpack,,1,Merged into its replacement,,,,merge,datapack,sophisticatedbackpacks:diamond_backpack,Four tiers on the four inventory steps
-sophisticatedbackpacks,sophisticatedbackpacks:upgrade_base,Upgrade Base,,1,"Leather, string, iron",exile:loom,tailoring,5,keep,none,,
+sophisticatedbackpacks,sophisticatedbackpacks:upgrade_base,Upgrade Base,,1,"Dry Leather, string, iron",exile:loom,tailoring,5,keep,none,,
 sophisticatedbackpacks,sophisticatedbackpacks:pickup_upgrade,Pickup Upgrade,,1,"Sticky piston, string",exile:loom,tailoring,5,keep,none,,
 sophisticatedbackpacks,sophisticatedbackpacks:filter_upgrade,Filter Upgrade,,1,"String, redstone",exile:loom,tailoring,5,keep,none,,
 sophisticatedbackpacks,sophisticatedbackpacks:deposit_upgrade,Deposit Upgrade,,1,"Piston, crate, iron",exile:loom,tailoring,5,keep,none,,

@@ -3000,6 +3000,11 @@
       "change": "cut"
     },
     {
+      "id": "irons_spellbooks:template_open_spell_book_model",
+      "act": 1,
+      "change": "hide"
+    },
+    {
       "id": "irons_spellbooks:template_spell_book_model",
       "act": 1,
       "change": "hide"

@@ -156,6 +156,34 @@ public final class CommonsTowns {
         }));
     }
 
+    /** Found a sea hold only on an unclaimed column; never inherit another town's folk mix. */
+    public static java.util.Optional<UUID> seaHold(ServerLevel level, BlockPos hall, boolean capital) {
+        SettlementData data = SettlementData.get(level.getServer());
+        // Old saves may already contain a Throne Hold even if the placement reservation is absent.
+        // Never create another one merely because a new start was generated elsewhere.
+        if (capital) {
+            String dimension = level.dimension().location().toString();
+            for (SettlementData.Town existing : data.towns()) {
+                if (existing.dimension.equals(dimension) && existing.capital
+                        && existing.settlement.name.equals("Throne Hold")) return java.util.Optional.empty();
+            }
+        }
+        if (data.nearest(level, hall, SettlementData.TOWN_RADIUS + 32).isPresent()) return java.util.Optional.empty();
+        java.util.Map<String, Integer> waterfolk = new java.util.TreeMap<>();
+        com.cybersicilian.exile_core.character.CharacterTable.species().keySet().stream()
+                .filter(com.cybersicilian.exile.rules.sea.WaterBreathers::eligible)
+                .forEach(id -> waterfolk.put(id, 1));
+        if (waterfolk.isEmpty()) return java.util.Optional.empty();
+        java.util.List<String> taken = new ArrayList<>();
+        data.towns().forEach(t -> taken.add(t.settlement.name));
+        String name = capital ? "Throne Hold" : com.cybersicilian.exile_commons.town.PlaceNamer.name(level, hall, taken);
+        SettlementData.Town town = data.found(level, hall, name);
+        town.capital = capital;
+        people(level, town.settlement.id, waterfolk);
+        data.setDirty();
+        return java.util.Optional.of(town.settlement.id);
+    }
+
     /** Whether a town's keepers last found its stores too full for the goods on its books (#3340). */
     public static boolean storesFull(UUID town) {
         return com.cybersicilian.exile_commons.world.StoreKeeping.full(town);

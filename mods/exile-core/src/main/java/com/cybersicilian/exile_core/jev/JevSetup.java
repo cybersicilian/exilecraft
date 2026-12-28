@@ -5,6 +5,13 @@ import com.cybersicilian.exile.rules.judge.JevConfig;
 import com.cybersicilian.exile.rules.judge.JevJudge;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.api.ExileServices;
+import com.cybersicilian.exile_core.ai.AiSetup;
+import com.cybersicilian.exile_core.keys.KeyNet;
+import com.cybersicilian.exile_core.keys.WorldKeys;
+import com.cybersicilian.exile_core.keys.WorldKeys.Provider;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.world.level.storage.LevelResource;
+import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.config.ModConfig;
@@ -16,8 +23,7 @@ import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 /**
  * Installs Jev (TypeSafe System One) as {@code ExileServices.judge()} when a server starts, dedicated or integrated,
  * and removes it when the server stops (design bible: Jev, the one judge; #62). A client connected to a remote server
- * never has a judge. The key is read from the server environment ({@code TYPESAFE_API_KEY}) on each call and is
- * never in config, logs or the pack; without it the judge stays off and every mod uses its rules.
+ * never has a judge. Keys are resolved on the host.
  *
  * <p>Tunables are in the server config ({@code serverconfig/exile_core-server.toml}, section {@code jev}); the
  * environment variable {@code TYPESAFE_BASE_URL}, when set, overrides the endpoint.
@@ -37,8 +43,8 @@ public final class JevSetup {
     static {
         JevConfig d = JevConfig.DEFAULTS;
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
-        b.comment("Jev, the pack's judge (TypeSafe System One). The API key is NOT set here: it is read from the",
-                "server's TYPESAFE_API_KEY environment variable. Without it the judge is off and the rules decide.")
+        b.comment("Jev, the pack's judge (TypeSafe System One). Use Esc > API Keys or TYPESAFE_API_KEY.",
+                "Without it the judge is off and the rules decide.")
                 .push("jev");
         BASE_URL = b.comment("API root; requests go to <base_url>/v1/systemone. TYPESAFE_BASE_URL overrides it.")
                 .define("base_url", d.baseUrl());
@@ -54,7 +60,7 @@ public final class JevSetup {
         SEND_IMAGES = b.comment("Send room pictures as images. False asks with text only.")
                 .define("send_images", d.sendImages());
         b.pop();
-        com.cybersicilian.exile_core.ai.AiSetup.define(b);  // the [ai] section shares the one server file (#1656)
+        AiSetup.define(b);  // the [ai] section shares the one server file (#1656)
         SPEC = b.build();
     }
 
@@ -64,24 +70,31 @@ public final class JevSetup {
 
     public static void init(IEventBus modBus, ModContainer container) {
         container.registerConfig(ModConfig.Type.SERVER, SPEC);
-        NeoForge.EVENT_BUS.addListener((ServerStartedEvent e) -> start());
+        KeyNet.init(modBus);
+        NeoForge.EVENT_BUS.addListener((ServerStartedEvent e) -> start(e.getServer()));
         NeoForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> stop());
-        com.cybersicilian.exile_core.ai.AiSetup.init();
     }
 
-    private static void start() {
-        stop();
-        if (!JevJudge.keyPresent()) {
-            ExileCore.LOGGER.info("Jev judge off: no TYPESAFE_API_KEY in the server environment");
-            return;
-        }
-        JevJudge judge = JevJudge.fromEnvironment(config(), msg -> ExileCore.LOGGER.warn(msg));
-        live = judge;
-        ExileServices.installJudge(judge);
-        ExileCore.LOGGER.info("Jev judge on ({} calls a day)", judge.dailyBudget());
+    private static void start(MinecraftServer server) {
+        WorldKeys keys = new WorldKeys(server.getWorldPath(LevelResource.ROOT),
+                FMLPaths.GAMEDIR.get().resolve(".exile-keys"), System::getenv);
+        JevConfig config = config();
+        // A save can change base_url. Never forward a UI credential to a custom host.
+        boolean standard = config.baseUrl().equals(JevConfig.DEFAULTS.baseUrl());
+        java.util.function.Supplier<String> source = () -> standard ? keys.key(Provider.JEV) : System.getenv(JevConfig.KEY_ENV);
+        live = JevJudge.create(config, source, msg -> ExileCore.LOGGER.warn(msg));
+        Runnable refresh = () -> {
+            String value = source.get();
+            ExileServices.installJudge(value == null || value.isBlank() ? JudgeService.NONE : live);
+        };
+        refresh.run();
+        AiSetup.refresh(server, keys);
+        KeyNet.start(keys, config, refresh);
     }
 
     private static void stop() {
+        KeyNet.stop();
+        AiSetup.stop();
         JevJudge old = live;
         live = null;
         ExileServices.installJudge(JudgeService.NONE);
@@ -91,7 +104,7 @@ public final class JevSetup {
     /** The judge's live budget use, for the debug command; -1 when the judge is off. */
     public static int usedToday() {
         JevJudge j = live;
-        return j == null ? -1 : j.usedToday();
+        return j == null || ExileServices.judge() == JudgeService.NONE ? -1 : j.usedToday();
     }
 
     private static JevConfig config() {

@@ -6,6 +6,7 @@ import com.cybersicilian.exile.rules.world.MineAir.Face;
 import com.cybersicilian.exile.rules.world.MineAir.Flame;
 import com.cybersicilian.exile.rules.world.MineAir.Pocket;
 import com.cybersicilian.exile.rules.world.MineAir.Rules;
+import com.cybersicilian.exile_core.hints.GameplayDiscovery;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -61,7 +62,12 @@ public final class MineGas {
     public void onPlace(BlockEvent.EntityPlaceEvent e) {
         if (e.isCanceled() || !(e.getLevel() instanceof ServerLevel level)) return;
         BlockPos at = e.getPos();
-        if (!lit(e.getPlacedBlock()) || level.canSeeSky(at)) return;
+        BlockState placed = e.getPlacedBlock();
+        if (placed.is(DeepMine.PROPS) && e.getEntity() instanceof ServerPlayer player
+                && CaveIns.completesProp(level, at)) {
+            GameplayDiscovery.PROPS.record(player);
+        }
+        if (!lit(placed) || level.canSeeSky(at)) return;
         Rules r = MineAirData.INSTANCE.rules();
         GasPockets gas = GasPockets.get(level);
         Pocket p = gas.at(level, at);

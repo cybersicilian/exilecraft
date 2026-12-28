@@ -28,11 +28,19 @@
         "match": "exile_frontier:discord_heart",
         "count": 1
       }
+    },
+    "c1": {
+      "trigger": "exile_core:slain",
+      "conditions": {
+        "match": "exile_frontier:splinter_matriarch",
+        "count": 1
+      }
     }
   },
   "requirements": [
     [
-      "c0"
+      "c0",
+      "c1"
     ]
   ]
 }

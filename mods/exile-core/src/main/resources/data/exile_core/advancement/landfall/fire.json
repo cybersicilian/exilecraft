@@ -1,5 +1,5 @@
 {
-  "parent": "exile_core:landfall/bound",
+  "parent": "exile_core:landfall/stump",
   "display": {
     "icon": {
       "id": "exile_core:bow_drill"
@@ -35,9 +35,8 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_core:landfall/twist",
-          "exile_core:landfall/hafted",
-          "exile_core:landfall/bound"
+          "exile_core:landfall/stump",
+          "exile_core:landfall/route_first_tool"
         ],
         "any": false
       }

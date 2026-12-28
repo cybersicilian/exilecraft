@@ -172,6 +172,7 @@ public final class Buildings {
         List<String> types = new ArrayList<>();
         Set<Pos> doors = new HashSet<>();
         for (RoomScan.Room room : scan.rooms()) {
+            DampRooms.observe(level, room);
             // As though it had just changed: the rules answer and the judge is left out of it.
             types.add(ExileServices.roomTyper().type(RoomSummaries.of(level, room), System.currentTimeMillis(),
                     level.dimension().location().toString(), null).type());

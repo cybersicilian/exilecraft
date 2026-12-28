@@ -1,5 +1,5 @@
 {
-  "parent": "exile_frontier:first_spark/route_cannon",
+  "parent": "exile_frontier:first_spark/root",
   "display": {
     "icon": {
       "id": "minecraft:prismarine_shard"
@@ -34,6 +34,15 @@
         ],
         "any": false
       }
+    },
+    "after:exile_frontier:first_spark/route_cannon": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:first_spark/route_cannon"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
@@ -42,6 +51,9 @@
     ],
     [
       "after"
+    ],
+    [
+      "after:exile_frontier:first_spark/route_cannon"
     ]
   ]
 }

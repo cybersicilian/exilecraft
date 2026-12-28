@@ -6,8 +6,10 @@ import com.google.gson.JsonParser;
 import com.mojang.logging.LogUtils;
 import java.io.Reader;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import javax.annotation.Nullable;
 import net.minecraft.advancements.AdvancementNode;
@@ -25,11 +27,22 @@ public final class ProgressIndex {
     private static final Logger LOG = LogUtils.getLogger();
     private static final ResourceLocation FILE = ResourceLocation.fromNamespaceAndPath("exile_core", "progress/tabs.json");
 
-    /** A tab's root, and its act (null for a trade). */
-    public record Entry(ResourceLocation root, @Nullable Integer act) {}
+    enum Role { MAIN, CHOICE, SIDE }
 
-    /** A root in the tree the client holds, with its act. */
-    public record Root(AdvancementNode node, @Nullable Integer act) {}
+    /** Roles include cross-tab solutions. A trade can supply a necessary act step. */
+    public record Entry(ResourceLocation root, @Nullable Integer act, List<ResourceLocation> route,
+                        Map<ResourceLocation, Role> roles) {
+        Role role(AdvancementNode node) { return roles.getOrDefault(node.holder().id(), Role.SIDE); }
+    }
+
+    public record Root(AdvancementNode node, Entry entry) {}
+
+    private static List<ResourceLocation> ids(JsonObject o, String key) {
+        if (!o.has(key)) return List.of();
+        List<ResourceLocation> ids = new ArrayList<>();
+        for (JsonElement id : o.getAsJsonArray(key)) ids.add(ResourceLocation.parse(id.getAsString()));
+        return List.copyOf(ids);
+    }
 
     @Nullable private static List<Entry> entries;
 
@@ -43,7 +56,11 @@ public final class ProgressIndex {
                 for (JsonElement e : JsonParser.parseReader(in).getAsJsonArray()) {
                     JsonObject o = e.getAsJsonObject();
                     Integer act = o.has("act") ? o.get("act").getAsInt() : null;
-                    out.add(new Entry(ResourceLocation.parse(o.get("root").getAsString()), act));
+                    Map<ResourceLocation, Role> roles = new HashMap<>();
+                    for (ResourceLocation id : ids(o, "main")) roles.put(id, Role.MAIN);
+                    for (ResourceLocation id : ids(o, "choices")) roles.put(id, Role.CHOICE);
+                    out.add(new Entry(ResourceLocation.parse(o.get("root").getAsString()), act,
+                            ids(o, "route"), Map.copyOf(roles)));
                 }
             } catch (Exception ex) {
                 LOG.warn("Can't read {}: {}", FILE, ex.toString());
@@ -58,10 +75,10 @@ public final class ProgressIndex {
         Set<ResourceLocation> seen = new HashSet<>();
         for (Entry e : entries()) {
             AdvancementNode n = tree.get(e.root());
-            if (n != null && seen.add(e.root())) out.add(new Root(n, e.act()));
+            if (n != null && seen.add(e.root())) out.add(new Root(n, e));
         }
         for (AdvancementNode n : tree.roots()) {
-            if (seen.add(n.holder().id())) out.add(new Root(n, null));
+            if (seen.add(n.holder().id())) out.add(new Root(n, new Entry(n.holder().id(), null, List.of(), Map.of())));
         }
         return out;
     }

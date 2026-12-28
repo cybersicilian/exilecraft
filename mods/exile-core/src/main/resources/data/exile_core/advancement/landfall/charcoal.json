@@ -1,5 +1,5 @@
 {
-  "parent": "exile_core:landfall/table",
+  "parent": "exile_core:landfall/fire",
   "display": {
     "icon": {
       "id": "minecraft:charcoal"
@@ -31,65 +31,65 @@
         "count": 1
       }
     },
-    "after:exile_core:landfall/keep": {
+    "after:exile_core:landfall/fire": {
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_core:landfall/keep"
+          "exile_core:landfall/fire"
         ],
         "any": false
       }
     },
-    "after:exile_core:landfall/roof": {
+    "after:exile_core:landfall/route_keep": {
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_core:landfall/roof"
+          "exile_core:landfall/route_keep"
         ],
         "any": false
       }
     },
-    "after:exile_core:landfall/hunt": {
+    "after:exile_core:landfall/route_home": {
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_core:landfall/hunt"
+          "exile_core:landfall/route_home"
         ],
         "any": false
       }
     },
-    "after:exile_core:landfall/table": {
+    "after:exile_core:landfall/route_food": {
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_core:landfall/table"
+          "exile_core:landfall/route_food"
         ],
         "any": false
       }
     },
-    "after:exile_core:landfall/sown": {
+    "after:exile_core:landfall/route_eat": {
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_core:landfall/sown"
+          "exile_core:landfall/route_eat"
         ],
         "any": false
       }
     },
-    "after:exile_core:landfall/petals": {
+    "after:exile_core:landfall/route_sow": {
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_core:landfall/petals"
+          "exile_core:landfall/route_sow"
         ],
         "any": false
       }
     },
-    "after:exile_core:landfall/inlay": {
+    "after:exile_core:landfall/route_inlay": {
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_core:landfall/inlay"
+          "exile_core:landfall/route_inlay"
         ],
         "any": false
       }
@@ -103,25 +103,25 @@
       "c1"
     ],
     [
-      "after:exile_core:landfall/keep"
+      "after:exile_core:landfall/fire"
     ],
     [
-      "after:exile_core:landfall/roof"
+      "after:exile_core:landfall/route_keep"
     ],
     [
-      "after:exile_core:landfall/hunt"
+      "after:exile_core:landfall/route_home"
     ],
     [
-      "after:exile_core:landfall/table"
+      "after:exile_core:landfall/route_food"
     ],
     [
-      "after:exile_core:landfall/sown"
+      "after:exile_core:landfall/route_eat"
     ],
     [
-      "after:exile_core:landfall/petals"
+      "after:exile_core:landfall/route_sow"
     ],
     [
-      "after:exile_core:landfall/inlay"
+      "after:exile_core:landfall/route_inlay"
     ]
   ]
 }

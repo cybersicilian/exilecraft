@@ -453,11 +453,18 @@ dependencies {
         if (project.property('withMovement') != 'glider') localRuntime 'maven.modrinth:Fsvx2bdR:kMBO0X7s'
     }
     // Iron's Spells (compileOnly above) also winds a Resonance cell from its mana bar (compat/irons).
-    // Plain JUnit for logic with no Minecraft types, such as the HUD strip's layout (#678).
+    // JUnit for logic and serialization without starting a game.
     testImplementation 'org.junit.jupiter:junit-jupiter:5.11.3'
     testImplementation 'com.google.code.gson:gson:2.11.0' // DecorPalette.parse reads JSON
     testImplementation 'io.netty:netty-transport:4.1.97.Final' // MockClientSinkTest, same as the 1.21.1 game
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+// GameplayDiscovery uses Player overloads and a real CompoundTag save round trip.
+// Reuse ModDev's mapped game classes for both javac and JUnit.
+sourceSets.test {
+    compileClasspath += sourceSets.main.compileClasspath
+    runtimeClasspath += sourceSets.main.compileClasspath
 }
 
 tasks.named('test', Test) {

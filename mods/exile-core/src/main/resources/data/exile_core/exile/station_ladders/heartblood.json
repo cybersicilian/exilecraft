@@ -1,0 +1,16 @@
+{
+  "domain": "arcana",
+  "tiers": [
+    {
+      "station": "exile_core:heartblood_altar",
+      "act": 1,
+      "skill": "arcana",
+      "level": 0,
+      "places": 6,
+      "grade": "plain",
+      "units_per_stroke": 3,
+      "parts": [],
+      "workroom": false
+    }
+  ]
+}

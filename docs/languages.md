@@ -19,7 +19,7 @@ culture (docs/naming.md) or the tongue's own `sounds`.
 | the Order's Cant (`cant`) | written by the order's artificers | Automari, Lithari | Vigil |
 | Hollowtongue (`hollowed`) | pillagers, vindicators, evokers, the Hollowed's other casters | Illager | Cinderspeech |
 | Warren (`warren`) | kobolds | Kobold | the Order's Cant |
-| Deepsong (`deepsong`) | Deep Ones and Fathom towns | Deep One | Tidetongue |
+| Deepsong (`deepsong`) | Deep Ones and Fathom towns | Deep One, Carcini | Tidetongue |
 | Umvuthi (`umvuthi`) | the Umvuthana | Umvuthana | |
 | Cinderspeech (`cinder`) | piglins and brutes | Piglin, Ignari, Ifriti, Infernari, Draconi | Hollowtongue |
 | Between-speech (`between`) | endermen, spirits | Endling | |

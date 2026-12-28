@@ -70,6 +70,8 @@ def find_jars(args):
     paths = args or [os.path.join(CACHE, p) for p in PINNED.values()]
     for p in paths:
         for j in ([p] if p.endswith(".jar") else glob.glob(os.path.join(p, "**", "*.jar"), recursive=True)):
+            if os.path.basename(j).startswith("exile_"):  # partial overrides, never the source dictionary
+                continue
             with zipfile.ZipFile(j) as z:
                 for ns in RULES:
                     if f"assets/{ns}/lang/en_us.json" in z.namelist():

@@ -193,6 +193,48 @@ final class StationPages {
         }
     }
 
+    /** A fixed parts tray. Group identical alternatives in reading order, as the rack does. */
+    static final class Tray extends Page {
+        private final int columns;
+        private final int places;
+        private final Component instruction;
+
+        Tray(PageKind category, ResourceLocation id, Grid grid, int columns, int places, Component instruction) {
+            super(category, id, 128, 0);
+            this.columns = columns;
+            this.places = places;
+            this.instruction = instruction;
+            var stacks = new java.util.LinkedHashMap<List<String>, Things>();
+            for (Things unit : grid.cells()) {
+                if (unit.isEmpty()) continue;
+                var keys = unit.options().stream().map(t -> t.key()).sorted().toList();
+                stacks.merge(keys, unit, (stack, next) -> {
+                    long count = stack.amount() + next.amount();
+                    return new Things(stack.options().stream().map(t -> t.times(count)).toList(), count);
+                });
+            }
+            inputs.addAll(stacks.values());
+            outputs.add(grid.output());
+            height = 12 + rows() * 18 + textHeight(instruction, 120);
+        }
+
+        private int rows() { return (Math.max(places, inputs.size()) + columns - 1) / columns; }
+
+        @Override
+        protected void draw(PageSheet w) {
+            int span = columns * 18, mid = 6 + rows() * 9;
+            w.addDrawable(4, 4, span + 4, rows() * 18 + 4, (g, mx, my, d) -> {
+                g.fill(0, 0, span + 4, rows() * 18 + 4, 0xFF30282A);
+                for (int i = 0; i < places; i++) frame(g, 2 + i % columns * 18, 2 + i / columns * 18, 18, 18, BRASS);
+            });
+            for (int i = 0; i < inputs.size(); i++)
+                w.addSlot(inputs.get(i), 6 + i % columns * 18, 6 + i / columns * 18);
+            w.addTexture(Plate.EMPTY_ARROW, span + 14, mid - 8);
+            w.addSlot(outputs.get(0), span + 42, mid - 13).large(true);
+            inkWrapped(w, instruction, 4, rows() * 18 + 10, 120, RED_INK);
+        }
+    }
+
     /** A bigger station's work surface behind its {@code side} x {@code side} grid: dark wood, slot wells on it. */
     private static void benchTop(PageSheet w, int side) {
         int s = side * 18 + 4;

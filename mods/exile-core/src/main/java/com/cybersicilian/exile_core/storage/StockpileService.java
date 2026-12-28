@@ -11,6 +11,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import java.util.function.ObjLongConsumer;
 import java.util.function.Predicate;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -194,14 +195,19 @@ public final class StockpileService implements StockpileAccess {
 
     /** The right chest's capability includes both halves. Never ask for it before checking the second half. */
     static boolean withinPublicStore(Level level, BlockPos pos, BlockPos min, BlockPos max) {
+        return withinPublicStore(level, pos, min, max, p -> false);
+    }
+
+    private static boolean withinPublicStore(Level level, BlockPos pos, BlockPos min, BlockPos max,
+                                              Predicate<BlockPos> known) {
         if (!publicCell(level, pos, min, max)) return false;
         BlockState state = level.getBlockState(pos);
-        if (!state.hasProperty(BlockStateProperties.CHEST_TYPE)) return true;
+        if (!state.hasProperty(BlockStateProperties.CHEST_TYPE)) return !known.test(pos);
         ChestType type = state.getValue(BlockStateProperties.CHEST_TYPE);
-        if (type == ChestType.SINGLE) return true;
+        if (type == ChestType.SINGLE) return !known.test(pos);
         if (type != ChestType.RIGHT || !(state.getBlock() instanceof net.minecraft.world.level.block.ChestBlock)) return false;
         BlockPos other = pos.relative(net.minecraft.world.level.block.ChestBlock.getConnectedDirection(state));
-        if (!publicCell(level, other, min, max)) return false;
+        if (!publicCell(level, other, min, max) || (known.test(pos) && known.test(other))) return false;
         BlockState partner = level.getBlockState(other);
         return partner.is(state.getBlock()) && partner.getValue(BlockStateProperties.CHEST_TYPE) == ChestType.LEFT
                 && partner.getValue(BlockStateProperties.HORIZONTAL_FACING) == state.getValue(BlockStateProperties.HORIZONTAL_FACING);
@@ -218,11 +224,16 @@ public final class StockpileService implements StockpileAccess {
     }
 
     private static List<IItemHandler> containers(Level level, BlockPos min, BlockPos max, boolean fixedOnly) {
+        return containers(level, min, max, fixedOnly, p -> false);
+    }
+
+    private static List<IItemHandler> containers(Level level, BlockPos min, BlockPos max, boolean fixedOnly,
+                                                  Predicate<BlockPos> known) {
         List<IItemHandler> out = new ArrayList<>();
         // Item containers all have block entities, so look only at the block entities of the loaded chunks the box
         // touches: a town-sized box is hundreds of thousands of blocks but a few dozen block entities.
         for (BlockPos p : blockEntitiesIn(level, min, max)) {
-            if (fixedOnly && !withinPublicStore(level, p, min, max)) continue;
+            if (fixedOnly && !withinPublicStore(level, p, min, max, known)) continue;
             IItemHandler h = container(level, p);
             if (h != null) out.add(h);
         }
@@ -248,28 +259,60 @@ public final class StockpileService implements StockpileAccess {
     @Override
     public Map<ResourceLocation, Long> contents(Level level, BlockPos min, BlockPos max) {
         if (level.isClientSide()) return Map.of();
-        BlockPos a = lo(min, max), b = hi(min, max);
         Map<ResourceLocation, Long> out = new LinkedHashMap<>();
-        for (Stockpiles.Area area : areas(level, a, b)) {
-            for (Pos p : area.cellsIn(StockpileData.pos(a), StockpileData.pos(b))) {
-                BlockPos bp = StockpileData.block(p);
-                if (!level.isLoaded(bp)) continue;
-                Held h = held(level, bp, level.getBlockState(bp));
-                if (h != null) out.merge(BuiltInRegistries.ITEM.getKey(h.item()), (long) h.count(), Long::sum);
-            }
-        }
-        for (IItemHandler h : containers(level, a, b)) {
-            for (int i = 0; i < h.getSlots(); i++) {
-                ItemStack st = h.getStackInSlot(i);
-                if (!st.isEmpty()) out.merge(BuiltInRegistries.ITEM.getKey(st.getItem()), (long) st.getCount(), Long::sum);
-            }
-        }
+        visitContents(level, min, max, false,
+                (sample, units) -> out.merge(BuiltInRegistries.ITEM.getKey(sample.getItem()), units, Long::sum));
         return out;
     }
 
     @Override
+    public Optional<Map<ResourceLocation, Long>> fixedContents(Level level, BlockPos min, BlockPos max) {
+        Map<ResourceLocation, Long> out = new LinkedHashMap<>();
+        boolean counted = visitFixed(level, min, max,
+                (sample, units) -> out.merge(BuiltInRegistries.ITEM.getKey(sample.getItem()), units, Long::sum));
+        return counted ? Optional.of(out) : Optional.empty();
+    }
+
+    @Override
+    public boolean visitFixed(Level level, BlockPos min, BlockPos max, ObjLongConsumer<ItemStack> visit) {
+        return visitNewFixed(level, min, max, p -> false, visit);
+    }
+
+    @Override
+    public boolean visitNewFixed(Level level, BlockPos min, BlockPos max, Predicate<BlockPos> known,
+                                 ObjLongConsumer<ItemStack> visit) {
+        if (!(level instanceof ServerLevel server) || !server.getServer().isSameThread()) return false;
+        visitContents(level, min, max, true, known, visit);
+        return true;
+    }
+
+    private void visitContents(Level level, BlockPos min, BlockPos max, boolean fixedOnly, ObjLongConsumer<ItemStack> visit) {
+        visitContents(level, min, max, fixedOnly, p -> false, visit);
+    }
+
+    private void visitContents(Level level, BlockPos min, BlockPos max, boolean fixedOnly,
+                               Predicate<BlockPos> known, ObjLongConsumer<ItemStack> visit) {
+        BlockPos a = lo(min, max), b = hi(min, max);
+        for (Stockpiles.Area area : areas(level, a, b)) {
+            if (fixedOnly && StockpileData.get((ServerLevel) level).owner(area) != null) continue;
+            for (Pos p : area.cellsIn(StockpileData.pos(a), StockpileData.pos(b))) {
+                BlockPos bp = StockpileData.block(p);
+                if (fixedOnly ? known.test(bp) || !LoadedBlockGrid.ready(level, bp) : !level.isLoaded(bp)) continue;
+                Held h = held(level, bp, level.getBlockState(bp));
+                if (h != null) visit.accept(new ItemStack(h.item()), h.count());
+            }
+        }
+        for (IItemHandler h : containers(level, a, b, fixedOnly, known)) {
+            for (int i = 0; i < h.getSlots(); i++) {
+                ItemStack st = h.getStackInSlot(i);
+                if (!st.isEmpty()) visit.accept(fixedOnly ? st.copyWithCount(1) : st, st.getCount());
+            }
+        }
+    }
+
+    @Override
     public ItemStack take(Level level, BlockPos min, BlockPos max, Predicate<ItemStack> filter, int amount, boolean simulate) {
-        return take(level, min, max, filter, amount, simulate, false);
+        return withdraw(level, min, max, filter, amount, simulate, Selection.ANY_STORE).stack();
     }
 
     @Override
@@ -306,16 +349,40 @@ public final class StockpileService implements StockpileAccess {
     @Override
     public ItemStack takeFixedNear(Level level, BlockPos center, int radius, Predicate<ItemStack> filter,
                                    int amount, boolean simulate) {
-        if (radius < 0 || !(level instanceof ServerLevel server) || !server.getServer().isSameThread()) return ItemStack.EMPTY;
-        return take(level, center.offset(-radius, -radius, -radius), center.offset(radius, radius, radius),
-                filter, amount, simulate, true);
+        if (radius < 0) return ItemStack.EMPTY;
+        return takeFixed(level, center.offset(-radius, -radius, -radius), center.offset(radius, radius, radius),
+                filter, amount, simulate);
     }
 
-    private ItemStack take(Level level, BlockPos min, BlockPos max, Predicate<ItemStack> filter, int amount,
-                            boolean simulate, boolean fixedOnly) {
-        if (level.isClientSide() || amount <= 0) return ItemStack.EMPTY;
+    @Override
+    public ItemStack takeFixed(Level level, BlockPos min, BlockPos max, Predicate<ItemStack> filter,
+                               int amount, boolean simulate) {
+        if (!(level instanceof ServerLevel server) || !server.getServer().isSameThread()) return ItemStack.EMPTY;
+        return withdraw(level, min, max, filter, amount, simulate, Selection.FIXED_STACK).stack();
+    }
+
+    @Override
+    public int withdrawFixed(Level level, BlockPos min, BlockPos max, Predicate<ItemStack> filter,
+                             int amount, boolean simulate) {
+        if (!(level instanceof ServerLevel server) || !server.getServer().isSameThread()) return 0;
+        return withdraw(level, min, max, filter, amount, simulate, Selection.FIXED_UNITS).units();
+    }
+
+    private enum Selection { ANY_STORE, FIXED_STACK, FIXED_UNITS }
+
+    private record Withdrawal(ItemStack sample, int units) {
+        ItemStack stack() {
+            return units == 0 || sample.isEmpty() ? ItemStack.EMPTY : sample.copyWithCount(units);
+        }
+    }
+
+    private Withdrawal withdraw(Level level, BlockPos min, BlockPos max, Predicate<ItemStack> filter,
+                                int amount, boolean simulate, Selection selection) {
+        if (level.isClientSide() || amount <= 0) return new Withdrawal(ItemStack.EMPTY, 0);
+        boolean fixedOnly = selection != Selection.ANY_STORE;
+        boolean single = selection != Selection.FIXED_UNITS;
         BlockPos a = lo(min, max), b = hi(min, max);
-        ItemStack kind = null;   // the first match fixes what is taken
+        ItemStack kind = null;   // only a stack request locks the kind on its first match
         int count = 0;
 
         // Blocks first, from the top layer down.
@@ -330,7 +397,7 @@ public final class StockpileService implements StockpileAccess {
                 if (h == null) continue;
                 ItemStack here = new ItemStack(h.item());
                 if (kind == null ? !filter.test(here) : !ItemStack.isSameItemSameComponents(kind, here)) continue;
-                if (kind == null) {
+                if (single && kind == null) {
                     kind = here;
                     amount = Math.min(amount, kind.getMaxStackSize());   // one stack at most
                 }
@@ -346,14 +413,17 @@ public final class StockpileService implements StockpileAccess {
                 ItemStack st = h.getStackInSlot(i);
                 if (st.isEmpty()) continue;
                 if (kind == null ? !filter.test(st) : !ItemStack.isSameItemSameComponents(kind, st)) continue;
-                if (kind == null) amount = Math.min(amount, st.getMaxStackSize());
-                ItemStack got = h.extractItem(i, amount - count, simulate);
+                int want = single && kind == null ? Math.min(amount, st.getMaxStackSize()) : amount - count;
+                ItemStack got = h.extractItem(i, want, simulate);
                 if (got.isEmpty()) continue;
-                if (kind == null) kind = got.copyWithCount(1);
+                if (single && kind == null) {
+                    kind = got.copyWithCount(1);
+                    amount = Math.min(amount, kind.getMaxStackSize());
+                }
                 count += got.getCount();
             }
         }
-        return kind == null || count == 0 ? ItemStack.EMPTY : kind.copyWithCount(count);
+        return new Withdrawal(kind == null ? ItemStack.EMPTY : kind, count);
     }
 
     /**
@@ -445,9 +515,15 @@ public final class StockpileService implements StockpileAccess {
 
     @Override
     public ItemStack putFixedNear(Level level, BlockPos center, int radius, ItemStack stack, boolean simulate) {
-        if (radius < 0 || !(level instanceof ServerLevel server) || !server.getServer().isSameThread()) return stack;
-        return put(level, center.offset(-radius, -radius, -radius), center.offset(radius, radius, radius),
-                stack, simulate, true);
+        if (radius < 0) return stack;
+        return putFixed(level, center.offset(-radius, -radius, -radius), center.offset(radius, radius, radius),
+                stack, simulate);
+    }
+
+    @Override
+    public ItemStack putFixed(Level level, BlockPos min, BlockPos max, ItemStack stack, boolean simulate) {
+        if (!(level instanceof ServerLevel server) || !server.getServer().isSameThread()) return stack;
+        return put(level, min, max, stack, simulate, true);
     }
 
     private ItemStack put(Level level, BlockPos min, BlockPos max, ItemStack stack, boolean simulate, boolean fixedOnly) {

@@ -9,7 +9,7 @@
       "modid": "light_bulb_addon_create_crafts_and__addions"
     }
   ],
-  "parent": "exile_frontier:foundry_keeper/route_steel",
+  "parent": "exile_frontier:foundry_keeper/root",
   "display": {
     "icon": {
       "id": "light_bulb_addon_create_crafts_and__addions:pylon_top"
@@ -44,6 +44,15 @@
         ],
         "any": false
       }
+    },
+    "after:exile_frontier:foundry_keeper/route_steel": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:foundry_keeper/route_steel"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
@@ -52,6 +61,9 @@
     ],
     [
       "after"
+    ],
+    [
+      "after:exile_frontier:foundry_keeper/route_steel"
     ]
   ]
 }

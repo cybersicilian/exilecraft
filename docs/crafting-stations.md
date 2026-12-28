@@ -148,6 +148,97 @@ yet: a wand's deck laid along the tray (#1518). Tested by `crafting/ArcanaStudyG
 | 3 | Bench at a scribe's desk | 5 | Arcana 45 | 9 | Superior | an inscription table, scroll forge or scribe's table (by tag), the workroom | The same block |
 | 4 | Observatory (multiblock) | 7 | Arcana 70 | 12 | Masterwork | the formed observatory against the bench (#2303), a ritual brazier (the ritual circle), the open sky over the bench (glass counts), the workroom | Workings at night or under a moon phase (`exile/sky_workings`) |
 
+### Sacrificial Plinth (Act 1)
+
+On the inlaid stump, set red dye between two copper ingots above an amethyst shard surrounded on the sides
+and below by five stone bricks. The altar trains Arcana. Use its side to see recipe cards. Each of the six
+copper wells holds a stack. Work the side again to draw a crimson ring around the result, three ingredients
+per heartbeat. The last beat gives the item. An empty hand takes an offering back.
+
+For the Tolling Ring, lay four copper ingots in one well, a brass ingot in another and an amethyst shard
+in a third. Two beats make the Cracked Tuning Fork. Use iron in place of brass in packs without Create.
+The altar also works boss trophies such as the Cold Crucible and Gearwork Heart. The Sounding Charge still
+needs a five-wide engineering grid, and Create's pressed, mixed and mechanical summons keep their machinery.
+
+<a id="heartblood-circle"></a>
+
+#### Forming the plinth
+
+Touch the front basin for a live plan. Build the plinth one block below the altar. The gilt diamonds mark
+the blocks already in place. The center block sits directly beneath the altar.
+
+| Left | Center | Right |
+| --- | --- | --- |
+| Copper grate | Stone bricks | Copper grate |
+| Stone bricks | Chiseled stone bricks | Stone bricks |
+| Copper grate | Stone bricks | Copper grate |
+
+Put an **empty flower pot over each copper grate**, then strike a base block with a forming hammer.
+The four pots become chalices when the plinth forms. An older nine-block plinth must be
+dismantled and re-formed with the pots. Breaking a base block leaves the altar and its wells in place
+but empties the chalices. The side still works boss recipes on the free-standing altar.
+
+**Blood.** Use rotten flesh or a spider eye on the central basin, or kill a hostile on the dais while
+standing within reach. Each fills one empty chalice. The four chalices only store blood. Use a glass
+bottle on a full chalice to draw a Blood Vessel. Use the vessel on an empty chalice to recover the
+bottle. A channel locks withdrawals. Empty the chalices before dismantling the base.
+
+**Rites.** Use the basin with an empty hand. Select a seal to inspect its pattern. Looking from
+the basin, set one focus per well in the far row and then the near row. Gilt marks show matches.
+C is copper ingot, A amethyst shard, F feather, S snowball, K kelp, D dandelion, B blaze powder,
+I ink sac and G gold ingot, N bone, W wheat, T iron ingot and R redstone dust. The school must be open even when the layer is complete.
+
+| Tier | Rite | School | Far / near | Blood | Offhand sacrifice | Resonance |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | Storm Sight | lightning | CAC / FAF | 1 | — | 16 over 3s |
+| 1 | Featherfall | evocation | FAF / CAC | 1 | — | 12 over 2.5s |
+| 1 | Windstep | evocation | FCF / ACA | 1 | — | 14 over 2.5s |
+| 1 | Moon Hound | evocation | NFN / ACA | 1 | — | 20 over 4s |
+| 1 | Sunbreak | lightning | DFD / CGC | 1 | — | 20 over 4s |
+| 2 | Rime Bind | ice | SAS / FCF | 2 | 1 × snowball | 24 over 4s |
+| 2 | Tide Lung | nature | KFK / ACA | 2 | 1 × pufferfish | 24 over 3.5s |
+| 2 | Bloom | holy | DFD / ACA | 2 | 1 × honeycomb | 28 over 4.5s |
+| 2 | Rain Song | nature | KFK / WCW | 2 | 1 × lapis lazuli | 28 over 5s |
+| 2 | Soul Stitch | holy | NAN / FIF | 2 | 1 × amethyst shard | 32 over 5s |
+| 3 | Cinder Skin | fire | BFB / CAC | 3 | 2 × magma cream | 36 over 5s |
+| 3 | Night Veil | evocation | IFI / ACA | 3 | 2 × phantom membrane | 38 over 5s |
+| 3 | Heart Ward | blood | GFG / CAC | 4 | 2 × congealed blood | 44 over 6s |
+| 3 | Iron Oath | evocation | TFT / TNT | 4 | 2 × iron ingot | 48 over 6s |
+| 3 | Tempest | lightning | CRC / FAF | 4 | 2 × gold ingot | 46 over 6s |
+
+Stay nearby while channeling. You can close the panel to watch the release. A successful rite spends
+the listed blood and offhand sacrifice and awards a school mark. No rite takes a focus. If you cancel,
+lose the pattern, offering or tier, or find no new targets, the draw returns up to your normal cap.
+Storm Sight reveals nearby foes and Rime Bind slows them. Windstep accelerates movement, Featherfall
+slows descent, Tide Lung gives water breathing, Bloom regenerates health, Cinder Skin resists fire,
+Night Veil grants invisibility and Heart Ward adds four temporary hearts.
+
+**Summoning.** Moon Hound calls a wolf for 90/120/150 seconds. Iron Oath calls a golem for
+120 seconds. Leave clear ground two to four blocks from the center. The companion follows and
+fights alongside you, then dissipates without loot. One call per caster until its term expires.
+
+**Soul Stitch.** Slay a hostile on the dais. The plinth remembers one soul for five minutes, even
+with full chalices. Only the slayer can bind or replace it. Bosses and servants leave no soul.
+Hold one unbound, damageable item in your main hand and an amethyst shard in your offhand.
+Channel the rite without switching gear. Each subsequent kill of that species mends 12 durability
+on one bound item held in either hand, main hand first. The binding remains on the item.
+
+**Weather.** Outside under open Overworld sky in a biome with precipitation, use Sunbreak to
+clear weather, Rain Song to bring rain or snow, or Tempest to call thunder. Weather cycling
+must be enabled. The book shows whether the change is local or Overworld-wide. A shared one-minute
+cooldown keeps competing rites from reversing each other. Unchanged weather costs nothing.
+
+**Layers.** Build solid squares centered on the altar, one block down per tier. Add 21 polished
+deepslate and four gold block corners directly beneath the 3×3. Below that, add 45 blackstone and
+four obsidian corners. The Layers panel counts both courses. A missing block drops the bonus to the
+last complete course. No further hammer strike is required.
+
+Edit the pattern, power, costs, sacrifices and layer materials in
+`exile/multiblocks/heartblood_circle.json`. Update the English construction guide if changing materials.
+The server logic lives in `crafting/HeartbloodCircle`, `HeartbloodLayout` and `RitualRules`.
+Regenerate the hearth tiles with `python3 tools/multiblocks/heartblood.py` and the body with
+`python3 tools/multiblocks/formed_models.py`.
+
 ### Smithy: anvil to trip hammer ([#2132](https://github.com/cybersicilian/exilecraft/issues/2132), with #1186)
 
 The vanilla anvils and smithing table are retired (#2410, Ian's cards 2026-12-06): the forge's anvil is the **Anvil**, Tinkers' anvil named for its metal (Ian's card 2026-12-06, [#2558](https://github.com/cybersicilian/exilecraft/issues/2558)): three blocks of one forging metal over seared stone, from Act 1 (iron). It works any metal no harder than its own, so an iron or bronze Anvil is forging tier 1 and a steel or harder one tier 2 (`forge/AnvilMetal`, `anvils.json` `tier_from_metal`); it is also an assembly bench and keeps Tinkers' broad-tool menu. The pack's Iron and Steel Anvils and the Scorched Anvil are cut into it; repair and renaming are Tinkers' own at its tables, which cost no XP (a loot name tag is written on a sign instead: write the name, then sneak-use the tag on it, `world/NameTagWriting`, #2481); trims are Tinkers modifiers at the Tinker Station.

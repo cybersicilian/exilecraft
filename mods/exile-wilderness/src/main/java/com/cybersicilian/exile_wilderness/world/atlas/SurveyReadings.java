@@ -184,7 +184,10 @@ public final class SurveyReadings {
     }
 
     /** One rich deposit's holds: the rocks it forms in (null: any) and the ring it starts at (null: any). */
-    private record Deposit(String ore, List<ResourceLocation> rocks, String from) {
+    record Deposit(String ore, List<ResourceLocation> rocks, String from, PlacedFeature feature) {
+        boolean allows(RingLayout layout, ResourceLocation rock, int x, int z) {
+            return (rocks == null || rocks.contains(rock)) && (from == null || layout.atOrBeyond(from, x, z));
+        }
     }
 
     static void register(RegisterPayloadHandlersEvent event) {
@@ -229,7 +232,7 @@ public final class SurveyReadings {
                     CountryRock.Rock r = rock.of(layout, cell);
                     List<String> ores = new ArrayList<>();
                     for (Deposit d : held) {
-                        if ((d.rocks() == null || d.rocks().contains(r.id())) && (d.from() == null || layout.atOrBeyond(d.from(), bx, bz))) {
+                        if (d.allows(layout, r.id(), bx, bz)) {
                             ores.add(d.ore());
                         }
                     }
@@ -256,7 +259,7 @@ public final class SurveyReadings {
     }
 
     /** The rich deposits and their holds, read once per set of registries from the placed features. */
-    private static synchronized List<Deposit> deposits(RegistryAccess access) {
+    static synchronized List<Deposit> deposits(RegistryAccess access) {
         if (access == depositsFor) return deposits;
         List<Deposit> out = new ArrayList<>();
         for (Map.Entry<ResourceKey<PlacedFeature>, PlacedFeature> e : access.registryOrThrow(Registries.PLACED_FEATURE).entrySet()) {
@@ -268,7 +271,7 @@ public final class SurveyReadings {
                 if (m instanceof RockFilter f) rocks = f.rocks();
                 if (m instanceof RingFilter f) from = f.from();
             }
-            out.add(new Deposit(id.getPath().substring("deposit_".length()), rocks, from));
+            out.add(new Deposit(id.getPath().substring("deposit_".length()), rocks, from, e.getValue()));
         }
         out.sort((a, b) -> a.ore().compareTo(b.ore()));
         deposits = List.copyOf(out);

@@ -1,0 +1,75 @@
+{
+  "_comment": "Recover blaze powder from surplus fire charges for Eyes of Ender. Use 3 × Fire Charge on the Charge Retort to get 1 × Blaze Powder.",
+  "controller": "C",
+  "layers": [
+    [
+      "BBBBB",
+      "BBBBB",
+      "BBCBB"
+    ],
+    [
+      " S S ",
+      "S   S",
+      "     "
+    ],
+    [
+      " SSS ",
+      " S S ",
+      "     "
+    ],
+    [
+      "  S  ",
+      "     ",
+      "     "
+    ]
+  ],
+  "keys": {
+    "B": "minecraft:obsidian",
+    "S": "exile_core:lead_bricks",
+    "C": "exile_core:lead_glass"
+  },
+  "form": {
+    "parts": {
+      "C": "plate",
+      "S": "frame",
+      "B": "bed"
+    },
+    "control": {
+      "part": "plate",
+      "face": "south"
+    },
+    "process": {
+      "input": "minecraft:fire_charge",
+      "cost": 3,
+      "recovery": 120,
+      "output": "minecraft:blaze_powder",
+      "count": 1
+    },
+    "mechanism": "flue",
+    "model": "exile_core:formed/charge_retort",
+    "body": {
+      "scale": 1.6667,
+      "at": [
+        8,
+        32,
+        -8
+      ]
+    },
+    "signature": {
+      "part": "fan",
+      "model": "exile_core:formed/charge_retort_fan",
+      "pivot": [
+        8,
+        24,
+        -8
+      ],
+      "axis": "z",
+      "motion": "spin",
+      "scale": 1
+    }
+  },
+  "upgrades": {
+    "slots": 4,
+    "act": 8
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_core"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tide"
+    }
+  ],
+  "parent": "exile_frontier:shards_and_steam/angler_tributary",
+  "display": {
+    "icon": {
+      "id": "tide:glowfish"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.shards_and_steam.angler_dark"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.shards_and_steam.angler_dark.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "exile_core:catch",
+        "match": "tide:glowfish",
+        "count": 1
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "exile_core:catch",
+        "match": "tide:cave_eel",
+        "count": 1
+      }
+    },
+    "c2": {
+      "trigger": "exile_core:skill",
+      "conditions": {
+        "skill": "fishing",
+        "level": 10
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:shards_and_steam/angler_tributary"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "c1"
+    ],
+    [
+      "c2"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

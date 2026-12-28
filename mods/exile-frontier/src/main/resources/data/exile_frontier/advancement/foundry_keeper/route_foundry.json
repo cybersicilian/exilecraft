@@ -1,5 +1,5 @@
 {
-  "parent": "exile_frontier:foundry_keeper/route_armour",
+  "parent": "exile_frontier:foundry_keeper/route_superheat_press",
   "display": {
     "icon": {
       "id": "exile_frontier:foundry_bricks"
@@ -24,11 +24,25 @@
         ],
         "any": false
       }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:foundry_keeper/route_armour",
+          "exile_frontier:foundry_keeper/route_hardened",
+          "exile_frontier:foundry_keeper/route_fly"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
     [
       "c0"
+    ],
+    [
+      "after"
     ]
   ]
 }

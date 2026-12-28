@@ -5,7 +5,7 @@
       "modid": "irons_spellbooks"
     }
   ],
-  "parent": "exile_frontier:shards_and_steam/route_tome",
+  "parent": "exile_frontier:shards_and_steam/route_bellbronze",
   "display": {
     "icon": {
       "id": "irons_spellbooks:frostward_ring"
@@ -30,11 +30,23 @@
         ],
         "any": false
       }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:shards_and_steam/route_tome"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
     [
       "c0"
+    ],
+    [
+      "after"
     ]
   ]
 }

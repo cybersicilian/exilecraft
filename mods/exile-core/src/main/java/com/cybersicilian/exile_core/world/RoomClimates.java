@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.world;
 
+import com.cybersicilian.exile_core.food.campfire.SaltPanBlock;
 import com.cybersicilian.exile_core.sky.LocalSky;
 import com.cybersicilian.exile_core.world.weather.Sky;
 import com.cybersicilian.exile.rules.RoomClimate;
@@ -84,6 +85,13 @@ public final class RoomClimates {
         return fx.enclosed() ? RoomClimate.read(fx, outdoor(level, pos), sunNow(level, pos)) : null;
     }
 
+    /** Respond to pan adjustments without waiting a minute or rescanning on every station tick. */
+    public static synchronized void panChanged(Level level, BlockPos pos) {
+        if (level.isClientSide()) return;
+        SCANNED.keySet().removeIf(s -> s.dim().equals(level.dimension())
+                && pos.closerThan(BlockPos.of(s.pos()), 32));
+    }
+
     private static synchronized RoomClimate.Effects cachedEffects(Level level, BlockPos pos) {
         Spot spot = new Spot(level.dimension(), pos.asLong());
         long now = level.getGameTime();
@@ -139,6 +147,7 @@ public final class RoomClimates {
         private int heat, cold, water, skyGlass, lamps, shellBlocks, topY = Integer.MIN_VALUE;
         private long sumX, sumZ, cells;
         private double insulation;
+        private RoomClimate.Control control = RoomClimate.Control.NONE;
 
         Tally(Level level) { this.level = level; }
 
@@ -159,8 +168,17 @@ public final class RoomClimates {
             if (glass && level.canSeeSky(at.above())) skyGlass++;
         }
 
+        static boolean heats(BlockState s) {
+            return s.is(HEAT) && (!s.hasProperty(BlockStateProperties.LIT) || s.getValue(BlockStateProperties.LIT));
+        }
+
         private void block(BlockPos at, BlockState s) {
-            if (s.is(HEAT) && (!s.hasProperty(BlockStateProperties.LIT) || s.getValue(BlockStateProperties.LIT))) heat++;
+            if (s.getBlock() instanceof SaltPanBlock) {
+                BlockState below = level.getBlockState(at.below());
+                control = control.plus(RoomClimate.Control.pan(s.getValue(SaltPanBlock.WATER),
+                        s.getValue(SaltPanBlock.SALT), heats(below), below.is(COLD)));
+            }
+            if (heats(s)) heat++;
             if (s.is(COLD)) cold++;
             if (s.is(GROW_LIGHTS) && GrowRooms.lit(s)) lamps++;
             if (s.is(Blocks.WATER_CAULDRON) || (level.getFluidState(at).is(FluidTags.WATER) && level.getFluidState(at).isSource())) {
@@ -176,7 +194,7 @@ public final class RoomClimates {
             int cover = Math.max(0, surface - topY - 2);
             double ins = shellBlocks == 0 ? 0.0 : insulation / shellBlocks;
             return new RoomClimate.Effects(room.enclosed(), room.volume(), room.floorArea(), heat, cold, water, crops,
-                    skyGlass, cover, ins, lamps);
+                    skyGlass, cover, ins, lamps, control);
         }
     }
 }

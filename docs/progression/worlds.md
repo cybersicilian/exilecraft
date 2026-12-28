@@ -89,4 +89,4 @@ Written by `tools/stages/build.py` from `tools/stages/extras.json` (`worlds`); e
 - Act 7: Soul Absorption armour for the Otherside's Soulwater
 - Act 8: the Monarch's membranes make the Monarch Elytra
 
-**On the core route:** Act 6 Sing the Sift open, Act 6 Siftite, charoite and your own rift
+**On the core route:** Act 6 Sing the Sift open, Act 6 Mine charoite or smelt siftite

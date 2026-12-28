@@ -11,7 +11,7 @@ public final class PowerConfig {
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
         b.push("cells");
-        HALF_LIFE_DAYS = b.comment("Half-life of a Block of Redstone's charge, in game days (24,000 ticks). A full cell",
+        HALF_LIFE_DAYS = b.comment("Half-life of a Cinnabar Block's charge, in game days (24,000 ticks). A full cell",
                         "(15) is spent after about 4.8 half-lives. It decays on random ticks, so only in loaded chunks.")
                 .defineInRange("half_life_days", 3.0, 0.01, 10_000.0);
         SICKNESS_RADIUS = b.comment("Players within this many blocks of a charged cell get Hunger and Weakness I. 0: off.")

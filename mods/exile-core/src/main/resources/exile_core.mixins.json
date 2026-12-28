@@ -4,6 +4,7 @@
   "package": "com.cybersicilian.exile_core.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "PacketFrameMixin",
     "AnimalAteMixin",
     "StriderWaterMixin",
     "FallowAcidRainMixin",
@@ -97,6 +98,7 @@
     "PlayerListArrivalMixin",
     "weather.LevelRainMixin",
     "weather.FireRainMixin",
+    "weather.DryFireMixin",
     "weather.FireproofWashMixin",
     "weather.WeatherCheckMixin",
     "weather.PrecipitationBlockMixin",
@@ -195,6 +197,10 @@
     "gametest.GameTestMockPlayerMixin"
   ],
   "client": [
+    "ui.DisplayWordsMixin",
+    "ui.VisualOrderWordsMixin",
+    "ui.SequenceWordsMixin",
+    "ui.NarratedWordsMixin",
     "CoversWorldMixin",
     "TensileFlipMixin",
     "reading.SignLegibleMixin",
@@ -256,6 +262,11 @@
     "vanity.CompositeStateAccessor",
     "elytra.LocalPlayerBackFlightMixin",
     "SprintGateMixin",
+    "perf.CompactAtlasMixin",
+    "perf.DhConfigSaveMixin",
+    "perf.CompactDistanceMixin",
+    "perf.CompactGeometryMixin",
+    "perf.CompactShadersMixin",
     "perf.QuietAmbientBiomeMixin",
     "paint.ModelBlockRendererPaintMixin",
     "paint.SectionCompilerPaintMixin",

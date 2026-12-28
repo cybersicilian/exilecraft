@@ -43,7 +43,7 @@ give @s ae2:storage_bus 1
 give @s ae2:molecular_assembler 1
 give @s create:factory_gauge 1
 give @s merequester:requester 1
-give @s megacells:bulk_item_cell 1
+give @s ae2:item_storage_cell_4k 1
 give @s schematicenergistics:cannon_interface 1
 give @s minecraft:ender_eye 12
 execute in minecraft:the_end run tp @s 0 90 0

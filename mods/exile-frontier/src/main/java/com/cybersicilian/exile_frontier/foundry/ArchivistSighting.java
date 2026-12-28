@@ -57,6 +57,8 @@ public final class ArchivistSighting {
     }
 
     private static void speak(ServerPlayer p, Entity him) {
-        if (him.isAlive()) Cue.say(him, Component.translatable("exile_frontier.captive.archivist.first"));
+        if (him.isAlive()) {
+            Cue.say(him, Component.translatable("exile_frontier.captive.archivist.first", BoundCaptives.keeperAct()));
+        }
     }
 }

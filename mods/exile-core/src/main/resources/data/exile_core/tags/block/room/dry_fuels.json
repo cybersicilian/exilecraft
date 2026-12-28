@@ -1,0 +1,56 @@
+{
+  "values": [
+    "#minecraft:logs_that_burn",
+    "#minecraft:planks",
+    "#minecraft:wooden_stairs",
+    "#minecraft:wooden_slabs",
+    "#minecraft:wooden_fences",
+    "#minecraft:wooden_doors",
+    "#minecraft:wooden_trapdoors",
+    "#exile_core:room/timber_gates",
+    "#exile_core:cured_timber",
+    "#exile_core:room/compostable_bales",
+    "#minecraft:wool",
+    "#minecraft:wool_carpets",
+    "#minecraft:leaves",
+    "minecraft:dried_kelp_block",
+    "minecraft:bamboo_block",
+    "minecraft:stripped_bamboo_block",
+    {
+      "id": "hearth_and_timber:thatch",
+      "required": false
+    },
+    {
+      "id": "hearth_and_timber:thatch_stairs",
+      "required": false
+    },
+    {
+      "id": "hearth_and_timber:thatch_slab",
+      "required": false
+    },
+    {
+      "id": "hearth_and_timber:weathered_thatch",
+      "required": false
+    },
+    {
+      "id": "hearth_and_timber:weathered_thatch_stairs",
+      "required": false
+    },
+    {
+      "id": "hearth_and_timber:weathered_thatch_slab",
+      "required": false
+    },
+    {
+      "id": "hearth_and_timber:aged_thatch",
+      "required": false
+    },
+    {
+      "id": "hearth_and_timber:aged_thatch_stairs",
+      "required": false
+    },
+    {
+      "id": "hearth_and_timber:aged_thatch_slab",
+      "required": false
+    }
+  ]
+}

@@ -121,6 +121,19 @@ const ACTN=["Landfall","The Tolling Ring","Shards and Steam","First Spark","The 
 const STATUS={built:"built, may be unbooted",partial:"partly built",planned:"planned, no code",call:"waits on Ian's call"};
 const LANES=["spine","core","alternate","side"],LN={core:"Core route",alternate:"Alternate routes",side:"Side missions, trades and side bosses"};
 const COL={spine:"var(--core)",core:"var(--core)",alternate:"var(--alt)",side:"var(--side)"};
+// Keep runnable identifiers on the Copy buttons and show item names in previews.
+function stagePreview(step) {
+ return /redstone/i.test(step.stage) ? "Stage “"+step.title+"”" : step.stage;
+}
+function commandPreview(line) {
+ if (!/redstone/i.test(line)) return line;
+ const give = /^give @s (\S+) (\d+)$/.exec(line);
+ const names = {"minecraft:redstone":"Cinnabar Dust","minecraft:redstone_block":"Cinnabar Block",
+  "minecraft:redstone_torch":"Signal Torch","computercraft:redstone_relay":"Computer Signal Relay"};
+ if (give && names[give[1]]) return "Give "+give[2]+" × "+names[give[1]];
+ if (line.startsWith("#")) return line.split(" (")[0];
+ return "Run signal setup";
+}
 const steps=G.steps.map(s=>({...s}));
 for(const x of G.extras.steps)steps.push({id:"extra:"+x.node,tab:"extra",tabTitle:"Not on the tree yet",node:x.node,act:x.act,route:x.route,boss:x.boss,challenge:false,exists:x.status!=="built",title:x.title,description:x.description,criteria:[],parent:x.after,after:[],stage:"/function exile_stage:extra/"+x.node,commands:x.commands,status:x.status,issues:x.issues});
 const treeById=new Map(steps.map(s=>[s.tab+"/"+s.node,s]));for(const s of steps)if(s.tab==="extra")treeById.set("extra/"+s.node,s);
@@ -194,17 +207,17 @@ function card(){const el=document.getElementById("card");const s=byId.get(sel);
  <p>${esc(s.description)}</p>${s.criteria.length?`<ul>${s.criteria.map(c=>`<li>${esc(c)}</li>`).join("")}</ul>`:""}
  ${s.ways?`<h3>Ways to do it</h3>${s.ways.map(w=>{const r=w.ref&&treeById.get(w.ref);return r?`<div class="way"><button class="mini" style="text-align:left" data-id="${esc(r.id)}">${esc(r.title)} <span class="note">${esc(r.tabTitle)}</span></button><button class="mini" data-copy="${esc(r.stage)}">Copy stage</button></div>`:`<div class="way"><span class="need">Needs new content</span><span class="note" style="grid-column:1/-1">${esc(w.new)}</span></div>`}).join("")}`:""}
  ${s.locks?`<p><span class="need" style="border-color:var(--core);color:inherit">Locked in game</span> Until every step with an arrow into this one is done, these can't be placed, used or crafted: <code>${esc(s.locks.join(", "))}</code></p>`:""}
- ${s.stage?`<div class="stage"><code>${esc(s.stage)}</code><button data-copy="${esc(s.stage)}">Copy</button></div>`:""}
+ ${s.stage?`<div class="stage"><code>${esc(stagePreview(s))}</code><button data-copy="${esc(s.stage)}">Copy</button></div>`:""}
  ${onSpine.has(s.id)?`<p class="note">On the core route: <button class="mini" data-id="${esc(onSpine.get(s.id))}">${esc(byId.get(onSpine.get(s.id)).title)}</button></p>`:""}
  <div class="row"><button class="pass ${st==="pass"?"on":""}" data-st="pass">Passed</button><button class="fail ${st==="fail"?"on":""}" data-st="fail">Failed</button><button class="${st==="untested"?"on":""}" data-st="untested">Untested</button></div>
  <div class="go"><button data-step="-1" ${i?"":"disabled"}>← Back</button><button class="prime" data-passnext="1">Pass and next →</button><button data-step="1">Skip →</button></div>
  <textarea id="note" placeholder="What happened (saved with the mark)">${esc(ck.note||"")}</textarea>${ck.at?`<p class="note">Marked ${esc(ck.state||"")} ${esc(ck.at)}</p>`:""}
  ${s.issues?`<p>Issues: ${s.issues.map(n=>`<a href="${REPO}${n}">#${n}</a>`).join(", ")}</p>`:""}
- <details><summary>What the stage line runs</summary><pre>${esc(s.commands.join("\n"))}</pre></details>
+ <details><summary>What the stage line runs</summary><pre>${esc(s.commands.map(commandPreview).join("\n"))}</pre></details>
  ${pre.length?`<h3>Comes after</h3><div class="links">${lk(pre)}</div>`:""}${nxt.length?`<h3>Opens</h3><div class="links">${lk(nxt)}</div>`:""}`}
 function list(){const el=document.getElementById("listView");let h="";
  for(const a of acts){const ss=order.filter(s=>s.act===a&&vis(s));if(!ss.length)continue;
-  h+=`<h2 style="margin-top:20px">${a===11?"The end":"Act "+a+": "+esc(ACTN[a])}</h2><div class="scroll"><table class="stack"><thead><tr><th>Mark</th><th>Step</th><th>Route</th><th>Stage line</th></tr></thead><tbody>${ss.map(s=>{const st=stateOf(s.id);return `<tr><td><button class="mini ${st==="pass"?"pass on":st==="fail"?"fail on":""}" data-tog="${esc(s.id)}">${st==="pass"?"Passed":st==="fail"?"Failed":"Untested"}</button></td><td><b>${esc(s.title)}</b><div class="note">${esc(s.tabTitle)}</div></td><td>${s.route==="spine"?"core "+s.n:s.route}${s.boss?", boss":""}</td><td>${s.stage?`<code>${esc(s.stage)}</code> <button class="mini" data-copy="${esc(s.stage)}">Copy</button>`:'<span class="need">Needs new content</span>'}</td></tr>`}).join("")}</tbody></table></div>`}
+  h+=`<h2 style="margin-top:20px">${a===11?"The end":"Act "+a+": "+esc(ACTN[a])}</h2><div class="scroll"><table class="stack"><thead><tr><th>Mark</th><th>Step</th><th>Route</th><th>Stage line</th></tr></thead><tbody>${ss.map(s=>{const st=stateOf(s.id);return `<tr><td><button class="mini ${st==="pass"?"pass on":st==="fail"?"fail on":""}" data-tog="${esc(s.id)}">${st==="pass"?"Passed":st==="fail"?"Failed":"Untested"}</button></td><td><b>${esc(s.title)}</b><div class="note">${esc(s.tabTitle)}</div></td><td>${s.route==="spine"?"core "+s.n:s.route}${s.boss?", boss":""}</td><td>${s.stage?`<code>${esc(stagePreview(s))}</code> <button class="mini" data-copy="${esc(s.stage)}">Copy</button>`:'<span class="need">Needs new content</span>'}</td></tr>`}).join("")}</tbody></table></div>`}
  el.innerHTML=h||'<p class="note">No step matches the filters.</p>'}
 function tally(){const core=steps.filter(s=>s.route==="spine");const p=core.filter(s=>stateOf(s.id)==="pass").length,f=core.filter(s=>stateOf(s.id)==="fail").length;
  document.getElementById("tally").textContent=`Core route: ${p} passed, ${f} failed, ${core.length-p-f} to test. ${steps.filter(s=>s.route!=="spine").length} tree steps in all, from the pod to the end goal.`}

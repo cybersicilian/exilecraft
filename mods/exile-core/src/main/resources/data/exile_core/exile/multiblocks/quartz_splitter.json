@@ -1,0 +1,68 @@
+{
+  "_comment": "Split surplus masonry for loose quartz to feed the silicon line. Use 1 × Quartz Block on the Quartz Splitter to get 2 × Quartz.",
+  "controller": "C",
+  "layers": [
+    [
+      "BBBB",
+      "BBCB"
+    ],
+    [
+      "S  S",
+      "S  S"
+    ],
+    [
+      "SBSB",
+      "    "
+    ]
+  ],
+  "keys": {
+    "B": "minecraft:polished_blackstone",
+    "S": "minecraft:quartz_block",
+    "C": "exile_core:steel_bricks"
+  },
+  "form": {
+    "parts": {
+      "C": "plate",
+      "S": "frame",
+      "B": "bed"
+    },
+    "control": {
+      "part": "plate",
+      "face": "south"
+    },
+    "process": {
+      "input": "minecraft:quartz_block",
+      "cost": 1,
+      "recovery": 90,
+      "output": "minecraft:quartz",
+      "count": 2
+    },
+    "mechanism": "press",
+    "model": "exile_core:formed/quartz_splitter",
+    "body": {
+      "scale": 1.3334,
+      "at": [
+        0,
+        24,
+        0
+      ]
+    },
+    "signature": {
+      "part": "ram",
+      "model": "exile_core:formed/quartz_splitter_ram",
+      "pivot": [
+        8,
+        24,
+        -8
+      ],
+      "axis": "y",
+      "motion": "slide",
+      "swing": 4,
+      "scale": 1
+    }
+  },
+  "upgrades": {
+    "slots": 4,
+    "act": 5
+  }
+}

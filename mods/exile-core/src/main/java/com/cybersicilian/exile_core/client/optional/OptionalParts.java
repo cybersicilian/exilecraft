@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.client.optional;
 
+import com.cybersicilian.exile_core.client.perf.PerfProfiles;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.ModList;
@@ -25,7 +26,7 @@ import net.neoforged.neoforge.common.NeoForge;
  */
 public final class OptionalParts {
     private static final ModConfigSpec.BooleanValue SOUNDTRACK;
-    private static final ModConfigSpec.BooleanValue DISTANT_HORIZONS;
+    private static final ModConfigSpec.BooleanValue DISTANT_HORIZONS, COMPACT_HORIZONS;
     static final ModConfigSpec SPEC;
 
     static {
@@ -34,6 +35,8 @@ public final class OptionalParts {
                 .define("soundtrack", true);
         DISTANT_HORIZONS = b.comment("Distant Horizons' far terrain past your render distance. Off frees the memory and threads it uses.")
                 .define("distantHorizons", true);
+        COMPACT_HORIZONS = b.comment("Far terrain in the launcher's 8 GB mode. Separate from the standard profile.")
+                .define("compactDistantHorizons", false);
         SPEC = b.build();
     }
 
@@ -46,14 +49,17 @@ public final class OptionalParts {
     /** Registers the client file and the watcher that applies the DH switch; called once from Core's constructor. */
     public static void init(ModContainer container) {
         container.registerConfig(ModConfig.Type.CLIENT, SPEC, "exile_core-optional.toml");
-        if (DH) NeoForge.EVENT_BUS.addListener(OptionalParts::tick);
+        if (DH) {
+            if (PerfProfiles.compact()) OptionalDh.whenReady();
+            NeoForge.EVENT_BUS.addListener(OptionalParts::tick);
+        }
     }
 
     /** Whether the pack's own score plays. */
     public static boolean soundtrack() { return read(SOUNDTRACK); }
 
     /** Whether Distant Horizons draws and generates. */
-    public static boolean distantHorizons() { return read(DISTANT_HORIZONS); }
+    public static boolean distantHorizons() { return read(PerfProfiles.compact() ? COMPACT_HORIZONS : DISTANT_HORIZONS); }
 
     private static boolean read(ModConfigSpec.BooleanValue v) {
         try {
@@ -66,6 +72,10 @@ public final class OptionalParts {
     /** Hands a changed DH switch to DH, retrying each tick until DH's API is up. */
     @SubscribeEvent
     static void tick(ClientTickEvent.Post e) {
+        refreshDh();
+    }
+
+    static void refreshDh() {
         boolean want = distantHorizons();
         if (dhApplied != null && dhApplied == want) return;
         if (OptionalDh.apply(want)) dhApplied = want;

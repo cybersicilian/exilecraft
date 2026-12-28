@@ -1,10 +1,14 @@
 package com.cybersicilian.exile_frontier.reach;
 
 import com.cybersicilian.exile_frontier.ExileFrontier;
+import com.cybersicilian.exile_core.hints.ExileHints;
+import com.cybersicilian.exile_core.hints.HintTip;
 import com.cybersicilian.exile_core.world.LoadedBlockGrid;
 import java.util.Collections;
 import java.util.IdentityHashMap;
-import java.util.HashSet;
+import com.cybersicilian.exile_core.multiblock.form.FormedPartBlockEntity;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -38,7 +42,7 @@ public final class LongNoonRule {
     public static final double OFF_RULE_RATE = 0.25;
     /** Energy delivered per noon-beam pulse from an open-sky reflector/mirror to a beam-aligned receiver. */
     public static final int NOON_BEAM_FE = 40_000;
-    private static final int TICK_INTERVAL = 40;
+    static final int TICK_INTERVAL = 40;
     private static final int SCAN_RADIUS = 16;
     private static final TagKey<Block> COLLECTORS = TagKey.create(Registries.BLOCK, ExileFrontier.id("noon_collectors"));
 
@@ -55,28 +59,54 @@ public final class LongNoonRule {
         if (Reach.of(level).orElse(null) != Reach.LONG_NOON) return;
         if (level.getGameTime() % TICK_INTERVAL != 0 || level.players().isEmpty()) return;
 
-        Set<BlockPos> visited = new HashSet<>();
+        Map<BlockPos, NoonBeam.Pulse> visited = new HashMap<>();
         for (ServerPlayer player : level.players()) {
-            if (player.isSpectator()) continue;
+            if (player.isSpectator() || player.isRemoved() || !player.isAlive()) continue;
             BlockPos center = player.blockPosition();
+            boolean shown = false;
             for (BlockPos p : BlockPos.betweenClosed(
                     center.offset(-SCAN_RADIUS, -4, -SCAN_RADIUS),
                     center.offset(SCAN_RADIUS, 8, SCAN_RADIUS))) {
                 if (!LoadedBlockGrid.ready(level, p) || !isMirror(level.getBlockState(p))) continue;
                 BlockPos mirror = p.immutable();
-                if (visited.add(mirror)) deliverNoonBeam(level, mirror);
+                once(level, visited, mirror);
+                if (!shown && center.distSqr(mirror) <= 25) {
+                    ExileHints.fire(player, "exile_frontier:reach_guide", "noon_reader",
+                            HintTip.Where.of(level.getBlockState(mirror), mirror));
+                    shown = true;
+                }
             }
         }
+        // Keep local order and one budget, even if several travellers follow the same distant collector.
+        for (ServerPlayer player : level.players()) NoonWatch.tick(player, level, visited);
+    }
+
+    static NoonBeam.Pulse once(ServerLevel level, Map<BlockPos, NoonBeam.Pulse> visited, BlockPos source) {
+        return visited.computeIfAbsent(source, key -> pulse(level, key));
     }
 
     /** Sends overhead noon light from {@code mirror} into adjacent or horizontally beam-aligned FE receivers. */
     public static int deliverNoonBeam(ServerLevel level, BlockPos mirror) {
-        if (!LoadedBlockGrid.ready(level, mirror) || !level.canSeeSky(mirror.above())) return 0;
+        return pulse(level, mirror).sent();
+    }
+
+    private static NoonBeam.Pulse pulse(ServerLevel level, BlockPos mirror) {
+        if (!LoadedBlockGrid.ready(level, mirror)) return new NoonBeam.Pulse(0, NoonBeam.Stop.UNLOADED, mirror);
+        if (!level.canSeeSky(mirror.above())) return new NoonBeam.Pulse(0, NoonBeam.Stop.SHADE, mirror);
         Set<IEnergyStorage> served = Collections.newSetFromMap(new IdentityHashMap<>());
-        int delivered = NoonBeam.route(mirror, at -> LoadedBlockGrid.ready(level, at) ? level.getBlockState(at) : null,
+        var receipt = NoonBeam.trace(mirror, at -> readable(level, at),
                 (at, face, budget) -> pushFe(level, at, face, budget, served));
-        if (delivered > 0) glint(level, mirror);
-        return delivered;
+        if (receipt.sent() > 0) glint(level, mirror);
+        return receipt;
+    }
+
+    /** A loaded face may delegate to a controller in a sleeping neighbour chunk. Check before capability lookup. */
+    static BlockState readable(ServerLevel level, BlockPos at) {
+        if (!LoadedBlockGrid.ready(level, at)) return null;
+        BlockState state = level.getBlockState(at);
+        if (state.hasBlockEntity() && level.getBlockEntity(at) instanceof FormedPartBlockEntity part
+                && !LoadedBlockGrid.ready(level, part.masterPos())) return null;
+        return state;
     }
 
     private static void glint(ServerLevel level, BlockPos pos) {
@@ -85,7 +115,7 @@ public final class LongNoonRule {
     }
 
     private static int pushFe(ServerLevel level, BlockPos target, Direction face, int budget, Set<IEnergyStorage> served) {
-        if (budget <= 0 || !LoadedBlockGrid.ready(level, target)) return 0;
+        if (budget <= 0 || readable(level, target) == null) return 0;
         IEnergyStorage store = level.getCapability(Capabilities.EnergyStorage.BLOCK, target, face);
         if (store == null) {
             // A missing port may be a deliberate face rule. Only fall back for a wholly unsided device.

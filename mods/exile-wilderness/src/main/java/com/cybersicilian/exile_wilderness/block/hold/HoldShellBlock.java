@@ -14,7 +14,7 @@ import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 
 /** A solid, air-holding shell that retains water when placed in a source. */
-public final class HoldShellBlock extends Block implements SimpleWaterloggedBlock {
+public class HoldShellBlock extends Block implements SimpleWaterloggedBlock {
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
 
     public HoldShellBlock(Properties properties) {

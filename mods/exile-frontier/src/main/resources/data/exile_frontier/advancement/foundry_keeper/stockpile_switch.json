@@ -5,7 +5,7 @@
       "modid": "create"
     }
   ],
-  "parent": "exile_frontier:foundry_keeper/packager",
+  "parent": "exile_frontier:foundry_keeper/redstone_link",
   "display": {
     "icon": {
       "id": "create:stockpile_switch"
@@ -29,11 +29,23 @@
         "match": "create:stockpile_switch",
         "count": 1
       }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:foundry_keeper/redstone_link"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
     [
       "c0"
+    ],
+    [
+      "after"
     ]
   ]
 }

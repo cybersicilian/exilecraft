@@ -9,7 +9,7 @@
       "modid": "tconstruct"
     }
   ],
-  "parent": "exile_frontier:foundry_keeper/route_steel",
+  "parent": "exile_frontier:foundry_keeper/root",
   "display": {
     "icon": {
       "id": "tconstruct:foundry_controller"
@@ -34,11 +34,23 @@
         ],
         "any": false
       }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:foundry_keeper/route_steel"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
     [
       "c0"
+    ],
+    [
+      "after"
     ]
   ]
 }

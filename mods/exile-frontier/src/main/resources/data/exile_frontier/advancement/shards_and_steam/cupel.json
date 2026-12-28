@@ -5,7 +5,7 @@
       "modid": "exile_core"
     }
   ],
-  "parent": "exile_frontier:shards_and_steam/grey_metals",
+  "parent": "exile_frontier:shards_and_steam/bellbronze",
   "display": {
     "icon": {
       "id": "exile_core:cupel_hearth"

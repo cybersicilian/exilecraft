@@ -38,19 +38,32 @@ public final class TrainSet {
         BURNS
     }
 
+    /** Keep the most recently accepted limit with the actual damage as a train splits and joins. */
+    private record Pin(double damage, double limit) {}
+
     /** One piece: its cars' path, what it is doing, and the blows its couplings' pins have taken. */
     public static final class Piece {
         private final TrainPath path;
         private Doing doing;
         private int ticks;
-        private double[] pins;
+        private Pin[] pins;
         private double crawlHits;
 
         private Piece(TrainPath path, Doing doing, int ticks) {
             this.path = path;
             this.doing = doing;
             this.ticks = ticks;
-            this.pins = new double[Math.max(0, path.couplings())];
+            this.pins = new Pin[Math.max(0, path.couplings())];
+        }
+
+        /** Whole thirds taken by this pin in the current encounter. Only the present exposure permits a hit. */
+        public int wear(int coupling) {
+            if (coupling < 0 || coupling >= pins.length) return 0;
+            Pin pin = pins[coupling];
+            if (pin == null) return 0;
+            double taken = pin.damage();
+            double third = pin.limit() / 3.0;
+            return taken >= 2 * third ? 2 : taken >= third ? 1 : 0;
         }
 
         public TrainPath path() {
@@ -155,8 +168,11 @@ public final class TrainSet {
      */
     public List<Event> hitPins(Piece piece, int c, double share, double pinShare, boolean coiled) {
         if (!pieces.contains(piece) || !open(piece, c, coiled) || piece.doing == Doing.BURNS) return List.of();
-        piece.pins[c] += share;
-        return piece.pins[c] + 1.0E-12 >= pinShare ? cut(piece, c) : List.of();
+        if (!Double.isFinite(share) || share <= 0 || !Double.isFinite(pinShare) || pinShare <= 0) return List.of();
+        Pin prior = piece.pins[c];
+        double taken = (prior == null ? 0 : prior.damage()) + share;
+        piece.pins[c] = new Pin(taken, pinShare);
+        return taken + 1.0E-12 >= pinShare ? cut(piece, c) : List.of();
     }
 
     /**
@@ -167,7 +183,7 @@ public final class TrainSet {
         List<Event> out = new ArrayList<>();
         boolean headed = piece.runs() || piece.doing == Doing.TURNS_OUT;
         Cut cut = TrainRules.cut(piece.cars(), c);
-        double[] old = piece.pins;
+        Pin[] old = piece.pins;
         TrainPath rearPath = piece.path.splitAfter(c);
         piece.pins = java.util.Arrays.copyOf(old, Math.max(0, piece.path.couplings()));
         out.add(new Event(Event.Kind.CUT, piece, cut.front()));

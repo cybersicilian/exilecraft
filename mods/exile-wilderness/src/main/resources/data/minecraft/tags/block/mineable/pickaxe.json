@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
+    "exile_wilderness:hold_shell",
+    "exile_wilderness:lamp_polyp",
+    "exile_wilderness:dead_lamp_polyp",
     "exile_wilderness:selenite_crystal",
     "exile_wilderness:chalk",
     "exile_wilderness:polished_chalk",

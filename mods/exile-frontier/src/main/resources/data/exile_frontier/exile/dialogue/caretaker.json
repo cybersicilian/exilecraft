@@ -81,6 +81,10 @@
         {
           "label": ".ask.spares",
           "to": "spares"
+        },
+        {
+          "to": "first_steps",
+          "label": ".first_steps.ask.first_steps"
         }
       ]
     },
@@ -376,6 +380,167 @@
         "creak"
       ],
       "answers_from": "hello"
+    },
+    "first_steps": {
+      "line": [
+        {"line": ".first_steps.awake", "unless": ["earned:exile_core:landfall/route_awake"]},
+        {"line": ".first_steps.hands", "unless": ["earned:exile_core:landfall/route_hands"]},
+        {"line": ".first_steps.edge", "unless": ["earned:exile_core:landfall/route_edge"]},
+        {"line": ".first_steps.stump", "unless": ["earned:exile_core:landfall/route_stump"]},
+        {"line": ".first_steps.cordage", "unless": ["earned:exile_core:landfall/route_cordage"]},
+        {"line": ".first_steps.first_tool", "unless": ["earned:exile_core:landfall/route_first_tool"]},
+        {"line": ".first_steps.fire", "unless": ["earned:exile_core:landfall/route_fire"]},
+        {"line": ".first_steps.night", "unless": ["earned:exile_core:landfall/route_night"]},
+        {"line": ".first_steps.keep", "unless": ["earned:exile_core:landfall/route_keep"]},
+        {"line": ".first_steps.food", "unless": ["earned:exile_core:landfall/route_food"]},
+        {"line": ".first_steps.eat", "unless": ["earned:exile_core:landfall/route_eat"]},
+        {"line": ".first_steps.leather", "unless": ["earned:exile_core:landfall/route_leather"]},
+        {"line": ".first_steps.inlay", "unless": ["earned:exile_core:landfall/route_inlay"]},
+        {"line": ".first_steps.home", "unless": ["earned:exile_core:landfall/route_home"]},
+        {"line": ".first_steps.sow", "unless": ["earned:exile_core:landfall/route_sow"]},
+        {"line": ".first_steps.charcoal", "unless": ["earned:exile_core:landfall/route_charcoal"]},
+        {"line": ".first_steps.clay", "unless": ["earned:exile_core:landfall/route_clay"]},
+        {"line": ".first_steps.find_copper", "unless": ["earned:exile_core:landfall/route_find_copper"]},
+        {"line": ".first_steps.smelt_copper", "unless": ["earned:exile_core:landfall/route_smelt_copper"]},
+        {"line": ".first_steps.cast_part", "unless": ["earned:exile_core:landfall/route_cast_part"]},
+        {"line": ".first_steps.bellows", "unless": ["earned:exile_core:landfall/route_bellows"]},
+        {"line": ".first_steps.gear_up", "unless": ["earned:exile_core:landfall/route_gear_up"]},
+        {"line": ".first_steps.alloy", "unless": ["earned:exile_core:landfall/route_alloy"]},
+        {"line": ".first_steps.wheel", "unless": ["earned:exile_core:landfall/route_wheel"]},
+        {"line": ".first_steps.flour", "unless": ["earned:exile_core:landfall/route_flour"]},
+        ".first_steps.done"
+      ],
+      "answers": [
+        {"to": "road_out", "label": ".first_steps.ask.road_out"},
+        {"to": "companions", "label": ".first_steps.ask.companions"},
+        {"to": "birthplace", "label": ".first_steps.ask.birthplace"},
+        {"to": "settle", "label": ".first_steps.ask.settle"},
+        {"to": "voices", "label": ".first_steps.ask.voices"},
+        {"to": "spares", "label": ".first_steps.ask.spares"},
+        {"to": "hello", "label": ".first_steps.ask.hello"}
+      ]
+    },
+    "road_out": {
+      "line": ".first_steps.road_out",
+      "answers": [
+        {"to": "books", "label": ".first_steps.ask.books"},
+        {"to": "lodge", "label": ".first_steps.ask.lodge"},
+        {"to": "empty", "label": ".first_steps.ask.empty"},
+        {"to": "first_steps", "label": ".first_steps.ask.first_steps"},
+        {"to": "hello", "label": ".first_steps.ask.hello"}
+      ]
+    },
+    "books": {
+      "line": ".first_steps.books",
+      "answers": [
+        {"to": "first_steps", "label": ".first_steps.ask.first_steps"},
+        {"to": "hello", "label": ".first_steps.ask.hello"}
+      ]
+    },
+    "lodge": {
+      "line": ".first_steps.lodge",
+      "answers": [
+        {"to": "first_steps", "label": ".first_steps.ask.first_steps"},
+        {"to": "hello", "label": ".first_steps.ask.hello"}
+      ]
+    },
+    "empty": {
+      "line": ".first_steps.empty",
+      "answers": [
+        {"to": "spares", "label": ".first_steps.ask.spares"},
+        {"to": "first_steps", "label": ".first_steps.ask.first_steps"},
+        {"to": "hello", "label": ".first_steps.ask.hello"}
+      ]
+    },
+    "companions": {
+      "line": ".first_steps.companions",
+      "answers": [
+        {"to": "share", "label": ".first_steps.ask.share"},
+        {"to": "lost", "label": ".first_steps.ask.lost"},
+        {"to": "first_steps", "label": ".first_steps.ask.first_steps"},
+        {"to": "hello", "label": ".first_steps.ask.hello"}
+      ]
+    },
+    "share": {
+      "line": ".first_steps.share",
+      "answers": [
+        {"to": "spares", "label": ".first_steps.ask.spares"},
+        {"to": "first_steps", "label": ".first_steps.ask.first_steps"},
+        {"to": "hello", "label": ".first_steps.ask.hello"}
+      ]
+    },
+    "lost": {
+      "line": ".first_steps.lost",
+      "answers": [
+        {"to": "first_steps", "label": ".first_steps.ask.first_steps"},
+        {"to": "hello", "label": ".first_steps.ask.hello"}
+      ]
+    },
+    "birthplace": {
+      "line": [
+        {"line": ".first_steps.birthplace.local", "args": ["home", "home_x", "home_z"], "if": ["local_home"]},
+        {"line": ".first_steps.birthplace.away", "args": ["home"], "if": ["home"]},
+        ".first_steps.birthplace.new"
+      ],
+      "answers": [
+        {"to": "settle", "label": ".first_steps.ask.settle"},
+        {"to": "first_steps", "label": ".first_steps.ask.first_steps"},
+        {"to": "hello", "label": ".first_steps.ask.hello"}
+      ]
+    },
+    "settle": {
+      "line": ".first_steps.settle",
+      "answers": [
+        {"to": "rooms", "label": ".first_steps.ask.rooms"},
+        {"to": "ledger", "label": ".first_steps.ask.ledger"},
+        {"to": "work_orders", "label": ".first_steps.ask.work_orders"},
+        {"to": "first_steps", "label": ".first_steps.ask.first_steps"},
+        {"to": "hello", "label": ".first_steps.ask.hello"}
+      ]
+    },
+    "rooms": {
+      "line": ".first_steps.rooms",
+      "answers": [
+        {"to": "first_steps", "label": ".first_steps.ask.first_steps"},
+        {"to": "hello", "label": ".first_steps.ask.hello"}
+      ]
+    },
+    "ledger": {
+      "line": ".first_steps.ledger",
+      "answers": [
+        {"to": "stores", "label": ".first_steps.ask.stores"},
+        {"to": "first_steps", "label": ".first_steps.ask.first_steps"},
+        {"to": "hello", "label": ".first_steps.ask.hello"}
+      ]
+    },
+    "stores": {
+      "line": ".first_steps.stores",
+      "answers": [
+        {"to": "first_steps", "label": ".first_steps.ask.first_steps"},
+        {"to": "hello", "label": ".first_steps.ask.hello"}
+      ]
+    },
+    "work_orders": {
+      "line": ".first_steps.work_orders",
+      "answers": [
+        {"to": "first_steps", "label": ".first_steps.ask.first_steps"},
+        {"to": "hello", "label": ".first_steps.ask.hello"}
+      ]
+    },
+    "voices": {
+      "line": ".first_steps.voices",
+      "answers": [
+        {"to": "interpreter", "label": ".first_steps.ask.interpreter"},
+        {"to": "first_steps", "label": ".first_steps.ask.first_steps"},
+        {"to": "hello", "label": ".first_steps.ask.hello"}
+      ]
+    },
+    "interpreter": {
+      "line": ".first_steps.interpreter",
+      "answers": [
+        {"to": "first_steps", "label": ".first_steps.ask.first_steps"},
+        {"to": "hello", "label": ".first_steps.ask.hello"}
+      ]
     }
   }
 }

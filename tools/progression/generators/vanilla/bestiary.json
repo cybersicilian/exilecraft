@@ -260,7 +260,7 @@
     "kind": "monster",
     "habitat": ["exile_wilderness:hedge_hut"],
     "lore": "Lives in swamps and fights with thrown brews.",
-    "behaviour": "Throws harmful splash potions, drinks healing, fire resistance, water breathing and speed potions as it needs them, and joins raids. Drops glass bottles, sticks, sugar, spider eyes, gunpowder and redstone."
+    "behaviour": "Throws harmful splash potions, drinks healing, fire resistance, water breathing and speed potions as it needs them, and joins raids. Drops glass bottles, sticks, sugar, spider eyes, gunpowder and cinnabar dust."
   },
   "minecraft:enderman": {
     "kind": "monster",

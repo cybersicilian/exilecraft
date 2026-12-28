@@ -50,7 +50,12 @@ public final class RecipeKeys {
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingIn e) -> {
             if (e.getPlayer().connection.hasChannel(Met.Sync.TYPE)) Known.await();
         });
-        NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> Known.forget());
+        NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> {
+            Known.forget();
+            CataloguePage.disconnected();
+            RecipesPage.disconnected();
+            SlotDimmer.disconnected();
+        });
         SketchCarry.init();
         SlotDimmer.init(modBus);
     }

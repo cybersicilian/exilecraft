@@ -639,11 +639,39 @@ Houses dying young ([#1562](https://github.com/cybersicilian/exilecraft/issues/1
 
 The same seed gives the same skeletons. Only the words differ between a world made with the writer and one without.
 
+## Server API keys
+
+**Esc → API Keys** is available to the local world owner even with cheats off, and to explicitly listed
+OPs on encrypted connections. LAN command permission alone grants no access. Only give credentials
+to a trusted server. A remote OP can replace or remove a key but cannot retrieve its value.
+Use **Test** with a masked draft or a blank field to check the effective key. All three checks use
+authenticated HTTPS model metadata reads with no redirects. No generation, world data or gameplay
+budget is involved. Model access alone does not establish generation quota or write permission.
+
+Confirm **Save** for Jev or **Save+use** for a writer. **Use** selects an existing writer key.
+Changes affect new requests immediately and share the same counters. In-flight work can finish
+or fall back to templates when a provider is switched. Previously saved text is unchanged.
+**Clear** removes only a saved override. Environment defaults are `TYPESAFE_API_KEY`,
+`OPENAI_API_KEY` and `ANTHROPIC_API_KEY`. Custom Jev endpoints require the environment key.
+The optional Exile Writer jar retains automatic Claude startup. Explicit writer selection opts
+a host in even without that jar. Both paths honor `[ai] enabled` and require Jev for fact checks.
+
+The server stores plaintext overrides in its game directory under `.exile-keys/` with owner-only
+permissions on POSIX. Protect the host directory and backups, including with private ACLs on Windows.
+The world contains only a random `exile-key-id` marker. Moving a save to a different path, copying
+it or starting a fresh world requires setting its overrides again. No secret is in a synced config.
+Ship matching Core and Writer versions when upgrading hosts that have the optional jar.
+
+OpenAI uses `[ai] openai_model` (default `gpt-5-mini`), the Responses API with `store: false`,
+and the same strict piece schema and claim checks as Claude. Background drafts are serialized
+per submission at standard Responses pricing. Claude uses `writer_model` and `writer_effort`.
+Both adapters send the writing brief, facts and world bible to the selected service on generation.
+
 ## Cost and budgets
 
 | | Jev | Writer (Claude Opus 5.5) |
 | --- | --- | --- |
-| Key | `TYPESAFE_API_KEY` in the server environment, as now | `ANTHROPIC_API_KEY` in the server environment; never in config, the pack or the repo |
+| Key | Saved Jev key or `TYPESAFE_API_KEY` | Saved Claude key or `ANTHROPIC_API_KEY` |
 | Calls | All of a piece's claim checks in one request (parallel questions) | One call per questline, per batch of figures or per batch of sites, with structured outputs (`output_config.format`) |
 | Savings | Output tokens are free; answers cached | The world bible (peoples, realms, saga, style guide) as a cached prompt prefix; non-urgent catch-up through the Batch API at half price |
 | Budget | Its own story budget, beside the room judge's 50 calls a day | Per-day and per-world caps in `exile_core-server.toml` `[ai]`; past them, templates |
@@ -652,7 +680,7 @@ The same seed gives the same skeletons. Only the words differ between a world ma
 **Transport: the JDK's own HTTP client, no SDK** (Ian, 2026-12-14, #1656: "plain java.net.http with no new
 dependency", overruling the SDK jar-in-jar). `ai/ClaudeWire` (rules) writes one Messages API request as JSON with the
 rules library's own `Json` and reads the reply back to a `Piece`; `ai/ClaudeHttpWriter` (rules) sends it with
-`java.net.http`: `x-api-key` from `ANTHROPIC_API_KEY` read at each call, `anthropic-version: 2026-10-21`, redirects
+`java.net.http`: `x-api-key` from the host key supplier at each call, `anthropic-version: 2026-10-21`, redirects
 never followed, so the key goes to `api.anthropic.com` and nowhere else. The request is the one the SDK adapter sent:
 the rules and bible as system blocks with one cache breakpoint, the sheet and brief as the user turn, adaptive
 thinking, `writer_effort`, 16,000 max tokens, the answer held to a JSON schema (`output_config.format`). It runs on
@@ -683,16 +711,16 @@ The save holds the original planned story while the batch is pending. If the ser
 it records the templates once and abandons the local wait. Stopping the host does not cancel work already accepted
 by the provider. Missing or malformed replies leave the affected sentences in their template wording.
 
-**Host-only still** (#3465; Ian, 2026-12-13): only the machine that runs the world calls the API. Exile Core installs
-no writer itself; **Exile Writer** (`mods/exile-writer`, `exile_writer`), the host-only jar, installs
-`ClaudeHttpWriter` as it loads (`AiSetup.installWriter`), and without it the writer is off and every piece is its
-template. The .mrpack carries it in `server-overrides` (dedicated servers), and a player who hosts over e4mc installs
+**Host only** (#3465). Only the machine running the world calls the API. **Exile Writer**
+(`mods/exile-writer`, `exile_writer`) enables automatic startup from the Claude environment
+key through `AiSetup.installWriter`. Without it, a host must select a writer in API Keys.
+The .mrpack carries it in `server-overrides` (dedicated servers), and a player who hosts over e4mc installs
 it with `EXILE_HOST=1 pack/tools/install-instance.sh`; every other player's install leaves it out. It adds no
 registries or network channels, so clients without it join a host that has it.
 
 **The SDK is gone** (2026-12-15, the same call): `exile_writer.jar` no longer carries `anthropic-java` (about 60 MB,
 jar-in-jar) or the earlier `ClaudeWriter` on it, and its build asks Maven Central for nothing. The jar is a few
-kilobytes and stays the host-only switch.
+kilobytes and stays the switch for automatic startup.
 
 **The world bible (built, [#3464](https://github.com/cybersicilian/exilecraft/issues/3464); not compiled in the mods
 or booted).** `ai/WorldBible` (rules) renders a world's standing facts from its ledger: a header saying it is

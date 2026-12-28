@@ -11,9 +11,10 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CampfireBlock;
 import net.minecraft.world.level.chunk.ChunkAccess;
-import net.minecraft.world.level.chunk.ChunkStatus;
+import net.minecraft.world.level.chunk.status.ChunkStatus;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.level.ClipContext;
 
 /** A visible, still-burning lighthouse points out the landings while a herald stands (#3503). */
@@ -57,7 +58,7 @@ final class LighthouseSignal {
         for (int i = 0; i <= steps; i++) {
             if (!level.isLoaded(BlockPos.containing(from.lerp(to, (double) i / steps)))) return false;
         }
-        return level.clip(new ClipContext(from, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, null))
+        return level.clip(new ClipContext(from, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, CollisionContext.empty()))
                 .getType() == HitResult.Type.MISS;
     }
 

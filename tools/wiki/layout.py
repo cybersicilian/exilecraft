@@ -3,8 +3,12 @@ from __future__ import annotations
 
 import json
 import re
+import sys
+from pathlib import Path
 from typing import Callable
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "lang"))
+from power_terms import display  # noqa: E402
 from views import BROWSE, ONE, TYPE, Page, Site, cat_slug, esc
 
 def rail(site: Site) -> str:
@@ -13,7 +17,8 @@ def rail(site: Site) -> str:
     a = lambda href, t, n=None: f'<a href="{href}">{esc(t)}{f"<span>{n}</span>" if n is not None else ""}</a>'
     top = w["guides"]
     loose = [g for g in top if not g.get("grp")]
-    out = ['<h4>Wiki</h4>', a("index.html", "Main page"), *(a(site.href(g["s"]), g["t"]) for g in loose[:4]),
+    out = ['<h4>Wiki</h4>', a("index.html", "Main page"), a("advancements.html", "Advancement map"),
+           *(a(site.href(g["s"]), g["t"]) for g in loose[:4]),
            '<h4>Browse</h4>', *(a(site.href(cat_slug(TYPE[k])), TYPE[k], cnt[k]) for k in BROWSE if cnt[k])]
     if loose[4:]:
         out += ['<h4>More guides</h4>', *(a(site.href(g["s"]), g["t"]) for g in loose[4:])]
@@ -40,7 +45,7 @@ def shell(title: str, body: str, rail_html: str, here: str, rev: str, desc: str 
 <button class="menu-btn" id="menu-btn" aria-label="Menu" aria-controls="rail">☰</button>
 <a class="brand" href="index.html"><canvas id="logo" width="16" height="16"></canvas><b>Starfall Wiki<small>Exilecraft</small></b></a>
 <form class="search" action="search.html" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
-<input id="q" name="q" type="search" placeholder="Search items, mobs, brews…  ( / )" autocomplete="off" aria-label="Search the wiki"><div class="sugg" id="sugg" hidden></div></form>
+<input id="q" name="q" type="search" placeholder="Search the wiki…  ( / )" autocomplete="off" aria-label="Search the wiki"><div class="sugg" id="sugg" hidden></div></form>
 <button class="theme-btn" id="theme-btn" type="button">Auto</button>
 </div></header>
 <div class="shell"><nav class="rail" id="rail" aria-label="Wiki">{rail_html}</nav>
@@ -151,8 +156,14 @@ def view_all(site: Site) -> str:
 def progression_table(site: Site, start_only: bool) -> str:
     if start_only:
         a0 = site.acts[0] if site.acts else None
-        return ('<p>You wake in a cryopod in the <b>Wake Hall</b>, the surface hall of the Sunken Foundry at the centre of the world. Everything below is what '
-                f'Act 0 gives you to work with, before the first boss.</p>{act_contents(site, a0) if a0 else ""}<h2>Where the Foundry fits</h2>')
+        return f'<h2>Act 0</h2>{act_contents(site, a0)}' if a0 else ""
+    if not site.w["meta"].get("reference"):
+        rows = []
+        for a in site.acts:
+            info = dict(a.get("ib", []))
+            rows.append(f'<tr><td>{site.link(a["s"], a["t"])}</td><td>{info["Gate"]}</td><td>{info["Materials"]}</td></tr>')
+        return ('<div class="tw"><table class="wt"><thead><tr><th>Act</th><th>Opens with</th><th>Materials</th>'
+                f'</tr></thead><tbody>{"".join(rows)}</tbody></table></div>')
     rows = []
     for a in site.acts:
         get = lambda k: next((v for kk, v in a.get("ib") or [] if kk == k), "")
@@ -166,12 +177,18 @@ def progression_table(site: Site, start_only: bool) -> str:
 
 def view_guide(site: Site, g: dict) -> str:
     h = [site.crumbs("Guides"), f'<h1>{esc(g["t"])}</h1><div class="body">']
+    h.append(site.fix_links(g.get("html") or ""))
+    if g["s"] == "guide-boss-ladder" and not site.w["meta"].get("reference"):
+        bosses = sorted((p for p in site.pages if p.get("order")), key=lambda p: p["order"])
+        rows = "".join(f'<tr><td>{site.act_link(p["a"])}</td><td>{site.link(p["s"], p["t"])}</td></tr>' for p in bosses)
+        h.append('<h2>Reckoning Board</h2><div class="tw"><table class="wt"><thead><tr><th>Act</th><th>Boss</th>'
+                 f'</tr></thead><tbody>{rows}</tbody></table></div>')
     if g.get("gen") in ("progression", "start"):
         h.append(progression_table(site, g["gen"] == "start"))
     if g.get("gen") == "elements":
         from chart import chart
         h.append(chart(site.w.get("elements") or [], site.href))
-    h.append(site.fix_links(g.get("html") or "") + "</div>")
+    h.append("</div>")
     same = [x for x in site.w["guides"] if (x.get("grp") or "") == (g.get("grp") or "")]
     h.append(f'<details class="navbox" open><summary>Guides</summary><div class="nb-row"><b>{"Ledger notes" if g.get("grp") else "Guides"}</b><div>'
              + "".join(site.link(x["s"], x["t"], "cur" if x["s"] == g["s"] else "") for x in same) + "</div></div></details>")
@@ -181,7 +198,7 @@ def view_guide(site: Site, g: dict) -> str:
 def view_main(site: Site, n_recipes: int) -> str:
     m, cnt, w = site.w["meta"], site.count, site.w
     bosses = sorted((p for p in site.pages if p["k"] == "boss" and p.get("order")), key=lambda p: p["order"])
-    quotes = [[q, p["s"], p["t"]] for p in site.pages if p.get("q") for q in p["q"]][:200]
+    quotes = [[display(q), p["s"], display(p["t"])] for p in site.pages if p.get("q") for q in p["q"]][:200]
     stats = "".join(f"<span><b>{v}</b>{k}</span>" for k, v in (("pages", len(site.pages)), ("recipes", n_recipes), ("bosses", cnt["boss"]),
                                                                 ("skills", cnt["skill"]), ("perks", cnt["perk"])) if v)
     every = "item, block, mob, boss, brew, dish, skill and perk" if cnt["skill"] else "item, block, mob, boss, brew and dish"
@@ -191,21 +208,17 @@ def view_main(site: Site, n_recipes: int) -> str:
     guides = "".join(f'<a href="{site.href(g["s"])}">{esc(g["t"])}<small>{esc(g.get("blurb"))}</small></a>' for g in w["guides"] if not g.get("grp"))
     boss_rows = "".join(f'<tr><td><a class="il" href="{site.href(b["s"])}">{site.slot(b.get("sp"), b["t"], "boss")}<span>{esc(b["t"])}</span></a></td>'
                         f'<td class="num">{esc(b.get("a")) if b.get("a") is not None else ""}</td></tr>' for b in bosses)
-    rev = f' from <code>{esc(m["rev"])}</code>' if m.get("rev") else ""
-    built = f'Built {esc(m.get("built"))}{rev}.'
-    ledger = f'{m["ledger_rows"]} progression ledger rows.' if m.get("ledger_rows") else "The progression ledger is not merged yet."
     quote_box = (f'<section class="box"><h2>Overheard</h2><div class="in" id="overheard" data-q=\'{esc(json.dumps(quotes, ensure_ascii=False))}\'>'
                  f'<p class="quote">“{esc(quotes[0][0])}”</p><div>The {site.link(quotes[0][1], quotes[0][2])}</div></div></section>') if quotes else ""
-    return f"""<section class="hero"><canvas id="sky"></canvas><div><h1>Starfall Wiki</h1><p>{esc(m.get("tagline"))}. Every {every}, generated from the pack's own data and its design document.</p>
+    return f"""<section class="hero"><canvas id="sky"></canvas><div><h1>Starfall Wiki</h1><p>{esc(m.get("tagline"))}. Browse by {every}.</p>
 <div class="stats">{stats}</div></div></section>
 <div class="mp"><div class="col">
-<section class="box"><h2>The ladder</h2><div class="in"><div class="ladder">{ladder}</div><p class="meta">Act 8, the Ender Dragon, starts Hardmode: the Second Starfall.</p></div></section>
+<section class="box"><h2>The ladder</h2><div class="in"><p><a href="advancements.html">Advancement map →</a></p><div class="ladder">{ladder}</div><p class="meta">Act 8, the Ender Dragon, starts Hardmode: the Second Starfall.</p></div></section>
 <section class="box"><h2>Browse</h2><div class="in"><div class="tiles">{tiles}</div></div></section>
 <section class="box"><h2>Bosses</h2><div class="in"><table class="wt list"><thead><tr><th>Boss</th><th class="num">Act</th></tr></thead><tbody>{boss_rows}</tbody></table></div></section>
 </div><div class="col">
 <section class="box"><h2>Guides</h2><div class="in guides">{guides}</div></section>{quote_box}
-<section class="box"><h2>About this wiki</h2><div class="in meta"><p>Every page regenerates from the repository whenever content changes, so it never drifts from the game. Planned content comes from the <a href="{esc(m.get("design_doc"))}" rel="noopener">design document</a>; the long-form version is <a href="{esc(m.get("compendium"))}" rel="noopener">The Artificer's Compendium</a>; art is reviewed in the <a href="{esc(m.get("gallery"))}" rel="noopener">Art Gallery</a>.</p>
-<p>{built} {ledger}</p><p><a href="all.html">All categories</a> · {site.link(cat_slug("Pages without a sprite"), "Pages without a sprite")} · {site.link(cat_slug("Planned (design document)"), "Planned content")}</p></div></section>
+<section class="box"><h2>Find an entry</h2><div class="in"><p>Search by name or item ID, or browse <a href="all.html">all categories</a>.</p></div></section>
 </div></div>"""
 
 

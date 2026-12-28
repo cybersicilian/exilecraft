@@ -5,7 +5,7 @@
       "modid": "create"
     }
   ],
-  "parent": "exile_frontier:tolling_ring/crushing",
+  "parent": "exile_frontier:tolling_ring/wire",
   "display": {
     "icon": {
       "id": "create:crushing_wheel"

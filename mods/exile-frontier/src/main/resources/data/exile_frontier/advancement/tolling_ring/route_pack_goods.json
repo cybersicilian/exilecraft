@@ -1,5 +1,5 @@
 {
-  "parent": "exile_frontier:tolling_ring/route_press",
+  "parent": "exile_frontier:tolling_ring/root",
   "display": {
     "icon": {
       "id": "minecraft:hay_block"
@@ -24,11 +24,23 @@
         ],
         "any": false
       }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:tolling_ring/route_press"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
     [
       "c0"
+    ],
+    [
+      "after"
     ]
   ]
 }

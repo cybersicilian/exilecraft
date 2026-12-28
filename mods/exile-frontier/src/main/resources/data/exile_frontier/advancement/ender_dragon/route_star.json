@@ -33,6 +33,15 @@
         ],
         "any": false
       }
+    },
+    "after:exile_frontier:ender_dragon/root": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:ender_dragon/root"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
@@ -41,6 +50,9 @@
     ],
     [
       "after"
+    ],
+    [
+      "after:exile_frontier:ender_dragon/root"
     ]
   ]
 }

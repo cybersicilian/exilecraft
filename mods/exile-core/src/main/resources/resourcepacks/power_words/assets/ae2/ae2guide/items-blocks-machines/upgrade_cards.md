@@ -61,11 +61,11 @@ Cards are crafted with either basic or advanced card bases
   <RecipeFor id="advanced_card" />
 </Row>
 
-## Redstone Card
+## Signal Card
 
 <ItemImage id="redstone_card" scale="2" />
 
-Redstone cards add power control, adding a toggle button in the device's GUI to swap between various redstone conditions.
+Signal cards add power control, adding a toggle button in the device's GUI to swap between various cinnabar conditions.
 
 <RecipeFor id="redstone_card" />
 

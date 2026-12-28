@@ -73,6 +73,7 @@
       "#sereneseasons:greenhouse_glass"
     ],
     "S": [
+      "exile_core:electric_heater",
       "minecraft:smoker",
       "farmersdelight:stove"
     ],
@@ -85,6 +86,7 @@
       "#minecraft:trapdoors"
     ],
     "C": [
+      "exile_core:cauldron",
       "minecraft:water_cauldron",
       "minecraft:cauldron",
       "#minecraft:cauldrons"

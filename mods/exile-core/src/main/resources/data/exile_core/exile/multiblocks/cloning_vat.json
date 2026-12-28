@@ -39,9 +39,15 @@
       "#c:glass_blocks"
     ],
     "R": [
+      "exile_core:logic_gate_lamp",
+      "create:content_observer",
       "minecraft:observer"
     ],
-    "O": "minecraft:barrel",
+    "O": [
+      "exile_core:oak_barrel",
+      "#c:barrels/wooden",
+      "minecraft:barrel"
+    ],
     "D": [
       "minecraft:iron_door",
       "#minecraft:doors"

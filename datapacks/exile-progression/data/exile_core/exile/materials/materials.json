@@ -126,10 +126,10 @@
     },
     {
       "id": "redstone",
-      "name": "Redstone",
+      "name": "Cinnabar",
       "mineral": "Cinnabar HgS",
       "act": "1",
-      "frees": "Redstone dust; roasting frees mercury (toxic)",
+      "frees": "Cinnabar dust; roasting frees mercury (toxic)",
       "notes": "The wiring carrier"
     },
     {

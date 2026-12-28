@@ -1,0 +1,140 @@
+{
+  "build": 105,
+  "version": "1.1.4",
+  "entries": [
+    {
+      "name": "Modpack 0.1.0-alpha.20261227.6",
+      "versionId": "0.1.0-alpha.20261227.6",
+      "manifest": "d0ee349d7cf4ea22df377208f628b6ba9a9541c149f04565856bbc0f02f5d1b3",
+      "archive": "171ef9b0b235f3432cfb92bc05e54fb295a1f96c87ae3a79a4158d615ee3060a",
+      "date": "27 DEC 2026",
+      "items": [
+        "Use the Ledger to project multiblock builds by act and send construction drones from new or pinned holograms.",
+        "Lay out a Heartblood Circle and use the Demon Altar’s four chalices and six wells for summoning rites.",
+        "Dry leather for armor, backpacks and upgrades. Control damp rooms with climate pans and protect timber with oil.",
+        "Inspect rifts and Hollow Star gear, spot the last short cut on the Hundredcar and bind a return to the Delve.",
+        "See new item icons, layered heirloom artwork and clearer instructions for forging, coupling and timed choices.",
+        "Check your installed version during loading and on the title screen. Individual mods now leave update notices to Exilecraft.",
+        "Try the experimental low-memory renderer in multiplayer with launcher 1.1.4."
+      ]
+    },
+    {
+      "name": "Launcher 1.1.4",
+      "date": "27 DEC 2026",
+      "items": [
+        "Auto selects the experimental 4 GiB heap for multiplayer on compatible packs when your PC reports 8 GiB of RAM or less. You can choose Standard or Experimental yourself. Full play on an 8 GB PC is still unverified.",
+        "Save disk space by sharing identical mod files across older installs. Your saves, unique files and most recent rollback stay available."
+      ]
+    },
+    {
+      "name": "Modpack 0.1.0-alpha.20261227.5",
+      "versionId": "0.1.0-alpha.20261227.5",
+      "manifest": "5464d77937f476e1e42ff3e2089dc4ced81eb14403ffdcec7c6aa47414b692b7",
+      "archive": "f388de544ff453a8c63733318a8f5b1317e7cd3eda0abc876052ec6e2bfdfc8c",
+      "date": "27 DEC 2026",
+      "items": [
+        "Follow the main path, optional routes and side quests through all eleven acts in the Ledger. Open an advancement for ingredient layouts and crafting steps.",
+        "Bring boss materials to the Heartblood Altar and use its six wells to make summoning items and trophies.",
+        "Use the Brass Compass in Act 2 to find metal deposits and surface biomes.",
+        "Read clearer pouring, grip and anvil cues when casting and forging.",
+        "Get to know residents through personal stories and new settlement favours. Your choices carry over between visits.",
+        "Find new multiblock machines and their progression goals throughout the acts.",
+        "Server operators and single-player hosts can test and change writing provider keys in the pause menu without restarting.",
+        "See the missing Carcini icons, new tool modifier artwork and clearer power and signal labels."
+      ]
+    },
+    {
+      "name": "Modpack 0.1.0-alpha.20261227.4",
+      "versionId": "0.1.0-alpha.20261227.4",
+      "manifest": "c48b8a8ca8a704456e1d3b77c1b117dd8ae15710dc3950b751b2b41ce529bb1c",
+      "archive": "a050b04262af34778159f59a859b2a60da4e588d80f61d6d8341713aecda4b08",
+      "date": "27 DEC 2026",
+      "items": [
+        "Fixed a crash when hovering over equipment in a container while an accessory slot was unavailable."
+      ]
+    },
+    {
+      "name": "Launcher 1.1.3",
+      "date": "27 DEC 2026",
+      "items": [
+        "Look for the silver E with a blue spark in your Dock or taskbar. Download the latest Mac or Windows launcher to update the icon on disk too."
+      ]
+    },
+    {
+      "name": "Modpack 0.1.0-alpha.20261227.3",
+      "versionId": "0.1.0-alpha.20261227.3",
+      "manifest": "e46986dbba294f501465b60e4cbef11bbeb79147bd5f64252b14b5b889edb06c",
+      "archive": "519f4b07aedc076eec3d22b4ef39462ac38175c11f829c67c6d8de7ee74e6e6a",
+      "date": "27 DEC 2026",
+      "items": [
+        "Exilecraft now sends world data in smaller pieces when you join a server. This addresses a problem that could disconnect you before the world loaded."
+      ]
+    },
+    {
+      "name": "Modpack 0.1.0-alpha.20261227.2",
+      "versionId": "0.1.0-alpha.20261227.2",
+      "manifest": "1f1581fa8ee49e5201df65b8cdcaeb0469afb79562ad2c001c52287d3ae6fa12",
+      "archive": "be4cc69ad3779dc46be28dd1ff9bf38706ea9f5b23125445fb8d26d212965e0d",
+      "date": "27 DEC 2026",
+      "items": [
+        "Builders can now sell a half load of construction supplies.",
+        "Revisit a Delve to see your past discoveries alongside shared findings.",
+        "Loading tips favor things you haven’t discovered yet.",
+        "When all wake pods are full, new arrivals can wake safely in the hall."
+      ]
+    },
+    {
+      "name": "Launcher 1.1.2",
+      "date": "27 DEC 2026",
+      "items": [
+        "See the modpack version before installing and when choosing an instance. Your worlds and custom profile names stay in place."
+      ]
+    },
+    {
+      "name": "Launcher 1.1.1",
+      "date": "27 DEC 2026",
+      "items": [
+        "Open Multiplayer and choose Exilecraft. The launcher adds it to new and existing Exilecraft instances.",
+        "Your other servers and custom names stay in place. You can rename or remove the entry."
+      ]
+    },
+    {
+      "name": "Modpack 0.1.0-alpha.20261227",
+      "versionId": "0.1.0-alpha.20261227",
+      "manifest": "3791a699670c87b3c31f7e9068910c8d0f6b61ee410a70e17a31cc57bd91fc32",
+      "archive": "a451986a24ee88d58d3046381db0417fcff90e5a360d2e517081253dda272df5",
+      "date": "27 DEC 2026",
+      "items": [
+        "The private alpha pairs the Nightly client and dedicated server."
+      ]
+    },
+    {
+      "name": "Launcher 1.1.0",
+      "date": "27 DEC 2026",
+      "items": [
+        "The launcher now checks for signed updates when you open it. Keep using the same shortcut.",
+        "The release channel and install location sit alongside quick controls for updates, files and saves.",
+        "Open Changelog to see what changed, even when you’re offline."
+      ]
+    },
+    {
+      "name": "Modpack 0.1.0 · Preview 1",
+      "manifest": "d0064578e143e4335868ac8e8ef050b1e3a84adaefc2ebba3a35eebbe349b341",
+      "date": "27 DEC 2026",
+      "items": [
+        "The first Nightly build includes 445 client mods for Minecraft 1.21.1 and NeoForge 21.1.267.",
+        "Updates reuse matching files. Each build has its own worlds and settings."
+      ],
+      "versionId": "0.1.0",
+      "archive": "28d61da292c8a0b52f0fab49763309b13e7de0caf786f4c679ddfb60ef27b17f"
+    },
+    {
+      "name": "Launcher 1.0.0",
+      "date": "27 DEC 2026",
+      "items": [
+        "Detect existing Minecraft and Prism installations and install without CurseForge.",
+        "Mark a working build as good and roll back to its saved instance."
+      ]
+    }
+  ]
+}

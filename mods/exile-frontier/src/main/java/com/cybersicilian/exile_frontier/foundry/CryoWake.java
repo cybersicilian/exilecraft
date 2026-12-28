@@ -6,7 +6,9 @@ import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.character.HandOverPlace;
 import com.cybersicilian.exile_core.character.SleeperWokeEvent;
 import com.cybersicilian.exile_core.character.Sleepers;
+import com.cybersicilian.exile_core.hints.ExileHints;
 import com.cybersicilian.exile_core.music.ExileMusic;
+import com.cybersicilian.exile_core.progress.ProgressTriggers;
 import com.cybersicilian.exile_core.scene.Scenes;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -20,12 +22,9 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 
 /**
- * The pack's opening, and every return after it. A player's first login puts them in their own sealed cryopod in
- * the Wake Hall on top of the Sunken Foundry, as Iteration 1. Every death moves them on an Iteration, and
- * respawning without a bed (at the world spawn) wakes them in their pod again, with the new number on the title
- * and on the pod's panel; one who rose from a shallow grave (the boon) counts the Iteration without the pod. The
- * cycle itself (hiss, frost, unseal, the door) is the pod's own: {@link CryopodBlockEntity}. Pods and Iterations belong to characters, not accounts (docs/characters.md): each of an
- * account's sleepers has its own, keyed by {@link Characters#id}, and a newly made one wakes here as Iteration 1.
+ * A character first wakes as Iteration 1. Death advances the count even with a bed or a shallow grave.
+ * At world spawn the character prefers their recorded pod, borrows a free one or wakes in the aisle.
+ * Each sleeper on an account has a separate record keyed by {@link Characters#id}.
  */
 public final class CryoWake {
     /** The first wake's scene: {@code data/exile_frontier/exile/scenes/wake.json}. */
@@ -37,9 +36,14 @@ public final class CryoWake {
     @SubscribeEvent
     public static void loggedIn(PlayerEvent.PlayerLoggedInEvent event) {
         if (event.getEntity() instanceof ServerPlayer player && !player.isSpectator()
-                && CryoData.get(player.getServer()).iteration(Characters.id(player)) == 0
-                && !Sleepers.awaitingCreation(player)) {   // a new account wakes once its creation screen is done
-            wake(player);
+                && !Sleepers.awaitingCreation(player)) {
+            CryoData cryo = CryoData.get(player.getServer());
+            if (cryo.iteration(Characters.id(player)) == 0) {
+                wake(player);
+            } else {
+                WakePlacement.rejoin(player, cryo.pods());
+                recordWake(player);
+            }
         }
     }
 
@@ -64,8 +68,8 @@ public final class CryoWake {
     }
 
     /**
-     * A sleeper hands over in the Wake Hall (docs/characters.md): a character just made wakes in its own pod, the first
-     * wake's scene and all; a kept sleeper steps out of its pod as in a recall, with no new Iteration.
+     * Hand-over in the Wake Hall gives a new character the first wake scene. Kept sleepers return without
+     * advancing their Iteration.
      */
     @SubscribeEvent
     public static void sleeperWoke(SleeperWokeEvent event) {
@@ -102,68 +106,56 @@ public final class CryoWake {
     };
     private static final double POD_REACH = 4.5;
 
-    /** Moves the player on an Iteration and wakes them in their pod (or a free one, if theirs is mid-cycle). */
+    // The pod plays its narrative cue at the end. A disconnect during the scene must not lose credit.
+    private static void recordWake(ServerPlayer player) {
+        ProgressTriggers.hint(player, "exile_frontier:wake", ignored -> true, 1);
+    }
+
+    /** A wake advances the Iteration even when every door is in use. */
     static void wake(ServerPlayer player) {
+        arrive(player, true);
+    }
+
+    /** Recall and character hand-over use the same landing rules without counting a death. */
+    public static boolean recall(ServerPlayer player) {
+        return arrive(player, false);
+    }
+
+    private static boolean arrive(ServerPlayer player, boolean advance) {
         MinecraftServer server = player.getServer();
         CryoData cryo = CryoData.get(server);
-        CryoData.Pod pod = cryo.podFor(Characters.id(player));
-        if (pod == null) {
-            ExileFrontier.LOG.warn("No wake for {}: no pods are on record (Wake Hall not built?)", player.getGameProfile().getName());
-            return;
-        }
+        var id = Characters.id(player);
+        CryoData.Pod home = cryo.podFor(id);
+        if (home == null) return false; // No Wake Hall in this world. Keep vanilla placement.
         ServerLevel overworld = server.overworld();
-        CryopodBlockEntity be = podAt(overworld, pod);
-        if (be == null || be.busy()) {
-            for (CryoData.Pod other : cryo.pods()) {
-                CryopodBlockEntity o = podAt(overworld, other);
-                if (o != null && !o.busy()) {
-                    be = o;
-                    break;
-                }
-            }
+        CryopodBlockEntity be = WakePlacement.freePod(overworld, player, home, cryo.pods());
+        boolean landed = be != null || WakePlacement.land(overworld, player, home);
+        if (!landed && !advance) return false;
+        int iteration = advance ? cryo.nextIteration(id) : Math.max(1, cryo.iteration(id));
+        if (be != null) {
+            be.wake(player, iteration, advance && iteration > 1);
+        } else if (!landed) {
+            ExileFrontier.LOG.warn("No safe Wake Hall floor for {}, keeping their existing position", id);
         }
-        if (be == null) {
-            ExileFrontier.LOG.warn("No wake for {}: no free cryopod at {} or any of the {} on record",
-                    player.getGameProfile().getName(), pod.at(), cryo.pods().size());
-            return;
-        }
-        int iteration = cryo.nextIteration(Characters.id(player));
-        cryo.named(Characters.id(player), Characters.name(player)); // the Archive's ledger lists them (#3250)
-        be.wake(player, iteration, iteration > 1);
-        ExileFrontier.LOG.info("{} wakes in the pod at {} as Iteration {}", player.getGameProfile().getName(), be.getBlockPos(), iteration);
+        if (!advance) return true;
+        cryo.named(id, Characters.name(player));
+        // Without a cycling block entity there is no end-of-cycle callback to grant the hints and credit.
+        if (be == null) ExileHints.fire(player, "exile_frontier:wake", String.valueOf(iteration));
+        else recordWake(player);
+        if (!landed) return false;
+        ExileFrontier.LOG.info("{} wakes at {} as Iteration {}", player.getGameProfile().getName(),
+                player.blockPosition(), iteration);
         if (iteration == 1) {
-            // The first wake is a scene (W1, docs/score-and-scenes.md): out of the pod and down the row of eleven.
-            BlockPos at = be.getBlockPos();
+            // The camera tour follows the wall even when the sleeper is standing in the aisle.
+            BlockPos at = be == null ? home.at() : be.getBlockPos();
+            var out = be == null ? home.out() : be.facing();
             Scenes.play(WAKE_SCENE, Scenes.Anchor.at(new Vec3(at.getX() + 0.5, at.getY() + 0.07, at.getZ() + 0.5),
-                    be.facing().toYRot()), List.of(player), null);
-            // The hall's old Caretaker limps over to meet them, and greets them as the scene hands over.
-            CaretakerEntity.attend(overworld, at, be.facing(), player);
+                    out.toYRot()), List.of(player), null);
+            CaretakerEntity.attend(overworld, at, out, player);
         } else {
             ExileMusic.sting(player, ExileMusic.track("F03"));
         }
-    }
-
-    /**
-     * Recall (the Recurrence's reward): steps the player back into their own pod at will, from anywhere. The same
-     * wake cycle, but no new Iteration, since nobody died. False if there's no free pod to take them.
-     */
-    public static boolean recall(ServerPlayer player) {
-        MinecraftServer server = player.getServer();
-        CryoData cryo = CryoData.get(server);
-        CryoData.Pod pod = cryo.podFor(Characters.id(player));
-        if (pod == null) {
-            return false;
-        }
-        CryopodBlockEntity be = podAt(server.overworld(), pod);
-        if (be == null || be.busy()) {
-            return false;
-        }
-        be.wake(player, Math.max(1, cryo.iteration(Characters.id(player))), false);
         return true;
-    }
-
-    private static CryopodBlockEntity podAt(ServerLevel level, CryoData.Pod pod) {
-        return level.getBlockEntity(pod.at()) instanceof CryopodBlockEntity be ? be : null;
     }
 
     /** Their line in the credits (#1257): the Iteration their pod counts, once they have woken. */

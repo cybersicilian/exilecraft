@@ -40,6 +40,15 @@
         ],
         "any": false
       }
+    },
+    "after:exile_frontier:slag_regent/route_utherium": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:slag_regent/route_utherium"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
@@ -48,6 +57,9 @@
     ],
     [
       "after"
+    ],
+    [
+      "after:exile_frontier:slag_regent/route_utherium"
     ]
   ]
 }

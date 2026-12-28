@@ -131,7 +131,7 @@ public final class ArsSpellcraft {
                 : Spellcraft.strongest(caster, schools(e.context.getSpell()));
         if (school.isPresent()) {
             damage *= (float) Spellcraft.body().power(caster, school.get());
-            if (e.target instanceof LivingEntity t) damage = Stains.spellHit(t, school.get(), damage);
+            if (e.target instanceof LivingEntity t) damage = Stains.spellHit(t, school.get(), damage, caster);
         }
         e.damage = damage;
     }

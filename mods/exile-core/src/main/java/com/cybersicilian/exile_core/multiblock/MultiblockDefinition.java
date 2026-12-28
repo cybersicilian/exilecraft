@@ -32,6 +32,7 @@ import net.minecraft.util.GsonHelper;
  *   "addons": {                              // upgrade blocks counted in those slots (optional)
  *     "rack": { "blocks": "exile_core:storehouse_rack", "max": 8 }   // "max" omitted: no cap
  *   },
+ *   "act": 0,                                // first act in the journal, defaults to the upgrade grade
  *   "recheck_ticks": 100,                    // how often a controller re-reads its shape (optional)
  *   "upgrades": { "slots": 4, "act": 1 },    // machine upgrades (optional; every structure takes them): base slots,
  *                                            // and the core grade when no core block stands in the frame
@@ -41,7 +42,7 @@ import net.minecraft.util.GsonHelper;
  * structures with data alone.
  */
 public record MultiblockDefinition(ResourceLocation id, MultiblockPattern pattern, int recheckTicks, JsonObject properties,
-                                   UpgradeSpec upgrades) {
+                                   UpgradeSpec upgrades, int act) {
     public static final int DEFAULT_RECHECK_TICKS = 100;
 
     /**
@@ -62,6 +63,11 @@ public record MultiblockDefinition(ResourceLocation id, MultiblockPattern patter
 
     public MultiblockDefinition(ResourceLocation id, MultiblockPattern pattern, int recheckTicks, JsonObject properties) {
         this(id, pattern, recheckTicks, properties, UpgradeSpec.DEFAULT);
+    }
+
+    public MultiblockDefinition(ResourceLocation id, MultiblockPattern pattern, int recheckTicks, JsonObject properties,
+                                  UpgradeSpec upgrades) {
+        this(id, pattern, recheckTicks, properties, upgrades, upgrades.act());
     }
 
     /** How far (in blocks, any axis) any rotation of the pattern reaches from the controller. */
@@ -111,8 +117,9 @@ public record MultiblockDefinition(ResourceLocation id, MultiblockPattern patter
 
         int recheck = Math.max(1, GsonHelper.getAsInt(root, "recheck_ticks", DEFAULT_RECHECK_TICKS));
         JsonObject props = root.has("properties") ? GsonHelper.getAsJsonObject(root, "properties") : new JsonObject();
+        UpgradeSpec upgrades = UpgradeSpec.parse(root);
         return new MultiblockDefinition(id, new MultiblockPattern(layers, controller.charAt(0), keys, slots, addons), recheck, props,
-                UpgradeSpec.parse(root));
+                upgrades, GsonHelper.getAsInt(root, "act", upgrades.act()));
     }
 
     private static List<BlockMatcher> matchers(JsonElement e) {

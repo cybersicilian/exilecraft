@@ -1994,6 +1994,42 @@
       }
     ]
   },
+  "sauna": {
+    "act": 0,
+    "group": "civic",
+    "bonus": 7.0,
+    "requires": [
+      {
+        "need": "sauna_stove",
+        "traits": {
+          "sauna_stove": 1
+        }
+      },
+      {
+        "need": "seat",
+        "furniture": {
+          "seat": 1
+        }
+      }
+    ],
+    "weights": {
+      "furniture": {
+        "seat": 1.0
+      },
+      "traits": {
+        "sauna_heated": 2.0,
+        "sauna_steam": 1.0
+      }
+    },
+    "unlocks": [
+      {
+        "who": "town",
+        "verb": "Take A Sauna",
+        "does": "community",
+        "amount": 1
+      }
+    ]
+  },
   "bathhouse": {
     "act": 1,
     "group": "civic",

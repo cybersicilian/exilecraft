@@ -20,6 +20,7 @@ public final class Folk {
     public static final double MEMORY_MOOD_CAP = 15;
 
     public final UUID id;
+    public final PersonalStories stories = new PersonalStories();
     /** The town they live in; null while they are on the road between two. */
     public UUID town;
     public String name;

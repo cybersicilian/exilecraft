@@ -30,7 +30,8 @@ public final class TreadFloor implements FloorRoute.Probe {
             return FloorRoute.Cell.BLOCKED;
         }
         BlockPos foot = new BlockPos(to.x(), to.y(), to.z());
-        if (!level.hasChunk(foot.getX() >> 4, foot.getZ() >> 4)) return FloorRoute.Cell.PENDING;
+        if (!level.hasChunk(from.x() >> 4, from.z() >> 4)
+                || !level.hasChunk(foot.getX() >> 4, foot.getZ() >> 4)) return FloorRoute.Cell.PENDING;
         FloorRoute.Cell structure = structureAt(foot);
         if (structure != FloorRoute.Cell.OPEN) return structure;
         if (!level.getBlockState(foot.below()).isFaceSturdy(level, foot.below(), Direction.UP))

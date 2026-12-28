@@ -1,0 +1,6 @@
+{
+  "_comment": "Replaced by exile_core:drying/monster_jerky with the same time and product. Salted flesh alone goes to leather.",
+  "remove": [
+    "twilightforest:monster_jerky"
+  ]
+}

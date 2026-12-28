@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.boss;
 
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_frontier.boss.fx.BossParticles;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import java.util.HashMap;
@@ -7,7 +8,7 @@ import java.util.Iterator;
 import java.util.Map;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -123,8 +124,8 @@ final class RegentCrank {
                 Player p = level.getPlayerByUUID(e.getKey());
                 if (p == null) continue;
                 int done = open(level, e.getValue().vent()) ? progress.getOrDefault(e.getValue().vent(), 0) : need;
-                p.displayClientMessage(Component.translatable("exile_frontier.boss.slag_regent.crank",
-                        Math.min(100, done * 100 / need)), true);
+                if (p instanceof ServerPlayer operator)
+                    Cue.glance(operator, e.getValue().vent(), Cue.Gauge.PROGRESS, done / (double) need);
             }
         }
     }

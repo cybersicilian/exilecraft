@@ -5,7 +5,7 @@
       "modid": "superbwarfare"
     }
   ],
-  "parent": "exile_frontier:above_the_sky/route_moon",
+  "parent": "exile_frontier:above_the_sky/route_moon_home",
   "display": {
     "icon": {
       "id": "superbwarfare:cemented_carbide_ingot"
@@ -30,11 +30,24 @@
         ],
         "any": false
       }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:above_the_sky/route_moon",
+          "exile_frontier:above_the_sky/route_moon_home"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
     [
       "c0"
+    ],
+    [
+      "after"
     ]
   ]
 }

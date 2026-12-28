@@ -49,6 +49,13 @@ public final class CampRules {
     public static final double HOT_FACTOR = 1.25;
     public static final double COLD_FACTOR = 0.75;
 
+    /** A dry finish can pause completely. Neither fire nor wind can compensate for wet air or direct rain. */
+    public static double dryingRate(Weather w, boolean requiresDryAir) {
+        if (requiresDryAir && ((w.skyOpen() && w.raining())
+                || RoomClimate.Wetness.of(w.humidity()) != RoomClimate.Wetness.DRY)) return 0;
+        return dryingRate(w);
+    }
+
     /** How fast a drying rack dries, as a multiple of the recipe's time (1.0: as written). */
     public static double dryingRate(Weather w) {
         double rate;

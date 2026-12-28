@@ -6,6 +6,7 @@ import com.cybersicilian.exile.rules.world.MineAir.Pocket;
 import com.cybersicilian.exile.rules.world.MineAir.Rules;
 import com.cybersicilian.exile_core.ExileCore;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.gametest.framework.GameTest;
@@ -15,6 +16,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -224,6 +226,67 @@ public final class DeepMineGameTest {
         h.assertTrue(roof != null, "the stone roof is found over the face");
         h.assertTrue(CaveIns.collapse(level, face, roof, MineAirData.INSTANCE.rules()) == 0, "a prop under the roof holds it");
         h.assertTrue(h.getBlockState(new BlockPos(3, 4, 3)).is(Blocks.STONE), "the roof over the face still stands");
+        h.succeed();
+    }
+
+    @GameTest(template = "room7")
+    public static void onlyUprightColumnsBridgeFloorAndRoof(GameTestHelper h) {
+        seal(h);
+        ServerLevel level = h.getLevel();
+        BlockPos face = h.absolutePos(FACE);
+        BlockPos roof = face.above(2);
+        BlockPos foot = new BlockPos(2, 2, 3);
+        BlockPos top = foot.above();
+        BlockState log = Blocks.OAK_LOG.defaultBlockState();
+        BlockState sideways = log.setValue(BlockStateProperties.AXIS, Direction.Axis.X);
+        BlockState air = Blocks.AIR.defaultBlockState();
+        int reach = MineAirData.INSTANCE.rules().propReach();
+
+        h.setBlock(top, log);
+        h.assertTrue(CaveIns.span(level, face, roof) == 5, "a dangling log cannot narrow the span");
+        h.assertTrue(!CaveIns.propped(level, face, roof, reach, null), "a hanging log has no footing");
+        h.assertTrue(!CaveIns.completesProp(level, h.absolutePos(top)), "a hanging log earns no discovery");
+        h.setBlock(foot, sideways);
+        h.assertTrue(!CaveIns.propped(level, face, roof, reach, null), "a sideways base is not a floor");
+        h.setBlock(foot, log);
+        h.setBlock(top, sideways);
+        h.assertTrue(!CaveIns.propped(level, face, roof, reach, null), "a sideways top cannot brace the roof");
+        h.setBlock(top, air);
+        h.assertTrue(!CaveIns.propped(level, face, roof, reach, null), "a short post misses the roof");
+
+        h.setBlock(foot.below().below(), Blocks.STONE.defaultBlockState());
+        h.setBlock(foot.below(), log);
+        h.setBlock(top, log);
+        h.setBlock(foot, air);
+        h.assertTrue(!CaveIns.propped(level, face, roof, reach, null), "a middle gap breaks the column");
+        h.setBlock(foot, sideways);
+        h.assertTrue(!CaveIns.propped(level, face, roof, reach, null), "the middle must be upright too");
+        h.setBlock(foot, log);
+        h.assertTrue(CaveIns.completesProp(level, h.absolutePos(foot)), "filling the gap earns discovery");
+        h.assertTrue(CaveIns.propped(level, face, roof, reach, null), "the repaired column holds");
+        h.setBlock(foot.below().below(), air);
+        h.assertTrue(!CaveIns.propped(level, face, roof, reach, null), "no floor under the bottom log");
+        h.succeed();
+    }
+
+    @GameTest(template = "room7")
+    public static void breakingAndReplacingAPropRechecksTheColumn(GameTestHelper h) {
+        seal(h);
+        ServerLevel level = h.getLevel();
+        BlockPos foot = FACE;
+        BlockPos face = h.absolutePos(foot);
+        BlockPos roof = face.above(2);
+        BlockState fence = Blocks.OAK_FENCE.defaultBlockState();
+        Rules rules = MineAirData.INSTANCE.rules();
+        h.setBlock(foot.above(), fence);
+        h.setBlock(foot, fence);
+        h.assertTrue(CaveIns.completesProp(level, face), "placing the bottom fence last earns discovery");
+        h.assertTrue(roof.equals(CaveIns.roofOver(level, face)), "the upper fence cannot hide the roof");
+        h.assertTrue(!CaveIns.propped(level, face, roof, rules.propReach(), face), "mined fence no longer counts");
+        h.assertTrue(!CaveIns.propped(level, face.below(), roof, rules.propReach(), face.below()), "mined floor no longer counts");
+        h.assertTrue(CaveIns.collapse(level, face, roof, rules) == 0, "the replacement counts at collapse time");
+        h.setBlock(foot, Blocks.AIR.defaultBlockState());
+        h.assertTrue(CaveIns.collapse(level, face.east(), roof.east(), rules) > 0, "a broken column cannot stop the fall");
         h.succeed();
     }
 

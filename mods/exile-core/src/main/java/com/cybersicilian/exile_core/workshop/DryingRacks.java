@@ -1,6 +1,11 @@
 package com.cybersicilian.exile_core.workshop;
 
 import com.cybersicilian.exile.rules.CampRules;
+import com.cybersicilian.exile.rules.IndoorClimate;
+import com.cybersicilian.exile.rules.RoomClimate;
+import com.cybersicilian.exile_core.house.RoomCards;
+import com.cybersicilian.exile_core.world.RoomClimates;
+import net.minecraft.world.item.Item;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Tell;
@@ -44,6 +49,9 @@ import net.neoforged.neoforge.items.IItemHandler;
  * ({@link #tell}). Server side.
  */
 public final class DryingRacks {
+    /** Stored on the rack, never on the product. */
+    public static final String FINISHING = "exile_leather_finish";
+
     /** Every drying rack, the textile room's {@value TextileRoom#RACK} kind. */
     public static final TagKey<Block> RACKS = TagKey.create(Registries.BLOCK,
             ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "workshop/" + TextileRoom.DOMAIN + "/" + TextileRoom.RACK));
@@ -58,10 +66,20 @@ public final class DryingRacks {
     /** Recipe times read from the recipes' own codec, kept weakly per recipe (a reload makes new ones). */
     private static final Map<Recipe<?>, Integer> TIMES = Collections.synchronizedMap(new WeakHashMap<>());
 
+    private static final TagKey<Item> TIMBER = TagKey.create(Registries.ITEM,
+            ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "dry_room_goods"));
+    private static final TagKey<Item> EXCLUDED = TagKey.create(Registries.ITEM,
+            ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "uncurable_timber"));
+
     private DryingRacks() {}
 
+    public static boolean curing(ItemStack stack) { return stack.is(TIMBER) && !stack.is(EXCLUDED); }
+
     /** A rack as it stands: what hangs, its dry time of the whole, whether it is waterlogged, and its rate now. */
-    public record Rack(BlockPos at, IItemHandler slot, ItemStack hung, int dried, int total, boolean wet, double rate) {
+    public record Rack(BlockPos at, IItemHandler slot, ItemStack hung, int dried, int total, boolean wet, double rate,
+                       boolean ready, CampRules.Weather weather) {
+        @Nullable public String pause() { return wet ? "wet" : rate != 0 ? null : curing(hung) ? "dry_room" : "dry_air"; }
+
         public boolean empty() { return hung.isEmpty(); }
 
         /** Ticks to go at the rate now, the rack's own clock. */
@@ -77,8 +95,23 @@ public final class DryingRacks {
      * How fast the rack at {@code pos} dries now, as a multiple of the recipe's time (1.0: as written). The weather
      * mixin adds exactly this to the rack's tick, so the board's figure and the rack's clock are one rule.
      */
-    public static double rate(Level level, BlockPos pos) {
-        return CampRules.dryingRate(CampWeather.at(level, pos, FIRE_DEPTH));
+    public static double rate(Level level, BlockPos pos, ItemStack stack) {
+        return conditions(level, pos, stack, false).rate();
+    }
+
+    private record Conditions(CampRules.Weather weather, double rate) {}
+
+    /** The actual rack and its dial must agree, including immediately after the player opens the roof. */
+    private static Conditions conditions(Level level, BlockPos pos, ItemStack stack, boolean ready) {
+        if (curing(stack) && level instanceof ServerLevel server) {
+            var room = RoomCards.enclosedAt(server, pos);
+            var air = RoomClimate.read(room == null ? RoomClimate.Effects.NONE : room.climate(),
+                    RoomClimates.outdoor(level, pos), RoomClimates.sunNow(level, pos));
+            var weather = CampWeather.at(level, pos, FIRE_DEPTH, air);
+            return new Conditions(weather, IndoorClimate.cureRate(weather, room != null));
+        }
+        var weather = CampWeather.at(level, pos, FIRE_DEPTH);
+        return new Conditions(weather, CampRules.dryingRate(weather, stack.is(Items.LEATHER) && !ready));
     }
 
     /** The rate as the board and the slip write it: "×1.5". */
@@ -96,13 +129,16 @@ public final class DryingRacks {
         if (slot == null || be == null || slot.getSlots() < 1) return null;
         CompoundTag tag = be.saveWithoutMetadata(level.registryAccess());
         boolean wet = state.hasProperty(BlockStateProperties.WATERLOGGED) && state.getValue(BlockStateProperties.WATERLOGGED);
-        return new Rack(pos.immutable(), slot, slot.getStackInSlot(0), tag.getInt("dry_time"), tag.getInt("total_dry_time"), wet,
-                rate(level, pos));
+        ItemStack hung = slot.getStackInSlot(0);
+        boolean ready = hung.is(Items.LEATHER) && !tag.getBoolean(FINISHING);
+        Conditions air = conditions(level, pos, hung, ready);
+        return new Rack(pos.immutable(), slot, hung, tag.getInt("dry_time"), tag.getInt("total_dry_time"), wet,
+                air.rate(), ready, air.weather());
     }
 
-    /** Whether what hangs on {@code r} is dry: something hangs that no drying recipe takes (the rack's product). */
+    /** Whether what hangs on {@code r} is dry: a finished hide or a product with no further recipe. */
     public static boolean done(ServerLevel level, Rack r) {
-        return !r.empty() && recipeFor(level, r.hung()).isEmpty();
+        return r.ready() || (!r.empty() && recipeFor(level, r.hung()).isEmpty());
     }
 
     /** Every drying recipe (none without Twilight Forest). */
@@ -140,10 +176,16 @@ public final class DryingRacks {
         Rack r = read(level, pos);
         if (r == null || r.empty()) return null;
         boolean dry = done(level, r);
-        Step next = dry ? new Step.Take(r.hung()) : new Step.Wait(r.ticksLeft());   // lights the card's step
+        Step next = dry ? new Step.Take(r.hung()) : r.pause() != null
+                ? new Step.Blocked(List.of(pos)) : new Step.Wait(r.ticksLeft());
         Tell.Reading reading = Tell.Reading.of(Tell.Dial.of(Cue.Gauge.PROGRESS, dry ? 1 : r.share(), r.hung()), next);
         if (dry) return reading;
+        Tell.Figure air = CampWeather.airFigure(r.weather());
+        if (r.pause() != null) {
+            return reading.with(new Tell.Figure(RATE_LINE, new ItemStack(r.wet() ? Items.BUCKET : com.cybersicilian.exile_core.food.campfire.CampfireRegistry.SALT_PAN_ITEM.get()),
+                    net.minecraft.network.chat.Component.translatable("exile_core.hub.why." + r.pause())), air);
+        }
         return reading.with(Tell.Figure.of(Tell.Figure.TIME, Items.CLOCK, Tell.Figure.time(r.ticksLeft())),
-                Tell.Figure.of(RATE_LINE, Items.SUNFLOWER, rateFigure(r.wet() ? 0 : r.rate())));
+                Tell.Figure.of(RATE_LINE, Items.SUNFLOWER, rateFigure(r.rate())), air);
     }
 }

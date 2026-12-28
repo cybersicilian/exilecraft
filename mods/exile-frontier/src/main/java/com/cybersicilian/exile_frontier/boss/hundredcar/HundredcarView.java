@@ -50,7 +50,12 @@ public final class HundredcarView {
         public int deepFrom;
         /** Cars whose lenses charge or fire, and whose hopper lids tip. */
         public BitSet lens = new BitSet(), lids = new BitSet();
-        private BitSet pins = new BitSet();
+        private BitSet pins = new BitSet(), worn = new BitSet(), frayed = new BitSet();
+
+        /** Lower collars on a raised pin. No damage estimate for a closed or hidden coupling. */
+        public int wear(int n) {
+            return !open(n) || !worn.get(n) ? 0 : frayed.get(n) ? 2 : 1;
+        }
 
         PieceView(int id, TrainPath path) {
             this.id = id;
@@ -78,6 +83,11 @@ public final class HundredcarView {
             return n < path.couplings() && TrainRules.amber(path.cars(), n);
         }
 
+        /** The furthest cut that leaves a rear too short to dig, if this pin is currently hittable. */
+        public boolean lastShortPin(int n) {
+            return open(n) && TrainRules.cut(path.cars(), n).rear() == TrainRules.AMBER;
+        }
+
         /** Whether the coupling behind car {@code n} stands open. */
         public boolean open(int n) {
             return n >= 0 && n < path.couplings() && n + 1 < deepFrom && pins.get(n)
@@ -100,14 +110,24 @@ public final class HundredcarView {
 
     // A car lid occupies bit 0..99. Older readers only ask about those car indices.
     // Mark an authoritative tick at 100, then send the open coupling indices at 101..199.
-    // At most 25 bytes in the same 64-byte field. Never guess a pin from the rounded client path.
+    // Two optional 99-bit bands follow. A fresh train stays at most 25 bytes, a worn one at most 50 of 64.
+    // Older readers ignore these bands. Neither damage nor exposure is guessed from the rounded path.
     private static final int PIN_START = TrainRules.WHOLE + 1;
+    private static final int WORN = PIN_START + TrainRules.WHOLE - 1;
+    private static final int FRAYED = WORN + TrainRules.WHOLE - 1;
 
     static byte[] indicators(BitSet lids, BitSet pins) {
+        return indicators(lids, pins, n -> 0);
+    }
+
+    static byte[] indicators(BitSet lids, BitSet pins, java.util.function.IntUnaryOperator wear) {
         BitSet result = lids.get(0, TrainRules.WHOLE);
         result.set(TrainRules.WHOLE);
         for (int n = pins.nextSetBit(0); n >= 0 && n < TrainRules.WHOLE - 1; n = pins.nextSetBit(n + 1)) {
             result.set(PIN_START + n);
+            int stage = wear.applyAsInt(n);
+            if (stage >= 1) result.set(WORN + n);
+            if (stage >= 2) result.set(FRAYED + n);
         }
         return result.toByteArray();
     }
@@ -185,11 +205,12 @@ public final class HundredcarView {
         Set<Integer> seen = new HashSet<>();
         TrainSet.Doing[] doings = TrainSet.Doing.values();
         for (PieceState s : msg.pieces) {
-            seen.add(s.id);
+            if (s.cars < 1 || s.cars > TrainRules.WHOLE
+                    || (s.points.length != 0 && s.points.length != 3 * (s.cars + 1))) continue;
             PieceView view = train.get(s.id);
             TrainPath.Point head = new TrainPath.Point(s.x, s.y, s.z);
             if (s.points.length >= 3) { // laid out whole
-                TrainPath path = new TrainPath(Math.max(1, s.cars));
+                TrainPath path = new TrainPath(s.cars);
                 for (int i = 0; i + 2 < s.points.length; i += 3) {
                     path.advance(new TrainPath.Point(s.x + s.points[i], s.y + s.points[i + 1], s.z + s.points[i + 2]));
                 }
@@ -201,6 +222,8 @@ public final class HundredcarView {
             } else {
                 view.path.advance(head);
             }
+            // If a cut arrived without its new layout, retire the old piece until a full relay arrives.
+            seen.add(s.id);
             TrainSet.Doing doing = doings[Math.floorMod(s.doing, doings.length)];
             view.age = doing == view.doing ? view.age + 1 : 0;
             view.doing = doing;
@@ -210,8 +233,12 @@ public final class HundredcarView {
             BitSet marks = BitSet.valueOf(s.lids);
             int cars = Math.min(view.cars(), TrainRules.WHOLE);
             view.lids = marks.get(0, cars);
-            view.pins = marks.get(TrainRules.WHOLE)
-                    ? marks.get(PIN_START, PIN_START + Math.max(0, cars - 1)) : new BitSet();
+            int joints = cars - 1;
+            view.pins = marks.get(TrainRules.WHOLE) ? marks.get(PIN_START, PIN_START + joints) : new BitSet();
+            view.worn = marks.get(WORN, WORN + joints);
+            view.worn.and(view.pins);
+            view.frayed = marks.get(FRAYED, FRAYED + joints);
+            view.frayed.and(view.worn);
         }
         train.keySet().retainAll(seen);
     }

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    { "item": "tide:depth_meter" },
+    { "item": "tide:fishing_line" },
+    { "tag": "c:ropes" },
+    { "tag": "c:ingots/iron" }
+  ],
+  "result": { "id": "exile_wilderness:deep_line", "count": 1 }
+}

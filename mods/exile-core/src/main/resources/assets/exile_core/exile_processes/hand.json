@@ -179,10 +179,14 @@
       "kit": "kitchen",
       "in": [
         "exile_core:raw_hide",
-        "exile_tinkers:bark_strip"
+        "exile_tinkers:bark_strip",
+        "minecraft:rotten_flesh",
+        "exile_core:rock_salt"
       ],
       "out": [
-        "minecraft:leather"
+        "minecraft:leather",
+        "exile_core:dry_leather",
+        "twilightforest:monster_jerky"
       ],
       "feeds": [
         "textile"
@@ -196,6 +200,7 @@
       ],
       "tests": [
         "PeltGameTest",
+        "DryingRackClimateGameTest",
         "TextileRoomGameTest"
       ],
       "hub": "textile",
@@ -427,7 +432,8 @@
         "#minecraft:logs"
       ],
       "out": [
-        "minecraft:oak_planks"
+        "minecraft:oak_planks",
+        "exile_core:cured_planks"
       ],
       "feeds": [
         "stump",
@@ -444,7 +450,9 @@
         "minecraft:oak_planks"
       ],
       "tests": [
-        "LumberGameTest"
+        "LumberGameTest",
+        "DryingRackClimateGameTest",
+        "SaunaGameTest"
       ],
       "hub": "none",
       "standalone": "A hand rung of its ladder (docs/progression/processing-ladders.md): the hands on it are the work, and the yard or mill after it does the same in bulk."

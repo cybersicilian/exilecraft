@@ -2,8 +2,38 @@
 
 Ian, 2026-12-10: "We need a long list of rooms to flesh out room options." Towns are freeform; the rules name each
 room from what stands in it ([houses.md](houses.md)). This is the list: 32 rooms the rules already weighed in code and
-57 more written as data in `mods/exile-commons/src/main/resources/data/exile_commons/exile/room_types.json`, read by
+60 more written as data in `mods/exile-commons/src/main/resources/data/exile_commons/exile/room_types.json`, read by
 `room/RoomCatalog` and scored by `RoomTypeRules` beside the rest.
+
+## Drying rooms
+
+Hang plain rotten flesh for monster jerky (5 minutes). Rub it with salt on the stump first to cure it into
+leather (10 minutes). A barked hide still gives leather in 8 minutes. Take the leather and hang it again for
+Dry Leather (4 minutes). Those are base times. Wind, sun, smoke and warmth speed the rack.
+
+The last stage needs **below 30% humidity**, outside or in a room. Direct rain and waterlogging stop it too.
+Progress resumes when the air dries. Sneak and look at a pan or working rack to check the air and the rate.
+
+Keep ordinary leather for bellows, gloves and dyeing. Dry it when you need a piece to hold its shape.
+
+| Use | What Dry Leather does |
+|---|---|
+| Travelers’ armor and shield | Use it in the leather slots to gain Reinforced. The piece has a chance to avoid durability loss. Ordinary leather still works for the basic lining. |
+| Tool parts | Cut bindings, bowstrings, maille and laces from it. Laces keep Rugged and gain Reinforced. |
+| Backpacks | Sew two panels at the loom with two string, two iron ingots and a Tuned Core. Each upgrade base takes one more panel. |
+| Riding and accessories | Use three for a saddle, two each for the Tackle Belt, Casting Glove and Powder Harness, or one for the Flank Bracer. |
+| Everyday goods | Either grade works for belts and shoes. Cut one Dry Leather on the stump for two lengths of cordage. |
+
+| To adjust a closed room | What to do |
+|---|---|
+| Drier | Use the salt you scrape from a salt pan on a dry pan. Add up to six portions. Use an empty hand to get them back. |
+| More humid | Fill a pan with a water bucket. Water covers the salt until it evaporates. Keep the pan away from standing water if you want it to stay dry. |
+| Warmer | Put a pan over a lit campfire. Extinguish the fire to stop heating. |
+| Cooler | Put a pan over a snow or ice block. Remove the cold block to stop cooling. |
+
+In a room of up to 64 open blocks each portion of salt subtracts 10 humidity points. A full water pan adds 30.
+A pan spreads one extra heat or cold source from its support, even when empty. Larger rooms need more pans.
+For example, in a 4 × 4 × 3 loft at 45% humidity, two portions of salt bring the air to 25%.
 
 ## How a data room is judged
 
@@ -24,6 +54,98 @@ room from what stands in it ([houses.md](houses.md)). This is the list: 32 rooms
 Fixtures with no block entity of their own (arrow racks, note blocks, Exile Core's kilns,
 mills, moulds and baskets, Legends' notice board, toll post and disco ball) were added to `#exile_core:work_blocks`, so
 the room scan sees them.
+
+## Curing timber
+
+Hang an untreated log, wood block, plank, stair or slab on a drying rack **inside a closed room
+below 30% humidity**. A roof alone is not enough. A dry pan with salt helps. Check the rack
+while sneaking. Opening the room, waterlogging the rack or losing the dry band pauses the cure.
+
+| Hang one | Base time | Take one |
+| --- | --- | --- |
+| Log or wood | 10 minutes | Cured log |
+| Planks | 5 minutes | Cured planks |
+| Wooden stairs | 5 minutes | Cured stairs |
+| Wooden slab | 2½ minutes | Cured slab |
+
+The rack's usual heat and airflow modifiers still apply. Saw a cured log for cured planks.
+Shape the planks into stairs, slabs, fences, gates, doors or trapdoors. Curing produces a common
+dark wood across species. The material stays resistant after mining and rebuilding. Soap strips
+surface finishes only. An already rotten board needs a seal or replacement.
+
+## Parched rooms
+
+The room panel warns with flint and steel **below 15% humidity**. To keep curing wood without
+the fire penalty, stay at 15% to just below 30%. Scrape salt out of a pan, add water or reduce heat.
+
+Only surfaces exposed to the closed room change. Each loaded minute in parched air counts once,
+even along a shared wall. Drying pauses outside that band. Waterlogged blocks and containers are safe.
+
+| Exposed material | Result | Parched minutes |
+| --- | --- | --- |
+| Mud | Dirt | 3–5 |
+| Muddy mangrove roots | Mangrove roots | 3–5 |
+| Wet sponge | Sponge | 10–20 |
+| Mossy masonry with a known plain form | One step less moss, same shape | 12–24 |
+
+After three consecutive parched samples, existing fires burn through exposed wood, bales, wool,
+leaves and other [dry fuels](../mods/exile-core/src/main/resources/data/exile_core/tags/block/room/dry_fuels.json)
+more readily and spread faster around them. Each positive fire rating doubles, with at most 30 points
+added. Moisture protection, including curing or sealing timber, does not prevent fire. Fireproof
+materials keep their immunity. Dry air never starts a fire. The extra risk expires 75 seconds after
+the last parched sample or when the chunk unloads. Replacing a block resets its exposure.
+
+## Saunas
+
+Build a closed room. Face a wooden stair into it as a bench, then put a salt pan directly over
+a campfire. Light the fire. A magma block also works. The room panel shows **Sauna** and the
+current treatment. Keep the room hot (26 °C or more). A second stove can help in cold climates.
+
+| Treatment | How to get it | What happens |
+| --- | --- | --- |
+| Heat | Hot stove, no steam | Stay for 30 seconds to wash off grime. |
+| Steam | Water in a heated pan and room humidity above 65% | Stay for 15 seconds to wash off grime and soiling. |
+
+Both treatments thaw a chilled player. Stay in the same room and mode for the full time.
+Water evaporates. Refill the pan for another steam bath, or let it dry to expose the salt again.
+Steam also ages untreated wood, so cure the benches or seal them before filling the pan.
+A town sauna counts as a bathroom and gives the town one community point.
+
+## Damp cellars
+
+Put water or filled cauldrons in a closed cellar and check the room panel for **Damp** (above 65%).
+Remove water or light a heat source to bring it down. Dry air pauses damage. Each minute of damp
+counts once per exposed block, even on a shared wall. Floors, walls, ceilings and freestanding blocks
+all count. The next layer behind them stays dry.
+
+| Exposed material | Result | Damp minutes |
+| --- | --- | --- |
+| Dirt, coarse dirt or rooted dirt | Mud | 3–5 |
+| Gravel | Clay | 5–8 |
+| Untreated logs, wood, planks, stairs, slabs, fences, wooden gates or trapdoors | Matching shape in rotten wood | 20–40 |
+| Rotten timber | Crumbles away | 10–20 more |
+| Hay or straw bale | Organic compost | 8–16 |
+| Masonry with a mossy form | Matching mossy masonry | 12–24 |
+| Bare copper | Next oxidation stage | 15–30 per stage |
+| Rustable iron | Next rust stage | 20–40 per stage |
+| Thatch | Weathered, then aged thatch | 15–30 per stage |
+
+Wax copper or iron before placing it in the steam. Dormant or missing mod variants are skipped.
+The room leaves block entities, waterlogged pieces and two-block doors alone. Normal outdoor
+weathering still applies.
+
+Use honeycomb on one block or use a bucket of pressed plant oil on a face to coat up to nine
+timbers in a 3×3 square. You get the bucket back. A clear coat protects wood even after repainting.
+It arrests existing rot without restoring the original wood. Soap removes the finish. Rebuilt blocks
+need a new coat. Treated wood and crimson and warped boards already resist damp.
+
+For a mushroom bed, lay a strip of podzol and plant a red or brown mushroom. Leave a neighbouring
+square empty. Each damp minute can grow one more cap in the same room. Keep a parent when harvesting.
+Normal planting and light rules still apply. Dirt and rotten beds can change under the crop.
+
+The clock runs on the server for rooms discovered by a room or house scan while the area is ticking.
+Visits and house scans rediscover rooms after unloading. No offline time accrues. The times above
+are earliest scheduled changes, with a cap of eight block changes per room per minute.
 
 ## The rooms already weighed in code
 
@@ -82,6 +204,7 @@ the sign point itself, a block or more up, and floated.
 
 | Room | Act | Counts as | Needs (all of) | Ruled out by | Opens for townsfolk |
 | --- | --- | --- | --- | --- | --- |
+| Sauna | 0 | Bathroom | a seat, a salt pan over a heat source | | **Take A Sauna** (Town) gives one community point |
 | Armoury | 3 | Guardhouse | a munitions rack or ammo crate | bed | **Arm The Watch** (Watch, Gunsmith): the watch carries guns |
 | Barracks | 1 | Guardhouse | three beds; a weapon rack, armour stand or munitions rack | basin, flask shelf, iron bars | **Muster** (Watch): more guards stand the watch |
 | Schoolhouse | 2 |  | three desks | bed, bar, a scribe's table | **Teach Letters** (Scribe): new hands arrive able to take a skilled trade |

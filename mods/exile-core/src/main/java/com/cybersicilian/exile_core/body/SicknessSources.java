@@ -1,5 +1,9 @@
 package com.cybersicilian.exile_core.body;
 
+import com.cybersicilian.exile_core.cue.Cue;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.item.Items;
 import com.cybersicilian.exile.rules.body.BodyPart;
 import com.cybersicilian.exile.rules.body.HitLocator;
 import com.cybersicilian.exile.rules.body.Sickness;
@@ -127,10 +131,15 @@ public final class SicknessSources {
         }
         // Repeat sparingly, without persistent player state: reconnects and dimension crossings need no migration.
         if (player.tickCount % 200 == 10) {
-            String warning = hullWarning == 2 ? "Hull depth rating exceeded: ascend to " + hullRating + " blocks or shallower."
-                    : hullWarning == 1 ? "Hull approaching its " + hullRating + "-block depth rating."
-                    : fathomPressure ? "Pressure squeezes your breath. Ascend or find air; light eases the strain." : null;
-            if (warning != null) player.displayClientMessage(net.minecraft.network.chat.Component.literal(warning), true);
+            if (hullWarning > 0) {
+                int depth = player.serverLevel().getSeaLevel() - player.blockPosition().getY();
+                Cue.glance(player, Cue.hands(player), Cue.Gauge.WEAR, depth / (double) Math.max(1, hullRating),
+                        new ItemStack(Items.OAK_BOAT));
+                player.playNotifySound(SoundEvents.SHIELD_BLOCK, SoundSource.PLAYERS, 0.7F, hullWarning == 2 ? 0.5F : 1.2F);
+            } else if (fathomPressure) {
+                Cue.glance(player, Cue.hands(player), Cue.Gauge.LIFE,
+                        player.getAirSupply() / (double) Math.max(1, player.getMaxAirSupply()), new ItemStack(Items.TURTLE_HELMET));
+            }
         }
         for (Source s : ExposureTable.INSTANCE.sources(Trigger.CARRIED)) {
             double n = carried(player, s);

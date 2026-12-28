@@ -2,13 +2,13 @@
   "neoforge:conditions": [
     {
       "type": "neoforge:mod_loaded",
-      "modid": "megacells"
+      "modid": "ae2"
     }
   ],
-  "parent": "exile_frontier:ender_dragon/route_network",
+  "parent": "exile_frontier:ender_dragon/route_bus",
   "display": {
     "icon": {
-      "id": "megacells:bulk_item_cell"
+      "id": "ae2:item_storage_cell_4k"
     },
     "title": {
       "translate": "exile_frontier.adv.ender_dragon.route_bulk"
@@ -30,11 +30,24 @@
         ],
         "any": false
       }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:ender_dragon/route_network",
+          "exile_frontier:ender_dragon/route_bus"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
     [
       "c0"
+    ],
+    [
+      "after"
     ]
   ]
 }

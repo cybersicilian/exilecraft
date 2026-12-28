@@ -706,6 +706,11 @@ def great_cauldron(p: Pattern) -> Look:
     return k
 
 
+def heartblood_circle(p: Pattern) -> Look:
+    from heartblood import sculpt
+    return sculpt(p, Look(p, "hearth"))
+
+
 def observatory(p: Pattern) -> Look:
     k = Look(p, "foundry")
     cubes(k, "P", "cast_iron_panel", up="chequer_plate")
@@ -966,6 +971,7 @@ MACHINES = {
     "biogas_digester": (biogas_digester, None), "field_gantry_": (field_gantry, None), "reclaimer": (reclaimer, None),
     "evaporation_tower_": (evaporation_tower, None), "latex_works": (latex_works, None), "teleporter_pad": (teleporter_pad, None),
     "power_loom": (power_loom, None), "great_cauldron": (great_cauldron, None), "observatory": (observatory, None),
+    "heartblood_circle": (heartblood_circle, None),
     "dissolving_plant": (dissolving_plant, None), "gas_wash_plant": (gas_wash_plant, None), "fusion_reactor": (fusion_reactor, None),
     "daylight_breeder": (daylight_breeder, None), "cloning_vat": (cloning_vat, None), "deep_bore": (deep_bore, None),
     "grand_assembly": (grand_assembly, None), "sintering_furnace": (sintering_furnace, None), "spring_house": (spring_house, 1),

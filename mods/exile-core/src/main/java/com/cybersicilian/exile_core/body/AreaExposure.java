@@ -103,7 +103,7 @@ public final class AreaExposure {
         Entity vehicle = player.getVehicle();
         int depth = level.getSeaLevel() - feet.getY();
         if (w.sealedVehicles() != null && vehicle != null && vehicle.getType().is(w.sealedVehicles())
-                && (!w.pressureCurve() || Pressure.sealed(depth, w.hullRating(), false))) return 0;
+                && (!w.pressureCurve() || Pressure.sealed(depth, w.hullRating(), FathomHull.leaking(vehicle)))) return 0;
         Area.Here here = here(level, feet, BlockPos.containing(player.getEyePosition()), w.area());
         int n = w.area().bands(here);
         if (n > 0 && w.pressureCurve()) n = Pressure.bands(depth);

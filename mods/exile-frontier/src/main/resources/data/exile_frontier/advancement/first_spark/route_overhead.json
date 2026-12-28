@@ -5,7 +5,7 @@
       "modid": "immersiveengineering"
     }
   ],
-  "parent": "exile_frontier:first_spark/route_wires",
+  "parent": "exile_frontier:first_spark/root",
   "display": {
     "icon": {
       "id": "immersiveengineering:wirecoil_copper"
@@ -35,7 +35,17 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
+          "exile_frontier:first_spark/route_magnet",
           "exile_frontier:shards_and_steam/route_steam"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:first_spark/route_wires": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:first_spark/route_wires"
         ],
         "any": false
       }
@@ -47,6 +57,9 @@
     ],
     [
       "after"
+    ],
+    [
+      "after:exile_frontier:first_spark/route_wires"
     ]
   ]
 }
