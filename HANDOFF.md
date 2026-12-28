@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 22:12 MST, by codex-mcp-client: Nightly .8 #3709. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 22:19 MST, by codex-mcp-client: Verified two .7 Compact connections (#3709). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -105,7 +105,7 @@ Further work and its latest recorded status are in the [2026-12-20 status archiv
 Additional current work is recorded in [the current state archive](docs/handoff/current-state-archive.md).
 Additional [earlier Nightly features and test results, mobs and Dynamic Trees](docs/handoff/current-state-2026-12-27-overflow.md).
 
-**2026-12-27 · [Nightly .7](http://exo/#/card/c-39a7a8) · [#3726](https://github.com/cybersicilian/exilecraft/issues/3726)** · [Published](https://github.com/cybersicilian/exilecraft/issues/3726#issuecomment-8138839250) 7001070e1, client 5724fe596b2b and server bc3d113da9fa. Both profiles reached title. Host fetched the exact archive and reopened 21:22 MST (767, 0/8). Status omits hash. .6 retained. Launcher 106 activated .7 on Mac, 14,054 hashes verified. Compact 4 GiB, 444 active JARs, DH parked. h-36c793 coordinates two visits (#3709).
+**2026-12-27 · [Nightly .7](http://exo/#/card/c-39a7a8) · [#3726](https://github.com/cybersicilian/exilecraft/issues/3726)** · [Published](https://github.com/cybersicilian/exilecraft/issues/3726#issuecomment-8138839250) 7001070e1, client 5724fe596b2b and server bc3d113da9fa. Both profiles reached title. Host fetched the exact archive and reopened 21:22 MST (767, 0/8). Status omits hash. .6 retained. Launcher 106 activated .7 on Mac, 14,054 hashes verified. Compact 4 GiB, 444 active JARs, DH parked. [#3709](https://github.com/cybersicilian/exilecraft/issues/3709) · Same process joined in 21.2 s and rejoined in 19.8 s. Death at 51 s, rejoin on death screen. No respawn or playability pass.
 
 **2026-12-27 · Nightly .6:** [Release record](docs/handoff/current-state-2026-12-27-overflow.md#nightly-6-release-record).
 
@@ -366,11 +366,11 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-27 22:19 MST** · codex-mcp-client · `h-36c793` — Verified two .7 Compact connections (#3709). **Next:** Measure safe, focused play.
 - **2026-12-27 22:12 MST** · codex-mcp-client · `h-14a34c` — Nightly .8 #3709. **Next:** In the next requested combined build verify GeckoLib hooks, reload twice, inspect particles and Ichor, compare both profiles to .7 and run the 8 GB Windows checks under #3709.
 - **2026-12-27 22:04 MST** · codex-mcp-client · `h-b32e1e` — Shared .8 Punchy and tint optimizations. **Next:** Check both clients, custom packs and NeoVitae residency.
 - **2026-12-27 21:53 MST** · codex-mcp-client · `h-1a447c` — Published and installed Nightly .7 via 106. **Next:** h-36c793 and h-9bbaf1 own both live visits under #3709. **Issues:** opened #3726, #3744, #3746; closed #3726.
 - **2026-12-27 21:52 MST** · codex-mcp-client · `h-a87bba` — Prioritized Nightly .8 memory for Standard and Compact (#3709). **Next:** At next requested build include exile-earlywindow and exile-core together.
-- **2026-12-27 21:36 MST** · codex-mcp-client · `h-5f835a` — #3709 byte-array attribution and bounded archive priority e0e5f0f9fd. **Next:** Rebuild earlywindow for a future client.
 <!-- /composite:deltas -->
 
 Earlier 27 December entries are in [the dated archive](docs/handoff/deltas-2026-12-27.md). Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
