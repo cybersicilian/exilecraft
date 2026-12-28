@@ -1,6 +1,5 @@
 package com.cybersicilian.exile_legends.realm;
 
-import com.cybersicilian.exile.rules.realm.calc.Arms;
 import com.cybersicilian.exile.rules.realm.calc.Index;
 import com.cybersicilian.exile.rules.realm.world.Land;
 import com.cybersicilian.exile_legends.ExileLegends;
@@ -136,13 +135,7 @@ final class AtlasBorders extends SavedData {
         return result;
     }
 
-    // The survey appends a private lattice key to disambiguate repeated land names.
-    private static String title(String name) {
-        int suffix = name.indexOf(" (");
-        return suffix < 0 ? name : name.substring(0, suffix);
-    }
-
-    private CompoundTag describe(String region) {
+    private CompoundTag describe(String region, AtlasRealms realms) {
         CompoundTag area = new CompoundTag();
         Land land = lands.get(region);
         if (land == null) {
@@ -150,21 +143,15 @@ final class AtlasBorders extends SavedData {
             area.putString("discovery", "region:" + region);
             return area;
         }
-        area.putString("region", title(land.name()));
+        area.putString("region", AtlasRealms.title(land.name()));
         Index ix = lastIndex;
-        ix.barony(land.id()).map(ix::top).ifPresent(holding -> ix.houseOf(holding).ifPresent(id -> {
-            var house = ix.house(id);
-            if (house == null) return;
-            Arms arms = Arms.of(house.bannerSeed());
-            area.putString("realm", title(names.holding(holding)));
-            area.putString("house", house.player() ? "Player house" : names.house(id));
-            area.putInt("arms", arms.field() | (arms.charge() << 4) | (arms.division().ordinal() << 8));
-        }));
+        ix.barony(land.id()).map(ix::top).ifPresent(holding -> realms.describe(area, holding));
         return area;
     }
 
     @Override
     public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
+        AtlasRealms realms = new AtlasRealms(lastIndex, names);
         ListTag tiles = new ListTag();
         ListTag areas = new ListTag();
         Map<String, Integer> ids = new HashMap<>();
@@ -178,7 +165,7 @@ final class AtlasBorders extends SavedData {
             int i = 0;
             for (var run : sample.runs()) {
                 int id = ids.computeIfAbsent(run.region(), region -> {
-                    areas.add(describe(region));
+                    areas.add(describe(region, realms));
                     return areas.size() - 1;
                 });
                 runs[i++] = (id << 8) | run.start();
@@ -186,6 +173,7 @@ final class AtlasBorders extends SavedData {
             tile.putIntArray("runs", runs);
             tiles.add(tile);
         });
+        tag.put("profiles", realms.profiles);
         tag.put("areas", areas);
         tag.put("tiles", tiles);
         return tag;

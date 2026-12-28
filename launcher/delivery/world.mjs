@@ -36,14 +36,40 @@ function validBorders(map,visible){
   });
 }
 
+function validProfile(p){
+  const age=Object.hasOwn(p,"age")?["age"]:[];
+  const amount=n=>integer(n,0,10000000);
+  return row(p,["ruler","regions","legitimacy","members","founded","wars","vassals",...age])&&
+    name(p.ruler)&&(!age.length||(p.ruler!=="Player ruler"&&amount(p.age)))&&
+    integer(p.regions,1,10000000)&&integer(p.legitimacy,0,100)&&amount(p.members)&&date(p.founded)&&
+    list(p.vassals,256,v=>row(v,["title","ruler","house"])&&name(v.title)&&name(v.ruler)&&name(v.house))&&
+    list(p.wars,256,w=>{
+      const goal=Object.hasOwn(w,"goal")?["goal"]:[];
+      return row(w,["attacker","defender","cause","role","score","seasons",...goal])&&
+        name(w.attacker)&&name(w.defender)&&(!goal.length||name(w.goal))&&
+        ["CLAIM","CONTEST","REVOLT","CONQUEST","HOSTILITY"].includes(w.cause)&&
+        ["Attack","Defence","Attack ally","Defence ally"].includes(w.role)&&
+        integer(w.score,-100,100)&&amount(w.seasons);
+    });
+}
+
 function validTerritory({territory:t,tiles}){
-  if(!row(t,["areas","tiles"])||!list(t.areas,1024,area=>{
-    if(!Array.isArray(area)||area.length!==4||!name(area[0])) return false;
+  if(!t)return false;
+  const extra=Object.hasOwn(t,"profiles")?["profiles"]:[];
+  const referenced=new Set();
+  if(extra.length&&!list(t.profiles,1024,p=>p&&validProfile(p)))return false;
+  if(!row(t,["areas","tiles",...extra])||!list(t.areas,1024,area=>{
+    if(!Array.isArray(area)||!name(area[0])) return false;
+    if(area.length===5){
+      if(!extra.length||area[3]===null||!integer(area[4],0,t.profiles.length-1))return false;
+      referenced.add(area[4]);
+    }else if(area.length!==4)return false;
     const [,realm,house,arms]=area;
     if(arms===null) return (realm===null||realm==="Unclaimed")&&house===null;
     return name(realm)&&name(house)&&integer(arms,0,1535)&&
       [0,4].includes(arms&15)!==[0,4].includes((arms>>4)&15);
   })) return false;
+  if(extra.length&&referenced.size!==t.profiles.length)return false;
   const seen=new Set(),used=new Set();
   let budget=32768;
   return list(t.tiles,4096,line=>{

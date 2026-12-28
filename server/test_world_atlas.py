@@ -228,6 +228,28 @@ class AtlasTest(unittest.TestCase):
         self.assertEqual(atlas.area_label(dict(region='Salt',realm='Vale',house='<script>',arms=14),{}),
                          ('Salt',None,None,None))
 
+    def test_visible_titles_share_filtered_profiles(self):
+        vassal=dict(title='Steading of Salt',ruler='Tarn',house='House Birch',x=15)
+        war=dict(attacker='House Birch',defender='House Reed',role='Attack ally',cause='CLAIM',
+                 goal='Steading of Fen',score=-30,seasons=4,levy=124)
+        profile=dict(ruler='Rana II',age=42,regions=3,legitimacy=95,members=4,founded=-5,
+                     vassals=[vassal],wars=[war],uuid='private')
+        area=dict(region='West',realm='March of Salt',house='House Flint',arms=14,profile=1)
+        survey=dict(tiles=[dict(x=0,z=0,runs=[0,257,514])],
+                    areas=[area,area|dict(region='East'),area|dict(region='Fog',profile=0)],
+                    profiles=[profile|dict(ruler='Hidden'),profile])
+        report=dict(tiles=[[0,0,1,'FF'+'.'*254]],limited=False)
+        atlas.borders(report,survey)
+        t=report['territory']
+        self.assertEqual([a[4] for a in t['areas']],[0,0])
+        self.assertEqual(len(t['profiles']),1)
+        self.assertEqual(t['profiles'][0]['wars'][0]['score'],-30)
+        self.assertEqual(t['profiles'][0]['vassals'][0]['ruler'],'Tarn')
+        for key in ('Hidden','Fog','uuid','levy','"x"'):
+            self.assertNotIn(key,json.dumps(t))
+        self.assertIsNone(atlas.realm_profile(profile|dict(wars=[war|dict(score=150)])))
+        self.assertNotIn('age',atlas.realm_profile(profile|dict(ruler='Player ruler')))
+
     def test_territory_requires_ordered_survey_and_discovered_name(self):
         for runs in ([],[1],[0,0],[0,20,19],[256],[0,-1],['bad'],[0]):
             report=dict(tiles=[[0,0,1,'F'*256]],limited=False)

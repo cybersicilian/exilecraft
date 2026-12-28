@@ -1,4 +1,4 @@
-import {territoryStyle,territoryMarkup,territoryClient} from "./territory.mjs";
+import {realmMarkup,territoryStyle,territoryMarkup,territoryClient} from "./territory.mjs";
 // The browser receives sparse, already masked tiles. '.' never paints a pixel.
 // Sky to centre, then the parallel 1:1 world. Scales follow rings/dimensions.json.
 export const surface="minecraft:overworld";
@@ -113,7 +113,7 @@ export function atlas(s,directory){
       </div>
       ${limited?'<p class="caption">Some terrain or marks exceed the map limit.</p>':""}
       </div>
-      <div class="directory">${directory}</div>
+      ${realmMarkup}<div class="directory">${directory}</div>
     </explorer-map>
   </section>`;
 }
@@ -315,7 +315,7 @@ class ExplorerMap extends HTMLElement{
       state.layer=picker.value=id;
       const opt=picker.selectedOptions[0],index=stack.indexOf(opt);
       up.disabled=index<=0;down.disabled=index<0||index===stack.length-1;
-      view.setAttribute('aria-label',opt.dataset.name+'. Arrow keys pan, plus and minus zoom, Home fits the map.'+(id===surface&&areas.available?' Hover or tap to inspect territory. Enter inspects the centre.':''));
+      view.setAttribute('aria-label',opt.dataset.name+'. Arrow keys pan, plus and minus zoom, Home fits the map.'+(id===surface&&areas.available?' Click or tap for realm details. Enter opens the centre.':''));
       for(const p of destinations) p.pin.hidden=true;
       tiles=(maps[id]||[]).map(decode);
       boxes=tiles.map(t=>t.box);
@@ -526,7 +526,7 @@ class ExplorerMap extends HTMLElement{
     }
     let origin,dragged,touch;
     view.addEventListener('click',e=>{
-      if(!dragged&&!e.target.closest('button'))areas.show(...point(e));
+      if(!dragged&&!e.target.closest('button'))areas.open(...point(e));
       if(dragged&&e.detail&&e.target.closest('.map-pin')){e.stopPropagation();e.preventDefault()}
     },true);
     view.onpointerdown=e=>{
@@ -562,6 +562,7 @@ class ExplorerMap extends HTMLElement{
       if(!e.target.closest('button'))zoom(2,...point(e));
     };
     this.onkeydown=e=>{
+      if(e.key==='Escape'&&areas.close())return;
       if(e.key==='Escape'&&!q('.territory').hidden){areas.hide();return}
       if(e.key==='Escape'&&chosen?.local){select(null);view.focus();draw();return}
       if(e.key==='Escape'&&state.wide){toggle(false);q('[data-cmd=expand]').focus();return}
@@ -569,7 +570,7 @@ class ExplorerMap extends HTMLElement{
       const dirs={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
       const d=dirs[e.key];
       if(d){state.auto=false;state.x+=d[0]*60/state.scale;state.z+=d[1]*60/state.scale;draw()}
-      else if(e.key==='Enter')areas.show(W/2,H/2);
+      else if(e.key==='Enter')areas.open(W/2,H/2);
       else if(e.key==='Home')home();
       else if(e.key==='+'||e.key==='=')zoom(1.6);
       else if(e.key==='-')zoom(1/1.6);

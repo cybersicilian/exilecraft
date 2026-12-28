@@ -101,6 +101,22 @@ def check(path):
                         dict(tiles=[[0,257]]),dict(tiles=[[0,512]]),dict(tiles=[[0,256,3,258]]),
                         dict(tiles=[[0,256],[0,256]]),dict(tiles=[[2,256]])]:
             assert send(both|dict(territory=territory|invalid))==400
+        vassal=dict(title='Steading of Salt',ruler='Tarn',house='House Birch')
+        war=dict(attacker='House Birch',defender='House Reed',role='Attack ally',cause='CLAIM',
+                 goal='Steading of Fen',score=-30,seasons=4)
+        profile=dict(ruler='Rana II',age=42,regions=3,legitimacy=95,members=4,founded=-5,
+                     vassals=[vassal],wars=[war])
+        details=territory|dict(areas=[areas[0]+[0]],profiles=[profile])
+        assert send(both|dict(territory=details))==204
+        assert anon.get(snapshot).json()['atlas']['territory']==details
+        assert 'Close realm details' in anon.get(site+'/world').text
+        for invalid in [dict(profiles=[]),dict(profiles=[profile,profile]),dict(areas=[areas[0]+[1]]),
+                        dict(areas=[['Fen','Unclaimed',None,None,0]])]:
+            assert send(both|dict(territory=details|invalid))==400
+        for bad in [dict(uuid='private'),dict(ruler='<script>'),dict(legitimacy=101),dict(age=-1),
+                    dict(vassals=[vassal|dict(x=12)]),dict(wars=[war|dict(score=-101)]),
+                    dict(wars=[war|dict(role='Secret')]),dict(wars=[war|dict(goal='<html>')])]:
+            assert send(both|dict(territory=details|dict(profiles=[profile|bad])))==400
         lines=[[1,[512,1,272]]]
         assert send(both|dict(borders=lines))==204
         assert anon.get(snapshot).json()['atlas']['borders']==lines

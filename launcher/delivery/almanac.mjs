@@ -155,10 +155,14 @@ export const live=`(function client(){
       const old=q("#order")?.title==="Oldest first";
       const positions=Array.from(document.querySelectorAll(".scroll"),el=>el.scrollTop);
       const camera=q("explorer-map")?.camera?.();
-      const inMap=focus.closest(".viewport");
+      const inMap=focus.closest(".viewport"),inRealm=focus.closest(".realm-info");
       q("main").replaceWith(next);
       q("explorer-map")?.restore?.(camera);
       if(inMap) q(".viewport")?.focus({preventScroll:true});
+      if(inRealm)requestAnimationFrame(()=>{
+        const target=q(".realm-info:not([hidden]) "+(focus.matches("button")?"button":".realm-body"));
+        (target||q(".viewport"))?.focus({preventScroll:true});
+      });
       if(!q("#finds input")) return;
       q("#finds input").value=term;
       if(y) q("#history select").value=y;

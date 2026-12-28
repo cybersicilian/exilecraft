@@ -385,10 +385,71 @@ def area_label(record, places):
     return (region,realm,house,arms)
 
 
+def realm_profile(raw):
+    """Allowlist public facts. Scores are signed from the attacking side."""
+    def number(record,key,low=0,high=10000000):
+        n=record[key]
+        if type(n) is not int or not low<=n<=high: raise ValueError(key)
+        return n
+
+    def names(record,*keys):
+        fields={key:label(record.get(key)) for key in keys}
+        if not all(fields.values()): raise ValueError('missing title')
+        return fields
+
+    try:
+        profile=names(raw,'ruler')
+        if 'age' in raw and profile['ruler']!='Player ruler':
+            profile['age']=number(raw,'age')
+        profile.update(regions=number(raw,'regions',1),legitimacy=number(raw,'legitimacy',0,100),
+                       members=number(raw,'members'),founded=number(raw,'founded',-10000000))
+        if any(not isinstance(raw[k],list) or len(raw[k])>256 for k in ('vassals','wars')): return None
+        profile['vassals']=[names(v,'title','ruler','house') for v in raw['vassals']]
+        profile['wars']=[]
+        for w in raw['wars']:
+            if w['cause'] not in ('CLAIM','CONTEST','REVOLT','CONQUEST','HOSTILITY'): return None
+            if w['role'] not in ('Attack','Defence','Attack ally','Defence ally'): return None
+            war=names(w,'attacker','defender','cause','role')
+            war.update(score=number(w,'score',-100,100),seasons=number(w,'seasons'))
+            if 'goal' in w: war.update(names(w,'goal'))
+            profile['wars'].append(war)
+        return profile
+    except (KeyError,TypeError,AttributeError,ValueError):
+        return None
+
+
+def public_territory(ids,rows,survey,report):
+    # Only profiles referenced by inked columns are eligible, even if a larger survey is saved.
+    profiles=survey.get('profiles',[])
+    result=dict(areas=[],tiles=rows)
+    published,refs=[],{}
+    budget=350000
+    for area in ids:
+        row=list(area[:4])
+        if len(area)==5:
+            ref=area[4]
+            if ref not in refs:
+                profile=realm_profile(profiles[ref])
+                size=len(json.dumps(profile,ensure_ascii=False,separators=(',',':')).encode())+1
+                if profile and size<=budget:
+                    refs[ref]=len(published)
+                    published.append(profile)
+                    budget-=size
+                else:
+                    refs[ref]=None
+                    report['limited']=True
+            if refs[ref] is not None: row.append(refs[ref])
+        result['areas'].append(row)
+    if published: result['profiles']=published
+    return result
+
+
 def territories(report, survey, visible, places):
     # Reindex only visible areas. Zero in the upper bits breaks a run at a hole in the ink.
     source=survey.get('areas')
     if not isinstance(source,list) or not source: return
+    profiles=survey.get('profiles')
+    count=len(profiles) if isinstance(profiles,list) else 0
     ids,rows={},[]
     remaining=32768
     for tile in survey.get('tiles',[]):
@@ -401,7 +462,11 @@ def territories(report, survey, visible, places):
         parts=[]
         previous=None
         for code,start,end in zip(runs,offsets,offsets[1:]+[256]):
-            area=area_label(source[code>>8],places)
+            record=source[code>>8]
+            area=area_label(record,places)
+            if area and area[3] is not None:
+                ref=record.get('profile')
+                if type(ref) is int and 0<=ref<count: area+= (ref,)
             for i in range(start,end):
                 here=area if ink[i]!='.' else None
                 if i==0 or here!=previous: parts.append((i,here))
@@ -417,7 +482,7 @@ def territories(report, survey, visible, places):
             row.append((ident<<8)|i)
         rows.append(row)
         remaining-=len(parts)
-    if rows: report['territory']=dict(areas=list(map(list,ids)),tiles=rows)
+    if rows: report['territory']=public_territory(ids,rows,survey,report)
 
 
 def borders(report, survey, places=None):
