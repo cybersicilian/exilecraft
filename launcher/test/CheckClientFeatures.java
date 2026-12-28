@@ -26,12 +26,16 @@ final class CheckClientFeatures {
         assert light.resolve(MemoryMode.COMPACT,hardware).args().contains("optimize.title=false");
         assert !lean.enabled(SCOPE_PROBE) && !lean.enabled(LOCATIONS);
         for (var o : Optimization.values()) if (o.rule==Rule.FEATURE) {
-            boolean skipped=Set.of(TITLE,PHYSICS,RAIN,PARTICLES,EXPLOSIONS,SKINS).contains(o);
+            boolean skipped=Set.of(TITLE,PHYSICS,RAIN,PARTICLES,EXPLOSIONS).contains(o);
             assert lean.enabled(o)==(!skipped && compact.enabled(o)) : o;
             assert light.enabled(o,MemoryMode.STANDARD,hardware)==normal.enabled(o);
             assert light.with(o,Choice.ON).enabled(o,MemoryMode.COMPACT,hardware);
             assert !light.with(o,Choice.OFF).enabled(o,MemoryMode.COMPACT,hardware);
         }
+        assert lean.enabled(SKINS) && lean.enabled(LAYERS);
+        assert light.with(LAYERS,Choice.OFF).enabled(SKINS,MemoryMode.COMPACT,hardware);
+        assert light.with(SKINS,Choice.OFF).enabled(LAYERS,MemoryMode.COMPACT,hardware);
+        assert lean.loaded("creativecore") && lean.loaded("iris");
         var snapshotOff=Options.AUTO.with(FIRST,Choice.OFF).with(SNAPSHOTS,Choice.ON);
         var graph=new ClientFeatures.Plan(MemoryMode.COMPACT,hardware,snapshotOff)
                 .manifest(new HeapLimit(MemoryMode.COMPACT,0),true).getAsJsonObject("options");
@@ -186,6 +190,55 @@ final class CheckClientFeatures {
         Files.writeString(settings,normal);
     }
 
+    // Assert the entire pin layout independently of the launcher resolver, including both
+    // title files, shared CreativeCore and all Iris bridges. The lab uses copied release JARs.
+    private static void lightTransitions(Target target,Instances.Installed a,Path settings,Path receipt)
+            throws Exception {
+        var hardware=new Machine(8192,8,Gpu.MEDIUM);
+        var light=Options.AUTO.with(LIGHT,Choice.ON);
+        var ambience=Options.AUTO.with(AMBIENCE,Choice.OFF).with(FOOTSTEPS,Choice.OFF)
+                .with(ANIMATIONS,Choice.OFF).with(ITEMS,Choice.OFF);
+        var overrides=light.with(SKINS,Choice.OFF).with(TITLE,Choice.ON);
+        var pins=Release.parse(CheckClientFeatures.class.getResourceAsStream("/client-features.json"),32768);
+        for(var prefs:List.of(light,ambience,ambience.with(LIGHT,Choice.ON),overrides,
+                overrides.with(LIGHT,Choice.OFF),Options.AUTO,light)) {
+            var mode=prefs==light?MemoryMode.AUTO:MemoryMode.COMPACT;
+            var t=target.withMemory(mode).withOptions(prefs).withHeap(prefs==light?5:0);
+            assert t.register(a.game(),a.id(),a.title(),null,hardware)==MANAGED;
+            var report=Release.parse(Files.newInputStream(receipt),32768);
+            assert report.get("managed").getAsBoolean() && report.get("profile").getAsString().equals("COMPACT");
+            assert report.get("heapMiB").getAsInt()==(prefs==light?5120:4096);
+            var states=report.getAsJsonObject("options");
+            boolean active=prefs.choice(LIGHT)==Choice.ON;
+            var parked=new HashSet<>(Set.of("horizons"));
+            if(active) parked.addAll(Set.of("title","rain","soundPhysics","particular","explosions"));
+            if(prefs.choice(TITLE)==Choice.ON) parked.remove("title");
+            if(prefs.choice(SKINS)==Choice.OFF) parked.add("skins");
+            if(prefs.choice(AMBIENCE)==Choice.OFF)
+                parked.addAll(Set.of("ambience","footsteps","animations","items","creativecore"));
+            String args=Files.readString(settings);
+            assert args.contains("optimize.lightEffects=true")==active;
+            assert args.contains("optimize.title=false")==parked.contains("title");
+            for(var o:Optimization.values()) {
+                var state=states.getAsJsonObject(o.key);
+                assert state.get("choice").getAsString().equals(prefs.choice(o).name());
+                if(o.rule==Rule.FEATURE) assert state.get("enabled").getAsBoolean()!=parked.contains(o.key) : o;
+            }
+            for(var entry:pins.entrySet()) {
+                String name=entry.getKey();
+                var pin=entry.getValue().getAsJsonObject();
+                boolean disabled=parked.contains(pin.get("option").getAsString());
+                Path file=a.game().resolve("mods").resolve(name), saved=ClientFeatures.parked(a.game(),name);
+                assert Files.notExists(disabled?file:saved) : name;
+                assert Release.sha(disabled?saved:file,"SHA-512").equals(pin.get("sha512").getAsString()) : name;
+            }
+        }
+        assert target.withOptions(light).withMemory(MemoryMode.STANDARD)
+                .register(a.game(),a.id(),a.title(),null,hardware)==MANAGED;
+        assert !Files.readString(settings).contains("optimize.lightEffects");
+        for(var name:pins.keySet()) assert Files.exists(a.game().resolve("mods").resolve(name));
+    }
+
     // Optional read-only source. All writes, moves and registrations target independent copies.
     private static void checkRelease(Path root,ClientFeatures catalog,Path source) throws Exception {
         var prism=Files.createDirectory(root.resolve("Real Prism"));
@@ -216,6 +269,7 @@ final class CheckClientFeatures {
             var receipt=game.resolveSibling(".exilecraft-optimizations.json");
             var dh=mods.resolve(CompactMod.pinned().name());
             hardwareTransitions(t,a,settings,receipt,dh);
+            lightTransitions(t,a,settings,receipt);
             for(var prefs:List.of(off,on,Options.AUTO)) {
                 assert t.withMemory(MemoryMode.COMPACT).withOptions(prefs).register(game,a.id(),a.title())==MANAGED;
                 assert Files.readString(settings).contains("optimize.title=false")==(prefs==off);

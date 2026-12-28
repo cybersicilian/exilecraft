@@ -26,7 +26,7 @@ enum Optimization {
     ATLAS_ROWS("atlasRows", "Atlas layout", "Experimental. Repack texture rows. Sodium may show seams.", Rule.EXPERIMENTAL),
     SNAPSHOTS("punchySnapshots", "Punchy pose snapshots", "Share equal item poses until the animation editor needs them.", Rule.SHARED),
     PACING("framePacing", "Frame pacing", "Slow terrain work after hitches. Trim spare buffers when memory runs low.", Rule.COMPACT),
-    LIGHT("lightEffects", "Light effects", "Compact only. Cap at 60 fps and skip six optional effects set to Auto.", Rule.EXPERIMENTAL),
+    LIGHT("lightEffects", "Light effects", "Lighter menus, particles and sound. Keeps 3D skins. Up to 60 FPS. Applies next launch.", Rule.EXPERIMENTAL),
     CLOSE("closeLauncher", "Close Exilecraft on game start", "Free launcher memory. Minecraft and Prism stay open.", Rule.COMPACT),
     STRINGS("strings", "Share Java strings", "Let Java reuse storage for equal text after collection.", Rule.SHARED),
     SOFT("softRefs", "Expire soft caches sooner", "Let Java reclaim older soft references more quickly.", Rule.COMPACT),
@@ -186,7 +186,7 @@ enum Optimization {
         boolean automatic(Optimization option, MemoryMode profile, Machine machine) {
             if (choice(LIGHT)==Choice.ON && profile.resolve(machine.ramMiB)==MemoryMode.COMPACT) {
                 switch (option) {
-                    case TITLE, PHYSICS, RAIN, PARTICLES, EXPLOSIONS, SKINS -> { return false; }
+                    case TITLE, PHYSICS, RAIN, PARTICLES, EXPLOSIONS -> { return false; }
                     default -> { }
                 }
             }

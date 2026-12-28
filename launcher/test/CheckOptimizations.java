@@ -8,6 +8,18 @@ import static exile.Optimization.*;
 import static exile.MemoryMode.*;
 
 final class CheckOptimizations {
+    private static JToggleButton button(java.awt.Container panel,String name) {
+        for(var c:panel.getComponents()) {
+            if(c instanceof JToggleButton button && name.equals(button.getAccessibleContext().getAccessibleName()))
+                return button;
+            if(c instanceof java.awt.Container child) {
+                var match=button(child,name);
+                if(match!=null) return match;
+            }
+        }
+        return null;
+    }
+
     static void run(Path root) throws Exception {
         CheckGraphicsPolicy.run(root);
         var small=new Machine(7900,12);
@@ -157,6 +169,24 @@ final class CheckOptimizations {
                 if(System.getProperty("preview")!=null)
                     CheckPreview.paint(panel,795,540,Path.of(System.getProperty("preview")));
             } catch(Exception e) { throw new AssertionError(e); }
+            var light=button(panel,"Light effects · On");
+            assert light.getToolTipText().contains("Applies next launch");
+            light.doClick();
+            assert button(panel,"Animated menus · Auto · Off").isSelected();
+            assert button(panel,"3D skin layers · Auto · On").isSelected();
+            button(panel,"3D skin layers · Off").doClick();
+            button(panel,"Animated menus · On").doClick();
+            var saved=Options.read(file);
+            assert saved.equals(choices.with(LIGHT,Choice.ON).with(SKINS,Choice.OFF).with(TITLE,Choice.ON));
+            var reopened=new OptimizationPanel(small,COMPACT,saved,file,v->{});
+            assert button(reopened,"3D skin layers · Off").isSelected();
+            assert button(reopened,"Animated menus · On").isSelected();
+            button(reopened,"Light effects · Off").doClick();
+            assert button(reopened,"Sound physics · Auto · On").isSelected();
+            assert Options.read(file).choice(SKINS)==Choice.OFF;
+            var standard=new OptimizationPanel(small,STANDARD,saved,file,v->{});
+            assert !button(standard,"Light effects · On").isEnabled();
+            assert button(standard,"Sound physics · Auto · On").isSelected();
             var top=(JPanel) panel.getComponent(0);
             ((JButton)top.getComponent(1)).doClick();
             assert Options.read(file).equals(Options.AUTO);

@@ -13,6 +13,12 @@ Open **Optimizations** beside the Java heap slider. The selected dot shows the s
 * In the three client mod sections, On loads a feature and Off parks its files. Auto keeps the presentation features, except Distant Horizons in Compact. A missing optional Distant Horizons file remains absent in Auto. Keeping Iris available while pausing shader packs is intentional. Removing Iris is experimental because other mods reference it.
 * In the three optimization sections On applies the saving. Off disables it. For example, **Pause shaders** On temporarily suppresses packs. Off lets the saved shader setting take effect if Iris is available. An option requiring an absent feature stays inactive with its preference intact. Existing safety exclusions and mod version checks still win.
 
+## Light effects
+
+In Compact, including Memory Auto on up to 8,192 MiB, turn **Light effects** On to cap play at 60 FPS and park six files across five features set to Auto. Those features are Animated menus (FancyMenu and Drippy), Sound physics, Particle Rain, Particular and Explosion effects. A lower frame cap still applies. 3D skin layers stay on in Auto. The skin layer cache has its own switch.
+
+Choose On to keep an individual effect or Off to park it regardless of the preset. To undo the preset, choose Auto or Off for Light effects and relaunch through Exilecraft. Standard ignores the preset. Individual preferences persist, including a previous Off for skins. Switching the heap slider leaves the feature policy alone. Extra ambience stays independent. See [matched trials](play-measurements.md) for the separate checks.
+
 ## Releasing launcher memory
 
 In Compact, **Close Exilecraft on game start** waits up to ten minutes for the selected instance’s early loading window. Choose **Keep open** while waiting or set the option to Off. Automatic close only disposes the idle Exilecraft window. Open dialogs, sign-in, other operations, another instance and custom profiles prevent it. Minecraft and Prism are left alone. Live launcher diagnostics pause while the launcher is closed. The next open scans recent reports again.
