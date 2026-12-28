@@ -223,6 +223,7 @@ public final class LedgerScreen extends Screen {
         double gui = minecraft.getWindow().getGuiScale();
         float crisp = (float) (Math.floor(fit * gui) / gui);   // whole screen pixels per canvas pixel keep the ink sharp
         k = crisp > 0 ? crisp : fit;
+        multiblocks.cancelDrag();
         book = new LedgerBook(this, font);
         pageW = book.layout((int) (width / k), (int) (height / k)) + 6;
         lx = book.lx;
@@ -462,6 +463,7 @@ public final class LedgerScreen extends Screen {
 
     void turnTo(Spread s, Skill skill) {
         if (s == spread && skill == open) return;
+        multiblocks.cancelDrag();
         settings.turned();
         if (s != spread) book.turned(s.ordinal() > spread.ordinal());
         spread = s;
@@ -515,6 +517,8 @@ public final class LedgerScreen extends Screen {
         double mouseX = screenX / k, mouseY = screenY / k;
         ListSearch<?> search = search();
         if (search != null) search.focus(false);   // a click on the line takes it back
+        if (spread == Spread.MULTIBLOCKS && multiblocks.viewport() != null
+                && !book.hover((int) mouseX, (int) mouseY) && multiblocks.viewport().press(mouseX, mouseY, button)) return true;
         if (spread.settings() && settings.mouseClicked(spread, mouseX, mouseY, button)) return true;
         if (things() != null && !book.hover((int) mouseX, (int) mouseY) && things().clicked(mouseX, mouseY, button)) return true;
         if (button == 1 && open != null) {   // right-click closes a skill's page, back to the list
@@ -533,7 +537,12 @@ public final class LedgerScreen extends Screen {
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
         ListSearch<?> search = search();
-        if (spread == Spread.MULTIBLOCKS && mouseX / k >= rx && multiblocks.scroll(scrollY)) return true;
+        if (spread == Spread.MULTIBLOCKS && mouseX / k >= rx && !book.hover((int) (mouseX / k), (int) (mouseY / k))) {
+            // Some trackpads report a shifted vertical wheel on the horizontal axis.
+            boolean shift = hasShiftDown();
+            double delta = shift && scrollY == 0 && multiblocks.viewport() != null ? scrollX : scrollY;
+            if (multiblocks.scroll(mouseX / k, mouseY / k, delta, shift)) return true;
+        }
         if (search != null && search.scrolled(mouseX / k, mouseY / k, scrollY)) return true;
         if (things() != null && things().scrolled(mouseX / k, mouseY / k, scrollY)) return true;
         if (spread == Spread.DRAFT && growthPage.scrolled(mouseX / k, mouseY / k, scrollY)) return true;
@@ -556,6 +565,8 @@ public final class LedgerScreen extends Screen {
 
     @Override
     public boolean mouseDragged(double mouseX, double mouseY, int button, double dragX, double dragY) {
+        if (spread == Spread.MULTIBLOCKS && multiblocks.viewport() != null
+                && multiblocks.viewport().move(mouseX / k, mouseY / k, button)) return true;
         return settings.mouseDragged(mouseX / k, mouseY / k, dragX / k, dragY / k)
                 || LedgerPages.dragged(spread, mouseX / k, mouseY / k, dragX / k, dragY / k)
                 || spread == Spread.TREE && advancementsPage.dragged(mouseX / k, mouseY / k, dragX / k, dragY / k)
@@ -564,6 +575,7 @@ public final class LedgerScreen extends Screen {
 
     @Override
     public boolean mouseReleased(double mouseX, double mouseY, int button) {
+        if (spread == Spread.MULTIBLOCKS && multiblocks.viewport() != null && multiblocks.viewport().release(button)) return true;
         return settings.mouseReleased(mouseX / k, mouseY / k) || super.mouseReleased(mouseX, mouseY, button);
     }
 

@@ -144,8 +144,12 @@ Leave cells marked **Leave clear** open unless using a listed alternative.
 3. **Act 6 upgrades Home → Multiblocks to Home → Blueprint.** The same machine list, size and
    mirror controls stay available. Hover icons for names and controls. The grid and cube switch
    between the current layer and an isometric view of the whole build, even on earlier guides.
-   Click or scroll over the model to turn it. The pin keeps its facing. Dense previews group nearby
-   blocks above 4,096 models and show “simplified”. The grid and construction stay exact.
+   Drag the model to orbit or tilt, scroll to zoom at the pointer and right-drag to pan when zoomed in.
+   Use ▼ / ▲ or Shift-scroll to hide or restore one top layer. Drag the layer bar to cut straight
+   to a floor. The counter shows visible layers out of the total. Click the zoom percentage to reset
+   the camera and restore the roof. The grid remembers its own layer. The pin and drones always use
+   the full build. Dense previews group nearby blocks above 4,096 models (≈), keeping separate
+   samples for each height so hidden roofs stay hidden. The grid and construction stay exact.
    Use **Copy code** to export to MineTorio.
 
    **Organize.** Click a saved build’s icon or the folder tool. Pick a new icon from its materials,

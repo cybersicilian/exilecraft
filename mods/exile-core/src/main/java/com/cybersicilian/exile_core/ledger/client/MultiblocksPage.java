@@ -29,7 +29,7 @@ final class MultiblocksPage {
     private int askedAct = -1;
     private List<FrameGuide> machines, personal;
     private static boolean isometric;
-    private int turn;
+    private BlueprintCamera viewport;
     private FrameIsometric model;
     private final BlueprintFolders folders = new BlueprintFolders();
     private boolean sharing, organizeWhenLoaded;
@@ -113,6 +113,7 @@ final class MultiblocksPage {
         bookmark = size.id();
         savedLayer = y;
         diagram = null;
+        cancelDrag();
         if (custom(size)) size = blueprints.resolve(size.id());
         if (size == null) return;
         diagram = new FrameDiagram(size);
@@ -125,6 +126,7 @@ final class MultiblocksPage {
     }
 
     void draw(LedgerCtx c) {
+        viewport = null;
         if (askedAct != ActCardClient.current()) {
             askedAct = ActCardClient.current();
             machines = null;
@@ -292,17 +294,18 @@ final class MultiblocksPage {
         if (mirror != null) BlueprintInk.MIRROR.button(c, end - 24, y - 1, 24, mirrored,
                 () -> select(selected, mirrored ? base : mirror, layer));
         y += 16;
-        BlueprintInk.GRID.button(c, x, y, 27, !isometric, () -> isometric = false);
+        BlueprintInk.GRID.button(c, x, y, 27, !isometric, () -> {
+            cancelDrag();
+            isometric = false;
+        });
         BlueprintInk.ISO.button(c, x + 29, y, 27, isometric, () -> isometric = true);
         int top = y + 18, bottom = c.bottom() - (unlocked() ? 20 : 17);
         if (isometric) {
             if (model == null) model = new FrameIsometric(f);
-            button(c, x + 62, y + 1, 19, Component.literal("◀"), "turn_left", () -> rotate(-1));
-            button(c, end - 19, y + 1, 19, Component.literal("▶"), "turn_right", () -> rotate(1));
-            Component title = tr(model.simplified() ? "frames.overview" : "frames.isometric");
-            c.text(title, x + 31 + (w() - c.font().width(title)) / 2, y + 4, INK);
-            model.draw(c, top, bottom, turn);
-            c.hot().add(x, top, w(), bottom - top, () -> rotate(1), List.of(tr("frames.iso_tip")));
+            viewport = model.camera;
+            viewport.layout(x, top, w(), bottom - top);
+            cameraTools(c, x, y + 1, f.height());
+            model.draw(c, top, bottom);
         } else {
             stepper(c, x + 62, y + 1, w() - 62, tr("frames.layer", layer + 1, f.height()), layer, f.height(),
                     i -> savedLayer = layer = i);
@@ -311,7 +314,29 @@ final class MultiblocksPage {
         actions(c, f);
     }
 
-    private void rotate(int delta) { turn = Math.floorMod(turn + delta, 4); }
+    private void cameraTools(LedgerCtx c, int x, int y, int layers) {
+        var camera = viewport;
+        int end = x + w(), left = camera.trackLeft(), right = camera.trackRight();
+        button(c, x + 61, y, 19, Component.literal("◀"), "turn_left", () -> camera.rotate(-90));
+        button(c, x + 82, y, 19, Component.literal("▶"), "turn_right", () -> camera.rotate(90));
+        button(c, left - 21, y, 19, Component.literal("▼"), "peel", camera.visible() > 1 ? () -> camera.step(-1) : null);
+        button(c, right + 3, y, 19, Component.literal("▲"), "restore", camera.visible() < layers ? () -> camera.step(1) : null);
+        String label = (model.simplified() ? "≈ " : "") + camera.visible() + " / " + layers;
+        c.text(Component.literal(label), (left + right - c.font().width(label)) / 2, y, INK);
+        c.g().fill(left, y + 10, right + 1, y + 12, PAPER_EDGE);
+        c.g().fill(left, y + 10, camera.thumb() + 1, y + 12, BRASS_DARK);
+        c.g().fill(camera.thumb() - 1, y + 9, camera.thumb() + 2, y + 13, RED_INK);
+        if (!camera.dragging()) c.hot().add(left, y, right - left + 1, 13, null,
+                List.of(tr(model.simplified() ? "frames.overview" : "frames.isometric"), tr("frames.scrub")));
+        button(c, end - 44, y, 44, Component.literal("⌂ " + Math.round(camera.zoom() * 100) + "%"), "reset_view", camera::reset);
+    }
+
+    BlueprintCamera viewport() { return viewport; }
+
+    void cancelDrag() {
+        if (viewport != null) viewport.cancel();
+        viewport = null;
+    }
 
     private void actions(LedgerCtx c, FrameGuide f) {
         int x = c.rx(), y = c.bottom() - 15;
@@ -368,11 +393,11 @@ final class MultiblocksPage {
         }
     }
 
-    boolean scroll(double delta) {
+    boolean scroll(double x, double y, double delta, boolean shift) {
         if (diagram == null || delta == 0) return false;
         if (isometric) {
-            rotate(-(int) Math.signum(delta));
-            return true;
+            if (viewport != null) viewport.scroll(x, y, delta, shift);
+            return true; // Never turn the page while zooming across the edge.
         }
         savedLayer = layer = Math.clamp(layer - (int) Math.signum(delta), 0, diagram.frame.height() - 1);
         return true;
