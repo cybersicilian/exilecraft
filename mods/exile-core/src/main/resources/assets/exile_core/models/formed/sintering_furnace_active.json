@@ -1,0 +1,20 @@
+{
+  "__comment": "The formed sintering furnace's active: state on its body, in the body's space (FormLook.Dress). Written by tools/multiblocks/formed_models.py. Do not edit by hand.",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {"particle": "exile_core:formed/star/stock_l_ff9d34", "t0": "exile_core:formed/star/stock_l_ff9d34"},
+  "elements": [
+    {"from": [-7.9357, -4.1198, 26.1436], "to": [-7.9263, 10.184, 27.0076], "faces": {"west": {"uv": [6.24, 0, 7.68, 16], "texture": "#t0"}}},
+    {"from": [-6.2171, -4.1198, 26.1436], "to": [-6.2077, 10.184, 27.0076], "faces": {"east": {"uv": [6.24, 0, 7.68, 16], "texture": "#t0"}}},
+    {"from": [22.2077, -4.1198, 26.1436], "to": [22.2171, 10.184, 27.0076], "faces": {"west": {"uv": [6.24, 0, 7.68, 16], "texture": "#t0"}}},
+    {"from": [23.9263, -4.1198, 26.1436], "to": [23.9357, 10.184, 27.0076], "faces": {"east": {"uv": [6.24, 0, 7.68, 16], "texture": "#t0"}}},
+    {"from": [-7.9357, -4.1198, 26.1436], "to": [-6.2077, -4.1104, 27.0076], "faces": {"down": {"uv": [0, 6.24, 2.88, 7.68], "texture": "#t0"}}},
+    {"from": [22.2077, -4.1198, 26.1436], "to": [23.9357, -4.1104, 27.0076], "faces": {"down": {"uv": [0, 6.24, 2.88, 7.68], "texture": "#t0"}}},
+    {"from": [-7.9357, 10.1746, 26.1436], "to": [-6.2077, 10.184, 27.0076], "faces": {"up": {"uv": [0, 6.24, 2.88, 7.68], "texture": "#t0"}}},
+    {"from": [22.2077, 10.1746, 26.1436], "to": [23.9357, 10.184, 27.0076], "faces": {"up": {"uv": [0, 6.24, 2.88, 7.68], "texture": "#t0"}}},
+    {"from": [-7.9357, -4.1198, 26.1436], "to": [-6.2077, 10.184, 26.153], "faces": {"north": {"uv": [0, 0, 2.88, 16], "texture": "#t0"}}},
+    {"from": [22.2077, -4.1198, 26.1436], "to": [23.9357, 10.184, 26.153], "faces": {"north": {"uv": [0, 0, 2.88, 16], "texture": "#t0"}}},
+    {"from": [-7.9357, -4.1198, 26.9982], "to": [-6.2077, 10.184, 27.0076], "faces": {"south": {"uv": [0, 0, 2.88, 16], "texture": "#t0"}}},
+    {"from": [22.2077, -4.1198, 26.9982], "to": [23.9357, 10.184, 27.0076], "faces": {"south": {"uv": [0, 0, 2.88, 16], "texture": "#t0"}}}
+  ]
+}

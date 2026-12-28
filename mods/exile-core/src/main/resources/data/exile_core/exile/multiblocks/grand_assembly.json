@@ -11,11 +11,13 @@
   ],
   "keys": {
     "C": [
+      "exile_core:steel_tiles",
       "minecraft:iron_block",
       "#c:storage_blocks/steel",
       "#c:storage_blocks/iron"
     ],
     "E": [
+      "create:gearbox",
       "minecraft:iron_block",
       "#c:storage_blocks/steel",
       "#c:storage_blocks/iron"
@@ -26,9 +28,9 @@
   },
   "form": {
     "model": "exile_core:formed/grand_assembly",
-    "body": {"scale": 1, "at": [24, 16.5, 8]},
+    "body": {"scale": 1, "at": [24, 17.72, 8]},
     "signature": {"part": "press", "model": "exile_core:formed/grand_assembly_press", "pivot": [8, 24, 8], "axis": "y", "motion": "slide", "swing": -5, "scale": 1},
-    "dress": [{"model": "exile_core:formed/grand_assembly_lamp", "when": ["working"], "lit": true}],
+    "dress": [{"model": "exile_core:formed/grand_assembly_lamp", "when": ["working"], "lit": true}, {"model": "exile_core:formed/grand_assembly_claw", "slide": "$cycle", "axis": "y", "step": -5}],
     "keep": [
       "T"
     ],

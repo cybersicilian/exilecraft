@@ -3,17 +3,17 @@
   "controller": "C",
   "layers": [
     [
-      "BBBBB",
-      "BBBBB",
+      "aBBBa",
+      "BbcbB",
       "BBCBB"
     ],
     [
       " S S ",
-      "S   S",
+      "e   e",
       "     "
     ],
     [
-      " SSS ",
+      " SdS ",
       " S S ",
       "     "
     ],
@@ -26,13 +26,23 @@
   "keys": {
     "B": "minecraft:obsidian",
     "S": "exile_core:lead_bricks",
-    "C": "exile_core:lead_glass"
+    "C": "exile_core:lead_glass",
+    "a": "exile_core:steel_grate",
+    "b": "exile_core:resonance_coil",
+    "c": "oritech:machine_core_2",
+    "d": "create:mechanical_pump",
+    "e": "exile_core:steel_pillar"
   },
   "form": {
     "parts": {
       "C": "plate",
       "S": "frame",
-      "B": "bed"
+      "B": "bed",
+      "a": "bed",
+      "b": "bed",
+      "c": "bed",
+      "e": "frame",
+      "d": "frame"
     },
     "control": {
       "part": "plate",

@@ -3,27 +3,84 @@
   "act": 9,
   "controller": "C",
   "layers": [
-    ["FFFFFFF", "FFFFFFF", "FFFFFFF", "FFFFFFF", "FFFFFFF", "FFFFFFF", "FFFFFFF"],
-    ["WWWWWWW", "W     W", "W     W", "W     W", "W     W", "W     W", "WWCDWWW"],
-    ["WWWWWWW", "W     W", "W     W", "W     W", "W     W", "W     W", "WWWDWWW"],
-    ["WWWWWWW", "W     W", "W     W", "W     W", "W     W", "W     W", "WWWWWWW"],
-    ["RRRRRRR", "RRRRRRR", "RRRRRRR", "RRRRRRR", "RRRRRRR", "RRRRRRR", "RRRRRRR"]
+    [
+      "FFFFFFF",
+      "FFFFFFF",
+      "FFFFFFF",
+      "FFFFFFF",
+      "FFFFFFF",
+      "FFFFFFF",
+      "FFFFFFF"
+    ],
+    [
+      "WWWWWWW",
+      "W     W",
+      "W     W",
+      "W     W",
+      "W     W",
+      "W     W",
+      "WWCDWWW"
+    ],
+    [
+      "WWWWWWW",
+      "W     W",
+      "W     W",
+      "W     W",
+      "W     W",
+      "W     W",
+      "WWWDWWW"
+    ],
+    [
+      "WWWWWWW",
+      "W     W",
+      "W     W",
+      "W     W",
+      "W     W",
+      "W     W",
+      "WWWWWWW"
+    ],
+    [
+      "RRRRRRR",
+      "RRRRRRR",
+      "RRRRRRR",
+      "RRRRRRR",
+      "RRRRRRR",
+      "RRRRRRR",
+      "RRRRRRR"
+    ]
   ],
   "keys": {
-    "F": "#exile_core:factory_shell",
+    "F": [
+      "minecraft:deepslate_bricks",
+      "#exile_core:factory_shell"
+    ],
     "W": "#exile_core:factory_shell",
-    "R": "#exile_core:factory_shell",
+    "R": [
+      "create:industrial_iron_block",
+      "#exile_core:factory_shell"
+    ],
     "D": "air"
   },
-  "addon_slots": ["W", "R"],
+  "addon_slots": [
+    "W",
+    "R"
+  ],
   "addons": {
-    "port": { "blocks": "exile_core:factory_port" }
+    "port": {
+      "blocks": "exile_core:factory_port"
+    }
   },
   "recheck_ticks": 100,
   "properties": {
-    "plan": { "controller": "exile_core:factory_controller" },
+    "plan": {
+      "controller": "exile_core:factory_controller"
+    },
     "factory": {
-      "interior": [32, 12, 32],
+      "interior": [
+        32,
+        12,
+        32
+      ],
       "door_key": "D",
       "port_addon": "port"
     }

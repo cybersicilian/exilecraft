@@ -1,0 +1,14 @@
+{
+  "__comment": "The formed milking parlour's meter: state on its body, in the body's space (FormLook.Dress). Written by tools/multiblocks/formed_models.py. Do not edit by hand.",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {"particle": "exile_core:formed/mill/stock_t_ebaf56", "t0": "exile_core:formed/mill/stock_t_ebaf56"},
+  "elements": [
+    {"from": [2.0339, 15.8305, 19.7966], "to": [2.0405, 17.8644, 20.4746], "faces": {"west": {"uv": [11.04, 11.2, 12.64, 16], "texture": "#t0"}}},
+    {"from": [3.3832, 15.8305, 19.7966], "to": [3.3898, 17.8644, 20.4746], "faces": {"east": {"uv": [11.04, 11.2, 12.64, 16], "texture": "#t0"}}},
+    {"from": [2.0339, 15.8305, 19.7966], "to": [3.3898, 15.8371, 20.4746], "faces": {"down": {"uv": [9.92, 11.04, 13.12, 12.64], "texture": "#t0"}}},
+    {"from": [2.0339, 17.8578, 19.7966], "to": [3.3898, 17.8644, 20.4746], "faces": {"up": {"uv": [9.92, 11.04, 13.12, 12.64], "texture": "#t0"}}},
+    {"from": [2.0339, 15.8305, 19.7966], "to": [3.3898, 17.8644, 19.8032], "faces": {"north": {"uv": [9.92, 11.2, 13.12, 16], "texture": "#t0"}}},
+    {"from": [2.0339, 15.8305, 20.468], "to": [3.3898, 17.8644, 20.4746], "faces": {"south": {"uv": [9.92, 11.2, 13.12, 16], "texture": "#t0"}}}
+  ]
+}

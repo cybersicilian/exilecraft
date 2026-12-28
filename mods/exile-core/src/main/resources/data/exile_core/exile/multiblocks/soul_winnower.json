@@ -3,17 +3,17 @@
   "controller": "C",
   "layers": [
     [
-      "BBB",
-      "BBB",
+      "aBa",
+      "BdB",
       "BCB"
     ],
     [
-      "S S",
+      "b b",
       "   ",
       "S S"
     ],
     [
-      "SSS",
+      "ScS",
       "   ",
       "   "
     ]
@@ -21,13 +21,21 @@
   "keys": {
     "B": "minecraft:soul_soil",
     "S": "minecraft:nether_bricks",
-    "C": "exile_core:steel_bricks"
+    "C": "exile_core:steel_bricks",
+    "a": "neovitae:bloodstone",
+    "b": "ars_nouveau:arcane_pedestal",
+    "c": "minecraft:bone_block",
+    "d": "neovitae:rune_blank"
   },
   "form": {
     "parts": {
       "C": "plate",
       "S": "frame",
-      "B": "bed"
+      "B": "bed",
+      "a": "bed",
+      "d": "bed",
+      "b": "frame",
+      "c": "frame"
     },
     "control": {
       "part": "plate",

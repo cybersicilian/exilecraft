@@ -43,11 +43,12 @@ public final class ServiceCore extends Block {
         int count = ServiceLink.tier(level, link.core()).units();
         var side = link.side();
         var eye = link.target().relative(side);
+        double height = level.getBlockState(eye.above()).isAir() ? 2.02 : 1.06;
         for (int i = 0; i < count; i++) {
             double offset = .23 * (i - (count - 1) * .5);
             double v = inward ? .055 : -.055;
             level.sendParticles(net.minecraft.core.particles.ParticleTypes.ELECTRIC_SPARK,
-                    eye.getX() + .5 + offset * side.getStepZ(), eye.getY() + 1.06,
+                    eye.getX() + .5 + offset * side.getStepZ(), eye.getY() + height,
                     eye.getZ() + .5 + offset * side.getStepX(), 0, side.getStepX() * v, .006, side.getStepZ() * v, 1);
         }
     }
@@ -106,7 +107,22 @@ public final class ServiceCore extends Block {
             var module = link.module(server);
             if (module != null) text.append(" + ").append(Component.translatableWithFallback(
                     "exile_core.service." + module.name(), module.name().replace('_', ' ')));
-            else {
+            if (module != null) {
+                var plan = ServiceYards.plan(link, module);
+                if (plan != null) {
+                    var gap = plan.missing(server, link);
+                    text.append("  ·  ").append(plan.name());
+                    if (gap == null) text.append("  ✓");
+                    else {
+                        var at = gap.at(link);
+                        var item = BuiltInRegistries.BLOCK.get(gap.block());
+                        if (server.isLoaded(at) && item != Blocks.AIR) {
+                            if (server.getBlockState(at).canBeReplaced()) Cue.want(who, at, item);
+                            else Cue.no(who, at, Why.PLACE, new ItemStack(item));
+                        }
+                    }
+                }
+            } else {
                 var options = ServiceBook.current().caps().entrySet().stream()
                         .filter(e -> e.getValue().hosts().contains(link.host()))
                         .map(e -> BuiltInRegistries.BLOCK.get(e.getKey()))
@@ -151,7 +167,14 @@ public final class ServiceCore extends Block {
             if (!level.isLoaded(eye) || !level.getBlockState(eye).is(Blocks.OBSERVER)) continue;
             connected = true;
             var link = ServiceLink.from(level, pos, side);
-            if (link == null || link.module(level) == null) continue;
+            if (link == null) continue;
+            var module = link.module(level);
+            if (module == null) continue;
+            long phase = level.getGameTime() / 20 + pos.asLong();
+            if ((phase & 1) == 0) {
+                var yard = ServiceYards.plan(link, module);
+                if (yard != null) yard.signal(level, link, phase / 2);
+            }
             signal = Math.max(signal, ServiceWork.nightSignal(level, link));
             if (first == null) first = link;
             else if (Math.floorMod(level.getGameTime() / 20 + pos.asLong(), 4) == 0) {

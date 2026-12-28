@@ -3,11 +3,11 @@
   "controller": "C",
   "layers": [
     [
-      "BBBBB",
+      "eBBBe",
       " BCB "
     ],
     [
-      "S   S",
+      "a   a",
       " S S "
     ],
     [
@@ -15,20 +15,30 @@
       "     "
     ],
     [
-      "SSBSS",
+      "bcBdc",
       "     "
     ]
   ],
   "keys": {
     "B": "exile_core:lead_bricks",
     "S": "minecraft:iron_bars",
-    "C": "minecraft:end_stone"
+    "C": "minecraft:end_stone",
+    "a": "create:metal_girder",
+    "b": "create:gearbox",
+    "c": "create:shaft",
+    "d": "create:flywheel",
+    "e": "exile_core:cut_steel"
   },
   "form": {
     "parts": {
       "C": "plate",
       "S": "frame",
-      "B": "bed"
+      "B": "bed",
+      "e": "bed",
+      "a": "frame",
+      "b": "frame",
+      "c": "frame",
+      "d": "frame"
     },
     "control": {
       "part": "plate",

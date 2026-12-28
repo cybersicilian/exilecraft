@@ -69,6 +69,13 @@ public record ServiceLink(BlockPos core, BlockPos target, Direction side, Resour
         return level.isLoaded(cap) ? ServiceBook.current().match(host, id(level.getBlockState(cap))) : null;
     }
 
+    ServiceBook.Tier effectiveTier(ServerLevel level, ServiceBook.Module module) {
+        var base = tier(level, core);
+        var yard = ServiceYards.plan(this, module);
+        if (yard == null || yard.missing(level, this) != null) return base;
+        return new ServiceBook.Tier(Math.min(4, base.scale() + .5), Math.min(4, base.units() + 1));
+    }
+
     /** Called only for an observer in the existing perimeter scan. An adjacent machine cannot borrow another face. */
     public static Upgrade attachment(ServerLevel level, BlockPos eye, BlockState state, Set<UpgradeSearch.Pos> cells) {
         Direction into = state.getValue(ObserverBlock.FACING);
@@ -77,7 +84,7 @@ public record ServiceLink(BlockPos core, BlockPos target, Direction side, Resour
         if (!cells.contains(new UpgradeSearch.Pos(target.getX(), target.getY(), target.getZ()))) return null;
         var link = from(level, eye.relative(into.getOpposite()), into.getOpposite());
         var module = link == null ? null : link.module(level);
-        return module == null ? null : module.at(tier(level, link.core));
+        return module == null ? null : module.at(link.effectiveTier(level, module));
     }
 
     /** Oritech owns its addon slots. Read only our outside service heads, never its addon list. */
@@ -93,7 +100,7 @@ public record ServiceLink(BlockPos core, BlockPos target, Direction side, Resour
             var module = link == null ? null : link.module(level);
             if (module != null) {
                 if (effects == null) effects = new ArrayList<>(2);
-                effects.add(module.at(tier(level, link.core)).effect());
+                effects.add(module.at(link.effectiveTier(level, module)).effect());
             }
         }
         return effects == null ? UpgradeStats.NONE : UpgradeStats.of(effects);

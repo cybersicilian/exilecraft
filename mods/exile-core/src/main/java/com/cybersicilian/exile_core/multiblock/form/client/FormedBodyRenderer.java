@@ -183,6 +183,13 @@ public final class FormedBodyRenderer {
                 });
                 pose.translate(-pin.px()/16f, -pin.py()/16f, -pin.pz()/16f);
                 by = 0;
+            } else if (d.slide().equals("$cycle")) {
+                // The companion mechanism follows the machine's work cycle, including timed jobs.
+                var signature = be.body().look().signature().orElse(null);
+                int cycle = signature == null || signature.cycle().isEmpty() ? 0 : be.data().getInt(signature.cycle());
+                int period = cycle > 0 ? cycle : FormLook.DEFAULT_CYCLE;
+                float phase = ((now % period) + partial) / period;
+                by = be.body().moving(be, now) ? d.step() * (.5f - .5f * Mth.cos(phase * Mth.TWO_PI)) / 16f : 0;
             } else if (d.slide().equals("$stroke") || d.slide().equals("$pulse")) {
                 float t = strokePhase(be, level, partial);
                 float amount = 0;

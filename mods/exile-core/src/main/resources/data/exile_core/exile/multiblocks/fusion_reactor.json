@@ -3,19 +3,21 @@
   "controller": "L",
   "layers": [
     [
-      "FFFFF",
-      "F   F",
+      "mgFgm",
+      "w   w",
       "T   O",
-      "F   F",
-      "FFLFF"
+      "w   w",
+      "FsLsF"
     ]
   ],
   "keys": {
     "F": [
+      "oritech:reactor_wall",
       "minecraft:iron_block",
       "#c:storage_blocks/iron"
     ],
     "L": [
+      "exile_core:lumen_lens",
       "minecraft:iron_block",
       "#c:storage_blocks/iron"
     ],
@@ -23,18 +25,26 @@
       "minecraft:copper_block",
       "#c:storage_blocks/copper"
     ],
-    "O": "minecraft:redstone_block"
+    "O": "minecraft:redstone_block",
+    "m": "oritech:accelerator_motor",
+    "g": "oritech:accelerator_ring",
+    "w": "exile_core:resonance_coil",
+    "s": "exile_core:lead_glass"
   },
   "form": {
     "model": "exile_core:formed/fusion_reactor",
-    "body": {"scale": 1.6667, "at": [8, 8, -24]},
-    "signature": {"part": "coil", "model": "exile_core:formed/fusion_reactor_coil", "pivot": [8, 14, -24], "axis": "y", "motion": "spin", "scale": 1},
-    "dress": [{"model": "exile_core:formed/fusion_reactor_plasma", "when": ["key:lit"], "lit": true}],
+    "body": {"scale": 1.66, "at": [8, 13.44, -24]},
+    "signature": {"part": "coil", "model": "exile_core:formed/fusion_reactor_coil", "pivot": [8, 14, -24], "axis": "y", "motion": "spin", "scale": 1.0267},
+    "dress": [{"model": "exile_core:formed/fusion_reactor_plasma", "when": ["key:lit"], "lit": true}, {"model": "exile_core:formed/fusion_reactor_active", "when": ["working"], "lit": true}],
     "parts": {
       "F": "frame",
       "L": "laser_port",
       "T": "fuel_port",
-      "O": "power_port"
+      "O": "power_port",
+      "m": "frame",
+      "g": "frame",
+      "w": "frame",
+      "s": "frame"
     }
   },
   "upgrades": {
@@ -47,6 +57,14 @@
       "burn_ticks": 600,
       "fe_per_tick": 8192,
       "buffer_ticks": 100
+    },
+    "plan": {
+      "shape_keys": {
+        "m": "F",
+        "g": "F",
+        "w": "F",
+        "s": "F"
+      }
     }
   }
 }

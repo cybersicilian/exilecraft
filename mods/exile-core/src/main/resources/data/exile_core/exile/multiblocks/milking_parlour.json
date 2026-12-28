@@ -64,9 +64,9 @@
   },
   "form": {
     "model": "exile_core:formed/milking_parlour",
-    "body": {"scale": 2.3334, "at": [56, 8, -16]},
+    "body": {"scale": 2.36, "at": [56, 13.2, -16.8]},
     "signature": {"part": "pail", "model": "exile_core:formed/milking_parlour_pail", "pivot": [24, 24, -31], "axis": "z", "motion": "rock", "swing": 10, "scale": 1},
-    "dress": [{"model": "exile_core:formed/milking_parlour_fodder", "when": ["key:fed"]}, {"model": "exile_core:formed/milking_parlour_pails", "when": ["working"]}, {"model": "exile_core:formed/milking_parlour_pails", "when": ["blocked"]}],
+    "dress": [{"model": "exile_core:formed/milking_parlour_fodder", "when": ["key:fed"]}, {"model": "exile_core:formed/milking_parlour_pails", "when": ["working"]}, {"model": "exile_core:formed/milking_parlour_pails", "when": ["blocked"]}, {"model": "exile_core:formed/milking_parlour_meter", "slide": "$cycle", "axis": "x", "step": 7}],
     "keep": [
       "T",
       "B",

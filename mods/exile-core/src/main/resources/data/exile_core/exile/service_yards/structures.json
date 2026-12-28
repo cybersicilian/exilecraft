@@ -1,0 +1,299 @@
+{
+  "exile_core:abattoir": {"name": "Hook return", "assembly": "recovery_assembly", "keys": {"A": "minecraft:polished_andesite", "B": "minecraft:iron_bars", "C": "minecraft:iron_block", "D": "minecraft:chain", "E": "create:chute"}, "layers": [
+    ["AEA", "A A", "A A"],
+    ["B B", "   ", "B B"],
+    ["DCD", "BBB", "CCC"]
+  ]},
+  "exile_core:biogas_digester": {"name": "Gas holder", "assembly": "pressure_vessel", "keys": {"A": "minecraft:bricks", "B": "minecraft:green_stained_glass", "C": "create:copper_casing", "D": "create:fluid_pipe", "E": "create:fluid_tank", "F": "create:mechanical_pump"}, "layers": [
+    [" D ", "AFA", " A "],
+    [" B ", "BEB", " B "],
+    [" B ", "B B", " B "],
+    [" D ", "CCC", " C "]
+  ]},
+  "exile_core:bloomery": {"name": "Hot blast riser", "assembly": "heat_exchanger", "keys": {"A": "minecraft:bricks", "B": "minecraft:polished_blackstone", "C": "create:copper_casing", "D": "create:encased_fan", "E": "exile_core:cast_iron_bricks"}, "layers": [
+    [" D ", "AAA"],
+    [" C ", "ABA"],
+    ["   ", "EAE"],
+    ["   ", " B "],
+    ["   ", " A "]
+  ]},
+  "exile_core:catalytic_plant": {"name": "Fractionating train", "assembly": "condenser", "keys": {"A": "minecraft:deepslate_bricks", "B": "minecraft:orange_stained_glass", "C": "exile_core:copper_bricks", "D": "create:fluid_pipe", "E": "minecraft:amethyst_block", "F": "exile_core:steel_grate", "G": "create:mechanical_pump"}, "layers": [
+    ["AAAAAAAAAAAAAAAAA", "AAAAAAAAAAAAAAAAA", "AAAAAAAAAAAAAAAAA", "AAAAAAAAAAAAAAAAA", "AAAAAAAAAAAAAAAAA"],
+    ["                 ", " CGC CGC CGC CGC ", " CEC CEC CEC CEC ", " CCC CCC CCC CCC ", "                 "],
+    ["                 ", " BBB BBB BBB BBB ", " BDB BDB BDBCBDB ", " BBB BBB BBB BBB ", "                 "],
+    ["                 ", " BBB BBB BBB CCC ", " BDB BDB BDB CFC ", " BBB BBB BBB CCC ", "                 "],
+    ["                 ", " BBB BBB BBB     ", " BDB BDB BDB     ", " BBB BBB BBB     ", "                 "],
+    ["                 ", " CCC CCC CCC     ", " CDC CDCCCDC     ", " CCC CCC CCC     ", "                 "],
+    ["                 ", " BBB BBB CCC     ", " BDB BDB CFC     ", " BBB BBB CCC     ", "                 "],
+    ["                 ", " BBB BBB         ", " BDB BDB         ", " BBB BBB         ", "                 "],
+    ["                 ", " BBB BBB         ", " BDBCBDB         ", " BBB BBB         ", "                 "],
+    ["                 ", " CCC CCC         ", " CDC CFC         ", " CCC CCC         ", "                 "],
+    ["                 ", " BBB             ", " BDB             ", " BBB             ", "                 "],
+    ["                 ", " BBB             ", " BDB             ", " BBB             ", "                 "],
+    ["                 ", " CCC             ", " CFC             ", " CCC             ", "                 "]
+  ]},
+  "exile_core:cloning_vat": {"name": "Sterile lock", "assembly": "air_handler", "keys": {"A": "minecraft:smooth_quartz", "B": "minecraft:cyan_stained_glass", "C": "minecraft:sea_lantern", "D": "exile_core:lead_glass", "E": "oritech:machine_core_2", "F": "exile_core:logic_gate_lamp"}, "layers": [
+    ["AEA", "AAA"],
+    ["BCB", "B B"],
+    ["B B", "D D"],
+    ["AFA", "ACA"]
+  ]},
+  "exile_core:curing_chamber": {"name": "Slatted smoke hood", "assembly": "air_handler", "keys": {"A": "minecraft:spruce_log", "B": "minecraft:spruce_slab", "C": "minecraft:spruce_fence", "D": "minecraft:iron_bars", "E": "minecraft:spruce_trapdoor"}, "layers": [
+    ["AAA", "B B", "AAA"],
+    ["C C", "   ", "C C"],
+    ["BEB", "BDB", "BEB"],
+    ["   ", " A ", "   "]
+  ]},
+  "exile_core:daylight_breeder": {"name": "Heliostat field", "assembly": "condenser", "keys": {"A": "minecraft:smooth_quartz", "B": "minecraft:iron_block", "C": "minecraft:daylight_detector", "D": "create:shaft", "E": "create:gearbox", "F": "exile_core:resonance_coil", "G": "exile_core:lead_glass"}, "layers": [
+    ["            A            ", "AAAAAAAAAAAAFAAAAAAAAAAAA", "            A            ", "            A            ", "            A            ", "            A            ", "AAAAAAAAAAAAFAAAAAAAAAAAA", "            A            ", "            A            ", "            A            ", "            A            ", "AAAAAAAAAAAAFAAAAAAAAAAAA", "            A            "],
+    ["                         ", "  D    D    D    D    D  ", "                         ", "                         ", "                         ", "                         ", "  D    D    D    D    D  ", "                         ", "                         ", "                         ", "                         ", "  D    D    D    D    D  ", "                         "],
+    ["GCCCGGCCCGGCCCGGCCCGGCCCG", "  E    E    E    E    E  ", "                         ", "                         ", "                         ", "                         ", "  B    B    B    B    B  ", "                         ", "                         ", "                         ", "                         ", "  B    B    B    B    B  ", "                         "],
+    ["                         ", "CCCCCCCCCCCCCCCCCCCCCCCCC", "                         ", "                         ", "                         ", "                         ", "  B    B    B    B    B  ", "                         ", "                         ", "                         ", "                         ", "  B    B    B    B    B  ", "                         "],
+    ["                         ", "                         ", "CCCCCCCCCCCCCCCCCCCCCCCCC", "                         ", "                         ", "GCCCGGCCCGGCCCGGCCCGGCCCG", "  E    E    E    E    E  ", "                         ", "                         ", "                         ", "                         ", "  B    B    B    B    B  ", "                         "],
+    ["                         ", "                         ", "                         ", "                         ", "                         ", "                         ", "CCCCCCCCCCCCCCCCCCCCCCCCC", "                         ", "                         ", "                         ", "                         ", "  B    B    B    B    B  ", "                         "],
+    ["                         ", "                         ", "                         ", "                         ", "                         ", "                         ", "                         ", "CCCCCCCCCCCCCCCCCCCCCCCCC", "                         ", "                         ", "GCCCGGCCCGGCCCGGCCCGGCCCG", "  E    E    E    E    E  ", "                         "],
+    ["                         ", "                         ", "                         ", "                         ", "                         ", "                         ", "                         ", "                         ", "                         ", "                         ", "                         ", "CCCCCCCCCCCCCCCCCCCCCCCCC", "                         "],
+    ["                         ", "                         ", "                         ", "                         ", "                         ", "                         ", "                         ", "                         ", "                         ", "                         ", "                         ", "                         ", "CCCCCCCCCCCCCCCCCCCCCCCCC"]
+  ]},
+  "exile_core:deep_bore": {"name": "Headframe", "assembly": "auxiliary_chamber", "keys": {"A": "minecraft:polished_deepslate", "B": "minecraft:iron_bars", "C": "minecraft:iron_block", "D": "create:shaft", "E": "create:gearbox", "F": "create:metal_girder", "G": "create:mechanical_drill", "H": "exile_core:steel_tiles", "I": "create:flywheel"}, "layers": [
+    ["HAAAAAAAAAAAH", "HAAAAAAAAAAAH", "HAAAAAAAAAAAH", "HAAAAAAAAAAAH", "HAAAAAAAAAAAH", "HAAAAAGAAAAAH", "HAAAAAAAAAAAH", "HAAAAAAAAAAAH", "HAAAAAAAAAAAH", "HAAAAAAAAAAAH", "HAAAAAAAAAAAH"],
+    ["             ", " BB       BB ", " BB       BB ", "             ", "             ", "      D      ", "             ", "             ", " BB       BB ", " BB       BB ", "             "],
+    ["             ", " BB       BB ", " BB       BB ", "             ", "             ", "      D      ", "             ", "             ", " BB       BB ", " BB       BB ", "             "],
+    ["             ", " BB       BB ", " BB       BB ", "             ", "             ", "      D      ", "             ", "             ", " BB       BB ", " BB       BB ", "             "],
+    ["             ", " CC       CC ", " CC       CC ", "             ", "             ", "      D      ", "             ", "             ", " CC       CC ", " CC       CC ", "             "],
+    ["             ", " FAAAAAAAAAF ", " AAAAAAAAAAA ", " AA       AA ", " AA       AA ", " AA   D   AA ", " AA       AA ", " AA       AA ", " AAAAAAAAAAA ", " FAAAAAAAAAF ", "             "],
+    ["             ", " BB       BB ", " BB       BB ", "             ", "             ", "      D      ", "             ", "             ", " BB       BB ", " BB       BB ", "             "],
+    ["             ", " BB       BB ", " BB       BB ", "             ", "             ", "      D      ", "             ", "             ", " BB       BB ", " BB       BB ", "             "],
+    ["             ", " BB       BB ", " BB       BB ", "             ", "             ", "      D      ", "             ", "             ", " BB       BB ", " BB       BB ", "             "],
+    ["             ", " BB       BB ", " BB       BB ", "             ", "             ", "      D      ", "             ", "             ", " BB       BB ", " BB       BB ", "             "],
+    ["             ", " CC       CC ", " CC       CC ", "             ", "             ", "      D      ", "             ", "             ", " CC       CC ", " CC       CC ", "             "],
+    ["             ", " FAAAAAAAAAF ", " AAAAAAAAAAA ", " AA       AA ", " AA       AA ", " AA   D   AA ", " AA       AA ", " AA       AA ", " AAAAAAAAAAA ", " FAAAAAAAAAF ", "             "],
+    ["             ", " BB       BB ", " BB       BB ", "             ", "             ", "      D      ", "             ", "             ", " BB       BB ", " BB       BB ", "             "],
+    ["             ", " BB       BB ", " BB       BB ", "             ", "             ", "      D      ", "             ", "             ", " BB       BB ", " BB       BB ", "             "],
+    ["             ", " BB       BB ", " BB       BB ", "             ", "             ", "      D      ", "             ", "             ", " BB       BB ", " BB       BB ", "             "],
+    ["             ", " BB       BB ", " BB       BB ", "             ", "             ", "      D      ", "             ", "             ", " BB       BB ", " BB       BB ", "             "],
+    ["             ", " CC       CC ", " CC       CC ", "             ", "             ", "      D      ", "             ", "             ", " CC       CC ", " CC       CC ", "             "],
+    ["             ", " FAAAAAAAAAF ", " AAAAAAAAAAA ", " AA       AA ", " AA       AA ", " AA   D   AA ", " AA       AA ", " AA       AA ", " AAAAAAAAAAA ", " FAAAAAAAAAF ", "             "],
+    ["             ", " BB       BB ", " BB       BB ", "             ", "             ", "      D      ", "             ", "             ", " BB       BB ", " BB       BB ", "             "],
+    ["             ", " BB       BB ", " BB       BB ", "             ", "             ", "      D      ", "             ", "             ", " BB       BB ", " BB       BB ", "             "],
+    ["             ", "             ", "  BB     BB  ", "  BB     BB  ", "             ", "      D      ", "             ", "  BB     BB  ", "  BB     BB  ", "             ", "             "],
+    ["             ", "             ", "             ", "   BB   BB   ", "   BB   BB   ", "      D      ", "   BB   BB   ", "   BB   BB   ", "             ", "             ", "             "],
+    ["             ", "             ", "             ", "             ", "    BB BB    ", "    BBDBB    ", "    BB BB    ", "             ", "             ", "             ", "             "],
+    ["             ", "             ", "             ", "    CCCCC    ", "    CCCCC    ", "    CCECC    ", "    CCCCC    ", "    CCCCC    ", "             ", "             ", "             "],
+    ["             ", "             ", "             ", "             ", "     AAA     ", "     IAI     ", "     AAA     ", "             ", "             ", "             ", "             "],
+    ["             ", "             ", "             ", "             ", "     AAA     ", "     AAA     ", "     AAA     ", "             ", "             ", "             ", "             "]
+  ]},
+  "exile_core:dissolving_plant": {"name": "Leach battery", "assembly": "condenser", "keys": {"A": "minecraft:deepslate_bricks", "B": "minecraft:purple_stained_glass", "C": "exile_core:copper_bricks", "D": "create:fluid_pipe", "E": "create:fluid_tank", "F": "exile_core:steel_grate", "G": "create:mechanical_pump"}, "layers": [
+    ["AAAAAAAAAAAAA", "AAAAAAAAAAAAA", "AAAAAAAAAAAAA", "AAAAAAAAAAAAA", "AAAAAAAAAAAAA"],
+    ["             ", " CGC CGC CGC ", " CEC CEC CEC ", " CCC CCC CCC ", "             "],
+    ["             ", " BBB BBB BBB ", " BDB BDB BDB ", " BBB BBB BBB ", "             "],
+    ["             ", " BBB BBB BBB ", " BDBCBDB BDB ", " BBB BBB BBB ", "             "],
+    ["             ", " CCC BBB BBB ", " CFC BDB BDB ", " CCC BBB BBB ", "             "],
+    ["             ", "     CCC CCC ", "     CDCCCDC ", "     CCC CCC ", "             "],
+    ["             ", "     CCC BBB ", "     CFC BDB ", "     CCC BBB ", "             "],
+    ["             ", "         BBB ", "         BDB ", "         BBB ", "             "],
+    ["             ", "         CCC ", "         CFC ", "         CCC ", "             "]
+  ]},
+  "exile_core:evaporation_tower": {"name": "Brine return", "assembly": "condenser", "keys": {"A": "minecraft:terracotta", "B": "create:copper_casing", "C": "minecraft:light_blue_stained_glass", "D": "create:fluid_pipe", "E": "create:mechanical_pump", "F": "exile_core:steel_grate"}, "layers": [
+    ["ADA", "AAA"],
+    ["C C", "B B"],
+    ["C C", "B B"],
+    ["C C", "B B"],
+    ["C C", "B B"],
+    ["FDF", "BEB"]
+  ]},
+  "exile_core:factory_hall": {"name": "Roof ventilators", "assembly": "air_handler", "keys": {"A": "minecraft:deepslate_bricks", "B": "minecraft:iron_bars", "C": "minecraft:polished_andesite", "D": "create:encased_fan", "E": "create:industrial_iron_block", "F": "create:metal_girder"}, "layers": [
+    ["AAAAA", "AAAAA", "AAAAA"],
+    ["B   B", "F   F", "B   B"],
+    ["ECCCE", "CCCCC", "ECCCE"],
+    [" A A ", " A A ", " A A "],
+    [" B B ", " B B ", " B B "],
+    [" D D ", " C C ", " D D "]
+  ]},
+  "exile_core:field_gantry": {"name": "Cable tensioner", "assembly": "auxiliary_chamber", "keys": {"A": "minecraft:spruce_planks", "B": "minecraft:iron_block", "C": "create:shaft", "D": "create:gearbox", "E": "create:cogwheel"}, "layers": [
+    ["AAA", "ADA", "AAA"],
+    ["B B", "ACA", "B B"],
+    ["   ", "ECE", "   "]
+  ]},
+  "exile_core:fish_weir": {"name": "Sorting sluice", "assembly": "recovery_assembly", "keys": {"A": "minecraft:stripped_oak_log", "B": "minecraft:oak_slab", "C": "minecraft:iron_bars", "D": "create:chute", "E": "minecraft:spruce_trapdoor"}, "layers": [
+    ["EAE", "BDB", "AAA"],
+    ["C C", "   ", "C C"]
+  ]},
+  "exile_core:fusion_reactor": {"name": "Toroidal confinement bank", "assembly": "heat_exchanger", "keys": {"A": "minecraft:polished_blackstone", "B": "minecraft:sea_lantern", "C": "minecraft:iron_block", "D": "exile_core:resonance_coil", "E": "exile_core:lead_glass", "F": "oritech:machine_core_3", "G": "exile_core:steel_tiles", "H": "exile_core:starsteel_block", "I": "exile_core:logic_gate_lamp"}, "layers": [
+    ["               IFI               ", "               BBB               ", "          GGGGGBBBGGGGG          ", "         GGAAAAAAAAAAAGG         ", "        GAAAAAAAAAAAAAAAG        ", "     GGGAAAAA   A   AAAAAGGG     ", "     GGAAAA A       A AAAAGG     ", "     GAAA               AAAG     ", "    GAAAAA             AAAAAG    ", "   GAAA A               A AAAG   ", "  GGAAA                   AAAGG  ", "  GAAA                     AAAG  ", "  GAAAA                   AAAAG  ", "  GAA                       AAG  ", "  GAA                       AAG  ", " GGAA                       AAGG ", " GAAAA                     AAAAG ", " GGAA                       AAGG ", "  GAA                       AAG  ", "  GAA                       AAG  ", "  GAAAA                   AAAAG  ", "  GAAA                     AAAG  ", "  GGAAA                   AAAGG  ", "   GAAA A               A AAAG   ", "    GAAAAA             AAAAAG    ", "     GAAA               AAAG     ", "     GGAAAA A       A AAAAGG     ", "     GGGAAAAA   A   AAAAAGGG     ", "        GAAAAAAAAAAAAAAAG        ", "         GGAAAAAAAAAAAGG         ", "          GGGGGGAGGGGGG          ", "               GGG               ", "                                 "],
+    ["                                 ", "               CCC               ", "          CC         CC          ", "                                 ", "                                 ", "     CC         C         CC     ", "     C      C       C      C     ", "                                 ", "         C             C         ", "        C               C        ", "  C                           C  ", "  C                           C  ", "      C                   C      ", "                                 ", "                                 ", " C                             C ", " C   C                     C   C ", " C                             C ", "                                 ", "                                 ", "      C                   C      ", "  C                           C  ", "  C                           C  ", "        C               C        ", "         C             C         ", "                                 ", "     C      C       C      C     ", "     CC         C         CC     ", "                                 ", "                                 ", "          CC         CC          ", "               CCC               ", "                                 "],
+    ["                                 ", "               CCC               ", "          CC         CC          ", "                                 ", "                                 ", "     CC         C         CC     ", "     C      C       C      C     ", "                                 ", "         C             C         ", "        C               C        ", "  C                           C  ", "  C                           C  ", "      C                   C      ", "                                 ", "                                 ", " C                             C ", " C   C                     C   C ", " C                             C ", "                                 ", "                                 ", "      C                   C      ", "  C                           C  ", "  C                           C  ", "        C               C        ", "         C             C         ", "                                 ", "     C      C       C      C     ", "     CC         C         CC     ", "                                 ", "                                 ", "          CC         CC          ", "               CCC               ", "                                 "],
+    ["                                 ", "               CCC               ", "          CC         CC          ", "                                 ", "                                 ", "     CC         C         CC     ", "     C      C       C      C     ", "                                 ", "         C             C         ", "        C               C        ", "  C                           C  ", "  C                           C  ", "      C                   C      ", "                                 ", "                                 ", " C                             C ", " C   C                     C   C ", " C                             C ", "                                 ", "                                 ", "      C                   C      ", "  C                           C  ", "  C                           C  ", "        C               C        ", "         C             C         ", "                                 ", "     C      C       C      C     ", "     CC         C         CC     ", "                                 ", "                                 ", "          CC         CC          ", "               CCC               ", "                                 "],
+    ["                                 ", "               CCC               ", "          CC         CC          ", "           BBBBBBBBBBB           ", "         BBBEEEEEEEEEBBB         ", "     CC BBEE    C    EEBB CC     ", "     C BEE  C       C  EEB C     ", "      BEE               EEB      ", "     BEE C             C EEB     ", "    BBE C               C EBB    ", "  C BE                     EB C  ", "  CBBE                     EBBC  ", "   BE C                   C EB   ", "   BE                       EB   ", "   BE                       EB   ", " C BE                       EB C ", " C BEC                     CEB C ", " C BE                       EB C ", "   BE                       EB   ", "   BE                       EB   ", "   BE C                   C EB   ", "  CBBE                     EBBC  ", "  C BE                     EB C  ", "    BBE C               C EBB    ", "     BEE C             C EEB     ", "      BEE               EEB      ", "     C BEE  C       C  EEB C     ", "     CC BBEE    C    EEBB CC     ", "         BBBEEEEEEEEEBBB         ", "           BBBBBBBBBBB           ", "          CC         CC          ", "               CCC               ", "                                 "],
+    ["                                 ", "               CCC               ", "          CC         CC          ", "                                 ", "                                 ", "     CC         C         CC     ", "     C      C       C      C     ", "                                 ", "         C             C         ", "        C               C        ", "  C                           C  ", "  C                           C  ", "      C                   C      ", "                                 ", "                                 ", " C                             C ", " C   C                     C   C ", " C                             C ", "                                 ", "                                 ", "      C                   C      ", "  C                           C  ", "  C                           C  ", "        C               C        ", "         C             C         ", "                                 ", "     C      C       C      C     ", "     CC         C         CC     ", "                                 ", "                                 ", "          CC         CC          ", "               CCC               ", "                                 "],
+    ["                                 ", "               CCC               ", "          CC         CC          ", "                                 ", "                                 ", "     CC         C         CC     ", "     C      C       C      C     ", "                                 ", "         C             C         ", "        C               C        ", "  C                           C  ", "  C                           C  ", "      C                   C      ", "                                 ", "                                 ", " C                             C ", " C   C                     C   C ", " C                             C ", "                                 ", "                                 ", "      C                   C      ", "  C                           C  ", "  C                           C  ", "        C               C        ", "         C             C         ", "                                 ", "     C      C       C      C     ", "     CC         C         CC     ", "                                 ", "                                 ", "          CC         CC          ", "               CCC               ", "                                 "],
+    ["                                 ", "               CCC               ", "          CC         CC          ", "                                 ", "                                 ", "     CC         C         CC     ", "     C      C       C      C     ", "                                 ", "         C             C         ", "        C               C        ", "  C                           C  ", "  C                           C  ", "      C                   C      ", "                                 ", "                                 ", " C                             C ", " C   C                     C   C ", " C                             C ", "                                 ", "                                 ", "      C                   C      ", "  C                           C  ", "  C                           C  ", "        C               C        ", "         C             C         ", "                                 ", "     C      C       C      C     ", "     CC         C         CC     ", "                                 ", "                                 ", "          CC         CC          ", "               CCC               ", "                                 "],
+    ["                                 ", "               CHC               ", "          CC    C    CC          ", "          CC    D    CC          ", "           D    C    D           ", "     CC    CC   C   CC    CC     ", "     CCD    C       C    DCC     ", "      DDC               CDD      ", "       CCC             CCC       ", "        C               C        ", "  CC                         CC  ", "  CCDC                     CDCC  ", "     CC                   CC     ", "                                 ", "                                 ", " C                             C ", " HCDCC                     CCDCH ", " C                             C ", "                                 ", "                                 ", "     CC                   CC     ", "  CCDC                     CDCC  ", "  CC                         CC  ", "        C               C        ", "       CCC             CCC       ", "      DDC               CDD      ", "     CCD    C       C    DCC     ", "     CC    CC   C   CC    CC     ", "           D    C    D           ", "          CC    D    CC          ", "          CC    C    CC          ", "               CHC               ", "                                 "]
+  ]},
+  "exile_core:gas_wash_plant": {"name": "Counterflow scrubber", "assembly": "condenser", "keys": {"A": "minecraft:deepslate_bricks", "B": "minecraft:green_stained_glass", "C": "exile_core:copper_bricks", "D": "create:fluid_pipe", "E": "create:encased_fan", "F": "exile_core:steel_grate", "G": "create:mechanical_pump"}, "layers": [
+    ["AAAAAAAAA", "AAAAAAAAA", "AAAAAAAAA", "AAAAAAAAA", "AAAAAAAAA"],
+    ["         ", " CGC CGC ", " CEC CEC ", " CCC CCC ", "         "],
+    ["         ", " BBB BBB ", " BDB BDB ", " BBB BBB ", "         "],
+    ["         ", " BBB BBB ", " BDB BDB ", " BBB BBB ", "         "],
+    ["         ", " BBB BBB ", " BDB BDB ", " BBB BBB ", "         "],
+    ["         ", " CCC CCC ", " CDC CDC ", " CCC CCC ", "         "],
+    ["         ", " BBB BBB ", " BDBCBDB ", " BBB BBB ", "         "],
+    ["         ", " CCC BBB ", " CFC BDB ", " CCC BBB ", "         "],
+    ["         ", "     BBB ", "     BDB ", "     BBB ", "         "],
+    ["         ", "     CCC ", "     CDC ", "     CCC ", "         "],
+    ["         ", "     BBB ", "     BDB ", "     BBB ", "         "],
+    ["         ", "     CCC ", "     CFC ", "     CCC ", "         "]
+  ]},
+  "exile_core:grain_silo": {"name": "Side bin", "assembly": "pressure_vessel", "keys": {"A": "minecraft:spruce_planks", "B": "minecraft:stripped_spruce_log", "C": "minecraft:hay_block", "D": "create:chute", "E": "minecraft:spruce_trapdoor"}, "layers": [
+    ["ADA", "AAA", "AAA"],
+    ["BEB", "ACA", "BAB"],
+    ["BEB", "ACA", "BAB"],
+    ["BEB", "ACA", "BAB"],
+    ["AAA", "AAA", "AAA"],
+    ["   ", " D ", "   "]
+  ]},
+  "exile_core:grand_assembly": {"name": "Parts carousel", "assembly": "pressure_vessel", "keys": {"A": "minecraft:polished_andesite", "B": "minecraft:iron_bars", "C": "create:brass_casing", "D": "create:depot", "E": "create:gearbox", "F": "create:shaft", "G": "create:deployer", "H": "create:metal_girder"}, "layers": [
+    [" AAA ", "AAAAA", " AAA "],
+    [" B B ", " BEB ", " B B "],
+    [" ADA ", "ACCCA", " AAA "],
+    [" H H ", " BFB ", " H H "],
+    [" AAA ", "AAGAA", " AAA "]
+  ]},
+  "exile_core:great_cauldron": {"name": "Bottling bench", "assembly": "auxiliary_chamber", "keys": {"A": "minecraft:oak_planks", "B": "minecraft:glass", "C": "create:copper_casing", "D": "exile_core:cauldron", "E": "create:fluid_pipe"}, "layers": [
+    ["AEA", "AAA"],
+    ["BCB", "CDC"]
+  ]},
+  "exile_core:greenhouse": {"name": "Thermal bed", "assembly": "heat_exchanger", "keys": {"A": "minecraft:mud_bricks", "B": "create:copper_casing", "C": "minecraft:glass", "D": "create:fluid_pipe", "E": "exile_core:steel_grate"}, "layers": [
+    ["ADA", "AAA", "ADA"],
+    ["CBC", "CBC", "CBC"],
+    ["   ", " E ", "   "]
+  ]},
+  "exile_core:heartblood_circle": {"name": "Votive shrine", "assembly": "pressure_vessel", "keys": {"A": "minecraft:chiseled_stone_bricks", "B": "minecraft:chiseled_polished_blackstone", "C": "minecraft:red_stained_glass", "D": "neovitae:bloodstone", "E": "neovitae:rune_blank", "F": "minecraft:red_nether_bricks"}, "layers": [
+    ["FAF", "ADA", "FAF"],
+    ["B B", " C ", "B B"],
+    ["   ", " C ", "   "],
+    ["   ", " E ", "   "]
+  ]},
+  "exile_core:kiln": {"name": "Recuperator", "assembly": "heat_exchanger", "keys": {"A": "minecraft:bricks", "B": "minecraft:terracotta", "C": "create:copper_casing", "D": "create:encased_fan", "E": "exile_core:cast_iron_bricks"}, "layers": [
+    ["ADA", "ACA"],
+    ["B B", "ACA"],
+    ["AAA", "EBE"],
+    ["   ", " B "]
+  ]},
+  "exile_core:latex_works": {"name": "Drying harp", "assembly": "auxiliary_chamber", "keys": {"A": "minecraft:jungle_planks", "B": "minecraft:iron_bars", "C": "minecraft:stripped_jungle_log", "D": "minecraft:chain", "E": "create:shaft"}, "layers": [
+    ["AAA", "AAA", "AAA"],
+    ["C C", "D D", "C C"],
+    ["C C", "B B", "C C"],
+    ["AEA", "B B", "AEA"]
+  ]},
+  "exile_core:lumber_factory": {"name": "Log magazine", "assembly": "pressure_vessel", "keys": {"A": "minecraft:spruce_log", "B": "minecraft:spruce_planks", "C": "minecraft:oak_fence", "D": "create:chute", "E": "create:andesite_casing"}, "layers": [
+    ["BDB", "BBB", "BBB", "BBB"],
+    ["CAC", "EAE", "EAE", "CAC"],
+    ["CAC", " A ", " A ", "CAC"]
+  ]},
+  "exile_core:machine_shop": {"name": "Change gear rack", "assembly": "auxiliary_chamber", "keys": {"A": "minecraft:iron_block", "B": "create:andesite_casing", "C": "create:cogwheel", "D": "create:gearbox", "E": "create:shaft"}, "layers": [
+    ["ADA", "BBB"],
+    ["BCB", "BEB"],
+    ["   ", " C "]
+  ]},
+  "exile_core:milking_parlour": {"name": "Chilled header", "assembly": "auxiliary_chamber", "keys": {"A": "minecraft:oak_planks", "B": "create:copper_casing", "C": "minecraft:white_stained_glass", "D": "create:fluid_tank", "E": "create:fluid_pipe"}, "layers": [
+    ["AAAAA", "AAAAA"],
+    ["CBCBC", "BBDBB"],
+    ["  E  ", "  E  "]
+  ]},
+  "exile_core:observatory": {"name": "Meridian sight", "assembly": "auxiliary_chamber", "keys": {"A": "ars_nouveau:sourcestone", "B": "minecraft:amethyst_block", "C": "minecraft:tinted_glass", "D": "ars_nouveau:arcane_core", "E": "ars_nouveau:arcane_pedestal", "F": "ars_nouveau:scryers_crystal", "G": "botania:managlass"}, "layers": [
+    [" A ", "ADA", " A "],
+    ["   ", "AAA", "   "],
+    ["   ", " E ", "   "],
+    ["   ", " B ", "   "],
+    ["   ", "GCG", "   "],
+    ["   ", " F ", "   "]
+  ]},
+  "exile_core:power_loom": {"name": "Warp creel", "assembly": "auxiliary_chamber", "keys": {"A": "minecraft:spruce_planks", "B": "minecraft:white_wool", "C": "minecraft:stripped_birch_log", "D": "create:shaft", "E": "create:cogwheel", "F": "minecraft:red_wool"}, "layers": [
+    ["AAAAA", "AAAAA"],
+    ["CBCBC", "C C C"],
+    ["CBCFC", "C C C"],
+    ["DAEAD", "     "]
+  ]},
+  "exile_core:reclaimer": {"name": "Magnetic separator", "assembly": "condenser", "keys": {"A": "minecraft:deepslate_bricks", "B": "minecraft:iron_block", "C": "minecraft:redstone_block", "D": "create:chute", "E": "exile_core:resonance_coil", "F": "create:shaft"}, "layers": [
+    ["AFA", "ADA", "AAA"],
+    ["B B", "B B", "B B"],
+    ["ECE", "   ", "ECE"]
+  ]},
+  "exile_core:sintering_furnace": {"name": "Flue battery", "assembly": "condenser", "keys": {"A": "minecraft:deepslate_bricks", "B": "minecraft:bricks", "C": "exile_core:copper_bricks", "D": "minecraft:iron_bars", "E": "create:blaze_burner", "F": "exile_core:steel_grate", "G": "create:encased_fan"}, "layers": [
+    ["AAAAAAAAAAAAA", "AAAAAAAAAAAAA", "AAAAAAAAAAAAA", "AAAAAAAAAAAAA", "AAAAAAAAAAAAA"],
+    ["             ", " CGC CGC CGC ", " CEC CEC CEC ", " CCC CCC CCC ", "             "],
+    ["             ", " BBB BBB BBB ", " BDB BDB BDB ", " BBB BBB BBB ", "             "],
+    ["             ", " BBB BBB BBB ", " BDB BDB BDB ", " BBB BBB BBB ", "             "],
+    ["             ", " BBB BBB BBB ", " BDB BDB BDB ", " BBB BBB BBB ", "             "],
+    ["             ", " CCC CCC CCC ", " CDC CDC CDC ", " CCC CCC CCC ", "             "],
+    ["             ", " BBB BBB BBB ", " BDBCBDBCBDB ", " BBB BBB BBB ", "             "],
+    ["             ", " BBB CCC BBB ", " BDB CFC BDB ", " BBB CCC BBB ", "             "],
+    ["             ", " BBB     BBB ", " BDB     BDB ", " BBB     BBB ", "             "],
+    ["             ", " CCC     CCC ", " CDC     CDC ", " CCC     CCC ", "             "],
+    ["             ", " CCC     CCC ", " CFC     CFC ", " CCC     CCC ", "             "]
+  ]},
+  "exile_core:spring_house": {"name": "Ice crib", "assembly": "condenser", "keys": {"A": "minecraft:stone_bricks", "B": "minecraft:packed_ice", "C": "minecraft:spruce_slab", "D": "create:fluid_pipe", "E": "minecraft:glass"}, "layers": [
+    ["ADA", "ADA"],
+    ["ABA", "EBE"],
+    ["CCC", "CCC"]
+  ]},
+  "exile_core:stoneworks_yard": {"name": "Slab return", "assembly": "auxiliary_chamber", "keys": {"A": "minecraft:polished_andesite", "B": "minecraft:smooth_stone", "C": "minecraft:iron_bars", "D": "create:shaft", "E": "create:andesite_casing"}, "layers": [
+    ["ADA", "EBE", "EBE", "ADA"],
+    ["C C", "   ", "   ", "C C"],
+    ["BBB", "   ", "   ", "BBB"]
+  ]},
+  "exile_core:storehouse": {"name": "High bay", "assembly": "pressure_vessel", "keys": {"A": "minecraft:spruce_planks", "B": "minecraft:stripped_spruce_log", "C": "minecraft:spruce_fence", "D": "create:chute", "E": "create:item_vault", "F": "minecraft:spruce_trapdoor"}, "layers": [
+    ["AADAA", "AAEAA"],
+    ["BCBCB", "B B B"],
+    ["AFAFA", "AAAAA"],
+    ["BCBCB", "B B B"],
+    ["AAAAA", "AAAAA"]
+  ]},
+  "exile_core:teleporter_pad": {"name": "Phase arch", "assembly": "heat_exchanger", "keys": {"A": "minecraft:obsidian", "B": "minecraft:crying_obsidian", "C": "minecraft:purple_stained_glass", "D": "ars_nouveau:arcane_core", "E": "ars_nouveau:source_gem_block", "F": "botania:managlass", "G": "exile_core:resonance_coil"}, "layers": [
+    ["AAGAA", " AAA "],
+    ["E   E", "     "],
+    ["A   A", "     "],
+    ["C   C", "     "],
+    ["BFDFB", "     "],
+    ["  C  ", "     "]
+  ]},
+  "exile_core:trip_hammer_forge": {"name": "Drop weight", "assembly": "air_handler", "keys": {"A": "minecraft:stone_bricks", "B": "minecraft:iron_block", "C": "minecraft:stripped_oak_log", "D": "create:mechanical_piston", "E": "create:shaft", "F": "create:metal_girder"}, "layers": [
+    ["AAA", "AAA"],
+    ["C C", "F F"],
+    ["CBC", "C C"],
+    ["ADA", "CEC"]
+  ]},
+  "exile_core:windmill": {"name": "Gear loft", "assembly": "air_handler", "keys": {"A": "minecraft:stripped_spruce_log", "B": "minecraft:spruce_planks", "C": "create:cogwheel", "D": "create:gearbox", "E": "create:shaft", "F": "create:andesite_casing"}, "layers": [
+    ["AEA", "A A"],
+    ["FCF", "B B"],
+    ["ADA", "BBB"]
+  ]},
+  "exile_frontier:rift_stabilizer": {"name": "Reference crystal", "assembly": "heat_exchanger", "keys": {"A": "minecraft:polished_blackstone", "B": "minecraft:amethyst_block", "C": "minecraft:tinted_glass", "D": "ars_nouveau:source_gem_block", "E": "ars_nouveau:arcane_pedestal", "F": "exile_core:resonance_coil", "G": "botania:managlass"}, "layers": [
+    [" AFA ", "AAEAA", " AFA "],
+    [" C C ", "AGDGA", " C C "],
+    ["     ", " BBB ", "     "],
+    ["     ", " BDB ", "     "],
+    ["     ", "  B  ", "     "]
+  ]},
+  "hbm:rbmk": {"name": "Emergency condenser bank", "assembly": "heat_exchanger", "keys": {"A": "minecraft:polished_deepslate", "B": "minecraft:light_gray_concrete", "C": "minecraft:iron_block", "D": "create:fluid_pipe", "E": "exile_core:steel_grate", "F": "create:mechanical_pump", "G": "exile_core:lead_bricks"}, "layers": [
+    ["GGGGGGGGGGGGGGG", "AAAAAAAAAAAAAAA", "AAAAAAAAAAAAAAA", "AAFAAAAFAAAAFAA", "AAAAAAAAAAAAAAA", "AAAAAAAAAAAAAAA", "AAAAAAAAAAAAAAA"],
+    ["               ", "               ", " BBB  BBB  BBB ", " BDB  BDB  BDB ", " BBB  BBB  BBB ", "               ", "               "],
+    ["               ", "               ", " BBB  BBB  BBB ", " BDB  BDB  BDB ", " BBB  BBB  BBB ", "               ", "               "],
+    ["               ", "               ", " BBB  BBB  BBB ", " BDB  BDB  BDB ", " BBB  BBB  BBB ", "               ", "               "],
+    ["               ", "               ", " CCC  CCC  CCC ", " CDC  CDC  CDC ", " CCC  CCC  CCC ", "               ", "               "],
+    ["               ", "               ", " BBB  BBB  BBB ", " BDB  BDB  BDB ", " BBB  BBB  BBB ", "               ", "               "],
+    ["               ", "               ", " BBB  BBB  BBB ", " BDB  BDB  BDB ", " BBB  BBB  BBB ", "               ", "               "],
+    ["               ", "               ", " BBB  BBB  BBB ", " BDB  BDB  BDB ", " BBB  BBB  BBB ", "               ", "               "],
+    ["               ", " CCCCCCCCCCCCC ", " CCC  CCC  CCC ", " CDC  CDC  CDC ", " CCC  CCC  CCC ", " CCCCCCCCCCCCC ", "               "],
+    ["               ", "               ", " BBB  BBB  BBB ", " BDB  BDB  BDB ", " BBB  BBB  BBB ", "               ", "               "],
+    ["               ", "               ", " BBB  BBB  BBB ", " BDB  BDB  BDB ", " BBB  BBB  BBB ", "               ", "               "],
+    ["               ", "               ", " BBB  BBB  BBB ", " BDB  BDB  BDB ", " BBB  BBB  BBB ", "               ", "               "],
+    ["               ", "               ", " CCC  CCC  CCC ", " CDC  CDC  CDC ", " CCC  CCC  CCC ", "               ", "               "],
+    ["               ", "               ", " BBB  BBB  BBB ", " BDB  BDB  BDB ", " BBB  BBB  BBB ", "               ", "               "],
+    ["               ", "               ", " BBB  BBB  BBB ", " BDB  BDB  BDB ", " BBB  BBB  BBB ", "               ", "               "],
+    ["               ", "               ", " BBB  BBB  BBB ", " BDB  BDB  BDB ", " BBB  BBB  BBB ", "               ", "               "],
+    ["               ", "               ", " CCC  CCC  CCC ", " CDC  CDC  CDC ", " CCC  CCC  CCC ", "               ", "               "],
+    ["               ", "               ", " BEB  BEB  BEB ", " BEB  BEB  BEB ", " BEB  BEB  BEB ", "               ", "               "]
+  ]}
+}

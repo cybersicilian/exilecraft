@@ -51,6 +51,12 @@ public final class ServiceGameTest {
         int before = com.cybersicilian.exile_core.alchemy.GreatCauldron.batch(level, vat);
         level.setBlockAndUpdate(core.above(), block("create:brass_casing").defaultBlockState());
         h.assertTrue(com.cybersicilian.exile_core.alchemy.GreatCauldron.batch(level, vat) == before + 1, "brass bottles");
+        var link = ServiceLink.from(level, core, Direction.SOUTH);
+        var yard = ServiceYards.plan(link, link.module(level));
+        for (var cell : yard.cells()) level.setBlockAndUpdate(cell.at(link), block(cell.block().toString()).defaultBlockState());
+        h.assertTrue(com.cybersicilian.exile_core.alchemy.GreatCauldron.batch(level, vat) == before + 2, "complete bottling bench");
+        level.removeBlock(yard.cells().getLast().at(link), false);
+        h.assertTrue(com.cybersicilian.exile_core.alchemy.GreatCauldron.batch(level, vat) == before + 1, "incomplete bench");
         level.setBlockAndUpdate(core, block("exile_core:cobalt_machine_core").defaultBlockState());
         h.assertTrue(com.cybersicilian.exile_core.alchemy.GreatCauldron.batch(level, vat) == before + 3, "cobalt bottles");
         level.removeBlock(core.above(), false);

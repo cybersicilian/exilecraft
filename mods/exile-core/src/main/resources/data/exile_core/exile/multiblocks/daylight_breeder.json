@@ -3,10 +3,10 @@
   "controller": "B",
   "layers": [
     [
-      "FBF"
+      "hBF"
     ],
     [
-      "GGG"
+      "GlG"
     ]
   ],
   "keys": {
@@ -15,23 +15,29 @@
       "#c:storage_blocks/copper"
     ],
     "F": [
+      "exile_core:silver_bricks",
       "minecraft:iron_block",
       "#c:storage_blocks/iron"
     ],
     "G": [
+      "minecraft:daylight_detector",
       "minecraft:glass",
       "#c:glass_blocks"
-    ]
+    ],
+    "l": "exile_core:lumen_lens",
+    "h": "exile_core:lead_bricks"
   },
   "form": {
     "model": "exile_core:formed/daylight_breeder",
     "body": {"scale": 1, "at": [8, 14, 8.25]},
     "signature": {"part": "collectors", "model": "exile_core:formed/daylight_breeder_collectors", "pivot": [8, 26, 8], "axis": "x", "motion": "rock", "swing": 18, "scale": 1},
-    "dress": [{"model": "exile_core:formed/daylight_breeder_tritium", "when": ["key:tritium"], "lit": true}],
+    "dress": [{"model": "exile_core:formed/daylight_breeder_tritium", "when": ["key:tritium"], "lit": true}, {"model": "exile_core:formed/daylight_breeder_index", "slide": "$cycle", "axis": "x", "step": 20}],
     "parts": {
       "B": "blanket",
       "F": "frame",
-      "G": "collector"
+      "G": "collector",
+      "l": "collector",
+      "h": "frame"
     }
   },
   "upgrades": {
@@ -42,6 +48,12 @@
     "daylight_breeder": {
       "breed_ticks": 1200,
       "tritium_cap": 64
+    },
+    "plan": {
+      "shape_keys": {
+        "l": "G",
+        "h": "F"
+      }
     }
   }
 }

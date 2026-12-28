@@ -3,28 +3,38 @@
   "controller": "C",
   "layers": [
     [
-      "BBBBB",
+      "aBbBa",
       " BBCB"
     ],
     [
-      "S B S",
+      "d c d",
       " S   "
     ],
     [
-      "  B  ",
+      "  e  ",
       "     "
     ]
   ],
   "keys": {
     "B": "minecraft:blackstone",
     "S": "minecraft:iron_bars",
-    "C": "exile_core:steel_bricks"
+    "C": "exile_core:steel_bricks",
+    "a": "create:andesite_casing",
+    "b": "create:gearbox",
+    "c": "create:mechanical_piston",
+    "d": "exile_core:steel_pillar",
+    "e": "create:crushing_wheel"
   },
   "form": {
     "parts": {
       "C": "plate",
       "S": "frame",
-      "B": "bed"
+      "B": "bed",
+      "a": "bed",
+      "b": "bed",
+      "d": "frame",
+      "c": "bed",
+      "e": "bed"
     },
     "control": {
       "part": "plate",

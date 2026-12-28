@@ -96,6 +96,10 @@ class Pattern:
                 for x, ch in enumerate(row):
                     if ch != " ":
                         self.at[(x, y, z)] = ch
+        # A socket can use a different block while retaining the original shape
+        # and machine role, e.g. the stator bearings in an iron frame.
+        aliases = data.get("properties", {}).get("plan", {}).get("shape_keys", {})
+        self.at = {c: aliases.get(key, key) for c, key in self.at.items()}
         self.ctrl = next(c for c, ch in sorted(self.at.items()) if ch == data["controller"])
         control = self.form.get("control") or {}
         part = control.get("part")
@@ -268,6 +272,14 @@ def uv(face, t):
     return [u0, v0, u1, v1]
 
 
+def compact_model(text):
+    """Keep exported elements grouped. The editable source is the drawing."""
+    lines = text.splitlines()
+    faces = lines[6:-2]
+    stride = max(1, (len(faces) + 579) // 580)
+    return '\n'.join(lines[:6] + [''.join(faces[i:i+stride]) for i in range(0,len(faces),stride)] + lines[-2:]) + '\n'
+
+
 def model_json(shape: Shape, space: Space, era: str, comment: str, sheet: str = "exile_core:formed/") -> str:
     names: dict[str, str] = {}
 
@@ -317,6 +329,7 @@ class Look:
         self.body = Shape()
         self.sig = None      # (part, Shape, pivot, axis, motion, swing, cycle)
         self.dress = []      # (suffix, Shape, keys)
+        self.architecture = False
         self.keep_signature = False   # the definition's own signature stands (the windmill's sails)
 
     def signature(self, part, pivot, axis, motion, swing=0, cycle=None) -> Shape:
@@ -1078,13 +1091,13 @@ def build(p: Pattern, look: Look, res: Path):
         dress.append(entry)
     if dress:
         keys["dress"] = dress
-    if look.body.tile:
+    if look.body.tile or look.architecture:
         from stock_materials import stock, swatch
         colours = stock(look.era)
         for path, text in files.items():
             for source, code in STOCK[look.era].items():
                 text = text.replace(f'/{source}"', f'/{swatch(code, colours[code])}"')
-            files[path] = text
+            files[path] = compact_model(text) if look.architecture else text
     return files, keys
 
 
@@ -1144,6 +1157,8 @@ def plan():
     for res, ns, path, data, (make, act) in targets():
         p = Pattern(path.stem, data, ns)
         look = make(p)
+        import architecture
+        architecture.apply(p, look)
         files, keys = build(p, look, res)
         if look.keep_signature:
             keys.pop("signature", None)
@@ -1178,6 +1193,8 @@ def preview(folder: Path) -> None:
     for res, ns, path, data, (make, _) in targets():
         p = Pattern(path.stem, data, ns)
         look = make(p)
+        import architecture
+        architecture.apply(p, look)
         boxes = [(b, 0) for b in look.body.all_boxes()]
         if look.sig:
             boxes += [(b, 1) for b in look.sig[1].all_boxes()]

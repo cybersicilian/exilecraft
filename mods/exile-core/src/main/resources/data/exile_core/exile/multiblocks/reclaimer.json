@@ -56,9 +56,9 @@
   },
   "form": {
     "model": "exile_core:formed/reclaimer",
-    "body": {"scale": 1.6667, "at": [-8, 8, -8]},
+    "body": {"scale": 1.6667, "at": [-8, 14.88, -8]},
     "signature": {"part": "ram", "model": "exile_core:formed/reclaimer_ram", "pivot": [24, 24, -8], "axis": "y", "motion": "slide", "swing": -5, "scale": 1},
-    "dress": [{"model": "exile_core:formed/reclaimer_sludge", "level": "sludge", "of": 64, "base": 0}],
+    "dress": [{"model": "exile_core:formed/reclaimer_sludge", "level": "sludge", "of": 64, "base": 0}, {"model": "exile_core:formed/reclaimer_sieve", "slide": "$cycle", "axis": "x", "step": 4}],
     "keep": [
       "W",
       "I",

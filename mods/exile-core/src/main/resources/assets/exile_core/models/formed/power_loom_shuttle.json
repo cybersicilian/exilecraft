@@ -1,0 +1,22 @@
+{
+  "__comment": "The formed power loom's shuttle: state on its body, in the body's space (FormLook.Dress). Written by tools/multiblocks/formed_models.py. Do not edit by hand.",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {"particle": "exile_core:formed/foundry/stock_a_69446a", "t0": "exile_core:formed/foundry/stock_a_69446a", "t1": "exile_core:formed/foundry/stock_t_ebaf56"},
+  "elements": [
+    {"from": [-12.48, 4.5, 11.36], "to": [-12.4644, 6.42, 13.92], "faces": {"west": {"uv": [11.36, 13.76, 13.92, 15.68], "texture": "#t0"}}},
+    {"from": [-5.2956, 4.5, 11.36], "to": [-5.28, 6.42, 13.92], "faces": {"east": {"uv": [11.36, 13.76, 13.92, 15.68], "texture": "#t0"}}},
+    {"from": [-12.32, 4.98, 13.92], "to": [-12.3044, 5.94, 14.4], "faces": {"west": {"uv": [13.92, 14.24, 14.4, 15.2], "texture": "#t1"}}},
+    {"from": [-10.8956, 4.98, 13.92], "to": [-10.88, 5.94, 14.4], "faces": {"east": {"uv": [13.92, 14.24, 14.4, 15.2], "texture": "#t1"}}},
+    {"from": [-12.48, 4.5, 11.36], "to": [-5.28, 4.5156, 13.92], "faces": {"down": {"uv": [3.52, 11.36, 10.72, 13.92], "texture": "#t0"}}},
+    {"from": [-12.48, 6.4044, 11.36], "to": [-5.28, 6.42, 13.92], "faces": {"up": {"uv": [3.52, 11.36, 10.72, 13.92], "texture": "#t0"}}},
+    {"from": [-12.32, 4.98, 13.92], "to": [-10.88, 4.9956, 14.4], "faces": {"down": {"uv": [3.68, 13.92, 5.12, 14.4], "texture": "#t1"}}},
+    {"from": [-12.32, 5.9244, 13.92], "to": [-10.88, 5.94, 14.4], "faces": {"up": {"uv": [3.68, 13.92, 5.12, 14.4], "texture": "#t1"}}},
+    {"from": [-12.48, 4.5, 11.36], "to": [-5.28, 6.42, 11.3756], "faces": {"north": {"uv": [3.52, 13.76, 10.72, 15.68], "texture": "#t0"}}},
+    {"from": [-12.48, 4.5, 13.9044], "to": [-12.32, 6.42, 13.92], "faces": {"south": {"uv": [3.52, 13.76, 3.68, 15.68], "texture": "#t0"}}},
+    {"from": [-12.32, 4.5, 13.9044], "to": [-10.88, 4.98, 13.92], "faces": {"south": {"uv": [3.68, 15.2, 5.12, 15.68], "texture": "#t0"}}},
+    {"from": [-12.32, 5.94, 13.9044], "to": [-10.88, 6.42, 13.92], "faces": {"south": {"uv": [3.68, 13.76, 5.12, 14.24], "texture": "#t0"}}},
+    {"from": [-10.88, 4.5, 13.9044], "to": [-5.28, 6.42, 13.92], "faces": {"south": {"uv": [5.12, 13.76, 10.72, 15.68], "texture": "#t0"}}},
+    {"from": [-12.32, 4.98, 14.3844], "to": [-10.88, 5.94, 14.4], "faces": {"south": {"uv": [3.68, 14.24, 5.12, 15.2], "texture": "#t1"}}}
+  ]
+}

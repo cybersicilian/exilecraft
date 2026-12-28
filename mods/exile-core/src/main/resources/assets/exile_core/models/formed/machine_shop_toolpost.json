@@ -1,0 +1,22 @@
+{
+  "__comment": "The formed machine shop's toolpost: state on its body, in the body's space (FormLook.Dress). Written by tools/multiblocks/formed_models.py. Do not edit by hand.",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {"particle": "exile_core:formed/mill/stock_g_414651", "t0": "exile_core:formed/mill/stock_g_414651", "t1": "exile_core:formed/mill/stock_t_ebaf56"},
+  "elements": [
+    {"from": [-1.1198, 4.8801, 10.448], "to": [-1.1104, 11.0239, 14.8639], "faces": {"west": {"uv": [0, 5.76, 7.36, 16], "texture": "#t0"}}},
+    {"from": [4.6307, 4.8801, 10.448], "to": [4.6401, 11.0239, 14.8639], "faces": {"east": {"uv": [0, 5.76, 7.36, 16], "texture": "#t0"}}},
+    {"from": [0.1282, 11.0239, 8.144], "to": [0.1375, 12.2719, 13.9039], "faces": {"west": {"uv": [0, 5.44, 9.6, 7.52], "texture": "#t1"}}},
+    {"from": [3.3827, 11.0239, 8.144], "to": [3.3921, 12.2719, 13.9039], "faces": {"east": {"uv": [0, 5.44, 9.6, 7.52], "texture": "#t1"}}},
+    {"from": [-1.1198, 4.8801, 10.448], "to": [4.6401, 4.8894, 14.8639], "faces": {"down": {"uv": [0, 0, 9.6, 7.36], "texture": "#t0"}}},
+    {"from": [-1.1198, 11.0146, 10.448], "to": [0.1282, 11.0239, 13.9039], "faces": {"up": {"uv": [8.8, 0, 10.88, 5.76], "texture": "#t0"}}},
+    {"from": [3.3921, 11.0146, 10.448], "to": [4.6401, 11.0239, 13.9039], "faces": {"up": {"uv": [0.32, 0, 2.4, 5.76], "texture": "#t0"}}},
+    {"from": [-1.1198, 11.0146, 13.9039], "to": [4.6401, 11.0239, 14.8639], "faces": {"up": {"uv": [0, 2.24, 9.6, 3.84], "texture": "#t0"}}},
+    {"from": [0.1282, 11.0239, 8.144], "to": [3.3921, 11.0333, 10.448], "faces": {"down": {"uv": [0, 8.64, 5.44, 12.48], "texture": "#t1"}}},
+    {"from": [0.1282, 12.2625, 8.144], "to": [3.3921, 12.2719, 13.9039], "faces": {"up": {"uv": [0, 0, 5.44, 9.6], "texture": "#t1"}}},
+    {"from": [-1.1198, 4.8801, 10.448], "to": [4.6401, 11.0239, 10.4573], "faces": {"north": {"uv": [0, 5.76, 9.6, 16], "texture": "#t0"}}},
+    {"from": [-1.1198, 4.8801, 14.8545], "to": [4.6401, 11.0239, 14.8639], "faces": {"south": {"uv": [0, 5.76, 9.6, 16], "texture": "#t0"}}},
+    {"from": [0.1282, 11.0239, 8.144], "to": [3.3921, 12.2719, 8.1534], "faces": {"north": {"uv": [0, 5.44, 5.44, 7.52], "texture": "#t1"}}},
+    {"from": [0.1282, 11.0239, 13.8945], "to": [3.3921, 12.2719, 13.9039], "faces": {"south": {"uv": [0, 5.44, 5.44, 7.52], "texture": "#t1"}}}
+  ]
+}

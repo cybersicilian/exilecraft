@@ -63,6 +63,43 @@ One air handler between the Factory Hall controller and a Curing Chamber wall se
 
 The exchanger can at most halve water and beam costs on these specialist machines. A cobalt exchanger, for example, takes a 250 mB hydroponic dose down to 192 mB. The tank on a condenser and the vault on a pressure vessel retain their own storage.
 
+## Building a service upgrade
+
+Start with one horizontal observer, one core and its cap. Inspect the core with an empty hand to see the
+matching structure and its next missing block. Stand at the core facing away from the machine. Place the
+middle of the first row against the core at the same height. Build outward, then up. The open spaces are
+free. A completed top course carries a moving particle when the entire structure is present and loaded.
+
+A complete structure adds half a grade multiplier and one throughput unit to that arm, up to four of each.
+The cap determines which number applies. For example, the Great Cauldron’s Bottling Bench with a brass
+core and brass casing gives two extra batches instead of one. The usual machine limits and available
+upgrade slots still apply. Remove any required block to return to the ordinary cap effect. The parts
+stay in the world and unloaded sections never force chunks to load.
+
+The core face shows one, two or three marks for brass, bronze or cobalt. With space above the observer,
+a chute shows a feed drive and rollers, an encased fan has a finned motor, a fluid tank has a jacket
+and a brass casing has a sight glass. These covers show the installed hardware. Check the panel for
+the effect accepted by the machine.
+
+## Construction data and previews
+
+Run `python3 -B tools/multiblocks/build_book.py /tmp/exile-builds.html` and open the resulting local page.
+Select a frame or its named addition, then use Slice to build one layer at a time. Each bill uses one
+available choice per symbol. The key lists the alternatives. The equipment for the service connection
+appears below the upgrade materials. Dimensions use width × depth × height.
+
+- `data/exile_core/exile/service_yards/structures.json` maps a host to an assembly, block IDs and layers.
+  Layers start at the ground. Rows run outward from the core, left to right as you look away from the
+  machine. Use an odd width up to 49, 49 rows at most, up to 48 layers and at most 2,048 occupied cells.
+- `tools/multiblocks/architecture.json` describes the formed geometry in blocks. Reuse a role with
+  `properties.plan.shape_keys` when a bearing or window has its own ingredient. A drive specifies
+  part, pivot, axis, motion and swing. The companion slide `$cycle` takes its travel in sixteenths.
+- Run `hand_models.py` for stock textures and hand frames, `formed_models.py` for machine parts and
+  `service_models.py` for core housings from `tools/multiblocks/`. Each accepts `--check`.
+  `check_build_book.py` checks material availability, orientation, counts and the matching Ponder frames.
+- A changed ingredient applies when assembling a frame. Check the current build list before dismantling
+  an older machine. Rebuilding can require replacement blocks.
+
 ## Compatibility and tests
 
 - The reloadable catalog lives in `data/exile_core/exile/machine_services/main.json`. Groups list formed family IDs (group shared by all sizes), controller definitions and exact physical block IDs. Membership grants the meter and access to available sided ports. Only listed assembly groups receive the associated stat. Keep optional mod IDs in data. Each tier defines a fractional effect multiplier (scale) and a whole throughput count (units). The base tier defaults to one of each.

@@ -55,9 +55,9 @@
   },
   "form": {
     "model": "exile_core:formed/latex_works",
-    "body": {"scale": 1.6667, "at": [24, 16, 8]},
+    "body": {"scale": 1.6667, "at": [24, 19.64, 8]},
     "signature": {"part": "press", "model": "exile_core:formed/latex_works_press", "pivot": [56, 24, 8], "axis": "y", "motion": "slide", "swing": -6, "scale": 1},
-    "dress": [{"model": "exile_core:formed/latex_works_wet", "when": ["key:hanging", "until:dry_at"]}, {"model": "exile_core:formed/latex_works_dry", "when": ["key:hanging", "!until:dry_at"]}],
+    "dress": [{"model": "exile_core:formed/latex_works_wet", "when": ["key:hanging", "until:dry_at"]}, {"model": "exile_core:formed/latex_works_dry", "when": ["key:hanging", "!until:dry_at"]}, {"model": "exile_core:formed/latex_works_valve", "slide": "$cycle", "axis": "y", "step": 3}],
     "keep": [
       "W",
       "I",

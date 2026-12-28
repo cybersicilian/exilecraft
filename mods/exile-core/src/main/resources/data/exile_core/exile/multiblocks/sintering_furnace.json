@@ -47,6 +47,7 @@
       "minecraft:blast_furnace"
     ],
     "C": [
+      "exile_core:steel_tiles",
       "minecraft:blast_furnace",
       "minecraft:iron_block",
       "#c:storage_blocks/steel"
@@ -62,19 +63,20 @@
       "#c:glass_blocks"
     ],
     "P": [
-      "minecraft:piston",
-      "create:mechanical_press"
+      "create:mechanical_press",
+      "minecraft:piston"
     ],
     "A": [
+      "create:gearbox",
       "minecraft:copper_block",
       "#c:storage_blocks/copper"
     ]
   },
   "form": {
     "model": "exile_core:formed/sintering_furnace",
-    "body": {"scale": 1.6667, "at": [8, 16, -24]},
+    "body": {"scale": 1.6667, "at": [8, 18.76, -24]},
     "signature": {"part": "ram", "model": "exile_core:formed/sintering_furnace_ram", "pivot": [8, 24, -24], "axis": "y", "motion": "slide", "swing": -10, "scale": 1},
-    "dress": [{"model": "exile_core:formed/sintering_furnace_hearth", "when": ["working"], "lit": true}],
+    "dress": [{"model": "exile_core:formed/sintering_furnace_hearth", "when": ["working"], "lit": true}, {"model": "exile_core:formed/sintering_furnace_active", "when": ["working"], "lit": true}],
     "parts": {
       "B": "casing",
       "F": "frame",

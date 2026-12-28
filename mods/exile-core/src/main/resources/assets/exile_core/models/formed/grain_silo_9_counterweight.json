@@ -1,0 +1,14 @@
+{
+  "__comment": "The formed grain silo 9's counterweight: state on its body, in the body's space (FormLook.Dress). Written by tools/multiblocks/formed_models.py. Do not edit by hand.",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {"particle": "exile_core:formed/hearth/stock_t_ebaf56", "t0": "exile_core:formed/hearth/stock_t_ebaf56"},
+  "elements": [
+    {"from": [12.5243, -6.5871, 21.0009], "to": [12.5294, -4.8709, 21.625], "faces": {"west": {"uv": [0.0, 10.72, 1.92, 16], "texture": "#t0"}}},
+    {"from": [14.0794, -6.5871, 21.0009], "to": [14.0844, -4.8709, 21.625], "faces": {"east": {"uv": [0.0, 10.72, 1.92, 16], "texture": "#t0"}}},
+    {"from": [12.5243, -6.5871, 21.0009], "to": [14.0844, -6.582, 21.625], "faces": {"down": {"uv": [5.92, 0.0, 10.72, 1.92], "texture": "#t0"}}},
+    {"from": [12.5243, -4.876, 21.0009], "to": [14.0844, -4.8709, 21.625], "faces": {"up": {"uv": [5.92, 0.0, 10.72, 1.92], "texture": "#t0"}}},
+    {"from": [12.5243, -6.5871, 21.0009], "to": [14.0844, -4.8709, 21.006], "faces": {"north": {"uv": [5.92, 10.72, 10.72, 16], "texture": "#t0"}}},
+    {"from": [12.5243, -6.5871, 21.6199], "to": [14.0844, -4.8709, 21.625], "faces": {"south": {"uv": [5.92, 10.72, 10.72, 16], "texture": "#t0"}}}
+  ]
+}

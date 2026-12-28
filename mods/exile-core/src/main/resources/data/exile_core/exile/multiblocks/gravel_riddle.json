@@ -3,7 +3,7 @@
   "controller": "C",
   "layers": [
     [
-      "BBB"
+      "BaB"
     ],
     [
       "SCS"
@@ -15,13 +15,15 @@
       "minecraft:oak_log",
       "#minecraft:logs"
     ],
-    "C": "minecraft:gravel"
+    "C": "minecraft:gravel",
+    "a": "minecraft:stripped_oak_log"
   },
   "form": {
     "parts": {
       "C": "plate",
       "S": "frame",
-      "B": "bed"
+      "B": "bed",
+      "a": "bed"
     },
     "control": {
       "part": "plate",

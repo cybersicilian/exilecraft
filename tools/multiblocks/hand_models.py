@@ -117,19 +117,22 @@ def render(p, res, spec=None):
         skin(shape)
     files, keys = fm.build(p, look, res)
     for path,text in files.items():
-        lines = text.replace('tools/multiblocks/formed_models.py', 'tools/multiblocks/hand_models.py').splitlines()
-        # Keep the larger cut meshes compact. The editable source lives in workshop/.
-        faces = lines[6:-2]
-        stride = max(1, (len(faces) + 579) // 580)
-        files[path] = '\n'.join(lines[:6] + [''.join(faces[i:i+stride]) for i in range(0,len(faces),stride)] + lines[-2:]) + '\n'
+        files[path] = fm.compact_model(text.replace('tools/multiblocks/formed_models.py', 'tools/multiblocks/hand_models.py'))
     return {**files, **tiles}, keys
 
 
 def main(check):
     stale = []
     used = set()
-    for era in fm.STOCK:
-        for code, colour in stock(era).items():
+    import architecture
+    swatches = {era:set(stock(era).items()) for era in fm.STOCK}
+    for _, ns, path, data, (make, act) in fm.targets():
+        drawing = architecture.DRAWINGS['families'].get(data['form'].get('group',path.stem))
+        if drawing:
+            era = make(fm.Pattern(path.stem, data, ns)).era
+            swatches[era].update(architecture.palette(drawing).items())
+    for era, colours in swatches.items():
+        for code, colour in sorted(colours):
             path = fm.CORE/'assets/exile_core/textures/formed'/era/(swatch(code,colour)+'.png')
             pixels = enamel(colour, code)
             if not path.exists() or path.read_bytes() != pixels:

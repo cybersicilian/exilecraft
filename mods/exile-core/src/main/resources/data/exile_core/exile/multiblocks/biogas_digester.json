@@ -8,14 +8,14 @@
       "COC"
     ],
     [
-      "CCC",
+      "CmC",
       "CIC",
       "CVC"
     ],
     [
       "CCC",
-      "CIC",
-      "CCC"
+      "pIp",
+      "ggg"
     ],
     [
       "CHC",
@@ -31,6 +31,7 @@
       "create:copper_casing"
     ],
     "V": [
+      "create:copper_casing",
       "create:industrial_iron_block",
       "minecraft:iron_block"
     ],
@@ -47,13 +48,16 @@
     "D": [
       "create:fluid_tank"
     ],
-    "I": "any"
+    "I": "any",
+    "p": "create:fluid_pipe",
+    "m": "create:mechanical_pump",
+    "g": "minecraft:green_stained_glass"
   },
   "form": {
     "model": "exile_core:formed/biogas_digester",
-    "body": {"scale": 1.3334, "at": [8, 16, -8]},
+    "body": {"scale": 1.45, "at": [10.64, 18.8, -6.88]},
     "signature": {"part": "crank", "model": "exile_core:formed/biogas_digester_crank", "pivot": [-17, 8, -8], "axis": "x", "motion": "spin", "scale": 1},
-    "dress": [{"model": "exile_core:formed/biogas_digester_load", "level": "load", "of": 64, "base": -8}],
+    "dress": [{"model": "exile_core:formed/biogas_digester_load", "level": "load", "of": 64, "base": -8}, {"model": "exile_core:formed/biogas_digester_relief", "slide": "$cycle", "axis": "y", "step": 3}],
     "keep": [
       "H",
       "O",
@@ -64,7 +68,10 @@
       "C": "tank",
       "H": "hatch",
       "O": "outlet",
-      "D": "dome"
+      "D": "dome",
+      "p": "tank",
+      "m": "tank",
+      "g": "tank"
     },
     "control": {
       "part": "valve",
@@ -81,6 +88,13 @@
       "gas_per_unit": 250,
       "units_per_sludge": 4,
       "sludge": "minecraft:bone_meal"
+    },
+    "plan": {
+      "shape_keys": {
+        "p": "C",
+        "m": "C",
+        "g": "C"
+      }
     }
   }
 }

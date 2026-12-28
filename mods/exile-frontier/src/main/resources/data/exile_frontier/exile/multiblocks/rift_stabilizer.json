@@ -4,11 +4,11 @@
   "layers": [
     [
       "FFFFFFF",
-      "FFFFFFF",
-      "FFFFFFF",
-      "FFFFFFF",
-      "FFFFFFF",
-      "FFFFFFF",
+      "FrrrrrF",
+      "FbFFFbF",
+      "FbFcFbF",
+      "FbFFFbF",
+      "FrrrrrF",
       "FFFFFFF"
     ],
     [
@@ -31,11 +31,11 @@
     ],
     [
       "       ",
-      " A   A ",
+      " d   d ",
       "       ",
       "       ",
       "       ",
-      " AWWWA ",
+      " dWWWd ",
       "       "
     ],
     [
@@ -49,11 +49,11 @@
     ],
     [
       "       ",
-      " FFPFF ",
+      " mFPFm ",
       " F   F ",
       " F   F ",
       " F   F ",
-      " FFFFF ",
+      " mFFFm ",
       "       "
     ]
   ],
@@ -63,15 +63,24 @@
       "minecraft:iron_block"
     ],
     "P": [
+      "exile_core:lumen_lens",
       "create:industrial_iron_block",
       "minecraft:iron_block"
     ],
     "A": "minecraft:crying_obsidian",
-    "V": "minecraft:crying_obsidian",
+    "V": [
+      "exile_core:logic_gate_lamp",
+      "minecraft:crying_obsidian"
+    ],
     "W": [
       "air",
       "#exile_frontier:rifts"
-    ]
+    ],
+    "r": "ars_nouveau:sourcestone",
+    "b": "botania:alfglass",
+    "c": "ars_nouveau:arcane_core",
+    "d": "ars_nouveau:source_gem_block",
+    "m": "exile_core:resonance_coil"
   },
   "form": {
     "keep": [
@@ -81,7 +90,12 @@
       "F": "frame",
       "P": "port",
       "A": "anchor",
-      "V": "plate"
+      "V": "plate",
+      "r": "frame",
+      "b": "frame",
+      "c": "frame",
+      "d": "anchor",
+      "m": "frame"
     },
     "model": "exile_frontier:formed/rift_stabilizer",
     "body": {
@@ -117,5 +131,16 @@
   "upgrades": {
     "slots": 4,
     "act": 10
+  },
+  "properties": {
+    "plan": {
+      "shape_keys": {
+        "r": "F",
+        "b": "F",
+        "c": "F",
+        "d": "A",
+        "m": "F"
+      }
+    }
   }
 }

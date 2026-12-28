@@ -1,0 +1,14 @@
+{
+  "__comment": "The formed catalytic plant's meter: state on its body, in the body's space (FormLook.Dress). Written by tools/multiblocks/formed_models.py. Do not edit by hand.",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {"particle": "exile_core:formed/foundry/stock_l_ffdf78", "t0": "exile_core:formed/foundry/stock_l_ffdf78"},
+  "elements": [
+    {"from": [21.8274, -5.7479, 15.3905], "to": [21.8429, -1.9334, 16.0262], "faces": {"west": {"uv": [0, 5.28, 0.64, 9.12], "texture": "#t0"}}},
+    {"from": [25.9441, -5.7479, 15.3905], "to": [25.9597, -1.9334, 16.0262], "faces": {"east": {"uv": [0, 5.28, 0.64, 9.12], "texture": "#t0"}}},
+    {"from": [21.8274, -5.7479, 15.3905], "to": [25.9597, -5.7324, 16.0262], "faces": {"down": {"uv": [5.92, 0, 10.08, 0.64], "texture": "#t0"}}},
+    {"from": [21.8274, -1.949, 15.3905], "to": [25.9597, -1.9334, 16.0262], "faces": {"up": {"uv": [5.92, 0, 10.08, 0.64], "texture": "#t0"}}},
+    {"from": [21.8274, -5.7479, 15.3905], "to": [25.9597, -1.9334, 15.406], "faces": {"north": {"uv": [5.92, 5.28, 10.08, 9.12], "texture": "#t0"}}},
+    {"from": [21.8274, -5.7479, 16.0107], "to": [25.9597, -1.9334, 16.0262], "faces": {"south": {"uv": [5.92, 5.28, 10.08, 9.12], "texture": "#t0"}}}
+  ]
+}

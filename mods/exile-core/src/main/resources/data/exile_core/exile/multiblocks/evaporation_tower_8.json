@@ -50,11 +50,13 @@
       "#c:storage_blocks/iron"
     ],
     "C": [
+      "exile_core:steel_grate",
       "create:industrial_iron_block",
       "#c:storage_blocks/steel",
       "#c:storage_blocks/iron"
     ],
     "P": [
+      "create:fluid_pipe",
       "create:industrial_iron_block",
       "#c:storage_blocks/steel",
       "#c:storage_blocks/iron"
@@ -64,6 +66,7 @@
       "#c:storage_blocks/copper"
     ],
     "O": [
+      "create:mechanical_pump",
       "create:copper_casing",
       "#c:storage_blocks/copper"
     ],
@@ -81,9 +84,9 @@
   },
   "form": {
     "model": "exile_core:formed/evaporation_tower_8",
-    "body": {"scale": 2.75, "at": [8, 66, -8]},
+    "body": {"scale": 2.7284, "at": [8, 65.48, -7.44]},
     "signature": {"part": "cowl", "model": "exile_core:formed/evaporation_tower_8_cowl", "pivot": [8, 134, -8], "axis": "y", "motion": "spin", "scale": 1},
-    "dress": [{"model": "exile_core:formed/evaporation_tower_8_brine", "level": "brine.amount", "of": 16000, "base": 16}],
+    "dress": [{"model": "exile_core:formed/evaporation_tower_8_brine", "level": "brine.amount", "of": 16000, "base": 16}, {"model": "exile_core:formed/evaporation_tower_8_float", "slide": "$cycle", "axis": "y", "step": 7}],
     "group": "evaporation_tower",
     "keep": [
       "H"

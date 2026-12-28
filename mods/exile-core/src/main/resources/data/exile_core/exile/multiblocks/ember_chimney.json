@@ -3,9 +3,9 @@
   "controller": "C",
   "layers": [
     [
-      "BBBBB",
-      "BBBBB",
-      "BBBBB",
+      "aBBBa",
+      "BdbdB",
+      "BeBeB",
       "BBCBB"
     ],
     [
@@ -27,22 +27,32 @@
       "     "
     ],
     [
-      "  B  ",
-      " B B ",
-      "  B  ",
+      "  c  ",
+      " c c ",
+      "  c  ",
       "     "
     ]
   ],
   "keys": {
     "B": "minecraft:polished_basalt",
     "S": "minecraft:magma_block",
-    "C": "minecraft:tinted_glass"
+    "C": "minecraft:tinted_glass",
+    "a": "minecraft:red_nether_bricks",
+    "b": "exile_core:pyrrhium_coil",
+    "c": "exile_core:steel_grate",
+    "d": "neovitae:bloodstone",
+    "e": "neovitae:rune_blank"
   },
   "form": {
     "parts": {
       "C": "plate",
       "S": "frame",
-      "B": "bed"
+      "B": "bed",
+      "a": "bed",
+      "d": "bed",
+      "b": "bed",
+      "e": "bed",
+      "c": "bed"
     },
     "control": {
       "part": "plate",

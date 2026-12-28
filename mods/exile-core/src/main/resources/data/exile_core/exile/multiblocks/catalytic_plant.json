@@ -12,9 +12,9 @@
   },
   "form": {
     "model": "exile_core:formed/catalytic_plant",
-    "body": {"scale": 1, "at": [8, 16, 8.2]},
+    "body": {"scale": 1.0067, "at": [8, 20.72, 8.4]},
     "signature": {"part": "rotor", "model": "exile_core:formed/catalytic_plant_rotor", "pivot": [8, 28, 8], "axis": "y", "motion": "spin", "scale": 1},
-    "dress": [{"model": "exile_core:formed/catalytic_plant_carrier", "level": "carrier.amount", "of": 16000, "base": 2}],
+    "dress": [{"model": "exile_core:formed/catalytic_plant_carrier", "level": "carrier.amount", "of": 16000, "base": 2}, {"model": "exile_core:formed/catalytic_plant_meter", "slide": "$cycle", "axis": "y", "step": 8}],
     "control": {"part": "power", "face": "south"},
     "parts": {"T": "tank", "S": "sample", "O": "out", "E": "power", "F": "feed", "C": "catalyst"}
   },

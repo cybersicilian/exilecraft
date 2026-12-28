@@ -3,31 +3,39 @@
   "controller": "C",
   "layers": [
     [
-      "BBB",
+      "aca",
       "BBB",
       "BCB"
     ],
     [
-      " S ",
+      " b ",
       "S S",
       "   "
     ],
     [
       " S ",
-      "SSS",
+      "SdS",
       "   "
     ]
   ],
   "keys": {
     "B": "exile_core:steel_bricks",
     "S": "minecraft:copper_block",
-    "C": "exile_core:lead_glass"
+    "C": "exile_core:lead_glass",
+    "a": "exile_core:resonance_coil",
+    "b": "create:mechanical_piston",
+    "c": "oritech:machine_core_1",
+    "d": "create:shaft"
   },
   "form": {
     "parts": {
       "C": "plate",
       "S": "frame",
-      "B": "bed"
+      "B": "bed",
+      "a": "bed",
+      "c": "bed",
+      "b": "frame",
+      "d": "frame"
     },
     "control": {
       "part": "plate",

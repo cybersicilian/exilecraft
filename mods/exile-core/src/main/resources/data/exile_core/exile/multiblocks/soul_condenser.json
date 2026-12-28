@@ -3,22 +3,22 @@
   "controller": "C",
   "layers": [
     [
-      "BBBBB",
-      " BBB ",
+      "aBaBa",
+      " BcB ",
       " BCB "
     ],
     [
-      "S S S",
+      "b S b",
       " S S ",
       "     "
     ],
     [
-      "S S S",
+      "S d S",
       " S S ",
       "     "
     ],
     [
-      "B B B",
+      "B e B",
       "     ",
       "     "
     ]
@@ -26,13 +26,23 @@
   "keys": {
     "B": "minecraft:polished_blackstone",
     "S": "exile_core:lead_glass",
-    "C": "minecraft:soul_sand"
+    "C": "minecraft:soul_sand",
+    "a": "neovitae:bloodstone_brick",
+    "b": "botania:managlass",
+    "c": "ars_nouveau:arcane_core",
+    "d": "neovitae:blood_stained_glass",
+    "e": "ars_nouveau:source_gem_block"
   },
   "form": {
     "parts": {
       "C": "plate",
       "S": "frame",
-      "B": "bed"
+      "B": "bed",
+      "a": "bed",
+      "c": "bed",
+      "b": "frame",
+      "d": "frame",
+      "e": "bed"
     },
     "control": {
       "part": "plate",

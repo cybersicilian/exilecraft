@@ -46,9 +46,9 @@
   },
   "form": {
     "model": "exile_core:formed/spring_house",
-    "body": {"scale": 1.0625, "at": [8, 20, 9.5]},
+    "body": {"scale": 1.1101, "at": [8, 26.08, 8.56]},
     "signature": {"part": "dipper", "model": "exile_core:formed/spring_house_dipper", "pivot": [8, 32, 8], "axis": "x", "motion": "rock", "swing": 10, "scale": 1},
-    "dress": [{"model": "exile_core:formed/spring_house_ice", "when": ["key:frozen"]}],
+    "dress": [{"model": "exile_core:formed/spring_house_ice", "when": ["key:frozen"]}, {"model": "exile_core:formed/spring_house_stream", "slide": "$cycle", "axis": "y", "step": -2}],
     "parts": {
       "C": "basin",
       "W": "curb",

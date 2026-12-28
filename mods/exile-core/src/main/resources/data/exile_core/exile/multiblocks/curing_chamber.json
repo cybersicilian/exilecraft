@@ -43,8 +43,8 @@
       "#minecraft:logs"
     ],
     "P": [
-      "minecraft:mud_bricks",
       "minecraft:stone_bricks",
+      "minecraft:mud_bricks",
       "minecraft:bricks",
       "minecraft:cobblestone",
       "minecraft:packed_mud",

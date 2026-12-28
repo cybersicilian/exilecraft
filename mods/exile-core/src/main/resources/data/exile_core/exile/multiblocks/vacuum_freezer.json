@@ -3,25 +3,25 @@
   "controller": "C",
   "layers": [
     [
-      "BBBBB",
-      "BBBBB",
-      "BBBBB",
+      "aBBBa",
+      "bbbbb",
+      "BBcBB",
       "BBCBB"
     ],
     [
-      "SSSSS",
+      "dSSSd",
       "S   S",
       "S   S",
       "     "
     ],
     [
       "S   S",
-      "S   S",
+      "e   e",
       "S   S",
       "     "
     ],
     [
-      "BBBBB",
+      "BfffB",
       " BBB ",
       "     ",
       "     "
@@ -30,13 +30,25 @@
   "keys": {
     "B": "minecraft:purpur_block",
     "S": "exile_core:lead_glass",
-    "C": "minecraft:end_stone_bricks"
+    "C": "minecraft:end_stone_bricks",
+    "a": "minecraft:blue_ice",
+    "b": "exile_core:steel_grate",
+    "c": "oritech:machine_core_2",
+    "d": "create:mechanical_pump",
+    "e": "exile_core:steel_pillar",
+    "f": "create:fluid_pipe"
   },
   "form": {
     "parts": {
       "C": "plate",
       "S": "frame",
-      "B": "bed"
+      "B": "bed",
+      "a": "bed",
+      "b": "bed",
+      "c": "bed",
+      "d": "frame",
+      "e": "frame",
+      "f": "bed"
     },
     "control": {
       "part": "plate",

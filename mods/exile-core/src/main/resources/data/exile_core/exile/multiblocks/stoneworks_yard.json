@@ -33,9 +33,9 @@
   },
   "form": {
     "model": "exile_core:formed/stoneworks_yard",
-    "body": {"scale": 1.6667, "at": [8, 8.5, 16]},
-    "signature": {"part": "blade", "model": "exile_core:formed/stoneworks_yard_blade", "pivot": [8, 12, 8], "axis": "x", "motion": "spin", "scale": 1},
-    "dress": [{"model": "exile_core:formed/stoneworks_yard_stock", "when": ["working"]}],
+    "body": {"scale": 1.58, "at": [7.84, 21.76, 8.48]},
+    "signature": {"part": "blade", "model": "exile_core:formed/stoneworks_yard_blade", "pivot": [-7.84, 27.52, 19.84], "axis": "x", "motion": "slide", "swing": 30, "scale": 1},
+    "dress": [{"model": "exile_core:formed/stoneworks_yard_stock", "when": ["working"]}, {"model": "exile_core:formed/stoneworks_yard_saw_carriage", "slide": "$cycle", "axis": "x", "step": 30}],
     "keep": [
       "K"
     ],

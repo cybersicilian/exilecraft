@@ -1,0 +1,89 @@
+"""Generate a portable construction viewer directly from the installed source patterns."""
+import argparse
+import json
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+DATA = ROOT / 'mods/exile-core/src/main/resources/data/exile_core/exile'
+TAGS = {'#minecraft:planks':'minecraft:spruce_planks', '#minecraft:logs':'minecraft:spruce_log',
+        '#exile_core:factory_shell':'minecraft:bricks'}
+
+
+def read(file):
+    return json.loads(file.read_text())
+
+
+def pattern(data):
+    keys = dict(data['keys'])
+    ctrl = data.get('controller')
+    if ctrl and ctrl not in keys:
+        keys[ctrl] = data['properties']['plan']['controller']
+    layers = data['layers']
+    depth, width = len(layers[0]), len(layers[0][0])
+    assert all(len(layer)==depth and all(len(s)==width for s in layer) for layer in layers)
+    options = {k: v if isinstance(v,list) else [v] for k,v in keys.items()}
+    grid = {(x,y,z):key for y,layer in enumerate(layers) for z,row in enumerate(layer)
+            for x,key in enumerate(row) if key != ' '}
+    if ctrl:
+        assert list(grid.values()).count(ctrl)==1
+    else:
+        assert width%2 and (width//2,0,0) in grid and len(grid)<=2048
+    choices = {}
+    for key in dict.fromkeys(grid.values()):
+        v = options[key]
+        item = 'any' if 'any' in v else 'air' if 'air' in v else TAGS.get(v[0], v[0])
+        assert not item.startswith('#'), item
+        choices[key] = item
+    counts = Counter()
+    doors = 0
+    for (x,y,z),key in grid.items():
+        item = choices[key]
+        if item in ('any','air'):
+            continue
+        if item.endswith('_door') and grid.get((x,y-1,z))==key:
+            doors += 1
+            continue
+        counts[item] += 1
+    return dict(layers=layers, keys=options, choices=choices, counts=counts,
+                size=[width,depth,len(layers)], total=sum(counts.values())+doors, ctrl=ctrl)
+
+
+def book():
+    services = read(DATA/'machine_services/main.json')
+    yards = read(DATA/'service_yards/structures.json')
+    fittings = read(DATA/'fittings/works.json')
+    machines = []
+    for path in sorted(ROOT.glob('mods/*/src/main/resources/data/*/exile/multiblocks/*.json')):
+        data = read(path)
+        form = data.get('form', {})
+        group = form.get('group', path.stem)
+        host = path.parents[2].name + ':' + group
+        act = data.get('act',data.get('upgrades',{}).get('act'))
+        caps = {name:v['cap'] for name,v in services['assemblies'].items()
+                if any(host in services['groups'][g] for g in v['groups'])}
+        yard = yards.get(host)
+        if yard:
+            assert yard['assembly'] in caps,host
+            spec = services['assemblies'][yard['assembly']]
+            yard = dict(pattern(yard), name=yard['name'], assembly=yard['assembly'],
+                        kind=spec['kind'], value=spec['value'], cores=services['tiers'])
+        mounts = fittings.get(host,{}).get('mounts',[])
+        mounts = [dict(item,face=item['face'].title()) for item in mounts]
+        for role,addon in data.get('addons',{}).items():
+            mounts.append(dict(role=role, block=addon['blocks'],part=' / '.join(data['addon_slots']),face='Replace'))
+        machines.append(dict(pattern(data),id=path.stem,host=host,act=act,caps=caps,yard=yard,
+                             slots=data.get('upgrades',{}).get('slots'), formed=bool(form), mounts=mounts,
+                             roles=form.get('parts',{}), job=form.get('process'), keep=form.get('keep',[])))
+    assert {m['host'] for m in machines if not m['job']}==set(yards)
+    return sorted(machines,key=lambda row:(row['act'],row['host'],row['total']))
+
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('output',type=Path)
+    args=parser.parse_args()
+    rows=book()
+    html=Path(__file__).with_name('build_book.html').read_text()
+    args.output.write_text(html.replace('/*PLANS*/[]',json.dumps(rows,separators=(',',':')).replace('<',r'\u003c')))
+    print(len(rows),'layouts,',len({r['host'] for r in rows}),'families,',len({r['host'] for r in rows if r['yard']}),'optional structures')

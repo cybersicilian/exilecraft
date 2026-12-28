@@ -3,22 +3,22 @@
   "controller": "C",
   "layers": [
     [
-      " BBB ",
-      "BBBBB",
+      " aBa ",
+      "BBbBB",
       " BCB "
     ],
     [
       " S S ",
+      "d   d",
+      "     "
+    ],
+    [
+      " c c ",
       "S   S",
       "     "
     ],
     [
-      " S S ",
-      "S   S",
-      "     "
-    ],
-    [
-      " BBB ",
+      " BeB ",
       "     ",
       "     "
     ]
@@ -26,13 +26,23 @@
   "keys": {
     "B": "minecraft:obsidian",
     "S": "minecraft:glass",
-    "C": "minecraft:end_stone"
+    "C": "minecraft:end_stone",
+    "a": "ars_nouveau:sourcestone",
+    "b": "ars_nouveau:source_gem_block",
+    "c": "botania:managlass",
+    "d": "ars_nouveau:arcane_pedestal",
+    "e": "minecraft:amethyst_block"
   },
   "form": {
     "parts": {
       "C": "plate",
       "S": "frame",
-      "B": "bed"
+      "B": "bed",
+      "a": "bed",
+      "b": "bed",
+      "d": "frame",
+      "c": "frame",
+      "e": "bed"
     },
     "control": {
       "part": "plate",

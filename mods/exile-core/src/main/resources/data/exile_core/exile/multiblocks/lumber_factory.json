@@ -14,8 +14,8 @@
       "#c:storage_blocks/copper"
     ],
     "S": [
-      "minecraft:stonecutter",
-      "create:mechanical_saw"
+      "create:mechanical_saw",
+      "minecraft:stonecutter"
     ],
     "D": [
       "exile_core:sawhorse"
@@ -37,9 +37,9 @@
   },
   "form": {
     "model": "exile_core:formed/lumber_factory",
-    "body": {"scale": 1.6667, "at": [8, 8.5, 8]},
-    "signature": {"part": "blade", "model": "exile_core:formed/lumber_factory_blade", "pivot": [8, 12, 8], "axis": "x", "motion": "spin", "scale": 1},
-    "dress": [{"model": "exile_core:formed/lumber_factory_stock", "when": ["working"]}],
+    "body": {"scale": 1.6667, "at": [8, 18.72, 8.4]},
+    "signature": {"part": "blade", "model": "exile_core:formed/lumber_factory_blade", "pivot": [8, 22.08, 9.28], "axis": "z", "motion": "spin", "scale": 1},
+    "dress": [{"model": "exile_core:formed/lumber_factory_stock", "when": ["working"]}, {"model": "exile_core:formed/lumber_factory_pushrod", "slide": "$cycle", "axis": "x", "step": 7}],
     "parts": {
       "S": "saw",
       "D": "deck",

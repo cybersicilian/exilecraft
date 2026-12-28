@@ -3,7 +3,7 @@
   "controller": "C",
   "layers": [
     [
-      "BBB",
+      "aba",
       "BCB"
     ],
     [
@@ -11,20 +11,26 @@
       "S S"
     ],
     [
-      "SBS",
+      "ScS",
       "   "
     ]
   ],
   "keys": {
     "B": "minecraft:bricks",
     "S": "minecraft:glass",
-    "C": "exile_core:bronze_bricks"
+    "C": "exile_core:bronze_bricks",
+    "a": "minecraft:terracotta",
+    "b": "minecraft:magma_block",
+    "c": "minecraft:copper_grate"
   },
   "form": {
     "parts": {
       "C": "plate",
       "S": "frame",
-      "B": "bed"
+      "B": "bed",
+      "a": "bed",
+      "b": "bed",
+      "c": "bed"
     },
     "control": {
       "part": "plate",

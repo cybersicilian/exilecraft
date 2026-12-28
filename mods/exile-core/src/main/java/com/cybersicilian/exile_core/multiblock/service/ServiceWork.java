@@ -35,7 +35,7 @@ public final class ServiceWork {
             var link = ServiceLink.from(level, core, side);
             if (link == null || !link.host().equals(m.definition())) continue;
             var module = link.module(level);
-            if (module != null) extra = Math.max(extra, module.at(ServiceLink.tier(level, core)).effect().capacity());
+            if (module != null) extra = Math.max(extra, module.at(link.effectiveTier(level, module)).effect().capacity());
         }
         return (int) Math.min(Integer.MAX_VALUE, Math.round(ticks * (1 + Math.min(.5, extra))));
     }

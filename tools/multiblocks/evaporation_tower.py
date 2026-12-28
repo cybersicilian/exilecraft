@@ -28,10 +28,10 @@ VALVE = ["create:copper_casing", "#c:storage_blocks/copper"]
 GLASS = ["minecraft:glass", "#c:glass_blocks"]
 KEYS = {
     "B": IRON,
-    "C": IRON,
-    "P": IRON,
+    "C": ["exile_core:steel_grate", *IRON],
+    "P": ["create:fluid_pipe", *IRON],
     "I": VALVE,
-    "O": VALVE,
+    "O": ["create:mechanical_pump", *VALVE],
     "G": GLASS,
     "H": ["create:blaze_burner", "exile_core:electric_heater", "#minecraft:campfires", "minecraft:magma_block"],
     "A": "air",

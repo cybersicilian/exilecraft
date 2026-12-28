@@ -1,0 +1,22 @@
+{
+  "__comment": "The formed grand assembly's claw: state on its body, in the body's space (FormLook.Dress). Written by tools/multiblocks/formed_models.py. Do not edit by hand.",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {"particle": "exile_core:formed/foundry/stock_j_af6134", "t0": "exile_core:formed/foundry/stock_j_af6134", "t1": "exile_core:formed/foundry/stock_t_ebaf56"},
+  "elements": [
+    {"from": [22.56, 10.6, 9.28], "to": [22.5756, 19.72, 11.52], "faces": {"west": {"uv": [9.28, 2.56, 11.52, 11.68], "texture": "#t0"}}},
+    {"from": [25.5844, 10.6, 9.28], "to": [25.6, 19.72, 11.52], "faces": {"east": {"uv": [9.28, 2.56, 11.52, 11.68], "texture": "#t0"}}},
+    {"from": [19.84, 8.68, 8.8], "to": [19.8556, 10.6, 12.64], "faces": {"west": {"uv": [8.8, 11.68, 12.64, 13.6], "texture": "#t1"}}},
+    {"from": [28.1444, 8.68, 8.8], "to": [28.16, 10.6, 12.64], "faces": {"east": {"uv": [8.8, 11.68, 12.64, 13.6], "texture": "#t1"}}},
+    {"from": [22.56, 19.7044, 9.28], "to": [25.6, 19.72, 11.52], "faces": {"up": {"uv": [6.56, 9.28, 9.6, 11.52], "texture": "#t0"}}},
+    {"from": [19.84, 8.68, 8.8], "to": [28.16, 8.6956, 12.64], "faces": {"down": {"uv": [3.84, 8.8, 12.16, 12.64], "texture": "#t1"}}},
+    {"from": [19.84, 10.5844, 8.8], "to": [28.16, 10.6, 9.28], "faces": {"up": {"uv": [3.84, 8.8, 12.16, 9.28], "texture": "#t1"}}},
+    {"from": [19.84, 10.5844, 9.28], "to": [22.56, 10.6, 11.52], "faces": {"up": {"uv": [3.84, 9.28, 6.56, 11.52], "texture": "#t1"}}},
+    {"from": [25.6, 10.5844, 9.28], "to": [28.16, 10.6, 11.52], "faces": {"up": {"uv": [9.6, 9.28, 12.16, 11.52], "texture": "#t1"}}},
+    {"from": [19.84, 10.5844, 11.52], "to": [28.16, 10.6, 12.64], "faces": {"up": {"uv": [3.84, 11.52, 12.16, 12.64], "texture": "#t1"}}},
+    {"from": [22.56, 10.6, 9.28], "to": [25.6, 19.72, 9.2956], "faces": {"north": {"uv": [6.56, 2.56, 9.6, 11.68], "texture": "#t0"}}},
+    {"from": [22.56, 10.6, 11.5044], "to": [25.6, 19.72, 11.52], "faces": {"south": {"uv": [6.56, 2.56, 9.6, 11.68], "texture": "#t0"}}},
+    {"from": [19.84, 8.68, 8.8], "to": [28.16, 10.6, 8.8156], "faces": {"north": {"uv": [3.84, 11.68, 12.16, 13.6], "texture": "#t1"}}},
+    {"from": [19.84, 8.68, 12.6244], "to": [28.16, 10.6, 12.64], "faces": {"south": {"uv": [3.84, 11.68, 12.16, 13.6], "texture": "#t1"}}}
+  ]
+}

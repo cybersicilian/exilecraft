@@ -3,30 +3,84 @@
   "act": 0,
   "controller": "C",
   "layers": [
-    ["FFFFFFF", "FFFFFFF", "FFFFFFF", "FFFFFFF", "FFFFFFF"],
-    ["WWWWWWW", "WIIIIIW", "WIIIIIW", "WIIIIIW", "WWCDWWW"],
-    ["WWWWWWW", "WIIIIIW", "WIIIIIW", "WIIIIIW", "WWWDWWW"],
-    ["RRRRRRR", "RRRRRRR", "RRRRRRR", "RRRRRRR", "RRRRRRR"]
+    [
+      "FFFFFFF",
+      "FFFFFFF",
+      "FFFFFFF",
+      "FFFFFFF",
+      "FFFFFFF"
+    ],
+    [
+      "WWWWWWW",
+      "WIIIIIW",
+      "WIIIIIW",
+      "WIIIIIW",
+      "WWCDWWW"
+    ],
+    [
+      "WWWWWWW",
+      "WIIIIIW",
+      "WIIIIIW",
+      "WIIIIIW",
+      "WWWDWWW"
+    ],
+    [
+      "RRRRRRR",
+      "RRRRRRR",
+      "RRRRRRR",
+      "RRRRRRR",
+      "RRRRRRR"
+    ]
   ],
   "keys": {
-    "F": ["#minecraft:planks", "minecraft:stone_bricks", "minecraft:cobblestone"],
-    "W": ["#minecraft:logs", "#minecraft:planks"],
-    "R": ["#minecraft:planks", "#minecraft:wooden_slabs", "#minecraft:wooden_stairs"],
-    "D": ["air", "#minecraft:doors"],
+    "F": [
+      "minecraft:stone_bricks",
+      "#minecraft:planks",
+      "minecraft:cobblestone"
+    ],
+    "W": [
+      "minecraft:oak_log",
+      "minecraft:spruce_log",
+      "#minecraft:logs",
+      "#minecraft:planks"
+    ],
+    "R": [
+      "minecraft:oak_stairs",
+      "minecraft:spruce_stairs",
+      "#minecraft:planks",
+      "#minecraft:wooden_slabs",
+      "#minecraft:wooden_stairs"
+    ],
+    "D": [
+      "air",
+      "#minecraft:doors"
+    ],
     "I": "any"
   },
-  "addon_slots": ["W"],
+  "addon_slots": [
+    "W"
+  ],
   "addons": {
-    "rack": { "blocks": "exile_core:storehouse_rack", "max": 8 }
+    "rack": {
+      "blocks": "exile_core:storehouse_rack",
+      "max": 8
+    }
   },
   "recheck_ticks": 100,
   "properties": {
-    "plan": { "controller": "exile_core:storehouse_controller" },
+    "plan": {
+      "controller": "exile_core:storehouse_controller"
+    },
     "storehouse": {
       "interior_key": "I",
-      "order_bay": { "rack": "exile_core:storehouse_rack", "limit": 16 },
+      "order_bay": {
+        "rack": "exile_core:storehouse_rack",
+        "limit": 16
+      },
       "per_cell": 16,
-      "per_cell_per_addon": { "rack": 2 }
+      "per_cell_per_addon": {
+        "rack": 2
+      }
     }
   }
 }

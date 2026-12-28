@@ -3,24 +3,32 @@
   "controller": "C",
   "layers": [
     [
-      "BBB",
-      "BBB"
+      "BaB",
+      "BbB"
     ],
     [
-      "SSS",
+      "cdc",
       " C "
     ]
   ],
   "keys": {
     "B": "minecraft:bricks",
     "S": "minecraft:oak_log",
-    "C": "exile_core:bronze_bricks"
+    "C": "exile_core:bronze_bricks",
+    "a": "create:andesite_casing",
+    "b": "create:shaft",
+    "c": "create:cogwheel",
+    "d": "create:gearbox"
   },
   "form": {
     "parts": {
       "C": "plate",
       "S": "frame",
-      "B": "bed"
+      "B": "bed",
+      "a": "bed",
+      "b": "bed",
+      "c": "frame",
+      "d": "frame"
     },
     "control": {
       "part": "plate",

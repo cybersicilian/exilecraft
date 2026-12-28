@@ -55,6 +55,7 @@
       "minecraft:bricks"
     ],
     "P": [
+      "minecraft:stripped_spruce_log",
       "minecraft:spruce_planks",
       "#minecraft:planks",
       "#minecraft:logs",
@@ -63,6 +64,7 @@
       "minecraft:bricks"
     ],
     "R": [
+      "minecraft:spruce_stairs",
       "minecraft:spruce_planks",
       "#minecraft:planks",
       "#minecraft:wooden_slabs",
@@ -81,9 +83,9 @@
   },
   "form": {
     "model": "exile_core:formed/grain_silo_5",
-    "body": {"scale": 1.6934, "at": [8, 24, -23.84]},
+    "body": {"scale": 1.7667, "at": [8, 25.84, -24]},
     "signature": {"part": "gate", "model": "exile_core:formed/grain_silo_5_gate", "pivot": [8, 8, 16.48], "axis": "y", "motion": "slide", "swing": 5, "scale": 1},
-    "dress": [{"model": "exile_core:formed/grain_silo_5_grain", "level": "silo.count", "of": 13824, "base": 0}],
+    "dress": [{"model": "exile_core:formed/grain_silo_5_grain", "level": "silo.count", "of": 13824, "base": 0}, {"model": "exile_core:formed/grain_silo_5_counterweight", "slide": "$cycle", "axis": "y", "step": -4}],
     "group": "grain_silo",
     "parts": {
       "C": "chute",

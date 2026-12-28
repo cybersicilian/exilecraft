@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 15:32 MST, by codex-mcp-client: Removed all four compact Act 10 alternatives and made the full Works drawings self-contained (#3760). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 15:39 MST, by codex-mcp-client: Themed frames, service upgrades and construction guide (#3760).
 
 ## Handoff policy
 
@@ -68,7 +68,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-28 · Davy lamp [#3758](https://github.com/cybersicilian/exilecraft/issues/3758)** · Prior change makes low reachable and refreshes a held lamp on a sky cut. GameTest and fresh Survival verification remain open: the restricted sandbox denies `ps`, so the game-slot tool refuses to inspect or launch. Run both with normal process access; keep the issue open.
 
-**2026-12-28 · [Industrial layouts](docs/multiblock-fittings.md) · [#3760](https://github.com/cybersicilian/exilecraft/issues/3760)** · Storm Ground, Prism Veil, Starfire Temper and Escapement Mill require full Works. Their drawings own the process and materials. The Ledger, Ponder and worked-frame goals use the full builds. Test assembly, motion, old-save dismantling and chunk reload in #3759.
+**2026-12-28 · [Frames](docs/multiblock-fittings.md) · [Guide](docs/machine-services.md#construction-data-and-previews) #3760** · 92 layouts, 57 families, 37 upgrades. Four Act 10 machines require full Works. Offline checks passed. Verify assembly, motion, old-save dismantling and reload in #3759.
 
 **2026-12-28 · [States, models and menus](docs/state-memory.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Five trials off by default. Bake keys saved 22.55 MiB per event set in replay. Replay kept 8,244 registrations with 27 supplier classes. Replaying 30 installed mixins measured 128 → 88 bytes per state plus 48 per shared row. Test pistons, lava, drops, menus, RAM and FPS after #3750 clearance. [Decocraft](docs/mesh-memory.md#cold-vertex-layout) saved 15.63 MiB across unopened lists in replay. Recheck first draws.
 
@@ -81,8 +81,6 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 **2026-12-28 · [Advancement icons](docs/progression/advancements.md) · [#3750](https://github.com/cybersicilian/exilecraft/issues/3750)** · [Wiki](https://cybersicilian.github.io/exilecraft/adv-exile_core-landfall-root.html#node-adv-exile_core-landfall-route_food) published at eac212dba. Nightly .8 requires ad47ae955 and the pack verifier. Rebuild Core, Frontier and Commons. Both sides must match all 1,230 display files. Cached JARs rejected, fresh fixtures passed. h-d65612 retains the stability hold.
 
 **2026-12-28 · Bead icons · [#3750](https://github.com/cybersicilian/exilecraft/issues/3750)** · Purse and town amounts share inline item art. Hover a purse row for its bead name. Targeted javac, economy tests and font preview passed. Check 803 garnets on the paired client for 8 topaz and 3 garnet icons.
-
-**2026-12-28 · [Multiblock fittings](docs/multiblock-fittings.md)** · 54 profiles for 89 layouts. Two watched frames, hammer inspection, 13 station stamps and 20 hand mechanisms. Offline javac on 33 sources including machine services, motion, model, hearth and progression checks passed. No game, pack build or .8 acceptance. See [#3759](https://github.com/cybersicilian/exilecraft/issues/3759).
 
 **2026-12-28 · [Machine services](docs/machine-services.md)** · #3759. Single-arm night output and vault cadence fixed. Core + Frontier built, 97 Core tests and 7 service_fittings passed. Isolated client with Oritech 1.2.14 checked all three grades on 11 specialist families, mixed fan, both transfer axes, sparks and lamps. Use Create Additions and progression item/block/fluid tags on the test server.
 
@@ -235,7 +233,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 - [#3756](https://github.com/cybersicilian/exilecraft/issues/3756) — Prove laser and pump behavior with stock loaded through removal and reload.
 - [#3759](https://github.com/cybersicilian/exilecraft/issues/3759) — Live inspection, chutes, treatment, graphics and structure placement.
-- [#3760](https://github.com/cybersicilian/exilecraft/issues/3760) — Individual fittings, specialized external structures and further sculpting from the family review.
+- [#3760](https://github.com/cybersicilian/exilecraft/issues/3760) — Check silhouettes from player height, grade and cover legibility, service additions and remaining family-specific fittings in the pack.
 
 - [#3757](https://github.com/cybersicilian/exilecraft/issues/3757) — [Source archive retention](tools/release_archives/README.md) runs at 03:40 America/Denver after approval. Confirm the first scheduled pass preserves all local releases.
 
@@ -354,6 +352,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-28 15:39 MST** · `h-fb858e` #3760 · 28 drawings, service covers, upgrades and build book. Live checks in #3759.
 - **2026-12-28 15:32 MST** · codex-mcp-client · `h-4a0803` — Removed all four compact Act 10 alternatives and made the full Works drawings self-contained (#3760). **Next:** Check full-scale assembly, operation, old-save dismantling and reload in #3759.
 - **2026-12-28 15:08 MST** · codex-mcp-client · `h-09dcb7` — Shared Frontier key sequences and indexed playback under Animation keys, retaining 2.50 MiB less after playback offline in both profiles (#3709). **Next:** #3750 h-d65612 include the new controller mixin.
 - **2026-12-28 14:25 MST** · codex-mcp-client · `h-035c49` — Reduced the ModernFix bake-event key set by 22.55 MiB in a 2.47M-key replay (#3709). **Next:** After #3750 clearance verify two baking events, reload, visibility, model parity, peak RAM and alive FPS.

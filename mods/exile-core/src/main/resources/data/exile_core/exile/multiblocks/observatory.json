@@ -3,7 +3,7 @@
   "controller": "C",
   "layers": [
     [
-      "PCP"
+      "PCa"
     ],
     [
       "OT "
@@ -11,35 +11,47 @@
   ],
   "keys": {
     "C": [
+      "ars_nouveau:arcane_core",
       "minecraft:chiseled_stone_bricks",
       "minecraft:polished_andesite",
       "minecraft:polished_deepslate"
     ],
     "P": [
+      "ars_nouveau:sourcestone",
       "minecraft:stone_bricks",
       "minecraft:polished_andesite",
       "minecraft:polished_deepslate"
     ],
     "T": [
+      "ars_nouveau:scryers_crystal",
       "minecraft:lightning_rod",
       "minecraft:end_rod"
     ],
-    "O": "minecraft:daylight_detector"
+    "O": "minecraft:daylight_detector",
+    "a": ["ars_nouveau:arcane_pedestal", "minecraft:stone_bricks", "minecraft:polished_andesite", "minecraft:polished_deepslate"]
   },
   "form": {
     "model": "exile_core:formed/observatory",
-    "body": {"scale": 1, "at": [8, 14.5, 8]},
-    "signature": {"part": "telescope", "model": "exile_core:formed/observatory_telescope", "pivot": [8, 27, 8], "axis": "y", "motion": "rock", "swing": 25, "scale": 1},
+    "body": {"scale": 1.0134, "at": [7.68, 20.4, 8]},
+    "signature": {"part": "telescope", "model": "exile_core:formed/observatory_telescope", "pivot": [8, 38.24, 8], "axis": "y", "motion": "rock", "swing": 30, "scale": 1},
     "dress": [{"model": "exile_core:formed/observatory_eye", "when": ["working"], "lit": true}],
     "parts": {
       "C": "plinth",
       "P": "plinth",
       "T": "telescope",
-      "O": "orrery"
+      "O": "orrery",
+      "a": "plinth"
     }
   },
   "upgrades": {
     "slots": 4,
     "act": 7
+  },
+  "properties": {
+    "plan": {
+      "shape_keys": {
+        "a": "P"
+      }
+    }
   }
 }

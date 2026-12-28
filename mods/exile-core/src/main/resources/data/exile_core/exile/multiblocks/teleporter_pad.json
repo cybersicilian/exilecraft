@@ -4,9 +4,9 @@
   "layers": [
     [
       "FFFFF",
-      "FPPPF",
-      "FPPPF",
-      "FPPPF",
+      "FsPsF",
+      "FPaPF",
+      "FsPsF",
       "FFFFF"
     ],
     [
@@ -24,11 +24,11 @@
       "G   G"
     ],
     [
-      "FFTFF",
+      "tFTFt",
       "F   F",
       "F   F",
       "F   F",
-      "FFFFF"
+      "tFFFt"
     ]
   ],
   "keys": {
@@ -37,6 +37,7 @@
       "minecraft:iron_block"
     ],
     "T": [
+      "exile_core:resonance_coil",
       "create:industrial_iron_block",
       "minecraft:iron_block"
     ],
@@ -46,32 +47,41 @@
       "minecraft:quartz_bricks"
     ],
     "G": [
+      "botania:managlass",
       "minecraft:glass",
       "create:framed_glass",
       "#c:glass_blocks"
     ],
     "V": [
+      "exile_core:logic_gate_lamp",
       "create:industrial_iron_block",
       "minecraft:iron_block"
     ],
     "K": [
+      "ars_nouveau:arcane_core",
       "create:industrial_iron_block",
       "minecraft:iron_block"
     ],
-    "I": "air"
+    "I": "air",
+    "a": "ars_nouveau:source_gem_block",
+    "s": "minecraft:chiseled_quartz_block",
+    "t": "minecraft:crying_obsidian"
   },
   "form": {
     "model": "exile_core:formed/teleporter_pad",
-    "body": {"scale": 1.698, "at": [8, -16, 40.75]},
+    "body": {"scale": 1.698, "at": [8, -16.64, 40.75]},
     "signature": {"part": "ring", "model": "exile_core:formed/teleporter_pad_ring", "pivot": [8, -2, 40], "axis": "y", "motion": "spin", "scale": 1},
-    "dress": [{"model": "exile_core:formed/teleporter_pad_key", "when": ["key:key"], "lit": true}, {"model": "exile_core:formed/teleporter_pad_pulse", "when": ["working"], "lit": true}],
+    "dress": [{"model": "exile_core:formed/teleporter_pad_key", "when": ["key:key"], "lit": true}, {"model": "exile_core:formed/teleporter_pad_pulse", "when": ["working"], "lit": true}, {"model": "exile_core:formed/teleporter_pad_active", "when": ["working"], "lit": true}],
     "parts": {
       "T": "port",
       "P": "pad",
       "G": "coil",
       "V": "plate",
       "K": "socket",
-      "F": "frame"
+      "F": "frame",
+      "a": "pad",
+      "s": "pad",
+      "t": "frame"
     },
     "control": {
       "part": "plate",
@@ -81,5 +91,14 @@
   "upgrades": {
     "slots": 4,
     "act": 9
+  },
+  "properties": {
+    "plan": {
+      "shape_keys": {
+        "a": "P",
+        "s": "P",
+        "t": "F"
+      }
+    }
   }
 }

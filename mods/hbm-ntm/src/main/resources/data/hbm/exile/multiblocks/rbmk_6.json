@@ -37,8 +37,8 @@
   },
   "form": {
     "model": "hbm:formed/rbmk_6",
-    "body": {"scale": 2.6751, "at": [0, 16.24, -47.8]},
-    "dress": [{"model": "hbm:formed/rbmk_6_scram", "when": ["hot"], "lit": true}, {"model": "hbm:formed/rbmk_6_lamp", "when": ["working"], "lit": true}],
+    "body": {"scale": 2.6834, "at": [0, 21.12, -47.6]},
+    "dress": [{"model": "hbm:formed/rbmk_6_scram", "when": ["hot"], "lit": true}, {"model": "hbm:formed/rbmk_6_lamp", "when": ["working"], "lit": true}, {"model": "hbm:formed/rbmk_6_indicator", "slide": "$cycle", "axis": "y", "step": 6}],
     "group": "rbmk",
     "keep": [
       "K",

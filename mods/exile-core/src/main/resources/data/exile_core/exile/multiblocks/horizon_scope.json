@@ -3,8 +3,8 @@
   "controller": "C",
   "layers": [
     [
-      "SSS",
-      "SSS",
+      "aSa",
+      "SbS",
       "SCS"
     ],
     [
@@ -13,12 +13,12 @@
       "   "
     ],
     [
-      " B ",
-      "BBB",
+      " d ",
+      "eBe",
       "   "
     ],
     [
-      " S ",
+      " c ",
       "   ",
       "   "
     ]
@@ -26,13 +26,23 @@
   "keys": {
     "B": "exile_core:lead_glass",
     "S": "minecraft:quartz_block",
-    "C": "minecraft:end_stone"
+    "C": "minecraft:end_stone",
+    "a": "ars_nouveau:sourcestone",
+    "b": "ars_nouveau:arcane_core",
+    "c": "ars_nouveau:scryers_crystal",
+    "d": "exile_core:starglass",
+    "e": "botania:managlass"
   },
   "form": {
     "parts": {
       "C": "plate",
       "S": "frame",
-      "B": "bed"
+      "B": "bed",
+      "a": "frame",
+      "b": "frame",
+      "d": "bed",
+      "e": "bed",
+      "c": "frame"
     },
     "control": {
       "part": "plate",

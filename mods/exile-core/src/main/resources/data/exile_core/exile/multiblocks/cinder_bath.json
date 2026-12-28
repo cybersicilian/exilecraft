@@ -4,16 +4,16 @@
   "layers": [
     [
       "SSS",
-      "BBB",
+      "aba",
       "BCB"
     ],
     [
-      "B B",
+      "c c",
       "B B",
       "   "
     ],
     [
-      "S S",
+      "d d",
       "   ",
       "   "
     ]
@@ -21,13 +21,21 @@
   "keys": {
     "B": "minecraft:nether_bricks",
     "S": "minecraft:magma_block",
-    "C": "exile_core:bronze_bricks"
+    "C": "exile_core:bronze_bricks",
+    "a": "exile_core:cast_iron_bricks",
+    "b": "create:mechanical_pump",
+    "c": "create:fluid_pipe",
+    "d": "exile_core:copper_bricks"
   },
   "form": {
     "parts": {
       "C": "plate",
       "S": "frame",
-      "B": "bed"
+      "B": "bed",
+      "a": "bed",
+      "b": "bed",
+      "c": "bed",
+      "d": "frame"
     },
     "control": {
       "part": "plate",

@@ -1,0 +1,75 @@
+"""A machine's visible structure, in blocks relative to the pattern's rear left corner.
+
+Recipes keep their own cell keys. The drawing shares the pattern's width, height
+and depth and the behaviour's moving group, reservoirs and instrument layers.
+"""
+import json
+from pathlib import Path
+
+from stock_materials import swatch
+from works import expand
+from workshop_mesh import skin
+
+DRAWINGS = json.loads(Path(__file__).with_name('architecture.json').read_text())
+
+
+def palette(drawing):
+    return {**DRAWINGS['stock'], **drawing.get('finish', {})}
+
+
+def coordinate(v, p):
+    if not isinstance(v, str):
+        return v
+    return {'h':p.h, 'w':p.w, 'd':p.d}[v[0]] + float(v[1:] or 0)
+
+
+def apply(p, look):
+    from hand_models import pieces
+    group = p.form.get('group', p.name)
+    drawing = DRAWINGS['families'].get(group)
+    if not drawing:
+        return
+    look.architecture = True
+    colours = {code:swatch(code, rgb) for code,rgb in palette(drawing).items()}
+
+    def draw(shape, commands):
+        resolved = [[op, *(coordinate(n,p) for n in args)] for op,*args in commands]
+        pieces(shape, colours, expand(resolved))
+
+    if drawing.get('replace'):
+        look.body.boxes.clear()
+        look.body.cubes.clear()
+    draw(look.body, drawing['body'])
+    if drawing.get('replace'):
+        skin(look.body)
+    if 'rotor' in drawing:
+        shape = look.sig[1]
+        shape.boxes.clear()
+        draw(shape, drawing['rotor'])
+        skin(shape)
+    if 'drive' in drawing:
+        part,x,y,z,axis,motion,amount = drawing['drive']
+        shape = look.signature(part, (x,y,z), axis, motion, amount)
+        draw(shape, drawing['moving'])
+        skin(shape)
+    if 'tilt' in drawing:
+        axis, angle = drawing['tilt']
+        assert axis in 'xyz' and abs(angle) in (22.5,45)
+        shape, pivot = look.sig[1:3]
+        shape.boxes = [(*box[:7], (axis,angle,pivot),box[8]) for box in shape.boxes]
+    for layer in drawing.get('layers', []):
+        opts = dict(layer)
+        bits = opts.pop('pieces')
+        name = opts.pop('name')
+        look.dress = [layer for layer in look.dress if layer[0] != name]
+        shape = look.dressing(name, **opts)
+        draw(shape, bits)
+        skin(shape)
+    # Keep the sight glasses, lamps and load indicators on their own state layers.
+    for shape in [look.body, *([look.sig[1]] if look.sig else []), *(s for _,s,_ in look.dress)]:
+        def quiet(tile):
+            if isinstance(tile,dict):
+                return {k:quiet(v) for k,v in tile.items()}
+            return colours.get(DRAWINGS['tiles'].get(tile), tile)
+        shape.boxes = [(*b[:6],quiet(b[6]),*b[7:]) for b in shape.boxes]
+        shape.cubes = {pos:quiet(tex) for pos,tex in shape.cubes.items()}

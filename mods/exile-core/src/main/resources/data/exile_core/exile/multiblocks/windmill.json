@@ -14,10 +14,10 @@
   "keys": {
     "W": ["minecraft:cobblestone", "#c:cobblestones", "#minecraft:stone_bricks", "minecraft:bricks", "minecraft:mud_bricks", "#minecraft:planks", "#minecraft:logs"],
     "P": ["minecraft:cobblestone", "#c:cobblestones", "#minecraft:stone_bricks", "minecraft:bricks", "minecraft:mud_bricks", "#minecraft:planks", "#minecraft:logs"],
-    "D": ["minecraft:spruce_door", "#minecraft:doors"],
-    "C": ["minecraft:spruce_planks", "#minecraft:planks", "#minecraft:logs"],
-    "K": ["minecraft:spruce_planks", "#minecraft:planks", "#minecraft:logs"],
-    "R": ["minecraft:spruce_stairs", "#minecraft:wooden_stairs", "#minecraft:wooden_slabs", "#minecraft:planks"],
+    "D": ["minecraft:oak_door", "minecraft:spruce_door", "#minecraft:doors"],
+    "C": ["minecraft:oak_planks", "minecraft:spruce_planks", "#minecraft:planks", "#minecraft:logs"],
+    "K": ["minecraft:oak_planks", "minecraft:spruce_planks", "#minecraft:planks", "#minecraft:logs"],
+    "R": ["minecraft:oak_stairs", "minecraft:spruce_stairs", "#minecraft:wooden_stairs", "#minecraft:wooden_slabs", "#minecraft:planks"],
     "B": "create:windmill_bearing"
   },
   "form": {

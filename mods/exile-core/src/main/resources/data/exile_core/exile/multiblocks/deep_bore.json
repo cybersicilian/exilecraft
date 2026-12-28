@@ -18,8 +18,8 @@
       "P P"
     ],
     [
-      "CCC",
-      "CTC",
+      "CsC",
+      "aTa",
       "CCC"
     ]
   ],
@@ -34,11 +34,13 @@
       "minecraft:iron_block"
     ],
     "V": [
+      "exile_core:logic_gate_lamp",
       "create:brass_casing",
       "create:industrial_iron_block",
       "minecraft:iron_block"
     ],
     "T": [
+      "oritech:machine_core_1",
       "create:brass_casing",
       "minecraft:iron_block"
     ],
@@ -53,11 +55,13 @@
       "minecraft:hopper",
       "minecraft:barrel"
     ],
-    "W": "create:fluid_tank"
+    "W": "create:fluid_tank",
+    "s": "create:gearbox",
+    "a": "create:shaft"
   },
   "form": {
     "model": "exile_core:formed/deep_bore",
-    "body": {"scale": 1.3334, "at": [8, -16, 8]},
+    "body": {"scale": 1.3167, "at": [8, -16.4, 8]},
     "signature": {"part": "head", "model": "exile_core:formed/deep_bore_head", "pivot": [8, -40, 8], "axis": "y", "motion": "spin", "scale": 1},
     "dress": [{"model": "exile_core:formed/deep_bore_lens", "when": ["key:lens"]}, {"model": "exile_core:formed/deep_bore_beam", "when": ["working"], "lit": true}],
     "keep": [
@@ -72,7 +76,9 @@
       "W": "well",
       "V": "plate",
       "C": "frame",
-      "P": "legs"
+      "P": "legs",
+      "s": "frame",
+      "a": "frame"
     },
     "control": {
       "part": "plate",
@@ -159,6 +165,12 @@
           "spoil": "minecraft:ancient_debris"
         }
       ]
+    },
+    "plan": {
+      "shape_keys": {
+        "s": "C",
+        "a": "C"
+      }
     }
   }
 }

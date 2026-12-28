@@ -3,28 +3,36 @@
   "controller": "C",
   "layers": [
     [
-      "BBBB",
+      "abba",
       "BBCB"
     ],
     [
-      "S  S",
+      "d  d",
       "S  S"
     ],
     [
-      "SBSB",
+      "ScSB",
       "    "
     ]
   ],
   "keys": {
     "B": "minecraft:polished_blackstone",
     "S": "minecraft:quartz_block",
-    "C": "exile_core:steel_bricks"
+    "C": "exile_core:steel_bricks",
+    "a": "exile_core:steel_tiles",
+    "b": "create:gearbox",
+    "c": "create:mechanical_press",
+    "d": "create:metal_girder"
   },
   "form": {
     "parts": {
       "C": "plate",
       "S": "frame",
-      "B": "bed"
+      "B": "bed",
+      "a": "bed",
+      "b": "bed",
+      "d": "frame",
+      "c": "bed"
     },
     "control": {
       "part": "plate",

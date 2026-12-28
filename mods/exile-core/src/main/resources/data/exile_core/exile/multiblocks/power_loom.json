@@ -32,9 +32,9 @@
   },
   "form": {
     "model": "exile_core:formed/power_loom",
-    "body": {"scale": 1, "at": [8, 16, 8]},
+    "body": {"scale": 1, "at": [8, 19.82, 8]},
     "signature": {"part": "heddles", "model": "exile_core:formed/power_loom_heddles", "pivot": [8, 24, 8], "axis": "y", "motion": "slide", "swing": -3, "scale": 1},
-    "dress": [{"model": "exile_core:formed/power_loom_warp", "when": ["key:loom.count"]}],
+    "dress": [{"model": "exile_core:formed/power_loom_warp", "when": ["key:loom.count"]}, {"model": "exile_core:formed/power_loom_shuttle", "slide": "$cycle", "axis": "x", "step": 31}],
     "keep": [
       "K"
     ],

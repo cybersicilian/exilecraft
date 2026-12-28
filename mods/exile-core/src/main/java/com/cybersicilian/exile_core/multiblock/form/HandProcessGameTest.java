@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.multiblock.form;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.api.MockPlayers;
 import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
+import java.util.List;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
@@ -27,9 +28,19 @@ public final class HandProcessGameTest {
             if (goal == null) throw new AssertionError("missing Gravel Riddle goal");
             var credit = player.getAdvancements().getOrStartProgress(goal).getCriterion("c0");
             if (credit == null) throw new AssertionError("missing work criterion");
-            int checked = 0;
+            int checked = 0, unavailable = 0;
             for (var id : FormTable.INSTANCE.all().keySet()) {
                 if (!(FormBehaviours.of(id).orElse(null) instanceof HandProcess job)) continue;
+                // Core-only runs lack some suppliers. A typo in a loaded mod must still fail.
+                var definition = com.cybersicilian.exile_core.multiblock.MultiblockTable.INSTANCE.get(id).orElseThrow();
+                if (definition.pattern().keys().values().stream().filter(options -> !options.isEmpty())
+                        .map(List::getFirst)
+                        .filter(m -> m.kind() == com.cybersicilian.exile.rules.multiblock.BlockMatcher.Kind.EXACT)
+                        .map(m -> ResourceLocation.parse(m.value()).getNamespace())
+                        .anyMatch(ns -> !ns.equals("minecraft") && !net.neoforged.fml.ModList.get().isLoaded(ns))) {
+                    unavailable++;
+                    continue;
+                }
                 var frame = FormGameTest.build(h, id, FormGameTest.hammer());
                 try {
                     var at = h.absolutePos(frame.controller());
@@ -85,7 +96,7 @@ public final class HandProcessGameTest {
                 h.assertTrue(com.cybersicilian.exile_core.multiblock.MultiblockTable.INSTANCE.get(compact).isEmpty()
                         && FormTable.INSTANCE.get(compact).isEmpty(), "unexpected compact plan " + family);
             }
-            h.assertTrue(checked >= expected, "missing hand processes, loaded " + checked);
+            h.assertTrue(checked > 0 && checked + unavailable >= expected, "missing hand processes, tested " + checked);
             h.succeed();
         } finally {
             MockPlayers.leave(player);

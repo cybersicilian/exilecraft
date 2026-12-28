@@ -28,8 +28,8 @@ WALL = ["minecraft:spruce_planks", "#minecraft:planks", "#minecraft:logs", "mine
 KEYS = {
     "F": ["minecraft:cobblestone", "minecraft:stone_bricks", "minecraft:mud_bricks", "minecraft:bricks", "#minecraft:planks"],
     "W": WALL,
-    "P": WALL,
-    "R": ["minecraft:spruce_planks", "#minecraft:planks", "#minecraft:wooden_slabs", "#minecraft:wooden_stairs"],
+    "P": ["minecraft:stripped_spruce_log", *WALL],
+    "R": ["minecraft:spruce_stairs", "minecraft:spruce_planks", "#minecraft:planks", "#minecraft:wooden_slabs", "#minecraft:wooden_stairs"],
     "H": ["minecraft:spruce_trapdoor", "#minecraft:trapdoors"],
     "C": ["create:chute", "minecraft:barrel", "minecraft:hopper"],
     "I": "any",

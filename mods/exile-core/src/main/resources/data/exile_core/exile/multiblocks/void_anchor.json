@@ -3,12 +3,12 @@
   "controller": "C",
   "layers": [
     [
-      "B B B",
-      "BBBBB",
+      "a B a",
+      "BdbdB",
       "BBCBB"
     ],
     [
-      "S S S",
+      "c S c",
       "B   B",
       "     "
     ],
@@ -18,7 +18,7 @@
       "     "
     ],
     [
-      "  B  ",
+      "  e  ",
       "     ",
       "     "
     ]
@@ -26,13 +26,23 @@
   "keys": {
     "B": "minecraft:obsidian",
     "S": "minecraft:iron_block",
-    "C": "minecraft:end_stone"
+    "C": "minecraft:end_stone",
+    "a": "minecraft:crying_obsidian",
+    "b": "ars_nouveau:arcane_core",
+    "c": "minecraft:purpur_pillar",
+    "d": "neovitae:bloodstone_brick",
+    "e": "ars_nouveau:source_gem_block"
   },
   "form": {
     "parts": {
       "C": "plate",
       "S": "frame",
-      "B": "bed"
+      "B": "bed",
+      "a": "bed",
+      "d": "bed",
+      "b": "bed",
+      "c": "frame",
+      "e": "bed"
     },
     "control": {
       "part": "plate",

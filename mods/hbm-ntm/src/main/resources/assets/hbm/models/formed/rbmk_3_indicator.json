@@ -1,0 +1,14 @@
+{
+  "__comment": "The formed rbmk 3's indicator: state on its body, in the body's space (FormLook.Dress). Written by tools/multiblocks/formed_models.py. Do not edit by hand.",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {"particle": "exile_core:formed/star/stock_r_ae3f30", "t0": "exile_core:formed/star/stock_r_ae3f30"},
+  "elements": [
+    {"from": [-13.6704, 9.996, 31.0486], "to": [-13.6611, 11.1365, 31.999], "faces": {"west": {"uv": [0, 5.6, 1.6, 7.52], "texture": "#t0"}}},
+    {"from": [-8.5472, 9.996, 31.0486], "to": [-8.538, 11.1365, 31.999], "faces": {"east": {"uv": [0, 5.6, 1.6, 7.52], "texture": "#t0"}}},
+    {"from": [-13.6704, 9.996, 31.0486], "to": [-8.538, 10.0052, 31.999], "faces": {"down": {"uv": [3.52, 0, 12.16, 1.6], "texture": "#t0"}}},
+    {"from": [-13.6704, 11.1272, 31.0486], "to": [-8.538, 11.1365, 31.999], "faces": {"up": {"uv": [3.52, 0, 12.16, 1.6], "texture": "#t0"}}},
+    {"from": [-13.6704, 9.996, 31.0486], "to": [-8.538, 11.1365, 31.0579], "faces": {"north": {"uv": [3.52, 5.6, 12.16, 7.52], "texture": "#t0"}}},
+    {"from": [-13.6704, 9.996, 31.9898], "to": [-8.538, 11.1365, 31.999], "faces": {"south": {"uv": [3.52, 5.6, 12.16, 7.52], "texture": "#t0"}}}
+  ]
+}
