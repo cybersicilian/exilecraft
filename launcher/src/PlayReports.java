@@ -12,14 +12,37 @@ import static java.nio.file.LinkOption.NOFOLLOW_LINKS;
 final class PlayReports {
     private PlayReports() {}
 
-    static final boolean TRIAL = Target.WIN && "windows-v1".equals(System.getenv("EXILECRAFT_PLAYTEST"));
+    static final boolean TRIAL = Target.WIN && "windows-v2".equals(System.getenv("EXILECRAFT_PLAYTEST"));
 
     static boolean supported(Instances.Installed item) { return supports(item, PlayRequest.MARKER); }
 
-    static void armTrial(Instances.Installed item) throws IOException {
-        if (!supports(item, PlayRequest.TRIAL_MARKER))
+    static String armTrial(Instances.Installed item) throws IOException {
+        if (!supports(item, PlayRequest.TRIAL_MARKER) || !supports(item,PlayRequest.STARTUP_MARKER))
             throw new IOException("Update Exilecraft to join the Windows playtest.");
-        PlayRequest.armTrial(item.game(),item.hash());
+        return PlayRequest.armTrial(item.game(),item.hash());
+    }
+
+    static PlayRequest.Startup observe(Instances.Installed item) throws IOException {
+        String program=System.getenv("EXILECRAFT_OBSERVER");
+        if (program==null || !Path.of(program).isAbsolute() || !Files.isRegularFile(Path.of(program),NOFOLLOW_LINKS))
+            throw new IOException("Open the Windows playtest download again.");
+        String id=armTrial(item);
+        Path game=item.game().toAbsolutePath().normalize();
+        Files.createDirectory(PlayRequest.folder(game).resolve(".startup-"+id));
+        var signal=new PlayRequest.Startup(game,id);
+        try {
+            var command=new ProcessBuilder(program,"--watch-startup");
+            command.redirectOutput(ProcessBuilder.Redirect.DISCARD).redirectError(ProcessBuilder.Redirect.DISCARD);
+            var process=command.start();
+            try (var out=process.outputWriter(java.nio.charset.StandardCharsets.UTF_8)) {
+                out.write(Release.JSON.toJson(java.util.Map.of("session",id,"build",item.hash(),
+                        "game",game.toString(),"started",System.currentTimeMillis())));
+            }
+            return signal;
+        } catch (IOException failure) {
+            signal.signal("failed");
+            throw failure;
+        }
     }
 
     private static boolean supports(Instances.Installed item, String marker) {

@@ -33,6 +33,12 @@ func start() error {
 	if err != nil {
 		return err
 	}
+	if len(os.Args) == 2 && os.Args[1] == "--watch-startup" {
+		if playtestMode(z) == "windows-v2" {
+			observe(z, cache, openGame, freeMemory)
+		}
+		return nil
+	}
 	dir, err := install(z, filepath.Join(cache, "Exilecraft", "Launcher"), bundleSHA[:20])
 	if err != nil {
 		return err
@@ -41,6 +47,9 @@ func start() error {
 	cmd := exec.Command(filepath.Join(dir, "runtime", "bin", "javaw.exe"), args...)
 	// Only the verified ZIP overlay can opt this bootstrap into the playtest.
 	cmd.Env = append(os.Environ(), "EXILECRAFT_PLAYTEST="+playtestMode(z))
+	if playtestMode(z) == "windows-v2" {
+		cmd.Env = append(cmd.Env, "EXILECRAFT_OBSERVER="+path)
+	}
 	cmd.Dir = dir
 	return cmd.Start()
 }

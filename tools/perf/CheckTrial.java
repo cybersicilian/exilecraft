@@ -15,9 +15,9 @@ final class CheckTrial {
         }
         for (String name : new String[]{null,"",official+".example",official+":25566","localhost","127.0.0.1"})
             assert !WindowsTrial.permitted(name,true,true);
-        PlayRequest.armTrial(game,build);
+        String id=PlayRequest.armTrial(game,build);
         var request = PlayRequest.claim(game);
-        assert request.trial() && request.file()==null && PlayRequest.claim(game)==null;
+        assert request.trial() && request.session().equals(id) && request.file()==null && PlayRequest.claim(game)==null;
         assert !WindowsTrial.matches(game,build);
         Files.writeString(game.resolveSibling(".exilecraft-release.json"),"{\"sha256\":\""+build+"\"}");
         assert WindowsTrial.matches(game,build) && !WindowsTrial.matches(game,"b".repeat(64));

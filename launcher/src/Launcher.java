@@ -104,8 +104,8 @@ public final class Launcher {
             notice.add(actions, BorderLayout.CENTER);
             var disclosure = new JPanel(new GridLayout(2,1));
             disclosure.setOpaque(false);
-            disclosure.add(label("Windows playtest · Share game memory, paging, GPU, frames and cache activity with Exilecraft admins.", SMALL,GOLD));
-            disclosure.add(label("Only while connected, up to 30 minutes. No chat or raw logs. Use /stopperf to stop or open the regular launcher.", SMALL,TEXT));
+            disclosure.add(label("Playtest · Startup memory, exits and out-of-memory signals go to Exilecraft admins even if joining fails.", SMALL,GOLD));
+            disclosure.add(label("In game, share GPU, paging, frames and cache activity for up to 30 min. No raw logs. /stopperf stops sharing.", SMALL,TEXT));
             notice.add(disclosure, BorderLayout.SOUTH);
             panel.add(notice,BorderLayout.NORTH);
         } else panel.add(actions,BorderLayout.NORTH);
@@ -483,15 +483,17 @@ public final class Launcher {
             var result = target.register(item.game(), item.id(), item.title());
             ServerList.invite(target, item.game());
             var start = prepareStart(target,item.game(),result);
+            PlayRequest.Startup observer = null;
             try {
                 if (record) {
                     if (!PlayReports.supported(item)) throw new IOException("Update the game before recording.");
                     PlayRequest.arm(item.game(), item.hash(), PlayReports.flags(item, result));
                     PlayReports.open(item.game());
-                } else if (PlayReports.TRIAL) PlayReports.armTrial(item);
+                } else if (PlayReports.TRIAL) observer=PlayReports.observe(item);
                 else PlayReports.clear(item.game());
                 var builder = new ProcessBuilder(target.command(item.id()));
                 builder.environment().remove("EXILECRAFT_PLAYTEST");
+                builder.environment().remove("EXILECRAFT_OBSERVER");
                 Process process = builder.redirectOutput(ProcessBuilder.Redirect.DISCARD)
                         .redirectError(ProcessBuilder.Redirect.DISCARD).start();
                 if (process.waitFor(2, java.util.concurrent.TimeUnit.SECONDS) && process.exitValue() != 0)
@@ -501,6 +503,7 @@ public final class Launcher {
                 return new Opened(result.notice.isEmpty() ? next : result.notice + " · " + next,start);
             } catch (Exception failure) {
                 if (start != null) start.close();
+                if (observer!=null) observer.signal("failed");
                 if (record || PlayReports.TRIAL) PlayReports.clear(item.game());
                 throw failure;
             }

@@ -22,10 +22,21 @@ final class CheckPlayReports {
         try (var jar = new ZipOutputStream(Files.newOutputStream(mods.resolve("exile_core.jar")))) {
             jar.putNextEntry(new ZipEntry(PlayRequest.TRIAL_MARKER));
             jar.closeEntry();
+            jar.putNextEntry(new ZipEntry(PlayRequest.STARTUP_MARKER));
+            jar.closeEntry();
         }
-        PlayReports.armTrial(item);
+        String id=PlayReports.armTrial(item);
         var trial = PlayRequest.folder(game).resolve(".record-next-game");
-        assert Files.readString(trial).equals(item.hash()+":windows-v1");
+        assert Files.readString(trial).equals(item.hash()+":windows-v2:"+id);
+        var rootSignal=Files.createDirectory(trial.getParent().resolve(".startup-"+id));
+        com.cybersicilian.exile_earlywindow.GameStart.acknowledge(game);
+        assert Files.readString(rootSignal.resolve("early")).equals(Long.toString(ProcessHandle.current().pid()));
+        var startup=new PlayRequest.Startup(game,id);
+        startup.signal("core");
+        startup.signal("joined");
+        startup.signal("stopped");
+        assert Files.exists(rootSignal.resolve("core")) && Files.exists(rootSignal.resolve("joined"))
+                && !Files.exists(rootSignal.resolve("stopped"));
         PlayReports.clear(game);
         assert !Files.exists(trial);
         Files.writeString(dir.resolve(Instances.RECEIPT), "{\"sha256\":\""+item.hash()+"\"}");

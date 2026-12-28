@@ -13,8 +13,8 @@ import (
 )
 
 func playtestMode(z *zip.Reader) string {
-	if z.Comment == "Exilecraft Windows playtest v1" {
-		return "windows-v1"
+	if z.Comment == "Exilecraft Windows playtest v2" {
+		return "windows-v2"
 	}
 	return "off"
 }

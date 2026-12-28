@@ -14,16 +14,38 @@ The notice for testers is below.
 
 > This Windows playtest shares performance measurements with Exilecraft server admins. Open the playtest launcher and select Play & share. If Minecraft Launcher opens, start the selected installation within 15 minutes. Join the usual Exilecraft server. You can play normally and reconnect. You don’t need to send us a file.
 >
-> For up to 30 minutes from game initialization, the game measures memory, system paging, GPU usage, frame times, garbage collection and cache activity. It sends numbers and a build identifier only while connected to our server. The server knows your signed-in player and keeps measurements in its logs. No chat, files, raw logs or stack traces are sent. Use /stopperf to end sharing for this launch or use the regular launcher for ordinary play.
+> Play & share starts a separate Windows helper before the game opens. Even if joining fails, it sends the build, a random launch ID, startup stage, elapsed time, memory readings and any exit or out-of-memory signal to Exilecraft admins. It checks the game log locally for failure messages. No chat, paths, player names, raw logs or crash files are uploaded by the helper. It waits up to 15 minutes for startup and monitors loading for up to 30 minutes. Admins can see startup reports for up to seven days. A failed upload may retry on another playtest launch within 24 hours.
+>
+> In game, memory, system paging, GPU usage, frame times, garbage collection and cache activity go through the Exilecraft server for up to 30 minutes from game initialization. The server knows your signed-in player and keeps measurements in its logs. Use /stopperf to stop in-game sharing. Use the regular launcher for ordinary play.
 
 ### Checking the results
+
+From the repository root with the private operator configuration, list the last 50 reported attempts or inspect one launch in sequence order.
+
+~~~sh
+python3 -B launcher/delivery/cloud.py --owner "$OWNER" trials
+python3 -B launcher/delivery/cloud.py --owner "$OWNER" trials "$TRIAL_ID"
+~~~
+
+The independent helper sends immediately, on stage changes and about every 15 seconds. RAM and peak are game working set. Free and low are currently available and lowest observed system RAM. Heap and limit appear after Core starts. A dash means unknown. Received UTC includes any delay from a retry. Seconds are relative to Play & share. Before joining, identify a test by time and build. Anyone with the invitation can send a report, so an ID alone cannot identify a person.
+
+| Phase | What the evidence establishes |
+| --- | --- |
+| opening | The helper started. The game has yet to identify itself. |
+| loading / core | The loading window or Core supplied the game PID. |
+| exit | The game ended before handoff. The exit code may be unavailable. A normal quit also counts. |
+| oom / failed | A fresh Java memory error appeared in latest.log, or a crash marker or launcher failure was observed, respectively. |
+| timeout | The observer reached its time limit. |
+| joined | The client dispatched its first Exilecraft sample. Confirm receipt with /perfwatch using the same ID. |
+
+A silent exit before Java identifies itself can leave only opening and timeout. A lost connection or power failure can leave just the last checkpoint. Low free memory alone cannot establish the cause of a crash. The helper keeps only the latest undelivered checkpoint per attempt and retries up to eight recent attempts on later playtest launches. It skips uploads older than 24 hours. The Worker limits reads to seven days and prunes expired records and rows beyond 10,000 on writes.
 
 Run `/perfwatch` in the dedicated server console or as a level 4 operator. Only the caller sees the response. It includes the latest sample per tester, its age, accumulated layer, spare and mesh bytes, received readings and sequence gaps. Up to 16 recent testers are shown for an hour after the last update or until server shutdown. Online players are identified by their server account. Offline entries show the trial ID. The server logs numeric lines beginning with `Windows playtest trial=` for historical review under the normal server log retention policy. Keep them private.
 
 * The game takes a Windows sample about every five seconds. A trial ID lasts one launch. The visit number changes on reconnect. Peak bytes cover the lifetime of the game process, including loading. Other memory readings are snapshots. Dedicated and shared GPU values stay separate. Page-ins are system-wide.
 * Each report gives the worst p99 from completed focused, living frame windows during that interval. Pressure 0–3 is the highest [adaptive level](compact-pacing.md#adaptive-memory-controller) observed, from normal to critical. GC milliseconds and action counts are interval totals. Layer closures, spare deletions and mesh compression are separate logical byte counters. Check actual working set and paging before claiming a saving. A minus one or question mark means unavailable. Missing pressure data can mean Frame pacing is disabled.
-* The game sends only over the encrypted, negotiated Exilecraft multiplayer connection on the two official hostnames. A local world or another server ends the trial. There is no upload on exit, offline queue or retrospective delivery of samples from other worlds. No connection means no server report. The newest pending sample replaces older ones if the client stalls. The next received sequence exposes gaps. Client reports are diagnostic evidence, never a basis for gameplay decisions.
-* Verify the [separate download](../launcher/delivery/README.md#windows-playtest-invitation) after the paired build. Check the Play notice, a signed-in Windows visit, reconnect, /stopperf, a normal launch and a local recording. Confirm the operator sees advancing samples only in the test case. Check that ordinary players cannot run /perfwatch.
+* Multiplayer samples travel only over the encrypted, negotiated Exilecraft multiplayer connection on the two official hostnames. A local world or another server ends the trial. Only the startup helper queues retries. The newest pending sample replaces older ones if the client stalls. The next received sequence exposes gaps. Client reports are diagnostic evidence, never a basis for gameplay decisions.
+* Verify the [separate download](../launcher/delivery/README.md#windows-playtest-invitation) after the paired build. Check the Play notice, a pre-join exit in the operator history, a signed-in Windows visit, reconnect, /stopperf, a normal launch and a local recording. Confirm the operator sees advancing samples only in the test case. Check that ordinary players cannot run /perfwatch.
 
 ## Reviewing the file
 

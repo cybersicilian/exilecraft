@@ -28,9 +28,25 @@ public final class GameStart implements AutoCloseable {
         return null;
     }
 
+    // The playtest process can close before Core initializes. Signal even when auto-close is off.
+    private static void identifyTrial(Path game) {
+        try {
+            var reports=game.resolve("Exilecraft Reports");
+            var request=reports.resolve(".record-next-game");
+            if (!Files.isDirectory(reports,NOFOLLOW_LINKS) || !Files.isRegularFile(request,NOFOLLOW_LINKS)
+                    || Files.size(request)>128) return;
+            String line=Files.readString(request);
+            if (!line.matches("[a-f0-9]{64}:windows-v2:[a-f0-9]{16}")) return;
+            var root=reports.resolve(".startup-"+line.substring(line.length()-16));
+            if (Files.isDirectory(root,NOFOLLOW_LINKS))
+                Files.writeString(root.resolve("early"),Long.toString(ProcessHandle.current().pid()),StandardOpenOption.CREATE_NEW);
+        } catch (IOException | RuntimeException ignored) { /* Optional early startup evidence. */ }
+    }
+
     /** Called once, after the selected client's early display initializes. No process arguments. */
     public static void acknowledge(Path game) {
         if (game == null) return;
+        identifyTrial(game);
         try (var candidates = Files.newDirectoryStream(game.resolveSibling("."), PREFIX + "*")) {
             Path newest = null;
             long latest = System.currentTimeMillis() - WAIT;

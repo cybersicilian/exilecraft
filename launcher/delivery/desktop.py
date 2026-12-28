@@ -12,6 +12,19 @@ PLAYTEST = "Exilecraft-Windows-Playtest.exe"
 FILES = ("Exilecraft-Mac-Apple-Silicon.zip", "Exilecraft-Mac-Intel.zip", "Exilecraft-Windows.exe")
 
 
+def has_manifest(raw, pe):
+    # The Go HTTPS client can push resources beyond the old fixed search window.
+    count=struct.unpack_from("<H",raw,pe+6)[0]
+    table=pe+24+struct.unpack_from("<H",raw,pe+20)[0]
+    if count>96 or table+40*count>len(raw):
+        return False
+    for section in range(table,table+count*40,40):
+        if raw[section:section+8]==b".rsrc\0\0\0":
+            length,start=struct.unpack_from("<II",raw,section+16)
+            return start+length<=len(raw) and b'level="asInvoker"' in raw[start:start+length]
+    return False
+
+
 def validate(name, raw, jar):
     if name not in (*FILES, PLAYTEST) or not 0<len(raw)<=95*1024*1024:
         raise ValueError("Invalid native file")
@@ -22,14 +35,16 @@ def validate(name, raw, jar):
     if windows:
         pe=struct.unpack_from("<I",raw,60)[0]
         if (raw[:2]!=b"MZ" or raw[pe:pe+6]!=b"PE\0\0\x64\x86" or
-                struct.unpack_from("<H",raw,pe+24+68)[0]!=2 or b"asInvoker" not in raw[:pe+5_000_000]):
+                struct.unpack_from("<H",raw,pe+24+68)[0]!=2 or not has_manifest(raw,pe)):
             raise ValueError("Expected an x64 Windows GUI program")
         required.add("hashes.json")
+        if name == PLAYTEST:
+            required.add("trial.json")
     else:
         required.update(root+s for s in ("MacOS/Exilecraft", "Info.plist", "Resources/Exilecraft.icns",
                                          "_CodeSignature/CodeResources"))
     with ZipFile(BytesIO(raw)) as z:
-        if windows and z.comment != (b"Exilecraft Windows playtest v1" if name == PLAYTEST else b""):
+        if windows and z.comment != (b"Exilecraft Windows playtest v2" if name == PLAYTEST else b""):
             raise ValueError("Wrong Windows launcher edition")
         files={e.filename for e in z.infolist() if not e.is_dir()}
         if (len(z.infolist())!=len(set(z.namelist())) or z.read(prefix+"Exilecraft.jar")!=jar or
@@ -89,11 +104,15 @@ def publish_desktop(pub, endpoint, home, folder, playtest=False):
         builds={}
         if playtest:
             with ZipFile(BytesIO(jar)) as z:
-                if b"EXILECRAFT_PLAYTEST" not in z.read("exile/PlayReports.class"):
+                if b"EXILECRAFT_OBSERVER" not in z.read("exile/PlayReports.class"):
                     raise ValueError("Signed launcher lacks playtest support")
         for name in ((PLAYTEST,) if playtest else FILES):
             raw=(folder/name).read_bytes()
             validate(name,raw,jar)
+            if playtest:
+                with ZipFile(BytesIO(raw)) as wrapper:
+                    if json.loads(wrapper.read("trial.json")) != dict(endpoint=endpoint,token=(home/"trial-write.key").read_text().strip()):
+                        raise ValueError("Wrong startup receiver or trial key")
             builds[name]=raw
         page=read("")
         for name,raw in builds.items():

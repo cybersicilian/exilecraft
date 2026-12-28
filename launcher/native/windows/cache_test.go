@@ -74,7 +74,7 @@ func TestOverlayAndRepair(t *testing.T) {
 }
 
 func TestPlaytestMode(t *testing.T) {
-	for comment, want := range map[string]string{"": "off", "unknown": "off", "Exilecraft Windows playtest v1": "windows-v1"} {
+	for comment, want := range map[string]string{"": "off", "unknown": "off", "Exilecraft Windows playtest v2": "windows-v2"} {
 		if playtestMode(&zip.Reader{Comment: comment}) != want {
 			t.Fatal(comment)
 		}

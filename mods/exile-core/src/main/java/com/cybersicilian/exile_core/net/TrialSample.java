@@ -42,7 +42,7 @@ public record TrialSample(String build, long session, int sequence, int elapsed,
     }
 
     static String mib(long bytes) { return bytes < 0 ? "?" : Long.toString(bytes >> 20); }
-    public String label() { return Long.toUnsignedString(session,16); }
+    public String label() { return "%016x".formatted(session); }
     public String summary() {
         return "trial=" + label() + " build=" + build.substring(0,12) + " #" + sequence + " " + elapsed
                 + "s visit=" + visit + (compact ? " Compact" : " Standard") + " heapMiB=" + heapMiB

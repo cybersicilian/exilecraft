@@ -1,4 +1,5 @@
 import {launcherMetadata,packRelease} from "./releases.mjs";
+import {startup} from "./startup.mjs";
 import {world} from "./world.mjs";
 import {isPage} from "./page.mjs";
 import {download,publishNative} from "./downloads.mjs";
@@ -137,6 +138,10 @@ export default {
     if (url.search) return response(400);
     const [,version,kind,id,...rest] = url.pathname.split("/");
     if (version !== "v1" || rest.length) return response(404);
+    if (kind==="trials") {
+      try { return await startup(request,env,admin,id); }
+      catch { return response(503); }
+    }
     if (kind==="host" || kind==="host-parts") {
       try {
         if (kind==="host") return await serve(request,env,id,ctx);

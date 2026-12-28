@@ -238,13 +238,13 @@ The initial preview has about 397 MB of unique private blobs and 398 required Mo
 
 ## Windows playtest invitation
 
-After release clearance, deploy the updated Worker and paired client and server, then share the signed launcher ZIP as usual. Verify that the launcher includes the Windows playtest notice and that both copies of Exile Core contain `net/TrialSample` and `net/TrialInbox`. The client also needs `client/perf/WindowsTrial`. Use the same JAR, cache and tools as the regular native build. Run from the repository root.
+After release clearance, deploy the updated Worker and paired client and server, then share the signed launcher ZIP as usual. Verify that the launcher includes the Windows playtest notice and that both copies of Exile Core contain `net/TrialSample` and `net/TrialInbox`. The client also needs WindowsTrial, PlayRequest$Startup and the matching early window with GameStart.identifyTrial. Worker deployment applies schema.sql and creates a separate trial-write.key beside the private owner file. Only the playtest EXE includes this write-only capability. Keep operator credentials outside the repository. Use the same JAR, cache and tools as the regular native build. Run from the repository root.
 
 ```sh
-python3 launcher/native/package.py "$JAR" "$CACHE" dist/playtest --playtest
+python3 launcher/native/package.py "$JAR" "$CACHE" dist/playtest --playtest --owner "$OWNER"
 python3 -B launcher/delivery/cloud.py --owner "$OWNER" native dist/playtest --playtest
 ```
 
 This publishes just Exilecraft-Windows-Playtest.exe and verifies the invitation download byte for byte. It prints the direct invitation link. Keep it private and give testers the [disclosure](../../docs/play-capture.md#windows-playtest-invitation) first. Anyone with the private invitation can use it. The public route rejects this filename. The regular Windows EXE and macOS apps remain separate. Both editions use the same signed Java updates. The verified bootstrap ZIP comment selects the playtest, so renaming a normal EXE cannot activate it.
 
-Run `node launcher/delivery/test_playtest.mjs` to test the download policy. Test the Windows bootstrap with Go, the launcher with its offline suite and the client and server packet with the play capture test. No public read route for performance data is added.
+Run `node launcher/delivery/test_playtest.mjs` to test the download policy. Run `node launcher/delivery/test_startup.mjs` with Node 24 for the private receiver. Use `python3 -B launcher/delivery/cloud.py --owner "$OWNER" trials` to verify a pre-join report. Append the 16-digit trial ID to see all received checkpoints. Test the Windows bootstrap with Go, the launcher with its offline suite and the client and server packet with the play capture test. No public read route for performance data is added.

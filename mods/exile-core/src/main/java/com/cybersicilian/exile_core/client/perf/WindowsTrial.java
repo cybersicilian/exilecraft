@@ -20,9 +20,10 @@ import net.neoforged.neoforge.client.event.RenderFrameEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.network.PacketDistributor;
 
-/** Single-use playtest invitation. No files containing measurements, no shell and no separate network client. */
+/** The native observer handles startup. Only the negotiated game channel carries multiplayer samples. */
 final class WindowsTrial {
-    private final long start = System.nanoTime(), session = ThreadLocalRandom.current().nextLong();
+    private final long start = System.nanoTime(), session;
+    private final PlayRequest.Startup startup;
     private final String build;
     private final AtomicReference<Pending> ready = new AtomicReference<>();
     private volatile Visit current;
@@ -34,7 +35,7 @@ final class WindowsTrial {
     static void start(PlayRequest request) throws IOException {
         if (!request.trial() || !System.getProperty("os.name","").startsWith("Windows")
                 || !"amd64".equals(System.getProperty("os.arch"))) return;
-        if (matches(FMLPaths.GAMEDIR.get(),request.build())) new WindowsTrial(request.build());
+        if (matches(FMLPaths.GAMEDIR.get(),request.build())) new WindowsTrial(request);
     }
 
     static boolean matches(Path game, String build) throws IOException {
@@ -57,8 +58,11 @@ final class WindowsTrial {
                 && permitted(connection.getServerData().ip,network.isEncrypted(),connection.hasChannel(TrialSample.TYPE));
     }
 
-    private WindowsTrial(String build) {
-        this.build = build;
+    private WindowsTrial(PlayRequest request) {
+        this.build = request.build();
+        session = request.session().isEmpty() ? ThreadLocalRandom.current().nextLong() : Long.parseUnsignedLong(request.session(),16);
+        startup = request.session().isEmpty() ? null : new PlayRequest.Startup(FMLPaths.GAMEDIR.get(),request.session());
+        if (startup != null) startup.signal("core");
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> leave());
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingIn e) -> {
             if (stopped) return;
@@ -91,8 +95,10 @@ final class WindowsTrial {
             if (next == null || next.owner != current || stopped || expired()) return;
             var connection = Minecraft.getInstance().getConnection();
             try {
-                if (connection == joined && eligible(connection) && next.sample.valid()) PacketDistributor.sendToServer(next.sample);
-                else stop();
+                if (connection == joined && eligible(connection) && next.sample.valid()) {
+                    PacketDistributor.sendToServer(next.sample);
+                    if (startup != null) startup.signal("joined");
+                } else stop();
             } catch (RuntimeException | LinkageError unavailable) { stop(); }
         });
         Thread.ofPlatform().daemon().name("Exile-WindowsTrial").start(this::watch);
@@ -105,16 +111,33 @@ final class WindowsTrial {
         ready.set(null);
     }
 
-    private void stop() { stopped = true; leave(); }
+    private void stop() {
+        stopped = true;
+        if (startup != null) startup.signal("stopped");
+        leave();
+    }
     private boolean expired() { return System.nanoTime()-start >= 1_800_000_000_000L; }
 
     private void watch() {
         int sequence = 0;
-        try (var windows = new WindowsMemory()) {
+        WindowsMemory counters = null;
+        try { counters = new WindowsMemory(); }
+        catch (RuntimeException | LinkageError unavailable) {
+            com.cybersicilian.exile_core.ExileCore.LOGGER.warn("Windows playtest counters unavailable");
+        }
+        boolean readable = counters != null;
+        try (var windows = counters) {
             while (!stopped && !expired()) {
                 Visit visit = current;
                 Map<String,Object> fields = new HashMap<>();
-                windows.sample(fields);
+                if (startup != null) startup.heap();
+                if (readable) {
+                    try { windows.sample(fields); }
+                    catch (RuntimeException | LinkageError unavailable) {
+                        readable = false;
+                        fields.clear();
+                    }
+                }
                 if (visit != null && current == visit && !stopped) {
                     int elapsed = (int)((System.nanoTime()-start)/1_000_000_000L);
                     ready.set(new Pending(visit,visit.take(build,session,++sequence,elapsed,fields)));
@@ -123,9 +146,10 @@ final class WindowsTrial {
             }
         } catch (InterruptedException interrupted) {
             Thread.currentThread().interrupt();
-        } catch (RuntimeException | LinkageError unavailable) {
-            com.cybersicilian.exile_core.ExileCore.LOGGER.warn("Windows playtest counters unavailable");
-        } finally { stop(); }
+        } finally {
+            // A dying JVM must leave the external observer alive to report its exit.
+            if (expired()) stop();
+        }
     }
 
     static final class Visit {

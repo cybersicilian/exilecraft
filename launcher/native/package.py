@@ -94,12 +94,14 @@ def mac(tmp, source, jar, version, dest, arch):
     run("ditto", "-c", "-k", "--norsrc", "--keepParent", app, dest)
 
 
-def windows(tmp, source, jar, dest, playtest=False):
+def windows(tmp, source, jar, dest, playtest=False, startup=None):
     payload = tmp/"payload.zip"
     hashes = {}
     with ZipFile(source) as jre, ZipFile(payload, "w", ZIP_DEFLATED, compresslevel=5) as z:
         if playtest:
-            z.comment = b"Exilecraft Windows playtest v1"
+            if not startup:
+                raise ValueError("The Windows invitation requires private startup reporting")
+            z.comment = b"Exilecraft Windows playtest v2"
         def add(name, contents):
             z.writestr(name, contents)
             hashes[name] = sha256(contents).hexdigest()
@@ -107,6 +109,8 @@ def windows(tmp, source, jar, dest, playtest=False):
             if not entry.is_dir():
                 add("runtime/"+entry.filename.split("/", 1)[1], jre.read(entry))
         add("Exilecraft.jar", jar.read_bytes())
+        if playtest:
+            add("trial.json",json.dumps(startup).encode())
         z.writestr("hashes.json", json.dumps(hashes, sort_keys=True))
     for name in ("bin/java.exe", "bin/javaw.exe", "lib/security/cacerts", "legal/java.base/LICENSE"):
         if "runtime/"+name not in hashes:
@@ -130,13 +134,35 @@ def main():
     parser.add_argument("out", type=Path)
     parser.add_argument("--target", choices=LOCK)
     parser.add_argument("--playtest", action="store_true", help="Build only the separate Windows performance invitation")
+    parser.add_argument("--owner",type=Path,help="Operator owner.json location for the playtest write key")
     args = parser.parse_args()
+    startup = None
     if args.playtest:
         if args.target and args.target != "windows-x64":
             parser.error("Playtest requires Windows x64")
         args.target = "windows-x64"
+        if not args.owner:
+            parser.error("Pass --owner for the playtest write key")
+        home=args.owner.resolve().parent
+        import re
+        key=home/"trial-write.key"
+        if key.is_symlink() or key.stat().st_mode & 0o077:
+            raise PermissionError("Use a private playtest write key")
+        token=key.read_text().strip()
+        if not re.fullmatch("[a-zA-Z0-9_-]{64}",token) or token in json.loads((home/"operator-secrets.json").read_text()).values():
+            raise ValueError("Invalid trial-write.key")
+        for name in ("server-read.key","world-write.key","launcher-read.key"):
+            if (home/name).exists() and token==(home/name).read_text().strip():
+                raise ValueError("Expected a separate playtest key")
+        access=json.loads((home/"launcher-access.json").read_text())
+        if not re.fullmatch(r"https://exilecraft-friends[.][a-z0-9-]+[.]workers[.]dev",access["endpoint"]):
+            raise ValueError("Unexpected launcher endpoint")
+        startup=dict(endpoint=access["endpoint"],token=token)
     with ZipFile(args.jar) as z:
         version = json.loads(z.read("changes.json"))["version"]
+        if startup and (json.loads(z.read("launcher-access.json"))!=access or
+                        b"EXILECRAFT_OBSERVER" not in z.read("exile/PlayReports.class")):
+            raise ValueError("Check the matching trial launcher and owner")
         if json.loads(z.read("launcher-access.json"))["mode"] != "launcher" or not z.read("update.pub"):
             raise ValueError("Expected the self-updating player build")
     args.cache.mkdir(exist_ok=True, parents=True)
@@ -153,7 +179,7 @@ def main():
             if key == "windows-x64":
                 if args.playtest:
                     dest = tmp/"Exilecraft-Windows-Playtest.exe"
-                windows(tmp, source, args.jar, dest, args.playtest)
+                windows(tmp, source, args.jar, dest, args.playtest, startup)
             else:
                 mac(tmp, source, args.jar, version, dest, "arm64" if key=="mac-aarch64" else "x86_64")
             print(sha256(dest.read_bytes()).hexdigest(), dest.name, flush=True)

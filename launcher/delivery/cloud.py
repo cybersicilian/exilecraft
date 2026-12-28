@@ -244,7 +244,7 @@ def deploy(pin,api,keys):
         raise PermissionError("The operator secret file must be private")
     with tempfile.TemporaryDirectory() as tmp:
         folder=Path(tmp)
-        for file in ("worker.mjs","friends.mjs","host.mjs","downloads.mjs","releases.mjs","page.mjs","world.mjs","almanac.mjs","atlas.mjs","territory.mjs","map_history.mjs"):
+        for file in ("worker.mjs","startup.mjs","friends.mjs","host.mjs","downloads.mjs","releases.mjs","page.mjs","world.mjs","almanac.mjs","atlas.mjs","territory.mjs","map_history.mjs"):
             shutil.copy(ROOT/file,folder/file)
         (folder/"wrangler.json").write_bytes(encode(config(pin,uuid)))
         bundle=keys.resolve()
@@ -258,6 +258,10 @@ def deploy(pin,api,keys):
                     bindings["WORLD_WRITE"]=server_access(keys,"world-write.key")
                     if bindings["SERVER_READ"]==bindings["WORLD_WRITE"]:
                         raise ValueError("Use a distinct world publisher key")
+            trial=server_access(keys,"trial-write.key")
+            if trial in bindings.values():
+                raise ValueError("Use a dedicated playtest write key")
+            bindings["TRIAL_WRITE"]=trial
             bundle.write_bytes(encode(bindings))
         wrangler(["deploy","--config","wrangler.json","--secrets-file",str(bundle)],pin["account_id"],folder)
 
@@ -268,6 +272,7 @@ def commands():
     sub=parser.add_subparsers(dest="verb",required=True)
     for name in ("check","deploy","list"):
         sub.add_parser(name)
+    sub.add_parser("trials",help="Private Windows startup reports").add_argument("session",nargs="?")
     sub.add_parser("art").add_argument("file",type=Path)
     native = sub.add_parser("native")
     native.add_argument("folder",type=Path)
@@ -337,6 +342,20 @@ def main():
             print("Launcher read access checked for",first)
             return
         (home/"delivery.json").write_bytes(encode(dict(endpoint=endpoint,client=pin["client"],mode=pin["mode"])))
+        return
+    if args.verb=="trials":
+        if args.session and not re.fullmatch("[0-9a-f]{16}",args.session):
+            raise ValueError("Expected the 16-digit trial ID")
+        reports=json.loads(pub.call("GET","trials"+("/"+args.session if args.session else "")))
+        from datetime import datetime, timezone
+        print("Received UTC         Trial             Build         #   Sec Phase       RAM MiB  Peak MiB  Free MiB   Low MiB  Heap MiB Limit MiB  Exit")
+        def mib(v):
+            return "-" if v<0 else str(round(v/1048576))
+        for r in reports:
+            stamp=datetime.fromtimestamp(r["received"],timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
+            memory=" ".join(f"{mib(r[k]):>9}" for k in ("working","peak","free","minFree","heap","heapMax"))
+            code="-" if r["exit"]<0 else hex(r["exit"])
+            print(f"{stamp}  {r['session']}  {r['build'][:12]} {r['seq']:3} {r['seconds']:5} {r['state']:<8} {memory}  {code}")
         return
     if args.verb=="art":
         if pin["mode"]!="launcher":

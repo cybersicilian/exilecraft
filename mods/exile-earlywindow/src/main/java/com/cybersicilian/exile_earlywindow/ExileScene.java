@@ -58,8 +58,8 @@ final class ExileScene {
     ExileScene(Text text, String versions) {
         this.text = text;
         this.versions = versions;
-        this.logo = LogoAnimation.read("exile_earlywindow/logo.txt");
         GameStart.acknowledge(FMLPaths.GAMEDIR.get());
+        this.logo = LogoAnimation.read("exile_earlywindow/logo.txt");
     }
 
     List<RenderElement> elements() {

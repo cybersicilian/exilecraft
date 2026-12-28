@@ -12,3 +12,9 @@ CREATE TABLE IF NOT EXISTS sessions (
   FOREIGN KEY(kind,subject) REFERENCES friends(kind,subject) ON DELETE CASCADE
 );
 CREATE INDEX IF NOT EXISTS expiry ON sessions(expires);
+
+CREATE TABLE IF NOT EXISTS trial_startup (
+  session TEXT NOT NULL, seq INTEGER NOT NULL, received INTEGER NOT NULL, body TEXT NOT NULL,
+  PRIMARY KEY(session, seq)
+);
+CREATE INDEX IF NOT EXISTS trial_time ON trial_startup(received);

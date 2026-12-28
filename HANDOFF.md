@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 13:12 MST, by me: Corrected keg temperature guidance and red wine teaching kit (#3766). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 13:13 MST, by codex-mcp-client: Windows playtest now reports pre-join memory and failures to cloud.py trials (#3709). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -102,7 +102,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-28 · [Compact compression](docs/compact-compression.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Three opt-in paths preserve gameplay. State identity, streamed mip pixels and unsupported GPU fallback passed offline. #3750 check packaging, two live visits, resource reload and supported BC7 on Windows.
 
-**2026-12-28 · [One-game recording](docs/play-capture.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · [#3750](https://github.com/cybersicilian/exilecraft/issues/3750) needs launcher and Core together. Diagnostics → Record & play stays local. [Windows invitation](docs/play-capture.md#windows-playtest-invitation) needs paired Core, launcher, Worker and separate EXE. Check Play & share, /perfwatch and /stopperf after clearance. The reader recovered samples after a forced JVM exit. Offline launcher, frame replay, simulated Win64 and reader passed. Verify both packaged JARs and a Windows join, rejoin and normal launch.
+**2026-12-28 · [One-game recording](docs/play-capture.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · [#3750](https://github.com/cybersicilian/exilecraft/issues/3750) needs launcher and Core together. Diagnostics → Record & play stays local. [Windows invitation](docs/play-capture.md#windows-playtest-invitation) needs paired Core, early window, launcher, Worker and separate EXE. After clearance verify pre-join exit via cloud.py trials, then /perfwatch, /stopperf, reconnect and regular launch. Offline checks passed. Windows pending.
 
 **2026-12-28 · [Compact pacing](docs/compact-pacing.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · 14 simulated hardware profiles and texture reload checks passed. 112 launcher options include ten new [opt-ins](docs/launcher-optimizations.md). [Decocraft](docs/mesh-memory.md#furniture-buffer-allocation) keeps its 85-byte default and allocated 157–165 MiB less in replay. Retained heap was unchanged. Four adaptive levels control idle meshes, layers, spare buffers, terrain, Auto view and particles. Native fixture and simulated [Windows timeline](docs/performance.md#check-a-windows-multiplayer-session) passed. Compare actions, paging and p99 on the actual PC. Opt-in Light keeps Auto skins and parks five groups. Both launchers verified 23 copied pins. [Five remote trials](docs/play-measurements.md#compact-multiplayer-trials-on-8) await #3750 clearance and h-d65612. [Exo](http://exo/#/schedule?tab=routines&routine=rn-0c3f46f0564701b442eb0344) · 4096 MiB, 60 FPS. No .8 RAM credit. Check both players and 8 GB Windows.
 
@@ -353,6 +353,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-28 13:13 MST** · codex-mcp-client · `main` `00d5723`→`ef87c88` (7 commits) · `h-fae7f3` — Windows playtest now reports pre-join memory and failures to cloud.py trials (#3709). **Next:** After #3750 clearance verify a real Windows exit, /perfwatch and regular-launch isolation with paired early window, Core, Worker and EXE. **Decided:** Independent observer sends typed checkpoints with a write-only capability. Launcher, simulated counters, offline D1, abrupt exit, retry and Windows package fixtures passed. No deployment or game boot.
 - **2026-12-28 13:12 MST** · me · `h-dcd2a3` — Corrected keg temperature guidance and red wine teaching kit (#3766). **Next:** Run isolated Survival checks for hand input, dial, tankards, both wine batches and XP at low and trained Fermentation; keep #3766 open.
 - **2026-12-28 13:08 MST** · codex-mcp-client · `h-d83692` — Reused Decocraft buffers in both profiles, cutting replay allocations by 157–165 MiB with identical compressed bytes (#3709). **Next:** #3750 h-d65612 include after 3770c701d.
 - **2026-12-28 12:49 MST** · codex-mcp-client · `h-3493f8` — Packed piston and lava flags and shared mining speed in the 88-byte state trial (#3709). **Next:** Keep the trial off until #3750 clearance for piston, ignition, mining, memory and FPS comparisons in both profiles.
