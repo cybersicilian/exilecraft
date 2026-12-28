@@ -44,12 +44,23 @@ public final class CuriosAmmo implements AmmoSlots.Store {
     }
 
     @Override
-    public boolean put(Player player, Ammo.Kind kind, int index, ItemStack stack) {
+    public int put(Player player, Ammo.Kind kind, int index, ItemStack stack) {
         IDynamicStackHandler slots = CuriosApi.getCuriosInventory(player)
                 .flatMap(inv -> inv.getStacksHandler(kind.slot())).map(ICurioStacksHandler::getStacks).orElse(null);
-        if (slots == null || index < 0 || index >= slots.getSlots() || !slots.getStackInSlot(index).isEmpty()) return false;
-        slots.setStackInSlot(index, stack);
-        return true;
+        if (stack.isEmpty() || slots == null || index < 0 || index >= slots.getSlots()
+                || !slots.getStackInSlot(index).isEmpty() || !slots.isItemValid(index, stack)) return 0;
+        int offered = Math.min(stack.getCount(), Math.min(stack.getMaxStackSize(), slots.getSlotLimit(index)));
+        if (offered <= 0) return 0;
+        slots.setStackInSlot(index, stack.copyWithCount(offered));
+        ItemStack retained = slots.getStackInSlot(index);
+        return ItemStack.isSameItemSameComponents(retained, stack) ? Math.min(offered, retained.getCount()) : 0;
+    }
+
+    @Override
+    public int limit(Player player, Ammo.Kind kind, int index, ItemStack stack) {
+        IDynamicStackHandler slots = CuriosApi.getCuriosInventory(player)
+                .flatMap(inv -> inv.getStacksHandler(kind.slot())).map(ICurioStacksHandler::getStacks).orElse(null);
+        return slots == null || index < 0 || index >= slots.getSlots() ? 0 : slots.getSlotLimit(index);
     }
 
     @Override

@@ -123,12 +123,18 @@ public final class WirelessResupply {
             if (!item.hasPower(p, AE_PER_ROUND * m.count(), terminal)) break;
             long got = StorageHelper.poweredExtraction(energy, inv, m.item(), m.count(), src);
             if (got <= 0) continue;
-            if (!AmmoSlots.put(p, kind, m.slot(), m.item().toStack((int) got))) {   // the slot refused: back to the network
-                StorageHelper.poweredInsert(energy, inv, m.item(), got, src);
-                continue;
+            int accepted = AmmoSlots.put(p, kind, m.slot(), m.item().toStack((int) got));
+            long remainder = got - accepted;
+            if (remainder > 0) {
+                long returned = StorageHelper.poweredInsert(energy, inv, m.item(), remainder, src);
+                int left = (int) (remainder - returned);
+                if (left > 0) {
+                    ItemStack spill = m.item().toStack(left);
+                    if (!p.getInventory().add(spill)) p.drop(spill, false);
+                }
             }
-            item.usePower(p, AE_PER_ROUND * got, terminal);
-            moved += (int) got;
+            item.usePower(p, AE_PER_ROUND * accepted, terminal);
+            moved += accepted;
         }
         return moved;
     }

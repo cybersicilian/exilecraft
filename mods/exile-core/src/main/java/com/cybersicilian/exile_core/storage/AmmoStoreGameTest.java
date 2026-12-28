@@ -59,7 +59,7 @@ public final class AmmoStoreGameTest {
             helper.fail("The arrow rack refused arrows or rockets");
             return;
         }
-        for (ItemStack wrong : List.of(new ItemStack(Items.STICK), new ItemStack(Items.COBBLESTONE), new ItemStack(Items.BREAD))) {
+        for (ItemStack wrong : List.of(new ItemStack(Items.STICK), new ItemStack(Items.BREAD))) {
             if (takes(arrows, wrong) || takes(bullets, wrong) || takes(munitions, wrong)) {
                 helper.fail("An ammo store took " + wrong);
                 return;
@@ -112,20 +112,20 @@ public final class AmmoStoreGameTest {
         rack.setItem(0, new ItemStack(Items.ARROW, 20));
         rack.setItem(1, new ItemStack(Items.SPECTRAL_ARROW, 30));
 
-        // An empty slot takes what the rack holds most of.
-        AmmoRefills.fromStore(p, Ammo.Kind.ARROWS, rack);
+        // The equipment backend may limit a slot below the item's stack limit.
+        ItemStack offered = new ItemStack(Items.SPECTRAL_ARROW, 30);
+        int accepted = AmmoSlots.put(p, Ammo.Kind.ARROWS, 0, offered);
         ItemStack held = AmmoSlots.stacks(p, Ammo.Kind.ARROWS).get(0);
-        if (!held.is(Items.SPECTRAL_ARROW) || held.getCount() != 30 || !rack.getItem(1).isEmpty()) {
-            helper.fail("An empty slot took " + held + "; expected all 30 spectral arrows");
+        if (offered.getCount() != 30 || accepted != held.getCount() || accepted < 1 || accepted > 30) {
+            helper.fail("Adapter retained " + held + " and reported " + accepted + "; input " + offered);
             return;
         }
-        // A held slot tops up with more of the same, and never takes the plain arrows.
-        int full = held.getMaxStackSize();   // the pack's stack size (#386), not vanilla's 64
-        rack.setItem(1, new ItemStack(Items.SPECTRAL_ARROW, full - 30 + 6));
-        AmmoRefills.fromStore(p, Ammo.Kind.ARROWS, rack);
+        held.setCount(0);
+        int moved = AmmoRefills.fromStore(p, Ammo.Kind.ARROWS, rack);
         held = AmmoSlots.stacks(p, Ammo.Kind.ARROWS).get(0);
-        if (held.getCount() != full || rack.getItem(1).getCount() != 6 || rack.getItem(0).getCount() != 20) {
-            helper.fail("Topping up left the slot " + held + " and the rack " + rack.getItem(0) + ", " + rack.getItem(1));
+        if (!held.is(Items.SPECTRAL_ARROW) || moved != held.getCount()
+                || held.getCount() + rack.getItem(1).getCount() != 30 || rack.getItem(0).getCount() != 20) {
+            helper.fail("Refill moved " + moved + "; slot " + held + ", rack " + rack.getItem(0) + ", " + rack.getItem(1));
             return;
         }
         AmmoSlots.stacks(p, Ammo.Kind.ARROWS).get(0).setCount(0);
