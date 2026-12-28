@@ -19,7 +19,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.HopperBlock;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -352,16 +352,14 @@ public final class TurretBlockEntity extends BlockEntity implements Moves, Keeps
     }
 
     /**
-     * Whether a belt end, funnel, chute or arm touches the crate (other than from the turret's side), or a hopper
-     * points into it: the line feeds it, so no hauler need.
+     * Only a live feeder can take over from the hauler. The old hopper still has a facing but cannot transfer.
      */
     static boolean beltFed(ServerLevel level, BlockPos crate, BlockPos turret) {
         for (Direction d : Direction.values()) {
             BlockPos at = crate.relative(d);
             if (at.equals(turret)) continue;
             BlockState s = level.getBlockState(at);
-            if (s.is(FEEDERS)) return true;
-            if (s.getBlock() instanceof HopperBlock && s.getValue(HopperBlock.FACING) == d.getOpposite()) return true;
+            if (!s.is(Blocks.HOPPER) && s.is(FEEDERS)) return true;
         }
         return false;
     }

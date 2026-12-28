@@ -135,7 +135,7 @@ public final class MakePerksWaveGameTest {
         // Make Wave 7: Engineering completion helpers (100% of Make live)
         h.assertTrue(EngineeringWavePerks.isAutomaton(EngineeringWavePerks.makeAutomaton()), "Clockwork Automaton carries marker");
         h.assertTrue(EngineeringWavePerks.isBlueprint(EngineeringWavePerks.makeBlueprint(net.minecraft.core.BlockPos.ZERO, 4)), "Machine Blueprint carries marker");
-        h.assertTrue(EngineeringWavePerks.isConduit(Blocks.HOPPER.defaultBlockState()), "Hopper counts as an engineering conduit");
+        h.assertTrue(!EngineeringWavePerks.isConduit(Blocks.HOPPER.defaultBlockState()), "An inert hopper has no throughput");
         h.assertTrue(EngineeringWavePerks.isMachine(Blocks.CRAFTER.defaultBlockState()), "Crafter counts as an engineering machine");
 
         // Super & Fight Wave 1 helpers

@@ -825,14 +825,14 @@ create_ultimate_factory,recipe:create_ultimate_factory:mixing_gunpowder,,recipe,
 create_ultimate_factory,recipe:create_ultimate_factory:mixing_redstone,,recipe,-,Not offered: see replaced_by,,,,cut,datapack,"The world source (ore, mob or loot) of that output",redstone from lava and netherrack: a second source of an Act 1 ore
 create_ultimate_factory,recipe:create_ultimate_factory:splashing_magma_cream,,recipe,-,Not offered: see replaced_by,,,,cut,datapack,"The world source (ore, mob or loot) of that output",second source of slime
 create_ultimate_factory,recipe:create_ultimate_factory:splashing_packed_ice,,recipe,-,Not offered: see replaced_by,,,,cut,datapack,"The world source (ore, mob or loot) of that output",second recipe for blue ice
-create_ultimate_factory,recipe:create_ultimate_factory:compacting_calcite,,recipe,0,Bone meal and gravel,,,,keep,none,,
-create_ultimate_factory,recipe:create_ultimate_factory:compacting_deepslate,,recipe,1,Stone and lava (finite),,,,keep,none,,
-create_ultimate_factory,recipe:create_ultimate_factory:crushing_brownmushroom,,recipe,0,Recipe removed: see replaced_by,,,,keep,none,,
-create_ultimate_factory,recipe:create_ultimate_factory:crushing_redmushroom,,recipe,0,Recipe removed: see replaced_by,,,,keep,none,,
-create_ultimate_factory,recipe:create_ultimate_factory:crushing_deadcorals,,recipe,0,Recipe removed: see replaced_by,,,,keep,none,,
-create_ultimate_factory,recipe:create_ultimate_factory:crushing_cryingobsidian,,recipe,4,Crying obsidian (finite),,,,keep,none,,
-create_ultimate_factory,recipe:create_ultimate_factory:mixing_dripstone,,recipe,0,Calcite and water,,,,keep,none,,
-create_ultimate_factory,recipe:create_ultimate_factory:splashing_terracotta,,recipe,0,Washes dye off,,,,keep,none,,
+create_ultimate_factory,recipe:create_ultimate_factory:compacting_calcite,,recipe,1,Press gravel and three bone meal into calcite,,,,keep,none,,
+create_ultimate_factory,recipe:create_ultimate_factory:compacting_deepslate,,recipe,1,Press stone with 50 mB of lava into deepslate,,,,keep,none,,
+create_ultimate_factory,recipe:create_ultimate_factory:crushing_brownmushroom,,recipe,1,Crush a brown mushroom block for brown mushrooms,,,,keep,none,,
+create_ultimate_factory,recipe:create_ultimate_factory:crushing_redmushroom,,recipe,1,Crush a red mushroom block for red mushrooms,,,,keep,none,,
+create_ultimate_factory,recipe:create_ultimate_factory:crushing_deadcorals,,recipe,1,Crush dead coral for bone meal,,,,keep,none,,
+create_ultimate_factory,recipe:create_ultimate_factory:crushing_cryingobsidian,,recipe,4,Crush finite crying obsidian for powder and a chance of amethyst,,,,keep,none,,
+create_ultimate_factory,recipe:create_ultimate_factory:mixing_dripstone,,recipe,1,Mix calcite with 200 mB of water for dripstone,,,,keep,none,,
+create_ultimate_factory,recipe:create_ultimate_factory:splashing_terracotta,,recipe,1,Wash dyed terracotta back to plain terracotta,,,,keep,none,,
 petrolpark,petrolpark:shared/drying_rack,,block,-,Not offered: see replaced_by,,,,cut,datapack,twilightforest:oak_drying_rack,One drying rack (Twilight Forest's); recipe and Petrolpark's drying recipe removed
 create_dragons_plus,mechanic:fan_coloring_contact,Dye fluid colours what touches it,mechanic,-,Not offered: see replaced_by,,,,cut,config,mechanic:garnished_dye_blowing,[dyeFluid] contact and open-pipe colouring off; Garnished's dye blowing and fan colouring stay
 create,create:copper_encased_shaft,,,0,Not offered: see replaced_by,,,,merge,datapack,createcasing:copper_encased_shaft,Wave 3: registered in create: by Mixed Casing; Create Encased's block does the same job

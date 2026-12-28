@@ -1,0 +1,29 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "minecraft:red_mushroom_block"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:red_mushroom",
+      "count": 2
+    },
+    {
+      "id": "minecraft:red_mushroom",
+      "chance": 0.75
+    },
+    {
+      "id": "minecraft:brown_mushroom",
+      "chance": 0.05
+    }
+  ],
+  "processing_time": 350
+}

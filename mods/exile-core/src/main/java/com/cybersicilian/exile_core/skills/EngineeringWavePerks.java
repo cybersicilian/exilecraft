@@ -123,9 +123,9 @@ public final class EngineeringWavePerks {
     }
 
     static boolean isConduit(BlockState s) {
-        if (s.is(Blocks.HOPPER) || s.is(Blocks.DROPPER)) return true;
+        if (s.is(Blocks.DROPPER)) return true;
         String path = BuiltInRegistries.BLOCK.getKey(s.getBlock()).getPath();
-        return path.contains("belt") || path.contains("pipe") || path.contains("chute") || path.contains("conduit") || path.contains("cable");
+        return path.contains("belt") || path.contains("pipe") || path.contains("chute") || path.endsWith("_funnel") || path.contains("conduit") || path.contains("cable");
     }
 
     static boolean isMachine(BlockState s) {

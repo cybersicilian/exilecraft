@@ -7,6 +7,8 @@ import com.cybersicilian.exile_core.storage.StorageBoxBlockEntity;
 import com.cybersicilian.exile_core.storage.StorageRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -259,8 +261,7 @@ public final class TurretGameTest {
     }
 
     /**
-     * A fed turret asks the haulers for rounds only when no line feeds its crate (#2373): a hopper pouring into the rack
-     * stands in for a Create belt or funnel, which the dev run may lack.
+     * A decorative hopper never stands in for a working line. Check the real chute when Create is installed.
      */
     @GameTest(template = "empty", batch = "defense_feed", timeoutTicks = 60)
     public static void haulersSkipATurretWhoseCrateALineFeeds(GameTestHelper helper) {
@@ -274,7 +275,11 @@ public final class TurretGameTest {
             return;
         }
         helper.setBlock(RACK.above(), Blocks.HOPPER.defaultBlockState().setValue(HopperBlock.FACING, Direction.DOWN));
-        if (TurretBlock.feed(level, at).isPresent()) helper.fail("haulers were asked to stock a rack a hopper already feeds");
-        else helper.succeed();
+        helper.assertTrue(TurretBlock.feed(level, at).isPresent(), "A retired hopper stranded a turret");
+        BuiltInRegistries.BLOCK.getOptional(ResourceLocation.parse("create:chute")).ifPresent(chute -> {
+            helper.setBlock(RACK.above(), chute);
+            helper.assertTrue(TurretBlock.feed(level, at).isEmpty(), "Haulers duplicated a chute delivery");
+        });
+        helper.succeed();
     }
 }

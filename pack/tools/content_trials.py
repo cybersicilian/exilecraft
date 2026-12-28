@@ -21,6 +21,7 @@ from structure_spread import holds
 
 # pin -> (provider id, retired vanilla set, replacement, guarded upstream set)
 TRIALS = {
+    "create-ultimate-factory": ("create_ultimate_factory", None, None, None),
     "extended-wrenches": ("extendedwrenches", None, None, None),
     "create-track-map-unofficial-fork": ("createtrackmap", None, None, None),
     "yungs-better-jungle-temples": ("betterjungletemples", "jungle_temples",
@@ -117,6 +118,29 @@ def check_sites():
                 require(json.loads(path.read_text())["placement"]["frequency"] == 0, str(path))
 
 
+def check_factory(jar):
+    """Eight routes survive with Create alone. Verify their mechanics against the pinned reference."""
+    import fnmatch
+    root = ROOT / "datapacks/exile-progression/data"
+    name = "create_ultimate_factory"
+    rules = root / f"exile_core/exile/recipe_rules/progression/{name}.json"
+    removed = json.loads(rules.read_text())["remove"]
+    owned = {f.stem: json.loads(f.read_text()) for f in (root / name / "recipe").glob("*.json")}
+    with ZipFile(jar) as z:
+        prefix = f"data/{name}/recipe/"
+        kept = {p[len(prefix):-5]: json.loads(z.read(p)) for p in z.namelist()
+                if p.startswith(prefix) and p.endswith(".json") and not
+                any(fnmatch.fnmatchcase(name + ":" + p[len(prefix):-5], rule) for rule in removed)}
+        require(len(kept) == 8 and owned.keys() == kept.keys(), "unexpected factory recipe set")
+        for rid, row in owned.items():
+            conditions = row.pop("neoforge:conditions")
+            require(conditions == [{"type": "neoforge:mod_loaded", "modid": "create"}], rid)
+            require(row == kept[rid], f"factory ingredients or yields changed for {rid}")
+        tag = f"{name}/tags/item/dead_corals.json"
+        values = json.loads((root / tag).read_text())["values"]
+        require(set(values) == set(json.loads(z.read("data/" + tag))["values"]), "dead coral inputs changed")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--cache", type=Path, action="append", default=[])
@@ -133,6 +157,7 @@ def main():
         require("create:wrench" in tag["values"], "lost the ordinary wrench tag")
         require("assets/create/models/item/wrench.json" in create.namelist(), "lost the ordinary wrench model")
     check_sites()
+    check_factory(pins["create-ultimate-factory"][0])
     extra = []
     for jar in args.inspect:
         with ZipFile(jar) as z:

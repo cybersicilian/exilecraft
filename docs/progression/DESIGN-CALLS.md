@@ -7,6 +7,26 @@ transferring fall damage, give special attacks kill credit without extra swings,
 heals on the recipient. Keep racial costs when a trait offers immunity. The [combination trials](../creation-playtests.md#combinations)
 cover the resulting tradeoffs. No change to trait points, slots or saved picks.
 
+## Machine parts and retained Create processes (#3751, 2026-12-28)
+
+Ordinary use of a hopper keeps the part and explains placement. Crouch to
+install a dairy fitting or decoration. Its ID and existing containers survive.
+The turret ignores inert hoppers when it requests haulers. Check the real chute
+in defense_feed and the placement event in content_trials. Chutes, funnels
+and belts keep the transport role. Keep the factory port and brass upgrade.
+
+Keep eight conversions as Create data under the original recipe IDs. The pack
+owns the dead coral input tag too. Preserve yields, processing time and chance
+products. The Act 1 press, mixer, wheels and fan set the earliest ordinary use.
+`pack/tools/content_trials.py` compares the pinned provider with those rows
+and offers a separate omission. Leave the pin until a paired boot, reload,
+legacy orders and real processing pass with only the pack recipes.
+
+The catalogue generator also checks the Create Encased pin in pack-run.
+Group finishes by working part. Keep vertical gearboxes, automatic clutches,
+large gears, encased shafts and smart pipes separate from their ordinary
+counterparts. Materials such as metal sheets stay separate too.
+
 ## Browse by shape and dish (#3751, 2026-12-28)
 
 The Ledger folds known variants on an empty search. Use + to see each exact

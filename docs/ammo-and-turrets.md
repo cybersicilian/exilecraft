@@ -22,7 +22,7 @@ first invasion, comes in Act 1).
 Not new blocks with new code: three more storage boxes, each holding only one tag. The box gains an optional
 `holds` tag; a box with one takes only that tag and is exempt from the items-only rule for it (CBC shells and
 charges are placeable blocks, which every other box refuses). They join `#exile_core:items_only`, so nearby storage
-lists them, takes from them and stacks into them, and Create funnels and hoppers reach them through the same item
+lists them, takes from them and stacks into them, and Create funnels and chutes reach them through the same item
 handler.
 
 | Block | Holds | Act | Recipe |
@@ -90,8 +90,8 @@ whether it holds fire, and whether it is **fed**. A fed turret (every new one) w
 the first container touching it topped up to 64 by the town's haulers, with the round it holds most of, else any
 round it takes from the stores; under an alert they see to it before anything else. A Create depot (or weighted
 ejector) touching the turret is its crate when it has one, so a belt can carry rounds to it; when a belt end, funnel,
-chute, arm or a hopper pointing in already reaches the crate, the haulers leave that turret to the line (#2373; tags
-`exile_core:turret_depots` and `turret_feeders`). The card is saved on the turret
+chute or arm already reaches the crate, the haulers leave that turret to the line (#2373; tags
+`exile_core:turret_depots` and `turret_feeders`). An inert hopper never dismisses a hauler. The card is saved on the turret
 and travels on its item. A turret with nothing to fire doesn't count as a gun when raiders read the walls.
 
 ## Trap mode: turrets as structure traps (#1197)

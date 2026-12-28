@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.Stockpiles;
 import com.cybersicilian.exile_core.hints.ExileHints;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
@@ -12,6 +13,7 @@ import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
@@ -45,6 +47,16 @@ public final class StockpileEvents {
             e.setCanceled(true);
             e.setCancellationResult(InteractionResult.SUCCESS);
         }
+    }
+
+    /** Block interaction and ingredient use get first refusal. Crouch to place a passive dairy fitting or decoration. */
+    @SubscribeEvent
+    public void onHopperPlacement(UseItemOnBlockEvent e) {
+        if (e.getUsePhase() != UseItemOnBlockEvent.UsePhase.ITEM_AFTER_BLOCK || !e.getItemStack().is(Items.HOPPER)) return;
+        Player player = e.getPlayer();
+        if (player == null || player.isSecondaryUseActive() || player instanceof net.neoforged.neoforge.common.util.FakePlayer) return;
+        if (!e.getLevel().isClientSide()) player.displayClientMessage(Component.translatable("exile_core.hopper.place"), true);
+        e.cancelWithResult(ItemInteractionResult.FAIL);
     }
 
     /** A plain use of a stick on a block's top plants a post, after the block had its say (a chest still opens). */

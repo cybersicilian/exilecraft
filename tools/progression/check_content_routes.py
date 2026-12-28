@@ -22,6 +22,17 @@ def checks(index):
     for path in ["figbaritem", "pralinesitem", "chocovoxelsitem"]:
         if extended + path in recipes:
             yield f"obsolete recipe still active {path}"
+    for rid, item in [("minecraft:hopper", "minecraft:hopper"),
+                      ("create:crafting/kinetics/chute", "create:chute"),
+                      ("create:crafting/logistics/andesite_funnel", "create:andesite_funnel")]:
+        if rid not in recipes or recipes[rid].out != item:
+            yield f"lost transport part {item}"
+    for rid in ["exile_core:factory_port", "exile_core:brass_yield_upgrade"]:
+        if rid not in recipes or not any("minecraft:hopper" in cell for cell in recipes[rid].cells):
+            yield f"lost machine-part use {rid}"
+    for recipe in recipes.values():
+        if recipe.out in ("minecraft:hopper_minecart", "minecraft:crafter"):
+            yield f"retired machine returns via {recipe.id}"
     foods = {k: row for k, (_, row) in load_dir("foods").items()}
     for fruit, filling in [("blackberry", "twilightdelight:blackberry_jelly"), ("peach", "fruitsdelight:peach_jam")]:
         pie = extended + fruit + "pieitem"
