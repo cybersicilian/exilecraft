@@ -75,6 +75,7 @@ Read `.exilecraft-optimizations.json` beside `.minecraft`. Schema 1 includes `ma
 | Cold | Item tooltips | `tooltips` |
 | Cold | Sky rendering | `sky` |
 | Shared | Acoustic scanning | `airScan` |
+| Shared | Particle collisions (Sable 2.0.6) | `particleContacts` |
 | Shared | Visibility checks | `culling` |
 | Shared | Sky textures | `skyKeys` |
 | Shared | Vertex data | `vertex` |
@@ -88,6 +89,7 @@ Read `.exilecraft-optimizations.json` beside `.minecraft`. Schema 1 includes `ma
 | Compact | Short view | `distance` |
 | Compact | Pause shaders | `shaders` |
 | Compact | Simpler lighting | `vortex` |
+| Experimental, off | Tinkers part models | `materialModels` |
 | Experimental, off | Smaller sprite sheets | `smallAtlases` |
 | Experimental, off | Shrink sheets on reload | `shrinkAtlas` |
 | Experimental, off | Repeated animation frames | `frameStrips` |
@@ -123,4 +125,4 @@ With JDK 21, run `python3 launcher/build.py --test` in a disposable output locat
 
 Run `bash tools/perf/check-texture-reloads.sh /path/to/.minecraft` using the cached NeoForge development artifacts. The 384-layer 128×128 synthetic cache test holds 8 MiB of native pixels with the budget and 24 MiB without. A single oversized borrow can exceed the budget until the next miss. The reload tests use real files with stand-ins for GPU uploads. Neither measurement predicts total process savings. Check generated map, alchemy and heirloom uploads on a real renderer.
 
-Include the launcher, exile-earlywindow, exile-core, exile-frontier, exile-legends, exile-tinkers and exile-wilderness in the shared .8 build. Retest after pack changes. Keep the minimum spec experimental until the 8 GB target passes.
+Include the launcher, exile-earlywindow, exile-compat, exile-core, exile-frontier, exile-legends, exile-tinkers and exile-wilderness in the shared .8 build. Retest after pack changes. Keep the minimum spec experimental until the 8 GB target passes.
