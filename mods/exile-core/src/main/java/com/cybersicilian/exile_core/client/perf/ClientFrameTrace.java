@@ -65,7 +65,7 @@ final class ClientFrameTrace {
         }
     }
 
-    private static String scene(Minecraft mc) {
+    static String scene(Minecraft mc) {
         if (mc.getOverlay() != null) return "overlay";
         if (mc.screen instanceof DeathScreen || mc.player != null && mc.player.isDeadOrDying()) return "death";
         if (mc.screen instanceof TitleScreen) return "title";
@@ -97,7 +97,7 @@ final class ClientFrameTrace {
         s.commit();
     }
 
-    private static String shaders() {
+    static String shaders() {
         if (!ModList.get().isLoaded("iris")) return "absent";
         try {
             return ShaderState.active() ? "on" : "off";

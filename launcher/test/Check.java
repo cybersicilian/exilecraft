@@ -124,6 +124,7 @@ public class Check {
             CheckOptimizations.run(root);
             CheckClientFeatures.run(root);
             CheckGameStart.run(root);
+            CheckPlayReports.run(root);
             CheckReuse.run(root);
             CheckUpdate.run(root);
             CheckServers.run(root);

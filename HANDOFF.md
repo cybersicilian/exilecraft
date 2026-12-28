@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-28 · [One-game recording](docs/play-capture.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · [#3750](https://github.com/cybersicilian/exilecraft/issues/3750) needs launcher and Core together. Diagnostics → Record & play saves local JSONL. Offline launcher, frame replay, simulated Win64 and reader passed. Verify both packaged JARs and a Windows join, rejoin and normal launch.
+
 **2026-12-28 · [Compact pacing](docs/compact-pacing.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · 14 simulated hardware profiles and texture reload checks passed. 102 launcher options. Compact Auto paces terrain and trims caches under pressure. Light effects is opt-in. Verify with #3750 on both clients and on 8 GB Windows.
 
 **2026-12-28 · Crop grist** · `678fb53a68` gives 106 materials and 9 tint templates distinct 16 px silhouettes. [Generator](tools/textures/mystical_grist.py) and 125 frames checked. [#3750](https://github.com/cybersicilian/exilecraft/issues/3750) owns the live stone and amethyst recipe check.

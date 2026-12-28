@@ -41,7 +41,7 @@ for file in "$root"/launcher/src/*.java; do
     if [[ ${file##*/} != Optimization.java ]]; then launcher+=("$file"); fi
 done
 javac -J-Xmx192m -J-XX:ActiveProcessorCount=1 --release 21 -proc:none -sourcepath '' -cp "$cp" -d "$out/controls" \
-    "${launcher[@]}" launcher/src/Optimization.java tools/perf/pressure/CheckControls.java "$root/$core/ui/client/dusk/Dusk.java" \
+    "${launcher[@]}" launcher/src/Optimization.java tools/perf/pressure/CheckControls.java "$root/$core/ui/client/dusk/Dusk.java" "$root/$core/client/perf/PlayRequest.java" \
     "$root/mods/exile-earlywindow/src/main/java/com/cybersicilian/exile_earlywindow/GameStart.java"
 cd "$out"
 run=(java -Xmx200m -XX:ActiveProcessorCount=1 -ea)

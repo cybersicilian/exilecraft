@@ -43,7 +43,9 @@ To roll back, select the earlier version. It still has its own worlds as they we
 
 Older managed builds move to `.exilecraft-offloaded` in that same directory. The launcher removes only duplicate mod JARs verified against the new build. It preserves each world's original progress, settings, screenshots, extra files and unique JARs. Select a **↓** version and click **Restore** with Minecraft and its launcher closed. The launcher checks shared JARs against their recorded SHA-256 hashes and copies them back before exposing the instance to Minecraft or Prism. Keep the whole instances folder together when backing it up. Manually removing newer builds or replacing their mods can remove the last local copy of a shared JAR.
 
-**Diagnostics** shows whether diagnostics are active. Automatic reporting requires the separately provisioned [private receiver](receiver/README.md). Players can disable it there. The release channel cannot change the upload destination. No endpoint or credentials are distributed with the preview.
+**Diagnostics → Record & play** records one game locally on supported builds. On the official launcher, press Play on the same installation within 15 minutes. Prism starts it directly. Leave the reports folder open. Join the server, move around for a minute and, if possible, disconnect and rejoin. Quit the game and send the newest `Exilecraft-….jsonl` file to the person helping you. If the game crashes, send that same file if present. **Diagnostics → Open reports** reopens the folder for the selected instance. [What gets recorded](../docs/play-capture.md)
+
+**Diagnostics → Log settings** shows whether automatic error reporting is active. Automatic reporting requires the separately provisioned [private receiver](receiver/README.md). Players can disable it there. The release channel cannot change the upload destination. No endpoint or credentials are distributed with the preview.
 
 ### Computer memory
 

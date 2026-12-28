@@ -72,6 +72,7 @@ def build(temp, out, tests, https, delivery, access=None):
     for name in ("16.png", "32.png", "launcher.png", "favicon.ico", "apple-touch-icon.png"):
         shutil.copy(ROOT / "icons" / name, classes)
     sources = list((ROOT / "src").glob("*.java"))
+    sources.append(ROOT.parent / "mods/exile-core/src/main/java/com/cybersicilian/exile_core/client/perf/PlayRequest.java")
     sources.append(ROOT.parent / "mods/exile-earlywindow/src/main/java/com/cybersicilian/exile_earlywindow/GameStart.java")
     sources.append(ROOT.parent / "mods/exile-core/src/main/java/com/cybersicilian/exile_core/ui/client/dusk/Dusk.java")
     if tests:

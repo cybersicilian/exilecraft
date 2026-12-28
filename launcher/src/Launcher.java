@@ -1,6 +1,7 @@
 package exile;
 
 import com.cybersicilian.exile_earlywindow.GameStart;
+import com.cybersicilian.exile_core.client.perf.PlayRequest;
 import java.awt.*;
 import java.io.*;
 import java.net.URI;
@@ -40,7 +41,7 @@ public final class Launcher {
     private final JButton tune = button("Optimizations…",false);
     final JPanel pane = new Landscape();
     private final JProgressBar progress = new JProgressBar();
-    private final List<JComponent> controls = List.of(targets, builds, memory, tune, source, update, play, check, pick, locate, folder, carry, old, channels, mark, revert);
+    private final List<JComponent> controls = List.of(targets, builds, memory, tune, source, update, play, check, pick, locate, folder, carry, old, channels, mark, revert, reports);
     private final Reports diagnostics;
     private Release release;
     private Path custom;
@@ -135,7 +136,9 @@ public final class Launcher {
 
         pane.add(band(user,info),BorderLayout.NORTH);
         panel.add(foot,BorderLayout.SOUTH);
-        reports.addActionListener(e -> diagnostics.settings(pane));
+        reports.addActionListener(e -> {
+            if (PlayReports.choose(pane, selected(), diagnostics)) launch(true);
+        });
         diagnostics.start(text -> SwingUtilities.invokeLater(() -> reports.setText(text.equals("Logs · Offline") ? "Diagnostics" : text)));
     }
 
@@ -294,7 +297,7 @@ public final class Launcher {
                 return;
             }
             Installed item = selected();
-            if (!item.archived()) { launch(); return; }
+            if (!item.archived()) { launch(false); return; }
             operation = "restore";
             Target t = target();
             run(() -> Offload.restore(t, item, this::message), restored -> {
@@ -459,7 +462,7 @@ public final class Launcher {
             });
         } catch (Exception ex) { error(ex); }
     }
-    private void launch() {
+    private void launch(boolean record) {
         operation = "launch";
         Target target = target();
         Installed item = selected();
@@ -470,6 +473,11 @@ public final class Launcher {
             ServerList.invite(target, item.game());
             var start = prepareStart(target,item.game(),result);
             try {
+                if (record) {
+                    if (!PlayReports.supported(item)) throw new IOException("Update the game before recording.");
+                    PlayRequest.arm(item.game(), item.hash(), PlayReports.flags(item, result));
+                    PlayReports.open(item.game());
+                } else PlayReports.clear(item.game());
                 Process process = new ProcessBuilder(target.command(item.id())).redirectOutput(ProcessBuilder.Redirect.DISCARD)
                         .redirectError(ProcessBuilder.Redirect.DISCARD).start();
                 if (process.waitFor(2, java.util.concurrent.TimeUnit.SECONDS) && process.exitValue() != 0)
@@ -479,6 +487,7 @@ public final class Launcher {
                 return new Opened(result.notice.isEmpty() ? next : result.notice + " · " + next,start);
             } catch (Exception failure) {
                 if (start != null) start.close();
+                if (record) PlayReports.clear(item.game());
                 throw failure;
             }
         }, opened -> {
