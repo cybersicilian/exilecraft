@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import io
 import json
 import sys
@@ -81,9 +82,38 @@ def verify(pack: ZipFile, expected: dict[str, dict[str, Path]]) -> int:
     return count
 
 
+# Nightly .7 (#3726), reviewed at bd6d26408d. Hash the sorted, LF-terminated
+# resource names so even a same-size substitution in the recipe tables fails.
+NIGHTLY_7 = "0.1.0-alpha.20261227.7"
+REVIEWED_PATHS = "400a2c74dc858f19b88c56b08ebf8ed87af7ec0fc3706d794c2606ba3b92edc7"
+
+
+def heirloom_count(version: str, assets: dict[str, Path]) -> int:
+    layers = sorted(p for p in assets if p.startswith("assets/exile_legends/textures/artifact/"))
+    if version == NIGHTLY_7:
+        names = "".join(p + "\n" for p in layers).encode()
+        if len(layers) != 543 or hashlib.sha256(names).hexdigest() != REVIEWED_PATHS:
+            raise ValueError(f"{version} requires the 543 reviewed heirloom paths from bd6d26408d. "
+                             f"Check the inventory ({len(layers)} paths) before release.")
+    return len(layers)
+
+
+def verify_archive(path: Path) -> str:
+    expected = required(ROOT)
+    with path.open("rb") as archive, ZipFile(archive) as pack:
+        version = json.loads(pack.read("modrinth.index.json"))["versionId"]
+        layers = heirloom_count(version, expected["exile_legends.jar"])
+        total = verify(pack, expected)
+        archive.seek(0)
+        digest = hashlib.sha256()
+        for chunk in iter(lambda: archive.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return (f"{version} verified {layers}/{layers} heirloom sprites and {total} total client resources. "
+            f"Archive SHA-256 {digest.hexdigest()}")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path)
     args = parser.parse_args()
-    with ZipFile(args.archive) as pack:
-        print(f"Verified {verify(pack, required(ROOT))} sprite resources in the client JARs.")
+    print(verify_archive(args.archive))

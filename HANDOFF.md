@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 19:47 MST, by codex-mcp-client: World map UI deployed. Awaiting private server login for the map data. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 19:54 MST, by codex-mcp-client: Pinned 543 reviewed .7 sprite paths and added the archive SHA-256 to the check (#3726). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -135,7 +135,7 @@ Prior alpha and server ZIP checks in 2026-12-27/break. Keep `refs/rescue/exilecr
 
 2026-12-27 · [#3726](https://github.com/cybersicilian/exilecraft/issues/3726) · Ship Core, Legends and Tinkers together for .7. The 11 forms and IModifiable drops inherit gem cuts and trim from ID, power and deed. Check native and animated icons, unique claims, rejoin and bench transfer in game.
 
-2026-12-27 · [#3726](https://github.com/cybersicilian/exilecraft/issues/3726) · .7 export and publication check 543 layers and 132 gear textures. All 264 states passed offline.
+2026-12-27 · [#3726](https://github.com/cybersicilian/exilecraft/issues/3726) · .7 assembly and publication check 543 reviewed paths, sprite bytes and 132 gear textures. Match the logged 543/543 SHA-256 to release.json. All 264 states passed offline.
 
 [Earlier checks before Nightly 5](docs/handoff/current-state-archive/03a-earlier-checks-before-nightly-5.md#earlier-checks-before-nightly-5) · Installer, kitchen, combat, landmarks, Fathom and Tread.
 
@@ -352,6 +352,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-27 19:54 MST** · codex-mcp-client · `main` at `84ae308`, no commits · `h-1fbcf7` — Pinned 543 reviewed .7 sprite paths and added the archive SHA-256 to the check (#3726). **Next:** h-1a447c retains the matching .7 receipt. **Decided:** Use existing assembly and publication steps so verification runs against the exact pack without another build.
 - **2026-12-27 19:34 MST** · codex-mcp-client · `h-85dca6` — Seattle world feed live and matched save before and after the empty restart. **Next:** Normal automatic refresh. **Issues:** closed #3734, #3735.
 - **2026-12-27 19:22 MST** · codex-mcp-client · `h-842445` — Orbit, zoom and roof cuts for Blueprint (#3716). **Next:** Check clip, rotation and layers in the next game build.
 - **2026-12-27 19:16 MST** · codex-mcp-client · `h-580711` — Compact #3709 animation, reload and join tests. **Next:** Verify #3726 play, reconnect and 8 GB headroom. **Issues:** opened #3731, #3732.

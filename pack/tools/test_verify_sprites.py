@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 from zipfile import ZipFile
 
-from verify_sprites import ROOT, required, verify
+from verify_sprites import NIGHTLY_7, ROOT, heirloom_count, required, verify
 
 
 def jar_bytes(resources):
@@ -31,6 +31,17 @@ class SpriteReleaseTest(unittest.TestCase):
         self.assertIn(prefix + "blade/head/obsidian.png", layers)
         source = ROOT / "mods/exile-legends/src/main/resources"
         self.assertEqual(layers, {p.relative_to(source).as_posix() for p in (source / prefix).rglob("*.png")})
+
+    def test_nightly_7_inventory_cannot_shrink_or_swap_a_layer(self):
+        assets = required(ROOT)["exile_legends.jar"]
+        self.assertEqual(heirloom_count(NIGHTLY_7, assets), 543)
+        prefix = "assets/exile_legends/textures/artifact/blade/head/"
+        removed = assets.pop(prefix + "obsidian.png")
+        with self.assertRaisesRegex(ValueError, "543 reviewed"):
+            heirloom_count(NIGHTLY_7, assets)
+        assets[prefix + "unreviewed.png"] = removed
+        with self.assertRaisesRegex(ValueError, "543 reviewed"):
+            heirloom_count(NIGHTLY_7, assets)
 
     def test_native_gear_textures(self):
         assets = required(ROOT)["exile_tinkers.jar"]
