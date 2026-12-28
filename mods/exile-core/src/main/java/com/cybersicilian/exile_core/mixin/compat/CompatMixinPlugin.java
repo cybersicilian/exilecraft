@@ -148,13 +148,13 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.startsWith(CREATE)) return loaded("create");
         if (mixinClassName.startsWith(IRONS)) return loaded("irons_spellbooks");
         if (mixinClassName.equals(ORITECH + "DeferredScreensMixin"))
-            return Boolean.getBoolean("exilecraft.compact") && Boolean.getBoolean("exilecraft.experiment.deferredScreens")
+            return sharedTrial("deferredScreens")
                     && loaded("oritech", "1.2.14");
         if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.StateTraitsMixin"))
-            return Boolean.getBoolean("exilecraft.compact") && Boolean.getBoolean("exilecraft.experiment.stateTraits")
+            return sharedTrial("stateTraits")
                     && loaded("neoforge", "21.1.267");
         if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.SelectorCapacityMixin"))
-            return Boolean.getBoolean("exilecraft.compact") && Boolean.getBoolean("exilecraft.experiment.smallSelectors")
+            return sharedTrial("smallSelectors")
                     && loaded("neoforge", "21.1.267");
         if (mixinClassName.startsWith(ORITECH)) return loaded("oritech");
         if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.StandaloneBc7Mixin"))
@@ -165,7 +165,7 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
                     && loaded("sodium", "0.8.13+mc1.21.1") && loaded("the_sift", "2.0.6");
         if (mixinClassName.equals(FERRITECORE + "StateDefinitionMixin")
                 || mixinClassName.equals(FERRITECORE + "StateMatrixMixin"))
-            return Boolean.getBoolean("exilecraft.compact") && Boolean.getBoolean("exilecraft.experiment.stateMatrix")
+            return sharedTrial("stateMatrix")
                     && loaded("ferritecore", "7.0.3");
         if (mixinClassName.equals(SODIUM + "UploadPacingMixin"))
             return compactOption("framePacing") && loaded("sodium", "0.8.13+mc1.21.1");
@@ -257,6 +257,11 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
 
     private static boolean frameOption(String key) {
         return optimize(key, true) && !Boolean.getBoolean("exilecraft.originalFrameLoops");
+    }
+
+    private static boolean sharedTrial(String feature) {
+        return (Boolean.getBoolean("exilecraft.compact") || Boolean.getBoolean("exilecraft.experiment.shared"))
+                && Boolean.getBoolean("exilecraft.experiment." + feature);
     }
 
     private static boolean compactOption(String key) {

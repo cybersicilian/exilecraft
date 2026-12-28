@@ -26,7 +26,7 @@ public final class SharedText {
         // Preserve insertion order and a detached read-only Map. Avoid a power-of-two
         // expansion when the arrays would approach the cost of individual entries.
         int size = fallback.size();
-        if (Boolean.getBoolean("exilecraft.compact") && Boolean.getBoolean("exilecraft.experiment.denseFallback")
+        if ((Boolean.getBoolean("exilecraft.compact") || Boolean.getBoolean("exilecraft.experiment.shared")) && Boolean.getBoolean("exilecraft.experiment.denseFallback")
                 && size >= 4096 && size <= 1_000_000 && 16L * HashCommon.arraySize(size, 0.8f) < 26L * size) {
             var dense = new Object2ObjectLinkedOpenHashMap<String, String>(size, 0.8f);
             fallback.forEach((key, value) -> dense.put(pool.addOrGet(key), pool.addOrGet(value)));

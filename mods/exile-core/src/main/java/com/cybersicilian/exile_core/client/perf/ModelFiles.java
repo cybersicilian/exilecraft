@@ -49,7 +49,7 @@ public final class ModelFiles extends AbstractSet<ResourceLocation> {
         if (source.size() < 4096) return source;
         long bytes = 0;
         int files = 0;
-        boolean encode = Boolean.getBoolean("exilecraft.compact")
+        boolean encode = (Boolean.getBoolean("exilecraft.compact") || Boolean.getBoolean("exilecraft.experiment.shared"))
                 && Boolean.getBoolean("exilecraft.experiment.modelPrefixes");
         for (var e : source.entrySet()) {
             var id = e.getKey();

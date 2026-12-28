@@ -124,6 +124,7 @@ public final class CheckOptimizationOptions {
             boolean compact = Boolean.parseBoolean(value);
             var experiments = List.of(
                     new Option("deferredScreens", "oritech", "DeferredScreensMixin", "1.2.14", true),
+                    new Option("stateMatrix", "ferritecore", "StateMatrixMixin", "7.0.3", true),
                     new Option("stateTraits", "neoforge", "StateTraitsMixin", "21.1.267", true),
                     new Option("smallSelectors", "neoforge", "SelectorCapacityMixin", "21.1.267", true));
             for (var experiment : experiments) System.clearProperty("exilecraft.experiment." + experiment.key());
@@ -132,6 +133,9 @@ public final class CheckOptimizationOptions {
                 String flag = "exilecraft.experiment." + experiment.key();
                 System.setProperty(flag, "true");
                 for (var item : experiments) check(item, item == experiment && compact);
+                System.setProperty("exilecraft.experiment.shared", "true");
+                for (var item : experiments) check(item, item == experiment);
+                System.clearProperty("exilecraft.experiment.shared");
                 System.clearProperty(flag);
             }
             for (boolean eager : List.of(false, true)) for (boolean strings : List.of(false, true)) {

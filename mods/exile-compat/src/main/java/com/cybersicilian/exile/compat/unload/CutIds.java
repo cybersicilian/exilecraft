@@ -64,7 +64,7 @@ public final class CutIds {
 
     /** Whether a namespace is pruned (for hooks that remove whole entries, as {@link CutCrops} does). */
     public static boolean enabled(String namespace) {
-        return table().cut().containsKey(namespace);
+        return !CutAudit.on() && table().cut().containsKey(namespace);
     }
 
     /** Mystical Agriculture crops whose crop block, essence and seeds are all cut ({@link CutCrops}). */
@@ -93,6 +93,12 @@ public final class CutIds {
     }
 
     static Table load(Path file) {
+        return load(file, CutAudit.on());
+    }
+
+    // A diagnostic boot must be able to see candidates even with an empty enabled list.
+    // Both refusal and crop removal are disabled in this mode. Never mutate the source file.
+    static Table load(Path file, boolean audit) {
         Map<String, Set<String>> out = new HashMap<>();
         Set<ResourceLocation> crops = new HashSet<>();
         if (!Files.isRegularFile(file)) return Table.EMPTY;
@@ -101,6 +107,7 @@ public final class CutIds {
             Set<String> enabled = new HashSet<>();
             for (JsonElement e : root.getAsJsonArray("enabled")) enabled.add(e.getAsString());
             JsonObject table = root.getAsJsonObject("cut");
+            if (audit) enabled.addAll(table.keySet());
             for (String ns : enabled) {
                 Set<String> paths = new HashSet<>();
                 if (table.has(ns)) for (JsonElement e : table.getAsJsonArray(ns)) paths.add(e.getAsString());
@@ -114,7 +121,7 @@ public final class CutIds {
             }
             if (root.has("crops")) for (JsonElement e : root.getAsJsonArray("crops")) crops.add(ResourceLocation.parse(e.getAsString()));
             LOG.info("Exile Compat: pruning cut ids of {} namespaces ({} kept registered{}): {}", out.size(), kept,
-                    CutAudit.on() ? "; audit on, nothing refused" : "", enabled);
+                    audit ? "; audit on, nothing refused" : "", audit ? "all candidates" : enabled);
         } catch (IOException | RuntimeException e) {
             LOG.warn("Exile Compat: could not read {}; nothing is pruned", file, e);
             return Table.EMPTY;

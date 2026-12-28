@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 12:33 MST, by codex-mcp-client: Reduced Decocraft unopened vertex bytes by 45% with faster first reads in offline trials (#3709). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 12:41 MST, by codex-mcp-client: Added paired .8 furniture, recipe and logout trials and a full cut audit (#3709). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -82,7 +82,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-28 · [Machine services](docs/machine-services.md)** · #3759. Single-arm night output and vault cadence fixed. Core + Frontier built, 97 Core tests and 7 service_fittings passed. Isolated client with Oritech 1.2.14 checked all three grades on 11 specialist families, mixed fan, both transfer axes, sparks and lamps. Use Create Additions and progression item/block/fluid tags on the test server.
 
-**2026-12-28 · [Every Compat](docs/everycomp-models.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Both .7 offline replays found 142,244 equal wet/dry pairs with distinct parsed variants. No runtime or content change. After [#3750](https://github.com/cybersicilian/exilecraft/issues/3750) clearance h-d65612 can sample full registry and resident models in isolated .8 QA before any sharing trial.
+**2026-12-28 · [Every Compat](docs/everycomp-models.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · [.8 consolidation](docs/content-consolidation.md) shared 142,244 wet/dry model pairs in replay. All trials off, zero IDs pruned. After #3750 clearance h-d65612 tests both profiles, registry audit, RAM, shaders, packs and rejoin.
 
 **2026-12-28 · [Compact lookups](docs/compact-lookups.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Model prefix tokens, ordered English fallback and chemistry symbol sharing are Compact-only experiments, off by default. Offline overlays, language reloads and all 45,140 chemistry rows passed. [#3750](https://github.com/cybersicilian/exilecraft/issues/3750) holds the game until stable. Verify combined physical bytes on two living visits. Compare Java 25 headers separately.
 
@@ -350,12 +350,11 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-28 12:41 MST** · codex-mcp-client · `h-d9f4ce` — Added paired .8 furniture, recipe and logout trials and a full cut audit (#3709). **Next:** h-d65612 runs docs/content-consolidation.md after #3750 clearance.
 - **2026-12-28 12:33 MST** · codex-mcp-client · `h-825ebe` — Reduced Decocraft unopened vertex bytes by 45% with faster first reads in offline trials (#3709). **Next:** After #3750 clearance measure real first draws, lighting, reloads, process bytes and frame tails on both profiles.
 - **2026-12-28 12:30 MST** · codex-mcp-client · `h-ecdec0` — Fixed single-arm Observatory output and chute cadence (#3759). **Next:** Full-pack Survival and multiplayer visibility remain under #3759.
 - **2026-12-28 12:24 MST** · codex-mcp-client · `h-67c475` — Adaptive memory and Windows action timeline (#3709). **Next:** After #3750 clearance compare focused Compact sessions with Frame pacing on and off on 8 GB Windows.
 - **2026-12-28 12:20 MST** · codex-mcp-client · `h-bbac17` — Recovered eight more bytes per block state in the mixed Compact layout (#3709). **Next:** Keep trials off.
-- **2026-12-28 12:19 MST** · codex-mcp-client · `h-748f0d` — Act 7 industrial Resonance, steel and stock laser bore (#3765). **Next:** Check in the next pack run. **Issues:** opened #3765.
-- **2026-12-28 12:11 MST** · codex-mcp-client · `h-2f4248` — Four industrial works, 20 compact drives and six specialist jobs (#3760). **Next:** Check multi-chunk operation and art in #3759.
 <!-- /composite:deltas -->
 
 Earlier 27 December entries are in [the dated archive](docs/handoff/deltas-2026-12-27.md). Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.

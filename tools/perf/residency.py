@@ -166,14 +166,14 @@ def action_windows(trace, rows, catalog, exercise):
 def analyze(game, evidence, build, active, catalog, windows=None):
     meta = load(evidence / "armed.json")
     jfr = evidence / "play.jfr"
-    require(meta["build"] == build and meta["version"].endswith(".8") and meta["profile"] == "COMPACT"
+    require(meta["build"] == build and meta["version"].endswith(".8") and meta["profile"] in ("COMPACT", "STANDARD")
             and digest(jfr) == load(evidence / "ended.json")["recording"], "Unsealed or unmatched diagnostic")
     trace = Recording.read(jfr)
     vm = trace.identity()
     runtime = trace.events.get("runtime", [])
     require(len(runtime) == len(trace.states) and all(r[-1] == "true" for r in runtime),
             "Unmarked diagnostic. Use the combined .8 recording tools")
-    require(vm.compact and vm.pid == load(evidence / "started.json")["pid"]
+    require(vm.compact == (meta["profile"] == "COMPACT") and vm.pid == load(evidence / "started.json")["pid"]
             and vm.heap_limit == meta["heapMiB"] * 2**20, "JVM mismatch")
     events = json.loads(subprocess.check_output([jfr_bin(), "print", "--json", "--events", EVENT, str(jfr)]))
     rows = samples(trace, catalog, events["recording"]["events"])
@@ -187,7 +187,7 @@ def analyze(game, evidence, build, active, catalog, windows=None):
     require(log.is_file() and not log.is_symlink(), "Missing private class log")
     with log.open(encoding="utf-8", errors="replace") as f:
         stats = classes(f, active, vm.pid, vm.started, checkpoints)
-    return dict(build=build, diagnosticOnly=True, recording=digest(jfr), classLog=digest(log),
+    return dict(build=build, profile=meta["profile"], diagnosticOnly=True, recording=digest(jfr), classLog=digest(log),
                 actionWindows=actions, classNamesByFeature=stats, catalogOrder=list(catalog), packagedBaseBytes=catalog, samples=rows)
 
 

@@ -279,6 +279,8 @@
     "perf.CompactDistanceMixin",
     "perf.PressureParticlesMixin",
     "perf.ExactVariantMixin",
+    "perf.FurnitureLeavesMixin",
+    "perf.TextureOwnershipMixin",
     "perf.CompactGeometryMixin",
     "perf.CompactModelPathsMixin",
     "perf.CompactShadersMixin",

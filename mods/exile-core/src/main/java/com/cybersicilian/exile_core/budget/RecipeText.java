@@ -7,6 +7,9 @@ import com.google.gson.JsonPrimitive;
 
 /** One directory scan. Keep mutable trees independent for Almost Unified and other recipe editors. */
 public final class RecipeText {
+    private static final boolean SCALARS = Boolean.getBoolean("exilecraft.experiment.recipeScalars");
+    private final JsonPrimitive[] numbers = SCALARS ? new JsonPrimitive[512] : null;
+    private static final JsonPrimitive YES = new JsonPrimitive(true), NO = new JsonPrimitive(false);
     private final String[] keys = new String[1024];
     private final JsonPrimitive[] strings = new JsonPrimitive[16384];
 
@@ -23,6 +26,17 @@ public final class RecipeText {
             JsonPrimitive old = strings[slot];
             if (old != null && text.equals(old.getAsString())) return old;
             strings[slot] = p;
+        } else if (SCALARS && value instanceof JsonPrimitive p) {
+            if (p.isBoolean()) return p.getAsBoolean() ? YES : NO;
+            // Preserve numeric spelling, exact parser type and negative zero. Mods may supply mutable Numbers.
+            if (p.isNumber() && p.getAsNumber().getClass() == com.google.gson.internal.LazilyParsedNumber.class) {
+                String text = p.getAsString();
+                if (text.length() > 32) return p;
+                int slot = index(text, numbers.length);
+                var old = numbers[slot];
+                if (old != null && text.equals(old.getAsString())) return old;
+                numbers[slot] = p;
+            }
         } else if (value instanceof JsonObject obj && obj.size() > 0) {
             JsonObject out = new JsonObject();
             for (var e : obj.entrySet()) {

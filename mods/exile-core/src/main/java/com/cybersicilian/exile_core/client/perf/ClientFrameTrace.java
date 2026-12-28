@@ -96,7 +96,7 @@ final class ClientFrameTrace {
                 .collect(Collectors.joining(","));
         s.mods = mods;
         s.commit();
-        if (s.compact && !probeFailed) {
+        if ((s.compact || Boolean.getBoolean("exilecraft.experiment.shared")) && !probeFailed) {
             try {
                 String keys = System.getProperty("exilecraft.diagnostic.textureKeys");
                 if (keys != null) {
