@@ -50,6 +50,7 @@ abstract class CompactAnimationMixin {
         if (factory != BakedModelFactory.DEFAULT_FACTORY || Boolean.getBoolean("exilecraft.eagerMeshes")
                 || !Boolean.parseBoolean(System.getProperty("exilecraft.optimize.geometry", "true"))
                 || CompactAnimationKeys.bundled(manager, id) == null) return model;
-        return PackedGeometry.pack(model);
+        return PackedGeometry.pack(model, id.getNamespace().equals("superbwarfare")
+                ? CompactAnimationKeys::attachmentBranch : null);
     }
 }

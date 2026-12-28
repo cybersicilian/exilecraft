@@ -24,8 +24,8 @@ held constant between collections. The values depend on order and JVM noise.
 
 GeckoLib 4.9.5 builds the mesh as usual. After a successful bake, the hook packs the cube lists
 before the cache publishes them. A model retains its own mutable bones and locator extensions.
-The [first cube request](#skeleton-lookups-and-first-draws) restores supported meshes
-and releases the compressed data. Subsequent reads do no more decoding. No global eviction, file reads or second bake on the render thread.
+The [first cube request](#skeleton-lookups-and-first-draws) restores a mesh or attachment section
+and releases its compressed data. Subsequent reads do no more decoding. No global eviction, file reads or second bake on the render thread.
 Storing the parsed tree instead took more heap in an initial test and required repeating the bake.
 
 Only the built-in factory and audited mod sources qualify. Models outside 16–2,048 cubes and
@@ -156,9 +156,10 @@ whole-process RAM on an 8 GB computer.
 GeckoLib 4.9.5 uses the same bone tree for animation, attachments and drawing.
 On bundled models supported by **GeckoLib meshes**, registering bones, taking animation
 snapshots and looking up attachment names can now leave the cubes packed. The
-first request for a previously populated cube list restores the model once.
-The renderer skips hidden bones before asking for their cubes. One visible
-bone with cubes is enough to expand the entire model.
+first request for a previously populated cube list restores its section once.
+The renderer skips hidden bones before asking for their cubes. Most models
+use one section. [Superb Warfare](#superb-warfare-attachments) can keep
+unused attachments compressed after the rest of a model opens.
 
 This uses the existing `geometry` option and `exilecraft.eagerMeshes` bypass.
 The pinned GeoBone only accesses its private cube list in the constructor and
@@ -170,13 +171,13 @@ expansion. The bake and restore paths can reuse one weakly held byte buffer,
 with exclusive access for each operation.
 
 Run `~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-geometry.sh "$GAME" --skeletons`
-under Java 21. The reference uses the helper and bone mixin from `11699e298`.
+under Java 21. The reference uses the helper and mixins from `11699e298`.
 The check transforms the installed bone class and calls the model hook with
 the original bakery. It compares every eligible cube with an independent bake,
 exercises concurrent reads and mutations, and tests a custom bone fallback.
 
-Each profile uses separate 220 MiB Serial GC processes for the reference and
-current code. The lookup workload registers all 19,102 bones across 812 models
+The following measurements compared `11699e298` and `4d9025811` in separate
+220 MiB Serial GC processes for each profile. The lookup workload registers all 19,102 bones across 812 models
 via `AnimationProcessor.setActiveModel` and checks both registered names and
 missing attachments. The rows accumulate in the order shown. The quarter-use
 row opens a seeded quarter of the files after the lookups.
@@ -210,6 +211,37 @@ external direct field access to the pinned GeoBone cube list. It cannot rule
 out reflection or runtime transformations. Verify animation, held items,
 attachments, hidden parts and first-use frame times in combat and inventory,
 including reload and reconnect. Actual process memory and FPS remain unmeasured.
+
+## Superb Warfare attachments
+
+Both profiles use **GeckoLib meshes** for this optimization. The mod still selects
+the active attachments. Numbered Scope, Magazine, Barrel, Stock, Grip and AmmoType
+branches in bundled Superb Warfare models get separate compressed sections.
+A section restores its original editable lists on first access, including any
+unnumbered descendants. Switching attachments can open additional sections.
+Opened sections stay open. Over 64 sections or mixed bone implementations
+fall back to one block. Unsupported geometry leaves the entire bake untouched.
+
+Run `~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-geometry.sh "$GAME" --attachments`
+with the same Java 21 setup as above. The replay loads 85 models from the
+managed .7 Superb Warfare 0.8.9.2 jar, calls its `hideAllAttachments` on
+registered bones and follows GeckoLib 4.9.5's visibility checks. It then
+reveals every branch. Results below are MiB above startup after GC in
+separate 220 MiB JVMs. The reference is `4d9025811`.
+
+| Stage | Normal before | Normal after | Compact before | Compact after |
+| --- | ---: | ---: | ---: | ---: |
+| After indexing | 9.08 | 9.13 | 9.08 | 9.13 |
+| 22,266 cubes visible | 40.22 | 29.78 | 40.21 | 29.78 |
+| All 33,954 cubes visible | 40.23 | 40.31 | 40.22 | 40.32 |
+
+Keeping 11,688 cubes packed reduced growth from indexing to first draw
+by about 10.5 MiB in each profile. First draw allocated 23.07 MiB instead
+of 34.58 MiB on the calling thread. Opening everything cost up to 0.10 MiB
+extra in this replay. This is an inventory scenario across the whole mod.
+The savings overlap with unopened model savings. Check actual attachment
+switching and frame times in the game before drawing conclusions about FPS
+or process memory on an 8 GB PC.
 
 ## CelesTech machine meshes
 

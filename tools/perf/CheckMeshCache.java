@@ -113,7 +113,7 @@ public final class CheckMeshCache {
         var regularList = regular.getCubes();
         var customList = custom.getCubes();
         customList.addAll(fixture().getCubes());
-        var mixed = PackedGeometry.pack(new BakedGeoModel(List.of(custom, regular), model.properties()));
+        var mixed = PackedGeometry.pack(new BakedGeoModel(List.of(custom, regular), model.properties()), "custom"::equals);
         assert mixed.topLevelBones() instanceof PackedGeometry && customList.isEmpty() && regularList.isEmpty();
         assert mixed.topLevelBones().getFirst() == custom;
         assert customList.size() == 16 && regularList.size() == 16;
@@ -193,6 +193,38 @@ public final class CheckMeshCache {
         return bone;
     }
 
+    private static void sections(BakedGeoModel model) throws Exception {
+        var base = fixture();
+        var mount = new GeoBone(base, "Scope1", false, 0d, false, false);
+        var lens = fixture();
+        var rim = fixture();
+        var nested = new GeoBone(mount, "Grip2", false, 0d, false, false);
+        nested.getCubes().addAll(fixture().getCubes());
+        base.getChildBones().add(mount);
+        mount.getChildBones().addAll(List.of(lens, rim, nested));
+        var glass = lens.getCubes();
+        var metal = rim.getCubes();
+        var grip = nested.getCubes();
+        var input = new BakedGeoModel(List.of(base), model.properties());
+        var result = PackedGeometry.pack(input, name -> name.endsWith("1") || name.endsWith("2"));
+        assert result != input && result.topLevelBones().getFirst() == base;
+        mount.setHidden(true);
+        assert visible(result.topLevelBones()) == 16 && glass.isEmpty() && metal.isEmpty() && grip.isEmpty();
+        mount.setHidden(false);
+        nested.setHidden(true);
+        try (var pool = Executors.newFixedThreadPool(2)) {
+            var a = pool.submit(lens::getCubes);
+            var b = pool.submit(rim::getCubes);
+            assert a.get() == glass && b.get() == metal;
+        }
+        assert visible(result.topLevelBones()) == 48 && grip.isEmpty();
+        glass.removeLast();
+        nested.setHidden(false);
+        assert visible(result.topLevelBones()) == 63 && nested.getCubes() == grip && grip.size() == 16;
+        assert lens.getCubes() == glass && glass.size() == 15;
+        System.out.println("PASS nested attachment visibility, concurrent first use and persistent edits");
+    }
+
     private static void layouts(BakedGeoModel model) {
         var expected = List.of(fixture());
         var restored = PackedGeometry.pack(new BakedGeoModel(List.of(fixture()), model.properties()));
@@ -208,6 +240,12 @@ public final class CheckMeshCache {
         last.vertices()[3] = new GeoVertex(new Vector3f(), 1f, 0f);
         var input = new BakedGeoModel(List.of(tooMany), model.properties());
         assert PackedGeometry.pack(input) == input && tooMany.getCubes().size() == 16;
+        var good = fixture();
+        var original = good.getCubes().getFirst();
+        var split = new BakedGeoModel(List.of(good, tooMany), model.properties());
+        assert PackedGeometry.pack(split, name -> true) == split;
+        assert good.getCubes().size() == 16 && good.getCubes().getFirst() == original;
+        assert tooMany.getCubes().size() == 16;
         System.out.println("PASS rectangle windings, raw UVs, normals, mutable aliases and fallback");
     }
 
@@ -245,6 +283,53 @@ public final class CheckMeshCache {
         System.out.println("PASS overrides, custom factory, opt-out, first use, mutation and independent reload");
     }
 
+    // Follow GeoRenderer's two visibility guards independently.
+    private static int visible(List<GeoBone> bones) {
+        int n = 0;
+        for (var bone : bones) {
+            if (!bone.isHidden()) n += bone.getCubes().size();
+            if (!bone.isHidingChildren()) n += visible(bone.getChildBones());
+        }
+        return n;
+    }
+
+    private static void attachments(String mode, long start) throws Exception {
+        var hide = Class.forName("com.atsuishio.superbwarfare.client.ItemModelHelper")
+                .getMethod("hideAllAttachments", GeoBone.class, String.class);
+        var processor = new AnimationProcessor<>(null);
+        for (var model : MODELS.values()) {
+            processor.setActiveModel(model);
+            for (var bone : processor.getRegisteredBones()) hide.invoke(null, bone, bone.getName());
+        }
+        var stats = ManagementFactory.getPlatformMXBean(com.sun.management.ThreadMXBean.class);
+        long indexed = used();
+        long before = stats.getCurrentThreadAllocatedBytes();
+        long cpu = stats.getCurrentThreadCpuTime();
+        int drawn = 0, opened = 0, full = 0;
+        for (var model : MODELS.values()) drawn += visible(model.topLevelBones());
+        cpu = stats.getCurrentThreadCpuTime() - cpu;
+        long allocated = stats.getCurrentThreadAllocatedBytes() - before;
+        long partial = used();
+        boolean current = mode.equals("attachment-current");
+        for (var model : MODELS.values()) {
+            var roots = model.topLevelBones();
+            int resident = stored(roots);
+            int shown = visible(roots);
+            processor.setActiveModel(model);
+            for (var bone : processor.getRegisteredBones()) bone.setHidden(false);
+            int revealed = visible(roots);
+            assert revealed == count(roots) && resident == (current ? shown : revealed);
+            opened += resident;
+            full += revealed;
+        }
+        System.out.printf("%s files=%d packed=%d visible=%d opened=%d full=%d indexed=%.2f visible=%.2f all=%.2f MiB%n",
+                mode, MODELS.size(), packed, drawn, opened, full, (indexed - start) / 1048576.,
+                (partial - start) / 1048576., (used() - start) / 1048576.);
+        System.out.printf("Visible pass allocated %.2f MiB CPU %.2f ms%n", allocated / 1048576., cpu / 1e6);
+        assert MODELS.size() == 85 && packed == 79 && full == 33954 && drawn == 22266;
+        assert opened == (current ? drawn : full);
+    }
+
     private static void load(ZipFile zip, String mode) throws Exception {
         var ns = InstalledAssets.namespace(zip);
         if (ns.isEmpty()) return;
@@ -273,6 +358,7 @@ public final class CheckMeshCache {
                     compared += n;
                     if (!controls) {
                         skeletonControls(model);
+                        sections(model);
                         controls(tree, manager, id, zip);
                         controls = true;
                     }
@@ -293,11 +379,17 @@ public final class CheckMeshCache {
         try (var paths = Files.list(Path.of(args[0], "mods"))) {
             paths.filter(p -> p.toString().endsWith(".jar")).sorted().forEach(files::add);
         }
+        boolean attachments = mode.startsWith("attachment-");
+        if (attachments) files.removeIf(file -> !file.getFileName().toString().startsWith("superbwarfare-"));
         long start = used();
         for (var file : files) {
             try (var zip = new ZipFile(file.toFile())) {
                 load(zip, mode);
             }
+        }
+        if (attachments) {
+            attachments(mode, start);
+            return;
         }
         assert MODELS.size() == 812 && CUBES.values().stream().mapToInt(Integer::intValue).sum() == 79072;
         assert packed == (mode.equals("baseline") ? 0 : 374);

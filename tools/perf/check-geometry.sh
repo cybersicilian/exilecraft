@@ -42,10 +42,17 @@ javac -J-Xmx170m -J-XX:TieredStopAtLevel=1 -J-XX:ActiveProcessorCount=1 -proc:no
     "$tmp/GeckoLibConstants.java" "$core"/client/optional/{CompactAnimationKeys,ColdClips,PackedKeyframes,PunchyGeometry}.java \
     "$core"/mixin/compat/{geckolib/CompactAnimationMixin,geckolib/DeferredBoneMixin,geckolib/IndexedPlaybackMixin,geckolib/StreamGeometryMixin,punchy/MappedModelBonesMixin}.java \
     tools/perf/{frames/OfflineMixin,CheckBoneMatrices,InstalledAssets,MeshParity,CheckAnimationLoad,CheckMeshCache,CheckPlayback,CheckPunchyGeometry,CheckCompactAnimationKeys,CheckColdClips}.java
-if [[ ${2:-} == --skeletons ]]; then
+if [[ ${2:-} == --attachments || ${2:-} == --skeletons ]]; then
+    ref=11699e298
+    if [[ $2 == --attachments ]]; then
+        ref=4d9025811
+        superb="$game/mods/superbwarfare-0.8.9.2-hotfix-mc1.21.1-e0c2b27f.jar"
+        test -f "$superb"
+        cp="$superb:$cp"
+    fi
     mkdir -p "$tmp/previous"
-    for src in client/optional/CompactAnimationKeys mixin/compat/geckolib/DeferredBoneMixin; do
-        git show "11699e298:$core/$src.java" > "$tmp/previous/${src##*/}.java"
+    for src in client/optional/CompactAnimationKeys mixin/compat/geckolib/{CompactAnimationMixin,DeferredBoneMixin}; do
+        git show "$ref:$core/$src.java" > "$tmp/previous/${src##*/}.java"
     done
     javac -J-Xmx170m -J-XX:ActiveProcessorCount=1 -J-XX:TieredStopAtLevel=1 -proc:none --release 21 \
         -sourcepath '' -cp "$tmp:$cp" -d "$tmp/previous" "$tmp"/previous/*.java
@@ -68,17 +75,22 @@ if [[ ${2:-} == --playback ]]; then
     exit 0
 fi
 heap=384m
-if [[ ${2:-} == --meshes || ${2:-} == --skeletons ]]; then heap=220m; fi
+if [[ ${2:-} == --meshes || ${2:-} == --skeletons || ${2:-} == --attachments ]]; then heap=220m; fi
 jvm=(java -ea "-Xmx$heap" -XX:+UseSerialGC -XX:ActiveProcessorCount=1 -XX:MarkSweepAlwaysCompactCount=1 -cp "$tmp/woven:$tmp:$cp")
 "${jvm[@]}" CheckBoneMatrices weave
 "${jvm[@]}" CheckBoneMatrices
-if [[ ${2:-} == --skeletons ]]; then
+if [[ ${2:-} == --skeletons || ${2:-} == --attachments ]]; then
     previous=(java -ea "-Xmx$heap" -XX:+UseSerialGC -XX:ActiveProcessorCount=1 -XX:MarkSweepAlwaysCompactCount=1
         -cp "$tmp/previous/woven:$tmp/previous:$tmp:$cp")
     (cd previous && "${previous[@]}" CheckBoneMatrices weave)
     "${jvm[@]}" CheckMeshCache "$game" verify
     for compact in false true; do
         echo "compact=$compact"
+        if [[ $2 == --attachments ]]; then
+            "${previous[@]}" -Dexilecraft.compact="$compact" CheckMeshCache "$game" attachment-previous
+            "${jvm[@]}" -Dexilecraft.compact="$compact" CheckMeshCache "$game" attachment-current
+            continue
+        fi
         "${previous[@]}" -Dexilecraft.compact="$compact" CheckMeshCache "$game" direct-previous
         "${jvm[@]}" -Dexilecraft.compact="$compact" CheckMeshCache "$game" direct-current
         "${previous[@]}" -Dexilecraft.compact="$compact" CheckMeshCache "$game" lookup-previous
