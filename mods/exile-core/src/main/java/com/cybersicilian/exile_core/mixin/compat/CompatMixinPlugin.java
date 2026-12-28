@@ -85,6 +85,11 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
         if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.sable.SharedPhysicsMixin"))
             return optimize("sableProperties", true) && loaded("sable", "2.0.6");
+        if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.voltaic.VoltaicTurnsMixin"))
+            return optimize("voltaicTurns", true) && loaded("voltaic", "1.2.2");
+        if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.AxisMixin")
+                || mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.GridJoinMixin"))
+            return optimize("voxelJoins", true) && loaded("neoforge", "21.1.267");
         if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.TagBindingsMixin")
                 || mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.TagSnapshotMixin"))
             return optimize("tagSets", true) && loaded("neoforge", "21.1.267");
@@ -136,6 +141,8 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
             return optimize("modelPrefix", true) && loaded("species", "4.1");
         if (mixinClassName.equals(FANCYMENU + "CompactPickerMixin"))
             return packColdAssets("locations") && loaded("fancymenu", "3.11.0");
+        if (mixinClassName.equals(FERRITECORE + "PropertyLayoutMixin"))
+            return optimize("propertyLayouts", true) && loaded("ferritecore", "7.0.3");
         if (mixinClassName.equals(FERRITECORE + "ShapeCacheMixin")
                 || mixinClassName.equals(FERRITECORE + "ShapeRowMixin"))
             return optimize("shapeCaches", true) && loaded("ferritecore", "7.0.3");

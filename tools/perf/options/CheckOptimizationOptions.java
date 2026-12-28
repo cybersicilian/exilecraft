@@ -14,6 +14,9 @@ public final class CheckOptimizationOptions {
 
     private static final List<Option> OPTIONS = List.of(
             new Option("sableProperties", "sable", "SharedPhysicsMixin", "2.0.6", false),
+            new Option("voltaicTurns", "voltaic", "VoltaicTurnsMixin", "1.2.2", false),
+            new Option("voxelJoins", "neoforge", "AxisMixin", "21.1.267", false),
+            new Option("voxelJoins", "neoforge", "GridJoinMixin", "21.1.267", false),
             new Option("tagSets", "neoforge", "TagBindingsMixin", "21.1.267", false),
             new Option("tagSets", "neoforge", "TagSnapshotMixin", "21.1.267", false),
             new Option("stateIds", "neoforge", "StateIdMixin", "21.1.267", false),
@@ -25,6 +28,7 @@ public final class CheckOptimizationOptions {
             new Option("meshes", "celestech", "CompactMeshMixin", "0.601.2", true),
             new Option("vertex", "celestech", "CompactVertexMixin", "0.601.2", false),
             new Option("locations", "fancymenu", "CompactPickerMixin", "3.11.0", true),
+            new Option("propertyLayouts", "ferritecore", "PropertyLayoutMixin", "7.0.3", false),
             new Option("shapeCaches", "ferritecore", "ShapeCacheMixin", "7.0.3", false),
             new Option("shapeCaches", "ferritecore", "ShapeRowMixin", "7.0.3", false),
             new Option("emptyPatch", "ferritecore", "CompactEmptyPatchMixin", "7.0.3", false),

@@ -77,6 +77,32 @@ and indirect entries. Runtime counts and rule layering will vary. Temporary copi
 can still be allocated on reload. Check physics after a join and reconnect with
 different rules and compare time and heap on the combined client under [#3709](https://github.com/cybersicilian/exilecraft/issues/3709).
 
+### FerriteCore property layouts
+
+The Property layouts option on both clients targets FerriteCore 7.0.3.
+During construction, a 512-slot weak table looks for the same property objects at
+the same indices in the same indexing mode. Only the list of immutable keys and
+the private reverse lookup are shared. The exposed property set and block state
+matrix stay independent. Use `-Dexilecraft.optimize.propertyLayouts=false` to compare.
+
+Run `tools/perf/check-property-layouts.sh "/path/to/.minecraft"` with Java 21,
+ModDev and a populated Every Compat resource cache. This uses real FastMap bytecode
+and models property domains from complete grids of variant keys in generated Every
+Compat files and top-level mod jars. These files omit some actual properties.
+The test uses synthetic Boolean and integer properties, separately reusing objects
+with the same name and width everywhere and giving each definition its own objects.
+These are sensitivity tests. Only a real launch can show which objects are shared.
+
+| .7 inputs, 29,609 grids and 936,478 simulated rows | Original | Shared |
+|---|---:|---:|
+| Repeated properties, retained MiB | 17.33 | 12.51 |
+| Distinct properties, retained MiB | 52.85 | 52.81 |
+| Repeated properties, constructor allocation MiB | 47.01 | 48.81 |
+
+The distinct case kept 29,609 separate layouts. One run added 29 ms of construction
+CPU time with repetition and 45 ms without it. Check actual startup, lookup speed,
+state cycling, registry sync and reconnect on both clients under [#3709](https://github.com/cybersicilian/exilecraft/issues/3709).
+
 ### Block shape caches
 
 Compact and Standard use **Block shapes** with FerriteCore 7.0.3. Disable it with
@@ -108,6 +134,40 @@ recording did not sample any allocations of the cache object itself. Do not mult
 registry size. In the combined .8 client compare retained cache counts, reload and frame times,
 check stairs, waterlogged slabs, supports, Copycats and moving ships for lighting and collision,
 and revisit the same area after rejoining. Use the same route and profile with sharing off.
+
+### Combining shapes
+
+Both options are client-only and independent. **Shape unions** (`voxelJoins`) uses
+one set of callbacks per voxel join on NeoForge 21.1.267. It visits cells in the
+original order and preserves empty bounds. Only the four vanilla merger classes
+and Lithium's double pair list use it. Other implementations, including subclasses,
+keep the original traversal. **Machine shapes** (`voltaicTurns`) reuses Voltaic
+1.2.2's intermediate quarter turns when building all four directions. It keeps
+custom shapes, vertical inputs and modified direction tables on the original path.
+Neither change keeps traversal state between calls.
+
+Run `tools/perf/check-voxel-joins.sh "/path/to/.minecraft"` with Java 21 and cached
+ModDev dependencies. The replay uses the six Lithium 0.15.4 shape mixins for merging,
+matching, specialized shapes and precomputed arrays. It calls the installed Voltaic,
+Electrodynamics and Nuclear Science definitions with a standalone equivalent of
+`Block.box`. It checks 54,000 joins against the original method, including all 16
+Boolean operations, compares bounds, occupancy and operation order, and covers a
+nested join and a custom merger. Check the four ordered box captures against each other.
+
+| Rebuilding 26 Electrodynamics and 13 Nuclear Science directional shapes | Allocated MiB |
+|---|---:|
+| Original | 2,735.07 |
+| Only Machine shapes | 1,372.20 |
+| Only Shape unions | 309.53 |
+| Both | 160.69 |
+
+These are cumulative thread allocations over one pass after warmup with the .7
+inputs. They overlap. They do not measure retained memory, startup time or FPS.
+CPU time varied with merger and size. Some small Lithium cases took longer.
+Disable either through the launcher or `-Dexilecraft.optimize.KEY=false`. In the
+combined client check loading, rotating, selecting, walking into and mining these
+machines in each orientation, then reconnect and reload. Compare frame times and
+whole-process memory in both profiles under [#3709](https://github.com/cybersicilian/exilecraft/issues/3709).
 
 ### Registry tags
 

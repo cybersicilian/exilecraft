@@ -62,7 +62,10 @@ Read `.exilecraft-optimizations.json` beside `.minecraft`. Schema 1 includes `ma
 | Shared | Fallback translations | `fallbackText` |
 | Shared | Skip menu copies | `panoramaCopies` |
 | Shared | [Block physics](memory-budget.md#sable-block-physics) | `sableProperties` |
+| Shared | [Property layouts](memory-budget.md#ferritecore-property-layouts) | `propertyLayouts` |
 | Shared | [Block shapes](memory-budget.md#block-shape-caches) | `shapeCaches` |
+| Shared | [Machine shapes](memory-budget.md#combining-shapes) | `voltaicTurns` |
+| Shared | [Shape unions](memory-budget.md#combining-shapes) | `voxelJoins` |
 | Shared | [Registry tags](memory-budget.md#registry-tags) | `tagSets` |
 | Shared | Block state IDs | `stateIds` |
 | Shared | Smaller chunk buffers | `chunkBuffers` |

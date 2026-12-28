@@ -156,6 +156,9 @@
     "avaritia.MachineHandMixin"
   ],
   "client": [
+    "voltaic.VoltaicTurnsMixin",
+    "neoforge.AxisMixin",
+    "neoforge.GridJoinMixin",
     "neoforge.TagBindingsMixin",
     "neoforge.TagSnapshotMixin",
     "neoforge.StateIdMixin",
@@ -225,6 +228,7 @@
     "celestech.CompactMeshMixin",
     "celestech.CompactVertexMixin",
     "fancymenu.CompactPickerMixin",
+    "ferritecore.PropertyLayoutMixin",
     "ferritecore.ShapeRowMixin",
     "ferritecore.ShapeCacheMixin",
     "ferritecore.CompactEmptyPatchMixin",
