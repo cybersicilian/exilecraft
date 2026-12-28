@@ -79,6 +79,7 @@ public final class ArtifactAdapterGameTest {
                     tag.putString("exile_heirloom_power", "THUNDER/WAR");
                     tag.putBoolean("unrelated", true);
                 });
+        var design = com.cybersicilian.exile_core.artefact.HeirloomData.style(donor).orElseThrow();
         var source = new HeirloomPlans();
         int count = 0;
         for (Item item : net.minecraft.core.registries.BuiltInRegistries.ITEM) {
@@ -87,6 +88,8 @@ public final class ArtifactAdapterGameTest {
             var pair = List.of(donor, target);
             var plan = source.plans(h.getLevel(), pair).getFirst();
             var result = plan.build();
+            h.assertTrue(com.cybersicilian.exile_core.artefact.HeirloomData.style(result).orElseThrow().equals(design),
+                    "the same jewel fits the new tool");
             h.assertTrue(result.is(item) && !target.has(net.minecraft.core.component.DataComponents.CUSTOM_NAME),
                     "preview uses a copy");
             var data = result.get(net.minecraft.core.component.DataComponents.CUSTOM_DATA).copyTag();

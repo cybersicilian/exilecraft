@@ -2,6 +2,8 @@ package com.cybersicilian.exile_legends.heirloom.client;
 
 import com.cybersicilian.exile.rules.artifact.ArtRecipe;
 import com.cybersicilian.exile.rules.artifact.ArtSprite;
+import com.cybersicilian.exile.rules.artifact.HeirloomStyle;
+import com.cybersicilian.exile_core.artefact.HeirloomData;
 import com.cybersicilian.exile_legends.ExileLegends;
 import com.cybersicilian.exile_legends.heirloom.HeirloomItem;
 import com.cybersicilian.exile_legends.heirloom.HeirloomSprite;
@@ -42,13 +44,14 @@ public final class HeirloomRenderer extends BlockEntityWithoutLevelRenderer {
     private static final ResourceLocation PLAIN_ICON =
             ResourceLocation.fromNamespaceAndPath(ExileLegends.MOD_ID, "textures/item/heirloom.png");
 
+    private record Look(List<String> parts, Optional<HeirloomStyle> style) {}
     private record Entry(ResourceLocation texture, boolean dynamic, List<HeirloomSprite.Edge> edges) {}
 
     private static final Map<String, Optional<int[]>> PART_PIXELS = new HashMap<>();
     private static final Map<ResourceLocation, Optional<List<HeirloomSprite.Edge>>> FALLBACK_EDGES = new HashMap<>();
-    private static final Map<List<String>, Entry> CACHE = new LinkedHashMap<>(32, 0.75F, true) {
+    private static final Map<Look, Entry> CACHE = new LinkedHashMap<>(32, 0.75F, true) {
         @Override
-        protected boolean removeEldestEntry(Map.Entry<List<String>, Entry> eldest) {
+        protected boolean removeEldestEntry(Map.Entry<Look, Entry> eldest) {
             if (size() <= MAX_CACHED) return false;
             if (eldest.getValue().dynamic()) {
                 Minecraft.getInstance().getTextureManager().release(eldest.getValue().texture());
@@ -77,7 +80,7 @@ public final class HeirloomRenderer extends BlockEntityWithoutLevelRenderer {
     public void renderByItem(ItemStack stack, ItemDisplayContext ctx, PoseStack pose, MultiBufferSource buffers,
                              int light, int overlay) {
         List<String> parts = HeirloomItem.artParts(stack);
-        Entry entry = resolve(parts);
+        Entry entry = resolve(new Look(parts, HeirloomData.style(stack)));
         VertexConsumer vc = buffers.getBuffer(RenderType.entityCutoutNoCull(entry.texture()));
         PoseStack.Pose p = pose.last();
 
@@ -111,20 +114,22 @@ public final class HeirloomRenderer extends BlockEntityWithoutLevelRenderer {
         }
     }
 
-    private static Entry resolve(List<String> parts) {
-        Entry cached = CACHE.get(parts);
+    private static Entry resolve(Look look) {
+        Entry cached = CACHE.get(look);
         if (cached != null) return cached;
-        Entry built = build(parts);
-        CACHE.put(parts, built);
+        Entry built = build(look);
+        CACHE.put(look, built);
         return built;
     }
 
-    private static Entry build(List<String> parts) {
+    private static Entry build(Look look) {
+        List<String> parts = look.parts();
         Optional<ArtRecipe> recipe = HeirloomSprite.recipeOf(parts);
         if (recipe.isPresent()) {
             ArtSprite.Sprite sprite = ArtSprite.compose(recipe.get(), HeirloomRenderer::loadPart);
             int[] argb = sprite.argb();
             if (sprite.whole() && HeirloomSprite.hasOpaque(argb)) {
+                look.style().ifPresent(style -> style.decorate(argb, ArtSprite.SIZE));
                 NativeImage img = new NativeImage(ArtSprite.SIZE, ArtSprite.SIZE, true);
                 for (int y = 0; y < ArtSprite.SIZE; y++) {
                     for (int x = 0; x < ArtSprite.SIZE; x++) {

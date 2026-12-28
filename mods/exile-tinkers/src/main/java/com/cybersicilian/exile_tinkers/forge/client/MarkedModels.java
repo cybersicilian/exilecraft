@@ -2,10 +2,12 @@ package com.cybersicilian.exile_tinkers.forge.client;
 
 import com.cybersicilian.exile.rules.forging.Profile;
 import com.cybersicilian.exile.rules.knapping.PixelMask;
+import com.cybersicilian.exile_core.artefact.HeirloomData;
 import com.cybersicilian.exile_tinkers.ExileTinkers;
 import com.cybersicilian.exile_tinkers.forge.Carved;
 import com.cybersicilian.exile_tinkers.forge.Forge;
 import com.cybersicilian.exile_tinkers.forge.Forged;
+import com.cybersicilian.exile_tinkers.prefab.Prefabs;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -42,6 +44,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ModelEvent;
+import net.neoforged.neoforge.client.event.RegisterItemDecorationsEvent;
 import net.neoforged.neoforge.client.model.BakedModelWrapper;
 import org.jetbrains.annotations.Nullable;
 import slimeknights.tconstruct.library.tools.item.IModifiable;
@@ -93,6 +96,25 @@ public final class MarkedModels {
         ExileTinkers.LOGGER.info("Carved marks: wrapped {} part and tool models", n);
     }
 
+    /** Animated stand-ins have no baked face to inlay. Keep the same stone visible above the durability bar. */
+    @SubscribeEvent
+    public static void seals(RegisterItemDecorationsEvent event) {
+        for (String name : Prefabs.HELD_AS.keySet()) {
+            BuiltInRegistries.ITEM.getOptional(ExileTinkers.id(name)).ifPresent(item ->
+                    event.register(item, (graphics, font, stack, x, y) -> {
+                        var style = HeirloomData.style(stack);
+                        if (style.isEmpty()) return false;
+                        for (int row = 0; row < 5; row++) {
+                            for (int col = 0; col < 5; col++) {
+                                int color = style.get().seal(col, row);
+                                if (color != 0) graphics.fill(x + col, y + row, x + col + 1, y + row + 1, 201, color);
+                            }
+                        }
+                        return false;
+                    }));
+        }
+    }
+
     /** A Tinkers model whose overrides add the marks. */
     private static final class Wrapped extends BakedModelWrapper<BakedModel> {
         private final ItemOverrides overrides;
@@ -132,10 +154,11 @@ public final class MarkedModels {
             if (part != null && !part.marked()) {
                 part = null;
             }
-            if (part == null && tool == null && profile == null) {
-                return resolved;
+            if (part != null || tool != null || profile != null) {
+                resolved = cache.mark(resolved, stack.getItem(), part, part == null && profile == null ? tool : null, profile);
             }
-            return cache.mark(resolved, stack.getItem(), part, part == null && profile == null ? tool : null, profile);
+            var style = HeirloomData.style(stack);
+            return style.isPresent() ? new HeirloomInlay(resolved, style.get(), cache.inlays) : resolved;
         }
     }
 
@@ -149,6 +172,7 @@ public final class MarkedModels {
                         return size() > MAX_MARKED_MODELS;
                     }
                 };
+        private final HeirloomInlay.Cache inlays = new HeirloomInlay.Cache();
         private boolean retired;
 
         synchronized void retire() {

@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_tinkers.look.client;
 
+import com.cybersicilian.exile_core.artefact.HeirloomData;
+import com.cybersicilian.exile_core.render.client.TintingConsumer;
 import com.cybersicilian.exile_tinkers.prefab.Prefabs;
 import com.mojang.blaze3d.vertex.PoseStack;
 import java.util.HashMap;
@@ -36,7 +38,10 @@ public final class HeldAs extends BlockEntityWithoutLevelRenderer {
                              int light, int overlay) {
         ItemStack standIn = standIns.computeIfAbsent(stack.getItem(), HeldAs::standIn);
         if (!standIn.isEmpty()) {
-            IClientItemExtensions.of(standIn).getCustomRenderer().renderByItem(standIn, ctx, pose, buffers, light,
+            var style = HeirloomData.style(stack);
+            MultiBufferSource colors = style.isEmpty() ? buffers : type -> new TintingConsumer()
+                    .multiply(buffers.getBuffer(type), style.get().wash(), TintingConsumer.KEEP_LIGHT);
+            IClientItemExtensions.of(standIn).getCustomRenderer().renderByItem(standIn, ctx, pose, colors, light,
                     overlay);
         }
     }

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.artefact;
 
+import com.cybersicilian.exile.rules.artifact.HeirloomStyle;
 import com.cybersicilian.exile.rules.artifact.ArtifactForm;
 import com.cybersicilian.exile.rules.artifact.HeirloomPower;
 import com.cybersicilian.exile.rules.artifact.ArtifactProfile;
@@ -49,10 +50,21 @@ public final class HeirloomData {
         return Artefacts.adaptArtifact(base, profile, random);
     }
 
-    public static Optional<HeirloomPower.Roll> read(ItemStack stack) {
+    /** Use only fields copied by inheritance so old and new stacks keep the same design on a new host. */
+    public static Optional<HeirloomStyle> style(ItemStack stack) {
         CustomData data = stack.get(DataComponents.CUSTOM_DATA);
         if (data == null || !data.contains(ID)) return Optional.empty();
         var tag = data.copyTag();
+        return read(tag).map(roll -> HeirloomStyle.roll(tag.getInt(ID), roll));
+    }
+
+    public static Optional<HeirloomPower.Roll> read(ItemStack stack) {
+        CustomData data = stack.get(DataComponents.CUSTOM_DATA);
+        if (data == null || !data.contains(ID)) return Optional.empty();
+        return read(data.copyTag());
+    }
+
+    private static Optional<HeirloomPower.Roll> read(net.minecraft.nbt.CompoundTag tag) {
         if (!tag.contains(ID, Tag.TAG_INT)) return Optional.empty();
         try {
             ArtifactForm form = ArtifactForm.valueOf(tag.getString(FORM));

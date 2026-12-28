@@ -148,7 +148,7 @@ Prior alpha and server ZIP checks in 2026-12-27/break. Keep `refs/rescue/exilecr
 
 **2026-12-27 · [Fathom and roads](docs/handoff/current-state-archive/01-current-state-detail.md#fathom-and-roads)** · #3675/#3676 sea founding, #3686 deep fishing and #3678 caravans await real tests. Keep paving disabled where provenance is unknown.
 
-2026-12-27 · [#3726](https://github.com/cybersicilian/exilecraft/issues/3726) · Ship Core, Legends and Tinkers together for .7. Heirlooms roll 11 forms, 33 powers and 7 deeds. Check direct drops across all IModifiable gear, unique claims, rejoin and bench transfer.
+2026-12-27 · [#3726](https://github.com/cybersicilian/exilecraft/issues/3726) · Ship Core, Legends and Tinkers together for .7. The 11 forms and IModifiable drops inherit gem cuts and trim from ID, power and deed. Check native and animated icons, unique claims, rejoin and bench transfer in game.
 
 2026-12-27 #1733 #3701 [#3285](https://github.com/cybersicilian/exilecraft/issues/3285) · 41 icons, 497 layers, 256,400 recipes. Export checks client JARs via pack/tools/verify_sprites.py. Check live in .6 (#3722).
 
@@ -367,6 +367,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-27 19:04 MST** · codex-mcp-client · `h-45cb1b` — Randomized heirloom art #3726. **Next:** Check direct and inherited art in .7 on rejoin, carved and animated gear.
 - **2026-12-27 19:03 MST** · codex-mcp-client · `h-a332b1` — Grid/cube switch and private blueprint folders, icons and stars (#3716). **Next:** Run PlanGameTest and verify rotation, filing, rejoin and sharing.
 - **2026-12-27 18:58 MST** · codex-mcp-client · `h-dd73ae` — 028cb5e31a · Room ventilation (#3733). **Next:** Check openings and cache refresh in the next requested build. **Issues:** opened #3733.
 - **2026-12-27 18:55 MST** · codex-mcp-client · `h-abc455` — Compact .6 native and GC breakdown, seasonal color churn fix #3709, 71b371892c. **Next:** Verify tints, frame pauses and post-GC headroom in #3726.
