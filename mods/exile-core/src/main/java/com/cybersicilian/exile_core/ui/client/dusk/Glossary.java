@@ -21,7 +21,7 @@ import net.minecraft.network.chat.contents.TranslatableContents;
  * augment, spell or tool stat whose language file describes it beside its name ({@code <key>.description}, {@code .desc} or
  * {@code .guide}), whichever mod it comes from. Nothing is written here; a term joins by having that second line.
  */
-final class Glossary {
+public final class Glossary {
     private static final Set<String> KINDS = Set.of("modifier", "effect", "enchantment", "attribute", "augment", "spell", "tool_stat", "affix", "ritual");
     private static final String[] SUFFIXES = {".description", ".desc", ".guide"};
     /** Shorter names are too often ordinary words. */
@@ -33,6 +33,16 @@ final class Glossary {
     @Nullable private static Pattern names;
 
     private Glossary() {}
+
+    @FunctionalInterface
+    public interface TermConsumer {
+        void accept(String id, String title, String definition);
+    }
+
+    /** Share the active language's definitions with the journal without exposing the mutable lookup cache. */
+    public static void forEachTerm(TermConsumer consumer) {
+        described().forEach((key, definition) -> consumer.accept(key, name(read.get(key)), definition));
+    }
 
     /** The component with every described term underlined in place and opening its card. */
     static Component link(Component c) {

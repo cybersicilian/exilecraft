@@ -137,6 +137,7 @@ public final class LedgerScreen extends Screen {
     private FishGallery fishGallery;
     private LibraryPage libraryPage;
     private GuidesPage guides;
+    private boolean guideBookmark;
     private BrewsPage brewsPage;
     private ProcessesPage processesPage;
     private ResearchSpread researchSpread;
@@ -203,7 +204,7 @@ public final class LedgerScreen extends Screen {
     void reloadGuides() { guides = null; }
 
     private GuidesPage guides() {
-        if (guides == null) guides = new GuidesPage();
+        if (guides == null) guides = new GuidesPage(this);
         return guides;
     }
 
@@ -432,6 +433,13 @@ public final class LedgerScreen extends Screen {
             case LAST_PAGE -> LastPageSpread.draw(c);
         }
         g.disableScissor();
+        if (guideBookmark) {
+            String back = "↶ " + tr("tab.guides").getString();
+            int x = rx + 2, y = bottom + 2;
+            if (font.width(back) > LedgerCtx.w() / 2 - 22) back = "↶";
+            g.drawString(font, back, x, y, RED_INK, false);
+            hotspot.add(x - 1, y - 1, font.width(back) + 3, 11, () -> turnTo(Spread.GUIDES, null), List.of(tr("guides.return")));
+        }
         Hotspot under = under(overX, overY);
         if (under != null && under.click != null && under.y >= top && under.y + under.h <= bottom + 2) {   // the page's, not the book's
             g.fill(under.x, under.y + under.h - 1, under.x + under.w, under.y + under.h, 0x553A2A1A);
@@ -534,8 +542,15 @@ public final class LedgerScreen extends Screen {
         };
     }
 
+    /** A direct cross-reference can be retraced without losing the reader's page or either search. */
+    void followGuide(Runnable action) {
+        action.run();
+        guideBookmark = spread != Spread.GUIDES;
+    }
+
     void turnTo(Spread s, Skill skill) {
         if (s == spread && skill == open) return;
+        guideBookmark = false;
         multiblocks.cancelDrag();
         settings.turned();
         if (s != spread) book.turned(s.ordinal() > spread.ordinal());
@@ -548,7 +563,7 @@ public final class LedgerScreen extends Screen {
     // ---- Input -----------------------------------------------------------------------------------------------
 
     /** Opens the Bestiary at a creature's page (the fish gallery's link, #2709). */
-    private void toBestiary(String entity) {
+    void toBestiary(String entity) {
         bestiaryPage.show(entity);
         turnTo(Spread.BESTIARY, null);
     }
@@ -572,7 +587,7 @@ public final class LedgerScreen extends Screen {
             case PLACES -> placesPage().search;
             case FISHING -> fishGallery().search;
             case LIBRARY -> libraryPage().search;
-            case GUIDES -> guides().reading() ? null : guides().search;
+            case GUIDES -> guides().activeSearch();
             case CATALOGUE -> CataloguePage.search();
             case BREWS -> brewsPage().search;
             case PROCESSES -> processesPage().search;
@@ -668,9 +683,13 @@ public final class LedgerScreen extends Screen {
     @Override
     public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
         if (settings.keyPressed(spread, keyCode, scanCode)) return true;
-        if (spread == Spread.GUIDES && guides().key(keyCode)) return true;
+        if (spread == Spread.GUIDES && guides().key(keyCode, scanCode, modifiers)) return true;
         ListSearch<?> search = search();
-        if (search != null && search.keyPressed(keyCode, scanCode, modifiers)) return true;
+        if (spread != Spread.GUIDES && search != null && search.keyPressed(keyCode, scanCode, modifiers)) return true;
+        if (guideBookmark && keyCode == GLFW.GLFW_KEY_ESCAPE) {
+            turnTo(Spread.GUIDES, null);
+            return true;
+        }
         if (things() != null && things().key(keyCode, scanCode, mouseX(), mouseY())) return true;
         if (LedgerClient.OPEN.matches(keyCode, scanCode) || minecraft.options.keyInventory.matches(keyCode, scanCode)) {
             onClose();

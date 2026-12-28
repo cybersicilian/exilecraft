@@ -2,7 +2,6 @@ package com.cybersicilian.exile_core.ledger.client;
 
 import static com.cybersicilian.exile_core.ledger.client.LedgerCtx.tr;
 
-import com.cybersicilian.exile_core.ledger.GuideMenus;
 import com.cybersicilian.exile_core.ledger.client.GuideReaders.Open;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -13,7 +12,6 @@ import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.neoforged.fml.ModList;
 
@@ -41,14 +39,9 @@ final class GuideIndex {
         }
     }
 
-    record Chapter(Component title, Component text) {}
-
-    /** Chapters stay on the paper. Only the three GuideMenus have neither chapters nor a client reader. */
-    record Entry(ResourceLocation id, Topic topic, Component title, String mod, Open reader, List<Chapter> chapters) {
+    record Entry(ResourceLocation id, Topic topic, Component title, String mod, Open reader) {
         String words() {
-            StringBuilder headings = new StringBuilder();
-            for (Chapter chapter : chapters) headings.append(chapter.title().getString()).append(' ');
-            return headings + title.getString() + " " + mod + " " + topic.label().getString() + " " + id + " "
+            return title.getString() + " " + mod + " " + topic.label().getString() + " " + id + " "
                     + id.toString().replace('_', ' ') + switch (id.getNamespace()) {
                 case "voltaic" -> " nuclear science electrodynamics power reactor";
                 case "create" -> " ponder scenes tutorials";
@@ -73,24 +66,25 @@ final class GuideIndex {
     private void populate() {
         written("survivalist", Topic.BASICS);
         written("bug_bible", Topic.NATURE);
-        special("create:ponder", () -> GuideReaders.screen("net.createmod.ponder.foundation.ui.PonderIndexScreen"));
-        item("parcool:parcool_guide", () -> GuideReaders.call("com.alrex.parcool.client.gui.GuiHelper", "openGuideGui"));
-        special("punchy_moves:tutorial", GuideReaders::moves);
-        item("alexsmobs:animal_dictionary", () -> GuideReaders.dictionary(
-                new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse("alexsmobs:animal_dictionary")))));
-        item("betterfishtanks:guide_book", () -> GuideReaders.screen("net.mint_gaming_studios.betterfishtanksmod.screen.GuideBookScreen"));
-        item("tide:fishing_journal", () -> GuideReaders.call("com.li64.tide.client.TideClientHelper", "openJournalScreen"));
+        special("punchy_moves:tutorial", b -> GuideWords.read(b, "punchy_moves"));
+        item("parcool:parcool_guide");
+        special("create:ponder", b -> GuideWords.read(b, "create"));
+        item("alexsmobs:animal_dictionary");
+        item("wildernature:field_guide");
+        item("tide:fishing_journal", GuideReaders::fishing);
+        item("betterfishtanks:guide_book");
         for (String volume : List.of("materials_and_you", "puny_smelting", "mighty_smelting", "fantastic_foundry",
                 "tinkers_gadgetry", "encyclopedia")) {
-            item("tconstruct:" + volume, () -> GuideReaders.tinkers(volume, Component.translatable("item.tconstruct." + volume)));
+            item("tconstruct:" + volume);
         }
-        item("immersiveengineering:manual", GuideReaders::engineering);
-        item("minetorio:guide_book", () -> GuideReaders.screen("com.projectreddog.minetorio.client.GuideScreen"));
-        item("ars_nouveau:worn_notebook", () -> GuideReaders.call("com.hollingsworth.arsnouveau.api.documentation.DocClientUtils", "openBook"));
-        item("alexscaves:cave_book", () -> GuideReaders.screen("com.github.alexmodguy.alexscaves.client.gui.book.CaveBookScreen"));
-        item("monsterexpansion:guidebook", () -> GuideReaders.call("net.saksolm.monsterexpansion.util.ClientAccess", "openGuidebook"));
+        item("immersiveengineering:manual");
+        item("minetorio:guide_book");
+        item("ars_nouveau:worn_notebook");
         if (ModList.get().isLoaded("apotheosis")) worldTiers();
-        for (GuideMenus menu : GuideMenus.values()) item(menu.id.toString(), null);
+        item("alexscaves:cave_book");
+        item("monsterexpansion:guidebook");
+        item("aether:book_of_lore");
+        item("voltaic:guidebook", GuideReaders::voltaic);
         int first = entries.size();
         GuideReaders.discover(this::add);
         entries.subList(first, entries.size()).sort(Comparator.comparing(e -> e.title().getString()));
@@ -98,21 +92,30 @@ final class GuideIndex {
 
     private void written(String name, Topic topic) {
         String prefix = "exile_core.guide." + name + ".";
-        List<Chapter> chapters = new ArrayList<>();
-        for (int n = 1; Language.getInstance().has(prefix + n + ".title"); n++) {
-            chapters.add(new Chapter(Component.translatable(prefix + n + ".title"), Component.translatable(prefix + n)));
-        }
-        if (!chapters.isEmpty()) entries.add(new Entry(ResourceLocation.fromNamespaceAndPath("exile_core", name),
-                topic, chapters.getFirst().title(), "Exilecraft", null, List.copyOf(chapters)));
+        if (Language.getInstance().has(prefix + "1.title")) entries.add(new Entry(
+                ResourceLocation.fromNamespaceAndPath("exile_core", name), topic,
+                Component.translatable(prefix + "1.title"), "Exilecraft", b -> {
+                    for (int n = 1; Language.getInstance().has(prefix + n + ".title"); n++) {
+                        b.begin(prefix + n, prefix + n + ".title");
+                        b.add(prefix + n);
+                    }
+                }));
     }
 
-    // Closing the native overlay can press Activate. Reread its lessons without changing the player's tier.
     private void worldTiers() {
-        var chapters = List.of("introduction", "world_tiers", "tier_name", "tier_difficulty", "detailed_info", "activate")
-                .stream().map(step -> "tutorial.apotheosis.world_tier." + step)
-                .map(key -> new Chapter(Component.translatable(key + ".title"), Component.translatable(key + ".desc"))).toList();
         entries.add(new Entry(ResourceLocation.parse("apotheosis:world_tiers"), Topic.ADVENTURE,
-                tr("guides.world_tiers"), "Apotheosis", null, chapters));
+                tr("guides.world_tiers"), "Apotheosis", b -> {
+                    for (String step : List.of("introduction", "world_tiers", "tier_name", "tier_difficulty", "detailed_info", "activate")) {
+                        String key = "tutorial.apotheosis.world_tier." + step;
+                        b.begin(step, key + ".title");
+                        b.add(key + ".desc");
+                    }
+                }));
+    }
+
+    private void item(String id) {
+        ResourceLocation key = ResourceLocation.parse(id);
+        item(id, b -> GuideFiles.read(b, key.getNamespace(), key.getPath()));
     }
 
     private void item(String id, Open read) {
@@ -129,6 +132,6 @@ final class GuideIndex {
         if (entries.stream().anyMatch(book -> book.id().equals(id))) return;
         String mod = ModList.get().getModContainerById(id.getNamespace())
                 .map(m -> m.getModInfo().getDisplayName()).orElse(id.getNamespace());
-        entries.add(new Entry(id, Topic.of(id), title, mod, read, List.of()));
+        entries.add(new Entry(id, Topic.of(id), title, mod, read));
     }
 }

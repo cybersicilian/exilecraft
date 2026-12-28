@@ -261,7 +261,7 @@ final class FishGallery {
     }
 
     /** Tide's weather ids (clear, rain, storm) or moon phase numbers (0 full to 7), as words: "Full moon, New moon". */
-    private static String named(String csv, String prefix) {
+    static String named(String csv, String prefix) {
         if (csv.isEmpty()) return "";
         List<String> words = new ArrayList<>();
         for (String id : csv.split(",")) words.add(tr(prefix + id).getString());
