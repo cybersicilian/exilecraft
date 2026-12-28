@@ -265,6 +265,7 @@
     "elytra.LocalPlayerBackFlightMixin",
     "SprintGateMixin",
     "perf.CompactAtlasMixin",
+    "perf.GuideLayerMixin",
     "perf.DhConfigSaveMixin",
     "perf.CompactDistanceMixin",
     "perf.CompactGeometryMixin",

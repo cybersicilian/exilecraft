@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 22:31 MST, by codex-mcp-client: Shared .8 frame loops for both profiles under #3709. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 22:39 MST, by codex-mcp-client: Nightly .8 guide aliases and lazy Frontier overlays in both profiles (#3709). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -66,7 +66,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-27 · [Creation balance](docs/characters.md#boons-and-flaws) · [#3749](https://github.com/cybersicilian/exilecraft/issues/3749)** · Five boons and six flaws adjusted, one point each. Adami rolls spend their free point first. 82 tests passed, 1,763 species/class samples accepted, catalog and standalone javac passed. Awaiting paired playtest.
 
-**2026-12-27 · Nightly .8 [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · [Both profiles](docs/memory-budget.md) share archive, model, animation, registry, tint and Punchy savings. [Cold geometry](docs/mesh-memory.md) saved ~70 MiB unopened. [Frame loops](docs/memory-budget.md#shared-frame-loops) reuse AmbientSounds directions, CelesTech sky keys and EntityCulling rule order. Standard keeps full textures. Compact halves offline particle atlas area. Java 21 offline only. Next requested build needs exile-earlywindow and exile-core. Compare both to .7 alive, including first use, reloads, smoke, Ichor and NeoVitae residency.
+**2026-12-27 · Nightly .8 [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · [Both profiles](docs/memory-budget.md) share archive, model, animation, registry, tint and Punchy savings. [Cold geometry](docs/mesh-memory.md) saved ~70 MiB unopened. [Frame loops](docs/memory-budget.md#shared-frame-loops) reuse AmbientSounds directions, CelesTech sky keys and EntityCulling rule order. Standard keeps full textures. Compact halves offline particle atlas area. [Guide layers and lazy damage overlays](docs/memory-budget.md#guide-layers-and-damage-overlays-in-8) passed offline. Next build needs exile-earlywindow, exile-core and exile-frontier. Compare to .7 including first use, F3+T, pack overrides, shaders, smoke, Ichor and NeoVitae residency.
 
 **2026-12-27 · Appearance [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · 16 look-kit tests pass. Offline bytes fell 882 → 50 per validation and 316 → 52 per shape lookup. See tools/perf/CheckAppearanceValidation.java and CheckLookAround.java. Verify creation and clothes in both clients.
 
@@ -369,11 +369,11 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-27 22:39 MST** · codex-mcp-client · `h-72a569` — Nightly .8 guide aliases and lazy Frontier overlays in both profiles (#3709). **Next:** Test F3+T, pack overrides and shaders with rebuilt Core and Frontier.
 - **2026-12-27 22:31 MST** · codex-mcp-client · `h-b14f0c` — Shared .8 frame loops for both profiles under #3709. **Next:** Compare alive-player frame times on both profiles.
 - **2026-12-27 22:29 MST** · codex-mcp-client · `h-8ceec4` — Both .8 profiles pack unused meshes and defer unmapped Punchy geo reads (#3709). **Next:** h-a94831 can use all three controls.
 - **2026-12-27 22:26 MST** · codex-mcp-client · `h-9228df` — Balanced five creation boons and six flaws. **Next:** Verify against the next authorized paired build, including the Gnawling Ratcatcher infection timer and timing of cooldowns (#3749). **Issues:** opened #3749.
 - **2026-12-27 22:19 MST** · codex-mcp-client · `h-36c793` — Verified two .7 Compact connections (#3709). **Next:** Measure safe, focused play.
-- **2026-12-27 22:12 MST** · codex-mcp-client · `h-14a34c` — Nightly .8 #3709. **Next:** In the next requested combined build verify GeckoLib hooks, reload twice, inspect particles and Ichor, compare both profiles to .7 and run the 8 GB Windows checks under #3709.
 <!-- /composite:deltas -->
 
 Earlier 27 December entries are in [the dated archive](docs/handoff/deltas-2026-12-27.md). Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.

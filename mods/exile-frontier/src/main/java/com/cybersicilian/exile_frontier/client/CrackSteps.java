@@ -1,10 +1,8 @@
 package com.cybersicilian.exile_frontier.client;
 
-import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.cybersicilian.exile_frontier.boss.parts.Cracks;
 import com.mojang.blaze3d.platform.NativeImage;
 import java.io.IOException;
-import java.io.InputStream;
 import java.util.HashMap;
 import java.util.IdentityHashMap;
 import java.util.List;
@@ -14,6 +12,7 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.resources.ResourceProvider;
 import net.minecraft.util.Mth;
 import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.cache.object.BakedGeoModel;
@@ -22,7 +21,7 @@ import software.bernie.geckolib.cache.object.GeoBone;
 /**
  * A model's damage drawn without {@link BossCracks}' own shader: under an Iris shader pack, which replaces core shaders
  * and does not test a texel's alpha against its vertex alpha (#2098: the Keeper was all cracks by phase 2 under Exile
- * Lantern), so the damage map is cut on the CPU into {@link #LEVELS} plain cutout sheets, one per step of damage, and
+ * Lantern), so the damage map is cut on demand into up to {@link #LEVELS} cutout sheets, one per step of damage, and
  * each bone draws through the sheet its own damage has reached. Any pack's ordinary alpha cut draws those right, with
  * no rule of its own. The steps lose the growing edge's glint and the molten glow, which only the shader draws.
  */
@@ -31,8 +30,8 @@ final class CrackSteps {
 
     /** Steps of damage: each one an eighth of the way to cracked through. */
     static final int LEVELS = 8;
-    /** Each damage map's sheets, index k showing what damage k / LEVELS shows; empty when the map could not be read. */
-    private static final Map<ResourceLocation, ResourceLocation[]> SHEETS = new HashMap<>();
+    private static final org.slf4j.Logger LOGGER = com.mojang.logging.LogUtils.getLogger();
+    private static final Map<ResourceLocation, Levels> SHEETS = new HashMap<>();
 
     /** The step damage {@code level} (0..1) draws as: the nearest, 0 none. */
     static int step(float level) {
@@ -56,54 +55,68 @@ final class CrackSteps {
         }
     }
 
-    /** The cutout type for step {@code k} (1..LEVELS) of {@code map}, or null when the map cannot be read. */
+    /** One owned texture per requested level. Never replace a pack asset or release another owner's registration. */
+    private record Sheet(ResourceLocation id, DynamicTexture texture) {}
+    private static final class Levels {
+        final Sheet[] sheets = new Sheet[LEVELS + 1];
+        boolean unreadable;
+    }
+
     static @Nullable RenderType type(ResourceLocation map, int k) {
-        ResourceLocation[] sheets = SHEETS.computeIfAbsent(map, CrackSteps::cut);
-        return sheets.length == 0 ? null : RenderType.entityCutoutNoCull(sheets[k]);
+        Minecraft mc = Minecraft.getInstance();
+        ResourceLocation at = sheet(map, k, mc.getResourceManager(), mc.getTextureManager());
+        return at == null ? null : RenderType.entityCutoutNoCull(at);
     }
 
-    /**
-     * Cuts {@code map} into its steps: a texel is solid in step k once k / LEVELS of damage shows it (its alpha at
-     * least {@code 255 x (1 - k / LEVELS)}, as the shader tests), clear otherwise; its colour as the map paints it.
-     */
-    private static ResourceLocation[] cut(ResourceLocation map) {
-        NativeImage source;
-        try (InputStream in = Minecraft.getInstance().getResourceManager().open(map)) {
-            source = NativeImage.read(in);
-        } catch (IOException e) {
-            ExileFrontier.LOG.warn("Could not read the damage map {}: {}", map, e.getMessage());
-            return new ResourceLocation[0];
-        }
-        TextureManager textures = Minecraft.getInstance().getTextureManager();
-        ResourceLocation[] sheets = new ResourceLocation[LEVELS + 1];
+    /** Decode only on first use of a step. The private RGBA decode becomes the sheet, so
+     * even a one-step boss needs neither a retained source image nor seven unused textures. */
+    static @Nullable ResourceLocation sheet(ResourceLocation map, int k, ResourceProvider resources, TextureManager textures) {
+        Levels levels = SHEETS.computeIfAbsent(map, ignored -> new Levels());
+        Sheet cached = levels.sheets[k];
+        if (cached != null) return textures.getTexture(cached.id, null) == cached.texture ? cached.id : null;
+        if (levels.unreadable) return null;
+
+        var id = ResourceLocation.fromNamespaceAndPath("exile_frontier",
+                "dynamic/cracks/" + map.getNamespace() + "/" + map.getPath() + "/" + k);
+        if (textures.getTexture(id, null) != null) return null;
+        NativeImage image;
         try {
-            for (int k = 1; k <= LEVELS; k++) {
-                int threshold = Math.round(255.0F * (1.0F - (float) k / LEVELS));
-                NativeImage sheet = new NativeImage(source.getWidth(), source.getHeight(), true);
-                for (int y = 0; y < source.getHeight(); y++) {
-                    for (int x = 0; x < source.getWidth(); x++) {
-                        int pixel = source.getPixelRGBA(x, y); // ABGR: the alpha is the top byte either way
-                        int alpha = pixel >>> 24;
-                        boolean shows = alpha > 0 && alpha >= threshold;
-                        sheet.setPixelRGBA(x, y, shows ? pixel | 0xFF000000 : 0);
-                    }
-                }
-                int step = k;
-                ResourceLocation at = map.withPath(p -> p.replace(".png", "_step" + step + ".png"));
-                textures.register(at, new DynamicTexture(sheet));
-                sheets[k] = at;
-            }
-        } finally {
-            source.close();
+            // NativeImage.read owns and closes the supplied stream.
+            image = NativeImage.read(resources.open(map));
+        } catch (IOException | RuntimeException failure) {
+            levels.unreadable = true;
+            LOGGER.warn("Could not read the damage map {}: {}", map, failure.getMessage());
+            return null;
         }
-        return sheets;
+        DynamicTexture texture = null;
+        try {
+            int threshold = Math.round(255.0F * (1.0F - (float) k / LEVELS));
+            for (int y = 0; y < image.getHeight(); y++) {
+                for (int x = 0; x < image.getWidth(); x++) {
+                    int pixel = image.getPixelRGBA(x, y);
+                    int alpha = pixel >>> 24;
+                    image.setPixelRGBA(x, y, alpha > 0 && alpha >= threshold ? pixel | 0xFF000000 : 0);
+                }
+            }
+            texture = new DynamicTexture(image);
+            textures.register(id, texture);
+            levels.sheets[k] = new Sheet(id, texture);
+            return id;
+        } finally {
+            if (texture == null) image.close();
+            else if (levels.sheets[k] == null) texture.close();
+        }
     }
 
-    /** Lets go of every sheet, on a resource reload, so a map re-baked while the game runs is cut afresh. */
     static void clear() {
-        TextureManager textures = Minecraft.getInstance().getTextureManager();
-        for (ResourceLocation[] sheets : SHEETS.values()) {
-            for (int k = 1; k < sheets.length; k++) textures.release(sheets[k]);
+        clear(Minecraft.getInstance().getTextureManager());
+    }
+
+    static void clear(TextureManager textures) {
+        for (Levels levels : SHEETS.values()) {
+            for (Sheet sheet : levels.sheets) {
+                if (sheet != null && textures.getTexture(sheet.id, null) == sheet.texture) textures.release(sheet.id);
+            }
         }
         SHEETS.clear();
     }

@@ -134,9 +134,40 @@ A separate inventory of the .7 Standard 445 top-level JARs found 1,496 byte-iden
 among 29,329 distinct PNG paths outside block/ and item/ with no metadata sidecar. Counting
 width × height × 4 per extra copy gives 59.55 MiB if all are decoded together. NeoVitae's
 parallax backgrounds account for 21 MiB across three groups of eight 512 × 512 images.
-Under [#3709](https://github.com/cybersicilian/exilecraft/issues/3709), measure which are
-simultaneously resident before considering sharing at the renderer. Preserve per-path overrides
-and test F3+T with one changed layer. No runtime texture sharing is enabled.
+
+### Guide layers and damage overlays in .8
+
+Both profiles redirect just the two Modonomicon 1.123.1 background reads in
+`BookCategoryNodeScreen.renderBackgroundParallaxLayer`. NeoVitae 1.1.54's seven guide chapters
+reference 21 of the 24 files above. Their three groups of seven byte-identical PNGs need three
+distinct texture IDs across all chapters. This avoids up to 18 MiB of base pixels on a cold tour of
+the guide. Already loaded textures stay under Minecraft's control. No atlas changes are involved.
+
+Each reload invalidates the old redirects before preparing a new immutable map. Only bundled
+`mod/neovitae` files without metadata and at most 256 KiB qualify. The first eligible layer is
+compared byte for byte to its peers. Overrides, metadata-only packs, filtered paths, failed reads
+and changed bytes keep their own names. A failed barrier leaves redirects off, and an older
+reload cannot overwrite a newer selection.
+
+Frontier's fallback for shader packs or an unavailable boss shader generates a cutout when a bone
+first needs that damage level. The private RGBA decode becomes the new sheet. At 1024 × 1024
+the first level costs 4 MiB of pixels instead of 32 MiB for eight. All eight can still accumulate
+until the next reload. Each first use decodes the source again. Check frame times during damage
+transitions. Only owned registrations are released. The native shader path is unchanged.
+
+Run `~/.local/bin/agent-check -- bash tools/perf/check-texture-reloads.sh "$GAME"` with the Java
+setup below. This offline test weaves the real guide class, alternates pack selection through
+Minecraft's reload manager 20 times per profile, and checks failed and overlapping reloads.
+It compares 94 maps × eight levels pixel for pixel, checks 20 custom overlay replacements
+and verifies sparse cleanup. Filtered and missing-file warnings are intentional. The test
+substitutes the GPU upload and missing-texture singleton. These figures are pixel counts,
+not measured process savings.
+
+For [#3709](https://github.com/cybersicilian/exilecraft/issues/3709), build Core and Frontier
+together. In each profile tour all categories, override `alchemy_array_base.png` and only the
+metadata of `altar_base.png`, then reload and remove the pack. Check each chapter independently.
+Repeat F3+T with a damaged boss, replace its `_cracks.png`, toggle shaders and confirm the
+original art returns on pack removal. Check first-use stalls and graphics residency.
 
 ### Repeating the .8 checks
 
