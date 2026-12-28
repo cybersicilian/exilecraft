@@ -12,7 +12,7 @@
   "parent": "exile_frontier:foundry_keeper/root",
   "display": {
     "icon": {
-      "id": "create:mechanical_saw"
+      "id": "create:millstone"
     },
     "title": {
       "translate": "exile_frontier.adv.foundry_keeper.frame_stoneworks_yard"

@@ -8,7 +8,7 @@
   "parent": "exile_frontier:ender_dragon/route_star",
   "display": {
     "icon": {
-      "id": "schematicenergistics:cannon_interface"
+      "id": "schematicenergistics:display_base"
     },
     "title": {
       "translate": "exile_frontier.adv.ender_dragon.route_printer"

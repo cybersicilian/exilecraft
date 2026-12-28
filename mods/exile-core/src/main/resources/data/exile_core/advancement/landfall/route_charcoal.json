@@ -2,7 +2,7 @@
   "parent": "exile_core:landfall/route_home",
   "display": {
     "icon": {
-      "id": "minecraft:charcoal"
+      "id": "exile_core:charcoal_pile"
     },
     "title": {
       "translate": "exile_core.adv.landfall.route_charcoal"

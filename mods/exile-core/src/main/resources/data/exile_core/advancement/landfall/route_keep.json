@@ -2,7 +2,7 @@
   "parent": "exile_core:landfall/route_night",
   "display": {
     "icon": {
-      "id": "exile_core:basket"
+      "id": "exile_core:stockpile_stake"
     },
     "title": {
       "translate": "exile_core.adv.landfall.route_keep"

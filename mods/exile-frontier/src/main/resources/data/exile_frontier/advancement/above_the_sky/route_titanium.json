@@ -8,7 +8,7 @@
   "parent": "exile_frontier:above_the_sky/route_shulker",
   "display": {
     "icon": {
-      "id": "rocketnautics:titanium_alloy"
+      "id": "rocketnautics:titanium_alloy_sheet"
     },
     "title": {
       "translate": "exile_frontier.adv.above_the_sky.route_titanium"

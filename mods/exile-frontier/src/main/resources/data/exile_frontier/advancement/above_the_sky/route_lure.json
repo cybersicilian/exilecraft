@@ -2,7 +2,7 @@
   "parent": "exile_frontier:above_the_sky/route_moon_home",
   "display": {
     "icon": {
-      "id": "exile_frontier:air_lure"
+      "id": "exile_frontier:ringed_horn"
     },
     "title": {
       "translate": "exile_frontier.adv.above_the_sky.route_lure"

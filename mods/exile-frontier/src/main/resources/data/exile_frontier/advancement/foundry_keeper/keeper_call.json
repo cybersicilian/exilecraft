@@ -2,7 +2,7 @@
   "parent": "exile_frontier:foundry_keeper/sealed_door",
   "display": {
     "icon": {
-      "id": "exile_frontier:keepers_crucible"
+      "id": "minecraft:written_book"
     },
     "title": {
       "translate": "exile_frontier.adv.foundry_keeper.keeper_call"

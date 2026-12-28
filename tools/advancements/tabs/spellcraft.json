@@ -3,7 +3,7 @@
   "mod": "exile_core",
   "title": "Spellcraft",
   "description": "Ink and forge scrolls, bind spell books from iron to netherite, and make inks up to legendary.",
-  "icon": "irons_spellbooks:scroll",
+  "icon": "irons_spellbooks:arcane_essence",
   "background": "exile_core:textures/gui/advancements/backgrounds/spellcraft.png",
   "opens": [
     {

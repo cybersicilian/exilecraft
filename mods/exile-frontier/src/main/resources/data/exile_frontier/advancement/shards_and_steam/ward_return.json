@@ -12,7 +12,7 @@
   "parent": "exile_frontier:shards_and_steam/ward_patrol",
   "display": {
     "icon": {
-      "id": "irons_spellbooks:frostward_ring"
+      "id": "exile_core:frostspine_bloom"
     },
     "title": {
       "translate": "exile_frontier.adv.shards_and_steam.ward_return"

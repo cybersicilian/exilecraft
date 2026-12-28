@@ -8,7 +8,7 @@
   "parent": "exile_frontier:tolling_ring/root",
   "display": {
     "icon": {
-      "id": "tconstruct:smeltery_controller"
+      "id": "tconstruct:mighty_smelting"
     },
     "title": {
       "translate": "exile_frontier.adv.tolling_ring.route_smeltery"

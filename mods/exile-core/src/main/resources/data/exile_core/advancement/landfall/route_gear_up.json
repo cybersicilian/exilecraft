@@ -8,7 +8,7 @@
   "parent": "exile_core:landfall/route_leather",
   "display": {
     "icon": {
-      "id": "tconstruct:travelers_chestplate"
+      "id": "tconstruct:travelers_boots"
     },
     "title": {
       "translate": "exile_core.adv.landfall.route_gear_up"

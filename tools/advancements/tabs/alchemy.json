@@ -3,7 +3,7 @@
   "mod": "exile_core",
   "title": "Alchemy",
   "description": "Brew draughts in a cauldron over a fire, then flasks, cures, coatings and elixirs, measured out at the alchemy bench.",
-  "icon": "exile_core:draught",
+  "icon": "exile_core:mortar_and_pestle",
   "background": "exile_core:textures/gui/advancements/backgrounds/alchemy.png",
   "opens": [
     {
@@ -66,7 +66,7 @@
       "after": [
         "exile_frontier:first_spark/root"
       ],
-      "icon": "exile_core:flask",
+      "icon": "minecraft:honey_bottle",
       "title": "A brew against harm",
       "description": "Brew a blink draught, a veil draught or a bark flask. Blink steps you clear of a blow, veil hides you, bark takes the edge off hits.",
       "criteria": [

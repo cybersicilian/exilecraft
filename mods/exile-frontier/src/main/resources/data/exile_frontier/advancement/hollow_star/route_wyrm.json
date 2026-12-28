@@ -8,7 +8,7 @@
   "parent": "exile_frontier:hollow_star/route_reach_heat",
   "display": {
     "icon": {
-      "id": "minecraft:magma_block"
+      "id": "exile_frontier:key_of_heat"
     },
     "title": {
       "translate": "exile_frontier.adv.hollow_star.route_wyrm"

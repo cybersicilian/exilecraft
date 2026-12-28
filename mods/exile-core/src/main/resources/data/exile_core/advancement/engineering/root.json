@@ -7,7 +7,7 @@
   ],
   "display": {
     "icon": {
-      "id": "create:wrench"
+      "id": "create:cogwheel"
     },
     "title": {
       "translate": "exile_core.adv.engineering.root"

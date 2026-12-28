@@ -8,7 +8,7 @@
   "parent": "exile_frontier:warden/route_aether",
   "display": {
     "icon": {
-      "id": "aether:icestone"
+      "id": "minecraft:ice"
     },
     "title": {
       "translate": "exile_frontier.adv.warden.route_cold"

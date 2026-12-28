@@ -2,7 +2,7 @@
   "parent": "exile_frontier:first_spark/root",
   "display": {
     "icon": {
-      "id": "minecraft:mossy_cobblestone"
+      "id": "minecraft:tripwire_hook"
     },
     "title": {
       "translate": "exile_frontier.adv.first_spark.jungle_temple"

@@ -2,7 +2,7 @@
   "parent": "exile_frontier:wither/root",
   "display": {
     "icon": {
-      "id": "minecraft:nether_bricks"
+      "id": "exile_frontier:tithe_dais"
     },
     "title": {
       "translate": "exile_frontier.adv.wither.route_court"

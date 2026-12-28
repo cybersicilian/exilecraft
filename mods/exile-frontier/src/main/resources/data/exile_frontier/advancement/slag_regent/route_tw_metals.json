@@ -8,7 +8,7 @@
   "parent": "exile_frontier:slag_regent/route_twilight",
   "display": {
     "icon": {
-      "id": "twilightforest:ironwood_ingot"
+      "id": "twilightforest:steeleaf_ingot"
     },
     "title": {
       "translate": "exile_frontier.adv.slag_regent.route_tw_metals"

@@ -7,7 +7,7 @@
   ],
   "display": {
     "icon": {
-      "id": "complicated_bees:princess"
+      "id": "minecraft:honeycomb"
     },
     "title": {
       "translate": "exile_core.adv.apiary.root"

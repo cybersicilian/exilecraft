@@ -2,7 +2,7 @@
   "parent": "exile_frontier:above_the_sky/route_outer",
   "display": {
     "icon": {
-      "id": "minecraft:ender_chest"
+      "id": "minecraft:ender_eye"
     },
     "title": {
       "translate": "exile_frontier.adv.above_the_sky.route_ender_chest"

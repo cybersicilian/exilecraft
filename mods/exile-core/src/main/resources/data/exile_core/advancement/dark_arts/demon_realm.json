@@ -8,7 +8,7 @@
   "parent": "exile_core:dark_arts/blood_altar",
   "display": {
     "icon": {
-      "id": "neovitae:bloodstone"
+      "id": "neovitae:prismatic_demonite"
     },
     "title": {
       "translate": "exile_core.adv.dark_arts.demon_realm"

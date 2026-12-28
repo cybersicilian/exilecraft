@@ -2,7 +2,7 @@
   "parent": "exile_frontier:wither/route_skulls",
   "display": {
     "icon": {
-      "id": "minecraft:wither_skeleton_skull"
+      "id": "minecraft:nether_star"
     },
     "title": {
       "translate": "exile_frontier.adv.wither.route_wither"

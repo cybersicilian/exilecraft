@@ -8,7 +8,7 @@
   "parent": "exile_frontier:ender_dragon/route_star",
   "display": {
     "icon": {
-      "id": "exile_core:heartblood_altar"
+      "id": "exile_core:star_chart"
     },
     "title": {
       "translate": "exile_frontier.adv.ender_dragon.route_beacon"

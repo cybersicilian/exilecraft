@@ -2,7 +2,7 @@
   "parent": "exile_frontier:wither/root",
   "display": {
     "icon": {
-      "id": "minecraft:iron_bars"
+      "id": "minecraft:iron_door"
     },
     "title": {
       "translate": "exile_frontier.adv.wither.route_castle"

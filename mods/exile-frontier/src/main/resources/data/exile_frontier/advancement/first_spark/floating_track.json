@@ -8,7 +8,7 @@
   "parent": "exile_frontier:first_spark/swarf_yard",
   "display": {
     "icon": {
-      "id": "alexscaves:magnetic_activator"
+      "id": "alexscaves:magnetic_levitation_rail"
     },
     "title": {
       "translate": "exile_frontier.adv.first_spark.floating_track"

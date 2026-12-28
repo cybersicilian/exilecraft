@@ -2,7 +2,7 @@
   "parent": "exile_frontier:hollow_star/route_lodestar",
   "display": {
     "icon": {
-      "id": "minecraft:lodestone"
+      "id": "minecraft:compass"
     },
     "title": {
       "translate": "exile_frontier.adv.hollow_star.route_cannon"

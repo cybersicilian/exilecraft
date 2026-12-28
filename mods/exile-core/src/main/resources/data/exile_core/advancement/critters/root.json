@@ -7,7 +7,7 @@
   ],
   "display": {
     "icon": {
-      "id": "butterflies:butterfly_net"
+      "id": "exile_core:netted_critter"
     },
     "title": {
       "translate": "exile_core.adv.critters.root"

@@ -8,7 +8,7 @@
   "parent": "exile_frontier:shards_and_steam/root",
   "display": {
     "icon": {
-      "id": "alexscaves:cave_map"
+      "id": "alexscaves:cave_tablet"
     },
     "title": {
       "translate": "exile_frontier.adv.shards_and_steam.route_cave_map"

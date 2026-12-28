@@ -2,7 +2,7 @@
   "parent": "exile_frontier:foundry_keeper/route_foundry",
   "display": {
     "icon": {
-      "id": "exile_frontier:chiseled_foundry_stone"
+      "id": "exile_frontier:descent_gate"
     },
     "title": {
       "translate": "exile_frontier.adv.foundry_keeper.route_stair"

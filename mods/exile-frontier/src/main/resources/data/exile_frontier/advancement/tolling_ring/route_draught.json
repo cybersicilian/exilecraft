@@ -8,7 +8,7 @@
   "parent": "exile_frontier:tolling_ring/route_pack_goods",
   "display": {
     "icon": {
-      "id": "exile_core:draught"
+      "id": "exile_core:flask"
     },
     "title": {
       "translate": "exile_frontier.adv.tolling_ring.route_draught"

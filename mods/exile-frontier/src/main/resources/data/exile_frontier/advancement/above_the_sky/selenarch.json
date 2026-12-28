@@ -2,7 +2,7 @@
   "parent": "exile_frontier:above_the_sky/air_lure",
   "display": {
     "icon": {
-      "id": "exile_frontier:lodestar"
+      "id": "exile_frontier:starwatch_chart_fall"
     },
     "title": {
       "translate": "exile_frontier.adv.above_the_sky.selenarch"

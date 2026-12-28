@@ -8,7 +8,7 @@
   "parent": "exile_frontier:slag_regent/route_utherium",
   "display": {
     "icon": {
-      "id": "undergarden:forgotten_ingot"
+      "id": "undergarden:forgotten_block"
     },
     "title": {
       "translate": "exile_frontier.adv.slag_regent.route_catacombs"

@@ -12,7 +12,7 @@
   "parent": "exile_frontier:tolling_ring/ring_roadside",
   "display": {
     "icon": {
-      "id": "exile_commons:garnet_bead"
+      "id": "exile_commons:forged_paper"
     },
     "title": {
       "translate": "exile_frontier.adv.tolling_ring.ring_supplier"

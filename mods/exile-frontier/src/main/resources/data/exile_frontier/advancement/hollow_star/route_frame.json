@@ -8,7 +8,7 @@
   "parent": "exile_frontier:hollow_star/route_cannon",
   "display": {
     "icon": {
-      "id": "exile_frontier:cannon_frame"
+      "id": "minecraft:iron_bars"
     },
     "title": {
       "translate": "exile_frontier.adv.hollow_star.route_frame"

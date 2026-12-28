@@ -8,7 +8,7 @@
   "parent": "exile_frontier:warden/route_echo",
   "display": {
     "icon": {
-      "id": "apothic_enchanting:echoing_deepshelf"
+      "id": "apothic_enchanting:warden_tendril"
     },
     "title": {
       "translate": "exile_frontier.adv.warden.route_shelf"

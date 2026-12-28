@@ -1,7 +1,7 @@
 {
   "display": {
     "icon": {
-      "id": "minecraft:raw_copper"
+      "id": "minecraft:coal_ore"
     },
     "title": {
       "translate": "exile_core.adv.mining.root"

@@ -8,7 +8,7 @@
   "parent": "exile_frontier:warden/route_gravitite",
   "display": {
     "icon": {
-      "id": "aether:sentry_stone"
+      "id": "aether:victory_medal"
     },
     "title": {
       "translate": "exile_frontier.adv.warden.route_slider"

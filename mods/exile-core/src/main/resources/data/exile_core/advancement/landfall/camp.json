@@ -2,7 +2,7 @@
   "parent": "exile_core:landfall/awake",
   "display": {
     "icon": {
-      "id": "minecraft:campfire"
+      "id": "minecraft:bundle"
     },
     "title": {
       "translate": "exile_core.adv.landfall.camp"

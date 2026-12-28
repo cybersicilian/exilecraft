@@ -12,7 +12,7 @@
   "parent": "exile_frontier:foundry_keeper/root",
   "display": {
     "icon": {
-      "id": "ars_nouveau:enchanting_apparatus"
+      "id": "ars_nouveau:arcane_core"
     },
     "title": {
       "translate": "exile_frontier.adv.foundry_keeper.route_apparatus"

@@ -2,7 +2,7 @@
   "parent": "exile_core:landfall/route_charcoal",
   "display": {
     "icon": {
-      "id": "minecraft:clay_ball"
+      "id": "exile_core:kiln_hatch"
     },
     "title": {
       "translate": "exile_core.adv.landfall.route_clay"

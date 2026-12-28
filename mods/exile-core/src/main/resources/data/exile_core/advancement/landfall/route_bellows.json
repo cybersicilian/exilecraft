@@ -2,7 +2,7 @@
   "parent": "exile_core:landfall/route_clay",
   "display": {
     "icon": {
-      "id": "exile_core:bellows"
+      "id": "minecraft:fire_charge"
     },
     "title": {
       "translate": "exile_core.adv.landfall.route_bellows"

@@ -2,7 +2,7 @@
   "parent": "exile_frontier:hollow_star/root",
   "display": {
     "icon": {
-      "id": "minecraft:magma_block"
+      "id": "minecraft:shroomlight"
     },
     "title": {
       "translate": "exile_frontier.adv.hollow_star.reach_glassmelt"

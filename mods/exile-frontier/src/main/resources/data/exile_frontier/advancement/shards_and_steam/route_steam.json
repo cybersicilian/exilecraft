@@ -8,7 +8,7 @@
   "parent": "exile_frontier:shards_and_steam/route_boiler",
   "display": {
     "icon": {
-      "id": "create:fluid_tank"
+      "id": "create:flywheel"
     },
     "title": {
       "translate": "exile_frontier.adv.shards_and_steam.route_steam"

@@ -8,7 +8,7 @@
   "parent": "exile_frontier:above_the_sky/orbit",
   "display": {
     "icon": {
-      "id": "rocketnautics:lunar_regolith"
+      "id": "minecraft:end_stone"
     },
     "title": {
       "translate": "exile_frontier.adv.above_the_sky.moon"

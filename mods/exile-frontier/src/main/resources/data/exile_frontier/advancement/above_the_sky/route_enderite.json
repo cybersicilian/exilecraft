@@ -12,7 +12,7 @@
   "parent": "exile_frontier:above_the_sky/route_shulker",
   "display": {
     "icon": {
-      "id": "exile_wilderness:enderite_ingot"
+      "id": "exile_wilderness:enderite_block"
     },
     "title": {
       "translate": "exile_frontier.adv.above_the_sky.route_enderite"

@@ -8,7 +8,7 @@
   "parent": "exile_frontier:warden/route_zanite",
   "display": {
     "icon": {
-      "id": "aether:enchanted_gravitite"
+      "id": "aether:gravitite_ore"
     },
     "title": {
       "translate": "exile_frontier.adv.warden.route_gravitite"

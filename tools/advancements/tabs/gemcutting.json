@@ -3,7 +3,7 @@
   "mod": "exile_core",
   "title": "Gemcutting",
   "description": "Rough stones found in the rock, cut into gems, and set into tools, guns and jewels.",
-  "icon": "exile_core:geode_nodule",
+  "icon": "exile_core:jewel_band_mould",
   "background": "exile_core:textures/gui/advancements/backgrounds/gemcutting.png",
   "opens": [
     {

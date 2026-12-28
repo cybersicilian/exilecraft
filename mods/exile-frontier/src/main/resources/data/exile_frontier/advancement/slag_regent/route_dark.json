@@ -12,7 +12,7 @@
   "parent": "exile_frontier:slag_regent/route_nether",
   "display": {
     "icon": {
-      "id": "goety:dark_wand"
+      "id": "goety:soul_jar_regular"
     },
     "title": {
       "translate": "exile_frontier.adv.slag_regent.route_dark"

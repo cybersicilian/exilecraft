@@ -12,7 +12,7 @@
   "parent": "exile_frontier:wither/root",
   "display": {
     "icon": {
-      "id": "irons_spellbooks:legendary_ink"
+      "id": "irons_spellbooks:scroll"
     },
     "title": {
       "translate": "exile_frontier.adv.wither.route_ink"

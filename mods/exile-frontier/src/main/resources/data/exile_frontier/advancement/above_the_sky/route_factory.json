@@ -8,7 +8,7 @@
   "parent": "exile_frontier:above_the_sky/route_moon_home",
   "display": {
     "icon": {
-      "id": "exile_core:factory_controller"
+      "id": "exile_core:factory_wall"
     },
     "title": {
       "translate": "exile_frontier.adv.above_the_sky.route_factory"

@@ -2,7 +2,7 @@
   "parent": "exile_frontier:above_the_sky/route_breath",
   "display": {
     "icon": {
-      "id": "minecraft:shulker_shell"
+      "id": "minecraft:chorus_fruit"
     },
     "title": {
       "translate": "exile_frontier.adv.above_the_sky.route_outer"

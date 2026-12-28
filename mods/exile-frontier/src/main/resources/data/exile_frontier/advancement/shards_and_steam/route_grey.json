@@ -8,7 +8,7 @@
   "parent": "exile_frontier:shards_and_steam/route_bellbronze",
   "display": {
     "icon": {
-      "id": "chemlib:lead_ingot"
+      "id": "chemlib:silver_metal_block"
     },
     "title": {
       "translate": "exile_frontier.adv.shards_and_steam.route_grey"

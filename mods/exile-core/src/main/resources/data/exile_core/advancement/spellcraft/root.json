@@ -7,7 +7,7 @@
   ],
   "display": {
     "icon": {
-      "id": "irons_spellbooks:scroll"
+      "id": "irons_spellbooks:arcane_essence"
     },
     "title": {
       "translate": "exile_core.adv.spellcraft.root"

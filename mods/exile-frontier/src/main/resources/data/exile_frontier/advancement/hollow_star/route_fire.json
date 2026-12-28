@@ -8,7 +8,7 @@
   "parent": "exile_frontier:hollow_star/route_prismium",
   "display": {
     "icon": {
-      "id": "minecraft:end_rod"
+      "id": "minecraft:firework_rocket"
     },
     "title": {
       "translate": "exile_frontier.adv.hollow_star.route_fire"

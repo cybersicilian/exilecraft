@@ -2,7 +2,7 @@
   "parent": "exile_frontier:foundry_keeper/route_superheat_press",
   "display": {
     "icon": {
-      "id": "exile_frontier:foundry_bricks"
+      "id": "exile_frontier:foundry_pillar"
     },
     "title": {
       "translate": "exile_frontier.adv.foundry_keeper.route_foundry"

@@ -8,7 +8,7 @@
   "parent": "exile_frontier:first_spark/route_wires",
   "display": {
     "icon": {
-      "id": "exile_core:conduit_facade"
+      "id": "exile_core:conduit_binder"
     },
     "title": {
       "translate": "exile_frontier.adv.first_spark.route_facade"

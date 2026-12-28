@@ -2,7 +2,7 @@
   "parent": "exile_frontier:slag_regent/root",
   "display": {
     "icon": {
-      "id": "exile_frontier:scorchsteel_ingot"
+      "id": "exile_frontier:scorchsteel_block"
     },
     "title": {
       "translate": "exile_frontier.adv.slag_regent.route_scorch"

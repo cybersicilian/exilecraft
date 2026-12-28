@@ -4,7 +4,7 @@
   "act": 1,
   "title": "The Tolling Ring",
   "description": "Smelt iron, set up the first machines, take to the road and trade in town. It ends when you call down the Tolling Ring with a Cracked Tuning Fork and kill it.",
-  "icon": "exile_frontier:bell_shard",
+  "icon": "exile_frontier:cracked_seal",
   "background": "exile_core:textures/gui/advancements/backgrounds/tolling_ring.png",
   "signature": {
     "node": "brass",
@@ -1240,7 +1240,7 @@
       ],
       "required": false,
       "frame": "challenge",
-      "icon": "create:mechanical_drill",
+      "icon": "create:gantry_shaft",
       "title": "The Moving Face",
       "description": "Fit three drills to the carriage, brace them with iron bars and mark each end of the run with a signal contact. Reverse the gantry to bring the carriage home.",
       "criteria": [
@@ -1363,7 +1363,7 @@
       ],
       "required": false,
       "frame": "challenge",
-      "icon": "minecraft:rail",
+      "icon": "minecraft:chest_minecart",
       "title": "Pithead Loading Bay",
       "description": "Lay eight rails at the pithead. Install a Cart Assembler and fit an Item Hatch for loading the cart workshop.",
       "criteria": [
@@ -1830,7 +1830,7 @@
       ],
       "required": false,
       "frame": "challenge",
-      "icon": "exile_commons:garnet_bead",
+      "icon": "exile_commons:forged_paper",
       "title": "The Reeve’s Supplier",
       "description": "Fill an ask on the reeve’s board, trade five times in total and save eight Garnet Beads so you can buy stock for the next order.",
       "criteria": [
@@ -2149,7 +2149,7 @@
       ],
       "required": false,
       "frame": "challenge",
-      "icon": "exile_core:oak_barrel",
+      "icon": "minecraft:campfire",
       "title": "Recovery Station",
       "description": "Set a barrel and a basket in the shelter beside the arena. Place a campfire and light it for the returning party.",
       "criteria": [
@@ -2171,6 +2171,11 @@
           "match": "minecraft:campfire",
           "say": "Place a campfire"
         }
+      ],
+      "recipe_items": [
+        "exile_core:oak_barrel",
+        "exile_core:basket",
+        "minecraft:campfire"
       ]
     },
     "ring_bellkeeper": {
@@ -2181,7 +2186,7 @@
       ],
       "required": false,
       "frame": "challenge",
-      "icon": "exile_frontier:cracked_tuning_fork",
+      "icon": "create:brass_sheet",
       "title": "The Bell Keeper",
       "description": "At night under an open sky, strike the Cracked Tuning Fork yourself. Defeat the Ring with your party and return with a brass sheet to patch up the tower.",
       "criteria": [
@@ -2251,7 +2256,7 @@
       "after": [
         "root"
       ],
-      "icon": "exile_core:blast_furnace",
+      "icon": "exile_core:bellows",
       "title": "Bloomery",
       "description": "Build a shaft above the hearth for iron. Feed the top and pump the bellows at the foot. Assemble the plan and strike the frame with a hammer.",
       "criteria": [
@@ -2290,7 +2295,7 @@
     "route_coke": {
       "pillar": "power",
       "required": true,
-      "icon": "tfmg:coal_coke",
+      "icon": "tfmg:coal_coke_block",
       "title": "Coal coke",
       "frame": "task",
       "description": "Start with a pit kiln. Sneak-use up to four coal beside an unfired clay piece, fire the kiln and take the coke. If you already have cast iron, placing a coke oven also counts.",
@@ -2308,7 +2313,7 @@
     "route_fireclay": {
       "pillar": "power",
       "required": true,
-      "icon": "tfmg:fireclay_ball",
+      "icon": "tfmg:fireproof_brick",
       "title": "Collect four fireclay",
       "frame": "task",
       "description": "Collect four fireclay balls. Look for pale seams in stone from Y −30 to 70. Fire the balls in a kiln to make Fireproof Bricks.",
@@ -2326,9 +2331,12 @@
     "route_bloom": {
       "pillar": "make",
       "required": true,
-      "icon": "exile_core:blast_furnace",
+      "icon": "minecraft:iron_ingot",
       "title": "First iron: a bloom or a blast furnace",
       "frame": "task",
+      "requires": [
+        "exile_core"
+      ],
       "description": "Form a bloomery over a blast furnace hearth, or place the hearth and work the bellows to smelt raw iron with coke. Take an iron ingot for the press.",
       "criteria": [
         {
@@ -2346,7 +2354,7 @@
     "route_press": {
       "pillar": "make",
       "required": true,
-      "icon": "create:mechanical_press",
+      "icon": "create:iron_sheet",
       "title": "Mechanical press",
       "frame": "task",
       "description": "Place a Mechanical Press. Craft it with a shaft above an andesite casing and three iron ingots below. Connect it to a wheel. Use a depot for sheets or a basin for blocks.",
@@ -2365,7 +2373,7 @@
     "route_zinc": {
       "pillar": "make",
       "required": true,
-      "icon": "create:raw_zinc",
+      "icon": "create:zinc_ingot",
       "title": "Mine zinc or eight raw iron",
       "frame": "task",
       "description": "Mine raw zinc alongside iron, or collect eight raw iron. Look for zinc between Y −16 and 64 before you mix brass.",
@@ -2381,7 +2389,7 @@
     "route_pack_goods": {
       "pillar": "make",
       "required": true,
-      "icon": "minecraft:hay_block",
+      "icon": "minecraft:iron_block",
       "title": "Press goods into blocks (cold, wet, hot)",
       "frame": "task",
       "description": "No block of anything is packed by hand. Put nine in a basin under the press: crops and coal cold, powders with water in the basin, ingots and raw ore over a lit blaze burner.",
@@ -2413,7 +2421,7 @@
     "route_smeltery": {
       "pillar": "make",
       "required": true,
-      "icon": "tconstruct:smeltery_controller",
+      "icon": "tconstruct:mighty_smelting",
       "title": "The smeltery",
       "frame": "task",
       "description": "Place a Smeltery Controller. Fire grout made of clay, sand and gravel into seared bricks. Build a melter and heater, then cast the controller from molten copper.",
@@ -2432,7 +2440,7 @@
     "route_cast_iron": {
       "pillar": "make",
       "required": true,
-      "icon": "tfmg:cast_iron_ingot",
+      "icon": "tfmg:cast_iron_block",
       "title": "Cast iron",
       "frame": "task",
       "description": "Pour 90 mB of molten iron from the smeltery onto coal or charcoal on a Casting Table. Stoves and coke ovens need cast iron.",
@@ -2452,7 +2460,7 @@
     "route_iron_tool": {
       "pillar": "make",
       "required": true,
-      "icon": "tconstruct:pickaxe",
+      "icon": "tconstruct:pick_head",
       "title": "Assemble an iron harvesting tool",
       "frame": "task",
       "description": "Cast or forge an iron head. Lay it with a handle and binding on a stump or anvil and strike the joint. A pick or hand axe counts.",
@@ -2471,7 +2479,7 @@
     "route_brass": {
       "pillar": "make",
       "required": true,
-      "icon": "create:brass_ingot",
+      "icon": "create:brass_casing",
       "title": "Brass",
       "frame": "challenge",
       "description": "Place a Blaze Burner under a basin and a Mechanical Mixer above it. Feed the burner coal. Mix two copper ingots and one zinc ingot to get three brass ingots. Mine zinc between Y −16 and 64.",
@@ -2490,7 +2498,7 @@
     "route_wire": {
       "pillar": "make",
       "required": true,
-      "icon": "createaddition:copper_wire",
+      "icon": "createaddition:copper_spool",
       "title": "Copper wire",
       "frame": "task",
       "description": "Place a Rolling Mill and collect four copper wires. Press two copper ingots into sheets and feed them into the powered mill. Each sheet makes two wires.",
@@ -2506,7 +2514,7 @@
     "route_fluids": {
       "pillar": "store",
       "required": true,
-      "icon": "create:mechanical_pump",
+      "icon": "create:fluid_tank",
       "title": "Pipes and tanks",
       "frame": "task",
       "description": "Place a Mechanical Pump and a Fluid Tank. Fit a cogwheel to a fluid pipe to make the pump. Surround a barrel with copper sheets to make the tank.",
@@ -2525,7 +2533,7 @@
     "route_fan": {
       "pillar": "make",
       "required": true,
-      "icon": "create:encased_fan",
+      "icon": "create:propeller",
       "title": "Encased fan: wash and bulk-smelt",
       "frame": "task",
       "description": "Place an Encased Fan. Craft it from a shaft, an andesite casing and a propeller. Blow air through water to wash ore, fire to smoke food or lava to smelt items.",
@@ -2541,7 +2549,7 @@
     "route_road": {
       "pillar": "move",
       "required": true,
-      "icon": "astikorcartsredux:oak_supply_cart",
+      "icon": "astikorcartsredux:wheel",
       "title": "Build a supply cart or a horse crank",
       "frame": "task",
       "description": "Make two wheels by surrounding planks with sticks and build a supply cart, or place a horse crank and leash a horse to it for shaft power.",
@@ -2557,7 +2565,7 @@
     "route_market": {
       "pillar": "settle",
       "required": true,
-      "icon": "exile_commons:garnet_bead",
+      "icon": "exile_commons:shop_counter",
       "title": "Trade in town",
       "frame": "task",
       "description": "Trade with a shopkeeper in town. A trade with a townsperson also counts if you collect a garnet bead. Save beads for your next purchase.",
@@ -2573,7 +2581,7 @@
     "route_delve": {
       "pillar": "explore",
       "required": true,
-      "icon": "minecraft:rail",
+      "icon": "minecraft:minecart",
       "title": "Enter a mine or dungeon, or recover a pottery sherd",
       "frame": "task",
       "description": "Explore the Old Workings or a dungeon. For a quieter route, make a brush from copper, a feather and a stick, then brush suspicious sand or gravel for a pottery sherd.",
@@ -2589,7 +2597,7 @@
     "route_arms": {
       "pillar": "fight",
       "required": true,
-      "icon": "tconstruct:sword",
+      "icon": "tconstruct:broad_blade",
       "title": "Arm yourself: a gun or an iron blade",
       "frame": "task",
       "description": "Fit an iron blade to a melee weapon at the anvil, or assemble a flintlock or musket from a barrel, lock and stock. Put copper over gunpowder for bullets.",
@@ -2608,7 +2616,7 @@
     "route_socket": {
       "pillar": "fight",
       "required": true,
-      "icon": "apotheosis:gem",
+      "icon": "apotheosis:sigil_of_socketing",
       "title": "Set a gem in a socket",
       "frame": "task",
       "description": "Clamp gear with an empty socket in the gunsmith’s vise. Fit a gem to the socket and strike it with a hammer.",
@@ -2627,7 +2635,7 @@
     "route_draught": {
       "pillar": "magic",
       "required": true,
-      "icon": "exile_core:draught",
+      "icon": "exile_core:flask",
       "title": "Brew a draught or make a flask",
       "frame": "task",
       "description": "Fill a fired clay cauldron over a campfire with water. Brew a new draught with herbs, or bottle a brew in a flask to carry several drinks.",
@@ -2643,7 +2651,7 @@
     "route_survey": {
       "pillar": "explore",
       "required": true,
-      "icon": "exile_core:survey_chain",
+      "icon": "exile_core:sketching_kit",
       "title": "Survey the ground",
       "frame": "task",
       "description": "8 iron nuggets round a brass nugget make a Survey Chain; a glass pane, 3 brass ingots and an iron nugget make a Brass Compass. Both measure out land.",
@@ -2675,7 +2683,7 @@
     "route_fork": {
       "pillar": "fight",
       "required": true,
-      "icon": "exile_frontier:cracked_tuning_fork",
+      "icon": "exile_frontier:mended_fork",
       "title": "Make the Cracked Tuning Fork",
       "frame": "task",
       "description": "Make a Ritual Cairn on an inlaid stump. Lay four copper ingots, one brass ingot and an amethyst shard in three wells. Work the side twice to bind the fork.",
@@ -2694,7 +2702,7 @@
     "route_ring": {
       "pillar": "fight",
       "required": true,
-      "icon": "exile_frontier:bell_shard",
+      "icon": "minecraft:bell",
       "title": "The Tolling Ring falls",
       "frame": "challenge",
       "description": "At night under open sky, use the fork. The Ring appears overhead: jump each toll, and when 4 bells break off, kill them first. Friends within 48 blocks share the kill.",

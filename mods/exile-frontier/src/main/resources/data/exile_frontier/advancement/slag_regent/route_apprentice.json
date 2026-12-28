@@ -8,7 +8,7 @@
   "parent": "exile_frontier:slag_regent/route_fireproof",
   "display": {
     "icon": {
-      "id": "ars_nouveau:apprentice_spell_book"
+      "id": "ars_nouveau:source_gem"
     },
     "title": {
       "translate": "exile_frontier.adv.slag_regent.route_apprentice"

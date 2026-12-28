@@ -8,7 +8,7 @@
   "parent": "exile_frontier:tolling_ring/route_bloom",
   "display": {
     "icon": {
-      "id": "exile_core:survey_chain"
+      "id": "exile_core:sketching_kit"
     },
     "title": {
       "translate": "exile_frontier.adv.tolling_ring.route_survey"

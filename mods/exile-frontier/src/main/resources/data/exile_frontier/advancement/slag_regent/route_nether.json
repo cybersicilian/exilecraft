@@ -2,7 +2,7 @@
   "parent": "exile_frontier:slag_regent/route_scorch",
   "display": {
     "icon": {
-      "id": "minecraft:obsidian"
+      "id": "minecraft:fire_charge"
     },
     "title": {
       "translate": "exile_frontier.adv.slag_regent.route_nether"

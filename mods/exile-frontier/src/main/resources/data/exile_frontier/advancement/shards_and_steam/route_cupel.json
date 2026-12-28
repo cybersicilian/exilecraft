@@ -8,7 +8,7 @@
   "parent": "exile_frontier:shards_and_steam/route_bellbronze",
   "display": {
     "icon": {
-      "id": "exile_core:cupel_hearth"
+      "id": "exile_core:silver_gear"
     },
     "title": {
       "translate": "exile_frontier.adv.shards_and_steam.route_cupel"

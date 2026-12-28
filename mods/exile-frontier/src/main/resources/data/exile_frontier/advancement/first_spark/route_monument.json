@@ -2,7 +2,7 @@
   "parent": "exile_frontier:first_spark/root",
   "display": {
     "icon": {
-      "id": "minecraft:prismarine_shard"
+      "id": "minecraft:sea_lantern"
     },
     "title": {
       "translate": "exile_frontier.adv.first_spark.route_monument"

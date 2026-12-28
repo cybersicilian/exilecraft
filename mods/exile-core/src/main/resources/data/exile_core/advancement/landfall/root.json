@@ -1,7 +1,7 @@
 {
   "display": {
     "icon": {
-      "id": "minecraft:flint"
+      "id": "minecraft:grass_block"
     },
     "title": {
       "translate": "exile_core.adv.landfall.root"

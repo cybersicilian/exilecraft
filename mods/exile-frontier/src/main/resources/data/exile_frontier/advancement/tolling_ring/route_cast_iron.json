@@ -8,7 +8,7 @@
   "parent": "exile_frontier:tolling_ring/route_coke",
   "display": {
     "icon": {
-      "id": "tfmg:cast_iron_ingot"
+      "id": "tfmg:cast_iron_block"
     },
     "title": {
       "translate": "exile_frontier.adv.tolling_ring.route_cast_iron"

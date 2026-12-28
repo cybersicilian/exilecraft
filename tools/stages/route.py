@@ -6,6 +6,7 @@ prerequisites), and for every core step puts one node `route_<step>` into its ac
 
   - earned by one of its ways, or each way for an explicit `all` step. A single way supplies its own instructions.
     For multiple ways the spine gives a concise player-facing `description` covering all choices;
+  - an explicit spine icon identifies the milestone separately from its ways. Without one, use the first way;
   - `required`, with `after` naming the route nodes of its prerequisites, so the act opens the next one only when its
     whole core route is done, in the order the materials allow; every other node of an act tab becomes optional;
   - a step with no way in the pack yet carries `exists` on a placeholder id, so it is dropped (and counts as met)
@@ -75,10 +76,15 @@ def main():
             ids = [f"{wt['mod']}:{wt['tab']}/{w.split('/', 1)[1]}" for w, wt, _ in ways]
             first = ways[0][2] if ways else None
             node = {"pillar": (first or {}).get("pillar", "make"), "required": True,
-                    "icon": (first or {}).get("icon", PENDING_ICON),
+                    "icon": st.get("icon", (first or {}).get("icon", PENDING_ICON)),
                     "title": st["title"].replace(" (signature)", ""),
                     "frame": "challenge" if any(n.get("frame") == "challenge" for _, _, n in ways) else "goal"
                     if "signature" in st["title"] else "task"}
+            if first and "icon" in st:
+                # Changing the artwork must not leave a route waiting on an absent mod.
+                owner = first["icon"].split(":")[0]
+                if owner not in ("minecraft", t["mod"], node["icon"].split(":")[0]):
+                    node["requires"] = [owner]
             if ways:
                 if len(ways) > 1 and not st.get("description"):
                     sys.exit(f"Act {a}/{st['id']}: explain how to complete the alternatives in description")

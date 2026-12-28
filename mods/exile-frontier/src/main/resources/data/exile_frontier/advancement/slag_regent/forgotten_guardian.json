@@ -8,7 +8,7 @@
   "parent": "exile_frontier:slag_regent/root",
   "display": {
     "icon": {
-      "id": "undergarden:forgotten_ingot"
+      "id": "undergarden:denizen_mask"
     },
     "title": {
       "translate": "exile_frontier.adv.slag_regent.forgotten_guardian"

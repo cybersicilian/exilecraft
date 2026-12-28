@@ -2,7 +2,7 @@
   "parent": "exile_core:landfall/route_bellows",
   "display": {
     "icon": {
-      "id": "exile_core:crucible"
+      "id": "minecraft:copper_ingot"
     },
     "title": {
       "translate": "exile_core.adv.landfall.route_smelt_copper"

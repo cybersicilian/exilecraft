@@ -2,7 +2,7 @@
   "parent": "exile_frontier:slag_regent/kindled",
   "display": {
     "icon": {
-      "id": "exile_frontier:kindled_crucible"
+      "id": "minecraft:magma_block"
     },
     "title": {
       "translate": "exile_frontier.adv.slag_regent.regent"

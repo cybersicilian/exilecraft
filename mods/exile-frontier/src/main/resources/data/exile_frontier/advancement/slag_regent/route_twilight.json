@@ -8,7 +8,7 @@
   "parent": "exile_frontier:slag_regent/route_scorch",
   "display": {
     "icon": {
-      "id": "twilightforest:twilight_oak_sapling"
+      "id": "twilightforest:magic_map_focus"
     },
     "title": {
       "translate": "exile_frontier.adv.slag_regent.route_twilight"

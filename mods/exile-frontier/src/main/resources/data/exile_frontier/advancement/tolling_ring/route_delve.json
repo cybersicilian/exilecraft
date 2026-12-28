@@ -2,7 +2,7 @@
   "parent": "exile_frontier:tolling_ring/root",
   "display": {
     "icon": {
-      "id": "minecraft:rail"
+      "id": "minecraft:minecart"
     },
     "title": {
       "translate": "exile_frontier.adv.tolling_ring.route_delve"

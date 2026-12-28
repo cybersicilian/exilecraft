@@ -8,7 +8,7 @@
   "parent": "exile_core:landfall/awake",
   "display": {
     "icon": {
-      "id": "exile_tinkers:plant_fibre"
+      "id": "minecraft:fern"
     },
     "title": {
       "translate": "exile_core.adv.landfall.hands"

@@ -8,7 +8,7 @@
   "parent": "exile_frontier:hollow_star/route_reach_light",
   "display": {
     "icon": {
-      "id": "minecraft:amethyst_cluster"
+      "id": "exile_frontier:key_of_light"
     },
     "title": {
       "translate": "exile_frontier.adv.hollow_star.route_choir"

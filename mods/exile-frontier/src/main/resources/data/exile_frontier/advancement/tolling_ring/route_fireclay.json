@@ -8,7 +8,7 @@
   "parent": "exile_frontier:tolling_ring/root",
   "display": {
     "icon": {
-      "id": "tfmg:fireclay_ball"
+      "id": "tfmg:fireproof_brick"
     },
     "title": {
       "translate": "exile_frontier.adv.tolling_ring.route_fireclay"

@@ -3,7 +3,7 @@
   "mod": "exile_core",
   "title": "Critters",
   "description": "Net butterflies and small creatures, keep them in jars and terrariums, tame and breed animals, and hatch old eggs.",
-  "icon": "butterflies:butterfly_net",
+  "icon": "exile_core:netted_critter",
   "background": "exile_core:textures/gui/advancements/backgrounds/critters.png",
   "opens": [
     {

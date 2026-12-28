@@ -8,7 +8,7 @@
   "parent": "exile_frontier:shards_and_steam/boiler",
   "display": {
     "icon": {
-      "id": "create:fluid_tank"
+      "id": "create:steam_engine"
     },
     "title": {
       "translate": "exile_frontier.adv.shards_and_steam.steam"

@@ -8,7 +8,7 @@
   "parent": "exile_frontier:wither/current",
   "display": {
     "icon": {
-      "id": "oritech:pump_block"
+      "id": "minecraft:water_bucket"
     },
     "title": {
       "translate": "exile_frontier.adv.wither.endless_water"

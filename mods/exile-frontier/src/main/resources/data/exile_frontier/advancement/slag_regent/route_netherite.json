@@ -2,7 +2,7 @@
   "parent": "exile_frontier:slag_regent/route_fortress",
   "display": {
     "icon": {
-      "id": "minecraft:netherite_ingot"
+      "id": "minecraft:ancient_debris"
     },
     "title": {
       "translate": "exile_frontier.adv.slag_regent.route_netherite"

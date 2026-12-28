@@ -8,7 +8,7 @@
   "parent": "exile_frontier:slag_regent/route_tw_metals",
   "display": {
     "icon": {
-      "id": "twilightforest:naga_scale"
+      "id": "twilightforest:etched_nagastone"
     },
     "title": {
       "translate": "exile_frontier.adv.slag_regent.route_naga"

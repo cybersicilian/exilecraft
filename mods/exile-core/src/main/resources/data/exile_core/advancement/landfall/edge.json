@@ -8,7 +8,7 @@
   "parent": "exile_core:landfall/awake",
   "display": {
     "icon": {
-      "id": "tconstruct:small_blade"
+      "id": "minecraft:flint"
     },
     "title": {
       "translate": "exile_core.adv.landfall.edge"

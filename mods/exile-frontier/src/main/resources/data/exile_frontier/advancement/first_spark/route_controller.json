@@ -8,7 +8,7 @@
   "parent": "exile_frontier:first_spark/route_drawers",
   "display": {
     "icon": {
-      "id": "storagedrawers:controller"
+      "id": "storagedrawers:balance_fill_upgrade"
     },
     "title": {
       "translate": "exile_frontier.adv.first_spark.route_controller"

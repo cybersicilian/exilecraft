@@ -2,7 +2,7 @@
   "parent": "exile_core:landfall/route_food",
   "display": {
     "icon": {
-      "id": "minecraft:leather"
+      "id": "exile_core:pelt"
     },
     "title": {
       "translate": "exile_core.adv.landfall.route_leather"

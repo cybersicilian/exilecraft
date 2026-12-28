@@ -4,7 +4,7 @@
   "act": 5,
   "title": "Heat and Storm",
   "description": "Go down to the Nether, build a foundry for cobalt and netherite, run trains on a timetable, and kill the Slag Regent and the Gale Orrery.",
-  "icon": "exile_frontier:kindled_crucible",
+  "icon": "exile_frontier:forge_pillar",
   "background": "exile_core:textures/gui/advancements/backgrounds/slag_regent.png",
   "gaps": {
     "settle": "Rail-linked towns are wired (#29): Commons reports no link to the player, so the only evidence is the two stations `rails` already reads. The Commons tab's rail_town records it."
@@ -200,7 +200,7 @@
     "far_cuisine": {
       "pillar": "survive",
       "parent": "nether",
-      "icon": "farmersdelight:nether_salad",
+      "icon": "minecraft:nether_wart",
       "title": "Eating the Nether",
       "description": "Cook and eat a Nether dish: nether salad, crimson tusk, soul khana, vermilion or molten stew, or a wrapped crimson or warped tangle.",
       "criteria": [
@@ -354,7 +354,7 @@
       "pillar": "fight",
       "frame": "challenge",
       "required": false,
-      "icon": "undergarden:forgotten_ingot",
+      "icon": "undergarden:denizen_mask",
       "title": "The Forgotten Guardian",
       "description": "In the catacombs under the Undergarden a Forgotten Guardian walks its rounds in old armour. Kill it.",
       "criteria": [
@@ -385,7 +385,7 @@
     "regent": {
       "pillar": "fight",
       "frame": "challenge",
-      "icon": "exile_frontier:kindled_crucible",
+      "icon": "minecraft:magma_block",
       "title": "The Slag Regent",
       "description": "The Regent's Forge is a round court in the Nether under the Descent's landing. Use the Kindled Crucible on the great furnace's cold mouth, on the court's north rim. Kill it.",
       "criteria": [
@@ -432,7 +432,7 @@
     "orrery": {
       "pillar": "fight",
       "frame": "challenge",
-      "icon": "exile_frontier:storm_lens",
+      "icon": "minecraft:wind_charge",
       "title": "The Gale Orrery",
       "description": "In a thunderstorm, use the Storm Lens on a lightning rod on a mountain summit at y 140 or higher. The Gale Orrery comes down to it. Kill it.",
       "criteria": [
@@ -686,506 +686,6 @@
         }
       ]
     },
-    "route_scorch": {
-      "pillar": "fight",
-      "required": true,
-      "icon": "exile_frontier:scorchsteel_ingot",
-      "title": "Scorchsteel and the Crucible",
-      "frame": "task",
-      "description": "The Keeper leaves its cold crucible and scorchsteel. Bind the Gearwork Heart and Cold Crucible at the Ritual Cairn, and pick up the scorchsteel where it fell.",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:slag_regent/scorchsteel",
-          "say": "Scorchsteel"
-        }
-      ]
-    },
-    "route_under": {
-      "pillar": "explore",
-      "required": true,
-      "icon": "undergarden:depthrock",
-      "title": "Into the Undergarden",
-      "frame": "task",
-      "description": "Once the Keeper falls, the Descent gate at the bottom of the Foundry opens. Go through to the Undergarden: bogs and seas under a stone sky.",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:foundry_keeper/undergarden",
-          "say": "The Undergarden"
-        }
-      ],
-      "parent": "route_scorch"
-    },
-    "route_under_food": {
-      "pillar": "survive",
-      "required": true,
-      "icon": "undergarden:gloomgourd_pie",
-      "title": "Eat what grows below",
-      "frame": "task",
-      "description": "Pick a plant such as underbeans in the Undergarden, or cook and eat a local dish. Try roasted underbeans or gloomgourd pie.",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:foundry_keeper/under_table|exile_core:foraging/undergarden",
-          "say": "Choose one: What grows below / Under th…"
-        }
-      ],
-      "parent": "route_under"
-    },
-    "route_froststeel": {
-      "pillar": "fight",
-      "required": true,
-      "icon": "undergarden:froststeel_ingot",
-      "title": "Froststeel",
-      "frame": "task",
-      "description": "Mine froststeel ore in the Undergarden's cold caverns and smelt it. A froststeel edge shatters what the cold has already set.",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:foundry_keeper/froststeel",
-          "say": "Froststeel"
-        }
-      ],
-      "parent": "route_under"
-    },
-    "route_cloggrum": {
-      "pillar": "make",
-      "required": true,
-      "icon": "undergarden:cloggrum_ingot",
-      "title": "Cloggrum, the Undergarden's iron",
-      "frame": "task",
-      "description": "Mine cloggrum ore in the Undergarden's stone and smelt it: the layer's iron, for its buckets, shields and tool parts.",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:foundry_keeper/cloggrum",
-          "say": "Cloggrum"
-        }
-      ],
-      "parent": "route_under"
-    },
-    "route_utherium": {
-      "pillar": "fight",
-      "required": true,
-      "icon": "undergarden:utherium_crystal",
-      "title": "Utherium against the rot",
-      "frame": "task",
-      "description": "Mine utherium from the Undergarden's red veins. A utherium edge bites the rotspawn the smog breeds, and it corrupts as a catalyst.",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:foundry_keeper/utherium",
-          "say": "Utherium"
-        }
-      ],
-      "parent": "route_under"
-    },
-    "route_catacombs": {
-      "pillar": "fight",
-      "required": true,
-      "icon": "undergarden:forgotten_ingot",
-      "title": "The catacombs: the Forgotten Guardian",
-      "frame": "challenge",
-      "description": "Search the catacombs beneath the Undergarden. Defeat the Forgotten Guardian on its patrol or collect forgotten metal from its drops.",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:slag_regent/forgotten_guardian|exile_frontier:slag_regent/forgotten_ingot",
-          "say": "Choose one: The Forgotten Guardian / Th…"
-        }
-      ],
-      "parent": "route_utherium",
-      "after": [
-        "route_froststeel"
-      ]
-    },
-    "route_nether": {
-      "pillar": "explore",
-      "required": true,
-      "icon": "minecraft:obsidian",
-      "title": "Into the Nether",
-      "frame": "task",
-      "description": "Dig down through the Undergarden's floor below the Descent's landing. It comes out in the Nether, over seas of lava.",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:slag_regent/nether",
-          "say": "Into the Nether"
-        }
-      ],
-      "parent": "route_under",
-      "after": [
-        "exile_frontier:foundry_keeper/route_obsidian"
-      ]
-    },
-    "route_nether_food": {
-      "pillar": "survive",
-      "required": true,
-      "icon": "farmersdelight:nether_salad",
-      "title": "Eat the Nether",
-      "frame": "task",
-      "description": "Cook and eat a Nether dish: nether salad, crimson tusk, soul khana, vermilion or molten stew, or a wrapped crimson or warped tangle.",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:slag_regent/far_cuisine",
-          "say": "Eating the Nether"
-        }
-      ],
-      "parent": "route_nether"
-    },
-    "route_fireproof": {
-      "pillar": "build",
-      "required": true,
-      "icon": "minecraft:crimson_planks",
-      "title": "Wood that won't burn",
-      "frame": "task",
-      "description": "Cut crimson or warped stems from the Nether's fungus forests into planks. They don't burn. Gather 8.",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:slag_regent/fireproof",
-          "say": "Wood that won't burn"
-        }
-      ],
-      "parent": "route_nether"
-    },
-    "route_blaze": {
-      "pillar": "power",
-      "required": true,
-      "icon": "create:blaze_cake",
-      "title": "Blazing",
-      "frame": "task",
-      "description": "Catch a blaze from a Nether fortress in a Blaze Burner and make a Blaze Cake. Fed one, the burner burns blue: hot enough for the Nether's metals.",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:slag_regent/blazing",
-          "say": "Blazing"
-        }
-      ],
-      "parent": "route_nether"
-    },
-    "route_foundry": {
-      "pillar": "make",
-      "required": true,
-      "icon": "tconstruct:foundry_controller",
-      "title": "The foundry",
-      "frame": "task",
-      "description": "Build a foundry: a Foundry Controller in a ring of scorched brick. It melts what the smeltery can't and alloys the Nether's metals.",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:slag_regent/foundry",
-          "say": "A hotter foundry"
-        }
-      ],
-      "parent": "route_blaze",
-      "after": [
-        "exile_frontier:foundry_keeper/route_forge"
-      ]
-    },
-    "route_cobalt": {
-      "pillar": "fight",
-      "required": true,
-      "icon": "tconstruct:cobalt_ingot",
-      "title": "A fight metal: cobalt, knightmetal or fiery",
-      "frame": "task",
-      "description": "Smelt Nether cobalt in the foundry, cast knightmetal from stronghold armour shards, or combine iron with fiery blood or tears. Keep the ingot for a weapon.",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:slag_regent/cobalt|exile_frontier:slag_regent/knightmetal|exile_frontier:slag_regent/fiery",
-          "say": "Choose one: Cobalt / Knightmetal / Fier…"
-        }
-      ],
-      "parent": "route_foundry"
-    },
-    "route_manyullyn": {
-      "pillar": "fight",
-      "required": true,
-      "icon": "tconstruct:manyullyn_ingot",
-      "title": "Manyullyn",
-      "frame": "task",
-      "description": "Alloy cobalt with ancient debris in the foundry. Manyullyn hits harder with every blow of a fight.",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:slag_regent/manyullyn",
-          "say": "Manyullyn"
-        }
-      ],
-      "parent": "route_cobalt"
-    },
-    "route_netherite": {
-      "pillar": "make",
-      "required": true,
-      "icon": "minecraft:netherite_ingot",
-      "title": "Netherite",
-      "frame": "task",
-      "description": "Dig ancient debris deep in the Nether, smelt it to scrap and alloy the scrap with gold at a blaze's heat. Netherite upgrades gear you already have.",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:slag_regent/netherite",
-          "say": "Netherite"
-        }
-      ],
-      "parent": "route_foundry",
-      "after": [
-        "route_fortress"
-      ]
-    },
-    "route_apprentice": {
-      "pillar": "magic",
-      "required": true,
-      "icon": "ars_nouveau:apprentice_spell_book",
-      "title": "Apprentice spell book",
-      "frame": "task",
-      "description": "Upgrade the novice spell book at the Enchanting Apparatus with obsidian and blaze rods. The Apprentice Spell Book holds glyphs the novice one can't.",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:slag_regent/apprentice",
-          "say": "A longer sentence"
-        }
-      ],
-      "parent": "route_blaze",
-      "after": [
-        "exile_frontier:first_spark/route_novice"
-      ]
-    },
-    "route_dark": {
-      "pillar": "magic",
-      "required": true,
-      "icon": "goety:dark_wand",
-      "title": "The dead, kept",
-      "frame": "task",
-      "description": "Fit a focus to a Dark Wand to raise a servant, or place a Dark Altar like the one in the crypt beneath the old graves.",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:slag_regent/servant|exile_core:dark_arts/dark_altar",
-          "say": "Choose one: The dead, kept / The dark a…"
-        }
-      ],
-      "parent": "route_nether"
-    },
-    "route_fortress": {
-      "pillar": "explore",
-      "required": true,
-      "icon": "minecraft:nether_bricks",
-      "title": "A Nether fortress",
-      "frame": "task",
-      "description": "Find a Nether fortress: bridges and halls of dark brick over the lava, guarded by blazes and wither skeletons.",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:slag_regent/fortress",
-          "say": "Black brick halls"
-        }
-      ],
-      "parent": "route_nether"
-    },
-    "route_twilight": {
-      "pillar": "explore",
-      "required": true,
-      "icon": "twilightforest:twilight_oak_sapling",
-      "title": "The Twilight Forest",
-      "frame": "task",
-      "description": "With the Keeper fallen, ring a pool of water with flowers and throw in a Scorchsteel ingot: the way opens to the Twilight Forest, where it is always dusk.",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:slag_regent/twilight",
-          "say": "Endless dusk"
-        }
-      ],
-      "parent": "route_scorch"
-    },
-    "route_tw_metals": {
-      "pillar": "make",
-      "required": true,
-      "icon": "twilightforest:ironwood_ingot",
-      "title": "Ironwood and steeleaf",
-      "frame": "task",
-      "description": "Twilight's first metals: ironwood is smelted from liveroot and iron, steeleaf picked in its woods. Both become tool materials.",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:slag_regent/ironwood",
-          "say": "Ironwood and steeleaf"
-        }
-      ],
-      "parent": "route_twilight"
-    },
-    "route_naga": {
-      "pillar": "fight",
-      "required": true,
-      "icon": "twilightforest:naga_scale",
-      "title": "The Naga falls",
-      "frame": "challenge",
-      "description": "The Naga guards a courtyard in the Twilight Forest. Kill it.",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:slag_regent/naga",
-          "say": "The Naga"
-        }
-      ],
-      "parent": "route_twilight",
-      "after": [
-        "route_tw_metals"
-      ]
-    },
-    "route_lich": {
-      "pillar": "fight",
-      "required": true,
-      "icon": "twilightforest:lich_trophy",
-      "title": "The Twilight Lich falls",
-      "frame": "challenge",
-      "description": "Once the Naga falls, the Lich's tower opens. Break its shields, then kill it. Its fall opens the swamp and the dark forest.",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:slag_regent/tf_lich",
-          "say": "The Twilight Lich"
-        }
-      ],
-      "parent": "route_naga"
-    },
-    "route_rails": {
-      "pillar": "move",
-      "required": true,
-      "icon": "create:track_station",
-      "title": "Running a line",
-      "frame": "task",
-      "description": "Lay track between two Train Stations, build a train round a set of Train Controls, and ride it.",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:slag_regent/rails",
-          "say": "Running a line"
-        }
-      ],
-      "after": [
-        "exile_frontier:foundry_keeper/route_steel",
-        "exile_frontier:foundry_keeper/route_hv"
-      ]
-    },
-    "route_timetable": {
-      "pillar": "store",
-      "required": true,
-      "icon": "create:schedule",
-      "title": "On a timetable",
-      "frame": "challenge",
-      "description": "Give a train a Schedule: it loads at one station, unloads at the next and comes back. Two trains on one line need train signals.",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:slag_regent/timetable",
-          "say": "On a timetable"
-        }
-      ],
-      "parent": "route_rails"
-    },
-    "route_rail_town": {
-      "pillar": "make",
-      "required": true,
-      "icon": "create:track_station",
-      "title": "Link two towns by rail",
-      "frame": "task",
-      "description": "Place train stations in two towns and ride a train from one town's station to the other's.",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_commons:commons/rail_town",
-          "say": "Towns by rail"
-        }
-      ],
-      "parent": "route_timetable"
-    },
-    "route_cobalt_up": {
-      "pillar": "make",
-      "required": true,
-      "icon": "exile_core:cobalt_speed_upgrade",
-      "title": "Cobalt machine upgrade",
-      "frame": "task",
-      "description": "Make a cobalt machine upgrade at the Engineering Bench.",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_core:engineering/cobalt_upgrade",
-          "say": "Cobalt upgrades"
-        }
-      ],
-      "parent": "route_cobalt"
-    },
-    "route_kindled": {
-      "pillar": "fight",
-      "required": true,
-      "icon": "exile_frontier:kindled_crucible",
-      "title": "The Kindled Crucible",
-      "frame": "task",
-      "description": "Offer the Keeper's Crucible, four magma cream and a cobalt ingot at the Ritual Cairn. Take the Kindled Crucible and reclaim the vessel. It wakes the Slag Regent.",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:slag_regent/kindled",
-          "say": "A kindled crucible"
-        }
-      ],
-      "parent": "route_netherite"
-    },
-    "route_regent": {
-      "pillar": "fight",
-      "required": true,
-      "icon": "exile_frontier:kindled_crucible",
-      "title": "The Slag Regent falls",
-      "frame": "challenge",
-      "description": "The Regent's Forge is a round court in the Nether under the Descent's landing. Use the Kindled Crucible on the great furnace's cold mouth, on the court's north rim. Kill it.",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:slag_regent/regent",
-          "say": "The Slag Regent"
-        }
-      ],
-      "parent": "route_kindled"
-    },
-    "route_lens": {
-      "pillar": "fight",
-      "required": true,
-      "icon": "exile_frontier:storm_lens",
-      "title": "A storm lens",
-      "frame": "task",
-      "description": "Bind crystal glass, three cobalt ingots and a lightning rod into a Storm Lens at the Ritual Cairn. It draws a storm's lightning down to one point.",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:slag_regent/lens",
-          "say": "A storm lens"
-        }
-      ],
-      "parent": "route_cobalt"
-    },
-    "route_orrery": {
-      "pillar": "fight",
-      "required": true,
-      "icon": "exile_frontier:storm_lens",
-      "title": "The Gale Orrery falls",
-      "frame": "challenge",
-      "description": "In a thunderstorm, use the Storm Lens on a lightning rod on a mountain summit at y 140 or higher. The Gale Orrery comes down to it. Kill it.",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:slag_regent/orrery",
-          "say": "The Gale Orrery"
-        }
-      ],
-      "parent": "route_lens"
-    },
     "frame_ballast_breaker": {
       "pillar": "move",
       "required": false,
@@ -1300,6 +800,509 @@
       "recipe_items": [
         "exile_core:electric_heater"
       ]
+    },
+    "route_scorch": {
+      "pillar": "fight",
+      "required": true,
+      "icon": "exile_frontier:scorchsteel_block",
+      "title": "Scorchsteel and the Crucible",
+      "frame": "task",
+      "description": "The Keeper leaves its cold crucible and scorchsteel. Bind the Gearwork Heart and Cold Crucible at the Ritual Cairn, and pick up the scorchsteel where it fell.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:slag_regent/scorchsteel",
+          "say": "Scorchsteel"
+        }
+      ]
+    },
+    "route_under": {
+      "pillar": "explore",
+      "required": true,
+      "icon": "undergarden:depthrock",
+      "title": "Into the Undergarden",
+      "frame": "task",
+      "description": "Once the Keeper falls, the Descent gate at the bottom of the Foundry opens. Go through to the Undergarden: bogs and seas under a stone sky.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:foundry_keeper/undergarden",
+          "say": "The Undergarden"
+        }
+      ],
+      "parent": "route_scorch"
+    },
+    "route_under_food": {
+      "pillar": "survive",
+      "required": true,
+      "icon": "undergarden:gloomgourd_pie",
+      "title": "Eat what grows below",
+      "frame": "task",
+      "description": "Pick a plant such as underbeans in the Undergarden, or cook and eat a local dish. Try roasted underbeans or gloomgourd pie.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:foundry_keeper/under_table|exile_core:foraging/undergarden",
+          "say": "Choose one: What grows below / Under th…"
+        }
+      ],
+      "parent": "route_under"
+    },
+    "route_froststeel": {
+      "pillar": "fight",
+      "required": true,
+      "icon": "undergarden:froststeel_ingot",
+      "title": "Froststeel",
+      "frame": "task",
+      "description": "Mine froststeel ore in the Undergarden's cold caverns and smelt it. A froststeel edge shatters what the cold has already set.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:foundry_keeper/froststeel",
+          "say": "Froststeel"
+        }
+      ],
+      "parent": "route_under"
+    },
+    "route_cloggrum": {
+      "pillar": "make",
+      "required": true,
+      "icon": "undergarden:cloggrum_ingot",
+      "title": "Cloggrum, the Undergarden's iron",
+      "frame": "task",
+      "description": "Mine cloggrum ore in the Undergarden's stone and smelt it: the layer's iron, for its buckets, shields and tool parts.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:foundry_keeper/cloggrum",
+          "say": "Cloggrum"
+        }
+      ],
+      "parent": "route_under"
+    },
+    "route_utherium": {
+      "pillar": "fight",
+      "required": true,
+      "icon": "undergarden:utherium_crystal",
+      "title": "Utherium against the rot",
+      "frame": "task",
+      "description": "Mine utherium from the Undergarden's red veins. A utherium edge bites the rotspawn the smog breeds, and it corrupts as a catalyst.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:foundry_keeper/utherium",
+          "say": "Utherium"
+        }
+      ],
+      "parent": "route_under"
+    },
+    "route_catacombs": {
+      "pillar": "fight",
+      "required": true,
+      "icon": "undergarden:forgotten_block",
+      "title": "The catacombs: the Forgotten Guardian",
+      "frame": "challenge",
+      "description": "Search the catacombs beneath the Undergarden. Defeat the Forgotten Guardian on its patrol or collect forgotten metal from its drops.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:slag_regent/forgotten_guardian|exile_frontier:slag_regent/forgotten_ingot",
+          "say": "Choose one: The Forgotten Guardian / Th…"
+        }
+      ],
+      "parent": "route_utherium",
+      "after": [
+        "route_froststeel"
+      ]
+    },
+    "route_nether": {
+      "pillar": "explore",
+      "required": true,
+      "icon": "minecraft:fire_charge",
+      "title": "Into the Nether",
+      "frame": "task",
+      "description": "Dig down through the Undergarden's floor below the Descent's landing. It comes out in the Nether, over seas of lava.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:slag_regent/nether",
+          "say": "Into the Nether"
+        }
+      ],
+      "parent": "route_under",
+      "after": [
+        "exile_frontier:foundry_keeper/route_obsidian"
+      ]
+    },
+    "route_nether_food": {
+      "pillar": "survive",
+      "required": true,
+      "icon": "farmersdelight:nether_salad",
+      "title": "Eat the Nether",
+      "frame": "task",
+      "description": "Cook and eat a Nether dish: nether salad, crimson tusk, soul khana, vermilion or molten stew, or a wrapped crimson or warped tangle.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:slag_regent/far_cuisine",
+          "say": "Eating the Nether"
+        }
+      ],
+      "parent": "route_nether"
+    },
+    "route_fireproof": {
+      "pillar": "build",
+      "required": true,
+      "icon": "minecraft:crimson_fungus",
+      "title": "Wood that won't burn",
+      "frame": "task",
+      "description": "Cut crimson or warped stems from the Nether's fungus forests into planks. They don't burn. Gather 8.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:slag_regent/fireproof",
+          "say": "Wood that won't burn"
+        }
+      ],
+      "parent": "route_nether"
+    },
+    "route_blaze": {
+      "pillar": "power",
+      "required": true,
+      "icon": "create:blaze_cake_base",
+      "title": "Blazing",
+      "frame": "task",
+      "description": "Catch a blaze from a Nether fortress in a Blaze Burner and make a Blaze Cake. Fed one, the burner burns blue: hot enough for the Nether's metals.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:slag_regent/blazing",
+          "say": "Blazing"
+        }
+      ],
+      "parent": "route_nether"
+    },
+    "route_foundry": {
+      "pillar": "make",
+      "required": true,
+      "icon": "tconstruct:nether_grout",
+      "title": "The foundry",
+      "frame": "task",
+      "description": "Build a foundry: a Foundry Controller in a ring of scorched brick. It melts what the smeltery can't and alloys the Nether's metals.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:slag_regent/foundry",
+          "say": "A hotter foundry"
+        }
+      ],
+      "parent": "route_blaze",
+      "after": [
+        "exile_frontier:foundry_keeper/route_forge"
+      ]
+    },
+    "route_cobalt": {
+      "pillar": "fight",
+      "required": true,
+      "icon": "tconstruct:cobalt_ore",
+      "title": "A fight metal: cobalt, knightmetal or fiery",
+      "frame": "task",
+      "description": "Smelt Nether cobalt in the foundry, cast knightmetal from stronghold armour shards, or combine iron with fiery blood or tears. Keep the ingot for a weapon.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:slag_regent/cobalt|exile_frontier:slag_regent/knightmetal|exile_frontier:slag_regent/fiery",
+          "say": "Choose one: Cobalt / Knightmetal / Fier…"
+        }
+      ],
+      "parent": "route_foundry"
+    },
+    "route_manyullyn": {
+      "pillar": "fight",
+      "required": true,
+      "icon": "minecraft:netherite_scrap",
+      "title": "Manyullyn",
+      "frame": "task",
+      "requires": [
+        "tconstruct"
+      ],
+      "description": "Alloy cobalt with ancient debris in the foundry. Manyullyn hits harder with every blow of a fight.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:slag_regent/manyullyn",
+          "say": "Manyullyn"
+        }
+      ],
+      "parent": "route_cobalt"
+    },
+    "route_netherite": {
+      "pillar": "make",
+      "required": true,
+      "icon": "minecraft:ancient_debris",
+      "title": "Netherite",
+      "frame": "task",
+      "description": "Dig ancient debris deep in the Nether, smelt it to scrap and alloy the scrap with gold at a blaze's heat. Netherite upgrades gear you already have.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:slag_regent/netherite",
+          "say": "Netherite"
+        }
+      ],
+      "parent": "route_foundry",
+      "after": [
+        "route_fortress"
+      ]
+    },
+    "route_apprentice": {
+      "pillar": "magic",
+      "required": true,
+      "icon": "ars_nouveau:source_gem",
+      "title": "Apprentice spell book",
+      "frame": "task",
+      "description": "Upgrade the novice spell book at the Enchanting Apparatus with obsidian and blaze rods. The Apprentice Spell Book holds glyphs the novice one can't.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:slag_regent/apprentice",
+          "say": "A longer sentence"
+        }
+      ],
+      "parent": "route_blaze",
+      "after": [
+        "exile_frontier:first_spark/route_novice"
+      ]
+    },
+    "route_dark": {
+      "pillar": "magic",
+      "required": true,
+      "icon": "goety:soul_jar_regular",
+      "title": "The dead, kept",
+      "frame": "task",
+      "description": "Fit a focus to a Dark Wand to raise a servant, or place a Dark Altar like the one in the crypt beneath the old graves.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:slag_regent/servant|exile_core:dark_arts/dark_altar",
+          "say": "Choose one: The dead, kept / The dark a…"
+        }
+      ],
+      "parent": "route_nether"
+    },
+    "route_fortress": {
+      "pillar": "explore",
+      "required": true,
+      "icon": "minecraft:chiseled_nether_bricks",
+      "title": "A Nether fortress",
+      "frame": "task",
+      "description": "Find a Nether fortress: bridges and halls of dark brick over the lava, guarded by blazes and wither skeletons.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:slag_regent/fortress",
+          "say": "Black brick halls"
+        }
+      ],
+      "parent": "route_nether"
+    },
+    "route_twilight": {
+      "pillar": "explore",
+      "required": true,
+      "icon": "twilightforest:magic_map_focus",
+      "title": "The Twilight Forest",
+      "frame": "task",
+      "description": "With the Keeper fallen, ring a pool of water with flowers and throw in a Scorchsteel ingot: the way opens to the Twilight Forest, where it is always dusk.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:slag_regent/twilight",
+          "say": "Endless dusk"
+        }
+      ],
+      "parent": "route_scorch"
+    },
+    "route_tw_metals": {
+      "pillar": "make",
+      "required": true,
+      "icon": "twilightforest:steeleaf_ingot",
+      "title": "Ironwood and steeleaf",
+      "frame": "task",
+      "description": "Twilight's first metals: ironwood is smelted from liveroot and iron, steeleaf picked in its woods. Both become tool materials.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:slag_regent/ironwood",
+          "say": "Ironwood and steeleaf"
+        }
+      ],
+      "parent": "route_twilight"
+    },
+    "route_naga": {
+      "pillar": "fight",
+      "required": true,
+      "icon": "twilightforest:etched_nagastone",
+      "title": "The Naga falls",
+      "frame": "challenge",
+      "description": "The Naga guards a courtyard in the Twilight Forest. Kill it.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:slag_regent/naga",
+          "say": "The Naga"
+        }
+      ],
+      "parent": "route_twilight",
+      "after": [
+        "route_tw_metals"
+      ]
+    },
+    "route_lich": {
+      "pillar": "fight",
+      "required": true,
+      "icon": "twilightforest:lich_banner_pattern",
+      "title": "The Twilight Lich falls",
+      "frame": "challenge",
+      "description": "Once the Naga falls, the Lich's tower opens. Break its shields, then kill it. Its fall opens the swamp and the dark forest.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:slag_regent/tf_lich",
+          "say": "The Twilight Lich"
+        }
+      ],
+      "parent": "route_naga"
+    },
+    "route_rails": {
+      "pillar": "move",
+      "required": true,
+      "icon": "create:track",
+      "title": "Running a line",
+      "frame": "task",
+      "description": "Lay track between two Train Stations, build a train round a set of Train Controls, and ride it.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:slag_regent/rails",
+          "say": "Running a line"
+        }
+      ],
+      "after": [
+        "exile_frontier:foundry_keeper/route_steel",
+        "exile_frontier:foundry_keeper/route_hv"
+      ]
+    },
+    "route_timetable": {
+      "pillar": "store",
+      "required": true,
+      "icon": "create:railway_casing",
+      "title": "On a timetable",
+      "frame": "challenge",
+      "description": "Give a train a Schedule: it loads at one station, unloads at the next and comes back. Two trains on one line need train signals.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:slag_regent/timetable",
+          "say": "On a timetable"
+        }
+      ],
+      "parent": "route_rails"
+    },
+    "route_rail_town": {
+      "pillar": "make",
+      "required": true,
+      "icon": "create:track_signal",
+      "title": "Link two towns by rail",
+      "frame": "task",
+      "description": "Place train stations in two towns and ride a train from one town's station to the other's.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_commons:commons/rail_town",
+          "say": "Towns by rail"
+        }
+      ],
+      "parent": "route_timetable"
+    },
+    "route_cobalt_up": {
+      "pillar": "make",
+      "required": true,
+      "icon": "exile_core:cobalt_speed_upgrade",
+      "title": "Cobalt machine upgrade",
+      "frame": "task",
+      "description": "Make a cobalt machine upgrade at the Engineering Bench.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:engineering/cobalt_upgrade",
+          "say": "Cobalt upgrades"
+        }
+      ],
+      "parent": "route_cobalt"
+    },
+    "route_kindled": {
+      "pillar": "fight",
+      "required": true,
+      "icon": "exile_frontier:regents_ember",
+      "title": "The Kindled Crucible",
+      "frame": "task",
+      "description": "Offer the Keeper's Crucible, four magma cream and a cobalt ingot at the Ritual Cairn. Take the Kindled Crucible and reclaim the vessel. It wakes the Slag Regent.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:slag_regent/kindled",
+          "say": "A kindled crucible"
+        }
+      ],
+      "parent": "route_netherite"
+    },
+    "route_regent": {
+      "pillar": "fight",
+      "required": true,
+      "icon": "exile_frontier:regents_nucleus",
+      "title": "The Slag Regent falls",
+      "frame": "challenge",
+      "description": "The Regent's Forge is a round court in the Nether under the Descent's landing. Use the Kindled Crucible on the great furnace's cold mouth, on the court's north rim. Kill it.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:slag_regent/regent",
+          "say": "The Slag Regent"
+        }
+      ],
+      "parent": "route_kindled"
+    },
+    "route_lens": {
+      "pillar": "fight",
+      "required": true,
+      "icon": "exile_frontier:fulgurium_ingot",
+      "title": "A storm lens",
+      "frame": "task",
+      "description": "Bind crystal glass, three cobalt ingots and a lightning rod into a Storm Lens at the Ritual Cairn. It draws a storm's lightning down to one point.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:slag_regent/lens",
+          "say": "A storm lens"
+        }
+      ],
+      "parent": "route_cobalt"
+    },
+    "route_orrery": {
+      "pillar": "fight",
+      "required": true,
+      "icon": "exile_frontier:orrery_gimbal",
+      "title": "The Gale Orrery falls",
+      "frame": "challenge",
+      "description": "In a thunderstorm, use the Storm Lens on a lightning rod on a mountain summit at y 140 or higher. The Gale Orrery comes down to it. Kill it.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:slag_regent/orrery",
+          "say": "The Gale Orrery"
+        }
+      ],
+      "parent": "route_lens"
     }
   }
 }

@@ -1,7 +1,7 @@
 {
   "display": {
     "icon": {
-      "id": "minecraft:sculk_shrieker"
+      "id": "minecraft:silence_armor_trim_smithing_template"
     },
     "title": {
       "translate": "exile_frontier.adv.warden.root"

@@ -8,7 +8,7 @@
   "parent": "exile_frontier:shards_and_steam/root",
   "display": {
     "icon": {
-      "id": "exile_core:gravebell_bloom"
+      "id": "exile_core:nightlace_bloom"
     },
     "title": {
       "translate": "exile_frontier.adv.shards_and_steam.gravebell"

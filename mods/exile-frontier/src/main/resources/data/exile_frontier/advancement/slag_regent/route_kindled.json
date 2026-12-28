@@ -2,7 +2,7 @@
   "parent": "exile_frontier:slag_regent/route_netherite",
   "display": {
     "icon": {
-      "id": "exile_frontier:kindled_crucible"
+      "id": "exile_frontier:regents_ember"
     },
     "title": {
       "translate": "exile_frontier.adv.slag_regent.route_kindled"

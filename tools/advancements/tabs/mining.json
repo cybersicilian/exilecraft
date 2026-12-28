@@ -3,7 +3,7 @@
   "mod": "exile_core",
   "title": "Mining",
   "description": "Ore and stone broken by hand, the air of a working, and reading the ground for what lies in it.",
-  "icon": "minecraft:raw_copper",
+  "icon": "minecraft:coal_ore",
   "background": "exile_core:textures/gui/advancements/backgrounds/mining.png",
   "opens": [
     {

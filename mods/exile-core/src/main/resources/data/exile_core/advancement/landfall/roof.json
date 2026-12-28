@@ -2,7 +2,7 @@
   "parent": "exile_core:landfall/fire",
   "display": {
     "icon": {
-      "id": "minecraft:red_bed"
+      "id": "exile_core:cured_fence_gate"
     },
     "title": {
       "translate": "exile_core.adv.landfall.roof"

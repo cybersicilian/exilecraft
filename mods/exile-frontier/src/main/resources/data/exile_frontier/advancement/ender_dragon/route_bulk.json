@@ -8,7 +8,7 @@
   "parent": "exile_frontier:ender_dragon/route_bus",
   "display": {
     "icon": {
-      "id": "ae2:item_storage_cell_4k"
+      "id": "ae2:cell_component_4k"
     },
     "title": {
       "translate": "exile_frontier.adv.ender_dragon.route_bulk"

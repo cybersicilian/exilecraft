@@ -8,7 +8,7 @@
   "parent": "exile_frontier:warden/route_slider",
   "display": {
     "icon": {
-      "id": "aether:angelic_stone"
+      "id": "aether:silver_dungeon_key"
     },
     "title": {
       "translate": "exile_frontier.adv.warden.route_queen"

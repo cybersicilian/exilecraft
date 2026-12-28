@@ -8,7 +8,7 @@
   "parent": "exile_frontier:first_spark/root",
   "display": {
     "icon": {
-      "id": "exile_core:red_wire"
+      "id": "exile_core:breaker"
     },
     "title": {
       "translate": "exile_frontier.adv.first_spark.route_wires"

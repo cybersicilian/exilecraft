@@ -8,7 +8,7 @@
   "parent": "exile_frontier:wither/route_castle",
   "display": {
     "icon": {
-      "id": "aether:hellfire_stone"
+      "id": "aether:gold_dungeon_key"
     },
     "title": {
       "translate": "exile_frontier.adv.wither.route_sun"

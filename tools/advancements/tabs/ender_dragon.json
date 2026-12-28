@@ -4,7 +4,7 @@
   "act": 8,
   "title": "The Ender Dragon",
   "description": "Supercharge a Ritual Cairn, build the ME network, follow the eyes to the Sealed Gate, open the End and kill the Ender Dragon.",
-  "icon": "minecraft:dragon_egg",
+  "icon": "minecraft:end_rod",
   "background": "exile_core:textures/gui/advancements/backgrounds/ender_dragon.png",
   "gaps": {
     "magic": "The ender school, the Ender Source Jar and the archmage's book all need the End, so the step is Act 9's: above_the_sky/ender_jar."
@@ -42,7 +42,9 @@
       "frame": "goal",
       "icon": "exile_core:heartblood_altar",
       "title": "A Star in Stone",
-      "recipe_items": ["exile_core:heartblood_altar"],
+      "recipe_items": [
+        "exile_core:heartblood_altar"
+      ],
       "description": "Use a Nether Star on the front basin of a formed Ritual Cairn. Channel a rite from the Star page to bind an aura. Each layer extends its reach.",
       "criteria": [
         {
@@ -384,7 +386,7 @@
       "frame": "challenge",
       "required": false,
       "hidden": true,
-      "icon": "minecraft:nether_star",
+      "icon": "minecraft:totem_of_undying",
       "title": "The Apostle",
       "description": "Hold a sabbath at a dark altar in the Nether, lit with a Nether Star, and the Apostle answers. Kill it.",
       "criteria": [
@@ -684,7 +686,7 @@
     "route_star": {
       "pillar": "fight",
       "required": true,
-      "icon": "minecraft:nether_star",
+      "icon": "minecraft:wither_rose",
       "title": "The Nether Star",
       "frame": "task",
       "description": "The Wither drops the Nether Star. Pick it up where it fell.",
@@ -702,7 +704,7 @@
     "route_beacon": {
       "pillar": "survive",
       "required": true,
-      "icon": "exile_core:heartblood_altar",
+      "icon": "exile_core:star_chart",
       "title": "Supercharge the Cairn",
       "frame": "task",
       "description": "Use a Nether Star on the front basin of a formed Ritual Cairn. Channel a rite from the Star page to bind an aura. Each layer extends its reach.",
@@ -734,7 +736,7 @@
     "route_seeds": {
       "pillar": "settle",
       "required": true,
-      "icon": "mysticalagriculture:infusion_altar",
+      "icon": "mysticalagriculture:infusion_pedestal",
       "title": "Ore from a seed",
       "frame": "task",
       "description": "Place an Infusion Altar of steel and obsidian. On it a seed takes in a metal's essence, and grows it back each season.",
@@ -750,7 +752,7 @@
     "route_geiger": {
       "pillar": "survive",
       "required": true,
-      "icon": "exile_core:geiger_counter",
+      "icon": "exile_core:lead_glass",
       "title": "Clicks: a Geiger counter",
       "frame": "task",
       "description": "Make a Geiger counter. It clicks faster near radiation: warm ore, fuel and reactors make you sick over a long day.",
@@ -768,7 +770,7 @@
     "route_lining": {
       "pillar": "survive",
       "required": true,
-      "icon": "chemlib:lead_ingot",
+      "icon": "chemlib:lead_metal_block",
       "title": "Lined with lead",
       "frame": "task",
       "description": "Work a lead sheet into your armour's lining at the worktable and wear it. It stops most of the dose.",
@@ -784,7 +786,7 @@
     "route_network": {
       "pillar": "store",
       "required": true,
-      "icon": "ae2:certus_quartz_crystal",
+      "icon": "ae2:controller",
       "title": "The ME network",
       "frame": "task",
       "description": "Place an ME Controller (it takes the Nether Star) and an ME Drive with storage cells. The network holds items and knows where each one is.",
@@ -803,7 +805,7 @@
     "route_bus": {
       "pillar": "store",
       "required": true,
-      "icon": "ae2:storage_bus",
+      "icon": "ae2:terminal",
       "title": "Every store, one index",
       "frame": "task",
       "description": "Make a Storage Bus and put it on a vault, chest or drawer wall. The network counts what that store holds.",
@@ -819,7 +821,7 @@
     "route_bulk": {
       "pillar": "store",
       "required": true,
-      "icon": "ae2:item_storage_cell_4k",
+      "icon": "ae2:cell_component_4k",
       "title": "Make a storage cell for blocks",
       "frame": "task",
       "description": "Build a 4k ME item storage cell at the engineering bench with a resonium component. Slot it into the drive to store building blocks. A bulk item cell also counts if you have one.",
@@ -835,7 +837,7 @@
     "route_autocraft": {
       "pillar": "store",
       "required": true,
-      "icon": "ae2:molecular_assembler",
+      "icon": "ae2:pattern_provider",
       "title": "Made to order",
       "frame": "challenge",
       "description": "Place a Molecular Assembler with patterns and the network crafts what you ask for; or a Factory Gauge, which orders a part's parts on the factory floor.",
@@ -851,7 +853,7 @@
     "route_requester": {
       "pillar": "store",
       "required": true,
-      "icon": "merequester:requester",
+      "icon": "merequester:requester_terminal",
       "title": "Kept in stock",
       "frame": "task",
       "description": "Place a Requester on the network. It watches an item's count and orders more the moment it runs low.",
@@ -867,7 +869,7 @@
     "route_printer": {
       "pillar": "build",
       "required": true,
-      "icon": "schematicenergistics:cannon_interface",
+      "icon": "schematicenergistics:display_base",
       "title": "Printed from the network",
       "frame": "task",
       "description": "Place a Cannon Interface by a schematicannon. Wired to the network, it feeds the cannon and has the network craft what's missing.",
@@ -899,7 +901,7 @@
     "route_reactor": {
       "pillar": "power",
       "required": true,
-      "icon": "oritech:reactor_controller",
+      "icon": "oritech:reactor_rod",
       "title": "Fission",
       "frame": "task",
       "description": "Place a Reactor Controller to build a fission reactor. Fuel rods behind thick walls give more power than any engine, and punish carelessness.",
@@ -915,7 +917,7 @@
     "route_cell": {
       "pillar": "power",
       "required": true,
-      "icon": "oritech:advanced_battery",
+      "icon": "oritech:superconductor",
       "title": "Power to carry",
       "frame": "task",
       "description": "Make an Advanced Battery: a lithium cell that rides in a vehicle or on your back and runs what you plug into it.",
@@ -931,7 +933,7 @@
     "route_airship": {
       "pillar": "move",
       "required": true,
-      "icon": "aeronautics:levitite",
+      "icon": "aeronautics:wooden_propeller",
       "title": "An airship",
       "frame": "task",
       "description": "Place levitite in an assembled ship. It floats on its own and holds the ship up with no burner lit.",
@@ -966,7 +968,7 @@
     "route_eyes": {
       "pillar": "explore",
       "required": true,
-      "icon": "minecraft:ender_eye",
+      "icon": "minecraft:blaze_powder",
       "title": "Eyes in the frame",
       "frame": "task",
       "description": "Make eyes of ender from ender pearls and blaze powder. Thrown, one flies toward the Sealed Gate and drops near it. Gather 12.",
@@ -982,7 +984,7 @@
     "route_stronghold": {
       "pillar": "explore",
       "required": true,
-      "icon": "minecraft:mossy_stone_bricks",
+      "icon": "minecraft:iron_bars",
       "title": "The stronghold",
       "frame": "task",
       "description": "Follow thrown eyes to the Sealed Gate in the Hardlands: a gatehouse over a stair down to a vault of twelve frames round a lava well.",
@@ -998,7 +1000,7 @@
     "route_gate": {
       "pillar": "fight",
       "required": true,
-      "icon": "minecraft:end_portal_frame",
+      "icon": "minecraft:eye_armor_trim_smithing_template",
       "title": "Pass the Sealed Gate",
       "frame": "task",
       "description": "The Wither's fall unseals every Sealed Gate. Until then the frames refuse eyes. After it, set an eye of ender in a frame of the gate's vault.",
@@ -1014,7 +1016,7 @@
     "route_end": {
       "pillar": "explore",
       "required": true,
-      "icon": "minecraft:end_stone",
+      "icon": "minecraft:chorus_flower",
       "title": "The End",
       "frame": "task",
       "description": "Set an eye in each of the Sealed Gate's twelve frames to open the way to the End, an island of pale stone over nothing. Go through.",
@@ -1030,7 +1032,7 @@
     "route_dragon": {
       "pillar": "fight",
       "required": true,
-      "icon": "minecraft:dragon_egg",
+      "icon": "minecraft:dragon_breath",
       "title": "The Ender Dragon falls",
       "frame": "challenge",
       "description": "The Ender Dragon circles the End's island, healed by crystals on the pillars. Break the crystals, then kill it.",
@@ -1046,7 +1048,7 @@
     "route_eclipse": {
       "pillar": "fight",
       "required": true,
-      "icon": "minecraft:end_crystal",
+      "icon": "minecraft:daylight_detector",
       "title": "Repel the Eclipse",
       "frame": "challenge",
       "description": "With the Seal broken, some days the sun goes dark at noon and the Starborn hunt. Their leader takes a trick from each crater it crosses. Drive them off before the light returns.",
@@ -1113,7 +1115,7 @@
       "after": [
         "root"
       ],
-      "icon": "minecraft:ender_eye",
+      "icon": "minecraft:ender_pearl",
       "title": "Pearl Recovery",
       "description": "Hammer the frame shown in the plan. Recover pearls from spare Eyes after opening the portal. Keep them for jumps between ledges. Use 1 × Ender Eye on the Pearl Recovery to get 1 × Ender Pearl.",
       "criteria": [

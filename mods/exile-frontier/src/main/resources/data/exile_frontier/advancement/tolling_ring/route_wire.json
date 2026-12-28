@@ -8,7 +8,7 @@
   "parent": "exile_frontier:tolling_ring/root",
   "display": {
     "icon": {
-      "id": "createaddition:copper_wire"
+      "id": "createaddition:copper_spool"
     },
     "title": {
       "translate": "exile_frontier.adv.tolling_ring.route_wire"

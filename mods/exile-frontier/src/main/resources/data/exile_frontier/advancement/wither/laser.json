@@ -8,7 +8,7 @@
   "parent": "exile_frontier:wither/current",
   "display": {
     "icon": {
-      "id": "oritech:laser_arm_block"
+      "id": "oritech:overcharged_crystal"
     },
     "title": {
       "translate": "exile_frontier.adv.wither.laser"

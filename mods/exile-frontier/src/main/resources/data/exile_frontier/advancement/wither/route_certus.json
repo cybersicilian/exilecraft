@@ -8,7 +8,7 @@
   "parent": "exile_frontier:wither/root",
   "display": {
     "icon": {
-      "id": "ae2:certus_quartz_crystal"
+      "id": "ae2:quartz_cluster"
     },
     "title": {
       "translate": "exile_frontier.adv.wither.route_certus"

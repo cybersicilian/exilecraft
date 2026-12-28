@@ -8,7 +8,7 @@
   "parent": "exile_frontier:first_spark/root",
   "display": {
     "icon": {
-      "id": "storagedrawers:oak_full_drawers_1"
+      "id": "storagedrawers:keyring"
     },
     "title": {
       "translate": "exile_frontier.adv.first_spark.route_drawers"

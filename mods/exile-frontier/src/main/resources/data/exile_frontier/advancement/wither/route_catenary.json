@@ -8,7 +8,7 @@
   "parent": "exile_frontier:wither/root",
   "display": {
     "icon": {
-      "id": "pantographsandwires:pantograph"
+      "id": "pantographsandwires:wire_coil"
     },
     "title": {
       "translate": "exile_frontier.adv.wither.route_catenary"

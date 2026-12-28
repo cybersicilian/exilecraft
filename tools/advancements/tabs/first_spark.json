@@ -425,7 +425,7 @@
       "pillar": "explore",
       "required": false,
       "hidden": true,
-      "icon": "minecraft:mossy_cobblestone",
+      "icon": "minecraft:tripwire_hook",
       "title": "Overgrown Reliquary",
       "description": "Search the Frontier jungles for an Overgrown Reliquary. Watch the dart holes and look for the mark above the levers.",
       "criteria": [
@@ -1253,7 +1253,7 @@
       ],
       "frame": "task",
       "required": false,
-      "icon": "alexscaves:scarlet_magnet",
+      "icon": "alexscaves:azure_magnet",
       "title": "Opposite Poles",
       "description": "Process both colours of neodymium with iron. Set a scarlet magnet and an azure magnet apart to compare their effects on loose iron.",
       "criteria": [
@@ -1308,7 +1308,7 @@
       ],
       "frame": "challenge",
       "required": false,
-      "icon": "alexscaves:magnetic_activator",
+      "icon": "alexscaves:magnetic_levitation_rail",
       "title": "The Floating Line",
       "description": "Make a magnetic activator with scrap and cinnabar. Lay four magnetic levitation rails and bring a minecart for the first run.",
       "criteria": [
@@ -2067,7 +2067,7 @@
     "route_core": {
       "pillar": "fight",
       "required": true,
-      "icon": "exile_frontier:splinter_core",
+      "icon": "exile_frontier:splinter_fang",
       "title": "The Splinter Core",
       "frame": "task",
       "description": "The Splinter Matriarch drops it. Pick it up where she fell.",
@@ -2085,7 +2085,7 @@
     "route_spark": {
       "pillar": "power",
       "required": true,
-      "icon": "createaddition:capacitor",
+      "icon": "createaddition:alternator",
       "title": "First spark",
       "frame": "task",
       "description": "Make a Capacitor (a copper sheet, a zinc sheet, paper and a signal torch) and place an LV Wire Connector (a copper ingot and 4 terracotta, at the Workbench).",
@@ -2104,7 +2104,7 @@
     "route_bronze": {
       "pillar": "fight",
       "required": true,
-      "icon": "alloyed:bronze_ingot",
+      "icon": "alloyed:bronze_block",
       "title": "Bronze",
       "frame": "task",
       "description": "Mine tin in stone between Y −16 and 80 and smelt it. Heat three copper ingots and one tin ingot in a mixer to produce four bronze ingots.",
@@ -2123,7 +2123,7 @@
     "route_wires": {
       "pillar": "power",
       "required": true,
-      "icon": "exile_core:red_wire",
+      "icon": "exile_core:breaker",
       "title": "Energy wires",
       "frame": "task",
       "description": "Collect 16 energy wires. Make two batches of eight. Each batch uses five conduit binder, two copper wires, a dye and a lead plate. Smelt a mixture of clay, gravel and sand to make binder.",
@@ -2142,7 +2142,7 @@
     "route_magnetic": {
       "pillar": "explore",
       "required": true,
-      "icon": "alexscaves:scarlet_neodymium_ingot",
+      "icon": "alexscaves:raw_scarlet_neodymium",
       "title": "The Magnetic Caves",
       "frame": "task",
       "description": "Go down into the Magnetic Caves, where loose iron floats and red and blue stone pull at each other.",
@@ -2158,7 +2158,7 @@
     "route_magnet": {
       "pillar": "make",
       "required": true,
-      "icon": "alexscaves:scarlet_magnet",
+      "icon": "alexscaves:magnetic_activator",
       "title": "Magnets",
       "frame": "task",
       "description": "Set a scarlet or azure neodymium ingot between two iron ingots vertically to make two alternator magnets. The large red and blue cave magnets also count.",
@@ -2174,7 +2174,7 @@
     "route_overhead": {
       "pillar": "power",
       "required": true,
-      "icon": "immersiveengineering:wirecoil_copper",
+      "icon": "immersiveengineering:connector_mv",
       "title": "Power across the yard",
       "frame": "challenge",
       "description": "Build an alternator with neodymium magnets, copper spools and graphite. Place it on a powered shaft. Set a treated post and run eight LV wire coils across the yard.",
@@ -2194,7 +2194,7 @@
     "route_generator": {
       "pillar": "power",
       "required": true,
-      "icon": "createdieselgenerators:burner",
+      "icon": "createdieselgenerators:canister",
       "title": "Burn plant oil for power",
       "frame": "task",
       "description": "Place a Burner and fill a bucket with plant oil. Press ten seeds in a basin for 100 mB of oil each. Craft the Burner at the Workbench.",
@@ -2210,7 +2210,7 @@
     "route_facade": {
       "pillar": "build",
       "required": true,
-      "icon": "exile_core:conduit_facade",
+      "icon": "exile_core:conduit_binder",
       "title": "Conduit facade",
       "frame": "task",
       "description": "8 conduit binder in a ring make a facade. It hides a wire run in the wall behind the look of a block.",
@@ -2226,7 +2226,7 @@
     "route_drawers": {
       "pillar": "store",
       "required": true,
-      "icon": "storagedrawers:oak_full_drawers_1",
+      "icon": "storagedrawers:keyring",
       "title": "Drawers",
       "frame": "task",
       "description": "Mill Starglass into resonium dust. Combine the dust with a chest and seven planks for a drawer. Keep more dust for the controller.",
@@ -2244,7 +2244,7 @@
     "route_controller": {
       "pillar": "store",
       "required": true,
-      "icon": "storagedrawers:controller",
+      "icon": "storagedrawers:balance_fill_upgrade",
       "title": "Drawer controller",
       "frame": "task",
       "description": "Place a Drawer Controller beside your drawers to sort items into them. Craft it at the Workbench with six stone, two brass ingots, a drawer, a precision mechanism and two resonium dust.",
@@ -2260,7 +2260,7 @@
     "route_vault": {
       "pillar": "store",
       "required": true,
-      "icon": "create:item_vault",
+      "icon": "create:brass_funnel",
       "title": "Item vault",
       "frame": "task",
       "description": "An iron sheet, a barrel and an iron ingot make a vault. Vaults set side by side join into one store that a funnel or chute can fill.",
@@ -2276,7 +2276,7 @@
     "route_computer": {
       "pillar": "make",
       "required": true,
-      "icon": "computercraft:computer_normal",
+      "icon": "computercraft:disk",
       "title": "A computer",
       "frame": "task",
       "description": "At the Workbench, make a Computer (iron and tin sheets, glass panes, an electron tube, copper wire, cinnabar) and Monitors (iron sheets, glass panes, a tube). Place both.",
@@ -2308,7 +2308,7 @@
     "route_wheels": {
       "pillar": "move",
       "required": true,
-      "icon": "simulated:steering_wheel",
+      "icon": "simulated:velocity_sensor",
       "title": "On wheels",
       "frame": "task",
       "description": "Build a contraption with a Physics Assembler and a Steering Wheel on it, and it comes loose from the ground and drives where you steer.",
@@ -2327,7 +2327,7 @@
     "route_cannon": {
       "pillar": "fight",
       "required": true,
-      "icon": "createbigcannons:solid_shot",
+      "icon": "createbigcannons:cannon_mount",
       "title": "Fire a cannon",
       "frame": "task",
       "description": "Place a Cannon Mount. Craft Solid Shot from four iron ingots, two iron nuggets and a wooden slab. Load the cannon, sit in its seat and fire.",
@@ -2343,7 +2343,7 @@
     "route_kitchen": {
       "pillar": "survive",
       "required": true,
-      "icon": "create:spout",
+      "icon": "create:whisk",
       "title": "Machine kitchen",
       "frame": "task",
       "description": "Place a Spout. Mix 2 sugar and water in a heated mixer for caramel and spout it into a bucket, or mix fruit, milk and caramel into milk tea and spout it into a cup.",
@@ -2395,7 +2395,7 @@
     "route_novice": {
       "pillar": "magic",
       "required": true,
-      "icon": "ars_nouveau:novice_spell_book",
+      "icon": "ars_nouveau:source_jar",
       "title": "Make a novice spell book or place a source jar",
       "frame": "task",
       "description": "Place a Source Jar to store Source, or infuse milled Starglass in a mana pool for source gems. Take two gems, a book, leather, gold and common ink to the Arcana Bench for a novice spell book.",
@@ -2430,7 +2430,7 @@
     "route_monument": {
       "pillar": "fight",
       "required": true,
-      "icon": "minecraft:prismarine_shard",
+      "icon": "minecraft:sea_lantern",
       "title": "Defeat an Elder Guardian or an Ice Maze creature",
       "frame": "challenge",
       "description": "Hunt a creature among the wrecks of the Ice Maze beyond the frozen ocean. An Elder Guardian also counts if you reach a Drowned Resonator in the Hardlands.",
@@ -2449,7 +2449,7 @@
     "route_shrine": {
       "pillar": "explore",
       "required": true,
-      "icon": "minecraft:mossy_cobblestone",
+      "icon": "exile_frontier:mossback_plinth",
       "title": "Find the Mossback shrine",
       "frame": "task",
       "description": "In the Verdigris Wilds, jungle 3,000-5,400 blocks out from the Foundry, a mossy shrine sinks into the ground. A great boulder lies curled on it.",
@@ -2465,7 +2465,7 @@
     "route_mossback": {
       "pillar": "fight",
       "required": true,
-      "icon": "exile_frontier:gearwork_heart",
+      "icon": "exile_frontier:mossback_plating",
       "title": "The Mossback Engine falls",
       "frame": "challenge",
       "description": "In the sunken shrine of the Verdigris Wilds, jungle 3,000-5,400 blocks out from the Foundry, fit 2 cogwheels, a shaft and a bronze ingot on the plinth, then turn the crank. The boulder uncurls.",

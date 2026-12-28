@@ -8,7 +8,7 @@
   "parent": "exile_frontier:foundry_keeper/route_frogport",
   "display": {
     "icon": {
-      "id": "create:stock_ticker"
+      "id": "create:redstone_requester"
     },
     "title": {
       "translate": "exile_frontier.adv.foundry_keeper.route_ticker"

@@ -2,7 +2,7 @@
   "parent": "exile_frontier:tolling_ring/route_fork",
   "display": {
     "icon": {
-      "id": "exile_frontier:bell_shard"
+      "id": "minecraft:bell"
     },
     "title": {
       "translate": "exile_frontier.adv.tolling_ring.route_ring"

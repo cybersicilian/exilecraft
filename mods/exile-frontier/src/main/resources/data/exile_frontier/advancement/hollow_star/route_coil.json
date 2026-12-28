@@ -12,7 +12,7 @@
   "parent": "exile_frontier:hollow_star/route_cannon",
   "display": {
     "icon": {
-      "id": "exile_core:pyrrhium_coil"
+      "id": "exile_core:resonance_coil"
     },
     "title": {
       "translate": "exile_frontier.adv.hollow_star.route_coil"

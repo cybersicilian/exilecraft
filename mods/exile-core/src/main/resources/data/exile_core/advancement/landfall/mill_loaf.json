@@ -8,7 +8,7 @@
   "parent": "exile_core:landfall/flour",
   "display": {
     "icon": {
-      "id": "exile_core:ash_flatbread"
+      "id": "minecraft:bread"
     },
     "title": {
       "translate": "exile_core.adv.landfall.mill_loaf"

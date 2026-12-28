@@ -3,7 +3,7 @@
   "mod": "exile_core",
   "title": "Hunting",
   "description": "Tracking and killing game, dressing it for pelt and meat, and the great monsters whose parts break off in the fight.",
-  "icon": "exile_core:pelt",
+  "icon": "minecraft:arrow",
   "background": "exile_core:textures/gui/advancements/backgrounds/hunting.png",
   "opens": [
     {
@@ -208,7 +208,7 @@
     "apex": {
       "parent": "sign",
       "frame": "challenge",
-      "icon": "minecraft:wither_skeleton_skull",
+      "icon": "exile_core:pelt_rug_tiger",
       "title": "Apex",
       "description": "Reach Hunting level 99. Kill an animal that drops a pelt, such as a tiger or a maned wolf. Tracking game and mounting trophies also train Hunting.",
       "criteria": [

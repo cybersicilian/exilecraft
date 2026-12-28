@@ -8,7 +8,7 @@
   "parent": "exile_frontier:ender_dragon/route_star",
   "display": {
     "icon": {
-      "id": "exile_core:geiger_counter"
+      "id": "exile_core:lead_glass"
     },
     "title": {
       "translate": "exile_frontier.adv.ender_dragon.route_geiger"

@@ -8,7 +8,7 @@
   "parent": "exile_core:glyphcraft/source",
   "display": {
     "icon": {
-      "id": "ars_nouveau:novice_spell_book"
+      "id": "ars_nouveau:scribes_table"
     },
     "title": {
       "translate": "exile_core.adv.glyphcraft.glyphs"

@@ -3,7 +3,7 @@
   "mod": "exile_commons",
   "title": "The Commons",
   "description": "Found a town, trade for garnet beads, fill the reeve's asks, open a shop and a bank, and link towns by rail.",
-  "icon": "exile_commons:garnet_bead",
+  "icon": "exile_commons:market_board",
   "background": "exile_core:textures/gui/advancements/backgrounds/commons.png",
   "opens": [
     {

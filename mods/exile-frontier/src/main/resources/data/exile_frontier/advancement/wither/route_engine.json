@@ -8,7 +8,7 @@
   "parent": "exile_frontier:wither/root",
   "display": {
     "icon": {
-      "id": "createdieselgenerators:diesel_engine"
+      "id": "createdieselgenerators:engine_piston"
     },
     "title": {
       "translate": "exile_frontier.adv.wither.route_engine"

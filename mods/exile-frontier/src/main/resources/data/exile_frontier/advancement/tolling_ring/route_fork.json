@@ -2,7 +2,7 @@
   "parent": "exile_frontier:tolling_ring/route_delve",
   "display": {
     "icon": {
-      "id": "exile_frontier:cracked_tuning_fork"
+      "id": "exile_frontier:mended_fork"
     },
     "title": {
       "translate": "exile_frontier.adv.tolling_ring.route_fork"

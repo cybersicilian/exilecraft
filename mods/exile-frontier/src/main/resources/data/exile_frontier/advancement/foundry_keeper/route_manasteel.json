@@ -12,7 +12,7 @@
   "parent": "exile_frontier:foundry_keeper/root",
   "display": {
     "icon": {
-      "id": "botania:manasteel_ingot"
+      "id": "botania:mana_pool"
     },
     "title": {
       "translate": "exile_frontier.adv.foundry_keeper.route_manasteel"

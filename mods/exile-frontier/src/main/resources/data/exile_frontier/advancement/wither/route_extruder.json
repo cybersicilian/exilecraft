@@ -8,7 +8,7 @@
   "parent": "exile_frontier:wither/root",
   "display": {
     "icon": {
-      "id": "create_mechanical_extruder:mechanical_extruder"
+      "id": "create_mechanical_extruder:mechanical_brass_extruder"
     },
     "title": {
       "translate": "exile_frontier.adv.wither.route_extruder"

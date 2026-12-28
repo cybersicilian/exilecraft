@@ -8,7 +8,7 @@
   "parent": "exile_frontier:ender_dragon/root",
   "display": {
     "icon": {
-      "id": "minecraft:ender_eye"
+      "id": "minecraft:ender_pearl"
     },
     "title": {
       "translate": "exile_frontier.adv.ender_dragon.frame_pearl_recovery"

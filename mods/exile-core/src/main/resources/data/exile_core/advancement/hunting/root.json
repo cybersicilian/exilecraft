@@ -1,7 +1,7 @@
 {
   "display": {
     "icon": {
-      "id": "exile_core:pelt"
+      "id": "minecraft:arrow"
     },
     "title": {
       "translate": "exile_core.adv.hunting.root"

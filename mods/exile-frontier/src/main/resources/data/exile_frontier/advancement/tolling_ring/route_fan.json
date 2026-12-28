@@ -8,7 +8,7 @@
   "parent": "exile_frontier:tolling_ring/route_press",
   "display": {
     "icon": {
-      "id": "create:encased_fan"
+      "id": "create:propeller"
     },
     "title": {
       "translate": "exile_frontier.adv.tolling_ring.route_fan"

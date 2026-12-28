@@ -2,7 +2,7 @@
   "parent": "exile_frontier:ender_dragon/root",
   "display": {
     "icon": {
-      "id": "minecraft:nether_star"
+      "id": "minecraft:wither_rose"
     },
     "title": {
       "translate": "exile_frontier.adv.ender_dragon.route_star"

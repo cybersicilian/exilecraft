@@ -2,7 +2,7 @@
   "parent": "exile_core:alchemy/flask",
   "display": {
     "icon": {
-      "id": "exile_core:flask"
+      "id": "minecraft:honey_bottle"
     },
     "title": {
       "translate": "exile_core.adv.alchemy.elixir"

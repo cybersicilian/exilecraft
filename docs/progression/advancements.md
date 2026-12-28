@@ -138,9 +138,14 @@ the tab's sidecar and the lang, and `--check` fails when anything is stale. Neve
 | `pillar` | Act tabs: required on every node, one of the ten pillars. Source only (never written to the generated files); the coverage check reads it. A trade node may carry one. |
 | `gaps` (tab) | `{"<pillar>" or "required": "why"}`: why an act tab has no node for a pillar whose ladder cell is built or wired that act, or fewer than 15 required nodes. An entry that no longer holds, or has no reason, fails the check. |
 | `give` | `item` or `item*count`, given when earned (a generated function reward). Rare; never XP or coins. |
-| `icon` | Required on every node; the item the tree and toast draw. |
+| `icon` | Required. Pick a different item for every step in a tab, including its root. The Ledger, toast and wiki use it. |
 | `recipe_items` | Optional ordered list of output IDs, e.g. `["legendary_monsters:eye_of_air"]` for a boss locator. Overrides item criteria and linked route choices. Use `[]` to omit previews. Run `tools/advancements/gen.py` to update `assets/exile_core/progress/recipes.json`. The wiki and Ledger look up the actual ingredients and process independently. |
 | `description` | What to do and how, in plain words with numbers: where it is found, what makes it, which key. No diary voice, aphorism or design note. Every tab keeps it within 220 characters (`labels.py`). |
+
+For `route_*` milestones, set `icon` on the step in `tools/stages/spine.json` and run `tools/stages/route.py`
+before regenerating advancements. The first way supplies the default icon. A different icon can show the tool,
+ingredient or result that distinguishes the milestone from that way. Keep the first way’s mod condition
+(`requires`, generated) and check the rendered art at 16 px. Different item IDs can share a model.
 
 Criteria (`kind`), using the pack's **match grammar**: an id, a glob with `*`, a `#tag`, alternatives joined by `|`.
 Every criterion may carry **`say`**, its checklist line (at most 40 characters: "3 logs", "Place a pit kiln", "Kill the

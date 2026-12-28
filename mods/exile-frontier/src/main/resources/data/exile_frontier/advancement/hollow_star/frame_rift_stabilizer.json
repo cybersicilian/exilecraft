@@ -8,7 +8,7 @@
   "parent": "exile_frontier:hollow_star/root",
   "display": {
     "icon": {
-      "id": "minecraft:crying_obsidian"
+      "id": "minecraft:obsidian"
     },
     "title": {
       "translate": "exile_frontier.adv.hollow_star.frame_rift_stabilizer"

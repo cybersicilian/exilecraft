@@ -8,7 +8,7 @@
   "parent": "exile_core:landfall/turning",
   "display": {
     "icon": {
-      "id": "create:windmill_bearing"
+      "id": "create:flywheel"
     },
     "title": {
       "translate": "exile_core.adv.landfall.windmill"

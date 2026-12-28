@@ -2,7 +2,7 @@
   "parent": "exile_frontier:ender_dragon/route_end",
   "display": {
     "icon": {
-      "id": "minecraft:dragon_egg"
+      "id": "minecraft:dragon_breath"
     },
     "title": {
       "translate": "exile_frontier.adv.ender_dragon.route_dragon"

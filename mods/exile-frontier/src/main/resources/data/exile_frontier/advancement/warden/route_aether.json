@@ -2,7 +2,7 @@
   "parent": "exile_frontier:warden/route_gimbal",
   "display": {
     "icon": {
-      "id": "minecraft:glowstone"
+      "id": "minecraft:water_bucket"
     },
     "title": {
       "translate": "exile_frontier.adv.warden.route_aether"

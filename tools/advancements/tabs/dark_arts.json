@@ -3,7 +3,7 @@
   "mod": "exile_core",
   "title": "The Dark Arts",
   "description": "Build a dark altar and a blood altar, raise servants, carve sigils and open the Demon Realm.",
-  "icon": "goety:dark_wand",
+  "icon": "goety:black_book",
   "background": "exile_core:textures/gui/advancements/backgrounds/dark_arts.png",
   "opens": [
     {
@@ -85,7 +85,7 @@
         "exile_frontier:wither/root"
       ],
       "frame": "goal",
-      "icon": "neovitae:bloodstone",
+      "icon": "neovitae:prismatic_demonite",
       "title": "The Demon Realm",
       "description": "Open the way to the Demon Realm, behind the altar's hunger, and walk its corridors of red stone.",
       "criteria": [

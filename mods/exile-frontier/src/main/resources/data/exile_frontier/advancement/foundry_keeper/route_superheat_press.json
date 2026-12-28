@@ -2,7 +2,7 @@
   "parent": "exile_frontier:foundry_keeper/root",
   "display": {
     "icon": {
-      "id": "minecraft:diamond_block"
+      "id": "minecraft:diamond"
     },
     "title": {
       "translate": "exile_frontier.adv.foundry_keeper.route_superheat_press"

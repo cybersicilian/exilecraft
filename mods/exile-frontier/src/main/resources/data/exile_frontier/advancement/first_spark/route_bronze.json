@@ -12,7 +12,7 @@
   "parent": "exile_frontier:first_spark/root",
   "display": {
     "icon": {
-      "id": "alloyed:bronze_ingot"
+      "id": "alloyed:bronze_block"
     },
     "title": {
       "translate": "exile_frontier.adv.first_spark.route_bronze"

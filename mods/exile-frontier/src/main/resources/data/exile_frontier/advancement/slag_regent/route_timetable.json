@@ -8,7 +8,7 @@
   "parent": "exile_frontier:slag_regent/route_rails",
   "display": {
     "icon": {
-      "id": "create:schedule"
+      "id": "create:railway_casing"
     },
     "title": {
       "translate": "exile_frontier.adv.slag_regent.route_timetable"

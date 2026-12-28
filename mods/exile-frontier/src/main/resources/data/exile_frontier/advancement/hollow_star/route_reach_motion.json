@@ -2,7 +2,7 @@
   "parent": "exile_frontier:hollow_star/route_stabilizer",
   "display": {
     "icon": {
-      "id": "minecraft:clock"
+      "id": "exile_frontier:winding_key"
     },
     "title": {
       "translate": "exile_frontier.adv.hollow_star.route_reach_motion"

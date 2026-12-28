@@ -2,7 +2,7 @@
   "parent": "exile_frontier:hollow_star/root",
   "display": {
     "icon": {
-      "id": "exile_frontier:lodestar"
+      "id": "exile_frontier:starwatch_chart_fall"
     },
     "title": {
       "translate": "exile_frontier.adv.hollow_star.route_lodestar"

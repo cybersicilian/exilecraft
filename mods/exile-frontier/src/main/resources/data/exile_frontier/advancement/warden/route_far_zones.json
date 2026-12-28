@@ -8,7 +8,7 @@
   "parent": "exile_frontier:warden/route_warden",
   "display": {
     "icon": {
-      "id": "twilightforest:snow_queen_trophy"
+      "id": "twilightforest:ice_bomb"
     },
     "title": {
       "translate": "exile_frontier.adv.warden.route_far_zones"

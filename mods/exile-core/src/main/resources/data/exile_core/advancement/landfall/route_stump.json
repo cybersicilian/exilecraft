@@ -2,7 +2,7 @@
   "parent": "exile_core:landfall/route_awake",
   "display": {
     "icon": {
-      "id": "exile_core:oak_crafting_stump"
+      "id": "minecraft:stick"
     },
     "title": {
       "translate": "exile_core.adv.landfall.route_stump"

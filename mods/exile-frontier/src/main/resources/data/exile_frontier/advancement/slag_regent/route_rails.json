@@ -8,7 +8,7 @@
   "parent": "exile_frontier:slag_regent/root",
   "display": {
     "icon": {
-      "id": "create:track_station"
+      "id": "create:track"
     },
     "title": {
       "translate": "exile_frontier.adv.slag_regent.route_rails"

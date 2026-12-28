@@ -1,7 +1,7 @@
 {
   "display": {
     "icon": {
-      "id": "minecraft:wheat_seeds"
+      "id": "minecraft:hay_block"
     },
     "title": {
       "translate": "exile_core.adv.fields.root"

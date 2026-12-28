@@ -12,7 +12,7 @@
   "parent": "exile_frontier:tolling_ring/route_delve",
   "display": {
     "icon": {
-      "id": "apotheosis:gem"
+      "id": "apotheosis:sigil_of_socketing"
     },
     "title": {
       "translate": "exile_frontier.adv.tolling_ring.route_socket"

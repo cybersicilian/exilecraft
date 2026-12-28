@@ -8,7 +8,7 @@
   "parent": "exile_frontier:first_spark/root",
   "display": {
     "icon": {
-      "id": "simulated:steering_wheel"
+      "id": "simulated:velocity_sensor"
     },
     "title": {
       "translate": "exile_frontier.adv.first_spark.route_wheels"

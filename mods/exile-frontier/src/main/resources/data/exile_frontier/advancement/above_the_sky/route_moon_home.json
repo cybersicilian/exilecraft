@@ -2,7 +2,7 @@
   "parent": "exile_frontier:above_the_sky/route_shulker",
   "display": {
     "icon": {
-      "id": "minecraft:red_bed"
+      "id": "minecraft:glass"
     },
     "title": {
       "translate": "exile_frontier.adv.above_the_sky.route_moon_home"

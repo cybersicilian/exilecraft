@@ -12,7 +12,7 @@
   "parent": "exile_frontier:slag_regent/route_timetable",
   "display": {
     "icon": {
-      "id": "create:track_station"
+      "id": "create:track_signal"
     },
     "title": {
       "translate": "exile_frontier.adv.slag_regent.route_rail_town"

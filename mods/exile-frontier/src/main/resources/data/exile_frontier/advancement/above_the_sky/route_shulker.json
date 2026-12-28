@@ -2,7 +2,7 @@
   "parent": "exile_frontier:above_the_sky/route_outer",
   "display": {
     "icon": {
-      "id": "minecraft:shulker_box"
+      "id": "minecraft:bundle"
     },
     "title": {
       "translate": "exile_frontier.adv.above_the_sky.route_shulker"

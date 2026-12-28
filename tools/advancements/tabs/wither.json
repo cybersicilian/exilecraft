@@ -4,7 +4,7 @@
   "act": 7,
   "title": "The Wither",
   "description": "Open the Otherside, grow certus and fluix, run machines on current, refine oil, and kill the Wither.",
-  "icon": "minecraft:wither_skeleton_skull",
+  "icon": "minecraft:wither_rose",
   "background": "exile_core:textures/gui/advancements/backgrounds/wither.png",
   "gaps": {
     "survive": "Supercharging a Ritual Cairn takes the Wither's Nether Star, so the step is Act 8's: ender_dragon/beacon.",
@@ -39,7 +39,7 @@
       "pillar": "explore",
       "parent": "heart_of_the_deep",
       "frame": "goal",
-      "icon": "deeperdarker:heart_of_the_deep",
+      "icon": "deeperdarker:gloomsherd",
       "title": "The Otherside",
       "description": "Set the Heart of the Deep in the frame at the centre of an ancient city to open the Otherside. Go through.",
       "criteria": [
@@ -177,7 +177,7 @@
     "refinery": {
       "pillar": "make",
       "parent": "current",
-      "icon": "oritech:refinery_block",
+      "icon": "oritech:still_diesel_bucket",
       "title": "Crude",
       "description": "Crude oil wells up from the ground in places. Bucket some and place a Refinery to split it into fuels.",
       "criteria": [
@@ -232,7 +232,7 @@
       "pillar": "power",
       "parent": "current",
       "frame": "goal",
-      "icon": "oritech:laser_arm_block",
+      "icon": "oritech:overcharged_crystal",
       "title": "Power as light",
       "description": "Place a Laser Arm. It carries power as a beam across open air, where no wire runs.",
       "criteria": [
@@ -406,7 +406,7 @@
       "pillar": "fight",
       "parent": "three_skulls",
       "frame": "challenge",
-      "icon": "minecraft:wither_skeleton_skull",
+      "icon": "minecraft:bone_block",
       "title": "The Wither",
       "description": "On the Tithe Court's dais, set 4 soul sand in a T and the 3 skulls on top to call the Wither. It can't be fought from outside the court. Kill it.",
       "criteria": [
@@ -619,7 +619,7 @@
       "parent": "current",
       "required": false,
       "frame": "task",
-      "icon": "oritech:pump_block",
+      "icon": "minecraft:water_bucket",
       "title": "Water That Never Runs Out",
       "description": "Place a pump in a body of water. It draws water without draining the source.",
       "criteria": [
@@ -671,7 +671,7 @@
       "pillar": "build",
       "parent": "silicon",
       "required": false,
-      "icon": "ae2:inscriber",
+      "icon": "ae2:quartz_vibrant_glass",
       "title": "A Clean Room",
       "description": "Seal a room with few doors, filter its air, and line it with plastic, concrete, glass or sheet metal. The scan names it a clean room.",
       "criteria": [
@@ -703,7 +703,7 @@
     "route_heart": {
       "pillar": "fight",
       "required": true,
-      "icon": "deeperdarker:heart_of_the_deep",
+      "icon": "deeperdarker:soul_crystal",
       "title": "The Heart of the Deep",
       "frame": "task",
       "description": "The Warden drops the Heart of the Deep. Pick it up where it fell.",
@@ -718,7 +718,7 @@
     "route_otherside": {
       "pillar": "explore",
       "required": true,
-      "icon": "deeperdarker:heart_of_the_deep",
+      "icon": "deeperdarker:ancient_compass",
       "title": "The Otherside",
       "frame": "task",
       "description": "Set the Heart of the Deep in the frame at the centre of an ancient city to open the Otherside. Go through.",
@@ -750,7 +750,7 @@
     "route_certus": {
       "pillar": "magic",
       "required": true,
-      "icon": "ae2:certus_quartz_crystal",
+      "icon": "ae2:quartz_cluster",
       "title": "Certus",
       "frame": "task",
       "description": "Certus quartz grows in a pool of Liquid Resonance, like frost on glass. Grow a crystal.",
@@ -766,7 +766,7 @@
     "route_fluix": {
       "pillar": "store",
       "required": true,
-      "icon": "ae2:fluix_crystal",
+      "icon": "ae2:fluix_block",
       "title": "Fluix",
       "frame": "task",
       "description": "Charge certus under a spout of Liquid Resonance, then drop it in water with cinnabar dust and nether quartz. It turns to fluix, the network's crystal.",
@@ -782,7 +782,7 @@
     "route_current": {
       "pillar": "make",
       "required": true,
-      "icon": "oritech:powered_furnace_block",
+      "icon": "oritech:magnetic_coil",
       "title": "Current",
       "frame": "task",
       "description": "Place an electric machine that runs off a wire: a powered furnace, pulverizer, centrifuge, assembler or foundry.",
@@ -816,7 +816,7 @@
     "route_oil": {
       "pillar": "make",
       "required": true,
-      "icon": "oritech:refinery_block",
+      "icon": "oritech:still_oil_bucket",
       "title": "Crude oil and a refinery",
       "frame": "task",
       "description": "Crude oil wells up from the ground in places. Bucket some and place a Refinery to split it into fuels.",
@@ -832,7 +832,7 @@
     "route_engine": {
       "pillar": "power",
       "required": true,
-      "icon": "createdieselgenerators:diesel_engine",
+      "icon": "createdieselgenerators:engine_piston",
       "title": "Combustion",
       "frame": "task",
       "description": "Place a Diesel Engine and run it on the oil's light fuel. A large engine, built longer cylinder by cylinder, turns a shaft hardest.",
@@ -848,7 +848,7 @@
     "route_asphalt": {
       "pillar": "build",
       "required": true,
-      "icon": "createdieselgenerators:asphalt_block",
+      "icon": "createdieselgenerators:sheet_metal_panel",
       "title": "A paved road",
       "frame": "task",
       "description": "Bind gravel with the heavy end of the oil into asphalt. Gather 8 blocks: a road of it doesn't rut.",
@@ -864,7 +864,7 @@
     "route_catenary": {
       "pillar": "move",
       "required": true,
-      "icon": "pantographsandwires:pantograph",
+      "icon": "pantographsandwires:wire_coil",
       "title": "Under the wire",
       "frame": "task",
       "description": "String overhead wire above the track with wire coils and put a Pantograph on the train's roof. It draws power as it runs.",
@@ -880,7 +880,7 @@
     "route_laser": {
       "pillar": "power",
       "required": true,
-      "icon": "oritech:laser_arm_block",
+      "icon": "oritech:flux_gate",
       "title": "Power as light",
       "frame": "task",
       "description": "Place a Laser Arm. It carries power as a beam across open air, where no wire runs.",
@@ -896,7 +896,7 @@
     "route_silicon": {
       "pillar": "make",
       "required": true,
-      "icon": "ae2:silicon",
+      "icon": "ae2:silicon_press",
       "title": "Silicon",
       "frame": "task",
       "description": "Reduce quartz, carbon and sand in a furnace to silicon, the wafer processors are printed on.",
@@ -912,7 +912,7 @@
     "route_cleanroom": {
       "pillar": "build",
       "required": true,
-      "icon": "ae2:inscriber",
+      "icon": "ae2:quartz_block",
       "title": "Seal a clean room",
       "frame": "task",
       "description": "Seal a room with few doors, filter its air, and line it with plastic, concrete, glass or sheet metal. The scan names it a clean room.",
@@ -928,7 +928,7 @@
     "route_processor": {
       "pillar": "make",
       "required": true,
-      "icon": "ae2:logic_processor",
+      "icon": "ae2:logic_processor_press",
       "title": "Printed in a clean room",
       "frame": "challenge",
       "description": "Press circuits onto silicon in an Inscriber inside a sealed, filtered clean room for a logic, calculation or engineering processor.",
@@ -947,7 +947,7 @@
     "route_extruder": {
       "pillar": "make",
       "required": true,
-      "icon": "create_mechanical_extruder:mechanical_extruder",
+      "icon": "create_mechanical_extruder:mechanical_brass_extruder",
       "title": "Stone without end",
       "frame": "task",
       "description": "Place a Mechanical Extruder where lava and water meet. It pushes out stone without end, a quarry that never empties.",
@@ -1000,7 +1000,7 @@
     "route_ink": {
       "pillar": "magic",
       "required": true,
-      "icon": "irons_spellbooks:legendary_ink",
+      "icon": "irons_spellbooks:scroll",
       "title": "Legendary ink",
       "frame": "task",
       "description": "Feed a blaze cake to the burner under a mixer. While the flame is blue, mix epic ink with certus to make legendary ink for your next spell book.",
@@ -1036,7 +1036,7 @@
     "route_castle": {
       "pillar": "explore",
       "required": true,
-      "icon": "minecraft:iron_bars",
+      "icon": "minecraft:iron_door",
       "title": "The Lost Castle",
       "frame": "task",
       "description": "Far past the settled lands stands the Lost Castle, its keep shut. Find it.",
@@ -1054,7 +1054,7 @@
     "route_sun": {
       "pillar": "fight",
       "required": true,
-      "icon": "aether:hellfire_stone",
+      "icon": "aether:gold_dungeon_key",
       "title": "The Sun Spirit",
       "frame": "challenge",
       "description": "The Sun Spirit keeps the gold dungeon at the top of the Aether. Kill it.",
@@ -1070,7 +1070,7 @@
     "route_court": {
       "pillar": "explore",
       "required": true,
-      "icon": "minecraft:nether_bricks",
+      "icon": "exile_frontier:tithe_dais",
       "title": "Find the Tithe Court",
       "frame": "task",
       "description": "Some Nether fortresses carry a round court on a bridge junction, floored in tithe brick, with a steel-rimmed dais at its centre. The Wither can be called nowhere else.",
@@ -1086,7 +1086,7 @@
     "route_skulls": {
       "pillar": "fight",
       "required": true,
-      "icon": "minecraft:wither_skeleton_skull",
+      "icon": "minecraft:soul_torch",
       "title": "Three skulls",
       "frame": "task",
       "description": "Wither skeletons in Nether fortresses sometimes drop their skulls. Gather 3 skulls and 4 soul sand.",
@@ -1102,7 +1102,7 @@
     "route_wither": {
       "pillar": "fight",
       "required": true,
-      "icon": "minecraft:wither_skeleton_skull",
+      "icon": "minecraft:nether_star",
       "title": "The Wither falls",
       "frame": "challenge",
       "description": "On the Tithe Court's dais, set 4 soul sand in a T and the 3 skulls on top to call the Wither. It can't be fought from outside the court. Kill it.",

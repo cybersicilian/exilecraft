@@ -8,7 +8,7 @@
   "parent": "exile_frontier:first_spark/root",
   "display": {
     "icon": {
-      "id": "createbigcannons:solid_shot"
+      "id": "createbigcannons:cannon_mount"
     },
     "title": {
       "translate": "exile_frontier.adv.first_spark.route_cannon"

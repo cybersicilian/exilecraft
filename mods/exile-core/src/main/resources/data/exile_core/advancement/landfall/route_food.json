@@ -2,7 +2,7 @@
   "parent": "exile_core:landfall/route_stump",
   "display": {
     "icon": {
-      "id": "minecraft:leather"
+      "id": "minecraft:cooked_chicken"
     },
     "title": {
       "translate": "exile_core.adv.landfall.route_food"

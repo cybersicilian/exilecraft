@@ -2,7 +2,7 @@
   "parent": "exile_frontier:foundry_keeper/route_stair",
   "display": {
     "icon": {
-      "id": "exile_frontier:keepers_crucible"
+      "id": "minecraft:lectern"
     },
     "title": {
       "translate": "exile_frontier.adv.foundry_keeper.route_call"

@@ -12,7 +12,7 @@
   "parent": "exile_frontier:shards_and_steam/root",
   "display": {
     "icon": {
-      "id": "exile_frontier:harmonizer"
+      "id": "exile_frontier:shardglass_cluster"
     },
     "title": {
       "translate": "exile_frontier.adv.shards_and_steam.backlash"
