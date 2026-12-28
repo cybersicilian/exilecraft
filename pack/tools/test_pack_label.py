@@ -31,30 +31,25 @@ class PackLabelTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 STAGE(manifest, game)
 
-    def test_shipped_layouts_show_the_label_above_the_footer_or_below_the_tip(self):
+    def test_shipped_layouts_have_one_version_owner_per_screen(self):
         hashes = {entry["file"]: entry["hash"] for entry in tomllib.loads((PACK / "index.toml").read_text())["files"]}
         for screen in ("title_screen", "loading_overlay"):
             name = f"config/fancymenu/customization/exilecraft_{screen}.txt"
             path = PACK / name
             self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), hashes[name])
+            if screen == "title_screen":
+                # Core renders the staged label together with FancyMenu's live branding.
+                self.assertNotIn(LABEL, path.read_text())
+                core = PACK.parent / "mods/exile-core/src/main"
+                mixins = json.loads((core / "resources/exile_core.mixins.json").read_text())
+                self.assertEqual(mixins["client"].count("ui.TitleBrandingMixin"), 1)
+                continue
             blocks = [dict(line.strip().split(" = ", 1) for line in block.splitlines())
                       for block in re.findall(r"^element \{\n(.*?)^\}", path.read_text(), re.M | re.S)]
             label, = (b for b in blocks if b.get("source") == "[source:local]/" + LABEL)
             self.assertEqual((label["element_type"], label["source_mode"]), ("text_v2", "resource"))
             self.assertEqual((label["anchor_point"], label["interactable"]), ("bottom-left", "false"))
             top = int(label["y"])
-            if screen == "title_screen":
-                # FancyMenu 3.11 text_v2 adds a 1px inset and 2px of classic padding.
-                inset = 1 + 2
-                self.assertEqual(label["stay_on_screen"], "false")  # Don't clamp the empty left padding.
-                self.assertEqual(int(label["x"]) + inset, 2)  # NeoForge branding column
-                self.assertGreaterEqual(int(label["height"]), 9 + 2 * inset)
-                text_top = top + inset
-                self.assertGreaterEqual(-30 - text_top, 10)  # Match at least the native row pitch.
-                # The last button row ends at height/4 + 32 + 72 + 12 + 20.
-                for height in (240, 360, 480):
-                    self.assertGreaterEqual(height + text_top, height // 4 + 136 + 2)
-            else:
-                self.assertLessEqual(top + 9, 0)
-                tip, = (b for b in blocks if b["instance_identifier"] == "exilecraft-loading-lore")
-                self.assertGreaterEqual(top, int(tip["y"]) + 9)
+            self.assertLessEqual(top + 9, 0)
+            tip, = (b for b in blocks if b["instance_identifier"] == "exilecraft-loading-lore")
+            self.assertGreaterEqual(top, int(tip["y"]) + 9)

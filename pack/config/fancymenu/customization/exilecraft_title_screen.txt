@@ -66,29 +66,6 @@ element {
   layer_hidden_in_editor = false
 }
 
-element {
-  source = [source:local]/config/exile_core/pack_version.txt
-  source_mode = resource
-  element_type = text_v2
-  instance_identifier = exilecraft-title-version
-  interactable = false
-  user_scrolling = false
-  auto_line_wrapping = false
-  parse_markdown = false
-  scale = 1.0
-  appearance_delay = no_delay
-  fade_in_v2 = no_fading
-  anchor_point = bottom-left
-  x = -1
-  y = -45
-  width = 300
-  height = 15
-  stretch_x = false
-  stretch_y = false
-  stay_on_screen = false
-  layer_hidden_in_editor = false
-}
-
 deep_element {
   element_type = title_screen_logo
   instance_identifier = deep:title_screen_logo

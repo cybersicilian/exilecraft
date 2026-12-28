@@ -216,6 +216,7 @@
     "character.ServerEntrySlotsMixin",
     "character.DoorWorldsMixin",
     "MenuBackdropMixin",
+    "ui.TitleBrandingMixin",
     "character.DoorServersMixin",
     "character.PlayerInfoSkinMixin",
     "character.PlayerInfoAccessor",
