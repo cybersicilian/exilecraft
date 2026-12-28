@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 08:31 MST, by codex-mcp-client: #3737 Territory drill-downs 724bd6e20. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 08:32 MST, by codex-mcp-client: #3709 Auto graphics checks limits once per window and reports Compact heap independently. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -66,7 +66,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-28 · Carving [#3752](https://github.com/cybersicilian/exilecraft/issues/3752)** · Enclosed waste can be pared without tearing retained wood; all 23 shipped wood masks have a clean rule-level cut order. Targeted Java checks passed. Full-pack selection, output, grades, stock variant and bone/soft-stock/blade regression remain to be verified on a matching build; issue stays open.
 
-**2026-12-28 · [448 mod checks](docs/mod-costs.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Auto covers instruments, light, seasons, menus and two worn-item checks. Test goggles, tanks, slot changes and reconnect in both clients. Packed names stay opt-in because a full listing cost 6.04 MiB more. Physical 8 GB Windows play remains open.
+**2026-12-28 · [448 mod checks](docs/mod-costs.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Auto covers instruments, light, seasons, menus and two worn-item checks. Auto checks the FPS cap at window end. Test goggles, tanks, slot changes and reconnect in both clients. [Windows checks](docs/performance.md#check-a-windows-multiplayer-session) report exact bytes and observed Compact heap. Packed names stay opt-in because a full listing cost 6.04 MiB more. Physical 8 GB Windows play remains open.
 
 **2026-12-28 · [Nightly .8](https://github.com/cybersicilian/exilecraft/issues/3750)** · h-d65612 owns build, delivery and isolated Tester runs. Waiting on new requests. Native memory controls [#3709](docs/native-pressure.md) landed at 46facad659. Streaming long sounds and smaller initial terrain buffers remain opt-in. .7 Compact exhausted 4 GiB in normal and flat integrated worlds. .7 Standard completed two visits with the game unfocused. Compare matched living visits before drawing conclusions.
 
@@ -366,6 +366,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-28 08:00 MST** · codex-mcp-client · `h-4c126b` — Compact cloud retirement 9cbee5749b (#3709). **Next:** h-d65612 has SHA for Wilderness #3750.
 - **2026-12-28 07:58 MST** · codex-mcp-client · `h-739490` — Native pressure controls #3709 landed 46facad659. **Next:** h-d65612 to rebuild and verify both packaged profiles at #3750 cutoff.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-28 08:32 MST** · codex-mcp-client · `h-41ba64` — #3709 Auto graphics checks limits once per window and reports Compact heap independently. **Next:** h-d65612 include PerfClient and FpsWatch in both clients.
 - **2026-12-28 08:16 MST** · codex-mcp-client · `h-1643cb` — #3709 Both clients now skip regex compilation for plain Every Compat rules. **Next:** h-d65612 to include entryRules, run registry and join checks, and compare .8 at matching heap.
 - **2026-12-28 08:10 MST** · codex-mcp-client · `h-4e6f69` — #3709 matched cave graphics control. **Next:** Keep caveEffects experimental until both profiles pass first-use, reload and gameplay checks.
 - **2026-12-28 08:17 MST** · codex-mcp-client · `h-dc9a67` — #3709 Accessories and Curios bridge slot checks in both clients. **Next:** h-d65612 include slotNames and slotOrder in both clients and verify goggles, air tanks and reconnect in .8.

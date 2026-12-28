@@ -68,6 +68,34 @@ try {
         @{N='InitialPixels';E={if ($_.WorldEntries -gt 0) { 1639680 }}}
     $cap = Invoke-Test $actual
     Assert-Test ($cap.ObservedHeapMiB -eq 4096 -and $cap.HeapMatchesRequest -and $cap.InitialPixels -eq 1639680 -and $cap.ObservedProcessors -eq 4) 'actual hardware'
+    Assert-Test ($null -eq $cap.Within6GB -and $null -eq $cap.ProcessPeakWorkingSetBytes) 'no inference from rounded values'
+    # A one-byte excess is invisible in rounded MiB. The process lifetime peak can precede sampling.
+    $exactRun = $actual | Select-Object *,@{N='GamePid';E={'456'}},@{N='WorkingSetBytes';E={if ($_.Phase -ne 'end') {5800000000L}}},
+        @{N='PeakWorkingSetBytes';E={if ($_.Phase -ne 'end') {6000000000L}}}
+    $exactRun | Where-Object Phase -ne end | ForEach-Object {
+        $_.WorkingSetMiB = [math]::Round($_.WorkingSetBytes / 1MB)
+        $_.PeakWorkingSetMiB = [math]::Round($_.PeakWorkingSetBytes / 1MB)
+    }
+    $exactReport = Invoke-Test $exactRun
+    Assert-Test ($exactReport.Within6GB -and $exactReport.Within6GiB -and $exactReport.ObservedOver6GBBytes -eq 0) 'inclusive decimal threshold'
+    Assert-Test ($exactReport.Intervals[-1].WorkingSetMaxBytes -eq 5800000000L -and $exactReport.Intervals[0].WorkingSetMedianBytes -eq 5800000000L) 'sampled bytes'
+    $exactRun[-2].PeakWorkingSetBytes = 6000000001L
+    $over = Invoke-Test $exactRun
+    Assert-Test ($false -eq $over.Within6GB -and $over.Within6GiB -and $over.ObservedOver6GBBytes -eq 1) 'one byte over decimal budget'
+    $exactRun[-2].PeakWorkingSetBytes = 6GB + 1
+    $exactRun[-2].PeakWorkingSetMiB = 6144
+    $over = Invoke-Test $exactRun
+    Assert-Test ($false -eq $over.Within6GiB -and $over.ProcessPeakWorkingSetBytes -eq (6GB+1)) 'one byte over binary budget'
+    $truncated = Invoke-Test $exactRun[0..25]
+    Assert-Test ($null -eq $truncated.Within6GB) 'no threshold verdict on truncation'
+    $exactRun[-1].GamePid = '888'
+    Assert-Refused $exactRun 'Process changed'
+    $exactRun[-1].GamePid = '456'
+    $exactRun[10].PeakWorkingSetBytes = 5999999999L
+    Assert-Refused $exactRun 'Invalid working set peak'
+    $exactRun[10].PeakWorkingSetBytes = 6000000000L
+    $exactRun[10].WorkingSetMiB = 100
+    Assert-Refused $exactRun 'disagree with MiB'
     $actual[12].ObservedHeapMiB = 6144
     Assert-Refused $actual 'Changed client counter'
     $actual[12].ObservedHeapMiB = 4096

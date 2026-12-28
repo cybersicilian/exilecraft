@@ -106,6 +106,31 @@ class PerfRulesTest {
     }
 
     @Test
+    void readsLiveFloorOnlyAtWindowBoundaries() {
+        var watch = new FpsWatch(FpsWatch.Settings.DEFAULTS);
+        var reads = new java.util.concurrent.atomic.AtomicInteger();
+        java.util.function.DoubleSupplier floor = () -> reads.incrementAndGet() == 2 ? 99 : 101;
+        for (int i = 0; i < 12_000; i++) assertFalse(watch.onFrame(10 * MS, false, floor));
+        assertFalse(watch.onFrame(0, true, floor));
+        for (int i = 1; i <= 18_000; i++) {
+            assertEquals(i == 18_000, watch.onFrame(10 * MS, true, floor));
+            assertEquals(Math.max(0, i - 6000) / 3000, reads.get());
+        }
+        assertEquals(100, watch.lastMedianFps());
+        assertEquals(0, watch.strikes());
+    }
+
+    @Test
+    void shorterWindowsIgnoreTheTailOfThePreviousWindow() {
+        var watch = new FpsWatch(new FpsWatch.Settings(0, 1, 2));
+        assertFalse(run(watch, 100, 1, true, 5));
+        assertEquals(100, watch.lastMedianFps());
+        for (int i = 0; i < 4; i++) assertFalse(watch.onFrame(250 * MS, true, () -> 5));
+        assertEquals(4, watch.lastMedianFps());
+        assertEquals(1, watch.strikes());
+    }
+
+    @Test
     void floorRespectsFpsLimit() {
         assertEquals(40, FpsWatch.floorUnder(40, 0));
         assertEquals(25.5, FpsWatch.floorUnder(40, 30), 1e-9);

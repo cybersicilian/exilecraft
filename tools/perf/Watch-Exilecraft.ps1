@@ -6,6 +6,7 @@ Observe a local Exilecraft multiplayer test. Does not launch, stop or modify the
 Start before using Play in Exilecraft. The default root is the official Windows launcher's
 managed instances directory. For Prism, specify that launcher's instances folder.
 Only measurements, timings, build hashes, and counters go to a new local CSV.
+Use -Summary to print the local report automatically when recording ends.
 The process command line is matched in memory only. Game log lines are never copied.
 #>
 [CmdletBinding()]
@@ -13,7 +14,8 @@ param(
     [string]$Instances,
     [string]$OutputDirectory = (Get-Location).Path,
     [ValidateRange(1, 120)][int]$Minutes = 25,
-    [ValidateRange(1, 30)][int]$IntervalSeconds = 3
+    [ValidateRange(1, 30)][int]$IntervalSeconds = 3,
+    [switch]$Summary
 )
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
@@ -89,7 +91,14 @@ function Read-Events([hashtable]$State, [string]$Log, [datetime]$Started) {
             if ($line -match 'OutOfMemoryError|Packet too large|packet.*2097151|This crash report has been saved to|Unable to get the slotType from slotReference') {
                 $State.ErrorSeen = $true
             }
-            if ($line -match 'Graphics: compact multiplayer on ') {
+            # The memory profile and graphics tier are independent on .8. Never infer a
+            # runtime reading from the heap flag, a GPU name, the selected tier or chat.
+            if ($line -cmatch '\[com\.cybersicilian\.exile_core\.ExileCore/\]: Compact runtime ([0-9]{1,6}) threads, heap ([0-9]{1,9}) MiB, ([0-9]{1,12}) px$') {
+                $State.CompactObserved = $true
+                $State.JavaThreads = [int]$Matches[1]
+                $State.Heap = [int]$Matches[2]
+                $State.Pixels = [long]$Matches[3]
+            } elseif ($line -match 'Graphics: compact multiplayer on ') {
                 $State.CompactObserved = $true
                 # HardwareProbe reports Runtime.maxMemory and the actual framebuffer once, on first use.
                 # Keep just the numbers. A missing marker must not silently reuse command-line settings.
@@ -201,13 +210,15 @@ function Watch-Client {
         $mem = Get-CimInstance -ClassName Win32_PerfFormattedData_PerfOS_Memory -Property AvailableMBytes,PagesInputPersec,CommittedBytes,CommitLimit
         $gpu = Read-GpuMemory $client.Id
         if ($client.HasExited) { break }
+        $workingSet = $client.WorkingSet64
+        $peakWorkingSet = $client.PeakWorkingSet64
         $row = [pscustomobject]@{
             Session=$session
             # Match an opt-in JFR interval without recording the command line or account.
             UnixMillis=[DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()
             GamePid=$client.Id
-            WorkingSetBytes=$client.WorkingSet64
-            PeakWorkingSetBytes=$client.PeakWorkingSet64
+            WorkingSetBytes=$workingSet
+            PeakWorkingSetBytes=$peakWorkingSet
             BuildSHA256=$build.Build
             ElapsedSeconds=$clock.Elapsed.TotalSeconds.ToString('F3', [cultureinfo]::InvariantCulture)
             Phase=$state.Phase
@@ -226,8 +237,8 @@ function Watch-Client {
             SystemCommitMiB=[math]::Round($mem.CommittedBytes / 1MB)
             SystemCommitLimitMiB=[math]::Round($mem.CommitLimit / 1MB)
             PagesInputPerSec=$mem.PagesInputPersec
-            WorkingSetMiB=[math]::Round($client.WorkingSet64 / 1MB)
-            PeakWorkingSetMiB=[math]::Round($client.PeakWorkingSet64 / 1MB)
+            WorkingSetMiB=[math]::Round($workingSet / 1MB)
+            PeakWorkingSetMiB=[math]::Round($peakWorkingSet / 1MB)
             PrivateCommitMiB=[math]::Round($client.PrivateMemorySize64 / 1MB)
             GpuDedicatedMiB=if ($gpu) {$gpu.Dedicated}
             GpuSharedMiB=if ($gpu) {$gpu.Shared}
@@ -257,6 +268,10 @@ function Watch-Client {
         $row | Export-Csv -LiteralPath $file -Append -NoTypeInformation -Encoding UTF8
     }
     Write-Host ('Observed {0} connection attempts, {1} world entries, error marker {2}.' -f $state.Attempts,$state.Entries,$state.ErrorSeen)
+    if ($Summary) {
+        if (!(Test-Path -LiteralPath $file -PathType Leaf)) { throw 'Client exited before the first sample.' }
+        & (Join-Path $PSScriptRoot 'Measure-Exilecraft.ps1') -Path $file
+    }
 }
 
 if ($MyInvocation.InvocationName -ne '.') { Watch-Client }

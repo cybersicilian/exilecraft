@@ -1,6 +1,7 @@
 package com.cybersicilian.exile.rules.perf;
 
 import java.util.Arrays;
+import java.util.function.DoubleSupplier;
 
 /**
  * Watches frame times and says when the current tier is too heavy for the machine. Frames are counted only while
@@ -48,6 +49,15 @@ public final class FpsWatch {
      * @return true when the tier should step down (the watch then starts over)
      */
     public boolean onFrame(long frameNanos, boolean eligible, double floorFps) {
+        return record(frameNanos, eligible) && evaluate(floorFps);
+    }
+
+    /** Read the current limit only on the frame that closes a window. Pass a reusable supplier. */
+    public boolean onFrame(long frameNanos, boolean eligible, DoubleSupplier floorFps) {
+        return record(frameNanos, eligible) && evaluate(floorFps.getAsDouble());
+    }
+
+    private boolean record(long frameNanos, boolean eligible) {
         if (!eligible || frameNanos <= 0) return false;
         if (warmupNanos < seconds(settings.warmupSeconds())) {
             warmupNanos += frameNanos;
@@ -57,7 +67,13 @@ public final class FpsWatch {
         frames[count++] = frameNanos;
         windowNanos += frameNanos;
         if (windowNanos < seconds(settings.windowSeconds())) return false;
-        lastMedianFps = 1e9 / median();
+        return true;
+    }
+
+    private boolean evaluate(double floorFps) {
+        // The next window overwrites this prefix. No sorted copy needs to survive evaluation.
+        Arrays.sort(frames, 0, count);
+        lastMedianFps = 1e9 / frames[count / 2];
         count = 0;
         windowNanos = 0;
         strikes = lastMedianFps < floorFps ? strikes + 1 : 0;
@@ -84,12 +100,6 @@ public final class FpsWatch {
      */
     public static double floorUnder(double tierFloor, double limitFps) {
         return limitFps > 0 ? Math.min(tierFloor, limitFps * 0.85) : tierFloor;
-    }
-
-    private double median() {
-        long[] sorted = Arrays.copyOf(frames, count);
-        Arrays.sort(sorted);
-        return sorted[count / 2];
     }
 
     private static long seconds(double s) {

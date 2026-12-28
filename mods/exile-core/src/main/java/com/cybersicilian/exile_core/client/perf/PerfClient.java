@@ -144,6 +144,9 @@ public final class PerfClient {
         if (started) return;
         started = true;
         lastHardware = HardwareProbe.read();
+        // Compact is independent of graphics Auto and the selected tier. Sample once at startup.
+        if (compact()) ExileCore.LOGGER.info("Compact runtime {} threads, heap {} MiB, {} px",
+                lastHardware.cpuThreads(), lastHardware.maxHeapMb(), lastHardware.framebufferPixels());
         saveRendererTier(lastHardware);
         state = PerfState.load();
         if (state == null || (state.auto() && !state.fingerprint().equals(HardwareProbe.fingerprint(lastHardware)))) {
@@ -226,8 +229,12 @@ public final class PerfClient {
         if (state == null || !state.auto() || state.tier() == PerfTier.LOW) return;
         Minecraft mc = Minecraft.getInstance();
         boolean eligible = mc.level != null && mc.player != null && mc.screen == null && !mc.isPaused() && mc.isWindowActive();
-        double floor = FpsWatch.floorUnder(PerfProfiles.get().profile(state.tier()).floorFps(), fpsLimit(mc));
-        if (WATCH.onFrame(frame, eligible, floor)) stepDown(mc);
+        if (WATCH.onFrame(frame, eligible, PerfClient::activeFloor)) stepDown(mc);
+    }
+
+    private static double activeFloor() {
+        return FpsWatch.floorUnder(PerfProfiles.get().profile(state.tier()).floorFps(),
+                fpsLimit(Minecraft.getInstance()));
     }
 
     private static double fpsLimit(Minecraft mc) {

@@ -97,6 +97,21 @@ try {
     Read-Events $state $build.Log $since
     Assert-Test $state.Public 'public server marker'
 
+    # New Compact marker is independent of graphics Auto, fixed tier and command line.
+    $fresh = @{Phase='loading'; CompactObserved=$false; Offset=0L; Attempts=0; Entries=0}
+    $runtime = '[28Dec2026 08:11:21.829] [Render thread/INFO] [com.cybersicilian.exile_core.ExileCore/]: Compact runtime 4 threads, heap 4096 MiB, 1639680 px'
+    [IO.File]::WriteAllLines($build.Log, [string[]]@(
+        '[t] Graphics: Auto picked medium for TEST_GPU (TEST_VENDOR), 4 threads, heap 4096 MB, RAM 8192 MB, 1639680 px'
+        ('[CHAT] ' + $runtime)
+        $runtime.Replace('ExileCore/', 'Other/')
+        $runtime.Replace('4096 MiB', 'unknown')
+    ))
+    Read-Events $fresh $build.Log $since
+    Assert-Test (!$fresh.CompactObserved) 'no false positives from tier, chat, another logger or malformed marker'
+    [IO.File]::AppendAllLines($build.Log, [string[]]@($runtime))
+    Read-Events $fresh $build.Log $since
+    Assert-Test ($fresh.CompactObserved -and $fresh.Heap -eq 4096 -and $fresh.JavaThreads -eq 4 -and $fresh.Pixels -eq 1639680) 'Compact runtime independently observed'
+
     # Run one sampling cycle without accessing processes or platform counters.
     [IO.File]::WriteAllLines($build.Log, $join)
     $Instances = $temp
@@ -133,7 +148,9 @@ try {
     }
     try {
         $env:OS = 'Windows_NT'
-        Watch-Client
+        $Summary = $true
+        $printed = Watch-Client | ConvertFrom-Json
+        Assert-Test ($printed.ErrorSeen -and $printed.ProcessPeakWorkingSetBytes -eq 5GB -and $null -eq $printed.Within6GB) 'automatic summary of failed visit'
         $file = (Get-ChildItem -LiteralPath $temp -Filter '*.csv').FullName
         $rows = @(Import-Csv -LiteralPath $file)
         $row = $rows[0]

@@ -34,6 +34,11 @@ function Get-Middle([double[]]$Values) {
     return ($Values[($n -shr 1)] + $Values[(($n-1) -shr 1)]) / 2
 }
 
+function Read-PositiveInteger([string]$Text) {
+    if ($Text -cnotmatch '^[1-9][0-9]{0,15}$') { throw 'Invalid byte counter or process ID.' }
+    return [long]$Text
+}
+
 function Measure-Interval($Group) {
     $first = $Group[0]
     $span = [math]::Round($Group[-1].Time - $first.Time,3)
@@ -52,6 +57,8 @@ function Measure-Interval($Group) {
         FirstSeconds = $first.Time
         SpanSeconds = $span
         LongestGapSeconds = $gap
+        WorkingSetMedianBytes = if ($exact) { Get-Middle $Group.Bytes }
+        WorkingSetMaxBytes = if ($exact) { ($Group.Bytes | Measure-Object -Maximum).Maximum }
         WorkingSetMedianMiB = Get-Middle $Group.Working
         WorkingSetMaxMiB = ($Group.Working | Measure-Object -Maximum).Maximum
         PrivateCommitMaxMiB = ($Group.Private | Measure-Object -Maximum).Maximum
@@ -71,6 +78,13 @@ if (!$rows.Count) { throw 'No measurements.' }
 $first = $rows[0]
 $names = $first.PSObject.Properties.Name
 $tagged = $names -contains 'Session'
+$exact = $names -contains 'WorkingSetBytes'
+if ($exact -ne ($names -contains 'PeakWorkingSetBytes')) { throw 'Incomplete byte counters.' }
+$peakBytes = $null
+if ($exact) {
+    if (!$tagged -or $names -notcontains 'GamePid') { throw 'Missing byte counter identity.' }
+    $gameId = Read-PositiveInteger $first.GamePid
+}
 if ($tagged -ne ($names -contains 'PublicServer')) { throw 'Incomplete identity columns.' }
 if ($first.BuildSHA256 -cnotmatch '^[a-f0-9]{64}$' -or ($tagged -and $first.Session -cnotmatch '^[a-f0-9]{32}$')) {
     throw 'Invalid build or session identity.'
@@ -123,6 +137,22 @@ foreach ($row in $rows) {
         $observed[$key] = $counter
     }
     if ($observed.Count -and $observed.Count -ne $hardware.Count) { throw 'Incomplete client counters.' }
+    $bytes = $null
+    if ($exact) {
+        if ((Read-PositiveInteger $row.GamePid) -ne $gameId) { throw 'Process changed within one session.' }
+        if ($row.Phase -eq 'end') {
+            if ($row.WorkingSetBytes -or $row.PeakWorkingSetBytes) { throw 'Unexpected final byte counters.' }
+        } else {
+            $bytes = Read-PositiveInteger $row.WorkingSetBytes
+            $high = Read-PositiveInteger $row.PeakWorkingSetBytes
+            if ($bytes -gt $high -or $high -lt $peakBytes) { throw 'Invalid working set peak.' }
+            if ([math]::Round($bytes / 1MB) -ne (Read-Number $row.WorkingSetMiB) -or
+                [math]::Round($high / 1MB) -ne (Read-Number $row.PeakWorkingSetMiB)) {
+                throw 'Byte counters disagree with MiB.'
+            }
+            $peakBytes = $high
+        }
+    }
     if ($row.Phase -eq 'end') {
         if (!$tagged -or $row.WorkingSetMiB) { throw 'Unexpected end marker.' }
         $ended = $true
@@ -143,6 +173,7 @@ foreach ($row in $rows) {
     if ([bool]$row.GpuDedicatedMiB -ne [bool]$row.GpuSharedMiB) { throw 'Incomplete GPU counters.' }
     $samples.Add([pscustomobject]@{
         Phase=$row.Phase; Attempt=$a; Entries=$e; Public=$public; Time=$t
+        Bytes=$bytes
         Working=Read-Number $row.WorkingSetMiB
         Private=Read-Number $row.PrivateCommitMiB
         Available=Read-Number $row.AvailableMiB
@@ -177,6 +208,11 @@ $report = [pscustomobject]@{
     PublicVisitsWith60s = $measured.Count
     PublicRevisitsWith300s = @($measured | Select-Object -Skip 1 | Where-Object { $_.SpanSeconds -ge 300 }).Count
     ProcessPeakWorkingSetMiB = $peak
+    ProcessPeakWorkingSetBytes = $peakBytes
+    # Only a clean, complete observation can be within budget. Keep overruns visible even on failure.
+    ObservedOver6GBBytes = if ($exact) { [math]::Max([long]0, ($peakBytes - 6000000000L)) }
+    Within6GB = if ($exact -and $ended -and !$errorSeen) { $peakBytes -le 6000000000L }
+    Within6GiB = if ($exact -and $ended -and !$errorSeen) { $peakBytes -le 6GB }
     Intervals = $intervals.ToArray()
 }
 if ($AsObject) { $report } else { $report | ConvertTo-Json -Depth 4 }
