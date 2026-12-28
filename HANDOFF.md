@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 11:25 MST, by codex-mcp-client: Compact opt-in class and texture attribution for #3709. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 11:27 MST, by codex-mcp-client: Published advancement wiki at eac212dba and checked all 32 live trees. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -66,7 +66,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-28 · [Compact residency](docs/compact-residency.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Private diagnostic only. Java 21 offline checks covered 90 packaged keys and a pinned skin class. Requires h-dcfb5f recording changes. Keep diagnostic flags out of timing runs. [#3750](https://github.com/cybersicilian/exilecraft/issues/3750) holds live RAM work with h-d65612.
 
-**2026-12-28 · [Advancement icons](docs/progression/advancements.md)** · All 1,230 entries across 32 tabs have distinct artwork within each tab at 16 px in the local wiki render. Route icons live in `tools/stages/spine.json`. Only display items changed in generated advancements. No game boot or deployment.
+**2026-12-28 · [Advancement icons](docs/progression/advancements.md) · [#3750](https://github.com/cybersicilian/exilecraft/issues/3750)** · [Wiki](https://cybersicilian.github.io/exilecraft/adv-exile_core-landfall-root.html#node-adv-exile_core-landfall-route_food) published at eac212dba. Nightly .8 requires ad47ae955 and the pack verifier. Rebuild Core, Frontier and Commons. Both sides must match all 1,230 display files. Cached JARs rejected, fresh fixtures passed. h-d65612 retains the stability hold.
 
 **2026-12-28 · Bead icons · [#3750](https://github.com/cybersicilian/exilecraft/issues/3750)** · Purse and town amounts share inline item art. Hover a purse row for its bead name. Targeted javac, economy tests and font preview passed. Check 803 garnets on the paired client for 8 topaz and 3 garnet icons.
 
@@ -348,24 +348,22 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [28 December through 10:29 MST](docs/handoff/deltas-2026-12-28-am.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-
+- **2026-12-28 11:27 MST** · codex-mcp-client · `h-a8f7a5` — Published advancement wiki at eac212dba and checked all 32 live trees. **Next:** h-d65612 retains the .8 stability hold.
 - **2026-12-28 11:25 MST** · codex-mcp-client · `h-d75d52` — Compact opt-in class and texture attribution for #3709. **Next:** h-dcfb5f owns timing exclusions, Light and one Exo follow-up rn-0c3f46f0564701b442eb0344.
 - **2026-12-28 11:22 MST** · codex-mcp-client · `h-3e5f71` — Tiered services on all 56 families, 1db6ae3f4a (#3759). **Next:** Run service_fittings in the combined build.
 - **2026-12-28 11:22 MST** · codex-mcp-client · `h-6059b6` — Nether Stars sustain Battle and Peace with crimson blades and a jade lotus (#3712). **Next:** #3750 verify timed conversion, opposition, layer break/repair, paired beams, ten minutes plus reload and teardown.
-
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-28 11:21 MST** · codex-mcp-client · `h-662ba4` — Link guide chapters to Ponder lessons (#3750). **Next:** #3750 paired .8 client check Survivalist → Pouring → Moulds and Crucible, Back, search and Space, reload and locks.
 - **2026-12-28 11:16 MST** · codex-mcp-client · `h-a45936` — Replaced currency suffixes with the four bead icons (#3750). **Next:** Check purse hover and 803-garnet prices on the paired #3750 client.
 - **2026-12-28 11:11 MST** · codex-mcp-client · `h-bb0fc7` — Advancement icons across all 32 tabs. **Next:** Normal pack and wiki releases carry the data.
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-28 11:11 MST** · codex-mcp-client · `h-ef6b16` — Ritual Cairn adds stackable Battle and Peace, allied aid, horn arcs, 27 casting signs, blood inlets and Confluence power (#3712). **Next:** #3750 paired v7 and HeartbloodAltarGameTest.
 - **2026-12-28 11:09 MST** · codex-mcp-client · `h-03789f` — Play Ponder lessons inside the Ledger (#3750). **Next:** #3750 paired .8 client test J → Diary → Guides → Ponder, a silent lesson, a captioned one, Watch marks and recipe stations.
 - **2026-12-28 11:06 MST** · codex-mcp-client · `h-dc770d` — Shared machine services on 3e9be24076 (#3759, #3760). **Next:** Run service_fittings in the coordinated build.
-- **2026-12-28 11:03 MST** · codex-mcp-client · `main` `c64b6a7`→`f599b84` (6 commits) · `h-51a4b8` — Act 7 Industrial Chiller crystallizes 250 mB Liquid Resonance into one Resonium Dust (#3761). Three offline recipe tests, ledger, matrix and map passed. **Next:** Next pack smoke check: pipe one bucket into an empty powered chiller and extract four dust, then confirm it stops. No Gradle or game run. **Decided:** Reuse the Engineering 46 machine. A crater supplies four dust per day. Keep Starglass milling. **Issues:** opened #3761.
+- **2026-12-28 11:03 MST** · codex-mcp-client · `h-51a4b8` — Act 7 Industrial Chiller crystallizes 250 mB Liquid Resonance into one Resonium Dust (#3761). **Next:** Next pack smoke check: pipe one bucket into an empty powered chiller and extract four dust, then confirm it stops. **Issues:** opened #3761.
 - **2026-12-28 11:00 MST** · codex-mcp-client · `h-4a766d` — 276 sprite variants on main bf2a083f5 (#3750). **Next:** Combined Core, Compat, Frontier, Tide and Wilderness client.
 - **2026-12-28 10:58 MST** · codex-mcp-client · `h-da7f86` — 54 multiblock fitting profiles and 20 hand animations (#3756, #3759). **Next:** Coordinated game tests after hold (#3759). **Issues:** opened #3756, #3759, #3760.
 - **2026-12-28 10:56 MST** · codex-mcp-client · `h-e68131` — Read mod guides inside the Ledger with ordered chapters, an A–Z glossary and journal links (#3750). **Next:** #3750 paired .8 check J → Diary → Guides, locked chapters and read progress, recipe and Bestiary links, bookmark, long pages and reload.
 - **2026-12-28 10:44 MST** · codex-mcp-client · `h-e076e4` — Compact lookup experiments and offline checks (#3709). **Next:** Once #3750 clears stability hold, h-d65612 owns the single game and recorder.
-- **2026-12-28 10:39 MST** · codex-mcp-client · `h-8d3695` — Distinct beams and moving signs for the six star rites (#3712). **Next:** #3750 check preview, cancellation, indoor signs, both beams, damaged layer and reload in the paired client.
 <!-- /composite:deltas -->
 
 Earlier 27 December entries are in [the dated archive](docs/handoff/deltas-2026-12-27.md). Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.

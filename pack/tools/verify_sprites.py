@@ -60,16 +60,31 @@ def required(root: Path) -> dict[str, dict[str, Path]]:
     return dict(jars)
 
 
-def verify(pack: ZipFile, expected: dict[str, dict[str, Path]]) -> int:
-    """Resolve the same override order as launcher/delivery/publish.py:bundle."""
+def advancement_resources(root: Path) -> dict[str, dict[str, Path]]:
+    """The server supplies the tree, including icons, to the Ledger. Use the generated tab inventory."""
+    jars = defaultdict(dict)
+    index = root / "mods/exile-core/src/main/resources/assets/exile_core/progress/tabs.json"
+    for row in json.loads(index.read_text()):
+        ns, tab_root = row["root"].split(":")
+        tab = tab_root.removesuffix("/root")
+        resources = root / "mods" / ns.replace("_", "-") / "src/main/resources"
+        tree = json.loads((resources / f"data/{ns}/exile/tabs/{tab}.json").read_text())
+        for rid in [row["root"], *tree["nodes"]]:
+            path = "data/" + rid.replace(":", "/advancement/") + ".json"
+            jars[f"{ns}.jar"][path] = resources / path
+    return dict(jars)
+
+
+def verify(pack: ZipFile, expected: dict[str, dict[str, Path]], side: str = "client") -> int:
+    """A side-specific JAR replaces the entire shared JAR for that side."""
     count = 0
     entries = set(pack.namelist())
     for name, assets in expected.items():
-        entry = f"client-overrides/mods/{name}"
+        entry = f"{side}-overrides/mods/{name}"
         if entry not in entries:
             entry = f"overrides/mods/{name}"
         if entry not in entries:
-            raise ValueError(f"Missing client mod {name}")
+            raise ValueError(f"Missing {side} mod {name}")
         with ZipFile(io.BytesIO(pack.read(entry))) as jar:
             resources = set(jar.namelist())
             for renderer in RENDERERS.get(name, ()):
@@ -104,12 +119,19 @@ def verify_archive(path: Path) -> str:
         version = json.loads(pack.read("modrinth.index.json"))["versionId"]
         layers = heirloom_count(version, expected["exile_legends.jar"])
         total = verify(pack, expected)
+        # Keep the historical .7 check independent of later advancement data.
+        advancement_count = 0
+        if version != NIGHTLY_7:
+            trees = advancement_resources(ROOT)
+            advancement_count = verify(pack, trees)
+            verify(pack, trees, side="server")
         archive.seek(0)
         digest = hashlib.sha256()
         for chunk in iter(lambda: archive.read(1024 * 1024), b""):
             digest.update(chunk)
+    trees_note = f"{advancement_count} advancements verified on both sides. " if advancement_count else ""
     return (f"{version} verified {layers}/{layers} heirloom sprites and {total} total client resources. "
-            f"Archive SHA-256 {digest.hexdigest()}")
+            f"{trees_note}Archive SHA-256 {digest.hexdigest()}")
 
 
 if __name__ == "__main__":
