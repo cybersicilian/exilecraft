@@ -53922,6 +53922,10 @@
       "required": false
     },
     {
+      "id": "pamhc2foodextended:chocovoxelsitem",
+      "required": false
+    },
+    {
       "id": "pamhc2foodextended:cranberryjellyitem",
       "required": false
     },
@@ -53939,6 +53943,10 @@
     },
     {
       "id": "pamhc2foodextended:durianpieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:figbaritem",
       "required": false
     },
     {
@@ -54015,6 +54023,10 @@
     },
     {
       "id": "pamhc2foodextended:popcornitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:pralinesitem",
       "required": false
     },
     {

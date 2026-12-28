@@ -1,5 +1,5 @@
 {
-  "_comment": "#2231: replaces handcrafted:terracotta_thick_pot, which took the same items as another mod's recipe. Now a full ring: seven terracotta stay Exile Core's olla.",
+  "_comment": "#3724. The clay centre thickens the walls. The open ring makes bakeware and seven terracotta make an olla.",
   "neoforge:conditions": [
     {
       "type": "neoforge:mod_loaded",
@@ -9,12 +9,15 @@
   "type": "minecraft:crafting_shaped",
   "pattern": [
     "###",
-    "# #",
+    "#C#",
     "###"
   ],
   "key": {
     "#": {
       "item": "minecraft:terracotta"
+    },
+    "C": {
+      "item": "minecraft:clay_ball"
     }
   },
   "result": {

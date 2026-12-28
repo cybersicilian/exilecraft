@@ -200,6 +200,10 @@ RECIPES_OFF = {   # recipe -> (name, replaced_by, why)
 # HC2 dish or pantry item -> candidates for the one kept item, the first that exists and is not hidden wins. The
 # HC2 item is cut (its recipes go by output) and every recipe that took it takes the kept one (ingredient swaps).
 DISH = {
+    # Identical prep-table inputs (#3724). Old stock remains edible and works as an ingredient.
+    "chocovoxelsitem": ["pamhc2foodcore:cookiesandmilkitem"],
+    "pralinesitem": ["pamhc2foodextended:candiedpecansitem"],
+    "figbaritem": ["pamhc2foodextended:figpieitem"],
     "flouritem": ["create:wheat_flour"], "doughitem": ["create:dough"], "saltitem": ["chemlib:sodium_chloride_dust"],
     "butteritem": ["farm_and_charm:butter", "culturaldelights:butter"],
     "cheeseitem": ["expandeddelight:cheese_slice", "meadow:cheese_slice", "trailandtales_delight:cheese_slice"],

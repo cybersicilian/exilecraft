@@ -7,6 +7,21 @@ transferring fall damage, give special attacks kill credit without extra swings,
 heals on the recipient. Keep racial costs when a trait offers immunity. The [combination trials](../creation-playtests.md#combinations)
 cover the resulting tradeoffs. No change to trait points, slots or saved picks.
 
+## Station choices and kitchen rewards (#3724, #3751, 2026-12-28)
+
+The open terracotta ring makes bakeware. Fill the centre with clay for thick pots.
+Fold the identical preparations into cookies and milk, fig pie and candied pecans.
+Keep both fruit bakes because the cobbler now requires a cooked preserve. The two
+trapdoors keep their shapes. Remove retired metal parts and furnace coke shortcuts.
+Keep the pit kiln and coke oven. Check the surviving routes with
+`tools/progression/check_content_routes.py --index DIR` after comparing stations.
+
+For HarvestCraft meals, use the existing ingredient model for the former complex
+templates. Pay complex rewards only for prepared dishes. Count cooked mince separately
+from a finished meal and group repeated flavour recipes. Pouring already mixed,
+heated tea is the serving step. An emptying loop cannot establish preparation.
+Keep the Hardlands structures in the ledger as owners of their legacy routes.
+
 ## Content review, routes and food families (#3751, 2026-12-27)
 
 Let the actual pack determine the route. The designator works without optical routing, so the

@@ -75,6 +75,8 @@ def check_foods(foods, kitchen, last, ids):
             errs.append(f"{where}: tier {v.get('tier')!r} not one of {sorted(TIERS)}")
         if v.get("group") not in G:
             errs.append(f"{where}: group {v.get('group')!r} has no shelf life (Spoilage.FoodGroup)")
+        if "variety" in v and (not isinstance(v["variety"], str) or not v["variety"].strip()):
+            errs.append(f"{where}: variety must be a nonempty family name")
         r = last.get(i)
         if r and r["change"] in build.HIDDEN:
             warns.append(f"{where}: the ledger {r['change']}s it ({r['_family']}), so the row is dead")
@@ -140,6 +142,15 @@ def check_intermediates(foods, kitchen, ids, world, spec, last):
                     for x in r.get("ingredients", []) if isinstance(x, dict)])
     if world is not None:
         import world as W
+        # A pour is a serving of an already prepared liquid. Only accept a live,
+        # heated mixing recipe with multiple inputs, never emptying the drink back.
+        prepared_fluids = {out["id"] for rid, recipe in world.recipes.items()
+                           if rid not in world.disabled and world.possible(recipe)
+                           and recipe.get("type") == "create:mixing"
+                           and recipe.get("heat_requirement") in ("heated", "superheated")
+                           and len(recipe.get("ingredients", [])) >= 2
+                           for out in recipe.get("results", [])
+                           if isinstance(out, dict) and out.get("amount", 0) > 0 and "id" in out}
         complex_ = {i for i, v in foods.items() if v.get("tier") == "complex"}
         for rid, j in sorted(world.recipes.items()):
             if rid in world.disabled or not world.possible(j):
@@ -148,6 +159,11 @@ def check_intermediates(foods, kitchen, ids, world, spec, last):
             if not complex_ & set(outs):
                 continue
             seen.add(rid)
+            if (j.get("type") == "brewinandchewin:keg_pouring"
+                    and j.get("fluid", {}).get("id") in prepared_fluids):
+                if rid in exempt:
+                    warns.append(f"{rid}: prepared fluid now tracked, remove it from kitchen_intermediates.json")
+                continue
             judge(rid, ins, [o for o in outs if o in complex_])
         for key in sorted(exempt - seen):
             warns.append(f"{key}: exempt in kitchen_intermediates.json but no longer a complex dish's recipe")

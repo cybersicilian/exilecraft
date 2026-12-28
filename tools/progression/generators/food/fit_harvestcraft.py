@@ -89,6 +89,7 @@ def hc2(mod, path):
 class Pack:
     """The content index: ids that exist, and the ones the ledger hides already."""
     def __init__(self, idxdir):
+        self.idxdir = idxdir
         self.idx = build.load_index(idxdir)
         if self.idx is None:
             sys.exit(f"no content index at {idxdir}")
@@ -377,6 +378,10 @@ def write_foods(pack, dishes):
             if i in gone or path in NOT_FOOD or (mod == EXT and path in IDS[CORE]["items"]):
                 continue
             out[mod][i] = dict(KIND[classify(path)])
+    from harvestcraft_meals import balance
+    if not pack.has_hc2:
+        sys.exit("HarvestCraft jars are required to read the meals from their recipes")
+    balance(pack.idxdir, os.path.join(CORE_DATA, "foods"), out[CROPS] | out[TREES], out[CORE] | out[EXT])
     for mod, rows in out.items():
         write(os.path.join(CORE_DATA, "foods", mod + ".json"), dict(sorted(rows.items())))
     return sum(len(v) for v in out.values())

@@ -31294,11 +31294,8 @@
     },
     {
       "id": "pamhc2foodextended:chocovoxelsitem",
-      "act": 2,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 10,
-      "station": "exile:kitchen"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "pamhc2foodextended:chorizoitem",
@@ -32159,11 +32156,8 @@
     },
     {
       "id": "pamhc2foodextended:figbaritem",
-      "act": 2,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 10,
-      "station": "exile:kitchen"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "pamhc2foodextended:figjellyitem",
@@ -35318,11 +35312,8 @@
     },
     {
       "id": "pamhc2foodextended:pralinesitem",
-      "act": 2,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 10,
-      "station": "exile:kitchen"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "pamhc2foodextended:pumpkinoatsconesitem",
