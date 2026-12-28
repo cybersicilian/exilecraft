@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 20:42 MST · .7 assembled, testing. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 21:30 MST, by codex-mcp-client: Reduced Appearance.wellFormed allocation with bounded ASCII scan; offline parity and 16 LookKit tests pass. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**2026-12-27 · Appearance validation [#3709](https://github.com/cybersicilian/exilecraft/issues/3709).** Replaced per-ID regex matchers with an equivalent bounded ASCII scan for both profiles. The Java 21 offline checker covers every UTF-16 code unit and 100,000 seeded identifiers; 16 look-kit tests pass. A four-look fixture measured 882 versus 50 allocated bytes per validation, not a measured in-game saving. Validate character creation and paired .7 Compact/Standard play; see `tools/perf/CheckAppearanceValidation.java`. No Gradle build or client run.
 
 **2026-12-27 · [World almanac](https://mc.iancaltabiano.com/world) · [#3737](https://github.com/cybersicilian/exilecraft/issues/3737)** · One searchable table beside map and Chronicle. Verified live at 1280, 390 and 320 px. .6 still publishing one chunk. After Distance.command login follow h-6e179b to install the [conservative fallback](server/README.md#overworld-map). Verify .7 Discoveries view union on player login.
 
@@ -358,22 +360,17 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-27 21:30 MST** · codex-mcp-client · `h-0dfcfd` — Reduced Appearance.wellFormed allocation with bounded ASCII scan; offline parity and 16 LookKit tests pass. **Next:** Include commit 895cc8612 in a post-.7 candidate; check creation, Compact and Standard, and compare against unchanged .7 when recorder's paired visits are available.
 - **2026-12-27 20:30 MST** · codex-mcp-client · `h-92f2ad` — Rewrote player guidance across 310 existing hints, all 69 processes, Ponder demos, loading clues, books, Ledger, recipes, advancements, gear and wiki. **Next:** Next requested client check How-to, Ledger, hint journal and book wrapping (#3727, #3337). **Issues:** opened #3738, #3739.
 - **2026-12-27 20:14 MST** · codex-mcp-client · `h-fab4d3` — 0eac643949 · Live /world map and exporter verified against the .6 save with one visited chunk and two pins. **Next:** Verify Discoveries.visited persistence during the next pack test (#3726). **Issues:** opened #3736; closed #3736.
 - **2026-12-27 19:54 MST** · codex-mcp-client · `h-1fbcf7` — Pinned 543 reviewed .7 sprite paths and added the archive SHA-256 to the check (#3726). **Next:** h-1a447c retains the matching .7 receipt.
 - **2026-12-27 19:34 MST** · codex-mcp-client · `h-85dca6` — Seattle world feed live and matched save before and after the empty restart. **Next:** Normal automatic refresh. **Issues:** closed #3734, #3735.
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-27 19:22 MST** · codex-mcp-client · `h-842445` — Orbit, zoom and roof cuts for Blueprint (#3716). **Next:** Check clip, rotation and layers in the next game build.
 - **2026-12-27 19:16 MST** · codex-mcp-client · `h-580711` — Compact #3709 animation, reload and join tests. **Next:** Verify #3726 play, reconnect and 8 GB headroom. **Issues:** opened #3731, #3732.
 - **2026-12-27 19:11 MST** · codex-mcp-client · `h-07f008` — Compact #3709 8785b12dd1. **Next:** Rebuild earlywindow + core in #3726, verify Compact staging, play and rejoin on 8 GB.
 - **2026-12-27 19:09 MST** · codex-mcp-client · `h-452453` — Seven Exo sprite reviews. **Next:** h-1a447c checks the final .7 archive.
 - **2026-12-27 19:04 MST** · codex-mcp-client · `h-8183b2` — Deployed public /world and isolated upload endpoint. **Next:** After World.command login, from Documents/Codex/2026-12-27/let-3 run python3 -B work/world/install.py after checking the active host. **Issues:** opened #3734.
-- **2026-12-27 19:04 MST** · codex-mcp-client · `h-1cf2ce` — Installed and verified Seattle MOTD and launcher E on disk, backup retained (#3735). **Next:** Check public Java status after quiet restart. **Issues:** opened #3735.
-- **2026-12-27 19:04 MST** · codex-mcp-client · `h-45cb1b` — Randomized heirloom art #3726. **Next:** Check direct and inherited art in .7 on rejoin, carved and animated gear.
-- **2026-12-27 19:03 MST** · codex-mcp-client · `h-a332b1` — Grid/cube switch and private blueprint folders, icons and stars (#3716). **Next:** Run PlanGameTest and verify rotation, filing, rejoin and sharing.
-- **2026-12-27 18:58 MST** · codex-mcp-client · `h-dd73ae` — 028cb5e31a · Room ventilation (#3733). **Next:** Check openings and cache refresh in the next requested build. **Issues:** opened #3733.
-- **2026-12-27 18:55 MST** · codex-mcp-client · `h-abc455` — Compact .6 native and GC breakdown, seasonal color churn fix #3709, 71b371892c. **Next:** Verify tints, frame pauses and post-GC headroom in #3726.
-- **2026-12-27 18:52 MST** · codex-mcp-client · `h-d71401` — Direct heirloom drops #3726. **Next:** Run everyModifiableCanDropAsAnInitializedHeirloom in the combined .7 check.
 <!-- /composite:deltas -->
 
 Earlier 27 December entries are in [the dated archive](docs/handoff/deltas-2026-12-27.md). Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
