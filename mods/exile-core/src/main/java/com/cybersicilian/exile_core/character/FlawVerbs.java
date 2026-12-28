@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.character;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
+import com.cybersicilian.exile_core.stamina.Stamina;
 import com.cybersicilian.exile_core.world.weather.Sky;
 import java.util.HashSet;
 import java.util.List;
@@ -25,6 +26,7 @@ import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -58,7 +60,9 @@ public final class FlawVerbs {
     public static final String POWDER_DEAF = "powder_deaf";
     /** Stamina takes twice as long to start refilling. */
     public static final String SHORT_BREATH = "short_breath";
-    /** Stamina doesn't refill in narrow tunnels. */
+    /** At half health or less, stamina returns more slowly. */
+    static final String THIN_BLOODED = "thin_blooded";
+    /** In narrow tunnels, stop and crouch to breathe normally. */
     static final String CLAUSTROPHOBIC = "claustrophobic";
     /** Townsfolk start warier. */
     static final String NOTORIOUS = "notorious";
@@ -90,7 +94,8 @@ public final class FlawVerbs {
     static final int NOTORIETY = 20;
     static final double HEAVY_SEEN = 1.5;
     static final float FUMBLE_AT = 6f;
-    static final int LAME_TICKS = 20 * 60, SICK_TICKS = 20 * 10, DARK_AT = 3, DROP = 10, STARTLE_SECONDS = 240,
+    static final int FUMBLE_EVERY = 20 * 10, FLINCH_EVERY = 20 * 20;
+    static final int LAME_TICKS = 20 * 15, SICK_TICKS = 20 * 10, DARK_AT = 3, DROP = 10, STARTLE_SECONDS = 240,
             BLISTER_TICKS = 20 * 60, REST_TICKS = 20 * 20, KILL_RANGE = 6;
     /** How far a ridden body has to have moved in a second to turn the stomach: a chair or a pew never does. */
     static final double RIDE_MOVED = 2;
@@ -112,8 +117,12 @@ public final class FlawVerbs {
 
     private static boolean has(Player p, String verb) { return Characters.has(p, verb); }
 
-    /** Whether the walls are too close for this player's stamina to refill. */
-    public static boolean tight(Player p) { return TIGHT.contains(p.getUUID()); }
+    /** Both conditions halve recovery. Together they still leave a way to recover. */
+    public static float recovery(Player p) {
+        boolean cramped = TIGHT.contains(p.getUUID()) && !CharacterVerbs.still(p);
+        boolean weak = p.getHealth() <= p.getMaxHealth() / 2 && has(p, THIN_BLOODED);
+        return cramped || weak ? 0.5f : 1f;
+    }
 
     // ---- once a second -----------------------------------------------------------------------------------------------
 
@@ -242,10 +251,18 @@ public final class FlawVerbs {
     public void onHurt(LivingDamageEvent.Post e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || !p.isAlive() || e.getNewDamage() <= 0) return;
         if (e.getSource().is(DamageTypeTags.IS_FALL) && has(p, GLASS_BONES)) slow(p, LAME_TICKS, 1, false);
-        if (e.getNewDamage() >= FUMBLE_AT && has(p, BUTTERFINGERS) && !p.getMainHandItem().isEmpty()) {
+        if (has(p, JUMPY) && !p.isCrouching() && e.getSource().getEntity() instanceof LivingEntity attacker
+                && attacker != p && StrikeVerbs.ready(p, JUMPY)) {
+            StrikeVerbs.spend(p, JUMPY, FLINCH_EVERY);
+            Stamina.spend(p, Stamina.ROLL_COST);
+        }
+        if (e.getNewDamage() >= FUMBLE_AT && has(p, BUTTERFINGERS) && !p.getMainHandItem().isEmpty()
+                && StrikeVerbs.ready(p, BUTTERFINGERS)) {
             ItemEntity dropped = p.drop(p.getMainHandItem(), true, true);
+            if (dropped == null) return;
             p.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
-            if (dropped != null) dropped.setPickUpDelay(20);
+            dropped.setPickUpDelay(20);
+            StrikeVerbs.spend(p, BUTTERFINGERS, FUMBLE_EVERY);
         }
     }
 

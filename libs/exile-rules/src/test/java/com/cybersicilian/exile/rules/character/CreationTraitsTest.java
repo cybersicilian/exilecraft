@@ -48,6 +48,22 @@ class CreationTraitsTest {
     }
 
     @Test
+    void rollsPayOnlyForTheBoonsTheyCanTake() {
+        assertEquals(1, Creation.rolledFlaws(1, 2, 2));
+        for (int innate = 0; innate <= 2; innate++) {
+            for (int slots = 0; slots <= Creation.MAX_BOONS; slots++) {
+                for (int available = 0; available <= Creation.MAX_FLAWS; available++) {
+                    int flaws = Creation.rolledFlaws(innate, slots, available);
+                    int possible = Math.min(slots, innate + available);
+                    assertTrue(flaws >= 0 && flaws <= available);
+                    assertEquals(possible, Math.min(slots, innate + flaws));
+                    assertTrue(flaws == 0 || innate + flaws == possible);
+                }
+            }
+        }
+    }
+
+    @Test
     void theShortFormsCarryNoBoonAndSpareNobody() {
         assertEquals("", new Background("a", "A", Background.Group.TRADE, List.of(), "", "", "").boon());
         assertEquals("", new Background("a", "A", Background.Group.TRADE, List.of(), "", "", "", null).boon());

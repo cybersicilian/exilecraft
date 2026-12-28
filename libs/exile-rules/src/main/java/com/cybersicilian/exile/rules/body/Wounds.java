@@ -2,6 +2,7 @@ package com.cybersicilian.exile.rules.body;
 
 import java.util.EnumMap;
 import java.util.Map;
+import java.util.function.DoubleSupplier;
 
 /**
  * Wound care per part (Design tab: The body; Sickness). A part under the wound line is a wound. A wound that is
@@ -43,6 +44,12 @@ public final class Wounds {
      * untreated wound has just crossed the infection line (the caller sickens the player).
      */
     public boolean tick(BodyHealth body, double seconds, BodyConfig cfg) {
+        return tick(body, seconds, cfg, () -> 1);
+    }
+
+    /** Count effective untreated seconds. Only resolve the character's susceptibility for an open wound, once per tick. */
+    public boolean tick(BodyHealth body, double seconds, BodyConfig cfg, DoubleSupplier susceptibility) {
+        double rate = -1;
         boolean infected = false;
         for (BodyPart p : BodyPart.values()) {
             if (body.fraction(p) >= 1) {
@@ -56,7 +63,8 @@ public final class Wounds {
                 continue;
             }
             double before = untreatedSeconds(p);
-            double after = before + seconds;
+            if (rate < 0) rate = Math.max(0, susceptibility.getAsDouble());
+            double after = before + seconds * rate;
             untreated.put(p, after);
             if (before < cfg.infectionAfterSeconds() && after >= cfg.infectionAfterSeconds()) infected = true;
         }

@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.character.client;
 
 import com.cybersicilian.exile.rules.Naming;
 import com.cybersicilian.exile.rules.character.Appearance;
+import com.cybersicilian.exile.rules.character.Creation;
 import com.cybersicilian.exile.rules.character.DialogueTags;
 import com.cybersicilian.exile.rules.character.Garment;
 import com.cybersicilian.exile.rules.character.Sheet;
@@ -220,11 +221,7 @@ final class Draft {
         return lastRoll;
     }
 
-    /**
-     * A whole sleeper at random: species, class (and its clothes), background, look and name, and every trait slot
-     * filled: a flaw in each flaw slot, then a boon in each boon slot the points pay for, the species' own points
-     * (the Adami's extra one) included, so no slot is left to pick.
-     */
+    /** Fill as many boon slots as possible, paying with the species' points first. */
     void rollAll() {
         if (!view.species().isEmpty()) species = view.species().get(rng.nextInt(view.species().size()));
         if (!view.backgrounds().isEmpty()) background = view.backgrounds().get(rng.nextInt(view.backgrounds().size()));
@@ -234,12 +231,13 @@ final class Draft {
         List<Line> flawPool = new ArrayList<>(view.flaws());
         flawPool.removeIf(f -> !open(f.id()));
         Collections.shuffle(flawPool, rng);
-        int flawCount = Math.min(view.maxFlaws(), flawPool.size());
-        for (int i = 0; i < flawCount; i++) flaws.add(flawPool.get(i).id());
         List<Line> boonPool = new ArrayList<>(view.feats());
         boonPool.removeIf(f -> background != null && f.id().equals(background.boon()));
         Collections.shuffle(boonPool, rng);
-        int boonCount = Math.min(Math.min(view.maxBoons(), boonPool.size()), Math.max(0, budget()));
+        int slots = Math.min(view.maxBoons(), boonPool.size());
+        int flawCount = Creation.rolledFlaws(budget(), slots, Math.min(view.maxFlaws(), flawPool.size()));
+        for (int i = 0; i < flawCount; i++) flaws.add(flawPool.get(i).id());
+        int boonCount = Math.min(slots, Math.max(0, budget()));
         for (int i = 0; i < boonCount; i++) boons.add(boonPool.get(i).id());
         look = kit().roll(speciesId(), rng);
         dressed = false;

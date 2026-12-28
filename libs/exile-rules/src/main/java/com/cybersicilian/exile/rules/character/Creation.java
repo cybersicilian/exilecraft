@@ -53,6 +53,11 @@ public final class Creation {
         return (species == null ? 0 : species.effects().traitPoints()) + flaws;
     }
 
+    /** With one point per pick, roll only the flaws needed for the available boon slots. */
+    public static int rolledFlaws(int innatePoints, int boonSlots, int flawSlots) {
+        return Math.min(flawSlots, Math.max(0, boonSlots - innatePoints));
+    }
+
     /** The points left after the sheet's boons; below zero when it spends too much. */
     public static int left(Sheet sheet, Catalog catalog) {
         return budget(catalog.species().get(sheet.species()), sheet.flaws().size()) - sheet.boons().size();

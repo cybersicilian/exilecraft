@@ -59,6 +59,9 @@ public final class ExileBody {
         return backend.medicate(player, medicine);
     }
 
+    /** Includes both ordinary damage and direct limb injuries. */
+    public static long unhurtTicks(ServerPlayer p) { return p.level().getGameTime() - data(p).lastHurtTick; }
+
     /** The penalties of the last body update (once a second): stamina, study, crafting and parkour read these. */
     public static BodyPenalties penalties(Player player) { return data(player).penalties; }
 
@@ -136,8 +139,8 @@ public final class ExileBody {
 
     /** Sets a sickness in at once (for example food poisoning from a spoiled meal). Returns false if already sick. */
     public static boolean sicken(ServerPlayer player, Sickness sickness) {
-        if (com.cybersicilian.exile_core.character.Characters.sicknessScale(player, sickness) <= 0) return false;   // immune
-        boolean set = data(player).sicknesses.sicken(sickness, cfg());
+        double scale = com.cybersicilian.exile_core.character.Characters.sicknessScale(player, sickness);
+        boolean set = data(player).sicknesses.sicken(sickness, cfg(), scale);
         if (set) feel(player, true);
         return set;
     }

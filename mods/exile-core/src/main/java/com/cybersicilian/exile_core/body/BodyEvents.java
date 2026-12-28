@@ -8,6 +8,7 @@ import com.cybersicilian.exile.rules.body.BodyPenalties;
 import com.cybersicilian.exile.rules.body.Sickness;
 import com.cybersicilian.exile.rules.body.Treatments;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.world.RoomClimates;
 import java.util.Map;
@@ -108,7 +109,9 @@ public final class BodyEvents {
                     }
                 }
             }
-            if (d.wounds.tick(body, 1, ExileBody.cfg())) ExileBody.sicken(player, Sickness.INFECTION);
+            if (d.wounds.tick(body, 1, ExileBody.cfg(), () -> Characters.sicknessScale(player, Sickness.INFECTION))) {
+                ExileBody.sicken(player, Sickness.INFECTION);
+            }
             double since = (now - d.lastHurtTick) / 20.0;
             Map<BodyPart, Double> healed = Treatments.rest(body, d.wounds, 1, since, d.penalties.healing(), ExileBody.cfg());
             healed.forEach((p, h) -> ExileBody.backend.heal(player, p, h.floatValue()));

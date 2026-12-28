@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 22:19 MST, by codex-mcp-client: Verified two .7 Compact connections (#3709). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 22:26 MST, by codex-mcp-client: Balanced five creation boons and six flaws. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**2026-12-27 · [Creation balance](docs/characters.md#boons-and-flaws) · [#3749](https://github.com/cybersicilian/exilecraft/issues/3749)** · Five boons and six flaws adjusted, one point each. Adami rolls spend their free point first. 82 tests passed, 1,763 species/class samples accepted, catalog and standalone javac passed. Awaiting paired playtest.
 
 **2026-12-27 · Nightly .8 priority [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · [Both profiles](docs/memory-budget.md) share archive, model, animation, registry, tint and Punchy savings. Standard keeps full textures by default. Compact alone reduces bundled sprites. [Mod loading and effects](docs/memory-budget.md#nightly-8-mod-loading-and-effects) · Both stream GeckoLib JSON and share linear keys in 11 namespaces. Compact halves the offline particle atlas area and keeps all 64 Ichor frames. Verify reload, smoke and fluid appearance in-game. Offline duplicate audit found 8.50/2.34 MiB in static sprites. No runtime sharing. Check NeoVitae residency and reloads. Java 21 offline checks only. Rebuild exile-earlywindow and exile-core together on the next requested build. Compare both against .7 before claiming lower requirements.
 
@@ -151,6 +153,7 @@ Further current-state details: [current state archive](docs/handoff/current-stat
 
 ## Triage
 
+- Blocked, S, #3749 — Playtest traits.
 - Agents, L, [#3709](https://github.com/cybersicilian/exilecraft/issues/3709) — Prioritize .8 Compact and Standard. Compare paired .7 routes, RAM, GC, reload and rejoin. Verify 8 GB Windows headroom with a player.
 - Blocked, S, #3737 — Check .6 fallback and .7 view union.
 - Blocked, S, #3733 — Verify open and closed vents in pack.
@@ -232,6 +235,8 @@ Some batches of a mod's GameTests only: `EXILE_GAMETEST_BATCHES=<prefix>,<prefix
 the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Exilecraft-BC27-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Private Linux hosting is documented in [server/README.md](server/README.md). No host has been provisioned.
 
 ## Open work
+
+- [#3749](https://github.com/cybersicilian/exilecraft/issues/3749) — Verify combat timing, recovery, wound care and trait text on new characters.
 
 - [#3738](https://github.com/cybersicilian/exilecraft/issues/3738) · Complete creative test kit coverage and replace retired fixture blocks.
 - [#3739](https://github.com/cybersicilian/exilecraft/issues/3739) · Reconcile Ponder frame layouts and missing scenes before regenerating schematics.
@@ -366,6 +371,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-27 22:26 MST** · codex-mcp-client · `h-9228df` — Balanced five creation boons and six flaws. **Next:** Verify against the next authorized paired build, including the Gnawling Ratcatcher infection timer and timing of cooldowns (#3749). **Issues:** opened #3749.
 - **2026-12-27 22:19 MST** · codex-mcp-client · `h-36c793` — Verified two .7 Compact connections (#3709). **Next:** Measure safe, focused play.
 - **2026-12-27 22:12 MST** · codex-mcp-client · `h-14a34c` — Nightly .8 #3709. **Next:** In the next requested combined build verify GeckoLib hooks, reload twice, inspect particles and Ichor, compare both profiles to .7 and run the 8 GB Windows checks under #3709.
 - **2026-12-27 22:04 MST** · codex-mcp-client · `h-b32e1e` — Shared .8 Punchy and tint optimizations. **Next:** Check both clients, custom packs and NeoVitae residency.

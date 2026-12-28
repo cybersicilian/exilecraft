@@ -1,5 +1,13 @@
 # Design calls from the progression ledger
 
+## Creation traits (2026-12-27)
+
+Keep one point per choice. Roll boons against the species allowance first. A fighter can open with Quick Draw
+or stagger barehanded, but cannot repeat the bonus on every swing. Idle Mending requires safety. Resonant Body
+can draw charge without waiting for a direct strike. A narrow tunnel still lets a tired miner recover, and
+crouching to rest helps. Jumpy now costs stamina even with sound off. Sickly reaches both wound care and meals,
+and infection immunity rules it out as a voluntary flaw. See [the trait table](../characters.md#boons-and-flaws).
+
 ## Stories & favours (#3702, 2026-12-27)
 
 Keep [favours](../dialogue/favours.md) alongside daily town errands. A completed title leaves one permanent receipt per character and settlement. Renown counts those receipts to unlock work even as personal regard drifts. Trading still uses ordinary regard. Waiving the giver’s available copper earns extra local recognition. Only the first distinct capital above a town shares credit, using realm membership before generated hubs. A trade route alone never establishes a parent.

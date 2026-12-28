@@ -349,7 +349,7 @@
       "id": "possumkin", "name": "Opossari", "culture": "settler",
       "text": "Possum people of the hedgerows.",
       "verb": "Play dead", "verb_text": "Crouch still under half health and foes lose sight of you.",
-      "price": "Skittish", "price_text": "A hit of 3 hearts or more knocks what you hold out of your hand.",
+      "price": "Skittish", "price_text": "A hit of 3 hearts or more knocks what you hold out of your hand, at most once every 10 seconds.",
       "recommended": ["con_artist", "layabout", "footpad", "burglar", "gravecheat"],
       "effects": {"verbs": ["play_dead", "butterfingers"]}
     },

@@ -124,7 +124,7 @@ choose: the name with a **Roll** button (a name from the species' people, `docs/
 woman's name, a broad one a man's), the species' verb and price, the class's head start, kit, boon and flaw, the background's head start and keepsake, the
 boons and flaws taken and the points left. Everything starts filled in (first species, first background, its clothes, a rolled
 look and name), so **Wake** works from any page; **Next** walks the pages in order, and **Roll all** draws a whole
-sleeper at random (species, class and its clothes, background, look and name, and every trait slot filled: a flaw in each flaw slot, then a boon in each boon slot the points pay for, the Adami's extra point included). A player's first character is made
+sleeper at random (species, class and its clothes, background, look and name, and as many boons as fit, taking only the flaws needed after the species' free points). A player's first character is made
 in the pod on first login (no way back out of the sheet, unharmed while it is open); Exile Frontier's Wake Hall scene
 plays once it is done. Players from before characters skip the sheet: their old self is their first sleeper, a Human
 in their own skin.
@@ -428,7 +428,7 @@ Their verbs are new; their prices reuse levers other species and flaws already h
 | Caprini (`capran`) | Sure-hoofed: you walk straight up one-block steps | Bleater: foes notice you from half again as far | settler |
 | Medvedi (`ursan`) | Hibernate: a night's sleep mends all your wounds | Bottomless: calories burn twice as fast | settler |
 | Skritchi (`gnawling`) | Vermin-kin: silverfish, endermites, rats and cave spiders leave you be unless struck | Plague-bitten: wounds get infected twice as fast | settler |
-| Opossari (`possumkin`) | Play dead: crouch still under half health and foes lose sight of you | Skittish: a hit of 3 hearts or more knocks what you hold out of your hand | settler |
+| Opossari (`possumkin`) | Play dead: crouch still under half health and foes lose sight of you | Skittish: a hit of 3 hearts or more knocks what you hold out of your hand, at most once every 10 seconds | settler |
 | Bandari (`ringtail`) | Light paws: you move at a crouch as fast as you walk | Night creature: open daylight weakens you | settler |
 
 How they work: the shell halves anything in `#minecraft:is_projectile`; a spore puff blinds and slows the striker for
@@ -670,8 +670,8 @@ Boons are the feats table (`exile/feats/feats.json`); what each does is `exile/c
 | Packrat | One more row of inventory. | Field engineer |
 | Wayfinder | Crouch still to see a trail pointing to your bed. | Cartographer |
 | Rally | Once a minute, your kill refills the stamina of every player within 12 blocks. | Chorister |
-| Resonant Body | Lightning doesn't hurt you. It fills your Resonance. | Stormcaller |
-| Barehanded | Bare-handed blows hit 3 harder and stagger. | Pit fighter |
+| Resonant Body | Lightning fills your Resonance without hurting you. Under open thunderclouds you gain 1 Resonance every 5 seconds. | Stormcaller |
+| Barehanded | Bare fists deal 3 extra damage. Once every 4 seconds they also stagger a non-boss foe. | Pit fighter |
 | Hardy Traveller | A night's sleep anywhere rests you as well as one at home. | Drifter |
 | Last Stand | Once a day, a killing blow gives you 6 seconds on your feet, unhurt. Kill a foe in them and you live. | Sellsword |
 | Hard Landing | Land on a foe and it takes your fall's damage. You take half. | Threadwalker |
@@ -679,7 +679,7 @@ Boons are the feats table (`exile/feats/feats.json`); what each does is `exile/c
 | Beast Friend | Wild animals never attack you unless you strike them first. | Skin-changer |
 | Loyal Beasts | A tamed animal that would die goes home to your bed instead, once a day each. | Stockman |
 | Flint Fingers | Sneak and use an empty hand to light campfires and candles. | Smith's apprentice |
-| Grudge | The kind of foe that last killed you shows through walls, within 24 blocks. | Spellsword |
+| Grudge | The kind of foe that last killed you shows through walls, within 32 blocks. | Spellsword |
 | Sapper | Explosions you set off never hurt you. | Garrison artificer |
 | Death Grip | Keep what's in your main hand when you die. | Sexton |
 | Magpie | Dropped items within 5 blocks fly to you. | Jeweller |
@@ -693,22 +693,26 @@ Boons are the feats table (`exile/feats/feats.json`); what each does is `exile/c
 | Cat's Feet | Falls of up to 10 blocks never hurt you. | Burglar |
 | Wader | Water doesn't slow you down. | Smuggler |
 | Silver Tongue | Townsfolk start 20 points warmer to you. | Con artist |
-| Quick Draw | Your blows on a foe that isn't after you hit twice as hard. | Highwayman |
+| Quick Draw | Once every 6 seconds, deal double melee damage to a non-boss foe that isn't targeting you. | Highwayman |
 | Hard-headed | Falling blocks, anvils and dripstone never hurt you. | Stuntman |
 | Always Room | You can eat when you're full. | Gourmand |
-| Idle Mending | Stand still for 10 seconds and your wounds start to close. | Layabout |
+| Idle Mending | Stand still and take no damage for 10 seconds to start healing. | Layabout |
 | Terrier | Silverfish, endermites, rats and cave spiders die to one blow from you. | Ratcatcher |
 | Shallow Grave | When you die, you rise within 32 blocks of where you fell. No bed or anchor can hold your spawn. | Gravecheat |
 
-Flaws are `exile/characters/flaws.json`; all of them act.
+Flaws are `exile/characters/flaws.json`. Claustrophobic and Thin-blooded together still leave half the usual stamina recovery.
+Jumpy costs the same stamina as one dodge, including Agility savings. A missed attack or environmental damage cannot trigger it.
+Sickly cannot fund a boon for species immune to infection, even if they have yet to learn Iron Stomach. A Gnawling's
+Plague-bitten and Sickly both accelerate infection, so dress the wound promptly. Food poisoning starts immediately
+and a restorative flask still cures it outright.
 
 | Flaw | What it does | Spares | Backgrounds |
 |---|---|---|---|
 | Burn-scarred | Once alight, you burn until you reach water or crouch for 2 seconds. | Cinderborn, Mosskin | Ember acolyte, Smith's apprentice |
 | Weak lungs | Your stamina takes twice as long to start refilling, and lung sickness sets in twice as fast. | nobody | Hedge chemist, Potholer |
-| Thin-blooded | Resonance sickness sets in twice as fast. | nobody | Spellsword, Hedge mage, Gravecheat |
-| Glass bones | A fall that hurts you leaves you slow for a minute. | Myrmid | Hexshot, Jeweller, Stuntman |
-| Sickly | Wounds get infected and bad food sickens you twice as fast. | nobody | Sexton, Unremembered, Ratcatcher |
+| Thin-blooded | At half health or less, stamina refills at half speed. Resonance sickness sets in twice as fast. | nobody | Spellsword, Hedge mage, Gravecheat |
+| Glass bones | A fall that hurts you slows you for 15 seconds. | Myrmid | Hexshot, Jeweller, Stuntman |
+| Sickly | Untreated wounds get infected twice as fast. Food poisoning lasts twice as long. | Wrought, Graven | Sexton, Unremembered, Ratcatcher |
 | Nearsighted | You can't see past 48 blocks, except through a spyglass. | nobody | Field engineer |
 | Picky eater | You won't eat the same food twice in a row. | Barrowkin | Homesteader, Gourmand |
 | Notorious | Townsfolk start 20 points warier of you. | nobody | Sellsword, Skin-changer, Burglar |
@@ -716,12 +720,12 @@ Flaws are `exile/characters/flaws.json`; all of them act.
 | Rootless | Your bed brings you back once. Sleep in it again before the next death. | nobody | Drifter, Caravan guard |
 | Powder-deaf | You can't hear foes more than 8 blocks away. | nobody | Gunhand, Garrison artificer |
 | Soft hands | A minute of digging or chopping blisters your hands. You work at half speed until they rest 20 seconds. | nobody | Chorister, Layabout |
-| Claustrophobic | Your stamina doesn't refill in tunnels less than 3 blocks wide. | nobody | Woodsman, Fisher, Smuggler |
+| Claustrophobic | In tunnels less than 3 blocks wide your stamina refills at half speed. Crouch still to catch your breath. | nobody | Woodsman, Fisher, Smuggler |
 | Old wound | Rain and snow make you limp. | Myrmid | Pit fighter, Bounty hunter |
-| Butterfingers | A hit of 3 hearts or more knocks what you hold out of your hand. | Possumkin | Relic hunter |
+| Butterfingers | A hit of 3 hearts or more knocks what you hold out of your hand, at most once every 10 seconds. | Possumkin | Relic hunter |
 | Afraid of the dark | In near darkness you are slow and weak. | nobody | Vigilkeeper, Penitent |
 | Squeamish | Killing an animal up close leaves you sick and weak for 10 seconds. | nobody | Cloistered, Con artist |
-| Jumpy | Every few minutes you hear a foe that isn't there. | nobody | Footpad, Stormcaller, Beekeeper |
+| Jumpy | You hear phantom foes. Once every 20 seconds a foe's hit costs a dodge roll's stamina. Crouch to brace. | nobody | Footpad, Stormcaller, Beekeeper |
 | Queasy | Riding makes you weak, and slow for 10 seconds after you step off. | nobody | Threadwalker |
 | Vertigo | At the edge of a drop of 10 blocks or more, you can only creep. | Myrmid | Cartographer |
 
@@ -757,7 +761,7 @@ any one being enough: `species`, `group`, `background`, `boon`, `flaw`. A shared
 | one per class group: Warrior, Zealot, Spellblade, Mage, Adventurer, Tradesfolk, Rogue, Oddball | the background's group |
 | one per class (42) | that class (the data's background) |
 | one per background (15) | that background (the data's origin, key `origin`) |
-| Beastfolk | Grimalkin, Aerieborn, Marshling, Aurochs, Coilkin, Drakekin, Mantlefolk, Myrmid, Scentfolk, Shellback, Floekin, Capran, Ursan, Gnawling, Possumkin, Ringtail |
+| Beastfolk | Grimalkin, Aerieborn, Marshling, Aurochs, Coilkin, Drakekin, Mantlefolk, Crustfolk, Myrmid, Scentfolk, Shellback, Floekin, Capran, Ursan, Gnawling, Possumkin, Ringtail |
 | Undying | Barrowkin, Gravewoken |
 | Stranger | the six faction races (Deep One, Kobold, Umvuthana, Piglin, Endling, Illager) |
 | Seafolk | Tidekin, Deep One, the Fisher and Smuggler, and the Deckhand background |
@@ -837,7 +841,7 @@ Species, flaws and feats carry the same `effects` object, combined per character
 ```
 
 - **attributes**: transient modifiers, id `exile_core:character/<n>`, reapplied when the set changes.
-- **sickness**: a scale on exposure to an Exile Body sickness (`Sickness` ids); 0 means never.
+- **sickness**: a multiplier on exposure or untreated wound time. For instant food poisoning it scales duration instead. Zero grants immunity.
 - **damage**: a scale by damage type id or `#tag`; 0 cancels it.
 - **verbs**: named behaviours with code of their own. `CharacterVerbs` lists every id with what it does and runs the
   once-a-second ones; `BodyVerbs` holds what a body takes and mends by, `StrikeVerbs` the ones of a fight, `BareBody`

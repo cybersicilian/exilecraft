@@ -312,13 +312,12 @@ public final class Stamina {
                     spend(player, (player.isSwimming() ? SWIM_PER_SECOND
                             : SPRINT_PER_SECOND * (float) (1 - ExileSkills.bonus(player, "sprinting.stamina_spent_sprinting"))) / TICKS_PER_SECOND);
                 }
-            } else if (!FlawVerbs.tight(player)
-                    && now(player) - meter.lastSpend >= REGEN_DELAY_TICKS * (Characters.has(player, FlawVerbs.SHORT_BREATH) ? 2 : 1)
+            } else if (now(player) - meter.lastSpend >= REGEN_DELAY_TICKS * (Characters.has(player, FlawVerbs.SHORT_BREATH) ? 2 : 1)
                             - (ExileSkills.has(player, STEADY_BREATHING) ? STEADY_SOONER : 0)) {
                 float food = ExileXp.of(player).calories().fraction() < LOW_CALORIES ? LOW_CALORIE_REGEN_FACTOR : 1.0F;
                 food *= com.cybersicilian.exile_core.skills.passive.PassiveWork.staminaRegen(player);   // Bushcraft, Hitchhiking
                 float paced = 1.0F + (float) ExileSkills.bonus(player, "self_awareness.stamina_regained");   // Self Awareness: up to +25%
-                meter.value = Math.min(max, meter.value + REGEN_PER_SECOND / TICKS_PER_SECOND * food * paced);
+                meter.value = Math.min(max, meter.value + REGEN_PER_SECOND / TICKS_PER_SECOND * food * paced * FlawVerbs.recovery(player));
             }
         }
         sync(player, false, false);

@@ -203,6 +203,28 @@ class BodyTest {
     }
 
     @Test
+    void susceptibilitySpeedsInfectionButOnlyExtendsInstantFoodPoisoning() {
+        BodyHealth b = BodyHealth.full(0, CFG);
+        Wounds w = new Wounds();
+        assertFalse(w.tick(b, 1, CFG, () -> { throw new AssertionError("healthy body"); }));
+        b.damage(BodyPart.RIGHT_ARM, 2);
+        assertFalse(w.tick(b, 600, CFG, () -> 0));
+        assertFalse(w.tick(b, 299, CFG, () -> 2));
+        assertTrue(w.tick(b, 1, CFG, () -> 2));
+        w.bandage(BodyPart.RIGHT_ARM);
+        assertFalse(w.tick(b, 600, CFG, () -> 2));
+
+        Sicknesses s = new Sicknesses();
+        assertFalse(s.sicken(Sickness.FOOD_POISONING, CFG, 0));
+        assertTrue(s.sicken(Sickness.FOOD_POISONING, CFG, 2));
+        assertTrue(s.sicken(Sickness.INFECTION, CFG, 2));
+        assertEquals(EnumSet.of(Sickness.INFECTION), s.tick(CFG.sicknessSeconds()));
+        assertFalse(s.sicken(Sickness.FOOD_POISONING, CFG, 2));
+        assertEquals(CFG.sicknessSeconds(), s.remaining(Sickness.FOOD_POISONING));
+        assertEquals(EnumSet.of(Sickness.FOOD_POISONING), s.cure(Sickness.Cure.RESTORATIVE_FLASK));
+    }
+
+    @Test
     void sicknessOnsetAndCuresComeFromOtherSystems() {
         Sicknesses s = new Sicknesses();
         assertFalse(s.expose(Sickness.LUNG_SICKNESS, 0.6, CFG));

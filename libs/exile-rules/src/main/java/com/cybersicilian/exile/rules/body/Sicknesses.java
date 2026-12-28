@@ -29,8 +29,13 @@ public final class Sicknesses {
 
     /** Sets the sickness in at once; returns false if already sick with it. */
     public boolean sicken(Sickness s, BodyConfig cfg) {
-        if (active(s)) return false;
-        remaining.put(s, cfg.sicknessSeconds());
+        return sicken(s, cfg, 1);
+    }
+
+    /** Meals strike at once, so susceptibility changes their duration. Other sources scale the buildup instead. */
+    public boolean sicken(Sickness s, BodyConfig cfg, double susceptibility) {
+        if (active(s) || susceptibility <= 0 || !Double.isFinite(susceptibility)) return false;
+        remaining.put(s, cfg.sicknessSeconds() * (s == Sickness.FOOD_POISONING ? susceptibility : 1));
         return true;
     }
 

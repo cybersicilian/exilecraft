@@ -18,6 +18,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
@@ -70,7 +71,7 @@ public final class OddVerbs {
 
     /** How much warmer a silver tongue starts townsfolk, the Notorious flaw's figure the other way. */
     static final int SILVER = FlawVerbs.NOTORIETY;
-    static final int IDLE_SECONDS = 10, MARK_TICKS = 20 * 60, PUFF_TICKS = 40, PUFF_EVERY = 20 * 3;
+    static final int QUICK_EVERY = 20 * 6, IDLE_SECONDS = 10, MARK_TICKS = 20 * 60, PUFF_TICKS = 40, PUFF_EVERY = 20 * 3;
     static final double MARK_RANGE = 48, PUFF_REACH = 4, DEAD_WATCH = 24;
     /** A biome's base temperature above which a Floekin overheats: deserts, savannas and badlands. */
     static final float HOT = 1.0f;
@@ -103,7 +104,8 @@ public final class OddVerbs {
         Vec3 was = STOOD.put(id, p.position());
         int still = was != null && was.distanceToSqr(p.position()) < 0.01 ? IDLE.merge(id, 1, Integer::sum) : 0;
         if (still == 0) IDLE.put(id, 0);
-        if (still >= IDLE_SECONDS && still % 2 == 0 && p.isAlive() && p.getHealth() < p.getMaxHealth()) ExileBody.knit(p, 1f);
+        if (still >= IDLE_SECONDS && still % 2 == 0 && p.isAlive() && p.getHealth() < p.getMaxHealth()
+                && ExileBody.unhurtTicks(p) >= IDLE_SECONDS * 20) ExileBody.knit(p, 1f);
     }
 
     private static boolean inHotCountry(ServerPlayer p) {
@@ -142,7 +144,10 @@ public final class OddVerbs {
         if (p == null || p == struck) return;
         if (has(p, TERRIER) && struck.getType().is(VERMIN)) {
             e.setAmount(Math.max(e.getAmount(), struck.getHealth() + struck.getAbsorptionAmount() + 100));
-        } else if (has(p, QUICK_DRAW) && struck instanceof Mob m && m.getTarget() != p && !m.getType().is(Tags.EntityTypes.BOSSES)) {
+        } else if (has(p, QUICK_DRAW) && e.getSource().is(DamageTypes.PLAYER_ATTACK) && e.getAmount() > 0
+                && struck instanceof Mob m && m.getTarget() != p && !m.getType().is(Tags.EntityTypes.BOSSES)
+                && StrikeVerbs.ready(p, QUICK_DRAW)) {
+            StrikeVerbs.spend(p, QUICK_DRAW, QUICK_EVERY);
             e.setAmount(e.getAmount() * 2);
         }
     }

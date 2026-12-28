@@ -6,6 +6,7 @@ import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.house.Houses;
 import com.cybersicilian.exile_core.house.Sleep;
 import com.cybersicilian.exile_core.stamina.Stamina;
+import com.cybersicilian.exile_core.world.weather.Sky;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -135,8 +136,8 @@ public final class BoonVerbs {
     /** You rise within 32 blocks of where you died, and no bed or anchor takes your spawn. */
     static final String SHALLOW_GRAVE = "shallow_grave";
 
-    static final int RALLY_EVERY = 20 * 60, CATCH_EVERY = 40, STAND_TICKS = 20 * 6, STAGGER_TICKS = 30;
-    static final double RALLY_RANGE = 12, GRUDGE_RANGE = 24, MAGPIE_RANGE = 5, SLEEP_WATCH = 16;
+    static final int RALLY_EVERY = 20 * 60, CATCH_EVERY = 40, STAND_TICKS = 20 * 6, STAGGER_TICKS = 30, STAGGER_EVERY = 20 * 4;
+    static final double RALLY_RANGE = 12, GRUDGE_RANGE = 32, MAGPIE_RANGE = 5, SLEEP_WATCH = 16;
     /** How far from the death a shallow grave may be; looked for from {@link #GRAVE_AWAY} out first, then nearer. */
     static final int GRAVE_REACH = 32, GRAVE_AWAY = 6, GRAVE_DEPTH = 24;
     static final float FIST_HARM = 3f, STAND_LEFT = 6f, FIRE_SECONDS = 4f;
@@ -165,6 +166,10 @@ public final class BoonVerbs {
     // ---- once a second -----------------------------------------------------------------------------------------------
 
     static void tick(ServerPlayer p) {
+        if (p.tickCount % 100 == 0 && has(p, RESONANT_BODY) && ResonancePool.amount(p) < ResonancePool.capacity(p)
+                && p.level().canSeeSky(p.blockPosition().above()) && Sky.thunderingAt(p.level(), p.blockPosition())) {
+            ResonancePool.add(p, 1);
+        }
         if (has(p, WAYFINDER) && CharacterVerbs.still(p)) pointHome(p);
         if (has(p, LIGHT_SLEEPER) && p.isSleeping() && hunted(p)) p.stopSleepInBed(true, true);
     }
@@ -293,7 +298,9 @@ public final class BoonVerbs {
         if (e.getNewDamage() <= 0 || !e.getEntity().isAlive()) return;
         DamageSource src = e.getSource();
         LivingEntity struck = e.getEntity();
-        if (bareBlow(src) != null && !struck.getType().is(Tags.EntityTypes.BOSSES)) {
+        Player boxer = bareBlow(src);
+        if (boxer != null && !struck.getType().is(Tags.EntityTypes.BOSSES) && StrikeVerbs.ready(boxer, BAREHANDED)) {
+            StrikeVerbs.spend(boxer, BAREHANDED, STAGGER_EVERY);
             struck.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, STAGGER_TICKS, 2));
             struck.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, STAGGER_TICKS, 0));
         }

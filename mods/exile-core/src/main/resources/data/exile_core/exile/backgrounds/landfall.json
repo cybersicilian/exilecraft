@@ -17,7 +17,7 @@
         {"id": "tconstruct:hand_axe", "count": 1, "materials": ["tconstruct:flint"]},
         {"id": "exile_tinkers:cordage", "count": 6}],
       "boon": "stock_still",
-      "flaw": "claustrophobic", "flaw_text": "Claustrophobic. Your stamina doesn't refill in tunnels less than 3 blocks wide."
+      "flaw": "claustrophobic", "flaw_text": "Claustrophobic. In tunnels less than 3 blocks wide your stamina refills at half speed. Crouch still to catch your breath."
     },
     {
       "id": "gunhand", "name": "Gunhand", "group": "warrior", "head_start": ["gunnery", "gunsmithing"],
@@ -44,7 +44,7 @@
         {"id": "exile_core:lockpick", "count": 4},
         {"id": "exile_tinkers:throwing_knife", "count": 1, "materials": ["tconstruct:flint"]}],
       "boon": "light_step",
-      "flaw": "jumpy", "flaw_text": "Jumpy. Every few minutes you hear a foe that isn't there."
+      "flaw": "jumpy", "flaw_text": "Jumpy. You hear phantom foes. Once every 20 seconds a foe's hit costs a dodge roll's stamina. Crouch to brace."
     },
     {
       "id": "cloistered", "name": "Cloistered", "group": "warrior", "head_start": ["agility", "dodging"],
@@ -125,7 +125,7 @@
         {"id": "tconstruct:sword", "count": 1, "materials": ["tconstruct:flint"]},
         {"id": "irons_spellbooks:scroll", "count": 2, "components": {"irons_spellbooks:spell_container": {"maxSpells": 1, "spellWheel": false, "mustEquip": false, "improved": false, "data": [{"id": "irons_spellbooks:magic_missile", "index": 0, "level": 1, "locked": true}]}}}],
       "boon": "grudge",
-      "flaw": "thin_blooded", "flaw_text": "Thin-blooded. Resonance sickness sets in twice as fast."
+      "flaw": "thin_blooded", "flaw_text": "Thin-blooded. At half health or less, stamina refills at half speed. Resonance sickness sets in twice as fast."
     },
     {
       "id": "hexshot", "name": "Hexshot", "group": "spellblade", "head_start": ["archery", "arcana"],
@@ -134,7 +134,7 @@
         {"id": "exile_tinkers:sling", "count": 1},
         {"id": "irons_spellbooks:scroll", "count": 2, "components": {"irons_spellbooks:spell_container": {"maxSpells": 1, "spellWheel": false, "mustEquip": false, "improved": false, "data": [{"id": "irons_spellbooks:firebolt", "index": 0, "level": 1, "locked": true}]}}}],
       "boon": "night_eyes",
-      "flaw": "glass_bones", "flaw_text": "Glass bones. A fall that hurts you leaves you slow for a minute."
+      "flaw": "glass_bones", "flaw_text": "Glass bones. A fall that hurts you slows you for 15 seconds."
     },
     {
       "id": "threadwalker", "name": "Threadwalker", "group": "spellblade", "head_start": ["channeling", "dodging"],
@@ -151,7 +151,7 @@
       "kit": [
         {"id": "irons_spellbooks:scroll", "count": 3, "components": {"irons_spellbooks:spell_container": {"maxSpells": 1, "spellWheel": false, "mustEquip": false, "improved": false, "data": [{"id": "irons_spellbooks:lightning_bolt", "index": 0, "level": 1, "locked": true}]}}}],
       "boon": "polyglot",
-      "flaw": "thin_blooded", "flaw_text": "Thin-blooded. Resonance sickness sets in twice as fast."
+      "flaw": "thin_blooded", "flaw_text": "Thin-blooded. At half health or less, stamina refills at half speed. Resonance sickness sets in twice as fast."
     },
     {
       "id": "hedge_chemist", "name": "Hedge chemist", "group": "mage", "head_start": ["alchemy", "foraging"],
@@ -170,7 +170,7 @@
         {"id": "minecraft:bone", "count": 8},
         {"id": "irons_spellbooks:scroll", "count": 1, "components": {"irons_spellbooks:spell_container": {"maxSpells": 1, "spellWheel": false, "mustEquip": false, "improved": false, "data": [{"id": "irons_spellbooks:raise_dead", "index": 0, "level": 1, "locked": true}]}}}],
       "boon": "death_grip",
-      "flaw": "sickly", "flaw_text": "Sickly. Wounds get infected and bad food sickens you twice as fast."
+      "flaw": "sickly", "flaw_text": "Sickly. Untreated wounds get infected twice as fast. Food poisoning lasts twice as long."
     },
     {
       "id": "stormcaller", "name": "Stormcaller", "group": "mage", "head_start": ["storm_chasing", "channeling"],
@@ -179,7 +179,7 @@
         {"id": "irons_spellbooks:scroll", "count": 2, "components": {"irons_spellbooks:spell_container": {"maxSpells": 1, "spellWheel": false, "mustEquip": false, "improved": false, "data": [{"id": "irons_spellbooks:electrocute", "index": 0, "level": 1, "locked": true}]}}},
         {"id": "minecraft:lightning_rod", "count": 1}],
       "boon": "resonant_body",
-      "flaw": "jumpy", "flaw_text": "Jumpy. Every few minutes you hear a foe that isn't there."
+      "flaw": "jumpy", "flaw_text": "Jumpy. You hear phantom foes. Once every 20 seconds a foe's hit costs a dodge roll's stamina. Crouch to brace."
     },
     {
       "id": "cartographer", "name": "Cartographer", "group": "adventurer", "head_start": ["exploration", "agility"],
@@ -206,7 +206,7 @@
         {"id": "tconstruct:fishing_rod", "count": 1},
         {"id": "exile_tinkers:cordage", "count": 4}],
       "boon": "weatherwise",
-      "flaw": "claustrophobic", "flaw_text": "Claustrophobic. Your stamina doesn't refill in tunnels less than 3 blocks wide."
+      "flaw": "claustrophobic", "flaw_text": "Claustrophobic. In tunnels less than 3 blocks wide your stamina refills at half speed. Crouch still to catch your breath."
     },
     {
       "id": "stockman", "name": "Stockman", "group": "adventurer", "head_start": ["husbandry", "hunting"],
@@ -234,7 +234,7 @@
         {"id": "minecraft:brush", "count": 1},
         {"id": "minecraft:spyglass", "count": 1}],
       "boon": "diver",
-      "flaw": "butterfingers", "flaw_text": "Butterfingers. A hit of 3 hearts or more knocks what you hold out of your hand."
+      "flaw": "butterfingers", "flaw_text": "Butterfingers. A hit of 3 hearts or more knocks what you hold out of your hand, at most once every 10 seconds."
     },
     {
       "id": "skin_changer", "name": "Skin-changer", "group": "adventurer", "head_start": ["disguise", "hunting"],
@@ -248,7 +248,7 @@
     {
       "id": "unremembered", "name": "Unremembered", "group": "adventurer", "head_start": [],
       "kit_text": "another background's, at random",
-      "flaw": "sickly", "flaw_text": "Sickly. Wounds get infected and bad food sickens you twice as fast."
+      "flaw": "sickly", "flaw_text": "Sickly. Untreated wounds get infected twice as fast. Food poisoning lasts twice as long."
     },
     {
       "id": "caravan_guard", "name": "Caravan guard", "group": "adventurer", "head_start": ["caravaneering", "navigation"],
@@ -297,7 +297,7 @@
         {"id": "exile_legends:carving_chisel", "count": 1},
         {"id": "minecraft:amethyst_shard", "count": 3}],
       "boon": "magpie",
-      "flaw": "glass_bones", "flaw_text": "Glass bones. A fall that hurts you leaves you slow for a minute."
+      "flaw": "glass_bones", "flaw_text": "Glass bones. A fall that hurts you slows you for 15 seconds."
     },
     {
       "id": "beekeeper", "name": "Beekeeper", "group": "trade", "head_start": ["gardening", "allergies"],
@@ -306,7 +306,7 @@
         {"id": "minecraft:glass_bottle", "count": 4},
         {"id": "minecraft:campfire", "count": 1}],
       "boon": "stingproof",
-      "flaw": "jumpy", "flaw_text": "Jumpy. Every few minutes you hear a foe that isn't there."
+      "flaw": "jumpy", "flaw_text": "Jumpy. You hear phantom foes. Once every 20 seconds a foe's hit costs a dodge roll's stamina. Crouch to brace."
     },
     {
       "id": "burglar", "name": "Burglar", "group": "rogue", "head_start": ["burglary", "sneaking"],
@@ -324,7 +324,7 @@
         {"id": "minecraft:oak_boat", "count": 1},
         {"id": "exile_tinkers:cordage", "count": 6}],
       "boon": "wader",
-      "flaw": "claustrophobic", "flaw_text": "Claustrophobic. Your stamina doesn't refill in tunnels less than 3 blocks wide."
+      "flaw": "claustrophobic", "flaw_text": "Claustrophobic. In tunnels less than 3 blocks wide your stamina refills at half speed. Crouch still to catch your breath."
     },
     {
       "id": "con_artist", "name": "Con artist", "group": "rogue", "head_start": ["lying", "forgery"],
@@ -351,7 +351,7 @@
         {"id": "minecraft:water_bucket", "count": 1},
         {"id": "minecraft:hay_block", "count": 2}],
       "boon": "hard_headed",
-      "flaw": "glass_bones", "flaw_text": "Glass bones. A fall that hurts you leaves you slow for a minute."
+      "flaw": "glass_bones", "flaw_text": "Glass bones. A fall that hurts you slows you for 15 seconds."
     },
     {
       "id": "gourmand", "name": "Gourmand", "group": "oddball", "head_start": ["eating", "licking"],
@@ -378,7 +378,7 @@
         {"id": "tconstruct:dagger", "count": 1, "materials": ["tconstruct:flint"]},
         {"id": "minecraft:torch", "count": 8}],
       "boon": "terrier",
-      "flaw": "sickly", "flaw_text": "Sickly. Wounds get infected and bad food sickens you twice as fast."
+      "flaw": "sickly", "flaw_text": "Sickly. Untreated wounds get infected twice as fast. Food poisoning lasts twice as long."
     },
     {
       "id": "gravecheat", "name": "Gravecheat", "group": "oddball", "head_start": ["recovery", "resilience"],
@@ -387,7 +387,7 @@
         {"id": "exile_core:bandage", "count": 3},
         {"id": "minecraft:candle", "count": 2}],
       "boon": "shallow_grave",
-      "flaw": "thin_blooded", "flaw_text": "Thin-blooded. Resonance sickness sets in twice as fast."
+      "flaw": "thin_blooded", "flaw_text": "Thin-blooded. At half health or less, stamina refills at half speed. Resonance sickness sets in twice as fast."
     }
   ]
 }

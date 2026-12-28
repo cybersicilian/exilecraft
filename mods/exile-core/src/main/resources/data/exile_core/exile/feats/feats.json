@@ -68,12 +68,12 @@
     {
       "id": "resonant_body",
       "name": "Resonant Body",
-      "text": "Lightning doesn't hurt you. It fills your Resonance."
+      "text": "Lightning fills your Resonance without hurting you. Under open thunderclouds you gain 1 Resonance every 5 seconds."
     },
     {
       "id": "barehanded",
       "name": "Barehanded",
-      "text": "Bare-handed blows hit 3 harder and stagger."
+      "text": "Bare fists deal 3 extra damage. Once every 4 seconds they also stagger a non-boss foe."
     },
     {
       "id": "hardy_traveller",
@@ -113,7 +113,7 @@
     {
       "id": "grudge",
       "name": "Grudge",
-      "text": "The kind of foe that last killed you shows through walls, within 24 blocks."
+      "text": "The kind of foe that last killed you shows through walls, within 32 blocks."
     },
     {
       "id": "sapper",
@@ -163,7 +163,7 @@
     {
       "id": "quick_draw",
       "name": "Quick Draw",
-      "text": "Your blows on a foe that isn't after you hit twice as hard."
+      "text": "Once every 6 seconds, deal double melee damage to a non-boss foe that isn't targeting you."
     },
     {
       "id": "hard_headed",
@@ -178,7 +178,7 @@
     {
       "id": "idle_mending",
       "name": "Idle Mending",
-      "text": "Stand still for 10 seconds and your wounds start to close."
+      "text": "Stand still and take no damage for 10 seconds to start healing."
     },
     {
       "id": "terrier",
