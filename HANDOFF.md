@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 07:58 MST, by codex-mcp-client: Native pressure controls #3709 landed 46facad659. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 08:00 MST, by codex-mcp-client: Compact cloud retirement 9cbee5749b (#3709). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -354,10 +354,11 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 - **2026-12-28 07:52 MST** · codex-mcp-client · `main` `eb9bc05`→`184766d` (5 commits) · `h-0ad2d9` — Nightly .8 Ritual Cairn (#3712) per Ian. Five layers, 25 rites, amethyst guides and direct channeling, storm rod, restrained hostile blood tap and v5 packets. Verified targeted javac, 10 station tests, pure rules and model/Ponder generators. **Next:** #3712. EXILE_GAMETEST_BATCHES=cairn_watch,heartblood_circle with Core. Verify paired clients, pre-update saves, wards and tap in play. Build and publication belong to h-d65612. **Decided:** Preserve legacy station, save keys and four chalices. Upgrade dormant masters on load. Sole release owner h-d65612 holds .8 for this change.
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- **2026-12-28 07:58 MST** · codex-mcp-client · `main` `eb9bc05`→`4375265` (10 commits) · `h-739490` — Native pressure controls #3709 landed 46facad659. Verified all 23 paths and reran check-native-pressure.sh for both profiles. **Next:** h-d65612 to rebuild and verify both packaged profiles at #3750 cutoff. **Decided:** Stream long sounds and smaller initial terrain buffers stay opt-in pending live parity.
-- **2026-12-28 07:56 MST** · codex-mcp-client · `main` `184766d`→`0e8cd91` (3 commits) · `h-dd0e38` — #3737 .8 borders in 4edb93427. Verified focused Java compile, 2,097,152 fixture edge comparisons, 16 Python tests, Worker and 1300/390/320 px toggles. **Next:** #3750 owner builds Wilderness + Legends, deploys Worker then exporter. Verify real border crossing and transfer after a save. **Decided:** Trace authoritative block edges asynchronously. Refresh ruler changes from the live holdings index and require visible terrain on both sides.
-- **2026-12-28 07:54 MST** · codex-mcp-client · `main` `eb9bc05`→`46facad` (6 commits) · `h-337335` — Seattle private DB live after restart. #3707 **Next:** Preserve storage.py and /var/backups/exile-spacetime/{before,linked}.tar. **Decided:** Unlinked save. Kept all IDs. Paired restore passed.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-28 08:00 MST** · codex-mcp-client · `h-4c126b` — Compact cloud retirement 9cbee5749b (#3709). **Next:** h-d65612 has SHA for Wilderness #3750.
+- **2026-12-28 07:58 MST** · codex-mcp-client · `h-739490` — Native pressure controls #3709 landed 46facad659. **Next:** h-d65612 to rebuild and verify both packaged profiles at #3750 cutoff.
+- **2026-12-28 07:56 MST** · codex-mcp-client · `h-dd0e38` — #3737 .8 borders in 4edb93427. **Next:** #3750 owner builds Wilderness + Legends, deploys Worker then exporter.
+- **2026-12-28 07:54 MST** · codex-mcp-client · `h-337335` — Seattle private DB live after restart. **Next:** Preserve storage.py and /var/backups/exile-spacetime/{before,linked}.tar.
 - **2026-12-28 07:52 MST** · codex-mcp-client · `h-0ad2d9` — Nightly .8 Ritual Cairn (#3712) per Ian. **Next:** #3712.
 - **2026-12-28 07:34 MST** · codex-mcp-client · `h-19731f` — #3737 Almanac overlays for realm marks, region levels, browser-only stars, invasions, villages, landmarks and geography. **Next:** #3750 owner deploys Worker before exporter and checks live visibility after save.
 - **2026-12-28 07:28 MST** · codex-mcp-client · `h-0b96d6` — Shared voxel joins, Voltaic rotations and FerriteCore layouts (#3709). **Next:** Post-cutoff source.
@@ -369,7 +370,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-28 06:51 MST** · codex-mcp-client · `h-703a35` — Landed 73eeb46de with exact mesh parsing, optional Standard texture limits and six world timing intervals (#3709). **Next:** h-d65612 has source cutoff.
 - **2026-12-28 06:50 MST** · codex-mcp-client · `h-5ab69e` — 56eaf1748c (#3709) packs frozen ModernFix blockstate names and shares exact Punchy registry IDs in both .8 profiles. **Next:** Nightly .8 owner h-d65612 handles the combined build.
 - **2026-12-28 06:46 MST** · codex-mcp-client · `h-7a6d24` — Reduced warm GeckoLib geometry and curve memory in both .8 profiles (#3709). **Next:** h-d65612 can include Core.
-- **2026-12-28 06:42 MST** · codex-mcp-client · `h-9c5d1a` — Shared registry tag sets on both .8 clients (#3709). **Next:** h-d65612 can include Core and launcher.
 <!-- /composite:deltas -->
 
 Earlier 27 December entries are in [the dated archive](docs/handoff/deltas-2026-12-27.md). Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
