@@ -377,13 +377,13 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- **2026-12-28 06:36 MST** · me · `h-29b200` — Fixed #3745 ledger variant lookup by stable ID and guarded missing selections; added standalone regression coverage. **Next:** Run regression check and clean client save/reopen/edit verification of all 32 cells and built-in mirrored variants; issue #3745 remains open until verified.
-- **2026-12-28 05:47 MST** · codex-mcp-client · `h-84ee54` — Shared matching block shape caches in both .8 clients (#3709). **Next:** Rebuild Core and launcher together.
-- **2026-12-28 03:08 MST** · codex-mcp-client · `h-a7d79e` — Integrated .8 native rendering changes and checked both Compact GPU paths (#3709, ad2599912f). **Next:** Verify the packaged client, reloads, actual block and trim atlases, ship and armor visuals, and two living visits per profile on 8 GB Windows.
-- **2026-12-28 01:33 MST** · codex-mcp-client · `h-5bcc80` — Landed b93ff0ff4c for #3709 on main. **Next:** h-d65612 and h-50ed83 own combined release and recorder.
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-28 06:40 MST** · codex-mcp-client · `h-50ed83` — Added opt-in frame, GC and process recording for .8 and isolated .7 comparison (#3709). **Next:** h-d65612 owns all .7/.8 sessions.
 - **2026-12-28 06:40 MST** · codex-mcp-client · `h-43afe2` — Silver Tongue cancels Notorious for standing (#3749). **Next:** Check the paired town trial in #3749.
+- **2026-12-28 06:36 MST** · me · `h-29b200` — Fixed #3745 ledger variant lookup by stable ID and guarded missing selections; added standalone regression coverage. **Next:** Run regression check and clean client save/reopen/edit verification of all 32 cells and built-in mirrored variants; issue #3745 remains open until verified.
+- **2026-12-28 05:47 MST** · codex-mcp-client · `h-84ee54` — Shared matching block shape caches in both .8 clients (#3709). **Next:** Rebuild Core and launcher together.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-28 03:08 MST** · codex-mcp-client · `h-a7d79e` — Integrated .8 native rendering changes and checked both Compact GPU paths (#3709, ad2599912f). **Next:** Verify the packaged client, reloads, actual block and trim atlases, ship and armor visuals, and two living visits per profile on 8 GB Windows.
+- **2026-12-28 01:33 MST** · codex-mcp-client · `h-5bcc80` — Landed b93ff0ff4c for #3709 on main. **Next:** h-d65612 and h-50ed83 own combined release and recorder.
 - **2026-12-28 01:32 MST** · me · `h-ee59d9` — Prevent partial ammo slot writes from consuming entire refill stacks (#3741); coverage added but not compiled. **Next:** Compile and run full-pack disposable-world conservation tests for arrows and rounds, including hand action, plain source, slot settings and relog; do not recommend larger refills until verified.
 <!-- /composite:deltas -->
 
