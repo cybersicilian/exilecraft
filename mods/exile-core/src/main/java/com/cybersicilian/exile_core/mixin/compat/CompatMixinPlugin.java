@@ -91,6 +91,17 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.AxisMixin")
                 || mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.GridJoinMixin"))
             return optimize("voxelJoins", true) && loaded("neoforge", "21.1.267");
+        if (mixinClassName.equals(MOONLIGHT + "SwapInputMixin"))
+            return optimize("ingredientChecks", true) && loaded("moonlight", "1.21.1-3.8.5")
+                    && loaded("neoforge", "21.1.267");
+        if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.IngredientCheckMixin"))
+            return optimize("ingredientChecks", true) && loaded("neoforge", "21.1.267");
+        if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.LocalDistanceMixin"))
+            return compactOption("distance") && loaded("neoforge", "21.1.267");
+        if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.TemplatePositionMixin"))
+            return optimize("templatePositions", true) && loaded("neoforge", "21.1.267");
+        if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.RecipeTextMixin"))
+            return optimize("recipeText", true) && loaded("neoforge", "21.1.267");
         if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.TagBindingsMixin")
                 || mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.TagSnapshotMixin"))
             return optimize("tagSets", true) && loaded("neoforge", "21.1.267");

@@ -68,6 +68,9 @@ Read `.exilecraft-optimizations.json` beside `.minecraft`. Schema 1 includes `ma
 | Shared | [Block shapes](memory-budget.md#block-shape-caches) | `shapeCaches` |
 | Shared | [Machine shapes](memory-budget.md#combining-shapes) | `voltaicTurns` |
 | Shared | [Shape unions](memory-budget.md#combining-shapes) | `voxelJoins` |
+| Shared | [Recipe book checks](world-load-heap.md) | `ingredientChecks` |
+| Shared | [Structure coordinates](world-load-heap.md) | `templatePositions` |
+| Shared | [Recipe text](world-load-heap.md) | `recipeText` |
 | Shared | [Registry tags](memory-budget.md#registry-tags) | `tagSets` |
 | Shared | Block state IDs | `stateIds` |
 | Shared | Smaller chunk buffers | `chunkBuffers` |
@@ -99,7 +102,7 @@ Read `.exilecraft-optimizations.json` beside `.minecraft`. Schema 1 includes `ma
 | Compact | Smaller textures | `textures` |
 | Compact | Smaller effects | `effects` |
 | GPU and memory | Limit mipmaps | `mips` |
-| Compact | Short view | `distance` |
+| Compact | [Short view](world-load-heap.md) | `distance` |
 | Compact | Pause shaders | `shaders` |
 | Compact | Simpler lighting | `vortex` |
 | Experimental, off | Tinkers part models | `materialModels` |
