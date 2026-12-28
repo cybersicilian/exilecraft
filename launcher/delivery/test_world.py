@@ -89,6 +89,18 @@ def check(path):
             assert send(both|dict(borders=invalid))==400
         assert send(atlas|dict(borders=[[0,[1]]]))==400
         assert send(layered|dict(layers={dim:layer|dict(borders=[])}))==400
+        areas=[['Salt Bay','Kingdom of Salt','House Flint',14]]
+        territory=dict(areas=areas,tiles=[[0,256]])
+        assert send(both|dict(territory=territory))==204
+        assert anon.get(snapshot).json()['atlas']['territory']==territory
+        assert send(atlas|dict(territory=territory))==400  # spans fog
+        assert send(atlas|dict(territory=territory|dict(tiles=[[0,256,1]])))==204
+        assert send(layered|dict(layers={dim:layer|dict(territory=territory)}))==400
+        for invalid in [dict(seed=1),dict(areas=areas*2),dict(areas=[['A','B','<script>',14]]),
+                        dict(areas=[['A','B','C',0]]),dict(areas=[['A','B','C',1536]]),
+                        dict(tiles=[[0,257]]),dict(tiles=[[0,512]]),dict(tiles=[[0,256,3,258]]),
+                        dict(tiles=[[0,256],[0,256]]),dict(tiles=[[2,256]])]:
+            assert send(both|dict(territory=territory|invalid))==400
         lines=[[1,[512,1,272]]]
         assert send(both|dict(borders=lines))==204
         assert anon.get(snapshot).json()['atlas']['borders']==lines

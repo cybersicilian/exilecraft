@@ -360,13 +360,74 @@ def overlays(report,saved):
         maps[dim].setdefault('marks',[]).append(mark)
 
 
-def borders(report, survey):
+def label(text):
+    if (isinstance(text, str) and 0 < len(text) <= 72 and text[0].isalpha()
+            and all(c.isalpha() or c in " .’'–-" for c in text)):
+        return text.strip()
+    return None
+
+
+def area_label(record, places):
+    """Only simulation titles, heraldic dyes and previously discovered names can leave the save."""
+    if not isinstance(record,dict): return None
+    region=label(record.get('region'))
+    if not region:
+        key=record.get('discovery')
+        if isinstance(key,str) and key.startswith('region:') and key in places:
+            name=label(places[key])
+            if name: return (name,None,None,None)
+        return None
+    if 'realm' not in record: return (region,'Unclaimed',None,None)
+    realm,house,arms=label(record['realm']),label(record.get('house')),record.get('arms')
+    if not realm or not house or type(arms) is not int or not 0<=arms<1536: return (region,None,None,None)
+    field,charge=arms&15,(arms>>4)&15
+    if (field in (0,4))==(charge in (0,4)): return (region,None,None,None)
+    return (region,realm,house,arms)
+
+
+def territories(report, survey, visible, places):
+    # Reindex only visible areas. Zero in the upper bits breaks a run at a hole in the ink.
+    source=survey.get('areas')
+    if not isinstance(source,list) or not source: return
+    ids,rows={},[]
+    remaining=32768
+    for tile in survey.get('tiles',[]):
+        pos=tile.get('x'),tile.get('z')
+        runs=tile.get('runs')
+        if pos not in visible or not isinstance(runs,list) or not 0<len(runs)<=256: continue
+        offsets=[v&255 for v in runs if type(v) is int and 0<=v<len(source)*256]
+        if len(offsets)!=len(runs) or offsets[0]!=0 or offsets!=sorted(set(offsets)): continue
+        index,ink=visible[pos]
+        parts=[]
+        previous=None
+        for code,start,end in zip(runs,offsets,offsets[1:]+[256]):
+            area=area_label(source[code>>8],places)
+            for i in range(start,end):
+                here=area if ink[i]!='.' else None
+                if i==0 or here!=previous: parts.append((i,here))
+                previous=here
+        if not any(a for _,a in parts): continue
+        new={a for _,a in parts if a and a not in ids}
+        if len(parts)>remaining or len(ids)+len(new)>1024:
+            report['limited']=True
+            break
+        row=[index]
+        for i,area in parts:
+            ident=ids.setdefault(area,len(ids)+1) if area else 0
+            row.append((ident<<8)|i)
+        rows.append(row)
+        remaining-=len(parts)
+    if rows: report['territory']=dict(areas=list(map(list,ids)),tiles=rows)
+
+
+def borders(report, survey, places=None):
     """Publish each west/north edge once and only across two visible Overworld columns.
     Bits 0..7 are the row-major offset, bit 8 means north, bit 9 adds a realm border.
     The browser gets tile indices and strokes, never land, seed or house identifiers.
     """
     visible={(x,z):(i,ink) for i,(x,z,step,ink) in enumerate(report['tiles'])
              if step==1 and len(ink)==256}
+    territories(report,survey,visible,places or {})
     lines=[]
     remaining=32768
     for tile in survey.get('tiles',[]):

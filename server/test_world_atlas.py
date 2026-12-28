@@ -213,6 +213,27 @@ class AtlasTest(unittest.TestCase):
         rows=world_page.locations({'village@minecraft:the_nether@42':{'day':2}}, {})
         self.assertEqual(rows[0][1]['kind'],'Village')
 
+    def test_territory_only_exposes_visible_names_and_columns(self):
+        report=dict(tiles=[[-16,0,1,'FF.F'+'.'*252],[0,0,1,'F'*256]],limited=False)
+        survey=dict(areas=[dict(region="Sands",realm="March of Salt",house="House Alder",arms=14),
+                           dict(region="Fen"),dict(region="Secret"),dict(discovery="region:1,2,3")],
+                    tiles=[dict(x=-16,z=0,runs=[0,257,514,3]),dict(x=0,z=0,runs=[768]),
+                           dict(x=16,z=0,runs=[512])])
+        atlas.borders(report,survey,{"region:1,2,3":"Hill"})
+        self.assertEqual(report['territory'],dict(
+            areas=[['Sands','March of Salt','House Alder',14],['Fen','Unclaimed',None,None],
+                   ['Hill',None,None,None]],tiles=[[0,256,513,2,259,4],[1,768]]))
+        for private in ['Secret','region:', '1,2,3']:
+            self.assertNotIn(private,json.dumps(report))
+        self.assertEqual(atlas.area_label(dict(region='Salt',realm='Vale',house='<script>',arms=14),{}),
+                         ('Salt',None,None,None))
+
+    def test_territory_requires_ordered_survey_and_discovered_name(self):
+        for runs in ([],[1],[0,0],[0,20,19],[256],[0,-1],['bad'],[0]):
+            report=dict(tiles=[[0,0,1,'F'*256]],limited=False)
+            atlas.borders(report,dict(areas=[dict(discovery='region:1')],tiles=[dict(x=0,z=0,runs=runs)]))
+            self.assertNotIn('territory',report)
+
     def test_border_visibility_at_chunk_seams(self):
         tiles=[[-16,0,1,'F'*256],[0,-16,1,'F'*256],[0,0,1,'F'*256]]
         survey=dict(tiles=[dict(x=0,z=0,edges=[0,768,1,272,1024,-1]),

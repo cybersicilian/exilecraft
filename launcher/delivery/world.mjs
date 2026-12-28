@@ -36,6 +36,39 @@ function validBorders(map,visible){
   });
 }
 
+function validTerritory({territory:t,tiles}){
+  if(!row(t,["areas","tiles"])||!list(t.areas,1024,area=>{
+    if(!Array.isArray(area)||area.length!==4||!name(area[0])) return false;
+    const [,realm,house,arms]=area;
+    if(arms===null) return (realm===null||realm==="Unclaimed")&&house===null;
+    return name(realm)&&name(house)&&integer(arms,0,1535)&&
+      [0,4].includes(arms&15)!==[0,4].includes((arms>>4)&15);
+  })) return false;
+  const seen=new Set(),used=new Set();
+  let budget=32768;
+  return list(t.tiles,4096,line=>{
+    if(!Array.isArray(line)||line.length<2||line.length>257) return false;
+    const [index,...runs]=line;
+    if(!integer(index,0,tiles.length-1)||seen.has(index)||(runs[0]&255)!==0) return false;
+    seen.add(index);
+    const ink=tiles[index][3];
+    if(ink.length!==256) return false;
+    let painted=false,previous=-1;
+    for(let i=0;i<runs.length;i++){
+      const code=runs[i];
+      if(--budget<0||!integer(code,0,(t.areas.length+1)*256-1)) return false;
+      const start=code&255,end=i+1<runs.length?runs[i+1]&255:256,id=code>>8;
+      if(start>=end||id===previous) return false;
+      previous=id;
+      if(!id) continue;
+      if(ink.slice(start,end).includes(".")) return false;
+      used.add(id);
+      painted=true;
+    }
+    return painted;
+  })&&used.size===t.areas.length;
+}
+
 function validAtlas(a,sites) {
   const coord=n=>integer(n,-30002048,30002048);
   const ids=new Set();
@@ -46,6 +79,7 @@ function validAtlas(a,sites) {
     const fields=["pins","tiles"];
     if(id===surface) {
       fields.push("limited");
+      if(Object.hasOwn(map,"territory")) fields.push("territory");
       if(Object.hasOwn(map,"borders")) fields.push("borders");
       if(Object.hasOwn(map,"layers")) fields.push("layers");
     }
@@ -65,6 +99,7 @@ function validAtlas(a,sites) {
       else visible.set(x+","+z,ink);
       return /^[.E-h]+$/.test(ink) && /[E-h]/.test(ink);
     })) return false;
+    if(Object.hasOwn(map,"territory")&&!validTerritory(map)) return false;
     if(Object.hasOwn(map,"borders")&&!validBorders(map,visible)) return false;
     return !Object.hasOwn(map,"marks")||list(map.marks,256,m=>{
       if(++count>256||!Array.isArray(m)) return false;
@@ -108,7 +143,7 @@ export async function world(req,env,path) {
     if (req.method!=="PUT") return empty(405);
     if (!secret(req.headers.get("Authorization"),env.WORLD_WRITE)) return empty(403);
     const size=Number(req.headers.get("Content-Length"));
-    if (!integer(size,2,2400000)) return empty(413);
+    if (!integer(size,2,3600000)) return empty(413);
     let payload;
     try {payload=await req.json(); if (!valid(payload)) return empty(400);}
     catch {return empty(400);}

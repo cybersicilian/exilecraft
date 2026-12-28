@@ -15,7 +15,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 if not Path(__file__).with_name('templates.py').exists():
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools/structures'))
 from templates import read_nbt
-from world_atlas import Exploration, minimum_view, overlays, borders
+from world_atlas import Exploration, minimum_view, overlays, borders, label
 
 LIMIT = 32 * 1024 * 1024
 # Only fixed descriptions. Never publish raw notes, personal names, coordinates or arbitrary arguments.
@@ -64,13 +64,6 @@ def read(path, *, nbt=True):
     if len(raw) > LIMIT or raw[:1] != b'\x0a':
         raise ValueError('invalid save compound')
     return read_nbt(raw)
-
-
-def label(text):
-    if (isinstance(text, str) and 0 < len(text) <= 72 and text[0].isalpha()
-            and all(c.isalpha() or c in " .’'–-" for c in text)):
-        return text.strip()
-    return None
 
 
 def knowledge(body, known, places, atlas):
@@ -152,7 +145,8 @@ def snapshot(world, online):
         atlas.visit_layers(discoveries.get('visitedLayers',{}))
     geography=atlas.render(world,[ident for ident,_ in sites[:250]],read,read_nbt)
     overlays(geography,saved)
-    borders(geography,saved('exile_legends_atlas_borders'))
+    discovered={key:places[key] for key,_ in sites if key in places}
+    borders(geography,saved('exile_legends_atlas_borders'),discovered)
     for ident,site in sites[:250]:
         if ident in atlas.levels: site['levels']=atlas.levels[ident]
     events = timeline(saved('exile_legends_chronicle').get('entries', []), known)

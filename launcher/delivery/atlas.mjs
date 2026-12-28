@@ -1,3 +1,4 @@
+import {territoryStyle,territoryMarkup,territoryClient} from "./territory.mjs";
 // The browser receives sparse, already masked tiles. '.' never paints a pixel.
 // Sky to centre, then the parallel 1:1 world. Scales follow rings/dimensions.json.
 export const surface="minecraft:overworld";
@@ -21,7 +22,7 @@ export const symbols={
   Herald:{group:"Invasions",label:"Invasion heralded",icon:"horn"}
 };
 const groups={
-  Realms:["crown","Realm borders, capitals, seat banners, boundary stones and toll posts"],
+  Realms:["crown","Realm colours and borders, capitals, seat banners, boundary stones and toll posts"],
   Regions:["region","Region borders and recommended levels"],
   Marked:["star","Locations marked in this browser"],
   Invasions:["swords","Heralded invasions, active assaults and sieges"],
@@ -81,7 +82,7 @@ export function atlas(s,directory){
     })).join("");
   return `<section class="world-map" aria-labelledby="map-title" id="atlas">
     <explorer-map>
-      <template>${JSON.stringify({maps,borders:s.atlas?.borders??[]})}</template>
+      <template>${JSON.stringify({maps,borders:s.atlas?.borders??[],territory:s.atlas?.territory})}</template>
       <div class="chart">
       <div class="layer-bar">
         <h2 id="map-title"><label>${icon("layers")}<select aria-label="Map layer">${options}</select></label></h2>
@@ -102,7 +103,7 @@ export function atlas(s,directory){
             <feColorMatrix type="matrix" values="0 0 0 0 .48 0 0 0 0 .67 0 0 0 0 .76 1.5 0 0 0 -.54"/>
           </filter><rect width="100%" height="100%" filter="url(#clouds)"/>
         </svg>
-        <canvas aria-hidden="true"></canvas><div class="pins"></div>
+        <canvas aria-hidden="true"></canvas><div class="pins"></div>${territoryMarkup}
         <div class="north" aria-hidden="true">N<svg viewBox="0 0 44 52"><path fill="#ffcf88" d="M22 2 9 42 22 34Z"/><path fill="#aa793e" d="M22 2 35 42 22 34Z"/><circle cx="22" cy="26" r="19" fill="none" stroke="#f6cb83" stroke-opacity=".55"/></svg></div>
         <div class="tools">${control("zoomIn","Zoom in")}${control("zoomOut","Zoom out")}${control("fit","Show all discoveries")}${control("expand","Expand map")}</div>
         <div class="ruler"><span></span><i></i></div>
@@ -117,7 +118,7 @@ export function atlas(s,directory){
   </section>`;
 }
 
-export const atlasStyle=`
+export const atlasStyle=territoryStyle+`
 explorer-map{display:grid;grid-template-columns:minmax(0,1fr) minmax(366px,35%);gap:18px;--height:clamp(474px,calc(100svh - 262px),760px)}
 .chart{display:flex;flex-direction:column;min-width:0;min-height:var(--height)}
 .layer-bar,.layer-bar label{display:flex;align-items:center;gap:6px}
@@ -206,7 +207,7 @@ body:has(.expanded){overflow:hidden}
 }
 `;
 
-export const atlasClient=String.raw`
+export const atlasClient=territoryClient+String.raw`
 const palette=['','#aebe68','#568b57','#dfc18c','#ac8159','#a19d92','#996242','#e2f0ec','#449bb2','#ec9042'];
 const shade=[.84,1,1.15,.66];
 const clamp=(x,min,max)=>Math.max(min,Math.min(x,max));
@@ -262,7 +263,7 @@ class ExplorerMap extends HTMLElement{
   connectedCallback(){
     if(!this.querySelector('canvas')) return;
     const q=s=>this.querySelector(s), view=q('.viewport'),canvas=q('canvas'),ctx=canvas.getContext('2d');
-    const {maps,borders}=JSON.parse(q('template').content.textContent);
+    const {maps,borders,territory}=JSON.parse(q('template').content.textContent);
     const surface='minecraft:overworld';
     const political=linework(maps[surface],borders,true),internal=linework(maps[surface],borders,false);
     const keyRealm=q('.line-key span'),keyRegion=q('.line-key span+span');
@@ -274,6 +275,7 @@ class ExplorerMap extends HTMLElement{
     const dyes=['#eee','#e87a26','#c959c9','#79caff','#ffd74c','#86ca46','#ff9eba','#555','#aaa','#30a7af','#8758d7','#5071e5','#9e6740','#719341','#dd4845','#252525'];
     let W,H,ratio,chosen=null,frame=0;
     const state={layer:picker.value,x:0,z:0,scale:1,auto:true,wide:false,off:[]};
+    const areas=territories(view,maps[surface],territory,dyes,state,surface);
     const destinations=[];
     function add(button,layer,x,z,label,group,local=false){
       const pin=document.createElement('button'),span=document.createElement('span');
@@ -313,7 +315,7 @@ class ExplorerMap extends HTMLElement{
       state.layer=picker.value=id;
       const opt=picker.selectedOptions[0],index=stack.indexOf(opt);
       up.disabled=index<=0;down.disabled=index<0||index===stack.length-1;
-      view.setAttribute('aria-label',opt.dataset.name+'. Arrow keys pan, plus and minus zoom, Home fits the map.');
+      view.setAttribute('aria-label',opt.dataset.name+'. Arrow keys pan, plus and minus zoom, Home fits the map.'+(id===surface&&areas.available?' Hover or tap to inspect territory. Enter inspects the centre.':''));
       for(const p of destinations) p.pin.hidden=true;
       tiles=(maps[id]||[]).map(decode);
       boxes=tiles.map(t=>t.box);
@@ -328,7 +330,8 @@ class ExplorerMap extends HTMLElement{
         const count=here.filter(p=>p.group===group).length;
         button.setAttribute('aria-pressed',String(!state.off.includes(group)));
         const bordersOn=(group==='Realms'&&!keyRealm.hidden)||(group==='Regions'&&!keyRegion.hidden);
-        button.classList.toggle('empty',!count&&!bordersOn);
+        const filled=state.layer===surface&&((group==='Realms'&&areas.shaded)||(group==='Regions'&&areas.available));
+        button.classList.toggle('empty',!count&&!bordersOn&&!filled);
         button.querySelector('small').textContent=count||'';
       }
       places=here.filter(p=>!state.off.includes(p.group));
@@ -411,6 +414,7 @@ class ExplorerMap extends HTMLElement{
         if(x>W||y>H||x+size<0||y+size<0) continue;
         ctx.drawImage(tile.image,x,y,size,size);
       }
+      areas.paint(ctx,ox,oz);
       if(!keyRegion.hidden||!keyRealm.hidden){
         ctx.save();ctx.translate(ox,oz);ctx.scale(state.scale,state.scale);ctx.lineJoin='round';
         function stroke(path,realm){
@@ -463,7 +467,7 @@ class ExplorerMap extends HTMLElement{
       q('.ruler i').style.width=grid/2+'px';
       q('.ruler span').textContent=size.toLocaleString('en-US')+(size===1?' block':' blocks');
     }
-    function draw(){if(!frame)frame=requestAnimationFrame(paint)}
+    function draw(){areas.hide();if(!frame)frame=requestAnimationFrame(paint)}
     function select(p){
       chosen=p;
       editor.hidden=!p?.local;
@@ -514,25 +518,31 @@ class ExplorerMap extends HTMLElement{
       if(state.auto) overview();draw();
     }
     const pointers=new Map();
-    const point=e=>{const r=view.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
+    const point=e=>{const r=view.getBoundingClientRect();return [e.clientX-r.left-view.clientLeft,e.clientY-r.top-view.clientTop]};
     function gesture(){
       const [a,b]=pointers.values();
       if(!b)return [a[0],a[1],0];
       return [(a[0]+b[0])/2,(a[1]+b[1])/2,Math.hypot(a[0]-b[0],a[1]-b[1])];
     }
-    let origin,dragged;
+    let origin,dragged,touch;
     view.addEventListener('click',e=>{
+      if(!dragged&&!e.target.closest('button'))areas.show(...point(e));
       if(dragged&&e.detail&&e.target.closest('.map-pin')){e.stopPropagation();e.preventDefault()}
     },true);
     view.onpointerdown=e=>{
+      areas.hide();
       if(e.target.closest('.tools')||e.button!==0||pointers.size>=2)return;
-      if(!pointers.size){origin=point(e);dragged=false}
+      if(!pointers.size){origin=point(e);dragged=false;touch=e.pointerType==='touch'}
       else dragged=true;
       (e.target.closest('.map-pin')||view).setPointerCapture(e.pointerId);
       pointers.set(e.pointerId,point(e));
     };
     view.onpointermove=e=>{
-      if(!pointers.has(e.pointerId))return;
+      if(!pointers.has(e.pointerId)){
+        if(!pointers.size&&e.pointerType!=='touch'&&!e.target.closest('.tools'))areas.show(...point(e));
+        else areas.hide();
+        return;
+      }
       if(!dragged){
         const [x,y]=point(e);if(Math.hypot(x-origin[0],y-origin[1])<4)return;
         dragged=true;
@@ -547,14 +557,19 @@ class ExplorerMap extends HTMLElement{
       if(!e.deltaY)return;
       e.preventDefault();zoom(Math.exp(-clamp(e.deltaY*(e.deltaMode?15:1),-220,220)*.003),...point(e));
     },{passive:false});
-    view.ondblclick=e=>{if(!e.target.closest('button'))zoom(2,...point(e))};
+    view.ondblclick=e=>{
+      if(touch&&state.layer===surface&&areas.available)return;
+      if(!e.target.closest('button'))zoom(2,...point(e));
+    };
     this.onkeydown=e=>{
+      if(e.key==='Escape'&&!q('.territory').hidden){areas.hide();return}
       if(e.key==='Escape'&&chosen?.local){select(null);view.focus();draw();return}
       if(e.key==='Escape'&&state.wide){toggle(false);q('[data-cmd=expand]').focus();return}
       if(e.target!==view)return;
       const dirs={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
       const d=dirs[e.key];
       if(d){state.auto=false;state.x+=d[0]*60/state.scale;state.z+=d[1]*60/state.scale;draw()}
+      else if(e.key==='Enter')areas.show(W/2,H/2);
       else if(e.key==='Home')home();
       else if(e.key==='+'||e.key==='=')zoom(1.6);
       else if(e.key==='-')zoom(1/1.6);

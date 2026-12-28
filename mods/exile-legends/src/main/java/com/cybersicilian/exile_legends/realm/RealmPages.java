@@ -159,11 +159,16 @@ final class RealmPages {
         private final Map<LandId, String> lands = new HashMap<>();
 
         Names(Index ix, MinecraftServer server) {
-            this.ix = ix;
+            this(ix);
             for (Roster r : SleeperRegister.get(server).rosters()) {
                 for (Roster.Sleeper s : r.sleepers()) characters.put(s.id().toString(), s.name());
             }
             for (Company c : CompanyRegister.get(server).all().all()) companies.put(c.id().toString(), c.name());
+        }
+
+        /** Public titles need no character or company records. */
+        Names(Index ix) {
+            this.ix = ix;
             for (Land l : ix.w.lands()) lands.put(l.id(), l.name());
         }
 
