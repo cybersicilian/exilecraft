@@ -3,7 +3,7 @@ import hashlib
 from types import SimpleNamespace as Row
 import unittest
 
-from residency import classes, samples, category, EVENT
+from residency import action_windows, classes, samples, category, EVENT
 
 
 def line(ms, name, source, pid=42):
@@ -69,6 +69,58 @@ class TextureSamples(unittest.TestCase):
                      [self.event(catalog="stale")], [self.event(status="SS")], [self.event(status="!!!?")]):
             with self.assertRaises(ValueError):
                 samples(self.trace, self.catalog, rows)
+
+
+class Actions(unittest.TestCase):
+    def setUp(self):
+        self.catalog = {"reticle": 4, "pitch": 40, "glow": 16, "other": 1}
+        self.rows = [dict(ms=i*1000, status=s)
+                     for i,s in enumerate(["----","----","SS=?","SS=?","SS--","SS-S","-S-S","-S-S"], 1)]
+        self.trace = Row(frames=[Row(when=r["ms"]*1_000_000, active=True, focused=True, visit=1,
+                                     scene="game", world="remote", alive=True) for r in self.rows],
+                         memory=lambda a,b: dict(afterGcSamples=0, afterGcMedianBytes=None, afterGcPeakBytes=None,
+                                                 metaspaceUsedMedianBytes=None, loadedClassesMedian=500))
+        self.exercise = dict(world="remote", intervals=[
+            dict(phase=name, visit=1, startMs=1000+2000*i, endMs=3000+2000*i)
+            for i,name in enumerate(("before","aim","exit","later"))])
+
+    def analyze(self):
+        return action_windows(self.trace, self.rows, self.catalog, self.exercise)
+
+    def test_transitions(self):
+        result = self.analyze()
+        self.assertEqual(result["before"]["added"], [])
+        self.assertEqual(result["aim"]["added"], ["pitch","reticle"])
+        self.assertEqual(result["aim"]["uncertain"], ["glow","other"])
+        self.assertEqual(result["exit"]["alsoInPrevious"], ["pitch","reticle"])
+        self.assertEqual(result["exit"]["uncertain"], ["other"])
+        self.assertEqual(result["later"]["gone"], ["reticle"])
+        self.assertEqual(result["later"]["added"], [])
+        self.assertIsNone(result["later"]["afterGcMedianBytes"])
+        self.assertEqual(result["later"]["lastSampleMs"], 8000)
+
+    def test_title_and_inventory(self):
+        first = self.exercise["intervals"][0]
+        first.update(visit=0, phase="title")
+        for frame in self.trace.frames[:2]:
+            frame.scene, frame.visit, frame.world, frame.alive = "title", 0, "none", False
+        self.trace.frames[2].scene = "menu"
+        result = self.analyze()
+        self.assertEqual(result["title"]["world"], "none")
+        self.assertEqual(result["aim"]["scenes"], ["game","menu"])
+
+    def test_reject_stale_or_uncertain_windows(self):
+        for update in (dict(visit=2), dict(startMs=2999), dict(phase="before"), dict(phase="bad label"),
+                       dict(startMs=4500), dict(endMs=999999)):
+            with self.subTest(update=update), self.assertRaises(ValueError):
+                self.setUp()
+                self.exercise["intervals"][1].update(update)
+                self.analyze()
+        for attr,value in (("world","integrated"), ("alive",False), ("focused",False), ("scene","overlay")):
+            with self.subTest(attr=attr), self.assertRaises(ValueError):
+                self.setUp()
+                setattr(self.trace.frames[3], attr, value)
+                self.analyze()
 
 
 if __name__ == "__main__":

@@ -52,6 +52,42 @@ python3 -B tools/perf/residency.py "$GAME" "$BUILD"
 python3 -B tools/perf/residency.py "$GAME" "$BUILD" --evidence "$EVIDENCE" > diagnostic.json
 ```
 
+## Compare the Ledger, reticles and vehicle exit
+
+Use `--windows actions.json` together with `--evidence` on the existing private recording.
+Mark quiet intervals before and after opening Ledger search, aiming, leaving a vehicle,
+moving away from a boss, resource reload and reconnect. Record epoch milliseconds and
+the visit number. The example times are placeholders. Use separate recordings for
+integrated and remote worlds. Visit 0 is the title screen.
+
+```json
+{"world":"remote","intervals":[
+  {"phase":"beforeScope","visit":1,"startMs":1800000000000,"endMs":1800000005000},
+  {"phase":"aim","visit":1,"startMs":1800000007000,"endMs":1800000012000},
+  {"phase":"afterExit","visit":1,"startMs":1800000020000,"endMs":1800000025000}
+]}
+```
+
+Use at least two samples per interval. Exclude the transition itself. The tool checks
+focus, life, world, visit and coverage. The operator identifies the action. Inspect the
+reported scenes to catch a menu covering the game. `actionWindows` lists exact simple
+texture keys present at every sample, largest packaged base first. `added` and `gone`
+require consistent absence in one interval and presence in the other. `alsoInPrevious`
+compares the two adjacent windows, without assuming uninterrupted ownership or object
+identity. Aliases, fallback types and changes within a window are uncertain. Compare
+`classNamesByFeature.through.action.<phase>` through the last texture sample with the
+same window's JVM statistics. Post-GC values remain null without a collection.
+
+### What the .7 files establish
+
+On the `5724fe596b2b` input the 90 large keys had 90 distinct dimensions-plus-RGBA
+digests. No exact duplicate was found among those images. The 18 Superb Warfare
+overlays and ten crosshairs represent 164,525,184 base RGBA bytes if all decoded.
+Only a 400 × 5 region of the 2048 × 2048 `bomb_scope_pitch.png` has nonzero alpha.
+AircraftHud, KirovHud and OldAircraftHud use the full coordinate system with pitch
+and roll. Check alignment during movement and whether that key persists after exit
+before changing its storage. Do not count transparent pixels as process savings.
+
 ## Reading the report
 
 Each exilecraft.CompactTextures event uses the existing once-per-second state sequence.

@@ -11,8 +11,8 @@ from urllib.parse import unquote
 from zipfile import ZipFile
 
 from jfr_hot import jfr_bin
-from playbench.profile import groups, digest, load
-from playbench.telemetry import Recording, require
+from playbench.profile import KEY as LABEL, groups, digest, load
+from playbench.telemetry import Recording, coverage, require
 
 LOG = "-Xlog:class+load=info:file=compact-classes-%p.log:timemillis,pid,level,tags:filecount=0"
 LINE = re.compile(r"\[(\d+)ms\]\[(\d+)\]\[info\]\[class,load\]\s+(\S+) source: (.+)")
@@ -122,7 +122,48 @@ def samples(trace, catalog, events):
     return [rows[k] for k in sorted(rows)]
 
 
-def analyze(game, evidence, build, active, catalog):
+def action_windows(trace, rows, catalog, exercise):
+    """Use the operator's timestamps. A texture in two snapshots need not be the same object."""
+    world = exercise["world"]
+    require(world in ("remote", "integrated"), "Unknown world type")
+    intervals = exercise["intervals"]
+    require(isinstance(intervals, list) and 0 < len(intervals) <= 32, "Expected 1 to 32 action windows")
+    result, previous = {}, {}
+    last = 0
+    for window in intervals:
+        label, start, end, visit = (window[k] for k in ("phase", "startMs", "endMs", "visit"))
+        require(isinstance(label, str) and LABEL.fullmatch(label) and label not in result
+                and type(start) is type(end) is int and last <= start < end
+                and type(visit) is int and visit >= 0, "Invalid label, time, order or visit")
+        last = end
+        lo, hi = start * 1_000_000, end * 1_000_000
+        frames = [f for f in trace.frames if lo <= f.when < hi]
+        require(frames and all(f.active and f.focused and f.visit == visit and
+                ((f.scene == "title" and f.world == "none") if not visit else
+                 (f.alive and f.world == world and f.scene not in ("death","loading","overlay")))
+                for f in frames), "Unfocused or mismatched action window: " + label)
+        selected = [r for r in rows if start <= r["ms"] < end]
+        require(len(selected) >= 2 and coverage([r["ms"] for r in selected], start, end, 2000),
+                "Insufficient texture samples: " + label)
+        states = {}
+        for key, column in zip(catalog, zip(*(r["status"] for r in selected)), strict=True):
+            states[key] = column[0] if len(set(column)) == 1 else "~"
+        present = sorted((k for k in catalog if states[k] == "S"), key=lambda k: -catalog[k])
+        memory = trace.memory(lo, hi)
+        result[label] = dict(visit=visit, world=world if visit else "none", startMs=start, endMs=end,
+            samples=len(selected), lastSampleMs=selected[-1]["ms"],
+            scenes=sorted({f.scene for f in frames}), simpleThroughout=present,
+            added=[k for k in present if previous.get(k) == "-"],
+            alsoInPrevious=[k for k in present if previous.get(k) == "S"],
+            gone=[k for k in catalog if previous.get(k) == "S" and states[k] == "-"],
+            uncertain=[k for k in catalog if states[k] in ("~","?","=")],
+            **{k:memory[k] for k in ("afterGcSamples","afterGcMedianBytes","afterGcPeakBytes",
+                                      "metaspaceUsedMedianBytes","loadedClassesMedian")})
+        previous = states
+    return result
+
+
+def analyze(game, evidence, build, active, catalog, windows=None):
     meta = load(evidence / "armed.json")
     jfr = evidence / "play.jfr"
     require(meta["build"] == build and meta["version"].endswith(".8") and meta["profile"] == "COMPACT"
@@ -140,12 +181,14 @@ def analyze(game, evidence, build, active, catalog):
     for r in rows:
         if r["scene"] in ("title", "game", "inventory", "container"):
             checkpoints.setdefault(r["scene"] + str(r["visit"]), r["ms"])
+    actions = action_windows(trace, rows, catalog, windows) if windows is not None else {}
+    checkpoints.update({"action." + label: row["lastSampleMs"] for label,row in actions.items()})
     log = game / f"compact-classes-{vm.pid}.log"
     require(log.is_file() and not log.is_symlink(), "Missing private class log")
     with log.open(encoding="utf-8", errors="replace") as f:
         stats = classes(f, active, vm.pid, vm.started, checkpoints)
     return dict(build=build, diagnosticOnly=True, recording=digest(jfr), classLog=digest(log),
-                classNamesByFeature=stats, catalogOrder=list(catalog), packagedBaseBytes=catalog, samples=rows)
+                actionWindows=actions, classNamesByFeature=stats, catalogOrder=list(catalog), packagedBaseBytes=catalog, samples=rows)
 
 
 if __name__ == "__main__":
@@ -153,11 +196,15 @@ if __name__ == "__main__":
     p.add_argument("game", type=Path)
     p.add_argument("build", help="expected client manifest SHA-256")
     p.add_argument("--evidence", type=Path, help="closed private recording folder, otherwise print JVM options")
+    p.add_argument("--windows", type=Path, help="optional operator action intervals for the closed recording")
     args = p.parse_args()
+    if args.windows and not args.evidence:
+        p.error("--windows requires --evidence")
     game = args.game.resolve()
     active, catalog = inventory(game, args.build)
     if args.evidence:
-        print(json.dumps(analyze(game, args.evidence, args.build, active, catalog)))
+        windows = load(args.windows) if args.windows else None
+        print(json.dumps(analyze(game, args.evidence, args.build, active, catalog, windows)))
     else:
         print(LOG)
         print("-Dexilecraft.diagnostic.textureKeys=" + ",".join(catalog))
