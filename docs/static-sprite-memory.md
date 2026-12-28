@@ -94,12 +94,61 @@ also includes JVM variation. Avoid projecting these numbers onto a live game. De
 generation until upload moved 766 ms and 4,448 ms respectively into the simulated render
 stage, so that variant was dropped.
 
-## Live acceptance for #3709
+## Combined Nightly .8 release checks
 
-Check the combined client in both profiles, including shaders, JEI, leaf colors, animated
-textures, custom packs, F3+T and a second upload. Watch for closed-image or missing-mip errors.
-Compare matched title, connection and play snapshots with the same window size and options.
-Record first and repeat join, GC pauses, frame time percentiles, movement and memory after reload.
-The .7 reference had 21.212 s and 19.799 s entries and 0.443 s GC pauses in the first 45 s.
-The second visit stayed on a death screen. Establish focused movement in a safe session before
-claiming a frame-rate gain or support on an 8 GB device.
+Track both profiles under [#3709](https://github.com/cybersicilian/exilecraft/issues/3709).
+[Owners and measurements](http://exo/office/o-940d12ed4967) · [Recorded .7 visits](client-allocations.md) ·
+[Guide and overlay tests](memory-budget.md#guide-layers-and-damage-overlays-in-8)
+
+### Release package
+
+- [x] Confirmed local main contains `86af3bbaf`, `163629cff`, `e7930c18c`, `866041a129` and
+  `028fa26b22`. Include subsequent integrated work at the final source cutoff.
+- [ ] Record final source SHA. Recheck ancestry and later changes. Rebuild `exile-earlywindow`,
+  `exile-core` and `exile-frontier` together in the combined queue, including any other changed modules.
+- [ ] Extract the actual release payload. Record client and JAR hashes. Compare packaged classes
+  and mixin resources to the rebuilt outputs, including Earlywindow's `CompactArchives`, Core's
+  `CompactGeometryMixin`, `CompactModelPathsMixin`, `CompactAnimationMixin`, `CompactTuningMixin`,
+  `SeasonColorHandlersMixin`, `GuideLayers`, `GuideLayerMixin`, `CompactSprites` and `StaticSprite`,
+  and Frontier's `CrackSteps`. Check archive preparation and mixin application in the live log.
+- [ ] Run `tools/perf/check-client-memory.sh` and `tools/perf/check-texture-reloads.sh` with
+  each reference game directory under the Mac test guard. Retain reports. Earlier offline
+  guide/overlay tests covered 80 pack changes and 94 × 8 variants with simulated uploads.
+
+### Live matrix
+
+Use one recorder and one game at a time. Fill each column separately with results or a
+specific blocker. Match .7 and .8 within each profile by machine, launcher, heap, CPU count,
+resolution, route, view distance, shader pack and resource packs. Record any differences.
+Use a safe living-player route and a compatible test server or world for each release.
+
+| Live evidence | Standard .7 | Standard .8 | Compact .7 | Compact .8 |
+|---|---|---|---|---|
+| Effective settings and installed hashes | Open | Open | Prior run only | Open |
+| Cold start, title, join and same-process rejoin | Open | Open | 21.212 s / 19.799 s entries | Open |
+| Focused movement, first use and frame pacing | Open | Open | Unmatched | Open |
+| Shader off, on and back off, fallback | Open | Open | Open | Open |
+| Seven chapters and damage transitions | Open | Open | Open | Open |
+| Repeated stock, override and restoration reloads | Open | Open | Open | Open |
+| Post-reload memory trend and log review | Open | Open | Open | Open |
+
+- [ ] For every phase capture peak and steady physical process RAM, post-GC heap, total and
+  longest GC pauses, full collections, frame time percentiles and stalls. Mark missing events
+  and focus loss. Measure first-use spikes and memory after equal settling windows per reload.
+  The .7 Compact first 45 s had 0.443 s GC pauses. Death at 51 s and rejoining on that screen
+  leave focused play unverified. Get matched evidence before claiming gains.
+- [ ] Confirm full detail in Standard and the intended Compact settings, including Distant
+  Horizons exclusion. Verify active shader state visually and in logs through each transition.
+  If Compact locks shaders off, verify the restriction and fallback, mark shader-on untested
+  and leave the restriction intact.
+- [ ] Visit every NeoVitae chapter and inspect all three parallax layers. Exercise a damaged
+  boss through changes in damage level. Compare first use with revisits under each supported
+  shader mode. Check animations, JEI, leaf colors, Ichor, smoke and missing textures.
+- [ ] Repeat F3+T with stock resources, a PNG override for `alchemy_array_base.png`, a
+  metadata-only override for `altar_base.png`, a separate override of the shared source layer,
+  and custom boss `_cracks.png`. Check independent chapter and layer behavior after each change.
+  Remove the test pack, reload repeatedly and verify original art and correct shader fallback.
+  Check for stale registrations, closed images, missing mips, warnings, errors and retained growth.
+- [ ] Report each profile's matched .7 → .8 differences, route and evidence. Investigate
+  repeatable regressions in joins, reloads, GC and frame pacing before accepting RAM savings.
+  Verify the 6 GB process target on physical 8 GB Windows hardware separately.
