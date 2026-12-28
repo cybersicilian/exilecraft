@@ -41,9 +41,14 @@ public final class DampExposure {
 
     /** Low byte holds minutes, upper bits the last sample tick. Two rooms may share one wall. */
     public static long sample(long previous, long tick) {
+        return sample(previous, tick, 1);
+    }
+
+    public static long sample(long previous, long tick, int progress) {
+        if (progress <= 0) return previous;
         long last = previous >>> 8;
         if (previous != 0 && tick >= last && tick - last < INTERVAL) return previous;
-        return (tick << 8) | Math.min(255, minutes(previous) + 1);
+        return (tick << 8) | Math.min(255, minutes(previous) + Math.min(progress, 255));
     }
 
     public static int minutes(long sample) { return (int) (sample & 255); }

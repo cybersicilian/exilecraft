@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.CleanRoom;
 import com.cybersicilian.exile.rules.DryExposure;
 import com.cybersicilian.exile.rules.GrowRoom;
 import com.cybersicilian.exile.rules.RoomClimate;
+import com.cybersicilian.exile.rules.RoomExposure;
 import com.cybersicilian.exile.rules.RoomSummary;
 import com.cybersicilian.exile.rules.Spoilage;
 import com.cybersicilian.exile.rules.ThermalExposure;
@@ -89,7 +90,8 @@ final class CoreRoomFacts {
         String degrees = String.format(Locale.ROOT, "%.0f", r.tempC());
         var line = tr("climate", Component.translatable("exile_core.ledger.warmth." + w.name().toLowerCase(Locale.ROOT)),
                 Component.translatable("exile_core.ledger.wetness." + r.wetness().name().toLowerCase(Locale.ROOT)), degrees).copy();
-        var thermal = ThermalExposure.of(s.climate().enclosed(), r);
+        var exposure = RoomExposure.of(s.climate().enclosed(), r);
+        var thermal = exposure.thermal();
         if (thermal != ThermalExposure.NONE) line.append(" ").append(tr("thermal." + thermal.name().toLowerCase(Locale.ROOT)));
         out.add(Fact.of(icon, degrees + "°", line, Tone.PLAIN));
         if ("sauna".equals(h.type())) {
@@ -106,12 +108,16 @@ final class CoreRoomFacts {
         if (r.wetness() == RoomClimate.Wetness.DRY && s.workBlocks().stream().anyMatch(id -> id.endsWith("drying_rack"))) {
             out.add(Fact.of("exile_core:cured_planks", "", tr("curing"), Tone.GOOD));
         }
-        if (DryExposure.active(s.climate().enclosed(), r)) {
-            out.add(Fact.of("minecraft:flint_and_steel", (int) (r.humidity() * 100) + "%", tr("parched"), Tone.LACK));
+        if (exposure.fire() != DryExposure.Risk.NONE) {
+            String key = exposure.frozen() ? "frozen_parched" : exposure.fire().name().toLowerCase(Locale.ROOT);
+            out.add(Fact.of("minecraft:flint_and_steel", (int) (r.humidity() * 100) + "%", tr(key), Tone.LACK));
         }
-        if (r.wetness() == RoomClimate.Wetness.DAMP) {
-            out.add(Fact.of("minecraft:brown_mushroom", "", tr("damp_beds"), Tone.GOOD));
-            out.add(Fact.of("minecraft:honeycomb", "", tr("damp_timber"), Tone.LACK));
+        if (exposure.damp()) {
+            if (exposure.mushroomGrowth()) out.add(Fact.of("minecraft:brown_mushroom", "", tr("damp_beds"), Tone.GOOD));
+            else out.add(Fact.of("minecraft:brown_mushroom", "", tr("dormant_beds"), Tone.LACK));
+            if (exposure.frozen()) out.add(Fact.of("minecraft:ice", "", tr("frozen_damp"), Tone.PLAIN));
+            else if (thermal.hot()) out.add(Fact.of("minecraft:honeycomb", "2×", tr("hot_damp"), Tone.LACK));
+            else out.add(Fact.of("minecraft:honeycomb", "", tr("damp_timber"), Tone.LACK));
         }
         Spoilage.Storage keeps = r.storage();
         if (keeps == Spoilage.Storage.CELLAR || keeps == Spoilage.Storage.ICEBOX || keeps == Spoilage.Storage.COLD_ROOM) {

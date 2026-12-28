@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.house;
 
 import com.cybersicilian.exile.rules.DampExposure.Material;
 import com.cybersicilian.exile.rules.DryExposure;
+import com.cybersicilian.exile.rules.RoomExposure;
 import com.cybersicilian.exile_core.data.ExileAttachments;
 import com.cybersicilian.exile_core.world.LoadedBlockGrid;
 import java.util.Set;
@@ -20,7 +21,7 @@ public final class DryWeathering {
 
     private DryWeathering() {}
 
-    static void apply(ServerLevel level, Set<BlockPos> shell, long now) {
+    static void apply(ServerLevel level, Set<BlockPos> shell, long now, RoomExposure exposure) {
         int changed = 0;
         for (BlockPos at : shell) {
             BlockState state = level.getBlockState(at);
@@ -28,14 +29,15 @@ public final class DryWeathering {
             if (state.is(FUEL)) {
                 var fuel = level.getChunkAt(at).getData(ExileAttachments.DRY_FUEL.get());
                 long key = at.asLong();
-                fuel.put(key, DryExposure.fuel(fuel.get(key), now));
+                fuel.put(key, DryExposure.fuel(fuel.get(key), now, exposure.fire()));
             }
             // Even a large mud floor must not delay sampling the timber above it.
-            if (changed < RoomWeathering.MAX_CHANGES && dry(level, at, state, now)) changed++;
+            if (exposure.parched() && !exposure.frozen() && changed < RoomWeathering.MAX_CHANGES
+                    && dry(level, at, state, now, exposure)) changed++;
         }
     }
 
-    private static boolean dry(ServerLevel level, BlockPos at, BlockState state, long now) {
+    private static boolean dry(ServerLevel level, BlockPos at, BlockState state, long now, RoomExposure exposure) {
         if (state.hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF)) return false;
         Material material;
         Block target;
@@ -49,7 +51,7 @@ public final class DryWeathering {
             material = Material.MOSS;
             target = RoomWeathering.stage(material, state.getBlock());
         }
-        return RoomWeathering.advance(level, at, state, material, target, now, ExileAttachments.DRY_EXPOSURE.get());
+        return RoomWeathering.advance(level, at, state, material, target, now, exposure, ExileAttachments.DRY_EXPOSURE.get());
     }
 
     public static int odds(BlockGetter world, BlockPos pos, BlockState state, int base) {

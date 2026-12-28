@@ -70,7 +70,7 @@ add magma blocks. Ice and snow cool the room themselves, so a large store takes 
 | 26 °C or above | Ice, frosted ice or snow block | Water source | 3, or 2 at 40 °C |
 | 40 °C or above | Packed ice | Ordinary ice, which can then melt | 6 |
 
-A loaded room gets one check per minute. Temperature and humidity act independently. A missed
+A loaded room gets one check per minute. Heat also changes how moisture affects materials. A missed
 check or unloading the chunk interrupts a freeze or thaw. The room can change up to eight blocks
 per temperature check. Plan a basin for meltwater. Loose snow leaves no water, and open meltwater
 evaporates in ultrawarm dimensions. Blue ice stays solid. Flowing water, waterlogged blocks and
@@ -95,13 +95,29 @@ Shape the planks into stairs, slabs, fences, gates, doors or trapdoors. Curing p
 dark wood across species. The material stays resistant after mining and rebuilding. Soap strips
 surface finishes only. An already rotten board needs a seal or replacement.
 
+## Heat and humidity together
+
+The room panel uses one reading for both effects. Each loaded minute counts at the rate that applied
+then. Cooling a room leaves earlier damage in place. Heating it speeds up only the next checks.
+
+| Closed room | Effect |
+| --- | --- |
+| Hot (26 °C or more), damp (above 65%) | Timber rots in 10–20 minutes. Rotten wood crumbles in another 5–10. Thatch aging, bale composting, iron rust and copper oxidation also advance at double speed. |
+| Hot and parched (below 15%) | Mud, muddy roots, wet sponges and mossy masonry dry twice as fast. |
+| Freezing (0 °C or below) | Moisture-driven block changes pause. Water can still freeze and parched fuel still carries a fire risk. |
+| Damp, above 0 °C and below 40 °C | Mushrooms can spread. Outside this range the room stops growing new caps. |
+
+Heat leaves dirt-to-mud, gravel-to-clay and moss growth at their usual rates. Cured or sealed wood
+still resists rot. For a drying rack without added fire risk, stay below 26 °C and keep humidity
+at least 15% and below 30%. In a sauna, cure the bench before adding steam.
+
 ## Parched rooms
 
-The room panel warns with flint and steel **below 15% humidity**. To keep curing wood without
-the fire penalty, stay at 15% to just below 30%. Scrape salt out of a pan, add water or reduce heat.
+The room panel warns with flint and steel below 15% humidity or in hot, dry air below 30%.
+Scrape salt out of a pan, add water or reduce heat.
 
-Only surfaces exposed to the closed room change. Each loaded minute in parched air counts once,
-even along a shared wall. Drying pauses outside that band. Waterlogged blocks and containers are safe.
+Only surfaces exposed to the closed room change. A shared wall gets one sample per minute.
+Surface drying pauses outside the parched band. Waterlogged blocks and containers are safe.
 
 | Exposed material | Result | Parched minutes |
 | --- | --- | --- |
@@ -110,12 +126,19 @@ even along a shared wall. Drying pauses outside that band. Waterlogged blocks an
 | Wet sponge | Sponge | 10–20 |
 | Mossy masonry with a known plain form | One step less moss, same shape | 12–24 |
 
-After three consecutive parched samples, existing fires burn through exposed wood, bales, wool,
-leaves and other [dry fuels](../mods/exile-core/src/main/resources/data/exile_core/tags/block/room/dry_fuels.json)
-more readily and spread faster around them. Each positive fire rating doubles, with at most 30 points
-added. Moisture protection, including curing or sealing timber, does not prevent fire. Fireproof
-materials keep their immunity. Dry air never starts a fire. The extra risk expires 75 seconds after
-the last parched sample or when the chunk unloads. Replacing a block resets its exposure.
+Existing fire burns through exposed wood, bales, wool, leaves and other
+[dry fuels](../mods/exile-core/src/main/resources/data/exile_core/tags/block/room/dry_fuels.json)
+more readily. The latest band determines the bonus after consecutive at-risk samples.
+
+| Air | Samples | Bonus to positive burn and spread ratings |
+| --- | --- | --- |
+| Hot, 15% to below 30% humidity | 3 | Half the base rating rounded down, up to 15 points |
+| Parched, below 26 °C | 3 | The base rating, up to 30 points |
+| Hot and parched | 2 | Twice the base rating, up to 60 points |
+
+Curing or sealing timber does not prevent fire. Fireproof materials keep their immunity.
+Dry air never starts a fire. The extra risk expires 75 seconds after the last at-risk sample
+or when the chunk unloads. Replacing a block resets its exposure.
 
 ## Saunas
 
@@ -136,8 +159,8 @@ A town sauna counts as a bathroom and gives the town one community point.
 ## Damp cellars
 
 Put water or filled cauldrons in a closed cellar and check the room panel for **Damp** (above 65%).
-Remove water or light a heat source to bring it down. Dry air pauses damage. Each minute of damp
-counts once per exposed block, even on a shared wall. Floors, walls, ceilings and freestanding blocks
+Remove water to bring humidity down. Heating can help, but speeds rot while the room stays damp.
+The table gives base times above freezing and below 26 °C. Floors, walls, ceilings and freestanding blocks
 all count. The next layer behind them stays dry.
 
 | Exposed material | Result | Damp minutes |
@@ -162,7 +185,7 @@ It arrests existing rot without restoring the original wood. Soap removes the fi
 need a new coat. Treated wood and crimson and warped boards already resist damp.
 
 For a mushroom bed, lay a strip of podzol and plant a red or brown mushroom. Leave a neighbouring
-square empty. Each damp minute can grow one more cap in the same room. Keep a parent when harvesting.
+square empty. Each damp minute above 0 °C and below 40 °C can grow one more cap. Keep a parent when harvesting.
 Normal planting and light rules still apply. Dirt and rotten beds can change under the crop.
 
 The clock runs on the server for rooms discovered by a room or house scan while the area is ticking.

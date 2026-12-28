@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_core.house;
 
 import com.cybersicilian.exile.rules.DampExposure;
+import com.cybersicilian.exile.rules.RoomClimate;
+import com.cybersicilian.exile.rules.RoomExposure;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.food.campfire.CampfireRegistry;
 import com.cybersicilian.exile_core.food.campfire.SaltPanBlock;
@@ -65,7 +67,8 @@ public final class DryRoomsGameTest {
         surface.add(wet);
         surface.add(dry);
         long now = 24L * DampExposure.INTERVAL;
-        for (int i = 23; i >= 0; i--) DryWeathering.apply(level, surface, now - i * DampExposure.INTERVAL);
+        var parched = RoomExposure.of(true, new RoomClimate.Reading(20, .1));
+        for (int i = 23; i >= 0; i--) DryWeathering.apply(level, surface, now - i * DampExposure.INTERVAL, parched);
         for (int i = 0; i < fuel.size(); i++) {
             BlockPos at = p.east(i);
             var state = level.getBlockState(at);

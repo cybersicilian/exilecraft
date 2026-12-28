@@ -4,6 +4,8 @@ import com.cybersicilian.exile.rules.DampExposure;
 import com.cybersicilian.exile.rules.DampExposure.Material;
 import com.cybersicilian.exile.rules.Pos;
 import com.cybersicilian.exile.rules.RoomScan;
+import com.cybersicilian.exile.rules.RoomExposure;
+import com.cybersicilian.exile.rules.ThermalExposure;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.data.ExileAttachments;
 import com.cybersicilian.exile_core.paint.Paint;
@@ -102,15 +104,20 @@ public final class RoomWeathering {
         if (ages != null && ages.remove(pos.asLong()) != 0) chunk.setUnsaved(true);
     }
 
-    static void apply(ServerLevel level, RoomScan.Room room, Set<BlockPos> shell, long now) {
+    static void apply(ServerLevel level, RoomScan.Room room, Set<BlockPos> shell, long now, RoomExposure exposure) {
+        if (exposure.frozen()) return;
         int changed = 0;
         for (BlockPos at : shell) {
-            if (weather(level, at, now) && ++changed >= MAX_CHANGES) break;
+            if (weather(level, at, now, exposure) && ++changed >= MAX_CHANGES) break;
         }
-        spread(level, room.interior());
+        if (exposure.mushroomGrowth()) spread(level, room.interior());
     }
 
     static boolean weather(ServerLevel level, BlockPos at, long now) {
+        return weather(level, at, now, new RoomExposure(ThermalExposure.NONE, RoomExposure.Moisture.DAMP));
+    }
+
+    static boolean weather(ServerLevel level, BlockPos at, long now, RoomExposure exposure) {
         BlockState s = level.getBlockState(at);
         if (s.isAir() || s.hasBlockEntity() || !s.getFluidState().isEmpty() || s.hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF)
                 || s.is(RESISTANT)) return false;
@@ -139,18 +146,20 @@ public final class RoomWeathering {
         } else if ((target = ageing.apply(Material.THATCH, s.getBlock())) != null) {
             material = Material.THATCH;
         } else return false;
-        return advance(level, at, s, material, target, now, ExileAttachments.DAMP_EXPOSURE.get());
+        return advance(level, at, s, material, target, now, exposure, ExileAttachments.DAMP_EXPOSURE.get());
     }
 
     static boolean advance(ServerLevel level, BlockPos at, BlockState s, Material material, Block target, long now,
-            AttachmentType<Long2LongOpenHashMap> clock) {
+            RoomExposure exposure, AttachmentType<Long2LongOpenHashMap> clock) {
         if (target == null || target == s.getBlock() || target == Blocks.AIR && material != Material.ROT) return false;
 
+        int progress = exposure.progress(material);
+        if (progress == 0) return false;
         LevelChunk chunk = level.getChunkAt(at);
         var ages = chunk.getData(clock);
         long key = at.asLong();
         long previous = ages.get(key);
-        long next = DampExposure.sample(previous, now);
+        long next = DampExposure.sample(previous, now, progress);
         if (next == previous) return false;
         ages.put(key, next);
         chunk.setUnsaved(true);

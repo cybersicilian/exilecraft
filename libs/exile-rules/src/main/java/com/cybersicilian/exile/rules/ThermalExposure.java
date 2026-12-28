@@ -28,5 +28,5 @@ public enum ThermalExposure {
         };
     }
 
-    private boolean hot() { return this == THAW || this == STRONG_HEAT; }
+    public boolean hot() { return this == THAW || this == STRONG_HEAT; }
 }

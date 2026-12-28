@@ -5,7 +5,7 @@ import com.cybersicilian.exile.rules.DryExposure;
 import com.cybersicilian.exile.rules.Pos;
 import com.cybersicilian.exile.rules.RoomClimate;
 import com.cybersicilian.exile.rules.RoomScan;
-import com.cybersicilian.exile.rules.ThermalExposure;
+import com.cybersicilian.exile.rules.RoomExposure;
 import com.cybersicilian.exile_core.world.LoadedBlockGrid;
 import com.cybersicilian.exile_core.world.RoomClimates;
 import com.cybersicilian.exile_core.world.RoomSummaries;
@@ -86,9 +86,10 @@ final class DampRooms {
         var thermal = new ThermalWeathering();
         var effects = RoomSummaries.climate(level, room, shell, thermal::visit);
         var air = RoomClimate.read(effects, RoomClimates.outdoor(level, start), RoomClimates.sunNow(level, start));
-        boolean ongoing = thermal.apply(level, room, ThermalExposure.of(effects.enclosed(), air), now);
-        if (DampExposure.active(effects.enclosed(), air)) RoomWeathering.apply(level, room, shell, now);
-        else if (DryExposure.active(effects.enclosed(), air)) DryWeathering.apply(level, shell, now);
+        var exposure = RoomExposure.of(effects.enclosed(), air);
+        boolean ongoing = thermal.apply(level, room, exposure.thermal(), now);
+        if (exposure.damp()) RoomWeathering.apply(level, room, shell, now, exposure);
+        else if (exposure.fire() != DryExposure.Risk.NONE) DryWeathering.apply(level, shell, now, exposure);
         else return ongoing;
         return true;
     }
