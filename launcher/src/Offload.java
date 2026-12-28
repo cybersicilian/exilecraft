@@ -82,12 +82,14 @@ final class Offload {
         if (!Files.isDirectory(root, NOFOLLOW_LINKS) || Files.exists(dest, NOFOLLOW_LINKS)
                 || Files.exists(old.dir().resolve(INDEX), NOFOLLOW_LINKS)) return;
         Path from = mods(old), keep = mods(fresh);
+        // A later Compact launch can park this JAR, so it cannot back another build's restore.
+        String optional=CompactMod.pinned().name();
         var shared = new JsonObject();
         try (var files = Files.newDirectoryStream(from)) {
             for (Path file : files) {
                 String name = file.getFileName().toString();
                 Path copy = keep.resolve(name);
-                if (!jar(name) || !Files.isRegularFile(file, NOFOLLOW_LINKS)
+                if (name.equals(optional) || !jar(name) || !Files.isRegularFile(file, NOFOLLOW_LINKS)
                         || !Files.isRegularFile(copy, NOFOLLOW_LINKS) || Files.size(file) != Files.size(copy)) continue;
                 String digest = hashes.get(name);
                 if (digest == null) {

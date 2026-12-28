@@ -190,6 +190,13 @@ record Target(Path root, Path profiles, BooleanSupplier busy, MemoryMode memory,
 
     Registration register(Path game, String id, String title, Instances.Installed source) throws IOException {
         var preset = limit(game);
+        if (memory.unknown() && heapGiB==0) return registerSettings(game,id,title,source,preset);
+        return CompactMod.pinned().configure(this,game,preset.mode()==MemoryMode.COMPACT,
+                ()->registerSettings(game,id,title,source,preset));
+    }
+
+    private Registration registerSettings(Path game, String id, String title, Instances.Installed source,
+                                          HeapLimit preset) throws IOException {
         boolean unknown = memory.unknown() && heapGiB==0;
         var outcome = preset.mode() == memory.effective() ? Registration.MANAGED : Registration.LEGACY;
         if (prism()) {

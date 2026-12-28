@@ -90,6 +90,7 @@ final class CheckMemory {
         }
         CheckCarry.run(root);
         CheckHeap.run(root);
+        CheckCompactMod.run(root);
         assert COMPACT.updatePrism(STANDARD.prismSettings()+"MaxMemAlloc=12\n").endsWith("MaxMemAlloc=12\n");
         System.out.println("PASS memory mode detection, persistence, official + Prism, safe round trip, custom settings and busy lock");
     }
