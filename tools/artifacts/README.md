@@ -38,6 +38,24 @@ python3 tools/artifacts/artparts.py check       # exact coverage, dimensions, tr
 python3 tools/artifacts/artparts.py preview
 ```
 
+## Check a build
+
+The exporter and the drawing tools share the ordinary and commissioned inventory in `part_ids.py`.
+The archive verifier checks the effective client JARs after client overrides. Run it on the candidate
+and use the three JARs from that same build for the optional Java 21 contact sheet.
+
+```sh
+python3 -B pack/tools/verify_sprites.py "$ARCHIVE"
+core=mods/exile-core/dist/exile_core.jar
+legends=mods/exile-legends/dist/exile_legends.jar
+tinkers=mods/exile-tinkers/dist/exile_tinkers.jar
+java -Djava.awt.headless=true -cp "$core:$legends" tools/artifacts/CheckHeirlooms.java "$legends" "$tinkers" /tmp/heirlooms.png
+```
+
+The sheet fixes one artifact identity, tests three powers per form against all seven deeds and no deed,
+and checks visible, repeatable inlays with unchanged alpha on the native gear textures. In-game checks
+still cover animated models, actual registry drops, bench transfer and rejoining.
+
 ## Alternative draft workflow
 
 Use `fit --into DIR` to experiment separately from the shipped artwork.

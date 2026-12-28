@@ -354,8 +354,8 @@ def main():
         with args.file.open("rb") as archive, ZipFile(archive) as z:
             paired=args.channel=="nightly" and pin.get("server_channel")=="nightly"
             build=bundle(z,args.label)
-            # A client-only patch can replace a verified shared JAR after export (#3722).
-            if paired and json.loads(build.body)["versionId"] == "0.1.0-alpha.20261227.6":
+            # Validate the final client layers even when .7 was assembled from a previous archive (#3726).
+            if paired and json.loads(build.body)["versionId"] == "0.1.0-alpha.20261227.7":
                 verifier = ROOT.parents[1] / "pack/tools/verify_sprites.py"
                 subprocess.run([sys.executable, "-B", verifier, args.file], check=True)
             pub.public_notes=args.note

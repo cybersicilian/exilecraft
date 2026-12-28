@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 from zipfile import ZipFile
 
-from verify_sprites import verify
+from verify_sprites import ROOT, required, verify
 
 
 def jar_bytes(resources):
@@ -22,6 +22,28 @@ class SpriteReleaseTest(unittest.TestCase):
             source = Path(tmp) / "part.png"
             source.write_bytes(b"current")
             return verify(pack, {"test.jar": {"part.png": source}})
+
+    def test_all_heirloom_layers_including_commissions(self):
+        assets = required(ROOT)["exile_legends.jar"]
+        prefix = "assets/exile_legends/textures/artifact/"
+        layers = {name for name in assets if name.startswith(prefix)}
+        self.assertGreaterEqual(len(layers), 543)
+        self.assertIn(prefix + "blade/head/obsidian.png", layers)
+        source = ROOT / "mods/exile-legends/src/main/resources"
+        self.assertEqual(layers, {p.relative_to(source).as_posix() for p in (source / prefix).rglob("*.png")})
+
+    def test_native_gear_textures(self):
+        assets = required(ROOT)["exile_tinkers.jar"]
+        prefix = "assets/exile_tinkers/textures/item/artefact/"
+        self.assertGreaterEqual(sum(name.startswith(prefix) for name in assets), 132)
+
+    def test_override_cannot_drop_the_inlay_renderer(self):
+        name = "mods/exile_tinkers.jar"
+        shared = jar_bytes({"com/cybersicilian/exile_tinkers/forge/client/HeirloomInlay.class": b"current"})
+        files = {"overrides/" + name: shared, "client-overrides/" + name: jar_bytes({})}
+        with ZipFile(io.BytesIO(jar_bytes(files))) as pack:
+            with self.assertRaisesRegex(ValueError, "HeirloomInlay.*client-overrides"):
+                verify(pack, {"exile_tinkers.jar": {}})
 
     def test_shared_jar(self):
         self.assertEqual(1, self.check_pack({"overrides/mods/test.jar": jar_bytes({"part.png": b"current"})}))

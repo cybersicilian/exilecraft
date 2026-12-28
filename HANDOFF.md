@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 19:04 MST, by codex-mcp-client: Deployed public /world and isolated upload endpoint. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 19:09 MST, by codex-mcp-client: Seven Exo sprite reviews. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -152,7 +152,7 @@ Prior alpha and server ZIP checks in 2026-12-27/break. Keep `refs/rescue/exilecr
 
 2026-12-27 · [#3726](https://github.com/cybersicilian/exilecraft/issues/3726) · Ship Core, Legends and Tinkers together for .7. The 11 forms and IModifiable drops inherit gem cuts and trim from ID, power and deed. Check native and animated icons, unique claims, rejoin and bench transfer in game.
 
-2026-12-27 #1733 #3701 [#3285](https://github.com/cybersicilian/exilecraft/issues/3285) · 41 icons, 497 layers, 256,400 recipes. Export checks client JARs via pack/tools/verify_sprites.py. Check live in .6 (#3722).
+2026-12-27 · [#3726](https://github.com/cybersicilian/exilecraft/issues/3726) · .7 export and publication check 543 layers and 132 gear textures. All 264 states passed offline.
 
 [Earlier checks before Nightly 5](docs/handoff/current-state-archive/03a-earlier-checks-before-nightly-5.md#earlier-checks-before-nightly-5) · Installer, kitchen, combat, landmarks, Fathom and Tread.
 
@@ -373,19 +373,11 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-27 19:09 MST** · codex-mcp-client · `h-452453` — Seven Exo sprite reviews. **Next:** h-1a447c checks the final .7 archive.
 - **2026-12-27 19:04 MST** · codex-mcp-client · `h-8183b2` — Deployed public /world and isolated upload endpoint. **Next:** After World.command login, from Documents/Codex/2026-12-27/let-3 run python3 -B work/world/install.py after checking the active host. **Issues:** opened #3734.
 - **2026-12-27 19:04 MST** · codex-mcp-client · `h-1cf2ce` — Installed and verified Seattle MOTD and launcher E on disk, backup retained (#3735). **Next:** Check public Java status after quiet restart. **Issues:** opened #3735.
 - **2026-12-27 19:04 MST** · codex-mcp-client · `h-45cb1b` — Randomized heirloom art #3726. **Next:** Check direct and inherited art in .7 on rejoin, carved and animated gear.
 - **2026-12-27 19:03 MST** · codex-mcp-client · `h-a332b1` — Grid/cube switch and private blueprint folders, icons and stars (#3716). **Next:** Run PlanGameTest and verify rotation, filing, rejoin and sharing.
-- **2026-12-27 18:58 MST** · codex-mcp-client · `h-dd73ae` — 028cb5e31a · Room ventilation (#3733). **Next:** Check openings and cache refresh in the next requested build. **Issues:** opened #3733.
-- **2026-12-27 18:55 MST** · codex-mcp-client · `h-abc455` — Compact .6 native and GC breakdown, seasonal color churn fix #3709, 71b371892c. **Next:** Verify tints, frame pauses and post-GC headroom in #3726.
-- **2026-12-27 18:52 MST** · codex-mcp-client · `h-d71401` — Direct heirloom drops #3726. **Next:** Run everyModifiableCanDropAsAnInitializedHeirloom in the combined .7 check.
-- **2026-12-27 18:48 MST** · codex-mcp-client · `h-4a047f` — b35df07bec · Combined heat, humidity, decay and fire risk (#3730). **Next:** Verify in survival with the next requested build. **Issues:** opened #3730.
-- **2026-12-27 18:46 MST** · codex-mcp-client · `h-4b467a` — Offline Blueprint offers (#3716). **Next:** Run PlanGameTest and rejoin after an offline offer.
-- **2026-12-27 18:26 MST** · codex-mcp-client · `h-246913` — Registered block-only Ponder anchors and added runtime missing-anchor diagnostics for #3727. **Next:** In the next requested pack build, inspect missing-anchor logs and verify all eight direct openings, playback, physical H, cards and Ledger/journal; compare an item scene.
-- **2026-12-27 18:21 MST** · codex-mcp-client · `h-a320c2` — Heirlooms #3726. **Next:** Check horn, deed and bench GameTests in .7.
-- **2026-12-27 18:21 MST** · codex-mcp-client · `h-818943` — Server-list character profiles survive launcher updates and account switches; validate cached NBT, use nonblocking account skin lookup, refresh roster during play, and preserve the fallback. **Next:** Integration owner: build combined .7 and check two accounts, server-list avatars and refresh after joining, upgrade migration, invalid cache fallback and reconnect.
-- **2026-12-27 18:20 MST** · codex-mcp-client · `h-369871` — Direct player offers in Blueprint (#3716). **Next:** Run PlanGameTest and check rejoin with two players.
 <!-- /composite:deltas -->
 
 Earlier 27 December entries are in [the dated archive](docs/handoff/deltas-2026-12-27.md). Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.

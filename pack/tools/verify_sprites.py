@@ -4,11 +4,23 @@ from __future__ import annotations
 import argparse
 import io
 import json
+import sys
 from collections import defaultdict
 from pathlib import Path
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "tools/artifacts"))
+from part_ids import drawing_library  # noqa: E402
+
+# These sprites are assembled at runtime. A JAR can contain the PNGs but lack the
+# renderer for transferred gear, animated stand-ins or the original relic.
+RENDERERS = {
+    "exile_core.jar": ("exile/rules/artifact/HeirloomStyle", "exile_core/artefact/HeirloomData"),
+    "exile_legends.jar": ("exile_legends/heirloom/client/HeirloomRenderer",),
+    "exile_tinkers.jar": ("exile_tinkers/forge/client/HeirloomInlay", "exile_tinkers/forge/client/MarkedModels",
+                          "exile_tinkers/look/client/HeldAs"),
+}
 
 
 def required(root: Path) -> dict[str, dict[str, Path]]:
@@ -30,18 +42,20 @@ def required(root: Path) -> dict[str, dict[str, Path]]:
                 raise ValueError(f"{model} no longer selects {identifier}")
             include(ns, f"textures/{item}.png")
 
-    for line in (root / "tools/artifacts/library.txt").read_text().splitlines():
-        part = line.strip()
-        if part and not part.startswith("#"):
+    for ids in drawing_library(root).values():
+        for part in ids:
             include("exile_legends", f"textures/artifact/{part}.png")
+    include("exile_legends", "textures/item/heirloom.png")
+    include("exile_legends", "models/item/heirloom.json")
 
     for name in ("body_plates.json", "hud_figures.json", "textures/ledger/body/crustfolk.png",
                  "textures/gui/sprites/species/crustfolk/verb.png", "textures/gui/sprites/species/crustfolk/price.png"):
         include("exile_core", name)
     mapping = include("exile_tinkers", "tinkering/modifier_icons.json")
     assets = mapping.parent.parent
-    for png in (assets / "textures/gui/modifiers").rglob("*.png"):
-        include("exile_tinkers", png.relative_to(assets).as_posix())
+    for folder in ("textures/gui/modifiers", "textures/item/artefact"):
+        for png in (assets / folder).rglob("*.png"):
+            include("exile_tinkers", png.relative_to(assets).as_posix())
     return dict(jars)
 
 
@@ -57,6 +71,9 @@ def verify(pack: ZipFile, expected: dict[str, dict[str, Path]]) -> int:
             raise ValueError(f"Missing client mod {name}")
         with ZipFile(io.BytesIO(pack.read(entry))) as jar:
             resources = set(jar.namelist())
+            for renderer in RENDERERS.get(name, ()):
+                if f"com/cybersicilian/{renderer}.class" not in resources:
+                    raise ValueError(f"Missing heirloom renderer {renderer} in {entry}. Rebuild {name}.")
             for path, source in assets.items():
                 if path not in resources or jar.read(path) != source.read_bytes():
                     raise ValueError(f"Missing or outdated sprite resource in {entry}: {path}. Rebuild {name}.")

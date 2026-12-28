@@ -33,6 +33,8 @@ from PIL import Image
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / "tools" / "textures"))
+sys.path.insert(0, str(HERE))
+from part_ids import drawing_library, library  # noqa: E402
 import sprite_fit as sf  # noqa: E402  (shared fitter: keying, cells, ramps, voting, rim)
 
 DRAFTS = HERE / "drafts"
@@ -57,16 +59,6 @@ MOODS = {
 
 def load(path: Path) -> dict:
     return json.loads(path.read_text())
-
-
-def library() -> dict[str, list[str]]:
-    """library.txt's ids, by form, in order."""
-    out: dict[str, list[str]] = {}
-    for line in (HERE / "library.txt").read_text().splitlines():
-        line = line.strip()
-        if line and not line.startswith("#"):
-            out.setdefault(line.split("/")[0], []).append(line)
-    return out
 
 
 def sheets(form: str, ids: list[str]) -> dict[str, list[str]]:
@@ -208,27 +200,6 @@ def cmd_fit(forms: list[str], into: Path) -> int:
             if cells:
                 print(f"{form}_{kind}: {len(cells)}/{len(ids)} fitted into {into}")
     return 0
-
-
-def drawing_library() -> dict[str, list[str]]:
-    """The regular recipe ids plus each culture's commissioned primary parts."""
-    out = library()
-    # Making takes the culture's material even if it is only a gem in the
-    # generic table. Heirlooms.main adds that form's primary slot at runtime.
-    # Keep these extra drawings out of the ordinary generator's roll table.
-    people = ROOT / "mods/exile-legends/src/main/resources/data/exile_legends/legends/realm/peoples"
-    materials = set()
-    for path in sorted(people.glob("*.json")):
-        for tag in load(path)["culture"]["materials"] or ["#c:ingots/iron"]:
-            materials.add(tag.split(":")[-1].split("/")[-1].lower())
-    for form in ("blade", "banner", "crown", "ring", "chalice"):
-        ids = out[form]
-        prefix = ids[0].rsplit("/", 1)[0]
-        for material in sorted(materials):
-            pid = f"{prefix}/{material}"
-            if pid not in ids:
-                ids.append(pid)
-    return out
 
 
 def check_marks(ids: list[str], pixels: dict[str, bytes]) -> None:
