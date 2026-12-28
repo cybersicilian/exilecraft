@@ -27,7 +27,7 @@ final class CheckGraphicsPolicy {
             for(var profile:List.of(COMPACT,STANDARD)) {
                 var defaults=Options.AUTO.resolve(profile,pc);
                 assert !defaults.flags().containsKey(CLOUD_VECTORS);
-                for(var experiment:List.of(FLOCK_INSTANCES,GPU_TIMERS)) {
+                for(var experiment:List.of(FLOCK_INSTANCES,GPU_TIMERS,LARGE_SPRITES)) {
                     assert !experiment.auto(profile,pc) && !defaults.flags().containsKey(experiment);
                     var options=Options.AUTO.with(experiment,Choice.ON).with(CLOUD_VECTORS,Choice.OFF);
                     var flags=options.resolve(profile,pc);

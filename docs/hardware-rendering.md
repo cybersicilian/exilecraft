@@ -23,7 +23,7 @@ Desktop GPU names are hints. The launcher remembers only RAM, tier and an option
 | Release painted pixels (`uploadOnly`) | Compact | Atlas paper joins the existing GeneratedTexture path. Its fully painted 256² RGBA canvas can be closed after synchronous upload. Off keeps a DynamicTexture. |
 | Cloud shading (`cloudVectors`) | Both | The underside reuses the rim until radius changes. Contiguous arrays let Java 21 vectorize shading. Off runs scalar shading. Both paths share the grid layout. |
 | GPU flocks (`flockInstances`) | Off | A resident 720-byte bird mesh draws all visible birds in one instanced call. The CPU supplies position, heading, beat and opacity. The vertex shader moves both wing joints. Off uses the existing Minecraft vertex writer. |
-| GPU measurements (`gpuTimers`) | Off | Log cumulative draw and vertex upload counts and sample every eighth draw on cloud and bird passes. Off skips instrumentation. |
+| GPU measurements (`gpuTimers`) | Off | Log cumulative draw and vertex upload counts and sample every eighth draw on cloud and bird passes. Also measure [six world intervals](pack-hardware.md) with timestamps where available. Off skips instrumentation. |
 
 The instance path requires OpenGL 3.3, no active Iris shader pack and vanilla position-color shader resources. It stages at most 171 poses in each of three separately fenced buffers. A zero-timeout check must pass before reuse. Busy buffers fall back to the original draw for that frame. A rejected program or failed map disables the path until reconnect. The renderer restores the program, VAO and buffer bindings. Logout retires buffers, fences, queries and cloud keys. The shape and shader are independent of world state and resource textures.
 

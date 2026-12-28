@@ -15,6 +15,9 @@ import net.neoforged.neoforge.client.textures.SpriteContentsConstructor;
 
 /** Use a smaller Minecraft mip as the base level, before stitching or allocating the atlas. */
 public final class CompactSprites implements SpriteResourceLoader {
+    // Independent of Compact. No detail steps below the cap, including for smaller square sprites.
+    private static final SpriteBudget OVERSIZE = new SpriteBudget(256, 32, 0);
+    private final boolean oversize;
     private final SpriteResourceLoader source;
     private final SpriteContentsConstructor bundled;
     private final SpriteContentsConstructor fallback;
@@ -25,6 +28,7 @@ public final class CompactSprites implements SpriteResourceLoader {
     private CompactSprites(SpriteResourceLoader source, SpriteBudget budget, SpriteBudget overrideBudget,
             SpriteBudget stripBudget, boolean particles, boolean releaseMips) {
         this.source = source;
+        this.oversize = budget == OVERSIZE;
         this.particles = particles;
         this.fullSize = releaseMips ? StaticSprite::create : SpriteContents::new;
         this.ichor = stripBudget == null ? null
@@ -43,6 +47,8 @@ public final class CompactSprites implements SpriteResourceLoader {
         boolean reduce = textures == null ? compact : Boolean.parseBoolean(textures);
         // Preserve an explicit Standard pack budget in Auto. Off always keeps the original dimensions.
         SpriteBudget budget = reduce ? profiles.compactBundled() : textures == null ? profiles.standardBundled() : null;
+        if (!compact && textures == null && budget == null && Boolean.getBoolean("exilecraft.optimize.largeSprites"))
+            budget = OVERSIZE;
         SpriteBudget strips = effects(compact) ? profiles.spriteBudget() : null;
         if (budget == null && strips == null && !releaseMips) return source;
         return new CompactSprites(source, budget, reduce ? profiles.spriteBudget() : null, strips, false, releaseMips);
@@ -76,7 +82,8 @@ public final class CompactSprites implements SpriteResourceLoader {
                 && (path.equals("block/ichor_still") || path.equals("block/ichor_flow")) && bundled(id, resource))
             return source.loadSprite(id, resource, ichor);
         if (fallback == null) {
-            // Only an explicit Standard budget can resize the audited object sheets.
+            // A pack-defined Standard budget retains its original audited scope.
+            // The separate opt-in cap covers every bundled static block and item namespace.
             boolean largeObjects = switch (id.getNamespace()) {
                 case "celestech" -> path.startsWith("block/");
                 case "superbwarfare" -> path.startsWith("item/");
@@ -84,7 +91,7 @@ public final class CompactSprites implements SpriteResourceLoader {
             };
             if (!(path.startsWith("block/") || path.startsWith("item/")) || !bundled(id, resource))
                 return source.loadSprite(id, resource);
-            return source.loadSprite(id, resource, largeObjects ? bundled : fullSize);
+            return source.loadSprite(id, resource, largeObjects || oversize ? bundled : fullSize);
         }
         if (!path.startsWith("block/") && !path.startsWith("item/") && !path.startsWith("misc/panorama/")
                 && !extraAtlasCopy(id, resource)) return source.loadSprite(id, resource);
@@ -161,15 +168,16 @@ public final class CompactSprites implements SpriteResourceLoader {
         }
     }
 
-    private static Coverage coverage(NativeImage image, int frame, int h) {
+    static Coverage coverage(NativeImage image, int frame, int h) {
         int w = image.getWidth(), top = frame * h;
         int visible = 0, cutout = 0, solid = 0;
         for (int y = top; y < top + h; y++) {
             for (int x = 0; x < w; x++) {
                 int alpha = image.getPixelRGBA(x, y) >>> 24;
-                if (alpha != 0) visible++;
-                if (alpha >= 26) cutout++;
-                if (alpha >= 128) solid++;
+                // Each alpha is unsigned 0..255. Count thresholds without data-dependent branches.
+                visible += (alpha + 255) >>> 8;
+                cutout += (alpha + 230) >>> 8;
+                solid += alpha >>> 7;
             }
         }
         return new Coverage(w * h, visible, cutout, solid);

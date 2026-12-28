@@ -19,9 +19,9 @@ done
 javac -J-Xmx384m -J-XX:ActiveProcessorCount=2 -proc:none --release 21 -sourcepath '' -cp "$cp" -d "$tmp" \
     libs/exile-rules/src/main/java/com/cybersicilian/exile/rules/perf/*.java \
     "$core"/client/perf/{PerfClient,PerfProfiles,GeneratedTexture,HardwareProbe,SodiumPerfPage}.java \
-    "$core"/ledger/client/InkFlow.java "$wild"/AtlasPaper.java "$wild"/gpu/DrawStats.java \
+    "$core"/ledger/client/InkFlow.java "$wild"/AtlasPaper.java "$wild"/gpu/{DrawStats,WorldTimings}.java \
     "$wild"/sky/{CloudGrid,DeckMesh,DeckBuffer,CloudDeck}.java "$wild"/migrants/{BirdShape,BirdBatch,Flocks,FlockRenderer}.java \
-    tools/perf/{CheckBirds,CheckCloudGrid,CheckFlockGL,CheckGraphicsBudget}.java
+    tools/perf/{CheckBirds,CheckCloudGrid,CheckFlockGL,CheckWorldTimings,CheckGraphicsBudget}.java
 profiles="$PWD/mods/exile-core/src/main/resources/assets/exile_core/perf/profiles.json"
 cd "$tmp"
 jvm=(-ea -Xmx256m -XX:ActiveProcessorCount=2 -cp "$cp")

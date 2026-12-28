@@ -9,6 +9,8 @@ public final class DrawStats {
     private static final boolean ENABLED = Boolean.getBoolean("exilecraft.optimize.gpuTimers");
     private static final int SLOTS = 4;
     private final String pass;
+    private final boolean interval;
+    private long start, wall;
     private final int[] queries = new int[SLOTS * 2];
     private final boolean[] pending = new boolean[SLOTS];
     private int cursor, draws, samples, missed;
@@ -16,7 +18,12 @@ public final class DrawStats {
     private boolean open, supported, timestamps;
 
     public DrawStats(String pass) {
+        this(pass, false);
+    }
+
+    DrawStats(String pass, boolean interval) {
         this.pass = pass;
+        this.interval = interval;
     }
 
     public static boolean enabled() { return ENABLED; }
@@ -30,9 +37,11 @@ public final class DrawStats {
         if (draws++ == 0 && queries[0] == 0) {
             boolean timers = GL.getCapabilities().OpenGL33 || GL.getCapabilities().GL_ARB_timer_query;
             timestamps = timers && glGetQueryi(GL_TIMESTAMP, GL_QUERY_COUNTER_BITS) >= 32;
-            supported = timestamps || timers && glGetQueryi(GL_TIME_ELAPSED, GL_QUERY_COUNTER_BITS) >= 32;
+            // Other renderers own their elapsed queries. Only timestamp pairs can cross mod callbacks.
+            supported = timestamps || !interval && timers && glGetQueryi(GL_TIME_ELAPSED, GL_QUERY_COUNTER_BITS) >= 32;
             if (supported) glGenQueries(queries);
         }
+        if (interval) start = System.nanoTime();
         if (!supported || (draws & 7) != 1) return;
         if (!timestamps && glGetQueryi(GL_TIME_ELAPSED, GL_CURRENT_QUERY) != 0) {
             missed++;
@@ -58,8 +67,17 @@ public final class DrawStats {
         open = true;
     }
 
+    int count() { return draws; }
+
+    void cancelInterval() {
+        if (!interval) throw new IllegalStateException("Cannot abandon an elapsed query");
+        if (ENABLED) draws--;
+        open = false;
+    }
+
     public void end() {
         if (!ENABLED) return;
+        if (interval) wall += System.nanoTime() - start;
         if (open) {
             if (timestamps) glQueryCounter(queries[cursor * 2 + 1], GL_TIMESTAMP);
             else glEndQuery(GL_TIME_ELAPSED);
@@ -72,6 +90,11 @@ public final class DrawStats {
 
     private void report() {
         String source = timestamps ? "timestamp" : supported ? "elapsed" : "unavailable";
+        if (interval) {
+            LogUtils.getLogger().info("GPU {} source={} intervals={} meanWallNs={} timed={} meanGpuNs={} busy={}",
+                    pass, source, draws, wall / draws, samples, samples == 0 ? "unavailable" : nanos / samples, missed);
+            return;
+        }
         LogUtils.getLogger().info("GPU {} source={} draws={} uploadedBytes={} timed={} meanGpuNs={} busy={}",
                 pass, source, draws, bytes, samples, samples == 0 ? "unavailable" : nanos / samples, missed);
     }
@@ -84,6 +107,6 @@ public final class DrawStats {
         java.util.Arrays.fill(pending, false);
         open = supported = timestamps = false;
         cursor = draws = samples = missed = 0;
-        nanos = bytes = 0;
+        nanos = bytes = wall = 0;
     }
 }

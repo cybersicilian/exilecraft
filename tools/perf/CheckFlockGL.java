@@ -23,6 +23,7 @@ public final class CheckFlockGL {
             if (window == 0) throw new IllegalStateException("No 4.1 core context");
             glfwMakeContextCurrent(window);
             GL.createCapabilities();
+            com.cybersicilian.exile_wilderness.client.gpu.CheckWorldTimings.run();
             System.out.println(glGetString(GL_RENDERER) + " " + glGetString(GL_VERSION));
             System.out.println("GPU counter bits timestamp=" + glGetQueryi(GL_TIMESTAMP, GL_QUERY_COUNTER_BITS)
                     + " elapsed=" + glGetQueryi(GL_TIME_ELAPSED, GL_QUERY_COUNTER_BITS));

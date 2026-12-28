@@ -96,6 +96,7 @@ Read `.exilecraft-optimizations.json` beside `.minecraft`. Schema 1 includes `ma
 | Experimental, off | Shrink sheets on reload | `shrinkAtlas` |
 | Experimental, off | Repeated animation frames | `frameStrips` |
 | Experimental, off | Share frame buffers | `shareTargets` |
+| Experimental, off | [Oversized textures](pack-hardware.md) | `largeSprites` |
 | Shared | Cloud shading | `cloudVectors` |
 | Experimental, off | GPU flocks | `flockInstances` |
 | Experimental, off | GPU measurements | `gpuTimers` |
