@@ -74,8 +74,18 @@ public final class MachineUpgrades {
         return UpgradeSearch.search(cells, slots, quality, grade, pos -> {
             m.set(pos.x(), pos.y(), pos.z());
             if (!level.isLoaded(m)) return null;
-            return UpgradeTable.INSTANCE.upgrade(level.getBlockState(m)).orElse(null);
+            return candidate(level, m, cells).orElse(null);
         });
+    }
+
+    private static java.util.Optional<com.cybersicilian.exile.rules.multiblock.upgrade.Upgrade> candidate(
+            ServerLevel level, BlockPos pos, Set<Pos> cells) {
+        BlockState state = level.getBlockState(pos);
+        if (state.is(net.minecraft.world.level.block.Blocks.OBSERVER)) {
+            var service = com.cybersicilian.exile_core.multiblock.service.ServiceLink.attachment(level, pos, state, cells);
+            if (service != null) return java.util.Optional.of(service);
+        }
+        return UpgradeTable.INSTANCE.upgrade(state);
     }
 
     /**

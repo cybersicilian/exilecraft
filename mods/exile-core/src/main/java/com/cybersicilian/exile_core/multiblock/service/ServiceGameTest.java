@@ -1,0 +1,133 @@
+package com.cybersicilian.exile_core.multiblock.service;
+
+import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.multiblock.form.FormGameTest;
+import com.cybersicilian.exile_core.multiblock.form.FormService;
+import com.cybersicilian.exile_core.multiblock.form.FormedMasterBlockEntity;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanels;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.ObserverBlock;
+import net.neoforged.fml.ModList;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+@GameTestHolder(ExileCore.MODID)
+@PrefixGameTestTemplate(false)
+public final class ServiceGameTest {
+    private ServiceGameTest() {}
+    private static Block block(String id) {
+        return BuiltInRegistries.BLOCK.getOptional(ResourceLocation.parse(id)).orElseThrow();
+    }
+
+    private static BlockPos fit(GameTestHelper h, BlockPos at, Direction side) {
+        var l = h.getLevel();
+        var eye = at.relative(side);
+        var core = eye.relative(side);
+        l.setBlockAndUpdate(eye, Blocks.OBSERVER.defaultBlockState().setValue(ObserverBlock.FACING, side.getOpposite()));
+        l.setBlockAndUpdate(core, block("exile_core:brass_machine_core").defaultBlockState());
+        return core;
+    }
+
+    @GameTest(template = "empty", templateNamespace = ExileCore.MODID, batch = "service_fittings")
+    public static void serviceFollowsTheEye(GameTestHelper h) {
+        if (!ModList.get().isLoaded("create")) { h.succeed(); return; }
+        var frame = FormGameTest.build(h, ResourceLocation.parse("exile_core:gravel_riddle"), FormGameTest.hammer());
+        h.assertTrue(FormGameTest.strikeAt(h, frame.struck(), frame.hammer()) == FormService.Outcome.FORMED, "riddle");
+        var l = h.getLevel();
+        var at = h.absolutePos(frame.controller());
+        var m = (FormedMasterBlockEntity)l.getBlockEntity(at);
+        var side = Direction.SOUTH;
+        var core = fit(h, at, side);
+        h.assertTrue(MachinePanels.upgrades(m).stats().count() == 0, "bare relay used a slot");
+        l.setBlockAndUpdate(core.above(), block("create:brass_casing").defaultBlockState());
+        h.assertTrue(MachinePanels.upgrades(m).stats().count() == 0, "riddle cannot parallelize");
+        l.setBlockAndUpdate(core.above(), block("create:encased_fan").defaultBlockState());
+        h.assertTrue(MachinePanels.upgrades(m).stats().ticks(120) == 100, "missing fan bonus");
+        l.setBlockAndUpdate(at.south(), Blocks.OBSERVER.defaultBlockState().setValue(ObserverBlock.FACING, side));
+        h.assertTrue(MachinePanels.upgrades(m).stats().count() == 0, "backwards eye counted");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", templateNamespace = ExileCore.MODID, batch = "service_fittings")
+    public static void vaultHasOneInventory(GameTestHelper h) {
+        if (!ModList.get().isLoaded("create")) { h.succeed(); return; }
+        var l = h.getLevel();
+        var at = h.absolutePos(new BlockPos(1, 2, 2));
+        l.setBlockAndUpdate(at, block("create:item_vault").defaultBlockState());
+        var core = fit(h, at, Direction.EAST);
+        h.runAfterDelay(5, () -> {
+            var port = l.getCapability(Capabilities.ItemHandler.BLOCK, core, Direction.EAST);
+            var original = l.getCapability(Capabilities.ItemHandler.BLOCK, at, Direction.EAST);
+            h.assertTrue(port != null && original != null, "missing port");
+            h.assertTrue(l.getCapability(Capabilities.ItemHandler.BLOCK, core, Direction.WEST) == null, "backflow");
+            var input = new ItemStack(Items.APPLE);
+            h.assertTrue(port.insertItem(0, input, true).isEmpty() && original.getStackInSlot(0).isEmpty(), "simulation changed contents");
+            h.assertTrue(port.insertItem(0, input, false).isEmpty() && original.getStackInSlot(0).getCount() == 1, "insertion");
+            var other = core.east(2);
+            l.setBlockAndUpdate(other, block("create:item_vault").defaultBlockState());
+            l.setBlockAndUpdate(core.east(), Blocks.OBSERVER.defaultBlockState().setValue(ObserverBlock.FACING, Direction.EAST));
+            l.setBlockAndUpdate(core.above(), block("create:chute").defaultBlockState());
+            var destination = l.getCapability(Capabilities.ItemHandler.BLOCK, other, Direction.WEST);
+            h.assertTrue(destination != null, "second vault not accessible");
+            ServiceTransfer.tick(l, core);
+            h.assertTrue(original.getStackInSlot(0).isEmpty() && destination.getStackInSlot(0).getCount() == 1,
+                    "west to east handoff");
+            h.assertTrue(port.insertItem(0, new ItemStack(Items.APPLE), false).isEmpty(), "second insertion");
+            var valve = Blocks.LEVER.defaultBlockState()
+                    .setValue(net.minecraft.world.level.block.LeverBlock.FACE, net.minecraft.world.level.block.state.properties.AttachFace.FLOOR);
+            l.setBlockAndUpdate(core.above(), valve.setValue(net.minecraft.world.level.block.LeverBlock.POWERED, true));
+            h.assertTrue(port.getSlots() == 0 && port.extractItem(0, 1, false).isEmpty(), "isolation valve");
+            l.setBlockAndUpdate(core.above(), valve);
+            h.assertTrue(port.getStackInSlot(0).getCount() == 1, "port did not reopen");
+            l.removeBlock(at.east(), false);
+            h.assertTrue(port.extractItem(0, 1, false).isEmpty() && original.getStackInSlot(0).getCount() == 1, "cached link survived");
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = "empty", templateNamespace = ExileCore.MODID, batch = "service_fittings")
+    public static void meteringRespectsBackpressure(GameTestHelper h) {
+        var input = new net.neoforged.neoforge.items.ItemStackHandler(1);
+        var output = new net.neoforged.neoforge.items.ItemStackHandler(1);
+        input.setStackInSlot(0, new ItemStack(Items.APPLE, 2));
+        output.setStackInSlot(0, new ItemStack(Items.APPLE, 64));
+        h.assertTrue(ServiceTransfer.pass(input, output, 0).isEmpty() && input.getStackInSlot(0).getCount() == 2,
+                "full output took input");
+        output.extractItem(0, 1, false);
+        h.assertTrue(ServiceTransfer.pass(input, output, 1).isEmpty() && input.getStackInSlot(0).getCount() == 1
+                && output.getStackInSlot(0).getCount() == 64, "meter did not conserve stacks");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", templateNamespace = ExileCore.MODID, batch = "service_fittings")
+    public static void oritechKeepsNativeSlots(GameTestHelper h) {
+        if (!ModList.get().isLoaded("create") || !ModList.get().isLoaded("oritech")) { h.succeed(); return; }
+        var l = h.getLevel();
+        var at = h.absolutePos(new BlockPos(1, 2, 2));
+        l.setBlockAndUpdate(at, block("oritech:pulverizer_block").defaultBlockState());
+        var be = l.getBlockEntity(at);
+        try {
+            var speed = be.getClass().getMethod("getSpeedMultiplier");
+            var slots = be.getClass().getMethod("getConnectedAddons");
+            var before = ((Number)speed.invoke(be)).doubleValue();
+            var core = fit(h, at, Direction.EAST);
+            l.setBlockAndUpdate(core.above(), block("create:encased_fan").defaultBlockState());
+            var after = ((Number)speed.invoke(be)).doubleValue();
+            h.assertTrue(Math.abs(after * 1.2 - before) < .0001 && ((java.util.List<?>)slots.invoke(be)).isEmpty(),
+                    "service did not apply exactly once");
+            l.removeBlock(core, false);
+            h.assertTrue(Math.abs(((Number)speed.invoke(be)).doubleValue() - before) < .0001, "lingering service");
+            h.succeed();
+        } catch (ReflectiveOperationException e) { h.fail(e.toString()); }
+    }
+}

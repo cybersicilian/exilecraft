@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_core.multiblock.upgrade;
 
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.multiblock.service.ServiceCore;
+import com.cybersicilian.exile_core.multiblock.service.ServicePorts;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -45,6 +47,7 @@ public final class UpgradeBlocks {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(ExileCore.MODID);
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ExileCore.MODID);
     private static final List<DeferredItem<BlockItem>> TAB = new ArrayList<>();
+    private static final List<DeferredBlock<ServiceCore>> CORES = new ArrayList<>();
     private static final List<DeferredBlock<UpgradeBlock>> UPGRADES = new ArrayList<>();
 
     /** An upgrade block that stands against a machine. */
@@ -80,8 +83,10 @@ public final class UpgradeBlocks {
     static {
         for (Grade g : GRADES) {
             for (String kind : GRADED_KINDS) upgrade(upgradeId(g, kind), g.color());
-            TAB.add(ITEMS.registerSimpleBlockItem(BLOCKS.registerSimpleBlock(coreId(g), BlockBehaviour.Properties.of()
-                    .mapColor(g.color()).strength(4.0f, 8.0f).sound(SoundType.METAL).requiresCorrectToolForDrops())));
+            var core = BLOCKS.registerBlock(coreId(g), ServiceCore::new, BlockBehaviour.Properties.of()
+                    .mapColor(g.color()).strength(4.0f, 8.0f).sound(SoundType.METAL).requiresCorrectToolForDrops());
+            CORES.add(core);
+            TAB.add(ITEMS.registerSimpleBlockItem(core));
         }
     }
 
@@ -91,6 +96,8 @@ public final class UpgradeBlocks {
     public static void init(IEventBus modBus) {
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
+        modBus.addListener((net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent e) ->
+                ServicePorts.register(e, CORES.stream().map(core -> core.get()).toArray(Block[]::new)));
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey() != CreativeModeTabs.FUNCTIONAL_BLOCKS) return;
             for (DeferredItem<BlockItem> item : TAB) e.accept(item);

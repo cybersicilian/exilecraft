@@ -1,0 +1,343 @@
+{
+  "groups": {
+    "hand": [
+      "exile_core:ballast_breaker",
+      "exile_core:charge_retort",
+      "exile_core:cinder_bath",
+      "exile_core:descent_rig",
+      "exile_core:ember_chimney",
+      "exile_core:escapement_mill",
+      "exile_core:glazing_lehr",
+      "exile_core:gravel_riddle",
+      "exile_core:horizon_scope",
+      "exile_core:pearl_recovery",
+      "exile_core:prism_veil",
+      "exile_core:pulp_beater",
+      "exile_core:quartz_splitter",
+      "exile_core:relay_stripper",
+      "exile_core:soul_condenser",
+      "exile_core:soul_winnower",
+      "exile_core:starfire_temper",
+      "exile_core:storm_ground",
+      "exile_core:vacuum_freezer",
+      "exile_core:void_anchor"
+    ],
+    "heat": [
+      "exile_core:kiln",
+      "exile_core:bloomery",
+      "exile_core:kiln_hatch",
+      "exile_core:blast_furnace"
+    ],
+    "cutting": [
+      "exile_core:machine_shop",
+      "exile_core:lumber_factory",
+      "exile_core:latex_works"
+    ],
+    "work": [
+      "exile_core:field_gantry",
+      "exile_core:power_loom",
+      "exile_core:stoneworks_yard",
+      "exile_core:milking_parlour",
+      "exile_core:deep_bore"
+    ],
+    "salvage": [
+      "exile_core:fish_weir",
+      "exile_core:abattoir"
+    ],
+    "wet": [
+      "exile_core:gas_wash_plant",
+      "exile_core:dissolving_plant",
+      "exile_core:sintering_furnace",
+      "exile_core:reclaimer",
+      "exile_core:biogas_digester"
+    ],
+    "storage": [
+      "exile_core:storehouse",
+      "exile_core:grain_silo"
+    ],
+    "condensing": [
+      "exile_core:evaporation_tower",
+      "exile_core:daylight_breeder"
+    ],
+    "pace": [
+      "exile_core:windmill",
+      "exile_core:cloning_vat",
+      "exile_core:trip_hammer_forge"
+    ],
+    "beam": [
+      "exile_core:teleporter_pad"
+    ],
+    "instruments": [
+      "exile_core:factory_hall",
+      "exile_core:curing_chamber",
+      "exile_core:spring_house",
+      "exile_core:heartblood_circle",
+      "exile_core:greenhouse",
+      "exile_core:great_cauldron",
+      "exile_core:grand_assembly",
+      "exile_core:observatory",
+      "hbm:rbmk",
+      "exile_core:fusion_reactor",
+      "exile_frontier:rift_stabilizer",
+      "exile_core:factory_port"
+    ],
+    "oritech_work": [
+      "oritech:pulverizer_block",
+      "oritech:powered_furnace_block",
+      "oritech:centrifuge_block",
+      "oritech:foundry_block",
+      "oritech:cooler_block",
+      "oritech:assembler_block",
+      "oritech:fragment_forge_block",
+      "oritech:refinery_block"
+    ],
+    "oritech_ports": [
+      "oritech:refinery_module_block",
+      "oritech:atomic_forge_block",
+      "oritech:pump_block",
+      "oritech:laser_arm_block",
+      "oritech:laser_receiver",
+      "oritech:laser_mirror",
+      "oritech:deep_drill_block",
+      "oritech:reactor_controller",
+      "oritech:reactor_fuel_port",
+      "oritech:reactor_absorber_port",
+      "oritech:reactor_energy_port",
+      "oritech:reactor_redstone_port",
+      "oritech:accelerator_controller",
+      "oritech:accelerator_sensor",
+      "oritech:accelerator_motor",
+      "oritech:accelerator_ring",
+      "oritech:particle_collector_block",
+      "oritech:big_solar_panel_block",
+      "oritech:unstable_container",
+      "oritech:shrinker_block",
+      "oritech:power_pole_block",
+      "oritech:machine_core_1",
+      "oritech:machine_core_2",
+      "oritech:machine_core_3",
+      "oritech:machine_core_4",
+      "oritech:machine_core_5",
+      "oritech:machine_core_6",
+      "oritech:machine_core_7"
+    ],
+    "stations": [
+      "chipped:loom_table",
+      "exile_core:alchemy_bench",
+      "exile_core:arcana_bench",
+      "exile_core:chemists_bench",
+      "exile_core:engineering_bench",
+      "exile_core:grand_assembly_table",
+      "exile_core:heartblood_altar",
+      "exile_core:prep_table",
+      "exile_core:sewing_table",
+      "exile_core:workbench",
+      "tconstruct:tinkers_anvil"
+    ],
+    "mechanical": [
+      "tfmg:coke_oven",
+      "satiscraftory:miner_mk1",
+      "satiscraftory:biomass_burner"
+    ],
+    "furnaces": [
+      "immersiveengineering:blast_furnace",
+      "immersiveengineering:advanced_blast_furnace",
+      "immersiveengineering:coke_oven",
+      "tconstruct:smeltery_controller",
+      "tconstruct:foundry_controller"
+    ],
+    "industrial": [
+      "immersiveengineering:excavator",
+      "immersiveengineering:sample_drill",
+      "immersiveengineering:bucket_wheel",
+      "tconstruct:seared_drain",
+      "tconstruct:scorched_drain",
+      "tconstruct:seared_heater",
+      "create:fluid_tank",
+      "create:item_vault",
+      "create:steam_engine",
+      "create:mechanical_crafter",
+      "create:mechanical_mixer",
+      "create:mechanical_press",
+      "create:basin",
+      "create:windmill_bearing",
+      "create:water_wheel",
+      "create:large_water_wheel",
+      "create:mechanical_pump",
+      "create:mechanical_arm",
+      "create:mechanical_drill",
+      "create:mechanical_saw",
+      "create:deployer",
+      "create:mechanical_bearing",
+      "create:gantry_carriage",
+      "create:crushing_wheel_controller",
+      "create:mechanical_harvester",
+      "create:elevator_pulley",
+      "createaddition:modular_accumulator",
+      "createdieselgenerators:large_diesel_engine",
+      "satiscraftory:power_tower"
+    ],
+    "mobile": [
+      "gnkinetics:ring_gear",
+      "gnkinetics:planetary_gear",
+      "createpropulsion:thruster",
+      "createpropulsion:liquid_vector_thruster",
+      "createpropulsion:ion_thruster",
+      "createpropulsion:vector_thruster",
+      "createpropulsion:solid_fuel_thruster",
+      "createbigcannons:cannon_mount",
+      "createbigcannons:cannon_loader",
+      "createbigcannons:cannon_drill"
+    ],
+    "storage_network": [
+      "ae2:controller",
+      "ae2:quantum_ring",
+      "ae2:quantum_link",
+      "ae2:crafting_unit",
+      "ae2:crafting_accelerator",
+      "ae2:spatial_pylon",
+      "ae2:molecular_assembler",
+      "ae2:pattern_provider",
+      "ae2:interface",
+      "ae2:drive",
+      "ae2:spatial_io_port",
+      "extendedae:assembler_matrix_frame",
+      "extendedae:assembler_matrix_crafter",
+      "extendedae:assembler_matrix_wall",
+      "extendedae:assembler_matrix_pattern",
+      "cyberspace:virtual_machine_core",
+      "cyberspace:virtual_machine"
+    ],
+    "stellar": [
+      "celestech:structure_loader",
+      "celestech:plasma_arc_furnace",
+      "celestech:magnetic_rolling_mill",
+      "celestech:pem_electrolyzer",
+      "celestech:gas_centrifuge",
+      "celestech:cryogenizer",
+      "celestech:implant_table",
+      "celestech:rocket_shipyard",
+      "celestech:launch_platform",
+      "celestech:tracking_antenna",
+      "celestech:star_radar",
+      "celestech:implant_table_2",
+      "celestech:implant_table_3",
+      "celestech:implant_table_4",
+      "celestech:implant_table_5",
+      "celestech:surgery_chair",
+      "celestech:matter_compactor",
+      "celestech:matter_injector",
+      "celestech:nebula_condenser",
+      "celestech:neutron_stabilizer",
+      "celestech:penrose_engine",
+      "celestech:resonant_pulverizer",
+      "celestech:stellar_fabricator",
+      "celestech:supernova_chamber",
+      "celestech:drone_hangar",
+      "celestech:giant_crucible",
+      "celestech:dwarf_reactor",
+      "celestech:gravitational_collapser",
+      "celestech:dark_matter_collector"
+    ],
+    "energy": [
+      "hbm:rbmk_cooling_tower",
+      "hbm:rbmk_console",
+      "hbm:rbmk_boiler",
+      "hbm:rbmk_control",
+      "hbm:rbmk_fuel",
+      "hbm:purex",
+      "hbm:silex",
+      "hbm:icf",
+      "hbm:rtg",
+      "hbm:pile_channel"
+    ],
+    "magic": [
+      "complicated_bees:mellarium_controller",
+      "iceandfire:dragonforge_fire_core",
+      "iceandfire:dragonforge_ice_core",
+      "iceandfire:dragonforge_lightning_core",
+      "botania:runic_altar",
+      "botania:mana_pool",
+      "botania:terrestrial_agglomeration_plate",
+      "botania:elven_gateway_core",
+      "botania:gaia_pylon",
+      "draconicevolution:crafting_core",
+      "draconicevolution:energy_core",
+      "draconicevolution:reactor_core",
+      "draconicevolution:reactor_injector"
+    ]
+  },
+  "assemblies": {
+    "air_handler": {
+      "cap": "create:encased_fan",
+      "kind": "speed",
+      "value": 0.2,
+      "groups": [
+        "hand",
+        "heat",
+        "cutting",
+        "work",
+        "wet",
+        "pace",
+        "salvage",
+        "mechanical",
+        "furnaces",
+        "oritech_work",
+        "stations"
+      ]
+    },
+    "auxiliary_chamber": {
+      "cap": "create:brass_casing",
+      "kind": "processing",
+      "value": 1,
+      "groups": [
+        "cutting",
+        "work",
+        "wet"
+      ]
+    },
+    "heat_exchanger": {
+      "cap": "minecraft:copper_grate",
+      "kind": "efficiency",
+      "value": 0.15,
+      "groups": [
+        "heat",
+        "cutting",
+        "beam",
+        "oritech_work"
+      ]
+    },
+    "recovery_assembly": {
+      "cap": "create:millstone",
+      "kind": "yield",
+      "value": 0.1,
+      "groups": [
+        "salvage"
+      ]
+    },
+    "condenser": {
+      "cap": "create:fluid_tank",
+      "kind": "speed",
+      "value": 0.2,
+      "groups": [
+        "condensing",
+        "wet",
+        "oritech_work"
+      ]
+    },
+    "pressure_vessel": {
+      "cap": "create:item_vault",
+      "kind": "capacity",
+      "value": 0.25,
+      "groups": [
+        "storage",
+        "cutting",
+        "wet",
+        "condensing"
+      ]
+    }
+  },
+  "bridges": [
+    "create:chute"
+  ]
+}

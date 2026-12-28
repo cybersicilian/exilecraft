@@ -1,0 +1,66 @@
+package com.cybersicilian.exile_core.multiblock.service;
+
+import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeSearch;
+import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeStats;
+import com.google.gson.JsonParser;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.BlockPos;
+
+/** Runs with only the game's classpath, without a world. Pass the service data file. */
+public final class ServiceBookTest {
+    private static ResourceLocation id(String s) { return ResourceLocation.parse(s); }
+    private static void check(boolean ok, String what) { if (!ok) throw new AssertionError(what); }
+
+    public static void main(String[] args) throws Exception {
+        var core = BlockPos.ZERO;
+        var sources = ServiceTransfer.SOURCE_FACES.stream().map(face -> core.relative(face.getOpposite(), 2)).toList();
+        check(sources.equals(List.of(core.north(2), core.west(2))), "north and west feed south and east");
+        var file = JsonParser.parseString(Files.readString(Path.of(args[0])));
+        var table = ServiceBook.parse(Map.of(id("test:main"), file));
+        check(table.bridges().contains(id("create:chute")), "chute bridge");
+        check(table.caps().size() == 6, "six shared caps");
+        var host = id("exile_core:machine_shop");
+        var bay = id("create:brass_casing");
+        var fan = id("create:encased_fan");
+        var processor = id("oritech:centrifuge_block");
+        check(table.match(host, bay) != null && table.match(processor, bay) == null, "no shadow Oritech chambers");
+        check(table.match(id("exile_core:heartblood_circle"), fan) == null, "ritual has no generic bonus");
+        check(table.match(processor, fan) != null, "fan fits Oritech");
+        check(table.match(id("exile_core:gravel_riddle"), fan) != null, "fan fits hand machine");
+        check(table.match(id("oritech:refinery_block"), id("create:fluid_tank")) != null, "refinery condenser");
+        var speed = table.match(host, fan).upgrade();
+        var jobs = table.match(host, bay).upgrade();
+        var center = new UpgradeSearch.Pos(0,0,0);
+        var a = new UpgradeSearch.Pos(1,0,0);
+        var b = new UpgradeSearch.Pos(-1,0,0);
+        var both = Map.of(a,speed,b,jobs);
+        var found = UpgradeSearch.search(Set.of(center), 2, 1, 0, both::get);
+        check(found.stats().jobs() == 2 && found.stats().ticks(120) == 100, "two effects, one budget");
+        check(UpgradeSearch.search(Set.of(center), 1, 1, 0, both::get).found().size() == 1, "slot limit");
+        check(UpgradeSearch.search(Set.of(center), 2, 1, 0, p -> null).stats().equals(UpgradeStats.NONE), "no leftover effects");
+        for (var m : table.caps().values()) {
+            check(m.hosts().size() >= 2, "reused " + m.name());
+            var stats = UpgradeStats.of(List.of(m.upgrade().effect()));
+            check(stats.workTime() < 1 || stats.fuel() < 1 || stats.capacity() > 1 || stats.jobs() > 1 || stats.yield() > 0,
+                    "a real effect " + m.name());
+        }
+        for (String bad : List.of("0", "2", "-1")) {
+            var broken = file.deepCopy();
+            broken.getAsJsonObject().getAsJsonObject("assemblies").getAsJsonObject("air_handler").addProperty("value", Integer.parseInt(bad));
+            try {
+                ServiceBook.parse(Map.of(id("test:broken"), broken));
+                throw new AssertionError("Invalid value accepted " + bad);
+            } catch (IllegalArgumentException expected) {}
+        }
+        try {
+            ServiceBook.parse(Map.of(id("test:a"), file, id("test:b"), file));
+            throw new AssertionError("Ambiguous caps accepted");
+        } catch (IllegalArgumentException expected) {}
+        System.out.println("OK: " + table.hosts().size() + " hosts, " + table.caps().size() + " assemblies, shared/per-host effects, budgets, invalid data");
+    }
+}

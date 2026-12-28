@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.mixin.compat.oritech;
 
 import com.cybersicilian.exile.rules.factory.MachineBoost;
+import com.cybersicilian.exile_core.multiblock.service.ServiceLink;
 import com.cybersicilian.exile_core.boost.MachineBoosts;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import org.spongepowered.asm.mixin.Mixin;
@@ -23,12 +24,16 @@ abstract class OritechRateMixin {
     @Inject(method = "getSpeedMultiplier()F", at = @At("RETURN"), cancellable = true, require = 0)
     private void exile$boostSpeed(CallbackInfoReturnable<Float> cir) {
         var u = com.cybersicilian.exile_core.multiblock.upgrade.MachineUpgrades.stats((BlockEntity) (Object) this);
-        if (u.count() > 0) cir.setReturnValue((float) (cir.getReturnValueF() * u.workTime()));
+        var service = ServiceLink.external((BlockEntity) (Object) this);
+        if (u.count() > 0 || service.count() > 0)
+            cir.setReturnValue((float) (cir.getReturnValueF() * u.workTime() * service.workTime()));
     }
 
     @Inject(method = "getEfficiencyMultiplier()F", at = @At("RETURN"), cancellable = true, require = 0)
     private void exile$boostPower(CallbackInfoReturnable<Float> cir) {
         var u = com.cybersicilian.exile_core.multiblock.upgrade.MachineUpgrades.stats((BlockEntity) (Object) this);
-        if (u.count() > 0) cir.setReturnValue((float) (cir.getReturnValueF() * u.fuel()));
+        var service = ServiceLink.external((BlockEntity) (Object) this);
+        if (u.count() > 0 || service.count() > 0)
+            cir.setReturnValue((float) (cir.getReturnValueF() * u.fuel() * service.fuel()));
     }
 }
