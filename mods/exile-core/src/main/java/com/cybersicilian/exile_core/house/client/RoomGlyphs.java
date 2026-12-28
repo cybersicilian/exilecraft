@@ -39,6 +39,7 @@ final class RoomGlyphs {
             Map.entry("laboratory", "glass_bottle"), Map.entry("weaving_room", "white_wool"), Map.entry("greenhouse", "wheat"),
             Map.entry("clean_room", "iron_trapdoor"), Map.entry("apiary", "honeycomb"), Map.entry("cold_store", "packed_ice"),
             Map.entry("dining_room", "bowl"), Map.entry("library", "bookshelf"), Map.entry("bathroom", "water_bucket"),
+            Map.entry("sauna", "campfire"),
             Map.entry("stable", "saddle"), Map.entry("mine", "iron_pickaxe"),
             // The long list (2026-12-10, Exile Commons' room_types.json).
             Map.entry("bunkroom", "white_bed"), Map.entry("parlour", "red_carpet"), Map.entry("dressing_room", "leather_chestplate"),

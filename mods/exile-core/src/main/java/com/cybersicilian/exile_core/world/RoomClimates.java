@@ -168,7 +168,7 @@ public final class RoomClimates {
             if (glass && level.canSeeSky(at.above())) skyGlass++;
         }
 
-        private static boolean heats(BlockState s) {
+        static boolean heats(BlockState s) {
             return s.is(HEAT) && (!s.hasProperty(BlockStateProperties.LIT) || s.getValue(BlockStateProperties.LIT));
         }
 

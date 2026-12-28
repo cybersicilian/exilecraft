@@ -3710,6 +3710,46 @@
       "level": 1
     },
     {
+      "id": "exile_core:cured_door",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:cured_fence",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:cured_fence_gate",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:cured_log",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:cured_planks",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:cured_slab",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:cured_stairs",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:cured_trapdoor",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:curing_chamber",
       "act": 2,
       "change": "keep"

@@ -2,7 +2,7 @@
 
 Ian, 2026-12-10: "We need a long list of rooms to flesh out room options." Towns are freeform; the rules name each
 room from what stands in it ([houses.md](houses.md)). This is the list: 32 rooms the rules already weighed in code and
-57 more written as data in `mods/exile-commons/src/main/resources/data/exile_commons/exile/room_types.json`, read by
+60 more written as data in `mods/exile-commons/src/main/resources/data/exile_commons/exile/room_types.json`, read by
 `room/RoomCatalog` and scored by `RoomTypeRules` beside the rest.
 
 ## Drying rooms
@@ -55,6 +55,40 @@ Fixtures with no block entity of their own (arrow racks, note blocks, Exile Core
 mills, moulds and baskets, Legends' notice board, toll post and disco ball) were added to `#exile_core:work_blocks`, so
 the room scan sees them.
 
+## Curing timber
+
+Hang an untreated log, wood block, plank, stair or slab on a drying rack **inside a closed room
+below 30% humidity**. A roof alone is not enough. A dry pan with salt helps. Check the rack
+while sneaking. Opening the room, waterlogging the rack or losing the dry band pauses the cure.
+
+| Hang one | Base time | Take one |
+| --- | --- | --- |
+| Log or wood | 10 minutes | Cured log |
+| Planks | 5 minutes | Cured planks |
+| Wooden stairs | 5 minutes | Cured stairs |
+| Wooden slab | 2½ minutes | Cured slab |
+
+The rack's usual heat and airflow modifiers still apply. Saw a cured log for cured planks.
+Shape the planks into stairs, slabs, fences, gates, doors or trapdoors. Curing produces a common
+dark wood across species. The material stays resistant after mining and rebuilding. Soap strips
+surface finishes only. An already rotten board needs a seal or replacement.
+
+## Saunas
+
+Build a closed room. Face a wooden stair into it as a bench, then put a salt pan directly over
+a campfire. Light the fire. A magma block also works. The room panel shows **Sauna** and the
+current treatment. Keep the room hot (26 °C or more). A second stove can help in cold climates.
+
+| Treatment | How to get it | What happens |
+| --- | --- | --- |
+| Heat | Hot stove, no steam | Stay for 30 seconds to wash off grime. |
+| Steam | Water in a heated pan and room humidity above 65% | Stay for 15 seconds to wash off grime and soiling. |
+
+Both treatments thaw a chilled player. Stay in the same room and mode for the full time.
+Water evaporates. Refill the pan for another steam bath, or let it dry to expose the salt again.
+Steam also ages untreated wood, so cure the benches or seal them before filling the pan.
+A town sauna counts as a bathroom and gives the town one community point.
+
 ## Damp cellars
 
 Put water or filled cauldrons in a closed cellar and check the room panel for **Damp** (above 65%).
@@ -66,8 +100,17 @@ all count. The next layer behind them stays dry.
 | --- | --- | --- |
 | Dirt, coarse dirt or rooted dirt | Mud | 3–5 |
 | Gravel | Clay | 5–8 |
-| Untreated logs, wood, planks, stairs or slabs | Matching shape in rotten wood | 20–40 |
+| Untreated logs, wood, planks, stairs, slabs, fences, wooden gates or trapdoors | Matching shape in rotten wood | 20–40 |
 | Rotten timber | Crumbles away | 10–20 more |
+| Hay or straw bale | Organic compost | 8–16 |
+| Masonry with a mossy form | Matching mossy masonry | 12–24 |
+| Bare copper | Next oxidation stage | 15–30 per stage |
+| Rustable iron | Next rust stage | 20–40 per stage |
+| Thatch | Weathered, then aged thatch | 15–30 per stage |
+
+Wax copper or iron before placing it in the steam. Dormant or missing mod variants are skipped.
+The room leaves block entities, waterlogged pieces and two-block doors alone. Normal outdoor
+weathering still applies.
 
 Use honeycomb on one block or use a bucket of pressed plant oil on a face to coat up to nine
 timbers in a 3×3 square. You get the bucket back. A clear coat protects wood even after repainting.
@@ -139,6 +182,7 @@ the sign point itself, a block or more up, and floated.
 
 | Room | Act | Counts as | Needs (all of) | Ruled out by | Opens for townsfolk |
 | --- | --- | --- | --- | --- | --- |
+| Sauna | 0 | Bathroom | a seat, a salt pan over a heat source | | **Take A Sauna** (Town) gives one community point |
 | Armoury | 3 | Guardhouse | a munitions rack or ammo crate | bed | **Arm The Watch** (Watch, Gunsmith): the watch carries guns |
 | Barracks | 1 | Guardhouse | three beds; a weapon rack, armour stand or munitions rack | basin, flask shelf, iron bars | **Muster** (Watch): more guards stand the watch |
 | Schoolhouse | 2 |  | three desks | bed, bar, a scribe's table | **Teach Letters** (Scribe): new hands arrive able to take a skilled trade |

@@ -47,6 +47,7 @@ public final class LumberRegistry {
             () -> BlockEntityType.Builder.of(CrankSawmillBlockEntity::new, CRANK_SAWMILL.get()).build(null));
 
     public static void init(IEventBus modBus) {
+        CuredWood.init(modBus);
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
         BLOCK_ENTITIES.register(modBus);

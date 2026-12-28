@@ -6,7 +6,7 @@
       "name": "Immersive Weathering: Renewed",
       "subsystems": {
         "aging": {"name": "Moss, cracks and rust on every block family", "pillar": "build", "act": 0,
-          "role": "Buildings age where they stand: stone beside moss or water grows moss, bricks beside heat crack, iron beside water rusts, in vanilla's blocks and in every modded block that has a mossy, cracked or rusty twin.",
+          "role": "Damp rooms grow moss on masonry, rust iron and age thatch. Outdoors, water and moss drive weathering. Heat cracks bricks. Each change uses an existing matching block.",
           "leaf": "A look: blocks age in place and nothing is crafted from the aged forms (they mine as themselves).",
           "gap": "issue draft: copy block properties in target_self growths (slabs, stairs, walls, pillars); and #510 for rain-driven rust",
           "takes": [

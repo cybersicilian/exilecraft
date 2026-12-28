@@ -60,8 +60,9 @@ Copper decor is the weathering family's ageing verb for copper, as moss and crac
 Every piece below runs on vanilla's `WeatheringCopper`, so the four acts work the same on all of them (checked in the
 jars, 2026-12-09):
 
-- **Age.** A placed piece turns exposed, weathered, oxidized on random ticks (vanilla's rate; nothing in the pack
-  changes it). Woven rust and moss are separate.
+- **Age.** Vanilla random ticks still age a placed piece. A [damp room](../../rooms.md#damp-cellars) also advances
+  unwaxed copper one stage per 15–30 damp minutes. Room exposure reads IW’s own moss and rust maps and the
+  generated moss, rust and thatch pairs under `block_growths/weave`. It ignores cracking and preserves shape.
 - **Wax.** Honeycomb or IW's tallow (`#immersive_weathering:wax`; IW's waxing falls back to vanilla's waxables) holds a
   piece at its stage.
 - **Scrape.** An axe takes one stage or the wax off. Tinkers' `stripping` modifier carries `axe_scrape` and

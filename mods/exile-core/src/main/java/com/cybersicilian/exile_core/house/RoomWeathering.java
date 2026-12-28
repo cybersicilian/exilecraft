@@ -9,6 +9,9 @@ import com.cybersicilian.exile_core.data.ExileAttachments;
 import com.cybersicilian.exile_core.paint.Paint;
 import com.cybersicilian.exile_core.paint.Paints;
 import java.util.Set;
+import java.util.function.BiFunction;
+import net.minecraft.world.level.block.WeatheringCopper;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -28,6 +31,26 @@ public final class RoomWeathering {
     private static final TagKey<Block> ROTTEN = tag("rotten");
     private static final TagKey<Block> BED = tag("mushroom_beds");
     private static final int MAX_CHANGES = 8;
+    private static final TagKey<Block> BALES = tag("compostable_bales");
+    private static final TagKey<Block> GATES = tag("timber_gates");
+    private static final ResourceLocation COMPOST = ResourceLocation.parse("farmersdelight:organic_compost");
+    private static BiFunction<Material, Block, Block> ageing =
+            (material, block) -> material == Material.MASONRY ? vanillaMoss(block) : null;
+
+    /** Optional integrations supply their own shape-preserving families, including new stages. */
+    public static void installWeathering(BiFunction<Material, Block, Block> stages) { ageing = stages; }
+
+    private static Block vanillaMoss(Block b) {
+        if (b == Blocks.COBBLESTONE) return Blocks.MOSSY_COBBLESTONE;
+        if (b == Blocks.COBBLESTONE_STAIRS) return Blocks.MOSSY_COBBLESTONE_STAIRS;
+        if (b == Blocks.COBBLESTONE_SLAB) return Blocks.MOSSY_COBBLESTONE_SLAB;
+        if (b == Blocks.COBBLESTONE_WALL) return Blocks.MOSSY_COBBLESTONE_WALL;
+        if (b == Blocks.STONE_BRICKS) return Blocks.MOSSY_STONE_BRICKS;
+        if (b == Blocks.STONE_BRICK_STAIRS) return Blocks.MOSSY_STONE_BRICK_STAIRS;
+        if (b == Blocks.STONE_BRICK_SLAB) return Blocks.MOSSY_STONE_BRICK_SLAB;
+        if (b == Blocks.STONE_BRICK_WALL) return Blocks.MOSSY_STONE_BRICK_WALL;
+        return null;
+    }
 
     private RoomWeathering() {}
 
@@ -37,13 +60,15 @@ public final class RoomWeathering {
 
     static boolean timber(BlockState s) {
         return !s.hasBlockEntity() && !s.is(RESISTANT) && (s.is(ROTTEN) || s.is(BlockTags.LOGS_THAT_BURN)
+                || s.is(BlockTags.WOODEN_FENCES) || s.is(GATES) || s.is(BlockTags.WOODEN_TRAPDOORS)
                 || s.is(BlockTags.PLANKS) || s.is(BlockTags.WOODEN_STAIRS) || s.is(BlockTags.WOODEN_SLABS));
     }
 
     /** The pack's existing rotten family. In a Core-only world without Spawn, leave sound timber intact. */
     static Block rotten(BlockState s) {
         String shape = s.is(BlockTags.WOODEN_STAIRS) ? "stairs" : s.is(BlockTags.WOODEN_SLABS) ? "slab"
-                : s.is(BlockTags.PLANKS) ? "planks"
+                : s.is(BlockTags.WOODEN_FENCES) ? "fence" : s.is(GATES) ? "fence_gate"
+                : s.is(BlockTags.WOODEN_TRAPDOORS) ? "trapdoor" : s.is(BlockTags.PLANKS) ? "planks"
                 : BuiltInRegistries.BLOCK.getKey(s.getBlock()).getPath().endsWith("_wood") ? "wood" : "log";
         return BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath("spawn", "rotten_" + shape));
     }
@@ -64,12 +89,34 @@ public final class RoomWeathering {
 
     static boolean weather(ServerLevel level, BlockPos at, long now) {
         BlockState s = level.getBlockState(at);
-        if (s.hasBlockEntity() || !s.getFluidState().isEmpty()) return false;
+        if (s.isAir() || s.hasBlockEntity() || !s.getFluidState().isEmpty() || s.hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF)
+                || s.is(RESISTANT)) return false;
         Material material;
-        if (s.is(Blocks.DIRT) || s.is(Blocks.COARSE_DIRT) || s.is(Blocks.ROOTED_DIRT)) material = Material.DIRT;
-        else if (s.is(Blocks.GRAVEL)) material = Material.GRAVEL;
-        else if (timber(s) && !Paint.sealed(Paints.get(level, at))) material = s.is(ROTTEN) ? Material.ROT : Material.TIMBER;
-        else return false;
+        Block target;
+        if (s.is(Blocks.DIRT) || s.is(Blocks.COARSE_DIRT) || s.is(Blocks.ROOTED_DIRT)) {
+            material = Material.DIRT;
+            target = Blocks.MUD;
+        } else if (s.is(Blocks.GRAVEL)) {
+            material = Material.GRAVEL;
+            target = Blocks.CLAY;
+        } else if (timber(s)) {
+            if (Paint.sealed(Paints.get(level, at))) return false;
+            material = s.is(ROTTEN) ? Material.ROT : Material.TIMBER;
+            target = material == Material.ROT ? Blocks.AIR : rotten(s);
+        } else if (s.is(BALES)) {
+            material = Material.STRAW;
+            target = BuiltInRegistries.BLOCK.get(COMPOST);
+        } else if (s.getBlock() instanceof WeatheringCopper copper) {
+            material = Material.COPPER;
+            target = copper.getNext(s).map(BlockState::getBlock).orElse(null);
+        } else if ((target = ageing.apply(Material.MASONRY, s.getBlock())) != null) {
+            material = Material.MASONRY;
+        } else if ((target = ageing.apply(Material.IRON, s.getBlock())) != null) {
+            material = Material.IRON;
+        } else if ((target = ageing.apply(Material.THATCH, s.getBlock())) != null) {
+            material = Material.THATCH;
+        } else return false;
+        if (target == null || target == s.getBlock() || target == Blocks.AIR && material != Material.ROT) return false;
 
         LevelChunk chunk = level.getChunkAt(at);
         var ages = chunk.getData(ExileAttachments.DAMP_EXPOSURE.get());
@@ -80,14 +127,9 @@ public final class RoomWeathering {
         ages.put(key, next);
         chunk.setUnsaved(true);
         if (DampExposure.minutes(next) < material.minutes(key)) return false;
-        Block target = switch (material) {
-            case DIRT -> Blocks.MUD;
-            case GRAVEL -> Blocks.CLAY;
-            case TIMBER -> rotten(s);
-            case ROT -> Blocks.AIR;
-        };
-        if (material == Material.TIMBER && target == Blocks.AIR) return false;
-        return level.setBlockAndUpdate(at, target.withPropertiesOf(s));
+        BlockState result = target.withPropertiesOf(s);
+        if (result.hasBlockEntity() || !result.canSurvive(level, at)) return false;
+        return level.setBlockAndUpdate(at, result);
     }
 
     /** Reservoir-sample one legal neighbour per room. A harvest leaves the original red or brown cap as seed. */

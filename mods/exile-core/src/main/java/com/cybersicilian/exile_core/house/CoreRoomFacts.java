@@ -87,6 +87,20 @@ final class CoreRoomFacts {
         String degrees = String.format(Locale.ROOT, "%.0f", r.tempC());
         out.add(Fact.of(icon, degrees + "°", tr("climate", Component.translatable("exile_core.ledger.warmth." + w.name().toLowerCase(Locale.ROOT)),
                 Component.translatable("exile_core.ledger.wetness." + r.wetness().name().toLowerCase(Locale.ROOT)), degrees), Tone.PLAIN));
+        if ("sauna".equals(h.type())) {
+            var mode = Sauna.mode(s, r);
+            String iconId = switch (mode) {
+                case COLD -> "minecraft:flint_and_steel";
+                case HEAT -> "minecraft:campfire";
+                case STEAM -> "minecraft:water_bucket";
+            };
+            out.add(Fact.of(iconId, mode.seconds == 0 ? "" : mode.seconds + "s",
+                    tr("sauna." + mode.name().toLowerCase(Locale.ROOT)),
+                    mode.seconds == 0 ? Tone.LACK : Tone.GOOD));
+        }
+        if (r.wetness() == RoomClimate.Wetness.DRY && s.workBlocks().stream().anyMatch(id -> id.endsWith("drying_rack"))) {
+            out.add(Fact.of("exile_core:cured_planks", "", tr("curing"), Tone.GOOD));
+        }
         if (r.wetness() == RoomClimate.Wetness.DAMP) {
             out.add(Fact.of("minecraft:brown_mushroom", "", tr("damp_beds"), Tone.GOOD));
             out.add(Fact.of("minecraft:honeycomb", "", tr("damp_timber"), Tone.LACK));
