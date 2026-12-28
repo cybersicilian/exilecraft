@@ -1,0 +1,93 @@
+# Where the client uses memory outside the heap
+
+[Nightly .8 · #3709](https://github.com/cybersicilian/exilecraft/issues/3709) · 27 December 2026
+
+## What .7 used
+
+Two passive macOS footprint snapshots of one Compact client on an Apple M5 Max, client
+`5724fe596b2b`, 4 GiB heap, Distant Horizons parked. Values are dirty physical MiB.
+The connected sample was on a death screen. It cannot establish active gameplay costs.
+
+| macOS category | Title | Connected | Change |
+|---|---:|---:|---:|
+| Untagged, including JVM | 5,265.86 | 5,362.66 | +96.80 |
+| Graphics, including driver allocations | 1,187.23 | 1,701.16 | +513.93 |
+| Allocator tag used by LWJGL | 890.02 | 891.50 | +1.48 |
+| Malloc | 654.84 | 712.11 | +57.27 |
+| Other | 73.26 | 75.10 | +1.84 |
+| Total | 8,071.21 | 8,742.52 | +671.31 |
+
+Use `footprint -f bytes -p PID` on macOS outside timed play. Sum the dirty column for
+rows marked (graphics). Count Malloc rows separately. The [LWJGL control](compact-memory.md)
+grew CoreMedia Capture Data, which can also cover unrelated allocations. Graphics uses unified
+memory here. Check VRAM separately on a discrete GPU.
+
+The earlier two-join .7 JFR had a 4,096 MiB committed heap and about 1,058 MiB of metaspace
+including class space. Direct-buffer pool usage was only about 37 MiB at peak.
+Those measurements overlap OS categories. Subtracting *used* heap from footprint also counts
+unused heap pages that are still resident. Direct-buffer counters miss native images and the driver.
+
+The log lists 27 atlas creations. Summing width × height × 4 bytes at every logged mip level
+gives 935 MiB at RGBA8, including blocks (672), armor trims (85.25) and particles (64).
+These are raw graphics sizes. They cannot be added to the footprint or used to explain
+the entire 514 MiB increase on connection. The atlases were created before title.
+
+## Change in .8
+
+Both profiles keep the base image for model queries, JEI, transparency, footsteps and leaf color.
+For a bundled static block or item, release the smaller CPU images only after a successful
+synchronous first upload. Keep the GPU mip chain and the existing background generation.
+A second upload rebuilds the chain once with the active Minecraft generator and retains it.
+Queued uploads retain all images. No tick work, allocator purge, forced GC or heap flag change.
+
+Exclude custom constructors, resource overrides, animation metadata, non-RGBA images, other
+atlas paths and TRMT's custom mip generation. Recheck mods on upgrades. The .7 scan covered
+731 JARs including nested libraries. Particular and JEI read level zero, Fusion can supply a
+constructor, and Sodium's interpolation needs animated images. Direct access to higher
+levels by a future mod could break this assumption. Use `-Dexilecraft.keepSpriteMips=true`
+to disable release independently. `-Dexilecraft.fullAtlas=true` bypasses the sprite wrapper.
+
+## Offline evidence
+
+Run `~/.local/bin/agent-check -- bash tools/perf/check-client-memory.sh "$GAME" --atlas-only`
+from the checkout on this Mac with Java 21 and the [cached test inputs](memory-budget.md#repeating-the-8-checks).
+The .7 corpus includes 91,779 primary-namespace block and item PNGs without sidecars.
+All Standard base pixels matched. Checked rebuilt RGBA pixels, subsequent reuse, native close,
+queued upload, pack and constructor bypass and disabled modes. The test simulates completion
+at the upload boundary without GL. No stitching, renderer mixins or live selection are implied.
+
+| Retained native pixels in MiB | .7 | .8 before release | .8 after release | Sprites released |
+|---|---:|---:|---:|---:|
+| Compact, two extra levels | 222.11 | 135.65 | 103.36 | 91,765 |
+| Standard, four extra levels | 920.62 | 920.62 | 691.15 | 91,735 |
+
+Compact combines [earlier .8 base reductions](memory-budget.md) with 32.29 MiB from this change.
+The .7 Compact control used the installed loader. Standard uses the original full-size path
+as control. A file inventory includes unused sprites and omits generated ones.
+
+Separate Java 21 processes with two CPUs and a 1,000 MiB heap retained the full set,
+generated mips on one worker and sampled a pixel per level on the caller. Compare .8
+with release disabled and enabled. After simulating upload, allocate and fill another batch
+of the same mip sizes on the worker. Each footprint followed a test-only GC and 1.3 s wait.
+
+| Physical MiB, one run per case | Keep | Release | Difference |
+|---|---:|---:|---:|
+| Compact after upload | 319.19 | 316.85 | 2.34 |
+| Compact after second batch | 356.69 | 322.77 | 33.92 |
+| Standard after upload | 1,153.27 | 1,091.71 | 61.56 |
+| Standard after second batch | 1,401.86 | 1,148.81 | 253.05 |
+
+The allocator caches free pages. The second batch deliberately favors reuse, and footprint
+also includes JVM variation. Avoid projecting these numbers onto a live game. Deferring
+generation until upload moved 766 ms and 4,448 ms respectively into the simulated render
+stage, so that variant was dropped.
+
+## Live acceptance for #3709
+
+Check the combined client in both profiles, including shaders, JEI, leaf colors, animated
+textures, custom packs, F3+T and a second upload. Watch for closed-image or missing-mip errors.
+Compare matched title, connection and play snapshots with the same window size and options.
+Record first and repeat join, GC pauses, frame time percentiles, movement and memory after reload.
+The .7 reference had 21.212 s and 19.799 s entries and 0.443 s GC pauses in the first 45 s.
+The second visit stayed on a death screen. Establish focused movement in a safe session before
+claiming a frame-rate gain or support on an 8 GB device.

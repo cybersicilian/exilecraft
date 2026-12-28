@@ -20,21 +20,25 @@ public final class CompactSprites implements SpriteResourceLoader {
     private final SpriteContentsConstructor fallback;
     private final SpriteContentsConstructor ichor;
     private final boolean particles;
+    private final SpriteContentsConstructor fullSize;
 
     private CompactSprites(SpriteResourceLoader source, SpriteBudget budget, SpriteBudget overrideBudget, boolean particles) {
         this.particles = particles;
+        fullSize = particles || Boolean.getBoolean("exilecraft.keepSpriteMips") ? SpriteContents::new : StaticSprite::create;
         this.ichor = overrideBudget == null || Boolean.getBoolean("exilecraft.fullEffects") ? null
-                : (id, frame, image, meta) -> reduce(id, frame, image, meta, overrideBudget, true, true);
+                : (id, frame, image, meta) -> reduce(id, frame, image, meta, overrideBudget, true, true, SpriteContents::new);
         this.source = source;
-        this.bundled = (id, frame, image, meta) -> reduce(id, frame, image, meta, budget, overrideBudget == null, false);
+        this.bundled = budget == null ? fullSize
+                : (id, frame, image, meta) -> reduce(id, frame, image, meta, budget, overrideBudget == null, false, fullSize);
         this.fallback = overrideBudget == null ? null
-                : (id, frame, image, meta) -> reduce(id, frame, image, meta, overrideBudget, false, false);
+                : (id, frame, image, meta) -> reduce(id, frame, image, meta, overrideBudget, false, false, SpriteContents::new);
     }
 
     public static SpriteResourceLoader wrap(SpriteResourceLoader source, PerfProfiles profiles, boolean compact) {
         if (Boolean.getBoolean("exilecraft.fullAtlas")) return source;
         if (compact) return new CompactSprites(source, profiles.compactBundled(), profiles.spriteBudget(), false);
-        return profiles.standardBundled() == null ? source : new CompactSprites(source, profiles.standardBundled(), null, false);
+        if (profiles.standardBundled() == null && Boolean.getBoolean("exilecraft.keepSpriteMips")) return source;
+        return new CompactSprites(source, profiles.standardBundled(), null, false);
     }
 
     public static SpriteResourceLoader particles(SpriteResourceLoader source, PerfProfiles profiles, boolean compact) {
@@ -61,14 +65,15 @@ public final class CompactSprites implements SpriteResourceLoader {
                 && (path.equals("block/ichor_still") || path.equals("block/ichor_flow")) && bundled(id, resource))
             return source.loadSprite(id, resource, ichor);
         if (fallback == null) {
-            // Standard only targets the two large object sheets audited in the .7 payload.
+            // Only an explicit Standard budget can resize the audited object sheets.
             boolean largeObjects = switch (id.getNamespace()) {
                 case "celestech" -> path.startsWith("block/");
                 case "superbwarfare" -> path.startsWith("item/");
                 default -> false;
             };
-            if (!largeObjects || !bundled(id, resource)) return source.loadSprite(id, resource);
-            return source.loadSprite(id, resource, bundled);
+            if (!(path.startsWith("block/") || path.startsWith("item/")) || !bundled(id, resource))
+                return source.loadSprite(id, resource);
+            return source.loadSprite(id, resource, largeObjects ? bundled : fullSize);
         }
         if (!path.startsWith("block/") && !path.startsWith("item/") && !path.startsWith("misc/panorama/")
                 && !extraAtlasCopy(id, resource)) return source.loadSprite(id, resource);
@@ -104,16 +109,17 @@ public final class CompactSprites implements SpriteResourceLoader {
     }
 
     private static SpriteContents reduce(ResourceLocation id, FrameSize frame, NativeImage image,
-            ResourceMetadata metadata, SpriteBudget budget, boolean strictCoverage, boolean strip) {
+            ResourceMetadata metadata, SpriteBudget budget, boolean strictCoverage, boolean strip,
+            SpriteContentsConstructor factory) {
         // The Sift 2.0.6 ships two 64-frame vertical strips. Power-of-two frame edges
         // keep every mip sample inside its frame. Reject unknown layouts and fixed-size metadata.
         int w = image.getWidth(), h = image.getHeight();
         int steps = budget.reductions(w, strip ? w : h, frame.width(), frame.height());
         if (steps == 0 || image.format() != NativeImage.Format.RGBA)
-            return new SpriteContents(id, frame, image, metadata);
+            return factory.create(id, frame, image, metadata);
         var animation = metadata.getSection(AnimationMetadataSection.SERIALIZER).orElse(null);
         if (strip ? animation == null || w != 256 || h != 16384 : animation != null)
-            return new SpriteContents(id, frame, image, metadata);
+            return factory.create(id, frame, image, metadata);
 
         NativeImage current = image;
         try {
@@ -137,7 +143,7 @@ public final class CompactSprites implements SpriteResourceLoader {
                     if (current != next) next.close();
                 }
             }
-            return new SpriteContents(id, frame, current, metadata);
+            return factory.create(id, frame, current, metadata);
         } catch (RuntimeException | Error failure) {
             current.close();
             throw failure;

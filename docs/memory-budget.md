@@ -39,7 +39,7 @@ with a synchronous executor, a resource manager backed by the installed JARs and
 because live component registration is unavailable. It checks the first mod ID per JAR. It does not
 simulate mod initialization, nested asset packs, concurrent load peaks or resource pack priority.
 
-Standard uses the original sprite loader by default, including for oversized CelesTech and
+Standard preserves the original base pixels by default, including for oversized CelesTech and
 Superb Warfare assets. The proposed 512 pixel cap reduced detail and was removed from the
 built-in profile. A custom profile can still explicitly set `bundled_sprites.standard`.
 Compact targets a 128 pixel
@@ -50,7 +50,8 @@ below stay intact. User packs keep
 their previous policy. `bundled_sprites` in `assets/exile_core/perf/profiles.json` is optional for
 existing overrides. `-Dexilecraft.fullAtlas=true` skips base rescaling in either mode. The PNG
 replay uses the NeoForge loader for each valid primary-namespace block or item PNG without a
-metadata sidecar. It omits animations, generated assets, mip chains, stitching and driver overhead.
+metadata sidecar. The base count excludes animations, generated assets, mip chains, stitching and driver overhead.
+[Native image retention](static-sprite-memory.md) covers mip chains separately for both profiles.
 
 ### Nightly .8 mod loading and effects
 
@@ -120,7 +121,8 @@ under [#3709](https://github.com/cybersicilian/exilecraft/issues/3709).
 
 ### Lossless texture sharing investigation
 
-The offline loader check requires the original loader object in Standard. It groups images by dimensions
+The offline loader check verifies every Standard base pixel and the original loader on rollback.
+It groups images by dimensions
 and a SHA-256 digest of every decoded RGBA channel, including transparent pixels, separately for each .8 profile.
 Of 91,779 eligible PNGs, repeated copies beyond the first accounted for 2,317 images (8.50 MiB)
 in Standard and 2,320 (2.34 MiB) in Compact. These are raw base pixels across files. Actual

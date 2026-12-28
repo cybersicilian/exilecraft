@@ -42,6 +42,7 @@ javac -proc:none --release 21 -sourcepath '' -cp "$cp" -d "$tmp/current" \
     "$core"/mixin/compat/{punchy/CompactTuningMixin,sereneseasons/client/SeasonColorHandlersMixin}.java \
     "$core"/mixin/perf/{CompactAtlasMixin,CompactGeometryMixin,CompactModelPathsMixin}.java \
     "$core"/mixin/compat/{CompatMixinPlugin,geckolib/CompactAnimationMixin,geckolib/StreamGeometryMixin}.java \
+    "$core"/client/perf/StaticSprite.java tools/perf/CheckSpriteMips.java \
     libs/exile-rules/src/main/java/com/cybersicilian/exile/rules/perf/*.java \
     tools/perf/{InstalledAssets,CheckEffects,CheckAnimationLoad}.java \
     tools/perf/{CheckGeometryBudget,CheckAtlasBudget,CheckSharedReload,CheckCompactAnimationKeys}.java
@@ -49,6 +50,10 @@ profiles="$PWD/$assets/profiles.json"
 cd "$tmp"
 jvm=(java -ea -Xmx1500m -XX:ActiveProcessorCount=2)
 "${jvm[@]}" -cp "current:$cp" CheckCompactAnimationKeys
+if [[ ${2:-} == --atlas-only ]]; then
+    "${jvm[@]}" -cp "current:$cp" com.cybersicilian.exile_core.client.perf.CheckAtlasBudget "$profiles" "$game"
+    exit 0
+fi
 "${jvm[@]}" -cp "current:$cp" com.cybersicilian.exile_core.client.perf.CheckEffects "$profiles" "$game"
 for mode in stream before candidate; do
     "${jvm[@]}" -cp "current:replay:$cp" CheckAnimationLoad "$game" "$mode"
