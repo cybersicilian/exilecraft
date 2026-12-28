@@ -13,6 +13,8 @@ import net.neoforged.fml.loading.LoadingModList;
  * either side.
  */
 public enum CompatPatch {
+    /** Size the per-move particle scratch space for sparse ship contacts on the client. */
+    SABLE_PARTICLE_CONTACTS("ParticleContactsMixin", null, Mods.SABLE),
     /** Sable's physics step skipped in a dimension with nothing to simulate: the idle tick lag of #203. */
     SABLE_IDLE_PHYSICS("SableIdlePhysicsMixin", null, Mods.SABLE),
     /**
@@ -471,6 +473,13 @@ public enum CompatPatch {
         if (name().startsWith("COMPACT_BENCHES") && !Boolean.getBoolean("exile.compactBenches")) return false;
         if (this == UNLOAD_AUDIT && !Boolean.getBoolean(CutAudit.PROPERTY)) return false;
         LoadingModList mods = LoadingModList.get();
+        if (this == SABLE_PARTICLE_CONTACTS) {
+            if (mods == null || !Boolean.parseBoolean(System.getProperty("exilecraft.optimize.particleContacts", "true")))
+                return false;
+            var file = mods.getModFileById(Mods.SABLE);
+            return file != null && file.getMods().stream().anyMatch(mod ->
+                    Mods.SABLE.equals(mod.getModId()) && "2.0.6".equals(mod.getVersion().toString()));
+        }
         return mods != null && requiredMods.stream().allMatch(id -> mods.getModFileById(id) != null);
     }
 

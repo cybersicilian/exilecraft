@@ -387,7 +387,39 @@ wrapper function comes from a per-event-class map, so every handler of one Zeta 
 `ZETA_SHARED_WRAPPERS` (`zeta.SharedWrappers`) puts one memo in front of each function: the handlers of one NeoForge
 event now share one wrapper (about 13 per GUI layer per frame and 4 per living tick before, 2.3% of client allocation).
 It shares only the 27 per-frame and per-tick wrapper classes checked in Zeta 1.1-41 to hold nothing but the final
-event; recheck that list on a Zeta update. Sable's particles (about 2.2%) are kept: the allocation is inside Sable's
+event; recheck that list on a Zeta update. That pass left Sable's particles (about 2.2%) alone. The allocation is inside Sable's
 own particle mixin (`ParticleMixin.sable$moveWithSubLevels`, a bounding box, a hash set and six vectors per particle
-move, plus `sable$checkSubLevelLightColor`). Patching it means a MixinSquared rewrite of Sable's sub-level collision,
-which was not done blind.
+move, plus `sable$checkSubLevelLightColor`). The later .8 pass changes only temporary storage.
+
+## Sable particle contacts
+
+Nightly .8 [#3709](https://github.com/cybersicilian/exilecraft/issues/3709) enables **Particle collisions**
+in Compact and Standard for Sable 2.0.6. Turn it off in the launcher or use
+`-Dexilecraft.optimize.particleContacts=false` before startup to compare. This controls temporary
+storage only. Particle count, ship collision math, tracking, inherited motion and light checks stay in place.
+
+Four allocation samples in the first 50 seconds of the .7 Compact visit pointed at the per-move
+FastUtil set, including campfire smoke and suspended particles. Exile Compat starts with the
+smallest table and restores the original capacity before adding a second distinct ship. This
+keeps collision order even when hash codes collide. Empty moves also reuse FastUtil’s empty
+iterator. Overlapping ships pay for the small initial table before the set grows.
+
+| Distinct ships | Stock tier 1 | .8 tier 1 | Stock with optimizing compiler | .8 with optimizing compiler |
+|---|---:|---:|---:|---:|
+| 0 | 616 | 456 | 272 | 112 |
+| 1 | 616 | 496 | 232 | 152 |
+| 2 | 616 | 648 | 232 | 304 |
+
+Figures are temporary bytes per move in a Java 21 replay, averaged over 50,000 moves per case
+after warmup. The second run uses `-Xbatch` to wait for compilation. A discarded version skipped
+five scratch vectors in empty moves. Its hooks interfered with JVM allocation elimination and
+raised the optimized single-contact case to 456 bytes. The .8 patch leaves those vectors alone.
+
+Run `tools/perf/check-particle-contacts.sh "/path/to/.minecraft"` with Java 21, cached ModDev
+dependencies and the matching Sable and Exile Compat jars. It transforms the actual handler,
+substitutes a synthetic scan and collision observer, and stops before the final tracking kick.
+The 291 cases per version cover duplicates, tracked and removed ships, hash collisions, growth,
+motion and collision order. The replay cannot predict retained RAM or FPS.
+
+Before release compare smoke on land, aboard one moving ship and between overlapping ships
+in both clients. Check motion and tracking on departure and compare frame times and allocation rates.
