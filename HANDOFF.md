@@ -346,17 +346,14 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-27 17:04 MST** · codex-mcp-client · `h-65910b` — Sacrificial Plinth #3712 · Nine tiered rituals, offhand sacrifices, storage-only chalices, portable Blood Vessels and animated Dusk UI. Post-.6 freeze, unbuilt.
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - **2026-12-27 17:03 MST** · codex-mcp-client · `h-40cc58` — 3803e13498 · Dry-room rack curing, saunas and wider material weathering (#3723). **Next:** Run rack and sauna GameTests and survival checks in the next requested pack build (#3723). **Issues:** opened #3723.
+- **2026-12-27 17:02 MST** · me · `h-3b7c71` — Guard Draconic crystal ticks in Ponder worlds (#3717). **Next:** Build and run the full client: open from guide and crystal, play all beats, close and repeat; test a real linked pair.
+- **2026-12-27 16:59 MST** · codex-mcp-client · `h-3e368a` — Act 6 journal Blueprint replaces paper plans with drafting, copy and direct drone construction (#3716). **Next:** Combined build owner #3722 to run PlanGameTest with MineTorio and check J, bench painting, copy bounds, rotation, rejoin, ownership and supplied roboport on a remote server (#3716).
 - **2026-12-27 16:57 MST** · codex-mcp-client · `h-dcad0a` — Pack version on startup, loading overlay and title screen (#3722). **Next:** Nightly .6 owner to rebuild exile-earlywindow and check the three labels in game.
-- **2026-12-27 16:55 MST** · codex-mcp-client · `h-a414a9` — Dry Leather #3719 reinforces Travelers’ gear and makes pack panels, saddles and accessories. **Next:** Run PartBuilderByHandGameTest and inspect armor and loom recipes at the next build. **Issues:** opened #3724.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-27 16:56 MST** · codex-mcp-client · `h-86acb4` — 19687e6bc · Update offload and offline Restore for Prism and Minecraft. **Next:** Nightly .6 owner h-b90e50 checks startup, menus, join and no mod update prompts in the combined build, then handles paired signing and release (#3722).
 - **2026-12-27 16:55 MST** · codex-mcp-client · `h-39123d` — Sprite checks at export and .6 publish (#3722). **Next:** Verify .6 final archive.
 - **2026-12-27 16:54 MST** · codex-mcp-client · `h-36367e` — Clarified #3709 whole-system target, recorded the private title-only result and a matched-workload validation protocol in docs/memory-budget.md. **Next:** Owner h-580711 continues candidate measurements; verify paired join, useful play and rejoin and actual 8 GB Windows system headroom before claiming support.
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-27 16:59 MST** · `h-3e368a` — #3716 Blueprint Workbench, J copy, drones. Unbuilt.
 - **2026-12-27 16:50 MST** · codex-mcp-client · `h-7d7e08` — Landed the rift, smith, coupling, last order and Delve checks at 9380797735, then updated progression at 8c06a6bf43. **Next:** Nightly .6 owner h-b90e50 has both pins on c-4b4446.
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-27 16:45 MST** · codex-mcp-client · `h-93cfc9` — Demon Altar #3712: four chalices, sacrifices, two deeper foundations, channeled Resonance rites, animation and UI. **Next:** #3722 combined build owner to include Heartblood on main, check GameTest with Frontier + Iron’s, multiplayer, rejoin and VFX.
-- **2026-12-27 16:43 MST** · `h-c978e5` — #3716 Empty-hand hologram orders.
-- **2026-12-27 16:42 MST** · codex-mcp-client · `h-3e47bd` — 41 stand-ins replaced, 497 heirloom layers shipped in local JARs (#3285). **Next:** Nightly .6 owner picks up main (#3722).
 <!-- /composite:deltas -->
 
 Earlier 27 December entries are in [the dated archive](docs/handoff/deltas-2026-12-27.md). Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
