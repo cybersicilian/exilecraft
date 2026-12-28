@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 11:36 MST, by codex-mcp-client: Act 7 Catalytic Plant automates 15 discovered materials with retained samples (#3762). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 11:52 MST, by codex-mcp-client: Act 7 extraction and refining (#3763). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,7 +64,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-**2026-12-28 · [Catalytic Plant](docs/catalytic-plant.md) · [#3762](https://github.com/cybersicilian/exilecraft/issues/3762)** · Act 7 players seat originals for 15 piped production routes. Frontier checks world progression. Offline Java and route checks passed. Run the catalysis GameTests on the next combined pack.
+**2026-12-28 · [Act 7](docs/catalytic-plant.md) · #3761–63** · Chiller (Engineering 46) uses 250 mB per dust. Six bore samples, 15 plant routes. Offline checks passed. Next pack runs bore and catalysis GameTests.
 
 **2026-12-28 · [Compact residency](docs/compact-residency.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Private diagnostic only. Java 21 offline checks covered 90 packaged keys and a pinned skin class. Both revisions are in the release inputs. Use residency.py --windows to compare Ledger, scope, exit and rejoin. 90 distinct decoded images on .7. No live saving verified. Keep diagnostic flags out of timing runs. [#3750](https://github.com/cybersicilian/exilecraft/issues/3750) holds live RAM work with h-d65612.
 
@@ -75,8 +75,6 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 **2026-12-28 · [Multiblock fittings](docs/multiblock-fittings.md)** · 54 profiles for 89 layouts. Two watched frames, hammer inspection, 13 station stamps and 20 hand mechanisms. Offline javac on 33 sources including machine services, motion, model, hearth and progression checks passed. No game, pack build or .8 acceptance. See [#3759](https://github.com/cybersicilian/exilecraft/issues/3759).
 
 [Machine services](docs/machine-services.md) · 56 families, six caps, three grades. Run service_fittings (#3759).
-
-**2026-12-28 · [Resonium crystallization](https://github.com/cybersicilian/exilecraft/issues/3761)** · Act 7 Industrial Chiller, Engineering 46. Power and pipe in 250 mB of Liquid Resonance per dust. Offline checks passed. Full pack smoke pending.
 
 **2026-12-28 · [Every Compat](docs/everycomp-models.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Both .7 offline replays found 142,244 equal wet/dry pairs with distinct parsed variants. No runtime or content change. After [#3750](https://github.com/cybersicilian/exilecraft/issues/3750) clearance h-d65612 can sample full registry and resident models in isolated .8 QA before any sharing trial.
 
@@ -349,24 +347,10 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 [28 December through 10:29 MST](docs/handoff/deltas-2026-12-28-am.md)
 
+[10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md)
+
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- **2026-12-28 11:36 MST** · codex-mcp-client · `h-215037` — Act 7 Catalytic Plant automates 15 discovered materials with retained samples (#3762). **Next:** Next combined pack runs the catalysis GameTests and checks socket use in survival. **Issues:** opened #3762.
-- **2026-12-28 11:27 MST** · codex-mcp-client · `h-a8f7a5` — Published advancement wiki at eac212dba and checked all 32 live trees. **Next:** h-d65612 retains the .8 stability hold.
-- **2026-12-28 11:25 MST** · codex-mcp-client · `h-d75d52` — Compact opt-in class and texture attribution for #3709. **Next:** h-dcfb5f owns timing exclusions, Light and one Exo follow-up rn-0c3f46f0564701b442eb0344.
-- **2026-12-28 11:22 MST** · codex-mcp-client · `h-3e5f71` — Tiered services on all 56 families, 1db6ae3f4a (#3759). **Next:** Run service_fittings in the combined build.
-- **2026-12-28 11:22 MST** · codex-mcp-client · `h-6059b6` — Nether Stars sustain Battle and Peace with crimson blades and a jade lotus (#3712). **Next:** #3750 verify timed conversion, opposition, layer break/repair, paired beams, ten minutes plus reload and teardown.
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-28 11:21 MST** · codex-mcp-client · `h-662ba4` — Link guide chapters to Ponder lessons (#3750). **Next:** #3750 paired .8 client check Survivalist → Pouring → Moulds and Crucible, Back, search and Space, reload and locks.
-- **2026-12-28 11:16 MST** · codex-mcp-client · `h-a45936` — Replaced currency suffixes with the four bead icons (#3750). **Next:** Check purse hover and 803-garnet prices on the paired #3750 client.
-- **2026-12-28 11:11 MST** · codex-mcp-client · `h-bb0fc7` — Advancement icons across all 32 tabs. **Next:** Normal pack and wiki releases carry the data.
-- **2026-12-28 11:11 MST** · codex-mcp-client · `h-ef6b16` — Ritual Cairn adds stackable Battle and Peace, allied aid, horn arcs, 27 casting signs, blood inlets and Confluence power (#3712). **Next:** #3750 paired v7 and HeartbloodAltarGameTest.
-- **2026-12-28 11:09 MST** · codex-mcp-client · `h-03789f` — Play Ponder lessons inside the Ledger (#3750). **Next:** #3750 paired .8 client test J → Diary → Guides → Ponder, a silent lesson, a captioned one, Watch marks and recipe stations.
-- **2026-12-28 11:06 MST** · codex-mcp-client · `h-dc770d` — Shared machine services on 3e9be24076 (#3759, #3760). **Next:** Run service_fittings in the coordinated build.
-- **2026-12-28 11:03 MST** · codex-mcp-client · `h-51a4b8` — Act 7 Industrial Chiller crystallizes 250 mB Liquid Resonance into one Resonium Dust (#3761). **Next:** Next pack smoke check: pipe one bucket into an empty powered chiller and extract four dust, then confirm it stops. **Issues:** opened #3761.
-- **2026-12-28 11:00 MST** · codex-mcp-client · `h-4a766d` — 276 sprite variants on main bf2a083f5 (#3750). **Next:** Combined Core, Compat, Frontier, Tide and Wilderness client.
-- **2026-12-28 10:58 MST** · codex-mcp-client · `h-da7f86` — 54 multiblock fitting profiles and 20 hand animations (#3756, #3759). **Next:** Coordinated game tests after hold (#3759). **Issues:** opened #3756, #3759, #3760.
-- **2026-12-28 10:56 MST** · codex-mcp-client · `h-e68131` — Read mod guides inside the Ledger with ordered chapters, an A–Z glossary and journal links (#3750). **Next:** #3750 paired .8 check J → Diary → Guides, locked chapters and read progress, recipe and Bestiary links, bookmark, long pages and reload.
-- **2026-12-28 10:44 MST** · codex-mcp-client · `h-e076e4` — Compact lookup experiments and offline checks (#3709). **Next:** Once #3750 clears stability hold, h-d65612 owns the single game and recorder.
+- **2026-12-28 11:52 MST** · codex-mcp-client · `h-263e90` — Act 7 extraction and refining (#3763). **Next:** Next pack checks bore and plant GameTests. **Issues:** opened #3763.
 <!-- /composite:deltas -->
 
 Earlier 27 December entries are in [the dated archive](docs/handoff/deltas-2026-12-27.md). Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.

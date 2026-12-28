@@ -10,12 +10,15 @@ import com.cybersicilian.exile_core.multiblock.form.FormRegistry;
 import com.cybersicilian.exile_core.multiblock.form.FormService;
 import com.cybersicilian.exile_core.multiblock.form.FormedMasterBlockEntity;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePlates;
+import com.cybersicilian.exile_core.power.beam.BeamRecipes;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -23,6 +26,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -75,6 +79,21 @@ public final class DeepBoreGameTest {
             }
             h.assertTrue(BeamCharge.fill(master, DeepBore.CHARGE_FE, DeepBore.CHARGE_FE) == DeepBore.CHARGE_FE, "the port holds two cuts of charge");
             h.assertTrue(BoreSpec.of(DeepBore.ID).lens(hematite).isPresent(), "a cut hematite is a lens");
+            var samples = new ItemStack(Items.NETHERITE_INGOT, 2);
+            var lens = BoreSpec.of(DeepBore.ID).lens(samples).orElseThrow();
+            h.assertTrue(lens.isSample(samples) && lens.spoil() == Items.ANCIENT_DEBRIS, "netherite finds debris");
+            DeepBore.INSTANCE.use(master, DeepBore.LENS, player, InteractionHand.MAIN_HAND, samples,
+                    BlockHitResult.miss(controller.getCenter(), Direction.UP, controller));
+            h.assertTrue(samples.getCount() == 2 && DeepBore.lens(master).isEmpty(), "no early sample installation");
+            h.assertTrue(BeamRecipes.result(level, new ItemStack(lens.spoil())).is(Items.NETHERITE_SCRAP),
+                    "the beam blasts debris into plant feed");
+            DeepBore.setLens(master, samples.split(1));
+            var drilled = DeepBore.cut(master, level, 80);
+            h.assertTrue(drilled.items() == 80 && count(DeepBore.items(master, level), Items.ANCIENT_DEBRIS) > 0,
+                    "the barrel receives debris");
+            h.assertTrue(DeepBore.lens(master).is(Items.NETHERITE_INGOT) && DeepBore.lens(master).getCount() == 1,
+                    "cutting retains the sample");
+            BeamCharge.fill(master, DeepBore.CUT_FE, DeepBore.CHARGE_FE);
             DeepBore.setLens(master, hematite.copy());
 
             DeepBore.Cut cut = DeepBore.cut(master, level, 40);

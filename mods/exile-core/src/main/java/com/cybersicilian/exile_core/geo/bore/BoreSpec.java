@@ -20,16 +20,22 @@ import net.minecraft.world.level.material.Fluids;
 
 /**
  * What the Deep Bore (#2347) brings up, from its definition's {@code properties.deep_bore} block: the rubble every cut
- * gives, the share of cuts a lens turns to its ore ({@link #oreShare}), and the lenses. A lens is a cut gem named by
+ * gives, the share of cuts a lens turns to its ore ({@link #oreShare}), and the lenses. A lens accepts a retained material sample or a cut gem named by
  * its Apotheosis gem id ({@link GemStacks#gem}) or an exact item id; it brings up either an ore (spoil) or a fluid.
  */
 record BoreSpec(List<Item> rubble, double oreShare, List<Lens> lenses) {
-    /** One lens: the gem (or item) that is it, and the ore or the fluid (with its mB a cut) it brings up. */
-    record Lens(String gem, Item spoil, Fluid fluid, int mb) {
+    /** A sample is an exact item, separate from the existing gem and legacy item matchers. */
+    record Lens(String gem, String sample, Item spoil, Fluid fluid, int mb) {
         boolean fluidLens() { return fluid != Fluids.EMPTY; }
 
+        boolean isSample(ItemStack stack) {
+            return !sample.isEmpty() && !stack.isEmpty()
+                    && sample.equals(BuiltInRegistries.ITEM.getKey(stack.getItem()).toString());
+        }
+
         boolean matches(ItemStack stack) {
-            if (stack.isEmpty()) return false;
+            if (isSample(stack)) return true;
+            if (gem.isEmpty() || stack.isEmpty()) return false;
             if (GemStacks.gem(stack).map(gem::equals).orElse(false)) return true;
             return gem.equals(BuiltInRegistries.ITEM.getKey(stack.getItem()).toString());
         }
@@ -49,12 +55,13 @@ record BoreSpec(List<Item> rubble, double oreShare, List<Lens> lenses) {
             if (!e.isJsonObject()) continue;
             JsonObject o = e.getAsJsonObject();
             String gem = GsonHelper.getAsString(o, "gem", "");
-            if (gem.isEmpty()) continue;
+            String sample = GsonHelper.getAsString(o, "sample", "");
+            if (gem.isEmpty() && sample.isEmpty()) continue;
             Item spoil = item(GsonHelper.getAsString(o, "spoil", ""));
             ResourceLocation fid = ResourceLocation.tryParse(GsonHelper.getAsString(o, "fluid", ""));
             Fluid fluid = fid == null || fid.getPath().isEmpty() ? Fluids.EMPTY : BuiltInRegistries.FLUID.get(fid);
             if (spoil == Items.AIR && fluid == Fluids.EMPTY) continue;
-            lenses.add(new Lens(gem, spoil, fluid, Math.max(1, GsonHelper.getAsInt(o, "mb", 250))));
+            lenses.add(new Lens(gem, sample, spoil, fluid, Math.max(1, GsonHelper.getAsInt(o, "mb", 250))));
         }
         return new BoreSpec(List.copyOf(rubble), Math.max(0, Math.min(1, GsonHelper.getAsDouble(j, "ore_share", 0.25))), List.copyOf(lenses));
     }

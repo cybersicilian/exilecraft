@@ -7,6 +7,7 @@ import com.cybersicilian.exile_core.compat.FormedBeams;
 import com.cybersicilian.exile_core.compat.ae2.BeamCharge;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
+import com.cybersicilian.exile_core.multiblock.MultiblockTable;
 import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
 import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
@@ -15,11 +16,13 @@ import com.cybersicilian.exile_core.multiblock.panel.MachinePanelSource;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanels;
 import com.cybersicilian.exile_core.multiblock.panel.MachineRecord;
 import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
+import com.cybersicilian.exile_core.progress.Acts;
 import java.util.List;
 import java.util.Optional;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -37,6 +40,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.items.IItemHandler;
@@ -49,8 +53,8 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
  * aimed at it fills the bore's beam charge ({@link FormedBeams}, {@link BeamCharge}); nothing else powers it.
  *
  * <ul>
- *   <li><b>Lens</b> (the glass in the beam's path): use a cut gem on it to set it, an empty hand to take it out. Which
- *       gem picks the ore family, or a fluid ({@link BoreSpec}).</li>
+ *   <li><b>Lens</b> (the glass in the beam's path): set a sample or cut gem, then take it out with an empty hand. The
+ *       lens picks the ore family, or a fluid ({@link BoreSpec}).</li>
  *   <li><b>Spoil</b> (a kept barrel) and <b>well</b> (a kept Create fluid tank) at the foot: what comes up.</li>
  *   <li><b>Plate</b> (front): the charge, the spoil and the next cut; the panel ({@link BorePanel}).</li>
  * </ul>
@@ -102,9 +106,19 @@ public final class DeepBore implements FormedBehaviour, MachinePanelSource {
             if (player instanceof ServerPlayer sp) MachinePanels.give(sp, held);
             return ItemInteractionResult.CONSUME;
         }
-        if (spec.lens(stack).isEmpty()) {
+        var selected = spec.lens(stack);
+        if (selected.isEmpty()) {
             if (player instanceof ServerPlayer sp) Cue.no(sp, hit.getBlockPos(), Why.WRONG_TOOL, stack);
             return ItemInteractionResult.CONSUME;
+        }
+        // Only the initial fitting needs an operator. Gem lenses keep their own progression.
+        if (selected.get().isSample(stack)) {
+            if (!(player instanceof ServerPlayer sp) || sp instanceof FakePlayer) return ItemInteractionResult.FAIL;
+            int act = MultiblockTable.INSTANCE.get(m.definition()).orElseThrow().act();
+            if (Acts.of(sp) < act) {
+                sp.displayClientMessage(Component.translatable("exile_core.catalysis.act", act), true);
+                return ItemInteractionResult.CONSUME;
+            }
         }
         setLens(m, stack.split(1));
         if (!held.isEmpty() && player instanceof ServerPlayer sp) MachinePanels.give(sp, held);

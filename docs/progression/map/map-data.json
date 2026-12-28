@@ -15848,6 +15848,11 @@
      "what": "lava for hydraulic compacting"
     },
     {
+     "to": "exile_core:deep_bore",
+     "via": "host",
+     "what": "The tank at the foot collects oil or water."
+    },
+    {
      "to": "oritech:oil",
      "via": "part",
      "what": "the refinery module takes a Create fluid tank"
@@ -29078,6 +29083,11 @@
    ],
    "feeds": [
     {
+     "to": "exile_core:catalytic_plant",
+     "via": "material",
+     "what": "Blasting Ancient Debris supplies Netherite Scrap."
+    },
+    {
      "to": "oritech:machines",
      "via": "material",
      "what": "A laser cuts silicon into wafers for machine components."
@@ -29103,6 +29113,27 @@
      "optional": false
     },
     {
+     "from": "exile_core:deep_bore",
+     "via": "material",
+     "what": "Raw cobalt goes straight to the plant. Crushed nickel and Ancient Debris need refining.",
+     "known": true,
+     "optional": true
+    },
+    {
+     "from": "oritech:machines",
+     "via": "material",
+     "what": "A water centrifuge separates Nickel Concentrate and Chromium Oxide Dust.",
+     "known": true,
+     "optional": true
+    },
+    {
+     "from": "exile_core:beam_work",
+     "via": "material",
+     "what": "Blasting Ancient Debris supplies Netherite Scrap.",
+     "known": true,
+     "optional": true
+    },
+    {
      "from": "oritech:power",
      "via": "power",
      "what": "FE for each batch",
@@ -29111,6 +29142,40 @@
     }
    ],
    "feeds": []
+  },
+  {
+   "id": "exile_core:deep_bore",
+   "family": "exile",
+   "mod": "exile_core",
+   "modName": "Exile Core",
+   "name": "Deep Bore",
+   "pillar": "make",
+   "act": 7,
+   "role": "Use a cut gem or a retained sample to draw mixed ore, crystals or fluid from below. Sort the barrel and drain the well.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "oritech:machines",
+     "via": "power",
+     "what": "An Enderic Laser charges the roof port.",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "create:fluids",
+     "via": "host",
+     "what": "The tank at the foot collects oil or water.",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": [
+    {
+     "to": "exile_core:catalytic_plant",
+     "via": "material",
+     "what": "Raw cobalt goes straight to the plant. Crushed nickel and Ancient Debris need refining."
+    }
+   ]
   },
   {
    "id": "extendedae:addons",
@@ -29689,6 +29754,16 @@
      "to": "exile_core:belt_pulleys",
      "via": "power",
      "what": "the beam pulley's laser and the Lumen Lens's superconductor (Acts 7-9)"
+    },
+    {
+     "to": "exile_core:deep_bore",
+     "via": "power",
+     "what": "An Enderic Laser charges the roof port."
+    },
+    {
+     "to": "exile_core:catalytic_plant",
+     "via": "material",
+     "what": "A water centrifuge separates Nickel Concentrate and Chromium Oxide Dust."
     },
     {
      "to": "exile_core:fusion_reactor",
@@ -34012,8 +34087,8 @@
  },
  "stats": {
   "matrix": {
-   "subsystems": 539,
-   "links": 1840,
+   "subsystems": 540,
+   "links": 1845,
    "mods": 271
   },
   "ledger": {

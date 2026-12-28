@@ -1,5 +1,15 @@
 # Design calls from the progression ledger
 
+## Extraction and refining (2026-12-28, #3763)
+
+Act 7 operators can tune the Deep Bore with six retained samples. The original
+gem lenses still work. Mixed spoil keeps sorting useful and gives the later
+deep drill a throughput advantage. Cobalt, nickel and netherite plants use
+raw cobalt, concentrate and scrap respectively. Echo Shards use Starglass.
+These inputs give ore processing and glassworks a continuing role in the
+[production lines](../catalytic-plant.md#sizing-a-production-line).
+The plant retains its existing output rates, discoveries and catalysts.
+
 ## Catalytic Plant (2026-12-28, #3762)
 
 An Act 7 operator installs a physical sample. Where the material depends on

@@ -242,11 +242,20 @@
             {"from": "exile_core:skills", "via": "gate", "what": "Engineering 38"},
             {"from": "oritech:deep_drill", "via": "material", "what": "Bedrock nodes provide a later source of raw ore.", "optional": true}
           ]},
+        "deep_bore": {"name": "Deep Bore", "pillar": "make", "act": 7,
+          "role": "Use a cut gem or a retained sample to draw mixed ore, crystals or fluid from below. Sort the barrel and drain the well.",
+          "takes": [
+            {"from": "oritech:machines", "via": "power", "what": "An Enderic Laser charges the roof port."},
+            {"from": "create:fluids", "via": "host", "what": "The tank at the foot collects oil or water."}
+          ]},
         "catalytic_plant": {"name": "Catalytic Plant", "pillar": "make", "act": 7,
           "role": "Grow batches of a discovered material from feed and Liquid Resonance. The sample and any companion catalyst stay in the plant.",
           "leaf": "Supplies repeat batches of existing materials, including crude oil.",
           "takes": [
             {"from": "create_enchantment_industry:resonance", "via": "fluid", "what": "Liquid Resonance for each batch"},
+            {"from": "exile_core:deep_bore", "via": "material", "what": "Raw cobalt goes straight to the plant. Crushed nickel and Ancient Debris need refining.", "optional": true},
+            {"from": "oritech:machines", "via": "material", "what": "A water centrifuge separates Nickel Concentrate and Chromium Oxide Dust.", "optional": true},
+            {"from": "exile_core:beam_work", "via": "material", "what": "Blasting Ancient Debris supplies Netherite Scrap.", "optional": true},
             {"from": "oritech:power", "via": "power", "what": "FE for each batch"}
           ]},
         "dissolving_plant": {"name": "Dissolving plant", "pillar": "make", "act": 9,
