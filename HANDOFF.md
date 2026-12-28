@@ -94,7 +94,7 @@ Additional current work is recorded in [the current state archive](docs/handoff/
 
 **2026-12-27 · [Nightly 0.1.0-alpha.20261227.6](http://exo/#/card/c-4b4446) · [#3722](https://github.com/cybersicilian/exilecraft/issues/3722)** · Include all current Exo work and the #3709 system requirement reduction in one release. The private client is separate from main. Integrate it with the launcher and gameplay changes before cutting .6. Keep .5 intact.
 
-**2026-12-27 · [Journal multiblocks](docs/multiblocks.md#plans-one-viewer-for-every-multiblock) · [#3716](https://github.com/cybersicilian/exilecraft/issues/3716)** · Home → Multiblocks becomes Blueprint in Act 6. Old plans are bookmarks. Draft at the Blueprint Workbench or copy two corners with J, then project and order drones. Source checked, unbuilt. Run PlanGameTest and check saved designs on rejoin.
+**2026-12-27 · [Journal multiblocks](docs/multiblocks.md#plans-one-viewer-for-every-multiblock)** · 0af14bdfa upgrades Home to Blueprint at Act 6. Paper becomes a bookmark. Run PlanGameTest and check rejoin (#3716).
 
 **2026-12-27 · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Experimental Auto for supported packs up to 8192 MiB. Larger systems use Standard. Preserves custom flags and saves. Private .5-ram8.1 f5b0e2aa0058 on the 128 GiB Mac reached title in 250.6 s with a confirmed 4 GiB heap, 8020 MiB peak physical footprint and 15 full collections. Exited cleanly before connecting. No Windows pass. Coverage guard and label change for #3722 separately compiled and tested. See [memory budgets](docs/memory-budget.md).
 
@@ -162,7 +162,7 @@ Further current-state details: [current state archive](docs/handoff/current-stat
 
 - Agents, M, [#3709](https://github.com/cybersicilian/exilecraft/issues/3709) — h-580711 measures joins and play on the private client. Verify the combined #3722 release and check Windows headroom on an 8 GB PC.
 
-- Human, M, [#3716](https://github.com/cybersicilian/exilecraft/issues/3716) — Verify machine use and Ledger credit on .5, then Blueprint, copying and drone orders on the next combined build.
+- Human, M, [#3716](https://github.com/cybersicilian/exilecraft/issues/3716) — Verify machine credit, Blueprint copies and drones.
 
 - Human, S, [#3715](https://github.com/cybersicilian/exilecraft/issues/3715) — On Nightly .5 verify owner, OP, denied guest and live key changes.
 
