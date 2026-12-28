@@ -77,6 +77,17 @@ try {
         $_.PeakWorkingSetMiB = [math]::Round($_.PeakWorkingSetBytes / 1MB)
     }
     $exactReport = Invoke-Test $exactRun
+    Assert-Test ($null -eq $exactReport.Adaptive) 'older clients have no adaptive evidence'
+    $adaptive = $exactRun | Select-Object *,@{N='AdaptiveV1';E={''}},@{N='UnixMillis';E={2000000000000L}}
+    $adaptive[1].AdaptiveV1='1 1999999999970 TIGHT -1 186 0 0 0 1 0 0 -1'
+    $adaptive[2].AdaptiveV1='3 1999999999999 NORMAL -1 0 0 0 0 0 0 0 -1'
+    $observedRun = Invoke-Test $adaptive
+    Assert-Test ($observedRun.Adaptive.MissingSequences -eq 1 -and $observedRun.Adaptive.ResourceActionSamples -eq 0) 'missing interval and no false release credit'
+    Assert-Test ($null -eq $observedRun.Adaptive.MinFreeMiB -and $null -eq $observedRun.Adaptive.WorstWindowP99Ms) 'unknown free RAM and frames'
+    $adaptive[2].AdaptiveV1=$adaptive[1].AdaptiveV1
+    Assert-Refused $adaptive 'Invalid adaptive sequence'
+    $adaptive[2].AdaptiveV1='broken'
+    Assert-Refused $adaptive 'Invalid adaptive sample'
     Assert-Test ($exactReport.Within6GB -and $exactReport.Within6GiB -and $exactReport.ObservedOver6GBBytes -eq 0) 'inclusive decimal threshold'
     Assert-Test ($exactReport.Intervals[-1].WorkingSetMaxBytes -eq 5800000000L -and $exactReport.Intervals[0].WorkingSetMedianBytes -eq 5800000000L) 'sampled bytes'
     $exactRun[-2].PeakWorkingSetBytes = 6000000001L

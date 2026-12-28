@@ -12,7 +12,8 @@ CSV files from an older watcher have no session, end or public-server markers.
 param(
     [Parameter(Mandatory,Position=0)][string]$Path,
     [ValidateRange(1,120)][int]$MaxGapSeconds = 10,
-    [switch]$AsObject
+    [switch]$AsObject,
+    [switch]$Timeline
 )
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
@@ -39,6 +40,65 @@ function Read-PositiveInteger([string]$Text) {
     return [long]$Text
 }
 
+function Read-Adaptive($Row) {
+    if (!$Row.AdaptiveV1) { return }
+    if (!$exact) { throw 'Missing adaptive process identity.' }
+    foreach ($packet in ($Row.AdaptiveV1 -split '\|')) {
+        if ($packet -cnotmatch '^([1-9][0-9]{0,9}) ([0-9]{13}) (NORMAL|WATCH|TIGHT|CRITICAL) (-1|[0-9]{1,9})(?: [0-9]{1,15}){6} (0|4) (-1|[0-9]{1,3})$') {
+            throw 'Invalid adaptive sample.'
+        }
+        $v = $packet.Split(' ')
+        $seq = [long]$v[0]
+        $at = [long]$v[1]
+        if ($seq -le $tracking.Sequence -or $at -lt $tracking.Time -or $at -gt [long]$Row.UnixMillis -or [int]$v[11] -gt 250) {
+            throw 'Invalid adaptive sequence, time or frame reading.'
+        }
+        $gap = $seq - $tracking.Sequence - 1
+        $tracking.Sequence = $seq
+        $tracking.Time = $at
+        [pscustomobject]@{
+            Sequence=$seq; UnixMillis=$at; Level=$v[2]; Missed=$gap
+            FreeMiB=if ($v[3] -ne '-1') { [long]$v[3] }
+            GcMs=[long]$v[4]; LayerClosedBytes=[long]$v[5]; SpareDeletedBytes=[long]$v[6]
+            MeshPayloadReductionBytes=[long]$v[7]; UploadLimits=[long]$v[8]; ParticleLimits=[long]$v[9]
+            ViewCap=[int]$v[10]; P99Ms=if ($v[11] -ne '-1') { [int]$v[11] }
+            PollLagMs=([long]$Row.UnixMillis - $at)
+            PollPhase=$Row.Phase; PollUnixMillis=[long]$Row.UnixMillis
+            WorkingSetMiB=if ($Row.Phase -ne 'end') { Read-Number $Row.WorkingSetMiB }
+            AvailableMiB=if ($Row.Phase -ne 'end') { Read-Number $Row.AvailableMiB }
+            PagesInputPerSec=if ($Row.Phase -ne 'end') { Read-Number $Row.PagesInputPerSec }
+            GpuDedicatedMiB=if ($Row.Phase -ne 'end' -and $Row.GpuDedicatedMiB) { Read-Number $Row.GpuDedicatedMiB }
+            GpuSharedMiB=if ($Row.Phase -ne 'end' -and $Row.GpuSharedMiB) { Read-Number $Row.GpuSharedMiB }
+        }
+    }
+}
+
+function Measure-Adaptive($Events) {
+    if (!$Events.Count) { return }
+    $frames = @($Events | Where-Object { $null -ne $_.P99Ms })
+    $free = @($Events | Where-Object { $null -ne $_.FreeMiB })
+    $pressure = @($Events | Where-Object Level -ne NORMAL)
+    $actions = @($Events | Where-Object { $_.LayerClosedBytes -or $_.SpareDeletedBytes -or $_.MeshPayloadReductionBytes })
+    [pscustomobject]@{
+        Samples=$Events.Count
+        MissingSequences=($Events | Measure-Object Missed -Sum).Sum
+        MaxPollLagMs=($Events | Measure-Object PollLagMs -Maximum).Maximum
+        PressureSamples=$pressure.Count
+        CriticalSamples=@($Events | Where-Object Level -eq CRITICAL).Count
+        ResourceActionSamples=$actions.Count
+        LayerClosedBytes=($Events | Measure-Object LayerClosedBytes -Sum).Sum
+        SpareDeletedBytes=($Events | Measure-Object SpareDeletedBytes -Sum).Sum
+        MeshPayloadReductionBytes=($Events | Measure-Object MeshPayloadReductionBytes -Sum).Sum
+        UploadLimits=($Events | Measure-Object UploadLimits -Sum).Sum
+        ParticleLimits=($Events | Measure-Object ParticleLimits -Sum).Sum
+        ViewCapSamples=@($Events | Where-Object ViewCap -eq 4).Count
+        MinFreeMiB=if ($free.Count) { ($free | Measure-Object FreeMiB -Minimum).Minimum }
+        MaxGcMs=($Events | Measure-Object GcMs -Maximum).Maximum
+        FrameWindows=$frames.Count
+        WorstWindowP99Ms=if ($frames.Count) { ($frames | Measure-Object P99Ms -Maximum).Maximum }
+    }
+}
+
 function Measure-Interval($Group) {
     $first = $Group[0]
     $span = [math]::Round($Group[-1].Time - $first.Time,3)
@@ -50,6 +110,7 @@ function Measure-Interval($Group) {
     $gpu = @($Group | Where-Object { $null -ne $_.Dedicated })
     [pscustomobject]@{
         Phase = $first.Phase
+        Adaptive = Measure-Adaptive @($Group | ForEach-Object { $_.Adaptive })
         Attempt = $first.Attempt
         Visit = if ($first.Phase -eq 'world') { $first.Entries }
         PublicServer = $first.Public
@@ -106,6 +167,10 @@ $entries = $attempts = 0
 $when = -1
 $peak = 0.0
 $previous = ''
+$tracking = @{ Sequence=0L; Time=0L }
+$events = [Collections.Generic.List[object]]::new()
+$transitions = [Collections.Generic.List[object]]::new()
+$previousLevel = ''
 $lastWorldAttempt = $lastWorldEntry = 0
 foreach ($row in $rows) {
     if ($ended -or ($tagged -and $row.Session -cne $first.Session) -or $row.BuildSHA256 -cne $first.BuildSHA256 -or
@@ -153,6 +218,18 @@ foreach ($row in $rows) {
             $peakBytes = $high
         }
     }
+    $batch = @(if ($names -contains 'AdaptiveV1') { Read-Adaptive $row })
+    foreach ($event in $batch) {
+        $events.Add($event)
+        if ($event.Level -ne $previousLevel) {
+            $transitions.Add([pscustomobject]@{
+                UnixMillis=$event.UnixMillis; Level=$event.Level; FreeMiB=$event.FreeMiB; GcMs=$event.GcMs
+                PollPhase=$row.Phase; PollLagMs=$event.PollLagMs
+                WorkingSetMiB=$event.WorkingSetMiB; PagesInputPerSec=$event.PagesInputPerSec
+            })
+            $previousLevel = $event.Level
+        }
+    }
     if ($row.Phase -eq 'end') {
         if (!$tagged -or $row.WorkingSetMiB) { throw 'Unexpected end marker.' }
         $ended = $true
@@ -174,6 +251,7 @@ foreach ($row in $rows) {
     $samples.Add([pscustomobject]@{
         Phase=$row.Phase; Attempt=$a; Entries=$e; Public=$public; Time=$t
         Bytes=$bytes
+        Adaptive=$batch
         Working=Read-Number $row.WorkingSetMiB
         Private=Read-Number $row.PrivateCommitMiB
         Available=Read-Number $row.AvailableMiB
@@ -213,6 +291,9 @@ $report = [pscustomobject]@{
     ObservedOver6GBBytes = if ($exact) { [math]::Max([long]0, ($peakBytes - 6000000000L)) }
     Within6GB = if ($exact -and $ended -and !$errorSeen) { $peakBytes -le 6000000000L }
     Within6GiB = if ($exact -and $ended -and !$errorSeen) { $peakBytes -le 6GB }
+    Adaptive = Measure-Adaptive $events
+    PressureTransitions = $transitions.ToArray()
     Intervals = $intervals.ToArray()
 }
+if ($Timeline) { $report | Add-Member -NotePropertyName AdaptiveTimeline -NotePropertyValue ($events.ToArray()) }
 if ($AsObject) { $report } else { $report | ConvertTo-Json -Depth 4 }

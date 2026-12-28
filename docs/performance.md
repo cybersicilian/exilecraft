@@ -81,6 +81,25 @@ On .8 the game logs `Compact runtime` at startup even if graphics are fixed. The
 
 The last row carries final log counters and no memory readings. Look for both session and end markers, then check the visit spans, gaps and error flag. The summary counts public visits with at least 60 seconds of samples and no gap above 10 seconds by default. A counted five-minute revisit requires an earlier counted visit. Use the default three-second polling interval for comparable runs. Sparse data, earlier CSV versions and truncated recordings can still help diagnose problems. Treat them as incomplete evidence. Peak process working set is a lifetime counter. Each interval also shows its own maximum sampled working set.
 
+**Adaptive memory on Windows.** Use a build containing the [controller](compact-pacing.md#adaptive-memory-controller). Select Compact and leave Frame pacing on. Start the watcher from the checkout before Play. Allow time to load and then play for 30 minutes.
+
+```powershell
+& .\tools\perf\Watch-Exilecraft.ps1 -Minutes 45 -Summary
+```
+
+Read the printed report. A missing `Adaptive` object means no valid telemetry. Check `MissingSequences`, `MaxPollLagMs` and coverage before interpreting a quiet period. A change in `PressureTransitions` shows a decision. Check `ResourceActionSamples` separately. Zero means there was no recorded layer release, spare deletion or early mesh compression. When pressure never occurred, the run did not exercise emergency behavior.
+
+For the timeline, substitute the printed file name below. Compare the same route with Frame pacing off, including a reconnect. Inspect the period before and after pressure for headroom, sustained page-ins, GC and visible hitches.
+
+```powershell
+$run = & .\tools\perf\Measure-Exilecraft.ps1 -Path .\exilecraft-SESSION.csv -Timeline -AsObject
+$run.AdaptiveTimeline | Format-Table Sequence,Level,FreeMiB,LayerClosedBytes,SpareDeletedBytes,MeshPayloadReductionBytes,WorkingSetMiB,PagesInputPerSec,P99Ms
+```
+
+Each CSV `AdaptiveV1` cell contains all new watchdog readings separated by a vertical bar. The timeline expands them by sequence and UTC milliseconds. Action counts cover the interval ending at the reading. The level is the decision at its end. A Windows poll can cover multiple readings. Compare `PollUnixMillis` and `PollLagMs` before attributing changes. Final log-only readings lack OS counters. P99 is from a newly completed five-second focused play window, capped at 250 ms. Blank means unknown.
+
+Layer bytes count extra native pixels closed beyond normal eviction. Spare bytes count extra GL buffer deletions. Mesh bytes count the reduction in stored payload after early compression. These are cumulative actions. Reuse can reverse them, and driver or JVM memory may stay resident. Never add the three to estimate RAM savings. Upload limits and particle decisions count policy applications. View cap samples show when the temporary limit was active. Confirm process working set, shared and dedicated GPU usage, and smooth play separately. No raw log messages or account data are exported.
+
 Run `& .\tools\perf\Test-Watch-Exilecraft.ps1` and `& .\tools\perf\Test-Measure-Exilecraft.ps1` separately for synthetic counter, path, log and privacy checks. These fixtures do not exercise Windows CIM providers or the game.
 
 ## Measuring

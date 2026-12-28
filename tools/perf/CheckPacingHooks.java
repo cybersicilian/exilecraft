@@ -6,6 +6,7 @@ public class CheckPacingHooks {
     public static void main(String[] args) throws Exception {
         var transformer = OfflineMixin.start("pacing.json");
         for (var name : new String[]{"net.minecraft.client.Minecraft",
+                "net.minecraft.client.Options","net.minecraft.client.renderer.LevelRenderer",
                 "net.caffeinemc.mods.sodium.client.render.chunk.RenderSectionManager"}) {
             var node = new ClassNode();
             try (var in=ClassLoader.getSystemResourceAsStream(name.replace('.','/')+".class")) {
@@ -13,12 +14,13 @@ public class CheckPacingHooks {
             }
             int hits=0;
             for (var m:node.methods) {
-                if (!m.name.equals(name.endsWith("Minecraft") ? "getFramerateLimit" : "updateChunks")) continue;
+                if (!java.util.Set.of("getFramerateLimit","updateChunks","getEffectiveRenderDistance",
+                        "buildPlayerInformation","calculateParticleLevel").contains(m.name)) continue;
                 for (var op:m.instructions)
                     if (op instanceof MethodInsnNode call && call.name.contains("exile$")) hits++;
             }
-            assert hits==1 : name+" hits="+hits;
-            System.out.println("PASS "+name+" hooked once");
+            assert hits==(name.endsWith("Options") ? 2 : 1) : name+" hits="+hits;
+            System.out.println("PASS "+name+" hooks="+hits);
         }
     }
 }

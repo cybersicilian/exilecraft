@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.client.perf;
 
 import java.lang.management.ManagementFactory;
 import java.util.Arrays;
+import java.util.concurrent.atomic.AtomicLong;
 
 /** One render-thread controller. The existing frame watcher publishes only memory signals.
  * No world references, polling on the render thread, or writes to player preferences. */
@@ -25,8 +26,8 @@ public final class CompactPacing {
     }
 
     // Existing watchdog thread only. Disable this probe on a stripped JRE.
-    static void sample(long now) {
-        if (!ENABLED || unavailable || (nextSample != 0 && now - nextSample < 0)) return;
+    static String sample(long now) {
+        if (!ENABLED || unavailable || (nextSample != 0 && now - nextSample < 0)) return null;
         nextSample = now + 2_000_000_000L;
         try {
             long free = -1;
@@ -36,29 +37,78 @@ public final class CompactPacing {
             for (var bean : ManagementFactory.getGarbageCollectorMXBeans())
                 gc += Math.max(0, bean.getCollectionTime());
             PRESSURE.sample(free, gc);
+            return snapshot(free);
         } catch (RuntimeException | LinkageError unavailableHere) {
             unavailable = true;
-            PRESSURE.tight = false;
+            PRESSURE.level = Level.NORMAL;
+            return null;
         }
     }
 
+    enum Level { NORMAL, WATCH, TIGHT, CRITICAL }
+
+    /** One watchdog writer. Require two consecutive readings at or beyond the new severity.
+     * Recover one step at a time with a separate release threshold at each step. */
     static final class Pressure {
         private long previous = -1;
-        private int bad, good;
-        volatile boolean tight;
+        private int priorDemand, good;
+        long gcDelta;
+        volatile Level level = Level.NORMAL;
 
         void sample(long available, long gcMillis) {
-            boolean collecting = previous >= 0 && gcMillis - previous >= 150;
+            gcDelta = previous < 0 ? 0 : Math.max(0, gcMillis - previous);
             previous = gcMillis;
-            if (collecting || available >= 0 && available < (768L << 20)) {
+            int mib = available < 0 ? -1 : (int)Math.min(Integer.MAX_VALUE, available >> 20);
+            int demand = mib < 0 || mib >= 2048 ? 0 : mib >= 1024 ? 1 : mib >= 512 ? 2 : 3;
+            if (gcDelta >= 150) demand = Math.max(demand, 2);
+            int sustained = Math.min(priorDemand, demand);
+            priorDemand = demand;
+            int current = level.ordinal();
+            if (sustained > current) {
+                level = Level.values()[sustained];
                 good = 0;
-                if (++bad >= 2) tight = true;
             } else {
-                bad = 0;
-                if (available >= 0 && available < (1280L << 20)) good = 0;
-                else if (++good >= 3) tight = false;
+                int recover = switch (level) {
+                    case CRITICAL -> 768;
+                    case TIGHT -> 1280;
+                    case WATCH -> 2304;
+                    default -> Integer.MAX_VALUE;
+                };
+                if (demand >= current || (mib >= 0 && mib < recover)) good = 0;
+                else if (++good >= 3) {
+                    level = Level.values()[current - 1];
+                    good = 0;
+                }
             }
         }
+    }
+
+    // Only additional actions beyond normal retention are recorded. No world references.
+    private static final AtomicLong layers = new AtomicLong(), spares = new AtomicLong(),
+            meshes = new AtomicLong(), paced = new AtomicLong(), particles = new AtomicLong();
+    private static volatile int viewCap;
+    private static long sequence;
+    private static long lastWindow;
+
+    public static void closedLayers(long bytes) { layers.addAndGet(bytes); }
+    public static void deletedSpare(long bytes) { spares.addAndGet(bytes); }
+    static void cooledMesh(long bytes) { meshes.addAndGet(bytes); }
+    public static void limitedParticle() { particles.incrementAndGet(); }
+    static void viewCap(int chunks) { viewCap = chunks; }
+    public static boolean critical() { return PRESSURE.level == Level.CRITICAL; }
+    public static int lookQueue(int max) { return Math.max(1, max >> PRESSURE.level.ordinal()); }
+    static int meshIdleTicks() { return PRESSURE.level.ordinal() >= 2 ? 100 : 300; }
+
+    // Numeric schema shared with Watch-Exilecraft. Drain deltas exactly once, even across reconnects.
+    static String snapshot(long free) {
+        long window = WINDOW.published;
+        int p99 = window == lastWindow ? -1 : (int)(window & 255);
+        lastWindow = window;
+        return "Adaptive v1 " + ProcessHandle.current().pid() + " " + (++sequence) + " "
+                + System.currentTimeMillis() + " " + PRESSURE.level + " " + (free < 0 ? -1 : free >> 20)
+                + " " + PRESSURE.gcDelta + " " + layers.getAndSet(0) + " " + spares.getAndSet(0)
+                + " " + meshes.getAndSet(0) + " " + paced.getAndSet(0) + " " + particles.getAndSet(0)
+                + " " + viewCap + " " + p99;
     }
 
     static void reset() { WINDOW.reset(); }
@@ -68,11 +118,13 @@ public final class CompactPacing {
     }
 
     public static long cacheBudget(long bytes) {
-        return PRESSURE.tight && bytes != Long.MAX_VALUE ? bytes / 4 : bytes;
+        return bytes == Long.MAX_VALUE ? bytes : bytes >> PRESSURE.level.ordinal();
     }
 
     public static long uploadBudget(long nanos, int queued) {
-        return budget(nanos, queued, WINDOW.slow, PRESSURE.tight);
+        long result = budget(nanos, queued, WINDOW.slow, PRESSURE.level.ordinal() >= 2);
+        if (!WINDOW.slow && result < nanos) paced.incrementAndGet();
+        return result;
     }
 
     // Sodium estimates upload cost before submitting work. Keep its bypass for immediate builds
@@ -88,6 +140,8 @@ public final class CompactPacing {
         private long elapsed;
         private boolean slow, active;
         private int p99;
+        // Publish the sequence and p99 together so a concurrent sample cannot repeat a window.
+        private volatile long published;
 
         int p99Millis() { return p99; }
         boolean slow() { return slow; }
@@ -123,6 +177,7 @@ public final class CompactPacing {
             int tail = frames / 100;
             p99 = 250;
             while (p99 > 0 && (tail -= millis[p99]) >= 0) p99--;
+            published = ((published & ~255L) + 256) | p99;
             double cap = limit.getAsDouble();
             double threshold = cap > 0 ? Math.max(40, 1750 / cap) : 40;
             slow = frames >= 20 && ((p99 >= threshold && over50 >= 3)

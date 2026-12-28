@@ -25,15 +25,28 @@ public final class LayerCache implements AutoCloseable {
         if (hit != null) return hit;
         var next = read.apply(name);
         long size = size(next);
+        trim(size, budget, true);
+        trimForPressure(size);
+        images.put(name, next);
+        bytes += size;
+        return next;
+    }
+
+    /** Also run between paints, so idle caches can shrink without a subsequent miss. */
+    public void trimForPressure(long incoming) {
         long limit = CompactPacing.cacheBudget(budget);
-        while (!images.isEmpty() && (size > limit - bytes || (budget != Long.MAX_VALUE && images.size() >= 2048))) {
+        if (limit >= budget) return;
+        long before = bytes;
+        trim(incoming, limit, false);
+        if (bytes < before) CompactPacing.closedLayers(before - bytes);
+    }
+
+    private void trim(long size, long limit, boolean inserting) {
+        while (!images.isEmpty() && (size > limit - bytes || (inserting && budget != Long.MAX_VALUE && images.size() >= 2048))) {
             var oldest = images.pollFirstEntry().getValue();
             bytes -= size(oldest);
             oldest.ifPresent(NativeImage::close);
         }
-        images.put(name, next);
-        bytes += size;
-        return next;
     }
 
     private static long size(Optional<NativeImage> image) {

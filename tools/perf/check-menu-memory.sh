@@ -6,7 +6,7 @@ core=mods/exile-core/src/main/java/com/cybersicilian/exile_core
 dev="$PWD/mods/exile-core/build/moddev"
 deps="${GRADLE_USER_HOME:-$HOME/.gradle}/caches/modules-2/files-2.1"
 cp="$(paste -sd: "$dev/gameTestServerLegacyClasspath.txt")"
-for jar in "$dev"/artifacts/*-merged.jar "$dev"/artifacts/neoforge-21.1.267.jar \
+for jar in "$deps"/org.jetbrains/annotations/24.1.0/*/*.jar "$dev"/artifacts/*-merged.jar "$dev"/artifacts/neoforge-21.1.267.jar \
     "$deps"/io.github.llamalad7/mixinextras-neoforge/0.5.5/*/*.jar "$deps"/org.lwjgl/lwjgl*/3.3.3/*/*.jar \
     "$deps"/maven.modrinth/curios/9.6.1+1.21.1/*/*.jar "$PWD/mods/exile-core/build/create-ponder/ponder-neoforge.jar" \
     "$PWD/mods/exile-core/build/sodium-api/sodium-neoforge-mod.jar" "$PWD/mods/exile-core/dist/exile_core.jar"; do
@@ -29,21 +29,24 @@ Path(sys.argv[1],"spare.json").write_text(json.dumps(dict(subset,mixins=names)))
 root=json.loads(Path("mods/exile-core/src/main/resources/exile_core.mixins.json").read_text())
 assert config["client"].count("sodium.UploadPacingMixin")==1
 assert root["client"].count("perf.CompactFrameLimitMixin")==1
-names=["compat.sodium.UploadPacingMixin","perf.CompactFrameLimitMixin"]
+assert root["client"].count("perf.PressureParticlesMixin")==1
+names=["compat.sodium.UploadPacingMixin","perf.CompactFrameLimitMixin","perf.PressureParticlesMixin","perf.CompactDistanceMixin"]
 Path(sys.argv[1],"pacing.json").write_text(json.dumps(dict(subset,package=root["package"],mixins=names)))
 PY
 javac -J-Xmx384m -J-XX:ActiveProcessorCount=2 --release 21 -proc:none -sourcepath '' -cp "$cp" -d "$out" libs/exile-rules/src/main/java/com/cybersicilian/exile/rules/perf/FpsWatch.java \
     "$core"/client/perf/CompactPacing.java "$core"/client/perf/{MenuMemory,MenuHeap,SpareBuffers,PerfClient,CavePostChain,TargetBindings}.java \
     "$core"/compat/{DeferredScreens,StateTraitLayout}.java \
-    "$core"/mixin/compat/{CompatMixinPlugin,sodium/SpareArenaAccess,sodium/SpareArenaMixin,sodium/UploadPacingMixin}.java "$core"/mixin/perf/CompactFrameLimitMixin.java \
+    "$core"/mixin/compat/{CompatMixinPlugin,sodium/SpareArenaAccess,sodium/SpareArenaMixin,sodium/UploadPacingMixin}.java "$core"/mixin/perf/{CompactFrameLimitMixin,CompactDistanceMixin,PressureParticlesMixin}.java \
+    "$core"/client/perf/{LayerCache,PerfProfiles,PerfSettings,PackedMeshes,MachineMeshTicks}.java "$core"/look/client/LookBaker.java \
     "$core"/client/ExileClient.java "$core"/cue/client/{WorldCues,MadeRenderer,HandedRenderer,TellRenderer}.java "$core"/cue/Cue.java \
-    tools/perf/{frames/OfflineMixin,CheckPacing,CheckPacingHooks,CheckSpares,CheckMenuHeap,CheckWorldCues}.java
+    tools/perf/{frames/OfflineMixin,CheckPacing,CheckAdaptive,CheckPacingHooks,CheckSpares,CheckMenuHeap,CheckWorldCues}.java
 cues=com.cybersicilian.exile_core.cue.client.CheckWorldCues
 java -ea -Xmx192m -XX:ActiveProcessorCount=2 -cp "$out:$cp" "$cues" prepare "$out/fixture"
 java -ea -Xmx192m -XX:ActiveProcessorCount=2 "-Xlog:class+load=info:file=$out/classes.log" \
     -cp "$out/fixture:$out:$cp" "$cues" "$out/classes.log"
 (cd "$out"; java -Xmx256m -XX:ActiveProcessorCount=1 -ea -cp "$out:$cp" CheckSpares)
 (cd "$out"; java -Xmx256m -XX:ActiveProcessorCount=2 -ea -cp "$out:$cp" CheckPacingHooks)
+(cd "$out"; java -ea -Xmx192m -XX:ActiveProcessorCount=2 -Dexilecraft.compact=true -cp "$out:$cp" com.cybersicilian.exile_core.client.perf.CheckAdaptive)
 for compact in false true; do
     for light in false true; do
         java -ea -Xmx128m -XX:ActiveProcessorCount=2 -cp "$out:$cp" "-Dexilecraft.compact=$compact" \

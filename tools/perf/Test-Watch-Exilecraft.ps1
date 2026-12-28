@@ -113,7 +113,15 @@ try {
     Assert-Test ($fresh.CompactObserved -and $fresh.Heap -eq 4096 -and $fresh.JavaThreads -eq 4 -and $fresh.Pixels -eq 1639680) 'Compact runtime independently observed'
 
     # Run one sampling cycle without accessing processes or platform counters.
-    [IO.File]::WriteAllLines($build.Log, $join)
+    $stamp = [DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()
+    $prefix = '[t] [Exile-FrameWatch/INFO] [com.cybersicilian.exile_core.ExileCore/]: Adaptive v1'
+    $watch = "$prefix 12345 1 $stamp WATCH 1800 15 0 0 0 0 0 0 -1"
+    $tight = "$prefix 12345 2 $stamp TIGHT 800 12 1000 2000 3000 4 0 0 43"
+    [IO.File]::WriteAllLines($build.Log, [string[]]($join + @(
+        ('[CHAT] ' + $tight), $tight.Replace('12345 ', '12346 '), $tight.Replace('ExileCore/', 'Other/'),
+        $tight.Replace('TIGHT','SECRET_FOR_TEST'), $tight.Replace("2 $stamp", '2 1000000000000'),
+        $watch, $watch, $tight
+    )))
     $Instances = $temp
     $OutputDirectory = $temp
     $fakeOS = $env:OS
@@ -144,6 +152,7 @@ try {
     }
     function Start-Sleep($Seconds) {
         [IO.File]::AppendAllLines($build.Log, [string[]]@('[t] Packet of size beyond maximum 2097151'))
+        [IO.File]::AppendAllLines($build.Log, [string[]]@("$prefix 12345 3 $stamp CRITICAL 300 11 0 7 10 1 5 4 -1"))
         $fake.HasExited = $true
     }
     try {
@@ -169,6 +178,15 @@ try {
         Assert-Test ($row.WorldEntries -eq '1' -and $row.Phase -eq 'world') 'world markers'
         Assert-Test ((Get-Content -LiteralPath $file -Raw) -notmatch 'SECRET_FOR_TEST|TEST_GPU|TEST_VENDOR|example.invalid|accessToken|javaw? ') 'no sensitive fields'
         $report = & (Join-Path $PSScriptRoot 'Measure-Exilecraft.ps1') -Path $file -AsObject
+        $adaptiveSummary = $report.Adaptive
+        Assert-Test ($adaptiveSummary.Samples -eq 3 -and $adaptiveSummary.MissingSequences -eq 0 -and $adaptiveSummary.MinFreeMiB -eq 300) 'unique matching samples with final flush'
+        Assert-Test ($adaptiveSummary.LayerClosedBytes -eq 1000 -and $adaptiveSummary.SpareDeletedBytes -eq 2007 -and $adaptiveSummary.MeshPayloadReductionBytes -eq 3010) 'separate resource counters'
+        Assert-Test ($adaptiveSummary.ResourceActionSamples -eq 2 -and $adaptiveSummary.UploadLimits -eq 5 -and $adaptiveSummary.ParticleLimits -eq 5 -and $adaptiveSummary.ViewCapSamples -eq 1) 'actual actions vs pressure'
+        Assert-Test ($adaptiveSummary.FrameWindows -eq 1 -and $adaptiveSummary.WorstWindowP99Ms -eq 43 -and $adaptiveSummary.MaxGcMs -eq 15) 'frame and GC windows'
+        Assert-Test ($report.Intervals[0].Adaptive.Samples -eq 2 -and $report.PressureTransitions[2].PollPhase -eq 'end') 'no end-only events assigned to world'
+        $timeline = (& (Join-Path $PSScriptRoot 'Measure-Exilecraft.ps1') -Path $file -AsObject -Timeline).AdaptiveTimeline
+        Assert-Test ($timeline.Count -eq 3 -and $timeline[1].SpareDeletedBytes -eq 2000 -and $timeline[1].WorkingSetMiB -eq 4096 -and
+            $timeline[1].GpuSharedMiB -eq 128 -and $null -eq $timeline[2].WorkingSetMiB) 'actions and OS readings with no stale final sample'
         Assert-Test ($report.ErrorSeen -and $report.HasEndMarker -and $report.Intervals.Count -eq 1) 'actual watcher export'
         Assert-Test ($report.Intervals[0].WorkingSetMedianMiB -eq 4096 -and !$report.PublicVisitsWith60s) 'sample survives analysis'
         Write-Host 'PASS simulated Windows memory and GPU counters, matching process and local-only CSV'

@@ -88,6 +88,16 @@ function Read-Events([hashtable]$State, [string]$Log, [datetime]$Started) {
         $reader = [IO.StreamReader]::new($file)
         while ($null -ne ($line = $reader.ReadLine())) {
             if ($line -match '\[CHAT\]') { continue }
+            # Accept only the watchdog's numeric schema from this exact JVM. Keep every
+            # interval (the default Windows poll is slower than the Java watchdog).
+            if ($State.ContainsKey('Adaptive') -and $line -cmatch '^\[[^\]]+\] \[Exile-FrameWatch/INFO\] \[com\.cybersicilian\.exile_core\.ExileCore/\]: Adaptive v1 ([1-9][0-9]{0,9}) (([1-9][0-9]{0,9}) ([0-9]{13}) (?:NORMAL|WATCH|TIGHT|CRITICAL) (?:-1|[0-9]{1,9})(?: [0-9]{1,15}){6} (?:0|4) (?:-1|[0-9]{1,3}))$') {
+                if ([long]$Matches[1] -eq $State.GamePid -and [long]$Matches[3] -gt $State.LastSequence -and
+                    [long]$Matches[4] -ge $State.StartMillis -and [long]$Matches[4] -le [DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()) {
+                    $State.LastSequence = [long]$Matches[3]
+                    $State.Adaptive.Add($Matches[2])
+                }
+                continue
+            }
             if ($line -match 'OutOfMemoryError|Packet too large|packet.*2097151|This crash report has been saved to|Unable to get the slotType from slotReference') {
                 $State.ErrorSeen = $true
             }
@@ -202,6 +212,10 @@ function Watch-Client {
     $clock.Restart()
     $state = @{ Phase='loading'; Public=$false; CompactObserved=$false; JavaThreads=$null; Heap=$null; Pixels=$null; Offset=0L; Attempts=0; Entries=0; ErrorSeen=$false; Player=$false; InGame=$false }
     $since = $client.StartTime.ToUniversalTime()
+    $state.GamePid = $client.Id
+    $state.StartMillis = ([DateTimeOffset]$since).ToUnixTimeMilliseconds()
+    $state.LastSequence = 0L
+    $state.Adaptive = [Collections.Generic.List[string]]::new()
     Write-Host "Recording local measurements in $file"
     while ($clock.Elapsed.TotalMinutes -lt $Minutes) {
         $client.Refresh()
@@ -214,6 +228,7 @@ function Watch-Client {
         $peakWorkingSet = $client.PeakWorkingSet64
         $row = [pscustomobject]@{
             Session=$session
+            AdaptiveV1=($state.Adaptive -join '|')
             # Match an opt-in JFR interval without recording the command line or account.
             UnixMillis=[DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()
             GamePid=$client.Id
@@ -244,6 +259,7 @@ function Watch-Client {
             GpuSharedMiB=if ($gpu) {$gpu.Shared}
         }
         $row | Export-Csv -LiteralPath $file -Append -NoTypeInformation -Encoding UTF8
+        $state.Adaptive.Clear()
         Start-Sleep -Seconds $IntervalSeconds
     }
     Read-Events $state $build.Log $since
@@ -253,6 +269,7 @@ function Watch-Client {
         $row.ElapsedSeconds = $clock.Elapsed.TotalSeconds.ToString('F3', [cultureinfo]::InvariantCulture)
         $row.UnixMillis = [DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()
         $row.Phase = 'end'
+        $row.AdaptiveV1 = $state.Adaptive -join '|'
         $row.PublicServer = $state.Public
         $row.Attempts = $state.Attempts
         $row.WorldEntries = $state.Entries

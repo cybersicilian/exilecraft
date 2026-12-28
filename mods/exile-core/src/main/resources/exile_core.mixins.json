@@ -277,6 +277,7 @@
     "perf.GuideLayerMixin",
     "perf.DhConfigSaveMixin",
     "perf.CompactDistanceMixin",
+    "perf.PressureParticlesMixin",
     "perf.ExactVariantMixin",
     "perf.CompactGeometryMixin",
     "perf.CompactModelPathsMixin",

@@ -26,18 +26,29 @@ public final class CheckPacing {
         assert !window(w,0,60) && !w.slow();
         for(int i=0;i<4;i++) assert !window(w,6,10);
         var p=new CompactPacing.Pressure();
-        p.sample(-1,0);
-        p.sample(100,0);
-        assert !p.tight;
-        p.sample(100,0);
-        assert p.tight;
-        for(int i=0;i<4;i++) p.sample(1024L<<20,0);
-        assert p.tight;
-        for(int i=0;i<3;i++) p.sample(2048L<<20,0);
-        assert !p.tight;
+        for (int[] row : new int[][]{{2048,0},{2047,1},{1024,1},{1023,2},{512,2},{511,3}}) {
+            p=new CompactPacing.Pressure();
+            p.sample((long)row[0]<<20,0);
+            assert p.level.ordinal()==0;
+            p.sample((long)row[0]<<20,0);
+            assert p.level.ordinal()==row[1];
+        }
+        for (int i=0;i<4;i++) p.sample(767L<<20,0);
+        assert p.level==CompactPacing.Level.CRITICAL;
+        for (int target=2;target>=0;target--) {
+            for (int i=0;i<2;i++) p.sample(2400L<<20,0);
+            assert p.level.ordinal()==target+1;
+            p.sample(2400L<<20,0);
+            assert p.level.ordinal()==target;
+        }
         p.sample(-1,180);
         p.sample(-1,360);
-        assert p.tight;
+        assert p.level==CompactPacing.Level.TIGHT;
+        for (int i=0;i<6;i++) p.sample(-1,360);
+        assert p.level==CompactPacing.Level.NORMAL;
+        p.sample(1,360);
+        p.sample(4096L<<20,360);
+        assert p.level==CompactPacing.Level.NORMAL;
         assert CompactPacing.budget(5_000_000, 1,false,false)==5_000_000;
         assert CompactPacing.budget(5_000_000, 1,true,false)==1_500_000;
         assert CompactPacing.budget(5_000_000, 64,false,true)==2_000_000;

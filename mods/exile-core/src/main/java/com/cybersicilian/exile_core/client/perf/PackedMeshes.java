@@ -102,22 +102,27 @@ public final class PackedMeshes {
         return values;
     }
 
-    private boolean cool(int now) {
-        if (now - touched < IDLE_TICKS) return false;
+    private boolean cool(int now, int idle, java.util.function.LongConsumer cooled) {
+        if (now - touched < idle) return false;
         // No lock during compression. The renderer can still read these immutable floats.
         Block packed = encode(live, stride);
         synchronized (this) {
-            if (now - touched < IDLE_TICKS) return false;
+            if (now - touched < idle) return false;
             if (packed == null || packed.bytes.length + 128 >= length * Float.BYTES) return true;
             block = packed;
             previous = new WeakReference<>(live);
             live = null;
+            if (now - touched < IDLE_TICKS) cooled.accept((long)length * Float.BYTES - packed.bytes.length);
             return true;
         }
     }
 
     /** One caller on the client thread. Never queue behind another pending sweep. */
     public static void tick(Executor worker) {
+        tick(worker, IDLE_TICKS, ignored -> {});
+    }
+
+    static void tick(Executor worker, int idle, java.util.function.LongConsumer cooled) {
         int now = ++tick;
         if (pending) return;
         synchronized (ACTIVE) {
@@ -125,7 +130,7 @@ public final class PackedMeshes {
             for (int i = 0; i < count; i++) {
                 var ref = ACTIVE.getFirst();
                 var mesh = ref.get();
-                if (mesh != null && now - mesh.touched >= IDLE_TICKS) {
+                if (mesh != null && now - mesh.touched >= idle) {
                     pending = true;
                     break;
                 }
@@ -135,13 +140,13 @@ public final class PackedMeshes {
         }
         if (!pending) return;
         try {
-            worker.execute(PackedMeshes::sweep);
+            worker.execute(() -> sweep(idle, cooled));
         } catch (RejectedExecutionException stopping) {
             pending = false;
         }
     }
 
-    private static void sweep() {
+    private static void sweep(int idle, java.util.function.LongConsumer cooled) {
         try {
             int now = tick;
             int budget = FLOATS_PER_TICK;
@@ -153,7 +158,7 @@ public final class PackedMeshes {
                 if (ref == null) break;
                 var mesh = ref.get();
                 if (mesh == null) continue;
-                if (mesh.cool(now)) budget -= mesh.length;
+                if (mesh.cool(now, idle, cooled)) budget -= mesh.length;
                 else {
                     synchronized (ACTIVE) {
                         ACTIVE.addLast(ref);

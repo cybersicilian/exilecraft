@@ -58,7 +58,8 @@ public final class FrameWatch {
             } catch (InterruptedException e) {
                 return;
             }
-            CompactPacing.sample(System.nanoTime());
+            String snapshot = CompactPacing.sample(System.nanoTime());
+            if (snapshot != null) ExileCore.LOGGER.info(snapshot);
             long at = frameAt, ms = (System.nanoTime() - at) / 1_000_000;
             if (stalled != 0 && stalled != at) {   // the stalled frame finished
                 ExileCore.LOGGER.warn("Frame stall over: one frame took about {} ms", (at - stalled) / 1_000_000);

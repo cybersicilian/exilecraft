@@ -14,6 +14,6 @@ public final class MachineMeshTicks {
 
     @SubscribeEvent
     static void afterTick(ClientTickEvent.Post event) {
-        PackedMeshes.tick(Util.backgroundExecutor());
+        PackedMeshes.tick(Util.backgroundExecutor(), CompactPacing.meshIdleTicks(), CompactPacing::cooledMesh);
     }
 }

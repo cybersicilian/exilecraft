@@ -32,7 +32,7 @@ json.dump(dict(required=True, minVersion=config["minVersion"], package=config["p
                compatibilityLevel=config["compatibilityLevel"], mixins=[name]), sys.stdout)
 PY
 javac=(javac -J-XX:ActiveProcessorCount=1 -J-XX:TieredStopAtLevel=1 -proc:none --release 21 -sourcepath '' -cp "$cp")
-"${javac[@]}" -d "$tmp" "$core"/client/perf/{ExactFloats,PackedMeshes,MachineMeshTicks}.java \
+"${javac[@]}" -d "$tmp" "$core"/client/perf/{ExactFloats,PackedMeshes,MachineMeshTicks,CompactPacing}.java \
     "$core"/mixin/compat/celestech/CompactMeshMixin.java \
     tools/perf/{frames/OfflineMixin,WeaveMachine,CheckCompactMeshes,CheckMachineUsage}.java
 modes=(new)

@@ -56,6 +56,42 @@ public final class PerfClient {
     private static Hardware lastHardware;
     private static boolean started;
     private static long lastFrame;
+    private static volatile boolean reduceView, reduceParticles;
+    private static long nextVisualCheck;
+
+    public static int pressureDistance(int capped) {
+        return reduceView ? Math.min(capped, 4) : capped;
+    }
+
+    public static boolean reduceParticles() { return reduceParticles; }
+
+    static boolean managed(PerfState settings, String key, String current) {
+        return settings != null && settings.auto() && !settings.pinned().contains(key)
+                && current.equals(settings.applied().get(key));
+    }
+
+    // Only the client thread changes the temporary caps. Use vanilla's existing options packet
+    // on transitions so the server can stop sending distant chunks. Never touch saved options.
+    private static void updatePressure(Minecraft mc, long now) {
+        if (mc.level == null || mc.player == null || mc.hasSingleplayerServer()) {
+            reduceView = reduceParticles = false;
+            CompactPacing.viewCap(0);
+            nextVisualCheck = 0;
+            return;
+        }
+        if (nextVisualCheck != 0 && now - nextVisualCheck < 0) return;
+        nextVisualCheck = now + 1_000_000_000L;
+        boolean emergency = CompactPacing.critical();
+        reduceParticles = emergency && managed(state, "particles", PerfSettings.text(mc.options.particles().get()));
+        boolean limit = emergency && PerfProfiles.launchOption("distance", compact())
+                && mc.options.renderDistance().get() > 4
+                && managed(state, "render_distance", PerfSettings.text(mc.options.renderDistance().get()));
+        if (reduceView != limit) {
+            reduceView = limit;
+            CompactPacing.viewCap(limit ? 4 : 0);
+            mc.options.broadcastOptions();
+        }
+    }
 
     private PerfClient() {}
 
@@ -237,6 +273,7 @@ public final class PerfClient {
         boolean auto = state != null && state.auto() && state.tier() != PerfTier.LOW;
         if (!auto && !CompactPacing.ENABLED) return;
         Minecraft mc = Minecraft.getInstance();
+        if (CompactPacing.ENABLED) updatePressure(mc, now);
         boolean eligible = mc.level != null && mc.player != null && mc.screen == null && !mc.isPaused()
                 && mc.isWindowActive() && mc.getOverlay() == null && mc.player.isAlive();
         boolean stutter = CompactPacing.frame(frame, eligible, PerfClient::currentLimit);

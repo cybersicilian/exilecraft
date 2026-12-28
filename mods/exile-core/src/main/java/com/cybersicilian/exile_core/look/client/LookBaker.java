@@ -5,6 +5,7 @@ import com.cybersicilian.exile_core.ExileCore;
 import com.mojang.blaze3d.platform.NativeImage;
 import java.io.InputStream;
 import com.cybersicilian.exile_core.client.perf.LayerCache;
+import com.cybersicilian.exile_core.client.perf.CompactPacing;
 import com.cybersicilian.exile_core.client.perf.PerfProfiles;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -155,7 +156,7 @@ public final class LookBaker {
         }
         Job job = PENDING.get(look);
         if (job == null) {
-            if (!urgent && PENDING.size() >= MOST_PENDING) return false;
+            if (!urgent && PENDING.size() >= CompactPacing.lookQueue(MOST_PENDING)) return false;
             int gen = generation;
             PENDING.put(look, new Job(fallback, gen,
                     CompletableFuture.supplyAsync(() -> paintOff(look, fallback, gen), urgent ? URGENT : PREPARER)));
@@ -313,7 +314,8 @@ public final class LookBaker {
     }
 
     private static void onTick(ClientTickEvent.Post event) {
-        if (++ticks % SWEEP_EVERY != 0) return;
+        if (++ticks % 20 == 0) PARTS.trimForPressure(0);
+        if (ticks % SWEEP_EVERY != 0) return;
         for (Iterator<Baked> it = BAKED.values().iterator(); it.hasNext(); ) {
             Baked baked = it.next();
             if (ticks - baked.lastUsed > KEEP_TICKS) {
