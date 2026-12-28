@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 17:36 MST, by codex-mcp-client: Expanded the title rotation from 48 to 128 unique MOTDs. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 17:37 MST, by codex-mcp-client: Nightly .6 and launcher 105 shipped. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -82,13 +82,13 @@ Additional current work is recorded in [the current state archive](docs/handoff/
 
 ## Current state
 
+**2026-12-27 · [Nightly .6](http://exo/#/card/c-4b4446) · [#3722](https://github.com/cybersicilian/exilecraft/issues/3722)** · Published [modpack 64f38a66c](https://github.com/cybersicilian/exilecraft/tree/modpack-v0.1.0-alpha.20261227.6) and [launcher 1.1.4 build 105](https://github.com/cybersicilian/exilecraft/tree/launcher-v1.1.4-b105). Inputs through 9d7d75ffa plus the preview world audit baseline. Later Plinth, Blueprint and sauna changes belong to a future release. Mac d0ee349d7cf4 verified 14,053 files. VPS requested 171ef9b0b235 and rechecked, then public Java status recovered. No direct VPS state read. Keep .5 rollback, private trial and the signed builds in ~/Documents/Codex/2026-12-27/ok/work. 1,124 tests passed, one replay skipped. #3714 clean with 470-entry index including Immersive Lanterns. #3721 audit passed. See [changelog](https://mc.iancaltabiano.com/changelog).
+
 **2026-12-27 · #3725** · Below 15% humidity, [parched rooms](docs/rooms.md#parched-rooms) dry mud, roots, sponges and mossy masonry. Exposed fuels raise existing fire odds after three samples. 72 tests passed. No Gradle or game.
 
 **2026-12-27 · MOTDs** · [128 title splashes](pack/config/fancymenu/assets/exilecraft_splashes.txt) redraw on menu reload. New private and playtest servers have two-line greetings. Existing private MOTDs and Chronicle loading lore stay intact. 22 pack tests and 128 font checks passed. No build or deploy.
 
 **2026-12-27 · #3723** · Closed dry rooms cure wood on racks. Stair benches and heated pans make saunas. Damp now weathers joinery, bales, thatch, masonry and metals. See [rooms](docs/rooms.md). 84 tests passed. Pack unbuilt.
-
-**2026-12-27 · [#3722](https://github.com/cybersicilian/exilecraft/issues/3722)** · Pack version above the startup and title footers and below the loading tip. Five launcher receipts and direct imports checked offline. Rebuild exile-earlywindow and check all three labels against the installed .6 version.
 
 **2026-12-27 · [Launcher offload and pack-only updates](launcher/README.md#play) · [#3722](https://github.com/cybersicilian/exilecraft/issues/3722)** · After install, retain active, migration source, known-good and pinned instances. Older managed builds keep all unique files and recover verified shared JARs offline with Restore. On copies of .3/.4/.5, 436 duplicate JARs offloaded, all 445 restored exactly. Pack pins and update guards cover NeoForge, DH and individual mod prompts. Launcher and config tests passed. Release owner checks startup and join in the combined .6 build.
 
@@ -96,11 +96,9 @@ Additional current work is recorded in [the current state archive](docs/handoff/
 
 **2026-12-27 · [Damp cellars](docs/rooms.md#damp-cellars) · [#3720](https://github.com/cybersicilian/exilecraft/issues/3720)** · Humidity now ages exposed timber and soils and grows planted mushrooms. Honeycomb or pressed plant oil seals wood. 58 rules tests and Java analysis passed. No Gradle build or game run.
 
-**2026-12-27 · [Nightly 0.1.0-alpha.20261227.6](http://exo/#/card/c-4b4446) · [#3722](https://github.com/cybersicilian/exilecraft/issues/3722)** · Include all current Exo work and the #3709 system requirement reduction in one release. The private client is separate from main. Integrate it with the launcher and gameplay changes before cutting .6. Keep .5 intact.
-
 **2026-12-27 · [Journal multiblocks](docs/multiblocks.md#plans-one-viewer-for-every-multiblock)** · 0af14bdfa upgrades Home to Blueprint at Act 6. Paper becomes a bookmark. Run PlanGameTest and check rejoin (#3716).
 
-**2026-12-27 · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Experimental Auto for supported packs up to 8192 MiB. Larger systems use Standard. Preserves custom flags and saves. Private .5-ram8.1 f5b0e2aa0058 on the 128 GiB Mac reached title in 250.6 s with a confirmed 4 GiB heap, 8020 MiB peak physical footprint and 15 full collections. Exited cleanly before connecting. No Windows pass. Coverage guard and label change for #3722 separately compiled and tested. See [memory budgets](docs/memory-budget.md).
+**2026-12-27 · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Ian chose Experimental Auto on eligible packs at up to 8192 MiB. Offline .6 Mac title in 241 s at 7.56 GiB peak sampled RSS with 4 GiB heap, 12 full GCs. Standard 149 s at 18.86 GiB. No 8 GB hardware claim. Title labels checked in files only.
 
 **2026-12-27 · [Foundry Keeper](docs/bosses/06-foundry-keeper.md)** · The Archivist requires the caller's own Act 4 or later and local night. Offline Java analysis and 264 simulated cases passed. Run FoundryGameTest on the next authorized build and check mixed-act visitors in [#3702](https://github.com/cybersicilian/exilecraft/issues/3702).
 
@@ -161,22 +159,21 @@ Further current-state details: [current state archive](docs/handoff/current-stat
 
 - Blocked, S, [#3720](https://github.com/cybersicilian/exilecraft/issues/3720) — Next requested full-pack build, run the three DampRoomsGameTest cases and check seal persistence.
 
-- Blocked, L, [#3722](https://github.com/cybersicilian/exilecraft/issues/3722) — Reconcile active Exo changes with the .5 tag and verify 8 GB multiplayer before releasing .6.
+- Human, M, [#3722](https://github.com/cybersicilian/exilecraft/issues/3722) — Check .6 title, join, hover, ordinary play and rejoin (#3708, #3710).
 
-- Agents, M, [#3721](https://github.com/cybersicilian/exilecraft/issues/3721) — Resolve 28 feedback calls and pass the action-bar audit.
+- Agents, M, [#3721](https://github.com/cybersicilian/exilecraft/issues/3721) — Audit clean. Exercise choices and verify full Checks on main.
 
-- Agents, M, [#3709](https://github.com/cybersicilian/exilecraft/issues/3709) — h-580711 measures joins and play on the private client. Verify the combined #3722 release and check Windows headroom on an 8 GB PC.
+- Human, M, [#3709](https://github.com/cybersicilian/exilecraft/issues/3709) — Measure multiplayer headroom on a physical 8 GB Windows PC.
 
 - Human, M, [#3716](https://github.com/cybersicilian/exilecraft/issues/3716) — Verify machine credit, Blueprint copies and drones.
 
-- Human, S, [#3715](https://github.com/cybersicilian/exilecraft/issues/3715) — On Nightly .5 verify owner, OP, denied guest and live key changes.
+- Human, S, [#3715](https://github.com/cybersicilian/exilecraft/issues/3715) — On Nightly .6 verify owner, OP, denied guest and live key changes.
 
 - Human, S, [#3712](https://github.com/cybersicilian/exilecraft/issues/3712) — Test plinth transfers, tier loss and cancellation with two players.
 
-- Human, S, [#3713](https://github.com/cybersicilian/exilecraft/issues/3713) — On Nightly .5 follow Lead, Silver and Dissonance with two players and verify private arrows and one gift per player.
-- Agents, M, [#3714](https://github.com/cybersicilian/exilecraft/issues/3714) — Reconcile Fathom ledger and compatibility rows until both progression checks pass.
+- Human, S, [#3713](https://github.com/cybersicilian/exilecraft/issues/3713) — On Nightly .6 follow Lead, Silver and Dissonance with two players and verify private arrows and one gift per player.
 
-- Human, M, [#3711](https://github.com/cybersicilian/exilecraft/issues/3711) — On Nightly .5 lift a partial melt, pour and forge a blank unaided. Check aim and heat on two clients.
+- Human, M, [#3711](https://github.com/cybersicilian/exilecraft/issues/3711) — On Nightly .6 lift a partial melt, pour and forge a blank unaided. Check aim and heat on two clients.
 
 - Agents, M, [#3710](https://github.com/cybersicilian/exilecraft/issues/3710) — Validate container hover and rejoin on .5 through Exilecraft.
 
@@ -240,9 +237,9 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 - [#3720](https://github.com/cybersicilian/exilecraft/issues/3720) · Verify wet and dry cellars, Spawn decay, mushroom beds and survival oil handling after a save and reload.
 
-- [#3722](https://github.com/cybersicilian/exilecraft/issues/3722) · Check off gameplay, artwork, the #3709 compact profile and paired delivery on the [release checklist](http://exo/#/card/c-4b4446). Test join, hover, ordinary play and rejoin. Verify total Windows memory and graphics headroom on an 8 GB PC before changing defaults or published requirements.
+- [#3722](https://github.com/cybersicilian/exilecraft/issues/3722) · [Released](http://exo/#/card/c-4b4446). Verify the remaining live player and device checks before any support claim.
 
-- [#3721](https://github.com/cybersicilian/exilecraft/issues/3721) · The [main audit](https://github.com/cybersicilian/exilecraft/actions/runs/52188383486) flagged 16 Java files at 4f40f93fa. Follow docs/feedback.md, preserve actionable choices and rerun `python3 tools/pack-audit/action_bar.py` and Checks.
+- [#3721](https://github.com/cybersicilian/exilecraft/issues/3721) · 716553790 and gameplay fixes cleared the audit. Check interactive choices and the rest of CI.
 
 - [#3709](https://github.com/cybersicilian/exilecraft/issues/3709) · Measure both multiplayer entries, tooltip, ordinary play and system pressure on 8 GB Windows hardware. Keep the automatic low-memory mode experimental until verified.
 
@@ -253,7 +250,6 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 - [#3712](https://github.com/cybersicilian/exilecraft/issues/3712) · Next paired Core/Frontier build with Iron’s, run HeartbloodAltarGameTest, check v3 panel, nine effects, sacrifices, storage on rejoin and boss recovery. Older nine-block bases need four pots and re-forming.
 
 - [#3713](https://github.com/cybersicilian/exilecraft/issues/3713) · Run CompassBearingGameTest and paired Survival checks, including full inventory, rejoin and Waymark.
-- [#3714](https://github.com/cybersicilian/exilecraft/issues/3714) · Separate audit failures in depths.csv and the compatibility matrix. Recheck the current index.
 
 - [#3711](https://github.com/cybersicilian/exilecraft/issues/3711) · Run CrucibleGameTest with Tinkers, CopperCastingGameTest, ForgeGameTest, CastAndFoldGameTest and ForgeHeatGameTest. Check both practice kits, including a cold strike, short pour and mid-draw reheat.
 
@@ -353,11 +349,16 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-27 17:25 MST** · codex-mcp-client · `main` `bd60324`→`7792ea9` (1 commit) · `h-bcf6b0` — Act 10 hints 7792ea9645. All 30 tests passed. **Next:** Check Frontier in #3722. **Decided:** Fix both routes at their source.
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-27 17:37 MST** · codex-mcp-client · `h-b90e50` — Nightly .6 and launcher 105 shipped. **Next:** RAM UI owns the two joins. **Issues:** closed #3714.
 - **2026-12-27 17:36 MST** · codex-mcp-client · `h-1de3e4` — Expanded the title rotation from 48 to 128 unique MOTDs. **Next:** Included in source for the next regular pack release.
 - **2026-12-27 17:35 MST** · codex-mcp-client · `h-6f449b` — 8bf36fdb9 · Parched rooms dry mud, roots, sponges and moss and raise fire odds (#3725). **Next:** Verify DryRoomsGameTest and survival fire recovery in the next requested build. **Issues:** opened #3725.
 - **2026-12-27 17:33 MST** · codex-mcp-client · `h-b41c41` — Refreshed Exilecraft MOTDs with 48 title lines, reload rotation, compact placement and two-line private and playtest greetings. **Next:** Include the pack config in the next regular release.
 - **2026-12-27 17:25 MST** · codex-mcp-client · `h-bcf6b0` — Act 10 hints 7792ea9645. **Next:** Check Frontier in #3722.
 - **2026-12-27 17:25 MST** · me · `h-676bf1` — Refreshed progression coverage and matrix reports for #3714 against an isolated current-source index; earlier commit 716553790 fixed ledger and matrix references. **Next:** Complete #3714 with a full current pack index including immersivelanterns-1.0.7.jar; the shared default index is stale.
+- **2026-12-27 17:04 MST** · codex-mcp-client · `h-65910b` — Sacrificial Plinth #3712 · Nine tiered rituals, offhand sacrifices, storage-only chalices, portable Blood Vessels and animated Dusk UI.
+- **2026-12-27 17:03 MST** · codex-mcp-client · `h-40cc58` — 3803e13498 · Dry-room rack curing, saunas and wider material weathering (#3723). **Next:** Run rack and sauna GameTests and survival checks in the next requested pack build (#3723). **Issues:** opened #3723.
+- **2026-12-27 17:02 MST** · me · `h-3b7c71` — Guard Draconic crystal ticks in Ponder worlds (#3717). **Next:** Build and run the full client: open from guide and crystal, play all beats, close and repeat; test a real linked pair.
+- **2026-12-27 16:59 MST** · codex-mcp-client · `h-3e368a` — Act 6 journal Blueprint replaces paper plans with drafting, copy and direct drone construction (#3716). **Next:** Combined build owner #3722 to run PlanGameTest with MineTorio and check J, bench painting, copy bounds, rotation, rejoin, ownership and supplied roboport on a remote server (#3716).
 <!-- /composite:deltas -->
 
 Earlier 27 December entries are in [the dated archive](docs/handoff/deltas-2026-12-27.md). Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
