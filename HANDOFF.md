@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 12:45 MST, by me: Made Davy low flame reachable in fresh deep stone and refresh on sky cuts (#3758). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 12:46 MST, by codex-mcp-client: Combined 10 opt-in model and rendering controls with the 85-byte Decocraft default for both profiles (#3709). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -101,7 +101,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-28 · [One-game recording](docs/play-capture.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · [#3750](https://github.com/cybersicilian/exilecraft/issues/3750) needs launcher and Core together. Diagnostics → Record & play stays local. [Windows invitation](docs/play-capture.md#windows-playtest-invitation) needs paired Core, launcher, Worker and separate EXE. Check Play & share, /perfwatch and /stopperf after clearance. The reader recovered samples after a forced JVM exit. Offline launcher, frame replay, simulated Win64 and reader passed. Verify both packaged JARs and a Windows join, rejoin and normal launch.
 
-**2026-12-28 · [Compact pacing](docs/compact-pacing.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · 14 simulated hardware profiles and texture reload checks passed. 102 launcher options. Four adaptive levels control idle meshes, layers, spare buffers, terrain, Auto view and particles. Native fixture and simulated [Windows timeline](docs/performance.md#check-a-windows-multiplayer-session) passed. Compare actions, paging and p99 on the actual PC. Opt-in Light keeps Auto skins and parks five groups. Both launchers verified 23 copied pins. [Five remote trials](docs/play-measurements.md#compact-multiplayer-trials-on-8) await #3750 clearance and h-d65612. [Exo](http://exo/#/schedule?tab=routines&routine=rn-0c3f46f0564701b442eb0344) · 4096 MiB, 60 FPS. No .8 RAM credit. Check both players and 8 GB Windows.
+**2026-12-28 · [Compact pacing](docs/compact-pacing.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · 14 simulated hardware profiles and texture reload checks passed. 112 launcher options include ten new [opt-ins](docs/launcher-optimizations.md). [Decocraft](docs/mesh-memory.md) keeps its 85-byte default. Four adaptive levels control idle meshes, layers, spare buffers, terrain, Auto view and particles. Native fixture and simulated [Windows timeline](docs/performance.md#check-a-windows-multiplayer-session) passed. Compare actions, paging and p99 on the actual PC. Opt-in Light keeps Auto skins and parks five groups. Both launchers verified 23 copied pins. [Five remote trials](docs/play-measurements.md#compact-multiplayer-trials-on-8) await #3750 clearance and h-d65612. [Exo](http://exo/#/schedule?tab=routines&routine=rn-0c3f46f0564701b442eb0344) · 4096 MiB, 60 FPS. No .8 RAM credit. Check both players and 8 GB Windows.
 
 **2026-12-28 · Carving [#3752](https://github.com/cybersicilian/exilecraft/issues/3752)** · Enclosed waste can be pared without tearing retained wood; all 23 shipped wood masks have a clean rule-level cut order. Targeted Java checks passed. Full-pack selection, output, grades, stock variant and bone/soft-stock/blade regression remain to be verified on a matching build; issue stays open.
 
@@ -350,6 +350,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-28 12:46 MST** · codex-mcp-client · `h-26ba11` — Combined 10 opt-in model and rendering controls with the 85-byte Decocraft default for both profiles (#3709). **Next:** #3750 h-d65612 include this source and ten keys in the combined review.
 - **2026-12-28 12:45 MST** · me · `h-b3a9e3` — Made Davy low flame reachable in fresh deep stone and refresh on sky cuts (#3758). **Next:** Run DeepMineGameTest and demonstrate all three readings in a fresh survival world; keep #3758 open until verified.
 - **2026-12-28 12:44 MST** · codex-mcp-client · `h-57fc19` — Windows playtest invitation and automatic performance samples (#3709). **Next:** Keep #3750 hold.
 - **2026-12-28 12:41 MST** · codex-mcp-client · `h-d9f4ce` — Paired .8 trials and cut audit (#3709); h-d65612 runs docs/content-consolidation.md after #3750.

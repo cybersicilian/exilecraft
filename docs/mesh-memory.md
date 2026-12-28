@@ -220,6 +220,66 @@ Use `-Dexilecraft.optimize.punchySnapshots=false` to disable just this sharing.
 The existing `punchy` option gates the whole tuning mixin, pinned to 3.2c. No changes
 to Punchy Moves, resource pack selection or geometry loading are required.
 
+## Large furniture models
+
+**Large furniture models** (`exilecraft.optimize.furnitureColumns`) requires **Furniture
+geometry**. It is experimental and off on Auto in both profiles. The default layout
+below still stores 85 bytes per face before compression. This experiment splits the
+same words into a normal and four XYZ triples, then eight UV words and a flag byte.
+Finishes can share equal compressed geometry through weak references. An exact match
+against the previous raw geometry in the same scratch buffer skips recompression.
+Texture coordinates, sprite and flags stay with each page.
+
+Each bake or read checks out its scratch space exclusively. The collector can reclaim
+idle buffers. First use restores independent editable vertices and releases that page's
+compressed data. Lists from 1,537 to 4,608 quads can use two or three balanced pages.
+Indexed access opens just one page. Iterating or editing opens the whole list, keeping
+previously returned objects. Any unsupported vertex leaves the entire input unchanged.
+
+## Furniture rotations
+
+**Furniture rotations** (`exilecraft.optimize.furnitureTransforms`) requires **Furniture
+models**. It defaults off in both modes. Decocraft 3.0.11 checks each vertex rotation
+against a new identity matrix. The hook uses one private identity for exact JOML Matrix4f
+comparisons. Subclasses still receive a fresh argument. Each model bake can also reuse
+one local matrix for an absent rotation or a fixed vanilla BlockModelRotation. Other model
+states still supply a fresh transform per face. Recheck these assumptions on upgrades.
+
+## Furniture parts
+
+**Furniture parts** (`exilecraft.optimize.furnitureIndex`) requires **Furniture models**.
+It defaults off and works independently of face packing. After the loader links a bundled
+model, equal names and type strings share storage within that model. Outliner cubes reuse
+the immutable UUID of their part. The loader copies the completed HashMap into a fastutil
+open hash map. Both are unordered. Check seat and animation readers on upgrades.
+Custom map types and resource-manager Reader loads keep their original index.
+
+### Comparing the options
+
+Run `~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-furniture.sh "$GAME" --bounded`
+with Java 21 and the managed game directory. The 240 MiB test compares all three options
+off and on with the default geometry and face optimizations enabled. It measures after
+collection before opening any furniture and again after 881 seeded opens. It then releases
+the variants as it checks every remaining face. The regular 640 MiB check retains them all.
+Both compare ordered attributes, model metadata, 16 block rotations and a state that
+changes on every face. The atlas is simulated. Test startup, animated seats, placement,
+first draws, reload and reconnect in both profiles before changing defaults.
+
+With the .7 catalog and the 85-byte default, the bounded test measured these heap
+increases in MiB over a warmed baseline. Both profiles had the same rounded values.
+
+| Decocraft catalog | Default | All three options on |
+|---|---:|---:|
+| Quads packed out of 964,046 | 749,818 | 962,858 |
+| Before first use | 93.56 | 40.75 |
+| After 881 opens | 121.57 | 78.31 |
+
+Bake thread allocation fell from 1,150–1,151 to 661–663 MiB. This is cumulative
+allocation. CPU timing varied. In Standard, the 95th percentile CPU time for the first
+read in the initial 881 opens rose from 0.155 to 0.191 ms. In Compact it fell from
+0.427 to 0.117 ms. Large lists previously returned immediately and can now take
+extra time to open. These are single samples and do not establish FPS or process RAM.
+
 ## Decocraft furniture
 
 [Decocraft 3.0.11](../pack/mods/decocraft.pw.toml) cached 635 unique models in 13 batches
@@ -317,3 +377,36 @@ The 15.63 MiB payload difference assumes every eligible list is resident and uno
 It vanishes as lists open. Allocation totals count transient work and cannot be
 added to retained memory. Neither replay measures process footprint or FPS. Repeat
 the client checks above with the renderer mixins active after #3750 clearance.
+
+### Punchy snapshot names
+
+The experimental **Punchy snapshot names** switch (`exilecraft.optimize.poseKeys`) requires
+Punchy pose snapshots. Auto leaves it off in both profiles. In Punchy 3.2c, two privately
+held comparison snapshots with the same names in the same order can share a lookup table.
+They keep their own poses. Export reuses JSON for repeated poses within a single copy,
+up to 512 Ki characters. The encoder releases that temporary cache before returning.
+Opening a snapshot for editing restores its own mutable map.
+
+The index accepts plain HashMaps of 1,024 to 262,144 rows with repeated poses. It verifies
+that rebuilding the editor map preserves iteration order. Out-of-order buckets, more than
+eight names in one bucket, null keys, non-ASCII names, names longer than 1,024 characters
+or a total over 16 MiB keep the existing map.
+
+The snapshot test above accepts an optional third argument with one unique item ID per
+line. It checks ordered lookup, independent edits, comparisons, exact compressed bytes,
+collision handling and fallback. A Java 21 replay used 32,979 names from installed item
+models, including 11,464 from Every Compat, with synthetic pose assignments. To check
+overlap with Java string sharing, this comparison used a 256 MiB G1 heap, deduplication
+from age one, a retained input list and repeated collections. The regular test uses
+Serial GC. The reference includes the existing pose sharing in both profiles.
+
+| MiB in the fixture | Reference | Compact indexed | Standard indexed |
+|---|---:|---:|---:|
+| Total allocated on the capture thread for two snapshots and export | 193.05 | 72.93 | 72.93 |
+| Retained after lookups and two comparisons | 5.13 | 2.64 | 2.69 |
+| Retained after opening both snapshots for editing | 26.23 | 26.18 | 26.23 |
+
+Each retained figure is the post-GC increase over a populated fixture. Opening both
+snapshots took 8 to 10 ms of additional thread CPU time in these single samples. Check
+reload and editor latency, process footprint and frame times in matched game sessions
+before changing defaults.

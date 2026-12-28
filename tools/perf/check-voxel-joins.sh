@@ -24,7 +24,8 @@ from pathlib import Path
 import json, sys, zipfile
 out=Path(sys.argv[1])
 config=json.loads(Path('mods/exile-core/src/main/resources/exile_core.compat.mixins.json').read_text())
-for file,hooks in [('input/turns.json',['voltaic.VoltaicTurnsMixin']),
+for file,hooks in [('input/chair.json',['macaw.ChairRotationsMixin']),
+                   ('input/turns.json',['voltaic.VoltaicTurnsMixin']),
                    ('gridclasses/grid.json',['neoforge.AxisMixin','neoforge.GridJoinMixin'])]:
     for h in hooks:
         if config['client'].count(h)!=1 or h in config['mixins']: raise SystemExit('Missing or misplaced '+h)
@@ -42,14 +43,24 @@ jc=(javac -J-XX:ActiveProcessorCount=1 -J-XX:TieredStopAtLevel=1 -proc:none --re
 jvm=(java -Xmx192m -XX:ActiveProcessorCount=1 -XX:+UseSerialGC -Xbatch -ea)
 tests="$PWD/tools/perf/voxel"
 "${jc[@]}" -cp "$cp" -d "$out/input" tools/perf/frames/OfflineMixin.java \
-    "$core"/mixin/compat/voltaic/VoltaicTurnsMixin.java "$tests"/{LithiumShapes,WeaveTurns,TurnCheck}.java
+    "$core"/mixin/compat/voltaic/VoltaicTurnsMixin.java "$core"/client/perf/QuarterTurn.java \
+    "$tests"/{LithiumShapes,WeaveTurns,TurnCheck,QuarterCheck,AxisCheck}.java
 "${jc[@]}" -cp "$out/input:$cp" -d "$out/gridclasses" "$core"/client/perf/GridJoin.java \
     "$core"/mixin/compat/neoforge/{AxisMixin,GridJoinMixin}.java "$tests"/WeaveGrid.java
+furniture="$game/mods/mcw-furniture-3.4.1-mc1.21.1neoforge.jar"
+[[ -f "$furniture" ]] || { echo "Missing $furniture" >&2; exit 1; }
+"${jc[@]}" -cp "$out/input:$cp" -d "$out/input" "$core"/client/perf/ChairRotations.java \
+    "$core"/mixin/compat/macaw/ChairRotationsMixin.java "$tests"/chairs/*.java
 cd "$out"
 base="input:$cp"
 grid="gridwoven:gridclasses:$base"
 "${jvm[@]}" -XX:TieredStopAtLevel=1 -cp "$base" WeaveTurns
 "${jvm[@]}" -XX:TieredStopAtLevel=1 -cp "gridclasses:$base" WeaveGrid
+"${jvm[@]}" -XX:TieredStopAtLevel=1 -cp "$grid:$furniture" WeaveChairs
+for mode in off on; do "${jvm[@]}" -cp "$mode:$grid:$furniture" Probe "$mode"; done
+cmp off.trace on.trace
+echo 'PASS matching chair writes, coordinate bits and ordered collision boxes'
+if [[ "${2:-}" == --chairs-only ]]; then exit 0; fi
 "${jc[@]}" -cp "testout:$grid" -d testout "$tests"/{GridCheck,GridCost}.java
 "${jvm[@]}" -cp "testout:$grid" net.minecraft.world.phys.shapes.GridCheck
 "${jvm[@]}" -cp "testout:$grid" net.minecraft.world.phys.shapes.GridCost
@@ -59,3 +70,4 @@ grid="gridwoven:gridclasses:$base"
 "${jvm[@]}" -cp "woven:$grid" TurnCheck combined
 for mode in turns grid combined; do cmp stock.boxes "$mode.boxes"; done
 echo 'PASS all four ordered shape captures match'
+"${jvm[@]}" -cp "woven:$grid" QuarterCheck

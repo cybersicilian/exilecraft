@@ -13,18 +13,25 @@ enum Optimization {
     GEOMETRY("geometry", "GeckoLib meshes", "Pack eligible geometry until the renderer needs its vertices.", Rule.SHARED),
     PUNCHY_GEO("punchyGeometry", "Punchy model loading", "Read unmapped Punchy models only when requested.", Rule.SHARED),
     STREAM("streamGeometry", "Stream models", "Read model JSON in small pieces while loading.", Rule.SHARED),
+    COLD_CLIPS("coldClips", "Frontier animations", "Experimental. Expand bundled clips on first use. Requires Animation keys.", Rule.EXPERIMENTAL),
     KEYS("animationKeys", "Animation keys", "Share identical animation keys without changing timing.", Rule.SHARED),
     DECO("decocraft", "Furniture models", "Skip unused editor images in furniture models.", Rule.SHARED),
     DECO_FACES("decocraftFaces", "Furniture faces", "Share identical texture coordinates on matching furniture faces.", Rule.SHARED),
     DECO_QUADS("decocraftQuads", "Furniture geometry", "Pack finished furniture surfaces into smaller lists.", Rule.SHARED),
+    FURNITURE_TRANSFORMS("furnitureTransforms", "Furniture rotations", "Experimental. Reuse rotation matrices while preparing furniture. Requires Furniture models.", Rule.EXPERIMENTAL),
+    FURNITURE_INDEX("furnitureIndex", "Furniture parts", "Experimental. Share repeated names and IDs within furniture models. Requires Furniture models.", Rule.EXPERIMENTAL),
+    FURNITURE_COLUMNS("furnitureColumns", "Large furniture models", "Experimental. Use smaller tables for Decocraft surfaces and open large models in sections. Requires Furniture geometry.", Rule.EXPERIMENTAL),
     ENTRY_RULES("entryRules", "Block registration rules", "Skip regular expression compilation for plain wood and leaf names in Every Compat.", Rule.SHARED),
     FOLDERS("generatedFolders", "Generated resource folders", "Reuse folder lookups when Moonlight generates resources.", Rule.SHARED),
     GEN_NAMES("generatedNames", "Generated file names", "Experimental. Keep fewer names after loading. Full listings can temporarily use more memory.", Rule.EXPERIMENTAL),
     VARIANTS("exactVariants", "Block model variants", "Reuse exact matches when loading block state models.", Rule.SHARED),
+    CHISEL_SAMPLES("chiselSamples", "Chiseled block samples", "Experimental. Reuse the block list when Chisels & Bits creates its example item.", Rule.EXPERIMENTAL),
     REGISTRY("registryNames", "Registry names", "Reuse names during Carry On rule checks.", Rule.SHARED),
     PUNCHY("punchy", "Model exports", "Compress the backup copy of Punchy model data.", Rule.SHARED),
+    ATLAS_UPLOAD("atlasUpload", "Mac texture uploads", "Experimental. Send large sprites in smaller groups of rows on Apple GPUs.", Rule.EXPERIMENTAL),
     ATLAS_ROWS("atlasRows", "Atlas layout", "Experimental. Repack texture rows. Sodium may show seams.", Rule.EXPERIMENTAL),
     SNAPSHOTS("punchySnapshots", "Punchy pose snapshots", "Share equal item poses until the animation editor needs them.", Rule.SHARED),
+    POSE_KEYS("poseKeys", "Punchy snapshot names", "Experimental. Store matching item names once until you edit poses. Requires Punchy pose snapshots.", Rule.EXPERIMENTAL),
     PACING("framePacing", "Frame pacing", "Pace terrain work and trim caches under pressure. In multiplayer, Auto can temporarily limit particles and view.", Rule.COMPACT),
     LIGHT("lightEffects", "Light effects", "Lighter menus, particles and sound. Keeps 3D skins. Up to 60 FPS. Applies next launch.", Rule.EXPERIMENTAL),
     CLOSE("closeLauncher", "Close Exilecraft on game start", "Free launcher memory. Minecraft and Prism stay open.", Rule.COMPACT),
@@ -41,8 +48,11 @@ enum Optimization {
     PANORAMAS("panoramaCopies", "Skip menu copies", "Keep menu panoramas out of the block texture atlas.", Rule.SHARED),
     SABLE_PROPERTIES("sableProperties", "Block physics", "Share identical Sable properties across block states.", Rule.SHARED),
     PROPERTY_LAYOUTS("propertyLayouts", "Property layouts", "Reuse matching property indexes across blocks.", Rule.SHARED),
+    CHAIR_ROTATIONS("chairRotations", "Chair rotations", "Experimental. Reuse matching chair shapes across wood types in Macaw's Furniture.", Rule.EXPERIMENTAL),
     SHAPE_CACHES("shapeCaches", "Block shapes", "Share matching collision and lighting data across block states.", Rule.SHARED),
+    WALL_SHAPES("wallShapes", "Wall shapes", "Experimental. Share matching wall outlines and collision shapes during loading.", Rule.EXPERIMENTAL),
     VOLTAIC_TURNS("voltaicTurns", "Machine shapes", "Reuse quarter turns when loading machine collision shapes.", Rule.SHARED),
+    VOLTAIC_BATCHES("voltaicBatches", "Batch machine boxes", "Experimental. Simplify eligible machine shapes once per quarter turn. Requires Machine shapes.", Rule.EXPERIMENTAL),
     VOXEL_JOINS("voxelJoins", "Shape unions", "Reduce temporary objects when combining block shapes.", Rule.SHARED),
     INGREDIENT_CHECKS("ingredientChecks", "Recipe book checks", "Check simple ingredients without expanding entire item tags during login.", Rule.SHARED),
     TEMPLATE_POSITIONS("templatePositions", "Structure coordinates", "Reuse identical local positions across structure templates.", Rule.SHARED),
@@ -162,10 +172,15 @@ enum Optimization {
         return switch(this) {
             case PUNCHY, PUNCHY_GEO -> FIRST;
             case SNAPSHOTS -> PUNCHY;
+            case POSE_KEYS -> SNAPSHOTS;
             case DECO_FACES, DECO_QUADS -> DECO;
+            case VOLTAIC_BATCHES -> VOLTAIC_TURNS;
             case AIR_SCAN -> AMBIENCE;
+            case FURNITURE_COLUMNS -> DECO_QUADS;
+            case FURNITURE_INDEX, FURNITURE_TRANSFORMS -> DECO;
             case SKY, SHADERS -> IRIS;
             case LOCATIONS, SCOPE_PROBE -> TITLE;
+            case COLD_CLIPS -> KEYS;
             case GEN_NAMES -> FOLDERS;
             default -> null;
         };
@@ -272,7 +287,8 @@ enum Optimization {
             int at=args.indexOf(MARKER);
             if(at<0) return EMPTY;
             String raw=args.substring(at+MARKER.length()).split("\\s",2)[0];
-            if(raw.length()>1024) return EMPTY;
+            // A full set of manual choices can exceed 1 KiB. Keep the input bounded.
+            if(raw.length()>2048) return EMPTY;
             var tokens=Arrays.asList(raw.split(","));
             var result=new EnumMap<Optimization,Boolean>(Optimization.class);
             for(var o:values()) {

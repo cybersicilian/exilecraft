@@ -4,10 +4,19 @@ import com.cybersicilian.exile_core.client.perf.PackedMap;
 import com.google.common.collect.ForwardingMap;
 import com.google.gson.*;
 import com.google.gson.reflect.TypeToken;
+import com.google.gson.stream.JsonReader;
+import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
+import java.lang.ref.WeakReference;
+import java.nio.charset.StandardCharsets;
+import java.util.AbstractMap;
+import java.util.AbstractSet;
 import java.util.HashMap;
 import java.util.IdentityHashMap;
+import java.util.Iterator;
 import java.util.Map;
+import java.util.NoSuchElementException;
+import java.util.Set;
 import punchy.config.PunchyTuningConfig.Data;
 import punchy.config.PunchyTuningConfig.Pose;
 import punchy.config.PunchyTuningConfig.SideSet;
@@ -30,7 +39,8 @@ public final class PunchyExportSnapshot {
     public static Data copy(Data source) throws IOException {
         Data copy = DATA.fromJson(HEADER.toJsonTree(source), Data.class);
         // Serialization is read-only. Avoid expanding the initial capture to make its export copy.
-        copy.itemSpecific = new PackedMap<>(DATA, ITEMS, forComparison(source.itemSpecific));
+        copy.itemSpecific = source.itemSpecific instanceof Capture capture
+                ? capture.export() : new PackedMap<>(DATA, ITEMS, source.itemSpecific);
         return copy;
     }
 
@@ -127,15 +137,198 @@ public final class PunchyExportSnapshot {
         }
     }
 
-    // The captured HashMap is exclusively owned and retains the original iteration order.
+    // Only entries known to repeat in this privately owned snapshot qualify. The
+    // key order, omission of null fields and the compressed format stay with Gson.
+    private static final class ExportRows extends TypeAdapter<SpecificEntry> {
+        private static final TypeAdapter<SpecificEntry> ORIGINAL = DATA.getAdapter(SpecificEntry.class);
+        private IdentityHashMap<SpecificEntry, String> encoded = new IdentityHashMap<>();
+        private int budget = 512 * 1024;
+
+        ExportRows(Map<SpecificEntry, Rule> shared) {
+            for (var row : shared.keySet()) encoded.put(row, "");
+        }
+
+        @Override public void write(JsonWriter out, SpecificEntry row) throws IOException {
+            if (row != null && row.getClass() != SpecificEntry.class) {
+                DATA.toJson(row, row.getClass(), out);
+                return;
+            }
+            String json = encoded == null ? null : encoded.get(row);
+            if (json == null || (json.isEmpty() && budget <= 0)) {
+                ORIGINAL.write(out, row);
+                return;
+            }
+            if (json.isEmpty()) {
+                json = DATA.toJson(row, SpecificEntry.class);
+                budget -= json.length();
+                if (budget >= 0) encoded.put(row, json);
+            }
+            out.jsonValue(json);
+        }
+
+        @Override public SpecificEntry read(JsonReader in) throws IOException {
+            return ORIGINAL.read(in);
+        }
+    }
+
+    // Index just the immutable names. Keep neither values nor the source map here.
+    // The two comparison snapshots frequently have identical keys in encounter order.
+    private static final class Names {
+        // Keep the name storage below G1's large-object threshold even on small heaps.
+        private static final int SHIFT = 18;
+        private static final int PAGE = 1 << SHIFT;
+        private final byte[][] text;
+        private final int[] offsets;
+        private final int[] bases;
+        private final byte[] buckets;
+
+        private Names(int size, int bytes, int capacity) {
+            text = new byte[(bytes + PAGE - 1) >>> SHIFT][];
+            for (int i = 0; i < text.length; i++) text[i] = new byte[Math.min(PAGE, bytes - i * PAGE)];
+            offsets = new int[size + 1];
+            bases = new int[(capacity >>> 4) + 1];
+            buckets = new byte[capacity + 1];
+        }
+
+        // One absolute row per 16 buckets. At most eight names per bucket means a
+        // relative start is at most 15 * 8, which fits even in a signed byte.
+        private void mark(int slot, int row) {
+            if ((slot & 15) == 0) bases[slot >>> 4] = row;
+            buckets[slot] = (byte)(row - bases[slot >>> 4]);
+        }
+
+        private int start(int slot) {
+            return bases[slot >>> 4] + buckets[slot];
+        }
+
+        private int bucket(String key) {
+            int h = key.hashCode();
+            return (h ^ (h >>> 16)) & (buckets.length - 2);
+        }
+
+        private boolean equal(int row, String key) {
+            int start = offsets[row];
+            if (key == null || key.length() != offsets[row + 1] - start) return false;
+            for (int i = 0; i < key.length(); i++)
+                if (key.charAt(i) != text[(start + i) >>> SHIFT][(start + i) & (PAGE - 1)]) return false;
+            return true;
+        }
+
+        private boolean matches(Map<String, ?> items) {
+            if (items.size() + 1 != offsets.length) return false;
+            int i = 0;
+            for (String key : items.keySet()) if (!equal(i++, key)) return false;
+            return true;
+        }
+
+        // Use the existing iteration order only if hashes form contiguous, short runs.
+        // Also replay the exact editor construction before releasing the original table.
+        static Names build(Map<String, ?> items) {
+            int n = items.size();
+            int bytes = 0;
+            for (String key : items.keySet()) {
+                if (key == null || key.length() > 1024 || (bytes += key.length()) > 16 * 1024 * 1024)
+                    return null;
+            }
+            int capacity = Integer.highestOneBit((4 * n - 1) / 3) << 1;
+            Names names = new Names(n, bytes, capacity);
+            int i = 0, end = 0, bucket = -1;
+            var replay = HashMap.<String, Boolean>newHashMap(n);
+            for (String key : items.keySet()) {
+                int slot = names.bucket(key);
+                if (slot < bucket) return null;
+                while (bucket < slot) names.mark(++bucket, i);
+                if (i - names.start(slot) >= 8) return null;
+                for (int j = 0; j < key.length(); j++) {
+                    char c = key.charAt(j);
+                    if (c > 127) return null;
+                    names.text[end >>> SHIFT][end & (PAGE - 1)] = (byte)c;
+                    end++;
+                }
+                names.offsets[++i] = end;
+                replay.put(key, Boolean.TRUE);
+            }
+            while (bucket < capacity) names.mark(++bucket, n);
+            return names.matches(replay) ? names : null;
+        }
+
+        private String read(int row) {
+            int start = offsets[row], length = offsets[row + 1] - start;
+            if (length == 0) return "";
+            int page = start >>> SHIFT, index = start & (PAGE - 1);
+            if (index + length <= PAGE)
+                return new String(text[page], index, length, StandardCharsets.US_ASCII);
+            // Names are at most 1,024 bytes. Only one name can straddle a boundary.
+            byte[] joined = new byte[length];
+            System.arraycopy(text[page], index, joined, 0, PAGE - index);
+            System.arraycopy(text[page + 1], 0, joined, PAGE - index, length - (PAGE - index));
+            return new String(joined, StandardCharsets.US_ASCII);
+        }
+    }
+
+    /** Private comparison view. Reading one baseline value allocates nothing. */
+    private static final class Snapshot extends AbstractMap<String, SpecificEntry> {
+        private static volatile WeakReference<Names> recent = new WeakReference<>(null);
+        private final Names keys;
+        private final SpecificEntry[] rows;
+
+        private Snapshot(Names keys, Map<String, SpecificEntry> source) {
+            this.keys = keys;
+            rows = source.values().toArray(SpecificEntry[]::new);
+        }
+
+        static Map<String, SpecificEntry> pack(Map<String, SpecificEntry> source) {
+            if (source.getClass() != HashMap.class || source.size() > 262144) return source;
+            Names keys = recent.get();
+            if (keys == null || !keys.matches(source)) {
+                keys = Names.build(source);
+                if (keys == null) return source;
+                recent = new WeakReference<>(keys);
+            }
+            return new Snapshot(keys, source);
+        }
+
+        @Override public int size() { return rows.length; }
+
+        @Override public SpecificEntry get(Object key) {
+            if (!(key instanceof String name)) return null;
+            int slot = keys.bucket(name);
+            for (int i = keys.start(slot), end = keys.start(slot + 1); i < end; i++)
+                if (keys.equal(i, name)) return rows[i];
+            return null;
+        }
+
+        @Override public Set<Entry<String, SpecificEntry>> entrySet() {
+            return new AbstractSet<>() {
+                @Override public int size() { return rows.length; }
+                @Override public Iterator<Entry<String, SpecificEntry>> iterator() {
+                    return new Iterator<>() {
+                        int next;
+                        @Override public boolean hasNext() { return next < rows.length; }
+                        @Override public Entry<String, SpecificEntry> next() {
+                            if (!hasNext()) throw new NoSuchElementException();
+                            return new SimpleImmutableEntry<>(keys.read(next), rows[next++]);
+                        }
+                    };
+                }
+            };
+        }
+
+        HashMap<String, SpecificEntry> restore() {
+            var map = HashMap.<String, SpecificEntry>newHashMap(rows.length);
+            for (int i = 0; i < rows.length; i++) map.put(keys.read(i), rows[i]);
+            return map;
+        }
+    }
+
+    // Each capture owns its values. The optional index shares only the immutable key storage.
     // Share only behind this boundary. Before exposing any view or value, restore independent
     // mutable entries in place. Bound the scratch index even for packs with all-unique poses.
     private static final class Capture extends ForwardingMap<String, SpecificEntry> {
-        private final Map<String, SpecificEntry> items;
+        private volatile Map<String, SpecificEntry> items;
         private Map<SpecificEntry, Rule> shared = new IdentityHashMap<>();
 
         Capture(Map<String, SpecificEntry> items) {
-            this.items = items;
             var templates = new HashMap<Rule, SpecificEntry>();
             items.replaceAll((key, e) -> {
                 if (!plain(e)) return e;
@@ -150,16 +343,32 @@ public final class PunchyExportSnapshot {
                 if (templates.size() < 4096) templates.put(rule, e);
                 return e;
             });
+            this.items = !shared.isEmpty() && Boolean.getBoolean("exilecraft.optimize.poseKeys")
+                    ? Snapshot.pack(items) : items;
         }
 
         @Override public int size() { return items.size(); }
 
+        private synchronized PackedMap<SpecificEntry> export() throws IOException {
+            if (!(items instanceof Snapshot)) return new PackedMap<>(DATA, ITEMS, items);
+            var adapter = new ExportRows(shared);
+            try {
+                var codec = DATA.newBuilder().registerTypeAdapter(SpecificEntry.class, adapter).create();
+                return new PackedMap<>(codec, ITEMS, items);
+            } finally {
+                // PackedMap keeps its decoder. Let go of every source pose before returning.
+                adapter.encoded = null;
+            }
+        }
+
         @Override protected synchronized Map<String, SpecificEntry> delegate() {
             if (shared != null) {
-                items.replaceAll((key, e) -> {
+                var mutable = items instanceof Snapshot snapshot ? snapshot.restore() : items;
+                mutable.replaceAll((key, e) -> {
                     var rule = shared.get(e);
                     return rule == null ? e : rule.make();
                 });
+                items = mutable;
                 shared = null;
             }
             return items;

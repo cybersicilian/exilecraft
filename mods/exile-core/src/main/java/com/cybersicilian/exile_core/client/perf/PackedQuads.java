@@ -1,11 +1,16 @@
 package com.cybersicilian.exile_core.client.perf;
 
 import com.google.common.collect.ForwardingList;
+import com.google.common.collect.Interner;
+import com.google.common.collect.Interners;
+import java.lang.ref.WeakReference;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.RandomAccess;
+import java.util.concurrent.atomic.AtomicReference;
 import net.jpountz.lz4.LZ4Factory;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
@@ -19,53 +24,154 @@ public final class PackedQuads extends ForwardingList<BakedQuad> implements Rand
     private static final int STRIDE = STORED * Integer.BYTES + 1;
     private static final Direction[] DIRECTIONS = Direction.values();
 
+    private static final int PAGE = 1536;
+    // One normal and four XYZ triples. In split pages the eight UV words and flags follow.
+    private static final int BODY = 13 * Integer.BYTES;
+
+    // The interner has weak keys. Its entries never contain models, sprites or
+    // mutable quads. Equality checks the full bytes even on a hash collision.
+    private record Geometry(byte[] bytes) {
+        static final Interner<Geometry> pool = Interners.newWeakInterner();
+        @Override public int hashCode() { return Arrays.hashCode(bytes); }
+        @Override public boolean equals(Object o) {
+            return this == o || o instanceof Geometry g && Arrays.equals(bytes, g.bytes);
+        }
+    }
+
+    private Geometry geometry;
+    private final boolean columns;
+    private PackedQuads[] pages;
     private final TextureAtlasSprite sprite;
     private final int count;
     private byte[] packed;
     private volatile List<BakedQuad> live;
 
-    private PackedQuads(TextureAtlasSprite sprite, int count, byte[] packed) {
+    private PackedQuads(TextureAtlasSprite sprite, int count, byte[] packed, boolean columns, PackedQuads[] pages) {
+        this.columns = columns;
+        this.pages = pages;
         this.sprite = sprite;
         this.count = count;
         this.packed = packed;
     }
 
     public static List<BakedQuad> pack(List<BakedQuad> source) {
-        // Cap scratch space and first access work per model. Reject unfamiliar layouts as a unit.
-        if (source == null || source.getClass() != ArrayList.class || source.size() < 24 || source.size() > 1536)
-            return source;
+        boolean columns = Boolean.getBoolean("exilecraft.optimize.furnitureColumns");
+        if (source == null || source.getClass() != ArrayList.class || source.size() < 24
+                || source.size() > (columns ? 3 * PAGE : PAGE)) return source;
         var first = source.getFirst();
         if (first == null || first.getClass() != BakedQuad.class || first.getSprite() == null) return source;
         var sprite = first.getSprite();
-        // Group corresponding words across faces for LZ4, then one flag byte per face.
-        // This buffer never leaves the JVM. Native order preserves raw position and UV bits.
-        int count = source.size();
-        var data = ByteBuffer.allocate(STRIDE * count).order(ByteOrder.nativeOrder());
-        int step = count * Integer.BYTES;
-        int flags = STORED * step;
-        for (int i = 0; i < count; i++) {
-            var quad = source.get(i);
+        int n = source.size();
+        if (n <= PAGE) {
+            var packed = page(source, sprite, 0, n, columns);
+            return packed == null ? source : packed;
+        }
+        // Balance the pages so the last one is never a single quad. Even a mixed
+        // or unsupported last page must return the entire original list untouched.
+        var pages = new PackedQuads[Math.ceilDiv(n, PAGE)];
+        int width = Math.ceilDiv(n, pages.length);
+        for (int i = 0; i < pages.length; i++) {
+            int offset = width * i;
+            pages[i] = page(source, sprite, offset, Math.min(width, n - offset), true);
+            if (pages[i] == null) return source;
+        }
+        return new PackedQuads(sprite, n, null, true, pages);
+    }
+
+    // Retain at most one idle pair, reclaimable at the next collection. Each
+    // checkout owns its buffers exclusively, including during concurrent bakes.
+    private static final class Buffers {
+        static final AtomicReference<WeakReference<Buffers>> available = new AtomicReference<>();
+        Geometry previous;
+        int boundary;
+        final byte[] raw = new byte[STRIDE * PAGE];
+        final byte[] compressed = new byte[LZ4Factory.safeInstance().fastCompressor().maxCompressedLength(raw.length)];
+    }
+
+    private static PackedQuads page(List<BakedQuad> source, TextureAtlasSprite sprite,
+                                    int start, int n, boolean columns) {
+        if (!columns) return encode(source, sprite, start, n, null);
+        var ref = Buffers.available.getAndSet(null);
+        var pair = ref == null ? null : ref.get();
+        if (pair == null) pair = new Buffers();
+        try {
+            return encode(source, sprite, start, n, pair);
+        } finally {
+            Buffers.available.compareAndSet(null, new WeakReference<>(pair));
+        }
+    }
+
+    private static PackedQuads encode(List<BakedQuad> source, TextureAtlasSprite sprite,
+                                      int start, int n, Buffers pair) {
+        int length = STRIDE * n;
+        boolean columns = pair != null;
+        byte[] bytes = columns ? pair.raw : new byte[length];
+        var data = ByteBuffer.wrap(bytes).order(ByteOrder.nativeOrder());
+        int step = n * Integer.BYTES;
+        int positionStep = (columns ? 3 : 5) * step;
+        int uvStep = (columns ? 2 : 5) * step;
+        int uvStart = (columns ? 13 : 4) * step;
+        for (int i = 0; i < n; i++) {
+            var quad = source.get(start + i);
             if (quad == null || quad.getClass() != BakedQuad.class || quad.getSprite() != sprite
                     || quad.getDirection() == null || quad.getTintIndex() != -1 || !quad.hasAmbientOcclusion())
-                return source;
+                return null;
             int[] vertices = quad.getVertices();
-            if (vertices == null || vertices.length != WORDS) return source;
-            data.put(flags + i, (byte) (quad.getDirection().ordinal() | (quad.isShade() ? 8 : 0)));
+            if (vertices == null || vertices.length != WORDS) return null;
+            bytes[STORED * step + i] = (byte) (quad.getDirection().ordinal() | (quad.isShade() ? 8 : 0));
             int offset = i * Integer.BYTES;
             int normal = vertices[7];
             data.putInt(offset, normal);
-            for (int j = 0; j < WORDS; j += 8, offset += 5 * step) {
+            int uv = offset + uvStart;
+            for (int j = 0; j < WORDS; j += 8, offset += positionStep, uv += uvStep) {
                 // Only omit white color, zero light and repeated normals after checking each vertex.
-                if (vertices[j + 3] != -1 || vertices[j + 6] != 0 || vertices[j + 7] != normal) return source;
+                if (vertices[j + 3] != -1 || vertices[j + 6] != 0 || vertices[j + 7] != normal) return null;
                 data.putInt(offset + step, vertices[j]);
                 data.putInt(offset + 2 * step, vertices[j + 1]);
                 data.putInt(offset + 3 * step, vertices[j + 2]);
-                data.putInt(offset + 4 * step, vertices[j + 4]);
-                data.putInt(offset + 5 * step, vertices[j + 5]);
+                data.putInt(uv, vertices[j + 4]);
+                data.putInt(uv + step, vertices[j + 5]);
             }
         }
-        byte[] compressed = LZ4Factory.safeInstance().fastCompressor().compress(data.array());
-        return compressed.length < data.capacity() ? new PackedQuads(sprite, count, compressed) : source;
+        var codec = LZ4Factory.safeInstance().fastCompressor();
+        if (columns) {
+            int boundary = BODY * n;
+            byte[] scratch = pair.compressed;
+            // The previous body lives in the front of the idle scratch array.
+            // Only reuse it on a full byte match, even across reloads and rotations.
+            Geometry body = pair.previous;
+            pair.previous = null;
+            if (body == null || pair.boundary != boundary
+                    || !Arrays.equals(bytes, 0, boundary, scratch, 0, boundary)) {
+                int size = codec.compress(bytes, 0, boundary, scratch, 0, scratch.length);
+                if (size >= length) return null;
+                body = Geometry.pool.intern(new Geometry(Arrays.copyOf(scratch, size)));
+                System.arraycopy(bytes, 0, scratch, 0, boundary);
+                pair.boundary = boundary;
+            }
+            // The finish fits after the raw body in the same max-compressed-length buffer.
+            int tail = codec.compress(bytes, boundary, length - boundary, scratch, boundary, scratch.length - boundary);
+            if (body.bytes.length + tail >= length) return null;
+            pair.previous = body;
+            var page = new PackedQuads(sprite, n, Arrays.copyOfRange(scratch, boundary, boundary + tail), true, null);
+            page.geometry = body;
+            return page;
+        }
+        byte[] compressed = codec.compress(bytes);
+        return compressed.length < length ? new PackedQuads(sprite, n, compressed, false, null) : null;
+    }
+
+    // Indexed access need only thaw one page. A mutable view or iterator opens
+    // the complete list, reusing every quad that has already escaped.
+    @Override public BakedQuad get(int index) {
+        var current = live;
+        if (current != null) return current.get(index);
+        synchronized (this) {
+            if (pages == null) return open().get(index);
+            java.util.Objects.checkIndex(index, count);
+            int width = pages[0].count;
+            return pages[index / width].get(index % width);
+        }
     }
 
     @Override public int size() {
@@ -82,26 +188,59 @@ public final class PackedQuads extends ForwardingList<BakedQuad> implements Rand
 
     private synchronized List<BakedQuad> open() {
         if (live != null) return live;
-        byte[] bytes = LZ4Factory.safeInstance().safeDecompressor().decompress(packed, count * STRIDE);
-        var data = ByteBuffer.wrap(bytes).order(ByteOrder.nativeOrder());
+        if (pages != null) {
+            var joined = new ArrayList<BakedQuad>(count);
+            for (var page : pages) joined.addAll(page.delegate());
+            pages = null;
+            live = joined;
+            return joined;
+        }
+        var codec = LZ4Factory.safeInstance().safeDecompressor();
+        if (!columns) return unpack(ByteBuffer.wrap(codec.decompress(packed, count * STRIDE)));
+        int boundary = BODY * count, length = STRIDE * count;
+        var ref = READ.getAndSet(null);
+        byte[] bytes = ref == null ? null : ref.get();
+        if (bytes == null || bytes.length < length) bytes = new byte[length];
+        try {
+            byte[] body = geometry.bytes;
+            if (codec.decompress(body, 0, body.length, bytes, 0, boundary) != boundary
+                    || codec.decompress(packed, 0, packed.length, bytes, boundary, length - boundary) != length - boundary)
+                throw new IllegalStateException("Truncated furniture page");
+            return unpack(ByteBuffer.wrap(bytes));
+        } finally {
+            READ.compareAndSet(null, new WeakReference<>(bytes));
+        }
+    }
+
+    // Exclusive checkout, like the bake buffers. Grow only to the largest page
+    // encountered since the last collection. No render thread or atlas references.
+    private static final AtomicReference<WeakReference<byte[]>> READ = new AtomicReference<>();
+
+    private List<BakedQuad> unpack(ByteBuffer data) {
+        data.order(ByteOrder.nativeOrder());
         var result = new ArrayList<BakedQuad>(count);
         int step = count * Integer.BYTES;
+        int positionStep = (columns ? 3 : 5) * step;
+        int uvStep = (columns ? 2 : 5) * step;
+        int uvStart = (columns ? 13 : 4) * step;
         for (int i = 0; i < count; ++i) {
-            int flags = bytes[STORED * step + i];
+            int flags = data.get(STORED * step + i);
             var vertices = new int[WORDS];
             int offset = i * Integer.BYTES;
             int normal = data.getInt(offset);
-            for (int j = 0; j < WORDS; j += 8, offset += 5 * step) {
+            int uv = offset + uvStart;
+            for (int j = 0; j < WORDS; j += 8, offset += positionStep, uv += uvStep) {
                 vertices[j] = data.getInt(offset + step);
                 vertices[j + 1] = data.getInt(offset + 2 * step);
                 vertices[j + 2] = data.getInt(offset + 3 * step);
                 vertices[j + 3] = -1;
-                vertices[j + 4] = data.getInt(offset + 4 * step);
-                vertices[j + 5] = data.getInt(offset + 5 * step);
+                vertices[j + 4] = data.getInt(uv);
+                vertices[j + 5] = data.getInt(uv + step);
                 vertices[j + 7] = normal;
             }
             result.add(new BakedQuad(vertices, -1, DIRECTIONS[flags & 7], sprite, (flags & 8) != 0));
         }
+        geometry = null;
         packed = null;
         live = result;
         return result;

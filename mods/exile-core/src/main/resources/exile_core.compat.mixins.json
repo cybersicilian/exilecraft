@@ -157,9 +157,15 @@
     "avaritia.MachineHandMixin"
   ],
   "client": [
+    "chiselsandbits.samples.DelegateAccess",
+    "chiselsandbits.samples.FrozenAccess",
+    "chiselsandbits.samples.SampleValuesMixin",
+    "chiselsandbits.samples.DefaultItemMixin",
     "voltaic.VoltaicTurnsMixin",
+    "neoforge.WallShapesMixin",
     "neoforge.AxisMixin",
     "neoforge.GridJoinMixin",
+    "macaw.ChairRotationsMixin",
     "moonlight.SwapInputMixin",
     "neoforge.IngredientCheckMixin",
     "neoforge.LocalDistanceMixin",
@@ -263,6 +269,8 @@
     "tconstruct.MaterialModelsMixin",
     "geckolib.StreamGeometryMixin",
     "decocraft.CompactTextureSourceMixin",
+    "decocraft.FurnitureIdentityMixin",
+    "decocraft.FurnitureBakeMixin",
     "decocraft.CompactFurnitureMixin",
     "werewolves.client.BeastCoatMixin",
     "supplementaries.client.FlagBlockTileRendererMixin"

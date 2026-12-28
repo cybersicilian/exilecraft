@@ -52,16 +52,23 @@ Read `.exilecraft-optimizations.json` beside `.minecraft`. Schema 1 includes `ma
 | Shared | Punchy model loading | `punchyGeometry` |
 | Shared | Stream models | `streamGeometry` |
 | Shared | Animation keys | `animationKeys` |
+| Experimental, requires Animation keys. Expand bundled Frontier clips on first use. Savings decrease with playback. | Frontier animations | `coldClips` |
 | Shared | Furniture models | `decocraft` |
+| Experimental, off. Requires Furniture models. | [Furniture rotations](mesh-memory.md#furniture-rotations) | `furnitureTransforms` |
+| Experimental, off. Requires Furniture models. | [Furniture parts](mesh-memory.md#furniture-parts) | `furnitureIndex` |
+| Experimental, off. Requires Furniture geometry. | [Large furniture models](mesh-memory.md#large-furniture-models) | `furnitureColumns` |
 | Shared | Furniture faces | `decocraftFaces` |
 | Shared | Furniture geometry | `decocraftQuads` |
 | Shared | [Block registration rules](entry-rules.md) | `entryRules` |
 | Shared | Generated resource folders | `generatedFolders` |
 | Experimental, off | [Generated file names](mod-costs.md) | `generatedNames` |
 | Shared | Block model variants | `exactVariants` |
+| Experimental, off | Chiseled block samples | `chiselSamples` |
 | Shared | Registry names | `registryNames` |
 | Shared | Model exports | `punchy` |
+| Experimental, Apple Metal only | Mac texture uploads | `atlasUpload` |
 | Experimental, off due to possible Sodium texture coordinate rounding | Atlas layout | `atlasRows` |
+| Experimental, off. Requires Punchy pose snapshots. | [Punchy snapshot names](mesh-memory.md#punchy-snapshot-names) | `poseKeys` |
 | Shared | Punchy pose snapshots | `punchySnapshots` |
 | Compact | Close Exilecraft on game start | `closeLauncher` |
 | Shared | Share Java strings | `strings` |
@@ -71,8 +78,11 @@ Read `.exilecraft-optimizations.json` beside `.minecraft`. Schema 1 includes `ma
 | Shared | Skip menu copies | `panoramaCopies` |
 | Shared | [Block physics](memory-budget.md#sable-block-physics) | `sableProperties` |
 | Shared | [Property layouts](memory-budget.md#ferritecore-property-layouts) | `propertyLayouts` |
+| Experimental, off. Reuse chair shapes across wood types in Macaw’s Furniture. | Chair rotations | `chairRotations` |
 | Shared | [Block shapes](memory-budget.md#block-shape-caches) | `shapeCaches` |
+| Experimental, off | Wall shapes | `wallShapes` |
 | Shared | [Machine shapes](memory-budget.md#combining-shapes) | `voltaicTurns` |
+| Experimental, requires Machine shapes. Simplify eligible collision shapes once per quarter turn. | Batch machine boxes | `voltaicBatches` |
 | Shared | [Shape unions](memory-budget.md#combining-shapes) | `voxelJoins` |
 | Shared | [Recipe book checks](world-load-heap.md) | `ingredientChecks` |
 | Shared | [Structure coordinates](world-load-heap.md) | `templatePositions` |

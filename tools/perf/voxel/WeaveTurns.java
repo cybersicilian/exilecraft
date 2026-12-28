@@ -17,10 +17,11 @@ public class WeaveTurns {
                 if (weave) bytes = transformer.transformClassBytes(name.replace('/','.'), name.replace('/','.'), bytes);
                 var node=new ClassNode();
                 new ClassReader(bytes).accept(node,0);
-                int calls=0;
+                int calls=0, batches=0;
                 for (var method:node.methods) for(var insn:method.instructions) {
                     if (!(insn instanceof MethodInsnNode m)) continue;
                     if (weave && m.name.contains("exile$turns")) calls++;
+                    if (weave && m.owner.endsWith("/QuarterTurn") && m.name.equals("tryTurn")) batches++;
                     if (m.owner.equals("net/minecraft/world/level/block/Block") && m.name.equals("box"))
                         m.owner="TurnCheck";
                     if (!weave && m.owner.equals(provider) && m.name.equals("createDirectional")) {
@@ -29,7 +30,7 @@ public class WeaveTurns {
                     }
                 }
                 System.out.println(name+" "+calls);
-                assert weave ? calls==1 : calls>0;
+                assert weave ? calls==1 && batches==1 : calls>0;
                 var writer=new ClassWriter(0);
                 node.accept(writer);
                 Path out=Path.of(weave?"woven":"input",resource);

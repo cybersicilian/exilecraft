@@ -36,14 +36,15 @@ json.dump(dict(required=True, minVersion=config["minVersion"], package=config["p
                compatibilityLevel=config["compatibilityLevel"], mixins=[name]), sys.stdout)
 PYTHON
 javac -J-XX:ActiveProcessorCount=1 -proc:none -sourcepath '' --release 21 -cp "$cp" -d "$tmp" \
-    "$tmp/GeckoLibConstants.java" "$core"/client/optional/{CompactAnimationKeys,PunchyGeometry}.java \
+    "$tmp/GeckoLibConstants.java" "$core"/client/optional/{CompactAnimationKeys,ColdClips,PunchyGeometry}.java \
     "$core"/mixin/compat/{geckolib/CompactAnimationMixin,geckolib/DeferredBoneMixin,geckolib/StreamGeometryMixin,punchy/MappedModelBonesMixin}.java \
-    tools/perf/{frames/OfflineMixin,CheckBoneMatrices,InstalledAssets,MeshParity,CheckAnimationLoad,CheckMeshCache,CheckPunchyGeometry,CheckCompactAnimationKeys}.java
+    tools/perf/{frames/OfflineMixin,CheckBoneMatrices,InstalledAssets,MeshParity,CheckAnimationLoad,CheckMeshCache,CheckPunchyGeometry,CheckCompactAnimationKeys,CheckColdClips}.java
 cd "$tmp"
 jvm=(java -ea -Xmx384m -XX:+UseSerialGC -XX:ActiveProcessorCount=1 -XX:MarkSweepAlwaysCompactCount=1 -cp "$tmp/woven:$tmp:$cp")
 "${jvm[@]}" CheckBoneMatrices weave
 "${jvm[@]}" CheckBoneMatrices
 "${jvm[@]}" CheckCompactAnimationKeys
+"${jvm[@]}" CheckColdClips
 "${jvm[@]}" CheckAnimationLoad "$game" candidate
 for mode in verify baseline candidate; do
     "${jvm[@]}" CheckPunchyGeometry "$game" "$mode"

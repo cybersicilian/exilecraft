@@ -269,6 +269,7 @@
     "SprintGateMixin",
     "perf.CompactAtlasMixin",
     "perf.AtlasRowsMixin",
+    "perf.AtlasUploadMixin",
     "perf.FinderRowsMixin",
     "perf.FinderNodeRowsMixin",
     "perf.CompactFrameLimitMixin",

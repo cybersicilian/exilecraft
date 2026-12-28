@@ -19,14 +19,17 @@ mkdir -p "$out/META-INF/services"
 echo OfflineMixin > "$out/META-INF/services/org.spongepowered.asm.service.IMixinService"
 echo 'OfflineMixin$Properties' > "$out/META-INF/services/org.spongepowered.asm.service.IGlobalPropertyService"
 # Use only these client mixins. The live plugin needs NeoForge discovery, unavailable here.
-python3 - mods/exile-core/src/main/resources/exile_core.compat.mixins.json > "$out/decocraft.json" <<'PYTHON'
+python3 - mods/exile-core/src/main/resources/exile_core.compat.mixins.json "$out" > "$out/decocraft.json" <<'PYTHON'
 import json, sys
 with open(sys.argv[1]) as source:
     config = json.load(source)
-names = ["decocraft.CompactTextureSourceMixin", "decocraft.CompactFurnitureMixin"]
+names = ["decocraft.CompactTextureSourceMixin", "decocraft.CompactFurnitureMixin", "decocraft.FurnitureIdentityMixin", "decocraft.FurnitureBakeMixin"]
 for name in names:
     if config["client"].count(name) != 1:
         raise SystemExit("Expected client mixin " + name)
+with open(sys.argv[2]+"/default-furniture.json", "w") as base:
+    json.dump(dict(required=True, minVersion=config["minVersion"], package=config["package"],
+                   compatibilityLevel=config["compatibilityLevel"], mixins=names[:2]), base)
 json.dump(dict(required=True, minVersion=config["minVersion"], package=config["package"],
                compatibilityLevel=config["compatibilityLevel"], mixins=names), sys.stdout)
 PYTHON
@@ -60,14 +63,49 @@ javac -J-XX:ActiveProcessorCount=1 -J-XX:TieredStopAtLevel=1 -proc:none --releas
     -d "$out/options" "$core"/mixin/compat/CompatMixinPlugin.java tools/perf/options/*.java
 cd "$out"
 java -XX:ActiveProcessorCount=1 -ea -Xmx192m -cp "$out/options:$cp" CheckOptimizationOptions
-jvm=(java -ea -XX:ActiveProcessorCount=1 -XX:+UseSerialGC -XX:MarkSweepAlwaysCompactCount=1 -Xmx640m -cp "$out/woven:$out:$cp")
+heap=640m
+if [[ "${2:-}" == --bounded ]]; then heap=240m; fi
+jvm=(java -ea -XX:ActiveProcessorCount=1 -XX:+UseSerialGC -XX:MarkSweepAlwaysCompactCount=1 "-Xmx$heap" -cp "$out/woven:$out:$cp")
 "${jvm[@]}" CheckFurniture weave
-for compact in false true; do
-    for enabled in false true; do
-        "${jvm[@]}" -Dexilecraft.compact="$compact" -Dexilecraft.optimize.decocraftFaces="$enabled" \
-            -Dexilecraft.optimize.decocraftQuads="$enabled" CheckFurniture "$game"/mods/decocraft-3.0.11-*.jar "$enabled" \
-            | tee "$compact-$enabled.log"
-        grep '^sha256=' "$compact-$enabled.log" > "$compact-$enabled.sum"
-        cmp false-false.sum "$compact-$enabled.sum"
+mv woven standard-hooks
+"${jvm[@]}" CheckFurniture weave rotations
+mv woven rotation-hooks
+if [[ "$heap" == 240m ]]; then
+    # Alternate order and release references only after the retained quarter sample.
+    for pair in "true false" "true true" "false true" "false false"; do
+        read -r compact trials <<< "$pair"
+        hooks=standard-hooks
+        if [[ "$trials" == true ]]; then hooks=rotation-hooks; fi
+        mv "$hooks" woven
+        label="$compact-$trials"
+        echo "compact=$compact trials=$trials"
+        "${jvm[@]}" -Dexilecraft.compact="$compact" -Dexilecraft.optimize.decocraftFaces=true \
+            -Dexilecraft.optimize.decocraftQuads=true -Dexilecraft.optimize.furnitureColumns="$trials" \
+            -Dexilecraft.optimize.furnitureIndex="$trials" \
+            CheckFurniture "$game"/mods/decocraft-3.0.11-*.jar true bounded | tee "$label.log"
+        sed -n '/^rotations=/p; s/^index=.* metadata=/metadata=/p; /^sha256=/p' "$label.log" > "$label.sum"
+        test "$(wc -l < "$label.sum")" -eq 3
+        cmp true-false.sum "$label.sum"
+        mv woven "$hooks"
     done
+    exit 0
+fi
+for compact in false true; do
+    mv standard-hooks woven
+    for pair in "false false false false" "true false false false" "true true false false" "true true true false" "true true true true"; do
+        read -r enabled columns index transforms <<< "$pair"
+        if [[ "$transforms" == true ]]; then
+            mv woven standard-hooks
+            mv rotation-hooks woven
+        fi
+        label="$compact-$enabled-$columns-$index-$transforms"
+        "${jvm[@]}" -Dexilecraft.compact="$compact" -Dexilecraft.optimize.decocraftFaces="$enabled" \
+            -Dexilecraft.optimize.decocraftQuads="$enabled" -Dexilecraft.optimize.furnitureColumns="$columns" \
+            -Dexilecraft.optimize.furnitureIndex="$index" \
+            CheckFurniture "$game"/mods/decocraft-3.0.11-*.jar "$enabled" | tee "$label.log"
+        sed -n '/^rotations=/p; s/^index=.* metadata=/metadata=/p; /^sha256=/p' "$label.log" > "$label.sum"
+        test "$(wc -l < "$label.sum")" -eq 3
+        cmp false-false-false-false-false.sum "$label.sum"
+    done
+    mv woven rotation-hooks
 done

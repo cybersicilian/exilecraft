@@ -1,0 +1,87 @@
+import com.cybersicilian.exile_core.client.optional.ColdClips;
+import com.cybersicilian.exile_core.client.perf.InstalledAssets;
+import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
+import it.unimi.dsi.fastutil.objects.ObjectArrayList;
+import java.lang.reflect.Proxy;
+import java.util.List;
+import java.util.Optional;
+import java.util.concurrent.Executors;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.resources.Resource;
+import net.minecraft.server.packs.resources.ResourceManager;
+import software.bernie.geckolib.animation.Animation;
+import software.bernie.geckolib.animation.EasingType;
+import software.bernie.geckolib.animation.keyframe.BoneAnimation;
+import software.bernie.geckolib.animation.keyframe.Keyframe;
+import software.bernie.geckolib.animation.keyframe.KeyframeStack;
+import software.bernie.geckolib.loading.math.MathValue;
+import software.bernie.geckolib.loading.math.value.Constant;
+import software.bernie.geckolib.loading.object.BakedAnimations;
+
+/** Exercise the actual hook, including cold map views, concurrent first reads and pack overrides. */
+public final class CheckColdClips {
+    private static BakedAnimations sample(int n, EasingType ease) {
+        var result = new Object2ObjectOpenHashMap<String, Animation>();
+        var a = new Constant(-0.0);
+        var b = new Constant(10);
+        for (var name : List.of("one", "two")) {
+            var axis = new ObjectArrayList<Keyframe<MathValue>>();
+            for (int i = 0; i < n; i++)
+                axis.add(new Keyframe<>(i % 2 == 0 ? -0d : +0d, a, b, ease, List.of()));
+            var rotation = new KeyframeStack<>(axis, new ObjectArrayList<>(), new ObjectArrayList<>());
+            var bone = new BoneAnimation("arm", rotation, new KeyframeStack<>(), new KeyframeStack<>());
+            result.put(name, new Animation(name, 20, Animation.LoopType.LOOP, new BoneAnimation[]{bone}, null));
+        }
+        return new BakedAnimations(result);
+    }
+
+    private static BakedAnimations apply(BakedAnimations input, String namespace, String pack) throws Exception {
+        var id = ResourceLocation.fromNamespaceAndPath(namespace, "animations/example.animation.json");
+        var resource = new Resource(InstalledAssets.pack(pack), () -> { throw new AssertionError("disk read"); });
+        var manager = (ResourceManager) Proxy.newProxyInstance(CheckColdClips.class.getClassLoader(),
+                new Class<?>[]{ResourceManager.class}, (proxy, method, args) -> Optional.of(resource));
+        var hook = Class.forName("com.cybersicilian.exile_core.mixin.compat.geckolib.CompactAnimationMixin")
+                .getDeclaredMethod("exile$shareAnimationKeys", BakedAnimations.class, ResourceManager.class,
+                        ResourceLocation.class);
+        hook.setAccessible(true);
+        return (BakedAnimations) hook.invoke(null, input, manager, id);
+    }
+
+    public static void main(String[] args) throws Exception {
+        if (!CheckColdClips.class.desiredAssertionStatus()) throw new IllegalArgumentException("Use -ea");
+        String ns = "exile_frontier", pack = "mod/" + ns;
+        var file = sample(512, EasingType.LINEAR);
+        System.clearProperty("exilecraft.optimize.coldClips");
+        assert apply(file, ns, pack) == file;
+        System.setProperty("exilecraft.optimize.coldClips", "true");
+        System.setProperty("exilecraft.optimize.animationKeys", "false");
+        assert apply(file, ns, pack) == file;
+        System.clearProperty("exilecraft.optimize.animationKeys");
+        assert apply(file, ns, "user") == file;
+        assert apply(file, "exile_core", "mod/exile_core") == file;
+        for (var skip : List.of(sample(511, EasingType.LINEAR), sample(512, EasingType.STEP),
+                sample(45001, EasingType.LINEAR))) assert apply(skip, ns, pack) == skip;
+        try (var pool = Executors.newFixedThreadPool(2)) {
+            for (int i = 0; i < 32; i++) {
+                var out = apply(file, ns, pack);
+                assert out.animations() instanceof ColdClips && out.animations().size() == 2;
+                assert out.getAnimation("missing") == null;
+                var one = pool.submit(() -> out.getAnimation("one"));
+                var two = pool.submit(() -> out.getAnimation("two"));
+                var x = one.get().boneAnimations()[0].rotationKeyFrames().xKeyframes();
+                var y = two.get().boneAnimations()[0].rotationKeyFrames().xKeyframes();
+                assert one.get() == out.getAnimation("one");
+                assert x != y && x.getFirst() == y.getFirst() && x.getFirst() != x.get(1);
+                assert Double.doubleToRawLongBits(x.getFirst().length()) == Long.MIN_VALUE;
+                x.clear();
+                assert y.size() == 512 && file.getAnimation("one").boneAnimations()[0]
+                        .rotationKeyFrames().xKeyframes().size() == 512;
+            }
+        }
+        var map = apply(file, ns, pack).animations();
+        for (var entry : map.entrySet()) assert entry.getValue().boneAnimations()[0].boneName().equals("arm");
+        var clip = map.remove("two");
+        assert map.get("two") == null && map.put("two", clip) == null && map.get("two") == clip;
+        System.out.println("PASS cold clips, pack and size gates, concurrent playback, aliases and map edits");
+    }
+}

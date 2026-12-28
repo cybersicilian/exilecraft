@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.mixin.compat.geckolib;
 
+import com.cybersicilian.exile_core.client.optional.ColdClips;
 import com.cybersicilian.exile_core.client.optional.CompactAnimationKeys;
 import com.cybersicilian.exile_core.client.optional.CompactAnimationKeys.PackedGeometry;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
@@ -26,7 +27,11 @@ abstract class CompactAnimationMixin {
                     + "Lsoftware/bernie/geckolib/loading/object/BakedAnimations;"))
     private static BakedAnimations exile$shareAnimationKeys(BakedAnimations file, ResourceManager manager, ResourceLocation id) {
         if (Boolean.parseBoolean(System.getProperty("exilecraft.optimize.animationKeys", "true"))
-                && CompactAnimationKeys.bundled(manager, id) != null) CompactAnimationKeys.compact(file);
+                && CompactAnimationKeys.bundled(manager, id) != null) {
+            CompactAnimationKeys.compact(file);
+            if (id.getNamespace().equals("exile_frontier") && Boolean.getBoolean("exilecraft.optimize.coldClips"))
+                return ColdClips.pack(file);
+        }
         return file;
     }
 

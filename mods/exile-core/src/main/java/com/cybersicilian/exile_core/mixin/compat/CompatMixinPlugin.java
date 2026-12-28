@@ -88,9 +88,16 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
             return optimize("sableProperties", true) && loaded("sable", "2.0.6");
         if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.voltaic.VoltaicTurnsMixin"))
             return optimize("voltaicTurns", true) && loaded("voltaic", "1.2.2");
+        if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.WallShapesMixin"))
+            return optimize("wallShapes", false) && loaded("neoforge", "21.1.267")
+                    && loaded("modernfix", "5.28.0+mc1.21.1") && loaded("the_sift", "2.0.6")
+                    && loaded("ferritecore", "7.0.3") && loaded("lithium", "0.15.4+mc1.21.1");
         if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.AxisMixin")
                 || mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.GridJoinMixin"))
             return optimize("voxelJoins", true) && loaded("neoforge", "21.1.267");
+        if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.macaw.ChairRotationsMixin"))
+            return optimize("chairRotations", false) && loaded("mcwfurnitures", "3.4.1")
+                    && loaded("neoforge", "21.1.267");
         if (mixinClassName.equals(MOONLIGHT + "SwapInputMixin"))
             return optimize("ingredientChecks", true) && loaded("moonlight", "1.21.1-3.8.5")
                     && loaded("neoforge", "21.1.267");
@@ -216,6 +223,9 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.startsWith(EFFORTLESS)) return loaded("effortlessbuilding");
         if (mixinClassName.startsWith(JEI + "farmersdelight.")) return loaded("jei") && loaded("farmersdelight");
         if (mixinClassName.startsWith(JEI)) return loaded("jei");
+        if (mixinClassName.startsWith(CHISELS_AND_BITS + "samples."))
+            return optimize("chiselSamples", false) && loaded("chiselsandbits", "21.1.40")
+                    && loaded("scena", "21.1.27") && loaded("neoforge", "21.1.267");
         if (mixinClassName.startsWith(CHISELS_AND_BITS)) return loaded("chiselsandbits");
         if (mixinClassName.equals(ACCESSORIES + "SlotNameMixin"))
             return frameOption("slotNames") && loaded("accessories", "1.1.0-beta.54+1.21.1");
@@ -226,6 +236,9 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.startsWith(DRACONIC)) return loaded("draconicevolution");
         if (mixinClassName.startsWith(AVARITIA)) return loaded("avaritia");
         // Decide before linking client classes. Recheck the pinned bakes and their consumers on upgrades.
+        if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.decocraft.FurnitureIdentityMixin")
+                || mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.decocraft.FurnitureBakeMixin"))
+            return optimize("decocraft", true) && optimize("furnitureTransforms", false) && loaded("decocraft", "3.0.11");
         if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.decocraft.CompactTextureSourceMixin")
                 || mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.decocraft.CompactFurnitureMixin"))
             return optimize("decocraft", true) && loaded("decocraft", "3.0.11");

@@ -60,8 +60,25 @@ final class CheckOptimizations {
             }
             try { stock.benchmark("2048"); throw new AssertionError(); } catch(IllegalArgumentException expected) {}
         }
+        var rotations=auto.with(FURNITURE_TRANSFORMS,Choice.ON);
+        assert !auto.enabled(FURNITURE_TRANSFORMS,COMPACT,small);
+        assert rotations.enabled(FURNITURE_TRANSFORMS,STANDARD,large);
+        assert !rotations.with(DECO,Choice.OFF).enabled(FURNITURE_TRANSFORMS,COMPACT,small);
+        var parts=auto.with(FURNITURE_INDEX,Choice.ON);
+        assert !auto.enabled(FURNITURE_INDEX,COMPACT,small);
+        assert parts.enabled(FURNITURE_INDEX,STANDARD,large);
+        assert !parts.with(DECO,Choice.OFF).enabled(FURNITURE_INDEX,COMPACT,small);
+        var furniture=auto.with(FURNITURE_COLUMNS,Choice.ON);
+        assert !auto.enabled(FURNITURE_COLUMNS,COMPACT,small);
+        assert furniture.enabled(FURNITURE_COLUMNS,STANDARD,large);
+        assert !furniture.with(DECO_QUADS,Choice.OFF).enabled(FURNITURE_COLUMNS,COMPACT,small);
+        assert !furniture.with(DECO,Choice.OFF).enabled(FURNITURE_COLUMNS,STANDARD,large);
         assert auto.enabled(CLOSE,AUTO,small) && !auto.enabled(CLOSE,STANDARD,small);
         assert auto.with(CLOSE,Choice.OFF).resolve(COMPACT,small).args().equals(auto.resolve(COMPACT,small).args());
+        var indexed=auto.with(POSE_KEYS,Choice.ON);
+        assert !auto.enabled(POSE_KEYS,COMPACT,small);
+        assert indexed.enabled(POSE_KEYS,STANDARD,large);
+        assert !indexed.with(SNAPSHOTS,Choice.OFF).enabled(POSE_KEYS,COMPACT,small);
         var poses=auto.with(SNAPSHOTS,Choice.ON);
         assert poses.enabled(SNAPSHOTS,STANDARD,large);
         assert !poses.with(FIRST,Choice.OFF).enabled(SNAPSHOTS,COMPACT,small);
@@ -124,6 +141,7 @@ final class CheckOptimizations {
         choices.save(file);
         assert Options.read(file).equals(choices);
         assert !choices.enabled(ARCHIVES,COMPACT,small) && choices.enabled(EFFECTS,STANDARD,large);
+        checkFlagCapacity();
         var all=auto;
         for(var o:Optimization.values()) all=all.with(o,Choice.OFF);
         for(var mode:List.of(STANDARD,COMPACT)) {
@@ -192,5 +210,21 @@ final class CheckOptimizations {
             assert Options.read(file).equals(Options.AUTO);
         });
         System.out.println("PASS hardware Auto, optimization overrides, managed profile upgrades, reset and custom flags");
+    }
+
+    // Upper bound even when some combinations cannot coexist in a profile.
+    static void checkFlagCapacity() {
+        var keys=new java.util.EnumMap<Optimization,Boolean>(Optimization.class);
+        for(var o:Optimization.values())
+            if(o!=CLOSE && (o.rule!=Rule.FEATURE || o==TITLE)) keys.put(o,true);
+        var full=new Flags(keys);
+        assert Flags.parse(full.args()).equals(full);
+        assert Flags.parse(Flags.MARKER+"+title,"+"x".repeat(4096)).equals(Flags.EMPTY);
+        for(var mode:List.of(COMPACT,STANDARD)) {
+            var limit=new HeapLimit(mode,0,full);
+            assert HeapLimit.generated(limit.official());
+            assert limit.equals(HeapLimit.managedPrism(limit.prismSettings()));
+            assert !HeapLimit.generated(limit.official()+" -Dcustom=true");
+        }
     }
 }

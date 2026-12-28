@@ -42,7 +42,7 @@ javac -proc:none --release 21 -sourcepath '' -cp "$cp" -d "$tmp/current" \
     "$core"/mixin/compat/{fancymenu/CompactPickerMixin,ferritecore/CompactEmptyPatchMixin}.java \
     "$core"/mixin/compat/{iris/CompactSkyMixin,quark/CompactTooltipMixin}.java \
     tools/perf/{CheckCompactClient,CheckCompactMeshes}.java \
-    "$core"/client/perf/{CompactSprites,PanoramaCopies,PerfProfiles}.java "$core"/client/optional/CompactAnimationKeys.java \
+    "$core"/client/perf/{CompactSprites,PanoramaCopies,PerfProfiles}.java "$core"/client/optional/{CompactAnimationKeys,ColdClips}.java \
     "$core"/client/{optional/PunchyExportSnapshot,perf/PackedMap}.java \
     "$core"/mixin/compat/{punchy/CompactTuningMixin,sereneseasons/client/SeasonColorHandlersMixin}.java \
     "$core"/mixin/perf/{CompactAtlasMixin,CompactGeometryMixin,CompactModelPathsMixin}.java \
@@ -51,7 +51,7 @@ javac -proc:none --release 21 -sourcepath '' -cp "$cp" -d "$tmp/current" \
     "$core"/client/perf/StaticSprite.java tools/perf/CheckSpriteMips.java \
     libs/exile-rules/src/main/java/com/cybersicilian/exile/rules/perf/*.java \
     tools/perf/{InstalledAssets,CheckEffects,CheckAnimationLoad}.java \
-    tools/perf/{CheckGeometryBudget,CheckAtlasBudget,CheckSharedReload,CheckCompactAnimationKeys}.java
+    tools/perf/{CheckGeometryBudget,CheckAtlasBudget,CheckSharedReload,CheckCompactAnimationKeys,CheckColdClips}.java
 # Keep the minimal loader stubs out of the real replays and all production outputs.
 javac -proc:none --release 21 -sourcepath '' -cp "$tmp/current:$cp" -d "$tmp/options" tools/perf/options/*.java
 profiles="$PWD/$assets/profiles.json"
@@ -64,6 +64,7 @@ if [[ ${2:-} != --effects-only ]]; then
 fi
 if [[ ${2:-} == --allocations-only ]]; then exit 0; fi
 "${jvm[@]}" -cp "current:$cp" CheckCompactAnimationKeys
+"${jvm[@]}" -cp "current:$cp" CheckColdClips
 if [[ ${2:-} == --atlas-only ]]; then
     "${jvm[@]}" -cp "current:$cp" com.cybersicilian.exile_core.client.perf.CheckAtlasBudget "$profiles" "$game"
     exit 0

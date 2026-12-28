@@ -3,11 +3,18 @@ package com.cybersicilian.exile_core.client.optional;
 import com.razz.decocraft.models.bbmodel.BBModel;
 import com.razz.decocraft.models.bbmodel.BBModelParts.Element;
 import com.razz.decocraft.models.bbmodel.BBModelParts.Face;
+import com.razz.decocraft.models.bbmodel.BBModelParts.OutlinerCube;
+import com.razz.decocraft.models.bbmodel.BBModelParts.OutlinerGroup;
+import com.razz.decocraft.models.bbmodel.BBModelParts.OutlinerNode;
 import com.razz.decocraft.models.bbmodel.BBModelParts.UVCoordinate;
 import it.unimi.dsi.fastutil.Hash;
 import it.unimi.dsi.fastutil.objects.Object2ObjectArrayMap;
+import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
 import it.unimi.dsi.fastutil.objects.ObjectOpenCustomHashSet;
+import it.unimi.dsi.fastutil.objects.ObjectOpenHashSet;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
+import java.util.List;
 import net.minecraft.core.Direction;
 
 /** The bundled Decocraft 3.0.11 model cache outlives every atlas reload. */
@@ -34,9 +41,38 @@ public final class DecoFaces {
         }
     };
 
+    // Decocraft 3.0.11 finishes linking parents and populating uuidMap before
+    // returning. AnimatedRenderer and DecoSeatBlock only look up values by UUID.
+    // Keep every existing binding (including groups), never reconstruct from elements.
+    private static void compactIndex(BBModel model) {
+        if (model.uuidMap == null || model.uuidMap.getClass() != HashMap.class) return;
+        var labels = new ObjectOpenHashSet<String>();
+        for (var part : model.elements) {
+            if (part == null) continue;
+            if (part.name != null) part.name = labels.addOrGet(part.name);
+            if (part.type != null) part.type = labels.addOrGet(part.type);
+        }
+        shareIds(model, model.outliner);
+        model.uuidMap = new Object2ObjectOpenHashMap<>(model.uuidMap);
+    }
+
+    // Only share immutable IDs within this model. Leave unknown references untouched.
+    private static void shareIds(BBModel model, List<OutlinerNode> nodes) {
+        if (nodes == null) return;
+        for (var node : nodes) {
+            if (node instanceof OutlinerGroup group) {
+                shareIds(model, group.children);
+            } else if (node instanceof OutlinerCube cube && cube.uuid != null) {
+                var part = model.uuidMap.get(cube.uuid);
+                if (part != null && cube.uuid.equals(part.uuid)) cube.uuid = part.uuid;
+            }
+        }
+    }
+
     public static void compact(BBModel model) {
-        if (model == null || model.elements == null
-                || !Boolean.parseBoolean(System.getProperty("exilecraft.optimize.decocraftFaces", "true"))) return;
+        if (model == null || model.elements == null) return;
+        if (Boolean.getBoolean("exilecraft.optimize.furnitureIndex")) compactIndex(model);
+        if (!Boolean.parseBoolean(System.getProperty("exilecraft.optimize.decocraftFaces", "true"))) return;
         var pool = new ObjectOpenCustomHashSet<>(EXACT);
         for (var part : model.elements) {
             if (!(part instanceof Element cube) || cube.faces == null

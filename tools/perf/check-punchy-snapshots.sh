@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Offline Java 21. Transform and test Punchy 3.2c without launching Minecraft.
 set -euo pipefail
+params=("${2:-65536}")
+if [[ -n "${3:-}" ]]; then params+=("$(cd "$(dirname "$3")" && pwd)/$(basename "$3")"); fi
 cd "$(dirname "$0")/../.."
 game=$(cd "${1:?Pass the managed .minecraft directory}" && pwd)
 core=mods/exile-core/src/main/java/com/cybersicilian/exile_core
@@ -36,8 +38,9 @@ cd "$out"
 jvm=(java -ea -XX:ActiveProcessorCount=1 -XX:+UseSerialGC -XX:MarkSweepAlwaysCompactCount=1 -Xms512m -Xmx512m -cp "$out/woven:$out:$cp")
 "${jvm[@]}" CheckPunchySnapshots weave
 for compact in false true; do
-    for snapshots in false true; do
+    for pair in "false true" "true false" "true true"; do
+        read -r snapshots keys <<< "$pair"
         "${jvm[@]}" -Dexilecraft.compact="$compact" -Dexilecraft.optimize.punchySnapshots="$snapshots" \
-            CheckPunchySnapshots "${2:-65536}"
+            -Dexilecraft.optimize.poseKeys="$keys" CheckPunchySnapshots "${params[@]}"
     done
 done
