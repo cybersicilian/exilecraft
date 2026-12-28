@@ -17,7 +17,7 @@ abstract class SpareArenaMixin {
     @Inject(method = "uploadResults(Lnet/caffeinemc/mods/sodium/client/gl/device/CommandList;Ljava/util/Collection;)V",
             at = @At("RETURN"))
     private void exile$afterBatch(CommandList commands, Collection<?> batch, CallbackInfo ci) {
-        if (!batch.isEmpty()) exile$trim(commands, 12L << 20);
+        if (!batch.isEmpty()) exile$trim(commands, com.cybersicilian.exile_core.client.perf.CompactPacing.cacheBudget(12L << 20));
     }
 
     @Inject(method = "delete", at = @At("RETURN"))

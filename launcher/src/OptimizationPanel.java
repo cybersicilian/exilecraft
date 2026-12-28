@@ -102,7 +102,7 @@ final class OptimizationPanel extends JPanel {
         var choices=new EnumMap<Choice,JToggleButton>(Choice.class);
         for(Choice choice:Choice.values()) {
             var toggle=new JToggleButton(switch(choice) {
-                case AUTO -> option.auto(mode,machine)?"Auto · On":"Auto · Off";
+                case AUTO -> options.automatic(option,mode,machine)?"Auto · On":"Auto · Off";
                 case ON -> "On";
                 case OFF -> "Off";
             }) {
@@ -133,10 +133,11 @@ final class OptimizationPanel extends JPanel {
             buttons.add(toggle); choices.put(choice,toggle); controls.add(toggle);
         }
         refresh.put(option,()->{
-            boolean active=option.requires()==null || options.enabled(option.requires(),mode,machine);
+            boolean profileOk=option!=LIGHT || mode.resolve(machine.ramMiB())==MemoryMode.COMPACT;
+            boolean active=profileOk && (option.requires()==null || options.enabled(option.requires(),mode,machine));
             for(var toggle:choices.values()) toggle.setEnabled(active);
-            hint.setText(active?option.hint:"Requires "+option.requires().title+". Your preference is saved.");
-            choices.get(Choice.AUTO).setText(!active?"Inactive":option.auto(mode,machine)?"Auto · On":"Auto · Off");
+            hint.setText(!profileOk?"Requires Compact. Your preference is saved.":active?option.hint:"Requires "+option.requires().title+". Your preference is saved.");
+            choices.get(Choice.AUTO).setText(!active?"Inactive":options.automatic(option,mode,machine)?"Auto · On":"Auto · Off");
             choices.get(Choice.AUTO).getAccessibleContext().setAccessibleName(option.title+" · "+choices.get(Choice.AUTO).getText());
             var selected=choices.get(options.choice(option));
             if(!selected.isSelected()) selected.setSelected(true);

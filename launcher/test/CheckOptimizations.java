@@ -28,7 +28,7 @@ final class CheckOptimizations {
             for(var mode:List.of(STANDARD,COMPACT)) {
                 for(var value:List.of(Choice.ON,Choice.OFF)) {
                     var prefs=auto.with(o,value);
-                    assert prefs.enabled(o,mode,small)==(value==Choice.ON) : o;
+                    assert prefs.enabled(o,mode,small)==(value==Choice.ON && (o!=LIGHT || mode==COMPACT)) : o;
                     var limit=new HeapLimit(mode,0,prefs.resolve(mode,small));
                     assert HeapLimit.generated(limit.official()) : o;
                     assert limit.equals(HeapLimit.managedPrism(limit.prismSettings())) : o;

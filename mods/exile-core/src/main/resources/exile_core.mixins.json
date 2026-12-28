@@ -269,6 +269,7 @@
     "perf.AtlasRowsMixin",
     "perf.FinderRowsMixin",
     "perf.FinderNodeRowsMixin",
+    "perf.CompactFrameLimitMixin",
     "perf.SodiumScratchMixin",
     "perf.ReloadAtlasMixin",
     "perf.GuideLayerMixin",

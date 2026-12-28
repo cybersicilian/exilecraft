@@ -56,7 +56,7 @@ final class ClientFrameTrace {
         f.height = mc.getWindow().getHeight();
         f.camera = mc.options.getCameraType().ordinal();
         f.distance = mc.options.getEffectiveRenderDistance();
-        f.limit = mc.options.framerateLimit().get();
+        f.limit = CompactPacing.limit(mc.options.framerateLimit().get());
         f.vsync = mc.options.enableVsync().get();
         f.commit();
         if ((lastState == 0 || now - lastState >= 1_000_000_000L) && FrameEvents.states()) {

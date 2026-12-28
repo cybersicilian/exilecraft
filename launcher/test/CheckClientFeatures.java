@@ -17,6 +17,21 @@ final class CheckClientFeatures {
         var compact=new ClientFeatures.Plan(MemoryMode.AUTO,hardware,Options.AUTO);
         assert !compact.loaded("horizons") && normal.loaded("horizons");
         assert compact.loaded("iris") && compact.enabled(SHADERS);
+        var light=Options.AUTO.with(LIGHT,Choice.ON);
+        var lean=new ClientFeatures.Plan(MemoryMode.AUTO,hardware,light);
+        assert lean.enabled(PACING) && lean.enabled(LIGHT) && !normal.enabled(PACING);
+        assert !light.enabled(LIGHT, MemoryMode.STANDARD, hardware);
+        assert !light.resolve(MemoryMode.COMPACT,hardware,false).flags().containsKey(LIGHT);
+        assert light.resolve(MemoryMode.COMPACT,hardware).args().contains("optimize.lightEffects=true");
+        assert light.resolve(MemoryMode.COMPACT,hardware).args().contains("optimize.title=false");
+        assert !lean.enabled(SCOPE_PROBE) && !lean.enabled(LOCATIONS);
+        for (var o : Optimization.values()) if (o.rule==Rule.FEATURE) {
+            boolean skipped=Set.of(TITLE,PHYSICS,RAIN,PARTICLES,EXPLOSIONS,SKINS).contains(o);
+            assert lean.enabled(o)==(!skipped && compact.enabled(o)) : o;
+            assert light.enabled(o,MemoryMode.STANDARD,hardware)==normal.enabled(o);
+            assert light.with(o,Choice.ON).enabled(o,MemoryMode.COMPACT,hardware);
+            assert !light.with(o,Choice.OFF).enabled(o,MemoryMode.COMPACT,hardware);
+        }
         var snapshotOff=Options.AUTO.with(FIRST,Choice.OFF).with(SNAPSHOTS,Choice.ON);
         var graph=new ClientFeatures.Plan(MemoryMode.COMPACT,hardware,snapshotOff)
                 .manifest(new HeapLimit(MemoryMode.COMPACT,0),true).getAsJsonObject("options");
@@ -40,7 +55,9 @@ final class CheckClientFeatures {
                 assert !Options.AUTO.enabled(feature,profile,hardware);
                 assert !Options.AUTO.resolve(profile,hardware).flags().containsKey(feature);
                 var requested=Options.AUTO.with(feature,Choice.ON);
-                assert requested.resolve(profile,hardware).flags().get(feature);
+                if (feature==LIGHT && profile==MemoryMode.STANDARD)
+                    assert !requested.resolve(profile,hardware).flags().containsKey(feature);
+                else assert requested.resolve(profile,hardware).flags().get(feature);
                 assert !requested.resolve(profile,hardware,false).flags().containsKey(feature);
             }
             var furniture=Options.AUTO.with(DECO,Choice.OFF).with(DECO_QUADS,Choice.ON);

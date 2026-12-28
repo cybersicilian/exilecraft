@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-28 · [Compact pacing](docs/compact-pacing.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · 102 launcher options. Compact Auto paces terrain and trims caches under pressure. Light effects is opt-in. Verify with #3750 on both clients and on 8 GB Windows.
+
 **2026-12-28 · Crop grist** · `678fb53a68` gives 106 materials and 9 tint templates distinct 16 px silhouettes. [Generator](tools/textures/mystical_grist.py) and 125 frames checked. [#3750](https://github.com/cybersicilian/exilecraft/issues/3750) owns the live stone and amethyst recipe check.
 
 **2026-12-28 · Carving [#3752](https://github.com/cybersicilian/exilecraft/issues/3752)** · Enclosed waste can be pared without tearing retained wood; all 23 shipped wood masks have a clean rule-level cut order. Targeted Java checks passed. Full-pack selection, output, grades, stock variant and bone/soft-stock/blade regression remain to be verified on a matching build; issue stays open.

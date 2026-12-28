@@ -31,7 +31,7 @@ import net.neoforged.neoforge.common.NeoForge;
  * whichever comes first: with no saved choice, Auto reads the machine and applies its tier; with Auto on and a
  * different machine (new GPU, heap or memory), it reads again. A fixed tier is never re-applied on
  * launch, so a player's own later tweaks stay. In a world, Auto's {@link FpsWatch} steps the tier down when the median
- * fps stays under the tier's floor, and says so in a toast. Whenever Auto applies a tier it first pins the settings the
+ * fps stays under the tier's floor or pacing detects sustained stalls, with a toast. Whenever Auto applies a tier it first pins the settings the
  * player changed since its last apply ({@link ManualPins}) and leaves those alone. Picking a fixed tier turns Auto off,
  * applies the whole tier and clears the pins. The choice lives in Video Settings (Sodium's page,
  * {@link SodiumPerfPage}) and in the {@code /graphics} client command.
@@ -73,7 +73,7 @@ public final class PerfClient {
         });
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingIn e) -> {
             startup();
-            WATCH.reset();
+            resetWatch();
         });
         NeoForge.EVENT_BUS.addListener((RenderFrameEvent.Post e) -> onFrame());
         NeoForge.EVENT_BUS.addListener(PerfClient::registerCommand);
@@ -137,7 +137,7 @@ public final class PerfClient {
             Map<String, String> applied = PerfApplier.apply(PerfProfiles.get().profile(c.tier()), Set.of());
             setState(new PerfState(false, c.tier(), detected, state == null ? "" : state.fingerprint(), applied, Set.of()));
         }
-        WATCH.reset();
+        resetWatch();
     }
 
     private static void startup() {
@@ -222,14 +222,29 @@ public final class PerfClient {
         s.save();
     }
 
+    private static void resetWatch() {
+        WATCH.reset();
+        CompactPacing.reset();
+        lastFrame = 0;
+    }
+
+    private static double currentLimit() { return fpsLimit(Minecraft.getInstance()); }
+
     private static void onFrame() {
         long now = System.nanoTime();
         long frame = lastFrame == 0 ? 0 : now - lastFrame;
         lastFrame = now;
-        if (state == null || !state.auto() || state.tier() == PerfTier.LOW) return;
+        boolean auto = state != null && state.auto() && state.tier() != PerfTier.LOW;
+        if (!auto && !CompactPacing.ENABLED) return;
         Minecraft mc = Minecraft.getInstance();
-        boolean eligible = mc.level != null && mc.player != null && mc.screen == null && !mc.isPaused() && mc.isWindowActive();
-        if (WATCH.onFrame(frame, eligible, PerfClient::activeFloor)) stepDown(mc);
+        boolean eligible = mc.level != null && mc.player != null && mc.screen == null && !mc.isPaused()
+                && mc.isWindowActive() && mc.getOverlay() == null && mc.player.isAlive();
+        boolean stutter = CompactPacing.frame(frame, eligible, PerfClient::currentLimit);
+        if (!eligible) lastFrame = 0;
+        if (auto && (stutter || WATCH.onFrame(frame, eligible, PerfClient::activeFloor))) {
+            stepDown(mc, stutter);
+            resetWatch();
+        }
     }
 
     private static double activeFloor() {
@@ -238,7 +253,7 @@ public final class PerfClient {
     }
 
     private static double fpsLimit(Minecraft mc) {
-        int cap = mc.options.framerateLimit().get();
+        int cap = CompactPacing.limit(mc.options.framerateLimit().get());
         double limit = cap >= 260 ? 0 : cap; // 260 is vanilla's "Unlimited"
         if (mc.options.enableVsync().get()) {
             int hz = mc.getWindow().getRefreshRate();
@@ -247,10 +262,11 @@ public final class PerfClient {
         return limit;
     }
 
-    private static void stepDown(Minecraft mc) {
+    private static void stepDown(Minecraft mc, boolean stutter) {
         PerfTier from = state.tier();
         PerfTier to = from.down();
-        ExileCore.LOGGER.info("Graphics: median {} fps under {}'s floor for a minute; Auto steps down to {}",
+        if (stutter) ExileCore.LOGGER.info("Graphics: repeated long frames, Auto steps down from {} to {}", from.id(), to.id());
+        else ExileCore.LOGGER.info("Graphics: median {} fps under {}'s floor for a minute; Auto steps down to {}",
                 String.format(Locale.ROOT, "%.1f", WATCH.lastMedianFps()), from.id(), to.id());
         applyAuto(to, state.detected(), state.fingerprint());
         SystemToast.addOrUpdate(mc.getToasts(), SystemToast.SystemToastId.PERIODIC_NOTIFICATION,

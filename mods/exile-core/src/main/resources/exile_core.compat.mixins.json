@@ -194,6 +194,7 @@
     "neoforge.StreamLongSoundsMixin",
     "sodium.RegionBudgetMixin",
     "sodium.SpareArenaAccess",
+    "sodium.UploadPacingMixin",
     "sodium.SpareArenaMixin",
     "sodium.MeshingTaskPaintMixin",
     "sodium.OcclusionCachePaintMixin",

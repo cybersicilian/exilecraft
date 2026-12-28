@@ -35,7 +35,7 @@ PYTHON
 javac -J-XX:ActiveProcessorCount=2 -proc:none --release 21 -sourcepath '' -cp "$cp" -d "$out" \
     "$core"/ui/client/InstalledLabel.java "$core"/mixin/ui/StaticLogoMixin.java \
     libs/exile-rules/src/main/java/com/cybersicilian/exile/rules/perf/*.java \
-    "$core"/client/perf/{GeneratedTexture,PerfProfiles}.java \
+    "$core"/client/perf/CompactPacing.java "$core"/client/perf/{GeneratedTexture,PerfProfiles}.java \
     "$core"/client/perf/LayerCache.java tools/perf/CheckLayerCache.java \
     "$core"/client/perf/GuideLayers.java "$core"/mixin/perf/GuideLayerMixin.java "$front"/CrackSteps.java \
     tools/perf/frames/OfflineMixin.java tools/perf/reloads/*.java

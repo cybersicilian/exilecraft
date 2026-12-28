@@ -25,7 +25,8 @@ public final class LayerCache implements AutoCloseable {
         if (hit != null) return hit;
         var next = read.apply(name);
         long size = size(next);
-        while (!images.isEmpty() && (size > budget - bytes || (budget != Long.MAX_VALUE && images.size() >= 2048))) {
+        long limit = CompactPacing.cacheBudget(budget);
+        while (!images.isEmpty() && (size > limit - bytes || (budget != Long.MAX_VALUE && images.size() >= 2048))) {
             var oldest = images.pollFirstEntry().getValue();
             bytes -= size(oldest);
             oldest.ifPresent(NativeImage::close);

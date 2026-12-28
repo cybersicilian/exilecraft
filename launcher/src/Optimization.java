@@ -25,6 +25,8 @@ enum Optimization {
     PUNCHY("punchy", "Model exports", "Compress the backup copy of Punchy model data.", Rule.SHARED),
     ATLAS_ROWS("atlasRows", "Atlas layout", "Experimental. Repack texture rows. Sodium may show seams.", Rule.EXPERIMENTAL),
     SNAPSHOTS("punchySnapshots", "Punchy pose snapshots", "Share equal item poses until the animation editor needs them.", Rule.SHARED),
+    PACING("framePacing", "Frame pacing", "Slow terrain work after hitches. Trim spare buffers when memory runs low.", Rule.COMPACT),
+    LIGHT("lightEffects", "Light effects", "Compact only. Cap at 60 fps and skip six optional effects set to Auto.", Rule.EXPERIMENTAL),
     CLOSE("closeLauncher", "Close Exilecraft on game start", "Free launcher memory. Minecraft and Prism stay open.", Rule.COMPACT),
     STRINGS("strings", "Share Java strings", "Let Java reuse storage for equal text after collection.", Rule.SHARED),
     SOFT("softRefs", "Expire soft caches sooner", "Let Java reclaim older soft references more quickly.", Rule.COMPACT),
@@ -181,10 +183,20 @@ enum Optimization {
             else result.put(option,value);
             return new Options(result);
         }
+        boolean automatic(Optimization option, MemoryMode profile, Machine machine) {
+            if (choice(LIGHT)==Choice.ON && profile.resolve(machine.ramMiB)==MemoryMode.COMPACT) {
+                switch (option) {
+                    case TITLE, PHYSICS, RAIN, PARTICLES, EXPLOSIONS, SKINS -> { return false; }
+                    default -> { }
+                }
+            }
+            return option.auto(profile,machine);
+        }
         boolean enabled(Optimization option, MemoryMode profile, Machine machine) {
+            if (option==LIGHT && profile.resolve(machine.ramMiB)!=MemoryMode.COMPACT) return false;
             if(option.requires()!=null && !enabled(option.requires(),profile,machine)) return false;
             return switch (choice(option)) {
-                case AUTO -> option.auto(profile,machine);
+                case AUTO -> automatic(option,profile,machine);
                 case ON -> true;
                 case OFF -> false;
             };
@@ -228,7 +240,7 @@ enum Optimization {
             for (var option:values()) {
                 if (option==CLOSE) continue; // Only the launcher acts on this preference.
                 if (!supported && (option.rule==Rule.FEATURE || option.requires()!=null
-                        || option.rule==Rule.EXPERIMENTAL || option==CLOUD_VECTORS)) continue;
+                        || option.rule==Rule.EXPERIMENTAL || option==PACING || option==CLOUD_VECTORS)) continue;
                 boolean enabled=enabled(option,mode,machine);
                 if (option.rule==Rule.FEATURE && option!=TITLE) continue;
                 boolean baseline=option==TITLE || option.rule==Rule.SHARED ||

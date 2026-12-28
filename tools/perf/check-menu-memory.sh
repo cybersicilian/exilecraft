@@ -26,17 +26,29 @@ names=["sodium.SpareArenaAccess","sodium.SpareArenaMixin"]
 assert all(config["client"].count(n)==1 and n not in config["mixins"] for n in names)
 subset={k:config[k] for k in ["package","minVersion","compatibilityLevel","required"]}
 Path(sys.argv[1],"spare.json").write_text(json.dumps(dict(subset,mixins=names)))
+root=json.loads(Path("mods/exile-core/src/main/resources/exile_core.mixins.json").read_text())
+assert config["client"].count("sodium.UploadPacingMixin")==1
+assert root["client"].count("perf.CompactFrameLimitMixin")==1
+names=["compat.sodium.UploadPacingMixin","perf.CompactFrameLimitMixin"]
+Path(sys.argv[1],"pacing.json").write_text(json.dumps(dict(subset,package=root["package"],mixins=names)))
 PY
-javac -J-Xmx384m -J-XX:ActiveProcessorCount=2 --release 21 -proc:none -sourcepath '' -cp "$cp" -d "$out" \
-    "$core"/client/perf/{MenuMemory,MenuHeap,SpareBuffers,PerfClient,CavePostChain,TargetBindings}.java \
-    "$core"/mixin/compat/{CompatMixinPlugin,sodium/SpareArenaAccess,sodium/SpareArenaMixin}.java \
+javac -J-Xmx384m -J-XX:ActiveProcessorCount=2 --release 21 -proc:none -sourcepath '' -cp "$cp" -d "$out" libs/exile-rules/src/main/java/com/cybersicilian/exile/rules/perf/FpsWatch.java \
+    "$core"/client/perf/CompactPacing.java "$core"/client/perf/{MenuMemory,MenuHeap,SpareBuffers,PerfClient,CavePostChain,TargetBindings}.java \
+    "$core"/mixin/compat/{CompatMixinPlugin,sodium/SpareArenaAccess,sodium/SpareArenaMixin,sodium/UploadPacingMixin}.java "$core"/mixin/perf/CompactFrameLimitMixin.java \
     "$core"/client/ExileClient.java "$core"/cue/client/{WorldCues,MadeRenderer,HandedRenderer,TellRenderer}.java "$core"/cue/Cue.java \
-    tools/perf/{frames/OfflineMixin,CheckSpares,CheckMenuHeap,CheckWorldCues}.java
+    tools/perf/{frames/OfflineMixin,CheckPacing,CheckPacingHooks,CheckSpares,CheckMenuHeap,CheckWorldCues}.java
 cues=com.cybersicilian.exile_core.cue.client.CheckWorldCues
 java -ea -Xmx192m -XX:ActiveProcessorCount=2 -cp "$out:$cp" "$cues" prepare "$out/fixture"
 java -ea -Xmx192m -XX:ActiveProcessorCount=2 "-Xlog:class+load=info:file=$out/classes.log" \
     -cp "$out/fixture:$out:$cp" "$cues" "$out/classes.log"
 (cd "$out"; java -Xmx256m -XX:ActiveProcessorCount=1 -ea -cp "$out:$cp" CheckSpares)
+(cd "$out"; java -Xmx256m -XX:ActiveProcessorCount=2 -ea -cp "$out:$cp" CheckPacingHooks)
+for compact in false true; do
+    for light in false true; do
+        java -ea -Xmx128m -XX:ActiveProcessorCount=2 -cp "$out:$cp" "-Dexilecraft.compact=$compact" \
+            "-Dexilecraft.optimize.lightEffects=$light" com.cybersicilian.exile_core.client.perf.CheckPacing
+    done
+done
 check=com.cybersicilian.exile_core.client.perf.CheckMenuHeap
 java -ea -Xmx128m -XX:ActiveProcessorCount=2 -XX:+UseG1GC -cp "$out" "$check" cancel
 for setting in -XX:+UseSerialGC -XX:MinHeapFreeRatio=20 -XX:-G1PeriodicGCInvokesConcurrent; do
