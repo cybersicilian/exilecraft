@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.recipes.page;
 
+import com.cybersicilian.exile_core.crafting.CraftingRegistry;
+import com.cybersicilian.exile_core.crafting.StationKind;
 import com.cybersicilian.exile_core.recipes.EffectThing;
 import com.cybersicilian.exile_core.recipes.ItemThing;
 import com.cybersicilian.exile_core.recipes.PageKind;
@@ -41,7 +43,8 @@ final class EffectPages {
             SuspiciousEffectHolder flower = SuspiciousEffectHolder.tryGet(item);
             if (flower != null) for (SuspiciousStewEffects.Entry e : flower.getSuspiciousEffects().effects()) add(from, e.createEffectInstance(), new ItemStack(item));
         }
-        BeaconBlockEntity.BEACON_EFFECTS.forEach(tier -> tier.forEach(e -> add(from, new MobEffectInstance(e), new ItemStack(Items.BEACON))));
+        var cairn = new ItemStack(CraftingRegistry.STATIONS.get(StationKind.HEARTBLOOD_ALTAR).get());
+        BeaconBlockEntity.BEACON_EFFECTS.forEach(tier -> tier.forEach(e -> add(from, new MobEffectInstance(e), cairn)));
         BuiltInRegistries.MOB_EFFECT.holders().forEach(e -> w.page(page(new EffectThing(e), from.getOrDefault(e, List.of()))));
     }
 

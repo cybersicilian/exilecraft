@@ -34,7 +34,6 @@ advancement grant @s until exile_frontier:ender_dragon/the_end
 exile trial skill all 55
 give @s minecraft:nether_star 1
 give @s minecraft:nether_star 1
-give @s minecraft:beacon 1
 give @s exile_core:geiger_counter 1
 give @s mysticalagriculture:infusion_altar 1
 give @s ae2:controller 1

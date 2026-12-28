@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 09:52 MST, by codex-mcp-client: #3750 .8 sprites ready on main 0e38c855f2. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 10:02 MST, by codex-mcp-client: Ritual Cairn replaces vanilla Beacons (#3712). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -80,7 +80,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-28 · [Nightly .8](https://github.com/cybersicilian/exilecraft/issues/3750)** · h-d65612 owns build, delivery and isolated Tester runs. Waiting on new requests. Native memory controls [#3709](docs/native-pressure.md) landed at 46facad659. Streaming long sounds and smaller initial terrain buffers remain opt-in. .7 Compact exhausted 4 GiB in normal and flat integrated worlds. .7 Standard completed two visits with the game unfocused. Compare matched living visits before drawing conclusions.
 
-**2026-12-28 · [Ritual Cairn](docs/crafting-stations.md#heartblood-circle) · [#3712](https://github.com/cybersicilian/exilecraft/issues/3712)** · Nightly .8 source requested by Ian. Five courses, 25 rites, amethyst placement and casting, storm rod and captive blood tap. Same registry and save keys. Paired v5 packets required. Targeted javac, offline station, rule and model checks passed. Combined build, migration and play checks pending.
+**2026-12-28 · [Ritual Cairn](docs/crafting-stations.md#heartblood-circle) · [#3712](https://github.com/cybersicilian/exilecraft/issues/3712)** · Five courses, 25 rites, rod and tap. One Nether Star or old Beacon tunes a persistent aura. Same station, advancement IDs and paired v5 protocol. Targeted javac, 43 offline tests and all 16 layer masks passed. #3750 owns combined build and play checks.
 
 **2026-12-28 · [Seattle](server/README.md#private-simulation-on-the-seattle-server)** · Private DB restored. 12 towns and 52 residents verified. Keep storage.py on updates.
 
@@ -169,7 +169,7 @@ Further current-state details: [current state archive](docs/handoff/current-stat
 
 - Human, S, #3715 — On Nightly .6 verify owner, OP, denied guest and live key changes.
 
-- Human, S, #3712 — Check all five grimoire pages, steps, tap, defenses, two-player souls, summons and weather.
+- Human, S, #3712 — Check star migration, beam, Gaia, five grimoire pages, steps, tap, defenses, two-player souls, summons and weather.
 
 - Human, S, #3713 — On Nightly .6 follow Lead, Silver and Dissonance with two players and verify private arrows and one gift per player.
 
@@ -266,7 +266,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 - [#3715](https://github.com/cybersicilian/exilecraft/issues/3715) · Run ApiKeysTest and OpenAiWriterTest, then verify model probes, isolation, rotation and writing on integrated and dedicated hosts. See [host settings](docs/exile-ai.md#server-api-keys).
 
-- [#3712](https://github.com/cybersicilian/exilecraft/issues/3712) · Run HeartbloodAltarGameTest with Frontier and Iron’s. Test v5 on paired client/server, pre-update formed saves, course marks and gaps, amethyst hints/cancel, hit charges and rejoin, walls, mounted donors and cooldowns, soul binding and rejoin, safe spawning and expiry, vanilla and Weather2 sky, cancellation, chalices and boss tray.
+- [#3712](https://github.com/cybersicilian/exilecraft/issues/3712) · Run HeartbloodAltarGameTest with Frontier and Iron’s. Check old Beacon → Cairn, single refund, reloaded aura, Gaia and route credit. Test v5 on paired client/server, pre-update formed saves, course marks and gaps, amethyst hints/cancel, hit charges and rejoin, walls, mounted donors and cooldowns, soul binding and rejoin, safe spawning and expiry, vanilla and Weather2 sky, cancellation, chalices and boss tray.
 
 - [#3713](https://github.com/cybersicilian/exilecraft/issues/3713) · Run CompassBearingGameTest and paired Survival checks, including full inventory, rejoin and Waymark.
 
@@ -372,6 +372,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-28 10:02 MST** · codex-mcp-client · `h-30da36` — Ritual Cairn replaces vanilla Beacons (#3712). **Next:** #3750 h-d65612 combined Nightly.
 <!-- /composite:deltas -->
 
 Earlier 27 December entries are in [the dated archive](docs/handoff/deltas-2026-12-27.md). Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.

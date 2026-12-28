@@ -261,6 +261,38 @@ public final class HeartbloodAltarGameTest {
                 h.setBlock(at.below().west(2),Blocks.AIR);
                 CairnWatch.pulse(m,rules);
                 h.assertTrue(CairnWatch.shots(m)==15,"lifting the rod pauses the volley");
+                var keeper=MockPlayers.join(h,"star_keeper");
+                try {
+                    keeper.setPos(pos.getX()+1.5,pos.getY()+.1,pos.getZ()+.5);
+                    var stars=new ItemStack(Items.NETHER_STAR,2);
+                    HeartbloodCircle.basin(keeper,pos,stars);
+                    HeartbloodCircle.basin(keeper,pos,stars);
+                    h.assertTrue(stars.getCount()==1 && StarAura.active(level,pos),"one paid star per formed base");
+                    var focus=new ItemStack(Items.BLAZE_POWDER);
+                    HeartbloodCircle.basin(keeper,pos,focus);
+                    StarAura.pulse(level,m,5);
+                    h.assertTrue(focus.getCount()==1 && keeper.getEffect(MobEffects.DAMAGE_BOOST).getAmplifier()==1
+                            && keeper.hasEffect(MobEffects.REGENERATION) && CairnWatch.shots(m)==15,
+                            "reusable focus, independent strength II and regeneration");
+                    keeper.removeEffect(MobEffects.DAMAGE_BOOST);
+                    keeper.removeEffect(MobEffects.REGENERATION);
+                    h.setBlock(at.below(2),Blocks.AIR);
+                    StarAura.pulse(level,m,rules.tier(level,pos));
+                    h.assertTrue(keeper.hasEffect(MobEffects.DIG_SPEED) && !keeper.hasEffect(MobEffects.DAMAGE_BOOST)
+                            && !keeper.hasEffect(MobEffects.REGENERATION),"a broken course lowers the aura");
+                    h.setBlock(at.below(2),rules.layers().getFirst().field());
+                    StarAura.pulse(level,m,rules.tier(level,pos));
+                    h.assertTrue(keeper.hasEffect(MobEffects.DAMAGE_BOOST),"repair restores tuning");
+                    h.setBlock(at.below(),Blocks.AIR);
+                    StarAura.release(m);
+                    var dropped=level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,
+                            new net.minecraft.world.phys.AABB(pos).inflate(3), e->e.getItem().is(Items.NETHER_STAR));
+                    h.assertTrue(!StarAura.active(level,pos) && dropped.size()==1 && dropped.getFirst().getItem().getCount()==1,
+                            "unforming releases the star once");
+                    dropped.getFirst().discard();
+                } finally {
+                    MockPlayers.leave(keeper);
+                }
             } finally {
                 prisoner.discard();
                 cart.discard();

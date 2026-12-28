@@ -130,7 +130,7 @@ public final class RiftGameTest {
                     "missing personal grounding should not ask for another rod");
             var solar = ReachRegistry.rift(Reach.LONG_NOON).defaultBlockState();
             level.setBlockAndUpdate(at, solar);
-            level.setBlockAndUpdate(at.west(), Blocks.BEACON.defaultBlockState());
+            level.setBlockAndUpdate(at.west(), Blocks.END_ROD.defaultBlockState());
             level.setBlockAndUpdate(at.west().above(), Blocks.STONE.defaultBlockState());
             h.assertTrue(RiftAnswer.inspect(level, at, solar, player).gap() == RiftAnswer.Gap.SHADED,
                     "a shaded collector should point to the roof");

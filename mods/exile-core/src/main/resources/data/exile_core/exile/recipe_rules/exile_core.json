@@ -1,6 +1,8 @@
 {
   "_comment": "Exile Core's own recipe removals (RecipeRules: remove, keep, remove_types, remove_outputs). The brewing stand and cauldron are made at Core's stations instead.",
   "remove": [
+    "minecraft:beacon",
+    "tconstruct:common/glass/vanilla/beacon",
     "minecraft:brewing_stand",
     "minecraft:cauldron"
   ]

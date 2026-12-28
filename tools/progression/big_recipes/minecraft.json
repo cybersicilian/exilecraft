@@ -3,27 +3,6 @@
  "about": "Big-grid recipes (#700) for minecraft: key items rewritten into 4x4 to 6x6 patterns. Generated into the data pack by tools/progression/big_recipes.py.",
  "recipes": [
   {
-   "item": "minecraft:beacon",
-   "id": "minecraft:beacon",
-   "pattern": [
-    "GGGGG",
-    "GLSLG",
-    "GGDGG",
-    "OOOOO"
-   ],
-   "key": {
-    "G": "#c:glass_blocks/colorless",
-    "L": "#c:plates/silver",
-    "S": "minecraft:nether_star",
-    "D": "#c:gems/diamond",
-    "O": "minecraft:obsidian"
-   },
-   "remove": [
-    "tconstruct:common/glass/vanilla/beacon"
-   ],
-   "why": "Silver mirrors and a diamond lens focus the star (5x4, Act 7); Tinkers' 3x3 copy is removed."
-  },
-  {
    "item": "minecraft:conduit",
    "id": "minecraft:conduit",
    "pattern": [

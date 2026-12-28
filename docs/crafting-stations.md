@@ -178,6 +178,28 @@ The four pots become chalices when the cairn forms. An older nine-block cairn mu
 dismantled and re-formed with the pots. Breaking a base block leaves the altar and its wells in place
 but empties the chalices. The side still works boss recipes on the free-standing altar.
 
+**Supercharging.** Use one Nether Star on the front basin or a formed base stone. Sparks rise from
+the working Cairn. Under open sky a golden beam marks it from afar. It grants Haste to nearby players, even indoors. Look at the base to read the
+effect and range. The star stays in place through rites and reloads. Dismantling the base drops it.
+An old Beacon can be mined and used on the altar in place of the star.
+
+Touch the basin or a formed stone with a focus to tune the aura. Keep the focus. No blood or
+resonance is spent. The aura refreshes every five seconds and fades within nine seconds of leaving.
+
+| Complete layers | Radius | New options |
+| --- | --- | --- |
+| 1 | 20 blocks | Iron ingot for Haste, sugar for Speed |
+| 2 | 30 blocks | Feather for Jump Boost, copper ingot for Resistance |
+| 3 | 40 blocks | Blaze powder for Strength |
+| 4 | 50 blocks | Regeneration alongside the selected effect |
+| 5 | 60 blocks | The selected effect rises to level II |
+
+A gap in the foundations shortens the range. Haste replaces a locked effect until the layer is repaired.
+
+For the Gaia Guardian, keep a flat, clear arena around the charged altar. Place a Gaia Pylon at each
+of the four corners four blocks east or west and four north or south, one block above altar height.
+Use a Terrasteel Ingot on the altar to summon the Guardian, or a Gaia Spirit Ingot for the harder fight.
+
 **Blood.** Use rotten flesh or a spider eye on the central basin, or kill a hostile on the dais while
 standing within reach. Each fills one empty chalice. The four chalices only store blood. Use a glass
 bottle on a full chalice to draw a Blood Vessel. Use the vessel on an empty chalice to recover the

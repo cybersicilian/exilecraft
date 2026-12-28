@@ -2,7 +2,10 @@ package com.cybersicilian.exile_core.crafting.client;
 
 import com.cybersicilian.exile_core.crafting.CraftingStumpBlock;
 import com.cybersicilian.exile_core.crafting.CraftingStumpBlockEntity;
+import com.cybersicilian.exile_core.crafting.StarAura;
 import com.cybersicilian.exile_core.crafting.StationKind;
+import net.minecraft.client.renderer.blockentity.BeaconRenderer;
+import net.minecraft.world.phys.AABB;
 import com.cybersicilian.exile_core.part.client.PartRenderer;
 import com.cybersicilian.exile_core.spellcraft.deck.DeckRuntime;
 import com.cybersicilian.exile_core.spellcraft.deck.VesselHolder;
@@ -91,6 +94,25 @@ public class StumpRenderer implements BlockEntityRenderer<CraftingStumpBlockEnti
 
     public StumpRenderer(BlockEntityRendererProvider.Context ctx) { this.items = ctx.getItemRenderer(); }
 
+    private static boolean skyBeam(CraftingStumpBlockEntity be) {
+        var level = be.getLevel();
+        return be.kind() == StationKind.HEARTBLOOD_ALTAR && level != null
+                && level.canSeeSky(be.getBlockPos().above()) && StarAura.active(level,be.getBlockPos());
+    }
+
+    @Override
+    public boolean shouldRender(CraftingStumpBlockEntity be, net.minecraft.world.phys.Vec3 camera) {
+        if (BlockEntityRenderer.super.shouldRender(be, camera)) return true;
+        var pos = be.getBlockPos();
+        return skyBeam(be) && pos.closerToCenterThan(new net.minecraft.world.phys.Vec3(camera.x,pos.getY(),camera.z),256);
+    }
+
+    @Override
+    public AABB getRenderBoundingBox(CraftingStumpBlockEntity be) {
+        var box = BlockEntityRenderer.super.getRenderBoundingBox(be);
+        return skyBeam(be) ? box.expandTowards(0, BeaconRenderer.MAX_RENDER_Y, 0) : box;
+    }
+
     @Override
     public void render(CraftingStumpBlockEntity be, float partialTick, PoseStack pose, MultiBufferSource buffers,
                        int light, int overlay) {
@@ -102,6 +124,10 @@ public class StumpRenderer implements BlockEntityRenderer<CraftingStumpBlockEnti
         boolean near = PartRenderer.near(be);
         if (near) PartRenderer.shows(be, pose, buffers, light);
         StationKind kind = be.kind();
+        if (skyBeam(be)) {
+            BeaconRenderer.renderBeaconBeam(pose, buffers, BeaconRenderer.BEAM_LOCATION, partialTick, 1,
+                    be.getLevel().getGameTime(), 1, BeaconRenderer.MAX_RENDER_Y, 0xffffcf78, .07f, .14f);
+        }
         int size = be.size();
         float y = kind.top() + 0.002f, half = kind.cell() / 2 - INSET * kind.cell() * 4;
         float itemScale = 0.22f * kind.cell() * 4;

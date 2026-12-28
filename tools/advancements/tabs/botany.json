@@ -133,14 +133,14 @@
       "frame": "challenge",
       "icon": "botania:gaia_pylon",
       "title": "The Gaia Guardian",
-      "description": "Place 8 Gaia Pylons round a beacon and use a terrasteel ingot on the beacon to call the Gaia Guardian. Kill it.",
+      "description": "Set four Gaia Pylons four blocks out along each diagonal and one block above a supercharged Ritual Cairn. Use a Terrasteel Ingot on the altar and defeat the Guardian.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
           "match": "botania:gaia_pylon",
-          "count": 8,
-          "say": "Place 8 Gaia pylons"
+          "count": 4,
+          "say": "Place 4 Gaia Pylons"
         },
         {
           "kind": "kill",

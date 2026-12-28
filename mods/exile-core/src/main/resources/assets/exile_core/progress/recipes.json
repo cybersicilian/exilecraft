@@ -1485,7 +1485,7 @@
     "oritech:advanced_battery"
   ],
   "exile_frontier:ender_dragon/beacon": [
-    "minecraft:beacon"
+    "exile_core:heartblood_altar"
   ],
   "exile_frontier:ender_dragon/bulk_cell": [
     "ae2:item_storage_cell_4k",
@@ -1586,7 +1586,7 @@
     "create:factory_gauge"
   ],
   "exile_frontier:ender_dragon/route_beacon": [
-    "minecraft:beacon"
+    "exile_core:heartblood_altar"
   ],
   "exile_frontier:ender_dragon/route_bulk": [
     "ae2:item_storage_cell_4k",

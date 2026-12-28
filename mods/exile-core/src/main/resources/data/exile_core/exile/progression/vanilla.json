@@ -655,11 +655,8 @@
     },
     {
       "id": "minecraft:beacon",
-      "act": 7,
-      "change": "keep",
-      "skill": "arcana",
-      "level": 46,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "minecraft:bedrock",

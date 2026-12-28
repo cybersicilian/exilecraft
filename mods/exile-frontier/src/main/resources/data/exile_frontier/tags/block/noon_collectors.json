@@ -1,7 +1,7 @@
 {
   "replace": false,
   "values": [
-    "minecraft:beacon",
+    "exile_core:heartblood_altar",
     "minecraft:end_rod",
     { "id": "#oritech:laser_mirrors", "required": false }
   ]

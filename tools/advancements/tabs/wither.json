@@ -7,7 +7,7 @@
   "icon": "minecraft:wither_skeleton_skull",
   "background": "exile_core:textures/gui/advancements/backgrounds/wither.png",
   "gaps": {
-    "survive": "The beacon takes the Wither's Nether Star, so the step is Act 8's: ender_dragon/beacon.",
+    "survive": "Supercharging a Ritual Cairn takes the Wither's Nether Star, so the step is Act 8's: ender_dragon/beacon.",
     "settle": "Essence seeds take the star too (the infusion altar), so the step is Act 8's: ender_dragon/essence_seeds."
   },
   "signature": {

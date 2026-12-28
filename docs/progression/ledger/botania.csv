@@ -15,7 +15,7 @@ botania,mechanic:brewing,"Botanical brewing, vials, flasks, incense",mechanic,-,
 botania,mechanic:mana_enchanter,Mana enchanter,mechanic,-,removed,,,,cut,config,Apothic Enchanting (one enchanting system),botania-common.toml manaEnchanter = false
 botania,mechanic:relics,Relics and the Dice of Fate,mechanic,-,removed,,,,cut,config,"Gaia Guardian's other rewards (gaia spirit, materials)",botania-common.toml relics = false; Dice of Fate taken out of the hard Gaia reward
 botania,mechanic:ender_pickpocket,Hand of Ender opens other players' ender chests,mechanic,-,removed,,,,cut,config,Hand of Ender on your own ender chest,enderPickpocket = false
-botania,mechanic:gaia_ritual,"Gaia ritual: beacon, eight gaia pylons, terrasteel",mechanic,8,gaia pylons need platinum (Act 8); the beacon a Nether Star (Act 7),,arcana,55,gate,datapack,,Summons the Gaia Guardian
+botania,mechanic:gaia_ritual,"Gaia ritual: supercharged Ritual Cairn, four Gaia Pylons, terrasteel",mechanic,8,gaia pylons need platinum (Act 8); the Ritual Cairn a Nether Star (Act 7),,arcana,55,gate,datapack,,Summons the Gaia Guardian
 botania,mechanic:orechid_ore,Orechid and Orechid Ignem turn stone into ore,mechanic,8,platinum in the flower recipe,,,,gate,datapack,,Endless ore waits for Act 8 (rule 7). Emerald ore is back in the flower's list
 botania,mechanic:loonium_loot,Loonium spawns structure mobs carrying that structure's loot,mechanic,8,platinum in the flower recipe,,,,gate,datapack,,A loot engine: Act 8. Loonium tables and configs kept
 botania,mechanic:conjuration,Conjuration catalyst doubles items in a pool,mechanic,7,a Nether Star in the catalyst,,arcana,46,gate,datapack,,"Infinite source: Act 7. Coal, redstone, quartz and glowstone doubling removed (no endless ore before Act 8)"
@@ -402,7 +402,7 @@ botania,botania:dasboot,"Easter-egg item (no name, no recipe)",item,3,-,,,,hide,
 botania,botania:dammitreddit,"Easter-egg item (no name, no recipe)",item,3,-,,,,hide,datapack,,No recipe or loot
 botania,botania:elucidator,"Easter-egg item (no name, no recipe)",item,3,-,,,,hide,datapack,,No recipe or loot
 botania,botania:totalbiscuit,"Easter-egg item (no name, no recipe)",item,3,-,,,,hide,datapack,,No recipe or loot
-botania,mob:botania:gaia_guardian,Gaia Guardian,boss,8,"the Gaia ritual (gaia pylons with platinum, a beacon)",,channeling,55,gate,datapack,,"Normal and hard (Gaia II, a gaia ingot). Spawned mobs drop no equipment (config data)"
+botania,mob:botania:gaia_guardian,Gaia Guardian,boss,8,"the Gaia ritual (Gaia Pylons with platinum, a supercharged Ritual Cairn)",,channeling,55,gate,datapack,,"Normal and hard (Gaia II, a gaia ingot). Spawned mobs drop no equipment (config data)"
 botania,mob:botania:pixie,Pixie,mob,8,the Gaia Guardian's fight,,,,keep,none,,Its fairy-ring source is cut
 botania,mob:botania:pink_wither,Pink Wither,mob,8,The Pinkinator on a Wither,,,,keep,none,,"verb: made, not met: the Pinkinator (hard Gaia drop) turns a summoned Wither into this harmless pink one, a keepsake that drops nothing"
 botania,mob:botania:mana_burst,mana_burst (entity),mob,3,its item,,,,keep,none,,

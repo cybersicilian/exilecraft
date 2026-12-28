@@ -27,7 +27,7 @@
       "conditions": {
         "trigger": "place",
         "match": "botania:gaia_pylon",
-        "count": 8
+        "count": 4
       }
     },
     "c1": {

@@ -1,5 +1,5 @@
 {
-  "_comment": "Act 7 workshop (#1145): its 10 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "_comment": "Act 7 workshop (#1145): its 9 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
   "prerequisites": [
     "exile:act6/workshop"
   ],
@@ -22,7 +22,6 @@
     "exile_core:dragonfly_wings",
     "exile_core:starsteel_focus",
     "exile_frontier:sounding_charge",
-    "minecraft:beacon",
     "pantographsandwires:wire_coil"
   ],
   "order": 729

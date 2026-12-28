@@ -116,6 +116,7 @@ final class CairnWatch {
         }
         if (tap(m)!=null) lines.add(Tell.Figure.of(Tell.Figure.TIME,Items.IRON_BARS,
                 Tell.Figure.time((int)Math.max(0,m.data().getLong(REST)-m.level().getGameTime()))));
+        lines.add(StarAura.reading(m));
         return new Tell.Reading(dial,null,lines);
     }
 
@@ -125,7 +126,9 @@ final class CairnWatch {
 
     static boolean due(FormedMachine m) { return Math.floorMod(beat(m),20)==0; }
 
-    static void pulse(FormedMachine m, HeartbloodLayout rules) {
+    static void pulse(FormedMachine m, HeartbloodLayout rules) { pulse(m,rules,true); }
+
+    static void pulse(FormedMachine m, HeartbloodLayout rules, boolean free) {
         if (!(m.level() instanceof ServerLevel level)) return;
         BlockPos rod=rod(m), tap=tap(m);
         if (rod==null && tap==null && Math.floorMod(beat(m),100)!=0) return;
@@ -136,6 +139,8 @@ final class CairnWatch {
             for (int n=2;n<=5;n++) m.data().putBoolean("course_"+n,n<=tier);
             m.changed();
         }
+        if (Math.floorMod(beat(m),100)==0) StarAura.pulse(level,m,tier);
+        if (!free) return;
         if (tap!=null && tier>=3) draw(level,m,tap);
         if (rod==null || tier<2 || shots(m)==0 && HeartbloodCircle.cups(m)==0) return;
         Action a=ward(m);

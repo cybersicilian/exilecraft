@@ -30,7 +30,7 @@ import net.neoforged.neoforge.event.tick.LevelTickEvent;
  * The Long Noon's rule (#3300; docs/progression/acts/act-10-reaches.md § The four):
  * <ul>
  *   <li><b>Rule (soft):</b> power travels only as light — wire and off-rule power run at {@link #OFF_RULE_RATE} (1/4)
- *       in the Long Noon, never refused. Overhead fixed-noon light caught on tagged collectors (mirrors, beacons and end rods)
+ *       in the Long Noon, never refused. Overhead fixed-noon light caught on tagged collectors (mirrors, Ritual Cairns and end rods)
  *       delivers {@link #NOON_BEAM_FE} directly to adjacent or beam-aligned capacitors and machines
  *       ({@code Capabilities.EnergyStorage.BLOCK}).</li>
  *   <li><b>Hazard:</b> none.</li>

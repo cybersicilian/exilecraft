@@ -137,7 +137,7 @@
    "act": 8,
    "tab": "ender_dragon",
    "title": "The Ender Dragon",
-   "description": "Light a beacon, build the ME network, follow the eyes to the Sealed Gate, open the End and kill the Ender Dragon.",
+   "description": "Supercharge a Ritual Cairn, build the ME network, follow the eyes to the Sealed Gate, open the End and kill the Ender Dragon.",
    "signature": {
     "node": "autocraft",
     "type": "recursion",
@@ -3577,10 +3577,10 @@
    "exists": false,
    "hidden": false,
    "title": "The Gaia Guardian",
-   "description": "Place 8 Gaia Pylons round a beacon and use a terrasteel ingot on the beacon to call the Gaia Guardian. Kill it.",
+   "description": "Set four Gaia Pylons four blocks out along each diagonal and one block above a supercharged Ritual Cairn. Use a Terrasteel Ingot on the altar and defeat the Guardian.",
    "pillar": "",
    "criteria": [
-    "Place 8 Gaia pylons",
+    "Place 4 Gaia Pylons",
     "Kill the Gaia Guardian"
    ],
    "parent": "exile_core:botany/terrasteel",
@@ -5457,17 +5457,17 @@
    "challenge": false,
    "exists": false,
    "hidden": false,
-   "title": "A Light Upward",
-   "description": "Make a beacon from glass, obsidian and the Nether Star, and place it on a stepped base of metal blocks.",
+   "title": "A Star in Stone",
+   "description": "Use a Nether Star on the front basin of a formed Ritual Cairn. Its aura reaches farther with each complete layer.",
    "pillar": "survive",
    "criteria": [
-    "Place a beacon"
+    "Supercharge a Ritual Cairn"
    ],
    "parent": "exile_frontier:ender_dragon/nether_star",
    "after": [],
    "stage": "/function exile_stage:ender_dragon/beacon",
    "commands": [
-    "# A Light Upward (exile_frontier:ender_dragon/beacon), act 8",
+    "# A Star in Stone (exile_frontier:ender_dragon/beacon), act 8",
     "gamemode survival @s",
     "exile flag set boss/tolling_ring",
     "exile flag set boss/splinter_matriarch",
@@ -5489,7 +5489,7 @@
     "exile trial skill all 55",
     "give @s minecraft:nether_star 1",
     "give @s minecraft:nether_star 1",
-    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"A Light Upward\"}]"
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"A Star in Stone\"}]"
    ]
   },
   {
@@ -6418,7 +6418,6 @@
     "exile trial skill all 55",
     "give @s minecraft:nether_star 1",
     "give @s minecraft:nether_star 1",
-    "give @s minecraft:beacon 1",
     "give @s exile_core:geiger_counter 1",
     "give @s mysticalagriculture:infusion_altar 1",
     "give @s ae2:controller 1",

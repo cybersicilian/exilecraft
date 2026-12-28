@@ -5,7 +5,7 @@
       "modid": "schematicenergistics"
     }
   ],
-  "parent": "exile_frontier:ender_dragon/route_beacon",
+  "parent": "exile_frontier:ender_dragon/route_star",
   "display": {
     "icon": {
       "id": "schematicenergistics:cannon_interface"

@@ -423,7 +423,7 @@ minecraft,minecraft:honey_block,Honey Block,block,0,Honey bottles,exile:workbenc
 minecraft,minecraft:slime_block,Slime Block,block,1,"Slime balls; Mechanical Press + Basin (cold, Act 1)",create:mechanical_press,construction,5,keep,none,,
 minecraft,minecraft:sponge,Sponge,block,3,Elder guardians (ocean monuments),,,,keep,none,,
 minecraft,minecraft:wet_sponge,Wet Sponge,block,3,Ocean monuments,,,,keep,none,,
-minecraft,minecraft:beacon,Beacon,block,7,A Nether Star (Act 7) on obsidian; a built pyramid tunes its effect,exile:engineering_bench,arcana,46,keep,none,,Area effects as a verb on a built pyramid (design: in-world recipes); ring 5 recipe (#700)
+minecraft,minecraft:beacon,Beacon,block,-,Nether Star fitted to a formed Ritual Cairn,,,,cut,core-hook,exile_core:heartblood_altar,Old Beacons fit the same socket and return one star on dismantling
 minecraft,minecraft:conduit,Conduit,block,2,"A heart of the sea (buried treasure, Act 2) and nautilus shells",exile:workbench,arcana,10,keep,none,,ring 4 recipe (#700)
 minecraft,minecraft:end_crystal,End Crystal,item,8,"Glass, an eye and a ghast tear; respawns the dragon",exile:arcana_bench,arcana,55,keep,none,,
 minecraft,minecraft:respawn_anchor,Respawn Anchor,block,5,Crying obsidian and glowstone; a Nether respawn point,exile:engineering_bench,arcana,30,keep,none,,Design call: kept (Frontier's CryoWake honours anchors); also an ingredient in Power Loader chunk loaders and Oritech's spawner; ring 5 recipe (#700)
@@ -834,7 +834,7 @@ minecraft,mechanic:piglin_bartering,Piglin bartering,mechanic,5,Gold for Nether 
 minecraft,mechanic:elytra_flight,Elytra flight,mechanic,8,Gliding,,,,keep,core-hook,Exile Tinkers wings (gear),"verb: glides: flight is Tinkers' slime wings (cast over an End-ship wing membrane) and the Wings modifier on a chestplate, both Act 8 (#936, #1337); back-slot wings fly too (Exile Core elytra/BackFlight)"
 minecraft,mechanic:totem,Totem,mechanic,2,Cheats death once,,,,keep,none,,Stays (twilight's question); the charms of life were cut for it
 minecraft,mechanic:wither_summon,Wither summon,mechanic,6,Soul sand and three wither skulls,,,,hook,core-hook,"Exile Core: the summoning frame also needs Ignitium (Ignis, Act 6)","Bosses family's request: Act 6 hands on to Act 7; issue to open; #960; Tracked: #2293. (the Ignitium line is stale (Cataclysm gone); the summon belongs to the Wither rework) Built, not compiled (#2293: vanilla's frame wakes only over a tithe_dais block, in the Tithe Court); play check #3450."
-minecraft,mechanic:beacon_effects,Beacon effects,mechanic,7,Beacon pyramids,,,,keep,none,,
+minecraft,mechanic:beacon_effects,Ritual Cairn aura,mechanic,7,Fit a Nether Star to a formed Ritual Cairn,,,,keep,core-hook,,Five primary effects and regeneration from course four (#3712)
 minecraft,mechanic:food_cooking_routes,Food cooking routes,mechanic,0,"The kitchen cooks; the campfire is the camp route",,,,keep,datapack,the exile:kitchen food table (food family),"verb: one route per job: the kitchen cooks (foods/vanilla.json), the campfire is the camp route; the furnace is retired (#410) and the smoker gave way to the smoking station (#2409)"
 minecraft,mechanic:sleep,Sleep,mechanic,0,Sleeping skips the night,,,,keep,none,,Fatigue folds into the home multiplier (#16)
 minecraft,mechanic:villages,Villages,mechanic,0,Vanilla villages off (#2698),,,,worldgen,datapack,exile_command settlements (#131),Commons settlements replace vanilla villages

@@ -28235,7 +28235,7 @@
    "name": "The Warden, the Wither and the Ender Dragon",
    "pillar": "fight",
    "act": 6,
-   "role": "The three vanilla bosses that close Acts 6, 7 and 8 in Frontier arenas; the Wither's Nether Star lights the beacon and opens the End.",
+   "role": "The three vanilla bosses that close Acts 6, 7 and 8 in Frontier arenas; the Wither's Nether Star supercharges the Ritual Cairn and opens the End.",
    "gap": "",
    "takes": [
     {
@@ -28267,7 +28267,7 @@
     {
      "to": "botania:gaia",
      "via": "drop",
-     "what": "a Nether Star for the beacon"
+     "what": "a Nether Star to supercharge the Ritual Cairn"
     },
     {
      "to": "draconicevolution:fusion",
@@ -30136,7 +30136,7 @@
    "name": "The Gaia ritual and Gaia Guardian",
    "pillar": "fight",
    "act": 8,
-   "role": "Botania's own boss at Act 8: eight Gaia pylons (platinum) around a beacon summon the Guardian, whose spirits make the gaia ingot, gaia spreader and Flügel Tiara.",
+   "role": "Botania's own boss at Act 8: four Gaia Pylons (platinum) around a supercharged Ritual Cairn summon the Guardian, whose spirits make the gaia ingot, gaia spreader and Flügel Tiara.",
    "gap": "",
    "takes": [
     {
@@ -30163,7 +30163,7 @@
     {
      "from": "minecraft:bosses",
      "via": "drop",
-     "what": "a Nether Star for the beacon",
+     "what": "a Nether Star to supercharge the Ritual Cairn",
      "known": true,
      "optional": false
     }
@@ -33520,7 +33520,7 @@
     ]
    },
    "7": {
-    "verb": "Raise a beacon: a Nether Star on a built pyramid holds an area effect over a base.",
+    "verb": "Fit a Nether Star to a formed Ritual Cairn to sustain an aura over the base.",
     "materials": [],
     "gate": "The Wither's Nether Star",
     "status": "built",
@@ -33969,9 +33969,9 @@
   "ledger": {
    "rows": 27110,
    "byChange": {
-    "keep": 13945,
+    "keep": 13944,
     "loot": 525,
-    "cut": 5632,
+    "cut": 5633,
     "hide": 2652,
     "merge": 1233,
     "retag": 52,
@@ -34048,7 +34048,7 @@
      "retag": 2
     },
     "cut": {
-     "cut": 5541
+     "cut": 5542
     },
     "0": {
      "hide": 1166,
@@ -34090,7 +34090,7 @@
      "config": 1
     },
     "7": {
-     "keep": 514,
+     "keep": 513,
      "loot": 36,
      "hide": 137,
      "recipe": 102,
@@ -34514,7 +34514,7 @@
      "3": 40,
      "8": 28,
      "2": 38,
-     "7": 7,
+     "7": 6,
      "6": 21,
      "5": 23
     },

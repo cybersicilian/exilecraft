@@ -1102,9 +1102,9 @@ have been loaded in a game yet.
 4. **Ender chest.**
    - Options: Act 8 with a shulker shell; or cut it, since dimensional storage is Act 9.
    - Applied: Act 8.
-5. **Beacon.**
-   - Options: keep its speed and haste buffs at Act 7; or cut them as stat buffs that break "verbs, not numbers".
-   - Applied: keep. A built pyramid is an in-world verb. Revisit if the buffs read as stat padding.
+5. **Ritual Cairn replaces the Beacon.** Fit the Wither's star to the existing formed stone. One reusable
+   focus selects the aura, and each intact course extends its reach. The four chalices and six wells stay free.
+   Keep advancement IDs and accept an old Beacon in the socket so established worlds keep their investment.
 6. **Vanilla cobblestone generator** (flowing lava meeting water).
    - Options: allowed; or blocked, so Create's is the one.
    - Applied: allowed. The lava source itself is finite.

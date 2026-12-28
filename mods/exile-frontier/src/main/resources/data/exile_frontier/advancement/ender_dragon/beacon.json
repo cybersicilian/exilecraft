@@ -1,8 +1,14 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_core"
+    }
+  ],
   "parent": "exile_frontier:ender_dragon/nether_star",
   "display": {
     "icon": {
-      "id": "minecraft:beacon"
+      "id": "exile_core:heartblood_altar"
     },
     "title": {
       "translate": "exile_frontier.adv.ender_dragon.beacon"
@@ -19,8 +25,8 @@
     "c0": {
       "trigger": "exile_core:hint",
       "conditions": {
-        "trigger": "place",
-        "match": "minecraft:beacon",
+        "trigger": "supercharge",
+        "match": "exile_core:heartblood_altar",
         "count": 1
       }
     }

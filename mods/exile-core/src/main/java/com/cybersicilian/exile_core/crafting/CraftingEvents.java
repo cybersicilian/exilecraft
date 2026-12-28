@@ -4,6 +4,7 @@ import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
@@ -15,6 +16,7 @@ import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.inventory.ResultSlot;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -34,11 +36,22 @@ public final class CraftingEvents {
 
     @SubscribeEvent
     public void onUse(PlayerInteractEvent.RightClickBlock event) {
-        if (event.getHand() != InteractionHand.MAIN_HAND) return;
         Level level = event.getLevel();
         BlockPos pos = event.getPos();
         BlockState state = level.getBlockState(pos);
         Player player = event.getEntity();
+        // Old beacons can be mined and fitted directly. Do not offer the payment screen or place new ones.
+        if (state.is(Blocks.BEACON) || event.getItemStack().is(Items.BEACON)) {
+            claim(event);
+            if (player instanceof ServerPlayer sp) {
+                if (event.getHand() == InteractionHand.MAIN_HAND && event.getItemStack().is(Items.BEACON)
+                        && CraftingStumpBlock.kind(state) == StationKind.HEARTBLOOD_ALTAR)
+                    HeartbloodCircle.basin(sp,pos,event.getItemStack());
+                else sp.displayClientMessage(Component.translatable(HeartbloodCircle.KEY+"star.legacy"),true);
+            }
+            return;
+        }
+        if (event.getHand() != InteractionHand.MAIN_HAND) return;
         ItemStack held = player.getMainHandItem();
         boolean sneak = player.isShiftKeyDown();
         if (state.is(Blocks.CRAFTING_TABLE)) {
@@ -48,6 +61,11 @@ public final class CraftingEvents {
             return;
         }
         if (!(state.getBlock() instanceof CraftingStumpBlock)) return;
+        // Let Botania handle both sacrifices on the actual altar, including arena failure feedback.
+        if (!held.isEmpty() && CraftingStumpBlock.kind(state) == StationKind.HEARTBLOOD_ALTAR && StarAura.active(level,pos)) {
+            var item = BuiltInRegistries.ITEM.getKey(held.getItem()).toString();
+            if (item.equals("botania:terrasteel_ingot") || item.equals("botania:gaia_ingot")) return;
+        }
         BlockHitResult hit = event.getHitVec();
         if (hit.getDirection() == Direction.UP) {
             int[] cell = CraftingStumpBlock.cellAt(state, pos, hit.getLocation());

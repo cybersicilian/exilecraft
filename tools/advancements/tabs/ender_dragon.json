@@ -3,7 +3,7 @@
   "mod": "exile_frontier",
   "act": 8,
   "title": "The Ender Dragon",
-  "description": "Light a beacon, build the ME network, follow the eyes to the Sealed Gate, open the End and kill the Ender Dragon.",
+  "description": "Supercharge a Ritual Cairn, build the ME network, follow the eyes to the Sealed Gate, open the End and kill the Ender Dragon.",
   "icon": "minecraft:dragon_egg",
   "background": "exile_core:textures/gui/advancements/backgrounds/ender_dragon.png",
   "gaps": {
@@ -40,15 +40,16 @@
       "pillar": "survive",
       "parent": "nether_star",
       "frame": "goal",
-      "icon": "minecraft:beacon",
-      "title": "A Light Upward",
-      "description": "Make a beacon from glass, obsidian and the Nether Star, and place it on a stepped base of metal blocks.",
+      "icon": "exile_core:heartblood_altar",
+      "title": "A Star in Stone",
+      "recipe_items": ["exile_core:heartblood_altar"],
+      "description": "Use a Nether Star on the front basin of a formed Ritual Cairn. Its aura reaches farther with each complete layer.",
       "criteria": [
         {
           "kind": "hint",
-          "trigger": "place",
-          "match": "minecraft:beacon",
-          "say": "Place a beacon"
+          "trigger": "supercharge",
+          "match": "exile_core:heartblood_altar",
+          "say": "Supercharge a Ritual Cairn"
         }
       ],
       "required": false
@@ -701,15 +702,15 @@
     "route_beacon": {
       "pillar": "survive",
       "required": true,
-      "icon": "minecraft:beacon",
-      "title": "A beacon",
+      "icon": "exile_core:heartblood_altar",
+      "title": "Supercharge the Cairn",
       "frame": "task",
-      "description": "Make a beacon from glass, obsidian and the Nether Star, and place it on a stepped base of metal blocks.",
+      "description": "Use a Nether Star on the front basin of a formed Ritual Cairn. Its aura reaches farther with each complete layer.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:ender_dragon/beacon",
-          "say": "A Light Upward"
+          "say": "A Star in Stone"
         }
       ],
       "parent": "route_star"

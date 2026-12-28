@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_core.skills;
 
 import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile_core.crafting.CraftingStumpBlock;
+import com.cybersicilian.exile_core.crafting.StationKind;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.event.NicheActs;
@@ -447,7 +449,7 @@ public final class GunsmithingPerks {
     }
 
     static boolean isResonanceBench(BlockState s) {
-        if (s.is(Blocks.AMETHYST_BLOCK) || s.is(Blocks.ENCHANTING_TABLE) || s.is(Blocks.BEACON)) return true;
+        if (s.is(Blocks.AMETHYST_BLOCK) || s.is(Blocks.ENCHANTING_TABLE) || CraftingStumpBlock.kind(s) == StationKind.HEARTBLOOD_ALTAR) return true;
         String path = BuiltInRegistries.BLOCK.getKey(s.getBlock()).getPath();
         return path.contains("reson") || path.contains("arcana") || path.contains("harmonizer");
     }

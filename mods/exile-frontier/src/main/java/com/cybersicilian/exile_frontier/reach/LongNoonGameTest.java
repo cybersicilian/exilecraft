@@ -17,6 +17,8 @@ import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
+import com.cybersicilian.exile_core.crafting.CraftingRegistry;
+import com.cybersicilian.exile_core.crafting.StationKind;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -27,11 +29,15 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public final class LongNoonGameTest {
     private LongNoonGameTest() {}
 
+    private static net.minecraft.world.level.block.Block altar() {
+        return CraftingRegistry.STATIONS.get(StationKind.HEARTBLOOD_ALTAR).get();
+    }
+
     @GameTest(template = "empty", templateNamespace = "exile_core", batch = "noon_follow")
     public static void visitorsReadOneCollectorPulse(GameTestHelper h) {
         ServerLevel level = h.getLevel();
         var at = new BlockPos(1, 1, 1);
-        h.setBlock(at, Blocks.BEACON);
+        h.setBlock(at, altar());
         BlockPos source = h.absolutePos(at);
         var first = MockPlayers.join(h, "noon_first");
         var second = MockPlayers.join(h, "noon_second");
@@ -41,7 +47,7 @@ public final class LongNoonGameTest {
             visited.put(source, sent);
             for (var reader : java.util.List.of(first, second)) {
                 reader.moveTo(net.minecraft.world.phys.Vec3.atBottomCenterOf(source.east(19)));
-                h.assertTrue(NoonWatch.toggle(reader, source, Blocks.BEACON)
+                h.assertTrue(NoonWatch.toggle(reader, source, altar())
                         && NoonWatch.tick(reader, level, visited) == sent, "reader lost the existing pulse");
             }
             var cold = new HashMap<BlockPos, NoonBeam.Pulse>();
@@ -49,7 +55,7 @@ public final class LongNoonGameTest {
             h.assertTrue(initial != null && cold.size() == 1 && cold.get(source) == initial
                     && NoonWatch.tick(first, level, cold) == initial && cold.size() == 1,
                     "two visitors ran the same collector twice on the first cycle");
-            h.assertTrue(!NoonWatch.toggle(first, source, Blocks.BEACON)
+            h.assertTrue(!NoonWatch.toggle(first, source, altar())
                     && NoonWatch.tick(first, level, visited) == null
                     && NoonWatch.tick(second, level, visited) == sent && visited.size() == 1,
                     "one reader changed the other reader or supplied a second pulse");
@@ -66,7 +72,7 @@ public final class LongNoonGameTest {
     public static void longNoonRuleHallAndFaunaExist(GameTestHelper h) {
         ServerLevel level = h.getLevel();
         h.assertTrue(LongNoonRule.machineRate(level) == 1.0, "overworld runs at full rate");
-        h.assertTrue(LongNoonRule.isMirror(Blocks.BEACON.defaultBlockState()), "beacon acts as noon reflector");
+        h.assertTrue(LongNoonRule.isMirror(altar().defaultBlockState()), "Ritual Cairn acts as noon reflector");
         h.assertTrue(LongNoonRule.isMirror(Blocks.END_ROD.defaultBlockState()), "end rod acts as noon reflector");
 
         // The hall is the Glass Belfry's size (#3454): 49 across, so it is checked as a plan, not built in this box.
@@ -108,7 +114,7 @@ public final class LongNoonGameTest {
         BlockState solid = Blocks.STONE.defaultBlockState();
         path.put(at, Blocks.PRISMARINE.defaultBlockState());
         h.assertTrue(NoonBeam.route(at, path::get, (pos, face, fe) -> fe) == 0, "a similar name does not collect light");
-        path.put(at, Blocks.BEACON.defaultBlockState());
+        path.put(at, Blocks.END_ROD.defaultBlockState());
         path.put(at.east(), solid);
         path.put(at.west(16), solid);
         path.put(at.south(17), solid);
@@ -141,7 +147,7 @@ public final class LongNoonGameTest {
     public static void noonMirrorHasOneSelectableFace(GameTestHelper h) {
         var mirror = BuiltInRegistries.BLOCK.getOptional(ResourceLocation.fromNamespaceAndPath("oritech", "laser_mirror"));
         if (mirror.isEmpty()) {
-            h.succeed(); // Core-only fixtures still cover the beacon and rod.
+            h.succeed(); // Core-only fixtures still cover the Cairn and rod.
             return;
         }
         BlockState state = mirror.get().defaultBlockState().setValue(BlockStateProperties.FACING, Direction.EAST);
@@ -162,7 +168,7 @@ public final class LongNoonGameTest {
         h.assertTrue(NoonBeam.route(at, path::get, route) == 0, "a closed path cannot receive its own light");
 
         path.clear();
-        path.put(at, Blocks.BEACON.defaultBlockState());
+        path.put(at, Blocks.END_ROD.defaultBlockState());
         path.put(at.east(), Blocks.STONE.defaultBlockState());
         path.put(at.north(), state);
         path.put(at.north().east(), state.setValue(BlockStateProperties.FACING, Direction.SOUTH));

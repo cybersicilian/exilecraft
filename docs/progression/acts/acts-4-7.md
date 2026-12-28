@@ -36,7 +36,7 @@ opens; the tab for act N ends on that boss.
 | The Keeper's fall (the Descent, Scorchsteel) | Act 5, Heat and Storm | the Nether, far cuisine, Blazing heat, the foundry, cobalt, the Twilight Forest |
 | The Gale Orrery's fall (the Aether's lock) | Act 6, The Warden | the Aether, icestone, ambrosium, skyroot, zanite, the moa |
 | The Warden's Heart of the Deep | Act 7, The Wither | the Otherside |
-| The Wither's Nether Star | Act 8, The Ender Dragon | the beacon, the ME controller, the infusion altar (essence seeds) |
+| The Wither's Nether Star | Act 8, The Ender Dragon | the Ritual Cairn aura, the ME controller, the infusion altar (essence seeds) |
 
 A step that needs only the act's skill band, station and materials stays in its own act's tab: steel, the Undergarden
 (the Descent), the packager, core samples, Oritech's machines.
@@ -73,7 +73,7 @@ an optional node counts (Act 6's Move).
   same evidence as `rails`. Act 6's is the Delver (#1074), designed: residents are kept as town flags, with no item or
   hint to key a node on. Act 7's is essence seeds, whose infusion altar takes a Nether Star, so the node is Act 8's
   (`ender_dragon/essence_seeds`).
-- **Survive, Act 7.** The ear-cups (#1079) are designed and have no item; the beacon needs the star and is Act 8's.
+- **Survive, Act 7.** The ear-cups (#1079) are designed and have no item; the Cairn aura needs the star and is Act 8's.
 - **Store, Act 6.** The ladder's cell is the advanced backpack upgrades, which were cut on 2026-12-01 (#1369,
   `storage.csv`): the base upgrades (Act 1) do their work. Nothing else new is stored at Act 6.
 - **Move, Act 6** is optional only: the moa is a long hatch, and wall jumps (#933) are wired with nothing to key on.

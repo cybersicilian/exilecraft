@@ -5,7 +5,7 @@
       "modid": "merequester"
     }
   ],
-  "parent": "exile_frontier:ender_dragon/route_beacon",
+  "parent": "exile_frontier:ender_dragon/route_star",
   "display": {
     "icon": {
       "id": "merequester:requester"

@@ -50,6 +50,17 @@ final class RitualRules {
         return tier;
     }
 
+    /** The uninterrupted courses govern both the preview and the next pulse. */
+    record Aura(int tier) {
+        Aura {
+            if (tier < 1 || tier > 5) throw new IllegalArgumentException("Invalid aura tier");
+        }
+        int radius() { return 10 + 10 * tier; }
+        boolean reaches(double distanceSquared) { return distanceSquared <= radius() * radius(); }
+        boolean regeneration() { return tier >= 4; }
+        int amplifier() { return tier == 5 ? 1 : 0; }
+    }
+
     static boolean canDraw(float health, long now, long nextDraw) {
         return health >= 4 && now >= nextDraw;
     }

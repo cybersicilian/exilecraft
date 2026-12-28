@@ -772,7 +772,7 @@
     "skill_overachiever": {
       "family": "skills", "title": "Overachiever", "components": ["minecraft:nether_star"], "plate": 5, "ground": ["minecraft:deepslate_bricks"],
       "beats": [
-        {"show": [{"id": "minecraft:beacon", "at": [2, 1, 2]}], "item": "minecraft:nether_star", "focus": [2, 1, 2], "say": "Earn Overachiever XP for training another skill past level 99."},
+        {"show": [{"id": "exile_core:heartblood_altar", "at": [2, 1, 2]}], "item": "minecraft:nether_star", "focus": [2, 1, 2], "say": "Earn Overachiever XP for training another skill past level 99."},
         {"focus": [2, 1, 2], "say": "At level 20: Show-Off: a skill page at 99 shows how far past it you've gone."}
       ]
     },

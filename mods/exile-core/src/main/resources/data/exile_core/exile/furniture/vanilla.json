@@ -40,7 +40,7 @@
   "minecraft:sea_lantern": {"category": "lamp", "value": 3, "room": "any", "act": 3},
   "minecraft:redstone_lamp": {"category": "lamp", "value": 2, "room": "any", "act": 1},
   "minecraft:end_rod": {"category": "lamp", "value": 2, "room": "any", "act": 8},
-  "minecraft:beacon": {"category": "decor", "value": 10, "room": "any", "act": 7},
+  "exile_core:heartblood_altar": {"category": "decor", "value": 10, "room": "any", "act": 7},
   "minecraft:conduit": {"category": "decor", "value": 6, "room": "any", "act": 2},
   "exile_core:head_mug": {"category": "trophy", "value": 3, "room": "any", "act": 0},
   "minecraft:skeleton_skull": {"category": "trophy", "value": 3, "room": "any", "act": 0},

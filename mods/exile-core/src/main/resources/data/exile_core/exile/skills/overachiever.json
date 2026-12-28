@@ -106,7 +106,7 @@
     "ground": "minecraft:deepslate_bricks",
     "show": [
       {
-        "id": "minecraft:beacon",
+        "id": "exile_core:heartblood_altar",
         "at": [
           2,
           1,

@@ -107,12 +107,16 @@ public final class HeartbloodCircle implements FormedBehaviour {
         m.changed();
     }
 
+    @Override public void unforming(FormedMachine m) { StarAura.release(m); }
+
     @Override public boolean ticks() { return true; }
 
     @Override public void serverTick(FormedMachine m) {
-        if (!CairnWatch.due(m) || channels.values().stream().anyMatch(c -> c.master == m)) return;
+        if (!CairnWatch.due(m)) return;
         var rules = HeartbloodLayout.rules();
-        if (rules != null && master(m.level(),m.controllerPos().above()) == m) CairnWatch.pulse(m,rules);
+        if (rules == null || master(m.level(),m.controllerPos().above()) != m) return;
+        // Only the tap and rod compete with an active channel for blood.
+        CairnWatch.pulse(m, rules, channels.values().stream().noneMatch(c -> c.master == m));
     }
 
     @Override public Tell tell(FormedMachine m, String part) {
@@ -134,6 +138,8 @@ public final class HeartbloodCircle implements FormedBehaviour {
         BlockPos pos = machine.controllerPos().above();
         if (master(sp.level(),pos) != machine || !reachable(sp,pos)) return ItemInteractionResult.FAIL;
         if (!part.equals("chalice")) {
+            var layout = HeartbloodLayout.rules();
+            if (layout != null && StarAura.use(sp,machine,stack,layout)) return ItemInteractionResult.SUCCESS;
             if (stack.is(Items.AMETHYST_SHARD)) {
                 var rules=HeartbloodLayout.rules();
                 if (rules!=null) CairnWatch.guide(sp,machine,rules,hit.getBlockPos());
@@ -183,6 +189,7 @@ public final class HeartbloodCircle implements FormedBehaviour {
         if (!reachable(p,pos)) return;
         var rules = HeartbloodLayout.rules();
         var m = master(p.level(),pos);
+        if (m != null && rules != null && StarAura.use(p,m,held,rules)) return;
         if (m != null && rules != null && held.is(Items.AMETHYST_SHARD)) {
             var existing = channels.get(p.getUUID());
             if (existing != null && existing.master == m) {

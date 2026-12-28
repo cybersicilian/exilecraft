@@ -4,7 +4,6 @@
     "minecraft:cannon_welder_mirrored",
     "oritech:crafting/centrifugealt",
     "oritech:crafting/electricfurnacealt",
-    "oritech:crafting/pulverizeralt",
-    "tconstruct:common/glass/vanilla/beacon"
+    "oritech:crafting/pulverizeralt"
   ]
 }

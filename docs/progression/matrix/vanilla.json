@@ -63,7 +63,7 @@
             {"from": "exile_frontier:foundry", "via": "place", "what": "the Descent under the Sunken Foundry is the only way in"}
           ]},
         "bosses": {"name": "The Warden, the Wither and the Ender Dragon", "pillar": "fight", "act": 6,
-          "role": "The three vanilla bosses that close Acts 6, 7 and 8 in Frontier arenas; the Wither's Nether Star lights the beacon and opens the End.",
+          "role": "The three vanilla bosses that close Acts 6, 7 and 8 in Frontier arenas; the Wither's Nether Star supercharges the Ritual Cairn and opens the End.",
           "takes": [
             {"from": "minecraft:structures", "via": "place", "what": "ancient city and fortress altar arenas"},
             {"from": "exile_frontier:bosses", "via": "hook", "what": "arenas and summons (the Wither needs Ignitium)"}

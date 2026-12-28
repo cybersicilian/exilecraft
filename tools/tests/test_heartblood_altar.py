@@ -190,6 +190,26 @@ class HeartbloodAltar(unittest.TestCase):
             r = props["rites"][key]
             self.assertEqual([r[prop] + i*r["extra_" + prop] for i in range(3)], expected)
 
+    def test_star_replaces_beacon_without_losing_saved_route_ids(self):
+        dp = ROOT / "datapacks/exile-progression/data"
+        old = "minecraft:beacon"
+        self.assertIn(old, read(dp / "exile_core/exile/recipe_rules/ledger_cuts.json")["remove_outputs"])
+        hidden = read(dp / "c/tags/item/hidden_from_recipe_viewers.json")["values"]
+        self.assertIn(old, [v.get("id") if isinstance(v, dict) else v for v in hidden])
+        self.assertEqual(read(DATA / "exile/ingredient_swaps/holes.json")["swaps"][old], "minecraft:nether_star")
+        self.assertFalse((dp / "minecraft/recipe/beacon.json").exists())
+        self.assertFalse((dp / "exile_core/recipe/mechanical/minecraft/beacon.json").exists())
+        self.assertNotIn(old, read(dp / "exile/technology/act7/workshop.json")["unlocks"])
+        tab = FRONTIER.parent / "advancement/ender_dragon"
+        goal = read(tab / "beacon.json")
+        self.assertEqual(goal["display"]["icon"]["id"], ALTAR)
+        self.assertEqual(goal["criteria"]["c0"]["conditions"],
+                         {"trigger": "supercharge", "match": ALTAR, "count": 1})
+        route = read(tab / "route_beacon.json")
+        self.assertEqual(route["criteria"]["c0"]["conditions"]["advancements"],
+                         ["exile_frontier:ender_dragon/beacon"])
+        self.assertEqual(read(ASSETS / "progress/recipes.json")["exile_frontier:ender_dragon/route_beacon"], [ALTAR])
+
     def test_model_tracks_the_six_hit_centres(self):
         model = read(ASSETS / "models/block/heartblood_altar.json")
         for texture in model["textures"].values():

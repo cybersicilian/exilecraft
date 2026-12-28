@@ -1,4 +1,4 @@
-# A Light Upward (exile_frontier:ender_dragon/beacon), act 8
+# A Star in Stone (exile_frontier:ender_dragon/beacon), act 8
 gamemode survival @s
 exile flag set boss/tolling_ring
 exile flag set boss/splinter_matriarch
@@ -20,4 +20,4 @@ advancement grant @s until exile_frontier:ender_dragon/nether_star
 exile trial skill all 55
 give @s minecraft:nether_star 1
 give @s minecraft:nether_star 1
-tellraw @s [{"text":"Staged: ","color":"gold"},{"text":"A Light Upward"}]
+tellraw @s [{"text":"Staged: ","color":"gold"},{"text":"A Star in Stone"}]
