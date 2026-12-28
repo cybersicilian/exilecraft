@@ -95,6 +95,7 @@ public final class PlaceDiscovery {
         if (!(event.getEntity() instanceof ServerPlayer player) || player.tickCount % 20 != 10) {
             return;
         }
+        Discoveries.visit(player);
         Geography g = Places.of(player.serverLevel());
         Here was = HERE.getOrDefault(player.getUUID(), new Here(null, null, 0, null, null, null, PlaceSync.EMPTY));
         if (g == null) {

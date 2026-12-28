@@ -37,6 +37,19 @@ def check(path):
         html=anon.get(site+'/world/').text
         assert '1 Thaw' in html and 'Year 60' in html and 'Salt Bay' in html and 'Granite' in html and write not in html
         assert anon.head(site+'/world').status_code==200
+        assert 'Waiting for the first map report' in html
+        assert 'customElements.define' in anon.get(site+'/world/atlas.js').text
+        pins=[[0,12,-5]]
+        tiles=[[-16,0,1,'F'+'.'*255]]
+        atlas=dict(pins=pins,tiles=tiles,limited=False)
+        for bad in [dict(seed=123),dict(pins=[[1,2,3]]),dict(pins=pins*2),dict(pins=[[0,12,-5,'name']]),
+                    dict(tiles=[[0,0,1,'<'*256]]),dict(tiles=[[0,0,1,'.'*256]]),
+                    dict(tiles=[[0,0,2,'E'*256]]),dict(tiles=[[0,0,1,'E'*255]])]:
+            assert anon.put(put,json=report|dict(atlas=atlas|bad),headers=auth).status_code==400
+        assert anon.put(put,json=report|dict(atlas=atlas),headers=auth).status_code==204
+        assert anon.get(snapshot).json()['atlas']==atlas
+        html=anon.get(site+'/world').text
+        assert '<explorer-map>' in html and 'data-jump="0"' in html and 'data-z="-5"' in html
         print('PASS world rendering, fallback, calendar boundaries, host and write isolation, private-field rejection')
 
 

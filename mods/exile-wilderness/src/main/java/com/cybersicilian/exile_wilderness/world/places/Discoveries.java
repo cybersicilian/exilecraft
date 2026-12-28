@@ -6,6 +6,8 @@ import com.cybersicilian.exile_wilderness.geo.DiscoveryXp;
 import com.cybersicilian.exile_wilderness.geo.Geography;
 import com.cybersicilian.exile_wilderness.world.landmark.LandmarkDiscovery;
 import com.cybersicilian.exile_wilderness.world.rings.RingInstaller;
+import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
+import it.unimi.dsi.fastutil.longs.LongSet;
 import java.util.function.BiConsumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -32,16 +34,33 @@ public final class Discoveries extends SavedData {
     /** key -> {by, uuid, day}: who found it first. */
     private final CompoundTag firsts;
 
+    // Public exploration is the union of occupied chunks. No player IDs, times or trails.
+    private final LongSet visited = new LongOpenHashSet();
+
+    private static Discoveries load(CompoundTag tag, HolderLookup.Provider registries) {
+        Discoveries data = new Discoveries(tag.getCompound("firsts"));
+        for (long pos : tag.getLongArray("visited")) data.visited.add(pos);
+        return data;
+    }
+
+    static void visit(ServerPlayer player) {
+        if (player.serverLevel() != player.server.overworld() || player.isSpectator()
+                || player instanceof net.neoforged.neoforge.common.util.FakePlayer) return;
+        Discoveries data = of(player.server);
+        if (data.visited.add(player.chunkPosition().toLong())) data.setDirty();
+    }
+
     private Discoveries(CompoundTag firsts) {
         this.firsts = firsts;
     }
 
     private static final Factory<Discoveries> FACTORY = new Factory<>(() -> new Discoveries(new CompoundTag()),
-            (tag, registries) -> new Discoveries(tag.getCompound("firsts")), null);
+            Discoveries::load, null);
 
     @Override
     public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
         tag.put("firsts", firsts.copy());
+        tag.putLongArray("visited", visited.toLongArray());
         return tag;
     }
 

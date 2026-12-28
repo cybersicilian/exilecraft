@@ -1,3 +1,4 @@
+import {atlas,atlasStyle} from "./atlas.mjs";
 // Standard game calendar from Reckonings.FALL. The event date and overworld day can diverge.
 const months="Thaw Sowing Blossom Haying Highsun Reaping Cider Leaffall Salting Frost Longnight Hunger".split(" ");
 const seasons=["Spring","Summer","Autumn","Winter"];
@@ -52,6 +53,7 @@ function banner(s){
 function registry(s) {
   const categories=["Places","Blocks","Crafts","Creatures"];
   const rows=[...s.sites,...s.items];
+  const mapped=new Set(s.atlas?.pins.map(pin=>pin[0]));
   const verbs={Blocks:"Mined",Crafts:"Crafted",Creatures:"Defeated"};
   const cut=s.totals[0]>s.sites.length||s.totals[2]>s.items.length;
   return `<section id="finds">
@@ -59,9 +61,10 @@ function registry(s) {
     <div class="filter"><div class="choices">${["All",...categories].map(k=>`<button data-group="${k}" aria-pressed="${k==="All"}">${k}</button>`).join("")}</div>
     <label class="search">${icon("Search")}<input aria-label="Search discoveries" type="search" placeholder="Search"></label></div>
     <div class="scroll"><table><thead><tr><th>Discovery</th><th>Record</th></tr></thead><tbody>
-    ${rows.map(r=>{
+    ${rows.map((r,i)=>{
       const place="day" in r, key=place?"Places":r.kind;
-      return `<tr data-kind="${key}"><td><div>${icon(key)}<span>${esc(r.name)}<small>${place?r.kind:verbs[key]}</small></span></div></td>
+      const title=mapped.has(i)?`<button data-jump="${i}" title="Locate on map">${esc(r.name)} ↗</button>`:esc(r.name);
+      return `<tr data-kind="${key}"><td><div>${icon(key)}<span>${title}<small>${place?r.kind:verbs[key]}</small></span></div></td>
         <td>${place?"Day "+fmt(r.day):"× "+fmt(r.count)}</td></tr>`;
     }).join("")}</tbody></table>
     <p class="blank" id="empty" ${rows.length?"hidden":""}>${rows.length?"No matching discoveries.":"The first find will appear here after the world saves."}</p></div>
@@ -83,13 +86,13 @@ function chronicle(s){
 
 export function almanac(s){
   return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>World almanac · Exilecraft</title><link rel="icon" href="/favicon.ico"><style>${style}</style>
+  <title>World almanac · Exilecraft</title><link rel="icon" href="/favicon.ico"><style>${style}${atlasStyle}</style>
   <body><header><nav><a href="/" aria-label="Exilecraft home"><img src="/download/exilecraft_logo.png" alt="Exilecraft"></a>
   <a href="/world" aria-current="page">World</a><a href="/wiki">Wiki</a><a href="/changelog">Changelog</a><a class="play" href="/downloads">Play ↗</a></nav></header>
-  <main data-update="${s?.updated??0}">${banner(s)}
+  <main data-update="${s?.updated??0}">${banner(s)}${s?atlas(s):""}
   ${s?`<div class="columns">${registry(s)}${chronicle(s)}</div>
   <footer>World saved ${relative(s.saved)} · <a href="/world">Refresh</a> · <a href="/downloads">Join the server ↗</a></footer>`:""}
-  </main><script defer src="/world/live.js"></script></body></html>`;
+  </main><script defer src="/world/atlas.js"></script><script defer src="/world/live.js"></script></body></html>`;
 }
 
 export const live=`(function client(){
@@ -120,12 +123,13 @@ export const live=`(function client(){
       button.setAttribute("aria-pressed","true");filter();
     };
     q("#order").onclick=reverse;
+    for(const jump of document.querySelectorAll("[data-jump]")) jump.onclick=()=>q("explorer-map")?.jump(jump.dataset.jump);
     q("input").oninput=filter;
     q("select").onchange=year;
     filter();year();
   }
   wire();
-  const editing=()=>document.activeElement?.matches("input,select");
+  const editing=()=>document.activeElement?.matches("input,select")||q("explorer-map:active");
   setInterval(async()=>{
     if(document.hidden||editing()) return;
     try {
@@ -137,7 +141,11 @@ export const live=`(function client(){
       const cat=q("[aria-pressed=true]")?.dataset.group||"All",term=q("input")?.value||"",y=q("select")?.value;
       const old=q("#order")?.textContent.startsWith("Oldest");
       const positions=Array.from(document.querySelectorAll(".scroll"),el=>el.scrollTop);
+      const camera=q("explorer-map")?.camera?.();
+      const inMap=focus.closest("explorer-map");
       q("main").replaceWith(next);
+      q("explorer-map")?.restore?.(camera);
+      if(inMap) q(".viewport")?.focus({preventScroll:true});
       if(!q("input")) return;
       q("input").value=term;
       if(y) q("select").value=y;

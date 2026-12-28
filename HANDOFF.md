@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 19:34 MST, by codex-mcp-client: Seattle world feed live and matched save before and after the empty restart. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 19:47 MST, by codex-mcp-client: World map UI deployed. Awaiting private server login for the map data. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**2026-12-27 · [World map](https://mc.iancaltabiano.com/world#atlas) · [#3736](https://github.com/cybersicilian/exilecraft/issues/3736)** · Controls live. Existing report still lacks map data. After private Map.command login, check and upgrade only exilecraft-world per [map notes](server/README.md#overworld-map) and h-fab4d3. Ten exporter tests, local Worker suites and browser fixtures passed. Anonymous chunk recording awaits the next requested build.
 
 **2026-12-27 · [World almanac](https://mc.iancaltabiano.com/world) · [#3734](https://github.com/cybersicilian/exilecraft/issues/3734)** · Seattle [exporter](server/README.md#public-world-almanac) enabled and publishing every two minutes. Two live refreshes verified. First matched the save projection (2 places, 1 learned story, 0 finds). Desktop and mobile search passed. Keep the explicit Exilecraft-World user agent to avoid HTTP 403. [#3735](https://github.com/cybersicilian/exilecraft/issues/3735) · Empty restart confirmed all dimensions saved. Public Java status verified the lamp MOTD and 64px launcher E on .6 (171ef9b0b235). Original settings in /var/lib/exilecraft/listing-e_m5s4cu.
 
@@ -160,6 +162,7 @@ Further current-state details: [current state archive](docs/handoff/current-stat
 
 ## Triage
 
+- Blocked, S, #3736 — Verify live map after login.
 - Blocked, S, #3733 — Verify open and closed vents in pack.
 - Blocked, S, #3730 — Test steam and fire rates in pack.
 - Agents, S, [#3728](https://github.com/cybersicilian/exilecraft/issues/3728) — Restore the installer fixture so all nine backup tests pass.
@@ -242,6 +245,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Open work
 
+- [#3736](https://github.com/cybersicilian/exilecraft/issues/3736) — Install the map exporter, verify masked terrain and pins, then check logged chunks in the next pack.
 - [#3733](https://github.com/cybersicilian/exilecraft/issues/3733) — VentilationGameTest and survival checks.
 - [#3730](https://github.com/cybersicilian/exilecraft/issues/3730) — CombinedClimateGameTest and survival checks.
 - [#3729](https://github.com/cybersicilian/exilecraft/issues/3729) — ThermalRoomsGameTest and survival checks.

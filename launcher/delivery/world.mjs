@@ -1,4 +1,5 @@
 import {secret} from "./friends.mjs";
+import {atlasClient} from "./atlas.mjs";
 import {almanac,live} from "./almanac.mjs";
 
 const key="world/current.json";
@@ -11,9 +12,30 @@ const row=(obj,fields)=>obj && Object.keys(obj).length===fields.length && fields
 const list=(a,n,test)=>Array.isArray(a) && a.length<=n && a.every(test);
 const date=n=>integer(n,-10000000,10000000);
 
+function validAtlas(a,sites) {
+  const coord=n=>integer(n,-30002048,30002048);
+  const ids=new Set();
+  if (!row(a,["pins","tiles","limited"]) || typeof a.limited!=="boolean") return false;
+  if (!list(a.pins,sites.length,p=>{
+    if (!Array.isArray(p)||p.length!==3||!integer(p[0],0,sites.length-1)||ids.has(p[0])) return false;
+    ids.add(p[0]);
+    return coord(p[1]) && coord(p[2]);
+  })) return false;
+  let sheets=0,chunks=0;
+  return list(a.tiles,4144,t=>{
+    if (!Array.isArray(t)||t.length!==4) return false;
+    const [x,z,step,ink]=t;
+    if (!coord(x)||!coord(z)||![1,2,4,8,16].includes(step)||typeof ink!=="string") return false;
+    if (ink.length===16384) {if (++sheets>48) return false;}
+    else if (ink.length!==256||step!==1||x%16||z%16||++chunks>4096) return false;
+    return /^[.E-h]+$/.test(ink) && /[E-h]/.test(ink);
+  });
+}
+
 // Reject unknown fields at every level. The public route cannot select arbitrary bucket keys.
 export function valid(s) {
-  return row(s,["online","day","date","minute","distance","weather","sites","events","items","totals","saved"]) &&
+  const extra=Object.hasOwn(s,"atlas")?["atlas"]:[];
+  return row(s,[...extra,"online","day","date","minute","distance","weather","sites","events","items","totals","saved"]) &&
     list(s.online,2,n=>integer(n,0,10000)) && s.online.length===2 && s.online[1]>0 &&
     integer(s.day) && (s.date===null||date(s.date)) && integer(s.minute,0,1439) && integer(s.distance) &&
     ["Clear","Rain","Thunder"].includes(s.weather) && integer(s.saved) &&
@@ -24,7 +46,8 @@ export function valid(s) {
     list(s.items,500,r=>row(r,["kind","name","count"]) && name(r.name) && integer(r.count,1) &&
       ["Blocks","Creatures","Crafts"].includes(r.kind)) &&
     list(s.totals,3,n=>integer(n)) && s.totals.length===3 &&
-    [s.sites,s.events,s.items].every((rows,i)=>s.totals[i]>=rows.length);
+    [s.sites,s.events,s.items].every((rows,i)=>s.totals[i]>=rows.length) &&
+    (!extra.length||validAtlas(s.atlas,s.sites));
 }
 
 export async function world(req,env,path) {
@@ -32,7 +55,7 @@ export async function world(req,env,path) {
     if (req.method!=="PUT") return empty(405);
     if (!secret(req.headers.get("Authorization"),env.WORLD_WRITE)) return empty(403);
     const size=Number(req.headers.get("Content-Length"));
-    if (!integer(size,2,200000)) return empty(413);
+    if (!integer(size,2,2400000)) return empty(413);
     let payload;
     try {payload=await req.json(); if (!valid(payload)) return empty(400);}
     catch {return empty(400);}
@@ -41,6 +64,7 @@ export async function world(req,env,path) {
   }
   if (!["GET","HEAD"].includes(req.method)) return empty(405);
   const reply=(body,type)=>new Response(req.method==="HEAD"?null:body,{headers:{...headers,"Content-Type":type+"; charset=utf-8"}});
+  if (path==="/world/atlas.js") return reply(atlasClient,"text/javascript");
   if (path==="/world/live.js") return reply(live,"text/javascript");
   const file=await env.PACK.get(key);
   const snapshot=file?await file.json():null;

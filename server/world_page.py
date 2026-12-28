@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import re
 import socket
+import struct
 import sys
 import time
 from urllib.error import HTTPError
@@ -14,6 +15,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 if not Path(__file__).with_name('templates.py').exists():
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools/structures'))
 from templates import read_nbt
+from world_atlas import Exploration
 
 LIMIT = 32 * 1024 * 1024
 # Only fixed descriptions. Never publish raw notes, personal names, coordinates or arbitrary arguments.
@@ -71,15 +73,19 @@ def label(text):
     return None
 
 
-def knowledge(body, known, places):
+def knowledge(body, known, places, atlas):
+    atlas.learn(body)
     attachments = body.get('neoforge:attachments', {})
     known.update(attachments.get('exile_core:annals', {}).get('known', []))
     persistent = body.get('NeoForgeData', {})
     for key in ('exile_wilderness:places', 'exile_wilderness:landmarks'):
         for ident, record in persistent.get(key, {}).items():
+            if record.get('charted') or ident.startswith('charted@'):
+                continue
             name = label(record.get('name'))
             if name:
                 places[ident] = name
+                atlas.place(ident,record)
 
 
 def locations(firsts, places):
@@ -87,8 +93,8 @@ def locations(firsts, places):
     for ident, record in firsts.items():
         group = ident.split(':')[0]
         kind = group.title() if group in {'village','river','peak','region','lake','land','sea'} else 'Landmark'
-        rows.append(dict(name=places.get(ident, kind), kind=kind, day=record['day']))
-    return sorted(rows, key=lambda r: (-r['day'], r['name']))
+        rows.append((ident,dict(name=places.get(ident,kind), kind=kind, day=record['day'])))
+    return sorted(rows, key=lambda r: (-r[1]['day'], r[1]['name'],r[0]))
 
 
 def timeline(entries, known):
@@ -124,17 +130,29 @@ def snapshot(world, online):
 
     level = read(world/'level.dat')['Data']
     known, places = set(), {}
+    atlas=Exploration()
     for pattern in ('playerdata/*.dat','exile_sleepers/*/*.dat'):
         for path in world.glob(pattern):
-            knowledge(read(path), known, places)
-    sites = locations(saved('exile_wilderness_discoveries').get('firsts', {}), places)
+            knowledge(read(path), known, places, atlas)
+    discoveries=saved('exile_wilderness_discoveries')
+    sites=locations(discoveries.get('firsts', {}), places)
+    if 'visited' not in discoveries:
+        # The prior vanilla player save also witnesses an actual visit on older packs.
+        for old in world.glob('playerdata/*.dat_old'):
+            try:
+                atlas.learn(read(old))
+            except (OSError,ValueError,IndexError,EOFError,struct.error):
+                continue
+        atlas.retain(world)
+    atlas.visit_log(discoveries.get('visited', []))
+    geography=atlas.render(world,[ident for ident,_ in sites[:250]],read,read_nbt)
     events = timeline(saved('exile_legends_chronicle').get('entries', []), known)
     items, distance = finds(read(p, nbt=False)['stats'] for p in sorted(world.glob('stats/*.json')))
     ticks = level['DayTime']
     return dict(online=online, day=ticks//24000, date=saved('exile_core_calendar').get('day'),
                 minute=(ticks%24000*60//1000 + 360)%1440, distance=distance,
                 weather='Thunder' if level.get('thundering') else 'Rain' if level.get('raining') else 'Clear',
-                sites=sites[:250], events=events[:250], items=items[:500],
+                sites=[row for _,row in sites[:250]], atlas=geography, events=events[:250], items=items[:500],
                 totals=[len(sites),len(events),len(items)], saved=level['LastPlayed']//1000)
 
 
@@ -182,7 +200,7 @@ def publish(root, url, credential):
     if world!=active():
         return
     token=credential.read_text().strip()
-    req=Request(url, data=json.dumps(report,ensure_ascii=False).encode(),method='PUT',
+    req=Request(url, data=json.dumps(report,ensure_ascii=False,separators=(',',':')).encode(),method='PUT',
                 headers={'Content-Type':'application/json','User-Agent':'Exilecraft-World/1',
                          'Authorization':'Bearer '+token})
     with build_opener(Direct).open(req,timeout=15) as reply:

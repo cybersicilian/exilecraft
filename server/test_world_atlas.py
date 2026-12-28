@@ -1,0 +1,118 @@
+import json
+import os
+from pathlib import Path
+import struct
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+import zlib
+
+import world_atlas as atlas
+import world_page
+
+
+class AtlasTest(unittest.TestCase):
+    def test_pins_are_not_terrain_evidence(self):
+        places={}
+        seen=atlas.Exploration()
+        records={'region:2':dict(name='North Reach',x=8192,z=-5012),
+                 'river:1':dict(name='Heard Of',charted=True,x=300,z=1200),
+                 'charted@x':dict(name='Secret',x=0,z=0),
+                 'peak:1':dict(name='Peak',x=0,z=0,dim='minecraft:the_nether'),
+                 'land:3':dict(name='Island',x=411,z=812)}
+        world_page.knowledge({'NeoForgeData':{'exile_wilderness:places':records}},set(),places,seen)
+        with patch.object(atlas,'read_chunk') as chunk:
+            result=seen.render(Path('.'),['river:1','region:2','charted@x','peak:1'],None,None)
+            chunk.assert_not_called()
+        self.assertEqual(result,dict(tiles=[],pins=[[1,8192,-5012]],limited=False))
+
+    def test_only_occupied_overworld_cells(self):
+        seen=atlas.Exploration()
+        body=dict(Dimension=atlas.OVERWORLD,playerGameType=0,Pos=[-0.1,90,31.75])
+        seen.learn(body)
+        seen.learn(dict(body,Pos=[400,80,500],playerGameType=3))
+        seen.learn(dict(body,Pos=[1,80,2],Dimension='minecraft:the_nether'))
+        seen.visit_log([struct.unpack('<q',struct.pack('<ii',x,z))[0] for x,z in [(-1,1),(10,-6)]])
+        with patch.object(atlas,'read_chunk',return_value=None) as chunk:
+            seen.render(Path('.'),[],None,None)
+            self.assertEqual([c.args[1:3] for c in chunk.call_args_list],[(-1,1),(10,-6)])
+
+    def test_only_bound_matching_ink(self):
+        seen=atlas.Exploration()
+        ref=dict(dimension=atlas.OVERWORLD,scale=1,id=9,x=-64,z=448)
+        seen.learn({'Inventory':[{'components':{'exile_wilderness:atlas':{'maps':[ref,ref]}}}]})
+        colors=bytes([48,1])+bytes(16382)
+        data=dict(dimension=atlas.OVERWORLD,xCenter=-64,zCenter=448,scale=1,colors=colors)
+        def read(path):
+            self.assertEqual(path.name,'map_9.dat')
+            return dict(data=data)
+        tiles=seen.render(Path('.'),[],read,None)['tiles']
+        self.assertEqual(tiles,[[-192,320,2,chr(65+8*4)+'.'*16383]])
+        for changes in [dict(xCenter=0),dict(scale=4),dict(locked=True),dict(unlimitedTracking=True),
+                        dict(dimension='minecraft:the_end'),dict(colors=bytes(16384))]:
+            self.assertFalse(seen.render(Path('.'),[],lambda p:dict(data=data|changes),None)['tiles'])
+
+    def test_surface_and_anvil(self):
+        sections=[dict(Y=3,block_states=dict(palette=[dict(Name='stone')])),
+                  dict(Y=4,block_states=dict(palette=[dict(Name='air'),dict(Name='water')],
+                                             data=[1]+[0]*255))]
+        chunk=dict(sections=sections,xPos=-1,zPos=0,Status='minecraft:full')
+        with TemporaryDirectory() as folder:
+            world=Path(folder)
+            (world/'region').mkdir()
+            path=world/'region/r.-1.0.mca'
+            def write(x):
+                raw=zlib.compress(json.dumps(dict(chunk,xPos=x)).encode())
+                header=bytearray(8192)
+                struct.pack_into('>I',header,31*4,(2<<8)|1)
+                path.write_bytes(header+struct.pack('>IB',len(raw)+1,2)+raw)
+            write(-1)
+            seen=atlas.Exploration()
+            self.assertFalse(seen.render(world,[],None,json.loads)['tiles'])
+            seen.chunks.add((-1,0))
+            result=seen.render(world,[],None,json.loads)['tiles']
+            self.assertEqual(result[0][:3],[-16,0,1])
+            self.assertEqual((ord(result[0][3][0])-65)//4,8)
+            self.assertEqual((ord(result[0][3][1])-65)//4,5)
+            write(0)
+            self.assertFalse(seen.render(world,[],None,json.loads)['tiles'])
+
+    def test_report_matches_discoveries_and_old_pack(self):
+        body=dict(Dimension=atlas.OVERWORLD,playerGameType=0,Pos=[-0.1,90,31.75])
+        body['NeoForgeData']={'exile_wilderness:landmarks':{
+            'village:1':dict(x=789,z=-598,name='Fir Hill'),
+            'village:2':dict(x=0,z=0,charted=True,name='Unknown')}}
+        data={'level.dat':{'Data':dict(LastPlayed=1000,DayTime=500)},
+              'exile_wilderness_discoveries.dat':{'data':dict(firsts={'region:1':dict(day=3),'village:1':dict(day=0)})},
+              'a.dat':body,'a.dat_old':dict(body,Pos=[112.5,61,33.0])}
+        with TemporaryDirectory() as folder,patch.object(world_page,'read',lambda p:data[p.name]), \
+                patch.object(atlas,'read_chunk',return_value='F'*256),patch.dict(os.environ,STATE_DIRECTORY=folder):
+            root=Path(folder)
+            for key in data:
+                path=root/('playerdata' if key.startswith('a.') else 'data')/key
+                path.parent.mkdir(exist_ok=True)
+                path.touch()
+            report=world_page.snapshot(root,[1,8])
+            self.assertEqual(report['atlas']['pins'],[[1,789,-598]])
+            self.assertEqual([t[:2] for t in report['atlas']['tiles']],[[-16,16],[112,32]])
+            data['exile_wilderness_discoveries.dat']['data']['visited']=[3]
+            report=world_page.snapshot(root,[1,8])
+            self.assertEqual([t[:2] for t in report['atlas']['tiles']],[[-16,16],[48,0]])
+            for text in ['Unknown','112.5','village:1','a.dat','90.0']:
+                self.assertNotIn(text,json.dumps(report))
+
+    def test_visits_stay_with_world(self):
+        with TemporaryDirectory() as folder,patch.dict(os.environ,STATE_DIRECTORY=folder):
+            world=Path(folder)/'a'
+            world.mkdir()
+            seen=atlas.Exploration()
+            seen.chunks.add((-3,4))
+            seen.retain(world)
+            other=atlas.Exploration()
+            other.retain(world)
+            self.assertEqual(other.chunks,seen.chunks)
+            new=Path(folder)/'b'
+            new.mkdir()
+            other=atlas.Exploration()
+            other.retain(new)
+            self.assertFalse(other.chunks)
