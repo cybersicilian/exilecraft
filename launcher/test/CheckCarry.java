@@ -25,12 +25,19 @@ final class CheckCarry {
         var switched = Check.sample(root,"carry-settings","mods/settings.jar");
         for (var t : List.of(Check.official(root.resolve("Carry Minecraft")), new Target(prism,null,()->false))) {
             var old = Check.apply(t,first,seed.getParent());
+            Path character = Files.createDirectories(old.game().resolve("exile_core"));
+            Files.writeString(character.resolve("sleeper_slots.dat"), "roster");
+            Files.writeString(character.resolve("sleeper_retiring.dat"), "pending deletions");
+            Files.writeString(character.resolve("unrelated.dat"), "not player data");
             Path path = t.prism() ? old.dir().resolve("instance.cfg") : t.profiles();
             String custom = t.prism() ? "MaxMemAlloc=6144" : "-Xmx6G -Dmycustom=true";
             String modified = Files.readString(path).replace(t.prism() ? "MaxMemAlloc=8192" : "-Xmx8G", custom);
             if (t.prism()) modified += "PreLaunchCommand=do-not-copy\n[Other]\nMaxMemAlloc=12\n";
             Files.writeString(path,modified);
             var next = Check.apply(t,second,old.game());
+            assert Files.readString(next.game().resolve("exile_core/sleeper_slots.dat")).equals("roster");
+            assert Files.readString(next.game().resolve("exile_core/sleeper_retiring.dat")).equals("pending deletions");
+            assert Files.notExists(next.game().resolve("exile_core/unrelated.dat"));
             assert read(t,next).contains(custom) && !read(t,next).contains("do-not-copy");
             assert read(t,old).contains(custom);
             assert t.register(next.game(),next.id(),next.title()) == Target.Registration.CUSTOM;

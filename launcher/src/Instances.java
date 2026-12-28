@@ -14,6 +14,7 @@ final class Instances {
     static final String RECEIPT = ".exilecraft-release.json";
     static final List<String> PLAYER = List.of("saves", "screenshots", "options.txt", "optionsof.txt",
             "servers.dat", "servers.dat_old", ServerList.MARKER, "journeymap", "XaeroWorldMap", "XaeroWaypoints", "xaero",
+            "exile_core/sleeper_slots.dat", "exile_core/sleeper_retiring.dat",
             "resourcepacks", "shaderpacks");
     record Installed(Path dir, String title, String hash) {
         Path game() { return dir.resolve(".minecraft"); }
@@ -111,6 +112,7 @@ final class Instances {
             }
             public FileVisitResult visitFile(Path file, BasicFileAttributes attr) throws IOException {
                 if (!attr.isRegularFile()) throw new IOException("Cannot migrate linked or special file " + file);
+                Files.createDirectories(out(file).getParent());
                 if (!Files.exists(out(file))) Files.copy(file, out(file), StandardCopyOption.COPY_ATTRIBUTES);
                 if (attr.size() != Files.size(file) || !attr.lastModifiedTime().equals(Files.getLastModifiedTime(file)))
                     throw new IOException("File changed during copy: " + file);

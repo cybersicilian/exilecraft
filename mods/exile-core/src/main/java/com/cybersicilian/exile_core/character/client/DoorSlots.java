@@ -216,10 +216,17 @@ public final class DoorSlots {
     /** The account's characters on a server, as it last told us. */
     static View server(ServerData server) {
         String place = "server:" + server.ip;
-        CompoundTag seen = servers().getCompound(server.ip);
-        if (!seen.hasUUID("account") || !seen.getUUID("account").equals(me())) return View.unknown(place);
-        CompoundTag r = seen.getCompound("roster");
-        return view(place, r, r.contains("slots", Tag.TAG_INT) ? r.getInt("slots") : View.DEFAULT_SLOTS);
+        try {
+            CompoundTag seen = servers().getCompound(server.ip);
+            CompoundTag account = seen.getCompound(me().toString());
+            if (account.hasUUID("account")) seen = account;
+            if (!seen.hasUUID("account") || !seen.getUUID("account").equals(me())) return View.unknown(place);
+            CompoundTag r = seen.getCompound("roster");
+            return view(place, r, r.contains("slots", Tag.TAG_INT) ? r.getInt("slots") : View.DEFAULT_SLOTS);
+        } catch (RuntimeException e) {
+            ExileCore.LOGGER.warn("Could not display cached sleepers of {}: {}", place, e.toString());
+            return View.unknown(place);
+        }
     }
 
     /** Keeps the roster a server just sent under its address (a save is read from disk instead). */
@@ -229,7 +236,15 @@ public final class DoorSlots {
         CompoundTag seen = new CompoundTag();
         seen.putUUID("account", me());
         seen.put("roster", roster);
-        servers().put(server.ip, seen);
+        CompoundTag byAccount = servers().getCompound(server.ip);
+        // Preserve the old single-account cache when upgrading it.
+        if (byAccount.hasUUID("account")) {
+            CompoundTag legacy = byAccount;
+            byAccount = new CompoundTag();
+            byAccount.put(legacy.getUUID("account").toString(), legacy);
+        }
+        byAccount.put(me().toString(), seen);
+        servers().put(server.ip, byAccount);
         write(servers(), CACHE);
     }
 
@@ -251,7 +266,7 @@ public final class DoorSlots {
         Path file = file(name);
         try {
             return Files.isRegularFile(file) ? NbtIo.readCompressed(file, NbtAccounter.unlimitedHeap()) : new CompoundTag();
-        } catch (IOException e) {
+        } catch (IOException | RuntimeException e) {
             ExileCore.LOGGER.warn("Could not read {}: {}", name, e.toString());
             return new CompoundTag();
         }
