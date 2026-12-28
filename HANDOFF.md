@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 11:00 MST, by codex-mcp-client: 276 sprite variants on main bf2a083f5 (#3750). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 11:03 MST, by codex-mcp-client: Act 7 Industrial Chiller crystallizes 250 mB Liquid Resonance into one Resonium Dust (#3761). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**2026-12-28 · [Resonium crystallization](https://github.com/cybersicilian/exilecraft/issues/3761)** · Act 7 Industrial Chiller, Engineering 46. Power and pipe in 250 mB of Liquid Resonance per dust. Offline checks passed. Full pack smoke pending.
 
 **2026-12-28 · [Compact lookups](docs/compact-lookups.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Model prefix tokens, ordered English fallback and chemistry symbol sharing are Compact-only experiments, off by default. Offline overlays, language reloads and all 45,140 chemistry rows passed. [#3750](https://github.com/cybersicilian/exilecraft/issues/3750) holds the game until stable. Verify combined physical bytes on two living visits. Compare Java 25 headers separately.
 
@@ -360,6 +362,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [28 December through 10:29 MST](docs/handoff/deltas-2026-12-28-am.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-28 11:03 MST** · codex-mcp-client · `main` `c64b6a7`→`f599b84` (6 commits) · `h-51a4b8` — Act 7 Industrial Chiller crystallizes 250 mB Liquid Resonance into one Resonium Dust (#3761). Three offline recipe tests, ledger, matrix and map passed. **Next:** Next pack smoke check: pipe one bucket into an empty powered chiller and extract four dust, then confirm it stops. No Gradle or game run. **Decided:** Reuse the Engineering 46 machine. A crater supplies four dust per day. Keep Starglass milling. **Issues:** opened #3761.
 - **2026-12-28 11:00 MST** · codex-mcp-client · `h-4a766d` — 276 sprite variants on main bf2a083f5 (#3750). **Next:** Combined Core, Compat, Frontier, Tide and Wilderness client.
 - **2026-12-28 10:56 MST** · codex-mcp-client · `h-e68131` — Read mod guides inside the Ledger with ordered chapters, an A–Z glossary and journal links (#3750). **Next:** #3750 paired .8 check J → Diary → Guides, locked chapters and read progress, recipe and Bestiary links, bookmark, long pages and reload.
 - **2026-12-28 10:44 MST** · codex-mcp-client · `h-e076e4` — Compact lookup experiments and offline checks (#3709). **Next:** Once #3750 clears stability hold, h-d65612 owns the single game and recorder.

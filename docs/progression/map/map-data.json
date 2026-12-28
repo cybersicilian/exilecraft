@@ -23185,6 +23185,11 @@
    ],
    "feeds": [
     {
+     "to": "oritech:machines",
+     "via": "fluid",
+     "what": "the Industrial Chiller crystallizes 250 mB of Liquid Resonance into one Resonium Dust"
+    },
+    {
      "to": "create_enchantment_industry:enchanting",
      "via": "fluid",
      "what": "250 mB of Liquid Resonance spouted onto each enchanting template"
@@ -29534,6 +29539,13 @@
      "optional": false
     },
     {
+     "from": "create_enchantment_industry:resonance",
+     "via": "fluid",
+     "what": "the Industrial Chiller crystallizes 250 mB of Liquid Resonance into one Resonium Dust",
+     "known": true,
+     "optional": false
+    },
+    {
      "from": "oritech:oil",
      "via": "fluid",
      "what": "naphtha for polymer resin and plastic; sulfuric acid for the acid leach",
@@ -33963,11 +33975,11 @@
  "stats": {
   "matrix": {
    "subsystems": 538,
-   "links": 1837,
+   "links": 1838,
    "mods": 271
   },
   "ledger": {
-   "rows": 27110,
+   "rows": 27111,
    "byChange": {
     "keep": 13944,
     "loot": 525,
@@ -33975,7 +33987,7 @@
     "hide": 2652,
     "merge": 1233,
     "retag": 52,
-    "recipe": 1759,
+    "recipe": 1760,
     "config": 100,
     "gate": 923,
     "hook": 90,
@@ -34093,7 +34105,7 @@
      "keep": 513,
      "loot": 36,
      "hide": 137,
-     "recipe": 102,
+     "recipe": 103,
      "worldgen": 5,
      "hook": 3,
      "gate": 45,
@@ -34386,7 +34398,7 @@
      "8": 9
     },
     "late-tech": {
-     "7": 154,
+     "7": 155,
      "8": 234,
      "9": 218,
      "0": 1,

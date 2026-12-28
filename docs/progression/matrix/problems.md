@@ -53,7 +53,7 @@ Declared links between families (row takes from column).
 | **guns** |  |  |  |  |  |  |  |  | 2 |  |  |  |  | 6 |  |  |  |  |  | 1 |  | · |  |  |  |  |  | 4 |  |  |  |  |  |  |  |  | 2 |  |  |  |  |
 | **hunt** |  |  |  |  | 3 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | · |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | **immersive-engineering** |  |  |  |  |  |  |  |  | 1 | 3 |  |  |  | 6 |  |  |  |  |  |  |  |  |  | · |  |  |  | 3 |  |  |  |  |  |  |  |  | 1 |  |  |  |  |
-| **late-tech** |  |  |  |  |  |  |  |  | 9 | 5 |  |  |  | 22 |  |  |  |  |  |  |  |  |  |  | · |  |  | 13 |  |  | 1 |  |  | 4 |  |  | 3 | 2 |  |  |  |
+| **late-tech** |  |  |  |  |  |  |  |  | 9 | 5 |  |  |  | 22 |  |  |  |  |  |  |  |  |  |  | · |  | 1 | 13 |  |  | 1 |  |  | 4 |  |  | 3 | 2 |  |  |  |
 | **letsdo** |  |  |  |  |  |  | 1 |  | 3 |  |  |  |  | 24 |  |  |  | 8 |  |  |  |  |  |  |  | · |  | 1 |  |  |  |  |  |  |  |  | 15 |  |  |  |  |
 | **magic** |  |  |  |  | 3 |  |  |  | 8 | 1 |  |  |  | 11 |  |  |  | 1 |  | 2 |  |  |  |  | 1 |  | · | 4 | 1 |  |  |  |  |  | 1 |  | 3 |  | 1 |  |  |
 | **materials** |  |  |  |  |  |  |  |  | 7 |  |  |  |  | 13 |  | 1 |  | 1 |  | 3 |  |  |  | 1 | 1 |  |  | · |  |  |  |  | 1 |  |  |  | 2 | 1 |  |  |  |
@@ -71,4 +71,4 @@ Declared links between families (row takes from column).
 | **warfare** |  |  |  |  |  |  |  |  | 1 | 1 |  |  |  | 2 |  |  |  |  |  |  |  |  |  |  | 1 |  |  | 2 |  |  |  |  |  |  |  |  | 1 | 1 |  | · |  |
 | **weathering** |  |  |  |  |  |  |  |  |  |  | 3 |  |  | 5 |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 3 |  |  |  | 1 |  | 1 |  | 8 |  |  |  | · |
 
-Carriers: gate 427, material 392, part 300, place 182, hook 165, host 162, drop 89, power 72, fluid 21, carry 16, trade 11
+Carriers: gate 427, material 392, part 300, place 182, hook 165, host 162, drop 89, power 72, fluid 22, carry 16, trade 11

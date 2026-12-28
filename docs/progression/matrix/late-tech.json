@@ -16,6 +16,7 @@
             {"from": "create_diamond_factory:diamonds", "via": "material", "what": "diamond with nickel makes adamant in the foundry"},
             {"from": "ae2:certus", "via": "material", "what": "fluix with nickel makes energite (power parts)"},
             {"from": "createbiomass", "via": "part", "what": "bio-pellets for biopolymer (one biomass line)"},
+            {"from": "create_enchantment_industry:resonance", "via": "fluid", "what": "the Industrial Chiller crystallizes 250 mB of Liquid Resonance into one Resonium Dust"},
             {"from": "oritech:oil", "via": "fluid", "what": "naphtha for polymer resin and plastic; sulfuric acid for the acid leach"},
             {"from": "oritech:power", "via": "power", "what": "FE through Oritech cables"},
             {"from": "exile_core:skills", "via": "gate", "what": "Engineering 46"},

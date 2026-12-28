@@ -8786,6 +8786,7 @@
   "exile_core.ledger.rooms_by_name": "Room",
   "exile_core.ledger.rooms_sort_tip": "Click to sort by this; click again for the best rooms first",
   "item.exile_core.resonium_dust": "Resonium Dust",
+  "item_text.exile_core.resonium_dust.does": "Mill Starglass Shards or chill 250 mB of Liquid Resonance per dust in an Act 7 Industrial Chiller.",
   "item.exile_core.tensium_dust": "Tensium Dust",
   "item.exile_core.pyrrhium_dust": "Pyrrhium Dust",
   "item.exile_core.fulgurium_dust": "Fulgurium Dust",

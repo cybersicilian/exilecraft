@@ -1,5 +1,14 @@
 # Design calls from the progression ledger
 
+## Resonium crystallization (2026-12-28, #3761)
+
+Keep Starglass milling for early dust. Act 7's Industrial Chiller (Engineering 46)
+makes one Resonium Dust from 250 mB of Liquid Resonance in 200 base ticks.
+One crater can supply four dust per day, or a farm can supply one dust per
+20 Resonance Berries. The chiller already takes piped fluid and exports items,
+so the process needs only power and fluid. The machine gates this route and
+leaves the earlier dust recipes alone.
+
 ## Creation combinations (2026-12-27, #3749)
 
 Keep useful pairings selectable and keep the cost present in play. Resolve protections before

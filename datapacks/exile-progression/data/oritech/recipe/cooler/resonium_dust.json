@@ -1,0 +1,29 @@
+{
+  "type": "oritech:cooler",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "oritech"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create_enchantment_industry"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_core"
+    }
+  ],
+  "fluidInput": {
+    "fluid": "create_enchantment_industry:experience",
+    "amount": 250
+  },
+  "ingredients": [],
+  "results": [
+    {
+      "count": 1,
+      "id": "exile_core:resonium_dust"
+    }
+  ],
+  "time": 200
+}
