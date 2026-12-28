@@ -98,6 +98,7 @@
     "PlayerListArrivalMixin",
     "weather.LevelRainMixin",
     "weather.FireRainMixin",
+    "weather.DryFireMixin",
     "weather.FireproofWashMixin",
     "weather.WeatherCheckMixin",
     "weather.PrecipitationBlockMixin",

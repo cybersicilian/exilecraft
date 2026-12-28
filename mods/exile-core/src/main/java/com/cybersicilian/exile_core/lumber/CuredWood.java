@@ -10,6 +10,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.FenceBlock;
 import net.minecraft.world.level.block.FenceGateBlock;
+import net.minecraft.world.level.block.FireBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.StairBlock;
@@ -18,6 +19,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.DeferredBlock;
 
@@ -47,6 +49,14 @@ public final class CuredWood {
     }
 
     static void init(IEventBus modBus) {
+        // Curing prevents rot. Fire uses an identity table, so copying oak properties alone gives no burn odds.
+        modBus.addListener((FMLCommonSetupEvent e) -> e.enqueueWork(() -> {
+            FireBlock fire = (FireBlock) Blocks.FIRE;
+            fire.setFlammable(LOG.get(), 5, 5);
+            for (var piece : java.util.List.of(PLANKS, STAIRS, SLAB, FENCE, GATE, DOOR, HATCH)) {
+                fire.setFlammable(piece.get(), 5, 20);
+            }
+        }));
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey() != CreativeModeTabs.BUILDING_BLOCKS) return;
             for (var piece : java.util.List.of(LOG, PLANKS, STAIRS, SLAB, FENCE, GATE, DOOR, HATCH)) e.accept(piece.get());

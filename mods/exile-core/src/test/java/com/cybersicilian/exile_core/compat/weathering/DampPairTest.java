@@ -13,6 +13,13 @@ class DampPairTest {
              "growth_for_face":[{"growth":[{"data":{"block":{"Name":"two:mossy_wall"}}}]}]}
             """;
 
+    @Test void dryingOnlyRestoresUnambiguousShapes() {
+        var forward = java.util.Map.of("red", "mossy_wall", "grey", "mossy_wall", "tile", "mossy_tile",
+                "third", "mossy_wall", "tile_stairs", "mossy_tile_stairs");
+        assertEquals(java.util.Map.of("mossy_tile", "tile", "mossy_tile_stairs", "tile_stairs"),
+                DampPair.uniqueReverse(forward));
+    }
+
     @Test void aliasesShareTheSameTarget() {
         var def = JsonParser.parseString(PAIR);
         var pair = DampPair.read("moss/two/wall", def);

@@ -76,7 +76,7 @@ public final class TimberSeal {
     static boolean seal(ServerLevel level, BlockPos pos) {
         if (!RoomWeathering.timber(level.getBlockState(pos))) return false;
         if (!Paints.set(level, pos, Paint.seal(Paints.get(level, pos)))) return false;
-        RoomWeathering.clear(level.getChunkAt(pos), pos);
+        RoomWeathering.clearDamp(level.getChunkAt(pos), pos);
         return true;
     }
 }

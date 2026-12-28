@@ -41,12 +41,14 @@ final class DampTwins extends SimpleJsonResourceReloadListener {
                 ExileCore.LOGGER.warn("Skipping unreadable damp weathering pair {}", file, ex);
             }
         });
+        out.put(Material.MOSS, DampPair.uniqueReverse(out.getOrDefault(Material.MASONRY, Map.of())));
         pairs = out;
     }
 
     Block next(Material material, Block block) {
         Block vanilla = switch (material) {
             case MASONRY -> Mossable.MOSS_LEVEL_INCREASES.get().get(block);
+            case MOSS -> Mossable.MOSS_LEVEL_DECREASES.get().get(block);
             case IRON -> Rustable.RUST_LEVEL_INCREASES.get().get(block);
             default -> null;
         };

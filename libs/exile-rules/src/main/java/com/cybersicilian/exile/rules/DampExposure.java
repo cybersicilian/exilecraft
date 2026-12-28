@@ -1,12 +1,13 @@
 package com.cybersicilian.exile.rules;
 
-/** Loaded minutes of actual damp, independent of wall time, room ownership and the number of observers. */
+/** Loaded minutes of room exposure, independent of wall time, room ownership and the number of observers. */
 public final class DampExposure {
     public static final int INTERVAL = 1200;
 
     public enum Material {
         DIRT(3, 3), GRAVEL(5, 4), TIMBER(20, 21), ROT(10, 11),
-        MASONRY(12, 13), COPPER(15, 16), IRON(20, 21), STRAW(8, 9), THATCH(15, 16);
+        MASONRY(12, 13), COPPER(15, 16), IRON(20, 21), STRAW(8, 9), THATCH(15, 16),
+        MUD(3, 3), SPONGE(10, 11), MOSS(12, 13);
 
         private final int first, spread;
 

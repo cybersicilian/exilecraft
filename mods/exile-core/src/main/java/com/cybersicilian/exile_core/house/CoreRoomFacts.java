@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.house;
 
 import com.cybersicilian.exile.rules.CleanRoom;
+import com.cybersicilian.exile.rules.DryExposure;
 import com.cybersicilian.exile.rules.GrowRoom;
 import com.cybersicilian.exile.rules.RoomClimate;
 import com.cybersicilian.exile.rules.RoomSummary;
@@ -100,6 +101,9 @@ final class CoreRoomFacts {
         }
         if (r.wetness() == RoomClimate.Wetness.DRY && s.workBlocks().stream().anyMatch(id -> id.endsWith("drying_rack"))) {
             out.add(Fact.of("exile_core:cured_planks", "", tr("curing"), Tone.GOOD));
+        }
+        if (DryExposure.active(s.climate().enclosed(), r)) {
+            out.add(Fact.of("minecraft:flint_and_steel", (int) (r.humidity() * 100) + "%", tr("parched"), Tone.LACK));
         }
         if (r.wetness() == RoomClimate.Wetness.DAMP) {
             out.add(Fact.of("minecraft:brown_mushroom", "", tr("damp_beds"), Tone.GOOD));

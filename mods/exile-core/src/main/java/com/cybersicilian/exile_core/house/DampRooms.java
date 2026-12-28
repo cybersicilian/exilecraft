@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.house;
 
 import com.cybersicilian.exile.rules.DampExposure;
+import com.cybersicilian.exile.rules.DryExposure;
 import com.cybersicilian.exile.rules.Pos;
 import com.cybersicilian.exile.rules.RoomClimate;
 import com.cybersicilian.exile.rules.RoomScan;
@@ -78,8 +79,9 @@ final class DampRooms {
         var shell = new HashSet<BlockPos>();
         var effects = RoomSummaries.climate(level, room, shell);
         var air = RoomClimate.read(effects, RoomClimates.outdoor(level, start), RoomClimates.sunNow(level, start));
-        if (!DampExposure.active(effects.enclosed(), air)) return false;
-        RoomWeathering.apply(level, room, shell, now);
+        if (DampExposure.active(effects.enclosed(), air)) RoomWeathering.apply(level, room, shell, now);
+        else if (DryExposure.active(effects.enclosed(), air)) DryWeathering.apply(level, shell, now);
+        else return false;
         return true;
     }
 }

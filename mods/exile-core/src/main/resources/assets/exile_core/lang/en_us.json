@@ -1032,6 +1032,7 @@
   "exile_core.room_card.sauna.heat": "Stay in the heat to warm up and wash off grime. Fill the hot pan for steam.",
   "exile_core.room_card.sauna.steam": "Stay in the steam to warm up and wash off grime and soiling.",
   "exile_core.hub.why.dry_room": "Close the room and dry it below 30% humidity",
+  "exile_core.room_card.parched": "Parched. Mud dries and fires spread faster. Scrape out salt or add water. Cure wood safely at 15–29% humidity.",
   "exile_core.room_card.curing": "Hang timber on the rack here to cure it against damp.",
   "block.exile_core.sawhorse": "Sawhorse",
   "block.exile_core.crank_sawmill": "Crank Sawmill",

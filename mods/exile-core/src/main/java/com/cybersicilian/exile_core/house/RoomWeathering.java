@@ -8,6 +8,9 @@ import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.data.ExileAttachments;
 import com.cybersicilian.exile_core.paint.Paint;
 import com.cybersicilian.exile_core.paint.Paints;
+import com.google.common.collect.BiMap;
+import com.google.common.collect.ImmutableBiMap;
+import it.unimi.dsi.fastutil.longs.Long2LongOpenHashMap;
 import java.util.Set;
 import java.util.function.BiFunction;
 import net.minecraft.world.level.block.WeatheringCopper;
@@ -24,37 +27,47 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
+import net.neoforged.neoforge.attachment.AttachmentType;
 
 /** Only material touching room air. Never dig behind a wall, replace a container, or drain a waterlogged block. */
 public final class RoomWeathering {
     private static final TagKey<Block> RESISTANT = tag("damp_resistant");
     private static final TagKey<Block> ROTTEN = tag("rotten");
     private static final TagKey<Block> BED = tag("mushroom_beds");
-    private static final int MAX_CHANGES = 8;
+    static final int MAX_CHANGES = 8;
     private static final TagKey<Block> BALES = tag("compostable_bales");
     private static final TagKey<Block> GATES = tag("timber_gates");
     private static final ResourceLocation COMPOST = ResourceLocation.parse("farmersdelight:organic_compost");
-    private static BiFunction<Material, Block, Block> ageing =
-            (material, block) -> material == Material.MASONRY ? vanillaMoss(block) : null;
+    private static BiFunction<Material, Block, Block> ageing = (material, block) -> null;
 
     /** Optional integrations supply their own shape-preserving families, including new stages. */
     public static void installWeathering(BiFunction<Material, Block, Block> stages) { ageing = stages; }
 
-    private static Block vanillaMoss(Block b) {
-        if (b == Blocks.COBBLESTONE) return Blocks.MOSSY_COBBLESTONE;
-        if (b == Blocks.COBBLESTONE_STAIRS) return Blocks.MOSSY_COBBLESTONE_STAIRS;
-        if (b == Blocks.COBBLESTONE_SLAB) return Blocks.MOSSY_COBBLESTONE_SLAB;
-        if (b == Blocks.COBBLESTONE_WALL) return Blocks.MOSSY_COBBLESTONE_WALL;
-        if (b == Blocks.STONE_BRICKS) return Blocks.MOSSY_STONE_BRICKS;
-        if (b == Blocks.STONE_BRICK_STAIRS) return Blocks.MOSSY_STONE_BRICK_STAIRS;
-        if (b == Blocks.STONE_BRICK_SLAB) return Blocks.MOSSY_STONE_BRICK_SLAB;
-        if (b == Blocks.STONE_BRICK_WALL) return Blocks.MOSSY_STONE_BRICK_WALL;
-        return null;
+    private static final BiMap<Block, Block> MOSS =
+            ImmutableBiMap.<Block, Block>builder()
+                    .put(Blocks.COBBLESTONE, Blocks.MOSSY_COBBLESTONE)
+                    .put(Blocks.COBBLESTONE_STAIRS, Blocks.MOSSY_COBBLESTONE_STAIRS)
+                    .put(Blocks.COBBLESTONE_SLAB, Blocks.MOSSY_COBBLESTONE_SLAB)
+                    .put(Blocks.COBBLESTONE_WALL, Blocks.MOSSY_COBBLESTONE_WALL)
+                    .put(Blocks.STONE_BRICKS, Blocks.MOSSY_STONE_BRICKS)
+                    .put(Blocks.STONE_BRICK_STAIRS, Blocks.MOSSY_STONE_BRICK_STAIRS)
+                    .put(Blocks.STONE_BRICK_SLAB, Blocks.MOSSY_STONE_BRICK_SLAB)
+                    .put(Blocks.STONE_BRICK_WALL, Blocks.MOSSY_STONE_BRICK_WALL)
+                    .build();
+
+    static Block stage(Material material, Block block) {
+        Block modded = ageing.apply(material, block);
+        if (modded != null) return modded;
+        return switch (material) {
+            case MASONRY -> MOSS.get(block);
+            case MOSS -> MOSS.inverse().get(block);
+            default -> null;
+        };
     }
 
     private RoomWeathering() {}
 
-    private static TagKey<Block> tag(String name) {
+    static TagKey<Block> tag(String name) {
         return TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "room/" + name));
     }
 
@@ -75,6 +88,14 @@ public final class RoomWeathering {
 
     /** Also called from the chunk write hook. Rebuilding in the same place starts with fresh material. */
     public static void clear(LevelChunk chunk, BlockPos pos) {
+        clearDamp(chunk, pos);
+        var dry = chunk.getExistingDataOrNull(ExileAttachments.DRY_EXPOSURE.get());
+        if (dry != null && dry.remove(pos.asLong()) != 0) chunk.setUnsaved(true);
+        var fuel = chunk.getExistingDataOrNull(ExileAttachments.DRY_FUEL.get());
+        if (fuel != null) fuel.remove(pos.asLong());
+    }
+
+    static void clearDamp(LevelChunk chunk, BlockPos pos) {
         var ages = chunk.getExistingDataOrNull(ExileAttachments.DAMP_EXPOSURE.get());
         if (ages != null && ages.remove(pos.asLong()) != 0) chunk.setUnsaved(true);
     }
@@ -109,17 +130,22 @@ public final class RoomWeathering {
         } else if (s.getBlock() instanceof WeatheringCopper copper) {
             material = Material.COPPER;
             target = copper.getNext(s).map(BlockState::getBlock).orElse(null);
-        } else if ((target = ageing.apply(Material.MASONRY, s.getBlock())) != null) {
+        } else if ((target = stage(Material.MASONRY, s.getBlock())) != null) {
             material = Material.MASONRY;
         } else if ((target = ageing.apply(Material.IRON, s.getBlock())) != null) {
             material = Material.IRON;
         } else if ((target = ageing.apply(Material.THATCH, s.getBlock())) != null) {
             material = Material.THATCH;
         } else return false;
+        return advance(level, at, s, material, target, now, ExileAttachments.DAMP_EXPOSURE.get());
+    }
+
+    static boolean advance(ServerLevel level, BlockPos at, BlockState s, Material material, Block target, long now,
+            AttachmentType<Long2LongOpenHashMap> clock) {
         if (target == null || target == s.getBlock() || target == Blocks.AIR && material != Material.ROT) return false;
 
         LevelChunk chunk = level.getChunkAt(at);
-        var ages = chunk.getData(ExileAttachments.DAMP_EXPOSURE.get());
+        var ages = chunk.getData(clock);
         long key = at.asLong();
         long previous = ages.get(key);
         long next = DampExposure.sample(previous, now);

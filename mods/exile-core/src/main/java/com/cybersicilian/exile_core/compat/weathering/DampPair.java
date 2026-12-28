@@ -3,10 +3,24 @@ package com.cybersicilian.exile_core.compat.weathering;
 import com.cybersicilian.exile.rules.DampExposure.Material;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 
 /** Read only the pack generator's single-outcome replacements. Cracking is heat-driven. */
 record DampPair(Material material, List<String> owners, String to) {
+    /** A shared result cannot tell us which original material to restore. */
+    static <T> Map<T, T> uniqueReverse(Map<T, T> forward) {
+        var reverse = new HashMap<T, T>();
+        var shared = new HashSet<T>();
+        forward.forEach((from, to) -> {
+            if (reverse.putIfAbsent(to, from) != null) shared.add(to);
+        });
+        shared.forEach(reverse::remove);
+        return reverse;
+    }
+
     static DampPair read(String path, JsonElement json) {
         Material kind = switch (path.split("/", 2)[0]) {
             case "moss" -> Material.MASONRY;

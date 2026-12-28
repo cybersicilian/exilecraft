@@ -73,6 +73,28 @@ Shape the planks into stairs, slabs, fences, gates, doors or trapdoors. Curing p
 dark wood across species. The material stays resistant after mining and rebuilding. Soap strips
 surface finishes only. An already rotten board needs a seal or replacement.
 
+## Parched rooms
+
+The room panel warns with flint and steel **below 15% humidity**. To keep curing wood without
+the fire penalty, stay at 15% to just below 30%. Scrape salt out of a pan, add water or reduce heat.
+
+Only surfaces exposed to the closed room change. Each loaded minute in parched air counts once,
+even along a shared wall. Drying pauses outside that band. Waterlogged blocks and containers are safe.
+
+| Exposed material | Result | Parched minutes |
+| --- | --- | --- |
+| Mud | Dirt | 3–5 |
+| Muddy mangrove roots | Mangrove roots | 3–5 |
+| Wet sponge | Sponge | 10–20 |
+| Mossy masonry with a known plain form | One step less moss, same shape | 12–24 |
+
+After three consecutive parched samples, existing fires burn through exposed wood, bales, wool,
+leaves and other [dry fuels](../mods/exile-core/src/main/resources/data/exile_core/tags/block/room/dry_fuels.json)
+more readily and spread faster around them. Each positive fire rating doubles, with at most 30 points
+added. Moisture protection, including curing or sealing timber, does not prevent fire. Fireproof
+materials keep their immunity. Dry air never starts a fire. The extra risk expires 75 seconds after
+the last parched sample or when the chunk unloads. Replacing a block resets its exposure.
+
 ## Saunas
 
 Build a closed room. Face a wooden stair into it as a bench, then put a salt pan directly over
