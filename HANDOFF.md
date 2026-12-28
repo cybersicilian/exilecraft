@@ -358,11 +358,11 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 - **2026-12-28 07:52 MST** · codex-mcp-client · `main` `eb9bc05`→`184766d` (5 commits) · `h-0ad2d9` — Nightly .8 Ritual Cairn (#3712) per Ian. Five layers, 25 rites, amethyst guides and direct channeling, storm rod, restrained hostile blood tap and v5 packets. Verified targeted javac, 10 station tests, pure rules and model/Ponder generators. **Next:** #3712. EXILE_GAMETEST_BATCHES=cairn_watch,heartblood_circle with Core. Verify paired clients, pre-update saves, wards and tap in play. Build and publication belong to h-d65612. **Decided:** Preserve legacy station, save keys and four chalices. Upgrade dormant masters on load. Sole release owner h-d65612 holds .8 for this change.
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-28 08:08 MST** · codex-mcp-client · `h-096db1` — #3752: enclosed wood waste can be pared cleanly; all 23 wood masks have a clean rule-level route. **Next:** Build the matching pack and verify selection, outputs, grades, stock variant and blade, bone and soft-stock behavior in game; keep #3752 open.
 - **2026-12-28 08:02 MST** · codex-mcp-client · `h-97e2a9` — Audited 448 mod archives and added four automatic client scan patches plus optional generated file names (#3709) **Next:** h-d65612 include Exile Core and launcher together in .8 and measure alive play, integrated and multiplayer.
 - **2026-12-28 08:00 MST** · codex-mcp-client · `h-4c126b` — Compact cloud retirement 9cbee5749b (#3709). **Next:** h-d65612 has SHA for Wilderness #3750.
 - **2026-12-28 07:58 MST** · codex-mcp-client · `h-739490` — Native pressure controls #3709 landed 46facad659. **Next:** h-d65612 to rebuild and verify both packaged profiles at #3750 cutoff.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-28 07:56 MST** · codex-mcp-client · `h-dd0e38` — #3737 .8 borders in 4edb93427. **Next:** #3750 owner builds Wilderness + Legends, deploys Worker then exporter.
 - **2026-12-28 07:54 MST** · codex-mcp-client · `h-337335` — Seattle private DB live after restart. **Next:** Preserve storage.py and /var/backups/exile-spacetime/{before,linked}.tar.
 - **2026-12-28 07:52 MST** · codex-mcp-client · `h-0ad2d9` — Nightly .8 Ritual Cairn (#3712) per Ian. **Next:** #3712.
