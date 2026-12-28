@@ -41,7 +41,6 @@ public final class MineGas {
         if (e.isCanceled() || !(e.getLevel() instanceof ServerLevel level) || !(e.getPlayer() instanceof ServerPlayer player)) return;
         if (player.isSpectator()) return;
         BlockPos face = e.getPos();
-        if (level.canSeeSky(face)) return;
         Rules r = MineAirData.INSTANCE.rules();
         Pocket p = sample(level, face, e.getState(), r);
         if (MineAir.explodes(p, r)) {
@@ -52,6 +51,7 @@ public final class MineGas {
             }
         }
         lamp(level, player, p, r);
+        if (level.canSeeSky(face)) return;
         if (MineAir.canary(p, r) == Canary.SINGS && level.random.nextInt(Canaries.SONG_ODDS) == 0) {
             Canaries.sing(level, Canaries.near(level, player, face));
         }

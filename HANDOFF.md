@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 12:44 MST, by codex-mcp-client: Windows playtest invitation and automatic performance samples (#3709). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 12:45 MST, by me: Made Davy low flame reachable in fresh deep stone and refresh on sky cuts (#3758). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
 
 **2026-12-28 · [Industrial layouts](docs/multiblock-fittings.md) · [#3760](https://github.com/cybersicilian/exilecraft/issues/3760)** · Four Act 10 works and 20 compact drives. Test full-scale assembly, motion and chunk reload in #3759.
 
@@ -349,12 +350,13 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-28 12:45 MST** · me · `h-b3a9e3` — Made Davy low flame reachable in fresh deep stone and refresh on sky cuts (#3758). **Next:** Run DeepMineGameTest and demonstrate all three readings in a fresh survival world; keep #3758 open until verified.
 - **2026-12-28 12:44 MST** · codex-mcp-client · `h-57fc19` — Windows playtest invitation and automatic performance samples (#3709). **Next:** Keep #3750 hold.
-- **2026-12-28 12:41 MST** · codex-mcp-client · `h-d9f4ce` — Added paired .8 furniture, recipe and logout trials and a full cut audit (#3709). **Next:** h-d65612 runs docs/content-consolidation.md after #3750 clearance.
-- **2026-12-28 12:33 MST** · codex-mcp-client · `h-825ebe` — Reduced Decocraft unopened vertex bytes by 45% with faster first reads in offline trials (#3709). **Next:** After #3750 clearance measure real first draws, lighting, reloads, process bytes and frame tails on both profiles.
+- **2026-12-28 12:41 MST** · codex-mcp-client · `h-d9f4ce` — Paired .8 trials and cut audit (#3709); h-d65612 runs docs/content-consolidation.md after #3750.
+- **2026-12-28 12:33 MST** · codex-mcp-client · `h-825ebe` — Decocraft vertex bytes down 45% offline (#3709); live checks await #3750.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-28 12:30 MST** · codex-mcp-client · `h-ecdec0` — Fixed single-arm Observatory output and chute cadence (#3759). **Next:** Full-pack Survival and multiplayer visibility remain under #3759.
-- **2026-12-28 12:24 MST** · codex-mcp-client · `h-67c475` — Adaptive memory and Windows action timeline (#3709). **Next:** After #3750 clearance compare focused Compact sessions with Frame pacing on and off on 8 GB Windows.
+- **2026-12-28 12:24 MST** · codex-mcp-client · `h-67c475` — Adaptive memory and Windows timeline (#3709); compare pacing after #3750.
 <!-- /composite:deltas -->
 
 Earlier 27 December entries are in [the dated archive](docs/handoff/deltas-2026-12-27.md). Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.

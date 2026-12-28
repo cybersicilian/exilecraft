@@ -2,7 +2,7 @@
   "_comment": "The deep mine's tunables (#321, mine/MineAirData; exile-rules world/MineAir). Firedamp and blackdamp gather only when a block is mined in still air; they thin by half_life_seconds between samples.",
   "depth_line": 0,
   "seam_methane": 3,
-  "deep_methane": 0.5,
+  "deep_methane": 0.125,
   "deep_blackdamp": 0.25,
   "half_life_seconds": 600,
   "explode_at": 8,

@@ -18256,3 +18256,7 @@ On the next requested build, check both plate orientations with a cold landing, 
 the same boots in the wrong and correct slots, cut an eleven-car tail beside a twelve-car
 one, switch characters at an old prompt and race a real store for one remaining order.
 Keep Survival acceptance on #3705.
+
+## Deep mine: reachable low flame (2026-12-28, #3758)
+
+Deep stone contributes 0.125 firedamp and 0.25 blackdamp per cut, so a fresh still working can show low before blue; seams still add 3 firedamp and blue takes priority. The lamp holds the last cut’s reading until another cut, including one exposed to the sky. BC27 alpha.20261227 shipped 0.5 firedamp per deep cut and cannot reach low through ordinary sampling.
