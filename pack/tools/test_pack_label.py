@@ -43,7 +43,18 @@ class PackLabelTest(unittest.TestCase):
             self.assertEqual((label["element_type"], label["source_mode"]), ("text_v2", "resource"))
             self.assertEqual((label["anchor_point"], label["interactable"]), ("bottom-left", "false"))
             top = int(label["y"])
-            self.assertLessEqual(top + 9, -31 if screen == "title_screen" else 0)
-            if screen == "loading_overlay":
+            if screen == "title_screen":
+                # FancyMenu 3.11 text_v2 adds a 1px inset and 2px of classic padding.
+                inset = 1 + 2
+                self.assertEqual(label["stay_on_screen"], "false")  # Don't clamp the empty left padding.
+                self.assertEqual(int(label["x"]) + inset, 2)  # NeoForge branding column
+                self.assertGreaterEqual(int(label["height"]), 9 + 2 * inset)
+                text_top = top + inset
+                self.assertGreaterEqual(-30 - text_top, 10)  # Match at least the native row pitch.
+                # The last button row ends at height/4 + 32 + 72 + 12 + 20.
+                for height in (240, 360, 480):
+                    self.assertGreaterEqual(height + text_top, height // 4 + 136 + 2)
+            else:
+                self.assertLessEqual(top + 9, 0)
                 tip, = (b for b in blocks if b["instance_identifier"] == "exilecraft-loading-lore")
                 self.assertGreaterEqual(top, int(tip["y"]) + 9)

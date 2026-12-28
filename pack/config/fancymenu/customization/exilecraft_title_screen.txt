@@ -79,13 +79,13 @@ element {
   appearance_delay = no_delay
   fade_in_v2 = no_fading
   anchor_point = bottom-left
-  x = 2
-  y = -40
+  x = -1
+  y = -45
   width = 300
-  height = 11
+  height = 15
   stretch_x = false
   stretch_y = false
-  stay_on_screen = true
+  stay_on_screen = false
   layer_hidden_in_editor = false
 }
 
