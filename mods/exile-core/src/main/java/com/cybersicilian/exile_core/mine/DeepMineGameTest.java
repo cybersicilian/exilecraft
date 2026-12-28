@@ -182,6 +182,44 @@ public final class DeepMineGameTest {
                 .thenSucceed();
     }
 
+    /** Fresh sampling, then a real held-lamp break; the item keeps its last reading until another cut. */
+    @GameTest(template = "room7")
+    public static void lampReadsFreshCuts(GameTestHelper h) {
+        seal(h);
+        ServerLevel level = h.getLevel();
+        BlockPos face = h.absolutePos(FACE);
+        Rules r = deep(h);
+        ServerPlayer miner = net.neoforged.neoforge.common.util.FakePlayerFactory.getMinecraft(level);
+        miner.setGameMode(GameType.SURVIVAL);
+        var hand = net.minecraft.world.InteractionHand.OFF_HAND;
+        var lamp = new net.minecraft.world.item.ItemStack(DeepMine.DAVY_LAMP.get());
+        miner.setItemInHand(hand, lamp);
+        h.startSequence()
+                .thenWaitUntil(dark(h))
+                .thenExecute(() -> {
+                    GasPockets.get(level).set(level, face, Pocket.EMPTY);
+                    Pocket p = MineGas.sample(level, face, Blocks.STONE.defaultBlockState(), r);
+                    h.assertTrue(MineAir.lamp(p, r) == MineAir.Flame.STEADY, "first stone cut is steady");
+                    for (int i = 1; i < 12; i++) p = MineGas.sample(level, face, Blocks.STONE.defaultBlockState(), r);
+                    h.assertTrue(MineAir.lamp(p, r) == MineAir.Flame.LOW, "deep stone cuts reach low: " + p);
+                    p = MineGas.sample(level, face, Blocks.COAL_ORE.defaultBlockState(), r);
+                    h.assertTrue(MineAir.lamp(p, r) == MineAir.Flame.BLUE, "seam makes blue win over low: " + p);
+                    h.assertTrue(DavyLampItem.flame(lamp) == MineAir.Flame.STEADY, "sampling alone does not update a held lamp");
+                    h.setBlock(FACE, Blocks.COAL_ORE.defaultBlockState());
+                    h.assertTrue(miner.gameMode.destroyBlock(face), "the miner breaks the seam");
+                    h.assertTrue(DavyLampItem.flame(lamp) == MineAir.Flame.BLUE, "the actual break updates the held lamp");
+                    h.setBlock(new BlockPos(3, 4, 3), Blocks.AIR.defaultBlockState());
+                })
+                .thenWaitUntil(lightIs(h, FACE.above(), true))
+                .thenExecute(() -> {
+                    h.assertTrue(DavyLampItem.flame(lamp) == MineAir.Flame.BLUE, "opening the roof leaves the last reading stored");
+                    h.setBlock(FACE, Blocks.STONE.defaultBlockState());
+                    h.assertTrue(miner.gameMode.destroyBlock(face), "the miner makes a new ventilated cut");
+                    h.assertTrue(DavyLampItem.flame(lamp) == MineAir.Flame.STEADY, "the new cut returns the held lamp to steady");
+                })
+                .thenSucceed();
+    }
+
     @GameTest(template = "room7")
     public static void ventilationClearsGasAboveDepthLine(GameTestHelper h) {
         seal(h);

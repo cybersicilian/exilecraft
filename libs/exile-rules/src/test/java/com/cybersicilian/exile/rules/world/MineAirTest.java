@@ -26,7 +26,7 @@ class MineAirTest {
     @Test
     void belowTheLineBothDampsGather() {
         Pocket p = MineAir.mined(Pocket.EMPTY, Face.ROCK, -10, false, R);
-        assertEquals(0.5, p.methane(), 1e-9);
+        assertEquals(0.125, p.methane(), 1e-9);
         assertEquals(0.25, p.blackdamp(), 1e-9);
     }
 
@@ -49,6 +49,24 @@ class MineAirTest {
         assertEquals(Flame.BLUE, MineAir.lamp(new Pocket(3, 5), R));
         assertEquals(Flame.LOW, MineAir.lamp(new Pocket(0, 3), R));
         assertEquals(Flame.STEADY, MineAir.lamp(Pocket.EMPTY, R));
+    }
+
+    @Test
+    void bc27ReleaseAndCurrentStoneSequences() {
+        // 0.1.0-alpha.20261227 (44f91ba79), including the packaged thresholds.
+        Rules bc27 = new Rules(0, 3, 0.5, 0.25, 600, 8, 3, 3, 3, 96, 5, 0.04, 0.3, 3);
+        Pocket old = Pocket.EMPTY, current = Pocket.EMPTY;
+        for (int i = 0; i < 12; i++) {
+            old = MineAir.mined(old, Face.ROCK, -10, false, bc27);
+            current = MineAir.mined(current, Face.ROCK, -10, false, R);
+        }
+        assertEquals(Flame.BLUE, MineAir.lamp(old, bc27));
+        assertEquals(Flame.LOW, MineAir.lamp(new Pocket(0, 3), bc27));
+        assertEquals(Flame.LOW, MineAir.lamp(current, R));
+        current = MineAir.mined(current, Face.SEAM, -10, false, R);
+        assertEquals(Flame.BLUE, MineAir.lamp(current, R), "blue wins when both warnings apply");
+        current = MineAir.mined(current, Face.ROCK, -10, true, R);
+        assertEquals(Flame.STEADY, MineAir.lamp(current, R));
     }
 
     @Test

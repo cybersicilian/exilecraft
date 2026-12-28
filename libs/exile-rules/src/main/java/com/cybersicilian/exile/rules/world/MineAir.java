@@ -30,7 +30,7 @@ public final class MineAir {
     public record Rules(int depthLine, double seamMethane, double deepMethane, double deepBlackdamp,
             double halfLifeSeconds, double explodeAt, double canaryQuietAt, double lampBlueAt, double lampLowAt,
             int ventReach, int caveSpan, double caveChance, double caveChanceMax, int propReach) {
-        public static final Rules DEFAULT = new Rules(0, 3, 0.5, 0.25, 600, 8, 3, 3, 3, 96, 5, 0.04, 0.3, 3);
+        public static final Rules DEFAULT = new Rules(0, 3, 0.125, 0.25, 600, 8, 3, 3, 3, 96, 5, 0.04, 0.3, 3);
     }
 
     /** A working's air: firedamp and blackdamp, in the same units as the thresholds. */
