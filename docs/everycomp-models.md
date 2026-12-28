@@ -141,4 +141,3 @@ separate from any larger-heap comparisons.
 - No change to blocks, properties, dyes or shared saves is authorized. Require Ian's
   informed approval, a tested total remap on copies, paired clients/server, rejoin,
   rollback from untouched backups and a measured benefit before any content change.
-
