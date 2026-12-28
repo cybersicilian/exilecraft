@@ -73,7 +73,7 @@ public final class PurseClient {
         g.pose().translate(0, 0, 200);
         DuskArt.panel(g, x, y, W, H, 255);
         long[] counts = counts();
-        int hovered = -1;
+        ItemStack hovered = ItemStack.EMPTY;
         for (int i = 0; i < 4; i++) {
             int kind = 3 - i; // diamond beads on top
             int cy = y + 6 + i * ROW;
@@ -87,13 +87,13 @@ public final class PurseClient {
             if (none) g.fill(x + 5, cy, x + 21, cy + 16, DuskArt.argb(Dusk.PANEL, 150));
             g.drawString(mc.font, n, x + 22 - mc.font.width(n), cy + 9, DuskArt.opaque(none ? Dusk.MUTED : Dusk.TEXT), true);
             g.pose().popPose();
-            if (inside(event.getMouseX(), event.getMouseY(), x + 3, cy - 1, W - 6, ROW - 1)) hovered = kind;
+            if (inside(event.getMouseX(), event.getMouseY(), x + 3, cy - 1, W - 6, ROW - 1)) hovered = coin;
         }
         g.pose().popPose();
-        if (hovered >= 0) {
+        if (!hovered.isEmpty()) {
             g.renderTooltip(mc.font, java.util.List.of(
                     Component.translatable("exile_core.purse.title", format(Purse.ClientState.copper())),
-                    Component.translatable("exile_core.purse.take")), java.util.Optional.empty(),
+                    hovered.getHoverName(), Component.translatable("exile_core.purse.take")), java.util.Optional.empty(),
                     event.getMouseX(), event.getMouseY());
         } else if (inside(event.getMouseX(), event.getMouseY(), x, y, W, H)) {
             g.renderTooltip(mc.font, java.util.List.of(
@@ -128,7 +128,7 @@ public final class PurseClient {
         return mx >= x && mx < x + w && my >= y && my < y + h;
     }
 
-    /** "1s 20t 5g" (a sapphire, 20 topaz, 5 garnets), "0g" when empty. */
+    /** The same inline bead icons as prices and rewards. */
     public static String format(long copper) {
         return Purse.format(copper);
     }

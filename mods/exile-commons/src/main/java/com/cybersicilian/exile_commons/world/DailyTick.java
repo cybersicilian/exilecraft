@@ -15,6 +15,7 @@ import com.cybersicilian.exile_commons.resident.ResidentDefinition;
 import com.cybersicilian.exile_commons.resident.ResidentDefinitions;
 import com.cybersicilian.exile_commons.resident.SpecialistArrivals;
 import com.cybersicilian.exile_core.character.Characters;
+import com.cybersicilian.exile_core.purse.BeadText;
 import java.util.Optional;
 import java.util.Set;
 import java.util.function.BiPredicate;
@@ -152,8 +153,8 @@ public final class DailyTick {
         if (Math.abs(report.inflation()) >= 0.005) {
             ExileCommons.LOG.info("Price level {} ({}{}% today; money {}, demand {})",
                     String.format(java.util.Locale.ROOT, "%.3f", report.level()), report.inflation() >= 0 ? "+" : "",
-                    String.format(java.util.Locale.ROOT, "%.1f", report.inflation() * 100), Coins.format(report.money()),
-                    Coins.format(Math.round(report.demand())));
+                    String.format(java.util.Locale.ROOT, "%.1f", report.inflation() * 100),
+                    BeadText.readable(Coins.format(report.money())), BeadText.readable(Coins.format(Math.round(report.demand()))));
         }
     }
 

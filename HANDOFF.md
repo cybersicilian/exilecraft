@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 11:09 MST, by codex-mcp-client: Play Ponder lessons inside the Ledger (#3750). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 11:16 MST, by codex-mcp-client: Replaced currency suffixes with the four bead icons (#3750). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**2026-12-28 · Bead icons · [#3750](https://github.com/cybersicilian/exilecraft/issues/3750)** · Purse and town amounts share inline item art. Hover a purse row for its bead name. Targeted javac, economy tests and font preview passed. Check 803 garnets on the paired client for 8 topaz and 3 garnet icons.
 
 **2026-12-28 · [Multiblock fittings](docs/multiblock-fittings.md)** · 54 profiles for 89 layouts. Two watched frames, hammer inspection, 13 station stamps and 20 hand mechanisms. Offline javac on 33 sources including machine services, motion, model, hearth and progression checks passed. No game, pack build or .8 acceptance. See [#3759](https://github.com/cybersicilian/exilecraft/issues/3759).
 
@@ -341,6 +343,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 
+- **2026-12-28 11:16 MST** · codex-mcp-client · `h-a45936` — Replaced currency suffixes with the four bead icons (#3750). **Next:** Check purse hover and 803-garnet prices on the paired #3750 client.
 - **2026-12-28 11:11 MST** · codex-mcp-client · `h-ef6b16` — Ritual Cairn adds stackable Battle and Peace, allied aid, horn arcs, 27 casting signs, blood inlets and Confluence power (#3712). **Next:** #3750 paired v7 and HeartbloodAltarGameTest.
 - **2026-12-28 11:09 MST** · codex-mcp-client · `h-03789f` — Play Ponder lessons inside the Ledger (#3750). **Next:** #3750 paired .8 client test J → Diary → Guides → Ponder, a silent lesson, a captioned one, Watch marks and recipe stations.
 - **2026-12-28 11:06 MST** · codex-mcp-client · `h-dc770d` — Shared machine services on 3e9be24076 (#3759, #3760). **Next:** Run service_fittings in the coordinated build.

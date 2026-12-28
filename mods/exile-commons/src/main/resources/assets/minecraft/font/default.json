@@ -1,0 +1,8 @@
+{
+  "providers": [
+    { "type": "bitmap", "file": "exile_commons:item/garnet_bead.png",   "height": 10, "ascent": 8, "chars": ["\ueab0"] },
+    { "type": "bitmap", "file": "exile_commons:item/topaz_bead.png",    "height": 10, "ascent": 8, "chars": ["\ueab1"] },
+    { "type": "bitmap", "file": "exile_commons:item/sapphire_bead.png", "height": 10, "ascent": 8, "chars": ["\ueab2"] },
+    { "type": "bitmap", "file": "exile_commons:item/diamond_bead.png",  "height": 10, "ascent": 8, "chars": ["\ueab3"] }
+  ]
+}

@@ -237,15 +237,9 @@ public final class Purse {
         return ItemStack.EMPTY;
     }
 
-    /** "1s 20t 5g" (a sapphire, 20 topaz, 5 garnets), "0g" when empty. */
+    /** Each count followed by its bead icon, largest first. */
     public static String format(long copper) {
-        Coins.Purse p = Coins.split(copper);
-        StringBuilder sb = new StringBuilder();
-        if (p.diamond() > 0) sb.append(p.diamond()).append("d ");
-        if (p.sapphire() > 0) sb.append(p.sapphire()).append("s ");
-        if (p.topaz() > 0) sb.append(p.topaz()).append("t ");
-        if (p.garnet() > 0 || sb.isEmpty()) sb.append(p.garnet()).append("g");
-        return sb.toString().trim();
+        return BeadText.format(copper);
     }
 
     /** An amount in copper as the fewest coin stacks, largest first. */

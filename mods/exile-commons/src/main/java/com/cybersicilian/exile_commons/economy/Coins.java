@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_commons.economy;
 
+import com.cybersicilian.exile_core.purse.BeadText;
+
 /**
  * The pack's trade money: four gems sealed in glass beads (Ian, 2026-12-01), garnet, topaz, sapphire and diamond, 100
  * of each worth one of the next. They replaced the copper, silver and gold coins and the diamond chip at the same
@@ -14,16 +16,14 @@ public final class Coins {
     public static final long SAPPHIRE = 100L * TOPAZ;
     public static final long DIAMOND = 100L * SAPPHIRE;
 
-    /** Bead kinds from smallest to largest, with the letter the short text writes after a count. */
+    /** Bead kinds from smallest to largest. */
     public enum Kind {
-        GARNET(Coins.GARNET, "g"), TOPAZ(Coins.TOPAZ, "t"), SAPPHIRE(Coins.SAPPHIRE, "s"), DIAMOND(Coins.DIAMOND, "d");
+        GARNET(Coins.GARNET), TOPAZ(Coins.TOPAZ), SAPPHIRE(Coins.SAPPHIRE), DIAMOND(Coins.DIAMOND);
 
         public final long value;
-        public final String suffix;
 
-        Kind(long value, String suffix) {
+        Kind(long value) {
             this.value = value;
-            this.suffix = suffix;
         }
     }
 
@@ -45,18 +45,8 @@ public final class Coins {
         return sum;
     }
 
-    /** Short text such as "1s 20t 5g" (a sapphire, 20 topaz, 5 garnets); "0g" for nothing. */
+    /** Each count followed by its bead icon, largest first. */
     public static String format(long copper) {
-        long[] parts = split(copper);
-        StringBuilder sb = new StringBuilder();
-        for (int i = 3; i >= 0; i--) {
-            if (parts[i] > 0) {
-                if (!sb.isEmpty()) {
-                    sb.append(' ');
-                }
-                sb.append(parts[i]).append(Kind.values()[i].suffix);
-            }
-        }
-        return sb.isEmpty() ? "0g" : sb.toString();
+        return BeadText.format(copper);
     }
 }

@@ -8,6 +8,7 @@ import com.cybersicilian.exile_commons.economy.CommodityRegistry;
 import com.cybersicilian.exile_commons.economy.Market;
 import com.cybersicilian.exile_commons.economy.PriceRule;
 import com.cybersicilian.exile_commons.economy.Tier;
+import com.cybersicilian.exile_core.purse.BeadText;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import java.io.InputStreamReader;
@@ -19,10 +20,31 @@ class EconomyTest {
     @Test
     void coinsSplitAndFormat() {
         assertArrayEquals(new long[] {5, 20, 1, 0}, Coins.split(1_2005));
-        assertEquals("1s 20t 5g", Coins.format(1_2005));
-        assertEquals("0g", Coins.format(0));
+        assertEquals("8\uEAB1 3\uEAB0", Coins.format(803));
+        assertEquals("1\uEAB2 20\uEAB1 5\uEAB0", Coins.format(12_005));
+        assertEquals("1\uEAB3 1\uEAB0", Coins.format(1_000_001));
+        assertEquals("0\uEAB0", Coins.format(0));
+        assertEquals("Purse: 1 diamond bead 11 sapphire beads 8 topaz beads 3 garnet beads.",
+                BeadText.readable("Purse: " + Coins.format(1_110_803) + "."));
         assertEquals(1_000_000, Coins.DIAMOND);
         assertEquals(123_456_789L, Coins.total(Coins.split(123_456_789L)));
+    }
+
+    @Test
+    void eachDenominationUsesItsOwnItemTexture() throws Exception {
+        var providers = resource("/assets/minecraft/font/default.json").getAsJsonArray("providers");
+        for (Coins.Kind kind : Coins.Kind.values()) {
+            String icon = Coins.format(kind.value).substring(1);
+            assertEquals(1, icon.length());
+            assertTrue(BeadText.isIcon(icon.charAt(0)));
+            String path = "item/" + kind.name().toLowerCase(java.util.Locale.ROOT) + "_bead.png";
+            var provider = providers.asList().stream().map(p -> p.getAsJsonObject())
+                    .filter(p -> p.get("type").getAsString().equals("bitmap"))
+                    .filter(p -> p.getAsJsonArray("chars").get(0).getAsString().equals(icon))
+                    .findFirst().orElseThrow();
+            assertEquals("exile_commons:" + path, provider.get("file").getAsString());
+            assertNotNull(getClass().getResource("/assets/exile_commons/textures/" + path));
+        }
     }
 
     @Test

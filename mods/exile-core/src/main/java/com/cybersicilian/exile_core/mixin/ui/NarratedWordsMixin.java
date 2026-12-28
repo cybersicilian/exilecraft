@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.mixin.ui;
 
+import com.cybersicilian.exile_core.purse.BeadText;
 import com.cybersicilian.exile_core.ui.client.DisplayWords;
 import net.minecraft.client.GameNarrator;
 import org.spongepowered.asm.mixin.Mixin;
@@ -13,6 +14,6 @@ public abstract class NarratedWordsMixin {
             at = @At(value = "INVOKE", target = "Lcom/mojang/text2speech/Narrator;say(Ljava/lang/String;Z)V"),
             index = 0)
     private String exile$narratedWords(String text) {
-        return DisplayWords.render(text);
+        return BeadText.readable(DisplayWords.render(text));
     }
 }
