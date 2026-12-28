@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 18:58 MST, by codex-mcp-client: 028cb5e31a · Room ventilation (#3733). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 19:03 MST, by codex-mcp-client: Grid/cube switch and private blueprint folders, icons and stars (#3716). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -104,7 +104,7 @@ Additional [weapon and mob, boss health and Dynamic Trees status](docs/handoff/c
 
 **2026-12-27 · [Launcher](launcher/README.md#play)** · Build 105 protects active, migration, rollback and pinned instances. Restore recovered all 445 test JARs. Updates follow the pack.
 
-**2026-12-27 · [Journal multiblocks](docs/multiblocks.md#plans-one-viewer-for-every-multiblock)** · Act 6 Blueprint has UUID libraries, M1 and online/offline offers. Unbuilt (#3716).
+**2026-12-27 · [Journal multiblocks](docs/multiblocks.md#plans-one-viewer-for-every-multiblock)** · Grid/cube views, private folders, icons, stars and sharing. Unbuilt (#3716).
 
 **2026-12-27 · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · [Two .6 Compact entries](docs/memory-budget.md) reached the server in separate processes. First-minute median physical footprint 9.69 and 8.54 GiB, GC stopped 80% and 61% of play. DH and window size changed together. [Memory breakdown](docs/compact-memory.md). Verify seasonal tints, model, lighting, atlas and reload fixes in #3726. No 8 GB hardware pass.
 
@@ -175,7 +175,7 @@ Further current-state details: [current state archive](docs/handoff/current-stat
 - Agents, M, [#3731](https://github.com/cybersicilian/exilecraft/issues/3731) — Restore NTGL projectile data on dedicated login.
 - Agents, M, [#3732](https://github.com/cybersicilian/exilecraft/issues/3732) — Check Sable transport after UDP errors.
 
-- Human, M, [#3716](https://github.com/cybersicilian/exilecraft/issues/3716) — Check machine credit, blueprint migration, M1, offline offers on rejoin and drones.
+- Human, M, [#3716](https://github.com/cybersicilian/exilecraft/issues/3716) — Check machine credit, grid/cube, filing, migration, M1, offline offers and drones.
 
 - Human, S, [#3715](https://github.com/cybersicilian/exilecraft/issues/3715) — On Nightly .6 verify owner, OP, denied guest and live key changes.
 
@@ -366,19 +366,17 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- **2026-12-27 18:58 MST** · codex-mcp-client · `h-dd73ae` — 028cb5e31a · Room ventilation (#3733). **Next:** Check openings and cache refresh in the next requested build. **Issues:** opened #3733.
-- **2026-12-27 18:46 MST** · codex-mcp-client · `h-4b467a` — Offline Blueprint offers (#3716). **Next:** Run PlanGameTest and rejoin after an offline offer.
-- **2026-12-27 18:48 MST** · codex-mcp-client · `h-4a047f` — b35df07bec · Combined heat, humidity, decay and fire risk (#3730). **Next:** Verify in survival with the next requested build. **Issues:** opened #3730.
-- **2026-12-27 18:26 MST** · codex-mcp-client · `h-246913` — Registered block-only Ponder anchors and added runtime missing-anchor diagnostics for #3727. **Next:** In the next requested pack build, inspect missing-anchor logs and verify all eight direct openings, playback, physical H, cards and Ledger/journal; compare an item scene.
-- **2026-12-27 18:21 MST** · codex-mcp-client · `h-818943` — Server-list character profiles survive launcher updates and account switches; validate cached NBT, use nonblocking account skin lookup, refresh roster during play, and preserve the fallback. **Next:** Integration owner: build combined .7 and check two accounts, server-list avatars and refresh after joining, upgrade migration, invalid cache fallback and reconnect.
-- **2026-12-27 18:21 MST** · codex-mcp-client · `h-a320c2` — Heirlooms #3726. **Next:** Check horn, deed and bench GameTests in .7.
-- **2026-12-27 18:20 MST** · codex-mcp-client · `h-369871` — Direct player offers in Blueprint (#3716). **Next:** Run PlanGameTest and check rejoin with two players.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-27 19:03 MST** · codex-mcp-client · `h-a332b1` — Grid/cube switch and private blueprint folders, icons and stars (#3716). **Next:** Run PlanGameTest and verify rotation, filing, rejoin and sharing.
+- **2026-12-27 18:58 MST** · codex-mcp-client · `h-dd73ae` — 028cb5e31a · Room ventilation (#3733). **Next:** Check openings and cache refresh in the next requested build. **Issues:** opened #3733.
+- **2026-12-27 18:55 MST** · codex-mcp-client · `h-abc455` — Compact .6 native and GC breakdown, seasonal color churn fix #3709, 71b371892c. **Next:** Verify tints, frame pauses and post-GC headroom in #3726.
 - **2026-12-27 18:52 MST** · codex-mcp-client · `h-d71401` — Direct heirloom drops #3726. **Next:** Run everyModifiableCanDropAsAnInitializedHeirloom in the combined .7 check.
-- **2026-12-27 18:19 MST** · codex-mcp-client · `h-66d693` — 32b5092168 · Room freezing and thawing (#3729). **Next:** Check pools and cauldrons in next requested build. **Issues:** opened #3729.
-- **2026-12-27 18:11 MST** · codex-mcp-client · `h-31b279` — Inset all title branding with 14-pixel row spacing and 12-pixel margins. **Next:** Ship Core with the title layout and check both GUI sizes in #3726.
-- **2026-12-27 18:08 MST** · codex-mcp-client · `h-8a1ba3` — Disabled Aether loading trivia in the pack after the PayPal tip. **Next:** Ship with #3726. **Issues:** opened #3728.
-- **2026-12-27 18:04 MST** · codex-mcp-client · `h-9b76b5` — Moved the title version up five GUI pixels and aligned it with the Minecraft footer. **Next:** Check the bottom-left version stack during the #3726 client run.
+- **2026-12-27 18:48 MST** · codex-mcp-client · `h-4a047f` — b35df07bec · Combined heat, humidity, decay and fire risk (#3730). **Next:** Verify in survival with the next requested build. **Issues:** opened #3730.
+- **2026-12-27 18:46 MST** · codex-mcp-client · `h-4b467a` — Offline Blueprint offers (#3716). **Next:** Run PlanGameTest and rejoin after an offline offer.
+- **2026-12-27 18:26 MST** · codex-mcp-client · `h-246913` — Registered block-only Ponder anchors and added runtime missing-anchor diagnostics for #3727. **Next:** In the next requested pack build, inspect missing-anchor logs and verify all eight direct openings, playback, physical H, cards and Ledger/journal; compare an item scene.
+- **2026-12-27 18:21 MST** · codex-mcp-client · `h-a320c2` — Heirlooms #3726. **Next:** Check horn, deed and bench GameTests in .7.
+- **2026-12-27 18:21 MST** · codex-mcp-client · `h-818943` — Server-list character profiles survive launcher updates and account switches; validate cached NBT, use nonblocking account skin lookup, refresh roster during play, and preserve the fallback. **Next:** Integration owner: build combined .7 and check two accounts, server-list avatars and refresh after joining, upgrade migration, invalid cache fallback and reconnect.
+- **2026-12-27 18:20 MST** · codex-mcp-client · `h-369871` — Direct player offers in Blueprint (#3716). **Next:** Run PlanGameTest and check rejoin with two players.
 <!-- /composite:deltas -->
 
 Earlier 27 December entries are in [the dated archive](docs/handoff/deltas-2026-12-27.md). Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.

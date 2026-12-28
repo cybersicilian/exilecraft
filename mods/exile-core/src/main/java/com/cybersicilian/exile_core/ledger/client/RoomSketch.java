@@ -119,22 +119,22 @@ final class RoomSketch {
             g.flush();
             pose.popPose();
         }
+    }
 
-        private static void block(BlockState s, PoseStack pose, MultiBufferSource to) {
-            if (UNDRAWN.contains(s) || s.hasProperty(BedBlock.PART) && s.getValue(BedBlock.PART) == BedPart.FOOT) return;
-            if (s.getRenderShape() == RenderShape.ENTITYBLOCK_ANIMATED && s.hasProperty(BlockStateProperties.HORIZONTAL_FACING)) {
-                // a chest or a bed is drawn as its item is, facing south
-                Direction way = s.getValue(BlockStateProperties.HORIZONTAL_FACING);
-                pose.translate(0.5f, 0, 0.5f);
-                pose.mulPose(Axis.YP.rotationDegrees(-way.toYRot()));
-                pose.translate(-0.5f, 0, -0.5f);
-            }
-            try {
-                Minecraft.getInstance().getBlockRenderer().renderSingleBlock(s, pose, to, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
-            } catch (RuntimeException undrawable) {
-                UNDRAWN.add(s);
-                ExileCore.LOGGER.debug("Room sketch: {} cannot be drawn: {}", s, undrawable.getMessage());
-            }
+    static void block(BlockState s, PoseStack pose, MultiBufferSource to) {
+        if (UNDRAWN.contains(s) || s.hasProperty(BedBlock.PART) && s.getValue(BedBlock.PART) == BedPart.FOOT) return;
+        if (s.getRenderShape() == RenderShape.ENTITYBLOCK_ANIMATED && s.hasProperty(BlockStateProperties.HORIZONTAL_FACING)) {
+            // a chest or a bed is drawn as its item is, facing south
+            Direction way = s.getValue(BlockStateProperties.HORIZONTAL_FACING);
+            pose.translate(0.5f, 0, 0.5f);
+            pose.mulPose(Axis.YP.rotationDegrees(-way.toYRot()));
+            pose.translate(-0.5f, 0, -0.5f);
+        }
+        try {
+            Minecraft.getInstance().getBlockRenderer().renderSingleBlock(s, pose, to, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+        } catch (RuntimeException undrawable) {
+            UNDRAWN.add(s);
+            ExileCore.LOGGER.debug("Room sketch: {} cannot be drawn: {}", s, undrawable.getMessage());
         }
     }
 }

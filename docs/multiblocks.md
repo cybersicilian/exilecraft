@@ -142,7 +142,17 @@ Leave cells marked **Leave clear** open unless using a listed alternative.
    A supplied roboport in range sends construction drones to the missing blocks. Clear obstructions and
    fill unsupported cells such as water by hand. Strike the finished frame with a forming hammer where indicated.
 3. **Act 6 upgrades Home → Multiblocks to Home → Blueprint.** The same machine list, size and
-   mirror controls stay available. Toggle **3D preview** or use **Copy code** to export to MineTorio.
+   mirror controls stay available. Hover icons for names and controls. The grid and cube switch
+   between the current layer and an isometric view of the whole build, even on earlier guides.
+   Click or scroll over the model to turn it. The pin keeps its facing. Dense previews group nearby
+   blocks above 4,096 models and show “simplified”. The grid and construction stay exact.
+   Use **Copy code** to export to MineTorio.
+
+   **Organize.** Click a saved build’s icon or the folder tool. Pick a new icon from its materials,
+   your hotbar or the journal. Choose a folder or type a name and click **+** to create it and move
+   the build. **Unfiled** moves it out. Empty folders disappear. Use the dropdown to filter and
+   the star beside a build to favorite it. The star beside the dropdown filters favorites.
+   These settings follow workbench edits and stay private to your server account.
    Old paper plans open the bookmarked machine. There is no paper plan recipe or held item requirement.
 4. **Copy a structure.** Choose **Copy build**. Aim at opposite corner blocks and press the journal
    key at each. Sneak and press it to cancel. Both corners are included. Stay near the build while
@@ -157,7 +167,7 @@ Leave cells marked **Leave clear** open unless using a listed alternative.
    Change layers above the palette. Use the four arrows under the grid to move the 16-block window.
    Save to the journal or confirm deletion. New drafts trim empty margins. Copies retain the selected box.
 6. **Share a build.** In Blueprint, choose **Share** and search for a player on this server.
-   **● Send** delivers immediately to an online player. **○ Offline · Queue** leaves an offer
+   **●** sends immediately to an online player. **○** queues an offer
    in their journal for their next login, even if you leave the server. Both players need Act 6
    and the selected layout unlocked. Offline offers wait for the recipient to reach that Act.
    Look for ◆ on Blueprint. A page turn signals a live offer.

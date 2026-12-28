@@ -15,16 +15,14 @@ import com.cybersicilian.exile.compat.plan.PlanNetwork.Result;
 import com.cybersicilian.exile.compat.plan.Plans;
 import com.cybersicilian.exile_core.ledger.client.LedgerBlueprints;
 import com.cybersicilian.exile_core.ledger.client.LedgerClient;
-import com.cybersicilian.exile_core.ledger.client.LedgerCtx;
+import com.cybersicilian.exile_core.multiblock.BlueprintLabel;
 import com.cybersicilian.exile_core.multiblock.FrameGuide;
 import com.projectreddog.minetorio.blueprint.BlueprintCode;
 import com.projectreddog.minetorio.blueprint.BlueprintInfo;
-import com.projectreddog.minetorio.client.BlueprintPreview;
 import java.util.List;
 import java.util.Locale;
 import java.util.UUID;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.BlockPos;
@@ -57,8 +55,7 @@ public final class PlanPreview implements LedgerBlueprints {
     private GlobalPos bench, corner;
     private boolean selecting, copying;
     private Component status;
-    private FrameGuide last;
-    private ClientTooltipComponent image;
+    private final Map<ResourceLocation, BlueprintLabel> labels = new java.util.HashMap<>();
 
     private PlanPreview() {}
 
@@ -82,8 +79,7 @@ public final class PlanPreview implements LedgerBlueprints {
         selecting = false;
         copying = false;
         status = null;
-        last = null;
-        image = null;
+        labels.clear();
     }
 
     private void send(Action action, BlockPos pos) {
@@ -97,6 +93,7 @@ public final class PlanPreview implements LedgerBlueprints {
         requested = null;
         incoming.clear();
         offers.clear();
+        labels.clear();
         send(Action.LIST, BlockPos.ZERO);
     }
 
@@ -183,7 +180,6 @@ public final class PlanPreview implements LedgerBlueprints {
         }
         boolean ok = response.result() == Result.SAVED || response.result() == Result.PARTIAL || response.result() == Result.REMOVED;
         if (ok || response.result() == Result.RANGE || response.result() == Result.INVALID || response.result() == Result.TOO_LARGE || response.result() == Result.LOCKED) copying = false;
-        if (ok) last = null;
         status = text(response.result().name().toLowerCase(Locale.ROOT), response.start());
         mc.player.playSound(ok ? SoundEvents.BOOK_PAGE_TURN : SoundEvents.NOTE_BLOCK_BASEDRUM.value(), .75f, ok ? 1.25f : .6f);
         if (ok && (mc.screen == null || mc.screen instanceof DraftScreen
@@ -289,21 +285,30 @@ public final class PlanPreview implements LedgerBlueprints {
         }
     }
 
-    @Override public boolean preview(LedgerCtx ctx, FrameGuide frame, int top, int bottom) {
-        if (last != frame) {
-            image = BlueprintPreview.of(page(frame)).map(ClientTooltipComponent::create).orElse(null);
-            last = frame;
-        }
-        if (image == null) return false;
-        int w = image.getWidth(ctx.font()), h = image.getHeight();
-        float scale = Math.min(1f, Math.min((float) LedgerCtx.w() / Math.max(1, w), (float) (bottom - top) / Math.max(h, 1)));
-        var pose = ctx.g().pose();
-        pose.pushPose();
-        pose.translate(ctx.rx() + (LedgerCtx.w() - w * scale) / 2, top + (bottom - top - h * scale) / 2, 200);
-        pose.scale(scale, scale, 1);
-        image.renderImage(ctx.font(), 0, 0, ctx.g());
-        pose.popPose();
-        return true;
+    @Override public BlockState state(ResourceLocation id, char symbol) {
+        return current != null && current.id().equals(id) ? current.state(symbol) : null;
+    }
+
+    @Override public boolean canFile() {
+        var connection = Minecraft.getInstance().getConnection();
+        return connection != null && connection.hasChannel(PlanNetwork.Labels.TYPE);
+    }
+
+    @Override public BlueprintLabel label(ResourceLocation id) {
+        return labels.getOrDefault(id, BlueprintLabel.DEFAULT);
+    }
+
+    @Override public void file(ResourceLocation id, BlueprintLabel label) {
+        if (!canFile() || !personal(id)) return;
+        labels.put(id, label);
+        PacketDistributor.sendToServer(new PlanNetwork.Labels(List.of(new PlanNetwork.Label(id, label))));
+    }
+
+    public static void receive(PlanNetwork.Labels msg) {
+        if (msg.rows().isEmpty()) {
+            INSTANCE.status = text("changed");
+            INSTANCE.refresh();
+        } else for (var row : msg.rows()) INSTANCE.labels.put(row.id(), row.value());
     }
 
     @Override public void capture() {

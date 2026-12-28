@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.ledger.client;
 
 import com.cybersicilian.exile_core.multiblock.FrameGuide;
+import com.cybersicilian.exile_core.multiblock.BlueprintLabel;
 import com.mojang.authlib.GameProfile;
 import java.util.List;
 import java.util.UUID;
@@ -27,7 +28,10 @@ public interface LedgerBlueprints {
     void paste();
     void capture();
     boolean confirm();
-    boolean preview(LedgerCtx ctx, FrameGuide frame, int top, int bottom);
+    BlockState state(ResourceLocation design, char symbol);
+    boolean canFile();
+    BlueprintLabel label(ResourceLocation design);
+    void file(ResourceLocation design, BlueprintLabel label);
     void export(FrameGuide frame, Component name);
     Component status();
     void reset();

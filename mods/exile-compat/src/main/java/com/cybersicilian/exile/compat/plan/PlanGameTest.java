@@ -7,6 +7,7 @@ import com.cybersicilian.exile.rules.multiblock.plan.BlockPlan;
 import com.cybersicilian.exile_core.api.FormedMultiblock;
 import com.cybersicilian.exile_core.multiblock.MultiblockTable;
 import com.cybersicilian.exile_core.multiblock.FrameGuide;
+import com.cybersicilian.exile_core.multiblock.BlueprintLabel;
 import com.cybersicilian.exile_core.multiblock.ConstructionOrders;
 import com.cybersicilian.exile_core.multiblock.ConstructionOrders.Request;
 import com.cybersicilian.exile_core.multiblock.ConstructionOrders.Status;
@@ -118,6 +119,9 @@ public final class PlanGameTest {
         var original = builder.finish(Design.fresh(), "Keep");
         var id = original.id();
         source.put(original);
+        var label = BlueprintLabel.DEFAULT.in("  Houses  ").withIcon(ResourceLocation.parse("minecraft:oak_door")).toggleStar();
+        h.assertTrue(source.file(id, label) && label.folder().equals("Houses"), "folder");
+        h.assertTrue(!dest.file(id, label) && !source.file(id, label.withIcon(ResourceLocation.parse("minecraft:air"))), "invalid label");
         h.assertTrue(BlueprintSharing.offer(sender, sender, id, 6, 6).result() == Result.UNAVAILABLE, "self");
         h.assertTrue(BlueprintSharing.offer(stranger, target, id, 6, 6).result() == Result.UNAVAILABLE, "not owner");
         h.assertTrue(BlueprintSharing.offer(sender, target, id, 5, 6).result() == Result.LOCKED, "sender Act");
@@ -134,6 +138,9 @@ public final class PlanGameTest {
         var buf = new FriendlyByteBuf(Unpooled.buffer());
         try {
             var request = new BlueprintSharing.Request(BlueprintSharing.Action.OFFER, target.getUUID(), id);
+            var labels = new PlanNetwork.Labels(List.of(new PlanNetwork.Label(id, label)));
+            PlanNetwork.Labels.CODEC.encode(buf, labels);
+            h.assertTrue(PlanNetwork.Labels.CODEC.decode(buf).equals(labels), "label wire format");
             BlueprintSharing.Request.CODEC.encode(buf, request);
             BlueprintSharing.Notice.CODEC.encode(buf, offer);
             h.assertTrue(BlueprintSharing.Request.CODEC.decode(buf).equals(request)
@@ -147,6 +154,8 @@ public final class PlanGameTest {
                 && dest.inbox().isEmpty() && dest.titles().isEmpty(), "decline");
         var second = BlueprintSharing.offer(sender, target, id, 6, 6);
         var saved = BlueprintSharing.answer(target, second.token(), true, 6);
+        h.assertTrue(dest.label(saved.design()).folder().isEmpty() && !dest.label(saved.design()).starred()
+                && !dest.label(saved.design()).icon().equals(label.icon()), "shared private label");
         h.assertTrue(saved.result() == Result.SAVED && !saved.design().equals(id) && !source.contains(saved.design())
                 && java.util.Arrays.equals(source.bytes(id), dest.bytes(saved.design())), "private copy");
         h.assertTrue(BlueprintSharing.answer(target, second.token(), true, 6).result() == Result.GONE, "replay");
@@ -262,7 +271,16 @@ public final class PlanGameTest {
                 DesignData.encode(draft.finish(Design.fresh(), "East wall")));
         h.assertTrue(PlanNetwork.upload(p, save, 6).result() == PlanNetwork.Result.RANGE, "no workbench");
         level.setBlockAndUpdate(a, Plans.BENCH.get().defaultBlockState());
+        var label = BlueprintLabel.DEFAULT.in("Fortifications").toggleStar();
+        h.assertTrue(DesignLibrary.of(p).file(design.id(), label), "organize");
         var edited = PlanNetwork.upload(p, save, 6);
+        var disk = DesignLibrary.of(p).save(new CompoundTag(), level.registryAccess());
+        h.assertTrue(DesignLibrary.read(disk, level.registryAccess()).label(edited.selected()).equals(label), "lost label on edit");
+        var legacy = disk.getList("Designs", net.minecraft.nbt.Tag.TAG_COMPOUND).getCompound(0);
+        for (var key : List.of("Folder", "Icon", "Starred")) legacy.remove(key);
+        var restored = DesignLibrary.read(disk, level.registryAccess());
+        h.assertTrue(restored.label(edited.selected()).equals(BlueprintLabel.DEFAULT) && restored.get(edited.selected()) != null,
+                "lost old entry without metadata");
         h.assertTrue(edited.result() == PlanNetwork.Result.SAVED && DesignLibrary.of(p).titles().size() == 1
                 && DesignLibrary.of(p).get(edited.selected()).state('B').is(Blocks.STONE), "draft failed");
         h.assertTrue(PlanNetwork.upload(p, save, 6).result() == PlanNetwork.Result.CHANGED, "stale revision accepted");

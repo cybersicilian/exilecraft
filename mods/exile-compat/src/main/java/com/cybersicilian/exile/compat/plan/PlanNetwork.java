@@ -3,6 +3,7 @@ package com.cybersicilian.exile.compat.plan;
 import com.cybersicilian.exile.compat.ExileCompat;
 import com.cybersicilian.exile.compat.plan.DesignTransfer.Mode;
 import com.cybersicilian.exile_core.progress.Acts;
+import com.cybersicilian.exile_core.multiblock.BlueprintLabel;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -66,6 +67,22 @@ public final class PlanNetwork {
         @Override public Type<Library> type() { return TYPE; }
     }
 
+    public record Label(ResourceLocation id, BlueprintLabel value) {}
+
+    /** Optional companion to the title list. A client may update one of its own rows at a time. */
+    public record Labels(List<Label> rows) implements CustomPacketPayload {
+        public static final Type<Labels> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(ExileCompat.MOD_ID, "blueprint_labels"));
+        static final StreamCodec<FriendlyByteBuf, Labels> CODEC = StreamCodec.of((b, r) -> b.writeCollection(r.rows, (out, e) -> {
+            out.writeResourceLocation(e.id);
+            out.writeUtf(e.value.folder(), BlueprintLabel.MAX_FOLDER);
+            out.writeResourceLocation(e.value.icon());
+            out.writeBoolean(e.value.starred());
+        }), b -> new Labels(b.readCollection(FriendlyByteBuf.limitValue(ArrayList::new, Library.BATCH),
+                in -> new Label(in.readResourceLocation(), new BlueprintLabel(in.readUtf(BlueprintLabel.MAX_FOLDER),
+                        in.readResourceLocation(), in.readBoolean())))));
+        @Override public Type<Labels> type() { return TYPE; }
+    }
+
     static void register(RegisterPayloadHandlersEvent event) {
         BlueprintSharing.register(event);
         IPayloadHandler<Library> receive = FMLEnvironment.dist == Dist.CLIENT
@@ -73,6 +90,15 @@ public final class PlanNetwork {
                 : (msg, ctx) -> {};
         event.registrar("1").optional()
                 .playToClient(Library.TYPE, Library.CODEC, receive)
+                .playBidirectional(Labels.TYPE, Labels.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
+                    if (ctx.player() instanceof ServerPlayer p) {
+                        if (msg.rows.size() != 1 || !eligible(p, Acts.of(p)) || !p.connection.hasChannel(Labels.TYPE)) return;
+                        var row = msg.rows.getFirst();
+                        boolean saved = DesignLibrary.of(p).file(row.id, row.value);
+                        PacketDistributor.sendToPlayer(p, saved ? msg : new Labels(List.of()));
+                    } else if (FMLEnvironment.dist == Dist.CLIENT)
+                        com.cybersicilian.exile.compat.plan.client.PlanPreview.receive(msg);
+                }))
                 .playBidirectional(DesignTransfer.TYPE, DesignTransfer.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
                     if (ctx.player() instanceof ServerPlayer p) {
                         if (p.connection.hasChannel(Library.TYPE)) send(p, upload(p, msg, Acts.of(p)));
@@ -114,6 +140,13 @@ public final class PlanNetwork {
         if (req.action == Action.LIST) {
             BlueprintSharing.sync(p, act);
             List<Title> titles = lib.titles();
+            if (p.connection != null && p.connection.hasChannel(Labels.TYPE)) {
+                for (int i = 0; i < titles.size(); i += Library.BATCH) {
+                    var batch = titles.subList(i, Math.min(i + Library.BATCH, titles.size()));
+                    var labels = batch.stream().map(t -> new Label(t.id, lib.label(t.id))).toList();
+                    PacketDistributor.sendToPlayer(p, new Labels(labels));
+                }
+            }
             int start = 0;
             while (titles.size() - start > Library.BATCH) {
                 send(p, new Library(Result.LIST, site, NONE, start, false, titles.subList(start, start + Library.BATCH)));
@@ -186,7 +219,7 @@ public final class PlanNetwork {
 
     static void store(ServerPlayer p, ResourceLocation old, Design design) {
         var lib = DesignLibrary.of(p);
-        lib.put(design);
+        lib.put(design, old);
         lib.remove(old);
         var goal = p.server.getAdvancements().get(ResourceLocation.parse("exile_core:engineering/blueprint"));
         if (goal != null && goal.value().criteria().containsKey("c0")) p.getAdvancements().award(goal, "c0");

@@ -1,6 +1,9 @@
 package com.cybersicilian.exile.compat.plan;
 
 import com.cybersicilian.exile.compat.plan.BlueprintSharing.Result;
+import com.cybersicilian.exile_core.multiblock.BlueprintLabel;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.item.Items;
 import java.util.Collection;
 import java.util.LinkedHashMap;
 import java.util.UUID;
@@ -20,7 +23,7 @@ import net.minecraft.world.level.saveddata.SavedData;
 final class DesignLibrary extends SavedData {
     private static final String LEGACY = "exile_compat:designs";
     private static final Factory<DesignLibrary> FACTORY = new Factory<>(DesignLibrary::new, DesignLibrary::read, null);
-    private record Entry(String name, byte[] bytes) {}
+    private record Entry(String name, byte[] bytes, BlueprintLabel label) {}
     private final Map<ResourceLocation, Entry> designs = new LinkedHashMap<>();
 
     private final Map<UUID, BlueprintSharing.Offer> pending = new LinkedHashMap<>();
@@ -83,8 +86,30 @@ final class DesignLibrary extends SavedData {
     }
 
     void put(Design design) {
-        designs.put(design.id(), new Entry(design.name(), DesignData.encode(design)));
+        put(design, null);
+    }
+
+    void put(Design design, ResourceLocation previous) {
+        Entry old = designs.get(previous);
+        var icon = BuiltInRegistries.ITEM.getKey(design.states().getFirst().getBlock().asItem());
+        BlueprintLabel label = old == null ? BlueprintLabel.DEFAULT.withIcon(icon) : old.label;
+        designs.put(design.id(), new Entry(design.name(), DesignData.encode(design), label));
         setDirty();
+    }
+
+    BlueprintLabel label(ResourceLocation id) {
+        var entry = designs.get(id);
+        return entry == null ? BlueprintLabel.DEFAULT : entry.label;
+    }
+
+    boolean file(ResourceLocation id, BlueprintLabel label) {
+        var entry = designs.get(id);
+        if (entry == null || BuiltInRegistries.ITEM.get(label.icon()) == Items.AIR) return false;
+        if (!entry.label.equals(label)) {
+            designs.put(id, new Entry(entry.name, entry.bytes, label));
+            setDirty();
+        }
+        return true;
     }
 
     void remove(ResourceLocation id) {
@@ -102,6 +127,9 @@ final class DesignLibrary extends SavedData {
             t.putString("Id", id.toString());
             t.putString("Name", entry.name);
             t.putByteArray("Data", entry.bytes);
+            t.putString("Folder", entry.label.folder());
+            t.putString("Icon", entry.label.icon().toString());
+            t.putBoolean("Starred", entry.label.starred());
             entries.add(t);
         });
         root.put("Designs", entries);
@@ -124,7 +152,11 @@ final class DesignLibrary extends SavedData {
         for (Tag raw : root.getList("Designs", Tag.TAG_COMPOUND)) {
             var t = (CompoundTag) raw;
             var id = ResourceLocation.tryParse(t.getString("Id"));
-            if (id != null && Design.personal(id)) lib.designs.put(id, new Entry(t.getString("Name"), t.getByteArray("Data")));
+            if (id == null || !Design.personal(id)) continue;
+            var icon = ResourceLocation.tryParse(t.getString("Icon"));
+            if (icon == null || BuiltInRegistries.ITEM.get(icon) == Items.AIR) icon = BlueprintLabel.DEFAULT.icon();
+            var label = new BlueprintLabel(t.getString("Folder"), icon, t.getBoolean("Starred"));
+            lib.designs.put(id, new Entry(t.getString("Name"), t.getByteArray("Data"), label));
         }
         for (Tag raw : root.getList("Offers", Tag.TAG_COMPOUND)) {
             var t = (CompoundTag) raw;
