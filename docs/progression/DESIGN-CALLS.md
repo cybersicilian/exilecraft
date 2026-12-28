@@ -12,7 +12,7 @@ requirement. The heartbeat works the existing ingredients, so an injured party c
 Keep the Neo Vitae altar, industrial recipes and material conversions in their existing roles.
 
 The [Sacrificial Plinth](../crafting-stations.md#heartblood-circle) keeps the existing station ID
-and the six-well tray. Each completed course adds three choices. The basin receives sacrifices,
+and the six-well tray. Each course adds five choices. Summons use Servants, weather uses Sky and Soul Stitch stores only the enemy type. The basin receives sacrifices,
 chalices only store blood and a Blood Vessel moves one unit. An offhand offering makes the higher
 rites deliberate without taking ingredients from a shared work surface. School gates still apply.
 Heart Ward uses Act 5 congealed blood so the early plinth cannot bypass Neo Vitae.

@@ -21,6 +21,12 @@ public final class CraftingClient {
     public static void init(IEventBus modBus) {
         modBus.addListener((net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.Item e) ->
                 e.register((stack,tint) -> tint == 0 ? 0xFFDA243D : 0xFFFFFFFF, CraftingRegistry.BLOOD_VESSEL.get()));
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.ItemTooltipEvent e) -> {
+            var type=e.getItemStack().get(CraftingRegistry.BOUND_SOUL.get());
+            if (type!=null) net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getOptional(type).ifPresent(mob ->
+                    e.getToolTip().add(net.minecraft.network.chat.Component.translatable("exile_core.heartblood.bound",
+                            mob.getDescription()).withStyle(net.minecraft.ChatFormatting.AQUA)));
+        });
         modBus.addListener((EntityRenderersEvent.RegisterRenderers e) ->
                 e.registerBlockEntityRenderer(CraftingRegistry.STUMP_BE.get(), StumpRenderer::new));
         modBus.addListener((TextureAtlasStitchedEvent e) -> {

@@ -45,6 +45,9 @@ final class HeartbloodEffects {
                 double spin = a + phase*2*Math.PI;
                 double rad = 1.25-phase;
                 Vec3 at = switch (action) {
+                    case WOLF_CALL, IRON_OATH -> center.add(Math.cos(spin)*phase*2,.15+Math.sin(phase*Math.PI),Math.sin(spin)*phase*2);
+                    case SOUL_STITCH -> center.add(rad*Math.cos(spin),1.4*phase,rad*Math.sin(spin));
+                    case TEMPEST, SUNBREAK, RAIN_SONG -> center.add(Math.cos(a)*rad, (action==Action.RAIN_SONG ? 1-phase : phase)*4,Math.sin(a)*rad);
                     case WINDSTEP -> center.add(Math.cos(spin),.2*Math.sin(2*spin),Math.sin(spin));
                     case RIME_BIND -> center.add(rad*Math.cos(a),.1,rad*Math.sin(a));
                     case TIDE_LUNG -> center.add(.7*Math.cos(a),(phase*2+i*.17)%1.5,.7*Math.sin(a));
@@ -68,6 +71,12 @@ final class HeartbloodEffects {
 
     private static ParticleOptions mote(Action action) {
         return switch (action) {
+            case WOLF_CALL -> ParticleTypes.SOUL_FIRE_FLAME;
+            case IRON_OATH -> ParticleTypes.WAX_ON;
+            case SOUL_STITCH -> ParticleTypes.SOUL;
+            case TEMPEST -> ParticleTypes.ELECTRIC_SPARK;
+            case SUNBREAK -> ParticleTypes.END_ROD;
+            case RAIN_SONG -> ParticleTypes.FALLING_WATER;
             case WINDSTEP -> ParticleTypes.CLOUD;
             case RIME_BIND -> ParticleTypes.SNOWFLAKE;
             case TIDE_LUNG -> ParticleTypes.FALLING_WATER;
@@ -94,7 +103,7 @@ final class HeartbloodEffects {
                 level.sendParticles(ParticleTypes.END_ROD,origin.x,origin.y,origin.z,0,Math.cos(a),0,Math.sin(a),.43);
             }
         } else if (action != Action.FEATHERFALL) {
-            Cue.burst(level,action == Action.RIME_BIND ? origin : player.position().add(0,1,0),
+            Cue.burst(level,action == Action.RIME_BIND || action.weather() ? origin : player.position().add(0,1,0),
                     SoundEvents.AMETHYST_BLOCK_RESONATE,.65f,1.1f,mote(action),24);
         } else {
             Cue.burst(level,origin,SoundEvents.ELYTRA_FLYING,.6f,1.5f,ParticleTypes.GUST,1);

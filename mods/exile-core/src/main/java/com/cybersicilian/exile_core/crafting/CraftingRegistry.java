@@ -60,6 +60,11 @@ public final class CraftingRegistry {
     public static final DeferredRegister.DataComponents COMPONENTS =
             DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, ExileCore.MODID);
 
+    /** Entity type only. Never persist a killed mob's NBT or equipment on gear. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<net.minecraft.resources.ResourceLocation>> BOUND_SOUL =
+            COMPONENTS.registerComponentType("bound_soul", b -> b.persistent(net.minecraft.resources.ResourceLocation.CODEC)
+                    .networkSynchronized(net.minecraft.resources.ResourceLocation.STREAM_CODEC));
+
     /** A stump's owned cells (a {@link com.cybersicilian.exile.rules.CraftGrid} bit set), kept on the item when broken. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Long>> CELLS =
             COMPONENTS.registerComponentType("craft_cells", b -> b.persistent(Codec.LONG).networkSynchronized(ByteBufCodecs.VAR_LONG));

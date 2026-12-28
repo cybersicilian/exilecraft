@@ -110,6 +110,8 @@ public final class HeartbloodAltarGameTest {
         try {
             player.setPos(pos.getX()+1.5,pos.getY()+.1,pos.getZ()+.5);
             player.getInventory().clearContent();
+            checkBinding(h,master,player);
+            player.getInventory().clearContent();
             var tab=ProgressTabs.INSTANCE.tabs().stream().filter(t->t.act()==1).findFirst().orElseThrow();
             var root=h.getLevel().getServer().getAdvancements().get(tab.root());
             root.value().criteria().keySet().forEach(k->player.getAdvancements().award(root,k));
@@ -182,6 +184,30 @@ public final class HeartbloodAltarGameTest {
             MockPlayers.leave(player);
             throw failure;
         }
+    }
+
+    private static void checkBinding(GameTestHelper h, com.cybersicilian.exile_core.multiblock.form.FormedMachine master,
+                                     ServerPlayer player) {
+        var slain=net.minecraft.world.entity.EntityType.ZOMBIE.create(h.getLevel());
+        var other=net.minecraft.world.entity.EntityType.SKELETON.create(h.getLevel());
+        var hand=net.minecraft.world.InteractionHand.MAIN_HAND;
+        var gear=new ItemStack(Items.SHEARS);
+        gear.setDamageValue(30);
+        player.setItemInHand(hand,gear);
+        var action=HeartbloodMessages.Action.SOUL_STITCH;
+        h.assertTrue(PlinthRites.ready(player,master,action)==HeartbloodMessages.State.SOUL,"blood alone holds no soul");
+        PlinthRites.remember(master,player,slain);
+        var binding=PlinthRites.Binding.start(master,player);
+        player.setItemInHand(hand,gear.copy());
+        h.assertTrue(binding.apply(master,player)==HeartbloodMessages.State.BROKEN,"identical substitute cannot bind");
+        player.setItemInHand(hand,gear);
+        h.assertTrue(binding.apply(master,player)==HeartbloodMessages.State.DONE,"bind the original stack");
+        h.assertTrue(PlinthRites.soul(master,player).isEmpty(),"no second use of a captured soul");
+        player.setItemInHand(hand,gear.copy());
+        PlinthRites.mend(player,other);
+        h.assertTrue(player.getMainHandItem().getDamageValue()==30,"wrong species does not mend");
+        PlinthRites.mend(player,slain);
+        h.assertTrue(player.getMainHandItem().getDamageValue()==18,"component travels with the item");
     }
 
     private static void lay(CraftingStumpBlockEntity altar, HeartbloodLayout.Focus focus) {

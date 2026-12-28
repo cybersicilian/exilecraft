@@ -89,6 +89,12 @@ record HeartbloodLayout(List<Focus> rites, List<Item> sacrifices, List<Layer> la
                 layers.add(new Layer(block(o, "field"), block(o, "corners")));
             }
             var rites = HeartbloodMessages.RITES.stream().map(action -> focus(def,action)).toList();
+            // Five entries fit each book leaf. A pack may rearrange them but cannot hide one below the page.
+            for (int tier=1; tier<=3; tier++) {
+                int count=0;
+                for (Focus rite : rites) if (rite.minimum()==tier) count++;
+                if (count!=5) throw new IllegalArgumentException("Expected five rites per tier");
+            }
             if (layers.size()!=2 || sacrifices.isEmpty() ||
                     rites.stream().map(r -> r.pattern.wells()).distinct().count() != rites.size())
                 throw new IllegalArgumentException("Invalid foundations, sacrifices or duplicate rite");

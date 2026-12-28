@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 17:39 MST, by codex-mcp-client: UUID blueprint libraries, whole buildings and M1 sharing (#3716). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 17:42 MST, by codex-mcp-client: Sacrificial Plinth #3712 · Illustrated grimoire, temporary allies, Soul Stitch and Sky rites. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -112,7 +112,7 @@ Additional current work is recorded in [the current state archive](docs/handoff/
 
 **2026-12-27 · [#3700](https://github.com/cybersicilian/exilecraft/issues/3700)** · Advancement recipes use a generated item index, pack grids in the wiki and live read-only examples in the Ledger. Eye of Air and Many Ribs include placement text. 26 Python tests passed. Focused wiki checks at 390 and 1280 px passed. Built in .5. Check Cumulonimbus before discovery and cycle the two First Spark outputs.
 
-**2026-12-27 · Sacrificial Plinth [#3712](https://github.com/cybersicilian/exilecraft/issues/3712)** · [Nine rites](docs/crafting-stations.md#heartblood-circle), storage chalices, portable blood, tier and offhand gates, animated Dusk panel. Post-.6 freeze, unbuilt. 12 tests and 1,600 simulated cases passed. #3714 index drift independent.
+**2026-12-27 · Sacrificial Plinth [#3712](https://github.com/cybersicilian/exilecraft/issues/3712)** · [15 rites](docs/crafting-stations.md#heartblood-circle) including temporary allies, soul-bound gear and sky changes. Illustrated grimoire and v4 protocol. Unbuilt after .6. Offline checks passed apart from existing index drift.
 
 **2026-12-27 · Brass Compass [#3713](https://github.com/cybersicilian/exilecraft/issues/3713)** · One at Shards and Steam or next login if missed. Use in open air for five metals or five surface biomes. Seven files type-checked against existing jars, ring data checked on three seeds, Acts 0–10 walked. Built in .5.
 
@@ -169,7 +169,7 @@ Further current-state details: [current state archive](docs/handoff/current-stat
 
 - Human, S, [#3715](https://github.com/cybersicilian/exilecraft/issues/3715) — On Nightly .6 verify owner, OP, denied guest and live key changes.
 
-- Human, S, [#3712](https://github.com/cybersicilian/exilecraft/issues/3712) — Test plinth transfers, tier loss and cancellation with two players.
+- Human, S, [#3712](https://github.com/cybersicilian/exilecraft/issues/3712) — Check the grimoire at game scale and verify two-player soul ownership, summons and weather.
 
 - Human, S, [#3713](https://github.com/cybersicilian/exilecraft/issues/3713) — On Nightly .6 follow Lead, Silver and Dissonance with two players and verify private arrows and one gift per player.
 
@@ -247,7 +247,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 - [#3715](https://github.com/cybersicilian/exilecraft/issues/3715) · Run ApiKeysTest and OpenAiWriterTest, then verify model probes, isolation, rotation and writing on integrated and dedicated hosts. See [host settings](docs/exile-ai.md#server-api-keys).
 
-- [#3712](https://github.com/cybersicilian/exilecraft/issues/3712) · Next paired Core/Frontier build with Iron’s, run HeartbloodAltarGameTest, check v3 panel, nine effects, sacrifices, storage on rejoin and boss recovery. Older nine-block bases need four pots and re-forming.
+- [#3712](https://github.com/cybersicilian/exilecraft/issues/3712) · Run HeartbloodAltarGameTest with Frontier and Iron’s. Test v4 on paired client/server, soul binding and rejoin, safe spawning and expiry, vanilla and Weather2 sky, cancellation, chalices and boss tray.
 
 - [#3713](https://github.com/cybersicilian/exilecraft/issues/3713) · Run CompassBearingGameTest and paired Survival checks, including full inventory, rejoin and Waymark.
 
@@ -345,6 +345,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - Older decisions: [docs/handoff/decisions-archive.md](docs/handoff/decisions-archive.md).
 ## Deltas
 
+- **2026-12-27 17:42 MST** · codex-mcp-client · `h-c558dd` — Sacrificial Plinth #3712 · Illustrated grimoire, temporary allies, Soul Stitch and Sky rites. **Next:** Paired v4 client/server GameTest, effects and rejoin.
 - **2026-12-27 17:04 MST** · codex-mcp-client · `h-65910b` — Sacrificial Plinth #3712 · Nine tiered rituals, offhand sacrifices, storage-only chalices, portable Blood Vessels and animated Dusk UI. Post-.6 freeze, unbuilt.
 - **2026-12-27 17:25 MST** · codex-mcp-client · `main` `bd60324`→`7792ea9` (1 commit) · `h-bcf6b0` — Act 10 hints 7792ea9645. All 30 tests passed. **Next:** Check Frontier in #3722. **Decided:** Fix both routes at their source.
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
@@ -356,7 +357,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-27 17:33 MST** · codex-mcp-client · `h-b41c41` — Refreshed Exilecraft MOTDs with 48 title lines, reload rotation, compact placement and two-line private and playtest greetings. **Next:** Include the pack config in the next regular release.
 - **2026-12-27 17:25 MST** · codex-mcp-client · `h-bcf6b0` — Act 10 hints 7792ea9645. **Next:** Check Frontier in #3722.
 - **2026-12-27 17:25 MST** · me · `h-676bf1` — Refreshed progression coverage and matrix reports for #3714 against an isolated current-source index; earlier commit 716553790 fixed ledger and matrix references. **Next:** Complete #3714 with a full current pack index including immersivelanterns-1.0.7.jar; the shared default index is stale.
-- **2026-12-27 17:04 MST** · codex-mcp-client · `h-65910b` — Sacrificial Plinth #3712 · Nine tiered rituals, offhand sacrifices, storage-only chalices, portable Blood Vessels and animated Dusk UI.
 - **2026-12-27 17:03 MST** · codex-mcp-client · `h-40cc58` — 3803e13498 · Dry-room rack curing, saunas and wider material weathering (#3723). **Next:** Run rack and sauna GameTests and survival checks in the next requested pack build (#3723). **Issues:** opened #3723.
 - **2026-12-27 17:02 MST** · me · `h-3b7c71` — Guard Draconic crystal ticks in Ponder worlds (#3717). **Next:** Build and run the full client: open from guide and crystal, play all beats, close and repeat; test a real linked pair.
 <!-- /composite:deltas -->

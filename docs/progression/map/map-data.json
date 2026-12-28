@@ -7463,7 +7463,7 @@
     {
      "to": "exile_frontier:bosses",
      "via": "place",
-     "what": "The Sacrificial Plinth binds boss calls and trophies. Three layers open nine rites. Blood Vessels move blood between chalices."
+     "what": "The Sacrificial Plinth binds boss calls and trophies. Three layers open fifteen rites including summons, weather and soul binding. Blood Vessels move blood between chalices."
     },
     {
      "to": "manifold:grid_interface",
@@ -17885,7 +17885,7 @@
     {
      "from": "exile_core:stations",
      "via": "place",
-     "what": "The Sacrificial Plinth binds boss calls and trophies. Three layers open nine rites. Blood Vessels move blood between chalices.",
+     "what": "The Sacrificial Plinth binds boss calls and trophies. Three layers open fifteen rites including summons, weather and soul binding. Blood Vessels move blood between chalices.",
      "known": true,
      "optional": false
     },

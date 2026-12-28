@@ -120,10 +120,10 @@ class HeartbloodAltar(unittest.TestCase):
             for suffix in ("", ".detail"):
                 self.assertIn("exile_core.heartblood." + name + suffix, lang)
 
-    def test_each_layer_adds_three_recognizable_rites_and_a_steeper_sacrifice(self):
+    def test_each_layer_adds_five_recognizable_rites_and_a_steeper_sacrifice(self):
         props = read(DATA / "exile/multiblocks/heartblood_circle.json")["properties"]
         rites = props["rites"]
-        self.assertEqual(Counter(r["tier"] for r in rites.values()), {1: 3, 2: 3, 3: 3})
+        self.assertEqual(Counter(r["tier"] for r in rites.values()), {1: 5, 2: 5, 3: 5})
         patterns = set()
         for name, r in rites.items():
             self.assertEqual(list(map(len, r["pattern"])), [3, 3])
@@ -139,6 +139,19 @@ class HeartbloodAltar(unittest.TestCase):
                 self.assertLessEqual(r["seconds"] + (tier-r["tier"])*r["extra_seconds"], 600)
         self.assertEqual(rites["heart_ward"]["offering"], "exile_core:congealed_blood")
         self.assertEqual(rites["heart_ward"]["school"], "blood")
+
+    def test_world_rites_and_book(self):
+        rites = read(DATA / "exile/multiblocks/heartblood_circle.json")["properties"]["rites"]
+        self.assertEqual([r["tier"] for r in rites.values()], [1]*5 + [2]*5 + [3]*5)
+        for key, tier in (("wolf_call",1),("sunbreak",1),("rain_song",2),("soul_stitch",2),
+                          ("iron_oath",3),("tempest",3)):
+            self.assertEqual(rites[key]["tier"],tier)
+        self.assertEqual(rites["soul_stitch"]["offering"], "minecraft:amethyst_shard")
+        for name, size in [("folio",(1536,1024)), ("illuminations",(1254,1254))]:
+            file = ASSETS / "textures/gui/plinth" / (name+".png")
+            import struct
+            self.assertEqual(struct.unpack(">II",file.read_bytes()[16:24]),size)
+            self.assertTrue(read(Path(str(file)+".mcmeta"))["texture"]["blur"])
 
     def test_storage_and_station_identity(self):
         lang = read(ASSETS / "lang/en_us.json")

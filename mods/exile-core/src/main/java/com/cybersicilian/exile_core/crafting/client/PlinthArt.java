@@ -3,97 +3,102 @@ package com.cybersicilian.exile_core.crafting.client;
 import com.cybersicilian.exile_core.crafting.HeartbloodMessages.Action;
 import com.cybersicilian.exile_core.ui.client.dusk.Dusk;
 import net.minecraft.client.gui.GuiGraphics;
+import com.mojang.blaze3d.systems.RenderSystem;
+import net.minecraft.resources.ResourceLocation;
 
 import static com.cybersicilian.exile_core.ui.client.dusk.DuskArt.*;
 
-/** Thin gilt inlay. All motion is cosmetic. Notches, cup levels and well marks stand on their own. */
+/** The two folio textures carry no labels or controls. Coordinates use the same units as the book. */
 final class PlinthArt {
-    static final int ROSE=0xFF9891;
+    static final int INK=0x362018, RED=0x781F20, FADED=0x745039, ROSE=0xFF9690;
+    private static final ResourceLocation BOOK=texture("folio"), ATLAS=texture("illuminations");
     private PlinthArt() {}
+    private static ResourceLocation texture(String n) {
+        return ResourceLocation.fromNamespaceAndPath("exile_core","textures/gui/plinth/"+n+".png");
+    }
+
+    static void book(GuiGraphics g,int x,int y) {
+        RenderSystem.enableBlend();
+        RenderSystem.defaultBlendFunc();
+        g.blit(BOOK,x,y,320,236,0,0,1536,1024,1536,1024);
+        RenderSystem.disableBlend();
+    }
+
+    static void emblem(GuiGraphics g,int x,int y,int size,Action action) {
+        int i=switch(action) {
+            case STORM_SIGHT -> 0;
+            case FEATHERFALL -> 1;
+            case WINDSTEP -> 2;
+            case WOLF_CALL -> 3;
+            case SUNBREAK -> 4;
+            case RIME_BIND -> 5;
+            case TIDE_LUNG -> 6;
+            case BLOOM -> 7;
+            case RAIN_SONG -> 8;
+            case SOUL_STITCH -> 9;
+            case CINDER_SKIN -> 10;
+            case NIGHT_VEIL -> 11;
+            case HEART_WARD -> 12;
+            case IRON_OATH -> 13;
+            case TEMPEST -> 14;
+            default -> 15;
+        };
+        int u=i%4*314, v=i/4*314;
+        RenderSystem.enableBlend();
+        RenderSystem.defaultBlendFunc();
+        g.blit(ATLAS,x-size/2,y-size/2,size,size,u+3,v+3,307,307,1254,1254);
+        RenderSystem.disableBlend();
+    }
 
     static int ink(Action a) {
-        return switch (a) {
-            case STORM_SIGHT, TIDE_LUNG -> Dusk.RARE;
-            case FEATHERFALL, RIME_BIND -> 0xAADEDB;
-            case WINDSTEP, BLOOM -> Dusk.UNCOMMON;
-            case CINDER_SKIN -> Dusk.LEGENDARY;
-            case NIGHT_VEIL -> Dusk.EPIC;
+        return switch(a) {
+            case WINDSTEP, BLOOM -> 0xB3DE93;
+            case SOUL_STITCH, TIDE_LUNG, RAIN_SONG -> 0x83EAD7;
+            case NIGHT_VEIL -> 0xDAAEFF;
+            case CINDER_SKIN, SUNBREAK, IRON_OATH -> 0xFFCB72;
             case HEART_WARD -> ROSE;
-            default -> Dusk.GILT;
+            default -> 0xB4DAFF;
         };
     }
 
-    // Nine different engraved seals survive monochrome rendering.
-    static void seal(GuiGraphics g,int x,int y,Action a,int ink) {
-        String glyph = switch (a) {
-            case STORM_SIGHT -> "001000011/000100110/001111100/010011010/100111001/010110010/001111100/011001000/110000100";
-            case FEATHERFALL -> "000011110/000110101/001101011/011010110/010101100/011011000/011100000/010000000/100000000";
-            case WINDSTEP -> "000001100/000000010/011111100/000000000/111111110/000000001/001110010/000001000/000110000";
-            case RIME_BIND -> "000010000/010111010/001010100/010111010/111101111/010111010/001010100/010111010/000010000";
-            case TIDE_LUNG -> "000010000/000010000/000101000/001000100/010010010/010100010/010011010/001000100/000111000";
-            case BLOOM -> "000010000/000101000/010101010/101010101/100010001/010010010/001111100/000010000/000111000";
-            case CINDER_SKIN -> "000010000/000011000/000101010/010100110/011010010/010101001/100101001/010000010/001111100";
-            case NIGHT_VEIL -> "000111000/001010010/010100111/100100010/100010000/100001101/010000010/001000100/000111000";
-            default -> "011000110/100101001/100010001/101010101/100111001/010010010/001000100/000101000/000010000";
-        };
-        for(int i=0;i<glyph.length();i++) if(glyph.charAt(i)=='1') dot(g,x+i%10-4,y+i/10-4,opaque(ink));
-    }
-
-    private static void dot(GuiGraphics g,int x,int y,int c) { g.fill(x,y,x+1,y+1,c); }
-    private static int dx(double a,int r) { return (int)Math.round(Math.sin(a)*r); }
-    private static int dy(double a,int r) { return -(int)Math.round(Math.cos(a)*r); }
-
-    static void dial(GuiGraphics g,int x,int y,int ink,float t,float progress,int mask) {
-        for (int i=-46;i<=46;i++) {
-            int w=(int)Math.sqrt(46*46-i*i);
-            g.fill(x-w,y+i,x+w+1,y+i+1,opaque(Dusk.SLOT));
+    static void stars(GuiGraphics g,int x,int y,Action a,float t,float progress) {
+        int tint=ink(a);
+        for(int i=0;i<14;i++) {
+            double phase=t*.015+i*2.4;
+            int r=31+i%5*4;
+            int dx=(int)(Math.cos(phase)*r),dy=(int)(Math.sin(phase)*r*.55);
+            if(Math.abs(dx)<24) continue;
+            diamond(g,x+dx,y+dy,i%5==0 ? 1 : 0,argb(tint,150+(int)(100*Math.sin(t*.09+i))));
         }
-        for (int i=0;i<360;i++) {
-            double a=i*Math.PI/180;
-            int c=i<progress*360 ? ink : Dusk.MARK;
-            dot(g,x+dx(a,47),y+dy(a,47),opaque(c));
-            if (i%30<19) dot(g,x+dx(a,41),y+dy(a,41),opaque(Dusk.SLOT_EDGE));
-            if (i%6==0) {
-                int r= i%30==0 ? 42 : 45;
-                for (;r<47;r++) dot(g,x+dx(a,r),y+dy(a,r),opaque(i%30==0 ? Dusk.GILT : c));
-            }
-        }
-        for (int i=0;i<4;i++) {
-            int sx=i%2==0 ? -1 : 1, sy=i<2 ? -1 : 1;
-            boolean full=(mask & 1<<i)!=0;
-            for(int k=0;k<=18;k++) {
-                int l=x+sx*(43+k), top=y+sy*(19+Math.min(6,k));
-                dot(g,l,top,opaque(full ? Dusk.HEALTH : Dusk.MARK));
-                if(full && k==18-(int)(t*.55+i*5)%19) diamond(g,l,top,1,opaque(ROSE));
-            }
-            double a=t*.019+i*Math.PI/2;
-            diamond(g,x+dx(a,44),y+dy(a,44),1,opaque(ink));
-            diamond(g,x+sx*39,y+sy*30,2,opaque(Dusk.GILT_DIM));
-        }
-        for(int sign : new int[]{-1,1}) {
-            diamond(g,x,y+sign*47,3,opaque(Dusk.GILT));
-            diamond(g,x,y+sign*47,1,opaque(Dusk.SLOT));
+        for(int i=0;i<120;i++) {
+            double rad=Math.PI*i/60;
+            if(progress==0 && i%3!=0) continue;
+            int px=x+(int)Math.round(29*Math.sin(rad)), py=y-(int)Math.round(29*Math.cos(rad));
+            diamond(g,px,py,0,i<progress*120 ? opaque(tint) : argb(Dusk.GILT,104));
         }
         if(progress>0) {
-            double a=progress*2*Math.PI;
-            diamond(g,x+dx(a,47),y+dy(a,47),2,opaque(Dusk.GILT_HI));
+            double rad=progress*2*Math.PI;
+            diamond(g,x+(int)Math.round(29*Math.sin(rad)),y-(int)Math.round(29*Math.cos(rad)),2,opaque(Dusk.GILT_HI));
         }
     }
 
-    static void chalice(GuiGraphics g,int x,int y,boolean full,float t) {
-        int gold=opaque(Dusk.GILT), dark=opaque(Dusk.GILT_DIM);
-        g.fill(x-1,y+1,x+2,y+8,dark);
-        g.fill(x-4,y+7,x+5,y+8,gold);
-        g.fill(x-5,y+8,x+6,y+9,dark);
-        diamond(g,x,y+4,1,opaque(Dusk.GILT_HI));
-        for(int i=0;i<8;i++) {
-            int w=7-i*i/9;
-            g.fill(x-w,y-6+i,x+w+1,y-5+i,dark);
-            g.fill(x-w+1,y-6+i,x+w,y-5+i,opaque(i==7 ? Dusk.GILT : Dusk.SLOT));
-            dot(g,x-w,y-6+i,gold);
-            if(full && i>=2 && i<7) g.fill(x-w+1,y-6+i,x+w,y-5+i,opaque(i==2 ? ROSE : Dusk.HEALTH));
+    static void cup(GuiGraphics g,int x,int y,boolean full,float t) {
+        int gold=opaque(Dusk.GILT);
+        g.fill(x,y,x+1,y+6,gold);
+        g.fill(x-3,y+5,x+4,y+6,gold);
+        for(int i=0;i<6;i++) {
+            int w=5-i*i/5;
+            g.fill(x-w,y-5+i,x+w+1,y-4+i,gold);
+            if(i>0 && w>0) g.fill(x-w+1,y-5+i,x+w,y-4+i,opaque(full ? i==1 ? ROSE : Dusk.HEALTH : Dusk.SLOT));
         }
-        g.fill(x-8,y-7,x+9,y-6,gold);
-        if(full) dot(g,x-4+(int)(t*.25)%9,y-4,opaque(Dusk.TEXT));
+        if(full) diamond(g,x-3+(int)(t/4)%7,y-4,0,opaque(Dusk.TEXT));
+    }
+
+    static void ribbon(GuiGraphics g,int x,int y,int w,int h,boolean lit) {
+        for(int i=0;i<h;i++) {
+            int cut=Math.max(0,4-Math.min(i,h-1-i));
+            int color=i==0 || i==h-1 ? Dusk.GILT : lit ? 0x9B2C2D : 0x681921;
+            g.fill(x+cut,y+i,x+w-cut,y+i+1,opaque(color));
+        }
     }
 }

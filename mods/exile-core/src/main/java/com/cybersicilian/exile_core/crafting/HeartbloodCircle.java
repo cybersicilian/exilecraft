@@ -49,7 +49,8 @@ public final class HeartbloodCircle implements FormedBehaviour {
     static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "heartblood_circle");
     public static final String KEY = "exile_core.heartblood.";
     private record Channel(FormedMasterBlockEntity master, CraftingStumpBlockEntity tray,
-                           HeartbloodLayout rules, Action action, Spell spell, int tier, long start, Draw draw) {}
+                           HeartbloodLayout rules, Action action, Spell spell, int tier, long start, Draw draw,
+                           PlinthRites.Binding binding) {}
 
     /** One outstanding draw per player. Limit returns to the real bar so a cancel cannot farm overflow. */
     private static final class Draw {
@@ -174,19 +175,28 @@ public final class HeartbloodCircle implements FormedBehaviour {
         collect(p,m,i);
     }
 
+    /** A temporary ally accepts combat orders only. No breeding, leashing or equipping pet gear. */
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public void preventPetGear(net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.EntityInteract event) {
+        if (PlinthRites.called(event.getTarget())) event.setCanceled(true);
+    }
+
     /** A real player's hostile kill on the dais fills at most one empty cup. No passive or player deaths. */
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public void sacrifice(LivingDeathEvent event) {
         if (event.getEntity() instanceof ServerPlayer dead) interrupt(dead);
         if (!(event.getEntity() instanceof Mob mob) || !(mob instanceof Enemy)
                 || !(event.getSource().getEntity() instanceof ServerPlayer sp) || sp instanceof FakePlayer
-                || sp.isSpectator() || mob.isAlliedTo(sp) || sp.level() != mob.level()) return;
+                || sp.isSpectator() || mob.isAlliedTo(sp) || sp.level() != mob.level() || !PlinthRites.eligible(mob)) return;
+        PlinthRites.mend(sp,mob);
         BlockPos feet = mob.blockPosition();
         for (int dy=0; dy<=1; dy++) for (int x=-1; x<=1; x++) for (int z=-1; z<=1; z++) {
             BlockPos at = feet.offset(x,-dy,z);
             if (!sp.level().hasChunkAt(at) || !(sp.level().getBlockEntity(at.below()) instanceof FormedMasterBlockEntity)) continue;
             var m = master(sp.level(),at);
             if (m == null || !reachable(sp,at)) continue;
+            if (channels.values().stream().noneMatch(c -> c.master == m && c.action == Action.SOUL_STITCH))
+                PlinthRites.remember(m,sp,mob);
             int i = RitualRules.firstCup(cups(m),false);
             if (i >= 0) collect(sp,m,i);
             return;
@@ -204,7 +214,10 @@ public final class HeartbloodCircle implements FormedBehaviour {
         if (match == Action.NONE) return State.PATTERN;
         if (!p.isCreative() && Acts.of(p) < spell.school().openAct()) return State.LOCKED;
         if (tier < spell.tier()) return State.TIER;
-        if (spell.radius() == 0 && p.hasEffect(effect(match))) return State.ACTIVE;
+        if (match.worldly()) {
+            var check=PlinthRites.ready(p,m,match);
+            if (check!=State.READY) return check;
+        } else if (spell.radius() == 0 && p.hasEffect(effect(match))) return State.ACTIVE;
         if (RitualRules.remaining(cups(m),spell.blood()) < 0) return State.EMPTY;
         if (spell.count() > 0 && (p.getOffhandItem().getCount() < spell.count() ||
                 !ItemStack.isSameItemSameComponents(p.getOffhandItem(),new ItemStack(spell.offering())))) return State.OFFERING;
@@ -241,13 +254,15 @@ public final class HeartbloodCircle implements FormedBehaviour {
         State state = own ? State.CHANNEL : mine != null || channels.values().stream().anyMatch(c -> c.master == m)
                 ? State.BUSY : ready(p,m,match,spell,tier,0);
         if (state == State.READY && match == request && tray instanceof CraftingStumpBlockEntity stump) {
-            channels.put(p.getUUID(), new Channel(m,stump,rules,match,spell,tier,now,new Draw(p)));
+            channels.put(p.getUUID(), new Channel(m,stump,rules,match,spell,tier,now,new Draw(p),
+                    match==Action.SOUL_STITCH ? PlinthRites.Binding.start(m,p) : null));
             state = State.CHANNEL;
             stump.sound(SoundEvents.AMETHYST_BLOCK_CHIME,1f,.65f);
         }
         int mana = p.isCreative() ? 1000 : (int)Spellcraft.body().mana(p);
         ToClient.send(p,new Panel(pos,open,rites,p.isCreative() ? 10 : Acts.of(p),result == null ? state : result,match,
-                tier,cups(m),mana,own ? (int)(now-mine.start) : 0,courses.pots(),courses.lower(),courses.bottom()));
+                tier,cups(m),mana,own ? (int)(now-mine.start) : 0,courses.pots(),courses.lower(),courses.bottom(),
+                PlinthRites.soul(m,p),com.cybersicilian.exile_core.world.weather.Sky.source(p.level()).local()));
     }
 
     static boolean channeling(ServerPlayer p) { return channels.containsKey(p.getUUID()); }
@@ -279,6 +294,7 @@ public final class HeartbloodCircle implements FormedBehaviour {
         boolean finish = age >= c.spell.ticks();
         boolean sound = c.tray.getLevel() == p.level() && reachable(p,pos) && c.rules == HeartbloodLayout.rules()
                 && master(p.level(),pos) == c.master && p.level().getBlockEntity(pos) == c.tray
+                && (c.binding==null || c.binding.unchanged(c.master,p))
                 && c.rules.identify(c.tray) == c.action && age >= 0 && age <= c.spell.ticks()+1;
         if (sound && (age%5 == 0 || finish)) {
             sound = c.rules.survey(p.level(),pos,true).tier() == c.tier
@@ -317,20 +333,24 @@ public final class HeartbloodCircle implements FormedBehaviour {
         BlockPos pos = c.tray.getBlockPos();
         int ticks = c.spell.seconds()*20;
         int count = 0;
-        var effect = effect(c.action);
+
         int amplifier = c.action == Action.HEART_WARD || c.action == Action.RIME_BIND ? 1 : 0;
         int before = cups(c.master);
         int after = RitualRules.remaining(before,c.spell.blood());
         if (after < 0) return State.BROKEN;
-        if (c.spell.radius() > 0) {
+        if (c.action.worldly()) {
+            State result=PlinthRites.release(p,c.master,c.spell,c.binding);
+            if (result!=State.DONE) return result;
+        } else if (c.spell.radius() > 0) {
+            var effect=effect(c.action);
             int r = c.spell.radius();
             Vec3 at = Vec3.atCenterOf(pos);
             for (Mob target : p.serverLevel().getEntitiesOfClass(Mob.class,new AABB(pos).inflate(r),
-                    m -> m instanceof Enemy && m.isAlive() && !m.isAlliedTo(p) && m.distanceToSqr(at) <= r*r)) {
+                    m -> m instanceof Enemy && !com.cybersicilian.exile_core.skills.Servants.isServant(m) && m.isAlive() && !m.isAlliedTo(p) && m.distanceToSqr(at) <= r*r)) {
                 if (!target.hasEffect(effect) && target.addEffect(new MobEffectInstance(effect,ticks,amplifier),p)) count++;
             }
             if (count == 0) return State.QUIET;
-        } else if (!p.addEffect(new MobEffectInstance(effect,ticks,amplifier),p)) return State.BROKEN;
+        } else if (!p.addEffect(new MobEffectInstance(effect(c.action),ticks,amplifier),p)) return State.BROKEN;
         if (c.spell.count()>0) p.getOffhandItem().consume(c.spell.count(),p);
         for (int i=0; i<4; i++) if (((before ^ after) & 1<<i)!=0) c.master.data().putBoolean("cup_"+i,false);
         c.master.data().putBoolean("awakened",after!=0);
