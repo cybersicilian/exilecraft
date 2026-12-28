@@ -32,6 +32,8 @@ public final class ChamberRacks {
     /** An empty chain at {@code offset}. */
     void add(BlockPos offset) { byOffset.put(offset.immutable(), new CuringRack(Curing.CHAMBER_HOOKS_PER_CHAIN)); }
 
+    CuringRack remove(BlockPos offset) { return byOffset.remove(offset); }
+
     public static ChamberRacks read(CompoundTag data, HolderLookup.Provider registries) {
         ChamberRacks out = new ChamberRacks();
         for (Tag t : data.getList(RACKS, Tag.TAG_COMPOUND)) {

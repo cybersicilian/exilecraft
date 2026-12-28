@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.teleporter;
 
+import com.cybersicilian.exile_core.multiblock.form.Bays;
 import com.cybersicilian.exile.rules.multiblock.MultiblockPattern;
 import com.cybersicilian.exile.rules.units.LaserPower;
 import com.cybersicilian.exile_core.ExileCore;
@@ -32,7 +33,9 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.vehicle.AbstractMinecart;
+import net.minecraft.world.entity.vehicle.Boat;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.LivingEntity;
@@ -105,7 +108,7 @@ public final class TeleporterPad implements FormedBehaviour, MachinePanelSource 
     }
 
     /** What a use of the pad did; anything but {@link #SENT} sent nobody. */
-    enum Step { SENT, HELD, NO_BODIES, NO_KEY, NO_PARTNER, CROSSED, NO_BEAM, FAR_DARK }
+    enum Step { SENT, HELD, NO_BODIES, NO_KEY, NO_PARTNER, CROSSED, NO_BEAM, FAR_DARK, NO_ROOM }
 
     record Send(int sent, Step step) {}
 
@@ -139,7 +142,7 @@ public final class TeleporterPad implements FormedBehaviour, MachinePanelSource 
     static Send send(FormedMachine m, ServerLevel level) {
         if (!MachineSettings.running(m)) return new Send(0, Step.HELD);
         AABB from = padBox(m);
-        List<LivingEntity> bodies = bodies(level, from);
+        var bodies = cargo(level, from, Bays.count(m) > 0);
         if (bodies.isEmpty()) return new Send(0, Step.NO_BODIES);
         Link link = link(m, level, true);
         switch (link.pairing()) {
@@ -152,20 +155,21 @@ public final class TeleporterPad implements FormedBehaviour, MachinePanelSource 
         if (far == null) return new Send(0, Step.NO_PARTNER);
         if (!(m instanceof BlockEntity be)) return new Send(0, Step.NO_BEAM);
         int n = bodies.size();
-        long cost = n * sendFe(m, distance(m.controllerPos(), far.controllerPos()));
-        long caught = n * catchFe(far);
+        long mass = mass(bodies);
+        long cost = mass * sendFe(m, distance(m.controllerPos(), far.controllerPos()));
+        long caught = mass * catchFe(far);
         if (!BeamCharge.covers(be, cost)) return new Send(0, Step.NO_BEAM);
         if (!BeamCharge.covers(far, caught)) return new Send(0, Step.FAR_DARK);
+        AABB to = padBox(far);
+        var landings = destinations(level, m, far, bodies, to);
+        if (landings.size() != n) return new Send(0, Step.NO_ROOM);
         BeamCharge.drain(be, cost);
         BeamCharge.drain(far, caught);
-        AABB to = padBox(far);
-        Vec3 c0 = from.getCenter(), c1 = to.getCenter();
-        double rx = Math.max(0, to.getXsize() / 2 - 0.3), rz = Math.max(0, to.getZsize() / 2 - 0.3);
-        for (LivingEntity body : bodies) {
-            double x = c1.x + Mth.clamp(body.getX() - c0.x, -rx, rx);
-            double z = c1.z + Mth.clamp(body.getZ() - c0.z, -rz, rz);
+        for (int i = 0; i < n; i++) {
+            Entity body = bodies.get(i);
+            var target = landings.get(i);
             body.stopRiding();
-            body.teleportTo(level, x, to.minY, z, Set.<RelativeMovement>of(), body.getYRot(), body.getXRot());
+            body.teleportTo(level, target.x, target.y, target.z, Set.<RelativeMovement>of(), body.getYRot(), body.getXRot());
             body.resetFallDistance();
         }
         flash(level, from);
@@ -174,6 +178,52 @@ public final class TeleporterPad implements FormedBehaviour, MachinePanelSource 
         m.changed();
         far.changed();
         return new Send(n, Step.SENT);
+    }
+
+    static List<Entity> cargo(ServerLevel level, AABB box, boolean vehicles) {
+        List<Entity> result = new ArrayList<>(bodies(level, box));
+        if (vehicles) result.addAll(level.getEntities((Entity) null, box, e ->
+                (e instanceof Boat || e instanceof AbstractMinecart) && e.isAlive() && !e.isVehicle()
+                        && !e.isPassenger() && !e.getType().is(Tags.EntityTypes.BOSSES)));
+        return result;
+    }
+
+    /** One unit for a player or pig. Large livestock pay by occupied volume, vehicles at least two. */
+    static long mass(List<Entity> cargo) {
+        long units = 0;
+        for (var e : cargo) {
+            double volume = e.getBbWidth() * e.getBbWidth() * e.getBbHeight();
+            units += Math.max(e instanceof LivingEntity ? 1 : 2, (int) Math.ceil(volume));
+        }
+        return Math.max(1L, units);
+    }
+
+    /** Preserve every traveller's local offset when the receiving pad is rotated. Never squeeze a group. */
+    static List<Vec3> destinations(ServerLevel level, FormedMachine from, FormedMachine to,
+                                   List<Entity> cargo, AABB deck) {
+        List<Vec3> out = new ArrayList<>();
+        Vec3 start = Vec3.atBottomCenterOf(Bays.at(from, 0, -2, 2));
+        Vec3 end = Vec3.atBottomCenterOf(Bays.at(to, 0, -2, 2));
+        int turns = Math.floorMod(to.rotation() - from.rotation(), 4);
+        for (Entity e : cargo) {
+            if (!(e instanceof LivingEntity) && Bays.count(to) == 0) return List.of();
+            double dx = e.getX() - start.x, dz = e.getZ() - start.z;
+            for (int i = 0; i < turns; i++) {
+                double x = dx;
+                dx = -dz;
+                dz = x;
+            }
+            Vec3 p = end.add(dx, 0, dz);
+            var box = e.getBoundingBox().move(p.subtract(e.position())).deflate(1.e-5);
+            if (box.minX < deck.minX || box.maxX > deck.maxX || box.minZ < deck.minZ || box.maxZ > deck.maxZ
+                    || !level.hasChunksAt(BlockPos.containing(box.minX, box.minY, box.minZ),
+                            BlockPos.containing(box.maxX, box.maxY, box.maxZ))
+                    || !level.getWorldBorder().isWithinBounds(box) || !level.noCollision(e, box)
+                    || !level.getEntities(e, box, b -> b.isAlive() && !b.isSpectator()
+                            && (b instanceof LivingEntity || b instanceof Boat || b instanceof AbstractMinecart)).isEmpty()) return List.of();
+            out.add(p);
+        }
+        return out;
     }
 
     /** The living bodies standing on the pad; bosses and spectators stay. */
@@ -235,7 +285,10 @@ public final class TeleporterPad implements FormedBehaviour, MachinePanelSource 
             x0 = Math.min(x0, c.dx()); y0 = Math.min(y0, c.dy()); z0 = Math.min(z0, c.dz());
             x1 = Math.max(x1, c.dx()); y1 = Math.max(y1, c.dy()); z1 = Math.max(z1, c.dz());
         }
-        return new AABB(o.getX() + x0, o.getY() + y0, o.getZ() + z0, o.getX() + x1 + 1, o.getY() + y1 + 1, o.getZ() + z1 + 1);
+        AABB base = new AABB(o.getX() + x0, o.getY() + y0, o.getZ() + z0, o.getX() + x1 + 1, o.getY() + y1 + 1, o.getZ() + z1 + 1);
+        int decks = Bays.count(m);
+        if (decks == 0) return base;
+        return base.minmax(AABB.encapsulatingFullBlocks(Bays.at(m, 3, -2, 1), Bays.at(m, 2 + 3 * decks, -1, 3)));
     }
 
     private static void flash(ServerLevel level, AABB box) {
@@ -248,6 +301,7 @@ public final class TeleporterPad implements FormedBehaviour, MachinePanelSource 
         switch (step) {
             case NO_KEY, NO_PARTNER, CROSSED -> Cue.no(sp, cell(m, SOCKET).orElse(at), Why.CHOOSE);
             case NO_BEAM -> Cue.no(sp, m.controllerPos(), Why.EMPTY);
+            case NO_ROOM -> Cue.no(sp, at, Why.FULL);
             case FAR_DARK -> Cue.no(sp, at, Why.EMPTY);
             case HELD -> Cue.no(sp, at, Why.TIME);
             default -> Cue.no(sp, at, Why.EMPTY);   // nobody on the pad

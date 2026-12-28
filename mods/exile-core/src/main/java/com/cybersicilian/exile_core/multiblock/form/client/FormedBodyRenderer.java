@@ -134,7 +134,8 @@ public final class FormedBodyRenderer {
             case Z -> Axis.ZP.rotationDegrees(angle);
         });
         if (s.scale() > 0) {   // a model authored about its own centre, set on the pivot and scaled
-            pose.scale(s.scale(), s.scale(), s.scale());
+            float scale = s.scale() * Mth.clamp(be.data().getFloat("signature_scale"), 1f, 2f);
+            pose.scale(scale, scale, scale);
             pose.translate(-0.5f, -0.5f, -0.5f);
         } else pose.translate(-s.px() / 16f, -s.py() / 16f, -s.pz() / 16f);
         blocks.getModelRenderer().renderModel(pose.last(), buffers.getBuffer(Sheets.cutoutBlockSheet()), null, model,

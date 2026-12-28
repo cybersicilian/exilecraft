@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.power.fusion;
 
+import com.cybersicilian.exile_core.multiblock.form.Bays;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.compat.ae2.BeamCharge;
 import com.cybersicilian.exile_core.cue.Why;
@@ -95,6 +96,37 @@ public final class FusionGameTest {
             FusionReactor.burn(m, FusionReactor.burnTicks(), fuel);
             FusionReactor.burn(m, 1, fuel);
             h.assertTrue(tritium[0] == 0 && !FusionReactor.lit(m), "with the tritium gone the plasma goes out");
+            // Add a complete torus. An ignition paid at the old rate cannot light it.
+            String[] rows = {"MGFGM", "W   W", "W   W", "W   W", "FSFSF"};
+            try {
+                for (int z = 0; z < rows.length; z++) for (int x = 0; x < 5; x++) {
+                    String id = switch (rows[z].charAt(x)) {
+                        case 'M' -> "oritech:accelerator_motor";
+                        case 'G' -> "oritech:accelerator_ring";
+                        case 'F' -> "oritech:reactor_wall";
+                        case 'W' -> "exile_core:resonance_coil";
+                        case 'S' -> "exile_core:lead_glass";
+                        default -> "minecraft:air";
+                    };
+                    var block = BuiltInRegistries.BLOCK.get(net.minecraft.resources.ResourceLocation.parse(id));
+                    level.setBlockAndUpdate(Bays.at(m, x - 2, 1, z - 4), block.defaultBlockState());
+                }
+                tritium[0] = 3;
+                long unit = FusionReactor.igniteFe();
+                BeamCharge.fill(m, unit, 2 * unit);
+                h.assertFalse(FusionReactor.ignite(m, fuel), "two rings need double ignition");
+                BeamCharge.fill(m, unit, 2 * unit);
+                h.assertTrue(FusionReactor.ignite(m, fuel), "full charge lights both rings");
+                m.data().putLong(FusionReactor.ENERGY, 0);
+                h.assertTrue(FusionReactor.burn(m, 10, fuel) == 20L * FusionReactor.fePerTick()
+                        && tritium[0] == 1, "two rings pay two fuel for twice the power");
+                level.removeBlock(Bays.at(m, 0, 1, 0), false);
+                h.assertTrue(FusionReactor.burn(m, 10, fuel) == 0 && !FusionReactor.lit(m)
+                        && tritium[0] == 1, "broken ring extinguishes without further fuel use");
+            } finally {
+                for (int z = -4; z <= 0; z++) for (int x = -2; x <= 2; x++)
+                    level.removeBlock(Bays.at(m, x, 1, z), false);
+            }
             level.destroyBlock(controller.west(), false);
             h.assertFalse(level.getBlockState(controller).is(FormRegistry.MASTER.get()), "breaking the frame unforms the reactor");
             h.succeed();

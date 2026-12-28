@@ -1,0 +1,33 @@
+{
+  "bay": {
+    "effect": "Additional lined shafts collect groundwater at the local seep rate, up to the local recharge limit. Rain still falls on one roof.",
+    "start": [
+      -1,
+      -2,
+      -1
+    ],
+    "step": [
+      0,
+      -2,
+      0
+    ],
+    "limit": 3,
+    "keys": {
+      "S": "minecraft:stone_bricks",
+      "P": "create:fluid_pipe"
+    },
+    "layers": [
+      [
+        "SSS",
+        "SPS",
+        "SSS"
+      ],
+      [
+        "SSS",
+        "SPS",
+        "SSS"
+      ]
+    ],
+    "name": "Shaft"
+  }
+}

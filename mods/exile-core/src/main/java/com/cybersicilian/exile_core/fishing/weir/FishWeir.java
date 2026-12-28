@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.fishing.weir;
 
+import com.cybersicilian.exile_core.multiblock.form.Bays;
 import com.cybersicilian.exile_core.multiblock.form.Fittings;
 import com.cybersicilian.exile.rules.FishingRules;
 import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeStats;
@@ -163,10 +164,18 @@ public final class FishWeir implements FormedBehaviour, MachinePanelSource {
         WeirBasket basket = WeirBasket.read(m.data(), level.registryAccess());
         int caught = 0;
         int rolls = 1 + (level.random.nextDouble() < yield ? 1 : 0);
+        int wings = Bays.count(m);
+        for (int i = 0; i < wings; i++) {
+            BlockPos channel = Bays.at(m, 3 + 4 * i, 0, -2);
+            var plan = RunningWater.at(level, channel);
+            if (plan == RunningWater.Answer.RUNNING
+                    || plan == RunningWater.Answer.UNKNOWN && level.getBiome(channel).is(BiomeTags.IS_RIVER)
+                    || !level.getFluidState(channel).isSource()) rolls++;
+        }
         for (int i = 0; i < rolls && !basket.full(); i++) {
             if (TrapWater.stock(level, water.get()) <= 0) break;
             for (ItemStack fish : riverFish(rolled(roll, level, water.get()))) {
-                if (!TrapWater.take(level, water.get())) break;
+                if (basket.full() || !TrapWater.take(level, water.get())) break;
                 caught += basket.add(fish);
             }
         }

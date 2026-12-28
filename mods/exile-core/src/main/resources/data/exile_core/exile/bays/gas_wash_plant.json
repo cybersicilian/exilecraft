@@ -1,0 +1,24 @@
+{
+  "bridge": {
+    "effect": "Join aligned plants with a header behind the top row and a two-block gap. Share matching gas across drums. Each drum needs local power and its own acid fitting for acid.",
+    "start": [
+      0,
+      1,
+      -1
+    ],
+    "step": [
+      5,
+      0,
+      0
+    ],
+    "limit": 3,
+    "keys": {
+      "P": "create:fluid_pipe"
+    },
+    "layers": [
+      [
+        "PPPPPP"
+      ]
+    ]
+  }
+}

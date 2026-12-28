@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.power.fusion;
 
+import com.cybersicilian.exile_core.multiblock.form.Bays;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Tell;
@@ -170,7 +171,14 @@ public final class DaylightBreeder implements FormedBehaviour {
         long now = level.getGameTime();
         if (Math.floorMod(now + m.controllerPos().asLong(), CHECK_TICKS) != 0 || now < m.data().getLong(NEXT)) return;
         m.data().putLong(NEXT, now + MachinePanels.upgrades(m).stats().ticks(breedTicks()));
-        if (MachineSettings.running(m) && shaded(m).isEmpty()) breed(m);
+        if (!MachineSettings.running(m) || LocalSky.nightAt(level, m.controllerPos())) return;
+        if (shaded(m).isEmpty() && !breed(m)) return;
+        int rows = Bays.count(m);
+        for (int row = 1; row <= rows; row++) {
+            boolean clear = true;
+            for (int x = -1; x <= 1; x++) clear &= level.canSeeSky(Bays.at(m, x, 2, row));
+            if (clear && !breed(m)) break;
+        }
     }
 
     /** One breeding: one lithium off the blanket becomes one tritium, when there is lithium and room. True if it bred. */

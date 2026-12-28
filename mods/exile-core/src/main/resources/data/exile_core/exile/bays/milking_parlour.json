@@ -1,0 +1,44 @@
+{
+  "bay": {
+    "effect": "Adds a pen for four more adults per round with its own troughs and creep gate. All pens use the original rack.",
+    "start": [
+      7,
+      -1,
+      -3
+    ],
+    "step": [
+      7,
+      0,
+      0
+    ],
+    "limit": 3,
+    "keys": {
+      "P": "minecraft:spruce_planks",
+      "T": "animal_feeding_trough:feeding_trough",
+      "F": "minecraft:spruce_fence",
+      "G": "minecraft:spruce_fence_gate",
+      "A": "minecraft:air"
+    },
+    "layers": [
+      [
+        "PPPPPPP",
+        "PPPPPPP",
+        "PPPPPPP",
+        "PPPPPPP"
+      ],
+      [
+        "PPTTTPP",
+        "FAAAAAF",
+        "FAAAAAF",
+        "FFFGFFF"
+      ],
+      [
+        "PPPPPPP",
+        " AAAAA ",
+        " AAAAA ",
+        "       "
+      ]
+    ],
+    "name": "Stall row"
+  }
+}

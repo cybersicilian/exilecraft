@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.power.wind;
 
+import com.cybersicilian.exile_core.multiblock.form.Bays;
 import com.cybersicilian.exile_core.multiblock.form.Fittings;
 import com.cybersicilian.exile.rules.multiblock.form.FormLayout;
 import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeStats;
@@ -105,12 +106,17 @@ public final class WindMill implements FormedBehaviour, MachinePanelSource {
     /** The first block standing in the sails' disc in front of the windshaft, or null when it is clear. */
     @Nullable
     static BlockPos sweepBlocked(Level level, BlockPos shaft, Direction front) {
+        return sweepBlocked(level, shaft, front, SWEEP);
+    }
+
+    private static BlockPos sweepBlocked(Level level, BlockPos shaft, Direction front, double radius) {
         BlockPos hub = shaft.relative(front);
         Direction side = front.getClockWise();
-        int r = (int) Math.ceil(SWEEP);
+        int r = (int) Math.ceil(radius);
         for (int a = -r; a <= r; a++) for (int b = -r; b <= r; b++) {
-            if (a * a + b * b > SWEEP * SWEEP) continue;
+            if (a * a + b * b > radius * radius) continue;
             BlockPos p = hub.relative(side, a).above(b);
+            if (!level.isLoaded(p)) return p;
             BlockState s = level.getBlockState(p);
             if (!s.isAir() && !s.canBeReplaced()) return p;
         }
@@ -130,11 +136,13 @@ public final class WindMill implements FormedBehaviour, MachinePanelSource {
         if (brake != null && level.getBlockState(brake.at()).getOptionalValue(BlockStateProperties.POWERED).orElse(false))
             return new Reading(0, wind, Halt.BRAKE, brake.at());
         if (wind <= 0) return new Reading(0, 0, Halt.SKY, shaft);
-        BlockPos blocked = sweepBlocked(level, shaft, front);
+        int frames = Bays.count(m);
+        BlockPos blocked = sweepBlocked(level, shaft, front, SWEEP + frames);
         if (blocked != null) return new Reading(0, wind, Halt.SWEEP, blocked);
         int cloth = MachineSettings.get(m, CLOTH);
         if (cloth == FURLED) return new Reading(0, wind, Halt.FURLED, null);
         float faster = (float) (1 / upgrades(m).workTime());   // speed upgrades: 1 bare, 2 at +100% speed
+        faster *= (1 + frames * .25f) * (1 + Bays.count(m, "tower") * .1f);
         float rpm = Math.min(TOP_RPM * faster, (cloth == FULL ? FULL_RPM : REEFED_RPM) * wind * faster);
         return new Reading(rpm, wind, null, null);
     }
@@ -156,7 +164,9 @@ public final class WindMill implements FormedBehaviour, MachinePanelSource {
         Reading r = read(m);
         shaft(m).ifPresent(p -> WindShafts.set(level, p, r.rpm()));
         float was = m.data().getFloat(RPM);
-        if (was == r.rpm()) return;
+        float scale = (float) ((SWEEP + Bays.count(m)) / SWEEP);
+        if (was == r.rpm() && scale == m.data().getFloat("signature_scale")) return;
+        m.data().putFloat("signature_scale", scale);
         m.data().putFloat(RPM, r.rpm());
         m.data().putInt(PERIOD, r.rpm() > 0 ? Math.round(1200f / r.rpm()) : 0);   // ticks a turn of the sails
         if (was == 0 && r.rpm() > 0) MachineRecord.add(m, 1);

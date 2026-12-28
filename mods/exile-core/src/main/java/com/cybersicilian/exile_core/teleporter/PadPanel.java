@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.teleporter;
 
+import com.cybersicilian.exile_core.multiblock.form.Bays;
 import com.cybersicilian.exile_core.compat.ae2.BeamCharge;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
@@ -69,11 +70,18 @@ final class PadPanel {
         }
         BlockPos far = link.partner();
         if (far == null) return MachinePanel.State.of(MachinePanel.Kind.BLOCKED, why("no_partner")).pointing(socket, TeleporterPad.key(m));
-        if (TeleporterPad.charge(m) < TeleporterPad.sendFe(m, TeleporterPad.distance(m.controllerPos(), far)))
+        var cargo = m.level() instanceof ServerLevel server
+                ? TeleporterPad.cargo(server, TeleporterPad.padBox(m), Bays.count(m) > 0)
+                : List.<net.minecraft.world.entity.Entity>of();
+        long mass = TeleporterPad.mass(cargo);
+        if (TeleporterPad.charge(m) < mass * TeleporterPad.sendFe(m, TeleporterPad.distance(m.controllerPos(), far)))
             return MachinePanel.State.of(MachinePanel.Kind.STARVED, why("no_beam")).pointing(m.controllerPos(), laserGhost());
         Optional<FormedMasterBlockEntity> loaded = m.level() instanceof ServerLevel level ? TeleporterPad.pad(level, far, false) : Optional.empty();
-        if (loaded.isPresent() && BeamCharge.get(loaded.get()) < TeleporterPad.catchFe(loaded.get()))
+        if (loaded.isPresent() && BeamCharge.get(loaded.get()) < mass * TeleporterPad.catchFe(loaded.get()))
             return MachinePanel.State.of(MachinePanel.Kind.STARVED, why("far_dark"));
+        if (loaded.isPresent() && m.level() instanceof ServerLevel server
+                && TeleporterPad.destinations(server, m, loaded.get(), cargo, TeleporterPad.padBox(loaded.get())).size() != cargo.size())
+            return MachinePanel.State.of(MachinePanel.Kind.BLOCKED, why("no_room"));
         return MachinePanel.State.of(MachinePanel.Kind.IDLE, why("ready"));
     }
 

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.food.larder;
 
+import com.cybersicilian.exile_core.multiblock.form.Bays;
 import com.cybersicilian.exile_core.multiblock.service.ServiceWork;
 import com.cybersicilian.exile.rules.RoomClimate;
 import com.cybersicilian.exile.rules.Spoilage;
@@ -113,17 +114,59 @@ public final class CuringChamber implements FormedBehaviour, MachinePanelSource 
         Level level = m.level();
         if (!(level instanceof ServerLevel server) || (level.getGameTime() + m.controllerPos().asLong()) % CHECK_TICKS != 0) return;
         long today = FoodStacks.today(server);
-        if (m.data().getLong(ChamberRacks.DAY) < today) advance(m, today, room(m, server));
+        if (reconcile(m) && m.data().getLong(ChamberRacks.DAY) < today) advance(m, today, room(m, server));
     }
 
     /** Brings every chain up to {@code today} in the room {@code roomNow} gives (asked at most once). */
+    /** A loft shares the base footprint. Never interpret a partial chunk load as demolition. */
+    static boolean reconcile(FormedMachine m) {
+        Level level = m.level();
+        for (int x : new int[]{-2, 2}) for (int z : new int[]{-2, 2})
+            if (!level.isLoaded(m.controllerPos().offset(x, 0, z))) return false;
+        int lofts = Bays.count(m);
+        ChamberRacks racks = ChamberRacks.read(m.data(), level.registryAccess());
+        boolean changed = false;
+        for (BlockPos offset : List.copyOf(racks.all().keySet())) {
+            if (offset.getY() <= 3 * lofts - 1) continue;
+            CuringRack lost = racks.remove(offset);
+            BlockPos at = m.controllerPos().below(3);
+            for (ItemStack stack : lost.release(level))
+                Containers.dropItemStack(level, at.getX() + .5, at.getY(), at.getZ() + .5, stack);
+            changed = true;
+        }
+        for (int i = 1; i <= lofts; i++) for (var cell : m.layout().cellsOf(HOOKS)) {
+            var offset = new BlockPos(cell.dx(), cell.dy() + 3 * i, cell.dz());
+            if (racks.at(offset) == null) {
+                racks.add(offset);
+                changed = true;
+            }
+        }
+        if (changed) {
+            racks.write(m.data(), level.registryAccess());
+            m.changed();
+        }
+        return true;
+    }
+
+    static Supplier<Spoilage.Storage> climate(FormedMachine m, BlockPos offset, Supplier<Spoilage.Storage> base) {
+        if (offset.getY() < 0) return base;
+        BlockPos under = m.controllerPos().above(offset.getY() - 1);
+        return () -> RoomClimates.at(m.level(), under, RoomClimate.AVERAGE_SUN).storage();
+    }
+
     static void advance(FormedMachine m, long today, Supplier<Spoilage.Storage> roomNow) {
         Spoilage.Storage[] room = new Spoilage.Storage[1];
         Supplier<Spoilage.Storage> once = () -> room[0] != null ? room[0] : (room[0] = roomNow.get());
         ChamberRacks racks = ChamberRacks.read(m.data(), m.level().registryAccess());
         boolean moved = false;
         double speed = ServiceWork.rate(m);
-        for (CuringRack rack : racks.all().values()) moved |= rack.advance(today, once, speed);
+        var floors = new java.util.HashMap<Integer, Supplier<Spoilage.Storage>>();
+        for (var entry : racks.all().entrySet()) {
+            var offset = entry.getKey();
+            var storage = floors.computeIfAbsent(offset.getY(), y ->
+                    com.google.common.base.Suppliers.memoize(climate(m, offset, once)::get));
+            moved |= entry.getValue().advance(today, storage, speed);
+        }
         m.data().putLong(ChamberRacks.DAY, today);
         if (moved) racks.write(m.data(), m.level().registryAccess());
         m.changed();
@@ -139,14 +182,15 @@ public final class CuringChamber implements FormedBehaviour, MachinePanelSource 
 
     @Override
     public void unforming(FormedMachine m) {
+        boolean reconcileLoaded = reconcile(m);
         Level level = m.level();
         ChamberRacks racks = ChamberRacks.read(m.data(), level.registryAccess());
         Supplier<Spoilage.Storage> room = room(m, level);
         long today = FoodStacks.today(level);
         double speed = ServiceWork.rate(m);
         racks.all().forEach((offset, rack) -> {
-            rack.advance(today, room, speed);
-            BlockPos at = m.controllerPos().offset(offset);
+            if (offset.getY() < 0 || reconcileLoaded) rack.advance(today, climate(m, offset, room), speed);
+            BlockPos at = offset.getY() < 0 ? m.controllerPos().offset(offset) : m.controllerPos().below(3);
             List<ItemStack> cuts = rack.release(level);
             for (ItemStack cut : cuts) Containers.dropItemStack(level, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, cut);
         });

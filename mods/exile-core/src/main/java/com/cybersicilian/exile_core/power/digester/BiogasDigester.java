@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.power.digester;
 
+import com.cybersicilian.exile_core.multiblock.form.Bays;
 import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeStats;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.cue.Cue;
@@ -110,10 +111,15 @@ public final class BiogasDigester implements FormedBehaviour, MachinePanelSource
         long now = level.getGameTime();
         if (Math.floorMod(now + m.controllerPos().asLong(), CHECK_TICKS) != 0 || now < m.data().getLong(NEXT)) return;
         UpgradeStats ups = MachinePanels.upgrades(m).stats();
+        int vessels = Bays.count(m);
+        int warm = m.data().getInt("warm_vessels");
         int period = Math.round(ups.ticks(CYCLE_TICKS) / (float) warmth(level, m.controllerPos()));
         m.data().putLong(NEXT, now + period);
         m.data().putInt(PERIOD, period);
-        if (MachineSettings.running(m)) cycle(m, level, ups.jobs());
+        if (MachineSettings.running(m)) {
+            if (warm >= vessels) cycle(m, level, ups.jobs() * (1 + vessels));
+            m.data().putInt("warm_vessels", Math.min(vessels, warm + 1));
+        } else if (warm > vessels) m.data().putInt("warm_vessels", vessels);
         m.changed();
     }
 
@@ -145,6 +151,7 @@ public final class BiogasDigester implements FormedBehaviour, MachinePanelSource
         IItemHandler hatch = items(m, level, HATCH);
         if (hatch == null) return;
         float cap = loadCap(m), load = load(m);
+        if (load >= cap) return;  // digest surplus after a vessel is removed
         for (int slot = 0; slot < hatch.getSlots() && load < cap; slot++) {
             ItemStack in = hatch.getStackInSlot(slot);
             float v = DigesterFeed.value(in);
@@ -198,7 +205,7 @@ public final class BiogasDigester implements FormedBehaviour, MachinePanelSource
     }
 
     /** What the tank holds: {@link #LOAD} units times the capacity upgrades. */
-    static int loadCap(FormedMachine m) { return MachinePanels.upgrades(m).stats().scaled(LOAD); }
+    static int loadCap(FormedMachine m) { return MachinePanels.upgrades(m).stats().scaled(LOAD * (1 + Bays.count(m))); }
 
     static Optional<BlockPos> cell(FormedMachine m, String part) {
         return m.layout().cellsOf(part).stream().findFirst().map(m::worldPos);

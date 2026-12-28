@@ -67,14 +67,14 @@ final class BorePanel {
         IItemHandler h = DeepBore.items(m, m.level());
         if (h == null || spoil(m).used() >= spoil(m).slots())
             return MachinePanel.State.of(MachinePanel.Kind.BLOCKED, why("spoil_full")).pointing(at(m, DeepBore.SPOIL), ItemStack.EMPTY);
-        if (DeepBore.lens(m).isEmpty())
+        if (DeepBore.calibration(m).isEmpty())
             return MachinePanel.State.of(MachinePanel.Kind.WORKING, why("no_lens")).pointing(at(m, DeepBore.LENS), ItemStack.EMPTY);
         return MachinePanel.State.of(MachinePanel.Kind.WORKING, why("boring"));
     }
 
     static MachinePanel.Flow flow(FormedMachine m) {
         Spoil s = spoil(m);
-        ItemStack lens = DeepBore.lens(m);
+        ItemStack lens = DeepBore.calibration(m);
         MachinePanel.Buffer in = new MachinePanel.Buffer(lens, chargeShare(m), Cue.Gauge.FUEL.tint, false,
                 lens.isEmpty() ? Component.translatable(KEY + "flow.no_lens") : Component.translatable(KEY + "flow.lens", lens.getHoverName()));
         MachinePanel.Buffer out = new MachinePanel.Buffer(s.most(), s.share(), Cue.Gauge.FILL.tint, false,

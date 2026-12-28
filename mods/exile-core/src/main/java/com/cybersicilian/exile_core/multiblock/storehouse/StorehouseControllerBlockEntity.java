@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.multiblock.storehouse;
 
+import com.cybersicilian.exile_core.multiblock.form.Bays;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.nbt.CompoundTag;
@@ -107,6 +108,16 @@ public final class StorehouseControllerBlockEntity extends MultiblockControllerB
         if (level instanceof ServerLevel sl) StockpileData.get(sl).removeByStake(worldPosition);
     }
 
+    private int bays;
+
+    private int warehouseBays() {
+        return Bays.count(level, worldPosition, facing(), DEFINITION, "loft")
+                + Bays.count(level, worldPosition, facing(), DEFINITION, "wing");
+    }
+
+    @Override
+    protected boolean extensionsChanged() { return bays != warehouseBays(); }
+
     private void register() {
         if (!(level instanceof ServerLevel sl)) return;
         var def = definition();
@@ -123,7 +134,15 @@ public final class StorehouseControllerBlockEntity extends MultiblockControllerB
             y0 = Math.min(y0, p.getY()); y1 = Math.max(y1, p.getY());
             z0 = Math.min(z0, p.getZ()); z1 = Math.max(z1, p.getZ());
         }
-        Stockpiles.Area area = StockpileData.get(sl).addFixed(worldPosition, x0, z0, x1, z1, y0, y1 - y0 + 1, upgrades().scaled(cfg.perCell(addons())));
+        // Retain one addressable inventory and its owner. Shrinking limits deposits, never edits existing piles.
+        bays = warehouseBays();
+        int per = cfg.perCell(addons());
+        var data = StockpileData.get(sl);
+        var old = data.byStake(worldPosition);
+        var owner = old == null ? null : data.owner(old);
+        Stockpiles.Area area = data.addFixed(worldPosition, x0, z0, x1, z1, y0, y1 - y0 + 1,
+                upgrades().scaled(per + per * bays / 2));
+        if (owner != null) data.setOwner(area, owner);
         StockpileWatcher.recompute(sl, area);
     }
 }

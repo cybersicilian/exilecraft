@@ -16,7 +16,37 @@ def check():
     plans = book()
     optional = {}
     ingredients = set()
+    bays = 0
     for base in plans:
+        if base['bays']:
+            origin, footprint = None, set()
+            for y, layer in enumerate(base['layers']):
+                for z, row in enumerate(layer):
+                    for x, key in enumerate(row):
+                        if key == base['ctrl']:
+                            origin = (x, y, z)
+                        if key != ' ':
+                            footprint.add((x, y, z))
+            for bay in base['bays']:
+                bays += 1
+                assert 1 <= bay['limit'] <= 8 and any(bay['step'])
+                for block in bay['counts']:
+                    if block == 'minecraft:water':
+                        continue
+                    row = ledger.look('item', block)
+                    assert row and row.change not in {'cut','merge','hide'} and not ledger.no_item(block), block
+                    assert (row.act or 0) <= base['act'], (base['id'], block, row)
+                for i in range(bay['limit']):
+                    start = [a+b+i*c for a,b,c in zip(origin, bay['start'], bay['step'])]
+                    cells = {(start[0]+x,start[1]+y,start[2]+z) for y,layer in enumerate(bay['layers'])
+                             for z,row in enumerate(layer) for x,key in enumerate(row) if key != ' '}
+                    assert cells and not cells & footprint, (base['id'], cells & footprint)
+                    if bay['role'] == 'bridge':
+                        step = bay['step']
+                        footprint |= {(x+step[0],y+step[1],z+step[2]) for x,y,z in footprint}
+                        assert not cells & footprint, base['id']
+                    else:
+                        footprint.update(cells)
         for plan in (base, base['yard']):
             if not plan:
                 continue
@@ -46,6 +76,8 @@ def check():
                 placed = {(dx*z-dz*x,y,dz*z+dx*x) for x,y,z in cells}
                 assert len(placed) == plan['total'] and (dx,0,dz) in placed
                 assert all(x*dx+z*dz > 0 for x,_,z in placed)
+    assert sum(bool(p['bays']) for p in plans) == 13 and bays == 15
+    print(f'{bays} repeatable modules, progression and fit checked')
     assert len(set(optional.values())) == len(optional)
     for block in ingredients:
         assert not ledger.no_item(block), block

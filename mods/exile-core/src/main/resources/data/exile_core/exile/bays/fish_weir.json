@@ -1,0 +1,33 @@
+{
+  "bay": {
+    "effect": "Each wing in running water adds a catch roll against the same fish stock.",
+    "start": [
+      3,
+      0,
+      -2
+    ],
+    "step": [
+      4,
+      0,
+      0
+    ],
+    "limit": 3,
+    "keys": {
+      "W": "minecraft:water",
+      "F": "minecraft:oak_fence"
+    },
+    "layers": [
+      [
+        "WWWF",
+        "WFWF",
+        "FFWW"
+      ],
+      [
+        "   F",
+        " F F",
+        "FF  "
+      ]
+    ],
+    "name": "Trap wing"
+  }
+}

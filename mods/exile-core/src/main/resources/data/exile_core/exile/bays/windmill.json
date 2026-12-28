@@ -1,0 +1,55 @@
+{
+  "bay": {
+    "effect": "Each sail frame adds one block of radius and 25% rotation speed. Clear the whole disc in front.",
+    "start": [
+      -1,
+      0,
+      -1
+    ],
+    "step": [
+      0,
+      0,
+      -1
+    ],
+    "limit": 2,
+    "keys": {
+      "W": "minecraft:white_wool",
+      "F": "minecraft:oak_fence"
+    },
+    "layers": [
+      [
+        "WFW"
+      ]
+    ],
+    "name": "Sail frame"
+  },
+  "tower": {
+    "effect": "Every two courses below the tower add 10% wind speed.",
+    "start": [
+      -1,
+      -7,
+      0
+    ],
+    "step": [
+      0,
+      -2,
+      0
+    ],
+    "limit": 3,
+    "keys": {
+      "C": "minecraft:cobblestone"
+    },
+    "layers": [
+      [
+        "CCC",
+        "C C",
+        "CCC"
+      ],
+      [
+        "CCC",
+        "C C",
+        "CCC"
+      ]
+    ]
+  }
+}

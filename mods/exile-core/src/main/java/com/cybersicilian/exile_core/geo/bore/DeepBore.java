@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.geo.bore;
 
+import com.cybersicilian.exile_core.multiblock.form.Bays;
 import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeStats;
 import com.cybersicilian.exile.rules.units.LaserPower;
 import com.cybersicilian.exile_core.ExileCore;
@@ -146,7 +147,7 @@ public final class DeepBore implements FormedBehaviour, MachinePanelSource {
     static Cut cut(FormedMachine m, ServerLevel level, int jobs) {
         if (!(m instanceof BlockEntity be) || !BeamCharge.covers(be, CUT_FE)) return new Cut(0, 0, Step.NO_BEAM);
         BoreSpec spec = BoreSpec.of(m.definition());
-        Optional<BoreSpec.Lens> lens = spec.lens(lens(m));
+        Optional<BoreSpec.Lens> lens = spec.lens(calibration(m));
         if (lens.isPresent() && lens.get().fluidLens()) {
             IFluidHandler well = well(m, level);
             FluidStack up = new FluidStack(lens.get().fluid(), lens.get().mb() * Math.max(1, jobs));
@@ -174,6 +175,13 @@ public final class DeepBore implements FormedBehaviour, MachinePanelSource {
         level.playSound(null, m.controllerPos(), SoundEvents.BEACON_AMBIENT, SoundSource.BLOCKS, 0.5f, 1.6f);
         m.changed();
         return c;
+    }
+
+    /** A borrowed setting never enters this head's inventory or its disassembly drops. */
+    static ItemStack calibration(FormedMachine m) {
+        return Bays.line(m).stream().filter(p -> !lens(p).isEmpty())
+                .min(java.util.Comparator.comparingDouble(p -> p.controllerPos().distSqr(m.controllerPos())))
+                .map(DeepBore::lens).orElse(ItemStack.EMPTY);
     }
 
     /** The lens set in the bore; empty when none. */

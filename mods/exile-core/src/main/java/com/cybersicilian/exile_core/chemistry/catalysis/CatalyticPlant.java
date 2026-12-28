@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.chemistry.catalysis;
 
+import com.cybersicilian.exile_core.multiblock.form.Bays;
+import com.cybersicilian.exile_core.multiblock.form.SharedSupply;
 import static com.cybersicilian.exile_core.chemistry.catalysis.PlantStores.*;
 
 import com.cybersicilian.exile_core.ExileCore;
@@ -191,9 +193,13 @@ public final class CatalyticPlant implements FormedBehaviour, MachinePanelSource
         for (var stack : drops) if (!stack.isEmpty()) Block.popResource(m.level(), m.controllerPos().above(), stack);
     }
 
-    private static Catalysis.Stop check(FormedMachine m, Catalysis.Route r, FormedStock s) {
+    private static SharedSupply supply(FormedMachine m) {
+        return new SharedSupply(Bays.line(m), LIQUID, POWER, true);
+    }
+
+    private static Catalysis.Stop check(FormedMachine m, Catalysis.Route r, FormedStock s, SharedSupply supply) {
         return r.check(f -> earned(m, f), id(held(m, CATALYST)), accepts(r, s.kind()) ? s.count() : 0,
-                room(m, s, r), charge(m).getEnergyStored(), Tank.held(m, LIQUID).getAmount());
+                room(m, s, r), supply.fe(), supply.fluid(f -> true).getAmount());
     }
 
     @Override public boolean ticks() { return true; }
@@ -218,9 +224,9 @@ public final class CatalyticPlant implements FormedBehaviour, MachinePanelSource
         if (r == null) return 0;
         var s = stock(m);
         int done = 0;
-        while (done < jobs && check(m, r, s) == Catalysis.Stop.READY) {
-            if (!FormedEnergyFaces.Charge.spend(m, POWER, r.fe())) break;
-            Tank.use(m, LIQUID, r.mb());
+        var supply = supply(m);
+        while (done < jobs && check(m, r, s, supply) == Catalysis.Stop.READY) {
+            if (!supply.spend(supply.fluid(f -> true), r.mb(), r.fe())) break;
             s.use(r.units());
             if (r.fluid() != null) Tank.put(m, PRODUCT, Catalysis.TANK, fluid(r));
             else s.lay(item(r.sample()).copyWithCount(r.amount()));
@@ -236,7 +242,8 @@ public final class CatalyticPlant implements FormedBehaviour, MachinePanelSource
     @Override public List<MachineSettings.Def> settings() { return List.of(MachineSettings.RUN, MachineSettings.REDSTONE); }
 
     @Override public List<MachinePanel.Gauge> gauges(FormedMachine m) {
-        int mb = Tank.held(m, LIQUID).getAmount(), fe = charge(m).getEnergyStored();
+        var supply = supply(m);
+        int mb = supply.fluid(f -> true).getAmount(), fe = supply.fe();
         var s = stock(m);
         return List.of(new MachinePanel.Gauge(Cue.Gauge.FILL, Items.BUCKET, mb / (float) Catalysis.TANK,
                         Integer.toString(mb), "exile_core.machine.unit.mb", KEY + "carrier"),
@@ -275,7 +282,7 @@ public final class CatalyticPlant implements FormedBehaviour, MachinePanelSource
         if (!MachineSettings.running(m)) return MachineSettings.stopped(m);
         var r = route(m);
         if (r == null) return need(m, SAMPLE, "guide", ItemStack.EMPTY);
-        return switch (check(m, r, stock(m))) {
+        return switch (check(m, r, stock(m), supply(m))) {
             case SEALED -> need(m, SAMPLE, "sealed", ItemStack.EMPTY);
             case CATALYST -> need(m, CATALYST, "needs", item(r.catalyst()), item(r.catalyst()).getHoverName());
             case FEED -> need(m, FEED, "cost", feedIcon(r), r.units(), feedIcon(r).getHoverName(), r.mb(), r.fe());

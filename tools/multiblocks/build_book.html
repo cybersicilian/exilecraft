@@ -33,7 +33,7 @@ footer{border-top:1px solid #c3cabc;margin-top:14px;padding-top:12px;color:#5261
 @media(max-width:720px){main{display:block;padding:12px}nav{display:flex;max-height:130px;overflow-x:auto}nav button{width:auto;min-width:160px}nav .label,header small{display:none}.tabs{gap:5px}.tabs button{font-size:12px}canvas{height:360px}header{gap:8px}.head{margin:10px 0}}
 </style>
 <header>EXILECRAFT <small>CONSTRUCTION BOOK</small><span id="stats"></span></header>
-<main><aside><input type="search" id="search" aria-label="Filter plans" placeholder="Find a build or material"><nav id="index"></nav></aside>
+<main><aside><input type="search" id="search" aria-label="Filter plans" placeholder="Find a build or material"><button id="expandable" aria-pressed="false" style="margin-top:8px">Expandable only</button><nav id="index"></nav></aside>
 <section><div class="head"><div><div class="label" id="chapter"></div><h1 id="title"></h1></div><div id="metrics"></div></div>
 <div class="tabs" id="modes"></div>
 <div class="grid"><div><canvas id="view" aria-label="Rotatable block plan"></canvas><div id="readout" aria-live="polite"></div>
@@ -75,11 +75,19 @@ function materialColors(rows){
 let base,plan,topLayer,highlight='',yaw=-.62,slice=false,mode=false,faces=[],palette,rows
 const canvas=el('view'),g=canvas.getContext('2d')
 el('stats').textContent=new Set(plans.map(p=>p.host)).size+' families · '+plans.length+' plans'
+let expandable=false
+el('expandable').onclick=()=>{
+ expandable=!expandable
+ el('expandable').setAttribute('aria-pressed',expandable)
+ if(expandable&&!base.bays.length)choose(plans.find(p=>p.bays.length),false)
+ else index()
+}
 function index(){
  let nav=el('index'),top=nav.scrollTop,left=nav.scrollLeft,last=-1,q=el('search').value.toLowerCase().trim()
  nav.replaceChildren()
  for(const p of plans){
-  if(![p.id,p.yard?.name,...Object.values(p.choices),...Object.values(p.yard?.choices||{}),...Object.values(p.caps)].join(' ').replaceAll('_',' ').toLowerCase().includes(q.replaceAll('_',' ')))continue
+  if(expandable&&!p.bays.length)continue
+  if(![p.id,p.yard?.name,...p.bays.flatMap(b=>[b.effect,...Object.values(b.choices)]),...Object.values(p.choices),...Object.values(p.yard?.choices||{}),...Object.values(p.caps)].join(' ').replaceAll('_',' ').toLowerCase().includes(q.replaceAll('_',' ')))continue
   if(last!==p.act){last=p.act;nav.insertAdjacentHTML('beforeend','<div class="label">Act '+last+'</div>')}
   const b=button(label(p.id)+'<span>'+fmt(p.total)+'</span>',()=>choose(p,false),base===p)
   nav.append(b)
@@ -88,30 +96,37 @@ function index(){
  if(!nav.children.length)nav.textContent='No matching builds'
 }
 function choose(p,extra){
- base=p;mode=extra;plan=mode?p.yard:p;topLayer=plan.layers.length;highlight='';slice=false;yaw=-.62
+ base=p;mode=extra;const bay=extra&&extra!==true;plan=bay?extra:mode?p.yard:p;topLayer=plan.layers.length;highlight='';slice=false;yaw=-.62
  el('height').max=topLayer
  el('title').innerHTML=extra?esc(plan.name):label(base.id)
  el('chapter').innerHTML='Act '+base.act+' &nbsp; / &nbsp; '+(extra?label(base.id)+' · Optional upgrade':base.formed?'Hammer assembly':'Controller building')
  el('metrics').textContent=plan.size.join(' × ')+'   ·   '+fmt(plan.total)+' occupied cells · '+Object.keys(plan.counts).length+' materials'
  el('modes').replaceChildren(button('Frame',()=>choose(p,false),!mode))
- if(p.yard)el('modes').append(button('+ '+esc(p.yard.name),()=>choose(p,true),mode))
+ if(p.yard)el('modes').append(button('+ '+esc(p.yard.name),()=>choose(p,true),mode===true))
+ for(const b of p.bays)el('modes').append(button('+ '+esc(b.name),()=>choose(p,b),mode===b))
  rows=Object.entries(plan.counts).sort((a,b)=>b[1]-a[1])
  palette=materialColors(rows)
  const anchor=mode?'':plan.layers.flatMap((l,y)=>l.map((r,z)=>r.includes(plan.ctrl)?'column '+(1+r.indexOf(plan.ctrl))+', row '+(z+1)+', layer '+(y+1):'')).find(Boolean)
- el('placement').innerHTML=mode?'Look away from the machine along the observer and core. The <b>bottom edge</b> of the slice touches the core. Centre the first row behind it at core height.':
+ const shift=([x,y,z])=>[[x,'right','left'],[y,'up','down'],[z,'forward','back']].filter(([n])=>n)
+  .map(([n,pos,neg])=>Math.abs(n)+' '+(n>0?pos:neg)).join(', ')
+ el('placement').innerHTML=bay?'With the front at the bottom of the slice, count from the controller to the upper left of layer 1. <b>'+shift(plan.start)+'</b>. Forward is toward the front.':
+ mode?'Look away from the machine along the observer and core. The <b>bottom edge</b> of the slice touches the core. Centre the first row behind it at core height.':
  '<strong>Controller</strong> · '+anchor+'. Count from the upper left of the slice, starting on the ground.'+(p.formed?' Strike the controller with a forming hammer.':' Build around the controller. Keep the door clear.')
  let job=p.job
- el('instructions').innerHTML=mode?'Install one observer facing a horizontal machine face, then one machine core behind it. Put <b>'+label(p.caps[plan.assembly])+'</b> on the core. These three blocks are extra. A complete structure boosts this arm within the machine’s limits.':
+ el('instructions').innerHTML=bay?esc(plan.effect)+'<p>'+(plan.role==='bridge'?
+ 'Place the next full controller '+shift(plan.step)+', facing the same way. Repeat for up to '+plan.limit+' links in either direction. Shared end blocks count once.':
+ 'Repeat '+shift(plan.step)+' from the previous start. Up to '+plan.limit+' additions, with no gaps.')+'</p>':
+ mode?'Install one observer facing a horizontal machine face, then one machine core behind it. Put <b>'+label(p.caps[plan.assembly])+'</b> on the core. These three blocks are extra. A complete structure boosts this arm within the machine’s limits.':
  'Dimensions are width × depth × height. The front faces down in the slice. '+(job?'One operation uses '+job.cost+' '+label(job.input)+' → '+(job.output?job.count+' '+label(job.output):job.seconds+' s of '+label(job.effect))+'. ':'')+(p.slots!=null?'Base upgrade slots · '+p.slots:'')
  const extras=el('extras');extras.innerHTML=''
  function more(title,content){extras.insertAdjacentHTML('beforeend','<details><summary>'+title+'</summary>'+content+'</details>')}
  more('Plan key & alternatives',Object.entries(plan.choices).map(([k,v])=>'<p><b>'+esc(k)+' · '+label(v)+'</b> '+(mode?'':esc(p.roles[k]||'')+(p.keep.includes(k)?' (kept)':''))+'<br><code>'+plan.keys[k].map(esc).join(' or ')+'</code></p>').join(''))
- if(mode){
+ if(mode===true){
   const gain=({scale,units},full)=>plan.kind==='processing'?'+'+plan.value*Math.min(4,units+full)+' batches':
     '+'+Number((100*plan.value*Math.min(4,scale+full*.5)).toFixed(2))+'% '+label(plan.kind)
   const table=Object.entries(plan.cores).map(([core,t])=>'<p>'+label(core)+'<br>'+gain(t,0)+' → '+gain(t,1)+'</p>').join('')
   el('instructions').innerHTML+='<p><b>'+label(plan.assembly)+' · before and after</b></p>'+table+'Values show the cap contribution before machine-specific limits.'
- }else{
+ }else if(!mode){
   if(p.mounts.length)more('Optional fittings',p.mounts.map(m=>'<p><b>'+label(m.role)+'</b> · '+label(m.block)+'<br>'+esc(m.face)+' · '+label(m.part)+'</p>').join(''))
   more('Service options','<p>One observer facing the machine, one machine core behind it and one of the caps below on top of the core.</p>'+Object.entries(p.caps).map(([k,v])=>'<p>'+label(k)+' · '+label(v)+'</p>').join(''))
  }
@@ -132,14 +147,14 @@ function update(){
   let b=button('<i style="background:'+palette[id]+'"></i>'+label(id)+by,()=>{highlight=highlight===id?'':id;update()},highlight===id)
   b.title=id;tr.insertCell().append(b);tr.insertCell().textContent=k||'–';tr.insertCell().textContent=fmt(n)
  }
- if(mode){
+ if(mode===true){
   for(const item of ['minecraft:observer',Object.keys(plan.cores)[0],base.caps[plan.assembly]]){
    const tr=table.insertRow()
    tr.insertCell().innerHTML='＋ '+label(item)+'<small>Connection · '+label(item.split(':')[0])+'</small>'
    tr.insertCell().textContent='–';tr.insertCell().textContent='1'
   }
  }
- el('special').textContent=(rows.some(([k])=>k.endsWith('_door'))?'Each door covers two cells. ':'')+(plan.counts['minecraft:water']?'Water is counted by occupied cell. ':'')+(mode?'Connection included below the structure materials. Higher grades can replace brass.':'Air and unrestricted spaces cost nothing.')
+ el('special').textContent=(rows.some(([k])=>k.endsWith('_door'))?'Each door covers two cells. ':'')+(plan.counts['minecraft:water']?'Water is counted by occupied cell. ':'')+(mode===true?'Connection included below the structure materials. Higher grades can replace brass.':'Air and unrestricted spaces cost nothing.')
  draw()
 }
 function draw(){
@@ -148,7 +163,7 @@ function draw(){
  faces=[]
  const [w,d,h]=plan.size,c=Math.cos(yaw),s=Math.sin(yaw)
  const unit=slice?Math.min((W-40)/w,(H-50)/d):Math.min((W-42)/(Math.abs(w*c)+Math.abs(d*s)),(H-48)/(.43*(Math.abs(w*s)+Math.abs(d*c))+.903*topLayer))
- const pt=(x,y,z)=>{x-=w/2;z-=d/2;return [W/2+unit*(slice?x:x*c+z*s),H/2+unit*(slice?(mode?-z:z):.43*(z*c-x*s)-.903*(y-topLayer/2))]}
+ const pt=(x,y,z)=>{x-=w/2;z-=d/2;return [W/2+unit*(slice?x:x*c+z*s),H/2+unit*(slice?(mode===true?-z:z):.43*(z*c-x*s)-.903*(y-topLayer/2))]}
  function cell(x,y,z){const key=plan.layers[y]?.[z]?.[x],id=plan.choices[key];return y<topLayer&&id&&palette[id]&&(!highlight||id===highlight)}
  function face(points,color,shade,ctrl,info){
   g.beginPath();points.forEach(([x,y])=>g.lineTo(x,y));g.closePath()
@@ -177,7 +192,7 @@ function draw(){
   }
  }
  g.fillStyle='#40534a';g.textAlign='center';g.font='bold 11px system-ui'
- g.fillText(slice?(mode?'TOWARD CORE':'FRONT'):'DRAG TO ROTATE',W/2,H-7)
+ g.fillText(slice?(mode===true?'TOWARD CORE':'FRONT'):'DRAG TO ROTATE',W/2,H-7)
  el('readout').textContent='Point to a block for its position and ID'
 }
 let drag
@@ -204,5 +219,9 @@ el('left').onclick=()=>{slice=false;yaw-=Math.PI/2;update()}
 el('right').onclick=()=>{slice=false;yaw+=Math.PI/2;update()}
 el('search').oninput=index
 window.onresize=draw
-choose(plans.find(p=>p.id==='starfire_temper_works')||plans[0],false)
+if(window.location.hash==='#modules'){
+ const first=plans.find(p=>p.id==='windmill')
+ choose(first,first.bays[0])
+ el('expandable').onclick()
+}else choose(plans.find(p=>p.id==='starfire_temper_works')||plans[0],false)
 </script></html>

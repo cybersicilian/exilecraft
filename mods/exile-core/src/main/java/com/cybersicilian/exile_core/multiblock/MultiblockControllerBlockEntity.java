@@ -63,6 +63,9 @@ public abstract class MultiblockControllerBlockEntity extends BlockEntity implem
     /** The structure is still complete but changed shape or addons (the match is the new one). */
     protected void onUpdated(MultiblockMatch match) {}
 
+    /** External structures lie outside the base pattern and can change independently. */
+    protected boolean extensionsChanged() { return false; }
+
     /** The structure broke, or the controller was removed. Blocks the machine holds in the world stay there. */
     protected void onUnformed() {}
 
@@ -155,7 +158,7 @@ public abstract class MultiblockControllerBlockEntity extends BlockEntity implem
             sl.updateNeighbourForOutputSignal(worldPosition, getBlockState().getBlock());
         }
         if (!was || !synced) onFormed(now);
-        else if (changed) onUpdated(now);
+        else if (changed || extensionsChanged()) onUpdated(now);
         synced = true;
     }
 

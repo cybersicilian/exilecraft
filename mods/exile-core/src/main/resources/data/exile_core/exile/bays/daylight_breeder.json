@@ -1,0 +1,32 @@
+{
+  "bay": {
+    "effect": "Each independently sunlit row converts one more lithium to tritium per cycle.",
+    "start": [
+      -1,
+      0,
+      1
+    ],
+    "step": [
+      0,
+      0,
+      1
+    ],
+    "limit": 5,
+    "keys": {
+      "H": "exile_core:lead_bricks",
+      "B": "minecraft:copper_block",
+      "F": "minecraft:iron_block",
+      "G": "minecraft:daylight_detector",
+      "L": "exile_core:lumen_lens"
+    },
+    "layers": [
+      [
+        "HBF"
+      ],
+      [
+        "GLG"
+      ]
+    ],
+    "name": "Collector row"
+  }
+}

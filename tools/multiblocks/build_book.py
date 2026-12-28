@@ -27,11 +27,13 @@ def pattern(data):
             for x,key in enumerate(row) if key != ' '}
     if ctrl:
         assert list(grid.values()).count(ctrl)==1
-    else:
+    elif "step" not in data:
         assert width%2 and (width//2,0,0) in grid and len(grid)<=2048
     choices = {}
     for key in dict.fromkeys(grid.values()):
         v = options[key]
+        if v == ['minecraft:air']:
+            v = ['air']
         item = 'any' if 'any' in v else 'air' if 'air' in v else TAGS.get(v[0], v[0])
         assert not item.startswith('#'), item
         choices[key] = item
@@ -72,7 +74,13 @@ def book():
         mounts = [dict(item,face=item['face'].title()) for item in mounts]
         for role,addon in data.get('addons',{}).items():
             mounts.append(dict(role=role, block=addon['blocks'],part=' / '.join(data['addon_slots']),face='Replace'))
-        machines.append(dict(pattern(data),id=path.stem,host=host,act=act,caps=caps,yard=yard,
+        file = DATA/'bays'/path.name
+        bays = []
+        if file.exists():
+            for role, bay in read(file).items():
+                bays.append(dict(pattern(bay), role=role, name=bay.get('name',role.title()), start=bay['start'],
+                                 step=bay['step'], limit=bay['limit'], effect=bay['effect']))
+        machines.append(dict(pattern(data),bays=bays,id=path.stem,host=host,act=act,caps=caps,yard=yard,
                              slots=data.get('upgrades',{}).get('slots'), formed=bool(form), mounts=mounts,
                              roles=form.get('parts',{}), job=form.get('process'), keep=form.get('keep',[])))
     assert {m['host'] for m in machines if not m['job']}==set(yards)

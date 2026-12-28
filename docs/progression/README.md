@@ -263,7 +263,8 @@ alone doesn’t justify a shortcut to the same result.
 Compare the builds with the same inputs and upgrades. What changes for the player? A taller silo holds more
 grain. A shorter field gantry covers fewer crops but returns to each row sooner. If the only difference is
 how little the player can build to earn the same benefit, keep one full plan and teach it in the Ledger,
-Ponder and advancements. See [multiblock examples](design-calls-multiblocks.md#choosing-a-size).
+Ponder and advancements. For repeatable work, prefer [physical modules](../multiblocks.md#modular-expansions)
+on a complete frame. Each added section should do visible work and pay its own costs. See [multiblock examples](design-calls-multiblocks.md#choosing-a-size).
 
 ## How changes are made (mechanisms)
 

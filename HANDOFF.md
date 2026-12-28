@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 15:59 MST, by codex-mcp-client: CelesTech allocated 140 MiB less per 53-file machine open and repack cycle in both profiles (#3709). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 16:09 MST, by codex-mcp-client: Added 15 repeatable modules across 13 full machines, with an expandable-only build book, ledger hints and two GameTest scenarios. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -68,7 +68,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-28 · Davy lamp [#3758](https://github.com/cybersicilian/exilecraft/issues/3758)** · Prior change makes low reachable and refreshes a held lamp on a sky cut. GameTest and fresh Survival verification remain open: the restricted sandbox denies `ps`, so the game-slot tool refuses to inspect or launch. Run both with normal process access; keep the issue open.
 
-**2026-12-28 · [Frames](docs/multiblock-fittings.md) · [Guide](docs/machine-services.md#construction-data-and-previews) #3760** · 92 layouts, 57 families, 37 upgrades. [Size principle](docs/progression/README.md#multiblock-size) · Full Works for four Act 10 machines. Seven families vary in size for scaling or practical benefits. Offline checks passed. Verify assembly, motion, old-save dismantling and reload in #3759.
+**2026-12-28 · [Frames](docs/multiblock-fittings.md) · [Guide](docs/machine-services.md#construction-data-and-previews) #3760** · 92 layouts, 57 families, 37 upgrades. Full Act 10 Works, seven variable families and [15 modules for 13 full builds](docs/multiblocks.md#modular-expansions). Java and offline checks passed. Live assembly and reload #3759, expansion trials #3769.
 
 **2026-12-28 · [States, models and menus](docs/state-memory.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Six trials default off. Replay saved 16 bytes per unopened map with slower warm reads. Bake keys saved 22.55 MiB per event. 8,244 registrations used 27 supplier classes. 30 mixins measured 128 → 88 bytes per state plus 48 per row. Test pistons, lava, drops, menus, RAM and FPS after #3750 clearance. [Decocraft](docs/mesh-memory.md#cold-vertex-layout) saved 15.63 MiB across unopened lists. Recheck first draws.
 
@@ -137,6 +137,8 @@ Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{early
 [Earlier checks, Landfall, Fathom pressure and December 20–27 archives](docs/handoff/earlier-checks-and-decisions-2026-12-28.md#earlier-checks).
 
 ## Triage
+
+- Human, M, [#3769](https://github.com/cybersicilian/exilecraft/issues/3769) — Verify modular bays, shared supplies and removal in the next authorized game run.
 
 - Blocked, M, [#267](https://github.com/cybersicilian/exilecraft/issues/267) — Keep the pack pin. On an approved fork build verify LaserGridGameTest and one receiver driving a 256 RPM motor.
 
@@ -228,6 +230,8 @@ Some batches of a mod's GameTests only: `EXILE_GAMETEST_BATCHES=<prefix>,<prefix
 the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Exilecraft-BC27-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Private Linux hosting is documented in [server/README.md](server/README.md). No host has been provisioned.
 
 ## Open work
+
+- [#3769](https://github.com/cybersicilian/exilecraft/issues/3769) — Check thirteen expanded machines in play, including partial loads and dismantling.
 
 - [#267](https://github.com/cybersicilian/exilecraft/issues/267) — At fork adoption refresh the power_words guide overlay and verify all four conversion tooltips and the 60% optical return.
 
@@ -351,18 +355,10 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-28 16:09 MST** · codex-mcp-client · `h-7fe3c0` — Added 15 repeatable modules across 13 full machines, with an expandable-only build book, ledger hints and two GameTest scenarios. **Next:** Run the new fusion and catalytic GameTests and verify in-world costs, clearance, partial loading and dismantling under #3769 with the next authorized build. **Issues:** opened #3769.
 - **2026-12-28 15:59 MST** · codex-mcp-client · `h-8cc449` — CelesTech allocated 140 MiB less per 53-file machine open and repack cycle in both profiles (#3709). **Next:** After #3750 clearance include PackedMeshes in the combined core.
 - **2026-12-28 15:50 MST** · codex-mcp-client · `h-229de1` — Fixed Oritech mask and formed body lighting (#3759, #268). **Next:** Keep #3759 open for remaining layouts, reload and dedicated client visuals.
-- **2026-12-28 15:48 MST** · codex-mcp-client · `h-b48360` — Deferred full FerriteCore property views in an off-by-default client trial (#3709). **Next:** Keep off.
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-28 15:42 MST** · codex-mcp-client · `h-cba2a9` — Codified multiblock size in the progression principles and linked the seven scalable families and four fixed Works (#3760). **Next:** Apply the principle when reviewing new multiblock layouts.
-- **2026-12-28 15:41 MST** · codex-mcp-client · `h-9e9fc6` — CelesTech retained 51.25 MiB less after direct machine uploads and 45 MiB less at 240 simulated ticks in both offline profiles (#3709). **Next:** #3750 h-d65612 include MachineUploadMixin and the two Defer meshes hooks together after clearance.
-- **2026-12-28 15:39 MST** · `h-fb858e` #3760 · 28 drawings, service covers, upgrades and build book. Live checks in #3759.
-- **2026-12-28 15:32 MST** · codex-mcp-client · `h-4a0803` — Removed all four compact Act 10 alternatives and made the full Works drawings self-contained (#3760). **Next:** Check full-scale assembly, operation, old-save dismantling and reload in #3759.
-- **2026-12-28 15:08 MST** · codex-mcp-client · `h-09dcb7` — Shared Frontier key sequences and indexed playback under Animation keys, retaining 2.50 MiB less after playback offline in both profiles (#3709). **Next:** #3750 h-d65612 include the new controller mixin.
-- **2026-12-28 14:25 MST** · codex-mcp-client · `h-035c49` — Reduced the ModernFix bake-event key set by 22.55 MiB in a 2.47M-key replay (#3709). **Next:** After #3750 clearance verify two baking events, reload, visibility, model parity, peak RAM and alive FPS.
-- **2026-12-28 13:30 MST** · codex-mcp-client · `h-254585` — Compressed GeckoLib face and corner records in both profiles, saving 6.7 MiB cold and 4.8 MiB at quarter use offline (#3709). **Next:** #3750 h-d65612 include this source.
-- **2026-12-28 13:21 MST** · codex-mcp-client · `h-bb48da` — Shared supplier linkage across 27 Macaw and Pam registries in an opt-in client trial (#3709). **Next:** After #3750 clearance check full startup, registration IDs, creative tabs, sync, memory, FPS and joins on both profiles.
 <!-- /composite:deltas -->
 
 Earlier 27 December entries are in [the dated archive](docs/handoff/deltas-2026-12-27.md). Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.

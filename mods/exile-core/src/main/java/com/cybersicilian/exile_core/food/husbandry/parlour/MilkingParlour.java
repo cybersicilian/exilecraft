@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.food.husbandry.parlour;
 
+import com.cybersicilian.exile_core.multiblock.form.Bays;
 import com.cybersicilian.exile.rules.multiblock.MultiblockPattern;
 import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeStats;
 import com.cybersicilian.exile_core.ExileCore;
@@ -153,9 +154,10 @@ public final class MilkingParlour implements FormedBehaviour, MachinePanelSource
         if (herd.isEmpty()) return done(m, level, new Round(0, 0, 0, eggs, young, eggs > 0 ? Step.TOOK : Step.EMPTY_STALLS));
         long today = FoodStacks.today(level);
         int milk = 0, stew = 0, wool = 0, seen = 0, fed = 0;
+        int headLimit = HEAD * Math.max(1, jobs) * (1 + Bays.count(m));
         boolean full = false;
         for (Animal a : herd) {
-            if (seen >= HEAD * Math.max(1, jobs)) break;
+            if (seen >= headLimit) break;
             if (!Livestock.fed(a)) continue;
             fed++;
             boolean due = false;
@@ -252,7 +254,7 @@ public final class MilkingParlour implements FormedBehaviour, MachinePanelSource
     /** Eggs lying in the stalls go to the rack. */
     private static int gatherEggs(FormedMachine m, ServerLevel level, IItemHandler rack) {
         int n = 0;
-        for (ItemEntity e : level.getEntitiesOfClass(ItemEntity.class, stalls(m).inflate(0.5), it -> it.isAlive() && it.getItem().is(Tags.Items.EGGS))) {
+        for (Pen pen : pens(m)) for (ItemEntity e : level.getEntitiesOfClass(ItemEntity.class, pen.box().inflate(0.5), it -> it.isAlive() && it.getItem().is(Tags.Items.EGGS))) {
             ItemStack left = ItemHandlerHelper.insertItemStacked(rack, e.getItem().copy(), false);
             n += e.getItem().getCount() - left.getCount();
             if (left.isEmpty()) e.discard();
@@ -263,13 +265,15 @@ public final class MilkingParlour implements FormedBehaviour, MachinePanelSource
 
     /** Puts every baby in the stalls out through the creep gate, onto the cell beyond it; how many went. */
     static int sortYoung(FormedMachine m, ServerLevel level) {
-        Optional<Vec3> out = beyondGate(m);
-        if (out.isEmpty()) return 0;
         int n = 0;
-        for (Animal a : level.getEntitiesOfClass(Animal.class, stalls(m), Animal::isBaby)) {
-            a.teleportTo(out.get().x, out.get().y, out.get().z);
-            a.getNavigation().stop();
-            n++;
+        for (Pen pen : pens(m)) {
+            Vec3 out = pen.exit();
+            if (out == null || !level.isLoaded(BlockPos.containing(out))) continue;
+            for (Animal a : level.getEntitiesOfClass(Animal.class, pen.box(), Animal::isBaby)) {
+                a.teleportTo(out.x, out.y, out.z);
+                a.getNavigation().stop();
+                n++;
+            }
         }
         return n;
     }
@@ -291,7 +295,23 @@ public final class MilkingParlour implements FormedBehaviour, MachinePanelSource
 
     /** The adults and young penned in the stalls. */
     static List<Animal> herd(FormedMachine m, ServerLevel level) {
-        return level.getEntitiesOfClass(Animal.class, stalls(m), a -> a.isAlive() && !a.isBaby());
+        List<Animal> herd = new ArrayList<>();
+        for (Pen pen : pens(m)) herd.addAll(level.getEntitiesOfClass(Animal.class, pen.box(), a -> a.isAlive() && !a.isBaby()));
+        return herd;
+    }
+
+    private record Pen(AABB box, Vec3 exit) {}
+
+    private static List<Pen> pens(FormedMachine m) {
+        List<Pen> pens = new ArrayList<>();
+        pens.add(new Pen(stalls(m), beyondGate(m).orElse(null)));
+        int extensions = Bays.count(m);
+        for (int i = 1; i <= extensions; i++) {
+            int x = 7 * i;
+            var box = AABB.encapsulatingFullBlocks(Bays.at(m, x + 1, 0, -2), Bays.at(m, x + 5, 1, -1));
+            pens.add(new Pen(box, Vec3.atBottomCenterOf(Bays.at(m, x + 3, 0, 1))));
+        }
+        return pens;
     }
 
     /** The stalls' box: the interior cells, two blocks high. */

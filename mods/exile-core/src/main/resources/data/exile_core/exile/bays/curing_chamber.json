@@ -1,0 +1,46 @@
+{
+  "bay": {
+    "effect": "Nine more chains per loft, four hooks each. Use the panel to load and collect. Keep each loft cool. Broken lofts return cuts inside the chamber.",
+    "start": [
+      -2,
+      1,
+      -2
+    ],
+    "step": [
+      0,
+      3,
+      0
+    ],
+    "limit": 3,
+    "keys": {
+      "W": "minecraft:mud_bricks",
+      "H": "minecraft:chain",
+      "P": "minecraft:spruce_planks",
+      "A": "minecraft:air"
+    },
+    "layers": [
+      [
+        "WWWWW",
+        "WAAAW",
+        "WAAAW",
+        "WAAAW",
+        "WWWWW"
+      ],
+      [
+        "WWWWW",
+        "WHHHW",
+        "WHHHW",
+        "WHHHW",
+        "WWWWW"
+      ],
+      [
+        "PPPPP",
+        "PPPPP",
+        "PPPPP",
+        "PPPPP",
+        "PPPPP"
+      ]
+    ],
+    "name": "Curing loft"
+  }
+}

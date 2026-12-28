@@ -1,0 +1,86 @@
+{
+  "loft": {
+    "effect": "Each enclosed warehouse bay adds half the original capacity to the same stockpile. Racks improve every bay.",
+    "start": [
+      -2,
+      3,
+      -4
+    ],
+    "step": [
+      0,
+      3,
+      0
+    ],
+    "limit": 3,
+    "keys": {
+      "L": "minecraft:oak_log",
+      "P": "minecraft:oak_planks",
+      "B": "minecraft:bookshelf"
+    },
+    "layers": [
+      [
+        "PPPPP",
+        "PPPPP",
+        "PPPPP",
+        "PPPPP",
+        "PPPPP"
+      ],
+      [
+        "LPPPL",
+        "PBBBP",
+        "P   P",
+        "PBBBP",
+        "LPPPL"
+      ],
+      [
+        "PPPPP",
+        "PPPPP",
+        "PPPPP",
+        "PPPPP",
+        "PPPPP"
+      ]
+    ]
+  },
+  "wing": {
+    "effect": "Each enclosed warehouse bay adds half the original capacity to the same stockpile. Racks improve every bay.",
+    "start": [
+      5,
+      -1,
+      -4
+    ],
+    "step": [
+      5,
+      0,
+      0
+    ],
+    "limit": 3,
+    "keys": {
+      "L": "minecraft:oak_log",
+      "P": "minecraft:oak_planks",
+      "B": "minecraft:bookshelf"
+    },
+    "layers": [
+      [
+        "PPPPP",
+        "PPPPP",
+        "PPPPP",
+        "PPPPP",
+        "PPPPP"
+      ],
+      [
+        "LPPPL",
+        "PBBBP",
+        "P   P",
+        "PBBBP",
+        "LPPPL"
+      ],
+      [
+        "PPPPP",
+        "PPPPP",
+        "PPPPP",
+        "PPPPP",
+        "PPPPP"
+      ]
+    ]
+  }
+}

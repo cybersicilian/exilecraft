@@ -92,6 +92,7 @@ final class CuringPanel {
     /** Take one down of a kind shown in Flow; hang the main-hand cuts on the first free hooks. */
     static boolean act(FormedMachine m, ServerPlayer player, String action, String arg, int value) {
         if (!(m.level() instanceof ServerLevel level)) return false;
+        if (!CuringChamber.reconcile(m)) return false;
         return switch (action) {
             case MachinePanels.TAKE -> take(m, level, player, MachinePanels.OUT.equals(arg), value);
             case MachinePanels.PUT -> hang(m, level, player);
@@ -108,7 +109,7 @@ final class CuringPanel {
         double speed = ServiceWork.rate(m);
         for (Map.Entry<BlockPos, CuringRack> e : racks.all().entrySet()) {
             CuringRack rack = e.getValue();
-            rack.advance(today, CuringChamber.room(m, level), speed);
+            rack.advance(today, CuringChamber.climate(m, e.getKey(), CuringChamber.room(m, level)), speed);
             ItemStack cut = rack.takeDown(level, player, s -> s.is(kind), cured);
             if (cut.isEmpty()) continue;
             if (cut.has(ExileFood.CURED.get())) MachineRecord.add(m, 1);

@@ -125,6 +125,35 @@ ticks, and only when its behaviour asks to; the parts never tick. The watcher st
 it. The still body is one baked model, and only moving parts animate, culled by distance. Forming is used for a
 handful of top-tier machines per base, not for every bench.
 
+## Modular expansions
+
+Build the complete frame first. Select **Expandable only**, choose a machine and open its addition in the
+[construction book](machine-services.md#construction-data-and-previews) for layer drawings, materials
+and repeat distances. Keep the front of the drawing toward you. Count from the controller, including
+its height. Expansion blocks stay in the world. Joined machines each need their own formed controller.
+The first missing or unloaded section ends a run. A detached section becomes useful again when reconnected.
+
+| Machine | What one addition does | Limit |
+| --- | --- | --- |
+| Windmill | A wool frame adds one block of sweep radius and 25% speed. Two courses of tower add 10% speed. Clear the disc and expose the hub to sky. | 2 frames and 3 tower sections |
+| Storehouse | A loft or wing adds half the racked capacity. The original stockpile handles deposits and withdrawals. Take surplus out normally after downsizing. | 3 of each |
+| Spring House | A lined shaft adds up to half the local groundwater rate. Humidity and nearby water cap the gain. The roof collects rain once. | 3 shafts |
+| Fish Weir | A wing in running water adds one roll per lift. Every catch draws from the basket’s fishing grounds. | 3 wings |
+| Curing Chamber | Each loft adds 9 chains with 4 hooks apiece. Use the panel for upper floors. Each floor uses its own climate. Dismantling a loft releases its cuts inside the chamber. | 3 lofts |
+| Milking Parlour | Each pen adds four adults per round before upgrades, with troughs and a gate for the young. All pens use one rack. | 3 pens |
+| Biogas Digester | Each vessel adds 64 feed capacity and one digestion job before upgrades. Allow an extra warm-up cycle per vessel. | 3 vessels |
+| Gas Wash Plant | A rear pipe connects separate drums. Each uses local power and needs its own acid fitting to draw acid. | 3 links each way |
+| Deep Bore | A gearbox links drills. An empty head uses the nearest fitted lens. Each needs its own laser, spoil output and well. | 3 links each way |
+| Catalytic Plant | A copper-backed pipe shares Liquid Resonance and power. Each chamber keeps its own sample, feed, catalyst, research checks and output. | 3 links each way |
+| Daylight Breeder | Each sunlit row converts one lithium per cycle. Two sunlit rows supply one standard fusion ring during daylight. | 5 rows added |
+| Fusion Reactor | Stack rings above the base. Each ring costs one share of ignition and fuel and adds one share of power and buffer. Relight after changing the stack. | 2 rings added |
+| Teleporter Pad | A deck adds three lanes. Leave the corresponding spaces free at the destination. Larger bodies cost more at both ends. Empty boats and minecarts require decks on both pads. | 3 decks |
+
+Patterns live in `exile/bays/<machine>.json`. Coordinates use X right, Y up and Z toward the front.
+`start` locates the first layer’s upper left and `step` offsets each repeat or the next controller.
+Spaces are unrestricted. Explicit air must remain empty. Keys name exact blocks. Keep functional positions
+in sync with their behaviour when changing a pattern, especially pen gates, chains, deck lanes and collectors.
+
 ## Plans: one viewer for every multiblock
 
 Ian, 2026-12-05: "we do need a standard way to go ahead and actually start facilitating multiblock management - some

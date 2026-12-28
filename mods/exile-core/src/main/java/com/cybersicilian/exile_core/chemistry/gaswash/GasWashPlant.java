@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.chemistry.gaswash;
 
+import com.cybersicilian.exile_core.multiblock.form.Bays;
+import com.cybersicilian.exile_core.multiblock.form.SharedSupply;
 import com.cybersicilian.exile_core.multiblock.form.Fittings;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanelSource;
@@ -144,13 +146,24 @@ public final class GasWashPlant implements FormedBehaviour, MachinePanelSource {
 
     static FluidStack gas(FormedMachine m) { return FormedFluidFaces.Tank.held(m, GAS); }
 
+    static SharedSupply supply(FormedMachine m) {
+        return new SharedSupply(Bays.line(m), GAS, CHARGE, false);
+    }
+
+    static FluidStack available(SharedSupply supply, boolean graded) {
+        return supply.fluid(g -> yieldFor(g, graded) > 0);
+    }
+
     static double charged(FormedMachine m) {
         return FormedEnergyFaces.Charge.stored(m, CHARGE) / (double) Math.max(1, charge(m).capacity());
     }
 
     /** The yield a wash with the gas now in the manifold gives: acid at the grade, else oxygen; 0 with neither. */
     public static int yieldNow(FormedMachine m, boolean graded) {
-        FluidStack g = gas(m);
+        return yieldFor(available(supply(m), graded), graded);
+    }
+
+    static int yieldFor(FluidStack g, boolean graded) {
         if (g.isEmpty()) return 0;
         if (g.getFluid().defaultFluidState().is(ACID)) return graded ? acidYield() : 0;
         return g.getFluid().defaultFluidState().is(OXYGEN) ? oxygenYield() : 0;
@@ -161,11 +174,11 @@ public final class GasWashPlant implements FormedBehaviour, MachinePanelSource {
     @Override public List<MachineSettings.Def> settings() { return List.of(MachineSettings.RUN, MachineSettings.REDSTONE); }
 
     @Override public List<MachinePanel.Gauge> gauges(FormedMachine m) {
-        var g = gas(m);
+        var g = available(supply(m), acidGrade(m));
         var power = charge(m);
-        int per = yieldNow(m, acidGrade(m));
+        int per = yieldFor(g, acidGrade(m));
         Item icon = g.isEmpty() || g.getFluid().getBucket() == Items.AIR ? Items.BUCKET : g.getFluid().getBucket();
-        return List.of(new MachinePanel.Gauge(Cue.Gauge.FILL, icon, g.getAmount() / (float) TANK_MB,
+        return List.of(new MachinePanel.Gauge(Cue.Gauge.FILL, icon, Math.min(1f, g.getAmount() / (float) TANK_MB),
                         Integer.toString(g.getAmount()), "exile_core.machine.unit.mb", PANEL + "gas"),
                 new MachinePanel.Gauge(Cue.Gauge.FUEL, Items.REDSTONE, (float) charged(m),
                         Integer.toString(power.getEnergyStored()), "exile_core.machine_shop.panel.unit.fe", "exile_core.machine_shop.panel.gauge.charge"),
@@ -181,8 +194,8 @@ public final class GasWashPlant implements FormedBehaviour, MachinePanelSource {
 
     @Override public MachinePanel.State state(FormedMachine m) {
         if (!MachineSettings.running(m)) return MachineSettings.stopped(m);
-        var g = gas(m);
-        int per = yieldNow(m, acidGrade(m));
+        var g = available(supply(m), acidGrade(m));
+        int per = yieldFor(g, acidGrade(m));
         if (!g.isEmpty() && per == 0) return Fittings.required(m, "acid", PANEL + "pump");
         if (g.getAmount() < gasPerOre()) return needs(m, MANIFOLD, "fill", new ItemStack(Items.BUCKET));
         var s = stock(m);
@@ -275,14 +288,14 @@ public final class GasWashPlant implements FormedBehaviour, MachinePanelSource {
         Level level = m.level();
         FormedStock s = stock(m);
         ItemStack metal = metal(level, s.kind());
-        int per = yieldNow(m, graded);
+        var supply = supply(m);
+        var gas = available(supply, graded);
+        int per = yieldFor(gas, graded);
         if (metal.isEmpty() || per == 0) return 0;
         int gasMb = gasPerOre(), fe = fePerOre(), washed = 0;
         for (int i = 0; i < Math.max(1, jobs) * BATCH && s.count() > 0; i++) {
             ItemStack out = metal.copyWithCount(per);
-            if (gas(m).getAmount() < gasMb || FormedEnergyFaces.Charge.stored(m, CHARGE) < fe || !s.fits(List.of(out.copy()))) break;
-            if (fe > 0 && !FormedEnergyFaces.Charge.spend(m, CHARGE, fe)) break;
-            FormedFluidFaces.Tank.use(m, GAS, gasMb);
+            if (!s.fits(List.of(out.copy())) || !supply.spend(gas, gasMb, fe)) break;
             s.use(1);
             s.lay(out);
             washed++;

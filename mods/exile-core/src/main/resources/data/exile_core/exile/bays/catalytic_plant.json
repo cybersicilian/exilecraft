@@ -1,0 +1,28 @@
+{
+  "bridge": {
+    "effect": "Join aligned plants with a header behind the top row and a two-block gap. Share Liquid Resonance and power. Keep samples, catalysts, research and outputs local.",
+    "start": [
+      0,
+      1,
+      -1
+    ],
+    "step": [
+      5,
+      0,
+      0
+    ],
+    "limit": 3,
+    "keys": {
+      "P": "create:fluid_pipe",
+      "E": "minecraft:copper_block"
+    },
+    "layers": [
+      [
+        "PPPPPP"
+      ],
+      [
+        "EEEEEE"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "bay": {
+    "effect": "Each deck adds three lanes. Leave room on the receiving pad for every traveller. Large bodies and vehicles cost more charge at both ends.",
+    "start": [
+      3,
+      -3,
+      0
+    ],
+    "step": [
+      3,
+      0,
+      0
+    ],
+    "limit": 3,
+    "keys": {
+      "F": "minecraft:iron_block",
+      "S": "minecraft:smooth_quartz",
+      "G": "minecraft:glass",
+      "A": "minecraft:air",
+      "C": "minecraft:crying_obsidian"
+    },
+    "layers": [
+      [
+        "FFF",
+        "SSS",
+        "SSS",
+        "SSS",
+        "FFF"
+      ],
+      [
+        "GGG",
+        "AAA",
+        "AAA",
+        "AAA",
+        "GGG"
+      ],
+      [
+        "GGG",
+        "AAA",
+        "AAA",
+        "AAA",
+        "GGG"
+      ],
+      [
+        "FCF",
+        "   ",
+        "   ",
+        "   ",
+        "FCF"
+      ]
+    ],
+    "name": "Boarding deck"
+  }
+}

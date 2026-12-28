@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.world.capture;
 
+import com.cybersicilian.exile_core.multiblock.form.Bays;
 import com.cybersicilian.exile_core.multiblock.service.ServiceWork;
 import com.cybersicilian.exile.rules.RoomClimate;
 import com.cybersicilian.exile.rules.WaterCapture;
@@ -104,9 +105,18 @@ public final class SpringHouse implements FormedBehaviour, MachinePanelSource {
     record Seep(int mbMinute, boolean frozen) {}
 
     static Seep seep(Level level, BlockPos pos) {
+        return seep(level, pos, 0);
+    }
+
+    static Seep seep(Level level, BlockPos pos, int shafts) {
         RoomClimate.Outdoor out = RoomClimates.outdoor(level, pos);
         boolean raining = Sky.precipitating(level, pos.above(2));
-        int mb = WaterCapture.springMbMinute(out.humidity(), Catch.wetNeighbour(level, pos), out.tempC(), raining);
+        boolean wet = Catch.wetNeighbour(level, pos);
+        int mb = WaterCapture.springMbMinute(out.humidity(), wet, out.tempC(), raining);
+        // A dry site has only the guaranteed trickle. A saturated floodplain supports three shafts.
+        int ground = WaterCapture.springMbMinute(out.humidity(), wet, out.tempC(), false);
+        double recharge = Math.clamp(out.humidity(), 0d, 1d) * (wet ? 3 : 1.5);
+        mb += (int) Math.round(ground * .5 * Math.min(shafts, recharge));
         return new Seep(mb, out.tempC() < 0.0);
     }
 
@@ -118,7 +128,7 @@ public final class SpringHouse implements FormedBehaviour, MachinePanelSource {
         if (!(m.level() instanceof ServerLevel level)) return;
         BlockPos at = m.controllerPos();
         if (Math.floorMod(level.getGameTime() + at.asLong(), PASS) != 0) return;
-        Seep s = seep(level, at);
+        Seep s = seep(level, at, Bays.count(m));
         int rate = (int) Math.round(s.mbMinute() * ServiceWork.rate(m));
         m.data().putInt(RATE, rate);
         m.data().putBoolean(FROZEN, s.frozen());
@@ -204,7 +214,7 @@ public final class SpringHouse implements FormedBehaviour, MachinePanelSource {
 
     @Override
     public void formed(FormedMachine m) {
-        Seep s = seep(m.level(), m.controllerPos());
+        Seep s = seep(m.level(), m.controllerPos(), Bays.count(m));
         m.data().putInt(RATE, s.mbMinute());
         m.data().putBoolean(FROZEN, s.frozen());
         m.data().putDouble(REMAINDER, 0);

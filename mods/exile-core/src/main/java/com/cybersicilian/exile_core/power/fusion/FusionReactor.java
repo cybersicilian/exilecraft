@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.power.fusion;
 
+import com.cybersicilian.exile_core.multiblock.form.Bays;
 import com.cybersicilian.exile_core.multiblock.service.ServiceWork;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.compat.FormedBeams;
@@ -72,7 +73,7 @@ public final class FusionReactor implements FormedBehaviour {
         @SubscribeEvent
         public static void setup(FMLCommonSetupEvent e) {
             FormBehaviours.register(ID, INSTANCE);
-            FormedBeams.accept(ID, 2L * igniteFe());
+            FormedBeams.accept(ID, 2L * MAX_RINGS * igniteFe());
             FormedEnergyFaces.register(INSTANCE, (m, level, part) -> POWER_PORT.equals(part) ? new Output(m) : null);
         }
     }
@@ -90,6 +91,11 @@ public final class FusionReactor implements FormedBehaviour {
     public static int fePerTick() { return Math.max(1, GsonHelper.getAsInt(spec(), "fe_per_tick", 8192)); }
 
     public static long bufferCap() { return (long) fePerTick() * Math.max(1, GsonHelper.getAsInt(spec(), "buffer_ticks", 100)); }
+
+    private static final int MAX_RINGS = 3;
+    static int rings(FormedMachine m) { return Math.min(MAX_RINGS, 1 + Bays.count(m)); }
+    static long ignition(FormedMachine m) { return ServiceWork.cost(m, igniteFe() * rings(m)); }
+    static long capacity(FormedMachine m) { return bufferCap() * rings(m); }
 
     public static boolean lit(FormedMachine m) { return m.data().getBoolean(LIT); }
 
@@ -131,15 +137,16 @@ public final class FusionReactor implements FormedBehaviour {
 
     /** Why the plasma can't be lit now, or empty when it can: no beam charge for the ignition, or no tritium at hand. */
     public static Optional<Why> cannotIgnite(FormedMachine m, Fuel fuel) {
-        if (beam(m) < ServiceWork.cost(m, igniteFe())) return Optional.of(Why.MISSING);
-        return fuel.held() > 0 ? Optional.empty() : Optional.of(Why.MISSING);
+        if (beam(m) < ignition(m)) return Optional.of(Why.MISSING);
+        return fuel.held() >= rings(m) ? Optional.empty() : Optional.of(Why.MISSING);
     }
 
     /** Lights the plasma, spending the ignition's beam charge. True if it lit (or was lit). */
     public static boolean ignite(FormedMachine m, Fuel fuel) {
         if (lit(m)) return true;
         if (cannotIgnite(m, fuel).isPresent() || !(m instanceof BlockEntity be)) return false;
-        BeamCharge.drain(be, ServiceWork.cost(m, igniteFe()));
+        BeamCharge.drain(be, ignition(m));
+        m.data().putInt("lit_rings", rings(m));
         m.data().putBoolean(LIT, true);
         m.data().putInt(BURN, 0);
         m.changed();
@@ -153,20 +160,27 @@ public final class FusionReactor implements FormedBehaviour {
      */
     public static long burn(FormedMachine m, int ticks, Fuel fuel) {
         if (!lit(m)) return 0;
+        int rings = rings(m);
+        if (rings != Math.max(1, m.data().getInt("lit_rings"))) {
+            m.data().putBoolean(LIT, false);
+            m.data().putInt(BURN, 0);
+            m.changed();
+            return 0;
+        }
         int burn = m.data().getInt(BURN);
         if (burn <= 0) {
-            if (fuel.draw(1) == 0) {
+            if (fuel.held() < rings || fuel.draw(rings) != rings) {
                 m.data().putBoolean(LIT, false);
                 m.changed();
                 m.level().playSound(null, m.controllerPos(), SoundEvents.BEACON_DEACTIVATE, SoundSource.BLOCKS, 1f, 0.6f);
                 return 0;
             }
             burn += burnTicks();
-            MachineRecord.add(m, 1);
+            MachineRecord.add(m, rings);
         }
         int run = Math.min(ticks, burn);
         m.data().putInt(BURN, burn - run);
-        long made = Math.min(bufferCap() - energy(m), (long) run * fePerTick());
+        long made = Math.min(bufferCap() * rings - energy(m), (long) run * fePerTick() * rings);
         if (made > 0) m.data().putLong(ENERGY, energy(m) + made);
         m.changed();
         return Math.max(0, made);
@@ -210,8 +224,8 @@ public final class FusionReactor implements FormedBehaviour {
 
     @Override
     public Tell tell(FormedMachine m, String part) {
-        if (POWER_PORT.equals(part)) return Tell.Reading.of(Tell.Dial.of(Cue.Gauge.FUEL, energy(m) / (double) bufferCap(), new ItemStack(Items.REDSTONE)));
-        if (LASER_PORT.equals(part)) return Tell.Reading.of(Tell.Dial.of(Cue.Gauge.HEAT, lit(m) ? 1.0 : Math.min(1.0, beam(m) / (double) ServiceWork.cost(m, igniteFe())), new ItemStack(Items.BLAZE_POWDER)));
+        if (POWER_PORT.equals(part)) return Tell.Reading.of(Tell.Dial.of(Cue.Gauge.FUEL, energy(m) / (double) capacity(m), new ItemStack(Items.REDSTONE)));
+        if (LASER_PORT.equals(part)) return Tell.Reading.of(Tell.Dial.of(Cue.Gauge.HEAT, lit(m) ? 1.0 : Math.min(1.0, beam(m) / (double) ignition(m)), new ItemStack(Items.BLAZE_POWDER)));
         return null;
     }
 
@@ -230,7 +244,7 @@ public final class FusionReactor implements FormedBehaviour {
                 if (b.isEmpty()) Cue.no(sp, at, Why.MISSING);
                 else Cue.glance(sp, at, Cue.Gauge.FILL, DaylightBreeder.tritium(b.get()) / (double) DaylightBreeder.tritiumCap(), new ItemStack(Items.GLASS_BOTTLE));
             }
-            case POWER_PORT -> Cue.glance(sp, at, Cue.Gauge.FUEL, energy(m) / (double) bufferCap(), new ItemStack(Items.REDSTONE));
+            case POWER_PORT -> Cue.glance(sp, at, Cue.Gauge.FUEL, energy(m) / (double) capacity(m), new ItemStack(Items.REDSTONE));
             default -> { return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION; }
         }
         return ItemInteractionResult.CONSUME;
@@ -266,7 +280,7 @@ public final class FusionReactor implements FormedBehaviour {
 
         @Override public int getEnergyStored() { return (int) Math.min(Integer.MAX_VALUE, energy(m)); }
 
-        @Override public int getMaxEnergyStored() { return (int) Math.min(Integer.MAX_VALUE, bufferCap()); }
+        @Override public int getMaxEnergyStored() { return (int) Math.min(Integer.MAX_VALUE, Math.max(capacity(m), energy(m))); }
 
         @Override public boolean canExtract() { return true; }
 

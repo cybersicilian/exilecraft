@@ -1,0 +1,45 @@
+{
+  "bay": {
+    "effect": "Adds one vessel of feed and digestion capacity. Each new vessel needs one extra warm-up cycle.",
+    "start": [
+      2,
+      -1,
+      -2
+    ],
+    "step": [
+      3,
+      0,
+      0
+    ],
+    "limit": 3,
+    "keys": {
+      "C": "create:copper_casing",
+      "G": "minecraft:green_stained_glass",
+      "P": "create:fluid_pipe",
+      "A": "minecraft:air"
+    },
+    "layers": [
+      [
+        "CCC",
+        "CCC",
+        "CCC"
+      ],
+      [
+        "CCC",
+        "PAP",
+        "GGG"
+      ],
+      [
+        "CCC",
+        "CAC",
+        "GGG"
+      ],
+      [
+        "CCC",
+        "CPC",
+        "CCC"
+      ]
+    ],
+    "name": "Vessel"
+  }
+}
