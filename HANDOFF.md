@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 17:33 MST, by codex-mcp-client: Refreshed Exilecraft MOTDs with 48 title lines, reload rotation, compact placement and two-line private and playtest greetings. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 17:35 MST, by codex-mcp-client: 8bf36fdb9 · Parched rooms dry mud, roots, sponges and moss and raise fire odds (#3725). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -82,6 +82,8 @@ Additional current work is recorded in [the current state archive](docs/handoff/
 
 ## Current state
 
+**2026-12-27 · #3725** · Below 15% humidity, [parched rooms](docs/rooms.md#parched-rooms) dry mud, roots, sponges and mossy masonry. Exposed fuels raise existing fire odds after three samples. 72 tests passed. No Gradle or game.
+
 **2026-12-27 · MOTDs** · [48 title splashes](pack/config/fancymenu/assets/exilecraft_splashes.txt) redraw on menu reload. New private and playtest servers have two-line greetings. Existing private MOTDs and Chronicle loading lore stay intact. 43 offline tests and font checks passed. No build or deploy.
 
 **2026-12-27 · #3723** · Closed dry rooms cure wood on racks. Stair benches and heated pans make saunas. Damp now weathers joinery, bales, thatch, masonry and metals. See [rooms](docs/rooms.md). 84 tests passed. Pack unbuilt.
@@ -152,6 +154,7 @@ Further current-state details: [current state archive](docs/handoff/current-stat
 
 ## Triage
 
+- Blocked, S, #3725 — Next requested pack build: verify dry materials, fire odds and recovery.
 - Blocked, S, #3723 — Next requested build: verify curing, sauna and damp transitions in survival.
 - Blocked, S, [#3719](https://github.com/cybersicilian/exilecraft/issues/3719) — Verify racks, pans, armor and packs at the next build.
 - Agents, M, [#3724](https://github.com/cybersicilian/exilecraft/issues/3724) — Recheck 40 station clashes on the release index.
@@ -230,6 +233,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Open work
 
+- [#3725](https://github.com/cybersicilian/exilecraft/issues/3725) — DryRoomsGameTest and survival fire checks.
 - [#3723](https://github.com/cybersicilian/exilecraft/issues/3723) — Run room and rack GameTests plus survival checks.
 - [#3719](https://github.com/cybersicilian/exilecraft/issues/3719) · Run DryingRackClimateGameTest, SaltPanGameTest, TextileRoomGameTest and PartBuilderByHandGameTest. Check armor layers and loom recipes in Survival.
 - [#3724](https://github.com/cybersicilian/exilecraft/issues/3724) · Resolve pre-existing recipe clashes until check_duplicate_recipes.py passes.
@@ -349,11 +353,11 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-27 17:25 MST** · codex-mcp-client · `main` `bd60324`→`7792ea9` (1 commit) · `h-bcf6b0` — Act 10 hints 7792ea9645. All 30 tests passed. **Next:** Check Frontier in #3722. **Decided:** Fix both routes at their source.
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-27 17:35 MST** · codex-mcp-client · `h-6f449b` — 8bf36fdb9 · Parched rooms dry mud, roots, sponges and moss and raise fire odds (#3725). **Next:** Verify DryRoomsGameTest and survival fire recovery in the next requested build. **Issues:** opened #3725.
 - **2026-12-27 17:33 MST** · codex-mcp-client · `h-b41c41` — Refreshed Exilecraft MOTDs with 48 title lines, reload rotation, compact placement and two-line private and playtest greetings. **Next:** Include the pack config in the next regular release.
 - **2026-12-27 17:25 MST** · codex-mcp-client · `h-bcf6b0` — Act 10 hints 7792ea9645. **Next:** Check Frontier in #3722.
 - **2026-12-27 17:25 MST** · me · `h-676bf1` — Refreshed progression coverage and matrix reports for #3714 against an isolated current-source index; earlier commit 716553790 fixed ledger and matrix references. **Next:** Complete #3714 with a full current pack index including immersivelanterns-1.0.7.jar; the shared default index is stale.
 - **2026-12-27 17:04 MST** · codex-mcp-client · `h-65910b` — Sacrificial Plinth #3712 · Nine tiered rituals, offhand sacrifices, storage-only chalices, portable Blood Vessels and animated Dusk UI.
-- **2026-12-27 17:03 MST** · codex-mcp-client · `h-40cc58` — 3803e13498 · Dry-room rack curing, saunas and wider material weathering (#3723). **Next:** Run rack and sauna GameTests and survival checks in the next requested pack build (#3723). **Issues:** opened #3723.
 <!-- /composite:deltas -->
 
 Earlier 27 December entries are in [the dated archive](docs/handoff/deltas-2026-12-27.md). Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
