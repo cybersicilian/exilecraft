@@ -101,9 +101,17 @@ final class GuideReading {
             int n = index.get(s.id());
             if (s == current) c.g().fill(x, y - 2, x + w(), y + 9, PAPER_SHADE);
             c.right(Integer.toString(n + 1), x + 23, y, BRASS_DARK);
-            c.text(Component.literal((s == current ? "› " : "  ") + fit(c, s.title(), w() - 40)),
+            int play = entry.id().equals(GuideReferences.PONDER) ? 15 : 0;
+            c.text(Component.literal((s == current ? "› " : "  ") + fit(c, s.title(), w() - 40 - play)),
                     x + 27, y, s == current ? RED_INK : INK);
-            c.hot().add(x, y - 1, w(), 11, () -> select(n, 0), List.of(Component.literal(s.title())));
+            c.hot().add(x, y - 1, w() - play, 11, () -> select(n, 0), List.of(Component.literal(s.title())));
+            if (play > 0) {
+                c.right("▶", x + w() - 2, y, RED_INK);
+                c.hot().add(x + w() - play, y - 1, play, 11, () -> {
+                    select(n, 0);
+                    references.play(s);
+                }, List.of(tr("guides.scene.watch"), Component.literal(s.title())));
+            }
         }
         search.scroll().arrows(c.g(), c.font(), x, bottom, rows, c.hot());
         if (!trail.isEmpty()) {
@@ -202,6 +210,10 @@ final class GuideReading {
     }
 
     boolean key(int key) {
+        if (key == GLFW.GLFW_KEY_SPACE && entry.id().equals(GuideReferences.PONDER) && !book.sections.isEmpty()) {
+            references.play(book.sections.get(chapter));
+            return true;
+        }
         switch (key) {
             case GLFW.GLFW_KEY_ESCAPE, GLFW.GLFW_KEY_BACKSPACE -> back();
             case GLFW.GLFW_KEY_RIGHT, GLFW.GLFW_KEY_DOWN, GLFW.GLFW_KEY_PAGE_DOWN -> turn(1);

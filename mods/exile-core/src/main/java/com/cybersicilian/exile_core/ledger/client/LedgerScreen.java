@@ -137,6 +137,8 @@ public final class LedgerScreen extends Screen {
     private FishGallery fishGallery;
     private LibraryPage libraryPage;
     private GuidesPage guides;
+    private LedgerFilm.Source sceneIndex;
+    private LedgerFilm film;
     private boolean guideBookmark;
     private BrewsPage brewsPage;
     private ProcessesPage processesPage;
@@ -201,7 +203,44 @@ public final class LedgerScreen extends Screen {
         return advancementsPage;
     }
 
-    void reloadGuides() { guides = null; }
+    void reloadGuides() {
+        stopFilm();
+        sceneIndex = null;
+        guides = null;
+    }
+
+    void watch(LedgerFilm.Request request) {
+        if (search() != null) search().focus(false);
+        stopFilm();
+        hotspots.clear();
+        film = new LedgerFilm(this::findScene, request, this::stopFilm);
+    }
+
+    private LedgerFilm.Clip findScene(LedgerFilm.Request request) {
+        if (!net.neoforged.fml.ModList.get().isLoaded("ponder")) throw new IllegalStateException("Ponder unavailable");
+        if (sceneIndex == null) sceneIndex = new com.cybersicilian.exile_core.compat.ponder.JournalPonder();
+        return sceneIndex.find(request);
+    }
+
+    private void stopFilm() {
+        if (film == null) return;
+        film.release();
+        film = null;
+        hotspots.clear();
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+        if (film != null) film.tick();
+    }
+
+    @Override
+    public void removed() {
+        stopFilm();
+        sceneIndex = null;
+        super.removed();
+    }
 
     private GuidesPage guides() {
         if (guides == null) guides = new GuidesPage(this);
@@ -280,7 +319,7 @@ public final class LedgerScreen extends Screen {
 
     /** The thing under the mouse, or null. */
     @Nullable
-    Thing thingUnder() { return things() == null ? null : things().under(mouseX(), mouseY()); }
+    Thing thingUnder() { return film != null || things() == null ? null : things().under(mouseX(), mouseY()); }
 
     private double mouseX() { return minecraft.mouseHandler.xpos() * width / minecraft.getWindow().getScreenWidth() / k; }
 
@@ -348,11 +387,11 @@ public final class LedgerScreen extends Screen {
         renderBackground(g, mouseX, mouseY, partialTick);
         g.pose().pushPose();
         g.pose().scale(k, k, 1f);
-        List<Component> tip = ledger(g, (int) (mouseX / k), (int) (mouseY / k));
+        List<Component> tip = ledger(g, (int) (mouseX / k), (int) (mouseY / k), partialTick);
         g.pose().popPose();
         if (tip != null && !tip.isEmpty()) g.renderTooltip(font, wrapTip(tip), mouseX, mouseY);
-        else if (things() != null && !book.hover((int) (mouseX / k), (int) (mouseY / k))) things().tip(g, font, mouseX / k, mouseY / k, mouseX, mouseY);
-        if (spread.things() && !settingsOnly() && JeiHold.waiting()) readingNote(g);
+        else if (film == null && things() != null && !book.hover((int) (mouseX / k), (int) (mouseY / k))) things().tip(g, font, mouseX / k, mouseY / k, mouseX, mouseY);
+        if (film == null && spread.things() && !settingsOnly() && JeiHold.waiting()) readingNote(g);
     }
 
     /** The first Craft spread of a session reads the other recipe books (#3009): this frame says so before the wait. */
@@ -380,7 +419,7 @@ public final class LedgerScreen extends Screen {
     }
 
     /** Draws the book and the open page, and returns the tooltip under the mouse (drawn afterwards, unscaled). */
-    private List<Component> ledger(GuiGraphics g, int mouseX, int mouseY) {
+    private List<Component> ledger(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
         hotspots.clear();
         int overX = mouseX, overY = mouseY;
         if (book.hover(mouseX, mouseY)) mouseX = mouseY = -1;   // a fan covers the page: the page has no mouse
@@ -392,7 +431,8 @@ public final class LedgerScreen extends Screen {
         }
         book.clip(g, k);
         LedgerCtx c = new LedgerCtx(g, font, view, lx, rx, top, bottom, mouseX, mouseY, hotspot, action);
-        switch (spread) {
+        if (film != null) film.draw(c, partialTick);
+        else switch (spread) {
             case GUIDES -> guides().draw(c);
             case DIARY -> diaryPage.draw(c, () -> turnTo(Spread.PLACES, null));
             case SELF -> selfPage.draw(c, () -> turnTo(Spread.DRAFT, null), skillLink);
@@ -433,7 +473,7 @@ public final class LedgerScreen extends Screen {
             case LAST_PAGE -> LastPageSpread.draw(c);
         }
         g.disableScissor();
-        if (guideBookmark) {
+        if (film == null && guideBookmark) {
             String back = "↶ " + tr("tab.guides").getString();
             int x = rx + 2, y = bottom + 2;
             if (font.width(back) > LedgerCtx.w() / 2 - 22) back = "↶";
@@ -549,6 +589,7 @@ public final class LedgerScreen extends Screen {
     }
 
     void turnTo(Spread s, Skill skill) {
+        stopFilm();
         if (s == spread && skill == open) return;
         guideBookmark = false;
         multiblocks.cancelDrag();
@@ -578,6 +619,7 @@ public final class LedgerScreen extends Screen {
 
     /** The open page's search line; null on a page that is not a list. */
     private ListSearch<?> search() {
+        if (film != null) return null;
         return switch (spread) {
             case SKILLS -> open == null ? skillPages.search : null;
             case FORMS -> null;
@@ -604,6 +646,17 @@ public final class LedgerScreen extends Screen {
     @Override
     public boolean mouseClicked(double screenX, double screenY, int button) {
         double mouseX = screenX / k, mouseY = screenY / k;
+        Hotspot hit = under((int) mouseX, (int) mouseY);
+        if (film != null) {
+            if (button == 1) stopFilm();
+            else if (button == 0 && hit != null && hit.click != null) hit.click.run();
+            return true;
+        }
+        // The small station play mark sits on an item. Give that corner priority over recipe lookup.
+        if (button == 0 && hit != null && hit.click instanceof WatchMark watch) {
+            watch.run();
+            return true;
+        }
         ListSearch<?> search = search();
         if (search != null) search.focus(false);   // a click on the line takes it back
         if (spread == Spread.MULTIBLOCKS && multiblocks.viewport() != null
@@ -625,6 +678,7 @@ public final class LedgerScreen extends Screen {
 
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
+        if (film != null) return true;
         ListSearch<?> search = search();
         if (spread == Spread.MULTIBLOCKS && mouseX / k >= rx && !book.hover((int) (mouseX / k), (int) (mouseY / k))) {
             // Some trackpads report a shifted vertical wheel on the horizontal axis.
@@ -655,6 +709,7 @@ public final class LedgerScreen extends Screen {
 
     @Override
     public boolean mouseDragged(double mouseX, double mouseY, int button, double dragX, double dragY) {
+        if (film != null) return true;
         if (spread == Spread.MULTIBLOCKS && multiblocks.viewport() != null
                 && multiblocks.viewport().move(mouseX / k, mouseY / k, button)) return true;
         return settings.mouseDragged(mouseX / k, mouseY / k, dragX / k, dragY / k)
@@ -682,6 +737,11 @@ public final class LedgerScreen extends Screen {
 
     @Override
     public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+        if (film != null) {
+            if (!film.key(keyCode) && (LedgerClient.OPEN.matches(keyCode, scanCode) || minecraft.options.keyInventory.matches(keyCode, scanCode)))
+                onClose();
+            return true;
+        }
         if (settings.keyPressed(spread, keyCode, scanCode)) return true;
         if (spread == Spread.GUIDES && guides().key(keyCode, scanCode, modifiers)) return true;
         ListSearch<?> search = search();

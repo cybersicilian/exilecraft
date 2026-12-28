@@ -25,8 +25,27 @@ def check():
         assert not re.search(r'\b(setScreen|openBookGUI|openGuide|openMenu|openGui|OPEN_GUIDE)\b', path.read_text()), path
     assert 'OPEN_GUIDE' not in (LEDGER / 'Ledger.java').read_text()
     lang = json.loads((CORE / 'resources/assets/exile_core/lang/en_us.json').read_text())
+    # The four sets of process, frame, room and skill lessons use their storyboard ids, not item ids.
+    assets = CORE / 'resources/assets/exile_core/ponder'
+    keys = set()
+    for name in ['scenes', 'forms', 'rooms', 'skills']:
+        for key, board in json.loads((assets / (name + '.json')).read_text())['scenes'].items():
+            assert key not in keys and board['components'], key
+            keys.add(key)
+            assert (assets / (key + '.nbt')).is_file(), key
+            assert lang['exile_core.ponder.' + key + '.header'], key
+    print(f'{len(keys)} local storyboards have distinct ids, schematics and guide titles')
+    adapter = (LEDGER.parent / 'compat/ponder/JournalPonder.java').read_text()
+    player = (client / 'LedgerFilm.java').read_text()
+    marks = (client / 'WatchMark.java').read_text() + (client / 'RecipesPage.java').read_text()
+    for action in ['setScreen(', 'transitionTo(', 'openItemScene(', 'openScene(']:
+        assert action not in adapter + player + marks, action
+    assert 'scene.renderOverlay(' in adapter and 'renderScene(' in adapter
+    assert 'Request.station(' in marks and 'Request.process(' in marks
     references = (client / 'GuideReferences.java').read_text()
     screen = (client / 'LedgerScreen.java').read_text()
+    assert 'Request.chapter(section.id())' in references and 'film.draw(c, partialTick)' in screen
+    assert 'hit.click instanceof WatchMark' in screen
     pages = references.split('List<Spread> PAGES = List.of(')[1].split(');')[0]
     targets = re.findall(r'[A-Z_]+', pages)
     assert len(set(targets)) == len(targets) >= 12

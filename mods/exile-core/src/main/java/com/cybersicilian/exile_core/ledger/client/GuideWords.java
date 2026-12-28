@@ -61,12 +61,20 @@ final class GuideWords {
         var caption = Pattern.compile("(.+\\.ponder\\..+)\\.text_(\\d+)");
         words.forEach((key, value) -> {
             if (!key.contains(".ponder.")) return;
+            if (key.endsWith(".header")) scenes.computeIfAbsent(key.substring(0, key.length() - 7), k -> new TreeMap<>());
             var match = caption.matcher(key);
             if (match.matches()) scenes.computeIfAbsent(match.group(1), k -> new TreeMap<>())
                     .put(Integer.parseInt(match.group(2)), value);
         });
         scenes.forEach((key, lines) -> {
-            b.begin(key, words.getOrDefault(key + ".header", b.named(key)));
+            String title = words.getOrDefault(key + ".header", b.named(key));
+            // A silent demonstration still has a play button and belongs in the index.
+            if (lines.isEmpty()) {
+                b.end();
+                b.sections.add(new GuideBook.Section(key, title, "", List.of(), List.of()));
+                return;
+            }
+            b.begin(key, title);
             lines.values().forEach(b::add);
         });
     }

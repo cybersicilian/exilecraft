@@ -15,6 +15,7 @@ import net.minecraft.resources.ResourceLocation;
 
 /** Named destinations only. Never interpret a mod's text as a command, URL or screen. */
 final class GuideReferences {
+    static final ResourceLocation PONDER = ResourceLocation.parse("create:ponder");
     static final ResourceLocation INDEX = ResourceLocation.parse("exile_core:guide_index");
     private static final List<Spread> PAGES = List.of(BESTIARY, HERBARIUM, LAPIDARY, FISHING, LIBRARY, CATALOGUE,
             SKILLS, MULTIBLOCKS, PROCESSES, PLAN, TREE, PLACES, BREWS, RESEARCH, KEYS, MEALS);
@@ -94,6 +95,12 @@ final class GuideReferences {
     }
 
     int draw(LedgerCtx c, Entry book, GuideBook.Section section, String creature, int y) {
+        if (book.id().equals(PONDER)) {
+            Component watch = tr("guides.scene.watch");
+            c.text(watch, c.rx(), y, LedgerScreen.RED_INK);
+            c.hot().add(c.rx(), y - 1, c.font().width(watch), 11, () -> play(section), List.of(watch));
+            y += 13;
+        }
         List<Link> links = links(c, book, section, creature);
         if (links.isEmpty()) return y;
         int space = w() / links.size(), x = c.rx();
@@ -107,6 +114,10 @@ final class GuideReferences {
         }
         c.g().fill(c.rx(), y + 10, c.rx() + w(), y + 11, LedgerScreen.PAPER_EDGE);
         return y + 15;
+    }
+
+    void play(GuideBook.Section section) {
+        ledger.watch(LedgerFilm.Request.chapter(section.id()));
     }
 
     void recipe(LedgerCtx c, net.minecraft.world.item.ItemStack stack, int x, int y) {

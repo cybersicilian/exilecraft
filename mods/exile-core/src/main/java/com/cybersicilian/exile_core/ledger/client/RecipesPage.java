@@ -27,6 +27,7 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import org.lwjgl.glfw.GLFW;
@@ -186,7 +187,8 @@ final class RecipesPage extends ThingPage {
             net.minecraft.world.item.ItemStack at = m.shown().stack();
             if (HowToKey.hasItemScene(at)) {   // the station has Ponder scenes: a ▶ on its corner plays them
                 c.g().drawString(c.font(), "▶", x + 11, c.top() + HEAD + 9, LedgerScreen.RED_INK, false);
-                c.hot().add(x + 10, c.top() + HEAD + 8, 7, 9, () -> HowToKey.openItemScene(at),
+                c.hot().add(x + 10, c.top() + HEAD + 8, 7, 9,
+                        new WatchMark(LedgerFilm.Request.station(BuiltInRegistries.ITEM.getKey(at.getItem()))),
                         List.of(Component.translatable("exile_core.ledger.processes.watch"),
                                 Component.translatable("exile_core.ledger.processes.watch_tip")));
             }

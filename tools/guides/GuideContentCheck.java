@@ -110,7 +110,11 @@ public final class GuideContentCheck implements GuideBook.Source {
         var first = demo.sections.getFirst();
         require(first.text().equals("Second\n\nUse binding and follow") && first.links().equals(List.of("basics/two", "more")),
                 "formatting or link resolution");
-        check("create", "", 100);
+        var scenes = check("create", "", 167);
+        require(scenes.sections.stream().anyMatch(s -> s.id().equals("create.ponder.analog_lever")
+                && !s.text().isBlank()), "captioned scene");
+        require(scenes.sections.stream().anyMatch(s -> s.id().equals("create.ponder.creative_motor_mojang")),
+                "silent scene missing from index");
         check("betterfishtanks", "", 10);
         check("aether", "", 240);
         check("ars_nouveau", "", 450);
