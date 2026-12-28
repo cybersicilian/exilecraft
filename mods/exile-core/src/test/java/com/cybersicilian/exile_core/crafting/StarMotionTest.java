@@ -38,6 +38,6 @@ class StarMotionTest {
                 }
             }
         }
-        assertEquals(6,shapes.size());
+        assertEquals(8,shapes.size());
     }
 }

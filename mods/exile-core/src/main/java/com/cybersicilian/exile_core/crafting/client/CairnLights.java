@@ -32,8 +32,14 @@ final class CairnLights {
             pose.translate(0,StarMotion.JOIN,0);
             beam(pose,buffers,partial,now,light.main().color,.072f);
             if (light.companion()) {
+                pose.pushPose();
                 pose.translate(.23*Math.cos(Math.PI*t),0,.23*Math.sin(Math.PI*t));
                 beam(pose,buffers,partial,now,StarMotion.RENEWAL.color,.032f);
+                pose.popPose();
+            }
+            if (light.orbit()!=null) {
+                pose.translate(-.31*Math.cos(Math.PI*t),0,-.31*Math.sin(Math.PI*t));
+                beam(pose,buffers,partial,now,light.orbit().color,.045f);
             }
             pose.popPose();
         }
@@ -52,6 +58,11 @@ final class CairnLights {
             StarMotion.horns(t,sparks);
             if (cast.sign==null) {
                 light.main().draw(t,sparks);
+                if (light.orbit()!=null) {
+                    // Keep the field just below the junction, clear of the central sign and Renewal.
+                    var field=new Sparks(v,pose.last().pose(),right,up,light.orbit().color);
+                    light.orbit().draw(t,(x,y,z,r) -> field.at(.74*x,1.43+.46*y,.74*z,.82*r));
+                }
                 if (light.companion()) {
                     pose.translate(0,1.22,0);
                     StarMotion.RENEWAL.draw(t,new Sparks(v,pose.last().pose(),right,up,StarMotion.RENEWAL.color));

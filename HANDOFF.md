@@ -100,7 +100,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-28 · [Nightly .8](https://github.com/cybersicilian/exilecraft/issues/3750)** · h-d65612 owns build, delivery and isolated Tester. Mac restarted at 09:31 and 10:13 MST during separate builds. Cause unknown. Await stability before heavy work. No .8 package or deployment. Include 455f7b7cc and pending Cairn rites and journal. [#3709](docs/native-pressure.md) has focused .7 controls at Compact 6 GiB and Standard 8 GiB. Compact 4 GiB exhausted heap. Leave Garric untouched.
 
-**2026-12-28 · [Ritual Cairn](docs/crafting-stations.md#heartblood-circle) · [#3712](https://github.com/cybersicilian/exilecraft/issues/3712)** · 33 rites, horn arcs, NPC aid, piped cups, Confluence and tier V coil. Tier III Battle and Peace stack locally. Paired v7. Swap redstone tap blocks for bone blocks and dust foci for lapis. Star and cup saves persist. Focused Java, motion and 14 offline checks passed. #3750 owns live checks.
+**2026-12-28 · [Ritual Cairn](docs/crafting-stations.md#heartblood-circle) · [#3712](https://github.com/cybersicilian/exilecraft/issues/3712)** · 33 rites, horn arcs, NPC aid, piped cups, Confluence and tier V coil. A fitted star sustains the live Battle or Peace balance independently of both auras. Opposing casts remove one stack. Paired v7 unchanged. Swap redstone tap blocks for bone blocks and dust foci for lapis. Star and cup saves persist. Focused Java, motion and 14 offline checks passed. #3750 owns live checks.
 
 **2026-12-28 · [Seattle](server/README.md#private-simulation-on-the-seattle-server)** · Private DB restored. 12 towns and 52 residents verified. Keep storage.py on updates.
 
@@ -156,7 +156,7 @@ Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{early
 
 - Human, S, #3715 — On Nightly .6 verify owner, OP, denied guest and live key changes.
 
-- Human, M, #3712 — Verify paired v7, horn effects, allied aid, pipes and FE. Compare Battle and Peace spawn rates at each stack.
+- Human, M, #3712 — Verify paired v7, horn effects, allied aid, pipes and FE. Check Battle and Peace at each stack, timed → star, restart, neutral, damage and repair.
 
 - Human, S, #3713 — On Nightly .6 follow Lead, Silver and Dissonance with two players and verify private arrows and one gift per player.
 
@@ -259,7 +259,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 - [#3715](https://github.com/cybersicilian/exilecraft/issues/3715) · Run ApiKeysTest and OpenAiWriterTest, then verify model probes, isolation, rotation and writing on integrated and dedicated hosts. See [host settings](docs/exile-ai.md#server-api-keys).
 
-- [#3712](https://github.com/cybersicilian/exilecraft/issues/3712) · Run HeartbloodAltarGameTest with Frontier and Iron’s. Check old Beacon → Cairn, one refund, saved stars, Gaia and route credit. On paired v7 check six pages, horn and companion beams, course damage, hostile vs townsperson aid, cancellation, amethyst cues, tap, rod hits, soul binding, summons, weather and boss tray. Check real pipe faces, partial saves, glass arms and keyed coil. Verify NaturalSpawner mixin at startup and compare uncapped natural monster attempts inside and outside 48 m for 0–3 stacks, opposition, overlap, expiry, reload and teardown. Check spawners and passive mobs stay unchanged.
+- [#3712](https://github.com/cybersicilian/exilecraft/issues/3712) · Run HeartbloodAltarGameTest with Frontier and Iron’s. Check old Beacon → Cairn, one refund, saved stars, Gaia and route credit. On paired v7 check six pages, horn and companion beams, course damage, hostile vs townsperson aid, cancellation, amethyst cues, tap, rod hits, soul binding, summons, weather and boss tray. Check real pipe faces, partial saves, glass arms and keyed coil. Verify NaturalSpawner mixin at startup and compare uncapped natural monster attempts inside and outside 48 m for 0–3 stacks, opposition, overlap and expiry. Bind live stacks and check crimson blades or jade lotus after ten minutes, reload, repair, alongside two auras and after teardown. Check spawners and passive mobs stay unchanged.
 
 - [#3713](https://github.com/cybersicilian/exilecraft/issues/3713) · Run CompassBearingGameTest and paired Survival checks, including full inventory, rejoin and Waymark.
 
@@ -348,6 +348,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 
 - **2026-12-28 11:22 MST** · codex-mcp-client · `h-3e5f71` — Tiered services on all 56 families, 1db6ae3f4a (#3759). **Next:** Run service_fittings in the combined build.
+- **2026-12-28 11:22 MST** · codex-mcp-client · `h-6059b6` — Nether Stars sustain Battle and Peace with crimson blades and a jade lotus (#3712). **Next:** #3750 verify timed conversion, opposition, layer break/repair, paired beams, ten minutes plus reload and teardown.
 
 - **2026-12-28 11:21 MST** · codex-mcp-client · `h-662ba4` — Link guide chapters to Ponder lessons (#3750). **Next:** #3750 paired .8 client check Survivalist → Pouring → Moulds and Crucible, Back, search and Space, reload and locks.
 - **2026-12-28 11:11 MST** · codex-mcp-client · `h-bb0fc7` — Advancement icons across all 32 tabs. **Next:** Normal pack and wiki releases carry the data.

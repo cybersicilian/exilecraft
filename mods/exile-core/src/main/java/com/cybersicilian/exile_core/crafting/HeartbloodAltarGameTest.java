@@ -327,6 +327,21 @@ public final class HeartbloodAltarGameTest {
                     HeartbloodCircle.basin(keeper,pos,stars);
                     HeartbloodCircle.basin(keeper,pos,stars);
                     h.assertTrue(stars.getCount()==1 && StarAura.active(level,pos),"one paid star per formed base");
+                    h.assertTrue(CairnSpawns.pressure(level,pos)==2 && StarAura.display(level,pos).main()==StarMotion.BATTLE
+                            && !m.data().contains("cairn_spawn_battle") && !m.data().contains("cairn_spawn_peace"),
+                            "fitting a star captures the live balance without timers");
+                    CairnSpawns.cast(m,battle);
+                    h.assertTrue(CairnSpawns.full(m,battle.action()) && CairnSpawns.pressure(level,pos)==3,"bound cap");
+                    for (int i=0;i<3;i++) CairnSpawns.cast(m,peace);
+                    h.assertTrue(CairnSpawns.pressure(level,pos)==0 && StarAura.display(level,pos).main()==StarMotion.GOLD,
+                            "opposing rites remove the field without removing the star");
+                    CairnSpawns.cast(m,peace);
+                    CairnSpawns.remove(m);
+                    CairnSpawns.refresh(m);
+                    h.assertTrue(CairnSpawns.pressure(level,pos)==-1 && StarAura.display(level,pos).main()==StarMotion.PEACE,
+                            "the sustained peace beam survives reindexing");
+                    h.assertTrue(StarAura.display(m,battle.action()).main()==StarMotion.BATTLE
+                            && StarAura.display(level,pos).main()==StarMotion.PEACE,"preview never changes a binding");
                     checkConfluence(h,at,m,rules);
                     var might=HeartbloodMessages.Action.STAR_MIGHT;
                     var renewal=HeartbloodMessages.Action.STAR_RENEWAL;
@@ -343,8 +358,8 @@ public final class HeartbloodAltarGameTest {
                             && !keeper.hasEffect(MobEffects.REGENERATION),"primary alone at full power");
                     h.assertTrue(StarAura.bind(m,renewal),"renewal binds independently");
                     StarAura.pulse(level,m,5);
-                    h.assertTrue(new StarAura.Display(StarMotion.MIGHT,true).equals(StarAura.display(level,pos)),
-                            "a second beam keeps the primary visible");
+                    h.assertTrue(new StarAura.Display(StarMotion.MIGHT,true,StarMotion.PEACE).equals(StarAura.display(level,pos)),
+                            "both companion beams keep the primary visible");
                     h.assertTrue(keeper.hasEffect(MobEffects.REGENERATION) && CairnWatch.shots(m)==15,"independent rites");
                     var ally=h.spawn(EntityType.WOLF,at.south(3));
                     try {
@@ -360,21 +375,28 @@ public final class HeartbloodAltarGameTest {
                     keeper.removeEffect(MobEffects.DAMAGE_BOOST);
                     keeper.removeEffect(MobEffects.REGENERATION);
                     h.setBlock(at.below(2),Blocks.AIR);
+                    CairnWatch.pulse(m,rules,false);
+                    CairnSpawns.refresh(m);
                     StarAura.pulse(level,m,rules.tier(level,pos));
                     h.assertTrue(new StarAura.Display(StarMotion.GOLD,false).equals(StarAura.display(level,pos)),
-                            "a broken foundation pauses both lights");
+                            "a broken foundation pauses every light");
+                    h.assertTrue(CairnSpawns.bound(m)==-1 && CairnSpawns.pressure(level,pos)==0,"pause without loss");
                     h.assertTrue(!keeper.hasEffect(MobEffects.DIG_SPEED) && !keeper.hasEffect(MobEffects.DAMAGE_BOOST)
                             && !keeper.hasEffect(MobEffects.REGENERATION),"a gap pauses the bound rites");
                     h.setBlock(at.below(2),rules.layers().getFirst().field());
+                    CairnWatch.pulse(m,rules,false);
+                    CairnSpawns.refresh(m);
                     StarAura.pulse(level,m,rules.tier(level,pos));
                     h.assertTrue(keeper.hasEffect(MobEffects.DAMAGE_BOOST) && keeper.hasEffect(MobEffects.REGENERATION),
                             "repair restores both rites");
+                    h.assertTrue(CairnSpawns.pressure(level,pos)==-1,"repair restores the spawn field");
                     h.setBlock(at.below(),Blocks.AIR);
                     StarAura.release(m);
                     var dropped=level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,
                             new net.minecraft.world.phys.AABB(pos).inflate(3), e->e.getItem().is(Items.NETHER_STAR));
                     h.assertTrue(!StarAura.active(level,pos) && dropped.size()==1 && dropped.getFirst().getItem().getCount()==1,
                             "unforming releases the star once");
+                    h.assertTrue(CairnSpawns.pressure(level,pos)==0,"no lingering field after teardown");
                     dropped.getFirst().discard();
                 } finally {
                     MockPlayers.leave(keeper);

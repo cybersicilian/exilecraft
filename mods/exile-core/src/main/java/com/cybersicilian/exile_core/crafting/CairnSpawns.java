@@ -18,7 +18,10 @@ import net.neoforged.neoforge.event.entity.living.MobSpawnEvent;
 public final class CairnSpawns {
     private static final String KEY="cairn_spawn_";
     private static final Map<ServerLevel,Index> ACTIVE=new WeakHashMap<>();
-    private record Field(int radius, long[] timers) {}
+    private static final long[] NO_TIMERS={};
+    private record Field(int radius, long[] timers, int bound) {
+        int count(long now) { return bound>0 ? bound : RitualRules.active(timers,now); }
+    }
     private record Pair(Field battle, Field peace) {}
 
     private static final class Index {
@@ -37,9 +40,9 @@ public final class CairnSpawns {
                 if (b==null) return;
                 for (long t:b.timers) if (t>now) expires=Math.min(expires,t);
                 if (pair.peace!=null) for (long t:pair.peace.timers) if (t>now) expires=Math.min(expires,t);
-                int stacks=RitualRules.active(b.timers,now);
+                int stacks=b.count(now);
                 if (pair.peace!=null && pair.peace.radius>=b.radius)
-                    stacks-=RitualRules.active(pair.peace.timers,now);
+                    stacks-=pair.peace.count(now);
                 if (stacks<=0) return;
                 int r=b.radius;
                 for (int x=(p.getX()-r)>>4;x<=(p.getX()+r)>>4;x++)
@@ -55,11 +58,49 @@ public final class CairnSpawns {
 
     private CairnSpawns() {}
 
+    // One signed balance keeps opposing permanent stacks from trapping a Cairn at both caps.
+    private static final String BOUND=KEY+"bound", PAUSED=KEY+"paused";
+
+    static int bound(FormedMachine m) {
+        return StarAura.charged(m) ? Math.clamp(m.data().getInt(BOUND),-3,3) : 0;
+    }
+
+    static boolean paused(FormedMachine m) { return m.data().getBoolean(PAUSED); }
+
+    static boolean full(FormedMachine m,Action action) {
+        return bound(m)==(action==Action.BATTLE ? 3 : -3);
+    }
+
+    static void release(FormedMachine m) {
+        m.data().remove(BOUND);
+        m.data().remove(PAUSED);
+        remove(m);
+    }
+
+    /** Capture only live stacks on insertion or when loading a charged save with timed rites. */
+    private static void sustain(FormedMachine m) {
+        var data=m.data();
+        if (!data.contains(KEY+"battle") && !data.contains(KEY+"peace")) return;
+        int n=RitualRules.balance(data.getLongArray(KEY+"battle"),data.getLongArray(KEY+"peace"),
+                m.level().getGameTime());
+        for (String key:new String[]{KEY+"battle",KEY+"peace"}) {
+            data.remove(key);
+            data.remove(key+"_range");
+        }
+        data.putInt(BOUND,n);
+        m.changed();
+    }
+
     static void cast(FormedMachine m, Spell spell) {
-        String key=KEY+spell.action().key();
-        long expires=m.level().getGameTime()+20L*spell.seconds();
-        m.data().putLongArray(key,RitualRules.stack(m.data().getLongArray(key),expires));
-        m.data().putInt(key+"_range",spell.radius());
+        if (StarAura.charged(m)) {
+            sustain(m);
+            m.data().putInt(BOUND,RitualRules.shift(bound(m),spell.action()==Action.BATTLE));
+        } else {
+            String key=KEY+spell.action().key();
+            long expires=m.level().getGameTime()+20L*spell.seconds();
+            m.data().putLongArray(key,RitualRules.stack(m.data().getLongArray(key),expires));
+            m.data().putInt(key+"_range",spell.radius());
+        }
         m.changed();
         refresh(m);
     }
@@ -72,25 +113,48 @@ public final class CairnSpawns {
             m.data().remove(key+"_range");
             return null;
         }
-        return new Field(Math.clamp(m.data().getInt(key+"_range"),1,48),times);
+        return new Field(Math.clamp(m.data().getInt(key+"_range"),1,48),times,0);
     }
 
     static int count(FormedMachine m,Action action) {
+        if (StarAura.charged(m)) return Math.max(0,action==Action.BATTLE ? bound(m) : -bound(m));
         return RitualRules.active(m.data().getLongArray(KEY+action.key()),m.level().getGameTime());
     }
 
     static void refresh(FormedMachine m) {
-        if (!(m.level() instanceof ServerLevel level) ||
-                !m.data().contains(KEY+"battle") && !m.data().contains(KEY+"peace")) return;
-        Pair pair=new Pair(read(m,Action.BATTLE),read(m,Action.PEACE));
-        if (pair.battle==null && pair.peace==null) {
-            remove(m);
-            m.changed();
+        if (!(m.level() instanceof ServerLevel level) || !m.data().contains(BOUND)
+                && !m.data().contains(KEY+"battle") && !m.data().contains(KEY+"peace")) return;
+        Pair pair;
+        if (StarAura.charged(m)) {
+            sustain(m);
+            int n=bound(m);
+            Action action=n>0 ? Action.BATTLE : Action.PEACE;
+            var rules=HeartbloodLayout.rules();
+            int tier=m.data().getInt("cairn_tier");
+            var focus=rules==null ? null : rules.rites().stream().filter(r -> r.action()==action).findFirst().orElse(null);
+            boolean pause=n!=0 && (focus==null || tier<focus.minimum());
+            if (pause!=paused(m)) {
+                m.data().putBoolean(PAUSED,pause);
+                m.changed();
+            }
+            if (pause || n==0) {
+                remove(m);
+                if (n==0) m.data().remove(BOUND);
+                return;
+            }
+            int radius=focus.pattern().power(tier-focus.minimum()+1).radius();
+            var field=new Field(radius,NO_TIMERS,Math.abs(n));
+            pair=n>0 ? new Pair(field,null) : new Pair(null,field);
         } else {
-            Index index=ACTIVE.computeIfAbsent(level,l -> new Index());
-            index.fields.put(m.controllerPos().above(),pair);
-            index.dirty=true;
+            pair=new Pair(read(m,Action.BATTLE),read(m,Action.PEACE));
+            if (pair.battle==null && pair.peace==null) {
+                remove(m);
+                m.changed();
+                return;
+            }
         }
+        Index index=ACTIVE.computeIfAbsent(level,l -> new Index());
+        index.dirty|=!pair.equals(index.fields.put(m.controllerPos().above(),pair));
     }
 
     static void remove(FormedMachine m) {
@@ -122,7 +186,7 @@ public final class CairnSpawns {
     }
 
     private static int strength(Field field,double squared,long now) {
-        return field!=null && squared<=field.radius*field.radius ? RitualRules.active(field.timers,now) : 0;
+        return field!=null && squared<=field.radius*field.radius ? field.count(now) : 0;
     }
 
     static int pressure(ServerLevel level, BlockPos pos) {

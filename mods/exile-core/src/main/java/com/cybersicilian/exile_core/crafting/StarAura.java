@@ -22,7 +22,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.phys.Vec3;
 
-/** One star sustains one primary rite plus Renewal. All costs and release checks belong to the circle. */
+/** One star sustains a primary, Renewal and a spawn rite. All costs and release checks belong to the circle. */
 public final class StarAura {
     private static final String SOCKET = "cairn_star", PAID = "cairn_star_paid", RENEWAL = "cairn_renewal";
 
@@ -30,7 +30,10 @@ public final class StarAura {
 
     private StarAura() {}
 
-    public record Display(StarMotion main, boolean companion) {}
+    /** A spawn rite takes the central beam when alone, or a separate orbit beside the aura. */
+    public record Display(StarMotion main, boolean companion, @javax.annotation.Nullable StarMotion orbit) {
+        Display(StarMotion main,boolean companion) { this(main,companion,null); }
+    }
 
     /** Only the server knows the datapack's required layers. Mirror its pulse, including paused rites. */
     private static void illuminate(FormedMachine m, Action primary, boolean main, boolean heal) {
@@ -52,12 +55,15 @@ public final class StarAura {
     public static Display display(FormedMachine m, Action cast) {
         if (!charged(m)) return null;
         if (cast.star()) return new Display(cast.motion,false);
+        if (cast.spawns()) return new Display(cast==Action.BATTLE ? StarMotion.BATTLE : StarMotion.PEACE,false);
+        int n=CairnSpawns.paused(m) ? 0 : CairnSpawns.bound(m);
+        StarMotion field=n>0 ? StarMotion.BATTLE : n<0 ? StarMotion.PEACE : null;
         var data = m.data();
         String key = data.getString(LIGHT);
         for (Action a : HeartbloodMessages.RITES)
             if (a.star() && a.key().equals(key))
-                return new Display(a.motion,data.getBoolean(COMPANION));
-        return new Display(StarMotion.GOLD,false);
+                return new Display(a.motion,data.getBoolean(COMPANION),field);
+        return new Display(field==null ? StarMotion.GOLD : field,false);
     }
 
     public static boolean active(Level level, BlockPos altar) {
@@ -120,6 +126,7 @@ public final class StarAura {
             m.data().putBoolean(PAID,true);
         }
         m.data().putString(SOCKET,"");
+        CairnSpawns.refresh(m);
         m.changed();
         ExileHints.fire(p,"supercharge",m.level().getBlockState(pos),pos);
         Cue.burst(p.serverLevel(),Vec3.atCenterOf(pos).add(0,.65,0),SoundEvents.BEACON_ACTIVATE,
@@ -131,6 +138,7 @@ public final class StarAura {
     static void release(FormedMachine m) {
         if (!(m.level() instanceof ServerLevel level) || !charged(m)) return;
         boolean paid = m.data().getBoolean(PAID);
+        CairnSpawns.release(m);
         m.data().remove(SOCKET);
         m.data().remove(PAID);
         m.data().remove(RENEWAL);
@@ -156,7 +164,8 @@ public final class StarAura {
         boolean main = duration(primary,tier)>0;
         boolean heal = bound(m,Action.STAR_RENEWAL) && duration(Action.STAR_RENEWAL,tier)>0;
         if (!main && !heal) return new Tell.Figure(Tell.Figure.COUNT,icon,Component.translatable(HeartbloodCircle.KEY+
-                (primary==Action.NONE && !bound(m,Action.STAR_RENEWAL) ? "star.cast" : "dormant")));
+                (primary!=Action.NONE || bound(m,Action.STAR_RENEWAL) ? "dormant"
+                        : CairnSpawns.bound(m)!=0 ? "star.bound" : "star.cast")));
         var label = Component.literal("✦ ").append(effect(main ? primary : Action.STAR_RENEWAL).value().getDisplayName());
         if (main && aura.amplifier()==1) label.append(" II");
         if (main && heal) label.append(" + ♥");

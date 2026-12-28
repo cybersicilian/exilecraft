@@ -20,6 +20,14 @@ final class RitualRules {
         return Math.min(3,count);
     }
 
+    static int balance(long[] battle,long[] peace,long now) {
+        return active(battle,now)-active(peace,now);
+    }
+
+    static int shift(int balance,boolean battle) {
+        return Math.clamp(balance+(battle ? 1 : -1),-3,3);
+    }
+
     static int factor(int stacks) { return Math.max(1,4*Math.clamp(stacks,0,3)); }
 
     static final int CUP_MB = 250;
