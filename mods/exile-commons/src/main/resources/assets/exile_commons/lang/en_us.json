@@ -900,6 +900,8 @@
   "exile_commons.room.bakery": "Bakery",
   "exile_commons.room.tannery": "Tannery",
   "exile_commons.room.dye_works": "Dye Works",
+  "exile_commons.room.sauna": "Sauna",
+  "exile_commons.room_need.sauna_stove": "a salt pan directly over a campfire or other heat source",
   "exile_commons.room.bathhouse": "Bathhouse",
   "exile_commons.room.prayer_hall": "Prayer Hall",
   "exile_commons.room.prison_block": "Prison Block",

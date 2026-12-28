@@ -114,4 +114,46 @@ public final class DryingRackClimateGameTest {
             h.succeed();
         });
     }
+
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public static void woodMustStayInsideADryLoft(GameTestHelper h) {
+        Block rack = BuiltInRegistries.BLOCK.get(ResourceLocation.parse("twilightforest:oak_drying_rack"));
+        if (rack == Blocks.AIR) {
+            ExileCore.LOGGER.info("woodMustStayInsideADryLoft: requires Twilight Forest");
+            h.succeed();
+            return;
+        }
+        ServerLevel level = h.getLevel();
+        BlockPos at = loft(h);
+        level.setBlockAndUpdate(at, rack.defaultBlockState());
+        pans(level, at, false);
+        var slot = DryingRacks.read(level, at).slot();
+        var timber = new ItemStack(Items.SPRUCE_LOG);
+        h.assertTrue(slot.insertItem(0, timber, false).isEmpty(), "hang one spruce log");
+        h.assertTrue(DryingRacks.read(level, at).rate() > 0, "dry loft starts curing");
+        BlockEntity be = level.getBlockEntity(at);
+        BlockPos roof = at.above(2);
+        level.removeBlock(roof, false);
+        h.assertTrue(DryingRacks.read(level, at).rate() == 0, "open roof is no curing room");
+        level.setBlockAndUpdate(roof, Blocks.OAK_PLANKS.defaultBlockState());
+        pans(level, at, true);
+        CompoundTag saved = be.saveWithoutMetadata(level.registryAccess());
+        int before = saved.getInt("total_dry_time") - 1;
+        saved.putInt("dry_time", before);
+        be.loadWithComponents(saved, level.registryAccess());
+        h.runAfterDelay(25, () -> {
+            var paused = DryingRacks.read(level, at);
+            h.assertTrue(paused.dried() == before && "dry_room".equals(paused.pause()), "wet loft holds even the last tick");
+            pans(level, at, false);
+        });
+        h.runAfterDelay(55, () -> {
+            be.loadWithComponents(be.saveWithoutMetadata(level.registryAccess()), level.registryAccess());
+            var ready = DryingRacks.read(level, at);
+            h.assertTrue(DryingRacks.done(level, ready), "cured log waits after a reload");
+            ItemStack cured = slot.extractItem(0, 1, false);
+            h.assertTrue(cured.is(com.cybersicilian.exile_core.lumber.CuredWood.LOG.get().asItem()), "take cured timber");
+            h.assertTrue(DryingRacks.recipeFor(level, cured).isEmpty(), "no recuring loop");
+            h.succeed();
+        });
+    }
 }

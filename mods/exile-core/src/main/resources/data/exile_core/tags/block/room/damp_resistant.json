@@ -41,6 +41,15 @@
     {
       "id": "immersiveengineering:stairs_treated_wood_packaged",
       "required": false
-    }
+    },
+    "#exile_core:cured_timber",
+    "minecraft:warped_fence",
+    "minecraft:warped_fence_gate",
+    "minecraft:warped_trapdoor",
+    "minecraft:warped_door",
+    "minecraft:crimson_fence",
+    "minecraft:crimson_fence_gate",
+    "minecraft:crimson_trapdoor",
+    "minecraft:crimson_door"
   ]
 }

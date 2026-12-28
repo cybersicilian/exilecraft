@@ -1,0 +1,9 @@
+{
+  "values": [
+    "minecraft:hay_block",
+    {
+      "id": "farmersdelight:straw_bale",
+      "required": false
+    }
+  ]
+}

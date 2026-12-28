@@ -42,7 +42,7 @@ class RoomCatalogTest {
         try (var in = RoomCatalogTest.class.getResourceAsStream("/assets/exile_commons/lang/en_us.json")) {
             lang = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
         }
-        assertEquals(59, RoomCatalog.types().size());   // 57, the Hunting Lodge (#1818) and the Quay House (#3504)
+        assertEquals(60, RoomCatalog.types().size());   // Includes the sauna (#3723).
         RoomSummary empty = room(Map.of(), Set.of());
         Set<String> names = new HashSet<>();
         for (RoomType t : RoomCatalog.types()) {
@@ -57,6 +57,16 @@ class RoomCatalogTest {
             assertTrue(RoomTypeRules.NEEDS_FIXTURE.contains(t));
             assertEquals(e.requires().size(), RoomTypeNeeds.checks(t, empty).size());
         }
+    }
+
+    @Test
+    void aSaunaNeedsBothAStoveAndASeat() {
+        var seats = Map.of("seat", 2);
+        var traits = Map.of("sauna_stove", 1, "sauna_heated", 1, "sauna_steam", 1);
+        assertEquals(RoomType.SAUNA, best(room(seats, Set.of(), Map.of(), 0, traits)));
+        assertNotEquals(RoomType.SAUNA, best(room(seats, Set.of())));
+        assertNotEquals(RoomType.SAUNA, best(room(Map.of(), Set.of(), Map.of(), 0, traits)));
+        assertTrue(RoomType.SAUNA.is(RoomType.BATHROOM));
     }
 
     @Test

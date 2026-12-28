@@ -1,0 +1,139 @@
+{
+  "values": [
+    "#exile_core:cured_timber",
+    "minecraft:warped_planks",
+    "minecraft:warped_stairs",
+    "minecraft:warped_slab",
+    "minecraft:crimson_planks",
+    "minecraft:crimson_stairs",
+    "minecraft:crimson_slab",
+    {
+      "id": "immersiveengineering:treated_wood_horizontal",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:treated_wood_vertical",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:treated_wood_packaged",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:slab_treated_wood_horizontal",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:slab_treated_wood_vertical",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:slab_treated_wood_packaged",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:stairs_treated_wood_horizontal",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:stairs_treated_wood_vertical",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:stairs_treated_wood_packaged",
+      "required": false
+    },
+    "minecraft:warped_fence",
+    "minecraft:warped_fence_gate",
+    "minecraft:warped_trapdoor",
+    "minecraft:warped_door",
+    "minecraft:crimson_fence",
+    "minecraft:crimson_fence_gate",
+    "minecraft:crimson_trapdoor",
+    "minecraft:crimson_door",
+    {
+      "id": "spawn:rotten_log",
+      "required": false
+    },
+    {
+      "id": "spawn:rotten_wood",
+      "required": false
+    },
+    {
+      "id": "spawn:stripped_rotten_log",
+      "required": false
+    },
+    {
+      "id": "spawn:stripped_rotten_wood",
+      "required": false
+    },
+    {
+      "id": "goety:rotten_log",
+      "required": false
+    },
+    {
+      "id": "goety:rotten_wood",
+      "required": false
+    },
+    {
+      "id": "goety:stripped_rotten_log",
+      "required": false
+    },
+    {
+      "id": "goety:stripped_rotten_wood",
+      "required": false
+    },
+    {
+      "id": "spawn:rotten_stairs",
+      "required": false
+    },
+    {
+      "id": "spawn:rotten_slab",
+      "required": false
+    },
+    {
+      "id": "spawn:rotten_planks",
+      "required": false
+    },
+    {
+      "id": "goety:rotten_stairs",
+      "required": false
+    },
+    {
+      "id": "goety:rotten_slab",
+      "required": false
+    },
+    {
+      "id": "goety:rotten_planks",
+      "required": false
+    },
+    {
+      "id": "spawn:cracked_rotten_planks",
+      "required": false
+    },
+    {
+      "id": "spawn:rotten_fence",
+      "required": false
+    },
+    {
+      "id": "spawn:rotten_fence_gate",
+      "required": false
+    },
+    {
+      "id": "spawn:rotten_trapdoor",
+      "required": false
+    },
+    {
+      "id": "goety:rotten_fence",
+      "required": false
+    },
+    {
+      "id": "goety:rotten_fence_gate",
+      "required": false
+    },
+    {
+      "id": "goety:rotten_trapdoor",
+      "required": false
+    }
+  ]
+}

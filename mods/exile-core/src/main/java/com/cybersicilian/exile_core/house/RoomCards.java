@@ -83,7 +83,12 @@ public final class RoomCards {
         DampRooms.init();
         NeoForge.EVENT_BUS.register(TimberSeal.class);
         NeoForge.EVENT_BUS.addListener((PlayerTickEvent.Post e) -> {
-            if (e.getEntity() instanceof ServerPlayer p && p.tickCount % EVERY == 5) look(p);
+            if (!(e.getEntity() instanceof ServerPlayer p) || p.tickCount % EVERY != 5) return;
+            look(p);
+            if (!p.isSpectator() && p.isAlive() && "sauna".equals(typeOf(p))) {
+                CachedRoom r = roomAt(p.serverLevel(), p.blockPosition());
+                if (r != null && "sauna".equals(r.type) && closed(p.serverLevel(), r.room)) Sauna.visit(p, r.key, r.summary);
+            }
         });
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> LAST.remove(e.getEntity().getUUID()));
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerChangedDimensionEvent e) -> LAST.remove(e.getEntity().getUUID()));
@@ -154,6 +159,30 @@ public final class RoomCards {
         RoomCard card = new RoomCard(cached.key, cached.type, owner(p, level, cached.interior), RoomFacts.of(here),
                 new RoomCard.More(grade(level, feet, cached.room), cached.near, cached.floor));
         return new Found(cached.interior, cached.chunks, cached.stamp, card);
+    }
+
+    /** A card may call an open arch a door. A curing room or steam bath must actually hold its air. */
+    private static boolean closed(ServerLevel level, RoomScan.Room room) {
+        var roofed = Buildings.roofed(level);
+        return room.enclosed() && room.doors().stream().allMatch(d -> LoadedBlockGrid.ready(level, d.x(), d.z()) && roofed.test(d));
+    }
+
+    /** A loaded built room for the rack. A wall-mounted rack may occupy a boundary cell. */
+    public static RoomSummary enclosedAt(ServerLevel level, BlockPos at) {
+        if (!LoadedBlockGrid.ready(level, at)) return null;
+        var grid = new LoadedBlockGrid(level);
+        if (Buildings.open(grid, pos(at))) {
+            CachedRoom r = roomAt(level, at);
+            return r != null && r.interior.contains(pos(at)) && closed(level, r.room) ? r.summary : null;
+        }
+        // A non-walkable rack sits in the shell. Its room is on the free side, usually underneath it.
+        for (var face : net.minecraft.core.Direction.values()) {
+            BlockPos next = at.relative(face);
+            if (!LoadedBlockGrid.ready(level, next) || !Buildings.open(grid, pos(next))) continue;
+            CachedRoom r = roomAt(level, next);
+            if (r != null && r.interior.contains(pos(next)) && closed(level, r.room)) return r.summary;
+        }
+        return null;
     }
 
     /** Cached or freshly scanned room around {@code feet}, keyed by interior and invalidated by dirty chunks (#3419). */
