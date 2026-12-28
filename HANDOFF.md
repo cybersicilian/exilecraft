@@ -64,7 +64,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-**2026-12-27 · [World almanac](https://mc.iancaltabiano.com/world) · [#3737](https://github.com/cybersicilian/exilecraft/issues/3737)** · One searchable table beside map and Chronicle. Verified live at 1280, 390 and 320 px. .6 still publishing one chunk. After Distance.command login follow h-6e179b to install the [conservative fallback](server/README.md#overworld-map). Next pack should include the unbuilt Discoveries view union and PlacesBelowGameTest.
+**2026-12-27 · [World almanac](https://mc.iancaltabiano.com/world) · [#3737](https://github.com/cybersicilian/exilecraft/issues/3737)** · One searchable table beside map and Chronicle. Verified live at 1280, 390 and 320 px. .6 still publishing one chunk. After Distance.command login follow h-6e179b to install the [conservative fallback](server/README.md#overworld-map). Verify .7 Discoveries view union on player login.
 
 **2026-12-27 · [World map](https://mc.iancaltabiano.com/world#atlas) · [#3736](https://github.com/cybersicilian/exilecraft/issues/3736)** · [Map exporter](server/README.md#overworld-map) live on Seattle .6. Verified one witnessed chunk and two pins against the save, mobile and desktop selection, and automatic refresh. Game stayed up. Rollback /opt/exilecraft/world-rollback.MpXXBhVb. During [#3726](https://github.com/cybersicilian/exilecraft/issues/3726) verify Discoveries.visited grows on a new Overworld visit and survives a save.
 
@@ -99,23 +99,23 @@ Further work and its latest recorded status are in the [2026-12-20 status archiv
 Additional current work is recorded in [the current state archive](docs/handoff/current-state-archive.md).
 Additional [earlier Nightly features and test results, mobs and Dynamic Trees](docs/handoff/current-state-2026-12-27-overflow.md).
 
-**2026-12-27 · [Nightly .7](http://exo/#/card/c-39a7a8) · [#3726](https://github.com/cybersicilian/exilecraft/issues/3726)** · h-1a447c owns 2026-12-27/so/work. Ian authorized the cut after committed changes and a free slot. Built 7001070e1, client 5724fe596b2b and host bc3d113da9fa. 391 shared JARs agree, all 543 layers and 18 help assets checked. .6 remains live pending launch checks, launcher 106 and paired delivery. h-36c793 coordinates two live joins.
+**2026-12-27 · [Nightly .7](http://exo/#/card/c-39a7a8) · [#3726](https://github.com/cybersicilian/exilecraft/issues/3726)** · [Published](https://github.com/cybersicilian/exilecraft/issues/3726#issuecomment-8138839250) 7001070e1, client 5724fe596b2b and server bc3d113da9fa. Both profiles reached title. Host fetched the exact archive and reopened 21:22 MST (767, 0/8). Status omits hash. .6 retained. Launcher 106 blocked the Mac install while Minecraft Launcher was open. h-36c793 owns exit clearance and two visits after h-1a447c installs.
 
 **2026-12-27 · Nightly .6:** [Release record](docs/handoff/current-state-2026-12-27-overflow.md#nightly-6-release-record).
 
-**2026-12-27 · Title footer** · [Core](mods/exile-core/src/main/java/com/cybersicilian/exile_core/mixin/ui/TitleBrandingMixin.java) now lays out the installed label and live branding together. Ship the title layout and Core together. Two isolated JUnit tests and four pack tests passed. Check the four rows at regular and compact scale in [#3726](https://github.com/cybersicilian/exilecraft/issues/3726).
+**2026-12-27 · Title footer** · Core and layout shipped together. Two JUnit and four pack tests passed. Check all four rows at regular and compact scale (#3726).
 
-**2026-12-27 · Loading screens** · [Aether trivia](pack/config/aether-startup.toml) is disabled in source for [#3726](https://github.com/cybersicilian/exilecraft/issues/3726). The mod supplied the PayPal tip. Pack tests pin the setting. Exilecraft lore and title splashes are unchanged.
+**2026-12-27 · Loading screens** · [Aether trivia](pack/config/aether-startup.toml) disabled in .7. Pack tests pin the fix. Lore and title splashes unchanged.
 
-**2026-12-27 · [Launcher](launcher/README.md#play)** · Build 105 protects active, migration, rollback and pinned instances. Restore recovered all 445 test JARs. Updates follow the pack.
+**2026-12-27 · [Launcher](launcher/README.md#play)** · 1.1.5 build 106 ships the heap slider and reversible DH exclusion in Compact. Prism and official launcher tested. Restore recovered 445 test JARs.
 
-**2026-12-27 · [Journal multiblocks](docs/multiblocks.md#plans-one-viewer-for-every-multiblock)** · Grid, orbit, zoom, cutaways, folders and sharing. Unbuilt (#3716).
+**2026-12-27 · [Journal multiblocks](docs/multiblocks.md#plans-one-viewer-for-every-multiblock)** · Grid, orbit, zoom, cutaways, folders and sharing. Shipped in .7 (#3716).
 
-**2026-12-27 · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · [.6 Compact](docs/memory-budget.md) joined twice in separate processes. First minute 9.69 / 8.54 GiB, 80 / 61% GC pauses. DH and resolution varied. #3726 rebuild exile-earlywindow and exile-core. Verify [archives and models](docs/compact-archives.md), [tints](docs/compact-memory.md), lighting, atlas, reloads and animation sharing. 8 GB unverified.
+**2026-12-27 · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · [.6 Compact](docs/memory-budget.md) joined twice in separate processes. First minute 9.69 / 8.54 GiB, 80 / 61% GC pauses. DH and resolution varied. [RAM goal](http://exo/#/orchestrator?t=t-e95a3a660d) follows .7 with both rebuilt and 37 file-backed archives. Verify [archives and models](docs/compact-archives.md), [tints](docs/compact-memory.md), lighting, atlas, reloads and animation sharing. 8 GB unverified.
 
 **2026-12-27 · [Foundry Keeper](docs/bosses/06-foundry-keeper.md)** · The Archivist requires the caller's own Act 4 or later and local night. Offline Java analysis and 264 simulated cases passed. Run FoundryGameTest on the next authorized build and check mixed-act visitors in [#3702](https://github.com/cybersicilian/exilecraft/issues/3702).
 
-**2026-12-27 · Sacrificial Plinth [#3712](https://github.com/cybersicilian/exilecraft/issues/3712)** · [15 rites](docs/crafting-stations.md#heartblood-circle) including temporary allies, soul-bound gear and sky changes. Illustrated grimoire and v4 protocol. Unbuilt after .6. Offline checks passed apart from existing index drift.
+**2026-12-27 · Sacrificial Plinth [#3712](https://github.com/cybersicilian/exilecraft/issues/3712)** · [15 rites](docs/crafting-stations.md#heartblood-circle) including temporary allies, soul-bound gear and sky changes. Illustrated grimoire and v4 protocol. Shipped in .7. Offline checks passed apart from existing index drift.
 
 **2026-12-27 · .5 rollback** · Stock 5464d77937f4 / f388de544ff4. Keep 2026-12-27/resu/work inputs and private RAM trial. [#3706](https://github.com/cybersicilian/exilecraft/issues/3706).
 
@@ -135,9 +135,9 @@ Prior alpha and server ZIP checks in 2026-12-27/break. Keep `refs/rescue/exilecr
 
 **2026-12-27 · [Fathom and roads](docs/handoff/current-state-archive/01-current-state-detail.md#fathom-and-roads)** · #3675/#3676 sea founding, #3686 deep fishing and #3678 caravans await real tests. Keep paving disabled where provenance is unknown.
 
-2026-12-27 · [#3726](https://github.com/cybersicilian/exilecraft/issues/3726) · Ship Core, Legends and Tinkers together for .7. The 11 forms and IModifiable drops inherit gem cuts and trim from ID, power and deed. Check native and animated icons, unique claims, rejoin and bench transfer in game.
+2026-12-27 · [#3726](https://github.com/cybersicilian/exilecraft/issues/3726) · Core, Legends and Tinkers shipped together. The 11 forms and IModifiable drops inherit gem cuts and trim from ID, power and deed. Check native and animated icons, unique claims, rejoin and bench transfer in game.
 
-2026-12-27 · [#3726](https://github.com/cybersicilian/exilecraft/issues/3726) · .7 assembly and publication check 543 reviewed paths, sprite bytes and 132 gear textures. Match the logged 543/543 SHA-256 to release.json. All 264 states passed offline.
+2026-12-27 · [#3726](https://github.com/cybersicilian/exilecraft/issues/3726) · .7 verified all 543 reviewed layers, sprite bytes and 132 gear textures. All 264 states passed offline.
 
 [Earlier checks before Nightly 5](docs/handoff/current-state-archive/03a-earlier-checks-before-nightly-5.md#earlier-checks-before-nightly-5) · Installer, kitchen, combat, landmarks, Fathom and Tread.
 
@@ -149,7 +149,7 @@ Further current-state details: [current state archive](docs/handoff/current-stat
 - Blocked, S, #3733 — Verify open and closed vents in pack.
 - Blocked, S, #3730 — Test steam and fire rates in pack.
 - Agents, S, [#3728](https://github.com/cybersicilian/exilecraft/issues/3728) — Restore the installer fixture so all nine backup tests pass.
-- Blocked, L, [#3726](https://github.com/cybersicilian/exilecraft/issues/3726) — Verify paired .7, both profiles and rollback before publishing.
+- Blocked, L, [#3726](https://github.com/cybersicilian/exilecraft/issues/3726) — Verify Mac activation when the idle launcher exits.
 
 - Blocked, S, [#3719](https://github.com/cybersicilian/exilecraft/issues/3719) — Verify racks, pans, armor and packs at the next build.
 - Agents, M, [#3724](https://github.com/cybersicilian/exilecraft/issues/3724) — Recheck 40 station clashes on the release index.
@@ -235,7 +235,8 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 - [#3730](https://github.com/cybersicilian/exilecraft/issues/3730) — CombinedClimateGameTest and survival checks.
 - [#3729](https://github.com/cybersicilian/exilecraft/issues/3729) — ThermalRoomsGameTest and survival checks.
 - [#3728](https://github.com/cybersicilian/exilecraft/issues/3728) — Include the pack version helper in the installer backup test fixture.
-- [#3726](https://github.com/cybersicilian/exilecraft/issues/3726) · Reconcile #3709 follow-up and artwork with the [chat list](http://exo/#/card/c-39a7a8) before tagging.
+- [#3726](https://github.com/cybersicilian/exilecraft/issues/3726) · Use 2026-12-27/so/work/Update.java with 106 when cleared. Verify with verify_client.py before #3709, then check account portraits and rejoin.
+- [#3744](https://github.com/cybersicilian/exilecraft/issues/3744) · Check and repair three Every Compat cured furniture textures in both profiles.
 
 - [#3725](https://github.com/cybersicilian/exilecraft/issues/3725) — DryRoomsGameTest and survival fire checks.
 - [#3723](https://github.com/cybersicilian/exilecraft/issues/3723) — Run room and rack GameTests plus survival checks.
