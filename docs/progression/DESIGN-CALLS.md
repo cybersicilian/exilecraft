@@ -1,5 +1,14 @@
 # Design calls from the progression ledger
 
+## Catalytic Plant (2026-12-28, #3762)
+
+An Act 7 operator installs a physical sample. Where the material depends on
+an encounter, the plant also checks the world's existing victory record.
+This preserves the first discovery and supports unattended production in a
+shared factory. Only feed, Liquid Resonance and FE are consumed. The
+[batch table](../catalytic-plant.md) sets higher costs for scarce materials.
+The original acquisition and crafting routes stay available.
+
 ## Resonium crystallization (2026-12-28, #3761)
 
 Keep Starglass milling for early dust. Act 7's Industrial Chiller (Engineering 46)

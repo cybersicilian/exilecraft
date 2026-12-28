@@ -46,6 +46,7 @@
     ],
     "wet": [
       "exile_core:gas_wash_plant",
+      "exile_core:catalytic_plant",
       "exile_core:dissolving_plant",
       "exile_core:sintering_furnace",
       "exile_core:reclaimer",

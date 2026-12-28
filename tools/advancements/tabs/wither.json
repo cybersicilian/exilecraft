@@ -1163,6 +1163,27 @@
         "minecraft:ghast_tear"
       ]
     },
+    "frame_catalytic_plant": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "route_current"
+      ],
+      "icon": "minecraft:amethyst_block",
+      "title": "Catalytic Plant",
+      "description": "Strike the frame with a hammer. Keep a sample in the plant and supply feed, power and Liquid Resonance for each batch.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:formed",
+          "match": "exile_core:catalytic_plant",
+          "say": "Form the Catalytic Plant"
+        }
+      ],
+      "recipe_items": [
+        "minecraft:amethyst_block"
+      ]
+    },
     "frame_deep_bore": {
       "pillar": "make",
       "required": false,

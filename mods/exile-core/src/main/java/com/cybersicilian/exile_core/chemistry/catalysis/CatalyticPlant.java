@@ -1,0 +1,295 @@
+package com.cybersicilian.exile_core.chemistry.catalysis;
+
+import static com.cybersicilian.exile_core.chemistry.catalysis.PlantStores.*;
+
+import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.multiblock.MultiblockDefinition;
+import com.cybersicilian.exile_core.multiblock.MultiblockTable;
+import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
+import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
+import com.cybersicilian.exile_core.multiblock.form.FormedEnergyFaces;
+import com.cybersicilian.exile_core.multiblock.form.FormedFluidFaces;
+import com.cybersicilian.exile_core.multiblock.form.FormedFluidFaces.Tank;
+import com.cybersicilian.exile_core.multiblock.form.FormedItemFaces;
+import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
+import com.cybersicilian.exile_core.multiblock.form.FormedStock;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanelSource;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanels;
+import com.cybersicilian.exile_core.multiblock.panel.MachineRecord;
+import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
+import com.cybersicilian.exile_core.progress.Acts;
+import java.util.List;
+import java.util.Map;
+import java.util.function.BiPredicate;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.phys.BlockHitResult;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.neoforge.common.util.FakePlayer;
+import net.neoforged.neoforge.fluids.FluidUtil;
+
+/** A player seats the original once. The powered plant can then work while its operator is away. */
+@EventBusSubscriber(modid = ExileCore.MODID)
+public final class CatalyticPlant implements FormedBehaviour, MachinePanelSource {
+    static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "catalytic_plant");
+    static final CatalyticPlant INSTANCE = new CatalyticPlant();
+    private static final String KEY = "exile_core.catalysis.", NEXT = "next";
+    private static volatile BiPredicate<ServerLevel, String> unlocked = (level, flag) -> false;
+    private static MultiblockDefinition cached;
+    private static Catalysis rules = new Catalysis(Integer.MAX_VALUE, Map.of());
+
+    private CatalyticPlant() {}
+
+    public static void progression(BiPredicate<ServerLevel, String> check) { unlocked = check; }
+
+    @SubscribeEvent
+    public static void setup(FMLCommonSetupEvent event) {
+        FormBehaviours.register(ID, INSTANCE);
+        FormedEnergyFaces.register(INSTANCE, (m, level, part) -> POWER.equals(part) ? charge(m) : null);
+        FormedFluidFaces.register(INSTANCE, (m, level, part) -> switch (part) {
+            case TANK -> carrier(m);
+            case OUT -> product(m);
+            default -> null;
+        });
+        FormedItemFaces.register(INSTANCE, (m, level, part) -> face(m, part));
+    }
+
+    /** Re-read on a datapack change. A removed or invalid recipe leaves its original retrievable. */
+    static Catalysis rules() {
+        var definition = MultiblockTable.INSTANCE.get(ID).orElse(null);
+        if (definition != cached) {
+            cached = definition;
+            rules = new Catalysis(Integer.MAX_VALUE, Map.of());
+            if (definition != null) {
+                try {
+                    rules = Catalysis.read(definition.properties().getAsJsonObject("catalysis"));
+                } catch (RuntimeException e) {
+                    ExileCore.LOGGER.error("Cannot load catalytic recipes", e);
+                }
+            }
+        }
+        return rules;
+    }
+
+    static Catalysis.Route route(FormedMachine m) {
+        return rules().routes().get(id(held(m, SAMPLE)));
+    }
+
+    private static boolean earned(FormedMachine m, String flag) {
+        return m.level() instanceof ServerLevel level && unlocked.test(level, flag);
+    }
+
+    private static void give(Player p, ItemStack stack) {
+        if (!stack.isEmpty() && !p.getInventory().add(stack)) p.drop(stack, false);
+    }
+
+    private static void hint(Player p, String key, Object... args) {
+        p.displayClientMessage(Component.translatable(KEY + key, args), true);
+    }
+
+    /** Neither template slot is a capability. Taking the sample also releases its companion and unused feed. */
+    private static void seat(FormedMachine m, ServerPlayer p, String part, ItemStack stack) {
+        var current = held(m, part);
+        if (stack.isEmpty()) {
+            if (current.isEmpty()) {
+                var r = route(m);
+                if (CATALYST.equals(part) && r != null && r.catalyst() != null)
+                    hint(p, "needs", item(r.catalyst()).getHoverName());
+                else hint(p, "guide");
+                return;
+            }
+            m.data().remove(part);
+            m.data().remove(NEXT);
+            if (SAMPLE.equals(part)) {
+                var second = held(m, CATALYST);
+                m.data().remove(CATALYST);
+                var s = stock(m);
+                var left = s.clearBed();
+                save(m, s);
+                give(p, second);
+                left.forEach(a -> give(p, a));
+            }
+            m.changed();
+            give(p, current);
+            return;
+        }
+        if (!current.isEmpty()) { hint(p, "occupied"); return; }
+        var book = rules();
+        boolean first = SAMPLE.equals(part);
+        var r = first ? book.routes().get(id(stack)) : route(m);
+        if (r == null) { hint(p, "guide"); return; }
+        int reached = Acts.of(p);
+        if (reached < book.act()) { hint(p, "act", book.act()); return; }
+        if (!book.mayInstall(reached, r.sample(), f -> earned(m, f))) { hint(p, "sealed"); return; }
+        if (!first && !id(stack).equals(r.catalyst())) {
+            if (r.catalyst() == null) hint(p, "single");
+            else hint(p, "needs", item(r.catalyst()).getHoverName());
+            return;
+        }
+        m.data().put(part, stack.split(1).save(m.level().registryAccess()));
+        m.data().remove(NEXT);
+        m.changed();
+        if (first && r.catalyst() != null) hint(p, "needs", item(r.catalyst()).getHoverName());
+        else hint(p, "cost", r.units(), feedIcon(r).getHoverName(), r.mb(), r.fe());
+    }
+
+    @Override public ItemInteractionResult use(FormedMachine m, String part, Player player, InteractionHand hand,
+                                                ItemStack stack, BlockHitResult hit) {
+        if (m.level().isClientSide()) return ItemInteractionResult.SUCCESS;
+        if (!(player instanceof ServerPlayer p) || p instanceof FakePlayer) return ItemInteractionResult.FAIL;
+        switch (part) {
+            case SAMPLE, CATALYST -> seat(m, p, part, stack);
+            case FEED -> {
+                if (stack.isEmpty()) {
+                    var s = stock(m);
+                    var left = s.clearBed();
+                    save(m, s);
+                    left.forEach(a -> give(p, a));
+                } else {
+                    var rest = new Inlet(m).insertItem(0, stack, false);
+                    if (rest.getCount() == stack.getCount()) hint(p, "feed");
+                    else stack.setCount(rest.getCount());
+                }
+            }
+            case OUT -> {
+                if (stack.isEmpty()) {
+                    var s = stock(m);
+                    var made = s.lift(-1);
+                    save(m, s);
+                    made.forEach(a -> give(p, a));
+                } else FluidUtil.interactWithFluidHandler(p, hand, product(m));
+            }
+            case TANK -> {
+                if (!FluidUtil.interactWithFluidHandler(p, hand, carrier(m))) hint(p, "liquid");
+            }
+            default -> { return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION; }
+        }
+        return ItemInteractionResult.CONSUME;
+    }
+
+    @Override public void unforming(FormedMachine m) {
+        var s = stock(m);
+        var drops = new java.util.ArrayList<>(s.clearBed());
+        drops.addAll(s.lift(-1));
+        for (String key : List.of(SAMPLE, CATALYST)) {
+            drops.add(held(m, key));
+            m.data().remove(key);
+        }
+        m.data().remove("stock");
+        for (var stack : drops) if (!stack.isEmpty()) Block.popResource(m.level(), m.controllerPos().above(), stack);
+    }
+
+    private static Catalysis.Stop check(FormedMachine m, Catalysis.Route r, FormedStock s) {
+        return r.check(f -> earned(m, f), id(held(m, CATALYST)), accepts(r, s.kind()) ? s.count() : 0,
+                room(m, s, r), charge(m).getEnergyStored(), Tank.held(m, LIQUID).getAmount());
+    }
+
+    @Override public boolean ticks() { return true; }
+
+    @Override public void serverTick(FormedMachine m) {
+        long now = m.level().getGameTime();
+        if (!m.data().contains(SAMPLE) || now < m.data().getLong(NEXT)
+                || Math.floorMod(now + m.controllerPos().asLong(), 5) != 0) return;
+        if (!MachineSettings.running(m)) return;
+        var r = route(m);
+        if (r == null) return;
+        var upgrades = MachinePanels.upgrades(m).stats();
+        if (!m.data().contains(NEXT) || produce(m, upgrades.jobs()) > 0) {
+            m.data().putLong(NEXT, now + upgrades.ticks(r.ticks()));
+            m.changed();
+        }
+    }
+
+    /** No external inventory callbacks during a batch. Backpressure stops before any resource is spent. */
+    static int produce(FormedMachine m, int jobs) {
+        var r = route(m);
+        if (r == null) return 0;
+        var s = stock(m);
+        int done = 0;
+        while (done < jobs && check(m, r, s) == Catalysis.Stop.READY) {
+            if (!FormedEnergyFaces.Charge.spend(m, POWER, r.fe())) break;
+            Tank.use(m, LIQUID, r.mb());
+            s.use(r.units());
+            if (r.fluid() != null) Tank.put(m, PRODUCT, Catalysis.TANK, fluid(r));
+            else s.lay(item(r.sample()).copyWithCount(r.amount()));
+            done++;
+        }
+        if (done > 0) {
+            MachineRecord.add(m, done);
+            save(m, s);
+        }
+        return done;
+    }
+
+    @Override public List<MachineSettings.Def> settings() { return List.of(MachineSettings.RUN, MachineSettings.REDSTONE); }
+
+    @Override public List<MachinePanel.Gauge> gauges(FormedMachine m) {
+        int mb = Tank.held(m, LIQUID).getAmount(), fe = charge(m).getEnergyStored();
+        var s = stock(m);
+        return List.of(new MachinePanel.Gauge(Cue.Gauge.FILL, Items.BUCKET, mb / (float) Catalysis.TANK,
+                        Integer.toString(mb), "exile_core.machine.unit.mb", KEY + "carrier"),
+                new MachinePanel.Gauge(Cue.Gauge.FUEL, Items.REDSTONE, fe / (float) Catalysis.POWER,
+                        Integer.toString(fe), "exile_core.machine_shop.panel.unit.fe", "exile_core.machine_shop.panel.gauge.charge"),
+                new MachinePanel.Gauge(Cue.Gauge.PROGRESS, s.kind().isEmpty() ? Items.HOPPER : s.kind().getItem(), s.count() / 64f,
+                        Integer.toString(s.count()), "", KEY + "stock"));
+    }
+
+    @Override public MachinePanel.Flow flow(FormedMachine m) {
+        var r = route(m);
+        if (r == null) return MachinePanel.Flow.NONE;
+        var sample = held(m, SAMPLE);
+        var inputs = new java.util.ArrayList<MachinePanel.Buffer>();
+        inputs.add(new MachinePanel.Buffer(sample, 1f, Cue.Gauge.FILL.tint, true, sample.getHoverName()));
+        if (r.catalyst() != null) {
+            var catalyst = item(r.catalyst());
+            boolean seated = r.catalyst().equals(id(held(m, CATALYST)));
+            inputs.add(new MachinePanel.Buffer(catalyst, seated ? 1f : 0f, Cue.Gauge.FILL.tint, true, catalyst.getHoverName()));
+        }
+        var s = stock(m);
+        var feed = feedIcon(r);
+        inputs.add(new MachinePanel.Buffer(feed.copyWithCount(r.units()), Math.min(1f, s.count() / (float) r.units()),
+                Cue.Gauge.FILL.tint, false, Component.translatable(KEY + "cost", r.units(), feed.getHoverName(), r.mb(), r.fe())));
+        var output = item(r.sample()).copyWithCount(r.fluid() == null ? r.amount() : 1);
+        float fill = r.fluid() == null ? (float) s.table().stream().mapToDouble(i -> (double) i.getCount() / i.getMaxStackSize()).sum() / s.slots()
+                : Tank.held(m, PRODUCT).getAmount() / (float) Catalysis.TANK;
+        long left = m.data().getLong(NEXT) - m.level().getGameTime();
+        int duration = MachinePanels.upgrades(m).stats().ticks(r.ticks());
+        float progress = left <= 0 ? 0f : Math.max(0f, 1f - left / (float) duration);
+        return new MachinePanel.Flow(inputs, progress,
+                List.of(new MachinePanel.Buffer(output, fill, Cue.Gauge.FILL.tint, false, output.getHoverName())));
+    }
+
+    @Override public MachinePanel.State state(FormedMachine m) {
+        if (!MachineSettings.running(m)) return MachineSettings.stopped(m);
+        var r = route(m);
+        if (r == null) return need(m, SAMPLE, "guide", ItemStack.EMPTY);
+        return switch (check(m, r, stock(m))) {
+            case SEALED -> need(m, SAMPLE, "sealed", ItemStack.EMPTY);
+            case CATALYST -> need(m, CATALYST, "needs", item(r.catalyst()), item(r.catalyst()).getHoverName());
+            case FEED -> need(m, FEED, "cost", feedIcon(r), r.units(), feedIcon(r).getHoverName(), r.mb(), r.fe());
+            case FULL -> need(m, OUT, "full", ItemStack.EMPTY);
+            case POWER -> need(m, POWER, "power", new ItemStack(Items.REDSTONE), r.fe());
+            case LIQUID -> need(m, TANK, "fill", new ItemStack(Items.BUCKET), r.mb());
+            case READY -> MachinePanel.State.of(MachinePanel.Kind.WORKING,
+                    Component.translatable(KEY + "working", held(m, SAMPLE).getHoverName()));
+        };
+    }
+
+    private static MachinePanel.State need(FormedMachine m, String part, String why, ItemStack icon, Object... args) {
+        var at = m.layout().cellsOf(part).stream().findFirst().map(m::worldPos).orElse(m.controllerPos());
+        return MachinePanel.State.of(icon.isEmpty() ? MachinePanel.Kind.BLOCKED : MachinePanel.Kind.STARVED,
+                Component.translatable(KEY + why, args)).pointing(at, icon);
+    }
+}

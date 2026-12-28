@@ -23185,6 +23185,11 @@
    ],
    "feeds": [
     {
+     "to": "exile_core:catalytic_plant",
+     "via": "fluid",
+     "what": "Liquid Resonance for each batch"
+    },
+    {
      "to": "oritech:machines",
      "via": "fluid",
      "what": "the Industrial Chiller crystallizes 250 mB of Liquid Resonance into one Resonium Dust"
@@ -29080,6 +29085,34 @@
    ]
   },
   {
+   "id": "exile_core:catalytic_plant",
+   "family": "exile",
+   "mod": "exile_core",
+   "modName": "Exile Core",
+   "name": "Catalytic Plant",
+   "pillar": "make",
+   "act": 7,
+   "role": "Grow batches of a discovered material from feed and Liquid Resonance. The sample and any companion catalyst stay in the plant.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "create_enchantment_industry:resonance",
+     "via": "fluid",
+     "what": "Liquid Resonance for each batch",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "oritech:power",
+     "via": "power",
+     "what": "FE for each batch",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": []
+  },
+  {
    "id": "extendedae:addons",
    "family": "storage",
    "mod": "extendedae",
@@ -29830,6 +29863,11 @@
     }
    ],
    "feeds": [
+    {
+     "to": "exile_core:catalytic_plant",
+     "via": "power",
+     "what": "FE for each batch"
+    },
     {
      "to": "exile_core:daylight_breeder",
      "via": "material",
@@ -33974,14 +34012,14 @@
  },
  "stats": {
   "matrix": {
-   "subsystems": 538,
-   "links": 1838,
+   "subsystems": 539,
+   "links": 1840,
    "mods": 271
   },
   "ledger": {
-   "rows": 27111,
+   "rows": 27112,
    "byChange": {
-    "keep": 13944,
+    "keep": 13945,
     "loot": 525,
     "cut": 5633,
     "hide": 2652,
@@ -34102,7 +34140,7 @@
      "config": 1
     },
     "7": {
-     "keep": 513,
+     "keep": 514,
      "loot": 36,
      "hide": 137,
      "recipe": 103,
@@ -34355,7 +34393,7 @@
      "2": 107,
      "3": 119,
      "10": 25,
-     "7": 51,
+     "7": 52,
      "9": 47
     },
     "goety": {

@@ -242,6 +242,13 @@
             {"from": "exile_core:skills", "via": "gate", "what": "Engineering 38"},
             {"from": "oritech:deep_drill", "via": "material", "what": "Bedrock nodes provide a later source of raw ore.", "optional": true}
           ]},
+        "catalytic_plant": {"name": "Catalytic Plant", "pillar": "make", "act": 7,
+          "role": "Grow batches of a discovered material from feed and Liquid Resonance. The sample and any companion catalyst stay in the plant.",
+          "leaf": "Supplies repeat batches of existing materials, including crude oil.",
+          "takes": [
+            {"from": "create_enchantment_industry:resonance", "via": "fluid", "what": "Liquid Resonance for each batch"},
+            {"from": "oritech:power", "via": "power", "what": "FE for each batch"}
+          ]},
         "dissolving_plant": {"name": "Dissolving plant", "pillar": "make", "act": 9,
           "role": "Dissolves the Moon's wolframite and bauxite in hydrochloric acid into tungsten powder and aluminium dust (#2343): a formed acid tank, washer and crystallizer column. Default placement, Ian may overrule (DESIGN-CALLS, #3390).",
           "takes": [

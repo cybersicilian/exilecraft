@@ -2586,6 +2586,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:catalytic_plant",
+      "act": 7,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:charcoal_pile",
       "act": 0,
       "change": "keep"

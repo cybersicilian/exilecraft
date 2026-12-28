@@ -46,6 +46,19 @@
         {"focus": [2, 2, 1], "say": "Tap the metal at the hearth."}
       ]
     },
+    "frame_catalytic_plant": {
+      "family": "frames", "title": "Catalytic Plant", "components": ["minecraft:amethyst_block"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "beats": [
+        {"show": [{"id": "minecraft:copper_block", "at": [1, 1, 2]}, {"id": "minecraft:amethyst_block", "at": [2, 1, 2]}, {"id": "minecraft:iron_block", "at": [3, 1, 2]}], "item": "minecraft:copper_block", "focus": [2, 1, 2]},
+        {"show": [{"id": "minecraft:redstone_block", "at": [1, 2, 2]}, {"id": "minecraft:hopper", "at": [2, 2, 2]}, {"id": "minecraft:glass", "at": [3, 2, 2]}], "item": "minecraft:redstone_block", "focus": [2, 2, 2]},
+        {"item": "tconstruct:sledge_hammer", "smoke": true, "focus": [2, 1, 2], "say": "Use a hammer to finish the frame."},
+        {"focus": [2, 1, 2], "say": "Set a sample in the lower middle socket."},
+        {"focus": [2, 1, 2], "say": "Fit any companion catalyst in the upper right socket."},
+        {"focus": [2, 1, 2], "say": "Feed the hopper and pipe Liquid Resonance into the copper tank."},
+        {"focus": [2, 1, 2], "say": "Supply power at the upper left and collect each batch at the lower right."},
+        {"focus": [2, 1, 2], "say": "Use an empty hand on the sample to recover both originals."}
+      ]
+    },
     "frame_charge_retort": {
       "family": "frames", "title": "Charge Retort", "components": ["exile_core:lead_glass", "exile_core:lead_bricks"], "plate": 7, "ground": ["minecraft:stone_bricks"],
       "beats": [

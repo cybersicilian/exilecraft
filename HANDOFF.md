@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 11:27 MST, by codex-mcp-client: Published advancement wiki at eac212dba and checked all 32 live trees. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 11:36 MST, by codex-mcp-client: Act 7 Catalytic Plant automates 15 discovered materials with retained samples (#3762). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**2026-12-28 · [Catalytic Plant](docs/catalytic-plant.md) · [#3762](https://github.com/cybersicilian/exilecraft/issues/3762)** · Act 7 players seat originals for 15 piped production routes. Frontier checks world progression. Offline Java and route checks passed. Run the catalysis GameTests on the next combined pack.
 
 **2026-12-28 · [Compact residency](docs/compact-residency.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Private diagnostic only. Java 21 offline checks covered 90 packaged keys and a pinned skin class. Both revisions are in the release inputs. Use residency.py --windows to compare Ledger, scope, exit and rejoin. 90 distinct decoded images on .7. No live saving verified. Keep diagnostic flags out of timing runs. [#3750](https://github.com/cybersicilian/exilecraft/issues/3750) holds live RAM work with h-d65612.
 
@@ -348,6 +350,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [28 December through 10:29 MST](docs/handoff/deltas-2026-12-28-am.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-28 11:36 MST** · codex-mcp-client · `h-215037` — Act 7 Catalytic Plant automates 15 discovered materials with retained samples (#3762). **Next:** Next combined pack runs the catalysis GameTests and checks socket use in survival. **Issues:** opened #3762.
 - **2026-12-28 11:27 MST** · codex-mcp-client · `h-a8f7a5` — Published advancement wiki at eac212dba and checked all 32 live trees. **Next:** h-d65612 retains the .8 stability hold.
 - **2026-12-28 11:25 MST** · codex-mcp-client · `h-d75d52` — Compact opt-in class and texture attribution for #3709. **Next:** h-dcfb5f owns timing exclusions, Light and one Exo follow-up rn-0c3f46f0564701b442eb0344.
 - **2026-12-28 11:22 MST** · codex-mcp-client · `h-3e5f71` — Tiered services on all 56 families, 1db6ae3f4a (#3759). **Next:** Run service_fittings in the combined build.

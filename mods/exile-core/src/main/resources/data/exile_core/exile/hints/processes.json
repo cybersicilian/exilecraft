@@ -54,6 +54,12 @@
     "text": "exile_core.hint.process.larder",
     "tooltip": true
   },
+  "catalytic_plant": {
+    "trigger": "look",
+    "match": "formed:exile_core:catalytic_plant",
+    "text": "exile_core.hint.process.catalytic_plant",
+    "tooltip": true
+  },
   "curing_chamber": {
     "trigger": "look",
     "match": "formed:exile_core:curing_chamber",

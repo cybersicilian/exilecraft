@@ -28,10 +28,12 @@ buildings add to what players can use.
 | 4 | 4 | 5 | — |
 | 5 | 5 | 5 | Ballast Breaker, Soul Winnower, Cinder Bath, Quartz Splitter |
 | 6 | 5 | 5 | — |
-| 7 | 6 | 6 | Relay Stripper, Soul Condenser |
+| 7 | 6 | 7 | Relay Stripper, Soul Condenser |
 | 8 | 6 | 6 | Descent Rig, Horizon Scope, Pearl Recovery, Charge Retort, Void Anchor |
 | 9 | 7 | 7 | Vacuum Freezer |
 | 10 | 7 | 7 | Escapement Mill, Ember Chimney, Storm Ground, Prism Veil, Starfire Temper |
+
+The Act 7 [Catalytic Plant](catalytic-plant.md) uses power and Liquid Resonance to grow batches from a reusable sample.
 
 The act Ledger describes each machine’s job. On Landfall, put a log, gravel and a second
 log on a row of three cobblestones. Strike with any forming hammer. Use three gravel on the

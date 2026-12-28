@@ -732,6 +732,25 @@ def observatory(p: Pattern) -> Look:
     return k
 
 
+def catalytic_plant(p: Pattern) -> Look:
+    k = Look(p, "foundry")
+    cubes(k, "T", "pipe_run", south="glass_gauge", west="bolted_flange")
+    cubes(k, "E", "cast_iron_panel", up="bolted_flange")
+    cubes(k, "S", "steel_plate", south="furnace_port")
+    cubes(k, "O", "chequer_plate", south="steel_hatch", east="bolted_flange")
+    cubes(k, "C", "cast_iron_panel", south="glass_gauge")
+    f = p.cells("F")[0]
+    k.body.px(f, 0, 0, 0, 16, 9, 16, {"side": "steel_plate", "up": "steel_grille"})
+    k.body.px(f, 6, 9, 6, 10, 14, 10, "pipe_run")
+    rotor = k.signature("rotor", (f[0] + 0.5, f[1] + 0.75, f[2] + 0.5), "y", "spin")
+    rotor.px(f, 1, 11, 7, 15, 13, 9, "hazard_stripe")
+    rotor.px(f, 7, 11, 1, 9, 13, 15, "hazard_stripe")
+    t = p.cells("T")[0]
+    level = k.dressing("carrier", level="carrier.amount", of=16000, base=t[1] + 0.125)
+    level.px(t, 6, 2, 16, 10, 14, 16.4, "glass_gauge")
+    return k
+
+
 def dissolving_plant(p: Pattern) -> Look:
     k = Look(p, "star")
     cubes(k, "T", "white_ceramic_panel", up="gilt_conduit")
@@ -972,6 +991,7 @@ MACHINES = {
     "evaporation_tower_": (evaporation_tower, None), "latex_works": (latex_works, None), "teleporter_pad": (teleporter_pad, None),
     "power_loom": (power_loom, None), "great_cauldron": (great_cauldron, None), "observatory": (observatory, None),
     "heartblood_circle": (heartblood_circle, None),
+    "catalytic_plant": (catalytic_plant, None),
     "dissolving_plant": (dissolving_plant, None), "gas_wash_plant": (gas_wash_plant, None), "fusion_reactor": (fusion_reactor, None),
     "daylight_breeder": (daylight_breeder, None), "cloning_vat": (cloning_vat, None), "deep_bore": (deep_bore, None),
     "grand_assembly": (grand_assembly, None), "sintering_furnace": (sintering_furnace, None), "spring_house": (spring_house, 1),

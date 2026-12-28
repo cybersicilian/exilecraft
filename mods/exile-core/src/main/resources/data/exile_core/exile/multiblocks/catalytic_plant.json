@@ -1,0 +1,44 @@
+{
+  "act": 7,
+  "controller": "S",
+  "layers": [["TSO"], ["EFC"]],
+  "keys": {
+    "T": "minecraft:copper_block",
+    "S": "minecraft:amethyst_block",
+    "O": "minecraft:iron_block",
+    "E": "minecraft:redstone_block",
+    "F": "minecraft:hopper",
+    "C": "minecraft:glass"
+  },
+  "form": {
+    "model": "exile_core:formed/catalytic_plant",
+    "body": {"scale": 1, "at": [8, 16, 8.2]},
+    "signature": {"part": "rotor", "model": "exile_core:formed/catalytic_plant_rotor", "pivot": [8, 28, 8], "axis": "y", "motion": "spin", "scale": 1},
+    "dress": [{"model": "exile_core:formed/catalytic_plant_carrier", "level": "carrier.amount", "of": 16000, "base": 2}],
+    "control": {"part": "power", "face": "south"},
+    "parts": {"T": "tank", "S": "sample", "O": "out", "E": "power", "F": "feed", "C": "catalyst"}
+  },
+  "upgrades": {"slots": 4, "act": 7},
+  "properties": {
+    "catalysis": {
+      "act": 7,
+      "routes": [
+        {"sample": "minecraft:nether_star", "flag": "boss/wither", "feed": "minecraft:charcoal", "units": 16, "mb": 8000, "fe": 1200000, "ticks": 1200, "amount": 1},
+        {"sample": "exile_tinkers:starsteel_ingot", "flag": "boss/wither", "catalyst": "minecraft:nether_star", "feed": "#c:ingots/steel", "units": 8, "mb": 1000, "fe": 64000, "ticks": 200, "amount": 8},
+        {"sample": "minecraft:echo_shard", "flag": "boss/warden", "feed": "minecraft:glass", "units": 4, "mb": 500, "fe": 24000, "ticks": 120, "amount": 4},
+        {"sample": "exile_core:starglass_shard", "feed": "minecraft:glass", "units": 4, "mb": 500, "fe": 16000, "ticks": 100, "amount": 4},
+        {"sample": "exile_frontier:scorchsteel_ingot", "flag": "boss/foundry_keeper", "feed": "#c:ingots/steel", "units": 4, "mb": 500, "fe": 48000, "ticks": 160, "amount": 4},
+        {"sample": "exile_frontier:cinderite_ingot", "flag": "boss/slag_regent", "catalyst": "exile_frontier:regents_ember", "feed": "tconstruct:cobalt_ingot", "units": 4, "mb": 500, "fe": 48000, "ticks": 160, "amount": 4},
+        {"sample": "exile_frontier:drawsteel_ingot", "flag": "boss/hundredcar", "feed": "#c:ingots/steel", "units": 4, "mb": 500, "fe": 48000, "ticks": 160, "amount": 4},
+        {"sample": "exile_frontier:bell_shard", "flag": "boss/tolling_ring", "feed": "minecraft:glass", "units": 2, "mb": 500, "fe": 24000, "ticks": 120, "amount": 2},
+        {"sample": "tconstruct:cobalt_ingot", "feed": "minecraft:cobblestone", "units": 16, "mb": 1000, "fe": 80000, "ticks": 200, "amount": 4},
+        {"sample": "chemlib:nickel_ingot", "feed": "minecraft:cobblestone", "units": 16, "mb": 500, "fe": 40000, "ticks": 160, "amount": 4},
+        {"sample": "minecraft:netherite_ingot", "feed": "minecraft:charcoal", "units": 16, "mb": 4000, "fe": 480000, "ticks": 600, "amount": 1},
+        {"sample": "minecraft:lapis_lazuli", "feed": "minecraft:cobblestone", "units": 8, "mb": 250, "fe": 12000, "ticks": 100, "amount": 8},
+        {"sample": "chemlib:chromium_oxide_dust", "feed": "chemlib:nickel_ingot", "units": 1, "mb": 250, "fe": 16000, "ticks": 100, "amount": 2},
+        {"sample": "exile_core:beryl_crystal", "feed": "minecraft:glass", "units": 4, "mb": 500, "fe": 32000, "ticks": 160, "amount": 2},
+        {"sample": "oritech:still_oil_bucket", "feed": "minecraft:charcoal", "units": 8, "mb": 250, "fe": 40000, "ticks": 200, "fluid": "oritech:still_oil", "amount": 1000}
+      ]
+    }
+  }
+}

@@ -3506,6 +3506,9 @@
   "exile_frontier:wither/fluix": [
     "ae2:fluix_crystal"
   ],
+  "exile_frontier:wither/frame_catalytic_plant": [
+    "minecraft:amethyst_block"
+  ],
   "exile_frontier:wither/frame_deep_bore": [
     "create:mechanical_drill"
   ],
