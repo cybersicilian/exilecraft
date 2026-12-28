@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 07:56 MST, by codex-mcp-client: #3737 .8 borders in 4edb93427. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 07:58 MST, by codex-mcp-client: Native pressure controls #3709 landed 46facad659. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**2026-12-28 · [Nightly .8](https://github.com/cybersicilian/exilecraft/issues/3750)** · h-d65612 owns build, delivery and isolated Tester runs. Waiting on new requests. Native memory controls [#3709](docs/native-pressure.md) landed at 46facad659. Streaming long sounds and smaller initial terrain buffers remain opt-in. .7 Compact exhausted 4 GiB in normal and flat integrated worlds. .7 Standard completed two visits with the game unfocused. Compare matched living visits before drawing conclusions.
 
 **2026-12-28 · [Ritual Cairn](docs/crafting-stations.md#heartblood-circle) · [#3712](https://github.com/cybersicilian/exilecraft/issues/3712)** · Nightly .8 source requested by Ian. Five courses, 25 rites, amethyst placement and casting, storm rod and captive blood tap. Same registry and save keys. Paired v5 packets required. Targeted javac, offline station, rule and model checks passed. Combined build, migration and play checks pending.
 
@@ -127,6 +129,7 @@ Further current-state details: [current state archive](docs/handoff/current-stat
 
 ## Triage
 
+- Agents, L, [#3750](https://github.com/cybersicilian/exilecraft/issues/3750) — h-d65612 to verify the paired Nightly .8 deployment and both profiles on the same route as .7.
 - Agents, L, [#3751](https://github.com/cybersicilian/exilecraft/issues/3751) — Test individual package cuts, building, species and progression against the review. Keep player saves intact.
 - Blocked, S, #3749 — Playtest traits.
 - Agents, L, [#3709](https://github.com/cybersicilian/exilecraft/issues/3709) — Prioritize .8 Compact and Standard. Compare paired .7 routes, RAM, GC, reload and rejoin. Verify 8 GB Windows headroom with a player.
@@ -211,6 +214,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Open work
 
+- [#3750](https://github.com/cybersicilian/exilecraft/issues/3750) — Nightly .8 release and client comparisons.
 - [#3751](https://github.com/cybersicilian/exilecraft/issues/3751) — Follow the content review through matched new and copied worlds. Check survivor routes, rescue_trial, rewards and client/server compatibility.
 
 - [#3749](https://github.com/cybersicilian/exilecraft/issues/3749) — Verify combat timing, recovery, wound care and trait text on new characters.
@@ -348,13 +352,15 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 - **2026-12-28 07:52 MST** · codex-mcp-client · `main` `eb9bc05`→`184766d` (5 commits) · `h-0ad2d9` — Nightly .8 Ritual Cairn (#3712) per Ian. Five layers, 25 rites, amethyst guides and direct channeling, storm rod, restrained hostile blood tap and v5 packets. Verified targeted javac, 10 station tests, pure rules and model/Ponder generators. **Next:** #3712. EXILE_GAMETEST_BATCHES=cairn_watch,heartblood_circle with Core. Verify paired clients, pre-update saves, wards and tap in play. Build and publication belong to h-d65612. **Decided:** Preserve legacy station, save keys and four chalices. Upgrade dormant masters on load. Sole release owner h-d65612 holds .8 for this change.
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-28 07:58 MST** · codex-mcp-client · `main` `eb9bc05`→`4375265` (10 commits) · `h-739490` — Native pressure controls #3709 landed 46facad659. Verified all 23 paths and reran check-native-pressure.sh for both profiles. **Next:** h-d65612 to rebuild and verify both packaged profiles at #3750 cutoff. **Decided:** Stream long sounds and smaller initial terrain buffers stay opt-in pending live parity.
 - **2026-12-28 07:56 MST** · codex-mcp-client · `main` `184766d`→`0e8cd91` (3 commits) · `h-dd0e38` — #3737 .8 borders in 4edb93427. Verified focused Java compile, 2,097,152 fixture edge comparisons, 16 Python tests, Worker and 1300/390/320 px toggles. **Next:** #3750 owner builds Wilderness + Legends, deploys Worker then exporter. Verify real border crossing and transfer after a save. **Decided:** Trace authoritative block edges asynchronously. Refresh ruler changes from the live holdings index and require visible terrain on both sides.
 - **2026-12-28 07:54 MST** · codex-mcp-client · `main` `eb9bc05`→`46facad` (6 commits) · `h-337335` — Seattle private DB live after restart. #3707 **Next:** Preserve storage.py and /var/backups/exile-spacetime/{before,linked}.tar. **Decided:** Unlinked save. Kept all IDs. Paired restore passed.
-- **2026-12-28 07:34 MST** · codex-mcp-client · `main` `7a8faf3`→`384802d` (1 commit) · `h-19731f` — #3737 Almanac overlays for realm marks, region levels, browser-only stars, invasions, villages, landmarks and geography. Verified 15 offline tests, Worker and synthetic browser views at 1300/390/320 px. **Next:** #3750 owner deploys Worker before exporter and checks live visibility after save. No extra pack build. **Decided:** Use saved seat heraldry, boundary stones, capitals and toll posts. Exact ownership and region outlines are runtime data. Mask extra marks by visible terrain and show assaults only to chunk precision.
-- **2026-12-28 07:28 MST** · codex-mcp-client · `main` `b5a201e`→`7a8faf3` (10 commits) · `h-0b96d6` — Shared voxel joins, Voltaic rotations and FerriteCore layouts (#3709). **Next:** Post-cutoff source. Rebuild Core and launcher together for #3750. Verify joins and RAM. **Decided:** Both clients use three independent controls. Full isolated shape comparisons matched. Repeated layout replay retained 4.81 MiB less. Tiny Lithium cases can cost CPU. Check in-game before claiming any process savings.
-- **2026-12-28 07:26 MST** · codex-mcp-client · `main` `837c71f`→`a420671` (2 commits) · `h-1fe1f0` — #3737 Nightly .8 World Almanac. eb9bc0504a saves independent globe visits. Layer menus, roofed terrain and marker jumps passed 14 server tests, local Worker and browser checks at 1300, 390 and 320 px. **Next:** h-d65612 owns #3750. Deploy Worker then exporter per server/README.md, verify real visits and save persistence. Additional overlay request follows separately. **Decided:** Use DimensionBorders.onGlobe, keep .7 surface data and share report limits fairly.
-- **2026-12-28 07:24 MST** · codex-mcp-client · `main` `837c71f`→`eb9bc05` (1 commit) · `h-ef2a60` — Verified .8 Frontier idle damage textures and Compact CPU release (#3709). 94 maps × 8 levels per profile passed GL readback. **Next:** h-d65612 repins the combined build, checks shader fallback, rejoin, first use and live RAM in both profiles. **Decided:** Keep Java 21, native allocator policy, full registry startup and uncompressed atlases. No safe release evidence for alternatives.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-28 07:52 MST** · codex-mcp-client · `h-0ad2d9` — Nightly .8 Ritual Cairn (#3712) per Ian. **Next:** #3712.
+- **2026-12-28 07:34 MST** · codex-mcp-client · `h-19731f` — #3737 Almanac overlays for realm marks, region levels, browser-only stars, invasions, villages, landmarks and geography. **Next:** #3750 owner deploys Worker before exporter and checks live visibility after save.
+- **2026-12-28 07:28 MST** · codex-mcp-client · `h-0b96d6` — Shared voxel joins, Voltaic rotations and FerriteCore layouts (#3709). **Next:** Post-cutoff source.
+- **2026-12-28 07:26 MST** · codex-mcp-client · `h-1fe1f0` — #3737 Nightly .8 World Almanac. **Next:** h-d65612 owns #3750.
+- **2026-12-28 07:24 MST** · codex-mcp-client · `h-ef2a60` — Verified .8 Frontier idle damage textures and Compact CPU release (#3709). **Next:** h-d65612 repins the combined build, checks shader fallback, rejoin, first use and live RAM in both profiles.
 - **2026-12-28 07:08 MST** · codex-mcp-client · `h-31d73e` — #3709 Compact menu and reconnect work. **Next:** Release owner to measure 15 seconds at menu, two living visits, fast reconnect, reload, frame times and paging.
 - **2026-12-28 07:06 MST** · codex-mcp-client · `h-f2436d` — Repacked idle CelesTech machine arrays in both .8 clients (#3709). **Next:** h-d65612 can include Core.
 - **2026-12-28 07:05 MST** · codex-mcp-client · `h-1974be` — Added opt-in Alex’s Caves effect buffers for both profiles (#3709). **Next:** Use docs/cave-effects.md.
@@ -362,10 +368,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-28 06:50 MST** · codex-mcp-client · `h-5ab69e` — 56eaf1748c (#3709) packs frozen ModernFix blockstate names and shares exact Punchy registry IDs in both .8 profiles. **Next:** Nightly .8 owner h-d65612 handles the combined build.
 - **2026-12-28 06:46 MST** · codex-mcp-client · `h-7a6d24` — Reduced warm GeckoLib geometry and curve memory in both .8 profiles (#3709). **Next:** h-d65612 can include Core.
 - **2026-12-28 06:42 MST** · codex-mcp-client · `h-9c5d1a` — Shared registry tag sets on both .8 clients (#3709). **Next:** h-d65612 can include Core and launcher.
-- **2026-12-28 06:40 MST** · codex-mcp-client · `h-43afe2` — Silver Tongue cancels Notorious for standing (#3749). **Next:** Check the paired town trial in #3749.
-- **2026-12-28 06:40 MST** · codex-mcp-client · `h-50ed83` — Added opt-in frame, GC and process recording for .8 and isolated .7 comparison (#3709). **Next:** h-d65612 owns all .7/.8 sessions.
-- **2026-12-28 06:36 MST** · me · `h-29b200` — Fixed #3745 ledger variant lookup by stable ID and guarded missing selections; added standalone regression coverage. **Next:** Run regression check and clean client save/reopen/edit verification of all 32 cells and built-in mirrored variants; issue #3745 remains open until verified.
-- **2026-12-28 05:47 MST** · codex-mcp-client · `h-84ee54` — Shared matching block shape caches in both .8 clients (#3709). **Next:** Rebuild Core and launcher together.
 <!-- /composite:deltas -->
 
 Earlier 27 December entries are in [the dated archive](docs/handoff/deltas-2026-12-27.md). Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
