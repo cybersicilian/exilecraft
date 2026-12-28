@@ -358,24 +358,22 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 - **2026-12-28 07:52 MST** · codex-mcp-client · `main` `eb9bc05`→`184766d` (5 commits) · `h-0ad2d9` — Nightly .8 Ritual Cairn (#3712) per Ian. Five layers, 25 rites, amethyst guides and direct channeling, storm rod, restrained hostile blood tap and v5 packets. Verified targeted javac, 10 station tests, pure rules and model/Ponder generators. **Next:** #3712. EXILE_GAMETEST_BATCHES=cairn_watch,heartblood_circle with Core. Verify paired clients, pre-update saves, wards and tap in play. Build and publication belong to h-d65612. **Decided:** Preserve legacy station, save keys and four chalices. Upgrade dormant masters on load. Sole release owner h-d65612 holds .8 for this change.
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-28 08:32 MST** · codex-mcp-client · `h-41ba64` — #3709 Auto graphics checks limits once per window and reports Compact heap independently. **Next:** h-d65612 include PerfClient and FpsWatch in both clients.
 - **2026-12-28 08:31 MST** · codex-mcp-client · `h-5c5acf` — #3737 Territory drill-downs 724bd6e20. **Next:** #3750 check on live save.
 - **2026-12-28 08:21 MST** · codex-mcp-client · `h-517f30` — #3737 Realm panel bf7c536e1. **Next:** #3750 verify after save.
+- **2026-12-28 08:17 MST** · codex-mcp-client · `h-dc9a67` — #3709 Accessories and Curios bridge slot checks in both clients. **Next:** h-d65612 include slotNames and slotOrder in both clients and verify goggles, air tanks and reconnect in .8.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-28 08:16 MST** · codex-mcp-client · `h-1643cb` — #3709 Both clients now skip regex compilation for plain Every Compat rules. **Next:** h-d65612 to include entryRules, run registry and join checks, and compare .8 at matching heap.
 - **2026-12-28 08:10 MST** · codex-mcp-client · `h-771c1b` — #3737 Realm colours and territory details e5f0c02d6. **Next:** #3750 owns live build, Worker and exporter.
+- **2026-12-28 08:10 MST** · codex-mcp-client · `h-4e6f69` — #3709 matched cave graphics control. **Next:** Keep caveEffects experimental until both profiles pass first-use, reload and gameplay checks.
 - **2026-12-28 08:08 MST** · codex-mcp-client · `h-096db1` — #3752: enclosed wood waste can be pared cleanly; all 23 wood masks have a clean rule-level route. **Next:** Build the matching pack and verify selection, outputs, grades, stock variant and blade, bone and soft-stock behavior in game; keep #3752 open.
 - **2026-12-28 08:02 MST** · codex-mcp-client · `h-97e2a9` — Audited 448 mod archives and added four automatic client scan patches plus optional generated file names (#3709) **Next:** h-d65612 include Exile Core and launcher together in .8 and measure alive play, integrated and multiplayer.
 - **2026-12-28 08:00 MST** · codex-mcp-client · `h-4c126b` — Compact cloud retirement 9cbee5749b (#3709). **Next:** h-d65612 has SHA for Wilderness #3750.
 - **2026-12-28 07:58 MST** · codex-mcp-client · `h-739490` — Native pressure controls #3709 landed 46facad659. **Next:** h-d65612 to rebuild and verify both packaged profiles at #3750 cutoff.
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-28 08:32 MST** · codex-mcp-client · `h-41ba64` — #3709 Auto graphics checks limits once per window and reports Compact heap independently. **Next:** h-d65612 include PerfClient and FpsWatch in both clients.
-- **2026-12-28 08:16 MST** · codex-mcp-client · `h-1643cb` — #3709 Both clients now skip regex compilation for plain Every Compat rules. **Next:** h-d65612 to include entryRules, run registry and join checks, and compare .8 at matching heap.
-- **2026-12-28 08:10 MST** · codex-mcp-client · `h-4e6f69` — #3709 matched cave graphics control. **Next:** Keep caveEffects experimental until both profiles pass first-use, reload and gameplay checks.
-- **2026-12-28 08:17 MST** · codex-mcp-client · `h-dc9a67` — #3709 Accessories and Curios bridge slot checks in both clients. **Next:** h-d65612 include slotNames and slotOrder in both clients and verify goggles, air tanks and reconnect in .8.
 - **2026-12-28 07:56 MST** · codex-mcp-client · `h-dd0e38` — #3737 .8 borders in 4edb93427. **Next:** #3750 owner builds Wilderness + Legends, deploys Worker then exporter.
 - **2026-12-28 07:54 MST** · codex-mcp-client · `h-337335` — Seattle private DB live after restart. **Next:** Preserve storage.py and /var/backups/exile-spacetime/{before,linked}.tar.
 - **2026-12-28 07:52 MST** · codex-mcp-client · `h-0ad2d9` — Nightly .8 Ritual Cairn (#3712) per Ian. **Next:** #3712.
 - **2026-12-28 07:34 MST** · codex-mcp-client · `h-19731f` — #3737 Almanac overlays for realm marks, region levels, browser-only stars, invasions, villages, landmarks and geography. **Next:** #3750 owner deploys Worker before exporter and checks live visibility after save.
-- **2026-12-28 07:28 MST** · codex-mcp-client · `h-0b96d6` — Shared voxel joins, Voltaic rotations and FerriteCore layouts (#3709). **Next:** Post-cutoff source.
-- **2026-12-28 07:26 MST** · codex-mcp-client · `h-1fe1f0` — #3737 Nightly .8 World Almanac. **Next:** h-d65612 owns #3750.
 <!-- /composite:deltas -->
 
 Earlier 27 December entries are in [the dated archive](docs/handoff/deltas-2026-12-27.md). Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
