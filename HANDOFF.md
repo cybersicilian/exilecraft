@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 10:02 MST, by codex-mcp-client: Ritual Cairn replaces vanilla Beacons (#3712). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 10:15 MST, by codex-mcp-client: Sketching Kit draws a 1.5 s quill note on accepted uses (#3750). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**2026-12-28 · Sketching Kit · [#3750](https://github.com/cybersicilian/exilecraft/issues/3750)** · A quill draws a paw, leaf or crystal on accepted uses. Seven files compiled with cached dependencies. In the paired client check all three, a miss and hidden HUD.
 
 **2026-12-28 · [Sprite pass](tools/textures/README.md) · [#3750](https://github.com/cybersicilian/exilecraft/issues/3750)** · `0e38c855f2` · 556 textures checked offline. Verify dark slots, animated seeds, cut gems and mod_look in the combined client.
 
@@ -372,6 +374,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-28 10:15 MST** · codex-mcp-client · `h-408997` — Sketching Kit draws a 1.5 s quill note on accepted uses (#3750). **Next:** #3750 check paw, leaf, crystal, miss and hidden HUD in paired build.
 - **2026-12-28 10:02 MST** · codex-mcp-client · `h-30da36` — Ritual Cairn replaces vanilla Beacons (#3712). **Next:** #3750 h-d65612 combined Nightly.
 <!-- /composite:deltas -->
 

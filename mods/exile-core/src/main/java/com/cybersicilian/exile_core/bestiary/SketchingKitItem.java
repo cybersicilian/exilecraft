@@ -1,5 +1,8 @@
 package com.cybersicilian.exile_core.bestiary;
 
+import com.cybersicilian.exile.rules.bestiary.Specimen;
+import com.cybersicilian.exile_core.bestiary.SketchCue.Subject;
+import com.cybersicilian.exile_core.net.ToClient;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
@@ -32,10 +35,18 @@ public final class SketchingKitItem extends Item {
         ItemStack stack = player.getItemInHand(hand);
         if (!(player instanceof ServerPlayer sp)) return InteractionResultHolder.pass(stack);
         LivingEntity target = target(sp);
-        boolean sketched = target != null ? Bestiary.study(sp, target, 1) : Specimens.sketch(sp);
-        if (!sketched) return InteractionResultHolder.fail(stack);
+        Subject subject;
+        if (target != null) {
+            if (!Bestiary.study(sp, target, 1)) return InteractionResultHolder.fail(stack);
+            subject = Subject.CREATURE;
+        } else {
+            var book = Specimens.sketch(sp);
+            if (book.isEmpty()) return InteractionResultHolder.fail(stack);
+            subject = book.get() == Specimen.Book.HERBARIUM ? Subject.PLANT : Subject.MINERAL;
+        }
         sp.getCooldowns().addCooldown(this, BestiaryConfig.sketchCooldown());
         stack.hurtAndBreak(1, sp, LivingEntity.getSlotForHand(hand));
+        ToClient.send(sp, new SketchCue(subject));
         return InteractionResultHolder.success(stack);
     }
 

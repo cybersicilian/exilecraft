@@ -50,6 +50,7 @@ public final class BestiaryInit {
         ITEMS.register(modBus);
         container.registerConfig(ModConfig.Type.COMMON, BestiaryConfig.SPEC, "exile_core-bestiary.toml");
         PlantLatin.init(modBus);
+        SketchCue.init(modBus);
         BestiaryLectern.init(modBus);   // the book on a lectern opens the Bestiary (#242)
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {

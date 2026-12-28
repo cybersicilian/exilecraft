@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.ledger.client;
 
 import com.cybersicilian.exile_core.bestiary.BestiaryInit;
+import com.cybersicilian.exile_core.bestiary.client.SketchHud;
 import com.cybersicilian.exile_core.ledger.ChartPage;
 import com.cybersicilian.exile_core.ledger.FishingPage;
 import com.cybersicilian.exile_core.ledger.HistoryPage;
@@ -106,6 +107,7 @@ public final class LedgerClient {
         });
         LedgerButton.init();
         LevelBanner.init(modBus);
+        SketchHud.init(modBus);
         NearbyPanel.init();
         BodyPlates.init(modBus);
         RecipeKeys.init(modBus);

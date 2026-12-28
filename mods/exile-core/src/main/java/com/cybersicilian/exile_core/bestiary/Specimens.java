@@ -68,16 +68,16 @@ public final class Specimens {
         });
     }
 
-    /** Sketches the plant or rock the player looks at; false when it has no page. */
-    static boolean sketch(ServerPlayer p) {
+    /** Sketches the plant or rock the player looks at; empty when it has no page. */
+    static Optional<Specimen.Book> sketch(ServerPlayer p) {
         Vec3 eye = p.getEyePosition();
         BlockHitResult hit = p.level().clip(new ClipContext(eye, eye.add(p.getLookAngle().scale(BestiaryConfig.sketchReach())),
                 ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, p));
-        if (hit.getType() != HitResult.Type.BLOCK) return false;
+        if (hit.getType() != HitResult.Type.BLOCK) return Optional.empty();
         return at(p, hit).map(s -> {
             study(p, s);
-            return true;
-        }).orElse(false);
+            return s.kind().book();
+        });
     }
 
     /** The specimen of a block: its own item's, else that of what it is picked as (a crop's seed, a fruit's bush). */
