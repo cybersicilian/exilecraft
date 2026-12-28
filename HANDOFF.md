@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 06:46 MST, by codex-mcp-client: Reduced warm GeckoLib geometry and curve memory in both .8 profiles (#3709). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 06:51 MST, by codex-mcp-client: Landed 73eeb46de with exact mesh parsing, optional Standard texture limits and six world timing intervals (#3709). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**2026-12-28 · [Pack hardware](docs/pack-hardware.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · .8 source cutoff 73eeb46de sent to h-d65612. Both profiles use exact vertex conversion. Standard Oversized textures and six world timers are opt-in. Replay reduced base pixels by 258 MiB across 96 sprites. Check actual memory, detail and GPU timestamps in matched Windows play.
 
 **2026-12-28 · Content review · [#3751](https://github.com/cybersicilian/exilecraft/issues/3751)** · 1a7b7ac6c routes and food, bda6136cc station pairs, 495e14136 opt-in rescues, 33ee80044 package checks, 7701cb540 Ledger grouping. Seven single-jar omissions checked offline. Turret haulers ignore inert hoppers. Create retains eight factory routes. No release pin removed. Game, save and player trials pending. [Decisions](docs/progression/DESIGN-CALLS.md) · [Review](http://exo/office/o-6afa540fc3c1).
 
@@ -340,6 +342,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-28 06:51 MST** · codex-mcp-client · `main` `9ba5d98`→`73eeb46` (17 commits) · `h-703a35` — Landed 73eeb46de with exact mesh parsing, optional Standard texture limits and six world timing intervals (#3709). **Next:** h-d65612 has source cutoff. Verify actual Windows memory, visual detail and GPU timestamps on matched routes. **Decided:** Preserve visual defaults. Texture replay measures decoded pixels only. Sample GPU timestamps without holding elapsed queries across mod callbacks.
 - **2026-12-28 06:46 MST** · codex-mcp-client · `h-7a6d24` — Reduced warm GeckoLib geometry and curve memory in both .8 profiles (#3709). **Next:** h-d65612 can include Core.
 - **2026-12-28 06:42 MST** · codex-mcp-client · `h-9c5d1a` — Shared registry tag sets on both .8 clients (#3709). **Next:** h-d65612 can include Core and launcher.
 - **2026-12-28 06:40 MST** · codex-mcp-client · `h-50ed83` — Added opt-in frame, GC and process recording for .8 and isolated .7 comparison (#3709). **Next:** h-d65612 owns all .7/.8 sessions.
