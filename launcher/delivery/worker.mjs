@@ -1,4 +1,5 @@
 import {launcherMetadata,packRelease} from "./releases.mjs";
+import {world} from "./world.mjs";
 import {isPage} from "./page.mjs";
 import {download,publishNative} from "./downloads.mjs";
 import {serve,part,complete} from "./host.mjs";
@@ -116,6 +117,11 @@ export default {
       if (!publicHost || !["GET","HEAD"].includes(request.method)) return response(400);
       url.protocol="https:";
       return Response.redirect(url.href,308);
+    }
+    if (publicHost && env.IDENTITY_MODE==="launcher" &&
+        ["/world","/world/","/world/live.js","/world/snapshot.json","/v1/world/snapshot"].includes(url.pathname)) {
+      try { return await world(request,env,url.pathname); }
+      catch { return response(503); }
     }
     if (publicHost) {
       const file=/^\/download\/([^/]+)$/.exec(url.pathname);

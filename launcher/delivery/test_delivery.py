@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parent
 
 
 @contextmanager
-def worker(path,mode,server=""):
+def worker(path,mode,server="",world=""):
     cert, key = path/"cert.pem", path/"key.pem"
     subprocess.run(["openssl","req","-x509","-newkey","rsa:2048","-nodes","-days","1","-subj","/CN=localhost",
                     "-addext","subjectAltName=IP:127.0.0.1,DNS:localhost","-out",cert,"-keyout",key],
@@ -25,7 +25,7 @@ def worker(path,mode,server=""):
     client = "00000000-aaaa-aaaa-aaaa-000000000000"
     cfg = path/"local.json"
     read=secrets.token_urlsafe(48)
-    cfg.write_bytes(encode(dict(server=server,read=read,cert=str(cert),key=str(key),admin=admin,write=write,client=client,mode=mode)))
+    cfg.write_bytes(encode(dict(world=world,server=server,read=read,cert=str(cert),key=str(key),admin=admin,write=write,client=client,mode=mode)))
     with subprocess.Popen(["node","local.mjs",cfg],cwd=ROOT,stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True) as p:
         try:
             url = p.stdout.readline().strip()

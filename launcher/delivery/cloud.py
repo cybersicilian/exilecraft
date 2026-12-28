@@ -154,15 +154,15 @@ def launcher_access(keys):
     return token
 
 
-def server_access(keys):
-    path=keys.with_name("server-read.key")
+def server_access(keys,filename="server-read.key"):
+    path=keys.with_name(filename)
     if not path.exists():
         with path.open("x") as stream:
             stream.write(secrets.token_urlsafe(48))
     value=path.read_text().strip()
     if (path.stat().st_mode & 0o077 or not re.fullmatch("[a-zA-Z0-9_-]{64}",value)
             or value in json.loads(keys.read_text()).values() or value==launcher_access(keys)):
-        raise ValueError("Expected a separate, private server read key")
+        raise ValueError("Expected a separate private server key")
     return value
 
 
@@ -244,7 +244,7 @@ def deploy(pin,api,keys):
         raise PermissionError("The operator secret file must be private")
     with tempfile.TemporaryDirectory() as tmp:
         folder=Path(tmp)
-        for file in ("worker.mjs","friends.mjs","host.mjs","downloads.mjs","releases.mjs","page.mjs"):
+        for file in ("worker.mjs","friends.mjs","host.mjs","downloads.mjs","releases.mjs","page.mjs","world.mjs","almanac.mjs"):
             shutil.copy(ROOT/file,folder/file)
         (folder/"wrangler.json").write_bytes(encode(config(pin,uuid)))
         bundle=keys.resolve()
@@ -254,6 +254,10 @@ def deploy(pin,api,keys):
                 "DOWNLOAD_ID":download_id(keys.parent)}
             if pin.get("server_channel")=="nightly":
                 bindings["SERVER_READ"]=server_access(keys)
+                if pin.get("public_host"):
+                    bindings["WORLD_WRITE"]=server_access(keys,"world-write.key")
+                    if bindings["SERVER_READ"]==bindings["WORLD_WRITE"]:
+                        raise ValueError("Use a distinct world publisher key")
             bundle.write_bytes(encode(bindings))
         wrangler(["deploy","--config","wrangler.json","--secrets-file",str(bundle)],pin["account_id"],folder)
 

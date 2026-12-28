@@ -344,3 +344,13 @@ temporary state, a console simulator and loopback sockets. On the shared Mac all
 real game launches must pass the repository game slot. Follow
 [#3707](https://github.com/cybersicilian/exilecraft/issues/3707) for authorized
 Linux service, two-release world migration, signed-in join and recovery acceptance.
+
+## Public world almanac
+
+The [World page](https://mc.iancaltabiano.com/world) and `/world/snapshot.json` are public on the existing Exilecraft website. A separate, read-only game service sends one projection every two minutes over outbound HTTPS. The page shows the last successful check and marks old reports stale after six minutes. It uses the JVM's loopback status port for the player count so ordinary web visits never reset the admission gate's quiet timer. A game save can lag behind the player count.
+
+* The active generation comes from state.json on each pass. The service skips a report if the generation changes during a read. It never edits a save or loads a chunk.
+* The calendar uses Reckonings.FALL. Place names require a matching first in Discoveries. Day numbers come from the overworld clock. The Chronicle uses dated events known in at least one active or sleeping character's Annals. Only event kinds with a public description in world_page.py appear. Personal notes, guesses, raw arguments, seeds, locations, player identifiers and individual statistics stay out of the feed. A new kind needs a reviewed description.
+* Counts for mining, crafting and creatures defeated combine saved vanilla statistics. Distance sums walking, sprinting, crouching, swimming, boating and riding horses. Visible lists are bounded to 250 places, 250 history entries and 500 finds. The newest snapshot replaces the previous object in private R2.
+
+Run `python3 -B -m unittest test_world_page` here and `python3 -B test_world.py` in launcher/delivery with its local test dependencies. Deploy the existing Worker with the pinned personal owner. Its separate world-write.key grants only PUT /v1/world/snapshot. Copy that key privately to /etc/exilecraft/world-write.key (root, mode 0600). Install world_page.py and ../tools/structures/templates.py in /opt/exilecraft/world, root-owned and readable by exilecraft. Install exilecraft-world.service under /etc/systemd/system, daemon-reload and enable --now exilecraft-world. Check the service journal and the public JSON and HTML after the next save. Never upload a test snapshot to production. To stop refreshes, disable --now exilecraft-world. The last report remains public until the Worker route is removed or its stored world/current.json is deleted.

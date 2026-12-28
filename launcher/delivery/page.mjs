@@ -22,6 +22,7 @@ const paths={
   terminal:"M2 4h20v16H2zm4 5 3 3-3 3m6 0h5",
   search:"M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0zm-2 5 6 6",
   arrow:"M5 19 19 5M6 5h13v13",up:"M12 21V3M4 11l8-8 8 8",
+  world:"M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20M2 12h20M12 2q-9 10 0 20 9-10 0-20",
   compass:"M22 12A10 10 0 1 1 2 12a10 10 0 1 1 20 0zm-6-4-6 2-2 6 6-2Z",
   steps:"M2 20h6v-5h6v-5h7V4m-6 0h6",
   hammer:"m3 18 10-10 3 3L6 21Zm7-13 3-3 9 9-3 3Z",
@@ -112,7 +113,9 @@ export function page(base,host,releases,view) {
   const prefix=host?"":base;
   const home=prefix || "/";
   const title=pages.get(view) ?? "Download &amp; play";
-  const links=Array.from(pages,([key,label])=>{
+  const menu=[...pages];
+  if (host) menu.splice(1,0,["world","World"]);
+  const links=menu.map(([key,label])=>{
     const current=view===key?' aria-current="page"':"";
     return `<a href="${prefix}/${key}"${current}>${icon(key==="downloads"?"download":key)}${label}</a>`;
   }).join("");
@@ -266,7 +269,7 @@ footer{display:flex;justify-content:center;padding:28px 0;font-size:14px}
   .guides{grid-template-columns:1fr 1fr}
   .compat{flex-wrap:wrap}
   .compat b{margin-left:0}
-  nav{gap:0;justify-content:space-evenly}
+  nav{gap:0;justify-content:space-evenly;flex-wrap:wrap}
   article{grid-template-columns:1fr;gap:5px;padding-left:20px}
   ul,.build-tag{grid-column:auto}
 }

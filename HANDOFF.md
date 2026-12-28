@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 19:03 MST, by codex-mcp-client: Grid/cube switch and private blueprint folders, icons and stars (#3716). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 19:04 MST, by codex-mcp-client: Deployed public /world and isolated upload endpoint. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**2026-12-27 · [World almanac](https://mc.iancaltabiano.com/world) · [#3734](https://github.com/cybersicilian/exilecraft/issues/3734)** · Public Worker live, 13 release links unchanged. [Exporter](server/README.md#public-world-almanac) awaits private VPS login. No live data yet. Desktop and mobile tested with fixtures. [#3735](https://github.com/cybersicilian/exilecraft/issues/3735) · .6 (171ef9b0b235) has the 64px launcher E and new MOTD on disk. Original properties in /var/lib/exilecraft/listing-e_m5s4cu. One player online. exilecraft-listing-once waits for 45 quiet seconds and zero players until 20:51 MST.
 
 **2026-12-27 · #3733** · [Ventilation](docs/rooms.md#ventilation) links room heat and humidity through open doors, windows and hatches. 91 tests passed, no Gradle or game.
 
@@ -158,6 +160,8 @@ Further current-state details: [current state archive](docs/handoff/current-stat
 
 ## Triage
 
+- Blocked, S, #3734 — Verify live /world after VPS login.
+- Agents, S, #3735 — Check listing after restart.
 - Blocked, S, #3733 — Verify open and closed vents in pack.
 - Blocked, S, #3730 — Test steam and fire rates in pack.
 - Agents, S, [#3728](https://github.com/cybersicilian/exilecraft/issues/3728) — Restore the installer fixture so all nine backup tests pass.
@@ -240,6 +244,8 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Open work
 
+- [#3734](https://github.com/cybersicilian/exilecraft/issues/3734) — Public world report from known events, discoveries and saved statistics.
+- [#3735](https://github.com/cybersicilian/exilecraft/issues/3735) — Public listing verification when the server is empty.
 - [#3733](https://github.com/cybersicilian/exilecraft/issues/3733) — VentilationGameTest and survival checks.
 - [#3730](https://github.com/cybersicilian/exilecraft/issues/3730) — CombinedClimateGameTest and survival checks.
 - [#3729](https://github.com/cybersicilian/exilecraft/issues/3729) — ThermalRoomsGameTest and survival checks.
@@ -367,6 +373,8 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-27 19:04 MST** · codex-mcp-client · `h-8183b2` — Deployed public /world and isolated upload endpoint. **Next:** After World.command login, from Documents/Codex/2026-12-27/let-3 run python3 -B work/world/install.py after checking the active host. **Issues:** opened #3734.
+- **2026-12-27 19:04 MST** · codex-mcp-client · `h-1cf2ce` — Installed and verified Seattle MOTD and launcher E on disk, backup retained (#3735). **Next:** Check public Java status after quiet restart. **Issues:** opened #3735.
 - **2026-12-27 19:04 MST** · codex-mcp-client · `h-45cb1b` — Randomized heirloom art #3726. **Next:** Check direct and inherited art in .7 on rejoin, carved and animated gear.
 - **2026-12-27 19:03 MST** · codex-mcp-client · `h-a332b1` — Grid/cube switch and private blueprint folders, icons and stars (#3716). **Next:** Run PlanGameTest and verify rotation, filing, rejoin and sharing.
 - **2026-12-27 18:58 MST** · codex-mcp-client · `h-dd73ae` — 028cb5e31a · Room ventilation (#3733). **Next:** Check openings and cache refresh in the next requested build. **Issues:** opened #3733.

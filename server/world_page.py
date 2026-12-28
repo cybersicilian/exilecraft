@@ -1,0 +1,200 @@
+"""Read completed Minecraft saves, projecting only public fields. See server/README.md."""
+import collections
+import gzip
+import json
+import os
+from pathlib import Path
+import re
+import socket
+import sys
+import time
+from urllib.request import HTTPRedirectHandler, Request, build_opener
+
+# Same reader as the structure tools. Installed beside this file on the host.
+if not Path(__file__).with_name('templates.py').exists():
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools/structures'))
+from templates import read_nbt
+
+LIMIT = 32 * 1024 * 1024
+# Only fixed descriptions. Never publish raw notes, personal names, coordinates or arbitrary arguments.
+STORIES = {
+    'the_wake': 'The pods of the Wake Hall opened. Strangers walked out with no memory of who they were.',
+    'year_rung': 'Town bells rang in the new year.',
+    'year_unrung': 'The new year arrived without a town bell to mark it.',
+    'harvest_home': 'A town celebrated Harvest Home with food enough for all.',
+    'festival': 'The town bell called the people to a feast.',
+    'first_wake': 'A new exile woke for the first time in the Wake Hall.',
+    'player_iteration': 'An exile returned to the Wake Hall for another life.',
+    'town_founded': 'A new settlement was founded.',
+    'town_tier': 'A settlement grew to its next tier.',
+    'town_fell': 'A settlement fell. Its survivors took to the roads.',
+    'boss_slain': 'A great foe fell in battle.',
+    'book_found': 'An exile recovered a book.',
+    'invasion_won': 'The defenders broke a siege.',
+    'calling_relic': 'A craftsman answered the calling and completed a relic.',
+    'record_starfall': 'The order watched the Starfall from the Foundry roof and began the survey that night.',
+    'record_ring_fell': 'The Tolling Ring came down with the stars and went on ringing where it lay.',
+    'record_post_raised': 'The order raised a survey post with a lamp facing the crater line.',
+    'record_tower_raised': 'A new bell was tuned to the Foundry’s note.',
+    'record_workshop_raised': 'A workshop lit its kiln for the first time.',
+    'record_joined': 'A new apprentice took the order’s oath.',
+    'record_married': 'Two members of the order were married.',
+    'record_rivalry': 'A quarrel divided two members of the order.',
+    'record_survivor_came': 'A lone survivor came out of the wilds looking for work.',
+    'record_tower_fell': 'A bell tower came down in a storm.',
+    'record_post_abandoned': 'A survey post was abandoned.',
+    'record_village_founded': 'A group of wanderers put down roots and founded a village.',
+    'record_left_for_foundry': 'A traveller left for the Foundry and never wrote again.',
+    'record_died': 'The order recorded a death.',
+    'record_foundry_sealed': 'The last of the order sealed the Foundry doors behind them.',
+    'record_einhar_buried': 'Einhar, the last woodward, was buried under the first oak he planted.',
+    'record_town_remembered': 'A town remembered its founder.',
+}
+
+
+def read(path, *, nbt=True):
+    if path.is_symlink() or path.stat().st_size > LIMIT:
+        raise ValueError('invalid save file')
+    if not nbt:
+        return json.loads(path.read_bytes())
+    with gzip.open(path, 'rb') as f:
+        raw = f.read(LIMIT + 1)
+    if len(raw) > LIMIT or raw[:1] != b'\x0a':
+        raise ValueError('invalid save compound')
+    return read_nbt(raw)
+
+
+def label(text):
+    if (isinstance(text, str) and 0 < len(text) <= 72 and text[0].isalpha()
+            and all(c.isalpha() or c in " .’'–-" for c in text)):
+        return text.strip()
+    return None
+
+
+def knowledge(body, known, places):
+    attachments = body.get('neoforge:attachments', {})
+    known.update(attachments.get('exile_core:annals', {}).get('known', []))
+    persistent = body.get('NeoForgeData', {})
+    for key in ('exile_wilderness:places', 'exile_wilderness:landmarks'):
+        for ident, record in persistent.get(key, {}).items():
+            name = label(record.get('name'))
+            if name:
+                places[ident] = name
+
+
+def locations(firsts, places):
+    rows = []
+    for ident, record in firsts.items():
+        group = ident.split(':')[0]
+        kind = group.title() if group in {'village','river','peak','region','lake','land','sea'} else 'Landmark'
+        rows.append(dict(name=places.get(ident, kind), kind=kind, day=record['day']))
+    return sorted(rows, key=lambda r: (-r['day'], r['name']))
+
+
+def timeline(entries, known):
+    events = []
+    for entry in entries:
+        line = STORIES.get(entry['kind'])
+        if entry['id'] in known and line:
+            events.append(dict(day=entry.get('dated', entry['day']), text=line))
+    return sorted(events, key=lambda r: -r['day'])
+
+
+def finds(stats):
+    types = {'minecraft:mined':'Blocks', 'minecraft:crafted':'Crafts', 'minecraft:killed':'Creatures'}
+    counts = collections.Counter()
+    distance = 0
+    for data in stats:
+        for key, kind in types.items():
+            for rid, count in data.get(key, {}).items():
+                if count < 1 or not re.fullmatch(r'[a-z0-9_.-]+:[a-z_]+', rid):
+                    continue
+                name = label(rid.split(':')[1].replace('_',' ').title())
+                if name and rid not in ('minecraft:player','minecraft:air'):
+                    counts[kind, name] += count
+        travel = data.get('minecraft:custom', {})
+        distance += sum(travel.get('minecraft:'+k+'_one_cm',0) for k in ('walk','sprint','crouch','swim','boat','horse'))
+    return [dict(kind=k, name=n, count=c) for (k,n),c in counts.most_common()], distance // 100
+
+
+def snapshot(world, online):
+    def saved(name):
+        path = world / 'data' / (name+'.dat')
+        return read(path)['data'] if path.exists() else {}
+
+    level = read(world/'level.dat')['Data']
+    known, places = set(), {}
+    for pattern in ('playerdata/*.dat','exile_sleepers/*/*.dat'):
+        for path in world.glob(pattern):
+            knowledge(read(path), known, places)
+    sites = locations(saved('exile_wilderness_discoveries').get('firsts', {}), places)
+    events = timeline(saved('exile_legends_chronicle').get('entries', []), known)
+    items, distance = finds(read(p, nbt=False)['stats'] for p in sorted(world.glob('stats/*.json')))
+    ticks = level['DayTime']
+    return dict(online=online, day=ticks//24000, date=saved('exile_core_calendar').get('day'),
+                minute=(ticks%24000*60//1000 + 360)%1440, distance=distance,
+                weather='Thunder' if level.get('thundering') else 'Rain' if level.get('raining') else 'Clear',
+                sites=sites[:250], events=events[:250], items=items[:500],
+                totals=[len(sites),len(events),len(items)], saved=level['LastPlayed']//1000)
+
+
+def status():
+    # Query the loopback JVM, never the public gate. Pinging the gate delays Nightly promotions.
+    def number(f):
+        value=0
+        for i in range(5):
+            b=f.read(1)
+            if not b:
+                raise EOFError()
+            value |= (b[0]&127) << (7*i)
+            if b[0]<128:
+                return value
+        raise ValueError('bad VarInt')
+
+    with socket.create_connection(('127.0.0.1',25566),timeout=4) as s:
+        s.sendall(b'\x10\x00\xff\x05\x09localhost\x63\xde\x01\x01\x00')
+        with s.makefile('rb') as f:
+            if number(f)>2097152 or number(f)!=0:
+                raise ValueError('bad status packet')
+            size=number(f)
+            if not 0<size<=2097152:
+                raise ValueError('bad status size')
+            players=json.loads(f.read(size))['players']
+            return [players['online'],players['max']]
+
+
+class Direct(HTTPRedirectHandler):
+    def redirect_request(self, *args):
+        return None
+
+
+def publish(root, url, credential):
+    def active():
+        folder=read(root/'state.json',nbt=False)['active']['folder']
+        if not re.fullmatch(r'generation-[a-z0-9_]+',folder):
+            raise ValueError('invalid generation')
+        return root/folder/'game/world'
+
+    if not re.fullmatch(r'https://[a-z0-9.-]+/v1/world/snapshot',url):
+        raise ValueError('expected HTTPS world endpoint')
+    world=active()
+    report=snapshot(world,status())
+    if world!=active():
+        return
+    token=credential.read_text().strip()
+    req=Request(url, data=json.dumps(report,ensure_ascii=False).encode(),method='PUT',
+                headers={'Content-Type':'application/json','Authorization':'Bearer '+token})
+    with build_opener(Direct).open(req,timeout=15) as reply:
+        if reply.status!=204:
+            raise ValueError('world upload failed')
+    print('World refreshed. Places, events, finds:', *report['totals'],flush=True)
+
+
+if __name__=='__main__':
+    root,url,key=sys.argv[1:]
+    while True:
+        try:
+            publish(Path(root),url,Path(key))
+        except Exception as error:
+            print('World refresh skipped:',type(error).__name__,flush=True)
+        time.sleep(120)
