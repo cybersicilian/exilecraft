@@ -114,7 +114,11 @@ The fork only changes what data cannot:
    and the armor slots beside a machine screen show vanilla's empty armor and shield icons (`OritechScreenHandler`).
    Not needed: Oritech has no augment or addon slots (augments are applied to the player at a station, addons are
    blocks beside a machine, and the Redstone Addon screen has no item slot). Still unchecked: a dev client look.
-13. **Laser power, the third grid (#1104, `docs/progression/design-calls-laser-power.md`).** The Enderic Laser powers
+13. **Laser power, the third grid (#1104, `docs/progression/design-calls-laser-power.md`).** The Enderic Laser
+   keeps `energyPerTick` and `maxEnergyInsertion` in beam units. The wire pays for them at `emitterPercent` (80%).
+   A stock shot costs 160 FE, delivers 128 and leaves 96 on the far wire. Check with
+   `LaserGridGameTest.aStockBeamPaysForBothConversions`. Refresh the power_words book overlay when switching
+   to this fork (#267) so the pinned upstream laser guide cannot mask the new page. The Enderic Laser powers
    only blocks in `#oritech:laser_powered` (the atomic forge, bedrock extractor, arcane catalyst, Schrödinger's safe,
    the accelerator's motors and the new receiver; Exile Core adds AE2's quantum link and spatial IO port and the
    Stellar Cannon). Anything else it hits, energy store or not, it cuts, so a beam is never a wireless wire. Two new

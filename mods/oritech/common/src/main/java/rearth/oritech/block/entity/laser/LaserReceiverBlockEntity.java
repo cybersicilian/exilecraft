@@ -10,6 +10,7 @@ import org.jetbrains.annotations.Nullable;
 import rearth.oritech.api.energy.EnergyApi;
 import rearth.oritech.api.energy.containers.DelegatingEnergyStorage;
 import rearth.oritech.api.energy.containers.SimpleEnergyStorage;
+import rearth.oritech.api.laser.BeamEnergy;
 import rearth.oritech.api.networking.NetworkedBlockEntity;
 import rearth.oritech.init.BlockEntitiesContent;
 import rearth.oritech.init.OritechConfig;
@@ -43,7 +44,7 @@ public class LaserReceiverBlockEntity extends NetworkedBlockEntity implements En
                 if (kept <= 0) return 0;
                 var taken = stored.insert(kept, simulate);
                 // report the beam energy that bought what was kept, so the laser pays for the loss too
-                return taken >= kept ? amount : Math.min(amount, taken * 100 / Math.max(1, percent()));
+                return taken >= kept ? amount : BeamEnergy.inputFor(taken, percent());
             }
         };
         wireSide = new DelegatingEnergyStorage(stored, null) {
@@ -58,7 +59,7 @@ public class LaserReceiverBlockEntity extends NetworkedBlockEntity implements En
     
     /** Energy kept from {@code beam} energy of beam: rounds down, so the loss is never zero (exile-rules LaserPower). */
     public static long received(long beam) {
-        return beam <= 0 ? 0 : beam * percent() / 100;
+        return BeamEnergy.output(beam, percent());
     }
     
     @Override

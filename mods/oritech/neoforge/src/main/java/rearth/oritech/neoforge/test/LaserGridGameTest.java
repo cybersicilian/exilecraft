@@ -67,6 +67,42 @@ public final class LaserGridGameTest {
         return head.offset(0, 0, ahead).subtract(h.absolutePos(BlockPos.ZERO));
     }
     
+    /** Tick synchronously so the fixture's automatic refill cannot hide a wrong debit. */
+    @GameTest(template = "laser_room", timeoutTicks = 100)
+    public static void aStockBeamPaysForBothConversions(GameTestHelper h) {
+        var emitter = laser(h);
+        var target = ahead(h, emitter, 5);
+        h.setBlock(target, BlockContent.LASER_RECEIVER);
+        var receiver = (LaserReceiverBlockEntity) h.getBlockEntity(target);
+        aim(h, emitter, target);
+        var wire = emitter.getEnergyStorage(null);
+        var beam = receiver.getEnergyStorage(null);
+        Runnable pulse = () -> emitter.serverTick(h.getLevel(), emitter.getBlockPos(), emitter.getBlockState(), emitter);
+
+        h.assertValueEqual(emitter.energyRequiredToFire(), 128, "beam output");
+        h.assertValueEqual(emitter.wireCost(), 160L, "wire cost");
+        h.assertValueEqual(emitter.getDefaultInsertRate(), 1280L, "supply for a 1024-unit beam");
+        wire.setAmount(159);
+        pulse.run();
+        h.assertValueEqual(wire.getAmount(), 159L, "insufficient power stays buffered");
+        h.assertValueEqual(receiver.getStored(), 0L, "no underfunded shot");
+        wire.setAmount(160);
+        pulse.run();
+        h.assertValueEqual(wire.getAmount(), 0L, "one full shot paid");
+        h.assertValueEqual(receiver.getStored(), 96L, "60% wire return");
+
+        beam.setAmount(beam.getCapacity() - 1);
+        h.assertValueEqual(beam.insert(128, true), 2L, "two beam units buy the last wire unit");
+        h.assertValueEqual(receiver.getStored(), beam.getCapacity() - 1, "simulation preserves the store");
+        wire.setAmount(320);
+        pulse.run();
+        h.assertValueEqual(receiver.getStored(), beam.getCapacity(), "the last unit fits");
+        h.assertValueEqual(wire.getAmount(), 160L, "a partial hit costs one pulse");
+        pulse.run();
+        h.assertValueEqual(wire.getAmount(), 160L, "a full receiver costs nothing");
+        h.succeed();
+    }
+
     @GameTest(template = "laser_room", timeoutTicks = 100)
     public static void aBeamBendsOffAMirrorIntoAReceiver(GameTestHelper h) {
         var probe = laser(h);

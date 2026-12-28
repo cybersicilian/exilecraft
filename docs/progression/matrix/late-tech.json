@@ -29,7 +29,7 @@
             {"from": "exile_core:fusion_reactor", "via": "power", "what": "Fusion supplies FE for powered machines after ignition.", "optional": true}
           ]},
         "power": {"name": "FE generators, cables and storage", "pillar": "power", "act": 7,
-          "role": "The one FE network from Act 7: energy cables, batteries and the flux gate, fed by the basic and lava generators and later big solar and the bio generator; the grid AE2 and CelesTech run on.",
+          "role": "Energy cables, batteries and the flux gate feed AE2 and CelesTech. In the fork the Enderic Laser turns electricity into light at 80% from Act 7. The Act 8 Laser Receiver returns 75% to wires.",
           "takes": [
             {"from": "oritech:machines", "via": "part", "what": "generators and batteries are built on machine cores, coils and motors"},
             {"from": "createaddition:power", "via": "power", "what": "FE from Crafts & Additions alternators (Oritech cables take any FE, hook 12)"},

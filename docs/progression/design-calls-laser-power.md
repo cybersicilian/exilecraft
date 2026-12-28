@@ -7,12 +7,35 @@ grid, carried by beams, not immediately compatible with wire power. The pack's p
 **rotation → electricity → laser**, and each rung is its own grid with its own verb (rule 2), joined by a one-way
 converter that loses something on the way up or down.
 
+## Choosing a route
+
+| From | To | Converter | First available | Rated output per 100 units |
+| --- | --- | --- | --- | ---: |
+| Rotation | Electricity | Alternator | Act 3 · Engineering 15 | ≈88 |
+| Electricity | Rotation | Electric Motor | Act 3 · Engineering 15 | ≈85 |
+| Electricity | Laser | Enderic Laser | Act 7 · Engineering 46 | 80 |
+| Laser | Electricity | Laser Receiver | Act 8 · Engineering 55 | 75 |
+
+Use electricity between shafts and beams. An alternator feeding an emitter carries about 70% of the shaft power into
+the beam. A receiver feeding a motor puts about 64% of the beam power on a shaft. A switched mirror can route one
+beam to either a laser machine or a receiver. Each bounce preserves the shot.
+
+At 256 RPM, the motor draws 192 kW and supplies 163.84 kW of rotation. The alternator returns 144 kW from that
+shaft. Their round trip keeps 75%. Lower speeds encounter whole-unit rounding and the motor's minimum draw.
+A stock emitter draws 320 kW, sends 256 kW of light and yields 192 kW at a receiver, enough for one such motor
+before transmission losses. The optical round trip keeps 60%. All four conversions together keep 45%.
+
+The fork measures output first to preserve existing beam work rates. Charge the wire cost rounded up once per
+pulse and round receiver output down. A full receiver draws nothing. A partial hit spends the pulse and discards
+the excess. Tune `emitterPercent` and `receiverPercent` in `machineSettings.laserArmConfig`. Release depends on
+the private fork switch in [#267](https://github.com/cybersicilian/exilecraft/issues/267).
+
 ## The ladder
 
 | Grid | Carrier | From | Its verb | Into the next grid |
 | --- | --- | --- | --- | --- |
 | Rotation | Create shafts, gears, belts | Act 0 | turns things where they stand; moves contraptions | Crafts & Additions alternator → FE, lossy, Act 3 |
-| Electricity | the four energy-wire colours inside buildings, CA overhead wire between them (`docs/wiring-conduits.md`) | Act 3 | runs a machine anywhere a wire reaches; colours keep circuits apart | the Enderic Laser → beam, Act 7 |
+| Electricity | the four energy-wire colours inside buildings, CA overhead wire between them (`docs/wiring-conduits.md`) | Act 3 | runs a machine anywhere a wire reaches; colours keep circuits apart | electric motor → rotation, Act 3 · Enderic Laser → beam, Act 7 |
 | Laser | beams through open air, bent by mirrors | Act 7 | crosses distance with no wire, by line of sight; burns what crosses it | the Laser Receiver → FE, lossy, Act 8 (the step-down) |
 
 The beam is measured in W like the other grids (README rule: energy in J and W). It is a separate network, not a

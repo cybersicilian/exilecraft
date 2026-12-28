@@ -159,9 +159,9 @@ Defaults applied (rule 10). Tune them in play. Rates live next to `units/EnergyU
   makes. The one deliberate ladder is ore refining (about 1.75 at Act 1, 2.5 plus a side metal at Act 7, DESIGN-CALLS
   late-tech call 13), and it stays as it is.
 - **B2. Energy per operation matches across grids.** Counted in J after the conversions (alternator 88%, motor 85%,
-  receiver 75%), the same operation costs within ±25% on every grid. An electric counterpart's edge is skipping the
-  motor's 15% loss and the shaft line. A beam's edge is range and working without contact, and its cost is the
-  emitter's FE, plus 25% when that FE came from a receiver.
+  emitter 80%, receiver 75%), aim for the same operation to cost within ±25% on every grid. An electric counterpart
+  skips the motor's 15% loss and the shaft line. A beam buys range and contactless work. Every 100 J of light
+  costs 125 J on the wire. A receiver recovers 75 J from that light.
 - **B3. Each grid scales its own way.** Rotation scales with RPM and its stress budget, electricity with FE/t and
   Oritech's addons (speed costs efficiency), and a laser does one job per beam, so more work means more emitters and
   mirrors. No beam splitter.

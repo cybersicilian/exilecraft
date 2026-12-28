@@ -84,7 +84,9 @@ public class LaserArmBlockBehavior {
                 if (insertAmount <= 0 || storageCandidate.getCapacity() <= 1)
                     return false;
                 
-                var transferCapacity = Math.min(insertAmount, laserEntity.energyRequiredToFire());
+                // Offer the whole pulse. The store limits its own intake *after* conversion:
+                // one free electrical unit in a receiver needs two beam units at 75%.
+                var transferCapacity = laserEntity.energyRequiredToFire();
                 
                 if (storageCandidate instanceof DynamicEnergyStorage dynamicStorage) {
                     var inserted = dynamicStorage.insertIgnoringLimit(transferCapacity, true);

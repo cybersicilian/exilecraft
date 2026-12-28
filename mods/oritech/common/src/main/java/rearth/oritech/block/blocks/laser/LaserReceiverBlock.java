@@ -42,7 +42,8 @@ public class LaserReceiverBlock extends Block implements EntityBlock {
     
     @Override
     public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag options) {
-        tooltip.add(Component.translatable("tooltip.oritech.laser_receiver").withStyle(net.minecraft.ChatFormatting.GRAY));
+        tooltip.add(Component.translatable("tooltip.oritech.laser_receiver",
+          rearth.oritech.init.OritechConfig.laserArmConfig.receiverPercent.get()).withStyle(net.minecraft.ChatFormatting.GRAY));
         addMachineTooltip(tooltip, this, this);
     }
 }

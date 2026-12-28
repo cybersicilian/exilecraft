@@ -44,6 +44,7 @@ import org.jetbrains.annotations.Nullable;
 import rearth.oritech.init.OritechConfig;
 import rearth.oritech.Oritech;
 import rearth.oritech.api.energy.EnergyApi;
+import rearth.oritech.api.laser.BeamEnergy;
 import rearth.oritech.api.laser.BeamWork;
 import rearth.oritech.api.laser.LaserBeams;
 import rearth.oritech.block.entity.laser.LaserMirrorBlockEntity;
@@ -165,11 +166,12 @@ public class LaserArmBlockEntity extends NetworkedBlockEntity implements
         if (!isActive(state))
             return;
         
-        if (!redstonePowered && energyStorage.getAmount() >= energyRequiredToFire()) {
+        long cost = wireCost();
+        if (!redstonePowered && cost > 0 && energyStorage.getAmount() >= cost) {
             if (hunterAddons > 0) {
-                fireAtLivingEntities(world, pos, state, this);
+                fireAtLivingEntities(world, cost);
             } else if (currentTarget != null && !currentTarget.equals(BlockPos.ZERO)) {
-                fireAtBlocks(world, pos, state, this);
+                fireAtBlocks(world, cost);
             } else if (targetDirection != null && !targetDirection.equals(BlockPos.ZERO) && (world.getGameTime() + pos.getZ()) % 40 == 0) {
                 // target pos is set, but no target is found (e.g. all blocks already mined). Periodically scan again for new blocks.
                 findNextBlockBreakTarget();
@@ -177,7 +179,7 @@ public class LaserArmBlockEntity extends NetworkedBlockEntity implements
         }
     }
     
-    private void fireAtBlocks(Level world, BlockPos pos, BlockState state, LaserArmBlockEntity blockEntity) {
+    private void fireAtBlocks(Level world, long cost) {
         // pack change 13 (#1104): follow the beam through any mirrors, light them, and burn what stands in it
         var path = LaserBeams.trace(world, currentTarget, range, OritechConfig.laserArmConfig.maxMirrorHops.get());
         var time = world.getGameTime();
@@ -186,14 +188,14 @@ public class LaserArmBlockEntity extends NetworkedBlockEntity implements
         if (time % 10 == 0) burnCrossing(world, path);
         // pack change 15 (#1345): an item in the beam's path takes this tick's FE first; the beam goes on to its target, lit
         if (BeamWork.work(world, LaserBeams.points(world, laserHead, currentTarget, path, range), energyRequiredToFire()) > 0) {
-            energyStorage.amount -= energyRequiredToFire();
+            payForPulse(cost);
             lastFiredAt = time;
             return;
         }
         
         var targetBlockPos = path.target();
         if (targetBlockPos == null) {   // the beam leaves into open air: it still shines, and still costs
-            energyStorage.amount -= energyRequiredToFire();
+            payForPulse(cost);
             lastFiredAt = time;
             return;
         }
@@ -209,22 +211,21 @@ public class LaserArmBlockEntity extends NetworkedBlockEntity implements
         var targetBlockEntity = world.getBlockEntity(targetBlockPos);
         
         LaserArmBlockBehavior behavior = LaserArmBlock.getBehaviorForBlock(targetBlock);
-        boolean fired = false;
         if (behavior.fireAtBlock(world, this, targetBlock, targetBlockPos, targetBlockState, targetBlockEntity)) {
-            energyStorage.amount -= energyRequiredToFire();
+            payForPulse(cost);
             lastFiredAt = world.getGameTime();
         } else {
             findNextBlockBreakTarget();
         }
     }
     
-    private void fireAtLivingEntities(Level world, BlockPos pos, BlockState state, LaserArmBlockEntity blockEntity) {
+    private void fireAtLivingEntities(Level world, long cost) {
         // check that there is a target, that is still alive and still in range
         if (currentLivingTarget != null && validTarget(currentLivingTarget)) {
             
             var behavior = LaserArmBlock.getBehaviorForEntity(currentLivingTarget.getType());
             if (behavior.fireAtEntity(world, this, currentLivingTarget)) {
-                energyStorage.amount -= energyRequiredToFire();
+                payForPulse(cost);
                 this.targetDirection = currentLivingTarget.blockPosition();
                 lastFiredAt = world.getGameTime();
             } else {
@@ -552,6 +553,17 @@ public class LaserArmBlockEntity extends NetworkedBlockEntity implements
         
     }
     
+    private void payForPulse(long cost) {
+        energyStorage.amount -= cost;
+        energyStorage.update();
+    }
+
+    /** Wire cost of one pulse. Only the beam portion reaches the target, even through mirrors. */
+    public long wireCost() {
+        return BeamEnergy.inputFor(energyRequiredToFire(), OritechConfig.laserArmConfig.emitterPercent.get());
+    }
+
+    /** The existing laser API measures the pulse itself. Behaviors spend this much light. */
     public int energyRequiredToFire() {
         return (int) (OritechConfig.laserArmConfig.energyPerTick.get() * (1 / addonData.speed()));
     }
@@ -768,7 +780,8 @@ public class LaserArmBlockEntity extends NetworkedBlockEntity implements
     
     @Override
     public long getDefaultInsertRate() {
-        return OritechConfig.laserArmConfig.maxEnergyInsertion.get();
+        var config = OritechConfig.laserArmConfig;
+        return BeamEnergy.inputFor(config.maxEnergyInsertion.get(), config.emitterPercent.get());
     }
     //endregion
     
@@ -924,7 +937,7 @@ public class LaserArmBlockEntity extends NetworkedBlockEntity implements
     
     @Override
     public float getDisplayedEnergyUsage() {
-        return energyRequiredToFire();
+        return wireCost();
     }
     
     @Override

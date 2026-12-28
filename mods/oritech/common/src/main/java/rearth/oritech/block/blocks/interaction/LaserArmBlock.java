@@ -196,6 +196,8 @@ public class LaserArmBlock extends Block implements EntityBlock {
     @Override
     public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag options) {
         super.appendHoverText(stack, context, tooltip, options);
+        tooltip.add(Component.translatable("tooltip.oritech.laser_emission",
+          rearth.oritech.init.OritechConfig.laserArmConfig.emitterPercent.get()).withStyle(net.minecraft.ChatFormatting.GRAY));
         addMachineTooltip(tooltip, this, this);
     }
 }

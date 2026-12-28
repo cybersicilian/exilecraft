@@ -68,7 +68,15 @@ public final class ExilePower {
 
     private static void tooltip(ItemTooltipEvent e) {
         ItemStack stack = e.getItemStack();
-        if (!(stack.getItem() instanceof BlockItem bi) || !PowerCells.isCell(bi.getBlock().defaultBlockState())) return;
+        if (!(stack.getItem() instanceof BlockItem bi)) return;
+        // Rated values at 256 RPM. Lower speeds incur integer rounding and a minimum motor draw.
+        switch (BuiltInRegistries.BLOCK.getKey(bi.getBlock()).toString()) {
+            case "createaddition:alternator" -> e.getToolTip().add(Component.translatableWithFallback(
+                    "tooltip.exile_core.alternator", "Rotation → Electricity · ≈88%% at 256 RPM").withStyle(net.minecraft.ChatFormatting.GRAY));
+            case "createaddition:electric_motor" -> e.getToolTip().add(Component.translatableWithFallback(
+                    "tooltip.exile_core.motor", "Electricity → Rotation · ≈85%% at 256 RPM").withStyle(net.minecraft.ChatFormatting.GRAY));
+        }
+        if (!PowerCells.isCell(bi.getBlock().defaultBlockState())) return;
         BlockItemStateProperties props = stack.getOrDefault(DataComponents.BLOCK_STATE, BlockItemStateProperties.EMPTY);
         Integer n = props.get(PowerCells.CHARGE);
         int charge = n == null ? PowerCells.FULL : n;

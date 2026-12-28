@@ -1264,7 +1264,8 @@
   "block.oritech.laser_mirror": "Laser Mirror",
   "block.oritech.laser_receiver": "Laser Receiver",
   "tooltip.oritech.laser_mirror": "A beam that strikes it leaves by its silvered face. A signal swings it to a second face. A wrench turns the face in use.",
-  "tooltip.oritech.laser_receiver": "Takes a beam on any face and gives three quarters of it to the wires beside it.",
+  "tooltip.oritech.laser_emission": "Electricity → Laser · %s%% · Aim with a Target Designator",
+  "tooltip.oritech.laser_receiver": "Laser → Electricity · %s%% · Wire any side",
   "block.oritech.prometheum_block": "Block of Prometheum",
   "item.oritech.prometheum_nugget": "Prometheum Nugget"
 }
