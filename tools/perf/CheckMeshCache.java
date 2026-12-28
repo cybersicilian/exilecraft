@@ -1,0 +1,194 @@
+import com.cybersicilian.exile_core.client.optional.CompactAnimationKeys.PackedGeometry;
+import com.cybersicilian.exile_core.client.perf.InstalledAssets;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import java.lang.management.ManagementFactory;
+import java.lang.reflect.Method;
+import java.lang.reflect.Proxy;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.Random;
+import java.util.TreeMap;
+import java.util.concurrent.Executors;
+import java.util.zip.ZipFile;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.resources.Resource;
+import net.minecraft.server.packs.resources.ResourceManager;
+import software.bernie.geckolib.cache.object.BakedGeoModel;
+import software.bernie.geckolib.cache.object.GeoBone;
+import software.bernie.geckolib.loading.FileLoader;
+import software.bernie.geckolib.loading.object.BakedModelFactory;
+import software.bernie.geckolib.loading.object.GeometryTree;
+
+/** Replay the .7 primary-namespace models with the GeckoLib built-in factory in a fresh JVM. */
+public final class CheckMeshCache {
+    private static final Map<ResourceLocation, BakedGeoModel> MODELS = new TreeMap<>();
+    private static final Map<String, Integer> CUBES = new TreeMap<>();
+    private static Method hook;
+    private static int packed, vertices, compared;
+    private static boolean controls;
+
+    private static long used() {
+        System.gc();
+        return ManagementFactory.getMemoryMXBean().getHeapMemoryUsage().getUsed();
+    }
+
+    private static ResourceManager manager(String name, ZipFile zip) {
+        var source = InstalledAssets.pack(name);
+        return (ResourceManager) Proxy.newProxyInstance(CheckMeshCache.class.getClassLoader(),
+                new Class<?>[]{ResourceManager.class}, (proxy, method, args) -> {
+                    var id = (ResourceLocation) args[0];
+                    var entry = zip.getEntry("assets/" + id.getNamespace() + "/" + id.getPath());
+                    var r = new Resource(source, () -> zip.getInputStream(entry));
+                    return switch (method.getName()) {
+                        case "getResource" -> Optional.of(r);
+                        case "getResourceOrThrow" -> r;
+                        default -> throw new UnsupportedOperationException(method.getName());
+                    };
+                });
+    }
+
+    private static int count(List<GeoBone> bones) {
+        int n = 0;
+        for (var b : bones) n += b.getCubes().size() + count(b.getChildBones());
+        return n;
+    }
+
+    private static BakedGeoModel call(BakedModelFactory factory, GeometryTree tree, BakedGeoModel model,
+            ResourceManager manager, ResourceLocation id) throws Exception {
+        Operation<BakedGeoModel> original = args -> {
+            assert args[0] == factory && args[1] == tree;
+            return model;
+        };
+        return (BakedGeoModel) hook.invoke(null, factory, tree, original, manager, id);
+    }
+
+    private static void controls(GeometryTree tree, ResourceManager manager, ResourceLocation id, ZipFile zip)
+            throws Exception {
+        var factory = BakedModelFactory.DEFAULT_FACTORY;
+        var model = factory.constructGeoModel(tree);
+        assert call(factory, tree, model, manager("file/control", zip), id) == model;
+        assert call(new BakedModelFactory.Builtin(), tree, model, manager, id) == model;
+        System.setProperty("exilecraft.eagerMeshes", "true");
+        assert call(factory, tree, model, manager, id) == model;
+        System.clearProperty("exilecraft.eagerMeshes");
+        System.setProperty("exilecraft.optimize.geometry", "false");
+        assert call(factory, tree, model, manager, id) == model;
+        System.setProperty("exilecraft.optimize.geometry", "true");
+        System.setProperty("exilecraft.optimize.animationKeys", "false");
+        var a = call(factory, tree, model, manager, id);
+        assert a != model;
+        System.clearProperty("exilecraft.optimize.animationKeys");
+        System.clearProperty("exilecraft.optimize.geometry");
+        var b = call(factory, tree, factory.constructGeoModel(tree), manager, id);
+        try (var pool = Executors.newFixedThreadPool(2)) {
+            var one = pool.submit(() -> a.topLevelBones().getFirst());
+            var two = pool.submit(() -> a.topLevelBones().getFirst());
+            assert one.get() == two.get() && one.get() != b.topLevelBones().getFirst();
+            assert one.get() == model.topLevelBones().getFirst();
+        }
+        var first = a.topLevelBones().removeFirst();
+        a.topLevelBones().add(0, first);
+        assert a.topLevelBones().getFirst() == first;
+        System.out.println("PASS overrides, custom factory, opt-out, first use, mutation and independent reload");
+    }
+
+    private static void load(ZipFile zip, String mode) throws Exception {
+        var ns = InstalledAssets.namespace(zip);
+        if (ns.isEmpty()) return;
+        String root = "assets/" + ns + "/";
+        var manager = manager("mod/" + ns, zip);
+        var entries = zip.entries();
+        while (entries.hasMoreElements()) {
+            var name = entries.nextElement().getName();
+            if (!name.startsWith(root + "geo/") || !name.endsWith(".json")) continue;
+            var id = ResourceLocation.tryBuild(ns, name.substring(root.length()));
+            if (id == null) continue;
+            var tree = GeometryTree.fromModel(FileLoader.loadModelFile(id, manager));
+            var factory = BakedModelFactory.getForNamespace(ns);
+            var model = factory.constructGeoModel(tree);
+            int n = count(model.topLevelBones());
+            CUBES.merge(ns, n, Integer::sum);
+            var result = mode.equals("baseline") ? model : call(factory, tree, model, manager, id);
+            if (result.topLevelBones() instanceof PackedGeometry) {
+                packed++;
+                if (mode.equals("verify")) {
+                    assert result.properties() == model.properties();
+                    assert count(model.topLevelBones()) == 0;
+                    var reference = factory.constructGeoModel(tree);
+                    vertices += MeshParity.same(reference.topLevelBones(), result.topLevelBones(), null);
+                    assert count(result.topLevelBones()) == n;
+                    compared += n;
+                    if (!controls) {
+                        controls(tree, manager, id, zip);
+                        controls = true;
+                    }
+                }
+            }
+            MODELS.put(id, result);
+        }
+    }
+
+    public static void main(String[] args) throws Exception {
+        if (!CheckMeshCache.class.desiredAssertionStatus()) throw new IllegalArgumentException("Use -ea");
+        hook = Class.forName("com.cybersicilian.exile_core.mixin.compat.geckolib.CompactAnimationMixin")
+                .getDeclaredMethod("exile$packMesh", BakedModelFactory.class, GeometryTree.class,
+                        Operation.class, ResourceManager.class, ResourceLocation.class);
+        hook.setAccessible(true);
+        String mode = args[1];
+        var files = new ArrayList<Path>();
+        try (var paths = Files.list(Path.of(args[0], "mods"))) {
+            paths.filter(p -> p.toString().endsWith(".jar")).sorted().forEach(files::add);
+        }
+        long start = used();
+        for (var file : files) {
+            try (var zip = new ZipFile(file.toFile())) {
+                load(zip, mode);
+            }
+        }
+        assert MODELS.size() == 812 && CUBES.values().stream().mapToInt(Integer::intValue).sum() == 79072;
+        assert packed == (mode.equals("baseline") ? 0 : 374);
+        long cold = used();
+        System.out.printf("%s files=%d packed=%d retained=%.2f MiB%n", mode, MODELS.size(), packed, (cold - start) / 1048576.);
+        if (mode.equals("verify")) {
+            System.out.printf("Compared %d cubes, %d vertices%n", compared, vertices);
+            assert controls && compared == 73556 && vertices == 1414472;
+            return;
+        }
+        if (mode.equals("owners")) {
+            // Hold all models. Expand only one namespace between successive collections.
+            for (String ns : List.of("superbwarfare", "celestech", "exile_frontier", "ntgl", "cgs", "oritech")) {
+                long startOwner = used();
+                MODELS.forEach((id, model) -> {
+                    if (id.getNamespace().equals(ns)) model.topLevelBones().size();
+                });
+                long growth = used() - startOwner;
+                System.out.printf("%s %d cubes, expanded by %.2f MiB%n", ns, CUBES.get(ns), growth / 1048576.);
+            }
+            return;
+        }
+        var ids = new ArrayList<>(MODELS.keySet());
+        Collections.shuffle(ids, new Random(3709));
+        var times = new ArrayList<Long>();
+        long partial = 0;
+        for (int i = 0; i < ids.size(); i++) {
+            var model = MODELS.get(ids.get(i));
+            long t = System.nanoTime();
+            model.topLevelBones().size();
+            long elapsed = System.nanoTime() - t;
+            if (model.topLevelBones() instanceof PackedGeometry) times.add(elapsed);
+            if (i + 1 == ids.size() / 4) partial = used();
+        }
+        long full = used();
+        System.out.printf("25%%=%.2f MiB all=%.2f MiB%n", (partial - start) / 1048576., (full - start) / 1048576.);
+        if (!times.isEmpty()) {
+            assert cold < partial && partial < full;
+            Collections.sort(times);
+            System.out.printf("first use p95=%.3f max=%.3f ms%n", times.get(times.size() * 95 / 100) / 1e6, times.getLast() / 1e6);
+        }
+    }
+}

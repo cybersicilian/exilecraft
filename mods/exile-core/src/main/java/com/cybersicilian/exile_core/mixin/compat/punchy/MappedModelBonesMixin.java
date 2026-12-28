@@ -1,7 +1,10 @@
 package com.cybersicilian.exile_core.mixin.compat.punchy;
 
+import com.cybersicilian.exile_core.client.optional.PunchyGeometry;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import java.io.InputStreamReader;
 import java.io.Reader;
 import java.nio.charset.StandardCharsets;
@@ -12,9 +15,11 @@ import java.util.Optional;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
+import net.neoforged.fml.ModList;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -39,6 +44,37 @@ abstract class MappedModelBonesMixin {
     @Shadow
     private static BedrockGeoModel parseModelAsBones(JsonObject json) {
         throw new AssertionError();
+    }
+
+    @Shadow
+    private static BedrockGeoModel parseGeo(JsonObject json) {
+        throw new AssertionError();
+    }
+
+    @Unique private static volatile PunchyGeometry exile$unmapped;
+
+    @Inject(method = "load", at = @At("HEAD"))
+    private static void exile$forgetGeometry(ResourceManager manager, CallbackInfo ci) {
+        exile$unmapped = null;
+    }
+
+    @ModifyExpressionValue(method = "loadGeoModels", require = 1, allow = 1,
+            at = @At(value = "INVOKE", target = "Lnet/minecraft/server/packs/resources/ResourceManager;"
+                    + "listResources(Ljava/lang/String;Ljava/util/function/Predicate;)Ljava/util/Map;"))
+    private static Map<ResourceLocation, Resource> exile$deferUnmapped(Map<ResourceLocation, Resource> all,
+            ResourceManager manager) {
+        var mod = ModList.get().getModContainerById("punchy").orElse(null);
+        if (mod == null || !"3.2c".equals(mod.getModInfo().getVersion().toString())) return all;
+        var deferred = new PunchyGeometry();
+        var eager = deferred.defer(all, manager, MappedModelBonesMixin::parseGeo);
+        exile$unmapped = deferred;
+        return eager;
+    }
+
+    @ModifyReturnValue(method = "getGeoModel", at = @At("RETURN"), require = 1)
+    private static BedrockGeoModel exile$directLookup(BedrockGeoModel model, ResourceLocation id) {
+        var cache = exile$unmapped;
+        return model == null && id != null && cache != null ? cache.lookup(id) : model;
     }
 
     @Inject(method = "loadModelBones", at = @At("HEAD"), cancellable = true)

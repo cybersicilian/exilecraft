@@ -146,7 +146,15 @@ public final class CheckAnimationLoad {
                         var before = keys(file);
                         hook.invoke(null, file, custom, id);
                         compare(before, file, false);
-                        if (candidate) hook.invoke(null, file, builtin, id);
+                        if (candidate) {
+                            System.setProperty("exilecraft.optimize.animationKeys", "false");
+                            hook.invoke(null, file, builtin, id);
+                            compare(before, file, false);
+                            System.clearProperty("exilecraft.optimize.animationKeys");
+                            System.setProperty("exilecraft.optimize.geometry", "false");
+                            hook.invoke(null, file, builtin, id);
+                            System.clearProperty("exilecraft.optimize.geometry");
+                        }
                         compare(before, file, candidate);
                         PINNED.add(file);
                         names.add(ns);

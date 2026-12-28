@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# Java 21, matching cached ModDev artifacts and the installed .7 client. No game or Gradle process.
+set -euo pipefail
+cd "$(dirname "$0")/../.."
+game=$(cd "${1:?Pass the managed .minecraft directory}" && pwd)
+core=mods/exile-core/src/main/java/com/cybersicilian/exile_core
+dev="$PWD/mods/exile-core/build/moddev"
+deps="${GRADLE_USER_HOME:-$HOME/.gradle}/caches/modules-2/files-2.1"
+cp="$(paste -sd: "$dev/gameTestServerLegacyClasspath.txt")"
+for jar in "$dev"/artifacts/*-merged.jar "$dev"/artifacts/neoforge-21.1.267.jar \
+    "$deps"/io.github.llamalad7/mixinextras-neoforge/0.5.5/*/*.jar \
+    "$game"/mods/{geckolib-neoforge-1.21.1-4.9.5,punchy-3.2c-*}.jar; do
+    [[ -f "$jar" ]] || { echo "Missing dependency $jar" >&2; exit 1; }
+    cp="$jar:$cp"
+done
+tmp=$(mktemp -d)
+trap 'rm -rf -- "$tmp"' EXIT
+# Avoid live registration in GeckoLib's entry point. Only its logger is used by the parser.
+cat > "$tmp/GeckoLibConstants.java" <<'JAVA'
+package software.bernie.geckolib;
+import org.apache.logging.log4j.*;
+public final class GeckoLibConstants {
+    public static final Logger LOGGER = LogManager.getLogger("geckolib");
+}
+JAVA
+javac -J-XX:ActiveProcessorCount=1 -proc:none -sourcepath '' --release 21 -cp "$cp" -d "$tmp" \
+    "$tmp/GeckoLibConstants.java" "$core"/client/optional/{CompactAnimationKeys,PunchyGeometry}.java \
+    "$core"/mixin/compat/{geckolib/CompactAnimationMixin,geckolib/StreamGeometryMixin,punchy/MappedModelBonesMixin}.java \
+    tools/perf/{InstalledAssets,MeshParity,CheckAnimationLoad,CheckMeshCache,CheckPunchyGeometry,CheckCompactAnimationKeys}.java
+cd "$tmp"
+jvm=(java -ea -Xmx384m -XX:+UseSerialGC -XX:ActiveProcessorCount=1 -cp "$tmp:$cp")
+"${jvm[@]}" CheckCompactAnimationKeys
+"${jvm[@]}" CheckAnimationLoad "$game" candidate
+for mode in verify baseline candidate; do
+    "${jvm[@]}" CheckPunchyGeometry "$game" "$mode"
+    "${jvm[@]}" CheckMeshCache "$game" "$mode"
+done
+"${jvm[@]}" CheckMeshCache "$game" owners

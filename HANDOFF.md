@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 22:26 MST, by codex-mcp-client: Balanced five creation boons and six flaws. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 22:29 MST, by codex-mcp-client: Both .8 profiles pack unused meshes and defer unmapped Punchy geo reads (#3709). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -66,7 +66,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-27 · [Creation balance](docs/characters.md#boons-and-flaws) · [#3749](https://github.com/cybersicilian/exilecraft/issues/3749)** · Five boons and six flaws adjusted, one point each. Adami rolls spend their free point first. 82 tests passed, 1,763 species/class samples accepted, catalog and standalone javac passed. Awaiting paired playtest.
 
-**2026-12-27 · Nightly .8 priority [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · [Both profiles](docs/memory-budget.md) share archive, model, animation, registry, tint and Punchy savings. Standard keeps full textures by default. Compact alone reduces bundled sprites. [Mod loading and effects](docs/memory-budget.md#nightly-8-mod-loading-and-effects) · Both stream GeckoLib JSON and share linear keys in 11 namespaces. Compact halves the offline particle atlas area and keeps all 64 Ichor frames. Verify reload, smoke and fluid appearance in-game. Offline duplicate audit found 8.50/2.34 MiB in static sprites. No runtime sharing. Check NeoVitae residency and reloads. Java 21 offline checks only. Rebuild exile-earlywindow and exile-core together on the next requested build. Compare both against .7 before claiming lower requirements.
+**2026-12-27 · Nightly .8 priority [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · [Both profiles](docs/memory-budget.md) share archive, model, animation, registry, tint and Punchy savings. Standard keeps full textures by default. Compact alone reduces bundled sprites. [Mod loading and effects](docs/memory-budget.md#nightly-8-mod-loading-and-effects) · Both stream GeckoLib JSON and share linear keys in 11 namespaces. [Cold meshes and Punchy geometry](docs/mesh-memory.md) saved about 70 MiB in unopened meshes in the .7 replay. Check first-use stalls and reloads. Three independent optimization switches default on. Compact halves the offline particle atlas area and keeps all 64 Ichor frames. Verify reload, smoke and fluid appearance in-game. Offline duplicate audit found 8.50/2.34 MiB in static sprites. No runtime sharing. Check NeoVitae residency and reloads. Java 21 offline checks only. Rebuild exile-earlywindow and exile-core together on the next requested build. Compare both against .7 before claiming lower requirements.
 
 **2026-12-27 · Appearance validation [#3709](https://github.com/cybersicilian/exilecraft/issues/3709).** Replaced per-ID regex matchers with an equivalent bounded ASCII scan for both profiles. The Java 21 offline checker covers every UTF-16 code unit and 100,000 seeded identifiers; 16 look-kit tests pass. A four-look fixture measured 882 versus 50 allocated bytes per validation, not a measured in-game saving. Validate character creation and paired .7 Compact/Standard play; see `tools/perf/CheckAppearanceValidation.java`. No Gradle build or client run.
 
@@ -371,6 +371,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-27 22:29 MST** · codex-mcp-client · `h-8ceec4` — Both .8 profiles pack unused meshes and defer unmapped Punchy geo reads (#3709). **Next:** h-a94831 can use all three controls.
 - **2026-12-27 22:26 MST** · codex-mcp-client · `h-9228df` — Balanced five creation boons and six flaws. **Next:** Verify against the next authorized paired build, including the Gnawling Ratcatcher infection timer and timing of cooldowns (#3749). **Issues:** opened #3749.
 - **2026-12-27 22:19 MST** · codex-mcp-client · `h-36c793` — Verified two .7 Compact connections (#3709). **Next:** Measure safe, focused play.
 - **2026-12-27 22:12 MST** · codex-mcp-client · `h-14a34c` — Nightly .8 #3709. **Next:** In the next requested combined build verify GeckoLib hooks, reload twice, inspect particles and Ichor, compare both profiles to .7 and run the 8 GB Windows checks under #3709.
