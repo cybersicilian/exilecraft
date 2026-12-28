@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 08:55 MST, by codex-mcp-client: Crop grist art 678fb53a68. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 09:00 MST, by codex-mcp-client: #3709 offline hardware check compiles current menu dependencies against .7. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,7 +64,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-**2026-12-28 · [Compact pacing](docs/compact-pacing.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · 102 launcher options. Compact Auto paces terrain and trims caches under pressure. Light effects is opt-in. Verify with #3750 on both clients and on 8 GB Windows.
+**2026-12-28 · [Compact pacing](docs/compact-pacing.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · 14 simulated hardware profiles and texture reload checks passed. 102 launcher options. Compact Auto paces terrain and trims caches under pressure. Light effects is opt-in. Verify with #3750 on both clients and on 8 GB Windows.
 
 **2026-12-28 · Crop grist** · `678fb53a68` gives 106 materials and 9 tint templates distinct 16 px silhouettes. [Generator](tools/textures/mystical_grist.py) and 125 frames checked. [#3750](https://github.com/cybersicilian/exilecraft/issues/3750) owns the live stone and amethyst recipe check.
 
@@ -359,6 +359,10 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 - Older decisions: [docs/handoff/decisions-archive.md](docs/handoff/decisions-archive.md).
 ## Deltas
+
+- **2026-12-28 09:00 MST** · codex-mcp-client · `h-a8145c` — #3709 offline hardware check compiles current menu dependencies against .7. **Next:** #3750 h-d65612 retains 03504b2d66 source change.
+
+- **2026-12-28 08:59 MST** · codex-mcp-client · `h-7e6352` — #3709 .8 Compact 03504b2d66 ships source for frame pacing and reversible Light effects. **Next:** #3750 verify 102 controls, two living visits, cache and queue recovery, reload, movement, effects restoration.
 
 - **2026-12-28 07:52 MST** · codex-mcp-client · `main` `eb9bc05`→`184766d` (5 commits) · `h-0ad2d9` — Nightly .8 Ritual Cairn (#3712) per Ian. Five layers, 25 rites, amethyst guides and direct channeling, storm rod, restrained hostile blood tap and v5 packets. Verified targeted javac, 10 station tests, pure rules and model/Ponder generators. **Next:** #3712. EXILE_GAMETEST_BATCHES=cairn_watch,heartblood_circle with Core. Verify paired clients, pre-update saves, wards and tap in play. Build and publication belong to h-d65612. **Decided:** Preserve legacy station, save keys and four chalices. Upgrade dormant masters on load. Sole release owner h-d65612 holds .8 for this change.
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
