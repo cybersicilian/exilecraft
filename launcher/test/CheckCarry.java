@@ -64,6 +64,16 @@ final class CheckCarry {
             assert read(t,back).contains(STANDARD.jvm());
             assert !read(t,back).contains("exilecraft.compact");
         }
+        if (!Target.WIN) {
+            Path linkSource = Files.createDirectories(root.resolve("carry-linked"));
+            Files.writeString(Files.createDirectories(linkSource.resolve("mods")).resolve("dependency.jar"), "mod");
+            Files.createSymbolicLink(linkSource.resolve("exile_core"), seed.getParent());
+            var target = Check.official(root.resolve("Carry linked Minecraft"));
+            try {
+                Check.apply(target, Check.sample(root, "carry-linked-release", "mods/linked.jar"), linkSource);
+                throw new AssertionError("Linked roster directory accepted");
+            } catch (IOException expected) { assert expected.getMessage().contains("linked directory"); }
+        }
         System.out.println("PASS managed player migration keeps custom settings, ignores unrelated profiles and hooks");
     }
 }

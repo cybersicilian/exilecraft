@@ -219,6 +219,7 @@
     "character.DoorServersMixin",
     "character.PlayerInfoSkinMixin",
     "character.PlayerInfoAccessor",
+    "character.MinecraftProfileAccessor",
     "character.SkinManagerMixin",
     "character.BookEditAuthorMixin",
     "character.SpeciesBodyMixin",

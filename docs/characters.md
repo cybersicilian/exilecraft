@@ -55,9 +55,13 @@ character when none is left.
 - A **save** is read from its own register file (`<save>/data/exile_core_sleepers.dat`), which keeps each line's look,
   its species' and background's names and the slot count for this. A save from before keeps no looks: its figures wear
   the own skin until each character has been awake once.
-- A **server** can't be read before joining, so the roster it sends at every login and change (`CharacterNet.Slots`) is
-  kept in `<game dir>/exile_core/sleeper_slots.dat` under the server's address. A server never visited shows one
-  **First visit** card (the first login makes a character anyway). Levels gained since the last change show next time.
+- A **server** can't be read before joining, so the roster it sends on login, character changes and about once a minute
+  while playing (`CharacterNet.Slots`) is kept in `<game dir>/exile_core/sleeper_slots.dat` by exact server address and
+  signed-in account. The launcher carries that file and pending deletions when player data is copied to an upgrade.
+  Without a usable cached roster the row says **Join to load**; joining keeps the server's current character and the
+  server supplies the roster. A first visit creates a character inside. A fresh update may take up to a minute to reach
+  the list; no roster is requested by a server-list ping. Account skins use Minecraft's existing profile request and
+  fall back to that account's default while it is unavailable.
 
 At the door (`SleeperArrival`): while the client connects, a configuration task asks it who arrives
 (`CharacterNet.Door`, answered by `Arrival`). When the player's file is read (`PlayerListArrivalMixin` on

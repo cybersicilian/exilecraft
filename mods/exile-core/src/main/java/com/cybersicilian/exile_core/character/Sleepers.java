@@ -94,6 +94,16 @@ public final class Sleepers {
         SleeperRegister.get(p.getServer()).setDirty();
     }
 
+    /** Refresh the cached list while connected, including level and clothes changed since login. */
+    static void refreshList(ServerPlayer p) {
+        SleeperRegister register = SleeperRegister.get(p.getServer());
+        Roster roster = register.find(p.getUUID());
+        if (roster == null) return;
+        roster.put(Characters.summary(p, System.currentTimeMillis()));
+        register.setDirty();
+        CharacterNet.sendSlots(p);
+    }
+
     static Roster roster(ServerPlayer p) { return SleeperRegister.get(p.getServer()).of(p.getUUID()); }
 
     /** Why the awake character can't hand over to another now (lang key suffix), or empty. */

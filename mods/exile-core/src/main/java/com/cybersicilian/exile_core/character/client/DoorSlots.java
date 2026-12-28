@@ -217,11 +217,8 @@ public final class DoorSlots {
     static View server(ServerData server) {
         String place = "server:" + server.ip;
         try {
-            CompoundTag seen = servers().getCompound(server.ip);
-            CompoundTag account = seen.getCompound(me().toString());
-            if (account.hasUUID("account")) seen = account;
-            if (!seen.hasUUID("account") || !seen.getUUID("account").equals(me())) return View.unknown(place);
-            CompoundTag r = seen.getCompound("roster");
+            CompoundTag r = ServerRosterCache.find(servers(), server.ip, me());
+            if (r == null) return View.unknown(place);
             return view(place, r, r.contains("slots", Tag.TAG_INT) ? r.getInt("slots") : View.DEFAULT_SLOTS);
         } catch (RuntimeException e) {
             ExileCore.LOGGER.warn("Could not display cached sleepers of {}: {}", place, e.toString());
@@ -233,18 +230,7 @@ public final class DoorSlots {
     public static void remember(CompoundTag roster) {
         ServerData server = Minecraft.getInstance().getCurrentServer();
         if (server == null || Minecraft.getInstance().isLocalServer()) return;
-        CompoundTag seen = new CompoundTag();
-        seen.putUUID("account", me());
-        seen.put("roster", roster);
-        CompoundTag byAccount = servers().getCompound(server.ip);
-        // Preserve the old single-account cache when upgrading it.
-        if (byAccount.hasUUID("account")) {
-            CompoundTag legacy = byAccount;
-            byAccount = new CompoundTag();
-            byAccount.put(legacy.getUUID("account").toString(), legacy);
-        }
-        byAccount.put(me().toString(), seen);
-        servers().put(server.ip, byAccount);
+        ServerRosterCache.put(servers(), server.ip, me(), roster);
         write(servers(), CACHE);
     }
 
@@ -253,19 +239,24 @@ public final class DoorSlots {
     }
 
     private static void write(CompoundTag tag, String name) {
+        Path temp = null;
         try {
             Path file = file(name);
             Files.createDirectories(file.getParent());
-            NbtIo.writeCompressed(tag, file);
+            temp = Files.createTempFile(file.getParent(), ".sleepers-", ".tmp");
+            NbtIo.writeCompressed(tag, temp);
+            Files.move(temp, file, java.nio.file.StandardCopyOption.ATOMIC_MOVE, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
         } catch (IOException e) {
             ExileCore.LOGGER.warn("Could not write {}: {}", name, e.toString());
+        } finally {
+            if (temp != null) try { Files.deleteIfExists(temp); } catch (IOException ignored) { }
         }
     }
 
     private static CompoundTag read(String name) {
         Path file = file(name);
         try {
-            return Files.isRegularFile(file) ? NbtIo.readCompressed(file, NbtAccounter.unlimitedHeap()) : new CompoundTag();
+            return Files.isRegularFile(file) ? NbtIo.readCompressed(file, NbtAccounter.create(16L * 1024 * 1024)) : new CompoundTag();
         } catch (IOException | RuntimeException e) {
             ExileCore.LOGGER.warn("Could not read {}: {}", name, e.toString());
             return new CompoundTag();
@@ -289,7 +280,10 @@ public final class DoorSlots {
 
     private static Set<UUID> retiring(String place) {
         Set<UUID> ids = new LinkedHashSet<>();
-        for (Tag t : mine().getList(place, Tag.TAG_INT_ARRAY)) ids.add(NbtUtils.loadUUID(t));
+        for (Tag t : mine().getList(place, Tag.TAG_INT_ARRAY)) {
+            try { ids.add(NbtUtils.loadUUID(t)); }
+            catch (RuntimeException invalid) { ExileCore.LOGGER.warn("Ignoring invalid pending sleeper deletion for {}", place); }
+        }
         return ids;
     }
 

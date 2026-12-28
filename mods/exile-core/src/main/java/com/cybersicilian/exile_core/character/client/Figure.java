@@ -6,6 +6,7 @@ import com.cybersicilian.exile.rules.look.LookKit;
 import com.cybersicilian.exile_core.look.client.LookBaker;
 import com.cybersicilian.exile_core.look.client.WornMesh;
 import com.cybersicilian.exile_core.mixin.character.PlayerInfoAccessor;
+import com.cybersicilian.exile_core.mixin.character.MinecraftProfileAccessor;
 import com.cybersicilian.exile_core.vanity.VanityItems.Place;
 import com.cybersicilian.exile_core.vanity.client.ClothesLayer;
 import com.cybersicilian.exile_core.vanity.client.CloakLayer;
@@ -76,7 +77,14 @@ final class Figure {
     static PlayerSkin ownSkin() {
         Minecraft mc = Minecraft.getInstance();
         var uuid = mc.getUser().getProfileId();
-        if (mc.getConnection() == null) return mc.getSkinManager().getInsecureSkin(mc.getGameProfile());   // the title screen's lists
+        if (mc.getConnection() == null) {
+            var profile = AccountProfile.ready(((MinecraftProfileAccessor) mc).exile$profileFuture(), uuid);
+            if (profile != null) {
+                try { return mc.getSkinManager().lookupInsecure(profile).get(); }
+                catch (RuntimeException ignored) { /* Failed skin download: keep the account's default. */ }
+            }
+            return DefaultPlayerSkin.get(uuid);
+        }
         PlayerInfo info = mc.getConnection().getPlayerInfo(uuid);
         return info != null ? ((PlayerInfoAccessor) info).exile$ownSkin().get() : DefaultPlayerSkin.get(uuid);
     }

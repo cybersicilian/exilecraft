@@ -178,6 +178,11 @@ final class Instances {
                     for (String name : PLAYER) {
                         progress.accept("Copying " + name + " …");
                         Path source = migrate.resolve(name);
+                        Path parent = source.getParent();
+                        while (parent != null && !parent.equals(migrate)) {
+                            if (Files.isSymbolicLink(parent)) throw new IOException("Cannot migrate linked directory " + parent);
+                            parent = parent.getParent();
+                        }
                         if (Files.exists(source) && stage.toRealPath().startsWith(source.toRealPath()))
                             throw new IOException("Migration includes the install directory");
                         tree(source, game.resolve(name));
