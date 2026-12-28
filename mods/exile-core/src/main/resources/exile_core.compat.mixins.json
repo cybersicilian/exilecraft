@@ -154,6 +154,8 @@
     "avaritia.MachineHandMixin"
   ],
   "client": [
+    "neoforge.StateIdMixin",
+    "neoforge.StateRegistryMixin",
     "draconicevolution.client.CrystalPonderMixin",
     "ambientsounds.AirPocketScannerMixin",
     "celestech.SkySpriteKeysMixin",

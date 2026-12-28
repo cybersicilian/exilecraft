@@ -79,6 +79,9 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
 
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
+        if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.StateIdMixin")
+                || mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.StateRegistryMixin"))
+            return optimize("stateIds", true) && loaded("neoforge", "21.1.267");
         if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.ambientsounds.AirPocketScannerMixin"))
             return frameOption("airScan") && loaded("ambientsounds", "6.3.11");
         if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.entityculling.CullingRulesMixin"))

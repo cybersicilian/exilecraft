@@ -53,6 +53,33 @@ replay uses the NeoForge loader for each valid primary-namespace block or item P
 metadata sidecar. The base count excludes animations, generated assets, mip chains, stitching and driver overhead.
 [Native image retention](static-sprite-memory.md) covers mip chains separately for both profiles.
 
+### NeoForge block state IDs
+
+Every Compat alone contributed 727,125 of the 2,396,560 block states in the 18 December
+server census. Both .8 clients keep NeoForge 21.1.267's forward list and registration order.
+They store a reverse ID hint on each state and check object identity in the list before using
+it. Clearing or changing order cannot give a new state an old state's ID. A non-append write
+restores the original reverse map before handing control back to NeoForge. Other ID maps and
+the dedicated server are unchanged. Use `-Dexilecraft.optimize.stateIds=false` to disable both hooks.
+
+Run `tools/perf/check-state-ids.sh` with Java 21 and the cached ModDev classpath. It weaves the
+real registry and BlockState mixins offline, then substitutes a minimal state body to avoid
+game startup. At the census count, the reverse table stayed at 1,025 slots instead of
+4,194,305. The two fixtures cover different object layouts under compressed pointers.
+
+| Java 21 registry replay | Retained after collection | Allocated during registration |
+|---|---:|---:|
+| Original registry | 79.37 MiB | 132.96 MiB |
+| New ID costs eight bytes per state | 65.55 MiB | 87.26 MiB |
+| New ID fits existing padding | 47.32 MiB | 68.97 MiB |
+
+Allocation includes short-lived buffers. Shuffled lookup timings varied across runs on the
+shared host, so use a matched in-game test for frame time. These fixtures measure the list, map and simplified
+states together. Actual object layout depends on the other active mixins. The older census
+sets the workload size only. For [#3709](https://github.com/cybersicilian/exilecraft/issues/3709),
+check the combined .8 state count, registry sync, chunk decoding and in-process reconnect in
+both profiles before making any claims about total RAM.
+
 ### Nightly .8 mod loading and effects
 
 These comparisons use the same .7 inputs as above. They represent different memory costs.

@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 22:44 MST, by codex-mcp-client: Organized 18 Codex threads and six sidechats, verified .7 and linked #3709 owners and results in Office o-940d12ed4967. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 22:46 MST, by codex-mcp-client: Both .8 clients reuse block IDs (#3709). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,11 +64,11 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-**2026-12-27 · [Optimization owners and measurements](http://exo/office/o-940d12ed4967) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Compare both .8 profiles to shipped .7. Compact first-minute medians 8.81 / 8.64 GiB on Mac. Reconnect showed the death screen. Keep one recorder. Check current forks before touching Auto, HUD, native images, Punchy, block IDs or Sodium and trims. Physical 8 GB Windows play remains open.
+**2026-12-27 · Nightly .8 [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · [Owners](http://exo/office/o-940d12ed4967) · [RAM goal](http://exo/#/orchestrator?t=t-e95a3a660d) · One recorder. [.7 Compact](docs/client-allocations.md) first-minute medians 8.81 / 8.64 GiB on Mac, GC 0.57 s on first visit. Death screen on rejoin. Check forks before edits. Test both .8 profiles on 8 GB Windows, two living visits each, 6 GB process target.
+
+[State IDs](docs/memory-budget.md#neoforge-block-state-ids) saved 14–32 MiB offline. [Static images](docs/static-sprite-memory.md) Compact 222 → 103 MiB, Standard 921 → 691. Rebuild exile-earlywindow, exile-core and exile-frontier. Check registry sync, [handles](docs/compact-archives.md), [tints](docs/compact-memory.md), [meshes](docs/mesh-memory.md), HUD, frames, first use, F3+T, overrides, shaders, smoke, Ichor and NeoVitae.
 
 **2026-12-27 · [Creation balance](docs/characters.md#boons-and-flaws) · [#3749](https://github.com/cybersicilian/exilecraft/issues/3749)** · One slot per trait. Packrat, Last Stand and Idle Mending cost two. Species actions, kits and class flaws updated. 84 tests, 17,630 rolls across all 1,763 pairs, codec, save probes and standalone javac passed. Playtest creation view v2 with matching builds.
-
-**2026-12-27 · Nightly .8 [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · [Both profiles](docs/memory-budget.md) save [cold meshes](docs/mesh-memory.md), [frame work](docs/memory-budget.md#shared-frame-loops) and [guide/overlay memory](docs/memory-budget.md#guide-layers-and-damage-overlays-in-8). [Static images](docs/static-sprite-memory.md) offline, MiB Compact 222 → 103, Standard 921 → 691. Rebuild exile-earlywindow, exile-core and exile-frontier. Compare .7 joins, RAM, frames, first use, F3+T, overrides, shaders, smoke, Ichor and NeoVitae.
 
 **2026-12-27 · Appearance [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · 16 look-kit tests pass. Offline bytes fell 882 → 50 per validation and 316 → 52 per shape lookup. See tools/perf/CheckAppearanceValidation.java and CheckLookAround.java. Verify creation and clothes in both clients.
 
@@ -118,8 +118,6 @@ Additional [earlier Nightly features and test results, mobs and Dynamic Trees](d
 **2026-12-27 · [Launcher](launcher/README.md#play)** · 1.1.5 build 106 ships the heap slider and reversible DH exclusion in Compact. Prism and official launcher tested. Restore recovered 445 test JARs.
 
 **2026-12-27 · [Journal multiblocks](docs/multiblocks.md#plans-one-viewer-for-every-multiblock)** · Grid, orbit, zoom, cutaways, folders and sharing. Shipped in .7 (#3716).
-
-**2026-12-27 · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · [Client checks](docs/client-allocations.md) · .7 first minute 8.81 GiB, GC 0.57 s. Title-only and standby excluded. .8 allocation and HUD controls. [RAM goal](http://exo/#/orchestrator?t=t-e95a3a660d) · Check [handles](docs/compact-archives.md), [tints](docs/compact-memory.md) and two living visits at 6 GB total on 8 GB Windows.
 
 **2026-12-27 · [Foundry Keeper](docs/bosses/06-foundry-keeper.md)** · The Archivist requires the caller's own Act 4 or later and local night. Offline Java analysis and 264 simulated cases passed. Run FoundryGameTest on the next authorized build and check mixed-act visitors in [#3702](https://github.com/cybersicilian/exilecraft/issues/3702).
 
@@ -371,11 +369,11 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-27 22:46 MST** · codex-mcp-client · `h-9c02d6` — Both .8 clients reuse block IDs (#3709). **Next:** Test sync, rejoin, RAM and frame times.
 - **2026-12-27 22:44 MST** · codex-mcp-client · `h-6c3492` — Organized 18 Codex threads and six sidechats, verified .7 and linked #3709 owners and results in Office o-940d12ed4967. **Next:** Check current owners, then compare live .8 and .7 in both profiles.
 - **2026-12-27 22:44 MST** · codex-mcp-client · `h-9bbaf1` — Measured .7 Compact and added .8 client allocation, HUD and profile controls (#3709). **Next:** Benchmark focused, living play and rejoin.
 - **2026-12-27 22:43 MST** · codex-mcp-client · `h-a3cc84` — Freed secondary CPU sprite images for .8 (#3709, 866041a129 and 028fa26b22). **Next:** Verify graphics, reload, joins and frame times in both clients.
 - **2026-12-27 22:39 MST** · codex-mcp-client · `h-9e9d0c` — Rebalanced species and classes, weighted traits independently of slots and added active uses for six boons, Testudi and Skritchi (#3749). **Next:** Check timing and usefulness on the next paired client and server with creation view v2 (#3749).
-- **2026-12-27 22:39 MST** · codex-mcp-client · `h-72a569` — Nightly .8 guide aliases and lazy Frontier overlays in both profiles (#3709). **Next:** Test F3+T, pack overrides and shaders with rebuilt Core and Frontier.
 <!-- /composite:deltas -->
 
 Earlier 27 December entries are in [the dated archive](docs/handoff/deltas-2026-12-27.md). Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.

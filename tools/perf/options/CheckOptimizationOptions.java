@@ -13,6 +13,8 @@ public final class CheckOptimizationOptions {
     }
 
     private static final List<Option> OPTIONS = List.of(
+            new Option("stateIds", "neoforge", "StateIdMixin", "21.1.267", false),
+            new Option("stateIds", "neoforge", "StateRegistryMixin", "21.1.267", false),
             new Option("airScan", "ambientsounds", "AirPocketScannerMixin", "6.3.11", false),
             new Option("culling", "entityculling", "CullingRulesMixin", "1.12.2", false),
             new Option("skyKeys", "celestech", "SkySpriteKeysMixin", "0.601.2", false),
@@ -75,7 +77,7 @@ public final class CheckOptimizationOptions {
     private static void profile(boolean compact, boolean eager, boolean strings, Option changed, boolean on) {
         if (changed != null) System.setProperty(changed.property(), Boolean.toString(on));
         for (var item : OPTIONS) {
-            boolean enabled = item == changed ? on : compact || !item.compactOnly();
+            boolean enabled = changed != null && item.key().equals(changed.key()) ? on : compact || !item.compactOnly();
             if (eager && (item.key().equals("meshes") || item.key().equals("locations"))) enabled = false;
             if (strings && item.key().equals("streamGeometry")) enabled = false;
             if (Boolean.getBoolean("exilecraft.originalFrameLoops") && switch (item.key()) {

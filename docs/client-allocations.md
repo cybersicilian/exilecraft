@@ -41,6 +41,7 @@ It cannot force an absent or mismatched mod into the game.
 
 | Default | Keys | Limits |
 |---|---|---|
+| Both profiles | `stateIds` | [NeoForge 21.1.267 registry](memory-budget.md#neoforge-block-state-ids). Disable to restore the original reverse map. |
 | Both profiles | `vertex`, `emptyPatch`, `modelPrefix`, `hud` | Original drawing order is preserved. Disabling `hud` restores the old per-pixel fill calls. |
 | Both profiles | `decocraft`, `registryNames`, `punchy`, `streamGeometry` | `punchy` controls tuning exports separately from deferred geometry. `exilecraft.fullGeometryStrings=true` wins over streaming. |
 | Both profiles | `airScan`, `culling`, `skyKeys` | `exilecraft.originalFrameLoops=true` bypasses all three. |
