@@ -145,6 +145,9 @@ def check(path):
         later=both|dict(territory=details|dict(profiles=[calm],areas=[['Salt Bay','Kingdom of Salt','House New',11,0]]))
         history=survey(4,later)
         assert len(history)==2 and history[0]==past[0]
+        assert [event['kind'] for event in history[1]['events']]==['land','ruler']
+        assert 'House Flint → House New' in history[1]['events'][0]['lines'][0]
+        assert 'Rana II → Ana' in history[1]['events'][1]['lines'][0]
         assert len(survey(43,later))==3
         url=site+'/world/map.json?id='+past[0]['id']
         frame=anon.get(url).json()
@@ -154,6 +157,8 @@ def check(path):
         html=anon.get(site+'/world').text
         assert 'Territorial history' in html and 'aria-label="Play history"' in html
         assert 'aria-label="Playback speed"' in html
+        assert 'Major events by survey' in html and 'House Flint → House New' in html
+        subprocess.run(['node','test_map_events.mjs'],cwd=Path(__file__).parent,check=True)
         subprocess.run(['node','test_map_playback.mjs'],cwd=Path(__file__).parent,check=True)
         assert anon.get(url).headers['Cache-Control']=='no-store'
         assert len(survey(1,later,'b'*32))==1 and anon.get(url).status_code==404

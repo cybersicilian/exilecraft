@@ -142,7 +142,7 @@ export const live=`(function client(){
     filter();year();
   }
   wire();
-  const editing=()=>document.activeElement?.matches("input:not([type=range]),select:not(.map-years select)")||q('explorer-map:active,.map-years[aria-busy="true"]');
+  const editing=()=>document.activeElement?.matches("input:not([type=range]),select:not(.map-years select)")||q('explorer-map:active,.event-list:not([hidden]),.map-years[aria-busy="true"]');
   setInterval(async()=>{
     if(document.hidden||editing()) return;
     try {
@@ -159,8 +159,11 @@ export const live=`(function client(){
       q("main").replaceWith(next);
       q("explorer-map")?.restore?.(camera);
       if(inTime){
-        const i=Array.from(inTime.querySelectorAll("button,input,select")).indexOf(focus);
-        q(".map-years")?.querySelectorAll("button,input,select")[i]?.focus({preventScroll:true});
+        // Marker groups are laid out after resize. Their count varies with chart width.
+        const controls="button:not(.survey-marks button,.event-list button),input,select";
+        const i=Array.from(inTime.querySelectorAll(controls)).indexOf(focus);
+        (q(".map-years")?.querySelectorAll(controls)[i]||q(".event-summary:not([hidden])")||
+          q(".map-years input"))?.focus({preventScroll:true});
       }
       if(inMap) q(".viewport")?.focus({preventScroll:true});
       if(inRealm)requestAnimationFrame(()=>{
