@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-28 · Tutorial QA · [#3738](https://github.com/cybersicilian/exilecraft/issues/3738) / [#3739](https://github.com/cybersicilian/exilecraft/issues/3739)** · #3750 lists `7001070e1`, `73be1cd0e` and the throwing knife test fix `b3d23953c` as required. Resume h-9e708f after h-d65612 confirms the final shared .8 archive and game slot. The isolated Lens tour is ready. Both live checks are pending.
+
 **2026-12-28 · [Journal guides](tools/guides/check_journal.py) · [#3750](https://github.com/cybersicilian/exilecraft/issues/3750)** · J → Diary → Guides. All 31 shelf titles plus six tutorials indexed offline. Paired client and server check native readers, item safety, search return and reload in .8.
 
 **2026-12-28 · [Exo archive retention](tools/release_archives/README.md) · [#3757](https://github.com/cybersicilian/exilecraft/issues/3757)** · Seven days minimum plus the newest three source archives per pipeline. Deployed builds and local rollbacks stay. Nine fixtures and the macOS file check passed. Live preview and apply removed zero. Verify approval and first run of `rn-c8fc7a7ff91b9eb6fb3a3c9c`.
@@ -234,7 +236,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 - [#3749](https://github.com/cybersicilian/exilecraft/issues/3749) — Verify combat timing, recovery, wound care and trait text on new characters.
 
 - [#3738](https://github.com/cybersicilian/exilecraft/issues/3738) · Next requested client only. Run the shop_counter kit and check the stock, then try the kitchen and apothecary.
-- [#3739](https://github.com/cybersicilian/exilecraft/issues/3739) · Next requested client only. Play Ballast Breaker, Lumber Mill and Sauna. Check the item links and client log.
+- [#3739](https://github.com/cybersicilian/exilecraft/issues/3739) · Next requested client only. Play Ballast Breaker, Lumber Mill, Sintering Furnace and Sauna. Check the item links and client log.
 
 - [#3737](https://github.com/cybersicilian/exilecraft/issues/3737) — Verify Worker and exilecraft-world rollout, saved layer visits and fog. Check event jumps, playback and Live after succession, land transfers and peace. Verify invasion alerts and private marks.
 - [#3733](https://github.com/cybersicilian/exilecraft/issues/3733) — VentilationGameTest and survival checks.
