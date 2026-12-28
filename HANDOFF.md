@@ -64,7 +64,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-**2026-12-28 · Tutorial QA · [#3738](https://github.com/cybersicilian/exilecraft/issues/3738) / [#3739](https://github.com/cybersicilian/exilecraft/issues/3739)** · #3750 lists `7001070e1`, `73be1cd0e` and the throwing knife test fix `b3d23953c` as required. Resume h-9e708f after h-d65612 confirms the final shared .8 archive and game slot. The isolated Lens tour is ready. Both live checks are pending.
+**2026-12-28 · Tutorial QA** · #3750 requires `7001070e1`, `73be1cd0e` and `b3d23953c`. Resume h-9e708f for #3738 and #3739 when h-d65612 confirms the shared .8 package and slot.
 
 **2026-12-28 · [Journal guides](tools/guides/check_journal.py) · [#3750](https://github.com/cybersicilian/exilecraft/issues/3750)** · J → Diary → Guides. All 31 shelf titles plus six tutorials indexed offline. Paired client and server check native readers, item safety, search return and reload in .8.
 
@@ -114,13 +114,7 @@ Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{early
 
 [Landfall](http://exo/office/o-1bb1597d7059) · Act 1 reached in simulation only.
 
-**Magnesium [#3536](https://github.com/cybersicilian/exilecraft/issues/3536):** Details and remaining checks are in [recent work](docs/handoff/recent-work-2026-12-22.md).
-
-**Lighthouse [#3503](https://github.com/cybersicilian/exilecraft/issues/3503):** Details and remaining checks are in [recent work](docs/handoff/recent-work-2026-12-22.md).
-
-**Afflicted garments [#3478](https://github.com/cybersicilian/exilecraft/issues/3478):** Details and remaining checks are in [recent work](docs/handoff/recent-work-2026-12-22.md).
-
-**Narwhal [#3648](https://github.com/cybersicilian/exilecraft/issues/3648):** Details and remaining checks are in [recent work](docs/handoff/recent-work-2026-12-22.md).
+[22 December checks](docs/handoff/recent-work-2026-12-22.md) · Magnesium [#3536](https://github.com/cybersicilian/exilecraft/issues/3536), Lighthouse [#3503](https://github.com/cybersicilian/exilecraft/issues/3503), Afflicted garments [#3478](https://github.com/cybersicilian/exilecraft/issues/3478), Narwhal [#3648](https://github.com/cybersicilian/exilecraft/issues/3648)
 
 **Long Noon [#3300](https://github.com/cybersicilian/exilecraft/issues/3300):** See [current state detail](docs/handoff/current-state-archive.md).
 
@@ -132,12 +126,9 @@ Further open work and recent verification: [20 December current-state overflow](
 
 Further work and its latest recorded status are in the [2026-12-20 status archive](docs/handoff/current-state-2026-12-20.md) and the linked issues.
 
-Additional current work is recorded in [the current state archive](docs/handoff/current-state-archive.md).
 Additional [earlier Nightly features and test results, mobs and Dynamic Trees](docs/handoff/current-state-2026-12-27-overflow.md).
 
 [27 December releases, rendering, appearance, map, ventilation, tutorials and checkout checks](docs/handoff/current-state-2026-12-27-late.md).
-
-Further current-state details: [current state archive](docs/handoff/current-state-archive.md).
 
 ## Triage
 
@@ -366,17 +357,12 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - Older decisions: [docs/handoff/decisions-archive.md](docs/handoff/decisions-archive.md).
 ## Deltas
 
-- **2026-12-28 09:52 MST** · codex-mcp-client · `h-99b221` — #3750 .8 sprites ready on main 0e38c855f2. **Next:** #3750 build Core, Tinkers, HBM, Frontier, Tide, SCP and Compat.
 
-[28 December through 09:11 MST](docs/handoff/deltas-2026-12-28-am.md)
+[28 December through 10:29 MST](docs/handoff/deltas-2026-12-28-am.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-28 10:39 MST** · codex-mcp-client · `h-8d3695` — Distinct beams and moving signs for the six star rites (#3712). **Next:** #3750 check preview, cancellation, indoor signs, both beams, damaged layer and reload in the paired client.
-- **2026-12-28 10:29 MST** · codex-mcp-client · `h-6b4f41` — Six star rites and animated Ritual Cairn courses (#3712). **Next:** #3750 paired v6.
-- **2026-12-28 10:27 MST** · codex-mcp-client · `h-cf786e` — Journal guides (#3750). **Next:** #3750 paired .8 test fresh Diary, all readers including Aether, Wilder Nature and Voltaic, search return, unchanged inventory and reload.
-- **2026-12-28 10:23 MST** · codex-mcp-client · `h-ad3f6b` — Exo archive retention (#3757). **Next:** Approve rn-c8fc7a7ff91b9eb6fb3a3c9c in Exo and verify the first scheduled receipt (#3757). **Issues:** opened #3757.
-- **2026-12-28 10:15 MST** · codex-mcp-client · `h-408997` — Sketching Kit draws a 1.5 s quill note on accepted uses (#3750). **Next:** #3750 check paw, leaf, crystal, miss and hidden HUD in paired build.
 <!-- /composite:deltas -->
 
 Earlier 27 December entries are in [the dated archive](docs/handoff/deltas-2026-12-27.md). Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
