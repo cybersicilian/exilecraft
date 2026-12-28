@@ -94,6 +94,14 @@ final class CoreRoomFacts {
         var thermal = exposure.thermal();
         if (thermal != ThermalExposure.NONE) line.append(" ").append(tr("thermal." + thermal.name().toLowerCase(Locale.ROOT)));
         out.add(Fact.of(icon, degrees + "°", line, Tone.PLAIN));
+        var air = s.climate().ventilation();
+        if (air.local() < 1) {
+            String key = air.crossDraft() ? "draft" : air.sharedFaces() == 0 ? "outside"
+                    : air.outdoor() > 0 ? "mixed" : "linked";
+            long exchange = Math.max(1, Math.round(100 * (1 - air.local())));
+            out.add(Fact.of("minecraft:feather", exchange + "%",
+                    tr("airflow." + key, exchange, (int) (r.humidity() * 100)), Tone.PLAIN));
+        }
         if ("sauna".equals(h.type())) {
             var mode = Sauna.mode(s, r);
             String iconId = switch (mode) {

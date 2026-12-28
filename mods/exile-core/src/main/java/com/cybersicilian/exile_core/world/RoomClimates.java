@@ -1,6 +1,9 @@
 package com.cybersicilian.exile_core.world;
 
 import com.cybersicilian.exile_core.food.campfire.SaltPanBlock;
+import com.cybersicilian.exile_core.house.ChunkStamps;
+import com.cybersicilian.exile.rules.Pos;
+import net.minecraft.server.level.ServerLevel;
 import com.cybersicilian.exile_core.sky.LocalSky;
 import com.cybersicilian.exile_core.world.weather.Sky;
 import com.cybersicilian.exile.rules.RoomClimate;
@@ -56,7 +59,8 @@ public final class RoomClimates {
     public static final long REFRESH_TICKS = 1200L;
     private static final int CACHE_SPOTS = 512;
     private record Spot(ResourceKey<Level> dim, long pos) {}
-    private record Scanned(RoomClimate.Effects effects, long at) {}
+    private record Scanned(RoomClimate.Effects effects, long at, long stamp, long[] chunks,
+                           java.lang.ref.WeakReference<ServerLevel> world) {}
     private static final Map<Spot, Scanned> SCANNED = new LinkedHashMap<>(64, 0.75f, true) {
         @Override
         protected boolean removeEldestEntry(Map.Entry<Spot, Scanned> eldest) { return size() > CACHE_SPOTS; }
@@ -64,7 +68,7 @@ public final class RoomClimates {
 
     /**
      * The climate around a station at {@code pos} now: outdoors when {@code open} (under open sky), else its room,
-     * scanned at most once per {@link #REFRESH_TICKS} per spot. For blocks that ask often (racks, pans); server only.
+     * refreshed on edits to connected rooms or after {@link #REFRESH_TICKS}. For blocks that ask often (racks, pans); server only.
      */
     public static RoomClimate.Reading nearby(Level level, BlockPos pos, boolean open) {
         return nearby(level, pos, open, sunNow(level, pos));
@@ -93,11 +97,19 @@ public final class RoomClimates {
     }
 
     private static synchronized RoomClimate.Effects cachedEffects(Level level, BlockPos pos) {
+        if (!(level instanceof ServerLevel server) || !server.getServer().isSameThread()) return effectsAt(level, pos);
         Spot spot = new Spot(level.dimension(), pos.asLong());
         long now = level.getGameTime();
         Scanned s = SCANNED.get(spot);
-        if (s == null || now - s.at() >= REFRESH_TICKS || now < s.at()) {
-            s = new Scanned(effectsAt(level, pos), now);
+        if (s == null || s.world().get() != server || now - s.at() >= REFRESH_TICKS || now < s.at()
+                || !ChunkStamps.unchanged(server, s.chunks(), s.stamp())) {
+            long stamp = ChunkStamps.version(server);
+            var footprint = new java.util.HashSet<Pos>();
+            footprint.add(new Pos(pos.getX(), pos.getY(), pos.getZ()));
+            var room = RoomSummaries.roomAround(level, pos, RoomScan.DEFAULT_MAX_VOLUME);
+            var fx = room == null || !room.enclosed() ? RoomClimate.Effects.NONE
+                    : RoomAirflow.connect(level, room, RoomSummaries.localClimate(level, room), footprint);
+            s = new Scanned(fx, now, stamp, ChunkStamps.chunksOf(footprint), new java.lang.ref.WeakReference<>(server));
             SCANNED.put(spot, s);
         }
         return s.effects();
@@ -189,7 +201,8 @@ public final class RoomClimates {
         RoomClimate.Effects effects(RoomScan.Room room, int crops) {
             if (cells == 0) return RoomClimate.Effects.NONE;
             int cx = (int) Math.floorDiv(sumX, cells), cz = (int) Math.floorDiv(sumZ, cells);
-            int surface = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, cx, cz);
+            int surface = LoadedBlockGrid.ready(level, cx, cz)
+                    ? level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, cx, cz) : topY + 2;
             // Blocks above the ceiling: the roof itself doesn't count, earth piled on it does.
             int cover = Math.max(0, surface - topY - 2);
             double ins = shellBlocks == 0 ? 0.0 : insulation / shellBlocks;

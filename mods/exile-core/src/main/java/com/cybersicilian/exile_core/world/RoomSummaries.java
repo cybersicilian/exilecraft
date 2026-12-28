@@ -93,7 +93,11 @@ public final class RoomSummaries {
     /** Visit each non-air cell and exposed surface once. The position is borrowed, copy it to retain it. */
     public static RoomClimate.Effects climate(Level level, RoomScan.Room room, Set<BlockPos> shell,
             BiConsumer<BlockPos, BlockState> visitor) {
-        return walk(level, room, shell, null, visitor);
+        return RoomAirflow.connect(level, room, walk(level, room, shell, null, visitor), null);
+    }
+
+    static RoomClimate.Effects localClimate(Level level, RoomScan.Room room) {
+        return walk(level, room, new HashSet<>(), null, null);
     }
 
     private static final class Details {
@@ -130,6 +134,11 @@ public final class RoomSummaries {
     }
 
     public static RoomSummary of(Level level, RoomScan.Room room) {
+        return of(level, room, null);
+    }
+
+    /** Keep the air network in the cache footprint, never in this room's furniture, occupancy or ownership. */
+    public static RoomSummary of(Level level, RoomScan.Room room, Set<Pos> footprint) {
         Map<String, Integer> furniture = new HashMap<>();
         Map<String, Integer> hints = new HashMap<>();
         for (RoomScan.Placed p : room.furniture()) {
@@ -137,7 +146,8 @@ public final class RoomSummaries {
             hints.merge(p.spec().roomHint(), 1, Integer::sum);
         }
         Details details = new Details(room);
-        RoomClimate.Effects effects = walk(level, room, new HashSet<>(), details, null);
+        RoomClimate.Effects effects = RoomAirflow.connect(level, room,
+                walk(level, room, new HashSet<>(), details, null), footprint);
         int light = room.interior().isEmpty() ? 0 : (int) (details.lightSum / room.interior().size());
         int animals = animals(level, room);
         if (animals > 0) details.traits.put(RoomTraits.ANIMAL, animals);

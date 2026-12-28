@@ -14,7 +14,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.decoration.ItemFrame;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.Property;
@@ -36,7 +35,7 @@ import net.neoforged.neoforge.event.server.ServerStoppedEvent;
  *
  * <p>What a scan sees besides blocks is stamped too: hung decor (paintings, item frames and what they hold, the
  * furniture {@link LevelBlockGrid} reads from entities) as it comes, goes or is changed. Changes no scan can see are
- * left out ({@link #quiet}): a door swinging, a crop or sapling growing, a redstone pulse, so a lived-in town's chunks
+ * left out ({@link #quiet}): a crop or sapling growing, a redstone pulse, so a lived-in town's chunks
  * stay clean. What a room's reading takes from the moment (its animals, a creature in a jar, the season's cold) is not
  * stamped: each cache bounds that by its own lifetime.
  */
@@ -86,7 +85,7 @@ public final class ChunkStamps {
         }
     }
 
-    /** Same-block property changes no room scan or reading can see (a door's swing is handled by its block). */
+    /** Same-block property changes no room scan or reading can see. */
     private static final Set<Property<?>> QUIET = Set.of(BlockStateProperties.AGE_1, BlockStateProperties.AGE_2,
             BlockStateProperties.AGE_3, BlockStateProperties.AGE_4, BlockStateProperties.AGE_5, BlockStateProperties.AGE_7,
             BlockStateProperties.AGE_15, BlockStateProperties.AGE_25, BlockStateProperties.STAGE, BlockStateProperties.POWERED,
@@ -102,6 +101,12 @@ public final class ChunkStamps {
         if (initialized) return;
         initialized = true;
         NeoForge.EVENT_BUS.addListener((ChunkEvent.Load e) -> {
+            if (e.getLevel() instanceof ServerLevel level) {
+                ChunkPos cp = e.getChunk().getPos();
+                dim(level).bumpWithNeighbors(cp.x, cp.z);
+            }
+        });
+        NeoForge.EVENT_BUS.addListener((ChunkEvent.Unload e) -> {
             if (e.getLevel() instanceof ServerLevel level) {
                 ChunkPos cp = e.getChunk().getPos();
                 dim(level).bumpWithNeighbors(cp.x, cp.z);
@@ -131,12 +136,10 @@ public final class ChunkStamps {
     }
 
     /**
-     * Whether a change is one no room can see: the same block, a door swinging (a door is a door, open or shut), or
-     * only {@link #QUIET} properties changed (growth, power, moisture, leaf distance). Anything else stamps.
+     * Only ignore changes to quiet properties. An opening changes ventilation even when the room keeps its shape.
      */
     static boolean quiet(BlockState was, BlockState now) {
         if (was.getBlock() != now.getBlock()) return false;
-        if (was.getBlock() instanceof DoorBlock) return true;
         for (Property<?> p : was.getProperties()) {
             if (!QUIET.contains(p) && !was.getValue(p).equals(now.getValue(p))) return false;
         }

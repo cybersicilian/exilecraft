@@ -55,6 +55,30 @@ Fixtures with no block entity of their own (arrow racks, note blocks, Exile Core
 mills, moulds and baskets, Legends' notice board, toll post and disco ball) were added to `#exile_core:work_blocks`, so
 the room scan sees them.
 
+## Ventilation
+
+Open a door or gate between rooms to share heat and moisture. Open an exterior door, a hinged
+Macaw’s window or a floor or ceiling hatch to exchange air with the outdoors. An open hatch can
+also connect two floors. Redstone works too. Closed and locked windows, fixed glass, decorative
+shutters and waterlogged hatches do not pass air. Leave clear space on both sides of an opening.
+
+The feather on the room panel shows the share of the climate reading that comes from outside
+the room. Expand it to see humidity and where the air comes from. The panel updates on its next
+check. Closing an opening restores the reading for the remaining connections. Air mixes without
+merging rooms, beds or ownership. A missing wall or roof can still leave a room exposed.
+
+- Open opposite exterior faces for a cross-draft. Two openings on the same side also help.
+- Vent a steamy sauna into a cold hall to warm it. Watch for damp and rot in the hall.
+- Dry outdoor air can help a curing rack. Rain can push it back above 30% humidity.
+- Shut the door of an ice room to keep warm air out. Venting to colder air can help it freeze.
+
+The model estimates the steady temperature and humidity for the current openings. Each open
+block face contributes 12 units of exchange against the room’s volume (minimum 16). A full door
+has two faces. Opposed exterior openings increase outdoor exchange by half. Connected rooms
+use the same local outdoor weather and sunlight input. The server follows up to eight rooms,
+32 covered probes and 8,192 additional cells per scan. Unloaded or over-budget paths contribute
+no airflow. The one-minute clocks for material changes still apply.
+
 ## Freezing and thawing
 
 Read the temperature on the room panel. To freeze a pool, chill a closed room with ice or a pan

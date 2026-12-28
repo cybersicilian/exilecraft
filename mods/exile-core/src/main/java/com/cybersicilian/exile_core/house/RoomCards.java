@@ -206,7 +206,8 @@ public final class RoomCards {
         RoomScan.Room room = RoomScan.scan(grid, seed, Buildings.ROOM_VOLUME, Buildings.roofed(level));
         if (!room.enclosed() || room.interior().isEmpty() || !Buildings.built(grid, room)) return null;
         DampRooms.observe(level, room);
-        RoomSummary summary = RoomSummaries.of(level, room);
+        Set<Pos> footprint = new java.util.HashSet<>();
+        RoomSummary summary = RoomSummaries.of(level, room, footprint);
         String dim = level.dimension().location().toString();
         // As though it had just changed: the rules answer and the judge is left out of it.
         String type = ExileServices.roomTyper().type(summary, System.currentTimeMillis(), dim, null).type();
@@ -221,7 +222,7 @@ public final class RoomCards {
             if (floor.size() >= RoomCard.More.OUTLINE_MAX) break;
             if (!room.interior().contains(c.offset(0, -1, 0))) floor.add(BlockPos.asLong(c.x(), c.y(), c.z()));
         }
-        CachedRoom built = new CachedRoom(key == 0 ? 1 : key, room.interior(), ChunkStamps.chunksOf(room.interior()),
+        CachedRoom built = new CachedRoom(key == 0 ? 1 : key, room.interior(), ChunkStamps.chunksOf(footprint),
                 stamp, now + CACHED_ROOM_TICKS, room, summary, type, List.copyOf(near), List.copyOf(floor));
         if (kept.size() >= MAX_CACHED_ROOMS) kept.remove(0);
         kept.add(built);

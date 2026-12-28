@@ -21,6 +21,7 @@ import net.minecraft.world.entity.decoration.ItemFrame;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.world.level.block.FenceGateBlock;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.StairBlock;
@@ -52,7 +53,9 @@ public final class LevelBlockGrid implements BlockGrid {
     @Override
     public Kind kind(int x, int y, int z) {
         BlockState s = at(x, y, z);
-        if (s.getBlock() instanceof DoorBlock || hatch(s, x, y, z)) return Kind.DOOR;
+        if (s.getBlock() instanceof DoorBlock || s.getBlock() instanceof FenceGateBlock
+                || hatch(s, x, y, z)) return Kind.DOOR;
+        if (!s.isAir() && RoomAirflow.window(s)) return Kind.WINDOW;
         if (s.is(Tags.Blocks.GLASS_BLOCKS) || s.is(Tags.Blocks.GLASS_PANES)) return Kind.WINDOW;
         if (s.hasBlockEntity() && seal.test(level, cursor)) return Kind.WALL;   // a sealed belt (#2392)
         boolean solid = s.isCollisionShapeFullBlock(level, cursor);

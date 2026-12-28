@@ -43,7 +43,23 @@ public final class RoomClimate {
      * @param lamps      lit grow lights inside or in the shell, for the grow room's LIT test ({@link GrowRoom})
      */
     public record Effects(boolean enclosed, int volume, int floorArea, int heat, int cold, int water, int crops,
-                          int skyGlass, int cover, double insulation, int lamps, Control control) {
+                          int skyGlass, int cover, double insulation, int lamps, Control control,
+                          Ventilation.Mix ventilation) {
+        public Effects {
+            if (ventilation == null) ventilation = Ventilation.Mix.STILL;
+        }
+
+        public Effects(boolean enclosed, int volume, int floorArea, int heat, int cold, int water, int crops,
+                       int skyGlass, int cover, double insulation, int lamps, Control control) {
+            this(enclosed, volume, floorArea, heat, cold, water, crops, skyGlass, cover, insulation, lamps, control,
+                    Ventilation.Mix.STILL);
+        }
+
+        public Effects ventilated(Ventilation.Mix mix) {
+            return new Effects(enclosed, volume, floorArea, heat, cold, water, crops, skyGlass, cover, insulation,
+                    lamps, control, mix);
+        }
+
         public Effects(boolean enclosed, int volume, int floorArea, int heat, int cold, int water, int crops,
                        int skyGlass, int cover, double insulation, int lamps) {
             this(enclosed, volume, floorArea, heat, cold, water, crops, skyGlass, cover, insulation, lamps, Control.NONE);
@@ -130,6 +146,11 @@ public final class RoomClimate {
 
     /** The room's climate now. {@code sun} is 0 (night) to 1 (full day). */
     public static Reading read(Effects e, Outdoor out, double sun) {
+        Reading local = sealed(e, out, sun);
+        return e.enclosed() ? e.ventilation().blend(local, out, sun) : local;
+    }
+
+    static Reading sealed(Effects e, Outdoor out, double sun) {
         if (!e.enclosed() || e.volume() <= 0) return new Reading(out.tempC(), clamp(out.humidity(), 0, 1));
         double shelter = shelter(e);
         double spread = REF_VOLUME / Math.max(REF_VOLUME, e.volume());
