@@ -4,6 +4,8 @@ import com.google.gson.Gson;
 import java.io.*;
 import java.lang.management.*;
 import java.nio.file.*;
+import java.nio.charset.StandardCharsets;
+import java.util.zip.GZIPOutputStream;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
 import java.util.regex.Pattern;
@@ -32,10 +34,22 @@ final class PlayRecorder {
         Thread.ofPlatform().daemon().name("Exilecraft local report").start(() -> record(compact, LIMIT));
     }
 
+    private BufferedWriter compressed() throws IOException {
+        var out = Files.newOutputStream(request.file(), StandardOpenOption.CREATE_NEW);
+        try {
+            // SYNC_FLUSH keeps each completed sample recoverable even without a final gzip trailer.
+            var gzip = new GZIPOutputStream(out,8192,true);
+            return new BufferedWriter(new OutputStreamWriter(gzip,StandardCharsets.UTF_8));
+        } catch (IOException | RuntimeException failed) {
+            out.close();
+            throw failed;
+        }
+    }
+
     void record(boolean compact, long duration) {
         Thread shutdown = new Thread(() -> finish("shutdown"),"Exilecraft report close");
         try {
-            writer = Files.newBufferedWriter(request.file(), StandardOpenOption.CREATE_NEW);
+            writer = compressed();
             var rt = Runtime.getRuntime();
             String platform = System.getProperty("os.name","").toLowerCase(Locale.ROOT);
             String os = platform.startsWith("windows") ? "windows" : platform.startsWith("mac") ? "mac" : "other";

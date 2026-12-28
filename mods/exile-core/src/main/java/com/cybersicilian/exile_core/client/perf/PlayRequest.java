@@ -48,7 +48,7 @@ public record PlayRequest(Path file, String build, String options) {
             String line = Files.readString(claimed);
             if (!line.matches("[a-f0-9]{64}:[01]{0,512}")) return null;
             var stamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("uuuu-MM-dd-HHmmss"));
-            var file = root.resolve("Exilecraft-" + stamp + "-" + id.substring(0, 8) + ".jsonl");
+            var file = root.resolve("Exilecraft-" + stamp + "-" + id.substring(0, 8) + ".jsonl.gz");
             return new PlayRequest(file, line.substring(0,64), line.substring(65));
         } finally {
             Files.deleteIfExists(claimed);

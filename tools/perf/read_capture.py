@@ -1,5 +1,7 @@
 """Review a player's JSONL locally. No upload or benchmark qualification."""
+import io
 import json
+import zlib
 from collections import defaultdict
 from pathlib import Path
 import sys
@@ -7,13 +9,36 @@ import sys
 from playbench.physical import thresholds
 
 
-def review(path):
-    if path.stat().st_size > 12 * 1024 * 1024:
+LIMIT = 12 * 1024 * 1024
+
+
+def recording(path):
+    # Bound both the input and the expanded stream, including files sent by other players.
+    with path.open("rb") as raw:
+        data = raw.read(LIMIT + 65537)
+    if len(data) > LIMIT + 65536:
         raise ValueError("Recording too large")
+    complete = True
+    if data.startswith(b"\x1f\x8b"):
+        gzip = zlib.decompressobj(16 + zlib.MAX_WBITS)
+        try:
+            data = gzip.decompress(data, LIMIT + 1)
+        except zlib.error as error:
+            raise ValueError("Damaged gzip recording") from error
+        if gzip.unused_data:
+            raise ValueError("Unexpected data after recording")
+        complete = gzip.eof
+    if len(data) > LIMIT:
+        raise ValueError("Recording too large")
+    return io.BytesIO(data), complete
+
+
+def review(path):
     visits = defaultdict(list)
     samples = []
     end = {}
-    with path.open("rb") as source:
+    source, complete = recording(path)
+    with source:
         header = json.loads(source.readline())
         if header.get("schema") != 1:
             raise ValueError("Unsupported recording")
@@ -30,7 +55,7 @@ def review(path):
                 if (view["scene"] == "game" and view["alive"] and view["focused"] and view["hud"]
                         and view["visit"] > 0 and view["world"] in ("remote", "integrated")):
                     visits[(view["world"], view["visit"])].append(item)
-    result = dict(header, end=end.get("end", "partial"), samples=len(samples), visits=[],
+    result = dict(header, end=end.get("end", "partial") if complete else "partial", samples=len(samples), visits=[],
                   dropped=max([row.get("dropped", 0) for row in [*samples, end]]),
                   frameError=any(row.get("frameError") for row in [*samples, end]))
     for field in ("heapUsedBytes", "privateBytes", "workingSetBytes", "peakWorkingSetBytes",

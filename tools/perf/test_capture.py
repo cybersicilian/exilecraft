@@ -1,9 +1,11 @@
+import gzip
 import json
+import zlib
 import tempfile
 import unittest
 from pathlib import Path
 
-from read_capture import review
+from read_capture import LIMIT, review
 
 
 class CaptureTest(unittest.TestCase):
@@ -28,6 +30,25 @@ class CaptureTest(unittest.TestCase):
             self.assertTrue(r["within6GiB"])
             self.assertNotIn("max_gpuSharedBytes", r)
             self.assertEqual(r["end"], "partial")
+
+    def test_gzip(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "recording.jsonl.gz"
+            header = b'{"schema":1}\n{"atMs":1000,"heapUsedBytes":321}\n'
+            stream = zlib.compressobj(wbits=16 + zlib.MAX_WBITS)
+            flushed = stream.compress(header) + stream.flush(zlib.Z_SYNC_FLUSH)
+            path.write_bytes(flushed)
+            self.assertEqual(review(path)["max_heapUsedBytes"], 321)
+            self.assertEqual(review(path)["end"], "partial")
+            finished = flushed + stream.compress(b'{"end":"shutdown"}\n') + stream.flush()
+            path.write_bytes(finished)
+            self.assertEqual(review(path)["end"], "shutdown")
+            path.write_bytes(finished[:-4])
+            self.assertEqual(review(path)["end"], "partial")
+            for invalid in (finished + b"x", finished[:-8]+b"12345678", gzip.compress(b"x"*(LIMIT+1))):
+                path.write_bytes(invalid)
+                with self.assertRaises(ValueError):
+                    review(path)
 
     def test_no_frames(self):
         with tempfile.TemporaryDirectory() as directory:

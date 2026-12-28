@@ -1,13 +1,26 @@
 package com.cybersicilian.exile_core.client.perf;
 
 import com.google.gson.JsonParser;
+import java.io.*;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
+import java.util.zip.GZIPInputStream;
 import java.nio.file.attribute.FileTime;
 import java.util.Comparator;
-import java.util.concurrent.TimeUnit;
+
 
 /** Java 21 offline check with the game classpath. Does not initialize Minecraft. */
 public final class CheckPlayCapture {
+    private static boolean flushed(Path path) throws IOException {
+        if (!Files.exists(path)) return false;
+        try (var stream = new GZIPInputStream(Files.newInputStream(path));
+             var lines = new BufferedReader(new InputStreamReader(stream,StandardCharsets.UTF_8))) {
+            for (String line; (line = lines.readLine()) != null; )
+                if (line.contains("heapUsedBytes")) return true;
+        } catch (EOFException partial) { /* The writer may still be filling its first block. */ }
+        return false;
+    }
+
     public static void main(String[] args) throws Exception {
         CheckWindowsMemory.run();
         var root = Files.createTempDirectory("play-capture");
@@ -49,12 +62,18 @@ public final class CheckPlayCapture {
             f.last = System.nanoTime()-500_000_000L;
             var recorder = new PlayRecorder(request,f);
             var worker = Thread.startVirtualThread(()->recorder.record(true,1));
-            for (int i=0;i<200 && (!Files.exists(request.file()) || Files.size(request.file())<1000);i++)
-                Thread.sleep(10);
-            assert Files.readString(request.file()).contains("heapUsedBytes");
+            assert request.file().toString().endsWith(".jsonl.gz");
+            for (int i=0;i<200 && !flushed(request.file());i++) Thread.sleep(10);
+            assert flushed(request.file());
             worker.join(5000);
             assert !worker.isAlive() && recorder.stopped;
-            var lines = Files.readAllLines(request.file());
+            String plain;
+            try (var stream = new GZIPInputStream(Files.newInputStream(request.file()))) {
+                plain = new String(stream.readAllBytes(),StandardCharsets.UTF_8);
+            }
+            var lines = plain.lines().toList();
+            assert Files.size(request.file()) < plain.length();
+            System.out.println("gzip fixture: "+plain.length()+" bytes to "+Files.size(request.file()));
             assert lines.size()==7 : lines;
             for (var line:lines) {
                 assert !line.contains("private-world") && !line.contains("chat@") && !line.contains(root.toString());
@@ -65,7 +84,7 @@ public final class CheckPlayCapture {
             assert lines.get(0).contains(build);
             for (int i=0;i<100;i++) f.frame(now+i*2_000_000_000L,i,3,"game",true,true,true,"remote",false);
             assert f.ready.size()==64 && f.dropped>0;
-            System.out.println("PASS single-use, expiry, privacy, focus, rejoin, stalls, bounded queue and live JSONL");
+            System.out.println("PASS single-use, expiry, privacy, focus, rejoin, stalls, bounded queue and live gzip");
         } finally {
             try (var paths = Files.walk(root)) {
                 for (var path : paths.sorted(Comparator.reverseOrder()).toList()) Files.delete(path);

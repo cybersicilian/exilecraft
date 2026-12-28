@@ -26,7 +26,7 @@ final class PlayReports {
                 : "Select an installed version with performance recording to record a game.")
                 + "\nIncludes build, settings, memory, CPU, graphics, frame times and render stack samples."
                 + "\nExcludes chat, names, paths, servers and raw logs. This file stays on your computer."
-                + "\nAfter quitting, share the newest Exilecraft .jsonl file from the reports folder.";
+                + "\nAfter quitting, send the newest Exilecraft report as saved. No need to unzip it.";
         int choice = JOptionPane.showOptionDialog(owner, text, "Performance recording",
                 JOptionPane.DEFAULT_OPTION, JOptionPane.PLAIN_MESSAGE, null, actions, actions[0]);
         if (choice == 2) reports.settings(owner);
