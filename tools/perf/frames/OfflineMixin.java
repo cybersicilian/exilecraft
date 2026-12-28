@@ -52,12 +52,12 @@ public final class OfflineMixin extends MixinServiceAbstract implements IClassPr
         public <T> T getProperty(IPropertyKey key, T fallback) { return values.containsKey(key) ? getProperty(key) : fallback; }
         public String getPropertyString(IPropertyKey key, String fallback) { return getProperty(key, fallback); }
     }
-    static IMixinTransformer start(String config) throws Exception {
+    static IMixinTransformer start(String... configs) throws Exception {
         MixinBootstrap.init();
         var service = (OfflineMixin) MixinService.getService();
         var transformer = service.getInternal(IMixinTransformerFactory.class).createTransformer();
         MixinExtrasBootstrap.init();
-        Mixins.addConfiguration(config);
+        for (var config : configs) Mixins.addConfiguration(config);
         var go = MixinEnvironment.class.getDeclaredMethod("gotoPhase", MixinEnvironment.Phase.class);
         go.setAccessible(true);
         go.invoke(null, MixinEnvironment.Phase.DEFAULT);

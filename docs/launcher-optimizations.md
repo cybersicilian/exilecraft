@@ -56,6 +56,7 @@ Read `.exilecraft-optimizations.json` beside `.minecraft`. Schema 1 includes `ma
 | Compact | Four Java processors | `workers` |
 | Shared | Fallback translations | `fallbackText` |
 | Shared | Skip menu copies | `panoramaCopies` |
+| Shared | [Block physics](memory-budget.md#sable-block-physics) | `sableProperties` |
 | Shared | Block state IDs | `stateIds` |
 | Shared | Smaller chunk buffers | `chunkBuffers` |
 | Shared | On-demand armor inlays | `inlays` |

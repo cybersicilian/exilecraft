@@ -25,6 +25,7 @@ enum Optimization {
     WORKERS("workers", "Four Java processors", "Report four processors to Java to limit parallel workers.", Rule.COMPACT),
     FALLBACK("fallbackText", "Fallback translations", "Share matching text with the English fallback dictionary.", Rule.SHARED),
     PANORAMAS("panoramaCopies", "Skip menu copies", "Keep menu panoramas out of the block texture atlas.", Rule.SHARED),
+    SABLE_PROPERTIES("sableProperties", "Block physics", "Share identical Sable properties across block states.", Rule.SHARED),
     STATE_IDS("stateIds", "Block state IDs", "Look up block states without a second large table.", Rule.SHARED),
     CHUNKS("chunkBuffers", "Smaller chunk buffers", "Start terrain mesh buffers smaller and grow when needed.", Rule.SHARED),
     INLAYS("inlays", "On-demand armor inlays", "Upload Tinkers trim overlays when first worn.", Rule.SHARED),

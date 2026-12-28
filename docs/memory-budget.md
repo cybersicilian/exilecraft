@@ -53,6 +53,30 @@ replay uses the NeoForge loader for each valid primary-namespace block or item P
 metadata sidecar. The base count excludes animations, generated assets, mip chains, stitching and driver overhead.
 [Native image retention](static-sprite-memory.md) covers mip chains separately for both profiles.
 
+### Sable block physics
+
+In both .8 profiles Sable 2.0.6 still applies all definitions and overrides in their
+original order. Each property write looks for an existing result with the same references
+in all slots. A miss copies the old row before applying the change. Each loading
+thread keeps only 16 weak references. There is no lookup on physics reads. Use the
+launcher's Block physics switch or `-Dexilecraft.optimize.sableProperties=false` to
+restore per-state arrays. The dedicated server is unchanged.
+
+`tools/perf/check-physics-rows.sh /path/to/.minecraft` weaves Sable's state mixin with
+and without sharing. It keeps the NeoForge ID hook active, uses the installed light,
+super light, half volume and quarter volume definitions, and substitutes a small
+registry and a double-slab predicate for live game data. The .7 input gave 2,847
+unique names explicitly listed in six block tags. Applying vanilla state counts to
+these stairs, slabs, fences, gates, doors and trapdoors gives 125,074 simulated states.
+They retained three final rows instead of 125,074. At 48 bytes per eight-slot array
+with compressed pointers, the difference is about 5.7 MiB. Serial GC with Java 21
+and tier 1 compilation gave 6,004,968 versus 2,552 bytes of net heap growth after
+collection. Total thread allocation was similar at 40.40 versus 40.41 MiB. An earlier
+prototype cloned on every call and was dropped. This excludes generated tags
+and indirect entries. Runtime counts and rule layering will vary. Temporary copies
+can still be allocated on reload. Check physics after a join and reconnect with
+different rules and compare time and heap on the combined client under [#3709](https://github.com/cybersicilian/exilecraft/issues/3709).
+
 ### NeoForge block state IDs
 
 Every Compat alone contributed 727,125 of the 2,396,560 block states in the 18 December
