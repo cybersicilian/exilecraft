@@ -4,8 +4,8 @@
 A frame is shown the way it is built: its courses go up one beat each, bottom first, with the course's main block in
 the hand and no words, then it is struck with a hammer and forms (the one line it says). Frames that come in sizes
 (the kiln, bloomery, greenhouse, silo, gantry, evaporation tower) show their smallest; the others form the same way.
-Every key's first matcher is an exact block id (the multiblock files promise it, so GameTests can build them), and
-that is the block shown; "any" and "air" cells stay empty. A frame drawn from a controller block of its own (the
+Use the first exact block the pack still offers for each key. Retired vanilla matchers remain in the data for old
+builds and GameTests; "any" and "air" cells stay empty. A frame drawn from a controller block of its own (the
 factory hall, the storehouse) is no struck frame and has its own process scene.
 
 Ponder hangs a scene on items: a frame's are its kept and controller blocks that are not common building stock, so
@@ -19,6 +19,7 @@ Stdlib only.
 from __future__ import annotations
 
 import argparse
+import fnmatch
 import glob
 import json
 import re
@@ -29,7 +30,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from gen_ponder import all_lang, card_lines, dump_scenes  # noqa: E402
-import fnmatch  # noqa: E402
+sys.path.insert(0, str(ROOT / "tools" / "advancements"))
+from ids import Ids  # noqa: E402
 MULTIBLOCKS = ROOT / "mods" / "exile-core" / "src" / "main" / "resources" / "data" / "exile_core" / "exile" / "multiblocks"
 ASSETS = ROOT / "mods" / "exile-core" / "src" / "main" / "resources" / "assets" / "exile_core"
 OUT = ASSETS / "ponder" / "forms.json"
@@ -53,10 +55,17 @@ DOC = ["Ponder scenes for the formed frames, WRITTEN by tools/diegetics/gen_form
        "scenes.json, with a title and per-beat say lines in place of a process card (compat/ponder/ProcessScene)."]
 
 
-def first(matchers: str | list[str]) -> str | None:
-    """The block a key shows: its first matcher when that is an exact block, else none."""
-    m = matchers if isinstance(matchers, str) else matchers[0]
-    return None if m in ("any", "air") or m.startswith("#") else m
+def display_block(matchers: str | list[str], ledger: Ids) -> str | None:
+    """Pick a buildable exact match, keeping air and unconstrained spaces empty."""
+    for block in [matchers] if isinstance(matchers, str) else matchers:
+        if block in ("any", "air"):
+            return None
+        if block.startswith("#"):
+            continue
+        row = ledger.look("item", ITEM.get(block, block))
+        if row and row.change not in {"cut", "merge", "hide"}:
+            return block
+    raise ValueError(f"no available display block in {matchers}")
 
 
 def group(name: str, data: dict) -> str:
@@ -77,7 +86,7 @@ def cells(data: dict) -> list[tuple[int, int, int, str]]:
             for x, ch in enumerate(row):
                 if ch == " " or ch not in data["keys"]:
                     continue
-                block = first(data["keys"][ch])
+                block = data["keys"][ch]
                 if block:
                     out.append((x, y, z, block))
     return out
@@ -125,7 +134,7 @@ def scene(name: str, data: dict, lang: dict, sizes: int, card: str | None = None
     beats.append(strike)
     for line in card_lines(lang.get(card, "")) if card else []:   # then how it is worked: its how-to card, a sentence a beat
         beats.append({"focus": strike["focus"], "say": line})
-    hang = [first(data["keys"][k]) for k in [*sorted(keep), ctl] if k in data["keys"]]
+    hang = [data["keys"][k] for k in [*sorted(keep), ctl] if k in data["keys"]]
     shown = list(dict.fromkeys(b.split("[")[0] for *_, b in cs))
     components = [b for b in dict.fromkeys([*hang, *shown]) if b and not b.startswith("minecraft:") and b not in COMMON]
     components += [ITEM.get(b, b) for b in dict.fromkeys([*hang, *shown]) if b in STATIONS]
@@ -159,6 +168,7 @@ def card_for(name: str, known: dict[str, str]) -> str | None:
 def build() -> dict:
     lang = {**all_lang(), **json.load(open(LANG, encoding="utf-8"))}
     known = cards()
+    ledger = Ids.load()
     frames: dict[str, list[tuple[str, dict]]] = {}
     for path in sorted(glob.glob(str(MULTIBLOCKS / "*.json"))):
         data = json.load(open(path))
@@ -169,9 +179,18 @@ def build() -> dict:
     scenes = {}
     for key, members in sorted(frames.items()):
         name, data = min(members, key=lambda m: size_key(*m))
+        # Resolve once so the controller, item anchors and schematic all use the same allowed alternative.
+        try:
+            data["keys"] = {k: display_block(v, ledger) for k, v in data["keys"].items()}
+        except ValueError as err:
+            raise ValueError(f"{name}: {err}") from err
         s = scene(name, data, lang, len({n for n, _ in members if "_mirrored" not in n}), card_for(name, known))
-        if s:
-            scenes[f"frame_{key}"] = s
+        if not s:
+            raise ValueError(f"{name}: no frame or item anchor")
+        for anchor in s["components"]:
+            if ledger.no_item(anchor):
+                raise ValueError(f"{name}: missing item model for {anchor}")
+        scenes[f"frame_{key}"] = s
     return {"_doc": DOC, "scenes": scenes}
 
 

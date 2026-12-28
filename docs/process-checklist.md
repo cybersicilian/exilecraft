@@ -553,6 +553,18 @@ Goal: Shape stone into ashlar, brick or carved stone.
 - [ ] 4. Pick up the finished block. To cancel before cutting, lift the block with an empty hand.
 - [ ] Card stands on first look; steps listed; tooltip goal line; Ledger ticks it met
 
+## process/process_celestech_structures
+
+### Space-age machines
+
+Goal: Pack a machine in the Structure Loader and place it with a Structure Assembler.
+
+- [ ] 1. Choose a blueprint in the Structure Loader to see the required materials and tier.
+- [ ] 2. Insert a Structure Assembler and add the materials.
+- [ ] 3. Hold the assembler and select the packed machine from its library.
+- [ ] 4. Rotate and raise the preview until it fits, then right-click to build.
+- [ ] Card stands on first look; steps listed; tooltip goal line; Ledger ticks it met
+
 ## process/quern
 
 ### Quern
@@ -716,16 +728,4 @@ Goal: Run four separate power lines by colour. Overloads trip the breaker.
 - [ ] 2. Use a wrench on each side to choose input, output or off.
 - [ ] 3. Cover exposed wires with facades.
 - [ ] 4. Reset a tripped breaker by hand.
-- [ ] Card stands on first look; steps listed; tooltip goal line; Ledger ticks it met
-
-## (no kit: get the blocks by hand)
-
-### Space-age machines
-
-Goal: Pack a machine in the Structure Loader and place it with a Structure Assembler.
-
-- [ ] 1. Choose a blueprint in the Structure Loader to see the required materials and tier.
-- [ ] 2. Insert a Structure Assembler and add the materials.
-- [ ] 3. Hold the assembler and select the packed machine from its library.
-- [ ] 4. Rotate and raise the preview until it fits, then right-click to build.
 - [ ] Card stands on first look; steps listed; tooltip goal line; Ledger ticks it met

@@ -11,16 +11,16 @@ group needs. The kits marked *builds* also place blocks around you, so stand on 
 | `/function diegetics:cues` | Plays every cue once (`/exile cues`), with a campfire and the clock stopped at noon |
 | `/function diegetics:stump` | Stump, a knife and logs to cut one from, workbench and recipe cards |
 | `/function diegetics:knapping` | Knapping, carving and putting a tool together on a stump |
-| `/function diegetics:grindstone` | Salvage and arrows on an assembly bench (stump or Tinker Station). The vanilla grindstone and fletching table are cut (#2415); a placed one shows a ghost of the benches |
+| `/function diegetics:grindstone` | Salvage and arrows on a crafting stump. The vanilla grindstone and fletching table are cut (#2415); a placed one shows a ghost of the benches |
 | `/function diegetics:pottery` | Pinching clay, firing it, the bow drill and casting a mould |
 | `/function diegetics:furnaces` | *Builds* a brick kiln and a blast furnace |
 | `/function diegetics:forging` | *Builds* a stone, iron and steel anvil, a lit campfire, a lava pit and a water pit to quench in |
 | `/function diegetics:guns` | Gun parts, the vise, a sledge hammer and sockets (gems: the Apotheosis creative tab) |
 | `/function diegetics:kitchen` | Prep table, pot, board, keg, hide rack and salt pan |
-| `/function diegetics:cooks_kitchen` | *Builds* Cooking's station 3 blocks north: the Cook's Table with a stove and pot, oven, campfire, smoking station, ice, prep table, cutting board, keg, cheese cask and a chest of ingredients |
+| `/function diegetics:cooks_kitchen` | *Builds* Cooking's station 3 blocks north: the Cook's Table with a stove and pot, oven, campfire, smoking station, ice, prep table, cutting board, keg, cheese cask and three oak chests of ingredients |
 | `/function diegetics:lab` | The chemist's bench and its apparatus (light the campfire touching them) |
 | `/function diegetics:alchemy` | Cauldrons, paddle, ladle, bellows and the alchemy bench |
-| `/function diegetics:apothecary` | *Builds* Alchemy's station 3 blocks south: the Alchemy bench (its hub), a drying rack, an iron and a clay cauldron over lit campfires, and a chest of reagents and finishers; with the paddle, ladle, bellows, mortar and water |
+| `/function diegetics:apothecary` | *Builds* Alchemy's station 3 blocks south: the Alchemy bench (its hub), a drying rack, an iron and a clay cauldron over lit campfires, and three oak chests of reagents and finishers; with the paddle, ladle, bellows, mortar and water |
 | `/function diegetics:storage` | Work crates, a stockpile (posts, cordage), gear racks, ammo stores, rod holder, memorial carving |
 | `/function diegetics:wiring` | Four wire colours, facades, breaker, heater, a wrench and creative power |
 | `/function diegetics:market` | Beads, market stall, Town Ledger and charter, export post, toll post, goods to sell |
@@ -65,12 +65,13 @@ whole function: look for `Failed to load function` in `logs/latest.log`.
 A hammer is anything in `#exile_tinkers:forging/hammers`: the sledge hammer, and every hammerstone (loose rocks and
 flint) too.
 
-**Trying the two rooms.** `apothecary`: fill each cauldron with a water bucket, then use the bench with an empty hand.
-It puffs dust at each part it found and shows the parts it has (or what it still wants). Brew once by hand and bottle
-it; from then on the bench's cards list that brew, and a pick brews it in a fresh cauldron of its base, taking the
-makings off the chest. Hold a bottled brew at the bench with nothing in your off hand to pick a finish from the chest.
-`cooks_kitchen`: use the Cook's Table to stand up the dishes the kitchen can make (bread, cookies, roasts, stews); a
-pick cooks it from the chest. Break a part and use the hub again to see what changes.
+**Trying the two rooms.** Each kit splits its supplies across three oak chests so the ingredients fit even at Rough grade.
+
+- In `apothecary`, fill both cauldrons with water. Use the bench empty-handed and look for dust over each part.
+  Brew and bottle a potion by hand once. Select it at the bench to brew another batch from the supplies in the chests.
+  Hold the bottle with your off hand empty to choose a finish.
+- In `cooks_kitchen`, use the Cook's Table and choose a dish. The table takes ingredients from the chests.
+  Remove a station and check which dishes disappear.
 
 ## Ponder scenes
 

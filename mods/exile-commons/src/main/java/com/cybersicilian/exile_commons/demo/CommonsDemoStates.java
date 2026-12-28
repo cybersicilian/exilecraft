@@ -12,6 +12,7 @@ import com.cybersicilian.exile_commons.world.TownspersonEntity;
 import com.cybersicilian.exile_core.demo.DemoStates;
 import com.cybersicilian.exile_core.demo.DemoStates.Result;
 import com.cybersicilian.exile_core.gear.Wares;
+import com.cybersicilian.exile_core.storage.PackChestBlock;
 import java.util.Optional;
 import java.util.UUID;
 import javax.annotation.Nullable;
@@ -19,9 +20,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.Container;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.ChestBlock;
-import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
@@ -94,16 +95,16 @@ public final class CommonsDemoStates {
         market.addTreasury(TREASURY - market.treasury());
         // The butcher stands behind the counter, a block back from where the tester faces it.
         townsperson(level, town, stall.get().relative(p.getDirection()), "butcher", true);
-        Optional<BlockPos> store = DemoStates.near(p, s -> s.getBlock() instanceof ChestBlock);
-        if (store.isPresent() && level.getBlockEntity(store.get()) instanceof ChestBlockEntity chest) stock(chest, meat.get(), 40);
+        Optional<BlockPos> store = DemoStates.near(p, s -> s.getBlock() instanceof PackChestBlock || s.getBlock() instanceof ChestBlock);
+        if (store.isPresent() && level.getBlockEntity(store.get()) instanceof Container chest) stock(chest, meat.get(), 40);
         return Result.ok("A butcher keeps the stall, with meat in " + town.settlement.name + "'s storage.");
     }
 
     /** Fills empty slots with {@code count} of a good, made whole as a shop sells it. */
-    private static void stock(ChestBlockEntity chest, Item item, int count) {
+    private static void stock(Container chest, Item item, int count) {
         for (int slot = 0; count > 0 && slot < chest.getContainerSize(); slot++) {
-            if (!chest.getItem(slot).isEmpty()) continue;
-            int n = Math.min(count, item.getDefaultMaxStackSize());
+            if (!chest.getItem(slot).isEmpty() || !chest.canPlaceItem(slot, item.getDefaultInstance())) continue;
+            int n = Math.min(count, Math.min(chest.getMaxStackSize(), item.getDefaultMaxStackSize()));
             chest.setItem(slot, Wares.make(item, n));
             count -= n;
         }

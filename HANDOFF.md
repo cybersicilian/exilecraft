@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 22:53 MST, by codex-mcp-client: Shared Punchy save poses in .8 (#3709). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 22:58 MST, by codex-mcp-client: Restored 21 Ponder frames and the sauna (#3739). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -82,7 +82,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-27 · #3733** · [Ventilation](docs/rooms.md#ventilation) links room heat and humidity through open doors, windows and hatches. 91 tests passed, no Gradle or game.
 
-**2026-12-27 · [Tutorials](docs/process-checklist.md) · [#3727](https://github.com/cybersicilian/exilecraft/issues/3727)** · Updated hints, Ledger, guides, advancements and demo captions. Blueprint Workbench now has a card. All 400 shipped scene definitions match their text, including the sawhorse and crucible. Block-only anchors register and missing anchors log. Check How-to, journal, Ledger and book wrapping in the next requested pack. No build or launch.
+**2026-12-27 · [Tutorials](docs/process-checklist.md) · [#3727](https://github.com/cybersicilian/exilecraft/issues/3727)** · Hints, Ledger, guides, advancements and demos refreshed, including Blueprint Workbench. All 215 cards have a kit or a documented trigger. All 69 processes have kits. All 422 scenes match their captions and NBT, including 52 frames and 78 rooms. Check wrapping, kits and playback in the next requested pack. No build or launch.
 
 **2026-12-27 · Checkout maintenance.** Retired 91 clean, integrated Exilecraft checkouts and retained all branches. The 209 remaining linked checkouts include 163 without exact integration and 26 Git locks. Keep local changes and outstanding test assignments intact. See h-4843f9.
 
@@ -238,8 +238,8 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 - [#3749](https://github.com/cybersicilian/exilecraft/issues/3749) — Verify combat timing, recovery, wound care and trait text on new characters.
 
-- [#3738](https://github.com/cybersicilian/exilecraft/issues/3738) · Complete creative test kit coverage and replace retired fixture blocks.
-- [#3739](https://github.com/cybersicilian/exilecraft/issues/3739) · Reconcile Ponder frame layouts and missing scenes before regenerating schematics.
+- [#3738](https://github.com/cybersicilian/exilecraft/issues/3738) · Next requested client only. Run the shop_counter kit and check the stock, then try the kitchen and apothecary.
+- [#3739](https://github.com/cybersicilian/exilecraft/issues/3739) · Next requested client only. Play Ballast Breaker, Lumber Mill and Sauna. Check the item links and client log.
 
 - [#3737](https://github.com/cybersicilian/exilecraft/issues/3737) — Upgrade only exilecraft-world and verify .6 minimum view. Check per-player view changes, hidden preload ring and persistence with #3726.
 - [#3733](https://github.com/cybersicilian/exilecraft/issues/3733) — VentilationGameTest and survival checks.
@@ -371,6 +371,8 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-27 22:58 MST** · codex-mcp-client · `h-bf1f83` — Restored 21 Ponder frames and the sauna (#3739). **Next:** Next requested client: play Ballast Breaker, Lumber Mill and Sauna, check anchors and logs.
+- **2026-12-27 22:58 MST** · codex-mcp-client · `h-3a8c2f` — Repaired creative kit coverage (#3738). **Next:** Next requested client: test shop_counter, cooks_kitchen and apothecary.
 - **2026-12-27 22:53 MST** · codex-mcp-client · `h-685097` — Shared Punchy save poses in .8 (#3709). **Next:** Test both profiles live.
 - **2026-12-27 22:51 MST** · codex-mcp-client · `h-a94831` — Wired 60 launcher controls across Compact and Standard (#3709). **Next:** Verify combined hooks, RAM, frames and two playable joins.
 - **2026-12-27 22:46 MST** · codex-mcp-client · `h-4a9228` — Added combined .8 package and live QA matrix (#3709). **Next:** Record both profiles, shaders, RAM and reloads in docs/static-sprite-memory.md.

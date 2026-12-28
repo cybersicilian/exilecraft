@@ -1,6 +1,18 @@
 {
   "_note": "One test kit per diegetic process (a hint with \"tooltip\": true): /function diegetics:process/<key>. Format and rules in gen_processes.py; run it after an edit, then check.py.",
   "_situations": {
+    "exile_command:hub_lift": "Stand in the hub lift and look at its pulley. The hint checks the hub location.",
+    "exile_commons:trade_custom_barter_only": "Open a trade with a merchant whose culture uses barter only. The hint reads that merchant's trading custom.",
+    "exile_commons:trade_custom_fixed_price": "Open a trade with a merchant whose culture uses fixed price. The hint reads that merchant's trading custom.",
+    "exile_commons:trade_custom_gift_first": "Open a trade with a merchant whose culture uses gift first. The hint reads that merchant's trading custom.",
+    "exile_commons:trade_custom_kin_credit": "Open a trade with a merchant whose culture uses kin credit. The hint reads that merchant's trading custom.",
+    "exile_commons:trade_custom_open": "Open a trade with a merchant whose culture uses open. The hint reads that merchant's trading custom.",
+    "exile_commons:trade_custom_tea_first": "Open a trade with a merchant whose culture uses tea first. The hint reads that merchant's trading custom.",
+    "exile_frontier:reach_blocked": "Use a stabiliser on a rift with an obstructed landing. The travel check must fail.",
+    "exile_frontier:reach_landing": "Travel to the Reach and arrive at the return lodestone.",
+    "exile_frontier:reach_retry": "Try to return through a lodestone while the saved destination is blocked.",
+    "exile_frontier:reach_window": "Use a stabiliser on a window without a single lasting rift.",
+
     "exile_core:swing": "a moment at any hand station: six strokes there without finding the swing; use the quern or sawhorse kit",
     "exile_core:process_critter_net": "craft-triggered: the card shows the first time you craft a critter net; nothing to set up, so no kit",
     "exile_core:process_explosives": "craft-triggered: the card shows the first time you craft a charge (dynamite, a bomb, a grenade); nothing to set up, so no kit",
@@ -11,7 +23,6 @@
     "exile_commons:watch_cell": "a moment: serving a sentence in a town's cell",
     "exile_commons:watch_dungeon": "a moment: serving a sentence in a court's dungeon",
     "exile_core:stolen_refused": "a moment: an honest shop turns away marked goods",
-    "exile_core:thief_locked_player": "a moment: a player's lock, which no pick fits",
     "exile_legends:hunter_found": "a moment: a court's bounty hunter finds an outlaw"
   },
   "exile_core:thief_lift": {
@@ -22,11 +33,7 @@
   },
   "exile_core:thief_lockpick": {
     "items": ["exile_core:lockpick 2"],
-    "note": "hold the pick and use a town's locked door or chest (town locks stand only in towns)"
-  },
-  "exile_core:thief_locked": {
-    "items": ["exile_core:lockpick 2"],
-    "note": "use a town's locked door or chest bare-handed: the knock and this card, then try the pick"
+    "note": "Try a locked town door or chest empty-handed, then use the pick."
   },
   "exile_core:process_trade_post": {
     "blocks": [
@@ -63,7 +70,7 @@
   },
   "exile_core:drawn_vehicle": {
     "blocks": [
-      {"at": [2, 0, 0], "block": "minecraft:chest[facing=toward]"}
+      {"at": [2, 0, 0], "block": "exile_core:oak_chest[facing=toward]"}
     ],
     "entities": [
       {"at": [0, 0, 1], "type": "exile_core:wheelbarrow"}
@@ -201,7 +208,7 @@
       {"at": [0, 0, 0], "block": "exile_core:alchemy_bench"},
       {"at": [1, -1, 0], "block": "minecraft:magma_block"},
       {"at": [1, 0, 0], "block": "exile_core:cauldron"},
-      {"at": [-1, 0, 0], "block": "minecraft:chest[facing=toward]"}
+      {"at": [-1, 0, 0], "block": "exile_core:oak_chest[facing=toward]"}
     ],
     "items": ["minecraft:water_bucket", "minecraft:wheat 4", "minecraft:apple 4", "exile_core:paddle", "exile_core:bellows", "minecraft:glass_bottle 4"],
     "note": "brew one draught by hand in the cauldron (magma heats it), then use the bench bare-handed to stand up the brews you know"
@@ -209,7 +216,7 @@
   "exile_core:listening_shelf": {
     "blocks": [
       {"at": [0, 0, 0], "block": "exile_core:listening_shelf"},
-      {"at": [3, 0, 2], "block": "minecraft:chest[facing=toward]"}
+      {"at": [3, 0, 2], "block": "exile_core:oak_chest[facing=toward]"}
     ],
     "items": ["minecraft:cobblestone 16"],
     "note": "put cobblestone in the chest, then use the shelf holding cobblestone: the chest clicks"
@@ -247,7 +254,7 @@
   "exile_core:bound_chest": {
     "blocks": [
       {"at": [0, 0, 0], "block": "exile_core:bound_chest[facing=toward]"},
-      {"at": [2, 0, 0], "block": "minecraft:chest[facing=toward]"}
+      {"at": [2, 0, 0], "block": "exile_core:oak_chest[facing=toward]"}
     ],
     "items": ["minecraft:iron_ingot 16", "minecraft:cobblestone 32"],
     "note": "put the iron in the bound chest: raiding thieves skip it and take from the plain chest beside it"
@@ -278,7 +285,7 @@
       {"at": [-1, 0, 0], "block": "exile_core:factory_controller[facing=toward]"},
       {"at": [3, 1, 3], "block": "exile_core:factory_port"},
       {"at": [4, 1, 3], "block": "minecraft:hopper[facing=left]"},
-      {"at": [4, 2, 3], "block": "minecraft:chest"}
+      {"at": [4, 2, 3], "block": "exile_core:oak_chest"}
     ],
     "items": ["create:wrench", "minecraft:cobblestone 32"],
     "note": "use the controller to form the factory; put cobblestone in the chest outside the right wall (the hopper feeds the port); wrench the port to change its role"
@@ -339,7 +346,7 @@
   "exile_core:coin_turret": {
     "blocks": [
       {"at": [0, 0, 0], "block": "exile_core:coin_turret"},
-      {"at": [1, 0, 0], "block": "minecraft:chest"}
+      {"at": [1, 0, 0], "block": "exile_core:oak_chest"}
     ],
     "items": ["exile_commons:diamond_bead 16"],
     "note": "put the beads in the chest beside the turret, use the turret to read them, the spider 10 blocks off comes for you: each shot spends a bead",
@@ -384,7 +391,7 @@
   "exile_core:market_stall": {
     "blocks": [
       {"at": [0, 0, 0], "block": "exile_commons:market_stall[facing=toward]"},
-      {"at": [-2, 0, 1], "block": "minecraft:chest"}
+      {"at": [-2, 0, 1], "block": "exile_core:oak_chest"}
     ],
     "items": ["minecraft:beef 32", "exile_commons:garnet_bead 16"],
     "commands": ["commons found Demo Town", "exile demo_state stall_keeper"],
@@ -428,10 +435,10 @@
   "exile_core:first_tool_head": {
     "blocks": [
       {"at": [-1, 0, 0], "block": "minecraft:smooth_stone"},
-      {"at": [1, 0, 0], "block": "tconstruct:tinker_station[facing=toward]"}
+      {"at": [1, 0, 0], "block": "exile_core:oak_crafting_stump[facing=toward]"}
     ],
     "items": ["tconstruct:pick_head[tconstruct:material=\"tconstruct:flint\"]", "tconstruct:small_blade[tconstruct:material=\"tconstruct:flint\"]", "minecraft:stick 2", "exile_tinkers:cordage 2", "exile_tinkers:loose_granite"],
-    "note": "drop the head and pick it up; carve a handle from a stick on the stone with the knife, lay head, handle and cordage on the Tinker Station and strike with the granite"
+    "note": "drop the head and pick it up; carve a handle from a stick on the stone with the knife, lay head, handle and cordage on the stump and strike with the granite"
   },
   "exile_core:first_stump": {
     "blocks": [
@@ -628,14 +635,14 @@
   },
   "exile_core:tinker_station": {
     "blocks": [
-      {"at": [0, 0, 0], "block": "tconstruct:tinker_station[facing=toward]"}
+      {"at": [0, 0, 0], "block": "tconstruct:tinkers_anvil"}
     ],
     "items": ["tconstruct:pick_head[tconstruct:material=\"tconstruct:flint\"]", "tconstruct:tool_handle[tconstruct:material=\"tconstruct:wood\"]", "tconstruct:tool_binding[tconstruct:material=\"tconstruct:flint\"]", "exile_tinkers:loose_granite"],
     "note": "sneak-use the head on the top, add handle and binding, strike with the granite until it locks"
   },
   "exile_core:assembly": {
     "blocks": [
-      {"at": [0, 0, 0], "block": "tconstruct:tinker_station[facing=toward]"}
+      {"at": [0, 0, 0], "block": "exile_core:oak_crafting_stump[facing=toward]"}
     ],
     "items": ["tconstruct:pick_head[tconstruct:material=\"tconstruct:flint\"]", "tconstruct:tool_handle[tconstruct:material=\"tconstruct:wood\"]", "tconstruct:tool_binding[tconstruct:material=\"tconstruct:flint\"]", "exile_tinkers:loose_granite"],
     "note": "lay the parts on the station, then strike: the first blow seats the head, each after drives it from the side you hit"
@@ -983,5 +990,595 @@
       {"at": [0, 0, 0], "block": "exile_frontier:resonance_panel[facing=toward,mode=standard]"}
     ],
     "note": "press the panel to step the danger through Standard, Dissonant and Hollow and back; after a boss falls it won't go lower"
+  },
+  "exile_core:cellar_counter": {
+    "blocks": [
+      {"at": [0, 0, 0], "block": "exile_commons:cellar_counter[facing=toward]"},
+      {"at": [-2, 0, 1], "block": "exile_core:oak_chest"}
+    ],
+    "items": ["minecraft:beef 32", "exile_commons:garnet_bead 16"],
+    "commands": ["commons found Demo Town", "exile demo_state stall_keeper"],
+    "note": "Use a tray empty-handed to hear the price. Put beads on the counter and use the tray again to buy."
+  },
+  "exile_core:collector": {
+    "blocks": [
+      {"at": [0, 0, 0], "block": "exile_core:oak_chest"},
+      {"at": [0, 1, 0], "block": "minecraft:hopper"},
+      {"at": [0, 2, 0], "block": "avaritia:neutron_collector"}
+    ],
+    "note": "Check the collector empty-handed. Look in the chest after it makes a pile."
+  },
+  "exile_core:compressor": {
+    "blocks": [
+      {"at": [0, 0, 0], "block": "avaritia:neutron_compressor"}
+    ],
+    "items": ["minecraft:iron_ingot 64"],
+    "note": "Feed iron into the compressor and check the total before adding more. A full batch takes 4,096 units."
+  },
+  "exile_core:crystals": {
+    "blocks": [
+      {"at": [-1, 0, 0], "block": "draconicevolution:basic_relay_crystal"},
+      {"at": [1, 0, 0], "block": "draconicevolution:basic_relay_crystal"}
+    ],
+    "items": ["draconicevolution:crystal_binder"],
+    "note": "Use the binder on the first crystal and then the second to link them."
+  },
+  "exile_core:discovery_drip_line": {
+    "blocks": [
+      {"at": [-1, -1, 0], "block": "minecraft:farmland", "to": [1, -1, 2]},
+      {"at": [-1, 0, 0], "block": "minecraft:wheat"},
+      {"at": [1, 0, 0], "block": "minecraft:wheat"},
+      {"at": [0, 0, 0], "block": "exile_core:drip_line"}
+    ],
+    "items": ["minecraft:water_bucket", "minecraft:bone_meal 4"],
+    "note": "Fill the line with water, then add bone meal. Check the water level empty-handed."
+  },
+  "exile_core:discovery_field_medicine": {
+    "blocks": [
+      {"at": [0, 0, 0], "block": "exile_core:workbench"}
+    ],
+    "items": ["minecraft:paper 2", "minecraft:string"],
+    "note": "Craft a bandage from two sheets of paper and a string. Hold Use while injured."
+  },
+  "exile_core:discovery_olla": {
+    "blocks": [
+      {"at": [-1, -1, 0], "block": "minecraft:farmland", "to": [1, -1, 2]},
+      {"at": [-1, 0, 0], "block": "minecraft:wheat"},
+      {"at": [1, 0, 0], "block": "minecraft:wheat"},
+      {"at": [0, -1, 0], "block": "exile_core:olla"}
+    ],
+    "items": ["minecraft:water_bucket"],
+    "note": "Fill the buried olla with water. Check it empty-handed as the soil darkens."
+  },
+  "exile_core:discovery_specimens": {
+    "blocks": [
+      {"at": [0, 0, 0], "block": "exile_core:workbench"},
+      {"at": [1, 0, 0], "block": "minecraft:stone"}
+    ],
+    "items": ["minecraft:feather", "minecraft:stick", "minecraft:paper"],
+    "note": "Craft a Sketching Kit from the feather, stick and paper. Use it on the stone twice."
+  },
+  "exile_core:dump_bed": {
+    "blocks": [
+      {"at": [0, 0, 0], "block": "exile_core:dump_bed"}
+    ],
+    "items": ["minecraft:dirt 8"],
+    "note": "Load dirt into the bed, check it empty-handed, then sneak and use it to tip the load."
+  },
+  "exile_core:emporium_counter": {
+    "blocks": [
+      {"at": [0, 0, 0], "block": "exile_commons:emporium_counter[facing=toward]"},
+      {"at": [-2, 0, 1], "block": "exile_core:oak_chest"}
+    ],
+    "items": ["minecraft:beef 32", "exile_commons:garnet_bead 16"],
+    "commands": ["commons found Demo Town", "exile demo_state stall_keeper"],
+    "note": "Use a tray empty-handed to hear the price. Put beads on the counter and use the tray again to buy."
+  },
+  "exile_core:energy_core": {
+    "blocks": [
+      {"at": [0, 0, 0], "block": "draconicevolution:energy_core"}
+    ],
+    "items": ["draconicevolution:energy_core_stabilizer 4", "draconicevolution:draconium_block 8"],
+    "note": "Use the core empty-handed to check the frame. Place the four stabilisers at the same height as the core."
+  },
+  "exile_core:energy_pylon": {
+    "blocks": [
+      {"at": [0, 0, 0], "block": "draconicevolution:energy_pylon"},
+      {"at": [2, 0, 0], "block": "draconicevolution:energy_core"}
+    ],
+    "items": ["minecraft:glass 2"],
+    "note": "Place glass on top of the pylon. Check the transfer direction with an empty hand."
+  },
+  "exile_core:excavator_bucket": {
+    "blocks": [
+      {"at": [0, 0, 0], "block": "exile_core:excavator_bucket[facing=away]"},
+      {"at": [1, 0, 0], "block": "exile_core:dump_bed"},
+      {"at": [-1, 0, 1], "block": "minecraft:stone", "to": [1, 0, 1]}
+    ],
+    "items": ["minecraft:coal 4"],
+    "note": "Fuel the bucket with coal. Use it empty-handed to dig the stone, then sneak and use it to unload into the bed."
+  },
+  "exile_core:first_graded_store": {
+    "blocks": [
+      {"at": [0, 0, 0], "block": "exile_core:workbench"}
+    ],
+    "items": ["minecraft:oak_planks 7", "minecraft:copper_ingot"],
+    "note": "Craft an oak chest with seven planks around an empty centre and copper at the top middle. Check its grade."
+  },
+  "exile_core:first_hearth": {
+    "blocks": [
+      {"at": [0, 0, 0], "block": "farmersdelight:stove[facing=toward]"}
+    ],
+    "items": ["minecraft:bricks 3"],
+    "note": "Check the stove for dust, then stack three bricks directly behind it to finish the chimney."
+  },
+  "exile_core:first_plant_fibre": {
+    "blocks": [
+      {"at": [0, 0, 0], "block": "exile_core:oak_crafting_stump"}
+    ],
+    "items": ["exile_tinkers:plant_fibre 6"],
+    "note": "Drop the fibre and pick it back up. Make two cords from three fibres each, then bind them together."
+  },
+  "exile_core:fusion_core": {
+    "blocks": [
+      {"at": [0, 0, 0], "block": "draconicevolution:crafting_core"}
+    ],
+    "items": ["draconicevolution:basic_crafting_injector 2"],
+    "note": "Point both injectors at the core on the same level. Check the core empty-handed."
+  },
+  "exile_core:fusion_injector": {
+    "blocks": [
+      {"at": [0, 0, 0], "block": "draconicevolution:basic_crafting_injector"},
+      {"at": [0, 0, 3], "block": "draconicevolution:crafting_core"}
+    ],
+    "items": ["minecraft:diamond"],
+    "note": "Use the diamond on the injector. Take it back empty-handed."
+  },
+  "exile_core:icf": {
+    "blocks": [
+      {"at": [0, 0, 0], "block": "hbm:icf"}
+    ],
+    "items": ["hbm:dt_pellet"],
+    "note": "Load a pellet and check the chamber before connecting an Enderic Laser."
+  },
+  "exile_core:implant_mirror": {
+    "blocks": [
+      {"at": [0, 0, 0], "block": "exile_core:implant_mirror"}
+    ],
+    "note": "Use the mirror and select a body part to inspect its implants."
+  },
+  "exile_core:loader_bucket": {
+    "blocks": [
+      {"at": [0, 0, 0], "block": "exile_core:loader_bucket[facing=away]"},
+      {"at": [1, 0, 0], "block": "exile_core:dump_bed"},
+      {"at": [-1, 0, 1], "block": "minecraft:dirt", "to": [1, 0, 1]}
+    ],
+    "items": ["minecraft:coal 4"],
+    "note": "Fuel the bucket with coal. Use it empty-handed to dig the dirt, then sneak and use it to unload into the bed."
+  },
+  "exile_core:musket_turret": {
+    "blocks": [
+      {"at": [0, 0, 0], "block": "exile_core:musket_turret"},
+      {"at": [1, 0, 0], "block": "exile_core:ammo_crate"}
+    ],
+    "items": ["irons_artifice:bullet 16"],
+    "note": "Put the bullets in the crate next to the turret. Check the turret empty-handed."
+  },
+  "exile_core:nullium_bin": {
+    "blocks": [
+      {"at": [0, 0, 0], "block": "exile_core:nullium_bin"}
+    ],
+    "items": ["minecraft:dirt 4"],
+    "note": "Feed the bin a block of dirt. Anything you put in it is lost."
+  },
+  "exile_core:pile_channel": {
+    "blocks": [
+      {"at": [0, 0, 0], "block": "hbm:pile_channel"}
+    ],
+    "items": ["hbm:pile_control_rod"],
+    "note": "Fit the control rod in the channel and check its position."
+  },
+  "exile_core:process_box_trap": {
+    "blocks": [
+      {"at": [0, 0, 0], "block": "exile_core:box_trap"}
+    ],
+    "entities": [
+      {"at": [2, 0, 1], "type": "minecraft:rabbit"}
+    ],
+    "items": ["minecraft:carrot 4"],
+    "note": "Put a carrot in the trap. When the rabbit enters, release it empty-handed."
+  },
+  "exile_core:process_celestech_structures": {
+    "blocks": [
+      {"at": [0, 0, 0], "block": "celestech:structure_loader"}
+    ],
+    "items": ["celestech:structure_assembler"],
+    "note": "Choose a blueprint in the loader. Insert the assembler and add the listed materials from the creative inventory."
+  },
+  "exile_core:process_fish_pot": {
+    "blocks": [
+      {"at": [-2, -2, -1], "block": "minecraft:stone", "to": [2, -1, 3]},
+      {"at": [-1, -1, 0], "block": "minecraft:water", "to": [1, -1, 2]},
+      {"at": [0, -1, 0], "block": "exile_core:fish_pot[waterlogged=true]"}
+    ],
+    "items": ["exile_core:cut_bait 4"],
+    "note": "Bait the pot in the pool. Collect the catch empty-handed."
+  },
+  "exile_core:process_specimen_case": {
+    "blocks": [
+      {"at": [0, 0, 0], "block": "exile_core:specimen_case"}
+    ],
+    "items": ["butterflies:butterfly_net"],
+    "note": "Catch an insect with the net and place it in the case. Add another from the same family."
+  },
+  "exile_core:purex": {
+    "blocks": [
+      {"at": [0, 0, 0], "block": "hbm:purex"}
+    ],
+    "items": ["hbm:rbmk_fuel_meu"],
+    "note": "Check the machine with an empty hand. It accepts cooled rods with at least 75% burnup."
+  },
+  "exile_core:rbmk_breeder": {
+    "blocks": [
+      {"at": [0, 0, 0], "block": "hbm:rbmk_fuel"},
+      {"at": [0, 1, 0], "block": "hbm:rbmk_lid"},
+      {"at": [-1, 0, 0], "block": "exile_core:workbench"}
+    ],
+    "items": ["alloyed:steel_ingot 4", "hbm:depleted_uranium 2"],
+    "note": "Craft a breeder rod with two depleted uranium down the middle and steel on both sides. Use it on the lid."
+  },
+  "exile_core:rbmk_console": {
+    "blocks": [
+      {"at": [0, 0, 0], "block": "hbm:rbmk_fuel"},
+      {"at": [0, 1, 0], "block": "hbm:rbmk_lid"},
+      {"at": [1, 0, 0], "block": "hbm:rbmk_console"}
+    ],
+    "items": ["hbm:rbmk_fuel_meu"],
+    "note": "Use the console beside the column. Check the lid before loading the rod."
+  },
+  "exile_core:rbmk_lever": {
+    "blocks": [
+      {"at": [0, 0, 0], "block": "hbm:rbmk_control"},
+      {"at": [0, 1, 0], "block": "hbm:rbmk_lid"},
+      {"at": [1, 0, 0], "block": "hbm:rbmk_lever"}
+    ],
+    "note": "Use the upper half of the lever, then the lower half. Check the manual control column after each step."
+  },
+  "exile_core:rbmk_lid": {
+    "blocks": [
+      {"at": [0, 0, 0], "block": "hbm:rbmk_fuel"},
+      {"at": [0, 1, 0], "block": "hbm:rbmk_lid"}
+    ],
+    "items": ["hbm:rbmk_fuel_meu"],
+    "note": "Use the rod on the lid. Take it back empty-handed while it is cold."
+  },
+  "exile_core:reactor": {
+    "blocks": [
+      {"at": [0, 0, 0], "block": "draconicevolution:reactor_core"}
+    ],
+    "items": ["draconicevolution:reactor_stabilizer 4", "draconicevolution:reactor_injector"],
+    "note": "Line up the stabilisers with the core and injector. Check the core before charging it."
+  },
+  "exile_core:rtg": {
+    "blocks": [
+      {"at": [0, 0, 0], "block": "hbm:rtg"}
+    ],
+    "items": ["hbm:rtg_pellet"],
+    "note": "Insert a pellet, check the output and remove the pellet empty-handed."
+  },
+  "exile_core:shop_counter": {
+    "blocks": [
+      {"at": [0, 0, 0], "block": "exile_commons:shop_counter[facing=toward]"},
+      {"at": [-2, 0, 1], "block": "exile_core:oak_chest"}
+    ],
+    "items": ["minecraft:beef 32", "exile_commons:garnet_bead 16"],
+    "commands": ["commons found Demo Town", "exile demo_state stall_keeper"],
+    "note": "Use a tray empty-handed to hear the price. Put beads on the counter and use the tray again to buy."
+  },
+  "exile_core:silex": {
+    "blocks": [
+      {"at": [0, 0, 0], "block": "hbm:silex"}
+    ],
+    "items": ["hbm:uranium_hexafluoride_bucket"],
+    "note": "Use the sealed bucket on the inlet and check the tank before connecting a laser."
+  },
+  "exile_core:spinning_wheel": {
+    "blocks": [
+      {"at": [0, 0, 0], "block": "exile_core:spinning_wheel"}
+    ],
+    "items": ["minecraft:white_wool 4"],
+    "note": "Put wool on the distaff. Press the treadle four times and finish empty-handed."
+  },
+  "exile_core:tables": {
+    "blocks": [
+      {"at": [-1, 0, 0], "block": "avaritia:sculk_crafting_table"},
+      {"at": [0, 0, 0], "block": "avaritia:nether_crafting_table"},
+      {"at": [1, 0, 0], "block": "avaritia:end_crafting_table"},
+      {"at": [2, 0, 0], "block": "avaritia:extreme_crafting_table"}
+    ],
+    "note": "Open the tables from left to right and compare their crafting grids."
+  },
+  "exile_core:trail_loadout": {
+    "items": ["minecraft:armor_stand", "tconstruct:travelers_helmet"],
+    "note": "Place the stand and put the helmet on it. Sneak and use the stand empty-handed twice to swap and restore your gear."
+  },
+  "exile_core:trail_market": {
+    "blocks": [
+      {"at": [0, 0, 0], "block": "exile_commons:market_board"}
+    ],
+    "items": ["minecraft:writable_book", "minecraft:paper 4"],
+    "commands": ["commons found Demo Town"],
+    "note": "Check the board for shortages. Copy the prices with a Book and Quill and spare paper."
+  },
+  "exile_core:waste_drum": {
+    "blocks": [
+      {"at": [-2, -2, -1], "block": "minecraft:stone", "to": [2, -1, 3]},
+      {"at": [-1, -1, 0], "block": "minecraft:water", "to": [1, -1, 2]},
+      {"at": [0, 0, 0], "block": "hbm:waste_drum"}
+    ],
+    "items": ["hbm:nuclear_waste"],
+    "note": "Put one piece of waste in the drum. Keep the water below it in place."
+  },
+  "exile_frontier:cannon_frame": {
+    "blocks": [
+      {"at": [0, 0, 0], "block": "exile_frontier:cannon_frame"}
+    ],
+    "items": ["exile_frontier:cannon_frame", "exile_frontier:starlit_lens"],
+    "note": "Inspect the frame here. Take the frame and lens to the Stellar Cannon to test the chargers."
+  },
+  "exile_frontier:choir_mirror": {
+    "blocks": [
+      {"at": [0, 0, 0], "block": "exile_frontier:choir_mirror"}
+    ],
+    "note": "Use the mirror to turn it one way, then sneak and use it to turn it back."
+  },
+  "exile_frontier:discovery_casting_stone": {
+    "blocks": [
+      {"at": [0, 0, 0], "block": "exile_frontier:casting_stone"}
+    ],
+    "items": ["exile_frontier:starfire_lure"],
+    "note": "Use the lure on the casting stone in the Crucible Wyrm arena."
+  },
+  "exile_frontier:discovery_dial_keyhole": {
+    "blocks": [
+      {"at": [0, 0, 0], "block": "exile_frontier:dial_keyhole"}
+    ],
+    "items": ["exile_frontier:winding_key"],
+    "note": "Hold Use on the keyhole. Release before the last click to keep the key."
+  },
+  "exile_frontier:discovery_falconers_post": {
+    "blocks": [
+      {"at": [0, 0, 0], "block": "exile_frontier:falconers_post"}
+    ],
+    "items": ["exile_frontier:falconers_lure"],
+    "note": "Put the lure on the post in the Iron Harrier shaft."
+  },
+  "exile_frontier:discovery_feed_chute": {
+    "blocks": [
+      {"at": [0, 0, 0], "block": "exile_frontier:feed_chute"}
+    ],
+    "items": ["exile_frontier:gorging_cask"],
+    "note": "Send the cask down the chute in the Sapper Leviathan arena."
+  },
+  "exile_frontier:discovery_grave_lid": {
+    "blocks": [
+      {"at": [0, 0, 0], "block": "exile_frontier:grave_lid"}
+    ],
+    "items": ["minecraft:stick"],
+    "note": "Close the lid empty-handed. Toss a stick onto it from across the court."
+  },
+  "exile_frontier:discovery_hangar_lock": {
+    "blocks": [
+      {"at": [0, 0, 0], "block": "exile_frontier:hangar_lock"}
+    ],
+    "items": ["exile_frontier:hangar_key"],
+    "note": "Use the key on the hangar lock. Opening the door spends the key."
+  },
+  "exile_frontier:discovery_lich_throne": {
+    "blocks": [
+      {"at": [0, 0, 0], "block": "exile_frontier:lich_throne"}
+    ],
+    "items": ["exile_frontier:castellans_signet"],
+    "note": "Use the signet on the throne in the keep to call the Dread Lich."
+  },
+  "exile_frontier:discovery_master_switch": {
+    "blocks": [
+      {"at": [0, 0, 0], "block": "exile_frontier:master_switch"}
+    ],
+    "items": ["exile_frontier:fulgurium_fuse_plate"],
+    "note": "Hold Use with the fuse plate. Release before the switch closes to keep it."
+  },
+  "exile_frontier:discovery_muster_dais": {
+    "blocks": [
+      {"at": [0, 0, 0], "block": "exile_frontier:muster_dais"}
+    ],
+    "items": ["exile_frontier:yoke_pin", "exile_frontier:slew_ring", "exile_frontier:jess_shackle"],
+    "note": "Fit the pin and ring. Check the dais empty-handed before fitting the shackle."
+  },
+  "exile_frontier:discovery_sculk_tuning_bell": {
+    "blocks": [
+      {"at": [0, 0, 0], "block": "exile_frontier:sculk_tuning_bell"}
+    ],
+    "note": "Ring the bell empty-handed. The Warden encounter needs the Hushed City plaza."
+  },
+  "exile_frontier:discovery_seal_winch": {
+    "blocks": [
+      {"at": [0, 0, 0], "block": "exile_frontier:seal_winch"}
+    ],
+    "note": "Use the winch empty-handed while aiming at the dragon in the arena."
+  },
+  "exile_frontier:discovery_sextons_lectern": {
+    "blocks": [
+      {"at": [0, 0, 0], "block": "exile_frontier:sextons_lectern"}
+    ],
+    "items": ["exile_frontier:sextons_register"],
+    "note": "Lay the register on the lectern in the graveyard."
+  },
+  "exile_frontier:discovery_tally_board": {
+    "blocks": [
+      {"at": [0, 0, 0], "block": "exile_frontier:tally_board"}
+    ],
+    "items": ["exile_frontier:work_order"],
+    "note": "Hang the order on the board in the crane yard."
+  },
+  "exile_frontier:discovery_weighing_altar": {
+    "blocks": [
+      {"at": [0, 0, 0], "block": "exile_frontier:weighing_altar"}
+    ],
+    "items": ["exile_frontier:canopic_heart"],
+    "note": "Place the heart on the altar in the hall. Check the pan when the hall empties."
+  },
+  "exile_frontier:mossback_plinth": {
+    "blocks": [
+      {"at": [0, 0, 0], "block": "exile_frontier:mossback_plinth"}
+    ],
+    "items": ["create:cogwheel 2", "create:shaft", "alloyed:bronze_ingot", "create:hand_crank"],
+    "note": "Fit the two cogwheels, shaft and bronze ingot. Hold Use with the hand crank."
+  },
+  "exile_frontier:noon_reader": {
+    "blocks": [
+      {"at": [0, 0, 0], "block": "minecraft:end_rod"}
+    ],
+    "items": ["minecraft:amethyst_shard"],
+    "note": "Run in Long Noon. Stand within five blocks of the end rod, then crouch and use amethyst on it with your other hand empty."
+  },
+  "exile_genomics:seed_library": {
+    "blocks": [
+      {"at": [0, 0, 0], "block": "exile_genomics:seed_library"}
+    ],
+    "items": ["minecraft:wheat_seeds 8"],
+    "note": "Store a seed, then sneak and use the library empty-handed to store the rest. Use the board to withdraw a packet."
+  },
+  "exile_legends:discovery_carving": {
+    "blocks": [
+      {"at": [0, 0, 0], "block": "exile_legends:memorial_stone[facing=toward,carved=false]"},
+      {"at": [1, 0, 0], "block": "exile_core:workbench"}
+    ],
+    "items": ["minecraft:iron_ingot", "minecraft:stick"],
+    "commands": ["commons found Demo Town", "exile demo_state memorial_event"],
+    "note": "Craft the chisel with iron above a stick. Use it on the stone to browse events, then sneak and use it to carve one."
+  },
+  "exile_legends:discovery_magma_hearth": {
+    "blocks": [
+      {"at": [0, 0, 0], "block": "exile_legends:magma_hearth"}
+    ],
+    "note": "Open the damper empty-handed. Test the heat fee in a settlement with overseers."
+  },
+  "exile_legends:haunt_lantern": {
+    "blocks": [
+      {"at": [0, 0, 0], "block": "exile_legends:haunt_lantern"}
+    ],
+    "items": ["exile_legends:haunt_lantern"],
+    "note": "Inspect the lantern, then place one within six blocks of a cleared Overworld delve and use it empty-handed."
+  },
+  "exile_scp:glowbulb_plant": {
+    "blocks": [
+      {"at": [0, -1, 0], "block": "minecraft:dirt", "to": [1, -1, 0]},
+      {"at": [0, 0, 0], "block": "exile_scp:glowbulb_plant[age=3]"}
+    ],
+    "note": "Pick the ripe bulb empty-handed and plant it on the spare dirt."
+  },
+  "exile_tinkers:discovery_lapidary_wheel": {
+    "blocks": [
+      {"at": [0, 0, 0], "block": "exile_tinkers:lapidary_wheel"}
+    ],
+    "items": ["exile_core:rough_opal"],
+    "note": "Put the rough opal on the wheel. Grind a chalked facet, then sneak and lift the stone empty-handed."
+  },
+  "exile_wilderness:dart_trap": {
+    "blocks": [
+      {"at": [0, 0, 0], "block": "exile_wilderness:dart_trap[facing=away]{Items:[{Slot:0b,id:\"minecraft:arrow\",count:4}]}"},
+      {"at": [1, 0, 0], "block": "minecraft:lever[face=floor]"}
+    ],
+    "items": ["create:wrench"],
+    "note": "Flip the lever to fire an arrow away from you. Disarm the trap with the wrench and test it again."
+  },
+  "exile_wilderness:discovery_atlas": {
+    "blocks": [
+      {"at": [0, 0, 0], "block": "exile_core:workbench"}
+    ],
+    "items": ["minecraft:book", "minecraft:map"],
+    "note": "Craft the Atlas with the book and empty map. Walk a short distance, open it and press Space to centre it."
+  },
+  "exile_wilderness:discovery_kelp_line": {
+    "blocks": [
+      {"at": [-2, -2, -1], "block": "minecraft:stone", "to": [2, -1, 3]},
+      {"at": [-1, -1, 0], "block": "minecraft:water", "to": [1, -1, 2]},
+      {"at": [0, 0, 0], "block": "minecraft:oak_planks"},
+      {"at": [0, -1, 0], "block": "exile_wilderness:kelp_line[waterlogged=true,age=3]"}
+    ],
+    "note": "Pick the kelp empty-handed below the support. Use open seawater for the next crop."
+  },
+  "exile_wilderness:discovery_lamp_polyp": {
+    "blocks": [
+      {"at": [-2, -2, -1], "block": "minecraft:stone", "to": [2, -1, 3]},
+      {"at": [-1, -1, 0], "block": "minecraft:water", "to": [1, -1, 2]},
+      {"at": [0, -2, 0], "block": "exile_wilderness:hold_shell"},
+      {"at": [0, -1, 0], "block": "exile_wilderness:lamp_polyp[waterlogged=true]"}
+    ],
+    "items": ["minecraft:kelp 4"],
+    "note": "Feed the polyp kelp until it matures. Pick it empty-handed."
+  },
+  "exile_wilderness:discovery_oyster_rope": {
+    "blocks": [
+      {"at": [-2, -2, -1], "block": "minecraft:stone", "to": [2, -1, 3]},
+      {"at": [-1, -1, 0], "block": "minecraft:water", "to": [1, -1, 2]},
+      {"at": [0, 0, 0], "block": "minecraft:oak_planks"},
+      {"at": [0, -1, 0], "block": "exile_wilderness:oyster_rope[waterlogged=true,age=3]"}
+    ],
+    "note": "Pick the oysters empty-handed below the support. Use open seawater for the next crop."
+  },
+  "exile_wilderness:discovery_pen_float": {
+    "blocks": [
+      {"at": [-2, -2, -1], "block": "minecraft:stone", "to": [2, -1, 3]},
+      {"at": [-1, -1, 0], "block": "minecraft:water", "to": [1, -1, 2]},
+      {"at": [0, 0, 0], "block": "exile_wilderness:pen_float"}
+    ],
+    "items": ["minecraft:cod_bucket 2", "minecraft:dried_kelp 4"],
+    "note": "Use this kit by the sea. Empty both cod buckets into the pen, then offer dried kelp at the float."
+  },
+  "exile_wilderness:discovery_tidewater": {
+    "blocks": [
+      {"at": [0, -1, 0], "block": "minecraft:mud"},
+      {"at": [0, 0, 0], "block": "exile_wilderness:tidewater[tide=0,shellfish=true]"}
+    ],
+    "note": "Dig at the holes empty-handed while the tide is low. Test the next flood on a tidal flat."
+  },
+  "exile_wilderness:kitegrass": {
+    "blocks": [
+      {"at": [0, -1, 0], "block": "minecraft:dirt"},
+      {"at": [0, 0, 0], "block": "exile_wilderness:kitegrass"}
+    ],
+    "note": "Run on a Welkin island. Follow the lean of the grass towards an updraft."
+  },
+  "exile_wilderness:mistreed": {
+    "blocks": [
+      {"at": [0, -1, 0], "block": "minecraft:dirt"},
+      {"at": [0, 0, 0], "block": "exile_wilderness:mistreed"}
+    ],
+    "items": ["minecraft:glass_bottle 2"],
+    "note": "Run above the Welkin cloud sea. Wait for droplets and use a glass bottle on the reed."
+  },
+  "exile_wilderness:parasol_bloom": {
+    "blocks": [
+      {"at": [0, -1, 0], "block": "minecraft:dirt"},
+      {"at": [0, 0, 0], "block": "exile_wilderness:parasol_bloom"}
+    ],
+    "note": "Run above the Welkin cloud sea in daylight. Pick the white seed head empty-handed."
+  },
+  "exile_wilderness:starheath": {
+    "blocks": [
+      {"at": [0, -1, 0], "block": "minecraft:dirt"},
+      {"at": [0, 0, 0], "block": "exile_wilderness:starheath"}
+    ],
+    "note": "Run in the Welkin at Y 320 or higher under a clear night sky. Pick an open flower empty-handed."
+  },
+  "exile_wilderness:warding_eye": {
+    "blocks": [
+      {"at": [0, 0, 0], "block": "exile_wilderness:warding_eye[facing=toward]"},
+      {"at": [0, 0, 1], "block": "exile_core:logic_gate_lamp"}
+    ],
+    "items": ["minecraft:dirt 4", "ars_nouveau:dominion_wand"],
+    "note": "Place a block in front of the eye to trigger a pulse. Use the wand on the eye and repeat."
   }
 }

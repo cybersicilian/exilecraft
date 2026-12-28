@@ -133,6 +133,7 @@
         "celestech:structure_loader"
       ],
       "hint": "exile_core.process.celestech_structures.goal",
+      "kit": "process/process_celestech_structures",
       "steps": 4,
       "icons": [
         "celestech:structure_loader",

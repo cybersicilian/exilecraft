@@ -4,7 +4,7 @@
 # the cauldron touching it, then use the loom; dye wool at the vat.
 gamemode creative @s
 give @s chipped:loom_table
-give @s minecraft:barrel
+give @s exile_core:oak_barrel
 give @s exile_core:cauldron
 give @s minecraft:water_bucket
 give @s minecraft:red_dye 8

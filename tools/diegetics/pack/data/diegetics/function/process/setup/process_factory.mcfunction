@@ -5,4 +5,4 @@ fill ^0 ^0 ^2 ^0 ^1 ^2 minecraft:air
 $setblock ^1 ^0 ^2 exile_core:factory_controller[facing=$(toward)]
 setblock ^-3 ^1 ^5 exile_core:factory_port
 $setblock ^-4 ^1 ^5 minecraft:hopper[facing=$(left)]
-setblock ^-4 ^2 ^5 minecraft:chest
+setblock ^-4 ^2 ^5 exile_core:oak_chest

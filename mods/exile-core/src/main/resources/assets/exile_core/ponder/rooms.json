@@ -556,6 +556,15 @@
         {"focus": [3, 1, 3], "say": "Dye Works. Tailor: Dye Cloth."}
       ]
     },
+    "room_sauna": {
+      "family": "rooms", "requires": "exile_commons", "title": "Sauna", "components": ["exile_core:salt_pan", "handcrafted:oak_chair"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
+        {"focus": [1, 2, 1], "say": "a salt pan directly over a campfire or other heat source", "show": [{"id": "exile_core:salt_pan", "at": [1, 2, 1]}, {"id": "minecraft:campfire[lit=true]", "at": [1, 1, 1]}], "item": "exile_core:salt_pan"},
+        {"focus": [2, 1, 1], "say": "a seat", "show": [{"id": "handcrafted:oak_chair", "at": [2, 1, 1]}], "item": "handcrafted:oak_chair"},
+        {"focus": [3, 1, 3], "say": "Sauna. Town: Take A Sauna."}
+      ]
+    },
     "room_bathhouse": {
       "family": "rooms", "requires": "exile_commons", "title": "Bathhouse", "components": ["decocraft:bathtub_aqua"], "plate": 7, "ground": ["minecraft:oak_planks"],
       "beats": [

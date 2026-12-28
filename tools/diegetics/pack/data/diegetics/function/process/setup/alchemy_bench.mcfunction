@@ -2,4 +2,4 @@
 setblock ^0 ^0 ^2 exile_core:alchemy_bench
 setblock ^-1 ^-1 ^2 minecraft:magma_block
 setblock ^-1 ^0 ^2 exile_core:cauldron
-$setblock ^1 ^0 ^2 minecraft:chest[facing=$(toward)]
+$setblock ^1 ^0 ^2 exile_core:oak_chest[facing=$(toward)]

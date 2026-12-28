@@ -74,7 +74,9 @@ WORK = {"_drying_rack": "twilightforest:oak_drying_rack", "_mould": "exile_core:
 TRAITS = {"workroom/arcana": "exile_core:arcana_bench", "workroom/smithy": "exile_tinkers:iron_anvil",
           "workroom/joinery": "exile_core:workbench", "workroom/apothecary": "exile_core:alchemy_bench",
           "workroom/lab": "exile_core:chemists_bench", "workroom/textile": "chipped:loom_table",
-          "kept": "supplementaries:jar"}
+          "kept": "supplementaries:jar", "sauna_stove": "exile_core:salt_pan"}
+# A stove is a vertical pair in the room scan. A salt pan on its own only meets the saltworks requirement.
+SUPPORT = {"sauna_stove": "minecraft:campfire[lit=true]"}
 # The rooms whose needs live in RoomTypeNeeds.java: need id -> (block, count). Keep in step with that file.
 ENUM_ROOMS = {
     "bedroom": [("bed", "bed", 1)], "kitchen": [("stove", "stove", 1), ("counter", "counter", 1)],
@@ -204,6 +206,9 @@ def scene(rid: str, needs: list[tuple[str, list[tuple[str, int]], dict]], unlock
                 if len(cells) == 2:
                     show += [{"id": block + "[part=head,facing=north]", "at": [cells[0][0], 1, cells[0][1]]},
                              {"id": block + "[part=foot,facing=north]", "at": [cells[1][0], 1, cells[1][1]]}]
+                elif need in SUPPORT:
+                    x, z = cells[0]
+                    show += [{"id": block, "at": [x, 2, z]}, {"id": SUPPORT[need], "at": [x, 1, z]}]
                 elif block in ENTITIES:   # a painting is an entity, not a block: stood on its cell, facing in
                     spawned.append({"id": block, "at": [cells[0][0], 1, cells[0][1]]})
                 else:
@@ -265,7 +270,7 @@ def main() -> int:
     if args.check:
         stale = not OUT.exists() or OUT.read_text(encoding="utf-8") != text
         print(f"{OUT.name} is stale; run gen_room_ponder.py" if stale else f"{OUT.name} is up to date")
-        return 1 if stale else 0
+        return 1 if stale or skipped else 0
     OUT.write_text(text, encoding="utf-8")
     print(f"{len(data['scenes'])} room scenes -> {OUT.relative_to(ROOT)}")
     return 0

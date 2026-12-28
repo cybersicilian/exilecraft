@@ -13,7 +13,7 @@ give @s ubesdelight:rolling_pin_wood
 give @s brewinandchewin:keg
 give @s brewinandchewin:tankard 4
 give @s exile_core:cooks_table
-give @s minecraft:barrel 2
+give @s exile_core:oak_barrel 2
 give @s twilightforest:oak_drying_rack 2
 give @s exile_core:raw_hide 4
 give @s exile_core:salt_pan

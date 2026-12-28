@@ -44,12 +44,15 @@ def coverage():
     """A card with no process kit and no situation line; a kit or situation for no card; two kits on one key."""
     data, problems = gen_processes.load(), []
     kits, situations = gen_processes.processes(data), data.get("_situations", {})
-    for hint in sorted(cards()):
+    hints = cards()
+    for hint in sorted(hints):
         if hint not in kits and hint not in situations:
             problems.append(f"processes.json: no kit for {hint} (or a _situations line saying why none)")
     for hint in sorted(set(kits) | set(situations)):
-        if hint not in cards():
+        if hint not in hints:
             problems.append(f"processes.json: {hint} is no diegetic process (no hint with \"tooltip\": true)")
+    for hint in sorted(kits.keys() & situations.keys()):
+        problems.append(f"processes.json: {hint} has both a kit and a situation")
     keys = {}
     for hint in kits:
         keys.setdefault(gen_processes.key(hint), []).append(hint)
