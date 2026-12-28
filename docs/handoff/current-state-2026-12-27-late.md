@@ -40,3 +40,14 @@ Prior alpha and server ZIP checks in 2026-12-27/break. Keep `refs/rescue/exilecr
 
 [Earlier checks before Nightly 5](../../docs/handoff/current-state-archive/03a-earlier-checks-before-nightly-5.md#earlier-checks-before-nightly-5) · Installer, kitchen, combat, landmarks, Fathom and Tread.
 
+**2026-12-27 · [Hardware rendering](../../docs/hardware-rendering.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · b1f59b9d0 and 6e9f88530 split graphics from RAM. Cloud SIMD and isolated Mac GL passed. Keep GPU flocks and timers opt-in. Check GPU hints on relaunch, real mips, shader fallback, paper and both .8 profiles on Windows.
+
+**2026-12-27 · Appearance [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · 16 tests passed. Offline validation 882 → 50 B, shapes 316 → 52 B. See tools/perf/{CheckAppearanceValidation,CheckLookAround}.java. Test creation and clothes in both clients.
+
+**2026-12-27 · [World map](https://mc.iancaltabiano.com/world#atlas) · [#3736](https://github.com/cybersicilian/exilecraft/issues/3736)** · [Map exporter](../../server/README.md#overworld-map) live on Seattle .6. Verified one witnessed chunk and two pins against the save, mobile and desktop selection, and automatic refresh. Game stayed up. Rollback /opt/exilecraft/world-rollback.MpXXBhVb. During [#3726](https://github.com/cybersicilian/exilecraft/issues/3726) verify Discoveries.visited grows on a new Overworld visit and survives a save.
+
+**2026-12-27 · #3733** · [Ventilation](../../docs/rooms.md#ventilation) links room heat and humidity through open doors, windows and hatches. 91 tests passed, no Gradle or game.
+
+**2026-12-27 · [Tutorials](../../docs/process-checklist.md) · [#3727](https://github.com/cybersicilian/exilecraft/issues/3727)** · Hints, Ledger, guides, advancements and demos refreshed, including Blueprint Workbench. All 215 cards have a kit or a documented trigger. All 69 processes have kits. All 422 scenes match their captions and NBT, including 52 frames and 78 rooms. Check wrapping, kits and playback in the next requested pack. No build or launch.
+
+**2026-12-27 · Checkout maintenance.** Retired 91 clean, integrated Exilecraft checkouts and retained all branches. The 209 remaining linked checkouts include 163 without exact integration and 26 Git locks. Keep local changes and outstanding test assignments intact. See h-4843f9.
