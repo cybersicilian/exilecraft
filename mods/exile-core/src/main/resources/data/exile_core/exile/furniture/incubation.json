@@ -3,7 +3,7 @@
     "category": "food_storage",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "incubation:turtle_egg_crate": {
     "category": "food_storage",

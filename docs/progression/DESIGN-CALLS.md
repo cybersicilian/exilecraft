@@ -7,6 +7,24 @@ transferring fall damage, give special attacks kill credit without extra swings,
 heals on the recipient. Keep racial costs when a trait offers immunity. The [combination trials](../creation-playtests.md#combinations)
 cover the resulting tradeoffs. No change to trait points, slots or saved picks.
 
+## Browse by shape and dish (#3751, 2026-12-28)
+
+The Ledger folds known variants on an empty search. Use + to see each exact
+recipe, or type to search the individual items. Keep marked, recent and ready
+items directly usable. A group only contains entries discovered by that character.
+Handcrafted oak is the cover when known. Every Compat HC wood variants use
+the same shapes. Preserve functional distinctions such as side tables, storage
+and working seats. Keep storage, recipes, costs, registry IDs and rooms intact.
+
+Run `python3 tools/progression/catalogue_groups.py` to check shape scores and
+the client file after editing Chipped groups, furniture or food. Use `--write`
+to refresh it. The pack has desk chairs and benches from Let’s Do. It does
+not need another set of ordinary beds or tables attributed to that supplier.
+Desk chairs now match the four points of the oak look, including 15 woods
+outside Chipped. Keep the act on each material. Crates and pressed hay unlock
+in Act 1. Test an unchanged room with the window latched, then open, with
+different wood, shade and supplier, and compare light and actual airflow.
+
 ## Single-package comparisons (#3751, 2026-12-28)
 
 Keep vanilla cities off even when Ancient City Overhaul leaves. Only install the

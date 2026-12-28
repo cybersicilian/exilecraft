@@ -64,7 +64,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-**2026-12-28 · Content review · [#3751](https://github.com/cybersicilian/exilecraft/issues/3751)** · 1a7b7ac6c wires real sites, laser goals and shared food credit. bda6136cc resolves 40 station pairs. Rescue trials default off. Offline checks and isolated Java tests only. See [decisions](docs/progression/DESIGN-CALLS.md) and [review](http://exo/office/o-6afa540fc3c1).
+**2026-12-28 · Content review · [#3751](https://github.com/cybersicilian/exilecraft/issues/3751)** · 1a7b7ac6c routes and food, bda6136cc station pairs, 495e14136 opt-in rescues, 33ee80044 six offline package trials. Ledger groups known variants. No jar removed. Game, save and player trials pending. [Decisions](docs/progression/DESIGN-CALLS.md) · [Review](http://exo/office/o-6afa540fc3c1).
 
 **2026-12-28 · [Generated content](docs/mod-overhead.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Both .8 clients share generated folders and select exact variants. All 149,450 generated files matched offline. Tinkers model caching stays opt-in. Verify old saves, reload and actual RAM on both profiles.
 

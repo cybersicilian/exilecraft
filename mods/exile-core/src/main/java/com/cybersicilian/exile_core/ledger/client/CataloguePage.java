@@ -100,6 +100,7 @@ final class CataloguePage extends ThingPage {
         }
     }
 
+    private final CatalogueGroups groups = new CatalogueGroups();
     private final ListScroll now = new ListScroll();
 
     CataloguePage(LedgerScreen book) { super(book); }
@@ -132,7 +133,8 @@ final class CataloguePage extends ThingPage {
         int y = LINES.draw(c.g(), c.font(), c.lx(), c.top() + 20, w, entries, FILTERS, c.hot());
         List<Entry> kept = LINES.kept();
         if (kept.isEmpty()) c.text(tr("none"), c.lx(), y + 4, FADED);
-        grid(c, new Shown(kept), c.lx(), y, w, c.bottom() - y, LINES.scroll());
+        if (LINES.typed().isBlank()) browse(c, kept, y, w);
+        else grid(c, new Shown(kept), c.lx(), y, w, c.bottom() - y, LINES.scroll());
 
         y = section(c, tr("marked"), Jotter.marks(), c.top(), 3, "marked.none");
         y = section(c, tr("looked"), Jotter.looked(), y, 1, null);
@@ -140,6 +142,32 @@ final class CataloguePage extends ThingPage {
         if (make.isEmpty()) return;
         c.header(tr("now"), c.rx(), y);
         grid(c, make, c.rx(), y + 20, w, c.bottom() - y - 20, now);
+    }
+
+    /** A cover is a disclosure, never a recipe or a creative stack. All members keep normal controls. */
+    private void browse(LedgerCtx c, List<Entry> entries, int y, int w) {
+        var rows = groups.step(entries);
+        int cols = Math.max(1, w / CELL), h = c.bottom() - y, lines = Math.max(1, h / CELL);
+        int start = LINES.scroll().from((rows.size() + cols - 1) / cols, lines, c.lx(), y, w, h) * cols;
+        for (int i = start; i < Math.min(rows.size(), start + cols * lines); i++) {
+            int x = c.lx() + (i - start) % cols * CELL, top = y + (i - start) / cols * CELL;
+            Thing t = rows.get(i).thing;
+            if (rows.choices(i) < 2) {
+                thing(c, t, x + 1, top + 1, List.of());
+                continue;
+            }
+            boolean open = rows.expanded(i);
+            t.draw(c.g(), x + 1, top + 1);
+            c.g().pose().pushPose();
+            c.g().pose().translate(0, 0, 210);
+            c.g().fill(x + 10, top + 10, x + 18, top + 18, 0xff3a2a1a);
+            c.g().fill(x + 11, top + 13, x + 17, top + 15, 0xffffedbb);
+            if (!open) c.g().fill(x + 13, top + 11, x + 15, top + 17, 0xffffedbb);
+            c.g().pose().popPose();
+            int row = i;
+            c.hot().add(x, top, CELL, CELL, () -> rows.toggle(row),
+                    List.of(t.name(), tr(open ? "fold" : "unfold", rows.choices(i))));
+        }
     }
 
     /** A headed grid of at most so many rows; returns the y under it. */

@@ -3,24 +3,24 @@
     "category": "storage",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "ubesdelight:ginger_crate": {
     "category": "storage",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "ubesdelight:lemongrass_crate": {
     "category": "storage",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "ubesdelight:ube_crate": {
     "category": "storage",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 1
   }
 }

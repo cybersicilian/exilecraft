@@ -3398,6 +3398,8 @@
   "exile_core.ledger.tab.recipes": "Recipes",
   "exile_core.ledger.tab.plan": "Plan",
   "exile_core.recipes.catalogue": "Catalogue",
+  "exile_core.recipes.unfold": "Show %s known variants",
+  "exile_core.recipes.fold": "Fold %s variants",
   "exile_core.recipes.search": "Search (@mod, #tag)",
   "exile_core.recipes.none": "Nothing you have met matches.",
   "exile_core.recipes.marked": "Marked",
