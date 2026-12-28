@@ -15,7 +15,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 if not Path(__file__).with_name('templates.py').exists():
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools/structures'))
 from templates import read_nbt
-from world_atlas import Exploration, minimum_view, overlays
+from world_atlas import Exploration, minimum_view, overlays, borders
 
 LIMIT = 32 * 1024 * 1024
 # Only fixed descriptions. Never publish raw notes, personal names, coordinates or arbitrary arguments.
@@ -152,6 +152,7 @@ def snapshot(world, online):
         atlas.visit_layers(discoveries.get('visitedLayers',{}))
     geography=atlas.render(world,[ident for ident,_ in sites[:250]],read,read_nbt)
     overlays(geography,saved)
+    borders(geography,saved('exile_legends_atlas_borders'))
     for ident,site in sites[:250]:
         if ident in atlas.levels: site['levels']=atlas.levels[ident]
     events = timeline(saved('exile_legends_chronicle').get('entries', []), known)

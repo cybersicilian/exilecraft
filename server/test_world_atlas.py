@@ -104,7 +104,10 @@ class AtlasTest(unittest.TestCase):
             self.assertEqual(world_page.snapshot(root,[1,8])['atlas'],report['atlas'])
             self.assertEqual(len(json.loads((root/'visits.json').read_bytes())['cells']),2)
             data['exile_wilderness_discoveries.dat']['data']['visited']=[3]
+            data['exile_legends_atlas_borders.dat']=dict(data=dict(tiles=[dict(x=48,z=0,edges=[513,256])]))
+            (root/'data'/'exile_legends_atlas_borders.dat').touch()
             report=world_page.snapshot(root,[1,8])
+            self.assertEqual(report['atlas']['borders'],[[1,[513]]])
             self.assertEqual([t[:2] for t in report['atlas']['tiles']],[[-16,16],[48,0]])
             data['exile_wilderness_discoveries.dat']['data']['visitedLayers']={
                 'minecraft:the_nether':dict(chunks=[5],ceiling=1)}
@@ -209,6 +212,24 @@ class AtlasTest(unittest.TestCase):
         self.assertEqual(atlas.column(packed(-12,-102)),(-12,-102))
         rows=world_page.locations({'village@minecraft:the_nether@42':{'day':2}}, {})
         self.assertEqual(rows[0][1]['kind'],'Village')
+
+    def test_border_visibility_at_chunk_seams(self):
+        tiles=[[-16,0,1,'F'*256],[0,-16,1,'F'*256],[0,0,1,'F'*256]]
+        survey=dict(tiles=[dict(x=0,z=0,edges=[0,768,1,272,1024,-1]),
+                           dict(x=16,z=0,edges=[0])])
+        def draw(visible):
+            report=dict(tiles=visible,limited=False)
+            atlas.borders(report,survey)
+            return report.get('borders',[])
+        self.assertEqual(draw(tiles),[[2,[0,768,1,272]]])
+        self.assertEqual(draw(tiles[1:]),[[1,[768,1,272]]])
+        self.assertEqual(draw(tiles[2:]),[[0,[1,272]]])
+        tiles[2][3]='.'+'F'*255
+        self.assertEqual(draw(tiles),[])
+        tiles[2][3]='F'*256
+        tiles[0][3]='F'*15+'.'+'F'*240
+        self.assertEqual(draw(tiles),[[2,[768,1,272]]])
+        self.assertEqual(draw([[0,0,1,'F'*16384]]),[])
 
     def test_visits_stay_with_world(self):
         with TemporaryDirectory() as folder,patch.dict(os.environ,STATE_DIRECTORY=folder):

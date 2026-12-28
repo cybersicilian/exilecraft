@@ -133,6 +133,12 @@ public final class Discoveries extends SavedData {
         return server.overworld().getDataStorage().computeIfAbsent(FACTORY, FILE);
     }
 
+    /** Server thread. The union only grows. Copy it for the atlas worker only when new cells exist. */
+    public static long[] surfaceVisitsSince(MinecraftServer server, int count) {
+        LongSet cells = of(server).visited.get(SURFACE);
+        return cells == null || cells.size() == count ? null : cells.toLongArray();
+    }
+
     @SuppressWarnings("unchecked")
     public static void onImc(InterModProcessEvent event) {
         event.getIMCStream("exploration_xp"::equals).forEach(m -> {

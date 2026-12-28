@@ -21,8 +21,8 @@ export const symbols={
   Herald:{group:"Invasions",label:"Invasion heralded",icon:"horn"}
 };
 const groups={
-  Realms:["crown","Capitals, seat banners, boundary stones and toll posts"],
-  Regions:["region","Regions and recommended levels"],
+  Realms:["crown","Realm borders, capitals, seat banners, boundary stones and toll posts"],
+  Regions:["region","Region borders and recommended levels"],
   Marked:["star","Locations marked in this browser"],
   Invasions:["swords","Heralded invasions, active assaults and sieges"],
   Villages:["home","Discovered villages"],
@@ -81,7 +81,7 @@ export function atlas(s,directory){
     })).join("");
   return `<section class="world-map" aria-labelledby="map-title" id="atlas">
     <explorer-map>
-      <template>${JSON.stringify(maps)}</template>
+      <template>${JSON.stringify({maps,borders:s.atlas?.borders??[]})}</template>
       <div class="chart">
       <div class="layer-bar">
         <h2 id="map-title"><label>${icon("layers")}<select aria-label="Map layer">${options}</select></label></h2>
@@ -106,6 +106,7 @@ export function atlas(s,directory){
         <div class="north" aria-hidden="true">N<svg viewBox="0 0 44 52"><path fill="#ffcf88" d="M22 2 9 42 22 34Z"/><path fill="#aa793e" d="M22 2 35 42 22 34Z"/><circle cx="22" cy="26" r="19" fill="none" stroke="#f6cb83" stroke-opacity=".55"/></svg></div>
         <div class="tools">${control("zoomIn","Zoom in")}${control("zoomOut","Zoom out")}${control("fit","Show all discoveries")}${control("expand","Expand map")}</div>
         <div class="ruler"><span></span><i></i></div>
+        <div class="line-key"><span hidden>Realm</span><span hidden>Region</span></div>
         <div class="fogkey"><i></i>Unexplored</div>
         <p class="unknown" hidden>${s.atlas?"Explore this layer to reveal its terrain.":"Waiting for the first map report from the server."}</p>
       </div>
@@ -165,6 +166,10 @@ explorer-map{display:grid;grid-template-columns:minmax(0,1fr) minmax(366px,35%);
 .ruler{left:14px;text-align:center}
 .ruler i{display:block;border:1px solid;border-top:none;height:5px;opacity:1;background:none}
 .fogkey{right:14px;display:flex;align-items:center;gap:7px}
+.line-key{position:absolute;left:12px;top:92px;pointer-events:none;display:grid;gap:3px}
+.line-key span{background:#081621dc;color:#fff;padding:3px 6px;border-radius:3px;font-size:11px}
+.line-key span:before{content:"";display:inline-block;width:22px;vertical-align:middle;margin-right:5px;border-top:3px solid #ffca65}
+.line-key span+span:before{border-top:2px dashed #9cf4ff}
 .fogkey i{width:12px;height:12px;border:1px solid #b6d3db;background:repeating-linear-gradient(135deg,#496778 0 2px,#163342 2px 4px);opacity:.9}
 .map-pin{position:absolute;display:flex;align-items:center;pointer-events:auto;gap:6px;color:#fff;transform:translate(-16px,-33px);padding:0;z-index:1}
 .map-pin svg{width:32px;height:32px;padding:5px;color:#142535;background:#ffce85;border:2px solid #ffeaac;border-radius:50%;box-shadow:0 2px 9px #000a}
@@ -222,11 +227,45 @@ function decode([x,z,step,ink]){
   ctx.putImageData(pixels,0,0);
   return {x,z,span:n*step,image,box:[x+l*step,z+t*step,x+r*step,z+b*step]};
 }
+// Chain adjacent unit edges so dashes follow the boundary through turns and chunk seams.
+function linework(tiles,borders,realm){
+  const graph=new Map();
+  function link(a,b){
+    if(!graph.has(a))graph.set(a,new Set());
+    graph.get(a).add(b);
+  }
+  for(const [index,codes] of borders){
+    const [x,z]=tiles[index];
+    for(const code of codes){
+      if(realm!==Boolean(code&512))continue;
+      const u=x+(code&15),v=z+((code>>4)&15);
+      const a=u+','+v,b=(code&256)?(u+1)+','+v:u+','+(v+1);
+      link(a,b);link(b,a);
+    }
+  }
+  if(!graph.size)return null;
+  const path=new Path2D();
+  function follow(start){
+    let current=start;
+    path.moveTo(...start.split(',').map(Number));
+    while(graph.get(current).size){
+      const next=graph.get(current).values().next().value;
+      graph.get(current).delete(next);graph.get(next).delete(current);
+      path.lineTo(...next.split(',').map(Number));current=next;
+    }
+  }
+  for(const [point,links] of graph)if(links.size===1)follow(point);
+  for(const [point,links] of graph)while(links.size)follow(point);
+  return path;
+}
 class ExplorerMap extends HTMLElement{
   connectedCallback(){
     if(!this.querySelector('canvas')) return;
     const q=s=>this.querySelector(s), view=q('.viewport'),canvas=q('canvas'),ctx=canvas.getContext('2d');
-    const maps=JSON.parse(q('template').content.textContent);
+    const {maps,borders}=JSON.parse(q('template').content.textContent);
+    const surface='minecraft:overworld';
+    const political=linework(maps[surface],borders,true),internal=linework(maps[surface],borders,false);
+    const keyRealm=q('.line-key span'),keyRegion=q('.line-key span+span');
     const picker=q('.layer-bar select'),up=q('[data-cmd=up]'),down=q('[data-cmd=down]');
     const options=new Map(Array.from(picker.options,o=>[o.value,o]));
     const stack=Array.from(options.values()).filter(o=>!o.closest('optgroup'));
@@ -281,12 +320,15 @@ class ExplorerMap extends HTMLElement{
       updateFilters();
     }
     function updateFilters(){
+      keyRealm.hidden=state.layer!==surface||!political||state.off.includes('Realms');
+      keyRegion.hidden=state.layer!==surface||!(internal||(political&&keyRealm.hidden))||state.off.includes('Regions');
       const here=destinations.filter(p=>p.layer===state.layer);
       for(const button of filters){
         const group=button.dataset.filter;
         const count=here.filter(p=>p.group===group).length;
         button.setAttribute('aria-pressed',String(!state.off.includes(group)));
-        button.classList.toggle('empty',!count);
+        const bordersOn=(group==='Realms'&&!keyRealm.hidden)||(group==='Regions'&&!keyRegion.hidden);
+        button.classList.toggle('empty',!count&&!bordersOn);
         button.querySelector('small').textContent=count||'';
       }
       places=here.filter(p=>!state.off.includes(p.group));
@@ -368,6 +410,19 @@ class ExplorerMap extends HTMLElement{
         const [x,y]=project(tile.x,tile.z),size=tile.span*state.scale;
         if(x>W||y>H||x+size<0||y+size<0) continue;
         ctx.drawImage(tile.image,x,y,size,size);
+      }
+      if(!keyRegion.hidden||!keyRealm.hidden){
+        ctx.save();ctx.translate(ox,oz);ctx.scale(state.scale,state.scale);ctx.lineJoin='round';
+        function stroke(path,realm){
+          if(!path)return;
+          const unit=1/state.scale;
+          ctx.setLineDash(realm?[]:[6*unit,4*unit]);
+          ctx.lineWidth=(realm?5:3.5)*unit;ctx.strokeStyle='#13202b';ctx.stroke(path);
+          ctx.lineWidth=(realm?3:1.8)*unit;ctx.strokeStyle=realm?'#ffca65':'#9cf4ff';ctx.stroke(path);
+        }
+        if(!keyRegion.hidden)stroke(internal,false);
+        if(!keyRealm.hidden||!keyRegion.hidden)stroke(political,!keyRealm.hidden);
+        ctx.restore();
       }
       const busy=[],onscreen=[];
       ctx.font='600 13px system-ui';

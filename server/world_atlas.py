@@ -358,3 +358,36 @@ def overlays(report,saved):
         mark=[kind,x,z]
         if arms is not None: mark.append(arms)
         maps[dim].setdefault('marks',[]).append(mark)
+
+
+def borders(report, survey):
+    """Publish each west/north edge once and only across two visible Overworld columns.
+    Bits 0..7 are the row-major offset, bit 8 means north, bit 9 adds a realm border.
+    The browser gets tile indices and strokes, never land, seed or house identifiers.
+    """
+    visible={(x,z):(i,ink) for i,(x,z,step,ink) in enumerate(report['tiles'])
+             if step==1 and len(ink)==256}
+    lines=[]
+    remaining=32768
+    for tile in survey.get('tiles',[]):
+        x,z=tile.get('x'),tile.get('z')
+        if (x,z) not in visible: continue
+        index,ink=visible[x,z]
+        codes=[]
+        for code in tile.get('edges',[]):
+            if type(code) is not int or not 0<=code<1024: continue
+            i=code&255
+            if ink[i]=='.': continue
+            u,v=i%16,i//16
+            if code&256: v-=1
+            else: u-=1
+            other=visible.get((x+16*(u//16),z+16*(v//16)))
+            if not other or other[1][v%16*16+u%16]=='.': continue
+            if not remaining:
+                report['limited']=True
+                break
+            codes.append(code)
+            remaining-=1
+        if codes: lines.append([index,codes])
+        if report['limited'] and not remaining: break
+    if lines: report['borders']=lines

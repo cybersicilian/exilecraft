@@ -83,6 +83,16 @@ def check(path):
         assert send(layered|dict(marks=[['Seat',-16,0,52],['Invasion',-8,8]]))==204
         html=anon.get(site+'/world').text
         assert 'Seat banner' in html and 'data-filter="Marked"' in html and 'data-filter="Invasions"' in html
+        both=atlas|dict(tiles=[[-16,0,1,'F'*256],[0,0,1,'F'*256]])
+        for invalid in [[[0,[0]]],[[1,[256]]],[[1,[1024]]],[[1,[1,513]]],[[2,[0]]],
+                        [[1,[1]],[1,[2]]],[[0,[1],'name']],[[1,[-1]]],[[1,['secret']]]]:
+            assert send(both|dict(borders=invalid))==400
+        assert send(atlas|dict(borders=[[0,[1]]]))==400
+        assert send(layered|dict(layers={dim:layer|dict(borders=[])}))==400
+        lines=[[1,[512,1,272]]]
+        assert send(both|dict(borders=lines))==204
+        assert anon.get(snapshot).json()['atlas']['borders']==lines
+        assert 'class="line-key"' in anon.get(site+'/world').text
         print('PASS world rendering, fallback, calendar boundaries, host and write isolation, private-field rejection')
 
 

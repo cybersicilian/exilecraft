@@ -12,6 +12,30 @@ const row=(obj,fields)=>obj && Object.keys(obj).length===fields.length && fields
 const list=(a,n,test)=>Array.isArray(a) && a.length<=n && a.every(test);
 const date=n=>integer(n,-10000000,10000000);
 
+// A boundary is part of a visible tile. Never accept shapes in fog or on unrelated dimensions.
+function validBorders(map,visible){
+  const seen=new Set();
+  let budget=32768;
+  return list(map.borders,4096,b=>{
+    if(!Array.isArray(b)||b.length!==2) return false;
+    const [index,codes]=b;
+    if(!integer(index,0,map.tiles.length-1)||seen.has(index)) return false;
+    seen.add(index);
+    const [x,z,,ink]=map.tiles[index];
+    if(ink.length!==256) return false;
+    const used=new Set();
+    return list(codes,512,code=>{
+      if(--budget<0||!integer(code,0,1023)||used.has(code&511)) return false;
+      used.add(code&511);
+      const i=code&255;
+      if(ink[i]===".") return false;
+      const u=i%16-(code&256?0:1),v=(i>>4)-(code&256?1:0);
+      const other=visible.get((u<0?x-16:x)+","+(v<0?z-16:z));
+      return !!other && other[(v&15)*16+(u&15)]!==".";
+    });
+  });
+}
+
 function validAtlas(a,sites) {
   const coord=n=>integer(n,-30002048,30002048);
   const ids=new Set();
@@ -22,6 +46,7 @@ function validAtlas(a,sites) {
     const fields=["pins","tiles"];
     if(id===surface) {
       fields.push("limited");
+      if(Object.hasOwn(map,"borders")) fields.push("borders");
       if(Object.hasOwn(map,"layers")) fields.push("layers");
     }
     if(Object.hasOwn(map,"marks")) fields.push("marks");
@@ -40,6 +65,7 @@ function validAtlas(a,sites) {
       else visible.set(x+","+z,ink);
       return /^[.E-h]+$/.test(ink) && /[E-h]/.test(ink);
     })) return false;
+    if(Object.hasOwn(map,"borders")&&!validBorders(map,visible)) return false;
     return !Object.hasOwn(map,"marks")||list(map.marks,256,m=>{
       if(++count>256||!Array.isArray(m)) return false;
       const [kind,x,z,arms]=m;

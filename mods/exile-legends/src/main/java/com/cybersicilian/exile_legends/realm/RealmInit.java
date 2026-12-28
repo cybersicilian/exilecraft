@@ -40,6 +40,9 @@ public final class RealmInit {
         RealmOrders.init();   // map-table folio & letter-reply realm orders (#2310)
         Archive.init(modBus);     // the Archive room's lectern: the Chronicle as bound volumes (#1428)
         RealmMap.init(modBus);
+        if (net.neoforged.fml.ModList.get().isLoaded("exile_wilderness")) {
+            NeoForge.EVENT_BUS.addListener(AtlasBorders::tick);
+        }
         NeoForge.EVENT_BUS.addListener(RealmMarks::onTick);      // boundary stones on the roads, banners in seat halls (#1420)
         NeoForge.EVENT_BUS.addListener(RealmMarks::onStopped);
         modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> e.register(RealmMarksGameTest.class));    // the realms' borders and seats on the atlas (#1420)
