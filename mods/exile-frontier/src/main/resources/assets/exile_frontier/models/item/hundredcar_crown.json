@@ -1,7 +1,6 @@
 {
-  "_doc": "Stand-in sprite until the crown's own is drawn (#3078).",
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "exile_frontier:item/crystal_crown"
+    "layer0": "exile_frontier:item/hundredcar_crown"
   }
 }

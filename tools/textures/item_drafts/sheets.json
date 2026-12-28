@@ -7,7 +7,7 @@
     {"exile_core:item/axe_head_mould": ["fired_clay"], "exile_core:item/unfired_axe_head_mould": ["raw_clay"]},
     {"exile_core:item/blade_mould": ["fired_clay"], "exile_core:item/unfired_blade_mould": ["raw_clay"]},
     {"exile_core:item/pick_head_mould": ["fired_clay"], "exile_core:item/unfired_pick_head_mould": ["raw_clay"]},
-    {"exile_core:item/ingot_mould": ["fired_clay"], "exile_core:item/unfired_ingot_mould": ["raw_clay"]},
+    {},
     {"exile_core:item/unfired_bowl": ["raw_clay"]},
     {"exile_core:item/unfired_bricks": ["raw_clay"]},
     {"exile_core:item/unfired_clay_cauldron": ["raw_clay"]},
@@ -54,7 +54,7 @@
     {},
     {"exile_core:item/rock_salt": ["halite"]},
     {},
-    {"exile_core:item/sea_salt": ["salt"]},
+    {},
     {"exile_core:item/space_ration": ["silver", "sapphire"]},
     {"exile_core:item/spice_mix": ["linen", "spice"]},
     {},
@@ -117,11 +117,11 @@
     {},
     {"exile_frontier:item/bell_shard": ["bellbronze", "verdigris"]},
     {"exile_frontier:item/bellbronze_ingot": ["bellbronze"]},
-    {"exile_frontier:item/cast_key": ["iron", "brass"]},
-    {"exile_frontier:item/cinderite_ingot": ["cinderite"]}
+    {},
+    {}
   ]},
   "misc_03": {"grid": [5, 4], "cells": [
-    {"exile_frontier:item/cracked_tuning_fork": ["bellbronze"]},
+    {},
     {"exile_frontier:item/orrery_gimbal": ["brass", "iron"]},
     {"exile_frontier:item/regents_ember": ["blackened_iron", "ember"]},
     {"exile_frontier:item/storm_lens": ["brass", "glass", "steel"]},
@@ -532,7 +532,7 @@
     {"tide:item/diamond_fishing_rod": ["platinum", "bone", "electrum"]},
     {"tide:item/diamond_fishing_rod_cast": ["platinum", "electrum"]},
     {},
-    {"tide:item/dragon_fish": ["enderite", "silicon", "fluxite", "nightlace"]},
+    {},
     {"tide:item/dragon_fish_bucket": ["silver", "ultramarine", "ash"]},
     {"tide:item/dragon_fish_spawn_egg": ["energite", "nightlace", "fluxite"]},
     {},
@@ -651,7 +651,7 @@
     {"tide:item/manta_ray": ["steel", "duratium", "steam"]},
     {"tide:item/manta_ray_bucket": ["silver", "ultramarine", "ash", "duratium"]},
     {"tide:item/manta_ray_spawn_egg": ["duratium", "adamant"]},
-    {"tide:item/mantyvern": ["biomass", "flickerroot"]}
+    {}
   ]},
   "tide_12": {"grid": [5, 4], "cells": [
     {"tide:item/mantyvern_bucket": ["ash", "ultramarine", "biomass", "steam"]},
@@ -744,7 +744,7 @@
   "tide_16": {"grid": [5, 4], "cells": [
     {"tide:item/smallmouth_bass_bucket": ["ash", "ultramarine", "topaz", "steam"]},
     {"tide:item/smallmouth_bass_spawn_egg": ["topaz", "manasteel", "steel"]},
-    {"tide:item/snatcher_squid": ["rainleaf_leaf", "glass"]},
+    {},
     {"tide:item/snatcher_squid_bucket": ["silver", "ultramarine", "ash"]},
     {"tide:item/snatcher_squid_spawn_egg": ["plutonium", "elementium", "rainleaf_leaf"]},
     {"tide:item/snook": ["topaz", "glass", "steam"]},
@@ -878,7 +878,7 @@
     {"tide:item/bull_shark_spawn_egg": [["28191d", "28191d", "4c373a", "614348", "614348", "fbf3ec"], ["3e76a3", "3e76a3", "4b98c4", "4b98c4", "63c9ff", "63c9ff"], ["2f457a", "2f457a", "2f457a", "2f457a", "355a8b", "355a8b"]]},
     {"tide:item/cave_crawler": [["171717", "263238", "263238", "354e58", "405e6b", "4c6a76"]]},
     {"tide:item/cave_crawler_spawn_egg": [["1c262b", "1c262b", "263238", "2c3e45", "354e58", "4c6a76"], ["3e76a3", "3e76a3", "4b98c4", "4b98c4", "63c9ff", "63c9ff"], ["2f457a", "2f457a", "2f457a", "2f457a", "355a8b", "355a8b"]]},
-    {"tide:item/chasm_eel": [["090a14", "090a14", "10141f", "10141f", "151d28", "ffffff"]]},
+    {},
     {"tide:item/climate_gauge": [["202e37", "5d8fc2", "5d8fc2", "b3cfec", "b3cfec", "d4e5f7"], ["a53030", "a53030", "a53030", "a53030", "cf573c", "cf573c"], ["752438", "752438", "752438", "752438", "752438", "752438"]]},
     {"tide:item/coelacanth": [["090a14", "21292b", "2a3537", "2a3537", "3d4e51", "819796"], ["57948f", "57948f", "57948f", "57948f", "6bb5b5", "6bb5b5"]]},
     {"tide:item/coelacanth_spawn_egg": [["090a14", "181e20", "21292b", "2a3537", "3d4e51", "6bb5b5"], ["3e76a3", "3e76a3", "4b98c4", "4b98c4", "63c9ff", "63c9ff"], ["2f457a", "2f457a", "2f457a", "2f457a", "355a8b", "355a8b"]]},
@@ -905,7 +905,7 @@
     {"tide:item/frostbite_flounder": ["diamond"]},
     {"tide:item/gilded_minnow": ["sunwort", "topaz", "plastic"]},
     {"tide:item/golden_line": [["e9b115", "e9b115", "e9b115", "e9b115", "fdf55f", "fdf55f"], ["ffffff", "ffffff", "ffffff", "ffffff", "ffffff", "ffffff"], ["b26411", "b26411", "b26411", "b26411", "b26411", "b26411"]]},
-    {"tide:item/great_white_shark": [["000000", "11192d", "202a3f", "364159", "364159", "d7d7d7"], ["551a20", "551a20", "551a20", "551a20", "79373d", "8f4e54"]]},
+    {},
     {"tide:item/honeycomb_fishing_rod": [["ba5f1b", "d56b2b", "e57b24", "e57b24", "ea8e16", "ff9116"], ["fabf29", "fabf29", "fabf29", "fade29", "fade29", "fade29"]]}
   ]},
   "again_05": {"grid": [5, 4], "cells": [
@@ -925,18 +925,18 @@
     {"tide:item/mirage_catfish_spawn_egg": [["999999", "b0b0b0", "e1dfc7", "f3f1d2", "fff2cc", "fffdd8"], ["3e76a3", "3e76a3", "4b98c4", "4b98c4", "63c9ff", "63c9ff"], ["2f457a", "2f457a", "2f457a", "2f457a", "355a8b", "355a8b"]]},
     {},
     {},
-    {"tide:item/obsidian_fragment": ["ergot"]},
-    {"tide:item/obsidian_pike": ["frostspine", "ergot"]},
+    {},
+    {},
     {"tide:item/obsidian_pike_spawn_egg": ["cinderbloom", "ergot", "sunwort"]},
     {"tide:item/pale_clubfish": ["lye", "nickel", "pyrite"]}
   ]},
   "again_06": {"grid": [5, 4], "cells": [
-    {"tide:item/pentapus": ["ergot"]},
+    {},
     {"tide:item/permafrost_hook": [["ffffff", "ffffff", "ffffff", "ffffff", "ffffff", "ffffff"], ["5c8eec", "5c8eec", "5c8eec", "74abfe", "74abfe", "74abfe"], ["8eb8fe", "8eb8fe", "b5d0ff", "b5d0ff", "b5d0ff", "b5d0ff"]]},
     {"tide:item/pluto_snail": ["cinderite", "manasteel", "parchment", "cinderbloom"]},
     {"tide:item/shadow_snapper": ["adamant", "frostspine", "froststeel"]},
     {"tide:item/shooting_starfish_spawn_egg": [["2f457a", "355a8b", "ffffff", "ffffff", "ffffff", "ffffff"], ["f2c800", "f2c800", "f2c800", "ffea0d", "feff14", "feff14"], ["cd7607", "cd7607", "cd7607", "e7aa00", "e7aa00", "e7aa00"]]},
-    {"tide:item/sleepy_carp": [["000000", "161008", "231b10", "302a22", "423d38", "918f84"]]},
+    {},
     {"tide:item/sleepy_carp_spawn_egg": [["161008", "161008", "302a22", "302a22", "39342d", "918f84"], ["7a367b", "7a367b", "7a367b", "a23e8c", "c65197", "c65197"], ["402751", "402751", "402751", "5a316f", "5a316f", "5a316f"]]},
     {"tide:item/slimy_salmon": [["34532f", "477a42", "57914f", "57914f", "76be6d", "c9fece"], ["ffffff", "ffffff", "ffffff", "ffffff", "ffffff", "ffffff"]]},
     {"tide:item/slimy_salmon_spawn_egg": ["uranium", "manasteel", "terrasteel"]},
@@ -967,17 +967,6 @@
     {},
     {},
     {}
-  ]},
-  "essence": {"grid": [5, 2], "cells": [
-    {},
-    {},
-    {},
-    {},
-    {},
-    {},
-    {},
-    {},
-    {"mysticalagriculture:item/seeds/aluminum_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "85898a", "c2c9cc", "cdd5d8"]]}, "mysticalagriculture:item/seeds/amethyst_bronze_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "754d73", "dbacd2", "e6bfdd"]]}, "mysticalagriculture:item/seeds/amethyst_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "6f4fab", "c9a5ea", "f1c5d1"]]}, "mysticalagriculture:item/seeds/apatite_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "215c8c", "4ed4d5", "abebeb"]]}, "mysticalagriculture:item/seeds/aquamarine_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "1c4477", "2a96b1", "2fc0c7"]]}, "mysticalagriculture:item/seeds/basalt_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "2c2c2c", "3c3c3c", "3e3e3e"]]}, "mysticalagriculture:item/seeds/blazing_crystal_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "a96e28", "cfaf30", "cfc030"]]}, "mysticalagriculture:item/seeds/brass_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "995a3d", "e4cc8b", "ebdea8"]]}, "mysticalagriculture:item/seeds/bronze_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "863020", "d7aa56", "dbb663"]]}, "mysticalagriculture:item/seeds/certus_quartz_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "453d31", "c7cdea", "c7cdea"]]}, "mysticalagriculture:item/seeds/coal_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "252226", "333333", "373839"]]}, "mysticalagriculture:item/seeds/cobalt_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "152e58", "478bd4", "6ca6dc"]]}, "mysticalagriculture:item/seeds/compressed_iron_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "383838", "7c7c7c", "888888"]]}, "mysticalagriculture:item/seeds/conductive_alloy_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "8c8566", "8c8566", "796262", "e6c0bc", "eeccc8"]]}, "mysticalagriculture:item/seeds/constantan_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "83471f", "daaf5f", "debb74"]]}, "mysticalagriculture:item/seeds/copper_alloy_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "6b5127", "cea146", "d6ae5d"]]}, "mysticalagriculture:item/seeds/copper_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "9c4e31", "da8263", "e5a08e"]]}, "mysticalagriculture:item/seeds/cyanite_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "2b6492", "a2c9e9", "b6d7ee"]]}, "mysticalagriculture:item/seeds/dark_steel_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "2d2d2d", "787878", "848484"]]}, "mysticalagriculture:item/seeds/deepslate_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "454549", "646464", "727272"]]}, "mysticalagriculture:item/seeds/diamond_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "8c8566", "8c8566", "27a8a4", "9de8d8", "c5f1e8"]]}, "mysticalagriculture:item/seeds/dirt_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "79553a", "977152", "b9855c"]]}, "mysticalagriculture:item/seeds/draconium_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "34124d", "a169d6", "ba8ee5"]]}, "mysticalagriculture:item/seeds/electrum_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "8c8566", "8c8566", "a19144", "e7e297", "eae9a4"]]}, "mysticalagriculture:item/seeds/elementium_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "972463", "e386b9", "eaa3ca"]]}, "mysticalagriculture:item/seeds/emerald_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "1c7932", "6adc95", "9fe8bc"]]}, "mysticalagriculture:item/seeds/end_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "d5da94", "e9efbb", "ebf0be"]]}, "mysticalagriculture:item/seeds/end_steel_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "6f6935", "dbd282", "e5dd91"]]}, "mysticalagriculture:item/seeds/enderium_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "0e253a", "2ba4ac", "2ca8af"]]}, "mysticalagriculture:item/seeds/energetic_alloy_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "8c8566", "8c8566", "935e23", "debe73", "e2c582"]]}, "mysticalagriculture:item/seeds/energized_steel_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "76644a", "ceb089", "d0b28c"]]}, "mysticalagriculture:item/seeds/fluix_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "454545", "614eab", "7b57b6"]]}, "mysticalagriculture:item/seeds/fluorite_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "d3dbe4", "c5f1db", "c5f1f1"]]}, "mysticalagriculture:item/seeds/flux_infused_gem_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "982440", "e5909b", "f1c5cb"]]}, "mysticalagriculture:item/seeds/flux_infused_ingot_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "ad5d28", "eadfa6", "eee6b9"]]}, "mysticalagriculture:item/seeds/glowstone_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "9c5f33", "e0b77d", "e8cb9f"]]}, "mysticalagriculture:item/seeds/gold_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "c7972f", "e0db7c", "f1efc5"]]}, "mysticalagriculture:item/seeds/grains_of_infinity_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "8c8566", "8c8566", "262626", "424242", "515151"]]}, "mysticalagriculture:item/seeds/graphite_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "303032", "919193", "a0a0a2"]]}, "mysticalagriculture:item/seeds/hepatizon_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "2c0e3a", "563f61", "5f486a"]]}, "mysticalagriculture:item/seeds/honey_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "d08336", "d5b44e", "d5c34e"]]}, "mysticalagriculture:item/seeds/hop_graphite_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "8c8566", "8c8566", "242424", "353535", "3f3f3f"]]}, "mysticalagriculture:item/seeds/ice_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "a2bae9", "a7c0ea", "b9ccee"]]}, "mysticalagriculture:item/seeds/inferium_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "8c8566", "8c8566", "625842", "ada183", "c8bc96"]]}, "mysticalagriculture:item/seeds/invar_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "5c7c7b", "bac3ba", "c5ccc3"]]}, "mysticalagriculture:item/seeds/iridium_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "8ba2b8", "c5e8f1", "c7f0f0"]]}, "mysticalagriculture:item/seeds/iron_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "7d7d7d", "d2d2d2", "dbdbdb"]]}, "mysticalagriculture:item/seeds/ironwood_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "504238", "7f7552", "877b53"]]}, "mysticalagriculture:item/seeds/knightmetal_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "5d7667", "bdcdaa", "c4d6ae"]]}, "mysticalagriculture:item/seeds/lapis_lazuli_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "204788", "4770d2", "6a8bdc"]]}, "mysticalagriculture:item/seeds/lead_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "232457", "515773", "575e79"]]}, "mysticalagriculture:item/seeds/limestone_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]]}, "mysticalagriculture:item/seeds/lumium_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "d5a44a", "e6efbc", "e7f1c5"]]}, "mysticalagriculture:item/seeds/manasteel_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "1f4a84", "82aae2", "96b8e6"]]}, "mysticalagriculture:item/seeds/manyullyn_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "481d6d", "a77cdb", "c3a3e9"]]}, "mysticalagriculture:item/seeds/marble_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "c9cecf", "d8dddf", "d8dedf"]]}, "mysticalagriculture:item/seeds/menril_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "8c8566", "8c8566", "163d44", "3eadc5", "6fcadd"]]}, "mysticalagriculture:item/seeds/nature_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "4e652a", "687932", "6f8c2e"]]}, "mysticalagriculture:item/seeds/nether_quartz_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "b3a091", "e3dcd1", "e3ddd3"]]}, "mysticalagriculture:item/seeds/nether_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "582121", "723232", "793838"]]}, "mysticalagriculture:item/seeds/netherite_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "362d2d", "514d51", "6a676a"]]}, "mysticalagriculture:item/seeds/nickel_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "8c8566", "8c8566", "866444", "bba878", "c7b784"]]}, "mysticalagriculture:item/seeds/niotic_crystal_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "1b5473", "6ad9dc", "71dede"]]}, "mysticalagriculture:item/seeds/obsidian_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "8c8566", "8c8566", "1f0f38", "2b2046", "34244c"]]}, "mysticalagriculture:item/seeds/osmium_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "697f7e", "b8c4d7", "c2cedc"]]}, "mysticalagriculture:item/seeds/peridot_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "637e1d", "d3da60", "e2e283"]]}, "mysticalagriculture:item/seeds/pig_iron_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "7e484c", "e39a99", "ebada9"]]}, "mysticalagriculture:item/seeds/platinum_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "4ea6d6", "aadeeb", "b4dfed"]]}, "mysticalagriculture:item/seeds/prismarine_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "539883", "99c8b5", "a4d1c2"]]}, "mysticalagriculture:item/seeds/pulsating_alloy_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "3f5f47", "89dc9b", "a1e9b2"]]}, "mysticalagriculture:item/seeds/quartz_enriched_iron_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "52504d", "c9c6c0", "dddbd5"]]}, "mysticalagriculture:item/seeds/queens_slime_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "0e3a36", "4f9c77", "5daa85"]]}, "mysticalagriculture:item/seeds/redstone_alloy_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "8c8566", "8c8566", "502929", "e28585", "e89c9c"]]}, "mysticalagriculture:item/seeds/redstone_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "3a110e", "8b2920", "b82e2b"]]}, "mysticalagriculture:item/seeds/refined_glowstone_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "8c8566", "8c8566", "ae903a", "e7da99", "ece0b0"]]}, "mysticalagriculture:item/seeds/refined_obsidian_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "2f2341", "776294", "826ba0"]]}, "mysticalagriculture:item/seeds/rock_crystal_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "bfbfbf", "dbdbdb", "dbdbdb"]]}, "mysticalagriculture:item/seeds/rose_gold_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "bf8070", "eec6b6", "f1d0c1"]]}, "mysticalagriculture:item/seeds/rubber_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "242424", "333333", "383838"]]}, "mysticalagriculture:item/seeds/ruby_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "8c8566", "8c8566", "66182e", "e0837c", "eeb8b5"]]}, "mysticalagriculture:item/seeds/saltpeter_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "836e73", "bab1b1", "c8c0c0"]]}, "mysticalagriculture:item/seeds/sapphire_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "1f4782", "95c5e6", "c5e2f1"]]}, "mysticalagriculture:item/seeds/sculk_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "1a242e", "154351", "15525b"]]}, "mysticalagriculture:item/seeds/signalum_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "9c2e25", "d37143", "d37344"]]}, "mysticalagriculture:item/seeds/silicon_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "424242", "6c6e71", "8d8e91"]]}, "mysticalagriculture:item/seeds/silver_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "3c4859", "a6b4bd", "beccd2"]]}, "mysticalagriculture:item/seeds/sky_stone_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "242424", "3d3d3d", "3d3d3d"]]}, "mysticalagriculture:item/seeds/slimesteel_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "61847f", "c3eef1", "c5f1f1"]]}, "mysticalagriculture:item/seeds/soularium_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "8c8566", "8c8566", "2e2119", "7a6751", "83725c"]]}, "mysticalagriculture:item/seeds/spirited_crystal_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "246417", "b2df77", "c1e692"]]}, "mysticalagriculture:item/seeds/starmetal_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "8c8566", "8c8566", "0f0e3a", "1e3a7f", "20408a"]]}, "mysticalagriculture:item/seeds/steel_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "616161", "b8b8b8", "cacaca"]]}, "mysticalagriculture:item/seeds/steeleaf_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "8c8566", "8c8566", "123617", "518639", "b3d785"]]}, "mysticalagriculture:item/seeds/stone_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "7b7b7b", "858585", "8f8f8f"]]}, "mysticalagriculture:item/seeds/sulfur_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "c9ab4b", "e0e283", "e4e89d"]]}, "mysticalagriculture:item/seeds/terrasteel_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "346818", "5ec72f", "6dd23f"]]}, "mysticalagriculture:item/seeds/tin_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "476f81", "99bab9", "a1c6c2"]]}, "mysticalagriculture:item/seeds/uraninite_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "114915", "2ab136", "30cf41"]]}, "mysticalagriculture:item/seeds/uranium_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "3f4839", "708266", "7f9374"]]}, "mysticalagriculture:item/seeds/vibrant_alloy_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "4b6017", "d4e07c", "d8e590"]]}, "mysticalagriculture:item/seeds/wood_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "695130", "82663c", "937344"]]}, "mysticalagriculture:item/seeds/yellorium_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "726a50", "8c8566", "534f13", "d6c962", "dfd378"]]}, "mysticalagriculture:item/seeds/zinc_seeds": {"snap": [["2f2b22", "726a50", "8c8566", "c6c4a0", "dad7b8", "dcd9ba"]], "paint": [["2f2b22", "8c8566", "8c8566", "537166", "afe2b2", "c0f0c7"]]}}
   ]},
   "mystical_01": {"grid": [5, 3], "cells": [
     {"mysticalagriculture:item/blank_agglomeratio": ["ash", "steam"]},
@@ -1169,7 +1158,7 @@
     {"exile_frontier:item/mossback_plating": ["brass", "foliage", "andesite"]},
     {"exile_frontier:item/sounding_weight": ["copper", "rope"]},
     {"exile_frontier:item/regents_nucleus": ["sky_slime", "ultramarine", "resonance"]},
-    {"exile_frontier:item/crystal_crown": ["sky_slime", "glass"]},
+    {},
     {"exile_frontier:item/uncapping_knife": ["brass", "wood", "gold"]},
     {"exile_frontier:item/royal_comb": ["beeswax", "honey", "resonance"]},
     {"exile_frontier:item/amberwax": ["honey", "beeswax"]},
@@ -1179,7 +1168,7 @@
   ]},
   "matriarch_drops": {"grid": [3, 1], "cells": [
     {"exile_frontier:item/splinter_core": ["shardglass", "violet_chitin", "resonance"]},
-    {"exile_frontier:item/shardglass": ["shardglass"]},
+    {},
     {"exile_frontier:item/splinter_fang": ["violet_chitin", "shardglass"]}
   ]},
   "standins_03": {"grid": [4, 3], "cells": [
@@ -1204,7 +1193,7 @@
   "holders_01": {"grid": [3, 2], "cells": [
     {"exile_genomics:item/bee_box": ["wood", "iron", "brass"]},
     {"exile_core:item/creel": ["sandstone", "leather", "brass"]},
-    {"exile_core:item/brew_bandolier": ["leather", "brass"]},
+    {},
     {"exile_core:item/critter_jar": ["glass", "wood", "rope"]},
     {"exile_core:item/specimen_tray": ["wood", "foliage", "brass"]},
     {"exile_core:item/letter_bundle": ["linen", "rope", "blood"]}
@@ -1589,7 +1578,7 @@
     {"exile_frontier:item/work_order": ["enamel", "caterpillar_yellow"]},
     {"exile_frontier:item/raw_prismium": ["glimmer", "beeswax", "sky_slime", "enderite"]},
     {"exile_frontier:item/prismium_ingot": ["glimmer", "agar", "hoard_light", "rose_gold"]},
-    {"exile_frontier:item/starlit_lens": ["mana_crystal", "topaz"]},
+    {},
     {"exile_wilderness:item/pine_resin": ["safety_orange", "amber_lamp"]},
     {"exile_wilderness:item/pitch": ["halite", "rusted_iron", "force_kiln", "enamel"]},
     {"exile_wilderness:item/oak_gall": ["copper"]},
@@ -2170,8 +2159,8 @@
     {"exile_core:item/arc_pack": ["iron", "amber_lamp"]},
     {"exile_core:item/hemp_grapnel": ["iron", "linen"]},
     {"exile_core:item/silk_line": ["silver", "bone_white"]},
-    {"exile_core:item/barbed_grapnel": ["steel", "soot_rag"]},
-    {"exile_core:item/sinew_sling": ["steel", "leather", "earth_slime"]},
+    {},
+    {},
     {"exile_core:item/reel_winch": ["brass", "steel", "wood"]},
     {"exile_core:item/void_anchor": ["gunmetal", "void_violet", "linen"]}
   ]},
@@ -2186,7 +2175,7 @@
     {"exile_core:item/menders_cap": ["ash", "court_crimson", "bone_white"]},
     {"exile_core:item/listeners_earring": ["gold", "amethyst"]},
     {"exile_core:item/coil_spring_greaves": ["steel", "leather"]},
-    {"exile_core:item/spinneret_belt": ["leather", "ruby_lens"]},
+    {},
     {"exile_core:item/blast_boots": ["leather", "steel"]},
     {"exile_core:item/aegis_phylactery": ["cobalt", "amethyst"]},
     {"exile_core:item/bloodletters_cuff": ["steel", "ruby_lens"]},
@@ -2236,5 +2225,43 @@
     {"exile_wilderness:item/gypsum": ["quartz", "bone_white"]},
     {"exile_wilderness:item/warren_chitin": ["copper", "honey"]},
     {}
+  ]},
+  "repairs": {"grid": [6, 6], "cells": [
+    {},
+    {"exile_frontier:item/hangar_key": [["482b21", "77502c", "b57a39", "dba448", "f3ce6d", "fff2bd"]]},
+    {"exile_frontier:item/jess_shackle": ["silver"]},
+    {"exile_frontier:item/slew_ring": ["steel", "gold"]},
+    {"exile_frontier:item/yoke_pin": ["silver", "brass"]},
+    {},
+    {},
+    {"exile_frontier:item/cinderite_ingot": [["481f2c", "7b2630", "a73436", "d65c42", "ec9476", "ffc6a0"], ["4d1c2e", "943137", "c6492a", "ed7232", "ffb458", "fff5c3"]]},
+    {"exile_frontier:item/wakesteel_ingot": ["diamond"]},
+    {"exile_frontier:item/crystal_crown": ["silver", "diamond"]},
+    {"exile_frontier:item/hundredcar_crown": [["482b21", "77502c", "b57a39", "dba448", "f3ce6d", "fff2bd"], "garnet"]},
+    {},
+    {},
+    {},
+    {"exile_frontier:item/shardglass": [["382252", "553987", "815aba", "b88ce8", "e1bffa", "fcf0ff"]]},
+    {"exile_frontier:item/shardglass_cluster": [["382252", "553987", "815aba", "b88ce8", "e1bffa", "fcf0ff"]]},
+    {"exile_core:item/sea_salt": ["salt"]},
+    {"exile_core:item/bittern_residue": ["sandstone"]},
+    {"exile_core:item/ingot_mould": ["fired_clay"], "exile_core:item/unfired_ingot_mould": ["raw_clay"]},
+    {},
+    {"exile_scp:item/glowbulb": [["6a4119", "a66b12", "d89a12", "ffd836", "fff896", "ffffe3"], "foliage"]},
+    {},
+    {},
+    {},
+    {},
+    {"hbm:item/designator": ["silver", "garnet", "foliage"]},
+    {"hbm:item/emp_warhead": ["steel", "gold"]},
+    {"hbm:item/missile_airframe": ["silver", "ember"]},
+    {},
+    {"hbm:item/tritium_cell": ["silver", ["163049", "126080", "1b9fbe", "34d5df", "85f4fa", "e4fffc"]]},
+    {"hbm:item/dt_pellet": ["bone", "copper"]},
+    {"hbm:item/heu_slug": ["gold"]},
+    {"hbm:item/plutonium_pit": ["amethyst", "silver"]},
+    {"hbm:item/pobe_initiator": ["silver", "foliage"]},
+    {"hbm:item/thermonuclear_core": ["steel", "ember"]},
+    {"exile_core:item/cured_door": [["3e2422", "683e2d", "975f3c", "c18b57", "d8af78", "f4d69f"], ["482b21", "77502c", "b57a39", "dba448", "f3ce6d", "fff2bd"]]}
   ]}
 }

@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "exile_core:item/unfired_ingot_mould"
+    "layer0": "exile_core:item/unfired_jewel_band_mould"
   }
 }

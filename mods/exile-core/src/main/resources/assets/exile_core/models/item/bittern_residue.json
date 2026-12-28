@@ -1,4 +1,6 @@
 {
   "parent": "minecraft:item/generated",
-  "textures": { "layer0": "exile_core:item/sea_salt" }
+  "textures": {
+    "layer0": "exile_core:item/bittern_residue"
+  }
 }

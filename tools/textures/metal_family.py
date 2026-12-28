@@ -146,50 +146,54 @@ def canvas(mat: str, mask: np.ndarray, shade: np.ndarray, edge: int = 1) -> Canv
     return c
 
 
+# Tooth count, socket radius, stock width, winding pitch, lantern roof and link length.
+PROFILES = {
+    "copper": (8, 1.8, 3, 1, 1, 3), "tin": (10, 2.0, 2, 1, 2, 3),
+    "zinc": (6, 2.5, 3, 2, 3, 4), "lead": (6, 1.6, 4, 3, 0, 5),
+    "silver": (12, 2.4, 2, 4, 4, 2), "gold": (8, 2.4, 3, 1, 4, 4),
+    "iron": (8, 1.3, 3, 2, 2, 3), "bronze": (9, 2.2, 3, 5, 3, 3),
+    "brass": (8, 1.6, 3, 6, 2, 5), "steel": (10, 1.5, 3, 0, 1, 4),
+    "cast_iron": (7, 1.4, 4, 0, 0, 3),
+}
+
+
 def rod(mat: str) -> Canvas:
-    """A bar on the diagonal, lit along its upper edge."""
-    y, x = np.mgrid[0:16, 0:16]
-    across = (x + y - 15) / 2 ** 0.5  # distance from the bottom-left to top-right diagonal
-    along = (x - y) / 2 ** 0.5
-    mask = (np.abs(across) <= 1.8) & (np.abs(along) <= 9.2)
-    shade = np.where(across < -0.6, 5, np.where(across > 0.6, 2, 3))
-    c = canvas(mat, mask, shade)
-    ends = mask & (np.abs(along) > 8.0)
-    c.idx[ends & ~rim(mask)] = 4  # the cut faces
-    return c
+    _, _, width, pitch, _, _ = PROFILES[mat]
+    y, x = grid()
+    u, v = x - y, x + y - 15
+    collar = (np.abs(u) == 9 - pitch) | (np.abs(u) == 10 - pitch)
+    mask = (np.abs(v) <= width + collar) & (np.abs(u) <= 15 - width)
+    shades = np.select([collar, u >= 12-width, v < 0, v == 0], [2, 4, 5, 4], default=2)
+    return canvas(mat, mask, shades, 0)
 
 
 def wire(mat: str) -> Canvas:
-    """A coil: a ring of windings with a loose end."""
-    y, x = np.mgrid[0:16, 0:16]
-    r = np.hypot(x - 7.5, (y - 8.0) * 1.15)
-    ring = (r >= 2.6) & (r <= 6.4)
-    tail = ((y == 13) | (y == 14)) & (x >= 10) & (x <= 14)
-    mask = ring | tail
-    band = np.floor((r - 2.6) / 1.3).astype(int) % 2  # windings, light and dark by turns
-    lit = (x - 7.5) + (y - 8.0) < 0
-    shade = np.where(band == 0, np.where(lit, 5, 3), np.where(lit, 3, 2))
-    shade = np.where(tail & ~ring, 3, shade)
-    return canvas(mat, mask, shade)
+    pitch = PROFILES[mat][3]
+    y, x = grid()
+    dy = y - 7
+    r = np.hypot(x - 7.5 + (pitch % 3 - 1)*dy/4, dy * (1.3 - pitch*.05))
+    ring = (r >= 2.0 + .4*(pitch % 3)) & (r <= 7.1)
+    tail = (y >= 12) & (y <= 14) & (x >= 8) & (x <= 15 - (pitch % 2))
+    band = np.floor(r - .2 * dy).astype(int) % 3 == 1
+    shade = np.where(band, 2, np.where(x + y < 14, 5, 4))
+    c = canvas(mat, ring | tail, shade, 0)
+    c.idx[13, 10:15 - (pitch % 2)] = 4
+    return c
 
 
 def gear(mat: str) -> Canvas:
-    """A cog of eight teeth with a dark bore."""
-    y, x = np.mgrid[0:16, 0:16]
+    teeth, bore, *_ = PROFILES[mat]
+    y, x = grid()
     dx, dy = x - 7.5, y - 7.5
-    r = np.hypot(dx, dy)
-    a = np.arctan2(dy, dx)
-    tooth = np.abs(((a / (np.pi / 4)) + 0.5) % 1.0 - 0.5) < 0.27
-    body = r <= 5.4
-    mask = (body | (tooth & (r <= 7.6))) & (r >= 1.6)
-    lit = -(dx + dy)
-    shade = np.where(lit > 3.5, 5, np.where(lit > 0, 4, np.where(lit > -3.5, 3, 2)))
-    c = canvas(mat, mask, shade, edge=2)  # teeth are all edge: a shade lighter keeps them the metal's colour
-    hub = (r >= 1.6) & (r < 2.7)
-    c.idx[hub] = 1  # the bore's rim
-    web = (r >= 2.7) & (r < 3.6)
-    c.idx[web & (lit <= 0)] = 4  # the dished face catches light on the far side
-    c.idx[web & (lit > 0)] = 2
+    r, angle = np.hypot(dx, dy), np.arctan2(dy, dx)
+    tooth = np.cos(teeth * angle) > -.23
+    mask = ((r <= 5.9) | (tooth & (r <= 7.95))) & (r > bore)
+    lit = dx + dy < 0
+    shade = np.where(r <= bore+1.7, np.where(lit, 2, 5), np.where(lit, 4, 3))
+    c = canvas(mat, mask, shade, 1)
+    c.idx[mask & tooth & (r > 6) & lit] = 4
+    c.idx[mask & tooth & (r > 5) & (r < 6.4) & lit] = 5
+    c.idx[mask & (r < bore+1)] = 0
     return c
 
 
@@ -378,44 +382,45 @@ def t_lantern(mat: str, seed: int) -> Canvas:
 
 
 def i_lantern(mat: str, seed: int) -> Canvas:
+    *_, roof, width = PROFILES[mat]
     y, x = grid()
-    c = Canvas(mat, 3)
-    c.alpha[:] = 0
-    ring = (x >= 6) & (x <= 9) & (y >= 0) & (y <= 2) & ~((x >= 7) & (x <= 8) & (y == 1))
-    cap = (x >= 5) & (x <= 10) & (y >= 3) & (y <= 4)
-    body = (x >= 4) & (x <= 11) & (y >= 5) & (y <= 12)
-    base = (x >= 5) & (x <= 10) & (y == 13)
-    for m in (ring, cap, body, base):
-        c.alpha[m] = 255
-    c.idx[cap & (y == 3)] = 4
-    c.idx[body & ((x == 4) | (x == 11) | (y == 12))] = 1
-    c.idx[body & (y == 5)] = 4
-    c.idx[base] = 2
-    glass = (x >= 5) & (x <= 10) & (y >= 6) & (y <= 11)
+    d = abs(x - 7.5)
+    ring = (d < 2) & (y <= 3) & ~((d < 1) & (y == 1))
+    cap = (y >= 3) & (y <= 5) & (d < 6 - (5-y)*(roof+1)/3)
+    frame = (y >= 6) & (y <= 13) & (d < 4 + width//3)
+    foot = (y > 13) & (d < 6 - (roof % 3) - (y == 15))
+    shape = ring | cap | frame | foot
+    c = canvas(mat, shape, np.where((x < 7) | (y == 5) | (y == 13), 5, 2), 0)
+    glass = frame & (y <= 12) & (y > 6) & (d < 3 + width//3)
+    if roof in (0, 2):
+        glass &= (y != 10) | (d < 2)
+    if roof == 3:
+        glass &= (d + abs(10-y) < 6)
     c.mat[glass] = "gold"
-    c.idx[glass] = np.where((x >= 7) & (x <= 8) & (y >= 7) & (y <= 10), 6, 5)[glass]
-    post = glass & ((x == 5) | (x == 10)) & (y % 2 == 0)
-    c.mat[post] = mat
-    c.idx[post] = 2
+    c.idx[glass] = np.select([d + abs(10-y) < 2.6, y < 9, d > 2], [6, 3, 4], 5)[glass]
+    c.idx[cap & (y == 4) & (x <= 8)] = 5
+    c.idx[ring & (x == 6)] = 4
+    c.idx[glass & (x <= 7) & (y <= 9)] = 6
+    c.idx[glass & (x > 8) & (y >= 10)] = 3
     return c
 
 
 def i_chain(mat: str, seed: int) -> Canvas:
-    c = Canvas(mat, 3)
+    *_, roof, length = PROFILES[mat]
+    y, x = grid()
+    u, v = x - y, x + y - 15
+    c = Canvas(mat, 0)
     c.alpha[:] = 0
-    for k in range(3):  # three links down the middle, ring and edge by turns
-        top = 1 + 5 * k
-        for yy in range(top, min(16, top + 5)):
-            r = yy - top
-            cells = [(7, 4), (8, 2)] if r in (0, 4) else [(6, 4), (9, 2)]
-            for cx, shade in cells:
-                c.alpha[yy, cx] = 255
-                c.idx[yy, cx] = shade
-        for yy in range(top + 3, min(16, top + 7)):
-            for cx, shade in ((7, 3), (8, 2)):
-                if c.alpha[yy, cx] == 0:
-                    c.alpha[yy, cx] = 255
-                    c.idx[yy, cx] = shade
+    for center in (-9, 9, 0):
+        along = np.abs(u - center)
+        width = (2 if center == 0 else 3) + length // 2
+        r = np.hypot(np.maximum(0, along - (7-width)), v)
+        link = (r <= width + .45) & (r > width - 3)
+        c.alpha[link] = 255
+        c.idx[link] = np.select([r > width-.5, v < 0, along > 5], [0, 5, 4], 2)[link]
+    if roof % 2:
+        c.alpha[:] = c.alpha[:, ::-1].copy()
+        c.idx[:] = c.idx[:, ::-1].copy()
     return c
 
 

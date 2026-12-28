@@ -32,6 +32,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import mystical_agriculture_blocks as B  # noqa: E402
 import mystical_agriculture_crops as C  # noqa: E402
 import mystical_agriculture_items as I  # noqa: E402
+from crop_mineral_drafts import BINDINGS, kernel  # noqa: E402
 from mystical_grist import crop_grist, grist_ramp  # noqa: E402
 import pbr  # noqa: E402
 from build_families import GLOW_META, Out, glow_model, glow_strip  # noqa: E402
@@ -162,8 +163,9 @@ class Builder:
             meta = anim_meta(crop["frametime"]) if anim else None
             self.emit(f"item/essence/{name}_essence", imgs, meta, "per-crop grist")
             rows += [("before", self.ma.texture(f"item/essence/{name}_essence")), ("grist", imgs[0])]
-        c, _ = I.seeds(mat, seed)
-        imgs, meta = frames_of(c, self.ramps, anim, self.spec["crops"])
+        palettes = crop.get("frames", [crop["ramp"]])
+        imgs = [kernel(*BINDINGS[name], grist_ramp(name, shades)) for shades in palettes]
+        meta = anim_meta(crop["frametime"]) if anim else None
         self.emit(f"item/seeds/{name}_seeds", imgs, meta, "per-crop seeds")
         rows += [("before", self.ma.texture(f"item/seeds/{name}_seeds")), ("seeds", imgs[0])]
         c, _ = C.head(crop["kind"], mat)

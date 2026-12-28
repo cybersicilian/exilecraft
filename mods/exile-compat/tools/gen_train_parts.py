@@ -12,7 +12,7 @@ Exile Compat registers the rest (`trains/TrainParts.java`) from the table this w
 - metal parts: pilot, bogie steps and grab bars for every metal family variant Bells & Whistles lacks
   (`exile_compat:<metal>_pilot`, `_bogie_steps`, `_grab_rails`). Door steps are cut (Train Parts' steps do that job).
 
-Textures are recolours of the mods' own: Steam 'n' Rails' oak track (its wood texels moved onto a 7-shade ramp taken from
+Track icons use cut sleepers and raised rails. Block textures are recolours of the mods' own: Steam 'n' Rails' oak track (its wood texels moved onto a 7-shade ramp taken from
 the wood's planks, the rails left as they are) and Bells & Whistles' copper parts (onto the metal's ramp in
 tools/textures/palette.json). Also written: blockstates, block and item models, loot tables, tags, recipes (behind
 mod_loaded conditions, since the woods come from other mods), names, and the family manifest members `train_track`
@@ -215,11 +215,41 @@ def tag_filled(*tags: str) -> list[dict]:
     return [{"type": "neoforge:not", "value": {"type": "neoforge:tag_empty", "tag": t}} for t in tags]
 
 
+def track_icon(wood: str, ramp: np.ndarray) -> Image.Image:
+    """Three hewn sleepers with raised steel rails. Cut ends and grain follow the wood ID."""
+    from zlib import crc32
+
+    cut = crc32(wood.encode())
+    im = Image.new("RGBA", (16, 16))
+    ramp = np.maximum(ramp, [32, 28, 38] + np.arange(len(ramp))[:, None] * 9)
+    shades = [tuple(int(c) for c in row) + (255,) for row in ramp]
+    steel = [(35, 32, 42, 255), (73, 75, 90, 255), (140, 150, 163, 255), (228, 229, 216, 255)]
+    for y in range(16):
+        for x in range(16):
+            u, v = x+y-15, x-y
+            for n, center in enumerate((-8, 0, 8)):
+                dist = u-center
+                length = 14 - abs(center)//2 - ((cut >> (n*2 + int(v > 0))) & 1)*2
+                if abs(v) > length or abs(dist) > 3:
+                    continue
+                line = (cut >> (6+3*n)) % 5
+                value = 0 if abs(v) >= length-1 or abs(dist) == 3 else (
+                    5 if dist <= -1 else 2 if dist >= 1 else 3 if (v+line)%5 < 2 else 4)
+                im.putpixel((x, y), shades[value])
+            rail = abs(v)-5
+            if abs(u) <= 11 and abs(rail) <= 2:
+                value = 0 if abs(rail) == 2 or abs(u) == 11 else (
+                    3 if rail == 0 else 2 if rail == -1 else 1)
+                im.putpixel((x, y), steel[value])
+            elif abs(v) == 8 and u in (-8, 0, 8):
+                im.putpixel((x, y), steel[3])
+    return im
+
+
 def write_tracks(out: Out, assets: Assets, table: dict, lang: dict, tags: dict) -> None:
     tmpl = f"railways:block/track/compat/{TEMPLATE_NS}/{TEMPLATE_WOOD}/"
     state = assets.json(f"assets/railways/blockstates/track_{TEMPLATE_NS}_{TEMPLATE_WOOD}.json")
     oak = {s: assets.texture(f"railways:block/track/oak/{s}_oak") for s in TRACK_SHEETS}
-    oak_item = assets.texture("railways:item/track/track_oak")
     for t in table["tracks"]:
         w, block = t["wood"], f"{NS}:track_{t['wood']}"
         ramp = hexes(ramp_of(texture(assets, t["particle"])))
@@ -232,7 +262,7 @@ def write_tracks(out: Out, assets: Assets, table: dict, lang: dict, tags: dict) 
             out.json(f"{A}/models/block/track/{w}/{shape}.json", model)
         for sheet, img in oak.items():
             out.png(f"{A}/textures/block/track/{w}/{sheet}_{w}.png", onto_ramp(img, ramp, wood_texels))
-        out.png(f"{A}/textures/item/track/track_{w}.png", onto_ramp(oak_item, ramp, wood_texels))
+        out.png(f"{A}/textures/item/track/track_{w}.png", track_icon(w, ramp))
         out.json(f"{A}/models/item/track_{w}.json",
                  {"parent": "minecraft:item/generated", "textures": {"layer0": f"{NS}:item/track/track_{w}"}})
         out.json(f"{D}/{NS}/loot_table/blocks/track_{w}.json", loot(block))

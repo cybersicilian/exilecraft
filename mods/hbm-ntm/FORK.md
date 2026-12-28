@@ -137,29 +137,28 @@ benchmark (#3412).
 | `nuke/NukeRegistry` `THERMONUCLEAR`, `THERMONUCLEAR_CORE` (`hbm:nuke_thermonuclear`, `hbm:thermonuclear_core`) | `bomb/NukeMike`, `NukeTsar` (merged) | Act 9 Project Plowshare excavation device on the slice 5 crater engine: 112-block radius, 0.2x fallout share; core takes `hbm:plutonium_pit`, `#hbm:deuterium`, `hbm:tritium_cell`, and `hbm:depleted_uranium` |
 | `laser/LaserSliceGameTest`, `nuke/NukeDeviceGameTest` | | SILEX two-step enrichment, ICF net FE output + direct D-T mode, thermonuclear radius/fallout/cratering |
 
-Placeholder art: vanilla block/item textures for SILEX, ICF, D-T pellet, thermonuclear device and core until drawn.
+The D-T pellet and thermonuclear core use the repairs sheet. SILEX, ICF and the device use vanilla block textures.
 
 ### Cut from upstream (plan § 2)
 
 Everything outside the 26 kept pieces, including NTM's own gas centrifuge (merged into a centrifuge the pack has),
 every ore block and its worldgen, invented materials, and NTM's own fluid, hazard and pollution systems.
 
-## Placeholder art (#2761)
+## Reactor and item art (#2761)
 
 The formed reactor's own look is not placeholder: `assets/hbm/models/formed/rbmk_<n>.json` (the biological shield as a
 ceramic curb with a gilt coping, the console's face in it, in Exile Core's Star sheet; a seam alight when it runs
 hot) is written by `tools/multiblocks/formed_models.py`, which `tools/multiblocks/rbmk.py` calls (#2773; not seen in
-a client). The RBMK blocks and sprites below are still to draw.
+a client).
 
 The fuel-cycle items (yellowcake, fluorspar, the three uranium grades) and slice 4's items (nuclear waste, irradiated
 uranium, plutonium-238, the RTG pellet, the pile control rod) are drawn: ChatGPT drafts fitted to 16 px by
 `tools/textures/item_drafts.py` (sheet `sweep_b`, 2026-12-10). The buckets use NeoForge's fluid-container model and
-need no sprite. What is still a placeholder (flat swatches with a magenta-and-black checker in the top-left corner):
+need no sprite.
 
-The RBMK's (#2525) are placeholders of the same kind, redrawn under #2773: every `textures/block/rbmk_*.png`
-(columns, lid, shield, cooling tower, debris, panel side, console, AZ-5, gauge and keypad fronts, the lever's five
-notch faces), `textures/item/rbmk_fuel_*.png` and `textures/item/tritium_cell.png`; the panels use the vanilla
-`orientable` model.
+Run `python3 tools/textures/reactor_art.py --check` for the 24 RBMK faces (including all five lever positions)
+and eight fuel icons. The crane retains its separate textures. The tritium cell, arming key, missile parts and
+other fuel-cycle components come from the `repairs` sheet through `item_drafts.py` and `layered_drafts.py`.
 
 Slice 4's blocks (#2526: PUREX, waste drum, RTG, pile channel side and its five tops) and the RBMK crane's own top
 and side (#3190) are drawn too, by `tools/textures/block_faces.py` (sheets `blocks_01`, `blocks_02`, 2026-12-10).
@@ -177,7 +176,7 @@ and side (#3190) are drawn too, by `tools/textures/block_faces.py` (sheets `bloc
 | `missile/AbmBattery` (`hbm:abm_battery`, `hbm:abm_interceptor`) | `EntityMissileAntiBallistic` | a battery, not a missile you fire: guards 256 blocks, meets a missile past its apex within 384 that is coming down on its ground; needs a block in `#hbm:abm_sensors` (Create Things and Misc's radar) within 3; 10 kFE and one interceptor a shot, 2 s reload |
 | `missile/MissileGameTest` | | refusals, a 2,000-block EMP strike on its mark, an ABM battery letting a passing missile go and shooting down an incoming one |
 
-NTM's CIWS (`TurretHoward`) is not ported (DESIGN-CALLS "Invasions system lane" 2). Placeholder art: vanilla textures.
+NTM's CIWS (`TurretHoward`) is not ported (DESIGN-CALLS "Invasions system lane" 2). The missile items use the repairs sheet.
 
 ### Slice 7, first part (2026-12-11, #2529): what the found places hold
 

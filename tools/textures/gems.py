@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Generate mineral-coloured gem icons and a review sheet from gems.json.
 
-The standalone models are staging assets: Apotheosis selects gems through its own
-renderer, and #683 must provide a cut property before they can be selected in game.
+GemModels selects the rough or polished model from the lapidary mapping.
 """
 import argparse
 import colorsys
+from crop_mineral_drafts import grades, paint as indexed
 import json
 from pathlib import Path
 from PIL import Image, ImageDraw
@@ -19,16 +19,6 @@ SHEET = ROOT / 'docs/art/gems-contact-sheet.png'
 STEP = {'beryl', 'tourmaline', 'kunzite', 'tanzanite', 'kyanite'}
 ROSE = {'garnet', 'spinel', 'pyrite'}
 BRILLIANT = {'carbon', 'diamond', 'moissanite', 'lonsdaleite', 'zircon'}
-SHAPES = {
-    'rough': [(3, 11), (3, 6), (6, 3), (9, 2), (12, 5), (13, 10), (10, 13), (6, 13)],
-    'cabochon': [(3, 10), (3, 7), (5, 4), (7, 3), (9, 3), (11, 4), (13, 7), (13, 10), (11, 12), (5, 12)],
-    'whole': [(4, 5), (6, 3), (10, 3), (12, 5), (13, 8), (12, 11), (10, 13), (6, 13), (4, 11), (3, 8)],
-    'table': [(3, 6), (6, 3), (10, 3), (13, 6), (13, 10), (10, 13), (6, 13), (3, 10)],
-    'step': [(3, 5), (5, 3), (11, 3), (13, 5), (13, 11), (11, 13), (5, 13), (3, 11)],
-    'rose': [(8, 2), (12, 5), (14, 8), (12, 11), (8, 14), (4, 11), (2, 8), (4, 5)],
-    'brilliant': [(8, 2), (12, 4), (14, 8), (12, 12), (8, 14), (4, 12), (2, 8), (4, 4)],
-}
-
 def cut_for(gem):
     if gem['cut'] in ('cabochon', 'whole'):
         return gem['cut']
@@ -39,54 +29,101 @@ def cut_for(gem):
             return cut
     return 'table'
 
+# Each entry is a mineral habit and a polished face from precious_raw, in reading order.
+# Cabochons keep a domed polish. The lapidary still chooses rough/cut by catalogue ID.
+FACES = {
+    "ruby": (7, 19), "padparadscha": (9, 25), "yellow_sapphire": (11, 21),
+    "green_sapphire": (8, 27), "sapphire": (1, 28), "indigo_sapphire": (12, 30),
+    "violet_sapphire": (16, 22), "white_sapphire": (13, 24), "black_star_sapphire": (10, 31),
+    "emerald": (1, 26), "aquamarine": (16, 33), "heliodor": (8, 30), "morganite": (12, 26),
+    "red_beryl": (11, 33), "garnet": (2, 32), "spessartine": (9, 35), "tsavorite": (15, 23),
+    "demantoid": (5, 29), "moonstone": (3, 36), "sunstone": (15, 31), "labradorite": (17, 31),
+    "amazonite": (7, 36), "carnelian": (15, 36), "tigers_eye": (17, 31), "moss_agate": (6, 31),
+    "fire_agate": (10, 36), "citrine": (1, 24), "snow_quartz": (16, 31),
+    "rutilated_quartz": (4, 29), "amethyst": (8, 27), "chrysoprase": (3, 31),
+    "bloodstone": (10, 31), "rock_crystal": (5, 22), "rose_quartz": (15, 31),
+    "smoky_quartz": (1, 21), "agate": (6, 36), "jasper": (15, 31), "aventurine": (5, 36),
+    "onyx": (17, 36), "opal": (6, 31), "fire_opal": (11, 22), "black_opal": (10, 31),
+    "diamond": (7, 19), "lonsdaleite": (12, 27), "moissanite": (8, 23), "cats_eye": (3, 36),
+    "alexandrite": (16, 24), "malachite": (9, 36), "turquoise": (10, 31),
+    "chrysocolla": (6, 36), "rhodochrosite": (12, 31), "rhodonite": (7, 36),
+    "purpurite": (3, 31), "celestine": (13, 21), "selenite": (14, 31),
+    "hematite": (9, 36), "pyrite": (2, 20), "obsidian": (11, 31), "moldavite": (4, 24),
+    "fulgurite": (14, 31), "pearl": (18, 36), "amber": (15, 31), "jet": (3, 36),
+    "ammolite": (9, 31), "topaz": (1, 20), "tourmaline": (14, 33), "zircon": (5, 23),
+    "jade": (3, 31), "peridot": (7, 28), "spinel": (2, 29), "kunzite": (13, 26),
+    "tanzanite": (1, 30), "iolite": (11, 32), "kyanite": (14, 33), "fluorite": (2, 20),
+    "charoite": (17, 31), "autunite": (12, 36), "lapis_lazuli": (15, 31), "painite": (8, 27),
+}
+
+
 def ramp(hex_colour):
-    rgb = tuple(int(hex_colour[i:i+2], 16) / 255 for i in (0, 2, 4))
+    rgb = tuple(c / 255 for c in bytes.fromhex(hex_colour))
     h, s, v = colorsys.rgb_to_hsv(*rgb)
-    return [tuple(round(c * 255) for c in colorsys.hsv_to_rgb(h, s * sat, min(1, v * scale + add))) + (255,)
-            for sat, scale, add in ((1, .30, .02), (1, .55, .03), (1, .78, .04), (.9, 1, .04), (.65, 1, .19), (.35, 1, .35))]
+    # Lift dark stones out of the slot. Preserve hue in the body, desaturate the glint.
+    levels = (.11 + .1*v, .18 + .28*v, .24 + .46*v, .37 + .55*v, .65 + .34*v, 1)
+    factors = (.66, .9, 1, .9, .55, .14)
+    return [bytes(round(255*c) for c in colorsys.hsv_to_rgb(h, s*f, level)).hex()
+            for level, f in zip(levels, factors)]
+
 
 def paint(gem, shape):
-    p = ramp(gem['colour'])
-    im = Image.new('RGBA', (16, 16))
+    ident = gem["id"]
+    rough = shape == "rough"
+    cell = FACES[ident][0 if rough else 1]
+    grid = grades("precious", cell, 16).copy()
+    if rough and ident != "pearl":
+        # Secondary crystals break up the matrix on otherwise related mineral habits.
+        flank = FLAKES.get(ident)
+        if flank:
+            x, y, rows = flank
+            for j, row in enumerate(rows):
+                for i, ch in enumerate(row):
+                    if ch != ".":
+                        grid[y+j, x+i] = int(ch)
+    colours = ramp(gem["colour"])
+    im = indexed(grid, colours)
+    p = ["#" + h for h in colours]
     d = ImageDraw.Draw(im)
-    d.polygon(SHAPES[shape], fill=p[0])
-    # Inset masks leave a closed dark rim, with top-left lighting.
-    mask = Image.new('1', (16, 16)); m = ImageDraw.Draw(mask)
-    m.polygon(SHAPES[shape], fill=1)
-    pixels = im.load(); inside = mask.load()
-    for y in range(1, 15):
-        for x in range(1, 15):
-            if inside[x,y] and all(inside[x+dx,y+dy] for dx,dy in ((-1,0),(1,0),(0,-1),(0,1))):
-                pixels[x,y] = p[3 if x+y < 14 else 2]
-    if shape == 'rough':
-        d.line([(5, 6), (8, 4), (7, 10), (5, 11)], fill=p[4], width=1)
-        d.line([(8, 4), (11, 7), (10, 11)], fill=p[1], width=1)
-    elif shape in ('cabochon', 'whole'):
-        d.line([(5, 7), (6, 5), (9, 5)], fill=p[4], width=1)
-        d.line([(5, 9), (5, 7)], fill=p[4], width=1)
-        d.line([(7, 11), (10, 11), (11, 10)], fill=p[1], width=1)
-    else:
-        d.polygon([(5,6), (7,4), (10,4), (12,6), (11,9), (8,11), (5,9)], fill=p[3])
-        d.line([(4,6), (7,7), (8,11), (5,12)], fill=p[1], width=1)
-        d.line([(7,4), (7,7), (11,6), (12,5)], fill=p[4], width=1)
-        if shape == 'step':
-            d.rectangle((6, 6, 10, 9), outline=p[4])
-        elif shape in ('rose', 'brilliant'):
-            d.line([(8,3), (8,7), (12,10)], fill=p[4])
-            d.line([(4,10), (8,7), (8,13)], fill=p[1])
-    ident = gem['id']
-    if shape != 'rough':
-        if 'agate' in ident or ident == 'onyx':
-            d.line([(4,9), (6,8), (9,9), (12,8)], fill=p[4], width=1)
-            d.line([(5,11), (7,10), (10,11), (11,10)], fill=p[1], width=1)
-        if 'opal' in ident or ident == 'ammolite':
-            # Complementary mineral flashes, not a smooth rainbow gradient.
-            d.point((6,8), fill=(103, 214, 184, 255)); d.point((9,6), fill=(242, 170, 111, 255)); d.point((10,10), fill=(145, 176, 230, 255))
-        if ident in ('cats_eye', 'tigers_eye'):
-            d.line([(7,5), (8,7), (8,10), (9,11)], fill=p[5], width=1)
-        if ident == 'black_star_sapphire':
-            d.line([(8,5), (8,11)], fill=p[5]); d.line([(5,8), (11,8)], fill=p[5]); d.line([(6,6), (10,10)], fill=p[4]); d.line([(10,6), (6,10)], fill=p[4])
+    if not rough:
+        if "agate" in ident or ident in ("onyx", "malachite", "rhodochrosite", "charoite"):
+            d.line([(3,9), (6,7), (9,9), (12,7)], fill=p[4])
+            d.line([(4,11), (6,9), (9,11), (11,10)], fill=p[1])
+        if "opal" in ident or ident in ("ammolite", "labradorite"):
+            d.line((5,8,6,7), "#67d6b8")
+            d.line((9,6,10,6), "#f2aa6f")
+            d.line((8,11,9,10), "#91b0e6")
+        if ident in ("cats_eye", "tigers_eye"):
+            d.line((6,3,9,12), fill=p[4], width=2)
+            d.line((6,4,9,11), fill=p[5])
+        if ident in ("lapis_lazuli", "bloodstone", "aventurine", "sunstone"):
+            d.point([(5,9), (8,6), (9,7), (7,11), (11,5)],
+                    fill="#bd252a" if ident == "bloodstone" else "#ffcb61")
+        if ident == "black_star_sapphire":
+            for ray in [(8,3,8,12), (3,8,12,8), (5,5,11,11), (11,5,5,11)]:
+                d.line(ray, fill=p[5])
     return im
+
+
+CHIPS = (
+    (0, 10, (".00...", "05400.", "043430", "032210", ".0100.", "..0...")),
+    (10, 9, ("...00.", "..0540", ".05430", "043320", "03210.", ".000..")),
+    (0, 5, (".00.", "0540", "0430", "0320", ".020", ".00.")),
+    (9, 11, ("...00..", "..0540.", "0054320", "0432100", ".0000..")),
+    (10, 2, ("...00.", "..0540", ".04320", "04320.", "0320..", ".00...")),
+    (1, 11, ("..00.", ".0540", "05420", "03210", ".000.")),
+    (11, 6, ("..00.", ".0540", "05430", "04210", "0210.", ".00..")),
+)
+FLAKES = {name: CHIPS[index] for index, group in enumerate((
+    "diamond emerald citrine violet_sapphire rock_crystal fire_agate fluorite amber jade rose_quartz",
+    "amethyst bloodstone garnet jasper smoky_quartz labradorite malachite amazonite tanzanite",
+    "heliodor charoite celestine spinel zircon moldavite",
+    "white_sapphire onyx red_beryl opal jet peridot lapis_lazuli",
+    "painite morganite hematite black_opal kyanite rhodonite obsidian sunstone",
+    "moissanite topaz sapphire turquoise carnelian kunzite lonsdaleite alexandrite",
+    "demantoid rhodochrosite iolite black_star_sapphire purpurite selenite snow_quartz",
+)) for name in group.split()}
+
 
 def main():
     parser = argparse.ArgumentParser(); parser.add_argument('--check', action='store_true'); args = parser.parse_args()
