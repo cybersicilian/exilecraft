@@ -2,6 +2,8 @@ package com.cybersicilian.exile.rules.look;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.cybersicilian.exile.rules.character.Appearance;
@@ -169,6 +171,11 @@ class LookKitTest {
         assertEquals(List.of("c:horns/ram"), LookKit.around(ears, drawn));
         assertEquals(List.of(), LookKit.around(horns, drawn), "the firmest is cut by nothing");
         assertEquals(List.of(), LookKit.around(plates, drawn), "a slot with no firmness is never cut");
+        List<String> repeated = LookKit.around(hair, List.of(horns, ears, horns));
+        assertEquals(List.of("c:horns/ram", "c:ears/fin", "c:horns/ram"), repeated);
+        assertThrows(UnsupportedOperationException.class, () -> repeated.add("extra"));
+        assertThrows(UnsupportedOperationException.class, () -> LookKit.around(horns, drawn).add("extra"));
+        assertNull(LookKit.around(hair, List.of(new LookKit.Worn("unknown", null, none, 2))).getFirst());
     }
 
     @Test
