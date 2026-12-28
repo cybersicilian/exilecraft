@@ -83,13 +83,18 @@ final class CrownLayout {
      * the right half starts at the middle column, so the halves mirror about it.
      */
     static int[] span(int guiW, boolean left, int from, int to) {
-        int cx = guiW / 2;
-        return left ? new int[]{cx - to, cx - from} : new int[]{cx + from, cx + to};
+        int x = spanStart(guiW, left, from, to);
+        return new int[]{x, x + (to - from)};
+    }
+
+    /** Start of a span whose length is already known by the caller. */
+    static int spanStart(int guiW, boolean left, int from, int to) {
+        return guiW / 2 + (left ? -to : from);
     }
 
     /** A glyph's left x in the cell of a band whose middle row's tip is {@code tip}: upright within the slant. */
     static int glyphX(int guiW, boolean left, int tip) {
-        return span(guiW, left, tip - CELL_W, tip)[0] + (CELL_W - HudGlyph.SIZE) / 2;
+        return spanStart(guiW, left, tip - CELL_W, tip) + (CELL_W - HudGlyph.SIZE) / 2;
     }
 
     /**

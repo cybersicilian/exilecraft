@@ -450,11 +450,12 @@ public final class HudPlate {
 
     /** Whether a part's pixel meets a part that comes before it: one dark seam between two parts, on the later one. */
     private static boolean seam(HudFigure f, int i, int j, int p) {
-        for (int[] d : new int[][] {{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) {
-            int q = f.part(i + d[0], j + d[1]);
-            if (q != HudFigure.NONE && q < p) return true;
-        }
-        return false;
+        return earlier(f.part(i + 1, j), p) || earlier(f.part(i - 1, j), p)
+                || earlier(f.part(i, j + 1), p) || earlier(f.part(i, j - 1), p);
+    }
+
+    private static boolean earlier(int q, int p) {
+        return q != HudFigure.NONE && q < p;
     }
 
     static boolean hurt(BodyClient.Readout b) {
@@ -471,23 +472,27 @@ public final class HudPlate {
         int[] tint = new int[b.health().length];
         for (int i = 0; i < tint.length; i++) tint[i] = Bezel.mix(WHOLE, HURT, 1 - b.health()[i]);
         for (int j = 0; j < HudFigure.H; j++) {
+            // Zero denotes untouched background. Body, seams and edge all have nonzero alpha.
+            int start = 0, colour = 0;
             for (int i = 0; i < HudFigure.W; i++) {
                 int p = f.part(i, j), c;
-                if (p == HudFigure.NONE) {
-                    if (!touches(f, i, j)) continue;
-                    c = edge;
-                } else {
-                    c = seam(f, i, j, p) ? Bezel.mix(tint[p], DuskArt.opaque(Dusk.EDGE), 0.45f) : tint[p];
-                }
-                g.fill(x + i, y + j, x + i + 1, y + j + 1, c);
+                if (p == HudFigure.NONE) c = touches(f, i, j) ? edge : 0;
+                else c = seam(f, i, j, p) ? Bezel.mix(tint[p], DuskArt.opaque(Dusk.EDGE), 0.45f) : tint[p];
+                if (DuskArt.BATCH_HUD && c == colour) continue;
+                if (colour != 0) g.fill(x + start, y + j, x + i, y + j + 1, colour);
+                start = i;
+                colour = c;
             }
+            if (colour != 0) g.fill(x + start, y + j, x + HudFigure.W, y + j + 1, colour);
         }
         for (int i = 0; i < b.health().length; i++) {
             int[] box = f.box(i);
             int px = x + box[0], py = y + box[1], w = box[2], h = box[3];
             if (w == 0) continue;
             if (b.armoured(i)) {   // a gilt rim along the part's top
-                for (int k = 0; k < w; k++) if (f.part(box[0] + k, box[1]) == i) g.fill(px + k, py, px + k + 1, py + 1, DuskArt.opaque(Dusk.GILT));
+                int rim = 0;
+                for (int k = 0; k < w; k++) if (f.part(box[0] + k, box[1]) == i) rim |= 1 << k;
+                DuskArt.inkRow(g, px, py, rim, DuskArt.opaque(Dusk.GILT));
             }
             if (b.broken(i)) {
                 line(g, px, py, px + w - 1, py + h - 1, DuskArt.opaque(Dusk.EDGE));
@@ -499,9 +504,7 @@ public final class HudPlate {
     }
 
     static void glyph(GuiGraphics g, int x, int y, HudGlyph glyph, int c) {
-        for (int j = 0; j < HudGlyph.SIZE; j++) {
-            for (int i = 0; i < HudGlyph.SIZE; i++) if (glyph.at(i, j)) g.fill(x + i, y + j, x + i + 1, y + j + 1, c);
-        }
+        DuskArt.bitmap(g, x, y, glyph.rows(), HudGlyph.SIZE, HudGlyph.SIZE, c);
     }
 
     /** A one-pixel line, stepped. */

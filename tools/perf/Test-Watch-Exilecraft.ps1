@@ -40,7 +40,7 @@ try {
         '[t] Received client damage model attachment sync, holderType=net.minecraft.client.player.LocalPlayer'
         '[t] [ModernFix/]: Time from main menu to in-game was 24 seconds'
         '[t] [ModernFix/]: Time from main menu to in-game was 24 seconds'
-        '[t] Graphics: compact multiplayer on test'
+        '[t] Graphics: compact multiplayer on TEST_GPU (TEST_VENDOR), 4 threads, heap 4096 MB, RAM 8192 MB, 1639680 px'
     )
     [IO.File]::WriteAllLines($build.Log, $join)
     Read-Events $state $build.Log ([datetime]::UtcNow.AddMinutes(1))
@@ -53,10 +53,21 @@ try {
     Assert-Test ($state.Phase -eq 'menu') 'disconnect'
     [IO.File]::AppendAllLines($build.Log, [string[]]@($join[0],$join[2]))
     Read-Events $state $build.Log $since
-    Assert-Test ($state.Attempts -eq 2 -and $state.Entries -eq 1) 'no entry without player sync'
+    Assert-Test ($state.Attempts -eq 2 -and $state.Entries -eq 1 -and $state.Phase -eq 'unverified') 'no entry without player sync'
     [IO.File]::AppendAllLines($build.Log, [string[]]@($join[1]))
     Read-Events $state $build.Log $since
     Assert-Test ($state.Entries -eq 2 -and !$state.ErrorSeen) 'reconnect'
+    $udp = '[27Dec2026 23:59:59.553] [Netty Client IO #1/INFO] [dev.ryanhcode.sable.Sable/]: Client UDP channel inactive'
+    $net = '[27Dec2026 23:59:59.556] [Render thread/INFO] [DragonLib Networking System/]: Shutting down network threads. Please wait...'
+    $stop = '[28Dec2026 00:00:00.001] [Render thread/INFO] [ChunkBuilder/]: Stopping worker threads'
+    [IO.File]::AppendAllLines($build.Log, [string[]]@($udp,$stop,$net,$stop.Replace('00:00:00','00:00:10')))
+    Read-Events $state $build.Log $since
+    Assert-Test ($state.Phase -eq 'world') 'standalone UDP, reload and stale teardown'
+    [IO.File]::AppendAllLines($build.Log, [string[]]@($udp,$net))
+    Read-Events $state $build.Log $since
+    [IO.File]::AppendAllLines($build.Log, [string[]]@($stop))
+    Read-Events $state $build.Log $since
+    Assert-Test ($state.Phase -eq 'menu') 'title after a death, across midnight'
     [IO.File]::WriteAllLines($build.Log, [string[]]@('Packet too large'))
     Read-Events $state $build.Log $since
     Assert-Test $state.ErrorSeen 'rotation and failure marker'
@@ -67,6 +78,24 @@ try {
     [IO.File]::AppendAllText($build.Log, [Environment]::NewLine)
     Read-Events $state $build.Log $since
     Assert-Test ($state.Attempts -eq ($attempts+1)) 'finish a partial line'
+
+    [IO.File]::AppendAllLines($build.Log, [string[]]@(
+        '[t] [System] [CHAT] Client disconnected with reason'
+        '[t] [CHAT] [ConnectScreen/]: Connecting to play.mc.iancaltabiano.com'
+        '[t] [CHAT] Received client damage model attachment sync, holderType=net.minecraft.client.player.LocalPlayer'
+        '[t] [CHAT] [ModernFix/]: Time from main menu to in-game was 1 second'
+    ))
+    Read-Events $state $build.Log $since
+    Assert-Test (!$state.Public -and $state.Attempts -eq ($attempts+1) -and $state.Phase -eq 'connecting') 'ignore chat'
+    [IO.File]::AppendAllLines($build.Log, [string[]]@('[t] [Auth Me/]: Adding auth button to the multiplayer screen'))
+    Read-Events $state $build.Log $since
+    Assert-Test ($state.Phase -eq 'menu') 'cancelled attempt'
+    [IO.File]::AppendAllLines($build.Log, [string[]]@('[t] [ConnectScreen/]: Connecting to play.mc.iancaltabiano.com.invalid, 1234'))
+    Read-Events $state $build.Log $since
+    Assert-Test (!$state.Public) 'similar name is not the public server'
+    [IO.File]::AppendAllLines($build.Log, [string[]]@('[t] [ConnectScreen/]: Connecting to play.mc.iancaltabiano.com, 1234'))
+    Read-Events $state $build.Log $since
+    Assert-Test $state.Public 'public server marker'
 
     # Run one sampling cycle without accessing processes or platform counters.
     [IO.File]::WriteAllLines($build.Log, $join)
@@ -98,18 +127,30 @@ try {
         Assert-Test ($Id -eq 12345) 'correct process'
         return $fake
     }
-    function Start-Sleep($Seconds) { $fake.HasExited = $true }
+    function Start-Sleep($Seconds) {
+        [IO.File]::AppendAllLines($build.Log, [string[]]@('[t] Packet of size beyond maximum 2097151'))
+        $fake.HasExited = $true
+    }
     try {
         $env:OS = 'Windows_NT'
         Watch-Client
         $file = (Get-ChildItem -LiteralPath $temp -Filter '*.csv').FullName
-        $row = Import-Csv -LiteralPath $file
+        $rows = @(Import-Csv -LiteralPath $file)
+        $row = $rows[0]
+        Assert-Test ($rows.Count -eq 2 -and $row.Session -ceq $rows[1].Session) 'one session and one closing marker'
+        Assert-Test ($rows[1].Phase -eq 'end' -and !$rows[1].WorkingSetMiB) 'no fake sample on exit'
+        Assert-Test ($row.ErrorSeen -eq 'False' -and $rows[1].ErrorSeen -eq 'True') 'late packet error'
         Assert-Test ($row.CompactRequested -eq 'True' -and $row.CompactObserved -eq 'True' -and $row.HeapLimitMiB -eq 4096) 'requested and observed mode'
+        Assert-Test ($row.ObservedHeapMiB -eq 4096 -and $row.ObservedProcessors -eq 4 -and $row.InitialPixels -eq 1639680) 'numeric runtime evidence'
+        Assert-Test ($rows[1].ObservedHeapMiB -eq 4096) 'retained through end marker'
         Assert-Test ($row.SystemMiB -eq '8192' -and $row.WorkingSetMiB -eq '4096') 'working set and RAM'
         Assert-Test ($row.PeakWorkingSetMiB -eq '5120' -and $row.PrivateCommitMiB -eq '4608') 'peak and commit'
         Assert-Test ($row.GpuDedicatedMiB -eq '2048' -and $row.GpuSharedMiB -eq '128') 'GPU isolation'
         Assert-Test ($row.WorldEntries -eq '1' -and $row.Phase -eq 'world') 'world markers'
-        Assert-Test ((Get-Content -LiteralPath $file -Raw) -notmatch 'SECRET_FOR_TEST|example.invalid|accessToken|javaw? ') 'no sensitive fields'
+        Assert-Test ((Get-Content -LiteralPath $file -Raw) -notmatch 'SECRET_FOR_TEST|TEST_GPU|TEST_VENDOR|example.invalid|accessToken|javaw? ') 'no sensitive fields'
+        $report = & (Join-Path $PSScriptRoot 'Measure-Exilecraft.ps1') -Path $file -AsObject
+        Assert-Test ($report.ErrorSeen -and $report.HasEndMarker -and $report.Intervals.Count -eq 1) 'actual watcher export'
+        Assert-Test ($report.Intervals[0].WorkingSetMedianMiB -eq 4096 -and !$report.PublicVisitsWith60s) 'sample survives analysis'
         Write-Host 'PASS simulated Windows memory and GPU counters, matching process and local-only CSV'
     } finally {
         $env:OS = $fakeOS

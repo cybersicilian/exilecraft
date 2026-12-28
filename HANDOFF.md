@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 22:43 MST, by codex-mcp-client: Freed secondary CPU sprite images for .8 (#3709, 866041a129 and 028fa26b22). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 22:44 MST, by codex-mcp-client: Measured .7 Compact and added .8 client allocation, HUD and profile controls (#3709). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -117,7 +117,7 @@ Additional [earlier Nightly features and test results, mobs and Dynamic Trees](d
 
 **2026-12-27 · [Journal multiblocks](docs/multiblocks.md#plans-one-viewer-for-every-multiblock)** · Grid, orbit, zoom, cutaways, folders and sharing. Shipped in .7 (#3716).
 
-**2026-12-27 · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · [.6 data](docs/memory-budget.md) · [RAM goal](http://exo/#/orchestrator?t=t-e95a3a660d) · [archive priority](docs/compact-archives.md) saved 28 MiB offline. Verify handles, models, [tints](docs/compact-memory.md), lighting, atlas and animations. 8 GB unverified.
+**2026-12-27 · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · [Client checks](docs/client-allocations.md) · .7 first minute 8.81 GiB, GC 0.57 s. Title-only and standby excluded. .8 allocation and HUD controls. [RAM goal](http://exo/#/orchestrator?t=t-e95a3a660d) · Check [handles](docs/compact-archives.md), [tints](docs/compact-memory.md) and two living visits at 6 GB total on 8 GB Windows.
 
 **2026-12-27 · [Foundry Keeper](docs/bosses/06-foundry-keeper.md)** · The Archivist requires the caller's own Act 4 or later and local night. Offline Java analysis and 264 simulated cases passed. Run FoundryGameTest on the next authorized build and check mixed-act visitors in [#3702](https://github.com/cybersicilian/exilecraft/issues/3702).
 
@@ -369,11 +369,11 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-27 22:44 MST** · codex-mcp-client · `h-9bbaf1` — Measured .7 Compact and added .8 client allocation, HUD and profile controls (#3709). **Next:** Benchmark focused, living play and rejoin.
 - **2026-12-27 22:43 MST** · codex-mcp-client · `h-a3cc84` — Freed secondary CPU sprite images for .8 (#3709, 866041a129 and 028fa26b22). **Next:** Verify graphics, reload, joins and frame times in both clients.
 - **2026-12-27 22:39 MST** · codex-mcp-client · `h-9e9d0c` — Rebalanced species and classes, weighted traits independently of slots and added active uses for six boons, Testudi and Skritchi (#3749). **Next:** Check timing and usefulness on the next paired client and server with creation view v2 (#3749).
 - **2026-12-27 22:39 MST** · codex-mcp-client · `h-72a569` — Nightly .8 guide aliases and lazy Frontier overlays in both profiles (#3709). **Next:** Test F3+T, pack overrides and shaders with rebuilt Core and Frontier.
 - **2026-12-27 22:31 MST** · codex-mcp-client · `h-b14f0c` — Shared .8 frame loops for both profiles under #3709. **Next:** Compare alive-player frame times on both profiles.
-- **2026-12-27 22:29 MST** · codex-mcp-client · `h-8ceec4` — Both .8 profiles pack unused meshes and defer unmapped Punchy geo reads (#3709). **Next:** h-a94831 can use all three controls.
 <!-- /composite:deltas -->
 
 Earlier 27 December entries are in [the dated archive](docs/handoff/deltas-2026-12-27.md). Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.

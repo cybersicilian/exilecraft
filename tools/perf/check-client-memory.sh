@@ -37,6 +37,11 @@ JAVA
 javac -proc:none --release 21 -sourcepath '' -cp "$cp" -d "$tmp/replay" \
     "$tmp"/{AzureLib,GeckoLibConstants}.java tools/perf/ReplayAzureCache.java
 javac -proc:none --release 21 -sourcepath '' -cp "$cp" -d "$tmp/current" \
+    "$core"/client/perf/{ExactFloats,PackedMeshes,DeferredHashMap,PackedLocations,SkySample}.java \
+    "$core"/mixin/compat/{celestech/CompactVertexMixin,celestech/CompactMeshMixin,species/CompactModelPrefixMixin}.java \
+    "$core"/mixin/compat/{fancymenu/CompactPickerMixin,ferritecore/CompactEmptyPatchMixin}.java \
+    "$core"/mixin/compat/{iris/CompactSkyMixin,quark/CompactTooltipMixin}.java \
+    tools/perf/{CheckCompactClient,CheckCompactMeshes}.java \
     "$core"/client/perf/{CompactSprites,PerfProfiles}.java "$core"/client/optional/CompactAnimationKeys.java \
     "$core"/client/{optional/PunchyExportSnapshot,perf/PackedMap}.java \
     "$core"/mixin/compat/{punchy/CompactTuningMixin,sereneseasons/client/SeasonColorHandlersMixin}.java \
@@ -46,9 +51,17 @@ javac -proc:none --release 21 -sourcepath '' -cp "$cp" -d "$tmp/current" \
     libs/exile-rules/src/main/java/com/cybersicilian/exile/rules/perf/*.java \
     tools/perf/{InstalledAssets,CheckEffects,CheckAnimationLoad}.java \
     tools/perf/{CheckGeometryBudget,CheckAtlasBudget,CheckSharedReload,CheckCompactAnimationKeys}.java
+# Keep the minimal loader stubs out of the real replays and all production outputs.
+javac -proc:none --release 21 -sourcepath '' -cp "$tmp/current:$cp" -d "$tmp/options" tools/perf/options/*.java
 profiles="$PWD/$assets/profiles.json"
 cd "$tmp"
 jvm=(java -ea -Xmx1500m -XX:ActiveProcessorCount=2)
+if [[ ${2:-} != --effects-only ]]; then
+    "${jvm[@]}" -cp "options:current:$cp" CheckOptimizationOptions
+    "${jvm[@]}" -cp "current:$cp" CheckCompactClient
+    "${jvm[@]}" -cp "current:$cp" CheckCompactMeshes
+fi
+if [[ ${2:-} == --allocations-only ]]; then exit 0; fi
 "${jvm[@]}" -cp "current:$cp" CheckCompactAnimationKeys
 if [[ ${2:-} == --atlas-only ]]; then
     "${jvm[@]}" -cp "current:$cp" com.cybersicilian.exile_core.client.perf.CheckAtlasBudget "$profiles" "$game"

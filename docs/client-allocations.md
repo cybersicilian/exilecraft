@@ -1,0 +1,91 @@
+# Client memory and drawing checks
+
+[#3709](https://github.com/cybersicilian/exilecraft/issues/3709) seeks multiplayer on an 8 GB Windows computer.
+The first target is **6 GB for the whole client process**. An allocation saved while
+parsing a file can disappear before the title screen. Only a fresh play session can
+show the effect on the process, paging and frame times.
+
+## Live baseline, 27 Dec 2026
+
+Nightly .7, launcher 1.1.5 (106), client `5724fe596b2b`, server archive
+`bc3d113da9fa`. On the 128 GiB Apple M5 Max, Compact requested and reported
+4096 MiB heap, 4 processors and a 1708 by 960 framebuffer. 444 mods loaded
+from the active directory with Distant Horizons parked. The launcher, host
+download and two authenticated connections agreed with the release. The public
+server status omits the archive hash.
+
+| First minute from the in-game event | Physical median / peak GiB | Heap median / peak MiB | Full collections | GC pause seconds |
+|---|---:|---:|---:|---:|
+| .6b, Distant Horizons excluded | 8.535 / 8.550 | 4016 / 4024 | 25 | 36.433 |
+| .7 first visit | 8.806 / 8.838 | 3714 / 3850 | 0 | 0.569 |
+| .7 rejoin, death screen | 8.642 / 8.651 | 3816 / 3864 | 0 | 0.224 |
+
+The same .7 process connected in 21.212 s, disconnected normally and reconnected
+in 19.799 s. On visit one the local player synced and terrain and HUD were visible.
+There was one 2,324 ms frame warning during connection. Focus changes opened the
+menu, then the character died at 51 s. The first 50 s had 0.551 s of GC pauses
+and a median footprint of 8.806 GiB. Visit two showed the death screen throughout.
+There was a 1.150 s full collection **during the second connection**, before that minute.
+Both connections logged nonfatal UDP, catwalk and projectile errors. Neither hit the
+oversized packet or slot exception. The maximum lifetime footprint was 8.909 GiB.
+
+These observations establish reconnect and lower GC pauses in the measured windows.
+They leave two living, focused visits and Windows acceptance open. The title-only
+run and later standby session are excluded. The .8 changes below were absent from .7.
+
+## Controls for the next client
+
+The launcher supplies `-Dexilecraft.optimize.KEY=true` or `false` before loading.
+Missing flags use the defaults below. An explicit choice can override the profile.
+It cannot force an absent or mismatched mod into the game.
+
+| Default | Keys | Limits |
+|---|---|---|
+| Both profiles | `vertex`, `emptyPatch`, `modelPrefix`, `hud` | Original drawing order is preserved. Disabling `hud` restores the old per-pixel fill calls. |
+| Both profiles | `decocraft`, `registryNames`, `punchy`, `streamGeometry` | `punchy` controls tuning exports separately from deferred geometry. `exilecraft.fullGeometryStrings=true` wins over streaming. |
+| Both profiles | `airScan`, `culling`, `skyKeys` | `exilecraft.originalFrameLoops=true` bypasses all three. |
+| Compact | `meshes`, `locations`, `tooltips`, `sky` | `exilecraft.eagerClientAssets=true` bypasses meshes and picker locations. |
+
+The GeckoLib hook serves `animationKeys` and `geometry` independently.
+The presence of FancyMenu or Iris is separate from the `locations` and `sky`
+optimizations. The pinned .7 inventory allowed removal of the FancyMenu and Drippy
+pair, and Iris with both bridges, in the declared dependency graph. Other mods
+reference Iris classes. Check both combinations at startup and in a world before
+accepting them. A requested switch alone cannot prove its hook executed.
+
+## Isolated Java 21 comparisons
+
+Each row measures its own fixture. Do not add rows or subtract them from the live baseline.
+
+| Fixture | Observed change | Cost and remaining check |
+|---|---|---|
+| CelesTech 0.601.2, 53 actual assets, 2,596 pieces | Exact decimal reuse alone reduced parsing allocations from 1,998 to 1,239 MiB. With cold meshes packed, retained data fell from 68.8 to 16.6 MiB before use and the sampled loading heap peak fell from 114.0 to 81.2 MiB. | Parsing took about 215 ms more CPU time. Median first open took 0.775 ms, p95 4.37 ms, slowest 9.42 ms. All meshes opened retained 68.9 MiB. Check machines, normals and reload. |
+| FancyMenu 3.11.0, 376,210 paths | The picker index held 56.8 → 3.0 MiB before opening. | Opening the picker took about 234 ms and restored 57.1 MiB. Check the editor and pack changes. |
+| Quark 4.1-489, 393,573 synthetic stacks | Empty tooltip caches held 25.5 → 13.5 MiB. | Materializing all live views together costs about 6 MiB over baseline. Check potions, resets, slots and hover. |
+| FerriteCore 7.0.3, two canonical empty resets | 184 → 120 allocated bytes per stack. All 72,000 mutation steps agreed, including 57,637 callbacks each for Lithium and Accessories and 14,278 validations. | Each owner retains its own mutable map. Check the first real write after copy or restore. |
+| Species 4.1, model key prefixes | Temporary allocation fell from 127.2 to 29.2 MiB. 470,805 comparisons agreed, including the same nine matches on the inventory. | Check emissive layers on reload. |
+| Iris 1.8.14-beta.1+mc1.21.1, 4,116 points | 8,640 fewer bytes per blend in the isolated path. All 216 ordered fetches and result bits matched. | A higher-priority Sodium redirect can win. Count no live saving without execution evidence. |
+| HUD, 256 six-gauge examples | Fill calls fell from 75,811 to 56,335, and with injuries from 149,527 to 97,291. All 53,269 cases and 21,614,409 ordered pixel writes agreed on the recording canvas. | Check small scales, short bars, numeric shadows, injuries, bandages and kit buttons in the client. The drawing harness measures no FPS. |
+
+## Repeat the checks
+
+Use Java 21 with the pinned client libraries and existing ModDev classpath. Set
+`GAME` to the managed instance's `.minecraft` directory. The checks read files
+offline and create isolated test classes. Keep the loader stubs off the game classpath.
+
+```sh
+~/.local/bin/agent-check -- bash tools/perf/check-client-memory.sh "$GAME" --allocations-only
+python3 -B tools/pack-audit/mixin_statics.py
+```
+
+Omit `--allocations-only` for the integrated library, texture and reload replays.
+The option suite covers both profiles, enabled, disabled and default values,
+wrong versions, absent mods and diagnostic bypasses. Helper checks cover cold
+records, failure fallback, concurrent reads, independent reloads, live map views,
+component ownership and exact sky sampling. They do not launch Minecraft.
+
+For hardware acceptance follow [the Windows procedure](performance.md#check-a-windows-multiplayer-session).
+Launch through Exilecraft. Check startup, join, a full minute of focused living
+play, movement, inventory, hover, reload, disconnect and rejoin in one process.
+Report absolute process memory, paging, GC and frame times together. Keep heap,
+OS footprint and graphics categories separate because they overlap.

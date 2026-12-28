@@ -25,8 +25,8 @@ final class HudWing {
     /** Fills from {@code from} to {@code to} out from the middle on row {@code y}, nudged {@code dx} outward. */
     static void row(GuiGraphics g, int w, boolean left, int y, int from, int to, int dx, int argb) {
         if (to <= from) return;
-        int[] s = CrownLayout.span(w, left, from + dx, to + dx);
-        g.fill(s[0], y, s[1], y + 1, argb);
+        int x = CrownLayout.spanStart(w, left, from + dx, to + dx);
+        g.fill(x, y, x + (to - from), y + 1, argb);
     }
 
     /**
@@ -231,12 +231,23 @@ final class HudWing {
             "#.##.####..#..#", "####..###..####", "####..####.####", "###..#..#.#..#.", "####.#####.####",
             "####.####..####"};
 
+    private static final int[][] DIGIT_ROWS = digitRows();
+
+    private static int[][] digitRows() {
+        int[][] rows = new int[DIGITS.length][5];
+        for (int d = 0; d < DIGITS.length; d++) {
+            for (int k = 0; k < 15; k++) if (DIGITS[d].charAt(k) == '#') rows[d][k / 3] |= 1 << (k % 3);
+        }
+        return rows;
+    }
+
     /** {@code text} (digits and points) in {@link #DIGITS}, centred on {@code cx}, its top at {@code y}, shadowed. */
     static void tiny(GuiGraphics g, String text, int cx, int y, int ink) {
         int width = -1;
-        for (char c : text.toCharArray()) width += (c == '.' ? 1 : 3) + 1;
+        for (int i = 0; i < text.length(); i++) width += text.charAt(i) == '.' ? 2 : 4;
         int x = cx - width / 2, shadow = DuskArt.argb(Dusk.EDGE, 200);
-        for (char c : text.toCharArray()) {
+        for (int i = 0; i < text.length(); i++) {
+            char c = text.charAt(i);
             if (c == '.') {
                 g.fill(x + 1, y + 5, x + 2, y + 6, shadow);
                 g.fill(x, y + 4, x + 1, y + 5, ink);
@@ -244,15 +255,9 @@ final class HudWing {
                 continue;
             }
             if (c < '0' || c > '9') continue;
-            String d = DIGITS[c - '0'];
-            for (int k = 0; k < 15; k++) {
-                if (d.charAt(k) != '#') continue;
-                int px = x + k % 3, py = y + k / 3;
-                g.fill(px + 1, py + 1, px + 2, py + 2, shadow);
-            }
-            for (int k = 0; k < 15; k++) {
-                if (d.charAt(k) == '#') g.fill(x + k % 3, y + k / 3, x + k % 3 + 1, y + k / 3 + 1, ink);
-            }
+            int[] rows = DIGIT_ROWS[c - '0'];
+            DuskArt.bitmap(g, x + 1, y + 1, rows, 3, 5, shadow);
+            DuskArt.bitmap(g, x, y, rows, 3, 5, ink);
             x += 4;
         }
     }

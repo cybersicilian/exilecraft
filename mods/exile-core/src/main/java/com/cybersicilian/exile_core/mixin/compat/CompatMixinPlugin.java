@@ -19,6 +19,8 @@ import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
  * Trees' reading of it: local seasons, #1786; {@code jei} JEI: its start held off the join, #3009; {@code chiselsandbits}
  * Chisels & Bits: canonical reflection signatures, #3076; {@code accessories} Accessories: dyed model-drawn pieces, #3181; {@code draconicevolution} Draconic Evolution and {@code avaritia} Re:Avaritia: their machines by hand, design-calls-endgame-1211.md § 5; {@code punchy} Punchy!: its reload parses only mapped models, #3079;
  * {@code ambientsounds}, {@code entityculling} and CelesTech sky rendering: reuse frame-loop data, #3709;
+ * {@code fancymenu} defers the Compact resource picker index. {@code ferritecore} avoids empty copy buffers.
+ * {@code species} avoids formatting unrelated model keys during reload (#3709).
  * {@code geckolib} GeckoLib: share immutable linear animation keys in both profiles, #3709;
  * {@code carryon} Carry On: reuse registry key names across wildcard rules in both profiles, #3709; {@code werewolves} Werewolves: its forms on each species, #3059; {@code supplementaries} Supplementaries: flags in the wind). Without this, a missing target class is a
  * load error. {@link #postApply} feeds {@link com.cybersicilian.exile_core.compat.MixinAudit}, which reports the
@@ -67,6 +69,9 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
     private static final String DRACONIC = "com.cybersicilian.exile_core.mixin.compat.draconicevolution.";
     private static final String AVARITIA = "com.cybersicilian.exile_core.mixin.compat.avaritia.";
     private static final String CARRY_ON = "com.cybersicilian.exile_core.mixin.compat.carryon.";
+    private static final String FANCYMENU = "com.cybersicilian.exile_core.mixin.compat.fancymenu.";
+    private static final String FERRITECORE = "com.cybersicilian.exile_core.mixin.compat.ferritecore.";
+    private static final String SPECIES = "com.cybersicilian.exile_core.mixin.compat.species.";
     private static final String GECKOLIB = "com.cybersicilian.exile_core.mixin.compat.geckolib.";
     private static final String PUNCHY = "com.cybersicilian.exile_core.mixin.compat.punchy.";
     private static final String SUPPLEMENTARIES = "com.cybersicilian.exile_core.mixin.compat.supplementaries.";
@@ -75,11 +80,11 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
         if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.ambientsounds.AirPocketScannerMixin"))
-            return !Boolean.getBoolean("exilecraft.originalFrameLoops") && loaded("ambientsounds", "6.3.11");
+            return frameOption("airScan") && loaded("ambientsounds", "6.3.11");
         if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.entityculling.CullingRulesMixin"))
-            return !Boolean.getBoolean("exilecraft.originalFrameLoops") && loaded("entityculling", "1.12.2");
+            return frameOption("culling") && loaded("entityculling", "1.12.2");
         if (mixinClassName.equals(CELESTECH + "SkySpriteKeysMixin"))
-            return !Boolean.getBoolean("exilecraft.originalFrameLoops") && loaded("celestech", "0.601.2");
+            return frameOption("skyKeys") && loaded("celestech", "0.601.2");
         if (mixinClassName.startsWith(ASTIKOR)) return loaded("astikorcartsredux");
         if (mixinClassName.startsWith(PACK)) return loaded("sophisticatedbackpacks");
         if (mixinClassName.startsWith(FIRST_AID)) return loaded("firstaid");
@@ -92,6 +97,10 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.startsWith(BOTANIA)) return loaded("botania");
         if (mixinClassName.startsWith(WEATHERING)) return loaded("immersive_weathering");
         if (mixinClassName.startsWith(MOONLIGHT)) return loaded("moonlight");
+        if (mixinClassName.equals(CELESTECH + "CompactMeshMixin"))
+            return packColdAssets("meshes") && loaded("celestech", "0.601.2");
+        if (mixinClassName.equals(CELESTECH + "CompactVertexMixin"))
+            return optimize("vertex", true) && loaded("celestech", "0.601.2");
         if (mixinClassName.startsWith(CELESTECH)) return loaded("celestech");
         if (mixinClassName.startsWith(ARS)) return loaded("ars_nouveau");
         if (mixinClassName.startsWith(PARAGLIDER)) return loaded("paraglider");
@@ -101,9 +110,19 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.startsWith(ORITECH)) return loaded("oritech");
         if (mixinClassName.startsWith(SODIUM)) return loaded("sodium");
         if (mixinClassName.startsWith(FLYWHEEL)) return loaded("flywheel");
+        if (mixinClassName.equals(SPECIES + "CompactModelPrefixMixin"))
+            return optimize("modelPrefix", true) && loaded("species", "4.1");
+        if (mixinClassName.equals(FANCYMENU + "CompactPickerMixin"))
+            return packColdAssets("locations") && loaded("fancymenu", "3.11.0");
+        if (mixinClassName.equals(FERRITECORE + "CompactEmptyPatchMixin"))
+            return optimize("emptyPatch", true) && loaded("ferritecore", "7.0.3");
+        if (mixinClassName.equals(IRIS + "CompactSkyMixin"))
+            return compactOption("sky") && loaded("iris", "1.8.14-beta.1+mc1.21.1");
         if (mixinClassName.startsWith(IRIS)) return loaded("iris");
         if (mixinClassName.startsWith(PERCEPTION)) return loaded("perception");
         if (mixinClassName.startsWith(MONSTER_EXPANSION)) return loaded("monsterexpansion");
+        if (mixinClassName.equals(QUARK + "CompactTooltipMixin"))
+            return compactOption("tooltips") && loaded("quark", "4.1-489");
         if (mixinClassName.startsWith(QUARK)) return loaded("quark");
         if (mixinClassName.startsWith(APOTHIC)) return loaded("apothic_enchanting");
         if (mixinClassName.startsWith(APOTHEOSIS)) return loaded("apotheosis");
@@ -126,17 +145,37 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.startsWith(AVARITIA)) return loaded("avaritia");
         // Decide before linking client classes. Recheck the pinned bakes and their consumers on upgrades.
         if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.decocraft.CompactTextureSourceMixin"))
-            return loaded("decocraft", "3.0.11");
-        if (mixinClassName.startsWith(GECKOLIB))
-            return loaded("geckolib", "4.9.5");
+            return optimize("decocraft", true) && loaded("decocraft", "3.0.11");
+        if (mixinClassName.equals(GECKOLIB + "StreamGeometryMixin"))
+            return optimize("streamGeometry", true) && !Boolean.getBoolean("exilecraft.fullGeometryStrings")
+                    && loaded("geckolib", "4.9.5");
+        if (mixinClassName.startsWith(GECKOLIB)) return loaded("geckolib", "4.9.5");
         if (mixinClassName.equals(CARRY_ON + "CompactRegistryNamesMixin"))
-            return loaded("carryon", "2.2.6");
+            return optimize("registryNames", true) && loaded("carryon", "2.2.6");
         if (mixinClassName.equals(PUNCHY + "CompactTuningMixin"))
-            return loaded("punchy", "3.2c");
+            return optimize("punchy", true) && loaded("punchy", "3.2c");
         if (mixinClassName.startsWith(PUNCHY)) return loaded("punchy");
         if (mixinClassName.startsWith(SUPPLEMENTARIES)) return loaded("supplementaries");
         if (mixinClassName.startsWith(WEREWOLVES)) return loaded("werewolves");
         return true;
+    }
+
+    // Loader selection happens before game settings exist. Explicit launcher choices override
+    // the profile only. The mod version and the existing diagnostic bypasses still apply.
+    private static boolean optimize(String key, boolean fallback) {
+        return Boolean.parseBoolean(System.getProperty("exilecraft.optimize." + key, Boolean.toString(fallback)));
+    }
+
+    private static boolean frameOption(String key) {
+        return optimize(key, true) && !Boolean.getBoolean("exilecraft.originalFrameLoops");
+    }
+
+    private static boolean compactOption(String key) {
+        return optimize(key, Boolean.getBoolean("exilecraft.compact"));
+    }
+
+    private static boolean packColdAssets(String key) {
+        return compactOption(key) && !Boolean.getBoolean("exilecraft.eagerClientAssets");
     }
 
     private static boolean loaded(String modId, String version) {

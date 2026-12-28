@@ -85,26 +85,65 @@ function Read-Events([hashtable]$State, [string]$Log, [datetime]$Started) {
         $file.Position = $State.Offset
         $reader = [IO.StreamReader]::new($file)
         while ($null -ne ($line = $reader.ReadLine())) {
-            if ($line -match 'OutOfMemoryError|Packet too large|This crash report has been saved to|Unable to get the slotType from slotReference') {
+            if ($line -match '\[CHAT\]') { continue }
+            if ($line -match 'OutOfMemoryError|Packet too large|packet.*2097151|This crash report has been saved to|Unable to get the slotType from slotReference') {
                 $State.ErrorSeen = $true
             }
-            if ($line -match 'Graphics: compact multiplayer on ') { $State.CompactObserved = $true }
+            if ($line -match 'Graphics: compact multiplayer on ') {
+                $State.CompactObserved = $true
+                # HardwareProbe reports Runtime.maxMemory and the actual framebuffer once, on first use.
+                # Keep just the numbers. A missing marker must not silently reuse command-line settings.
+                if ($line -match ', ([0-9]{1,6}) threads, heap ([0-9]{1,9}) MB, RAM [0-9]{1,9} MB, ([0-9]{1,12}) px$') {
+                    $State.JavaThreads = [int]$Matches[1]
+                    $State.Heap = [int]$Matches[2]
+                    $State.Pixels = [long]$Matches[3]
+                }
+            }
             if ($line -match 'ModernFix/.*Game took .+ seconds to start') { $State.Phase = 'title' }
             if ($line -match 'ConnectScreen/.*Connecting to ') {
                 $State.Phase = 'connecting'
                 $State.Attempts++
+                $State.UdpAt = $null
+                $State.NetworkAt = $null
+                $State.Public = $line -match 'Connecting to play\.mc\.iancaltabiano\.com(?:[:,\s]|$)'
                 $State.Player = $false
                 $State.InGame = $false
             }
             if ($line -match 'Client on ClientOnly mode disconnect|Client disconnected with reason') {
                 $State.Phase = 'menu'
             }
-            if ($State.Phase -eq 'connecting') {
+            if ($State.Attempts -gt 0 -and $line -match '\[Auth Me/\]: Adding auth button to the multiplayer screen') {
+                $State.Phase = 'menu'
+            }
+            if ($line -match '\]: Stopping!') {
+                $State.Phase = 'stopping'
+            }
+            # A return to the title after death has no ClientOnly line in some builds.
+            # Neither UDP loss nor stopping chunk workers is sufficient on its own.
+            if ($State.Phase -in 'world','unverified' -and
+                $line -match '^\[[^\]]* (\d\d:\d\d:\d\d\.\d\d\d)\] .*\[(dev\.ryanhcode\.sable\.Sable/\]: Client UDP channel inactive|DragonLib Networking System/\]: Shutting down network threads\.|ChunkBuilder/\]: Stopping worker threads)') {
+                $event = $Matches[2]
+                $at = [timespan]::Parse($Matches[1],[cultureinfo]::InvariantCulture).TotalMilliseconds
+                if ($event.StartsWith('dev.')) {
+                    $State.UdpAt = $at
+                    $State.NetworkAt = $null
+                } elseif ($null -ne $State['UdpAt']) {
+                    $elapsed = ($at - $State.UdpAt + 86400000) % 86400000
+                    if ($event.StartsWith('DragonLib') -and $elapsed -le 3000) {
+                        $State.NetworkAt = $elapsed
+                    } elseif ($event.StartsWith('ChunkBuilder') -and $null -ne $State['NetworkAt'] -and
+                              $State.NetworkAt -le $elapsed -and $elapsed -le 5000) {
+                        $State.Phase = 'menu'
+                    }
+                }
+            }
+            if ($State.Phase -in 'connecting','unverified') {
                 if ($line -match 'Received client damage model attachment sync, holderType=net.minecraft.client.player.LocalPlayer') {
                     $State.Player = $true
                 }
                 if ($line -match 'ModernFix/.*Time from main menu to in-game was ') { $State.InGame = $true }
                 if ($State.Player -and $State.InGame) { $State.Phase = 'world'; $State.Entries++ }
+                elseif ($State.InGame) { $State.Phase = 'unverified' }
             }
         }
         $State.Offset = $file.Position
@@ -136,7 +175,8 @@ function Watch-Client {
     $build = Read-ManagedGame $root
     $os = Get-CimInstance -ClassName Win32_OperatingSystem -Property TotalVisibleMemorySize
     $total = [math]::Round($os.TotalVisibleMemorySize / 1024)
-    $file = Join-Path $OutputDirectory ('exilecraft-' + [guid]::NewGuid().ToString('N') + '.csv')
+    $session = [guid]::NewGuid().ToString('N')
+    $file = Join-Path $OutputDirectory ('exilecraft-' + $session + '.csv')
     $clock = [Diagnostics.Stopwatch]::StartNew()
     $client = $null
     Write-Host 'Waiting for the active game. Use Exilecraft to start it.'
@@ -151,7 +191,7 @@ function Watch-Client {
     $flags = $client.Flags
     $client = $client.Process
     $clock.Restart()
-    $state = @{ Phase='loading'; CompactObserved=$false; Offset=0L; Attempts=0; Entries=0; ErrorSeen=$false; Player=$false; InGame=$false }
+    $state = @{ Phase='loading'; Public=$false; CompactObserved=$false; JavaThreads=$null; Heap=$null; Pixels=$null; Offset=0L; Attempts=0; Entries=0; ErrorSeen=$false; Player=$false; InGame=$false }
     $since = $client.StartTime.ToUniversalTime()
     Write-Host "Recording local measurements in $file"
     while ($clock.Elapsed.TotalMinutes -lt $Minutes) {
@@ -161,16 +201,21 @@ function Watch-Client {
         $mem = Get-CimInstance -ClassName Win32_PerfFormattedData_PerfOS_Memory -Property AvailableMBytes,PagesInputPersec,CommittedBytes,CommitLimit
         $gpu = Read-GpuMemory $client.Id
         if ($client.HasExited) { break }
-        [pscustomobject]@{
+        $row = [pscustomobject]@{
+            Session=$session
             BuildSHA256=$build.Build
-            ElapsedSeconds=[math]::Round($clock.Elapsed.TotalSeconds,1)
+            ElapsedSeconds=$clock.Elapsed.TotalSeconds.ToString('F3', [cultureinfo]::InvariantCulture)
             Phase=$state.Phase
+            PublicServer=$state.Public
             Attempts=$state.Attempts
             WorldEntries=$state.Entries
             ErrorSeen=$state.ErrorSeen
             HeapLimitMiB=$flags.HeapLimitMiB
             CompactRequested=$flags.CompactRequested
             CompactObserved=$state.CompactObserved
+            ObservedHeapMiB=$state.Heap
+            ObservedProcessors=$state.JavaThreads
+            InitialPixels=$state.Pixels
             SystemMiB=$total
             AvailableMiB=$mem.AvailableMBytes
             SystemCommitMiB=[math]::Round($mem.CommittedBytes / 1MB)
@@ -181,10 +226,30 @@ function Watch-Client {
             PrivateCommitMiB=[math]::Round($client.PrivateMemorySize64 / 1MB)
             GpuDedicatedMiB=if ($gpu) {$gpu.Dedicated}
             GpuSharedMiB=if ($gpu) {$gpu.Shared}
-        } | Export-Csv -LiteralPath $file -Append -NoTypeInformation -Encoding UTF8
+        }
+        $row | Export-Csv -LiteralPath $file -Append -NoTypeInformation -Encoding UTF8
         Start-Sleep -Seconds $IntervalSeconds
     }
     Read-Events $state $build.Log $since
+    # Flush final log markers even if Java exited after the previous poll.
+    # Never turn an exit into a fake sample of zero (or stale) memory.
+    if (Test-Path -LiteralPath $file) {
+        $row.ElapsedSeconds = $clock.Elapsed.TotalSeconds.ToString('F3', [cultureinfo]::InvariantCulture)
+        $row.Phase = 'end'
+        $row.PublicServer = $state.Public
+        $row.Attempts = $state.Attempts
+        $row.WorldEntries = $state.Entries
+        $row.ErrorSeen = $state.ErrorSeen
+        $row.CompactObserved = $state.CompactObserved
+        $row.ObservedHeapMiB = $state.Heap
+        $row.ObservedProcessors = $state.JavaThreads
+        $row.InitialPixels = $state.Pixels
+        foreach ($field in 'AvailableMiB','SystemCommitMiB','SystemCommitLimitMiB','PagesInputPerSec',
+                'WorkingSetMiB','PeakWorkingSetMiB','PrivateCommitMiB','GpuDedicatedMiB','GpuSharedMiB') {
+            $row.$field = $null
+        }
+        $row | Export-Csv -LiteralPath $file -Append -NoTypeInformation -Encoding UTF8
+    }
     Write-Host ('Observed {0} connection attempts, {1} world entries, error marker {2}.' -f $state.Attempts,$state.Entries,$state.ErrorSeen)
 }
 

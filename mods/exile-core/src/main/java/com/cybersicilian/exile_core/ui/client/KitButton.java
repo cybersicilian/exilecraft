@@ -44,9 +44,7 @@ public final class KitButton extends AbstractButton {
         int ink = DuskArt.opaque(!active ? Dusk.MARK : lit ? Dusk.GILT_HI : Dusk.GILT);
         HudGlyph mark = glyph.get();
         int gx = x + (w - HudGlyph.SIZE) / 2, gy = y + (h - HudGlyph.SIZE) / 2;
-        for (int j = 0; j < HudGlyph.SIZE; j++) {
-            for (int i = 0; i < HudGlyph.SIZE; i++) if (mark.at(i, j)) g.fill(gx + i, gy + j, gx + i + 1, gy + j + 1, ink);
-        }
+        DuskArt.bitmap(g, gx, gy, mark.rows(), HudGlyph.SIZE, HudGlyph.SIZE, ink);
     }
 
     @Override

@@ -12,6 +12,32 @@ import net.minecraft.util.Mth;
 public final class DuskArt {
     private DuskArt() {}
 
+    /** Launcher option read once at class initialization. Off preserves the original one-pixel fills. */
+    public static final boolean BATCH_HUD = Boolean.parseBoolean(System.getProperty("exilecraft.optimize.hud", "true"));
+
+    /** Draw contiguous runs in a row, low bit at the left. No change to colour, row order or blending. */
+    public static void inkRow(GuiGraphics g, int x, int y, int mask, int argb) {
+        while (mask != 0) {
+            int first = Integer.numberOfTrailingZeros(mask);
+            if (!BATCH_HUD) {
+                g.fill(x + first, y, x + first + 1, y + 1, argb);
+                mask &= mask - 1;
+                continue;
+            }
+            int end = first + Integer.numberOfTrailingZeros(~(mask >>> first));
+            g.fill(x + first, y, x + end, y + 1, argb);
+            // Add one to the lowest run and clear it, including runs reaching the sign bit.
+            mask &= mask + Integer.lowestOneBit(mask);
+        }
+    }
+
+    /** Draw the low width bits of each of the first height rows of a monochrome bitmap. */
+    public static void bitmap(GuiGraphics g, int x, int y, int[] rows, int width, int height, int argb) {
+        if (width <= 0) return;
+        int clip = width >= Integer.SIZE ? -1 : (1 << width) - 1;
+        for (int j = 0; j < height; j++) inkRow(g, x, y + j, rows[j] & clip, argb);
+    }
+
     public static int argb(int rgb, int alpha) { return Mth.clamp(alpha, 0, 255) << 24 | rgb & 0xFFFFFF; }
 
     public static int opaque(int rgb) { return 0xFF000000 | rgb; }
