@@ -8,13 +8,17 @@ import com.cybersicilian.exile_wilderness.world.landmark.LandmarkDiscovery;
 import com.cybersicilian.exile_wilderness.world.rings.RingInstaller;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import it.unimi.dsi.fastutil.longs.LongSet;
+import java.util.Map;
+import java.util.WeakHashMap;
 import java.util.function.BiConsumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ChunkTrackingView;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.neoforged.fml.event.lifecycle.InterModProcessEvent;
 
@@ -34,7 +38,8 @@ public final class Discoveries extends SavedData {
     /** key -> {by, uuid, day}: who found it first. */
     private final CompoundTag firsts;
 
-    // Public exploration is the union of occupied chunks. No player IDs, times or trails.
+    // Only the union is saved. Views belong to this world and expire with the player object.
+    private final Map<ServerPlayer, ChunkTrackingView> lastViews = new WeakHashMap<>();
     private final LongSet visited = new LongOpenHashSet();
 
     private static Discoveries load(CompoundTag tag, HolderLookup.Provider registries) {
@@ -47,7 +52,26 @@ public final class Discoveries extends SavedData {
         if (player.serverLevel() != player.server.overworld() || player.isSpectator()
                 || player instanceof net.neoforged.neoforge.common.util.FakePlayer) return;
         Discoveries data = of(player.server);
-        if (data.visited.add(player.chunkPosition().toLong())) data.setDirty();
+        // ChunkMap already clamps each client's request to the server limit. The
+        // tracking border includes an extra loading ring, outside the actual view.
+        ChunkTrackingView view = player.getChunkTrackingView();
+        if (!(view instanceof ChunkTrackingView.Positioned area) || !area.center().equals(player.chunkPosition())) return;
+        if (view.equals(data.lastViews.put(player, view))) return;
+        if (reveal(area, data.visited)) data.setDirty();
+    }
+
+    /** Merge only the inner tracking view. No generation, level lookups or interpolation between centres. */
+    static boolean reveal(ChunkTrackingView.Positioned area, LongSet visible) {
+        int cx = area.center().x;
+        int cz = area.center().z;
+        int radius = area.viewDistance();
+        int before = visible.size();
+        for (int x = cx - radius; x <= cx + radius; x++) {
+            for (int z = cz - radius; z <= cz + radius; z++) {
+                if (area.isInViewDistance(x, z)) visible.add(ChunkPos.asLong(x, z));
+            }
+        }
+        return visible.size() != before;
     }
 
     private Discoveries(CompoundTag firsts) {

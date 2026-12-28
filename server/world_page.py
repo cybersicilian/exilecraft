@@ -15,7 +15,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 if not Path(__file__).with_name('templates.py').exists():
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools/structures'))
 from templates import read_nbt
-from world_atlas import Exploration
+from world_atlas import Exploration, minimum_view
 
 LIMIT = 32 * 1024 * 1024
 # Only fixed descriptions. Never publish raw notes, personal names, coordinates or arbitrary arguments.
@@ -143,8 +143,12 @@ def snapshot(world, online):
                 atlas.learn(read(old))
             except (OSError,ValueError,IndexError,EOFError,struct.error):
                 continue
+        # Persist centres first. Storing expanded cells would grow fog clearance on every refresh.
         atlas.retain(world)
-    atlas.visit_log(discoveries.get('visited', []))
+        atlas.chunks=minimum_view(atlas.chunks)
+    else:
+        # The game's union is already masked per player. Never expand it a second time.
+        atlas.visit_log(discoveries['visited'])
     geography=atlas.render(world,[ident for ident,_ in sites[:250]],read,read_nbt)
     events = timeline(saved('exile_legends_chronicle').get('entries', []), known)
     items, distance = finds(read(p, nbt=False)['stats'] for p in sorted(world.glob('stats/*.json')))

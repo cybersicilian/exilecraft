@@ -5,12 +5,14 @@ import com.cybersicilian.exile_wilderness.world.globe.GlobeLayers;
 import com.cybersicilian.exile_wilderness.world.landmark.LandmarkDiscovery;
 import com.cybersicilian.exile_wilderness.world.landmark.RecordDims;
 import com.mojang.authlib.GameProfile;
+import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import java.util.List;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ChunkTrackingView;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.ChunkPos;
@@ -34,6 +36,27 @@ public final class PlacesBelowGameTest {
             new GameProfile(UUID.fromString("4a7e0000-0000-4000-8000-000000002760"), "places_below_test");
 
     private PlacesBelowGameTest() {
+    }
+
+    @GameTest(template = "empty")
+    public static void publicMapUnionsInnerViewsAndLeavesTheLoadingRingHidden(GameTestHelper helper) {
+        LongOpenHashSet seen = new LongOpenHashSet();
+        var near = new ChunkTrackingView.Positioned(new ChunkPos(-4, 5), 2);
+        var far = new ChunkTrackingView.Positioned(new ChunkPos(40, 0), 8);
+        if (!Discoveries.reveal(near, seen) || seen.size() != 25 || Discoveries.reveal(near, seen)
+                || !Discoveries.reveal(far, seen) || !seen.contains(ChunkPos.asLong(-6, 3))
+                || !seen.contains(ChunkPos.asLong(48, 0)) || seen.contains(ChunkPos.asLong(48, 8))
+                || seen.contains(ChunkPos.asLong(49, 0)) || seen.contains(ChunkPos.asLong(15, 0))) {
+            helper.fail("Map must retain both view distances without revealing corners, preload ring or gaps");
+            return;
+        }
+        int before = seen.size();
+        var step = new ChunkTrackingView.Positioned(new ChunkPos(-3, 5), 2);
+        if (!Discoveries.reveal(step, seen) || seen.size() != before + 5) {
+            helper.fail("Stepping east should add one column to the shared view");
+            return;
+        }
+        helper.succeed();
     }
 
     @GameTest(template = "empty")

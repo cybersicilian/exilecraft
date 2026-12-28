@@ -11,7 +11,7 @@ const glyphs={
 function icon(k){
   return `<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="${glyphs[k]}"/></svg>`;
 }
-function pinIcon(kind){
+export function pinIcon(kind){
   if(["Land","Region","Peak"].includes(kind)) return icon("mountain");
   if(["River","Lake","Sea"].includes(kind)) return icon("water");
   return icon(kind==="Village"?"home":"flag");
@@ -19,17 +19,13 @@ function pinIcon(kind){
 function control(action,title){
   return `<button type="button" data-cmd="${action}" aria-label="${title}" title="${title}">${icon(action)}</button>`;
 }
-export function atlas(s){
+export function atlas(s,directory){
   const {pins,tiles,limited}=s.atlas??{pins:[],tiles:[]};
-  const choices=pins.map(([i,x,z])=>{
-    const r=s.sites[i];
-    return `<button type="button" class="destination" data-site="${i}" data-x="${x}" data-z="${z}">
-      ${pinIcon(r.kind)}<span><b>${r.name}</b><small>${r.kind} · Day ${r.day}</small></span>${icon("locate")}</button>`;
-  }).join("");
   return `<section class="world-map" aria-labelledby="map-title" id="atlas">
-    <h2 id="map-title">${icon("map")}World map<span>Overworld</span></h2>
     <explorer-map>
       <template>${JSON.stringify(tiles)}</template>
+      <div class="chart">
+      <h2 id="map-title">${icon("map")}Overworld<span class="readout" aria-live="polite"></span></h2>
       <div class="viewport" aria-label="Overworld. Arrow keys pan, plus and minus zoom, Home fits the map." tabindex="0">
         <svg class="mist" aria-hidden="true" width="100%" height="100%">
           <filter id="clouds" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
@@ -44,45 +40,31 @@ export function atlas(s){
         <div class="fogkey"><i></i>Unexplored</div>
         ${!s.atlas?'<p class="unknown">Waiting for the first map report from the server.</p>':tiles.length||pins.length?"":'<p class="unknown">The terrain will appear as players explore.</p>'}
       </div>
-      <div class="directory"><h3>Places <span>${pins.length}</span></h3>
-        <div class="destinations">${choices||'<p>Discovered places will appear here when their positions are known.</p>'}</div>
-        <div class="readout" aria-live="polite"></div>
+      ${limited?'<p class="caption">Some explored terrain exceeds the map limit.</p>':""}
       </div>
+      <div class="directory">${directory}</div>
     </explorer-map>
-    <p class="caption">Only visited chunks and inked atlas terrain are visible. A discovered place can have its centre in the fog.${limited?" Some terrain is outside this report’s display limit.":""}</p>
   </section>`;
 }
 
 export const atlasStyle=`
-.world-map{margin-top:30px}
-[data-jump]{min-height:0;text-align:left;color:var(--sky);padding:0;line-height:inherit;font:inherit}
-.map-pin,.map-pin:hover{line-height:1.35}
-
-.world-map h2 span,.directory h3 span{font-size:12px;font-weight:600;color:var(--sky);background:#193544;border-radius:4px;padding:3px 8px;letter-spacing:.03em}
-explorer-map{display:grid;grid-template-columns:minmax(0,1fr) minmax(245px,26%);margin-top:15px;border:1px solid #334b5d;border-radius:10px;overflow:hidden;background:#0e1e2c}
-.viewport{height:432px;position:relative;isolation:isolate;overflow:hidden;touch-action:none;cursor:grab;user-select:none;background:radial-gradient(ellipse at 57% 34%,#243f50,#112636 78%);color:#f6d498}
+explorer-map{display:grid;grid-template-columns:minmax(0,1fr) minmax(366px,35%);gap:18px;--height:clamp(474px,calc(100svh - 262px),760px)}
+.chart{display:flex;flex-direction:column;min-width:0;min-height:var(--height)}
+.chart h2{padding:0 14px;min-height:46px;flex-wrap:wrap;gap:8px}
+.readout{margin-left:auto;color:var(--dim);font-weight:500;font-size:12px;letter-spacing:0;overflow-wrap:anywhere}
+.readout b{color:var(--sky);margin-right:10px}
+.directory{display:flex;min-width:0;flex-direction:column;gap:14px;height:var(--height)}
+.viewport{flex:1;position:relative;isolation:isolate;overflow:hidden;touch-action:none;cursor:grab;user-select:none;background:radial-gradient(ellipse at 57% 34%,#234051,#102332 78%);border-top:1px solid var(--rule);color:var(--gold)}
 .viewport:focus-visible{outline-offset:-3px}
 .viewport:active{cursor:grabbing}
 .viewport canvas,.mist,.pins{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.mist{opacity:.48}
-.directory{display:flex;min-width:0;flex-direction:column;border-left:1px solid #334b5d;max-height:432px}
-.directory h3{margin:0;font-size:14px;font-weight:650;padding:15px 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--rule)}
-.destinations{overflow:auto;scrollbar-color:#465b69 transparent}
-.destination{border-radius:0;display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:13px 16px;border-block-end:1px solid #273946;line-height:1.45}
-.destination svg:first-child{color:var(--gold)}
-.destination svg:last-child{margin-left:auto;width:16px}
-.destination b{display:block;font-size:14px;overflow-wrap:anywhere}
-.destination small{font-weight:450}
-.destination:hover,.destination.active{background:#1c3647;text-decoration:none;box-shadow:inset 3px 0 var(--gold);color:var(--gold)}
-.destination:focus-visible{outline-offset:-3px}
-.destinations p,.readout{font-size:13px;color:var(--dim);padding:14px 16px}
-.readout{margin-top:auto;background:#0a1723;border-top:1px solid var(--rule);font-variant-numeric:tabular-nums}
-.readout b{display:block;color:var(--gold);margin-bottom:3px}
+.mist{opacity:.46}
+.map-pin,.map-pin:hover{line-height:1.35}
 .north,.tools,.fogkey,.ruler{position:absolute;z-index:4}
 .north{top:14px;left:16px;width:42px;text-align:center;font:bold 13px Georgia,serif;pointer-events:none}
 .north svg{width:42px;display:block}
 .tools{top:15px;right:14px;display:grid;gap:3px}
-.tools button{display:grid;place-items:center;color:#eff7f9;background:#071723eb;border:1px solid #49606e;min-width:40px;min-height:40px;padding:0}
+.tools button{display:grid;place-items:center;color:#f4dbac;background:#201f1bf2;border:1px solid #867152;min-width:40px;min-height:40px;padding:0}
 .tools button:hover{background:#213c4e;color:var(--gold)}
 .tools button:last-child{margin-top:6px}
 .ruler,.fogkey{bottom:14px;font:600 12px/1.5 system-ui;color:#e6edf0;background:#0c1c28df;border-radius:4px;padding:5px 9px;pointer-events:none}
@@ -93,7 +75,7 @@ explorer-map{display:grid;grid-template-columns:minmax(0,1fr) minmax(245px,26%);
 .map-pin{position:absolute;display:flex;align-items:center;pointer-events:auto;gap:6px;color:#fff;transform:translate(-16px,-33px);padding:0;z-index:1}
 .map-pin svg{width:32px;height:32px;padding:5px;color:#142535;background:#ffce85;border:2px solid #ffeaac;border-radius:50%;box-shadow:0 2px 9px #000a}
 .map-pin:before{content:"";position:absolute;top:30px;left:11px;border:5px solid transparent;border-top:7px solid #ffda97}
-.map-pin span{background:#071824ed;border-radius:4px;padding:4px 8px;font-size:13px;white-space:nowrap;max-width:160px;overflow:hidden;text-overflow:ellipsis}
+.map-pin span{background:#071824ed;border-radius:4px;padding:4px 8px;font-size:13px;white-space:nowrap;max-width:210px;overflow:hidden;text-overflow:ellipsis}
 .map-pin.flip{flex-direction:row-reverse;transform:translate(calc(-100% + 16px),-33px)}
 .map-pin.flip:before{right:11px;left:auto}
 .map-pin.active,.map-pin:hover,.map-pin:focus-visible{z-index:3}
@@ -103,24 +85,24 @@ explorer-map{display:grid;grid-template-columns:minmax(0,1fr) minmax(245px,26%);
 .map-pin.active span{color:#acf6ff}
 .map-pin[hidden],.map-pin.small:not(:hover):not(:focus-visible):not(.active) span{display:none}
 .unknown{position:absolute;top:45%;width:100%;text-align:center;color:#dee7ed;padding:0 65px;pointer-events:none}
-explorer-map.expanded{position:fixed;inset:10px;z-index:99;margin:0;box-shadow:0 0 0 20px #050e17}
-.expanded .viewport{height:100%}
-.expanded .directory{max-height:calc(100dvh - 22px)}
+explorer-map.expanded{position:fixed;inset:8px;z-index:99;margin:0;background:var(--night);box-shadow:0 0 0 12px var(--night);grid-template-columns:1fr}
+.expanded .directory{display:none}
+.expanded .chart{min-height:0}
 body:has(.expanded){overflow:hidden}
-@media(max-width:740px){
-  explorer-map{grid-template-columns:1fr}
-  .viewport{height:338px}
-  .directory{max-height:226px;border-left:none;border-top:1px solid #334b5d}
-  .directory h3{padding:8px 14px}
-  .destination{padding:9px 14px}
-  .readout{padding:9px 14px}
-  .readout b{display:inline;margin-right:10px}
-  explorer-map.expanded{grid-template-rows:minmax(0,1fr) auto}
-  .expanded .directory{max-height:30dvh}
+@media(max-width:830px){
+  explorer-map{grid-template-columns:minmax(0,1fr);gap:12px}
+  .chart{min-height:0;height:clamp(340px,47svh,492px)}
+  .chart h2{min-height:40px;padding:4px 10px;font-size:16px}
+  .expanded .chart{height:100%}
+  .directory{height:auto;gap:12px}
+  .readout{font-size:11px}
   .north{top:10px;left:8px;transform:scale(.85)}
   .tools{right:8px;top:8px}
-  .map-pin span{max-width:116px}
+  .map-pin span{max-width:min(156px,42vw)}
   .fogkey,.ruler{bottom:8px;font-size:11px}
+}
+@media(max-width:500px){
+ .readout b{display:none}
 }
 `;
 
@@ -157,13 +139,16 @@ class ExplorerMap extends HTMLElement{
       pin.className='map-pin';pin.title=label;pin.setAttribute('aria-label','Locate '+label);
       pin.append(button.querySelector('svg').cloneNode(true),span);q('.pins').append(pin);
       const item={x:+button.dataset.x,z:+button.dataset.z,button,pin,label};
-      pin.onclick=button.onclick=()=>pick(item);
+      pin.onclick=()=>pick(item);
       return item;
     });
     let W,H,ratio,chosen=null,frame=0;
     const state=this.initial||{x:0,z:0,scale:1,auto:true,wide:false};
     const project=(x,z)=>[(x-state.x)*state.scale+W/2,(z-state.z)*state.scale+H/2];
     const boxes=tiles.map(t=>t.box);
+    const chunks=tiles.filter(t=>t.span===16).length;
+    const summary=[[chunks,'chunk'],[tiles.length-chunks,'sheet']].filter(([n])=>n)
+      .map(([n,unit])=>n.toLocaleString('en-US')+' '+unit+(n===1?'':'s')).join(' · ');
     const all=boxes.concat(places.map(p=>[p.x,p.z,p.x,p.z]));
     function fit(bounds){
       if(!bounds.length) return;
@@ -229,10 +214,10 @@ class ExplorerMap extends HTMLElement{
       if(p){
         const b=document.createElement('b');b.textContent=p.label;
         info.append(b,'X '+p.x+' · Z '+p.z);
-        const box=p.button.parentElement;
-        if(p.button.offsetTop-box.offsetTop<box.scrollTop || p.button.offsetTop-box.offsetTop+p.button.offsetHeight>box.scrollTop+box.clientHeight)
-          box.scrollTop=p.button.offsetTop-box.offsetTop;
-      }else info.textContent='Drag to pan · Scroll or pinch to zoom';
+        const box=p.button.closest('.scroll');
+        const delta=p.button.getBoundingClientRect().top-box.getBoundingClientRect().top;
+        if(!p.button.closest('tr').hidden && (delta<32||delta+p.button.offsetHeight>box.clientHeight)) box.scrollTop+=delta-32;
+      }else info.textContent=summary;
     }
     function pick(p){
       state.x=p.x;state.z=p.z;state.auto=false;
@@ -310,7 +295,7 @@ class ExplorerMap extends HTMLElement{
       e.preventDefault();
     };
     this.camera=()=>({...state,selection:chosen&&[chosen.x,chosen.z,chosen.label]});
-    this.jump=id=>{const p=places.find(p=>p.button.dataset.site===id);if(p){pick(p);view.focus();view.scrollIntoView({block:'center'})}};
+    this.jump=id=>{const p=places.find(p=>p.button.dataset.site===id);if(p){pick(p);view.focus({preventScroll:true});if(view.getBoundingClientRect().bottom<100||view.getBoundingClientRect().top<0)view.scrollIntoView({block:'center'})}};
     this.restore=value=>{
       if(!value)return;
       Object.assign(state,value);

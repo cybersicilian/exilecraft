@@ -157,6 +157,14 @@ def surface(chunk):
     return ''.join(result)
 
 
+def minimum_view(centres):
+    # 1.21.1 ChunkMap.getPlayerViewDistance clamps requested distance to at
+    # least two. Older saves lack the request. ChunkTrackingView's inner
+    # footprint at two is exactly 5x5. The outside preload ring stays hidden.
+    return {(x+dx,z+dz) for x,z in centres for dx in range(-2,3) for dz in range(-2,3)
+            if -1875000<=x+dx<1875000 and -1875000<=z+dz<1875000}
+
+
 class Exploration:
     def __init__(self):
         self.chunks=set()
@@ -165,7 +173,7 @@ class Exploration:
 
     def learn(self,body):
         self.sheets.update(sheet_refs(body))
-        # A saved overworld footfall is evidence only for its chunk. Never retain player identity or position.
+        # Keep centre cells separate until the save format is known. Never persist identity or exact position.
         pos=body.get('Pos',[])
         if (overworld(body) and len(pos)==3 and all(isinstance(n,(float,int)) and abs(n)<=30000000 for n in pos)):
             self.chunks.add((math.floor(pos[0]/16),math.floor(pos[2]/16)))
@@ -215,7 +223,7 @@ class Exploration:
                 if tile: tiles.append(tile)
             except errors:
                 continue
-        # Visit evidence determines all reads. Generated chunks, saved centres of regions and
+        # View evidence determines all reads. Generated chunks, saved centres of regions and
         # discovery labels never authorize terrain. Never interpolate between two positions.
         for x,z in sorted(self.chunks)[:MAX_TILES]:
             try:

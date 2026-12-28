@@ -1,4 +1,4 @@
-import {atlas,atlasStyle} from "./atlas.mjs";
+import {atlas,atlasStyle,pinIcon} from "./atlas.mjs";
 // Standard game calendar from Reckonings.FALL. The event date and overworld day can diverge.
 const months="Thaw Sowing Blossom Haying Highsun Reaping Cider Leaffall Salting Frost Longnight Hunger".split(" ");
 const seasons=["Spring","Summer","Autumn","Winter"];
@@ -33,55 +33,61 @@ function relative(seconds){
   return mins<60?mins+" min ago":mins<1440?Math.floor(mins/60)+" h ago":Math.floor(mins/1440)+" d ago";
 }
 function banner(s){
-  if(!s) return '<div class="hero"><label>Exilecraft</label><h1>World almanac</h1><p>Waiting for the first world report.</p></div>';
+  if(!s) return '<div class="hero"><h1>World almanac</h1><p>Waiting for the first world report.</p></div>';
   const d=s.date===null?null:calendar(s.date), stale=Date.now()/1000-s.updated>360;
-  const facts=[
-    ["Places",fmt(s.totals[0]),"Places found"],["Blocks",fmt(s.totals[2]),"Finds recorded"],
-    ["Chronicle",fmt(s.totals[1]),"History entries"],["Travel",fmt(Math.round(s.distance/100)/10)+" km","Travelled"]
-  ];
+  const travel=s.distance<1000?fmt(s.distance)+" m":fmt(Number((s.distance/1000).toPrecision(3)))+" km";
   return `<div class="hero">
-   <div class="kicker">World almanac <i></i> Day ${fmt(s.day)}</div>
-   <h1>${d?d.date:"Day "+fmt(s.day)}</h1>
-   <p>${d?d.year+" &nbsp; · &nbsp; "+d.season:"Overworld"}</p>
-   <div class="conditions">${icon("Time")}${clock(s.minute)} <i></i> ${icon(s.weather)}${s.weather}</div>
-   <div class="status ${stale?"late":""}"><b>${stale?"Last report":s.online.join(" / ")+" online"}</b>
-   <small>Checked ${relative(s.updated)}</small></div>
-  </div>
-  <dl>${facts.map(([k,n,title])=>`<div>${icon(k)}<dt>${title}</dt><dd>${n}</dd></div>`).join("")}</dl>`;
+   <div><h1>World almanac</h1>
+    <p class="date">${d?`<b>${d.date}</b> · ${d.year} · ${d.season} · `:""}Day ${fmt(s.day)}</p></div>
+   <div class="conditions">
+    <span class="status ${stale?"late":""}" title="Checked ${relative(s.updated)}">${stale?"Last report "+relative(s.updated):s.online.join(" / ")+" online"}</span>
+    <span>${icon("Time")}${clock(s.minute)}</span>
+    <span>${icon(s.weather)}${s.weather}</span>
+    <span title="Total distance travelled" aria-label="Total distance travelled ${travel}">${icon("Travel")}${travel}</span>
+   </div>
+  </div>`;
 }
 
 function registry(s) {
-  const categories=["Places","Blocks","Crafts","Creatures"];
-  const rows=[...s.sites,...s.items];
-  const mapped=new Set(s.atlas?.pins.map(pin=>pin[0]));
+  const categories=["Places","Blocks","Crafts","Creatures"],rows=[...s.sites,...s.items];
+  const mapped=new Map((s.atlas?.pins??[]).map(([i,x,z])=>[i,[x,z]]));
   const verbs={Blocks:"Mined",Crafts:"Crafted",Creatures:"Defeated"};
   const cut=s.totals[0]>s.sites.length||s.totals[2]>s.items.length;
-  return `<section id="finds">
-    <h2>${icon("Compass")}Discoveries</h2>
-    <div class="filter"><div class="choices">${["All",...categories].map(k=>`<button data-group="${k}" aria-pressed="${k==="All"}">${k}</button>`).join("")}</div>
+  return `<section id="finds" aria-labelledby="find-title">
+    <div class="heading"><h2 id="find-title">${icon("Compass")}Discoveries</h2>
     <label class="search">${icon("Search")}<input aria-label="Search discoveries" type="search" placeholder="Search"></label></div>
-    <div class="scroll"><table><thead><tr><th>Discovery</th><th>Record</th></tr></thead><tbody>
+    <div class="choices" role="group" aria-label="Type of discovery">
+     <button data-group="All" aria-pressed="true">All</button>
+     ${categories.map(k=>{
+       const count=k==="Places"?s.totals[0]:s.items.filter(r=>r.kind===k).length;
+       return `<button data-group="${k}" aria-label="${k}" title="${k}" aria-pressed="false">${icon(k)}${fmt(count)}</button>`;
+     }).join("")}
+    </div>
+    <div class="scroll"><table aria-label="Shared discoveries"><thead><tr><th>Discovery</th><th>Record</th></tr></thead><tbody>
     ${rows.map((r,i)=>{
       const place="day" in r, key=place?"Places":r.kind;
-      const title=mapped.has(i)?`<button data-jump="${i}" title="Locate on map">${esc(r.name)} ↗</button>`:esc(r.name);
-      return `<tr data-kind="${key}"><td><div>${icon(key)}<span>${title}<small>${place?r.kind:verbs[key]}</small></span></div></td>
-        <td>${place?"Day "+fmt(r.day):"× "+fmt(r.count)}</td></tr>`;
+      const symbol=place?pinIcon(r.kind):icon(key);
+      const title=symbol+`<span><b>${esc(r.name)}</b><small>${place?r.kind:verbs[key]}</small></span>`;
+      const coords=mapped.get(i);
+      const name=coords?`<button class="destination" data-site="${i}" data-jump="${i}" data-x="${coords[0]}" data-z="${coords[1]}" title="Locate on map" aria-label="Locate ${esc(r.name)} on map">${title}</button>`:`<div>${title}</div>`;
+      return `<tr data-kind="${key}"><td>${name}</td><td>${place?"Day "+fmt(r.day):"× "+fmt(r.count)}</td></tr>`;
     }).join("")}</tbody></table>
-    <p class="blank" id="empty" ${rows.length?"hidden":""}>${rows.length?"No matching discoveries.":"The first find will appear here after the world saves."}</p></div>
-    <p class="caption">${cut?"Showing the latest 250 places and up to 500 most frequent finds. ":""}Counts combine all players’ records.</p>
+    <p class="blank" id="empty" ${rows.length?"hidden":""}>${rows.length?"No matching discoveries.":"The first find will appear after the world saves."}</p></div>
+    ${cut?`<p class="caption">Latest 250 places and up to 500 common finds of ${fmt(s.totals[2])}.</p>`:""}
     </section>`;
 }
 
 function chronicle(s){
   const years=[...new Set(s.events.map(e=>calendar(e.day).year))];
-  return `<section id="history"><h2>${icon("Chronicle")}Chronicle</h2>
-    <div class="filter"><select aria-label="Filter history by year"><option value="">All years</option>${years.map(y=>"<option>"+y+"</option>").join("")}</select>
-    <button id="order" aria-label="Change history order">Newest first ↓</button></div>
+  return `<section id="history" aria-labelledby="history-title">
+    <div class="heading"><h2 id="history-title">${icon("Chronicle")}Chronicle <small>${fmt(s.totals[1])}</small></h2>
+    <select aria-label="Filter history by year"><option value="">All years</option>${years.map(y=>"<option>"+y+"</option>").join("")}</select>
+    <button id="order" aria-label="Change history order, newest first" title="Newest first">↓</button></div>
     <ol class="scroll">${s.events.map(e=>{
       const d=calendar(e.day);
       return `<li data-year="${d.year}"><strong>${d.date} · ${d.year}</strong><p>${esc(e.text)}</p></li>`;
-    }).join("")}${s.events.length?"":'<li class="blank">No shared history yet. Read the Chronicle, study a memorial or witness an event to uncover a story.</li>'}</ol>
-    <p class="caption">${s.totals[1]>s.events.length?"Latest 250 entries. ":""}Only stories learned by at least one character appear here. Glimpses stay private.</p></section>`;
+    }).join("")}${s.events.length?"":'<li class="blank">Read the Chronicle or study a memorial to uncover the first story.</li>'}</ol>
+    ${s.totals[1]>s.events.length?'<p class="caption">Latest 250 entries.</p>':""}</section>`;
 }
 
 export function almanac(s){
@@ -89,9 +95,9 @@ export function almanac(s){
   <title>World almanac · Exilecraft</title><link rel="icon" href="/favicon.ico"><style>${style}${atlasStyle}</style>
   <body><header><nav><a href="/" aria-label="Exilecraft home"><img src="/download/exilecraft_logo.png" alt="Exilecraft"></a>
   <a href="/world" aria-current="page">World</a><a href="/wiki">Wiki</a><a href="/changelog">Changelog</a><a class="play" href="/downloads">Play ↗</a></nav></header>
-  <main data-update="${s?.updated??0}">${banner(s)}${s?atlas(s):""}
-  ${s?`<div class="columns">${registry(s)}${chronicle(s)}</div>
-  <footer>World saved ${relative(s.saved)} · <a href="/world">Refresh</a> · <a href="/downloads">Join the server ↗</a></footer>`:""}
+  <main data-update="${s?.updated??0}">${banner(s)}${s?atlas(s,registry(s)+chronicle(s)):""}
+  ${s?`<footer><span>Saved ${relative(s.saved)} · Checked ${relative(s.updated)}</span>
+    <span><a href="/world">Refresh</a><a href="/downloads">Join server ↗</a></span></footer>`:""}
   </main><script defer src="/world/atlas.js"></script><script defer src="/world/live.js"></script></body></html>`;
 }
 
@@ -114,7 +120,10 @@ export const live=`(function client(){
   function reverse(){
     const button=q("#order"), list=q("ol");
     for(const entry of Array.from(list.children).reverse()) list.append(entry);
-    button.textContent=button.textContent.startsWith("Newest")?"Oldest first ↑":"Newest first ↓";
+    const oldest=button.title==="Newest first";
+    button.title=oldest?"Oldest first":"Newest first";
+    button.setAttribute('aria-label','Change history order, '+button.title.toLowerCase());
+    button.textContent=oldest?"↑":"↓";
   }
   function wire(){
     if(!q("#finds")) return;
@@ -139,10 +148,10 @@ export const live=`(function client(){
       if(!next||editing()) return;
       const focus=document.activeElement;
       const cat=q("[aria-pressed=true]")?.dataset.group||"All",term=q("input")?.value||"",y=q("select")?.value;
-      const old=q("#order")?.textContent.startsWith("Oldest");
+      const old=q("#order")?.title==="Oldest first";
       const positions=Array.from(document.querySelectorAll(".scroll"),el=>el.scrollTop);
       const camera=q("explorer-map")?.camera?.();
-      const inMap=focus.closest("explorer-map");
+      const inMap=focus.closest(".viewport");
       q("main").replaceWith(next);
       q("explorer-map")?.restore?.(camera);
       if(inMap) q(".viewport")?.focus({preventScroll:true});
@@ -162,108 +171,113 @@ export const live=`(function client(){
 
 const style=`
 *{box-sizing:border-box}
-:root{color-scheme:dark;--fg:#edf3f4;--dim:#a2b7c8;--gold:#ffd090;--sky:#95dce2;--rule:#273b49;--night:#08121c}
-body{margin:0;background:var(--night);color:var(--fg);font:15px/1.52 system-ui,sans-serif}
-header{background:#09131ef5;border-bottom:1px solid var(--rule)}
-main,nav{width:min(1140px,94%);margin:auto}
-nav,nav a,.conditions,.kicker,h2,.filter,.choices,.search,td div{display:flex;align-items:center}
-nav{height:74px;gap:32px}
-nav img{width:170px}
+:root{color-scheme:dark;--fg:#f3eee2;--dim:#c3baaa;--gold:#f1c982;--sky:#bdeaff;--rule:#544733;--night:#121311;--paper:#221f19}
+body{margin:0;background:radial-gradient(ellipse at 42% 0,#302b21,transparent 78%),var(--night);min-height:100svh;color:var(--fg);font:14px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,nav{width:min(94%,1320px);margin:auto}
+main{padding-top:16px}
+header{background:#101211;border-bottom:1px solid var(--rule)}
+nav,.heading,h2,.hero,.conditions,.conditions span,.choices,.search,td div,button,footer{display:flex;align-items:center}
+nav{height:60px;gap:26px}
+nav img{width:155px;display:block}
 nav a:first-child{margin-right:auto}
 a{color:inherit;text-decoration:none;font-weight:600}
-nav a{height:100%;color:#c6d7e3}
-nav [aria-current]{box-shadow:inset 0 -3px var(--gold);color:var(--gold)}
-nav .play{background:var(--gold);color:#201a16;height:37px;padding:0 18px;border-radius:5px}
-a:hover,button:hover{color:white;text-decoration:underline}
-nav .play:hover{color:#201a16}
-main{padding:24px 0}
-.hero{position:relative;isolation:isolate;overflow:hidden;border-radius:12px 12px 0 0;padding:34px 40px;
-background:linear-gradient(90deg,#081322ed, #0a142860 54%,#060a1538),linear-gradient(0deg,#091828ae,transparent 60%),url(/download/exilecraft_title.jpg) center 48% / cover,#122842}
-h1,h2,p,dd,dl,ol{margin:0}
-h1{font-size:clamp(44px,5vw,72px);letter-spacing:-.05em;line-height:1.15;margin:10px 0 2px}
-.hero p{font-size:19px;font-weight:500}
-.kicker{font-size:12px;letter-spacing:.16em;font-weight:750;text-transform:uppercase;color:var(--gold);gap:14px}
-i{width:1px;height:14px;background:currentColor;opacity:.6}
-.conditions{gap:9px;margin-top:23px;font-variant-numeric:tabular-nums}
-.conditions svg{color:var(--gold)}
-.conditions i{margin:0 8px}
-.status{position:absolute;right:23px;top:24px;background:#07151de8;border:1px solid #c3e7fb38;border-radius:8px;padding:10px 16px}
-.status b:before{content:"";display:inline-block;width:9px;height:9px;background:#79e5aa;box-shadow:0 0 0 4px #79e5aa20;border-radius:50%;margin:0 10px 1px 2px}
-.late b:before{background:var(--gold)}
-small,.caption,footer{display:block;color:var(--dim);font-size:13px}
-dl{display:grid;grid-template-columns:repeat(4,1fr);background:#102030;border:1px solid var(--rule);border-radius:0 0 12px 12px;padding:20px 0}
-dl div{display:grid;grid-template-columns:auto 1fr;column-gap:18px;align-items:center;padding:0 12%;border-left:1px solid var(--rule)}
-dl div:first-child{border:0}
-dl svg{grid-row:1/3;width:30px;height:30px;color:var(--sky)}
-dt{font-size:13px;color:var(--dim)}
-dd{grid-row:1;grid-column:2;font-size:24px;font-weight:680;line-height:1.22;letter-spacing:-.02em}
-.columns{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:4%;margin-top:36px}
-h2{font-size:24px;letter-spacing:-.025em;gap:12px}
-h2 svg{width:25px;height:25px;color:var(--gold)}
-.filter{gap:10px;justify-content:space-between;flex-wrap:wrap;margin:16px 0;min-height:38px}
-button,input,select,.search{font:inherit;font-size:14px;color:var(--dim);background:none;min-height:36px;border:0}
-button,select{cursor:pointer;font-weight:600;border-radius:5px;padding:0 9px}
-button[aria-pressed=true]{background:#23394e;color:#b3f3fe}
-.search,select{gap:6px;border:1px solid #344954;border-radius:5px;padding:0 9px}
-.search input{width:100px;color:white}
-input::placeholder{color:var(--dim)}
-:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.scroll{max-height:470px;overflow:auto;scrollbar-color:#435969 transparent;border-block:1px solid var(--rule)}
-table{width:100%;border-collapse:collapse;text-align:left}
-thead{background:#11202d;position:sticky;top:0}
-th,td{padding:10px 12px;font-weight:570}
-th{font-size:12px;color:var(--dim);letter-spacing:.09em;text-transform:uppercase}
-th:last-child,td:last-child{text-align:right}
-td:last-child{white-space:nowrap;color:#c7dbe7;font-variant-numeric:tabular-nums}
-td div{gap:13px;overflow-wrap:anywhere}
+nav a{display:grid;place-items:center;height:100%;color:var(--dim)}
+nav [aria-current]{box-shadow:inset 0 -2px var(--gold);color:var(--gold)}
+nav .play{background:var(--gold);color:#231b12;height:32px;padding:0 14px;border-radius:3px}
+a:hover{text-decoration:underline}
+h1,h2,p,ol{margin:0}
+.hero{justify-content:space-between;gap:12px;flex-wrap:wrap;padding:17px 24px;margin-bottom:16px;background:linear-gradient(90deg,#0c161eeb,#10233230 52%,#0c1824bb),url(/download/exilecraft_title.jpg) center 46% / cover,#122842;border:1px solid #766342;box-shadow:inset 0 0 0 3px #100f0f66;text-shadow:0 2px 4px #0009}
+h1{font-size:clamp(25px,2.6vw,36px);line-height:1.16;letter-spacing:-.04em}
+.date{color:#f1eee6;margin-top:5px}
+.date b{color:var(--gold)}
+.conditions{gap:18px;background:#101c25d9;border:1px solid #d4dfeb30;border-radius:4px;padding:9px 13px}
+.conditions span{gap:7px;white-space:nowrap;font-weight:550}
+.status:before{content:"";width:8px;height:8px;border-radius:50%;background:#a9e5b6;box-shadow:0 0 0 3px #a9e5b61a}
+.late:before{background:var(--gold);border-radius:0;transform:rotate(45deg)}
 svg{flex:none}
-td svg{color:var(--sky)}
-[data-kind=Crafts] svg{color:#efb07c}
-[data-kind=Blocks] svg{color:#c5b2e4}
-[data-kind=Creatures] svg{color:#9fd3a5}
-td small{font-weight:450}
-tr+tr{border-top:1px solid var(--rule)}
-tbody tr:hover{background:#102030}
-ol{list-style:none;padding:0 12px 0 6px}
-li{padding:19px 0 12px 24px;position:relative;border-left:1px solid #435364}
-li:before{content:"";position:absolute;top:26px;left:-5px;width:9px;height:9px;background:var(--gold);transform:rotate(45deg);box-shadow:0 0 0 4px var(--night)}
-strong{color:var(--gold);font-size:14px}
-li p{margin-top:4px;color:#d5e1ea}
-.blank{padding:26px 18px;color:#b3c5d5}
-.caption{margin:14px 0}
-footer{padding:22px 0;border-top:1px solid var(--rule);margin-top:20px}
-footer a{color:var(--gold)}
-@media(max-width:1050px){
-dl div{padding:0 7%;gap:0 10px}
-.search,.search input{width:100%}
+.conditions svg,h2 svg{color:var(--gold);width:20px;height:20px}
+#finds,#history,.chart{border:1px solid #716042;background:linear-gradient(113deg,#ffffff04,transparent 50%),var(--paper);border-radius:4px;overflow:hidden;box-shadow:inset 0 1px #fdd38924}
+#finds,#history{display:flex;flex-direction:column;min-height:0}
+#finds{flex:1 1 auto;min-height:196px}
+#history{flex:1 1 auto;min-height:144px;max-height:47%}
+h2{gap:9px;font-weight:650;font-size:18px;letter-spacing:-.025em}
+.heading{gap:8px;padding:7px 13px;min-height:46px}
+.heading h2{margin-right:auto}
+h2 small{font-size:12px;font-weight:550;color:var(--gold)}
+input,select,button{font:inherit;color:var(--dim);background:none;border:0;min-height:32px;min-width:0}
+button,select{cursor:pointer;font-weight:600;border-radius:3px;padding:0 8px}
+button:hover,select:hover,.search:focus-within{color:var(--sky);background:#bdeaff0a}
+.search,select,#order{background:#141512;border:1px solid var(--rule);border-radius:3px;gap:6px;font-size:13px}
+.search{width:38%;padding:0 8px}
+.search svg{width:16px}
+.search input{width:100%;color:white}
+select{max-width:38%}
+input::placeholder{color:var(--dim)}
+#order{font-size:19px}
+:focus-visible{outline:2px solid var(--sky);outline-offset:-2px}
+.choices{margin:0 13px 9px;gap:3px}
+.choices button{flex:1;gap:7px;justify-content:center;padding:0 5px;font-size:13px}
+.choices svg{width:17px;height:17px}
+.choices button[aria-pressed=true]{background:#263942;color:var(--sky);box-shadow:inset 0 -2px var(--sky)}
+.scroll{overflow:auto;scrollbar-color:#786445 transparent;border-top:1px solid var(--rule)}
+table{width:100%;border-collapse:collapse;text-align:left}
+thead{background:#302b21;position:sticky;top:0;z-index:1}
+th,td{padding:6px 14px;font-weight:550}
+th{font-size:12px;color:var(--dim)}
+th:last-child,td:last-child{text-align:right}
+td:last-child{white-space:nowrap;color:var(--dim);font-size:13px}
+td div,.destination{gap:10px;overflow-wrap:anywhere;text-align:left;padding:0;line-height:1.38}
+td b{font-weight:600}
+td svg{color:var(--gold)}
+td small,.caption,.blank,footer{display:block;font-size:12px;color:var(--dim);font-weight:450}
+td small{margin-top:1px}
+.destination{width:100%;color:var(--sky)}
+.destination:hover{background:none;text-decoration:underline}
+tr+tr{border-top:1px solid #f1c98220}
+tr:has(.destination){position:relative;cursor:pointer}
+.destination:after{content:"";position:absolute;inset:0}
+tr:has(.destination:hover),tr:has(.active){background:#26363c;box-shadow:inset 3px 0 var(--sky)}
+ol{list-style:none;padding:0 15px 0 19px}
+li{padding:11px 0 12px 17px;position:relative;border-left:1px solid #776142}
+li:before{content:"";position:absolute;top:17px;left:-4px;width:7px;height:7px;background:var(--gold);transform:rotate(45deg);box-shadow:0 0 0 4px var(--paper)}
+strong{color:var(--gold);font-size:13px;font-weight:600}
+li p{margin-top:3px}
+.blank,.caption{padding:10px 14px}
+[hidden]{display:none!important}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 14px;padding:13px 0 19px}
+footer a{color:var(--gold);margin-left:12px}
+@media(max-width:960px){
+ .hero{padding:14px 16px}
+ .conditions{gap:12px;font-size:13px;padding:7px 10px}
 }
-@media(max-width:820px){
-.columns{grid-template-columns:100%;gap:24px}
-nav{gap:18px}
-dl{grid-template-columns:1fr 1fr;row-gap:20px}
-dl div:nth-child(3){border:0}
-.hero{padding:26px}
+@media(max-width:830px){
+ main{padding-top:12px}
+ .hero{margin-bottom:12px}
+ .scroll{max-height:340px}
+ #finds,#history{min-height:0;max-height:none}
+ nav{gap:16px}
 }
-@media(max-width:620px){
-main,nav{width:92%}
-main{padding:15px 0}
-nav{gap:14px;height:60px;font-size:13px}
-nav img{width:110px}
-nav a[href="/changelog"]{display:none}
-nav .play{height:31px;padding:0 9px}
-.hero{padding:22px 18px;background-position:65% center}
-.hero p{font-size:16px}
-.kicker{font-size:10px}
-.status{display:flex;align-items:center;flex-wrap:wrap;gap:4px 14px;position:static;margin:20px -18px -22px;border:0;border-radius:0;padding:9px 18px;font-size:14px}
-.conditions{margin-top:14px}
-dl svg{width:21px;height:21px}
-dt{font-size:12px}
-dd{font-size:19px}
-.columns{margin-top:22px}
-.choices{justify-content:space-between;width:100%;flex-wrap:wrap}
-.choices button{padding:0 5px;font-size:13px}
-td{padding:9px 6px}
-td div{gap:9px}
+@media(max-width:660px){
+ nav{height:49px;font-size:13px;gap:14px}
+ nav img{width:112px}
+ nav .play{height:29px;padding:0 9px}
+ nav a[href="/changelog"]{display:none}
+ .hero{padding:12px 12px 0;gap:10px;background-position:center}
+ .conditions{width:calc(100% + 24px);margin-inline:-12px;justify-content:space-between;gap:6px;font-size:12px;border-radius:0;border:none;border-top:1px solid #8ab8cc42;padding:8px 12px}
+ .conditions span{gap:4px}
+ .conditions svg{width:16px;height:16px}
+ .date{font-size:13px}
+ .heading{padding:6px 10px;gap:5px}
+ h2{font-size:16px;gap:6px}
+ .choices{margin-inline:8px}
+ .choices button{min-height:36px;gap:5px}
 }
-@media(max-width:370px){nav{gap:10px}nav img{width:94px}.choices button{font-size:12px;padding:0 3px}}
+@media(max-width:370px){
+ nav{gap:9px}
+ nav img{width:96px}
+ .conditions{font-size:11px;flex-wrap:wrap}
+ .conditions span{gap:3px}
+ h2 small{display:none}
+ .choices button{padding:0 2px}
+}
 `;

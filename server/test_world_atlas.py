@@ -94,12 +94,33 @@ class AtlasTest(unittest.TestCase):
                 path.touch()
             report=world_page.snapshot(root,[1,8])
             self.assertEqual(report['atlas']['pins'],[[1,789,-598]])
-            self.assertEqual([t[:2] for t in report['atlas']['tiles']],[[-16,16],[112,32]])
+            cells={(x//16,z//16) for x,z,_,_ in report['atlas']['tiles']}
+            self.assertEqual(len(cells),50)
+            self.assertTrue({(-3,-1),(1,3),(5,0),(9,4)}<=cells)
+            self.assertFalse({(-4,1),(4,2),(10,2)} & cells)
+            self.assertEqual(world_page.snapshot(root,[1,8])['atlas'],report['atlas'])
+            self.assertEqual(len(json.loads((root/'visits.json').read_bytes())['cells']),2)
             data['exile_wilderness_discoveries.dat']['data']['visited']=[3]
             report=world_page.snapshot(root,[1,8])
             self.assertEqual([t[:2] for t in report['atlas']['tiles']],[[-16,16],[48,0]])
             for text in ['Unknown','112.5','village:1','a.dat','90.0']:
                 self.assertNotIn(text,json.dumps(report))
+
+    def test_shared_views_include_edges_once_without_inventing_paths(self):
+        self.assertEqual(len(atlas.minimum_view({(0,0),(1,0)})),30)
+        self.assertFalse(atlas.minimum_view(set()))
+        seen=atlas.Exploration()
+        def pack(cx,cz):
+            return struct.unpack('<q',struct.pack('<ii',cx,cz))[0]
+        # A pair of disjoint per-player views, including a larger rounded one.
+        cells=set()
+        for cx,cz,r in [(-4,5,2),(40,0,8)]:
+            cells.update((cx+x,cz+z) for x in range(-r,r+1) for z in range(-r,r+1)
+                         if max(abs(x)-1,0)**2+max(abs(z)-1,0)**2<r*r)
+        seen.visit_log([pack(*p) for p in cells]*2)
+        self.assertEqual(seen.chunks,cells)
+        self.assertTrue({(-6,3),(48,0)}<=seen.chunks)
+        self.assertFalse({(-7,5),(49,0),(48,8),(15,0)} & seen.chunks)
 
     def test_visits_stay_with_world(self):
         with TemporaryDirectory() as folder,patch.dict(os.environ,STATE_DIRECTORY=folder):

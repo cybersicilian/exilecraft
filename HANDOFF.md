@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 20:14 MST, by codex-mcp-client: 0eac643949 · Live /world map and exporter verified against the .6 save with one visited chunk and two pins. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 20:29 MST, by codex-mcp-client: Compact /world live. View distance awaits exporter login and next pack. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**2026-12-27 · [World almanac](https://mc.iancaltabiano.com/world) · [#3737](https://github.com/cybersicilian/exilecraft/issues/3737)** · One searchable table beside map and Chronicle. Verified live at 1280, 390 and 320 px. .6 still publishing one chunk. After Distance.command login follow h-6e179b to install the [conservative fallback](server/README.md#overworld-map). Next pack should include the unbuilt Discoveries view union and PlacesBelowGameTest.
 
 **2026-12-27 · [World map](https://mc.iancaltabiano.com/world#atlas) · [#3736](https://github.com/cybersicilian/exilecraft/issues/3736)** · [Map exporter](server/README.md#overworld-map) live on Seattle .6. Verified one witnessed chunk and two pins against the save, mobile and desktop selection, and automatic refresh. Game stayed up. Rollback /opt/exilecraft/world-rollback.MpXXBhVb. During [#3726](https://github.com/cybersicilian/exilecraft/issues/3726) verify Discoveries.visited grows on a new Overworld visit and survives a save.
 
@@ -143,6 +145,7 @@ Further current-state details: [current state archive](docs/handoff/current-stat
 
 ## Triage
 
+- Blocked, S, #3737 — Check .6 fallback and .7 view union.
 - Blocked, S, #3733 — Verify open and closed vents in pack.
 - Blocked, S, #3730 — Test steam and fire rates in pack.
 - Agents, S, [#3728](https://github.com/cybersicilian/exilecraft/issues/3728) — Restore the installer fixture so all nine backup tests pass.
@@ -224,6 +227,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Open work
 
+- [#3737](https://github.com/cybersicilian/exilecraft/issues/3737) — Upgrade only exilecraft-world and verify .6 minimum view. Check per-player view changes, hidden preload ring and persistence with #3726.
 - [#3733](https://github.com/cybersicilian/exilecraft/issues/3733) — VentilationGameTest and survival checks.
 - [#3730](https://github.com/cybersicilian/exilecraft/issues/3730) — CombinedClimateGameTest and survival checks.
 - [#3729](https://github.com/cybersicilian/exilecraft/issues/3729) — ThermalRoomsGameTest and survival checks.

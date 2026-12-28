@@ -50,6 +50,9 @@ def check(path):
         assert anon.get(snapshot).json()['atlas']==atlas
         html=anon.get(site+'/world').text
         assert '<explorer-map>' in html and 'data-jump="0"' in html and 'data-z="-5"' in html
+        assert html.count('class="destination"')==1 and html.count('Salt Bay</b>')==1
+        assert html.index('<explorer-map>')<html.index('id="finds"')<html.index('id="history"')
+        assert 'aria-label="Places"' in html and 'aria-label="Search discoveries"' in html
         print('PASS world rendering, fallback, calendar boundaries, host and write isolation, private-field rejection')
 
 

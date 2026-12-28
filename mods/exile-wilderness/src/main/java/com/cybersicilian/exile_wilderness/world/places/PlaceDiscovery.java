@@ -92,10 +92,9 @@ public final class PlaceDiscovery {
     }
 
     public static void onPlayerTick(PlayerTickEvent.Post event) {
-        if (!(event.getEntity() instanceof ServerPlayer player) || player.tickCount % 20 != 10) {
-            return;
-        }
+        if (!(event.getEntity() instanceof ServerPlayer player)) return;
         Discoveries.visit(player);
+        if (player.tickCount % 20 != 10) return;
         Geography g = Places.of(player.serverLevel());
         Here was = HERE.getOrDefault(player.getUUID(), new Here(null, null, 0, null, null, null, PlaceSync.EMPTY));
         if (g == null) {
