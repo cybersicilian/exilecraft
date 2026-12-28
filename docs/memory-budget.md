@@ -109,6 +109,33 @@ registry size. In the combined .8 client compare retained cache counts, reload a
 check stairs, waterlogged slabs, supports, Copycats and moving ships for lighting and collision,
 and revisit the same area after rejoining. Use the same route and profile with sharing off.
 
+### Registry tags
+
+Both .8 clients use **Registry tags** on NeoForge 21.1.267. The reverse map starts at
+the holder count. Per-holder lists start with two slots. Identical sequences of tag key
+references, including order and duplicates, can share one immutable set during that bind.
+The scratch index has at most 16,384 slots and is discarded with the registry update.
+A hash collision only loses a sharing opportunity. Tags outside the batch still use
+`Set.copyOf`. Use `-Dexilecraft.optimize.tagSets=false` to compare.
+
+Run `tools/perf/check-tag-sets.sh "/path/to/.minecraft" pack-run/server/dynamic-data-pack-cache`
+with Java 21 and cached ModDev dependencies. The second argument is optional. Results below use
+the .7 client jars and local generated data. The workload unions valid direct IDs, including
+optional entries. It omits nested tag expansion, conditions, removals and pack precedence.
+It exercises the real registry, holder and named tag classes in separate JVMs with Serial GC
+and tier 1 compilation. Each rebind follows a reset. Allocation measures the binding thread.
+Retained heap is the change after full collection with the registries and named tags already present.
+
+| Workload | Tagged holders | Allocation MiB, stock → shared | Retained MiB, stock → shared |
+|---|---:|---:|---:|
+| Items | 44,880 | 19.81 → 9.28–9.30 | 1.95 → 1.06 |
+| Blocks | 45,749 | 21.22 → 11.77–11.79 | 2.46 → 1.51 |
+
+The ranges cover two runs with different identity hashes. The replay checks both directions of membership, iteration order, equal but distinct keys,
+duplicates, untagged entries, immutability, invalid owners and rebinding. This is an offline
+workload. On the combined build check server tags, recipes, mining and a second join with
+changed data in both profiles. Record the live heap, pauses and whole process separately.
+
 ### NeoForge block state IDs
 
 Every Compat alone contributed 727,125 of the 2,396,560 block states in the 18 December
