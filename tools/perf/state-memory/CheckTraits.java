@@ -1,6 +1,7 @@
 import com.cybersicilian.exile_core.client.perf.StateTraits;
 import com.cybersicilian.exile_core.compat.StateTraitLayout;
 import net.minecraft.world.level.block.state.BlockBehaviour.StatePredicate;
+import java.util.Map;
 import org.objectweb.asm.*;
 import org.objectweb.asm.tree.*;
 import org.objectweb.asm.tree.analysis.*;
@@ -26,17 +27,37 @@ public class CheckTraits extends ClassLoader {
                 }
             }
         }
-        if(n!=11)throw new AssertionError("hooks "+n);
+        if(n!=12)throw new AssertionError("hooks "+n);
         assert !StateTraitLayout.apply(state);
     }
-    static void checks() throws Exception {
-        var transformer=OfflineMixin.start("traits.json");
-        var node=new ClassNode();
-        try(var in=ClassLoader.getSystemResourceAsStream(NAME.replace('.','/')+".class")){
-            new ClassReader(transformer.transformClassBytes(NAME,NAME,in.readAllBytes())).accept(node,0);
+    static long[] checks(String[] configs) throws Exception {
+        var transformer=OfflineMixin.start(configs.length == 0 ? new String[]{"traits.json"} : configs);
+        var nodes = new java.util.HashMap<String,ClassNode>();
+        String root="net.minecraft.world.level.block.state.";
+        for (String name : new String[]{root+"StateHolder", NAME, root+"BlockState"}) {
+            var woven = new ClassNode();
+            try (var in = ClassLoader.getSystemResourceAsStream(name.replace('.', '/') + ".class")) {
+                new ClassReader(transformer.transformClassBytes(name,name,in.readAllBytes())).accept(woven,0);
+            }
+            nodes.put(woven.name,woven);
         }
+        var node = nodes.get(NAME.replace('.','/'));
+        if (configs.length > 0) {
+            for (String field : new String[]{"mfix$model","framedblocks$cache","moreculling$cullingShapesByFace",
+                    "theSift$fluidKind","sable$properties","exile$idPlusOne","ferritecore_globalTable"})
+                assert nodes.values().stream().anyMatch(n -> n.fields.stream().anyMatch(f -> f.name.equals(field))) : field;
+        }
+        long before = size(nodes);
         if(!StateTraitLayout.apply(node))throw new AssertionError("pinned target refused");
         verify(node);
+        long after = size(nodes);
+        assert node.fields.stream().anyMatch(field -> field.name.equals("canOcclude"));
+        var altered = original();
+        for (var m : altered.methods) for (var op : m.instructions) {
+            if (op instanceof FieldInsnNode field && field.name.equals("canOcclude") && field.getOpcode()==PUTFIELD)
+                m.instructions.insertBefore(field, new InsnNode(NOP));
+        }
+        assert !StateTraitLayout.apply(altered);
         var foreign=original();
         var f=foreign.fields.stream().filter(field->field.name.equals("isViewBlocking")).findFirst().orElseThrow();
         f.access=ACC_PUBLIC|ACC_FINAL;
@@ -51,14 +72,16 @@ public class CheckTraits extends ClassLoader {
                    && field.getOpcode()==PUTFIELD) { m.instructions.insert(field,new InsnNode(NOP));break; }
         }
         assert !StateTraitLayout.apply(modified);
-        System.out.println("PASS pinned state, ten reads + snapshot, bypass changed visibility, extra write and intervening operation");
+        System.out.println("PASS pinned state, eleven reads + snapshot, original occlusion, bypass changed visibility, extra write and intervening operation");
+        return new long[]{before,after};
     }
     static final StatePredicate a=(s,w,p)->true, b=(s,w,p)->false, c=(s,w,p)->true, d=(s,w,p)->false, e=(s,w,p)->true;
     static StateTraits sample(StatePredicate a, StatePredicate b, StatePredicate c, StatePredicate d, StatePredicate e) {
-        return StateTraits.snapshot(a,b,c,d,e,null,true,null,false);
+        return StateTraits.snapshot(true,a,b,c,d,e,null,true,null,false);
     }
     static void identity() {
         var row=sample(a,b,c,d,e);
+        assert !StateTraits.needsTool(null) && StateTraits.needsTool(row);
         assert row==sample(a,b,c,d,e);
         assert StateTraits.conductor(row)==a && StateTraits.suffocating(row)==b && StateTraits.blocking(row)==c;
         assert StateTraits.post(row)==d && StateTraits.emissive(row)==e;
@@ -71,12 +94,10 @@ public class CheckTraits extends ClassLoader {
         assert StateTraits.conductor(sample(null,b,c,d,e))==null;
     }
     // Model HotSpot layout with the real field descriptors and inheritance, without booting registries.
-    Class<?> layout(String name, ClassNode state) throws Exception {
+    Class<?> layout(String name, Map<String,ClassNode> nodes) throws Exception {
         if (name.equals("java/lang/Object")) return Object.class;
-        var node = new ClassNode();
-        new ClassReader(name).accept(node,ClassReader.SKIP_CODE);
-        if (node.name.equals(state.name)) node = state;
-        var parent = layout(node.superName,state);
+        var node = nodes.get(name);
+        var parent = layout(node.superName,nodes);
         var writer = new ClassWriter(0);
         writer.visit(V21, ACC_PUBLIC, name, null, Type.getInternalName(parent), null);
         for (var field : node.fields)
@@ -92,10 +113,8 @@ public class CheckTraits extends ClassLoader {
         var bytes = writer.toByteArray();
         return defineClass(name.replace('/','.'),bytes,0,bytes.length);
     }
-    static long size(boolean share) throws Exception {
-        var state = original();
-        if (share) assert StateTraitLayout.apply(state);
-        var model = new CheckTraits().layout("net/minecraft/world/level/block/state/BlockState",state);
+    static long size(Map<String,ClassNode> nodes) throws Exception {
+        var model = new CheckTraits().layout("net/minecraft/world/level/block/state/BlockState",nodes);
         return Sizes.size(model.getConstructor().newInstance());
     }
     static void values() throws Exception {
@@ -106,9 +125,9 @@ public class CheckTraits extends ClassLoader {
         assert !StateTraits.replaceable(row);
         var snapshot = java.util.Arrays.stream(StateTraits.class.getMethods())
                 .filter(m -> m.getName().equals("snapshot")).findFirst().orElseThrow();
-        var arguments = new Object[]{a,b,c,d,e,null,true,null,false};
+        var arguments = new Object[]{true,a,b,c,d,e,null,true,null,false};
         var offset = (net.minecraft.world.level.block.state.BlockBehaviour.OffsetFunction) (state,level,pos) -> null;
-        var others = new Object[]{b,c,d,e,a,offset,false,null,true};
+        var others = new Object[]{false,b,c,d,e,a,offset,false,null,true};
         for (int i=0; i<others.length; i++) {
             if (others[i] == null) continue; // avoid initializing the vanilla sound registry
             var changed = arguments.clone();
@@ -121,11 +140,16 @@ public class CheckTraits extends ClassLoader {
     }
     public static void main(String[] args) throws Exception {
         if (!CheckTraits.class.desiredAssertionStatus()) throw new AssertionError();
-        checks();
+        var sizes = checks(args);
         identity();
         values();
-        long stock = size(false), shared = size(true), row = Sizes.size(sample(a,b,c,d,e));
+        long stock = sizes[0], shared = sizes[1], row = Sizes.size(sample(a,b,c,d,e));
         assert shared < stock;
+        if (args.length > 0) {
+            assert stock == 128 && shared == 96 && row == 48 : stock + "/" + shared + "/" + row;
+            System.out.printf("Modeled one row per .7 block: %.2f MiB%n",
+                    ((stock-shared)*2405090.0 - row*51697)/1048576);
+        }
         System.out.printf("stock=%d shared=%d row=%d%n",stock,shared,row);
         for (int run : new int[]{1,2,4,64}) {
             int n = 2048, rows = 0;

@@ -36,6 +36,11 @@ compiler=(javac -J-Xmx180m -J-XX:ActiveProcessorCount=1 -J-XX:TieredStopAtLevel=
     "$core"/mixin/compat/oritech/DeferredScreensMixin.java "$core"/mixin/compat/neoforge/{StateTraits,SelectorCapacity}Mixin.java \
     "$root/tools/perf/frames/OfflineMixin.java" tools/perf/state-memory/*.java
 "${compiler[@]}" -cp "$out:$cp" -d "$out/options" tools/perf/options/CheckOptimizationOptions.java "$root"/tools/perf/options/{LoadingModList,ModFileInfo}.java
+if [[ ${2:-} == --stack ]]; then
+    python3 -B tools/perf/state-memory/stack.py "$game" "$out"
+    "${compiler[@]}" -cp "$out:$cp" -d "$out" "$root/$core"/client/perf/{ClientStateId,ShapeCaches,PhysicsRows}.java \
+        "$root/$core"/mixin/compat/{neoforge/StateIdMixin,sable/SharedPhysicsMixin,ferritecore/ShapeCacheMixin}.java
+fi
 cd "$out"
 python3 -B - <<'PY'
 import zipfile
@@ -48,6 +53,9 @@ jvm=(java -XX:TieredStopAtLevel=1 -XX:ActiveProcessorCount=1 -Xmx160m -XX:+UseSe
 for test in CheckSelectors CheckTraits; do
     "${jvm[@]}" -javaagent:probe.jar -cp "$out:$cp" "$test"
 done
+if [[ ${2:-} == --stack ]]; then
+    "${jvm[@]}" -javaagent:probe.jar -cp "$out:$(cat stack.cp):$cp" CheckTraits stack-*.json
+fi
 for mode in stock patch full; do
     args=("$mode")
     if [[ "$mode" == full ]]; then args=(patch link); fi

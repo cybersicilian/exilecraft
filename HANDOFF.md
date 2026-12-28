@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 12:11 MST, by codex-mcp-client: Four industrial works, 20 compact drives and six specialist jobs (#3760). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 12:20 MST, by codex-mcp-client: Recovered eight more bytes per block state in the mixed Compact layout (#3709). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -66,7 +66,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-28 · [Industrial layouts](docs/multiblock-fittings.md) · [#3760](https://github.com/cybersicilian/exilecraft/issues/3760)** · Four Act 10 works and 20 compact drives. Test full-scale assembly, motion and chunk reload in #3759.
 
-**2026-12-28 · [States, models and menus](docs/state-memory.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Three Compact trials default off. Offline layout estimates 71 MiB at one group per block. Verify live retention, first opens and frame times after #3750 clearance.
+**2026-12-28 · [States, models and menus](docs/state-memory.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · All three trials default off. Replaying 30 installed mixins measured 128 → 96 bytes per state plus 48 per shared row. Test drops, first opens, footprint and frame times after #3750 clearance.
 
 **2026-12-28 · [Power conversions](docs/progression/design-calls-laser-power.md) · [#267](https://github.com/cybersicilian/exilecraft/issues/267)** · Fork only for lasers. Stock 160 electrical → 128 beam → 96 electrical. Offline javac, rate sweep and gates passed. Ian kept upstream 1.2.14 pinned.
 
@@ -350,6 +350,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-28 12:20 MST** · codex-mcp-client · `h-bbac17` — Recovered eight more bytes per block state in the mixed Compact layout (#3709). **Next:** Keep trials off.
 - **2026-12-28 12:11 MST** · codex-mcp-client · `h-2f4248` — Four industrial works, 20 compact drives and six specialist jobs (#3760). **Next:** Check multi-chunk operation and art in #3759.
 - **2026-12-28 12:08 MST** · codex-mcp-client · `h-3a50f7` — Added three default-off Compact experiments for block states, multipart models and Oritech menus (#3709). **Next:** After #3750 clearance, h-d65612 checks stock first, then separate alive comparisons with reload, first opens and reconnect.
 - **2026-12-28 11:57 MST** · codex-mcp-client · `h-e58653` — Power conversions (#267). **Next:** On an approved fork build run LaserGridGameTest, verify the motor and refresh the guide overlay.

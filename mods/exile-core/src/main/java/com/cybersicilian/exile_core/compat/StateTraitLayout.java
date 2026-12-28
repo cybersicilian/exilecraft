@@ -18,6 +18,7 @@ public final class StateTraitLayout {
         Copy(String name, String desc, String accessor) { this(name, desc, accessor, name); }
     }
     private static final List<Copy> COPIES = List.of(
+            new Copy("requiresCorrectToolForDrops", "Z", "needsTool"),
             new Copy("isRedstoneConductor", TEST, "conductor"),
             new Copy("isSuffocating", TEST, "suffocating"),
             new Copy("isViewBlocking", TEST, "blocking"),
@@ -76,11 +77,18 @@ public final class StateTraitLayout {
                     || !(src.getPrevious() instanceof VarInsnNode self) || self.getOpcode() != ALOAD
                     || self.var != 0 || src.var == 0) return false;
             if (i != 0) {
-                var prev = self.getPrevious();
-                while (prev instanceof LabelNode || prev instanceof LineNumberNode) {
-                    // Only ordinary source line boundaries may separate copies.
-                    if (prev instanceof LabelNode label && isTarget(init, label)) return false;
-                    prev = prev.getPrevious();
+                var prev = previous(init, self);
+                // More Culling shadows canOcclude. Its assignment stays exactly where it was,
+                // above the pending receiver and tool flag on the operand stack.
+                if (i == 1) {
+                    if (!(prev instanceof FieldInsnNode put) || put.getOpcode() != PUTFIELD
+                            || !isOcclusion(put, STATE)
+                            || !(put.getPrevious() instanceof FieldInsnNode get) || get.getOpcode() != GETFIELD
+                            || !isOcclusion(get, BLOCK + "$Properties")
+                            || !(get.getPrevious() instanceof VarInsnNode load) || load.getOpcode() != ALOAD
+                            || load.var != slot || !(load.getPrevious() instanceof VarInsnNode receiver)
+                            || receiver.getOpcode() != ALOAD || receiver.var != 0) return false;
+                    prev = previous(init, receiver);
                 }
                 if (prev != writes.get(i - 1) || src.var != slot) return false;
                 discard.add(self);
@@ -106,6 +114,19 @@ public final class StateTraitLayout {
             }
         }
         return true;
+    }
+
+    private static boolean isOcclusion(FieldInsnNode access, String owner) {
+        return owner.equals(access.owner) && "canOcclude".equals(access.name) && "Z".equals(access.desc);
+    }
+
+    private static AbstractInsnNode previous(MethodNode init, AbstractInsnNode self) {
+        var prev = self.getPrevious();
+        while (prev instanceof LabelNode || prev instanceof LineNumberNode) {
+            if (prev instanceof LabelNode label && isTarget(init, label)) return null;
+            prev = prev.getPrevious();
+        }
+        return prev;
     }
 
     private static boolean isTarget(MethodNode init, LabelNode label) {
