@@ -33,8 +33,10 @@ public final class AmmoSlots {
         /** Gives the player {@code slots} slots of the kind. Server only; called once a second, so cheap when unchanged. */
         void resize(ServerPlayer player, Ammo.Kind kind, int slots);
 
-        /** Puts {@code stack} in the kind's slot {@code index} (an empty one: a refill's pick). Server only. */
-        default boolean put(Player player, Ammo.Kind kind, int index, ItemStack stack) { return false; }
+        /** Attempts to put a copy in an empty slot; returns the count retained. Does not mutate the input. Server only. */
+        default int put(Player player, Ammo.Kind kind, int index, ItemStack stack) { return 0; }
+
+        default int limit(Player player, Ammo.Kind kind, int index, ItemStack stack) { return stack.getMaxStackSize(); }
     }
 
     private static Store store;
@@ -55,9 +57,13 @@ public final class AmmoSlots {
         return store == null ? List.of() : store.stacks(player, kind);
     }
 
-    /** Puts {@code stack} in the kind's empty slot {@code index}; false without a store or when the store can't. */
-    public static boolean put(Player player, Ammo.Kind kind, int index, ItemStack stack) {
-        return store != null && store.put(player, kind, index, stack);
+    /** Attempts to put a copy in an empty slot; returns the count retained without mutating the input. */
+    public static int put(Player player, Ammo.Kind kind, int index, ItemStack stack) {
+        return store == null ? 0 : store.put(player, kind, index, stack);
+    }
+
+    public static int limit(Player player, Ammo.Kind kind, int index, ItemStack stack) {
+        return store == null ? 0 : Math.min(stack.getMaxStackSize(), store.limit(player, kind, index, stack));
     }
 
     /** The first slot stack of the kind that {@code accepts} takes, or empty. */
@@ -94,10 +100,12 @@ public final class AmmoSlots {
         if (incoming.isEmpty() || player.level().isClientSide) return 0;
         int moved = 0;
         for (Ammo.Kind kind : Ammo.Kind.values()) {
-            for (ItemStack held : stacks(player, kind)) {
+            List<ItemStack> row = stacks(player, kind);
+            for (int i = 0; i < row.size(); i++) {
+                ItemStack held = row.get(i);
                 if (incoming.isEmpty()) return moved;
                 if (!ItemStack.isSameItemSameComponents(held, incoming)) continue;
-                int n = Ammo.room(held.getCount(), held.getMaxStackSize(), incoming.getCount());
+                int n = Ammo.room(held.getCount(), limit(player, kind, i, held), incoming.getCount());
                 held.grow(n);
                 incoming.shrink(n);
                 moved += n;

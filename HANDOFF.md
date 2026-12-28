@@ -372,13 +372,9 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-28 01:33 MST** · codex-mcp-client · `h-5bcc80` — Landed b93ff0ff4c for #3709 on main. **Next:** h-d65612 and h-50ed83 own combined release and recorder.
+- **2026-12-28 01:32 MST** · me · `h-ee59d9` — Prevent partial ammo slot writes from consuming entire refill stacks (#3741); coverage added but not compiled. **Next:** Compile and run full-pack disposable-world conservation tests for arrows and rounds, including hand action, plain source, slot settings and relog; do not recommend larger refills until verified.
 - **2026-12-28 01:15 MST** · codex-mcp-client · `h-a93810` — Reduced Sable particle allocations in both .8 clients (#3709). **Next:** Check overlapping ships.
-- **2026-12-28 00:31 MST** · codex-mcp-client · `h-5a6d8d` — Added Tinkers and Sable particle controls to .8 (#3709, 2fb4f4decd). **Next:** Verify actual Tinkers part rendering and Sable particle collisions, resource reload and two playable joins with the shared build.
-- **2026-12-28 00:11 MST** · codex-mcp-client · `h-b7babc` — Balanced creation combinations across combat, recovery, stealth and race costs (#3749). **Next:** Run the matched trials on paired builds (#3749).
-- **2026-12-27 23:37 MST** · codex-mcp-client · `h-06cb8b` — Unified .8 launcher hardware decisions on official and Prism (#3709). **Next:** In the coordinated .8 client, confirm the registered options and actual hooks on launch.
-- **2026-12-27 23:21 MST** · codex-mcp-client · `h-f2b363` — Split RAM and GPU profiles and added .8 cloud SIMD, resident paper, instanced wing animation, fenced uploads and GPU timings (#3709). **Next:** Verify both profiles, mips, frames and memory on Windows.
 <!-- /composite:deltas -->
 
 Earlier 27 December entries are in [the dated archive](docs/handoff/deltas-2026-12-27.md). Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.

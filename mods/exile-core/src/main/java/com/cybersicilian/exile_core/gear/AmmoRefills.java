@@ -39,8 +39,9 @@ public final class AmmoRefills {
         List<ItemStack> live = AmmoSlots.stacks(player, kind);
         if (live.isEmpty()) return 0;
         List<AmmoRefill.Slot<Key>> slots = new ArrayList<>(live.size());
-        for (ItemStack s : live) {
-            slots.add(s.isEmpty() ? new AmmoRefill.Slot<>(null, 0, 0) : new AmmoRefill.Slot<>(Key.of(s), s.getCount(), s.getMaxStackSize()));
+        for (int i = 0; i < live.size(); i++) {
+            ItemStack s = live.get(i);
+            slots.add(s.isEmpty() ? new AmmoRefill.Slot<>(null, 0, 0) : new AmmoRefill.Slot<>(Key.of(s), s.getCount(), AmmoSlots.limit(player, kind, i, s)));
         }
         Map<Key, Integer> stock = new LinkedHashMap<>();
         for (int i = 0; i < store.getContainerSize(); i++) {
@@ -54,11 +55,10 @@ public final class AmmoRefills {
             if (target.isEmpty()) {
                 ItemStack taken = take(store, m.item(), want);
                 if (taken.isEmpty()) continue;
-                if (!AmmoSlots.put(player, kind, m.slot(), taken)) {   // the store refused: put it back where it came from
-                    giveBack(store, taken);
-                    continue;
-                }
-                moved += taken.getCount();
+                int accepted = AmmoSlots.put(player, kind, m.slot(), taken);
+                taken.shrink(accepted);
+                giveBack(store, taken);
+                moved += accepted;
             } else {
                 int got = take(store, m.item(), want).getCount();
                 target.grow(got);
