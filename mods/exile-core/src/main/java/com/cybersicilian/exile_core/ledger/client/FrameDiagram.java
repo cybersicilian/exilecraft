@@ -75,7 +75,9 @@ final class FrameDiagram {
     void draw(LedgerCtx c, int layer, int y, int bottom) {
         var rows = frame.layers().get(layer);
         var legend = counts.get(layer);
-        int keyTop = bottom - 13 * ((legend.size() + 1) / 2);
+        int maxRows = Math.max(0, (bottom - y - 14 - frame.depth() * 6) / 13);
+        int rowsShown = Math.min(maxRows, (legend.size() + 1) / 2);
+        int keyTop = bottom - 13 * rowsShown;
         int cell = Math.min(29, Math.min(w() / frame.width(), (keyTop - y - 14) / frame.depth()));
         int x = c.rx() + (w() - cell * frame.width()) / 2;
         int top = y + (keyTop - y - 14 - cell * frame.depth()) / 2;
@@ -106,6 +108,7 @@ final class FrameDiagram {
         c.text(front, c.rx() + (w() - c.font().width(front)) / 2, top + rows.size() * cell + 2, FADED);
         int i = 0, colWidth = w() / 2;
         for (var entry : legend.entrySet()) {
+            if (i >= 2 * rowsShown) break;
             int left = c.rx() + (i % 2) * colWidth, at = keyTop + 13 * (i / 2);
             i++;
             Tile tile = tiles.get(entry.getKey());

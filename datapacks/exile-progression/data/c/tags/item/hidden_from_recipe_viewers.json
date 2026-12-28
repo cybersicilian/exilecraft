@@ -27666,6 +27666,10 @@
       "required": false
     },
     {
+      "id": "exile_compat:multiblock_plan",
+      "required": false
+    },
+    {
       "id": "exile_compat:snuffed",
       "required": false
     },

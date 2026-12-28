@@ -22,12 +22,6 @@ import net.minecraft.world.level.block.Block;
 public final class ConstructionPlans {
     private ConstructionPlans() {}
 
-    /** Implemented by plan items. The client asks to change the held page, never to place blocks remotely. */
-    public interface Sheet {
-        void requestPage(ResourceLocation id);
-        boolean shows(ItemStack stack, ResourceLocation id);
-    }
-
     public static BlockPlan resolve(MultiblockDefinition def, ToIntFunction<String> carried) {
         Map<String, List<String>> tags = new HashMap<>();
         return BlockPlan.of(def.pattern(), controllerBlock(def),

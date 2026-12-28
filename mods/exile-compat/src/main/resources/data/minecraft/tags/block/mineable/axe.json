@@ -1,6 +1,10 @@
 {
   "values": [
     {
+      "id": "exile_compat:blueprint_workbench",
+      "required": false
+    },
+    {
       "id": "exile_compat:snuffed/framedblocks/framed_lantern",
       "required": false
     },

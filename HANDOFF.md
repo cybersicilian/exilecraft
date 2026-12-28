@@ -94,7 +94,7 @@ Additional current work is recorded in [the current state archive](docs/handoff/
 
 **2026-12-27 · [Nightly 0.1.0-alpha.20261227.6](http://exo/#/card/c-4b4446) · [#3722](https://github.com/cybersicilian/exilecraft/issues/3722)** · Include all current Exo work and the #3709 system requirement reduction in one release. The private client is separate from main. Integrate it with the launcher and gameplay changes before cutting .6. Keep .5 intact.
 
-**2026-12-27 · [Journal multiblocks](docs/multiblocks.md#plans-one-viewer-for-every-multiblock) · [#3716](https://github.com/cybersicilian/exilecraft/issues/3716)** · J → Home → Multiblocks. Act 6 now orders MineTorio jobs from a new or pinned hologram, empty-handed. The paper plan stays optional. Sounds and journal receipts replace hidden action-bar messages (#3721). Source checked, unbuilt. Run PlanGameTest with MineTorio and verify both routes, reordering and a supplied roboport in Survival.
+**2026-12-27 · [Journal multiblocks](docs/multiblocks.md#plans-one-viewer-for-every-multiblock) · [#3716](https://github.com/cybersicilian/exilecraft/issues/3716)** · Home → Multiblocks becomes Blueprint in Act 6. Old plans are bookmarks. Draft at the Blueprint Workbench or copy two corners with J, then project and order drones. Source checked, unbuilt. Run PlanGameTest and check saved designs on rejoin.
 
 **2026-12-27 · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Experimental Auto for supported packs up to 8192 MiB. Larger systems use Standard. Preserves custom flags and saves. Private .5-ram8.1 f5b0e2aa0058 on the 128 GiB Mac reached title in 250.6 s with a confirmed 4 GiB heap, 8020 MiB peak physical footprint and 15 full collections. Exited cleanly before connecting. No Windows pass. Coverage guard and label change for #3722 separately compiled and tested. See [memory budgets](docs/memory-budget.md).
 
@@ -162,7 +162,7 @@ Further current-state details: [current state archive](docs/handoff/current-stat
 
 - Agents, M, [#3709](https://github.com/cybersicilian/exilecraft/issues/3709) — h-580711 measures joins and play on the private client. Verify the combined #3722 release and check Windows headroom on an 8 GB PC.
 
-- Human, M, [#3716](https://github.com/cybersicilian/exilecraft/issues/3716) — Verify machine use and Ledger credit on .5, then holograms and robot orders on the next combined build.
+- Human, M, [#3716](https://github.com/cybersicilian/exilecraft/issues/3716) — Verify machine use and Ledger credit on .5, then Blueprint, copying and drone orders on the next combined build.
 
 - Human, S, [#3715](https://github.com/cybersicilian/exilecraft/issues/3715) — On Nightly .5 verify owner, OP, denied guest and live key changes.
 
@@ -350,6 +350,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-27 16:55 MST** · codex-mcp-client · `h-39123d` — Sprite checks at export and .6 publish (#3722). **Next:** Verify .6 final archive.
 - **2026-12-27 16:54 MST** · codex-mcp-client · `h-36367e` — Clarified #3709 whole-system target, recorded the private title-only result and a matched-workload validation protocol in docs/memory-budget.md. **Next:** Owner h-580711 continues candidate measurements; verify paired join, useful play and rejoin and actual 8 GB Windows system headroom before claiming support.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-27 16:59 MST** · codex-mcp-client · `h-3e368a` — Act 6 journal Blueprint replaces paper plans with drafting, copy and direct drone construction (#3716). **Next:** Combined build owner #3722 to run PlanGameTest with MineTorio and check J, bench painting, copy bounds, rotation, rejoin, ownership and supplied roboport on a remote server (#3716).
 - **2026-12-27 16:50 MST** · codex-mcp-client · `h-7d7e08` — Landed the rift, smith, coupling, last order and Delve checks at 9380797735, then updated progression at 8c06a6bf43. **Next:** Nightly .6 owner h-b90e50 has both pins on c-4b4446.
 - **2026-12-27 16:45 MST** · codex-mcp-client · `h-93cfc9` — Demon Altar #3712: four chalices, sacrifices, two deeper foundations, channeled Resonance rites, animation and UI. **Next:** #3722 combined build owner to include Heartblood on main, check GameTest with Frontier + Iron’s, multiplayer, rejoin and VFX.
 - **2026-12-27 16:43 MST** · codex-mcp-client · `h-c978e5` — Act 6 holograms can order MineTorio construction drones empty-handed. **Next:** Release owner h-b90e50 handles combined .6 build (#3722).

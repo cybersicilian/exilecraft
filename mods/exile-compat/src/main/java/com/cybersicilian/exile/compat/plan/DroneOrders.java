@@ -70,7 +70,7 @@ final class DroneOrders {
         return p.isAlive() && !p.isSpectator() && p.mayBuild() && p.level().dimension().equals(order.site().dimension());
     }
 
-    private static boolean allowed(ServerPlayer p, BlockPos pos) {
+    static boolean allowed(ServerPlayer p, BlockPos pos) {
         var level = p.serverLevel();
         return level.isInWorldBounds(pos) && level.isLoaded(pos) && level.getWorldBorder().isWithinBounds(pos)
                 && level.mayInteract(p, pos) && p.mayUseItemAt(pos, Direction.UP, ItemStack.EMPTY);
@@ -78,15 +78,17 @@ final class DroneOrders {
 
     Status prepare(ServerPlayer p, int act) {
         var def = MultiblockTable.INSTANCE.get(order.frame()).orElse(null);
-        if (!eligible(p) || act < FIRST_ACT || def == null || def.act() > act || order.facing().getAxis().isVertical())
+        if (!eligible(p) || act < FIRST_ACT || def != null && def.act() > act || order.facing().getAxis().isVertical())
             return Status.DENIED;
         BlockPos at = order.site().pos();
         if (!p.canInteractWithBlock(at, 1.0) || !allowed(p, at)) return Status.RANGE;
+        Design design = def == null ? PlanNetwork.get(p, order.frame()) : null;
+        if (def == null && design == null) return Status.DENIED;
         var bag = ConstructionPlans.carried(p);
-        var plan = ConstructionPlans.resolve(def, id -> bag.getOrDefault(id, 0));
-        var guide = FrameGuide.of(def, plan);
+        var plan = design == null ? ConstructionPlans.resolve(def, id -> bag.getOrDefault(id, 0)) : PlanBlueprints.layout(design.guide());
+        var guide = design == null ? FrameGuide.of(def, plan) : design.guide();
         if (!plan.complete() || order.layout() != ConstructionOrders.layout(guide)) return Status.STALE;
-        var tag = PlanBlueprints.blueprint(plan);
+        var tag = PlanBlueprints.blueprint(plan, design);
         var entries = Blueprint.entries(p.serverLevel(), tag, Blueprint.stampCorner(tag, at, order.facing()),
                 Blueprint.rotation(tag, order.facing()));
         if (entries.size() != plan.cells().size()) return Status.STALE;
@@ -98,9 +100,11 @@ final class DroneOrders {
             if (!allowed(p, pos)) return Status.DENIED;
             var state = p.level().getBlockState(pos);
             var options = guide.palette().get(cell.key()).options();
-            if (BlockMatcher.anyMatches(options, MultiblockService.info(state))) continue;
+            if (design != null ? Design.geometry(state).equals(entry.state())
+                    : BlockMatcher.anyMatches(options, MultiblockService.info(state))) continue;
             if (p.level().getBlockEntity(pos) instanceof GhostBlockEntity existing
-                    && BlockMatcher.anyMatches(options, MultiblockService.info(existing.target()))) continue;
+                    && (design != null ? existing.target().equals(entry.state())
+                    : BlockMatcher.anyMatches(options, MultiblockService.info(existing.target())))) continue;
             // Never overwrite obstructions or create extra parts outside the validated footprint.
             var block = entry.state().getBlock();
             if (!state.isAir() || block.asItem() == Items.AIR || block instanceof MultiCell || block instanceof SplitterBlock)

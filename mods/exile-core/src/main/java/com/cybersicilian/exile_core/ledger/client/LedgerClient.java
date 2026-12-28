@@ -28,6 +28,13 @@ public final class LedgerClient {
             GLFW.GLFW_KEY_J, "key.categories.exile_core");
 
     static LedgerView latest;
+    public static LedgerBlueprints blueprints;
+
+    public static void openBlueprint(net.minecraft.resources.ResourceLocation id) {
+        MultiblocksPage.focus(id);
+        LedgerScreen.lastSpread = LedgerScreen.Spread.MULTIBLOCKS;
+        open();
+    }
 
     private LedgerClient() {}
 
@@ -59,6 +66,7 @@ public final class LedgerClient {
             // Sneaking with nobody in view, it turns the quest tracker's view (#2683).
             while (OPEN.consumeClick()) {
                 if (mc.player == null || mc.screen != null) continue;
+                if (blueprints != null && blueprints.confirm()) continue;
                 if (FrameProjection.confirm(mc) || com.cybersicilian.exile_core.company.client.CompanyClient.reached(mc)) continue;
                 if (mc.player.isShiftKeyDown()) com.cybersicilian.exile_core.ask.client.QuestTracker.turn();
                 else open();

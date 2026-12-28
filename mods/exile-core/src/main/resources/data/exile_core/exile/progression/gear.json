@@ -2128,10 +2128,17 @@
       "change": "cut"
     },
     {
+      "id": "exile_compat:blueprint_workbench",
+      "act": 6,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:workbench"
+    },
+    {
       "id": "exile_compat:multiblock_plan",
       "act": 1,
-      "change": "keep",
-      "station": "exile:workbench"
+      "change": "hide"
     },
     {
       "id": "exile_core:abattoir",

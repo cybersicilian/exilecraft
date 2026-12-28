@@ -33,7 +33,7 @@ buildings add to what players can use.
 
 The act Ledger describes each machine’s job. On Landfall, put a log, gravel and a second
 log on a row of three cobblestones. Strike with any forming hammer. Use three gravel on the
-formed riddle for one flint. From Act 1, use the multiblock plan to see the layout.
+formed riddle for one flint. Open the journal to see the layout.
 Open a control plate with an empty hand to see the cost, result and recovery gauge.
 
 The Heartblood Circle keeps the placed altar above its nine-block base. Four empty pots become
@@ -140,10 +140,22 @@ Leave cells marked **Leave clear** open unless using a listed alternative.
    Hover the mark by the machine name for the job count or the reason an order failed.
    A supplied roboport in range sends construction drones to the missing blocks. Clear obstructions and
    fill unsupported cells such as water by hand. Strike the finished frame with a forming hammer where indicated.
-3. **Optional paper copy from Act 1.** Craft a Multiblock Plan from paper and charcoal.
-   Hold it and select **Load plan** to copy a journal layout. Use it on the ground to stamp ghosts.
-   Capturing layouts, editing and sharing codes still use MineTorio's tools.
-4. **Extend the guide.** Add a definition to `exile/multiblocks`. Set `act` for the first act
+3. **Act 6 upgrades Home → Multiblocks to Home → Blueprint.** The same machine list, size and
+   mirror controls stay available. Toggle **3D preview** or use **Copy code** to export to MineTorio.
+   Old paper plans open the bookmarked machine. There is no paper plan recipe or held item requirement.
+4. **Copy a structure.** Choose **Copy structure**. Aim at one corner block and press the journal key,
+   then do the same at the opposite corner. The box includes both blocks. A double outline means the
+   selection exceeds 16 blocks on an axis. Sneak and press the journal key to cancel. The copy appears
+   under ◆ in the journal, ready to project or send to drones. The source stays in place.
+5. **Draw or edit.** Craft a Blueprint Workbench at Engineering 38 with four planks, two paper,
+   blue dye and an electron tube. Place and use it, then choose **New blueprint** or select a saved
+   design and choose **Edit**. Name it, select a hotbar block and drag across a layer to paint.
+   Right drag erases, middle click picks a cell. The lighter squares show support below. The arrows
+   change layers. Save to the journal, or delete a saved design with confirmation.
+   Each player has 16 slots. Designs store up to 62 distinct block states within 16 × 16 × 16.
+   Empty margins are trimmed. Interior gaps never erase existing blocks. Only supported single blocks
+   copy, including orientation. Inventories, entities, growth, power, machine settings and fluids are excluded.
+6. **Extend the guide.** Add a definition to `exile/multiblocks`. Set `act` for the first act
    (defaults to `upgrades.act`). Sizes share `form.group`, with a `_mirrored` suffix on alternate layouts.
    Supply `<namespace>.multiblock.use.<group>` in the language file, using the definition path for
    ungrouped builds. Run `python3 -B tools/tests/test_multiblock_journal.py`.
@@ -155,18 +167,12 @@ Exile Core's `ConstructionPlans.resolve` selects the same blocks for the journal
 up to 32 missing ghosts per tick per player. Matching blocks and existing jobs stay in place.
 Run `PlanGameTest` with MineTorio to check rotation, empty hands, stale requests, conflicts and robot pickup eligibility.
 
-**Where the code is** (#2376, built 2026-12-05). The layout rule is pure and tested: `exile-rules`
-`multiblock/plan/BlockPlan` (the pattern at rotation 0, one block per cell counted from the box's corner; open keys
-left out; each key's block chosen by what the builder carries, else the first allowed; blocks this game lacks
-skipped). The MineTorio side is `exile-compat` `plan/`: `PlanBlueprints` writes MineTorio's unpacked blueprint tag
-(`Size`, `Facing` north, `Blocks`) and stamps it; `PlanItem` is the plan (`exile_compat:multiblock_plan`, paper and
-charcoal, ledger row in `gear.csv`), its page kept in the stack's custom data so a client draws the preview without the
-definitions; `client/PlanPreview` hands the page to MineTorio's tooltip preview; `PlanGameTest` (`-PwithMinetorio`).
-A pattern with no key for its controller cell names the controller block in `properties.plan.controller` (the
-storehouse and factory hall). Use in the air opens the page picker (`client/PlanPicker`, `PlanNetwork`, #2429, not
-compiled): a searchable table of available pages (name, act, size, blocks) beside MineTorio's preview; a click turns the
-plan; "Copy as blueprint code" puts the page's MineTorio import string on the clipboard. Left for later: the plan's own sprite (it borrows MineTorio's
-blueprint picture, [#2430](https://github.com/cybersicilian/exilecraft/issues/2430)).
+The optional `LedgerBlueprints` adapter keeps MineTorio out of Core. `Design` stores a compact
+palette in the player's persisted data. Each edit issues a new ID so stale holograms cannot order
+a changed design. The server checks reach at both corners, permission across the box, the bench on
+save and delete, and all hotbar references. Drone orders resolve only the sender's designs or
+an unlocked definition. Test with `PlanGameTest` and a second player on a remote server (#3716).
+Check that rejoining and respawning retain each player's own library.
 
 ## Block by block
 
