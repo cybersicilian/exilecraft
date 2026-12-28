@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 09:00 MST, by codex-mcp-client: #3709 offline hardware check compiles current menu dependencies against .7. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 09:05 MST, by codex-mcp-client: One-game recording e352e2c200 (#3709). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -368,6 +368,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 - **2026-12-28 07:52 MST** · codex-mcp-client · `main` `eb9bc05`→`184766d` (5 commits) · `h-0ad2d9` — Nightly .8 Ritual Cairn (#3712) per Ian. Five layers, 25 rites, amethyst guides and direct channeling, storm rod, restrained hostile blood tap and v5 packets. Verified targeted javac, 10 station tests, pure rules and model/Ponder generators. **Next:** #3712. EXILE_GAMETEST_BATCHES=cairn_watch,heartblood_circle with Core. Verify paired clients, pre-update saves, wards and tap in play. Build and publication belong to h-d65612. **Decided:** Preserve legacy station, save keys and four chalices. Upgrade dormant masters on load. Sole release owner h-d65612 holds .8 for this change.
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-28 09:05 MST** · codex-mcp-client · `h-9607de` — One-game recording e352e2c200 (#3709). **Next:** #3750 include launcher + Core, verify Diagnostics → Record & play in both JARs and on Windows.
 - **2026-12-28 08:55 MST** · codex-mcp-client · `h-08c1e9` — Crop grist art 678fb53a68. **Next:** #3750 include Core and inspect stone and amethyst recipe in the paired build.
 - **2026-12-28 08:54 MST** · codex-mcp-client · `h-3f1212` — #3737 Playback 3a36f97f4. **Next:** #3750 check after two surveys.
 - **2026-12-28 08:45 MST** · codex-mcp-client · `h-ad8c98` — #3737 Map timeline 3278a763f. **Next:** #3750 verify two surveys.
