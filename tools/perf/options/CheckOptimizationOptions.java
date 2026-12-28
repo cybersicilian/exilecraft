@@ -23,6 +23,8 @@ public final class CheckOptimizationOptions {
             new Option("meshes", "celestech", "CompactMeshMixin", "0.601.2", true),
             new Option("vertex", "celestech", "CompactVertexMixin", "0.601.2", false),
             new Option("locations", "fancymenu", "CompactPickerMixin", "3.11.0", true),
+            new Option("shapeCaches", "ferritecore", "ShapeCacheMixin", "7.0.3", false),
+            new Option("shapeCaches", "ferritecore", "ShapeRowMixin", "7.0.3", false),
             new Option("emptyPatch", "ferritecore", "CompactEmptyPatchMixin", "7.0.3", false),
             new Option("tooltips", "quark", "CompactTooltipMixin", "4.1-489", true),
             new Option("sky", "iris", "CompactSkyMixin", "1.8.14-beta.1+mc1.21.1", true),

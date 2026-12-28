@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 03:08 MST, by codex-mcp-client: Integrated .8 native rendering changes and checked both Compact GPU paths (#3709, ad2599912f). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 05:47 MST, by codex-mcp-client: Shared matching block shape caches in both .8 clients (#3709). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -72,7 +72,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-27 · Nightly .8 [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · [Owners](http://exo/office/o-940d12ed4967) · [6 GB goal](http://exo/#/orchestrator?t=t-e95a3a660d) · One recorder. Compare [.7](docs/client-allocations.md) with two living visits per profile on 8 GB Windows. Hold for [nine checks](docs/static-sprite-memory.md#nine-follow-ups-before-source-cutoff), [atlas opt-in and JFR](docs/atlas-rows.md) and [shared client](docs/shared-client-memory.md). Keep Compact at 4 GiB pending reload and rejoin. [Launcher Auto](docs/launcher-optimizations.md) passed simulated RAM and GPU changes on official and Prism. Atlas layout and Tinkers part-model caching are opt-in. [Decocraft](docs/mesh-memory.md#decocraft-furniture) saved 23 MiB fully used offline. Check first draws.
 
-Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{earlywindow, compat, core, frontier, legends, tinkers, wilderness} together. Exclude native diagnostics from timings. Five [native rendering](docs/native-rendering.md) hooks passed offline. Check both clients live. Verify [states and physics](docs/memory-budget.md), [text](docs/shared-text.md), [model files](docs/model-files.md), [archives](docs/compact-archives.md), [tints](docs/compact-memory.md), [Punchy and meshes](docs/mesh-memory.md), HUD, frames, uploads, scanner logout, overrides, F3+T, shaders, [ship smoke](docs/performance.md#sable-particle-contacts), Ichor and NeoVitae.
+Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{earlywindow, compat, core, frontier, legends, tinkers, wilderness} together. Exclude native diagnostics from timings. Five [native rendering](docs/native-rendering.md) hooks passed offline. Check both clients live. Verify [states and physics](docs/memory-budget.md), [shape sharing](docs/memory-budget.md#block-shape-caches), [text](docs/shared-text.md), [model files](docs/model-files.md), [archives](docs/compact-archives.md), [tints](docs/compact-memory.md), [Punchy and meshes](docs/mesh-memory.md), HUD, frames, uploads, scanner logout, overrides, F3+T, shaders, [ship smoke](docs/performance.md#sable-particle-contacts), Ichor and NeoVitae.
 
 **2026-12-27 · [Creation balance](docs/characters.md#boons-and-flaws) · [#3749](https://github.com/cybersicilian/exilecraft/issues/3749)** · 91 tests, javac and 204,951 race/flaw/immunity cases passed. Run [176 choices and 12 pairings](docs/creation-playtests.md) and three GameTests on matching builds.
 
@@ -178,47 +178,47 @@ Further current-state details: [current state archive](docs/handoff/current-stat
 
 - Human, M, [#3716](https://github.com/cybersicilian/exilecraft/issues/3716) — Check machine credit, grid, orbit, zoom, roof cut, filing, migration, M1, offline offers and drones.
 
-- Human, S, [#3715](https://github.com/cybersicilian/exilecraft/issues/3715) — On Nightly .6 verify owner, OP, denied guest and live key changes.
+- Human, S, #3715 — On Nightly .6 verify owner, OP, denied guest and live key changes.
 
-- Human, S, [#3712](https://github.com/cybersicilian/exilecraft/issues/3712) — Check the grimoire at game scale and verify two-player soul ownership, summons and weather.
+- Human, S, #3712 — Check the grimoire at game scale and verify two-player soul ownership, summons and weather.
 
-- Human, S, [#3713](https://github.com/cybersicilian/exilecraft/issues/3713) — On Nightly .6 follow Lead, Silver and Dissonance with two players and verify private arrows and one gift per player.
+- Human, S, #3713 — On Nightly .6 follow Lead, Silver and Dissonance with two players and verify private arrows and one gift per player.
 
-- Human, M, [#3711](https://github.com/cybersicilian/exilecraft/issues/3711) — On Nightly .6 lift a partial melt, pour and forge a blank unaided. Check aim and heat on two clients.
+- Human, M, #3711 — On Nightly .6 lift a partial melt, pour and forge a blank unaided. Check aim and heat on two clients.
 
-- Agents, M, [#3710](https://github.com/cybersicilian/exilecraft/issues/3710) — Validate container hover and rejoin on .5 through Exilecraft.
+- Agents, M, #3710 — Validate container hover and rejoin on .5 through Exilecraft.
 
-- Agents, M, [#3708](https://github.com/cybersicilian/exilecraft/issues/3708) — Verify entry and rejoin on the paired release, then check the running SHA and split packet ID.
+- Agents, M, #3708 — Verify entry and rejoin on the paired release, then check the running SHA and split packet ID.
 
-- Human, M, [#3705](https://github.com/cybersicilian/exilecraft/issues/3705) — On .6 check cold and rotated landings, wrong-slot gear, 11/12-car splits, two last sellers, a stale character prompt and the .5 board, tracks, freight and fork cases.
+- Human, M, #3705 — On .6 check cold and rotated landings, wrong-slot gear, 11/12-car splits, two last sellers, a stale character prompt and the .5 board, tracks, freight and fork cases.
 
-- Human, M, [#3702](https://github.com/cybersicilian/exilecraft/issues/3702) — Try the Wake Hall and How’s the town? with two Survival characters. Check personal marks, one paid delivery, household holds and [favour receipts](docs/dialogue/favours.md) after restart.
+- Human, M, #3702 — Try the Wake Hall and How’s the town? with two Survival characters. Check personal marks, one paid delivery, household holds and [favour receipts](docs/dialogue/favours.md) after restart.
 
-- Human, M, [#3707](https://github.com/cybersicilian/exilecraft/issues/3707) — Test direct join with a second authenticated account and confirm provider backups. Rehearse off-host restore and a second approved release on disposable data.
+- Human, M, #3707 — Test direct join with a second authenticated account and confirm provider backups. Rehearse off-host restore and a second approved release on disposable data.
 
-- Human, M, [#3706](https://github.com/cybersicilian/exilecraft/issues/3706) — Verify Nightly .5 and rollback with players before promoting stable. Never use TPD.
+- Human, M, #3706 — Verify Nightly .5 and rollback with players before promoting stable. Never use TPD.
 
-- Owners, M, [#3704](https://github.com/cybersicilian/exilecraft/issues/3704) — Reconcile each recovered file with its owner and latest main before applying it.
-- Human, M, [#3703](https://github.com/cybersicilian/exilecraft/issues/3703) — Verify first launch on clean Windows and Mac, personal signing, signed-in Multiplayer entry and world rollback.
+- Owners, M, #3704 — Reconcile each recovered file with its owner and latest main before applying it.
+- Human, M, #3703 — Verify first launch on clean Windows and Mac, personal signing, signed-in Multiplayer entry and world rollback.
 
-- Agents, M, [#3580](https://github.com/cybersicilian/exilecraft/issues/3580) — Run construction reserve, poster and fixed-stock tests. Confirm a stale offer cannot pay.
-- Agents, M, [#3091](https://github.com/cybersicilian/exilecraft/issues/3091) — Close and reprice a load. Reject its old Take. Reload a partial slip and reject duplicate pay.
-- Human, M, [#3337](https://github.com/cybersicilian/exilecraft/issues/3337) — Start Survival, share a spare, mill flour, open The Tolling Ring and rejoin. Record unaided stalls.
-- Agents, M, [#3641](https://github.com/cybersicilian/exilecraft/issues/3641) — Test tall and wide visitors, both rotations, a blocked door, decoys and a quick return before a hint.
-- Agents, M, [#3341](https://github.com/cybersicilian/exilecraft/issues/3341) — Check field notes, species, region edges and salt attraction on expiry.
+- Agents, M, #3580 — Run construction reserve, poster and fixed-stock tests. Confirm a stale offer cannot pay.
+- Agents, M, #3091 — Close and reprice a load. Reject its old Take. Reload a partial slip and reject duplicate pay.
+- Human, M, #3337 — Start Survival, share a spare, mill flour, open The Tolling Ring and rejoin. Record unaided stalls.
+- Agents, M, #3641 — Test tall and wide visitors, both rotations, a blocked door, decoys and a quick return before a hint.
+- Agents, M, #3341 — Check field notes, species, region edges and salt attraction on expiry.
 - Agents, S, [#3699](https://github.com/cybersicilian/exilecraft/issues/3699) — Teach plain use for posts and verify against whittling.
-- Agents, M, [#3700](https://github.com/cybersicilian/exilecraft/issues/3700) — Play alternate routes through Mossback on the alpha. Verify the press, cupel, heart credit, join and rejoin without grants.
+- Agents, M, #3700 — Play alternate routes through Mossback on the alpha. Verify the press, cupel, heart credit, join and rejoin without grants.
 
-- Agents, M, [#3573](https://github.com/cybersicilian/exilecraft/issues/3573) — Check LocalMobCapMixin applies and mob limits hold across moving players. Compare matched saves and entity counts for tick CPU, scheduling gaps, tag lookups and the late entity spike.
-- Agents, M, [#3644](https://github.com/cybersicilian/exilecraft/issues/3644) — Rank by the projected shrine start and recheck the installed seed with the original spread, links and biome gates.
-- Agents, S, [#1484](https://github.com/cybersicilian/exilecraft/issues/1484) — All 21 boss tables loaded. Check painting, disc and comparator on each first kill and the repeat table on refight.
-- Agents, M, [#3636](https://github.com/cybersicilian/exilecraft/issues/3636) — Resolve the frost and fed-tray checks, then verify natural digs, spell hits and gravity.
+- Agents, M, #3573 — Check LocalMobCapMixin applies and mob limits hold across moving players. Compare matched saves and entity counts for tick CPU, scheduling gaps, tag lookups and the late entity spike.
+- Agents, M, #3644 — Rank by the projected shrine start and recheck the installed seed with the original spread, links and biome gates.
+- Agents, S, #1484 — All 21 boss tables loaded. Check painting, disc and comparator on each first kill and the repeat table on refight.
+- Agents, M, #3636 — Resolve the frost and fed-tray checks, then verify natural digs, spell hits and gravity.
 - Agents, M, [#3463](https://github.com/cybersicilian/exilecraft/issues/3463) — Verify host batch results and recovery against a live provider when authorized.
-- Agents, M, [#3638](https://github.com/cybersicilian/exilecraft/issues/3638) — Trace the 17 intermittent Create Dragons Plus polishing IDs and continue the remaining pack audit.
-- Blocked, S, [#3637](https://github.com/cybersicilian/exilecraft/issues/3637) — Verify the older 504/1200 generation on its own next connection or with an authorized owner read.
+- Agents, M, #3638 — Trace the 17 intermittent Create Dragons Plus polishing IDs and continue the remaining pack audit.
+- Blocked, S, #3637 — Verify the older 504/1200 generation on its own next connection or with an authorized owner read.
 
-- Human (Ian, one client): [#3618](https://github.com/cybersicilian/exilecraft/issues/3618) and [#3613](https://github.com/cybersicilian/exilecraft/issues/3613) (S) · outline a smithy from the post, read its bill on the Works tab, watch a craftsperson at the bench, and try the Jobs tab (O); done when each reads right or its fault is filed.
-- Agents: [#3626](https://github.com/cybersicilian/exilecraft/issues/3626) (S) · two Command GameTests fail on and off (the volley, the builder waiting for materials); done when each passes five runs in a row or the cause is named.
+- Human (Ian, one client): #3618 and #3613 (S) · outline a smithy from the post, read its bill on the Works tab, watch a craftsperson at the bench, and try the Jobs tab (O); done when each reads right or its fault is filed.
+- Agents: #3626 (S) · two Command GameTests fail on and off (the volley, the builder waiting for materials); done when each passes five runs in a row or the cause is named.
 - Agents (Ian's build, one client): [#3628](https://github.com/cybersicilian/exilecraft/issues/3628) (S) · compile Core and Wilderness, then look at the sea creatures, eggs, traps, icons and worn wings; done when the issue's table is ticked.
 - Agents (Ian's build, one boot): [#3630](https://github.com/cybersicilian/exilecraft/issues/3630) + [#3631](https://github.com/cybersicilian/exilecraft/issues/3631) (S) · compile Core, Command, Wilderness; look at towns in desert, coast, taiga, swamp and at hub rails; done when both issues' "done when" hold.
 - Human (Ian): [#3629](https://github.com/cybersicilian/exilecraft/issues/3629) (S) · decide the audit's reuse rows (specialists' outfits, job icons, Aviari blocks).
@@ -378,9 +378,11 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-28 05:47 MST** · codex-mcp-client · `h-84ee54` — Shared matching block shape caches in both .8 clients (#3709). **Next:** Rebuild Core and launcher together.
 - **2026-12-28 03:08 MST** · codex-mcp-client · `h-a7d79e` — Integrated .8 native rendering changes and checked both Compact GPU paths (#3709, ad2599912f). **Next:** Verify the packaged client, reloads, actual block and trim atlases, ship and armor visuals, and two living visits per profile on 8 GB Windows.
 - **2026-12-28 01:33 MST** · codex-mcp-client · `h-5bcc80` — Landed b93ff0ff4c for #3709 on main. **Next:** h-d65612 and h-50ed83 own combined release and recorder.
 - **2026-12-28 01:32 MST** · me · `h-ee59d9` — Prevent partial ammo slot writes from consuming entire refill stacks (#3741); coverage added but not compiled. **Next:** Compile and run full-pack disposable-world conservation tests for arrows and rounds, including hand action, plain source, slot settings and relog; do not recommend larger refills until verified.
+- **2026-12-28 01:15 MST** · codex-mcp-client · `h-a93810` — Reduced Sable particle allocations in both .8 clients (#3709). **Next:** Check overlapping ships.
 <!-- /composite:deltas -->
 
 Earlier 27 December entries are in [the dated archive](docs/handoff/deltas-2026-12-27.md). Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.

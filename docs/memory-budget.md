@@ -77,6 +77,38 @@ and indirect entries. Runtime counts and rule layering will vary. Temporary copi
 can still be allocated on reload. Check physics after a join and reconnect with
 different rules and compare time and heap on the combined client under [#3709](https://github.com/cybersicilian/exilecraft/issues/3709).
 
+### Block shape caches
+
+Compact and Standard use **Block shapes** with FerriteCore 7.0.3. Disable it with
+`-Dexilecraft.optimize.shapeCaches=false`. FerriteCore shares collision shapes and arrays.
+At the end of cache initialization, Exile Core also shares matching records. All eight fields
+must match, including the same collision shape and the same shape object at every face.
+Light, skylight, solid render, full block, large collision and all support flags must agree.
+The implementation never combines block states. It skips absent caches, unexpected layouts
+and classes missing FerriteCore's accessors. A 1,024-slot weak table probes at most four
+slots and has no role in rendering or physics reads. Reload still constructs fresh records.
+
+`tools/perf/check-shape-caches.sh "/path/to/.minecraft"` uses Java 21, cached ModDev
+dependencies and the installed FerriteCore, Copycats and ModernFix jars. It weaves the actual
+mixins, verifies ordering, then replaces world-dependent construction with synthetic fields.
+FerriteCore runs its real pre- and post-processing. The table shows additional retained heap
+after collection in a replay of 125,074 initialized states, excluding the state objects themselves.
+
+| Inputs | Original records | Shared records | Original MiB | Shared MiB |
+|---|---:|---:|---:|---:|
+| 16 repeating records | 125,074 | 16 | 6.20 | <0.01 |
+| Unique synthetic light integers | 125,074 | 125,074 | 8.59 | 8.62 |
+| Extra field added by another mod | 125,074 | 125,074 | 7.16 | 7.16 |
+
+The extra-field test uses the repeating input with a larger record. The unique test deliberately
+uses out-of-range light values. There is a cost at initialization. With Serial GC and `-Xbatch`,
+one run took 18.4 → 30.6 ms for repeating records and 27.8 → 59.0 ms for unique records.
+The real frequency of matches is unknown. ModernFix builds caches on demand, and the .7 Compact
+recording did not sample any allocations of the cache object itself. Do not multiply by the
+registry size. In the combined .8 client compare retained cache counts, reload and frame times,
+check stairs, waterlogged slabs, supports, Copycats and moving ships for lighting and collision,
+and revisit the same area after rejoining. Use the same route and profile with sharing off.
+
 ### NeoForge block state IDs
 
 Every Compat alone contributed 727,125 of the 2,396,560 block states in the 18 December

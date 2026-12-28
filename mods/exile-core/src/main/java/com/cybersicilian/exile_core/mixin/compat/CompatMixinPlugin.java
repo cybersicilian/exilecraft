@@ -123,6 +123,9 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
             return optimize("modelPrefix", true) && loaded("species", "4.1");
         if (mixinClassName.equals(FANCYMENU + "CompactPickerMixin"))
             return packColdAssets("locations") && loaded("fancymenu", "3.11.0");
+        if (mixinClassName.equals(FERRITECORE + "ShapeCacheMixin")
+                || mixinClassName.equals(FERRITECORE + "ShapeRowMixin"))
+            return optimize("shapeCaches", true) && loaded("ferritecore", "7.0.3");
         if (mixinClassName.equals(FERRITECORE + "CompactEmptyPatchMixin"))
             return optimize("emptyPatch", true) && loaded("ferritecore", "7.0.3");
         if (mixinClassName.equals(IRIS + "CompactSkyMixin"))

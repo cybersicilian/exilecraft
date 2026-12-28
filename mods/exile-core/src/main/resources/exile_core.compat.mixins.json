@@ -217,6 +217,8 @@
     "celestech.CompactMeshMixin",
     "celestech.CompactVertexMixin",
     "fancymenu.CompactPickerMixin",
+    "ferritecore.ShapeRowMixin",
+    "ferritecore.ShapeCacheMixin",
     "ferritecore.CompactEmptyPatchMixin",
     "quark.CompactTooltipMixin",
     "iris.CompactSkyMixin",
