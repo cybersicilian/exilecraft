@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 11:21 MST, by codex-mcp-client: Link guide chapters to Ponder lessons (#3750). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 11:22 MST, by codex-mcp-client: Tiered services on all 56 families, 1db6ae3f4a (#3759). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -70,7 +70,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-28 · [Multiblock fittings](docs/multiblock-fittings.md)** · 54 profiles for 89 layouts. Two watched frames, hammer inspection, 13 station stamps and 20 hand mechanisms. Offline javac on 33 sources including machine services, motion, model, hearth and progression checks passed. No game, pack build or .8 acceptance. See [#3759](https://github.com/cybersicilian/exilecraft/issues/3759).
 
-**2026-12-28 · [Machine services](docs/machine-services.md) · [#3759](https://github.com/cybersicilian/exilecraft/issues/3759)** · 56 native families, 36 Oritech IDs. Observer faces port, existing core behind. Six caps, lever, chute. Catalog and standalone Java checks passed. Run ServiceGameTest in service_fittings on the combined build.
+[Machine services](docs/machine-services.md) · 56 families, six caps, three grades. Run service_fittings (#3759).
 
 **2026-12-28 · [Resonium crystallization](https://github.com/cybersicilian/exilecraft/issues/3761)** · Act 7 Industrial Chiller, Engineering 46. Power and pipe in 250 mB of Liquid Resonance per dust. Offline checks passed. Full pack smoke pending.
 
@@ -346,6 +346,8 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [28 December through 10:29 MST](docs/handoff/deltas-2026-12-28-am.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+
+- **2026-12-28 11:22 MST** · codex-mcp-client · `h-3e5f71` — Tiered services on all 56 families, 1db6ae3f4a (#3759). **Next:** Run service_fittings in the combined build.
 
 - **2026-12-28 11:21 MST** · codex-mcp-client · `h-662ba4` — Link guide chapters to Ponder lessons (#3750). **Next:** #3750 paired .8 client check Survivalist → Pouring → Moulds and Crucible, Back, search and Space, reload and locks.
 - **2026-12-28 11:11 MST** · codex-mcp-client · `h-bb0fc7` — Advancement icons across all 32 tabs. **Next:** Normal pack and wiki releases carry the data.
