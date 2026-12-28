@@ -5,5 +5,11 @@
     "match": "exile_compat:snuffed/*",
     "text": "exile_compat.hint.process.snuffed",
     "tooltip": true
+  },
+  "blueprint_workbench": {
+    "trigger": "look",
+    "match": "exile_compat:blueprint_workbench",
+    "text": "exile_compat.hint.process.blueprint_workbench",
+    "tooltip": true
   }
 }

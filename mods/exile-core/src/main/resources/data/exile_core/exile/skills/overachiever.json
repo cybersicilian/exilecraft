@@ -2,7 +2,7 @@
   "skill": "overachiever",
   "area": "odd",
   "discovered": "New skill: Overachiever. Level 99 was more of a suggestion.",
-  "trained_by": "skill XP you earn past level 99 in any other skill",
+  "trained_by": "training another skill past level 99",
   "stations": "None",
   "root": {
     "name": "Overachiever",

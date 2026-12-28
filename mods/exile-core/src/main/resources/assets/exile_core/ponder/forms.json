@@ -11,7 +11,7 @@
         {"show": [{"id": "minecraft:smooth_stone", "at": [1, 1, 1]}, {"id": "minecraft:smooth_stone", "at": [2, 1, 1]}, {"id": "minecraft:smooth_stone", "at": [3, 1, 1]}, {"id": "minecraft:smooth_stone", "at": [4, 1, 1]}, {"id": "minecraft:smooth_stone", "at": [5, 1, 1]}, {"id": "minecraft:smooth_stone", "at": [1, 1, 2]}, {"id": "minecraft:smooth_stone", "at": [2, 1, 2]}, {"id": "minecraft:smooth_stone", "at": [3, 1, 2]}, {"id": "minecraft:smooth_stone", "at": [4, 1, 2]}, {"id": "minecraft:smooth_stone", "at": [5, 1, 2]}, {"id": "minecraft:smooth_stone", "at": [1, 1, 3]}, {"id": "minecraft:smooth_stone", "at": [2, 1, 3]}, {"id": "minecraft:smooth_stone", "at": [3, 1, 3]}, {"id": "minecraft:smooth_stone", "at": [4, 1, 3]}, {"id": "minecraft:smooth_stone", "at": [5, 1, 3]}, {"id": "minecraft:smooth_stone", "at": [1, 1, 4]}, {"id": "minecraft:smooth_stone", "at": [2, 1, 4]}, {"id": "minecraft:smooth_stone", "at": [3, 1, 4]}, {"id": "minecraft:smooth_stone", "at": [4, 1, 4]}, {"id": "minecraft:smooth_stone", "at": [5, 1, 4]}, {"id": "minecraft:smooth_stone", "at": [1, 1, 5]}, {"id": "minecraft:smooth_stone", "at": [2, 1, 5]}, {"id": "minecraft:smooth_stone", "at": [3, 1, 5]}, {"id": "minecraft:smooth_stone", "at": [4, 1, 5]}, {"id": "minecraft:smooth_stone", "at": [5, 1, 5]}], "item": "minecraft:smooth_stone", "focus": [3, 1, 3]},
         {"show": [{"id": "minecraft:iron_bars", "at": [1, 2, 1]}, {"id": "farmersdelight:cutting_board", "at": [2, 2, 1]}, {"id": "minecraft:barrel", "at": [3, 2, 1]}, {"id": "farmersdelight:cutting_board", "at": [4, 2, 1]}, {"id": "minecraft:iron_bars", "at": [5, 2, 1]}, {"id": "minecraft:iron_bars", "at": [1, 2, 2]}, {"id": "minecraft:iron_bars", "at": [5, 2, 2]}, {"id": "minecraft:iron_bars", "at": [1, 2, 3]}, {"id": "minecraft:iron_bars", "at": [5, 2, 3]}, {"id": "minecraft:iron_bars", "at": [1, 2, 4]}, {"id": "minecraft:iron_bars", "at": [5, 2, 4]}, {"id": "minecraft:iron_bars", "at": [1, 2, 5]}, {"id": "minecraft:iron_bars", "at": [2, 2, 5]}, {"id": "minecraft:spruce_fence_gate", "at": [3, 2, 5]}, {"id": "minecraft:iron_bars", "at": [4, 2, 5]}, {"id": "create:industrial_iron_block", "at": [5, 2, 5]}], "item": "minecraft:iron_bars", "focus": [3, 2, 5]},
         {"show": [{"id": "minecraft:iron_bars", "at": [1, 3, 1]}, {"id": "minecraft:chain", "at": [2, 3, 1]}, {"id": "minecraft:chain", "at": [3, 3, 1]}, {"id": "minecraft:chain", "at": [4, 3, 1]}, {"id": "minecraft:iron_bars", "at": [5, 3, 1]}, {"id": "minecraft:iron_bars", "at": [1, 3, 2]}, {"id": "minecraft:iron_bars", "at": [5, 3, 2]}, {"id": "minecraft:iron_bars", "at": [1, 3, 3]}, {"id": "minecraft:iron_bars", "at": [5, 3, 3]}, {"id": "minecraft:iron_bars", "at": [1, 3, 4]}, {"id": "minecraft:iron_bars", "at": [5, 3, 4]}, {"id": "minecraft:iron_bars", "at": [1, 3, 5]}, {"id": "minecraft:iron_bars", "at": [2, 3, 5]}, {"id": "minecraft:iron_bars", "at": [4, 3, 5]}, {"id": "minecraft:iron_bars", "at": [5, 3, 5]}], "item": "minecraft:iron_bars", "focus": [3, 3, 1]},
-        {"item": "minecraft:flint", "smoke": true, "focus": [5, 2, 5], "say": "Strike it with a hammer: it forms."}
+        {"item": "minecraft:flint", "smoke": true, "focus": [5, 2, 5], "say": "Use a hammer to finish the frame."}
       ]
     },
     "frame_biogas_digester": {
@@ -21,7 +21,7 @@
         {"show": [{"id": "create:industrial_iron_block", "at": [1, 2, 1]}, {"id": "create:industrial_iron_block", "at": [2, 2, 1]}, {"id": "create:industrial_iron_block", "at": [3, 2, 1]}, {"id": "create:industrial_iron_block", "at": [1, 2, 2]}, {"id": "create:industrial_iron_block", "at": [3, 2, 2]}, {"id": "create:industrial_iron_block", "at": [1, 2, 3]}, {"id": "create:industrial_iron_block", "at": [2, 2, 3]}, {"id": "create:industrial_iron_block", "at": [3, 2, 3]}], "item": "create:industrial_iron_block", "focus": [2, 2, 3]},
         {"show": [{"id": "create:industrial_iron_block", "at": [1, 3, 1]}, {"id": "create:industrial_iron_block", "at": [2, 3, 1]}, {"id": "create:industrial_iron_block", "at": [3, 3, 1]}, {"id": "create:industrial_iron_block", "at": [1, 3, 2]}, {"id": "create:industrial_iron_block", "at": [3, 3, 2]}, {"id": "create:industrial_iron_block", "at": [1, 3, 3]}, {"id": "create:industrial_iron_block", "at": [2, 3, 3]}, {"id": "create:industrial_iron_block", "at": [3, 3, 3]}], "item": "create:industrial_iron_block", "focus": [2, 3, 3]},
         {"show": [{"id": "create:industrial_iron_block", "at": [1, 4, 1]}, {"id": "minecraft:barrel", "at": [2, 4, 1]}, {"id": "create:industrial_iron_block", "at": [3, 4, 1]}, {"id": "create:industrial_iron_block", "at": [1, 4, 2]}, {"id": "create:fluid_tank", "at": [2, 4, 2]}, {"id": "create:industrial_iron_block", "at": [3, 4, 2]}, {"id": "create:industrial_iron_block", "at": [1, 4, 3]}, {"id": "create:industrial_iron_block", "at": [2, 4, 3]}, {"id": "create:industrial_iron_block", "at": [3, 4, 3]}], "item": "create:industrial_iron_block", "focus": [2, 4, 2]},
-        {"item": "minecraft:flint", "smoke": true, "focus": [2, 2, 3], "say": "Strike it with a hammer: it forms."}
+        {"item": "minecraft:flint", "smoke": true, "focus": [2, 2, 3], "say": "Use a hammer to finish the frame."}
       ]
     },
     "frame_bloomery": {
@@ -31,10 +31,10 @@
         {"show": [{"id": "minecraft:bricks", "at": [2, 2, 1]}, {"id": "minecraft:bricks", "at": [1, 2, 2]}, {"id": "minecraft:bricks", "at": [3, 2, 2]}, {"id": "minecraft:bricks", "at": [2, 2, 3]}], "item": "minecraft:bricks", "focus": [2, 2, 3]},
         {"show": [{"id": "minecraft:bricks", "at": [2, 3, 1]}, {"id": "minecraft:bricks", "at": [1, 3, 2]}, {"id": "minecraft:bricks", "at": [3, 3, 2]}, {"id": "minecraft:bricks", "at": [2, 3, 3]}], "item": "minecraft:bricks", "focus": [2, 3, 3]},
         {"show": [{"id": "minecraft:bricks", "at": [2, 4, 1]}, {"id": "minecraft:bricks", "at": [1, 4, 2]}, {"id": "minecraft:bricks", "at": [3, 4, 2]}, {"id": "minecraft:bricks", "at": [2, 4, 3]}], "item": "minecraft:bricks", "focus": [2, 4, 3]},
-        {"item": "minecraft:flint", "smoke": true, "focus": [2, 2, 1], "say": "Strike it with a hammer: it forms. Built bigger, it forms the same way."},
-        {"focus": [2, 2, 1], "say": "Use ore or fuel on the top ring to charge it."},
-        {"focus": [2, 2, 1], "say": "Use bellows on the lowest ring to pump it hot."},
-        {"focus": [2, 2, 1], "say": "Tap it at the hearth."}
+        {"item": "minecraft:flint", "smoke": true, "focus": [2, 2, 1], "say": "Use a hammer to finish the frame. The same step works for larger sizes."},
+        {"focus": [2, 2, 1], "say": "Load ore and fuel through the top ring."},
+        {"focus": [2, 2, 1], "say": "Pump bellows at the lowest ring to raise the heat."},
+        {"focus": [2, 2, 1], "say": "Tap the metal at the hearth."}
       ]
     },
     "frame_cloning_vat": {
@@ -43,7 +43,7 @@
         {"show": [{"id": "minecraft:smooth_quartz", "at": [1, 1, 1]}, {"id": "minecraft:smooth_quartz", "at": [2, 1, 1]}, {"id": "minecraft:smooth_quartz", "at": [3, 1, 1]}, {"id": "minecraft:observer", "at": [1, 1, 2]}, {"id": "minecraft:barrel", "at": [3, 1, 2]}, {"id": "minecraft:smooth_quartz", "at": [1, 1, 3]}, {"id": "minecraft:iron_door[half=lower]", "at": [2, 1, 3]}, {"id": "minecraft:smooth_quartz", "at": [3, 1, 3]}], "item": "minecraft:smooth_quartz", "focus": [2, 1, 3]},
         {"show": [{"id": "minecraft:glass", "at": [1, 2, 1]}, {"id": "minecraft:glass", "at": [2, 2, 1]}, {"id": "minecraft:glass", "at": [3, 2, 1]}, {"id": "minecraft:glass", "at": [1, 2, 2]}, {"id": "minecraft:glass", "at": [3, 2, 2]}, {"id": "minecraft:glass", "at": [1, 2, 3]}, {"id": "minecraft:iron_door[half=upper]", "at": [2, 2, 3]}, {"id": "minecraft:glass", "at": [3, 2, 3]}], "item": "minecraft:glass", "focus": [2, 2, 3]},
         {"show": [{"id": "minecraft:smooth_quartz", "at": [1, 3, 1]}, {"id": "minecraft:smooth_quartz", "at": [2, 3, 1]}, {"id": "minecraft:smooth_quartz", "at": [3, 3, 1]}, {"id": "minecraft:smooth_quartz", "at": [1, 3, 2]}, {"id": "minecraft:smooth_quartz", "at": [2, 3, 2]}, {"id": "minecraft:smooth_quartz", "at": [3, 3, 2]}, {"id": "minecraft:smooth_quartz", "at": [1, 3, 3]}, {"id": "minecraft:smooth_quartz", "at": [2, 3, 3]}, {"id": "minecraft:smooth_quartz", "at": [3, 3, 3]}], "item": "minecraft:smooth_quartz", "focus": [2, 3, 2]},
-        {"item": "tconstruct:sledge_hammer", "smoke": true, "focus": [2, 3, 2], "say": "Strike it with a hammer: it forms."}
+        {"item": "tconstruct:sledge_hammer", "smoke": true, "focus": [2, 3, 2], "say": "Use a hammer to finish the frame."}
       ]
     },
     "frame_curing_chamber": {
@@ -53,10 +53,10 @@
         {"show": [{"id": "minecraft:mud_bricks", "at": [1, 2, 1]}, {"id": "minecraft:mud_bricks", "at": [2, 2, 1]}, {"id": "minecraft:mud_bricks", "at": [3, 2, 1]}, {"id": "minecraft:mud_bricks", "at": [4, 2, 1]}, {"id": "minecraft:mud_bricks", "at": [5, 2, 1]}, {"id": "minecraft:mud_bricks", "at": [1, 2, 2]}, {"id": "minecraft:mud_bricks", "at": [5, 2, 2]}, {"id": "minecraft:mud_bricks", "at": [1, 2, 3]}, {"id": "minecraft:mud_bricks", "at": [5, 2, 3]}, {"id": "minecraft:mud_bricks", "at": [1, 2, 4]}, {"id": "minecraft:mud_bricks", "at": [5, 2, 4]}, {"id": "minecraft:mud_bricks", "at": [1, 2, 5]}, {"id": "minecraft:mud_bricks", "at": [2, 2, 5]}, {"id": "minecraft:spruce_door[half=upper]", "at": [3, 2, 5]}, {"id": "minecraft:mud_bricks", "at": [4, 2, 5]}, {"id": "minecraft:mud_bricks", "at": [5, 2, 5]}], "item": "minecraft:mud_bricks", "focus": [3, 2, 5]},
         {"show": [{"id": "minecraft:mud_bricks", "at": [1, 3, 1]}, {"id": "minecraft:mud_bricks", "at": [2, 3, 1]}, {"id": "minecraft:mud_bricks", "at": [3, 3, 1]}, {"id": "minecraft:mud_bricks", "at": [4, 3, 1]}, {"id": "minecraft:mud_bricks", "at": [5, 3, 1]}, {"id": "minecraft:mud_bricks", "at": [1, 3, 2]}, {"id": "minecraft:chain", "at": [2, 3, 2]}, {"id": "minecraft:chain", "at": [3, 3, 2]}, {"id": "minecraft:chain", "at": [4, 3, 2]}, {"id": "minecraft:mud_bricks", "at": [5, 3, 2]}, {"id": "minecraft:mud_bricks", "at": [1, 3, 3]}, {"id": "minecraft:chain", "at": [2, 3, 3]}, {"id": "minecraft:chain", "at": [3, 3, 3]}, {"id": "minecraft:chain", "at": [4, 3, 3]}, {"id": "minecraft:mud_bricks", "at": [5, 3, 3]}, {"id": "minecraft:mud_bricks", "at": [1, 3, 4]}, {"id": "minecraft:chain", "at": [2, 3, 4]}, {"id": "minecraft:chain", "at": [3, 3, 4]}, {"id": "minecraft:chain", "at": [4, 3, 4]}, {"id": "minecraft:mud_bricks", "at": [5, 3, 4]}, {"id": "minecraft:mud_bricks", "at": [1, 3, 5]}, {"id": "minecraft:mud_bricks", "at": [2, 3, 5]}, {"id": "minecraft:mud_bricks", "at": [3, 3, 5]}, {"id": "minecraft:mud_bricks", "at": [4, 3, 5]}, {"id": "minecraft:mud_bricks", "at": [5, 3, 5]}], "item": "minecraft:mud_bricks", "focus": [3, 3, 3]},
         {"show": [{"id": "minecraft:spruce_planks", "at": [1, 4, 1]}, {"id": "minecraft:spruce_planks", "at": [2, 4, 1]}, {"id": "minecraft:spruce_planks", "at": [3, 4, 1]}, {"id": "minecraft:spruce_planks", "at": [4, 4, 1]}, {"id": "minecraft:spruce_planks", "at": [5, 4, 1]}, {"id": "minecraft:spruce_planks", "at": [1, 4, 2]}, {"id": "minecraft:spruce_planks", "at": [2, 4, 2]}, {"id": "minecraft:spruce_planks", "at": [3, 4, 2]}, {"id": "minecraft:spruce_planks", "at": [4, 4, 2]}, {"id": "minecraft:spruce_planks", "at": [5, 4, 2]}, {"id": "minecraft:spruce_planks", "at": [1, 4, 3]}, {"id": "minecraft:spruce_planks", "at": [2, 4, 3]}, {"id": "minecraft:spruce_log", "at": [3, 4, 3]}, {"id": "minecraft:spruce_planks", "at": [4, 4, 3]}, {"id": "minecraft:spruce_planks", "at": [5, 4, 3]}, {"id": "minecraft:spruce_planks", "at": [1, 4, 4]}, {"id": "minecraft:spruce_planks", "at": [2, 4, 4]}, {"id": "minecraft:spruce_planks", "at": [3, 4, 4]}, {"id": "minecraft:spruce_planks", "at": [4, 4, 4]}, {"id": "minecraft:spruce_planks", "at": [5, 4, 4]}, {"id": "minecraft:spruce_planks", "at": [1, 4, 5]}, {"id": "minecraft:spruce_planks", "at": [2, 4, 5]}, {"id": "minecraft:spruce_planks", "at": [3, 4, 5]}, {"id": "minecraft:spruce_planks", "at": [4, 4, 5]}, {"id": "minecraft:spruce_planks", "at": [5, 4, 5]}], "item": "minecraft:spruce_planks", "focus": [3, 4, 3]},
-        {"item": "minecraft:flint", "smoke": true, "focus": [3, 4, 3], "say": "Strike it with a hammer: it forms."},
-        {"focus": [3, 4, 3], "say": "Hang salted cuts or cheese wheels on the chains, four to a chain."},
-        {"focus": [3, 4, 3], "say": "The chamber doesn't chill: like a larder, it cures only on cool days, so build it in a cellar or icehouse."},
-        {"focus": [3, 4, 3], "say": "Use a chain with an empty hand to take down its most-cured cut."}
+        {"item": "minecraft:flint", "smoke": true, "focus": [3, 4, 3], "say": "Use a hammer to finish the frame."},
+        {"focus": [3, 4, 3], "say": "Hang up to four salted cuts or cheese wheels per chain."},
+        {"focus": [3, 4, 3], "say": "Build the chamber in a cellar or icehouse because it only cures on cool days and has no cooling of its own."},
+        {"focus": [3, 4, 3], "say": "Use a chain empty-handed to take the cut that's furthest along."}
       ]
     },
     "frame_daylight_breeder": {
@@ -64,7 +64,7 @@
       "beats": [
         {"show": [{"id": "minecraft:iron_block", "at": [1, 1, 2]}, {"id": "minecraft:copper_block", "at": [2, 1, 2]}, {"id": "minecraft:iron_block", "at": [3, 1, 2]}], "item": "minecraft:iron_block", "focus": [2, 1, 2]},
         {"show": [{"id": "minecraft:glass", "at": [1, 2, 2]}, {"id": "minecraft:glass", "at": [2, 2, 2]}, {"id": "minecraft:glass", "at": [3, 2, 2]}], "item": "minecraft:glass", "focus": [2, 2, 2]},
-        {"item": "tconstruct:sledge_hammer", "smoke": true, "focus": [2, 1, 2], "say": "Strike it with a hammer: it forms."}
+        {"item": "tconstruct:sledge_hammer", "smoke": true, "focus": [2, 1, 2], "say": "Use a hammer to finish the frame."}
       ]
     },
     "frame_deep_bore": {
@@ -74,7 +74,7 @@
         {"show": [{"id": "create:metal_girder", "at": [1, 2, 1]}, {"id": "create:metal_girder", "at": [3, 2, 1]}, {"id": "minecraft:tinted_glass", "at": [2, 2, 2]}, {"id": "create:metal_girder", "at": [1, 2, 3]}, {"id": "create:brass_casing", "at": [2, 2, 3]}, {"id": "create:metal_girder", "at": [3, 2, 3]}], "item": "create:metal_girder", "focus": [2, 2, 3]},
         {"show": [{"id": "create:metal_girder", "at": [1, 3, 1]}, {"id": "create:metal_girder", "at": [3, 3, 1]}, {"id": "create:metal_girder", "at": [1, 3, 3]}, {"id": "create:metal_girder", "at": [3, 3, 3]}], "item": "create:metal_girder", "focus": [3, 3, 1]},
         {"show": [{"id": "create:brass_casing", "at": [1, 4, 1]}, {"id": "create:brass_casing", "at": [2, 4, 1]}, {"id": "create:brass_casing", "at": [3, 4, 1]}, {"id": "create:brass_casing", "at": [1, 4, 2]}, {"id": "create:brass_casing", "at": [2, 4, 2]}, {"id": "create:brass_casing", "at": [3, 4, 2]}, {"id": "create:brass_casing", "at": [1, 4, 3]}, {"id": "create:brass_casing", "at": [2, 4, 3]}, {"id": "create:brass_casing", "at": [3, 4, 3]}], "item": "create:brass_casing", "focus": [2, 4, 2]},
-        {"item": "tconstruct:sledge_hammer", "smoke": true, "focus": [2, 4, 2], "say": "Strike it with a hammer: it forms."}
+        {"item": "tconstruct:sledge_hammer", "smoke": true, "focus": [2, 4, 2], "say": "Use a hammer to finish the frame."}
       ]
     },
     "frame_dissolving_plant": {
@@ -82,7 +82,7 @@
       "beats": [
         {"show": [{"id": "minecraft:copper_block", "at": [1, 1, 2]}, {"id": "minecraft:iron_block", "at": [2, 1, 2]}, {"id": "minecraft:glass", "at": [3, 1, 2]}], "item": "minecraft:copper_block", "focus": [2, 1, 2]},
         {"show": [{"id": "minecraft:redstone_block", "at": [1, 2, 2]}, {"id": "minecraft:glass", "at": [3, 2, 2]}], "item": "minecraft:redstone_block", "focus": [3, 2, 2]},
-        {"item": "tconstruct:sledge_hammer", "smoke": true, "focus": [2, 1, 2], "say": "Strike it with a hammer: it forms."}
+        {"item": "tconstruct:sledge_hammer", "smoke": true, "focus": [2, 1, 2], "say": "Use a hammer to finish the frame."}
       ]
     },
     "frame_evaporation_tower": {
@@ -92,7 +92,7 @@
         {"show": [{"id": "minecraft:glass", "at": [1, 2, 1]}, {"id": "minecraft:glass", "at": [2, 2, 1]}, {"id": "minecraft:glass", "at": [3, 2, 1]}, {"id": "minecraft:glass", "at": [1, 2, 2]}, {"id": "minecraft:glass", "at": [3, 2, 2]}, {"id": "minecraft:glass", "at": [1, 2, 3]}, {"id": "create:industrial_iron_block", "at": [2, 2, 3]}, {"id": "minecraft:glass", "at": [3, 2, 3]}], "item": "minecraft:glass", "focus": [2, 2, 3]},
         {"show": [{"id": "minecraft:glass", "at": [1, 3, 1]}, {"id": "minecraft:glass", "at": [2, 3, 1]}, {"id": "minecraft:glass", "at": [3, 3, 1]}, {"id": "minecraft:glass", "at": [1, 3, 2]}, {"id": "minecraft:glass", "at": [3, 3, 2]}, {"id": "minecraft:glass", "at": [1, 3, 3]}, {"id": "minecraft:glass", "at": [2, 3, 3]}, {"id": "minecraft:glass", "at": [3, 3, 3]}], "item": "minecraft:glass", "focus": [2, 3, 3]},
         {"show": [{"id": "create:industrial_iron_block", "at": [1, 4, 1]}, {"id": "create:industrial_iron_block", "at": [2, 4, 1]}, {"id": "create:industrial_iron_block", "at": [3, 4, 1]}, {"id": "create:industrial_iron_block", "at": [1, 4, 2]}, {"id": "create:industrial_iron_block", "at": [2, 4, 2]}, {"id": "create:industrial_iron_block", "at": [3, 4, 2]}, {"id": "create:industrial_iron_block", "at": [1, 4, 3]}, {"id": "create:copper_casing", "at": [2, 4, 3]}, {"id": "create:industrial_iron_block", "at": [3, 4, 3]}], "item": "create:industrial_iron_block", "focus": [2, 4, 2]},
-        {"item": "tconstruct:sledge_hammer", "smoke": true, "focus": [2, 1, 3], "say": "Strike it with a hammer: it forms. Built bigger, it forms the same way."}
+        {"item": "tconstruct:sledge_hammer", "smoke": true, "focus": [2, 1, 3], "say": "Use a hammer to finish the frame. The same step works for larger sizes."}
       ]
     },
     "frame_field_gantry": {
@@ -100,7 +100,7 @@
       "beats": [
         {"show": [{"id": "minecraft:stone_bricks", "at": [1, 1, 1]}, {"id": "minecraft:stone_bricks", "at": [2, 1, 1]}, {"id": "minecraft:stone_bricks", "at": [3, 1, 1]}, {"id": "minecraft:stone_bricks", "at": [4, 1, 1]}, {"id": "minecraft:stone_bricks", "at": [5, 1, 1]}, {"id": "minecraft:stone_bricks", "at": [6, 1, 1]}, {"id": "minecraft:stone_bricks", "at": [7, 1, 1]}, {"id": "minecraft:stone_bricks", "at": [1, 1, 2]}, {"id": "minecraft:stone_bricks", "at": [7, 1, 2]}, {"id": "minecraft:stone_bricks", "at": [1, 1, 3]}, {"id": "minecraft:stone_bricks", "at": [7, 1, 3]}, {"id": "minecraft:stone_bricks", "at": [1, 1, 4]}, {"id": "minecraft:stone_bricks", "at": [7, 1, 4]}, {"id": "minecraft:stone_bricks", "at": [1, 1, 5]}, {"id": "minecraft:stone_bricks", "at": [7, 1, 5]}, {"id": "minecraft:stone_bricks", "at": [1, 1, 6]}, {"id": "minecraft:stone_bricks", "at": [7, 1, 6]}, {"id": "minecraft:stone_bricks", "at": [1, 1, 7]}, {"id": "minecraft:stone_bricks", "at": [2, 1, 7]}, {"id": "minecraft:stone_bricks", "at": [3, 1, 7]}, {"id": "minecraft:stone_bricks", "at": [4, 1, 7]}, {"id": "minecraft:stone_bricks", "at": [5, 1, 7]}, {"id": "minecraft:stone_bricks", "at": [6, 1, 7]}, {"id": "minecraft:stone_bricks", "at": [7, 1, 7]}], "item": "minecraft:stone_bricks", "focus": [4, 1, 7]},
         {"show": [{"id": "create:metal_girder", "at": [1, 2, 1]}, {"id": "minecraft:spruce_fence", "at": [2, 2, 1]}, {"id": "minecraft:spruce_fence", "at": [3, 2, 1]}, {"id": "minecraft:spruce_fence", "at": [4, 2, 1]}, {"id": "minecraft:spruce_fence", "at": [5, 2, 1]}, {"id": "minecraft:spruce_fence", "at": [6, 2, 1]}, {"id": "create:metal_girder", "at": [7, 2, 1]}, {"id": "create:metal_girder", "at": [1, 2, 2]}, {"id": "create:metal_girder", "at": [7, 2, 2]}, {"id": "create:metal_girder", "at": [1, 2, 3]}, {"id": "create:metal_girder", "at": [7, 2, 3]}, {"id": "create:metal_girder", "at": [1, 2, 4]}, {"id": "create:metal_girder", "at": [7, 2, 4]}, {"id": "create:metal_girder", "at": [1, 2, 5]}, {"id": "create:metal_girder", "at": [7, 2, 5]}, {"id": "create:metal_girder", "at": [1, 2, 6]}, {"id": "create:metal_girder", "at": [7, 2, 6]}, {"id": "create:metal_girder", "at": [1, 2, 7]}, {"id": "minecraft:spruce_fence", "at": [2, 2, 7]}, {"id": "create:shaft", "at": [3, 2, 7]}, {"id": "create:brass_casing", "at": [4, 2, 7]}, {"id": "minecraft:barrel", "at": [5, 2, 7]}, {"id": "minecraft:spruce_fence", "at": [6, 2, 7]}, {"id": "create:metal_girder", "at": [7, 2, 7]}], "item": "create:metal_girder", "focus": [4, 2, 7]},
-        {"item": "tconstruct:sledge_hammer", "smoke": true, "focus": [4, 2, 7], "say": "Strike it with a hammer: it forms. Built bigger, it forms the same way."}
+        {"item": "tconstruct:sledge_hammer", "smoke": true, "focus": [4, 2, 7], "say": "Use a hammer to finish the frame. The same step works for larger sizes."}
       ]
     },
     "frame_fish_weir": {
@@ -108,14 +108,14 @@
       "beats": [
         {"show": [{"id": "minecraft:oak_fence", "at": [1, 1, 2]}, {"id": "minecraft:water", "at": [2, 1, 2]}, {"id": "minecraft:water", "at": [3, 1, 2]}, {"id": "minecraft:water", "at": [4, 1, 2]}, {"id": "minecraft:oak_fence", "at": [5, 1, 2]}, {"id": "minecraft:water", "at": [1, 1, 3]}, {"id": "minecraft:oak_fence", "at": [2, 1, 3]}, {"id": "minecraft:water", "at": [3, 1, 3]}, {"id": "minecraft:oak_fence", "at": [4, 1, 3]}, {"id": "minecraft:water", "at": [5, 1, 3]}, {"id": "minecraft:water", "at": [1, 1, 4]}, {"id": "minecraft:water", "at": [2, 1, 4]}, {"id": "farmersdelight:wooden_basket", "at": [3, 1, 4]}, {"id": "minecraft:water", "at": [4, 1, 4]}, {"id": "minecraft:water", "at": [5, 1, 4]}], "item": "minecraft:water_bucket", "focus": [3, 1, 3]},
         {"show": [{"id": "minecraft:oak_fence", "at": [1, 2, 2]}, {"id": "minecraft:oak_fence", "at": [5, 2, 2]}, {"id": "minecraft:oak_fence", "at": [2, 2, 3]}, {"id": "minecraft:oak_fence", "at": [4, 2, 3]}, {"id": "minecraft:oak_fence", "at": [3, 2, 4]}], "item": "minecraft:oak_fence", "focus": [3, 2, 4]},
-        {"item": "minecraft:flint", "smoke": true, "focus": [3, 1, 4], "say": "Strike it with a hammer: it forms."}
+        {"item": "minecraft:flint", "smoke": true, "focus": [3, 1, 4], "say": "Use a hammer to finish the frame."}
       ]
     },
     "frame_fusion_reactor": {
       "family": "frames", "title": "Fusion Reactor", "components": ["minecraft:iron_block"], "plate": 7, "ground": ["minecraft:stone_bricks"],
       "beats": [
         {"show": [{"id": "minecraft:iron_block", "at": [1, 1, 1]}, {"id": "minecraft:iron_block", "at": [2, 1, 1]}, {"id": "minecraft:iron_block", "at": [3, 1, 1]}, {"id": "minecraft:iron_block", "at": [4, 1, 1]}, {"id": "minecraft:iron_block", "at": [5, 1, 1]}, {"id": "minecraft:iron_block", "at": [1, 1, 2]}, {"id": "minecraft:iron_block", "at": [5, 1, 2]}, {"id": "minecraft:copper_block", "at": [1, 1, 3]}, {"id": "minecraft:redstone_block", "at": [5, 1, 3]}, {"id": "minecraft:iron_block", "at": [1, 1, 4]}, {"id": "minecraft:iron_block", "at": [5, 1, 4]}, {"id": "minecraft:iron_block", "at": [1, 1, 5]}, {"id": "minecraft:iron_block", "at": [2, 1, 5]}, {"id": "minecraft:iron_block", "at": [3, 1, 5]}, {"id": "minecraft:iron_block", "at": [4, 1, 5]}, {"id": "minecraft:iron_block", "at": [5, 1, 5]}], "item": "minecraft:iron_block", "focus": [3, 1, 5]},
-        {"item": "tconstruct:sledge_hammer", "smoke": true, "focus": [3, 1, 5], "say": "Strike it with a hammer: it forms."}
+        {"item": "tconstruct:sledge_hammer", "smoke": true, "focus": [3, 1, 5], "say": "Use a hammer to finish the frame."}
       ]
     },
     "frame_gas_wash_plant": {
@@ -123,7 +123,7 @@
       "beats": [
         {"show": [{"id": "minecraft:cut_copper", "at": [1, 1, 2]}, {"id": "minecraft:iron_block", "at": [2, 1, 2]}, {"id": "minecraft:hopper", "at": [3, 1, 2]}], "item": "minecraft:cut_copper", "focus": [2, 1, 2]},
         {"show": [{"id": "minecraft:redstone_block", "at": [1, 2, 2]}, {"id": "minecraft:iron_block", "at": [2, 2, 2]}], "item": "minecraft:redstone_block", "focus": [2, 2, 2]},
-        {"item": "tconstruct:sledge_hammer", "smoke": true, "focus": [2, 1, 2], "say": "Strike it with a hammer: it forms."}
+        {"item": "tconstruct:sledge_hammer", "smoke": true, "focus": [2, 1, 2], "say": "Use a hammer to finish the frame."}
       ]
     },
     "frame_grain_silo": {
@@ -134,7 +134,7 @@
         {"show": [{"id": "minecraft:spruce_planks", "at": [2, 3, 1]}, {"id": "minecraft:spruce_planks", "at": [3, 3, 1]}, {"id": "minecraft:spruce_planks", "at": [4, 3, 1]}, {"id": "minecraft:spruce_planks", "at": [1, 3, 2]}, {"id": "minecraft:spruce_planks", "at": [5, 3, 2]}, {"id": "minecraft:spruce_planks", "at": [1, 3, 3]}, {"id": "minecraft:spruce_planks", "at": [5, 3, 3]}, {"id": "minecraft:spruce_planks", "at": [1, 3, 4]}, {"id": "minecraft:spruce_planks", "at": [5, 3, 4]}, {"id": "minecraft:spruce_planks", "at": [2, 3, 5]}, {"id": "minecraft:spruce_planks", "at": [3, 3, 5]}, {"id": "minecraft:spruce_planks", "at": [4, 3, 5]}], "item": "minecraft:spruce_planks", "focus": [3, 3, 5]},
         {"show": [{"id": "minecraft:spruce_planks", "at": [2, 4, 1]}, {"id": "minecraft:spruce_planks", "at": [3, 4, 1]}, {"id": "minecraft:spruce_planks", "at": [4, 4, 1]}, {"id": "minecraft:spruce_planks", "at": [1, 4, 2]}, {"id": "minecraft:spruce_planks", "at": [5, 4, 2]}, {"id": "minecraft:spruce_planks", "at": [1, 4, 3]}, {"id": "minecraft:spruce_planks", "at": [5, 4, 3]}, {"id": "minecraft:spruce_planks", "at": [1, 4, 4]}, {"id": "minecraft:spruce_planks", "at": [5, 4, 4]}, {"id": "minecraft:spruce_planks", "at": [2, 4, 5]}, {"id": "minecraft:spruce_planks", "at": [3, 4, 5]}, {"id": "minecraft:spruce_planks", "at": [4, 4, 5]}], "item": "minecraft:spruce_planks", "focus": [3, 4, 5]},
         {"show": [{"id": "minecraft:spruce_planks", "at": [2, 5, 1]}, {"id": "minecraft:spruce_planks", "at": [3, 5, 1]}, {"id": "minecraft:spruce_planks", "at": [4, 5, 1]}, {"id": "minecraft:spruce_planks", "at": [1, 5, 2]}, {"id": "minecraft:spruce_planks", "at": [2, 5, 2]}, {"id": "minecraft:spruce_planks", "at": [3, 5, 2]}, {"id": "minecraft:spruce_planks", "at": [4, 5, 2]}, {"id": "minecraft:spruce_planks", "at": [5, 5, 2]}, {"id": "minecraft:spruce_planks", "at": [1, 5, 3]}, {"id": "minecraft:spruce_planks", "at": [2, 5, 3]}, {"id": "minecraft:spruce_trapdoor", "at": [3, 5, 3]}, {"id": "minecraft:spruce_planks", "at": [4, 5, 3]}, {"id": "minecraft:spruce_planks", "at": [5, 5, 3]}, {"id": "minecraft:spruce_planks", "at": [1, 5, 4]}, {"id": "minecraft:spruce_planks", "at": [2, 5, 4]}, {"id": "minecraft:spruce_planks", "at": [3, 5, 4]}, {"id": "minecraft:spruce_planks", "at": [4, 5, 4]}, {"id": "minecraft:spruce_planks", "at": [5, 5, 4]}, {"id": "minecraft:spruce_planks", "at": [2, 5, 5]}, {"id": "minecraft:spruce_planks", "at": [3, 5, 5]}, {"id": "minecraft:spruce_planks", "at": [4, 5, 5]}], "item": "minecraft:spruce_planks", "focus": [3, 5, 3]},
-        {"item": "minecraft:flint", "smoke": true, "focus": [3, 2, 5], "say": "Strike it with a hammer: it forms. Built bigger, it forms the same way."}
+        {"item": "minecraft:flint", "smoke": true, "focus": [3, 2, 5], "say": "Use a hammer to finish the frame. The same step works for larger sizes."}
       ]
     },
     "frame_grand_assembly": {
@@ -142,7 +142,7 @@
       "beats": [
         {"show": [{"id": "minecraft:iron_block", "at": [1, 1, 2]}, {"id": "exile_core:grand_assembly_table", "at": [2, 1, 2]}, {"id": "minecraft:iron_block", "at": [3, 1, 2]}], "item": "minecraft:iron_block", "focus": [2, 1, 2]},
         {"show": [{"id": "create:mechanical_press", "at": [1, 2, 2]}, {"id": "create:deployer", "at": [3, 2, 2]}], "item": "create:mechanical_press", "focus": [3, 2, 2]},
-        {"item": "tconstruct:sledge_hammer", "smoke": true, "focus": [1, 1, 2], "say": "Strike it with a hammer: it forms."}
+        {"item": "tconstruct:sledge_hammer", "smoke": true, "focus": [1, 1, 2], "say": "Use a hammer to finish the frame."}
       ]
     },
     "frame_great_cauldron": {
@@ -151,7 +151,7 @@
         {"show": [{"id": "minecraft:bricks", "at": [1, 1, 2]}, {"id": "minecraft:campfire", "at": [2, 1, 2]}, {"id": "minecraft:bricks", "at": [3, 1, 2]}], "item": "minecraft:bricks", "focus": [2, 1, 2]},
         {"show": [{"id": "minecraft:bricks", "at": [1, 2, 2]}, {"id": "exile_core:cauldron", "at": [2, 2, 2]}, {"id": "minecraft:bricks", "at": [3, 2, 2]}], "item": "minecraft:bricks", "focus": [2, 2, 2]},
         {"show": [{"id": "minecraft:iron_bars", "at": [1, 3, 2]}, {"id": "minecraft:chain", "at": [2, 3, 2]}, {"id": "minecraft:iron_bars", "at": [3, 3, 2]}], "item": "minecraft:iron_bars", "focus": [2, 3, 2]},
-        {"item": "tconstruct:sledge_hammer", "smoke": true, "focus": [1, 2, 2], "say": "Strike it with a hammer: it forms."}
+        {"item": "tconstruct:sledge_hammer", "smoke": true, "focus": [1, 2, 2], "say": "Use a hammer to finish the frame."}
       ]
     },
     "frame_greenhouse": {
@@ -161,9 +161,9 @@
         {"show": [{"id": "minecraft:oak_log", "at": [1, 2, 1]}, {"id": "minecraft:glass", "at": [2, 2, 1]}, {"id": "minecraft:glass", "at": [3, 2, 1]}, {"id": "minecraft:glass", "at": [4, 2, 1]}, {"id": "minecraft:oak_log", "at": [5, 2, 1]}, {"id": "minecraft:glass", "at": [1, 2, 2]}, {"id": "minecraft:glass", "at": [5, 2, 2]}, {"id": "minecraft:glass", "at": [1, 2, 3]}, {"id": "minecraft:glass", "at": [5, 2, 3]}, {"id": "minecraft:glass", "at": [1, 2, 4]}, {"id": "minecraft:glass", "at": [5, 2, 4]}, {"id": "minecraft:oak_log", "at": [1, 2, 5]}, {"id": "minecraft:smoker", "at": [2, 2, 5]}, {"id": "minecraft:oak_door[half=lower]", "at": [3, 2, 5]}, {"id": "minecraft:water_cauldron", "at": [4, 2, 5]}, {"id": "minecraft:oak_log", "at": [5, 2, 5]}], "item": "minecraft:glass", "focus": [3, 2, 5]},
         {"show": [{"id": "minecraft:oak_log", "at": [1, 3, 1]}, {"id": "minecraft:glass", "at": [2, 3, 1]}, {"id": "minecraft:glass", "at": [3, 3, 1]}, {"id": "minecraft:glass", "at": [4, 3, 1]}, {"id": "minecraft:oak_log", "at": [5, 3, 1]}, {"id": "minecraft:glass", "at": [1, 3, 2]}, {"id": "minecraft:glass", "at": [5, 3, 2]}, {"id": "minecraft:glass", "at": [1, 3, 3]}, {"id": "minecraft:glass", "at": [5, 3, 3]}, {"id": "minecraft:glass", "at": [1, 3, 4]}, {"id": "minecraft:glass", "at": [5, 3, 4]}, {"id": "minecraft:oak_log", "at": [1, 3, 5]}, {"id": "minecraft:glass", "at": [2, 3, 5]}, {"id": "minecraft:oak_door[half=upper]", "at": [3, 3, 5]}, {"id": "minecraft:glass", "at": [4, 3, 5]}, {"id": "minecraft:oak_log", "at": [5, 3, 5]}], "item": "minecraft:glass", "focus": [3, 3, 5]},
         {"show": [{"id": "minecraft:glass", "at": [1, 4, 1]}, {"id": "minecraft:glass", "at": [2, 4, 1]}, {"id": "minecraft:glass", "at": [3, 4, 1]}, {"id": "minecraft:glass", "at": [4, 4, 1]}, {"id": "minecraft:glass", "at": [5, 4, 1]}, {"id": "minecraft:glass", "at": [1, 4, 2]}, {"id": "minecraft:glass", "at": [2, 4, 2]}, {"id": "minecraft:glass", "at": [3, 4, 2]}, {"id": "minecraft:glass", "at": [4, 4, 2]}, {"id": "minecraft:glass", "at": [5, 4, 2]}, {"id": "minecraft:glass", "at": [1, 4, 3]}, {"id": "minecraft:glass", "at": [2, 4, 3]}, {"id": "minecraft:oak_trapdoor", "at": [3, 4, 3]}, {"id": "minecraft:glass", "at": [4, 4, 3]}, {"id": "minecraft:glass", "at": [5, 4, 3]}, {"id": "minecraft:glass", "at": [1, 4, 4]}, {"id": "minecraft:glass", "at": [2, 4, 4]}, {"id": "minecraft:glass", "at": [3, 4, 4]}, {"id": "minecraft:glass", "at": [4, 4, 4]}, {"id": "minecraft:glass", "at": [5, 4, 4]}, {"id": "minecraft:glass", "at": [1, 4, 5]}, {"id": "minecraft:glass", "at": [2, 4, 5]}, {"id": "minecraft:glass", "at": [3, 4, 5]}, {"id": "minecraft:glass", "at": [4, 4, 5]}, {"id": "minecraft:glass", "at": [5, 4, 5]}], "item": "minecraft:glass", "focus": [3, 4, 3]},
-        {"item": "minecraft:flint", "smoke": true, "focus": [2, 2, 5], "say": "Strike it with a hammer: it forms. Built bigger, it forms the same way."},
-        {"focus": [2, 2, 5], "say": "Use fuel on the stove to keep the house warm."},
-        {"focus": [2, 2, 5], "say": "Crops inside grow out of season and are safe from frost."}
+        {"item": "minecraft:flint", "smoke": true, "focus": [2, 2, 5], "say": "Use a hammer to finish the frame. The same step works for larger sizes."},
+        {"focus": [2, 2, 5], "say": "Fuel the greenhouse stove to keep the room warm."},
+        {"focus": [2, 2, 5], "say": "Crops inside can grow out of season without frost damage."}
       ]
     },
     "frame_kiln": {
@@ -172,10 +172,10 @@
         {"show": [{"id": "minecraft:bricks", "at": [2, 1, 2]}], "item": "minecraft:bricks", "focus": [2, 1, 2]},
         {"show": [{"id": "minecraft:bricks", "at": [2, 2, 1]}, {"id": "minecraft:bricks", "at": [1, 2, 2]}, {"id": "minecraft:bricks", "at": [3, 2, 2]}, {"id": "exile_core:kiln_hatch", "at": [2, 2, 3]}], "item": "minecraft:bricks", "focus": [2, 2, 3]},
         {"show": [{"id": "minecraft:bricks", "at": [2, 3, 2]}], "item": "minecraft:bricks", "focus": [2, 3, 2]},
-        {"item": "minecraft:flint", "smoke": true, "focus": [2, 3, 2], "say": "Strike it with a hammer: it forms. Built bigger, it forms the same way."},
-        {"focus": [2, 3, 2], "say": "Load and empty the kiln at its hatch."},
-        {"focus": [2, 3, 2], "say": "Use fuel, then something to light it, on the floor."},
-        {"focus": [2, 3, 2], "say": "While it burns, use the roof with an empty hand to see how far the firing has come."}
+        {"item": "minecraft:flint", "smoke": true, "focus": [2, 3, 2], "say": "Use a hammer to finish the frame. The same step works for larger sizes."},
+        {"focus": [2, 3, 2], "say": "Load and empty the kiln through the hatch."},
+        {"focus": [2, 3, 2], "say": "Add fuel at the floor and light it there."},
+        {"focus": [2, 3, 2], "say": "Check firing progress at the roof with an empty hand."}
       ]
     },
     "frame_latex_works": {
@@ -183,21 +183,21 @@
       "beats": [
         {"show": [{"id": "create:andesite_casing", "at": [1, 1, 2]}, {"id": "create:andesite_casing", "at": [2, 1, 2]}, {"id": "create:andesite_casing", "at": [3, 1, 2]}, {"id": "create:andesite_casing", "at": [4, 1, 2]}, {"id": "create:andesite_casing", "at": [5, 1, 2]}, {"id": "create:fluid_tank", "at": [1, 1, 3]}, {"id": "minecraft:cauldron", "at": [2, 1, 3]}, {"id": "minecraft:oak_fence", "at": [3, 1, 3]}, {"id": "minecraft:oak_fence", "at": [4, 1, 3]}, {"id": "create:depot", "at": [5, 1, 3]}, {"id": "minecraft:barrel", "at": [1, 1, 4]}, {"id": "create:andesite_casing", "at": [2, 1, 4]}, {"id": "create:andesite_casing", "at": [3, 1, 4]}, {"id": "create:andesite_casing", "at": [4, 1, 4]}, {"id": "minecraft:barrel", "at": [5, 1, 4]}], "item": "create:andesite_casing", "focus": [3, 1, 3]},
         {"show": [{"id": "minecraft:copper_block", "at": [5, 2, 2]}, {"id": "minecraft:oak_fence", "at": [3, 2, 3]}, {"id": "minecraft:oak_fence", "at": [4, 2, 3]}, {"id": "create:mechanical_press", "at": [5, 2, 3]}], "item": "minecraft:oak_fence", "focus": [5, 2, 2]},
-        {"item": "tconstruct:sledge_hammer", "smoke": true, "focus": [2, 1, 3], "say": "Strike it with a hammer: it forms."}
+        {"item": "tconstruct:sledge_hammer", "smoke": true, "focus": [2, 1, 3], "say": "Use a hammer to finish the frame."}
       ]
     },
     "frame_lumber_factory": {
       "family": "frames", "title": "Lumber Factory", "components": ["exile_core:sawhorse", "minecraft:stonecutter"], "plate": 7, "ground": ["minecraft:stone_bricks"],
       "beats": [
         {"show": [{"id": "minecraft:copper_block", "at": [3, 1, 2]}, {"id": "exile_core:sawhorse", "at": [1, 1, 3]}, {"id": "exile_core:sawhorse", "at": [2, 1, 3]}, {"id": "minecraft:stonecutter", "at": [3, 1, 3]}, {"id": "minecraft:crafting_table", "at": [4, 1, 3]}, {"id": "minecraft:crafting_table", "at": [5, 1, 3]}, {"id": "minecraft:stripped_spruce_log", "at": [1, 1, 4]}, {"id": "minecraft:stripped_spruce_log", "at": [2, 1, 4]}, {"id": "minecraft:stripped_spruce_log", "at": [3, 1, 4]}, {"id": "minecraft:stripped_spruce_log", "at": [4, 1, 4]}, {"id": "minecraft:stripped_spruce_log", "at": [5, 1, 4]}], "item": "minecraft:stripped_spruce_log", "focus": [3, 1, 3]},
-        {"item": "minecraft:flint", "smoke": true, "focus": [3, 1, 3], "say": "Strike it with a hammer: it forms."}
+        {"item": "minecraft:flint", "smoke": true, "focus": [3, 1, 3], "say": "Use a hammer to finish the frame."}
       ]
     },
     "frame_machine_shop": {
       "family": "frames", "title": "Machine Shop", "components": ["exile_core:drawing_bench", "exile_core:bench_vise"], "plate": 7, "ground": ["minecraft:stone_bricks"],
       "beats": [
         {"show": [{"id": "minecraft:copper_block", "at": [3, 1, 2]}, {"id": "exile_core:bench_vise", "at": [1, 1, 3]}, {"id": "exile_core:bench_vise", "at": [2, 1, 3]}, {"id": "exile_core:drawing_bench", "at": [3, 1, 3]}, {"id": "minecraft:barrel", "at": [4, 1, 3]}, {"id": "minecraft:barrel", "at": [5, 1, 3]}, {"id": "minecraft:polished_andesite", "at": [1, 1, 4]}, {"id": "minecraft:polished_andesite", "at": [2, 1, 4]}, {"id": "minecraft:polished_andesite", "at": [3, 1, 4]}, {"id": "minecraft:polished_andesite", "at": [4, 1, 4]}, {"id": "minecraft:polished_andesite", "at": [5, 1, 4]}], "item": "minecraft:polished_andesite", "focus": [3, 1, 3]},
-        {"item": "minecraft:flint", "smoke": true, "focus": [3, 1, 3], "say": "Strike it with a hammer: it forms."}
+        {"item": "minecraft:flint", "smoke": true, "focus": [3, 1, 3], "say": "Use a hammer to finish the frame."}
       ]
     },
     "frame_milking_parlour": {
@@ -206,7 +206,7 @@
         {"show": [{"id": "minecraft:spruce_planks", "at": [1, 1, 2]}, {"id": "minecraft:spruce_planks", "at": [2, 1, 2]}, {"id": "minecraft:spruce_planks", "at": [3, 1, 2]}, {"id": "minecraft:spruce_planks", "at": [4, 1, 2]}, {"id": "minecraft:spruce_planks", "at": [5, 1, 2]}, {"id": "minecraft:spruce_planks", "at": [6, 1, 2]}, {"id": "minecraft:spruce_planks", "at": [7, 1, 2]}, {"id": "minecraft:spruce_planks", "at": [1, 1, 3]}, {"id": "minecraft:spruce_planks", "at": [2, 1, 3]}, {"id": "minecraft:spruce_planks", "at": [3, 1, 3]}, {"id": "minecraft:spruce_planks", "at": [4, 1, 3]}, {"id": "minecraft:spruce_planks", "at": [5, 1, 3]}, {"id": "minecraft:spruce_planks", "at": [6, 1, 3]}, {"id": "minecraft:spruce_planks", "at": [7, 1, 3]}, {"id": "minecraft:spruce_planks", "at": [1, 1, 4]}, {"id": "minecraft:spruce_planks", "at": [2, 1, 4]}, {"id": "minecraft:spruce_planks", "at": [3, 1, 4]}, {"id": "minecraft:spruce_planks", "at": [4, 1, 4]}, {"id": "minecraft:spruce_planks", "at": [5, 1, 4]}, {"id": "minecraft:spruce_planks", "at": [6, 1, 4]}, {"id": "minecraft:spruce_planks", "at": [7, 1, 4]}, {"id": "minecraft:spruce_planks", "at": [1, 1, 5]}, {"id": "minecraft:spruce_planks", "at": [2, 1, 5]}, {"id": "minecraft:spruce_planks", "at": [3, 1, 5]}, {"id": "minecraft:spruce_planks", "at": [4, 1, 5]}, {"id": "minecraft:spruce_planks", "at": [5, 1, 5]}, {"id": "minecraft:spruce_planks", "at": [6, 1, 5]}, {"id": "minecraft:spruce_planks", "at": [7, 1, 5]}], "item": "minecraft:spruce_planks", "focus": [4, 1, 4]},
         {"show": [{"id": "minecraft:spruce_planks", "at": [1, 2, 2]}, {"id": "minecraft:barrel", "at": [2, 2, 2]}, {"id": "animal_feeding_trough:feeding_trough", "at": [3, 2, 2]}, {"id": "animal_feeding_trough:feeding_trough", "at": [4, 2, 2]}, {"id": "animal_feeding_trough:feeding_trough", "at": [5, 2, 2]}, {"id": "minecraft:spruce_planks", "at": [6, 2, 2]}, {"id": "minecraft:spruce_planks", "at": [7, 2, 2]}, {"id": "minecraft:spruce_fence", "at": [1, 2, 3]}, {"id": "minecraft:spruce_fence", "at": [7, 2, 3]}, {"id": "minecraft:spruce_fence", "at": [1, 2, 4]}, {"id": "minecraft:spruce_fence", "at": [7, 2, 4]}, {"id": "minecraft:spruce_log", "at": [1, 2, 5]}, {"id": "minecraft:spruce_fence", "at": [2, 2, 5]}, {"id": "minecraft:spruce_fence", "at": [3, 2, 5]}, {"id": "minecraft:spruce_fence_gate", "at": [4, 2, 5]}, {"id": "minecraft:spruce_fence", "at": [5, 2, 5]}, {"id": "minecraft:spruce_fence", "at": [6, 2, 5]}, {"id": "minecraft:spruce_fence", "at": [7, 2, 5]}], "item": "minecraft:spruce_fence", "focus": [4, 2, 5]},
         {"show": [{"id": "minecraft:spruce_planks", "at": [1, 3, 2]}, {"id": "minecraft:spruce_planks", "at": [2, 3, 2]}, {"id": "minecraft:spruce_planks", "at": [3, 3, 2]}, {"id": "minecraft:spruce_planks", "at": [4, 3, 2]}, {"id": "minecraft:spruce_planks", "at": [5, 3, 2]}, {"id": "minecraft:spruce_planks", "at": [6, 3, 2]}, {"id": "minecraft:spruce_planks", "at": [7, 3, 2]}, {"id": "minecraft:spruce_log", "at": [1, 3, 5]}], "item": "minecraft:spruce_planks", "focus": [4, 3, 2]},
-        {"item": "minecraft:flint", "smoke": true, "focus": [1, 2, 5], "say": "Strike it with a hammer: it forms."}
+        {"item": "minecraft:flint", "smoke": true, "focus": [1, 2, 5], "say": "Use a hammer to finish the frame."}
       ]
     },
     "frame_observatory": {
@@ -214,7 +214,7 @@
       "beats": [
         {"show": [{"id": "minecraft:stone_bricks", "at": [1, 1, 2]}, {"id": "minecraft:chiseled_stone_bricks", "at": [2, 1, 2]}, {"id": "minecraft:stone_bricks", "at": [3, 1, 2]}], "item": "minecraft:stone_bricks", "focus": [2, 1, 2]},
         {"show": [{"id": "minecraft:daylight_detector", "at": [1, 2, 2]}, {"id": "minecraft:lightning_rod", "at": [2, 2, 2]}], "item": "minecraft:daylight_detector", "focus": [2, 2, 2]},
-        {"item": "tconstruct:sledge_hammer", "smoke": true, "focus": [2, 1, 2], "say": "Strike it with a hammer: it forms."}
+        {"item": "tconstruct:sledge_hammer", "smoke": true, "focus": [2, 1, 2], "say": "Use a hammer to finish the frame."}
       ]
     },
     "frame_power_loom": {
@@ -222,7 +222,7 @@
       "beats": [
         {"show": [{"id": "create:shaft", "at": [2, 1, 1]}, {"id": "minecraft:stripped_oak_log", "at": [1, 1, 2]}, {"id": "create:andesite_casing", "at": [2, 1, 2]}, {"id": "minecraft:stripped_spruce_log", "at": [3, 1, 2]}], "item": "create:shaft", "focus": [2, 1, 2]},
         {"show": [{"id": "minecraft:oak_fence", "at": [1, 2, 2]}, {"id": "minecraft:oak_fence", "at": [2, 2, 2]}, {"id": "minecraft:oak_fence", "at": [3, 2, 2]}], "item": "minecraft:oak_fence", "focus": [2, 2, 2]},
-        {"item": "tconstruct:sledge_hammer", "smoke": true, "focus": [2, 1, 2], "say": "Strike it with a hammer: it forms."}
+        {"item": "tconstruct:sledge_hammer", "smoke": true, "focus": [2, 1, 2], "say": "Use a hammer to finish the frame."}
       ]
     },
     "frame_reclaimer": {
@@ -231,7 +231,7 @@
         {"show": [{"id": "minecraft:smooth_stone", "at": [1, 1, 2]}, {"id": "minecraft:smooth_stone", "at": [2, 1, 2]}, {"id": "minecraft:smooth_stone", "at": [3, 1, 2]}, {"id": "minecraft:smooth_stone", "at": [4, 1, 2]}, {"id": "minecraft:smooth_stone", "at": [5, 1, 2]}, {"id": "minecraft:smooth_stone", "at": [1, 1, 3]}, {"id": "minecraft:smooth_stone", "at": [2, 1, 3]}, {"id": "minecraft:smooth_stone", "at": [3, 1, 3]}, {"id": "minecraft:smooth_stone", "at": [4, 1, 3]}, {"id": "minecraft:smooth_stone", "at": [5, 1, 3]}, {"id": "minecraft:smooth_stone", "at": [1, 1, 4]}, {"id": "minecraft:smooth_stone", "at": [2, 1, 4]}, {"id": "minecraft:smooth_stone", "at": [3, 1, 4]}, {"id": "minecraft:smooth_stone", "at": [4, 1, 4]}, {"id": "minecraft:smooth_stone", "at": [5, 1, 4]}], "item": "minecraft:smooth_stone", "focus": [3, 1, 3]},
         {"show": [{"id": "minecraft:glass", "at": [1, 2, 2]}, {"id": "minecraft:glass", "at": [2, 2, 2]}, {"id": "minecraft:composter", "at": [3, 2, 2]}, {"id": "minecraft:composter", "at": [4, 2, 2]}, {"id": "create:industrial_iron_block", "at": [5, 2, 2]}, {"id": "minecraft:glass", "at": [1, 2, 3]}, {"id": "minecraft:glass", "at": [2, 2, 3]}, {"id": "minecraft:composter", "at": [3, 2, 3]}, {"id": "minecraft:composter", "at": [4, 2, 3]}, {"id": "minecraft:barrel", "at": [5, 2, 3]}, {"id": "create:fluid_tank", "at": [1, 2, 4]}, {"id": "minecraft:barrel", "at": [2, 2, 4]}, {"id": "create:industrial_iron_block", "at": [3, 2, 4]}, {"id": "create:industrial_iron_block", "at": [4, 2, 4]}, {"id": "create:industrial_iron_block", "at": [5, 2, 4]}], "item": "minecraft:glass", "focus": [3, 2, 3]},
         {"show": [{"id": "minecraft:glass", "at": [1, 3, 2]}, {"id": "minecraft:glass", "at": [2, 3, 2]}, {"id": "minecraft:composter", "at": [3, 3, 2]}, {"id": "minecraft:composter", "at": [4, 3, 2]}, {"id": "create:industrial_iron_block", "at": [5, 3, 2]}, {"id": "minecraft:glass", "at": [1, 3, 3]}, {"id": "minecraft:glass", "at": [2, 3, 3]}, {"id": "minecraft:composter", "at": [3, 3, 3]}, {"id": "minecraft:composter", "at": [4, 3, 3]}, {"id": "create:mechanical_press", "at": [5, 3, 3]}], "item": "minecraft:glass", "focus": [3, 3, 3]},
-        {"item": "tconstruct:sledge_hammer", "smoke": true, "focus": [4, 2, 4], "say": "Strike it with a hammer: it forms."}
+        {"item": "tconstruct:sledge_hammer", "smoke": true, "focus": [4, 2, 4], "say": "Use a hammer to finish the frame."}
       ]
     },
     "frame_sintering_furnace": {
@@ -241,7 +241,7 @@
         {"show": [{"id": "minecraft:iron_block", "at": [1, 2, 1]}, {"id": "minecraft:glass", "at": [2, 2, 1]}, {"id": "minecraft:glass", "at": [3, 2, 1]}, {"id": "minecraft:glass", "at": [4, 2, 1]}, {"id": "minecraft:iron_block", "at": [5, 2, 1]}, {"id": "minecraft:nether_bricks", "at": [1, 2, 2]}, {"id": "minecraft:nether_bricks", "at": [5, 2, 2]}, {"id": "minecraft:copper_block", "at": [1, 2, 3]}, {"id": "minecraft:hopper", "at": [5, 2, 3]}, {"id": "minecraft:nether_bricks", "at": [1, 2, 4]}, {"id": "minecraft:nether_bricks", "at": [5, 2, 4]}, {"id": "minecraft:iron_block", "at": [1, 2, 5]}, {"id": "minecraft:glass", "at": [2, 2, 5]}, {"id": "minecraft:blast_furnace", "at": [3, 2, 5]}, {"id": "minecraft:glass", "at": [4, 2, 5]}, {"id": "minecraft:iron_block", "at": [5, 2, 5]}], "item": "minecraft:glass", "focus": [3, 2, 5]},
         {"show": [{"id": "minecraft:iron_block", "at": [1, 3, 1]}, {"id": "minecraft:glass", "at": [2, 3, 1]}, {"id": "minecraft:glass", "at": [3, 3, 1]}, {"id": "minecraft:glass", "at": [4, 3, 1]}, {"id": "minecraft:iron_block", "at": [5, 3, 1]}, {"id": "minecraft:nether_bricks", "at": [1, 3, 2]}, {"id": "minecraft:nether_bricks", "at": [5, 3, 2]}, {"id": "minecraft:redstone_block", "at": [1, 3, 3]}, {"id": "minecraft:piston", "at": [3, 3, 3]}, {"id": "minecraft:nether_bricks", "at": [5, 3, 3]}, {"id": "minecraft:nether_bricks", "at": [1, 3, 4]}, {"id": "minecraft:nether_bricks", "at": [5, 3, 4]}, {"id": "minecraft:iron_block", "at": [1, 3, 5]}, {"id": "minecraft:glass", "at": [2, 3, 5]}, {"id": "minecraft:glass", "at": [3, 3, 5]}, {"id": "minecraft:glass", "at": [4, 3, 5]}, {"id": "minecraft:iron_block", "at": [5, 3, 5]}], "item": "minecraft:glass", "focus": [3, 3, 3]},
         {"show": [{"id": "minecraft:iron_block", "at": [1, 4, 1]}, {"id": "minecraft:iron_block", "at": [2, 4, 1]}, {"id": "minecraft:iron_block", "at": [3, 4, 1]}, {"id": "minecraft:iron_block", "at": [4, 4, 1]}, {"id": "minecraft:iron_block", "at": [5, 4, 1]}, {"id": "minecraft:iron_block", "at": [1, 4, 2]}, {"id": "minecraft:nether_bricks", "at": [2, 4, 2]}, {"id": "minecraft:nether_bricks", "at": [3, 4, 2]}, {"id": "minecraft:nether_bricks", "at": [4, 4, 2]}, {"id": "minecraft:iron_block", "at": [5, 4, 2]}, {"id": "minecraft:iron_block", "at": [1, 4, 3]}, {"id": "minecraft:nether_bricks", "at": [2, 4, 3]}, {"id": "minecraft:copper_block", "at": [3, 4, 3]}, {"id": "minecraft:nether_bricks", "at": [4, 4, 3]}, {"id": "minecraft:iron_block", "at": [5, 4, 3]}, {"id": "minecraft:iron_block", "at": [1, 4, 4]}, {"id": "minecraft:nether_bricks", "at": [2, 4, 4]}, {"id": "minecraft:nether_bricks", "at": [3, 4, 4]}, {"id": "minecraft:nether_bricks", "at": [4, 4, 4]}, {"id": "minecraft:iron_block", "at": [5, 4, 4]}, {"id": "minecraft:iron_block", "at": [1, 4, 5]}, {"id": "minecraft:iron_block", "at": [2, 4, 5]}, {"id": "minecraft:iron_block", "at": [3, 4, 5]}, {"id": "minecraft:iron_block", "at": [4, 4, 5]}, {"id": "minecraft:iron_block", "at": [5, 4, 5]}], "item": "minecraft:iron_block", "focus": [3, 4, 3]},
-        {"item": "tconstruct:sledge_hammer", "smoke": true, "focus": [3, 2, 5], "say": "Strike it with a hammer: it forms."}
+        {"item": "tconstruct:sledge_hammer", "smoke": true, "focus": [3, 2, 5], "say": "Use a hammer to finish the frame."}
       ]
     },
     "frame_spring_house": {
@@ -250,14 +250,14 @@
         {"show": [{"id": "minecraft:stone_bricks", "at": [1, 1, 1]}, {"id": "minecraft:stone_bricks", "at": [2, 1, 1]}, {"id": "minecraft:stone_bricks", "at": [3, 1, 1]}, {"id": "minecraft:stone_bricks", "at": [1, 1, 2]}, {"id": "exile_core:rain_cistern", "at": [2, 1, 2]}, {"id": "minecraft:stone_bricks", "at": [3, 1, 2]}, {"id": "minecraft:stone_bricks", "at": [1, 1, 3]}, {"id": "create:fluid_pipe", "at": [2, 1, 3]}, {"id": "minecraft:stone_bricks", "at": [3, 1, 3]}], "item": "minecraft:stone_bricks", "focus": [2, 1, 2]},
         {"show": [{"id": "minecraft:oak_fence", "at": [1, 2, 1]}, {"id": "minecraft:oak_fence", "at": [3, 2, 1]}, {"id": "minecraft:oak_fence", "at": [1, 2, 3]}, {"id": "minecraft:oak_fence", "at": [3, 2, 3]}], "item": "minecraft:oak_fence", "focus": [3, 2, 1]},
         {"show": [{"id": "minecraft:oak_slab", "at": [1, 3, 1]}, {"id": "minecraft:oak_slab", "at": [2, 3, 1]}, {"id": "minecraft:oak_slab", "at": [3, 3, 1]}, {"id": "minecraft:oak_slab", "at": [1, 3, 2]}, {"id": "minecraft:oak_slab", "at": [2, 3, 2]}, {"id": "minecraft:oak_slab", "at": [3, 3, 2]}, {"id": "minecraft:oak_slab", "at": [1, 3, 3]}, {"id": "minecraft:oak_slab", "at": [2, 3, 3]}, {"id": "minecraft:oak_slab", "at": [3, 3, 3]}], "item": "minecraft:oak_slab", "focus": [2, 3, 2]},
-        {"item": "minecraft:flint", "smoke": true, "focus": [2, 1, 2], "say": "Strike it with a hammer: it forms."}
+        {"item": "minecraft:flint", "smoke": true, "focus": [2, 1, 2], "say": "Use a hammer to finish the frame."}
       ]
     },
     "frame_stoneworks_yard": {
       "family": "frames", "title": "Stoneworks Yard", "components": ["create:mechanical_saw", "chipped:mason_table"], "plate": 7, "ground": ["minecraft:stone_bricks"], "requires": "chipped",
       "beats": [
         {"show": [{"id": "create:shaft", "at": [3, 1, 2]}, {"id": "minecraft:smooth_stone", "at": [1, 1, 3]}, {"id": "minecraft:smooth_stone", "at": [2, 1, 3]}, {"id": "create:mechanical_saw", "at": [3, 1, 3]}, {"id": "chipped:mason_table", "at": [4, 1, 3]}, {"id": "chipped:mason_table", "at": [5, 1, 3]}, {"id": "create:andesite_casing", "at": [1, 1, 4]}, {"id": "create:andesite_casing", "at": [2, 1, 4]}, {"id": "create:andesite_casing", "at": [3, 1, 4]}, {"id": "create:andesite_casing", "at": [4, 1, 4]}, {"id": "create:andesite_casing", "at": [5, 1, 4]}], "item": "create:andesite_casing", "focus": [3, 1, 3]},
-        {"item": "minecraft:flint", "smoke": true, "focus": [3, 1, 3], "say": "Strike it with a hammer: it forms."}
+        {"item": "minecraft:flint", "smoke": true, "focus": [3, 1, 3], "say": "Use a hammer to finish the frame."}
       ]
     },
     "frame_teleporter_pad": {
@@ -267,7 +267,7 @@
         {"show": [{"id": "minecraft:glass", "at": [1, 2, 1]}, {"id": "minecraft:glass", "at": [5, 2, 1]}, {"id": "create:industrial_iron_block", "at": [1, 2, 5]}, {"id": "create:industrial_iron_block", "at": [5, 2, 5]}], "item": "minecraft:glass", "focus": [5, 2, 1]},
         {"show": [{"id": "minecraft:glass", "at": [1, 3, 1]}, {"id": "minecraft:glass", "at": [5, 3, 1]}, {"id": "minecraft:glass", "at": [1, 3, 5]}, {"id": "minecraft:glass", "at": [5, 3, 5]}], "item": "minecraft:glass", "focus": [5, 3, 1]},
         {"show": [{"id": "create:industrial_iron_block", "at": [1, 4, 1]}, {"id": "create:industrial_iron_block", "at": [2, 4, 1]}, {"id": "create:industrial_iron_block", "at": [3, 4, 1]}, {"id": "create:industrial_iron_block", "at": [4, 4, 1]}, {"id": "create:industrial_iron_block", "at": [5, 4, 1]}, {"id": "create:industrial_iron_block", "at": [1, 4, 2]}, {"id": "create:industrial_iron_block", "at": [5, 4, 2]}, {"id": "create:industrial_iron_block", "at": [1, 4, 3]}, {"id": "create:industrial_iron_block", "at": [5, 4, 3]}, {"id": "create:industrial_iron_block", "at": [1, 4, 4]}, {"id": "create:industrial_iron_block", "at": [5, 4, 4]}, {"id": "create:industrial_iron_block", "at": [1, 4, 5]}, {"id": "create:industrial_iron_block", "at": [2, 4, 5]}, {"id": "create:industrial_iron_block", "at": [3, 4, 5]}, {"id": "create:industrial_iron_block", "at": [4, 4, 5]}, {"id": "create:industrial_iron_block", "at": [5, 4, 5]}], "item": "create:industrial_iron_block", "focus": [3, 4, 5]},
-        {"item": "tconstruct:sledge_hammer", "smoke": true, "focus": [3, 4, 1], "say": "Strike it with a hammer: it forms."}
+        {"item": "tconstruct:sledge_hammer", "smoke": true, "focus": [3, 4, 1], "say": "Use a hammer to finish the frame."}
       ]
     },
     "frame_trip_hammer_forge": {
@@ -276,9 +276,9 @@
         {"show": [{"id": "create:encased_fan", "at": [1, 1, 1]}, {"id": "minecraft:campfire", "at": [2, 1, 1]}, {"id": "minecraft:iron_block", "at": [3, 1, 1]}], "item": "create:encased_fan", "focus": [2, 1, 1]},
         {"show": [{"id": "minecraft:iron_block", "at": [1, 2, 1]}, {"id": "create:shaft", "at": [2, 2, 1]}, {"id": "minecraft:iron_block", "at": [3, 2, 1]}], "item": "minecraft:iron_block", "focus": [2, 2, 1]},
         {"show": [{"id": "minecraft:iron_block", "at": [1, 3, 1]}, {"id": "minecraft:iron_block", "at": [2, 3, 1]}, {"id": "minecraft:iron_block", "at": [3, 3, 1]}], "item": "minecraft:iron_block", "focus": [2, 3, 1]},
-        {"item": "tconstruct:sledge_hammer", "smoke": true, "focus": [2, 2, 1], "say": "Strike it with a hammer: it forms."},
-        {"focus": [2, 2, 1], "say": "Use metal on the hearth to heat it; use the hearth or the fan to see its heat."},
-        {"focus": [2, 2, 1], "say": "Lay the piece on the anvil in front: while the shaft turns, the hammer strikes it if you stand within 5 blocks."}
+        {"item": "tconstruct:sledge_hammer", "smoke": true, "focus": [2, 2, 1], "say": "Use a hammer to finish the frame."},
+        {"focus": [2, 2, 1], "say": "Heat metal on the hearth and check the temperature at the hearth or fan."},
+        {"focus": [2, 2, 1], "say": "Place the piece on the anvil in front and stay within five blocks while the shaft turns to keep the hammer working."}
       ]
     },
     "frame_windmill": {
@@ -291,7 +291,7 @@
         {"show": [{"id": "minecraft:cobblestone", "at": [1, 5, 1]}, {"id": "minecraft:cobblestone", "at": [2, 5, 1]}, {"id": "minecraft:cobblestone", "at": [3, 5, 1]}, {"id": "minecraft:cobblestone", "at": [1, 5, 2]}, {"id": "minecraft:cobblestone", "at": [3, 5, 2]}, {"id": "minecraft:cobblestone", "at": [1, 5, 3]}, {"id": "minecraft:cobblestone", "at": [2, 5, 3]}, {"id": "minecraft:cobblestone", "at": [3, 5, 3]}], "item": "minecraft:cobblestone", "focus": [2, 5, 3]},
         {"show": [{"id": "minecraft:spruce_planks", "at": [1, 6, 1]}, {"id": "minecraft:spruce_planks", "at": [2, 6, 1]}, {"id": "minecraft:spruce_planks", "at": [3, 6, 1]}, {"id": "minecraft:spruce_planks", "at": [1, 6, 2]}, {"id": "minecraft:spruce_planks", "at": [3, 6, 2]}, {"id": "minecraft:spruce_planks", "at": [1, 6, 3]}, {"id": "create:windmill_bearing", "at": [2, 6, 3]}, {"id": "minecraft:spruce_planks", "at": [3, 6, 3]}], "item": "minecraft:spruce_planks", "focus": [2, 6, 3]},
         {"show": [{"id": "minecraft:spruce_stairs", "at": [1, 7, 2]}, {"id": "minecraft:spruce_stairs", "at": [2, 7, 2]}, {"id": "minecraft:spruce_stairs", "at": [3, 7, 2]}], "item": "minecraft:spruce_stairs", "focus": [2, 7, 2]},
-        {"item": "minecraft:flint", "smoke": true, "focus": [2, 6, 1], "say": "Strike it with a hammer: it forms."}
+        {"item": "minecraft:flint", "smoke": true, "focus": [2, 6, 1], "say": "Use a hammer to finish the frame."}
       ]
     }
   }

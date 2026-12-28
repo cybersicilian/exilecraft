@@ -2,7 +2,7 @@
   "skill": "social",
   "area": "odd",
   "discovered": "New skill: Social. You did something with other people and everyone came back. Mostly.",
-  "trained_by": "any skill XP you earn with a party member near; a tenth of it trains Social",
+  "trained_by": "earning skill XP near a party member (10% also goes to Social)",
   "stations": "None",
   "root": {
     "name": "Social",

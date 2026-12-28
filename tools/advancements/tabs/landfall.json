@@ -21,7 +21,7 @@
       "pillar": "survive",
       "icon": "exile_core:oak_barrel",
       "title": "Awake",
-      "description": "Take flint from the barrels by the south door. If they are empty, look outside for loose andesite, basalt or granite. Each makes a blade.",
+      "description": "Look in the barrels by the south door for flint. If they're empty, gather loose andesite, basalt or granite outside to make a blade.",
       "criteria": [
         {
           "kind": "hint",
@@ -44,7 +44,7 @@
       "parent": "awake",
       "icon": "exile_tinkers:plant_fibre",
       "title": "With Bare Hands",
-      "description": "Punch a tree for logs. Break tall grass and ferns for plant fibre (1 in 3 by hand). Pick up a loose rock lying on the ground.",
+      "description": "Punch a tree for logs and pick up a loose rock. Break tall grass or ferns by hand for a one-in-three chance of plant fibre.",
       "criteria": [
         {
           "kind": "have",
@@ -76,7 +76,7 @@
       "parent": "awake",
       "icon": "minecraft:torch",
       "title": "The First Night",
-      "description": "Monsters come out at night. Keep a fire or a wall at your back until morning.",
+      "description": "Light your shelter and stay behind walls until morning to avoid monsters.",
       "criteria": [
         {
           "kind": "hint",
@@ -95,7 +95,7 @@
       "required": false,
       "icon": "minecraft:rotten_flesh",
       "title": "First Kill",
-      "description": "Kill a zombie, husk, skeleton, stray, spider or creeper. Hostile monsters drop Garnet Beads, which inlay the stump.",
+      "description": "Kill a zombie, husk, skeleton, stray, spider or creeper. Save the Garnet Beads that monsters drop to unlock more cells on your stump.",
       "criteria": [
         {
           "kind": "kill",
@@ -110,7 +110,7 @@
       "required": false,
       "icon": "exile_core:bandage",
       "title": "Patched Up",
-      "description": "When a fall or a bite hurts a limb, hold use for 2 seconds with a Bandage (from the barrels) or a Splint (2 sticks and string). Treating a friend counts.",
+      "description": "Hold Use for two seconds with a Bandage or Splint to treat an injured limb. Find bandages in the barrels or craft a splint with two sticks and string. Treating a friend counts.",
       "criteria": [
         {
           "kind": "hint",
@@ -126,7 +126,7 @@
       "required": false,
       "icon": "gravestone:gravestone",
       "title": "Back for My Things",
-      "description": "When you die you wake in the pod with empty hands. Go back to the gravestone where you fell and break it to get everything back.",
+      "description": "Return to the spot where you died. Break your gravestone to recover your belongings.",
       "criteria": [
         {
           "kind": "hint",
@@ -142,7 +142,7 @@
       "hidden": true,
       "icon": "minecraft:campfire",
       "title": "A Cold Camp",
-      "description": "Abandoned camps stand in plains, forests, taiga, meadows and savanna: a lean-to, a dead fire and a pack worth opening. Walk into one.",
+      "description": "Find an abandoned camp in plains, forests, taiga, meadows or savanna. Look for a lean-to, a cold fire and a pack. Walk into the camp.",
       "criteria": [
         {
           "kind": "raw",
@@ -171,7 +171,7 @@
       "hidden": true,
       "icon": "exile_core:lore_book",
       "title": "Someone Wrote It Down",
-      "description": "The pack at every cold camp holds an Old Book. Take it and read it.",
+      "description": "Take the Old Book from the pack at a cold camp and read it.",
       "criteria": [
         {
           "kind": "have",
@@ -185,7 +185,7 @@
       "parent": "awake",
       "icon": "minecraft:amethyst_shard",
       "title": "A Shard That Hums",
-      "description": "Amethyst shards turn up in cold camp packs and in geodes underground. Keep one: the tuning fork that calls the Tolling Ring needs it.",
+      "description": "Save an amethyst shard from a camp pack or underground geode for the tuning fork that calls the Tolling Ring.",
       "criteria": [
         {
           "kind": "have",
@@ -204,7 +204,7 @@
       "frame": "goal",
       "icon": "tconstruct:small_blade",
       "title": "An Edge",
-      "description": "Sneak-use flint or a hard loose rock on a block, cycle to Knife Blade, then chip away the surround with another stone. You can start in daylight.",
+      "description": "Sneak and use flint or a hard loose rock on a solid surface. Repeat to select Knife Blade. Use another stone to chip away everything outside the outline.",
       "criteria": [
         {
           "kind": "have",
@@ -223,7 +223,7 @@
       "frame": "goal",
       "icon": "exile_core:oak_crafting_stump",
       "title": "The Crafting Stump",
-      "description": "Set a log down and use your blade on its top to cut it into a Crafting Stump. Its 2x2 grid is your bench: a log makes 4 planks, 2 planks make 4 sticks.",
+      "description": "Use the bare blade on top of a log to make a Crafting Stump. Place ingredients in the 2×2 grid and use the side to craft. One log makes four planks. Two planks make four sticks.",
       "criteria": [
         {
           "kind": "hint",
@@ -251,7 +251,7 @@
       "parent": "stump",
       "icon": "exile_tinkers:cordage",
       "title": "Cordage",
-      "description": "3 plant fibre on the stump twist into 1 cordage. Cordage binds tools, ropes off stockpiles and strings a bow drill.",
+      "description": "Craft three plant fibres into one cordage on the stump. Use cordage for bindings, stockpile ropes and a bow drill.",
       "criteria": [
         {
           "kind": "have",
@@ -270,7 +270,7 @@
       "parent": "stump",
       "icon": "tconstruct:dagger",
       "title": "A Hafted Knife",
-      "description": "Whittle a handle from a stick. Sneak-use a small blade on the top of a crafting stump, add the handle and strike the joint with a loose rock to seat the dagger.",
+      "description": "Sneak and use a stick on a block. Hold Use and sweep a blade around the handle outline. Sneak and place the small blade on a stump. Add the handle and use a loose rock on the joint to assemble a dagger.",
       "criteria": [
         {
           "kind": "have",
@@ -291,7 +291,7 @@
       ],
       "icon": "tconstruct:hand_axe",
       "title": "A Bound Axe",
-      "description": "Lay a small axe head, handle and binding on the stump. Bind with two cordage or two bark strips. Use an empty hand to cycle the preview and strike the joint with a loose rock.",
+      "description": "Make a binding from two cordage or two bark strips. Put a small axe head, handle and binding on the stump. Select the axe empty-handed and use a loose rock on the joint.",
       "criteria": [
         {
           "kind": "have",
@@ -314,7 +314,7 @@
       "frame": "goal",
       "icon": "exile_core:bow_drill",
       "title": "Fire",
-      "description": "Bind a bow drill with cordage. Put two sticks over two logs on the stump. Place the campfire and hold use with the drill. Any first tool counts.",
+      "description": "Make a bow drill from two sticks and cordage. Put two sticks above two logs on the stump for a campfire. Place the fire and hold Use with the drill to light it. Any first tool counts.",
       "criteria": [
         {
           "kind": "have",
@@ -342,7 +342,7 @@
       "frame": "goal",
       "icon": "exile_core:basket",
       "title": "A Stockpile",
-      "description": "Use sticks atop sturdy ground without sneaking to plant 4 posts in a level rectangle, leaving a block between posts. Use cordage on each post in order, then the first to close the loop. Place a basket or crate inside.",
+      "description": "Stand upright and use sticks on level ground to mark four corners of a rectangle. Leave at least one block between posts. Tie cordage to each post in order, then back to the first. Place a basket or crate inside.",
       "criteria": [
         {
           "kind": "hint",
@@ -372,7 +372,7 @@
       "required": false,
       "icon": "exile_commons:garnet_bead",
       "title": "Inlay the Stump",
-      "description": "Expand the crafting stump by one slot. Hold 10 Garnet Beads, sneak and use an empty slot next to an unlocked one. Monsters drop the beads. Unlock all five outer slots for a 3×3 grid.",
+      "description": "Hold 10 Garnet Beads from monster drops. Sneak and use a locked stump cell beside an open one to unlock it. Open all five outer cells for a 3×3 grid.",
       "criteria": [
         {
           "kind": "hint",
@@ -436,7 +436,7 @@
       "parent": "fire",
       "icon": "exile_core:ash_flatbread",
       "title": "Eat Well",
-      "description": "Eat 3 meals. The barrels hold food to start; meat dries into jerky on a drying rack.",
+      "description": "Eat three meals. Start with food from the barrels or hang meat on a drying rack for jerky.",
       "criteria": [
         {
           "kind": "hint",
@@ -458,7 +458,7 @@
       "required": false,
       "icon": "minecraft:leather",
       "title": "Leather",
-      "description": "Make a Drying Rack (a stick and cordage over 2 planks) and place it. Hang a Barked Hide (raw hide and 2 bark strips) on it: leather in about 8 minutes. Sun, wind and a fire below help.",
+      "description": "Craft a Drying Rack with a stick and cordage above two planks. Combine a raw hide with two bark strips. Hang the Barked Hide for about eight minutes to make leather. Sun, wind or fire below speeds drying.",
       "criteria": [
         {
           "kind": "hint",
@@ -498,7 +498,7 @@
       "required": false,
       "icon": "horseman:copper_horn",
       "title": "In the Saddle",
-      "description": "Mount a horse; a wild one takes patience. Later a Copper Horn (a goat horn from the peaks and 3 copper ingots) calls your horse back.",
+      "description": "Mount a horse. Keep trying if it throws you. To call it back later, craft a Copper Horn from a mountain goat horn and three copper ingots.",
       "criteria": [
         {
           "kind": "raw",
@@ -589,7 +589,7 @@
       "frame": "goal",
       "icon": "minecraft:clay_ball",
       "title": "Clay",
-      "description": "Dig clay at a riverbank. Sneak-use a ball on the ground to shape a pot, crock, jar or crucible. In a 1-block pit, sneak-use the pieces in, add kindling and fuel, and light it.",
+      "description": "Gather clay at a riverbank. Sneak and use a ball on flat ground to shape a pot, crock, jar or crucible. Sneak and place it in a pit one block deep. Add kindling and fuel, then light the kiln.",
       "criteria": [
         {
           "kind": "have",
@@ -718,7 +718,7 @@
       "required": false,
       "icon": "exile_core:mortar_and_pestle",
       "title": "Mortar and Pestle",
-      "description": "A fired clay bowl, a kiln-fired stone and a stick make one. It grinds seeds, salt and leaves.",
+      "description": "Combine a fired clay bowl, a kiln-fired stone and a stick to make a mortar and pestle. Grind seeds, salt or leaves.",
       "criteria": [
         {
           "kind": "have",
@@ -1027,7 +1027,7 @@
       "required": false,
       "icon": "exile_core:wheelbarrow",
       "title": "Barrow and Cart",
-      "description": "At a carpentry bench: planks, sticks and a wheel make a wheelbarrow; add a chest, cordage and a second wheel for a hand cart. Its hold takes blocks; sneak-use a barrow at a stockpile to tip the load onto it.",
+      "description": "Craft a wheelbarrow from planks, sticks and a wheel at a carpentry bench. Sneak and use it at a stockpile to unload blocks. Add a chest, cordage and a second wheel to make a hand cart.",
       "criteria": [
         {
           "kind": "have",
@@ -2291,7 +2291,7 @@
       "icon": "exile_core:oak_barrel",
       "title": "Wake in the pod",
       "frame": "task",
-      "description": "Take flint from the barrels by the south door. If they are empty, look outside for loose andesite, basalt or granite. Each makes a blade.",
+      "description": "Look in the barrels by the south door for flint. If they're empty, gather loose andesite, basalt or granite outside to make a blade.",
       "criteria": [
         {
           "kind": "advancement",
@@ -2322,7 +2322,7 @@
       "icon": "tconstruct:small_blade",
       "title": "Knap an edge",
       "frame": "task",
-      "description": "Sneak-use flint or a hard loose rock on a block, cycle to Knife Blade, then chip away the surround with another stone. You can start in daylight.",
+      "description": "Sneak and use flint or a hard loose rock on a solid surface. Repeat to select Knife Blade. Use another stone to chip away everything outside the outline.",
       "criteria": [
         {
           "kind": "advancement",
@@ -2338,7 +2338,7 @@
       "icon": "exile_core:oak_crafting_stump",
       "title": "Cut a crafting stump",
       "frame": "task",
-      "description": "Set a log down and use your blade on its top to cut it into a Crafting Stump. Its 2x2 grid is your bench: a log makes 4 planks, 2 planks make 4 sticks.",
+      "description": "Use the bare blade on top of a log to make a Crafting Stump. Place ingredients in the 2×2 grid and use the side to craft. One log makes four planks. Two planks make four sticks.",
       "criteria": [
         {
           "kind": "advancement",
@@ -2354,7 +2354,7 @@
       "icon": "exile_tinkers:cordage",
       "title": "Twist cordage",
       "frame": "task",
-      "description": "3 plant fibre on the stump twist into 1 cordage. Cordage binds tools, ropes off stockpiles and strings a bow drill.",
+      "description": "Craft three plant fibres into one cordage on the stump. Use cordage for bindings, stockpile ropes and a bow drill.",
       "criteria": [
         {
           "kind": "advancement",
@@ -2389,7 +2389,7 @@
       "icon": "exile_core:bow_drill",
       "title": "Make fire",
       "frame": "task",
-      "description": "Bind a bow drill with cordage. Put two sticks over two logs on the stump. Place the campfire and hold use with the drill. Any first tool counts.",
+      "description": "Make a bow drill from two sticks and cordage. Put two sticks above two logs on the stump for a campfire. Place the fire and hold Use with the drill to light it. Any first tool counts.",
       "criteria": [
         {
           "kind": "advancement",
@@ -2421,7 +2421,7 @@
       "icon": "exile_core:basket",
       "title": "Set up a stockpile",
       "frame": "task",
-      "description": "Use sticks atop sturdy ground without sneaking to plant 4 posts in a level rectangle, leaving a block between posts. Use cordage on each post in order, then the first to close the loop. Place a basket or crate inside.",
+      "description": "Stand upright and use sticks on level ground to mark four corners of a rectangle. Leave at least one block between posts. Tie cordage to each post in order, then back to the first. Place a basket or crate inside.",
       "criteria": [
         {
           "kind": "advancement",
@@ -2491,7 +2491,7 @@
       "icon": "exile_commons:garnet_bead",
       "title": "Inlay the stump",
       "frame": "task",
-      "description": "Expand the crafting stump by one slot. Hold 10 Garnet Beads, sneak and use an empty slot next to an unlocked one. Monsters drop the beads. Unlock all five outer slots for a 3×3 grid.",
+      "description": "Hold 10 Garnet Beads from monster drops. Sneak and use a locked stump cell beside an open one to unlock it. Open all five outer cells for a 3×3 grid.",
       "criteria": [
         {
           "kind": "advancement",
@@ -2558,7 +2558,7 @@
       "icon": "minecraft:clay_ball",
       "title": "Fire clay in a pit kiln",
       "frame": "task",
-      "description": "Dig clay at a riverbank. Sneak-use a ball on the ground to shape a pot, crock, jar or crucible. In a 1-block pit, sneak-use the pieces in, add kindling and fuel, and light it.",
+      "description": "Gather clay at a riverbank. Sneak and use a ball on flat ground to shape a pot, crock, jar or crucible. Sneak and place it in a pit one block deep. Add kindling and fuel, then light the kiln.",
       "criteria": [
         {
           "kind": "advancement",

@@ -43,49 +43,49 @@ FOOD_NAMES = {"sweet_berry_bush": "sweet berries", "none": "no flower"}
 
 INTRO = [
     ("Bug Collector's Bible",
-     "Every small thing that flies, crawls or hops, and how to keep it: the net, the bottle, the jar and the cage. "
-     "The second half lists where each one lives.\n\nFor whoever caught the first one"),
+     "Use a net to catch a critter, then choose a jar, cage or bottle to keep it in. Check the lists in the "
+     "second half of this book for habitats and containers."),
     ("The Net",
-     "Sticks and string make a butterfly net. Swing it at any critter and the net holds it. Use a full net to "
-     "free it, or to put it in the jar, cage or bucket in your other hand. A netted butterfly can be bottled or pinned."),
+     "Make a butterfly net from sticks and string. Swing to catch a critter. Use the full net to release it, "
+     "or hold a jar, cage or bucket in your other hand to transfer it."),
     ("Nets and Fire",
-     "Lava moths, and any critter that doesn't burn, burn an ordinary net. Craft the net with magma cream first "
-     "to make it fireproof, and carry it whenever you hunt in the Nether."),
+     "Lava moths and other fireproof critters burn ordinary nets. Craft a net with magma cream before "
+     "hunting in the Nether."),
     ("Bottles",
-     "A full net and a glass bottle make a bottled butterfly. A caterpillar, picked up by hand, and a bottle make "
-     "a bottled caterpillar. Bottles count as decor in a home, more than an empty jar."),
+     "Craft a netted butterfly with a glass bottle. For a caterpillar, pick it up by hand and craft it with "
+     "the bottle. Either display adds more to your home's decor than an empty jar."),
     ("Specimens",
-     "A full net, paper and an iron nugget pin a specimen to a scroll. Study scrolls at the microscope (spyglass, "
-     "stick, stone slab) to fill in a Lepidopterist's Book: your record of every species."),
+     "Craft a full net with paper and an iron nugget to pin a specimen to a scroll. Make a microscope from a "
+     "spyglass, stick and stone slab. Study scrolls to fill your Lepidopterist's Book."),
     ("Jars",
-     "Use an empty jar on a small critter to catch it. Set the jar down and the critter lives on inside it: a "
-     "terrarium for the shelf. Butterflies and caterpillars fit in jars too."),
+     "Use an empty jar to catch a small critter, including a butterfly or caterpillar. Set the jar on a "
+     "shelf to keep the critter alive on display."),
     ("Cages",
-     "Bigger critters, and the young of farm animals, go in a cage the same way. A cage is iron work. Tame a cat "
-     "or parrot first: they will not go in untamed. The last pages say what fits where."),
+     "Use an iron cage for larger critters and young farm animals. Tame cats and parrots first. Check the "
+     "last pages to see which animals fit."),
     ("The Life Cycle",
-     "Butterflies lay eggs on leaves. Eggs hatch into caterpillars, which eat the leaves, spin a chrysalis and "
-     "hatch. Off leaves a caterpillar starves, so carry it to fresh leaves by hand."),
+     "Butterflies lay eggs on leaves. Caterpillars eat the leaves and form chrysalises before emerging as "
+     "butterflies. Move hungry caterpillars to fresh leaves by hand."),
     ("Breeding",
-     "Feed a butterfly its favourite flower, named on its line in this book, and it breeds. A butterfly feeder "
-     "(iron, bamboo and string) holds one stack and feeds them for you."),
+     "Feed a butterfly its favourite flower to breed it. Look up the flower in the species list. A feeder "
+     "made from iron, bamboo and string holds one stack and feeds butterflies for you."),
     ("Mud, Flowers, Silk",
-     "Butterflies gather on mud beside water, and it lengthens their lives. Many pollinate the flowers they visit, "
-     "which then bud. A silk moth cocoon gives silk for string or paper, and kills the moth."),
+     "Butterflies live longer near mud beside water. Many pollinate flowers, causing new buds to grow. "
+     "Harvest silk moth cocoons for string or paper. This kills the moth."),
     ("Gilded Critters",
-     "Rarely, one in some four hundred, a critter is born gilded: gold from wing to toe. The Systema names it the "
-     "variety aurum of its kind (Apis mellifera var. aurum). It never wanders off, and stays gilded in a jar."),
+     "About one critter in 400 is born gold. Look for “var. aurum” in the Systema. Gilded critters stay "
+     "nearby and keep their colour in jars."),
     ("Gilt",
-     "Draw a brush over a living gilded critter and it gives a pinch of gilt, once a day. At the Alchemy bench, gilt "
-     "makes a draught Gilded: whoever drinks it shares it with everyone close by, for half as long each."),
+     "Brush a live gilded critter once a day for gilt. Add it to a draught at the alchemy bench. Drinking "
+     "the Gilded draught shares its effect with everyone nearby for half the usual duration."),
     ("Reading the Lists",
-     "Each line names a species, when it flies and the flower it eats. Rare species are marked (rare). A species "
-     "can live in more than one place. Clippers come in twelve colours."),
+     "Look up a species to find when it flies and which flower it eats. Rare species carry a “rare” label. "
+     "Some live in several habitats. Clippers come in twelve colours."),
 ]
 RARE_FINDS_INTRO = "Five strange species keep no ordinary habitat."
 OUTRO = ("Keeping a Collection",
-         "Jars and bottles count toward a home's decor. A room of them is a small museum. When a new mod brings new "
-         "critters, this book gains their pages.")
+         "Display jars and bottles at home to improve the room's decor. Group your specimens by habitat or "
+         "species.")
 
 
 def food_name(food: str | None) -> str:

@@ -1,4 +1,4 @@
-A fired clay [[crucible]] holds up to four ingots’ worth of one metal. Place it on a lit [[campfire]] and add [[native copper]], nuggets or raw ore. Use an empty hand to check the melt. Sneak-use the crucible to lift it and pour the metal into a fired clay mold.
+A fired clay [[crucible]] holds up to four ingots’ worth of one metal. Place it on a lit [[campfire]] and add [[native copper]], nuggets or raw ore. Check the melt at the top with an empty hand. When the last piece melts, lift the crucible by its side and pour into a fired clay mold. Wait for the glow and hiss to fade before opening the mold.
 
 ## Choose a heat source
 

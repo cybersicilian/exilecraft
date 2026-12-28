@@ -32,7 +32,7 @@
       "parent": "sow",
       "icon": "exile_genomics:seed_packet",
       "title": "A seed packet",
-      "description": "Carry two stacks of one kind of seed and they fold into a seed packet by themselves. Every line keeps its genes; sneak-use it in the air to pick the line you plant.",
+      "description": "Carry two stacks of the same crop's seeds to form a packet. Each line keeps its genes. Sneak and use the packet in the air to choose a line.",
       "criteria": [
         {
           "kind": "have",
@@ -45,7 +45,7 @@
       "parent": "packet",
       "icon": "exile_genomics:seed_library",
       "title": "The seed library",
-      "description": "Make a seed library (3 wooden slabs, 4 planks, 2 paper) and sneak-use it with an empty hand to file every seed you carry. Use it to raise its board and take a packet of any line.",
+      "description": "Craft a seed library with three wooden slabs, four planks and two paper. Sneak and use it empty-handed to store all your seeds. Open the board empty-handed to withdraw a packet.",
       "criteria": [
         {
           "kind": "hint",

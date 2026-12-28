@@ -1,36 +1,36 @@
-realtor	exile_core:trail_realtor	appraisal	Try a painting in town. It can draw a Realtor who grades your rooms.
-props	exile_core:trail_props	discovery:props	If the mine groans, stack upright logs from floor to ceiling.
-party	exile_core:trail_party	party	To form a party, face each other and both press the Ledger key while sneaking.
-net	exile_core:trail_net exile_core:process_critter_net	exile_core:netted_critter	A butterfly net works on bats. Bring a cage in your other hand.
-rooms	exile_core:trail_rooms	lease	Far from home? Ask a local inside an inn to rent a room for a week.
-languages	exile_core:trail_tongues	language	Overheard speech teaches you words. Try that old foreign book again.
-fans	exile_core:trail_fans	create:encased_fan	A fan can save a mine. Keep an open airway from the spinning fan to the cut.
-gilt	exile_core:trail_gilt	exile_core:gilt	Brush a living gilded critter once a day for a pinch of gilt.
-prices	exile_core:trail_trade_routes exile_core:trail_market	discovery:prices	Try a Book and Quill at a market stall. Bring paper to copy the prices.
-hauling	exile_core:trail_golem	automaton:friendsandfoes:tuff_golem	Fit a charged Resonance Cell to a tuff golem to put it to work hauling.
-bunkroom	exile_commons:discovery_bunkroom	room/bunkroom	Three beds in one plain room can lodge three hands for a town.
-gems	exile_core:trail_vug	discovery:gems	A glow inside solid rock can mark a pocket of crystal nests.
+realtor	exile_core:trail_realtor	appraisal	Hold a painting in town to attract a Realtor. Hire them to grade your rooms.
+props	exile_core:trail_props	discovery:props	If you hear a groan underground, brace the tunnel with logs from floor to ceiling.
+party	exile_core:trail_party	party	Face each other and press the Ledger key while sneaking to form a party.
+net	exile_core:trail_net exile_core:process_critter_net	exile_core:netted_critter	Catch a bat with a butterfly net. Hold a cage in your other hand to transfer it.
+rooms	exile_core:trail_rooms	lease	Ask a local inside an inn to rent a room for a week.
+languages	exile_core:trail_tongues	language	Listen to people speak, then reopen a book in their language to see the words you've learned.
+fans	exile_core:trail_fans	create:encased_fan	Keep a clear path from a spinning fan to the end of the tunnel to ventilate a mine.
+gilt	exile_core:trail_gilt	exile_core:gilt	Brush a live gilded critter once a day to collect gilt.
+prices	exile_core:trail_trade_routes exile_core:trail_market	discovery:prices	Use a Book and Quill at a market stall with spare paper to copy today's prices.
+hauling	exile_core:trail_golem	automaton:friendsandfoes:tuff_golem	Fit a charged Resonance Cell to a tuff golem near a stockpile to put loose goods away.
+bunkroom	exile_commons:discovery_bunkroom	room/bunkroom	Put three beds in a room without weapon racks to house three workers.
+gems	exile_core:trail_vug	discovery:gems	Look for a glow in solid rock. Crystal nests inside the pocket yield rough gems.
 company	exile_core:trail_house	house	Hold a banner and open Company in the Ledger to found a house.
-archive	exile_commons:discovery_archive	room/archive	A bare lectern and six bookshelves can give a town its own Archive.
-loadout	exile_core:trail_loadout	discovery:loadout	Keep a kit on an armour stand. Sneak-use it empty-handed to swap outfits.
-lab	exile_core:trail_research	manifold:lab exile_core:brass_kit exile_core:shardglass_kit exile_core:gearwork_kit exile_core:foundry_kit exile_core:echo_kit exile_core:star_kit exile_core:seal_kit exile_core:orbit_kit	A Lab can turn Research Kits from an assembly line into new technologies.
-relief	exile_core:trail_relief	discovery:relief	Read the notice board after a flood. A town remembers who brought relief.
-livestock	exile_genomics:discovery_shelter	discovery:livestock	A roof and nearby water can protect tender livestock from harsh climates.
-gas	exile_core:trail_air	exile_core:davy_lamp	A Davy Lamp burns tall and blue in explosive gas. Leave open flames behind.
-cloak	exile_core:trail_cloak	exile_core:cloak	A banner and a piece of string make a cloak that keeps the banner's pattern.
-seep	exile_core:trail_seep	scan:ae2:sky_stone_block	Pipes can draw Liquid Resonance from sky stone left in a Starfall crater.
-peace	exile_core:trail_feud	discovery:peace	Bad Blood on the board? Talk to both neighbours to help settle their feud.
-museum	exile_core:trail_museum	exile_core:pelt_rug	Salt a pelt and dry it whole. A museum can take the rug as a donation.
-gliding		paraglider:paraglider	A glider can ride the rising wisps around the rim of a floating island.
-reading	exile_core:discovery_signs	read_sign	Light the sign itself to read it more clearly. Glow ink works too.
-storm	exile_core:trail_weather_magic	discovery:storm	Try lightning magic on a wet foe. Watch where the next bolt jumps.
-memorial	exile_legends:discovery_carving exile_core:process_memorial	exile_legends:carving_chisel	A carving chisel on a blank memorial lets you browse local history.
-scrubber	exile_core:trail_smoke exile_core:process_pollution	exile_core:scrubber	A scrubber can turn sulphur dioxide into acid. Collect it empty-handed.
-crab	exile_core:trail_crab	bestiary:exile_scp:gem_crab:1	Bring a fishing rod underground. Some of the gems in dark pools have claws.
-lens	exile_core:trail_scan	exile_core:focus_lens	A Focus Lens reads a block's elements and shows pollution as dark wisps.
-cloning	exile_core:trail_clone	exile_core:gene_swab	A Gene Swab can carry a living animal's traits home to a Cloning Vat.
-ward	exile_core:trail_ward exile_core:process_salt_line	discovery:ward	Sprinkle sea salt across a doorway to turn wandering undead aside.
-sky	exile_core:trail_sky	exile_wilderness:cloudcotton_seeds exile_wilderness:cloudcotton_boll	On high mountains, cloudcotton can drink mist instead of irrigation water.
-home	exile_core:trail_home	home	For a home that trains you faster, give each new room a different job.
-crossing	exile_genomics:discovery_crossing exile_core:process_genomics	exile_genomics:breeders_loupe	Try two lines of wheat in a checkerboard. Compare the crosses under a loupe.
-guard	exile_core:trail_guards	automaton:minecraft:iron_golem	A guard with a charged Resonance Cell can raise a whole town's Safety.
+archive	exile_commons:discovery_archive	room/archive	Put six bookshelves and an empty lectern in a room to start a town Archive.
+loadout	exile_core:trail_loadout	discovery:loadout	Sneak and use an armour stand empty-handed to swap outfits.
+lab	exile_core:trail_research	manifold:lab exile_core:brass_kit exile_core:shardglass_kit exile_core:gearwork_kit exile_core:foundry_kit exile_core:echo_kit exile_core:star_kit exile_core:seal_kit exile_core:orbit_kit	Feed Research Kits from an assembly line into a lab to research new technologies.
+relief	exile_core:trail_relief	discovery:relief	Check the notice board after a flood to see what supplies the town needs.
+livestock	exile_genomics:discovery_shelter	discovery:livestock	Shelter livestock from cold with a roof. Keep water within six blocks for droughts.
+gas	exile_core:trail_air	exile_core:davy_lamp	A tall blue flame on your Davy Lamp warns of explosive gas. Keep open flames away.
+cloak	exile_core:trail_cloak	exile_core:cloak	Craft a patterned banner with string to make a cloak with the same design.
+seep	exile_core:trail_seep	scan:ae2:sky_stone_block	Pipe Liquid Resonance from sky stone while it's still in a Starfall crater.
+peace	exile_core:trail_feud	discovery:peace	Look for Bad Blood on the notice board. Ask both neighbours to make peace.
+museum	exile_core:trail_museum	exile_core:pelt_rug	Salt a pelt and hang it on a drying rack to make a rug you can donate to a museum.
+gliding		paraglider:paraglider	Glide through rising wisps at the edge of a floating island to gain height.
+reading	exile_core:discovery_signs	read_sign	Light a sign or use a glow ink sac to make the writing easier to read.
+storm	exile_core:trail_weather_magic	discovery:storm	Cast lightning on a wet enemy to stun it and hit nearby targets.
+memorial	exile_legends:discovery_carving exile_core:process_memorial	exile_legends:carving_chisel	Use a carving chisel on a blank memorial to browse local events.
+scrubber	exile_core:trail_smoke exile_core:process_pollution	exile_core:scrubber	A scrubber turns sulphur dioxide into acid. Collect it with an empty hand.
+crab	exile_core:trail_crab	bestiary:exile_scp:gem_crab:1	Use a fishing rod from shore to catch gem crabs in dark cave pools.
+lens	exile_core:trail_scan	exile_core:focus_lens	Scan blocks with a Focus Lens to identify elements. Dark wisps show air pollution.
+cloning	exile_core:trail_clone	exile_core:gene_swab	Take a sample from live livestock with a Gene Swab. Grow a clone in a Cloning Vat.
+ward	exile_core:trail_ward exile_core:process_salt_line	discovery:ward	Sprinkle sea salt across a doorway to keep undead out. Replace it after rain.
+sky	exile_core:trail_sky	exile_wilderness:cloudcotton_seeds exile_wilderness:cloudcotton_boll	Grow cloudcotton without irrigation in the mountain mist at height 150 or above.
+home	exile_core:trail_home	home	Only the best room of each kind counts in full towards your home bonus.
+crossing	exile_genomics:discovery_crossing exile_core:process_genomics	exile_genomics:breeders_loupe	Plant two wheat lines in a checkerboard. Check the offspring with a Breeder's Loupe.
+guard	exile_core:trail_guards	automaton:minecraft:iron_golem	Fit a charged Resonance Cell to an iron golem to raise the town's Safety.

@@ -2209,7 +2209,7 @@
       "icon": "tfmg:coal_coke",
       "title": "Coal coke",
       "frame": "task",
-      "description": "Start with a pit kiln. Sneak-use up to four coal beside an unfired clay piece, fire the kiln and take the coke. If you already have cast iron, placing a coke oven also counts.",
+      "description": "Sneak and place up to four coal beside an unfired clay piece in a pit kiln. Fire the kiln and collect the coke. If you have cast iron, placing a coke oven also counts.",
       "criteria": [
         {
           "kind": "advancement",

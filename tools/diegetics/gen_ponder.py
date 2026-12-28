@@ -184,6 +184,9 @@ def problems(scenes: dict, lang: dict) -> list[str]:
                                                                / ns / "blockstates" / f"{path}.json")):
                 bad.append(f"{sid}: no block {name}")
         for n, beat in enumerate(scene["beats"], 1):
+            # A numbered list in a hint can leave a whole caption showing only "2.".
+            if re.fullmatch(r"\d+[.)]", beat.get("say", "").strip()):
+                bad.append(f"{sid} beat {n}: step number without instructions")
             for entry in beat.get("set", []):
                 for c in cells(entry):
                     if c[1] >= ground and (c not in shown or shown[c][0] > n) and entry["id"] != "minecraft:air":

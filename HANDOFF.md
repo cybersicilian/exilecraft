@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 20:29 MST, by codex-mcp-client: Compact /world live. View distance awaits exporter login and next pack. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 20:30 MST, by codex-mcp-client: Rewrote player guidance across 310 existing hints, all 69 processes, Ponder demos, loading clues, books, Ledger, recipes, advancements, gear and wiki. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -72,7 +72,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-27 · #3733** · [Ventilation](docs/rooms.md#ventilation) links room heat and humidity through open doors, windows and hatches. 91 tests passed, no Gradle or game.
 
-**2026-12-27 · #3727** · Ponder registers block-only scene anchors and logs scenes with no registered item or block. The pack client, physical key, Ledger and hint-journal paths still need verification; the generator check reports existing sawhorse and crucible mismatches. No Gradle build was run.
+**2026-12-27 · [Tutorials](docs/process-checklist.md) · [#3727](https://github.com/cybersicilian/exilecraft/issues/3727)** · Updated hints, Ledger, guides, advancements and demo captions. Blueprint Workbench now has a card. All 400 shipped scene definitions match their text, including the sawhorse and crucible. Block-only anchors register and missing anchors log. Check How-to, journal, Ledger and book wrapping in the next requested pack. No build or launch.
 
 **2026-12-27 · Checkout maintenance.** Retired 91 clean, integrated Exilecraft checkouts and retained all branches. The 209 remaining linked checkouts include 163 without exact integration and 26 Git locks. Keep local changes and outstanding test assignments intact. See h-4843f9.
 
@@ -121,7 +121,7 @@ Additional [earlier Nightly features and test results, mobs and Dynamic Trees](d
 
 **2026-12-27 · [Field trials](http://exo/office/o-76e9617a04cd) · [#3705](https://github.com/cybersicilian/exilecraft/issues/3705)** · 9380797735 plate, smith, train, order and Delve. Ledger 8c06a6bf43. Frontier c125229a7f17 had four old hints. 7792ea9645 fixes Act 10 regeneration. 30 tests and 1,198 nodes passed. [Nightly .6](http://exo/#/card/c-4b4446) verifies packaged hints and play.
 
-**2026-12-27 · Hints.** 326 hints, [36 clues](docs/history-skill.md), 9 new firsts. Tests passed before #3450. Cave-ins and discovery require upright floor-to-roof props. [#1352](https://github.com/cybersicilian/exilecraft/issues/1352) · Cinnabar, signals and power across game and web UI. Check `tools/lang/power_words.py --check-owned` and `--check MODS` against Nightly .4. Verified 768 labels and 149 manuals offline. Pre-existing #3716 stage and #3702 notice-board fixture drift unchanged. Next pack check names, manual links, narration and advanced tooltips under #3450.
+**2026-12-27 · Hints.** 327 hints, [36 clues](docs/history-skill.md), 9 new firsts. Tests passed before #3450. Cave-ins and discovery require upright floor-to-roof props. [#1352](https://github.com/cybersicilian/exilecraft/issues/1352) · Cinnabar, signals and power across game and web UI. Check `tools/lang/power_words.py --check-owned` and `--check MODS` against Nightly .4. Verified 768 labels and 149 manuals offline. Pre-existing #3716 stage drift remains. Notice-board kit refreshed. Next pack check names, manual links, narration and advanced tooltips under #3450.
 
 [Earlier field trials and routes](docs/handoff/current-state-archive/03a-earlier-checks-before-nightly-5.md#field-trials-and-routes) · [#3700](https://github.com/cybersicilian/exilecraft/issues/3700) check Ledger in the pack. [#3337](https://github.com/cybersicilian/exilecraft/issues/3337) needs two people from Wake to rejoin.
 
@@ -226,6 +226,9 @@ Some batches of a mod's GameTests only: `EXILE_GAMETEST_BATCHES=<prefix>,<prefix
 the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Exilecraft-BC27-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Private Linux hosting is documented in [server/README.md](server/README.md). No host has been provisioned.
 
 ## Open work
+
+- [#3738](https://github.com/cybersicilian/exilecraft/issues/3738) · Complete creative test kit coverage and replace retired fixture blocks.
+- [#3739](https://github.com/cybersicilian/exilecraft/issues/3739) · Reconcile Ponder frame layouts and missing scenes before regenerating schematics.
 
 - [#3737](https://github.com/cybersicilian/exilecraft/issues/3737) — Upgrade only exilecraft-world and verify .6 minimum view. Check per-player view changes, hidden preload ring and persistence with #3726.
 - [#3733](https://github.com/cybersicilian/exilecraft/issues/3733) — VentilationGameTest and survival checks.
@@ -354,19 +357,22 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- **2026-12-27 20:14 MST** · codex-mcp-client · `main` `bb1b9af`→`0112658` (3 commits) · `h-fab4d3` — 0eac643949 · Live /world map and exporter verified against the .6 save with one visited chunk and two pins. Mobile refresh retained selection, viewport and filter. **Next:** Verify Discoveries.visited persistence during the next pack test (#3726). **Decided:** Only witnessed chunks and bound atlas ink authorize terrain. A discovered place centre authorizes just a marker. Upgraded the exporter without restarting gameplay and closed temporary login. **Issues:** opened #3736; closed #3736.
-- **2026-12-27 19:54 MST** · codex-mcp-client · `main` at `84ae308`, no commits · `h-1fbcf7` — Pinned 543 reviewed .7 sprite paths and added the archive SHA-256 to the check (#3726). **Next:** h-1a447c retains the matching .7 receipt. **Decided:** Use existing assembly and publication steps so verification runs against the exact pack without another build.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-27 20:30 MST** · codex-mcp-client · `h-92f2ad` — Rewrote player guidance across 310 existing hints, all 69 processes, Ponder demos, loading clues, books, Ledger, recipes, advancements, gear and wiki. **Next:** Next requested client check How-to, Ledger, hint journal and book wrapping (#3727, #3337). **Issues:** opened #3738, #3739.
+- **2026-12-27 20:14 MST** · codex-mcp-client · `h-fab4d3` — 0eac643949 · Live /world map and exporter verified against the .6 save with one visited chunk and two pins. **Next:** Verify Discoveries.visited persistence during the next pack test (#3726). **Issues:** opened #3736; closed #3736.
+- **2026-12-27 19:54 MST** · codex-mcp-client · `h-1fbcf7` — Pinned 543 reviewed .7 sprite paths and added the archive SHA-256 to the check (#3726). **Next:** h-1a447c retains the matching .7 receipt.
 - **2026-12-27 19:34 MST** · codex-mcp-client · `h-85dca6` — Seattle world feed live and matched save before and after the empty restart. **Next:** Normal automatic refresh. **Issues:** closed #3734, #3735.
 - **2026-12-27 19:22 MST** · codex-mcp-client · `h-842445` — Orbit, zoom and roof cuts for Blueprint (#3716). **Next:** Check clip, rotation and layers in the next game build.
 - **2026-12-27 19:16 MST** · codex-mcp-client · `h-580711` — Compact #3709 animation, reload and join tests. **Next:** Verify #3726 play, reconnect and 8 GB headroom. **Issues:** opened #3731, #3732.
 - **2026-12-27 19:11 MST** · codex-mcp-client · `h-07f008` — Compact #3709 8785b12dd1. **Next:** Rebuild earlywindow + core in #3726, verify Compact staging, play and rejoin on 8 GB.
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-27 19:09 MST** · codex-mcp-client · `h-452453` — Seven Exo sprite reviews. **Next:** h-1a447c checks the final .7 archive.
 - **2026-12-27 19:04 MST** · codex-mcp-client · `h-8183b2` — Deployed public /world and isolated upload endpoint. **Next:** After World.command login, from Documents/Codex/2026-12-27/let-3 run python3 -B work/world/install.py after checking the active host. **Issues:** opened #3734.
 - **2026-12-27 19:04 MST** · codex-mcp-client · `h-1cf2ce` — Installed and verified Seattle MOTD and launcher E on disk, backup retained (#3735). **Next:** Check public Java status after quiet restart. **Issues:** opened #3735.
 - **2026-12-27 19:04 MST** · codex-mcp-client · `h-45cb1b` — Randomized heirloom art #3726. **Next:** Check direct and inherited art in .7 on rejoin, carved and animated gear.
 - **2026-12-27 19:03 MST** · codex-mcp-client · `h-a332b1` — Grid/cube switch and private blueprint folders, icons and stars (#3716). **Next:** Run PlanGameTest and verify rotation, filing, rejoin and sharing.
 - **2026-12-27 18:58 MST** · codex-mcp-client · `h-dd73ae` — 028cb5e31a · Room ventilation (#3733). **Next:** Check openings and cache refresh in the next requested build. **Issues:** opened #3733.
+- **2026-12-27 18:55 MST** · codex-mcp-client · `h-abc455` — Compact .6 native and GC breakdown, seasonal color churn fix #3709, 71b371892c. **Next:** Verify tints, frame pauses and post-GC headroom in #3726.
+- **2026-12-27 18:52 MST** · codex-mcp-client · `h-d71401` — Direct heirloom drops #3726. **Next:** Run everyModifiableCanDropAsAnInitializedHeirloom in the combined .7 check.
 <!-- /composite:deltas -->
 
 Earlier 27 December entries are in [the dated archive](docs/handoff/deltas-2026-12-27.md). Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.

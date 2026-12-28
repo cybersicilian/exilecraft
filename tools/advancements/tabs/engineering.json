@@ -36,7 +36,7 @@
     "wrench": {
       "icon": "create:wrench",
       "title": "The wrench",
-      "description": "Make a wrench at the workbench. Use it to turn a part; sneak-use to take one back.",
+      "description": "Craft a wrench at a workbench. Use it to rotate a part or sneak and use it to remove the part.",
       "criteria": [
         {
           "kind": "have",

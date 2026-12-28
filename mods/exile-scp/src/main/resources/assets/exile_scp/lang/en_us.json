@@ -35,5 +35,5 @@
   "block.exile_scp.glowbulb_plant": "Glowbulb Plant",
   "block.exile_scp.glowbulb": "Glowbulb",
   "item.exile_scp.glowbulb": "Glowbulb",
-  "exile_scp.hint.process.glowbulb_plant": "When it hangs heavy with bulbs, use it with an empty hand to pick them, and it grows again. Plant a bulb on dirt or farmland to start a new plant."
+  "exile_scp.hint.process.glowbulb_plant": "Pick ripe bulbs with an empty hand and the plant will regrow. Plant a bulb on dirt or farmland to grow another."
 }

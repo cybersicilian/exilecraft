@@ -3,7 +3,7 @@
   "area": "odd",
   "importance": 4,
   "discovered": "New skill: Antivenom. Built up one sip at a time. Some of the sips were mistakes.",
-  "trained_by": "poison and venom harm you live through",
+  "trained_by": "surviving poison or venom damage",
   "stations": "None",
   "root": {
     "name": "Antivenom",

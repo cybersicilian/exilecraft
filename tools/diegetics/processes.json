@@ -685,6 +685,22 @@
     "commands": ["commons found Demo Town"],
     "note": "use the bell bare-handed, or flip the lever, to ring it; guards muster and townsfolk shelter (only in a town)"
   },
+  "exile_compat:blueprint_workbench": {
+    "blocks": [
+      {
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "block": "exile_compat:blueprint_workbench"
+      }
+    ],
+    "items": [
+      "minecraft:oak_planks 8"
+    ],
+    "note": "Open the workbench after unlocking The Warden chapter. Draw with planks from the hotbar and save the blueprint to the journal."
+  },
   "exile_compat:snuffed": {
     "blocks": [
       {"at": [0, 0, 0], "block": "exile_compat:snuffed/minecraft/soul_torch"}
@@ -719,7 +735,7 @@
     ],
     "items": ["minecraft:wheat 32", "minecraft:bread 16"],
     "commands": ["commons found Demo Town"],
-    "note": "point at a sheet to read it, use it to take it on, use it again with the goods on you to hand them in; the wheel turns pages"
+    "note": "Point at a notice to read it. Select it to accept, then select it again with the goods to deliver them. Scroll to turn the page."
   },
   "exile_legends:rat_trap": {
     "blocks": [

@@ -8,4 +8,4 @@ To learn a recipe, study an item or take it apart. Practice improves what you ca
 
 ## Level up
 
-Each skill level counts toward your character level. At a new character level, choose two cards from the hand you’re dealt. You can take boosts, perks or feats. The Ledger records the cards you’ve seen as well as those you’ve chosen.
+Each skill level counts toward your character level. At each character level, open Growth and choose one perk, feat or knack. You can spend a level-up to remove your background’s flaw instead. The Ledger records the cards you’ve seen as well as those you’ve chosen.

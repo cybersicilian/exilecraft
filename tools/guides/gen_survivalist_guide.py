@@ -24,57 +24,58 @@ SHELF = CORE_RES / "data/exile_core/exile/library/survivalist_guide.json"
 
 PAGES = [
     ("Survivalist's Guide",
-     "You woke with nothing. So did we. These pages are what we learned in the first days, one craft to a page.\n\n"
-     "Those who woke before"),
+     "Start with a knife blade and a crafting stump. Then make a fire, shape clay and cast your first copper "
+     "tool head.\n\nLook at a block and tap the How-to key for help. Hold it to watch a demo where "
+     "available."),
     ("The First Hour",
-     "Pull grass for plant fibre. Pick up loose stones and fallen sticks. Strike a tree bare-handed for a log. "
-     "The barrels by the pod door hold food, torches and bandages."),
+     "Take food, torches and bandages from the barrels by the pod door. Go south. Pull grass for fibre, "
+     "gather loose stones and sticks, and break a tree by hand for a log."),
     ("Knapping",
-     "Only hard stone flakes: flint, or loose andesite, granite or basalt. Sneak-use it on a block top to lay it, "
-     "sneak-use again to pick a head, then strike the chips outside the outline with another stone."),
+     "Sneak and use flint, andesite, granite or basalt on a solid surface. Repeat to select the knife blade, "
+     "fourth in the list. Use a second stone to chip away everything outside the outline."),
     ("The Stump",
-     "Set down a log and use a knife on its top: it becomes a crafting stump. Any knapped blade is a knife. Break the "
-     "stump to carry it. Use its top to lay items, a side to craft. A log makes planks; two make sticks."),
+     "Stand upright and use the bare blade on top of a log. Place ingredients on the stump and use the side "
+     "to craft. One log makes planks. Two planks make sticks. Break the stump to move it."),
     ("Cordage",
-     "Three plant fibre twist into cordage; two cordage make a binding. To whittle a handle, hold a knife, sneak-use "
-     "a stick on a block top to lay it, then sweep the blade across it. A knife also cuts fibre from grass."),
+     "Cut grass with the blade. Craft three fibres into a cord and two cords into a binding. To carve a "
+     "handle, sneak and use a stick on a block. Hold Use with the blade and sweep outside the outline."),
     ("A Tool",
-     "Head, handle and binding make a tool; a knife needs no binding. Two patterns over two planks make a Tinker "
-     "Station: join the parts there. Mend a tool when it wears."),
+     "Sneak and place a head on a crafting stump. Add a handle and binding. Skip the binding for a dagger. "
+     "Use a loose rock or hammer when the head hangs straight. Keep it straight until it locks."),
     ("Fire",
-     "Two sticks over two logs make a campfire; it sets down cold. A bow drill is two sticks and cordage: hold use "
-     "on the fire until the tinder catches. Feed it sticks and logs. Rain puts it out."),
+     "Place two sticks above two logs for a campfire. Craft two sticks and cordage into a bow drill. Hold "
+     "Use on the fire until it lights. Feed it sticks or logs and keep rain off it."),
     ("Food and Night",
-     "Cooked goes further than raw, and the body pays you back for variety: eat a different dish each time. "
-     "Keep a fire or a torch close after dark."),
+     "Cook food to get more from each meal. Eat a different dish each time for more XP. Before dark, light "
+     "your shelter with torches or a campfire to keep monsters from spawning inside."),
     ("Clay",
-     "Dig a clay block for four balls. Sneak-use a ball on flat ground to start a piece. Use with both hands empty "
-     "for the next form, sneak-use for the one before. Use with clay in either hand to add. Attack to pinch."),
+     "Dig a clay block for four balls. Sneak and use one on flat ground. Empty both hands. Use the right "
+     "half to see the next shape or the left to go back. Add clay with Use and remove it with Attack."),
     ("Reading the Clay",
-     "The pale ghost is the layer you are on, the fainter one above it the rest of the piece; red is clay out of "
-     "place. Match every layer and the piece pops free, with any whole ball it didn't need."),
+     "The pale outline shows the current layer. The fainter outline shows the layers above. Pinch off red "
+     "clay. Match every layer to collect the piece and any unused whole clay balls."),
     ("The Forms",
-     "In turn: axe mould, blade mould, bowl, bricks, clay cauldron, cooking pot, crock, crucible (4 balls), "
-     "flower pot, ingot mould, pick mould (8 balls), shingles, storage jar. Then round again."),
+     "Axe mould, blade mould, bowl, bricks, clay cauldron, cooking pot, crock, crucible (4 balls), flower "
+     "pot, ingot mould, pick mould (8 balls), shingles, storage jar. The list repeats."),
     ("Pit Kiln",
-     "Dig a hole one deep in earth or stone. Sneak-use up to four unfired pieces on its floor. Pack in plant fibre "
-     "as kindling, then sticks and logs until it is full. Light it with the bow drill."),
+     "Dig a pit one block deep in earth or stone. Sneak and place up to four unfired pieces on the floor. "
+     "Add plant fibre, then sticks or logs until the dial fills. Light it with a bow drill."),
     ("Firing",
-     "A crucible wants fibre and eight logs; most pieces six. It burns about thirteen minutes while you stay near. "
-     "Keep rain off it. Then use it with an empty hand to take each piece out."),
+     "Allow eight logs for a crucible or six for most pieces, plus kindling. Stay nearby and keep rain off "
+     "the kiln for 10 to 13 minutes. When the fire dies, collect each piece with an empty hand."),
     ("Copper",
-     "Mine copper ore with a stone pick for raw copper. Set the fired crucible on a lit fire and put the copper in. "
-     "Two raw copper fill a pick, axe or blade mould."),
+     "Mine copper ore with a stone pick. Set a fired crucible on a lit campfire. Add two raw copper for a "
+     "pick, axe or blade mould. Use the top empty-handed to check the melt."),
     ("Pouring",
-     "Sneak-use the crucible with both hands empty to lift it, then use it on a set-down mould. Wait twenty "
-     "seconds, then use the mould with an empty hand: it breaks around a copper head."),
+     "Wait for the last piece to melt. Empty both hands and lift the crucible by its side. Pour into a fired "
+     "mould on the ground. When the glow and hiss fade, open it with an empty hand."),
     ("Keeping Things",
-     "Baskets, pots and chests hold loose things only. Plant four stick posts at the corners of a square and rope "
-     "them with cordage: blocks set down inside are stored and counted."),
+     "Keep loose items in baskets, pots or chests. For blocks, stand upright and use sticks to plant four "
+     "posts in a rectangle. Connect all four with cordage and close the loop. Stack blocks inside."),
     # new pages go last: a book already handed out keeps its page count, so its pages stay in place (#370)
     ("Going",
-     "When you need to go, use a composter with an empty hand while sneaking, or a clay toilet. Wait too long and "
-     "you soil yourself: wash in water or rain. Night soil feeds a crop like weak bone meal."),
+     "Use a clay toilet or sneak and use a composter empty-handed. If you wait too long, wash in water or "
+     "rain. Spread Night Soil on crops to restore nutrients."),
 ]
 
 BOOK = Book(

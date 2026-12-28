@@ -546,7 +546,7 @@
       ],
       "icon": "tconstruct:crossbow",
       "title": "Crossbow",
-      "description": "Whittle a bow limb and grip, then cut a bowstring. Sneak-use the first part on a stump, add the other two, cycle to the crossbow with an empty hand and strike the joint.",
+      "description": "Whittle a bow limb and grip, then cut a bowstring. Sneak and place the first part on a stump. Add the other parts, select the crossbow empty-handed and use a hammer on the joint.",
       "criteria": [
         {
           "kind": "have",

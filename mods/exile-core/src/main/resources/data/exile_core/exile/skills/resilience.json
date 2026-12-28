@@ -3,7 +3,7 @@
   "area": "odd",
   "importance": 3,
   "discovered": "New skill: Resilience. You were hit and you are still here. Noted, with some surprise.",
-  "trained_by": "harm you take and live through",
+  "trained_by": "surviving damage",
   "stations": "None",
   "root": {
     "name": "Resilience",

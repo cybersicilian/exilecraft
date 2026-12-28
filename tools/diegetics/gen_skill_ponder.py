@@ -67,11 +67,17 @@ def trainers(lang: dict) -> dict[str, list[tuple[str, str, str, str | None]]]:
             line = scene["title"]
         else:
             name, goal = lang.get(f"exile_core.process.{pid}", pid), lang.get(f"exile_core.process.{pid}.goal", "")
-            line = f"{name}: {goal}" if goal else name
+            line = f"{name} · {goal}" if goal else name
         hand = next((i for i in procs.get(pid, {}).get("in", []) if not i.startswith("#")), None)
         hand = hand or next((b.get("item") for b in scene["beats"] if b.get("item")), None)
         out.setdefault(skill, []).append((at[0], at[1], line, hand))
     return out
+
+
+def training_line(name: str, trained: str) -> str:
+    if trained == "training any skill under it":
+        return f"Train any skill in this group to earn {name} XP."
+    return _clean_sentence(f"Earn {name} XP for {trained}" if trained else name)
 
 
 def scene(skill: str, data: dict, places: list[tuple[str, str, str, str | None]]) -> dict:
@@ -86,7 +92,7 @@ def scene(skill: str, data: dict, places: list[tuple[str, str, str, str | None]]
         beats.append(beat)
     name = data.get("root", {}).get("name", skill.replace("_", " ").title())
     trained = data.get("trained_by", "")
-    beats.append({"focus": [plate // 2, 1, plate // 2], "say": f"{name} grows with {trained}." if trained else f"{name}."})
+    beats.append({"focus": [plate // 2, 1, plate // 2], "say": training_line(name, trained)})
     return {"family": "skills", "title": name, "components": list(dict.fromkeys(i for _, i, _, _ in places))[:3],
             "plate": plate, "ground": ["minecraft:grass_block"], "beats": beats}
 
@@ -116,7 +122,7 @@ def ponder_scene(skill: str, data: dict) -> dict:
         if k in p:
             b1[k] = p[k]
     b1["focus"] = p.get("focus", mid)
-    b1["say"] = f"{name} grows with {trained}." if trained else f"{name}."
+    b1["say"] = training_line(name, trained)
     beats = [b1]
 
     unlocks = data.get("unlocks") or []

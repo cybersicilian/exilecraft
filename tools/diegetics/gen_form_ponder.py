@@ -119,9 +119,9 @@ def scene(name: str, data: dict, lang: dict, sizes: int, card: str | None = None
                 ctl_at = [row.index(ctl) + ox, y + 1, z + oz]
     act = data.get("upgrades", {}).get("act", 0)
     strike = {"item": "tconstruct:sledge_hammer" if act >= 5 else "minecraft:flint", "smoke": True,
-              "focus": ctl_at or beats[-1]["focus"], "say": "Strike it with a hammer: it forms."}
+              "focus": ctl_at or beats[-1]["focus"], "say": "Use a hammer to finish the frame."}
     if sizes > 1:
-        strike["say"] = "Strike it with a hammer: it forms. Built bigger, it forms the same way."
+        strike["say"] = "Use a hammer to finish the frame. The same step works for larger sizes."
     beats.append(strike)
     for line in card_lines(lang.get(card, "")) if card else []:   # then how it is worked: its how-to card, a sentence a beat
         beats.append({"focus": strike["focus"], "say": line})

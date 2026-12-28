@@ -1,4 +1,4 @@
-A kitchen recipe tells you which equipment to put within reach of the [[Cook’s Table]]. A fire handles simple meals. A pot over the fire opens up soups and stews, and an oven lets you bake.
+Place each appliance against the [[Cook’s Table]] or against an appliance touching it. Pick a recipe at the table to use ingredients from your inventory, input crates and cupboards. Use the cutting board to repeat the last dish.
 
 ## First meals
 

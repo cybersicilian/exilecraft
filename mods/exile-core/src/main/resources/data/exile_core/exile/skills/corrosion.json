@@ -3,7 +3,7 @@
   "area": "odd",
   "importance": 4,
   "discovered": "New skill: Corrosion. It went through your boots. Then it met you.",
-  "trained_by": "acid harm you live through",
+  "trained_by": "surviving acid damage",
   "stations": "None",
   "root": {
     "name": "Corrosion",

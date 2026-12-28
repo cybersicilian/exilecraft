@@ -3,7 +3,7 @@
   "area": "odd",
   "importance": 3,
   "discovered": "New skill: Property. You own a house you don't live in. Congratulations on joining the problem.",
-  "trained_by": "townsfolk moving into houses you built, and staying",
+  "trained_by": "housing townsfolk in homes you built and keeping them there",
   "stations": "None",
   "root": {
     "name": "Property",
