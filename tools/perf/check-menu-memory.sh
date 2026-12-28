@@ -34,6 +34,7 @@ Path(sys.argv[1],"pacing.json").write_text(json.dumps(dict(subset,package=root["
 PY
 javac -J-Xmx384m -J-XX:ActiveProcessorCount=2 --release 21 -proc:none -sourcepath '' -cp "$cp" -d "$out" libs/exile-rules/src/main/java/com/cybersicilian/exile/rules/perf/FpsWatch.java \
     "$core"/client/perf/CompactPacing.java "$core"/client/perf/{MenuMemory,MenuHeap,SpareBuffers,PerfClient,CavePostChain,TargetBindings}.java \
+    "$core"/compat/{DeferredScreens,StateTraitLayout}.java \
     "$core"/mixin/compat/{CompatMixinPlugin,sodium/SpareArenaAccess,sodium/SpareArenaMixin,sodium/UploadPacingMixin}.java "$core"/mixin/perf/CompactFrameLimitMixin.java \
     "$core"/client/ExileClient.java "$core"/cue/client/{WorldCues,MadeRenderer,HandedRenderer,TellRenderer}.java "$core"/cue/Cue.java \
     tools/perf/{frames/OfflineMixin,CheckPacing,CheckPacingHooks,CheckSpares,CheckMenuHeap,CheckWorldCues}.java

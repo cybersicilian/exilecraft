@@ -40,6 +40,7 @@ cat > "$out/modern.json" <<'JSON'
  "package":"org.embeddedt.modernfix.common.mixin.perf.dynamic_resources","mixins":["ModelManagerMixin"]}
 JSON
 javac -J-XX:ActiveProcessorCount=1 -proc:none --release 21 -sourcepath '' -cp "$cp" -d "$out" \
+    "$core"/compat/{DeferredScreens,StateTraitLayout}.java \
     "$core/mixin/compat/CompatMixinPlugin.java" "$core"/mixin/compat/modernfix/{ModelIndexMixin,ResourceAccess}.java "$core/mixin/perf/CompactModelPathsMixin.java" \
     "$core"/client/perf/{ModelFile,ModelFiles}.java tools/perf/frames/OfflineMixin.java \
     tools/perf/{CheckModelFiles,CheckModelTransform,CheckModelLookup}.java

@@ -36,6 +36,7 @@ javac -J-Xmx384m -J-XX:TieredStopAtLevel=1 -J-XX:ActiveProcessorCount=2 --releas
     "$repo"/libs/exile-rules/src/main/java/com/cybersicilian/exile/rules/perf/*.java \
     "$repo/$core"/client/perf/{StaticSprite,PerfProfiles,PerfApplier,PerfSettings}.java \
     "$core"/client/perf/{CompactSprites,StatePermutation,StripFrames,StripTicker,StandaloneBc7}.java \
+    "$core"/compat/{DeferredScreens,StateTraitLayout}.java \
     "$core"/mixin/compat/{CompatMixinPlugin,ferritecore/StateMatrixMixin,ferritecore/StateDefinitionMixin,sodium/StripTickerMixin}.java \
     "$core"/mixin/compat/neoforge/StandaloneBc7Mixin.java "$repo"/tools/perf/{frames/OfflineMixin,InstalledAssets,CheckKeys}.java \
     tools/perf/compression/*.java

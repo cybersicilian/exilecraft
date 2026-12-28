@@ -49,6 +49,7 @@ JAVA
 javac -J-XX:ActiveProcessorCount=1 -J-XX:TieredStopAtLevel=1 -proc:none --release 21 -sourcepath '' -cp "$out:$cp" -d "$out" \
     "$out/TextureAtlasSprite.java" tools/perf/CheckFurniture.java
 javac -J-XX:ActiveProcessorCount=1 -J-XX:TieredStopAtLevel=1 -proc:none --release 21 -sourcepath '' -cp "$cp" \
+    "$core"/compat/{DeferredScreens,StateTraitLayout}.java \
     -d "$out/options" "$core"/mixin/compat/CompatMixinPlugin.java tools/perf/options/*.java
 cd "$out"
 java -XX:ActiveProcessorCount=1 -ea -Xmx192m -cp "$out/options:$cp" CheckOptimizationOptions

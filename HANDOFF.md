@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 11:57 MST, by codex-mcp-client: Power conversions (#267). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 12:08 MST, by codex-mcp-client: Added three default-off Compact experiments for block states, multipart models and Oritech menus (#3709). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**2026-12-28 · [States, models and menus](docs/state-memory.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Three Compact trials default off. Offline layout estimates 71 MiB at one group per block. Verify live retention, first opens and frame times after #3750 clearance.
 
 **2026-12-28 · [Power conversions](docs/progression/design-calls-laser-power.md) · [#267](https://github.com/cybersicilian/exilecraft/issues/267)** · Fork only for lasers. Stock 160 electrical → 128 beam → 96 electrical. Offline javac, rate sweep and gates passed. Ian kept upstream 1.2.14 pinned.
 
@@ -345,6 +347,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-28 12:08 MST** · codex-mcp-client · `h-3a50f7` — Added three default-off Compact experiments for block states, multipart models and Oritech menus (#3709). **Next:** After #3750 clearance, h-d65612 checks stock first, then separate alive comparisons with reload, first opens and reconnect.
 - **2026-12-28 11:57 MST** · codex-mcp-client · `h-e58653` — Power conversions (#267). **Next:** On an approved fork build run LaserGridGameTest, verify the motor and refresh the guide overlay.
 - **2026-12-28 11:52 MST** · codex-mcp-client · `h-263e90` — Act 7 extraction and refining (#3763). **Next:** Next pack checks bore and plant GameTests. **Issues:** opened #3763.
 <!-- /composite:deltas -->

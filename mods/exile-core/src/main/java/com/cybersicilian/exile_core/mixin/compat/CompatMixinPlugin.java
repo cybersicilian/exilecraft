@@ -147,6 +147,15 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.startsWith(CIF)) return loaded("create_integrated_farming");
         if (mixinClassName.startsWith(CREATE)) return loaded("create");
         if (mixinClassName.startsWith(IRONS)) return loaded("irons_spellbooks");
+        if (mixinClassName.equals(ORITECH + "DeferredScreensMixin"))
+            return Boolean.getBoolean("exilecraft.compact") && Boolean.getBoolean("exilecraft.experiment.deferredScreens")
+                    && loaded("oritech", "1.2.14");
+        if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.StateTraitsMixin"))
+            return Boolean.getBoolean("exilecraft.compact") && Boolean.getBoolean("exilecraft.experiment.stateTraits")
+                    && loaded("neoforge", "21.1.267");
+        if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.SelectorCapacityMixin"))
+            return Boolean.getBoolean("exilecraft.compact") && Boolean.getBoolean("exilecraft.experiment.smallSelectors")
+                    && loaded("neoforge", "21.1.267");
         if (mixinClassName.startsWith(ORITECH)) return loaded("oritech");
         if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.StandaloneBc7Mixin"))
             return Boolean.getBoolean("exilecraft.compact") && Boolean.getBoolean("exilecraft.experiment.bc7")
@@ -311,6 +320,12 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
 
     /** Queues the mixin for the audit logged at server start (#1383), checked once the target is finished (#1413). */
     @Override public void postApply(String targetClassName, ClassNode targetClass, String mixinClassName, IMixinInfo mixinInfo) {
+        if (mixinClassName.equals(ORITECH + "DeferredScreensMixin")
+                && targetClassName.equals("rearth.oritech.client.init.ModScreens"))
+            com.cybersicilian.exile_core.compat.DeferredScreens.apply(targetClass);
+        if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.StateTraitsMixin")
+                && targetClassName.equals("net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase"))
+            com.cybersicilian.exile_core.compat.StateTraitLayout.apply(targetClass);
         if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.modernfix.ModelIndexMixin")
                 && targetClassName.equals("net.minecraft.client.resources.model.ModelManager")) indexStateNames(targetClass);
         try {

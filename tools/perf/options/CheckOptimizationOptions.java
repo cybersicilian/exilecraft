@@ -122,6 +122,18 @@ public final class CheckOptimizationOptions {
             if (value.equals("unset")) System.clearProperty("exilecraft.compact");
             else System.setProperty("exilecraft.compact", value);
             boolean compact = Boolean.parseBoolean(value);
+            var experiments = List.of(
+                    new Option("deferredScreens", "oritech", "DeferredScreensMixin", "1.2.14", true),
+                    new Option("stateTraits", "neoforge", "StateTraitsMixin", "21.1.267", true),
+                    new Option("smallSelectors", "neoforge", "SelectorCapacityMixin", "21.1.267", true));
+            for (var experiment : experiments) System.clearProperty("exilecraft.experiment." + experiment.key());
+            for (var experiment : experiments) {
+                check(experiment, false);
+                String flag = "exilecraft.experiment." + experiment.key();
+                System.setProperty(flag, "true");
+                for (var item : experiments) check(item, item == experiment && compact);
+                System.clearProperty(flag);
+            }
             for (boolean eager : List.of(false, true)) for (boolean strings : List.of(false, true)) {
                 System.setProperty("exilecraft.eagerClientAssets", Boolean.toString(eager));
                 System.setProperty("exilecraft.fullGeometryStrings", Boolean.toString(strings));

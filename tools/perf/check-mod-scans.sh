@@ -37,6 +37,7 @@ PY
 cp="$cp:$root/mods/exile-core/build/classes/java/main"
 javac -J-Xmx512m -J-XX:ActiveProcessorCount=2 -proc:none -sourcepath '' --release 21 -cp "$cp" -d "$out" \
     "$core"/client/perf/SortedIterator.java "$core"/mixin/compat/{accessories/SlotName,accessories_compat_layer/SlotOrder}Mixin.java \
+    "$core"/compat/{DeferredScreens,StateTraitLayout}.java \
     "$core"/survey/Survey.java "$core"/mixin/compat/CompatMixinPlugin.java \
     "$core"/mixin/compat/{sereneseasons/DimensionName,fairylights/FastenerScan,fancymenu/ScopeProbe}Mixin.java \
     "$root"/tools/perf/frames/OfflineMixin.java tools/perf/CheckModScans.java
