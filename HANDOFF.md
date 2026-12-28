@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 21:52 MST, by codex-mcp-client: Prioritized Nightly .8 memory for Standard and Compact (#3709). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 21:53 MST, by codex-mcp-client: Published and installed Nightly .7 via 106. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -366,11 +366,11 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-27 21:53 MST** · codex-mcp-client · `h-1a447c` — Published and installed Nightly .7 via 106. **Next:** h-36c793 and h-9bbaf1 own both live visits under #3709. **Issues:** opened #3726, #3744, #3746; closed #3726.
 - **2026-12-27 21:52 MST** · codex-mcp-client · `h-a87bba` — Prioritized Nightly .8 memory for Standard and Compact (#3709). **Next:** At next requested build include exile-earlywindow and exile-core together.
 - **2026-12-27 21:36 MST** · codex-mcp-client · `h-5f835a` — #3709 byte-array attribution and bounded archive priority e0e5f0f9fd. **Next:** Rebuild earlywindow for a future client.
 - **2026-12-27 21:35 MST** · codex-mcp-client · `h-53b523` — Reduced shared LookKit.around per-draw allocation using a lazy loop, preserving result behavior; 16 look-kit tests pass. **Next:** Integrate d0649bb1d into post-.7 candidate; verify characters and clothing plus matched .7 Compact/Standard telemetry with owners, and continue largest unclaimed costs under #3709.
 - **2026-12-27 21:30 MST** · codex-mcp-client · `h-0dfcfd` — Reduced Appearance.wellFormed allocation with bounded ASCII scan; offline parity and 16 LookKit tests pass. **Next:** Include commit 895cc8612 in a post-.7 candidate; check creation, Compact and Standard, and compare against unchanged .7 when recorder's paired visits are available.
-- **2026-12-27 20:30 MST** · codex-mcp-client · `h-92f2ad` — Rewrote player guidance across 310 existing hints, all 69 processes, Ponder demos, loading clues, books, Ledger, recipes, advancements, gear and wiki. **Next:** Next requested client check How-to, Ledger, hint journal and book wrapping (#3727, #3337). **Issues:** opened #3738, #3739.
 <!-- /composite:deltas -->
 
 Earlier 27 December entries are in [the dated archive](docs/handoff/deltas-2026-12-27.md). Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
