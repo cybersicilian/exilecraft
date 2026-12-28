@@ -2,6 +2,25 @@
 
 Calls for docs/multiblocks.md. Moved here from DESIGN-CALLS.md on 2026-12-05, when the pack began keeping each topic's calls in its own file (design-calls-strategy-1205.md § Defaults).
 
+## Choosing a size
+
+Apply the [multiblock size principle](README.md#multiblock-size) to each proposed layout. These examples
+show what the player gains by changing the structure.
+
+| Machine | What changes with size |
+| --- | --- |
+| Built Kiln | A larger chamber holds more pieces and uses less fuel per piece at full load. |
+| Bloomery | Taller shafts hold more charge and smelt more items in parallel at every second block. |
+| Grain Silo | Each interior block stores another 512 units of grain before upgrades. |
+| Greenhouse | More beds fit under cover and the stove burns fuel faster. |
+| Evaporation Tower | Each glass stage boils more brine per cycle at the same heat. |
+| Field Gantry | Longer rails reach more rows. Shorter runs revisit each row sooner at the same drive speed. |
+| RBMK Reactor | A larger core fits more working columns and allows different fuel, control and cooling layouts. |
+
+The [four Act 10 Works](../multiblock-fittings.md#industrial-layouts) each require the full industrial build.
+Their scale is part of the construction challenge. A smaller version that repeats the same operation in
+smaller batches would bypass that challenge. Mirroring a plan keeps its size and material requirements.
+
 ## Formed multiblocks (2026-12-05, Ian's cards)
 
 Ian asked: "Immersive blocks become multi blocks?", then explained: "this is the immersive engineering shit". He means

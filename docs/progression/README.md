@@ -163,6 +163,7 @@ physical station (a Create press, a Tinkers smeltery) is its own station: use it
    The same rule governs mob families (#3374): a family's later-act forms gain a new behaviour verb (climb, leap,
    snare, guard), never only higher health or damage, and their colour, silhouette or kit is the tell
    ([balance/roster.json](balance/roster.json)).
+   A [multiblock that scales with its size](#multiblock-size) can offer several builds within one tier.
 3. **Logical completion and congruency.** A variant exists across every family it belongs to; siblings share tags,
    fuel, compost, food, ore and tool behaviour (`data/exile_core/exile/congruency/pack.json`). Fix gaps with tags.
 4. **Skeuomorphic first.** In-world surfaces over menus; menus only with a reason (AE2, Tinkers, Apotheosis, Chipped
@@ -252,6 +253,17 @@ problem) and its known roads (examples, never the full list).
 `tools/progression/check_problems.py` checks its form and writes [problems.md](problems.md), which reports problems
 short of the aim and roads that may not feel distinct (same lens or same verb); it fails only on a malformed entry.
 A family that adds a later-tier hazard, boss, place or gate adds its row.
+
+### Multiblock size
+
+**Require the full structure by default.** Offer multiple sizes when the machine’s effect scales with its
+dimensions or a size serves a distinct practical purpose. A smaller footprint or a cheaper bill of materials
+alone doesn’t justify a shortcut to the same result.
+
+Compare the builds with the same inputs and upgrades. What changes for the player? A taller silo holds more
+grain. A shorter field gantry covers fewer crops but returns to each row sooner. If the only difference is
+how little the player can build to earn the same benefit, keep one full plan and teach it in the Ledger,
+Ponder and advancements. See [multiblock examples](design-calls-multiblocks.md#choosing-a-size).
 
 ## How changes are made (mechanisms)
 

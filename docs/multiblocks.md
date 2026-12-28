@@ -14,6 +14,9 @@ the trip-hammer forge first.
 
 ## Multiblocks by act
 
+Start with one full layout. Before adding a size, identify what changes in play using the
+[multiblock size principle](progression/README.md#multiblock-size).
+
 Count each native formed family once when it enters progression. Variations with a shared
 `form.group` (sizes, mirrored layouts and reactor grids) share one place. The minimum for
 act *a* is **2 + ⌈a / 2⌉**, including Landfall at zero. Other technology mods and unformed

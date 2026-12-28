@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 15:39 MST, by codex-mcp-client: Themed frames, service upgrades and construction guide (#3760).
+**Last updated:** 2026-12-28 15:42 MST, by codex-mcp-client: Codified multiblock size in the progression principles and linked the seven scalable families and four fixed Works (#3760). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -68,7 +68,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-28 · Davy lamp [#3758](https://github.com/cybersicilian/exilecraft/issues/3758)** · Prior change makes low reachable and refreshes a held lamp on a sky cut. GameTest and fresh Survival verification remain open: the restricted sandbox denies `ps`, so the game-slot tool refuses to inspect or launch. Run both with normal process access; keep the issue open.
 
-**2026-12-28 · [Frames](docs/multiblock-fittings.md) · [Guide](docs/machine-services.md#construction-data-and-previews) #3760** · 92 layouts, 57 families, 37 upgrades. Four Act 10 machines require full Works. Offline checks passed. Verify assembly, motion, old-save dismantling and reload in #3759.
+**2026-12-28 · [Frames](docs/multiblock-fittings.md) · [Guide](docs/machine-services.md#construction-data-and-previews) #3760** · 92 layouts, 57 families, 37 upgrades. [Size principle](docs/progression/README.md#multiblock-size) · Full Works for four Act 10 machines. Seven families vary in size for scaling or practical benefits. Offline checks passed. Verify assembly, motion, old-save dismantling and reload in #3759.
 
 **2026-12-28 · [States, models and menus](docs/state-memory.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Five trials off by default. Bake keys saved 22.55 MiB per event set in replay. Replay kept 8,244 registrations with 27 supplier classes. Replaying 30 installed mixins measured 128 → 88 bytes per state plus 48 per shared row. Test pistons, lava, drops, menus, RAM and FPS after #3750 clearance. [Decocraft](docs/mesh-memory.md#cold-vertex-layout) saved 15.63 MiB across unopened lists in replay. Recheck first draws.
 
@@ -352,6 +352,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-28 15:42 MST** · codex-mcp-client · `h-cba2a9` — Codified multiblock size in the progression principles and linked the seven scalable families and four fixed Works (#3760). **Next:** Apply the principle when reviewing new multiblock layouts.
 - **2026-12-28 15:39 MST** · `h-fb858e` #3760 · 28 drawings, service covers, upgrades and build book. Live checks in #3759.
 - **2026-12-28 15:32 MST** · codex-mcp-client · `h-4a0803` — Removed all four compact Act 10 alternatives and made the full Works drawings self-contained (#3760). **Next:** Check full-scale assembly, operation, old-save dismantling and reload in #3759.
 - **2026-12-28 15:08 MST** · codex-mcp-client · `h-09dcb7` — Shared Frontier key sequences and indexed playback under Animation keys, retaining 2.50 MiB less after playback offline in both profiles (#3709). **Next:** #3750 h-d65612 include the new controller mixin.
