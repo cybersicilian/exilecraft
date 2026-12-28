@@ -7,6 +7,21 @@ transferring fall damage, give special attacks kill credit without extra swings,
 heals on the recipient. Keep racial costs when a trait offers immunity. The [combination trials](../creation-playtests.md#combinations)
 cover the resulting tradeoffs. No change to trait points, slots or saved picks.
 
+## One batch per ME shortage (#3751, 2026-12-28)
+
+Use the ME Requester for a stocked reserve. Two slots or machines can see
+the same shortfall. Check local pending work, current grid stock and exact
+final outputs on the grid's CPUs before calculating and again on the way
+to submission. When an existing job ends or is cancelled, measure again.
+Trust the live grid after reload. No separate reservation survives it.
+
+A batch can still finish above target. Different components and separate
+grids remain independent. Requests from a terminal stay explicit. ExtendedAE
+filters, Create deliveries and scripts can supply stock without losing
+their own controls. This check does not cancel jobs already running or
+arbitrate unrelated networks. Exercise two requesters, a stock delivery
+during planning, restart, cancellation and a manual craft on the pack.
+
 ## One workshop plan (#3716, #3751, 2026-12-28)
 
 The journal counts whole-design items against carried stock, groups facings

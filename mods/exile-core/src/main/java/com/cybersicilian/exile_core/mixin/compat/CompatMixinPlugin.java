@@ -33,6 +33,7 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
     private static final String ASTIKOR = "com.cybersicilian.exile_core.mixin.compat.astikor.";
     private static final String PACK = "com.cybersicilian.exile_core.mixin.compat.pack.";
     private static final String FIRST_AID = "com.cybersicilian.exile_core.mixin.compat.firstaid.";
+    private static final String ME_REQUESTER = "com.cybersicilian.exile_core.mixin.compat.merequester.";
     private static final String AE2 = "com.cybersicilian.exile_core.mixin.compat.ae2.";
     private static final String EXTENDEDAE = "com.cybersicilian.exile_core.mixin.compat.extendedae.";
     private static final String COMPUTERCRAFT = "com.cybersicilian.exile_core.mixin.compat.computercraft.";
@@ -99,6 +100,7 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.startsWith(ASTIKOR)) return loaded("astikorcartsredux");
         if (mixinClassName.startsWith(PACK)) return loaded("sophisticatedbackpacks");
         if (mixinClassName.startsWith(FIRST_AID)) return loaded("firstaid");
+        if (mixinClassName.startsWith(ME_REQUESTER)) return loaded("merequester") && loaded("ae2");
         if (mixinClassName.startsWith(AE2)) return loaded("ae2");
         if (mixinClassName.startsWith(EXTENDEDAE)) return loaded("extendedae") && loaded("ae2");
         if (mixinClassName.startsWith(COMPUTERCRAFT)) return loaded("computercraft");

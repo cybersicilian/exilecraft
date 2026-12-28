@@ -22,6 +22,7 @@
     "quark.ExtractLockedRowsMixin",
     "pack.CraftingUpgradeStationMixin",
     "pack.FeedingUpgradeMealMixin",
+    "merequester.StockOrderMixin",
     "ae2.InscriberCleanRoomMixin",
     "ae2.QuantumClusterBeamMixin",
     "ae2.QuantumBridgeBeamMixin",

@@ -155,6 +155,17 @@ tasks.register('sodiumFrapi', Copy) {
     includeEmptyDirs = false
 }
 
+// An offline compile may reuse a local jar only when it matches the pack's exact digest.
+def matchesPackPin = { File jarFile, String mod ->
+    def pin = rootProject.file("pack/mods/${mod}.pw.toml").readLines('UTF-8')
+    def sha = MessageDigest.getInstance('SHA-512')
+    jarFile.withInputStream { stream ->
+        byte[] block = new byte[65536]
+        for (int n = stream.read(block); n != -1; n = stream.read(block)) sha.update(block, 0, n)
+    }
+    pin.contains('hash-format = "sha512"') && pin.contains('hash = "' + sha.digest().encodeHex() + '"')
+}
+
 dependencies {
     // Compile the optional growth kit against the pack-pinned DT API; it is never bundled.
     compileOnly 'maven.modrinth:vdjF5PL5:G4uJ0UA0'
@@ -189,6 +200,13 @@ dependencies {
     // compat/ae2 and the mixin/compat/ae2 mixins (laser-powered quantum link and spatial IO, #1104) name its classes,
     // behind ModList.isLoaded("ae2") and CompatMixinPlugin.
     compileOnly 'maven.modrinth:XxWD5pD3:7Ac6mXbf'
+    // ME Requester 1.5.1. Only StockOrderMixin names these classes. No new runtime dependency.
+    def requester = rootProject.file('pack-run/server/mods/merequester-neoforge-1.21.1-1.5.1.jar')
+    if (requester.isFile() && matchesPackPin(requester, 'merequester')) {
+        compileOnly files(requester)
+    } else {
+        compileOnly('maven.modrinth:E6BFl96N:aDF1ew8Y') { transitive = false }
+    }
     // In the dev run only with -PwithAe2 (runs Ae2BeamGameTest, #1104), with GuideME 21.1.22 (project Ck4E7v7R, version
     // QeYKsstN), which AE2 requires. Opt-in: without the pack's data pack its recipes skew the congruency audit.
     if (project.hasProperty('withAe2')) {
@@ -273,13 +291,7 @@ dependencies {
     def localDecocraft = providers.gradleProperty('exileDecocraftJar').orNull
     if (localDecocraft) {
         def jarFile = file(localDecocraft)
-        def pin = rootProject.file('pack/mods/decocraft.pw.toml').readLines('UTF-8')
-        def sha = MessageDigest.getInstance('SHA-512')
-        jarFile.withInputStream { stream ->
-            byte[] block = new byte[65536]
-            for (int n = stream.read(block); n != -1; n = stream.read(block)) sha.update(block, 0, n)
-        }
-        if (!pin.contains('hash-format = "sha512"') || !pin.contains('hash = "' + sha.digest().encodeHex() + '"'))
+        if (!matchesPackPin(jarFile, 'decocraft'))
             throw new GradleException('exileDecocraftJar does not match the pack pin')
         compileOnly files(jarFile)
     } else {
