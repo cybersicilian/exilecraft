@@ -64,10 +64,9 @@ final class BodyVerbs {
         if (e.isCanceled() || !(e.getEntity() instanceof ServerPlayer p) || p instanceof FakePlayer) return;
         if (!Characters.has(p, NINE_LIVES) || e.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return;
         CharacterData d = p.getData(Characters.DATA);
-        if (d.livesSpent >= LIVES) return;
+        if (d.livesSpent >= LIVES || !RescuePolicy.available(e, p)) return;
         d.livesSpent++;
-        e.setCanceled(true);
-        ExileBody.keepAlive(p, LIFE_LEFT);
+        RescuePolicy.save(e, p, LIFE_LEFT, RescuePolicy.Source.LIVES);
         Cue.burst(p.serverLevel(), p.position().add(0, 1, 0), SoundEvents.CAT_HISS, 0.8f, 0.9f, ParticleTypes.SOUL, 12 + LIVES - d.livesSpent);
         ExileHints.fire(p, "exile_core:character", d.livesSpent >= LIVES ? "last_life" : "nine_lives");
     }

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.skills;
 
+import com.cybersicilian.exile_core.character.RescuePolicy;
 import com.cybersicilian.exile_core.event.NicheActs;
 import com.cybersicilian.exile_core.forms.Werewolf;
 import java.util.ArrayList;
@@ -97,13 +98,12 @@ public final class WerewolfPerks {
     /** Undying Beast. Before Last Legs' Not Today, so a beast keeps Not Today for its human days. */
     private static void onDeath(LivingDeathEvent e) {
         if (e.isCanceled() || !(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p) || !Werewolf.beast(p)
-                || !ExileSkills.has(p, UNDYING_BEAST)) return;
+                || !ExileSkills.has(p, UNDYING_BEAST) || !RescuePolicy.available(e, p)) return;
         long night = p.level().getDayTime() / 24000L;
         var data = p.getPersistentData();
         if (data.contains(NIGHT_KEY) && data.getLong(NIGHT_KEY) == night) return;
         data.putLong(NIGHT_KEY, night);
-        e.setCanceled(true);
-        p.setHealth(1.0F);
+        RescuePolicy.save(e, p, 1.0F, RescuePolicy.Source.BEAST);
         p.level().playSound(null, p.blockPosition(), SoundEvents.WOLF_HOWL, SoundSource.PLAYERS, 1.0F, 0.7F);
     }
 

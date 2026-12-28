@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.skills;
 
+import com.cybersicilian.exile_core.character.RescuePolicy;
 import com.cybersicilian.exile_core.event.NicheActs;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -34,6 +35,7 @@ public final class LastStandPerks {
     private LastStandPerks() {}
 
     public static void init() {
+        RescuePolicy.init();
         NeoForge.EVENT_BUS.addListener(EventPriority.LOW, LastStandPerks::onIncoming);
         NeoForge.EVENT_BUS.addListener(EventPriority.LOW, LastStandPerks::onDeath);
     }
@@ -59,9 +61,9 @@ public final class LastStandPerks {
     }
 
     private static void onDeath(LivingDeathEvent e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p) || !ExileSkills.has(p, NOT_TODAY) || !takeToday(p, SPARED_DAY)) return;
-        e.setCanceled(true);
-        p.setHealth(1.0F);
+        if (!(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p) || !ExileSkills.has(p, NOT_TODAY)
+                || !RescuePolicy.available(e, p) || !takeToday(p, SPARED_DAY)) return;
+        RescuePolicy.save(e, p, 1.0F, RescuePolicy.Source.NOT_TODAY);
         p.clearFire();
         p.fallDistance = 0;
         BlockPos safe = safeNear(p.level(), p.blockPosition());

@@ -7,6 +7,18 @@ transferring fall damage, give special attacks kill credit without extra swings,
 heals on the recipient. Keep racial costs when a trait offers immunity. The [combination trials](../creation-playtests.md#combinations)
 cover the resulting tradeoffs. No change to trait points, slots or saved picks.
 
+## Rescue trials (#3751, 2026-12-28)
+
+Start with both gamerules false. Compare a held totem on its own with
+`/gamerule exileTotemRelic true` on a test world. Keep the item and its crafting
+uses. Separately, `/gamerule exileSingleRescue true` includes that restriction
+and allows one character rescue per encounter. Nine Lives precedes Undying
+Beast, charged Draconic Undying and Not Today. Keep their individual costs,
+availability and cooldowns. Damage either way refreshes the ten seconds
+needed to leave combat. Test the second lethal hit, actual death, relog,
+wounds, charge, day rollover and the escape that still requires player input.
+Restore both rules to false to end the trial. See the rescue_trial GameTests.
+
 ## Station choices and kitchen rewards (#3724, #3751, 2026-12-28)
 
 The open terracotta ring makes bakeware. Fill the centre with clay for thick pots.

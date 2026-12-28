@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.character;
 
 import com.cybersicilian.exile.rules.Background;
 import com.cybersicilian.exile.rules.Naming;
+import com.cybersicilian.exile.rules.RescueWindow;
 import com.cybersicilian.exile.rules.character.Appearance;
 import com.cybersicilian.exile_core.net.ToClient;
 import java.util.ArrayList;
@@ -55,6 +56,7 @@ public final class CharacterData implements INBTSerializable<CompoundTag> {
     float deathReserve;
     /** Deaths a Grimalkin's nine lives have taken back ({@link BodyVerbs}); saved. */
     int livesSpent;
+    final RescueWindow rescue = new RescueWindow();
     /** How often a Fellborn's blood has turned ({@link CharacterVerbs}); saved, and synced so its horns grow (#1744). */
     int turnings;
     /** One pattern only, from the sheet: the first death is final ({@link OnePattern}); saved. */
@@ -95,6 +97,7 @@ public final class CharacterData implements INBTSerializable<CompoundTag> {
         t.putBoolean("created", created);
         if (dryTicks > 0) t.putInt("dry", dryTicks);
         if (deathReserve > 0) t.putFloat("death_reserve", deathReserve);
+        if (rescue.until() > 0) t.putLong("rescue_until", rescue.until());
         if (livesSpent > 0) t.putInt("lives_spent", livesSpent);
         if (turnings > 0) t.putInt("turnings", turnings);
         if (onePattern) t.putBoolean("one_pattern", true);
@@ -116,6 +119,7 @@ public final class CharacterData implements INBTSerializable<CompoundTag> {
         dryTicks = t.getInt("dry");
         deathReserve = t.getFloat("death_reserve");
         livesSpent = t.getInt("lives_spent");
+        rescue.restore(t.getLong("rescue_until"));
         turnings = t.getInt("turnings");
         onePattern = t.getBoolean("one_pattern");
         patternLost = t.getBoolean("pattern_lost");

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_tinkers.modifier;
 
+import com.cybersicilian.exile_core.character.RescuePolicy;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_tinkers.ExileTinkers;
 import net.minecraft.core.BlockPos;
@@ -142,6 +143,7 @@ public final class DraconicModifiers {
 
     static void onDeath(LivingDeathEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
+        if (!RescuePolicy.available(event, player)) return;
         int level = maxGearLevel(player, UNDYING);
         if (level <= 0) return;
 
@@ -153,8 +155,7 @@ public final class DraconicModifiers {
 
         if (!drawEnergy(player, UNDYING_FE_COST)) return;
 
-        event.setCanceled(true);
-        player.setHealth(Math.min(player.getMaxHealth(), Math.max(4.0F, 4.0F * level)));
+        RescuePolicy.save(event, player, Math.min(player.getMaxHealth(), Math.max(4.0F, 4.0F * level)), RescuePolicy.Source.DRACONIC);
         player.removeAllEffects();
         player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 100, 1));
         player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 120, 1));
