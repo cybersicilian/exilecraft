@@ -26,7 +26,35 @@ import net.minecraft.world.phys.Vec3;
 public final class StarAura {
     private static final String SOCKET = "cairn_star", PAID = "cairn_star_paid", RENEWAL = "cairn_renewal";
 
+    private static final String LIGHT = "cairn_light", COMPANION = "cairn_companion";
+
     private StarAura() {}
+
+    public record Display(StarMotion main, boolean companion) {}
+
+    /** Only the server knows the datapack's required layers. Mirror its pulse, including paused rites. */
+    private static void illuminate(FormedMachine m, Action primary, boolean main, boolean heal) {
+        String key = main ? primary.key() : heal ? Action.STAR_RENEWAL.key() : "";
+        if (key.equals(m.data().getString(LIGHT)) && (main && heal)==m.data().getBoolean(COMPANION)) return;
+        m.data().putString(LIGHT,key);
+        m.data().putBoolean(COMPANION,main && heal);
+        m.changed();
+    }
+
+    /** A channel temporarily previews its own sign. Its time limit also covers unloaded or interrupted casts. */
+    @javax.annotation.Nullable
+    public static Display display(Level level, BlockPos altar) {
+        var m = HeartbloodCircle.master(level,altar);
+        if (!charged(m)) return null;
+        var data = m.data();
+        long age = level.getGameTime()-data.getLong("cairn_start");
+        boolean preview = data.contains("cairn_cast") && age>=0 && age<data.getInt("cairn_duration");
+        String key = data.getString(preview ? "cairn_cast" : LIGHT);
+        for (Action a : HeartbloodMessages.RITES)
+            if (a.star() && a.key().equals(key))
+                return new Display(a.motion,!preview && data.getBoolean(COMPANION));
+        return new Display(StarMotion.GOLD,false);
+    }
 
     public static boolean active(Level level, BlockPos altar) {
         var m = HeartbloodCircle.master(level, altar);
@@ -102,6 +130,8 @@ public final class StarAura {
         m.data().remove(SOCKET);
         m.data().remove(PAID);
         m.data().remove(RENEWAL);
+        m.data().remove(LIGHT);
+        m.data().remove(COMPANION);
         if (paid) Block.popResource(level, m.controllerPos().above(2), new ItemStack(Items.NETHER_STAR));
     }
 
@@ -134,6 +164,7 @@ public final class StarAura {
         var primary = primary(m);
         int main = duration(primary,tier);
         int heal = bound(m,Action.STAR_RENEWAL) ? duration(Action.STAR_RENEWAL,tier) : 0;
+        illuminate(m,primary,main>0,heal>0);
         if (main==0 && heal==0) return;
         var center = Vec3.atCenterOf(m.controllerPos().above());
         var aura = new RitualRules.Aura(tier);

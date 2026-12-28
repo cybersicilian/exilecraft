@@ -20,11 +20,14 @@ public final class HeartbloodMessages {
         CINDER_SKIN, NIGHT_VEIL, HEART_WARD, IRON_OATH, TEMPEST,
         FROST_THORN, GALE_NAIL, BELL_BRAND, OWL_EYE, DEEP_PICK,
         FORKED_SKY, RED_BRIAR, HOLLOW_BELL, RALLY, WHITE_ASH,
-        STAR_HASTE, STAR_SPEED, STAR_LEAP, STAR_GUARD, STAR_MIGHT, STAR_RENEWAL;
-        public boolean star() { return switch (this) {
-            case STAR_HASTE, STAR_SPEED, STAR_LEAP, STAR_GUARD, STAR_MIGHT, STAR_RENEWAL -> true;
-            default -> false;
-        }; }
+        STAR_HASTE(StarMotion.HASTE), STAR_SPEED(StarMotion.SPEED), STAR_LEAP(StarMotion.LEAP),
+        STAR_GUARD(StarMotion.GUARD), STAR_MIGHT(StarMotion.MIGHT), STAR_RENEWAL(StarMotion.RENEWAL);
+
+        public final StarMotion motion;
+        private final String key = name().toLowerCase(java.util.Locale.ROOT);
+        Action() { this(StarMotion.GOLD); }
+        Action(StarMotion motion) { this.motion = motion; }
+        public boolean star() { return motion != StarMotion.GOLD; }
         public boolean ward() {
             return this==FROST_THORN || this==GALE_NAIL || this==BELL_BRAND || this==FORKED_SKY || this==RED_BRIAR;
         }
@@ -32,7 +35,7 @@ public final class HeartbloodMessages {
         public boolean weather() { return this==SUNBREAK || this==RAIN_SONG || this==TEMPEST; }
         public boolean summon() { return this==WOLF_CALL || this==IRON_OATH; }
         public boolean worldly() { return summon() || weather() || this==SOUL_STITCH; }
-        public String key() { return name().toLowerCase(java.util.Locale.ROOT); }
+        public String key() { return key; }
     }
     public static final List<Action> RITES = List.of(Action.values()).subList(Action.STORM_SIGHT.ordinal(), Action.values().length);
     public enum State { BUILD, PATTERN, TIER, OFFERING, LOCKED, EMPTY, LOW, ACTIVE, BUSY, READY, CHANNEL, QUIET, BROKEN, DONE, SKY, WEATHER, WAIT, GEAR, SOUL, SPACE, LIMIT, ROD, PRIMED, STAR }

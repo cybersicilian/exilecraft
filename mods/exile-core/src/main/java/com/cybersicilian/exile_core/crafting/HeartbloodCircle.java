@@ -303,6 +303,8 @@ public final class HeartbloodCircle implements FormedBehaviour {
                     match==Action.SOUL_STITCH ? PlinthRites.Binding.start(m,p) : null));
             m.data().putLong("cairn_start",now);
             m.data().putInt("cairn_duration",spell.ticks());
+            if (match.star()) m.data().putString("cairn_cast",match.key());
+            else m.data().remove("cairn_cast");
             m.changed();
             state = State.CHANNEL;
             stump.sound(SoundEvents.AMETHYST_BLOCK_CHIME,1f,.65f);
@@ -326,6 +328,7 @@ public final class HeartbloodCircle implements FormedBehaviour {
     private static void stopMotion(Channel c) {
         c.master.data().remove("cairn_duration");
         c.master.data().remove("cairn_start");
+        c.master.data().remove("cairn_cast");
         if (!c.master.isRemoved()) c.master.changed();
     }
 

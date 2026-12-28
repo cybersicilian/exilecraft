@@ -211,7 +211,9 @@ public final class HeartbloodAltarGameTest {
             StarAura.install(player,m,new ItemStack(Items.NETHER_STAR));
             HeartbloodCircle.cast(player,cast);
             h.assertTrue(HeartbloodCircle.channeling(player) && !StarAura.bound(m,haste),"no instant aura");
+            h.assertTrue(StarAura.display(h.getLevel(),pos).main()==StarMotion.HASTE,"show the channel before release");
             HeartbloodCircle.cast(player,new HeartbloodMessages.Cast(pos,HeartbloodMessages.Action.CANCEL));
+            h.assertTrue(StarAura.display(h.getLevel(),pos).main()==StarMotion.GOLD,"cancel restores the previous light");
             h.assertTrue(!HeartbloodCircle.channeling(player) && !StarAura.bound(m,haste)
                     && HeartbloodCircle.cups(m)==1 && !m.data().contains("cairn_duration"),"cancel preserves the cup");
             HeartbloodCircle.cast(player,cast);
@@ -327,11 +329,15 @@ public final class HeartbloodAltarGameTest {
                             && !keeper.hasEffect(MobEffects.REGENERATION),"primary alone at full power");
                     h.assertTrue(StarAura.bind(m,renewal),"renewal binds independently");
                     StarAura.pulse(level,m,5);
+                    h.assertTrue(new StarAura.Display(StarMotion.MIGHT,true).equals(StarAura.display(level,pos)),
+                            "a second beam keeps the primary visible");
                     h.assertTrue(keeper.hasEffect(MobEffects.REGENERATION) && CairnWatch.shots(m)==15,"independent rites");
                     keeper.removeEffect(MobEffects.DAMAGE_BOOST);
                     keeper.removeEffect(MobEffects.REGENERATION);
                     h.setBlock(at.below(2),Blocks.AIR);
                     StarAura.pulse(level,m,rules.tier(level,pos));
+                    h.assertTrue(new StarAura.Display(StarMotion.GOLD,false).equals(StarAura.display(level,pos)),
+                            "a broken foundation pauses both lights");
                     h.assertTrue(!keeper.hasEffect(MobEffects.DIG_SPEED) && !keeper.hasEffect(MobEffects.DAMAGE_BOOST)
                             && !keeper.hasEffect(MobEffects.REGENERATION),"a gap pauses the bound rites");
                     h.setBlock(at.below(2),rules.layers().getFirst().field());

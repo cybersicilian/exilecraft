@@ -27,6 +27,7 @@ final class HeartbloodEffects {
             level.playSound(null,pos,storm ? SoundEvents.AMETHYST_BLOCK_CHIME : SoundEvents.AMETHYST_BLOCK_HIT,
                     SoundSource.BLOCKS,.5f,(float)(.6+phase));
         }
+        if (action.star()) return; // The synced cast drives its own sign on every nearby client.
         if (storm) {
             int corner = (tick/2)%4;
             Vec3 from = center.add(corner%2==0 ? -.92 : .92,-.18,corner<2 ? -.92 : .92);

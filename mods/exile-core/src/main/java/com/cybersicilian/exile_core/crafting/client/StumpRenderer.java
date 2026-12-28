@@ -110,6 +110,7 @@ public class StumpRenderer implements BlockEntityRenderer<CraftingStumpBlockEnti
     @Override
     public AABB getRenderBoundingBox(CraftingStumpBlockEntity be) {
         var box = BlockEntityRenderer.super.getRenderBoundingBox(be);
+        if (be.kind()==StationKind.HEARTBLOOD_ALTAR) box = box.inflate(1,0,1).expandTowards(0,3.3,0);
         return skyBeam(be) ? box.expandTowards(0, BeaconRenderer.MAX_RENDER_Y, 0) : box;
     }
 
@@ -124,10 +125,7 @@ public class StumpRenderer implements BlockEntityRenderer<CraftingStumpBlockEnti
         boolean near = PartRenderer.near(be);
         if (near) PartRenderer.shows(be, pose, buffers, light);
         StationKind kind = be.kind();
-        if (skyBeam(be)) {
-            BeaconRenderer.renderBeaconBeam(pose, buffers, BeaconRenderer.BEAM_LOCATION, partialTick, 1,
-                    be.getLevel().getGameTime(), 1, BeaconRenderer.MAX_RENDER_Y, 0xffffcf78, .07f, .14f);
-        }
+        if (kind==StationKind.HEARTBLOOD_ALTAR) CairnLights.draw(be,partialTick,pose,buffers);
         int size = be.size();
         float y = kind.top() + 0.002f, half = kind.cell() / 2 - INSET * kind.cell() * 4;
         float itemScale = 0.22f * kind.cell() * 4;

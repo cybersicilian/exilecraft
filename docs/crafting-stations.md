@@ -178,8 +178,8 @@ The four pots become chalices when the cairn forms. An older nine-block cairn mu
 dismantled and re-formed with the pots. Breaking a base block leaves the altar and its wells in place
 but empties the chalices. The side still works boss recipes on the free-standing altar.
 
-**Supercharging.** Fit one Nether Star to the front basin or a formed base stone. A golden beam marks
-the charged Cairn under open sky. Indoors the rites work just as well. An old Beacon fits in place of
+**Supercharging.** Fit one Nether Star to the front basin or a formed base stone. The unbound star casts
+a gold beam under open sky. Indoors the rites work just as well. An old Beacon fits in place of
 the star. Dismantle the base to reclaim the star.
 
 Each completed course gains carved edging and a corner stone above each socket. Count the gilt strokes
@@ -198,6 +198,11 @@ rite spends its own blood, sacrifice and Resonance. The reusable well items stay
 | 2 | Resistance | CFC / TAT | 2 | 1 × copper ingot | 30 over 4.5s |
 | 3 | Strength | BFB / GAG | 3 | 2 × blaze powder | 40 over 5.5s |
 | 4 | Regeneration | DFD / GWG | 4 | 3 × honeycomb | 52 over 7s |
+
+The beam previews the rite as you channel. Cancel to restore the previous light. The moving sign
+above the basin remains visible indoors. Haste turns an amber gear. Speed sends two cyan comets
+around the star. Jump Boost raises lime arrows. Resistance forms a violet shield. Strength strikes
+in red bursts. Regeneration beats in rose hearts, with a thinner rose beam circling any active primary.
 
 A new primary rite replaces the previous primary on release. Regeneration binds separately and can run
 alongside any primary. The aura refreshes every five seconds for players within 20, 30, 40, 50 or 60 blocks

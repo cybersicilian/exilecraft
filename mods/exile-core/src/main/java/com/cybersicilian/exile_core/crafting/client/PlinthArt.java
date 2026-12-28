@@ -86,6 +86,7 @@ final class PlinthArt {
     }
 
     static int ink(Action a) {
+        if (a.star()) return a.motion.color & 0xffffff;
         return switch(a) {
             case WINDSTEP, BLOOM, OWL_EYE, GALE_NAIL -> 0xB3DE93;
             case SOUL_STITCH, TIDE_LUNG, RAIN_SONG -> 0x83EAD7;
