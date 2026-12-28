@@ -164,6 +164,30 @@
     {
       "id": "bloomingnature:tall_red_oat_grass",
       "required": false
+    },
+    {
+      "id": "exile_wilderness:kitegrass",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:sandy_shrub",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:weeds",
+      "required": false
+    },
+    {
+      "id": "the_sift:grim_bush",
+      "required": false
+    },
+    {
+      "id": "the_sift:siftslate_hanging_roots",
+      "required": false
+    },
+    {
+      "id": "the_sift:siftslate_stalks",
+      "required": false
     }
   ]
 }

@@ -7,6 +7,31 @@ transferring fall damage, give special attacks kill credit without extra swings,
 heals on the recipient. Keep racial costs when a trait offers immunity. The [combination trials](../creation-playtests.md#combinations)
 cover the resulting tradeoffs. No change to trait points, slots or saved picks.
 
+## Keep forage distinct from scenery (#3751, #3031, 2026-12-28)
+
+The 19 retained Fossils Legacy animals give the same basic meat.
+Use the beef profile and count one raw and one roast family across them.
+Keep the Aether moa, Spawn dodo and Naturalist mammoth decisions. The
+1.4.9 Spinosaurus table named Stegosaurus meat. Replace that one item
+while preserving its rolls, random sequence and fire or enchantment cook.
+The three Sift meats follow their base beef, pork and mutton profiles.
+Blubby and Wolf Berries use the sweet berry profile. This brings wild
+food into freshness and nutrition without awarding 19 identical roasts.
+
+Reuse the existing compost and kiln inputs for clippings and dry brush.
+Leave corals intact. In The Sift 2.0.6 Nuzzles eat both bushes, graze both
+growths and share four plants with Slabbers. Removing the four coral
+forms on recipe evidence alone would remove two feeding interactions.
+Run `tools/progression/test_wild_foods.py --index "$CONTENT_INDEX"`
+after changing these pins. Check grazing, berry interactions, fresh
+and cooked drops, the Sift cooking gate and shared credit in play.
+
+[Species decisions](http://exo/office/o-70c80869a7db) trace all 159
+original findings. 39 plants and 70 animals remain below two counted
+uses. No exemptions added. Loot scans still count the cut Legacy moa
+and miss behaviour, including the Archon Key's use on a pod.
+Retain the check and verify each role before thinning a habitat.
+
 ## Count a serving once (#3751, #895, 2026-12-28)
 
 FoodEvents gives calories from FoodStacks. The hunger bar is a coarse

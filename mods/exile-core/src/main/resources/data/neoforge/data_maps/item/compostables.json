@@ -411,6 +411,135 @@
     },
     "immersive_weathering:moss_clump": {
       "chance": 0.3
+    },
+    "exile_wilderness:cloudcotton_seeds": {
+      "chance": 0.3
+    },
+    "exile_wilderness:kitegrass": {
+      "chance": 0.3
+    },
+    "exile_wilderness:starmoss": {
+      "chance": 0.3
+    },
+    "immersive_weathering:weeds": {
+      "chance": 0.3
+    },
+    "species:alphacene_moss_carpet": {
+      "chance": 0.3
+    },
+    "the_sift:blubby_berries": {
+      "chance": 0.3
+    },
+    "werewolves:wolf_berries": {
+      "chance": 0.3
+    },
+    "the_sift:sculkflower_seeds": {
+      "chance": 0.3
+    },
+    "bloomingnature:floating_leaves": {
+      "chance": 0.3
+    },
+    "bloomingnature:cattail": {
+      "chance": 0.5
+    },
+    "exile_wilderness:mistreed": {
+      "chance": 0.5
+    },
+    "the_sift:grim_bush": {
+      "chance": 0.5
+    },
+    "the_sift:overgrown_fronds": {
+      "chance": 0.5
+    },
+    "the_sift:overgrown_chard": {
+      "chance": 0.5
+    },
+    "the_sift:overgrown_stalks": {
+      "chance": 0.5
+    },
+    "the_sift:siftslate_stalks": {
+      "chance": 0.5
+    },
+    "the_sift:siftslate_hanging_roots": {
+      "chance": 0.5
+    },
+    "exile_frontier:hanging_root": {
+      "chance": 0.5
+    },
+    "deeperdarker:blooming_stem": {
+      "chance": 0.5
+    },
+    "goety:overgrown_roots": {
+      "chance": 0.5
+    },
+    "alexscaves:underweed": {
+      "chance": 0.5
+    },
+    "quark:chorus_weeds": {
+      "chance": 0.5
+    },
+    "quark:chorus_twist": {
+      "chance": 0.5
+    },
+    "alexscaves:fiddlehead": {
+      "chance": 0.65
+    },
+    "alexscaves:flytrap": {
+      "chance": 0.65
+    },
+    "aquamirae:wisteria_niveis": {
+      "chance": 0.65
+    },
+    "bloomingnature:bottlebrushes": {
+      "chance": 0.65
+    },
+    "exile_core:chime_lily": {
+      "chance": 0.65
+    },
+    "exile_core:stormbloom": {
+      "chance": 0.65
+    },
+    "exile_core:stormbloom_bloom": {
+      "chance": 0.65
+    },
+    "exile_wilderness:parasol_bloom": {
+      "chance": 0.65
+    },
+    "exile_wilderness:starheath": {
+      "chance": 0.65
+    },
+    "exile_wilderness:starheath_flower": {
+      "chance": 0.65
+    },
+    "iceandfire:fire_lily": {
+      "chance": 0.65
+    },
+    "iceandfire:frost_lily": {
+      "chance": 0.65
+    },
+    "iceandfire:lightning_lily": {
+      "chance": 0.65
+    },
+    "species:alphacene_moss_block": {
+      "chance": 0.65
+    },
+    "the_sift:blue_saucer_bloom": {
+      "chance": 0.65
+    },
+    "the_sift:green_saucer_bloom": {
+      "chance": 0.65
+    },
+    "the_sift:sculkflower": {
+      "chance": 0.65
+    },
+    "the_sift:sunburst_plant": {
+      "chance": 0.65
+    },
+    "the_sift:whisperbloom": {
+      "chance": 0.65
+    },
+    "werewolves:daffodil": {
+      "chance": 0.65
     }
   }
 }
