@@ -37,7 +37,13 @@ final class DroneOrders {
 
     private final Request order;
     private final ArrayDeque<Blueprint.Entry> pending = new ArrayDeque<>();
-    private int jobs, skipped;
+    private int jobs, skipped, ticks;
+    private Design design;
+    private FrameGuide projection;
+    private Places.Cursor cursor;
+    private boolean validating;
+    private Status failure;
+    private net.minecraft.world.level.block.Rotation rotation;
 
     DroneOrders(Request order) { this.order = order; }
 
@@ -60,10 +66,17 @@ final class DroneOrders {
     }
 
     private static void tick(ServerPlayer player) {
+        PlanNetwork.tick(player);
         DroneOrders job = ACTIVE.get(player);
-        if (job == null || !job.step(player)) return;
+        if (job == null) return;
+        if (!job.step(player)) {
+            if (++job.ticks % 80 == 0) new Reply(job.order.ticket(), Status.WORKING, job.jobs, job.skipped).send(player);
+            return;
+        }
         ACTIVE.remove(player);
-        new Reply(job.order.ticket(), job.jobs > 0 ? Status.QUEUED : Status.BLOCKED, job.jobs, job.skipped).send(player);
+        Status result = job.failure != null ? job.failure : job.jobs > 0 ? Status.QUEUED
+                : job.skipped > 0 ? Status.BLOCKED : Status.NOTHING;
+        new Reply(job.order.ticket(), result, job.jobs, job.skipped).send(player);
     }
 
     private boolean eligible(ServerPlayer p) {
@@ -82,13 +95,21 @@ final class DroneOrders {
             return Status.DENIED;
         BlockPos at = order.site().pos();
         if (!p.canInteractWithBlock(at, 1.0) || !allowed(p, at)) return Status.RANGE;
-        Design design = def == null ? PlanNetwork.get(p, order.frame()) : null;
-        if (def == null && design == null) return Status.DENIED;
+        if (def == null) {
+            design = DesignLibrary.of(p).get(order.frame());
+            if (design == null) return Status.DENIED;
+            projection = design.guide();
+            if (order.layout() != ConstructionOrders.layout(projection)) return Status.STALE;
+            cursor = new Places.Cursor(design.places());
+            rotation = Blueprint.rotation(design.page(), order.facing());
+            validating = true;
+            return Status.QUEUED;
+        }
         var bag = ConstructionPlans.carried(p);
-        var plan = design == null ? ConstructionPlans.resolve(def, id -> bag.getOrDefault(id, 0)) : PlanBlueprints.layout(design.guide());
-        var guide = design == null ? FrameGuide.of(def, plan) : design.guide();
+        var plan = ConstructionPlans.resolve(def, id -> bag.getOrDefault(id, 0));
+        var guide = FrameGuide.of(def, plan);
         if (!plan.complete() || order.layout() != ConstructionOrders.layout(guide)) return Status.STALE;
-        var tag = PlanBlueprints.blueprint(plan, design);
+        var tag = PlanBlueprints.blueprint(plan);
         var entries = Blueprint.entries(p.serverLevel(), tag, Blueprint.stampCorner(tag, at, order.facing()),
                 Blueprint.rotation(tag, order.facing()));
         if (entries.size() != plan.cells().size()) return Status.STALE;
@@ -100,11 +121,9 @@ final class DroneOrders {
             if (!allowed(p, pos)) return Status.DENIED;
             var state = p.level().getBlockState(pos);
             var options = guide.palette().get(cell.key()).options();
-            if (design != null ? Design.geometry(state).equals(entry.state())
-                    : BlockMatcher.anyMatches(options, MultiblockService.info(state))) continue;
+            if (BlockMatcher.anyMatches(options, MultiblockService.info(state))) continue;
             if (p.level().getBlockEntity(pos) instanceof GhostBlockEntity existing
-                    && (design != null ? existing.target().equals(entry.state())
-                    : BlockMatcher.anyMatches(options, MultiblockService.info(existing.target())))) continue;
+                    && BlockMatcher.anyMatches(options, MultiblockService.info(existing.target()))) continue;
             // Never overwrite obstructions or create extra parts outside the validated footprint.
             var block = entry.state().getBlock();
             if (!state.isAir() || block.asItem() == Items.AIR || block instanceof MultiCell || block instanceof SplitterBlock)
@@ -114,9 +133,40 @@ final class DroneOrders {
         return !pending.isEmpty() ? Status.QUEUED : skipped > 0 ? Status.BLOCKED : Status.NOTHING;
     }
 
+    /** Preflight the entire footprint before the first ghost. Rewind the sparse cursor instead of
+     * materialising up to a million entries. Placement rechecks access and obstructions below. */
+    private void fill(ServerPlayer player) {
+        int w = design.width(), d = design.depth();
+        for (int i = 0; i < 4096 && pending.size() < PER_TICK; i++) {
+            if (!cursor.more()) {
+                if (!validating) return;
+                validating = false;
+                cursor = new Places.Cursor(design.places());
+            }
+            cursor.advance(w * d * design.height(), design.states().size());
+            int at = cursor.at;
+            BlockPos pos = projection.position(order.site().pos(), order.facing(), at % w, at / w / d, at / w % d);
+            if (!allowed(player, pos)) {
+                if (validating) { failure = Status.DENIED; return; }
+                skipped++;
+                continue;
+            }
+            if (validating) continue;
+            var state = player.level().getBlockState(pos);
+            var target = design.states().get(cursor.key).rotate(rotation);
+            if (state.isAir() && !Design.manual(target)) pending.add(new Blueprint.Entry(pos, target, new net.minecraft.nbt.CompoundTag()));
+            else if (!Design.geometry(state).equals(target) && !(player.level().getBlockEntity(pos)
+                    instanceof GhostBlockEntity ghost && ghost.target().equals(target))) skipped++;
+        }
+    }
+
     /** Bound large reactor layouts and recheck each cell just before placing its ghost. */
     boolean step(ServerPlayer p) {
-        if (!eligible(p)) { skipped += pending.size(); return true; }
+        if (!eligible(p)) { failure = Status.DENIED; return true; }
+        if (design != null) {
+            fill(p);
+            if (failure != null) return true;
+        }
         var level = p.serverLevel();
         for (int i = 0; i < PER_TICK && !pending.isEmpty(); i++) {
             var entry = pending.remove();
@@ -130,6 +180,6 @@ final class DroneOrders {
             } else if (level.getBlockEntity(pos) instanceof GhostBlockEntity ghost && !ghost.target().isAir()) jobs++;
             else skipped++;
         }
-        return pending.isEmpty();
+        return pending.isEmpty() && (cursor == null || !validating && !cursor.more());
     }
 }

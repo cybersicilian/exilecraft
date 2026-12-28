@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 17:37 MST, by codex-mcp-client: Nightly .6 and launcher 105 shipped. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 17:39 MST, by codex-mcp-client: UUID blueprint libraries, whole buildings and M1 sharing (#3716). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -96,7 +96,7 @@ Additional current work is recorded in [the current state archive](docs/handoff/
 
 **2026-12-27 · [Damp cellars](docs/rooms.md#damp-cellars) · [#3720](https://github.com/cybersicilian/exilecraft/issues/3720)** · Humidity now ages exposed timber and soils and grows planted mushrooms. Honeycomb or pressed plant oil seals wood. 58 rules tests and Java analysis passed. No Gradle build or game run.
 
-**2026-12-27 · [Journal multiblocks](docs/multiblocks.md#plans-one-viewer-for-every-multiblock)** · 0af14bdfa upgrades Home to Blueprint at Act 6. Paper becomes a bookmark. Run PlanGameTest and check rejoin (#3716).
+**2026-12-27 · [Journal multiblocks](docs/multiblocks.md#plans-one-viewer-for-every-multiblock)** · Post-.6 Act 6 Blueprint uses UUID libraries and building-scale M1 codes. Run PlanGameTest (#3716).
 
 **2026-12-27 · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Ian chose Experimental Auto on eligible packs at up to 8192 MiB. Offline .6 Mac title in 241 s at 7.56 GiB peak sampled RSS with 4 GiB heap, 12 full GCs. Standard 149 s at 18.86 GiB. No 8 GB hardware claim. Title labels checked in files only.
 
@@ -165,7 +165,7 @@ Further current-state details: [current state archive](docs/handoff/current-stat
 
 - Human, M, [#3709](https://github.com/cybersicilian/exilecraft/issues/3709) — Measure multiplayer headroom on a physical 8 GB Windows PC.
 
-- Human, M, [#3716](https://github.com/cybersicilian/exilecraft/issues/3716) — Verify machine credit, Blueprint copies and drones.
+- Human, M, [#3716](https://github.com/cybersicilian/exilecraft/issues/3716) — Check machine credit, blueprint migration, M1 sharing and drones.
 
 - Human, S, [#3715](https://github.com/cybersicilian/exilecraft/issues/3715) — On Nightly .6 verify owner, OP, denied guest and live key changes.
 
@@ -349,6 +349,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-27 17:25 MST** · codex-mcp-client · `main` `bd60324`→`7792ea9` (1 commit) · `h-bcf6b0` — Act 10 hints 7792ea9645. All 30 tests passed. **Next:** Check Frontier in #3722. **Decided:** Fix both routes at their source.
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-27 17:39 MST** · codex-mcp-client · `h-cdd007` — UUID blueprint libraries, whole buildings and M1 sharing (#3716). **Next:** Post-.6 run PlanGameTest, verify migration, restart, codes and drones with two players.
 - **2026-12-27 17:37 MST** · codex-mcp-client · `h-b90e50` — Nightly .6 and launcher 105 shipped. **Next:** RAM UI owns the two joins. **Issues:** closed #3714.
 - **2026-12-27 17:36 MST** · codex-mcp-client · `h-1de3e4` — Expanded the title rotation from 48 to 128 unique MOTDs. **Next:** Included in source for the next regular pack release.
 - **2026-12-27 17:35 MST** · codex-mcp-client · `h-6f449b` — 8bf36fdb9 · Parched rooms dry mud, roots, sponges and moss and raise fire odds (#3725). **Next:** Verify DryRoomsGameTest and survival fire recovery in the next requested build. **Issues:** opened #3725.
@@ -358,7 +359,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-27 17:04 MST** · codex-mcp-client · `h-65910b` — Sacrificial Plinth #3712 · Nine tiered rituals, offhand sacrifices, storage-only chalices, portable Blood Vessels and animated Dusk UI.
 - **2026-12-27 17:03 MST** · codex-mcp-client · `h-40cc58` — 3803e13498 · Dry-room rack curing, saunas and wider material weathering (#3723). **Next:** Run rack and sauna GameTests and survival checks in the next requested pack build (#3723). **Issues:** opened #3723.
 - **2026-12-27 17:02 MST** · me · `h-3b7c71` — Guard Draconic crystal ticks in Ponder worlds (#3717). **Next:** Build and run the full client: open from guide and crystal, play all beats, close and repeat; test a real linked pair.
-- **2026-12-27 16:59 MST** · codex-mcp-client · `h-3e368a` — Act 6 journal Blueprint replaces paper plans with drafting, copy and direct drone construction (#3716). **Next:** Combined build owner #3722 to run PlanGameTest with MineTorio and check J, bench painting, copy bounds, rotation, rejoin, ownership and supplied roboport on a remote server (#3716).
 <!-- /composite:deltas -->
 
 Earlier 27 December entries are in [the dated archive](docs/handoff/deltas-2026-12-27.md). Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.

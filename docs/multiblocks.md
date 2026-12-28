@@ -133,7 +133,8 @@ Leave cells marked **Leave clear** open unless using a listed alternative.
 1. **Build by hand.** Select **Hologram**, face into the build and aim at the centre of its front edge.
    Press the journal key to pin, or sneak and press it to cancel. A double outline marks a blocked cell.
    The guide shows the lowest unfinished layer and accepts matching alternatives. Remove it with × beside
-   Hologram. It is private and clears on completion, disconnect or world change.
+   Hologram. It is private. Large builds show nearby cells and a footprint. Use × to clear a guide
+   that extends beyond your view. All guides clear when you disconnect or change worlds.
 2. **Build with drones from Act 6.** Choose **Build with drones**, aim the hologram and press the journal key
    to order the build. Sneak and press it to cancel. Already pinned the layout? Stand by its front edge
    and select **Send to pin** in the journal. Both work with empty hands. A chime confirms the order.
@@ -143,19 +144,23 @@ Leave cells marked **Leave clear** open unless using a listed alternative.
 3. **Act 6 upgrades Home → Multiblocks to Home → Blueprint.** The same machine list, size and
    mirror controls stay available. Toggle **3D preview** or use **Copy code** to export to MineTorio.
    Old paper plans open the bookmarked machine. There is no paper plan recipe or held item requirement.
-4. **Copy a structure.** Choose **Copy structure**. Aim at one corner block and press the journal key,
-   then do the same at the opposite corner. The box includes both blocks. A double outline means the
-   selection exceeds 16 blocks on an axis. Sneak and press the journal key to cancel. The copy appears
-   under ◆ in the journal, ready to project or send to drones. The source stays in place.
+4. **Copy a structure.** Choose **Copy build**. Aim at opposite corner blocks and press the journal
+   key at each. Sneak and press it to cancel. Both corners are included. Stay near the build while
+   the server checks it. Protected or unloaded cells cancel the copy. A double outline marks a box
+   beyond MineTorio's 512 wide, 512 deep or 64 high limits. Up to 1,048,576 placed blocks and 4,096
+   distinct block states fit in one design. Air does not count. The server reports skipped cells.
+   Copied layouts preserve orientation and leave empty spaces alone. Add fluids, unsupported machine
+   parts, doors, beds and double slabs by hand. Containers start empty and powered blocks start fresh.
 5. **Draw or edit.** Craft a Blueprint Workbench at Engineering 38 with four planks, two paper,
-   blue dye and an electron tube. Place and use it, then choose **New blueprint** or select a saved
-   design and choose **Edit**. Name it, select a hotbar block and drag across a layer to paint.
-   Right drag erases, middle click picks a cell. The lighter squares show support below. The arrows
-   change layers. Save to the journal, or delete a saved design with confirmation.
-   Each player has 16 slots. Designs store up to 62 distinct block states within 16 × 16 × 16.
-   Empty margins are trimmed. Interior gaps never erase existing blocks. Only supported single blocks
-   copy, including orientation. Inventories, entities, growth, power, machine settings and fluids are excluded.
-6. **Extend the guide.** Add a definition to `exile/multiblocks`. Set `act` for the first act
+   blue dye and an electron tube. Use it, then choose **New blueprint** or **Edit** on a ◆ saved build.
+   Paint with hotbar blocks. Right drag erases and middle click picks. Lighter cells show support below.
+   Change layers above the palette. Use the four arrows under the grid to move the 16-block window.
+   Save to the journal or confirm deletion. New drafts trim empty margins. Copies retain the selected box.
+6. **Share a build.** Choose **Copy code** and send the resulting MineTorio M1 text to another player.
+   The recipient copies that text and uses **Paste code** under Blueprint in Act 6. This imports one
+   independent design, including its name, without granting access to either library. No blocks are
+   placed until the recipient orders construction. Codes require compatible blocks in both packs.
+7. **Extend the guide.** Add a definition to `exile/multiblocks`. Set `act` for the first act
    (defaults to `upgrades.act`). Sizes share `form.group`, with a `_mirrored` suffix on alternate layouts.
    Supply `<namespace>.multiblock.use.<group>` in the language file, using the definition path for
    ungrouped builds. Run `python3 -B tools/tests/test_multiblock_journal.py`.
@@ -167,12 +172,15 @@ Exile Core's `ConstructionPlans.resolve` selects the same blocks for the journal
 up to 32 missing ghosts per tick per player. Matching blocks and existing jobs stay in place.
 Run `PlanGameTest` with MineTorio to check rotation, empty hands, stale requests, conflicts and robot pickup eligibility.
 
-The optional `LedgerBlueprints` adapter keeps MineTorio out of Core. `Design` stores a compact
-palette in the player's persisted data. Each edit issues a new ID so stale holograms cannot order
-a changed design. The server checks reach at both corners, permission across the box, the bench on
-save and delete, and all hotbar references. Drone orders resolve only the sender's designs or
-an unlocked definition. Test with `PlanGameTest` and a second player on a remote server (#3716).
-Check that rejoining and respawning retain each player's own library.
+The optional `LedgerBlueprints` adapter keeps MineTorio out of Core. The server stores a separate
+`data/exile_blueprints_<UUID>.dat` in the overworld for each owner, with no design-count cap.
+Existing player-tag pages migrate on access. Unresolved legacy pages stay in the old tag.
+Opening the journal sends names in batches and fetches geometry only for the selected design.
+`Places` encodes the same delta offsets and palette indices as MineTorio. Uploads carry bounded
+geometry only. The server validates every palette and offset, assigns a fresh revision, and resolves
+orders against the authenticated player's own library. A workbench edit also checks the old revision,
+reach and hotbar. Capture and drone preflight run in batches. Run `PlanGameTest` with MineTorio and
+check two UUIDs, migration, restart, copy codes and supplied roboports on a remote server (#3716).
 
 ## Block by block
 

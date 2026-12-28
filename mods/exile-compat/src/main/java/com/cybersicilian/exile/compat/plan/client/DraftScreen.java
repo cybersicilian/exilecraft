@@ -1,7 +1,9 @@
 package com.cybersicilian.exile.compat.plan.client;
 
 import static com.cybersicilian.exile.compat.plan.Design.SIDE;
-import static com.cybersicilian.exile.compat.plan.PlanNetwork.offset;
+import com.cybersicilian.exile.compat.plan.DesignTransfer;
+import java.util.HashMap;
+import java.util.Map;
 import static com.cybersicilian.exile.compat.plan.client.PlanPreview.text;
 
 import com.cybersicilian.exile.compat.plan.Design;
@@ -28,10 +30,13 @@ import net.neoforged.neoforge.network.PacketDistributor;
 final class DraftScreen extends Screen {
     private final GlobalPos bench;
     private final Design original;
-    private final ItemStack[] icons = new ItemStack[128];
+    private static final int VIEW = 16;
+    private static final int AREA = SIDE * SIDE;
+    private final ItemStack[] icons = new ItemStack[Design.COLORS + 256];
     private final List<net.minecraft.resources.ResourceLocation> hotbar = new ArrayList<>();
-    private final ArrayDeque<char[]> undo = new ArrayDeque<>();
-    private char[] grid = new char[Design.VOLUME];
+    private final ArrayDeque<Map<Integer, Character>> undo = new ArrayDeque<>();
+    private final char[][] grid = new char[Design.HEIGHT][];
+    private int left, north, count;
     private char brush = ' ';
     private int x, y, panel, unit, layer;
     private EditBox name;
@@ -44,13 +49,63 @@ final class DraftScreen extends Screen {
         super(text("title"));
         this.bench = bench;
         this.original = original;
-        Arrays.fill(grid, ' ');
         if (original == null) return;
         for (int i = 0; i < original.states().size(); i++)
-            icons[Design.SYMBOLS.charAt(i)] = new ItemStack(original.states().get(i).getBlock());
-        for (int h = 0; h < original.height(); h++) for (int z = 0; z < original.depth(); z++)
-            original.cells().getChars((h * original.depth() + z) * original.width(),
-                    (h * original.depth() + z + 1) * original.width(), grid, offset(0, h, z));
+            icons[Design.symbol(i)] = new ItemStack(original.states().get(i).getBlock());
+        original.visit((x, y, z, key) -> put(offset(x, y, z), key));
+    }
+
+    private static int offset(int x, int y, int z) { return y * AREA + z * SIDE + x; }
+
+    private char get(int at) {
+        var values = grid[at / AREA];
+        return values == null ? ' ' : values[at % AREA];
+    }
+
+    private void put(int at, char value) {
+        char prior = get(at);
+        if (prior == value) return;
+        if (prior == ' ') count++;
+        if (value == ' ') count--;
+        if (grid[at / AREA] == null) {
+            grid[at / AREA] = new char[AREA];
+            Arrays.fill(grid[at / AREA], ' ');
+        }
+        grid[at / AREA][at % AREA] = value;
+    }
+
+    private void paint(int at, char value) {
+        undo.getFirst().putIfAbsent(at, get(at));
+        put(at, value);
+    }
+
+    private Design edited() {
+        int minX = SIDE, minY = Design.HEIGHT, minZ = SIDE, maxX = 0, maxY = 0, maxZ = 0;
+        for (int y = 0; y < grid.length; y++) if (grid[y] != null) {
+            for (int at = 0; at < AREA; at++) if (grid[y][at] != ' ') {
+                minX = Math.min(minX, at % SIDE);
+                maxX = Math.max(maxX, at % SIDE);
+                minZ = Math.min(minZ, at / SIDE);
+                maxZ = Math.max(maxZ, at / SIDE);
+                minY = Math.min(minY, y);
+                maxY = y;
+            }
+        }
+        if (original != null) {
+            minX = minY = minZ = 0;
+            maxX = Math.max(maxX, original.width() - 1);
+            maxY = Math.max(maxY, original.height() - 1);
+            maxZ = Math.max(maxZ, original.depth() - 1);
+        }
+        var builder = new Design.Builder(maxX - minX + 1, maxY - minY + 1, maxZ - minZ + 1);
+        for (int y = minY; y <= maxY; y++) if (grid[y] != null)
+            for (int z = minZ; z <= maxZ; z++) for (int x = minX; x <= maxX; x++) {
+                char c = get(offset(x, y, z));
+                if (c == ' ') continue;
+                var state = c < 'A' ? ((BlockItem) icons[c].getItem()).getBlock().defaultBlockState() : original.state(c);
+                if (!builder.add(x - minX, y - minY, z - minZ, state)) return null;
+            }
+        return builder.finish(Design.fresh(), name.getValue());
     }
 
     private Button button(int dx, int dy, int w, Component caption, Runnable action) {
@@ -58,10 +113,10 @@ final class DraftScreen extends Screen {
     }
 
     @Override protected void init() {
-        unit = Math.min(22, Math.min((width - 164) / SIDE, (height - 42) / SIDE));
-        x = (width - unit * SIDE - 148) / 2;
-        y = (height - Math.max(unit * SIDE, 192)) / 2;
-        panel = x + SIDE * unit + 10;
+        unit = Math.min(22, Math.min((width - 164) / VIEW, (height - 42) / VIEW));
+        x = (width - unit * VIEW - 148) / 2;
+        y = (height - Math.max(unit * VIEW, 192)) / 2;
+        panel = x + VIEW * unit + 10;
         if (hotbar.isEmpty()) for (int i = 0; i < 9; i++) {
             var stack = minecraft.player.getInventory().getItem(i);
             hotbar.add(BuiltInRegistries.ITEM.getKey(stack.getItem()));
@@ -77,24 +132,35 @@ final class DraftScreen extends Screen {
         name.setValue(label);
         back = button(0, 24, 23, Component.literal("◀"), () -> layer--);
         next = button(115, 24, 23, Component.literal("▶"), () -> layer++);
-        revert = button(0, 99, 67, text("undo"), () -> { if (!undo.isEmpty()) grid = undo.pop(); });
+        revert = button(0, 99, 67, text("undo"), () -> { if (!undo.isEmpty()) undo.pop().forEach(this::put); });
         button(71, 99, 67, text("erase"), () -> brush = ' ');
-        save = button(0, 123, 138, text("save"), () -> submit(Action.SAVE));
+        save = button(0, 123, 138, text("save"), () -> submit(false));
+        int row = unit * VIEW + 2;
+        button(x - panel, row, 19, Component.literal("◀"), () -> left = Math.max(0, left - VIEW));
+        button(x - panel + 20, row, 19, Component.literal("▶"), () -> left = Math.min(SIDE - VIEW, left + VIEW));
+        button(x - panel + VIEW * unit - 39, row, 19, Component.literal("▲"), () -> north = Math.max(0, north - VIEW));
+        button(x - panel + VIEW * unit - 19, row, 19, Component.literal("▼"), () -> north = Math.min(SIDE - VIEW, north + VIEW));
         if (original != null) button(0, 145, 138, text("delete"), () -> minecraft.setScreen(
                 new ConfirmScreen(confirmed -> {
                     minecraft.setScreen(this);
-                    if (confirmed) submit(Action.REMOVE);
+                    if (confirmed) submit(true);
                 }, text("delete"), text("remove", original.name()))));
     }
 
     void error(Component message) { pending = false; error = message; }
 
-    private void submit(Action action) {
+    private void submit(boolean remove) {
         if (pending) return;
         pending = true;
-        timeout = net.minecraft.Util.getMillis() + 5000;
-        PacketDistributor.sendToServer(new PlanNetwork.Request(action, bench, original == null ? PlanNetwork.NONE : original.id(),
-                name.getValue(), new String(grid), hotbar));
+        timeout = net.minecraft.Util.getMillis() + 30000;
+        if (remove) {
+            PacketDistributor.sendToServer(new PlanNetwork.Request(Action.REMOVE, bench, original.id()));
+            return;
+        }
+        Design design = edited();
+        if (design == null) { error(text("too_large")); return; }
+        DesignTransfer.upload(DesignTransfer.Mode.SAVE, bench, original == null ? PlanNetwork.NONE : original.id(),
+                design, part -> PacketDistributor.sendToServer(part));
     }
 
     @Override public void onClose() {
@@ -112,8 +178,8 @@ final class DraftScreen extends Screen {
     @Override public boolean isPauseScreen() { return false; }
 
     private int cell(double mx, double my) {
-        if (mx < x || my < y || mx >= x + unit * SIDE || my >= y + unit * SIDE) return -1;
-        return offset((int) (mx - x) / unit, layer, (int) (my - y) / unit);
+        if (mx < x || my < y || mx >= x + unit * VIEW || my >= y + unit * VIEW) return -1;
+        return offset(left + (int) (mx - x) / unit, layer, north + (int) (my - y) / unit);
     }
 
     private int slot(double mx, double my) {
@@ -132,12 +198,12 @@ final class DraftScreen extends Screen {
         }
         if (at < 0) return super.mouseClicked(mx, my, button);
         setFocused(null);
-        if (button == 2) brush = grid[at];
+        if (button == 2) brush = get(at);
         else {
             painting = true;
             if (undo.size() >= 32) undo.removeLast();
-            undo.push(grid.clone());
-            grid[at] = button == 1 ? ' ' : brush;
+            undo.push(new HashMap<>());
+            paint(at, button == 1 ? ' ' : brush);
             error = null;
         }
         return true;
@@ -146,7 +212,7 @@ final class DraftScreen extends Screen {
     @Override public boolean mouseDragged(double mx, double my, int button, double dx, double dy) {
         int at = cell(mx, my);
         if (!pending && painting && at >= 0 && button < 2) {
-            grid[at] = button == 1 ? ' ' : brush;
+            paint(at, button == 1 ? ' ' : brush);
             return true;
         }
         return super.mouseDragged(mx, my, button, dx, dy);
@@ -163,19 +229,19 @@ final class DraftScreen extends Screen {
 
     @Override public void render(GuiGraphics g, int mx, int my, float dt) {
         if (pending && net.minecraft.Util.getMillis() >= timeout) error(text("timeout"));
-        save.active = !pending && !new String(grid).isBlank();
+        save.active = !pending && count > 0;
         back.active = layer > 0;
-        next.active = layer < SIDE - 1;
+        next.active = layer < Design.HEIGHT - 1;
         revert.active = !undo.isEmpty();
         super.render(g, mx, my, dt);
         g.drawString(font, title, x, y - 13, 0xFFEBD6A4);
-        g.drawCenteredString(font, text("layer", layer + 1, SIDE), panel + 69, y + 29, 0xFFFFFFFF);
+        g.drawCenteredString(font, text("layer", layer + 1, Design.HEIGHT), panel + 69, y + 29, 0xFFFFFFFF);
         int hovered = cell(mx, my), slot = slot(mx, my);
-        for (int z = 0; z < SIDE; z++) for (int col = 0; col < SIDE; col++) {
-            int at = offset(col, layer, z), left = x + col * unit, top = y + z * unit;
-            int shade = at == hovered ? 0xFF509DAF : layer > 0 && grid[at - SIDE * SIDE] != ' ' ? 0xFF44627A : 0xFF1C364D;
+        for (int z = 0; z < VIEW; z++) for (int col = 0; col < VIEW; col++) {
+            int at = offset(this.left + col, layer, north + z), left = x + col * unit, top = y + z * unit;
+            int shade = at == hovered ? 0xFF509DAF : layer > 0 && get(at - AREA) != ' ' ? 0xFF44627A : 0xFF1C364D;
             g.fill(left, top, left + unit - 1, top + unit - 1, shade);
-            icon(g, grid[at], left, top, unit - 1);
+            icon(g, get(at), left, top, unit - 1);
         }
         for (int i = 0; i < 9; i++) {
             int left = panel + (i % 5) * 22, top = y + 49 + (i / 5) * 22;
@@ -184,9 +250,9 @@ final class DraftScreen extends Screen {
             icon(g, c, left + 2, top + 2, 16);
         }
         icon(g, brush, panel + 115, y + 52, 18);
-        g.drawCenteredString(font, text("front"), x + SIDE * unit / 2, y + SIDE * unit + 3, 0xFFEBD6A4);
+        g.drawCenteredString(font, Component.literal("▼ " + (left + 1) + ", " + (north + 1)), x + VIEW * unit / 2, y + VIEW * unit + 7, 0xFFEBD6A4);
         g.drawWordWrap(font, error == null ? text("help") : error, panel, y + 167, 138, error == null ? 0xFFEBD6A4 : 0xFFFF9988);
-        char key = slot >= 0 ? (char) ('!' + slot) : hovered >= 0 ? grid[hovered] : ' ';
+        char key = slot >= 0 ? (char) ('!' + slot) : hovered >= 0 ? get(hovered) : ' ';
         if (icons[key] != null) g.renderTooltip(font, icons[key], mx, my);
     }
 }

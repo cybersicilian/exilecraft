@@ -115,8 +115,13 @@
   "exile_compat.draft.locked": "Blueprints unlock in Act 6.",
   "exile_compat.draft.saved": "✓ Saved to your journal",
   "exile_compat.draft.removed": "Blueprint deleted",
-  "exile_compat.draft.full": "All 16 slots are full. Delete a design at a Blueprint Workbench.",
-  "exile_compat.draft.invalid": "Use 1–62 single-block types. Leave out fluids, stacked blocks and multi-part blocks.",
-  "exile_compat.draft.range": "Check reach, workbench, build rights and the 16-block limit on each axis.",
+  "exile_compat.draft.partial": "Saved · %s cells skipped. Check fluids, multi-part blocks and machines.",
+  "exile_compat.draft.copying": "Copying the building… Keep the area loaded.",
+  "exile_compat.draft.busy": "Your previous selection is still being copied.",
+  "exile_compat.draft.too_large": "Maximum 512 × 512 × 64 high, 1,048,576 blocks and 4,096 block states.",
+  "exile_compat.draft.bad_code": "Paste a single MineTorio M1 blueprint with blocks available in this pack.",
+  "exile_compat.draft.importing": "Saving your own copy…",
+  "exile_compat.draft.invalid": "No usable building blocks or invalid blueprint data.",
+  "exile_compat.draft.range": "Check reach and build rights. Keep the entire selection loaded.",
   "exile_compat.draft.changed": "The design or hotbar changed. Reopen the bench."
 }

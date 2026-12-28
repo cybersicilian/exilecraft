@@ -47,6 +47,7 @@ public final class FrameProjection {
     private record Site(BlockPos at, Direction facing) {}
     private record Ghost(BlockPos pos, char key, boolean blocked) {}
     private static FrameDiagram diagram;
+    private static LedgerBlueprints.Matcher matcher;
     private static ClientLevel world;
     private static Site fixed, last;
     private static final List<Ghost> gaps = new ArrayList<>();
@@ -113,6 +114,13 @@ public final class FrameProjection {
 
     private static void answer(ConstructionOrders.Reply reply) {
         if (reply.ticket() != pending || !waiting()) return;
+        if (reply.status() == ConstructionOrders.Status.WORKING) {
+            expires = net.minecraft.Util.getMillis() + 15000L;
+            lastFrame = diagram.frame.id();
+            mark = "… " + reply.jobs();
+            outcome = tr("frames.sending");
+            return;
+        }
         pending = 0;
         ordering = false;
         boolean accepted = reply.status() == ConstructionOrders.Status.QUEUED || reply.status() == ConstructionOrders.Status.NOTHING;
@@ -130,12 +138,14 @@ public final class FrameProjection {
         clear();
         world = mc.level;
         diagram = plan;
+        matcher = LedgerClient.blueprints == null ? null : LedgerClient.blueprints.bind(plan.frame.id());
         LedgerScreen.lastSpread = LedgerScreen.Spread.MULTIBLOCKS;
         mc.setScreen(null);
     }
 
     static void clear() {
         diagram = null;
+        matcher = null;
         world = null;
         last = fixed = null;
         gaps.clear();
@@ -161,7 +171,7 @@ public final class FrameProjection {
 
     /** Use the bound journal key so placement never also uses an item, hits a block or opens a container. */
     static boolean confirm(Minecraft mc) {
-        if (waiting()) return true;
+        if (waiting()) return false;
         if (!active() || fixed != null || mc.player == null) return false;
         if (world == null || world != mc.level || mc.player.isShiftKeyDown()) {
             sound(SoundEvents.BOOK_PAGE_TURN, .7f);
@@ -192,7 +202,7 @@ public final class FrameProjection {
         if (mc.screen != null) return;
         tick++;
         Site site = fixed == null ? aim(mc) : fixed;
-        if (site == null || !site.at.closerToCenterThan(mc.player.position(), 64)) {
+        if (site == null || !site.at.closerToCenterThan(mc.player.position(), 64 + diagram.frame.width() + diagram.frame.depth())) {
             last = null;
             gaps.clear();
             return;
@@ -201,18 +211,28 @@ public final class FrameProjection {
         last = site;
         gaps.clear();
         FrameGuide f = diagram.frame;
+        // Only inspect the nearby window of a large structure. Distant or unloaded cells never
+        // count as finished. Rotate the player into the plan's axes using the shared placement transform.
+        BlockPos origin = f.position(site.at, site.facing, 0, 0, 0);
+        BlockPos relative = mc.player.blockPosition().subtract(origin);
+        BlockPos dx = f.position(site.at, site.facing, 1, 0, 0).subtract(origin);
+        BlockPos dz = f.position(site.at, site.facing, 0, 0, 1).subtract(origin);
+        int px = relative.getX() * dx.getX() + relative.getZ() * dx.getZ();
+        int pz = relative.getX() * dz.getX() + relative.getZ() * dz.getZ();
+        int left = Math.max(0, px - 24), right = Math.min(f.width(), px + 25);
+        int back = Math.max(0, pz - 24), front = Math.min(f.depth(), pz + 25);
+        boolean completeView = left == 0 && back == 0 && right == f.width() && front == f.depth();
         Map<BlockState, BlockInfo> seen = new HashMap<>();
         for (int y = 0; y < f.height(); y++) {
             var rows = f.layers().get(y);
-            for (int z = 0; z < f.depth(); z++) for (int x = 0; x < f.width(); x++) {
+            for (int z = back; z < front; z++) for (int x = left; x < right; x++) {
                 char key = rows.get(z).charAt(x);
                 var tile = f.palette().get(key);
                 if (tile == null) continue;
                 BlockPos pos = f.position(site.at, site.facing, x, y, z);
-                if (!world.isLoaded(pos)) { gaps.clear(); return; }
+                if (!world.isLoaded(pos)) { completeView = false; continue; }
                 BlockState state = world.getBlockState(pos);
-                var tools = LedgerClient.blueprints;
-                if (tools != null && tools.personal(f.id()) ? tools.matches(f.id(), key, state, site.facing)
+                if (matcher != null ? matcher.matches(key, state, site.facing)
                         : BlockMatcher.anyMatches(tile.options(), seen.computeIfAbsent(state, MultiblockService::info))) continue;
                 gaps.add(new Ghost(pos, key, !state.isAir()));
             }
@@ -224,7 +244,7 @@ public final class FrameProjection {
                 return;
             }
         }
-        if (fixed != null) {
+        if (fixed != null && completeView) {
             sound(SoundEvents.AMETHYST_BLOCK_CHIME, 1.8f);
             clear();
         }
@@ -232,7 +252,10 @@ public final class FrameProjection {
 
     @SubscribeEvent
     static void render(RenderLevelStageEvent e) {
-        if (e.getStage() != RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS || waiting() || gaps.isEmpty()) return;
+        if (e.getStage() != RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS || waiting() || last == null || diagram == null) return;
+        FrameGuide frame = diagram.frame;
+        boolean outline = matcher != null && (frame.width() > 16 || frame.depth() > 16);
+        if (!outline && gaps.isEmpty()) return;
         Minecraft mc = Minecraft.getInstance();
         if (mc.level != world || mc.options.hideGui || mc.screen != null) return;
         var buffers = mc.renderBuffers().bufferSource();
@@ -241,6 +264,12 @@ public final class FrameProjection {
         pose.pushPose();
         pose.translate(-cam.x, -cam.y, -cam.z);
         var lines = buffers.getBuffer(RenderType.lines());
+        if (outline) {
+            BlockPos start = frame.position(last.at, last.facing, 0, 0, 0);
+            BlockPos end = frame.position(last.at, last.facing, frame.width() - 1, 0, frame.depth() - 1);
+            LevelRenderer.renderLineBox(pose, lines, new AABB(start).minmax(new AABB(end)), .2f, .9f, 1f, .65f);
+            LevelRenderer.renderLineBox(pose, lines, new AABB(last.at).inflate(.03), 1f, .85f, .25f, 1f);
+        }
         for (Ghost gap : gaps) {
             AABB cube = new AABB(gap.pos);
             if (gap.blocked) {

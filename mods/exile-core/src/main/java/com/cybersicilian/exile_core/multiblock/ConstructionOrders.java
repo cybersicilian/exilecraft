@@ -46,7 +46,7 @@ public final class ConstructionOrders {
         @Override public Type<Request> type() { return TYPE; }
     }
 
-    public enum Status { QUEUED, DENIED, RANGE, STALE, BLOCKED, BUSY, NOTHING }
+    public enum Status { QUEUED, DENIED, RANGE, STALE, BLOCKED, BUSY, NOTHING, WORKING }
 
     public record Reply(int ticket, Status status, int jobs, int skipped) implements CustomPacketPayload {
         public static final Type<Reply> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "construction_reply"));

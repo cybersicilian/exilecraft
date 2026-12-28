@@ -14,11 +14,14 @@ public interface LedgerBlueprints {
     boolean personal(ResourceLocation id);
     boolean atBench();
     void draft(ResourceLocation id);
+    FrameGuide resolve(ResourceLocation id);
+    void paste();
     void capture();
     boolean confirm();
     boolean preview(LedgerCtx ctx, FrameGuide frame, int top, int bottom);
     void export(FrameGuide frame, Component name);
     Component status();
     void reset();
-    boolean matches(ResourceLocation id, char symbol, BlockState state, Direction facing);
+    interface Matcher { boolean matches(char symbol, BlockState state, Direction facing); }
+    Matcher bind(ResourceLocation id);
 }

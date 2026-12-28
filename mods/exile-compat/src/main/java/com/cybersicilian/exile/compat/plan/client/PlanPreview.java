@@ -1,6 +1,10 @@
 package com.cybersicilian.exile.compat.plan.client;
 
 import com.cybersicilian.exile.compat.plan.Design;
+import com.cybersicilian.exile.compat.plan.DesignTransfer;
+import com.cybersicilian.exile_core.multiblock.ConstructionOrders;
+import java.util.ArrayList;
+import java.util.Map;
 import com.cybersicilian.exile.compat.plan.PlanBlueprints;
 import com.cybersicilian.exile.compat.plan.PlanNetwork;
 import com.cybersicilian.exile.compat.plan.PlanNetwork.Action;
@@ -38,10 +42,14 @@ import net.neoforged.neoforge.network.PacketDistributor;
 /** One adapter for the journal, workbench and corner selection. Never assembles an inventory item. */
 public final class PlanPreview implements LedgerBlueprints {
     private static final PlanPreview INSTANCE = new PlanPreview();
-    private List<Design> designs = List.of();
+    private final List<FrameGuide> incoming = new ArrayList<>();
+    private final DesignTransfer.Inbox download = new DesignTransfer.Inbox();
+    private ResourceLocation requested;
+    private Design current;
+    private FrameGuide loaded;
     private List<FrameGuide> rows;
     private GlobalPos bench, corner;
-    private boolean selecting;
+    private boolean selecting, copying;
     private Component status;
     private FrameGuide last;
     private ClientTooltipComponent image;
@@ -56,10 +64,15 @@ public final class PlanPreview implements LedgerBlueprints {
     static Component text(String key, Object... args) { return Component.translatable("exile_compat.draft." + key, args); }
 
     @Override public void reset() {
-        designs = List.of();
+        incoming.clear();
+        download.clear();
+        requested = null;
+        current = null;
+        loaded = null;
         rows = null;
         bench = corner = null;
         selecting = false;
+        copying = false;
         status = null;
         last = null;
         image = null;
@@ -68,11 +81,13 @@ public final class PlanPreview implements LedgerBlueprints {
     private void send(Action action, BlockPos pos) {
         var level = Minecraft.getInstance().level;
         if (level != null) PacketDistributor.sendToServer(new PlanNetwork.Request(action, GlobalPos.of(level.dimension(), pos),
-                PlanNetwork.NONE, "", "", List.of()));
+                PlanNetwork.NONE));
     }
 
     @Override public void refresh() {
         rows = null;
+        requested = null;
+        incoming.clear();
         send(Action.LIST, BlockPos.ZERO);
     }
 
@@ -80,21 +95,48 @@ public final class PlanPreview implements LedgerBlueprints {
     @Override public Component status() { return status; }
     @Override public boolean personal(ResourceLocation id) { return Design.personal(id); }
 
-    private Design find(ResourceLocation id) {
-        for (Design d : designs) if (d.id().equals(id)) return d;
+    @Override public FrameGuide resolve(ResourceLocation id) {
+        if (current != null && current.id().equals(id)) {
+            requested = null;
+            return loaded;
+        }
+        var level = Minecraft.getInstance().level;
+        if (!id.equals(requested) && level != null) {
+            requested = id;
+            PacketDistributor.sendToServer(new PlanNetwork.Request(Action.OPEN, GlobalPos.of(level.dimension(), BlockPos.ZERO), id));
+        }
         return null;
     }
 
-    @Override public boolean matches(ResourceLocation id, char symbol, BlockState state, Direction facing) {
-        Design d = find(id);
-        if (d == null) return false;
+    public static void receive(DesignTransfer part) {
+        if (part.mode() != DesignTransfer.Mode.OPEN || !part.id().equals(INSTANCE.requested)) return;
+        Design d = INSTANCE.download.accept(part);
+        if (!part.last()) return;
+        if (d == null) {
+            INSTANCE.status = text("invalid");
+            return;
+        }
+        INSTANCE.current = d;
+        INSTANCE.loaded = d.guide();
+        INSTANCE.requested = null;
+    }
+
+    @Override public Matcher bind(ResourceLocation id) {
+        Design design = current;
+        if (design == null || !design.id().equals(id)) return null;
+        // Pinned projections keep their own immutable revision when the player browses another design.
+        return (symbol, state, facing) -> matches(design, symbol, state, facing);
+    }
+
+    private static boolean matches(Design d, char symbol, BlockState state, Direction facing) {
         Rotation turn = switch (facing) {
             case EAST -> Rotation.CLOCKWISE_90;
             case SOUTH -> Rotation.CLOCKWISE_180;
             case WEST -> Rotation.COUNTERCLOCKWISE_90;
             default -> Rotation.NONE;
         };
-        return d.state(symbol).rotate(turn).equals(Design.geometry(state));
+        var target = d.state(symbol).rotate(turn);
+        return target == state || state.is(target.getBlock()) && target.equals(Design.geometry(state));
     }
 
     public static void receive(PlanNetwork.Library response) {
@@ -104,11 +146,24 @@ public final class PlanPreview implements LedgerBlueprints {
     private void accept(PlanNetwork.Library response) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.level == null) return;
-        designs = response.designs();
-        rows = designs.stream().map(Design::guide).toList();
-        if (response.result() == Result.LIST) return;
-        if (response.result() == Result.SAVED || response.result() == Result.REMOVED)
-            last = null;
+        if (response.result() == Result.LIST) {
+            if (response.start() == 0) incoming.clear();
+            if (response.start() != incoming.size()) return;
+            for (var entry : response.rows()) incoming.add(new FrameGuide(entry.id(), entry.name(),
+                    ConstructionOrders.firstAct(), false, false, List.of(), Map.of()));
+            if (response.last()) rows = List.copyOf(incoming);
+            return;
+        }
+        if (response.result() == Result.COPYING) {
+            copying = true;
+            status = text("copying");
+            mc.player.playSound(SoundEvents.TRIPWIRE_CLICK_ON, .7f, 1.2f);
+            return;
+        }
+        if (response.result() == Result.CHANGED && response.selected().equals(requested)) {
+            requested = null;
+            refresh();
+        }
         selecting = false;
         corner = null;
         if (response.result() == Result.BENCH) {
@@ -117,12 +172,16 @@ public final class PlanPreview implements LedgerBlueprints {
             LedgerClient.openBlueprint(null);
             return;
         }
-        boolean ok = response.result() == Result.SAVED || response.result() == Result.REMOVED;
-        status = text(response.result().name().toLowerCase(Locale.ROOT));
+        boolean ok = response.result() == Result.SAVED || response.result() == Result.PARTIAL || response.result() == Result.REMOVED;
+        if (ok || response.result() == Result.RANGE || response.result() == Result.INVALID || response.result() == Result.TOO_LARGE || response.result() == Result.LOCKED) copying = false;
+        if (ok) last = null;
+        status = text(response.result().name().toLowerCase(Locale.ROOT), response.start());
         mc.player.playSound(ok ? SoundEvents.BOOK_PAGE_TURN : SoundEvents.NOTE_BLOCK_BASEDRUM.value(), .75f, ok ? 1.25f : .6f);
-        if (mc.screen instanceof DraftScreen editor && !ok) editor.error(status);
-        else if (mc.screen == null || mc.screen instanceof DraftScreen)
-            LedgerClient.openBlueprint(ok ? response.selected() : null);
+        if (ok && (mc.screen == null || mc.screen instanceof DraftScreen
+                || mc.screen instanceof com.cybersicilian.exile_core.ledger.client.LedgerScreen))
+            LedgerClient.openBlueprint(response.selected());
+        else if (mc.screen instanceof DraftScreen editor && !ok) editor.error(status);
+        else if (mc.screen == null) LedgerClient.openBlueprint(null);
     }
 
     @Override public boolean atBench() {
@@ -132,18 +191,41 @@ public final class PlanPreview implements LedgerBlueprints {
     }
 
     @Override public void draft(ResourceLocation id) {
-        if (atBench()) Minecraft.getInstance().setScreen(new DraftScreen(bench, find(id)));
+        if (atBench() && (id == null || current != null && current.id().equals(id)))
+            Minecraft.getInstance().setScreen(new DraftScreen(bench, id == null ? null : current));
     }
 
     private CompoundTag page(FrameGuide frame) {
-        return PlanBlueprints.blueprint(PlanBlueprints.layout(frame), find(frame.id()));
+        if (personal(frame.id()) && current != null && current.id().equals(frame.id())) return current.page();
+        return PlanBlueprints.blueprint(PlanBlueprints.layout(frame));
     }
 
     @Override public void export(FrameGuide frame, Component name) {
         var tag = page(frame);
         BlueprintInfo.set(tag, BlueprintInfo.cleanLabel(name.getString()), "", List.of());
-        Minecraft.getInstance().keyboardHandler.setClipboard(BlueprintCode.of(tag));
+        String code = BlueprintCode.of(tag);
+        if (code.isEmpty() || code.length() > BlueprintCode.MOST_CHARS) { status = text("invalid"); return; }
+        Minecraft.getInstance().keyboardHandler.setClipboard(code);
         status = text("export");
+    }
+
+    @Override public void paste() {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.level == null) return;
+        String code = mc.keyboardHandler.getClipboard().strip();
+        status = text("bad_code");
+        if (code.length() > BlueprintCode.MOST_CHARS || !code.startsWith(BlueprintCode.PREFIX)) return;
+        try {
+            var decoded = BlueprintCode.read(code, net.minecraft.core.registries.BuiltInRegistries.BLOCK.asLookup());
+            if (decoded == null || decoded.isBook() || decoded.blueprint() == null || !decoded.leftOut().isEmpty()) return;
+            var design = Design.fromPage(decoded.blueprint());
+            if (design == null) return;
+            DesignTransfer.upload(DesignTransfer.Mode.IMPORT, GlobalPos.of(mc.level.dimension(), BlockPos.ZERO),
+                    PlanNetwork.NONE, design, part -> PacketDistributor.sendToServer(part));
+            status = text("importing");
+        } catch (RuntimeException invalid) {
+            status = text("bad_code");
+        }
     }
 
     @Override public boolean preview(LedgerCtx ctx, FrameGuide frame, int top, int bottom) {
@@ -164,6 +246,7 @@ public final class PlanPreview implements LedgerBlueprints {
     }
 
     @Override public void capture() {
+        if (copying) { status = text("busy"); return; }
         corner = null;
         selecting = true;
         status = null;

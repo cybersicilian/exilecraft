@@ -46,6 +46,8 @@ final class MultiblocksPage {
 
     record Family(Component name, Component use, int act, List<FrameGuide> sizes, Map<ResourceLocation, FrameGuide> mirrors) {
         static Family of(List<FrameGuide> variants) {
+            FrameGuide title = variants.getFirst();
+            if (custom(title)) return new Family(Component.literal(title.family()), tr("frames.personal"), title.act(), variants, Map.of());
             Map<ResourceLocation, FrameGuide> mirrors = new LinkedHashMap<>();
             List<FrameGuide> sizes = new ArrayList<>();
             for (FrameGuide row : variants) {
@@ -61,7 +63,6 @@ final class MultiblocksPage {
             }
             sizes.sort(Comparator.comparingInt(f -> f.width() * f.depth() * f.height()));
             FrameGuide first = sizes.getFirst();
-            if (custom(first)) return new Family(Component.literal(first.family()), tr("frames.personal"), first.act(), sizes, mirrors);
             String ns = first.id().getNamespace(), group = first.family();
             String words = Character.toUpperCase(group.charAt(0)) + group.substring(1).replace('_', ' ');
             Component name = Component.translatableWithFallback(ns + ".multiblock." + group,
@@ -98,8 +99,12 @@ final class MultiblocksPage {
 
     private void select(Family family, FrameGuide size, int y) {
         selected = family;
-        diagram = new FrameDiagram(size);
         bookmark = size.id();
+        savedLayer = y;
+        diagram = null;
+        if (custom(size)) size = blueprints.resolve(size.id());
+        if (size == null) return;
+        diagram = new FrameDiagram(size);
         savedLayer = layer = Math.clamp(y, 0, size.height() - 1);
     }
 
@@ -121,7 +126,7 @@ final class MultiblocksPage {
         c.right(Integer.toString(families.size()), x + w(), c.top() + 2, FADED);
         int top = c.top() + 20;
         if (unlocked()) {
-            int half = w() / 2;
+            int half = w() / 3;
             button(c, x, top, half - 2, tr("frames.capture"), "capture_tip", FrameProjection.waiting() ? null : () -> {
                 FrameProjection.clear();
                 blueprints.capture();
@@ -129,6 +134,7 @@ final class MultiblocksPage {
             boolean bench = blueprints.atBench();
             button(c, x + half, top, half - 2, tr(bench ? "frames.new" : "frames.bench"), "draft_tip",
                     bench ? () -> blueprints.draft(null) : null);
+            button(c, x + 2 * half, top, half - 2, tr("frames.paste"), "paste_tip", blueprints::paste);
             top += 17;
         }
         if (blueprints != null && blueprints.status() != null)
@@ -156,7 +162,9 @@ final class MultiblocksPage {
             c.hot().add(x, y - 2, w(), ROW, () -> { if (!on) select(f, f.sizes.getFirst(), 0); }, List.of(f.name, f.use));
         }
         search.scroll().arrows(c.g(), c.font(), x + 5, c.bottom() - 10, fit, c.hot());
-        detail(c);
+        if (diagram == null) select(selected, selected.sizes.getFirst(), savedLayer);
+        if (diagram == null) c.text(tr("opening"), c.rx(), c.top() + 20, FADED);
+        else detail(c);
     }
 
     private void detail(LedgerCtx c) {

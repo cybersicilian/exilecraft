@@ -23,6 +23,8 @@ import net.minecraft.world.level.block.Blocks;
 /** The page and the world share a palette. Spaces are unconstrained, air is a real instruction. */
 final class FrameDiagram {
     record Tile(Component label, ItemStack icon, List<Component> tip) {}
+    private static final int WINDOW = 16;
+    private int colStart, rowStart;
     final FrameGuide frame;
     final Map<Character, Tile> tiles = new HashMap<>();
     private final List<Map<Character, Integer>> counts = new ArrayList<>();
@@ -75,15 +77,27 @@ final class FrameDiagram {
     void draw(LedgerCtx c, int layer, int y, int bottom) {
         var rows = frame.layers().get(layer);
         var legend = counts.get(layer);
-        int maxRows = Math.max(0, (bottom - y - 14 - frame.depth() * 6) / 13);
+        int width = Math.min(frame.width() - colStart, WINDOW);
+        int depth = Math.min(frame.depth() - rowStart, WINDOW);
+        if (frame.width() > WINDOW || frame.depth() > WINDOW) {
+            int x = c.rx();
+            nav(c, x, y, "◀", colStart > 0 ? () -> colStart -= WINDOW : null);
+            nav(c, x + 19, y, "▶", colStart + WINDOW < frame.width() ? () -> colStart += WINDOW : null);
+            nav(c, x + w() - 38, y, "▲", rowStart > 0 ? () -> rowStart -= WINDOW : null);
+            nav(c, x + w() - 19, y, "▼", rowStart + WINDOW < frame.depth() ? () -> rowStart += WINDOW : null);
+            String region = (colStart + 1) + "–" + (colStart + width) + " × " + (rowStart + 1) + "–" + (rowStart + depth);
+            c.text(Component.literal(region), x + (w() - c.font().width(region)) / 2, y + 2, INK);
+            y += 14;
+        }
+        int maxRows = Math.max(0, (bottom - y - 14 - depth * 6) / 13);
         int rowsShown = Math.min(maxRows, (legend.size() + 1) / 2);
         int keyTop = bottom - 13 * rowsShown;
-        int cell = Math.min(29, Math.min(w() / frame.width(), (keyTop - y - 14) / frame.depth()));
-        int x = c.rx() + (w() - cell * frame.width()) / 2;
-        int top = y + (keyTop - y - 14 - cell * frame.depth()) / 2;
-        for (int z = 0; z < rows.size(); z++) {
-            for (int col = 0; col < frame.width(); col++) {
-                char key = rows.get(z).charAt(col);
+        int cell = Math.min(29, Math.max(1, Math.min(w() / width, (keyTop - y - 14) / depth)));
+        int x = c.rx() + (w() - cell * width) / 2;
+        int top = y + (keyTop - y - 14 - cell * depth) / 2;
+        for (int z = 0; z < depth; z++) {
+            for (int col = 0; col < width; col++) {
+                char key = rows.get(rowStart + z).charAt(colStart + col);
                 int left = x + col * cell, at = top + z * cell;
                 Tile tile = tiles.get(key);
                 if (tile == null) {
@@ -91,8 +105,8 @@ final class FrameDiagram {
                     continue;
                 }
                 c.g().fill(left, at, left + cell - 1, at + cell - 1, PAPER_EDGE);
-                if (cell >= 16 && !tile.icon().isEmpty()) {
-                    icon(c.g(), tile.icon(), left + 2, at + 2, cell - 5);
+                if ((cell >= 16 || key > 127) && !tile.icon().isEmpty()) {
+                    icon(c.g(), tile.icon(), left + 1, at + 1, Math.max(1, cell - 3));
                 } else {
                     float scale = Math.min(1f, (cell - 1) / 9f);
                     c.g().pose().pushPose();
@@ -105,7 +119,7 @@ final class FrameDiagram {
             }
         }
         Component front = tr("frames.front");
-        c.text(front, c.rx() + (w() - c.font().width(front)) / 2, top + rows.size() * cell + 2, FADED);
+        c.text(front, c.rx() + (w() - c.font().width(front)) / 2, top + depth * cell + 2, FADED);
         int i = 0, colWidth = w() / 2;
         for (var entry : legend.entrySet()) {
             if (i >= 2 * rowsShown) break;
@@ -119,6 +133,12 @@ final class FrameDiagram {
             c.g().drawString(c.font(), c.font().plainSubstrByWidth(line, colWidth - 25), left + 22, at, INK, false);
             c.hot().add(left, at - 2, colWidth, 12, null, tile.tip());
         }
+    }
+
+    private static void nav(LedgerCtx c, int x, int y, String arrow, Runnable go) {
+        c.g().fill(x, y, x + 17, y + 12, PAPER_SHADE);
+        c.text(Component.literal(arrow), x + 5, y + 2, go == null ? FADED : INK);
+        c.hot().add(x, y, 17, 12, go, List.of(tr("frames.pan")));
     }
 
     private static void icon(GuiGraphics g, ItemStack stack, int x, int y, int size) {

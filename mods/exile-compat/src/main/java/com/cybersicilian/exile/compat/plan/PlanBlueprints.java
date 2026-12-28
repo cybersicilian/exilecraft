@@ -61,11 +61,7 @@ public final class PlanBlueprints {
         });
     }
 
-    static CompoundTag blueprint(BlockPlan plan) {
-        return blueprint(plan, null);
-    }
-
-    public static CompoundTag blueprint(BlockPlan plan, Design design) {
+    public static CompoundTag blueprint(BlockPlan plan) {
         CompoundTag tag = new CompoundTag();
         tag.putIntArray("Size", new int[]{plan.sizeX(), plan.sizeY(), plan.sizeZ()});
         tag.putInt("Facing", WRITTEN_FACING);
@@ -74,8 +70,7 @@ public final class PlanBlueprints {
         for (BlockPlan.Cell c : plan.cells()) {
             CompoundTag block = new CompoundTag();
             block.putIntArray("Pos", new int[]{c.x(), c.y(), c.z()});
-            block.put("State", design == null ? states.computeIfAbsent(c.block(), PlanBlueprints::stateOf).copy()
-                    : NbtUtils.writeBlockState(design.state(c.key())));
+            block.put("State", states.computeIfAbsent(c.block(), PlanBlueprints::stateOf).copy());
             blocks.add(block);
         }
         tag.put("Blocks", blocks);
