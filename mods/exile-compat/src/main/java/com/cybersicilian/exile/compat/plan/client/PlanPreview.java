@@ -1,5 +1,6 @@
 package com.cybersicilian.exile.compat.plan.client;
 
+import com.cybersicilian.exile.compat.plan.BlueprintSharing;
 import com.cybersicilian.exile.compat.plan.Design;
 import com.cybersicilian.exile.compat.plan.DesignTransfer;
 import com.cybersicilian.exile_core.multiblock.ConstructionOrders;
@@ -19,6 +20,7 @@ import com.projectreddog.minetorio.blueprint.BlueprintInfo;
 import com.projectreddog.minetorio.client.BlueprintPreview;
 import java.util.List;
 import java.util.Locale;
+import java.util.UUID;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.client.renderer.LevelRenderer;
@@ -42,6 +44,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 /** One adapter for the journal, workbench and corner selection. Never assembles an inventory item. */
 public final class PlanPreview implements LedgerBlueprints {
     private static final PlanPreview INSTANCE = new PlanPreview();
+    private final List<Offer> offers = new ArrayList<>();
     private final List<FrameGuide> incoming = new ArrayList<>();
     private final DesignTransfer.Inbox download = new DesignTransfer.Inbox();
     private ResourceLocation requested;
@@ -64,6 +67,7 @@ public final class PlanPreview implements LedgerBlueprints {
     static Component text(String key, Object... args) { return Component.translatable("exile_compat.draft." + key, args); }
 
     @Override public void reset() {
+        offers.clear();
         incoming.clear();
         download.clear();
         requested = null;
@@ -88,6 +92,7 @@ public final class PlanPreview implements LedgerBlueprints {
         rows = null;
         requested = null;
         incoming.clear();
+        offers.clear();
         send(Action.LIST, BlockPos.ZERO);
     }
 
@@ -207,6 +212,44 @@ public final class PlanPreview implements LedgerBlueprints {
         if (code.isEmpty() || code.length() > BlueprintCode.MOST_CHARS) { status = text("invalid"); return; }
         Minecraft.getInstance().keyboardHandler.setClipboard(code);
         status = text("export");
+    }
+
+    @Override public boolean canShare() {
+        var connection = Minecraft.getInstance().getConnection();
+        return connection != null && connection.hasChannel(BlueprintSharing.Request.TYPE)
+                && connection.hasChannel(BlueprintSharing.Notice.TYPE);
+    }
+
+    @Override public List<Offer> offers() { return offers; }
+
+    @Override public void share(ResourceLocation design, UUID recipient) {
+        if (canShare()) PacketDistributor.sendToServer(new BlueprintSharing.Request(BlueprintSharing.Action.OFFER, recipient, design));
+    }
+
+    @Override public void answer(UUID token, boolean accept) {
+        if (!canShare() || !offers.removeIf(o -> o.token().equals(token))) return;
+        var action = accept ? BlueprintSharing.Action.ACCEPT : BlueprintSharing.Action.DECLINE;
+        PacketDistributor.sendToServer(new BlueprintSharing.Request(action, token, PlanNetwork.NONE));
+    }
+
+    public static void receive(BlueprintSharing.Notice n) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null || mc.level == null) return;
+        var result = n.result();
+        if (result == BlueprintSharing.Result.RECEIVED || result == BlueprintSharing.Result.PENDING) {
+            if (mc.getPlayerSocialManager().shouldHideMessageFrom(n.sender())
+                    || INSTANCE.offers.stream().anyMatch(o -> o.token().equals(n.token()))) return;
+            INSTANCE.offers.add(new Offer(n.token(), n.sender(), n.player(), n.design(), n.name()));
+            if (result == BlueprintSharing.Result.RECEIVED) mc.player.playSound(SoundEvents.BOOK_PAGE_TURN, .65f, 1.35f);
+            return;
+        }
+        INSTANCE.status = Component.translatable("exile_core.ledger.frames.share." + result.name().toLowerCase(Locale.ROOT),
+                n.player(), n.name());
+        boolean open = result == BlueprintSharing.Result.SAVED || result == BlueprintSharing.Result.OPEN;
+        if (open || result == BlueprintSharing.Result.GONE || result == BlueprintSharing.Result.DECLINED)
+            INSTANCE.offers.removeIf(o -> o.token().equals(n.token()));
+        if (open && mc.screen instanceof com.cybersicilian.exile_core.ledger.client.LedgerScreen journal && journal.viewingBlueprints())
+            LedgerClient.openBlueprint(n.design());
     }
 
     @Override public void paste() {

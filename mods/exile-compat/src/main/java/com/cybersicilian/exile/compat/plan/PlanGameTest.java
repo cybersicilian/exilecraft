@@ -1,6 +1,7 @@
 package com.cybersicilian.exile.compat.plan;
 
 import com.cybersicilian.exile.compat.ExileCompat;
+import com.cybersicilian.exile.compat.plan.BlueprintSharing.Result;
 import com.cybersicilian.exile.rules.multiblock.BlockMatcher;
 import com.cybersicilian.exile.rules.multiblock.plan.BlockPlan;
 import com.cybersicilian.exile_core.api.FormedMultiblock;
@@ -103,6 +104,69 @@ public final class PlanGameTest {
         stack.set(net.minecraft.core.component.DataComponents.CUSTOM_DATA, net.minecraft.world.item.component.CustomData.of(data));
         helper.assertTrue(STOREHOUSE.equals(PlanItem.bookmark(stack)), "lost old plan bookmark");
         helper.succeed();
+    }
+
+    @GameTest(template = "empty", templateNamespace = ExileCompat.MOD_ID, batch = BATCH)
+    public static void directSharesRequireConsentAndOwnership(GameTestHelper h) {
+        var sender = com.cybersicilian.exile_core.progress.ProgressGameTest.player(h, "architect");
+        var target = com.cybersicilian.exile_core.progress.ProgressGameTest.player(h, "neighbor");
+        var stranger = com.cybersicilian.exile_core.progress.ProgressGameTest.player(h, "stranger");
+        var source = DesignLibrary.of(sender);
+        var dest = DesignLibrary.of(target);
+        var builder = new Design.Builder(1, 1, 1);
+        builder.add(0, 0, 0, Blocks.STONE.defaultBlockState());
+        var original = builder.finish(Design.fresh(), "Keep");
+        var id = original.id();
+        source.put(original);
+        h.assertTrue(BlueprintSharing.offer(sender, sender, id, 6, 6).result() == Result.UNAVAILABLE, "self");
+        h.assertTrue(BlueprintSharing.offer(stranger, target, id, 6, 6).result() == Result.UNAVAILABLE, "not owner");
+        h.assertTrue(BlueprintSharing.offer(sender, target, id, 5, 6).result() == Result.LOCKED, "sender Act");
+        h.assertTrue(BlueprintSharing.offer(sender, target, id, 6, 5).result() == Result.LOCKED, "recipient Act");
+        var future = ResourceLocation.parse("exile_core:factory_hall");
+        h.assertTrue(BlueprintSharing.offer(sender, target, future, 10, 6).result() == Result.LOCKED, "future layout");
+        var offer = BlueprintSharing.offer(sender, target, id, 6, 6);
+        var token = offer.token();
+        h.assertTrue(offer.result() == Result.RECEIVED && dest.titles().isEmpty(), "saved without consent");
+        h.assertTrue(BlueprintSharing.offer(sender, target, id, 6, 6).result() == Result.ALREADY, "duplicate");
+        var registries = h.getLevel().registryAccess();
+        var reload = DesignLibrary.read(dest.save(new CompoundTag(), registries), registries);
+        h.assertTrue(reload.inbox().size() == 1 && reload.find(token).equals(dest.find(token)), "lost pending share");
+        var buf = new FriendlyByteBuf(Unpooled.buffer());
+        try {
+            var request = new BlueprintSharing.Request(BlueprintSharing.Action.OFFER, target.getUUID(), id);
+            BlueprintSharing.Request.CODEC.encode(buf, request);
+            BlueprintSharing.Notice.CODEC.encode(buf, offer);
+            h.assertTrue(BlueprintSharing.Request.CODEC.decode(buf).equals(request)
+                    && BlueprintSharing.Notice.CODEC.decode(buf).equals(offer) && !buf.isReadable(), "share wire format");
+        } finally {
+            buf.release();
+        }
+        h.assertTrue(BlueprintSharing.answer(stranger, token, true, 6).result() == Result.GONE, "wrong inbox");
+        h.assertTrue(BlueprintSharing.answer(target, token, true, 5).result() == Result.LOCKED, "lost Act");
+        h.assertTrue(BlueprintSharing.answer(target, token, false, 6).result() == Result.DECLINED
+                && dest.inbox().isEmpty() && dest.titles().isEmpty(), "decline");
+        var second = BlueprintSharing.offer(sender, target, id, 6, 6);
+        var saved = BlueprintSharing.answer(target, second.token(), true, 6);
+        h.assertTrue(saved.result() == Result.SAVED && !saved.design().equals(id) && !source.contains(saved.design())
+                && java.util.Arrays.equals(source.bytes(id), dest.bytes(saved.design())), "private copy");
+        h.assertTrue(BlueprintSharing.answer(target, second.token(), true, 6).result() == Result.GONE, "replay");
+        var stale = BlueprintSharing.offer(sender, target, id, 6, 6);
+        source.remove(id);
+        h.assertTrue(BlueprintSharing.answer(target, stale.token(), true, 6).result() == Result.GONE
+                && dest.get(saved.design()).name().equals("Keep"), "deleted original");
+        var layout = BlueprintSharing.offer(sender, target, STOREHOUSE, 6, 6);
+        var opened = BlueprintSharing.answer(target, layout.token(), true, 6);
+        h.assertTrue(opened.result() == Result.OPEN && opened.design().equals(STOREHOUSE)
+                && dest.titles().size() == 1 && dest.inbox().isEmpty(), "guide duplicated or lost");
+        for (int i = 0; i < 9; i++) {
+            var revision = Design.fresh();
+            source.put(DesignData.decode(revision, dest.bytes(saved.design())));
+            var result = BlueprintSharing.offer(sender, target, revision, 6, 6);
+            h.assertTrue(result.result() == (i == 8 ? Result.FULL : Result.RECEIVED), "sender queue");
+        }
+        h.assertTrue(BlueprintSharing.offer(stranger, target, STOREHOUSE, 6, 6).result() == Result.RECEIVED,
+                "another sender blocked by queue");
+        h.succeed();
     }
 
     @GameTest(template = "empty", templateNamespace = ExileCompat.MOD_ID, batch = "exile_private_designs")

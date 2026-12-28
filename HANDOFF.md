@@ -97,18 +97,13 @@ Additional [weapon and mob, boss health and Dynamic Trees status](docs/handoff/c
 
 **2026-12-27 · Nightly .6:** [Release record](docs/handoff/current-state-2026-12-27-overflow.md#nightly-6-release-record).
 
-
 **2026-12-27 · Title footer** · [Core](mods/exile-core/src/main/java/com/cybersicilian/exile_core/mixin/ui/TitleBrandingMixin.java) now lays out the installed label and live branding together. Ship the title layout and Core together. Two isolated JUnit tests and four pack tests passed. Check the four rows at regular and compact scale in [#3726](https://github.com/cybersicilian/exilecraft/issues/3726).
 
 **2026-12-27 · Loading screens** · [Aether trivia](pack/config/aether-startup.toml) is disabled in source for [#3726](https://github.com/cybersicilian/exilecraft/issues/3726). The mod supplied the PayPal tip. Pack tests pin the setting. Exilecraft lore and title splashes are unchanged.
 
-
-
 **2026-12-27 · [Launcher](launcher/README.md#play)** · Build 105 protects active, migration, rollback and pinned instances. Restore recovered all 445 test JARs. Updates follow the pack.
 
-
-
-**2026-12-27 · [Journal multiblocks](docs/multiblocks.md#plans-one-viewer-for-every-multiblock)** · Post-.6 Act 6 Blueprint uses UUID libraries and building-scale M1 codes. Run PlanGameTest (#3716).
+**2026-12-27 · [Journal multiblocks](docs/multiblocks.md#plans-one-viewer-for-every-multiblock)** · Act 6 Blueprint has UUID libraries, M1 codes and direct offers. Unbuilt (#3716).
 
 **2026-12-27 · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Ian chose Experimental Auto on eligible packs at up to 8192 MiB. Offline .6 Mac title in 241 s at 7.56 GiB peak sampled RSS with 4 GiB heap, 12 full GCs. Standard 149 s at 18.86 GiB. No 8 GB hardware claim. Title labels checked in files only.
 
@@ -177,7 +172,7 @@ Further current-state details: [current state archive](docs/handoff/current-stat
 
 - Human, M, [#3709](https://github.com/cybersicilian/exilecraft/issues/3709) — Measure multiplayer headroom on a physical 8 GB Windows PC.
 
-- Human, M, [#3716](https://github.com/cybersicilian/exilecraft/issues/3716) — Check machine credit, blueprint migration, M1 sharing and drones.
+- Human, M, [#3716](https://github.com/cybersicilian/exilecraft/issues/3716) — Check machine credit, blueprint migration, M1, two-player offers, rejoin and drones.
 
 - Human, S, [#3715](https://github.com/cybersicilian/exilecraft/issues/3715) — On Nightly .6 verify owner, OP, denied guest and live key changes.
 
@@ -374,7 +369,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-27 18:08 MST** · codex-mcp-client · `h-8a1ba3` — Disabled Aether loading trivia in the pack after the PayPal tip. **Next:** Ship with #3726. **Issues:** opened #3728.
 - **2026-12-27 18:04 MST** · codex-mcp-client · `h-9b76b5` — Moved the title version up five GUI pixels and aligned it with the Minecraft footer. **Next:** Check the bottom-left version stack during the #3726 client run.
-- **2026-12-27 18:04 MST** · codex-mcp-client · `h-ea4c49` — Expanded the title pool to 256, including Terraria and classic Minecraft references. **Next:** Ready for the regular pack build.
 <!-- /composite:deltas -->
 
 Earlier 27 December entries are in [the dated archive](docs/handoff/deltas-2026-12-27.md). Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.

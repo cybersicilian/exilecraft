@@ -384,7 +384,10 @@ public final class LedgerScreen extends Screen {
     static Component label(Chapter ch) { return tr("chapter." + ch.id()); }
 
     static Component label(Spread s) {
-        if (s == Spread.MULTIBLOCKS && MultiblocksPage.unlocked()) return tr("tab.blueprint");
+        if (s == Spread.MULTIBLOCKS && MultiblocksPage.unlocked()) {
+            var title = tr("tab.blueprint");
+            return LedgerClient.blueprints.offers().isEmpty() ? title : title.copy().append(" ◆");
+        }
         LedgerPages.Page added = LedgerPages.in(s);
         return added != null ? added.label() : tr("tab." + s.name().toLowerCase(Locale.ROOT));
     }
@@ -451,6 +454,7 @@ public final class LedgerScreen extends Screen {
         return switch (s) {
             case DRAFT -> view != null && view.character().drafts() > 0;
             case DIARY -> LedgerHud.notesUnread;
+            case MULTIBLOCKS -> MultiblocksPage.unlocked() && !LedgerClient.blueprints.offers().isEmpty();
             case PLACES -> LedgerHud.placesUnread;
             default -> false;
         };
@@ -480,6 +484,8 @@ public final class LedgerScreen extends Screen {
         turnTo(p != null && p.form() ? Spread.FORMS : Spread.SKILLS, skill);
     }
 
+    public boolean viewingBlueprints() { return spread == Spread.MULTIBLOCKS; }
+
     /** The open page's search line; null on a page that is not a list. */
     private ListSearch<?> search() {
         return switch (spread) {
@@ -496,7 +502,7 @@ public final class LedgerScreen extends Screen {
             case PROCESSES -> processesPage.search;
             case RESEARCH -> researchSpread.search;
             case HISTORY -> historySpread.search;
-            case MULTIBLOCKS -> multiblocks.search;
+            case MULTIBLOCKS -> multiblocks.activeSearch();
             case WORKS -> worksPage.search;
             case HOME -> HomePage.SEARCH;
             case ADDED_NATURE, ADDED_WORLD -> LedgerPages.search(spread);

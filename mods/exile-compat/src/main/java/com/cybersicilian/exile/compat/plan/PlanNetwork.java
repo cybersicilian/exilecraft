@@ -67,6 +67,7 @@ public final class PlanNetwork {
     }
 
     static void register(RegisterPayloadHandlersEvent event) {
+        BlueprintSharing.register(event);
         IPayloadHandler<Library> receive = FMLEnvironment.dist == Dist.CLIENT
                 ? (msg, ctx) -> ctx.enqueueWork(() -> com.cybersicilian.exile.compat.plan.client.PlanPreview.receive(msg))
                 : (msg, ctx) -> {};
@@ -111,6 +112,7 @@ public final class PlanNetwork {
         if (!eligible(p, act)) return reply(req.action == Action.LIST ? Result.LIST : Result.LOCKED, site, NONE);
         var lib = DesignLibrary.of(p);
         if (req.action == Action.LIST) {
+            BlueprintSharing.sync(p, lib);
             List<Title> titles = lib.titles();
             int start = 0;
             while (titles.size() - start > Library.BATCH) {
@@ -178,12 +180,16 @@ public final class PlanNetwork {
 
     private static Library save(ServerPlayer p, GlobalPos site, ResourceLocation old, Design design) {
         if (design == null) return reply(Result.INVALID, site, NONE);
+        store(p, old, design);
+        return reply(Result.SAVED, site, design.id());
+    }
+
+    static void store(ServerPlayer p, ResourceLocation old, Design design) {
         var lib = DesignLibrary.of(p);
         lib.put(design);
         lib.remove(old);
         var goal = p.server.getAdvancements().get(ResourceLocation.parse("exile_core:engineering/blueprint"));
         if (goal != null && goal.value().criteria().containsKey("c0")) p.getAdvancements().award(goal, "c0");
-        return reply(Result.SAVED, site, design.id());
     }
 
     public static boolean fits(BlockPos a, BlockPos b) {
