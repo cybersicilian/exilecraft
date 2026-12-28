@@ -5,12 +5,14 @@ import static org.objectweb.asm.Opcodes.*;
 import org.objectweb.asm.tree.*;
 
 public class CheckModScans {
+    static final String SLOT = "io.wispforest.accessories.impl.ExpandedSimpleContainer";
+    static final String ORDER = "io.wispforest.accessories_compat.utils.ImmutableDelegatingMap";
     static final String FM = "de.keksuccino.fancymenu.customization.element.elements.button.custombutton.LayerScopedTemplateCache";
     static final String FL = "za.co.infernos.fairylights.server.fastener.CollectFastenersEvent";
     static final String SS = "sereneseasons.config.SeasonsConfig";
     public static void main(String[] args) throws Exception {
         var transformer = OfflineMixin.start("scans.json");
-        for (var name : List.of(FL, SS, FM)) {
+        for (var name : List.of(SLOT, ORDER, FL, SS, FM)) {
             try (var in = ClassLoader.getSystemResourceAsStream(name.replace('.', '/') + ".class")) {
                 var raw = in.readAllBytes();
                 var bytes = transformer.transformClassBytes(name, name, raw);
@@ -20,20 +22,24 @@ public class CheckModScans {
                 for (var method : node.methods) for (var inst : method.instructions)
                     if (inst instanceof MethodInsnNode call && call.name.contains("exile$")) calls++;
                 System.out.println(name + " calls " + calls);
-                assert calls == (name.equals(FL) ? 2 : 1);
+                assert calls == (name.equals(FL) ? 2 : name.equals(ORDER) ? 3 : 1);
                 write("original", name, raw);
                 write("patched", name, bytes);
             }
         }
     }
     private static void write(String mode, String name, byte[] bytes) throws Exception {
-        if (name.equals(SS)) {
+        if (name.equals(SLOT) || name.equals(SS)) {
             // Keep the installed query, isolate it from the config framework.
+            // For Accessories the fixture supplies the slot count and a recording logger.
             var node = new ClassNode();
             new ClassReader(bytes).accept(node, 0);
-            node.superName = "java/lang/Object";
-            node.methods.removeIf(m -> !m.name.equals("isDimensionWhitelisted") && !m.name.contains("exile$"));
-            node.fields.removeIf(f -> !f.name.equals("whitelistedDimensions") && !f.name.contains("exile$"));
+            boolean slot = name.equals(SLOT);
+            node.superName = slot ? "SlotFixture" : "java/lang/Object";
+            node.interfaces.clear();
+            String query = slot ? "validIndex" : "isDimensionWhitelisted";
+            node.methods.removeIf(m -> !m.name.equals(query) && !m.name.contains("exile$"));
+            node.fields.removeIf(f -> slot || !f.name.equals("whitelistedDimensions") && !f.name.contains("exile$"));
             var ctor = node.visitMethod(ACC_PUBLIC, "<init>", "()V", null, null);
             ctor.visitVarInsn(ALOAD, 0);
             ctor.visitMethodInsn(INVOKESPECIAL, node.superName, "<init>", "()V", false);

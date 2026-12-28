@@ -54,6 +54,8 @@ enum Optimization {
     LOCATIONS("locations", "Resource lists", "Store FancyMenu paths in a smaller lookup table.", Rule.COLD),
     TOOLTIPS("tooltips", "Item tooltips", "Reduce temporary data when inspecting items.", Rule.COLD),
     SKY("sky", "Sky rendering", "Reduce allocations while rendering the sky.", Rule.COLD),
+    SLOT_NAMES("slotNames", "Accessory checks", "Only format accessory slot names for failed checks.", Rule.SHARED),
+    SLOT_ORDER("slotOrder", "Accessory sorting", "Use one buffer for sorted equipment scans.", Rule.SHARED),
     INSTRUMENTS("instrumentScan", "Instrument checks", "Look for the whole instrument set in one pass through worn and carried items.", Rule.SHARED),
     SCOPE_PROBE("scopeProbe", "Menu buttons", "Reuse lookups for buttons and sliders on the same menu layer.", Rule.SHARED),
     FASTENERS("fastenerScan", "Fairy Lights", "Skip unrelated block entities when collecting light connections.", Rule.SHARED),

@@ -21,6 +21,11 @@ public final class CheckOptimizationOptions {
             new Option("tagSets", "neoforge", "TagSnapshotMixin", "21.1.267", false),
             new Option("stateIds", "neoforge", "StateIdMixin", "21.1.267", false),
             new Option("stateIds", "neoforge", "StateRegistryMixin", "21.1.267", false),
+            new Option("slotNames", "accessories", "SlotNameMixin", "1.1.0-beta.54+1.21.1", false),
+            new Option("slotOrder", "accessories_compat_layer", "SlotOrderMixin", "0.1.13", false),
+            new Option("fastenerScan", "fairylights", "FastenerScanMixin", "8.0.16", false),
+            new Option("scopeProbe", "fancymenu", "ScopeProbeMixin", "3.11.0", false),
+            new Option("dimensionName", "sereneseasons", "DimensionNameMixin", "10.1.0.9", false),
             new Option("airScan", "ambientsounds", "AirPocketScannerMixin", "6.3.11", false),
             new Option("culling", "entityculling", "CullingRulesMixin", "1.12.2", false),
             new Option("skyKeys", "celestech", "SkySpriteKeysMixin", "0.601.2", false),
@@ -95,6 +100,7 @@ public final class CheckOptimizationOptions {
             if (eager && (item.key().equals("meshes") || item.key().equals("locations"))) enabled = false;
             if (strings && item.key().equals("streamGeometry")) enabled = false;
             if (Boolean.getBoolean("exilecraft.originalFrameLoops") && switch (item.key()) {
+                case "slotNames", "slotOrder", "fastenerScan", "scopeProbe", "dimensionName" -> true;
                 case "airScan", "culling", "skyKeys" -> true;
                 default -> false;
             }) enabled = false;

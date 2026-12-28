@@ -1,5 +1,8 @@
 import java.lang.management.ManagementFactory;
 import java.nio.file.*;
+import io.wispforest.accessories.AccessoriesLoaderInternals;
+import io.wispforest.accessories_compat.utils.ImmutableDelegatingMap;
+import io.wispforest.accessories_compat.utils.MapComparator;
 import java.util.*;
 import java.util.function.*;
 import net.minecraft.resources.*;
@@ -16,6 +19,8 @@ public class ReplayModScans {
 
     public static void main(String[] args) throws Exception {
         System.out.println(args[0]);
+        slots();
+        ordering();
         scopes();
         lights();
         seasons();
@@ -31,6 +36,65 @@ public class ReplayModScans {
         long elapsed = BEAN.getCurrentThreadCpuTime() - start;
         long bytes = BEAN.getCurrentThreadAllocatedBytes() - before;
         System.out.printf("%s %,d calls %.1f B/call %.1f CPU ns/call%n", label, n, (double)bytes/n, (double)elapsed/n);
+    }
+
+    private static volatile int sink;
+
+    private static void slots() throws Exception {
+        var type = Class.forName(CheckModScans.SLOT);
+        var slot = (SlotFixture) type.getConstructor().newInstance();
+        var check = java.lang.invoke.MethodHandles.lookup().findVirtual(type, "validIndex",
+                java.lang.invoke.MethodType.methodType(boolean.class, int.class)).bindTo(slot);
+        for (boolean dev : List.of(false, true)) for (String name : new String[]{null, "hat"}) {
+            AccessoriesLoaderInternals.dev = dev;
+            slot.name = name;
+            for (int n : List.of(0, 1, 8, 32)) for (int i : new int[]{-1, 0, n-1, n, Integer.MAX_VALUE}) {
+                slot.size = n;
+                SlotFixture.message = null;
+                boolean valid;
+                try { valid = (boolean) check.invokeExact(i); }
+                catch (Throwable error) { throw new AssertionError(error); }
+                assert valid == (i >= 0 && i < n);
+                assert (SlotFixture.message != null) == (!valid && dev);
+                if (!valid && dev && name != null) assert SlotFixture.message.contains(name);
+                result.append(valid).append(SlotFixture.message);
+            }
+        }
+        AccessoriesLoaderInternals.dev = false;
+        measure("valid named slot", 1_000_000, () -> {
+            try { sink = (boolean) check.invokeExact(sink & 7) ? 1 : 0; }
+            catch (Throwable error) { throw new AssertionError(error); }
+        });
+    }
+
+    private static void ordering() {
+        var slots = new LinkedHashMap<String, Integer>();
+        var comparator = new MapComparator<String,Integer>(Comparator.reverseOrder(), Integer::compare,
+                Comparator.comparingInt(e -> e.getValue() % 3));
+        var view = new ImmutableDelegatingMap<>("test", String.class, Integer.class, slots,
+                UnaryOperator.identity(), UnaryOperator.identity(), Function.identity(), Function.identity(), comparator);
+        for (int n : List.of(0, 1, 7, 16, 31, 64, 128, 20)) {
+            slots.clear();
+            for (int i = n; i > 0; i--) slots.put("k" + i, i);
+            var values = view.values().iterator();
+            if (n > 0) slots.put("added", 0);
+            var ordered = slots.entrySet().stream().sorted(comparator.entryComparator()).toList();
+            assert new ArrayList<>(view.entrySet()).equals(ordered);
+            assert new ArrayList<>(view.keySet()).equals(slots.keySet().stream().sorted(comparator.keyComparator()).toList());
+            for (var entry : ordered) {
+                assert values.hasNext() && values.hasNext();
+                assert entry.getValue().equals(values.next());
+            }
+            assert !values.hasNext();
+            try { values.next(); throw new AssertionError(); }
+            catch (NoSuchElementException expected) { }
+            result.append(view.keySet()).append(view.values()).append(view.entrySet());
+        }
+        measure("21 sorted slots", 100_000, () -> {
+            int sum = 0;
+            for (var value : view.values()) sum = sum * 31 + value;
+            sink = sum;
+        });
     }
 
     private static void scopes() throws Exception {

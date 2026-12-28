@@ -8,6 +8,23 @@ def stub(name, body, parent=''):
     (out / (cls + '.java')).write_text(f'package {package}; public class {cls} {parent} {{ {body} }}\n')
 
 
+stub('io.wispforest.accessories.AccessoriesLoaderInternals', """
+    public static boolean dev;
+    public static boolean isDevelopmentEnv() {return dev;}
+""")
+(out / 'SlotFixture.java').write_text("""
+public class SlotFixture {
+    public String name;
+    public int size;
+    public int getContainerSize() {return size;}
+    public static String message;
+    public static final org.slf4j.Logger LOGGER = (org.slf4j.Logger) java.lang.reflect.Proxy.newProxyInstance(
+            SlotFixture.class.getClassLoader(), new Class<?>[]{org.slf4j.Logger.class}, (proxy, method, args) -> {
+                message = ((Throwable) args[1]).getMessage();
+                return null;
+            });
+}
+""")
 stub("glitchcore.config.Config", "")
 stub('net.minecraft.world.level.block.entity.BlockEntity', '')
 stub('net.minecraft.world.level.chunk.LevelChunk', """

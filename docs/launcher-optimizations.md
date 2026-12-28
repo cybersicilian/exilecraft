@@ -80,6 +80,8 @@ Read `.exilecraft-optimizations.json` beside `.minecraft`. Schema 1 includes `ma
 | Cold | Resource lists | `locations` |
 | Cold | Item tooltips | `tooltips` |
 | Cold | Sky rendering | `sky` |
+| Shared | [Accessory checks](mod-costs.md) | `slotNames` |
+| Shared | [Accessory sorting](mod-costs.md) | `slotOrder` |
 | Shared | [Instrument checks](mod-costs.md) | `instrumentScan` |
 | Shared | [Menu buttons](mod-costs.md) | `scopeProbe` |
 | Shared | [Fairy Lights](mod-costs.md) | `fastenerScan` |

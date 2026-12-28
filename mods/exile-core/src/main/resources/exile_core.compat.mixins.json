@@ -229,6 +229,8 @@
     "species.CompactModelPrefixMixin",
     "celestech.CompactMeshMixin",
     "celestech.CompactVertexMixin",
+    "accessories.SlotNameMixin",
+    "accessories_compat_layer.SlotOrderMixin",
     "fairylights.FastenerScanMixin",
     "sereneseasons.DimensionNameMixin",
     "fancymenu.ScopeProbeMixin",

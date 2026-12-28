@@ -34,13 +34,15 @@ A count of zero means the recording did not attribute a sample to the file in th
 ## Client patches
 
 Use [Optimizations](launcher-optimizations.md) to turn one control off and relaunch for comparison.
-Auto applies four switches in both profiles when dependencies are present.
+Auto applies six switches in both profiles when dependencies are present.
 The Generated file names option is experimental and off by default because a full listing costs more. The hook versions are
 pinned. No gameplay registry, network packet, resource pack, save or heap limit changes.
 
 | Control | Mechanism | In-game check |
 |---|---|---|
 | Generated file names | Keep one folder prefix per run of generated paths, plus byte ranges for ASCII basenames. Rebuild immutable IDs only when enumerated. Requires Generated resource folders. | Visit generated furniture, replace a model and reload twice. Check listing peaks and time. |
+| Accessory checks | Accessories 1.1.0-beta.54+1.21.1 skips the diagnostic name on a successful bounds check. Invalid indices still reach its original logger. | Equip gear, change slot counts, check active and cosmetic slots, then reconnect. |
+| Accessory sorting | Accessories Compatibility Layer 0.1.13 reads a sorted stream into an array at first traversal. Keep its comparator, tie order and handler conversion. No inventory is cached. | Swap Create goggles, stack air tanks and check the overlay and depletion order. |
 | Instrument checks | Scan carried and active worn stacks together once per tick, including nested fused parts. Keep server queries unchanged. | Change a watch, compass and fused GPS, check F3 and the compass bar, then reconnect. |
 | Fairy Lights | Fairy Lighting 8.0.16 returns no fastener for unrelated block entities. Skip their calls during chunk collection. Preserve event subclasses and the capability path for fasteners. | Cross a chunk boundary with connected fences and moving lights. Break and reconnect them. |
 | Menu buttons | FancyMenu 3.11.0 reuses its most recent weak lookup probe under its own lock. Ownership, registered keys, invalidation and freshness stay with FancyMenu. Requires Animated menus. | Switch layers, click buttons, drag a slider and reload. |
@@ -58,9 +60,23 @@ synthetic item masks. Original, patched, patched and original ran in separate pr
 
 | Operation | Before, allocated bytes per call | After, allocated bytes per call |
 |---|---:|---:|
+| Named valid slot, one million checks | 32 | 0 |
+| Sorted values, 21 slots, 100,000 scans | 784.4–818.6 | 448.0–461.2 |
 | Same menu layer, one million hits | 32 | 0 |
 | Fairy Lights, 512 block entities, 20,000 passes | 8,312 | 120 |
 | Dimension in a two-entry list, 200,000 checks | 67–95 | 9–28 |
+
+Two repeat series of slot tests use the installed validity method with a test size and logger plus the installed bridge
+with a mutable map. They compare valid and invalid indices, absent names, diagnostics, reverse order,
+tied comparisons, changes before first use and repeated iterator exhaustion. The JVM can still allocate
+during sorting. These numbers cover the query in the replay and exclude game rendering.
+
+During the isolated .7 Compact integrated run at six render chunks and five simulation chunks,
+the 4 GiB heap ran out while the recipe book copied unchanged Moonlight alternatives. This stack
+identifies the failing allocation. It does not establish what retained the rest of the heap.
+A separate experiment copied the unchanged list by index. On 4,096 alternatives that reduced
+allocation from 32,848 to 16,448 bytes but raised thread CPU from 1.91–2.32 to 9.89–11.45 μs.
+We excluded that change. Test world entry separately from the equipment patches.
 
 The season timings varied across runs. No frame rate claim follows from these allocations.
 All 16,384 inventory and nested accessory combinations matched. For 41 empty carried slots

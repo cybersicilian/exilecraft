@@ -181,6 +181,10 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.startsWith(JEI + "farmersdelight.")) return loaded("jei") && loaded("farmersdelight");
         if (mixinClassName.startsWith(JEI)) return loaded("jei");
         if (mixinClassName.startsWith(CHISELS_AND_BITS)) return loaded("chiselsandbits");
+        if (mixinClassName.equals(ACCESSORIES + "SlotNameMixin"))
+            return frameOption("slotNames") && loaded("accessories", "1.1.0-beta.54+1.21.1");
+        if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.accessories_compat_layer.SlotOrderMixin"))
+            return frameOption("slotOrder") && loaded("accessories_compat_layer", "0.1.13");
         if (mixinClassName.startsWith(ACCESSORIES)) return loaded("accessories");
         if (mixinClassName.equals(DRACONIC + "client.CrystalPonderMixin")) return loaded("draconicevolution") && loaded("ponder");
         if (mixinClassName.startsWith(DRACONIC)) return loaded("draconicevolution");

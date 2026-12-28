@@ -10,7 +10,7 @@ deps="${GRADLE_USER_HOME:-$HOME/.gradle}/caches/modules-2/files-2.1"
 cp="$(paste -sd: "$dev/gameTestServerLegacyClasspath.txt")"
 for jar in "$dev"/artifacts/*-merged.jar "$dev"/artifacts/neoforge-21.1.267.jar \
     "$deps"/io.github.llamalad7/mixinextras-neoforge/0.5.5/*/*.jar \
-    "$game"/mods/{fairylights-8.0.16-neoforge-1.21.1,SereneSeasons-neoforge-1.21.1-10.1.0.9,fancymenu_neoforge_3.11.0_MC_1.21.1}.jar; do
+    "$game"/mods/{fairylights-8.0.16-neoforge-1.21.1,SereneSeasons-neoforge-1.21.1-10.1.0.9,fancymenu_neoforge_3.11.0_MC_1.21.1,accessories-neoforge-1.1.0-beta.54+1.21.1,accessories_compat_layer-neoforge-0.1.13+1.21.1}.jar; do
     [[ -f "$jar" ]] || { echo "Missing dependency $jar" >&2; exit 1; }
     cp="$jar:$cp"
 done
@@ -24,7 +24,8 @@ import json,sys
 from pathlib import Path
 out = Path(sys.argv[1])
 config = json.loads(Path('mods/exile-core/src/main/resources/exile_core.compat.mixins.json').read_text())
-names = ['fairylights.FastenerScanMixin',
+names = ['accessories.SlotNameMixin', 'accessories_compat_layer.SlotOrderMixin',
+         'fairylights.FastenerScanMixin',
          'sereneseasons.DimensionNameMixin','fancymenu.ScopeProbeMixin']
 for name in names:
     assert config['client'].count(name)==1 and name not in config['mixins']
@@ -35,9 +36,13 @@ data = dict(required=True,minVersion=config['minVersion'],package=config['packag
 PY
 cp="$cp:$root/mods/exile-core/build/classes/java/main"
 javac -J-Xmx512m -J-XX:ActiveProcessorCount=2 -proc:none -sourcepath '' --release 21 -cp "$cp" -d "$out" \
+    "$core"/client/perf/SortedIterator.java "$core"/mixin/compat/{accessories/SlotName,accessories_compat_layer/SlotOrder}Mixin.java \
     "$core"/survey/Survey.java "$core"/mixin/compat/CompatMixinPlugin.java \
     "$core"/mixin/compat/{sereneseasons/DimensionName,fairylights/FastenerScan,fancymenu/ScopeProbe}Mixin.java \
     "$root"/tools/perf/frames/OfflineMixin.java tools/perf/CheckModScans.java
+javac -J-Xmx256m -J-XX:ActiveProcessorCount=2 -proc:none --release 21 -sourcepath '' -cp "$out:$cp" -d "$out/options" \
+    "$root"/tools/perf/options/{LoadingModList,ModFileInfo}.java tools/perf/options/CheckOptimizationOptions.java
+java -Xmx256m -XX:ActiveProcessorCount=2 -ea -cp "$out/options:$out:$cp" CheckOptimizationOptions
 mkdir "$out/fixtures"
 python3 tools/perf/scan_fixtures.py "$out/fixtures" "$core/survey/Survey.java"
 javac -J-Xmx384m -J-XX:ActiveProcessorCount=2 -proc:none --release 21 -cp "$cp:$out" -d "$out/fixtures" \
