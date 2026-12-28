@@ -21,11 +21,12 @@ import java.util.List;
  * @param trait     its artifact trait: its main material's role worded for its form, else its form's verb
  * @param stats     what it does, by its form's kind
  * @param history   its history, one sentence per event, oldest first
+ * @param power     active ability and the remembered deed
  * @param art       the parts its sprite is assembled from
  */
 public record Artifact(String id, ArtifactForm form, int act, int level, Scaling.Rarity rarity,
                        List<PartMaterial> materials, String name, String epithet, String title, Trait trait,
-                       Stats stats, List<String> history, ArtRecipe art) {
+                       Stats stats, List<String> history, ArtRecipe art, HeirloomPower.Roll power) {
     public Artifact {
         materials = List.copyOf(materials);
         history = List.copyOf(history);

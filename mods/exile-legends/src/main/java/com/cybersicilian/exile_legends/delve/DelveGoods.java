@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_legends.delve;
 
 import com.cybersicilian.exile.rules.artifact.ArtifactCard;
+import com.cybersicilian.exile_core.artefact.HeirloomData;
 import com.cybersicilian.exile.rules.artifact.ArtifactProfile;
 import com.cybersicilian.exile.rules.realm.calc.Heirlooms;
 import com.cybersicilian.exile.rules.realm.model.Artifact;
@@ -53,11 +54,11 @@ import net.minecraft.world.phys.Vec3;
  */
 public final class DelveGoods {
     /** Custom-data key on an heirloom stack: its realm artifact id. */
-    public static final String HEIRLOOM = "exile_heirloom";
+    public static final String HEIRLOOM = HeirloomData.ID;
     /** Custom-data key on an heirloom stack: its sprite's parts library ids, bottom layer first (#1425). */
     public static final String ART = "exile_artifact_art";
     /** Custom-data key on an heirloom stack: its {@code ArtifactForm} enum name (#3287). */
-    public static final String HEIRLOOM_FORM = "exile_heirloom_form";
+    public static final String HEIRLOOM_FORM = HeirloomData.FORM;
     /** Custom-data key on a regalia heirloom stack: its active verb id ({@code command}, {@code purify}, ...) (#3287). */
     public static final String HEIRLOOM_VERB = "exile_heirloom_verb";
     /** Custom-data key on an heirloom stack: its generated artifact trait id ({@code artifact_...}) (#3287). */
@@ -110,7 +111,7 @@ public final class DelveGoods {
 
     /** The first table that exists of the good's lookup order. */
     private static Optional<LootTable> table(MinecraftServer server, Goods.Good g) {
-        for (ResourceLocation id : candidates(g)) {
+        for (ResourceLocation id : candidates(server, g)) {
             LootTable t = server.reloadableRegistries().getLootTable(ResourceKey.create(Registries.LOOT_TABLE, id));
             if (t != LootTable.EMPTY) return Optional.of(t);
         }
@@ -118,9 +119,15 @@ public final class DelveGoods {
     }
 
     /** The tables a good may come from, most particular first. */
-    static List<ResourceLocation> candidates(Goods.Good g) {
+    private static List<ResourceLocation> candidates(MinecraftServer server, Goods.Good g) {
         List<String> kinds = new ArrayList<>();
-        g.heirloom().ifPresent(h -> kinds.add("heirloom/" + h.form().name().toLowerCase(Locale.ROOT)));
+        // The simulation sends a family. A victory horn must never take the blade family's sword loot.
+        g.heirloom().ifPresent(h -> {
+            var form = RealmData.heirloomProfile(server, h.artifact().v()).map(ArtifactProfile::form)
+                    .orElseGet(() -> Heirlooms.form(physical(server, h).form()));
+            kinds.add("heirloom/" + (form == com.cybersicilian.exile.rules.artifact.ArtifactForm.CHALICE
+                    ? "relic" : form.id()));
+        });
         kinds.add(g.kind().name().toLowerCase(Locale.ROOT));
         if (g.kind() == Goods.Kind.RELICS) kinds.add("gear");
         String people = path(g.people().v());
@@ -184,7 +191,7 @@ public final class DelveGoods {
         if (!adapted.isEmpty()) stack = adapted;
 
         String title = RealmData.heirloomTitle(server, id)
-                .orElseGet(() -> Heirlooms.word(h.material()) + " " + Heirlooms.form(h.form()).noun);
+                .orElseGet(() -> Heirlooms.word(profile.mainMaterialId()) + " " + profile.form().noun);
         stack.set(DataComponents.CUSTOM_NAME, Component.literal(title));
         CustomData.update(DataComponents.CUSTOM_DATA, stack, tag -> {
             tag.putInt(HEIRLOOM, id);
@@ -196,10 +203,7 @@ public final class DelveGoods {
         if (card.isPresent()) {
             carry(stack, card.get());
         } else {
-            Artifact generated = new Artifact(new Ids.ArtifactId(id), h.form(), h.material(),
-                    new Ids.PersonId(0), Optional.empty(), Optional.empty(), Optional.empty(), List.of());
-            carry(stack, ArtifactCard.of(Heirlooms.generate(generated, server.overworld().getSeed(),
-                    "a forgotten smith", "a fallen house", -100)));
+            carry(stack, ArtifactCard.of(fallback(server, h)));
         }
         return stack;
     }
@@ -241,10 +245,18 @@ public final class DelveGoods {
     }
 
     private static ArtifactProfile synthesizeProfile(MinecraftServer server, Goods.Heirloom h) {
+        return ArtifactProfile.of(fallback(server, h));
+    }
+
+    private static com.cybersicilian.exile.rules.artifact.Artifact fallback(MinecraftServer server, Goods.Heirloom h) {
+        return Heirlooms.generate(physical(server, h), server.overworld().getSeed(),
+                "a forgotten smith", "a fallen house", -100);
+    }
+
+    private static Artifact physical(MinecraftServer server, Goods.Heirloom h) {
         Artifact stub = new Artifact(h.artifact().id(), h.form(), h.material(),
                 new Ids.PersonId(0), Optional.empty(), Optional.empty(), Optional.empty(), List.of());
-        return ArtifactProfile.of(Heirlooms.generate(stub, server.overworld().getSeed(),
-                "a forgotten smith", "a fallen house", -100));
+        return Heirlooms.commissioned(stub, server.overworld().getSeed());
     }
 
     /**
@@ -255,11 +267,16 @@ public final class DelveGoods {
         List<Component> lore = new ArrayList<>();
         ArtifactCard.wrap(card.trait(), ArtifactCard.LORE_WIDTH)
                 .forEach(l -> lore.add(Component.literal(l).withStyle(ChatFormatting.GOLD)));
+        int traitLines = lore.size();
         card.history().forEach(h -> ArtifactCard.wrap(h, ArtifactCard.LORE_WIDTH)
                 .forEach(l -> lore.add(Component.literal(l).withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC))));
         s.set(DataComponents.LORE, new ItemLore(lore));
         ListTag art = new ListTag();
         card.art().forEach(id -> art.add(StringTag.valueOf(id)));
-        CustomData.update(DataComponents.CUSTOM_DATA, s, tag -> tag.put(ART, art));
+        CustomData.update(DataComponents.CUSTOM_DATA, s, tag -> {
+            tag.put(ART, art);
+            tag.putInt(HeirloomData.HISTORY, lore.size() - traitLines);
+            card.power().ifPresent(p -> tag.putString(HeirloomData.POWER, p.encode()));
+        });
     }
 }

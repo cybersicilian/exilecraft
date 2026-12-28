@@ -42,6 +42,18 @@ public final class RegaliaVerbsGameTest {
     private RegaliaVerbsGameTest() {}
 
     @GameTest(template = "empty")
+    public static void winterHornRemembersTheft(GameTestHelper h) {
+        withBearer(h, "dirge-bearer", (bearer, made) -> {
+            Zombie foe = zombie(h, new BlockPos(6, 2, 4), made);
+            var roll = com.cybersicilian.exile.rules.artifact.HeirloomPower.decode("DIRGE/STOLEN").orElseThrow();
+            h.assertTrue(HeirloomPowers.activate(bearer, roll), "horn plays its dirge");
+            h.assertTrue(foe.hasEffect(MobEffects.WEAKNESS) && foe.getTicksFrozen() > 0, "dirge chills foes");
+            h.assertTrue(bearer.hasEffect(MobEffects.INVISIBILITY), "theft grants concealment");
+            h.assertTrue(!HeirloomPowers.activate(bearer, roll), "no second use during cooldown");
+        });
+    }
+
+    @GameTest(template = "empty")
     public static void crownCommandBuffsVassalsAndSlowsFoes(GameTestHelper h) {
         withBearer(h, "crown-bearer", (bearer, made) -> {
             TownspersonEntity vassal = townsperson(h, new BlockPos(5, 2, 4), made);

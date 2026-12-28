@@ -44,6 +44,7 @@ public final class ArtefactPlans implements PlanSource {
 
     public static void register() {
         ToolPlans.register(INSTANCE);
+        ToolPlans.register(new HeirloomPlans());
         Artefacts.finisher(ArtefactPlans::finishFound);
         Artefacts.store(new PersistentStore());
         ArtifactAdapter.register();

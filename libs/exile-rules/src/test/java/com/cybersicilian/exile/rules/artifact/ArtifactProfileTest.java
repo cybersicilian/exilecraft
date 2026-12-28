@@ -56,7 +56,8 @@ final class ArtifactProfileTest {
                     new ArtifactRequest(100L + f.ordinal(), Optional.of(f), 3, "Vael", "Alder", -80, List.of()), ArtifactMaterials.all());
             ArtifactProfile p = ArtifactProfile.of(a);
             assertEquals(ArtifactForm.Kind.REGALIA, p.kind());
-            assertEquals(Optional.of(f.verb.id()), p.regaliaVerb());
+            assertEquals(Optional.of(a.power().power().name().toLowerCase(java.util.Locale.ROOT)), p.regaliaVerb());
+            assertTrue(f.affixes.size() > 1 && f.affixes.contains(p.affixes().getFirst().affix()));
             assertEquals(1, p.affixes().size());
             assertEquals(Scaling.Rarity.COMMON, p.affixes().get(0).tier());
         }

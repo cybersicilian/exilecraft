@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 18:20 MST, by codex-mcp-client: Direct player offers in Blueprint (#3716). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 18:21 MST, by codex-mcp-client: Heirlooms #3726. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -154,6 +154,8 @@ Prior alpha and server ZIP checks in 2026-12-27/break. Keep `refs/rescue/exilecr
 **2026-12-27 · [#3703](https://github.com/cybersicilian/exilecraft/issues/3703)** · [Launcher](launcher/README.md) 1.1.3 build 104 superseded by signed 105. Site favicon and native icons match. Verified all downloads, 1.1.0 upgrade and Apple silicon Dock. Existing installs need a fresh download for Finder or Explorer. 2026-12-27/the/work/release has receipts, for/work/release holds 103. Roll forward only. No OS publisher signatures. Receiver offline.
 
 **2026-12-27 · [Fathom and roads](docs/handoff/current-state-archive/01-current-state-detail.md#fathom-and-roads)** · #3675/#3676 sea founding, #3686 deep fishing and #3678 caravans await real tests. Keep paving disabled where provenance is unknown.
+
+2026-12-27 · [#3726](https://github.com/cybersicilian/exilecraft/issues/3726) · Heirlooms for .7 need Core, Legends and Tinkers together. 11 forms, 33 powers, 7 deeds. Check horn loot, rejoin and bench inheritance in game.
 
 2026-12-27 #1733 #3701 [#3285](https://github.com/cybersicilian/exilecraft/issues/3285) · 41 icons, 497 layers, 256,400 recipes. Export checks client JARs via pack/tools/verify_sprites.py. Check live in .6 (#3722).
 
@@ -371,6 +373,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-27 17:25 MST** · codex-mcp-client · `main` `bd60324`→`7792ea9` (1 commit) · `h-bcf6b0` — Act 10 hints 7792ea9645. All 30 tests passed. **Next:** Check Frontier in #3722. **Decided:** Fix both routes at their source.
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-27 18:21 MST** · codex-mcp-client · `h-a320c2` — Heirlooms #3726. **Next:** Check horn, deed and bench GameTests in .7.
 - **2026-12-27 18:20 MST** · codex-mcp-client · `h-369871` — Direct player offers in Blueprint (#3716). **Next:** Run PlanGameTest and check rejoin with two players.
 - **2026-12-27 18:19 MST** · codex-mcp-client · `h-66d693` — 32b5092168 · Room freezing and thawing (#3729). **Next:** Check pools and cauldrons in next requested build. **Issues:** opened #3729.
 - **2026-12-27 18:11 MST** · codex-mcp-client · `h-31b279` — Inset all title branding with 14-pixel row spacing and 12-pixel margins. **Next:** Ship Core with the title layout and check both GUI sizes in #3726.

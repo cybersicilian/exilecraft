@@ -94,7 +94,10 @@ public class AssemblyBlock extends BaseEntityBlock {
             return ItemInteractionResult.SUCCESS;
         }
         if (player instanceof ServerPlayer server && level.getBlockEntity(pos) instanceof AssemblyBlockEntity bench) {
-            if (mallet) {
+            // A modifiable hammer can itself be the heir. Once the pair is laid the next blow seats it.
+            if (com.cybersicilian.exile_tinkers.artefact.HeirloomPlans.accepts(stack, bench.parts())) {
+                bench.add(server, stack);
+            } else if (mallet) {
                 if (bench.tap(server)) {
                     WorkpieceBlock.wear(server, hand, stack);
                 }

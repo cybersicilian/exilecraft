@@ -3,8 +3,11 @@ package com.cybersicilian.exile_legends.realm;
 import com.cybersicilian.exile.rules.Scaling;
 import com.cybersicilian.exile.rules.artifact.AccessoryAffix;
 import com.cybersicilian.exile.rules.artifact.ArtifactCard;
+import com.cybersicilian.exile.rules.artifact.HeirloomPower;
 import com.cybersicilian.exile.rules.artifact.ArtifactForm;
 import com.cybersicilian.exile.rules.artifact.ArtifactProfile;
+import com.cybersicilian.exile.rules.artifact.ArtifactRequest.LifeEvent;
+import com.cybersicilian.exile.rules.sim.Prehistory;
 import com.cybersicilian.exile.rules.artifact.Part;
 import com.cybersicilian.exile.rules.judge.Json;
 import com.cybersicilian.exile.rules.realm.codec.Tree;
@@ -99,6 +102,10 @@ public final class RealmData extends SavedData {
         surveyed = Optional.of(survey);
         surveyedBy = version;
         setDirty();
+    }
+
+    void resume(Prehistory.Teller teller) {
+        teller.resume(cards, profiles);
     }
 
     Map<Integer, String> titles() {
@@ -198,6 +205,8 @@ public final class RealmData extends SavedData {
             t.putString("trait", c.trait());
             t.put("history", tagOf(c.history()));
             t.put("art", tagOf(c.art()));
+            if (!c.life().isEmpty()) t.put("life", tagOf(c.life().stream().map(e -> Json.write(Tree.encode(e))).toList()));
+            c.power().ifPresent(p -> t.putString("power", p.encode()));
             carded.put(Integer.toString(id), t);
         });
         tag.put("cards", carded);
@@ -216,7 +225,8 @@ public final class RealmData extends SavedData {
         for (String id : carded.getAllKeys()) {
             CompoundTag t = carded.getCompound(id);
             d.cards.put(Integer.parseInt(id), new ArtifactCard(t.getString("title"), t.getString("trait"),
-                    linesOf(t.getList("history", Tag.TAG_STRING)), linesOf(t.getList("art", Tag.TAG_STRING))));
+                    linesOf(t.getList("history", Tag.TAG_STRING)), linesOf(t.getList("art", Tag.TAG_STRING)),
+                    HeirloomPower.decode(t.getString("power")), readLife(t)));
         }
         CompoundTag profiled = tag.getCompound("profiles");
         for (String id : profiled.getAllKeys()) {
@@ -243,6 +253,18 @@ public final class RealmData extends SavedData {
             }
         }
         return d;
+    }
+
+    private static List<LifeEvent> readLife(CompoundTag t) {
+        List<LifeEvent> life = new ArrayList<>();
+        for (String line : linesOf(t.getList("life", Tag.TAG_STRING))) {
+            try {
+                if (Tree.decode(Json.parse(line), LifeEvent.class) instanceof LifeEvent deed) life.add(deed);
+            } catch (RuntimeException invalid) {
+                ExileLegends.LOG.warn("Skipping invalid heirloom deed", invalid);
+            }
+        }
+        return life;
     }
 
     private static CompoundTag saveProfile(ArtifactProfile p) {

@@ -161,6 +161,10 @@ public final class Prehistory {
             return this;
         }
 
+        public void resume(Map<Integer, ArtifactCard> saved, Map<Integer, ArtifactProfile> stats) {
+            annals.resume(saved, stats);
+        }
+
         public List<Line> tell(SimService.Past season) {
             List<Line> out = new ArrayList<>();
             for (RealmEvent e : season.events()) {

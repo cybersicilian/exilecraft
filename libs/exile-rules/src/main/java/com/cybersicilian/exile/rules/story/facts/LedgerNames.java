@@ -81,7 +81,7 @@ public final class LedgerNames implements FactText.Names {
         HouseId madeFor = w.person(a.maker()).map(p -> p.house()).or(a::holder).orElse(null);
         int turn = a.life().isEmpty() ? 0 : a.life().get(0).turn();
         String maker = w.person(a.maker()).map(p -> bare(p.given(), p.ordinal())).orElse("a forgotten smith");
-        return Heirlooms.generate(a, seed, maker, madeFor == null ? "a fallen house" : house(madeFor), year(turn), life);
+        return Heirlooms.generate(Heirlooms.commissioned(a, seed), seed, maker, madeFor == null ? "a fallen house" : house(madeFor), year(turn), life);
     }
 
     /** Years before the Wake, as R9 counts them (negative after it). */

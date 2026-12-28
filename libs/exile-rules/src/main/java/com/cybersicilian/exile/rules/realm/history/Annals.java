@@ -126,6 +126,31 @@ public final class Annals {
         heirlooms.putAll(told);
     }
 
+    /** The opening snapshot alone has no deed actors or places. Keep the saved roll and restore its inputs
+     * before any new move, so a live season cannot erase the prehistory of every item. */
+    public void resume(Map<Integer, ArtifactCard> saved, Map<Integer, ArtifactProfile> stats) {
+        saved.forEach((id, card) -> {
+            HeirloomRecord rec = heirloomRecords.get(id);
+            if (rec == null) return;
+            cards.put(id, card);
+            rec.life().clear();
+            rec.life().addAll(card.life());
+            ArtifactProfile profile = stats.get(id);
+            if (profile == null) return;
+            profiles.put(id, profile);
+            // A legacy commission may predate the new variants. Keep its original physical form.
+            Artifact a = rec.artifact();
+            if (Heirlooms.form(a.form()) != profile.form()) {
+                Artifact.Form form = profile.form() == com.cybersicilian.exile.rules.artifact.ArtifactForm.CHALICE
+                        ? Artifact.Form.RELIC : Artifact.Form.valueOf(profile.form().name());
+                var old = new Artifact(a.id(), form, profile.mainMaterialId(), a.maker(), a.holder(),
+                        a.lostAt(), a.lostIn(), a.life());
+                heirloomRecords.put(id, new HeirloomRecord(old, rec.maker(), rec.house(), rec.madeHouse(),
+                        rec.madeYear(), rec.life()));
+            }
+        });
+    }
+
     /**
      * Learns an heirloom: its keeper, and its title as its making named it, for the maker's house (an heirloom is made
      * for its maker's house, which holds it then).
@@ -139,7 +164,8 @@ public final class Annals {
         keep(m.artifact(), m.turn(), Optional.of(m.occasion()), m.where());
     }
 
-    private void keep(Artifact a, int turn, Optional<Occasion> occasion, LandId where) {
+    private void keep(Artifact commission, int turn, Optional<Occasion> occasion, LandId where) {
+        Artifact a = Heirlooms.commissioned(commission, c.seed());
         Person maker = people.get(a.maker().v());
         a.holder().ifPresent(h -> keepers.put(a.id().v(), h));
         HouseId made = maker != null ? maker.house() : a.holder().orElse(null);
@@ -161,7 +187,7 @@ public final class Annals {
         HeirloomRecord rec = new HeirloomRecord(a, makerName, houseName, made, madeYear, life);
         heirloomRecords.put(a.id().v(), rec);
         var generated = life.isEmpty() ? titled : Heirlooms.generate(a, c.seed(), makerName, houseName, madeYear, life);
-        cards.put(a.id().v(), ArtifactCard.of(generated).titled(titled.title()));
+        cards.put(a.id().v(), ArtifactCard.of(generated, life).titled(titled.title()));
         profiles.put(a.id().v(), ArtifactProfile.of(generated));
     }
 
@@ -434,7 +460,7 @@ public final class Annals {
         }
         rec.life().add(new ArtifactRequest.LifeEvent(deed, year, who, place));
         var updated = Heirlooms.generate(rec.artifact(), c.seed(), rec.maker(), rec.house(), rec.madeYear(), rec.life());
-        cards.put(m.artifact().v(), ArtifactCard.of(updated).titled(heirlooms.get(m.artifact().v())));
+        cards.put(m.artifact().v(), ArtifactCard.of(updated, rec.life()).titled(heirlooms.get(m.artifact().v())));
         profiles.put(m.artifact().v(), ArtifactProfile.of(updated));
     }
 

@@ -36,6 +36,36 @@ public final class ArtifactAdapterGameTest {
     private ArtifactAdapterGameTest() {}
 
     @GameTest(template = "empty")
+    public static void inheritanceKeepsToolAndDeed(GameTestHelper h) {
+        var donor = new ItemStack(Items.GOAT_HORN);
+        net.minecraft.world.item.component.CustomData.update(net.minecraft.core.component.DataComponents.CUSTOM_DATA,
+                donor, tag -> {
+                    tag.putInt("exile_heirloom", 17);
+                    tag.putString("exile_heirloom_form", "INSTRUMENT");
+                    tag.putString("exile_heirloom_power", "THUNDER/WAR");
+                    tag.putBoolean("unrelated", true);
+                });
+        var source = new HeirloomPlans();
+        int count = 0;
+        for (Item item : net.minecraft.core.registries.BuiltInRegistries.ITEM) {
+            if (!(item instanceof IModifiable)) continue;
+            var target = new ItemStack(item);
+            var pair = List.of(donor, target);
+            var plan = source.plans(h.getLevel(), pair).getFirst();
+            var result = plan.build();
+            h.assertTrue(result.is(item) && !target.has(net.minecraft.core.component.DataComponents.CUSTOM_NAME),
+                    "preview uses a copy");
+            var data = result.get(net.minecraft.core.component.DataComponents.CUSTOM_DATA).copyTag();
+            h.assertTrue(data.getInt("exile_heirloom") == 17 && !data.contains("unrelated")
+                    && data.getString("exile_heirloom_power").equals("THUNDER/WAR"), "only lineage transfers");
+            h.assertTrue(source.plans(h.getLevel(), List.of(donor, result)).isEmpty(), "no double binding");
+            count++;
+        }
+        h.assertTrue(count > 0, "Tinkers gear is registered");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
     public static void foundBladeIsTinkersToolWithMaterialsSlotsAndTrait(GameTestHelper h) {
         Artifact blade = ArtifactGenerator.generate(
                 new ArtifactRequest(42L, Optional.of(ArtifactForm.BLADE), 2, "Maren", "Ashford", -120, List.of()), ArtifactMaterials.all());

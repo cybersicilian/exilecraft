@@ -90,6 +90,8 @@ public final class RegaliaVerbs {
 
     /** Executes the regalia's verb on the server; returns true when a verb fired. */
     public static boolean activate(ServerLevel level, ServerPlayer player, ItemStack stack) {
+        var power = com.cybersicilian.exile_core.artefact.HeirloomData.read(stack);
+        if (power.isPresent()) return HeirloomPowers.activate(player, power.get());
         Optional<String> found = verbOf(stack);
         if (found.isEmpty()) return false;
         String verb = found.get();
@@ -115,13 +117,13 @@ public final class RegaliaVerbs {
      * ({@code VillagerConversion}), so a rule that named only vanilla's villagers and golems reached nobody in a town
      * (2026-12-14); those two stay named for a pack that keeps them.
      */
-    private static boolean follows(LivingEntity e, ServerPlayer bearer) {
+    static boolean follows(LivingEntity e, ServerPlayer bearer) {
         return e == bearer || e instanceof Player || e instanceof TownspersonEntity || e instanceof AbstractVillager
                 || e instanceof IronGolem || (e instanceof TamableAnimal t && t.isTame());
     }
 
     /** Crown ({@code command}): nearby vassals/allies gain Resistance + Speed and rally; foes briefly stagger. */
-    private static boolean command(ServerLevel level, ServerPlayer player) {
+    static boolean command(ServerLevel level, ServerPlayer player) {
         AABB area = player.getBoundingBox().inflate(16.0);
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, area, LivingEntity::isAlive)) {
             if (follows(e, player)) {
@@ -140,7 +142,7 @@ public final class RegaliaVerbs {
     }
 
     /** Chalice ({@code purify}): cleanses harmful effects from bearer and nearby allies and restores health. */
-    private static boolean purify(ServerLevel level, ServerPlayer player) {
+    static boolean purify(ServerLevel level, ServerPlayer player) {
         AABB area = player.getBoundingBox().inflate(6.0);
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, area, LivingEntity::isAlive)) {
             if (e instanceof Enemy) continue;
@@ -162,7 +164,7 @@ public final class RegaliaVerbs {
     }
 
     /** Idol ({@code hallow}): hallows the hall — sears and weakens undead, grants allies Regeneration. */
-    private static boolean hallow(ServerLevel level, ServerPlayer player) {
+    static boolean hallow(ServerLevel level, ServerPlayer player) {
         AABB area = player.getBoundingBox().inflate(12.0);
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, area, LivingEntity::isAlive)) {
             if (e.getType().is(EntityTypeTags.UNDEAD)) {
@@ -180,7 +182,7 @@ public final class RegaliaVerbs {
     }
 
     /** Banner ({@code steady}): steadies nearby levies — Resistance I, Absorption, strips Slowness and Weakness. */
-    private static boolean steady(ServerLevel level, ServerPlayer player) {
+    static boolean steady(ServerLevel level, ServerPlayer player) {
         AABB area = player.getBoundingBox().inflate(16.0);
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, area, LivingEntity::isAlive)) {
             if (e instanceof Enemy) continue;
@@ -197,7 +199,7 @@ public final class RegaliaVerbs {
     }
 
     /** Book ({@code recall}): reveals nearby mobs/spirits with Glowing and records the nearest ruin site in the Chronicle. */
-    private static boolean recall(ServerLevel level, ServerPlayer player) {
+    static boolean recall(ServerLevel level, ServerPlayer player) {
         AABB area = player.getBoundingBox().inflate(24.0);
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, area, e -> e != player && e.isAlive())) {
             e.addEffect(new MobEffectInstance(MobEffects.GLOWING, 200, 0));
@@ -231,7 +233,7 @@ public final class RegaliaVerbs {
     }
 
     /** Horn ({@code rally}): calls nearby tamed beasts, villagers and golems to the bearer with Speed II and Regeneration. */
-    private static boolean rally(ServerLevel level, ServerPlayer player) {
+    static boolean rally(ServerLevel level, ServerPlayer player) {
         AABB area = player.getBoundingBox().inflate(32.0);
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, area, LivingEntity::isAlive)) {
             if (e instanceof Enemy) continue;
