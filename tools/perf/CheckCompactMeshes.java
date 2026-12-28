@@ -1,6 +1,7 @@
 import com.cybersicilian.exile_core.client.perf.ExactFloats;
 import com.cybersicilian.exile_core.client.perf.PackedMeshes;
 import java.util.ArrayDeque;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Random;
@@ -136,11 +137,42 @@ public final class CheckCompactMeshes {
         assert live.get(repeat) == null && repeat.read() == hot;
     }
 
+    private static void workspaces() throws Exception {
+        // Fill every unsigned 16-bit slot, reject one more, then reuse the same
+        // workspace for narrow and wide streams with different limits and strides.
+        var max = new float[4 * 65536];
+        for (int i = 0; i < max.length; i++) max[i] = i & 65535;
+        var wide = PackedMeshes.pack(max, 16);
+        assert wide != null;
+        bits(max, wide.upload());
+        max[max.length - 1] = -1;
+        assert PackedMeshes.pack(max, 16) == null;
+        max[max.length - 1] = 65535;
+        assert PackedMeshes.pack(Arrays.copyOf(max, 256), 1) == null;
+        try (var pool = Executors.newFixedThreadPool(4)) {
+            var tasks = IntStream.range(0, 4).mapToObj(worker -> pool.submit(() -> {
+                var random = new Random(3709 + worker);
+                for (int pass = 0; pass < 64; pass++) {
+                    int stride = 1 + random.nextInt(16);
+                    var data = new float[stride * (1024 + random.nextInt(128))];
+                    int colors = pass % 2 == 0 ? 256 : 257;
+                    for (int i = 0; i < data.length; i++) data[i] = i % colors + worker * 300;
+                    var packed = PackedMeshes.pack(data, stride);
+                    assert packed != null;
+                    bits(data, packed.upload());
+                }
+            })).toList();
+            for (var task : tasks) task.get(30, TimeUnit.SECONDS);
+        }
+        bits(max, wide.read());
+    }
+
     public static void main(String[] args) throws Exception {
         if (!CheckCompactMeshes.class.desiredAssertionStatus()) throw new IllegalStateException("Pass -ea");
         numbers();
         uploads();
         rows();
-        System.out.println("PASS exact float cache, palette widths, rejection, upload reuse, idle eviction and concurrent reads");
+        workspaces();
+        System.out.println("PASS exact float cache, palette widths, rejection, upload reuse, idle eviction, concurrent reads and scratch isolation");
     }
 }

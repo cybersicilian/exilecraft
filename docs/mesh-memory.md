@@ -236,6 +236,44 @@ ordinary idle compression. They depend on uploads, collection and worker availab
 Check repeated uploads, frame times and process footprint in both clients. This
 offline test exercises neither the graphics driver nor the game loop.
 
+### Machine codec allocation
+
+The CelesTech codec now borrows a single set of temporary arrays. Concurrent
+callers allocate independent buffers when the slot is busy. The slot holds a
+weak reference, so it can give back the memory at any collection. Each published
+block owns its compressed bytes and each decoded mesh owns its returned floats.
+The encoder records a palette index during the first pass and transposes those
+indices without looking up every float again. The decoder reads unsigned byte
+or 16-bit indices according to the current palette size.
+
+Run `~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-machine-meshes.sh "$GAME" --codec`
+from the checkout with Java 21 and the inputs below. This comparison keeps the
+upload hook fixed. It compiles the codec from `e75cb165c` as the reference and
+transforms the same installed mod. Normal runs reference first, Compact runs
+current first. Each variant runs in a fresh JVM with a 224 MiB heap, Serial GC
+and one processor. Each pass opens the 53 files already parsed in memory,
+verifies the full digest and simulates 1,200 idle ticks. Collection separates
+the phases. The replay drains compression jobs on the measuring thread.
+
+| Median per pass | Normal before | Normal after | Compact before | Compact after |
+|---|---:|---:|---:|---:|
+| Open allocations, MiB | 97.07 | 66.25 | 97.07 | 66.25 |
+| Repack allocations, MiB | 178.80 | 69.83 | 178.80 | 69.83 |
+| Heap released when idle, MiB | 53.94 | 53.93 | 53.94 | 53.93 |
+| Open thread CPU, ms | 71.19 | 70.52 | 62.13 | 67.03 |
+| Repack thread CPU, ms | 508.26 | 289.02 | 513.17 | 289.20 |
+
+Five passes follow two warmups. Allocation fell by about 140 MiB per full
+open and repack cycle in both profiles. The figures describe cumulative
+allocations on the measured thread. They cannot be added to the heap savings
+from deferring uploads. Idle recovery stayed within 0.02 MiB of the reference.
+
+The busy test host produced a wide range of timings. Repacking used less CPU
+in these runs, but Compact used 4.9 ms more median CPU time to reopen all 53
+files. The earlier CPU-only comparison on this host recorded individual file
+reopens as long as 33 ms in Normal and 54 ms in Compact. Check factory returns
+and frame-time percentiles on the actual client before drawing FPS conclusions.
+
 ### Reproduce
 
 Run `~/.local/bin/agent-check -- bash tools/perf/check-machine-meshes.sh "$GAME" --compare`

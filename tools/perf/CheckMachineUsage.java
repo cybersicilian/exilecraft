@@ -178,12 +178,47 @@ public final class CheckMachineUsage {
         }
     }
 
+    /** Compare the same catalogue on each side of the codec change, including GC
+     * between accesses. Allocation and CPU use the calling thread only. */
+    private static void codec(String label) throws Exception {
+        var stats = (com.sun.management.ThreadMXBean) ManagementFactory.getThreadMXBean();
+        if (!stats.isThreadAllocatedMemoryEnabled() || !stats.isCurrentThreadCpuTimeSupported()
+                || !stats.isThreadCpuTimeEnabled()) throw new IllegalStateException("Need allocation and CPU counters");
+        long full = used();
+        play(0, true, 1200);
+        long idle = used();
+        assert idle < full - 40 * MIB;
+        for (int pass = -2; pass < 5; pass++) {
+            long allocated = stats.getCurrentThreadAllocatedBytes();
+            long cpu = stats.getCurrentThreadCpuTime();
+            open();
+            long openNs = stats.getCurrentThreadCpuTime() - cpu;
+            long openBytes = stats.getCurrentThreadAllocatedBytes() - allocated;
+            verify();
+            assert Math.abs(used() - full) < 2 * MIB;
+            allocated = stats.getCurrentThreadAllocatedBytes();
+            cpu = stats.getCurrentThreadCpuTime();
+            play(0, true, 1200);
+            long coolNs = stats.getCurrentThreadCpuTime() - cpu;
+            long coolBytes = stats.getCurrentThreadAllocatedBytes() - allocated;
+            long now = used();
+            assert Math.abs(now - idle) < 2 * MIB;
+            System.out.printf(Locale.ROOT, "%s pass=%d openMiB=%.3f openCpuMs=%.3f coolMiB=%.3f coolCpuMs=%.3f freedMiB=%.3f%n",
+                    label, pass, openBytes / MIB, openNs / 1e6, coolBytes / MIB, coolNs / 1e6, (full - now) / MIB);
+        }
+        verify();
+    }
+
     public static void main(String[] args) throws Exception {
         if (!CheckMachineUsage.class.desiredAssertionStatus()) throw new IllegalStateException("Use -ea");
         boolean enabled = args[1].equals("new");
         // Warm the parser and codecs. Do not charge lazy class loading to the data.
         load(args[0]);
         verify();
+        if (args[1].startsWith("codec-")) {
+            codec(args[1]);
+            return;
+        }
         if (args[1].equals("uploads")) {
             uploads(args[0]);
             return;

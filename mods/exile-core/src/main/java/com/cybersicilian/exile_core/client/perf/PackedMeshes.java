@@ -4,8 +4,10 @@ import it.unimi.dsi.fastutil.ints.Int2IntOpenHashMap;
 import java.lang.ref.WeakReference;
 import java.nio.ByteBuffer;
 import java.util.ArrayDeque;
+import java.util.Arrays;
 import java.util.concurrent.Executor;
 import java.util.concurrent.RejectedExecutionException;
+import java.util.concurrent.atomic.AtomicReference;
 import net.jpountz.lz4.LZ4Factory;
 
 /** Exact storage for read-only float arrays. Keep one representation per live piece. */
@@ -50,44 +52,104 @@ public final class PackedMeshes {
         return new PackedMeshes(values.length, stride, block);
     }
 
-    // Repeated coordinates and UVs are common. Use raw bits so signed zero and NaN
-    // payloads survive. Consecutive values of one attribute compress better together.
+    // A single reclaimable workspace. Concurrent users get independent arrays,
+    // and the pool never points at a live model or a published block.
+    private static final class Scratch {
+        static final AtomicReference<WeakReference<Scratch>> available = new AtomicReference<>();
+        final WeakReference<Scratch> ref = new WeakReference<>(this);
+        ByteBuffer raw;
+        float[] palette;
+        char[] codes;
+        byte[] compressed;
+        Int2IntOpenHashMap ids;
+
+        static Scratch take(int bytes) {
+            var ref = available.getAndSet(null);
+            var scratch = ref == null ? null : ref.get();
+            if (scratch == null) scratch = new Scratch();
+            if (scratch.raw == null || scratch.raw.capacity() < bytes)
+                scratch.raw = ByteBuffer.allocate(bytes);
+            scratch.raw.clear().limit(bytes);
+            return scratch;
+        }
+
+        void release() {
+            available.compareAndSet(null, ref);
+        }
+    }
+
+    // Keep palette insertion order, including signed zero and raw NaN payloads.
+    // Cache each ID once, then transpose the codes so each attribute is contiguous.
     private static Block encode(float[] values, int stride) {
-        var ids = new Int2IntOpenHashMap(256);
-        ids.defaultReturnValue(-1);
-        var raw = ByteBuffer.allocate(values.length * Float.BYTES);
-        raw.putInt(0);
-        for (float f : values) {
-            int bits = Float.floatToRawIntBits(f);
-            if (ids.putIfAbsent(bits, ids.size()) == -1) {
-                if (ids.size() > 65536 || raw.remaining() < Integer.BYTES) return null;
-                raw.putInt(bits);
+        var scratch = Scratch.take(values.length * Float.BYTES);
+        try {
+            var raw = scratch.raw;
+            var ids = scratch.ids;
+            // Avoid clearing an oversized table for every later small piece.
+            if (ids == null || (ids.size() > 4096 && values.length < ids.size())) {
+                scratch.ids = ids = new Int2IntOpenHashMap(256);
+                ids.defaultReturnValue(-1);
+            } else ids.clear();
+            if (scratch.codes == null || scratch.codes.length < values.length)
+                scratch.codes = new char[values.length];
+            char[] codes = scratch.codes;
+            raw.putInt(0);
+            for (int i = 0; i < values.length; i++) {
+                int bits = Float.floatToRawIntBits(values[i]);
+                int next = ids.size();
+                int id = ids.putIfAbsent(bits, next);
+                if (id == -1) {
+                    if (next >= 65536 || raw.remaining() < Integer.BYTES) return null;
+                    raw.putInt(bits);
+                    id = next;
+                }
+                codes[i] = (char) id;
             }
-        }
-        raw.putInt(0, ids.size());
-        boolean narrow = ids.size() <= 256;
-        if (raw.remaining() < values.length * (narrow ? 1 : 2)) return null;
-        for (int column = 0; column < stride; column++) {
-            for (int i = column; i < values.length; i += stride) {
-                int id = ids.get(Float.floatToRawIntBits(values[i]));
-                if (narrow) raw.put((byte) id);
-                else raw.putShort((short) id);
+            raw.putInt(0, ids.size());
+            boolean narrow = ids.size() <= 256;
+            if (raw.remaining() < values.length * (narrow ? 1 : 2)) return null;
+            for (int column = 0; column < stride; column++) {
+                if (narrow) {
+                    for (int i = column; i < values.length; i += stride) raw.put((byte) codes[i]);
+                } else {
+                    for (int i = column; i < values.length; i += stride) raw.putChar(codes[i]);
+                }
             }
+            var codec = Block.CODEC.fastCompressor();
+            int size = codec.maxCompressedLength(raw.position());
+            if (scratch.compressed == null || scratch.compressed.length < size)
+                scratch.compressed = new byte[size];
+            int written = codec.compress(raw.array(), 0, raw.position(), scratch.compressed, 0, size);
+            return new Block(Arrays.copyOf(scratch.compressed, written), raw.position());
+        } finally {
+            scratch.release();
         }
-        return new Block(Block.CODEC.fastCompressor().compress(raw.array(), 0, raw.position()), raw.position());
     }
 
     private float[] decode() {
-        // Only our own bounded, in-memory block can reach this decoder.
-        var raw = ByteBuffer.wrap(Block.CODEC.fastDecompressor().decompress(block.bytes, block.rawSize));
-        var palette = new float[raw.getInt()];
-        for (int i = 0; i < palette.length; i++) palette[i] = Float.intBitsToFloat(raw.getInt());
-        var values = new float[length];
-        for (int column = 0; column < stride; column++) {
-            for (int i = column; i < length; i += stride)
-                values[i] = palette[palette.length <= 256 ? Byte.toUnsignedInt(raw.get()) : Short.toUnsignedInt(raw.getShort())];
+        var scratch = Scratch.take(block.rawSize);
+        try {
+            var raw = scratch.raw;
+            Block.CODEC.fastDecompressor().decompress(block.bytes, 0, raw.array(), 0, block.rawSize);
+            int count = raw.getInt();
+            if (scratch.palette == null || scratch.palette.length < count)
+                scratch.palette = new float[count];
+            float[] palette = scratch.palette;
+            for (int i = 0; i < count; i++) palette[i] = Float.intBitsToFloat(raw.getInt());
+            var values = new float[length];
+            for (int column = 0; column < stride; column++) {
+                if (count <= 256) {
+                    for (int i = column; i < length; i += stride)
+                        values[i] = palette[Byte.toUnsignedInt(raw.get())];
+                } else {
+                    for (int i = column; i < length; i += stride)
+                        values[i] = palette[raw.getChar()];
+                }
+            }
+            return values;
+        } finally {
+            scratch.release();
         }
-        return values;
     }
 
     public float[] read() {

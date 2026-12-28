@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Java 21 offline replay. --compare includes the previous whole-model hook.
+# --codec measures e75cb165c and current open/repack allocations and CPU.
 # --uploads compares CPU reads with the two GPU upload sites. No graphics context required.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
@@ -42,6 +43,13 @@ if [[ ${2:-} == --uploads ]]; then
     modes=(uploads)
     heap=224m
 fi
+if [[ ${2:-} == --codec ]]; then
+    mkdir -p "$tmp/reference"
+    git show "e75cb165c:$core/client/perf/PackedMeshes.java" > "$tmp/reference/PackedMeshes.java"
+    "${javac[@]}" -d "$tmp/reference" "$tmp/reference/PackedMeshes.java"
+    modes=(codec-before codec-after)
+    heap=224m
+fi
 if [[ ${2:-} == --compare ]]; then
     mkdir -p "$tmp/old"
     git show "73eeb46de:$core/client/perf/PackedMeshes.java" > "$tmp/old/PackedMeshes.java"
@@ -57,11 +65,15 @@ if [[ -d old ]]; then
     (cd old && "${jvm[@]}" -cp "$tmp/old:$tmp:$cp" WeaveMachine old)
 fi
 for compact in false true; do
+    # Counterbalance order when comparing the two codecs on a busy host.
+    if [[ $compact == true && ${2:-} == --codec ]]; then modes=(codec-after codec-before); fi
     for mode in "${modes[@]}"; do
         root=$tmp
         if [[ $mode == old ]]; then root="$tmp/old"; fi
+        woven=$root/woven
+        if [[ $mode == codec-before ]]; then root="$tmp/reference"; fi
         echo "Compact=$compact implementation=$mode"
-        "${jvm[@]}" -cp "$root/woven:$root:$tmp:$cp" -Dexilecraft.compact="$compact" \
+        "${jvm[@]}" -cp "$woven:$root:$tmp:$cp" -Dexilecraft.compact="$compact" \
             -Dexilecraft.optimize.meshes=true com.crist.celestech.cliente.comun.CheckMachineUsage "${cel[0]}" "$mode"
     done
 done
