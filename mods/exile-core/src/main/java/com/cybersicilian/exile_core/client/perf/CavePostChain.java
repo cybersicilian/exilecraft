@@ -2,6 +2,9 @@ package com.cybersicilian.exile_core.client.perf;
 
 import com.mojang.blaze3d.pipeline.RenderTarget;
 import java.io.IOException;
+import java.util.Collections;
+import java.util.WeakHashMap;
+import java.util.Set;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.PostChain;
 import net.minecraft.client.renderer.texture.TextureManager;
@@ -10,6 +13,7 @@ import net.minecraft.server.packs.resources.ResourceProvider;
 
 /** Alex's Caves 1.1.3. Compile at reload and expand the two private buffers just before their first draw. */
 public final class CavePostChain extends PostChain {
+    private static final Set<CavePostChain> expanded = Collections.newSetFromMap(new WeakHashMap<>());
     private int width, height;
     private boolean used;
 
@@ -62,6 +66,30 @@ public final class CavePostChain extends PostChain {
         if (used) return;
         TargetBindings.preserving(this::resizeTargets);
         used = true;
+        expanded.add(this);
+    }
+
+    /** Run between frames at the menu. Leave bound targets alone and retain the latest window size. */
+    public static void releaseAtMenu() {
+        if (expanded.isEmpty()) return;
+        var it = expanded.iterator();
+        while (it.hasNext()) {
+            var chain = it.next();
+            var swap = chain.getTempTarget("swap");
+            var output = chain.getTempTarget("final");
+            if (TargetBindings.bound(swap) || TargetBindings.bound(output)) continue;
+            TargetBindings.preserving(() -> {
+                swap.resize(1, 1, Minecraft.ON_OSX);
+                output.resize(1, 1, Minecraft.ON_OSX);
+            });
+            chain.used = false;
+            it.remove();
+        }
+    }
+
+    @Override public void close() {
+        expanded.remove(this);
+        super.close();
     }
 
     @Override public void process(float time) {

@@ -186,6 +186,8 @@
     "jumpoverfences.client.FenceHopMixin",
     "irons.client.SpellWheelKitMixin",
     "sodium.BlockRendererPaintMixin",
+    "neoforge.StreamLongSoundsMixin",
+    "sodium.RegionBudgetMixin",
     "sodium.SpareArenaAccess",
     "sodium.SpareArenaMixin",
     "sodium.MeshingTaskPaintMixin",

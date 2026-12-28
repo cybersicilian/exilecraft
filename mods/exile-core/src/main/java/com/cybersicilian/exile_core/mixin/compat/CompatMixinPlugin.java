@@ -133,6 +133,10 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.startsWith(CREATE)) return loaded("create");
         if (mixinClassName.startsWith(IRONS)) return loaded("irons_spellbooks");
         if (mixinClassName.startsWith(ORITECH)) return loaded("oritech");
+        if (mixinClassName.equals(SODIUM + "RegionBudgetMixin"))
+            return optimize("terrainStart", false) && loaded("sodium", "0.8.13+mc1.21.1");
+        if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.StreamLongSoundsMixin"))
+            return optimize("streamLongSounds", false) && loaded("neoforge", "21.1.267");
         if (mixinClassName.equals(SODIUM + "SpareArenaAccess") || mixinClassName.equals(SODIUM + "SpareArenaMixin"))
             return compactOption("spareBuffers") && loaded("sodium", "0.8.13+mc1.21.1");
         if (mixinClassName.startsWith(SODIUM)) return loaded("sodium");

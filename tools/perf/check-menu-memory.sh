@@ -28,7 +28,7 @@ subset={k:config[k] for k in ["package","minVersion","compatibilityLevel","requi
 Path(sys.argv[1],"spare.json").write_text(json.dumps(dict(subset,mixins=names)))
 PY
 javac -J-Xmx384m -J-XX:ActiveProcessorCount=2 --release 21 -proc:none -sourcepath '' -cp "$cp" -d "$out" \
-    "$core"/client/perf/{MenuMemory,MenuHeap,SpareBuffers,PerfClient}.java \
+    "$core"/client/perf/{MenuMemory,MenuHeap,SpareBuffers,PerfClient,CavePostChain,TargetBindings}.java \
     "$core"/mixin/compat/{CompatMixinPlugin,sodium/SpareArenaAccess,sodium/SpareArenaMixin}.java \
     "$core"/client/ExileClient.java "$core"/cue/client/{WorldCues,MadeRenderer,HandedRenderer,TellRenderer}.java "$core"/cue/Cue.java \
     tools/perf/{frames/OfflineMixin,CheckSpares,CheckMenuHeap,CheckWorldCues}.java

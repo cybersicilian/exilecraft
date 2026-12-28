@@ -8,6 +8,14 @@ import static org.lwjgl.opengl.GL32C.*;
 final class TargetBindings {
     private TargetBindings() {}
 
+    static boolean bound(com.mojang.blaze3d.pipeline.RenderTarget target) {
+        RenderSystem.assertOnRenderThread();
+        int texture = glGetInteger(GL_TEXTURE_BINDING_2D);
+        return glGetInteger(GL_READ_FRAMEBUFFER_BINDING) == target.frameBufferId
+                || glGetInteger(GL_DRAW_FRAMEBUFFER_BINDING) == target.frameBufferId
+                || texture == target.getColorTextureId() || texture == target.getDepthTextureId();
+    }
+
     static void preserving(Runnable resize) {
         RenderSystem.assertOnRenderThread();
         int read = glGetInteger(GL_READ_FRAMEBUFFER_BINDING), draw = glGetInteger(GL_DRAW_FRAMEBUFFER_BINDING);
