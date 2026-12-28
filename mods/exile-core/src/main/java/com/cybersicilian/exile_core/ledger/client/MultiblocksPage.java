@@ -5,6 +5,7 @@ import static com.cybersicilian.exile_core.ledger.client.LedgerCtx.w;
 import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.*;
 
 import static com.cybersicilian.exile_core.ledger.client.LedgerClient.blueprints;
+import com.mojang.authlib.GameProfile;
 import com.cybersicilian.exile_core.multiblock.ConstructionOrders;
 import com.cybersicilian.exile_core.multiblock.FrameGuide;
 import com.cybersicilian.exile_core.progress.client.ActCardClient;
@@ -25,7 +26,11 @@ final class MultiblocksPage {
     private static int savedLayer;
     private int askedAct = -1;
     private List<FrameGuide> machines, personal;
-    private boolean preview;
+    private boolean preview, sharing;
+    private int offerIndex;
+    private final ListSearch<GameProfile> recipients = new ListSearch<>(tr("frames.find_player"), GameProfile::getName, 1);
+
+    ListSearch<?> activeSearch() { return sharing ? recipients : search; }
 
     static boolean unlocked() {
         return blueprints != null && ActCardClient.current() >= ConstructionOrders.firstAct() && FrameProjection.available();
@@ -123,6 +128,12 @@ final class MultiblocksPage {
             c.text(tr("opening"), x, c.top() + 22, FADED);
             return;
         }
+        if (sharing && diagram != null && unlocked() && blueprints.canShare()) {
+            drawRecipients(c, diagram.frame);
+            detail(c);
+            return;
+        }
+        sharing = false;
         c.right(Integer.toString(families.size()), x + w(), c.top() + 2, FADED);
         int top = c.top() + 20;
         if (unlocked()) {
@@ -136,6 +147,7 @@ final class MultiblocksPage {
                     bench ? () -> blueprints.draft(null) : null);
             button(c, x + 2 * half, top, half - 2, tr("frames.paste"), "paste_tip", blueprints::paste);
             top += 17;
+            if (!blueprints.offers().isEmpty()) top = drawOffer(c, x, top, blueprints.offers());
         }
         if (blueprints != null && blueprints.status() != null)
             top = c.wrap(blueprints.status(), x, top, RED_INK) + 3;
@@ -165,6 +177,51 @@ final class MultiblocksPage {
         if (diagram == null) select(selected, selected.sizes.getFirst(), savedLayer);
         if (diagram == null) c.text(tr("opening"), c.rx(), c.top() + 20, FADED);
         else detail(c);
+    }
+
+    private int drawOffer(LedgerCtx c, int x, int y, List<LedgerBlueprints.Offer> offers) {
+        offerIndex = Math.floorMod(offerIndex, offers.size());
+        var offer = offers.get(offerIndex);
+        Component title = tr("frames.incoming", offer.from(), offer.name());
+        c.text(Component.literal(c.font().plainSubstrByWidth(title.getString(), w())), x, y, BRASS_DARK);
+        c.hot().add(x, y, w(), 10, null, List.of(title));
+        y += 11;
+        boolean copy = blueprints.personal(offer.design());
+        int slot = (w() - (offers.size() > 1 ? 58 : 0)) / 2;
+        button(c, x, y, slot - 2, tr(copy ? "frames.save_copy" : "frames.open_offer"),
+                copy ? "save_copy_tip" : "open_offer_tip", () -> blueprints.answer(offer.token(), true));
+        button(c, x + slot, y, slot - 2, tr("frames.decline"), "decline_tip", () -> blueprints.answer(offer.token(), false));
+        if (offers.size() > 1) button(c, x + slot * 2, y, 56, Component.literal((offerIndex + 1) + "/" + offers.size() + " ▶"),
+                "next_offer", () -> offerIndex++);
+        return y + 17;
+    }
+
+    private void drawRecipients(LedgerCtx c, FrameGuide frame) {
+        int x = c.lx(), top = c.top() + 20;
+        button(c, x, top, 52, tr("frames.back"), "back_tip", () -> sharing = false);
+        c.text(tr("frames.pick_player"), x + 58, top + 3, INK);
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null || mc.getConnection() == null) return;
+        var online = mc.getConnection().getListedOnlinePlayers().stream().map(info -> info.getProfile())
+                .filter(p -> !p.getId().equals(mc.player.getUUID()) && !mc.getPlayerSocialManager().shouldHideMessageFrom(p.getId()))
+                .sorted(Comparator.comparing(GameProfile::getName, String.CASE_INSENSITIVE_ORDER)).toList();
+        int y = recipients.draw(c.g(), c.font(), x, top + 19, w(), online, List.of(), c.hot());
+        var rows = recipients.kept();
+        if (rows.isEmpty()) c.text(tr("frames.no_players"), x, y, FADED);
+        int fit = Math.max(1, (c.bottom() - y - 13) / ROW);
+        int from = recipients.scroll().from(rows.size(), fit, x, y, w(), c.bottom() - y);
+        for (int i = from; i < Math.min(rows.size(), from + fit); i++, y += ROW) {
+            GameProfile player = rows.get(i);
+            if (c.mouseX() >= x && c.mouseX() < x + w() && c.mouseY() >= y - 2 && c.mouseY() < y + ROW - 2)
+                c.g().fill(x, y - 2, x + w(), y + ROW - 2, PAPER_SHADE);
+            c.text(Component.literal(player.getName()), x + 3, y, INK);
+            c.right(tr("frames.send_offer").getString(), x + w() - 3, y, BRASS_DARK);
+            c.hot().add(x, y - 2, w(), ROW, () -> {
+                blueprints.share(frame.id(), player.getId());
+                sharing = false;
+            }, List.of(tr("frames.send_offer_tip", selected.name, player.getName())));
+        }
+        recipients.scroll().arrows(c.g(), c.font(), x + 5, c.bottom() - 10, fit, c.hot());
     }
 
     private void detail(LedgerCtx c) {
@@ -198,13 +255,17 @@ final class MultiblocksPage {
         if (!tools || !preview || !f.complete() || !blueprints.preview(c, f, y + 15, c.bottom() - 32))
             diagram.draw(c, layer, y + 15, c.bottom() - 32);
         if (tools) {
-            int slot = w() / (custom(f) ? 3 : 2), row = c.bottom() - 31;
+            boolean share = blueprints.canShare();
+            int slots = (custom(f) ? 3 : 2) + (share ? 1 : 0);
+            int slot = w() / slots, row = c.bottom() - 31;
             button(c, x, row, slot - 2, tr(preview ? "frames.layers" : "frames.preview"), "preview_tip",
                     f.complete() || preview ? () -> preview = !preview : null);
             button(c, x + slot, row, slot - 2, tr("frames.export"), "export_tip",
                     f.complete() ? () -> blueprints.export(f, selected.name) : null);
             if (custom(f)) button(c, x + slot * 2, row, slot - 2, tr("frames.edit"), "draft_tip",
                     blueprints.atBench() ? () -> blueprints.draft(f.id()) : null);
+            if (share) button(c, x + slot * (slots - 1), row, slot - 2, tr(sharing ? "frames.back" : "frames.share"),
+                    sharing ? "back_tip" : "share_tip", () -> sharing = !sharing);
         } else c.text(tr(f.formed() ? "frames.strike" : "frames.controller"), x, c.bottom() - 31, BRASS_DARK);
         actions(c, f);
     }
