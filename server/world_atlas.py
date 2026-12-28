@@ -205,6 +205,7 @@ class Exploration:
         self.ceilings=set()
         self.sheets={}
         self.pins={}
+        self.levels={}
 
     def learn(self,body):
         for ref in sheet_refs(body):
@@ -217,6 +218,9 @@ class Exploration:
     def place(self,ident,entry):
         location=point(entry)
         if location and not ident.startswith('charted@'):
+            lo,hi=entry.get('lo'),entry.get('hi')
+            if ident.startswith('region:') and type(lo) is int and type(hi) is int and 0<=lo<=hi<=100000:
+                self.levels[ident]=[lo,hi]
             self.pins.setdefault(ident,(entry.get('dim',OVERWORLD),location))
 
     def visit_layers(self,records):
@@ -300,3 +304,57 @@ class Exploration:
         layers={k:v for k,v in maps.items() if v['tiles'] or v['pins']}
         if layers: result['layers']=layers
         return result
+
+
+def column(value):
+    """Unpack X and Z from Minecraft BlockPos, discarding the low twelve Y bits."""
+    if type(value) is int and -(1<<63)<=value<1<<63:
+        return value>>38, ((value>>12)+(1<<25))%(1<<26)-(1<<25)
+    return None
+
+
+def overlays(report,saved):
+    """Only fixed public symbols in already rendered chunks. No new terrain reads."""
+    maps={OVERWORLD:report,**report.get('layers',{})}
+    visible={dim:{(x,z):ink for x,z,step,ink in m['tiles'] if step==1 and len(ink)==256}
+             for dim,m in maps.items()}
+    marks={}
+    def add(kind,dim,pos,arms=None):
+        if not pos or dim not in visible: return
+        x,z=pos
+        if any(type(n) is not int or abs(n)>30000000 for n in (x,z)): return
+        ink=visible[dim].get((x//16*16,z//16*16))
+        if not ink or ink[z%16*16+x%16]=='.': return
+        if kind in ('Invasion','Herald','Siege'):
+            # Use a chunk warning, never the target machine, players or waves.
+            x,z=x//16*16+8,z//16*16+8
+        marks.setdefault((dim,kind,x,z),arms)
+
+    raids=saved('exile_legends_invasions')
+    active=raids.get('active',{})
+    center=active.get('center',[])
+    if len(center)==3:
+        add('Siege' if active.get('siegeWar',-1)>=0 and active.get('siegeTown',-1)>=0 else 'Invasion',
+            active.get('dim'),(center[0],center[2]))
+    herald=raids.get('herald',{})
+    for town in saved('exile_commons_settlements').get('towns',[]):
+        dim=town.get('dim')
+        pos=column(town.get('center'))
+        if herald.get('town') and town.get('id')==herald['town']:
+            add('Herald',dim,pos)
+        if town.get('capital'): add('Capital',dim,pos)
+    realm=saved('exile_legends_realm_marks')
+    for banner in realm.get('banners',{}).values():
+        arms=banner.get('arms')
+        if type(arms) is int: add('Seat',OVERWORLD,column(banner.get('pos')),arms&255)
+    for stone in realm.get('stones',{}).values():
+        add('Boundary',OVERWORLD,column(stone.get('pos')))
+    for post in saved('exile_legends_toll_posts').get('posts',{}).values():
+        add('Toll',OVERWORLD,column(post.get('pos')))
+    for i,((dim,kind,x,z),arms) in enumerate(marks.items()):
+        if i>=256:
+            report['limited']=True
+            break
+        mark=[kind,x,z]
+        if arms is not None: mark.append(arms)
+        maps[dim].setdefault('marks',[]).append(mark)

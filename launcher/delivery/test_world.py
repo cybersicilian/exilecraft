@@ -77,6 +77,12 @@ def check(path):
         html=anon.get(site+'/world').text
         assert 'data-layer="minecraft:the_nether"' in html and 'Region · Nether' in html
         assert 'aria-label="Map layer"' in html and 'value="exile_wilderness:core"' in html
+        for marks in [[['Invasion',-7,8]],[['Toll',-15,0]],[['Seat',-16,0,256]],
+                      [['Private',-16,0]],[['Capital',-16,0,'secret']],[['Boundary',16,0]]]:
+            assert send(layered|dict(marks=marks))==400
+        assert send(layered|dict(marks=[['Seat',-16,0,52],['Invasion',-8,8]]))==204
+        html=anon.get(site+'/world').text
+        assert 'Seat banner' in html and 'data-filter="Marked"' in html and 'data-filter="Invasions"' in html
         print('PASS world rendering, fallback, calendar boundaries, host and write isolation, private-field rejection')
 
 

@@ -11,7 +11,38 @@ export const globe={
   "exile_wilderness:core":{name:"Core",scale:1/16},
   "deeperdarker:otherside":{name:"Otherside",scale:1,parallel:true}
 };
+export const symbols={
+  Seat:{group:"Realms",label:"Seat banner",icon:"shield"},
+  Boundary:{group:"Realms",label:"Boundary stone",icon:"stone"},
+  Toll:{group:"Realms",label:"Toll post",icon:"gate"},
+  Capital:{group:"Realms",label:"Capital",icon:"crown"},
+  Invasion:{group:"Invasions",label:"Invasion",icon:"swords"},
+  Siege:{group:"Invasions",label:"Siege",icon:"swords"},
+  Herald:{group:"Invasions",label:"Invasion heralded",icon:"horn"}
+};
+const groups={
+  Realms:["crown","Capitals, seat banners, boundary stones and toll posts"],
+  Regions:["region","Regions and recommended levels"],
+  Marked:["star","Locations marked in this browser"],
+  Invasions:["swords","Heralded invasions, active assaults and sieges"],
+  Villages:["home","Discovered villages"],
+  Landmarks:["flag","Discovered landmarks"],
+  Geography:["mountain","Peaks, rivers, lakes, seas and land"]
+};
+export function overlayGroup(kind){
+  return ({Region:"Regions",Village:"Villages",Landmark:"Landmarks"})[kind]??"Geography";
+}
 const glyphs={
+  crown:"M3 6l5 5 4-8 4 8 5-5-2 11H5ZM5 21h14",
+  region:"m3 7 6-4 7 2 5 5-3 9-8 2-7-6ZM9 3l1 8 8 8m-8-8-7 4",
+  shield:"M12 2 3 5v6q0 7 9 11 9-4 9-11V5ZM12 3v18",
+  gate:"M3 21V4h4v3h3V4h4v3h3V4h4v17h-6v-6a3 3 0 0 0-6 0v6Z",
+  stone:"M4 21h16M7 21V6l5-4 5 4v15M10 10h4",
+  star:"m12 2 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z",
+  swords:"M3 3l4 1 13 16m-6-1 5-5M3 3l1 4 11 10M21 3l-4 1-3 4m7-5-1 4-4 4M4 20l6-7m-5 1 5 5",
+  horn:"M3 10v4h5l12 6V4L8 10ZM8 14l2 6h3l-2-5",
+  mark:"M16 11a6 6 0 1 0-12 0c0 4 6 11 6 11s3-3 4-6M8 11h4m6-9v8m-4-4h8",
+  remove:"M5 5l14 14M19 5 5 19",
   layers:"M2 7l10-5 10 5-10 5Zm0 5 10 5 10-5M2 17l10 5 10-5",
   up:"m5 15 7-7 7 7",down:"m5 9 7 7 7-7",
   zoomIn:"M4 12h16M12 4v16",zoomOut:"M4 12h16",fit:"M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5M9 12h6m-3-3v6",
@@ -25,7 +56,8 @@ function icon(k){
   return `<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="${glyphs[k]}"/></svg>`;
 }
 export function pinIcon(kind){
-  if(["Land","Region","Peak"].includes(kind)) return icon("mountain");
+  if(kind==="Region")return icon("region");
+  if(["Land","Peak"].includes(kind)) return icon("mountain");
   if(["River","Lake","Sea"].includes(kind)) return icon("water");
   return icon(kind==="Village"?"home":"flag");
 }
@@ -40,6 +72,13 @@ export function atlas(s,directory){
     const option=`<option data-scale="${scale}" data-name="${name}" value="${id}" ${id===surface?"selected":""}>${label}</option>`;
     return parallel?`<optgroup label="Parallel world">${option}</optgroup>`:option;
   }).join("");
+  const switches=Object.entries(groups).map(([name,[glyph,details]])=>
+    `<button type="button" aria-pressed="true" data-filter="${name}" aria-label="${name}" title="${details}">${icon(glyph)}<span>${name}</span><small></small></button>`).join("");
+  const extras=Object.entries({[surface]:s.atlas,...layers}).flatMap(([id,map])=>
+    (map?.marks??[]).map(([kind,x,z,arms])=>{
+      const {group,label,icon:glyph}=symbols[kind];
+      return `<i data-extra data-overlay="${group}" data-layer="${id}" data-x="${x}" data-z="${z}" data-arms="${arms??""}">${icon(glyph)}<b>${label}</b></i>`;
+    })).join("");
   return `<section class="world-map" aria-labelledby="map-title" id="atlas">
     <explorer-map>
       <template>${JSON.stringify(maps)}</template>
@@ -47,7 +86,14 @@ export function atlas(s,directory){
       <div class="layer-bar">
         <h2 id="map-title"><label>${icon("layers")}<select aria-label="Map layer">${options}</select></label></h2>
         ${control("up","Layer above")}${control("down","Layer below")}
+        ${control("mark","Mark map centre in this browser")}
         <span class="readout" aria-live="polite"></span>
+      </div>
+      <div hidden>${extras}<i data-star>${icon("star")}</i></div>
+      <div class="overlays" role="group" aria-label="Map overlays">${switches}</div>
+      <div class="edit-mark" hidden>
+        <input maxlength="48" aria-label="Private marker name" placeholder="Marked location">
+        <span>Only in this browser</span>${control("remove","Remove this mark")}
       </div>
       <div class="viewport" aria-label="Overworld. Arrow keys pan, plus and minus zoom, Home fits the map." tabindex="0">
         <svg class="mist" aria-hidden="true" width="100%" height="100%">
@@ -63,7 +109,7 @@ export function atlas(s,directory){
         <div class="fogkey"><i></i>Unexplored</div>
         <p class="unknown" hidden>${s.atlas?"Explore this layer to reveal its terrain.":"Waiting for the first map report from the server."}</p>
       </div>
-      ${limited?'<p class="caption">Some explored terrain exceeds the map limit.</p>':""}
+      ${limited?'<p class="caption">Some terrain or marks exceed the map limit.</p>':""}
       </div>
       <div class="directory">${directory}</div>
     </explorer-map>
@@ -79,6 +125,26 @@ explorer-map{display:grid;grid-template-columns:minmax(0,1fr) minmax(366px,35%);
 .layer-bar button{color:var(--gold);border:1px solid var(--rule);min-width:34px;justify-content:center}
 .layer-bar button:disabled{opacity:.32;cursor:default}
 .layer-bar option,.layer-bar optgroup{background:var(--night)}
+.overlays,.edit-mark{display:flex;gap:3px;align-items:center;padding:0 8px 6px;flex-wrap:wrap}
+.overlays button{flex:1;gap:4px;padding:0 4px;justify-content:center;font-size:12px}
+.overlays button[aria-pressed=true]{color:var(--sky);background:#263942;box-shadow:inset 0 -2px var(--sky)}
+.overlays button[aria-pressed=false]{text-decoration:line-through;opacity:.75}
+.overlays button[data-filter=Invasions]:not(.empty){color:#ffaf91}
+.overlays button.empty{color:#aaa699}
+.overlays svg{width:16px;height:16px}
+.overlays small{font-size:11px}
+.edit-mark{font-size:12px;color:var(--dim);gap:6px}
+.edit-mark input{border:1px solid var(--rule);padding:0 5px;flex:1;color:white}
+.edit-mark button{color:#ffc291}
+.chart{container-type:inline-size}
+@container(max-width:795px){.overlays button{flex-direction:column;gap:1px;padding:4px 1px;font-size:11px}.overlays small{display:none}}
+@container(max-width:495px){.overlays button{flex:1 1 21%;flex-direction:row}.overlays{padding:0 4px 4px}.overlays svg{width:14px}.layer-bar{padding:4px;gap:3px}.layer-bar label>svg{display:none}}
+@container(max-width:350px){.overlays button{font-size:10px}.overlays button svg{display:none}}
+.map-pin[data-overlay=Invasions]{z-index:2}
+.map-pin[data-overlay=Invasions] svg{background:#ff9e7e;border-radius:7px}
+.map-pin[data-overlay=Marked] svg{background:#e6b4ff}
+.map-pin[data-overlay=Realms] svg{border-radius:5px}
+.map-pin[data-overlay=Regions] svg{background:#a6dbbf}
 .readout{margin-left:auto;color:var(--dim);font-weight:500;font-size:12px;letter-spacing:0;overflow-wrap:anywhere}
 .readout b{color:var(--sky);margin-right:10px}
 .directory{display:flex;min-width:0;flex-direction:column;gap:14px;height:var(--height)}
@@ -164,18 +230,44 @@ class ExplorerMap extends HTMLElement{
     const picker=q('.layer-bar select'),up=q('[data-cmd=up]'),down=q('[data-cmd=down]');
     const options=new Map(Array.from(picker.options,o=>[o.value,o]));
     const stack=Array.from(options.values()).filter(o=>!o.closest('optgroup'));
-    const destinations=Array.from(this.querySelectorAll('.destination'),button=>{
-      const label=button.querySelector('b').textContent;
+    const filters=Array.from(this.querySelectorAll('[data-filter]'));
+    const editor=q('.edit-mark'),name=q('.edit-mark input'),saveKey='almanac.localMarks.v1';
+    const dyes=['#eee','#e87a26','#c959c9','#79caff','#ffd74c','#86ca46','#ff9eba','#555','#aaa','#30a7af','#8758d7','#5071e5','#9e6740','#719341','#dd4845','#252525'];
+    let W,H,ratio,chosen=null,frame=0;
+    const state={layer:picker.value,x:0,z:0,scale:1,auto:true,wide:false,off:[]};
+    const destinations=[];
+    function add(button,layer,x,z,label,group,local=false){
       const pin=document.createElement('button'),span=document.createElement('span');
       span.textContent=label;
       pin.className='map-pin';pin.title=label;pin.setAttribute('aria-label','Locate '+label);
-      pin.append(button.querySelector('svg').cloneNode(true),span);q('.pins').append(pin);
-      const item={layer:button.dataset.layer,x:+button.dataset.x,z:+button.dataset.z,button,pin,label};
+      pin.dataset.overlay=group;
+      const svg=button.querySelector('svg').cloneNode(true);
+      if(button.dataset.arms){
+        const arms=+button.dataset.arms;
+        svg.style.background=dyes[arms&15];svg.style.color=dyes[arms>>4];
+      }
+      pin.append(svg,span);q('.pins').append(pin);
+      const item={layer,x,z,button:button.matches('button')?button:null,pin,label,group,local};
       pin.onclick=()=>pick(item);
+      destinations.push(item);
       return item;
-    });
-    let W,H,ratio,chosen=null,frame=0;
-    const state={layer:picker.value,x:0,z:0,scale:1,auto:true,wide:false};
+    }
+    for(const b of this.querySelectorAll('.destination,[data-extra]')){
+      const d=b.dataset;
+      add(b,d.layer,+d.x,+d.z,b.querySelector('b').textContent+(d.range||''),d.overlay);
+    }
+    const marks=()=>destinations.filter(p=>p.local);
+    const store=()=>{
+      try{localStorage.setItem(saveKey,JSON.stringify(marks().map(p=>[p.layer,p.x,p.z,p.label])))}
+      catch{q('.edit-mark span').textContent='Only on this page'}
+    };
+    try{
+      const saved=JSON.parse(localStorage.getItem(saveKey)||'[]');
+      for(const [id,x,z,title] of saved.slice(0,100)){
+        if(options.has(id)&&Number.isSafeInteger(x)&&Number.isSafeInteger(z)&&typeof title==='string')
+          add(q('[data-star]'),id,x,z,title.slice(0,48),'Marked',true);
+      }
+    }catch{}
     const project=(x,z)=>[(x-state.x)*state.scale+W/2,(z-state.z)*state.scale+H/2];
     let tiles,places,boxes,all,summary;
     function loadLayer(id){
@@ -184,16 +276,59 @@ class ExplorerMap extends HTMLElement{
       up.disabled=index<=0;down.disabled=index<0||index===stack.length-1;
       view.setAttribute('aria-label',opt.dataset.name+'. Arrow keys pan, plus and minus zoom, Home fits the map.');
       for(const p of destinations) p.pin.hidden=true;
-      places=destinations.filter(p=>p.layer===id);
       tiles=(maps[id]||[]).map(decode);
       boxes=tiles.map(t=>t.box);
+      updateFilters();
+    }
+    function updateFilters(){
+      const here=destinations.filter(p=>p.layer===state.layer);
+      for(const button of filters){
+        const group=button.dataset.filter;
+        const count=here.filter(p=>p.group===group).length;
+        button.setAttribute('aria-pressed',String(!state.off.includes(group)));
+        button.classList.toggle('empty',!count);
+        button.querySelector('small').textContent=count||'';
+      }
+      places=here.filter(p=>!state.off.includes(p.group));
+      for(const p of here) p.pin.hidden=state.off.includes(p.group);
       all=boxes.concat(places.map(p=>[p.x,p.z,p.x,p.z]));
       const chunks=tiles.filter(t=>t.span===16).length;
       summary=[[chunks,'chunk'],[tiles.length-chunks,'sheet']].filter(([n])=>n)
         .map(([n,unit])=>n.toLocaleString('en-US')+' '+unit+(n===1?'':'s')).join(' · ');
       q('.unknown').hidden=all.length>0;
       if(!all.length) summary='Unexplored';
+      if(!boxes.length&&here.length){q('.unknown').hidden=true;summary=places.length?'':'Markers hidden'}
     }
+    for(const button of filters) button.onclick=()=>{
+      const group=button.dataset.filter;
+      state.off=state.off.includes(group)?state.off.filter(g=>g!==group):[...state.off,group];
+      updateFilters();
+      select(places.includes(chosen)?chosen:null);draw();
+    };
+    q('[data-cmd=mark]').onclick=()=>{
+      const x=Math.round(state.x),z=Math.round(state.z);
+      const existing=marks().find(p=>p.layer===state.layer&&p.x===x&&p.z===z);
+      if(!existing&&marks().length>=100){q('.readout').textContent='100 marks saved. Remove one first.';return}
+      const item=existing||add(q('[data-star]'),state.layer,x,z,'Marked location','Marked',true);
+      updateFilters();pick(item);store();name.focus();name.select();
+    };
+    name.oninput=()=>{
+      if(!chosen?.local)return;
+      chosen.label=name.value.trim()||'Marked location';
+      chosen.pin.setAttribute('aria-label','Locate '+chosen.label);
+      q('.readout b').textContent=chosen.label;store();draw();
+    };
+    name.onkeydown=e=>{if(e.key==='Enter'){select(null);view.focus();draw()}};
+    q('[data-cmd=remove]').onclick=()=>{
+      if(!chosen?.local)return;
+      chosen.pin.remove();destinations.splice(destinations.indexOf(chosen),1);
+      const removed=chosen;
+      store();updateFilters();select(null);draw();view.focus();
+      const undo=document.createElement('button');
+      undo.textContent='Undo removal';
+      undo.onclick=()=>{destinations.push(removed);q('.pins').append(removed.pin);store();updateFilters();pick(removed)};
+      q('.readout').replaceChildren(undo);
+    };
     function changeLayer(id){
       const old=options.get(state.layer);
       loadLayer(id);
@@ -234,7 +369,8 @@ class ExplorerMap extends HTMLElement{
         if(x>W||y>H||x+size<0||y+size<0) continue;
         ctx.drawImage(tile.image,x,y,size,size);
       }
-      const busy=[];
+      const busy=[],onscreen=[];
+      ctx.font='600 13px system-ui';
       for(const p of places){
         let [x,y]=project(p.x,p.z);
         const outside=x<0||y<0||x>W||y>H;
@@ -250,10 +386,23 @@ class ExplorerMap extends HTMLElement{
           p.pin.lastChild.textContent=arrow+' '+p.label;
           p.pin.title=p.label+' · '+Math.round(Math.hypot(dx,dy)/state.scale).toLocaleString('en-US')+' blocks away';
         }else{p.pin.lastChild.textContent=p.label;p.pin.title=p.label}
-        const flip=x>W/2;
-        p.pin.classList.toggle('flip',flip);
-        p.pin.classList.toggle('small',busy.some(([a,b])=>Math.abs(y-b)<34&&Math.abs(x-a)<185));
-        p.pin.style.left=x+'px';p.pin.style.top=y+'px';busy.push([x,y]);
+        p.pin.style.left=x+'px';p.pin.style.top=y+'px';
+        busy.push([x-18,x+18,y]);
+        onscreen.push({p,x,y});
+      }
+      // Reserve every icon first, then try the name on either side.
+      for(const {p,x,y} of onscreen){
+        const w=Math.min(210,Math.ceil(ctx.measureText(p.pin.lastChild.textContent).width)+20);
+        const preferred=x>W/2?-1:1;
+        let side=0;
+        for(const d of [preferred,-preferred]){
+          const l=d>0?x+22:x-22-w,r=l+w;
+          if(l<4||r>W-(y<225?58:4)||(y<120&&l<63))continue;
+          if(busy.some(([a,b,h])=>Math.abs(y-h)<34&&l<b&&r>a))continue;
+          busy.push([l,r,y]);side=d;break;
+        }
+        p.pin.classList.toggle('flip',(side||preferred)<0);
+        p.pin.classList.toggle('small',!side);
       }
       const size=spacing/2;
       q('.ruler i').style.width=grid/2+'px';
@@ -262,15 +411,18 @@ class ExplorerMap extends HTMLElement{
     function draw(){if(!frame)frame=requestAnimationFrame(paint)}
     function select(p){
       chosen=p;
+      editor.hidden=!p?.local;
+      if(p?.local) name.value=p.label;
       const info=q('.readout');info.replaceChildren();
       for(const item of destinations){
-        item.button.classList.toggle('active',item===p);
+        item.button?.classList.toggle('active',item===p);
         item.pin.classList.toggle('active',item===p);
-        item.button.setAttribute('aria-current',item===p?'location':'false');
+        item.button?.setAttribute('aria-current',item===p?'location':'false');
       }
       if(p){
         const b=document.createElement('b');b.textContent=p.label;
         info.append(b,'X '+p.x+' · Z '+p.z);
+        if(!p.button)return;
         const box=p.button.closest('.scroll');
         const delta=p.button.getBoundingClientRect().top-box.getBoundingClientRect().top;
         if(!p.button.closest('tr').hidden && (delta<32||delta+p.button.offsetHeight>box.clientHeight)) box.scrollTop+=delta-32;
@@ -278,6 +430,7 @@ class ExplorerMap extends HTMLElement{
     }
     function pick(p){
       if(p.layer!==state.layer) loadLayer(p.layer);
+      if(state.off.includes(p.group)){state.off=state.off.filter(g=>g!==p.group);updateFilters()}
       state.x=p.x;state.z=p.z;state.auto=false;
       state.scale=Math.max(state.scale,Math.min(6,W/60));select(p);draw();
     }
@@ -341,6 +494,7 @@ class ExplorerMap extends HTMLElement{
     },{passive:false});
     view.ondblclick=e=>{if(!e.target.closest('button'))zoom(2,...point(e))};
     this.onkeydown=e=>{
+      if(e.key==='Escape'&&chosen?.local){select(null);view.focus();draw();return}
       if(e.key==='Escape'&&state.wide){toggle(false);q('[data-cmd=expand]').focus();return}
       if(e.target!==view)return;
       const dirs={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
@@ -352,15 +506,15 @@ class ExplorerMap extends HTMLElement{
       else return;
       e.preventDefault();
     };
-    this.camera=()=>({...state,selection:chosen&&[chosen.x,chosen.z,chosen.label]});
+    this.camera=()=>({...state,selection:chosen&&[chosen.x,chosen.z,chosen.label,chosen.group]});
     this.jump=id=>{const p=destinations.find(p=>p.button.dataset.site===id);if(p){pick(p);view.focus({preventScroll:true});if(view.getBoundingClientRect().bottom<100||view.getBoundingClientRect().top<0)view.scrollIntoView({block:'center'})}};
     this.restore=value=>{
       if(!value)return;
       Object.assign(state,value);
-      if(picker.value!==state.layer) loadLayer(state.layer);
+      if(picker.value!==state.layer) loadLayer(state.layer);else updateFilters();
       if(state.wide)toggle(true);
       const saved=value.selection;
-      select(saved&&places.find(p=>p.x===saved[0]&&p.z===saved[1]&&p.label===saved[2]));
+      select(saved&&places.find(p=>p.x===saved[0]&&p.z===saved[1]&&p.label===saved[2]&&p.group===saved[3]));
       resize();
     };
     loadLayer(state.layer);select(null);resize();

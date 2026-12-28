@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 07:28 MST, by codex-mcp-client: Shared voxel joins, Voltaic rotations and FerriteCore layouts (#3709). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 07:34 MST, by codex-mcp-client: #3737 Almanac overlays for realm marks, region levels, browser-only stars, invasions, villages, landmarks and geography. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -84,7 +84,7 @@ Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{early
 
 **2026-12-27 · Appearance [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · 16 tests passed. Offline validation 882 → 50 B, shapes 316 → 52 B. See tools/perf/{CheckAppearanceValidation,CheckLookAround}.java. Test creation and clothes in both clients.
 
-**2026-12-28 · [World Almanac](https://mc.iancaltabiano.com/world) · [#3737](https://github.com/cybersicilian/exilecraft/issues/3737)** · .8 layer views eb9bc0504a and [exporter](server/README.md#world-almanac-layers) verified offline. #3750 owner deploys Worker then exporter. Check real visits after save. Overlay follow-up pending.
+**2026-12-28 · [World Almanac](https://mc.iancaltabiano.com/world) · [#3737](https://github.com/cybersicilian/exilecraft/issues/3737)** · .8 layer views eb9bc0504a and [exporter](server/README.md#world-almanac-layers) verified offline. #3750 owner deploys Worker then exporter. Check real visits after save. Seven overlays use saved realm marks, regional levels, browser-local pins and chunk-level alerts. No simulated borders.
 
 **2026-12-27 · [World map](https://mc.iancaltabiano.com/world#atlas) · [#3736](https://github.com/cybersicilian/exilecraft/issues/3736)** · [Map exporter](server/README.md#overworld-map) live on Seattle .6. Verified one witnessed chunk and two pins against the save, mobile and desktop selection, and automatic refresh. Game stayed up. Rollback /opt/exilecraft/world-rollback.MpXXBhVb. During [#3726](https://github.com/cybersicilian/exilecraft/issues/3726) verify Discoveries.visited grows on a new Overworld visit and survives a save.
 
@@ -214,7 +214,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 - [#3738](https://github.com/cybersicilian/exilecraft/issues/3738) · Next requested client only. Run the shop_counter kit and check the stock, then try the kitchen and apothecary.
 - [#3739](https://github.com/cybersicilian/exilecraft/issues/3739) · Next requested client only. Play Ballast Breaker, Lumber Mill and Sauna. Check the item links and client log.
 
-- [#3737](https://github.com/cybersicilian/exilecraft/issues/3737) — Verify Worker and exilecraft-world rollout, saved layer visits and fog. Add realm, region, invasion and point overlays.
+- [#3737](https://github.com/cybersicilian/exilecraft/issues/3737) — Verify Worker and exilecraft-world rollout, saved layer visits and fog. Check live realm seats, region labels, invasion alerts and private marks.
 - [#3733](https://github.com/cybersicilian/exilecraft/issues/3733) — VentilationGameTest and survival checks.
 - [#3730](https://github.com/cybersicilian/exilecraft/issues/3730) — CombinedClimateGameTest and survival checks.
 - [#3729](https://github.com/cybersicilian/exilecraft/issues/3729) — ThermalRoomsGameTest and survival checks.
@@ -343,11 +343,12 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-28 07:34 MST** · codex-mcp-client · `main` `7a8faf3`→`384802d` (1 commit) · `h-19731f` — #3737 Almanac overlays for realm marks, region levels, browser-only stars, invasions, villages, landmarks and geography. Verified 15 offline tests, Worker and synthetic browser views at 1300/390/320 px. **Next:** #3750 owner deploys Worker before exporter and checks live visibility after save. No extra pack build. **Decided:** Use saved seat heraldry, boundary stones, capitals and toll posts. Exact ownership and region outlines are runtime data. Mask extra marks by visible terrain and show assaults only to chunk precision.
 - **2026-12-28 07:28 MST** · codex-mcp-client · `main` `b5a201e`→`7a8faf3` (10 commits) · `h-0b96d6` — Shared voxel joins, Voltaic rotations and FerriteCore layouts (#3709). **Next:** Post-cutoff source. Rebuild Core and launcher together for #3750. Verify joins and RAM. **Decided:** Both clients use three independent controls. Full isolated shape comparisons matched. Repeated layout replay retained 4.81 MiB less. Tiny Lithium cases can cost CPU. Check in-game before claiming any process savings.
 - **2026-12-28 07:26 MST** · codex-mcp-client · `main` `837c71f`→`a420671` (2 commits) · `h-1fe1f0` — #3737 Nightly .8 World Almanac. eb9bc0504a saves independent globe visits. Layer menus, roofed terrain and marker jumps passed 14 server tests, local Worker and browser checks at 1300, 390 and 320 px. **Next:** h-d65612 owns #3750. Deploy Worker then exporter per server/README.md, verify real visits and save persistence. Additional overlay request follows separately. **Decided:** Use DimensionBorders.onGlobe, keep .7 surface data and share report limits fairly.
 - **2026-12-28 07:24 MST** · codex-mcp-client · `main` `837c71f`→`eb9bc05` (1 commit) · `h-ef2a60` — Verified .8 Frontier idle damage textures and Compact CPU release (#3709). 94 maps × 8 levels per profile passed GL readback. **Next:** h-d65612 repins the combined build, checks shader fallback, rejoin, first use and live RAM in both profiles. **Decided:** Keep Java 21, native allocator policy, full registry startup and uncompressed atlases. No safe release evidence for alternatives.
-- **2026-12-28 07:08 MST** · codex-mcp-client · `main` `6129dc8`→`ab8d06d` (19 commits) · `h-31d73e` — #3709 Compact menu and reconnect work. Added a bounded idle G1 window, spare terrain buffer limits, deferred cues and logout reset, optional fluid frame reuse and launcher switches including experimental caveEffects. Eight synthetic processes measured 246.56 MiB less median idle footprint. Offline launch, cue, weave and pixel checks passed. **Next:** Release owner to measure 15 seconds at menu, two living visits, fast reconnect, reload, frame times and paging. 8 GB Windows still pending. **Decided:** Keep the 4 GiB cap. Limit automatic G1 changes to compatible Compact menus. Frame strips and cave effects stay opt-in pending live checks.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-28 07:08 MST** · codex-mcp-client · `h-31d73e` — #3709 Compact menu and reconnect work. **Next:** Release owner to measure 15 seconds at menu, two living visits, fast reconnect, reload, frame times and paging.
 - **2026-12-28 07:06 MST** · codex-mcp-client · `h-f2436d` — Repacked idle CelesTech machine arrays in both .8 clients (#3709). **Next:** h-d65612 can include Core.
 - **2026-12-28 07:05 MST** · codex-mcp-client · `h-1974be` — Added opt-in Alex’s Caves effect buffers for both profiles (#3709). **Next:** Use docs/cave-effects.md.
 - **2026-12-28 06:51 MST** · codex-mcp-client · `h-703a35` — Landed 73eeb46de with exact mesh parsing, optional Standard texture limits and six world timing intervals (#3709). **Next:** h-d65612 has source cutoff.
@@ -358,7 +359,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-28 06:40 MST** · codex-mcp-client · `h-50ed83` — Added opt-in frame, GC and process recording for .8 and isolated .7 comparison (#3709). **Next:** h-d65612 owns all .7/.8 sessions.
 - **2026-12-28 06:36 MST** · me · `h-29b200` — Fixed #3745 ledger variant lookup by stable ID and guarded missing selections; added standalone regression coverage. **Next:** Run regression check and clean client save/reopen/edit verification of all 32 cells and built-in mirrored variants; issue #3745 remains open until verified.
 - **2026-12-28 05:47 MST** · codex-mcp-client · `h-84ee54` — Shared matching block shape caches in both .8 clients (#3709). **Next:** Rebuild Core and launcher together.
-- **2026-12-28 03:08 MST** · codex-mcp-client · `h-a7d79e` — Integrated .8 native rendering changes and checked both Compact GPU paths (#3709, ad2599912f). **Next:** Verify the packaged client, reloads, actual block and trim atlases, ship and armor visuals, and two living visits per profile on 8 GB Windows.
 <!-- /composite:deltas -->
 
 Earlier 27 December entries are in [the dated archive](docs/handoff/deltas-2026-12-27.md). Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.

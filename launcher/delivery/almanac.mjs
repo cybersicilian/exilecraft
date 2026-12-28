@@ -1,4 +1,4 @@
-import {atlas,atlasStyle,pinIcon,globe,surface} from "./atlas.mjs";
+import {atlas,atlasStyle,pinIcon,globe,surface,overlayGroup} from "./atlas.mjs";
 // Standard game calendar from Reckonings.FALL. The event date and overworld day can diverge.
 const months="Thaw Sowing Blossom Haying Highsun Reaping Cider Leaffall Salting Frost Longnight Hunger".split(" ");
 const seasons=["Spring","Summer","Autumn","Winter"];
@@ -71,8 +71,9 @@ function registry(s) {
       const place="day" in r, key=place?"Places":r.kind;
       const coords=mapped.get(i);
       const symbol=place?pinIcon(r.kind):icon(key);
-      const title=symbol+`<span><b>${esc(r.name)}</b><small>${place?r.kind+(coords?" · "+globe[coords.id].name:""):verbs[key]}</small></span>`;
-      const name=coords?`<button class="destination" data-site="${i}" data-jump="${i}" data-layer="${coords.id}" data-x="${coords.x}" data-z="${coords.z}" title="Locate in ${globe[coords.id].name}" aria-label="Locate ${esc(r.name)} in ${globe[coords.id].name}">${title}</button>`:`<div>${title}</div>`;
+      const range=r.levels?" · Lv "+r.levels.join("–"):"";
+      const title=symbol+`<span><b>${esc(r.name)}</b><small>${place?r.kind+range+(coords?" · "+globe[coords.id].name:""):verbs[key]}</small></span>`;
+      const name=coords?`<button class="destination" data-overlay="${overlayGroup(r.kind)}" data-range="${range}" data-site="${i}" data-jump="${i}" data-layer="${coords.id}" data-x="${coords.x}" data-z="${coords.z}" title="Locate in ${globe[coords.id].name}" aria-label="Locate ${esc(r.name)} in ${globe[coords.id].name}">${title}</button>`:`<div>${title}</div>`;
       return `<tr data-kind="${key}"><td>${name}</td><td>${place?"Day "+fmt(r.day):"× "+fmt(r.count)}</td></tr>`;
     }).join("")}</tbody></table>
     <p class="blank" id="empty" ${rows.length?"hidden":""}>${rows.length?"No matching discoveries.":"The first find will appear after the world saves."}</p></div>
@@ -107,8 +108,8 @@ export function almanac(s){
 export const live=`(function client(){
   const q=s=>document.querySelector(s);
   function filter(){
-    const group=q("[aria-pressed=true]").dataset.group;
-    const term=q("input").value.trim().toLowerCase();
+    const group=q("[data-group][aria-pressed=true]").dataset.group;
+    const term=q("#finds input").value.trim().toLowerCase();
     let found=false;
     for(const row of document.querySelectorAll("tbody tr")){
       row.hidden=(group!=="All"&&row.dataset.kind!==group)||!row.textContent.toLowerCase().includes(term);
@@ -131,12 +132,12 @@ export const live=`(function client(){
   function wire(){
     if(!q("#finds")) return;
     for(const button of document.querySelectorAll("[data-group]")) button.onclick=()=>{
-      q("[aria-pressed=true]").setAttribute("aria-pressed","false");
+      q("[data-group][aria-pressed=true]").setAttribute("aria-pressed","false");
       button.setAttribute("aria-pressed","true");filter();
     };
     q("#order").onclick=reverse;
     for(const jump of document.querySelectorAll("[data-jump]")) jump.onclick=()=>q("explorer-map")?.jump(jump.dataset.jump);
-    q("input").oninput=filter;
+    q("#finds input").oninput=filter;
     q("#history select").onchange=year;
     filter();year();
   }
@@ -150,7 +151,7 @@ export const live=`(function client(){
       const next=new DOMParser().parseFromString(await res.text(),"text/html").querySelector("main");
       if(!next||editing()) return;
       const focus=document.activeElement;
-      const cat=q("[aria-pressed=true]")?.dataset.group||"All",term=q("input")?.value||"",y=q("#history select")?.value;
+      const cat=q("[data-group][aria-pressed=true]")?.dataset.group||"All",term=q("#finds input")?.value||"",y=q("#history select")?.value;
       const old=q("#order")?.title==="Oldest first";
       const positions=Array.from(document.querySelectorAll(".scroll"),el=>el.scrollTop);
       const camera=q("explorer-map")?.camera?.();
@@ -158,8 +159,8 @@ export const live=`(function client(){
       q("main").replaceWith(next);
       q("explorer-map")?.restore?.(camera);
       if(inMap) q(".viewport")?.focus({preventScroll:true});
-      if(!q("input")) return;
-      q("input").value=term;
+      if(!q("#finds input")) return;
+      q("#finds input").value=term;
       if(y) q("#history select").value=y;
       if(q("#history select").selectedIndex<0) q("#history select").selectedIndex=0;
       wire();

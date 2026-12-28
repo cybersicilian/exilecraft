@@ -80,7 +80,8 @@ class AtlasTest(unittest.TestCase):
 
     def test_report_matches_discoveries_and_old_pack(self):
         body=dict(Dimension=atlas.OVERWORLD,playerGameType=0,Pos=[-0.1,90,31.75])
-        body['NeoForgeData']={'exile_wilderness:landmarks':{
+        body['NeoForgeData']={'exile_wilderness:places':{'region:1':dict(x=20,z=14,name='Ash',lo=12,hi=38)},
+                              'exile_wilderness:landmarks':{
             'village:1':dict(x=789,z=-598,name='Fir Hill'),
             'village:2':dict(x=0,z=0,charted=True,name='Unknown')}}
         data={'level.dat':{'Data':dict(LastPlayed=1000,DayTime=500)},
@@ -94,7 +95,8 @@ class AtlasTest(unittest.TestCase):
                 path.parent.mkdir(exist_ok=True)
                 path.touch()
             report=world_page.snapshot(root,[1,8])
-            self.assertEqual(report['atlas']['pins'],[[1,789,-598]])
+            self.assertEqual(report['atlas']['pins'],[[0,20,14],[1,789,-598]])
+            self.assertEqual(report['sites'][0]['levels'],[12,38])
             cells={(x//16,z//16) for x,z,_,_ in report['atlas']['tiles']}
             self.assertEqual(len(cells),50)
             self.assertTrue({(-3,-1),(1,3),(5,0),(9,4)}<=cells)
@@ -182,6 +184,31 @@ class AtlasTest(unittest.TestCase):
         self.assertEqual(report()['layers'][dim]['tiles'][0][3].count('.'),16383)
         data['dimension']=atlas.OVERWORLD
         self.assertNotIn('layers',report())
+
+    def test_public_overlays_require_visible_chunks_and_hide_targets(self):
+        def packed(x,z):
+            return (x<<38)|((z&0x3ffffff)<<12)|24
+        dim='minecraft:the_nether'
+        layer=dict(tiles=[[-16,0,1,'F'*256]],pins=[])
+        report=dict(tiles=[[-16,0,1,'.'+'F'*255]],pins=[],layers={dim:layer},limited=False)
+        data={'exile_legends_realm_marks':dict(stones={'a':dict(pos=packed(-15,1)),'b':dict(pos=packed(-16,0))},
+            banners={'private':dict(pos=packed(-8,3),arms=0x345)}),
+            'exile_legends_toll_posts':dict(posts={'b':dict(pos=packed(5,0))}),
+            'exile_commons_settlements':dict(towns=[dict(id=[1,2,3,4],name='private',capital=1,
+                dim=atlas.OVERWORLD,center=packed(-4,15))]),
+            'exile_legends_invasions':dict(active=dict(center=[-12,61,2],target=[301,999,123],dim=dim,
+                id='private',alive=[dict(at=800)],siegeWar=1,siegeTown=0),herald=dict(town=[1,2,3,4]))}
+        atlas.overlays(report,data.get)
+        self.assertEqual(layer['marks'],[['Siege',-8,8]])
+        self.assertEqual(report['marks'],[['Herald',-8,8],['Capital',-4,15],['Seat',-8,3,69],['Boundary',-15,1]])
+        self.assertNotIn('private',json.dumps(report))
+        self.assertNotIn('999',json.dumps(report))
+        blank=dict(tiles=[],pins=[],limited=False)
+        atlas.overlays(blank,data.get)
+        self.assertNotIn('marks',blank)
+        self.assertEqual(atlas.column(packed(-12,-102)),(-12,-102))
+        rows=world_page.locations({'village@minecraft:the_nether@42':{'day':2}}, {})
+        self.assertEqual(rows[0][1]['kind'],'Village')
 
     def test_visits_stay_with_world(self):
         with TemporaryDirectory() as folder,patch.dict(os.environ,STATE_DIRECTORY=folder):

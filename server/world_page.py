@@ -15,7 +15,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 if not Path(__file__).with_name('templates.py').exists():
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools/structures'))
 from templates import read_nbt
-from world_atlas import Exploration, minimum_view
+from world_atlas import Exploration, minimum_view, overlays
 
 LIMIT = 32 * 1024 * 1024
 # Only fixed descriptions. Never publish raw notes, personal names, coordinates or arbitrary arguments.
@@ -91,7 +91,7 @@ def knowledge(body, known, places, atlas):
 def locations(firsts, places):
     rows = []
     for ident, record in firsts.items():
-        group = ident.split(':')[0]
+        group = ident.split('@',1)[0].split(':',1)[0]
         kind = group.title() if group in {'village','river','peak','region','lake','land','sea'} else 'Landmark'
         rows.append((ident,dict(name=places.get(ident,kind), kind=kind, day=record['day'])))
     return sorted(rows, key=lambda r: (-r[1]['day'], r[1]['name'],r[0]))
@@ -151,6 +151,9 @@ def snapshot(world, online):
         atlas.visit_log(discoveries['visited'])
         atlas.visit_layers(discoveries.get('visitedLayers',{}))
     geography=atlas.render(world,[ident for ident,_ in sites[:250]],read,read_nbt)
+    overlays(geography,saved)
+    for ident,site in sites[:250]:
+        if ident in atlas.levels: site['levels']=atlas.levels[ident]
     events = timeline(saved('exile_legends_chronicle').get('entries', []), known)
     items, distance = finds(read(p, nbt=False)['stats'] for p in sorted(world.glob('stats/*.json')))
     ticks = level['DayTime']

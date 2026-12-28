@@ -1,5 +1,5 @@
 import {secret} from "./friends.mjs";
-import {atlasClient,globe,surface} from "./atlas.mjs";
+import {atlasClient,globe,surface,symbols} from "./atlas.mjs";
 import {almanac,live} from "./almanac.mjs";
 
 const key="world/current.json";
@@ -15,28 +15,46 @@ const date=n=>integer(n,-10000000,10000000);
 function validAtlas(a,sites) {
   const coord=n=>integer(n,-30002048,30002048);
   const ids=new Set();
-  let sheets=0,chunks=0;
-  function layer(map){
+  let sheets=0,chunks=0,count=0;
+  function layer(map,id){
+    const visible=new Map();
+    if(!map || typeof map!=="object" || Array.isArray(map)) return false;
+    const fields=["pins","tiles"];
+    if(id===surface) {
+      fields.push("limited");
+      if(Object.hasOwn(map,"layers")) fields.push("layers");
+    }
+    if(Object.hasOwn(map,"marks")) fields.push("marks");
+    if(!row(map,fields)) return false;
     if (!list(map.pins,sites.length,p=>{
       if (!Array.isArray(p)||p.length!==3||!integer(p[0],0,sites.length-1)||ids.has(p[0])) return false;
       ids.add(p[0]);
       return coord(p[1]) && coord(p[2]);
     })) return false;
-    return list(map.tiles,4144,t=>{
+    if(!list(map.tiles,4144,t=>{
       if (!Array.isArray(t)||t.length!==4) return false;
       const [x,z,step,ink]=t;
       if (!coord(x)||!coord(z)||![1,2,4,8,16].includes(step)||typeof ink!=="string") return false;
       if (ink.length===16384) {if (++sheets>48) return false;}
       else if (ink.length!==256||step!==1||x%16||z%16||++chunks>4096) return false;
+      else visible.set(x+","+z,ink);
       return /^[.E-h]+$/.test(ink) && /[E-h]/.test(ink);
+    })) return false;
+    return !Object.hasOwn(map,"marks")||list(map.marks,256,m=>{
+      if(++count>256||!Array.isArray(m)) return false;
+      const [kind,x,z,arms]=m;
+      if(typeof kind!=="string"||!Object.hasOwn(symbols,kind)||!coord(x)||!coord(z)) return false;
+      if(kind==="Seat"?m.length!==4||!integer(arms,0,255):m.length!==3) return false;
+      const x0=Math.floor(x/16)*16,z0=Math.floor(z/16)*16,ink=visible.get(x0+","+z0);
+      if(!ink) return false;
+      if(symbols[kind].group==="Invasions") return x===x0+8&&z===z0+8;
+      return (id===surface||kind==="Capital")&&ink[(z-z0)*16+x-x0]!==".";
     });
   }
-  const fields=["pins","tiles","limited"];
-  if (!a||typeof a.limited!=="boolean"||!layer(a)) return false;
-  if (row(a,fields)) return true;
-  return row(a,[...fields,"layers"]) && a.layers && typeof a.layers==="object" && !Array.isArray(a.layers) &&
-    Object.entries(a.layers).every(([id,m])=>id!==surface && Object.hasOwn(globe,id) &&
-      row(m,["pins","tiles"]) && layer(m));
+  if(!a||typeof a.limited!=="boolean"||!layer(a,surface)) return false;
+  if(!Object.hasOwn(a,"layers")) return true;
+  return a.layers && typeof a.layers==="object" && !Array.isArray(a.layers) &&
+    Object.entries(a.layers).every(([id,m])=>id!==surface && Object.hasOwn(globe,id) && layer(m,id));
 }
 
 // Reject unknown fields at every level. The public route cannot select arbitrary bucket keys.
@@ -46,7 +64,9 @@ export function valid(s) {
     list(s.online,2,n=>integer(n,0,10000)) && s.online.length===2 && s.online[1]>0 &&
     integer(s.day) && (s.date===null||date(s.date)) && integer(s.minute,0,1439) && integer(s.distance) &&
     ["Clear","Rain","Thunder"].includes(s.weather) && integer(s.saved) &&
-    list(s.sites,250,r=>row(r,["name","kind","day"]) && name(r.name) && integer(r.day) &&
+    list(s.sites,250,r=>(row(r,["name","kind","day"]) ||
+      (row(r,["name","kind","day","levels"]) && r.kind==="Region" && list(r.levels,2,n=>integer(n,0,100000)) &&
+        r.levels.length===2 && r.levels[0]<=r.levels[1])) && name(r.name) && integer(r.day) &&
       ["Region","River","Peak","Lake","Sea","Village","Land","Landmark"].includes(r.kind)) &&
     list(s.events,250,r=>row(r,["day","text"]) && date(r.day) && typeof r.text==="string" &&
       /^[\p{L} .,;’'–-]{1,220}$/u.test(r.text)) &&
