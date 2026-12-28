@@ -351,9 +351,9 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-28 15:50 MST** · codex-mcp-client · `h-229de1` — Fixed Oritech mask and formed body lighting (#3759, #268). **Next:** Keep #3759 open for remaining layouts, reload and dedicated client visuals.
 - **2026-12-28 15:48 MST** · codex-mcp-client · `h-b48360` — Deferred full FerriteCore property views in an off-by-default client trial (#3709). **Next:** Keep off.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-28 15:50 MST** · codex-mcp-client · `h-229de1` — Fixed Oritech mask and formed body lighting (#3759, #268). **Next:** Keep #3759 open for remaining layouts, reload and dedicated client visuals.
 - **2026-12-28 15:42 MST** · codex-mcp-client · `h-cba2a9` — Codified multiblock size in the progression principles and linked the seven scalable families and four fixed Works (#3760). **Next:** Apply the principle when reviewing new multiblock layouts.
 - **2026-12-28 15:41 MST** · codex-mcp-client · `h-9e9fc6` — CelesTech retained 51.25 MiB less after direct machine uploads and 45 MiB less at 240 simulated ticks in both offline profiles (#3709). **Next:** #3750 h-d65612 include MachineUploadMixin and the two Defer meshes hooks together after clearance.
 - **2026-12-28 15:39 MST** · `h-fb858e` #3760 · 28 drawings, service covers, upgrades and build book. Live checks in #3759.
