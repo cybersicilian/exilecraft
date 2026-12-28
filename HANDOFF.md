@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 11:22 MST, by codex-mcp-client: Tiered services on all 56 families, 1db6ae3f4a (#3759). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 11:25 MST, by codex-mcp-client: Compact opt-in class and texture attribution for #3709. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**2026-12-28 · [Compact residency](docs/compact-residency.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Private diagnostic only. Java 21 offline checks covered 90 packaged keys and a pinned skin class. Requires h-dcfb5f recording changes. Keep diagnostic flags out of timing runs. [#3750](https://github.com/cybersicilian/exilecraft/issues/3750) holds live RAM work with h-d65612.
 
 **2026-12-28 · [Advancement icons](docs/progression/advancements.md)** · All 1,230 entries across 32 tabs have distinct artwork within each tab at 16 px in the local wiki render. Route icons live in `tools/stages/spine.json`. Only display items changed in generated advancements. No game boot or deployment.
 
@@ -346,6 +348,8 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [28 December through 10:29 MST](docs/handoff/deltas-2026-12-28-am.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+
+- **2026-12-28 11:25 MST** · codex-mcp-client · `h-d75d52` — Compact opt-in class and texture attribution for #3709. **Next:** h-dcfb5f owns timing exclusions, Light and one Exo follow-up rn-0c3f46f0564701b442eb0344.
 - **2026-12-28 11:22 MST** · codex-mcp-client · `h-3e5f71` — Tiered services on all 56 families, 1db6ae3f4a (#3759). **Next:** Run service_fittings in the combined build.
 - **2026-12-28 11:22 MST** · codex-mcp-client · `h-6059b6` — Nether Stars sustain Battle and Peace with crimson blades and a jade lotus (#3712). **Next:** #3750 verify timed conversion, opposition, layer break/repair, paired beams, ten minutes plus reload and teardown.
 

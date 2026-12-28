@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.client.perf;
 import com.cybersicilian.exile_core.ExileCore;
 import java.util.stream.Collectors;
 import net.minecraft.client.Minecraft;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.client.gui.screens.DeathScreen;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -95,6 +96,72 @@ final class ClientFrameTrace {
                 .collect(Collectors.joining(","));
         s.mods = mods;
         s.commit();
+        if (s.compact && !probeFailed) {
+            try {
+                String keys = System.getProperty("exilecraft.diagnostic.textureKeys");
+                if (keys != null) {
+                    if (probe == null) probe = new Probe(keys);
+                    probe.record(s.sequence, id -> mc.getTextureManager().getTexture(id, null));
+                }
+            } catch (RuntimeException | LinkageError failed) {
+                probeFailed = true;
+                ExileCore.LOGGER.warn("Texture diagnostic unavailable ({})", failed.getClass().getSimpleName());
+            }
+        }
+    }
+
+    private static Probe probe;
+    private static boolean probeFailed;
+
+    /** A private diagnostic only. Never retain a texture, bind it, or request a missing upload. */
+    static final class Probe {
+        private final ResourceLocation[] ids;
+        private final String signature;
+
+        Probe(String keys) {
+            if (keys.length() > 16384) throw new IllegalArgumentException();
+            String[] entries = keys.split(",", -1);
+            if (entries.length > 128) throw new IllegalArgumentException();
+            ids = new ResourceLocation[entries.length];
+            for (int i = 0; i < entries.length; i++) {
+                String key = entries[i];
+                if (key.length() > 192 || key.contains("..") || (i > 0 && entries[i - 1].compareTo(key) >= 0)
+                        || !key.matches("(superbwarfare:textures/(overlay|crosshair)|exile_frontier:textures/entity)/[a-z0-9_./-]+[.]png"))
+                    throw new IllegalArgumentException();
+                ids[i] = ResourceLocation.parse(key);
+            }
+            signature = com.google.common.hash.Hashing.sha256().hashString(keys, java.nio.charset.StandardCharsets.UTF_8).toString();
+        }
+
+        void record(long sequence, java.util.function.Function<ResourceLocation, ?> lookup) {
+            var event = new Textures();
+            if (!event.isEnabled()) return;
+            event.sequence = sequence;
+            event.catalog = signature;
+            event.status = snapshot(lookup, net.minecraft.client.renderer.texture.SimpleTexture.class);
+            event.commit();
+        }
+
+        String snapshot(java.util.function.Function<ResourceLocation, ?> lookup, Class<?> simple) {
+            var seen = new java.util.IdentityHashMap<Object, Boolean>();
+            StringBuilder status = new StringBuilder(ids.length);
+            for (ResourceLocation id : ids) {
+                Object value = lookup.apply(id);
+                if (value == null) status.append('-');
+                else if (value.getClass() != simple) status.append('?');
+                else status.append(seen.put(value, Boolean.TRUE) == null ? 'S' : '=');
+            }
+            return status.toString();
+        }
+    }
+
+    // Instantiated only inside the explicit diagnostic and an already enabled frame/state recording.
+    @jdk.jfr.Name("exilecraft.CompactTextures")
+    @jdk.jfr.StackTrace(false)
+    static final class Textures extends jdk.jfr.Event {
+        long sequence;
+        String catalog;
+        String status;
     }
 
     static String shaders() {
