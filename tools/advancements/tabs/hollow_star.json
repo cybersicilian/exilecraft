@@ -248,7 +248,7 @@
       ],
       "icon": "minecraft:heavy_core",
       "title": "The Hollow Star",
-      "description": "Head south from the Landing to the Hollow Star. Watch where its attacks leave solid ground and cross the rubble to defeat it.",
+      "description": "Crouch and use a smithing table with both hands empty to check your gear. Head south from the Landing and cross the rubble where the Star leaves solid ground.",
       "criteria": [
         {
           "kind": "kill",
@@ -427,7 +427,7 @@
       "required": false,
       "icon": "minecraft:crying_obsidian",
       "title": "Hold the tear open",
-      "description": "Raise four crying obsidian pillars four blocks high under the lintel. Leave a 3×4 window around one rift. Strike the frame with a hammer, aim a laser at the rear port and use the front-left plate.",
+      "description": "Frame one rift in a 3×4 window. Four crying obsidian posts, four high, support the lintel. Hammer the frame. Aim a laser at the rear port. Crouch with both hands empty to check the front-left plate. Stand to cross.",
       "criteria": [
         {
           "kind": "hint",
@@ -811,7 +811,7 @@
       "icon": "minecraft:crying_obsidian",
       "title": "Stabilize a rift",
       "frame": "task",
-      "description": "Raise four crying obsidian pillars four blocks high under the lintel. Leave a 3×4 window around one rift. Strike the frame with a hammer, aim a laser at the rear port and use the front-left plate.",
+      "description": "Frame one rift in a 3×4 window. Four crying obsidian posts, four high, support the lintel. Hammer the frame. Aim a laser at the rear port. Crouch with both hands empty to check the front-left plate. Stand to cross.",
       "criteria": [
         {
           "kind": "advancement",
@@ -1099,7 +1099,7 @@
       "icon": "minecraft:heavy_core",
       "title": "The Hollow Star falls",
       "frame": "challenge",
-      "description": "Head south from the Landing to the Hollow Star. Watch where its attacks leave solid ground and cross the rubble to defeat it.",
+      "description": "Crouch and use a smithing table with both hands empty to check your gear. Head south from the Landing and cross the rubble where the Star leaves solid ground.",
       "criteria": [
         {
           "kind": "advancement",

@@ -68,6 +68,21 @@ class GuidanceTests(unittest.TestCase):
         p.settle()
         self.assertTrue(p.has(LAND + "mill_coop"))
 
+    def test_inspection_before_crossing_and_combat_on_both_routes(self):
+        source = Path(__file__).with_name("tabs") / "hollow_star.json"
+        nodes = json.loads(source.read_text(encoding="utf-8"))["nodes"]
+        for steps, terms in (
+            (("rift_stabilizer", "route_stabilizer"), ("front-left plate", "stand", "cross")),
+            (("hollow_star", "route_star"), ("smithing table", "gear", "south")),
+        ):
+            for step in steps:
+                with self.subTest(step=step):
+                    key = self.advs[STAR + step]["display"]["description"]["translate"]
+                    hint = self.lang["exile_frontier"][key]
+                    self.assertEqual(hint, nodes[step]["description"])
+                    for term in ("crouch", "both hands empty", *terms):
+                        self.assertIn(term, hint.lower())
+
     def test_frame_requires_each_core_and_firing_precedes_arrival(self):
         step = self.advs[STAR + "route_cores"]
         cores = [c["conditions"]["advancements"] for k, c in step["criteria"].items()
