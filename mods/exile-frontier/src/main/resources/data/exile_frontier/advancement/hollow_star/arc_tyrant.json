@@ -8,7 +8,7 @@
   "parent": "exile_frontier:hollow_star/root",
   "display": {
     "icon": {
-      "id": "minecraft:lightning_rod"
+      "id": "exile_frontier:fulgurium_ingot"
     },
     "title": {
       "translate": "exile_frontier.adv.hollow_star.arc_tyrant"

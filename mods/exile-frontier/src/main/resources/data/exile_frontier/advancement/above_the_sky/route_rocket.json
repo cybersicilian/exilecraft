@@ -8,7 +8,7 @@
   "parent": "exile_frontier:above_the_sky/route_titanium",
   "display": {
     "icon": {
-      "id": "rocketnautics:rocket_thruster"
+      "id": "rocketnautics:titanium_nozzle"
     },
     "title": {
       "translate": "exile_frontier.adv.above_the_sky.route_rocket"

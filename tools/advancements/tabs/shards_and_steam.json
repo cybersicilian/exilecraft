@@ -74,7 +74,7 @@
         "route_boiler"
       ],
       "frame": "challenge",
-      "icon": "create:fluid_tank",
+      "icon": "create:steam_engine",
       "title": "Steam Engine",
       "description": "Place a Fluid Tank and two Steam Engines. To run both engines, attach them to one boiler, pump in water and heat it with two Blaze Burners.",
       "criteria": [
@@ -122,7 +122,7 @@
     "ejector": {
       "pillar": "store",
       "parent": "arm",
-      "icon": "create:weighted_ejector",
+      "icon": "create:depot",
       "title": "Weighted Ejector",
       "description": "Place a Weighted Ejector. Craft it at the Workbench with brass sheets, lead, depots and cogwheels. Select a landing spot before placing it to aim the items it launches.",
       "criteria": [
@@ -323,7 +323,9 @@
       "required": false,
       "icon": "legendary_monsters:eye_of_many_ribs",
       "title": "The Ancient Guardian",
-      "recipe_items": ["legendary_monsters:eye_of_many_ribs"],
+      "recipe_items": [
+        "legendary_monsters:eye_of_many_ribs"
+      ],
       "description": "Use an Eye of Many Ribs to find the Ancient Stronghold in dark forests and taigas. In a 3×3 grid, center an ender pearl. Put a dripstone block above and below it and an iron ingot on each side. Leave the corners empty.",
       "criteria": [
         {
@@ -378,7 +380,7 @@
       "pillar": "magic",
       "hidden": true,
       "required": false,
-      "icon": "exile_core:gravebell_bloom",
+      "icon": "exile_core:nightlace_bloom",
       "title": "Gravebell",
       "description": "Gravebells grow wild in dark forests and other eerie places, and open only at night under a full moon, or with a coaxing draught. Use an open one to pick it.",
       "criteria": [
@@ -817,7 +819,7 @@
       "pillar": "fight",
       "frame": "challenge",
       "required": false,
-      "icon": "exile_frontier:harmonizer",
+      "icon": "exile_frontier:shardglass_cluster",
       "title": "The Backlash",
       "description": "When a Harmonizer drives the Dissonance back, shardlings march straight on the machine. Hold the perimeter until the last wave breaks.",
       "criteria": [
@@ -2110,7 +2112,7 @@
       "frame": "challenge",
       "title": "Two Wards, One Watch",
       "description": "Forge a frostward ring from silver and a permafrost shard. Collect frostspine in the cold, learn five brew effects and treat an injured limb with a bandage or splint.",
-      "icon": "irons_spellbooks:frostward_ring",
+      "icon": "exile_core:frostspine_bloom",
       "criteria": [
         {
           "kind": "have",
@@ -2138,7 +2140,7 @@
     "route_bellbronze": {
       "pillar": "fight",
       "required": true,
-      "icon": "exile_frontier:bellbronze_ingot",
+      "icon": "exile_frontier:tuned_core",
       "title": "Bellbronze and the Tuned Core",
       "frame": "task",
       "description": "Pick up a Bellbronze Ingot and the Tuned Core after defeating the Tolling Ring. Each fighter gets a core.",
@@ -2156,7 +2158,7 @@
     "route_precision": {
       "pillar": "power",
       "required": true,
-      "icon": "create:precision_mechanism",
+      "icon": "create:cogwheel",
       "title": "Precision mechanism",
       "frame": "task",
       "description": "Make a Precision Mechanism. Start with a gold sheet on a depot. Use deployers to add a small cogwheel, a large cogwheel and an iron nugget, in that order. Repeat until the mechanism is complete.",
@@ -2175,7 +2177,7 @@
     "route_cupel": {
       "pillar": "make",
       "required": true,
-      "icon": "exile_core:cupel_hearth",
+      "icon": "exile_core:silver_gear",
       "title": "Set up a cupel hearth",
       "frame": "task",
       "description": "Place a Cupel Hearth next to a Chemist’s Bench with a lit fire. Craft the hearth with four bricks, bone ash and an iron plate. Heat four lead ingots with bone ash to get two silver nuggets.",
@@ -2193,7 +2195,7 @@
     "route_grey": {
       "pillar": "make",
       "required": true,
-      "icon": "chemlib:lead_ingot",
+      "icon": "chemlib:silver_metal_block",
       "title": "Lead and silver",
       "frame": "task",
       "description": "Mine lead in limestone or sandstone from Y −16 to 64. Cupel it with bone ash for silver, or seek silver in limestone or andesite from Y −48 to 40. Collect both ingots.",
@@ -2231,7 +2233,7 @@
     "route_boiler": {
       "pillar": "power",
       "required": true,
-      "icon": "create:fluid_tank",
+      "icon": "create:blaze_burner",
       "title": "A boiler with water and heat",
       "frame": "task",
       "description": "Place a Fluid Tank and a pump. Pump water into the tank and heat it from below with a Blaze Burner, fire or lava. Check the boiler gauge to see what it still needs.",
@@ -2250,7 +2252,7 @@
     "route_steam": {
       "pillar": "power",
       "required": true,
-      "icon": "create:fluid_tank",
+      "icon": "create:flywheel",
       "title": "Steam engine",
       "frame": "challenge",
       "description": "Place a Fluid Tank and two Steam Engines. To run both engines, attach them to one boiler, pump in water and heat it with two Blaze Burners.",
@@ -2269,7 +2271,7 @@
     "route_battery": {
       "pillar": "power",
       "required": true,
-      "icon": "create_connected:kinetic_battery",
+      "icon": "create_connected:brake",
       "title": "Kinetic battery",
       "frame": "task",
       "description": "Place a Kinetic Battery to store spare power from a spinning shaft. A precision mechanism, iron sheets, a brass casing, lead and a large cogwheel make eight batteries.",
@@ -2285,7 +2287,7 @@
     "route_arm": {
       "pillar": "store",
       "required": true,
-      "icon": "create:mechanical_arm",
+      "icon": "create:brass_hand",
       "title": "Mechanical arm",
       "frame": "task",
       "description": "Place a Mechanical Arm. Craft it at the Workbench with brass sheets, brass casings, an electron tube and a precision mechanism. Select the pickup and delivery points before placing it.",
@@ -2352,7 +2354,7 @@
     "route_backpack": {
       "pillar": "store",
       "required": true,
-      "icon": "sophisticatedbackpacks:backpack",
+      "icon": "sophisticatedbackpacks:pickup_upgrade",
       "title": "A backpack",
       "frame": "task",
       "description": "Sew a backpack at the loom with 2 Dry Leather, 2 string, 2 iron ingots and a Tuned Core. Hang leather below 30% humidity to dry it.",
@@ -2371,7 +2373,7 @@
     "route_mercury": {
       "pillar": "magic",
       "required": true,
-      "icon": "chemlib:mercury",
+      "icon": "chemlib:mercury_bucket",
       "title": "Quicksilver",
       "frame": "task",
       "description": "Crush cinnabar ore with crushing wheels for mercury sulfide dust. Distil it in a Retort (copper ingot over pane, bottle, pane) set against your Chemist's Bench room, with a fire lit by it.",
@@ -2390,7 +2392,7 @@
     "route_tome": {
       "pillar": "magic",
       "required": true,
-      "icon": "irons_spellbooks:iron_spell_book",
+      "icon": "irons_spellbooks:arcane_essence",
       "title": "Ironbound tome",
       "frame": "task",
       "description": "Weave wool and arcane essence into Arcane Cloth. Heat common ink with silver in a mixer for Uncommon Ink. Bind both with paper, four leather and two gold ingots to make the iron spell book.",
@@ -2406,7 +2408,7 @@
     "route_ward": {
       "pillar": "magic",
       "required": true,
-      "icon": "irons_spellbooks:frostward_ring",
+      "icon": "irons_spellbooks:permafrost_shard",
       "title": "Ward ring",
       "frame": "task",
       "description": "Make a ward ring at the Arcana Bench. Combine silver with a spore blossom or flowering azalea for a Poisonward Ring, or with a Permafrost Shard for a Frostward Ring.",
@@ -2422,7 +2424,7 @@
     "route_ranged": {
       "pillar": "fight",
       "required": true,
-      "icon": "tconstruct:crossbow",
+      "icon": "tconstruct:arrow",
       "title": "A crossbow or revolver",
       "frame": "task",
       "description": "Whittle a limb and grip and cut a bowstring for a crossbow. If you prefer powder, use the assembly bench to make a revolver or blunderbuss.",
@@ -2459,7 +2461,7 @@
     "route_cave_map": {
       "pillar": "explore",
       "required": true,
-      "icon": "alexscaves:cave_map",
+      "icon": "alexscaves:cave_tablet",
       "title": "A cave biome map",
       "frame": "task",
       "description": "Get a Cave Biome Map and enter a cave biome. Look near Y 0 for an Underground Cabin. Solve a Cave Tablet at the Spelunkery Table inside, then turn the codex into a map and follow it.",
@@ -2477,7 +2479,7 @@
     "route_cave": {
       "pillar": "explore",
       "required": true,
-      "icon": "alexscaves:amber_curiosity",
+      "icon": "alexscaves:cave_codex",
       "title": "Recover a cave curio or ride a Subterranodon",
       "frame": "task",
       "description": "Enter a cave biome and bring back a curio such as amber. In the Primordial Caves you can instead hatch a Subterranodon egg, raise the animal and ride it.",
@@ -2493,7 +2495,7 @@
     "route_conduit": {
       "pillar": "explore",
       "required": true,
-      "icon": "minecraft:heart_of_the_sea",
+      "icon": "minecraft:conduit",
       "title": "Heart of the sea and a conduit",
       "frame": "task",
       "description": "Find a Heart of the Sea in buried treasure using a map from a shipwreck or ocean ruin. Craft a Conduit with the heart, eight nautilus shells and four silver plates. Place the Conduit.",
@@ -2509,7 +2511,7 @@
     "route_feast": {
       "pillar": "survive",
       "required": true,
-      "icon": "farmersdelight:roast_chicken_block",
+      "icon": "farmersdelight:roast_chicken",
       "title": "Share a feast or secure an outpost deed",
       "frame": "task",
       "description": "Set out a feast such as roast chicken or stuffed pumpkin. To found an outpost instead, surround an ink sac with four sheets of paper for a deed.",
@@ -2527,7 +2529,7 @@
     "route_raid": {
       "pillar": "fight",
       "required": true,
-      "icon": "minecraft:bell",
+      "icon": "minecraft:ominous_bottle",
       "title": "Hold the line",
       "frame": "task",
       "description": "Win a village raid, or stay in a town through all four waves of a Hollowed Muster. Since the Ring fell, a Muster can come to any town.",
@@ -2543,7 +2545,7 @@
     "route_dissonance": {
       "pillar": "explore",
       "required": true,
-      "icon": "exile_frontier:sour_turf",
+      "icon": "exile_frontier:sour_vein",
       "title": "Find the Dissonance",
       "frame": "task",
       "description": "Enter the Dissonance. Look for violet ground in the Settling. Water, a gap in the ground, a border of bellbronze or a planted chime lily can stop it spreading.",
@@ -2564,7 +2566,7 @@
     "route_hearts": {
       "pillar": "explore",
       "required": true,
-      "icon": "exile_frontier:discord_heart",
+      "icon": "exile_frontier:sour_shardglass",
       "title": "Hold a Discord Heart or share the Matriarch kill",
       "frame": "task",
       "description": "Follow the chimes. The third natural Heart broken across the world calls the Matriarch. Hold a Heart or share her kill. Replanted Hearts do not advance the count.",
@@ -2585,7 +2587,7 @@
     "route_matriarch": {
       "pillar": "fight",
       "required": true,
-      "icon": "exile_frontier:splinter_core",
+      "icon": "exile_frontier:splinter_fang",
       "title": "The Splinter Matriarch falls",
       "frame": "challenge",
       "description": "Gather before the third natural Heart breaks anywhere in the world. Snap the pegs supporting her web and attack as she falls.",

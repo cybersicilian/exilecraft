@@ -8,7 +8,7 @@
   "parent": "exile_frontier:warden/route_cinderite",
   "display": {
     "icon": {
-      "id": "satiscraftory:resource_scanner"
+      "id": "satiscraftory:miner_mk1"
     },
     "title": {
       "translate": "exile_frontier.adv.warden.route_richness"

@@ -3,7 +3,7 @@
   "mod": "exile_core",
   "title": "The Apiary",
   "description": "Catch wild bees, house them in an apiary, breed new lines and read their traits under a microscope.",
-  "icon": "complicated_bees:princess",
+  "icon": "minecraft:honeycomb",
   "background": "exile_core:textures/gui/advancements/backgrounds/apiary.png",
   "opens": [
     {

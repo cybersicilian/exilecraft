@@ -2,7 +2,7 @@
   "parent": "exile_frontier:ender_dragon/route_gate",
   "display": {
     "icon": {
-      "id": "minecraft:end_stone"
+      "id": "minecraft:chorus_flower"
     },
     "title": {
       "translate": "exile_frontier.adv.ender_dragon.route_end"

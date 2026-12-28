@@ -2,7 +2,7 @@
   "parent": "exile_frontier:warden/route_deep_dark",
   "display": {
     "icon": {
-      "id": "minecraft:echo_shard"
+      "id": "minecraft:recovery_compass"
     },
     "title": {
       "translate": "exile_frontier.adv.warden.route_echo"

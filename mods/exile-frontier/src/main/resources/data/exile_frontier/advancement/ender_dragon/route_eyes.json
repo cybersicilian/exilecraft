@@ -2,7 +2,7 @@
   "parent": "exile_frontier:ender_dragon/route_star",
   "display": {
     "icon": {
-      "id": "minecraft:ender_eye"
+      "id": "minecraft:blaze_powder"
     },
     "title": {
       "translate": "exile_frontier.adv.ender_dragon.route_eyes"

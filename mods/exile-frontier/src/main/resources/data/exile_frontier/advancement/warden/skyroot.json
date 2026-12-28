@@ -8,7 +8,7 @@
   "parent": "exile_frontier:warden/aether",
   "display": {
     "icon": {
-      "id": "aether:skyroot_planks"
+      "id": "aether:golden_amber"
     },
     "title": {
       "translate": "exile_frontier.adv.warden.skyroot"

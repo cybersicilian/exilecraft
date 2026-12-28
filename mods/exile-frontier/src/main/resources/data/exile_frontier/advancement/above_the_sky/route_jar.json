@@ -8,7 +8,7 @@
   "parent": "exile_frontier:above_the_sky/route_outer",
   "display": {
     "icon": {
-      "id": "ars_additions:ender_source_jar"
+      "id": "ars_additions:wayfinder"
     },
     "title": {
       "translate": "exile_frontier.adv.above_the_sky.route_jar"

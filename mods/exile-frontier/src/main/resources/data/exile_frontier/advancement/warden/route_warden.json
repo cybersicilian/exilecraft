@@ -2,7 +2,7 @@
   "parent": "exile_frontier:warden/route_bell",
   "display": {
     "icon": {
-      "id": "minecraft:sculk_shrieker"
+      "id": "exile_frontier:warden_carapace"
     },
     "title": {
       "translate": "exile_frontier.adv.warden.route_warden"

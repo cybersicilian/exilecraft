@@ -8,7 +8,7 @@
   "parent": "exile_frontier:tolling_ring/root",
   "display": {
     "icon": {
-      "id": "tfmg:coal_coke"
+      "id": "tfmg:coal_coke_block"
     },
     "title": {
       "translate": "exile_frontier.adv.tolling_ring.route_coke"

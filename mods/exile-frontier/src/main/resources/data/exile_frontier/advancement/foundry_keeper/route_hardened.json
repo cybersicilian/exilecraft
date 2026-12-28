@@ -8,7 +8,7 @@
   "parent": "exile_frontier:foundry_keeper/route_obsidian",
   "display": {
     "icon": {
-      "id": "exile_core:hardened_conduit_facade"
+      "id": "exile_core:factory_wall"
     },
     "title": {
       "translate": "exile_frontier.adv.foundry_keeper.route_hardened"

@@ -8,7 +8,7 @@
   "parent": "exile_frontier:wither/root",
   "display": {
     "icon": {
-      "id": "oritech:powered_furnace_block"
+      "id": "oritech:magnetic_coil"
     },
     "title": {
       "translate": "exile_frontier.adv.wither.route_current"

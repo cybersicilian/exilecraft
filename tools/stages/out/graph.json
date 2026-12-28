@@ -5458,7 +5458,7 @@
    "exists": false,
    "hidden": false,
    "title": "A Star in Stone",
-   "description": "Use a Nether Star on the front basin of a formed Ritual Cairn. Its aura reaches farther with each complete layer.",
+   "description": "Use a Nether Star on the front basin of a formed Ritual Cairn. Channel a rite from the Star page to bind an aura. Each layer extends its reach.",
    "pillar": "survive",
    "criteria": [
     "Supercharge a Ritual Cairn"
@@ -37141,6 +37141,7 @@
       "ref": "landfall/awake"
      }
     ],
+    "icon": "minecraft:compass",
     "needs": []
    },
    {
@@ -37155,6 +37156,7 @@
      }
     ],
     "description": "Gather 3 logs, 3 plant fibre and a loose stone, or pick a wild herb such as mandrake. Save the stone for knapping and the fibre for binding your tool.",
+    "icon": "exile_tinkers:loose_stone",
     "needs": [
      "0/awake"
     ]
@@ -37167,6 +37169,7 @@
       "ref": "landfall/edge"
      }
     ],
+    "icon": "tconstruct:small_blade",
     "needs": [
      "0/hands"
     ]
@@ -37179,6 +37182,7 @@
       "ref": "landfall/stump"
      }
     ],
+    "icon": "minecraft:stick",
     "needs": [
      "0/edge"
     ],
@@ -37194,6 +37198,7 @@
       "ref": "landfall/twist"
      }
     ],
+    "icon": "exile_tinkers:cordage",
     "needs": [
      "0/hands"
     ]
@@ -37213,6 +37218,7 @@
      }
     ],
     "description": "Whittle a handle from a stick. On the stump, fit a blade for a dagger, or bind a blade or axe head to the handle for a spear or hand axe. Strike the joint with a loose rock.",
+    "icon": "tconstruct:tool_handle",
     "needs": [
      "0/stump",
      "0/cordage"
@@ -37226,6 +37232,7 @@
       "ref": "landfall/fire"
      }
     ],
+    "icon": "minecraft:campfire",
     "needs": [
      "0/first_tool"
     ]
@@ -37242,6 +37249,7 @@
      }
     ],
     "description": "Stay near your fire until night falls, or hunt a night monster. A zombie, skeleton, stray, husk, spider or creeper drops the beads you’ll need to inlay your stump.",
+    "icon": "minecraft:spider_eye",
     "needs": [
      "0/fire"
     ]
@@ -37254,6 +37262,7 @@
       "ref": "landfall/keep"
      }
     ],
+    "icon": "exile_core:stockpile_stake",
     "needs": [
      "0/fire"
     ]
@@ -37273,6 +37282,7 @@
      }
     ],
     "description": "Pick a mushroom in a shady forest, reel in a fish, or hunt two grazing animals. For the hunting route, collect two rawhide strips and bind three hides with cordage to make a sack.",
+    "icon": "minecraft:cooked_chicken",
     "needs": [
      "0/first_tool"
     ]
@@ -37289,6 +37299,7 @@
      }
     ],
     "description": "Eat three meals as you get hungry, or place a cutting board. Use a knife on the board to prepare food for the next meal.",
+    "icon": "minecraft:apple",
     "needs": [
      "0/food",
      "0/fire"
@@ -37306,6 +37317,7 @@
      }
     ],
     "description": "Place a drying rack and hang raw hide on it until you can take leather, or hunt a furred animal and collect its pelt. Save the leather for your bellows.",
+    "icon": "exile_core:pelt",
     "needs": [
      "0/food",
      "0/cordage"
@@ -37322,6 +37334,7 @@
       "ref": "landfall/inlay"
      }
     ],
+    "icon": "exile_core:oak_crafting_stump",
     "needs": [
      "0/stump"
     ]
@@ -37338,6 +37351,7 @@
      }
     ],
     "description": "Build a roofed room with a door and a bed. Claim it as your home, or add light so the room scan recognizes a bedroom.",
+    "icon": "minecraft:red_bed",
     "needs": [
      "0/keep",
      "0/inlay"
@@ -37355,6 +37369,7 @@
      }
     ],
     "description": "Fit a hoe blade to a handle for a kama. Till soil near water and plant four crops. Plant eight to earn the Fields milestone as well.",
+    "icon": "minecraft:beetroot",
     "needs": [
      "0/first_tool"
     ]
@@ -37367,6 +37382,7 @@
       "ref": "landfall/charcoal"
      }
     ],
+    "icon": "exile_core:charcoal_pile",
     "needs": [
      "0/fire"
     ],
@@ -37382,6 +37398,7 @@
       "ref": "landfall/clay"
      }
     ],
+    "icon": "exile_core:kiln_hatch",
     "needs": [
      "0/charcoal"
     ],
@@ -37401,6 +37418,7 @@
      }
     ],
     "description": "Look for green flecks in loose stones. Pick up a copper sample, or dig into the vein below with a stone pick and collect eight raw copper.",
+    "icon": "minecraft:raw_copper",
     "needs": [
      "0/first_tool"
     ]
@@ -37413,6 +37431,7 @@
       "ref": "landfall/copper"
      }
     ],
+    "icon": "minecraft:copper_ingot",
     "needs": [
      "0/find_copper",
      "0/clay",
@@ -37439,6 +37458,7 @@
       "ref": "landfall/bellows"
      }
     ],
+    "icon": "minecraft:fire_charge",
     "needs": [
      "0/leather",
      "0/charcoal"
@@ -37456,6 +37476,7 @@
      }
     ],
     "description": "Use the inlaid stump to make a piece of Traveler’s gear from copper, leather and string, or make a paraglider from wool, sticks, string and leather.",
+    "icon": "tconstruct:travelers_boots",
     "needs": [
      "0/leather"
     ]
@@ -37468,6 +37489,7 @@
       "ref": "landfall/alloy"
      }
     ],
+    "icon": "create:andesite_casing",
     "needs": [
      "0/cast_part"
     ]
@@ -37480,6 +37502,7 @@
       "ref": "landfall/turning"
      }
     ],
+    "icon": "create:shaft",
     "needs": [
      "0/alloy",
      "0/inlay"
@@ -37501,6 +37524,7 @@
      }
     ],
     "description": "Feed wheat into your spinning millstone and collect the flour. You can also finish Landfall by building a tower mill and striking its timber cap with a hammer.",
+    "icon": "create:sail_frame",
     "needs": [
      "0/wheel",
      "0/sow"
@@ -37520,6 +37544,7 @@
      }
     ],
     "description": "Start with a pit kiln. Sneak-use up to four coal beside an unfired clay piece, fire the kiln and take the coke. If you already have cast iron, placing a coke oven also counts.",
+    "icon": "tfmg:coal_coke_block",
     "needs": [
      "0/charcoal"
     ],
@@ -37535,6 +37560,7 @@
       "ref": "tolling_ring/fireclay"
      }
     ],
+    "icon": "tfmg:fireproof_brick",
     "needs": [
      "0/clay"
     ]
@@ -37551,6 +37577,7 @@
      }
     ],
     "description": "Form a bloomery over a blast furnace hearth, or place the hearth and work the bellows to smelt raw iron with coke. Take an iron ingot for the press.",
+    "icon": "minecraft:iron_ingot",
     "needs": [
      "1/coke",
      "1/fireclay",
@@ -37568,6 +37595,7 @@
       "ref": "tolling_ring/press"
      }
     ],
+    "icon": "create:iron_sheet",
     "needs": [
      "1/bloom",
      "0/wheel"
@@ -37588,6 +37616,7 @@
      }
     ],
     "description": "Mine raw zinc alongside iron, or collect eight raw iron. Look for zinc between Y −16 and 64 before you mix brass.",
+    "icon": "create:zinc_ingot",
     "needs": [
      "1/bloom"
     ]
@@ -37603,6 +37632,7 @@
       "ref": "extra/press_goods"
      }
     ],
+    "icon": "minecraft:iron_block",
     "needs": [
      "1/press"
     ]
@@ -37631,6 +37661,7 @@
       "ref": "tolling_ring/smeltery"
      }
     ],
+    "icon": "tconstruct:mighty_smelting",
     "needs": [
      "1/fireclay",
      "0/cast_part"
@@ -37647,6 +37678,7 @@
       "ref": "tolling_ring/coke"
      }
     ],
+    "icon": "tfmg:cast_iron_block",
     "needs": [
      "1/smeltery",
      "1/coke",
@@ -37661,6 +37693,7 @@
       "ref": "tolling_ring/iron_tool"
      }
     ],
+    "icon": "tconstruct:pick_head",
     "needs": [
      "1/smeltery",
      "1/anvil"
@@ -37674,6 +37707,7 @@
       "ref": "tolling_ring/brass"
      }
     ],
+    "icon": "create:brass_casing",
     "needs": [
      "1/zinc",
      "1/press"
@@ -37691,6 +37725,7 @@
       "ref": "tolling_ring/wire"
      }
     ],
+    "icon": "createaddition:copper_spool",
     "needs": [
      "1/brass"
     ],
@@ -37706,6 +37741,7 @@
       "ref": "tolling_ring/pipes"
      }
     ],
+    "icon": "create:fluid_tank",
     "needs": [
      "1/cast_iron",
      "1/press"
@@ -37719,6 +37755,7 @@
       "ref": "tolling_ring/fan"
      }
     ],
+    "icon": "create:propeller",
     "needs": [
      "1/press"
     ],
@@ -37739,6 +37776,7 @@
     ],
     "lock": false,
     "description": "Make two wheels by surrounding planks with sticks and build a supply cart, or place a horse crank and leash a horse to it for shaft power.",
+    "icon": "astikorcartsredux:wheel",
     "needs": [
      "1/anvil"
     ]
@@ -37755,6 +37793,7 @@
      }
     ],
     "description": "Trade with a shopkeeper in town. A trade with a townsperson also counts if you collect a garnet bead. Save beads for your next purchase.",
+    "icon": "exile_commons:shop_counter",
     "needs": [
      "1/road"
     ]
@@ -37771,6 +37810,7 @@
      }
     ],
     "description": "Explore the Old Workings or a dungeon. For a quieter route, make a brush from copper, a feather and a stick, then brush suspicious sand or gravel for a pottery sherd.",
+    "icon": "minecraft:minecart",
     "needs": [
      "1/iron_tool"
     ]
@@ -37790,6 +37830,7 @@
      }
     ],
     "description": "Fit an iron blade to a melee weapon at the anvil, or assemble a flintlock or musket from a barrel, lock and stock. Put copper over gunpowder for bullets.",
+    "icon": "tconstruct:broad_blade",
     "needs": [
      "1/anvil",
      "1/cast_iron"
@@ -37807,6 +37848,7 @@
      }
     ],
     "description": "Clamp gear with an empty socket in the gunsmith’s vise. Fit a gem to the socket and strike it with a hammer.",
+    "icon": "apotheosis:sigil_of_socketing",
     "needs": [
      "1/delve",
      "1/anvil"
@@ -37824,6 +37866,7 @@
      }
     ],
     "description": "Fill a fired clay cauldron over a campfire with water. Brew a new draught with herbs, or bottle a brew in a flask to carry several drinks.",
+    "icon": "exile_core:flask",
     "needs": [
      "1/market"
     ]
@@ -37836,6 +37879,7 @@
       "ref": "tolling_ring/survey"
      }
     ],
+    "icon": "exile_core:sketching_kit",
     "needs": [
      "1/brass"
     ]
@@ -37860,6 +37904,7 @@
       "ref": "tolling_ring/night_bells"
      }
     ],
+    "icon": "exile_frontier:mended_fork",
     "needs": [
      "1/brass",
      "1/amethyst"
@@ -37873,6 +37918,7 @@
       "ref": "tolling_ring/ring_falls"
      }
     ],
+    "icon": "minecraft:bell",
     "needs": [
      "1/fork",
      "1/arms"
@@ -37888,6 +37934,7 @@
       "ref": "shards_and_steam/bellbronze"
      }
     ],
+    "icon": "exile_frontier:tuned_core",
     "needs": [
      "1/ring"
     ]
@@ -37900,6 +37947,7 @@
       "ref": "shards_and_steam/precision"
      }
     ],
+    "icon": "create:cogwheel",
     "needs": [
      "2/bellbronze",
      "1/brass"
@@ -37913,6 +37961,7 @@
       "ref": "shards_and_steam/cupel"
      }
     ],
+    "icon": "exile_core:silver_gear",
     "needs": [
      "1/fireclay"
     ],
@@ -37928,6 +37977,7 @@
       "ref": "shards_and_steam/grey_metals"
      }
     ],
+    "icon": "chemlib:silver_metal_block",
     "needs": [
      "2/cupel",
      "1/iron_tool"
@@ -37955,6 +38005,7 @@
      }
     ],
     "lock": false,
+    "icon": "create:blaze_burner",
     "needs": [
      "1/fluids",
      "1/cast_iron"
@@ -37968,6 +38019,7 @@
       "ref": "shards_and_steam/steam"
      }
     ],
+    "icon": "create:flywheel",
     "needs": [
      "2/boiler",
      "2/precision"
@@ -37984,6 +38036,7 @@
       "ref": "shards_and_steam/battery"
      }
     ],
+    "icon": "create_connected:brake",
     "needs": [
      "2/steam"
     ],
@@ -37999,6 +38052,7 @@
       "ref": "shards_and_steam/arm"
      }
     ],
+    "icon": "create:brass_hand",
     "needs": [
      "2/precision"
     ]
@@ -38011,6 +38065,7 @@
       "ref": "shards_and_steam/ejector"
      }
     ],
+    "icon": "create:weighted_ejector",
     "needs": [
      "2/arm"
     ]
@@ -38048,6 +38103,7 @@
       "ref": "shards_and_steam/backpack"
      }
     ],
+    "icon": "sophisticatedbackpacks:pickup_upgrade",
     "needs": [
      "1/anvil",
      "0/leather"
@@ -38061,6 +38117,7 @@
       "ref": "shards_and_steam/quicksilver"
      }
     ],
+    "icon": "chemlib:mercury_bucket",
     "needs": [
      "2/crush",
      "2/grey"
@@ -38078,6 +38135,7 @@
      }
     ],
     "description": "Weave wool and arcane essence into Arcane Cloth. Heat common ink with silver in a mixer for Uncommon Ink. Bind both with paper, four leather and two gold ingots to make the iron spell book.",
+    "icon": "irons_spellbooks:arcane_essence",
     "needs": [
      "2/mercury"
     ]
@@ -38090,6 +38148,7 @@
       "ref": "shards_and_steam/ward_ring"
      }
     ],
+    "icon": "irons_spellbooks:permafrost_shard",
     "needs": [
      "2/tome"
     ]
@@ -38106,6 +38165,7 @@
      }
     ],
     "description": "Whittle a limb and grip and cut a bowstring for a crossbow. If you prefer powder, use the assembly bench to make a revolver or blunderbuss.",
+    "icon": "tconstruct:arrow",
     "needs": [
      "1/arms",
      "2/alloys"
@@ -38135,6 +38195,7 @@
       "ref": "shards_and_steam/deep_map"
      }
     ],
+    "icon": "alexscaves:cave_tablet",
     "needs": [
      "1/survey"
     ]
@@ -38151,6 +38212,7 @@
      }
     ],
     "description": "Enter a cave biome and bring back a curio such as amber. In the Primordial Caves you can instead hatch a Subterranodon egg, raise the animal and ride it.",
+    "icon": "alexscaves:cave_codex",
     "needs": [
      "2/cave_map"
     ]
@@ -38163,6 +38225,7 @@
       "ref": "shards_and_steam/heart_of_the_sea"
      }
     ],
+    "icon": "minecraft:conduit",
     "needs": [
      "2/cave"
     ]
@@ -38179,6 +38242,7 @@
      }
     ],
     "description": "Set out a feast such as roast chicken or stuffed pumpkin. To found an outpost instead, surround an ink sac with four sheets of paper for a deed.",
+    "icon": "farmersdelight:roast_chicken",
     "needs": [
      "1/market"
     ]
@@ -38191,6 +38255,7 @@
       "ref": "shards_and_steam/raid"
      }
     ],
+    "icon": "minecraft:ominous_bottle",
     "needs": [
      "2/ranged"
     ]
@@ -38203,6 +38268,7 @@
       "ref": "shards_and_steam/dissonance"
      }
     ],
+    "icon": "exile_frontier:sour_vein",
     "needs": [
      "2/cave"
     ]
@@ -38215,6 +38281,7 @@
       "ref": "shards_and_steam/discord_hearts"
      }
     ],
+    "icon": "exile_frontier:sour_shardglass",
     "needs": [
      "2/dissonance"
     ]
@@ -38227,6 +38294,7 @@
       "ref": "shards_and_steam/matriarch"
      }
     ],
+    "icon": "exile_frontier:splinter_fang",
     "needs": [
      "2/hearts",
      "2/steam"
@@ -38242,6 +38310,7 @@
       "ref": "first_spark/splinter_core"
      }
     ],
+    "icon": "exile_frontier:splinter_fang",
     "needs": []
    },
    {
@@ -38252,6 +38321,7 @@
       "ref": "first_spark/spark"
      }
     ],
+    "icon": "createaddition:alternator",
     "needs": [
      "3/core",
      "2/alloys"
@@ -38272,6 +38342,7 @@
      }
     ],
     "description": "Mine tin in stone between Y −16 and 80 and smelt it. Heat three copper ingots and one tin ingot in a mixer to produce four bronze ingots.",
+    "icon": "alloyed:bronze_block",
     "needs": [
      "3/spark",
      "1/smeltery"
@@ -38285,6 +38356,7 @@
       "ref": "first_spark/wiring"
      }
     ],
+    "icon": "exile_core:breaker",
     "needs": [
      "3/spark",
      "1/wire"
@@ -38298,6 +38370,7 @@
       "ref": "first_spark/magnetic"
      }
     ],
+    "icon": "alexscaves:raw_scarlet_neodymium",
     "needs": [
      "3/spark"
     ]
@@ -38310,6 +38383,7 @@
       "ref": "first_spark/magnet"
      }
     ],
+    "icon": "alexscaves:magnetic_activator",
     "needs": [
      "3/magnetic"
     ]
@@ -38322,6 +38396,7 @@
       "ref": "first_spark/overhead"
      }
     ],
+    "icon": "immersiveengineering:connector_mv",
     "needs": [
      "3/wires",
      "3/magnet",
@@ -38340,6 +38415,7 @@
       "ref": "first_spark/diesel"
      }
     ],
+    "icon": "createdieselgenerators:canister",
     "needs": [
      "3/wires"
     ],
@@ -38355,6 +38431,7 @@
       "ref": "first_spark/facade"
      }
     ],
+    "icon": "exile_core:conduit_binder",
     "needs": [
      "3/wires"
     ]
@@ -38367,6 +38444,7 @@
       "ref": "first_spark/drawers"
      }
     ],
+    "icon": "storagedrawers:keyring",
     "needs": [
      "2/crafter"
     ]
@@ -38379,6 +38457,7 @@
       "ref": "first_spark/drawer_controller"
      }
     ],
+    "icon": "storagedrawers:balance_fill_upgrade",
     "needs": [
      "3/drawers"
     ]
@@ -38391,6 +38470,7 @@
       "ref": "first_spark/vault"
      }
     ],
+    "icon": "create:brass_funnel",
     "needs": [
      "3/controller"
     ]
@@ -38403,6 +38483,7 @@
       "ref": "first_spark/computer"
      }
     ],
+    "icon": "computercraft:disk",
     "needs": [
      "3/spark"
     ],
@@ -38435,6 +38516,7 @@
       "ref": "first_spark/wheels"
      }
     ],
+    "icon": "simulated:velocity_sensor",
     "needs": [
      "2/battery",
      "3/bronze"
@@ -38448,6 +38530,7 @@
       "ref": "first_spark/cannon"
      }
     ],
+    "icon": "createbigcannons:cannon_mount",
     "needs": [
      "3/bronze"
     ]
@@ -38460,6 +38543,7 @@
       "ref": "first_spark/machine_kitchen"
      }
     ],
+    "icon": "create:whisk",
     "needs": [
      "2/feast"
     ]
@@ -38500,6 +38584,7 @@
      }
     ],
     "description": "Place a Source Jar to store Source, or infuse milled Starglass in a mana pool for source gems. Take two gems, a book, leather, gold and common ink to the Arcana Bench for a novice spell book.",
+    "icon": "ars_nouveau:source_jar",
     "needs": [
      "3/mana",
      "2/tome"
@@ -38529,6 +38614,7 @@
      }
     ],
     "description": "Hunt a creature among the wrecks of the Ice Maze beyond the frozen ocean. An Elder Guardian also counts if you reach a Drowned Resonator in the Hardlands.",
+    "icon": "minecraft:sea_lantern",
     "needs": [
      "2/conduit",
      "3/cannon"
@@ -38542,6 +38628,7 @@
       "ref": "first_spark/shrine"
      }
     ],
+    "icon": "exile_frontier:mossback_plinth",
     "needs": [
      "3/magnetic"
     ]
@@ -38554,6 +38641,7 @@
       "ref": "first_spark/mossback"
      }
     ],
+    "icon": "exile_frontier:mossback_plating",
     "needs": [
      "3/shrine",
      "3/monument"
@@ -38569,6 +38657,7 @@
       "ref": "foundry_keeper/gearwork_heart"
      }
     ],
+    "icon": "exile_frontier:mossback_plating",
     "needs": []
    },
    {
@@ -38583,6 +38672,7 @@
      }
     ],
     "description": "Smelt iron with coal coke in a brick blast furnace and take a steel ingot. A steel pick can break the obsidian you’ll need next.",
+    "icon": "alloyed:steel_block",
     "needs": [
      "4/heart",
      "3/upgrade"
@@ -38611,6 +38701,7 @@
       "ref": "extra/superheated_press"
      }
     ],
+    "icon": "minecraft:diamond",
     "needs": [
      "4/forge"
     ]
@@ -38623,6 +38714,7 @@
       "ref": "foundry_keeper/obsidian"
      }
     ],
+    "icon": "minecraft:lava_bucket",
     "needs": [
      "4/steel"
     ]
@@ -38635,6 +38727,7 @@
       "ref": "foundry_keeper/blast_proof"
      }
     ],
+    "icon": "exile_core:factory_wall",
     "needs": [
      "4/obsidian",
      "3/facade"
@@ -38648,6 +38741,7 @@
       "ref": "foundry_keeper/packager"
      }
     ],
+    "icon": "create:package_filter",
     "needs": [
      "3/vault"
     ]
@@ -38660,6 +38754,7 @@
       "ref": "foundry_keeper/frogport"
      }
     ],
+    "icon": "create:chain_conveyor",
     "needs": [
      "4/packager"
     ]
@@ -38672,6 +38767,7 @@
       "ref": "foundry_keeper/stock_ticker"
      }
     ],
+    "icon": "create:redstone_requester",
     "needs": [
      "4/frogport",
      "3/computer"
@@ -38689,6 +38785,7 @@
      }
     ],
     "description": "Place a transformer to step up voltage before a long wire run. Put a pylon foot under the line to complete the overhead route as well.",
+    "icon": "light_bulb_addon_create_crafts_and__addions:transformer_box",
     "needs": [
      "3/overhead",
      "4/steel"
@@ -38707,6 +38804,7 @@
       "ref": "foundry_keeper/turtle"
      }
     ],
+    "icon": "computercraft:computer_normal",
     "needs": [
      "3/computer"
     ]
@@ -38723,6 +38821,7 @@
      }
     ],
     "description": "Fit a propeller to a steel tank of compressed air for a jetpack, or seal an envelope above an adjustable burner and fill it with hot air.",
+    "icon": "create_jetpack:jetpack",
     "needs": [
      "4/steel",
      "4/hv"
@@ -38740,6 +38839,7 @@
      }
     ],
     "description": "Place an Enchanting Apparatus on an Arcane Core. Surround it with up to eight pedestals to supply the ingredients for an enchantment.",
+    "icon": "ars_nouveau:arcane_core",
     "needs": [
      "3/mana"
     ]
@@ -38756,6 +38856,7 @@
      }
     ],
     "description": "Drop a steel ingot into a full mana pool and collect the manasteel. Make a rune on a Runic Altar as well to complete the Botany route.",
+    "icon": "botania:mana_pool",
     "needs": [
      "4/apparatus"
     ]
@@ -38792,6 +38893,7 @@
       "ref": "foundry_keeper/steel_plate"
      }
     ],
+    "icon": "tconstruct:plate_helmet",
     "needs": [
      "4/forge"
     ]
@@ -38804,6 +38906,7 @@
       "ref": "foundry_keeper/foundry"
      }
     ],
+    "icon": "exile_frontier:foundry_pillar",
     "needs": [
      "4/armour"
     ]
@@ -38816,6 +38919,7 @@
       "ref": "foundry_keeper/sealed_door"
      }
     ],
+    "icon": "exile_frontier:descent_gate",
     "needs": [
      "4/foundry"
     ]
@@ -38828,6 +38932,7 @@
       "ref": "foundry_keeper/keeper_call"
      }
     ],
+    "icon": "minecraft:lectern",
     "needs": [
      "4/stair"
     ]
@@ -38840,6 +38945,7 @@
       "ref": "foundry_keeper/keeper"
      }
     ],
+    "icon": "exile_frontier:keepers_crucible",
     "needs": [
      "4/call",
      "4/gatling"
@@ -38855,6 +38961,7 @@
       "ref": "slag_regent/scorchsteel"
      }
     ],
+    "icon": "exile_frontier:scorchsteel_block",
     "needs": []
    },
    {
@@ -38933,6 +39040,7 @@
      }
     ],
     "description": "Search the catacombs beneath the Undergarden. Defeat the Forgotten Guardian on its patrol or collect forgotten metal from its drops.",
+    "icon": "undergarden:forgotten_block",
     "needs": [
      "5/utherium",
      "5/froststeel"
@@ -38946,6 +39054,7 @@
       "ref": "slag_regent/nether"
      }
     ],
+    "icon": "minecraft:fire_charge",
     "needs": [
      "5/under",
      "4/obsidian"
@@ -38959,6 +39068,7 @@
       "ref": "slag_regent/far_cuisine"
      }
     ],
+    "icon": "farmersdelight:nether_salad",
     "needs": [
      "5/nether"
     ]
@@ -38971,6 +39081,7 @@
       "ref": "slag_regent/fireproof"
      }
     ],
+    "icon": "minecraft:crimson_fungus",
     "needs": [
      "5/nether"
     ]
@@ -38983,6 +39094,7 @@
       "ref": "slag_regent/blazing"
      }
     ],
+    "icon": "create:blaze_cake_base",
     "needs": [
      "5/nether"
     ]
@@ -38995,6 +39107,7 @@
       "ref": "slag_regent/foundry"
      }
     ],
+    "icon": "tconstruct:nether_grout",
     "needs": [
      "5/blaze",
      "4/forge"
@@ -39015,6 +39128,7 @@
      }
     ],
     "description": "Smelt Nether cobalt in the foundry, cast knightmetal from stronghold armour shards, or combine iron with fiery blood or tears. Keep the ingot for a weapon.",
+    "icon": "tconstruct:cobalt_ore",
     "needs": [
      "5/foundry"
     ]
@@ -39027,6 +39141,7 @@
       "ref": "slag_regent/manyullyn"
      }
     ],
+    "icon": "minecraft:netherite_scrap",
     "needs": [
      "5/cobalt"
     ]
@@ -39039,6 +39154,7 @@
       "ref": "slag_regent/netherite"
      }
     ],
+    "icon": "minecraft:ancient_debris",
     "needs": [
      "5/foundry",
      "5/fortress"
@@ -39052,6 +39168,7 @@
       "ref": "slag_regent/apprentice"
      }
     ],
+    "icon": "ars_nouveau:source_gem",
     "needs": [
      "3/novice",
      "5/blaze"
@@ -39069,6 +39186,7 @@
      }
     ],
     "description": "Fit a focus to a Dark Wand to raise a servant, or place a Dark Altar like the one in the crypt beneath the old graves.",
+    "icon": "goety:soul_jar_regular",
     "needs": [
      "5/nether"
     ]
@@ -39081,6 +39199,7 @@
       "ref": "slag_regent/fortress"
      }
     ],
+    "icon": "minecraft:chiseled_nether_bricks",
     "needs": [
      "5/nether"
     ]
@@ -39093,6 +39212,7 @@
       "ref": "slag_regent/twilight"
      }
     ],
+    "icon": "twilightforest:magic_map_focus",
     "needs": [
      "5/scorch"
     ]
@@ -39105,6 +39225,7 @@
       "ref": "slag_regent/ironwood"
      }
     ],
+    "icon": "twilightforest:steeleaf_ingot",
     "needs": [
      "5/twilight"
     ]
@@ -39117,6 +39238,7 @@
       "ref": "slag_regent/naga"
      }
     ],
+    "icon": "twilightforest:etched_nagastone",
     "needs": [
      "5/twilight",
      "5/tw_metals"
@@ -39130,6 +39252,7 @@
       "ref": "slag_regent/tf_lich"
      }
     ],
+    "icon": "twilightforest:lich_banner_pattern",
     "needs": [
      "5/naga"
     ]
@@ -39142,6 +39265,7 @@
       "ref": "slag_regent/rails"
      }
     ],
+    "icon": "create:track",
     "needs": [
      "4/steel",
      "4/hv"
@@ -39155,6 +39279,7 @@
       "ref": "slag_regent/timetable"
      }
     ],
+    "icon": "create:railway_casing",
     "needs": [
      "5/rails"
     ]
@@ -39167,6 +39292,7 @@
       "ref": "commons/rail_town"
      }
     ],
+    "icon": "create:track_signal",
     "needs": [
      "5/timetable"
     ]
@@ -39191,6 +39317,7 @@
       "ref": "slag_regent/kindled"
      }
     ],
+    "icon": "exile_frontier:regents_ember",
     "needs": [
      "5/netherite"
     ]
@@ -39203,6 +39330,7 @@
       "ref": "slag_regent/regent"
      }
     ],
+    "icon": "exile_frontier:regents_nucleus",
     "needs": [
      "5/kindled"
     ]
@@ -39215,6 +39343,7 @@
       "ref": "slag_regent/lens"
      }
     ],
+    "icon": "exile_frontier:fulgurium_ingot",
     "needs": [
      "5/cobalt"
     ]
@@ -39227,6 +39356,7 @@
       "ref": "slag_regent/orrery"
      }
     ],
+    "icon": "exile_frontier:orrery_gimbal",
     "needs": [
      "5/lens"
     ]
@@ -39241,6 +39371,7 @@
       "ref": "warden/cinderite"
      }
     ],
+    "icon": "exile_frontier:cinderite_block",
     "needs": []
    },
    {
@@ -39251,6 +39382,7 @@
       "ref": "warden/gimbal"
      }
     ],
+    "icon": "minecraft:wind_charge",
     "needs": [
      "5/orrery"
     ]
@@ -39263,6 +39395,7 @@
       "ref": "warden/core_sample"
      }
     ],
+    "icon": "immersiveengineering:sample_drill",
     "needs": [
      "6/cinderite"
     ]
@@ -39275,6 +39408,7 @@
       "ref": "warden/rich_ground"
      }
     ],
+    "icon": "satiscraftory:miner_mk1",
     "needs": [
      "6/sample"
     ]
@@ -39287,6 +39421,7 @@
       "ref": "warden/excavator"
      }
     ],
+    "icon": "immersiveengineering:excavator",
     "needs": [
      "6/richness",
      "5/cobalt_up"
@@ -39300,6 +39435,7 @@
       "ref": "warden/aether"
      }
     ],
+    "icon": "minecraft:water_bucket",
     "needs": [
      "6/gimbal"
     ]
@@ -39312,6 +39448,7 @@
       "ref": "warden/ambrosium"
      }
     ],
+    "icon": "aether:ambrosium_shard",
     "needs": [
      "6/aether"
     ]
@@ -39324,6 +39461,7 @@
       "ref": "warden/skyroot"
      }
     ],
+    "icon": "aether:skyroot_planks",
     "needs": [
      "6/aether"
     ]
@@ -39336,6 +39474,7 @@
       "ref": "warden/icestone_room"
      }
     ],
+    "icon": "minecraft:ice",
     "needs": [
      "6/aether"
     ]
@@ -39348,6 +39487,7 @@
       "ref": "warden/zanite"
      }
     ],
+    "icon": "aether:zanite_ore",
     "needs": [
      "6/aether"
     ]
@@ -39360,6 +39500,7 @@
       "ref": "warden/gravitite"
      }
     ],
+    "icon": "aether:gravitite_ore",
     "needs": [
      "6/zanite"
     ]
@@ -39372,6 +39513,7 @@
       "ref": "warden/moa"
      }
     ],
+    "icon": "minecraft:egg",
     "needs": [
      "6/aether"
     ]
@@ -39384,6 +39526,7 @@
       "ref": "warden/aether_dungeons"
      }
     ],
+    "icon": "aether:victory_medal",
     "needs": [
      "6/gravitite"
     ]
@@ -39396,6 +39539,7 @@
       "ref": "warden/valkyrie_queen"
      }
     ],
+    "icon": "aether:silver_dungeon_key",
     "needs": [
      "6/slider"
     ]
@@ -39420,6 +39564,7 @@
       "ref": "warden/deep_dark"
      }
     ],
+    "icon": "minecraft:sculk_vein",
     "needs": [
      "6/cinderite"
     ]
@@ -39432,6 +39577,7 @@
       "ref": "warden/echo_shards"
      }
     ],
+    "icon": "minecraft:recovery_compass",
     "needs": [
      "6/deep_dark"
     ]
@@ -39444,6 +39590,7 @@
       "ref": "warden/soundproof"
      }
     ],
+    "icon": "minecraft:glass",
     "needs": [
      "6/echo"
     ]
@@ -39456,6 +39603,7 @@
       "ref": "warden/eldritch"
      }
     ],
+    "icon": "irons_spellbooks:scroll_eldritch",
     "needs": [
      "6/echo",
      "5/apprentice"
@@ -39469,6 +39617,7 @@
       "ref": "warden/sift"
      }
     ],
+    "icon": "the_sift:sift_rift",
     "needs": [
      "6/echo"
     ]
@@ -39485,6 +39634,7 @@
      }
     ],
     "description": "Mine charoite in the Sift or smelt siftite ore into an ingot. Keep both materials if you want to build a rift of your own.",
+    "icon": "the_sift:siftite_block",
     "needs": [
      "6/sift"
     ]
@@ -39501,6 +39651,7 @@
      }
     ],
     "description": "Use echo shards to make a Listening Shelf for finding stored goods, or combine them with sculk and deepslate for an Echoing Deepshelf beside your enchanting table.",
+    "icon": "apothic_enchanting:warden_tendril",
     "needs": [
      "6/echo"
     ]
@@ -39513,6 +39664,7 @@
       "ref": "warden/sculk_radar"
      }
     ],
+    "icon": "create_things_and_misc:radar",
     "needs": [
      "6/echo"
     ]
@@ -39525,6 +39677,7 @@
       "ref": "warden/tuning_bell"
      }
     ],
+    "icon": "minecraft:amethyst_shard",
     "needs": [
      "6/echo",
      "6/radar"
@@ -39538,6 +39691,7 @@
       "ref": "warden/warden_falls"
      }
     ],
+    "icon": "exile_frontier:warden_carapace",
     "needs": [
      "6/bell"
     ]
@@ -39550,6 +39704,7 @@
       "ref": "warden/snow_queen"
      }
     ],
+    "icon": "twilightforest:ice_bomb",
     "needs": [
      "6/warden",
      "5/lich"
@@ -39563,6 +39718,7 @@
       "ref": "warden/delver_home"
      }
     ],
+    "icon": "minecraft:compass",
     "needs": [
      "6/warden"
     ]
@@ -39577,6 +39733,7 @@
       "ref": "wither/heart_of_the_deep"
      }
     ],
+    "icon": "deeperdarker:soul_crystal",
     "needs": []
    },
    {
@@ -39587,6 +39744,7 @@
       "ref": "wither/otherside"
      }
     ],
+    "icon": "deeperdarker:ancient_compass",
     "needs": [
      "7/heart"
     ]
@@ -39611,6 +39769,7 @@
       "ref": "wither/certus"
      }
     ],
+    "icon": "ae2:quartz_cluster",
     "needs": [
      "7/otherside"
     ]
@@ -39623,6 +39782,7 @@
       "ref": "wither/fluix"
      }
     ],
+    "icon": "ae2:fluix_block",
     "needs": [
      "7/certus"
     ]
@@ -39635,6 +39795,7 @@
       "ref": "wither/current"
      }
     ],
+    "icon": "oritech:magnetic_coil",
     "needs": [
      "6/excavator"
     ],
@@ -39662,6 +39823,7 @@
       "ref": "wither/refinery"
      }
     ],
+    "icon": "oritech:still_oil_bucket",
     "needs": [
      "7/current"
     ],
@@ -39677,6 +39839,7 @@
       "ref": "wither/diesel_engine"
      }
     ],
+    "icon": "createdieselgenerators:engine_piston",
     "needs": [
      "7/oil"
     ],
@@ -39692,6 +39855,7 @@
       "ref": "wither/asphalt"
      }
     ],
+    "icon": "createdieselgenerators:sheet_metal_panel",
     "needs": [
      "7/oil"
     ]
@@ -39704,6 +39868,7 @@
       "ref": "wither/catenary"
      }
     ],
+    "icon": "pantographsandwires:wire_coil",
     "needs": [
      "7/current"
     ]
@@ -39716,6 +39881,7 @@
       "ref": "wither/laser"
      }
     ],
+    "icon": "oritech:flux_gate",
     "needs": [
      "7/current"
     ],
@@ -39731,6 +39897,7 @@
       "ref": "wither/silicon"
      }
     ],
+    "icon": "ae2:silicon_press",
     "needs": [
      "7/current"
     ]
@@ -39743,6 +39910,7 @@
       "ref": "wither/clean_room"
      }
     ],
+    "icon": "ae2:quartz_block",
     "needs": [
      "7/silicon"
     ]
@@ -39755,6 +39923,7 @@
       "ref": "wither/processor"
      }
     ],
+    "icon": "ae2:logic_processor_press",
     "needs": [
      "7/cleanroom",
      "7/fluix"
@@ -39768,6 +39937,7 @@
       "ref": "wither/extruder"
      }
     ],
+    "icon": "create_mechanical_extruder:mechanical_brass_extruder",
     "needs": [
      "7/processor"
     ],
@@ -39812,6 +39982,7 @@
      }
     ],
     "description": "Feed a blaze cake to the burner under a mixer. While the flame is blue, mix epic ink with certus to make legendary ink for your next spell book.",
+    "icon": "irons_spellbooks:scroll",
     "needs": [
      "6/eldritch"
     ]
@@ -39836,6 +40007,7 @@
       "ref": "wither/lost_castle"
      }
     ],
+    "icon": "minecraft:iron_door",
     "needs": [
      "6/queen"
     ]
@@ -39848,6 +40020,7 @@
       "ref": "wither/sun_spirit"
      }
     ],
+    "icon": "aether:gold_dungeon_key",
     "needs": [
      "7/castle"
     ]
@@ -39860,6 +40033,7 @@
       "ref": "wither/tithe_court"
      }
     ],
+    "icon": "exile_frontier:tithe_dais",
     "needs": [
      "7/otherside"
     ]
@@ -39872,6 +40046,7 @@
       "ref": "wither/three_skulls"
      }
     ],
+    "icon": "minecraft:soul_torch",
     "needs": [
      "7/court"
     ]
@@ -39884,6 +40059,7 @@
       "ref": "wither/wither_falls"
      }
     ],
+    "icon": "minecraft:nether_star",
     "needs": [
      "7/skulls"
     ]
@@ -39898,18 +40074,20 @@
       "ref": "ender_dragon/nether_star"
      }
     ],
+    "icon": "minecraft:wither_rose",
     "needs": [
      "7/wither"
     ]
    },
    {
     "id": "beacon",
-    "title": "A beacon",
+    "title": "Supercharge the Cairn",
     "ways": [
      {
       "ref": "ender_dragon/beacon"
      }
     ],
+    "icon": "exile_core:star_chart",
     "needs": [
      "8/star"
     ]
@@ -39934,6 +40112,7 @@
       "ref": "ender_dragon/essence_seeds"
      }
     ],
+    "icon": "mysticalagriculture:infusion_pedestal",
     "needs": [
      "8/star"
     ]
@@ -39946,6 +40125,7 @@
       "ref": "ender_dragon/geiger"
      }
     ],
+    "icon": "exile_core:lead_glass",
     "needs": [
      "7/processor"
     ]
@@ -39958,6 +40138,7 @@
       "ref": "ender_dragon/lead_lining"
      }
     ],
+    "icon": "chemlib:lead_metal_block",
     "needs": [
      "8/geiger"
     ]
@@ -39970,6 +40151,7 @@
       "ref": "ender_dragon/network"
      }
     ],
+    "icon": "ae2:controller",
     "needs": [
      "8/star",
      "7/fluix"
@@ -39983,6 +40165,7 @@
       "ref": "ender_dragon/storage_bus"
      }
     ],
+    "icon": "ae2:terminal",
     "needs": [
      "8/network"
     ]
@@ -39995,6 +40178,7 @@
       "ref": "ender_dragon/bulk_cell"
      }
     ],
+    "icon": "ae2:cell_component_4k",
     "needs": [
      "8/network"
     ]
@@ -40007,6 +40191,7 @@
       "ref": "ender_dragon/autocraft"
      }
     ],
+    "icon": "ae2:pattern_provider",
     "needs": [
      "8/network"
     ]
@@ -40019,6 +40204,7 @@
       "ref": "ender_dragon/requester"
      }
     ],
+    "icon": "merequester:requester_terminal",
     "needs": [
      "8/autocraft"
     ]
@@ -40031,6 +40217,7 @@
       "ref": "ender_dragon/cannon_interface"
      }
     ],
+    "icon": "schematicenergistics:display_base",
     "needs": [
      "8/network"
     ]
@@ -40055,6 +40242,7 @@
       "ref": "ender_dragon/reactor"
      }
     ],
+    "icon": "oritech:reactor_rod",
     "needs": [
      "8/uranium"
     ],
@@ -40070,6 +40258,7 @@
       "ref": "ender_dragon/battery"
      }
     ],
+    "icon": "oritech:superconductor",
     "needs": [
      "8/reactor"
     ]
@@ -40082,6 +40271,7 @@
       "ref": "ender_dragon/airship"
      }
     ],
+    "icon": "aeronautics:wooden_propeller",
     "needs": [
      "8/starsteel"
     ]
@@ -40111,6 +40301,7 @@
       "ref": "ender_dragon/eyes"
      }
     ],
+    "icon": "minecraft:blaze_powder",
     "needs": [
      "8/star"
     ]
@@ -40123,6 +40314,7 @@
       "ref": "ender_dragon/stronghold"
      }
     ],
+    "icon": "minecraft:iron_bars",
     "needs": [
      "8/eyes"
     ]
@@ -40135,6 +40327,7 @@
       "ref": "ender_dragon/gate_open"
      }
     ],
+    "icon": "minecraft:eye_armor_trim_smithing_template",
     "needs": [
      "8/stronghold"
     ]
@@ -40147,6 +40340,7 @@
       "ref": "ender_dragon/the_end"
      }
     ],
+    "icon": "minecraft:chorus_flower",
     "needs": [
      "8/gate"
     ]
@@ -40159,6 +40353,7 @@
       "ref": "ender_dragon/dragon_falls"
      }
     ],
+    "icon": "minecraft:dragon_breath",
     "needs": [
      "8/end"
     ]
@@ -40171,6 +40366,7 @@
       "ref": "ender_dragon/eclipse"
      }
     ],
+    "icon": "minecraft:daylight_detector",
     "needs": [
      "8/dragon"
     ]
@@ -40185,6 +40381,7 @@
       "ref": "above_the_sky/dragons_breath"
      }
     ],
+    "icon": "minecraft:glass_bottle",
     "needs": [
      "8/dragon"
     ]
@@ -40197,6 +40394,7 @@
       "ref": "above_the_sky/outer_end"
      }
     ],
+    "icon": "minecraft:chorus_fruit",
     "needs": [
      "9/breath"
     ]
@@ -40209,6 +40407,7 @@
       "ref": "above_the_sky/ender_chest"
      }
     ],
+    "icon": "minecraft:ender_eye",
     "needs": [
      "9/outer"
     ]
@@ -40221,6 +40420,7 @@
       "ref": "above_the_sky/shulker"
      }
     ],
+    "icon": "minecraft:bundle",
     "needs": [
      "9/outer"
     ]
@@ -40233,6 +40433,7 @@
       "ref": "above_the_sky/ender_jar"
      }
     ],
+    "icon": "ars_additions:wayfinder",
     "needs": [
      "9/outer"
     ]
@@ -40249,6 +40450,7 @@
      }
     ],
     "description": "Search the outer End islands for enderite ore. Smelt the raw metal into an ingot and keep it hot for forging tool parts.",
+    "icon": "exile_wilderness:enderite_block",
     "needs": [
      "9/outer"
     ]
@@ -40261,6 +40463,7 @@
       "ref": "above_the_sky/titanium_alloy"
      }
     ],
+    "icon": "rocketnautics:titanium_alloy_sheet",
     "needs": []
    },
    {
@@ -40283,6 +40486,7 @@
       "ref": "above_the_sky/implant"
      }
     ],
+    "icon": "celestech:advanced_neural_visor",
     "needs": [
      "9/titanium"
     ]
@@ -40295,6 +40499,7 @@
       "ref": "above_the_sky/hermetic_seal"
      }
     ],
+    "icon": "celestech:insulation_chip",
     "needs": [
      "9/implant"
     ]
@@ -40307,6 +40512,7 @@
       "ref": "above_the_sky/rocket"
      }
     ],
+    "icon": "rocketnautics:titanium_nozzle",
     "needs": [
      "9/shipyard",
      "9/seal"
@@ -40320,6 +40526,7 @@
       "ref": "above_the_sky/orbit"
      }
     ],
+    "icon": "rocketnautics:sputnik",
     "needs": [
      "9/rocket"
     ]
@@ -40332,6 +40539,7 @@
       "ref": "above_the_sky/star_radar"
      }
     ],
+    "icon": "celestech:detection_array",
     "needs": [
      "9/orbit"
     ],
@@ -40347,6 +40555,7 @@
       "ref": "above_the_sky/spatial"
      }
     ],
+    "icon": "ae2:spatial_io_port",
     "needs": [
      "9/orbit",
      "8/network"
@@ -40360,6 +40569,7 @@
       "ref": "above_the_sky/moon"
      }
     ],
+    "icon": "rocketnautics:lunar_regolith",
     "needs": [
      "9/orbit"
     ]
@@ -40372,6 +40582,7 @@
       "ref": "above_the_sky/moon_home"
      }
     ],
+    "icon": "minecraft:glass",
     "needs": [
      "9/moon"
     ]
@@ -40384,6 +40595,7 @@
       "ref": "above_the_sky/carbide"
      }
     ],
+    "icon": "superbwarfare:raw_cemented_carbide_powder",
     "needs": [
      "9/moon"
     ]
@@ -40396,6 +40608,7 @@
       "ref": "above_the_sky/deep_drill"
      }
     ],
+    "icon": "oritech:resource_node_diamond",
     "needs": [
      "9/carbide",
      "8/reactor"
@@ -40412,6 +40625,7 @@
       "ref": "above_the_sky/factory_building"
      }
     ],
+    "icon": "exile_core:factory_wall",
     "needs": [
      "9/spatial"
     ]
@@ -40424,6 +40638,7 @@
       "ref": "above_the_sky/ward_torch"
      }
     ],
+    "icon": "magnumtorch:diamond_magnum_torch",
     "needs": [
      "9/moon_home"
     ]
@@ -40436,6 +40651,7 @@
       "ref": "above_the_sky/sapper_leviathan"
      }
     ],
+    "icon": "exile_frontier:leviathan_core",
     "needs": [
      "9/moon"
     ]
@@ -40448,6 +40664,7 @@
       "ref": "above_the_sky/crane_foreman"
      }
     ],
+    "icon": "exile_frontier:foreman_core",
     "needs": [
      "9/moon"
     ]
@@ -40460,6 +40677,7 @@
       "ref": "above_the_sky/iron_harrier"
      }
     ],
+    "icon": "exile_frontier:harrier_core",
     "needs": [
      "9/moon"
     ]
@@ -40472,6 +40690,7 @@
       "ref": "above_the_sky/engine_crews"
      }
     ],
+    "icon": "mobs_of_mythology:automaton_head",
     "needs": [
      "9/harrier"
     ]
@@ -40484,6 +40703,7 @@
       "ref": "above_the_sky/air_lure"
      }
     ],
+    "icon": "exile_frontier:ringed_horn",
     "needs": [
      "9/carbide"
     ]
@@ -40496,6 +40716,7 @@
       "ref": "above_the_sky/selenarch"
      }
     ],
+    "icon": "exile_frontier:lodestar",
     "needs": [
      "9/lure"
     ]
@@ -40518,6 +40739,7 @@
     ],
     "all": true,
     "description": "Collect a core from each of the three war engines. Take the Leviathan, Foreman and Harrier cores to the Cannon and keep them together for its tungsten frame.",
+    "icon": "exile_frontier:starborn_plate",
     "needs": [
      "9/leviathan",
      "9/foreman",
@@ -40532,6 +40754,7 @@
       "ref": "hollow_star/lodestar"
      }
     ],
+    "icon": "exile_frontier:starwatch_chart_fall",
     "needs": [
      "9/selenarch"
     ]
@@ -40544,6 +40767,7 @@
       "ref": "hollow_star/stellar_cannon"
      }
     ],
+    "icon": "minecraft:compass",
     "needs": [
      "10/lodestar"
     ]
@@ -40556,6 +40780,7 @@
       "ref": "hollow_star/cannon_frame"
      }
     ],
+    "icon": "minecraft:iron_bars",
     "needs": [
      "10/cannon",
      "10/cores"
@@ -40569,6 +40794,7 @@
       "ref": "hollow_star/pyrrhium_coil"
      }
     ],
+    "icon": "exile_core:resonance_coil",
     "needs": [
      "10/frame"
     ]
@@ -40581,6 +40807,7 @@
       "ref": "hollow_star/rift_frame"
      }
     ],
+    "icon": "exile_frontier:rift_scar",
     "needs": [
      "10/cannon"
     ]
@@ -40593,6 +40820,7 @@
       "ref": "hollow_star/rift_stabilizer"
      }
     ],
+    "icon": "exile_frontier:rift_matter",
     "needs": [
      "10/rifts"
     ]
@@ -40608,6 +40836,7 @@
       "ref": "extra/reaches"
      }
     ],
+    "icon": "exile_frontier:winding_key",
     "needs": [
      "10/stabilizer"
     ]
@@ -40620,6 +40849,7 @@
       "ref": "hollow_star/escapement"
      }
     ],
+    "icon": "exile_frontier:key_of_motion",
     "needs": [
      "10/reach_motion"
     ]
@@ -40632,6 +40862,7 @@
       "ref": "hollow_star/reach_glassmelt"
      }
     ],
+    "icon": "minecraft:lava_bucket",
     "needs": [
      "10/stabilizer"
     ]
@@ -40644,6 +40875,7 @@
       "ref": "hollow_star/crucible_wyrm"
      }
     ],
+    "icon": "exile_frontier:key_of_heat",
     "needs": [
      "10/reach_heat"
     ]
@@ -40656,6 +40888,7 @@
       "ref": "hollow_star/reach_strikefields"
      }
     ],
+    "icon": "minecraft:lightning_rod",
     "needs": [
      "10/stabilizer"
     ]
@@ -40668,6 +40901,7 @@
       "ref": "hollow_star/arc_tyrant"
      }
     ],
+    "icon": "exile_frontier:key_of_current",
     "needs": [
      "10/reach_current"
     ]
@@ -40680,6 +40914,7 @@
       "ref": "hollow_star/reach_long_noon"
      }
     ],
+    "icon": "minecraft:glowstone_dust",
     "needs": [
      "10/stabilizer"
     ]
@@ -40692,6 +40927,7 @@
       "ref": "hollow_star/prism_choir"
      }
     ],
+    "icon": "exile_frontier:key_of_light",
     "needs": [
      "10/reach_light"
     ]
@@ -40704,6 +40940,7 @@
       "ref": "hollow_star/reach_residents"
      }
     ],
+    "icon": "minecraft:name_tag",
     "needs": [
      "10/escapement",
      "10/wyrm",
@@ -40719,6 +40956,7 @@
       "ref": "hollow_star/prismium"
      }
     ],
+    "icon": "exile_frontier:raw_prismium",
     "needs": [
      "10/coil",
      "10/reach_light"
@@ -40735,6 +40973,7 @@
       "ref": "extra/starlit_lens"
      }
     ],
+    "icon": "exile_frontier:tinted_lens",
     "needs": [
      "10/prismium"
     ]
@@ -40747,6 +40986,7 @@
       "ref": "hollow_star/cannon_charged"
      }
     ],
+    "icon": "exile_frontier:lit_resonance_crystal",
     "needs": [
      "10/frame",
      "10/coil",
@@ -40761,6 +41001,7 @@
       "ref": "hollow_star/cannon_fired"
      }
     ],
+    "icon": "minecraft:firework_rocket",
     "needs": [
      "10/chargers"
     ]
@@ -40773,6 +41014,7 @@
       "ref": "hollow_star/landing"
      }
     ],
+    "icon": "minecraft:chorus_fruit",
     "needs": [
      "10/fire"
     ]
@@ -40785,6 +41027,7 @@
       "ref": "hollow_star/hollow_star"
      }
     ],
+    "icon": "minecraft:nether_star",
     "needs": [
      "10/landing"
     ]

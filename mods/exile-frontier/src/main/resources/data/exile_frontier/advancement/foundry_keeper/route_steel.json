@@ -12,7 +12,7 @@
   "parent": "exile_frontier:foundry_keeper/root",
   "display": {
     "icon": {
-      "id": "alloyed:steel_ingot"
+      "id": "alloyed:steel_block"
     },
     "title": {
       "translate": "exile_frontier.adv.foundry_keeper.route_steel"

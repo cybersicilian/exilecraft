@@ -8,7 +8,7 @@
   "parent": "exile_frontier:shards_and_steam/route_raid",
   "display": {
     "icon": {
-      "id": "exile_frontier:splinter_core"
+      "id": "exile_frontier:splinter_fang"
     },
     "title": {
       "translate": "exile_frontier.adv.shards_and_steam.route_matriarch"

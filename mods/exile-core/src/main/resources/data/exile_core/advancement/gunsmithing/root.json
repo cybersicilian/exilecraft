@@ -11,7 +11,7 @@
   ],
   "display": {
     "icon": {
-      "id": "irons_artifice:flintlock"
+      "id": "irons_artifice:clockwork_components"
     },
     "title": {
       "translate": "exile_core.adv.gunsmithing.root"

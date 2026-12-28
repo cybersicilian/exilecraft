@@ -8,7 +8,7 @@
   "parent": "exile_frontier:hollow_star/route_prismium",
   "display": {
     "icon": {
-      "id": "exile_frontier:starlit_lens"
+      "id": "exile_frontier:tinted_lens"
     },
     "title": {
       "translate": "exile_frontier.adv.hollow_star.route_lens"

@@ -2,7 +2,7 @@
   "parent": "exile_frontier:hollow_star/route_residents",
   "display": {
     "icon": {
-      "id": "exile_frontier:prismium_ingot"
+      "id": "exile_frontier:raw_prismium"
     },
     "title": {
       "translate": "exile_frontier.adv.hollow_star.route_prismium"

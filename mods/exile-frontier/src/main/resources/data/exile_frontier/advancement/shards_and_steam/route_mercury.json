@@ -8,7 +8,7 @@
   "parent": "exile_frontier:shards_and_steam/route_grey",
   "display": {
     "icon": {
-      "id": "chemlib:mercury"
+      "id": "chemlib:mercury_bucket"
     },
     "title": {
       "translate": "exile_frontier.adv.shards_and_steam.route_mercury"

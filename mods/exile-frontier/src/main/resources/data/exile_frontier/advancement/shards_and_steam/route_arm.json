@@ -8,7 +8,7 @@
   "parent": "exile_frontier:shards_and_steam/route_steam",
   "display": {
     "icon": {
-      "id": "create:mechanical_arm"
+      "id": "create:brass_hand"
     },
     "title": {
       "translate": "exile_frontier.adv.shards_and_steam.route_arm"

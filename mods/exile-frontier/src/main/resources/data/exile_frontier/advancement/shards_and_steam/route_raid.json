@@ -2,7 +2,7 @@
   "parent": "exile_frontier:shards_and_steam/route_bellbronze",
   "display": {
     "icon": {
-      "id": "minecraft:bell"
+      "id": "minecraft:ominous_bottle"
     },
     "title": {
       "translate": "exile_frontier.adv.shards_and_steam.route_raid"

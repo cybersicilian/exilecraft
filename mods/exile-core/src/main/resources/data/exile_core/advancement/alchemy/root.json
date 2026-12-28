@@ -1,7 +1,7 @@
 {
   "display": {
     "icon": {
-      "id": "exile_core:draught"
+      "id": "exile_core:mortar_and_pestle"
     },
     "title": {
       "translate": "exile_core.adv.alchemy.root"

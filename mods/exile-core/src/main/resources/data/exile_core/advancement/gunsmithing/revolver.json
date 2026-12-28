@@ -8,7 +8,7 @@
   "parent": "exile_core:gunsmithing/flintlock",
   "display": {
     "icon": {
-      "id": "irons_artifice:blackpowder_revolver"
+      "id": "irons_artifice:blackpowder_charge_modifier"
     },
     "title": {
       "translate": "exile_core.adv.gunsmithing.revolver"

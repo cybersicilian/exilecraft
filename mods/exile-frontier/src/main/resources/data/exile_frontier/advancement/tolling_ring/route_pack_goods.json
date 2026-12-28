@@ -2,7 +2,7 @@
   "parent": "exile_frontier:tolling_ring/root",
   "display": {
     "icon": {
-      "id": "minecraft:hay_block"
+      "id": "minecraft:iron_block"
     },
     "title": {
       "translate": "exile_frontier.adv.tolling_ring.route_pack_goods"

@@ -8,7 +8,7 @@
   "parent": "exile_core:gunsmithing/rifle",
   "display": {
     "icon": {
-      "id": "irons_artifice:musket"
+      "id": "irons_artifice:mechanical_components"
     },
     "title": {
       "translate": "exile_core.adv.gunsmithing.masterwork"

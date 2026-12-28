@@ -8,7 +8,7 @@
   "parent": "exile_frontier:hollow_star/route_prismium",
   "display": {
     "icon": {
-      "id": "minecraft:heavy_core"
+      "id": "minecraft:nether_star"
     },
     "title": {
       "translate": "exile_frontier.adv.hollow_star.route_star"

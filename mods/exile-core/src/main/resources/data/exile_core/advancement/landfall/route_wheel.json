@@ -8,7 +8,7 @@
   "parent": "exile_core:landfall/route_alloy",
   "display": {
     "icon": {
-      "id": "create:water_wheel"
+      "id": "create:shaft"
     },
     "title": {
       "translate": "exile_core.adv.landfall.route_wheel"

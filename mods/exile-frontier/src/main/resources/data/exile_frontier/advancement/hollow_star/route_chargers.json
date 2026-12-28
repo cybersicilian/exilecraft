@@ -8,7 +8,7 @@
   "parent": "exile_frontier:hollow_star/route_prismium",
   "display": {
     "icon": {
-      "id": "exile_frontier:key_of_light"
+      "id": "exile_frontier:lit_resonance_crystal"
     },
     "title": {
       "translate": "exile_frontier.adv.hollow_star.route_chargers"

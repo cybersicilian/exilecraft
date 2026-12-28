@@ -8,7 +8,7 @@
   "parent": "exile_core:landfall/route_wheel",
   "display": {
     "icon": {
-      "id": "create:wheat_flour"
+      "id": "create:sail_frame"
     },
     "title": {
       "translate": "exile_core.adv.landfall.route_flour"

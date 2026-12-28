@@ -188,7 +188,7 @@
       "after": [
         "dragons_breath"
       ],
-      "icon": "rocketnautics:rocket_thruster",
+      "icon": "rocketnautics:magnetic_stabilizer",
       "title": "Orbit",
       "description": "Fly a rocket up to deep space, carrying air: a hermetic seal implant, an oxygen tank on forged armour, or a clearbreath draught.",
       "criteria": [
@@ -216,7 +216,7 @@
     "moon": {
       "pillar": "explore",
       "parent": "orbit",
-      "icon": "rocketnautics:lunar_regolith",
+      "icon": "minecraft:end_stone",
       "title": "The Moon",
       "description": "Fly on from orbit and land on the Moon.",
       "criteria": [
@@ -363,7 +363,7 @@
         "dragons_breath"
       ],
       "required": false,
-      "icon": "magnumtorch:diamond_magnum_torch",
+      "icon": "minecraft:diamond",
       "title": "A ward over the whole yard",
       "description": "Make a Diamond Magnum Torch and place it. Nothing spawns in the dark for a wide reach round it.",
       "criteria": [
@@ -738,7 +738,7 @@
       "pillar": "fight",
       "parent": "air_lure",
       "required": false,
-      "icon": "exile_frontier:lodestar",
+      "icon": "exile_frontier:starwatch_chart_fall",
       "title": "The Selenarch",
       "description": "Take the Air Lure to the Shelf in the Moon’s Highlands. Open it on the tether stone at the Starwatch observatory. Defeat the Selenarch and collect the Lodestar to find the Reaches.",
       "criteria": [
@@ -759,7 +759,7 @@
     "route_breath": {
       "pillar": "fight",
       "required": true,
-      "icon": "minecraft:dragon_breath",
+      "icon": "minecraft:glass_bottle",
       "title": "Dragon's breath",
       "frame": "task",
       "description": "Bottle the purple breath the Ender Dragon leaves over its island. Its death also opens the End gateway.",
@@ -777,7 +777,7 @@
     "route_outer": {
       "pillar": "explore",
       "required": true,
-      "icon": "minecraft:shulker_shell",
+      "icon": "minecraft:chorus_fruit",
       "title": "The outer islands",
       "frame": "task",
       "description": "Go through the End gateway to the outer islands' purple cities and take a shell from a shulker.",
@@ -793,7 +793,7 @@
     "route_ender_chest": {
       "pillar": "store",
       "required": true,
-      "icon": "minecraft:ender_chest",
+      "icon": "minecraft:ender_eye",
       "title": "One chest, everywhere",
       "frame": "task",
       "description": "Make an ender chest from a shulker shell, an eye of ender and obsidian, and place it. Every ender chest opens on the same store.",
@@ -809,7 +809,7 @@
     "route_shulker": {
       "pillar": "store",
       "required": true,
-      "icon": "minecraft:shulker_box",
+      "icon": "minecraft:bundle",
       "title": "A shulker box",
       "frame": "task",
       "description": "Two shulker shells round a chest make a shulker box. It keeps what's in it when you pick it up.",
@@ -825,7 +825,7 @@
     "route_jar": {
       "pillar": "magic",
       "required": true,
-      "icon": "ars_additions:ender_source_jar",
+      "icon": "ars_additions:wayfinder",
       "title": "One pool, everywhere",
       "frame": "task",
       "description": "Put ender pearls and popped chorus with a Source Jar on the Enchanting Apparatus. Every Ender Source Jar shares one pool of Source.",
@@ -841,7 +841,7 @@
     "route_enderite": {
       "pillar": "fight",
       "required": true,
-      "icon": "exile_wilderness:enderite_ingot",
+      "icon": "exile_wilderness:enderite_block",
       "title": "Enderite",
       "frame": "task",
       "description": "Search the outer End islands for enderite ore. Smelt the raw metal into an ingot and keep it hot for forging tool parts.",
@@ -857,7 +857,7 @@
     "route_titanium": {
       "pillar": "make",
       "required": true,
-      "icon": "rocketnautics:titanium_alloy",
+      "icon": "rocketnautics:titanium_alloy_sheet",
       "title": "A hull for the sky",
       "frame": "task",
       "description": "Mix titanium hot with netherite scrap into titanium alloy. It takes the heat of a rocket.",
@@ -888,7 +888,7 @@
     "route_implant": {
       "pillar": "survive",
       "required": true,
-      "icon": "celestech:implant_table",
+      "icon": "celestech:advanced_neural_visor",
       "title": "An implant",
       "frame": "task",
       "description": "Place an Implant Table in a clean room and make an implant to fit under your skin.",
@@ -904,7 +904,7 @@
     "route_seal": {
       "pillar": "survive",
       "required": true,
-      "icon": "celestech:implante_sellado_hermetico_1",
+      "icon": "celestech:insulation_chip",
       "title": "The hermetic seal",
       "frame": "task",
       "description": "Make a hermetic seal implant. It can't be dropped, and keeps your breath in where there's no air.",
@@ -920,7 +920,7 @@
     "route_rocket": {
       "pillar": "move",
       "required": true,
-      "icon": "rocketnautics:rocket_thruster",
+      "icon": "rocketnautics:titanium_nozzle",
       "title": "A crewed rocket",
       "frame": "challenge",
       "description": "Build a rocket big enough to sit in, with Rocket Thrusters strong enough to leave the sky.",
@@ -939,7 +939,7 @@
     "route_orbit": {
       "pillar": "explore",
       "required": true,
-      "icon": "rocketnautics:rocket_thruster",
+      "icon": "rocketnautics:sputnik",
       "title": "Orbit",
       "frame": "task",
       "description": "Fly a rocket up to deep space, carrying air: a hermetic seal implant, an oxygen tank on forged armour, or a clearbreath draught.",
@@ -955,7 +955,7 @@
     "route_radar": {
       "pillar": "power",
       "required": true,
-      "icon": "celestech:star_radar",
+      "icon": "celestech:detection_array",
       "title": "Listen to the stars",
       "frame": "task",
       "description": "Place a Star Radar. It finds the stars that can be broken and worked.",
@@ -971,7 +971,7 @@
     "route_spatial": {
       "pillar": "store",
       "required": true,
-      "icon": "ae2:spatial_storage_cell_2",
+      "icon": "ae2:spatial_io_port",
       "title": "A room in a cell",
       "frame": "task",
       "description": "Make a spatial storage cell and place a Spatial IO Port. The port lifts a whole room out of the world and sets it down in your Cyberspace, beside your store, where you can jack in and walk through it.",
@@ -1006,7 +1006,7 @@
     "route_moon_home": {
       "pillar": "settle",
       "required": true,
-      "icon": "minecraft:red_bed",
+      "icon": "minecraft:glass",
       "title": "A sealed home on the Moon",
       "frame": "task",
       "description": "On the Moon a room counts only when it is sealed: enclosed, with an airlock of one or two doors. Put a bed in one and make it your home.",
@@ -1022,7 +1022,7 @@
     "route_carbide": {
       "pillar": "make",
       "required": true,
-      "icon": "superbwarfare:cemented_carbide_ingot",
+      "icon": "superbwarfare:raw_cemented_carbide_powder",
       "title": "Tungsten carbide",
       "frame": "task",
       "description": "Tungsten dust from the Moon, pressed with iron and coal in a compactor, is fired under argon in the Sintering Furnace. It never melts. It sinters into carbide.",
@@ -1038,7 +1038,7 @@
     "route_drill": {
       "pillar": "make",
       "required": true,
-      "icon": "oritech:deep_drill_block",
+      "icon": "oritech:resource_node_diamond",
       "title": "Ore from the bedrock",
       "frame": "task",
       "description": "A carbide bit bites what a diamond cannot. Place a Bedrock Extractor on a spot where the bedrock bleeds ore. It never comes up empty.",
@@ -1057,7 +1057,7 @@
     "route_factory": {
       "pillar": "build",
       "required": true,
-      "icon": "exile_core:factory_controller",
+      "icon": "exile_core:factory_wall",
       "title": "Bigger on the inside",
       "frame": "task",
       "description": "Build a factory: a shell seven blocks square round a Factory Controller. Its door opens on a bigger hall, and wall ports pass what it makes outside.",
@@ -1089,7 +1089,7 @@
     "route_leviathan": {
       "pillar": "fight",
       "required": true,
-      "icon": "minecraft:chain",
+      "icon": "exile_frontier:leviathan_core",
       "title": "The Sapper Leviathan falls",
       "frame": "challenge",
       "description": "Under the Stonewood Barrens the Sapper Leviathan sleeps chained in its stall. Roll a gorging cask down the feed chute to wake it, and draw its strike to full stretch. Kill it.",
@@ -1110,7 +1110,7 @@
     "route_foreman": {
       "pillar": "fight",
       "required": true,
-      "icon": "minecraft:iron_block",
+      "icon": "exile_frontier:foreman_core",
       "title": "The Crane Foreman falls",
       "frame": "challenge",
       "description": "At the Erg's edge the Crane Foreman keeps its yard. Hang a work order on the tally board and it crawls out for the job. Kill it.",
@@ -1131,7 +1131,7 @@
     "route_harrier": {
       "pillar": "fight",
       "required": true,
-      "icon": "minecraft:feather",
+      "icon": "exile_frontier:harrier_core",
       "title": "The Iron Harrier falls",
       "frame": "challenge",
       "description": "Under the Tusk Steppe the Iron Harrier roosts atop a launch shaft. Swing a lure from the falconer's post and it stoops. Kill it.",
@@ -1152,7 +1152,7 @@
     "route_crews": {
       "pillar": "fight",
       "required": true,
-      "icon": "mobs_of_mythology:gear",
+      "icon": "mobs_of_mythology:automaton_head",
       "title": "Repel the engine crews",
       "frame": "challenge",
       "description": "After the first war engine falls, Engine Crews raid the towns: goad-hands break doors, riggers climb walls, merlins fly over. Hold the town until the last crew is scrap.",
@@ -1170,7 +1170,7 @@
     "route_lure": {
       "pillar": "fight",
       "required": true,
-      "icon": "exile_frontier:air_lure",
+      "icon": "exile_frontier:ringed_horn",
       "title": "An Air Lure",
       "frame": "task",
       "description": "A sealed-air tank, three titanium alloy sheets and a prometheum ingot at the Ritual Cairn. Opened at the Shelf's tether stone, it calls the Selenarch.",
@@ -1250,7 +1250,7 @@
       "after": [
         "root"
       ],
-      "icon": "minecraft:iron_block",
+      "icon": "minecraft:fire_charge",
       "title": "Fusion Reactor",
       "description": "Prepare fuel in the daylight breeder and give the reactor a power outlet for the orbital works. Assemble the plan and strike the frame with a hammer.",
       "criteria": [
@@ -1292,7 +1292,7 @@
       "after": [
         "root"
       ],
-      "icon": "minecraft:copper_block",
+      "icon": "minecraft:copper_ingot",
       "title": "Dissolving Plant",
       "description": "Supply hydrochloric acid to the copper tank to separate metals from lunar ore. Assemble the plan and strike the frame with a hammer.",
       "criteria": [

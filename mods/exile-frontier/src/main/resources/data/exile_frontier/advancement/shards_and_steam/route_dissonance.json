@@ -8,7 +8,7 @@
   "parent": "exile_frontier:shards_and_steam/route_conduit",
   "display": {
     "icon": {
-      "id": "exile_frontier:sour_turf"
+      "id": "exile_frontier:sour_vein"
     },
     "title": {
       "translate": "exile_frontier.adv.shards_and_steam.route_dissonance"

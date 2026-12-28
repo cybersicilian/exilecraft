@@ -8,7 +8,7 @@
   "parent": "exile_frontier:shards_and_steam/arm",
   "display": {
     "icon": {
-      "id": "create:weighted_ejector"
+      "id": "create:depot"
     },
     "title": {
       "translate": "exile_frontier.adv.shards_and_steam.ejector"

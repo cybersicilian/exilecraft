@@ -2,7 +2,7 @@
   "parent": "exile_frontier:foundry_keeper/root",
   "display": {
     "icon": {
-      "id": "minecraft:obsidian"
+      "id": "minecraft:lava_bucket"
     },
     "title": {
       "translate": "exile_frontier.adv.foundry_keeper.route_obsidian"

@@ -8,7 +8,7 @@
   "parent": "exile_frontier:first_spark/root",
   "display": {
     "icon": {
-      "id": "alexscaves:scarlet_neodymium_ingot"
+      "id": "alexscaves:raw_scarlet_neodymium"
     },
     "title": {
       "translate": "exile_frontier.adv.first_spark.route_magnetic"

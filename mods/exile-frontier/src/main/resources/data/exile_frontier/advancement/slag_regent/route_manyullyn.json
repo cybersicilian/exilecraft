@@ -8,7 +8,7 @@
   "parent": "exile_frontier:slag_regent/route_cobalt",
   "display": {
     "icon": {
-      "id": "tconstruct:manyullyn_ingot"
+      "id": "minecraft:netherite_scrap"
     },
     "title": {
       "translate": "exile_frontier.adv.slag_regent.route_manyullyn"

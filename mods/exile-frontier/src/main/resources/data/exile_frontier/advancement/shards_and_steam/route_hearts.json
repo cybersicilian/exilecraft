@@ -8,7 +8,7 @@
   "parent": "exile_frontier:shards_and_steam/route_conduit",
   "display": {
     "icon": {
-      "id": "exile_frontier:discord_heart"
+      "id": "exile_frontier:sour_shardglass"
     },
     "title": {
       "translate": "exile_frontier.adv.shards_and_steam.route_hearts"

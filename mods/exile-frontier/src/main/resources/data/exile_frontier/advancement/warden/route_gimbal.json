@@ -2,7 +2,7 @@
   "parent": "exile_frontier:warden/route_cinderite",
   "display": {
     "icon": {
-      "id": "exile_frontier:orrery_gimbal"
+      "id": "minecraft:wind_charge"
     },
     "title": {
       "translate": "exile_frontier.adv.warden.route_gimbal"

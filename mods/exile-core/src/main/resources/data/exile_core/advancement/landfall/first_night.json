@@ -2,7 +2,7 @@
   "parent": "exile_core:landfall/awake",
   "display": {
     "icon": {
-      "id": "minecraft:torch"
+      "id": "minecraft:lantern"
     },
     "title": {
       "translate": "exile_core.adv.landfall.first_night"

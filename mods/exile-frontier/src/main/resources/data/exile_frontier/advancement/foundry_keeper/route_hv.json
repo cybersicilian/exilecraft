@@ -12,7 +12,7 @@
   "parent": "exile_frontier:foundry_keeper/root",
   "display": {
     "icon": {
-      "id": "light_bulb_addon_create_crafts_and__addions:pylon_top"
+      "id": "light_bulb_addon_create_crafts_and__addions:transformer_box"
     },
     "title": {
       "translate": "exile_frontier.adv.foundry_keeper.route_hv"

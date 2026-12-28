@@ -8,7 +8,7 @@
   "parent": "exile_frontier:tolling_ring/route_pack_goods",
   "display": {
     "icon": {
-      "id": "astikorcartsredux:oak_supply_cart"
+      "id": "astikorcartsredux:wheel"
     },
     "title": {
       "translate": "exile_frontier.adv.tolling_ring.route_road"

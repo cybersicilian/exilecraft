@@ -4,7 +4,7 @@
   "act": 0,
   "title": "Landfall",
   "description": "Wake, shape tools and make a home. Cast copper and power a millstone with a water wheel. Mill flour or form a windmill to finish.",
-  "icon": "minecraft:flint",
+  "icon": "minecraft:grass_block",
   "background": "exile_core:textures/gui/advancements/backgrounds/landfall.png",
   "sequence": true,
   "signature": {
@@ -42,7 +42,7 @@
     "hands": {
       "pillar": "make",
       "parent": "awake",
-      "icon": "exile_tinkers:plant_fibre",
+      "icon": "minecraft:fern",
       "title": "With Bare Hands",
       "description": "Punch a tree for logs and pick up a loose rock. Break tall grass or ferns by hand for a one-in-three chance of plant fibre.",
       "criteria": [
@@ -69,12 +69,15 @@
         "exile_core:first_log",
         "exile_core:first_plant_fibre"
       ],
-      "required": false
+      "required": false,
+      "recipe_items": [
+        "exile_tinkers:plant_fibre"
+      ]
     },
     "first_night": {
       "pillar": "survive",
       "parent": "awake",
-      "icon": "minecraft:torch",
+      "icon": "minecraft:lantern",
       "title": "The First Night",
       "description": "Light your shelter and stay behind walls until morning to avoid monsters.",
       "criteria": [
@@ -140,7 +143,7 @@
       "parent": "awake",
       "required": false,
       "hidden": true,
-      "icon": "minecraft:campfire",
+      "icon": "minecraft:bundle",
       "title": "A Cold Camp",
       "description": "Find an abandoned camp in plains, forests, taiga, meadows or savanna. Look for a lean-to, a cold fire and a pack. Walk into the camp.",
       "criteria": [
@@ -202,7 +205,7 @@
         "route_hands"
       ],
       "frame": "goal",
-      "icon": "tconstruct:small_blade",
+      "icon": "minecraft:flint",
       "title": "An Edge",
       "description": "Sneak and use flint or a hard loose rock on a solid surface. Repeat to select Knife Blade. Use another stone to chip away everything outside the outline.",
       "criteria": [
@@ -221,7 +224,7 @@
       "pillar": "make",
       "parent": "edge",
       "frame": "goal",
-      "icon": "exile_core:oak_crafting_stump",
+      "icon": "exile_core:cured_log",
       "title": "The Crafting Stump",
       "description": "Use the bare blade on top of a log to make a Crafting Stump. Place ingredients in the 2×2 grid and use the side to craft. One log makes four planks. Two planks make four sticks.",
       "criteria": [
@@ -244,12 +247,16 @@
       "flags": [
         "stump"
       ],
-      "required": false
+      "required": false,
+      "recipe_items": [
+        "exile_core:oak_crafting_stump",
+        "minecraft:stick"
+      ]
     },
     "twist": {
       "pillar": "make",
       "parent": "stump",
-      "icon": "exile_tinkers:cordage",
+      "icon": "exile_tinkers:plant_fibre",
       "title": "Cordage",
       "description": "Craft three plant fibres into one cordage on the stump. Use cordage for bindings, stockpile ropes and a bow drill.",
       "criteria": [
@@ -263,7 +270,10 @@
       "notes": [
         "exile_core:first_plant_fibre"
       ],
-      "required": false
+      "required": false,
+      "recipe_items": [
+        "exile_tinkers:cordage"
+      ]
     },
     "hafted": {
       "pillar": "make",
@@ -389,7 +399,7 @@
         "inlay"
       ],
       "required": false,
-      "icon": "minecraft:red_bed",
+      "icon": "exile_core:cured_fence_gate",
       "title": "A Home",
       "description": "Build a room with walls, a roof and a door, and put a bed in it (3 wool over 3 planks, on an inlaid stump). Shear sheep with a Kama for wool. Use the bed to make the room your home.",
       "criteria": [
@@ -403,7 +413,7 @@
     "hunt": {
       "pillar": "fight",
       "parent": "fire",
-      "icon": "minecraft:leather",
+      "icon": "exile_core:hide_sack",
       "title": "The Hunt",
       "description": "Kill two grazing animals such as cows, sheep or goats. Collect two rawhide strips. Combine three raw hides with one cordage to make a Hide Sack.",
       "criteria": [
@@ -808,7 +818,7 @@
       "pillar": "power",
       "parent": "turning",
       "required": false,
-      "icon": "create:windmill_bearing",
+      "icon": "create:flywheel",
       "title": "Windmill",
       "description": "Build a 3×3 tower five blocks high with a door. Cap it with timber and a windmill bearing facing out. Strike it with a hammer to form the tower mill. Its sails appear when the tower forms.",
       "criteria": [
@@ -1203,7 +1213,7 @@
       "pillar": "survive",
       "parent": "watch_twist",
       "required": false,
-      "icon": "exile_core:bandage",
+      "icon": "minecraft:paper",
       "title": "First Aid Post",
       "description": "Use paper and string for bandages, keep a splint to hand and leave a basket for supplies.",
       "frame": "goal",
@@ -1463,7 +1473,7 @@
       "pillar": "build",
       "parent": "yard_inventory",
       "required": false,
-      "icon": "minecraft:red_bed",
+      "icon": "minecraft:glass_pane",
       "title": "The Bunkhouse",
       "description": "Give three arrivals a place to sleep. Place three beds, two hinged doors and glass panes for daylight. Keep repair parts packed.",
       "frame": "challenge",
@@ -1492,6 +1502,10 @@
       ],
       "after": [
         "yard_spares"
+      ],
+      "recipe_items": [
+        "minecraft:red_bed",
+        "minecraft:glass_pane"
       ]
     },
     "field_rows": {
@@ -2176,7 +2190,7 @@
       "pillar": "survive",
       "parent": "flour",
       "required": false,
-      "icon": "exile_core:ash_flatbread",
+      "icon": "minecraft:bread",
       "title": "Baked on the Coals",
       "description": "Mix your wheat flour with water for dough. Bake it on the campfire and eat the ash flatbread.",
       "frame": "task",
@@ -2285,10 +2299,33 @@
         "mill_loft"
       ]
     },
+    "frame_gravel_riddle": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:gravel",
+      "title": "Gravel Riddle",
+      "description": "Lay three cobblestones in a row. Put a log above each end and gravel above the centre. Strike with a hammer. Sift flint for knapping. Use 3 × Gravel on the Gravel Riddle to get 1 × Flint.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:worked_frame",
+          "match": "exile_core:gravel_riddle",
+          "say": "Work the Gravel Riddle"
+        }
+      ],
+      "recipe_items": [
+        "minecraft:gravel",
+        "minecraft:oak_log",
+        "minecraft:cobblestone"
+      ]
+    },
     "route_awake": {
       "pillar": "survive",
       "required": true,
-      "icon": "exile_core:oak_barrel",
+      "icon": "minecraft:compass",
       "title": "Wake in the pod",
       "frame": "task",
       "description": "Look in the barrels by the south door for flint. If they're empty, gather loose andesite, basalt or granite outside to make a blade.",
@@ -2303,7 +2340,7 @@
     "route_hands": {
       "pillar": "make",
       "required": true,
-      "icon": "exile_tinkers:plant_fibre",
+      "icon": "exile_tinkers:loose_stone",
       "title": "Gather materials or wild herbs",
       "frame": "task",
       "description": "Gather 3 logs, 3 plant fibre and a loose stone, or pick a wild herb such as mandrake. Save the stone for knapping and the fibre for binding your tool.",
@@ -2335,7 +2372,7 @@
     "route_stump": {
       "pillar": "make",
       "required": true,
-      "icon": "exile_core:oak_crafting_stump",
+      "icon": "minecraft:stick",
       "title": "Cut a crafting stump",
       "frame": "task",
       "description": "Use the bare blade on top of a log to make a Crafting Stump. Place ingredients in the 2×2 grid and use the side to craft. One log makes four planks. Two planks make four sticks.",
@@ -2367,7 +2404,7 @@
     "route_first_tool": {
       "pillar": "make",
       "required": true,
-      "icon": "tconstruct:dagger",
+      "icon": "tconstruct:tool_handle",
       "title": "A first tool: knife, hand axe or spear",
       "frame": "task",
       "description": "Whittle a handle from a stick. On the stump, fit a blade for a dagger, or bind a blade or axe head to the handle for a spear or hand axe. Strike the joint with a loose rock.",
@@ -2386,7 +2423,7 @@
     "route_fire": {
       "pillar": "survive",
       "required": true,
-      "icon": "exile_core:bow_drill",
+      "icon": "minecraft:campfire",
       "title": "Make fire",
       "frame": "task",
       "description": "Make a bow drill from two sticks and cordage. Put two sticks above two logs on the stump for a campfire. Place the fire and hold Use with the drill to light it. Any first tool counts.",
@@ -2402,7 +2439,7 @@
     "route_night": {
       "pillar": "survive",
       "required": true,
-      "icon": "minecraft:torch",
+      "icon": "minecraft:spider_eye",
       "title": "See nightfall or kill a night monster",
       "frame": "task",
       "description": "Stay near your fire until night falls, or hunt a night monster. A zombie, skeleton, stray, husk, spider or creeper drops the beads you’ll need to inlay your stump.",
@@ -2418,7 +2455,7 @@
     "route_keep": {
       "pillar": "store",
       "required": true,
-      "icon": "exile_core:basket",
+      "icon": "exile_core:stockpile_stake",
       "title": "Set up a stockpile",
       "frame": "task",
       "description": "Stand upright and use sticks on level ground to mark four corners of a rectangle. Leave at least one block between posts. Tie cordage to each post in order, then back to the first. Place a basket or crate inside.",
@@ -2434,7 +2471,7 @@
     "route_food": {
       "pillar": "fight",
       "required": true,
-      "icon": "minecraft:leather",
+      "icon": "minecraft:cooked_chicken",
       "title": "Get food: hunt, forage or fish",
       "frame": "task",
       "description": "Pick a mushroom in a shady forest, reel in a fish, or hunt two grazing animals. For the hunting route, collect two rawhide strips and bind three hides with cordage to make a sack.",
@@ -2450,7 +2487,7 @@
     "route_eat": {
       "pillar": "survive",
       "required": true,
-      "icon": "exile_core:ash_flatbread",
+      "icon": "minecraft:apple",
       "title": "Eat well",
       "frame": "task",
       "description": "Eat three meals as you get hungry, or place a cutting board. Use a knife on the board to prepare food for the next meal.",
@@ -2469,7 +2506,7 @@
     "route_leather": {
       "pillar": "make",
       "required": true,
-      "icon": "minecraft:leather",
+      "icon": "exile_core:pelt",
       "title": "Dry leather or collect a pelt",
       "frame": "task",
       "description": "Place a drying rack and hang raw hide on it until you can take leather, or hunt a furred animal and collect its pelt. Save the leather for your bellows.",
@@ -2488,9 +2525,12 @@
     "route_inlay": {
       "pillar": "make",
       "required": true,
-      "icon": "exile_commons:garnet_bead",
+      "icon": "exile_core:oak_crafting_stump",
       "title": "Inlay the stump",
       "frame": "task",
+      "requires": [
+        "exile_commons"
+      ],
       "description": "Hold 10 Garnet Beads from monster drops. Sneak and use a locked stump cell beside an open one to unlock it. Open all five outer cells for a 3×3 grid.",
       "criteria": [
         {
@@ -2523,7 +2563,7 @@
     "route_sow": {
       "pillar": "settle",
       "required": true,
-      "icon": "minecraft:wheat_seeds",
+      "icon": "minecraft:beetroot",
       "title": "Plant crops",
       "frame": "task",
       "description": "Fit a hoe blade to a handle for a kama. Till soil near water and plant four crops. Plant eight to earn the Fields milestone as well.",
@@ -2539,7 +2579,7 @@
     "route_charcoal": {
       "pillar": "power",
       "required": true,
-      "icon": "minecraft:charcoal",
+      "icon": "exile_core:charcoal_pile",
       "title": "Burn charcoal",
       "frame": "task",
       "description": "Cover stacked logs with dirt or stone except the top face, then light them with the bow drill. Finish storage, home, food, meals, planting and stump work by any listed route.",
@@ -2555,7 +2595,7 @@
     "route_clay": {
       "pillar": "make",
       "required": true,
-      "icon": "minecraft:clay_ball",
+      "icon": "exile_core:kiln_hatch",
       "title": "Fire clay in a pit kiln",
       "frame": "task",
       "description": "Gather clay at a riverbank. Sneak and use a ball on flat ground to shape a pot, crock, jar or crucible. Sneak and place it in a pit one block deep. Add kindling and fuel, then light the kiln.",
@@ -2571,7 +2611,7 @@
     "route_find_copper": {
       "pillar": "explore",
       "required": true,
-      "icon": "exile_core:loose_copper",
+      "icon": "minecraft:raw_copper",
       "title": "Find copper",
       "frame": "task",
       "description": "Look for green flecks in loose stones. Pick up a copper sample, or dig into the vein below with a stone pick and collect eight raw copper.",
@@ -2587,7 +2627,7 @@
     "route_smelt_copper": {
       "pillar": "make",
       "required": true,
-      "icon": "exile_core:crucible",
+      "icon": "minecraft:copper_ingot",
       "title": "Smelt copper in a crucible",
       "frame": "task",
       "description": "Fit a pick head, handle and binding on the stump. Mine copper, melt it in a crucible over a campfire, then take it by a raised grip with an empty hand and pour it into a fired mould.",
@@ -2623,7 +2663,7 @@
     "route_bellows": {
       "pillar": "power",
       "required": true,
-      "icon": "exile_core:bellows",
+      "icon": "minecraft:fire_charge",
       "title": "Hotter fire: bellows",
       "frame": "task",
       "description": "Make bellows on a 3×3 crafting stump. Put leather between two planks with a stick underneath the leather. Use the bellows on a fire or hearth to raise its temperature.",
@@ -2642,7 +2682,7 @@
     "route_gear_up": {
       "pillar": "fight",
       "required": true,
-      "icon": "tconstruct:travelers_chestplate",
+      "icon": "tconstruct:travelers_boots",
       "title": "Dress for the road",
       "frame": "task",
       "description": "Use the inlaid stump to make a piece of Traveler’s gear from copper, leather and string, or make a paraglider from wool, sticks, string and leather.",
@@ -2658,7 +2698,7 @@
     "route_alloy": {
       "pillar": "make",
       "required": true,
-      "icon": "create:andesite_alloy",
+      "icon": "create:andesite_casing",
       "title": "Andesite alloy",
       "frame": "task",
       "description": "At the workbench, put two andesite blocks on opposite corners of a 2×2 square. Fill the other corners with copper or iron nuggets. Take the alloy, then use it on a stripped log to make a casing.",
@@ -2674,7 +2714,7 @@
     "route_wheel": {
       "pillar": "power",
       "required": true,
-      "icon": "create:water_wheel",
+      "icon": "create:shaft",
       "title": "The Wheel Turns",
       "frame": "challenge",
       "description": "Surround a shaft with eight planks for a water wheel. Stack a cogwheel, andesite casing and stone for a millstone. Place the wheel in flowing water and connect the millstone to its shaft.",
@@ -2693,7 +2733,7 @@
     "route_flour": {
       "pillar": "survive",
       "required": true,
-      "icon": "create:wheat_flour",
+      "icon": "create:sail_frame",
       "title": "Mill flour or form a windmill",
       "frame": "task",
       "description": "Feed wheat into your spinning millstone and collect the flour. You can also finish Landfall by building a tower mill and striking its timber cap with a hammer.",
@@ -2707,29 +2747,6 @@
       "parent": "route_wheel",
       "after": [
         "route_sow"
-      ]
-    },
-    "frame_gravel_riddle": {
-      "pillar": "make",
-      "required": false,
-      "after": [
-        "root"
-      ],
-      "icon": "minecraft:gravel",
-      "title": "Gravel Riddle",
-      "description": "Lay three cobblestones in a row. Put a log above each end and gravel above the centre. Strike with a hammer. Sift flint for knapping. Use 3 × Gravel on the Gravel Riddle to get 1 × Flint.",
-      "criteria": [
-        {
-          "kind": "hint",
-          "trigger": "exile_core:worked_frame",
-          "match": "exile_core:gravel_riddle",
-          "say": "Work the Gravel Riddle"
-        }
-      ],
-      "recipe_items": [
-        "minecraft:gravel",
-        "minecraft:oak_log",
-        "minecraft:cobblestone"
       ]
     }
   }

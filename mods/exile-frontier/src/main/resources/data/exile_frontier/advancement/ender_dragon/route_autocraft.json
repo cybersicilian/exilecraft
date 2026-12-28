@@ -8,7 +8,7 @@
   "parent": "exile_frontier:ender_dragon/route_bulk",
   "display": {
     "icon": {
-      "id": "ae2:molecular_assembler"
+      "id": "ae2:pattern_provider"
     },
     "title": {
       "translate": "exile_frontier.adv.ender_dragon.route_autocraft"

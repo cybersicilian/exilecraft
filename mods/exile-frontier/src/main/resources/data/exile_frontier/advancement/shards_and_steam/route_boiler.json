@@ -8,7 +8,7 @@
   "parent": "exile_frontier:shards_and_steam/route_bellbronze",
   "display": {
     "icon": {
-      "id": "create:fluid_tank"
+      "id": "create:blaze_burner"
     },
     "title": {
       "translate": "exile_frontier.adv.shards_and_steam.route_boiler"

@@ -8,7 +8,7 @@
   "parent": "exile_frontier:tolling_ring/route_press",
   "display": {
     "icon": {
-      "id": "create:brass_ingot"
+      "id": "create:brass_casing"
     },
     "title": {
       "translate": "exile_frontier.adv.tolling_ring.route_brass"

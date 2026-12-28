@@ -8,7 +8,7 @@
   "parent": "exile_frontier:warden/route_cinderite",
   "display": {
     "icon": {
-      "id": "immersiveengineering:coresample"
+      "id": "immersiveengineering:sample_drill"
     },
     "title": {
       "translate": "exile_frontier.adv.warden.route_sample"

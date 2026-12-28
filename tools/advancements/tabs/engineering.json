@@ -3,7 +3,7 @@
   "mod": "exile_core",
   "title": "Engineering",
   "description": "Machines: building them, fitting and upgrading them, wiring them, and the benches that make the larger ones.",
-  "icon": "create:wrench",
+  "icon": "create:cogwheel",
   "background": "exile_core:textures/gui/advancements/backgrounds/engineering.png",
   "opens": [
     {

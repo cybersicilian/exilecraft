@@ -32,7 +32,7 @@
     },
     "glyphs": {
       "parent": "source",
-      "icon": "ars_nouveau:novice_spell_book",
+      "icon": "ars_nouveau:scribes_table",
       "title": "Glyphs",
       "description": "Place a Scribe's Table to cut glyphs, and make a novice spell book to set them in.",
       "criteria": [
@@ -123,7 +123,7 @@
         "exile_frontier:slag_regent/root"
       ],
       "frame": "goal",
-      "icon": "ars_nouveau:apprentice_spell_book",
+      "icon": "ars_nouveau:blank_glyph",
       "title": "The apprentice book",
       "description": "Upgrade to the apprentice spell book: more room, more glyphs.",
       "criteria": [

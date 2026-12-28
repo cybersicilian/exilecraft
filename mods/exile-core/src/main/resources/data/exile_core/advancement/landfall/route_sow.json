@@ -2,7 +2,7 @@
   "parent": "exile_core:landfall/route_eat",
   "display": {
     "icon": {
-      "id": "minecraft:wheat_seeds"
+      "id": "minecraft:beetroot"
     },
     "title": {
       "translate": "exile_core.adv.landfall.route_sow"

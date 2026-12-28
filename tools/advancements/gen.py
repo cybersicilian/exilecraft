@@ -129,8 +129,13 @@ def validate(tabs, problems):
         f, nodes = t["_file"], t.get("nodes", {})
         for c in t.get("opens", []):
             check_criterion(f"{f} opens", c, problems)
+        icons = {t.get("icon"): "root"}
         for nid, n in nodes.items():
             where = f"{f} {nid}"
+            icon = n.get("icon")
+            if icon and (other := icons.setdefault(icon, nid)) != nid:
+                problems.append(f"{where}: shares icon {icon} with {other}. Choose a distinct item in this tab"
+                                + (" (set icon in tools/stages/spine.json)" if nid.startswith("route_") else ""))
             for key in ("icon", "title"):
                 if not n.get(key):
                     problems.append(f"{where}: missing {key}")
@@ -227,7 +232,7 @@ def criterion(c):
     return {"trigger": KINDS[kind][0], "conditions": cond}
 
 
-def namespaces(t, icon, criteria, gives):
+def namespaces(t, icon, criteria, gives, requires=()):
     """Other mods a file names (items, mobs, places, hint triggers): each becomes a mod_loaded condition."""
     ids = [icon] + [item_of(g)[0] for g in gives]
     for c in criteria:
@@ -235,7 +240,7 @@ def namespaces(t, icon, criteria, gives):
             ids += alternatives(c.get("match"))
         if c.get("kind") == "hint" and ":" in c.get("trigger", ""):
             ids.append(c["trigger"])
-    out = set()
+    out = set(requires)
     for i in ids:
         if i.startswith("#") or ":" not in i:
             continue
@@ -366,7 +371,7 @@ def generate(tabs, problems):
                     f"give @s {i} {c}\n" for i, c in map(item_of, gives))
             disp = display(n["icon"], key, frame, announce=frame == "challenge", hidden=n.get("hidden", False))
             files[f"{adv_dir}/{nid}.json"] = dump(advancement(
-                namespaces(t, n["icon"], n.get("criteria", []), gives), parent, disp, crit, reqs, reward,
+                namespaces(t, n["icon"], n.get("criteria", []), gives, n.get("requires", [])), parent, disp, crit, reqs, reward,
                 n.get("exists", [])))
             lang[mod][key] = n.get("title", "")
             kind = n.get("shared", t.get("shared"))   # a group closes it for all its members (#262)

@@ -12,7 +12,7 @@
   "parent": "exile_frontier:slag_regent/nether",
   "display": {
     "icon": {
-      "id": "farmersdelight:nether_salad"
+      "id": "minecraft:nether_wart"
     },
     "title": {
       "translate": "exile_frontier.adv.slag_regent.far_cuisine"

@@ -8,7 +8,7 @@
   "parent": "exile_frontier:slag_regent/route_fireproof",
   "display": {
     "icon": {
-      "id": "tconstruct:foundry_controller"
+      "id": "tconstruct:nether_grout"
     },
     "title": {
       "translate": "exile_frontier.adv.slag_regent.route_foundry"

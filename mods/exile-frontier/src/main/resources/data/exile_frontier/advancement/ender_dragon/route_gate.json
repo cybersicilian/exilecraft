@@ -2,7 +2,7 @@
   "parent": "exile_frontier:ender_dragon/route_stronghold",
   "display": {
     "icon": {
-      "id": "minecraft:end_portal_frame"
+      "id": "minecraft:eye_armor_trim_smithing_template"
     },
     "title": {
       "translate": "exile_frontier.adv.ender_dragon.route_gate"

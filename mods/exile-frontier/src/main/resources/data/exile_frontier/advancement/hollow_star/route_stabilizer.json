@@ -2,7 +2,7 @@
   "parent": "exile_frontier:hollow_star/route_rifts",
   "display": {
     "icon": {
-      "id": "minecraft:crying_obsidian"
+      "id": "exile_frontier:rift_matter"
     },
     "title": {
       "translate": "exile_frontier.adv.hollow_star.route_stabilizer"

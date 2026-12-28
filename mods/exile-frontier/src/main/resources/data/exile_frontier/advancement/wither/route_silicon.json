@@ -8,7 +8,7 @@
   "parent": "exile_frontier:wither/route_fluix",
   "display": {
     "icon": {
-      "id": "ae2:silicon"
+      "id": "ae2:silicon_press"
     },
     "title": {
       "translate": "exile_frontier.adv.wither.route_silicon"

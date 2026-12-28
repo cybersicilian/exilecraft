@@ -8,7 +8,7 @@
   "parent": "exile_frontier:hollow_star/route_reach_motion",
   "display": {
     "icon": {
-      "id": "minecraft:clock"
+      "id": "exile_frontier:key_of_motion"
     },
     "title": {
       "translate": "exile_frontier.adv.hollow_star.route_escapement"

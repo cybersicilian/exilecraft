@@ -8,7 +8,7 @@
   "parent": "exile_frontier:ender_dragon/route_star",
   "display": {
     "icon": {
-      "id": "chemlib:lead_ingot"
+      "id": "chemlib:lead_metal_block"
     },
     "title": {
       "translate": "exile_frontier.adv.ender_dragon.route_lining"

@@ -2,7 +2,7 @@
   "parent": "exile_frontier:ender_dragon/route_dragon",
   "display": {
     "icon": {
-      "id": "minecraft:end_crystal"
+      "id": "minecraft:daylight_detector"
     },
     "title": {
       "translate": "exile_frontier.adv.ender_dragon.route_eclipse"

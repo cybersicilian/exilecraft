@@ -2,7 +2,7 @@
   "parent": "exile_core:landfall/yard_inventory",
   "display": {
     "icon": {
-      "id": "minecraft:red_bed"
+      "id": "minecraft:glass_pane"
     },
     "title": {
       "translate": "exile_core.adv.landfall.yard_barracks"

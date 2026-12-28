@@ -8,7 +8,7 @@
   "parent": "exile_frontier:wither/route_cleanroom",
   "display": {
     "icon": {
-      "id": "ae2:logic_processor"
+      "id": "ae2:logic_processor_press"
     },
     "title": {
       "translate": "exile_frontier.adv.wither.route_processor"

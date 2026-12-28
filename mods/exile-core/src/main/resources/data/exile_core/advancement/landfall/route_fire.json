@@ -2,7 +2,7 @@
   "parent": "exile_core:landfall/route_stump",
   "display": {
     "icon": {
-      "id": "exile_core:bow_drill"
+      "id": "minecraft:campfire"
     },
     "title": {
       "translate": "exile_core.adv.landfall.route_fire"

@@ -12,7 +12,7 @@
   "parent": "exile_frontier:shards_and_steam/route_cupel",
   "display": {
     "icon": {
-      "id": "irons_spellbooks:iron_spell_book"
+      "id": "irons_spellbooks:arcane_essence"
     },
     "title": {
       "translate": "exile_frontier.adv.shards_and_steam.route_tome"

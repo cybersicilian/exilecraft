@@ -2,7 +2,7 @@
   "parent": "exile_frontier:hollow_star/route_cannon",
   "display": {
     "icon": {
-      "id": "minecraft:iron_block"
+      "id": "exile_frontier:rift_scar"
     },
     "title": {
       "translate": "exile_frontier.adv.hollow_star.route_rifts"

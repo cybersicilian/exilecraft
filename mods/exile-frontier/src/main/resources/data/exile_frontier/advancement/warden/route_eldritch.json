@@ -8,7 +8,7 @@
   "parent": "exile_frontier:warden/route_echo",
   "display": {
     "icon": {
-      "id": "irons_spellbooks:eldritch_manuscript"
+      "id": "irons_spellbooks:scroll_eldritch"
     },
     "title": {
       "translate": "exile_frontier.adv.warden.route_eldritch"

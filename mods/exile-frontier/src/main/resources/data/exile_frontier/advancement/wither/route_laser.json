@@ -8,7 +8,7 @@
   "parent": "exile_frontier:wither/route_oil",
   "display": {
     "icon": {
-      "id": "oritech:laser_arm_block"
+      "id": "oritech:flux_gate"
     },
     "title": {
       "translate": "exile_frontier.adv.wither.route_laser"

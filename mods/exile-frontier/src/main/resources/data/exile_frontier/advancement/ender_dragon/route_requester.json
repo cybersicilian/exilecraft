@@ -8,7 +8,7 @@
   "parent": "exile_frontier:ender_dragon/route_star",
   "display": {
     "icon": {
-      "id": "merequester:requester"
+      "id": "merequester:requester_terminal"
     },
     "title": {
       "translate": "exile_frontier.adv.ender_dragon.route_requester"

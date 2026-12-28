@@ -34,6 +34,20 @@ class GuidanceTests(unittest.TestCase):
             self.assertNotEqual(desc, lang[display["title"]["translate"]], key)
             self.assertNotRegex(desc, r"Core step \d+|Any one way does it|not in the pack yet", key)
 
+    def test_display_items_are_distinct_within_each_tree(self):
+        seen = {}
+        for key in sorted(self.steps):
+            tab = key.split("/")[0]
+            item = self.advs[key]["display"]["icon"]["id"]
+            other = seen.setdefault((tab, item), key)
+            self.assertEqual(other, key, f"{other} and {key} both display {item}")
+
+    def test_a_new_route_icon_keeps_the_way_and_its_mod_condition(self):
+        route = self.advs[LAND + "route_inlay"]
+        self.assertEqual(route["display"]["icon"]["id"], "exile_core:oak_crafting_stump")
+        self.assertIn({"type": "neoforge:mod_loaded", "modid": "exile_commons"}, route["neoforge:conditions"])
+        self.assertEqual(route["criteria"]["c0"]["conditions"]["advancements"], [LAND + "inlay"])
+
     def test_every_branch_can_close_in_its_act(self):
         # Player.settle grants only earned edges. Simulate each real action once,
         # with trades available, withholding all future story actions.

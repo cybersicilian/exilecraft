@@ -2,7 +2,7 @@
   "parent": "exile_core:landfall/watch_twist",
   "display": {
     "icon": {
-      "id": "exile_core:bandage"
+      "id": "minecraft:paper"
     },
     "title": {
       "translate": "exile_core.adv.landfall.watch_cloth"

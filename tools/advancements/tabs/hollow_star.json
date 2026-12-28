@@ -154,7 +154,7 @@
       "exists": [
         "exile_frontier:key_of_current"
       ],
-      "icon": "minecraft:lightning_rod",
+      "icon": "exile_frontier:fulgurium_ingot",
       "title": "The Arc Tyrant",
       "description": "The Arc Tyrant leaps between the spires of the Switchhouse roof, in the Stormwire's endless storm. Throw the breaker first and it lands on earth. Kill it.",
       "criteria": [
@@ -326,7 +326,7 @@
       "exists": [
         "exile_frontier:key_of_motion"
       ],
-      "icon": "exile_frontier:key_of_light",
+      "icon": "minecraft:lever",
       "title": "Four Keys, Four Chargers",
       "description": "Wake each of the crown's four chargers with star matter, then set a Reach key in each cradle: Motion, Heat, Current and Light.",
       "criteria": [
@@ -460,7 +460,7 @@
         "rift_stabilizer"
       ],
       "required": false,
-      "icon": "minecraft:clock",
+      "icon": "exile_frontier:repeat_tile",
       "title": "The Stillwork, Reach of the Hour",
       "description": "Step through a stabilized rift into the Stillwork, a plain of stopped clockwork where the great wheels move one tooth an hour. Only rotation works well here.",
       "criteria": [
@@ -480,7 +480,7 @@
         "rift_stabilizer"
       ],
       "required": false,
-      "icon": "minecraft:magma_block",
+      "icon": "minecraft:shroomlight",
       "title": "The Glassmelt, Reach of the Hearth",
       "description": "Step through a stabilized rift into the Glassmelt, a crust of dark glass over a molten floor. Heat is free here; cooling is the cost.",
       "criteria": [
@@ -500,7 +500,7 @@
         "rift_stabilizer"
       ],
       "required": false,
-      "icon": "minecraft:lightning_rod",
+      "icon": "minecraft:copper_block",
       "title": "The Strikefields, Reach of the Word",
       "description": "Step through a stabilized rift into the Strikefields, copper country under a storm that never ends. Current comes only from the sky.",
       "criteria": [
@@ -557,7 +557,7 @@
         "rift_stabilizer"
       ],
       "required": false,
-      "icon": "minecraft:clock",
+      "icon": "minecraft:lectern",
       "title": "Stranded Iterations",
       "description": "Each Reach holds one Iteration who fell with its star: the Horologist, the Glassblower, the Lineman and the Lens-grinder. Once the Reach's keeper falls, talk to them and they come home to a town.",
       "criteria": [
@@ -572,7 +572,7 @@
       "pillar": "survive",
       "frame": "goal",
       "required": false,
-      "icon": "minecraft:lightning_rod",
+      "icon": "minecraft:water_bucket",
       "title": "Weather the Reaches",
       "description": "Cool machines with water or ice against Glassmelt heat, and stay under copper rods or grounded bands when Strikefields bolts fall.",
       "after": [
@@ -682,7 +682,7 @@
     "route_cores": {
       "pillar": "fight",
       "required": true,
-      "icon": "exile_frontier:leviathan_core",
+      "icon": "exile_frontier:starborn_plate",
       "title": "The three engine cores",
       "frame": "task",
       "description": "Collect a core from each of the three war engines. Take the Leviathan, Foreman and Harrier cores to the Cannon and keep them together for its tungsten frame.",
@@ -715,7 +715,7 @@
     "route_lodestar": {
       "pillar": "explore",
       "required": true,
-      "icon": "exile_frontier:lodestar",
+      "icon": "exile_frontier:starwatch_chart_fall",
       "title": "The Lodestar",
       "frame": "task",
       "description": "The Selenarch's core: every fighter at its first kill gets one. It points like a compass to the four Reach stars.",
@@ -733,7 +733,7 @@
     "route_cannon": {
       "pillar": "explore",
       "required": true,
-      "icon": "minecraft:lodestone",
+      "icon": "minecraft:compass",
       "title": "Reach the Stellar Cannon",
       "frame": "task",
       "description": "Reach the Stellar Cannon at the south pole: sail due south from the Foundry to the Boundary Seas, or climb the Rising. Its four chargers on the crown take the Reaches' keys.",
@@ -749,7 +749,7 @@
     "route_frame": {
       "pillar": "build",
       "required": true,
-      "icon": "exile_frontier:cannon_frame",
+      "icon": "minecraft:iron_bars",
       "title": "Build the Cannon's frame from the cores",
       "frame": "task",
       "description": "Cage the three war engines' cores in tungsten and seat the frame on the Stellar Cannon's crown. It is the gun's firing seat, and the Starlit Lens is set in it.",
@@ -771,7 +771,7 @@
     "route_coil": {
       "pillar": "make",
       "required": true,
-      "icon": "exile_core:pyrrhium_coil",
+      "icon": "exile_core:resonance_coil",
       "title": "A Pyrrhium coil",
       "frame": "task",
       "description": "Wind Pyrrhium dust round a copper spool at the Engineering bench. Close eight coils round one block and every coil of the ring burns at Starfire with nothing to feed it.",
@@ -792,7 +792,7 @@
     "route_rifts": {
       "pillar": "build",
       "required": true,
-      "icon": "minecraft:iron_block",
+      "icon": "exile_frontier:rift_scar",
       "title": "Prepare a rift frame",
       "frame": "task",
       "description": "Follow the Lodestar to a rift. Gather 16 crying obsidian for the four pillars. Set aside 65 iron blocks for a 7×7 base and a hollow 5×5 lintel. Leave the rift inside the front window.",
@@ -808,7 +808,7 @@
     "route_stabilizer": {
       "pillar": "move",
       "required": true,
-      "icon": "minecraft:crying_obsidian",
+      "icon": "exile_frontier:rift_matter",
       "title": "Stabilize a rift",
       "frame": "task",
       "description": "Frame one rift in a 3×4 window. Four crying obsidian posts, four high, support the lintel. Hammer the frame. Aim a laser at the rear port. Crouch with both hands empty to check the front-left plate. Stand to cross.",
@@ -824,7 +824,7 @@
     "route_reach_motion": {
       "pillar": "explore",
       "required": true,
-      "icon": "minecraft:clock",
+      "icon": "exile_frontier:winding_key",
       "title": "Enter the Reach of motion",
       "frame": "task",
       "description": "Step through a stabilized rift into the Stillwork, a plain of stopped clockwork where the great wheels move one tooth an hour. Only rotation works well here.",
@@ -840,7 +840,7 @@
     "route_escapement": {
       "pillar": "fight",
       "required": true,
-      "icon": "minecraft:clock",
+      "icon": "exile_frontier:key_of_motion",
       "title": "The Escapement falls",
       "frame": "challenge",
       "description": "The Escapement walks the Great Dial above the Gearward. Wound, it stops time, and only what it lays down moves. Kill it.",
@@ -861,7 +861,7 @@
     "route_reach_heat": {
       "pillar": "explore",
       "required": true,
-      "icon": "minecraft:magma_block",
+      "icon": "minecraft:lava_bucket",
       "title": "Enter the Reach of heat",
       "frame": "task",
       "description": "Step through a stabilized rift into the Glassmelt, a crust of dark glass over a molten floor. Heat is free here; cooling is the cost.",
@@ -877,7 +877,7 @@
     "route_wyrm": {
       "pillar": "fight",
       "required": true,
-      "icon": "minecraft:magma_block",
+      "icon": "exile_frontier:key_of_heat",
       "title": "The Crucible Wyrm falls",
       "frame": "challenge",
       "description": "The Crucible Wyrm swims the molten sea of the Kiln's drowned harbour. Nothing reaches it from the decks: ride it. Kill it.",
@@ -914,7 +914,7 @@
     "route_tyrant": {
       "pillar": "fight",
       "required": true,
-      "icon": "minecraft:lightning_rod",
+      "icon": "exile_frontier:key_of_current",
       "title": "The Arc Tyrant falls",
       "frame": "challenge",
       "description": "The Arc Tyrant leaps between the spires of the Switchhouse roof, in the Stormwire's endless storm. Throw the breaker first and it lands on earth. Kill it.",
@@ -935,7 +935,7 @@
     "route_reach_light": {
       "pillar": "explore",
       "required": true,
-      "icon": "minecraft:smooth_quartz",
+      "icon": "minecraft:glowstone_dust",
       "title": "Enter the Reach of light",
       "frame": "task",
       "description": "Step through a stabilized rift into the Long Noon, a salt flat where the sun stands at noon. Power travels only as light.",
@@ -951,7 +951,7 @@
     "route_choir": {
       "pillar": "fight",
       "required": true,
-      "icon": "minecraft:amethyst_cluster",
+      "icon": "exile_frontier:key_of_light",
       "title": "The Prism Choir falls",
       "frame": "challenge",
       "description": "In the Prism's belfry the Tolling Ring hangs again, grown in crystal, and sings in light. Its mirrors send the song back to it. Kill it.",
@@ -972,7 +972,7 @@
     "route_residents": {
       "pillar": "settle",
       "required": true,
-      "icon": "minecraft:clock",
+      "icon": "minecraft:name_tag",
       "title": "Bring the Reach residents home",
       "frame": "task",
       "description": "Each Reach holds one Iteration who fell with its star: the Horologist, the Glassblower, the Lineman and the Lens-grinder. Once the Reach's keeper falls, talk to them and they come home to a town.",
@@ -993,7 +993,7 @@
     "route_prismium": {
       "pillar": "make",
       "required": true,
-      "icon": "exile_frontier:prismium_ingot",
+      "icon": "exile_frontier:raw_prismium",
       "title": "Prismium",
       "frame": "task",
       "description": "Mine Prismium ore in the Long Noon's crust and alloy four raw Prismium with Pyrrhium dust at a roasting hearth standing at Starfire heat: only a closed ring of Pyrrhium coils gives it.",
@@ -1012,7 +1012,7 @@
     "route_lens": {
       "pillar": "make",
       "required": true,
-      "icon": "exile_frontier:starlit_lens",
+      "icon": "exile_frontier:tinted_lens",
       "title": "The Starlit Lens",
       "frame": "challenge",
       "description": "Alloy Prismium from the Long Noon at Starfire heat, then grind it on an inscriber in a clean room between Tensium and Fulgurium dust: the lens the Cannon's crown is missing.",
@@ -1033,7 +1033,7 @@
     "route_chargers": {
       "pillar": "power",
       "required": true,
-      "icon": "exile_frontier:key_of_light",
+      "icon": "exile_frontier:lit_resonance_crystal",
       "title": "Set the four keys in the chargers",
       "frame": "task",
       "description": "Wake each of the crown's four chargers with star matter, then set a Reach key in each cradle: Motion, Heat, Current and Light.",
@@ -1056,7 +1056,7 @@
     "route_fire": {
       "pillar": "fight",
       "required": true,
-      "icon": "minecraft:end_rod",
+      "icon": "minecraft:firework_rocket",
       "title": "Fire the Cannon",
       "frame": "challenge",
       "description": "With the lens in the frame and the four keys in the chargers, fire the Stellar Cannon from its frame. The shot opens the way to the Hollow Star.",
@@ -1077,7 +1077,7 @@
     "route_landing": {
       "pillar": "move",
       "required": true,
-      "icon": "minecraft:ender_pearl",
+      "icon": "minecraft:chorus_fruit",
       "title": "Cross to the Landing",
       "frame": "task",
       "description": "The shot opens the muzzle for one night. Watch the firing to travel through, or step from the crown into the muzzle. You arrive on the Landing in the Dark Realm.",
@@ -1096,7 +1096,7 @@
     "route_star": {
       "pillar": "fight",
       "required": true,
-      "icon": "minecraft:heavy_core",
+      "icon": "minecraft:nether_star",
       "title": "The Hollow Star falls",
       "frame": "challenge",
       "description": "Crouch and use a smithing table with both hands empty to check your gear. Head south from the Landing and cross the rubble where the Star leaves solid ground.",
@@ -1261,7 +1261,7 @@
       "after": [
         "root"
       ],
-      "icon": "minecraft:crying_obsidian",
+      "icon": "minecraft:obsidian",
       "title": "Rift Stabilizer",
       "description": "Anchor a rift on its iron footing. Once the frame stands, use the stabilizer to open a path to the Reaches. Assemble the plan and strike the frame with a hammer.",
       "criteria": [

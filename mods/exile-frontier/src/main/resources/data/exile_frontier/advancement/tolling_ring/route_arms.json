@@ -12,7 +12,7 @@
   "parent": "exile_frontier:tolling_ring/route_anvil",
   "display": {
     "icon": {
-      "id": "tconstruct:sword"
+      "id": "tconstruct:broad_blade"
     },
     "title": {
       "translate": "exile_frontier.adv.tolling_ring.route_arms"

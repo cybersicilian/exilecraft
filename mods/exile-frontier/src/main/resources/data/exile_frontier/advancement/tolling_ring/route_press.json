@@ -8,7 +8,7 @@
   "parent": "exile_frontier:tolling_ring/root",
   "display": {
     "icon": {
-      "id": "create:mechanical_press"
+      "id": "create:iron_sheet"
     },
     "title": {
       "translate": "exile_frontier.adv.tolling_ring.route_press"

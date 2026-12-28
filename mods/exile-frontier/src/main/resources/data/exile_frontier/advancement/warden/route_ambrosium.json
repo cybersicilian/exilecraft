@@ -8,7 +8,7 @@
   "parent": "exile_frontier:warden/route_skyroot",
   "display": {
     "icon": {
-      "id": "aether:ambrosium_torch"
+      "id": "aether:ambrosium_shard"
     },
     "title": {
       "translate": "exile_frontier.adv.warden.route_ambrosium"

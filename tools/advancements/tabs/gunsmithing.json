@@ -3,7 +3,7 @@
   "mod": "exile_core",
   "title": "Gunsmithing",
   "description": "Guns from parts: a forged barrel and lock, a carved stock, seated on the assembly bench; rounds to fire, fittings to change them.",
-  "icon": "irons_artifice:flintlock",
+  "icon": "irons_artifice:clockwork_components",
   "background": "exile_core:textures/gui/advancements/backgrounds/gunsmithing.png",
   "opens": [
     {
@@ -115,7 +115,7 @@
       "after": [
         "exile_frontier:shards_and_steam/root"
       ],
-      "icon": "irons_artifice:blackpowder_revolver",
+      "icon": "irons_artifice:blackpowder_charge_modifier",
       "title": "Six chambers",
       "description": "The blackpowder revolver and the blunderbuss have plans of their own at the assembly bench.",
       "criteria": [
@@ -232,7 +232,7 @@
     "masterwork": {
       "parent": "rifle",
       "frame": "challenge",
-      "icon": "irons_artifice:musket",
+      "icon": "irons_artifice:mechanical_components",
       "title": "A lock that never fails",
       "description": "Reach Gunsmithing level 99. Cast barrels, make ammunition and repair guns to master Gunsmithing. A masterwork lock never misfires.",
       "criteria": [

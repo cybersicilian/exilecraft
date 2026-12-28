@@ -2,7 +2,7 @@
   "parent": "exile_frontier:ender_dragon/route_eyes",
   "display": {
     "icon": {
-      "id": "minecraft:mossy_stone_bricks"
+      "id": "minecraft:iron_bars"
     },
     "title": {
       "translate": "exile_frontier.adv.ender_dragon.route_stronghold"

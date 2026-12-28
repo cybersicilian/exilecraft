@@ -8,7 +8,7 @@
   "parent": "exile_frontier:slag_regent/route_naga",
   "display": {
     "icon": {
-      "id": "twilightforest:lich_trophy"
+      "id": "twilightforest:lich_banner_pattern"
     },
     "title": {
       "translate": "exile_frontier.adv.slag_regent.route_lich"

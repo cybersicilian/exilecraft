@@ -8,7 +8,7 @@
   "parent": "exile_frontier:ender_dragon/route_reactor",
   "display": {
     "icon": {
-      "id": "oritech:advanced_battery"
+      "id": "oritech:superconductor"
     },
     "title": {
       "translate": "exile_frontier.adv.ender_dragon.route_cell"

@@ -8,7 +8,7 @@
   "parent": "exile_frontier:above_the_sky/route_moon_home",
   "display": {
     "icon": {
-      "id": "superbwarfare:cemented_carbide_ingot"
+      "id": "superbwarfare:raw_cemented_carbide_powder"
     },
     "title": {
       "translate": "exile_frontier.adv.above_the_sky.route_carbide"

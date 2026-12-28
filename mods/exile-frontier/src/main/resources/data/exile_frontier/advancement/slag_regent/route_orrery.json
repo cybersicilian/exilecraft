@@ -2,7 +2,7 @@
   "parent": "exile_frontier:slag_regent/route_lens",
   "display": {
     "icon": {
-      "id": "exile_frontier:storm_lens"
+      "id": "exile_frontier:orrery_gimbal"
     },
     "title": {
       "translate": "exile_frontier.adv.slag_regent.route_orrery"

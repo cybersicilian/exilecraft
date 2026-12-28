@@ -12,7 +12,7 @@
   "parent": "exile_frontier:wither/silicon",
   "display": {
     "icon": {
-      "id": "ae2:inscriber"
+      "id": "ae2:quartz_vibrant_glass"
     },
     "title": {
       "translate": "exile_frontier.adv.wither.clean_room"

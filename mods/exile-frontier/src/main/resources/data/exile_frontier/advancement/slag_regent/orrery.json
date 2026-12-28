@@ -2,7 +2,7 @@
   "parent": "exile_frontier:slag_regent/lens",
   "display": {
     "icon": {
-      "id": "exile_frontier:storm_lens"
+      "id": "minecraft:wind_charge"
     },
     "title": {
       "translate": "exile_frontier.adv.slag_regent.orrery"

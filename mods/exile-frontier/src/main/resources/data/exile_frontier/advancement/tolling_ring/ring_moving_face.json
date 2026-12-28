@@ -8,7 +8,7 @@
   "parent": "exile_frontier:tolling_ring/ring_landing",
   "display": {
     "icon": {
-      "id": "create:mechanical_drill"
+      "id": "create:gantry_shaft"
     },
     "title": {
       "translate": "exile_frontier.adv.tolling_ring.ring_moving_face"

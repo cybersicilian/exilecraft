@@ -2,7 +2,7 @@
   "parent": "exile_core:hunting/sign",
   "display": {
     "icon": {
-      "id": "minecraft:wither_skeleton_skull"
+      "id": "exile_core:pelt_rug_tiger"
     },
     "title": {
       "translate": "exile_core.adv.hunting.apex"

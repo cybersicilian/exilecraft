@@ -8,7 +8,7 @@
   "parent": "exile_frontier:wither/route_certus",
   "display": {
     "icon": {
-      "id": "ae2:fluix_crystal"
+      "id": "ae2:fluix_block"
     },
     "title": {
       "translate": "exile_frontier.adv.wither.route_fluix"

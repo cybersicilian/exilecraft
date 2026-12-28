@@ -8,7 +8,7 @@
   "parent": "exile_frontier:warden/route_echo",
   "display": {
     "icon": {
-      "id": "the_sift:sonorous_deepslate"
+      "id": "the_sift:sift_rift"
     },
     "title": {
       "translate": "exile_frontier.adv.warden.route_sift"

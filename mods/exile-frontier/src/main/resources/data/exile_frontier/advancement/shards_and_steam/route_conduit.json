@@ -2,7 +2,7 @@
   "parent": "exile_frontier:shards_and_steam/root",
   "display": {
     "icon": {
-      "id": "minecraft:heart_of_the_sea"
+      "id": "minecraft:conduit"
     },
     "title": {
       "translate": "exile_frontier.adv.shards_and_steam.route_conduit"

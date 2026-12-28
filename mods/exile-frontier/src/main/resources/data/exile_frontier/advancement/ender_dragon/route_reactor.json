@@ -8,7 +8,7 @@
   "parent": "exile_frontier:ender_dragon/route_star",
   "display": {
     "icon": {
-      "id": "oritech:reactor_controller"
+      "id": "oritech:reactor_rod"
     },
     "title": {
       "translate": "exile_frontier.adv.ender_dragon.route_reactor"

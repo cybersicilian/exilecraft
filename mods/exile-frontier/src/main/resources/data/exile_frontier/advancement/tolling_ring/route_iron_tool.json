@@ -8,7 +8,7 @@
   "parent": "exile_frontier:tolling_ring/route_smeltery",
   "display": {
     "icon": {
-      "id": "tconstruct:pickaxe"
+      "id": "tconstruct:pick_head"
     },
     "title": {
       "translate": "exile_frontier.adv.tolling_ring.route_iron_tool"

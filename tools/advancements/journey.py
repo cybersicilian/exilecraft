@@ -23,7 +23,8 @@ def sequence(tabs, problems, namespaces):
         # Vanilla parents alone don't enforce order. Anchor each independent start in its act.
         def conditions(key):
             n = nodes[key]
-            return set(n.get("exists", [])) | set(namespaces(tab, n["icon"], n.get("criteria", []), n.get("give", [])))
+            return set(n.get("exists", [])) | set(namespaces(
+                tab, n["icon"], n.get("criteria", []), n.get("give", []), n.get("requires", [])))
 
         for key in routes:
             n = nodes[key]

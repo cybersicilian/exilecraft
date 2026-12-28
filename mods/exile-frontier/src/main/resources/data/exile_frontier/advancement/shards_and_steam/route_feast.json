@@ -8,7 +8,7 @@
   "parent": "exile_frontier:shards_and_steam/root",
   "display": {
     "icon": {
-      "id": "farmersdelight:roast_chicken_block"
+      "id": "farmersdelight:roast_chicken"
     },
     "title": {
       "translate": "exile_frontier.adv.shards_and_steam.route_feast"

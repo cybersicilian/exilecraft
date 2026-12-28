@@ -4,7 +4,7 @@
   "act": 4,
   "title": "The Foundry Keeper",
   "description": "Make steel, box and post freight, carry power on pylons, build the enchanting apparatus and kill the Foundry Keeper. Its fall opens the Descent to the Undergarden.",
-  "icon": "exile_frontier:keepers_crucible",
+  "icon": "exile_frontier:foundry_stone",
   "background": "exile_core:textures/gui/advancements/backgrounds/foundry_keeper.png",
   "signature": {
     "node": "frogport",
@@ -302,7 +302,7 @@
       "after": [
         "gearwork_heart"
       ],
-      "icon": "create_jetpack:jetpack",
+      "icon": "minecraft:feather",
       "title": "A hover pack",
       "description": "Make a jetpack: a steel tank of pressed air and a propeller. It holds you a few blocks up while you build, not over a mountain.",
       "criteria": [
@@ -368,7 +368,7 @@
       "pillar": "fight",
       "parent": "sealed_door",
       "frame": "challenge",
-      "icon": "exile_frontier:keepers_crucible",
+      "icon": "exile_frontier:casting_ladle",
       "title": "The Keeper",
       "description": "At night, talk to the bound Archivist in the Foundry's Archive and the Keeper wakes at its bench in the Keeper's Hall. Pull a sluice chain when it glows white. Kill it.",
       "criteria": [
@@ -397,7 +397,7 @@
       "pillar": "fight",
       "parent": "keeper",
       "required": false,
-      "icon": "exile_frontier:keepers_crucible",
+      "icon": "exile_frontier:cold_crucible",
       "title": "The Crucible Kindled",
       "description": "Bind the Cold Crucible to the Gearwork Heart at the Ritual Cairn to make the Keeper's Crucible.",
       "criteria": [
@@ -696,7 +696,7 @@
       "pillar": "fight",
       "parent": "sealed_door",
       "required": false,
-      "icon": "exile_frontier:keepers_crucible",
+      "icon": "minecraft:written_book",
       "title": "The Keeper Wakes",
       "description": "At night, talk to the Archivist bound in the Archive. The Keeper wakes at its bench in the hall below. By day he will not call it.",
       "criteria": [
@@ -785,7 +785,7 @@
     "route_heart": {
       "pillar": "fight",
       "required": true,
-      "icon": "exile_frontier:gearwork_heart",
+      "icon": "exile_frontier:mossback_plating",
       "title": "The Gearwork Heart",
       "frame": "task",
       "description": "The Mossback Engine drops it. Pick it up where the Engine fell.",
@@ -803,7 +803,7 @@
     "route_steel": {
       "pillar": "make",
       "required": true,
-      "icon": "alloyed:steel_ingot",
+      "icon": "alloyed:steel_block",
       "title": "Steel",
       "frame": "task",
       "description": "Smelt iron with coal coke in a brick blast furnace and take a steel ingot. A steel pick can break the obsidian you’ll need next.",
@@ -838,7 +838,7 @@
     "route_superheat_press": {
       "pillar": "make",
       "required": true,
-      "icon": "minecraft:diamond_block",
+      "icon": "minecraft:diamond",
       "title": "Superheat the press for gem blocks",
       "frame": "task",
       "description": "Gems and crystals sinter into a block only on a superheated basin: feed the blaze burner under it a blaze cake, then press nine diamonds or emeralds.",
@@ -854,7 +854,7 @@
     "route_obsidian": {
       "pillar": "make",
       "required": true,
-      "icon": "minecraft:obsidian",
+      "icon": "minecraft:lava_bucket",
       "title": "Obsidian",
       "frame": "task",
       "description": "Pour lava onto water for obsidian, and mine it with a steel pickaxe: iron skates off. Gather 4.",
@@ -870,7 +870,7 @@
     "route_hardened": {
       "pillar": "build",
       "required": true,
-      "icon": "exile_core:hardened_conduit_facade",
+      "icon": "exile_core:factory_wall",
       "title": "Walls that stand",
       "frame": "task",
       "description": "Work obsidian dust into a conduit facade for a Hardened Conduit Facade. It wears any block's look and stands up to blasts.",
@@ -889,7 +889,7 @@
     "route_packager": {
       "pillar": "store",
       "required": true,
-      "icon": "create:packager",
+      "icon": "create:package_filter",
       "title": "Packager",
       "frame": "task",
       "description": "Place a Packager on a chest or vault and have it box items from it into a package with an address on the label.",
@@ -907,7 +907,7 @@
     "route_frogport": {
       "pillar": "store",
       "required": true,
-      "icon": "create:package_frogport",
+      "icon": "create:chain_conveyor",
       "title": "Parcel post",
       "frame": "challenge",
       "description": "Place a Package Frogport on a chain conveyor. Packages sent to its address ride the chain and it catches them.",
@@ -923,7 +923,7 @@
     "route_ticker": {
       "pillar": "store",
       "required": true,
-      "icon": "create:stock_ticker",
+      "icon": "create:redstone_requester",
       "title": "Stock ticker",
       "frame": "task",
       "description": "Place a Stock Ticker on the package network. It knows what every packager can reach: order from it and the boxes are sent.",
@@ -942,7 +942,7 @@
     "route_hv": {
       "pillar": "power",
       "required": true,
-      "icon": "light_bulb_addon_create_crafts_and__addions:pylon_top",
+      "icon": "light_bulb_addon_create_crafts_and__addions:transformer_box",
       "title": "High voltage",
       "frame": "task",
       "description": "Place a transformer to step up voltage before a long wire run. Put a pylon foot under the line to complete the overhead route as well.",
@@ -961,7 +961,7 @@
     "route_turtle": {
       "pillar": "build",
       "required": true,
-      "icon": "computercraft:turtle_normal",
+      "icon": "computercraft:computer_normal",
       "title": "A program on legs",
       "frame": "task",
       "description": "Make a Turtle (a computer in a steel body with a chest) and place it. Programmed, it walks, digs, carries and sets blocks.",
@@ -998,7 +998,7 @@
     "route_apparatus": {
       "pillar": "magic",
       "required": true,
-      "icon": "ars_nouveau:enchanting_apparatus",
+      "icon": "ars_nouveau:arcane_core",
       "title": "Enchanting apparatus",
       "frame": "task",
       "description": "Place an Enchanting Apparatus on an Arcane Core. Surround it with up to eight pedestals to supply the ingredients for an enchantment.",
@@ -1016,7 +1016,7 @@
     "route_manasteel": {
       "pillar": "make",
       "required": true,
-      "icon": "botania:manasteel_ingot",
+      "icon": "botania:mana_pool",
       "title": "Manasteel",
       "frame": "task",
       "description": "Drop a steel ingot into a full mana pool and collect the manasteel. Make a rune on a Runic Altar as well to complete the Botany route.",
@@ -1066,7 +1066,7 @@
     "route_armour": {
       "pillar": "fight",
       "required": true,
-      "icon": "tconstruct:plate_chestplate",
+      "icon": "tconstruct:plate_helmet",
       "title": "A full steel armour set",
       "frame": "task",
       "description": "Cast steel plating and maille and assemble a full set of plate armour on the crafting stump: helmet, chestplate, leggings and boots.",
@@ -1082,7 +1082,7 @@
     "route_foundry": {
       "pillar": "explore",
       "required": true,
-      "icon": "exile_frontier:foundry_bricks",
+      "icon": "exile_frontier:foundry_pillar",
       "title": "Find the Sunken Foundry",
       "frame": "task",
       "description": "The stair in the Wake Hall goes down into the Foundry the order sank. The Archive is its first hall; the Keeper's Hall lies below it.",
@@ -1098,7 +1098,7 @@
     "route_stair": {
       "pillar": "explore",
       "required": true,
-      "icon": "exile_frontier:chiseled_foundry_stone",
+      "icon": "exile_frontier:descent_gate",
       "title": "The sealed stair",
       "frame": "task",
       "description": "Take the stair under the Wake Hall down into the Foundry until a door won't open: a cast lock wants a Cast Key, and the Descent gate stays shut until the Keeper falls.",
@@ -1114,7 +1114,7 @@
     "route_call": {
       "pillar": "fight",
       "required": true,
-      "icon": "exile_frontier:keepers_crucible",
+      "icon": "minecraft:lectern",
       "title": "Call the Keeper",
       "frame": "task",
       "description": "At night, talk to the Archivist bound in the Archive. The Keeper wakes at its bench in the hall below. By day he will not call it.",
@@ -1236,7 +1236,7 @@
       "after": [
         "root"
       ],
-      "icon": "create:mechanical_saw",
+      "icon": "create:millstone",
       "title": "Stoneworks Yard",
       "description": "Drive the saw shaft and dress quarried stone into matching pieces for the factory floor. Assemble the plan and strike the frame with a hammer.",
       "criteria": [

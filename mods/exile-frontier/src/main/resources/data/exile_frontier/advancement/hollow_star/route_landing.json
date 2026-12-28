@@ -8,7 +8,7 @@
   "parent": "exile_frontier:hollow_star/route_fire",
   "display": {
     "icon": {
-      "id": "minecraft:ender_pearl"
+      "id": "minecraft:chorus_fruit"
     },
     "title": {
       "translate": "exile_frontier.adv.hollow_star.route_landing"

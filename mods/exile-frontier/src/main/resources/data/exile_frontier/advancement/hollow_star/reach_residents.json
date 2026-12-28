@@ -2,7 +2,7 @@
   "parent": "exile_frontier:hollow_star/root",
   "display": {
     "icon": {
-      "id": "minecraft:clock"
+      "id": "minecraft:lectern"
     },
     "title": {
       "translate": "exile_frontier.adv.hollow_star.reach_residents"

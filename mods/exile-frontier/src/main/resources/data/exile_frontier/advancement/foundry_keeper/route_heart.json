@@ -8,7 +8,7 @@
   "parent": "exile_frontier:foundry_keeper/root",
   "display": {
     "icon": {
-      "id": "exile_frontier:gearwork_heart"
+      "id": "exile_frontier:mossback_plating"
     },
     "title": {
       "translate": "exile_frontier.adv.foundry_keeper.route_heart"

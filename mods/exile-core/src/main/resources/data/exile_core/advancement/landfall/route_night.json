@@ -2,7 +2,7 @@
   "parent": "exile_core:landfall/route_fire",
   "display": {
     "icon": {
-      "id": "minecraft:torch"
+      "id": "minecraft:spider_eye"
     },
     "title": {
       "translate": "exile_core.adv.landfall.route_night"

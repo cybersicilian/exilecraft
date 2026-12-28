@@ -12,7 +12,7 @@
   "parent": "exile_frontier:tolling_ring/route_bloom",
   "display": {
     "icon": {
-      "id": "create:raw_zinc"
+      "id": "create:zinc_ingot"
     },
     "title": {
       "translate": "exile_frontier.adv.tolling_ring.route_zinc"

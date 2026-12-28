@@ -8,7 +8,7 @@
   "parent": "exile_frontier:above_the_sky/root",
   "display": {
     "icon": {
-      "id": "magnumtorch:diamond_magnum_torch"
+      "id": "minecraft:diamond"
     },
     "title": {
       "translate": "exile_frontier.adv.above_the_sky.ward_torch"

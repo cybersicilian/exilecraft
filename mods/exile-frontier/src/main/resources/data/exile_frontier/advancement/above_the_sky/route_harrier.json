@@ -8,7 +8,7 @@
   "parent": "exile_frontier:above_the_sky/route_shulker",
   "display": {
     "icon": {
-      "id": "minecraft:feather"
+      "id": "exile_frontier:harrier_core"
     },
     "title": {
       "translate": "exile_frontier.adv.above_the_sky.route_harrier"

@@ -8,7 +8,7 @@
   "parent": "exile_frontier:slag_regent/route_foundry",
   "display": {
     "icon": {
-      "id": "tconstruct:cobalt_ingot"
+      "id": "tconstruct:cobalt_ore"
     },
     "title": {
       "translate": "exile_frontier.adv.slag_regent.route_cobalt"

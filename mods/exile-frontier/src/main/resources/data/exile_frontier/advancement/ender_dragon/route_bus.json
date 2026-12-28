@@ -8,7 +8,7 @@
   "parent": "exile_frontier:ender_dragon/route_network",
   "display": {
     "icon": {
-      "id": "ae2:storage_bus"
+      "id": "ae2:terminal"
     },
     "title": {
       "translate": "exile_frontier.adv.ender_dragon.route_bus"

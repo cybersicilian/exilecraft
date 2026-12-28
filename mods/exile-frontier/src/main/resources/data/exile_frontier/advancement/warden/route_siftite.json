@@ -8,7 +8,7 @@
   "parent": "exile_frontier:warden/route_sift",
   "display": {
     "icon": {
-      "id": "the_sift:siftite_ingot"
+      "id": "the_sift:siftite_block"
     },
     "title": {
       "translate": "exile_frontier.adv.warden.route_siftite"

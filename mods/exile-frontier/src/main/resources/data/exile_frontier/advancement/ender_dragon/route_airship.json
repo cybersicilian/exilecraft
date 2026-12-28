@@ -8,7 +8,7 @@
   "parent": "exile_frontier:ender_dragon/route_star",
   "display": {
     "icon": {
-      "id": "aeronautics:levitite"
+      "id": "aeronautics:wooden_propeller"
     },
     "title": {
       "translate": "exile_frontier.adv.ender_dragon.route_airship"

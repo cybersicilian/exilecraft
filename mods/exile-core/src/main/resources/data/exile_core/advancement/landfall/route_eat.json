@@ -2,7 +2,7 @@
   "parent": "exile_core:landfall/route_food",
   "display": {
     "icon": {
-      "id": "exile_core:ash_flatbread"
+      "id": "minecraft:apple"
     },
     "title": {
       "translate": "exile_core.adv.landfall.route_eat"

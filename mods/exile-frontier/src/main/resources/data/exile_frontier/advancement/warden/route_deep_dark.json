@@ -2,7 +2,7 @@
   "parent": "exile_frontier:warden/route_cinderite",
   "display": {
     "icon": {
-      "id": "minecraft:sculk"
+      "id": "minecraft:sculk_vein"
     },
     "title": {
       "translate": "exile_frontier.adv.warden.route_deep_dark"

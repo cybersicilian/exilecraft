@@ -8,7 +8,7 @@
   "parent": "exile_frontier:tolling_ring/ring_seam",
   "display": {
     "icon": {
-      "id": "minecraft:rail"
+      "id": "minecraft:chest_minecart"
     },
     "title": {
       "translate": "exile_frontier.adv.tolling_ring.ring_pithead"

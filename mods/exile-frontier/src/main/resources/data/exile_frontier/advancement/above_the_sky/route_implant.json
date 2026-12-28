@@ -8,7 +8,7 @@
   "parent": "exile_frontier:above_the_sky/route_shipyard",
   "display": {
     "icon": {
-      "id": "celestech:implant_table"
+      "id": "celestech:advanced_neural_visor"
     },
     "title": {
       "translate": "exile_frontier.adv.above_the_sky.route_implant"

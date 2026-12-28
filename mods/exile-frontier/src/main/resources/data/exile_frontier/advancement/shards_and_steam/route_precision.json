@@ -8,7 +8,7 @@
   "parent": "exile_frontier:shards_and_steam/route_bellbronze",
   "display": {
     "icon": {
-      "id": "create:precision_mechanism"
+      "id": "create:cogwheel"
     },
     "title": {
       "translate": "exile_frontier.adv.shards_and_steam.route_precision"

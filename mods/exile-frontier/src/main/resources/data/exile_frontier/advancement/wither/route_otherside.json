@@ -8,7 +8,7 @@
   "parent": "exile_frontier:wither/route_heart",
   "display": {
     "icon": {
-      "id": "deeperdarker:heart_of_the_deep"
+      "id": "deeperdarker:ancient_compass"
     },
     "title": {
       "translate": "exile_frontier.adv.wither.route_otherside"

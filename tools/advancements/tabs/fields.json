@@ -3,7 +3,7 @@
   "mod": "exile_core",
   "title": "The Fields",
   "description": "Sow and replant crops, harvest in season, flood a rice paddy, water by sprinkler and grow essence seeds.",
-  "icon": "minecraft:wheat_seeds",
+  "icon": "minecraft:hay_block",
   "background": "exile_core:textures/gui/advancements/backgrounds/fields.png",
   "opens": [
     {

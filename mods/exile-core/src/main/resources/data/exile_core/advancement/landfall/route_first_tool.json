@@ -8,7 +8,7 @@
   "parent": "exile_core:landfall/route_stump",
   "display": {
     "icon": {
-      "id": "tconstruct:dagger"
+      "id": "tconstruct:tool_handle"
     },
     "title": {
       "translate": "exile_core.adv.landfall.route_first_tool"

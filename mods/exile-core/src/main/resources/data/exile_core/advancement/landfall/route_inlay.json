@@ -8,7 +8,7 @@
   "parent": "exile_core:landfall/route_stump",
   "display": {
     "icon": {
-      "id": "exile_commons:garnet_bead"
+      "id": "exile_core:oak_crafting_stump"
     },
     "title": {
       "translate": "exile_core.adv.landfall.route_inlay"

@@ -8,7 +8,7 @@
   "parent": "exile_core:landfall/route_cast_part",
   "display": {
     "icon": {
-      "id": "create:andesite_alloy"
+      "id": "create:andesite_casing"
     },
     "title": {
       "translate": "exile_core.adv.landfall.route_alloy"

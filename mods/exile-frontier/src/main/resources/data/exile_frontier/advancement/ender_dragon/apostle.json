@@ -8,7 +8,7 @@
   "parent": "exile_frontier:ender_dragon/root",
   "display": {
     "icon": {
-      "id": "minecraft:nether_star"
+      "id": "minecraft:totem_of_undying"
     },
     "title": {
       "translate": "exile_frontier.adv.ender_dragon.apostle"

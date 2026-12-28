@@ -2,7 +2,7 @@
   "parent": "exile_frontier:slag_regent/route_regent",
   "display": {
     "icon": {
-      "id": "exile_frontier:storm_lens"
+      "id": "exile_frontier:fulgurium_ingot"
     },
     "title": {
       "translate": "exile_frontier.adv.slag_regent.route_lens"
