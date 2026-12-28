@@ -20,13 +20,13 @@ during construction, so the reload peak needs a live check.
 
 Java 21 Serial GC replay on installed .7 client 5724fe596b2b with real Moonlight bytecode,
 a logger stub and woven hooks. All 149,450 entries (133,648,283 bytes) matched in sequence
-and content, with 6,333 folder and boundary probes including trailing slashes. Two runs:
+and content, with 6,333 folder and boundary probes including trailing slashes. Across three runs.
 
 | Quantity | Original | Changed |
 |---|---:|---:|
 | Retained index | 28.94–28.95 MiB | 24.70 MiB |
-| Index with full file listing retained | 79.96 MiB | 41.61 MiB |
-| Allocated during 1,541 sampled lookups | 24.69–24.74 MiB | 4.32–4.34 MiB |
+| Index with full file listing retained | 79.96 MiB | 41.60–41.61 MiB |
+| Allocated during 1,541 sampled lookups | 24.69–24.78 MiB | 4.32–4.34 MiB |
 
 The full listing is a stress case. ModernFix retains a different subset after pack
 selection and [model filename packing](model-files.md). These measurements overlap.
@@ -79,7 +79,10 @@ Superb Warfare, CelesTech and Exile Frontier movement, weapons and effects live.
 Use the generated folder replay in fresh JVMs. Earlier same-JVM repeats drifted as
 previous samples stayed live. Exclusions apply only to matching generated path groups.
 The control includes only the everycomp namespace, sorted input and parser overhead.
-No JARs or world data were removed.
+No JARs or world data were removed. The table reports the standalone run.
+The full test classpath raised the baseline. Excluding Handcrafted cut 11.65 MiB there
+versus 11.69 MiB standalone, Macaw's 7.37 versus 7.40 MiB. Repeated controls differed
+by at most 0.02 MiB within each run.
 
 | Folder replay | IDs | Heap above input baseline |
 |---|---:|---:|

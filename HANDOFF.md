@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 01:15 MST, by codex-mcp-client: Reduced Sable particle allocations in both .8 clients (#3709). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 01:33 MST, by codex-mcp-client: Landed b93ff0ff4c for #3709 on main. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -373,6 +373,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-28 01:33 MST** · codex-mcp-client · `h-5bcc80` — Landed b93ff0ff4c for #3709 on main. **Next:** h-d65612 and h-50ed83 own combined release and recorder.
 - **2026-12-28 01:15 MST** · codex-mcp-client · `h-a93810` — Reduced Sable particle allocations in both .8 clients (#3709). **Next:** Check overlapping ships.
 - **2026-12-28 00:31 MST** · codex-mcp-client · `h-5a6d8d` — Added Tinkers and Sable particle controls to .8 (#3709, 2fb4f4decd). **Next:** Verify actual Tinkers part rendering and Sable particle collisions, resource reload and two playable joins with the shared build.
 - **2026-12-28 00:11 MST** · codex-mcp-client · `h-b7babc` — Balanced creation combinations across combat, recovery, stealth and race costs (#3749). **Next:** Run the matched trials on paired builds (#3749).
