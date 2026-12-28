@@ -42,6 +42,14 @@ javac -J-Xmx170m -J-XX:TieredStopAtLevel=1 -J-XX:ActiveProcessorCount=1 -proc:no
     "$tmp/GeckoLibConstants.java" "$core"/client/optional/{CompactAnimationKeys,ColdClips,PackedKeyframes,PunchyGeometry}.java \
     "$core"/mixin/compat/{geckolib/CompactAnimationMixin,geckolib/DeferredBoneMixin,geckolib/IndexedPlaybackMixin,geckolib/StreamGeometryMixin,punchy/MappedModelBonesMixin}.java \
     tools/perf/{frames/OfflineMixin,CheckBoneMatrices,InstalledAssets,MeshParity,CheckAnimationLoad,CheckMeshCache,CheckPlayback,CheckPunchyGeometry,CheckCompactAnimationKeys,CheckColdClips}.java
+if [[ ${2:-} == --skeletons ]]; then
+    mkdir -p "$tmp/previous"
+    for src in client/optional/CompactAnimationKeys mixin/compat/geckolib/DeferredBoneMixin; do
+        git show "11699e298:$core/$src.java" > "$tmp/previous/${src##*/}.java"
+    done
+    javac -J-Xmx170m -J-XX:ActiveProcessorCount=1 -J-XX:TieredStopAtLevel=1 -proc:none --release 21 \
+        -sourcepath '' -cp "$tmp:$cp" -d "$tmp/previous" "$tmp"/previous/*.java
+fi
 cd "$tmp"
 if [[ ${2:-} == --playback ]]; then
     front="$game/mods/exile_frontier.jar"
@@ -60,10 +68,24 @@ if [[ ${2:-} == --playback ]]; then
     exit 0
 fi
 heap=384m
-if [[ ${2:-} == --meshes ]]; then heap=220m; fi
+if [[ ${2:-} == --meshes || ${2:-} == --skeletons ]]; then heap=220m; fi
 jvm=(java -ea "-Xmx$heap" -XX:+UseSerialGC -XX:ActiveProcessorCount=1 -XX:MarkSweepAlwaysCompactCount=1 -cp "$tmp/woven:$tmp:$cp")
 "${jvm[@]}" CheckBoneMatrices weave
 "${jvm[@]}" CheckBoneMatrices
+if [[ ${2:-} == --skeletons ]]; then
+    previous=(java -ea "-Xmx$heap" -XX:+UseSerialGC -XX:ActiveProcessorCount=1 -XX:MarkSweepAlwaysCompactCount=1
+        -cp "$tmp/previous/woven:$tmp/previous:$tmp:$cp")
+    (cd previous && "${previous[@]}" CheckBoneMatrices weave)
+    "${jvm[@]}" CheckMeshCache "$game" verify
+    for compact in false true; do
+        echo "compact=$compact"
+        "${previous[@]}" -Dexilecraft.compact="$compact" CheckMeshCache "$game" direct-previous
+        "${jvm[@]}" -Dexilecraft.compact="$compact" CheckMeshCache "$game" direct-current
+        "${previous[@]}" -Dexilecraft.compact="$compact" CheckMeshCache "$game" lookup-previous
+        "${jvm[@]}" -Dexilecraft.compact="$compact" CheckMeshCache "$game" lookup-current
+    done
+    exit 0
+fi
 if [[ ${2:-} == --meshes ]]; then
     "${jvm[@]}" CheckMeshCache "$game" verify
     for compact in false true; do

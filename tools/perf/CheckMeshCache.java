@@ -25,6 +25,7 @@ import software.bernie.geckolib.cache.object.GeoVertex;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
 import software.bernie.geckolib.cache.object.BakedGeoModel;
+import software.bernie.geckolib.animation.AnimationProcessor;
 import software.bernie.geckolib.cache.object.GeoBone;
 import software.bernie.geckolib.loading.FileLoader;
 import software.bernie.geckolib.loading.object.BakedModelFactory;
@@ -71,6 +72,91 @@ public final class CheckMeshCache {
             return model;
         };
         return (BakedGeoModel) hook.invoke(null, factory, tree, original, manager, id);
+    }
+
+    // The public getter is exactly what triggers expansion. Inspect the pinned
+    // field only in this offline fixture when checking that nothing expanded.
+    private static int stored(List<GeoBone> bones) throws Exception {
+        var field = GeoBone.class.getDeclaredField("cubes");
+        field.setAccessible(true);
+        int n = 0;
+        for (var bone : bones)
+            n += ((List<?>) field.get(bone)).size() + stored(bone.getChildBones());
+        return n;
+    }
+
+    private static void skeletonControls(BakedGeoModel model) throws Exception {
+        var empty = new GeoBone(null, "root", false, 0d, false, false);
+        var left = fixture();
+        var right = fixture();
+        var leftList = left.getCubes();
+        var rightList = right.getCubes();
+        var bones = new ArrayList<>(List.of(empty, left, right));
+        var result = PackedGeometry.pack(new BakedGeoModel(bones, model.properties()));
+        assert result.getBone("corners").orElseThrow() == left;
+        assert result.getBone("missing").isEmpty() && empty.getCubes().isEmpty();
+        left.setHidden(true);
+        assert result.topLevelBones().remove(1) == left;
+        assert leftList.isEmpty() && rightList.isEmpty();
+        try (var pool = Executors.newFixedThreadPool(2)) {
+            var a = pool.submit(left::getCubes);
+            var b = pool.submit(right::getCubes);
+            assert a.get() == leftList && b.get() == rightList;
+        }
+        assert leftList.size() == 16 && rightList.size() == 16 && left.isHidden();
+        leftList.clear();
+        assert left.getCubes().isEmpty() && right.getCubes().size() == 16;
+
+        // Mixed owners must stay on the old traversal trigger as a whole.
+        var custom = new GeoBone(null, "custom", false, 0d, false, false) {};
+        var regular = fixture();
+        var regularList = regular.getCubes();
+        var customList = custom.getCubes();
+        customList.addAll(fixture().getCubes());
+        var mixed = PackedGeometry.pack(new BakedGeoModel(List.of(custom, regular), model.properties()));
+        assert mixed.topLevelBones() instanceof PackedGeometry && customList.isEmpty() && regularList.isEmpty();
+        assert mixed.topLevelBones().getFirst() == custom;
+        assert customList.size() == 16 && regularList.size() == 16;
+        // Independent bakes and reads can overlap during reload.
+        try (var pool = Executors.newFixedThreadPool(3)) {
+            var tasks = java.util.stream.IntStream.range(0, 12).mapToObj(i -> pool.submit(() -> {
+                var bone = fixture();
+                var expected = fixture();
+                var point = bone.getCubes().getFirst().quads()[0].vertices()[0].position();
+                point.x = i;
+                expected.getCubes().getFirst().quads()[0].vertices()[0].position().x = i;
+                var baked = PackedGeometry.pack(new BakedGeoModel(List.of(bone), model.properties()));
+                return MeshParity.same(List.of(expected), baked.topLevelBones(), null);
+            })).toList();
+            for (var task : tasks) assert task.get() == 320;
+        }
+        System.out.println("PASS skeleton lookups, detached bones, concurrent cube reads, edits and custom owner fallback");
+    }
+
+    private static void indexSkeletons(boolean current, long start) throws Exception {
+        var processor = new AnimationProcessor<>(null);
+        int bones = 0;
+        var groups = List.of("superbwarfare", "celestech", "exile_frontier");
+        for (int group = 0; group <= groups.size(); group++) {
+            for (var entry : MODELS.entrySet()) {
+                int index = groups.indexOf(entry.getKey().getNamespace());
+                if ((index == -1 ? groups.size() : index) != group) continue;
+                var model = entry.getValue();
+                processor.setActiveModel(model);
+                for (var bone : processor.getRegisteredBones()) {
+                    assert processor.getBone(bone.getName()) == bone;
+                    assert bone.getInitialSnapshot() != null;
+                    bones++;
+                }
+                assert model.getBone("__exile_absent__").isEmpty();
+                if (model.topLevelBones() instanceof PackedGeometry)
+                    assert (stored(model.topLevelBones()) == 0) == current;
+            }
+            if (group < groups.size()) System.out.printf("Indexed through %s %.2f MiB%n",
+                    groups.get(group), (used() - start) / 1048576.);
+        }
+        assert bones == 19102;
+        System.out.printf("Registered %d bones. After skeleton lookups %.2f MiB%n", bones, (used() - start) / 1048576.);
     }
 
     private static GeoBone fixture() {
@@ -145,7 +231,7 @@ public final class CheckMeshCache {
         System.clearProperty("exilecraft.optimize.geometry");
         var b = call(factory, tree, factory.constructGeoModel(tree), manager, id);
         assert !a.topLevelBones().isEmpty() && a.topLevelBones().size() == model.topLevelBones().size();
-        assert count(model.topLevelBones()) == 0;
+        assert stored(model.topLevelBones()) == 0;
         try (var pool = Executors.newFixedThreadPool(2)) {
             var one = pool.submit(() -> a.topLevelBones().getFirst());
             var two = pool.submit(() -> a.topLevelBones().getFirst());
@@ -180,12 +266,13 @@ public final class CheckMeshCache {
                 packed++;
                 if (mode.equals("verify")) {
                     assert result.properties() == model.properties();
-                    assert count(model.topLevelBones()) == 0;
+                    assert stored(model.topLevelBones()) == 0;
                     var reference = factory.constructGeoModel(tree);
                     vertices += MeshParity.same(reference.topLevelBones(), result.topLevelBones(), null);
                     assert count(result.topLevelBones()) == n;
                     compared += n;
                     if (!controls) {
+                        skeletonControls(model);
                         controls(tree, manager, id, zip);
                         controls = true;
                     }
@@ -231,25 +318,28 @@ public final class CheckMeshCache {
             for (String ns : List.of("superbwarfare", "celestech", "exile_frontier", "ntgl", "cgs", "oritech")) {
                 long startOwner = used();
                 MODELS.forEach((id, model) -> {
-                    if (id.getNamespace().equals(ns)) model.topLevelBones().iterator();
+                    if (id.getNamespace().equals(ns)) count(model.topLevelBones());
                 });
                 long growth = used() - startOwner;
                 System.out.printf("%s %d cubes, expanded by %.2f MiB%n", ns, CUBES.get(ns), growth / 1048576.);
             }
             return;
         }
+        boolean lookup = mode.startsWith("lookup-");
+        if (lookup) indexSkeletons(mode.equals("lookup-current"), start);
         var ids = new ArrayList<>(MODELS.keySet());
         Collections.shuffle(ids, new Random(3709));
         var times = new ArrayList<Long>();
         var stats = ManagementFactory.getPlatformMXBean(com.sun.management.ThreadMXBean.class);
         long partial = 0, allocated = 0;
+        int opened = 0;
         var cpu = new ArrayList<Long>();
         for (int i = 0; i < ids.size(); i++) {
             var model = MODELS.get(ids.get(i));
             long startCpu = stats.getCurrentThreadCpuTime();
             long before = stats.getCurrentThreadAllocatedBytes();
             long t = System.nanoTime();
-            model.topLevelBones().iterator();
+            opened += count(model.topLevelBones());
             long elapsed = System.nanoTime() - t;
             if (model.topLevelBones() instanceof PackedGeometry) {
                 allocated += stats.getCurrentThreadAllocatedBytes() - before;
@@ -258,6 +348,7 @@ public final class CheckMeshCache {
             }
             if (i + 1 == ids.size() / 4) partial = used();
         }
+        assert opened == 79072;
         long full = used();
         System.out.printf("25%%=%.2f MiB all=%.2f MiB%n", (partial - start) / 1048576., (full - start) / 1048576.);
         int tracked = 0;
@@ -268,7 +359,7 @@ public final class CheckMeshCache {
         }
         System.out.printf("tracked twice=%d retained=%.2f MiB%n", tracked, (used() - start) / 1048576.);
         if (!times.isEmpty()) {
-            assert cold < partial && partial < full;
+            if (!mode.equals("lookup-previous")) assert cold < partial && partial < full;
             Collections.sort(cpu);
             System.out.printf("first use CPU p95=%.3f ms allocated=%.2f MiB%n",
                     cpu.get(cpu.size() * 95 / 100) / 1e6, allocated / 1048576.);

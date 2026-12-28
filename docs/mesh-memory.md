@@ -24,8 +24,8 @@ held constant between collections. The values depend on order and JVM noise.
 
 GeckoLib 4.9.5 builds the mesh as usual. After a successful bake, the hook packs the cube lists
 before the cache publishes them. A model retains its own mutable bones and locator extensions.
-The first list access puts all cubes back and releases the compressed data. Accessing the model
-again does no more decoding. No global eviction, file reads or second bake on the render thread.
+The [first cube request](#skeleton-lookups-and-first-draws) restores supported meshes
+and releases the compressed data. Subsequent reads do no more decoding. No global eviction, file reads or second bake on the render thread.
 Storing the parsed tree instead took more heap in an initial test and required repeating the bake.
 
 Only the built-in factory and audited mod sources qualify. Models outside 16–2,048 cubes and
@@ -150,6 +150,66 @@ was 1.15 → 1.07 ms in Normal and 1.41 → 1.04 ms in Compact. Wall times varie
 widely, including a 1.17 s outlier in the Normal control. Test first draws and
 reloads in combat on the combined client. These runs establish neither FPS nor
 whole-process RAM on an 8 GB computer.
+
+## Skeleton lookups and first draws
+
+GeckoLib 4.9.5 uses the same bone tree for animation, attachments and drawing.
+On bundled models supported by **GeckoLib meshes**, registering bones, taking animation
+snapshots and looking up attachment names can now leave the cubes packed. The
+first request for a previously populated cube list restores the model once.
+The renderer skips hidden bones before asking for their cubes. One visible
+bone with cubes is enough to expand the entire model.
+
+This uses the existing `geometry` option and `exilecraft.eagerMeshes` bypass.
+The pinned GeoBone only accesses its private cube list in the constructor and
+`getCubes()`. Keep that invariant under review when changing mods. Every nonempty
+owner must be an exact built-in bone with the hook. Mixed or unsupported owners
+keep the previous first-traversal behavior. The same original lists are filled
+even if bones have been detached or reordered. Concurrent readers share one
+expansion. The bake and restore paths can reuse one weakly held byte buffer,
+with exclusive access for each operation.
+
+Run `~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-geometry.sh "$GAME" --skeletons`
+under Java 21. The reference uses the helper and bone mixin from `11699e298`.
+The check transforms the installed bone class and calls the model hook with
+the original bakery. It compares every eligible cube with an independent bake,
+exercises concurrent reads and mutations, and tests a custom bone fallback.
+
+Each profile uses separate 220 MiB Serial GC processes for the reference and
+current code. The lookup workload registers all 19,102 bones across 812 models
+via `AnimationProcessor.setActiveModel` and checks both registered names and
+missing attachments. The rows accumulate in the order shown. The quarter-use
+row opens a seeded quarter of the files after the lookups.
+
+| Post-GC MiB over startup | Normal before | Normal after | Compact before | Compact after |
+|---|---:|---:|---:|---:|
+| Loaded | 26.08 | 25.03 | 24.88 | 25.03 |
+| After indexing Superb Warfare | 57.63 | 25.43 | 56.43 | 25.43 |
+| Then CelesTech | 77.46 | 25.65 | 76.26 | 25.65 |
+| Then Exile Frontier | 93.58 | 25.97 | 92.38 | 25.97 |
+| All namespaces indexed | 102.01 | 26.51 | 100.81 | 26.51 |
+| Quarter of files opened | 102.01 | 47.83 | 100.81 | 47.83 |
+| All cube lists accessed | 102.03 | 100.97 | 100.83 | 100.97 |
+
+The loaded baselines vary. Subtract each column's loaded value before
+comparing the extra cost of lookups. In both profiles indexing added 75.93
+MiB before and 1.48 MiB after. The difference was 53.13 MiB at quarter use
+and within 0.02 MiB of zero at full use. These results only apply when models
+are indexed ahead of rendering. They overlap with the packed geometry savings.
+
+In separate runs without an earlier skeleton search, the hook added about
+0.14 MiB of retained heap. Opening all packed models allocated 91.27 → 83.05
+MiB in both modes. The first-use p95 on the calling thread changed from
+1.37 → 1.79 ms in Normal and 1.54 → 1.10 ms in Compact. With the prior
+search, decoding shifted to the first cube request. Its p95 CPU time was
+1.14 ms in Normal and 1.53 ms in Compact. Elapsed times were noisy, with a
+328 ms maximum in the previous direct-access control.
+
+A scan of 731 installed archives, including nested dependencies, found no
+external direct field access to the pinned GeoBone cube list. It cannot rule
+out reflection or runtime transformations. Verify animation, held items,
+attachments, hidden parts and first-use frame times in combat and inventory,
+including reload and reconnect. Actual process memory and FPS remain unmeasured.
 
 ## CelesTech machine meshes
 

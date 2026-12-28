@@ -7,10 +7,12 @@ import it.unimi.dsi.fastutil.Hash;
 import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import it.unimi.dsi.fastutil.objects.ObjectOpenCustomHashSet;
+import java.lang.ref.WeakReference;
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.RandomAccess;
+import java.util.concurrent.atomic.AtomicReference;
 import javax.annotation.Nullable;
 import net.jpountz.lz4.LZ4Factory;
 import net.minecraft.core.Direction;
@@ -135,25 +137,55 @@ public final class CompactAnimationKeys {
         // and up to eight distinct mutable position vectors per cube.
         private static final int MAX_BYTES = 87 + 6 * (13 + 4 * 9) + 8 * 12;
         private static final int MAX_CUBES = 2048;
-        private final Supplier<List<GeoBone>> roots;
+        // Only temporary codec bytes. Packed data and reconstructed objects
+        // are separately owned. Concurrent bakes and reads never share an array.
+        private static final AtomicReference<WeakReference<byte[]>> SCRATCH = new AtomicReference<>();
+        private final Supplier<Boolean> expandOnTraversal;
         private final List<GeoBone> skeleton;
 
-        private PackedGeometry(List<GeoBone> bones, List<List<GeoCube>> parts, int size, int vectorCount, byte[] packed) {
+        private static byte[] take(int size) {
+            var ref = SCRATCH.getAndSet(null);
+            var bytes = ref == null ? null : ref.get();
+            return bytes != null && bytes.length >= size ? bytes : new byte[size];
+        }
+
+        private static void release(byte[] bytes) {
+            SCRATCH.compareAndSet(null, new WeakReference<>(bytes));
+        }
+
+        private PackedGeometry(List<GeoBone> bones, List<List<GeoCube>> parts,
+                List<DeferredBone> owners, int size, int vectorCount, byte[] packed) {
             skeleton = bones;
             // Guava's non-serializable memoizer releases its supplier and compressed bytes
             // after first access. Concurrent readers see one complete, editable model.
-            roots = Suppliers.memoize(() -> {
-                var raw = LZ4Factory.safeInstance().safeDecompressor().decompress(packed, size);
-                ByteBuffer in = ByteBuffer.wrap(raw);
-                var corners = new Corners();
-                // One temporary table per expansion. Mutable normals and corners stay private.
-                var vectors = new Vec3[vectorCount];
-                for (var cubes : parts) {
-                    int count = in.getInt();
-                    for (int i = 0; i < count; i++) cubes.add(readCube(in, corners, vectors));
+            var expand = Suppliers.memoize(() -> {
+                byte[] raw = take(size);
+                try {
+                    var codec = LZ4Factory.safeInstance().safeDecompressor();
+                    if (codec.decompress(packed, 0, packed.length, raw, 0, size) != size)
+                        throw new IllegalStateException("Truncated GeckoLib mesh");
+                    var in = ByteBuffer.wrap(raw, 0, size);
+                    var corners = new Corners();
+                    // Mutable normals and corners stay private.
+                    var vectors = new Vec3[vectorCount];
+                    for (var cubes : parts) {
+                        int count = in.getInt();
+                        for (int i = 0; i < count; i++) cubes.add(readCube(in, corners, vectors));
+                    }
+                } finally {
+                    release(raw);
                 }
-                return bones;
+                return Boolean.TRUE;
             });
+            // Indexing the skeleton and taking animation snapshots need no vertices.
+            // Only delay until getCubes() when every nonempty bone has the audited
+            // getter. Otherwise keep the original first-traversal behavior.
+            if (owners.size() == parts.size()) {
+                for (var owner : owners) owner.exile$deferCubes(expand);
+                expandOnTraversal = null;
+            } else {
+                expandOnTraversal = expand;
+            }
         }
 
         // Counting roots or checking for an empty model never needs faces or vertex buffers.
@@ -161,25 +193,36 @@ public final class CompactAnimationKeys {
         @Override public int size() { return skeleton.size(); }
         @Override public boolean isEmpty() { return skeleton.isEmpty(); }
         @Override protected List<GeoBone> delegate() {
-            return roots.get();
+            if (expandOnTraversal != null) expandOnTraversal.get();
+            return skeleton;
         }
 
         public static BakedGeoModel pack(BakedGeoModel model) {
             var parts = new ArrayList<List<GeoCube>>();
-            int count = collect(model.topLevelBones(), parts);
+            var owners = new ArrayList<DeferredBone>();
+            int count = collect(model.topLevelBones(), parts, owners);
             if (count < 16 || count > MAX_CUBES) return model;
-            var data = ByteBuffer.allocate(count * MAX_BYTES + parts.size() * Integer.BYTES);
-            var corners = new Vector3f[8];
-            // Index immutable values at bake time. First draw only reads a small dense array.
-            var vectors = new Object2IntOpenHashMap<Vec3>();
-            vectors.defaultReturnValue(-1);
-            for (var cubes : parts) {
-                data.putInt(cubes.size());
-                for (var cube : cubes) if (!writeCube(data, cube, corners, vectors)) return model;
+            int capacity = count * MAX_BYTES + parts.size() * Integer.BYTES;
+            byte[] raw = take(capacity);
+            byte[] packed;
+            int size, vectorCount;
+            try {
+                var data = ByteBuffer.wrap(raw, 0, capacity);
+                var corners = new Vector3f[8];
+                // Index immutable values at bake time. First draw only reads a small dense array.
+                var vectors = new Object2IntOpenHashMap<Vec3>();
+                vectors.defaultReturnValue(-1);
+                for (var cubes : parts) {
+                    data.putInt(cubes.size());
+                    for (var cube : cubes) if (!writeCube(data, cube, corners, vectors)) return model;
+                }
+                size = data.position();
+                vectorCount = vectors.size();
+                packed = LZ4Factory.safeInstance().fastCompressor().compress(raw, 0, size);
+            } finally {
+                release(raw);
             }
-            int size = data.position();
-            byte[] packed = LZ4Factory.safeInstance().fastCompressor().compress(data.array(), 0, size);
-            var roots = new PackedGeometry(model.topLevelBones(), parts, size, vectors.size(), packed);
+            var roots = new PackedGeometry(model.topLevelBones(), parts, owners, size, vectorCount, packed);
             var result = new BakedGeoModel(roots, model.properties());
             // Only release validated lists after all encoding succeeds, before cache publication.
             for (var cubes : parts) {
@@ -192,6 +235,7 @@ public final class CompactAnimationKeys {
 
         public interface DeferredBone {
             void exile$deferMatrices();
+            void exile$deferCubes(java.util.function.Supplier<?> expand);
         }
 
         private static void compactBones(List<GeoBone> bones) {
@@ -203,16 +247,17 @@ public final class CompactAnimationKeys {
             }
         }
 
-        private static int collect(List<GeoBone> bones, List<List<GeoCube>> parts) {
+        private static int collect(List<GeoBone> bones, List<List<GeoCube>> parts, List<DeferredBone> owners) {
             int count = 0;
             for (var bone : bones) {
                 var cubes = bone.getCubes();
                 if (!cubes.isEmpty()) {
                     if (cubes.getClass() != ObjectArrayList.class || cubes.size() > MAX_CUBES) return MAX_CUBES + 1;
                     parts.add(cubes);
+                    if (bone.getClass() == GeoBone.class && bone instanceof DeferredBone owner) owners.add(owner);
                     count += cubes.size();
                 }
-                count += collect(bone.getChildBones(), parts);
+                count += collect(bone.getChildBones(), parts, owners);
                 if (count > MAX_CUBES) break;
             }
             return count;
