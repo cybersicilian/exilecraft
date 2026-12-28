@@ -7,6 +7,21 @@ transferring fall damage, give special attacks kill credit without extra swings,
 heals on the recipient. Keep racial costs when a trait offers immunity. The [combination trials](../creation-playtests.md#combinations)
 cover the resulting tradeoffs. No change to trait points, slots or saved picks.
 
+## Count a serving once (#3751, #895, 2026-12-28)
+
+FoodEvents gives calories from FoodStacks. The hunger bar is a coarse
+calorie gauge and saturation returns to zero. Show the server's serving
+value on hover using the existing viewer table sync. Keep AppleSkin on
+both sides, with native food properties available on Shift. Its held
+preview stays off. The calorie figure is the serving's value before the
+player's capacity limit. Grade, taste and freshness affect the stomach.
+
+Stopping halfway pays the first half. A saved portion now pays only
+the remainder, including the odd calorie. Nutrients and variety still
+register once on finishing. A full stew and its two halves supply the
+same calories. Check dedicated join, reload, a cured or pickled stack,
+a vanilla fallback, the perk, a full stomach and the HUD in play.
+
 ## Test quiet stretches at actual clusters (#3751, 2026-12-28)
 
 The progression pack already omits Trek camps 1–4, spruce camp and the

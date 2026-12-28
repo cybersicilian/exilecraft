@@ -38,6 +38,7 @@ public final class FoodStacks {
     public static Food food(ItemStack stack) {
         if (stack.isEmpty()) return null;
         Food f = FoodTable.INSTANCE.forStack(stack, stack.get(DataComponents.FOOD));
+        if (f != null && EatingPerks.isLeftover(stack)) f = f.remainder();
         if (f != null && stack.has(ExileFood.CURED.get())) return com.cybersicilian.exile.rules.Curing.cured(f);
         return f != null && stack.has(com.cybersicilian.exile_core.food.pickle.PickleRegistry.PICKLED.get())
                 ? com.cybersicilian.exile.rules.Pickling.pickled(f) : f;

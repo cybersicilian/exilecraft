@@ -61,6 +61,11 @@ public final class FoodTable extends SimpleJsonResourceReloadListener {
 
     @Override
     protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager rm, ProfilerFiller profiler) {
+        load(files);
+    }
+
+    /** Both the eating event and remote tooltips use the server's food definitions. */
+    public void load(Map<ResourceLocation, JsonElement> files) {
         foods.clear();
         Map<String, String> groups = new HashMap<>();
         files.forEach((file, json) -> {

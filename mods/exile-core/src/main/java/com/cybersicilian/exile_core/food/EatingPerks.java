@@ -103,7 +103,7 @@ public final class EatingPerks {
         if (max <= 0 || eaten < (int) Math.ceil(max * 0.35) || eaten >= max) return;
 
         PlayerData data = ExileXp.of(p);
-        data.calories().eat(food.calories() * 0.5);
+        data.calories().eat(food.firstHalfCalories());
         ItemStack half = stack.copyWithCount(1);
         CustomData.update(DataComponents.CUSTOM_DATA, half, tag -> tag.putBoolean(LEFTOVER_KEY, true));
         if (!p.getAbilities().instabuild) stack.shrink(1);

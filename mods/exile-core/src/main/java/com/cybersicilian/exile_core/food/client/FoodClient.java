@@ -90,8 +90,13 @@ public final class FoodClient {
             event.getToolTip().add(Component.translatable(signature.named() ? "exile_core.food.signature" : "exile_core.food.master_chef",
                     effects, (int) signature.minutes()).withStyle(ChatFormatting.LIGHT_PURPLE));
         }
-        if (com.cybersicilian.exile_core.food.EatingPerks.isLeftover(event.getItemStack())) {
-            event.getToolTip().add(Component.translatable("exile_core.food.leftover").withStyle(ChatFormatting.GRAY));
+        if (mc.level != null) {
+            var food = FoodStacks.food(item);
+            if (food != null) {
+                String key = com.cybersicilian.exile_core.food.EatingPerks.isLeftover(item)
+                        ? "exile_core.food.half_calories" : "exile_core.food.serving_calories";
+                event.getToolTip().add(Component.translatable(key, food.calories()).withStyle(ChatFormatting.GOLD));
+            }
         }
         if (stamp == null || mc.level == null) return;
         long today = FoodStacks.today(mc.level);

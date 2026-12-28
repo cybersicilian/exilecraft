@@ -21,6 +21,13 @@ public record Food(String id, int calories, Nutrients nutrients, Spoilage.Shelf 
         this(id, calories, nutrients, shelf, tier, 0);
     }
 
+    /** Only calories are banked on stopping. The stomach, variety and table effects register once on finishing. */
+    public int firstHalfCalories() { return calories / 2; }
+
+    public Food remainder() {
+        return new Food(id, calories - firstHalfCalories(), nutrients, shelf, tier, poisonChance);
+    }
+
     /** Days until rotten (0 when it never spoils). */
     public double spoilDays() { return shelf.rotDays(); }
 

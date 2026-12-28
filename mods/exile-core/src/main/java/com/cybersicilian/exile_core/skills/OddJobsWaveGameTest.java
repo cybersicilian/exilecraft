@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.skills;
 
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.food.EatingPerks;
+import com.cybersicilian.exile_core.food.FoodStacks;
 import com.cybersicilian.exile_core.implant.CyberneticsPerks;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTest;
@@ -34,9 +35,11 @@ public final class OddJobsWaveGameTest {
     @GameTest(template = "empty")
     public static void eatingLeftoversAndCyberneticsHelpers(GameTestHelper h) {
         ItemStack stew = new ItemStack(Items.MUSHROOM_STEW);
+        var whole = FoodStacks.food(stew);
         h.assertFalse(EatingPerks.isLeftover(stew), "Fresh stew should not be a leftover");
         CustomData.update(DataComponents.CUSTOM_DATA, stew, tag -> tag.putBoolean(EatingPerks.LEFTOVER_KEY, true));
         h.assertTrue(EatingPerks.isLeftover(stew), "Marked stew should read as leftover");
+        h.assertTrue(whole != null && whole.remainder().equals(FoodStacks.food(stew)), "Leftovers paid a second full dish");
         h.assertFalse(CyberneticsPerks.isTerminal(Blocks.STONE.defaultBlockState()),
                 "Stone should not count as a terminal");
         h.succeed();

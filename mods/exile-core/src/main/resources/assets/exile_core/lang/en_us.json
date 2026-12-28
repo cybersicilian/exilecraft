@@ -160,6 +160,8 @@
   "exile_core.food.table_effect": "%s for %s min",
   "exile_core.food.signature": "Signature dish: %s for %s min",
   "exile_core.food.master_chef": "Master chef's: %s for %s min",
+  "exile_core.food.serving_calories": "%s Cal per serving",
+  "exile_core.food.half_calories": "Half portion · %s Cal",
   "exile_core.food.leftover": "Half Portion",
   "exile_core.food.sniff.fresh": "Smells Sound (%s d Left)",
   "exile_core.food.sniff.turned": "Turned — Unsafe to Eat",

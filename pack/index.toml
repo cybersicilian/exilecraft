@@ -110,7 +110,7 @@ hash = "5108926f12383eda9a1bfb05af62e0413e5531712be22187f92daf1d7e7816ba"
 
 [[files]]
 file = "config/appleskin-client.toml"
-hash = "74460eed2dc33a2eebad8f8ac2ffbe6996bdcffe356348a4f60cc59ef8eaef6d"
+hash = "17255e1e645e858b3d2766120f0b8314c766c3f88813c722adb4a00e17c4da5a"
 
 [[files]]
 file = "config/ars_nouveau-client.toml"

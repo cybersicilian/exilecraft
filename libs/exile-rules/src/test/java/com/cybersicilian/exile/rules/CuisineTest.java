@@ -17,6 +17,19 @@ class CuisineTest {
         return new Food(id, cal, new Nutrients(c, p, f, v), Spoilage.FoodGroup.COOKED.shelf(), tier);
     }
 
+    @Test void twoPortionsPayExactlyOneDish() {
+        for (int calories : List.of(0, 1, 80, 251, Integer.MAX_VALUE)) {
+            Food whole = dish("stew", calories, 1, 2, 3, 4, FoodTier.COOKED);
+            Food saved = whole.remainder();
+            assertEquals(calories / 2, whole.firstHalfCalories());
+            assertEquals(calories, whole.firstHalfCalories() + saved.calories());
+            assertEquals(whole.nutrients(), saved.nutrients());
+            assertEquals(whole.id(), saved.id());
+            assertEquals(whole.tier(), saved.tier());
+            assertEquals(whole.shelf(), saved.shelf());
+        }
+    }
+
     // The food tab's own rows.
     private final Food roastMeat = dish("roast_meat", 400, 0, 12, 8, 0, FoodTier.CAMPFIRE);
     private final Food bread = dish("bread", 500, 16, 4, 1, 0, FoodTier.COOKED);
