@@ -14,6 +14,8 @@ public final class CheckOptimizationOptions {
 
     private static final List<Option> OPTIONS = List.of(
             new Option("sableProperties", "sable", "SharedPhysicsMixin", "2.0.6", false),
+            new Option("tagSets", "neoforge", "TagBindingsMixin", "21.1.267", false),
+            new Option("tagSets", "neoforge", "TagSnapshotMixin", "21.1.267", false),
             new Option("stateIds", "neoforge", "StateIdMixin", "21.1.267", false),
             new Option("stateIds", "neoforge", "StateRegistryMixin", "21.1.267", false),
             new Option("airScan", "ambientsounds", "AirPocketScannerMixin", "6.3.11", false),

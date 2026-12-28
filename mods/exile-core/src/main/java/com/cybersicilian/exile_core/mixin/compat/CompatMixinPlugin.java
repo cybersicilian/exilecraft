@@ -81,6 +81,9 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
         if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.sable.SharedPhysicsMixin"))
             return optimize("sableProperties", true) && loaded("sable", "2.0.6");
+        if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.TagBindingsMixin")
+                || mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.TagSnapshotMixin"))
+            return optimize("tagSets", true) && loaded("neoforge", "21.1.267");
         if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.StateIdMixin")
                 || mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.StateRegistryMixin"))
             return optimize("stateIds", true) && loaded("neoforge", "21.1.267");

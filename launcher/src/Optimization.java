@@ -31,6 +31,7 @@ enum Optimization {
     PANORAMAS("panoramaCopies", "Skip menu copies", "Keep menu panoramas out of the block texture atlas.", Rule.SHARED),
     SABLE_PROPERTIES("sableProperties", "Block physics", "Share identical Sable properties across block states.", Rule.SHARED),
     SHAPE_CACHES("shapeCaches", "Block shapes", "Share matching collision and lighting data across block states.", Rule.SHARED),
+    TAG_SETS("tagSets", "Registry tags", "Share matching tag lists while joining a world or reloading data.", Rule.SHARED),
     STATE_IDS("stateIds", "Block state IDs", "Look up block states without a second large table.", Rule.SHARED),
     CHUNKS("chunkBuffers", "Smaller chunk buffers", "Start terrain mesh buffers smaller and grow when needed.", Rule.SHARED),
     INLAYS("inlays", "On-demand armor inlays", "Upload Tinkers trim overlays when first worn.", Rule.SHARED),

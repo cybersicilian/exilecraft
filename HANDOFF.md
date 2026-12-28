@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 06:40 MST, by codex-mcp-client: Silver Tongue cancels Notorious for standing (#3749). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 06:42 MST, by codex-mcp-client: Shared registry tag sets on both .8 clients (#3709). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -72,7 +72,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-28 · Nightly .8 [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · [Owners](http://exo/office/o-940d12ed4967) · [6 GB goal](http://exo/#/orchestrator?t=t-e95a3a660d) · [Single recorder](docs/play-measurements.md) ready for isolated .7/.8 tests. Compare [live .7](docs/client-allocations.md) with two living visits per profile on 8 GB Windows. Hold for [nine checks](docs/static-sprite-memory.md#nine-follow-ups-before-source-cutoff), [atlas opt-in and JFR](docs/atlas-rows.md) and [shared client](docs/shared-client-memory.md). Keep Compact at 4 GiB pending reload and rejoin. [Launcher Auto](docs/launcher-optimizations.md) passed simulated RAM and GPU changes on official and Prism. Atlas layout and Tinkers part-model caching are opt-in. [Decocraft](docs/mesh-memory.md#decocraft-furniture) saved 23 MiB fully used offline. Check first draws.
 
-Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{earlywindow, compat, core, frontier, legends, tinkers, wilderness} together. Exclude native diagnostics from timings. Five [native rendering](docs/native-rendering.md) hooks passed offline. Check both clients live. Verify [states and physics](docs/memory-budget.md), [shape sharing](docs/memory-budget.md#block-shape-caches), [text](docs/shared-text.md), [model files](docs/model-files.md), [archives](docs/compact-archives.md), [tints](docs/compact-memory.md), [Punchy and meshes](docs/mesh-memory.md), HUD, frames, uploads, scanner logout, overrides, F3+T, shaders, [ship smoke](docs/performance.md#sable-particle-contacts), Ichor and NeoVitae.
+Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{earlywindow, compat, core, frontier, legends, tinkers, wilderness} together. Exclude native diagnostics from timings. Five [native rendering](docs/native-rendering.md) hooks passed offline. Check both clients live. Verify [states and physics](docs/memory-budget.md), [shape sharing](docs/memory-budget.md#block-shape-caches), [tag resets](docs/memory-budget.md#registry-tags), [text](docs/shared-text.md), [model files](docs/model-files.md), [archives](docs/compact-archives.md), [tints](docs/compact-memory.md), [Punchy and meshes](docs/mesh-memory.md), HUD, frames, uploads, scanner logout, overrides, F3+T, shaders, [ship smoke](docs/performance.md#sable-particle-contacts), Ichor and NeoVitae.
 
 **2026-12-28 · [Creation balance](docs/characters.md#boons-and-flaws) · [#3749](https://github.com/cybersicilian/exilecraft/issues/3749)** · Silver Tongue and Notorious cancel for standing. Run [paired trials](docs/creation-playtests.md) and three GameTests on matching builds.
 
@@ -377,6 +377,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-28 06:42 MST** · codex-mcp-client · `h-9c5d1a` — Shared registry tag sets on both .8 clients (#3709). **Next:** h-d65612 can include Core and launcher.
 - **2026-12-28 06:40 MST** · codex-mcp-client · `h-50ed83` — Added opt-in frame, GC and process recording for .8 and isolated .7 comparison (#3709). **Next:** h-d65612 owns all .7/.8 sessions.
 - **2026-12-28 06:40 MST** · codex-mcp-client · `h-43afe2` — Silver Tongue cancels Notorious for standing (#3749). **Next:** Check the paired town trial in #3749.
 - **2026-12-28 06:36 MST** · me · `h-29b200` — Fixed #3745 ledger variant lookup by stable ID and guarded missing selections; added standalone regression coverage. **Next:** Run regression check and clean client save/reopen/edit verification of all 32 cells and built-in mirrored variants; issue #3745 remains open until verified.

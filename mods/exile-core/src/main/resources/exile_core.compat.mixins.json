@@ -154,6 +154,8 @@
     "avaritia.MachineHandMixin"
   ],
   "client": [
+    "neoforge.TagBindingsMixin",
+    "neoforge.TagSnapshotMixin",
     "neoforge.StateIdMixin",
     "sable.SharedPhysicsMixin",
     "neoforge.StateRegistryMixin",
