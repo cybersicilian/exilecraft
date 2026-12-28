@@ -1,7 +1,31 @@
 {
-  "build": 104,
-  "version": "1.1.3",
+  "build": 105,
+  "version": "1.1.4",
   "entries": [
+    {
+      "name": "Modpack 0.1.0-alpha.20261227.6",
+      "versionId": "0.1.0-alpha.20261227.6",
+      "manifest": "d0ee349d7cf4ea22df377208f628b6ba9a9541c149f04565856bbc0f02f5d1b3",
+      "archive": "171ef9b0b235f3432cfb92bc05e54fb295a1f96c87ae3a79a4158d615ee3060a",
+      "date": "27 DEC 2026",
+      "items": [
+        "Use the Ledger to project multiblock builds by act and send construction drones from new or pinned holograms.",
+        "Lay out a Heartblood Circle and use the Demon Altar’s four chalices and six wells for summoning rites.",
+        "Dry leather for armor, backpacks and upgrades. Control damp rooms with climate pans and protect timber with oil.",
+        "Inspect rifts and Hollow Star gear, spot the last short cut on the Hundredcar and bind a return to the Delve.",
+        "See new item icons, layered heirloom artwork and clearer instructions for forging, coupling and timed choices.",
+        "Check your installed version during loading and on the title screen. Individual mods now leave update notices to Exilecraft.",
+        "Try the experimental low-memory renderer in multiplayer with launcher 1.1.4."
+      ]
+    },
+    {
+      "name": "Launcher 1.1.4",
+      "date": "27 DEC 2026",
+      "items": [
+        "Auto selects the experimental 4 GiB heap for multiplayer on compatible packs when your PC reports 8 GiB of RAM or less. You can choose Standard or Experimental yourself. Full play on an 8 GB PC is still unverified.",
+        "Save disk space by sharing identical mod files across older installs. Your saves, unique files and most recent rollback stay available."
+      ]
+    },
     {
       "name": "Modpack 0.1.0-alpha.20261227.5",
       "versionId": "0.1.0-alpha.20261227.5",
