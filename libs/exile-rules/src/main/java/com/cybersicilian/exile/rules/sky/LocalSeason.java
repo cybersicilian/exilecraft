@@ -20,6 +20,9 @@ import java.util.Optional;
  */
 public record LocalSeason(int month, Season season, double dayOfYear, double hemisphereDay, double swing) {
 
+    // values() clones the array. This lookup runs for each seasonal grass and leaf tint.
+    private static final Season[] SEASONS = Season.values();
+
     /** The season on the pack's calendar and sky at a day of the year (0 at its start) and a latitude in degrees. */
     public static LocalSeason at(double dayOfYear, double latitude) {
         return at(Reckonings.FALL, SkyCalibration.FALL, dayOfYear, latitude);
@@ -36,7 +39,7 @@ public record LocalSeason(int month, Season season, double dayOfYear, double hem
         if (off > months / 2) off -= months;
         // Whole months, so a place's season changes only when the calendar's month does.
         int month = Math.floorMod(midsummer + (int) Math.rint(off * swing), months);
-        return new LocalSeason(month, Season.values()[month / r.monthsPerSeason()],
+        return new LocalSeason(month, SEASONS[month / r.monthsPerSeason()],
                 month * r.daysPerMonth() + (day - own * r.daysPerMonth()), day, swing);
     }
 
