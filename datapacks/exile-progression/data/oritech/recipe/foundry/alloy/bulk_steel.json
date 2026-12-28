@@ -1,0 +1,32 @@
+{
+  "type": "oritech:foundry",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "oritech"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tfmg"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "alloyed"
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "minecraft:iron_block"
+    },
+    {
+      "item": "tfmg:coal_coke_dust"
+    }
+  ],
+  "results": [
+    {
+      "id": "alloyed:steel_ingot",
+      "count": 9
+    }
+  ],
+  "time": 200
+}

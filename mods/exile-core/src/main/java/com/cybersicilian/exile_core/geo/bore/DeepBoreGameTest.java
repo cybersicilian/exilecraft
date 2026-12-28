@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.geo.bore;
 
 import com.cybersicilian.exile.rules.multiblock.MultiblockPattern;
+import com.cybersicilian.exile.rules.units.LaserPower;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.bestiary.GemStacks;
 import com.cybersicilian.exile_core.compat.ae2.BeamCharge;
@@ -61,6 +62,10 @@ public final class DeepBoreGameTest {
         }
         MultiblockPattern p = pattern.get();
         MultiblockPattern.Bounds b = p.bounds(0);
+        h.assertTrue(DeepBore.CYCLE_TICKS == 40 && DeepBore.CYCLE_TICKS % DeepBore.CHECK_TICKS == 0,
+                "the stock bore cuts every two seconds");
+        h.assertTrue(DeepBore.CUT_FE > 0 && DeepBore.CUT_FE <= DeepBore.CYCLE_TICKS * LaserPower.STOCK_LASER_FE_PER_TICK,
+                "one stock beam sustains the bore");
         BlockPos controller = h.absolutePos(new BlockPos(1 - b.minX(), 1 - b.minY(), 1 - b.minZ()));
         try {
             TestMultiblocks.build(level, p, controller);

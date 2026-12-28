@@ -16921,6 +16921,11 @@
      "what": "biodiesel and ethanol"
     },
     {
+     "to": "oritech:machines",
+     "via": "fluid",
+     "what": "ethanol extracts Liquid Resonance from Sourceberries in a centrifuge"
+    },
+    {
      "to": "oritech:oil",
      "via": "fluid",
      "what": "biodiesel and catalyst beads refine to diesel and naphtha, a renewable feed beside the finite crude"
@@ -28086,6 +28091,11 @@
      "to": "exile_tinkers:molten",
      "via": "material",
      "what": "Washed metals can enter the melt alongside metals from other processing routes."
+    },
+    {
+     "to": "oritech:machines",
+     "via": "material",
+     "what": "press washed iron into blocks for the foundry and add coke dust from a coal wash"
     }
    ]
   },
@@ -29122,7 +29132,7 @@
     {
      "from": "oritech:machines",
      "via": "material",
-     "what": "A water centrifuge separates Nickel Concentrate and Chromium Oxide Dust.",
+     "what": "Centrifuges extract Liquid Resonance and separate Nickel Concentrate from Chromium Oxide Dust. The foundry supplies steel.",
      "known": true,
      "optional": true
     },
@@ -29157,7 +29167,7 @@
     {
      "from": "oritech:machines",
      "via": "power",
-     "what": "An Enderic Laser charges the roof port.",
+     "what": "A stock Enderic Laser on the roof port sustains one cut every two seconds.",
      "known": true,
      "optional": false
     },
@@ -29637,6 +29647,20 @@
      "optional": false
     },
     {
+     "from": "createdieselgenerators:fuels",
+     "via": "fluid",
+     "what": "ethanol extracts Liquid Resonance from Sourceberries in a centrifuge",
+     "known": true,
+     "optional": true
+    },
+    {
+     "from": "exile_core:gas_wash_plant",
+     "via": "material",
+     "what": "press washed iron into blocks for the foundry and add coke dust from a coal wash",
+     "known": true,
+     "optional": true
+    },
+    {
      "from": "create_enchantment_industry:resonance",
      "via": "fluid",
      "what": "the Industrial Chiller crystallizes 250 mB of Liquid Resonance into one Resonium Dust",
@@ -29758,12 +29782,12 @@
     {
      "to": "exile_core:deep_bore",
      "via": "power",
-     "what": "An Enderic Laser charges the roof port."
+     "what": "A stock Enderic Laser on the roof port sustains one cut every two seconds."
     },
     {
      "to": "exile_core:catalytic_plant",
      "via": "material",
-     "what": "A water centrifuge separates Nickel Concentrate and Chromium Oxide Dust."
+     "what": "Centrifuges extract Liquid Resonance and separate Nickel Concentrate from Chromium Oxide Dust. The foundry supplies steel."
     },
     {
      "to": "exile_core:fusion_reactor",
@@ -29905,7 +29929,7 @@
    "name": "FE generators, cables and storage",
    "pillar": "power",
    "act": 7,
-   "role": "The one FE network from Act 7: energy cables, batteries and the flux gate, fed by the basic and lava generators and later big solar and the bio generator; the grid AE2 and CelesTech run on.",
+   "role": "Energy cables, batteries and the flux gate feed AE2 and CelesTech. In the fork the Enderic Laser turns electricity into light at 80% from Act 7. The Act 8 Laser Receiver returns 75% to wires.",
    "gap": "",
    "takes": [
     {
@@ -34088,11 +34112,11 @@
  "stats": {
   "matrix": {
    "subsystems": 540,
-   "links": 1845,
+   "links": 1847,
    "mods": 271
   },
   "ledger": {
-   "rows": 27112,
+   "rows": 27115,
    "byChange": {
     "keep": 13945,
     "loot": 525,
@@ -34100,7 +34124,7 @@
     "hide": 2652,
     "merge": 1233,
     "retag": 52,
-    "recipe": 1760,
+    "recipe": 1763,
     "config": 100,
     "gate": 923,
     "hook": 90,
@@ -34218,7 +34242,7 @@
      "keep": 514,
      "loot": 36,
      "hide": 137,
-     "recipe": 103,
+     "recipe": 106,
      "worldgen": 5,
      "hook": 3,
      "gate": 45,
@@ -34511,7 +34535,7 @@
      "8": 9
     },
     "late-tech": {
-     "7": 155,
+     "7": 158,
      "8": 234,
      "9": 218,
      "0": 1,

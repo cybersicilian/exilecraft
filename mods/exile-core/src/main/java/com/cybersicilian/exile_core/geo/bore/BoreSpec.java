@@ -63,7 +63,7 @@ record BoreSpec(List<Item> rubble, double oreShare, List<Lens> lenses) {
             if (spoil == Items.AIR && fluid == Fluids.EMPTY) continue;
             lenses.add(new Lens(gem, sample, spoil, fluid, Math.max(1, GsonHelper.getAsInt(o, "mb", 250))));
         }
-        return new BoreSpec(List.copyOf(rubble), Math.max(0, Math.min(1, GsonHelper.getAsDouble(j, "ore_share", 0.25))), List.copyOf(lenses));
+        return new BoreSpec(List.copyOf(rubble), Math.max(0, Math.min(1, GsonHelper.getAsDouble(j, "ore_share", 0.5))), List.copyOf(lenses));
     }
 
     private static Item item(String id) {

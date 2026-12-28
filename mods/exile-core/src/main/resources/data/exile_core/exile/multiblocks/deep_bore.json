@@ -85,7 +85,7 @@
   },
   "properties": {
     "deep_bore": {
-      "ore_share": 0.25,
+      "ore_share": 0.5,
       "rubble": [
         "minecraft:cobbled_deepslate",
         "minecraft:gravel",

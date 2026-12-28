@@ -52,17 +52,39 @@ Aim an Enderic Laser at the roof port. In Act 7, fit a sample into the glass len
 | Beryl Crystal | — | Beryl Crystal | Collect directly or use one as a plant sample. |
 | Full Crude Oil Bucket | Amber | Crude Oil | Pipe fluid from the tank. The sample bucket stays full. |
 
-At 20 ticks per second, an unmodified bore makes six cuts per minute. Each solid cut has a 25% chance to yield the target, averaging **1.5 target items per minute**. Sort gravel, tuff and cobbled deepslate out of the barrel so it keeps running. Oil gives **250 mB every cut**, or 1,500 mB per minute.
+At 20 ticks per second, one stock Enderic Laser aimed directly at the port sustains **30 cuts per minute**. Each cut costs 4,096 beam FE. A solid lens hits its target half the time, averaging **15 target items and 15 rubble per minute**. Buffer the target and sort out gravel, tuff and cobbled deepslate. Fluid lenses deliver every cut. Amber gives **7,500 mB of crude oil per minute** and opal gives **15,000 mB of water per minute**.
 
-## Sizing a production line
+## Industrial supply
 
-A buffer smooths out the gaps between successful cuts. These rates assume continuous power, sufficient Liquid Resonance and clear outlets.
+The Fragment Forge, Centrifuge, Fluid Addon and Foundry require Engineering 46 in Act 7. Fit a Fluid Addon to each centrifuge. Keep all outlets clear, including the byproducts. Rates below assume continuous power and feed, 20 ticks per second and no upgrades.
 
-- **Cobalt and Cinderite.** One bore averages enough raw cobalt for six ingots per minute. Four bores supply a cobalt plant's full 24 ingots per minute on average. A Cinderite plant can use 30 per minute.
-- **Nickel and chromium.** Send crushed nickel straight to a water centrifuge, or use a Fragment Forge first. The forge yields one Washed Nickel Grit, three Small Washed Nickel Grit and two Small Washed Platinum Grit. Combine nine small nickel grit into one full grit. Each centrifuge batch gives one Nickel Concentrate and one Chromium Oxide Dust. The plant turns each concentrate into four nickel ingots. Keep both centrifuge outputs moving.
-- **Netherite.** Run Ancient Debris through a laser beam on a belt or blast it in a furnace. One bore averages enough scrap for 0.75 ingots per minute. Three bores can supply the plant's two ingots per minute on average.
+### Liquid Resonance
+
+1. Harvest Sourceberries. On a separate farm, grow sugar cane, potatoes or apples. Ferment a crop with bone meal in a Bulk Fermenter for 400 mB of ethanol.
+2. Feed a centrifuge **one Sourceberry and 50 mB of ethanol** every two seconds. Pipe out **500 mB of Liquid Resonance** and collect one Biomass Mush. Crush the mush for the bio-pellet line.
+3. At full speed, supply 30 berries and 1,500 mB of ethanol per minute. One centrifuge supplies **15,000 mB of Liquid Resonance per minute** and 30 Biomass Mush. At 400 recipe ticks per fermentation, use two Bulk Fermenters to keep up. Buffer the ethanol in a tank.
+
+A full Cinderite line uses 3,750 mB per minute at the final plant and 7,500 mB to make its cobalt. One extractor covers both with 3,750 mB per minute to spare. An Industrial Chiller can also crystallize 250 mB into one Resonium Dust every ten seconds.
+
+### Steel
+
+| Stage | Input | Output |
+| --- | --- | --- |
+| Hematite lens → Gas-Wash Plant | 1 raw iron + 250 mB of hydrochloric acid with an Oritech Pump fitted | 4 iron ingots. Oxygen gives 3 instead. |
+| Heated basin under a Mechanical Press | 9 iron ingots | 1 iron block |
+| Jet lens → Fragment Forge | 1 coal | 1 Coal Dust every 2 seconds |
+| Centrifuge | 1 Coal Dust + 250 mB of water | 1 Coal Coke Dust and 1 Sulfur Dust every 4 seconds |
+| Foundry | 1 iron block + 1 Coal Coke Dust | 9 steel ingots every 10 seconds |
+
+One foundry makes **54 steel ingots per minute**. Supply six blocks and six coke dust per minute. On the acid route, that costs an average of 13.5 raw iron, 3,375 mB of acid, six coal and 1,500 mB of water per minute. One dedicated iron bore averages enough at this grade. Oxygen gives 45 ingots per minute from the same bore. If you already make coke, crush it in Crushing Wheels and feed the dust straight to the foundry.
+
+Starsteel uses 48 steel per minute. Scorchsteel and Drawsteel each use 30. To run all three together, use **two foundries, two acid-grade washers and two iron bores**. One coal bore, one Fragment Forge and one coal centrifuge cover both foundries. Buffer iron blocks before starting the line.
+
+## Sizing the other lines
+
+- **Cobalt and Cinderite.** One cobalt plant uses six raw cobalt for 24 ingots per minute. Cinderite uses 30 ingots per minute. Split one bore's output between two cobalt plants for a combined draw of 7.5 raw cobalt per minute.
+- **Nickel and chromium.** One nickel plant uses 7.5 concentrate per minute for 30 ingots. Send crushed nickel straight to a water centrifuge, or use a Fragment Forge first. The forge yields one Washed Nickel Grit, three Small Washed Nickel Grit and two Small Washed Platinum Grit. Combine nine small nickel grit into one full grit. Each centrifuge batch gives one Nickel Concentrate and one Chromium Oxide Dust. Keep both outputs moving.
+- **Netherite.** Run Ancient Debris through a laser beam on a belt or blast it in a furnace. A plant needs four scrap per minute for two ingots. One bore covers this with room to spare.
 - **Echo Shards.** Feed glass to a Starglass plant and route its shards into an Echo Shard plant. One makes 48 Starglass Shards per minute and the other uses 40. Store the surplus or let the upstream outlet fill.
 
 To clear leftover feed, use an empty hand on the plant's hopper.
-
-To make **Resonium Dust**, send Liquid Resonance directly to an Industrial Chiller. Each dust takes 250 mB.

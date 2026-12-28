@@ -59,18 +59,18 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
  *   <li><b>Plate</b> (front): the charge, the spoil and the next cut; the panel ({@link BorePanel}).</li>
  * </ul>
  * Every {@link #CYCLE_TICKS} (shortened by speed upgrades) a cut spends {@link #CUT_FE} of the charge and brings up
- * one roll (more with jobs upgrades): the lens's ore on a quarter of rolls, rubble on the rest; a fluid lens brings up
+ * one roll (more with jobs upgrades): the lens's ore on the configured share of rolls, rubble on the rest; a fluid lens brings up
  * its fluid instead. Mixed and lower than Oritech's deep drill (Act 8), which stays the best. A full barrel or tank
  * stops it. Unformed, the barrel and tank stand as they were; the lens drops.
  */
 public final class DeepBore implements FormedBehaviour, MachinePanelSource {
     public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "deep_bore");
     static final String PORT = "port", LENS = "lens", SPOIL = "spoil", WELL = "well", PLATE = "plate";
-    /** Base ticks between cuts: ten seconds, before upgrades. */
-    static final int CYCLE_TICKS = 200;
-    static final int CHECK_TICKS = 20;
-    /** FE a cut draws: half of what one fully fed laser gives in a cycle. */
-    static final long CUT_FE = (long) CYCLE_TICKS / 2 * LaserPower.LASER_FE_PER_TICK;
+    /** Base ticks between cuts: two seconds, before upgrades. */
+    static final int CYCLE_TICKS = 40;
+    static final int CHECK_TICKS = 5;
+    /** FE a cut draws: 32 ticks of direct stock beam, leaving eight ticks of headroom. */
+    static final long CUT_FE = 32L * LaserPower.STOCK_LASER_FE_PER_TICK;
     /** The charge the port holds: two cuts. */
     static final long CHARGE_FE = 2 * CUT_FE;
     static final String NEXT = "next", PERIOD = "period", LENS_TAG = "lens";

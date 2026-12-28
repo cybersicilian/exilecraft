@@ -24,7 +24,7 @@ public final class CatalysisCheck {
         var bore = read(frame.resolveSibling("deep_bore.json"));
         var spec = bore.getAsJsonObject("properties").getAsJsonObject("deep_bore");
         require(bore.getAsJsonObject("upgrades").get("act").getAsInt() == 7
-                && spec.get("ore_share").getAsDouble() == .25, "bore yield and tier");
+                && spec.get("ore_share").getAsDouble() == .5, "bore yield and tier");
         var targets = Map.of("tconstruct:cobalt_ingot", "tconstruct:raw_cobalt",
                 "chemlib:nickel_ingot", "create:crushed_raw_nickel",
                 "minecraft:netherite_ingot", "minecraft:ancient_debris",

@@ -245,7 +245,7 @@
         "deep_bore": {"name": "Deep Bore", "pillar": "make", "act": 7,
           "role": "Use a cut gem or a retained sample to draw mixed ore, crystals or fluid from below. Sort the barrel and drain the well.",
           "takes": [
-            {"from": "oritech:machines", "via": "power", "what": "An Enderic Laser charges the roof port."},
+            {"from": "oritech:machines", "via": "power", "what": "A stock Enderic Laser on the roof port sustains one cut every two seconds."},
             {"from": "create:fluids", "via": "host", "what": "The tank at the foot collects oil or water."}
           ]},
         "catalytic_plant": {"name": "Catalytic Plant", "pillar": "make", "act": 7,
@@ -254,7 +254,7 @@
           "takes": [
             {"from": "create_enchantment_industry:resonance", "via": "fluid", "what": "Liquid Resonance for each batch"},
             {"from": "exile_core:deep_bore", "via": "material", "what": "Raw cobalt goes straight to the plant. Crushed nickel and Ancient Debris need refining.", "optional": true},
-            {"from": "oritech:machines", "via": "material", "what": "A water centrifuge separates Nickel Concentrate and Chromium Oxide Dust.", "optional": true},
+            {"from": "oritech:machines", "via": "material", "what": "Centrifuges extract Liquid Resonance and separate Nickel Concentrate from Chromium Oxide Dust. The foundry supplies steel.", "optional": true},
             {"from": "exile_core:beam_work", "via": "material", "what": "Blasting Ancient Debris supplies Netherite Scrap.", "optional": true},
             {"from": "oritech:power", "via": "power", "what": "FE for each batch"}
           ]},

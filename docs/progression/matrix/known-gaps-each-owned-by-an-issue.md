@@ -72,6 +72,7 @@ Recipe links (3 or more recipes) between two placed mods that the matrix doesn't
 | pamhc2foodextended | herbalbrews | 5 | `#c:crops/tealeaf` |
 | pamhc2foodextended | fishofthieves | 5 | `#c:fruits/pomegranate` |
 | create | tconstruct | 4 | `#tconstruct:casts/multi_use/nugget`, `#tconstruct:casts/single_use/nugget`, `tconstruct:pick_head`, `tconstruct:small_blade` |
+| chemlib | oritech | 4 | `oritech:coal_dust`, `oritech:copper_gem`, `oritech:iron_gem`, `oritech:nickel_gem` |
 | exile_core | aether | 4 | `aether:skyroot_planks` |
 | exile_core | alpinewhispers | 4 | `alpinewhispers:arolla_pine_planks` |
 | exile_core | immersive_weathering | 4 | `immersive_weathering:charred_planks` |
@@ -95,7 +96,6 @@ Recipe links (3 or more recipes) between two placed mods that the matrix doesn't
 | create | beachparty | 3 | `beachparty:palm_slab` |
 | chemlib | celestech | 3 | `#c:dusts/ilmenite`, `celestech:spodumene` |
 | chemlib | exile_core | 3 | `exile_core:alum`, `exile_core:beryl_crystal`, `exile_core:raw_tin_block` |
-| chemlib | oritech | 3 | `oritech:copper_gem`, `oritech:iron_gem`, `oritech:nickel_gem` |
 | exile_core | irons_spellbooks | 3 | `#irons_spellbooks:blood_focus`, `irons_spellbooks:legendary_ink` |
 | create_submarine | simulated | 3 | `simulated:gyroscopic_mechanism`, `simulated:rope_coupling`, `simulated:spring` |
 | createcafe | pamhc2crops | 3 | `#c:fruits/blackberry`, `#c:fruits/raspberry` |
