@@ -8,8 +8,8 @@ import com.cybersicilian.exile.rules.realm.model.Artifact;
 import com.cybersicilian.exile.rules.realm.model.Ids;
 import com.cybersicilian.exile.rules.story.delve.Delve.Content;
 import com.cybersicilian.exile.rules.story.delve.Goods;
-import com.cybersicilian.exile_core.artefact.Artefacts;
 import com.cybersicilian.exile_legends.ExileLegends;
+import com.cybersicilian.exile_legends.emporium.EmporiumSettings;
 import com.cybersicilian.exile_legends.realm.RealmData;
 import java.util.ArrayList;
 import java.util.List;
@@ -176,23 +176,28 @@ public final class DelveGoods {
                 stack.set(DataComponents.LORE, new ItemLore(List.of(Component.literal("From the grave of " + name.strip()))));
             }
         }
-        if (g.heirloom().isPresent()) stack = dress(level, g.heirloom().get(), stack);
+        if (g.heirloom().isPresent()) stack = dress(level, g.heirloom().get(), stack, g.grade());
         return stack;
     }
 
     /** An heirloom's real stats, title, lore and art on {@code base} (#3287). */
-    private static ItemStack dress(ServerLevel level, Goods.Heirloom h, ItemStack base) {
+    private static ItemStack dress(ServerLevel level, Goods.Heirloom h, ItemStack base, int grade) {
         MinecraftServer server = level.getServer();
         ItemStack stack = base;
         int id = h.artifact().v();
         ArtifactProfile profile = RealmData.heirloomProfile(server, id)
                 .orElseGet(() -> synthesizeProfile(server, h));
-        ItemStack adapted = Artefacts.adaptArtifact(stack, profile, level.getRandom());
+        var find = new HeirloomData.Find(server, grade < 0 ? profile.act() : grade, EmporiumSettings::firstAct);
+        ItemStack adapted = HeirloomData.drop(stack, profile, find, id);
         if (!adapted.isEmpty()) stack = adapted;
 
         String title = RealmData.heirloomTitle(server, id)
                 .orElseGet(() -> Heirlooms.word(profile.mainMaterialId()) + " " + profile.form().noun);
-        stack.set(DataComponents.CUSTOM_NAME, Component.literal(title));
+        // Preserve the chronicle name for quest recognition and identify the actual piece beside it.
+        Component name = profile.kind() == com.cybersicilian.exile.rules.artifact.ArtifactForm.Kind.LEGENDARY
+                ? stack.getHoverName().copy().append(" • ").append(title)
+                : Component.literal(title);
+        stack.set(DataComponents.CUSTOM_NAME, name);
         CustomData.update(DataComponents.CUSTOM_DATA, stack, tag -> {
             tag.putInt(HEIRLOOM, id);
             tag.putString(HEIRLOOM_FORM, profile.form().name());
@@ -214,7 +219,7 @@ public final class DelveGoods {
      */
     public static ItemStack heirloom(ServerLevel level, Artifact a) {
         ItemStack base = new ItemStack(com.cybersicilian.exile_legends.heirloom.HeirloomInit.HEIRLOOM.get());
-        return dress(level, new Goods.Heirloom(com.cybersicilian.exile.rules.story.Ref.of(a.id()), a.form(), a.materialTag()), base);
+        return dress(level, new Goods.Heirloom(com.cybersicilian.exile.rules.story.Ref.of(a.id()), a.form(), a.materialTag()), base, -1);
     }
 
     /** The realm artifact an item is, by its id; empty for anything else. */

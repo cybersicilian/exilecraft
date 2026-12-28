@@ -36,6 +36,7 @@ public final class EmporiumSettings extends SimpleJsonResourceReloadListener {
     private volatile Settings settings = Settings.DEFAULT;
     private volatile Tables tables = Tables.EMPTY;
     private volatile List<PoolItem> pool = List.of();
+    private volatile Map<String, Integer> firstActs = Map.of();
 
     private EmporiumSettings() { super(new Gson(), "exile/emporium"); }
 
@@ -44,6 +45,11 @@ public final class EmporiumSettings extends SimpleJsonResourceReloadListener {
     public static Tables tables() { return INSTANCE.tables; }
 
     public static List<PoolItem> pool() { return INSTANCE.pool; }
+
+    /** Act from the generated progression ledger. New equipment with no entry joins the final act. */
+    public static int firstAct(ResourceLocation item) {
+        return INSTANCE.firstActs.getOrDefault(item.toString(), 10);
+    }
 
     @Override
     protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager rm, ProfilerFiller profiler) {
@@ -62,6 +68,8 @@ public final class EmporiumSettings extends SimpleJsonResourceReloadListener {
         settings = s;
         tables = t;
         pool = List.copyOf(p);
+        firstActs = p.stream().collect(java.util.stream.Collectors.toUnmodifiableMap(
+                PoolItem::id, PoolItem::act, Math::min));
         ExileLegends.LOG.info("Emporium: {} oddments in the pool, {} quirk names", p.size(), t.names().size());
     }
 

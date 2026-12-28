@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 18:48 MST, by codex-mcp-client: b35df07bec · Combined heat, humidity, decay and fire risk (#3730). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 18:52 MST, by codex-mcp-client: Direct heirloom drops #3726. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -150,7 +150,7 @@ Prior alpha and server ZIP checks in 2026-12-27/break. Keep `refs/rescue/exilecr
 
 **2026-12-27 · [Fathom and roads](docs/handoff/current-state-archive/01-current-state-detail.md#fathom-and-roads)** · #3675/#3676 sea founding, #3686 deep fishing and #3678 caravans await real tests. Keep paving disabled where provenance is unknown.
 
-2026-12-27 · [#3726](https://github.com/cybersicilian/exilecraft/issues/3726) · Heirlooms for .7 need Core, Legends and Tinkers together. 11 forms, 33 powers, 7 deeds. Check horn loot, rejoin and bench inheritance in game.
+2026-12-27 · [#3726](https://github.com/cybersicilian/exilecraft/issues/3726) · Ship Core, Legends and Tinkers together for .7. Heirlooms roll 11 forms, 33 powers and 7 deeds. Check direct drops across all IModifiable gear, unique claims, rejoin and bench transfer.
 
 2026-12-27 #1733 #3701 [#3285](https://github.com/cybersicilian/exilecraft/issues/3285) · 41 icons, 497 layers, 256,400 recipes. Export checks client JARs via pack/tools/verify_sprites.py. Check live in .6 (#3722).
 
@@ -377,6 +377,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-27 18:21 MST** · codex-mcp-client · `h-a320c2` — Heirlooms #3726. **Next:** Check horn, deed and bench GameTests in .7.
 - **2026-12-27 18:20 MST** · codex-mcp-client · `h-369871` — Direct player offers in Blueprint (#3716). **Next:** Run PlanGameTest and check rejoin with two players.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-27 18:52 MST** · codex-mcp-client · `h-d71401` — Direct heirloom drops #3726. **Next:** Run everyModifiableCanDropAsAnInitializedHeirloom in the combined .7 check.
 - **2026-12-27 18:19 MST** · codex-mcp-client · `h-66d693` — 32b5092168 · Room freezing and thawing (#3729). **Next:** Check pools and cauldrons in next requested build. **Issues:** opened #3729.
 - **2026-12-27 18:11 MST** · codex-mcp-client · `h-31b279` — Inset all title branding with 14-pixel row spacing and 12-pixel margins. **Next:** Ship Core with the title layout and check both GUI sizes in #3726.
 - **2026-12-27 18:08 MST** · codex-mcp-client · `h-8a1ba3` — Disabled Aether loading trivia in the pack after the PayPal tip. **Next:** Ship with #3726. **Issues:** opened #3728.

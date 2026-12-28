@@ -6,6 +6,7 @@ import com.cybersicilian.exile.rules.artifact.ArtifactForm;
 import com.cybersicilian.exile.rules.artifact.ArtifactProfile;
 import com.cybersicilian.exile.rules.artifact.Part;
 import com.cybersicilian.exile_core.artefact.Artefacts;
+import com.cybersicilian.exile_core.artefact.HeirloomData;
 import com.cybersicilian.exile_tinkers.prefab.LegendaryLoot;
 import dev.shadowsoffire.apotheosis.affix.Affix;
 import dev.shadowsoffire.apotheosis.affix.AffixHelper;
@@ -25,6 +26,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import slimeknights.tconstruct.library.materials.IMaterialRegistry;
 import slimeknights.tconstruct.library.materials.MaterialRegistry;
+import slimeknights.tconstruct.library.materials.definition.IMaterial;
 import slimeknights.tconstruct.library.materials.definition.MaterialId;
 import slimeknights.tconstruct.library.materials.definition.MaterialVariant;
 import slimeknights.tconstruct.library.materials.definition.MaterialVariantId;
@@ -102,6 +104,7 @@ public final class ArtifactAdapter {
     /** Registers this adapter with {@link Artefacts#artifactAdapter}. */
     public static void register() {
         Artefacts.artifactAdapter(ArtifactAdapter::adapt);
+        HeirloomData.registerGear(HeirloomDrops::roll);
     }
 
     /** Turns {@code base} into the real runtime stack described by {@code profile}. */
@@ -118,16 +121,16 @@ public final class ArtifactAdapter {
     // ---- Legendary (Tinkers tool/armour) -----------------------------------------------------------------------
 
     private static ItemStack buildLegendary(ItemStack base, ArtifactProfile profile, RandomSource random) {
-        ResourceLocation itemId = legendaryItemId(profile.form());
-        Item item = BuiltInRegistries.ITEM.get(itemId);
-        if (!(item instanceof IModifiable modifiable)) {
-            return base;
-        }
+        ItemStack built = buildGear(legendaryItemId(profile.form()), profile, random);
+        return built.isEmpty() ? base : built;
+    }
 
+    /** The native definition supplies the slot count, including fixed gear with no material slots. */
+    static ItemStack buildGear(ResourceLocation itemId, ArtifactProfile profile, RandomSource random) {
+        Item item = BuiltInRegistries.ITEM.get(itemId);
+        if (!(item instanceof IModifiable modifiable) || !modifiable.getToolDefinition().isDataLoaded())
+            return ItemStack.EMPTY;
         List<MaterialStatsId> requiredStats = ToolMaterialHook.stats(modifiable.getToolDefinition());
-        if (requiredStats.isEmpty()) {
-            return base;
-        }
         IMaterialRegistry registry = MaterialRegistry.getInstance();
         List<MaterialVariant> materials = new ArrayList<>(requiredStats.size());
         for (int i = 0; i < requiredStats.size(); i++) {
@@ -135,13 +138,13 @@ public final class ArtifactAdapter {
                     ? profile.parts().get(i).materialId()
                     : profile.mainMaterialId();
             Part part = i < profile.parts().size() ? profile.parts().get(i).part() : profile.form().mainPart();
-            materials.add(resolveMaterial(registry, matId, part, requiredStats.get(i)));
+            var material = resolveMaterial(registry, matId, part, requiredStats.get(i));
+            if (material.isEmpty()) return ItemStack.EMPTY;
+            materials.add(material.get());
         }
 
         ItemStack built = ToolBuildHandler.buildItemFromMaterials(modifiable, new MaterialNBT(materials));
-        if (built.isEmpty() || !ToolStack.isInitialized(built)) {
-            return base;
-        }
+        if (built.isEmpty() || !ToolStack.isInitialized(built)) return ItemStack.EMPTY;
 
         // Prefab contract (gear call 10): grade as a found legendary.
         built = LegendaryLoot.grade(built, random);
@@ -176,7 +179,7 @@ public final class ArtifactAdapter {
         };
     }
 
-    private static MaterialVariant resolveMaterial(IMaterialRegistry registry, String artifactMatId, Part part,
+    private static java.util.Optional<MaterialVariant> resolveMaterial(IMaterialRegistry registry, String artifactMatId, Part part,
                                                    MaterialStatsId statId) {
         List<String> candidates = new ArrayList<>();
         List<String> mapped = MATERIAL_MAP.get(artifactMatId);
@@ -196,10 +199,16 @@ public final class ArtifactAdapter {
             if (variantId == null) continue;
             MaterialId matId = variantId.getId();
             if (registry.getMaterialStats(matId, statId).isPresent()) {
-                return MaterialVariant.of(variantId);
+                return java.util.Optional.of(MaterialVariant.of(variantId));
             }
         }
-        return MaterialVariant.of(MaterialVariantId.parse("tconstruct:iron"));
+        // A bowstring, crystal, maille or modded slot may accept none of the usual materials.
+        // Prefer the earliest compatible material, with a stable tie-break for identical seeds.
+        return registry.getAllMaterials().stream()
+                .filter(m -> !m.equals(IMaterial.UNKNOWN) && registry.getMaterialStats(m.getIdentifier(), statId).isPresent())
+                .min(java.util.Comparator.comparing(IMaterial::isHidden).thenComparingInt(IMaterial::getTier)
+                        .thenComparing(m -> m.getIdentifier().toString()))
+                .map(MaterialVariant::of);
     }
 
     // ---- Accessory & Regalia passive Apotheosis affixes --------------------------------------------------------

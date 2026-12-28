@@ -42,6 +42,10 @@ final class HeirloomPowers {
             for (String line : ArtifactCard.wrap(roll.power().effect, ArtifactCard.LORE_WIDTH))
                 lines.add(Component.literal(line).withStyle(ChatFormatting.GRAY));
             roll.echo().ifPresent(text -> lines.add(Component.literal(text).withStyle(ChatFormatting.GOLD)));
+            if (com.cybersicilian.exile_core.artefact.Artefacts.mark(event.getItemStack()).isPresent()) {
+                lines.add(Component.literal("Unique • Bound permanently").withStyle(ChatFormatting.GOLD));
+                return;
+            }
             lines.add(Component.literal("Sneak-use on a bench, then add gear.").withStyle(ChatFormatting.DARK_GRAY));
             lines.add(Component.literal("Binding consumes this heirloom.").withStyle(ChatFormatting.DARK_GRAY));
         });

@@ -2,6 +2,7 @@ package com.cybersicilian.exile_tinkers.artefact;
 
 import com.cybersicilian.exile.rules.forging.ForgeQuality;
 import com.cybersicilian.exile_core.artefact.HeirloomData;
+import com.cybersicilian.exile_core.artefact.Artefacts;
 import com.cybersicilian.exile_tinkers.assembly.Plan;
 import com.cybersicilian.exile_tinkers.assembly.PlanSource;
 import java.util.ArrayList;
@@ -21,13 +22,18 @@ public final class HeirloomPlans implements PlanSource {
     private static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath("exile_tinkers", "inherit");
 
     @Override public boolean starts(ItemStack stack) {
-        return HeirloomData.read(stack).isPresent();
+        return donor(stack);
+    }
+
+    // Consuming a genuine one-of-a-kind piece here would strand its server claim forever.
+    private static boolean donor(ItemStack stack) {
+        return HeirloomData.read(stack).isPresent() && Artefacts.mark(stack).isEmpty();
     }
 
     public static boolean accepts(ItemStack target, List<ItemStack> laid) {
         return laid.size() == 1 && target.getItem() instanceof IModifiable
                 && !target.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).contains(HeirloomData.ID)
-                && HeirloomData.read(laid.getFirst()).isPresent()
+                && donor(laid.getFirst())
                 && lore(target).size() + story(laid.getFirst()).size() < 256;
     }
 

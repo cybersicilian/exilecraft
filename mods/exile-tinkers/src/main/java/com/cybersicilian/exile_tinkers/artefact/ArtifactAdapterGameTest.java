@@ -35,6 +35,40 @@ import slimeknights.tconstruct.library.tools.nbt.ToolStack;
 public final class ArtifactAdapterGameTest {
     private ArtifactAdapterGameTest() {}
 
+    @GameTest(template = "empty", timeoutTicks = 400)
+    public static void everyModifiableCanDropAsAnInitializedHeirloom(GameTestHelper h) {
+        var server = h.getLevel().getServer();
+        var find = new com.cybersicilian.exile_core.artefact.HeirloomData.Find(server, 10, id -> 10);
+        var unique = new java.util.HashMap<Item, com.cybersicilian.exile_core.artefact.ArtefactSpecs.Spec>();
+        for (var spec : com.cybersicilian.exile_core.artefact.ArtefactSpecs.INSTANCE.all().values())
+            unique.put(spec.item(), spec);
+        var pool = HeirloomDrops.pool(find, unique);
+        var registry = net.minecraft.core.registries.BuiltInRegistries.ITEM;
+        var profile = ArtifactProfile.of(ArtifactGenerator.generate(new ArtifactRequest(
+                37L, Optional.of(ArtifactForm.BLADE), 3, "Arin", "Fen", 9, List.of()), ArtifactMaterials.all()));
+        int count = 0;
+        for (Item item : registry) {
+            if (!(item instanceof IModifiable tool)) continue;
+            var id = registry.getKey(item);
+            h.assertTrue(pool.contains(id), "missing from the final act pool " + id);
+            var built = ArtifactAdapter.buildGear(id, profile, net.minecraft.util.RandomSource.create(17));
+            h.assertTrue(built.is(item) && built.getCount() == 1 && ToolStack.isInitialized(built),
+                    "failed to build a single initialized " + id);
+            var slots = slimeknights.tconstruct.library.tools.definition.module.material.ToolMaterialHook.stats(tool.getToolDefinition());
+            var materials = ToolStack.from(built).getMaterials();
+            h.assertTrue(slots.size() == materials.size(), "incorrect part count on " + id);
+            for (int i = 0; i < slots.size(); i++)
+                h.assertTrue(slimeknights.tconstruct.library.materials.MaterialRegistry.getInstance()
+                        .getMaterialStats(materials.get(i).getId(), slots.get(i)).isPresent(), "incompatible part on " + id);
+            count++;
+        }
+        h.assertTrue(count > 0 && count == pool.size(), "every registered equipment type exactly once");
+        var early = new com.cybersicilian.exile_core.artefact.HeirloomData.Find(server, 1, id -> 8);
+        h.assertTrue(!HeirloomDrops.pool(early, unique).contains(net.minecraft.resources.ResourceLocation.parse("tconstruct:slime_wings")),
+                "early loot respects the wings' act");
+        h.succeed();
+    }
+
     @GameTest(template = "empty")
     public static void inheritanceKeepsToolAndDeed(GameTestHelper h) {
         var donor = new ItemStack(Items.GOAT_HORN);
