@@ -7,6 +7,25 @@ transferring fall damage, give special attacks kill credit without extra swings,
 heals on the recipient. Keep racial costs when a trait offers immunity. The [combination trials](../creation-playtests.md#combinations)
 cover the resulting tradeoffs. No change to trait points, slots or saved picks.
 
+## Test quiet stretches at actual clusters (#3751, 2026-12-28)
+
+The progression pack already omits Trek camps 1–4, spruce camp and the
+generic square and mangrove lookouts. In the two archived seed 27 surveys
+under pack-run/survey-3445 (s27 and s27b), 6/30 and 4/24 Wayworks camps
+started within eight chunks on each axis of a Wayworks tower. Neither
+survey contained Trek's all_abandoned or generic tower. They cover different
+saved chunks. These are observations, not a treatment comparison.
+
+Run `python3 -B tools/worldgen/roadside_trial.py stage NEW_DIR` to create
+an optional high-priority pack for the second fresh world. Only Wayworks
+camps gain an eight-chunk tower exclusion. A tower candidate can exclude
+a camp even if the tower fails its biome check. Keep the original salts,
+Cold Camps, trader posts, faction encounters and tower density. No release
+world changes. Use `survey WORLD` to count saved starts and `walk A.json B.json`
+on observations of the same seed and route. Compare Wake to town and town
+to Frontier. Require longer quiet stretches without losing lessons or a
+useful route choice. Judge encounters on foot before changing defaults.
+
 ## One batch per ME shortage (#3751, 2026-12-28)
 
 Use the ME Requester for a stocked reserve. Two slots or machines can see
