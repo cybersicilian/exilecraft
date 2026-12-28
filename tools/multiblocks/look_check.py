@@ -8,6 +8,8 @@ multiblock that names it: Hearth for Acts 0-2, Mill 3-5, Foundry 6-7, Star 8-10,
 "act" (data/exile_core/exile/multiblocks/*.json, wherever the key sits). Two faults:
 - a vanilla or other mod's texture (minecraft:block/*, create:*, a recolour of them);
 - a texture of the pack's formed sheets, but another era's.
+A Ritual Cairn's inlaid corner block follows its foundation. Check the complete generated model and
+allow exactly that material in the designated slots. The surrounding trim still follows the era.
 A model no multiblock names, or whose multiblock has no act, is reported as having no era (also a fault: give the
 multiblock its act). Two more faults, of a definition (#2550): a form block that names no model (the machine would
 draw its frame blocks back), and a model, signature or dressing it names that is not a file under models/formed/.
@@ -23,6 +25,13 @@ import json
 import re
 import sys
 from pathlib import Path
+
+if __package__:
+    from . import cairn_courses
+else:
+    import cairn_courses
+
+COURSES = {"heartblood_" + name: model.body() for name, model in cairn_courses.models()}
 
 ROOT = Path(__file__).resolve().parents[2]
 RES = ROOT / "mods/exile-core/src/main/resources"
@@ -61,6 +70,8 @@ def model_eras() -> dict[str, str | None]:
     for path in sorted(MULTIBLOCKS.glob("*.json")):
         text = path.read_text()
         names = MODEL_REF.findall(text)
+        if path == cairn_courses.CONFIG:
+            names.extend(COURSES)
         if not names:
             continue
         act = find_act(json.loads(text))
@@ -72,6 +83,10 @@ def model_eras() -> dict[str, str | None]:
 def definition_faults() -> list[str]:
     """Definitions that form with no model, or name a formed model that is not there."""
     out = []
+    for name, expected in COURSES.items():
+        file = MODELS / f"{name}.json"
+        if not file.is_file() or json.loads(file.read_text()) != expected:
+            out.append(f"{name}: regenerate the Ritual Cairn with cairn_courses.py")
     for path in sorted(MULTIBLOCKS.glob("*.json")):
         text = path.read_text()
         form = json.loads(text).get("form")
@@ -104,6 +119,8 @@ def faults(model: Path, era: str | None) -> list[str]:
     out = []
     for key, tex in textures.items():
         if tex.startswith("#"):
+            continue
+        if model.stem in COURSES and tex in cairn_courses.GEMS and COURSES[model.stem]["textures"].get(key) == tex:
             continue
         if not tex.startswith(FORMED):
             out.append(f"{key}: {tex} is not from the pack's formed sheets")

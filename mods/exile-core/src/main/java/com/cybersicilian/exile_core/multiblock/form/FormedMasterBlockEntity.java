@@ -127,6 +127,11 @@ public final class FormedMasterBlockEntity extends BlockEntity implements Formed
 
     void markUnforming() { unforming = true; }
 
+    Fittings.Profile mountProfile;
+    final Map<Fittings.Mount, Optional<Fittings.Site>> sites = new LinkedHashMap<>();
+    int lastReading = -1;
+    Fittings.Profile lastProfile;
+
     void serverTick() {
         if (unforming) return;
         FormBehaviours.of(definition).filter(FormedBehaviour::ticks).ifPresent(b -> b.serverTick(this));
@@ -135,6 +140,8 @@ public final class FormedMasterBlockEntity extends BlockEntity implements Formed
         if (Math.floorMod(beat, MachinePlates.REFRESH_TICKS) == 0) {
             MachinePlates.refresh(this);
             if (body.read(this, Math.floorMod(beat, FormedBody.UPGRADE_TICKS) == 0)) changed();   // state on the body (#2547)
+            Dispatch.tick(this);
+            Fittings.refresh(this);
         }
     }
 
@@ -186,6 +193,8 @@ public final class FormedMasterBlockEntity extends BlockEntity implements Formed
     }
 
     private void invalidate() {
+        sites.clear();
+        lastReading = -1;
         layout = null;
         box = null;
     }

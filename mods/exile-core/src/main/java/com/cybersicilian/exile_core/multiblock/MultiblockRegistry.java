@@ -22,6 +22,7 @@ public final class MultiblockRegistry {
         ExileServices.installMultiblocks(MultiblockService.INSTANCE);
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> {
             e.addListener(MultiblockTable.INSTANCE);
+            e.addListener(com.cybersicilian.exile_core.multiblock.form.Fittings.INSTANCE);
             e.addListener(com.cybersicilian.exile_core.multiblock.upgrade.UpgradeTable.INSTANCE);
         });
         NeoForge.EVENT_BUS.register(new MultiblockWatcher());

@@ -171,7 +171,7 @@ more of the old.
 | **Rocker box** | 0 | Hand | Crushed ore rocked with water in a cradle at a stream; the heavy fraction stays | Wash | **Built** ([#2336](https://github.com/cybersicilian/exilecraft/issues/2336)) |
 | **Crank stamp mill** | 1 | Crank | Stamps lifted by a cam; a stack of raw ore crushed, with gravel | Crank | **Built** ([#2336](https://github.com/cybersicilian/exilecraft/issues/2336)) |
 | Crushing wheels, fan washing | 1-3 | Rotation | Create's own | Feed | Create |
-| Gas-wash plant | 6 (acid grade 7) | Electricity | One formed plant after Mekanism's design (no jar): ore washed with oxygen gives ×3; its Act 7 grade takes hydrochloric acid for ×4 (#2490 M10) | Wash with gas | [#2340](https://github.com/cybersicilian/exilecraft/issues/2340): written (`chemistry/gaswash/GasWashPlant`), not compiled |
+| Gas-wash plant | 6 (acid grade 7) | Electricity | One formed plant after Mekanism's design (no jar): ore washed with oxygen gives ×3; an Oritech pump on the outer end of the manifold enables hydrochloric acid for ×4 (#2490 M10) | Wash with gas | [#2340](https://github.com/cybersicilian/exilecraft/issues/2340): written (`chemistry/gaswash/GasWashPlant`), not compiled |
 | Oritech's chain | 7 | Electricity | Oritech's pulverizer and its own chain | Feed | Oritech |
 | Dissolving plant | 9 | Electricity | Moon ores (wolframite, bauxite) dissolved and recrystallised into tungsten powder and aluminium: new metals, ×1, no multiplier. Sintering tungsten into carbide is the materials ladder's (#1080). Written (`chemistry/dissolving/DissolvingPlant`), not compiled; the Moon's ore rows are #943's | Dissolve | [#2343](https://github.com/cybersicilian/exilecraft/issues/2343) |
 | Flotation and electrolysis | 3-7 | Electricity | The lab's purity line, toward Act 7's purity signature (the clean room) | Refine | The materials and lab sessions' |
@@ -231,10 +231,9 @@ block, not the gunsmith's vise: that one fits parts into guns, this one works st
     same recipes (`MetalStock`): a plate is the press's, a rod the rolling mill's, wire the rolling mill's of the
     pressed plate, screws four a rolled rod. No yield over the machines (`Stock.MACHINE_SHOP`, 1/1): the shop's gain
     is the plan. A metal with no recipe for a step keeps that share as the nearest form it reaches.
-  - **Laser grade** (Act 7): once an upgrade of Act 7 or later counts on the shop (a machine core of that act lifts
-    its grade, as the gas-wash plant's acid grade; `properties.machine_shop.laser_act`), the beam needs no bar to
-    grip, so the rack takes plates and metal rods too: a plate is cut to wire, a rod to screws. A different setup,
-    not a bigger number.
+  - **Laser cutting** (Act 7). Place an Enderic Laser directly above the lathe. The rack then accepts plates
+    for wire and metal rods for screws. Removing the laser leaves those pieces on the rack until you replace it
+    or take the stock back. The Gas Wash Plant uses an Oritech pump at the manifold for its own acid route.
   - Tests: `stock/MachineShopGameTest` (skips without Create's press recipe for iron) and `PartsPlanTest`. The formed
     model is `tools/multiblocks/formed_models.py`'s (`machine_shop`: the chuck turns, bar lies in it while it works).
 

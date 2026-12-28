@@ -1,6 +1,6 @@
 package com.cybersicilian.exile_core.stock;
 
-import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeSearch;
+import com.cybersicilian.exile_core.multiblock.form.Fittings;
 import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeStats;
 import com.cybersicilian.exile.rules.work.PartsPlan;
 import com.cybersicilian.exile.rules.work.Stock;
@@ -8,7 +8,6 @@ import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Tell;
 import com.cybersicilian.exile_core.cue.Why;
-import com.cybersicilian.exile_core.multiblock.MultiblockTable;
 import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
 import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
 import com.cybersicilian.exile_core.multiblock.form.FormedEnergyFaces;
@@ -20,7 +19,6 @@ import com.cybersicilian.exile_core.multiblock.panel.MachinePanels;
 import com.cybersicilian.exile_core.multiblock.panel.MachineRecord;
 import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
 import com.cybersicilian.exile_core.work.Step;
-import com.google.gson.JsonObject;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -30,7 +28,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.GsonHelper;
 import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
@@ -62,8 +59,7 @@ import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
  * upgrades), spending {@link #FE_PER_PIECE} each (times the upgrades' draw), and only when the bins take all the pass
  * gives. Funnels reach the rack and the bins ({@link ShopItems}). Unformed, the rack and the bins drop.
  * <p>
- * <b>Laser grade</b> (Act 7): once an upgrade of {@code laser_act} or later counts on the shop (a machine core of that
- * act allows it, as the gas-wash plant's acid grade), it cuts with a beam, which needs no bar to grip: the rack takes
+ * <b>Laser grade</b> (Act 7): with a laser on the lathe, it cuts with a beam, which needs no bar to grip: the rack takes
  * plates and metal rods as well as ingots, a plate cut to wire and a rod to screws.
  */
 public final class MachineShop implements FormedBehaviour, MachinePanelSource {
@@ -116,17 +112,9 @@ public final class MachineShop implements FormedBehaviour, MachinePanelSource {
 
     static int rackCap(FormedMachine m) { return MachinePanels.upgrades(m).stats().scaled(RACK_PIECES); }
 
-    static JsonObject spec() {
-        return MultiblockTable.INSTANCE.get(ID)
-                .map(d -> GsonHelper.getAsJsonObject(d.properties(), "machine_shop", new JsonObject()))
-                .orElseGet(JsonObject::new);
-    }
-
-    /** Whether the shop stands at its laser grade: an upgrade of {@code laser_act} or later counts on it. */
+    /** Only the mounted specialist fitting changes accepted stock. */
     public static boolean laserGrade(FormedMachine m) {
-        int act = GsonHelper.getAsInt(spec(), "laser_act", 7);
-        for (UpgradeSearch.Found f : MachinePanels.upgrades(m).found()) if (f.upgrade().act() >= act) return true;
-        return false;
+        return Fittings.fitted(m, "laser").isPresent();
     }
 
     /** Read at rest while a player looks: the lathe shows its charge, bins with parts ask to be cleared. */
@@ -163,7 +151,11 @@ public final class MachineShop implements FormedBehaviour, MachinePanelSource {
         }
         boolean laser = laserGrade(m);
         if (load(m, level, s, stack, laser) == 0 && sp != null) {
-            if (!Machining.machines(level, stack, laser)) Cue.no(sp, at, Why.WRONG_TOOL, MetalStock.ingotSample());
+            if (!laser && Machining.machines(level, stack, true)) {
+                var need = Fittings.required(m, "laser", "exile_core.machine_shop.panel.why.laser");
+                if (need.at() != null) Cue.want(sp, need.at(), need.wanted());
+                else Cue.no(sp, at, Why.WRONG_TOOL);
+            } else if (!Machining.machines(level, stack, laser)) Cue.no(sp, at, Why.WRONG_TOOL, MetalStock.ingotSample());
             else if (!s.bedTakes(stack)) Cue.no(sp, at, Why.WRONG_TOOL, s.kind().copyWithCount(1));   // the rack holds another metal
             else Cue.no(sp, at, Why.FULL);
         }

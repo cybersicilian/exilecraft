@@ -48,6 +48,15 @@ final class RoomCardLines {
         }
         for (RoomCard.Fact f : card.facts()) rows.add(fact(f));
         if (untyped(card)) becoming(card, rows);
+        else for (var option : card.more().near()) {
+            if (option.type().equals(card.room()) || option.done() == 0) continue;
+            var missing = option.needs().stream().filter(n -> !n.done()).toList();
+            if (missing.isEmpty() || missing.size() > 2) continue;
+            rows.add(text(Component.translatable("exile_core.room_card.becoming", name(option.type()),
+                    option.done(), option.needs().size()), Dusk.HEADING, ROW));
+            missing.forEach(n -> rows.add(need(n)));
+            break;
+        }
         return rows;
     }
 

@@ -56,6 +56,11 @@ public final class MachineUpgrades {
      * stands unlit and counts for nothing.
      */
     public static Result read(ServerLevel level, Collection<BlockPos> footprint, int slots, int fallbackAct) {
+        return read(level, footprint, slots, fallbackAct, kind -> true);
+    }
+
+    public static Result read(ServerLevel level, Collection<BlockPos> footprint, int slots, int fallbackAct,
+                              java.util.function.Predicate<String> accepts) {
         if (footprint.isEmpty()) return Result.NONE;
         Set<Pos> cells = new HashSet<>(footprint.size() * 2);
         List<Integer> cores = new ArrayList<>();
@@ -74,7 +79,7 @@ public final class MachineUpgrades {
         return UpgradeSearch.search(cells, slots, quality, grade, pos -> {
             m.set(pos.x(), pos.y(), pos.z());
             if (!level.isLoaded(m)) return null;
-            return candidate(level, m, cells).orElse(null);
+            return candidate(level, m, cells).filter(u -> accepts.test(u.kind())).orElse(null);
         });
     }
 

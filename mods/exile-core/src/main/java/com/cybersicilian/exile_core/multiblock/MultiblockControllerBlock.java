@@ -53,6 +53,13 @@ public abstract class MultiblockControllerBlock extends BaseEntityBlock {
         return defaultBlockState().setValue(FACING, ctx.getHorizontalDirection().getOpposite());
     }
 
+    @Override protected boolean hasAnalogOutputSignal(BlockState state) { return true; }
+
+    @Override protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
+        return level.getBlockEntity(pos) instanceof MultiblockControllerBlockEntity host && host.isFormed()
+                ? Math.min(15, 1 + host.addons().values().stream().mapToInt(Integer::intValue).sum()) : 0;
+    }
+
     @Override
     protected RenderShape getRenderShape(BlockState state) { return RenderShape.MODEL; }
 

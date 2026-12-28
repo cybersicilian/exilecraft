@@ -78,6 +78,12 @@ public abstract class FormedBlock extends BaseEntityBlock {
         return super.updateShape(state, dir, neighbour, level, pos, from);
     }
 
+    @Override protected boolean hasAnalogOutputSignal(BlockState state) { return true; }
+
+    @Override protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
+        return FormedParts.master(level, pos).map(m -> Fittings.signal(m, pos)).orElse(0);
+    }
+
     @Override
     protected RenderShape getRenderShape(BlockState state) { return RenderShape.INVISIBLE; }
 

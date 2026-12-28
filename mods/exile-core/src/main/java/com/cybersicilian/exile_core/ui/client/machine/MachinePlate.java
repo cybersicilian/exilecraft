@@ -80,6 +80,22 @@ public final class MachinePlate {
         float rx = HALF_W - 0.06f, ry = HALF_H - 0.06f, r = 0.012f;
         for (int sx = -1; sx <= 1; sx += 2) for (int sy = -1; sy <= 1; sy += 2)
             rect(v, m, sx * rx - r, sy * ry - r, sx * rx + r, sy * ry + r, 0.002f, dim(look.rivet(), lit));
+        // Inlaid lower rail. Each dial gets its own continuous fill and fixed quarter divisions.
+        int count = plate.gauges().size();
+        for (int i = 0; i < count; i++) {
+            float pitch = (2 * HALF_W - 0.17f) / count;
+            float x = -HALF_W + 0.092f + pitch * i, width = pitch - 0.014f;
+            var gauge = plate.gauges().get(i);
+            float fill = Math.clamp(gauge.share(), 0f, 1f);
+            rect(v, m, x, -0.219f, x + width, -0.188f, 0.002f, dim(look.rim(), lit));
+            if (fill > 0) rect(v, m, x, -0.215f, x + width * fill, -0.192f, 0.003f, dim(look.ink(), lit));
+            for (int j = 1; j < 4; j++) {
+                float t = x + j * width * 0.25f;
+                rect(v, m, t - 0.003f, -0.219f, t + 0.003f, -0.201f, 0.004f, dim(look.face(), lit));
+            }
+            float needle = x + width * fill;
+            rect(v, m, needle - 0.006f, -0.229f, needle + 0.006f, -0.181f, 0.005f, dim(look.rivet(), lit));
+        }
         gauges(pose, buffers, mc, plate.gauges(), dim(look.ink(), lit), light);
         pose.popPose();
     }

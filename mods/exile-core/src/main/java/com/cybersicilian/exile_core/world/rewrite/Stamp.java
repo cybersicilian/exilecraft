@@ -47,7 +47,7 @@ import net.minecraft.world.level.block.state.properties.Property;
  * (a kitchen's run of furnaces and smokers becomes one counter): such a cell costs nothing, and the station it takes
  * is claimed, so no later rule rewrites it.
  */
-record Stamp(String name, List<Cell> cells, boolean support, int maxCost, BlockMatch absorbs) {
+record Stamp(String name, List<Cell> cells, boolean support, int maxCost, BlockMatch absorbs, int aisleHeight) {
     record Cell(int dx, int dy, int dz, String block) {}
 
     private static final int COST_VOID = 1, COST_MASONRY = 1, COST_SOLID = 4, DEFAULT_MAX_COST = 8;
@@ -66,7 +66,8 @@ record Stamp(String name, List<Cell> cells, boolean support, int maxCost, BlockM
         if (!origin) throw new IllegalArgumentException("stamp needs a cell at [0, 0, 0], where the station stood");
         return new Stamp(GsonHelper.getAsString(json, "name", "stamp"), List.copyOf(cells), GsonHelper.getAsBoolean(json, "support", true),
                 GsonHelper.getAsInt(json, "max_cost", DEFAULT_MAX_COST),
-                json.has("absorbs") ? BlockMatch.parse(json.get("absorbs")) : BlockMatch.NONE);
+                json.has("absorbs") ? BlockMatch.parse(json.get("absorbs")) : BlockMatch.NONE,
+                Math.clamp(GsonHelper.getAsInt(json, "aisle_height", 0), 0, 4));
     }
 
     /**
@@ -83,11 +84,17 @@ record Stamp(String name, List<Cell> cells, boolean support, int maxCost, BlockM
         BlockPos origin = piece.pos(i);
         if (!workPlace(piece, origin, piece.world(i))) return false;
         int first = turnsOf(piece.world(i));
-        int best = -1, bestCost = Integer.MAX_VALUE;
+        int best = -1, bestCost = Integer.MAX_VALUE, bestAccess = -1;
         for (int k = 0; k < 4; k++) {
             int turns = (first + k) % 4;
             int cost = cost(piece, origin, turns, guarded, states);
-            if (cost >= 0 && cost <= maxCost && cost < bestCost) { best = turns; bestCost = cost; }
+            if (cost < 0 || cost > maxCost) continue;
+            int access = access(piece, origin, turns);
+            if (access > bestAccess || access == bestAccess && cost < bestCost) {
+                best = turns;
+                bestCost = cost;
+                bestAccess = access;
+            }
         }
         if (best < 0) return false;
         Rotation rot = rotation(best);
@@ -122,6 +129,26 @@ record Stamp(String name, List<Cell> cells, boolean support, int maxCost, BlockM
             else if (n.is(station.getBlock())) same++;
         }
         return open && same < 2;
+    }
+
+    /** Prefer a visible, walkable working side. Never carve another cell to get it. */
+    private int access(PieceView piece, BlockPos origin, int turns) {
+        if (aisleHeight == 0) return 0;
+        int score = 0;
+        for (Cell c : cells) {
+            if (c.dy() != 0 || c.dz() != 0) continue;
+            BlockPos front = at(origin, new Cell(c.dx(), 0, 1, ""), turns);
+            BlockState floor = piece.worldAt(front.below());
+            if (floor != null && (floor.isAir() || !floor.getFluidState().isEmpty())) continue;
+            boolean free = true;
+            for (int i = 0; i < aisleHeight; i++) {
+                BlockPos here = front.above(i);
+                BlockState s = piece.worldAt(here);
+                if (s == null || !s.isAir() || isCell(here, origin, turns)) { free = false; break; }
+            }
+            if (free) score += c.dx() == 0 ? cells.size() : 1;
+        }
+        return score;
     }
 
     /** What a turn would disturb, or -1 when it may not be used. */

@@ -15,6 +15,7 @@
       ],
       "stamps": [
         {
+          "aisle_height": 2,
           "name": "carpenters_corner",
           "cells": [
             {
@@ -44,6 +45,7 @@
       "to": "exile_core:blast_furnace",
       "stamps": [
         {
+          "aisle_height": 2,
           "name": "bloomery",
           "cells": [
             {
@@ -192,6 +194,7 @@
       "to": "exile_core:blast_furnace",
       "stamps": [
         {
+          "aisle_height": 2,
           "name": "bloomery",
           "cells": [
             {
@@ -357,6 +360,7 @@
       ],
       "stamps": [
         {
+          "aisle_height": 2,
           "name": "kitchen",
           "cells": [
             {
@@ -414,6 +418,7 @@
           ]
         },
         {
+          "aisle_height": 2,
           "name": "kitchen",
           "cells": [
             {
@@ -471,6 +476,7 @@
           ]
         },
         {
+          "aisle_height": 2,
           "name": "kitchen_pair",
           "absorbs": [
             "#exile_core:retired_furnaces",
@@ -520,6 +526,7 @@
           ]
         },
         {
+          "aisle_height": 2,
           "name": "kitchen_pair",
           "absorbs": [
             "#exile_core:retired_furnaces",
@@ -594,6 +601,7 @@
       ],
       "stamps": [
         {
+          "aisle_height": 2,
           "name": "cooking_corner",
           "cells": [
             {
@@ -639,6 +647,7 @@
           ]
         },
         {
+          "aisle_height": 2,
           "name": "cooking_corner",
           "cells": [
             {
@@ -690,6 +699,7 @@
       "to": "exile_core:alchemy_bench",
       "stamps": [
         {
+          "aisle_height": 2,
           "name": "apothecary",
           "cells": [
             {
@@ -716,6 +726,7 @@
       "from": "minecraft:smoker",
       "stamps": [
         {
+          "aisle_height": 2,
           "name": "kitchen",
           "cells": [
             {
@@ -773,6 +784,7 @@
           ]
         },
         {
+          "aisle_height": 2,
           "name": "kitchen_pair",
           "absorbs": [
             "#exile_core:retired_furnaces",
@@ -867,6 +879,7 @@
       "from": "minecraft:enchanting_table",
       "stamps": [
         {
+          "aisle_height": 2,
           "name": "study",
           "max_cost": 8,
           "cells": [

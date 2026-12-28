@@ -4,6 +4,7 @@ import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.multiblock.form.FormLook;
 import com.cybersicilian.exile_core.multiblock.form.FormedBody;
 import com.cybersicilian.exile_core.multiblock.form.FormedMasterBlockEntity;
+import com.cybersicilian.exile_core.multiblock.form.StrokeTrack;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -72,7 +73,7 @@ public final class FormedBodyRenderer {
     /** How far forming has played, 0 to 1 (1 when it formed long ago, or before this was kept). */
     static float forming(FormedBody body, Level level, float partial) {
         if (body.formedAt() == Long.MIN_VALUE) return 1f;
-        return Mth.clamp((level.getGameTime() + partial - body.formedAt()) / FormedBody.FORM_TICKS, 0f, 1f);
+        return Mth.clamp((level.getGameTime() - body.formedAt() + partial) / FormedBody.FORM_TICKS, 0f, 1f);
     }
 
     /** The ease of a settle: fast in, slow at the end. */
@@ -96,10 +97,27 @@ public final class FormedBodyRenderer {
         BakedModel model = FormedMasterRenderer.model(s.model());
         if (model == null) return;
         float angle = 0f;
-        if (be.body().state() == MachinePanel.Kind.WORKING) {
+        if (be.data().getBoolean("hand_process")) {
+            // A real stroke starts immediately. Accelerate, coast, settle exactly at the rest pose, even on a long-lived world.
+            int period = Math.max(1, be.data().getInt("stroke_period"));
+            long left = be.data().getLong("stroke_ready") - level.getGameTime();
+            float t = Mth.clamp(1f - (left - partial) / period, 0f, 1f);
+            if (t > 0 && t < 1) {
+                float phase = t * t * (3 - 2 * t);
+                var track = be.body().stroke();
+                if (track != StrokeTrack.NONE)
+                    angle = track.sample(t) * (s.motion() == FormLook.Motion.SPIN ? 360f : s.swing());
+                else angle = switch (s.motion()) {
+                    case SPIN -> 360f * phase;
+                    case LIFT -> s.swing() * Mth.sin(phase * Mth.PI);
+                    case ROCK -> s.swing() * Mth.sin(phase * Mth.TWO_PI);
+                    case SLIDE -> s.swing() * (0.5f - 0.5f * Mth.cos(phase * Mth.TWO_PI));
+                };
+            }
+        } else if (be.body().moving(be, level.getGameTime())) {
             int cycle = s.cycle().isEmpty() ? 0 : be.data().getInt(s.cycle());
             long beat = s.beat().isEmpty() ? 0 : be.data().getLong(s.beat());
-            angle = s.angle(level.getGameTime() + partial, cycle, beat);
+            angle = s.angle((double) level.getGameTime() + partial, cycle, beat);
         }
         pose.pushPose();
         pose.translate(s.px() / 16f, s.py() / 16f, s.pz() / 16f);
@@ -175,6 +193,7 @@ public final class FormedBodyRenderer {
         trim(be, blocks, pose, buffers, light, trim, trimModel);
         for (BlockPos up : body.fitted()) bracket(be, blocks, pose, buffers, light, trim, bracketModel, up);
         if (body.why() != null && forming(body, level, partial) >= 1f) mark(be, pose, buffers, body.why());
+        if (forming(body, level, partial) >= 1f) FittingRenderer.draw(be, level, partial, pose, buffers);
         sounds(be, level, partial);
     }
 
@@ -254,7 +273,7 @@ public final class FormedBodyRenderer {
         if (body.state() == MachinePanel.Kind.HOT && body.loopDue(now, 10))
             level.addParticle(ParticleTypes.SMOKE, pos.getX() + at.x, pos.getY() + at.y + 0.5, pos.getZ() + at.z, 0, 0.04, 0);
         FormLook.Working w = body.look().working().orElse(null);
-        if (w == null || body.state() != MachinePanel.Kind.WORKING || !body.loopDue(now, w.every())) return;
+        if (w == null || !body.moving(be, now) || !body.loopDue(now, w.every())) return;
         ResourceLocation sound = ResourceLocation.tryParse(w.sound());
         // played by its sounds.json name, so a machine's loop needs only its entry and file, no registration
         SoundEvent event = sound == null || w.sound().isEmpty() ? null : SoundEvent.createVariableRangeEvent(sound);

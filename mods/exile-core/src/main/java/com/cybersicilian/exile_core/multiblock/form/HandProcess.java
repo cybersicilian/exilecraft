@@ -109,8 +109,8 @@ record HandProcess(Item input, int cost, Result result, int recovery) implements
         if (!MachineSettings.running(m)) refusal = Why.CHOOSE;
         else if (ready(m) < 1) refusal = Why.BUSY;
         else if (!stack.is(input) || stack.getCount() < cost) refusal = Why.EMPTY;
-        else if (!result.deliver(player)) refusal = Why.DONE;
-        else {
+        else refusal = Dispatch.deliver(m, result, player);
+        if (refusal == null) {
             stack.consume(cost, player);
             int ticks = MachinePanels.upgrades(m).stats().ticks(recovery);
             m.data().putInt(PERIOD, ticks);
@@ -118,6 +118,10 @@ record HandProcess(Item input, int cost, Result result, int recovery) implements
             MachineRecord.add(m, result instanceof Product p ? p.count() : 1);
             m.changed();
             if (player instanceof ServerPlayer sp) {
+                if (result instanceof Product && Fittings.fitted(m, "deliver").isEmpty())
+                    Cue.made(sp.serverLevel(), hit.getBlockPos(), result.display(), sp);
+                if (result instanceof Treatment)
+                    Cue.stirred(sp.serverLevel(), Fittings.fitted(m, "patient").map(Fittings.Site::at).orElse(hit.getBlockPos()));
                 Cue.glance(sp, hit.getLocation(), Cue.Gauge.PROGRESS, 1, result instanceof Product ? result.display() : payment());
                 ExileHints.fire(sp, WORKED, m.definition().toString());
             }

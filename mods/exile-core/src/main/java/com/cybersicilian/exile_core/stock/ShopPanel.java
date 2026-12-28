@@ -62,6 +62,8 @@ final class ShopPanel {
         if (!MachineSettings.running(m)) return MachineSettings.stopped(m);
         FormedStock s = MachineShop.stock(m);
         if (s.count() == 0) return MachinePanel.State.of(MachinePanel.Kind.STARVED, why("empty")).pointing(cell(m, MachineShop.RACK), MetalStock.ingotSample());
+        if (!MachineShop.laserGrade(m) && Machining.bar(s.kind(), false) == null && Machining.bar(s.kind(), true) != null)
+            return com.cybersicilian.exile_core.multiblock.form.Fittings.required(m, "laser", KEY + "why.laser");
         if (MachineShop.charge(m) < MachineShop.feFor(m))
             return MachinePanel.State.of(MachinePanel.Kind.STARVED, why("power")).pointing(cell(m, MachineShop.POWER), new ItemStack(Items.REDSTONE));
         List<ItemStack> made = product(m, s);

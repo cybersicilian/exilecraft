@@ -220,9 +220,16 @@ public final class MachinePanels {
                     Cue.want(player, jobs.get(i).at(), jobs.get(i).product().isEmpty() ? new ItemStack[0] : new ItemStack[] {jobs.get(i).product()});
             }
             case GHOST -> {
+                if (host instanceof FormedHost formed)
+                    com.cybersicilian.exile_core.multiblock.form.Fittings.preview(formed.machine(), player);
                 List<UpgradeSearch.Pos> open = upgrades(host).open();
-                for (UpgradeSearch.Pos p : open.subList(0, Math.min(MAX_GHOSTS, open.size())))
-                    Cue.want(player, new BlockPos(p.x(), p.y(), p.z()), new ItemStack[0]);
+                int shown = 0;
+                for (UpgradeSearch.Pos p : open) {
+                    var pos = new BlockPos(p.x(), p.y(), p.z());
+                    if (!host.level().isLoaded(pos) || !host.level().getBlockState(pos).canBeReplaced()) continue;
+                    Cue.want(player, pos, new ItemStack[0]);
+                    if (++shown >= MAX_GHOSTS) break;
+                }
             }
             case CREW_ON, CREW_OFF -> host.workCell().ifPresent(cell -> hand(msg.arg()).ifPresent(who -> {
                 if (msg.action().equals(CREW_ON)) CrewAccess.get().assign(player, cell, who);
@@ -292,6 +299,10 @@ public final class MachinePanels {
     public static UpgradeSearch.Result upgrades(MachineHost host) {
         MultiblockDefinition.UpgradeSpec spec = host.upgradeSpec();
         if (spec.slots() == 0 || !(host.level() instanceof ServerLevel level)) return UpgradeSearch.Result.NONE;
+        if (host instanceof FormedHost formed) {
+            var profile = com.cybersicilian.exile_core.multiblock.form.Fittings.of(formed.machine());
+            return MachineUpgrades.read(level, host.footprint(), spec.slots(), spec.act(), profile::accepts);
+        }
         return MachineUpgrades.read(level, host.footprint(), spec.slots(), spec.act());
     }
 

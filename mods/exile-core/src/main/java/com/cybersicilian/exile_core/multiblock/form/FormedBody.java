@@ -32,6 +32,27 @@ public final class FormedBody {
     /** How long forming (and unforming) plays, in ticks: about a second and a half. */
     public static final int FORM_TICKS = 30;
 
+    /** Local offset in world axes. Sync mount geometry once, read the actual fitted block client-side. */
+    public record Badge(BlockPos at, String role, String block, net.minecraft.core.Direction face) {}
+    private List<Badge> badges = List.of();
+    private Fittings.Profile profile;
+    private StrokeTrack stroke = StrokeTrack.NONE;
+    public StrokeTrack stroke() { return stroke; }
+    public List<Badge> badges() { return badges; }
+
+    private boolean geometry(FormedMasterBlockEntity master) {
+        var current = Fittings.of(master);
+        if (current == profile || master.knownLayout().isEmpty()) return false;
+        profile = current;
+        var next = new ArrayList<Badge>();
+        for (var mount : current.mounts()) Fittings.site(master, mount).ifPresent(s ->
+                next.add(new Badge(s.at().subtract(master.controllerPos()), mount.role(), mount.block().toString(), s.face())));
+        if (badges.equals(next) && stroke.equals(current.stroke())) return false;
+        stroke = current.stroke();
+        badges = List.copyOf(next);
+        return true;
+    }
+
     private FormLook look = FormLook.NONE;
     private MachinePanel.Kind state = MachinePanel.Kind.IDLE;
     @Nullable private Why why;
@@ -65,6 +86,12 @@ public final class FormedBody {
     @Nullable
     public UpgradeSearch.Result upgrades() { return upgrades; }
 
+    public boolean moving(FormedMasterBlockEntity master, long now) {
+        var data = master.data();
+        if (data.getBoolean(HandProcess.MARKER)) return data.getLong("stroke_ready") > now;
+        return state == MachinePanel.Kind.WORKING || state == MachinePanel.Kind.IDLE && data.getLong("work_motion_until") > now;
+    }
+
     public int grade() { return grade; }
 
     public boolean settled() { return settled; }
@@ -73,7 +100,7 @@ public final class FormedBody {
 
     /** True once per {@code every} ticks, for the client's working loop and hot smoke. */
     public boolean loopDue(long now, int every) {
-        if (now - lastLoop < every) return false;
+        if (lastLoop != Long.MIN_VALUE && now - lastLoop < every) return false;
         lastLoop = now;
         return true;
     }
@@ -110,6 +137,7 @@ public final class FormedBody {
      */
     boolean read(FormedMasterBlockEntity master, boolean upgrades) {
         boolean changed = MachinePanels.source(master).map(s -> s.state(master)).map(s -> set(s.kind(), mark(s))).orElse(false);
+        changed |= geometry(master);
         if (!upgrades) return changed;
         BlockPos c = master.controllerPos();
         List<BlockPos> now = new ArrayList<>();
@@ -159,6 +187,19 @@ public final class FormedBody {
     CompoundTag save() {
         CompoundTag t = new CompoundTag();
         if (!look.isEmpty()) t.put("look", look.save());
+        if (stroke != StrokeTrack.NONE) t.putIntArray("stroke", stroke.keys());
+        if (!badges.isEmpty()) {
+            var mounts = new net.minecraft.nbt.ListTag();
+            for (var badge : badges) {
+                CompoundTag b = new CompoundTag();
+                b.putLong("pos", badge.at().asLong());
+                b.putString("role", badge.role());
+                b.putString("block", badge.block());
+                b.putString("face", badge.face().getSerializedName());
+                mounts.add(b);
+            }
+            t.put("mounts", mounts);
+        }
         t.putString("state", state.name());
         if (why != null) t.putString("why", why.name());
         t.putLong("formed_at", formedAt);
@@ -170,6 +211,15 @@ public final class FormedBody {
     }
 
     void load(CompoundTag t) {
+        var mounts = new ArrayList<Badge>();
+        for (var element : t.getList("mounts", net.minecraft.nbt.Tag.TAG_COMPOUND)) {
+            var b = (CompoundTag) element;
+            var face = net.minecraft.core.Direction.byName(b.getString("face"));
+            if (face != null) mounts.add(new Badge(BlockPos.of(b.getLong("pos")), b.getString("role"), b.getString("block"), face));
+        }
+        badges = List.copyOf(mounts);
+        stroke = StrokeTrack.of(t.getIntArray("stroke"));
+        profile = null;
         look = t.contains("look") ? FormLook.load(t.getCompound("look")) : FormLook.NONE;
         state = parse(MachinePanel.Kind.class, t.getString("state"), MachinePanel.Kind.IDLE);
         why = parse(Why.class, t.getString("why"), null);

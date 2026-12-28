@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-28 · [Multiblock fittings](docs/multiblock-fittings.md)** · 54 profiles for 89 layouts. Two watched frames, hammer inspection, 13 station stamps and 20 hand mechanisms. Offline javac on 33 sources including machine services, motion, model, hearth and progression checks passed. No game, pack build or .8 acceptance. See [#3759](https://github.com/cybersicilian/exilecraft/issues/3759).
+
 **2026-12-28 · [Machine services](docs/machine-services.md) · [#3759](https://github.com/cybersicilian/exilecraft/issues/3759)** · 56 native families, 36 Oritech IDs. Observer faces port, existing core behind. Six caps, lever, chute. Catalog and standalone Java checks passed. Run ServiceGameTest in service_fittings on the combined build.
 
 **2026-12-28 · [Resonium crystallization](https://github.com/cybersicilian/exilecraft/issues/3761)** · Act 7 Industrial Chiller, Engineering 46. Power and pipe in 250 mB of Liquid Resonance per dust. Offline checks passed. Full pack smoke pending.
@@ -116,25 +118,11 @@ Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{early
 
 **2026-12-28 · [World Almanac](https://mc.iancaltabiano.com/world) · [#3737](https://github.com/cybersicilian/exilecraft/issues/3737)** · .8 [timeline events](server/README.md#world-almanac-layers) through d7a67e5cf verified offline. #3750 owns rollout. Check after a change.
 
-[Landfall](http://exo/office/o-1bb1597d7059) · Act 1 reached in simulation only.
-
-[22 December checks](docs/handoff/recent-work-2026-12-22.md) · Magnesium [#3536](https://github.com/cybersicilian/exilecraft/issues/3536), Lighthouse [#3503](https://github.com/cybersicilian/exilecraft/issues/3503), Afflicted garments [#3478](https://github.com/cybersicilian/exilecraft/issues/3478), Narwhal [#3648](https://github.com/cybersicilian/exilecraft/issues/3648)
-
-**Long Noon [#3300](https://github.com/cybersicilian/exilecraft/issues/3300):** See [current state detail](docs/handoff/current-state-archive.md).
-
-**December 20 client and economy check:** See [current state detail](docs/handoff/current-state-archive.md).
-
-**Fathom pressure [#3689](https://github.com/cybersicilian/exilecraft/issues/3689):** Seam-matched pressure, an 800-block submarine rating and damage-state adapter are in source. Java and gameplay remain unverified. Test damage, repair, riders, crossing, air, recovery and old saves; see `docs/fathom.md` and h-614fe4. Keep the issue open.
-
-Further open work and recent verification: [20 December current-state overflow](docs/handoff/current-state-2026-12-20-overflow.md).
-
-Further work and its latest recorded status are in the [2026-12-20 status archive](docs/handoff/current-state-2026-12-20.md) and the linked issues.
-
-Additional [earlier Nightly features and test results, mobs and Dynamic Trees](docs/handoff/current-state-2026-12-27-overflow.md).
-
-[27 December releases, rendering, appearance, map, ventilation, tutorials and checkout checks](docs/handoff/current-state-2026-12-27-late.md).
+[Earlier checks, Landfall, Fathom pressure and December 20–27 archives](docs/handoff/earlier-checks-and-decisions-2026-12-28.md#earlier-checks).
 
 ## Triage
+
+- Blocked, M, [#3759](https://github.com/cybersicilian/exilecraft/issues/3759) — When the shared hold lifts, run service_fittings and check ports and motion in one combined client.
 
 - Human, S, [#3757](https://github.com/cybersicilian/exilecraft/issues/3757) — Confirm Exo approval and a successful first daily retention receipt, including a safe no-op.
 
@@ -222,6 +210,10 @@ Some batches of a mod's GameTests only: `EXILE_GAMETEST_BATCHES=<prefix>,<prefix
 the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Exilecraft-BC27-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Private Linux hosting is documented in [server/README.md](server/README.md). No host has been provisioned.
 
 ## Open work
+
+- [#3756](https://github.com/cybersicilian/exilecraft/issues/3756) — Prove laser and pump behavior with stock loaded through removal and reload.
+- [#3759](https://github.com/cybersicilian/exilecraft/issues/3759) — Live inspection, chutes, treatment, graphics and structure placement.
+- [#3760](https://github.com/cybersicilian/exilecraft/issues/3760) — Individual fittings, specialized external structures and further sculpting from the family review.
 
 - [#3757](https://github.com/cybersicilian/exilecraft/issues/3757) — [Source archive retention](tools/release_archives/README.md) runs at 03:40 America/Denver after approval. Confirm the first scheduled pass preserves all local releases.
 
@@ -339,26 +331,10 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 ## Decisions
 
-2026-12-27 · #3726 · Check the final JARs against each chat because .6 froze before later commits landed.
+- 2026-12-28 · Use explicit physical fittings for specialist feeds. The general grade search cannot reach those jobs. Keep Oritech in charge of its own assembly, socket positions and yield.
 
-- 2026-12-27 · #3722 · Ian grouped all current Exo changes with the lower system requirements in .6. A 4 GiB heap trial alone cannot establish 8 GB PC support.
+- [December 27 and earlier decisions](docs/handoff/earlier-checks-and-decisions-2026-12-28.md#earlier-decisions).
 
-- 2026-12-27 · #3706 · Keep public build tags separate from local pipeline tags. Preserve exact .4 and .5 release trees outside main so newer gameplay edits never change a shipped build.
-
-- 2026-12-27 · [#3716](https://github.com/cybersicilian/exilecraft/issues/3716) · Count a formed family once by namespace and group, regardless of size. The minimum is 2 + ceil(act / 2). Credit hand-fed jobs on success and keep their goals optional to preserve existing routes.
-
-- [#3713](https://github.com/cybersicilian/exilecraft/issues/3713) · Use the existing Brass Compass and gold arrow. The atlas filters find suitable host rock in the right ring. Leave individual veins to prospecting and underground biomes to cave maps.
-
-- [December 23–26 decisions](docs/handoff/decisions-archive.md#december-23-26)
-
-- [December 18–20 decisions](docs/handoff/decisions-2026-12-18-20.md) include the earlier mob-cap, settlement, equipment and client choices.
-
-- 13 December decisions (moved 2026-12-15, #958 hand-off): [docs/handoff/decisions-archive.md](docs/handoff/decisions-archive.md#13-december-moved-2026-12-15).
-- 11–12 December decisions (moved 2026-12-15): [docs/handoff/decisions-archive.md](docs/handoff/decisions-archive.md#moved-2026-12-15).
-- [December 10–11 decisions](docs/handoff/notes-2026-12-11.md#decisions) include settlement systems, biomes, gems, endgame mods, ore and fittings.
-- Older long entries: [docs/handoff/decisions-moved-2026-12-10.md](docs/handoff/decisions-moved-2026-12-10.md).
-
-- Older decisions: [docs/handoff/decisions-archive.md](docs/handoff/decisions-archive.md).
 ## Deltas
 
 [28 December through 10:29 MST](docs/handoff/deltas-2026-12-28-am.md)
@@ -368,6 +344,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-28 11:06 MST** · codex-mcp-client · `h-dc770d` — Shared machine services on 3e9be24076 (#3759, #3760). **Next:** Run service_fittings in the coordinated build.
 - **2026-12-28 11:03 MST** · codex-mcp-client · `main` `c64b6a7`→`f599b84` (6 commits) · `h-51a4b8` — Act 7 Industrial Chiller crystallizes 250 mB Liquid Resonance into one Resonium Dust (#3761). Three offline recipe tests, ledger, matrix and map passed. **Next:** Next pack smoke check: pipe one bucket into an empty powered chiller and extract four dust, then confirm it stops. No Gradle or game run. **Decided:** Reuse the Engineering 46 machine. A crater supplies four dust per day. Keep Starglass milling. **Issues:** opened #3761.
 - **2026-12-28 11:00 MST** · codex-mcp-client · `h-4a766d` — 276 sprite variants on main bf2a083f5 (#3750). **Next:** Combined Core, Compat, Frontier, Tide and Wilderness client.
+- **2026-12-28 10:58 MST** · codex-mcp-client · `h-da7f86` — 54 multiblock fitting profiles and 20 hand animations (#3756, #3759). **Next:** Coordinated game tests after hold (#3759). **Issues:** opened #3756, #3759, #3760.
 - **2026-12-28 10:56 MST** · codex-mcp-client · `h-e68131` — Read mod guides inside the Ledger with ordered chapters, an A–Z glossary and journal links (#3750). **Next:** #3750 paired .8 check J → Diary → Guides, locked chapters and read progress, recipe and Bestiary links, bookmark, long pages and reload.
 - **2026-12-28 10:44 MST** · codex-mcp-client · `h-e076e4` — Compact lookup experiments and offline checks (#3709). **Next:** Once #3750 clears stability hold, h-d65612 owns the single game and recorder.
 - **2026-12-28 10:39 MST** · codex-mcp-client · `h-8d3695` — Distinct beams and moving signs for the six star rites (#3712). **Next:** #3750 check preview, cancellation, indoor signs, both beams, damaged layer and reload in the paired client.

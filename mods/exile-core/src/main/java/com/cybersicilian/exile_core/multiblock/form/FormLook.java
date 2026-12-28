@@ -82,8 +82,8 @@ public record FormLook(Optional<Signature> signature, Optional<Working> working,
             return switch (motion) {
                 case LIFT -> swing * (float) Mth.clamp((time - beat) / c, 0, 1);
                 case SPIN -> (float) ((time * 360 / c) % 360);
-                case ROCK -> swing * Mth.sin((float) (time * Mth.TWO_PI / c));
-                case SLIDE -> swing * (0.5f - 0.5f * Mth.cos((float) (time * Mth.TWO_PI / c)));
+                case ROCK -> swing * Mth.sin((float) ((time % c) * Mth.TWO_PI / c));
+                case SLIDE -> swing * (0.5f - 0.5f * Mth.cos((float) ((time % c) * Mth.TWO_PI / c)));
             };
         }
     }

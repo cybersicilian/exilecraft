@@ -133,6 +133,7 @@ public abstract class MultiblockControllerBlockEntity extends BlockEntity implem
                 setBlockState(sl, false, facingOfState());
                 setChanged();
                 onUnformed();
+                sl.updateNeighbourForOutputSignal(worldPosition, getBlockState().getBlock());
             }
             synced = true;
             return;
@@ -149,7 +150,10 @@ public abstract class MultiblockControllerBlockEntity extends BlockEntity implem
         rotation = now.rotation();
         addons = new LinkedHashMap<>(now.addons());
         setBlockState(sl, true, Direction.valueOf(now.facing().name()));
-        if (changed) setChanged();
+        if (changed) {
+            setChanged();
+            sl.updateNeighbourForOutputSignal(worldPosition, getBlockState().getBlock());
+        }
         if (!was || !synced) onFormed(now);
         else if (changed) onUpdated(now);
         synced = true;

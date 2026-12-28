@@ -36,6 +36,7 @@ final class RoomOutline {
     private static Edges edges = new Edges(RoomCard.NONE, List.of());
     /** The room last outlined and when: a card that changes in the same room (its warmth, a machine) doesn't flash it again. */
     private static long lastKey, enteredAt;
+    private static String lastType = "";
 
     private RoomOutline() {}
 
@@ -44,7 +45,8 @@ final class RoomOutline {
     private static void draw(RenderLevelStageEvent e) {
         if (e.getStage() != RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS) return;
         RoomCard card = RoomCard.current();
-        if (card.key() != lastKey) {
+        if (card.key() != lastKey || !card.room().equals(lastType)) {
+            lastType = card.room();
             lastKey = card.key();
             enteredAt = System.currentTimeMillis();
         }
@@ -60,8 +62,21 @@ final class RoomOutline {
         PoseStack.Pose p = pose.last();
         MultiBufferSource.BufferSource buffers = Minecraft.getInstance().renderBuffers().bufferSource();
         VertexConsumer lines = buffers.getBuffer(RenderType.lines());
+        // A short sweep fans out from the entry point. Keep the entire contour visible throughout.
+        var player = Minecraft.getInstance().player;
+        Vec3 feet = player == null ? eye : player.position();
+        double radius = age * 0.013;
         for (double[] s : edges.segments()) {
             float dx = (float) (s[3] - s[0]), dz = (float) (s[5] - s[2]);
+            double distance = Math.sqrt(feet.distanceToSqr(s[0], s[1], s[2]));
+            float crest = (float) Math.max(0, 1 - Math.abs(radius - distance) / 1.25);
+            if (crest > 0) {
+                float rise = 0.22f * crest;
+                for (int i = 0; i <= 3; i += 3) {
+                    lines.addVertex(p, (float) s[i], (float) s[i+1], (float) s[i+2]).setColor(R,G,B,a).setNormal(p,0,1,0);
+                    lines.addVertex(p, (float) s[i], (float) s[i+1]+rise, (float) s[i+2]).setColor(1f,1f,0.9f,a*crest).setNormal(p,0,1,0);
+                }
+            }
             lines.addVertex(p, (float) s[0], (float) s[1], (float) s[2]).setColor(R, G, B, a).setNormal(p, dx, 0, dz);
             lines.addVertex(p, (float) s[3], (float) s[4], (float) s[5]).setColor(R, G, B, a).setNormal(p, dx, 0, dz);
         }

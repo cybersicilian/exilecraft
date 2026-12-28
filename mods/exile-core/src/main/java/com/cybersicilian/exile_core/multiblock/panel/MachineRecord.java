@@ -25,6 +25,7 @@ public final class MachineRecord {
         counts[MINUTES - 1] += made;
         data.putIntArray(TAG, counts);
         data.putLong(MINUTE, minute);
+        if (made > 0) com.cybersicilian.exile_core.multiblock.form.Fittings.produced(machine);
     }
 
     /** The counts, oldest first, the last the current minute. */

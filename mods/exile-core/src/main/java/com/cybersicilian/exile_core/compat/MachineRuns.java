@@ -145,6 +145,7 @@ public final class MachineRuns {
     /** The machine {@code be} finished the recipe {@code holder} names: its owner's first run of it pays. */
     public static void ranHolder(BlockEntity be, @Nullable RecipeHolder<?> holder) {
         if (holder == null || !(be.getLevel() instanceof ServerLevel level)) return;
+        com.cybersicilian.exile_core.multiblock.form.Fittings.completed(level, be);
         BlockEntity owned = owned(level, be);
         if (owned != null) MachineBuilding.firstRun(level, owned.getBlockPos(), holder.id());
     }
@@ -169,6 +170,7 @@ public final class MachineRuns {
     /** The machine {@code be} finished {@code recipe}: its owner's first run of it pays. */
     public static void ran(BlockEntity be, @Nullable Recipe<?> recipe) {
         if (recipe == null || !(be.getLevel() instanceof ServerLevel level)) return;
+        com.cybersicilian.exile_core.multiblock.form.Fittings.completed(level, be);
         BlockEntity owned = owned(level, be);
         if (owned == null) return;
         ResourceLocation id = id(level, recipe);

@@ -1,6 +1,9 @@
 package com.cybersicilian.exile_core.chemistry.gaswash;
 
-import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeSearch;
+import com.cybersicilian.exile_core.multiblock.form.Fittings;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanelSource;
+import net.minecraft.network.chat.Component;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Tell;
@@ -50,9 +53,8 @@ import net.neoforged.neoforge.fluids.FluidUtil;
  * The formed gas-wash plant (#2340, one plant by #2490 M10; processing-ladders.md § Ore): Act 6. A gas manifold, a
  * reaction drum and an output chute, with a power port. Raw ore (or ore) loads in the drum; each wash takes
  * {@code gas_mb} of gas from the manifold and {@code fe} from the port and lays its smelted metal on the chute:
- * {@code oxygen_yield} (3) with oxygen, {@code acid_yield} (4) with hydrochloric acid at the plant's Act 7 grade (an
- * upgrade of {@code acid_grade_act} or later counting on it, which a machine core of that act allows). The manifold takes
- * acid only at that grade. Every tier starts from raw ore: what the drum takes is {@code #c:raw_materials} and
+ * {@code oxygen_yield} (3) with oxygen, {@code acid_yield} (4) with hydrochloric acid with a pump on the manifold. The manifold takes
+ * acid only with the pump fitted. Pipes can recover leftover gas even when the pump is gone. Every tier starts from raw ore: what the drum takes is {@code #c:raw_materials} and
  * {@code #c:ores} that smelt to something.
  *
  * <ul>
@@ -63,7 +65,7 @@ import net.neoforged.neoforge.fluids.FluidUtil;
  * </ul>
  * Unformed, the drum's ore and the chute's metal drop; the gas and the charge are lost with the frame.
  */
-public final class GasWashPlant implements FormedBehaviour {
+public final class GasWashPlant implements FormedBehaviour, MachinePanelSource {
     public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "gas_wash_plant");
     public static final String MANIFOLD = "manifold", DRUM = "drum", CHUTE = "chute", POWER = "power";
     public static final TagKey<Fluid> OXYGEN = TagKey.create(Registries.FLUID, ResourceLocation.fromNamespaceAndPath("c", "oxygen"));
@@ -108,11 +110,9 @@ public final class GasWashPlant implements FormedBehaviour {
 
     public static int acidYield() { return Math.max(1, GsonHelper.getAsInt(spec(), "acid_yield", 4)); }
 
-    /** Whether the plant stands at its acid grade: an upgrade of {@code acid_grade_act} or later counts on it. */
+    /** Only the mounted specialist fitting changes accepted stock. */
     public static boolean acidGrade(FormedMachine m) {
-        int act = GsonHelper.getAsInt(spec(), "acid_grade_act", 7);
-        for (UpgradeSearch.Found f : MachinePanels.upgrades(m).found()) if (f.upgrade().act() >= act) return true;
-        return false;
+        return Fittings.fitted(m, "acid").isPresent();
     }
 
     /** The metal one {@code ore} smelts to (one of it), or empty when the drum doesn't take it. */
@@ -125,7 +125,7 @@ public final class GasWashPlant implements FormedBehaviour {
 
     public static FormedFluidFaces.Tank manifold(FormedMachine m) {
         return new FormedFluidFaces.Tank(m, GAS, TANK_MB,
-                f -> f.defaultFluidState().is(OXYGEN) || (f.defaultFluidState().is(ACID) && acidGrade(m)), FormedFluidFaces.Way.IN);
+                f -> f.defaultFluidState().is(OXYGEN) || (f.defaultFluidState().is(ACID) && acidGrade(m)), FormedFluidFaces.Way.BOTH);
     }
 
     static FormedEnergyFaces.Charge charge(FormedMachine m) {
@@ -156,6 +156,44 @@ public final class GasWashPlant implements FormedBehaviour {
         return g.getFluid().defaultFluidState().is(OXYGEN) ? oxygenYield() : 0;
     }
 
+    private static final String PANEL = "exile_core.gas_wash.panel.";
+
+    @Override public List<MachineSettings.Def> settings() { return List.of(MachineSettings.RUN, MachineSettings.REDSTONE); }
+
+    @Override public List<MachinePanel.Gauge> gauges(FormedMachine m) {
+        var g = gas(m);
+        var power = charge(m);
+        int per = yieldNow(m, acidGrade(m));
+        Item icon = g.isEmpty() || g.getFluid().getBucket() == Items.AIR ? Items.BUCKET : g.getFluid().getBucket();
+        return List.of(new MachinePanel.Gauge(Cue.Gauge.FILL, icon, g.getAmount() / (float) TANK_MB,
+                        Integer.toString(g.getAmount()), "exile_core.machine.unit.mb", PANEL + "gas"),
+                new MachinePanel.Gauge(Cue.Gauge.FUEL, Items.REDSTONE, (float) charged(m),
+                        Integer.toString(power.getEnergyStored()), "exile_core.machine_shop.panel.unit.fe", "exile_core.machine_shop.panel.gauge.charge"),
+                new MachinePanel.Gauge(Cue.Gauge.PROGRESS, Items.IRON_INGOT, per / (float) Math.max(oxygenYield(), acidYield()),
+                        "×" + per, "", PANEL + "yield"));
+    }
+
+    private static MachinePanel.State needs(FormedMachine m, String part, String reason, ItemStack stack) {
+        var at = m.layout().cellsOf(part).stream().findFirst().map(m::worldPos).orElse(m.controllerPos());
+        return MachinePanel.State.of(stack.isEmpty() ? MachinePanel.Kind.BLOCKED : MachinePanel.Kind.STARVED,
+                Component.translatable(PANEL + reason)).pointing(at, stack);
+    }
+
+    @Override public MachinePanel.State state(FormedMachine m) {
+        if (!MachineSettings.running(m)) return MachineSettings.stopped(m);
+        var g = gas(m);
+        int per = yieldNow(m, acidGrade(m));
+        if (!g.isEmpty() && per == 0) return Fittings.required(m, "acid", PANEL + "pump");
+        if (g.getAmount() < gasPerOre()) return needs(m, MANIFOLD, "fill", new ItemStack(Items.BUCKET));
+        var s = stock(m);
+        var metal = metal(m.level(), s.kind());
+        if (metal.isEmpty()) return needs(m, DRUM, "feed", new ItemStack(Items.RAW_IRON));
+        if (!s.fits(List.of(metal.copyWithCount(per)))) return needs(m, CHUTE, "full", ItemStack.EMPTY);
+        if (charge(m).getEnergyStored() < fePerOre()) return needs(m, POWER, "power", new ItemStack(Items.REDSTONE));
+        return MachinePanel.State.of(MachinePanel.Kind.WORKING,
+                Component.translatable(PANEL + "washing", g.getHoverName(), per, metal.getHoverName()));
+    }
+
     @Override
     public Tell tell(FormedMachine m, String part) {
         if (MANIFOLD.equals(part)) return Tell.Reading.of(Tell.Dial.of(Cue.Gauge.FILL, gas(m).getAmount() / (double) TANK_MB, new ItemStack(Items.BUCKET)));
@@ -174,7 +212,12 @@ public final class GasWashPlant implements FormedBehaviour {
             if (stack.isEmpty()) {
                 if (sp != null) Cue.glance(sp, at, Cue.Gauge.FILL, gas(m).getAmount() / (double) TANK_MB, new ItemStack(Items.BUCKET));
             } else if (!FluidUtil.interactWithFluidHandler(player, hand, manifold(m)) && sp != null) {
-                Cue.no(sp, at, gas(m).getAmount() >= TANK_MB ? Why.FULL : Why.WRONG_TOOL);
+                var fluid = FluidUtil.getFluidContained(stack).orElse(FluidStack.EMPTY);
+                if (!fluid.isEmpty() && fluid.getFluid().defaultFluidState().is(ACID) && !acidGrade(m)) {
+                    var need = Fittings.required(m, "acid", PANEL + "pump");
+                    if (need.at() != null) Cue.want(sp, need.at(), need.wanted());
+                    else Cue.no(sp, at, Why.WRONG_TOOL);
+                } else Cue.no(sp, at, gas(m).getAmount() >= TANK_MB ? Why.FULL : Why.WRONG_TOOL);
             }
             return ItemInteractionResult.CONSUME;
         }
