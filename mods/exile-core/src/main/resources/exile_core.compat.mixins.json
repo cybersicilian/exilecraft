@@ -155,6 +155,9 @@
   ],
   "client": [
     "draconicevolution.client.CrystalPonderMixin",
+    "ambientsounds.AirPocketScannerMixin",
+    "celestech.SkySpriteKeysMixin",
+    "entityculling.CullingRulesMixin",
     "weathering.LeafPileTexturesMixin",
     "astikor.client.SupplyCartPileMixin",
     "astikor.client.HandCartPileMixin",

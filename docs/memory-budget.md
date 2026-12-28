@@ -89,6 +89,35 @@ Each reduced frame matches Minecraft mip 2 pixel for pixel, with coverage checke
 Expect softer particles and Ichor in Compact. `-Dexilecraft.fullEffects=true` disables these
 two reductions. Standard keeps the original particle loader and full-resolution strips.
 
+### Shared frame loops
+
+Both profiles apply three client changes from the two .7 Compact visit traces. The first visit
+included the death overlay. The second opened to that overlay. The traces identify allocation
+sites to investigate. Sample weights do not establish how much live memory the changes save.
+
+| Mod and site | Change | Allocated MiB per million calls | Median ms per million calls |
+|---|---|---:|---:|
+| CelesTech 0.601.2 sky sprites | Reuse one immutable key per texture, excluding seeded textures | 22.89 → <0.01 | 10.19 → 6.28 |
+| EntityCulling 1.12.2 dynamic block entity checks | Publish rule order when a rule is registered, evaluate fresh on each query | 30.52 → <0.01 | 29.53 → 5.13 |
+
+AmbientSounds 6.3.11 reads the same six directions for the length and index in its pocket
+scanner. It now reuses a private array. The offline check verifies that both original calls
+only read the array and both redirects apply. No audio behavior or scan limits change.
+
+Run `tools/perf/check-frame-loops.sh "$GAME"` under `~/.local/bin/agent-check --` with Java 21,
+Python 3 and the same cached artifacts as the other checks. This uses Sponge Mixin and
+MixinExtras on the installed mod classes in an isolated JVM. It bypasses live mod discovery,
+substitutes a key sink for drawing and uses simple stand-ins for entity classes. It checks all
+32 texture keys, the separate seeded path, duplicate and late registrations, type filtering,
+rule order and short circuiting. The table reports one run with one warm-up and three measured
+rounds, including method handle overhead. Timings vary. These are loop costs, not FPS or RSS.
+
+Use `-Dexilecraft.originalFrameLoops=true` to disable all three before startup. In the next
+combined build compare frame times, GC and allocation stacks on matched alive-player routes,
+including night sky, underground sound transitions and a busy block entity area. Verify moving
+entities, dynamic visibility exceptions, procedural textures and resource reload in both profiles
+under [#3709](https://github.com/cybersicilian/exilecraft/issues/3709).
+
 ### Lossless texture sharing investigation
 
 The offline loader check requires the original loader object in Standard. It groups images by dimensions
