@@ -33,6 +33,21 @@ final class CheckClientFeatures {
         var json=reduced.manifest(new HeapLimit(MemoryMode.COMPACT,0),true);
         assert json.get("profile").getAsString().equals("COMPACT");
         assert !json.getAsJsonObject("options").getAsJsonObject("iris").get("enabled").getAsBoolean();
+        for(var profile:List.of(MemoryMode.COMPACT,MemoryMode.STANDARD)) {
+            assert ATLAS_ROWS.rule==Rule.EXPERIMENTAL;
+            for(var feature:Optimization.values()) {
+                if(feature.rule!=Rule.EXPERIMENTAL) continue;
+                assert !Options.AUTO.enabled(feature,profile,hardware);
+                assert !Options.AUTO.resolve(profile,hardware).flags().containsKey(feature);
+                var requested=Options.AUTO.with(feature,Choice.ON);
+                assert requested.resolve(profile,hardware).flags().get(feature);
+                assert !requested.resolve(profile,hardware,false).flags().containsKey(feature);
+            }
+            var furniture=Options.AUTO.with(DECO,Choice.OFF).with(DECO_QUADS,Choice.ON);
+            assert !furniture.enabled(DECO_FACES,profile,hardware);
+            assert !furniture.enabled(DECO_QUADS,profile,hardware);
+            assert furniture.with(DECO,Choice.AUTO).enabled(DECO_QUADS,profile,hardware);
+        }
         var prism=Files.createDirectory(root.resolve("Feature Prism"));
         Files.writeString(prism.resolve("prismlauncher.cfg"),"");
         for(var t:List.of(Check.official(root.resolve("Feature MC")),new Target(prism,null,()->false))) {
@@ -87,6 +102,73 @@ final class CheckClientFeatures {
         System.out.println("PASS feature pins, shader group, dependency closure, failure rollback, idempotence and restore");
     }
 
+    // Run the actual registration code with fixed hardware. No dependence on the test host's RAM.
+    private static void hardwareTransitions(Target target,Instances.Installed a,Path settings,
+                                            Path report,Path dh) throws Exception {
+        var small=new Machine(8192,12,Gpu.MEDIUM,true);
+        var shared=new Machine(7904,2,Gpu.MEDIUM,false);
+        var unknown=new Machine(0,0);
+        var large=new Machine(32768,16,Gpu.HIGH,true);
+        var t=target.withMemory(MemoryMode.AUTO);
+        var game=a.game();
+        assert t.register(game,a.id(),a.title(),null,small)==MANAGED;
+        var data=Release.parse(Files.newInputStream(report),32768);
+        assert data.get("managed").getAsBoolean() && data.get("profile").getAsString().equals("COMPACT");
+        assert data.get("heapMiB").getAsInt()==4096 && data.get("physicalMiB").getAsInt()==8192;
+        assert data.get("dedicatedGpu").getAsBoolean();
+        var states=data.getAsJsonObject("options");
+        assert !states.getAsJsonObject("mips").get("enabled").getAsBoolean();
+        assert states.getAsJsonObject("textures").get("enabled").getAsBoolean();
+        assert !states.getAsJsonObject("horizons").get("enabled").getAsBoolean() && Files.notExists(dh);
+        String compact=Files.readString(settings);
+        var cacheView=Check.official(Files.createTempDirectory(report.getParent().getParent(),"cache-view"));
+        var previous=Files.readString(report);
+        Check.reuseOnly(cacheView.withMemory(MemoryMode.STANDARD),game);
+        assert Files.notExists(dh) && Files.readString(report).equals(previous);
+        assert compact.contains(target.prism()?"MaxMemAlloc=4096":"-Xmx4G");
+        assert compact.contains("exilecraft.compact=true") && compact.contains("optimize.mips=false");
+        assert compact.contains("-XX:ActiveProcessorCount=4");
+        assert t.register(game,a.id(),a.title(),null,unknown)==UNDETECTED;
+        assert Files.readString(settings).equals(compact) && Files.notExists(dh);
+        assert !Release.parse(Files.newInputStream(report),32768).get("managed").getAsBoolean();
+
+        assert t.register(game,a.id(),a.title(),null,shared)==MANAGED;
+        String slow=Files.readString(settings);
+        assert slow.contains("exilecraft.compact=true") && !slow.contains("optimize.mips=false");
+        assert !slow.contains("-XX:ActiveProcessorCount=4");
+        data=Release.parse(Files.newInputStream(report),32768);
+        assert !data.get("dedicatedGpu").getAsBoolean() && data.get("threads").getAsInt()==2;
+        assert data.getAsJsonObject("options").getAsJsonObject("mips").get("enabled").getAsBoolean();
+
+        var overrides=Options.AUTO.with(HORIZONS,Choice.ON).with(MIPS,Choice.ON).with(TEXTURES,Choice.OFF);
+        var fixed=t.withOptions(overrides).withHeap(5);
+        assert fixed.register(game,a.id(),a.title(),null,small)==MANAGED;
+        String manual=Files.readString(settings);
+        assert manual.contains(target.prism()?"MaxMemAlloc=5120":"-Xmx5G") && Files.exists(dh);
+        assert !manual.contains("optimize.mips=false") && manual.contains("optimize.textures=false");
+        data=Release.parse(Files.newInputStream(report),32768);
+        assert data.get("heapMiB").getAsInt()==5120;
+        states=data.getAsJsonObject("options");
+        assert states.getAsJsonObject("horizons").get("enabled").getAsBoolean();
+        assert states.getAsJsonObject("mips").get("choice").getAsString().equals("ON");
+        assert !states.getAsJsonObject("textures").get("enabled").getAsBoolean();
+
+        assert t.register(game,a.id(),a.title(),null,large)==MANAGED;
+        String normal=Files.readString(settings);
+        assert normal.contains(target.prism()?"MaxMemAlloc=8192":"-Xmx8G");
+        assert !normal.contains("exilecraft.compact=true") && !normal.contains("optimize.textures=false");
+        assert Files.exists(dh);
+        assert Release.parse(Files.newInputStream(report),32768).get("profile").getAsString().equals("STANDARD");
+
+        String custom=normal.replace("-XX:ReservedCodeCacheSize=512m","-Dplayer=true");
+        assert !custom.equals(normal);
+        Files.writeString(settings,custom);
+        assert t.register(game,a.id(),a.title(),null,small)==CUSTOM;
+        assert Files.exists(dh) && Files.readString(settings).equals(custom);
+        assert !Release.parse(Files.newInputStream(report),32768).get("managed").getAsBoolean();
+        Files.writeString(settings,normal);
+    }
+
     // Optional read-only source. All writes, moves and registrations target independent copies.
     private static void checkRelease(Path root,ClientFeatures catalog,Path source) throws Exception {
         var prism=Files.createDirectory(root.resolve("Real Prism"));
@@ -116,6 +198,7 @@ final class CheckClientFeatures {
             var settings=t.prism()?a.dir().resolve("instance.cfg"):t.profiles();
             var receipt=game.resolveSibling(".exilecraft-optimizations.json");
             var dh=mods.resolve(CompactMod.pinned().name());
+            hardwareTransitions(t,a,settings,receipt,dh);
             for(var prefs:List.of(off,on,Options.AUTO)) {
                 assert t.withMemory(MemoryMode.COMPACT).withOptions(prefs).register(game,a.id(),a.title())==MANAGED;
                 assert Files.readString(settings).contains("optimize.title=false")==(prefs==off);
@@ -157,6 +240,7 @@ final class CheckClientFeatures {
             try { standard.withOptions(on).register(game,a.id(),a.title()); throw new AssertionError(); }
             catch(IOException expected) { assert expected.getMessage().contains("Missing client feature"); }
         }
+        System.out.println("PASS Auto registration on 8 GiB discrete, 7904 MiB shared, unknown and 32 GiB. Manual settings and custom rollback on both targets");
         System.out.println("PASS both launchers, 23 real pins, dependencies, managed reports, optional absence and byte equality");
     }
 }

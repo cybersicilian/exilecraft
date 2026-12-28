@@ -34,15 +34,22 @@ enum MemoryMode {
     // Only the pack can provide compact rendering. Do not lower the heap on earlier releases.
     MemoryMode forGame(Path game) {
         if (effective() != COMPACT) return STANDARD;
-        return supports(game,SUPPORT) ? COMPACT : STANDARD;
+        return Support.inspect(game).compact() ? COMPACT : STANDARD;
     }
-    static boolean supports(Path game,String marker) {
-        Path mod = game.resolve("mods/exile_core.jar");
-        if (!Files.isRegularFile(mod, LinkOption.NOFOLLOW_LINKS)) return false;
-        try (var jar = new ZipFile(mod.toFile())) {
-            return jar.getEntry(marker)!=null;
-        } catch (IOException unavailable) {
-            return false;
+    // Read the markers together. An incomplete capability chain must never unpack a group
+    // or lower the heap on a build that does not advertise Compact.
+    record Support(boolean compact, boolean tuning, boolean features) {
+        static final Support NONE=new Support(false,false,false);
+        static Support inspect(Path game) {
+            Path mod=game.resolve("mods/exile_core.jar");
+            if (!Files.isRegularFile(mod,LinkOption.NOFOLLOW_LINKS)) return NONE;
+            try (var jar=new ZipFile(mod.toFile())) {
+                if (jar.getEntry(SUPPORT)==null) return NONE;
+                boolean tuning=jar.getEntry(Target.TUNING)!=null;
+                return new Support(true,tuning,tuning && jar.getEntry(ClientFeatures.SUPPORT)!=null);
+            } catch (IOException unavailable) {
+                return NONE;
+            }
         }
     }
 

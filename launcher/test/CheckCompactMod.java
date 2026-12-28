@@ -21,6 +21,12 @@ final class CheckCompactMod {
             mod.configure(target,game,false,ok);
             assert !Files.exists(saved) && Files.readString(active).equals("fixture");
         }
+        assert mod.configure(target,game,true,()->Target.Registration.CUSTOM)==Target.Registration.CUSTOM;
+        assert Files.isRegularFile(active) && Files.notExists(saved) : "Custom profile lost active DH";
+        mod.configure(target,game,true,ok);
+        assert mod.configure(target,game,false,()->Target.Registration.CUSTOM)==Target.Registration.CUSTOM;
+        assert Files.isRegularFile(saved) && Files.notExists(active) : "Custom profile regained parked DH";
+        mod.configure(target,game,false,ok);
         try { mod.configure(target,game,true,()->{throw new IOException("busy");}); throw new AssertionError(); }
         catch(IOException ex) { assert ex.getMessage().equals("busy"); }
         try { mod.configure(new Target(root,null,()->true),game,true,ok); throw new AssertionError(); }

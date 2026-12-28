@@ -31,7 +31,10 @@ record CompactMod(String name, String sha512) {
         // No replacement: never overwrite another launcher or player edit.
         Files.move(source,destination);
         try {
-            return register.run();
+            var result=register.run();
+            if (result==Target.Registration.CUSTOM || result==Target.Registration.UNDETECTED)
+                Files.move(destination,source);
+            return result;
         } catch (IOException | RuntimeException error) {
             try { Files.move(destination,source); }
             catch (IOException restore) { error.addSuppressed(restore); }

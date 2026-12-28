@@ -35,7 +35,7 @@ For a separate lab trial only, first establish post-GC headroom with the unchang
 
 To break down HotSpot native memory, use the explicit launcher JVM argument `-Dexilecraft.benchmarkNmt=summary` before `-jar`. Only supported, managed game profiles get `-XX:NativeMemoryTracking=summary` and the accompanying marker. Confirm `nativeMemoryTracking` is `summary` in the registration report. Exclude instrumented runs from ordinary performance pairs. Register again without the argument and confirm `off`. Both bench options survive a signed launcher update from this version.
 
-Read `.exilecraft-optimizations.json` beside `.minecraft`. Schema 1 includes `managed`, `buildSha256` from the release receipt when present, `profile`, `heapMiB`, `physicalMiB`, `threads`, `gpuTier` and `options.<key>.{choice,enabled,kind}`. A dependent entry also names its immediate prerequisite in `requires`. For example, `punchySnapshots` needs `punchy`, which needs `firstPerson`. `closeLauncher` is a launcher preference only. Check whether the launcher actually closed before counting the benefit. Use only the latest successful managed registration. This is launcher intent and file state. Confirm loaded mods, applied hooks, real atlas dimensions and shader state in the running client. Compare two playable joins including reconnect, terrain traversal, menus, animations, first-use stalls and resource reloads. Record frame times, GC pauses, physical memory, swap and available system memory. Exclude death screens and failed joins from gameplay comparisons.
+Read `.exilecraft-optimizations.json` beside `.minecraft`. Schema 1 includes `managed`, `buildSha256` from the release receipt when present, `profile`, `heapMiB`, `physicalMiB`, `threads`, `gpuTier`, `dedicatedGpu` and `options.<key>.{choice,enabled,kind}`. A dependent entry also names its immediate prerequisite in `requires`. For example, `punchySnapshots` needs `punchy`, which needs `firstPerson`. `closeLauncher` is a launcher preference only. Check whether the launcher actually closed before counting the benefit. Use only the latest successful managed registration. This is launcher intent and file state. Confirm loaded mods, applied hooks, real atlas dimensions and shader state in the running client. Compare two playable joins including reconnect, terrain traversal, menus, animations, first-use stalls and resource reloads. Record frame times, GC pauses, physical memory, swap and available system memory. Exclude death screens and failed joins from gameplay comparisons.
 
 | Auto rule | Setting | Key |
 | --- | --- | --- |
@@ -47,9 +47,13 @@ Read `.exilecraft-optimizations.json` beside `.minecraft`. Schema 1 includes `ma
 | Shared | Stream models | `streamGeometry` |
 | Shared | Animation keys | `animationKeys` |
 | Shared | Furniture models | `decocraft` |
+| Shared | Furniture faces | `decocraftFaces` |
+| Shared | Furniture geometry | `decocraftQuads` |
+| Shared | Generated resource folders | `generatedFolders` |
+| Shared | Block model variants | `exactVariants` |
 | Shared | Registry names | `registryNames` |
 | Shared | Model exports | `punchy` |
-| Shared | Atlas layout | `atlasRows` |
+| Experimental, off due to possible Sodium texture coordinate rounding | Atlas layout | `atlasRows` |
 | Shared | Punchy pose snapshots | `punchySnapshots` |
 | Compact | Close Exilecraft on game start | `closeLauncher` |
 | Shared | Share Java strings | `strings` |
@@ -84,6 +88,10 @@ Read `.exilecraft-optimizations.json` beside `.minecraft`. Schema 1 includes `ma
 | Compact | Short view | `distance` |
 | Compact | Pause shaders | `shaders` |
 | Compact | Simpler lighting | `vortex` |
+| Experimental, off | Smaller sprite sheets | `smallAtlases` |
+| Experimental, off | Shrink sheets on reload | `shrinkAtlas` |
+| Experimental, off | Repeated animation frames | `frameStrips` |
+| Experimental, off | Share frame buffers | `shareTargets` |
 | Shared | Cloud shading | `cloudVectors` |
 | Experimental, off | GPU flocks | `flockInstances` |
 | Experimental, off | GPU measurements | `gpuTimers` |
@@ -107,9 +115,11 @@ Read `.exilecraft-optimizations.json` beside `.minecraft`. Schema 1 includes `ma
 | Loaded | Train perspective | `trains` |
 | Loaded | Seamless loading | `seamless` |
 
+The four [sprite and buffer experiments](shared-client-memory.md) are independent of the normal atlas layout. Leave them on Auto until testing on both profiles. Furniture faces and geometry require Furniture models. Unknown RAM in Auto without a manual heap leaves existing files and Java settings in place and invalidates any previous measurement report.
+
 ## Checks and release
 
-With JDK 21, run `python3 launcher/build.py --test` in a disposable output location. Set `EXILE_TEST_FEATURE_GAME` to a matching managed .minecraft directory for a read-only source of real client pins. The test switches copies in temporary official and Prism profiles, compares restored bytes and checks the report.
+With JDK 21, run `python3 launcher/build.py --test` in a disposable output location. Set `EXILE_TEST_FEATURE_GAME` to a matching managed .minecraft directory for a read-only source of real client pins. The test switches copies in temporary official and Prism profiles, compares restored bytes and checks the report. The hardware transition cases use simulated 8 GiB with a dedicated GPU, 7,904 MiB with shared graphics, missing RAM information and 32 GiB. They verify profile generation and file state. They cannot establish frame rates or RAM headroom. The release smoke test’s `--reuse` path only supplies files to the temporary profile.
 
 Run `bash tools/perf/check-texture-reloads.sh /path/to/.minecraft` using the cached NeoForge development artifacts. The 384-layer 128×128 synthetic cache test holds 8 MiB of native pixels with the budget and 24 MiB without. A single oversized borrow can exceed the budget until the next miss. The reload tests use real files with stand-ins for GPU uploads. Neither measurement predicts total process savings. Check generated map, alchemy and heirloom uploads on a real renderer.
 

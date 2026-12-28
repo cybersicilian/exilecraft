@@ -15,9 +15,13 @@ enum Optimization {
     STREAM("streamGeometry", "Stream models", "Read model JSON in small pieces while loading.", Rule.SHARED),
     KEYS("animationKeys", "Animation keys", "Share identical animation keys without changing timing.", Rule.SHARED),
     DECO("decocraft", "Furniture models", "Skip unused editor images in furniture models.", Rule.SHARED),
+    DECO_FACES("decocraftFaces", "Furniture faces", "Share identical texture coordinates on matching furniture faces.", Rule.SHARED),
+    DECO_QUADS("decocraftQuads", "Furniture geometry", "Pack finished furniture surfaces into smaller lists.", Rule.SHARED),
+    FOLDERS("generatedFolders", "Generated resource folders", "Reuse folder lookups when Moonlight generates resources.", Rule.SHARED),
+    VARIANTS("exactVariants", "Block model variants", "Reuse exact matches when loading block state models.", Rule.SHARED),
     REGISTRY("registryNames", "Registry names", "Reuse names during Carry On rule checks.", Rule.SHARED),
     PUNCHY("punchy", "Model exports", "Compress the backup copy of Punchy model data.", Rule.SHARED),
-    ATLAS_ROWS("atlasRows", "Atlas layout", "Fit the same block and item pixels into less texture space.", Rule.SHARED),
+    ATLAS_ROWS("atlasRows", "Atlas layout", "Experimental. Repack texture rows. Sodium may show seams.", Rule.EXPERIMENTAL),
     SNAPSHOTS("punchySnapshots", "Punchy pose snapshots", "Share equal item poses until the animation editor needs them.", Rule.SHARED),
     CLOSE("closeLauncher", "Close Exilecraft on game start", "Free launcher memory. Minecraft and Prism stay open.", Rule.COMPACT),
     STRINGS("strings", "Share Java strings", "Let Java reuse storage for equal text after collection.", Rule.SHARED),
@@ -52,6 +56,10 @@ enum Optimization {
     DISTANCE("distance", "Short view", "Cap the view and chunk requests at the low preset distance.", Rule.COMPACT),
     SHADERS("shaders", "Pause shaders", "Keep your saved shader pack off until a later launch.", Rule.COMPACT),
     VORTEX("vortex", "Simpler lighting", "Skip optional submarine lighting effects.", Rule.COMPACT),
+    SMALL_ATLASES("smallAtlases", "Smaller sprite sheets", "Experimental. Repack icons and particles without resizing them.", Rule.EXPERIMENTAL),
+    SHRINK_ATLAS("shrinkAtlas", "Shrink sheets on reload", "Experimental. Release unused texture space after pack changes.", Rule.EXPERIMENTAL),
+    FRAME_STRIPS("frameStrips", "Repeated animation frames", "Experimental. Store matching frames once and keep their timing.", Rule.EXPERIMENTAL),
+    TARGETS("shareTargets", "Share frame buffers", "Experimental. Reuse idle drawing buffers between scenes.", Rule.EXPERIMENTAL),
     CLOUD_VECTORS("cloudVectors", "Cloud shading", "Batch cloud grid calculations for CPU vector instructions.", Rule.SHARED),
     FLOCK_INSTANCES("flockInstances", "GPU flocks", "Experimental. Animate migrating birds on compatible GPUs without shader packs.", Rule.EXPERIMENTAL),
     GPU_TIMERS("gpuTimers", "GPU measurements", "Experimental. Log sampled cloud and flock draw times and upload sizes.", Rule.EXPERIMENTAL),
@@ -127,6 +135,7 @@ enum Optimization {
         return switch(this) {
             case PUNCHY, PUNCHY_GEO -> FIRST;
             case SNAPSHOTS -> PUNCHY;
+            case DECO_FACES, DECO_QUADS -> DECO;
             case AIR_SCAN -> AMBIENCE;
             case SKY, SHADERS -> IRIS;
             case LOCATIONS -> TITLE;

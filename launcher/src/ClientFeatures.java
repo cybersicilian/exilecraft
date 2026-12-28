@@ -68,6 +68,17 @@ final class ClientFeatures {
 
     /** Resolve once, before registration, for both Prism and the official launcher. */
     record Plan(MemoryMode profile, Machine machine, Options options) {
+        MemoryMode requested() { return profile.resolve(machine.ramMiB()); }
+        boolean unknown() { return profile==MemoryMode.AUTO && machine.ramMiB()<=0; }
+        HeapLimit limit(MemoryMode.Support support, int gib) {
+            var selected=support.compact()?requested():MemoryMode.STANDARD;
+            if (unknown() && gib==0) return new HeapLimit(selected,0);
+            var flags=support.tuning()?options.resolve(profile,machine,support.features()):Flags.EMPTY;
+            var heap=new HeapLimit(selected,selected==requested()?gib:0,flags);
+            if (unknown() || !support.features()) return heap;
+            return heap.benchmark(System.getProperty("exilecraft.trialHeapMiB"))
+                    .diagnostics(System.getProperty("exilecraft.benchmarkNmt"));
+        }
         boolean enabled(Optimization feature) { return options.enabled(feature,profile,machine); }
         boolean loaded(String key) {
             if(key.equals("creativecore")) return enabled(AMBIENCE) || enabled(ITEMS);
@@ -89,13 +100,14 @@ final class ClientFeatures {
                         data.addProperty("buildSha256",build.getAsString());
                 }
             }
-            data.addProperty("profile",profile.resolve(machine.ramMiB()).name());
+            data.addProperty("profile",heap.mode().name());
             data.addProperty("heapMiB",heap.maxMiB());
             data.addProperty("managed",managed);
             data.addProperty("nativeMemoryTracking", heap.trackNative() ? "summary" : "off");
             data.addProperty("physicalMiB",machine.ramMiB());
             data.addProperty("threads",machine.threads());
             data.addProperty("gpuTier",machine.gpu().name());
+            data.addProperty("dedicatedGpu",machine.dedicated());
             var states=new JsonObject();
             for(var o:values()) {
                 var state=new JsonObject();

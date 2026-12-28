@@ -21,17 +21,8 @@ record Target(Path root, Path profiles, BooleanSupplier busy, MemoryMode memory,
     Target(Path root, Path profiles, BooleanSupplier busy, MemoryMode mode) { this(root,profiles,busy,mode,0); }
     Target withHeap(int gib) { return new Target(root,profiles,busy,memory,gib,options); }
     private HeapLimit limit(Path game) {
-        return limit(game,Optimization.Machine.detect());
-    }
-    private HeapLimit limit(Path game, Optimization.Machine hardware) {
-        var preset=memory.forGame(game);
-        var flags=MemoryMode.supports(game,TUNING)
-                ? options.resolve(memory,hardware,MemoryMode.supports(game,ClientFeatures.SUPPORT)) : Optimization.Flags.EMPTY;
-        var heap=new HeapLimit(preset,preset==memory.effective()?heapGiB:0,flags);
-        if(memory.unknown() || !MemoryMode.supports(game,TUNING) || !MemoryMode.supports(game,ClientFeatures.SUPPORT))
-            return heap;
-        return heap.benchmark(System.getProperty("exilecraft.trialHeapMiB"))
-                .diagnostics(System.getProperty("exilecraft.benchmarkNmt"));
+        var plan=new ClientFeatures.Plan(memory,Optimization.Machine.detect(),options);
+        return plan.limit(MemoryMode.Support.inspect(game),heapGiB);
     }
     private static final BooleanSupplier RUNNING = Target::running;
 
@@ -204,39 +195,47 @@ record Target(Path root, Path profiles, BooleanSupplier busy, MemoryMode memory,
     }
 
     Registration register(Path game, String id, String title, Instances.Installed source) throws IOException {
-        var hardware=Optimization.Machine.detect();
-        var preset = limit(game,hardware);
-        if (memory.unknown() && heapGiB==0) return registerSettings(game,id,title,source,preset);
-        if (MemoryMode.supports(game,TUNING) && MemoryMode.supports(game,ClientFeatures.SUPPORT)) {
+        return register(game,id,title,source,Optimization.Machine.detect());
+    }
+
+    // Every launch decision uses one snapshot, including the user's original Auto choice.
+    Registration register(Path game, String id, String title, Instances.Installed source,
+                          Optimization.Machine hardware) throws IOException {
+        var support=MemoryMode.Support.inspect(game);
+        var plan=new ClientFeatures.Plan(memory,hardware,options);
+        var preset=plan.limit(support,heapGiB);
+        boolean unknown=plan.unknown() && heapGiB==0;
+        var state=unknown ? Registration.UNDETECTED
+                : preset.mode()==plan.requested() ? Registration.MANAGED : Registration.LEGACY;
+        CompactMod.Register apply=()->registerSettings(game,id,title,source,preset,state);
+        Path receipt=game.resolveSibling(".exilecraft-optimizations.json");
+        if (support.features() || Files.isRegularFile(receipt,LinkOption.NOFOLLOW_LINKS)) {
             requireClosed();
-            var plan=new ClientFeatures.Plan(memory,hardware,options);
-            Path receipt=game.resolveSibling(".exilecraft-optimizations.json");
-            // Invalidate a previous measurement before attempting a new profile.
+            // Unknown hardware and a downgrade can both leave the last profile on disk.
+            // Invalidate its measurement even when we intentionally preserve custom settings.
             MemoryMode.write(receipt,JSON.toJson(plan.manifest(preset,false)));
-            var outcome=ClientFeatures.catalog().configure(this,game,plan,
-                    ()->registerSettings(game,id,title,source,preset));
-            if(outcome==Registration.MANAGED) {
-                try { MemoryMode.write(receipt,JSON.toJson(plan.manifest(preset,true,game))); }
-                catch(IOException unavailable) { return Registration.NO_REPORT; }
-            }
-            return outcome;
         }
-        return CompactMod.pinned().configure(this,game,preset.mode()==MemoryMode.COMPACT,
-                ()->registerSettings(game,id,title,source,preset));
+        if (unknown) return apply.run();
+        if (!support.features())
+            return CompactMod.pinned().configure(this,game,preset.mode()==MemoryMode.COMPACT,apply);
+        var outcome=ClientFeatures.catalog().configure(this,game,plan,apply);
+        if (outcome==Registration.MANAGED) {
+            try { MemoryMode.write(receipt,JSON.toJson(plan.manifest(preset,true,game))); }
+            catch(IOException unavailable) { return Registration.NO_REPORT; }
+        }
+        return outcome;
     }
 
     private Registration registerSettings(Path game, String id, String title, Instances.Installed source,
-                                          HeapLimit preset) throws IOException {
-        boolean unknown = memory.unknown() && heapGiB==0;
-        var outcome = preset.mode() == memory.effective() ? Registration.MANAGED : Registration.LEGACY;
+                                          HeapLimit preset, Registration outcome) throws IOException {
+        boolean unknown=outcome==Registration.UNDETECTED;
         if (prism()) {
             String prior = priorName(game,id);
             Path cfg = game.getParent().resolve("instance.cfg");
             if (!Files.isRegularFile(cfg,LinkOption.NOFOLLOW_LINKS)) return Registration.CUSTOM;
             String before = Files.readString(cfg);
             String updated = unknown ? before : preset.updatePrism(before);
-            if (unknown) outcome = Registration.UNDETECTED;
-            else if (!preset.matchesPrism(updated)) outcome = Registration.CUSTOM;
+            if (!unknown && !preset.matchesPrism(updated)) outcome = Registration.CUSTOM;
             if (prior != null) updated = updated.replaceFirst("(?m)^name=" + java.util.regex.Pattern.quote(prior) + "$",
                     java.util.regex.Matcher.quoteReplacement("name=" + title));
             if (updated.equals(before)) return outcome;
@@ -263,8 +262,7 @@ record Target(Path root, Path profiles, BooleanSupplier busy, MemoryMode memory,
             String prior = priorName(game,id);
             boolean rename = prior != null && old.has("name") && prior.equals(old.get("name").getAsString());
             String flags = old.has("javaArgs") && old.get("javaArgs").isJsonPrimitive() ? old.get("javaArgs").getAsString() : "";
-            if (unknown) outcome = Registration.UNDETECTED;
-            else if (!HeapLimit.generated(flags)) outcome = Registration.CUSTOM;
+            if (!unknown && !HeapLimit.generated(flags)) outcome = Registration.CUSTOM;
             boolean change = !unknown && HeapLimit.generated(flags) && !preset.official().equals(flags);
             if (!rename && !change) return outcome;
             if (rename) old.addProperty("name", title);

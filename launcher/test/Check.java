@@ -44,6 +44,16 @@ public class Check {
         Target t = Target.at(dir);
         return new Target(t.root(), t.profiles(), () -> false);
     }
+    /** Reference the cache only in our temporary launcher. Registration can move optional files. */
+    static void reuseOnly(Target fixture, Path source) throws IOException {
+        if (fixture.prism()) throw new IllegalArgumentException("Expected a temporary official profile");
+        var config=parse(Files.newInputStream(fixture.profiles()),16<<20);
+        var profiles=config.getAsJsonObject("profiles");
+        profiles.add("reuse",JSON.toJsonTree(Map.of("gameDir",source.toAbsolutePath().toString())));
+        Files.writeString(fixture.profiles(),JSON.toJson(config));
+        assert fixture.localGames().contains(source.toAbsolutePath());
+    }
+
     static Installed apply(Target t, Release r, Path previous) throws Exception {
         return install(t, r, previous, false, msg -> {});
     }
@@ -120,10 +130,7 @@ public class Check {
             if (args.length > 0) {
                 Target target = official(root.resolve("Real Release"));
                 Release release = Release.read(args[0]);
-                if (!args[1].isEmpty()) {
-                    target.register(Path.of(args[1]),"reuse", "Local cache");
-                    assert target.localGames().contains(Path.of(args[1]));
-                }
+                if (!args[1].isEmpty()) reuseOnly(target,Path.of(args[1]));
                 var installed = apply(target,release,null);
                 Path game = installed.game();
                 assert list(target).size() == 1;

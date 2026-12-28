@@ -488,8 +488,7 @@ public final class Launcher {
     }
 
     static GameStart prepareStart(Target target,Path game,Target.Registration result) {
-        if (result != Target.Registration.MANAGED || !MemoryMode.supports(game,ClientFeatures.SUPPORT)
-                || !MemoryMode.supports(game,Target.TUNING)
+        if (result != Target.Registration.MANAGED || !MemoryMode.Support.inspect(game).features()
                 || !target.options().enabled(Optimization.CLOSE,target.memory(),Optimization.Machine.detect())) return null;
         return GameStart.request(game);
     }

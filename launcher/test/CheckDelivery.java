@@ -27,8 +27,9 @@ public class CheckDelivery {
         var seed = Files.createDirectories(base.resolve("old game"));
         Files.writeString(Files.createDirectories(seed.resolve("mods")).resolve("pinned.jar"),"mod");
         if (args.length>1) {
-            t.register(Path.of(args[1]),"cache","Modrinth cache");
-            var real = Check.apply(t, delivery.check("stable"), null);
+            Check.reuseOnly(t,Path.of(args[1]));
+            // Count the entire delivered roster independently of the test host's RAM.
+            var real = Check.apply(t.withMemory(MemoryMode.STANDARD), delivery.check("stable"), null);
             try (var mods = Files.list(real.game().resolve("mods"))) {
                 long count=mods.count();
                 assert count==445;
