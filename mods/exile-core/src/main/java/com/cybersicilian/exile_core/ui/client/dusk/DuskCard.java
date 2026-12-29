@@ -10,23 +10,19 @@ import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.client.event.RenderTooltipEvent;
 import net.neoforged.neoforge.common.NeoForge;
 
-/**
- * The card an item's tooltip is drawn on: a dark ground framed by one line in the colour of the item's rank, a rule
- * under its name, and the rank as gems beside the name, on the rule when it is too long ({@link ItemRank}). A tooltip
- * that isn't an item's has the gilt frame; one whose colours another mod chose keeps them.
- */
+/** A Dusk frame for ordinary tooltips. Item cards carry their own measured {@link CardRule} below the name. */
 public final class DuskCard {
     private static final int VANILLA_GROUND = 0xF0100010, VANILLA_TOP = 0x505000FF, VANILLA_BOTTOM = 0x5028007F;
-    private static final int GROUND = 0xF4130E0A, NAME_H = 10, GEM_W = 7, Z = 400;
+    private static final int Z = 400;
     /** The frame reaches this far out from a card's text. */
     static final int FRAME = 4;
 
-    private static int rank, nameW;
+    private static CardRule pending;
 
     private DuskCard() {}
 
     public static void init() {
-        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, (RenderTooltipEvent.Color e) -> mark(e.getFont(), e.getComponents(), e.getItemStack()));
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, (RenderTooltipEvent.Color e) -> mark(e.getComponents()));
     }
 
     /** A tooltip with a place of its own: its lines, the item they tell of (or none), and its text's rectangle. */
@@ -53,7 +49,7 @@ public final class DuskCard {
 
         void draw(GuiGraphics g, Font font) {
             g.pose().pushPose();
-            mark(font, lines, stack);
+            mark(lines);
             TooltipRenderUtil.renderTooltipBackground(g, x, y, w, h, Z, VANILLA_GROUND, VANILLA_GROUND, VANILLA_TOP, VANILLA_BOTTOM);
             g.pose().translate(0, 0, Z);
             int ty = y;
@@ -68,38 +64,43 @@ public final class DuskCard {
         }
     }
 
-    /** The frame is drawn right after this, which alone knows whose tooltip it is. */
-    private static void mark(Font font, List<ClientTooltipComponent> lines, ItemStack stack) {
-        rank = ItemRank.of(stack);
-        nameW = !stack.isEmpty() && lines.size() > 1 && lines.getFirst().getHeight() == NAME_H ? lines.getFirst().getWidth(font) : 0;
+    /** The colour event immediately precedes the frame, which alone knows the width of the widest row. */
+    private static void mark(List<ClientTooltipComponent> lines) {
+        pending = null;
+        for (ClientTooltipComponent line : lines) {
+            if (line instanceof CardRule rule) {
+                pending = rule;
+                break;
+            }
+        }
     }
 
-    /** Draws a vanilla-coloured tooltip frame as a card, or returns false to leave the colours another mod gave it. */
+    /** Leave custom backgrounds to their owner. The divider still needs its actual width. */
     public static boolean frame(GuiGraphics g, int x, int y, int w, int h, int z, int top, int bottom, int lineTop, int lineBottom) {
-        int r = rank, name = nameW;
-        rank = 0;
-        nameW = 0;
+        CardRule rule = pending;
+        pending = null;
+        if (rule != null) rule.span(w);
         if (top != VANILLA_GROUND || bottom != VANILLA_GROUND || lineTop != VANILLA_TOP || lineBottom != VANILLA_BOTTOM) return false;
-        int x0 = x - FRAME, y0 = y - FRAME, x1 = x + w + FRAME, y1 = y + h + FRAME, line = DuskArt.opaque(ItemRank.colour(r));
+        int rank = rule == null ? 0 : rule.rank;
+        int edge = DuskArt.opaque(Dusk.EDGE), accent = ItemRank.colour(rank);
+        int line = rank == 0 ? DuskArt.opaque(Dusk.LINE) : DuskArt.shade(accent, 0.72f, 0);
+        int corner = DuskArt.opaque(rank == 0 ? Dusk.GILT : accent);
+        int l = x - FRAME, t = y - FRAME, r = x + w + FRAME, b = y + h + FRAME;
         g.pose().pushPose();
         g.pose().translate(0, 0, z);
-        g.fill(x0 + 1, y0, x1 - 1, y1, GROUND);
-        g.fill(x0, y0 + 1, x0 + 1, y1 - 1, GROUND);
-        g.fill(x1 - 1, y0 + 1, x1, y1 - 1, GROUND);
-        DuskArt.box(g, x0 + 1, y0 + 1, x1 - x0 - 2, y1 - y0 - 2, line);
-        for (int cx : new int[]{x0 + 1, x1 - 2}) for (int cy : new int[]{y0 + 1, y1 - 2}) DuskArt.diamond(g, cx, cy, 1, line);
-        if (name > 0) DuskArt.rule(g, x, y + NAME_H, w);
-        if (name > 0 && name + GEM_W * r + 2 <= w) gems(g, x + w - GEM_W * r + GEM_W / 2, y + 3, r, line);
-        else gems(g, x + w / 2 - GEM_W * (r - 1) / 2, name > 0 ? y + NAME_H : y1 - 2, r, line);
+        g.fill(l + 1, t, r - 1, b, edge);
+        g.fill(l, t + 1, r, b - 1, edge);
+        g.fill(l + 1, t + 1, r - 1, b - 1, DuskArt.opaque(Dusk.PANEL));
+        // The same open corners as the inventory panel, fitted to vanilla's four-pixel margin.
+        g.fill(l + 4, t + 1, r - 4, t + 2, line);
+        g.fill(l + 4, b - 2, r - 4, b - 1, line);
+        g.fill(l + 1, t + 4, l + 2, b - 4, line);
+        g.fill(r - 2, t + 4, r - 1, b - 4, line);
+        DuskArt.diamond(g, l + 2, t + 2, 1, corner);
+        DuskArt.diamond(g, r - 3, t + 2, 1, corner);
+        DuskArt.diamond(g, l + 2, b - 3, 1, corner);
+        DuskArt.diamond(g, r - 3, b - 3, 1, corner);
         g.pose().popPose();
         return true;
-    }
-
-    /** The rank as a row of cut gems, the first's centre at {@code cx, cy}. */
-    private static void gems(GuiGraphics g, int cx, int cy, int n, int argb) {
-        for (int i = 0; i < n; i++) {
-            DuskArt.diamond(g, cx + i * GEM_W, cy, 3, GROUND | 0xFF000000);
-            DuskArt.diamond(g, cx + i * GEM_W, cy, 2, argb);
-        }
     }
 }

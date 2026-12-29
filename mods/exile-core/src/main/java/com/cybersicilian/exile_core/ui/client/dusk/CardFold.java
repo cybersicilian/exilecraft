@@ -9,48 +9,63 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.FormattedText;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.client.event.RegisterClientTooltipComponentFactoriesEvent;
 import net.neoforged.neoforge.client.event.RenderTooltipEvent;
 import net.neoforged.neoforge.common.NeoForge;
 
-/**
- * An item's card at rest is its name, figures and icons: its sentences, whichever mod wrote them, wait for Alt
- * ({@link Prose}), and a dim "Alt" says some do. Shift and Control keep them too, since other mods' longer cards open
- * on those. Only what is drawn is folded, so searches and {@link GearCompare} still read every line.
- */
+/** Fold only the displayed card. Searches and gear comparisons still see the original text. */
 public final class CardFold {
     private CardFold() {}
 
-    /** After the icons have taken their lines' places, before the ink. */
-    public static void init() {
+    public static void init(IEventBus modBus) {
+        modBus.addListener((RegisterClientTooltipComponentFactoriesEvent e) -> {
+            e.register(CardRule.class, row -> row);
+            e.register(CardRule.Gap.class, gap -> gap);
+        });
         NeoForge.EVENT_BUS.addListener(EventPriority.LOW, CardFold::fold);
     }
 
     private static void fold(RenderTooltipEvent.GatherComponents e) {
-        List<Either<FormattedText, TooltipComponent>> lines = e.getTooltipElements();
-        if (e.getItemStack().isEmpty() || lines.size() < 2 || IconLine.words() || Screen.hasShiftDown() || Screen.hasControlDown()) return;
-        List<Either<FormattedText, TooltipComponent>> kept = new ArrayList<>();
+        if (e.getItemStack().isEmpty()) return;
+        arrange(e.getTooltipElements(), ItemRank.of(e.getItemStack()),
+                !IconLine.words() && !Screen.hasShiftDown() && !Screen.hasControlDown());
+    }
+
+    /** Keep the name as native text, including all its wrapped lines. Collect every Alt prompt on its rule. */
+    static void arrange(List<Either<FormattedText, TooltipComponent>> lines, int rank, boolean compact) {
+        if (lines.isEmpty() || lines.getFirst().left().isEmpty()) return;
+        if (lines.size() == 1 && rank == 0) return;
+        // Some screens pass the same mutable element list back on the next frame.
+        if (lines.size() > 1 && lines.get(1).right().orElse(null) instanceof CardRule) return;
+        List<Either<FormattedText, TooltipComponent>> kept = new ArrayList<>(lines.size() + 1);
         kept.add(lines.getFirst());
-        boolean prose = false, folded = false;
-        for (Either<FormattedText, TooltipComponent> line : lines.subList(1, lines.size())) {
+        boolean prose = false, hint = false, gap = false;
+        var prompt = IconLine.Piece.hint();
+        for (int i = 1; i < lines.size(); i++) {
+            Either<FormattedText, TooltipComponent> line = lines.get(i);
             String text = line.left().map(FormattedText::getString).orElse(null);
-            prose = text != null && Prose.is(text, prose);
-            folded |= prose;
-            boolean gap = text != null && text.isBlank();
-            if (!prose && !(gap && blank(kept.getLast()))) kept.add(line);
+            prose = compact && text != null && Prose.is(text, prose);
+            if (prose) {
+                hint = true;
+                continue;
+            }
+            if (text != null && text.isBlank()) {
+                gap = kept.size() > 1;
+                continue;
+            }
+            if (line.right().orElse(null) instanceof IconLine icons && icons.pieces().contains(prompt)) {
+                hint = true;
+                var pieces = icons.pieces().stream().filter(p -> !p.equals(prompt)).toList();
+                if (pieces.isEmpty()) continue;
+                line = Either.right(new IconLine(pieces));
+            }
+            if (gap) kept.add(Either.right(CardRule.Gap.INSTANCE));
+            gap = false;
+            kept.add(line);
         }
-        if (!folded) return;
-        while (kept.size() > 1 && blank(kept.getLast())) kept.removeLast();
-        if (kept.size() > 1 && blank(kept.get(1))) kept.remove(1);
-        if (kept.stream().noneMatch(CardFold::hinted)) kept.add(Either.right(new IconLine(List.of(IconLine.Piece.hint()))));
+        if (rank > 0 || hint || kept.size() > 1) kept.add(1, Either.right(new CardRule(rank, hint)));
         lines.clear();
         lines.addAll(kept);
-    }
-
-    private static boolean blank(Either<FormattedText, TooltipComponent> line) {
-        return line.left().filter(t -> t.getString().isBlank()).isPresent();
-    }
-
-    private static boolean hinted(Either<FormattedText, TooltipComponent> line) {
-        return line.right().filter(c -> c instanceof IconLine l && l.pieces().contains(IconLine.Piece.hint())).isPresent();
     }
 }

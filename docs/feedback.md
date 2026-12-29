@@ -84,9 +84,11 @@ the boss bar and the name plate; then "nested tooltips, gear comparisons, all of
   (`tools/gui/crown_frame/`, `tools/gui/crown_frame_fit.py`; a plain gilt frame stands in for missing art).
   Anything else (body figure, armour, air, adrenaline, continence) shows only while it matters, and
   a reading at its rest is off the screen. A boss has one long thin bar under its spaced name (`BossBars`).
-- **A card** (`DuskCard`, every tooltip): the frame in the colour of the item's rank, a rule under the name, the rank as
-  gems. `ItemRank` is the game's rarity or a finer one a mod adds (`ItemRank.add`); the same rank glows in the slot.
-  Words keep vanilla's sixteen colours' meaning in muted shades, the name its rank's (`CardInk`); a mod's own colour stays.
+- **Item cards** use the inventory’s flat Dusk panel and open diamond corners. The frame and heading carry the
+  item’s rank, with one gem per step above common on a gilt rule below the full name. A common name alone needs
+  no rule. `ItemRank` uses the game’s rarity or a finer one a mod adds with `ItemRank.add`. The same rank glows
+  in the slot. `CardRule` reserves space in the tooltip layout so wrapped names, gear comparisons and nested
+  hovers agree. Icon rows and folded prose share one Alt keycap. `CardInk` keeps custom dyes and hover links.
 - **A card at rest has no sentences** (`CardFold`; Ian, 2026-12-02: "Tooltips are too verbose"): name, figures and icons
   show, and any line of prose, whichever mod wrote it, waits for Alt (`Prose` in exile-rules tells them apart; Shift and
   Control keep it too). Write the line for Alt short: one thing it does, its number, no list of cases. Keys and controls

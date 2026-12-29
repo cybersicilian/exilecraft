@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-29 · [Item Tooltips #3831](https://github.com/cybersicilian/exilecraft/issues/3831)** · Dusk item cards place rarity gems and one Alt key below the wrapped name. Focused Java 21 checks and an offline scale-3 preview passed. Client check pending.
+
 **2026-12-29 · [Emporium #3822](https://github.com/cybersicilian/exilecraft/issues/3822)** · Rhev runs the glass cases and Meatboy runs the Meat Lab. See docs/emporium.md for personal terms, the 112-page waiver, The Fine Print and flaw removal. Systema and account checks passed. Isolated screenshots use sample offers. Full-pack settlement awaits the release owner.
 
 **2026-12-29 · [Rhev’s Snap #2274](https://github.com/cybersicilian/exilecraft/issues/2274)** · `dd145d142f` adds the first-visit reveal and attacker-only death. Scoped javac and 24 offline tests passed. GameTest and play pending.
@@ -161,6 +163,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 [28 December checks for towns, quest marks, bladder, meadow art, households, Veil, Ponder and crafting](docs/handoff/checks-2026-12-28-towns.md)
 
 ## Triage
+
+- Blocked, S, #3831 — Check ranked, wrapped and nested tooltips in the next authorized client build.
 
 - Blocked, M, #3825 — Run workshopProfiles on #3798.
 
@@ -309,6 +313,8 @@ Some batches of a mod's GameTests only: `EXILE_GAMETEST_BATCHES=<prefix>,<prefix
 the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Exilecraft-BC27-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Private Linux hosting is documented in [server/README.md](server/README.md). No host has been provisioned.
 
 ## Open work
+
+- [#3831](https://github.com/cybersicilian/exilecraft/issues/3831) — Verify [item tooltips](docs/feedback.md#the-look-of-a-screen-dusk) at GUI scale 3 and narrow widths, including Alt links, gear comparison and custom mod components.
 
 - [#3822](https://github.com/cybersicilian/exilecraft/issues/3822) — Verify Emporium exchanges, literacy, The Fine Print, lab payments and multiplayer with the full pack.
 
