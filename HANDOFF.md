@@ -524,10 +524,10 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - **2026-12-29 15:17 MST** · codex-mcp-client · `h-1aa161` — #3709 Checked 282 embedded archives. **Next:** Verify play after #3750.
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-29 15:12 MST** · codex-mcp-client · `h-afdbaf` — Almanac walking routes 861d6a83b7 (#3737). **Next:** At #3798 deploy Worker before exporter and verify a road detour.
 - **2026-12-29 15:06 MST** · codex-mcp-client · `h-6e6e3b` — Reduced repeated Accessories sorting allocations on both profiles (#3709 #3798). **Next:** Check Create goggles, backtank depletion, restricted slot changes and frame times in play.
 - **2026-12-29 14:49 MST** · codex-mcp-client · `h-57982b` — Material names and apple press #3751. **Next:** Hold 67 decisions for Ian.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-29 14:47 MST** · codex-mcp-client · `h-3f71b2` — Seattle public boards live. **Next:** Pair game, DB and viewer under #3798.
 - **2026-12-29 14:42 MST** · codex-mcp-client · `h-4651e2` — World Map tools 6ff0c2705d (#3737). **Next:** Verify on paired Worker #3798.
 <!-- /composite:deltas -->
