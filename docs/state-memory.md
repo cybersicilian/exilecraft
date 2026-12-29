@@ -189,6 +189,50 @@ took 9.488 and 8.853 ms. These are median thread CPU times over nine alternating
 C1 samples after four warmups. The differences changed direction. Check real
 piston overrides, lava, saves, frame times and process memory after #3750.
 
+### Published .8 replay
+
+Pass the same [Nightly directory](#comparing-the-published-8-client) used in the
+registry comparison. Run the following with Java 21 to compare the packaged
+helpers and the checkout on the same provider files.
+
+```sh
+~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-state-memory.sh "$GAME" --stack "$NIGHTLY8_DIR"
+```
+
+The check verifies the 28 dependency archives including nested providers.
+It replaces Core and Compat with their .8 copies after checking the manifest
+and comparing the two recorded provider classes byte for byte. It checks the
+origin of the packaged plugin and helpers before measuring the hierarchy.
+An invalid manifest and an altered embedded core were rejected separately.
+The order of the 30 recorded mixins comes from .7. Actual .8 order, additional
+hooks, state counts, row occupancy and play memory remain unverified.
+
+Both implementations reproduced the table above. The published full trial
+used 88 bytes per state and 48 per snapshot. The layout with stateSlots used
+80 per state plus cache rows. The newer full-face sharing change affects
+the number of private cache rows, leaving shallow state size unchanged.
+The packaged comparison checks layouts and transformed instructions.
+The full-face execution and concurrent write checks use the checkout.
+
+### Keeping light emission on the state
+
+A private layout probe left the emission integer in place. Moving map color,
+liquid and shape alone left the state at 88 bytes. Including the reaction byte
+reached 80 bytes, or 88 with stateViews. The alternative snapshot held color,
+liquid, shape and reaction alongside the full traits. Its size rose from 48
+to 56 bytes. If the .7 census had one original snapshot per block, one color
+row per block would save an additional 17.95 MiB, four would save 9.67 MiB
+and sixteen would **cost** 23.46 MiB. These scenarios exclude index overhead.
+
+Discarded before implementation. A synthetic probe used padded Java objects,
+64 states per block and 1, 4 or 16 color variants. Each sample read light
+and shape 1,048,576 times with stride 317 over 8,192 or 65,536 states. After
+eight warmups the median of eleven alternating thread CPU samples was slower
+in all twelve comparisons. The six C1 increases ranged from 18.7% to 101.8%
+and the six tiered increases from 14.9% to 56.7%. Emission alone and a mix
+including color, tool, reaction and liquid gave inconsistent results.
+The probe excludes constructor work, real rendering and FPS.
+
 ### Sharing light and shape values
 
 The optional `lighting` mode requires The Sift 2.0.6. It puts emission, shape

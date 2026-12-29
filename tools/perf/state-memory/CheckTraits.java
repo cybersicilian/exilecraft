@@ -31,6 +31,26 @@ public class CheckTraits extends ClassLoader {
         if(n!=16)throw new AssertionError("hooks "+n);
         assert !StateTraitLayout.apply(state);
     }
+    // The newer full-face sharing helper has a different write signature.
+    // Check published layouts without invoking the checkout's slot execution fixture.
+    static void publishedSlots(Map<String,ClassNode> nodes, ClassNode node, String path) throws Exception {
+        for (Class<?> type : new Class<?>[]{StateTraitLayout.class, StateTraits.class,
+                com.cybersicilian.exile_core.client.perf.StateSlots.class,
+                com.cybersicilian.exile_core.mixin.compat.CompatMixinPlugin.class}) {
+            var source = type.getProtectionDomain().getCodeSource().getLocation().toURI();
+            assert java.nio.file.Files.isSameFile(java.nio.file.Path.of(source), java.nio.file.Path.of(path)) : source;
+        }
+        var sparse = new ClassNode();
+        node.accept(sparse);
+        var layouts = new java.util.HashMap<>(nodes);
+        layouts.put(sparse.name,sparse);
+        assert StateTraitLayout.Slots.apply(sparse);
+        assert size(layouts)==120;
+        assert StateTraitLayout.apply(sparse);
+        verify(sparse);
+        assert size(layouts)==80;
+        System.out.println("PASS published .8 helper origins, slots=120 with traits=80");
+    }
     static long[] checks(String[] configs) throws Exception {
         var transformer=OfflineMixin.start(configs.length == 0 ? new String[]{"traits.json"} : configs);
         var nodes = new java.util.HashMap<String,ClassNode>();
@@ -49,7 +69,9 @@ public class CheckTraits extends ClassLoader {
                 assert nodes.values().stream().anyMatch(n -> n.fields.stream().anyMatch(f -> f.name.equals(field))) : field;
         }
         CheckReactions.check(nodes,node,configs.length > 0);
-        if (configs.length > 0) CheckSlots.check(nodes,node);
+        String published = System.getProperty("test.published");
+        if (published != null) publishedSlots(nodes,node,published);
+        else if (configs.length > 0) CheckSlots.check(nodes,node);
         if (configs.length > 0) CheckLighting.check(nodes,node);
         long before = size(nodes);
         if (configs.length > 0) checkViewFlag(nodes, before);

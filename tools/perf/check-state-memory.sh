@@ -2,6 +2,10 @@
 # Offline Java 21 only. No game, agent attachment to a client or registry bootstrap.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
+if (( $# > 3 )) || [[ $# -gt 1 && $2 != --stack ]]; then
+    echo "Expected GAME [--stack [NIGHTLY8_DIR]]" >&2
+    exit 1
+fi
 game=$(cd "${1:?Pass the installed .minecraft directory}" && pwd)
 root=${EXILE_OFFLINE_SOURCE:-$PWD}
 core=mods/exile-core/src/main/java/com/cybersicilian/exile_core
@@ -38,7 +42,7 @@ compiler=(javac -J-Xmx180m -J-XX:ActiveProcessorCount=1 -J-XX:TieredStopAtLevel=
     "$root/tools/perf/frames/OfflineMixin.java" tools/perf/state-memory/*.java
 "${compiler[@]}" -cp "$out:$cp" -d "$out/options" tools/perf/options/{CheckOptimizationOptions,CheckSlotPins}.java "$root"/tools/perf/options/{LoadingModList,ModFileInfo}.java
 if [[ ${2:-} == --stack ]]; then
-    python3 -B tools/perf/state-memory/stack.py "$game" "$out"
+    python3 -B tools/perf/state-memory/stack.py "$game" "$out" "${@:3}"
     "${compiler[@]}" -cp "$out:$cp" -d "$out" "$root/$core"/client/perf/{ClientStateId,ShapeCaches,PhysicsRows}.java \
         "$root/$core"/mixin/compat/{neoforge/StateIdMixin,sable/SharedPhysicsMixin,ferritecore/ShapeCacheMixin}.java
 fi
@@ -56,6 +60,10 @@ for test in CheckSelectors CheckTraits; do
 done
 if [[ ${2:-} == --stack ]]; then
     "${jvm[@]}" -cp "$out/options:$out:$cp" CheckSlotPins
+    if (( $# == 3 )); then
+        "${jvm[@]}" -javaagent:probe.jar -cp "$out/exile_core.jar:$out:$(cat stack.cp):$cp" \
+            -Dtest.published="$out/exile_core.jar" CheckTraits stack-*.json
+    fi
     "${jvm[@]}" -javaagent:probe.jar -cp "$out:$(cat stack.cp):$cp" CheckTraits stack-*.json
     java -ea -XX:ActiveProcessorCount=1 -Xbatch -XX:CICompilerCount=2 -XX:+UseSerialGC -Xmx96m -cp "$out:$cp" CheckSlots
     java -ea -XX:ActiveProcessorCount=1 -Xbatch -XX:CICompilerCount=2 -XX:+UseSerialGC -Xmx96m -javaagent:probe.jar -cp "$out:$cp" CheckLighting
