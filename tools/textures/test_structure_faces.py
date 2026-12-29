@@ -11,10 +11,13 @@ import structure_faces as art
 class StructureFacesTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.faces = dict(art.sprites())
+        cls.outputs = list(art.sprites())
+        cls.faces = dict(cls.outputs)
         cls.images = {p.stem: np.asarray(im) for p, im in cls.faces.items()}
 
     def test_grid_and_ownership(self):
+        self.assertEqual(len(self.outputs), len(self.faces))
+        self.assertEqual(len(self.images), len(self.faces))
         table = Path(__file__).parent / "block_drafts/faces.json"
         fitted = {k for group in json.loads(table.read_text()).values()
                   for cell in group["cells"] for k in cell}
@@ -25,9 +28,9 @@ class StructureFacesTest(unittest.TestCase):
                 self.assertIsNotNone(im.getcolors(16))
                 alpha = set(self.images[path.stem][:, :, 3].flat)
                 self.assertEqual(alpha, {0, 255} if path.stem in art.WEBS else {255})
-                texture = path.relative_to(path.parents[1] if path.parent.name == "trap" else path.parent)
-                ns = path.parts[path.parts.index("assets")+1]
-                self.assertNotIn(f"{ns}:block/{texture.with_suffix('')}", fitted)
+                ns = path.parts[path.parts.index("assets") + 1]
+                texture = "/".join(path.with_suffix("").parts[path.parts.index("textures") + 1:])
+                self.assertNotIn(f"{ns}:{texture}", fitted)
 
     def test_trap_variants(self):
         root = art.WILD.parents[1]
@@ -80,4 +83,3 @@ class StructureFacesTest(unittest.TestCase):
             variant = self.images[prefix + "_dark_stone_bricks"]
             changed = int(np.any(bricks != variant, axis=2).sum())
             self.assertTrue(10 <= changed <= 60, changed)
-

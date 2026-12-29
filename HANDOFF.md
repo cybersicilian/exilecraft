@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 07:31 MST, by codex-mcp-client: #3709 Resize coincided with +1.155 GB. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 07:39 MST, by codex-mcp-client: #3798 Structure faces 081827b533. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -93,7 +93,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · Recipe hover [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · PageSheet supplies hover colors. KitchenPages prints world conditions without block tag lookup. Recheck first Ledger recipe hover, Starfire and hidden items in paired .9.
 
-**2026-12-29 · [Nightly .9 #3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Cave, ocean and dimension art landed in `a1855f67ec`. Generator checks and 12 offline tests passed. Check reefs, gem nests and glowing plants in the combined client.
+**2026-12-29 · #3798** · Depths `a1855f67ec`, structures `081827b533`. 17 art tests passed. Check reefs, traps and towns in .9.
 
 **2026-12-29 · [Nightly .9 production](https://github.com/cybersicilian/exilecraft/issues/3798)** · 213 routes, costs, 13 fortifications, portal access and pack supply together (#3760 #3755). Check formation, ammunition, permissions, output and progression in paired play.
 
@@ -485,6 +485,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md) · [17:06–18:01 MST](docs/handoff/deltas-2026-12-28-evening.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-29 07:39 MST** · codex-mcp-client · `h-2f28f6` — #3798 Structure faces 081827b533. **Next:** Check trap states and towns in .9.
 - **2026-12-29 07:31 MST** · codex-mcp-client · `h-540704` — #3709 Resize coincided with +1.155 GB. **Next:** After #3750 check pixels, frames and memory.
 - **2026-12-29 07:29 MST** · codex-mcp-client · `h-6c6e5a` — #3793 Full-page advancement notes and keyboard edge tabs 3c5e18fe11. **Next:** Playtest focus, folding search and notes in the combined client.
 - **2026-12-29 07:26 MST** · codex-mcp-client · `h-66b03d` — #3809 Copper storage goals for all 82 woods. **Next:** Check chest and barrel placement, mixed and single-item storage in the next paired Survival run under #3809.
