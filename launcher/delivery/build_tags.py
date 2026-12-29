@@ -3,6 +3,7 @@ import re
 import subprocess
 
 from pack_version import pack_version
+from release_notes import check_notes
 
 REMOTE = "https://github.com/cybersicilian/exilecraft.git"
 
@@ -23,6 +24,10 @@ def git(*args):
 def ensure_tag(version, archive, items, *, build=None, manifest=None, source=None):
     """Check a public tag, optionally creating it from an explicitly selected build commit."""
     tag = name(version, build)
+    # Both share and publish (including explicit --note overrides) pass here.
+    # Existing tags can be checked without supplying new notes.
+    if items:
+        check_notes(items)
     ref = "refs/tags/" + tag
     if (build is None) != (manifest is not None):
         raise ValueError("Expected a pack manifest or a launcher build")
@@ -40,8 +45,8 @@ def ensure_tag(version, archive, items, *, build=None, manifest=None, source=Non
     elif not local:
         if not source:
             raise ValueError(f"Missing {tag}. Supply --push-tag-from with the exact build commit.")
-        if not items or any(not isinstance(t, str) or not t.strip() or "\n" in t or "\r" in t for t in items):
-            raise ValueError("Supply single-line player notes for the new build tag")
+        if not items:
+            raise ValueError("Supply player-facing notes for the new build tag")
         title = f"Launcher {version} · Build {build}" if build else "Modpack " + version
         notes = "\n".join("- " + item for item in items)
         receipt = "\n".join(f"{k}: {v}" for k, v in hashes.items())

@@ -65,7 +65,7 @@ Finder and Explorer use the icon inside the downloaded application.
 ## Git build tags
 
 For the public host, run the operator from the Exilecraft Git checkout. Keep
-`build_tags.py` beside `cloud.py`. Capture the full commit SHA of the **actual
+`build_tags.py` and `release_notes.py` beside `cloud.py`. Capture the full commit SHA of the **actual
 build inputs** before building. If the build included uncommitted edits, first
 preserve that exact source tree in a release commit. Never infer the source
 from the current branch tip at publication time.
@@ -95,14 +95,7 @@ Use the current operator kit. No separate website deployment is needed for a rel
 - `share` reads the matching `Launcher <version>` entry in the packaged JAR’s `changes.json`.
   Only its player-facing items, version, build and verified tag go to the website. The ZIP's conditional
   replacement also selects its release history. Native wrappers use the same signed update.
-- For every new public pack, review the gameplay changes since the previous build.
-  Write one short bullet per player-visible change. Say what players can do, where
-  they will notice it, or which problem the fix addresses. Avoid private labels,
-  filenames, raw commit messages, file totals and claims of unverified outcomes.
-- For longer lists, start adjacent notes with the same short topic, for example
-  `Industry — Fit tools to formed machines.` The site groups consecutive notes
-  under one heading. Use `Before you play — ` for save or upgrade instructions.
-  Plain bullets still work. The launcher displays the complete text.
+- Follow the [player changelog style](#player-changelog-style) for each pack and launcher release.
 - `publish` automatically reads the matching modpack entry in `launcher/changes.json`
   by `versionId` and, when pinned, exact `manifest`. Use a unique version for a new
   release. The standalone operator can supply one or more `--note` arguments instead.
@@ -125,6 +118,28 @@ build or move a tag to edit prose.
 
 Check `/changelog` against the release receipt. The local `test_delivery.py`
 exercises launcher replacement, promotion, rollback, rejected writes and older publishers.
+
+## Player changelog style
+
+Use the Nightly .8 and .9 entries in [changes.json](../changes.json) as the model for every channel and launcher update. The same lines appear in the launcher, on the website and in the release tag.
+
+1. Compare the previous published tag with the actual build, including any client or server overrides. Cover what players can do, what they’ll see and which problems were fixed. Leave out work in progress, issue numbers, file counts and internal test results. Qualify experimental support. Never turn a proposed optimization into a measured gain.
+2. Put required actions first under `Before you play — `. Name the setting to change and what happens to existing worlds. Check compatibility for this release before recommending a fresh world. Omit this section when there’s nothing to do.
+3. Write short, complete sentences. Give the useful detail first, such as a key, menu path, location or ingredient. Use in-game names and keep related actions together. A fix should identify the symptom and when it happened.
+4. Write up to 20 bullets, one per line. Use `Topic — Sentence.` throughout a longer release. Keep each topic together and spell it consistently. Up to four notes can be plain sentences. Use the same format for repeated `--note` arguments, which replace the saved list.
+
+For example, `Party & atlas — Press M to open the atlas, then F to bring your party into view.` A short fix can stand alone, such as `Shift-clicking beads out of a chest now clears the slot immediately.`
+
+Prepare the matching modpack entry with its `versionId` and `items`. Leave off `date` while drafting so the launcher omits it. At release, check the copy against the final build, add the publication date in the existing format and record the manifest and archive from the receipt. Launcher entries need a date and the exact `Launcher <version>` name. Keep historical snapshots unchanged.
+
+Run from the repository root before publishing.
+
+```sh
+python3 -B launcher/delivery/release_notes.py
+node launcher/delivery/test_releases.mjs
+```
+
+The public tag step checks the actual submitted lines, including overrides and the packaged launcher's notes. Review the wording and factual claims separately. After publication, compare the new entry, date and tag on `/changelog` and `/download#changelog` with the receipt and check both filters.
 
 ## Included multiplayer server
 

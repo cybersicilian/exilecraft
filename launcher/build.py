@@ -64,8 +64,10 @@ def build(temp, out, tests, https, delivery, access=None):
     with zipfile.ZipFile(gson(temp)) as lib:
         lib.extractall(classes, [n for n in lib.namelist() if n.startswith("com/google/gson/")])
     shutil.copy(ROOT / "LICENSE-Gson.txt", classes)
-    for item in ("changes.json","update.pub"):
-        shutil.copy(ROOT/item,classes)
+    from delivery.release_notes import offline_history
+    history = offline_history(json.loads((ROOT / "changes.json").read_text()))
+    (classes / "changes.json").write_text(json.dumps(history, ensure_ascii=False), encoding="utf-8")
+    shutil.copy(ROOT / "update.pub", classes)
     assets = ROOT.parent / "pack/config/fancymenu/assets"
     for name in ("exilecraft_title.jpg", "exilecraft_logo.png"):
         shutil.copy(assets / name, classes)

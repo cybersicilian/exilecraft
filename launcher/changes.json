@@ -3,6 +3,32 @@
   "version": "1.1.5",
   "entries": [
     {
+      "name": "Modpack 0.1.0-alpha.20261227.9",
+      "versionId": "0.1.0-alpha.20261227.9",
+      "items": [
+        "Before you play — Back up your world before updating. For multiplayer, use Nightly .9 on both your computer and the server.",
+        "Controls & feats — Press J to open the Ledger. Tap H for a how-to card or hold it to watch the demonstration.",
+        "Controls & feats — Hold your sprint key to run sideways, backward or diagonally. Sprint jumps follow the direction you’re moving.",
+        "Controls & feats — All 356 feats are available at character creation and on level-up. Hold Alt + Use to see which actions your feats unlock for the target.",
+        "First shelter — Follow Landfall to whittle pegs and weave panels. You can make both a Wattle Door and a Straw Bed on a bare 2×2 stump.",
+        "First shelter — Recipe diagrams now fit the spaces you’ve unlocked on your stump. The Ledger places ingredients in those same spaces when you fill a recipe.",
+        "First shelter — Use a loose item on a stockpile floor to start a crate. Each crate holds up to a quarter stack of one item. Check the tally at a corner post with an empty hand.",
+        "Food & medicine — Hold Alt and press your Ledger key to open Meals. See how many calories you have left and how recent meals affect skill XP. Hover over food for serving sizes and nutrients.",
+        "Food & medicine — Take yarrow for infection, meadowsweet for food poisoning or chime lily for lung sickness. One dose halves the time left. Brew all three in a clay cauldron for Fever tonic to clear an infection.",
+        "Ledger & Diary — Search advancements with Ctrl+F or Cmd+F. Choose Plan ahead to see later chapters and queue goals. Close the Ledger to see your next step. The queue clears when you leave the world.",
+        "Ledger & Diary — Open a quest in your Diary to find the person who gave it to you. Search past conversations to read their directions again.",
+        "Party & atlas — Invite nearby players from the Ledger. When you trade, both players confirm the offer. If either offer changes, both players must confirm again.",
+        "Party & atlas — Press M to open the atlas, then F to bring your party into view. Press P or middle-click to mark explored ground for 15 seconds. With Waymark, Shift-click to share a pin.",
+        "Party & atlas — Follow up to three gold quest markers on the atlas. A seal marks an unanswered summons. With Waymark, your compass can point you toward an active objective.",
+        "Towns & trade — Open World → Towns in the Ledger to check relations between towns, see how the locals feel about you and look up any fines you owe.",
+        "Towns & trade — Trade at local counters in small settlements. Check what’s in stock and how many beads you’ll pay before you buy.",
+        "Gear & inventory — Wear a hat or disguise over your helmet in the head vanity slot. Shift-click a hat to put it on.",
+        "Gear & inventory — Shift-clicking beads out of a chest now clears the slot immediately. Drag a stack across the crafting grid to split it. The recipe checks once you finish.",
+        "Gear & inventory — Wands, staves, instruments and workshop tools now show their individual parts and materials.",
+        "Lighting — Exile Lantern reduces flicker when you look across brick or stone at a shallow angle."
+      ]
+    },
+    {
       "name": "Modpack 0.1.0-alpha.20261227.8",
       "versionId": "0.1.0-alpha.20261227.8",
       "manifest": "69531844ea992b77a791329cb9f1b63aa7f716d536911a738040f20cad726aaa",

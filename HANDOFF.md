@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 06:24 MST, by codex-mcp-client: #3808 Knapping, carving and forge target names moved from the work grid to Jade. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 06:27 MST, by codex-mcp-client: #3706 #3798 Drafted Nightly .9 and checked public pack and launcher notes. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**2026-12-29 · [Player changelogs](launcher/delivery/README.md#player-changelog-style) · [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Use the .9 draft in launcher/changes.json and current operator kit including release_notes.py. Review the final build and save guidance before publishing. Date and pin the released entry for offline history. No Worker deploy required.
 
 **2026-12-29 · [Effect memory](docs/cave-effects.md#shared-color-storage) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Both profiles share one scratch color across five effects. Verify Iris, portals and frame times.
 
@@ -450,6 +452,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 [28 December, 23:12–23:47 MST](docs/handoff/deltas-2026-12-28-23.md)
 
+- **2026-12-29 06:27 MST** · codex-mcp-client · `h-143bdb` — #3706 #3798 Drafted Nightly .9 and checked public pack and launcher notes. **Next:** Check final .9 content, date and pin the entry at release.
 - **2026-12-29 06:24 MST** · codex-mcp-client · `h-ca2fb4` — #3808 Knapping, carving and forge target names moved from the work grid to Jade. **Next:** Verify selection, empty targets and steep views in the next client (#3808). **Issues:** opened #3808.
 - **2026-12-29 02:22 MST** · codex-mcp-client · `h-201eb7` — #3805 Wearable slots, clothing use and survival menu checks. **Next:** Run the full-pack wearable GameTests and verify clothing swaps, flight, buoyancy and visual hints in .9 under #3805. **Issues:** opened #3805.
 - **2026-12-29 01:22 MST** · codex-mcp-client · `h-bd9288` — #3706 Deployed and verified the 16-release changelog on both production routes. **Next:** Next signed launcher picks up offline notes.

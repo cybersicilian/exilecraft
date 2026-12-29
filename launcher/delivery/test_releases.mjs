@@ -1,7 +1,7 @@
 import {readFileSync} from "node:fs";
 import {archiveNotes} from "./release_archive.mjs";
 import assert from "node:assert/strict";
-import {releaseSections} from "./releases.mjs";
+import {packRelease,releaseSections} from "./releases.mjs";
 import {page} from "./page.mjs";
 
 const current={title:"Nightly · 0.1.0-alpha.20261227.8",tag:"modpack-v0.1.0-alpha.20261227.8",
@@ -81,3 +81,31 @@ const opening="3791a699670c87b3c31f7e9068910c8d0f6b61ee410a70e17a31cc57bd91fc32"
 const legacy=await releaseSections({head:async()=>null,get:async key=>key==="channels/nightly"?
   {uploaded:new Date(),json:async()=>({manifest:opening})}:null},"player");
 assert.ok(legacy.log.includes(archiveNotes.get("modpack-v0.1.0-alpha.20261227").items[0]));
+
+// Exercise every authored, topic-formatted release without an archive override.
+for (const entry of launcher.entries) {
+  if (!entry.items.some(line=>line.includes(" — "))) continue;
+  const fresh={...current,tag:"modpack-v9.9.9",title:entry.name};
+  const rendered=await history(entry.items,fresh);
+  const topics=[...new Set(entry.items.map(item=>item.split(" — ")[0]))];
+  const escaped=text=>text.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
+  assert.deepEqual([...rendered.log.matchAll(/<h4>(.*?)<\/h4>/g)].map(m=>m[1]),topics.map(escaped));
+  assert.deepEqual([...rendered.log.matchAll(/<li>(.*?)<\/li>/g)].map(m=>m[1]),
+    entry.items.map(line=>escaped(line.slice(line.indexOf(" — ")+3))));
+  assert.equal(rendered.log.includes('class="notice"'),topics[0]==="Before you play");
+  for (const route of ["changelog",undefined])
+    assert.ok(page("/download","example.test",rendered,route).includes(rendered.log));
+}
+console.log("PASS new release topics and text on both routes without archive overrides");
+
+const versionId="0.1.0-alpha.20261227.9";
+const ninth=launcher.entries.find(entry=>entry.versionId===versionId);
+const tag="modpack-v"+versionId;
+const [published]=await packRelease({},"channels/nightly",null,null,
+  {manifest:"new-nightly",versionId},ninth.items,tag);
+assert.deepEqual(published.items,ninth.items);
+assert.ok(!archiveNotes.has(tag));
+const preview=await history(published.items,published);
+assert.ok(preview.log.includes(`/tree/${tag}"`));
+assert.ok(preview.log.includes('<div class="notice"><h4>Before you play</h4>'));
+console.log("PASS Nightly .9 publish and render without a website update");
