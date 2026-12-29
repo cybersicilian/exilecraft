@@ -29,6 +29,14 @@ public final class CheckCompactArchives extends JarInJarDependencyLocator {
     private static final List<JarContents> OPEN = new ArrayList<>();
     private static int files, classes, overlays, backed;
 
+    private static final com.sun.management.ThreadMXBean STATS =
+            ManagementFactory.getPlatformMXBean(com.sun.management.ThreadMXBean.class);
+
+    private static long descriptors() {
+        return ManagementFactory.getOperatingSystemMXBean() instanceof com.sun.management.UnixOperatingSystemMXBean unix
+                ? unix.getOpenFileDescriptorCount() : -1;
+    }
+
     private static long used() {
         System.gc();
         return ManagementFactory.getMemoryMXBean().getHeapMemoryUsage().getUsed();
@@ -132,10 +140,13 @@ public final class CheckCompactArchives extends JarInJarDependencyLocator {
         boolean measure = Boolean.getBoolean("measureArrays");
         long arraysBefore = measure ? arrays() : 0;
         long before = used();
+        long allocated = STATS.getCurrentThreadAllocatedBytes(), cpu = STATS.getCurrentThreadCpuTime();
         long start = System.nanoTime();
         service.scanMods(List.copyOf(mods), pipeline);
         long elapsed = (System.nanoTime() - start) / 1_000_000;
-        System.out.printf("stage ms=%d%n", elapsed);
+        long bytes = STATS.getCurrentThreadAllocatedBytes() - allocated;
+        System.out.printf("stage ms=%d cpu=%.2fms allocated=%.3fMiB%n", elapsed,
+                (STATS.getCurrentThreadCpuTime() - cpu) / 1e6, bytes / 1048576.);
         var digest = MessageDigest.getInstance("SHA-256");
         for (var path : jars) {
             loader.loadModFileFrom(parent(path.getFileSystem().getPath("/")),
@@ -144,6 +155,7 @@ public final class CheckCompactArchives extends JarInJarDependencyLocator {
         }
         String hash = HexFormat.of().formatHex(digest.digest());
         long delta = used() - before;
+        System.out.println("open descriptors=" + descriptors());
         if (measure) System.out.printf("byte arrays %.2f MiB delta%n", (arrays() - arraysBefore) / 1048576.);
         System.out.printf("archives=%d staged=%d entries=%d classes=%d overlays=%d heap=%.2f MiB hash=%s%n",
                 OPEN.size(), backed, files, classes, overlays, delta / 1048576., hash);

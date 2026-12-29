@@ -38,7 +38,64 @@ Of the nested archive channels, 471 lead to UnionFS embedded file metadata (220.
 and 283 to ZipFS channels under JarJar (122.06 MiB). A separate 0.92 MiB byte channel
 served an active looping sound. These are attribution figures, not guaranteed savings.
 
-## After .7: prioritize the largest nested archives
+## One archive channel per copy
+
+**File-backed mods** in both .8 clients now opens each selected nested JAR
+once for staging. SecureJarHandler 3.0.8 routes a UnionFS entry through
+ZipFS's in-memory byte channel. On this loader, opening a stream and calling
+`Files.mismatch` twice inflated the archive three times. The 24.45 MiB Create
+Aeronautics dependency alone allocated about 49 MiB per open in a Java 21
+probe. Simulated and Sable followed the same pattern.
+
+The locator now rewinds the same channel to check the staged file and its
+published URI separately against the exact bytes it copied. Two 32 KiB
+buffers serve the entire scan. The copy must match the declared size and
+both comparisons must reach EOF together. A change of file type, size,
+modification time or file key during staging prevents registration under
+the original lookup key. Staging uses one snapshot, so it cannot detect
+a replacement invisible to the filesystem's metadata. Keep mod files
+unchanged during startup. No shared archive paths or stale files are used.
+Of the first 93 staged entries, 16 are duplicate copies by filename and
+digest. Their parent lookups, paths and cleanup remain independent.
+
+| Platform or available Unix descriptors | Minimum entry | Maximum entries | Staged on the .7 input |
+|---|---:|---:|---:|
+| Windows or at least 2,048 spare | 64 KiB | 128 | 128 |
+| 1,024 to 2,047 spare | 128 KiB | 96 | 93 |
+| Below 1,024 or unknown on Unix | 512 KiB | 64 | 37 |
+
+The highest tier uses 97.53 MiB of temporary storage on these inputs,
+up from 94.20 MiB. Both the 128 MiB total attempt limit and the 256 MiB
+minimum free space check at each copy remain. Set
+`-Dexilecraft.optimize.archives=false` to bypass staging. The legacy
+`-Dexilecraft.keepNestedArchives=true` also works.
+
+On the Mac, the real FML opener and SecureJarHandler resolved all 194 archives.
+Both profiles matched the previous digest for 35,198 entries including 29,547
+classes and one multi-release selection. Each row uses a fresh Java 21 process
+with a 256 MiB heap and Serial GC compacting at every full collection. The
+first two rows use the locator at `b64105398`. The middle tier used a soft
+descriptor limit of 1,800 and the lowest tier used 960. Staging allocation counts bytes allocated on the
+discovery thread only. Retained heap measures the increase after collection
+for discovery **and** reading all entries.
+
+| Profile and plan | Files staged | Allocated during staging, MiB | Retained heap, MiB | Open descriptors |
+|---|---:|---:|---:|---:|
+| Normal, previous | 93 | 594.580 | 34.34 | 368 |
+| Compact, previous | 93 | 594.582 | 34.34 | 368 |
+| Normal, middle | 93 | 205.765 | 34.34 | 368 |
+| Compact, lowest | 37 | 174.752 | 62.29 | 256 |
+| Normal, highest | 128 | 214.223 | 27.77 | 438 |
+| Compact, highest | 128 | 214.223 | 27.76 | 438 |
+
+The middle tier isolates the cost of reopening the archive. The additional
+35 files in the highest tier explain the retained heap reduction and the 70
+extra descriptors. Normal JVM exit emptied the isolated staging directory.
+These measurements do not establish a change in whole-process RAM or startup
+time. Check Windows handles, temporary storage, peak footprint and two joins
+with the combined client before drawing an 8 GB conclusion.
+
+## Earlier comparison of 37 and 93 staged archives
 
 The .7 package has 194 direct nested JARs. Expanding the file-backed set from 37 to 93 uses
 94.20 MiB of temporary storage instead of 80.18 MiB. The policy caps attempted bytes at 128 MiB.
@@ -57,9 +114,9 @@ The two Compact rows are medians of three separate Java 21 processes each. Timed
 rule saves a further 28 MiB in this workload. The live game also uses native memory and OS
 file cache. Measure its footprint, handle count and GC pauses after a combined build.
 
-This replay used 112 more open file descriptors (369 versus 257). On Unix, if fewer than 1,024
+The earlier replay used 112 more open file descriptors (369 versus 257). On Unix, if fewer than 1,024
 descriptors remain before staging or the count is unavailable, the client keeps the old 512 KiB
-minimum and 64-file limit. Windows uses the expanded limits. Confirm handle use, cleanup,
+minimum and 64-file limit. The new Windows plan is described above. Confirm handle use, cleanup,
 resource reloads, two joins and sustained play on the actual 8 GB target.
 
 ## Java 21 offline results for .7
@@ -80,8 +137,8 @@ graphics budgets and frame stalls need a new measurement. No 8 GB acceptance cla
   file-backed copy and registers the resulting URI for round trips. The backing path changes,
   while FML still owns parent association, dependency selection and verification. It never adds
   a mod to the discovery pipeline. Retest this behavior on loader upgrades.
-* Both production client profiles stage declared direct archives of at least 128 KiB when expanded. The limits are 96
-  candidates, 128 MiB attempted and at least 256 MiB free at each copy. The .6 test staged 37 files
+* Both production client profiles use the [descriptor tiers](#one-archive-channel-per-copy) above.
+  The .6 test staged 37 files
   totaling 80.18 MiB. Fresh temporary directories avoid reuse of stale binaries. Java removes
   the files on normal exit. A hard kill may leave temporary files. Unavailable storage and the
   JVM option `-Dexilecraft.keepNestedArchives=true` use ordinary discovery.
@@ -104,9 +161,11 @@ The full loader still needs a boot test.
 set -eu
 tmp=$(mktemp -d)
 cp="$tmp:$PWD/mods/exile-earlywindow/src/main/resources:$(paste -sd: mods/exile-core/build/moddev/gameTestServerLegacyClasspath.txt)"
-javac -proc:none --release 21 -cp "$cp" -d "$tmp" tools/perf/CheckCompactArchives.java \
+javac -proc:none -sourcepath '' --release 21 -cp "$cp" -d "$tmp" tools/perf/{CheckCompactArchives,CheckArchiveCopy}.java \
   mods/exile-earlywindow/src/main/java/com/cybersicilian/exile_earlywindow/CompactArchives.java
 cd "$tmp"
+java -ea -Xmx128m --add-opens java.base/java.lang.invoke=ALL-UNNAMED -cp "$cp" \
+  com.cybersicilian.exile_earlywindow.CheckArchiveCopy
 check_archives() {
   local compact=$1 keep=$2
   shift 2
@@ -126,8 +185,14 @@ The fixture supplies FML's launch flags in an isolated JVM. Normal exit left the
 
 For a byte-array count add `-DmeasureArrays=true` to the test JVM, with a writable temporary
 directory. JFR counts objects after collection inside this test process. The fourth argument
-can require an exact staged count after the expected digest. For the .7 fixture, expect 93
-with expanded limits, 37 under the Unix limit and zero for opt-out, non-production, server or failed staging.
+can require an exact staged count after the expected digest. For the .7 fixture, expect
+128, 93 or 37 according to the descriptor tiers, or zero for opt-out, non-production,
+server or failed staging. To reproduce the staging table, use
+`-Xmx256m -XX:+UseSerialGC -XX:MarkSweepAlwaysCompactCount=1 -XX:ActiveProcessorCount=1 -XX:TieredStopAtLevel=1`
+for the staged cases only. Keep the larger heap for stock and use a fresh JVM per profile.
+On Unix, run the middle and low cases in separate subshells with soft descriptor limits of
+1,800 or 960 and `-XX:-MaxFDLimit`. The fixture also tests gate boundaries and short,
+extra and changed bytes at buffer boundaries.
 Run the unavailable-storage control without the JFR option since JFR itself needs temporary space.
 
 ## Combined build checks

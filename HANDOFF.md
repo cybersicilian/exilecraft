@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 19:25 MST, by codex-mcp-client: Added matched face bake and retention checks for #3709. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 19:36 MST, by codex-mcp-client: Reduced nested archive staging allocation and retained heap in both profiles (#3709). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -120,7 +120,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-28 · Nightly .8 [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · [Detailed state and pending checks](docs/handoff/nightly-8-state-2026-12-28.md).
 
-Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{earlywindow, compat, core, frontier, legends, tinkers, wilderness} together. Exclude native diagnostics from timings. Five [native rendering](docs/native-rendering.md) hooks passed offline. Check both clients live. Verify [states and physics](docs/memory-budget.md), [shape sharing](docs/memory-budget.md#block-shape-caches), [shape unions](docs/memory-budget.md#combining-shapes), [property layouts](docs/memory-budget.md#ferritecore-property-layouts), [tag resets](docs/memory-budget.md#registry-tags), [text](docs/shared-text.md), [model and blockstate files, Punchy IDs](docs/model-files.md) (28 Dec · 4.06 MiB heap in replay, live results pending), [archives](docs/compact-archives.md), [tints](docs/compact-memory.md), [Punchy and meshes](docs/mesh-memory.md), HUD, frames, uploads, scanner logout, overrides, F3+T, shaders, [ship smoke](docs/performance.md#sable-particle-contacts), Ichor and NeoVitae.
+Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{earlywindow, compat, core, frontier, legends, tinkers, wilderness} together. Exclude native diagnostics from timings. Five [native rendering](docs/native-rendering.md) hooks passed offline. Check both clients live. Verify [states and physics](docs/memory-budget.md), [shape sharing](docs/memory-budget.md#block-shape-caches), [shape unions](docs/memory-budget.md#combining-shapes), [property layouts](docs/memory-budget.md#ferritecore-property-layouts), [tag resets](docs/memory-budget.md#registry-tags), [text](docs/shared-text.md), [model and blockstate files, Punchy IDs](docs/model-files.md) (28 Dec · 4.06 MiB heap in replay, live results pending), [archives](docs/compact-archives.md#one-archive-channel-per-copy) (128 staged in both profiles, 6.57–6.58 MiB less retained, 70 more descriptors, check Windows handles), [tints](docs/compact-memory.md), [Punchy and meshes](docs/mesh-memory.md), HUD, frames, uploads, scanner logout, overrides, F3+T, shaders, [ship smoke](docs/performance.md#sable-particle-contacts), Ichor and NeoVitae.
 
 **2026-12-28 · [Creation balance](docs/characters.md#boons-and-flaws) · [#3749](https://github.com/cybersicilian/exilecraft/issues/3749)** · Silver Tongue and Notorious cancel for standing. Run [paired trials](docs/creation-playtests.md) and three GameTests on matching builds.
 
@@ -350,6 +350,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md) · [17:06–18:01 MST](docs/handoff/deltas-2026-12-28-evening.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-28 19:36 MST** · codex-mcp-client · `h-ad8065` — Reduced nested archive staging allocation and retained heap in both profiles (#3709). **Next:** Keep #3750 paused.
 - **2026-12-28 19:25 MST** · codex-mcp-client · `h-ee7a55` — Added matched face bake and retention checks for #3709. **Next:** Keep #3750 paused.
 - **2026-12-28 19:15 MST** · codex-mcp-client · `h-f4c531` — Sampled queued GeckoLib points directly in both profiles (#3709). **Next:** Keep #3750 paused.
 - **2026-12-28 18:55 MST** · codex-mcp-client · `h-4a6795` — Added the disabled faceOrder trial and four-way baked model replay for #3709. **Next:** Keep separate from quadFaces until combined CPU is understood.
