@@ -72,7 +72,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-28 · Towns #3800** · .9 Ledger → World → Towns, desk and law links. Java 21 and offline checks passed. Paired play pending.
 
-**2026-12-28 · [Player changelog](launcher/delivery/README.md#automatic-website-releases) · [#3706](https://github.com/cybersicilian/exilecraft/issues/3706)** · All 16 releases through Nightly .8 and launcher 1.1.5 revised. Local Worker and R2 replay passed, 70 bullets, 16 tag links, filters at 320/390/1280 px. Pending Worker deployment and next signed launcher.
+**2026-12-29 · [Player changelog](https://mc.iancaltabiano.com/changelog) · [#3706](https://github.com/cybersicilian/exilecraft/issues/3706)** · Live Worker cf17406d-a8a2-426a-8c6a-a9835aa2e481. Production matched 16 releases, 70 bullets and 21 headings on both routes. Filters passed at 320/390/1280 px. Site-only patch from 7800e3f37 on the live baseline (7f38b7c66 plus existing RAM copy). Previous Worker 2e99cb0d-4c70-4806-91fa-4affea4e223f. Offline copy awaits next signed launcher.
 
 **2026-12-28 · [#3797](https://github.com/cybersicilian/exilecraft/issues/3797)** · Court letters and active destinations on M. Waymark earns one bearing. Core, Commons, Legends and Wilderness passed targeted javac and three selection tests.
 
@@ -438,6 +438,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 ## Deltas
 
+- **2026-12-29 01:22 MST** · codex-mcp-client · `h-bd9288` — #3706 Deployed and verified the 16-release changelog on both production routes. **Next:** Next signed launcher picks up offline notes.
 - **2026-12-29 01:06 MST** · codex-mcp-client · `h-1b0539` — #3798 Intact crossings, protected timber and dimension-scoped DT growth. **Next:** Fresh terrain and paired tree checks in .9 (#3798, #3497).
 
 - **2026-12-28 23:47 MST** · codex-mcp-client · `h-9a33a2` — #3790 Fitted door, bed and sleeping bag recipes use parts directly. **Next:** Run ShelterGameTest, WhittleGameTest and Survival checks in the combined .9 build.
