@@ -7,6 +7,7 @@ import com.cybersicilian.exile_core.body.BodyClientState;
 import com.cybersicilian.exile_core.body.BodyInit;
 import com.cybersicilian.exile_core.body.GeigerCounterItem;
 import com.cybersicilian.exile_core.body.BodySync;
+import com.cybersicilian.exile_core.body.RemedyItem;
 import com.cybersicilian.exile_core.client.SprintGate;
 import com.cybersicilian.exile_core.hud.client.Bezel;
 import java.util.function.Function;
@@ -38,6 +39,8 @@ public final class BodyClient {
 
     public static void init(IEventBus modBus) {
         modBus.addListener((RegisterGuiLayersEvent e) -> e.registerAboveAll(LAYER, BodyClient::render));
+        modBus.addListener((net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.Item e) ->
+                e.register(RemedyItem::tint, RemedyItem.items()));
         HudFigure.init(modBus);
         SprintGate.add(p -> BodyClientState.get().noSprint());
         // The Geiger counter's needle (#2769): its model overrides read the dial's reading in units.

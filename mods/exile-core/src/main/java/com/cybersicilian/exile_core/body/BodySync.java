@@ -16,7 +16,7 @@ import net.minecraft.resources.ResourceLocation;
  * are bit sets by part ordinal; {@code sick} is a bit set by sickness ordinal.
  */
 public record BodySync(boolean present, float[] fractions, int bandaged, int splinted, int sick,
-                       float blur, boolean noSprint, boolean nausea) implements CustomPacketPayload {
+                       float blur, boolean noSprint, boolean nausea, int load, long medicines) implements CustomPacketPayload {
     public static final Type<BodySync> TYPE =
             new Type<>(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "body"));
 
@@ -30,18 +30,20 @@ public record BodySync(boolean present, float[] fractions, int bandaged, int spl
                 buf.writeFloat(s.blur);
                 buf.writeBoolean(s.noSprint);
                 buf.writeBoolean(s.nausea);
+                buf.writeByte(s.load);
+                buf.writeVarLong(s.medicines);
             },
             buf -> {
                 boolean present = buf.readBoolean();
                 float[] f = new float[BodyPart.values().length];
                 for (int i = 0; i < f.length; i++) f[i] = buf.readFloat();
                 return new BodySync(present, f, buf.readVarInt(), buf.readVarInt(), buf.readVarInt(),
-                        buf.readFloat(), buf.readBoolean(), buf.readBoolean());
+                        buf.readFloat(), buf.readBoolean(), buf.readBoolean(), buf.readUnsignedByte(), buf.readVarLong());
             });
 
-    public static final BodySync EMPTY = new BodySync(false, filled(1f), 0, 0, 0, 0, false, false);
+    public static final BodySync EMPTY = new BodySync(false, filled(1f), 0, 0, 0, 0, false, false, 0, 0);
 
-    // Preserve the low sickness bits and packet shape. The upper half marks field care, with
+    // Preserve the low sickness bits. The upper half marks field care, with
     // no countdown traffic. An older save or packet has no relief flags.
     private static final int CARE_SHIFT = 16;
 
@@ -69,6 +71,7 @@ public record BodySync(boolean present, float[] fractions, int bandaged, int spl
     /** Equal up to a small change in health, so the server does not resend every second. */
     public boolean sameAs(BodySync o) {
         if (o == null || present != o.present || bandaged != o.bandaged || splinted != o.splinted || sick != o.sick
+                || load != o.load || medicines != o.medicines
                 || noSprint != o.noSprint || nausea != o.nausea || Math.abs(blur - o.blur) > 0.01f) return false;
         for (int i = 0; i < fractions.length; i++) if (Math.abs(fractions[i] - o.fractions[i]) > 0.005f) return false;
         return true;

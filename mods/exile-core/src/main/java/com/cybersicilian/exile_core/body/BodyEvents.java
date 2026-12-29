@@ -75,6 +75,7 @@ public final class BodyEvents {
         if (!(event.getLevel() instanceof ServerLevel level)) return;
         for (ServerPlayer player : level.players()) {
             if (!player.isSleeping()) continue;
+            HerbalCare.sleep(player);
             // Room protection is local. The home score travels with the player and needs a separate bed check.
             boolean atHome = player.getSleepingPos().filter(pos -> Sleep.sleptAtHome(player, pos)).isPresent();
             double home = atHome ? ExileXp.of(player).homeScore() : 0;
@@ -92,6 +93,7 @@ public final class BodyEvents {
 
     static void update(ServerPlayer player) {
         BodyData d = ExileBody.data(player);
+        HerbalCare.tick(player, d.medicine);
         long now = player.level().getGameTime();
         BodyHealth body = ExileBody.backend.read(player);
         if (body != null) {
@@ -112,11 +114,13 @@ public final class BodyEvents {
                 }
             }
             if (d.wounds.tick(body, 1, ExileBody.cfg(), () ->
-                    SicknessSources.warded(player, Sickness.INFECTION) ? 0 : Characters.sicknessScale(player, Sickness.INFECTION))) {
+                    SicknessSources.warded(player, Sickness.INFECTION) ? 0 : Characters.sicknessScale(player, Sickness.INFECTION)
+                            * HerbalCare.susceptibility(d.medicine))) {
                 ExileBody.sicken(player, Sickness.INFECTION);
             }
             double since = (now - d.lastHurtTick) / 20.0;
-            Map<BodyPart, Double> healed = Treatments.rest(body, d.wounds, 1, since, d.penalties.healing(), ExileBody.cfg());
+            Map<BodyPart, Double> healed = Treatments.rest(body, d.wounds, 1, since, d.penalties.healing()
+                    * (d.medicine.active(com.cybersicilian.exile.rules.body.Herbalism.Herb.GOLDENROD) ? 1.5 : 1), ExileBody.cfg());
             healed.forEach((p, h) -> ExileBody.backend.heal(player, p, h.floatValue()));
             d.previous = body.copy();
         }
@@ -141,7 +145,7 @@ public final class BodyEvents {
                 player.drop(off, true);
             }
         }
-        if (p.nausea() && !player.hasEffect(MobEffects.CONFUSION) && player.getRandom().nextInt(20) == 0) {
+        if (p.nausea() && !HerbalCare.settled(ExileBody.data(player).medicine) && !player.hasEffect(MobEffects.CONFUSION) && player.getRandom().nextInt(20) == 0) {
             player.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 160, 0, false, false, true));
         }
     }
@@ -169,7 +173,8 @@ public final class BodyEvents {
         }
         int sick = BodySync.conditions(d.sicknesses);
         BodyPenalties p = d.penalties;
-        BodySync msg = new BodySync(body != null, f, bandaged, splinted, sick, (float) p.visionBlur(), !p.sprint(), p.nausea());
+        BodySync msg = new BodySync(body != null, f, bandaged, splinted, sick, (float) p.visionBlur(), !p.sprint(),
+                p.nausea() && !HerbalCare.settled(d.medicine), d.medicine.load(), d.medicine.mask());
         if (msg.sameAs(d.last)) return;
         d.last = msg;
         ToClient.send(player, msg);

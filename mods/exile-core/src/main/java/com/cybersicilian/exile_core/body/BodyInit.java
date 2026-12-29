@@ -47,6 +47,7 @@ public final class BodyInit {
     public static void init(IEventBus modBus, net.neoforged.fml.ModContainer container) {
         ExileBody.SETTINGS.register(container, modBus);
         ATTACHMENTS.register(modBus);
+        HerbalMedicine.init();
         ITEMS.register(modBus);
         GeigerCounterItem.COMPONENTS.register(modBus);   // the dial's reading (#2769)
         modBus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1")
@@ -55,6 +56,9 @@ public final class BodyInit {
             if (e.getTabKey() == CreativeModeTabs.COMBAT) {
                 e.accept(BANDAGE.get());
                 e.accept(SPLINT.get());
+            }
+            if (e.getTabKey() == CreativeModeTabs.FOOD_AND_DRINKS) {
+                HerbalMedicine.creative(e);
             }
             if (e.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) e.accept(GEIGER_COUNTER.get());
         });

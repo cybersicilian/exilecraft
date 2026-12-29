@@ -164,6 +164,17 @@ final class BodyPage {
     private static int condition(LedgerCtx c, LocalPlayer p, BodySync s) {
         int x = c.rx(), y = c.top() + 20;
         c.header(tr("condition"), x);
+        if (s.load() > 0 || s.medicines() != 0) {
+            int left = x + w() - 54;
+            c.g().renderItem(new ItemStack(Items.GLASS_BOTTLE), left, c.top());
+            for (int i = 0; i < 6; i++) {
+                int at = left + 17 + 6 * i;
+                c.g().fill(at, c.top() + 4, at + 4, c.top() + 12, FADED);
+                c.g().fill(at + 1, c.top() + 5, at + 3, c.top() + 11,
+                        i < s.load() ? (i >= 4 ? RED_INK : INK) : 0xffead9b4);
+            }
+            c.hot().add(left, c.top(), 54, 16, null, com.cybersicilian.exile_core.body.RemedyItem.status(s));
+        }
         int from = y;
         for (Sickness k : Sickness.values()) if ((s.sick() & 1 << k.ordinal()) != 0) y = sickness(c, k, s.relieved(k), x, y);
         if (s.noSprint()) y = state(c, effect(MobEffects.MOVEMENT_SLOWDOWN), tr("no_sprint"), x, y);

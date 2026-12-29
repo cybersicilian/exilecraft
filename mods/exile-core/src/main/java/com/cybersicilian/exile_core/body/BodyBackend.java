@@ -38,6 +38,8 @@ public interface BodyBackend {
     /** Gives {@code medicine} to the store's pain state; false when the store keeps none. */
     default boolean medicate(ServerPlayer player, Medicine medicine) { return false; }
 
+    default boolean revive(ServerPlayer player) { return false; }
+
     /** The store without part health: hurts become plain vanilla damage. */
     BodyBackend NONE = new BodyBackend() {
         @Override public boolean present() { return false; }

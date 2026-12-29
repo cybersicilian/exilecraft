@@ -112,6 +112,15 @@ public final class FirstAidBackend implements BodyBackend {
         model.scheduleResync();
     }
 
+    @Override
+    public boolean revive(ServerPlayer player) {
+        if (!(model(player) instanceof ichttt.mods.firstaid.common.damagesystem.PlayerDamageModel m)
+                || !m.canGiveUp() || m.getUnconsciousTicks() <= 0) return false;
+        m.revivePlayer(player);
+        m.scheduleResync();
+        return true;
+    }
+
     /**
      * Core's brews in place of First Aid's medicines (#1796): the same pain state, through First Aid's own medicine
      * context, so its HUD drops, pain suppression, addiction and withdrawal follow as if its item had been used.

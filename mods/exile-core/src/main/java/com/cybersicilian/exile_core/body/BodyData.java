@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.body;
 
 import com.cybersicilian.exile.rules.Toxins;
 import com.cybersicilian.exile.rules.body.BodyHealth;
+import com.cybersicilian.exile.rules.body.Herbalism;
 import com.cybersicilian.exile.rules.body.BodyPart;
 import com.cybersicilian.exile.rules.body.BodyPenalties;
 import com.cybersicilian.exile.rules.body.Sickness;
@@ -16,6 +17,7 @@ import net.neoforged.neoforge.common.util.INBTSerializable;
  * itself lives in First Aid's damage model; Core only keeps what First Aid has no idea of.
  */
 public final class BodyData implements INBTSerializable<CompoundTag> {
+    public final Herbalism medicine = new Herbalism();
     final Wounds wounds = new Wounds();
     final Sicknesses sicknesses = new Sicknesses();
     /** Mercury and arsenic the body holds from what it ate (#981, {@link MetalLoad}). */
@@ -65,6 +67,12 @@ public final class BodyData implements INBTSerializable<CompoundTag> {
             m.putInt("arsenic", metals.arsenic());
             tag.put("metals", m);
         }
+        if (medicine.mask() != 0 || medicine.burden() > 0) {
+            CompoundTag doses = new CompoundTag();
+            medicine.save((h, seconds) -> doses.putInt(h.id, seconds));
+            doses.putInt("burden", medicine.burden());
+            tag.put("medicine", doses);
+        }
         return tag;
     }
 
@@ -81,6 +89,12 @@ public final class BodyData implements INBTSerializable<CompoundTag> {
             if (!sick.contains(s.id())) continue;
             CompoundTag t = sick.getCompound(s.id());
             sicknesses.restore(s, t.getDouble("exposure"), t.getDouble("remaining"), t.getBoolean("relieved"));
+        }
+        CompoundTag doses = tag.getCompound("medicine");
+        medicine.restoreLoad(doses.getInt("burden"));
+        for (var h : Herbalism.Herb.values()) {
+            medicine.finish(h);
+            medicine.restore(h, doses.getInt(h.id));
         }
         CompoundTag m = tag.getCompound("metals");
         metals = new Toxins.Load(m.getInt("mercury"), m.getInt("arsenic"));

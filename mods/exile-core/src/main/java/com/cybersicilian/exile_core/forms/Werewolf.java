@@ -57,6 +57,8 @@ public final class Werewolf {
      */
     public static boolean beast(ServerPlayer p) {
         if (!Forms.has(p, FORM)) return false;
+        if (com.cybersicilian.exile_core.body.ExileBody.data(p).medicine.active(
+                com.cybersicilian.exile.rules.body.Herbalism.Herb.WOLFSBANE)) return false;
         if (modShape != null) return modShape.test(p);
         if (!night(p)) return false;
         boolean called = Forms.state(p).calledNight == nightOf(p), full = p.level().getMoonPhase() == 0;

@@ -148,6 +148,14 @@ public final class SpecimenPage {
         int w = x1 - x, half = (w - 10) / 2;
         plates.wash(PlateInk.wash(p.track()));   // the sketch washed in watercolour as far as the specimen is studied
         title(g, font, p, x, x1, top);
+        if (book == Book.HERBARIUM) {
+            var herb = com.cybersicilian.exile_core.body.HerbalPlants.page(p.look());
+            if (herb != null) {
+                g.renderItem(new ItemStack(com.cybersicilian.exile_core.body.BodyInit.BANDAGE.get()), x1 - 16, top + 9);
+                hot.add(x1 - 16, top + 9, 16, 16, null,
+                        com.cybersicilian.exile_core.body.RemedyItem.notes(herb, p.track().studies()));
+            }
+        }
         STUDY.track(g, font, p.track(), x, top + 28, w, hot);
 
         List<FormattedCharSequence> habits = lines(font, p, Field.BEHAVIOUR, "habits", half), account = lines(font, p, Field.LORE, "account", half);

@@ -90,6 +90,11 @@ public final class Specimens {
         });
     }
 
+    /** Called once per new preparation, using the harvested plant's page even when it has been dried. */
+    public static void experiment(ServerPlayer p, ItemStack plant) {
+        if (!(p instanceof FakePlayer)) SpecimenBook.of(plant).ifPresent(s -> study(p, s));
+    }
+
     private static void study(ServerPlayer p, Specimen s) {
         if (Bestiary.dazed(p, 1) <= 0) return;
         ResourceLocation id = ResourceLocation.parse(s.id());
