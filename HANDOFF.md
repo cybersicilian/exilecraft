@@ -512,9 +512,9 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-29 12:49 MST** · codex-mcp-client · `h-c7643a` — #3755 Field Guide, workshop supplies, herbal art, pot exchange and raid trials. **Next:** Test Survival supply and live raids after clearance. **Issues:** opened #3755.
 - **2026-12-29 12:26 MST** · codex-mcp-client · `main` `de3565b`→`181f15d` (3 commits) · `h-78e4ad` — #3823 House of Boul clock summons, modded masonry and fixtures, revised cases. 23 offline tests pass. **Next:** Combined playtest including clock, migration, warrants and gallery. **Decided:** One saved site. Only refit matching old stones.
 - **2026-12-29 12:15 MST** · codex-mcp-client · `main` `49dd8e1`→`f4d2732` (9 commits) · `h-df79da` — #3709 Two neighbor layouts rejected. Census fixture saved 129.53 MiB heap with three opt-ins. **Next:** Recheck work/rowcost/full at fixed heap when admitted. Live occupancy and FPS after #3750. **Decided:** Keep original lookups and .9 defaults.
-- **2026-12-29 12:02 MST** · codex-mcp-client · `main` `dac0969`→`de3565b` (10 commits) · `h-b1880b` — #3709 Reuse overlapping template palettes. **Next:** #3798 Check placement and RAM. **Decided:** Bound reuse at 96.
-- **2026-12-29 11:39 MST** · codex-mcp-client · `h-eeb77b` — Desktop Changelog #3706 groups notes by topic and highlights player actions. **Next:** Include in the next authorized signed launcher update.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-29 12:02 MST** · codex-mcp-client · `h-b1880b` — #3709 Reuse overlapping template palettes. **Next:** #3798 Check placement and RAM.
+- **2026-12-29 11:39 MST** · codex-mcp-client · `h-eeb77b` — Desktop Changelog #3706 groups notes by topic and highlights player actions. **Next:** Include in the next authorized signed launcher update.
 - **2026-12-29 11:32 MST** · codex-mcp-client · `h-a0c867` — #3823 House of Boul. **Next:** Combined arch, town and council playtest. **Issues:** opened #3823.
 - **2026-12-29 11:24 MST** · codex-mcp-client · `h-db8c9f` — #3709 Neighbor scan verified 435 .8 jars. **Next:** Replay work/neighborcheck after queue clears.
 - **2026-12-29 11:02 MST** · codex-mcp-client · `h-546fdd` — World map routes and live caravan cargo 856826de58. **Next:** #3737 #3798 Verify fog, loads and arrival in paired .9.
@@ -524,7 +524,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-29 10:41 MST** · codex-mcp-client · `h-4e6c55` — #3816 Corner Posts 570e955f19. **Next:** Check all four posts under a low roof in #3798.
 - **2026-12-29 10:37 MST** · codex-mcp-client · `h-b40293` — #3814 One-click Website sign-in. **Next:** At #3798 follow server/README.md Paired Activation.
 - **2026-12-29 10:36 MST** · codex-mcp-client · `h-043012` — #3709 Neighbor layout measured, private draft uncompiled after queue timeout. **Next:** Run work/neighbours/evidence.zip replay.sh when capacity permits.
-- **2026-12-29 10:32 MST** · codex-mcp-client · `h-f8c8f6` — #3816 Private tally tiers. **Next:** Pair Core for #3798.
 <!-- /composite:deltas -->
 
 ## Updating this document
