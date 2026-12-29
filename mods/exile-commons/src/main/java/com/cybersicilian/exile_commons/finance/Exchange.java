@@ -15,7 +15,7 @@ public final class Exchange {
     static final String CASH = "beads", HOARD = "f1", TOWN = "treasury";
     static final Gson JSON = new Gson();
     public enum Trade { HOARD, VENTURE, SHOP, WORKSHOP, FACTORY, TRADER, BANK, COOP, BROKER, INSURER, FUND, INDEX, EXCHANGE, CORPORATION }
-    enum News { CHARTER, WAGES, RETURN, EATEN, SALVAGE, DISPUTE, RUN, DEFAULT, LIQUIDATED, DIVIDEND, ELECTION, EXPANSION, MERGER, RECOVERY, AUDIT, MARGIN }
+    enum News { CHARTER, WAGES, RETURN, EATEN, SALVAGE, DISPUTE, RUN, DEFAULT, LIQUIDATED, DIVIDEND, ELECTION, EXPANSION, MERGER, RECOVERY, AUDIT, MARGIN, WRIT, LAPSED }
     static final class Firm {
         int id, scale = 1, missed;
         Trade kind;
@@ -45,6 +45,7 @@ public final class Exchange {
     public Map<String,String> heirs = new TreeMap<>();
     Map<String,Long> quotes = new TreeMap<>();
     long danger;
+    public Expeditions writs=new Expeditions();
     public Concessions shops=new Concessions();
     Perils perils=new Perils();
     public Projects projects=new Projects();
@@ -82,6 +83,7 @@ public final class Exchange {
         x.projects.restore();
         x.perils.restore();
         x.shops.restore();
+        x.writs.restore();
         x.audit();
         return x;
     }
@@ -124,6 +126,7 @@ public final class Exchange {
     }
     void audit() {
         shops.audit(this);
+        writs.audit(this);
         if(projects.debt!=0) {
             var debt=deals.get(projects.debt);
             require(debt!=null && debt.kind()==Contracts.Kind.SOVEREIGN && debt.live() && debt.writer().equals(TOWN) &&
@@ -152,7 +155,7 @@ public final class Exchange {
         for(var d:deals.values()) {
             String escrow=lock(d.id());
             long pledged=switch(d.kind()) {
-                case PUT,SWAP,CREDIT,POLICY,CALAMITY -> d.face();
+                case PUT,SWAP,CREDIT,POLICY,CALAMITY,WRIT -> d.face();
                 default -> 0L;
             };
             if(d.live()) pledged+=switch(d.kind()) {
@@ -338,6 +341,7 @@ public final class Exchange {
             case "found" -> "Two founder shares cost "+multiplyExact(2,number(a[2]))+" beads. Filing costs 1 at charter "+(a.length==4?a[3]:"1")+". "+DISCLOSURE;
             case "take","offer","forward" -> {
                 Contracts.Deal d=deals.get(a[0].equals("take")?(int)number(a[1]):next-1);
+                if(d.kind()==Contracts.Kind.WRIT) yield "Bounty "+d.face()+" locked until day "+d.end()+". Venture pays "+d.fee()+" on signing. Report a new restless dead resolution here. No prize after combat halves the award. Officer takes a quarter, prior kin claims a third on recovered heirlooms. No report, no award.";
                 if(d.kind()==Contracts.Kind.CALAMITY) yield "Lock "+d.face()+" until day "+d.end()+". If the town buys, earn "+d.fee()+" and pay one bead per unit destroyed in the first flood, wildfire or tornado with losses. War and plague excluded.";
                 if(d.kind()==Contracts.Kind.FUTURE) yield "Face "+d.face()+" · initial margin "+ceilDiv(d.face(),4L)+
                     " · fee "+d.fee()+" · full payment on day "+d.end()+". A missed call closes the lot at the local fixing.";
@@ -348,6 +352,7 @@ public final class Exchange {
                     "Fee "+d.fee()+" paid on signing by the taker. Collateral stays locked. Rights expire at dawn.");
             }
             case "will" -> "Assets, orders and debts pass together when this sleeper leaves the register.";
+            case "file" -> "Release the award and publish the outcome. The venture keeps only the balance after wages, restitution and its signing fee.";
             case "sponsor" -> "Seven days at "+a[1]+". Pay the town four beads and the keeper two now. Earn one per twenty in receipts. A change of keeper suspends commissions. No refund if the shop closes.";
             case "subscribe" -> "One local public works loan up to this limit. Seven days at 5% rounded up. The town may default. Cash stays available. Use unsubscribe now before funding to revoke.";
             case "unsubscribe" -> "Cancel the standing instruction. Signed debt stays in force.";
@@ -403,6 +408,7 @@ public final class Exchange {
                     require(a.length==4,"buy/sell cN quantity price");
                     order(actor,a[1],op.equals("buy"),number(a[2]),number(a[3]));
                 }
+                case "file" -> writs.file(this,who,(int)number(a[1]));
                 case "sponsor" -> {
                     require(!actor.equals(who),"Use manage charter-number sponsor counter");
                     shops.sign(this,firm(Integer.parseInt(actor.substring(1))),a[1]);

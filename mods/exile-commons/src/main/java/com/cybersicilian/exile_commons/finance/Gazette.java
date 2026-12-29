@@ -7,7 +7,7 @@ import static com.cybersicilian.exile_commons.finance.Exchange.*;
 final class Gazette {
     record Quote(long issued,long bid,long ask,long depth,List<long[]> tape) {}
     record Filing(int id,Trade kind,long cash,long reserve,long income,long wages,long inputs,long fees,long debt,
-                  long dividends,long newsDay,News news,boolean failed,Quote common,Quote preferred,List<List<Object>> terms,List<long[]> basket,long[] desk,Projects.Notice project,List<Perils.Entry> incidents,Concessions.Report counter,long[] corporate) {}
+                  long dividends,long newsDay,News news,boolean failed,Quote common,Quote preferred,List<List<Object>> terms,List<long[]> basket,long[] desk,Projects.Notice project,List<Perils.Entry> incidents,Concessions.Report counter,long[] corporate,Expeditions.Return voyage) {}
     private static long corporate(Exchange b,Firm issuer,String asset) {
         long units=0;
         for(var e:b.owners(asset+issuer.id).entrySet()) {
@@ -54,7 +54,7 @@ final class Gazette {
             out.add(new Filing(f.id,f.kind,b.cash(f.key()),f.reserve,f.income,f.wages,f.inputs,f.fees,
                     Contracts.due(b,f.key()),f.paid,f.newsDay,f.news,f.failed,quote(b,"c"+f.id),quote(b,"p"+f.id),terms,portfolios.get(f.key()),
                     Banking.registrar(f)?new long[]{f.missed,Banking.cushion(f),Banking.liquid(b,f)}:null,f.id==1?b.projects.last:null,
-                    f.id==1&&!incidents.isEmpty()?incidents:null,b.shops.report(f.id),new long[]{corporate(b,f,"c"),corporate(b,f,"p")}));
+                    f.id==1&&!incidents.isEmpty()?incidents:null,b.shops.report(f.id),new long[]{corporate(b,f,"c"),corporate(b,f,"p")},b.writs.last(f.key())));
         }
         return JSON.toJson(out);
     }
@@ -68,6 +68,7 @@ final class Gazette {
             lines.add("Day "+e.day()+" · "+e.cause()+" · "+e.lost()+" units lost · indemnity "+e.paid());
             if(e.cause()==Perils.Cause.SACK) lines.add("Tithe: Arson is covered. Arson with a flag is foreign policy.");
         }
+        b.writs.describe(who,lines);
         b.shops.describe(b,lines);
         b.dispatches.read(b.day,lines);
         if(b.projects.last!=null) lines.add(b.projects.text());

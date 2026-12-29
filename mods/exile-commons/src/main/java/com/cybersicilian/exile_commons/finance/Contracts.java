@@ -6,7 +6,7 @@ import static java.lang.Math.*;
 
 /** Written terms are immutable. An offer locks the writer's leg before it is advertised. */
 final class Contracts {
-    enum Kind { CALL, PUT, FORWARD, FUTURE, BOND, SOVEREIGN, CONVERTIBLE, MORTGAGE, LOAN, SHORT, POLICY, SWAP, CREDIT, SAVINGS, CALAMITY }
+    enum Kind { CALL, PUT, FORWARD, FUTURE, BOND, SOVEREIGN, CONVERTIBLE, MORTGAGE, LOAN, SHORT, POLICY, SWAP, CREDIT, SAVINGS, CALAMITY, WRIT }
     record Deal(int id,Kind kind,String writer,String holder,String asset,long units,long price,long fee,long end,long opened) {
         boolean live() { return !holder.isEmpty(); }
         long face() { return multiplyExact(units,price); }
@@ -108,10 +108,11 @@ final class Contracts {
         String escrow=lock(id);
         boolean goods=kind==Kind.FUTURE||kind==Kind.FORWARD||kind==Kind.SWAP;
         if(goods) require(b.quotes.containsKey(asset) && !asset.equals(CASH),"No local commodity fixing");
-        else if(kind==Kind.SOVEREIGN||kind==Kind.SAVINGS||kind==Kind.CREDIT||kind==Kind.CALAMITY||kind==Kind.POLICY||kind==Kind.BOND)
+        else if(kind==Kind.SOVEREIGN||kind==Kind.SAVINGS||kind==Kind.CREDIT||kind==Kind.WRIT||kind==Kind.CALAMITY||kind==Kind.POLICY||kind==Kind.BOND)
             require(asset.equals(CASH),"Use beads");
         else b.security(asset);
         switch(kind) {
+            case WRIT -> require(units==1 && days>=2 && price>=8 && fee*4<=price,"Writ needs a bounty of eight or more and a fee up to a quarter");
             case CALAMITY -> require(units==1 && days==7 && fee*4<=price,"Offer calamity beads 1 cap premium 7 with premium at most a quarter of cap");
             case SOVEREIGN -> require(who.equals(TOWN),"Town only");
             case BOND -> require(who.startsWith("f"),"Corporate issuer only");
@@ -123,7 +124,7 @@ final class Contracts {
         }
         switch(kind) {
             case CALL,SHORT,CONVERTIBLE,MORTGAGE,LOAN,FUTURE,FORWARD -> b.send(who,escrow,asset,units);
-            case PUT,SWAP,POLICY,CREDIT,CALAMITY -> b.pay(who,escrow,face);
+            case PUT,SWAP,POLICY,CREDIT,CALAMITY,WRIT -> b.pay(who,escrow,face);
             default -> { }
         }
         b.deals.put(id,d);
@@ -137,6 +138,7 @@ final class Contracts {
         require(b.invited.getOrDefault(d.id,who).equals(who),"Private forward");
         if(d.debt()) b.pay(who,d.writer,d.face());
         else {
+            if(d.kind==Kind.WRIT) b.writs.depart(b,d,who);
             if(d.kind==Kind.CALAMITY) require(who.equals(TOWN),"Only the town owns these stores");
             if(d.kind==Kind.POLICY) require(who.startsWith("f")&&b.firm(Integer.parseInt(who.substring(1))).kind==Trade.VENTURE,"Expedition cover only");
             switch(d.kind) {
@@ -174,6 +176,7 @@ final class Contracts {
         b.deals.put(d.id,d.sign(who,d.opened));
     }
     static void remove(Exchange b,Deal d) {
+        if(d.kind==Kind.WRIT) b.writs.expire(b,d);
         b.deals.remove(d.id); b.invited.remove(d.id); b.calls.remove(d.id);
         b.resale.remove(d.id); b.basis.remove(d.id); b.lastSale.remove(d.id);
     }

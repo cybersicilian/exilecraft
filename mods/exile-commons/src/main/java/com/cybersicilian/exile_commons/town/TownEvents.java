@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_commons.town;
 
 import java.util.List;
+import com.cybersicilian.exile_commons.finance.Households;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 /**
@@ -11,6 +12,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 public final class TownEvents {
     /** Implement what you need; every method does nothing by default. */
     public interface Listener {
+        default void households(Settlement town, Households budgets) {}
         default void arrived(Settlement town, Townsperson person) {
         }
 
@@ -36,6 +38,10 @@ public final class TownEvents {
 
     public static void register(Listener listener) {
         LISTENERS.add(listener);
+    }
+
+    public static void households(Settlement town, Households budgets) {
+        for (Listener listener : LISTENERS) listener.households(town, budgets);
     }
 
     public static void arrived(Settlement town, Townsperson person) {

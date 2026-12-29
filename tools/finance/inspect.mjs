@@ -14,8 +14,14 @@ try {
     p.setDefaultTimeout(60000);
     await p.goto(site+'/economy',{waitUntil:"domcontentloaded"});
     await p.locator('#capital').click();
-    assert.equal(await p.locator('#filings details:visible').count(),process.env.WORKS?4:3);
+    assert.equal(await p.locator('#filings details:visible').count(),process.env.WORKS?5:3);
     if(process.env.WORKS){
+      await p.locator('[name=q]').fill('heirloom');
+      const expedition=p.locator('#filings details:visible');
+      assert.equal(await expedition.count(),1);
+      await expedition.locator('summary').click();
+      assert.match(await expedition.innerText(),/8 net/);
+      if(out&&width!==320)await p.screenshot({path:out+'/venture-'+width+'.png',fullPage:true});
       await p.locator('[name=q]').fill('smelter');
       const store=p.locator('#filings details:visible');
       assert.equal(await store.count(),1);
@@ -47,7 +53,15 @@ try {
     }
     await p.locator('#filings summary').nth(1).click();
     assert.equal(await p.locator('#filings details[open]').count(),1);
+    const current=p.locator('#filings details[open]');
+    for(const title of ['Operations','Capital','Ownership','Common'])
+      assert.equal(await current.getByRole('table',{name:title,exact:true}).count(),1);
+    assert.match(await current.innerText(),/shares in these trades/);
     if(out&&width!==320&&!process.env.CHAIN)await p.screenshot({path:out+'/finance-'+width+'.png',fullPage:true});
+    if(out&&width!==320&&!process.env.CHAIN){
+      await current.locator('.accounts').evaluate(element=>element.scrollIntoView({block:"start"}));
+      await p.screenshot({path:out+'/accounts-'+width+'.png',fullPage:true});
+    }
     const sizes=await p.evaluate(()=>[document.body.scrollWidth,document.querySelector('#filings').scrollWidth,document.querySelector('#filings').clientWidth]);
     console.log(width,sizes,errors);assert(sizes[0]<=width && sizes[1]<=sizes[2]+1);
     await p.locator('[name=q]').fill('hoard');
@@ -58,6 +72,15 @@ try {
     await p.reload();
     assert(await p.locator('#filings').isVisible());
     const book=p.locator('[name=book]');
+    await book.selectOption("Compare");
+    await p.locator('[name=q]').fill('widows');
+    const comparison=p.locator('#comparison [data-balance]:visible');
+    assert.equal(await comparison.count(),1);
+    await comparison.locator('button').click();
+    assert.equal(await book.inputValue(),"");
+    assert.equal(await p.locator('[name=q]').inputValue(),'widows');
+    assert.equal(await p.locator('#filings details[open]:visible').count(),1);
+    await p.locator('[name=q]').fill('');
     for(const [kind,n] of Object.entries({Funds:1,Banks:1,News:3})){
       await book.selectOption(kind);
       assert.equal(await p.locator('#filings details:visible').count(),n);

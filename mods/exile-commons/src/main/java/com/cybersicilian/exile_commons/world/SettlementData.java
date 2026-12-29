@@ -229,6 +229,19 @@ public final class SettlementData extends SavedData {
         return markerShops.get(level.getServer().getTickCount(), town, t -> TownShops.keepers(level, t));
     }
 
+    /** A result is carried by the character. No public news until they return. */
+    public boolean witnessedDelve(UUID actor,long day,boolean rest,boolean prize,boolean kin) {
+        String officer="p"+actor;
+        for(Town town:towns.values()) if(town.finance.writs.carries(officer)) {
+            var draft=town.finance.draft();
+            if(!draft.writs.witness(draft,officer,day,rest,prize,kin)) return false;
+            town.finance=draft;
+            setDirty();
+            return true;
+        }
+        return false;
+    }
+
     /** Only local facts cross the module boundary. Settlement of stores cover
      * remains in custody until the next authoritative treasury close. */
     public void incident(Town town, com.cybersicilian.exile_commons.finance.Perils.Cause cause, long day, long lost) {

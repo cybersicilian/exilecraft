@@ -57,7 +57,7 @@ public final class Projects {
     }
     public boolean eligible(Exchange b) {
         return debt==0 && (last==null || last.day<b.day) && b.day>=barredUntil && b.deals.size()<240 &&
-            b.deals.values().stream().noneMatch(d->d.writer().equals(TOWN)&&d.live());
+            b.deals.values().stream().noneMatch(d->d.writer().equals(TOWN)&&d.live()&&d.debt());
     }
     /** Buy goods the seller already owns. Annal retains its separate caravan schedule. */
     public int procure(Exchange b,Need need,String good,double missing) {
@@ -98,7 +98,7 @@ public final class Projects {
                 long interest=ceilDiv(gross*bid.rate,100L);
                 long before=b.census();
                 for(Deal d:List.copyOf(b.deals.values()))
-                    if(d.writer().equals(TOWN)&&!d.live()) finish(b,d);
+                    if(d.writer().equals(TOWN)&&!d.live()&&d.kind()==Kind.SOVEREIGN) finish(b,d);
                 offer(b,TOWN,Kind.SOVEREIGN,CASH,1,gross,interest,7);
                 debt=b.next-1;
                 take(b,bid.who,b.deals.get(debt));

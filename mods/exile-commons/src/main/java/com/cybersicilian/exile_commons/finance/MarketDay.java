@@ -13,6 +13,7 @@ public final class MarketDay {
     public final Map<String,Long> stock=new TreeMap<>(), prices=new TreeMap<>(), purses=new TreeMap<>();
     public final Map<String,String> counters=new TreeMap<>();
     public final List<Resident> people=new ArrayList<>();
+    public final Households households=new Households();
     public final Set<String> onDuty=new HashSet<>();
     public boolean shortage;
     public long treasury;
@@ -35,13 +36,24 @@ public final class MarketDay {
             before=addExact(before,p.purse);
             purses.put(p.id,p.purse);
         }
+        households.support(this);
         for(Order o:List.copyOf(b.orders.values())) if(c.day-o.day()>=7 && !o.who().startsWith("f"))
             b.cancel(o.who(),o.id());
         if(local && !shortage && b.projects.barredUntil<=b.day && treasury<5 && b.deals.size()<220 && b.deals.values().stream().noneMatch(d->d.writer().equals(TOWN)))
             offer(b,TOWN,Kind.SOVEREIGN,CASH,1,10,1,6);
         if(local) b.shops.staff(b,c.shut?Map.of():counters);
         int active=0;
-        for(Resident p:people) if(p.fed && active++<24) invest(p,c);
+        int start=people.size()>24?floorMod(c.day,people.size()):0;
+        if(local) for(int i=0;i<people.size() && active<24;i++) {
+            Resident p=people.get((start+i)%people.size());
+            if(p.fed && purses.get(p.id)>=households.reserve(p)) {
+                active++;
+                invest(p,c);
+            } else if(purses.get(p.id)<households.reserve(p) && b.hasEstate(p.id)) {
+                active++;
+                households.recover(b,p);
+            }
+        }
         var candidates=people.stream().filter(p->p.fed&&!onDuty.contains(p.id)).toList();
         int crew=0;
         for(Firm f:List.copyOf(b.firms.values())) {
@@ -54,17 +66,20 @@ public final class MarketDay {
                     }
                 }
                 default -> {
-                    if(crew<candidates.size()) operate(f,candidates.get(crew++),c);
+                    if(!b.writs.busy(f.key()) && crew<candidates.size()) operate(f,candidates.get(crew++),c);
                 }
             }
         }
         settle(b);
-        if(local && !shortage && !c.shut) b.perils.insure(b,people.size());
+        if(local && !shortage && !c.shut) {
+            b.perils.insure(b,people.size());
+            b.writs.commission(b,people.size());
+        }
         // Return wages and sale proceeds even when the worker is hungry or no longer investing.
         if(local) for(var p:people) {
             b.projects.mandates.remove(p.id);
             long retained=0;
-            if(shortage && p.fed && p.mood>45 && p.regard>=0 && b.projects.eligible(b)
+            if(shortage && p.fed && purses.get(p.id)>=households.reserve(p) && p.mood>45 && p.regard>=0 && b.projects.eligible(b)
                     && b.projects.mandates.size()<128 && b.cash(p.id)>1) {
                 retained=min(12,b.cash(p.id)/2);
                 b.projects.authorize(b,p.id,retained);
@@ -90,12 +105,13 @@ public final class MarketDay {
     }
 
     private void invest(Resident p,Conditions c) {
-        long reserve=max(6,min(1_000_000,p.wage)*3);
-        int risk=10+floorMod(p.id.hashCode()+p.trade.hashCode()+p.regard,31);
+        long reserve=households.reserve(p);
+        long purse=purses.get(p.id);
+        int risk=households.risk(p);
         if(b.perils.unrest(b.day)) risk=max(5,risk/2);
-        long budget=local?min(1000,max(0,p.purse-reserve))*risk/100:0;
+        long budget=local?min(1000,max(0,purse-reserve))*risk/100:0;
         if(budget>0) {
-            purses.put(p.id,p.purse-budget);
+            purses.put(p.id,purse-budget);
             b.change(p.id,CASH,budget);
         }
         long funds=b.cash(p.id);
@@ -137,7 +153,7 @@ public final class MarketDay {
             Deal savings=Banking.savings(b,b.cash(p.id));
             if(savings!=null) take(b,p.id,savings);
         }
-        for(Firm f:b.firms.values()) {
+        for(Firm f:households.choices(b,p.id)) {
             if(f.failed || f.id==1) continue;
             String a="c"+f.id;
             long held=b.get(p.id,a);

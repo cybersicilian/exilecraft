@@ -43,6 +43,18 @@ public final class FamilyHooks implements TownEvents.Listener {
     private FamilyHooks() {}
 
     @Override
+    public void households(Settlement town, com.cybersicilian.exile_commons.finance.Households budgets) {
+        Towns.server().ifPresent(server -> {
+            FamilyTree tree=FamilyData.get(server).tree;
+            for(Townsperson p:town.people) {
+                if(p.isChild(town.day)) {
+                    for(UUID parent:tree.parents(p.id)) budgets.dependent("n"+parent);
+                } else tree.spouse(p.id).ifPresent(spouse->budgets.married("n"+p.id,"n"+spouse));
+            }
+        });
+    }
+
+    @Override
     public void dayStepped(Settlement s, Settlement.DayReport report) {
         Optional<MinecraftServer> maybe = Towns.server();
         if (maybe.isEmpty()) return;

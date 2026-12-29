@@ -463,6 +463,46 @@ public final class CheckFinance {
     }
 
 
+    static void writs() {
+        for(var result:Expeditions.Outcome.values()) {
+            reset();
+            trade(A,"found venture 6");
+            int firm=b.next-3;
+            String id="f"+firm;
+            trade(B,"offer writ beads 1 24 2 7");
+            int serial=b.next-1;
+            reject(()->trade(A,"take "+serial));
+            trade(A,"manage "+firm+" take "+serial);
+            assert b.cash(B)==78 && b.cash(id)==10 && b.cash(lock(serial))==24;
+            String filing=b.bulletin();
+            b=b.draft();
+            reject(()->trade(A,"file "+serial));
+            assert !b.writs.witness(b,D,2,true,false,false);
+            if(result==Expeditions.Outcome.LAPSED) {
+                assert !b.writs.witness(b,A,8,true,false,false);
+                b.day=8; settle(b);
+                assert b.cash(B)==102 && b.cash(id)==10 && b.census()==300;
+            } else {
+                assert b.writs.witness(b,A,2,result==Expeditions.Outcome.REST,result!=Expeditions.Outcome.CLEAR,
+                        result==Expeditions.Outcome.KIN);
+                b=b.draft();
+                assert b.bulletin().equals(filing) && !b.writs.witness(b,A,2,true,false,false);
+                b.day=2;
+                reject(()->trade(B,"file "+serial));
+                trade(A,"file "+serial);
+                long award=result==Expeditions.Outcome.CLEAR?12:24;
+                long prior=result==Expeditions.Outcome.KIN?8:0;
+                assert b.cash(TOWN)==prior && b.cash(A)==87+award/4 && b.cash(B)==102-award;
+                assert b.firm(firm).earnings()==award-award/4-prior-2;
+            }
+            assert b.writs.last(id).result()==result && !b.writs.carries(A);
+            reject(()->trade(A,"file "+serial));
+            b.audit();
+        }
+        System.out.println("PASS five writ outcomes, escrow, private proof, kin restitution, reload, wrong filer and duplicate return");
+    }
+
+
     static void world() {
         b=new Exchange();
         var m=dawn(1,false);
@@ -498,6 +538,16 @@ public final class CheckFinance {
         lender.shops.staff(lender,Map.of("smelter","n-smith"));
         lender.act("shop-owner",0,lender.revision,"manage "+shop+" sponsor smelter");
         assert lender.shops.sale(lender,"n-smith",121,121)==6;
+        String officer="p-private";
+        lender.act(officer,40,lender.revision,"deposit 40");
+        lender.act(officer,0,lender.revision,"found venture 6");
+        int charter=lender.next-3;
+        lender.act("shop-owner",0,lender.revision,"offer writ beads 1 24 2 7");
+        int serial=lender.next-1;
+        lender.act(officer,0,lender.revision,"manage "+charter+" take "+serial);
+        assert lender.writs.witness(lender,officer,2,false,true,true);
+        lender.act(officer,0,lender.revision,"file "+serial);
+        assert !lender.bulletin().contains(officer);
         System.out.println("WORKS "+lender.bulletin());
         assert snapshot.contains("basket");
         b.act(A,0,b.revision,"offer call c2 1 3 1 5");
@@ -513,6 +563,6 @@ public final class CheckFinance {
     }
     public static void main(String[] args) {
         if(!CheckFinance.class.desiredAssertionStatus()) throw new IllegalStateException("Enable assertions");
-        orders(); deeds(); obligations(); reports(); recovery(); margins(); longevity(); banking(); resale(); localStores(); projects(); estates(); shifts(); claims(); counters(); world();
+        orders(); deeds(); obligations(); reports(); recovery(); margins(); longevity(); banking(); resale(); localStores(); projects(); estates(); shifts(); claims(); counters(); writs(); world();
     }
 }

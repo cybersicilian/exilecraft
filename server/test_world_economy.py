@@ -24,6 +24,18 @@ class MarketTest(unittest.TestCase):
                          x=-16, z=0, treasury=1234, people=['private'], market=[self.item])
         self.raw = dict(version=1, day=12, towns=[self.town], world='private')
 
+    def test_voyage(self):
+        q=dict(issued=2,bid=0,ask=0,depth=0,tape=[])
+        a=dict(result="KIN",day=12,award=24,wages=6,restitution=8,fee=2)
+        f=dict(id=2,kind="VENTURE",cash=1,reserve=2,income=24,wages=6,inputs=0,fees=10,debt=0,
+               dividends=0,newsDay=12,news="WRIT",failed=False,common=q,preferred=q,terms=[],voyage=a)
+        self.town["filings"]=[f]
+        self.assertEqual(project(self.raw,self.report,{})["finance"][0]["voyage"],a)
+        for bad in [dict(site=22),dict(officer='secret'),dict(wages=3),dict(result=[]),dict(day=13),dict(fee=12),
+                    dict(result="REST"),dict(restitution=9),dict(award=None)]:
+            self.town["filings"]=[f | dict(voyage=a | bad)]
+            self.assertNotIn("finance",project(self.raw,self.report,{}))
+
     def test_counter(self):
         q=dict(issued=2,bid=0,ask=0,depth=0,tape=[])
         c=dict(shop="smelter",end=17,gross=123,earned=6)

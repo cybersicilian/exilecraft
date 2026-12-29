@@ -11,6 +11,7 @@ import com.cybersicilian.exile_core.character.SleeperRegister;
 import com.cybersicilian.exile_core.sim.SimSetup;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import java.util.*;
+import com.cybersicilian.exile.rules.names.TownVoice;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
@@ -63,13 +64,14 @@ final class CountingHouse {
                 action(p,"⇄ Place a Bid","buy c2 1 2",false);
                 action(p,"↑ Offer Shares","sell c2 1 3",false);
                 action(p,"⚒ Fund Public Works","subscribe 10",false);
+                action(p,"⚑ File Expedition Proof","file ",false);
                 action(p,"✎ Take a Deed","take ",false);
                 action(p,"§ Terms and Instructions","help",true);
                 return 1;
             }
             if(input.equals("help")) {
                 for(String s:List.of("found shop 2","buy c2 1 2","sell p2 1 3","cancel 3","elect 2","dividend 2",
-                        "retain 2","expand 2","merge 2 3","relief 10","subscribe 10","unsubscribe now","rumour 9","stock grain 1","deliver grain 1","offer call c2 1 4 1 7","offer calamity beads 1 8 1 7",
+                        "retain 2","expand 2","merge 2 3","relief 10","subscribe 10","unsubscribe now","rumour 9","stock grain 1","deliver grain 1","offer call c2 1 4 1 7","offer calamity beads 1 8 1 7","offer writ beads 1 12 1 14","manage 2 take 5","file 5",
                         "list 5 8","unlist 5","purchase 5","forward 2 ore 1 4 1 7","take 5","close 5","exercise 5","margin 5 2","return 5","assign 5 2","manage 2 offer bond beads 1 8 1 6","manage 2 sponsor smelter","will "))
                     action(p,s,s,false);
                 p.sendSystemMessage(Component.literal("Charters "+Arrays.toString(Exchange.Trade.values())+
@@ -90,6 +92,8 @@ final class CountingHouse {
             var draft=book.draft();
             if(draft.day<0) draft.day=Math.max(0,p.server.overworld().getDayTime()/24000L);
             String order=input.strip().toLowerCase(Locale.ROOT);
+            if(order.startsWith("file ") || order.contains(" take ")) Exchange.require(
+                    draft.day>=p.server.overworld().getDayTime()/24000L,"Wait for the market to open for the day");
             if(order.contains(" sponsor ")) Exchange.require(local(),"An active local counter is required");
             if(order.startsWith("relief ")) Exchange.require(local(),"The treasury is not local");
             if(order.startsWith("will ")) {
@@ -121,6 +125,9 @@ final class CountingHouse {
                         "Not enough unreserved stock or cash");
                 cost=draft.spot(who,good,qty,lot.coins(),(long)market.stock(good),market.treasury(),delta<0);
             } else after=draft.act(who,balance,book.revision,order);
+            if(!book.writs.carries(who) && draft.writs.carries(who))
+                for(var other:data.towns()) Exchange.require(other==t || !other.finance.writs.carries(who),
+                        "Report your other expedition first");
             String result="Ledger "+balance+" → "+after+" · free vault "+book.receipt(who)+" → "+draft.receipt(who);
             if(!signing) {
                 UUID nonce=UUID.randomUUID();
@@ -184,6 +191,7 @@ final class CountingHouse {
                 }
                 MarketDay m=new MarketDay(b);
                 m.local=owned;
+                if(owned) com.cybersicilian.exile_commons.town.TownEvents.households(s,m.households);
                 m.shortage=DailyTick.goods.all().stream().filter(g->g.food()).mapToDouble(g->s.market.stock(g.id())).sum()<s.population();
                 m.treasury=owned?s.market.treasury():0;
                 Map<String,Long> before=new HashMap<>();
@@ -199,6 +207,13 @@ final class CountingHouse {
                             com.cybersicilian.exile_commons.town.Absences.away(s,q) ||
                             q.profession!=null && (Settlement.SIMULATED.test(s) || Settlement.REAL_WORK.test(s,q.profession)))
                         m.onDuty.add("n"+q.id);
+                    var voice=TownVoice.Voice.parse(q.voice).orElseGet(()->TownVoice.forPerson(q.id,q.profession));
+                    m.households.temperament("n"+q.id,switch(voice.temperament()) {
+                        case CAUTIOUS -> -10;
+                        case BRISK -> 8;
+                        case EARNEST -> -3;
+                        default -> 0;
+                    });
                     int regard=q.relationships.values().stream().mapToInt(Integer::intValue).sum();
                     m.people.add(new MarketDay.Resident("n"+q.id,owned?q.purse:0,
                         s.wage(q,DailyTick.professions,DailyTick.goods),(int)q.needs.mood(),
