@@ -31,12 +31,23 @@ public final class RegistrySuppliers {
         }
     }
 
-    private record Target(String mod, String version, int count, boolean items, Call call) {
+    private record Target(String mod, String version, int count, String result, Call call) {
+        Target(String mod, String version, int count, boolean items, Call call) {
+            this(mod, version, count, items ? "Lnet/minecraft/world/item/Item;" : "Lnet/minecraft/world/level/block/Block;", call);
+        }
+
         Target(String mod, String version, int count, boolean items) {
             this(mod, version, count, items, new Call(INVOKEVIRTUAL,
                     REG + (items ? "Register$Items" : "Register$Blocks"), "register", REG + (items ? "Item" : "Block")));
         }
     }
+
+    private static final Call DIRECT = new Call(INVOKEVIRTUAL, REG + "Register", "register", REG + "Holder");
+
+    private static Map.Entry<String, Target> direct(String owner, String mod, String version, int count, String result) {
+        return Map.entry(owner, new Target(mod, version, count, "L" + result + ";", DIRECT));
+    }
+
     private static final Map<String, Target> TARGETS = Map.ofEntries(
             Map.entry("com/mcwbridges/kikoz/init/BlockInit", new Target("mcwbridges", "3.1.2", 145, false)),
             Map.entry("com/mcwbridges/kikoz/init/ItemInit", new Target("mcwbridges", "3.1.2", 146, true)),
@@ -178,7 +189,60 @@ public final class RegistrySuppliers {
             Map.entry("net/satisfy/wildernature/core/registry/ObjectRegistry", new Target("wildernature", "1.1.9", 46, true,
                     new Call(INVOKESTATIC, null, "registerItem", "dev/architectury/registry/registries/RegistrySupplier"))),
             Map.entry("net/satisfy/wok_and_bowl/core/registry/ObjectRegistry", new Target("wok_and_bowl", "1.0.1", 33, true,
-                    new Call(INVOKESTATIC, null, "registerItem", "dev/architectury/registry/registries/RegistrySupplier")))
+                    new Call(INVOKESTATIC, null, "registerItem", "dev/architectury/registry/registries/RegistrySupplier"))),
+        // Literal keys on NeoForge DeferredRegister.register(String, Supplier).
+        direct("com/Imphuls3/createcafe/core/registry/ItemRegistry", "createcafe", "1.4.3", 21, "net/minecraft/world/item/Item"),
+        direct("com/Polarice3/Goety/client/particles/ModParticleTypes", "goety", "3.2.3", 110, "net/minecraft/core/particles/SimpleParticleType"),
+        direct("com/Polarice3/Goety/common/blocks/entities/ModBlockEntities", "goety", "3.2.3", 64, "net/minecraft/world/level/block/entity/BlockEntityType"),
+        direct("com/Polarice3/Goety/common/effects/GoetyEffects", "goety", "3.2.3", 69, "net/minecraft/world/effect/MobEffect"),
+        direct("com/Polarice3/Goety/init/ModAttributes", "goety", "3.2.3", 27, "net/minecraft/world/entity/ai/attributes/Attribute"),
+        direct("com/Polarice3/Goety/init/ModPaintings", "goety", "3.2.3", 28, "net/minecraft/world/entity/decoration/PaintingVariant"),
+        direct("com/accbdd/complicated_bees/registry/BlockEntitiesRegistration", "complicated_bees", "1.21.1-3.6.2", 40, "net/minecraft/world/level/block/entity/BlockEntityType"),
+        direct("com/accbdd/complicated_bees/registry/MenuRegistration", "complicated_bees", "1.21.1-3.6.2", 17, "net/minecraft/world/inventory/MenuType"),
+        direct("com/aetherteam/aether/entity/AetherEntityTypes", "aether", "1.5.10", 38, "net/minecraft/world/entity/EntityType"),
+        direct("com/bobmowzie/mowziesmobs/server/entity/EntityHandler", "mowziesmobs", "1.8.2", 41, "net/minecraft/world/entity/EntityType"),
+        direct("com/brandon3055/draconicevolution/handlers/DESounds", "draconicevolution", "3.1.4.633", 27, "net/minecraft/sounds/SoundEvent"),
+        direct("com/brandon3055/draconicevolution/init/DEContent", "draconicevolution", "3.1.4.633", 31, "net/minecraft/world/level/block/entity/BlockEntityType"),
+        direct("com/brandon3055/draconicevolution/init/ItemData", "draconicevolution", "3.1.4.633", 42, "net/minecraft/core/component/DataComponentType"),
+        direct("com/breakinblocks/neovitae/common/entity/NVEntities", "neovitae", "1.1.54", 22, "net/minecraft/world/entity/EntityType"),
+        direct("com/breakinblocks/neovitae/common/menu/NVMenus", "neovitae", "1.1.54", 16, "net/minecraft/world/inventory/MenuType"),
+        direct("com/breakinblocks/neovitae/common/recipe/NVRecipes", "neovitae", "1.1.54", 25, "net/minecraft/world/item/crafting/RecipeSerializer"),
+        direct("com/crist/celestech/registro/ModBlockEntities", "celestech", "0.601.2", 34, "net/minecraft/world/level/block/entity/BlockEntityType"),
+        direct("com/crist/celestech/registro/ModMenus", "celestech", "0.601.2", 33, "net/minecraft/world/inventory/MenuType"),
+        direct("com/github/alexmodguy/alexscaves/client/particle/ACParticleRegistry", "alexscaves", "1.1.3", 94, "net/minecraft/core/particles/SimpleParticleType"),
+        direct("com/github/alexmodguy/alexscaves/server/block/blockentity/ACBlockEntityRegistry", "alexscaves", "1.1.3", 20, "net/minecraft/world/level/block/entity/BlockEntityType"),
+        direct("com/github/alexmodguy/alexscaves/server/entity/ACEntityRegistry", "alexscaves", "1.1.3", 83, "net/minecraft/world/entity/EntityType"),
+        direct("com/github/alexmodguy/alexscaves/server/level/feature/ACFeatureRegistry", "alexscaves", "1.1.3", 50, "net/minecraft/world/level/levelgen/feature/Feature"),
+        direct("com/github/alexmodguy/alexscaves/server/level/structure/piece/ACStructurePieceRegistry", "alexscaves", "1.1.3", 15, "net/minecraft/world/level/levelgen/structure/pieces/StructurePieceType"),
+        direct("com/github/alexthe666/alexsmobs/client/particle/AMParticleRegistry", "alexsmobs", "2.3.0", 22, "net/minecraft/core/particles/SimpleParticleType"),
+        direct("com/github/alexthe666/alexsmobs/effect/AMEffectRegistry", "alexsmobs", "2.3.0", 19, "net/minecraft/world/effect/MobEffect"),
+        direct("com/github/alexthe666/alexsmobs/entity/AMEntityRegistry", "alexsmobs", "2.3.0", 116, "net/minecraft/world/entity/EntityType"),
+        direct("com/github/ysbbbbbb/kaleidoscopecookery/init/ModBlocks", "kaleidoscope_cookery", "1.7.0-neoforge+mc1.21.1", 18, "net/minecraft/world/level/block/entity/BlockEntityType"),
+        direct("com/hollingsworth/arsnouveau/setup/registry/DataComponentRegistry", "ars_nouveau", "5.13.5", 22, "net/minecraft/core/component/DataComponentType"),
+        direct("com/leclowndu93150/particular/NeoForgeParticles", "particular", "1.6.1", 45, "net/minecraft/core/particles/SimpleParticleType"),
+        direct("com/ninni/spawn/registry/SpawnFeatures", "spawn", "4.0.8-1.21.1", 23, "net/minecraft/world/level/levelgen/feature/Feature"),
+        direct("com/ninni/species/registry/SpeciesEntities", "species", "4.1", 30, "net/minecraft/world/entity/EntityType"),
+        direct("com/ninni/species/registry/SpeciesParticles", "species", "4.1", 37, "net/minecraft/core/particles/SimpleParticleType"),
+        direct("com/pam/pamhc2trees/worldgen/ConfiguredFeatures", "pamhc2trees", "1.0.9", 50, "net/minecraft/world/level/levelgen/feature/foliageplacers/FoliagePlacerType"),
+        direct("committee/nova/mods/avaritia/init/registry/ModEntities", "avaritia", "1.4.5", 16, "net/minecraft/world/entity/EntityType"),
+        direct("de/nightstudio/light_bulb_addon_create_crafts_and__addions/registry/ModBlockEntities", "light_bulb_addon_create_crafts_and__addions", "1.21.1_1.0.10", 20, "net/minecraft/world/level/block/entity/BlockEntityType"),
+        direct("de/nightstudio/light_bulb_addon_create_crafts_and__addions/registry/ModItems", "light_bulb_addon_create_crafts_and__addions", "1.21.1_1.0.10", 37, "net/minecraft/world/item/BlockItem"),
+        direct("dev/flomik/delightfulcreators/block/ModBlocks", "delightfulcreators", "1.2.1", 19, "net/minecraft/world/level/block/LiquidBlock"),
+        direct("dev/flomik/delightfulcreators/fluid/ModFluids", "delightfulcreators", "1.2.1", 38, "net/minecraft/world/level/material/FlowingFluid"),
+        direct("dev/flomik/delightfulcreators/fluid/ModFluidsTypes", "delightfulcreators", "1.2.1", 19, "net/neoforged/neoforge/fluids/FluidType"),
+        direct("io/redspace/ironsspellbooks/registries/FluidRegistry", "irons_spellbooks", "1.21.1-3.16.4", 16, "net/neoforged/neoforge/fluids/FluidType"),
+        direct("io/redspace/ironsspellbooks/registries/MobEffectRegistry", "irons_spellbooks", "1.21.1-3.16.4", 30, "net/minecraft/world/effect/MobEffect"),
+        direct("io/redspace/ironsspellbooks/registries/ParticleRegistry", "irons_spellbooks", "1.21.1-3.16.4", 21, "net/minecraft/core/particles/SimpleParticleType"),
+        direct("net/miauczel/legendary_monsters/entity/ModEntities", "legendary_monsters", "1.21.1", 57, "net/minecraft/world/entity/EntityType"),
+        direct("net/p3pp3rf1y/sophisticatedcore/init/ModCoreDataComponents", "sophisticatedcore", "1.5.43", 58, "net/minecraft/core/component/DataComponentType"),
+        direct("quek/undergarden/registry/UGEntityTypes", "undergarden", "0.9.6", 33, "net/minecraft/world/entity/EntityType"),
+        direct("quek/undergarden/registry/UGParticleTypes", "undergarden", "0.9.6", 22, "net/minecraft/core/particles/SimpleParticleType"),
+        direct("twilightforest/init/TFBlockEntities", "twilightforest", "4.8.3345", 34, "net/minecraft/world/level/block/entity/BlockEntityType"),
+        direct("twilightforest/init/TFDataAttachments", "twilightforest", "4.8.3345", 29, "net/neoforged/neoforge/attachment/AttachmentType"),
+        direct("twilightforest/init/TFDataComponents", "twilightforest", "4.8.3345", 44, "net/minecraft/core/component/DataComponentType"),
+        direct("twilightforest/init/TFFeatures", "twilightforest", "4.8.3345", 47, "net/minecraft/world/level/levelgen/feature/Feature"),
+        direct("twilightforest/init/TFParticleType", "twilightforest", "4.8.3345", 27, "net/minecraft/core/particles/SimpleParticleType"),
+        direct("vectorwing/farmersdelight/common/registry/ModSounds", "farmersdelight", "1.3.4", 20, "net/minecraft/sounds/SoundEvent")
     );
 
     public static boolean supported(String className, java.util.function.BiPredicate<String, String> installed) {
@@ -189,7 +253,7 @@ public final class RegistrySuppliers {
     public static boolean apply(ClassNode node) {
         var pin = TARGETS.get(node.name);
         if (pin == null || (node.access & ACC_INTERFACE) != 0) return false;
-        String result = pin.items ? "Lnet/minecraft/world/item/Item;" : "Lnet/minecraft/world/level/block/Block;";
+        String result = pin.result;
         var local = new HashSet<String>();
         MethodNode init = null;
         for (var m : node.methods) {
@@ -200,7 +264,7 @@ public final class RegistrySuppliers {
         }
         if (init == null) return false;
         var sites = new ArrayList<InvokeDynamicInsnNode>();
-        // Match only local item/block lambdas immediately followed by the pinned overload.
+        // Match only local lambdas of the exact return type immediately followed by the pinned overload.
         for (var op : init.instructions) {
             if (!(op instanceof InvokeDynamicInsnNode site) || !site.desc.equals("()" + SUPPLIER)) continue;
             if (!(op.getNext() instanceof MethodInsnNode call) || !pin.call.matches(node.name, call)) continue;

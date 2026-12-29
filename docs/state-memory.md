@@ -18,7 +18,7 @@ changes. Omit the property and relaunch to disable each trial.
 | `-Dexilecraft.experiment.smallSelectors=true` | NeoForge 21.1.267, start multipart selector maps at capacity for four entries | Extra resizing on complex models |
 | `-Dexilecraft.experiment.menuScreens=true` | NeoForge 21.1.267, defer 298 screens from 23 mods | First menu latency |
 | `-Dexilecraft.experiment.deferredScreens=true` | Oritech 1.2.14, link typed factories on first use | First menu latency and extra wrappers after all menus open |
-| `-Dexilecraft.experiment.registrySuppliers=true` | NeoForge 21.1.267, shared block and item factory classes | Registry compatibility, first invocation |
+| `-Dexilecraft.experiment.registrySuppliers=true` | NeoForge 21.1.267, shared typed registration factory classes | Registry compatibility, first invocation |
 | `-Dexilecraft.experiment.entitySuppliers=true` | NeoForge 21.1.267, [defer selected nonliving entities](#deferred-nonliving-entity-factories) | First spawn or projectile latency |
 | `-Dexilecraft.experiment.pieceSuppliers=true` | NeoForge 21.1.267, [defer structure piece loaders](#deferred-structure-piece-loaders) in three mods | First local structure load |
 | `-Dexilecraft.experiment.blockSuppliers=true` | NeoForge 21.1.267, defer block entity classes across 18 mods | First chunk latency |
@@ -341,54 +341,73 @@ with and without stateTraits. Reject a regression even if the object layout shri
 
 ## Sharing registration factory classes
 
-The opt-in client patch covers 8,288 item and 7,411 block registrations in 92
-classes across 63 pinned mods. Each registration keeps its key, order and distinct
-supplier instance. Instead of linking a new supplier class at every site, a group of
-up to 96 sites links one class. Each supplier captures its index. A local switch
-invokes the same private method on every request, with no reflection, global lookup
-or cache of game objects. Registration and construction retain their original timing
-relative to the caller. No tick or render code changes.
+Each registration keeps its key, order and distinct supplier. Up to 96 sites share
+one generated supplier class. Each instance captures an index. A local switch
+invokes the same private method on every request. This avoids class generation
+without delaying registration, caching a game object or adding a render hook.
 
-The marker checks the mod version and NeoForge pin. Each group of eligible calls
-must match the expected count for its owner, an exact registration overload,
-constant keys and adjacent uncaptured lambdas with unique local synthetic bodies
-returning Item or Block. This includes some mods' own registration helpers.
-Computed keys in Ice and Fire, constructor references, creative tabs and unrelated
-overloads stay untouched. A count mismatch or failed body check skips the owner
-before any edits. Keep this off for dedicated servers and release defaults.
+The original client trial covers item and block suppliers. The extension adds
+1,916 callbacks in 52 classes across 25 mods, including 436 entity types,
+378 particles, 261 block entity types and 166 component types. These extra
+groups require the exact DeferredRegister.register(String, Supplier) overload,
+DeferredHolder return and a pinned result descriptor for the private method.
+All groups require the mod and NeoForge versions, expected site count, literal
+keys and adjacent capture-free lambdas with unique local synthetic bodies.
+Computed keys, constructor references and other overloads stay untouched.
+A count or body mismatch skips the owner before editing. Keep this off by default.
 
-Run `~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-registry-suppliers.sh "$GAME"`.
-The Java 21 check verifies the installed JARs against the pack, uses a mock mod list
-and runs the actual plugin with Mixin. ASM verifies the initializers and new methods.
-The test restores just the rewritten expressions and compares instruction traces.
-A separate loader executes the linkage and dispatch with observable callbacks in
-place of registry writes and constructors. It checks key and body order, supplier
-identity, deferred invocation, repeat calls, exception propagation, seven changes
-to the target shapes, version mismatches and profile gates.
+### Comparing the published .8 client
 
-| Isolated Java 21 replay, fresh JVMs, one active processor, C1 | Original | Shared |
-|---|---:|---:|
-| Supplier classes | 15,699 | 209 |
-| Metaspace growth through 32 passes | 27.91 MiB | 6.02 MiB |
-| Allocation on the linking thread | 119.51 MiB | 3.75 MiB |
-| Link CPU, Compact / Standard | 641 / 965 ms | 77 / 156 ms |
-| First calls CPU, Compact / Standard | 28.2 / 33.3 ms | 18.1 / 37.5 ms |
-| Second calls CPU, Compact / Standard | 3.50 / 3.41 ms | 1.68 / 3.07 ms |
-| Passes 3–32 median CPU, Compact / Standard | 3.20 / 2.85 ms | 1.81 / 2.09 ms |
-| Passes 3–32 maximum CPU, Compact / Standard | 3.83 / 4.57 ms | 2.06 / 3.92 ms |
+Run with Java 21 and the installed .7 Compact archive as GAME. NIGHTLY8_DIR
+contains the published client manifest.json (SHA-256 starting 69531844ea99)
+and Nightly.mrpack. The check verifies the packaged core against the manifest,
+loads its plugin, marker and helper for both published arms and verifies every
+selected input against both its pack pin and the .8 client manifest.
 
-A single switch per owner cost 199–202 ms on the second pass in the expanded
-fixture. Bounding the groups cost about 0.24 MiB of metadata and avoided this stall
-in two 32-pass replays. First-call results varied. The shared-checkout run above
-was slower on Standard while the earlier replay took 21.0 ms versus 25.6 ms stock.
-Keep first use in the release checks.
+```sh
+~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-registry-suppliers.sh "$GAME" "$NIGHTLY8_DIR"
+~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-registry-suppliers.sh "$GAME"
+```
 
-The **21.89 MiB** Metaspace difference includes the earlier 8,244-site trial
-(11.68 MiB). The allocation delta includes transient objects. Both measurements
-exclude Mixin transformation and real constructors. Neither establishes the
-process footprint or FPS. After #3750 compare registry and sync IDs, recipes, tabs,
-block and item construction, server joins, startup, GC, frame times and physical
-footprint in both profiles on the release JDK.
+The .8 comparison uses the same 16,694 callbacks from 141 classes in 72 archives
+in each arm. The .7 control includes three additional registration classes from
+Burnt Dynamic Trees, Create Gunsmithing and Nuclear Science. Their 921 sites are
+absent from **all** .8 arms. No test alters the manifest or a managed install.
+
+| .8 replay, Compact / Standard | Published off | Published on | Expanded on |
+|---|---:|---:|---:|
+| Rewritten sites | 0 | 14,778 | 16,694 |
+| Supplier classes | 16,694 | 2,114 | 252 |
+| Metaspace growth through 32 passes, MiB | 30.01 | 9.41 | 6.80 |
+| Heap growth after collection, MiB | 9.54 / 8.98 | 4.16 | 3.21 |
+| Linking thread allocation, MiB | 128.54 | 19.64 | 5.34 |
+| Link CPU, ms | 806 / 672 | 160 / 161 | 116 / 102 |
+| First calls CPU, ms | 32.2 / 28.2 | 23.5 / 23.9 | 23.1 / 22.6 |
+| Passes 3–32 median CPU, ms | 3.73 / 2.38 | 2.13 / 2.37 | 1.96 / 1.82 |
+
+The expansion saved **2.61 MiB of Metaspace** and **0.95 MiB of post-GC heap**
+over the published opt-in trial. Against the off control the respective differences
+were 23.21 MiB and 5.76–6.33 MiB. Each arm retained 267,104 shallow bytes of
+suppliers. The heap delta includes linkage and the test harness. Allocation
+includes temporary objects. These measurements overlap earlier trials.
+The full .7 control went from 17,615 to 263 supplier classes in 144 owners
+across 75 archives. The block entity, entity and structure piece replays passed
+separately. Their target classes and dependencies can overlap.
+
+The check uses a mock mod list and real Mixin transformations. ASM verifies the
+initializers and generated methods. Restoring just the supplier expressions must
+recover the original instruction traces. A separate loader replays the linkage,
+replacing registration and constructor bodies with observable callbacks. Checks
+cover keys, order, identity, late invocation, repeat calls, exceptions, eight
+target mutations, version mismatches and profile gates. Each arm uses a fresh
+single-processor C1 JVM, reversing order on Standard. Both GC samples retain
+the fixture inputs. The timed region excludes transformation and real construction.
+
+An earlier unbounded switch cost 199–202 ms on the second pass. Keep the group
+limit and test first use. Before enabling, compare registry and sync IDs, recipes,
+tabs, world generation, particles, spawns, server joins, startup, GC, frame times
+and physical footprint on the release JDK. These checks establish neither FPS nor
+whole-process memory savings.
 
 ## Deferred block entity factories
 
@@ -544,7 +563,7 @@ stalls, rendering differences or FPS loss.
 The regression replays on the same checkout still deferred 554 of 580
 block entity targets in both orders. One forward block entity lookup took
 7.83 ms, so the existing first-chunk latency check remains important.
-The separate block and item patch still handled 15,699 sites with 209
+At that revision the block and item patch handled 15,699 sites with 209
 supplier classes. Do not add the three tests' Metaspace deltas together.
 Their class dependencies overlap.
 
