@@ -97,6 +97,7 @@ public final class HollowNet {
 
     /** Tells one player's screen of the Glare. */
     static void dazzle(net.minecraft.world.entity.player.Player p, int ticks, boolean tell) {
+        if (!tell && com.cybersicilian.exile_core.character.Characters.has(p, "undazzled")) return;
         if (p instanceof ServerPlayer sp && sp.connection != null) PacketDistributor.sendToPlayer(sp, new Dazzle(ticks, tell));
     }
 

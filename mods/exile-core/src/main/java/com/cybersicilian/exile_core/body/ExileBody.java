@@ -48,6 +48,11 @@ public final class ExileBody {
 
     static int limbBonus(Player player) { return Math.max(0, limbBonus.applyAsInt(player)); }
 
+    /** Only a live, downed character can get up. The backend owns the countdown and resync. */
+    public static boolean revive(ServerPlayer player) {
+        return player.isAlive() && backend.revive(player);
+    }
+
     /** The six parts now, or null without First Aid. */
     public static BodyHealth health(ServerPlayer player) { return backend.read(player); }
 

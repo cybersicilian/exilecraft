@@ -232,7 +232,8 @@ public final class SunKeeper extends KeeperFight {
     }
 
     private void dazzle(Mob mob, ServerPlayer p) {
-        if (strike(mob, p, "keeper_glare", 0.25F, false)) p.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 40, 0, false, false));
+        if (strike(mob, p, "keeper_glare", 0.25F, false)
+                && !com.cybersicilian.exile_core.character.Characters.has(p, "undazzled")) p.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 40, 0, false, false));
     }
 
     /** Hollow: turn the same way three times and the next glare puts a sunspot where you look. */

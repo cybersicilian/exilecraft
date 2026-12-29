@@ -178,6 +178,7 @@ public final class Stamina {
     public static boolean spend(ServerPlayer player, float amount) {
         if (!Float.isFinite(amount) || amount < 0.0F) return false;
         if (amount == 0.0F || !enabled(player)) return true;
+        for (var source : FREE_COSTS) if (source.test(player)) return true;
         float cost = amount * costFactor(player);
         if (cost <= 0.0F) return true;
         Meter meter = meter(player);
@@ -275,6 +276,11 @@ public final class Stamina {
         meter(player).value = max(player);
         sync(player, false, false);
     }
+
+    private static final List<Predicate<ServerPlayer>> FREE_COSTS = new CopyOnWriteArrayList<>();
+
+    /** Covers all exertion, including shared wheel requests. */
+    public static void freeCosts(Predicate<ServerPlayer> when) { FREE_COSTS.add(when); }
 
     private static final List<Predicate<ServerPlayer>> FREE_SWINGS = new CopyOnWriteArrayList<>();
 

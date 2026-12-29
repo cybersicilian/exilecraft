@@ -99,9 +99,11 @@ public final class DodgePerks {
         if (e.source().getDirectEntity() instanceof Projectile shot && ExileSkills.has(p, FRIENDLY_FIRE)) friendlyFire(p, shot);
         if (e.source().getDirectEntity() instanceof Mob bull && !bull.getType().is(Tags.EntityTypes.BOSSES)
                 && bull.getDeltaMovement().horizontalDistance() > CHARGING && ExileSkills.has(p, MATADOR)) matador(p, bull);
-        if (!(e.source().getDirectEntity() instanceof LivingEntity foe) || foe == p || foe.getType().is(Tags.EntityTypes.BOSSES) || !NicheActs.real(p)) return;
+        if (!(e.source().getDirectEntity() instanceof LivingEntity foe) || foe == p) return;
+        if (e.source().getEntity() == foe && !e.source().is(DamageTypeTags.IS_PROJECTILE)
+                && ExileSkills.has(p, FLIP)) p.getPersistentData().putLong(FLIP_UNTIL, p.level().getGameTime() + FLIP_TICKS);
+        if (foe.getType().is(Tags.EntityTypes.BOSSES)) return;
         if (ExileSkills.has(p, TAUNT)) taunt(p, foe);
-        if (ExileSkills.has(p, FLIP)) p.getPersistentData().putLong(FLIP_UNTIL, p.level().getGameTime() + FLIP_TICKS);
         if (ExileSkills.has(p, DANCE_PARTNER)) {
             Vec3 back = foe.position().subtract(foe.getLookAngle().multiply(1, 0, 1).normalize().scale(BEHIND));
             if (p.level().noCollision(p, p.getBoundingBox().move(back.subtract(p.position())))) {

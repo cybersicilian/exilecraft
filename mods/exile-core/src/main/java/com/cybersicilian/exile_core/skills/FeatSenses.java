@@ -21,6 +21,7 @@ import static com.cybersicilian.exile_core.skills.PerkAction.*;
 import com.cybersicilian.exile_core.body.BodyTemperature;
 import static com.cybersicilian.exile_core.skills.FeatKit.*;
 import com.cybersicilian.exile_core.world.weather.Sky;
+import com.cybersicilian.exile.rules.weather.Storm;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.entity.SignBlockEntity;
 import net.minecraft.world.level.ClipContext;
@@ -32,7 +33,7 @@ final class FeatSenses {
         NeoForge.EVENT_BUS.addListener(FeatSenses::tap);
         NeoForge.EVENT_BUS.addListener(FeatSenses::glare);
         act("bloodhound", "Smell the nearest kitchen or fire.",
-                c -> true, c -> guide(c.p, find(c.p, 24, FeatKit::hearth)));
+                c -> true, c -> guide(c.p, nearestHearth(c.p)));
         act("hawk_eyes", "Look at a distant name or sign.", c -> true, c -> readAhead(c));
         act("lodestone_head", "Find north.", c -> true, c -> guide(c.p, c.p.blockPosition().north(128)));
         act("tide_blood", "Feel the tide.",
@@ -85,9 +86,20 @@ final class FeatSenses {
                         : biome.is(Biomes.SWAMP) || biome.is(Biomes.MANGROVE_SWAMP) ? "Foul"
                                                                                     : "Fresh");
     }
+    /** Expand only as needed, never request terrain from outside the server view. */
+    private static int sight(ServerPlayer p) {
+        return Math.min(p.requestedViewDistance(), p.serverLevel().getServer().getPlayerList().getViewDistance()) * 16;
+    }
+    private static BlockPos nearestHearth(ServerPlayer p) {
+        int range = Math.max(16, sight(p));
+        for (int r = 16; ; r = Math.min(range, r * 2)) {
+            BlockPos at = find(p, r, FeatKit::hearth);
+            if (r == range || at != null && at.distSqr(p.blockPosition()) <= (long) r * r) return at;
+        }
+    }
     static boolean readAhead(PerkAction c) {
         var eye = c.p.getEyePosition();
-        var hit = (BlockHitResult) c.p.pick(96, 1, false);
+        var hit = (BlockHitResult) c.p.pick(sight(c.p), 1, false);
         Vec3 end = hit.getLocation();
         var entity = ProjectileUtil.getEntityHitResult(c.p, eye, end, new AABB(eye, end).inflate(1),
                 e -> e instanceof LivingEntity && !e.isInvisibleTo(c.p) && !e.isSpectator(), eye.distanceToSqr(end));
@@ -96,7 +108,8 @@ final class FeatSenses {
             return !FieldSignals.covered(target, target.getItemBySlot(EquipmentSlot.HEAD), "hood")
                     && c.say(label(target));
         }
-        if (c.l.getBlockEntity(hit.getBlockPos()) instanceof SignBlockEntity sign) {
+        if (hit.getType() == HitResult.Type.BLOCK && c.l.hasChunkAt(hit.getBlockPos())
+                && c.l.getBlockEntity(hit.getBlockPos()) instanceof SignBlockEntity sign) {
             var side = sign.getText(sign.isFacingFrontText(c.p));
             var lines = new ArrayList<Component>();
             for (int i = 0; i < 4; i++) lines.add(side.getMessage(i, c.p.isTextFilteringEnabled()));
@@ -124,6 +137,14 @@ final class FeatSenses {
             tellSelf(p, "↔ " + total / 3 + " m");
         return true;
     }
+    static final String CLEAR_STORM = "weather.clear_storm";
+    static boolean clearStorm(ServerPlayer p) {
+        if (!any(p, "sand_eyes", "snow_eyes")) return false;
+        var storm = Sky.whiteoutAt(p.level(), p.blockPosition());
+        if (storm == null) return false;
+        return storm.kind() == Storm.Kind.SANDSTORM && feat(p, "sand_eyes")
+                || storm.kind() == Storm.Kind.SNOWSTORM && feat(p, "snow_eyes");
+    }
     static void glare(MobEffectEvent.Applicable e) {
         if (!(e.getEntity() instanceof ServerPlayer p))
             return;
@@ -132,10 +153,7 @@ final class FeatSenses {
             return;
         if (feat(p, "flue") && !p.level().canSeeSky(p.blockPosition())
                         && BodyTemperature.fireNear(p.level(), p.blockPosition())
-                || feat(p, "undazzled") && p.level().canSeeSky(p.blockPosition())
-                || feat(p, "sand_eyes") && p.level().getBiome(p.blockPosition()).is(Biomes.DESERT)
-                || feat(p, "snow_eyes")
-                        && p.level().getBiome(p.blockPosition()).value().coldEnoughToSnow(p.blockPosition())
+                || clearStorm(p) && p.level().canSeeSky(p.blockPosition().above())
                 || feat(p, "smoke_eater") && BodyTemperature.fireNear(p.level(), p.blockPosition())
                 || feat(p, "squid_ink") && !near(p, Squid.class, 10).isEmpty())
             e.setResult(MobEffectEvent.Applicable.Result.DO_NOT_APPLY);

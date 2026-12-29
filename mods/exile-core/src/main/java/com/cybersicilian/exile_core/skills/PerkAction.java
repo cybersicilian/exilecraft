@@ -114,6 +114,10 @@ final class PerkAction {
 
     static void use(ServerPlayer p, String id) {
         if (!p.isAlive() || p.isSpectator() || ContainerHide.seated(p) || p.isSleeping() || !p.mayBuild()) return;
+        if (id.equals("kip_up") || id.equals("air_dash")) {
+            FieldMovement.jumpPressed(p, id.equals("kip_up"));
+            return;
+        }
         if (!ready(p, id.isEmpty() ? "picker" : "action", 4)) return;
         if (id.equals("next") || id.equals("prev")) { FieldShots.cycle(p,id.equals("next")?1:-1); return; }
         PerkAction c = new PerkAction(p);

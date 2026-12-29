@@ -131,7 +131,7 @@
           "text": "air dashes cost no stamina while you sprint",
           "level": 90,
           "needs": "",
-          "how": "Works by itself: air dashes cost no stamina while you sprint."
+          "how": "Press Jump again in midair to dash forward once per leap. Sprinting makes the dash free."
         }
       ]
     },

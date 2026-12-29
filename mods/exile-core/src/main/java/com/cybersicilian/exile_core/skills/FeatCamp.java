@@ -34,7 +34,7 @@ public final class FeatCamp {
             if (e.getLevel() instanceof ServerLevel l)
                 e.getAffectedBlocks().removeIf(b -> FieldMarks.markedAt(l, b, "tent"));
         });
-        Stamina.freeSprints(p -> active(p, "storyNight") && night(p));
+        Stamina.freeCosts(p -> active(p, "storyNight") && night(p));
         act("tent_peg", "Peg down a shelter with a stick.",
                 c
                 -> c.edit() && c.h.is(Items.STICK) && c.at(".*(tent|shelter|wool|bed|canvas|tarp).*"),
@@ -50,7 +50,8 @@ public final class FeatCamp {
             return true;
         });
         act("story_teller", "Tell a story beside the fire at night.", c -> hearth(c.s) && night(c.p), c -> {
-            for (var q : Fellows.partyNear(c.p, c.p.position(), 12)) {
+            for (ServerPlayer q : c.l.players()) {
+                if (q.isSpectator() || q.distanceToSqr(c.p) > 144) continue;
                 start(q, "storyNight", 12000);
                 Stamina.refill(q);
             }

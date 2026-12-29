@@ -33,6 +33,7 @@ public final class FeatRest {
     private FeatRest() {}
     static void init() {
         NeoForge.EVENT_BUS.addListener(FeatRest::wake);
+        NeoForge.EVENT_BUS.addListener(FeatRest::warmStone);
         NeoForge.EVENT_BUS.addListener(FeatRest::bed);
         // Only replay in-world speech delivered by Words. Player chat keeps its own filtered history.
         ServerPerkTicks.add(e -> tick((ServerPlayer) e.getEntity()));
@@ -74,6 +75,36 @@ public final class FeatRest {
             return rest(c, "watch");
         });
     }
+    private static final String HEAT = "exile_stone_until";
+
+    static void warmStone(PlayerInteractEvent.RightClickBlock e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || !p.isShiftKeyDown() || !feat(p,"hot_stone")
+                || !CampfireBlock.isLitCampfire(p.level().getBlockState(e.getPos())) || !allowed(p,e.getPos())) return;
+        ItemStack held = e.getItemStack();
+        if (!(held.is(Items.STONE) || held.is(Items.COBBLESTONE) || held.is(Items.SMOOTH_STONE))) return;
+        var stone = held.copyWithCount(1);
+        net.minecraft.world.item.component.CustomData.update(net.minecraft.core.component.DataComponents.CUSTOM_DATA, stone,
+                data -> data.putLong(HEAT, p.level().getGameTime() + 24000L));
+        stone.set(net.minecraft.core.component.DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
+        held.consume(1,p);
+        give(p,stone);
+        sound(p, SoundEvents.FIRECHARGE_USE, 0.8f);
+        e.setCanceled(true);
+        e.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
+    }
+
+    private static boolean hasWarmStone(ServerPlayer p) {
+        for (ItemStack stone : p.getInventory().items) {
+            if (!stone.has(net.minecraft.core.component.DataComponents.CUSTOM_DATA)) continue;
+            long until = tag(stone).getLong(HEAT);
+            if (until <= 0) continue;
+            if (until > p.level().getGameTime()) return true;
+            net.minecraft.world.item.component.CustomData.update(net.minecraft.core.component.DataComponents.CUSTOM_DATA, stone,
+                    data -> data.remove(HEAT));
+            stone.remove(net.minecraft.core.component.DataComponents.ENCHANTMENT_GLINT_OVERRIDE);
+        }
+        return false;
+    }
     static boolean onceAvailable(ServerPlayer p) {
         return !state(p).contains("day:night_watch") || day(p) >= state(p).getLong("day:night_watch") + 7;
     }
@@ -113,14 +144,31 @@ public final class FeatRest {
         if (p.isSleepingLongEnough() || feat(p, "heavy_sleeper"))
             rested(p);
         if (p.isSleepingLongEnough()) dream(p);
-        if (feat(p, "mushroom_ring") && find(p, 8, s -> s.is(BlockTags.LEAVES)) != null && once(p, "mushroom_ring", 1))
+        if (p.isSleepingLongEnough()) mushrooms(p);
+    }
+    private static void mushrooms(ServerPlayer p) {
+        if (!feat(p, "mushroom_ring") || find(p, 8, s -> s.is(BlockTags.LEAVES)) == null) return;
+        var mushroom = Blocks.BROWN_MUSHROOM.defaultBlockState();
+        // Validate a complete ring before touching the site or spending the daily use.
+        for (int radius = 2; radius <= 5; radius++) {
+            var places = new ArrayList<BlockPos>();
             for (int i = 0; i < 8; i++) {
-                var b = p.blockPosition().offset((int) Math.round(3 * Math.cos(i * Math.PI / 4)), 0,
-                        (int) Math.round(3 * Math.sin(i * Math.PI / 4)));
-                var s = Blocks.BROWN_MUSHROOM.defaultBlockState();
-                if (allowed(p, b) && p.level().isEmptyBlock(b) && s.canSurvive(p.level(), b))
-                    p.level().setBlockAndUpdate(b, s);
+                var base = p.blockPosition().offset((int) Math.round(radius * Math.cos(i * Math.PI / 4)), 0,
+                        (int) Math.round(radius * Math.sin(i * Math.PI / 4)));
+                for (int dy : new int[]{0, -1, 1, -2}) {
+                    var b = base.offset(0, dy, 0);
+                    if (allowed(p, b) && p.level().isEmptyBlock(b) && mushroom.canSurvive(p.level(), b)) {
+                        places.add(b);
+                        break;
+                    }
+                }
+                if (places.size() <= i) break;
             }
+            if (places.size() < 8) continue;
+            if (once(p, "mushroom_ring", 1))
+                for (var b : places) p.level().setBlockAndUpdate(b, mushroom);
+            return;
+        }
     }
     static void rested(ServerPlayer p) {
         Sleep.slept(p);
@@ -202,7 +250,8 @@ public final class FeatRest {
             }
     }
     static void tick(ServerPlayer p) {
-        if (feat(p, "dream_reader")) {
+        // Record visits before a player chooses Dream Reader, once per chunk transition.
+        if (!p.isSpectator()) {
             var d = state(p);
             String key = atlas(p);
             long chunk = p.chunkPosition().toLong();
@@ -217,19 +266,21 @@ public final class FeatRest {
         if (p.tickCount % 10 != 0)
             return;
         var d = state(p);
-        if (p.isSleeping()) {
-            if (feat(p, "early_riser") && (clock(p) > 23200 || clock(p) < 1000)) {
+        boolean early = feat(p, "early_riser") && (clock(p) > 23200 || clock(p) < 1000);
+        if (p.isSleeping() || virtual(p)) {
+            if (early) {
                 rested(p);
                 p.removeEffect(MobEffects.CONFUSION);
                 p.removeEffect(MobEffects.DARKNESS);
-                p.stopSleepInBed(true, true);
+                p.removeEffect(MobEffects.BLINDNESS);
+                if (p.isSleeping()) p.stopSleepInBed(true, true);
             }
             if (feat(p, "dry_bed"))
                 BodyTemperature.dry(p);
-            if (feat(p, "hot_stone") && active(p, "hotStone"))
+            if (feat(p, "hot_stone") && hasWarmStone(p))
                 BodyTemperature.warmFor(p, 60);
         }
-        boolean alarm = (p.isSleeping() || virtual(p)) && feat(p, "dawn_chorus")
+        boolean alarm = (p.isSleeping() || virtual(p)) && !feat(p, "heavy_sleeper") && feat(p, "dawn_chorus")
                 && (clock(p) > 21500 || clock(p) < 1500)
                 && near(p, Mob.class, 16).stream().anyMatch(m -> m instanceof Enemy
                         && (m.getTarget() == p || m.distanceToSqr(p) < 16
@@ -242,13 +293,14 @@ public final class FeatRest {
             return;
         var mode = d.getString("restMode");
         boolean free = mode.equals("walk") || mode.equals("watch");
-        if (alarm || !night(p) || !virtual(p) || p.hurtTime > 0 || !free && (p.isShiftKeyDown() || switch (mode) {
+        if (early || alarm || !night(p) || !virtual(p) || p.hurtTime > 0 || !free && (p.isShiftKeyDown() || switch (mode) {
                 case "horse" -> !(p.getVehicle() instanceof AbstractHorse);
                 case "boat" -> !(p.getVehicle() instanceof Boat);
                 default -> !close(p, pin(p, "restOrigin"), 2);
             })) {
-            if (!night(p) && deep(p)) {
-                rested(p);
+            if ((early || !night(p)) && deep(p)) {
+                if (!early) rested(p);
+                mushrooms(p);
                 dream(p);
             }
             recall(p);

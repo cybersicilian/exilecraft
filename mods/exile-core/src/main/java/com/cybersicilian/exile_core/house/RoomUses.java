@@ -45,15 +45,29 @@ public final class RoomUses {
     public static String typeAt(ServerLevel level, BlockPos pos) {
         String cached = RoomCards.cachedType(level, pos);
         if (cached != null) return cached;
-        if (pos.getY() >= level.getHeight(Heightmap.Types.MOTION_BLOCKING, pos.getX(), pos.getZ())) return "";
+        RoomScan.Room room = roomAt(level, pos);
+        if (room == null) return "";
+        return ExileServices.roomTyper().type(RoomSummaries.of(level, room), System.currentTimeMillis(),
+                level.dimension().location().toString(), null).type();
+    }
+
+    /** Test the actual enclosure, including changes to its walls since the visit. */
+    public static boolean sharesRoom(ServerLevel level, BlockPos pos, BlockPos other) {
+        if (other == null || !level.hasChunkAt(other)) return false;
+        RoomScan.Room room = roomAt(level, pos);
+        if (room == null) return false;
+        Pos at = new Pos(other.getX(), other.getY(), other.getZ());
+        return room.interior().contains(at) || room.interior().contains(at.offset(0,1,0));
+    }
+
+    private static RoomScan.Room roomAt(ServerLevel level, BlockPos pos) {
+        if (pos.getY() >= level.getHeight(Heightmap.Types.MOTION_BLOCKING, pos.getX(), pos.getZ())) return null;
         LoadedBlockGrid grid = new LoadedBlockGrid(level);
         Pos seed = new Pos(pos.getX(), pos.getY(), pos.getZ());
         if (!Buildings.open(grid, seed)) seed = seed.offset(0, 1, 0);
-        if (!Buildings.open(grid, seed) || !BuildingRules.closedIn(grid, seed, Buildings.REACH, Buildings.roofed(level))) return "";
+        if (!Buildings.open(grid, seed) || !BuildingRules.closedIn(grid, seed, Buildings.REACH, Buildings.roofed(level))) return null;
         RoomScan.Room room = RoomScan.scan(grid, seed, Buildings.ROOM_VOLUME, Buildings.roofed(level));
-        if (!room.enclosed() || room.interior().isEmpty() || !Buildings.built(grid, room)) return "";
-        return ExileServices.roomTyper().type(RoomSummaries.of(level, room), System.currentTimeMillis(),
-                level.dimension().location().toString(), null).type();
+        return room.enclosed() && !room.interior().isEmpty() && Buildings.built(grid, room) ? room : null;
     }
 
     /** The table effect as eaten here: half as long again in a dining room. */

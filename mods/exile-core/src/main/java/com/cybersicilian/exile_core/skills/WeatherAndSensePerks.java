@@ -141,6 +141,7 @@ public final class WeatherAndSensePerks {
 
     /** One Eye Open: a hostile within reach of the bed wakes the sleeper at once. */
     private static void oneEyeOpen(ServerPlayer p, ServerLevel level) {
+        if (FeatKit.feat(p, "heavy_sleeper")) return;
         AABB near = p.getBoundingBox().inflate(WAKE_REACH);
         if (level.getEntitiesOfClass(Mob.class, near, m -> m instanceof Enemy && m.isAlive()).isEmpty()) return;
         p.stopSleepInBed(true, true);

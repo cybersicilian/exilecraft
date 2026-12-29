@@ -151,6 +151,27 @@ public final class BodyTemperature {
         if (cap > 0 && p.canFreeze() && p.getTicksFrozen() < cap) p.setTicksFrozen(Math.min(cap, p.getTicksFrozen() + 3));
     }
 
+    private static boolean snowShelter(ServerPlayer player, BlockPos at) {
+        if (!com.cybersicilian.exile_core.character.Characters.has(player, "snow_cave")) return false;
+        var l = player.level();
+        if (!l.getBlockState(at.above(2)).is(net.minecraft.tags.BlockTags.SNOW)
+                && !l.getBlockState(at.above(3)).is(net.minecraft.tags.BlockTags.SNOW)) return false;
+        int sides = 0;
+        for (var dir : net.minecraft.core.Direction.Plane.HORIZONTAL) {
+            for (int step = 1; step <= 3; step++) {
+                var wall = at.relative(dir, step);
+                if (!l.hasChunkAt(wall)) break;
+                var block = l.getBlockState(wall);
+                if (block.is(net.minecraft.tags.BlockTags.SNOW)) {
+                    sides++;
+                    break;
+                }
+                if (!block.isAir()) break;
+            }
+        }
+        return sides >= 3;
+    }
+
     static State step(ServerPlayer p, State s) {
         Level level = p.level();
         BlockPos at = p.blockPosition();
@@ -159,6 +180,8 @@ public final class BodyTemperature {
         if (p.isInWaterRainOrBubble() && (p.isInWaterOrBubble() || !com.cybersicilian.exile_core.skills.FieldCraft.waxed(p))) s.wet = WET_STEPS;
         else if (s.wet > 0) s.wet = Math.max(0, s.wet - com.cybersicilian.exile_core.homecraft.Homecraft.drying(level, at, fire));
         double air = RoomClimates.nearby(level, at, level.canSeeSky(at)).tempC();
+        if (air < com.cybersicilian.exile.rules.RoomClimate.GROUND_C && snowShelter(p, at))
+            air = com.cybersicilian.exile.rules.RoomClimate.GROUND_C;
         BodyHeat.Inputs in = new BodyHeat.Inputs(air, layers(p), fire,
                 now < s.warmUntil || TableEffects.has(p, TableEffects.WARM_BELLY), now < s.coolUntil, s.wet > 0,
                 Resistances.lands(p, Resist.COLD), Resistances.lands(p, Resist.FIRE));

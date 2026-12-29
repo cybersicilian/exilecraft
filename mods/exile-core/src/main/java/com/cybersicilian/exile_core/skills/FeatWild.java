@@ -45,9 +45,12 @@ final class FeatWild {
                     mark(d.getItem(), "bird", bird.getType().getDescription().getString());
         });
         act("ice_fisher", "Open ice with a tool, then stay beside the hole.",
-                c -> c.edit() && c.s.is(Blocks.ICE) && c.h.isDamageableItem(), c -> {
+                c -> c.edit() && c.s.is(BlockTags.ICE) && (c.h.has(net.minecraft.core.component.DataComponents.TOOL)
+                        || c.h.is(net.neoforged.neoforge.common.Tags.Items.TOOLS)), c -> {
                     if (!c.p.gameMode.destroyBlock(c.b))
                         return false;
+                    if (c.l.isEmptyBlock(c.b) && !c.l.dimensionType().ultraWarm())
+                        c.l.setBlockAndUpdate(c.b, Blocks.WATER.defaultBlockState());
                     pin(c.p, "hole", c.b);
                     return true;
                 });
@@ -136,13 +139,8 @@ final class FeatWild {
             c.p.fallDistance = 0;
             return true;
         });
-        act("vine_sense", "Test a vine’s support.",
-                c
-                -> vine(c),
-                c
-                -> c.say(c.l.getBlockState(c.b.above()).isAir() && c.l.isEmptyBlock(c.b.relative(c.face.getOpposite()))
-                                ? "Loose"
-                                : "Firm"));
+        act("vine_sense", "Test a vine’s support.", FeatWild::vine,
+                c -> c.say(c.s.canSurvive(c.l, c.b) && c.s.is(BlockTags.CLIMBABLE) ? "Firm" : "Loose"));
         act("nettle_hand", "Pick nettles with a bare hand.",
                 c
                 -> c.edit() && c.h.isEmpty() && c.at(".*nettle.*|sweet_berry_bush"),
@@ -287,11 +285,9 @@ final class FeatWild {
             FieldHistory.get(l).wet(p.blockPosition(),l.getGameTime());
         if (feat(p, "ice_fisher") && still(p) && close(p, pin(p, "hole"), 5)) {
             var b = pin(p, "hole");
-            if (allowed(p, b) && l.getBlockState(b).is(Blocks.ICE))
+            if (allowed(p, b) && l.getBlockState(b).is(BlockTags.ICE))
                 l.setBlockAndUpdate(b, Blocks.WATER.defaultBlockState());
         }
-        if (feat(p, "snow_cave") && !l.canSeeSky(p.blockPosition()) && find(p, 3, s -> s.is(BlockTags.SNOW)) != null)
-            BodyTemperature.warmFor(p, 80);
         if (feat(p, "cold_hands") && p.isHolding(i -> is(i, ".*(ice|snowball|icicle).*")))
             BodyTemperature.coolFor(p, 60);
         if (active(p, "kite"))

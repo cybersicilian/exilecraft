@@ -76,6 +76,7 @@ public record FightSync(List<String> perks) implements CustomPacketPayload {
     private static void send(ServerPlayer sp, boolean always) {
         List<String> held = new ArrayList<>();
         for (String perk : CLIENT_PERKS) if (ExileSkills.has(sp, perk)) held.add(perk);
+        if (FeatSenses.clearStorm(sp)) held.add(FeatSenses.CLEAR_STORM);
         if (!always && held.equals(SENT.get(sp.getUUID()))) return;
         if (ToClient.send(sp, new FightSync(List.copyOf(held)))) SENT.put(sp.getUUID(), held);
     }

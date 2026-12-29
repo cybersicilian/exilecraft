@@ -62,7 +62,7 @@ final class FeatSky {
         return sky != null && CelestialEvents.obscured(sky.sun(), sky.moon()) > 0;
     }
     static void glare(ServerPlayer p) {
-        if (p.tickCount % 10 != 0 || p.getXRot() >= 0 || p.isCreative() || p.isSpectator() || feat(p, "eclipse_eye")
+        if (p.tickCount % 10 != 0 || p.getXRot() >= 0 || p.isCreative() || p.isSpectator() || feat(p, "eclipse_eye") || feat(p, "undazzled")
                 || !p.level().canSeeSky(p.blockPosition()))
             return;
         var sky = view(p, 0);

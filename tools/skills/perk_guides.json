@@ -77,7 +77,7 @@
  },
  "agility.windrunner": {
   "needs": "",
-  "how": "Works by itself: air dashes cost no stamina while you sprint."
+  "how": "Press Jump again in midair to dash forward once per leap. Sprinting makes the dash free."
  },
  "alchemy.bottle_traps": {
   "needs": "a splash brew and a strung tripwire hook",

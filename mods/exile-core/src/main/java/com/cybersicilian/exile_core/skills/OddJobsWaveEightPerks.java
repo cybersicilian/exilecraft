@@ -418,7 +418,7 @@ public final class OddJobsWaveEightPerks {
 
         // Napping: Early Bird (wakes you when hostiles approach bed) & Dream Walk (highlight entities 32 blocks while sleeping)
         if (p.isSleeping()) {
-            if (ExileSkills.has(p, EARLY_BIRD)) {
+            if (ExileSkills.has(p, EARLY_BIRD) && !FeatKit.feat(p, "heavy_sleeper")) {
                 boolean threat = !level.getEntitiesOfClass(Monster.class, p.getBoundingBox().inflate(24.0), LivingEntity::isAlive).isEmpty();
                 if (threat) {
                     p.stopSleepInBed(true, true);

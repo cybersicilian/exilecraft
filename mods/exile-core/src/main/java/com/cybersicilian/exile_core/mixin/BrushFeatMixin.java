@@ -21,7 +21,7 @@ public abstract class BrushFeatMixin {
         if (Characters.has(p, "bog_foot") && p.getDeltaMovement().horizontalDistanceSqr() > .001
                         && name.matches(".*(bog|mud|quicksand).*")
                 || Characters.has(p, "dune_walker") && name.endsWith("sand")
-                || Characters.has(p, "burr_proof") && name.matches(".*(burr|bush|nettle|bramble|thorn).*")
+                || Characters.has(p, "burr_proof") && name.matches(".*(burr|bush|nettle|bramble|thorn|seed|sticker).*")
                 || Characters.has(p, "double_jointed") && name.matches(".*(rope|web|cuff|stocks).*")
                 || Characters.has(p, "thicket_slip") && !p.isSprinting() && name.matches(".*(vine|hedge|leaves).*"))
             ci.cancel();

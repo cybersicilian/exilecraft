@@ -24,7 +24,6 @@ import net.neoforged.neoforge.event.entity.player.*;
 import static com.cybersicilian.exile_core.skills.PerkAction.*;
 import static com.cybersicilian.exile_core.skills.FeatKit.*;
 import net.neoforged.neoforge.event.PlayLevelSoundEvent;
-import com.cybersicilian.exile_core.world.weather.Sky;
 
 public final class FeatCalls {
     public static boolean steady(ServerPlayer p) {
@@ -89,7 +88,7 @@ public final class FeatCalls {
         act("rain_voice", "Sing under open rain.", c -> c.l.isRainingAt(c.p.blockPosition()), c -> {
             if (!ready(c.p, "rainSong", 2400))
                 return false;
-            Sky.summonRain(c.l, c.p.blockPosition(), 1200);
+            pin(c.p, "rainSongPlace", c.p.blockPosition());
             return c.buff("downpour", 600);
         });
         act("stage_whisper", "Hold named paper and aim at a friend.",
@@ -143,8 +142,23 @@ public final class FeatCalls {
                     p.serverLevel().sendParticles(ParticleTypes.SMOKE, b.getX() + .5 + Math.sin(i * .349),
                             b.getY() + .5, b.getZ() + .5 + Math.cos(i * .349), 1, 0, 0, 0, 0);
         }
-        if (active(p, "downpour") && p.level().isRainingAt(p.blockPosition()))
-            Cue.motes(p.serverLevel(), p.position().add(0, 4, 0), ParticleTypes.RAIN, 80, 4);
+        if (active(p, "downpour")) {
+            var at = pin(p, "rainSongPlace");
+            ServerLevel level = p.serverLevel();
+            if (at != null && level.hasChunkAt(at) && level.isRainingAt(at)) {
+                Cue.motes(level, at.getCenter().add(0, 4, 0), ParticleTypes.RAIN, 80, 4);
+                // Increase the actual precipitation tick rate only on rain-exposed columns in the song.
+                for (int i = 0; i < 8; i++) {
+                    BlockPos column = at.offset(level.random.nextInt(9) - 4, 0, level.random.nextInt(9) - 4);
+                    if (!level.hasChunkAt(column)) continue;
+                    var top = level.getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, column);
+                    if (!level.isRainingAt(top)) continue;
+                    var b = top.below();
+                    var state = level.getBlockState(b);
+                    state.getBlock().handlePrecipitation(state, level, b, net.minecraft.world.level.biome.Biome.Precipitation.RAIN);
+                }
+            }
+        }
         if (active(p, "brave") && dark(p)) {
             p.removeEffect(MobEffects.DARKNESS);
             p.removeEffect(MobEffects.WEAKNESS);

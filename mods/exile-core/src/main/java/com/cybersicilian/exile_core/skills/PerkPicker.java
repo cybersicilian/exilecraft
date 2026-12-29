@@ -28,9 +28,11 @@ final class PerkPicker extends Screen {
                     && FieldSignals.covered(p,p.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD),"hood"))
                 e.setCanRender(net.neoforged.neoforge.common.util.TriState.FALSE);
         });
-        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ViewportEvent.RenderFog e)->{
+        NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, true,
+                (net.neoforged.neoforge.client.event.ViewportEvent.RenderFog e)->{
             if(e.getCamera().getEntity() instanceof net.minecraft.world.entity.player.Player p
-                    && com.cybersicilian.exile_core.character.Characters.has(p,"fog_walker")
+                    && (com.cybersicilian.exile_core.character.Characters.has(p,"fog_walker")
+                        || FightSync.clientHas(FeatSenses.CLEAR_STORM))
                     && e.getType()==net.minecraft.world.level.material.FogType.NONE) {
                 float radius=Minecraft.getInstance().options.getEffectiveRenderDistance()*16;
                 e.setNearPlaneDistance(radius*.9f); e.setFarPlaneDistance(radius); e.setCanceled(true);
@@ -95,9 +97,22 @@ final class PerkPicker extends Screen {
             PacketDistributor.sendToServer(new PerkAction.Request(e.getScrollDeltaY()>0?"next":"prev"));
         }
     }
+    private static boolean jumpHeld;
+
     private static void movement(net.neoforged.neoforge.client.event.MovementInputUpdateEvent e) {
         var p=e.getEntity();
         var input=e.getInput();
+        boolean jump = Minecraft.getInstance().options.keyJump.isDown();
+        if (jump && !jumpHeld && Minecraft.getInstance().screen == null) {
+            boolean down = com.cybersicilian.exile_core.body.client.BodyClient.status.apply(p).downed() >= 0;
+            if (down && FightSync.clientHas("agility.kip_up"))
+                PacketDistributor.sendToServer(new PerkAction.Request("kip_up"));
+            else if (!down && !p.onGround() && !input.shiftKeyDown && !p.isInWaterOrBubble() && !p.onClimbable()
+                    && com.cybersicilian.exile_core.agility.AgilitySync.clientAllowed(
+                        com.cybersicilian.exile.rules.agility.AgilityRules.Move.AIR_DASH))
+                PacketDistributor.sendToServer(new PerkAction.Request("air_dash"));
+        }
+        jumpHeld = jump;
         var v=p.getDeltaMovement();
         if(p.onGround()) {
             var floor=p.level().getBlockState(p.getOnPos());

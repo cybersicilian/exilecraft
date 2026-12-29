@@ -1,6 +1,10 @@
 package com.cybersicilian.exile_core.skills;
 
 import com.cybersicilian.exile_core.character.Characters;
+import com.cybersicilian.exile_core.body.ExileBody;
+import com.cybersicilian.exile_core.agility.Agility;
+import com.cybersicilian.exile_core.stamina.Stamina;
+import com.cybersicilian.exile.rules.agility.AgilityRules;
 import com.cybersicilian.exile_core.company.Fellows;
 import com.cybersicilian.exile_core.cue.Cue;
 import java.util.*;
@@ -109,12 +113,25 @@ final class FieldMovement {
         return new Vec3(Math.sin(angle),0,Math.cos(angle)).scale(l.isRaining()?4:2);
     }
     private static boolean readyToDodge(PerkAction c) { return !active(c.p,"dodged") && c.mob.isAggressive(); }
+    /** Rising jump edges are requests. The server checks the current body and pays once per flight. */
+    static void jumpPressed(ServerPlayer p, boolean getUp) {
+        if (!ready(p,"pressJump",3)) return;
+        if (getUp) {
+            if (has(p,"agility.kip_up")) ExileBody.revive(p);
+            return;
+        }
+        if (p.onGround() || p.isPassenger() || p.getAbilities().flying || p.isFallFlying() || p.isInWaterOrBubble()
+                || p.isInLava() || p.onClimbable() || p.isShiftKeyDown() || state(p).getBoolean("dashed")
+                || Agility.allowed(p, AgilityRules.Move.AIR_DASH) != AgilityRules.Verdict.ALLOWED) return;
+        boolean free = p.isSprinting() && has(p, MovePerks.WINDRUNNER);
+        if (!free && !Stamina.spend(p, 10f)) return;
+        state(p).putBoolean("dashed",true);
+        Vec3 forward = Vec3.directionFromRotation(0, p.getYRot());
+        push(p, forward.scale(.92).add(0, p.getDeltaMovement().y, 0));
+    }
+
     private static void jump(LivingEvent.LivingJumpEvent e) {
         if(!(e.getEntity() instanceof ServerPlayer p)) return;
-        if(has(p,"agility.kip_up") && FieldMedicine.weak(p)) {
-            p.removeEffect(MobEffects.MOVEMENT_SLOWDOWN); p.removeEffect(MobEffects.WEAKNESS);
-            push(p,p.getDeltaMovement().add(0,.12,0));
-        }
         if(has(p,"jumping.tuck_jump") && p.isShiftKeyDown()) push(p,p.getDeltaMovement().add(0,.13,0));
         if(p.getServer().getPlayerCount()>1)start(p,"boostJump",12);
     }
@@ -175,6 +192,7 @@ final class FieldMovement {
     }
     private static void tick(ServerPlayer p) {
         var d=state(p);
+        if (p.onGround() && d.contains("dashed")) d.remove("dashed");
         if(active(p,"boostJump"))boost(p);
         if(active(p,"boostRise")){
             var top=BlockPos.of(d.getLong("boostTop")).getBottomCenter();

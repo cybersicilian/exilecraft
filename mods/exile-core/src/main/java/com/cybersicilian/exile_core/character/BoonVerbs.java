@@ -177,7 +177,7 @@ public final class BoonVerbs {
         if (has(p, WARD)) ward(p);
         if (has(p, FROST_BEARD) && p.getTicksFrozen() > 0) p.setTicksFrozen(0);
         if (has(p, WAYFINDER) && CharacterVerbs.still(p)) pointHome(p);
-        if (has(p, LIGHT_SLEEPER) && p.isSleeping() && hunted(p)) p.stopSleepInBed(true, true);
+        if (has(p, LIGHT_SLEEPER) && p.isSleeping() && !has(p, "heavy_sleeper") && hunted(p)) p.stopSleepInBed(true, true);
     }
 
     /** Hold the relevant tool to search. Share the player's private outline with other senses. */
@@ -255,11 +255,11 @@ public final class BoonVerbs {
         if (p.tickCount % 2 == 0 && has(p, MAGPIE) && p.isAlive()) gather(p);
     }
 
-    /** Dropped things near fly to the hand; what the player itself threw down stays. */
+    /** Gather every item within reach once its vanilla pickup delay has elapsed. */
     private static void gather(ServerPlayer p) {
         Vec3 to = p.position().add(0, 0.7, 0);
         for (ItemEntity item : p.serverLevel().getEntitiesOfClass(ItemEntity.class, p.getBoundingBox().inflate(MAGPIE_RANGE),
-                i -> i.isAlive() && !i.hasPickUpDelay() && i.getOwner() != p)) {
+                i -> i.isAlive() && !i.hasPickUpDelay() && i.distanceToSqr(p) <= MAGPIE_RANGE * MAGPIE_RANGE)) {
             Vec3 way = to.subtract(item.position());
             item.setDeltaMovement(way.normalize().scale(0.35));
             item.hasImpulse = true;
@@ -430,12 +430,13 @@ public final class BoonVerbs {
         long today = Sleep.today(owner);
         CompoundTag tag = beast.getPersistentData();
         if (tag.contains(HOME_TAG) && tag.getLong(HOME_TAG) == today) return false;
+        BlockPos bed = Houses.bed(owner, beast.level().dimension());
+        if (bed == null || !beast.level().getBlockState(bed).is(net.minecraft.tags.BlockTags.BEDS)) return false;
         tag.putLong(HOME_TAG, today);
         beast.setHealth(Math.max(1f, beast.getMaxHealth() / 4));
         beast.clearFire();
-        BlockPos bed = Houses.bed(owner, beast.level().dimension());
-        Vec3 to = bed == null ? owner.position() : Vec3.atBottomCenterOf(bed).add(0, 0.6, 0);
-        if (bed != null || owner.level() == beast.level()) beast.teleportTo(to.x, to.y, to.z);
+        Vec3 to = Vec3.atBottomCenterOf(bed).add(0, 0.6, 0);
+        beast.teleportTo(to.x, to.y, to.z);
         beast.setTarget(null);
         beast.getNavigation().stop();
         return true;
@@ -445,8 +446,7 @@ public final class BoonVerbs {
     public void onKill(LivingDeathEvent e) {
         if (e.isCanceled()) return;
         if (!(e.getSource().getEntity() instanceof ServerPlayer p) || p == e.getEntity()) return;
-        if (!(e.getEntity() instanceof Enemy) && !(e.getEntity() instanceof Player)) return;
-        if (STANDING.remove(p.getUUID()) != null) {
+        if ((e.getEntity() instanceof Enemy || e.getEntity() instanceof Player) && STANDING.remove(p.getUUID()) != null) {
             ExileBody.keepAlive(p, STAND_LEFT);
             Cue.motes(p.serverLevel(), p.position().add(0, 1, 0), ParticleTypes.HEART, 5, 0.3);
         }

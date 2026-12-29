@@ -93,6 +93,13 @@ final class FeatMasks {
         ContainerHide.init();
         act("limp", "Feign a limp until you run.", c -> !c.p.isSprinting(), c -> {
             start(c.p, "limping", 600);
+            for (Mob watcher : near(c.p, Mob.class, 32)) {
+                if (watcher.getTarget() == c.p && watcher.getLastHurtByMob() != c.p
+                        && (watcher instanceof Raider || FieldSociety.guard(watcher))) {
+                    watcher.setTarget(null);
+                    watcher.getNavigation().stop();
+                }
+            }
             return true;
         });
         act("soot_face", "Blacken your face with charcoal.", c -> c.h.is(Items.CHARCOAL), c -> {

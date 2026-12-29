@@ -56,12 +56,8 @@ public final class Agility {
         return AgilityRules.maxStamina(com.cybersicilian.exile_core.vitals.Vitals.staminaBonus(player), ExileBody.penalties(player), cfg());
     }
 
-    /** What a move whose own cost is {@code base} costs this player: more in armour (unless Articulation), less with Agility's bonus; 0 for sprint air-dashes with Windrunner (#1821, #1819). */
+    /** What a move whose own cost is {@code base} costs this player: more in armour (unless Articulation), less with Agility's bonus. */
     public static double staminaCost(ServerPlayer player, double base) {
-        if (player.isSprinting() && !player.onGround()
-                && com.cybersicilian.exile_core.skills.ExileSkills.has(player, com.cybersicilian.exile_core.skills.MovePerks.WINDRUNNER)) {
-            return 0.0;
-        }
         double discount = FlatBonus.at(SkillTable.at99("agility.stamina_cost"), ExileXp.of(player).level(Skill.AGILITY),
                 com.cybersicilian.exile_core.skills.SkillLevels.of(player, Skill.AGILITY));
         int armour = com.cybersicilian.exile_core.skills.ExileSkills.has(player,

@@ -36,11 +36,21 @@ public final class FeatMeals {
         NeoForge.EVENT_BUS.addListener(FeatMeals::effect);
         NeoForge.EVENT_BUS.addListener(FeatMeals::hurt);
         ServerPerkTicks.add(e -> WaterReserve.tick((ServerPlayer) e.getEntity()));
-        act("grace", "Say grace over food.", c -> c.h.has(DataComponents.FOOD), c -> {
-            for (ServerPlayer p : near(c.p, ServerPlayer.class, 8))
-                if (Fellows.sameParty(c.p, p))
-                    start(p, "graceMeal", 600);
-            return c.buff("graceMeal", 600);
+        act("grace", "Say grace over food.", c -> FoodStacks.food(c.h) != null, c -> {
+            var food = FoodStacks.food(c.h);
+            var stamp = c.h.get(com.cybersicilian.exile_core.food.ExileFood.STAMP.get());
+            var stage = FoodStacks.stage(c.h, FoodStacks.today(c.l));
+            double quality = com.cybersicilian.exile.rules.Cuisine.mealQuality(stage, stamp == null ? 0 : stamp.grade(),
+                    com.cybersicilian.exile_core.food.ExileFood.CFG);
+            for (ServerPlayer p : near(c.p, ServerPlayer.class, 8)) {
+                if (p == c.p || !Fellows.sameParty(c.p, p)) continue;
+                var data = state(p);
+                data.putUUID("graceHost", c.p.getUUID());
+                data.putInt("graceCalories", food.calories());
+                data.putDouble("graceQuality", quality);
+                start(p, "graceMeal", 600);
+            }
+            return true;
         });
         act("shared_crust", "Offer bread to someone.",
                 c -> c.h.is(Items.BREAD) && c.living != null && !(c.living instanceof Enemy), c -> {
@@ -136,21 +146,26 @@ public final class FeatMeals {
         }
         if (feat(p, "clean_bowl") && is(e.getResultStack(), "bowl|bone|.*scraps"))
             e.setResultStack(ItemStack.EMPTY);
-        if (feat(p, "guest_right") && !p.level().canSeeSky(p.blockPosition())) {
-            pin(p, "guest", p.blockPosition());
-            start(p, "guestRight", 12000);
-        }
         if (!item.has(DataComponents.FOOD))
             return;
+        if (feat(p, "guest_right") && !p.level().canSeeSky(p.blockPosition()))
+            pin(p, "guest", p.blockPosition());
         state(p).putLong("mealDay", day(p));
-        if (active(p, "graceMeal"))
-            for (ServerPlayer q : near(p, ServerPlayer.class, 8))
-                if (active(q, "graceMeal") && Fellows.sameParty(p, q)) {
-                    var food = item.get(DataComponents.FOOD);
-                    int diff = p.getFoodData().getFoodLevel() - q.getFoodData().getFoodLevel();
-                    if (diff > 0)
-                        q.getFoodData().eat(Math.min(diff, food.nutrition()), food.saturation());
-                }
+    }
+
+    /** One serving per guest. Preserve better food and the guest's own dish and effects. */
+    public record Meal(int calories, double quality) {}
+    public static Meal share(ServerPlayer guest, int calories, double quality) {
+        var data = state(guest);
+        if (active(guest, "graceMeal") && data.hasUUID("graceHost")) {
+            var host = guest.serverLevel().getPlayerByUUID(data.getUUID("graceHost"));
+            if (host instanceof ServerPlayer speaker && speaker.distanceToSqr(guest) <= 64
+                    && Fellows.sameParty(guest, speaker)) {
+                data.remove("graceMeal");
+                return new Meal(Math.max(calories, data.getInt("graceCalories")), Math.max(quality, data.getDouble("graceQuality")));
+            }
+        }
+        return new Meal(calories, quality);
     }
     static void effect(MobEffectEvent.Applicable e) {
         if (!(e.getEntity() instanceof ServerPlayer p))
@@ -168,8 +183,8 @@ public final class FeatMeals {
             return;
         if (e.getSource().getEntity() instanceof LivingEntity attacker
                 && (active(p, "truceMeal") && attacker.getUUID().equals(state(p).getUUID("fedFriend"))
-                        || active(p, "guestRight") && !p.level().canSeeSky(p.blockPosition())
-                                && close(p, pin(p, "guest"), 8)))
+                        || feat(p, "guest_right") && com.cybersicilian.exile_core.house.RoomUses.sharesRoom(
+                                p.serverLevel(), p.blockPosition(), pin(p, "guest"))))
             e.setCanceled(true);
         if (p.isUsingItem() && feat(p, "hot_mouth") && edible(p.getUseItem())
                 && e.getSource().is(DamageTypeTags.IS_FIRE))

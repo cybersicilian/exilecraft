@@ -304,7 +304,7 @@ final class FeatAnimals {
                     a.setResting(true);
                 if (danger && p.isSleeping() && !feat(p, "heavy_sleeper"))
                     p.stopSleepInBed(true, true);
-                if (danger && FeatRest.virtual(p)) {
+                if (danger && !feat(p, "heavy_sleeper") && FeatRest.virtual(p)) {
                     start(p, "asleep", 0);
                     p.serverLevel().updateSleepingPlayerList();
                 }

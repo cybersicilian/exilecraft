@@ -93,13 +93,15 @@ public final class FoodEvents {
         var host = com.cybersicilian.exile_core.event.NicheActs.homeOwnerAt(player.level(), player.blockPosition())
                 .filter(id -> !Characters.account(player.server, id).equals(player.getUUID()))
                 .map(id -> Characters.awake(player.server, id)).orElse(null);
-        data.calories().eat(food.calories() * (1 + ExileSkills.bonus(host, "hosting.calories_guests_eating")));
-        com.cybersicilian.exile_core.skills.SocialUnlocks.sharedPlate(player, food.calories());   // Social 45 (#2104)
         // tastes by species (#1791): a relished food counts for a little more in the stomach, a disliked one for less
         Tastes.Taste taste = CookingPerks.seasoned(eaten)
                 ? Tastes.Taste.RELISH
                 : Palates.taste(player.getData(Characters.DATA).species(), eaten, food.tier());
-        data.stomach().eat(food, Cuisine.mealQuality(stage, grade, taste, ExileFood.CFG));
+        var meal = com.cybersicilian.exile_core.skills.FeatMeals.share(player, food.calories(),
+                Cuisine.mealQuality(stage, grade, taste, ExileFood.CFG));
+        data.calories().eat(meal.calories() * (1 + ExileSkills.bonus(host, "hosting.calories_guests_eating")));
+        com.cybersicilian.exile_core.skills.SocialUnlocks.sharedPlate(player, food.calories());
+        data.stomach().eat(food, meal.quality());
         com.cybersicilian.exile_core.ledger.Ledger.syncHud(player, false);
         if (taste != Tastes.Taste.PLAIN && player.level() instanceof net.minecraft.server.level.ServerLevel sl) {
             // relished: a contented smack; can't stomach it: a sour gulp (the Meals page marks which, with the figure)
