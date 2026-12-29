@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 06:29 MST, by codex-mcp-client: #3798 cf942deb11 H closes the marked in-world card locally. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 06:31 MST, by codex-mcp-client: #3798 Added wordless make-way, work demonstration and bandaging in 057fadbaf9. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -450,6 +450,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md) · [17:06–18:01 MST](docs/handoff/deltas-2026-12-28-evening.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-29 06:31 MST** · codex-mcp-client · `h-870406` — #3798 Added wordless make-way, work demonstration and bandaging in 057fadbaf9. **Next:** Combined Nightly .9 owner to run town_gestures and check unknown-language gestures, hint and crowded doorways in game under #3798.
 - **2026-12-29 06:22 MST** · codex-mcp-client · `h-defe91` — #3709 Compact and Normal share transient color across three Alex’s Caves effects, blur and outlines. **Next:** #3798 check in-game effects, reload, portals, Iris and frame times on both profiles with the release owner.
 - **2026-12-29 05:25 MST** · codex-mcp-client · `h-ca740b` — #3709 optional atlasRows on Sodium 0.8.13 adjusts V at shader setup. **Next:** Keep Auto off.
 - **2026-12-29 04:15 MST** · codex-mcp-client · `h-0ffb08` — #3798 Wild flora 067420bb35. **Next:** Verify .9 in game (#3798).
