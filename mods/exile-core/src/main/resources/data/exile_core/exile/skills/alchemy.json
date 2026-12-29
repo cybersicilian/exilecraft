@@ -211,8 +211,8 @@
           "name": "Infusion",
           "text": "finish a brew into a dish or a coating instead of a vial",
           "level": 15,
-          "needs": "an alchemy bench",
-          "how": "Finish a brew into a dish or a coating at the alchemy bench instead of a vial."
+          "needs": "a finished brew and food or a weapon",
+          "how": "Sneak and use a dish or a single weapon on a finished cauldron to infuse one portion or coat the weapon."
         },
         {
           "id": "bottle_traps",

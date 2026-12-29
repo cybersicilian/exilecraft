@@ -217,6 +217,12 @@ public final class DeckRuntime {
      * Returns whether it went off (false: not a payload card, beyond the caster's circle, spent, or it fizzled).
      */
     public static boolean page(ServerPlayer p, ItemStack card) {
+        return page(p, card, 1, 0);
+    }
+
+    /** The same charge and circle checks as a tome page, spread over a bounded arc. */
+    public static boolean page(ServerPlayer p, ItemStack card, int rays, int degrees) {
+        if (rays < 1 || rays > 8 || degrees < 0 || degrees > 360) return false;
         if (!(card(card).orElse(null) instanceof Card.Payload)) return false;
         Laid laid = Laid.of(List.of(card));
         Shot shot = new Shot.Leaf((Card.Payload) laid.cards().get(0));
@@ -224,8 +230,14 @@ public final class DeckRuntime {
         Set<Card.Payload> spent = spendCharges(p, laid, shot);
         if (!spent.isEmpty()) return false;
         int before = fizzles;
-        walk(new Cast(p, laid, spent, 1f, 0f, 0), shot, Origin.caster(p), 1f);
-        return fizzles == before;
+        Cast cast = new Cast(p, laid, spent, 1f, 0f, 0);
+        Origin eye = Origin.caster(p);
+        for (int i = 0; i < rays; i++) {
+            double yaw = rays == 1 ? 0 : degrees == 360 ? 360.0 * i / rays : degrees * (i / (rays - 1.0) - 0.5);
+            Origin from = yaw == 0 ? eye : Origin.at(eye.pos(), eye.dir().yRot((float)Math.toRadians(yaw)), Optional.empty());
+            walk(cast, shot, from, 1f / rays);
+        }
+        return fizzles - before < rays;
     }
 
     /** Channeling's Grand Deck (#2421): a staff let go at its full charge plays every cast left in its deck at once. */

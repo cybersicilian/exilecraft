@@ -82,7 +82,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · [Economic Observatory](libs/exile-sim/observatory/README.md)** · Pair module, viewer and game for [#3798](https://github.com/cybersicilian/exilecraft/issues/3798). Check native and served replay against the same export.
 
-**2026-12-29 · [Mechanics Audit #1821](https://github.com/cybersicilian/exilecraft/issues/1821)** · [Review](tools/skills/mechanics_review.tsv) covers 1,617 perks and 356 feats. 62 changed, 14 partial. Continue #3461 and #3749 with `python3 tools/skills/check_mechanics.py --open`. Pair Core, Compat and Monster Expansion for #3798. Run hand_work and perk_verbs before acceptance.
+**2026-12-29 · [Mechanics Audit #1821](https://github.com/cybersicilian/exilecraft/issues/1821)** · [Review](tools/skills/mechanics_review.tsv) covers 1,617 perks and 356 feats. h-2d6f65 #3461 · 88 further reviews (16 corrections) including spell pages, growth and lobs. 1,070 open. Continue #3461 and #3749 with `python3 tools/skills/check_mechanics.py --open`. Pair Core, Compat and Monster Expansion for #3798. Run hand_work and perk_verbs before acceptance.
 
 **2026-12-29** — [#3825](https://github.com/cybersicilian/exilecraft/issues/3825) adds workshop recipes across 14 families. Mechanical Crafters produce larger batches of bars, ordinary rails, glass panes and carpets. Pure Java tests and offline recipe replay passed. Combined game checks remain with #3798.
 

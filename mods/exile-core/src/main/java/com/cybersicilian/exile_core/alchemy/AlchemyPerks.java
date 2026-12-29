@@ -62,6 +62,7 @@ public final class AlchemyPerks {
     public static void init() {
         NeoForge.EVENT_BUS.addListener(AlchemyPerks::onStacked);
         NeoForge.EVENT_BUS.addListener(AlchemyPerks::onCaskAge);
+        NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, BrewItem::impact);
     }
 
     /** After {@code p} drank the flask in {@code hand}: a charged flask in the other hand goes down with it. */
@@ -187,6 +188,26 @@ public final class AlchemyPerks {
                 0.7f, first ? 0.9f : 1.3f, ParticleTypes.WAX_ON, 5);
     }
 
+    /** Finish a single dose directly from the same ledger, tier and quantity path used by bottles. */
+    static boolean finishInto(ServerPlayer p, AlchemistCauldronBlockEntity pot, ItemStack target) {
+        if (target.isEmpty() || !ExileSkills.has(p, INFUSION) || pot.brewKind() == null
+                || pot.brewKind() == BrewKind.FLASK || pot.cauldron() == null) return false;
+        var result = pot.cauldron().result().orElse(null);
+        if (result == null || result.sludge() || result.effects().isEmpty()) return false;
+        boolean food = FoodStacks.food(target) != null && !target.has(AlchemyRegistry.BREW.get());
+        if (!food && (!BrewItem.coatable(target) || target.getCount() > 1)) return false;
+        var brew = BrewItem.brew(pot.bottle(p));
+        if (brew == null) return false;
+        if (food) {
+            var portion = target.copyWithCount(1);
+            portion.set(AlchemyRegistry.BREW.get(), brew.withCharges(1));
+            if (!p.getAbilities().instabuild) target.shrink(1);
+            if (!p.addItem(portion)) p.drop(portion, false);
+        } else BrewItem.coat(p, target, brew);
+        ExileXp.awardFirst(p, Skill.ALCHEMY, 4.0, "infusion:" + brew.map());
+        return true;
+    }
+
     /** Inventory handwork for Infusion (brew onto food) and Essences (bottle onto ingredient). */
     private static void onStacked(ItemStackedOnOtherEvent e) {
         if (!(e.getPlayer() instanceof ServerPlayer p) || e.getClickAction() != ClickAction.SECONDARY
@@ -198,16 +219,19 @@ public final class AlchemyPerks {
         // 1. Infusion: filled brew vial/flask onto a food item -> infuse the meal
         if (carried.getItem() instanceof BrewItem && FoodStacks.food(target) != null && ExileSkills.has(p, INFUSION)) {
             AlchemyComponents.Brew brew = BrewItem.brew(carried);
-            if (brew == null || brew.charges() <= 0) return;
+            if (brew == null || brew.sludge() || brew.effects().isEmpty()
+                    || carried.getItem() instanceof BrewItem item && item.kind() == BrewKind.FLASK && brew.charges() <= 0)
+                return;
             e.setCanceled(true);
             if (target.has(AlchemyRegistry.BREW.get())) {
                 Cue.no(p, Why.DONE);
                 return;
             }
-            target.set(AlchemyRegistry.BREW.get(), brew.withCharges(1));
+            var meal = target.getCount() > 1 ? target.split(1) : target;
+            meal.set(AlchemyRegistry.BREW.get(), brew.withCharges(1));
             String side = caskSide(carried);
             if (!side.isEmpty()) {
-                CustomData.update(DataComponents.CUSTOM_DATA, target, tag -> {
+                CustomData.update(DataComponents.CUSTOM_DATA, meal, tag -> {
                     tag.putBoolean(CASK_AGED_KEY, true);
                     tag.putString(CASK_SIDE_KEY, side);
                 });
@@ -219,6 +243,7 @@ public final class AlchemyPerks {
                     carried.shrink(1);
                 }
             }
+            if (meal != target && !p.addItem(meal)) p.drop(meal, false);
             e.getSlot().setChanged();
             ExileXp.awardFirst(p, Skill.ALCHEMY, 4.0, "infusion:" + BuiltInRegistries.ITEM.getKey(target.getItem()));
             p.level().playSound(null, p.blockPosition(), SoundEvents.BREWING_STAND_BREW, SoundSource.PLAYERS, 0.6F, 1.3F);

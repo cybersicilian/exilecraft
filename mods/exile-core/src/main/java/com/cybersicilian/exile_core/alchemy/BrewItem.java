@@ -75,7 +75,11 @@ public class BrewItem extends Item {
             }
             case DRAUGHT -> {
                 if (stats.thrown()) {
-                    if (player instanceof ServerPlayer sp) throwBrew(sp, brew, stats);
+                    if (player instanceof ServerPlayer sp) {
+                        if (sp.isShiftKeyDown() && com.cybersicilian.exile_core.skills.ExileSkills.has(sp, "alchemy.underarm_lob")) {
+                            if (!lob(sp, stack)) return InteractionResultHolder.fail(stack);
+                        } else throwBrew(sp, brew, stats);
+                    }
                     consume(player, stack);
                     return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
                 }
@@ -98,10 +102,7 @@ public class BrewItem extends Item {
                     return InteractionResultHolder.fail(stack);
                 }
                 if (!level.isClientSide()) {
-                    AlchemyComponents.BrewEffect e = brew.effects().get(0);
-                    AlchemyTables.EffectSpec spec = AlchemyTables.effect(e.id());
-                    int hits = AlchemyPotency.hits(spec == null ? 20 : spec.hits(), e.grade(), stats.hitsMult(), AlchemyEffects.CFG);
-                    ProjectileCoatings.coat(player, weapon, new AlchemyComponents.Coating(e.id(), e.grade(), hits, hits));   // Poisoner: a second (#2929)
+                    coat(player, weapon, brew);
                     level.playSound(null, player.blockPosition(), SoundEvents.HONEY_BLOCK_SLIDE, SoundSource.PLAYERS, 0.8f, 1.2f);
                 }
                 consume(player, stack);
@@ -146,17 +147,46 @@ public class BrewItem extends Item {
         if (!player.getInventory().add(bottle)) player.drop(bottle, false);
     }
 
-    /** Splash hits everyone in a small area; lingering leaves a cloud (Alchemy tab, finishing). */
+    static void coat(Player player, ItemStack weapon, AlchemyComponents.Brew brew) {
+        var e = brew.effects().getFirst();
+        var spec = AlchemyTables.effect(e.id());
+        int hits = AlchemyPotency.hits(spec == null ? 20 : spec.hits(), e.grade(), brew.stats().hitsMult(), AlchemyEffects.CFG);
+        ProjectileCoatings.coat(player, weapon, new AlchemyComponents.Coating(e.id(), e.grade(), hits, hits));
+    }
+
+    // A potion moves once, then loses 1% of its velocity and .05 blocks/tick of vertical speed.
+    static Vec3 launchVelocity(Vec3 delta, int ticks) {
+        if (ticks < 1) throw new IllegalArgumentException("Flight must take at least one tick");
+        double sum = (1.0 - Math.pow(.99, ticks)) / .01;
+        return delta.add(0, 5 * (ticks - sum), 0).scale(1 / sum);
+    }
+
+    private static boolean lob(ServerPlayer p, ItemStack stack) {
+        var potion = new net.minecraft.world.entity.projectile.ThrownPotion(p.serverLevel(), p);
+        potion.setItem(stack.copyWithCount(1));
+        var delta = p.pick(4, 0, false).getLocation().subtract(potion.position());
+        potion.setDeltaMovement(launchVelocity(delta, 6 + (int)delta.length()));
+        return p.serverLevel().addFreshEntity(potion);
+    }
+
+    static void impact(net.neoforged.neoforge.event.entity.ProjectileImpactEvent event) {
+        if (!(event.getProjectile() instanceof net.minecraft.world.entity.projectile.ThrownPotion shot)
+                || !(shot.level() instanceof ServerLevel) || !(shot.getItem().getItem() instanceof BrewItem)
+                || !(shot.getOwner() instanceof ServerPlayer p) || p.level() != shot.level()) return;
+        var brew = brew(shot.getItem());
+        if (brew == null || !brew.stats().thrown()) return;
+        event.setCanceled(true);
+        shot.discard();
+        splash(p, brew, brew.stats(), event.getRayTraceResult());
+    }
+
     static void throwBrew(ServerPlayer player, AlchemyComponents.Brew brew, AlchemyFinish.Stats stats) {
+        splash(player, brew, stats, player.pick(AlchemyEffects.THROW_RANGE, 0, false));
+    }
+
+    private static void splash(ServerPlayer player, AlchemyComponents.Brew brew, AlchemyFinish.Stats stats, HitResult hit) {
         ServerLevel level = player.serverLevel();
-        boolean lob = player.isShiftKeyDown() && com.cybersicilian.exile_core.skills.ExileSkills.has(player, "alchemy.underarm_lob");
-        HitResult hit = player.pick(lob ? 4 : AlchemyEffects.THROW_RANGE, 0, false);
         Vec3 at = hit.getLocation();
-        if (lob) for (int i=1; i<10; i++) {
-            double t=i*.1;
-            Vec3 point=player.getEyePosition().lerp(at,t).add(0,t*(1-t)*2,0);
-            level.sendParticles(ParticleTypes.SPLASH, point.x,point.y,point.z,2,0,0,0,0);
-        }
         double r = AlchemyEffects.SPLASH_RADIUS * stats.radiusMult();
         level.sendParticles(ParticleTypes.SPLASH, at.x, at.y + 0.2, at.z, 30, r / 2, 0.2, r / 2, 0.1);
         level.playSound(null, at.x, at.y, at.z, SoundEvents.SPLASH_POTION_BREAK, SoundSource.PLAYERS, 1f, 1f);
@@ -176,7 +206,7 @@ public class BrewItem extends Item {
             for (AlchemyComponents.BrewEffect e : brew.effects()) {
                 AlchemyTables.EffectSpec spec = AlchemyTables.effect(e.id());
                 if (spec == null || spec.mobEffect() == null) continue;
-                int ticks = AlchemyPotency.durationTicks(Math.max(1, spec.seconds()), stats.durationMult(), brew.masterwork(),
+                int ticks = AlchemyPotency.durationTicks(Math.max(1, spec.seconds()), stats.durationMult() * (brew.finishes().contains("decanted") ? .5 : 1), brew.masterwork(),
                         brew.lasting(), AlchemyEffects.CFG);
                 AlchemyEffects.mobEffect(spec.mobEffect()).ifPresent(h -> effects.add(
                         new MobEffectInstance(h, ticks, AlchemyPotency.amplifier(e.grade(), stats.strengthMult()) + spec.amplifierBonus())));

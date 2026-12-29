@@ -64,48 +64,48 @@
           "name": "Ink Charging",
           "text": "charge ink in a Resonance machine to write spell pages",
           "level": 5,
-          "needs": "ink and a Resonance machine",
-          "how": "Put ink in a Resonance machine to charge it, then write spell pages with it."
+          "needs": "ink and a powered Resonance machine",
+          "how": "Sneak and use ink on the machine. With charged ink in your pack and a spell card in your off hand, sneak and use paper on a lectern to copy the spell."
         },
         {
           "id": "palimpsest",
           "name": "Palimpsest",
           "text": "scrape a spell page you wrote back to a blank and write it again",
           "level": 10,
-          "needs": "a spell page you wrote, at the inscription table",
-          "how": "Put your own written page in the inscription table to scrape it blank."
+          "needs": "a spell scroll you wrote and a lectern",
+          "how": "Sneak and use your scroll on a lectern to recover blank paper."
         },
         {
           "id": "illumination",
           "name": "Illumination",
           "text": "a gilded page set on a lectern counts as decor and lights the room",
           "level": 15,
-          "needs": "a gilded page on a lectern",
-          "how": "Set a gilded page on a lectern."
+          "needs": "a gold nugget or ingot and a book on a lectern",
+          "how": "Sneak and use gold on the occupied lectern. Leave the space above it clear for the light."
         },
         {
           "id": "copyist",
           "name": "Copyist",
           "text": "copy a page you own onto a blank",
           "level": 25,
-          "needs": "a page you own and a blank page",
-          "how": "Put your page and a blank at the inscription table to copy it."
+          "needs": "a written book or scroll and blank paper",
+          "how": "In your pack, right-click the book or scroll with paper to make a copy."
         },
         {
           "id": "scrolls",
           "name": "Scrolls",
           "text": "write a page as a one-use scroll anyone can read",
           "level": 40,
-          "needs": "a spell page, at the inscription table",
-          "how": "Write a page as a scroll at the inscription table."
+          "needs": "blank paper and an off-hand spell card",
+          "how": "Sneak and use paper at a lectern to bind the card. Charged ink preserves the original. Anyone can use the scroll once, subject to normal casting requirements."
         },
         {
           "id": "focus_cutting",
           "name": "Focus Cutting",
           "text": "recut a focus crystal to change its spell's shape (bolt, cone or ring)",
           "level": 65,
-          "needs": "a focus crystal, at the Arcana bench",
-          "how": "Recut a focus crystal at the Arcana bench and pick bolt, cone or ring."
+          "needs": "a grown focus and a grindstone",
+          "how": "Sneak and use the focus on a grindstone to cycle through bolt, cone and ring. Use the focus to cast its cards."
         },
         {
           "id": "living_tome",
@@ -196,48 +196,48 @@
           "name": "Shard Shot",
           "text": "throw a chip of crystal and it bursts with a pinch of its school's spell",
           "level": 10,
-          "needs": "a crystal chip",
-          "how": "Throw a crystal chip."
+          "needs": "an unfused crystal chip",
+          "how": "Sneak and use the chip to throw it. Its school determines the effect on impact."
         },
         {
           "id": "seed_shard",
           "name": "Seed Shard",
           "text": "grow a new crystal from a chip of one you own",
           "level": 15,
-          "needs": "a crystal chip",
-          "how": "Plant a crystal chip on a growing bed to grow a new crystal."
+          "needs": "a chip, 10 Resonance and amethyst or calcite",
+          "how": "Sneak and use an amethyst, echo or tuned shard on the bed. Add a spell card to the bud while it grows. Harvest the full cluster."
         },
         {
           "id": "second_fusion",
           "name": "Second Fusion",
           "text": "a crystal you grow takes two fused cards",
           "level": 25,
-          "needs": "a growing crystal and two fusion cards",
-          "how": "Fuse two cards into a crystal as it grows."
+          "needs": "a growing focus and two spell cards",
+          "how": "Sneak and use each card on your bud before it matures. Harvest and use the grown focus to cast."
         },
         {
           "id": "twinned_growth",
           "name": "Twinned Growth",
           "text": "grow two crystals in one Resonance cycle",
           "level": 40,
-          "needs": "a Resonance machine",
-          "how": "Works by itself: a Resonance cycle grows two crystals instead of one."
+          "needs": "two adjacent growing beds",
+          "how": "Plant a chip beside a second amethyst or calcite bed. Both spaces above the beds must be clear."
         },
         {
           "id": "flaw_reading",
           "name": "Flaw Reading",
           "text": "see a crystal's slots, draw and flaws before it finishes growing",
           "level": 65,
-          "needs": "",
-          "how": "Look at a growing crystal to see its slots, draw and flaws."
+          "needs": "a growing focus",
+          "how": "Sneak and use an empty hand on the bud. Fractured two-slot crystals alternate their cards."
         },
         {
           "id": "bichrome",
           "name": "Bichrome",
           "text": "grow a crystal of two schools; its casts bank marks in both",
           "level": 90,
-          "needs": "two crystals of different schools",
-          "how": "Fuse two crystals of different schools while growing one."
+          "needs": "two chips of different schools",
+          "how": "Sneak and use a differently tuned chip on your growing bud. Casting the harvested focus banks marks in both schools."
         }
       ]
     }

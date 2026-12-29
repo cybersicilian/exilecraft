@@ -18,6 +18,27 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public final class BrewLastingGameTest {
     private BrewLastingGameTest() {}
 
+    @GameTest(template = "empty")
+    public static void thrownDoseReachesAim(GameTestHelper h) {
+        checkFlight();
+        h.succeed();
+    }
+
+    public static void checkFlight() {
+        for (int ticks = 1; ticks <= 11; ticks++) {
+            for (int y = -4; y <= 4; y++) {
+                var aim = new net.minecraft.world.phys.Vec3(2, y, -1);
+                var velocity = BrewItem.launchVelocity(aim, ticks);
+                var at = net.minecraft.world.phys.Vec3.ZERO;
+                for (int i = 0; i < ticks; i++) {
+                    at = at.add(velocity);
+                    velocity = velocity.scale(.99).add(0, -.05, 0);
+                }
+                if (at.distanceTo(aim) > 1e-6) throw new AssertionError("Missed " + aim + " after " + ticks);
+            }
+        }
+    }
+
     private static final String KELP = "kelp_draught";   // 300 s of water breathing
 
     private static AlchemyComponents.Brew kelp(float lasting) {

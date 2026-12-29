@@ -120,8 +120,8 @@
   "how": "Drink two flask effects at once."
  },
  "alchemy.infusion": {
-  "needs": "an alchemy bench",
-  "how": "Finish a brew into a dish or a coating at the alchemy bench instead of a vial."
+  "needs": "a finished brew and food or a weapon",
+  "how": "Sneak and use a dish or a single weapon on a finished cauldron to infuse one portion or coat the weapon."
  },
  "alchemy.mother_liquor": {
   "needs": "a cauldron",
@@ -180,24 +180,24 @@
   "how": "Works by itself: while you're poisoned, your bare hands poison."
  },
  "arcana.bichrome": {
-  "needs": "two crystals of different schools",
-  "how": "Fuse two crystals of different schools while growing one."
+  "needs": "two chips of different schools",
+  "how": "Sneak and use a differently tuned chip on your growing bud. Casting the harvested focus banks marks in both schools."
  },
  "arcana.charged_strike": {
   "needs": "a melee weapon and a Resonance Coil with power in it",
   "how": "Right-click a Resonance Coil holding a melee weapon. The weapon glints while charged; your next hit with it deals 6 more damage and spends the charge."
  },
  "arcana.copyist": {
-  "needs": "a page you own and a blank page",
-  "how": "Put your page and a blank at the inscription table to copy it."
+  "needs": "a written book or scroll and blank paper",
+  "how": "In your pack, right-click the book or scroll with paper to make a copy."
  },
  "arcana.flaw_reading": {
-  "needs": "",
-  "how": "Look at a growing crystal to see its slots, draw and flaws."
+  "needs": "a growing focus",
+  "how": "Sneak and use an empty hand on the bud. Fractured two-slot crystals alternate their cards."
  },
  "arcana.focus_cutting": {
-  "needs": "a focus crystal, at the Arcana bench",
-  "how": "Recut a focus crystal at the Arcana bench and pick bolt, cone or ring."
+  "needs": "a grown focus and a grindstone",
+  "how": "Sneak and use the focus on a grindstone to cycle through bolt, cone and ring. Use the focus to cast its cards."
  },
  "arcana.grounding": {
   "needs": "a lightning rod",
@@ -212,20 +212,20 @@
   "how": "Works by itself: within five blocks of a Resonance Coil, a gauge over it shows how full its power store is."
  },
  "arcana.illumination": {
-  "needs": "a gilded page on a lectern",
-  "how": "Set a gilded page on a lectern."
+  "needs": "a gold nugget or ingot and a book on a lectern",
+  "how": "Sneak and use gold on the occupied lectern. Leave the space above it clear for the light."
  },
  "arcana.ink_charging": {
-  "needs": "ink and a Resonance machine",
-  "how": "Put ink in a Resonance machine to charge it, then write spell pages with it."
+  "needs": "ink and a powered Resonance machine",
+  "how": "Sneak and use ink on the machine. With charged ink in your pack and a spell card in your off hand, sneak and use paper on a lectern to copy the spell."
  },
  "arcana.living_tome": {
   "needs": "a spellbook in your hand",
   "how": "Works by itself: when you are struck while holding a spellbook, it casts its next page at your attacker, from your mana. Then it rests for 5 seconds."
  },
  "arcana.palimpsest": {
-  "needs": "a spell page you wrote, at the inscription table",
-  "how": "Put your own written page in the inscription table to scrape it blank."
+  "needs": "a spell scroll you wrote and a lectern",
+  "how": "Sneak and use your scroll on a lectern to recover blank paper."
  },
  "arcana.pick_early": {
   "needs": "a crystal bud, such as amethyst",
@@ -240,28 +240,28 @@
   "how": "Works by itself: within five blocks of a Resonance machine (an Arcana bench, an inscription table, a Resonance Coil and the like) you regain 2% of your mana each second."
  },
  "arcana.scrolls": {
-  "needs": "a spell page, at the inscription table",
-  "how": "Write a page as a scroll at the inscription table."
+  "needs": "blank paper and an off-hand spell card",
+  "how": "Sneak and use paper at a lectern to bind the card. Charged ink preserves the original. Anyone can use the scroll once, subject to normal casting requirements."
  },
  "arcana.second_fusion": {
-  "needs": "a growing crystal and two fusion cards",
-  "how": "Fuse two cards into a crystal as it grows."
+  "needs": "a growing focus and two spell cards",
+  "how": "Sneak and use each card on your bud before it matures. Harvest and use the grown focus to cast."
  },
  "arcana.seed_shard": {
-  "needs": "a crystal chip",
-  "how": "Plant a crystal chip on a growing bed to grow a new crystal."
+  "needs": "a chip, 10 Resonance and amethyst or calcite",
+  "how": "Sneak and use an amethyst, echo or tuned shard on the bed. Add a spell card to the bud while it grows. Harvest the full cluster."
  },
  "arcana.shard_shot": {
-  "needs": "a crystal chip",
-  "how": "Throw a crystal chip."
+  "needs": "an unfused crystal chip",
+  "how": "Sneak and use the chip to throw it. Its school determines the effect on impact."
  },
  "arcana.tingle": {
   "needs": "",
   "how": "Works by itself: when Resonance sickness is close to setting in, you hear a low chime and see a purple shimmer. Step away from Resonance machines then."
  },
  "arcana.twinned_growth": {
-  "needs": "a Resonance machine",
-  "how": "Works by itself: a Resonance cycle grows two crystals instead of one."
+  "needs": "two adjacent growing beds",
+  "how": "Plant a chip beside a second amethyst or calcite bed. Both spaces above the beds must be clear."
  },
  "archery.arc_shot": {
   "needs": "a bow",

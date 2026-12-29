@@ -261,9 +261,20 @@ public final class FieldMarks extends SavedData {
     static boolean wall(PerkAction c,Block material,String kind) {
         var pos=c.b.relative(c.face);
         if(!allowed(c.p,pos) || !c.l.isEmptyBlock(pos)) return false;
-        if(material==Blocks.PACKED_MUD && !place(c,kind,1,48000)) return false;
-        if(!c.l.setBlockAndUpdate(pos,material.defaultBlockState())) return false;
-        if(material==Blocks.SNOW_BLOCK) c.h.shrink(4); else c.o.shrink(1); return true;
+        boolean gabion = material == Blocks.PACKED_MUD;
+        if (gabion && !FieldSites.mark(c.p,pos,kind)) return false;
+        if (!c.l.setBlockAndUpdate(pos,material.defaultBlockState())) {
+            if (gabion) get(c.l).sites.remove(pos.asLong());
+            return false;
+        }
+        if (gabion) {
+            var site = get(c.l).sites.get(pos.asLong());
+            site.putString("block",name(c.l.getBlockState(pos)));
+            site.putLong("end",c.now+48000);
+            c.h.shrink(1);
+            c.o.shrink(1);
+        } else c.h.shrink(4);
+        return true;
     }
     static boolean tamp(PerkAction c) {
         if(!place(c,"tamp",1,12000)) return false;
@@ -277,7 +288,12 @@ public final class FieldMarks extends SavedData {
             var pos=BlockPos.of(t.getLong("pos"));
             if(!pos.closerToCenterThan(at,16)) continue;
             switch(t.getString("kind")) {
-                case "gabion" -> blocks.removeIf(b->b.closerThan(pos,3));
+                case "gabion" -> {
+                    if (blocks.contains(pos) && l.getBlockState(pos).is(Blocks.PACKED_MUD)) {
+                        blocks.removeIf(b->b.closerThan(pos,3));
+                        t.putLong("end",0);
+                    }
+                }
                 case "tamp" -> {
                     if(!pos.closerToCenterThan(at,2)) continue;
                     var normal=Vec3.atLowerCornerOf(Direction.from3DDataValue(t.getInt("face")).getNormal());
@@ -301,6 +317,7 @@ public final class FieldMarks extends SavedData {
     }
     static void drops(net.neoforged.neoforge.event.level.BlockDropsEvent e) {
         if(!(e.getLevel() instanceof ServerLevel l)) return;
+        if(markedAt(l,e.getPos(),CrystalGrowth.SITE)) { CrystalGrowth.harvest(l,e); return; }
         if(markedAt(l,e.getPos(),"spear")) {
             var map=get(l); var site=map.sites.remove(e.getPos().asLong()); map.setDirty();
             e.getDrops().clear();
@@ -318,7 +335,7 @@ public final class FieldMarks extends SavedData {
     static void clear(BlockEvent.BreakEvent e) {
         if(!(e.getLevel() instanceof ServerLevel l)) return;
         var m=get(l); var t=m.sites.get(e.getPos().asLong());
-        if(t==null) return;
+        if(t==null || CrystalGrowth.SITE.equals(t.getString("kind"))) return;
         m.wells.remove(e.getPos());
         if(t.contains("hat")) Block.popResource(l,e.getPos(),ItemStack.parseOptional(l.registryAccess(),t.getCompound("hat")));
         if(t.getString("kind").equals("snow")) Block.popResource(l,e.getPos(),new ItemStack(Items.SNOWBALL,t.getInt("count")));
@@ -339,7 +356,7 @@ public final class FieldMarks extends SavedData {
         for(var t:List.copyOf(m.sites.values())) {
             var pos=BlockPos.of(t.getLong("pos"));
             if(!l.hasChunkAt(pos)) {
-                if(l.getGameTime()>=t.getLong("end") && !Set.of("hat","snow","root","resin","glimmer","piece").contains(t.getString("kind"))) {
+                if(l.getGameTime()>=t.getLong("end") && !Set.of("hat","snow","root","resin","glimmer","piece","timer").contains(t.getString("kind"))) {
                     m.sites.remove(pos.asLong()); m.setDirty();
                 }
                 continue;
@@ -351,6 +368,8 @@ public final class FieldMarks extends SavedData {
         String k=t.getString("kind"); var s=l.getBlockState(b);
         boolean end=l.getGameTime()>=t.getLong("end");
         if(k.equals("mortar") || k.equals("pestFree") || k.equals("sluice") || k.equals("oasis"))return name(s).equals(t.getString("block"));
+        if(k.equals(CrystalGrowth.SITE))return CrystalGrowth.tick(l,b,t);
+        if(k.equals("gilded"))return ArcanePages.lit(l,b,t);
         if(k.equals("wall"))return LivingRock.tick(l,b,t);
         if(k.equals("notch"))return FeatTrails.notch(l,b,t);
         if(k.equals("piece") || k.equals("coolPot"))return Workshop.tick(l,b,t);
@@ -426,10 +445,23 @@ public final class FieldMarks extends SavedData {
                 }
             }
             case "chalk","stakes" -> {
-                Cue.motes(l,b.above().getBottomCenter(),ParticleTypes.CRIT,3,.5);
-                for(var m:l.getEntitiesOfClass(Mob.class,new AABB(b).inflate(1.4))) {
+                boolean stakes = k.equals("stakes");
+                Direction forward = Direction.from2DDataValue(t.getInt("dir"));
+                Direction side = forward.getClockWise();
+                AABB zone = new AABB(b).inflate(.25,1,.25);
+                if (stakes) zone = zone.inflate(Math.abs(side.getStepX()),0,Math.abs(side.getStepZ()));
+                else zone = zone.inflate(.8);
+                for (int i=stakes ? -1 : 0; i <= (stakes ? 1 : 0); i++)
+                    Cue.motes(l,b.relative(side,i).above().getBottomCenter(),ParticleTypes.CRIT,3,.35);
+                for(var m:l.getEntitiesOfClass(Mob.class,zone)) {
                     if(k.equals("chalk") ? !kind(m).matches(".*(spider|silverfish|endermite).*") : !(m instanceof Animal || m instanceof net.minecraft.world.entity.raid.Raider)) continue;
-                    m.getNavigation().stop(); push(m,m.position().subtract(b.getCenter()).multiply(1,0,1).normalize().scale(.45));
+                    m.getNavigation().stop();
+                    Vec3 away = m.position().subtract(b.getCenter()).multiply(1,0,1);
+                    if (stakes) {
+                        Vec3 normal = Vec3.atLowerCornerOf(forward.getNormal());
+                        away = normal.scale(away.dot(normal) >= 0 ? 1 : -1);
+                    }
+                    push(m,away.normalize().scale(.45));
                 }
             }
         }

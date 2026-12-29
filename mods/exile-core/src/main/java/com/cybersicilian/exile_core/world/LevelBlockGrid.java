@@ -2,6 +2,8 @@ package com.cybersicilian.exile_core.world;
 
 import com.cybersicilian.exile.rules.BlockGrid;
 import com.cybersicilian.exile.rules.FurnitureSpec;
+import com.cybersicilian.exile_core.skills.ArcanaCraftPerks;
+import net.minecraft.world.level.block.LecternBlock;
 import com.cybersicilian.exile.rules.HomeScore;
 import com.cybersicilian.exile_core.data.FurnitureTable;
 import com.cybersicilian.exile_core.hunt.HuntTrophies;
@@ -71,7 +73,7 @@ public final class LevelBlockGrid implements BlockGrid {
         // Stairs and slabs are walls and roofs first: the furniture table lists wooden stairs as seats, which let every
         // stair-roofed house leak to the sky (2026-12-10, #3198). The seat still counts, from the room's shell.
         if (s.getBlock() instanceof StairBlock || s.getBlock() instanceof SlabBlock) return Kind.WALL;
-        if (spec != null || s.is(BlockTags.CLIMBABLE)) return Kind.OPEN;
+        if (spec != null || s.is(BlockTags.CLIMBABLE) || (s.getBlock() instanceof LecternBlock && ArcanaCraftPerks.illuminated(level, cursor))) return Kind.OPEN;
         if (s.isAir() || s.getCollisionShape(level, cursor).isEmpty()) return Kind.OPEN;
         return Kind.WALL;
     }
@@ -118,6 +120,8 @@ public final class LevelBlockGrid implements BlockGrid {
     public FurnitureSpec furniture(int x, int y, int z) {
         BlockState s = at(x, y, z);
         if (secondHalf(s)) return null;
+        if (s.getBlock() instanceof LecternBlock && ArcanaCraftPerks.illuminated(level, cursor))
+            return new FurnitureSpec("exile_core:gilded_page", HomeScore.DECORATION, 1.0, "", 1);
         // A mounted hunt trophy scores as a trophy, not as the banner or head it is made of (#299).
         if (s.hasBlockEntity() && HuntTrophies.species(level.getBlockEntity(cursor)).isPresent()) {
             FurnitureSpec trophy = FurnitureTable.INSTANCE.forKey(HuntTrophies.FURNITURE_ROW);

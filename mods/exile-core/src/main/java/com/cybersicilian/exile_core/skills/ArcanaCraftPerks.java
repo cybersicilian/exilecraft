@@ -15,25 +15,18 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.inventory.ClickAction;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.energy.IEnergyStorage;
 import net.neoforged.neoforge.event.ItemStackedOnOtherEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
-import net.neoforged.neoforge.event.level.BlockDropsEvent;
 
 /**
  * Arcana's remaining 13 Make perks (#1819 Wave 6 — finishes Arcana to 100% live):
@@ -68,7 +61,7 @@ public final class ArcanaCraftPerks {
         NeoForge.EVENT_BUS.addListener(ArcanaCraftPerks::onBlockUse);
         NeoForge.EVENT_BUS.addListener(ArcanaCraftPerks::onItemUse);
         NeoForge.EVENT_BUS.addListener(ArcanaCraftPerks::onStacked);
-        NeoForge.EVENT_BUS.addListener(ArcanaCraftPerks::onDrops);
+        NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, CrystalCasting::impact);
     }
 
     /** Focus Cutting: cycles a focus crystal's cast shape (bolt -> cone -> ring). */
@@ -112,9 +105,13 @@ public final class ArcanaCraftPerks {
         return path.contains("starglass") || path.contains("shardglass") || path.contains("crystal") || path.contains("focus");
     }
 
+    public static boolean illuminated(net.minecraft.world.level.Level level, BlockPos pos) {
+        return ArcanePages.gilded(level, pos);
+    }
+
     static boolean isInk(ItemStack stack) {
         if (stack.is(Items.INK_SAC) || stack.is(Items.GLOW_INK_SAC)) return true;
-        return BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath().contains("ink");
+        return PerkAction.name(stack).endsWith("_ink");
     }
 
     static boolean isArcanaBench(BlockState s) {
@@ -149,86 +146,53 @@ public final class ArcanaCraftPerks {
 
         if (!p.isSecondaryUseActive()) return;
 
-        // 2. Flaw Reading: bare-handed crouch on a growing crystal reads its slots, draw, and flaws
-        if (held.isEmpty() && flawGrade(state) > 0 && ExileSkills.has(p, FLAW_READING)) {
+        if (flawGrade(state) > 0 && CrystalGrowth.work(p, pos, held)) {
             e.setCanceled(true);
             e.setCancellationResult(InteractionResult.SUCCESS);
-            int grade = flawGrade(state);
-            Cue.burst(level, pos.getCenter().add(0, 0.25, 0), SoundEvents.AMETHYST_BLOCK_RESONATE,
-                    0.6F, 0.8F + 0.2F * grade, ParticleTypes.END_ROD, grade * 2);
-            ExileXp.awardFirst(p, Skill.ARCANA, 3.0, "flaw_read:" + grade);
+            Cue.burst(level, pos.getCenter(), SoundEvents.AMETHYST_BLOCK_RESONATE, 0.6F, 1.2F, ParticleTypes.END_ROD, 5);
             return;
         }
 
         if (held.isEmpty()) return;
 
-        // 3. Ink Charging: sneak-use ink on a Resonance machine / enchanting table to charge it
-        if (isInk(held) && isArcanaBench(state) && ExileSkills.has(p, INK_CHARGING)) {
+        String act;
+        if (isInk(held) && ExileSkills.has(p, INK_CHARGING) && ArcanePages.charge(p, pos, held)) {
+            act = "ink_charge";
+        } else if (state.is(Blocks.LECTERN) && ExileSkills.has(p, PALIMPSEST) && ArcanePages.erase(p, held)) {
+            act = "palimpsest";
+        } else if (state.is(Blocks.LECTERN) && (held.is(Tags.Items.NUGGETS_GOLD) || held.is(Tags.Items.INGOTS_GOLD))
+                && ExileSkills.has(p, ILLUMINATION) && ArcanePages.gild(p, pos, held)) {
+            act = "illumination";
+        } else if (isArcanaBench(state) && (ExileSkills.has(p, SCROLLS) || ExileSkills.has(p, INK_CHARGING))
+                && ArcanePages.write(p, held)) {
+            act = "scrolls";
+        } else act = null;
+        if (act != null) {
             e.setCanceled(true);
             e.setCancellationResult(InteractionResult.SUCCESS);
-            CustomData.update(DataComponents.CUSTOM_DATA, held, tag -> tag.putBoolean(CHARGED_INK_KEY, true));
-            Cue.burst(level, pos.getCenter().add(0, 0.5, 0), SoundEvents.AMETHYST_BLOCK_CHIME, 0.7F, 1.3F, ParticleTypes.ENCHANT, 8);
-            ExileXp.awardFirst(p, Skill.ARCANA, 4.0, "ink_charge");
-            return;
-        }
-
-        // 4. Palimpsest: sneak-use a written book on a lectern/inscription table to scrape it blank
-        if (held.is(Items.WRITTEN_BOOK) && state.is(Blocks.LECTERN) && ExileSkills.has(p, PALIMPSEST)) {
-            e.setCanceled(true);
-            e.setCancellationResult(InteractionResult.SUCCESS);
-            if (!p.getAbilities().instabuild) held.shrink(1);
-            ItemStack blank = new ItemStack(Items.WRITABLE_BOOK);
-            if (!p.getInventory().add(blank)) p.drop(blank, false);
-            level.playSound(null, pos, SoundEvents.BOOK_PAGE_TURN, SoundSource.BLOCKS, 0.8F, 0.9F);
-            ExileXp.awardFirst(p, Skill.ARCANA, 4.0, "palimpsest");
-            return;
-        }
-
-        // 5. Illumination: sneak-use gold nugget/ingot on a lectern to illuminate a gilded page for the room
-        if ((held.is(Tags.Items.NUGGETS_GOLD) || held.is(Tags.Items.INGOTS_GOLD)) && state.is(Blocks.LECTERN)
-                && ExileSkills.has(p, ILLUMINATION)) {
-            e.setCanceled(true);
-            e.setCancellationResult(InteractionResult.SUCCESS);
-            if (!p.getAbilities().instabuild) held.shrink(1);
-            for (ServerPlayer ally : level.getEntitiesOfClass(ServerPlayer.class, p.getBoundingBox().inflate(10.0), LivingEntity::isAlive)) {
-                ally.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 2400, 0, true, false, false));
-                ally.addEffect(new MobEffectInstance(MobEffects.LUCK, 2400, 0, true, false, true));
-            }
-            Cue.burst(level, pos.getCenter().add(0, 0.8, 0), SoundEvents.AMETHYST_BLOCK_CHIME, 0.8F, 1.5F, ParticleTypes.END_ROD, 10);
-            ExileXp.awardFirst(p, Skill.ARCANA, 5.0, "illumination");
-            return;
-        }
-
-        // 6. Scrolls: sneak-use paper on a lectern/enchanting table to write a one-shot Arcane Scroll
-        if (held.is(Items.PAPER) && !isScroll(held) && isArcanaBench(state) && ExileSkills.has(p, SCROLLS)) {
-            e.setCanceled(true);
-            e.setCancellationResult(InteractionResult.SUCCESS);
-            if (!p.getAbilities().instabuild) held.shrink(1);
-            ItemStack scroll = makeScroll();
-            if (!p.getInventory().add(scroll)) p.drop(scroll, false);
-            level.playSound(null, pos, SoundEvents.BOOK_PAGE_TURN, SoundSource.BLOCKS, 0.8F, 1.3F);
-            ExileXp.awardFirst(p, Skill.ARCANA, 4.0, "scrolls");
+            Cue.burst(level, pos.getCenter().add(0, 0.8, 0), SoundEvents.BOOK_PAGE_TURN, 0.8F, 1.3F, ParticleTypes.ENCHANT, 8);
+            ExileXp.awardFirst(p, Skill.ARCANA, 4.0, act);
             return;
         }
 
         // 7. Focus Cutting: sneak-use a crystal/gem on an Arcana bench or grindstone to recut into bolt/cone/ring
-        if (isCrystal(held) && isArcanaBench(state) && ExileSkills.has(p, FOCUS_CUTTING)) {
+        if (PerkAction.tag(held).contains(CrystalGrowth.CORE) && isArcanaBench(state) && ExileSkills.has(p, FOCUS_CUTTING)) {
             e.setCanceled(true);
             e.setCancellationResult(InteractionResult.SUCCESS);
             String shape = cycleFocusShape(held);
+            PerkAction.tell(p, p, switch (shape) {
+                case "ring" -> "◎ Ring";
+                case "cone" -> "⋙ Cone";
+                default -> "→ Bolt";
+            });
             Cue.burst(level, pos.getCenter().add(0, 0.4, 0), SoundEvents.GRINDSTONE_USE, 0.7F, 1.4F, ParticleTypes.END_ROD, 6);
             ExileXp.awardFirst(p, Skill.ARCANA, 4.0, "focus_cut:" + shape);
             return;
         }
 
-        // 8. Seed Shard: sneak-use a crystal shard on amethyst/calcite bed to plant a new growing crystal bud
-        if ((held.is(Items.AMETHYST_SHARD) || held.is(Items.ECHO_SHARD))
-                && (state.is(Blocks.AMETHYST_BLOCK) || state.is(Blocks.BUDDING_AMETHYST) || state.is(Blocks.CALCITE))
-                && level.getBlockState(pos.above()).isAir() && ExileSkills.has(p, SEED_SHARD)) {
+        if (CrystalGrowth.bed(state) && ExileSkills.has(p, SEED_SHARD) && CrystalGrowth.plant(p, pos, held)) {
             e.setCanceled(true);
             e.setCancellationResult(InteractionResult.SUCCESS);
-            if (!p.getAbilities().instabuild) held.shrink(1);
-            level.setBlockAndUpdate(pos.above(), Blocks.SMALL_AMETHYST_BUD.defaultBlockState());
             Cue.burst(level, pos.above().getCenter(), SoundEvents.AMETHYST_CLUSTER_PLACE, 0.8F, 1.2F, ParticleTypes.END_ROD, 6);
             ExileXp.awardFirst(p, Skill.ARCANA, 5.0, "seed_shard");
         }
@@ -241,40 +205,20 @@ public final class ArcanaCraftPerks {
         ItemStack held = e.getItemStack();
         ServerLevel level = p.serverLevel();
 
-        if (isScroll(held) && ExileSkills.has(p, SCROLLS)) {
+        if (isScroll(held)) {
             e.setCanceled(true);
             e.setCancellationResult(InteractionResult.SUCCESS);
-            fireBolt(p, level, 10.0F, 18.0);
-            if (!p.getAbilities().instabuild) held.shrink(1);
+            ArcanePages.read(p, held);
             return;
         }
 
-        if (p.isSecondaryUseActive() && (held.is(Items.AMETHYST_SHARD) || held.is(Items.ECHO_SHARD))
-                && !p.getCooldowns().isOnCooldown(held.getItem()) && ExileSkills.has(p, SHARD_SHOT)) {
+        if (CrystalCasting.use(p, held)) {
             e.setCanceled(true);
             e.setCancellationResult(InteractionResult.SUCCESS);
-            fireBolt(p, level, 7.0F, 16.0);
-            p.getCooldowns().addCooldown(held.getItem(), 15);
-            if (!p.getAbilities().instabuild) held.shrink(1);
-            ExileXp.awardFirst(p, Skill.ARCANA, 3.0, "shard_shot");
         }
     }
 
-    private static void fireBolt(ServerPlayer p, ServerLevel level, float damage, double range) {
-        Vec3 eye = p.getEyePosition();
-        Vec3 look = p.getLookAngle();
-        AABB ray = new AABB(eye, eye.add(look.scale(range))).inflate(1.0);
-        for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class, ray,
-                t -> t != p && t.isAlive() && t.position().subtract(eye).normalize().dot(look) > 0.88)) {
-            target.hurt(level.damageSources().magic(), damage);
-            Cue.burst(level, target.position().add(0, target.getBbHeight() * 0.5, 0),
-                    SoundEvents.AMETHYST_CLUSTER_BREAK, 0.8F, 1.4F, ParticleTypes.END_ROD, 10);
-            return;
-        }
-        Cue.burst(level, eye.add(look.scale(2.0)), SoundEvents.AMETHYST_BLOCK_CHIME, 0.6F, 1.5F, ParticleTypes.END_ROD, 6);
-    }
-
-    /** Copyist, Second Fusion, and Bichrome inventory benchwork. */
+    /** Copyist inventory benchwork. */
     private static void onStacked(ItemStackedOnOtherEvent e) {
         if (!(e.getPlayer() instanceof ServerPlayer p) || e.getClickAction() != ClickAction.SECONDARY
                 || !NicheActs.real(p) || !e.getSlot().allowModification(p)) return;
@@ -293,37 +237,5 @@ public final class ArcanaCraftPerks {
             ExileXp.awardFirst(p, Skill.ARCANA, 4.0, "copyist");
             return;
         }
-
-        // 2. Bichrome: two different crystal/gem kinds fused together create a Bichrome dual-school crystal
-        if (isCrystal(base) && isCrystal(carried) && base.getItem() != carried.getItem() && ExileSkills.has(p, BICHROME)) {
-            e.setCanceled(true);
-            String other = BuiltInRegistries.ITEM.getKey(carried.getItem()).getPath();
-            CustomData.update(DataComponents.CUSTOM_DATA, base, tag -> tag.putString(BICHROME_KEY, other));
-            if (!p.getAbilities().instabuild) carried.shrink(1);
-            e.getSlot().setChanged();
-            p.level().playSound(null, p.blockPosition(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 0.8F, 1.5F);
-            ExileXp.awardFirst(p, Skill.ARCANA, 6.0, "bichrome:" + other);
-            return;
-        }
-
-        // 3. Second Fusion: fuse a second paper/card into a crystal
-        if (isCrystal(base) && (carried.is(Items.PAPER) || isScroll(carried)) && ExileSkills.has(p, SECOND_FUSION)) {
-            e.setCanceled(true);
-            CustomData.update(DataComponents.CUSTOM_DATA, base, tag -> tag.putBoolean(FUSION_2_KEY, true));
-            if (!p.getAbilities().instabuild) carried.shrink(1);
-            e.getSlot().setChanged();
-            p.level().playSound(null, p.blockPosition(), SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.PLAYERS, 0.7F, 1.35F);
-            ExileXp.awardFirst(p, Skill.ARCANA, 5.0, "second_fusion");
-        }
-    }
-
-    /** Twinned Growth: harvesting a crystal cluster yields a twinned second crystal. */
-    private static void onDrops(BlockDropsEvent e) {
-        if (!(e.getBreaker() instanceof ServerPlayer p) || !NicheActs.real(p) || !ExileSkills.has(p, TWINNED_GROWTH)) return;
-        if (flawGrade(e.getState()) < 4) return;
-        BlockPos pos = e.getPos();
-        e.getDrops().add(new ItemEntity(e.getLevel(), pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5,
-                new ItemStack(Items.AMETHYST_SHARD, 2)));
-        ExileXp.awardFirst(p, Skill.ARCANA, 5.0, "twinned_growth");
     }
 }

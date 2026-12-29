@@ -19,6 +19,27 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @PrefixGameTestTemplate(false)
 public final class PerkActionsGameTest {
     private PerkActionsGameTest() {}
+    @GameTest(template="empty",templateNamespace="exile_core",batch="perk_verbs")
+    public static void growingCrystalStats(GameTestHelper h) {
+        checkGrowth();
+        h.succeed();
+    }
+
+    static void checkGrowth() {
+        var core = new net.minecraft.nbt.CompoundTag();
+        core.putString("school", "ice");
+        var first = CrystalGrowth.stats(core);
+        if (first.capacity() != 1 || first.draw() != 1 || first.schools().size() != 1) throw new AssertionError();
+        core.putBoolean(ArcanaCraftPerks.FUSION_2_KEY, true);
+        core.putString(ArcanaCraftPerks.BICHROME_KEY, "fire");
+        var twin = CrystalGrowth.stats(core.copy());
+        if (twin.capacity() != 2 || twin.draw() != 2 || twin.schools().size() != 2) throw new AssertionError();
+        core.putBoolean("fracture", true);
+        var cracked = CrystalGrowth.stats(core);
+        if (cracked.capacity() != 2 || cracked.draw() != 1 || !twin.schools().equals(cracked.schools()))
+            throw new AssertionError();
+    }
+
     private static ServerPlayer player(GameTestHelper h,String name,int x,String... perks) {
         ServerPlayer p=MockPlayers.trained(MockPlayers.join(h,name),h.absolutePos(new BlockPos(x,1,1)),
                 Skill.byId("agility").orElseThrow(),99,perks);
