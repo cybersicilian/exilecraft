@@ -18,7 +18,7 @@ for jar in "$dev"/artifacts/*-merged.jar "$dev"/artifacts/neoforge-21.1.267.jar 
 done
 javac -J-Xmx384m -J-XX:ActiveProcessorCount=2 -proc:none --release 21 -sourcepath '' -cp "$cp" -d "$tmp" \
     libs/exile-rules/src/main/java/com/cybersicilian/exile/rules/perf/*.java \
-    "$core"/client/perf/CompactPacing.java "$core"/client/perf/{PerfClient,PerfProfiles,GeneratedTexture,HardwareProbe,HighSeasDefaults,SodiumPerfPage,MenuMemory,MenuHeap,CavePostChain,TargetBindings,CaptureTarget}.java \
+    "$core"/client/perf/CompactPacing.java "$core"/client/perf/{PerfClient,PerfProfiles,GeneratedTexture,HardwareProbe,HighSeasDefaults,SodiumPerfPage,MenuMemory,MenuHeap,CavePostChain,TargetBindings,CaptureTarget,TransitionStorage}.java \
     "$core"/ledger/client/InkFlow.java "$wild"/AtlasPaper.java "$wild"/gpu/{DrawStats,WorldTimings}.java \
     "$wild"/sky/{CloudGrid,DeckMesh,DeckBuffer,CloudDeck}.java "$wild"/migrants/{BirdShape,BirdBatch,Flocks,FlockRenderer}.java \
     tools/perf/{CheckBirds,CheckCloudGrid,CheckFlockGL,CheckWorldTimings,CheckHighSeas,CheckGraphicsBudget}.java

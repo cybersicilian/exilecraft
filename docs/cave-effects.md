@@ -2,7 +2,7 @@
 
 ## Color-only intermediate targets
 
-**Effect buffer memory** (`caveSwap`) defaults on in Compact and Standard.
+**Effect Buffer Memory** (`caveSwap`) defaults on in Compact and Standard.
 Turn it off in the launcher or set `-Dexilecraft.optimize.caveSwap=false` and restart.
 The separate **Defer cave effects** option stays off by default. The two settings can be combined.
 
@@ -13,7 +13,7 @@ saved opt-out still disables the whole change.
 
 ## Lodestone scene depth
 
-The same **Effect buffer memory** option controls Lodestone 1.8.2 on
+The same **Effect Buffer Memory** option controls Lodestone 1.8.2 on
 NeoForge 21.1.267 independently of Alex’s Caves. Lodestone normally copies
 main depth even for empty batches. Its particle shader takes scene color
 directly from Minecraft. The cache starts at 1 × 1 and skips copies until
@@ -26,7 +26,7 @@ target. The depth-only path saves one RGBA8 image throughout active use.
 The .8 mod scan found no other direct user of this cache in 385 manifest
 jars and 50 overrides, including a search inside nested jars. If an add-on
 needs the cache’s color ID or expects its public dimensions to reflect the
-window before the first lookup, disable **Effect buffer memory** and restart.
+window before the first lookup, disable **Effect Buffer Memory** and restart.
 
 Two hidden macOS GL runs used 16 fresh JVMs to test the pinned handler with
 empty batches and then requested depth. Each memory range compares Off
@@ -62,9 +62,60 @@ vertex inputs. It verifies color and alpha at three depths, including a
 resize, with stencil off, enabled at startup and enabled later. The Mac
 check measures separate processes without the extra shader draw.
 
+## Seamless Loading Screen
+
+**Effect Buffer Memory** covers Seamless Loading Screen 2.2.1+1.21 on
+NeoForge 21.1.267 in both profiles. The off setting keeps the original
+storage behavior and the existing missing-folder fix.
+
+The mod uploads a saved picture for the join background and fade. After
+three seconds of uninterrupted gameplay with no menu or overlay, the client
+checks both fade flags and texture ownership before releasing that picture.
+It releases the private blur input on a separate frame once unbound. Shader
+reloads reuse the input. While dormant, it records resizes without allocating.
+The next background upload restores the input before the first draw. Direct
+blur use can also restore it when there is no saved picture.
+
+On exit the mod saves the image as usual. If it queues a world icon, the
+worker keeps ownership until it finishes. Otherwise the render thread now
+closes the capture even on errors. At the default Normal screenshot setting
+(4000 × 1600), each unclaimed RGBA capture accounts for 25.6 MB of raw
+pixels. This is a separate lifetime from the join textures measured below.
+
+### Transition Measurements
+
+Eight fresh Mac JVMs ran in sequence with a synthetic 4000 × 1600 screenshot.
+The table compares changes in process physical footprint from the loaded
+background to each stage, with the option off versus on. Each sample uses
+the median of the final five readings. The reload column includes the
+post-fade reduction. The last column shows residual drift after manually
+freeing both sets of test textures. All units are decimal MB.
+
+| Profile | Window | After Fade | After Three Shader Reloads | After Cleanup |
+| --- | --- | ---: | ---: | ---: |
+| Normal | 1920 × 1080 | 59.79 | 89.08 | 1.11 |
+| Compact | 1920 × 1080 | 59.82 | 85.92 | 1.08 |
+| Normal | 3456 × 2168 | 81.41 | 174.56 | 2.79 |
+| Compact | 3456 × 2168 | 81.48 | 174.62 | 2.90 |
+
+Each synchronized disposal took 0.30–2.66 ms in this run. A pilot under
+load showed a long stall, so disposal is split across frames. At the larger
+size the next join's decode, upload and restore took 27–28 ms versus
+19–21.5 ms with the option off. The subsequent blit took 2.1–2.6 ms versus
+6.5–7.7 ms. The timing sample omits the final shader draw. Measure actual
+frame times, Iris rendering, saved world icons and repeated server changes
+in both clients before drawing conclusions about 8 GB systems.
+
+Run `tools/perf/check-transition-storage.sh "$GAME"` against the matching
+.minecraft directory for version and opt-out checks. Add `--gl` to compare
+five complete blur frames per profile with the bundled shader and test six
+exit paths. Add `--mac` instead for the physical footprint comparison.
+For each stage subtract `adjustedSavings.loaded` from its
+`adjustedSavings` value to reproduce the table.
+
 ## WATUT screen previews
 
-**Effect buffer memory** also covers What Are They Up To 1.21.0-1.2.7
+**Effect Buffer Memory** also covers What Are They Up To 1.21.0-1.2.7
 on NeoForge 21.1.267. Its resize callback runs at the end of each
 Minecraft post-chain resize. WATUT prepares two targets, a full-window
 input and a separate scaled output. Only the first changes. The configured
@@ -136,7 +187,7 @@ bash tools/perf/check-watut-target.sh "$GAME" --mac
 Verify the first preview, repeated inventory use, resize, screen close,
 shader packs and rejoin with two clients. Check the receiving player's
 image and frame times on both profiles. To restore the original behavior,
-disable **Effect buffer memory** and restart.
+disable **Effect Buffer Memory** and restart.
 
 ## Shared color storage
 
@@ -239,7 +290,7 @@ Discrete GPU savings may appear in VRAM.
 
 The combined Java 21 check keeps Minecraft blur and entity outlines plus
 irradiation, holograms and purple witch effects on one main framebuffer.
-All nine private targets stay live. The existing **Effect buffer memory**
+All nine private targets stay live. The existing **Effect Buffer Memory**
 switch controls all five chains on Compact and Standard.
 
 ### Repeated display resize
@@ -382,7 +433,7 @@ Compact and Standard. Measure actual Windows process memory and frame times ther
 
 ## Single allocation at reload
 
-With **Effect buffer memory** on and **Defer cave effects** off, all six targets
+With **Effect Buffer Memory** on and **Defer cave effects** off, all six targets
 are full size before the registry returns. Minecraft creates each target, may
 recreate its buffers when enabling stencil, then resizes the chain to the window.
 During construction only, the bundled targets use 1 × 1 storage. Minecraft still
@@ -421,7 +472,7 @@ in both profiles on Windows before revising system requirements.
 
 ## One ready output
 
-This client trial is off in both profiles. With **Effect buffer memory** on
+This client trial is off in both profiles. With **Effect Buffer Memory** on
 and **Defer cave effects** off, use `-Dexilecraft.experiment.warmCaves=true`.
 Normal (Standard) also needs `-Dexilecraft.experiment.shared=true`.
 Remove the trial flag and restart to restore the usual three ready outputs.

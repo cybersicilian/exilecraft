@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 08:37 MST, by codex-mcp-client: #3709 Blur reload replay. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 08:47 MST, by codex-mcp-client: #3709 Release transition and exit images. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -70,7 +70,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · [#3813](https://github.com/cybersicilian/exilecraft/issues/3813)** · Creation draws 10 boons and 10 flaws. Twelve new flaws. Pair Rules and Core (creation_view v3) in #3798. Focused Java 21, 40 tests and 21,156 offline rolls passed.
 
-**2026-12-29 · [Cave reserve](docs/cave-effects.md#one-ready-output) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Trial off. Check WATUT reopen and all three cave effects on both profiles.
+**2026-12-29 · [Effect Buffer Memory](docs/cave-effects.md#seamless-loading-screen) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Both profiles release join and exit images. Check fades, icons, WATUT reopen, Lodestone first use, cave effects, portals, Iris and frame times. Keep warmCaves off.
 
 **2026-12-29 · [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Pair nearby, Ledger and trade v2 from the latest interaction-lag receipt. Run batchCandidatesPreserveOrdinaryMatches. Check both inventories, stump, locks, Research, rapid offers (#3801), arena protections, Catalogue and XP.
 
@@ -84,7 +84,6 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · Ledger #3793** · Full-page notes, edge tab focus and resumable search. Live check pending.
 
-**2026-12-29 · [Lodestone depth](docs/cave-effects.md#lodestone-scene-depth) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Both profiles defer scene depth for Lodestone particles. Check first use, Iris and frame times.
 
 **2026-12-29 · [Landfall storage #3809](https://github.com/cybersicilian/exilecraft/issues/3809)** · Stump stores and early stockpile credit lead to optional Act 1 chests and barrels after stockpile and copper. Fire and night still gate the route. See tools/advancements/test_landfall_storage.py.
 
@@ -130,7 +129,6 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · [Player changelogs](launcher/delivery/README.md#player-changelog-style) · [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Use the .9 draft in launcher/changes.json and current operator kit including release_notes.py. Review the final build and save guidance before publishing. Date and pin the released entry for offline history. No Worker deploy required.
 
-**2026-12-29 · [Effect memory](docs/cave-effects.md#shared-color-storage) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Both profiles share one scratch color across five effects. Verify Iris, portals and frame times.
 
 **2026-12-29 · Work previews [#3808](https://github.com/cybersicilian/exilecraft/issues/3808)** · Knapping, carving and anvil names moved to the Jade panel to keep cells clear. Eight mock checks passed. No build or client run.
 
@@ -491,6 +489,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-29 08:47 MST** · codex-mcp-client · `h-be1968` — #3709 Release transition and exit images. **Next:** #3798 Check fades, icons, Iris and RAM.
 - **2026-12-29 08:37 MST** · codex-mcp-client · `h-0c899e` — #3709 Blur reload replay. **Next:** After #3750 verify Veil and Iris, reload, blur pixels, FPS and physical memory.
 - **2026-12-29 08:37 MST** · codex-mcp-client · `h-108c45` — #3812 Town Hall signs for new and existing settlements. **Next:** Run HallSignsGameTest and check both sign faces in paired Survival.
 - **2026-12-29 08:22 MST** · codex-mcp-client · `h-96645e` — #3709 Model references and render lists. **Next:** After #3750 clearance compare both profiles for class loads, state occupancy, pixel parity, shaders, reload, first draw, frame times, FPS and OS physical memory.

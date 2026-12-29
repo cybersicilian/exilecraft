@@ -270,6 +270,7 @@ public final class PerfClient {
         long now = System.nanoTime();
         Minecraft mc = Minecraft.getInstance();
         CaptureTarget.releaseIdle(now, mc.level != null, mc.screen != null);
+        TransitionStorage.endFrame(now, mc.level != null && mc.player != null && mc.screen == null && mc.getOverlay() == null);
         long frame = lastFrame == 0 ? 0 : now - lastFrame;
         lastFrame = now;
         boolean auto = state != null && state.auto() && state.tier() != PerfTier.LOW;
