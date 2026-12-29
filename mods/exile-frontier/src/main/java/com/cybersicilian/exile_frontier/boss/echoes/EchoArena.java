@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.boss.echoes;
 
+import com.cybersicilian.exile_frontier.boss.ArenaIndex;
 import com.cybersicilian.exile_frontier.boss.fx.BossSound;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -159,7 +160,7 @@ public final class EchoArena {
     public static void onPlace(BlockEvent.EntityPlaceEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer) || !(event.getLevel() instanceof Level level) || level.isClientSide) return;
         BlockPos pos = event.getPos();
-        for (EchoEntity echo : level.getEntitiesOfClass(EchoEntity.class, new AABB(pos).inflate(FIGHT + 16.0, TALL + 16.0, FIGHT + 16.0),
+        for (EchoEntity echo : ArenaIndex.nearby(level, EchoEntity.class, new AABB(pos).inflate(FIGHT + 16.0, TALL + 16.0, FIGHT + 16.0),
                 EchoEntity::isAlive)) {
             if (holds(echo.well(), Vec3.atCenterOf(pos))) echo.arena().placed.put(pos.immutable(), level.getGameTime());
         }

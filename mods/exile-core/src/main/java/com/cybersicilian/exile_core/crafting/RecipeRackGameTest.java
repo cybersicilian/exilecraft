@@ -159,6 +159,28 @@ public final class RecipeRackGameTest {
     }
 
     /** How many items lie on the stump's grid. */
+    @GameTest(template = "stockpile_ground", batch = "hand_work")
+    public static void batchCandidatesPreserveOrdinaryMatches(GameTestHelper h) {
+        CraftingStumpBlockEntity stump = stump(h);
+        var index = new BatchRecipes();
+        var level = h.getLevel();
+        var manager = level.getRecipeManager();
+        for (var first : java.util.List.of(Items.OAK_PLANKS, Items.BIRCH_PLANKS, Items.IRON_INGOT, Items.OAK_PLANKS)) {
+            var candidates = index.candidates(level, first);
+            h.assertTrue(candidates == index.candidates(level, first), "batch did not reuse its ordered shortlist");
+            for (int count : new int[]{5, 2, 1}) {
+                var input = net.minecraft.world.item.crafting.CraftingInput.of(1, 2, java.util.List.of(
+                        new ItemStack(first, count), new ItemStack(first, count)));
+                var full = manager.getRecipesFor(net.minecraft.world.item.crafting.RecipeType.CRAFTING, input, level);
+                h.assertTrue(candidates.containsAll(full), "batch discarded a recipe for " + first);
+                var expected = StationAssignments.INSTANCE.pick(stump.station(), full, level.registryAccess());
+                h.assertTrue(java.util.Objects.equals(expected, index.match(stump, input)), "batch changed the winning recipe");
+                if (first == Items.OAK_PLANKS) h.assertTrue(expected != null, "missing planks fixture");
+            }
+        }
+        h.succeed();
+    }
+
     private static int laid(CraftingStumpBlockEntity stump) {
         int n = 0;
         for (ItemStack s : stump.items()) n += s.getCount();

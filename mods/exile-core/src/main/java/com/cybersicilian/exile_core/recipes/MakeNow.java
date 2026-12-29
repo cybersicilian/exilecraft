@@ -65,7 +65,9 @@ public final class MakeNow {
         shown = List.of();
     }
 
-    public static List<Thing> at(Screen screen) {
+    public static List<Thing> at(Screen screen) { return at(screen, Util.getNanos() + SLICE_NS); }
+
+    public static List<Thing> at(Screen screen, long until) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null || mc.player == null) {
             if (level != null) reload();
@@ -73,6 +75,7 @@ public final class MakeNow {
         }
         // CataloguePage advances the writers a slice at a time. pages() would finish all of them here.
         if (!RecipeBook.isWarmed()) return List.of();
+        if (Util.getNanos() >= until) return level == mc.level && screen == over ? shown : List.of();
         boolean first = level != mc.level;
         if (first) {
             reload();
@@ -87,7 +90,6 @@ public final class MakeNow {
             at = 0;
         }
         if (first || at < tries.size() || preparing != null) {
-            long until = Util.getNanos() + SLICE_NS;
             if (first) preparing = candidates(level).iterator();
             while (Util.getNanos() < until) {
                 if (at < tries.size()) {

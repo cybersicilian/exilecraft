@@ -399,13 +399,17 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
 
     /** The recipe the grid or tray makes now, or null. */
     @Nullable
-    Match matchNow() {
+    Match matchNow() { return matchNow(null); }
+
+    @Nullable
+    private Match matchNow(@Nullable BatchRecipes batch) {
         if (kind.tray()) {
-            TrayWork.Fit f = TrayWork.match(this);
+            TrayWork.Fit f = TrayWork.match(this, batch);
             return f == null ? null : new Match(f.holder(), f.layout(), f);
         }
         Layout layout = layout();
-        RecipeHolder<CraftingRecipe> h = match(layout);
+        RecipeHolder<CraftingRecipe> h = batch == null || layout == null || level == null
+                ? match(layout) : batch.match(this, layout.input());
         return h == null ? null : new Match(h, layout, null);
     }
 
@@ -464,10 +468,11 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
     void craft(ServerPlayer player, boolean all) {
         if (level == null) return;
         StationAssignments.Station station = StationAssignments.INSTANCE.station(station());
+        BatchRecipes batch = all ? new BatchRecipes() : null;
         if (all && gridEmpty() && last != null) RecipeRack.layOut(player, this, last, RecipeRack.MAX_SETS);
         if (kind.tray()) {
             // a tray is worked: strokes at the front edge before the set comes off (more for a bigger bill)
-            Match first = matchNow();
+            Match first = matchNow(batch);
             if (first == null || first.fit() == null) {
                 Cue.no(player, worldPosition, Why.MISSING);
                 return;
@@ -481,12 +486,12 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
         int made = 0, botched = 0;
         ItemStack shown = ItemStack.EMPTY;
         for (int n = 0; n < (all ? BATCH_CAP : 1); n++) {
-            Match m = matchNow();
+            Match m = matchNow(batch);
             if (m == null && all && last != null && made > 0) {
                 // the grid ran dry (or only leftovers remain): hand them back and lay the next sets out from reach
                 returnAll(player);
                 if (RecipeRack.layOut(player, this, last, RecipeRack.MAX_SETS) == 0) break;
-                m = matchNow();
+                m = matchNow(batch);
             }
             if (m == null) break;
             Layout layout = m.layout();

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.boss.mossback;
 
+import com.cybersicilian.exile_frontier.boss.ArenaIndex;
 import com.cybersicilian.exile_frontier.boss.FightBlocks;
 import java.util.HashSet;
 import java.util.List;
@@ -159,7 +160,7 @@ final class MossbackGuard {
 
     private static List<MossbackEngineEntity> awakeAt(LevelAccessor level, BlockPos pos) {
         if (!(level instanceof ServerLevel server)) return List.of();
-        return server.getEntitiesOfClass(MossbackEngineEntity.class, new AABB(pos).inflate(REACH + 2.0, 16.0, REACH + 2.0),
+        return ArenaIndex.nearby(server, MossbackEngineEntity.class, new AABB(pos).inflate(REACH + 2.0, 16.0, REACH + 2.0),
                 e -> e.isAlive() && e.stance() != MossbackEngineEntity.Stance.DORMANT && e.guard().holds(pos));
     }
 
@@ -187,7 +188,7 @@ final class MossbackGuard {
         List<BlockPos> blown = event.getAffectedBlocks();
         if (blown.isEmpty() || !(event.getLevel() instanceof ServerLevel level)) return;
         Vec3 at = event.getExplosion().center();
-        for (MossbackEngineEntity e : level.getEntitiesOfClass(MossbackEngineEntity.class,
+        for (MossbackEngineEntity e : ArenaIndex.nearby(level, MossbackEngineEntity.class,
                 new AABB(at, at).inflate(REACH + 16.0, 24.0, REACH + 16.0),
                 e -> e.isAlive() && e.stance() != MossbackEngineEntity.Stance.DORMANT)) {
             e.guard().spare(level, blown);

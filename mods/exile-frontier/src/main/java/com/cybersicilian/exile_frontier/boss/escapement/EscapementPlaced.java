@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.boss.escapement;
 
+import com.cybersicilian.exile_frontier.boss.ArenaIndex;
 import com.cybersicilian.exile_frontier.ExileFrontier;
 import java.util.LinkedHashSet;
 import java.util.Set;
@@ -40,7 +41,7 @@ public final class EscapementPlaced {
     public static void onPlace(BlockEvent.EntityPlaceEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer) || !(event.getLevel() instanceof ServerLevel level)) return;
         BlockPos pos = event.getPos();
-        for (EscapementEntity clock : level.getEntitiesOfClass(EscapementEntity.class,
+        for (EscapementEntity clock : ArenaIndex.nearby(level, EscapementEntity.class,
                 new AABB(pos).inflate(EscapementEntity.LEASH + 2.0, ABOVE, EscapementEntity.LEASH + 2.0),
                 EscapementEntity::isAlive)) {
             if (onDial(clock.home(), pos)) clock.placed().note(level, pos.immutable());
@@ -62,7 +63,7 @@ public final class EscapementPlaced {
     public static void onBreak(BlockEvent.BreakEvent event) {
         if (!(event.getLevel() instanceof ServerLevel level) || event.getPlayer().isCreative()) return;
         BlockPos pos = event.getPos();
-        for (EscapementEntity clock : level.getEntitiesOfClass(EscapementEntity.class,
+        for (EscapementEntity clock : ArenaIndex.nearby(level, EscapementEntity.class,
                 new AABB(pos).inflate(EscapementEntity.LEASH + 2.0, ABOVE, EscapementEntity.LEASH + 2.0),
                 EscapementEntity::isAlive)) {
             if (plate(clock.home(), pos)) {

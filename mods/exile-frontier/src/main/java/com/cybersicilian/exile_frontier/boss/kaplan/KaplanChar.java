@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.boss.kaplan;
 
+import com.cybersicilian.exile_frontier.boss.ArenaIndex;
 import com.cybersicilian.exile_frontier.boss.fx.BossSound;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -42,7 +43,7 @@ final class KaplanChar {
         BlockPos pos = event.getPos();
         // A fire is always beaten out at a touch: the Dissonant Kiln's answer (KaplanKiln).
         if (event.getState().getBlock() instanceof net.minecraft.world.level.block.BaseFireBlock) return;
-        for (KaplanEntity him : level.getEntitiesOfClass(KaplanEntity.class, new AABB(pos).inflate(REACH),
+        for (KaplanEntity him : ArenaIndex.nearby(level, KaplanEntity.class, new AABB(pos).inflate(REACH),
                 k -> k.isAlive() && k.fighting())) {
             if (!him.arena().chars(pos)) continue;
             if (!him.actors().charred.forget(pos)) event.setCanceled(true);
@@ -51,7 +52,7 @@ final class KaplanChar {
     }
 
     private static void charIfHis(ServerLevel level, BlockPos pos) {
-        for (KaplanEntity him : level.getEntitiesOfClass(KaplanEntity.class, new AABB(pos).inflate(REACH),
+        for (KaplanEntity him : ArenaIndex.nearby(level, KaplanEntity.class, new AABB(pos).inflate(REACH),
                 k -> k.isAlive() && k.fighting())) {
             if (!him.arena().chars(pos)) continue;
             him.actors().placed(level, pos.immutable());

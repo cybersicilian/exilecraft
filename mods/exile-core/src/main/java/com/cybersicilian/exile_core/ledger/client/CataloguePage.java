@@ -28,14 +28,12 @@ final class CataloguePage extends ThingPage {
 
     /**
      * The search over the Catalogue: it reads a {@link Query}, over as many frames as its words take. The filters on ride
-     * the same scan, so each entry is tested once within the frame's slice (#3083); a new query, a new set of filters
-     * (a new compiled predicate) or a new list (things met, a reload) starts the scan over.
+     * the same scan. Four recent queries retain their cursors until the filters, discovery or list change.
      */
     static final class Lines extends ListSearch<Entry> {
-        private static final long COUNT_SLICE_NS = 2_000_000;
-        private static final int CHECK_STEP = 64;
-        private Catalogue.Sift sift;
-        private Query query = Query.of("");
+        private static final int CHECK_STEP = 16;
+        private final java.util.LinkedHashMap<Query, Catalogue.Sift> recent = new java.util.LinkedHashMap<>(4, 0.75f, true);
+        private CatalogueFrame frame;
         private Predicate<Entry> keeping;
         private List<Entry> counted;
         private int countedGen = -1, countCursor;
@@ -47,7 +45,7 @@ final class CataloguePage extends ThingPage {
         @Override
         protected void discardResults() {
             super.discardResults();
-            sift = null;
+            recent.clear();
             keeping = null;
             counted = null;
             countedFilters = null;
@@ -60,16 +58,26 @@ final class CataloguePage extends ThingPage {
         protected List<Entry> sift(List<Entry> all, String typed, Predicate<Entry> filters) {
             Query asked = Query.of(typed);
             Predicate<Entry> keep = narrowing() ? filters : null;
-            if (sift == null || !sift.over(all) || !query.equals(asked) || keep != keeping) {
-                query = asked;
+            // Backspacing can resume an earlier cursor, but never across discovery or filter changes.
+            if (keep != keeping || (!recent.isEmpty() && !recent.firstEntry().getValue().over(all))) {
+                recent.clear();
                 keeping = keep;
-                sift = new Catalogue.Sift(all, asked, keep);
             }
-            return sift.found();
+            var sift = recent.computeIfAbsent(asked, key -> new Catalogue.Sift(all, key, keep));
+            if (recent.size() > 4) recent.pollFirstEntry();
+            return frame == null ? sift.found() : frame.step(1_600_000L, sift::found);
         }
 
-        /** Advances filter counts over newly arrived entries in one shared pass inside {@value #COUNT_SLICE_NS} ns (#3074). */
         void stepCounts(List<Entry> all, List<Filter<Entry>> filters) {
+            if (frame == null) stepCounts(all, filters, Long.MAX_VALUE);
+            else frame.step(400_000L, until -> {
+                stepCounts(all, filters, until);
+                return null;
+            });
+        }
+
+        /** Advances filter counts over newly arrived entries in one shared pass within the frame deadline (#3074). */
+        private void stepCounts(List<Entry> all, List<Filter<Entry>> filters, long until) {
             int gen = Catalogue.generation();
             if (all != counted || gen != countedGen || filters != countedFilters) {
                 counts.clear();
@@ -79,8 +87,7 @@ final class CataloguePage extends ThingPage {
                 countedFilters = filters;
                 countCursor = 0;
             }
-            if (countCursor >= all.size()) return;
-            long until = net.minecraft.Util.getNanos() + COUNT_SLICE_NS;
+            if (countCursor >= all.size() || net.minecraft.Util.getNanos() >= until) return;
             int checked = 0;
             while (countCursor < all.size()) {
                 Entry e = all.get(countCursor++);
@@ -125,28 +132,31 @@ final class CataloguePage extends ThingPage {
     protected void write(LedgerCtx c) {
         int w = LedgerCtx.w();
         c.header(tr("catalogue"), c.lx());
-        if (!com.cybersicilian.exile_core.recipes.RecipeBook.isWarmed()) {
-            com.cybersicilian.exile_core.recipes.RecipeBook.warmStep(net.minecraft.Util.getNanos() + 1_500_000L);
-        }
-        List<Entry> entries = Catalogue.all();
+        var frame = new CatalogueFrame(net.minecraft.Util::getNanos);
+        List<Entry> entries = frame.step(1_000_000L, Catalogue::all);
+        LINES.frame = frame;
         LINES.stepCounts(entries, FILTERS);
         int y = LINES.draw(c.g(), c.font(), c.lx(), c.top() + 20, w, entries, FILTERS, c.hot());
+        LINES.frame = null;
         List<Entry> kept = LINES.kept();
         if (kept.isEmpty()) c.text(tr("none"), c.lx(), y + 4, FADED);
-        if (LINES.typed().isBlank()) browse(c, kept, y, w);
+        if (LINES.typed().isBlank()) browse(c, kept, y, w, frame);
         else grid(c, new Shown(kept), c.lx(), y, w, c.bottom() - y, LINES.scroll());
 
         y = section(c, tr("marked"), Jotter.marks(), c.top(), 3, "marked.none");
         y = section(c, tr("looked"), Jotter.looked(), y, 1, null);
-        List<Thing> make = MakeNow.at(book.parent());
+        if (frame.open() && !com.cybersicilian.exile_core.recipes.RecipeBook.isWarmed()) {
+            frame.step(1_000_000L, com.cybersicilian.exile_core.recipes.RecipeBook::warmStep);
+        }
+        List<Thing> make = frame.step(2_000_000L, until -> MakeNow.at(book.parent(), until));
         if (make.isEmpty()) return;
         c.header(tr("now"), c.rx(), y);
         grid(c, make, c.rx(), y + 20, w, c.bottom() - y - 20, now);
     }
 
     /** A cover is a disclosure, never a recipe or a creative stack. All members keep normal controls. */
-    private void browse(LedgerCtx c, List<Entry> entries, int y, int w) {
-        var rows = groups.step(entries);
+    private void browse(LedgerCtx c, List<Entry> entries, int y, int w, CatalogueFrame frame) {
+        var rows = frame.step(800_000L, until -> groups.step(entries, until));
         int cols = Math.max(1, w / CELL), h = c.bottom() - y, lines = Math.max(1, h / CELL);
         int start = LINES.scroll().from((rows.size() + cols - 1) / cols, lines, c.lx(), y, w, h) * cols;
         for (int i = start; i < Math.min(rows.size(), start + cols * lines); i++) {

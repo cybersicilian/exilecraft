@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.boss.dreadqueen;
 
+import com.cybersicilian.exile_frontier.boss.ArenaIndex;
 import com.cybersicilian.exile_frontier.ExileFrontier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -35,7 +36,7 @@ public final class DreadPlaced {
     }
 
     private static DreadQueenEntity near(ServerLevel level, BlockPos pos) {
-        for (DreadQueenEntity q : level.getEntitiesOfClass(DreadQueenEntity.class,
+        for (DreadQueenEntity q : ArenaIndex.nearby(level, DreadQueenEntity.class,
                 new AABB(pos).inflate(DreadQueenEntity.PRESENT, 24.0, DreadQueenEntity.PRESENT))) {
             if (q.isAlive() && q.holds(pos)) return q;
         }

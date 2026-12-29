@@ -62,7 +62,10 @@ final class TrayWork {
      * ({@code last}) wins a tie, then the station's own, then one that uses the tray exactly once.
      */
     @Nullable
-    static Fit match(CraftingStumpBlockEntity be) {
+    static Fit match(CraftingStumpBlockEntity be) { return match(be, null); }
+
+    @Nullable
+    static Fit match(CraftingStumpBlockEntity be, @Nullable BatchRecipes batch) {
         Level level = be.getLevel();
         if (level == null) return null;
         int places = be.places();
@@ -80,12 +83,15 @@ final class TrayWork {
                 : StationTiers.at(level, be.getBlockPos(), be.station()).map(StationTiers.Standing::built).orElse(1);
         Fit best = null;
         int bestScore = -1;
-        for (RecipeHolder<CraftingRecipe> h : level.getRecipeManager().getAllRecipesFor(RecipeType.CRAFTING)) {
+        ItemStack first = items[firstLaid(counts)];
+        var candidates = batch == null ? level.getRecipeManager().getAllRecipesFor(RecipeType.CRAFTING)
+                : batch.candidates(level, first.getItem());
+        for (RecipeHolder<CraftingRecipe> h : candidates) {
             CraftingRecipe r = h.value();
             if (!(r instanceof ShapedRecipe) && !(r instanceof ShapelessRecipe) || r.isSpecial()) continue;
             List<Ingredient> ings = RecipeRack.ingredients(r);
             if (ings.isEmpty() || ings.size() > total + 1 || ings.size() < laid) continue;
-            if (!anyTakes(ings, items[firstLaid(counts)])) continue;
+            if (!anyTakes(ings, first)) continue;
             if (!StationAssignments.INSTANCE.allows(be.station(), h, level.registryAccess())) continue;
             Fit fit = fit(be, h, ings, items, counts, ladder.orElse(null));
             if (fit == null || fit.rank() > built) continue;

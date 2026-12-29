@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.boss.tyrant;
 
+import com.cybersicilian.exile_frontier.boss.ArenaIndex;
 import com.cybersicilian.exile_frontier.ExileFrontier;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
@@ -49,7 +50,7 @@ public final class TyrantPlaced {
         if (!(event.getEntity() instanceof ServerPlayer player) || player.isCreative()) return;
         if (!(event.getLevel() instanceof ServerLevel level)) return;
         BlockPos pos = event.getPos();
-        for (ArcTyrantEntity tyrant : level.getEntitiesOfClass(ArcTyrantEntity.class,
+        for (ArcTyrantEntity tyrant : ArenaIndex.nearby(level, ArcTyrantEntity.class,
                 new AABB(pos).inflate(ArcTyrantEntity.PRESENT + 2.0, ABOVE + 2.0, ArcTyrantEntity.PRESENT + 2.0),
                 ArcTyrantEntity::isAlive)) {
             if (tyrant.wheel().raised() && inside(tyrant.centre(), pos)) tyrant.placed().note(level, pos.immutable());

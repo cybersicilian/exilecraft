@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.boss.ooze;
 
+import com.cybersicilian.exile_frontier.boss.ArenaIndex;
 import com.cybersicilian.exile_frontier.boss.ArenaSeal;
 import com.cybersicilian.exile_frontier.boss.BossArena;
 import com.cybersicilian.exile_frontier.boss.FightBlocks;
@@ -278,7 +279,7 @@ final class OozeGround {
         if (!(event.getEntity() instanceof Player by) || by.isCreative() || !(event.getLevel() instanceof ServerLevel level)) return;
         BlockPos pos = event.getPos();
         Vec3 at = Vec3.atBottomCenterOf(pos);
-        for (OozeRegentEntity e : level.getEntitiesOfClass(OozeRegentEntity.class, new AABB(pos).inflate(LOOK, 16.0, LOOK),
+        for (OozeRegentEntity e : ArenaIndex.nearby(level, OozeRegentEntity.class, new AABB(pos).inflate(LOOK, 16.0, LOOK),
                 r -> r.fighting() && r.ground().holds(at))) {
             e.ground().notePlaced(pos, by, event.getPlacedBlock(), level.getGameTime());
         }

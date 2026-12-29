@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.boss.anu;
 
+import com.cybersicilian.exile_frontier.boss.ArenaIndex;
 import com.cybersicilian.exile_frontier.boss.FightBlocks;
 import com.cybersicilian.exile_frontier.boss.Resonance;
 import java.util.List;
@@ -112,7 +113,7 @@ public final class AnuGuard {
     private static List<AnuEntity> fighting(LevelAccessor level, BlockPos pos) {
         if (!(level instanceof ServerLevel server)) return List.of();
         double reach = AnuEntity.LEASH + 8.0;
-        return server.getEntitiesOfClass(AnuEntity.class, new AABB(pos).inflate(reach, 24.0, reach), e -> e.isAlive()
+        return ArenaIndex.nearby(server, AnuEntity.class, new AABB(pos).inflate(reach, 24.0, reach), e -> e.isAlive()
                 && (e.hall() != null ? e.hall().ground(pos)
                 : e.hallCentre().distanceToSqr(Vec3.atCenterOf(pos)) <= AnuEntity.LEASH * AnuEntity.LEASH));
     }

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.boss.tyrant;
 
+import com.cybersicilian.exile_frontier.boss.ArenaIndex;
 import com.cybersicilian.exile_frontier.ExileFrontier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -24,7 +25,7 @@ public final class TyrantGuard {
     public static void onBreak(BlockEvent.BreakEvent event) {
         if (!(event.getLevel() instanceof ServerLevel level) || event.getPlayer().isCreative()) return;
         BlockPos pos = event.getPos();
-        for (ArcTyrantEntity tyrant : level.getEntitiesOfClass(ArcTyrantEntity.class, new AABB(pos).inflate(NEAR))) {
+        for (ArcTyrantEntity tyrant : ArenaIndex.nearby(level, ArcTyrantEntity.class, new AABB(pos).inflate(NEAR))) {
             if (tyrant.wheel().holds(pos)) {
                 event.setCanceled(true);
                 return;

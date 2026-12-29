@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-29 · [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Pair nearby, Ledger and trade v2 from the latest interaction-lag receipt. Run batchCandidatesPreserveOrdinaryMatches. Check both inventories, stump, locks, Research, rapid offers (#3801), arena protections, Catalogue and XP.
+
 **2026-12-29 · #3709** · [Class, state and model trials](docs/state-memory.md#cache-admission-for-small-scenes) and [terrain sampling](docs/atlas-rows.md#terrain-correction-after-8) remain off. Private patches outside .9. Check saves, pixels, memory and FPS after #3750.
 
 
@@ -74,8 +76,6 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 **2026-12-29 · Late acts #3811** · Acts 4–10 judge delivered goods, rail service, extraction, precision work, replenishment, breathable flight and the installed Cannon lens. Paper marks two stores for a live trial.
 
 **2026-12-29 · Ledger #3793** · Full-page notes, edge tab focus and resumable search. Live check pending.
-
-**2026-12-29 · [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Include the post-cut interaction-lag receipt on both .9 sides. Ledger and trade v2 require a matched pair. Check stump, locks, deposit, Research and rapid offers (#3801). 19 offline tests passed.
 
 **2026-12-29 · [Lodestone depth](docs/cave-effects.md#lodestone-scene-depth) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Both profiles defer scene depth for Lodestone particles. Check first use, Iris and frame times.
 
@@ -106,8 +106,6 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 **2026-12-29 · [Skill guides #3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · All 163 Ledger and wiki skill blurbs share the English language file. Check with `python3 -B tools/wiki/test_skill_blurbs.py`. All 33 outstanding bonuses across 31 skills now have gameplay hooks ([#2421](https://github.com/cybersicilian/exilecraft/issues/2421)). Run SkillGainsTest and tools/skills/passives.py --check. Verify the optional mod hooks, menus and synced actions in the combined client and server.
 
 **2026-12-29 · [Diary #3702](docs/dialogue/neighbours.md) #3798** · Saved portraits, recognized languages, day groups and ink sketches. Check scrolling and reload on paired .9.
-
-**2026-12-29 · Interaction lag [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Nearby contents requested with inventory open, search highlights coalesced, Make Now waits for recipe writers. Java 21 targeted compile and three tests passed. Check both inventory hosts, immediate close and cold Catalogue in paired .9.
 
 **2026-12-29 · Food #3804** · Include 96e0474695 (Precision and Meals) in #3798. Paired .9 check pending.
 

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.boss.matriarch;
 
+import com.cybersicilian.exile_frontier.boss.ArenaIndex;
 import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.cybersicilian.exile_frontier.boss.fx.BossParticles;
 import java.util.Iterator;
@@ -214,7 +215,7 @@ public final class MatriarchHollow {
     private static List<SplinterMatriarchEntity> holding(LevelAccessor level, BlockPos pos) {
         if (!(level instanceof Level world)) return List.of();
         double out = REACH + 32.0;
-        return world.getEntitiesOfClass(SplinterMatriarchEntity.class, new AABB(pos).inflate(out, 40.0, out),
+        return ArenaIndex.nearby(world, SplinterMatriarchEntity.class, new AABB(pos).inflate(out, 40.0, out),
                 e -> e.isAlive() && e.hollow().holds(pos));
     }
 

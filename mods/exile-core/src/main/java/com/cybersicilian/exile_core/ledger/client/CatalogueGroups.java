@@ -50,7 +50,7 @@ final class CatalogueGroups {
         return null;
     }
 
-    BrowseGroups<Entry> step(List<Entry> entries) {
+    BrowseGroups<Entry> step(List<Entry> entries, long until) {
         boolean refresh = generation != Catalogue.generation();
         if (refresh) load();
         if (refresh || source != entries || entries.size() < cursor) {
@@ -59,8 +59,7 @@ final class CatalogueGroups {
             cursor = 0;
             rows = new BrowseGroups<>();
         }
-        long until = Util.getNanos() + 1_000_000;
-        while (cursor < entries.size()) {
+        while (cursor < entries.size() && Util.getNanos() < until) {
             Entry e = entries.get(cursor++);
             String id = e.thing instanceof ItemThing ? e.thing.id().toString() : "";
             String key = group(id);
@@ -68,7 +67,6 @@ final class CatalogueGroups {
                     || id.startsWith("handcrafted:oak_") || id.startsWith("minecraft:")
                     || (id.startsWith("create:") && key != null && key.startsWith("kinetics/"));
             rows.add(e, key, original);
-            if ((cursor & 63) == 0 && Util.getNanos() >= until) break;
         }
         return rows;
     }

@@ -135,7 +135,11 @@ public final class Catalogue {
      * opens or reloads (#3074). Returns the same growing unmodifiable view until {@link #reload()} runs.
      */
     public static List<Entry> all() {
-        if (!allReady) step(Util.getNanos() + BUILD_SLICE_NS);
+        return all(Util.getNanos() + BUILD_SLICE_NS);
+    }
+
+    public static List<Entry> all(long until) {
+        if (!allReady && Util.getNanos() < until) step(until);
         return allView;
     }
 
@@ -207,9 +211,11 @@ public final class Catalogue {
         public boolean over(List<Entry> list) { return in == list && gen == generation; }
 
         /** What has been found so far; the same list, growing as {@code in} and the scan advance. */
-        public List<Entry> found() {
+        public List<Entry> found() { return found(Util.getNanos() + SLICE_NS); }
+
+        public List<Entry> found(long until) {
             if (query.empty() && keep == null) return in;
-            for (long until = Util.getNanos() + SLICE_NS; read < in.size() && Util.getNanos() < until; read++) {
+            for (; read < in.size() && Util.getNanos() < until; read++) {
                 Entry e = in.get(read);
                 if ((keep == null || keep.test(e)) && query.finds(e)) found.add(e);
             }

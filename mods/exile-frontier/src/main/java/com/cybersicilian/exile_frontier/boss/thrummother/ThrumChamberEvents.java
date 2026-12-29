@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.boss.thrummother;
 
+import com.cybersicilian.exile_frontier.boss.ArenaIndex;
 import com.cybersicilian.exile_frontier.ExileFrontier;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -31,7 +32,7 @@ public final class ThrumChamberEvents {
     private static List<ThrummotherEntity> queens(LevelAccessor accessor, BlockPos pos) {
         if (!(accessor instanceof Level level) || level.isClientSide) return List.of();
         Vec3 at = Vec3.atCenterOf(pos);
-        return level.getEntitiesOfClass(ThrummotherEntity.class, new AABB(at, at).inflate(NEAR),
+        return ArenaIndex.nearby(level, ThrummotherEntity.class, new AABB(at, at).inflate(NEAR),
                 q -> q.isAlive() && q.chamber().on());
     }
 

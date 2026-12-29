@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.boss.consort;
 
+import com.cybersicilian.exile_frontier.boss.ArenaIndex;
 import com.cybersicilian.exile_frontier.ExileFrontier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -42,7 +43,7 @@ public final class ConsortPlaced {
     }
 
     private static @Nullable GleamConsortEntity near(ServerLevel level, BlockPos pos) {
-        for (GleamConsortEntity c : level.getEntitiesOfClass(GleamConsortEntity.class,
+        for (GleamConsortEntity c : ArenaIndex.nearby(level, GleamConsortEntity.class,
                 new AABB(pos).inflate(GleamConsortEntity.PRESENT, 32.0, GleamConsortEntity.PRESENT))) {
             if (c.isAlive() && c.rimArena().up()) return c;
         }

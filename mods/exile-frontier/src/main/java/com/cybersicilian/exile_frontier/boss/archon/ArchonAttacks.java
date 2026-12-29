@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.boss.archon;
 
+import com.cybersicilian.exile_frontier.boss.ArenaIndex;
 import com.cybersicilian.exile.rules.body.BodyPart;
 import com.cybersicilian.exile_core.body.ExileBody;
 import com.cybersicilian.exile_frontier.boss.BossDamage;
@@ -811,7 +812,7 @@ public final class ArchonAttacks {
     public static void onPlace(BlockEvent.EntityPlaceEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer) || !(event.getLevel() instanceof Level level) || level.isClientSide) return;
         BlockPos pos = event.getPos();
-        for (ArchonEntity archon : level.getEntitiesOfClass(ArchonEntity.class, new AABB(pos).inflate(ArchonEntity.ROOM), ArchonEntity::isAlive)) {
+        for (ArchonEntity archon : ArenaIndex.nearby(level, ArchonEntity.class, new AABB(pos).inflate(ArchonEntity.ROOM), ArchonEntity::isAlive)) {
             Vec3 c = archon.centre();
             if (flat(Vec3.atCenterOf(pos), c) <= ColdRoom.R + 0.5 && pos.getY() >= c.y - 1.0 && pos.getY() <= c.y + ColdRoom.DOME_H + 1) {
                 archon.attacks().placed.add(pos.immutable());

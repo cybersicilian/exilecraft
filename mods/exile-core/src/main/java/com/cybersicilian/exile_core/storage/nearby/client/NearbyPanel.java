@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.storage.nearby.client;
 
 import com.cybersicilian.exile_core.inventory.CarriedSlots;
 import com.cybersicilian.exile_core.storage.nearby.NearbyStorage;
+import com.cybersicilian.exile_core.storage.nearby.NearbySnapshot;
 import com.mojang.blaze3d.vertex.PoseStack;
 import java.util.ArrayList;
 import java.util.List;
@@ -67,6 +68,7 @@ public final class NearbyPanel {
     /** The reach the server last reported; the stump's Act 0 reach until then. */
     static int reach = 4;
     static int scroll;
+    private static NearbySnapshot snapshot = NearbySnapshot.EMPTY;
     private static NearbyRequests requests = new NearbyRequests();
 
     private NearbyPanel() {}
@@ -82,6 +84,7 @@ public final class NearbyPanel {
 
     public static void init() {
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> {
+            snapshot = NearbySnapshot.EMPTY;
             requests = new NearbyRequests();
             contents = Map.of();
             shown = List.of();
@@ -89,9 +92,16 @@ public final class NearbyPanel {
             search = null;
         });
         NearbyStorage.onContents = c -> {
-            contents = c.items();
+            var next = snapshot.apply(c);
+            if (next == null) {
+                PacketDistributor.sendToServer(new NearbyStorage.Look());
+                return;
+            }
+            snapshot = next;
+            contents = next.items();
             reach = c.reach();
             refilter();
+            if (shown.isEmpty()) found = List.of();
         };
         NearbyStorage.onFound = f -> {
             if (lastQuery.isBlank() || shown.isEmpty()) return;
@@ -151,8 +161,8 @@ public final class NearbyPanel {
     static void onTick(ClientTickEvent.Post e) {
         if (InventoryViews.of(Minecraft.getInstance().screen) == null) return;
         boolean refresh = requests.refreshDue();
-        if (refresh) PacketDistributor.sendToServer(new NearbyStorage.Look());
-        if (requests.findDue(refresh) && !lastQuery.isBlank()) find();
+        if (requests.findDue(refresh) && !lastQuery.isBlank() && !shown.isEmpty()) find(refresh);
+        else if (refresh) PacketDistributor.sendToServer(new NearbyStorage.Look(true));
     }
 
     static void onClose(ScreenEvent.Closing e) {
@@ -305,7 +315,9 @@ public final class NearbyPanel {
         scroll = Mth.clamp(scroll, 0, Math.max(0, rowsTotal - ROWS));
     }
 
-    static void find() {
+    static void find() { find(false); }
+
+    private static void find(boolean refresh) {
         if (lastQuery.isBlank()) {
             found = List.of();
             return;
@@ -313,7 +325,7 @@ public final class NearbyPanel {
         List<ResourceLocation> ids = new ArrayList<>();
         for (ItemStack st : shown) ids.add(BuiltInRegistries.ITEM.getKey(st.getItem()));
         if (ids.isEmpty()) found = List.of();
-        else PacketDistributor.sendToServer(new NearbyStorage.Find(ids));
+        else PacketDistributor.sendToServer(new NearbyStorage.Find(ids, refresh));
     }
 
     static String compact(long n) {

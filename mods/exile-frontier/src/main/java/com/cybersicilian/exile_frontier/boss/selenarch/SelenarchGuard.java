@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.boss.selenarch;
 
+import com.cybersicilian.exile_frontier.boss.ArenaIndex;
 import com.cybersicilian.exile_frontier.boss.FightBlocks;
 import com.cybersicilian.exile_frontier.boss.GroundMark;
 import com.cybersicilian.exile_frontier.boss.Resonance;
@@ -165,7 +166,7 @@ public final class SelenarchGuard {
     private static List<SelenarchEntity> fighting(LevelAccessor level, BlockPos pos) {
         if (!(level instanceof ServerLevel server)) return List.of();
         double reach = SelenarchEntity.LEASH + 8.0;
-        return server.getEntitiesOfClass(SelenarchEntity.class, new AABB(pos).inflate(reach, 48.0, reach), e -> e.isAlive()
+        return ArenaIndex.nearby(server, SelenarchEntity.class, new AABB(pos).inflate(reach, 48.0, reach), e -> e.isAlive()
                 && (e.shelf().present() ? e.shelf().holds(pos)
                 : e.centre().distanceToSqr(Vec3.atCenterOf(pos)) <= SelenarchEntity.LEASH * SelenarchEntity.LEASH));
     }

@@ -181,6 +181,7 @@ public final class Ledger {
     public static volatile Consumer<Hud> onHud = h -> {};
     public static volatile Consumer<Noted> onNoted = n -> {};
 
+    private static final Map<ServerPlayer, GainBatch> GAINS = new java.util.IdentityHashMap<>();
     private static final Map<UUID, Hud> SENT = new HashMap<>();
 
     public static void init(IEventBus modBus) {
@@ -198,9 +199,19 @@ public final class Ledger {
                 .playToClient(Noted.TYPE, Noted.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onNoted.accept(msg))));
         modBus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("2")
                 .playToClient(Hud.TYPE, Hud.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onHud.accept(msg))));
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.tick.ServerTickEvent.Post e) -> {
+            if (GAINS.isEmpty()) return;
+            var pending = new java.util.IdentityHashMap<>(GAINS);
+            GAINS.clear();
+            pending.forEach((p, batch) -> {
+                if (p.isRemoved() || !batch.character.equals(com.cybersicilian.exile_core.character.Characters.id(p))) return;
+                batch.flush(gain -> ToClient.send(p, gain));
+                syncHud(p, false);
+            });
+        });
         NeoForge.EVENT_BUS.addListener((PlayerTickEvent.Post e) -> {
             if (!(e.getEntity() instanceof ServerPlayer p) || p.tickCount % 40 != 0) return;
-            syncHud(p, false);
+            if (!GAINS.containsKey(p)) syncHud(p, false);
             LedgerPlaces.watch(p);
             Book last = BOOKS.get(p);
             if (last != null && p.tickCount - last.tick() >= 20 * 120) BOOKS.remove(p);
@@ -209,11 +220,13 @@ public final class Ledger {
             if (e.getEntity() instanceof ServerPlayer p) syncHud(p, true);
         });
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerStoppedEvent e) -> {
+            GAINS.clear();
             BOOKS.clear();
             LedgerView.clearUnlocks();
         });
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> {
             SENT.remove(e.getEntity().getUUID());
+            GAINS.remove(e.getEntity());
             BOOKS.remove(e.getEntity());
         });
     }
@@ -300,8 +313,18 @@ public final class Ledger {
         long from = com.cybersicilian.exile.rules.XpCurve.xpForLevel(level);
         long to = level >= com.cybersicilian.exile.rules.XpCurve.MAX_LEVEL ? from : com.cybersicilian.exile.rules.XpCurve.xpForLevel(level + 1);
         float fraction = to == from ? 1f : (float) (xp - from) / (to - from);
-        ToClient.send(player, new Gain(skill.id(), skill.area().id(), amount, level, fraction, (float) d.multiplier(), leveled, held));
-        syncHud(player, false);   // the level spine creeps with every gain; sameAs drops the ones too small to show
+        var gain = new Gain(skill.id(), skill.area().id(), amount, level, fraction, (float) d.multiplier(), leveled, held);
+        UUID character = com.cybersicilian.exile_core.character.Characters.id(player);
+        GainBatch batch = GAINS.get(player);
+        if (batch == null || !batch.character.equals(character)) {
+            batch = new GainBatch(character);
+            GAINS.put(player, batch);
+        }
+        batch.add(gain, row -> ToClient.send(player, row));
+        if (leveled) {
+            GAINS.remove(player);
+            syncHud(player, false);   // keep the character banner immediately after its skill banner
+        }
     }
 
     // ---- Choices ----------------------------------------------------------------------------------------------

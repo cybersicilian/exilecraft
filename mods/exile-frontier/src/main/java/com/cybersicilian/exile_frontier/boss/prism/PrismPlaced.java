@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.boss.prism;
 
+import com.cybersicilian.exile_frontier.boss.ArenaIndex;
 import com.cybersicilian.exile_frontier.ExileFrontier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -22,7 +23,7 @@ public final class PrismPlaced {
     public static void onPlace(BlockEvent.EntityPlaceEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer) || !(event.getLevel() instanceof ServerLevel level)) return;
         BlockPos pos = event.getPos();
-        for (PrismChoirEntity choir : level.getEntitiesOfClass(PrismChoirEntity.class,
+        for (PrismChoirEntity choir : ArenaIndex.nearby(level, PrismChoirEntity.class,
                 new AABB(pos).inflate(PrismChoirEntity.LEASH), PrismChoirEntity::isAlive)) {
             choir.belfry().placed(level, pos.immutable());
         }

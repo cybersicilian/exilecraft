@@ -59,9 +59,10 @@ public final class NearbyStorage {
     private static ResourceLocation id(String path) { return ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, path); }
 
     /** Client to server: what is nearby? */
-    public record Look() implements CustomPacketPayload {
+    public record Look(boolean refresh) implements CustomPacketPayload {
+        public Look() { this(false); }
         public static final Type<Look> TYPE = new Type<>(id("nearby_look"));
-        public static final StreamCodec<FriendlyByteBuf, Look> CODEC = StreamCodec.unit(new Look());
+        public static final StreamCodec<FriendlyByteBuf, Look> CODEC = StreamCodec.of((b, m) -> b.writeBoolean(m.refresh), b -> new Look(b.readBoolean()));
 
         @Override
         public Type<? extends CustomPacketPayload> type() { return TYPE; }
@@ -88,18 +89,21 @@ public final class NearbyStorage {
     }
 
     /** Client to server: where are these items? */
-    public record Find(List<ResourceLocation> items) implements CustomPacketPayload {
+    public record Find(List<ResourceLocation> items, boolean refresh) implements CustomPacketPayload {
+        public Find(List<ResourceLocation> items) { this(items, false); }
         public static final Type<Find> TYPE = new Type<>(id("nearby_find"));
         public static final StreamCodec<FriendlyByteBuf, Find> CODEC = StreamCodec.of(
                 (buf, f) -> {
+                    buf.writeBoolean(f.refresh);
                     buf.writeVarInt(Math.min(f.items.size(), 256));
                     for (int i = 0; i < Math.min(f.items.size(), 256); i++) buf.writeResourceLocation(f.items.get(i));
                 },
                 buf -> {
+                    boolean refresh = buf.readBoolean();
                     int n = Math.min(buf.readVarInt(), 256);
                     List<ResourceLocation> out = new ArrayList<>(n);
                     for (int i = 0; i < n; i++) out.add(buf.readResourceLocation());
-                    return new Find(out);
+                    return new Find(out, refresh);
                 });
 
         @Override
@@ -107,19 +111,22 @@ public final class NearbyStorage {
     }
 
     /** Server to client: what nearby storage holds, by item, and how far it reaches ({@link NearbyReach}). */
-    public record Contents(int reach, Map<ResourceLocation, Long> items) implements CustomPacketPayload {
+    public record Contents(int reach, Map<ResourceLocation, Long> items, int base, int revision) implements CustomPacketPayload {
         public static final Type<Contents> TYPE = new Type<>(id("nearby_contents"));
         public static final StreamCodec<FriendlyByteBuf, Contents> CODEC = StreamCodec.of(
                 (buf, c) -> {
                     buf.writeVarInt(c.reach);
+                    buf.writeVarInt(c.base);
+                    buf.writeVarInt(c.revision);
                     buf.writeVarInt(c.items.size());
                     c.items.forEach((k, v) -> { buf.writeResourceLocation(k); buf.writeVarLong(v); });
                 },
                 buf -> {
-                    int reach = buf.readVarInt(), n = buf.readVarInt();
+                    int reach = buf.readVarInt(), base = buf.readVarInt(), revision = buf.readVarInt();
+                    int n = buf.readVarInt();
                     Map<ResourceLocation, Long> out = new LinkedHashMap<>();
                     for (int i = 0; i < n; i++) out.put(buf.readResourceLocation(), buf.readVarLong());
-                    return new Contents(reach, out);
+                    return new Contents(reach, out, base, revision);
                 });
 
         @Override
@@ -148,9 +155,21 @@ public final class NearbyStorage {
     public static void init(IEventBus modBus) {
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(
                 (net.neoforged.neoforge.event.AddReloadListenerEvent e) -> e.addListener(NearbyReach.INSTANCE));
-        modBus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1")
+        var bus = net.neoforged.neoforge.common.NeoForge.EVENT_BUS;
+        bus.addListener((net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent e) ->
+                READERS.remove(e.getEntity()));
+        bus.addListener((net.neoforged.neoforge.event.tick.PlayerTickEvent.Post e) -> {
+            if (e.getEntity() instanceof ServerPlayer p && p.tickCount % 200 == 0) {
+                Reader reader = READERS.get(p);
+                if (reader != null && p.tickCount - reader.tick() >= 1200) READERS.remove(p);
+            }
+        });
+        modBus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("2")
                 .playToServer(Look.TYPE, Look.CODEC, (m, ctx) -> ctx.enqueueWork(() -> {
-                    if (ctx.player() instanceof ServerPlayer p) sendContents(p);
+                    if (ctx.player() instanceof ServerPlayer p) {
+                        int radius = reach(p);
+                        publish(p, radius, contents(p, radius), !m.refresh());
+                    }
                 }))
                 .playToServer(Take.TYPE, Take.CODEC, (m, ctx) -> ctx.enqueueWork(() -> {
                     if (ctx.player() instanceof ServerPlayer p) take(p, m);
@@ -159,7 +178,11 @@ public final class NearbyStorage {
                     if (ctx.player() instanceof ServerPlayer p) deposit(p);
                 }))
                 .playToServer(Find.TYPE, Find.CODEC, (m, ctx) -> ctx.enqueueWork(() -> {
-                    if (ctx.player() instanceof ServerPlayer p) ToClient.send(p, new Found(find(p, Set.copyOf(m.items()))));
+                    if (ctx.player() instanceof ServerPlayer p) {
+                        int radius = reach(p);
+                        if (m.refresh()) refresh(p, radius);
+                        ToClient.send(p, new Found(find(p.serverLevel(), p.blockPosition(), radius, Set.copyOf(m.items()), false)));
+                    }
                 }))
                 .playToClient(Contents.TYPE, Contents.CODEC, (m, ctx) -> ctx.enqueueWork(() -> onContents.accept(m)))
                 .playToClient(Found.TYPE, Found.CODEC, (m, ctx) -> ctx.enqueueWork(() -> onFound.accept(m))));
@@ -174,20 +197,40 @@ public final class NearbyStorage {
         return ExileServices.stockpiles().contentsNear(p.level(), p.blockPosition(), reach);
     }
 
-    static void sendContents(ServerPlayer p) {
-        int reach = reach(p);
-        ToClient.send(p, new Contents(reach, contents(p, reach)));
+    private record Reader(java.util.UUID character, int tick, NearbySnapshot snapshot) {}
+    private static final Map<ServerPlayer, Reader> READERS = new java.util.WeakHashMap<>();
+
+    private static void publish(ServerPlayer p, int radius, Map<ResourceLocation, Long> now, boolean reset) {
+        var character = com.cybersicilian.exile_core.character.Characters.id(p);
+        Reader reader = READERS.get(p);
+        var previous = !reset && reader != null && reader.character().equals(character)
+                ? reader.snapshot() : NearbySnapshot.EMPTY;
+        var message = previous.update(radius, now);
+        if (message == null || ToClient.send(p, message)) {
+            var snapshot = message == null ? previous : new NearbySnapshot(message.revision(), radius, now);
+            READERS.put(p, new Reader(character, p.tickCount, snapshot));
+        }
+    }
+
+    private static void refresh(ServerPlayer p, int radius) {
+        publish(p, radius, contents(p, radius), false);
     }
 
     static void take(ServerPlayer p, Take t) {
         int want = Math.max(1, Math.min(com.cybersicilian.exile.rules.stack.StackSizes.MAX, t.count()));
-        ItemStack got = ExileServices.stockpiles().takeNear(p.level(), p.blockPosition(), reach(p),
+        ServerLevel level = p.serverLevel();
+        BlockPos center = p.blockPosition();
+        int radius = reach(p);
+        long stamp = com.cybersicilian.exile_core.house.ChunkStamps.version(level);
+        ItemStack got = ExileServices.stockpiles().takeNear(level, center, radius,
                 s -> BuiltInRegistries.ITEM.getKey(s.getItem()).equals(t.item()), want, false);
         if (!got.isEmpty()) {
             if (!p.getInventory().add(got)) p.drop(got, false);
             p.level().playSound(null, p.blockPosition(), SoundEvents.BUNDLE_REMOVE_ONE, SoundSource.PLAYERS, 0.6f, 1f);
         }
-        sendContents(p);
+        boolean stable = level == p.level() && center.equals(p.blockPosition())
+                && stamp == com.cybersicilian.exile_core.house.ChunkStamps.version(level);
+        refresh(p, stable ? radius : reach(p));
     }
 
     /** Stacks each loose main-inventory stack whose item nearby storage already holds; returns the items moved. */
@@ -215,8 +258,8 @@ public final class NearbyStorage {
         }
         if (moved == 0) p.playNotifySound(SoundEvents.DECORATED_POT_INSERT_FAIL, SoundSource.PLAYERS, 0.6f, 1f);   // nothing to stack
         int now = reach(p);
-        ToClient.send(p, new Contents(now, now == reach && center.equals(p.blockPosition())
-                ? deposit.contents() : contents(p, now)));
+        publish(p, now, now == reach && center.equals(p.blockPosition())
+                ? deposit.contents() : contents(p, now), false);
         return moved;
     }
 
@@ -228,8 +271,7 @@ public final class NearbyStorage {
 
     /**
      * The containers, stockpile cells and pack animals within {@code reach} of {@code c} holding any of {@code items}.
-     * {@code byBlockEntity} reads containers off the loaded chunks' block entities instead of every block in the box,
-     * for reaches past {@link NearbyReach#MAX} (the listening shelf's, {@link ListeningShelfBlock}).
+     * The listening shelf keeps its chunk order. Player searches keep x-fastest order and the original hit cap.
      */
     static List<BlockPos> find(ServerLevel level, BlockPos c, int reach, Set<ResourceLocation> items, boolean byBlockEntity) {
         List<BlockPos> out = new ArrayList<>();
@@ -246,7 +288,8 @@ public final class NearbyStorage {
                 if (held != null && items.contains(BuiltInRegistries.ITEM.getKey(held.item())) && seen.add(bp)) out.add(bp);
             }
         }
-        for (BlockPos bp : byBlockEntity ? blockEntitiesIn(level, min, max) : BlockPos.betweenClosed(min, max)) {
+        for (BlockPos bp : byBlockEntity ? blockEntitiesIn(level, min, max)
+                : com.cybersicilian.exile_core.storage.LoadedStorage.positions(level, min, max)) {
             if (out.size() >= MAX_FOUND) break;
             if (!level.isLoaded(bp)) continue;
             BlockState s = level.getBlockState(bp);
