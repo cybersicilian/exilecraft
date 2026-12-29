@@ -12,6 +12,7 @@ on:
       - "pack/**"
       - "docs/**"
       - "tools/wiki/**"
+      - "launcher/icons/**"
       - "tools/lang/power_terms.py"
       - "tools/encyclopedia/src/**"
       - "tools/encyclopedia/plates/**"

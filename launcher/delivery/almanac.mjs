@@ -1,3 +1,4 @@
+import {faviconLinks} from "./page.mjs";
 import {atlas,atlasStyle,pinIcon,globe,surface,overlayGroup} from "./atlas.mjs";
 // Standard game calendar from Reckonings.FALL. The event date and overworld day can diverge.
 const months="Thaw Sowing Blossom Haying Highsun Reaping Cider Leaffall Salting Frost Longnight Hunger".split(" ");
@@ -96,7 +97,7 @@ function chronicle(s){
 
 export function almanac(s){
   return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>World almanac · Exilecraft</title><link rel="icon" href="/favicon.ico"><style>${style}${atlasStyle}</style>
+  <title>World almanac · Exilecraft</title>${faviconLinks()}<style>${style}${atlasStyle}</style>
   <body><header><nav><a href="/" aria-label="Exilecraft home"><img src="/download/exilecraft_logo.png" alt="Exilecraft"></a>
   <a href="/world" aria-current="page">World</a><a href="/wiki">Wiki</a><a href="/changelog">Changelog</a><a class="play" href="/downloads">Play ↗</a></nav></header>
   <main data-update="${s?.updated??0}">${banner(s)}${s?atlas(s,registry(s)+chronicle(s),calendar):""}
