@@ -12,6 +12,7 @@ import jdk.jfr.StackTrace;
 /** Render thread only. Never starts Flight Recorder. The benchmark opts in with tools/perf/play.jfc. */
 final class FrameEvents {
     private FrameEvents() {}
+    static final boolean OCCUPANCY = Boolean.getBoolean("exilecraft.diagnostic.stateOccupancy");
 
     // Initializing an Event subclass itself can start the recorder. Keep both types behind this check.
     private static final class Types {
@@ -75,7 +76,8 @@ final class FrameEvents {
         long renderAllocatedBytes = -1;
 
         // Evaluate only for the opt-in state event. Never record the argument list, keys or log paths.
-        private static final boolean ATTRIBUTION = System.getProperty("exilecraft.diagnostic.textureKeys") != null
+        private static final boolean ATTRIBUTION = OCCUPANCY
+                || System.getProperty("exilecraft.diagnostic.textureKeys") != null
                 || ManagementFactory.getRuntimeMXBean().getInputArguments().stream().anyMatch(arg ->
                     arg.equals("-verbose:class") || (arg.startsWith("-Xlog:")
                         && (arg.contains("class+load") || arg.contains("load+class"))));

@@ -72,6 +72,37 @@ the concrete targets in the [diagnostic class log](compact-residency.md)
 through title, reload, play and rejoin. Test attribute registration for
 early links and check first-spawn frame time.
 
+### What the .8 Light pilot adds
+
+One closed Compact Light recording on the busy Mac used the pre-release ABCD
+manifest `99e7c49eea6e`, Java 21, a 4 GiB heap, 6 chunks, 3456 × 2168 and
+a 60 FPS cap. The client shares 426 of 435 archive hashes with published
+`69531844ea99`. Neither visit had a continuous 60-second focused HUD window.
+Do not compare these numbers with the .7 route as a patch effect or use them
+to certify FPS. This build predates the published package.
+
+| Remote visit | Focused stretches | OS readings | Median physical GB | Peak in stretches GB |
+|---|---:|---:|---:|---:|
+| First | 4 | 30 | 9.806 | 9.819 |
+| Rejoin | 5 | 85 | 10.041 | 10.332 |
+| Pooled | 9 | 115 | 9.936 | 10.332 |
+
+The pooled median exceeded six billion bytes by **3,935,872,256 bytes**.
+Session high water was **10,691,289,440 bytes**. Even charging the full
+4,294,967,296-byte heap leaves at least 5,640,904,960 bytes outside that heap
+at the median. This lower bound cannot identify graphics memory or imply any
+particular amount can be freed. At this heap commitment, a 6 GB budget leaves
+1,705,032,704 bytes outside the heap if all of it is physically charged.
+
+The closed operator evidence is ABCD/attempt-01. Verify the digests of
+play.jfr (`83f0980ab839`), foreground.tsv and os.csv (`c5b4a50c7108`) from
+focused-segments.json. Pool unique physicalBytes readings with unixNs inside
+its half-open intervals. High water is the maximum peakBytes across the whole
+file. The pilot debug log (`033b25578161`) reports 2,755 FramedBlocks caches
+for 74,180 states and 4,784 permanent top-level baked models after ModernFix
+initial baking. Neither counts the active state-held model references later in
+play. The pilot lacks [cache sweeps](#measuring-state-cache-occupancy).
+
 ## Offline evidence
 
 With Java 21, Python 3.11+, the cached ModDev dependencies and an installed client,
@@ -199,13 +230,17 @@ helpers and the checkout on the same provider files.
 ~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-state-memory.sh "$GAME" --stack "$NIGHTLY8_DIR"
 ```
 
-The check verifies the 28 dependency archives including nested providers.
-It replaces Core and Compat with their .8 copies after checking the manifest
-and comparing the two recorded provider classes byte for byte. It checks the
-origin of the packaged plugin and helpers before measuring the hierarchy.
-An invalid manifest and an altered embedded core were rejected separately.
-The order of the 30 recorded mixins comes from .7. Actual .8 order, additional
-hooks, state counts, row occupancy and play memory remain unverified.
+Use either the .7 Compact control or the private .8 Light pilot for GAME.
+Include the matching operator log. The .7 control has 30 recorded mixins
+and 28 dependency archives including nested providers. The Light pilot has
+32 and 27 respectively. It parked Iris and already included the Exilecraft
+shape, state ID and Sable hooks. The replay verifies each log's ordered list
+and applies grouped configurations, with the layout passes tested separately.
+It verifies provider hashes and checks the two recorded Core and Compat
+classes for .7 or all five for Light against the published replacements.
+The packaged plugin and helper origins are checked before sizing. An altered
+manifest and changed core were rejected separately. Neither input establishes
+the published client's live order, state counts, row occupancy or play memory.
 
 Both implementations reproduced the table above. The published full trial
 used 88 bytes per state and 48 per snapshot. The layout with stateSlots used
@@ -382,6 +417,54 @@ rows outside timed runs at join, after travel, after reloading packs and on
 reconnect. Check FramedBlocks placement and caches, culling during threaded
 meshing, model replacement, GC, physical footprint, FPS and frame-time tails
 with and without stateTraits. Reject a regression even if the object layout shrinks.
+
+### Measuring state cache occupancy
+
+Run separately from frame comparisons on an operator-approved build containing
+the probe. The published .8 package predates this diagnostic. Give the existing
+private frame/state recorder one extra JVM option,
+`-Dexilecraft.diagnostic.stateOccupancy=true`. Use normal title, play, travel,
+pack reload and rejoin intervals. Keep each scene stable long enough for several
+sweeps. Remove the option for timing. No second observer or forced GC is needed.
+After the recording closes, run from the checkout with Java 21.
+
+```sh
+~/.local/bin/agent-check --gib 1 -- python3 -B tools/perf/state_occupancy.py "$EVIDENCE/play.jfr"
+python3 -B tools/perf/test_state_occupancy.py
+```
+
+The probe visits at most 4,096 state IDs per recorded frame. At 2,405,090 states
+one pass spans 588 frames, about ten seconds at 60 FPS. It emits one
+`exilecraft.StateOccupancy` event per complete pass. A gap, scene change, visit
+change or size change restarts the pass. The reader checks frame coverage,
+world, visit and diagnostic flags. Inspect allFocused and allAlive before using
+a sweep. Measurements span time. Collection and cache changes can occur within
+a pass, even without a scene change. Discard passes overlapping transitions.
+A missing field, denied lookup or registry hole stops sampling for that launch.
+Keep the normal module access rules. Missing observations give no estimate.
+
+* **present** counts states with a soft model reference whose referent had
+  not cleared at observation. **cleared** counts empty reference objects that
+  still occupy the field. The reader uses `refersTo(null)`, never `get()`.
+  Several states may refer to the same model. No models are loaded or retained
+  by the scan. Neither count measures distinct models, faces or texture bytes.
+* **framed**, **custom** and **full** count non-null frame caches, nonstandard
+  face arrays and the canonical full-block array. **needsRow** counts the union
+  of all model references, frame caches and custom faces. With the slot trial
+  active, **privateRows** counts actual rows other than the two shared defaults.
+  **slotEstimateBytes** uses privateRows for the current packed layout and
+  needsRow as a projection for stock. Negative values indicate a cost.
+* **traitRuns** counts adjacent identity runs within batches. Shared snapshots
+  crossing a batch boundary or recurring later are counted again. Under stable
+  registry contents, **traitEstimateFloorBytes** uses this upper bound on
+  snapshot count for a conservative full-trait layout estimate. It is absent
+  as a number without the full layout. Both estimates use the Java 21 compressed
+  reference sizes above. Neither is an observed physical memory delta.
+
+The offline checks use the normal JFR settings, interrupted sequences, an
+instrumented reference whose getter fails the test, a 2,405,090-visit synthetic
+sweep and an actual transformed cache fixture. Confirm private field access,
+coverage and the mixin layout in a live diagnostic before using the projections.
 
 ## Sharing registration factory classes
 

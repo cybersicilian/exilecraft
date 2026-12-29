@@ -1,4 +1,4 @@
-"""Build a state-only Mixin replay from the .7 Compact operator control."""
+"""Build a state-only Mixin replay from recorded Compact control and Light pilot orders."""
 import hashlib
 import json
 from pathlib import Path
@@ -8,6 +8,8 @@ from zipfile import ZipFile
 
 PIN = "5724fe596b2bd2c7b5c0f675cf9cd15566115b2a3f91c24a886ed312d4d33760"
 ORDER = "73a218a2be357e2df8c8128ac7f94fbae582d4d9f86d85994cded0bdb9a12d23"
+LIGHT = "99e7c49eea6e8bdc838b47be1a88255f60cc7042303c2e0398be74e5d75a8f62"
+LIGHT_ORDER = "19d66a01f2959bbd3e9da92816367950abd305c408a05c69d09c0a36346cd56a"
 MIXING = re.compile(r"Mixing (\S+) from (\S+) into net\.minecraft\.world\.level\.block\.state\."
                     r"(BlockBehaviour\$BlockStateBase|BlockState|StateHolder)$", re.M)
 
@@ -36,14 +38,16 @@ def published(directory, out):
 
 def prepare(game, out, nightly=None):
     data = (game.parent / ".content.json").read_bytes()
-    if hashlib.sha256(data).hexdigest() != PIN:
-        raise ValueError("use the pinned .7 Compact control")
+    digest = hashlib.sha256(data).hexdigest()
+    light = digest == LIGHT
+    if digest != PIN and not (light and nightly):
+        raise ValueError("use the .7 Compact control or the Light pilot with the published .8 directory")
     hashes = read_pins(data)
     pins = published(nightly, out) if nightly else None
     swapped = set()
     matches = MIXING.findall((game / "logs/debug.log").read_text(errors="replace"))
     ordered = "\n".join(f"{target} {name} {config}" for name, config, target in matches)
-    if hashlib.sha256(ordered.encode()).hexdigest() != ORDER:
+    if hashlib.sha256(ordered.encode()).hexdigest() != (LIGHT_ORDER if light else ORDER):
         raise ValueError("different state mixins or load order, review the log before replaying")
     wanted = {config for _, config, _ in matches}
     providers = {}
@@ -95,16 +99,22 @@ def prepare(game, out, nightly=None):
         include(jar)
 
     if nightly:
-        if swapped != {"exile_core.jar", "exile_compat.jar"} or len(jars) != 28:
+        if swapped != {"exile_core.jar", "exile_compat.jar"} or len(jars) != (27 if light else 28):
             raise ValueError("incomplete .8 state provider set")
-        print("Pinned .8 providers, replaying .7 order")
+        print("Pinned .8 providers, replaying", "Light pilot" if light else ".7", "order")
     groups = {}
     for name, config, _ in matches:
         groups.setdefault(providers[config], []).append(name)
-    # Add only .8 hooks that touch this hierarchy. CheckTraits invokes the final layout pass.
-    groups["com.cybersicilian.exile_core.mixin.compat"] = [
-        "neoforge.StateIdMixin", "sable.SharedPhysicsMixin", "ferritecore.ShapeCacheMixin", "neoforge.StateSlotsMixin",
-        "neoforge.StateTraitsMixin"]
+    # The Light pilot already applied these three. Keep the logged order within
+    # their package. CheckTraits invokes the final layout passes separately.
+    compat = groups.setdefault("com.cybersicilian.exile_core.mixin.compat", [])
+    hooks = ["neoforge.StateIdMixin", "sable.SharedPhysicsMixin", "ferritecore.ShapeCacheMixin"]
+    if light:
+        if sorted(compat) != sorted(hooks):
+            raise ValueError("changed Light state hooks")
+    else:
+        compat.extend(hooks)
+    compat.extend(["neoforge.StateSlotsMixin", "neoforge.StateTraitsMixin"])
     for i, (package, hooks) in enumerate(groups.items()):
         mini = dict(required=True, package=package, mixins=hooks, minVersion="0.8", compatibilityLevel="JAVA_21")
         (out / f"stack-{i:02}.json").write_text(json.dumps(mini))

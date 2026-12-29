@@ -14,7 +14,7 @@ done
 out=$(mktemp -d)
 trap 'rm -rf -- "$out"' EXIT
 javac -J-XX:ActiveProcessorCount=2 -proc:none --release 21 -sourcepath '' -cp "$cp" -d "$out" \
-    "$core"/{CompactPacing,FrameWatch,ClientFrameTrace,PlayCapture,PlayRequest,PlayFrames,PlayRecorder,WindowsMemory,WindowsTrial}.java "$core"/../../net/{TrialSample,TrialInbox}.java \
+    "$core"/{CompactPacing,FrameWatch,FrameEvents,ClientFrameTrace,StateOccupancy,StateSlots,PlayCapture,PlayRequest,PlayFrames,PlayRecorder,WindowsMemory,WindowsTrial}.java "$core"/../../net/{TrialSample,TrialInbox}.java \
     tools/perf/{CheckPlayCapture,CheckWindowsMemory,CheckTrial,TrialInboxCheck}.java
 cd "$out"
 java -XX:ActiveProcessorCount=2 -Xmx192m -ea -cp "$out:$cp" com.cybersicilian.exile_core.client.perf.CheckPlayCapture

@@ -37,7 +37,7 @@ for name, hook in [("selector","neoforge.SelectorCapacityMixin"), ("traits","neo
 PY
 compiler=(javac -J-Xmx180m -J-XX:ActiveProcessorCount=1 -J-XX:TieredStopAtLevel=1 -proc:none --release 21 -sourcepath '')
 "${compiler[@]}" -cp "$cp" -d "$out" "$core"/compat/{DeferredScreens,RegistrySuppliers,StateTraitLayout,StateViews}.java \
-    "$core"/client/perf/{StateSlots,StateTraits}.java "$core"/mixin/compat/CompatMixinPlugin.java \
+    "$core"/client/perf/{StateSlots,StateTraits,StateOccupancy,FrameEvents}.java "$core"/mixin/compat/CompatMixinPlugin.java \
     "$core"/mixin/compat/oritech/DeferredScreensMixin.java "$core"/mixin/compat/neoforge/{StateSlots,StateTraits,SelectorCapacity}Mixin.java \
     "$root/tools/perf/frames/OfflineMixin.java" tools/perf/state-memory/*.java
 "${compiler[@]}" -cp "$out:$cp" -d "$out/options" tools/perf/options/{CheckOptimizationOptions,CheckSlotPins}.java "$root"/tools/perf/options/{LoadingModList,ModFileInfo}.java
@@ -46,6 +46,7 @@ if [[ ${2:-} == --stack ]]; then
     "${compiler[@]}" -cp "$out:$cp" -d "$out" "$root/$core"/client/perf/{ClientStateId,ShapeCaches,PhysicsRows}.java \
         "$root/$core"/mixin/compat/{neoforge/StateIdMixin,sable/SharedPhysicsMixin,ferritecore/ShapeCacheMixin}.java
 fi
+settings="$root/tools/perf/play.jfc"
 cd "$out"
 python3 -B - <<'PY'
 import zipfile
@@ -60,11 +61,14 @@ for test in CheckSelectors CheckTraits; do
 done
 if [[ ${2:-} == --stack ]]; then
     "${jvm[@]}" -cp "$out/options:$out:$cp" CheckSlotPins
+    probe=com.cybersicilian.exile_core.client.perf.CheckOccupancy
+    "${jvm[@]}" -cp "$out:$cp" "$probe" "$settings" false
+    "${jvm[@]}" -Dexilecraft.diagnostic.stateOccupancy=true -cp "$out:$cp" "$probe" "$settings" true
     if (( $# == 3 )); then
         "${jvm[@]}" -javaagent:probe.jar -cp "$out/exile_core.jar:$out:$(cat stack.cp):$cp" \
             -Dtest.published="$out/exile_core.jar" CheckTraits stack-*.json
     fi
-    "${jvm[@]}" -javaagent:probe.jar -cp "$out:$(cat stack.cp):$cp" CheckTraits stack-*.json
+    "${jvm[@]}" -javaagent:probe.jar -cp "$out:$(cat stack.cp):$cp" -Dtest.occupancy="$settings" CheckTraits stack-*.json
     java -ea -XX:ActiveProcessorCount=1 -Xbatch -XX:CICompilerCount=2 -XX:+UseSerialGC -Xmx96m -cp "$out:$cp" CheckSlots
     java -ea -XX:ActiveProcessorCount=1 -Xbatch -XX:CICompilerCount=2 -XX:+UseSerialGC -Xmx96m -javaagent:probe.jar -cp "$out:$cp" CheckLighting
 fi

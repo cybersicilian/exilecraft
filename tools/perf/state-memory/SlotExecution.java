@@ -122,6 +122,9 @@ public final class SlotExecution extends ClassLoader {
         a.write0(reference);
         assert a.faces()==faces && a.frame()==frame && a.model()==reference;
         assert b.faces()==blank && b.frame()==null && b.model()==null;
+        if (System.getProperty("test.occupancy") != null)
+            com.cybersicilian.exile_core.client.perf.CheckOccupancy.packed(
+                    type, a, b, java.nio.file.Path.of(System.getProperty("test.occupancy")));
         a.write0(null);
         a.write2(blank);
         assert a.frame()==frame && a.faces()==blank;

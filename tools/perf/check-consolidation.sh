@@ -31,7 +31,7 @@ if [[ -f "$core/client/perf/WindowsTrial.java" ]]; then
     extra=("$core/client/perf/WindowsTrial.java" "$core"/net/{TrialSample,TrialInbox}.java)
 fi
 javac "${extra[@]}" -J-Xmx280m -J-XX:ActiveProcessorCount=1 --release 21 -proc:none -sourcepath '' -cp "$cp" -d "$out" \
-    "$core"/client/perf/{FurnitureLeaves,SessionTextures,SharedText,ModelFiles,CompactPacing,FrameWatch,FrameEvents,ClientFrameTrace,PlayCapture,PlayRequest,PlayFrames,PlayRecorder,WindowsMemory}.java \
+    "$core"/client/perf/{FurnitureLeaves,SessionTextures,SharedText,ModelFiles,CompactPacing,FrameWatch,FrameEvents,ClientFrameTrace,StateOccupancy,StateSlots,PlayCapture,PlayRequest,PlayFrames,PlayRecorder,WindowsMemory}.java \
     "$core"/budget/RecipeText.java "$core"/chemistry/MakeupData.java "$core"/mixin/compat/modernfix/ResourceAccess.java \
     "$core"/mixin/perf/{FurnitureLeaves,TextureOwnership}Mixin.java "$compat"/{CutIds,CutAudit}.java \
     tools/perf/{frames/OfflineMixin,CheckConsolidation}.java
