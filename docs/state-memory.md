@@ -420,6 +420,49 @@ reconnect. Check FramedBlocks placement and caches, culling during threaded
 meshing, model replacement, GC, physical footprint, FPS and frame-time tails
 with and without stateTraits. Reject a regression even if the object layout shrinks.
 
+### Runtime object sizes
+
+Use Java 21 for the offline transformations. The optional last argument is an
+absolute JDK 25 home for isolated layout checks. Both test VMs receive the same
+field-only classes, a size agent and the header probe. The game, launcher and
+its Java selection stay untouched.
+
+```sh
+~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-object-layouts.sh "$GAME" "$NIGHTLY8_DIR" "$JDK25_HOME"
+```
+
+The Light pilot order used 32 state mixins with 27 dependency archives
+checked against published .8. Use the pinned .7 control as an alternate order.
+The face replay uses the checkout pins for Sodium, FerriteCore and More Culling.
+The export keeps the instance field order, primitive widths and inheritance,
+replaces reference types with Object and models the optional stateViews boolean.
+Sizes below are shallow bytes with compressed references and 8-byte alignment
+on this Mac. No JVM compatibility or gameplay conclusion follows from the replay.
+
+| Object | Java 21 | Java 25 ordinary headers | Java 25 compact headers |
+|---|---:|---:|---:|
+| Stock block state | 128 | 128 | 120 |
+| Reactions only | 120 | 120 | 120 |
+| Full traits | 88 | 88 | 88 |
+| Full traits and slots | 80 | 80 | 80 |
+| Trait snapshot | 48 | 48 | 48 |
+| Lighting or cache row | 24 | 24 | 24 |
+| FerriteCore property view | 16 | 16 | 16 |
+| Baked face | 48 | 48 | 48 |
+| Packed face | 40 | 40 | 40 |
+| Face vertex array of 32 ints | 144 | 144 | 144 |
+
+Compact headers save **18.35 MiB** across 2,405,090 stock states and nothing
+further on full traits or packed faces. Against compact-header stock the full
+layout saves 32 bytes per state before snapshot costs. With 51,697 snapshots
+that gives **71.03 MiB** versus **89.38 MiB** against ordinary headers. Adding
+18.35 MiB to 89.38 MiB double-counts the same bytes. Reactions alone save
+zero on compact headers. Slots still save 8 bytes per state before row costs.
+Lighting alone measured 80 bytes in all three runs. Adding the view flag
+made that 88 on ordinary headers and 80 with compact headers. The existing
+fallback to full traits remains in effect for that combination on all runtimes.
+Keep the current runtime and trial defaults pending live performance checks.
+
 ### Measuring state cache occupancy
 
 Run separately from frame comparisons on an operator-approved build containing
@@ -460,8 +503,20 @@ Keep the normal module access rules. Missing observations give no estimate.
   crossing a batch boundary or recurring later are counted again. Under stable
   registry contents, **traitEstimateFloorBytes** uses this upper bound on
   snapshot count for a conservative full-trait layout estimate. It is absent
-  as a number without the full layout. Both estimates use the Java 21 compressed
-  reference sizes above. Neither is an observed physical memory delta.
+  as a number without the full layout. The reader subtracts 48 bytes per run
+  from the gross saving of 40 bytes per state, or 32 with compact headers.
+* **directViews** counts states using the FerriteCore direct path. The subset
+  **unopenedViews** has no materialized property map at observation. The probe
+  reads the fields without calling the map getter. **unopenedViewBytes**
+  projects 16 bytes for each such wrapper avoided. A later getter can open it.
+  A disabled or absent view trial gives no byte estimate.
+
+**headerBytes** comes from the diagnostic VM settings on Java 21 and 25.
+**headerSource** marks the ordinary Java 21 layout as assumed for legacy
+recordings. Unsupported layouts retain counts with null byte estimates.
+The reader rejects inconsistent markers and changing layouts. All projections
+use the [offline sizes](#runtime-object-sizes) and exclude class and static
+overhead. Measure physical footprint separately.
 
 The offline checks use the normal JFR settings, interrupted sequences, an
 instrumented reference whose getter fails the test, a 2,405,090-visit synthetic
