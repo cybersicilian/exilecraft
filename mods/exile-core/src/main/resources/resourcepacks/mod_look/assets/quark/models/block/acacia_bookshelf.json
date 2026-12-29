@@ -1,0 +1,7 @@
+{
+  "parent": "exile_core:block/bookcase/frame",
+  "textures": {
+    "wood": "minecraft:block/acacia_planks",
+    "trim": "quark:block/acacia_bookshelf"
+  }
+}

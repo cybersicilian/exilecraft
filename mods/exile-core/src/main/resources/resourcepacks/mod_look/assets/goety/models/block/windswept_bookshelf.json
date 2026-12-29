@@ -1,0 +1,7 @@
+{
+  "parent": "exile_core:block/bookcase/frame",
+  "textures": {
+    "wood": "goety:block/windswept_planks",
+    "trim": "goety:block/windswept_bookshelf"
+  }
+}

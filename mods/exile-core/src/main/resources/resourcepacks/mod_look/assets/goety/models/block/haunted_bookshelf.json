@@ -1,0 +1,7 @@
+{
+  "parent": "exile_core:block/bookcase/frame",
+  "textures": {
+    "wood": "goety:block/haunted_planks",
+    "trim": "goety:block/haunted_bookshelf"
+  }
+}

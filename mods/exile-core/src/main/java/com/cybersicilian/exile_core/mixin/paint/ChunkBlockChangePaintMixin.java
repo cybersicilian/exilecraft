@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.mixin.paint;
 import com.cybersicilian.exile_core.house.ChunkStamps;
 import com.cybersicilian.exile_core.house.RoomWeathering;
 import com.cybersicilian.exile_core.paint.Paints;
+import com.cybersicilian.exile_core.storage.Bookcases;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.BlockPos;
@@ -26,7 +27,10 @@ abstract class ChunkBlockChangePaintMixin {
         if (was != now) {
             LevelChunk chunk = (LevelChunk) (Object) this;
             Paints.blockChanged(chunk, pos, was, now);
-            if (was.getBlock() != now.getBlock() && !chunk.getLevel().isClientSide()) RoomWeathering.clear(chunk, pos);
+            if (was.getBlock() != now.getBlock() && !chunk.getLevel().isClientSide()) {
+                RoomWeathering.clear(chunk, pos);
+                if (!was.isAir()) Bookcases.release(chunk, pos);
+            }
             ChunkStamps.mark(chunk, pos, was, now);   // room and house caches (#3419)
         }
         return was;

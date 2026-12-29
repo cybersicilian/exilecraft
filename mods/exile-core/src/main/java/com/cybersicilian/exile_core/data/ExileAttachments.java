@@ -4,6 +4,7 @@ import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.event.GiantTrees;
 import com.cybersicilian.exile_core.event.PlacedBlocks;
 import com.cybersicilian.exile_core.house.OthersBeds;
+import com.cybersicilian.exile_core.storage.Bookcases;
 import com.mojang.serialization.Codec;
 import it.unimi.dsi.fastutil.longs.Long2IntOpenHashMap;
 import it.unimi.dsi.fastutil.longs.Long2LongOpenHashMap;
@@ -28,6 +29,9 @@ public final class ExileAttachments {
     /** Per chunk: blocks players placed that would pay work XP when broken ({@link PlacedBlocks}, #81). */
     public static final Supplier<AttachmentType<Long2IntOpenHashMap>> PLACED_BLOCKS =
             TYPES.register("placed_blocks", PlacedBlocks::type);
+
+    public static final Supplier<AttachmentType<Bookcases>> BOOKCASES =
+            TYPES.register("bookcases", Bookcases::type);
 
     /** Per chunk: where its beds stood when it was made and where townsfolk sleep ({@link OthersBeds}). */
     public static final Supplier<AttachmentType<Long2LongOpenHashMap>> OTHERS_BEDS =

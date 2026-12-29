@@ -1,0 +1,14 @@
+{
+  "textures": {
+    "cover": "minecraft:block/cyan_wool",
+    "band": "exile_core:block/cut_brass",
+    "paper": "minecraft:block/birch_planks",
+    "particle": "#cover"
+  },
+  "elements": [
+    {"from": [6.125, 8.5, 0.375], "to": [8.875, 14.625, 6], "faces": {"north": {"texture": "#cover", "cullface": "north"}, "east": {"texture": "#cover", "cullface": "north"}, "west": {"texture": "#cover", "cullface": "north"}, "up": {"texture": "#cover", "cullface": "north"}}},
+    {"from": [6.375, 14.625, 0.75], "to": [8.625, 14.6875, 6], "faces": {"up": {"texture": "#paper", "cullface": "north"}}},
+    {"from": [6.125, 9.125, 0.25], "to": [8.875, 9.5, 0.375], "faces": {"north": {"texture": "#band", "cullface": "north"}, "up": {"texture": "#band", "cullface": "north"}, "down": {"texture": "#band", "cullface": "north"}, "west": {"texture": "#band", "cullface": "north"}, "east": {"texture": "#band", "cullface": "north"}}},
+    {"from": [6.125, 13.5, 0.25], "to": [8.875, 13.875, 0.375], "faces": {"north": {"texture": "#band", "cullface": "north"}, "up": {"texture": "#band", "cullface": "north"}, "down": {"texture": "#band", "cullface": "north"}, "west": {"texture": "#band", "cullface": "north"}, "east": {"texture": "#band", "cullface": "north"}}}
+  ]
+}

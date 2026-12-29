@@ -211,6 +211,7 @@ public final class StorageRegistry {
             });
 
     public static void init(IEventBus modBus, ModContainer container) {
+        NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, Bookcases::use);
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
         BLOCK_ENTITIES.register(modBus);
@@ -229,6 +230,7 @@ public final class StorageRegistry {
                 e.registerBlockEntity(Capabilities.ItemHandler.BLOCK, STORAGE_BOX_BE.get(), (be, side) -> new InvWrapper(be)));
         modBus.addListener(StorageRegistry::creativeTabs);
         modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> {
+            e.register(BookcaseGameTest.class);
             e.register(GearRackGameTest.class);
             e.register(com.cybersicilian.exile_core.storage.pouch.PouchGameTest.class);
         });

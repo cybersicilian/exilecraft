@@ -1,0 +1,7 @@
+{
+  "parent": "exile_core:block/bookcase/frame",
+  "textures": {
+    "wood": "goety:block/crypt_bookshelf_end",
+    "trim": "goety:block/crypt_bookshelf"
+  }
+}

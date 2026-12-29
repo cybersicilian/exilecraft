@@ -1,0 +1,7 @@
+{
+  "parent": "exile_core:block/bookcase/frame",
+  "textures": {
+    "wood": "quark:block/azalea_planks",
+    "trim": "quark:block/azalea_bookshelf"
+  }
+}

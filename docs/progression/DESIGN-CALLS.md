@@ -1,5 +1,17 @@
 # Design calls from the progression ledger
 
+## Bookcase Storage (#3824)
+
+Use a book on an open spot to shelve it. Use an empty hand on a spine to take that volume back.
+Each horizontal face of a plain bookcase holds two rows of three. The six spaces on a chiseled
+case stay on the front, with the same hopper and comparator behavior. Sneak to set a book down as a pile.
+
+Ordinary cases keep their original blocks, recipes, room values and Arcana power. The chunk saves
+the books and sends only occupied positions to clients. Removing or moving a case drops the books
+where it stood. The brass stops mark the places. A spine shows occupancy, with its color set by slot.
+Regenerate the case models and tags with `python3 tools/guides/gen_bookcases.py`. Check the assets
+with `python3 tools/guides/test_bookcases.py` and exercise the storage path with `BookcaseGameTest`.
+
 ## Construction and Joinery (#3819)
 
 Hand builders assemble treads, pegs, frames and hinges in batches. Stonework uses a chisel, caps and

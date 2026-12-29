@@ -32,6 +32,7 @@ public final class StorageClient {
     private StorageClient() {}
 
     public static void init(IEventBus modBus) {
+        BookcaseModel.init(modBus);
         modBus.addListener((EntityRenderersEvent.RegisterRenderers e) -> {
             e.registerBlockEntityRenderer(StockpileRegistry.STICK_POST_BE.get(), PostRenderer::new);
             e.registerBlockEntityRenderer(StockpileRegistry.PILE_BE.get(), PileRenderer::new);
