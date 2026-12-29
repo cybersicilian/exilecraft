@@ -176,6 +176,7 @@
     "registry.MenuScreensMixin",
     "registry.RegistrySuppliersMixin",
     "oritech.DeferredScreensMixin",
+    "neoforge.StateCodecsMixin",
     "neoforge.StateTraitsMixin",
     "neoforge.SelectorCapacityMixin",
     "neoforge.StateIdMixin",

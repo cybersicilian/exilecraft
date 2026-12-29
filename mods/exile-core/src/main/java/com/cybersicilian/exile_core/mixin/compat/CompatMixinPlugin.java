@@ -168,6 +168,9 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.equals(ORITECH + "DeferredScreensMixin"))
             return sharedTrial("deferredScreens")
                     && loaded("oritech", "1.2.14");
+        if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.StateCodecsMixin"))
+            return sharedTrial("stateCodecs")
+                    && loaded("neoforge", "21.1.267");
         if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.StateTraitsMixin"))
             return sharedTrial("stateTraits")
                     && loaded("neoforge", "21.1.267");

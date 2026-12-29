@@ -2,7 +2,7 @@
 
 [Memory #3709](https://github.com/cybersicilian/exilecraft/issues/3709) · [Release checks](play-measurements.md) · [Class and texture diagnostics](compact-residency.md)
 
-These eight independent client trials are off by default. Compact accepts the individual
+These nine independent client trials are off by default. Compact accepts the individual
 flags below. Standard additionally needs `-Dexilecraft.experiment.shared=true`
 ([shared trials](content-consolidation.md)). They use Exile Core
 and the stock pack pins. No launcher setting, registry entry, asset, mod or heap limit
@@ -11,6 +11,7 @@ changes. Omit the property and relaunch to disable each trial.
 | JVM argument for one isolated comparison | Scope | Main risk |
 |---|---|---|
 | `-Dexilecraft.experiment.stateTraits=true` | NeoForge 21.1.267, share eleven values and pack two flags in BlockStateBase | Additional read, private field compatibility |
+| `-Dexilecraft.experiment.stateCodecs=true` | NeoForge 21.1.267, defer standard block state serializers | First use, custom saves and retention after use |
 | `-Dexilecraft.experiment.stateViews=true` | FerriteCore 7.0.3, defer full property maps | Private field access, concurrent first use and warmed lookup cost |
 | `-Dexilecraft.experiment.smallSelectors=true` | NeoForge 21.1.267, start multipart selector maps at capacity for four entries | Extra resizing on complex models |
 | `-Dexilecraft.experiment.menuScreens=true` | NeoForge 21.1.267, defer 298 screens from 23 mods | First menu latency |
@@ -415,3 +416,82 @@ reload. Compare first-interactive latency, p95 and p99 frame times, FPS and phys
 process memory on the same alive route and with identical content and settings.
 Collect class logs separately from frame timings. Reject the change if first use
 or frame pacing regresses. Do not enable it based on a registration replay alone.
+
+## Deferred block state codecs
+
+NeoForge 21.1.267 builds a serializer for each state definition. Every property
+adds a field codec, a default lookup and a mapping to the next state. All states
+of that block receive the same chain. The client trial `stateCodecs` builds
+the chain on first use. It keeps the exact supplier of the default state for
+each definition. Serialized keys, their order and the original calls to
+`appendPropertyCodec` come from the existing immutable layout. A failed first
+construction propagates the error and allows a later call to try again.
+
+The constructor redirect applies only to blocks and only if **every** property
+has exactly the vanilla BooleanProperty, IntegerProperty, DirectionProperty or
+EnumProperty class. Subclasses can override valueCodec. Those definitions,
+empty definitions and non-block owners retain the original path. The second
+redirect shares only the result of `fieldOf` during deferred construction.
+It requires the identical property, its canonical name object and its own
+value codec. A 512-slot table holds weak references to properties and field
+codecs. Collisions replace a slot. All mappings and default suppliers stay local
+to a definition, including when two blocks use the same properties. No render,
+state transition or packet handler changes.
+
+### Reproduce the codec checks
+
+Run from the root with Java 21, Python 3.11+, the cached ModDev dependencies and
+the private .7 Compact game directory in `$GAME`.
+
+```sh
+~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-state-codecs.sh "$GAME"
+```
+
+The check verifies the installed ModernFix 5.28.0 hash, weaves its state
+definition constructor change into both versions and runs the client hook
+in isolation. It checks option gates with mock loader data. To avoid a
+registry bootstrap the positive case changes the woven Block type guard
+to accept String owners. A second run keeps the guard intact and verifies
+that String owners bypass the patch. The original StateDefinition builder,
+state transitions, property types and DataFixerUpper codecs run in all cases.
+
+The comparisons include empty definitions, both ends of the state list as
+defaults, booleans, integers, facing and axis, unknown and invalid values,
+custom property bypass, compressed and regular JSON, keys and binary NBT.
+Encoded fixtures matched byte for byte. Decoding returned the original states
+by identity. Separate checks cover simultaneous first access, retries and
+equal but distinct property objects. These tests do not load a saved world.
+
+### Retained heap and CPU
+
+Each isolated JVM retained 3,072 definitions of three booleans and 24,576
+states. The first case reuses three property instances. The second creates
+fresh ones for each definition. Each measurement is the net increase in
+used heap after collection under Serial GC. The first encoding pass uses
+the first state of each definition in order. The table shows MiB from the
+shared checkout, with savings calculated before rounding.
+
+| Property instances | Definitions encoded | Control | Trial | Saved |
+|---|---:|---:|---:|---:|
+| Repeated | None | 23.44 | 17.86 | 5.58 |
+| Repeated | 25% | 23.40 | 18.79 | 4.62 |
+| Repeated | All | 23.40 | 21.72 | 1.68 |
+| Distinct | None | 27.59 | 22.01 | 5.58 |
+| Distinct | 25% | 27.55 | 23.43 | 4.12 |
+| Distinct | All | 27.55 | 27.88 | −0.33 |
+
+First JSON encode p95 thread CPU increased from 4 to 6 µs with repetition
+and from 4 to 7 µs with distinct properties. A private repeat saw 4 to 6 µs
+and 6 to 10 µs. Repeat throughput varied. Across 3,072 repeated-property
+encodes the two comparisons took 5.34 → 4.93 and 5.06 → 6.54 ms. A first
+prototype delayed the entire chain without sharing field codecs and retained
+more memory after all definitions were used even with repeated properties.
+The bounded table avoids that cost when properties repeat.
+
+These numbers depend on the number of definitions, property mix and fraction
+used. Do not multiply by the 2.4 million states or count this as physical memory
+saved. Default to off. After #3750 clearance compare both profiles with identical
+world copies, default and non-default blocks, chunks saved in both directions,
+datapack reload, registry sync, integrated and remote joins and rejoin. Measure
+which definitions actually build serializers, live heap, physical process memory,
+save latency and p95/p99 frame times. Reject any load, save or frame regression.
