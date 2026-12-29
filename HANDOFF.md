@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 10:36 MST, by codex-mcp-client: #3709 Neighbor layout measured, private draft uncompiled after queue timeout. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 10:37 MST, by codex-mcp-client: #3814 One-click Website sign-in. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -66,7 +66,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · [Open Progression #3818](https://github.com/cybersicilian/exilecraft/issues/3818)** · Acts 0–10 check working solutions. Survival pending (#3809, #3811).
 
-**2026-12-29 · [Minecraft Website Sign-In](server/README.md#minecraft-website-sign-in) · [#3814](https://github.com/cybersicilian/exilecraft/issues/3814)** · Pause → Website or `/website` links an online Java profile to the Almanac. Focused Java 21 and local HTTPS checks passed. Disabled pending #3798 paired activation.
+**2026-12-29 · [Minecraft Website Sign-In](server/README.md#minecraft-website-sign-in) · [#3814](https://github.com/cybersicilian/exilecraft/issues/3814)** · Pause → Website opens the Almanac signed in. `/website` keeps manual confirmation. Java 21, simulated button, HTTPS Worker and Chrome passed. Disabled pending #3798 paired activation.
 
 **2026-12-29 · Ledger #3793** · Goal buttons. Playtest pending.
 
@@ -168,7 +168,7 @@ Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{early
 
 - Human, M, #3818 — Check improvised routes in Survival.
 
-- Human, S, #3814 — Pair the Worker, host credential and Core at #3798. Check two players, Find Me and revocation.
+- Human, S, #3814 — Pair Core, Worker and host credential at #3798. Check one-click launch, two players, switching and sign-out.
 
 - Human, S, #3816 — Two-player rope and tally checks.
 - Human, S, #3815 — Check terrain seams and chunk rebuilds on both .9 profiles.
@@ -506,6 +506,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-29 10:37 MST** · codex-mcp-client · `h-b40293` — #3814 One-click Website sign-in. **Next:** At #3798 follow server/README.md Paired Activation.
 - **2026-12-29 10:36 MST** · codex-mcp-client · `h-043012` — #3709 Neighbor layout measured, private draft uncompiled after queue timeout. **Next:** Run work/neighbours/evidence.zip replay.sh when capacity permits.
 - **2026-12-29 10:32 MST** · codex-mcp-client · `h-f8c8f6` — #3816 Private tally tiers. **Next:** Pair Core for #3798.
 - **2026-12-29 10:21 MST** · codex-mcp-client · `h-4fbeb6` — #3814 Minecraft Website Sign-In. **Next:** For #3798 follow server/README.md Paired Activation. **Issues:** opened #3814.

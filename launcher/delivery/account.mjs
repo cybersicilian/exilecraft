@@ -26,14 +26,18 @@ async function issue(req,env) {
   if (typeof profile?.name!=="string" || !/^[A-Za-z0-9_]{1,16}$/.test(profile.name)) return reply(400);
   let uuid;
   try {uuid=id("minecraft",profile.uuid)} catch {return reply(400)}
-  const ticket=random(),now=Date.now();
+  const direct=Object.hasOwn(profile,"proof");
+  if (direct && !token(profile.proof)) return reply(400);
+  const ticket=direct?null:random(),now=Date.now();
+  // Separate namespaces prevent a copied chat link from becoming a one-click ticket.
+  const key=direct?await digest("play:"+profile.proof):await digest(ticket);
   await env.DB.batch([
     env.DB.prepare("DELETE FROM website_access WHERE expires<=?").bind(now),
     env.DB.prepare("DELETE FROM website_access WHERE uuid=? AND kind='ticket'").bind(uuid),
     env.DB.prepare("INSERT INTO website_access(digest,uuid,name,kind,expires) VALUES(?,?,?,'ticket',?)")
-      .bind(await digest(ticket),uuid,profile.name,now+120000)
+      .bind(key,uuid,profile.name,now+(direct?60000:120000))
   ]);
-  return new Response(ticket,{headers});
+  return new Response(ticket,{status:direct?204:200,headers});
 }
 
 // Private identity for website features. Never put the UUID in a public report or use a map name for authorization.
@@ -65,10 +69,22 @@ export async function account(req,env,url) {
     if (key) await db.prepare("DELETE FROM website_access WHERE digest=? AND kind='session'").bind(key).run();
     return reply(200,{},setCookie(""));
   }
-  if (!["preview","connect"].includes(action)) return reply(404);
+  if (!["preview","connect","launch"].includes(action)) return reply(404);
   const data=await body(req);
   if (!token(data?.ticket)) return reply(400);
-  const key=await digest(data.ticket),now=Date.now();
+  const direct=data.source==="play";
+  if (action==="launch" && !direct) return reply(400);
+  const hash=await digest(data.ticket);
+  const key=direct?await digest("play:"+hash):hash,now=Date.now();
+  if (action==="launch") {
+    const current=await websitePlayer(req,db);
+    if (current) {
+      const target=await db.prepare("SELECT uuid,name FROM website_access WHERE digest=? AND kind='ticket' AND expires>?")
+        .bind(key,now).first();
+      if (!target) return reply(410);
+      if (current.uuid!==target.uuid) return reply(409,{name:target.name,current:current.name});
+    }
+  }
   if (action==="preview") {
     const row=await db.prepare("SELECT name FROM website_access WHERE digest=? AND kind='ticket' AND expires>?")
       .bind(key,now).first();

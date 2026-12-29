@@ -262,5 +262,8 @@ export async function world(req,env,path) {
     if(frame)Object.assign(snapshot,frame);
   }
   if (path==="/world/snapshot.json") return reply(JSON.stringify(snapshot),"application/json");
-  return reply(almanac(snapshot,websiteEnabled(env)),"text/html");
+  // Only a fresh browser navigation from outside the web may skip the identity prompt.
+  const direct=req.headers.get("Sec-Fetch-Site")==="none" && req.headers.get("Sec-Fetch-Mode")==="navigate"
+    && req.headers.get("Sec-Fetch-Dest")==="document";
+  return reply(almanac(snapshot,websiteEnabled(env),direct),"text/html");
 }

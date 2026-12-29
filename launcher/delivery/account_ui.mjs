@@ -35,8 +35,8 @@ export const accountClient=String.raw`
   const panel=q('#minecraft'),toggle=q('#account');
   if(!panel||!toggle)return;
   const status=q('#minecraft p'),connect=q('#connect'),logout=q('#logout'),locate=q('#locate');
-  let ticket='',player={},busy=false,expiry;
-  const help='Join the server in Minecraft. Pause and choose Website or type /website, then open the private link in chat.';
+  let ticket='',source='',player={},busy=false,expiry;
+  const help='Join the server in Minecraft and choose Website in the pause menu. You can also type /website for a private link.';
   function open(show){
     panel.hidden=!show;
     toggle.setAttribute('aria-expanded',String(show));
@@ -55,8 +55,9 @@ export const accountClient=String.raw`
   }
   async function request(action){
     const options=action==='me'?{}:{method:'POST',headers:{'Content-Type':'application/json','X-Exilecraft':'website'},
-      body:JSON.stringify(ticket?{ticket}:{})};
+      body:JSON.stringify(ticket?{ticket,source}:{})};
     const result=await fetch('/v1/account/'+action,{...options,cache:'no-store',signal:AbortSignal.timeout(10000)});
+    if(action==='launch'&&result.status===409)return result.json();
     if(result.status===410)throw new Error('expired');
     if(!result.ok)throw new Error('unavailable');
     return result.json();
@@ -65,25 +66,27 @@ export const accountClient=String.raw`
     if(busy)return;
     busy=connect.disabled=logout.disabled=locate.disabled=true;
     try{
-      if(action==='preview'){
-        const profile=await request(action);
+      const result=await request(action==='locate'?'me':action);
+      if(action==='preview'||result.current){
         if(!ticket)return;
-        connect.textContent='Sign In as '+profile.name;
-        display('Only continue if you just ran /website as '+profile.name+'. This browser will stay signed in for seven days.');
+        connect.textContent=(result.current?'Switch to ':'Sign In as ')+result.name;
+        display(result.current?'This browser is signed in as '+result.current+'. Switch to '+result.name+'?':
+          'Continue only if you requested this link as '+result.name+'. This browser will stay signed in for seven days.');
         return;
       }
-      player=await request(action==='locate'?'me':action);
-      if(action==='connect'){
+      player=result;
+      const signingIn=action==='connect'||action==='launch';
+      if(signingIn){
         ticket='';
         player={};
         player=await request('me');
         if(!player.name){display('Allow cookies for this website and try again. '+help);return}
       }
       display(action==='logout'?'Signed out. '+help:'');
-      if(action==='locate'||action==='connect')find();
+      if(action==='locate'||signingIn)find();
     }catch(error){
       const expired=error.message==='expired';
-      if(action==='preview'||expired)ticket='';
+      if(action==='preview'||action==='launch'||expired)ticket='';
       display(expired?'This link expired or was already used. '+help:'Could not reach the account service. Try again.');
     }finally{busy=connect.disabled=logout.disabled=locate.disabled=false}
   }
@@ -92,9 +95,10 @@ export const accountClient=String.raw`
     if(!q('explorer-map')?.findPlayer?.(player.name))
       display('Signed in as '+player.name+'. No recent map position. Join the world and try Find Me again.');
   }
-  function route(){
+  function route(initial=false){
     const hash=location.hash;
-    if(hash.startsWith('#connect=')||hash==='#account'){
+    const play=hash.startsWith('#play=');
+    if(play||hash.startsWith('#connect=')||hash==='#account'){
       // A second link must never redeem under the name from an earlier preview.
       if(busy){location.reload();return}
       history.replaceState(null,'',location.pathname);
@@ -102,11 +106,13 @@ export const accountClient=String.raw`
       ticket='';
       connect.hidden=logout.hidden=locate.hidden=true;
       open(true);
-      if(hash.startsWith('#connect=')){
-        ticket=hash.slice(9);
+      if(play||hash.startsWith('#connect=')){
+        source=play?'play':'chat';
+        ticket=hash.slice(play?6:9);
         if(!/^[a-f0-9]{64}$/.test(ticket)){ticket='';display('Invalid link. '+help);return}
         status.textContent='Checking your Minecraft account…';
-        run('preview');return;
+        const launch=play&&initial&&document.body.hasAttribute('data-game-launch');
+        run(launch?'launch':'preview');return;
       }
     }
     if(!ticket)run('me');
@@ -121,9 +127,9 @@ export const accountClient=String.raw`
   connect.onclick=()=>{if(ticket)run('connect')};
   logout.onclick=()=>run('logout');
   locate.onclick=()=>run('locate');
-  window.addEventListener('hashchange',route);
+  window.addEventListener('hashchange',()=>route());
   window.addEventListener('pageshow',e=>{if(e.persisted&&!ticket)run('me')});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!ticket)run('me')});
-  route();
+  route(true);
 })();
 `;

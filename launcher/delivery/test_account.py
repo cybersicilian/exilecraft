@@ -3,6 +3,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import re
+from hashlib import sha256
 import secrets
 import requests
 from test_delivery import worker
@@ -79,13 +80,44 @@ def check(path):
         b.cookies.update(a.cookies)
         assert a.post(api+"logout", json={}, headers=browser).ok
         assert not me(b) and not me(a)
-        assert redeem(a, issue()).ok
+        def pause(person=profile):
+            ticket = secrets.token_hex(32)
+            proof = sha256(ticket.encode("ascii")).hexdigest()
+            result = a.post(api+"issue", json=person | dict(proof=proof), headers=auth)
+            assert result.status_code == 204 and not result.content
+            return dict(ticket=ticket, source="play")
+
+        def launch(data):
+            return a.post(api+"launch", json=data, headers=browser)
+
+        assert a.post(api+"issue", json=profile | dict(proof="bad"), headers=auth).status_code == 400
+        manual = issue()
+        assert launch(dict(ticket=manual)).status_code == 400
+        assert launch(dict(ticket=manual, source="play")).status_code == 410
+        direct = pause()
+        assert redeem(a, direct["ticket"]).status_code == 410
+        assert launch(direct).ok and me(a)["name"] == "Avery_7"
+        assert launch(direct).status_code == 410
+        assert launch(pause(profile | {"name":"NewName"})).ok
+        assert me(a)["name"] == "NewName"
+        other = pause(dict(uuid="a"*32,name="Other"))
+        switch = launch(other)
+        assert switch.status_code == 409 and switch.json() == {"name":"Other","current":"NewName"}
+        assert me(a)["name"] == "NewName"
+        assert a.post(api+"connect", json=other, headers=browser).ok and me(a)["name"] == "Other"
+        navigation = {"Sec-Fetch-Site":"none","Sec-Fetch-Mode":"navigate","Sec-Fetch-Dest":"document"}
+        for site_kind in ("none","same-origin","cross-site"):
+            html = a.get(site+"/world", headers=navigation | {"Sec-Fetch-Site":site_kind}).text
+            assert ("<body data-game-launch>" in html) == (site_kind == "none")
+        print("PASS pause launch, single use, chat isolation, same UUID rename, guarded switch, direct navigation")
+        expired_pause = pause(dict(uuid="b"*32,name="First"))
         stale = issue()
         process = launcher.local_process
         process.stdin.write("expire\n")
         process.stdin.flush()
         assert process.stdout.readline().strip() == "expired"
         assert not me(a) and redeem(b, stale).status_code == 410
+        assert launch(expired_pause).status_code == 410
         print("PASS server authority, origin, one-time exchange, account switch, privacy, logout and expiry")
 
 

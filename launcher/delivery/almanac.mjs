@@ -103,10 +103,10 @@ export function navigation(page,accounts=false){
   ${accounts?accountPanel:""}</header>`;
 }
 
-export function almanac(s,accounts=false){
+export function almanac(s,accounts=false,direct=false){
   return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>World Almanac · Exilecraft</title>${faviconLinks()}<style>${style}${atlasStyle}${accounts?accountStyle:""}</style>
-  <body>${navigation("world",accounts)}
+  <body${accounts&&direct?" data-game-launch":""}>${navigation("world",accounts)}
   <main data-update="${s?.updated??0}">${banner(s)}${s?atlas(s,registry(s)+chronicle(s),calendar):""}
   ${s?`<footer><span>Saved ${relative(s.saved)} · Checked ${relative(s.updated)}</span>
     <span><a href="/world">Refresh</a><a href="/downloads">Join server ↗</a></span></footer>`:""}

@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.website;
 
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.net.ToClient;
 import com.google.gson.JsonObject;
 import java.io.IOException;
 import java.net.URI;
@@ -29,39 +30,57 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent;
 @EventBusSubscriber(modid = ExileCore.MODID)
 public final class WebsiteCommand {
     public static final String NAME = "website";
-    private static final String SITE = "https://mc.iancaltabiano.com";
+    public static final String SITE = "https://mc.iancaltabiano.com";
     private static final Map<ServerPlayer, Long> NEXT = new WeakHashMap<>();
 
     private WebsiteCommand() {}
 
+    private static Path credential() {
+        String directory = System.getenv("CREDENTIALS_DIRECTORY");
+        if (directory == null) return null;
+        Path path = Path.of(directory, "website-issuer");
+        return Files.isRegularFile(path) ? path : null;
+    }
+
     @SubscribeEvent
     public static void register(RegisterCommandsEvent event) {
-        String directory = System.getenv("CREDENTIALS_DIRECTORY");
-        if (directory == null || !Files.isRegularFile(Path.of(directory, "website-issuer"))) return;
+        if (credential() == null) return;
         event.getDispatcher().register(Commands.literal(NAME)
                 .requires(source -> source.getServer().isDedicatedServer() && source.getServer().usesAuthentication()
                         && source.getEntity() instanceof ServerPlayer && !(source.getEntity() instanceof FakePlayer))
-                .executes(context -> open(context.getSource().getPlayerOrException(), Path.of(directory, "website-issuer"))));
+                .executes(context -> request(context.getSource().getPlayerOrException(), null)));
     }
 
-    private static int open(ServerPlayer player, Path credential) {
+    private static void failure(ServerPlayer player, String proof, String message) {
+        if (proof != null) ToClient.send(player, new WebsiteNet.Ready(proof, false));
+        else player.sendSystemMessage(Component.literal(message));
+    }
+
+    // A typed /website is the explicit manual fallback. Only the pause button supplies a proof.
+    static int request(ServerPlayer player, String proof) {
         var server = player.getServer();
+        if (server == null || !server.isDedicatedServer() || !server.usesAuthentication()
+                || player instanceof FakePlayer || player.connection == null) return 0;
         var profile = player.getGameProfile();
         UUID id = profile.getId();
         String name = profile.getName();
-        if (server == null || server.getPlayerList().getPlayer(id) != player) return 0;
+        if (server.getPlayerList().getPlayer(id) != player) return 0;
         long now = Util.getMillis();
         if (now < NEXT.getOrDefault(player, 0L)) {
-            player.sendSystemMessage(Component.literal("Wait a few seconds before requesting another link."));
+            failure(player, proof, "Wait a few seconds before requesting another link.");
             return 0;
         }
         NEXT.put(player, now + 10000);
-        player.sendSystemMessage(Component.literal("Requesting a private website link…"));
-        CompletableFuture.supplyAsync(() -> issue(credential, id, name), Util.ioPool())
+        if (proof == null) player.sendSystemMessage(Component.literal("Requesting a private website link…"));
+        CompletableFuture.supplyAsync(() -> issue(id, name, proof), Util.ioPool())
                 .whenCompleteAsync((ticket, error) -> {
                     if (server.getPlayerList().getPlayer(id) != player) return;
                     if (error != null || ticket == null) {
-                        player.sendSystemMessage(Component.literal("Website unavailable. Try /website again in a moment."));
+                        failure(player, proof, "Website unavailable. Try /website again in a moment.");
+                        return;
+                    }
+                    if (proof != null) {
+                        ToClient.send(player, new WebsiteNet.Ready(proof, true));
                         return;
                     }
                     var link = Component.literal("Open Website as " + name + " ↗")
@@ -72,13 +91,16 @@ public final class WebsiteCommand {
         return 1;
     }
 
-    private static String issue(Path credential, UUID id, String name) {
+    private static String issue(UUID id, String name, String proof) {
         try {
+            Path credential = credential();
+            if (credential == null) return null;
             String key = Files.readString(credential).strip();
             if (!key.matches("[A-Za-z0-9_-]{64}")) return null;
             JsonObject player = new JsonObject();
             player.addProperty("uuid", id.toString());
             player.addProperty("name", name);
+            if (proof != null) player.addProperty("proof", proof);
             var request = HttpRequest.newBuilder(URI.create(SITE + "/v1/account/issue"))
                     .timeout(Duration.ofSeconds(7)).header("Authorization", "Bearer " + key)
                     .header("Content-Type", "application/json")
@@ -86,6 +108,7 @@ public final class WebsiteCommand {
             try (var client = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(4))
                     .followRedirects(HttpClient.Redirect.NEVER).build()) {
                 var response = client.send(request, HttpResponse.BodyHandlers.ofString());
+                if (proof != null) return response.statusCode() == 204 ? proof : null;
                 return response.statusCode() == 200 && response.body().matches("[0-9a-f]{64}") ? response.body() : null;
             }
         } catch (InterruptedException interrupted) {
