@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 13:58 MST, by codex-mcp-client: Map Layers bc4586b27d (#3737). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 14:17 MST, by codex-mcp-client: #3709 Verified subscriber census. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -124,7 +124,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Pair nearby, Ledger, trade, quotes, panels and company_houses v2 per interaction-lag receipt. Check Monster Lore, party hitbox counts, tell_refresh with mixed permissions, outfit changes and Bestiary tracking on paired Core. Run PartyMobsGameTest and compare matched frame and tick times. Test gas, pack swaps, builds, trophies, owned chests and affiliations alongside prior #3801 checks.
 
-**2026-12-29 · #3709** · [State and model trials](docs/state-memory.md#full-census-replay) off. [First Aid](docs/state-memory.md#first-aid-screen-effects) private. Check RAM, pixels and FPS after #3750.
+**2026-12-29 · #3709** · [State and model trials](docs/state-memory.md) off. [Subscriber classes](docs/state-memory.md#event-subscriber-classes) private. Verify RAM and FPS after #3750.
 
 **2026-12-29 · Favicons** · [Player site](https://mc.iancaltabiano.com/) and [Starfall Wiki](https://cybersicilian.github.io/exilecraft/) use `launcher/icons` for browser and touch icons. Published `910088ae8` and verified both live.
 
@@ -507,6 +507,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-29 14:17 MST** · codex-mcp-client · `main` `3772cd7`→`082022a` (20 commits) · `h-b73031` — #3709 Verified subscriber census. **Next:** Resume private work/bus trial after queue clears. **Decided:** No loader change.
 - **2026-12-29 13:58 MST** · codex-mcp-client · `h-2a61b1` — Map Layers bc4586b27d (#3737). **Next:** Verify on #3798.
 - **2026-12-29 13:57 MST** · codex-mcp-client · `main` `3772cd7`→`dd145d1` (12 commits) · `h-9d3941` — Rhev Boul #2274 landed in dd145d142f. Per-viewer boss intro, neutral sales, lethal finger snap on direct or player-attributed attacks. Scoped javac passed on main and concurrent shop sources, 24 offline tests plus a synthetic server check passed. **Next:** Next requested combined build: run RhevSnapGameTest and check the reveal, snap and grave outside the door in multiplayer (#2274). **Decided:** Preserve the season ban. Record death at the exit to keep gear accessible through dimension transfer. Use the built-in click for the snap.
 - **2026-12-29 13:49 MST** · codex-mcp-client · `h-65e929` — World Almanac map context menus (#3737). **Next:** Include map_menu.mjs with the next World Almanac website release.

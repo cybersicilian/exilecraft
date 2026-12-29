@@ -1054,6 +1054,38 @@ owner versions, site layouts and the private `builderCallbacks` switch. After
 resource reloads, block and item visuals, first use, frame times and physical
 footprint. These figures give no whole-process or FPS credit.
 
+### Event Subscriber Classes
+
+**Count distinct handler methods.** The .8 Light log lists 1,901 automatic class
+scans but only 1,896 distinct owners. Four classes repeat on the game bus.
+Rocketnautics' JetpackItem repeats a game tick subscription and registers a
+capability handler on two mod buses. Keep the registrations. The bus 8.0.5
+factory caches constructors by reflected method. It defines a hidden class
+on a cache miss. An extra subscription does not imply another hidden class,
+and a class can declare several subscribed methods.
+
+The published .8 scan checked 435 pinned client archives and 222 embedded
+archives against those owners. It found 1,592 owners with an unchanged
+provider and unambiguous class bytes. Of these, 942 used the game bus,
+603 used a mod bus and 47 had individually routed handlers. Seven changed
+Exilecraft archives account for 285 more owners. Exclude four conflicting
+definitions and 15 owners absent from this archive set. The latter includes
+platform classes. The survey omits manual registration and consumer lambdas.
+
+Each of the 1,592 matched entries was read back and checked against its
+class digest. The largest matching providers by owner count were Minetorio
+(98), CelesTech (69), Create (56) and Monster Expansion (52). These numbers
+cannot establish listener cost or how many classes a change would avoid.
+
+The private #3709 replay in `work/bus/evidence.zip` compares the stock
+factory with a shared adapter for static mod-bus handlers and, separately,
+for both buses. Use `bash resume.sh` with the local verified class cache or
+`bash replay.sh` for a fresh scan. The archive survey and factory inspection
+ran. The benchmark jobs expired in the shared queue before compilation.
+Leave the loader unchanged. Require verified handler counts, cancellation,
+exceptions, access under the module loader, Metaspace and warm dispatch
+CPU before pursuing a bus change. There is no .9 runtime dependency.
+
 ## Deferred block entity factories
 
 The client trial `blockSuppliers` keeps 554 of 580 concrete block entity classes
