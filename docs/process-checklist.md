@@ -19,9 +19,9 @@ Goal: Guide a brew to an effect on the map and bottle it.
 
 Goal: Grind an ingredient to extend its path on the cauldron map.
 
-- [ ] 1. Hold the mortar and pestle in one hand and the ingredient in the other.
-- [ ] 2. Press Use repeatedly. Check the ingredient's tooltip for progress up to 100%.
-- [ ] 3. Add the ground ingredient to a heated cauldron.
+- [ ] 1. Hold the mortar and pestle in your main hand and sugar in your off hand. Aim away from the cauldron.
+- [ ] 2. Press Use once per stroke. Check the sugar tooltip. Four strokes give 100% grind.
+- [ ] 3. Fill a cauldron with water. Add one ground sugar and stir with a paddle. A finer grind travels farther.
 - [ ] Card stands on first look; steps listed; tooltip goal line; Ledger ticks it met
 
 ## apothecary
@@ -559,10 +559,10 @@ Goal: Shape stone into ashlar, brick or carved stone.
 
 Goal: Pack a machine in the Structure Loader and place it with a Structure Assembler.
 
-- [ ] 1. Choose a blueprint in the Structure Loader to see the required materials and tier.
-- [ ] 2. Insert a Structure Assembler and add the materials.
-- [ ] 3. Hold the assembler and select the packed machine from its library.
-- [ ] 4. Rotate and raise the preview until it fits, then right-click to build.
+- [ ] 1. Place the Structure Loader on a clear 2×2 site. Connect power, then choose a blueprint and tier.
+- [ ] 2. Insert the assembler and the listed parts. Start the loader. A tier 1 Stellar Fabricator takes 8 Stellar Spindles and 6,080 FE.
+- [ ] 3. Wait for “Package ready!” Take the assembler and select the machine from its library.
+- [ ] 4. Clear a 3×3×3 space for the Fabricator. Rotate or raise the preview until it fits, then right-click to build.
 - [ ] Card stands on first look; steps listed; tooltip goal line; Ledger ticks it met
 
 ## process/quern

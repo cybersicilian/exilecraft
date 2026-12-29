@@ -16,6 +16,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / "tools/multiblocks"))
 import frame_stock as stock
+import installation_stock as installation
 from check_frame_sources import read_world, require
 
 # These two operator-only commands supply fully built stacks with material and gem data.
@@ -135,6 +136,7 @@ def materials(kits):
 def fixtures(kits):
     transfers(kits)
     materials(kits)
+    installation.first_batch(kits["exile_core:process_celestech_structures"])
     for key, expected in {
         "exile_core:vise": {"tconstruct:sword", "apotheosis:gem", "apotheosis:sigil_of_socketing",
                             "exile_tinkers:loose_granite"},
@@ -146,6 +148,8 @@ def fixtures(kits):
                                        "exile_core:heartblood_altar"},
         "exile_core:process_fermentation_barrel": {"vinery:red_grapejuice", "minecraft:sugar",
                                                    "vinery:wine_bottle", "vinery:fermentation_barrel"},
+        "exile_core:mortar": {"exile_core:mortar_and_pestle", "minecraft:sugar", "exile_core:paddle",
+                              "minecraft:campfire", "minecraft:water_bucket", "exile_core:cauldron"},
         "exile_core:process_wiring": {"createaddition:creative_energy", "exile_core:red_wire"},
     }.items():
         missing = expected - fixture(kits[key])
@@ -156,7 +160,9 @@ def fixtures(kits):
 def catalytic(kit, frame):
     """The plated side faces the player. The demo supply touches the power port, never the feed."""
     placed = {tuple(row["at"]): row["block"] for row in kit["blocks"]}
-    needed = {(x - 1, y, 0): frame["keys"][symbol]
+    def first(block):
+        return block[0] if isinstance(block, list) else block
+    needed = {(x - 1, y, 0): first(frame["keys"][symbol])
               for y, course in enumerate(frame["layers"]) for x, symbol in enumerate(course[0])}
     needed[-2, 1, 0] = "createaddition:creative_energy"
     require(placed == needed and len(placed) == len(kit["blocks"]), "wrong plant layout")
@@ -198,6 +204,14 @@ def citations(pack, supplies):
         outputs = recipe.get("results", [recipe.get("result", recipe.get("output"))])
         require(any(pack.result(item, o) for o in outputs), f"{rid} no longer makes {item}")
         checked["recipe"] += 1
+    honey = pack.raw["complicated_bees:pressing/honey_comb"]
+    require(honey["ingredients"][0]["components"]["complicated_bees:comb_type"] == "complicated_bees:honey"
+            and {"id": "complicated_bees:honey_droplet", "chance": 0.7} in honey["results"], "honey comb pressing")
+    powder = stock.frames()["sintering_furnace"]["properties"]["sintering_furnace"]
+    require(powder["ticks"] == 600 and powder["recipes"] == [{
+        "in": "superbwarfare:raw_cemented_carbide_powder", "in_count": 2,
+        "out": "superbwarfare:cemented_carbide_ingot", "out_count": 2, "argon_mb": 100, "fe": 48000,
+    }], "carbide directions disagree with the furnace")
     wine = pack.raw["vinery:wine_fermentation/red_wine"]
     require(wine.get("ingredients") == [{"item": "minecraft:sugar"}]
             and wine["juice"] == {"type": "red_general", "amount": 10}
@@ -229,7 +243,7 @@ def check(data, pack, root=ROOT, report=None):
     reported = coverage(data, directions)
     fixtures(data)
     cold_kettle(data["exile_core:process_tea_kettle"], pack.raw["herbalbrews:kettle_brewing/green_tea"])
-    catalytic(data["exile_core:catalytic_plant"], stock.load(stock.parts.DEFS / "catalytic_plant.json"))
+    catalytic(data["exile_core:catalytic_plant"], stock.frames(root)["catalytic_plant"])
     vessels(root)
     result = citations(pack, stock.supplies())
     if report:

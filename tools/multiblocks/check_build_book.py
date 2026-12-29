@@ -5,6 +5,7 @@ from collections import Counter
 
 from build_book import ROOT, book, read, supplies
 from frame_stock import frames, materials
+import frame_components as internals
 
 sys.path[:0] = [str(ROOT/'tools/advancements'), str(ROOT/'tools/diegetics')]
 from ids import Ids
@@ -94,6 +95,16 @@ def check():
     forms = gen_form_ponder.OUT
     scenes = read(forms)['scenes']
     assert scenes == gen_form_ponder.build()['scenes']
+    for family, slots in internals.PARTS.items():
+        scene = scenes["frame_" + family]
+        cells = [(tuple(row["at"]), row["id"]) for beat in scene["beats"] for row in beat.get("show", [])]
+        for part in slots.values():
+            block = "exile_core:" + part["id"]
+            assert {block, "exile_core:tuned_" + part["id"]} <= set(scene["components"]), block
+            positions = [at for at, name in cells if name == block]
+            demos = [beat for beat in scene["beats"] if beat.get("item") == block and "Tune for more" in beat.get("say", "")]
+            assert len(demos) == 1 and tuple(demos[0]["focus"]) in positions, block
+            assert f"× {len(positions)}." in demos[0]["say"], block
     for key, scene in scenes.items():
         payload = gen_ponder.dump(gen_ponder.template(gen_ponder.size(scene),gen_ponder.blocks(scene)))
         assert gzip.decompress(forms.with_name(key+'.nbt').read_bytes()) == payload, key

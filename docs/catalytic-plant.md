@@ -10,9 +10,15 @@ prism to see the plan. Build a wall three blocks wide and two high, then strike 
 with a forming hammer. Crouch to place the hopper above the prism. Once the wall forms,
 that block is the plant’s feed port.
 
+Build the **Catalyst Window** at the Engineering Bench with Engineering 46.
+Put Lead Wire between two Nether Quartz across the top. Set Glass between two
+more Lead Wires in the middle. Place a Steel Gear below the glass. For a 25%
+increase in work rate, put the finished window in the centre of a second recipe
+and place a Silver Ingot on each of its four sides. Fit either grade at top right.
+
 | Row | Left | Middle | Right |
 | --- | --- | --- | --- |
-| Top | Cinnabar Block · power and controls | Hopper · feed | Glass · companion catalyst |
+| Top | Cinnabar Block · power and controls | Hopper · feed | Catalyst Window · companion catalyst |
 | Bottom | Copper Block · Liquid Resonance | Sample Prism · sample | Iron Block · output |
 
 1. Use the lower middle socket with the original material. If the panel calls for a companion catalyst, fit it at the upper right. A dormant sample needs further progress in its region.

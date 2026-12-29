@@ -131,7 +131,7 @@
       "job:argon"
     ],
     "celestech:fabricador": [
-      "celestech:structure_assembler",
+      "celestech:stellar_fabricator",
       "job:electricity"
     ],
     "exile_core:crafting_stump": [

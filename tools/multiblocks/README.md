@@ -116,6 +116,12 @@ python3 -B tools/multiblocks/build_book.py /tmp/exilecraft-construction.html
   heat, power and process dependencies. `../diegetics/supplies.json` covers remaining
   setup materials. Keep actions independent of operator equipment. Run `frame_stock.py`
   to write the English hints, then regenerate the advancement tabs and Ponder scenes.
+- Read [Machine internals](../../docs/machine-components.md) for the two grades of each
+  frame part. A lesson uses the smallest size, highlights one example of each part
+  and gives its full count for that size. Open either grade to see the same placement.
+- `installation_stock.py` applies the installation catalogue to the loaded recipes
+  before tracing their inputs. Include all eight payment lines in the first
+  Stellar Fabricator kit. Its 13 walls cost five additional Steel Sheets.
 - `../textures/machine_faces.txt` and `../textures/station_tiles.txt` hold the
   16-pixel drawings. Match the casing to an ingredient. The first side quad
   exposes its material to the construction renderer. Subsequent quads show the mark.
@@ -139,6 +145,8 @@ funnel for moving stock between containers.
 | Salvage | Place a finished tool alone on a crafting stump while crouched. Use a hammerstone on the tool. Repeat with a broken tool. | An intact pick gives head, handle and binding. A broken pick keeps only handle and binding. |
 | Tea kettle | Fill the kettle, add Dried Green Tea and a glass bottle, then use Blaze Powder twice over the campfire. | The recipe needs 40 heat. One powder adds only 35. |
 | Catalytic Plant | Form the wall, install lapis, add 250 mB Liquid Resonance, supply 12,000 FE and put 8 cobblestone in the formed feed. | The plant makes 8 lapis in 5 seconds. Remove the original separately. |
+| Mortar and pestle | Put sugar in your other hand. Grind it four times, waiting eight ticks per stroke. Add one to a water cauldron and stir. | Each stroke adds 25%. The remaining stack stays at 100%. Two ordinary stirs cover the full two units. |
+| Stellar Fabricator | Load the tier 1 plan, an assembler and the quoted materials, including 8 Stellar Spindles. Supply 6,080 FE. Try to place it under a two-block roof, then clear the third layer. | The blocked attempt keeps the package. Placing it in a clear 3×3×3 space in Survival spends the package once. |
 
 The preparation commands are operator fixtures. The checks compare visible inputs to
 the progression ledger, each demonstration to its card and drawing, and each kit to its

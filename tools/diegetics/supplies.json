@@ -51,10 +51,6 @@
     "recipe": "butterflies:butterfly_net",
     "hint": "Tie 3 string to 3 sticks at the stump. Take the net to flowers."
   },
-  "celestech:structure_loader": {
-    "recipe": "celestech:mesa/nucleo_cargador_estructuras",
-    "hint": "At the Grand Assembly Table, use 8 steel sheets, 2 superconductors, 2 redstone, 2 motors, a hopper and 2 Containment Crystals."
-  },
   "create:crushed_raw_iron": {
     "recipe": "create:crushing/raw_iron",
     "hint": "Feed raw iron into a pair of turning Crushing Wheels. Catch the crushed ore below them."
@@ -73,7 +69,7 @@
   },
   "createaddition:creative_energy": {
     "action": "demo",
-    "hint": "The demo supplies power here. In Survival, connect a turning shaft to an Alternator and run a wire to the motor."
+    "hint": "The practice site supplies power. In Survival, turn an Alternator with a shaft and wire the output to the receiving machine."
   },
   "createbigcannons:ap_autocannon_round": {
     "recipe": "createbigcannons:ap_autocannon_round",
@@ -117,7 +113,7 @@
   },
   "draconicevolution:crafting_core": {
     "recipe": "draconicevolution:machines/crafting_core",
-    "hint": "Combine 4 lapis blocks and 4 diamonds around a Draconium Core. Leave room for injectors on the axes."
+    "hint": "Place 4 lapis blocks in the corners and 4 diamonds around a Fusion Pedestal. Leave room for injectors along both axes."
   },
   "draconicevolution:crystal_binder": {
     "recipe": "draconicevolution:tools/crystal_binder",
@@ -129,11 +125,11 @@
   },
   "draconicevolution:energy_core": {
     "recipe": "draconicevolution:machines/energy_core",
-    "hint": "Use 6 draconium ingots, 2 Wyvern Energy Cores and a Wyvern Core. Allow for the shell before placing it."
+    "hint": "Combine 6 draconium ingots, 2 Wyvern Energy Cores and a Containment Gyre. Allow for the shell before placing it."
   },
   "draconicevolution:energy_core_stabilizer": {
     "recipe": "draconicevolution:machines/energy_core_stabilizer",
-    "hint": "Fit 4 diamonds around a Particle Generator. Make a matched set for the core."
+    "hint": "Set a Field Vane between 4 diamonds in the corners. Make a matched set of stabilizers for the core."
   },
   "draconicevolution:energy_pylon": {
     "recipe": "draconicevolution:machines/energy_pylon",
@@ -141,7 +137,7 @@
   },
   "draconicevolution:reactor_core": {
     "recipe": "draconicevolution:machines/reactor_core",
-    "hint": "Use Chaotic Fusion on a Chaos Shard. Load 4 awakened draconium ingots, 3 draconium ingots and 2 large chaos fragments."
+    "hint": "Use a Chaos Cage as the focus for Chaotic Fusion. Load 4 awakened draconium ingots, 3 draconium ingots and 2 large chaos fragments."
   },
   "draconicevolution:reactor_injector": {
     "recipe": "draconicevolution:machines/reactor_injector",
@@ -373,7 +369,7 @@
   },
   "exile_core:paddle": {
     "recipe": "exile_core:paddle",
-    "hint": "Combine 2 sticks and a plank on a stump. Keep the paddle with the boat."
+    "hint": "Set a plank over 2 sticks in a column on a stump. Use the paddle on a filled cauldron to stir along the ingredient path."
   },
   "exile_core:pit_kiln": {
     "action": "site",

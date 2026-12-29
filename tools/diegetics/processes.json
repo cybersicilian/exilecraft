@@ -305,7 +305,7 @@
       {"at": [1, 0, 0], "block": "minecraft:iron_block"},
       {"at": [-1, 1, 0], "block": "minecraft:redstone_block"},
       {"at": [0, 1, 0], "block": "minecraft:hopper"},
-      {"at": [1, 1, 0], "block": "minecraft:glass"},
+      {"at": [1, 1, 0], "block": "exile_core:catalyst_window"},
       {"at": [-2, 1, 0], "block": "createaddition:creative_energy"}
     ],
     "items": ["exile_tinkers:loose_stone", "minecraft:lapis_lazuli", "create_enchantment_industry:experience_bucket", "minecraft:cobblestone 8"],
@@ -693,8 +693,8 @@
     "note": "Clamp the sword. Lay the Sigil of Socketing and strike it with the granite. Strike in the cut gem. Use the Sigil of Withdrawal the same way to lift it whole."
   },
   "exile_core:mortar": {
-    "items": ["exile_core:mortar_and_pestle", "minecraft:sugar 8"],
-    "note": "hold the mortar in the main hand and sugar in the off hand, then use it a few times; the sugar's tooltip shows how ground it is"
+    "items": ["exile_core:mortar_and_pestle", "minecraft:sugar 8", "minecraft:campfire", "exile_core:cauldron", "minecraft:water_bucket", "exile_core:paddle"],
+    "note": "Hold the mortar in your main hand and sugar in the other. Aim into open air. Use four times for 100%. Add one sugar to a water cauldron over a lit campfire and stir."
   },
   "exile_command:alarm_bell": {
     "blocks": [
@@ -1202,10 +1202,10 @@
   },
   "exile_core:process_celestech_structures": {
     "blocks": [
-      {"at": [0, 0, 0], "block": "celestech:structure_loader"}
+      {"at": [0, 0, 0], "block": "createaddition:creative_energy"}
     ],
-    "items": ["celestech:structure_assembler"],
-    "note": "Choose a blueprint in the loader. Insert the assembler and add the listed materials from the creative inventory."
+    "items": ["celestech:structure_loader", "celestech:structure_assembler", "minecraft:copper_ingot 16", "celestech:containment_crystal 6", "minecraft:redstone 16", "minecraft:fire_charge 4", "alloyed:steel_ingot 24", "create:mechanical_piston 8", "alloyed:steel_sheet 5", "exile_core:installation_stellar_spindle 8"],
+    "note": "Place the loader on the power block with room for its 2×2 base. Select the tier 1 Stellar Fabricator. Insert the assembler and the parts, then start. Place the package in a clear 3×3×3 space."
   },
   "exile_core:process_fish_pot": {
     "blocks": [

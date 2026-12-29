@@ -12,6 +12,7 @@ import re
 
 import working_parts as parts
 import frame_components as internals
+import installation_stock as installation
 
 HERE = Path(__file__).resolve().parent
 LANG = parts.ASSETS / "lang/en_us.json"
@@ -168,7 +169,6 @@ def part_rows():
             "hint": f"Make this at the {labels[station]} for the {target}. {brief}"
         }
 
-
     for machine, age, part, spec, _, _ in internals.recipes(internals.catalog()[1]):
         station = parts.station(age)
         benefit = internals.EFFECT[spec["effect"]]
@@ -179,6 +179,8 @@ def part_rows():
             "recipe": parts.identifier(parts.recipe_path(age, part)),
             "hint": f"Make this at the {labels[station]} for the {target}. {hint}"
         }
+
+    yield from installation.part_rows()
 
 
 def sources():

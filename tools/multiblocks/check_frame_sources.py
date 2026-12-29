@@ -16,6 +16,7 @@ import sys
 
 import frame_stock as stock
 import working_parts as parts
+import installation_stock as installation
 
 sys.path.insert(0, str(parts.ROOT / "tools/progression"))
 sys.path.insert(0, str(parts.ROOT / "tools/advancements"))
@@ -50,6 +51,7 @@ def read_world(root=parts.ROOT):
     ctx = {"mods": mods, "items": items, "tags": tags}
     raw = {k: j for k, j in raw.items() if recipes.conditions_hold(j, ctx)}
     recipes.recipe_rules.load().drop(raw)
+    installation.apply_recipes(raw)
     swaps = {}
     for root in roots:
         for path in sorted(Path(root).glob("*/exile/ingredient_swaps/*.json")):
@@ -150,7 +152,7 @@ class Pack:
         kind = row["type"]
         results = row.get("results", [row.get("result", row.get("output"))])
         if kind == "celestech:fabricador":
-            require(row["tier"] == 1, f"{rid} needs a higher assembler")
+            require(row["tier"] == 1, f"{rid} needs a higher Stellar Fabricator tier")
             results = [row["salida"]]
         elif kind == "celestech:plasma_arc_furnace":
             require(row["fluidos_entrada"] == [{"amount": 100, "tag": "c:argon"}]
@@ -226,6 +228,8 @@ def graph(pack, plans, sources, services):
         if doc.get("form"):
             required.add(stock.TOOL)
         needs["frame:" + name] = required
+    first = {installation.LOADER, installation.ASSEMBLER, "job:electricity", *installation.loader_bill()}
+    require(set(sources[installation.FABRICATOR]["requires"]) == first, "missing tier-one Fabricator stock")
     for key, row in sources.items():
         extra = set(row.get("requires", []))
         deps = set(extra)
@@ -304,6 +308,12 @@ def controls(graph):
         ("exile_core:brine_bucket", "chemlib:lithium_dust"),
         ("minecraft:glass", "ars_nouveau:source_jar"),
         ("celestech:air_intake", "exile_core:lumen_lens"),
+        (installation.LOADER, "celestech:air_intake"),
+        ("exile_core:installation_stellar_spindle", "celestech:gas_centrifuge"),
+        ("exile_core:installation_tank_hoop", "create:fluid_tank"),
+        ("exile_core:installation_indexing_carriage", "oritech:assembler_block"),
+        ("exile_core:installation_grinding_hub", "create:crushing_wheel"),
+        ("frame:sintering_furnace", "superbwarfare:cemented_carbide_ingot"),
         ("botania:pure_daisy", "botania:managlass"),
         ("ars_nouveau:arcane_core", "botania:alfglass"),
         ("minecraft:wheat_seeds", "botania:mana_pool"),
@@ -397,6 +407,9 @@ def audit(pack, plans, sources, services, report=None):
         for item in stock.inputs(name, doc):
             require(item in depth, f"{name} cannot get {item}")
     early = available_by(plans, needs, depth, Ids.load())
+    for part in installation.fittings():
+        key = installation.item(part)
+        require(early[key] <= part["act"], f"{key} is not reachable in act {part['act']}")
     lots = batches(plans)
     if report:
         payload = dict(depth=depth, rows=evidence, batches=lots, acts=early, needs={k: sorted(v) for k, v in needs.items()})

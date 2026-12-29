@@ -9,7 +9,8 @@ builds and GameTests; "any" and "air" cells stay empty. A frame drawn from a con
 factory hall, the storehouse) is no struck frame and has its own process scene.
 
 Ponder hangs a scene on items: a frame's are its kept and controller blocks that are not common building stock, so
-holding W on a kiln hatch, an encased fan or a cauldron shows the frames it belongs to.
+holding W on a kiln hatch, an encased fan or a cauldron shows the frames it belongs to. Both grades of each
+specialist internal open its own frame as well.
 
     gen_form_ponder.py           write forms.json (then run gen_ponder.py for the schematics and lang)
     gen_form_ponder.py --check   exit non-zero if forms.json is stale
@@ -35,6 +36,8 @@ from ids import Ids  # noqa: E402
 MULTIBLOCKS = ROOT / "mods" / "*" / "src/main/resources/data" / "*" / "exile/multiblocks"
 sys.path.insert(0, str(ROOT / "tools/multiblocks"))
 import working_parts  # noqa: E402
+import frame_components as internals  # noqa: E402
+import frame_stock  # noqa: E402
 ASSETS = ROOT / "mods" / "exile-core" / "src" / "main" / "resources" / "assets" / "exile_core"
 OUT = ASSETS / "ponder" / "forms.json"
 LANG = ASSETS / "lang" / "en_us.json"
@@ -145,6 +148,22 @@ def scene(name: str, data: dict, lang: dict, sizes: int, card: str | None = None
         strike.update(item="exile_tinkers:loose_stone", say="Strike it with a loose stone. Feed three gravel for one flint.")
     if sizes > 1:
         strike["say"] = "Use a hammer to finish the frame. The same step works for larger sizes."
+    # Highlight one example per distinct internal. Count its repetitions across this whole size.
+    socket_items = []
+    for symbol, spec in internals.PARTS.get(group(name, data), {}).items():
+        block = working_parts.identifier(spec["id"])
+        places = [(x + ox, y + 1, z + oz) for x, y, z, b in cs if b == block]
+        if data["keys"].get(symbol) != block or not places:
+            raise ValueError(f"{name}: missing {block} in {symbol}")
+        socket_items.extend((block, working_parts.identifier("tuned_" + spec["id"])))
+        bench = working_parts.station(act).replace("_", " ")
+        skill = working_parts.skill(act).title()
+        level = internals.PRICES[str(act)]["rating"]
+        label = internals.title(spec["id"])
+        benefit = internals.EFFECT[spec["effect"]]
+        beats.append({"item": block, "focus": list(places[0]),
+                      "say": f"{label} × {len(places)}. Make at the {bench} with {skill} {level}. "
+                             f"Tune for more {benefit}."})
     beats.append(strike)
     for line in card_lines(lang.get(card, "")) if card else []:   # then how it is worked: its how-to card, a sentence a beat
         beats.append({"focus": strike["focus"], "say": line})
@@ -157,6 +176,7 @@ def scene(name: str, data: dict, lang: dict, sizes: int, card: str | None = None
     if part:
         components.insert(0, working_parts.identifier(part["id"]))
     components = list(dict.fromkeys(components))[:3]
+    components.extend(block for block in socket_items if block not in components)
     if not components:
         return None
     foreign = sorted({b.split(":")[0] for *_, b in cs} - {"minecraft"} - {n for n in (b.split(":")[0] for *_, b in cs) if n.startswith("exile_")})
@@ -187,8 +207,10 @@ def build() -> dict:
     ledger = Ids.load()
     frames: dict[str, list[tuple[str, dict]]] = {}
     owners = {}
+    # Resolve the same mandatory internals and optional finishes as the placement guide.
+    effective = frame_stock.frames()
     for path in sorted(glob.glob(str(MULTIBLOCKS / "*.json"))):
-        data = json.load(open(path))
+        data = effective[Path(path).stem]
         if "form" not in data:   # a controller-block structure (factory hall, storehouse): its own process scene
             continue
         name = Path(path).stem

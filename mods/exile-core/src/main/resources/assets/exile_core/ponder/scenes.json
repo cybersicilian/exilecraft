@@ -486,12 +486,12 @@
       ]
     },
     "celestech_structures": {
-      "family": "power", "requires": "celestech", "components": ["celestech:structure_loader", "celestech:structure_assembler"], "plate": 5, "ground": ["minecraft:smooth_stone"],
+      "family": "power", "requires": "celestech", "components": ["celestech:structure_loader", "celestech:structure_assembler"], "plate": 7, "ground": ["minecraft:smooth_stone"],
       "beats": [
-        {"show": [{"id": "celestech:structure_loader", "at": [2, 1, 2]}], "focus": [2, 1, 2]},
-        {"item": "celestech:structure_assembler", "focus": [2, 1, 2]},
-        {"item": "celestech:structure_assembler", "sneak": true, "focus": [2, 1, 2]},
-        {"item": "celestech:structure_assembler", "focus": [2, 1, 0]}
+        {"show": [{"id": "celestech:structure_loader", "at": [1, 2, 1]}, {"id": "createaddition:creative_energy", "at": [1, 1, 1]}, {"id": "celestech:machine_part", "at": [2, 2, 1]}, {"id": "celestech:machine_part", "at": [1, 2, 2]}, {"id": "celestech:machine_part", "at": [2, 2, 2]}], "focus": [1, 2, 1]},
+        {"item": "celestech:structure_assembler", "focus": [1, 2, 1]},
+        {"item": "celestech:structure_assembler", "focus": [1, 2, 1]},
+        {"show": [{"id": "celestech:machine_structure_1", "at": [3, 1, 3]}, {"id": "celestech:machine_structure_1", "at": [4, 1, 3]}, {"id": "celestech:machine_structure_1", "at": [5, 1, 3]}, {"id": "celestech:machine_structure_1", "at": [3, 1, 4]}, {"id": "celestech:stellar_fabricator", "at": [4, 1, 4]}, {"id": "celestech:machine_structure_1", "at": [5, 1, 4]}, {"id": "celestech:machine_structure_1", "at": [3, 1, 5]}, {"id": "celestech:machine_structure_1", "at": [4, 1, 5]}, {"id": "celestech:machine_structure_1", "at": [5, 1, 5]}, {"id": "celestech:machine_structure_1", "at": [3, 2, 3]}, {"id": "celestech:machine_structure_1", "at": [5, 2, 3]}, {"id": "celestech:machine_structure_1", "at": [3, 2, 5]}, {"id": "celestech:machine_structure_1", "at": [4, 2, 5]}, {"id": "celestech:machine_structure_1", "at": [5, 2, 5]}], "item": "celestech:structure_assembler", "focus": [4, 1, 4]}
       ]
     },
     "specimen_case": {
@@ -515,8 +515,8 @@
       "family": "science", "components": ["exile_core:mortar_and_pestle"], "plate": 5, "ground": ["minecraft:stone_bricks"],
       "beats": [
         {"show": [{"id": "minecraft:campfire[lit=true]", "at": [2, 1, 2]}, {"id": "exile_core:cauldron", "at": [2, 2, 2]}], "item": "exile_core:mortar_and_pestle", "focus": [2, 2, 2]},
-        {"item": "exile_core:mortar_and_pestle", "focus": [2, 2, 2]},
-        {"item": "minecraft:sugar", "smoke": true, "focus": [2, 2, 2]}
+        {"item": "minecraft:sugar", "focus": [2, 2, 2]},
+        {"item": "exile_core:paddle", "smoke": true, "focus": [2, 2, 2]}
       ]
     },
     "sawhorse": {
