@@ -1,0 +1,12 @@
+{
+  "entity": "vampirism:vulnerable_remains_dummy",
+  "kind": "boss",
+  "act": 5,
+  "level": 500,
+  "habitat": [
+    "vampirism:vampire_forest",
+    "minecraft:overworld"
+  ],
+  "lore": "exile_bestiary.account.vampirism.vulnerable_remains_dummy",
+  "behaviour": "exile_core.bestiary.vampirism.vulnerable_remains_dummy.behaviour"
+}

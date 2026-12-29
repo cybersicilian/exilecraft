@@ -25,3 +25,17 @@
 **2026-12-28 · [Windows invitation](../../docs/play-capture.md#windows-playtest-invitation) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · After #3750 verify pre-join exit via cloud.py trials and /perfwatch on join.
 
 **2026-12-28 · [Compact pacing and pending checks](../../docs/handoff/compact-pacing-2026-12-28.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Offline measurements and live verification remain recorded in the linked state.
+
+**2026-12-28 · [Compact residency](../../docs/compact-residency.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Private diagnostic only. Java 21 offline checks covered 90 packaged keys and a pinned skin class. Both revisions are in the release inputs. Use residency.py --windows to compare Ledger, scope, exit and rejoin. 90 distinct decoded images on .7. No live saving verified. Keep diagnostic flags out of timing runs. [#3750](https://github.com/cybersicilian/exilecraft/issues/3750) holds live RAM work with h-d65612.
+
+**2026-12-28 · Carving [#3752](https://github.com/cybersicilian/exilecraft/issues/3752)** · Enclosed waste can be pared without tearing retained wood; all 23 shipped wood masks have a clean rule-level cut order. Targeted Java checks passed. Full-pack selection, output, grades, stock variant and bone/soft-stock/blade regression remain to be verified on a matching build; issue stays open.
+
+**2026-12-28 · [448 mod checks](../../docs/mod-costs.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Auto covers instruments, light, seasons, menus and two worn-item checks. Auto checks the FPS cap at window end. Test goggles, tanks, slot changes and reconnect in both clients. [Windows checks](../../docs/performance.md#check-a-windows-multiplayer-session) report exact bytes and observed Compact heap. Packed names stay opt-in because a full listing cost 6.04 MiB more. Physical 8 GB Windows play remains open.
+
+**2026-12-28 · [Cave masks](../../docs/cave-effects.md#private-stencil-masks) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Both profiles use private masks and [allocate once](../../docs/cave-effects.md#single-allocation-at-reload). [Blur and outlines](../../docs/cave-effects.md#blur-and-entity-outlines) saved 61 MB in a separate Mac test. Verify portal crossings, shaders and frame times in a future combined client.
+
+**2026-12-28 · [Ritual Cairn](../../docs/crafting-stations.md#heartblood-circle) · [#3712](https://github.com/cybersicilian/exilecraft/issues/3712)** · 33 rites, horn arcs, NPC aid, piped cups, Confluence and tier V coil. A fitted star sustains the live Battle or Peace balance independently of both auras. Opposing casts remove one stack. Paired v7 unchanged. Swap redstone tap blocks for bone blocks and dust foci for lapis. Star and cup saves persist. Focused Java, motion and 14 offline checks passed. #3750 owns live checks.
+
+**2026-12-28 · [Creation balance](../../docs/characters.md#boons-and-flaws) · [#3749](https://github.com/cybersicilian/exilecraft/issues/3749)** · Silver Tongue and Notorious cancel for standing. Run [paired trials](../../docs/creation-playtests.md) and three GameTests on matching builds.
+
+**2026-12-28 · [World Almanac](https://mc.iancaltabiano.com/world) · [#3737](https://github.com/cybersicilian/exilecraft/issues/3737)** · .8 [timeline events](../../server/README.md#world-almanac-layers) through d7a67e5cf verified offline. #3750 owns rollout. Check after a change.

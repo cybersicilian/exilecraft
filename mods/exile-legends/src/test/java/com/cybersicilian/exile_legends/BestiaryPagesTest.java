@@ -13,7 +13,8 @@ import org.junit.jupiter.params.provider.ValueSource;
 /** Every Legends mob has a bestiary page in Core's format (#236, #362); Frontier's check requires them at runtime. */
 class BestiaryPagesTest {
     @ParameterizedTest
-    @ValueSource(strings = {"shade", "peddler", "wayfarer", "rat", "wanderer"})
+    @ValueSource(strings = {"shade", "peddler", "wayfarer", "rat", "wanderer", "former_self", "magpie", "winter_giant",
+            "bounty_hunter", "rhev_boul", "overseer", "factor", "bondsman"})
     void pageParsesWithoutProblems(String path) throws IOException {
         String file = "/data/exile_legends/exile/bestiary/" + path + ".json";
         try (InputStream in = BestiaryPagesTest.class.getResourceAsStream(file)) {

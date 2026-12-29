@@ -1,0 +1,11 @@
+{
+  "entity": "exile_frontier:dread_rider",
+  "kind": "monster",
+  "act": 6,
+  "level": 600,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "lore": "exile_bestiary.account.exile_frontier.dread_rider",
+  "behaviour": "exile_core.bestiary.exile_frontier.dread_rider.behaviour"
+}

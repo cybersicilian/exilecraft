@@ -1,10 +1,14 @@
 {
+  "budding_lantern_fruit": "Physalis antiqua",
   "cherry_petal": "Prunus serrulata",
   "crystal_crabapple": "Malus crystallina",
   "crystal_crabapple_seeds": "Malus crystallina",
   "crystal_leaves": "Malus crystallina",
   "crystal_sapling": "Malus crystallina",
   "crystal_wood_log": "Malus crystallina",
+  "golden_lantern_fruit": "Physalis antiqua",
   "lantern_fruit": "Physalis antiqua",
-  "lantern_fruit_seeds": "Physalis antiqua"
+  "lantern_fruit_crate": "Physalis antiqua",
+  "lantern_fruit_seeds": "Physalis antiqua",
+  "lantern_fruits": "Physalis antiqua"
 }

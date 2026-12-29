@@ -92,6 +92,7 @@ public final class BestiaryPage {
     }
 
     public final ListSearch<Page> search = new ListSearch<>(BestiaryPage::words);
+    private final LockedNames locked = new LockedNames();
     private String selected;
     /** Whether the selected creature's species is to be unfolded on the next draw ({@link #show}). */
     private boolean reveal;
@@ -110,18 +111,20 @@ public final class BestiaryPage {
         LedgerInk.text(g, font, tr("tab.bestiary"), lx, top, INK);
         LedgerInk.right(g, font, view.pages().size() + "/" + view.total(), lx + LIST, top, FADED);
         LedgerInk.bar(g, lx, top + 11, LIST, 4, view.total() == 0 ? 0 : view.pages().size() / (float) view.total(), GOLD);
-        if (view.pages().isEmpty()) {
-            LedgerInk.wrap(g, font, tr("bestiary.empty"), lx, top + 20, LIST, FADED);
-            return;
-        }
         if (sorted != view) {
             sorted = view;
             pages = view.pages().stream().sorted(Comparator.comparing((Page p) -> name(p).getString(), String.CASE_INSENSITIVE_ORDER)).toList();
         }
         int y = search.draw(g, font, lx, top + 20, LIST, pages, filters(), hot);
         List<Page> kept = search.kept();
-        Page open = pages.stream().filter(p -> p.entity().equals(selected)).findFirst()
-                .orElse(kept.isEmpty() ? pages.get(0) : kept.get(0));
+        if (kept.isEmpty()) {
+            boolean found = locked.matches(search.typed(), view.locked(), id -> Bestiary.name(ResourceLocation.parse(id)));
+            Component hint = found ? tr("bestiary.locked", search.typed().strip())
+                    : search.active() ? tr("nature.no_match") : tr("bestiary.empty");
+            LedgerInk.wrap(g, font, hint, lx, y + 3, LIST, found ? INK : FADED);
+            return;
+        }
+        Page open = kept.stream().filter(p -> p.entity().equals(selected)).findFirst().orElse(kept.get(0));
         list(g, font, kept, search.active() ? 0 : view.unstudied(), open, lx, y, bottom, hot);
         if (reveal) {   // after the list, which has grouped what is kept: its species unfolds from the next frame
             reveal = false;
@@ -455,7 +458,7 @@ public final class BestiaryPage {
 
     /** Its place in the Systema: kingdom down to its own name, then the studied creatures of its genus, one click away. */
     private void lineage(GuiGraphics g, Font font, BestiaryView view, Page p, int x, int y, int w, int h, Hot hot) {
-        List<StudyInk.Kin> kin = kin(view, p).stream().map(k -> new StudyInk.Kin(name(k), () -> select(k))).toList();
+        List<StudyInk.Kin> kin = kin(view, p).stream().map(k -> new StudyInk.Kin(name(k), () -> { if (search.kept().contains(k)) select(k); else show(k.entity()); })).toList();
         StudyInk.lineage(g, font, TaxonTooltips.systema().lineage(p.entity()), 2, kin, x, y, w, h, hot);
     }
 

@@ -26,6 +26,14 @@ PARTS = ("_leaves", "_log", "_wood", "_branch", "_sapling", "_seed", "_hyphae", 
 VANILLA = "minecraft"
 # Tree-part ids (globs) that are not a tree, or not one plant: the check skips them, each with its reason.
 NOT_TREES = {
+    "burnt:*": "burn stages shared across tree species",
+    "burnt_dt:*": "burn stages of Dynamic Trees branches",
+    "exile_core:cured_log": "treated timber, not a species",
+    "pamhc2trees:acorn_sapling": "merged into the oak acorn",
+    "pamhc2trees:orange_sapling": "merged into the orange tree",
+    "pamhc2trees:pinenut_sapling": "merged into pewen nuts",
+    "pamhc2trees:paperbark_sapling": "cut from the food ledger",
+    "pamhc2trees:spiderweb_sapling": "cut from the food ledger",
     "dynamictrees:standard_seed": "Dynamic Trees' placeholder seed, no species",
     "dynamictrees:potted_sapling": "Dynamic Trees' pot block, holds any species",
     "decocraft:yule_log": "a Christmas cake",

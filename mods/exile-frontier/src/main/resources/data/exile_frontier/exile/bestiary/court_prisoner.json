@@ -1,0 +1,11 @@
+{
+  "entity": "exile_frontier:court_prisoner",
+  "kind": "townsfolk",
+  "act": 6,
+  "level": 600,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "lore": "exile_bestiary.account.exile_frontier.court_prisoner",
+  "behaviour": "exile_core.bestiary.exile_frontier.court_prisoner.behaviour"
+}

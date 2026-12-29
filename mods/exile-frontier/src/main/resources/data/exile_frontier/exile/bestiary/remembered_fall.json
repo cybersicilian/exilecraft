@@ -1,0 +1,11 @@
+{
+  "entity": "exile_frontier:remembered_fall",
+  "kind": "boss",
+  "act": 10,
+  "level": 999,
+  "habitat": [
+    "exile_frontier:dark_realm"
+  ],
+  "lore": "exile_bestiary.account.exile_frontier.remembered_fall",
+  "behaviour": "exile_core.bestiary.exile_frontier.remembered_fall.behaviour"
+}

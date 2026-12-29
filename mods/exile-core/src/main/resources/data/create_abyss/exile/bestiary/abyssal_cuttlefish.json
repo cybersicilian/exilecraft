@@ -1,0 +1,12 @@
+{
+  "entity": "create_abyss:abyssal_cuttlefish",
+  "kind": "creature",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "#minecraft:is_ocean",
+    "minecraft:overworld"
+  ],
+  "lore": "exile_bestiary.account.create_abyss.abyssal_cuttlefish",
+  "behaviour": "exile_core.bestiary.create_abyss.abyssal_cuttlefish.behaviour"
+}

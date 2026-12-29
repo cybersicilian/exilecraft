@@ -51,7 +51,7 @@ public final class Bestiary {
 
     /** The stage a player's page for this entity has reached (0 when it has no page or no study). */
     public static int stage(ServerPlayer p, ResourceLocation entity) {
-        return BestiaryBook.get(entity).map(e -> e.stageReached(studies(p).count(entity), fillSpeed(p), oneStudy(p))).orElse(0);
+        return BestiaryBook.of(entity).map(e -> e.stageReached(studies(p).count(ResourceLocation.parse(e.entity())), fillSpeed(p), oneStudy(p))).orElse(0);
     }
 
     /**
@@ -59,7 +59,10 @@ public final class Bestiary {
      * is mounted near the player (#364, the ward's lesson, studied or not).
      */
     public static Set<Field> revealed(ServerPlayer p, ResourceLocation entity) {
-        return BestiaryBook.get(entity).map(e -> shown(p, entity, e, studies(p).count(entity), fillSpeed(p), oneStudy(p)))
+        return BestiaryBook.of(entity).map(e -> {
+            ResourceLocation page = ResourceLocation.parse(e.entity());
+            return shown(p, page, e, studies(p).count(page), fillSpeed(p), oneStudy(p));
+        })
                 .orElse(EnumSet.noneOf(Field.class));
     }
 
@@ -162,7 +165,7 @@ public final class Bestiary {
 
     /**
      * The Ledger's Bestiary page for a player: every studied creature, with only what its stage reveals, any creature
-     * whose trophy is mounted near, with its weaknesses and resistances, and a count of the unstudied ones this world can
+     * whose trophy is mounted near, with its weaknesses and resistances, and the ids of the unstudied ones this world can
      * hold ({@link WorldRange}). A creature that can never spawn here is left out unless the player has studied it
      * anyway (a spawn egg, a summon).
      */
@@ -171,7 +174,7 @@ public final class Bestiary {
         boolean one = oneStudy(p);
         SpawnRange range = WorldRange.current();
         List<BestiaryView.Page> pages = new ArrayList<>();
-        int unstudied = 0;
+        List<String> locked = new ArrayList<>();
         int yours = com.cybersicilian.exile_core.data.ExileXp.of(p).level(com.cybersicilian.exile_core.event.CombatEvents.heldSkill(p));
         Predicate<String> known = id -> studies(p).count(ResourceLocation.parse(id)) > 0;
         Predicate<String> here = id -> BestiaryBook.get(ResourceLocation.parse(id)).filter(e -> range.canSpawn(e.entity(), e.habitat())).isPresent();
@@ -188,7 +191,7 @@ public final class Bestiary {
                 shown = more;
             }
             if (shown.isEmpty()) {   // unstudied and no trophy of it near
-                if (count <= 0 && range.canSpawn(entry.entity(), entry.habitat())) unstudied++;
+                if (count <= 0 && range.canSpawn(entry.entity(), entry.habitat())) locked.add(entry.entity());
                 continue;
             }
             boolean wk = shown.contains(Field.WEAKNESSES), rs = shown.contains(Field.RESISTANCES);
@@ -211,7 +214,7 @@ public final class Bestiary {
                     shown.contains(Field.LORE) ? entry.lore() : "", shown.contains(Field.BEHAVIOUR) ? entry.behaviour() : "",
                     eats, BestiaryNature.foods(entry.entity()).size() - eats.size(), studies(p).death(e.getKey()), abundance));
         }
-        return new BestiaryView(pages, unstudied);
+        return new BestiaryView(pages, locked.size(), locked);
     }
 
     /** A creature's base value of an attribute, rounded up, from its type's defaults (0 when it has none). */

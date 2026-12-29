@@ -103,7 +103,7 @@ Every mob in the pack has a scientific name, page or no page, kept in one table 
   none). A ledger row that is not a creature of its own (a projectile, a named Bogged) goes in `NOT_MOBS`, a creature
   left without a page on purpose in `PAGELESS`, each with a reason; our own mods' rows count once the entity is
   registered.
-  `--coverage <mods dir or jars> --log <a pack boot's latest.log>` lists every creature that has no name: entities
+  `--coverage <mods dir or jars> --log <a pack boot's latest.log>` checks names and resolvable pages for entities
   with a spawn egg or a bestiary page in the jars, plus every non-MISC entity type the boot logged (Core's "living
   entity types have no page" line), which catches creatures with no spawn egg. Every creature is named, not every
   entity (Ian, 2026-12-01): seats, targets and shed tails go in `NOT_MOBS` with a reason. Run it with `--log`
@@ -206,6 +206,10 @@ Core ships most other mods' pages (Exile Frontier ships its oceans' and the deep
 own.
 
 ## Finding a page
+
+The search line works before the first study in all three books. When no learned entry matches, the exact common
+name of a locked entry gives a study hint. Try Cassowary, then sketch one and search again. The locked index carries
+only ids from the server's eligible pages. It contributes no studies, details or extra rows to the totals.
 
 `ledger/client/ListSearch` is the search line and filter icons that every list in the Ledger has: the Bestiary (kind;
 more to learn or fully studied), the Library, Places, Fish, History, Brews and Keys. Every word typed must appear
@@ -335,6 +339,19 @@ lang line). A page written ahead of its creature is **held**: `tools/bestiary/he
   hold or a release, rerun both generators, then the census, budgets, spans and master list.
 
 Nothing is held today: the 25 pages #3457 added are for entities that were already registered.
+
+## Coverage checks
+
+Run `python3 tools/bestiary/gen_systema.py --check`, `python3 tools/bestiary/gen_accounts.py --check` and
+`python3 tools/bestiary/gen_cabinet.py --check`. The checks compare named forms and kept creatures against pages,
+catch item collisions across the two specimen books, and require entries for ledger seeds, ores, marked plants,
+cut gems and their kept roughs. A rough can have its own mineral page. A listed block with no item of its own
+can be sketched directly if its page has a registered specimen.
+
+For a pack change also run the jar and boot-log check above, `plant_names.py` and `cabinet_gaps.py` on the
+instance's mods. Review the latter's candidates for new wild plants and rocks. The scan also finds food,
+manufactured parts and variants of listed plants. Run `python3 -m unittest discover -s tools/bestiary`
+for the regression cases.
 
 ## Checklist for a new mob
 

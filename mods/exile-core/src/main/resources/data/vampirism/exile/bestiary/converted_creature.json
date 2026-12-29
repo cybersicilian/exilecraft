@@ -1,0 +1,11 @@
+{
+  "entity": "vampirism:converted_creature",
+  "kind": "monster",
+  "act": 5,
+  "level": 500,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "lore": "exile_bestiary.account.vampirism.converted_creature",
+  "behaviour": "exile_core.bestiary.vampirism.converted_creature.behaviour"
+}

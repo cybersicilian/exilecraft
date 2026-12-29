@@ -21,7 +21,7 @@ dtterralith:kapok_seed,Kapok,tree,Ceiba pentandra,"Jungle canopy (Terralith)"
 dynamictrees:cocoa_seed minecraft:cocoa_beans,Cocoa,crop,Theobroma cacao,"On jungle trunks"
 minecraft:acacia_sapling dynamictrees:acacia_seed minecraft:acacia_log alexsmobs:acacia_blossom,Acacia,tree,Vachellia tortilis,"Savannas"
 dtterralith:lush_acacia_seed,Lush acacia,tree,Vachellia tortilis humida,"Lush savannas (Terralith)"
-minecraft:cherry_sapling dynamictrees:cherry_seed minecraft:cherry_log minecraft:pink_petals trailandtales_delight:cherry_petal minecraft:cherry_leaves,Cherry,tree,Prunus serrulata,"Cherry groves"
+minecraft:cherry_sapling dynamictrees:cherry_seed minecraft:cherry_log minecraft:pink_petals trailandtales_delight:cherry_petal minecraft:cherry_leaves quark:water_pink_petals,Cherry,tree,Prunus serrulata,"Cherry groves"
 dtterralith:sakura_seed,Sakura,tree,Prunus serrulata sakura,"Sakura groves (Terralith)"
 garnished:almond_sapling garnished:ungarnished_almond garnished:almond exile_core:almond_sapling exile_core:almond_seed garnished:cracked_almond,Almond,tree,Prunus dulcis,"Warm forests (Garnished)"
 minecraft:mangrove_propagule dynamictrees:mangrove_seed minecraft:mangrove_log minecraft:mangrove_roots dynamictrees:root_branch minecraft:muddy_mangrove_roots,Mangrove,tree,Rhizophora mangle,"Mangrove swamps"
@@ -48,7 +48,7 @@ garnished:hazelnut_sapling garnished:ungarnished_hazelnut garnished:hazelnut exi
 garnished:walnut_sapling garnished:ungarnished_walnut garnished:walnut exile_core:walnut_sapling exile_core:walnut_seed,Walnut,tree,Juglans regia,"Temperate forests (Garnished)"
 garnished:pecan_sapling garnished:ungarnished_pecan garnished:pecan exile_core:pecan_sapling exile_core:pecan_seed,Pecan,tree,Carya illinoinensis,"River bottoms (Garnished)"
 garnished:macadamia_sapling garnished:ungarnished_macadamia garnished:macadamia exile_core:macadamia_sapling exile_core:macadamia_seed,Macadamia,tree,Macadamia integrifolia,"Warm rainforests (Garnished)"
-garnished:peanut_sapling garnished:ungarnished_peanut garnished:peanut expandeddelight:peanut expandeddelight:wild_peanuts exile_core:peanut_sapling exile_core:peanut_seed,Peanut,crop,Arachis hypogaea,"Warm plains (Garnished); savannas (Expanded Delight)"
+garnished:peanut_sapling garnished:ungarnished_peanut garnished:peanut expandeddelight:peanut expandeddelight:wild_peanuts exile_core:peanut_sapling exile_core:peanut_seed expandeddelight:peanut_crop,Peanut,crop,Arachis hypogaea,"Warm plains (Garnished); savannas (Expanded Delight)"
 twilightforest:twilight_oak_sapling exile_core:twilight_oak_sapling exile_core:twilight_oak_seed exile_core:giant_twilight_oak_sapling exile_core:giant_twilight_oak_seed exile_core:large_twilight_oak_sapling exile_core:large_twilight_oak_seed exile_core:twilight_swamp_oak_sapling exile_core:twilight_swamp_oak_seed,Twilight oak,tree,Crepusculus quercinus,"Twilight Forest"
 twilightforest:canopy_sapling exile_core:canopy_sapling exile_core:canopy_seed exile_core:giant_canopy_sapling exile_core:giant_canopy_seed exile_core:dead_canopy_seed exile_core:dead_canopy_sapling,Canopy tree,tree,Crepusculus altissimus,"Twilight Forest"
 twilightforest:darkwood_sapling exile_core:darkwood_sapling exile_core:darkwood_seed twilightforest:dark_log,Darkwood,tree,Umbrarbor obscura,"Twilight dark forest"
@@ -77,14 +77,14 @@ minecraft:lily_of_the_valley,Lily of the valley,flower,Convallaria majalis,"Fore
 friendsandfoes:buttercup,Buttercup,flower,Ranunculus acris,"Meadows, around mooblooms"
 minecraft:sunflower spawn:sunflower spawn:sunflower_plant spawn:sunflower_seeds bloomingnature:wild_sunflower seeddelight:sunflower_seed,Sunflower,flower,Helianthus annuus,"Sunflower plains"
 minecraft:lilac,Lilac,shrub,Syringa vulgaris,"Forests, flower forests"
-minecraft:rose_bush,Rose bush,shrub,Rosa canina,"Forests, flower forests"
+minecraft:rose_bush seeddelight:rosehip,Rose bush,shrub,Rosa canina,"Forests, flower forests"
 minecraft:wither_rose,Wither rose,flower,Rosa marcescens,"Where the Wither kills"
 twilightforest:thorn_rose,Thorn rose,flower,Rosa horrida,"Twilight thornlands"
 minecraft:peony,Peony,flower,Paeonia lactiflora,"Forests, flower forests"
 minecraft:torchflower minecraft:torchflower_seeds,Torchflower,flower,Pyrolampas antiqua,"Dug up by sniffers"
 minecraft:pitcher_plant minecraft:pitcher_pod,Pitcher plant,flower,Sarracenia antiqua,"Dug up by sniffers"
 minecraft:spore_blossom,Spore blossom,flower,Sporiflora pendula,"Lush cave ceilings"
-minecraft:glow_berries,Glow berry vine,wild,Lucibacca pendula,"Lush caves"
+minecraft:glow_berries minecraft:cave_vines minecraft:cave_vines_plant,Glow berry vine,wild,Lucibacca pendula,"Lush caves"
 minecraft:big_dripleaf minecraft:small_dripleaf,Dripleaf,wild,Stillafolium cavernicola,"Lush caves"
 minecraft:moss_block minecraft:moss_carpet,Plait moss,wild,Hypnum cupressiforme,"Lush caves, swamps"
 twilightforest:moss_patch,Twilight moss,wild,Hypnum cupressiforme crepusculare,"Twilight Forest floor"
@@ -96,7 +96,7 @@ minecraft:fern minecraft:large_fern,Male fern,wild,Dryopteris filix-mas,"Taiga, 
 twilightforest:fiddlehead,Fiddlehead,wild,Matteuccia struthiopteris,"Twilight Forest"
 twilightforest:mayapple,Mayapple,wild,Podophyllum peltatum,"Twilight Forest"
 twilightforest:clover_patch twilightforest:four_leaf_clover,Clover,wild,Trifolium repens,"Twilight Forest"
-minecraft:vine,Woodbine,wild,Parthenocissus quinquefolia,"Jungles, swamps"
+minecraft:vine quark:cut_vine,Woodbine,wild,Parthenocissus quinquefolia,"Jungles, swamps"
 minecraft:lily_pad bloomingnature:flowering_lily_pad,Lily pad,water,Nymphaea alba,Swamps
 twilightforest:huge_lily_pad twilightforest:huge_water_lily,Giant water lily,water,Victoria amazonica,"Twilight swamps"
 ars_nouveau:lava_lily,Lava lily,water,Nymphaea ignea,"Lava lakes (Ars Nouveau)"
@@ -126,17 +126,17 @@ createcafe:cassava_root createcafe:cassava_seeds,Cassava,crop,Manihot esculenta,
 createcafe:coffee_beans createcafe:coffee_fruit createcafe:coffee_seeds,Coffee,crop,Coffea arabica,"Grown from seed (Create Cafe)"
 create_stats:strawberry farm_and_charm:strawberry farm_and_charm:strawberry_seeds farm_and_charm:wild_strawberries,Strawberry,crop,Fragaria ananassa,"Grown from seed (Create Stats)"
 create_stats:blueberry twilightforest:blueberry fruitsdelight:blueberry fruitsdelight:blueberry_bush twilightforest:blueberry_bush,Blueberry,shrub,Vaccinium corymbosum,"Bushes in cool forests"
-minecraft:sweet_berries,Sweet berry bush,shrub,Vaccinium vitis-idaea,"Taiga"
+minecraft:sweet_berries minecraft:sweet_berry_bush,Sweet berry bush,shrub,Vaccinium vitis-idaea,"Taiga"
 twilightforest:raspberry pamhc2crops:raspberryitem pamhc2crops:raspberryseeditem pamhc2crops:pamraspberrycrop twilightforest:raspberry_bush,Raspberry,shrub,Rubus idaeus,"Twilight Forest"
 twilightforest:blackberry pamhc2crops:blackberryitem pamhc2crops:blackberryseeditem pamhc2crops:pamblackberrycrop twilightforest:blackberry_bush,Blackberry,shrub,Rubus fruticosus,"Twilight Forest"
-twilightforest:maloberry,Maloberry,shrub,Rubus malus,"Twilight Forest"
+twilightforest:maloberry twilightforest:maloberry_bush,Maloberry,shrub,Rubus malus,"Twilight Forest"
 twilightforest:duskberry,Duskberry,shrub,Vaccinium crepusculi,"Twilight Forest"
 twilightforest:skyberry,Skyberry,shrub,Vaccinium caeleste,"Twilight highlands"
 twilightforest:blightberry,Blightberry,shrub,Rubus pestifer,"Twilight swamps"
 twilightforest:stingberry,Stingberry,shrub,Rubus urens,"Twilight thornlands"
 twilightforest:torchberries twilightforest:torchberry_plant,Torchberry,shrub,Lucibacca radicola,"Twilight caves, on roots"
 twilightforest:liveroot twilightforest:liveroot_block,Liveroot,wild,Vivaradix vivax,Twilight caves
-alexsmobs:banana fishofthieves:banana_leaves fishofthieves:banana_shoots fishofthieves:banana_blossom fishofthieves:banana_stem,Banana,tree,Musa acuminata,"Cut from banana plants; shaken from jungle leaves"
+alexsmobs:banana fishofthieves:banana_leaves fishofthieves:banana_shoots fishofthieves:banana_blossom fishofthieves:banana_stem fishofthieves:barely_ripe_banana_cluster fishofthieves:ripe_banana_cluster fishofthieves:underripe_banana_cluster,Banana,tree,Musa acuminata,"Cut from banana plants; shaken from jungle leaves"
 ars_nouveau:bombegranate_pod,Bombegranate,shrub,Punica explosiva,"Archwood forests (Ars Nouveau)"
 ars_nouveau:mendosteen_pod,Mendosteen,shrub,Garcinia restaurans,"Archwood forests (Ars Nouveau)"
 ars_nouveau:frostaya_pod,Frostaya,shrub,Selenicereus gelidus,"Archwood forests (Ars Nouveau)"
@@ -147,7 +147,7 @@ botania:white_mystical_flower botania:orange_mystical_flower botania:magenta_mys
 mowziesmobs:foliaath_seed,Foliaath,flower,Foliophagus vorax,"Jungles (a carnivorous plant)"
 minecraft:brown_mushroom dynamictreesplus:brown_mushroom_seed farmersdelight:brown_mushroom_colony exile_core:canopy_brown_mushroom_seed exile_core:canopy_brown_mushroom_sapling,Brown mushroom,fungus,Agaricus campestris,"Dark places, mushroom fields"
 minecraft:red_mushroom dynamictreesplus:red_mushroom_seed farmersdelight:red_mushroom_colony exile_core:canopy_red_mushroom_seed exile_core:canopy_red_mushroom_sapling,Red mushroom,fungus,Amanita muscaria,"Dark places, mushroom fields"
-quark:glow_shroom dtquark:glow_shroom_seed quark:glow_shroom_ring,Glowshroom,fungus,Mycena chlorophos,"Deep caves (Quark)"
+quark:glow_shroom dtquark:glow_shroom_seed quark:glow_shroom_ring quark:glow_shroom_block,Glowshroom,fungus,Mycena chlorophos,"Deep caves (Quark)"
 twilightforest:mushgloom exile_core:mushgloom_seed exile_core:mushgloom_sapling twilightforest:huge_mushgloom,Mushgloom,fungus,Mycena crepuscularis,"Twilight Forest"
 minecraft:crimson_fungus minecraft:crimson_roots minecraft:crimson_stem dynamictrees:crimson_seed dynamictrees:mega_crimson_seed,Crimson fungus,fungus,Crimsomyces infernalis,"Crimson forests"
 minecraft:warped_fungus minecraft:warped_roots minecraft:nether_sprouts minecraft:warped_stem dynamictrees:warped_seed dynamictrees:mega_warped_seed,Warped fungus,fungus,Distortomyces infernalis,"Warped forests"
@@ -157,7 +157,7 @@ minecraft:nether_wart,Nether wart,fungus,Verrucomyces infernalis,"Nether fortres
 minecraft:twisting_vines,Twisting vine,wild,Torquivitis ascendens,"Warped forests"
 minecraft:weeping_vines,Weeping vine,wild,Lacrimivitis pendula,"Crimson forests"
 minecraft:chorus_flower minecraft:chorus_fruit minecraft:chorus_plant,Chorus,wild,Chorus ascendens,"End islands"
-garnished:small_chorus_plant,Small chorus,wild,Chorus pumilus,"End islands (Garnished)"
+garnished:small_chorus_plant garnished:chorus_tuft,Small chorus,wild,Chorus pumilus,"End islands (Garnished)"
 garnished:barren_roots,Barren root,wild,Radix sterilis,"End wastes (Garnished)"
 garnished:galactic_cane,Galactic cane,wild,Saccharum sidereum,"End islands (Garnished)"
 autumnity:maple_sapling autumnity:maple_leaves autumnity:maple_leaf_pile autumnity:maple_log autumnity:sappy_maple_log autumnity:sap_bottle,Sugar maple,tree,Acer saccharum,"Maple forests (Autumnity)"
@@ -167,11 +167,11 @@ autumnity:yellow_maple_sapling autumnity:yellow_maple_leaves autumnity:yellow_ma
 autumnity:autumn_crocus,Autumn crocus,flower,Colchicum autumnale,"Maple forests and pumpkin fields (Autumnity)"
 autumnity:foul_berry_bush autumnity:tall_foul_berry_bush autumnity:foul_berries,Foul berry,shrub,Viburnum foetidum,"Maple forests (Autumnity)"
 autumnity:large_pumpkin_slice,Giant pumpkin,crop,Cucurbita maxima,"Pumpkin fields (Autumnity)"
-expandeddelight:asparagus_seeds expandeddelight:wild_asparagus expandeddelight:asparagus,Asparagus,crop,Asparagus officinalis,"Plains (Expanded Delight)"
-expandeddelight:sweet_potato expandeddelight:wild_sweet_potato,Sweet potato,crop,Ipomoea batatas,"Jungles (Expanded Delight)"
-expandeddelight:chili_pepper_seeds expandeddelight:wild_chili_pepper expandeddelight:chili_pepper kaleidoscope_cookery:chili_seed,Chili pepper,crop,Capsicum annuum,"Deserts (Expanded Delight)"
+expandeddelight:asparagus_seeds expandeddelight:wild_asparagus expandeddelight:asparagus expandeddelight:asparagus_crop,Asparagus,crop,Asparagus officinalis,"Plains (Expanded Delight)"
+expandeddelight:sweet_potato expandeddelight:wild_sweet_potato expandeddelight:sweet_potato_crop,Sweet potato,crop,Ipomoea batatas,"Jungles (Expanded Delight)"
+expandeddelight:chili_pepper_seeds expandeddelight:wild_chili_pepper expandeddelight:chili_pepper kaleidoscope_cookery:chili_seed expandeddelight:chili_pepper_crop,Chili pepper,crop,Capsicum annuum,"Deserts (Expanded Delight)"
 expandeddelight:cranberries expandeddelight:cranberry_plant,Cranberry,shrub,Vaccinium macrocarpon,"Swamps (Expanded Delight)"
-expandeddelight:cinnamon_sapling expandeddelight:cinnamon_log expandeddelight:cinnamon exile_core:cinnamon_sapling exile_core:cinnamon_seed,Cinnamon tree,tree,Cinnamomum verum,"Jungles (Expanded Delight)"
+expandeddelight:cinnamon_sapling expandeddelight:cinnamon_log expandeddelight:cinnamon exile_core:cinnamon_sapling exile_core:cinnamon_seed expandeddelight:cinnamon_leaves,Cinnamon tree,tree,Cinnamomum verum,"Jungles (Expanded Delight)"
 kaleidoscope_cookery:tea_seed kaleidoscope_cookery:fresh_tea_leaves herbalbrews:tea_plant herbalbrews:tea_blossom kaleidoscope_cookery:tea_tree,Tea plant,shrub,Camellia sinensis,"Planted from seed (Kaleidoscope Cookery)"
 fruitsdelight:pear_sapling fruitsdelight:pear_leaves fruitsdelight:pear exile_core:pear_sapling exile_core:pear_seed exile_core:wild_pear_seed exile_core:wild_pear_sapling exile_wilderness:pear_log,Pear tree,tree,Pyrus communis,"Birch forests (Fruits Delight; grafted)"
 fruitsdelight:hawberry_sapling fruitsdelight:hawberry_leaves fruitsdelight:hawberry exile_core:hawberry_sapling exile_core:hawberry_seed exile_core:wild_hawthorn_seed exile_core:wild_hawthorn_sapling exile_wilderness:hawthorn_log,Hawthorn,tree,Crataegus pinnatifida,"Taigas (Fruits Delight; grafted)"
@@ -188,11 +188,11 @@ fruitsdelight:durian_sapling fruitsdelight:durian_leaves fruitsdelight:durian ex
 exile_core:lemon_seed fruitsdelight:lemon exile_core:lemon_sapling culturaldelights:lemon_sapling culturaldelights:lemon_log culturaldelights:lemon_leaves,Lemon,tree,Citrus limon,"Savanna lemon trees"
 fruitsdelight:hamimelon fruitsdelight:hamimelon_seeds,Hami melon,crop,Cucumis melo,"Deserts (Fruits Delight)"
 fruitsdelight:wild_pineapple fruitsdelight:pineapple fruitsdelight:pineapple_sapling fishofthieves:pineapple fishofthieves:pineapple_seeds fishofthieves:crownless_pineapple,Pineapple,crop,Ananas comosus,"Beaches (Fruits Delight)"
-ubesdelight:ube ubesdelight:wild_ube,Ube (purple yam),crop,Dioscorea alata,"Wild in jungles (Ube's Delight); planted on farmland"
+ubesdelight:ube ubesdelight:wild_ube ubesdelight:ube_crop,Ube (purple yam),crop,Dioscorea alata,"Wild in jungles (Ube's Delight); planted on farmland"
 ubesdelight:poisonous_ube,Poisonous ube,crop,Dioscorea hispida,"A bad dig among ube: the wild yam that has to be soaked out before it is food"
-ubesdelight:garlic ubesdelight:wild_garlic,Garlic,crop,Allium sativum,"Wild in jungles (Ube's Delight); planted on farmland"
-ubesdelight:ginger ubesdelight:wild_ginger,Ginger,crop,Zingiber officinale,"Wild in jungles (Ube's Delight); planted on farmland"
-ubesdelight:lemongrass ubesdelight:lemongrass_seeds ubesdelight:wild_lemongrass,Lemongrass,crop,Cymbopogon citratus,"Wild in jungles (Ube's Delight); planted on farmland"
+ubesdelight:garlic ubesdelight:wild_garlic ubesdelight:garlic_crop,Garlic,crop,Allium sativum,"Wild in jungles (Ube's Delight); planted on farmland"
+ubesdelight:ginger ubesdelight:wild_ginger ubesdelight:ginger_crop,Ginger,crop,Zingiber officinale,"Wild in jungles (Ube's Delight); planted on farmland"
+ubesdelight:lemongrass ubesdelight:lemongrass_seeds ubesdelight:wild_lemongrass ubesdelight:lemongrass_crop ubesdelight:lemongrass_leaf_crop ubesdelight:lemongrass_stalk_crop,Lemongrass,crop,Cymbopogon citratus,"Wild in jungles (Ube's Delight); planted on farmland"
 minersdelight:cave_carrot minersdelight:wild_cave_carrots minersdelight:cave_carrots,Cave carrot,crop,Daucus spelaeus,"Caves 12 to 48 blocks up, under hot, dry, plains and forest biomes (Miner's Delight)"
 exile_core:sunwort exile_core:sunwort_bloom,Sunwort,flower,Hypericum meridianum,"Plains and flower meadows"
 exile_core:nightlace exile_core:nightlace_bloom,Nightlace,flower,Nyctanthes reticulata,"Swamps and jungles"
@@ -221,12 +221,12 @@ exile_wilderness:rubber_log exile_core:rubber_sapling,Rubber tree,tree,Hevea bra
 hexalia:cottonwood_sapling hexalia:cottonwood_log hexalia:cottonwood_catkin,Cottonwood,tree,Populus deltoides,"Swamps (Hexalia)"
 hexalia:willow_sapling hexalia:willow_log,Willow,tree,Salix babylonica,"Swamps (Hexalia)"
 deeperdarker:echo_sapling deeperdarker:echo_log exile_core:echo_sapling exile_core:echo_seed,Echo tree,tree,Echoxylon profundum,"The echoing forest, below the ancient cities"
-undergarden:grongle_sapling undergarden:grongle_log exile_core:grongle_sapling exile_core:grongle_seed exile_core:grongle_bush_sapling exile_core:grongle_bush_seed,Grongle,tree,Grongylus tortus,"Gronglegrowth (the Undergarden)"
+undergarden:grongle_sapling undergarden:grongle_log exile_core:grongle_sapling exile_core:grongle_seed exile_core:grongle_bush_sapling exile_core:grongle_bush_seed undergarden:hanging_grongle_leaves,Grongle,tree,Grongylus tortus,"Gronglegrowth (the Undergarden)"
 undergarden:smogstem_sapling undergarden:smogstem_log exile_core:smogstem_sapling exile_core:smogstem_seed exile_core:smogstem_bush_sapling exile_core:smogstem_bush_seed,Smogstem,tree,Fumixylon nebulosum,"Smogstem forests (the Undergarden)"
 undergarden:wigglewood_sapling undergarden:wigglewood_log exile_core:wigglewood_sapling exile_core:wigglewood_seed,Wigglewood,tree,Vermixylon saltans,"Wigglewood forests (the Undergarden)"
 aether:skyroot_sapling aether:skyroot_log exile_core:skyroot_sapling exile_core:skyroot_seed ascended_quark:hollow_skyroot_log,Skyroot,tree,Caeloradix aetherea,"Skyroot woods (the Aether)"
 aether:golden_oak_sapling aether:golden_oak_log exile_core:golden_oak_sapling exile_core:golden_oak_seed,Golden oak,tree,Caeloradix aurea,"Skyroot woods (the Aether)"
-alexscaves:pewen_sapling alexscaves:pewen_log alexscaves:pine_nuts,Pewen,tree,Araucaria araucana,Primordial caves (Alex's Caves)
+alexscaves:pewen_sapling alexscaves:pewen_log alexscaves:pine_nuts seeddelight:pinecone,Pewen,tree,Araucaria araucana,Primordial caves (Alex's Caves)
 alexscaves:ancient_sapling,Primordial tree,tree,Cladoxylon antiquum,"Primordial caves (Alex's Caves)"
 alexscaves:thornwood_sapling alexscaves:thornwood_log alexscaves:thornwood_branch,Thornwood,tree,Spinoxylon horridum,Forlorn hollows (Alex's Caves)
 goety:haunted_sapling goety:haunted_log,Haunted tree,tree,Larvoxylon umbrosum,"Grown from a sapling (Goety)"
@@ -357,8 +357,8 @@ hexalia:mandrake hexalia:mandrake_seeds hexalia:wild_mandrake,Mandrake,crop,Mand
 hexalia:galeberries hexalia:galeberries_vine,Galeberry,crop,Passiflora ventosa,"Vines in windy country (Hexalia)"
 farmers_spell:amethyst_beetroot farmers_spell:amethyst_beetroot_seeds,Amethyst beetroot,crop,Beta amethystina,"Grown from seed (Farmer's Spell)"
 fishofthieves:guardian_fruit,Guardian fruit,crop,Selenicereus custos,"Underwater ruins (Fish of Thieves)"
-deeperdarker:bloom_berries deeperdarker:glowing_vines,Bloom berry,crop,Lucibacca profunda,"Blooming caverns (Deeper and Darker)"
-mysticalagriculture:air_seeds mysticalagriculture:aluminum_seeds mysticalagriculture:amethyst_bronze_seeds mysticalagriculture:amethyst_seeds mysticalagriculture:basalt_seeds mysticalagriculture:brass_seeds mysticalagriculture:bronze_seeds mysticalagriculture:certus_quartz_seeds mysticalagriculture:coal_seeds mysticalagriculture:cobalt_seeds mysticalagriculture:copper_seeds mysticalagriculture:coral_seeds mysticalagriculture:deepslate_seeds mysticalagriculture:diamond_seeds mysticalagriculture:dirt_seeds mysticalagriculture:dragon_egg_seeds mysticalagriculture:dye_seeds mysticalagriculture:earth_seeds mysticalagriculture:electrum_seeds mysticalagriculture:elementium_seeds mysticalagriculture:end_seeds mysticalagriculture:fiery_ingot_seeds mysticalagriculture:fire_seeds mysticalagriculture:fluix_seeds mysticalagriculture:gaia_spirit_seeds mysticalagriculture:glowstone_seeds mysticalagriculture:gold_seeds mysticalagriculture:graphite_seeds mysticalagriculture:hepatizon_seeds mysticalagriculture:honey_seeds mysticalagriculture:ice_seeds mysticalagriculture:inferium_seeds mysticalagriculture:iron_seeds mysticalagriculture:ironwood_seeds mysticalagriculture:knightmetal_seeds mysticalagriculture:lapis_lazuli_seeds mysticalagriculture:lead_seeds mysticalagriculture:limestone_seeds mysticalagriculture:manasteel_seeds mysticalagriculture:manyullyn_seeds mysticalagriculture:mystical_seeds mysticalagriculture:nature_seeds mysticalagriculture:nether_quartz_seeds mysticalagriculture:nether_seeds mysticalagriculture:nether_star_seeds mysticalagriculture:netherite_seeds mysticalagriculture:nickel_seeds mysticalagriculture:obsidian_seeds mysticalagriculture:platinum_seeds mysticalagriculture:prismarine_seeds mysticalagriculture:queens_slime_seeds mysticalagriculture:redstone_seeds mysticalagriculture:rose_gold_seeds mysticalagriculture:rubber_seeds mysticalagriculture:saltpeter_seeds mysticalagriculture:sculk_seeds mysticalagriculture:silicon_seeds mysticalagriculture:silver_seeds mysticalagriculture:sky_stone_seeds mysticalagriculture:slimesteel_seeds mysticalagriculture:steel_seeds mysticalagriculture:steeleaf_seeds mysticalagriculture:stone_seeds mysticalagriculture:sulfur_seeds mysticalagriculture:terrasteel_seeds mysticalagriculture:tin_seeds mysticalagriculture:uranium_seeds mysticalagriculture:water_seeds mysticalagriculture:wood_seeds mysticalagriculture:zinc_seeds,Essence crop,crop,Pluricultura essentialis,"Grown from crafted seeds (Mystical Agriculture)"
+deeperdarker:bloom_berries deeperdarker:glowing_vines deeperdarker:glowing_vines_plant,Bloom berry,crop,Lucibacca profunda,"Blooming caverns (Deeper and Darker)"
+mysticalagriculture:air_seeds mysticalagriculture:aluminum_seeds mysticalagriculture:amethyst_bronze_seeds mysticalagriculture:amethyst_seeds mysticalagriculture:basalt_seeds mysticalagriculture:brass_seeds mysticalagriculture:bronze_seeds mysticalagriculture:certus_quartz_seeds mysticalagriculture:coal_seeds mysticalagriculture:cobalt_seeds mysticalagriculture:copper_seeds mysticalagriculture:coral_seeds mysticalagriculture:deepslate_seeds mysticalagriculture:diamond_seeds mysticalagriculture:dirt_seeds mysticalagriculture:dragon_egg_seeds mysticalagriculture:dye_seeds mysticalagriculture:earth_seeds mysticalagriculture:electrum_seeds mysticalagriculture:elementium_seeds mysticalagriculture:end_seeds mysticalagriculture:fiery_ingot_seeds mysticalagriculture:fire_seeds mysticalagriculture:fluix_seeds mysticalagriculture:gaia_spirit_seeds mysticalagriculture:glowstone_seeds mysticalagriculture:gold_seeds mysticalagriculture:graphite_seeds mysticalagriculture:hepatizon_seeds mysticalagriculture:honey_seeds mysticalagriculture:ice_seeds mysticalagriculture:inferium_seeds mysticalagriculture:iron_seeds mysticalagriculture:ironwood_seeds mysticalagriculture:knightmetal_seeds mysticalagriculture:lapis_lazuli_seeds mysticalagriculture:lead_seeds mysticalagriculture:limestone_seeds mysticalagriculture:manasteel_seeds mysticalagriculture:manyullyn_seeds mysticalagriculture:mystical_seeds mysticalagriculture:nature_seeds mysticalagriculture:nether_quartz_seeds mysticalagriculture:nether_seeds mysticalagriculture:nether_star_seeds mysticalagriculture:netherite_seeds mysticalagriculture:nickel_seeds mysticalagriculture:obsidian_seeds mysticalagriculture:platinum_seeds mysticalagriculture:prismarine_seeds mysticalagriculture:queens_slime_seeds mysticalagriculture:redstone_seeds mysticalagriculture:rose_gold_seeds mysticalagriculture:rubber_seeds mysticalagriculture:saltpeter_seeds mysticalagriculture:sculk_seeds mysticalagriculture:silicon_seeds mysticalagriculture:silver_seeds mysticalagriculture:sky_stone_seeds mysticalagriculture:slimesteel_seeds mysticalagriculture:steel_seeds mysticalagriculture:steeleaf_seeds mysticalagriculture:stone_seeds mysticalagriculture:sulfur_seeds mysticalagriculture:terrasteel_seeds mysticalagriculture:tin_seeds mysticalagriculture:uranium_seeds mysticalagriculture:water_seeds mysticalagriculture:wood_seeds mysticalagriculture:zinc_seeds mysticalagriculture:adamant_seeds mysticalagriculture:ambrosium_seeds mysticalagriculture:andesite_alloy_seeds mysticalagriculture:arsenic_seeds mysticalagriculture:azure_neodymium_seeds mysticalagriculture:bellbronze_seeds mysticalagriculture:cast_iron_seeds mysticalagriculture:chromatic_compound_seeds mysticalagriculture:cinderite_seeds mysticalagriculture:cinderslime_seeds mysticalagriculture:cloggrum_seeds mysticalagriculture:cursed_metal_seeds mysticalagriculture:duratium_seeds mysticalagriculture:echo_shard_seeds mysticalagriculture:enderite_seeds mysticalagriculture:energite_seeds mysticalagriculture:forgotten_metal_seeds mysticalagriculture:froststeel_seeds mysticalagriculture:golden_amber_seeds mysticalagriculture:gravitite_seeds mysticalagriculture:icestone_seeds mysticalagriculture:jade_seeds mysticalagriculture:lithium_seeds mysticalagriculture:mercury_seeds mysticalagriculture:mystical_flower_seeds mysticalagriculture:nethersteel_seeds mysticalagriculture:prometheum_seeds mysticalagriculture:refined_radiance_seeds mysticalagriculture:regalium_seeds mysticalagriculture:rogdorium_seeds mysticalagriculture:salt_seeds mysticalagriculture:scarlet_neodymium_seeds mysticalagriculture:scorchsteel_seeds mysticalagriculture:shadow_steel_seeds mysticalagriculture:starsteel_seeds mysticalagriculture:titanium_seeds mysticalagriculture:tungsten_seeds mysticalagriculture:utherium_seeds mysticalagriculture:verdigris_alloy_seeds mysticalagriculture:zanite_seeds,Essence crop,crop,Pluricultura essentialis,"Grown from crafted seeds (Mystical Agriculture)"
 bloomingnature:pampas_grass,Pampas grass,wild,Cortaderia selloana,"Desert oases and dry plains (Blooming Nature)"
 bloomingnature:red_oat_grass bloomingnature:tall_red_oat_grass,Red oat grass,wild,Themeda triandra,"Savannas (Blooming Nature)"
 bloomingnature:bluff_grass bloomingnature:tall_bluff_grass,Bluff grass,wild,Andropogon glomeratus,"Cypress fields, riverbanks (Blooming Nature)"
@@ -450,7 +450,7 @@ twilightdelight:ironwood_sapling twilightdelight:ironwood_log twilightdelight:ir
 twilightforest:beanstalk_leaves,Giant beanstalk,tree,Phaseolus giganteus,"Grown from a magic bean (Twilight Forest)"
 twilightforest:thorn_leaves twilightforest:brown_thorns twilightforest:green_thorns,Thorns,shrub,Spinoxylon vepres,"Thornlands (Twilight Forest)"
 wok_and_bowl:rattan_branch,Rattan,shrub,Calamus rotang,"Jungles (Wok and Bowl)"
-dtterralith:mahogany_seed dtterralith:mahogany_leaves,Mahogany,tree,Swietenia macrophylla,"Jungles (Terralith)"
+dtterralith:mahogany_seed dtterralith:mahogany_leaves dtterralith:azalea_mahogany_leaves dtterralith:flowering_azalea_mahogany_leaves,Mahogany,tree,Swietenia macrophylla,"Jungles (Terralith)"
 pamhc2crops:amaranthitem pamhc2crops:amaranthseeditem pamhc2crops:pamamaranthcrop,Amaranth,crop,Amaranthus cruentus,Wild gardens; farmed (HarvestCraft 2)
 pamhc2crops:arrowrootitem pamhc2crops:arrowrootseeditem pamhc2crops:pamarrowrootcrop,Arrowroot,crop,Maranta arundinacea,Wild gardens; farmed (HarvestCraft 2)
 pamhc2crops:artichokeitem pamhc2crops:artichokeseeditem pamhc2crops:pamartichokecrop,Artichoke,crop,Cynara scolymus,Wild gardens; farmed (HarvestCraft 2)
@@ -545,7 +545,7 @@ exile_core:chime_lily exile_frontier:chime_lily_plant,Chime lily,flower,Convalla
 exile_frontier:cogvine exile_core:cogvine_sprig,Cogvine,wild,Rotavitis aerea,The walls of the mossback shrine
 exile_frontier:hanging_root,Hanging root,wild,Chorus radicans,Under the End's outer islands
 exile_scp:glowbulb_plant exile_scp:glowbulb,Glowbulb,wild,Lucibulbus quietus,"The Quiet, and ground beside its breaches"
-trailandtales_delight:lantern_fruit trailandtales_delight:lantern_fruit_seeds,Lantern fruit,crop,Physalis antiqua,Dug up as seed by sniffers; planted on farmland
+trailandtales_delight:lantern_fruit trailandtales_delight:lantern_fruit_seeds trailandtales_delight:lantern_fruits trailandtales_delight:budding_lantern_fruit trailandtales_delight:golden_lantern_fruit trailandtales_delight:lantern_fruit_crate,Lantern fruit,crop,Physalis antiqua,Dug up as seed by sniffers; planted on farmland
 the_sift:blubby_berries the_sift:blubby_berries_bush,Blubby berry,shrub,Vaccinium siftense,The Sift
 the_sift:sunburst_plant,Sunburst,flower,Helianthus siftensis,The Sift
 the_sift:ash_willow_sapling exile_core:ash_willow_sapling exile_core:ash_willow_seed the_sift:ash_willow_log the_sift:ash_willow_vines,Ash willow,tree,Salix cinerascens,The Sift
@@ -585,13 +585,13 @@ farmersdelight:sandy_shrub,Saltbush,shrub,Atriplex canescens,Deserts and beaches
 species:alphacene_moss_block species:alphacene_moss_carpet,Alphacene moss,wild,Hypnum alphacenum,Raised from fossil ground
 the_sift:coral_bush the_sift:bright_coral_bush the_sift:coral_growth the_sift:bright_coral_growth,Sift coral,water,Acropora siftensis,Coral country of the Sift
 the_sift:blue_saucer_bloom the_sift:green_saucer_bloom,Saucer bloom,flower,Rafflesia patelliformis,The Sift
-the_sift:healthy_sculk_sprouts the_sift:dry_healthy_sculk_sprouts the_sift:healthy_sculk_cartilage_sprout,Sculk sprout,wild,Sculcivitis germinans,The Sift
-the_sift:sculkflower the_sift:sculkflower_seeds,Sculkflower,flower,Sculcivitis florens,The Sift; grown from seed
+the_sift:healthy_sculk_sprouts the_sift:dry_healthy_sculk_sprouts the_sift:healthy_sculk_cartilage_sprout the_sift:healthy_sculk the_sift:dry_healthy_sculk the_sift:healthy_sculk_cartilage,Sculk sprout,wild,Sculcivitis germinans,The Sift
+the_sift:sculkflower the_sift:sculkflower_seeds exile_core:sculk_bloom,Sculkflower,flower,Sculcivitis florens,The Sift; grown from seed
 the_sift:whisperbloom,Whisperbloom,flower,Anemone susurrans,The Sift
 the_sift:grim_bush,Grim bush,shrub,Artemisia torva,The Sift
 the_sift:overgrown_chard,Overgrown chard,wild,Beta siftensis,Overgrown parts of the Sift
 the_sift:overgrown_fronds,Overgrown frond,wild,Osmunda siftensis,Overgrown parts of the Sift
-the_sift:overgrown_stalks the_sift:siftslate_stalks,Sift stalk,wild,Equisetum siftense,"The Sift, on soil and slate"
+the_sift:overgrown_stalks the_sift:siftslate_stalks the_sift:siftslate_growth,Sift stalk,wild,Equisetum siftense,"The Sift, on soil and slate"
 the_sift:siftslate_hanging_roots,Siftslate root,wild,Radix siftensis,Under slate ledges in the Sift
 garnished:pansophical_daisy garnished:pansophical_petal,Pansophical daisy,flower,Bellis omniscia,The End
 alexsmobs:mungal_spores,Mungal fungus,fungus,Ophiocordyceps mungi,On the back of the mungus
@@ -625,3 +625,5 @@ exile_wilderness:sargassum,Sargassum,water,Sargassum natans,Floating mats in the
 fishofthieves:tropical_monstera,Monstera,shrub,Monstera deliciosa,"Warm islands, in the shade of taller trees"
 deeperdarker:blooming_stem,Blooming stem,wild,Profundicaulis florens,"Blooming caverns, far below the ancient cities"
 deeperdarker:blooming_moss_block,Blooming moss,wild,Hypnum profundum,"Blooming caverns, far below the ancient cities"
+exile_wilderness:windspar_log exile_wilderness:windspar_leaves,Windspar,tree,Pinus velifera,Summit flanks and the Gale Isles
+goetydelight:ectoplasmic_melon_seeds goetydelight:ectoplasmic_melon_block goetydelight:ectoplasmic_melon_stem goetydelight:attached_ectoplasmic_melon_stem,Ectoplasmic melon,crop,Citrullus spectrale,Ectoplasmic melon fields and farmland

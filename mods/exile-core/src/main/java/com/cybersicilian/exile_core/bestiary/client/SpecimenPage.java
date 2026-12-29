@@ -64,6 +64,7 @@ public final class SpecimenPage {
 
     public final ListSearch<Page> search = new ListSearch<>(SpecimenPage::words);
     private final Book book;
+    private final LockedNames locked = new LockedNames();
     private String selected, sceneOf = "";
     private SpecimenView sorted;
     private List<Page> pages = List.of();
@@ -88,13 +89,17 @@ public final class SpecimenPage {
         LedgerInk.text(g, font, tr("tab." + book.id()), lx, top, INK);
         LedgerInk.right(g, font, pages.size() + "/" + total, lx + LIST, top, FADED);
         LedgerInk.bar(g, lx, top + 11, LIST, 4, total == 0 ? 0 : pages.size() / (float) total, GOLD);
-        if (pages.isEmpty()) {
-            LedgerInk.wrap(g, font, tr("cabinet.empty." + book.id()), lx, top + 20, LIST, FADED);
-            return;
-        }
         int y = search.draw(g, font, lx, top + 20, LIST, pages, filters(), hot);
         List<Page> kept = search.kept();
-        Page open = pages.stream().filter(p -> p.id().equals(selected)).findFirst().orElse(kept.isEmpty() ? pages.get(0) : kept.get(0));
+        if (kept.isEmpty()) {
+            boolean found = locked.matches(search.typed(), view.locked().getOrDefault(book, List.of()),
+                    id -> Component.translatable("exile_cabinet.name." + id));
+            Component hint = found ? tr("cabinet.locked", search.typed().strip())
+                    : search.active() ? tr("nature.no_match") : tr("cabinet.empty." + book.id());
+            LedgerInk.wrap(g, font, hint, lx, y + 3, LIST, found ? INK : FADED);
+            return;
+        }
+        Page open = kept.stream().filter(p -> p.id().equals(selected)).findFirst().orElse(kept.get(0));
         list(g, font, kept, search.active() ? 0 : total - pages.size(), open, lx, y, bottom, hot);
         page(g, font, open, lx + LIST + GUTTER, x1, top, bottom, hot, links);
     }
@@ -242,10 +247,15 @@ public final class SpecimenPage {
         int least = near.values().stream().anyMatch(n -> n >= ORDER) ? ORDER : ORDER - 1;
         return kin = near.entrySet().stream().filter(e -> e.getValue() >= least)
                 .sorted(Map.Entry.<Page, Integer>comparingByValue().reversed().thenComparing(e -> name(e.getKey()).getString())).limit(KIN)
-                .map(e -> new StudyInk.Kin(name(e.getKey()), () -> selected = e.getKey().id(), p.lineage().get(e.getValue() - 1))).toList();
+                .map(e -> new StudyInk.Kin(name(e.getKey()), () -> visit(e.getKey()), p.lineage().get(e.getValue() - 1))).toList();
     }
 
-    private StudyInk.Kin link(Page o) { return new StudyInk.Kin(name(o), () -> selected = o.id()); }
+    private StudyInk.Kin link(Page o) { return new StudyInk.Kin(name(o), () -> visit(o)); }
+
+    private void visit(Page other) {
+        if (!search.kept().contains(other)) search.find("");
+        selected = other.id();
+    }
 
     /** The studied pages that share most of its grounds. */
     private List<StudyInk.Kin> beside(Page p) {

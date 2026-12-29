@@ -44,7 +44,11 @@ def ranks(entity, taxa, genera):
 
 def main():
     with open(HERE / "accounts.csv", newline="") as f:
-        accounts = {row["of"]: row["account"] for row in csv.DictReader(f)}
+        accounts = {}
+        for row in csv.DictReader(f):
+            if None in row or not (row["account"] or "").strip():
+                sys.exit(f"malformed or empty account: {row['of']}")
+            accounts[row["of"]] = row["account"]
     with open(HERE / "anatomy.csv", newline="") as f:
         anatomy = {(row["of"], row["part"]): f"{row['term']}: {row['note']}" for row in csv.DictReader(f)}
     systema = json.loads((CORE / "exile_core/systema.json").read_text())

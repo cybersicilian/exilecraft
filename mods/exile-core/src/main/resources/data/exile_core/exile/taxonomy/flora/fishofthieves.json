@@ -3,6 +3,7 @@
   "banana_leaves": "Musa acuminata",
   "banana_shoots": "Musa acuminata",
   "banana_stem": "Musa acuminata",
+  "barely_ripe_banana_cluster": "Musa acuminata",
   "coconut": "Cocos nucifera",
   "coconut_fronds": "Cocos nucifera",
   "coconut_log": "Cocos nucifera",
@@ -18,8 +19,10 @@
   "pomegranate_plant": "Punica granatum",
   "pomegranate_sapling": "Punica granatum",
   "pomegranate_seeds": "Punica granatum",
+  "ripe_banana_cluster": "Musa acuminata",
   "tall_pomegranate_plant": "Punica granatum",
   "tropical_monstera": "Monstera deliciosa",
   "tropical_red_fern": "Blechnum rubrum",
+  "underripe_banana_cluster": "Musa acuminata",
   "white_plumeria": "Plumeria rubra"
 }
