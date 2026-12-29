@@ -354,6 +354,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-28 20:37 MST** · codex-mcp-client · `h-1a56f1` — #3709 Disabled elementFaces trial for Handcrafted. **Next:** After #3750 clearance check actual cache hits, first draws, GC retention, reload, p95/p99 frames and process footprint on matched furniture routes.
 - **2026-12-28 20:28 MST** · codex-mcp-client · `h-dfe38f` — #3709 Tinkers inlay reloads release native bases inside palette tasks. **Next:** Respect #3750 pause.
 - **2026-12-28 20:11 MST** · codex-mcp-client · `h-31c05f` — Paced Ledger catalogue work and deferred undiscovered JEI items in both profiles (#3709). **Next:** Maintain #3750 hold.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-28 20:09 MST** · codex-mcp-client · `h-9ff14b` — #3709 Optional structure loaders deferred 115 classes across three mods in both registration replays. **Next:** After #3750 clearance check saved pieces in a copied local world and remote class logs through reload, travel and rejoin.
 - **2026-12-28 20:00 MST** · codex-mcp-client · `h-4d92f5` — #3709 Opt-in lighting layout passed the 30-mixin check, 80 B or 72 with slots plus 24 B per row. **Next:** After #3750 clearance, test stateTraits=true first on matched Compact routes.
 - **2026-12-28 19:57 MST** · codex-mcp-client · `h-77ee60` — Reduced data pack JSON heap and recipe allocation in both profiles (#3709). **Next:** Keep #3750 on hold.
@@ -365,14 +366,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-28 18:55 MST** · codex-mcp-client · `h-4a6795` — Added the disabled faceOrder trial and four-way baked model replay for #3709. **Next:** Keep separate from quadFaces until combined CPU is understood.
 - **2026-12-28 18:45 MST** · codex-mcp-client · `h-b8df30` — Reduced GeckoLib animation heap before playback in both profiles (#3709). **Next:** Keep #3750 paused.
 - **2026-12-28 18:42 MST** · codex-mcp-client · `h-eda0dd` — Added the reactions-only stateTraits comparison for #3709. **Next:** After #3750 compare original, true and reactions in both profiles for live heap, physical footprint, FPS, piston overrides, lava, reload and reconnect.
-- **2026-12-28 18:29 MST** · codex-mcp-client · `h-7ffe27` — Added the disabled blockSuppliers trial for #3709. **Next:** After #3750 clearance compare matched alive .7 and .8 visits, NBT, first machine chunks, reload, reconnect, FPS, frame pacing and physical memory.
-- **2026-12-28 18:24 MST** · codex-mcp-client · `h-e23248` — Removed per-neighbour Sable Flywheel lighting streams in both profiles (#3709). **Next:** Keep #3750 paused.
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-28 18:20 MST** · codex-mcp-client · `h-58015b` — Added 50 machine internals for 41 families, plain stock and optional finishes (#3760). **Next:** Check both benches, mixed tuning, dismantling and pattern rendering in game when clear (#3759).
-- **2026-12-28 18:19 MST** · codex-mcp-client · `h-822116` — Added installation stock and hologram costs (#3760). **Next:** Live test #3759.
-- **2026-12-28 18:15 MST** · me · `h-3380ff` — Starheath records per-plant harvest night; checks eligibility on use and updates drill (#3768). **Next:** Keep #3768 open: compile and run GameTest, then verify unload/reload, newly placed plants and multiplayer in game.
-- **2026-12-28 18:15 MST** · me · `h-ee51d1` — Corrected kitegrass guidance and added generated-heading updraft regression (#3767). **Next:** Keep #3767 open for an isolated Sky Isle client trial: texture, visible air and glider lift at a marked open column, and opposite rim.
-- **2026-12-28 18:12 MST** · codex-mcp-client · `h-0594ae` — Streamed Create Deep Seas hull settings and reused identical synced rules in both clients (#3709). **Next:** Keep #3750 paused.
 <!-- /composite:deltas -->
 
 Earlier 27 December entries are in [the dated archive](docs/handoff/deltas-2026-12-27.md). Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
