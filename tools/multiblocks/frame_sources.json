@@ -2111,7 +2111,7 @@
   },
   "exile_core:steel_gear": {
     "recipe": "exile_core:metal_family/gear/steel",
-    "hint": "Fit 4 pressed steel sheets around a steel rod. Rebar counts as a steel rod."
+    "hint": "Fit 4 pressed steel sheets around a Steel Rod."
   },
   "exile_core:steel_grate": {
     "recipe": "exile_core:metal_family/grate/steel",
@@ -2120,6 +2120,10 @@
   "exile_core:steel_pillar": {
     "recipe": "exile_core:metal_family/pillar/steel",
     "hint": "Use a steel block at the side of a Mason Table. Select Steel Pillar for 4 supports."
+  },
+  "exile_core:steel_rod": {
+    "recipe": "exile_core:metal_family/rod/steel",
+    "hint": "Roll 1 steel ingot into 2 Steel Rods. Use one as the axle of a Steel Gear."
   },
   "exile_core:steel_tiles": {
     "recipe": "exile_core:metal_family/tiles/steel",
@@ -4084,10 +4088,6 @@
   "tfmg:raw_lead": {
     "action": "mine",
     "hint": "Mine lead ore. Hold back 2 raw pieces per batch of Lead Glass for roasting."
-  },
-  "tfmg:rebar": {
-    "recipe": "createaddition:compat/immersiveengineering/rolling/steel_ingot",
-    "hint": "Roll steel ingots to make rebar. One length forms the axle of a Steel Gear."
   },
   "twilightforest:oak_drying_rack": {
     "recipe": "twilightforest:wood/oak_drying_rack",

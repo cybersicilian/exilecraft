@@ -105,7 +105,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · #3798** · Depths `a1855f67ec`, structures `081827b533`. 17 art tests passed. Check reefs, traps and towns in .9.
 
-**2026-12-29 · [Nightly .9 production](https://github.com/cybersicilian/exilecraft/issues/3798)** · 213 routes, costs, 13 fortifications, portal access and pack supply together (#3760 #3755). Check formation, ammunition, permissions, output and progression in paired play.
+**2026-12-29 · [Nightly .9 production](https://github.com/cybersicilian/exilecraft/issues/3798)** · 213 routes, costs, 13 fortifications, portal access and pack supply together (#3760 #3755). The Q3 core guide follows the Steel Rod recipe, yielding two rods per ingot. Check formation, ammunition, permissions, output and progression in paired play.
 
 **2026-12-29 · Amenities #3807** · Seven independent craft pairs in lodges, sheepfolds and settler capitals. Java 21 source probe and pack audit passed. Live verification pending.
 
