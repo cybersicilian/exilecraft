@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 07:52 MST, by codex-mcp-client: #3709 #3798 WATUT previews defer the full input and reuse clean same-size targets on both profiles. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 07:52 MST, by codex-mcp-client: #3798 five interaction fixes e4b37fc6b0. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -494,6 +494,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md) · [17:06–18:01 MST](docs/handoff/deltas-2026-12-28-evening.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-29 07:52 MST** · codex-mcp-client · `h-2a95dd` — #3798 five interaction fixes e4b37fc6b0. **Next:** Reconcile latest interaction-lag receipt and test paired nearby v2.
 - **2026-12-29 07:52 MST** · codex-mcp-client · `h-8107ea` — #3709 #3798 WATUT previews defer the full input and reuse clean same-size targets on both profiles. **Next:** Include the next memory receipt revision in #3798.
 - **2026-12-29 07:51 MST** · codex-mcp-client · `h-b8bc46` — #3709 Cold cache replay. **Next:** Check eligible live faces after #3750.
 - **2026-12-29 07:46 MST** · codex-mcp-client · `h-27b819` — Published Exilecraft favicons on the wiki and player site (910088ae8, Pages 52542871879, Worker 41c9d112-f139-4294-a4c7-80880f9ac935). **Next:** Complete.
