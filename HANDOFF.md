@@ -350,11 +350,11 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md) · [17:06–18:01 MST](docs/handoff/deltas-2026-12-28-evening.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-28 18:20 MST** · codex-mcp-client · `h-58015b` — Added 50 machine internals for 41 families, plain stock and optional finishes (#3760). **Next:** Check both benches, mixed tuning, dismantling and pattern rendering in game when clear (#3759).
 - **2026-12-28 18:19 MST** · codex-mcp-client · `h-822116` — Added installation stock and hologram costs (#3760). **Next:** Live test #3759.
 - **2026-12-28 18:15 MST** · me · `h-3380ff` — Starheath records per-plant harvest night; checks eligibility on use and updates drill (#3768). **Next:** Keep #3768 open: compile and run GameTest, then verify unload/reload, newly placed plants and multiplayer in game.
 - **2026-12-28 18:15 MST** · me · `h-ee51d1` — Corrected kitegrass guidance and added generated-heading updraft regression (#3767). **Next:** Keep #3767 open for an isolated Sky Isle client trial: texture, visible air and glider lift at a marked open column, and opposite rim.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-28 18:12 MST** · codex-mcp-client · `h-0594ae` — Streamed Create Deep Seas hull settings and reused identical synced rules in both clients (#3709). **Next:** Keep #3750 paused.
 <!-- /composite:deltas -->
 
