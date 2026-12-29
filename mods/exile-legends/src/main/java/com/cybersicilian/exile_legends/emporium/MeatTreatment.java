@@ -2,6 +2,7 @@ package com.cybersicilian.exile_legends.emporium;
 
 import com.cybersicilian.exile.rules.body.BodyPart;
 import com.cybersicilian.exile.rules.implant.LimbState;
+import com.cybersicilian.exile.rules.implant.Appendages;
 import com.cybersicilian.exile.rules.implant.LimbState.Kind;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.character.TraitExchange;
@@ -17,7 +18,11 @@ sealed interface MeatTreatment {
     String id();
     String title();
     String terms();
-    String outcome();
+    String findings();
+    String plate();
+    default String chartText() { return findings(); }
+    default String heading() { return title(); }
+    default String outcome() { return findings() + "\n\nMeatboy — “" + quip() + "”"; }
     String quip();
     Item icon();
     long cost(long seed, boolean lens);
@@ -28,14 +33,42 @@ sealed interface MeatTreatment {
         public String id() { return flaw.id(); }
         public String title() { return sight() ? "Restore Color Sight" : "Remove " + flaw.name(); }
         public String terms() { return title() + (flaw.background() ? " from your background." : "."); }
-        public String outcome() {
-            return (sight() ? "Your color sight has returned." : "Removed " + flaw.name() + ". Its effects no longer apply.")
-                    + "\n\nMeatboy — “First steps already. I will need a taller jar.”";
+        public String findings() {
+            return sight() ? "Your color sight has returned." : "Removed " + flaw.name() + ". Its effects no longer apply.";
         }
-        public String quip() { return "Take a deep breath. Keep it. I have plenty."; }
+        public String plate() { return sight() ? "EYE" : "HEART"; }
+        public String quip() { return "First steps already. I will need a taller jar."; }
         public Item icon() { return Items.SHEARS; }
         public long cost(long seed, boolean lens) { return BoulBargains.fee(id(),seed,lens); }
         public boolean perform(ServerPlayer p, BooleanSupplier charge) { return TraitExchange.remove(p,flaw,charge); }
+    }
+
+    record Addition(Appendages.Change change) implements MeatTreatment {
+        private Appendages.Organ specimen() { return change.after()!=null ? change.after() : change.before(); }
+        public String id() { return "extra/"+change.site().name()+"/"+(change.after()==null ? "remove" : change.after().name()); }
+        public String title() { return (change.after()==null ? "Remove " : "Fit ")+specimen().label; }
+        public String heading() { return change.after()==null ? title() : specimen().label; }
+        public String plate() { return specimen().name(); }
+        public String chartText() { return change.before()==null ? change.after().effect : findings(); }
+        public String terms() { return findings()+" This changes only the added part. Meatboy keeps any part removed."; }
+        public String findings() {
+            String previous=change.before()==null ? "" : "Removed "+change.before().label+". Its effect has ended. ";
+            return previous + (change.after()==null ? "Your original anatomy is intact."
+                    : "Fitted "+change.after().label+". "+change.after().effect);
+        }
+        public String quip() { return change.after()==null ? "Would you like to wave goodbye? It already has." : specimen().quip; }
+        public Item icon() {
+            if (change.after()==null) return Items.SHEARS;
+            return switch (change.site()) {
+                case BROW -> Items.ENDER_EYE;
+                case BACK -> Items.FEATHER;
+                case SPINE -> Items.RABBIT_FOOT;
+            };
+        }
+        public long cost(long seed, boolean lens) {
+            return BoulBargains.beads(change.after()==null ? 4200 : specimen().price,seed,id().hashCode(),lens);
+        }
+        public boolean perform(ServerPlayer p,BooleanSupplier charge) { return Implants.operate(p,change,charge); }
     }
 
     record Surgery(LimbState.Change change, SpecimenShelf.Jar jar, boolean own) implements MeatTreatment {
@@ -80,10 +113,10 @@ sealed interface MeatTreatment {
                 case MISSING -> (arm() ? "Attack speed −25%, mining speed −30%." : "Movement speed −30%.")
                         + " Stays missing until grafted or replaced.";
                 case FLESH -> change.next()==LimbState.Trait.PLAIN ? "Normal function restored. Existing injuries remain." : "Living donor tissue. Existing injuries remain.";
-                case KRAKENI -> "Block reach +1.5. Attack speed −10%.";
-                case CARCINI -> "+2 armor, +0.5 attack knockback, −15% mining speed.";
-                case RANARI -> "+20% jump strength, +1 block of safe fall distance.";
-                case MERROW -> "+0.4 water movement efficiency, −8% movement speed.";
+                case KRAKENI -> "Punch barehanded to reel in a monster every 6s. Block reach +1.5, attack speed −10%.";
+                case CARCINI -> "Punch barehanded to interrupt a monster using an item every 5s. +2 armor, +0.5 knockback, −15% mining speed.";
+                case RANARI -> "Bounce unharmed off a 3+ block fall every 5s. Crouch to skip. +20% jump strength, +1 safe fall block.";
+                case MERROW -> "Crouch underwater when low on air to refill and kick upward every 20s. +0.4 water movement efficiency, −8% movement speed.";
                 case POWER -> arm() ? "+2 attack damage." : "+15% movement speed.";
                 case PRECISION -> arm() ? "+12% attack speed, +30% mining speed." : "+4 blocks of safe fall distance.";
             };
@@ -97,7 +130,13 @@ sealed interface MeatTreatment {
         }
         public String terms() { return result() + (consigned() ? " Meatboy will put it up for sale to anyone." :
                 change.before()==Kind.MISSING ? "" : " Any removed part stays in the lab."); }
-        public String outcome() { return result() + (consigned() ? " Now for sale in Secondhand Limbs." : "") + "\n\nMeatboy — “" + quip() + "”"; }
+        public String findings() { return result() + (consigned() ? " Now for sale in Secondhand Limbs." : ""); }
+        public String heading() {
+            return change.after().graft() ? change.next().describe(name(change.part(),change.after())) : title();
+        }
+        public String plate() {
+            return change.after().graft() ? change.after().name() : change.after().powered() ? "GEAR" : arm() ? "ARM" : "LEG";
+        }
         public String quip() {
             if (own) return "It picked you out of a crowd. I’ve waived the introduction fee.";
             if (jar!=null) return "One previous owner. Only used on one side.";

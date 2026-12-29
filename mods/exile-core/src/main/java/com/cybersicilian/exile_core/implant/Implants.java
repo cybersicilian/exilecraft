@@ -4,6 +4,7 @@ import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile.rules.body.BodyHealth;
 import com.cybersicilian.exile.rules.body.BodyPart;
 import com.cybersicilian.exile.rules.implant.LimbState;
+import com.cybersicilian.exile.rules.implant.Appendages;
 import com.cybersicilian.exile.rules.implant.ImplantConfig;
 import com.cybersicilian.exile.rules.implant.ImplantLoadout;
 import com.cybersicilian.exile.rules.implant.ImplantLoadout.Fit;
@@ -42,6 +43,17 @@ public final class Implants {
     private Implants() {}
 
     public static ImplantData data(Player player) { return player.getData(ImplantInit.IMPLANTS); }
+
+    public static Appendages appendages(Player p) {
+        return p.hasData(ImplantInit.APPENDAGES.get()) ? p.getData(ImplantInit.APPENDAGES.get()) : Appendages.NONE;
+    }
+
+    public static boolean operate(ServerPlayer p, Appendages.Change change, java.util.function.BooleanSupplier charge) {
+        var next=change.perform(appendages(p),charge);
+        if (next.isEmpty()) return false;
+        p.setData(ImplantInit.APPENDAGES.get(),next.get());
+        return true;
+    }
 
     public static LimbState limbs(Player p) {
         return p.hasData(ImplantInit.LIMBS.get()) ? p.getData(ImplantInit.LIMBS.get()) : LimbState.WHOLE;

@@ -54,10 +54,10 @@ and payment before signing. Meatboy keeps the old part.
 | Piston Leg | +15% movement speed |
 | Shock Absorber | +4 blocks of safe fall distance |
 | Amputate or Remove Prosthesis | A missing arm costs 25% attack speed and 30% mining speed. A missing leg costs 30% movement speed. |
-| Krakeni Tentacle | Reach blocks 1½ blocks farther. Attack speed falls by 10%. |
-| Carcini Pincer | +2 armor and +0.5 attack knockback. Mining speed falls by 15%. |
-| Ranari Hopper | +20% jump strength and +1 block of safe fall distance |
-| Merrow Flipper | +0.4 water movement efficiency. Movement speed falls by 8%. |
+| Krakeni Tentacle | Reel in a monster with a barehanded punch every six seconds. Reach blocks 1½ blocks farther. Attack speed falls by 10%. |
+| Carcini Pincer | Interrupt a monster using an item with a barehanded punch every five seconds. +2 armor and +0.5 attack knockback. Mining speed falls by 15%. |
+| Ranari Hopper | Bounce unharmed off a fall of three or more blocks every five seconds. Crouch to skip the bounce. +20% jump strength and +1 block of safe fall distance |
+| Merrow Flipper | Crouch underwater when low on air to refill your lungs and kick toward the surface every twenty seconds. +0.4 water movement efficiency. Movement speed falls by 8%. |
 | Graft Flesh | Restores the natural limb. Existing injuries remain. |
 
 Injuries reduce the benefits of mechanical and living limbs. Healing and respawning leave the chosen limb in place. A missing
@@ -79,6 +79,30 @@ Only the limb changes. You keep your species. Check the mirror for the name of a
 | Stilted | Step up another half block |
 | Bogbred | +0.35 movement efficiency on slow terrain |
 | Lashing | +25% sweeping damage |
+
+### Eyes, Wings & Tails
+
+Pick a spot. Meatboy sets out two specimens for each spot, chosen for you each visit.
+You can wear one third eye, one pair of wings and one tail together, even if you were
+born with wings or a tail. You can replace a graft or pay to have it removed. Meatboy
+keeps the old graft and its effect ends. Your original anatomy stays intact.
+
+| Graft | Specimen | How to Use It |
+| --- | --- | --- |
+| Third Eye | Skritchi Salvage Eye | Crouch to see dropped objects and loose experience through walls within 16 blocks. |
+| Third Eye | Revenari Wake Eye | Crouch to see undead creatures through walls within 24 blocks. Only you see the outlines. |
+| Third Eye | Canidi Rearview Eye | Crouch to see which creatures are hunting you through walls within 24 blocks. |
+| Wings | Aviari Bellows | Crouch while falling to blow yourself forward and drift down for three seconds. Rests eight seconds. |
+| Wings | Astrali Moonwings | Crouch and jump to send nearby monsters drifting upward for two seconds. Rests twelve seconds. |
+| Wings | Myconi Veil | A melee attacker shakes out a cloud of spores. Nearby monsters lose your scent and you vanish for three seconds. Rests fifteen seconds. |
+| Tail | Draconi Wick | While burning, strike a monster in melee to pass the fire to it and put yourself out. Rests six seconds. |
+| Tail | Ssarith Garrote | A monster that hits you up close gets caught in your coils for three seconds. Rests eight seconds. |
+| Tail | Bandari Flyswatter | Crouch to swat an incoming monster arrow back at its sender. Rests five seconds. |
+
+Only you see the outlines from a third eye. Moonwings and the Veil affect monsters in sight
+within five blocks. Combat reflexes skip allies and bosses. Two of the same limb share a rest time.
+Your surgical record shows how to use a new part, what changed and what you paid.
+Check the mirror to identify the parts you have fitted.
 
 ### Secondhand Limbs
 

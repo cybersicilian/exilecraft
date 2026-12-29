@@ -44,6 +44,20 @@ Their penalties stay fixed, and implant perks only affect machinery. Core socket
 missing limb go dormant and reject new implants. Replacing or grafting the limb reactivates
 the saved sockets. CelesTech keeps its own zone rules. The mirror reports the current limb.
 
+## Additional Anatomy
+
+The Core player attachment `appendages` keeps the brow, back and spine independent of socket implants,
+limb replacements and species anatomy. Each site uses a pair of bits at offsets 0, 2 and 4.
+Zero means bare, including for older saves. Keep the site codes in `Appendages.Organ` stable.
+The attachment survives death and syncs to tracking clients for the worn layer.
+`Appendages.Change` checks the prior fit and site before invoking the payment callback.
+Legends owns the trays and signed quotes. See [Eyes, Wings & Tails](emporium.md#eyes-wings--tails).
+
+`GraftVerbs` runs on the server. Eyes contribute to private sight. Other reflexes use the existing
+strike cooldowns, keyed by donor part so a second matching limb cannot double the rate.
+The worn layer anchors the extra eye to the head and the wings and tail to the torso.
+`tools/emporium/operating_theatre.py` draws their textures and the illustrated surgical records.
+
 ## Data: `data/<ns>/exile/implants/*.json`
 
 ```json

@@ -3,6 +3,7 @@ package com.cybersicilian.exile_legends.emporium;
 import com.cybersicilian.exile.rules.character.TraitPrice;
 import com.cybersicilian.exile.rules.body.BodyPart;
 import com.cybersicilian.exile.rules.implant.LimbState;
+import com.cybersicilian.exile.rules.implant.Appendages;
 import com.cybersicilian.exile_core.purse.BeadText;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -14,6 +15,65 @@ import static com.cybersicilian.exile.rules.implant.LimbState.Kind.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 class BoulBargainsTest {
+    @Test void everyCombinationOfAdditionalOrgansSurvivesRemovalAndStaleQuotes() {
+        for (int bits=0;bits<=Appendages.MAX_BITS;bits++) {
+            var state=new Appendages(bits);
+            for (var site : Appendages.Site.values()) {
+                var before=state.at(site);
+                for (var organ : Appendages.Organ.values()) {
+                    var quote=state.change(site,organ);
+                    boolean ok=site==organ.site && before!=organ;
+                    var next=quote.perform(state,() -> { assertTrue(ok); return true; });
+                    assertEquals(ok,next.isPresent());
+                    if (!ok) continue;
+                    var restored=new Appendages(next.orElseThrow().bits());
+                    assertTrue(restored.has(organ));
+                    for (var other : Appendages.Site.values())
+                        if (other!=site) assertEquals(state.at(other),restored.at(other));
+                    assertTrue(quote.perform(restored,() -> fail("stale")).isEmpty());
+                    assertTrue(quote.perform(state,() -> false).isEmpty());
+                    var removal=restored.change(site,null);
+                    assertNull(removal.perform(restored,() -> true).orElseThrow().at(site));
+                    assertTrue(new MeatTreatment.Addition(removal).outcome().contains("effect has ended"));
+                }
+            }
+        }
+        assertThrows(IllegalArgumentException.class,() -> new Appendages(64));
+    }
+
+    @Test void accessoryTrayRespectsAnatomyAndReceiptNamesEachTrigger() {
+        var id=new java.util.UUID(8,42);
+        var seen=new HashSet<Appendages.Organ>();
+        for (int seed=0;seed<64;seed++) for (var site : Appendages.Site.values()) {
+            var tray=Appendages.tray(site,seed,id);
+            assertEquals(tray,Appendages.tray(site,seed,id));
+            assertEquals(2,new HashSet<>(tray).size());
+            for (var organ : tray) {
+                assertEquals(site,organ.site);
+                seen.add(organ);
+                var order=new MeatTreatment.Addition(Appendages.NONE.change(site,organ));
+                assertTrue(order.outcome().contains(organ.effect));
+                assertTrue(order.outcome().contains(organ.label));
+                assertTrue(order.terms().contains(organ.effect));
+                assertEquals(order.cost(seed,false)*3/4,order.cost(seed,true));
+            }
+        }
+        assertEquals(9,seen.size());
+    }
+
+    @Test void existingLivingLimbsHaveActionInstructions() {
+        for (var part : LimbState.LIMBS) for (var kind : LimbState.Kind.values()) {
+            if (!kind.graft() || !kind.fits(part)) continue;
+            var change=LimbState.WHOLE.change(part,kind,LimbState.Trait.BUOYANT);
+            var body=change.perform(LimbState.WHOLE,true,() -> true).orElseThrow();
+            assertTrue(body.has(kind));
+            var op=new MeatTreatment.Surgery(change);
+            assertTrue(op.findings().contains("every"));
+            assertTrue(op.findings().contains(LimbState.Trait.BUOYANT.effect));
+            assertFalse(body.change(part,MISSING,LimbState.Trait.PLAIN).perform(body,true,() -> true).orElseThrow().has(kind));
+        }
+    }
+
     @Test void theTrayIsStableThroughReopeningButChangesBetweenVisitsSidesAndPatients() {
         var id = new java.util.UUID(14,25);
         var results = new HashSet<String>();

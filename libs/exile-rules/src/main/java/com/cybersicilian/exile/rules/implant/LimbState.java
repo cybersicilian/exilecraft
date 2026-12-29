@@ -102,6 +102,11 @@ public record LimbState(int bits) {
         return new Change(part,at(part),target,trait(part),next);
     }
 
+    public boolean has(Kind kind) {
+        return at(BodyPart.LEFT_ARM)==kind || at(BodyPart.RIGHT_ARM)==kind
+                || at(BodyPart.LEFT_LEG)==kind || at(BodyPart.RIGHT_LEG)==kind;
+    }
+
     public long poweredCount() { return LIMBS.stream().filter(p -> at(p).powered()).count(); }
 
     /** Captured when quoted. Revalidate before taking payment, including an already performed operation. */

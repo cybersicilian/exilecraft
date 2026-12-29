@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.implant;
 import com.cybersicilian.exile.rules.body.BodyHealth;
 import com.cybersicilian.exile.rules.body.BodyPart;
 import com.cybersicilian.exile.rules.implant.LimbState;
+import com.cybersicilian.exile.rules.implant.Appendages;
 import com.cybersicilian.exile.rules.implant.ImplantConfig;
 import com.cybersicilian.exile_core.body.ExileBody;
 import com.mojang.brigadier.CommandDispatcher;
@@ -75,6 +76,11 @@ final class ImplantCommand {
             String state = bodyState.trait(part).describe(limb.label(part));
             out.add(ExileBody.name(part).copy().append(" · " + state));
             if (limb == LimbState.Kind.MISSING) pct = 0;
+        }
+        for (var site : Appendages.Site.values()) {
+            if (part != (site==Appendages.Site.BROW ? BodyPart.HEAD : BodyPart.TORSO)) continue;
+            var organ=Implants.appendages(p).at(site);
+            if (organ!=null) out.add(Component.literal(site.label+" · "+organ.label+". "+organ.effect));
         }
         int slot = 1;
         for (String item : items) {

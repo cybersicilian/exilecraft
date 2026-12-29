@@ -6,6 +6,7 @@ import com.cybersicilian.exile_core.character.TraitExchange;
 import com.cybersicilian.exile_core.character.TraitExchange.Removal;
 import com.cybersicilian.exile_core.cue.Talk;
 import com.cybersicilian.exile.rules.implant.LimbState;
+import com.cybersicilian.exile.rules.implant.Appendages;
 import com.cybersicilian.exile.rules.body.BodyPart;
 import com.cybersicilian.exile_core.implant.Implants;
 import com.cybersicilian.exile_legends.emporium.MeatTreatment.Surgery;
@@ -65,6 +66,7 @@ final class MeatLab {
         for (var flaw : list.subList(start, Math.min(list.size(),start+PAGE)))
             options.add(new Talk.Option(key(flaw),Component.literal(flaw.name() + (flaw.background() ? " (Background)" : ""))));
         options.add(new Talk.Option("limbs",Component.literal("Limbs & Cybernetics")));
+        options.add(new Talk.Option("extra",Component.literal("Eyes, Wings & Tails")));
         var jars = specimens(p);
         if (!jars.isEmpty()) options.add(new Talk.Option("jars",Component.literal("Secondhand Limbs ("+jars.size()+")")));
         if (start>0) options.add(new Talk.Option("page"+(start-PAGE),Component.literal("Previous")));
@@ -145,7 +147,38 @@ final class MeatLab {
         Talk.open(p,doctor,Component.literal(line),options);
     }
 
+    private static void appendages(Meatboy doctor,ServerPlayer p,String id) {
+        var body=Implants.appendages(p);
+        var menu=new ArrayList<Talk.Option>();
+        String line="Pick a spot. All the extras come off again. One or two come when called.";
+        for (var site : Appendages.Site.values()) {
+            String key="extra/"+site.name();
+            var fitted=body.at(site);
+            if (id.equals("extra")) {
+                String label=site.label+(fitted==null ? "" : " · "+fitted.label);
+                menu.add(new Talk.Option(key,Component.literal(label)));
+            } else if (id.equals(key) || id.startsWith(key+"/")) {
+                line=fitted==null ? "Fresh this visit. If either of them blinks, do blink back." : fitted.label+". "+fitted.effect;
+                var offers=new ArrayList<MeatTreatment.Addition>();
+                for (var organ : Appendages.tray(site,doctor.visitSeed(),Characters.id(p)))
+                    if (organ!=fitted) offers.add(new MeatTreatment.Addition(body.change(site,organ)));
+                if (fitted!=null) offers.add(new MeatTreatment.Addition(body.change(site,null)));
+                for (var op : offers) {
+                    if (id.equals(op.id())) {
+                        BoulMarket.operation(doctor,p,op);
+                        return;
+                    }
+                    menu.add(new Talk.Option(op.id(),Component.literal(op.title()),List.of(op.icon().getDefaultInstance())));
+                }
+                break;
+            }
+        }
+        menu.add(new Talk.Option(id.equals("extra") ? "page0" : "extra",Component.literal("Back")));
+        Talk.open(p,doctor,Component.literal(line),menu);
+    }
+
     static void answer(Meatboy doctor, ServerPlayer p, String id) {
+        if (id.equals("extra") || id.startsWith("extra/")) { appendages(doctor,p,id); return; }
         if (id.equals("jars") || id.startsWith("jars/")) { secondhand(doctor,p,id); return; }
         if ("page0".equals(id)) { open(doctor,p,0); return; }
         if (id.equals("limbs") || id.startsWith("limbs/")) { limbs(doctor,p,id); return; }
@@ -178,7 +211,7 @@ final class MeatLab {
             icon.set(DataComponents.CUSTOM_NAME, Component.literal(treatment.title()));
             String terms = treatment.terms() + " "
                     + (piece.isEmpty() ? "Pay " + price() + "." : price() + " forever. It will be consumed.")
-                    + " This operation cannot be undone.";
+                    + (treatment instanceof MeatTreatment.Addition ? " All fees are final." : " This operation cannot be undone.");
             return new BoulMarket.Card(icon,price(),terms,
                     treatment.quip(),
                     "",false,!piece.isEmpty() || BoulMarket.funds(p)>=fee);
@@ -197,6 +230,14 @@ final class MeatLab {
         }
 
         static String paid(long amount) { return "Paid " + com.cybersicilian.exile_core.purse.BeadText.format(amount); }
+
+        // AFTERCARE sends only the signed procedure, never the other payment choices.
+        BoulMarket.Card recordCard() {
+            ItemStack plate=new ItemStack(treatment.icon());
+            plate.set(DataComponents.CUSTOM_NAME,Component.literal(treatment.heading()));
+            return new BoulMarket.Card(plate,piece.isEmpty() ? paid(fee) : "Surrendered " + piece.getHoverName().getString(),
+                    treatment.chartText(),treatment.quip(),treatment.plate(),false,true);
+        }
 
         String receipt() {
             String payment = piece.isEmpty() ? paid(fee) : "Permanently surrendered " + piece.getHoverName().getString();

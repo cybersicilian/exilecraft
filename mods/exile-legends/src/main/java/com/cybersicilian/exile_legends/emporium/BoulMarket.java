@@ -207,7 +207,7 @@ final class BoulMarket {
             message = procedure.receipt();
         }
         p.sendSystemMessage(Component.literal("Meat Lab • " + message));
-        ToClient.send(p,new Page(q.page.ticket,q.page.cards,paid || q.page.signed,AFTERCARE,message,
+        ToClient.send(p,new Page(q.page.ticket,paid ? List.of(procedure.recordCard()) : List.of(),paid || q.page.signed,AFTERCARE,message,
                 q.page.script,q.page.lens,q.page.read));
     }
 

@@ -66,6 +66,8 @@ public final class ImplantWornLayer extends RenderLayer<AbstractClientPlayer, Pl
     public void render(PoseStack pose, MultiBufferSource buffer, int light, AbstractClientPlayer p, float limbSwing,
                        float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
         if (p.isInvisible()) return;
+        var organs = com.cybersicilian.exile_core.implant.Implants.appendages(p);
+        if (organs.bits()!=0) AppendageModel.draw(pose,buffer,light,getParentModel(),organs,ageInTicks,p.onGround());
         var limbs = com.cybersicilian.exile_core.implant.Implants.limbs(p);
         if (limbs.bits()!=0) {
             for (var part : LimbState.LIMBS) ProsthesisModel.draw(pose,buffer,light,part(part),part,limbs.at(part),

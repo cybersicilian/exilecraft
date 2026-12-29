@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.implant;
 import com.cybersicilian.exile_core.ExileCore;
 import java.util.function.Supplier;
 import com.cybersicilian.exile.rules.implant.LimbState;
+import com.cybersicilian.exile.rules.implant.Appendages;
 import com.mojang.serialization.Codec;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.world.item.CreativeModeTabs;
@@ -44,6 +45,12 @@ public final class ImplantInit {
     public static final Supplier<AttachmentType<ImplantData>> IMPLANTS = ATTACHMENTS.register("implants",
             () -> AttachmentType.serializable(ImplantData::new).copyOnDeath().sync(new ImplantData.Sync()).build());
 
+    static final Supplier<AttachmentType<Appendages>> APPENDAGES = ATTACHMENTS.register("appendages",
+            () -> AttachmentType.builder(() -> Appendages.NONE)
+                    .serialize(Codec.intRange(0,Appendages.MAX_BITS).xmap(Appendages::new,Appendages::bits))
+                    .copyOnDeath().sync((holder, to) -> com.cybersicilian.exile_core.net.ToClient.canSync(to),
+                            ByteBufCodecs.VAR_INT.map(Appendages::new,Appendages::bits)).build());
+
     // Body shape is visible to observers. Do not expose the private frame or socket data.
     static final Supplier<AttachmentType<LimbState>> LIMBS = ATTACHMENTS.register("limbs",
             () -> AttachmentType.builder(() -> LimbState.WHOLE)
@@ -72,6 +79,7 @@ public final class ImplantInit {
             e.accept(MIRROR_ITEM.get());
         });
         NeoForge.EVENT_BUS.register(new ImplantEvents());
+        com.cybersicilian.exile_core.character.GraftVerbs.init();
         ImplantSync.init(modBus);   // what is fitted shows on the body to everyone who sees the wearer (#2967)
         if (net.neoforged.fml.loading.FMLEnvironment.dist == net.neoforged.api.distmarker.Dist.CLIENT) {
             com.cybersicilian.exile_core.implant.client.ImplantWornLayer.init(modBus);

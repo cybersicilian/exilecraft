@@ -20,7 +20,7 @@ final class BoulScreen extends Screen {
             net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("exile_legends","textures/gui/boul_parchment.png");
     private boolean contract, confirming, waiting;
     private String receipt;
-    private String tender;
+    private SurgicalRecord chart;
     private Button previous, next;
     private int leaf, dwell;
     private int continuations() { return Math.max(0,(lines.size()-1)/rows); }
@@ -122,27 +122,27 @@ final class BoulScreen extends Screen {
     }
 
     @Override protected void init() {
-        w = Math.min(464, width - 12);
-        h = Math.min(contract ? 322 : 241, height - 12);
+        boolean aftercare=surgery() && receipt!=null;
+        w = Math.min(aftercare ? 480 : 464, width - 12);
+        h = Math.min(aftercare ? 280 : contract ? 322 : 241, height - 12);
         left = (width - w)/2;
         top = (height - h)/2;
         rows = Math.max(2, (h - 130) / 11);
         int y = top + h - 39;
         previous = next = null;
         if (receipt != null) {
-            String body = receipt;
-            tender = null;
-            int paid = receipt.lastIndexOf("\n\nPaid ");
-            if (surgery() && paid>=0 && receipt.endsWith(".")) {
-                String line = receipt.substring(paid+2,receipt.length()-1);
-                if (line.chars().anyMatch(ch -> BeadText.isIcon((char) ch)) && font.width(line)*1.5F < w-74) {
-                    tender = line;
-                    body = receipt.substring(0,paid);
-                    rows = Math.max(1,rows-3);
-                }
+            if (aftercare) {
+                chart=new SurgicalRecord(page,font,left,top,w,h);
+                rows=chart.rows();
+                lines=chart.lines();
+                offset=Math.min(offset/rows,continuations())*rows;
+                y=top+h-45;
+                button("Leave",left+w-106,y,78,this::onClose);
+                if (lastPage()>0) pages(y);
+                return;
             }
-            lines = font.split(Component.literal(body),w-46);
-            if (!surgery()) button("Back to Cases",left+18,y,96,() -> { receipt=null; reset(); });
+            lines = font.split(Component.literal(receipt),w-46);
+            button("Back to Cases",left+18,y,96,() -> { receipt=null; reset(); });
             button("Leave",left+w-99,y,81,this::onClose);
             if (lastPage()>0) pages(y);
             return;
@@ -201,8 +201,13 @@ final class BoulScreen extends Screen {
 
     @Override public void render(GuiGraphics g, int mx, int my, float dt) {
         g.fill(0,0,width,height,0x800f0b15);
+        if (chart!=null) {
+            chart.render(g,offset,lastPage()+1);
+            for (var widget : renderables) widget.render(g,mx,my,dt);
+            return;
+        }
         g.blit(PAPER,left-5,top-5,w+10,h+10,0,0,256,192,256,192);
-        String heading = receipt != null ? (surgery() ? "Surgical Record" : "Receipt of Sale") : contract ? "Release of Liability"
+        String heading = receipt != null ? "Receipt of Sale" : contract ? "Release of Liability"
                 : confirming ? "Final Terms" : surgery() ? "Meatboy’s Meat Lab" : title.getString();
         g.drawString(font,heading,(width-font.width(heading))/2,top+16,INK,false);
         for (var widget : renderables) widget.render(g,mx,my,dt);
@@ -210,9 +215,8 @@ final class BoulScreen extends Screen {
         var c = card();
         int hovered = -1;
         if (receipt != null) {
-            String note = surgery() ? "Meatboy  •  Outpatients" : "Paid in Full  •  All Sales Final";
+            String note = "Paid in Full  •  All Sales Final";
             g.drawString(font,note,(width-font.width(note))/2,top+41,RED,false);
-            if (tender!=null) drawPayment(g);
         } else if (!contract && !confirming) {
             int size = Math.min(23,(w-36)/Math.max(1, Math.min(14,page.cards().size())));
             int start = chosen / 14 * 14;
@@ -259,19 +263,6 @@ final class BoulScreen extends Screen {
                 code<=Character.MAX_VALUE && BeadText.isIcon((char) code) ? style.withColor(0xffffff) : style,code));
     }
 
-    private void drawPayment(GuiGraphics g) {
-        int half=(int)(font.width(tender)*.75F)+17, cx=width/2, cy=top+h-69;
-        g.fill(cx-half-2,cy-14,cx+half+2,cy+14,INK);
-        g.fill(cx-half,cy-12,cx+half,cy+12,0xff422336);
-        g.renderOutline(cx-half,cy-12,half*2,24,GOLD);
-        var pose = g.pose();
-        pose.pushPose();
-        pose.translate(cx,cy,0);
-        pose.scale(1.5F,1.5F,1);
-        g.drawString(font,tender,-font.width(tender)/2,-4,0xffffffff,false);
-        pose.popPose();
-    }
-
     private void inspect(GuiGraphics g, BoulMarket.Card c) {
         int x = left+20, y = top+58, rw = w-40, rh = h-106;
         int tag = x + rw/3;
@@ -307,8 +298,9 @@ final class BoulScreen extends Screen {
     }
 
     @Override public Component getNarrationMessage() {
-        return receipt == null ? super.getNarrationMessage()
-                : Component.literal(BeadText.readable(receipt));
+        if (receipt==null) return super.getNarrationMessage();
+        String detail=surgery() && !page.cards().isEmpty() ? card().item().getHoverName().getString()+". " : "";
+        return Component.literal(BeadText.readable(detail+receipt));
     }
 
     @Override public boolean isPauseScreen() { return false; }

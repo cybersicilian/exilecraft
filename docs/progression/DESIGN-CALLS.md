@@ -11,6 +11,11 @@ See [the nine recipes](families/botania.md) and [the regression checks](../../to
 
 ## Meatboy’s Limb Surgery (#3822)
 
+The brow, back and spine each take one removable graft so a patient can mix species and keep their
+original anatomy. Give each graft a distinct action. Use private sight for the eyes, shared cooldowns
+for matching limbs and a server check of the current fit before payment. Show the trigger, consequences
+and actual payment together on the illustrated chart after surgery.
+
 Each visit rolls two grafts per joint and patient, each with a distinct extra quality. They leave the recipient’s species and Cybernetics
 progress alone. Meatboy lists explicit amputations as single-sale procedures, four recent jars
 per side and limb. Only the donor recognises their own label. Revalidate the jar and patient
