@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 10:37 MST, by codex-mcp-client: #3814 One-click Website sign-in. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 10:41 MST, by codex-mcp-client: #3816 Corner Posts 570e955f19. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**2026-12-29 · Corner Posts #3816** · Aim at any finished corner for a slate with footprint and live height (↕). Check all four with a low roof in #3798.
 
 **2026-12-29 · [Open Progression #3818](https://github.com/cybersicilian/exilecraft/issues/3818)** · Acts 0–10 check working solutions. Survival pending (#3809, #3811).
 
@@ -506,15 +508,11 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-29 10:41 MST** · codex-mcp-client · `h-4e6c55` — #3816 Corner Posts 570e955f19. **Next:** Check all four posts under a low roof in #3798.
 - **2026-12-29 10:37 MST** · codex-mcp-client · `h-b40293` — #3814 One-click Website sign-in. **Next:** At #3798 follow server/README.md Paired Activation.
 - **2026-12-29 10:36 MST** · codex-mcp-client · `h-043012` — #3709 Neighbor layout measured, private draft uncompiled after queue timeout. **Next:** Run work/neighbours/evidence.zip replay.sh when capacity permits.
 - **2026-12-29 10:32 MST** · codex-mcp-client · `h-f8c8f6` — #3816 Private tally tiers. **Next:** Pair Core for #3798.
-- **2026-12-29 10:21 MST** · codex-mcp-client · `h-4fbeb6` — #3814 Minecraft Website Sign-In. **Next:** For #3798 follow server/README.md Paired Activation. **Issues:** opened #3814.
-- **2026-12-29 10:22 MST** · codex-mcp-client · `h-938e0e` — #3798 Terrain 5e8f4760fd, 138 faces, 22 tests passed. **Next:** Check foliage and ores in .9.
-- **2026-12-29 10:22 MST** · codex-mcp-client · `h-3a39c2` — #3793 Goal buttons 15c52ff7be. **Next:** Playtest pins and queue in .9.
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-29 10:21 MST** · codex-mcp-client · `h-9c9504` — #3818 Campaign trials, powered chargers and Ledger verified offline. **Next:** Combined Survival #3818. **Issues:** opened #3818.
-- **2026-12-29 10:19 MST** · codex-mcp-client · `h-f917ae` — #3816 Rope release and X/Z limits 2b5b7b4d7d. **Next:** Pair Core in #3798. **Issues:** opened #3816.
 <!-- /composite:deltas -->
 
 ## Updating this document
