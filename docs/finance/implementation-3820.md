@@ -72,6 +72,45 @@ The director who accepted the writ carries private evidence until filing. DelveQ
 
 Legends supplies resident parents and spouses through the existing town event listener. Reconstruct this private context for every local close. Use living co-resident adults and existing voice profiles. Run CheckHouseholds with assertions for reciprocal versus one-sided support, protection of dependents, personality, employee preferences, sale into a real bid, cash conservation and public privacy. Household finances affect the published register only through existing market aggregates. No new personal field is exported. Verify large populations cycle through the 24-person trading budget and migrated family records under #3798.
 
+### Graphical Trading and Autonomous Participation
+
+Acceptance for [#3820](https://github.com/cybersicilian/exilecraft/issues/3820) now includes every instrument. New contract kinds must define a label, terms, risk disclosure, eligible actors, origination, servicing, settlement and refusal tests. The product catalogue is exhaustive over the clearing enum. Every consequential action goes through the character’s existing draft and signature check. Personal custody and each authorised charter are separate accounts in the same window. No browser authority.
+
+**Acceptance gates**
+
+1. Reach Stocks, Options, Contracts and Portfolio by the Ledger town page, town register, board or paper-bearing gesture. Without typing, switch account, change terms, review the actual before and after, refuse or sign, then inspect custody. Reject stale replay, role loss, wrong character, branch change and hidden offers.
+2. With players absent, compare identical endowments with and without a viable counterparty. Verify cash, goods, issued shares, debt, interest, default and recovery through a close and reload. A quote alone does not constitute use. Trace private evidence separately from any bounded local public summary.
+3. Verify the Worker and phone layouts against actual branch filings. Test the paired game in the release owner's queue when authorised, including native keyboard, controller mapping, narration, smallest scale, long labels, timeout, disconnect, save migration and a large paginated register. Check any subsequent additions against all three gates.
+
+**Instrument Checklist**
+
+This table records implemented controls and the strongest local evidence. The paired game acceptance box remains open on every line. D means CheckDesk, I means CheckInstitutions, F means CheckFinance, H means CheckHouseholds and W means CheckWorks. I uses resident-managed firms with real endowed lots and bids, including seeded counterparties. Campaign frequency remains unmeasured.
+
+| Instrument | Graphical Actions and Settlement | Economic Motive and Evidence |
+| --- | --- | --- |
+| Common / preferred shares | Found Charter, Stocks class picker, chart, bids, asks, orders, cancel, vote and dividend | Households protect dependents. Staff favour employers, conservative holders can seek preferred dividends. D, F and H cover ownership, fills, dividend priority and distressed sale. |
+| Investment / index funds | Found Charter and trade fund shares, switch to managed account to rebalance | Profitable targets for active funds, a basket for trackers. Index can lend against demand. I and F cover lending and positions. |
+| Calls and puts | Write, price, set whole premium, expiry, take, close or exercise. Review writer cover and holder payoff. | Covered writer versus an optimistic fund, secured put versus a worried holder. I exercises both. D checks account separation, F covers lapse. |
+| Futures | Buy Goods, offer or take, add margin, automatic delivery or closeout, Deliver Goods | Trader locks local surplus. Manufacturer buys cover for shortage or storm. I checks existing stock, F checks margin and recall. |
+| Forwards | Public or named charter offer, price, take or withdraw, full collateral and delivery | I compares directed ore delivery with the same producer without funding. One ingot and two beads of wages versus zero. Private terms remain off the wire to third parties. |
+| Bonds | Issue as a firm, invest, list, unlist, buy or assign. Receipts show redemption or default. | Strapped firms seek working capital. Lenders screen earnings and coverage. D, F cover resale and creditor loss. |
+| Treasury debt and public works | Town originates. Buy, sell, subscribe up to a cap or revoke. Town services automatically. | Solvent desks favour useful deliveries. Unrest can suspend lending. F and W cover actual delivered quantities, housing, roads, tolls and default. |
+| Convertibles | Issuer locks unplaced shares. Lender exercises or holds, lists or assigns. | A profitable firm short of inputs can reserve treasury stock. Fund screens repayment. I checks payment, F conversion. |
+| Lending and shorts | Lend, borrow, sell in Stocks, meet margin, buy back and return or face recall | Broker needs a real bid and loss-making target. I follows an index loan all the way through buyback, F checks default. |
+| Vault and term deposits | Deposit, withdraw. Bank originates term savings. Deposit holder may assign. Automatic maturity. | Residents compare term, rate and bank solvency. No automatic vault interest. F checks reserves, deposits and runs. |
+| Loans and mortgages | Pledge stock, offer, fund, assign. Debt service and seizure at maturity. | Operating firms seek liquidity against existing shares. Mortgage limited to shop and factory stock. I checks pledges, bank approval and seizure. No land lien yet. |
+| Expedition / stores insurance | Quote cap and premium. Venture or treasury accepts. Claims follow observed loss, expiry and exclusions. | Danger motivates protection. Hoard and insurers lock the cap. F covers paid, contested and expired policies, relief and replay. |
+| Letters of credit | Post cover, take, select beneficiary or allow expiry | I contrasts an undercapitalised bank with a funded supplier payment for existing produce. Only profitable shortage trades qualify. |
+| Commodity swaps | Offer, take, both lock face, automatic fixing and capped payment | A venture reacts to a delivered ore report. A factory hedges cost. I checks waiting for the courier and settlement. |
+| Writs | Post bounty, venture accepts, director files real proof, remaining escrow returned | Treasury commissions from surplus. F checks kin and wages, denial, lapse and replay. A character must perform the quest. NPCs cannot invent proof. |
+| Counter agreements | Eligible firm picks a staffed counter. Sale commissions and expiry are automatic. | Staffed resident firms risk six beads. F and W check replacement, receipts and poor renewals. |
+| Corporations and succession | Manage portfolio, acquire shares, stand for election, retain, expand, merge or name another sleeper | Common votes can transfer control. F checks takeover and inheritance. Resident families use actual relatives. |
+
+**Remaining Evidence**
+
+No live input, rendering or controller test has been run for these screens. Verify server and client from the same source. The older chat ledger remains a fallback. Receipts are local and bounded to sixteen entries. Settled cash flows start when accounting is installed and exclude earlier history. There is no inferred historical cost basis. Automatic exercise decisions use local executable bids. Large contracts and sensitive household funds are outside the autonomous mandate. Unfilled contracts may simply expire. Test naturally occurring participation and role distribution over long campaigns separately from endowed rule fixtures.
+
+
 ### Follow-Ups
 
 Keep [#3820](https://github.com/cybersicilian/exilecraft/issues/3820) open. These are implementation and verification gates for the original brief.

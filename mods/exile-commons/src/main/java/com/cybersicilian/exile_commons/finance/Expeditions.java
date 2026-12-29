@@ -29,6 +29,9 @@ public final class Expeditions {
         require(returns.size()<=b.firms.size(),"Unexpected voyage register");
     }
     boolean busy(String firm) { return away.values().stream().anyMatch(m->m.company.equals(firm)); }
+    List<Integer> held(String who) {
+        return away.entrySet().stream().filter(e->e.getValue().officer.equals(who)).map(Map.Entry::getKey).toList();
+    }
     public boolean carries(String who) { return away.values().stream().anyMatch(m->m.officer.equals(who)); }
     Return last(String firm) { return returns.get(firm); }
 

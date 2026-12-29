@@ -90,6 +90,7 @@ public final class Concessions {
         Lease l=leases.get(id);
         return l==null?null:new Report(l.shop,l.end,l.gross,l.earned);
     }
+    List<String> available(Exchange b) { return counters.keySet().stream().filter(s->open(b,s)).toList(); }
     void describe(Exchange b,List<String> rows) {
         var free=counters.keySet().stream().filter(s->open(b,s)).toList();
         if(!free.isEmpty()) rows.add("Open counters · "+String.join(", ",free));

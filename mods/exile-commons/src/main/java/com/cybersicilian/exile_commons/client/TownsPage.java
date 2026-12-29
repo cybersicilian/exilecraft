@@ -216,7 +216,7 @@ public final class TownsPage implements LedgerPages.Page {
                     Minecraft mc = Minecraft.getInstance();
                     if (mc.player == null) return;
                     mc.setScreen(null);
-                    mc.player.connection.sendCommand("finance");
+                    mc.player.connection.sendCommand("finance desk");
                 } : null, List.of(VAULT, line.value(), Component.literal(selected.here()
                         ? "Open Shares and Deeds" : "Visit this branch to trade.")));
             } else if (tab == Tab.TOWN && line.label().equals(tr("population"))) {

@@ -1,0 +1,404 @@
+package com.cybersicilian.exile_commons.client;
+
+import com.cybersicilian.exile_commons.finance.*;
+import com.cybersicilian.exile_commons.finance.TradingDesk.*;
+import com.cybersicilian.exile_commons.finance.Products.*;
+import com.cybersicilian.exile_commons.world.DeskNet;
+import java.util.*;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.Tooltip;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.network.chat.Component;
+import net.neoforged.neoforge.network.PacketDistributor;
+import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.*;
+import static java.lang.Math.*;
+
+/** Keyboard-focusable native controls throughout. All prices, custody and receipts come from the branch. */
+public final class TradingScreen extends Screen {
+    private enum Tab { Stocks, Options, Contracts, Portfolio }
+    private enum Sheet { MAIN, PICK, NEW, TICKET, DETAILS, REVIEW, NOTE, ACCOUNTS }
+    private record Row(String text,String action,Runnable run) {}
+    private final String token;
+    private Statement state;
+    private Tab tab=Tab.Stocks;
+    private Sheet sheet=Sheet.MAIN,returnTo=Sheet.MAIN;
+    private int selection,page,category,step=1,reviewPage,waitTicks;
+    private Form ticket;
+    private int[] values;
+    private Claim selected;
+    private boolean waiting;
+    private int left,top,w,h;
+    private String message="",receipt="";
+    private final List<Runnable> paint=new ArrayList<>();
+    private GuiGraphics canvas;
+    private final List<Button> buttons=new ArrayList<>();
+    private TradingScreen(String token,Statement state) {
+        super(Component.literal("The Counting House"));
+        this.token=token;
+        this.state=state;
+    }
+    public static void accept(DeskNet.Reply r) {
+        Minecraft mc=Minecraft.getInstance();
+        if(mc.player==null) return;
+        if(r.open()) {
+            mc.setScreen(new TradingScreen(r.window(),TradingDesk.read(r.statement())));
+        } else if(mc.screen instanceof TradingScreen desk && desk.token.equals(r.window())) {
+            desk.waiting=false;
+            if(!r.statement().isEmpty()) {
+                String key=desk.stock().asset();
+                desk.state=TradingDesk.read(r.statement());
+                desk.selection=0;
+                for(int i=0;i<desk.state.stocks().size();i++) if(desk.state.stocks().get(i).asset().equals(key)) desk.selection=i;
+            }
+            desk.message=r.message();
+            desk.receipt=r.receipt();
+            desk.reviewPage=0;
+            if(!desk.receipt.isEmpty()) desk.sheet=Sheet.REVIEW;
+            else if(r.statement().isEmpty()) desk.sheet=Sheet.NOTE;
+            else desk.sheet=Sheet.MAIN;
+            desk.rebuildWidgets();
+        }
+    }
+    private void send(String instruction) {
+        if(waiting) return;
+        waiting=true; waitTicks=0;
+        buttons.forEach(b->b.active=false);
+        PacketDistributor.sendToServer(new DeskNet.Request(token,instruction));
+    }
+    @Override public void tick() {
+        if(waiting && ++waitTicks>200) {
+            waiting=false;
+            message="Reply delayed. Refresh to check the register before trying again.";
+            receipt="";
+            sheet=Sheet.NOTE; returnTo=Sheet.MAIN;
+            rebuildWidgets();
+        }
+    }
+    @Override public void removed() {
+        if(Minecraft.getInstance().getConnection()!=null)
+            PacketDistributor.sendToServer(new DeskNet.Request(token,"dismiss"));
+    }
+    @Override public boolean isPauseScreen() { return false; }
+    private Stock stock() { return state.stocks().get(selection); }
+    private void show(Sheet s) { sheet=s; page=0; rebuildWidgets(); }
+    private void back() {
+        if(sheet==Sheet.REVIEW || sheet==Sheet.NOTE) {
+            receipt=""; message=""; sheet=returnTo;
+        } else if(sheet==Sheet.TICKET && selected!=null) sheet=Sheet.DETAILS;
+        else sheet=Sheet.MAIN;
+        rebuildWidgets();
+    }
+    @Override public void onClose() {
+        if(sheet==Sheet.MAIN || waiting) super.onClose();
+        else back();
+    }
+    private void preview(String v) {
+        returnTo=sheet;
+        send(v);
+    }
+    private void ticket(Form f) {
+        if(sheet!=Sheet.DETAILS) selected=null;
+        ticket=f;
+        values=f.fields().stream().mapToInt(Field::initial).toArray();
+        step=1;
+        if(values.length==0) preview(f.instruction(values));
+        else { sheet=Sheet.TICKET; rebuildWidgets(); }
+    }
+    private void choose(int index) { selection=index; show(Sheet.MAIN); }
+    private void focus(int i) {
+        if(i>=0 && i<buttons.size() && buttons.get(i).active) setFocused(buttons.get(i));
+    }
+    private Button button(int x,int y,int width,String label,String hint,Runnable action) {
+        String face=clip(label,width-6);
+        var btn=Button.builder(Component.literal(face),b->action.run()).bounds(left+x,top+y,width,18)
+            .createNarration(n->Component.literal(hint)).build();
+        btn.setTooltip(Tooltip.create(Component.literal(hint)));
+        btn.active=!waiting;
+        buttons.add(addRenderableWidget(btn));
+        return btn;
+    }
+    private Button button(int x,int y,int width,String label,Runnable action) {
+        return button(x,y,width,label,label,action);
+    }
+    private String clip(String text,int width) {
+        if(font.width(text)<=width) return text;
+        return font.plainSubstrByWidth(text,max(0,width-font.width("…")))+"…";
+    }
+    private void line(int x,int y,int width,String text,int ink) {
+        paint.add(()->canvas.drawString(font,clip(text,width),left+x,top+y,ink,false));
+    }
+    private void shade(int y) {
+        paint.add(()->canvas.fill(left,top+y,left+w,top+y+18,PAPER_SHADE));
+    }
+    private void wrap(String text,int y,int lines) {
+        var split=font.split(Component.literal(text),w-4);
+        for(int i=0;i<min(lines,split.size());i++) {
+            int n=i;
+            paint.add(()->canvas.drawString(font,split.get(n),left+2,top+y+n*10,INK,false));
+        }
+    }
+    @Override protected void init() {
+        buttons.clear(); paint.clear();
+        w=min(width-12,480); h=min(height-12,312);
+        left=(width-w)/2; top=(height-h)/2;
+        line(2,4,w-129,state.town()+" · Day "+state.day(),RED_INK);
+        if(sheet==Sheet.MAIN) {
+            String name=state.account()==0?"Personal":"Firm #"+state.account();
+            button(w-126,0,80,name,name+" · Switch Account",()->show(Sheet.ACCOUNTS));
+            button(w-44,0,44,"↻","Refresh This Branch",()->send("view "+state.account()));
+        } else button(w-64,0,64,"← Back",this::back);
+        if(sheet==Sheet.MAIN) main();
+        else if(sheet==Sheet.REVIEW || sheet==Sheet.NOTE) review();
+        else if(sheet==Sheet.TICKET) edit();
+        else if(sheet==Sheet.DETAILS) details();
+        else if(sheet==Sheet.NEW) {
+            var rows=Products.create(state,stock().asset()).stream().map(f->new Row(f.label(),"Draft",()->ticket(f))).toList();
+            table("New Contract · "+account(),rows,24,"No eligible contracts");
+        } else if(sheet==Sheet.PICK) {
+            List<Row> rows=new ArrayList<>();
+            for(int i=0;i<state.stocks().size();i++) {
+                int idx=i;
+                var s=state.stocks().get(i);
+                rows.add(new Row(s.asset()+" · "+s.name()+" · "+price(s),"View",()->choose(idx)));
+            }
+            table("Share Register · Common (c) and Preferred (p)",rows,24,"No issues");
+        } else {
+            List<Row> rows=new ArrayList<>();
+            for(int id:state.accounts()) rows.add(new Row(id==0?"Your Character":state.stocks().stream()
+                .filter(i->i.asset().equals("c"+id)).findFirst().orElseThrow().name(),"Open",()->send("view "+id)));
+            table("Choose an Account",rows,24,"No managed accounts");
+        }
+    }
+    private String account() { return state.account()==0?"Personal":"Charter #"+state.account(); }
+    private String price(Stock s) {
+        if(s.closed()) return "Closed";
+        if(s.tape().isEmpty()) return "No trades";
+        Tick t=s.tape().getLast();
+        return t.price()+" · day "+t.day()+(state.day()-t.day()>2?" · stale":"");
+    }
+    private void main() {
+        int col=w/4;
+        for(var t:Tab.values()) {
+            int x=t.ordinal()*col;
+            button(x,21,col-2,t.name(),()->{ tab=t; category=0; message=""; show(Sheet.MAIN); }).active=!waiting && t!=tab;
+            if(t==tab) paint.add(()->canvas.fill(left+x,top+39,left+x+col-2,top+41,RED_INK));
+        }
+        line(2,45,w-4,"Vault "+state.vault()+" · Ledger "+state.ledger()+" · "+account(),INK);
+        switch(tab) {
+            case Stocks,Options -> {
+                button(0,57,22,"‹","Previous Security",()->choose(floorMod(selection-1,state.stocks().size())));
+                button(24,57,w-48,stock().name()+" · "+stock().asset()+
+                    (stock().asset().startsWith("p")?" Preferred":" Common"),()->show(Sheet.PICK));
+                button(w-22,57,22,"›","Next Security",()->choose((selection+1)%state.stocks().size()));
+                if(tab==Tab.Stocks) stocks(); else chain();
+            }
+            case Contracts -> contracts();
+            case Portfolio -> portfolio();
+        }
+        String foot=message.isEmpty()?Exchange.BANK+" · "+Exchange.SIGN:message;
+        line(2,h-10,w-4,foot,RED_INK);
+    }
+    private void stocks() {
+        Stock s=stock();
+        line(1,81,w/2-2,"Last · "+price(s),RED_INK);
+        line(w/2,81,w/2,"Yours "+s.owned()+" / "+s.issued()+" · free "+s.free(),INK);
+        int third=w/3;
+        line(1,96,third,"Price →",INK);
+        line(third,96,third,"Bid × Size",INK);
+        line(third*2,96,third,"Ask × Size",INK);
+        for(int i=0;i<3;i++) {
+            int k=i;
+            for(int j=1;j<=2;j++) {
+                var book=j==1?s.bids():s.asks();
+                String value=k<book.size()?book.get(k).price()+" × "+book.get(k).size():"—";
+                line(j*third,109+i*12,third-1,value,INK);
+            }
+        }
+        paint.add(()->chart(s.tape(),third-8));
+        line(1,148,w-2,"Earnings "+s.earnings()+" · dividends paid "+s.paid()+" · "+(s.director()?"Director":"Holder register"),INK);
+        if(!s.closed()) {
+            int size=w/3;
+            button(0,162,size-2,"Buy",()->ticket(Products.order(s,true)));
+            button(size,162,size-2,"Sell",()->ticket(Products.order(s,false)));
+            String id=s.asset().substring(1);
+            if(s.director()) button(size*2,162,size,"Dividend",()->preview("dividend "+id));
+            else if(state.account()==0 && s.asset().startsWith("c") && s.owned()>0)
+                button(size*2,162,size,"Stand for Vote",()->preview("elect "+id));
+            else button(size*2,162,size,"Options",()->{ tab=Tab.Options; category=0; show(Sheet.MAIN); });
+        }
+        button(0,184,w/2-1,"New Contract",()->show(Sheet.NEW));
+        button(w/2+1,184,w/2-1,"Open Orders",()->{ tab=Tab.Portfolio; category=1; show(Sheet.MAIN); });
+    }
+    private void chart(List<Tick> tape,int width) {
+        int baseline=top+142;
+        canvas.fill(left,top+108,left+width,baseline,PAPER_SHADE);
+        long high=tape.stream().mapToLong(Tick::price).max().orElse(1);
+        int dx=max(2,width/max(4,tape.size()));
+        for(int i=0;i<tape.size();i++) {
+            int x=left+dx*i;
+            canvas.fill(x,baseline-(int)max(1,tape.get(i).price()*32/high),x+dx-1,baseline,RED_INK);
+        }
+    }
+    private Row row(Claim d) {
+        String title=d.kind()+" "+d.units()+"×"+d.asset()+" @"+d.strike()+" · "+d.premium()+" · d"+d.end();
+        if(d.margin()>0) title="! +"+d.margin()+" "+title;
+        if(d.ask()>0) title="Sale "+d.ask()+" · "+title;
+        return new Row(title,d.action().isEmpty()?"Terms":d.action(),()->{
+            selected=d;
+            if(d.option() && !d.instruction().isEmpty()) preview(d.instruction());
+            else { sheet=Sheet.DETAILS; rebuildWidgets(); }
+        });
+    }
+    private void chain() {
+        int n=w/2;
+        button(0,79,n-1,"Write Call",()->ticket(Products.option(state,stock(),true)));
+        button(n+1,79,n-1,"Write Put",()->ticket(Products.option(state,stock(),false)));
+        table("Type · Lot @ Strike · Premium · Expiry",state.claims().stream().filter(c->c.option() && c.asset().equals(stock().asset()))
+            .map(this::row).toList(),101,"No open calls or puts for this class.");
+    }
+    private void categories(String... labels) {
+        int size=w/labels.length;
+        for(int i=0;i<labels.length;i++) {
+            int index=i;
+            button(size*i,57,size-1,labels[i],()->{ category=index; show(Sheet.MAIN); }).active=!waiting && category!=i;
+        }
+    }
+    private void contracts() {
+        categories("Offers","Bond Sales","Goods","My Deeds");
+        button(0,78,w,"+ New Contract or Charter",()->show(Sheet.NEW));
+        if(category==2) {
+            List<Row> rows=new ArrayList<>();
+            for(var e:new TreeMap<>(state.quotes()).entrySet()) rows.add(new Row(e.getKey()+" @ "+e.getValue()+
+                    " · held "+state.stores().getOrDefault(e.getKey(),0L),"Buy",()->ticket(Products.goods(state,"stock",e.getKey()))));
+            table("Local Fixings · Vault",rows,100,"No local fixing");
+            return;
+        }
+        table("Contract · Lot @ Face · Fee · Day",state.claims().stream().filter(d->switch(category) {
+            case 0 -> !d.live() && !d.writer();
+            case 1 -> d.ask()>0;
+            default -> d.holder() || d.writer();
+        }).map(this::row).toList(),100,"No matching contracts at this branch.");
+    }
+    private void portfolio() {
+        categories("Positions","Orders","Risk","Receipts");
+        var f=state.flows();
+        line(1,81,w-2,"Paid "+f.purchases()+" · sold "+f.sales()+" · dividends +"+f.dividends()+" · option net "+f.premiums(),INK);
+        List<Row> rows=new ArrayList<>();
+        if(category==0) {
+            for(int i=0;i<state.stocks().size();i++) {
+                var s=state.stocks().get(i);
+                int index=i;
+                if(s.owned()>0) rows.add(new Row(s.asset()+" · "+s.owned()+" held / "+s.free()+" free · "+price(s),"Trade",()->{
+                    tab=Tab.Stocks; choose(index);
+                }));
+            }
+            for(var d:state.claims()) if(d.writer() || d.holder()) rows.add(row(d));
+        } else if(category==1) {
+            for(var o:state.orders()) rows.add(new Row((o.bid()?"Buy ":"Sell ")+o.units()+" "+o.asset()+" @ "+o.limit()+
+                " · day "+o.day(),"Cancel",()->preview("cancel "+o.id())));
+            for(var c:state.claims()) if(c.writer() && !c.live() || c.holder() && c.ask()>0) rows.add(row(c));
+        } else if(category==2) {
+            state.claims().stream().filter(d->d.writer() || d.holder()).sorted(Comparator.comparingLong(Claim::margin).reversed())
+                .map(this::row).forEach(rows::add);
+        } else for(String entry:state.history()) rows.add(new Row(entry,"Read",()->{
+            returnTo=Sheet.MAIN; message=entry; sheet=Sheet.NOTE; reviewPage=0; rebuildWidgets();
+        }));
+        table(switch(category) {
+            case 0 -> "Positions and Obligations";
+            case 1 -> "Open Orders and Offers";
+            case 2 -> "! Margin Needed · Exposure by Maturity";
+            default -> "Latest Receipts · This Account";
+        },rows,96,"No entries for this account.");
+    }
+    private void table(String title,List<Row> rows,int y,String empty) {
+        line(1,y,w-2,title,RED_INK);
+        int size=max(1,(h-y-48)/20);
+        int pages=max(1,Math.ceilDiv(rows.size(),size));
+        page=min(page,pages-1);
+        if(rows.isEmpty()) wrap(empty,y+20,3);
+        for(int i=0;i<size && i+page*size<rows.size();i++) {
+            Row row=rows.get(i+page*size);
+            int rowY=y+13+20*i;
+            if(i%2==0) shade(rowY);
+            line(3,rowY+5,w-78,row.text(),INK);
+            button(w-73,rowY,73,row.action(),row.action()+" · "+row.text(),row.run());
+        }
+        if(pages>1) {
+            button(0,h-33,54,"‹ Prev",()->{page--; rebuildWidgets();}).active=!waiting && page>0;
+            line(w/2-26,h-28,70,(page+1)+" / "+pages,INK);
+            button(w-54,h-33,54,"Next ›",()->{page++; rebuildWidgets();}).active=!waiting && page+1<pages;
+        }
+    }
+    private void edit() {
+        line(1,23,w-2,ticket.label()+" · "+account()+" · vault "+state.vault(),RED_INK);
+        wrap(ticket.hint(),36,3);
+        boolean valid=true;
+        for(int i=0;i<values.length;i++) {
+            Field f=ticket.fields().get(i);
+            int y=68+20*i;
+            int index=i;
+            if(i%2==0) shade(y);
+            line(2,y+5,w/2-10,f.label(),INK);
+            if(!f.numeric() && f.choices().isEmpty()) {
+                line(w/2,y+5,w/2,"Unavailable",RED_INK);
+                valid=false;
+                continue;
+            }
+            int x=w/2-6;
+            line(x+24,y+5,w-x-48,f.value(values[i]),INK);
+            for(int direction:new int[]{-1,1}) {
+                String hint=f.label()+" · "+f.value(values[i])+(direction<0?" · Decrease":" · Increase");
+                int slot=buttons.size();
+                button(direction<0?x:w-22,y,22,direction<0?"−":"+",hint,()->{
+                    int n=values[index];
+                    values[index]=f.numeric()?clamp(n+step*direction,1,f.max()):floorMod(n+direction,f.choices().size());
+                    rebuildWidgets(); focus(slot);
+                }).active=!waiting && (f.numeric()?f.max()>1:f.choices().size()>1);
+            }
+        }
+        button(0,h-22,w/2-1,"Step ×"+step,()->{step=step==100000?1:step*10; rebuildWidgets();});
+        button(w/2+1,h-22,w/2-1,"Review",()->preview(ticket.instruction(values))).active=valid && !waiting;
+    }
+    private void details() {
+        line(2,25,w-4,"Deed #"+selected.id()+" · "+(selected.writer()?"Writer":selected.holder()?"Holder":"Available"),RED_INK);
+        wrap(selected.terms()+"\n"+Products.risk(selected.kind()),41,12);
+        var forms=Products.actions(state,selected);
+        for(int i=0;i<forms.size();i++) {
+            var form=forms.get(i);
+            int width=w/forms.size();
+            button(width*i,h-26,width-1,form.label(),()->ticket(form));
+        }
+    }
+    private void review() {
+        boolean sign=!receipt.isEmpty();
+        line(2,25,w-4,sign?"Review and Sign · 30 Seconds":"Branch Notice",RED_INK);
+        var lines=font.split(Component.literal(message),w-6);
+        int count=(h-87)/10;
+        int pages=max(1,Math.ceilDiv(lines.size(),count));
+        reviewPage=min(reviewPage,pages-1);
+        for(int i=0;i<count && count*reviewPage+i<lines.size();i++) {
+            int idx=i;
+            paint.add(()->canvas.drawString(font,lines.get(reviewPage*count+idx),left+2,top+43+idx*10,INK,false));
+        }
+        if(pages>1) {
+            button(0,h-47,65,"‹ Prev",()->{ reviewPage--; rebuildWidgets(); }).active=!waiting && reviewPage>0;
+            button(w-65,h-47,65,"Next ›",()->{ reviewPage++; rebuildWidgets(); }).active=!waiting && reviewPage+1<pages;
+        }
+        if(sign) button(0,h-23,w,"Sign This Receipt",message+" · Sign This Receipt",()->send("sign "+receipt))
+            .active=!waiting && reviewPage+1==pages;
+        else button(0,h-23,w,"Refresh Account",()->send("view 0"));
+    }
+    @Override public void render(GuiGraphics g,int x,int y,float partial) {
+        canvas=g;
+        g.fill(left-5,top-5,left+w+5,top+h+5,INK);
+        g.fill(left-3,top-3,left+w+3,top+h+3,PAPER);
+        for(var op:paint) op.run();
+        super.render(g,x,y,partial);
+        canvas=null;
+    }
+    @Override public void renderBackground(GuiGraphics g,int x,int y,float delta) {
+        // Paper already fills the panel. Leave the world visible around it.
+    }
+}

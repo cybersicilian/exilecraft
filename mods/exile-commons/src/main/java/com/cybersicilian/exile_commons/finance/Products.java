@@ -1,0 +1,169 @@
+package com.cybersicilian.exile_commons.finance;
+
+import java.util.*;
+import static com.cybersicilian.exile_commons.finance.TradingDesk.*;
+import static com.cybersicilian.exile_commons.finance.Exchange.*;
+import static com.cybersicilian.exile_commons.finance.Contracts.Kind;
+
+/** One exhaustive list for drafting and explaining products. No client-supplied owner. */
+public final class Products {
+    private Products() {}
+    public record Field(String label,List<String> choices,int initial,int max) {
+        public boolean numeric() { return max>0; }
+        public String value(int n) { return numeric()?String.valueOf(n):choices.get(n); }
+    }
+    public record Form(String label,String hint,String verb,List<Field> fields) {
+        public String instruction(int[] values) {
+            StringBuilder s=new StringBuilder(verb);
+            for(int i=0;i<fields.size();i++) s.append(" ").append(fields.get(i).value(values[i]));
+            return s.toString();
+        }
+    }
+    static Field amount(String label,int value,int max) { return new Field(label,List.of(),value,max); }
+    static Field amount(String label,int value) { return amount(label,value,1_000_000); }
+    static Field select(String label,List<?> list) {
+        return new Field(label,list.stream().map(Object::toString).toList(),0,0);
+    }
+    static Form form(String label,String hint,String verb,Field... fields) {
+        return new Form(label,hint,verb,List.of(fields));
+    }
+    public static String risk(String name) { return risk(Kind.valueOf(name)); }
+    static String risk(Kind kind) {
+        return switch(kind) {
+            case CALL -> "Lock shares until exercise or expiry. The buyer pays strike for delivery.";
+            case PUT -> "Lock the full strike. The buyer must deliver shares to exercise.";
+            case BOND,SOVEREIGN -> "Unsecured. The issuer owes principal plus interest. Recovery follows secured claims and deposits.";
+            case SAVINGS -> "Bank owes principal plus interest at maturity. No guarantee. Secured lenders rank first.";
+            case CONVERTIBLE -> "Lock treasury shares. The lender can take them instead of repayment before maturity.";
+            case LOAN,MORTGAGE -> "Lock shares. Miss repayment and the lender takes the pledge. A mortgage requires shop or factory stock.";
+            case SHORT -> "Lender locks shares. Borrower posts face and returns shares. Recall can cost all margin.";
+            case POLICY -> "Lock the cap. Only ventures can insure. A premium below a quarter excludes disputed toll claims.";
+            case CALAMITY -> "Lock seven days of town cover. Flood, wildfire or tornado only. Premium up to one quarter.";
+            case WRIT -> "Lock a bounty of eight or more. Venture pays up to a quarter. A director must bring proof before expiry.";
+            case FUTURE -> "Seller locks goods. Buyer posts a quarter plus fee. Miss margin or final payment and cover is at risk.";
+            case FORWARD -> "Lock goods against full payment. Physical delivery at maturity. Buyer pays fee.";
+            case CREDIT -> "Both sides pledge face. Holder can name a charter to receive payment before expiry.";
+            case SWAP -> "Both post face. Local fixing less strike times units moves to the buyer, capped at face in either direction.";
+        };
+    }
+    private static String label(Kind k) {
+        return switch(k) {
+            case CALL -> "Write Call";
+            case PUT -> "Write Put";
+            case FORWARD -> "Forward";
+            case FUTURE -> "Commodity Future";
+            case BOND -> "Corporate Bond";
+            case SOVEREIGN -> "Treasury Bond";
+            case CONVERTIBLE -> "Convertible Bond";
+            case MORTGAGE -> "Mortgage";
+            case LOAN -> "Secured Loan";
+            case SHORT -> "Lend Shares";
+            case POLICY -> "Expedition Insurance";
+            case SWAP -> "Commodity Swap";
+            case CREDIT -> "Letter of Credit";
+            case SAVINGS -> "Term Deposit";
+            case CALAMITY -> "Insure Town Stores";
+            case WRIT -> "Expedition Writ";
+        };
+    }
+    public static List<String> charters(Statement s) {
+        return s.stocks().stream().filter(i->!i.closed() && i.asset().startsWith("c")).map(i->i.asset().substring(1)).toList();
+    }
+    static Form write(Statement s,Kind k,String security,boolean privateOffer) {
+        var fields=new ArrayList<Field>();
+        if(privateOffer) fields.add(select("Buyer #",charters(s)));
+        switch(k) {
+            case FUTURE,SWAP,FORWARD -> fields.add(select("Commodity",new TreeSet<>(s.quotes().keySet()).stream().toList()));
+            case SHORT,LOAN,MORTGAGE,CALL,PUT,CONVERTIBLE -> {
+                List<String> keys=s.stocks().stream().filter(i->!i.closed()).map(Stock::asset)
+                    .filter(a->k!=Kind.CONVERTIBLE || a.substring(1).equals(""+s.account())).toList();
+                fields.add(new Field("Security",keys,Math.max(0,keys.indexOf(security)),0));
+            }
+            default -> fields.add(select("Currency",List.of("beads")));
+        }
+        boolean debt=switch(k) {
+            case BOND,SOVEREIGN,CONVERTIBLE,SAVINGS,LOAN,MORTGAGE -> true;
+            default -> false;
+        };
+        fields.add(amount("Units",1,k==Kind.WRIT || k==Kind.CALAMITY?1:1_000_000));
+        fields.add(amount(debt?"Principal Each":"Strike / Face Each",k==Kind.WRIT?12:k==Kind.CALAMITY?8:2));
+        fields.add(amount(debt?"Total Interest":"Total Premium",1));
+        fields.add(k==Kind.CALAMITY?select("Days",List.of("7")):amount("Days",7,120));
+        return new Form(privateOffer?"Private Forward":label(k),risk(k),privateOffer?"forward":
+            "offer "+k.name().toLowerCase(Locale.ROOT),fields);
+    }
+    public static Form option(Statement s,Stock i,boolean call) {
+        return write(s,call?Kind.CALL:Kind.PUT,i.asset(),false);
+    }
+    public static Form order(Stock i,boolean buy) {
+        var depth=buy?i.asks():i.bids();
+        int price=depth.isEmpty()?1:(int)Math.min(1_000_000,depth.getFirst().price());
+        return form((buy?"Buy ":"Sell ")+i.asset(),"Limit order. Unfilled balances stay in custody until cancelled or expired.",
+            (buy?"buy ":"sell ")+i.asset(),amount("Shares",1),amount("Limit Each",price));
+    }
+    public static Form goods(Statement s,String verb,String chosen) {
+        var goods=s.quotes().keySet().stream().sorted().toList();
+        return form(verb.equals("stock")?"Buy Goods":"Deliver Goods","The town quotes the whole lot before signing.",
+            verb,new Field("Commodity",goods,Math.max(0,goods.indexOf(chosen)),0),amount("Units",1,100));
+    }
+    public static List<Form> create(Statement s,String asset) {
+        var out=new ArrayList<Form>();
+        if(s.account()==0) {
+            out.add(form("Deposit","Move Ledger beads into this branch vault.","deposit",amount("Beads",1)));
+            out.add(form("Withdraw","Return free beads to this town Ledger.","withdraw",amount("Beads",1)));
+            out.add(form("Found Charter","Two founder shares plus one bead filing fee. Funds and indices issue tradable shares.",
+                "found",select("Charter",Arrays.stream(Trade.values()).filter(t->t!=Trade.HOARD).toList()),
+                amount("Price Each",2),select("Registrar #",s.registrars())));
+            out.add(form("Public Works","One loan up to this amount. Seven days at 5% rounded up. Current cap "+s.subscription(),
+                "subscribe",amount("Limit",10)));
+            if(s.subscription()>0) out.add(form("Cancel Subscription","Withdraw the unfilled instruction.","unsubscribe now"));
+            if(!s.writs().isEmpty()) out.add(form("File Expedition Proof","Report at the issuing branch.","file",select("Writ",s.writs())));
+            out.add(form("Town Relief","Permanent treasury gift.","relief",amount("Beads",1)));
+        } else {
+            out.add(form("Sponsor Counter","Pay six now for a seven-day commission.","sponsor",select("Counter",s.counters())));
+        }
+        for(String v:List.of("stock","deliver")) out.add(goods(s,v,""));
+        for(var k:Kind.values()) {
+            if(k==Kind.SOVEREIGN) continue; // Only the treasury can originate these.
+            if(s.account()==0 && (k==Kind.BOND || k==Kind.CONVERTIBLE || k==Kind.SAVINGS)) continue;
+            out.add(write(s,k,asset,false));
+            if(k==Kind.FORWARD) out.add(write(s,k,asset,true));
+        }
+        if(s.account()==0) {
+            if(!s.heirs().isEmpty()) out.add(form("Name Heir","Transfer assets and liabilities together on retirement.","will",select("Sleeper",s.heirs())));
+            out.add(form("Publish Ore Rumour","Publication costs two. A false report risks a fine.","rumour",amount("Claimed Price",1)));
+            var directors=s.stocks().stream().filter(i->i.director()&&i.asset().startsWith("c")&&!i.closed()).map(i->i.asset().substring(1)).toList();
+            if(!directors.isEmpty()) {
+                Field issuer=select("Charter #",directors);
+                out.add(form("Expand","Spend ten free beads.","expand",issuer));
+                out.add(form("Retain Earnings","Suspend automatic dividends.","retain",issuer));
+                out.add(form("Merge","A corporate parent needs every outside share.","merge",issuer,select("Target #",charters(s))));
+            }
+        }
+        return out;
+    }
+    public static List<Form> actions(Statement s,Claim d) {
+        List<Form> out=new ArrayList<>();
+        String terms=d.terms();
+        if(!d.action().isEmpty()) out.add(form(d.action(),terms,d.instruction()));
+        if(d.live() && d.holder()) {
+            Field firm=select("Recipient #",charters(s));
+            switch(Kind.valueOf(d.kind())) {
+                case CREDIT -> out.add(form("Pay Charter",terms,"exercise "+d.id(),firm));
+                case SHORT,FUTURE -> {
+                    if(d.margin()==0) out.add(form("Add Margin",terms,"margin "+d.id(),amount("Beads",1)));
+                    if(d.kind().equals("SHORT") && d.margin()>0) out.add(form("Return",terms,"return "+d.id()));
+                }
+                case LOAN,MORTGAGE,SAVINGS,BOND,SOVEREIGN,CONVERTIBLE -> {
+                    out.add(form("Assign",terms,"assign "+d.id(),firm));
+                    if(Set.of("BOND","SOVEREIGN","CONVERTIBLE").contains(d.kind())) {
+                        if(d.ask()>0) out.add(form("Unlist",terms,"unlist "+d.id()));
+                        out.add(form("List",terms,"list "+d.id(),amount("Sale Price",1)));
+                    }
+                }
+                default -> { }
+            }
+        }
+        return out;
+    }
+}

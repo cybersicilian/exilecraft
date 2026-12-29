@@ -54,6 +54,7 @@ public final class ExileCommons {
         modBus.addListener(CommonsRegistries::creativeTab);
         modBus.addListener(CommonsRegistries::capabilities);
         modBus.addListener(RoomViewNetwork::register);
+        modBus.addListener(com.cybersicilian.exile_commons.world.DeskNet::register);
         modBus.addListener(com.cybersicilian.exile_commons.world.TownBook::register);
         modBus.addListener(com.cybersicilian.exile_commons.world.MarketNews::register);
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_commons.world.MarketNews::tick);

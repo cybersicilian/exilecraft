@@ -1,0 +1,178 @@
+package com.cybersicilian.exile_commons.finance;
+
+import java.util.*;
+import static com.cybersicilian.exile_commons.finance.Exchange.*;
+import static java.lang.Math.*;
+
+/** A single character's branch statement. Never send the clearing book to a client. */
+public final class TradingDesk {
+    private TradingDesk() {}
+    public record Level(long price,long size) {}
+    public record Tick(long day,long price,long size) {}
+    public record Stock(String asset,String name,long issued,long owned,long free,long paid,long earnings,
+                        boolean director,boolean closed,List<Level> bids,List<Level> asks,List<Tick> tape) {}
+    public record Resting(int id,String asset,boolean bid,long units,long limit,long day) {}
+    public record Claim(int id,String asset,String kind,long units,long strike,long premium,long end,
+                        String issuer,boolean writer,boolean holder,boolean live,long ask,long collateral,long margin,long deadline) {
+        public boolean option() { return kind.equals("CALL") || kind.equals("PUT"); }
+        public String action() {
+            if(!live) return writer?"Close":option()?"Buy":"Take";
+            if(!holder && !writer) return "Purchase";
+            if(writer) return "";
+            if(option() || kind.equals("CONVERTIBLE")) return "Exercise";
+            if(margin>0) return "Margin";
+            return kind.equals("SHORT")?"Return":"";
+        }
+        public String instruction() {
+            return switch(action()) {
+                case "Buy","Take" -> "take "+id;
+                case "Margin" -> "margin "+id+" "+min(1_000_000,margin);
+                case "" -> "";
+                default -> action().toLowerCase(Locale.ROOT)+" "+id;
+            };
+        }
+        public String terms() {
+            String terms=kind+" "+units+" × "+asset+" @ "+strike+" · day "+end;
+            if(!option()) return terms+" · "+issuer+" · fee "+premium+" · escrow "+collateral+
+                (ask==0?"":" · listed for "+ask)+
+                (margin==0?"":" · add "+margin+(deadline<0?"":" before day "+deadline));
+            long face=multiplyExact(units,strike);
+            boolean call=kind.equals("CALL");
+            String cover=call?units+" shares":face+" beads";
+            String risk=writer?(call?"Delivery caps upside. Shares can fall to zero.":"Net loss up to "+max(0,face-premium)+" if assigned.") :
+                "Premium at risk. Exercise "+(call?"costs "+face+" beads.":"requires "+units+" shares.");
+            return terms+" · premium "+premium+" total · writer locks "+cover+". "+risk+
+                " Buyer net if exercised at value V = "+(call?"V − ":"")+face+(call?"":" − V")+" − "+premium+
+                " (V is the whole lot).";
+        }
+    }
+    /** Settled flows since record keeping began. Custody movements are never profits. */
+    public record Flows(long purchases,long sales,long dividends,long premiums) {
+        static final Flows EMPTY=new Flows(0,0,0,0);
+        Flows plus(Flows other) {
+            return new Flows(addExact(purchases,other.purchases),addExact(sales,other.sales),
+                addExact(dividends,other.dividends),addExact(premiums,other.premiums));
+        }
+    }
+    public record Statement(String town,long day,long ledger,long vault,Flows flows,List<Stock> stocks,
+                            List<Resting> orders,List<Claim> claims,int account,List<Integer> accounts,List<String> counters,
+                            Map<String,Long> quotes,Map<String,Long> stores,List<String> history,List<Integer> writs,
+                            long subscription,List<Integer> registrars,List<String> heirs) {
+        public String encode() {
+            String json=JSON.toJson(this);
+            require(json.length()<=230_000,"Statement too large. Read the paged register.");
+            return json;
+        }
+    }
+    public static Statement read(String json) { return JSON.fromJson(json,Statement.class); }
+    static void flow(Exchange b,String who,long cost,long sale,long dividend,long premium) {
+        if(who.startsWith("p") || who.startsWith("f")) b.flows.merge(who,new Flows(cost,sale,dividend,premium),Flows::plus);
+    }
+    static void stock(Exchange b,String buyer,String seller,long value) {
+        flow(b,buyer,value,0,0,0);
+        flow(b,seller,0,value,0,0);
+    }
+    private static List<Level> levels(Exchange b,String asset,boolean bid) {
+        var depth=new TreeMap<Long,Long>();
+        for(var o:b.orders.values()) if(o.bid()==bid && o.asset().equals(asset))
+            depth.merge(o.price(),o.units(),Math::addExact);
+        return (bid?depth.descendingMap():depth).entrySet().stream().limit(3)
+            .map(e->new Level(e.getKey(),e.getValue())).toList();
+    }
+    private static Claim claim(Exchange b,Contracts.Deal d,String who) {
+        boolean writer=d.writer().equals(who);
+        boolean liable=d.live() && !writer && (d.kind()==Contracts.Kind.SHORT || d.kind()==Contracts.Kind.FUTURE);
+        return new Claim(d.id(),d.asset(),d.kind().name(),d.units(),d.price(),d.fee(),d.end(),
+            d.writer().equals(TOWN)?"Town":d.writer().startsWith("f")?"Charter "+d.writer().substring(1):"Private",
+            writer,d.holder().equals(who),d.live(),b.resale.getOrDefault(d.id(),0L),
+            b.cash(lock(d.id())),liable?Contracts.margin(b,d):0,
+            liable && b.calls.containsKey(d.id())?b.calls.get(d.id())+1:-1);
+    }
+    public static Statement view(Exchange b,String principal,int account,String town,long ledger,List<String> heirs) {
+        require(account==0 || b.manages(principal,account),"Director only");
+        String who=account==0?principal:"f"+account;
+        var accounts=new ArrayList<Integer>();
+        accounts.add(0);
+        for(int id:b.firms.keySet()) if(b.manages(principal,id)) accounts.add(id);
+        var stocks=new ArrayList<Stock>();
+        for(var f:b.firms.values()) for(String prefix:List.of("c","p")) {
+            if(f.id==1 && prefix.equals("p")) continue;
+            String asset=prefix+f.id;
+            var owners=b.owners(asset);
+            long issued=(prefix.equals("p")?4:10)-owners.getOrDefault(f.key(),0L);
+            List<Tick> ticks=new ArrayList<>();
+            for(var t:b.tape.reversed()) if(t.asset().equals(asset)) {
+                ticks.addFirst(new Tick(t.day(),t.price(),t.units()));
+                if(ticks.size()==16) break;
+            }
+            stocks.add(new Stock(asset,f.id==1?BANK:f.kind.name()+" #"+f.id,issued,owners.getOrDefault(who,0L),
+                    b.get(who,asset),f.paid,f.earnings(),who.equals(f.director),f.failed,
+                    levels(b,asset,true),levels(b,asset,false),ticks));
+        }
+        var orders=b.orders.values().stream().filter(o->o.who().equals(who))
+                .map(o->new Resting(o.id(),o.asset(),o.bid(),o.units(),o.price(),o.day())).toList();
+        var claims=b.deals.values().stream().filter(d->d.writer().equals(who)||d.holder().equals(who)||
+            b.resale.containsKey(d.id()) || !d.live() && b.invited.getOrDefault(d.id(),who).equals(who))
+            .map(d->claim(b,d,who)).sorted(Comparator.comparingLong(Claim::end).thenComparingLong(Claim::strike)
+                .thenComparing(Claim::kind).thenComparingInt(Claim::id)).toList();
+        return new Statement(town,max(0,b.day),ledger,b.cash(who),b.flows.getOrDefault(who,Flows.EMPTY),stocks,orders,claims,account,
+            accounts,b.shops.available(b),b.quotes,b.holdings.getOrDefault(who,Map.of()),
+            b.statements.getOrDefault(who,List.of()),b.writs.held(principal),b.projects.mandates.getOrDefault(who,0L),
+            b.firms.values().stream().filter(Banking::registrar).map(f->f.id).toList(),heirs);
+    }
+
+    /** Run only after successful simulation. Quote actual fills and remaining collateral from that draft. */
+    public static String review(Exchange before,Exchange after,String who,String order,long ledger,long nextLedger) {
+        if(order.startsWith("manage ")) {
+            String[] parts=order.split(" ",3);
+            require(before.manages(who,Integer.parseInt(parts[1])),"Director only");
+            return "Charter #"+parts[1]+" · "+review(before,after,"f"+parts[1],parts[2],ledger,nextLedger);
+        }
+        String[] a=order.split(" ");
+        String title=order.substring(0,1).toUpperCase(Locale.ROOT)+order.substring(1);
+        String impact="Ledger "+ledger+" → "+nextLedger+" · vault "+before.cash(who)+" → "+after.cash(who);
+        String note=after.warning(order);
+        switch(a[0]) {
+            case "sell","buy" -> {
+                var rest=after.orders.get(before.next);
+                long open=rest==null?0:rest.units();
+                impact+="\nFilled "+(number(a[2])-open)+" · resting "+open+" · free "+a[1]+" "+
+                    before.get(who,a[1])+" → "+after.get(who,a[1]);
+            }
+            case "offer","take","exercise","close","return","margin" -> {
+                var d=a[0].equals("offer")?after.deals.get(before.next):before.deals.get((int)number(a[1]));
+                var c=claim(a[0].equals("offer")?after:before,d,who);
+                note=c.terms()+(c.option()?"":"\n"+Products.risk(c.kind())+
+                    (a[0].equals("take") || a[0].equals("offer")?" "+note:""));
+                impact+="\nFree "+d.asset()+" "+before.get(who,d.asset())+" → "+after.get(who,d.asset());
+                if(a[0].equals("offer") && !d.debt()) note+=" Premium arrives only if taken.";
+                if(d.debt()) note+=" Due "+(d.face()+d.fee())+" on day "+d.end()+".";
+                if(a[0].equals("exercise") && d.kind()==Contracts.Kind.CREDIT) note+=" Pay charter #"+a[2]+" "+d.face()+" now.";
+                if(a[0].equals("exercise")) note+=" Exercise ends the deed.";
+            }
+            case "forward" -> {
+                var d=after.deals.get(before.next);
+                note="Private to charter #"+a[1]+". Lock "+d.units()+" "+d.asset()+" now. If accepted, receive "+
+                    d.fee()+" on signing and "+d.face()+" at delivery on day "+d.end()+".";
+            }
+            case "assign" -> note="Give the entire claim and its recovery rights to charter #"+a[2]+" for no payment.";
+            case "list" -> note="Accept "+a[2]+" beads on sale. The buyer keeps repayment and collateral rights.";
+            case "stock","deliver" -> {
+                note="Physical stock · "+a[1]+" "+before.get(who,a[1])+" → "+after.get(who,a[1])+". Final at this quote.";
+            }
+            case "expand" -> note="Permanently spend ten company beads for one more unit of capacity.";
+            case "retain" -> note="Suspend automatic dividends until a distribution is ordered.";
+            case "elect" -> note="Common votes replace the director when a majority agrees.";
+            case "cancel" -> {
+                var o=before.orders.get((int)number(a[1]));
+                note="Release "+(o.bid()?o.price()*o.units()+" beads":o.units()+" "+o.asset())+" from the resting order.";
+            }
+            case "dividend" -> {
+                int id=(int)number(a[1]);
+                impact+="\nTotal paid "+(after.firm(id).paid-before.firm(id).paid);
+            }
+            default -> { }
+        }
+        return title+"\n"+impact+"\n"+note;
+    }
+}

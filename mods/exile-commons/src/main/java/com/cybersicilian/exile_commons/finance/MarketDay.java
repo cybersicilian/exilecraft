@@ -54,6 +54,7 @@ public final class MarketDay {
                 households.recover(b,p);
             }
         }
+        if(local) new InstitutionalOrders(b,c).trade();
         var candidates=people.stream().filter(p->p.fed&&!onDuty.contains(p.id)).toList();
         int crew=0;
         for(Firm f:List.copyOf(b.firms.values())) {
@@ -158,6 +159,14 @@ public final class MarketDay {
             String a="c"+f.id;
             long held=b.get(p.id,a);
             if(b.orders.values().stream().anyMatch(o->o.asset().equals(a) && o.who().equals(p.id))) continue;
+            if(held>0 && risk<24 && f.earnings()>f.paid && b.get(p.id,"p"+f.id)==0) {
+                Order preferred=b.best("p"+f.id,false,p.id);
+                if(preferred!=null && preferred.price()<=b.cash(p.id)/2 && preferred.price()<=f.earnings()-f.paid &&
+                        b.best("p"+f.id,false,"")==preferred) {
+                    b.order(p.id,"p"+f.id,true,1,preferred.price());
+                    return;
+                }
+            }
             if(held>0) {
                 b.elect(p.id,f,p.id);
                 if((p.mood<45 || b.danger>risk+40 || c.day%5==0) && !p.id.equals(f.director)) {
@@ -173,6 +182,11 @@ public final class MarketDay {
             Order ask=b.best(a,false,p.id);
             if(held<3 && ask!=null && ask.price()<=min(b.cash(p.id),ceiling)) {
                 b.order(p.id,a,true,1,ask.price()); break;
+            }
+            if(held<2 && ceiling>=2 && b.cash(p.id)>=ceiling && (ask==null || ask.price()>ceiling) &&
+                    (p.id.equals(f.clerk) || f.earnings()>f.paid) && ceiling<=1_000_000) {
+                b.order(p.id,a,true,1,ceiling);
+                break;
             }
         }
     }
@@ -223,12 +237,7 @@ public final class MarketDay {
     private void operate(Firm f,Resident worker,Conditions c) {
         String who=f.key();
         if(c.shut || !worker.fed || shortage && f.kind==Trade.VENTURE) return;
-        String input=switch(f.kind) {
-            case VENTURE -> "grain";
-            case WORKSHOP -> "timber";
-            case FACTORY -> "ore";
-            default -> "produce";
-        };
+        String input=InstitutionalOrders.input(f.kind);
         String output=switch(f.kind) {
             case VENTURE -> "ore";
             case WORKSHOP -> "furniture";
@@ -247,17 +256,21 @@ public final class MarketDay {
                 take(b,who,d); break;
             }
         }
-        long count=min(f.scale,Banking.liquid(b,f)/(cost+wage+toll));
-        count=min(count,b.get(TOWN,input));
+        // Delivered forward, futures and documentary credit stock belongs to the
+        // firm. Its purchase was booked at settlement. Never charge for it twice.
+        long cash=Banking.liquid(b,f);
+        long held=min(min(f.scale,b.get(who,input)),cash/(wage+toll));
+        long buy=min(min(f.scale-held,b.get(TOWN,input)),(cash-held*(wage+toll))/(cost+wage+toll));
+        long count=held+buy;
         if(f.kind==Trade.TRADER && c.roads==0) count=0;
         if(local && count>0) {
-            b.send(TOWN,who,input,count);
+            b.send(TOWN,who,input,buy);
             b.change(who,input,-count);
-            b.pay(who,TOWN,cost*count);
+            b.pay(who,TOWN,cost*buy);
             b.pay(who,worker.id,wage*count);
             b.pay(who,HOARD,toll*count);
             income(b,HOARD,toll*count);
-            f.wages+=wage*count; f.inputs+=cost*count; f.fees+=toll*count;
+            f.wages+=wage*count; f.inputs+=cost*buy; f.fees+=toll*count;
             f.clerk=worker.id; f.lastRun=b.day;
             boolean lost=f.kind==Trade.VENTURE && new Random(c.salt^((long)f.id<<32)^c.day*7919).nextInt(100)<b.danger;
             if(lost) {

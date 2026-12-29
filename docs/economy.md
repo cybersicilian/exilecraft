@@ -457,6 +457,14 @@ Recorded in `docs/progression/DESIGN-CALLS.md` § The economy's needs and wants.
 
 Crouch and use the top of a Town Ledger or a market board. You can also crouch and show paper to an available adult resident, select **The Eternal Hoard** on the local Ledger town page, or use `/finance` in town. The drawer still handles withdrawals. An old line under the bank's name reads *Formerly Lehman Brother's*. Vellum prefers a liquid reserve. Tithe will underwrite a venture while the ink is still wet.
 
+**The Counting House.** Select **Personal** to switch to a charter you direct. The selected account supplies cash and collateral. **Stocks** shows common and preferred issues, the latest sixteen prints and the best three price levels on each side. Choose a security, then **Buy** or **Sell**. Change quantities and limits with the step controls. An unmatched order stays in custody. **Portfolio** shows positions, resting orders, exposed contracts and the latest sixteen receipts. Use **Orders** to cancel. The cash totals cover recorded trades, dividends and option premiums since the account began keeping records.
+
+**Options** shows calls and puts by expiry and strike. The premium covers the entire lot. Write against available shares or cash, buy an open offer or exercise a right before its deadline. **Contracts** lists open deeds, bond sales, goods and your signed terms. Use **New Contract or Charter** for deposits, borrowing, shipments, insurance, public subscriptions, a new firm or an expedition. A charter director can file an expedition return from the personal account. A treasury can commission work or raise debt on its own.
+
+**Review** asks the branch to calculate the actual trade. **Sign This Receipt** confirms it within thirty seconds. A changed book requires a fresh quote. Vellum calls this the grace period. Tithe charges interest on the word “grace”.
+
+A producer can use deliveries when local supplies run out. A trader can finance a delivery from existing stores. A fund can buy protection and a broker can borrow shares to sell into a funded bid. A closing road, an empty vault or a missing buyer can prevent the deal entirely.
+
 Put beads into your character's town account at the desk first. Use the following instructions after `/finance`. Use the page arrows or `page 2` to move through the register. Financial instructions preview the result. The signature expires after 30 seconds or when the account or register changes. Crouch-use refers to the usual default controls.
 
 | Instruction | What Happens |

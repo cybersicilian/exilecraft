@@ -67,6 +67,8 @@ final class Contracts {
                     }
                     default -> throw new IllegalArgumentException("Settles at maturity");
                 }
+                if(d.kind==Kind.CALL) TradingDesk.stock(b,who,d.writer,d.face());
+                if(d.kind==Kind.PUT) TradingDesk.stock(b,d.writer,who,d.face());
                 b.release(escrow,who); remove(b,d);
             }
             case "return" -> {
@@ -151,6 +153,12 @@ final class Contracts {
                 default -> { }
             }
             b.pay(who,d.writer,d.fee);
+            b.entry(d.writer,d.kind+" #"+d.id+" signed · fee +"+d.fee);
+            b.entry(who,d.kind+" #"+d.id+" signed · fee −"+d.fee);
+            if(d.kind==Kind.CALL || d.kind==Kind.PUT) {
+                TradingDesk.flow(b,who,0,0,0,-d.fee);
+                TradingDesk.flow(b,d.writer,0,0,0,d.fee);
+            }
             income(b,d.writer,d.fee);
             expense(b,who,d.fee);
         }
@@ -176,6 +184,11 @@ final class Contracts {
         b.deals.put(d.id,d.sign(who,d.opened));
     }
     static void remove(Exchange b,Deal d) {
+        if(d.live() && !d.debt()) {
+            String event=d.kind+" #"+d.id+(d.end<=b.day?" matured":" closed");
+            b.entry(d.holder,event);
+            b.entry(d.writer,event);
+        }
         if(d.kind==Kind.WRIT) b.writs.expire(b,d);
         b.deals.remove(d.id); b.invited.remove(d.id); b.calls.remove(d.id);
         b.resale.remove(d.id); b.basis.remove(d.id); b.lastSale.remove(d.id);
@@ -236,6 +249,8 @@ final class Contracts {
                         // Toll collectors are civil servants unless the higher rider was paid.
                         boolean disputed=venture.lastLoss%3==0 && d.fee*4<d.face();
                         if(!disputed) { b.pay(e,h,d.face()); income(b,h,d.face()); expense(b,w,d.face()); }
+                        b.entry(h,disputed?"Claim disputed · toll exclusion":"Claim paid "+d.face());
+                        b.entry(w,disputed?"Toll exclusion upheld":"Claim paid "+d.face());
                         venture.report(disputed?News.DISPUTE:News.RECOVERY,b.day);
                     }
                 }

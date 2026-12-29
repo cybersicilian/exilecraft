@@ -4,6 +4,7 @@ import com.cybersicilian.exile_commons.ExileCommons;
 import com.cybersicilian.exile_commons.economy.trade.TownTrade;
 import com.cybersicilian.exile_commons.economy.Market;
 import com.cybersicilian.exile_commons.finance.Exchange;
+import com.cybersicilian.exile_commons.finance.TradingDesk;
 import com.cybersicilian.exile_commons.finance.MarketDay;
 import com.cybersicilian.exile_commons.town.Settlement;
 import com.cybersicilian.exile_core.character.Characters;
@@ -39,16 +40,45 @@ final class CountingHouse {
         p.sendSystemMessage(Component.literal(label).withStyle(s->s.withUnderlined(true).withColor(0xF3CC78)
                 .withClickEvent(new ClickEvent(submit?ClickEvent.Action.RUN_COMMAND:ClickEvent.Action.SUGGEST_COMMAND,PREFIX+instruction))));
     }
-    static void open(ServerPlayer p) { use(p,""); }
-    private static int use(ServerPlayer p,String input) {
+    static void open(ServerPlayer p) { use(p,"desk"); }
+    static void dismiss(ServerPlayer p) { pending.remove(p); }
+    private static int use(ServerPlayer p,String input) { return use(p,input,null); }
+    private static boolean statement(ServerPlayer p,DeskNet.Window w,Exchange b,String town,long balance,String msg,String receipt) {
+        var roster=SleeperRegister.get(p.server).find(p.getUUID());
+        List<String> heirs=roster==null?List.of():roster.sleepers().stream().filter(s->s.created()&&!w.character.equals(s.id()))
+            .map(s->s.name()).limit(64).toList();
+        var view=TradingDesk.view(b,key(w.character),w.account,town,balance,heirs);
+        return DeskNet.send(p,w,b,view,msg,receipt);
+    }
+    static int use(ServerPlayer p,String input,DeskNet.Window w) {
         try {
-            Exchange.require(!p.isSpectator() && Characters.created(p),"Choose a living character first");
+            Exchange.require(!p.isSpectator() && p.isAlive() && Characters.created(p),"Choose a living character first");
             var data=SettlementData.get(p.server);
             var t=data.townAt(p.serverLevel(),p.blockPosition()).orElseThrow(()->new IllegalArgumentException("Visit a town first"));
             UUID id=Characters.id(p);
             String who=key(id);
             long balance=data.balance(t,id);
             Exchange book=t.finance;
+            if(w==null && input.equals("desk")) {
+                pending.remove(p);
+                if(statement(p,new DeskNet.Window(id,t.settlement.id),book,t.settlement.name,balance,"","")) return 1;
+                input="";
+            }
+            if(w!=null) {
+                Exchange.require(w.valid(id,t.settlement.id,p.server.getTickCount()),"Window expired. Reopen the local Ledger.");
+                if(input.startsWith("view ")) {
+                    int account=Integer.parseInt(input.substring(5));
+                    Exchange.require(account==0 || book.manages(who,account),"Director only");
+                    pending.remove(p);
+                    w.account=account;
+                    statement(p,w,book,t.settlement.name,balance,"","");
+                    return 1;
+                }
+                Exchange.require(input.equals(input.strip()) && !input.isBlank() && !input.startsWith("page ") && !input.equals("help")
+                        && !input.startsWith("manage ") && (w.account==0 || book.manages(who,w.account)),"Reopen your account");
+                Exchange.require(w.revision==book.revision,"Book changed. Refresh and review again.");
+                if(w.account>0 && !input.startsWith("sign ")) input="manage "+w.account+" "+input;
+            }
             if(input.isBlank() || input.startsWith("page ")) {
                 int page=input.isBlank()?1:Integer.parseInt(input.substring(5));
                 var rows=book.page(who);
@@ -58,6 +88,7 @@ final class CountingHouse {
                 rows.stream().skip((page-1)*9L).limit(9).forEach(line->p.sendSystemMessage(Component.literal(line)));
                 if(page>1) action(p,"← Previous Page","page "+(page-1),true);
                 if(page<pages) action(p,"Next Page → "+(page+1)+" / "+pages,"page "+(page+1),true);
+                action(p,"Stocks, Options and Contracts","desk",true);
                 action(p,"↓ Deposit","deposit 10",false);
                 action(p,"↑ Withdraw","withdraw 10",false);
                 action(p,"⚒ Charter an Expedition","found venture 2",false);
@@ -91,8 +122,9 @@ final class CountingHouse {
             }
             var draft=book.draft();
             if(draft.day<0) draft.day=Math.max(0,p.server.overworld().getDayTime()/24000L);
-            String order=input.strip().toLowerCase(Locale.ROOT);
-            if(order.startsWith("file ") || order.contains(" take ")) Exchange.require(
+            String order=input.strip().toLowerCase(Locale.ROOT).replaceAll(" +"," ");
+            if(order.startsWith("file ") || order.contains(" take ") || order.startsWith("take ") ||
+                    order.matches("(manage [0-9]+ )?(exercise|return|margin|purchase|close|assign|list|unlist|offer|forward) .*")) Exchange.require(
                     draft.day>=p.server.overworld().getDayTime()/24000L,"Wait for the market to open for the day");
             if(order.contains(" sponsor ")) Exchange.require(local(),"An active local counter is required");
             if(order.startsWith("relief ")) Exchange.require(local(),"The treasury is not local");
@@ -104,41 +136,54 @@ final class CountingHouse {
                 Exchange.require(matches.size()==1,"Name one other sleeper on your register");
                 order="will "+key(matches.getFirst().id());
             }
-            String good=null;
+            String good=null,spotActor=who,spotOrder=order;
+            if(order.matches("manage [0-9]+ (stock|deliver) .*")) {
+                var parts=order.split(" ",3);
+                int issuer=Integer.parseInt(parts[1]);
+                Exchange.require(book.manages(who,issuer),"Director only");
+                spotActor="f"+issuer;
+                spotOrder=parts[2];
+            }
             long delta=0,cost=0,after=balance;
             var market=t.settlement.market;
-            if(order.startsWith("stock ")||order.startsWith("deliver ")) {
-                String[] parts=order.split(" +");
+            if(spotOrder.startsWith("stock ")||spotOrder.startsWith("deliver ")) {
+                String[] parts=spotOrder.split(" +");
                 Exchange.require(parts.length==3 && local(),"Local market required. Try stock grain 1");
                 good=parts[1];
                 var commodity=DailyTick.goods.get(good).orElseThrow(()->new IllegalArgumentException("No local quote"));
                 long qty=Long.parseLong(parts[2]);
-                delta=order.startsWith("stock ")?-qty:qty;
+                delta=spotOrder.startsWith("stock ")?-qty:qty;
                 Exchange.require(qty>0 && qty<=100,"Choose 1 to 100 units");
                 var trial=new Market(market.treasury());
                 trial.setRingFactor(market.ringFactor());
                 trial.setStock(good,market.stock(good));
                 double target=t.settlement.target(commodity);
-                Market.Trade lot=delta<0?trial.buyFromTown(commodity,(int)qty,target,1,book.cash(who)):
+                Market.Trade lot=delta<0?trial.buyFromTown(commodity,(int)qty,target,1,book.cash(spotActor)):
                         trial.sellToTown(commodity,(int)qty,target,1);
                 Exchange.require(lot.units()==qty && (delta>0 || trial.stock(good)>=t.settlement.keep(commodity)),
                         "Not enough unreserved stock or cash");
-                cost=draft.spot(who,good,qty,lot.coins(),(long)market.stock(good),market.treasury(),delta<0);
+                cost=draft.spot(spotActor,good,qty,lot.coins(),(long)market.stock(good),market.treasury(),delta<0);
             } else after=draft.act(who,balance,book.revision,order);
             if(!book.writs.carries(who) && draft.writs.carries(who))
                 for(var other:data.towns()) Exchange.require(other==t || !other.finance.writs.carries(who),
                         "Report your other expedition first");
-            String result="Ledger "+balance+" → "+after+" · free vault "+book.receipt(who)+" → "+draft.receipt(who);
+            String result="Ledger "+balance+" → "+after+" · free vault "+book.receipt(spotActor)+" → "+draft.receipt(spotActor);
+            String seal=who+"|"+order+"|"+result+"|"+cost+"|"+draft.day;
             if(!signing) {
                 UUID nonce=UUID.randomUUID();
-                pending.put(p,new Signature(nonce,t.settlement.id,book.revision,balance,input,who+result,p.server.getTickCount()+600));
+                pending.put(p,new Signature(nonce,t.settlement.id,book.revision,balance,input,seal,p.server.getTickCount()+600));
+                if(w!=null) {
+                    statement(p,w,book,t.settlement.name,balance,TradingDesk.review(book,draft,who,
+                        order.startsWith("will ")?input:order,balance,after),nonce.toString());
+                    return 1;
+                }
                 p.sendSystemMessage(Component.literal(input+"\n"+result+"\n"+draft.warning(order)));
                 var original=new HashSet<>(book.page(who));
                 for(String line:draft.page(who)) if(!original.contains(line)) p.sendSystemMessage(Component.literal(line));
                 action(p,"✎ Sign Within 30 Seconds","sign "+nonce,true);
                 return 1;
             }
-            Exchange.require(sig.result.equals(who+result),"Quote changed. Preview again");
+            Exchange.require(sig.result.equals(seal),"Quote changed. Preview again");
             if(good!=null) {
                 market.addTreasury(cost);
                 market.addStock(good,delta);
@@ -146,9 +191,17 @@ final class CountingHouse {
             if(after!=balance) t.accounts.put(id,after);
             t.finance=draft;
             data.setDirty();
-            p.sendSystemMessage(Component.literal("Sealed · "+result));
+            if(w!=null) {
+                if(w.account!=0 && !draft.manages(who,w.account)) w.account=0;
+                statement(p,w,draft,t.settlement.name,after,"Sealed · "+input,"");
+            } else p.sendSystemMessage(Component.literal("Sealed · "+result));
             return 1;
         } catch(IllegalArgumentException|ArithmeticException ex) {
+            if(w!=null) {
+                pending.remove(p);
+                DeskNet.reject(p,w,"Unsigned · "+ex.getMessage());
+                return 0;
+            }
             p.sendSystemMessage(Component.literal("Unsigned · "+ex.getMessage()+" · /finance help"));
             return 0;
         }

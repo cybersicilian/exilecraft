@@ -41,6 +41,14 @@ public final class Exchange {
     Map<Integer,String> invited=new TreeMap<>();
     Map<Integer,Long> resale=new TreeMap<>(),basis=new TreeMap<>(),lastSale=new TreeMap<>();
     Map<Integer,Long> calls=new TreeMap<>();
+    Map<String,List<String>> statements=new TreeMap<>();
+    void entry(String who,String note) {
+        if(!who.startsWith("p") && !who.startsWith("f")) return;
+        var rows=statements.computeIfAbsent(who,k->new ArrayList<>());
+        rows.addFirst("Day "+day+" · "+note);
+        if(rows.size()>16) rows.removeLast();
+    }
+    Map<String,TradingDesk.Flows> flows=new TreeMap<>();
     List<Print> tape = new ArrayList<>();
     public Map<String,String> heirs = new TreeMap<>();
     Map<String,Long> quotes = new TreeMap<>();
@@ -68,6 +76,8 @@ public final class Exchange {
         // Gson instantiates insertion-ordered maps for interface fields. Restore
         // canonical order before elections, NPC selection and subsequent saves.
         x.firms=new TreeMap<>(x.firms);
+        x.statements=new TreeMap<>(x.statements);
+        x.flows=new TreeMap<>(x.flows);
         x.orders=new TreeMap<>(x.orders);
         x.deals=new TreeMap<>(x.deals);
         x.invited=new TreeMap<>(x.invited);
@@ -203,6 +213,7 @@ public final class Exchange {
         change(f.key(),"p"+f.id,4);
         send(f.key(),who,"c"+f.id,2);
         pay(who,f.key(),multiplyExact(2,price));
+        TradingDesk.stock(this,who,f.key(),multiplyExact(2,price));
         print("c"+f.id,price,2,true);
         order(f.key(),"c"+f.id,false,8,price);
         order(f.key(),"p"+f.id,false,4,addExact(price,1));
@@ -234,6 +245,9 @@ public final class Exchange {
             pay(lock(buy?id:m.id),seller,multiplyExact(size,m.price));
             send(lock(buy?m.id:id),buyer,asset,size);
             if(buy && limit>m.price) pay(lock(id),who,multiplyExact(size,limit-m.price));
+            entry(buyer,"Bought "+size+" "+asset+" @ "+m.price);
+            entry(seller,"Sold "+size+" "+asset+" @ "+m.price);
+            TradingDesk.stock(this,buyer,seller,multiplyExact(size,m.price));
             print(asset,m.price,size,seller.equals(f.key()));
             orders.remove(m.id);
             if(size<m.units) orders.put(m.id,new Order(m.id,m.who,asset,m.bid,m.price,m.units-size,m.day));
@@ -283,6 +297,8 @@ public final class Exchange {
             for(var e:owners(key).entrySet()) if(!e.getKey().equals(f.key())) {
                 long amount=each*e.getValue();
                 pay(f.key(),e.getKey(),amount);
+                entry(e.getKey(),key+" dividends +"+amount);
+                TradingDesk.flow(this,e.getKey(),0,0,amount,0);
                 available-=amount; f.paid+=amount;
             }
             f.report(News.DIVIDEND,day);
@@ -296,6 +312,8 @@ public final class Exchange {
     public void inherit(String dead,String heir) {
         require(!dead.equals(heir),"Self inheritance");
         release(dead,heir);
+        statements.remove(dead);
+        flows.remove(dead); // the heir receives title, not the deceased’s trade history
         orders.replaceAll((i,o)->o.who.equals(dead)?new Order(i,heir,o.asset,o.bid,o.price,o.units,o.day):o);
         resale.keySet().removeIf(i->deals.get(i).holder().equals(dead));
         deals.replaceAll((i,d)->d.inherit(dead,heir));
@@ -319,6 +337,14 @@ public final class Exchange {
         addExact(treasury,cost);
         change(who,CASH,-cost);
         change(who,good,buy?units:-units);
+        if(who.startsWith("f")) {
+            Firm f=firm(Integer.parseInt(who.substring(1)));
+            if(buy) {
+                require(cash(who)>=f.reserve+Contracts.due(this,who),"Cash committed to wages and creditors");
+                f.inputs=addExact(f.inputs,value);
+            } else Contracts.income(this,who,value);
+        }
+        entry(who,(buy?"Bought ":"Delivered ")+units+" "+good+" for "+value);
         revision++;
         audit();
         return cost;
@@ -351,6 +377,7 @@ public final class Exchange {
                     "Repayment "+addExact(d.face(),d.fee())+" subject to default. Pledged assets can be seized.":
                     "Fee "+d.fee()+" paid on signing by the taker. Collateral stays locked. Rights expire at dawn.");
             }
+            case "stock","deliver" -> "Final delivery against the signed town quote.";
             case "will" -> "Assets, orders and debts pass together when this sleeper leaves the register.";
             case "file" -> "Release the award and publish the outcome. The venture keeps only the balance after wages, restitution and its signing fee.";
             case "sponsor" -> "Seven days at "+a[1]+". Pay the town four beads and the keeper two now. Earn one per twenty in receipts. A change of keeper suspends commissions. No refund if the shop closes.";
@@ -372,6 +399,15 @@ public final class Exchange {
     }
     public List<String> page(String who) { return Gazette.page(this,who); }
 
+    public boolean manages(String who,int id) {
+        Firm f=firms.get(id);
+        if(f==null || f.failed || id==1) return false;
+        if(who.equals(f.director)) return true;
+        if(!f.director.startsWith("f")) return false;
+        Firm parent=firms.get(Integer.parseInt(f.director.substring(1)));
+        return parent!=null && !parent.failed && who.equals(parent.director);
+    }
+
     /** A draft may be discarded after any error. The caller supplies the authentic Ledger balance. */
     public long act(String who,long balance,long expected,String request) {
         require(revision==expected,"The book changed. Read it again");
@@ -392,8 +428,7 @@ public final class Exchange {
             String actor=who;
             if(op.equals("manage")) {
                 Firm f=firm((int)number(a[1]));
-                require((f.director.equals(who) || f.director.startsWith("f") &&
-                    firm(Integer.parseInt(f.director.substring(1))).director.equals(who)) && f.id!=1 && a.length>=4,"Director only");
+                require(manages(who,f.id) && a.length>=4,"Director only");
                 actor=f.key();
                 a=Arrays.copyOfRange(a,2,a.length);
                 op=a[0];
