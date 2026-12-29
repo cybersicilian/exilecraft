@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 06:40 MST, by codex-mcp-client: #3790 Humble villages use wattle doors and straw beds. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 06:42 MST, by codex-mcp-client: #3804 #3798 Food UI 681bb15796 separates labels and shows Cal on hover. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-29 · Food #3804** · Hover shows Cal and nutrients. Alt+Ledger opens Meals. 44 tests passed. Paired .9 check pending.
+
 **2026-12-29 · [Nightly .9 server source](https://github.com/cybersicilian/exilecraft/issues/3798)** · Eight .8 ticket and generated-sign sources carried into main with Chunky backpressure. Compile paired jars from current source. Check busy settlements and fresh terrain before release.
 
 **2026-12-29 · [Village shelter #3790](https://github.com/cybersicilian/exilecraft/issues/3790)** · Humble settlements use wattle doors and straw beds. Straw bed heads count as homes. Furniture remains recoverable. 12 locality tests and 187 layouts across 15 regions passed. Check resident claims and theft in Survival.
@@ -123,7 +125,7 @@ Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{early
 
 - Human, S, #3806 — Follow a regional road to the seat and compare surfaces after reload.
 
-- Human, S, #3804 — Check the last calorie, XP and Alt+J on paired .9.
+- Human, S, #3804 — Check compact labels, full/half hover, last calorie and Meals on paired .9.
 
 - Human, S, #3800 — Check the Towns spread and both shortcuts in .9.
 
@@ -442,6 +444,8 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - [December 27 and earlier decisions](docs/handoff/earlier-checks-and-decisions-2026-12-28.md#earlier-decisions).
 
 ## Deltas
+
+- **2026-12-29 06:42 MST** · codex-mcp-client · `h-c45dae` — #3804 #3798 Food UI 681bb15796 separates labels and shows Cal on hover. **Next:** Check paired .9 HUD, full and half servings and Meals.
 
 [29 December through 06:29 MST](docs/handoff/deltas-2026-12-29-through-0629.md)
 
