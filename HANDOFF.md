@@ -88,7 +88,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · [Economic Observatory](libs/exile-sim/observatory/README.md)** · 244cd26a3e labels public markets by village, nearby pin or chunk centre across the Almanac. 6c2018946. Seattle live boards, 26/26 visible quotes and 643/643 opening prices matched on days 59–61. Native and served replay agree. Day 61 had one copper less than forecast. Pair the game, database and viewer and trace dawn transactions in [#3798](https://github.com/cybersicilian/exilecraft/issues/3798).
 
-**2026-12-29 · [Mechanics Audit #1821](https://github.com/cybersicilian/exilecraft/issues/1821)** · [Review](tools/skills/mechanics_review.tsv) covers 1,617 perks and 356 feats. h-2d6f65 #3461 · 208 further reviews (60 corrections). 950 open. Include Core and Frontier weather and glare, Compat dodges, dash, sleep, meals, spellcraft, town, rail and workstation changes. Continue #3461 and #3749 with `python3 tools/skills/check_mechanics.py --open`. Pair Core, Compat and Monster Expansion for #3798. Run hand_work and perk_verbs before acceptance.
+**2026-12-29 · #1821 #3461 #3749** [Audit](tools/skills/mechanics_review.tsv) · h-2d6f65 · 950 open at 0c8a107db. See feats.json for later isolated work. [Controls](docs/progression/DESIGN-CALLS.md#perk-controls-and-verification-2026-12-28-3461) · hand_work and perk_verbs pending.
 
 **2026-12-29** — [#3825](https://github.com/cybersicilian/exilecraft/issues/3825) adds workshop recipes across 14 families. Mechanical Crafters produce larger batches of bars, ordinary rails, glass panes and carpets. Pure Java tests and offline recipe replay passed. Combined game checks remain with #3798.
 
@@ -103,8 +103,6 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 **2026-12-29 · House of Boul #3823** · Eleven assignments 6428b5b3a. City #3834 needs the .10 data pack in pack/tools/nightly-10/house-of-boul. Play pending.
 
 **2026-12-29 · [Construction and Joinery #3819](https://github.com/cybersicilian/exilecraft/issues/3819)** · Fitted hand recipes and powered wood profiles at recipe load. Offline replay only.
-
-**2026-12-29 · [Skill Perks #1821](https://github.com/cybersicilian/exilecraft/issues/1821)** · [Field gear, sentries, summons, artillery and collectors](docs/progression/DESIGN-CALLS.md#perk-controls-and-verification-2026-12-28-3461). Combined play checks pending.
 
 **2026-12-29 · Corner Posts #3816** · Aim at any finished corner for a slate with footprint and live height (↕). Check all four with a low roof in #3798.
 
