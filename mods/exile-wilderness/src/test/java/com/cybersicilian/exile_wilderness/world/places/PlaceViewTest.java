@@ -56,20 +56,18 @@ class PlaceViewTest {
 
     @Test
     void transferIsOrderedAndBounded() {
-        var pair = new PhotoPair();
-        byte[] a = sample(610000), b = sample(573123);
-        int[] n = {0};
-        PhotoPair.send(a,b,part -> {
-            assertTrue(pair.add(n[0],a.length,a.length + b.length,part));
-            n[0] += part.length;
-        });
-        assertTrue(pair.complete());
-        assertArrayEquals(a,pair.first());
-        assertArrayEquals(b,pair.second());
-        assertFalse(pair.add(0,3,7,new byte[1]));
-        assertFalse(new PhotoPair().add(0,1,PlaceView.MAX_BYTES + 2,new byte[1]));
-        assertFalse(new PhotoPair().add(0,Integer.MAX_VALUE,2,new byte[1]));
-        assertFalse(new PhotoPair().add(0,1,2,new byte[3]));
-        assertFalse(new PhotoPair().add(3,1,4,new byte[1]));
+        var upload = new PhotoUpload();
+        byte[] a = sample(PlaceView.MAX_BYTES);
+        PhotoUpload.send(a, (offset, part) -> assertTrue(upload.add(offset, a.length, part)));
+        assertArrayEquals(a, upload.complete());
+        assertFalse(upload.add(0, 1, new byte[1]));
+        assertFalse(new PhotoUpload().add(0, PlaceView.MAX_BYTES + 2, new byte[1]));
+        assertFalse(new PhotoUpload().add(0, Integer.MAX_VALUE, new byte[1]));
+        assertFalse(new PhotoUpload().add(0, 2, new byte[3]));
+        assertFalse(new PhotoUpload().add(3, 4, new byte[1]));
+        var partial = new PhotoUpload();
+        assertTrue(partial.add(0, 30001, new byte[30000]));
+        assertNull(partial.complete());
+        assertFalse(partial.add(30000, 30002, new byte[2]));
     }
 }

@@ -55,7 +55,7 @@ public final class PlaceDiscovery {
     public static final String KEY = "exile_wilderness:places";
 
     /** Where each player last was, so a name shows when it changes and not every check, and what they were last sent. */
-    private record Here(Region.Key region, String held, long water, String land, String peak, String site, PlaceSync sent) {
+    private record Here(Region.Key region, String held, long water, String land, String peak, String site, PlaceAlbum.Site photo, PlaceSync sent) {
     }
 
     /** How far the compass bar marks discovered places, and how many at most. */
@@ -70,9 +70,25 @@ public final class PlaceDiscovery {
 
     private static final MusicSource LANDMARK = new MusicSource(MusicLayer.PLACE, "exile_wilderness:landmark");
 
-    static PlaceSync current(ServerPlayer player) {
+    static PlaceAlbum.Site photo(ServerPlayer player) {
         Here here = HERE.get(player.getUUID());
-        return here == null ? PlaceSync.EMPTY : here.sent();
+        if (here == null || here.photo() == null) return null;
+        return here.photo().subject().dimension().equals(player.level().dimension().location().toString()) ? here.photo() : null;
+    }
+
+    private static void update(ServerPlayer player, Here was, Here now) {
+        if (now.equals(was)) return;
+        HERE.put(player.getUUID(), now);
+        if (!java.util.Objects.equals(was.photo(), now.photo())) PhotoNetwork.arrived(player, now.photo());
+    }
+
+    /** Match the IDs used by PlaceMaps, including when the approach or crossing differs. */
+    private static PlaceAlbum.Site subject(PlaceView view, String id) {
+        return view == null || id == null ? null : new PlaceAlbum.Site(view, ExileWilderness.MODID + ":" + id);
+    }
+
+    private static String foundPhoto(ServerPlayer player, String key) {
+        return key != null && Discoveries.firstBy(player.server, key) != null ? "found/" + key : null;
     }
 
     private static String landmark(ServerPlayer player) {
@@ -101,7 +117,7 @@ public final class PlaceDiscovery {
         Discoveries.visit(player);
         if (player.tickCount % 20 != 10) return;
         Geography g = Places.of(player.serverLevel());
-        Here was = HERE.getOrDefault(player.getUUID(), new Here(null, null, 0, null, null, null, PlaceSync.EMPTY));
+        Here was = HERE.getOrDefault(player.getUUID(), new Here(null, null, 0, null, null, null, null, PlaceSync.EMPTY));
         if (g == null) {
             // Out of the overworld: no regions, waters or lands, but its villages and landmarks, and their marks (#2760).
             village(player, null, player.blockPosition());
@@ -115,8 +131,9 @@ public final class PlaceDiscovery {
                     : new PlaceSync(building, inner == null ? "" : inner, "", "", by == null ? "" : by, marks, foes[0], foes[1]);
             if (!sync.equals(was.sent())) {
                 PacketDistributor.sendToPlayer(player, sync);
-                HERE.put(player.getUUID(), new Here(null, null, 0, null, null, null, sync));
             }
+            PlaceView view = PlaceView.of(player.level().dimension().location().toString(), sync);
+            update(player, was, new Here(null, null, 0, null, null, null, subject(view, foundPhoto(player, innerKey)), sync));
             return;
         }
         BlockPos pos = player.blockPosition();
@@ -125,6 +142,7 @@ public final class PlaceDiscovery {
         // Kept until the region under you is known; none carried in from another dimension.
         int levelFrom = regionKey == null ? 0 : was.sent().levelFrom(), levelTo = regionKey == null ? 0 : was.sent().levelTo();
         String peakKey = null;
+        String peakName = null;
         // A privileged place (the Grove of Einhar round the Foundry) stands where the region would: named, found and
         // credited in its stead; the generated region under it is neither (docs/grove-of-einhar.md).
         Optional<Privileged> held = PrivilegedPlaces.at(pos.getX(), pos.getZ());
@@ -159,6 +177,7 @@ public final class PlaceDiscovery {
             }
             Region.Peak peak = r.peak();
             if (peak != null && Math.abs(pos.getX() - peak.x()) <= PEAK_REACH && Math.abs(pos.getZ() - peak.z()) <= PEAK_REACH) {
+                peakName = peak.name();
                 peakKey = "peak:" + r.key().id();
                 if (!peakKey.equals(was.peak())) { // on reaching the top, not every second spent on it
                     arrive(player, peakKey, peak.name(), "peak", new BlockPos(peak.x(), peak.y(), peak.z()),
@@ -214,10 +233,24 @@ public final class PlaceDiscovery {
         if (!sync.equals(was.sent())) {
             PacketDistributor.sendToPlayer(player, sync);
         }
-        Here now = new Here(regionKey, heldKey, waterId, landKey, peakKey, siteKey, sync);
-        if (!now.equals(was)) {
-            HERE.put(player.getUUID(), now);
+        String dimension = player.level().dimension().location().toString();
+        PlaceView view = PlaceView.of(dimension, sync);
+        String id = inner != null ? foundPhoto(player, innerKey)
+                : !waterName.isBlank() ? "water/" + waterId
+                : held.isPresent() ? "privileged/" + held.get().id()
+                : regionKey == null ? null : "region/" + regionKey.id();
+        // Peaks and islands have map labels of their own even though the HUD shows their region.
+        if (inner == null && sync.building().none() && peakName != null) {
+            view = new PlaceView(dimension, PlaceView.Kind.PEAK, peakName);
+            id = "peak/" + region.get().key().id();
+        } else if (inner == null && sync.building().none() && waterName.isBlank() && held.isEmpty() && land.isPresent()) {
+            Landmass l = land.get();
+            if (Math.abs(pos.getX() - l.x()) <= 32 && Math.abs(pos.getZ() - l.z()) <= 32) {
+                view = new PlaceView(dimension, PlaceView.Kind.LAND, l.title());
+                id = "land/" + l.key();
+            }
         }
+        update(player, was, new Here(regionKey, heldKey, waterId, landKey, peakKey, siteKey, subject(view, id), sync));
     }
 
     /**

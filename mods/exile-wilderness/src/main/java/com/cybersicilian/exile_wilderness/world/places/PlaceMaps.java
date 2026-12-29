@@ -175,11 +175,14 @@ public final class PlaceMaps {
         List<Placed> all = new ArrayList<>(geo);
         all.addAll(finds.on(data.dimension, cx, cz, size));
         ServerLevel level = player.serverLevel();
+        List<Placed> visible = new ArrayList<>();
         for (Placed p : all) {
             if (explored(data, p.x(), p.z())) {
                 data.addDecoration(TYPE.get(p.label()), level, p.id(), p.x(), p.z(), 0, Component.literal(p.name()));
+                visible.add(p);
             }
         }
+        PhotoNetwork.lettered(player, id.id(), data.dimension.location().toString(), visible);
     }
 
     /** The regions, seas, islands and lands, peaks, rivers and lakes a map covers. A river is lettered where it runs nearest the middle. */

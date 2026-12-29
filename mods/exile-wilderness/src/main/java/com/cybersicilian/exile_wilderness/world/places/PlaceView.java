@@ -3,22 +3,25 @@ package com.cybersicilian.exile_wilderness.world.places;
 import com.cybersicilian.exile.rules.JudgeService;
 import com.cybersicilian.exile.rules.judge.Json;
 import java.nio.ByteBuffer;
-import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
-/** A named area shared by the client album and the server's independently checked arrival. */
+/** A named area shared by the atlas and the server's independently checked arrival. */
 public record PlaceView(String dimension, Kind kind, String name) {
     public static final int WIDTH = 512, HEIGHT = 288, MAX_BYTES = 610_000;
-    public enum Kind {
-        PLACE(160), WATER(512), REGION(2048);
+    public enum Kind { PLACE, WATER, REGION, PEAK, LAND }
 
-        public final int reach;
-        Kind(int reach) { this.reach = reach; }
+    public static Kind kind(PlaceMaps.Label label) {
+        return switch (label) {
+            case WATER -> Kind.WATER;
+            case REGION, SEA -> Kind.REGION;
+            case VILLAGE, CAVERN, SITE, LANDMARK -> Kind.PLACE;
+            case PEAK -> Kind.PEAK;
+            case LAND -> Kind.LAND;
+        };
     }
 
     public static PlaceView of(String dim, PlaceSync sync) {
@@ -26,10 +29,6 @@ public record PlaceView(String dimension, Kind kind, String name) {
         if (!sync.water().isBlank()) return new PlaceView(dim, Kind.WATER, sync.water());
         if (!sync.region().isBlank() && sync.building().none()) return new PlaceView(dim, Kind.REGION, sync.region());
         return null;
-    }
-
-    public String id() {
-        return UUID.nameUUIDFromBytes((dimension + "|" + kind + "|" + name).getBytes(StandardCharsets.UTF_8)).toString();
     }
 
     public static boolean accepts(byte[] png) {
