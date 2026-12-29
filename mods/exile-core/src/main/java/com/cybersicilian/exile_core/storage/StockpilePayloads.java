@@ -74,6 +74,15 @@ public final class StockpilePayloads {
         public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
+    /** Release only the sender's loose end. No player, position or item is supplied by the client. */
+    public record ReleaseRope() implements CustomPacketPayload {
+        public static final Type<ReleaseRope> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "stockpile_release_rope"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, ReleaseRope> CODEC = StreamCodec.unit(new ReleaseRope());
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
     /** Client to server: lift one {@code item} (or a stack of it) off the top of the stockpile cornered by the post at {@code pos}. */
     public record Take(BlockPos pos, ItemStack item, boolean stack) implements CustomPacketPayload {
         public static final Type<Take> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "stockpile_take"));

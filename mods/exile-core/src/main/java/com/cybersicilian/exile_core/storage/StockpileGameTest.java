@@ -46,6 +46,50 @@ public final class StockpileGameTest {
     private StockpileGameTest() {}
 
     @GameTest(template = "stockpile_ground")
+    public static void ropeLimitsIncludeTheOtherSides(GameTestHelper h) {
+        FakePlayer p = player(h);
+        floor(h);
+        plantPosts(h, p);
+        hold(p, new ItemStack(Items.STRING, ROPE_COST));
+        for (BlockPos c : CORNERS) use(h, p, c);
+        StickPostBlockEntity a = post(h, CORNERS.get(3)), b = post(h, CORNERS.get(0));
+        RopeSpan shortSide = RopeSpan.between(h.getLevel(), a, b, 3);
+        h.assertTrue(shortSide.refusal() == com.cybersicilian.exile_core.cue.Why.UNSKILLED
+                && shortSide.measure().equals(new RopeSpan.Measure(4, 3, 3)), "missed the longer side on closure");
+        h.assertTrue(RopeSpan.between(h.getLevel(), a, b, 4).refusal() == null, "exact limit should fit");
+        h.assertTrue(a.ropeTo(b.getBlockPos()) == null && p.getMainHandItem().getCount() == 1, "preview spent cordage");
+        Ropes.release(p);
+        h.succeed();
+    }
+
+    @GameTest(template = "stockpile_ground")
+    public static void releaseOnlyTheLooseEnd(GameTestHelper h) {
+        FakePlayer p = player(h);
+        floor(h);
+        plantPosts(h, p);
+        BlockPos a = CORNERS.get(0), b = CORNERS.get(1);
+        hold(p, new ItemStack(Items.STRING, 2));
+        use(h, p, a);
+        use(h, p, b);
+        if (!p.getMainHandItem().isEmpty() || !Ropes.release(p) || Ropes.release(p))
+            throw new GameTestAssertException("the last cordage should leave exactly one free end to release");
+        if (post(h, a).ropeTo(h.absolutePos(b)) == null || post(h, b).ropeTo(h.absolutePos(a)) == null
+                || Ropes.cordageIn(p.getInventory()) != 0)
+            throw new GameTestAssertException("releasing cut or refunded an existing rope");
+
+        hold(p, new ItemStack(Items.STRING, 1));
+        use(h, p, b);
+        hold(p, ItemStack.EMPTY);
+        use(h, p, b);
+        if (Ropes.release(p)) throw new GameTestAssertException("empty hand on the anchor did not release");
+        hold(p, new ItemStack(Items.STRING, ROPE_COST - 2));
+        for (int i = 1; i < CORNERS.size(); i++) use(h, p, CORNERS.get(i));
+        use(h, p, a);
+        if (area(h) == null || Ropes.release(p)) throw new GameTestAssertException("could not resume and finish");
+        h.succeed();
+    }
+
+    @GameTest(template = "stockpile_ground")
     public static void ropedPostsFormAndCutDissolves(GameTestHelper h) {
         FakePlayer p = player(h);
         floor(h);

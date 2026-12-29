@@ -75,7 +75,9 @@ public final class StickPostBlock extends BaseEntityBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (level.isClientSide()) return InteractionResult.SUCCESS;
-        if (player instanceof ServerPlayer sp && level instanceof ServerLevel sl) StockpileView.use(sp, sl, pos);
+        if (player instanceof ServerPlayer sp && level instanceof ServerLevel sl) {
+            if (!player.getMainHandItem().isEmpty() || !Ropes.releaseAt(sp, pos)) StockpileView.use(sp, sl, pos);
+        }
         return InteractionResult.CONSUME;
     }
 

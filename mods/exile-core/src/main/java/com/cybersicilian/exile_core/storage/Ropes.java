@@ -79,7 +79,6 @@ public final class Ropes {
         StickPostBlockEntity here = post(level, pos);
         if (here == null) return;
         Stockpiles.Size size = sizeFor(player);
-        int reach = size.maxSide() + 1;
         GlobalPos held = player.getExistingDataOrNull(HOLDING);
         StickPostBlockEntity from = held != null && held.dimension().equals(level.dimension()) ? post(level, held.pos()) : null;
 
@@ -94,28 +93,17 @@ public final class Ropes {
         }
         BlockPos a = from.getBlockPos();
         if (a.equals(pos)) {
-            letGo(player);
-            level.playSound(null, pos, SoundEvents.LEASH_KNOT_BREAK, SoundSource.BLOCKS, 0.6f, 1.3f);
+            release(player);
             return;
         }
-        int dx = Math.abs(a.getX() - pos.getX()), dz = Math.abs(a.getZ() - pos.getZ());
-        if (a.getY() != pos.getY()) {
-            Cue.no(player, pos, Why.PLACE);
+        RopeSpan span = RopeSpan.between(level, from, here, size.maxSide());
+        if (span.refusal() != null) {
+            Cue.no(player, pos, span.refusal());
+            // Keep the loose end and refresh the figures beside the post if Construction changed mid-tie.
+            ToClient.send(player, heldRope(player));
             return;
         }
-        if (dx > reach || dz > reach) {
-            Cue.no(player, pos, Why.PLACE);   // the rope won't reach (Construction lets it run longer)
-            return;
-        }
-        if (from.ropeTo(pos) != null) {
-            Cue.no(player, pos, Why.DONE);
-            return;
-        }
-        if (from.ropes().size() >= StickPostBlockEntity.MAX_ROPES || here.ropes().size() >= StickPostBlockEntity.MAX_ROPES) {
-            Cue.no(player, pos, Why.FULL);
-            return;
-        }
-        int cost = StockpileSizeTable.INSTANCE.cordageFor(Math.sqrt((double) dx * dx + (double) dz * dz));
+        int cost = span.cost();
         Item used = player.getItemInHand(hand).getItem();
         if (!player.getAbilities().instabuild) {
             int have = cordageIn(player.getInventory());
@@ -129,13 +117,13 @@ public final class Ropes {
         here.addRope(new StickPostBlockEntity.Rope(a, cost, used));
         level.playSound(null, pos, SoundEvents.LEASH_KNOT_PLACE, SoundSource.BLOCKS, 1f, 1f);
 
-        List<BlockPos> loop = loop(level, a, pos);
+        List<BlockPos> loop = span.loop();
         if (loop == null) {
             hold(player, level, pos);
             return;
         }
         letGo(player);
-        close(player, level, loop, size);
+        close(player, level, loop, span.floor(), size);
     }
 
     // --- the rope in hand -------------------------------------------------------------------------------------
@@ -143,6 +131,23 @@ public final class Ropes {
     private static void hold(ServerPlayer player, ServerLevel level, BlockPos post) {
         player.setData(HOLDING, GlobalPos.of(level.dimension(), post.immutable()));
         syncHeld(player);
+    }
+
+    /** Release the free end even if the post is out of reach or the last cordage was spent. */
+    static boolean release(ServerPlayer player) {
+        GlobalPos held = player.getExistingDataOrNull(HOLDING);
+        if (held == null || !held.dimension().equals(player.level().dimension())) {
+            ToClient.send(player, heldRope(player)); // clear a stale client prompt after a respawn
+            return false;
+        }
+        letGo(player);
+        player.level().playSound(null, player.blockPosition(), SoundEvents.LEASH_KNOT_BREAK, SoundSource.BLOCKS, 0.6f, 1.3f);
+        return true;
+    }
+
+    static boolean releaseAt(ServerPlayer player, BlockPos pos) {
+        GlobalPos held = player.getExistingDataOrNull(HOLDING);
+        return held != null && held.pos().equals(pos) && release(player);
     }
 
     private static void letGo(ServerPlayer player) {
@@ -241,9 +246,6 @@ public final class Ropes {
 
         /** Ground inside the posts, north-south. */
         public int depth() { return z1 - z0 - 1; }
-
-        /** Whether a stockpile this size is within {@code maxSide} each way. */
-        public boolean fits(int maxSide) { return width() <= maxSide && depth() <= maxSide; }
     }
 
     /**
@@ -269,14 +271,10 @@ public final class Ropes {
     }
 
     /** A loop has closed: make it a stockpile if it is four posts at the corners of a rectangle that fits. */
-    private static void close(ServerPlayer player, ServerLevel level, List<BlockPos> loop, Stockpiles.Size size) {
-        Corners c = rectangle(loop);
-        if (c == null || !c.fits(size.maxSide())) {
-            if (c == null) refuse(player, loop, Why.PLACE, Component.translatableWithFallback(
+    private static void close(ServerPlayer player, ServerLevel level, List<BlockPos> loop, @Nullable Corners c, Stockpiles.Size size) {
+        if (c == null) {
+            refuse(player, loop, Why.PLACE, Component.translatableWithFallback(
                     "exile_core.stockpile.shape", "Set four corner posts around a rectangle of clear ground."));
-            else refuse(player, loop, Why.UNSKILLED, Component.translatableWithFallback(
-                    "exile_core.stockpile.size", "Inside %s × %s. Construction allows up to %s × %s.",
-                    c.width(), c.depth(), size.maxSide(), size.maxSide()));
             return;
         }
         int x0 = c.x0(), x1 = c.x1(), z0 = c.z0(), z1 = c.z1(), y = c.y();
@@ -352,6 +350,7 @@ public final class Ropes {
 
     /** A post is going: its ropes come down with it, and any stockpile it cornered is gone. */
     static void removed(ServerLevel level, BlockPos pos, StickPostBlockEntity be) {
+        for (ServerPlayer player : level.players()) releaseAt(player, pos);
         Stockpiles.Area a = StockpileData.get(level).byCorner(pos);
         if (a != null) dissolve(level, a);
         for (StickPostBlockEntity.Rope r : be.ropes()) {

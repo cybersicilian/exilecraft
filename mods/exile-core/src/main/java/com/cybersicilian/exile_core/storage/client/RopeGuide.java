@@ -1,14 +1,14 @@
 package com.cybersicilian.exile_core.storage.client;
 
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.storage.Ropes;
+import com.cybersicilian.exile_core.storage.RopeSpan;
 import com.cybersicilian.exile_core.storage.StickPostBlockEntity;
 import com.cybersicilian.exile_core.storage.StockpilePayloads;
 import com.cybersicilian.exile_core.storage.StockpileRegistry;
-import com.cybersicilian.exile_core.storage.StockpileSizeTable;
 import com.mojang.blaze3d.vertex.PoseStack;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 import javax.annotation.Nullable;
 import net.minecraft.client.Camera;
@@ -21,7 +21,9 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
@@ -32,26 +34,15 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
+import net.neoforged.neoforge.client.event.InputEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.network.PacketDistributor;
 import org.joml.Vector3f;
 
-/**
- * What roping off a stockpile shows in the world (Ian, 2026-12-04: "Stockpiles need better visual indicators please
- * to show cordage etc."). Pictures and figures, no words:
- * <ul>
- *   <li>The rope a player holds runs from the post it is tied to into their hand, for them and everyone near.</li>
- *   <li>Holding one and pointing at another post, the span stands there as it would be strung, pale, with a badge over
- *       the post: the cordage and how many it takes. Rope and figure go red when the span won't do (not on one level,
- *       beyond your Construction's reach, already roped, a post with two ropes) or you carry too little cordage.
- *       Over the badge stands the side this span would give against the longest your Construction ropes ("9/8"), in
- *       chalk, or in red once it is past the cap (#2677).</li>
- *   <li>When that span would close a stockpile you may rope, its trodden floor shows inside the posts.</li>
- *   <li>Pointing at a post that still takes a rope, holding none, the badge shows the cordage alone: what ties it.</li>
- * </ul>
- * The server keeps the rules ({@link Ropes}); this reads the posts' synced ropes and the size table the client shares.
- */
+/** Nearby players see the loose rope. Only its holder sees the next span, cost, limits and release control. */
 public final class RopeGuide {
     private record Held(BlockPos post, int maxSide) {}
 
@@ -64,8 +55,25 @@ public final class RopeGuide {
     private RopeGuide() {}
 
     public static void init() {
+        NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, RopeGuide::use);
         NeoForge.EVENT_BUS.addListener(RopeGuide::render);
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> HELD.clear());
+    }
+
+    private static void use(InputEvent.InteractionKeyMappingTriggered event) {
+        if (!event.isUseItem() || event.getHand() != InteractionHand.MAIN_HAND) return;
+        Minecraft mc = Minecraft.getInstance();
+        LocalPlayer me = mc.player;
+        if (me == null || mc.level == null || mc.screen != null || me.isSpectator()) return;
+        if (HELD.containsKey(me.getId()) && me.isShiftKeyDown()) {
+            event.setCanceled(true);
+            event.setSwingHand(false);
+            mc.options.keyUse.setDown(false); // holding the button must not use the item after release
+            PacketDistributor.sendToServer(new StockpilePayloads.ReleaseRope());
+        } else if (me.getMainHandItem().is(StockpileRegistry.CORDAGE) && aimed(mc, mc.level) != null) {
+            // A held click would otherwise tie, untie, and tie again every four ticks.
+            mc.options.keyUse.setDown(false);
+        }
     }
 
     public static void held(StockpilePayloads.HeldRope msg) {
@@ -90,6 +98,7 @@ public final class RopeGuide {
         for (Map.Entry<Integer, Held> en : HELD.entrySet()) {
             if (!(level.getEntity(en.getKey()) instanceof Player holder) || holder.isRemoved()) continue;
             Held h = en.getValue();
+            if (holder == me && marks) guide(mc, cam, pose, buffers, h, aimed);
             if (!(level.getBlockEntity(h.post()) instanceof StickPostBlockEntity from)) continue;
             if (holder == me && aimed != null && aimed != from) {
                 preview(mc, cam, pose, buffers, level, me, h, from, aimed, marks);
@@ -104,46 +113,71 @@ public final class RopeGuide {
         buffers.endBatch();
     }
 
+    /** Keep the control by the knot, or by the patch of ground being measured for the next post. */
+    private static void guide(Minecraft mc, Camera cam, PoseStack pose, MultiBufferSource buffers, Held held,
+                              @Nullable StickPostBlockEntity aimed) {
+        BlockPos at = aimed == null ? held.post() : aimed.getBlockPos();
+        double height = at.equals(held.post()) ? 1.28 : 1.95;
+        if (aimed == null && mc.hitResult instanceof BlockHitResult hit && hit.getType() == HitResult.Type.BLOCK
+                && hit.getDirection() == Direction.UP && hit.getBlockPos().getY() + 1 == held.post().getY()) {
+            at = hit.getBlockPos().above();
+            var measure = RopeSpan.Measure.between(held.post(), at, held.maxSide());
+            if (measure.width() > 0 || measure.depth() > 0)
+                label(mc, cam, pose, buffers, at, 0.44, measure.label(), CHALK);
+            height = 0.75;
+        }
+        Component cancel = Component.translatableWithFallback("exile_core.stockpile.rope.release",
+                "%s + %s  ·  Cancel rope", mc.options.keyShift.getTranslatedKeyMessage(), mc.options.keyUse.getTranslatedKeyMessage());
+        label(mc, cam, pose, buffers, at, height, cancel, 0xFFFFDE81);
+    }
+
     /** The span the held rope would make to the post pointed at, what it costs, and the stockpile it would close. */
     private static void preview(Minecraft mc, Camera cam, PoseStack pose, MultiBufferSource.BufferSource buffers, ClientLevel level,
                                 LocalPlayer me, Held h, StickPostBlockEntity from, StickPostBlockEntity to, boolean marks) {
         BlockPos a = h.post(), b = to.getBlockPos();
-        int dx = Math.abs(a.getX() - b.getX()), dz = Math.abs(a.getZ() - b.getZ()), reach = h.maxSide() + 1;
-        boolean fits = a.getY() == b.getY() && dx <= reach && dz <= reach && from.ropeTo(b) == null
-                && from.ropes().size() < StickPostBlockEntity.MAX_ROPES && to.ropes().size() < StickPostBlockEntity.MAX_ROPES;
-        int cost = StockpileSizeTable.INSTANCE.cordageFor(Math.sqrt((double) dx * dx + (double) dz * dz));
-        boolean ok = fits && (me.getAbilities().instabuild || Ropes.cordageIn(me.getInventory()) >= cost);
+        RopeSpan plan = RopeSpan.between(level, from, to, h.maxSide());
+        int have = Ropes.cordageIn(me.getInventory());
+        boolean enough = me.getAbilities().instabuild || have >= plan.cost();
+        boolean straight = (a.getX() == b.getX() || a.getZ() == b.getZ()) && a.distManhattan(b) >= 2;
+        boolean rectangle = plan.loop() == null || plan.floor() != null;
+        boolean ok = plan.refusal() == null && enough && straight && rectangle;
         Vec3 c = cam.getPosition();
         span(pose, buffers, level, c, top(a), top(b), ok ? PLAIN : WRONG, SPAN_ALPHA, true);
         if (!marks) return;
-        if (fits) {
-            List<BlockPos> loop = Ropes.loop(level, a, b);
-            Ropes.Corners box = loop == null ? null : Ropes.rectangle(loop);
-            if (box != null && box.fits(h.maxSide())) {
-                CordonMesh.floor(buffers.getBuffer(RenderType.entityTranslucent(CordonMesh.FLOOR)), pose.last(), level,
-                        c.x, c.y, c.z, box.x0() + 1, box.z0() + 1, box.x1(), box.z1(), box.y(), FLOOR_ALPHA);
-            }
+        Ropes.Corners box = plan.floor();
+        if (ok && box != null) {
+            CordonMesh.floor(buffers.getBuffer(RenderType.entityTranslucent(CordonMesh.FLOOR)), pose.last(), level,
+                    c.x, c.y, c.z, box.x0() + 1, box.z0() + 1, box.x1(), box.z1(), box.y(), FLOOR_ALPHA);
         }
-        badge(mc, cam, pose, buffers, b, cordage(me), cost, !ok);
-        int side = Math.max(dx, dz) - 1;
-        if (a.getY() == b.getY() && side > 0) cap(mc, cam, pose, buffers, b, side, h.maxSide());
+        badge(mc, cam, pose, buffers, b, cordage(me), plan.cost(), !ok);
+        Component line = description(plan, have, enough, straight, rectangle);
+        label(mc, cam, pose, buffers, b, 1.64, line, ok || !plan.measure().fits() ? CHALK : RED_INK);
     }
 
-    /**
-     * Over the badge: the ground this span would rope between its posts against the longest side the holder's
-     * Construction allows, so the cap is read while roping and not only as a refusal (#2677).
-     */
-    private static void cap(Minecraft mc, Camera cam, PoseStack pose, MultiBufferSource buffers, BlockPos post, int side, int most) {
+    private static Component description(RopeSpan plan, int have, boolean enough, boolean straight, boolean rectangle) {
+        if (!plan.measure().fits()) return plan.measure().label();
+        if (plan.refusal() == Why.PLACE) return Component.translatable("exile_core.stockpile.rope.not_level");
+        if (plan.refusal() == Why.FULL) return Component.translatable("exile_core.stockpile.rope.full");
+        if (plan.refusal() == Why.DONE) return Component.translatable("exile_core.stockpile.rope.already");
+        if (!enough) return Component.translatableWithFallback("exile_core.stockpile.rope.short", "! Cordage %s/%s", have, plan.cost());
+        if (!rectangle) return Component.translatable("exile_core.stockpile.not_rectangle");
+        if (!straight) return Component.translatableWithFallback("exile_core.stockpile.rope.align", "Leave a straight gap of at least one block.");
+        return plan.measure().label();
+    }
+
+    /** Keep the two lines legible against bright sky and dark terrain, including at the edge of reach. */
+    private static void label(Minecraft mc, Camera cam, PoseStack pose, MultiBufferSource buffers, BlockPos post,
+                              double height, Component text, int color) {
         Vec3 c = cam.getPosition();
         Font font = mc.font;
-        String figure = side + "/" + most;
+        int width = font.width(text);
+        float scale = Math.min(0.019f, 2.6f / Math.max(1, width));
         pose.pushPose();
-        pose.translate(post.getX() + 0.5 - c.x, post.getY() + 1.64 - c.y, post.getZ() + 0.5 - c.z);
+        pose.translate(post.getX() + 0.5 - c.x, post.getY() + height - c.y, post.getZ() + 0.5 - c.z);
         pose.mulPose(cam.rotation());
-        pose.translate(0f, Mth.sin(System.currentTimeMillis() / 260f) * 0.03f, 0.01f);
-        pose.scale(0.02f, -0.02f, 0.02f);
-        font.drawInBatch(figure, -font.width(figure) / 2f, 0, side > most ? RED_INK : CHALK, true, pose.last().pose(), buffers,
-                Font.DisplayMode.NORMAL, 0, LightTexture.FULL_BRIGHT);
+        pose.scale(scale, -scale, scale);
+        font.drawInBatch(text, -width / 2f, 0, color, false, pose.last().pose(), buffers,
+                Font.DisplayMode.NORMAL, 0xE51B1510, LightTexture.FULL_BRIGHT);
         pose.popPose();
     }
 

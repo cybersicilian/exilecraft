@@ -22,7 +22,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
  * The roped stockpile (Ian, 29 Nov 2026: "instead of stockpile stakes, we can place sticks and use cordage"): stick
- * posts planted by sneak-using a stick, cordage strung post to post ({@link Ropes}), piles of up to
+ * posts planted by using a stick while standing, cordage strung post to post ({@link Ropes}), piles of up to
  * {@code per_cell} blocks in a cell ({@link StockpilePileBlock}), the stake view's messages and the watcher that keeps
  * sizes and tallies live. Kept apart from {@link StorageRegistry}, which another line of work owns; the old stake
  * block stays registered there so old worlds load, and turns into a post ({@link StockpileStakeBlockEntity}).
@@ -58,6 +58,10 @@ public final class StockpileRegistry {
                         (msg, ctx) -> ctx.enqueueWork(() -> StockpileClient.openView(msg)))
                 .playToClient(StockpilePayloads.HeldRope.TYPE, StockpilePayloads.HeldRope.CODEC,
                         (msg, ctx) -> ctx.enqueueWork(() -> RopeGuide.held(msg)))
+                .playToServer(StockpilePayloads.ReleaseRope.TYPE, StockpilePayloads.ReleaseRope.CODEC,
+                        (msg, ctx) -> ctx.enqueueWork(() -> {
+                            if (ctx.player() instanceof ServerPlayer sp) Ropes.release(sp);
+                        }))
                 .versioned("2").playToServer(StockpilePayloads.Take.TYPE, StockpilePayloads.Take.CODEC,
                         (msg, ctx) -> ctx.enqueueWork(() -> {
                             if (ctx.player() instanceof ServerPlayer sp) StockpileView.take(sp, msg);
