@@ -74,6 +74,8 @@ public final class TownLedgerBlock extends FacingEntityBlock implements Part.Par
         if (level instanceof ServerLevel serverLevel) {
             move(level, pos, PAGE);
             SettlementData.get(serverLevel.getServer()).townAt(serverLevel, pos).ifPresentOrElse(town -> {
+                if (player instanceof net.minecraft.server.level.ServerPlayer readerPlayer
+                        && TownBook.open(readerPlayer, town, TownBook.Tab.TOWN)) return;
                 var s = town.settlement;
                 java.util.List<Component> page = new java.util.ArrayList<>(java.util.List.of(
                         Component.translatable("command.exile_commons.info.head", s.name,

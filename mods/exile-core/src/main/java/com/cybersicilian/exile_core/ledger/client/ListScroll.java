@@ -17,7 +17,7 @@ public final class ListScroll {
     public void home() { offset = 0; }
 
     /** Keep a keyboard-selected row visible without moving a list that already shows it. */
-    void reveal(int row, int rows) {
+    public void reveal(int row, int rows) {
         if (row < offset) offset = row;
         else if (row >= offset + rows) offset = row - rows + 1;
     }
@@ -44,7 +44,7 @@ public final class ListScroll {
     }
 
     /** Whether the list took the wheel. */
-    boolean scrolled(double mx, double my, double dy) {
+    public boolean scrolled(double mx, double my, double dy) {
         if (most == 0 || mx < x || mx >= x + w || my < y || my >= y + h) return false;
         offset -= (int) Math.signum(dy) * WHEEL;
         return true;

@@ -6,7 +6,15 @@ import com.cybersicilian.exile_commons.registry.CommonsRegistries;
 import com.cybersicilian.exile_core.api.MockPlayers;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.purse.Purse;
+import com.cybersicilian.exile_commons.law.Courts;
+import com.cybersicilian.exile_commons.law.Law;
+import com.cybersicilian.exile_commons.town.Townsperson;
+import io.netty.buffer.Unpooled;
+import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.chat.Component;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
@@ -74,5 +82,75 @@ public final class TownLedgerGameTest {
         } finally {
             MockPlayers.leave(p);
         }
+    }
+
+    @GameTest(template = "empty", batch = "town_ledger")
+    public static void townBookKeepsPersonalRecordsPrivate(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        var data = SettlementData.get(level.getServer());
+        var town = data.found(level, h.absolutePos(new BlockPos(0, 1, 0)), "Old Bell");
+        var unknown = data.found(level, town.center.offset(400, 0, 0), "Old Bell");
+        UUID id = town.settlement.id, court = UUID.randomUUID();
+        var reader = MockPlayers.join(h, "town_reader");
+        var other = MockPlayers.join(h, "town_guest");
+        var was = Courts.installed();
+        try {
+            UUID me = Characters.id(reader);
+            var person = new Townsperson(UUID.randomUUID(), null);
+            person.relationships.put(me, 38);
+            person.relationships.put(Characters.id(other), -12);
+            town.settlement.people.add(person);
+            data.deposit(town, me, 123);
+            Courts.install(new Courts.Provider() {
+                public List<Courts.Court> over(ServerLevel at, UUID townId) {
+                    return List.of(new Courts.Court(court, Component.literal("High Court"), 1, Optional.empty()));
+                }
+                public List<Courts.Court> at(ServerLevel at, BlockPos pos) { return List.of(); }
+            });
+            Law.addHeat(level, id, me, 1, Optional.empty());
+            Law.addWarrant(level, court, me, 6);
+            var read = new TownBook.Read(id, 0, 42);
+            var view = TownBook.view(reader, read, false, TownBook.Tab.CRIME);
+            var entry = view.towns().stream().filter(e -> e.id().equals(id)).findFirst().orElseThrow();
+            var guest = TownBook.view(other, read, false, TownBook.Tab.TOWN);
+            var theirs = guest.towns().stream().filter(e -> e.id().equals(id)).findFirst().orElseThrow();
+            if (entry.standing() != 38 || entry.heat() != 6 || theirs.standing() != -12 || theirs.heat() != 0
+                    || data.balance(town, me) != 123 || Law.ownHeat(level, id, me) != 1) {
+                h.fail("the reader's standing, balance and effective heat must stay separate");
+                return;
+            }
+            var guessed = TownBook.view(reader, new TownBook.Read(unknown.settlement.id, Integer.MAX_VALUE, 43),
+                    false, TownBook.Tab.TOWN);
+            if (guessed.towns().stream().anyMatch(e -> e.id().equals(unknown.settlement.id))
+                    || guessed.selected().equals(unknown.settlement.id)) {
+                h.fail("a warrant or a guessed id must not reveal an unknown town");
+                return;
+            }
+            TownBook.visit(reader, unknown.settlement.id);
+            var known = TownBook.view(reader, new TownBook.Read(unknown.settlement.id, 0, 44), true, TownBook.Tab.TOWN);
+            if (!known.selected().equals(unknown.settlement.id) || known.lines().stream()
+                    .map(TownBook.Line::tab).distinct().count() != TownBook.Tab.values().length) {
+                h.fail("a visit should unlock all four sections, even for a namesake town");
+                return;
+            }
+            var buf = new RegistryFriendlyByteBuf(Unpooled.buffer(), level.registryAccess(),
+                    net.neoforged.neoforge.network.connection.ConnectionType.NEOFORGE);
+            try {
+                TownBook.View.CODEC.encode(buf, view);
+                var decoded = TownBook.View.CODEC.decode(buf);
+                if (buf.isReadable() || !decoded.towns().equals(view.towns()) || !decoded.selected().equals(id)
+                        || decoded.lines().size() != view.lines().size() || decoded.ticket() != 42) {
+                    h.fail("the register and translated details should survive transport");
+                    return;
+                }
+            } finally {
+                buf.release();
+            }
+        } finally {
+            Courts.install(was);
+            MockPlayers.leave(other);
+            MockPlayers.leave(reader);
+        }
+        h.succeed();
     }
 }

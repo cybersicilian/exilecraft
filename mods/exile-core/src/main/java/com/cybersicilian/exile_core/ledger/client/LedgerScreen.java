@@ -96,7 +96,7 @@ public final class LedgerScreen extends Screen {
         SELF(Chapter.SELF), DRAFT(Chapter.SELF), BODY(Chapter.SELF), COMPANY(Chapter.SELF), REALM(Chapter.SELF),
         HOME(Chapter.HOME), MEALS(Chapter.HOME), MULTIBLOCKS(Chapter.HOME), WORKS(Chapter.HOME),
         SKILLS(Chapter.SKILLS), FORMS(Chapter.SKILLS),
-        PLACES(Chapter.WORLD), HISTORY(Chapter.WORLD), TONGUES(Chapter.WORLD), LIBRARY(Chapter.WORLD), WANTED(Chapter.WORLD), ADDED_WORLD(Chapter.WORLD),
+        PLACES(Chapter.WORLD), ADDED_TOWNS(Chapter.WORLD), HISTORY(Chapter.WORLD), TONGUES(Chapter.WORLD), LIBRARY(Chapter.WORLD), WANTED(Chapter.WORLD), ADDED_WORLD(Chapter.WORLD),
         BESTIARY(Chapter.NATURE), HERBARIUM(Chapter.NATURE), LAPIDARY(Chapter.NATURE), FISHING(Chapter.NATURE), ADDED_NATURE(Chapter.NATURE),
         PROCESSES(Chapter.CRAFT), RESEARCH(Chapter.CRAFT), CATALOGUE(Chapter.CRAFT), RECIPES(Chapter.CRAFT), PLAN(Chapter.CRAFT), BREWS(Chapter.CRAFT), CHART(Chapter.CRAFT), MARKS(Chapter.CRAFT),
         SOUND(Chapter.SETTINGS), SIGHT(Chapter.SETTINGS), VIDEO(Chapter.SETTINGS), PACKS(Chapter.SETTINGS), KEYS(Chapter.SETTINGS),
@@ -473,7 +473,7 @@ public final class LedgerScreen extends Screen {
             case HERBARIUM -> herbarium.draw(g, font, view.specimens(), lx, rx + pageW - 6, top, bottom, hotspot, links());
             case LAPIDARY -> lapidary.draw(g, font, view.specimens(), lx, rx + pageW - 6, top, bottom, hotspot, links());
             case SOUND, SIGHT, VIDEO, PACKS, KEYS, CHAT, COMFORT, EXTRAS, GAME -> settings.draw(c, spread);
-            case ADDED_NATURE, ADDED_WORLD -> LedgerPages.draw(spread, c);
+            case ADDED_NATURE, ADDED_WORLD, ADDED_TOWNS -> LedgerPages.draw(spread, c);
             case TREE -> advancementsPage().draw(c);
             case LAST_PAGE -> LastPageSpread.draw(c);
         }
@@ -570,7 +570,7 @@ public final class LedgerScreen extends Screen {
             case WORKS -> WorksPage.any();
             case RESEARCH -> ResearchPage.latest.any();
             case CHART -> ChartPage.latest.squares().values().stream().anyMatch(q -> q != ElementChart.Square.EMPTY);
-            case ADDED_NATURE, ADDED_WORLD -> LedgerPages.shown(s);
+            case ADDED_NATURE, ADDED_WORLD, ADDED_TOWNS -> LedgerPages.shown(s);
             case LAST_PAGE -> LastPage.latest.written();
             default -> true;
         };
@@ -644,7 +644,7 @@ public final class LedgerScreen extends Screen {
             case MULTIBLOCKS -> multiblocks.activeSearch();
             case WORKS -> worksPage.search;
             case HOME -> HomePage.SEARCH;
-            case ADDED_NATURE, ADDED_WORLD -> LedgerPages.search(spread);
+            case ADDED_NATURE, ADDED_WORLD, ADDED_TOWNS -> LedgerPages.search(spread);
             default -> settings.search(spread);
         };
     }

@@ -103,7 +103,7 @@ public final class RegionTowns {
     }
 
     /** Days the town's food stock lasts, one ration a person a day (the measure its growth rule uses). */
-    private static double foodDays(Settlement s) {
+    public static double foodDays(Settlement s) {
         double stock = 0;
         for (Commodity c : DailyTick.goods.all()) {
             if (c.food()) {

@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 23:17 MST, by codex-mcp-client: #3706 Revised 16 player releases through Nightly .8 and launcher 1.1.5. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 23:18 MST, by codex-mcp-client: #3800 Nightly .9 Towns register, relations and crime in the Ledger. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-28 · Towns #3800** · .9 Ledger → World → Towns, desk and law links. Java 21 and offline checks passed. Paired play pending.
+
 **2026-12-28 · [Player changelog](launcher/delivery/README.md#automatic-website-releases) · [#3706](https://github.com/cybersicilian/exilecraft/issues/3706)** · All 16 releases through Nightly .8 and launcher 1.1.5 revised. Local Worker and R2 replay passed, 70 bullets, 16 tag links, filters at 320/390/1280 px. Pending Worker deployment and next signed launcher.
 
 **2026-12-28 · [#3797](https://github.com/cybersicilian/exilecraft/issues/3797)** · Court letters and active destinations on M. Waymark earns one bearing. Core, Commons, Legends and Wilderness passed targeted javac and three selection tests.
@@ -123,6 +125,8 @@ Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{early
 [Earlier checks, Landfall, Fathom pressure and December 20–27 archives](docs/handoff/earlier-checks-and-decisions-2026-12-28.md#earlier-checks).
 
 ## Triage
+
+- Human, S, #3800 — Check the Towns spread and both shortcuts in .9.
 
 - Human, S, #3797 — Check a summons before and after replying, then decline or finish.
 
@@ -236,6 +240,8 @@ Some batches of a mod's GameTests only: `EXILE_GAMETEST_BATCHES=<prefix>,<prefix
 the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Exilecraft-BC27-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Private Linux hosting is documented in [server/README.md](server/README.md). No host has been provisioned.
 
 ## Open work
+
+- [#3800](https://github.com/cybersicilian/exilecraft/issues/3800) · Two readers, court heat, desk and law in paired .9 play.
 
 - [#3797](https://github.com/cybersicilian/exilecraft/issues/3797) · Check private quest marks and Waymark on paired .9 clients.
 
@@ -426,6 +432,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 ## Deltas
 
+- **2026-12-28 23:18 MST** · codex-mcp-client · `h-1d2994` — #3800 Nightly .9 Towns register, relations and crime in the Ledger. **Next:** Run town_ledger and check paired .9. **Issues:** opened #3800.
 - **2026-12-28 23:17 MST** · codex-mcp-client · `h-68809c` — #3802 Stump slips and world Ledger diagrams use the same active cells as ghosts and placement. **Next:** Test the partially inlaid stump and hand grids in the combined client under #3802.
 - **2026-12-28 23:17 MST** · codex-mcp-client · `h-3723e5` — #3706 Revised 16 player releases through Nightly .8 and launcher 1.1.5. **Next:** Deploy the Worker and verify /changelog with the next authorized release.
 - **2026-12-28 23:15 MST** · codex-mcp-client · `h-a7c4e4` — #3795 Herbal medicine and Fever tonic. **Next:** Paired play #3795. **Issues:** opened #3795.
