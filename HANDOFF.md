@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 22:27 MST, by codex-mcp-client: #3709 Opt-in model index shares variant offsets, saving 12.58 MiB over .8 trial on census and 1.83 MiB on Light keys. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 22:32 MST, by codex-mcp-client: #3787 Inventory moves and crafting. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-28 · Inventory [#3787](https://github.com/cybersicilian/exilecraft/issues/3787)** · Exile Core predicts chest bead removal and batches hand-grid updates. Targeted javac and isolated comparisons passed. Paired play pending.
+
 **2026-12-28 · [Structure reads](docs/world-load-heap.md#reading-large-structures) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Both profiles reduce temporary heap for large structures. Check generation and RAM on 8 GB Windows.
 
 **2026-12-28 · [Skill perks](docs/skills/perk-tally.md) · [#3461](https://github.com/cybersicilian/exilecraft/issues/3461)** · All 1,617 have hooks and guides. Alt + Use offers learned actions for the current target. Standalone Java and 289 packet checks passed. No Gradle, boot or play pass.
@@ -119,6 +121,8 @@ Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{early
 [Earlier checks, Landfall, Fathom pressure and December 20–27 archives](docs/handoff/earlier-checks-and-decisions-2026-12-28.md#earlier-checks).
 
 ## Triage
+
+- Human, S, #3787 — Verify rapid chest transfers and grid splits on the next matching client and server.
 
 - Human, L, [#1821](https://github.com/cybersicilian/exilecraft/issues/1821) — Check Alt + Use in the combined build. Try a missed target, a party command and a returned parcel.
 
@@ -229,6 +233,8 @@ Some batches of a mod's GameTests only: `EXILE_GAMETEST_BATCHES=<prefix>,<prefix
 the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Exilecraft-BC27-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Private Linux hosting is documented in [server/README.md](server/README.md). No host has been provisioned.
 
 ## Open work
+
+- [#3787](https://github.com/cybersicilian/exilecraft/issues/3787) — Run hand_work and recheck chest bead credit, split counts, remainders, timers and resyncs in both inventory hosts.
 
 - [#1818](https://github.com/cybersicilian/exilecraft/issues/1818) · [#1819](https://github.com/cybersicilian/exilecraft/issues/1819) · [#1821](https://github.com/cybersicilian/exilecraft/issues/1821) — Run `perk_verbs` and existing wave GameTests on the next approved build. Verify controls with trained and untrained players, including two-player actions. Record only observed perks in `verified.json`. [#3461](https://github.com/cybersicilian/exilecraft/issues/3461) also tracks feats.
 
@@ -375,6 +381,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md) · [17:06–18:01 MST](docs/handoff/deltas-2026-12-28-evening.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-28 22:32 MST** · codex-mcp-client · `main` `0d7cfc1`→`9d07429` (5 commits) · `h-ce6767` — #3787 Inventory moves and crafting. Chest bead pickups predict the source clear. Hand crafting batches splits and takes. Targeted javac and isolated checks passed. **Next:** Run hand_work and paired chest, backpack and crafting checks in #3787. **Decided:** Preserve server credit, slot correction, recipe ranking and work times. The original client saw ten clicks with a median 141 ms to updates and two full resyncs. No build or deploy. **Issues:** opened #3787.
 - **2026-12-28 22:27 MST** · codex-mcp-client · `main` `85543b1`→`e27d079` (7 commits) · `h-7592ab` — #3709 Opt-in model index shares variant offsets, saving 12.58 MiB over .8 trial on census and 1.83 MiB on Light keys. **Next:** Check both events, item overrides, first draw, reload CPU, process footprint and frame times on approved matched runs. **Decided:** Keep disabled. Generated keys took longer to insert than the prior trial. Event storage cannot be credited to gameplay.
 - **2026-12-28 22:27 MST** · codex-mcp-client · `main` `0d7cfc1`→`e27d079` (1 commit) · `h-5bfd04` — #3781 .9 requires all 102 tool models and 43 PNGs. Manifest rehearsal rejected both stale JARs and accepted repaired .8 inputs. **Next:** Check the actual .9 client with its temporary .8 resource pack off. **Decided:** Validate export and delivery because combined packs may reuse old archives.
 - **2026-12-28 22:26 MST** · codex-mcp-client · `main` `67b055d`→`e27d079` (6 commits) · `h-95b1b3` — #3709 Structure reads in both profiles. Seven mods, 76 templates, 6,152,235 blocks. Incendium sanctum decoded heap down 224 MiB. See docs/world-load-heap.md and check-world-heap.sh --large-input. **Next:** Check structure generation, reloads and peak process memory after #3750 clearance. No game or release. 8 GB Windows acceptance and steady FPS open #3709. **Decided:** Keep the shared structure switch. Preserve NBT accounting and mutable maps. Pinned Lithium factory sizes only block rows. Use the actual Legendary Monsters station pool.

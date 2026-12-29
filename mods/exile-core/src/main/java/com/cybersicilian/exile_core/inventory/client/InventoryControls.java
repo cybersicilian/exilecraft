@@ -9,6 +9,7 @@ import com.cybersicilian.exile_core.ui.client.dusk.DuskArt;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.function.Function;
 import javax.annotation.Nullable;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
@@ -98,10 +99,12 @@ public final class InventoryControls {
      * crafting stump makes it at once. Null when the hovered slot isn't the worked result (the screen's own then).
      */
     @Nullable
-    public static List<Component> workTooltip(@Nullable Slot hovered, ItemStack carried, HandGrid.Host host, List<Component> itemLines) {
-        if (hovered != host.handResult() || !carried.isEmpty() || !working(host)) return null;
+    public static List<Component> workTooltip(@Nullable Slot hovered, ItemStack carried, HandGrid.Host host,
+            Function<ItemStack, List<Component>> itemLines) {
+        // Ordinary slots belong to the parent screen. Don't run every mod's tooltip hooks twice, or at all during a drag.
+        if (hovered == null || !carried.isEmpty() || hovered != host.handResult() || !working(host)) return null;
         HandGrid grid = host.handGrid();
-        List<Component> lines = new ArrayList<>(itemLines);
+        List<Component> lines = new ArrayList<>(itemLines.apply(hovered.getItem()));
         lines.add(Component.translatable("exile_core.inventory.working", seconds(grid.ticksLeft()), seconds(grid.ticksNeeded()))
                 .withStyle(ChatFormatting.GOLD));
         lines.add(Component.translatable("exile_core.inventory.working_stump").withStyle(ChatFormatting.GRAY));

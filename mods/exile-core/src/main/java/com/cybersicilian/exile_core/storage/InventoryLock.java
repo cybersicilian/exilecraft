@@ -55,7 +55,8 @@ public final class InventoryLock {
 
     /** Whether inventory slot {@code slot} (Inventory index, not menu index) is locked for this player. */
     public static boolean isLocked(Player player, int slot) {
-        return active(player) && !Inventory.isOpen(slot, rows(player));
+        // Hotbar and equipment are open even with zero main rows. Skip the perk lookup for those slots.
+        return !Inventory.isOpen(slot, 0) && active(player) && !Inventory.isOpen(slot, rows(player));
     }
 
     public static void sync(ServerPlayer player) {

@@ -219,7 +219,12 @@ public final class StationAssignments extends SimpleJsonResourceReloadListener {
     public Optional<RecipeHolder<CraftingRecipe>> forOwnGrid(
             Optional<RecipeHolder<CraftingRecipe>> found,
             Level level, CraftingInput input) {
-        if (found.isEmpty()) return found;
+        return found.isEmpty() ? found : forOwnGrid(level, input);
+    }
+
+    /** A hand grid with no prior match needs just one search. Rank all matches, including ties, as usual. */
+    public Optional<RecipeHolder<CraftingRecipe>> forOwnGrid(Level level, CraftingInput input) {
+        if (input.isEmpty()) return Optional.empty();
         return Optional.ofNullable(pick(HAND, level.getRecipeManager().getRecipesFor(RecipeType.CRAFTING, input, level),
                 level.registryAccess()));
     }
