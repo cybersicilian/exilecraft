@@ -73,6 +73,45 @@ to the no-stencil case above and cannot be added to it. A combined build still
 needs portal crossings with shaders, simultaneous effects and a resource reload in
 Compact and Standard. Measure actual Windows process memory and frame times there.
 
+## Single allocation at reload
+
+With **Cave effect memory** on and **Defer cave effects** off, all six targets
+are full size before the registry returns. Minecraft creates each target, may
+recreate its buffers when enabling stencil, then resizes the chain to the window.
+During construction only, the bundled targets use 1 × 1 storage. Minecraft still
+receives the original size for its list of targets that must follow the window.
+The registry’s immediate resize creates each full-size buffer once.
+
+The hidden pixel test counts calls to `RenderTarget.createBuffers` during actual
+registry initialization. It also checks the published dimensions when the main
+target and window differ, plus first use, reload and release.
+
+| Full-size allocations for three chains | No stencil | Stencil |
+| --- | ---: | ---: |
+| Original registry | 12 | 18 |
+| Private masks at `7a38280665` | 12 | 15 |
+| Single full-size allocation per target | 6 | 6 |
+
+A separate comparison ran without allocation counters. Four fresh Java 21
+processes used the same 3456 × 2168 Mac setup with stencil, in previous, new,
+new, previous order. Each warmed both the original registry and its assigned
+version, waited five seconds and measured one load and two reloads. The sampler
+read physical footprint about every millisecond through GPU completion, and
+again two seconds later. Values subtract each process’s empty baseline. All
+four released footprints were within 3 MiB of that baseline.
+
+| Median of six observations | `7a38280665` | Single allocation |
+| --- | ---: | ---: |
+| Sampled increase during load or reload | 885.10 MB | 406.76 MB |
+| Increase after two seconds | 226.29 MB | 226.19 MB |
+| Load or reload through GPU completion | 64.66 ms | 39.98 ms |
+
+Matched peaks fell 478.33–478.40 MB in this fixture. Settled memory was
+essentially unchanged. Keep this transient reduction separate from the earlier
+resident savings. Resolution, driver and other work during a resource reload
+will affect the game result. Check first load, reload and fullscreen changes
+in both profiles on Windows before revising system requirements.
+
 ## Deferred allocation
 
 The **Defer cave effects** option is experimental and off in both profiles. It affects only the three Alex’s Caves Continued 1.1.3 post-processing chains. Toggle it in the Exilecraft launcher and restart. The published .7 build has no such option.

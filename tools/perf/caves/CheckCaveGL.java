@@ -270,9 +270,23 @@ public class CheckCaveGL {
         return results;
     }
 
+    private static int fullSize, tiny;
+
+    public static void allocation(int w, int h) {
+        if (w == 1 && h == 1) tiny++;
+        else fullSize++;
+    }
+
     static void footprint(CaveRegistry c,boolean deferred) throws Exception {
         c.resize(1708,960);
+        fullSize=tiny=0;
         c.reload();
+        boolean optimized=SWAP && c.chain(EFFECTS[0]).getClass()!=PostChain.class;
+        int setup=Minecraft.main.isStencilEnabled() ? (optimized ? 9 : 12) : 6;
+        int expected=deferred ? 0 : optimized ? 6 : setup+6;
+        assert fullSize==expected : fullSize+" full-size allocations, expected "+expected;
+        assert tiny==(deferred || optimized ? setup : 0) : tiny;
+        System.out.println("registry load full-size="+fullSize+" tiny="+tiny);
         Set<String> hot = new HashSet<>();
         if (!deferred) hot.addAll(List.of(EFFECTS));
         var retained=new ArrayList<Long>();
@@ -287,9 +301,32 @@ public class CheckCaveGL {
             hot.add(name);
             retained.add(bytes(c,hot));
         }
+        assert fullSize==(deferred ? 6 : expected) : "unexpected first-use allocation";
         boolean eager=c.chain(EFFECTS[0]).getClass()!=PostChain.class;
         c.clear();
         System.out.println((deferred?"deferred":eager?"eager":"original")+" attachment bytes "+retained+" first-use us "+firstUse);
+    }
+
+    // Window and main target can disagree during a fullscreen transition. The registry
+    // publishes window-sized targets, without waiting for another resize or a draw.
+    static void windowChange(CaveRegistry c) throws Exception {
+        Minecraft.window=new com.mojang.blaze3d.platform.Window(151,97);
+        try {
+            c.reload();
+            for (String name : EFFECTS) {
+                var chain=c.chain(name);
+                assert c.before(name)==chain.getTempTarget("final");
+                for (var key:List.of("swap","final")) {
+                    var target=chain.getTempTarget(key);
+                    assert target.width==151 && target.height==97;
+                    assert target.isStencilEnabled()==Minecraft.main.isStencilEnabled();
+                    assert glIsFramebuffer(target.frameBufferId);
+                }
+            }
+        } finally {
+            Minecraft.window=null;
+            c.clear();
+        }
     }
 
     static void stencil(boolean combined) throws Exception {
@@ -308,6 +345,8 @@ public class CheckCaveGL {
             if(stencil>0) stencil(stencil==2);
             var a=pixels(off,false);
             System.setProperty(DEFER,"false");
+            windowChange(off);
+            windowChange(on);
             var eager=pixels(on,false);
             assert eager.size()==a.size();
             for(int i=0;i<a.size();i++) assert Arrays.equals(a.get(i),eager.get(i)) : "eager pixel diff "+i;

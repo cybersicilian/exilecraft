@@ -55,6 +55,7 @@ if [[ $# -eq 2 ]]; then
     exit
 fi
 cd "$out"
+cp="$out/count:$cp"
 args=(-Xmx320m -XX:ActiveProcessorCount=1 -ea -Djava.awt.headless=true)
 if [[ $(uname -s) == Darwin ]]; then args+=(-XstartOnFirstThread); fi
 java "${args[@]}" -cp "$out/test:$cp" CheckCaveGL

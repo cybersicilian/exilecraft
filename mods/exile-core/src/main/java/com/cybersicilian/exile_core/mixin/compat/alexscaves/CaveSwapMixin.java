@@ -17,8 +17,14 @@ abstract class CaveSwapMixin {
             target = "(IIZZ)Lcom/mojang/blaze3d/pipeline/TextureTarget;"), require = 1, allow = 1)
     private TextureTarget exile$swapTarget(int w, int h, boolean depth, boolean clear,
             Operation<TextureTarget> original, String name, int targetWidth, int targetHeight) {
-        if (depth && "swap".equals(name)
-                && ((Object)this instanceof CavePostChain || (Object)this instanceof CavePostChain.Eager))
+        // The registry always resizes these chains before publishing them. Shrink just
+        // the constructor arguments, so PostChain still registers both for full-size
+        // resize and updates every pass before the registry exposes the final target.
+        if (depth && (Object)this instanceof CavePostChain.Eager chain && chain.loadingTargets()) {
+            if ("swap".equals(name)) return new CaveSwapTarget(1, 1, clear);
+            if ("final".equals(name)) return original.call(1, 1, true, clear);
+        }
+        if (depth && "swap".equals(name) && (Object)this instanceof CavePostChain)
             return new CaveSwapTarget(w, h, clear);
         return original.call(w, h, depth, clear);
     }

@@ -24,9 +24,17 @@ public final class CavePostChain extends PostChain {
 
     /** Marker for the ordinary full-size path. Only the registry creates it for bundled effects. */
     public static final class Eager extends PostChain {
+        private final boolean loaded;
+
         private Eager(TextureManager textures, ResourceProvider provider, RenderTarget screen,
                       ResourceLocation id) throws IOException {
             super(textures, provider, screen, id);
+            loaded = true;
+        }
+
+        /** PostChain adds the two bundled targets inside its constructor. */
+        public boolean loadingTargets() {
+            return !loaded;
         }
     }
 

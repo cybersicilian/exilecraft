@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 21:21 MST, by codex-mcp-client: #3709 Cave masks preserve stencil in both profiles while skipping three depth textures. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 21:31 MST, by codex-mcp-client: #3709 Cave reloads allocate each full-size target once on both profiles. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -114,7 +114,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-28 · [448 mod checks](docs/mod-costs.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Auto covers instruments, light, seasons, menus and two worn-item checks. Auto checks the FPS cap at window end. Test goggles, tanks, slot changes and reconnect in both clients. [Windows checks](docs/performance.md#check-a-windows-multiplayer-session) report exact bytes and observed Compact heap. Packed names stay opt-in because a full listing cost 6.04 MiB more. Physical 8 GB Windows play remains open.
 
-**2026-12-28 · [Cave masks](docs/cave-effects.md#private-stencil-masks) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Both profiles use private masks. About 92 MB saved in a high-DPI Mac fixture with stencil. Verify portal crossings, shaders and frame times in a future combined client.
+**2026-12-28 · [Cave masks](docs/cave-effects.md#private-stencil-masks) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Both profiles use private masks and [allocate once](docs/cave-effects.md#single-allocation-at-reload). High-DPI Mac fixture saved 92 MB after drawing and cut transient reload peaks separately. Verify portal crossings, shaders and frame times in a future combined client.
 
 **2026-12-28 · [Nightly .8](https://github.com/cybersicilian/exilecraft/issues/3750)** · h-d65612 owns build, delivery and isolated Tester. Mac hold by Ian after two freezes. No package. Required scope and receipts in ~/Documents/Codex/2026-12-27/so/work/night8/readiness.json. Consolidation 7b906c47f included. Await models, Survival and overlap. Keep Garric untouched. [#3709](docs/native-pressure.md) keeps .7 Compact 4 GiB failures separate from 6 GiB.
 
@@ -356,6 +356,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md) · [17:06–18:01 MST](docs/handoff/deltas-2026-12-28-evening.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-28 21:31 MST** · codex-mcp-client · `h-d08afe` — #3709 Cave reloads allocate each full-size target once on both profiles. **Next:** Check combined .8 client peak through reload, portals, fullscreen transitions, frame pacing and 8 GB Windows after #3750 clearance.
 - **2026-12-28 21:21 MST** · codex-mcp-client · `h-39d64e` — #3709 Cave masks preserve stencil in both profiles while skipping three depth textures. **Next:** Verify portals, shaders, frame times and Windows 8 GB play in a future combined client under #3709.
 - **2026-12-28 21:14 MST** · codex-mcp-client · `h-979144` — #3709 Sparse state caches reuse the pinned full-block culling row. **Next:** After #3750 compare occupancy after travel, reload and reconnect, threaded culling, FPS, slow frames and physical memory.
 - **2026-12-28 21:07 MST** · codex-mcp-client · `h-157188` — Brass starting tension is 20, covering every perfect layout; added boundary and mistake regressions. **Next:** Verify in game in a future authorized combined build; no Gradle or game launch was run.

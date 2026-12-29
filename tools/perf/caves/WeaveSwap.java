@@ -1,6 +1,10 @@
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Arrays;
+import org.objectweb.asm.ClassReader;
+import org.objectweb.asm.ClassWriter;
+import org.objectweb.asm.Opcodes;
+import org.objectweb.asm.tree.*;
 
 /** Put the transformed Minecraft class ahead of the game JAR in the hidden GL fixture. */
 public final class WeaveSwap {
@@ -16,5 +20,27 @@ public final class WeaveSwap {
             Files.createDirectories(path.getParent());
             Files.write(path, bytes);
         }
+        countAllocations();
+    }
+
+    /** Only the pixel checks load this overlay. Leave physical measurements uninstrumented. */
+    private static void countAllocations() throws Exception {
+        String file = "com/mojang/blaze3d/pipeline/RenderTarget.class";
+        var type = new ClassNode();
+        try (var in = ClassLoader.getSystemResourceAsStream(file)) {
+            new ClassReader(in).accept(type, 0);
+        }
+        var method = type.methods.stream().filter(m -> m.name.equals("createBuffers")
+                && m.desc.equals("(IIZ)V")).findFirst().orElseThrow();
+        var probe = new InsnList();
+        probe.add(new VarInsnNode(Opcodes.ILOAD, 1));
+        probe.add(new VarInsnNode(Opcodes.ILOAD, 2));
+        probe.add(new MethodInsnNode(Opcodes.INVOKESTATIC, "CheckCaveGL", "allocation", "(II)V", false));
+        method.instructions.insert(probe);
+        var out = new ClassWriter(ClassWriter.COMPUTE_MAXS);
+        type.accept(out);
+        Path path = Path.of("count", file);
+        Files.createDirectories(path.getParent());
+        Files.write(path, out.toByteArray());
     }
 }
