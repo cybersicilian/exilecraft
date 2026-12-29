@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "JPH",
+    "GFG",
+    "JPI"
+  ],
+  "key": {
+    "F": {
+      "item": "exile_core:wooden_frame"
+    },
+    "J": {
+      "item": "exile_core:wooden_peg"
+    },
+    "H": {
+      "item": "exile_core:rope_hinge"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "I": {
+      "item": "minecraft:copper_ingot"
+    },
+    "G": {
+      "item": "minecraft:glass_pane"
+    }
+  },
+  "result": {
+    "id": "exile_core:casement_window",
+    "count": 1
+  }
+}

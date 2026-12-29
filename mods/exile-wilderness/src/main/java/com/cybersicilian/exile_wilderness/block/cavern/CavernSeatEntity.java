@@ -56,6 +56,9 @@ public class CavernSeatEntity extends Entity {
             boolean valid = state.getBlock() instanceof CavernChairBlock || state.getBlock() instanceof CavernCouchBlock;
             if (getPassengers().isEmpty() || !valid) {
                 discard();
+            } else if (tickCount % 20 == 0 && state.is(com.cybersicilian.exile_wilderness.block.WildBlocks.CHAIR.get())
+                    && getFirstPassenger() instanceof net.minecraft.server.level.ServerPlayer player) {
+                com.cybersicilian.exile_core.stamina.Stamina.restore(player, 10);
             }
         }
     }

@@ -1,6 +1,12 @@
 {
   "replace": false,
   "values": [
+    "exile_core:low_table",
+    "exile_core:refectory_table",
+    "exile_core:pantry_basket",
+    "exile_core:pantry_cupboard",
+    "exile_core:fodder_net",
+
     "minecraft:chest",
     "minecraft:trapped_chest",
     "minecraft:barrel",

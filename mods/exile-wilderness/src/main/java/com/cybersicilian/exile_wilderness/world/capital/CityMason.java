@@ -57,7 +57,11 @@ final class CityMason {
                         int top = pen ? y0 + (corner ? 1 : 0) : y0 + h - 2;
                         for (int y = y0; y <= top; y++) {
                             BlockState here = corner ? frame : f == 0 ? wall : upper;
-                            c.set(x, y, z, !corner && !pen && window(b, rooms, x, z, y - y0) ? window : here);
+                            if (!corner && !pen && window(b, rooms, x, z, y - y0)) {
+                                String outward = x == r.x0() ? "west" : x == r.x1() ? "east" : z == r.z0() ? "north" : "south";
+                                here = CityCanvas.with(window, "facing", outward);
+                            }
+                            c.set(x, y, z, here);
                         }
                     } else if (room(rooms, x, z) == null) {
                         for (int y = y0; y <= y0 + h - 2; y++) {

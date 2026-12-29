@@ -1,0 +1,45 @@
+{
+  "parent": "exile_core:landfall/weave",
+  "display": {
+    "icon": {
+      "id": "exile_core:wattle_window"
+    },
+    "title": {
+      "translate": "exile_core.adv.landfall.home_wattle_window"
+    },
+    "description": {
+      "translate": "exile_core.adv.landfall.home_wattle_window.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "exile_core:wattle_window",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_core:landfall/weave"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

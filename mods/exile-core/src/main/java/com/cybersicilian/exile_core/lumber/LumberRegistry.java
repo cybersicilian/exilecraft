@@ -49,6 +49,7 @@ public final class LumberRegistry {
     public static void init(IEventBus modBus) {
         CuredWood.init(modBus);
         Shelter.init(modBus);
+        com.cybersicilian.exile_core.homecraft.Homecraft.init(modBus);
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
         BLOCK_ENTITIES.register(modBus);

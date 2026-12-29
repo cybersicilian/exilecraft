@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WD",
+    "DC"
+  ],
+  "key": {
+    "W": {
+      "item": "exile_core:woven_panel"
+    },
+    "C": {
+      "item": "exile_tinkers:cordage"
+    },
+    "D": {
+      "item": "exile_core:straw_stuffing"
+    }
+  },
+  "result": {
+    "id": "exile_core:straw_mat",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_tinkers"
+    }
+  ]
+}

@@ -200,6 +200,8 @@ public final class StorageBoxBlockEntity extends BlockEntity implements KeepsSta
     @Override
     public boolean canPlaceItem(int slot, ItemStack stack) {
         if (slot >= open) return false;
+        if (getBlockState().getBlock() instanceof com.cybersicilian.exile_core.homecraft.ServingBlock serving)
+            return serving.accepts(stack);
         // A gear rack takes what its places show: a weapon or tool, or the armour piece for that height.
         if (getBlockState().getBlock() instanceof GearRackBlock rack) return rack.accepts(slot, stack);
         // An ammo store takes its tag and nothing else, placeable or not (CBC's shells are blocks).
@@ -228,6 +230,8 @@ public final class StorageBoxBlockEntity extends BlockEntity implements KeepsSta
     public void setChanged() {
         super.setChanged();
         if (level != null && !level.isClientSide() && seen()) {
+            if (getBlockState().getBlock() instanceof com.cybersicilian.exile_core.homecraft.ServingBlock serving
+                    && !isEmpty()) serving.wake(level, worldPosition);
             level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), net.minecraft.world.level.block.Block.UPDATE_CLIENTS);
         }
     }

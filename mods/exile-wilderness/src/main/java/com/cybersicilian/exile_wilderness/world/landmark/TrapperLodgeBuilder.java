@@ -53,7 +53,10 @@ final class TrapperLodgeBuilder {
                         continue; // door
                     }
                     if (y == 1 && ((ex && z == 0) || (ez && Math.abs(x) == 2))) {
-                        continue; // windows
+                        Direction side = ex ? (x < 0 ? Direction.WEST : Direction.EAST)
+                                : (z < 0 ? Direction.NORTH : Direction.SOUTH);
+                        pl.decor(DecorStyles.RUSTIC, "camp_shutter", x, y, z, side, rnd, Blocks.GLASS_PANE.defaultBlockState());
+                        continue;
                     }
                     pl.set(x, y, z, ez ? wallX : wallZ);
                 }
@@ -84,6 +87,12 @@ final class TrapperLodgeBuilder {
 
         // Inside: the bed, furs, the journal, a barrel.
         Ruin.bed(pl, DecorStyles.RUSTIC, RX - 2, -1, -RZ + 1, Direction.EAST, rnd, Blocks.BROWN_BED);
+        // Leave the cellar hatch, doorway and bed approach clear. The basket hangs on the west wall.
+        pl.decor(DecorStyles.RUSTIC, "camp_table", -2, -1, 0, Direction.EAST, rnd, Blocks.SPRUCE_SLAB.defaultBlockState());
+        pl.decor(DecorStyles.RUSTIC, "camp_seat", -2, -1, 1, Direction.NORTH, rnd, Blocks.SPRUCE_STAIRS.defaultBlockState());
+        pl.decor(DecorStyles.RUSTIC, "camp_wash", -3, -1, 1, Direction.EAST, rnd, Placer.air());
+        pl.decor(DecorStyles.RUSTIC, "camp_basket", -3, 0, -1, Direction.EAST, rnd, Placer.air());
+        pl.decor(DecorStyles.RUSTIC, "camp_mat", 0, -1, 2, null, rnd, Blocks.BROWN_CARPET.defaultBlockState());
         for (int i = 0; i < 6; i++) {
             int x = rnd.nextInt(2 * RX - 1) - RX + 1;
             int z = rnd.nextInt(2 * RZ - 1) - RZ + 1;
@@ -93,7 +102,7 @@ final class TrapperLodgeBuilder {
         }
         Ruin.lectern(pl, RX - 1, -1, RZ - 1, Direction.WEST, LandmarkLore.trapperJournal(piece, RandomSource.create(piece.seed)));
         pl.decor(DecorStyles.RUSTIC, "store", -RX + 1, -1, RZ - 1, null, rnd, Blocks.BARREL.defaultBlockState());
-        pl.furnish(DecorStyles.RUSTIC, "chair", RX - 2, -1, RZ - 1, Direction.EAST, rnd);
+        pl.furnish(DecorStyles.RUSTIC, "camp_seat", RX - 2, -1, RZ - 1, Direction.EAST, rnd);
         pl.furnish(DecorStyles.RUSTIC, "lamp_hanging", 0, 2, 0, null, rnd);
 
         // The cold cellar under the floor: a trapdoor, a ladder, packed ice, the stores.

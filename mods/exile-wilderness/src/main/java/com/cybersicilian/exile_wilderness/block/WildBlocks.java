@@ -92,6 +92,11 @@ public final class WildBlocks {
     public static final DeferredBlock<StreamLavaBlock> STREAM_LAVA = BLOCKS.register("stream_lava",
             () -> new StreamLavaBlock(copy(Blocks.LAVA).noLootTable()));
 
+    public static final DeferredBlock<com.cybersicilian.exile_wilderness.block.cavern.CavernChairBlock> STOOL =
+            block("lashed_stool", () -> new com.cybersicilian.exile_wilderness.block.cavern.CavernChairBlock(copy(Blocks.OAK_PLANKS).noOcclusion()));
+    public static final DeferredBlock<com.cybersicilian.exile_wilderness.block.cavern.CavernChairBlock> CHAIR =
+            block("upholstered_chair", () -> new com.cybersicilian.exile_wilderness.block.cavern.CavernChairBlock(copy(Blocks.SPRUCE_PLANKS).noOcclusion()));
+
     private static BlockBehaviour.Properties copy(Block b) {
         return BlockBehaviour.Properties.ofFullCopy(b);
     }

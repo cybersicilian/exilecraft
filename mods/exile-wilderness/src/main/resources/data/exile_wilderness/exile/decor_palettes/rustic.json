@@ -2,6 +2,13 @@
   "_doc": "Homesteads and huts (hedge hut, trapper lodge, survey post, settler and husbandry waysides). See DecorPalette and #602.",
   "vars": {"wood": "spruce"},
   "roles": {
+    "camp_seat": ["exile_wilderness:lashed_stool"],
+    "camp_table": ["exile_core:low_table"],
+    "camp_mat": ["exile_core:straw_mat"],
+    "camp_wash": ["exile_core:washstand"],
+    "camp_basket": ["exile_core:pantry_basket"],
+    "camp_net": ["exile_core:fodder_net"],
+    "camp_shutter": ["exile_core:wattle_window"],
     "chair": ["handcrafted:{wood}_chair", {"block": "candlelight:{wood}_chair", "state": {"half": "lower"}}, {"block": "minecraft:{wood}_stairs", "fallback": true}],
     "bench": ["handcrafted:{wood}_bench", "furniture:{wood}_bench", {"block": "minecraft:{wood}_slab", "fallback": true}],
     "table": ["handcrafted:{wood}_table", "candlelight:{wood}_table", {"block": "minecraft:{wood}_fence", "fallback": true}],

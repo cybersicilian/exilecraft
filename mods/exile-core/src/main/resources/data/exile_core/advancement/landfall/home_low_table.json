@@ -1,0 +1,45 @@
+{
+  "parent": "exile_core:landfall/frame",
+  "display": {
+    "icon": {
+      "id": "exile_core:low_table"
+    },
+    "title": {
+      "translate": "exile_core.adv.landfall.home_low_table"
+    },
+    "description": {
+      "translate": "exile_core.adv.landfall.home_low_table.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "exile_core:low_table",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_core:landfall/frame"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

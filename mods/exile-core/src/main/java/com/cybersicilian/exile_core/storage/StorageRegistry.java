@@ -194,6 +194,7 @@ public final class StorageRegistry {
             () -> {
                 List<Block> valid = new ArrayList<>();
                 valid.add(BASKET.get());
+                com.cybersicilian.exile_core.homecraft.Homecraft.addStores(valid);
                 valid.add(HIDE_SACK.get());
                 CRATES.values().forEach(c -> valid.add(c.get()));
                 CHESTS.values().forEach(c -> valid.add(c.get()));

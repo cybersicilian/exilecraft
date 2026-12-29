@@ -143,6 +143,11 @@ final class HusbandryWayside {
             int g = pl.groundY(x, -rz + 1) - pl.origin.getY();
             pl.set(x, g, -rz + 1, Blocks.WATER_CAULDRON.defaultBlockState().setValue(LayeredCauldronBlock.LEVEL, 3));
         }
+        // Keep the net beside the hay, just inside the rear wall, clear of the gate.
+        int peg = pl.groundY(0, -rz) - pl.origin.getY();
+        int net = pl.groundY(0, -rz + 1) - pl.origin.getY();
+        if (net == peg)
+            pl.decor(DecorStyles.RUSTIC, "camp_net", 0, net, -rz + 1, Direction.SOUTH, rnd, Placer.air());
         // The shepherd's barrel by the gate, outside.
         int gb = pl.groundY(2, rz + 1) - pl.origin.getY();
         pl.loot(2, gb, rz + 1, Blocks.BARREL.defaultBlockState().setValue(BlockStateProperties.FACING, Direction.UP), FOLD_LOOT,

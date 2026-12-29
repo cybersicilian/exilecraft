@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-29 · Amenities #3807** · Seven independent craft pairs in lodges, sheepfolds and settler capitals. Java 21 source probe and pack audit passed. Live verification pending.
+
 **2026-12-29 · [Content review #3751](https://github.com/cybersicilian/exilecraft/issues/3751)** · Nightly .9 includes the combined source pass through regional kitchens. Keep the existing item IDs for saves. Use the [register](http://exo/office/o-ccf1884fa338) for remaining groups and trials. Recheck merged recipes, personal loot, agriculture, travel, catalogue, assets and upgrades in the packaged build with #3798. Do not reapply the candidate.
 
 **2026-12-29 · [Skill guides #3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · All 163 Ledger and wiki skill blurbs share the English language file. Check with `python3 -B tools/wiki/test_skill_blurbs.py`. The 33 stats marked pending stay out of earned figures. Combined client check pending.
@@ -126,6 +128,8 @@ Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{early
 [28 December checks for towns, quest marks, bladder, meadow art, households, Veil, Ponder and crafting](docs/handoff/checks-2026-12-28-towns.md)
 
 ## Triage
+
+- Human, S, #3807 — Try both tiers in a fresh lodge, sheepfold and settler capital after .9 integration.
 
 - Human, S, #3808 — Cycle parts and aim straight down across all three grids in the next client.
 
@@ -251,6 +255,8 @@ Some batches of a mod's GameTests only: `EXILE_GAMETEST_BATCHES=<prefix>,<prefix
 the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Exilecraft-BC27-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Private Linux hosting is documented in [server/README.md](server/README.md). No host has been provisioned.
 
 ## Open work
+
+- [#3807](https://github.com/cybersicilian/exilecraft/issues/3807) — Run HomecraftGameTest and check both tiers, fitting orientation and fixture drops in new chunks. Offline audit with `python3 tools/progression/check_homecraft.py`.
 
 - [#3808](https://github.com/cybersicilian/exilecraft/issues/3808) — Verify the names follow the selection in Jade and no text floats over the knapping, carving or forge grid.
 
@@ -466,6 +472,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md) · [17:06–18:01 MST](docs/handoff/deltas-2026-12-28-evening.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-29 06:44 MST** · codex-mcp-client · `h-9333f2` — #3807 Seven household pairs for lodges, sheepfolds and settler capitals. **Next:** Run HomecraftGameTest and check both tiers in fresh structures during .9 acceptance. **Issues:** opened #3807.
 - **2026-12-29 06:43 MST** · codex-mcp-client · `h-405fa8` — #3702 #3798 Illustrated Diary with portraits and grouped conversations. **Next:** Check portraits and scrolling in paired .9.
 - **2026-12-29 06:40 MST** · codex-mcp-client · `h-59ea1c` — #3793 Ledger chapter tabs and separate notes and checklist 69a2a200e9. **Next:** Check tabs and notes in the combined client.
 - **2026-12-29 06:40 MST** · codex-mcp-client · `h-84a16c` — #3798 0801508d01 adds a clickable × to spatial cards. **Next:** Check crosshair, chat and two players in paired .9.

@@ -9,6 +9,7 @@ import com.cybersicilian.exile_core.storage.GearRackBlock;
 import com.cybersicilian.exile_core.storage.StorageBoxBlockEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import com.cybersicilian.exile_core.homecraft.ServingBlock;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
@@ -39,7 +40,7 @@ public final class GearRackRenderer implements BlockEntityRenderer<StorageBoxBlo
     @Override
     public boolean shouldRender(StorageBoxBlockEntity box, Vec3 camera) {
         Block block = box.getBlockState().getBlock();
-        return (block instanceof GearRackBlock || block instanceof AmmoStoreBlock || block instanceof com.cybersicilian.exile_core.storage.PackChestBlock || box.faced())
+        return (block instanceof ServingBlock || block instanceof GearRackBlock || block instanceof AmmoStoreBlock || block instanceof com.cybersicilian.exile_core.storage.PackChestBlock || box.faced())
                 && BlockEntityRenderer.super.shouldRender(box, camera);
     }
 
@@ -47,6 +48,22 @@ public final class GearRackRenderer implements BlockEntityRenderer<StorageBoxBlo
     public void render(StorageBoxBlockEntity box, float partial, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
         BlockState state = box.getBlockState();
         if (state.getBlock() instanceof AmmoStoreBlock || state.getBlock() instanceof com.cybersicilian.exile_core.storage.PackChestBlock || box.faced()) stores.render(box, partial, pose, buffers, light, overlay);
+        if (state.getBlock() instanceof ServingBlock serving) {
+            for (int index = 0; index < box.openSlots(); index++) {
+                ItemStack held = box.getItem(index);
+                if (held.isEmpty()) continue;
+                Vec3 at = serving.place(index);
+                pose.pushPose();
+                pose.translate(0.5, 0, 0.5);
+                pose.mulPose(Axis.YP.rotationDegrees(180 - state.getValue(ServingBlock.FACING).toYRot()));
+                pose.translate(at.x / 16 - 0.5, at.y / 16, at.z / 16 - 0.5);
+                float scale = box.openSlots() == 9 ? 0.27f : 0.37f;
+                pose.scale(scale, scale, scale);
+                item(box, held, pose, buffers, light, index);
+                pose.popPose();
+            }
+            return;
+        }
         if (!(state.getBlock() instanceof GearRackBlock rack)) return;
         pose.pushPose();
         pose.translate(0.5, 0, 0.5);

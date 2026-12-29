@@ -61,7 +61,12 @@ final class CityInterior {
                 if (table != null) {
                     s = LootHolds.forLoot(s); // loot only in a find (docs/loot-finds.md)
                 }
-                c.set(f.x(), y, f.z(), s);
+                if (s.getBlock() instanceof com.cybersicilian.exile_core.homecraft.ServingBlock) {
+                    // The table and pantry stay usable here. They are fixtures, like a lodge basket.
+                    LootHolds.place(c.level, c.world(f.x(), y, f.z()), s, 2);
+                } else {
+                    c.set(f.x(), y, f.z(), s);
+                }
                 if (table != null) {
                     RandomizableContainer.setBlockEntityLootTable(c.level, rnd, c.world(f.x(), y, f.z()),
                             ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.parse(table)));

@@ -70,6 +70,7 @@ public class CavernChairBlock extends HorizontalDirectionalBlock implements Simp
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        if (state.is(com.cybersicilian.exile_wilderness.block.WildBlocks.STOOL.get())) return SEAT;
         return switch (state.getValue(FACING)) {
             case SOUTH -> BACK_S;
             case EAST -> BACK_E;

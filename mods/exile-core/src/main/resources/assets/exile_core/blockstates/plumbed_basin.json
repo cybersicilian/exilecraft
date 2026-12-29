@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "level=0": {
+      "model": "exile_core:block/plumbed_basin",
+      "y": 0
+    },
+    "level=1": {
+      "model": "exile_core:block/plumbed_basin_1",
+      "y": 0
+    },
+    "level=2": {
+      "model": "exile_core:block/plumbed_basin_2",
+      "y": 0
+    },
+    "level=3": {
+      "model": "exile_core:block/plumbed_basin_3",
+      "y": 0
+    }
+  }
+}

@@ -2583,6 +2583,14 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:casement_window",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
       "id": "exile_core:catalytic_plant",
       "act": 7,
       "change": "keep"
@@ -3976,6 +3984,14 @@
       "station": "twilightforest:oak_drying_rack"
     },
     {
+      "id": "exile_core:drying_mat",
+      "act": 1,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 5,
+      "station": "exile:loom"
+    },
+    {
       "id": "exile_core:durian_barrel",
       "act": 1,
       "change": "keep",
@@ -4169,6 +4185,11 @@
     },
     {
       "id": "exile_core:fir_crate",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:fodder_net",
       "act": 0,
       "change": "keep"
     },
@@ -4530,6 +4551,11 @@
     {
       "id": "exile_core:logic_card",
       "act": 6,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:low_table",
+      "act": 0,
       "change": "keep"
     },
     {
@@ -4903,6 +4929,19 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:pantry_basket",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:pantry_cupboard",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
       "id": "exile_core:parts_pouch",
       "act": 0,
       "change": "keep"
@@ -5066,6 +5105,14 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:plumbed_basin",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
       "id": "exile_core:power_loom",
       "act": 6,
       "change": "keep",
@@ -5123,6 +5170,14 @@
       "id": "exile_core:redwood_crate",
       "act": 1,
       "change": "keep"
+    },
+    {
+      "id": "exile_core:refectory_table",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:carpentry_bench"
     },
     {
       "id": "exile_core:resonance_cell_charged",
@@ -5426,6 +5481,11 @@
     },
     {
       "id": "exile_core:storage_jar",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:straw_mat",
       "act": 0,
       "change": "keep"
     },
@@ -5766,7 +5826,17 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:washstand",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:wattle_door",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:wattle_window",
       "act": 0,
       "change": "keep"
     },
@@ -8914,6 +8984,19 @@
       "id": "exile_tinkers:yoke_mace",
       "act": 7,
       "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:lashed_stool",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:upholstered_chair",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:carpentry_bench"
     },
     {
       "id": "firstaid:adrenaline_injector",

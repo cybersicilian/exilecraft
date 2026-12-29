@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CC",
+    "WJ"
+  ],
+  "key": {
+    "J": {
+      "item": "exile_core:wooden_peg"
+    },
+    "W": {
+      "item": "exile_core:woven_panel"
+    },
+    "C": {
+      "item": "exile_tinkers:cordage"
+    }
+  },
+  "result": {
+    "id": "exile_core:fodder_net",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_tinkers"
+    }
+  ]
+}

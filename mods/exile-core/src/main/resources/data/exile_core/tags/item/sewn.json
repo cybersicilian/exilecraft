@@ -378,6 +378,10 @@
       "required": false
     },
     {
+      "id": "exile_core:drying_mat",
+      "required": false
+    },
+    {
       "id": "handcrafted:black_cushion",
       "required": false
     },

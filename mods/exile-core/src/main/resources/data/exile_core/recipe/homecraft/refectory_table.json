@@ -1,0 +1,35 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PPP",
+    "FJF",
+    "ARA"
+  ],
+  "key": {
+    "F": {
+      "item": "exile_core:wooden_frame"
+    },
+    "J": {
+      "item": "exile_core:wooden_peg"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "A": {
+      "tag": "minecraft:wooden_slabs"
+    },
+    "R": {
+      "item": "exile_tinkers:rawhide_strip"
+    }
+  },
+  "result": {
+    "id": "exile_core:refectory_table",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_tinkers"
+    }
+  ]
+}

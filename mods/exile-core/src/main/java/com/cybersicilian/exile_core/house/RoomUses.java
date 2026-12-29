@@ -67,7 +67,9 @@ public final class RoomUses {
 
     /** Whether using the block at {@code pos} washes the player: a sink, in a bathroom. */
     public static boolean washes(ServerPlayer p, BlockPos pos) {
-        FurnitureSpec spec = FurnitureTable.INSTANCE.forBlock(p.level().getBlockState(pos));
+        var fixture = p.level().getBlockState(pos);
+        if (fixture.getBlock() instanceof com.cybersicilian.exile_core.homecraft.WashBlock) return false;
+        FurnitureSpec spec = FurnitureTable.INSTANCE.forBlock(fixture);
         if (spec == null || !"sink".equals(spec.category())) return false;
         return switch (typeAt(p)) {
             case BATHROOM, "bathhouse", "sauna" -> true;

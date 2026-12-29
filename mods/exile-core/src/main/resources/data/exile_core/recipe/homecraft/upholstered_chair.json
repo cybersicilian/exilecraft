@@ -1,0 +1,46 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " FR",
+    "XLX",
+    "PJP"
+  ],
+  "key": {
+    "F": {
+      "item": "exile_core:wooden_frame"
+    },
+    "J": {
+      "item": "exile_core:wooden_peg"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "R": {
+      "item": "exile_tinkers:rawhide_strip"
+    },
+    "L": {
+      "tag": "minecraft:wool"
+    },
+    "X": {
+      "item": "farmersdelight:canvas"
+    }
+  },
+  "result": {
+    "id": "exile_wilderness:upholstered_chair",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_tinkers"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_wilderness"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "farmersdelight"
+    }
+  ]
+}

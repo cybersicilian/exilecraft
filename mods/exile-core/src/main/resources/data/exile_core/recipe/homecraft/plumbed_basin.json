@@ -1,0 +1,35 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " II",
+    "ABA",
+    "FIR"
+  ],
+  "key": {
+    "F": {
+      "item": "exile_core:wooden_frame"
+    },
+    "A": {
+      "tag": "minecraft:wooden_slabs"
+    },
+    "R": {
+      "item": "exile_tinkers:rawhide_strip"
+    },
+    "I": {
+      "item": "minecraft:copper_ingot"
+    },
+    "B": {
+      "item": "minecraft:bowl"
+    }
+  },
+  "result": {
+    "id": "exile_core:plumbed_basin",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_tinkers"
+    }
+  ]
+}

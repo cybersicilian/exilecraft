@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "HF",
+    "WJ"
+  ],
+  "key": {
+    "F": {
+      "item": "exile_core:wooden_frame"
+    },
+    "J": {
+      "item": "exile_core:wooden_peg"
+    },
+    "H": {
+      "item": "exile_core:rope_hinge"
+    },
+    "W": {
+      "item": "exile_core:woven_panel"
+    }
+  },
+  "result": {
+    "id": "exile_core:wattle_window",
+    "count": 1
+  }
+}

@@ -859,6 +859,34 @@
   "exile_core:landfall/hands": [
     "exile_tinkers:plant_fibre"
   ],
+  "exile_core:landfall/home_fodder_net": [
+    "exile_core:fodder_net",
+    "animal_feeding_trough:feeding_trough"
+  ],
+  "exile_core:landfall/home_lashed_stool": [
+    "exile_wilderness:lashed_stool",
+    "exile_wilderness:upholstered_chair"
+  ],
+  "exile_core:landfall/home_low_table": [
+    "exile_core:low_table",
+    "exile_core:refectory_table"
+  ],
+  "exile_core:landfall/home_pantry_basket": [
+    "exile_core:pantry_basket",
+    "exile_core:pantry_cupboard"
+  ],
+  "exile_core:landfall/home_straw_mat": [
+    "exile_core:straw_mat",
+    "exile_core:drying_mat"
+  ],
+  "exile_core:landfall/home_washstand": [
+    "exile_core:washstand",
+    "exile_core:plumbed_basin"
+  ],
+  "exile_core:landfall/home_wattle_window": [
+    "exile_core:wattle_window",
+    "exile_core:casement_window"
+  ],
   "exile_core:landfall/hum": [
     "minecraft:amethyst_shard"
   ],

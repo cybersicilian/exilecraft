@@ -59,6 +59,25 @@ enough for the latch and both mattress straps. You can leave the first-night fur
 Match all four door planks. Framed doors take framed cubes in the same places. A metal door takes
 a lever between two copper ingots beside two columns of its metal. Each recipe makes one piece.
 
+### Furnishing your first home
+
+Use a fresh 2×2 stump for the left column. Dry plant fibre for stuffing. A bowl from the pit kiln also fits the washstand.
+Place each piece to mark its optional Landfall step. The Ledger shows both recipes. Keep your first pieces where they stand.
+
+| At camp | In a fitted room |
+| --- | --- |
+| **Lashed Stool** · Lay a woven panel and cordage over two sticks. Use with an empty hand to sit. | **Upholstered Chair** · Fit canvas around wool and lash the back to a pegged seat with rawhide. Rest here to recover extra stamina. |
+| **Wattle Shutter** · Lay a rope hinge and frame above a panel and peg. Open it for a breeze. Watch the feather on the room panel. | **Glazed Casement** · Pin two panes into a hinged frame and fit a copper latch. Close it to stop the draft while keeping daylight. |
+| **Low Trestle Table** · Set two planks above a frame and peg. Put down a tool or meal and take it back with an empty hand. | **Refectory Table** · Brace a plank top with two frames and strap the lower shelf with rawhide. Point at any of four places on top or four below. |
+| **Washstand** · Set a bowl and cordage over a frame and peg. Rain fills it. A water bottle gives one wash and a full bucket gives three. Use with an empty hand to remove grime. | **Plumbed Basin** · Fit a copper spout and drain to a raised bowl. It clears Soiled as well. When empty it draws 250 mB per wash from a touching cistern, well or dew cairn. |
+| **Straw Mat** · Put a panel and cordage at opposite corners with stuffing between. Stand on it under cover to dry twice as fast. | **Bound Drying Mat** · Stitch canvas around wool and stuffing on the sewing table. Stepping onto it under cover dries you five times as fast as standing away from a fire. |
+| **Hanging Fodder Net** · Set two cordage over a panel and peg. Hang it inside a pen and add one wheat. A hungry grazer eats without breeding. | **Feeding Trough** · Peg four slabs to a frame, set a Create chute between iron straps and fill the trough with breeding food. A herd can feed while you work. |
+| **Hanging Pantry Basket** · Put a peg and cordage above two panels. Hang against a wall. Each side holds eight food items at most. | **Pantry Cupboard** · Fit hinged fronts to three shelves and bind the base with rawhide. Point at each place to store or take a stack. Nearby crafting can draw on its nine places. |
+
+Look for simple furnishings in trapper lodges and fodder nets in sheepfolds. Settler capitals have fitted dining rooms,
+kitchens, stables and glazed windows. You can use the tables and pantry storage where you find them.
+Breaking a storage fixture spills its contents without giving you the furniture.
+
 ## A late arrival at the Hall
 
 Ask the Caretaker about spares. An icon on the question shows what another player left. Open it with an

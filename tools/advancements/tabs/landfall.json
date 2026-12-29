@@ -534,6 +534,146 @@
         "exile_core:straw_stuffing"
       ]
     },
+    "home_lashed_stool": {
+      "pillar": "settle",
+      "parent": "weave",
+      "required": false,
+      "icon": "exile_wilderness:lashed_stool",
+      "title": "Take a Load Off",
+      "description": "Sit beside a fire. The upholstered chair helps you catch your breath.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "exile_wilderness:lashed_stool",
+          "say": "Place the Lashed Stool"
+        }
+      ],
+      "recipe_items": [
+        "exile_wilderness:lashed_stool",
+        "exile_wilderness:upholstered_chair"
+      ]
+    },
+    "home_wattle_window": {
+      "pillar": "settle",
+      "parent": "weave",
+      "required": false,
+      "icon": "exile_core:wattle_window",
+      "title": "Let the Air In",
+      "description": "Open a shutter to move air. A glazed casement lets light through even when shut.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "exile_core:wattle_window",
+          "say": "Place the Wattle Shutter"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:wattle_window",
+        "exile_core:casement_window"
+      ]
+    },
+    "home_low_table": {
+      "pillar": "settle",
+      "parent": "frame",
+      "required": false,
+      "icon": "exile_core:low_table",
+      "title": "A Place at the Table",
+      "description": "Set down one item. The refectory table has four places above and four below.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "exile_core:low_table",
+          "say": "Place the Low Trestle Table"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:low_table",
+        "exile_core:refectory_table"
+      ]
+    },
+    "home_washstand": {
+      "pillar": "settle",
+      "parent": "frame",
+      "required": false,
+      "icon": "exile_core:washstand",
+      "title": "Clean Hands",
+      "description": "Use a water bottle or bucket, then wash with an empty hand. Fit a basin next to a water store to draw from it.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "exile_core:washstand",
+          "say": "Place the Washstand"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:washstand",
+        "exile_core:plumbed_basin"
+      ]
+    },
+    "home_straw_mat": {
+      "pillar": "settle",
+      "parent": "weave",
+      "required": false,
+      "icon": "exile_core:straw_mat",
+      "title": "Leave the Mud Outside",
+      "description": "Stand on a mat under cover to dry. Sew a lined mat for a faster change after rain.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "exile_core:straw_mat",
+          "say": "Place the Straw Mat"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:straw_mat",
+        "exile_core:drying_mat"
+      ]
+    },
+    "home_fodder_net": {
+      "pillar": "settle",
+      "parent": "weave",
+      "required": false,
+      "icon": "exile_core:fodder_net",
+      "title": "One Mouth at a Time",
+      "description": "Hang on a wall and add wheat. One hungry grazer eats without breeding. Use a trough for the herd.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "exile_core:fodder_net",
+          "say": "Place the Hanging Fodder Net"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:fodder_net",
+        "animal_feeding_trough:feeding_trough"
+      ]
+    },
+    "home_pantry_basket": {
+      "pillar": "settle",
+      "parent": "weave",
+      "required": false,
+      "icon": "exile_core:pantry_basket",
+      "title": "Within Reach",
+      "description": "Hang on a wall. Point at either side to put in food or take it back. A cupboard holds nine stacks.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "exile_core:pantry_basket",
+          "say": "Place the Hanging Pantry Basket"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:pantry_basket",
+        "exile_core:pantry_cupboard"
+      ]
+    },
     "wattle": {
       "pillar": "settle",
       "parent": "pegs",

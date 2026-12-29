@@ -157,7 +157,7 @@ public final class BodyTemperature {
         long now = level.getGameTime();
         boolean fire = fireNear(level, at);
         if (p.isInWaterRainOrBubble() && (p.isInWaterOrBubble() || !com.cybersicilian.exile_core.skills.FieldCraft.waxed(p))) s.wet = WET_STEPS;
-        else if (s.wet > 0) s.wet = Math.max(0, s.wet - (fire ? 3 : 1));
+        else if (s.wet > 0) s.wet = Math.max(0, s.wet - com.cybersicilian.exile_core.homecraft.Homecraft.drying(level, at, fire));
         double air = RoomClimates.nearby(level, at, level.canSeeSky(at)).tempC();
         BodyHeat.Inputs in = new BodyHeat.Inputs(air, layers(p), fire,
                 now < s.warmUntil || TableEffects.has(p, TableEffects.WARM_BELLY), now < s.coolUntil, s.wet > 0,

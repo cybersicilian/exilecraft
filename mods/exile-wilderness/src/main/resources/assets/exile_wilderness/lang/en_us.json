@@ -1,4 +1,6 @@
 {
+  "block.exile_wilderness.lashed_stool": "Lashed Stool",
+  "block.exile_wilderness.upholstered_chair": "Upholstered Chair",
   "exile_wilderness.compass.gift": "Use your Brass Compass in open air. Choose Lead or Silver and follow the gold arrow to likely ground.",
   "exile_wilderness.compass.dropped": "Pack full! Pick up the Brass Compass at your feet and use it in open air.",
   "exile_wilderness.compass.use": "Use in open air to find ore country or a biome.",

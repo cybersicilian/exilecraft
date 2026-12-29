@@ -1,0 +1,38 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PJP",
+    "HAH",
+    "FRF"
+  ],
+  "key": {
+    "F": {
+      "item": "exile_core:wooden_frame"
+    },
+    "J": {
+      "item": "exile_core:wooden_peg"
+    },
+    "H": {
+      "item": "exile_core:rope_hinge"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "A": {
+      "tag": "minecraft:wooden_slabs"
+    },
+    "R": {
+      "item": "exile_tinkers:rawhide_strip"
+    }
+  },
+  "result": {
+    "id": "exile_core:pantry_cupboard",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_tinkers"
+    }
+  ]
+}
