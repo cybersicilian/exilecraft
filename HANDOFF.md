@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 13:45 MST, by codex-mcp-client: Crafting Grid Progression (#700). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 13:57 MST, by codex-mcp-client: Rhev Boul #2274 landed in dd145d142f. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**2026-12-29 · [Rhev’s Snap #2274](https://github.com/cybersicilian/exilecraft/issues/2274)** · `dd145d142f` adds the first-visit reveal and attacker-only death. Scoped javac and 24 offline tests passed. GameTest and play pending.
 
 **2026-12-29 · [World Almanac #3737](https://github.com/cybersicilian/exilecraft/issues/3737)** · Map menus support right-click, long-press and Shift+F10. Only browser stars offer Rename Marker and Remove Marker with Undo. Run launcher/delivery/test_map_menu.mjs with Playwright and Chrome. Local Worker tests passed. Publication belongs to the website release.
 
@@ -308,6 +310,8 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Open work
 
+- [#2274](https://github.com/cybersicilian/exilecraft/issues/2274) — Run `RhevSnapGameTest` on the next requested build. Check the counter pop, attacker-only death, grave outside the door and continued trade for witnesses.
+
 - [#3825](https://github.com/cybersicilian/exilecraft/issues/3825) — Check hand and powered counts, modded inputs, Ledger hints and remelting with workshopProfiles. See [Workshop Fabrication](docs/progression/DESIGN-CALLS.md#workshop-fabrication-3825).
 
 - [#3829](https://github.com/cybersicilian/exilecraft/issues/3829) — Run stall_cargo and town_shop_news, then verify Alt prices, confirmation, shelf debits, board volume and dawn reset in the combined client.
@@ -505,6 +509,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-29 13:57 MST** · codex-mcp-client · `main` `3772cd7`→`dd145d1` (12 commits) · `h-9d3941` — Rhev Boul #2274 landed in dd145d142f. Per-viewer boss intro, neutral sales, lethal finger snap on direct or player-attributed attacks. Scoped javac passed on main and concurrent shop sources, 24 offline tests plus a synthetic server check passed. **Next:** Next requested combined build: run RhevSnapGameTest and check the reveal, snap and grave outside the door in multiplayer (#2274). **Decided:** Preserve the season ban. Record death at the exit to keep gear accessible through dimension transfer. Use the built-in click for the snap.
 - **2026-12-29 13:49 MST** · codex-mcp-client · `h-65e929` — World Almanac map context menus (#3737). **Next:** Include map_menu.mjs with the next World Almanac website release.
 - **2026-12-29 13:45 MST** · codex-mcp-client · `main` `7f157ed`→`fe97647` (13 commits) · `h-8b28e4` — #3709 Alex’s Caves biome colors share the sky blend. Both profiles passed Java 21 color, pin and launcher checks. **Next:** #3798 Check fog, lighting, water, Iris, RAM and frame times. **Decided:** Keep every lookup and store only immutable RGB results. Shared biomeColors switch.
 - **2026-12-29 13:45 MST** · codex-mcp-client · `main` `693596c`→`fe97647` (8 commits) · `h-a0a864` — Crafting Grid Progression (#700). Future assemblies use earned space through 6×6. Synced two crystal glass specs and five ledger notes with existing recipes. Indexed check passed with five advisory warnings. CraftGrid accepted 110 patterns and three upgrades at their intended size and rejected each a tier below. **Next:** Follow docs/progression/design-calls-big-grids.md when adding advanced assemblies. Shared map generation is unchanged by this work. **Decided:** Use the shape to show how parts fit together. The table is Act 7, generated six-wide or six-tall recipes start in Act 8. No change to game data.
