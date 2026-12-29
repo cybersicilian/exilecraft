@@ -139,9 +139,18 @@ the loss up as players' trades. Now:
   what they buy in.
 - **Stock in trade.** A villager who becomes a townsperson brings four days of their trade's product
   (`Settlement.bringStockInTrade`), so a new town's shops open with goods on the first day.
-- A keeper with nothing to trade says why: out of their goods, no coin in the treasury to buy, no shop room of their own
+- **A local counter.** A new realm hamlet or converted village starts with up to two local staples, eight
+  units each. The first free adult keeps the counter. A worker fills in if needed. The keeper can sell down
+  to a day's reserve, and the counter still takes market goods when the shelves and treasury are empty.
+  A basket can buy a smaller lot when money is tight. Opening a shop never replenishes the stock.
+- **Gestures.** Choose **Find a trader** empty-handed for a bearing, distance and a glimpse of the goods.
+  With a sample in hand, **Show item** marks nearby buyers and sellers and shows their lot sizes and prices.
+  **Show needs** displays a supply gauge and how many units would cover today's shortfall. None of these
+  moves an item. At the shop, right-click a sale to haggle. A check means a deal, arrows a counteroffer,
+  a cross a refusal and an exclamation mark offence. Hover for the terms.
+- Another keeper with nothing to trade says why: out of their goods, no coin in the treasury to buy, no shop room of their own
   (docs/townsfolk-talk.md).
-- **The jobless hawk from a basket** (#2280, #3456; not compiled). A grown townsperson with no trade, post or calling
+- **The jobless hawk from a basket** (#2280, #3456). A grown townsperson with no trade, post or calling
   sells a small lot (8 at most) of two goods the town has to spare and buys one small lot of the good it is shortest
   of, one lot of each a visit, at the town's prices (`TownShop.basket`; `TownShopGameTest.theJoblessSellFromABasket`).
 

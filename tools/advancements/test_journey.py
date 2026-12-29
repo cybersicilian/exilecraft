@@ -52,6 +52,8 @@ class JourneyTest(unittest.TestCase):
         base = "exile_core:landfall/"
         awake, kit, patch, craft, medic = [base + k for k in
             ("awake", "basic_medicine", "bandage", "make_splint", "field_medic")]
+        self.assertIn(self.advs[kit]["display"]["icon"]["id"],
+                      self.advs[kit]["criteria"]["c0"]["conditions"]["match"].split("|"))
         for parent, child in ((awake, kit), (kit, patch), (patch, craft), (craft, medic)):
             self.assertEqual(self.advs[child]["parent"], parent)
             self.assertEqual(earlier(self.advs[child]), {parent})

@@ -38,6 +38,7 @@ import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.RenderNameTagEvent;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.level.LevelEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.jetbrains.annotations.Nullable;
 
@@ -63,7 +64,14 @@ public final class CompanyClient {
         CompanyNet.onMarks = m -> marks = List.copyOf(m.marks());
         CompanyNet.onHouses = h -> houses = houses(h.data());
         NeoForge.EVENT_BUS.addListener(CompanyClient::onNameTag);
-        NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> houses = Map.of());
+        NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> {
+            houses = Map.of();
+            marks = List.of();
+            view = CompanyView.NONE;
+        });
+        NeoForge.EVENT_BUS.addListener((LevelEvent.Unload e) -> {
+            if (e.getLevel().isClientSide()) marks = List.of();
+        });
         CompanyNet.onNote = n -> {
             if (NOTES.size() < 6) NOTES.add(n);
         };

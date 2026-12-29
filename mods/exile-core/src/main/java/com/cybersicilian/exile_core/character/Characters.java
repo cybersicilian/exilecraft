@@ -236,6 +236,9 @@ public final class Characters {
         return Effects.combine(parts);
     }
 
+    /** Current effective verbs include species and background grants as well as chosen feats. */
+    public static Set<String> verbs(Player p) { return java.util.Collections.unmodifiableSet(p.getData(DATA).verbs); }
+
     /** Whether the character carries a named verb ({@link CharacterVerbs}); read on both sides. */
     public static boolean has(Player p, String verb) { return p.getData(DATA).verbs.contains(verb); }
 

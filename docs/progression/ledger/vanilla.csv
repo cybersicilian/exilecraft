@@ -166,7 +166,7 @@ minecraft,minecraft:tinted_glass,Tinted Glass,block,2,Glass and amethyst (Act 2)
 minecraft,minecraft:glass_bottle,Glass Bottle,item,0,Glass at the workbench; flask bodies are Exile Core's,exile:workbench,construction,1,keep,none,,
 minecraft,minecraft:*_wool,Wool,block,0,Sheared from sheep; dyed at the loom,exile:loom,tailoring,1,keep,none,,
 minecraft,minecraft:*_carpet,Carpet,block,0,Wool at the loom,exile:loom,tailoring,1,keep,none,,
-minecraft,minecraft:*_bed,Bed,block,0,Wool and planks at the loom,exile:loom,tailoring,1,keep,none,,A bed makes a room a bedroom (room scanner) and sets a respawn point; the world spawn is your cryopod (Frontier CryoWake)
+minecraft,minecraft:*_bed,Bed,block,0,Matching wool over a woven panel with rawhide straps and a frame between planks on a 3x3 stump,,,,keep,none,,A bed makes a room a bedroom (room scanner) and sets a respawn point; the world spawn is your cryopod (Frontier CryoWake)
 minecraft,minecraft:*_banner,Banner,block,1,"Wool, a stick and an iron nugget for the crossbar fitting; patterns on the vanilla loom",exile:loom,tailoring,1,recipe,datapack,,"Act 0 thinned (docs/progression/vanilla-rework.md s6, #415): the iron nugget is the gate until the exile loom weaves banners from cloth (#20); act0_thinning.py"
 minecraft,minecraft:*_dye,Dye,item,0,From flowers and minerals on the crafting stump,,farming,1,keep,none,,
 minecraft,minecraft:candle,Candle,block,0,String and wax (#c:wax: honeycomb or Complicated Bees' beeswax),exile:workbench,construction,1,recipe,datapack,,
@@ -375,8 +375,8 @@ minecraft,minecraft:torch,Torch,block,0,A stick and coal,,,,keep,none,,
 minecraft,minecraft:wall_torch,Wall Torch,block,0,technical block,,,,keep,none,,
 minecraft,minecraft:soul_torch,Soul Torch,block,4,Soul soil (Nether),,,,keep,none,,
 minecraft,minecraft:soul_wall_torch,Soul Wall Torch,block,4,technical block,,,,keep,none,,
-minecraft,minecraft:lantern,Lantern,block,1,Iron nuggets and a torch,exile:forge,smithing,5,keep,none,,
-minecraft,minecraft:soul_lantern,Soul Lantern,block,4,Iron nuggets and a soul torch,exile:forge,smithing,22,keep,none,,
+minecraft,minecraft:lantern,Lantern,block,1,Six iron nuggets and two glass panes around a torch,exile:forge,smithing,5,keep,datapack,,
+minecraft,minecraft:soul_lantern,Soul Lantern,block,4,Six iron nuggets and two glass panes around a soul torch,exile:forge,smithing,22,keep,datapack,,
 minecraft,minecraft:chain,Chain,block,1,Iron,exile:forge,smithing,5,keep,none,,"verb: a harbour boom: a line of chains across the water at its surface, and no Wrecker lands behind it (#1295, #exile_legends:harbour_booms)"
 minecraft,minecraft:iron_bars,Iron Bars,block,1,Iron,exile:forge,smithing,5,keep,none,,
 minecraft,minecraft:iron_door,Iron Door,block,1,Iron; an actuator,exile:forge,smithing,5,keep,none,,

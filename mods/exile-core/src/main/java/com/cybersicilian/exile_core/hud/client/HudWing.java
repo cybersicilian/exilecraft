@@ -49,6 +49,18 @@ final class HudWing {
         HudPlate.glyph(g, gx, b.top(), glyph, DuskArt.argb(Dusk.EDGE, 230));
     }
 
+    /** Shallow cuts at the felt steps. A continuous reading needs no divisions. */
+    static void divisions(GuiGraphics g, int w, int h, boolean left, Band b, int dx, int steps) {
+        int bar = b.length() - CrownLayout.CELL_W - 1;
+        for (int i = 1; i < steps; i++) {
+            int n = Math.round(bar * i / (float) steps);
+            for (int k = 0; k < 2; k++) {
+                int y = b.top() + k, end = CrownLayout.outer(h, y) - CrownLayout.CELL_W - 1;
+                row(g, w, left, y, end - n, end - n + 1, dx, DuskArt.opaque(Dusk.EDGE));
+            }
+        }
+    }
+
     /** A one-pixel mark across the band's bar, {@code at} of it in from the cell (Second Nature's heading). */
     static void mark(GuiGraphics g, int w, int h, boolean left, Band b, float at, int dx, int argb) {
         int bar = b.length() - CrownLayout.CELL_W - 1, n = Mth.clamp(Math.round(bar * at), 1, bar);
@@ -58,12 +70,16 @@ final class HudWing {
         }
     }
 
+    static int labelOffset(int h, Band b) {
+        return CrownLayout.outer(h, b.top() + CrownLayout.BAND_H / 2) + CrownLayout.PAD + CrownLayout.FRAME + 3;
+    }
+
     /** A band's name past its tip, on the outer side, on a dark tag; {@code alpha} fades it. */
     static void label(GuiGraphics g, int w, int h, boolean left, Band b, net.minecraft.network.chat.Component name, int alpha) {
         if (alpha <= 8) return;
         Font font = Minecraft.getInstance().font;
         int mid = b.top() + CrownLayout.BAND_H / 2, tw = font.width(name);
-        int from = CrownLayout.outer(h, mid) + CrownLayout.PAD + CrownLayout.FRAME + 3;
+        int from = labelOffset(h, b);
         int x = left ? Math.max(2, w / 2 - from - tw) : Math.min(w - 2 - tw, w / 2 + from), y = mid - 3;
         g.fill(x - 2, y - 1, x + tw + 1, y + 8, DuskArt.argb(Dusk.EDGE, Math.round(alpha * 0.7f)));
         g.drawString(font, name, x, y, DuskArt.argb(Bezel.mix(b.colour(), Dusk.TEXT, 0.55f), Math.max(alpha, 9)), true);

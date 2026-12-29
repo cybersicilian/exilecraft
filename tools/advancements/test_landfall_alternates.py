@@ -30,7 +30,12 @@ class OpeningRoutes(unittest.TestCase):
         p.award_own(self.tabs[0]['root'])
         for route, ways in self.routes.items():
             if route not in omitted:
-                p.award_own(selections.get(route, ways[0]))
+                way = selections.get(route, ways[0])
+                if way == LAND + 'roof':
+                    # Only this choice builds both pieces from scratch. The bedroom route stays independent.
+                    for part in ('pegs', 'frame', 'weave', 'rack', 'wattle', 'pallet'):
+                        p.award_own(LAND + part)
+                p.award_own(way)
         p.settle()
         return p
 
@@ -50,6 +55,8 @@ class OpeningRoutes(unittest.TestCase):
     def test_all_last_choices_together(self):
         p = self.attempt({k: ways[-1] for k, ways in self.routes.items()})
         self.assertEqual(4, p.act(), p.next())
+        self.assertFalse(p.has(LAND + 'wattle'))
+        self.assertFalse(p.has(LAND + 'pallet'))
 
     def test_wheel_is_not_flour_and_bosses_cannot_be_skipped(self):
         for i, route in enumerate(('flour', 'ring', 'matriarch', 'mossback')):

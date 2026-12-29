@@ -2,16 +2,19 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "PSP",
-    "P P",
-    "PSP"
+    "PPP",
+    "JFJ",
+    "PPP"
   ],
   "key": {
-    "S": {
-      "tag": "c:rods/wooden"
-    },
     "P": {
       "tag": "minecraft:planks"
+    },
+    "J": {
+      "item": "exile_core:wooden_peg"
+    },
+    "F": {
+      "item": "exile_core:wooden_frame"
     }
   },
   "result": {

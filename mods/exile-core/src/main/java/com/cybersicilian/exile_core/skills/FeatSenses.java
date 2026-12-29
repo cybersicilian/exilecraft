@@ -1,0 +1,168 @@
+package com.cybersicilian.exile_core.skills;
+
+import com.cybersicilian.exile_core.cue.Cue;
+import java.util.*;
+import net.minecraft.core.*;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.*;
+import net.minecraft.tags.*;
+import net.minecraft.world.effect.*;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.animal.*;
+import net.minecraft.world.entity.projectile.*;
+import net.minecraft.world.item.*;
+import net.minecraft.world.level.block.*;
+import net.minecraft.world.phys.*;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.living.*;
+import net.neoforged.neoforge.event.entity.player.*;
+import static com.cybersicilian.exile_core.skills.PerkAction.*;
+import com.cybersicilian.exile_core.body.BodyTemperature;
+import static com.cybersicilian.exile_core.skills.FeatKit.*;
+import com.cybersicilian.exile_core.world.weather.Sky;
+import net.minecraft.world.level.biome.Biomes;
+import net.minecraft.world.level.block.entity.SignBlockEntity;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.entity.vehicle.AbstractMinecart;
+
+final class FeatSenses {
+    static void init() {
+        ServerPerkTicks.add(e -> sense((ServerPlayer) e.getEntity()));
+        NeoForge.EVENT_BUS.addListener(FeatSenses::tap);
+        NeoForge.EVENT_BUS.addListener(FeatSenses::glare);
+        act("bloodhound", "Smell the nearest kitchen or fire.",
+                c -> true, c -> guide(c.p, find(c.p, 24, FeatKit::hearth)));
+        act("hawk_eyes", "Look at a distant name or sign.", c -> true, c -> readAhead(c));
+        act("lodestone_head", "Find north.", c -> true, c -> guide(c.p, c.p.blockPosition().north(128)));
+        act("tide_blood", "Feel the tide.",
+                c -> true, c -> c.say(Math.floorMod(clock(c.p) - day(c.p) * 800, 12000) < 6000 ? "↑ Flood" : "↓ Ebb"));
+        act("deep_sense", "Gauge the depth.",
+                c -> true, c -> c.say("↑ " + Math.max(0, surface(c.l, c.b) - c.p.getBlockY()) + " m"));
+        act("home_sick", "Feel for your bed.", c -> home(c.p) != null, c -> {
+            BlockPos b = home(c.p);
+            double distance = c.p.position().distanceTo(b.getCenter());
+            guide(c.p, b);
+            sound(c.p, SoundEvents.AMETHYST_BLOCK_CHIME, (float) Math.min(2, .5 + distance / 100));
+            return c.say(Math.round(distance) + " m");
+        });
+        act("salt_tongue", "Sample water within reach.", c -> c.h.isEmpty(), c -> taste(c));
+        act("cave_shout", "Call out underground.", c -> !c.l.canSeeSky(c.p.blockPosition()), c -> echo(c.p, true));
+        act("rail_ear", "Listen at a rail or pipe.", c -> c.at(".*(rail|pipe).*"), c -> {
+            for (Entity e : near(c.p, Entity.class, 64))
+                if (e instanceof AbstractMinecart && e.getDeltaMovement().lengthSqr() > .0001) {
+                    glance(c.p, e);
+                    return true;
+                }
+            return guide(c.p,
+                    find(c.p, 24,
+                            s
+                            -> name(s).contains("pipe")
+                                    && s.hasProperty(net.minecraft.world.level.block.state.properties
+                                                    .BlockStateProperties.POWERED)
+                                    && s.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties
+                                                    .POWERED)));
+        });
+        act("snake_tongue", "Sample a passing scent.", c -> true, c -> FeatTrails.trace(c, 1200, "scent"));
+    }
+    static boolean taste(PerkAction c) {
+        var hit = (BlockHitResult) c.p.pick(c.p.blockInteractionRange(), 1, true);
+        var b = hit.getBlockPos();
+        if (!c.l.getFluidState(b).is(FluidTags.WATER))
+            return false;
+        var biome = c.l.getBiome(b);
+        return c.say(biome.is(BiomeTags.IS_OCEAN) || biome.is(BiomeTags.IS_BEACH)   ? "Salt"
+                        : biome.is(Biomes.SWAMP) || biome.is(Biomes.MANGROVE_SWAMP) ? "Foul"
+                                                                                    : "Fresh");
+    }
+    static boolean readAhead(PerkAction c) {
+        var eye = c.p.getEyePosition();
+        var hit = (BlockHitResult) c.p.pick(96, 1, false);
+        Vec3 end = hit.getLocation();
+        var entity = ProjectileUtil.getEntityHitResult(c.p, eye, end, new AABB(eye, end).inflate(1),
+                e -> e instanceof LivingEntity && !e.isInvisibleTo(c.p) && !e.isSpectator(), eye.distanceToSqr(end));
+        if (entity != null) {
+            var target = (LivingEntity) entity.getEntity();
+            return !FieldSignals.covered(target, target.getItemBySlot(EquipmentSlot.HEAD), "hood")
+                    && c.say(label(target));
+        }
+        if (c.l.getBlockEntity(hit.getBlockPos()) instanceof SignBlockEntity sign) {
+            var side = sign.getText(sign.isFacingFrontText(c.p));
+            var lines = new ArrayList<Component>();
+            for (int i = 0; i < 4; i++) lines.add(side.getMessage(i, c.p.isTextFilteringEnabled()));
+            Cue.read(c.p, lines);
+            return true;
+        }
+        return false;
+    }
+    static void tap(PlayerInteractEvent.LeftClickBlock e) {
+        if (e.getEntity() instanceof ServerPlayer p && feat(p, "bat_ears") && dark(p) && ready(p, "sonar", 30))
+            echo(p, false);
+    }
+    static boolean echo(ServerPlayer p, boolean call) {
+        int total = 0;
+        for (Direction d : Direction.values()) {
+            var eye = p.getEyePosition();
+            var end = eye.add(Vec3.atLowerCornerOf(d.getNormal()).scale(24));
+            var hit = p.level().clip(new ClipContext(eye, end, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, p));
+            double length = eye.distanceTo(hit.getLocation());
+            total += Math.round(length);
+            line(p, eye, hit.getLocation());
+            p.playNotifySound(SoundEvents.STONE_HIT, SoundSource.BLOCKS, .35f, (float) (1.9 - length / 20));
+        }
+        if (call)
+            tellSelf(p, "↔ " + total / 3 + " m");
+        return true;
+    }
+    static void glare(MobEffectEvent.Applicable e) {
+        if (!(e.getEntity() instanceof ServerPlayer p))
+            return;
+        var type = e.getEffectInstance().getEffect();
+        if (type != MobEffects.BLINDNESS && type != MobEffects.DARKNESS)
+            return;
+        if (feat(p, "eclipse_eye") && FeatLight.eclipse(p)
+                || feat(p, "flue") && !p.level().canSeeSky(p.blockPosition())
+                        && BodyTemperature.fireNear(p.level(), p.blockPosition())
+                || feat(p, "undazzled") && p.level().canSeeSky(p.blockPosition())
+                || feat(p, "sand_eyes") && p.level().getBiome(p.blockPosition()).is(Biomes.DESERT)
+                || feat(p, "snow_eyes")
+                        && p.level().getBiome(p.blockPosition()).value().coldEnoughToSnow(p.blockPosition())
+                || feat(p, "smoke_eater") && BodyTemperature.fireNear(p.level(), p.blockPosition())
+                || feat(p, "squid_ink") && !near(p, Squid.class, 10).isEmpty())
+            e.setResult(MobEffectEvent.Applicable.Result.DO_NOT_APPLY);
+    }
+    static void sense(ServerPlayer p) {
+        if (p.tickCount % 10 != 0)
+            return;
+        var l = p.serverLevel();
+        var b = p.blockPosition();
+        if (feat(p, "whisker_sense") && dark(p)) {
+            var ahead = b.relative(p.getDirection());
+            if (!l.noCollision(p, p.getBoundingBox().move(Vec3.atLowerCornerOf(p.getDirection().getNormal())))
+                    || l.isEmptyBlock(ahead.below())) {
+                point(p, ahead);
+                if (ready(p, "whiskers", 40))
+                    p.playNotifySound(SoundEvents.WOOL_HIT, SoundSource.BLOCKS, .5f, .8f);
+            }
+        }
+        if (feat(p, "dark_adapted") && dark(p))
+            fx(p, MobEffects.NIGHT_VISION, 245);
+        if (feat(p, "smoke_eater") && BodyTemperature.fireNear(l, b)) {
+            p.setAirSupply(p.getMaxAirSupply());
+            fx(p, MobEffects.NIGHT_VISION, 240);
+        }
+        if (p.tickCount % 60 == 0 && feat(p, "cold_nose")) {
+            var sky = Sky.outlook(l, b);
+            if (!sky.raining() && sky.inTicks() <= 2400
+                    && (sky.next().name().equals("RAIN") || sky.next().name().equals("STORM"))
+                    && l.getBiome(b).value().coldEnoughToSnow(b) && ready(p, "coldNose", 2400))
+                Cue.show(p, b, new ItemStack(Items.SNOWBALL));
+        }
+        if (feat(p, "wide_eyed"))
+            for (var m : near(p, Mob.class, 12)) {
+                var v = m.position().subtract(p.position()).normalize();
+                if (Math.abs(v.dot(p.getLookAngle())) < .5 && p.hasLineOfSight(m))
+                    point(p, m.blockPosition());
+            }
+    }
+}

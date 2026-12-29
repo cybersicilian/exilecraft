@@ -7,6 +7,7 @@ import com.cybersicilian.exile.rules.crime.Heat;
 import com.cybersicilian.exile.rules.crime.Standing;
 import com.cybersicilian.exile_commons.economy.Coins;
 import com.cybersicilian.exile_commons.law.Law;
+import com.cybersicilian.exile_commons.world.TownBook;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Talk;
 import java.util.ArrayList;
@@ -21,7 +22,7 @@ import net.minecraft.network.chat.MutableComponent;
  * its icon and the heat one count adds, the ones it doesn't count, what heat costs, then the player's own standing
  * (band icon, heat, bounty, fine) and how many witnesses are still on their way to the watch.
  */
-final class LawHere {
+public final class LawHere {
     static final String LAW = LawTalk.PREFIX + "law";
     private static final UUID NOBODY = new UUID(0, 0);
 
@@ -33,7 +34,7 @@ final class LawHere {
 
     /** Opens the page; the talk box gives way to it. */
     static void read(Ask a) {
-        Cue.read(a.player(), page(a));
+        if (!TownBook.open(a.player(), a.town(), TownBook.Tab.CRIME)) Cue.read(a.player(), page(a));
     }
 
     static List<Component> page(Ask a) {
@@ -63,7 +64,7 @@ final class LawHere {
     }
 
     /** The heat one plain count of {@code kind} adds here (0: not a crime here). */
-    private static int heat(CrimeKind kind, Charter charter) {
+    public static int heat(CrimeKind kind, Charter charter) {
         return Heat.of(Crime.of(kind, NOBODY, null, 0), charter);
     }
 

@@ -153,7 +153,7 @@ rule, the parlour by #2357's fed-today rule, and the hydroponic bay answers #235
   its cool days over its next step's (`2/3d` to the cure; with the perk `5/10d` to the next aged grade). With no step
   left it shows the days alone; a cured cut is green. The figures are the server's, so they fit the looker's perk.
   A full larder knocks.
-- **Recipe:** two logs over two bones (the hooks), at the stump. Placeholder art (spruce posts, chain hooks)
+- **Recipe:** a log and wooden frame over two bones (the hooks), at the stump. Placeholder art (spruce posts, chain hooks)
   until the block-art pass.
 - It joins the kitchen as `storage`, and the kitchen workroom.
 

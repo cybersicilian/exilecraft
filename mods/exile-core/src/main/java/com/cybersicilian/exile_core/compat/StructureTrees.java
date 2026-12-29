@@ -17,6 +17,12 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.GlobalPos;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.SaplingBlock;
+import net.minecraft.server.MinecraftServer;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -57,10 +63,11 @@ final class StructureTrees implements PieceStage {
     /** Templates whose tree is the structure itself (create_ltab's dark tree is the descent hall's entrance, #1735). */
     static final Set<String> KEPT = Set.of("create_ltab:dark_forest/dark_tree");
     private static final String[] SPECIES_NAMESPACES = {ExileCompat.DYNAMIC_TREES, "dtterralith", "dtquark", ExileCore.MODID};
+    private static final TagKey<Block> CAPS = tag("fungus_caps");
     private static final TagKey<Block> SAPLINGS = tag("saplings"), ROOTY = tag("rooty_soil");
     private static final AtomicBoolean FAILED = new AtomicBoolean();
-    /** Saplings this stage stood, waiting to be hurried: position to [server ticks waited, pulses given]. */
-    private static final Map<BlockPos, int[]> PLANTED = new ConcurrentHashMap<>();
+    /** Saplings this stage stood, waiting to be hurried: dimension and position to [server ticks waited, pulses given]. */
+    private static final Map<GlobalPos, int[]> PLANTED = new ConcurrentHashMap<>();
 
     private StructureTrees() {}
 
@@ -70,7 +77,8 @@ final class StructureTrees implements PieceStage {
 
     static void init(IEventBus game) {
         PieceStages.register(ORDER, STAGE);
-        game.addListener((ServerTickEvent.Post e) -> tick(e.getServer().getAllLevels()));
+        game.addListener((ServerTickEvent.Post e) -> tick(e.getServer()));
+        game.addListener((ServerStoppedEvent e) -> PLANTED.clear());
     }
 
     // ---- The stage ----
@@ -80,6 +88,7 @@ final class StructureTrees implements PieceStage {
         boolean leaves = false, logs = false;
         for (StructureBlockInfo info : infos) {
             BlockState s = info.state();
+            if (s.getBlock() instanceof SaplingBlock && !seedling(s)) return true;
             if (!leaves && s.is(BlockTags.LEAVES)) leaves = true;
             else if (!logs && trunk(s)) logs = true;
             if (leaves && logs) return true;
@@ -94,7 +103,13 @@ final class StructureTrees implements PieceStage {
             if (template != null && KEPT.contains(template.toString())) return;
             Set<BlockPos> seen = new HashSet<>();
             for (int i = 0; i < p.size(); i++) {
-                if (!trunk(p.world(i)) || seen.contains(p.pos(i))) continue;
+                BlockState state = p.world(i);
+                if (state.getBlock() instanceof SaplingBlock && !seedling(state)) {
+                    BlockState living = sapling(state.getBlock());
+                    if (living != null) plant(p, p.pos(i), living);
+                    continue;
+                }
+                if (!trunk(state) || seen.contains(p.pos(i))) continue;
                 List<BlockPos> logs = joined(p, p.pos(i), seen);
                 if (logs != null) replant(p, logs);
             }
@@ -106,7 +121,8 @@ final class StructureTrees implements PieceStage {
 
     /** A log a template placed; Dynamic Trees' own branches are in #minecraft:logs too and are not ours to move. */
     private static boolean trunk(BlockState s) {
-        return s.is(BlockTags.LOGS) && !s.is(DynamicTreesCompat.BRANCHES);
+        return s.is(BlockTags.LOGS) && !s.is(DynamicTreesCompat.BRANCHES)
+                && !BuiltInRegistries.BLOCK.getKey(s.getBlock()).getPath().startsWith("stripped_");
     }
 
     /** The logs joined to {@code start} (corners count), all noted in {@code seen}; null when there are too many for a tree. */
@@ -139,28 +155,45 @@ final class StructureTrees implements PieceStage {
             }
         }
         BlockState ground = p.worldAt(base.below());
-        if (ground != null && !ground.is(BlockTags.DIRT)) return;   // a trunk on a floor, a wall or a pot of stone
+        if (ground != null && !ground.is(BlockTags.DIRT) && !ground.is(ROOTY) && !ground.is(Blocks.FARMLAND)) return;   // a trunk on a floor, a wall or a pot of stone
         BlockState foot = p.worldAt(base);
         if (foot == null || (foot.hasProperty(BlockStateProperties.AXIS) && foot.getValue(BlockStateProperties.AXIS) != Direction.Axis.Y)) return;
+        // A beam or a post capped with roof blocks must never be hollowed out
+        // just because the wall has ivy. Require a stem and an actual crown.
+        BlockState stem = p.worldAt(base.above());
+        if (stem == null || !stem.is(foot.getBlock())) return;
         BlockState sapling = sapling(foot.getBlock());
         if (sapling == null) return;
         Set<BlockPos> leaves = hanging(p, logs, base);
-        if (leaves.size() < MIN_LEAVES) return;
-        for (BlockPos leaf : leaves) p.put(leaf, emptied(p.worldAt(leaf)));
+        if (leaves.size() < MIN_LEAVES || leaves.size() >= MAX_LEAVES) return;
+        int top = logs.stream().mapToInt(BlockPos::getY).max().orElseThrow();
+        if (leaves.stream().noneMatch(leaf -> leaf.getY() >= top)) return;
+        for (BlockPos leaf : leaves) p.put(leaf, emptied(p.at(leaf)));
         for (BlockPos log : logs) p.put(log, emptied(p.worldAt(log)));
+        plant(p, base, sapling);
+    }
+
+    private static void plant(PieceView p, BlockPos base, BlockState sapling) {
         p.put(base, sapling);
-        if (PLANTED.size() < MAX_QUEUED) PLANTED.put(base.immutable(), new int[2]);
+        ServerLevel level = PieceStages.level();
+        if (level != null) enqueue(PLANTED, level.dimension(), base);
+    }
+
+    static void enqueue(Map<GlobalPos, int[]> queue, ResourceKey<Level> dimension, BlockPos base) {
+        if (queue.size() < MAX_QUEUED) queue.putIfAbsent(GlobalPos.of(dimension, base.immutable()), new int[2]);
     }
 
     /** Leaves reached from the logs through leaves, within {@link #LEAF_REACH} blocks of the trunk's foot sideways. */
     private static Set<BlockPos> hanging(PieceView p, List<BlockPos> logs, BlockPos base) {
+        // Read the original canopy even if an adjacent tree already claimed
+        // some of these leaves. Both trunks need their own sapling.
         Set<BlockPos> leaves = new HashSet<>();
         ArrayDeque<BlockPos> open = new ArrayDeque<>(logs);
         while (!open.isEmpty() && leaves.size() < MAX_LEAVES) {
             BlockPos at = open.poll();
             for (BlockPos n : BlockPos.betweenClosed(at.offset(-1, -1, -1), at.offset(1, 1, 1))) {
                 if (Math.abs(n.getX() - base.getX()) > LEAF_REACH || Math.abs(n.getZ() - base.getZ()) > LEAF_REACH) continue;
-                BlockState s = p.worldAt(n);
+                BlockState s = p.at(n);
                 if (s != null && s.is(BlockTags.LEAVES) && leaves.add(n.immutable())) open.add(n.immutable());
             }
         }
@@ -178,13 +211,17 @@ final class StructureTrees implements PieceStage {
      * {@code _log}, {@code _wood}, {@code _stem} and {@code _hyphae} dropped).
      */
     static @Nullable BlockState sapling(Block log) {
-        String wood = BuiltInRegistries.BLOCK.getKey(log).getPath().replaceFirst("^stripped_", "")
-                .replaceFirst("_(log|wood|stem|hyphae)$", "");
+        String wood = woodName(log);
         for (String ns : SPECIES_NAMESPACES) {
             Optional<Block> hit = BuiltInRegistries.BLOCK.getOptional(ResourceLocation.fromNamespaceAndPath(ns, wood + "_sapling"));
-            if (hit.isPresent() && hit.get().defaultBlockState().is(SAPLINGS)) return hit.get().defaultBlockState();
+            if (hit.isPresent() && seedling(hit.get().defaultBlockState())) return hit.get().defaultBlockState();
         }
         return null;
+    }
+
+    static String woodName(Block log) {
+        return BuiltInRegistries.BLOCK.getKey(log).getPath().replaceFirst("^stripped_", "")
+                .replaceFirst("_(log|wood|stem|hyphae|sapling|propagule)$", "");
     }
 
     // ---- Hurrying the saplings up ----
@@ -192,36 +229,37 @@ final class StructureTrees implements PieceStage {
     /**
      * Each server tick, every planted sapling whose chunk ticks gets {@link #PULSES_A_TICK} random ticks: first the
      * sapling (until Dynamic Trees turns it into a tree on rooty soil), then the root under it, {@link #PULSES} in
-     * all. Positions carry no dimension (a stage is not told its level), so each level is asked; a sapling that is
-     * not there, or has waited {@link #MAX_WAIT_TICKS} without its chunk ticking, is let go.
+     * all. A chunk that never starts ticking ages out without being loaded.
      */
-    static void tick(Iterable<ServerLevel> levels) {
+    static void tick(MinecraftServer server) {
         if (PLANTED.isEmpty()) return;
-        for (Iterator<Map.Entry<BlockPos, int[]>> it = PLANTED.entrySet().iterator(); it.hasNext(); ) {
-            Map.Entry<BlockPos, int[]> e = it.next();
-            BlockPos pos = e.getKey();
+        for (Iterator<Map.Entry<GlobalPos, int[]>> it = PLANTED.entrySet().iterator(); it.hasNext(); ) {
+            var e = it.next();
+            BlockPos pos = e.getKey().pos();
             int[] count = e.getValue();
-            boolean found = false;
-            for (ServerLevel level : levels) {
-                if (!level.isLoaded(pos) || !level.shouldTickBlocksAt(ChunkPos.asLong(pos))) continue;
-                BlockPos target = level.getBlockState(pos).is(SAPLINGS) ? pos
-                        : level.getBlockState(pos.below()).is(ROOTY) ? pos.below() : null;
-                if (target == null) continue;
-                found = true;
-                try {
-                    for (int i = 0; i < PULSES_A_TICK; i++) {
-                        BlockState s = level.getBlockState(target);
-                        if (!s.is(SAPLINGS) && !s.is(ROOTY)) break;   // the sapling became a tree: its root is next tick's target
-                        s.randomTick(level, target, level.random);
-                        count[1]++;
-                    }
-                } catch (RuntimeException ex) {
-                    count[1] = PULSES;
-                    if (FAILED.compareAndSet(false, true)) ExileCore.LOGGER.error("Hurrying a structure's sapling failed; it grows at its own pace", ex);
-                }
-                break;
+            ServerLevel level = server.getLevel(e.getKey().dimension());
+            if (level == null || !level.isLoaded(pos) || !level.shouldTickBlocksAt(ChunkPos.asLong(pos))) {
+                if (++count[0] > MAX_WAIT_TICKS) it.remove();
+                continue;
             }
-            if (count[1] >= PULSES || (!found && ++count[0] > MAX_WAIT_TICKS)) it.remove();
+            BlockPos target = seedling(level.getBlockState(pos)) ? pos : pos.below();
+            try {
+                for (int i = 0; i < PULSES_A_TICK; i++) {
+                    BlockState state = level.getBlockState(target);
+                    if (!seedling(state) && !state.is(ROOTY)) break;
+                    state.randomTick(level, target, level.random);
+                    count[1]++;
+                }
+            } catch (RuntimeException ex) {
+                count[1] = PULSES;
+                if (FAILED.compareAndSet(false, true)) ExileCore.LOGGER.error("Hurrying a structure's sapling failed", ex);
+            }
+            if (count[1] >= PULSES || !seedling(level.getBlockState(pos)) && !level.getBlockState(pos.below()).is(ROOTY))
+                it.remove();
         }
+    }
+
+    private static boolean seedling(BlockState state) {
+        return state.is(SAPLINGS) || state.is(CAPS);
     }
 }

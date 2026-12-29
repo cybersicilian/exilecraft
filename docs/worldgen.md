@@ -565,20 +565,20 @@ segments it has; we replace the segment templates, the processor lists and the c
   brick that turns mossy at the waterline (the configs' `extensions`);
 - a 5-wide cobble road between brick kerbs, wall parapets over a projecting drip course, and a lantern post over
   every pier and at each bank;
-- the ends ramp down to the bank in three steps over a small land arch and a solid abutment;
-- the worn bases keep Abridged's idea: one with its crown fallen in, one neglected (parapet gaps, crumbling kerbs,
-  vines, no lanterns). Weathering is per block in the processor list: cracked and mossy bricks, mossy cobble, mossy
-  walls and stairs; the old cobble-to-gravel rule is gone (gravel over an arch falls).
+- the ends meet the first free bank block with a stair. The final piece reverses along the road. Wayworks
+  also reverses across the road, so it centers each piece using its template width. The approach survey allows
+  one block of bank height difference.
+- both weathered bases keep the full road, lamps and parapets. Moss, vines and cracked blocks show age.
+  Tuff uses the stone templates through the processor swap. Standing ruins keep their fittings and the river
+  cut treats structural logs as timber when Dynamic Trees owns living wood.
 
-Tuff bridges use the stone templates through `abridged:tuff`'s block swap. The deck sits two blocks higher than
-Abridged's, which the edge's ramp takes up. The wooden bridges (oak, spruce, birch, jungle) and the pillager and
-badlands spans keep their own templates; their trapdoor rails already become railings through the motifs below.
-Not yet seen in game: the look was checked on a voxel preview only (#3434).
+Run tools/structures/test_bridges.py for assembled spans and tools/structures/bridges.py --check for
+regeneration. Check both banks in fresh terrain (#3434).
 
 The creek bridges in oak, spruce, birch and jungle are timber trestles from the same script: bents of log posts
 with knee braces and a cap beam, a plank deck framed by log edge beams, fence rails between log posts, staggered
-lanterns, and a gateway with a hung lantern at each bank. The pillager and badlands spans keep Abridged's own,
-which already have character.
+lanterns, and a gateway with a hung lantern at each bank. The high oak, pillager and badlands bridges keep their
+original middle spans with matching stair approaches and continuous mine rails on the badlands deck.
 
 ### Weathering other mods' masonry
 
@@ -1455,6 +1455,24 @@ filled map is the survey map (#239). The plan and what's left is #520.
     list grows as you explore; the villages, landmarks and landforms wait for the sextant, as on the map. Hovering one
     rings it on the plate, or points to it from the edge; clicking brings it to the middle.
   - M opens the atlas you carry, wherever it is (`client/AtlasKey`, Ian, 2026-12-04); without one M does nothing.
+  - **Find the party.** Your ring becomes a facing arrow when you carry a compass. Blue diamonds mark awake
+    party members in this dimension. Edge pointers show which way to pan. A number groups nearby symbols
+    (a plus on the minimap). Hover for names and distances. Press **F** to frame the party at the nearest
+    practical scale and **Space** to centre on yourself. Distant members beyond the widest view keep their pointers.
+  - **Write on the map.** With Waymark (Navigation 25), **Shift-click** explored ground in the open atlas, type
+    a name and press Enter. Shift-click a red flag to rename or remove it. Search for pins in Landmarks and
+    click a result to centre the map. A book holds 64 pins across dimensions. Anyone who carries the book
+    can read them. Copying it gives the new atlas its own copy of the pins.
+  - **Share a flag.** Choose **Share with party** when naming a pin or Shift-click an existing flag to share it.
+    Everyone in the party can see the teal pennant in that dimension, including members who join later.
+    The author can Shift-click to update the party pin, make a rename private or stop sharing. Withdrawing a
+    flag keeps the book's own pin. The party can hold 64 flags. Leaving removes the flags you shared.
+  - **Ping a spot.** On the open atlas, point at explored ground and press **P** or middle-click. Everyone in
+    your party in that dimension gets a 15-second pulse. Click a pulse on the rim to centre on it.
+    No perk is needed. A new ping replaces yours after a two-second cooldown.
+  - **Read the margin of error.** Hover a pin or ping to see its radius. Navigation gives a maximum error of
+    16 blocks to start, 8 at level 20, 4 at 45, 2 at 70 and an exact block at 99. Waymark still unlocks named
+    pins at 25. An existing mark keeps its reading when shared or renamed. Party positions stay accurate.
   - Other systems' layers lie over its maps and the minimap (`client/AtlasLayers`, Exile Core's `map/MapLayers`;
     Ian, 2026-12-04: MineTorio's map screen "Fold into atlas", #2105): air pollution as a sooty wash per chunk,
     the biter nests a radar has charted (`pollution/NestChart`, shared by everyone in the dimension), MineTorio's
@@ -1473,7 +1491,7 @@ filled map is the survey map (#239). The plan and what's left is #520.
   - It sends the maps round you to your client itself (vanilla sends only maps carried loose), as patches of what
     changed.
 - **The minimap** (`client/Minimap`): the atlas's maps laid edge to edge round you, north up, at the bottom right, with
-  your arrow. It shows blank parchment where the atlas has no map, nothing without an atlas, and icons but no names.
+  your position, companions and pins. It shows blank parchment where the atlas has no map, nothing without an atlas, and icons but no names.
   It is the pack's one minimap: MineTorio's is cut (Ian, 2026-12-03; Exile Compat's `minetorio.NoMinimapMixin`), and
   so is the key to its full map screen, M (Ian, 2026-12-04; `minetorio.CutKeysMixin`).
 - **Checking it:** the Lens tour `atlas`.

@@ -3,15 +3,21 @@
   "category": "equipment",
   "pattern": [
     " C ",
-    "H H",
-    " H "
+    "AWA",
+    " J "
   ],
   "key": {
-    "H": {
-      "tag": "exile_core:hides"
-    },
     "C": {
       "tag": "exile_core:cordage"
+    },
+    "A": {
+      "item": "minecraft:leather"
+    },
+    "W": {
+      "item": "exile_core:woven_panel"
+    },
+    "J": {
+      "item": "exile_core:wooden_peg"
     }
   },
   "result": {

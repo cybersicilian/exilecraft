@@ -9,6 +9,9 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.FenceBlock;
+import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.core.Direction;
 import net.minecraft.world.level.levelgen.Heightmap;
 
 /** Run once, after the pack has cut its banks, spilled its falls and built its dams. */
@@ -74,9 +77,23 @@ final class Waterside {
                 var section = Districts.at(seed,x,z);
                 for (int a=-2; a<=2; a++) for (int v=-half; v<=half; v++) {
                     var p = at(x,y,z,east,a,v);
-                    level.setBlock(p, Blocks.OAK_PLANKS.defaultBlockState(),2);
+                    var deck = Blocks.OAK_PLANKS.defaultBlockState();
+                    if (Math.abs(v)==half && Math.abs(a)<2) {
+                        var approach = at(x,y,z,east,a,v+Integer.signum(v));
+                        if (level.getBlockState(approach).isAir()) {
+                            Direction inward = east ? Direction.EAST : Direction.SOUTH;
+                            deck = Blocks.OAK_STAIRS.defaultBlockState().setValue(StairBlock.FACING,
+                                    v<0 ? inward : inward.getOpposite());
+                        }
+                    }
+                    level.setBlock(p,deck,2);
                     if (Math.abs(a)==2) {
-                        level.setBlock(p.above(),Blocks.OAK_FENCE.defaultBlockState(),2);
+                        var rail=Blocks.OAK_FENCE.defaultBlockState()
+                                .setValue(east ? FenceBlock.WEST
+                                        : FenceBlock.NORTH,v > -half)
+                                .setValue(east ? FenceBlock.EAST
+                                        : FenceBlock.SOUTH,v < half);
+                        level.setBlock(p.above(),rail,2);
                         if (Math.abs(v)==2) for (int j=2; j<5; j++)
                             level.setBlock(p.above(j),Blocks.OAK_LOG.defaultBlockState(),2);
                     }
@@ -104,7 +121,7 @@ final class Waterside {
             var p = at(x,y,z,east,a,v);
             int h = level.getHeight(Heightmap.Types.WORLD_SURFACE_WG,p.getX(),p.getZ())-1;
             boolean approach = Math.abs(v)>half;
-            if (h < water-1 || h > (approach ? y+1 : y-1)) return 0;
+            if (h < water-1 || h > (approach ? y : y-1)) return 0;
             var below = level.getBlockState(p.atY(h));
             boolean wet = below.getFluidState().is(FluidTags.WATER);
             boolean bank = below.is(BlockTags.DIRT) || below.is(BlockTags.SAND) || below.is(Blocks.GRAVEL)

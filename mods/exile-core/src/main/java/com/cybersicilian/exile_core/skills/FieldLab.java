@@ -46,6 +46,7 @@ public final class FieldLab {
     }
     /** A dry priming charge goes into the pan only on a wet pull. */
     public static boolean dryPrime(ServerPlayer p) {
+        if(FeatKit.feat(p,"oilskin")) return true;
         if(!marked(p.getOffhandItem(),"corned")) return false;
         p.getOffhandItem().shrink(1); return true;
     }

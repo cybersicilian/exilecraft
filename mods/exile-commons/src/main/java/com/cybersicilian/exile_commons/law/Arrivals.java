@@ -68,6 +68,7 @@ final class Arrivals {
         Integer told = STARS.put(p.getUUID(), stars);
         if ((told == null || told != stars) && !WantedStars.tell(p, stars)) STARS.remove(p.getUUID());
         if (town.equals(was) || town.equals(NOWHERE)) return;
+        com.cybersicilian.exile_commons.world.TownBook.visit(p, town);
         Standing s = Law.standing(level, town, Characters.id(p));
         if (!s.clean()) warn(level, p, s);
     }

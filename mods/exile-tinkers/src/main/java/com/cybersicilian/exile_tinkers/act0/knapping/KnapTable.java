@@ -56,7 +56,7 @@ public final class KnapTable extends SimpleJsonResourceReloadListener {
 
     /** A head pattern. */
     public record Pattern(ResourceLocation id, long mask, PixelMask pixels, Item result, int order,
-                          List<String> materials, List<Medium> media) {
+                          List<String> materials, List<Medium> media, int plainCount) {
         /** Whether this is cut at the pixel with a knife ({@link #pixels}) rather than knapped ({@link #mask}). */
         public boolean carved() {
             return media.stream().anyMatch(Medium::carved);
@@ -77,7 +77,12 @@ public final class KnapTable extends SimpleJsonResourceReloadListener {
             if (!materials.isEmpty() && materials.stream().noneMatch(m -> sameMaterial(m, material))) {
                 return false;
             }
-            return TinkersParts.canMake(result, material);
+            return plainCount > 0 || TinkersParts.canMake(result, material);
+        }
+
+        /** Plain batches have no tool material or individual grade. The preview and finished cut agree. */
+        public ItemStack make(String material) {
+            return plainCount > 0 ? new ItemStack(result, plainCount) : TinkersParts.part(result, material);
         }
     }
 
@@ -184,7 +189,14 @@ public final class KnapTable extends SimpleJsonResourceReloadListener {
         if (carved && pixels.isEmpty()) {
             throw new IllegalArgumentException("the pattern keeps no pixels");
         }
-        return new Pattern(id, mask, pixels, result, order, List.copyOf(materials), List.copyOf(media));
+        int plainCount = 0;
+        if (json.has("plain_count")) {
+            plainCount = json.get("plain_count").getAsInt();
+            if (!carved || plainCount < 1 || plainCount > result.getDefaultInstance().getMaxStackSize()) {
+                throw new IllegalArgumentException("plain_count must fit one stack and requires a carving pattern");
+            }
+        }
+        return new Pattern(id, mask, pixels, result, order, List.copyOf(materials), List.copyOf(media), plainCount);
     }
 
     private static Stone stone(ResourceLocation id, JsonObject json) {

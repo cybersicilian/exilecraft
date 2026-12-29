@@ -167,10 +167,12 @@ final class ApothecaryHub {
         if (idle > 0) hub.putInt(IDLE, idle - 1);
         else {
             Room room = room(level, bench);
-            survey(level, hub, room);
-            if (!hub.contains(CARRY)) plan(level, bench, hub, room);
+            changed |= survey(level, hub, room);
+            if (!hub.contains(CARRY)) {
+                plan(level, bench, hub, room);
+                changed |= hub.contains(CARRY);
+            }
             hub.putInt(IDLE, DECIDE_EVERY);
-            changed = true;
         }
         int pump = hub.getInt(PUMP);
         if (pump > 0) hub.putInt(PUMP, pump - 1);
@@ -183,7 +185,7 @@ final class ApothecaryHub {
     }
 
     /** Notes the pots a fan blows on, and what each pot held last. */
-    private static void survey(ServerLevel level, CompoundTag hub, Room room) {
+    private static boolean survey(ServerLevel level, CompoundTag hub, Room room) {
         CompoundTag was = hub.getCompound(MEMO), memo = new CompoundTag();
         List<Long> fans = new ArrayList<>();
         for (AlchemistCauldronBlockEntity pot : room.pots()) {
@@ -194,8 +196,18 @@ final class ApothecaryHub {
             if (pot.hasLiquid()) memo.putString(k, pot.bottling() || c != null && (c.isSludge() || c.result().isPresent()) ? READY : FULL);
             else if (FULL.equals(seen) || TIPPED.equals(seen)) memo.putString(k, TIPPED);   // tipped by hand: left for its base
         }
-        hub.put(MEMO, memo);
-        hub.putLongArray(FANS, fans);
+        return updateSurvey(hub, memo, fans);
+    }
+
+    static boolean updateSurvey(CompoundTag hub, CompoundTag memo, List<Long> fans) {
+        long[] positions = fans.stream().mapToLong(Long::longValue).toArray();
+        boolean changed = !hub.getCompound(MEMO).equals(memo);
+        if (changed) hub.put(MEMO, memo);
+        if (!java.util.Arrays.equals(hub.getLongArray(FANS), positions)) {
+            hub.putLongArray(FANS, positions);
+            changed = true;
+        }
+        return changed;
     }
 
     /** Starts the next carry: a vessel to a finished brew first, then water to an empty pot. */

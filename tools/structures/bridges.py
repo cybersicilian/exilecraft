@@ -12,10 +12,9 @@ the config's `extensions`. These templates keep that contract and replace the lo
   are what Abridged extends down to the river bed (stone bricks, mossy at the waterline; rubble cutwaters);
 - a 5-wide **road** of cobble between brick kerbs, a **parapet** of walls, a projecting drip course under it, and a
   **lantern post** over every pier;
-- the **edge** ramps down to the bank in three steps over a small land arch and a solid abutment, ending at a lantern
+- the **edge** ramps down to the bank in shallow steps over a small land arch and a solid abutment, ending at a lantern
   post on each side;
-- two worn bases: one with its crown fallen in (Abridged's broken bridge), one weathered (gaps in the parapet,
-  crumbling kerbs, vines, lanterns gone). Infested blocks are the crumble: the processor list makes half of them air.
+- two aged bases: moss on the kerbs and vines under the drip course. Keep the existing template IDs for saved starts.
 
 Tuff bridges use the stone templates through `abridged:tuff`'s block swap; sandstone bridges get their own palette.
 Also the oak, spruce, birch and jungle creek bridges, rebuilt as timber trestles (see `trestle`).
@@ -56,7 +55,6 @@ PALETTES = {
         "key": "minecraft:chiseled_stone_bricks", "wall": "minecraft:stone_brick_wall",
         "kerb": "minecraft:stone_bricks", "road": "minecraft:cobblestone",
         "nose": "minecraft:cobblestone", "nose_cap": "minecraft:cobblestone_stairs", "post": "minecraft:stone_bricks",
-        "crumble": "minecraft:infested_stone_bricks", "crumble_road": "minecraft:infested_cobblestone",
     },
     "sandstone": {
         "body": "minecraft:smooth_sandstone", "core": "minecraft:sandstone", "pier": "minecraft:smooth_sandstone",
@@ -64,7 +62,6 @@ PALETTES = {
         "key": "minecraft:chiseled_sandstone", "wall": "minecraft:sandstone_wall",
         "kerb": "minecraft:cut_sandstone", "road": "minecraft:smooth_sandstone",
         "nose": "minecraft:sandstone", "nose_cap": "minecraft:sandstone_stairs", "post": "minecraft:cut_sandstone",
-        "crumble": None, "crumble_road": None,
     },
 }
 
@@ -85,9 +82,6 @@ class Build:
     def name(self, x: int, y: int, z: int) -> str | None:
         c = self.cells.get((x, y, z))
         return c[0] if c else None
-
-    def drop(self, x: int, y: int, z: int) -> None:
-        self.cells.pop((x, y, z), None)
 
     def stair(self, x, y, z, facing, half="bottom", role="stair"):
         self.put(x, y, z, role, facing=facing, half=half, shape="straight", waterlogged="false")
@@ -234,68 +228,39 @@ def edge(pal: dict[str, str]) -> Build:
         else:  # the abutment: solid to the bank, its foot extended to the ground
             b.pier(x, road - 1)
         b.deck(x, road)
-        if road < ramp(x + 1) if x + 1 < SIZE[0] else False:
+        rise = x + 1 < SIZE[0] and road < ramp(x + 1)
+        if rise:
             for z in ROAD:
                 b.stair(x, road + 1, z, "east")
         if x == 0:
+            # The first free bank block is template y=0. Approaching from
+            # ground y=-1 needs a stair here and another in the next row.
+            for z in ROAD:
+                b.stair(x, 0, z, "east")
+                b.put(x, 1, z, AIR)
             b.post(x, road + 1)
         else:
-            b.parapet(x, road + 1)
+            if rise:
+                for z in FACES:
+                    b.put(x, road + 1, z, "kerb")
+            b.parapet(x, road + 1 + int(rise))
+        if x == 1:
+            for z in ROAD:
+                b.stair(x, 1, z, "east")
         b.clear(x, road + 1)
     b.connect_walls(open_ends=("east",))
     return b
 
 
-def collapsed(pal: dict[str, str]) -> Build:
-    """The crown fallen into the river: a gap of four with crumbling lips and the parapet broken back from it."""
+def weathered(pal: dict[str, str], variant: int) -> Build:
+    """Keep the entire cross-section, including both rails and the lamps."""
     b = base(pal)
-    rng = random.Random("abridged:collapsed")
-    for x in range(6, 10):
-        for y in range(DECK - 1, TOP + 1):
-            for z in range(SIZE[2]):
-                b.drop(x, y, z)
-    for x in (5, 10):
-        for z in range(SIZE[2]):
-            if b.name(x, DECK, z) in (pal["body"], pal["kerb"], pal["key"]):
-                b.put(x, DECK, z, "crumble")
-            elif b.name(x, DECK, z) == pal["road"]:
-                b.put(x, DECK, z, "crumble_road")
-            elif b.name(x, DECK, z) is not None and b.cells[(x, DECK, z)][1].get("type") == "top":
-                b.drop(x, DECK, z)
-            if rng.random() < 0.5:
-                b.drop(x, DECK - 1, z) if b.name(x, DECK - 1, z) == pal["stair"] else None
-    for x in (4, 5, 10, 11):
-        for z in FACES:
-            if rng.random() < 0.7:
-                b.drop(x, DECK + 1, z)
-    for x in (3, 12):
-        for z in FACES:
-            if b.name(x, DECK, z) == pal["body"]:
-                b.put(x, DECK, z, "crumble")
-    _vines(b, rng, 3)
-    b.connect_walls(open_ends=("east",))
-    return b
-
-
-def weathered(pal: dict[str, str]) -> Build:
-    """Standing but neglected: lanterns gone, a third of the parapet down, kerbs and road crumbling, vines."""
-    b = base(pal)
-    rng = random.Random("abridged:weathered")
-    for pos, (name, _) in list(b.cells.items()):
-        if name == LANTERN:
-            b.drop(*pos)
+    rng = random.Random(f"abridged:weathered/{variant}")
     for x in range(SIZE[0]):
-        for z in FACES:
-            if b.name(x, DECK + 1, z) == pal["wall"] and rng.random() < 0.35:
-                b.drop(x, DECK + 1, z)
-        for z in range(SIZE[2]):
-            n = b.name(x, DECK, z)
-            if n in (pal["kerb"], pal["body"]) and rng.random() < 0.18:
-                b.put(x, DECK, z, "crumble")
-            elif n == pal["road"] and rng.random() < 0.12:
-                b.put(x, DECK, z, "crumble_road")
-    _vines(b, rng, 6)
-    b.connect_walls(open_ends=("east",))
+        for z in (ROAD.start, ROAD.stop - 1):
+            if rng.random() < 0.18 * variant:
+                b.put(x, DECK, z, "minecraft:mossy_stone_bricks")
+    _vines(b, rng, 3 * variant)
     return b
 
 
@@ -352,11 +317,22 @@ def trestle(wood: str, is_edge: bool) -> Build:
         for z in W_WALK:
             for y in range(W_DECK + 1, W_SIZE[1]):
                 b.put(x, y, z, AIR)
-    if is_edge:  # a step up from the bank onto the deck
-        for z in W_WALK:
-            b.stair(2, W_DECK, z, "east", role="stairs")
-            for y in range(W_DECK + 1, W_SIZE[1]):
-                b.put(2, y, z, AIR)
+    if is_edge:
+        # Three solid stair courses reach the actual bank. Keep the gateway
+        # and both cheeks supported even on a sloping shore.
+        for x in range(start):
+            for z in W_WALK:
+                for y in range(x):
+                    b.put(x, y, z, "planks")
+                b.stair(x, x, z, "east", role="stairs")
+                for y in range(x + 1, W_SIZE[1]):
+                    b.put(x, y, z, AIR)
+        for x in range(start + 1):
+            for z in W_SIDES:
+                for y in range(min(x, W_DECK) + 1):
+                    b.put(x, y, z, "log", **log("y"))
+                if x < start:
+                    b.put(x, x + 1, z, "log", **log("y"))
     for bx in W_BENTS:
         if is_edge and bx == W_BENTS[0]:
             continue  # the bank end rests on its terminal posts
@@ -381,7 +357,7 @@ def trestle(wood: str, is_edge: bool) -> Build:
         for z in range(W_SIDES[0], W_SIDES[1] + 1):
             b.put(start, top, z, "log", **log("z"))
         b.lantern(start, top - 1, 3, hanging=True)
-    for x in range(start + 4 if is_edge else 0, SIZE[0], 4):  # rail posts every four
+    for x in range(0 if not is_edge else 8, SIZE[0], 4):  # rail posts every four
         if x in W_BENTS:
             continue
         for z in W_SIDES:
@@ -389,6 +365,10 @@ def trestle(wood: str, is_edge: bool) -> Build:
     if not is_edge:
         b.lantern(W_BENTS[0], W_DECK + 2, W_SIDES[0], hanging=False)
         b.lantern(W_BENTS[1], W_DECK + 2, W_SIDES[1], hanging=False)
+    # A shared terminal post at the span end makes either reflected
+    # end meet another end or a middle segment on the same grid.
+    for z in W_SIDES:
+        b.put(15, W_DECK + 1, z, "log", **log("y"))
     _connect_fences(b, pal["fence"])
     return b
 
@@ -405,21 +385,62 @@ def _connect_fences(b: Build, fence: str) -> None:
         props["waterlogged"] = "false"
 
 
+# The original specialist spans have a three-wide road at these heights.
+# Preserve their interior pieces, including mine tracks and pillager encounters.
+SPECIAL = {
+    "oak/fancy": (4, "spruce_planks", "spruce_stairs", "oak_log", "oak_fence"),
+    "badlands_mining": (2, "gray_terracotta", "dark_oak_stairs", "dark_oak_log", "dark_oak_fence"),
+    "pillager_infested": (2, "deepslate_tiles", "deepslate_tile_stairs", "deepslate_bricks", "dark_oak_fence"),
+}
+
+
+def approach(style: str) -> Build:
+    deck, *materials = SPECIAL[style]
+    b = Build({key: "minecraft:" + name for key, name in zip(("road", "stair", "post", "rail"), materials)})
+    for x in range(16):
+        y = min(x, deck)
+        for z in W_WALK:
+            for h in range(y + 1, deck + 5):
+                b.put(x, h, z, AIR)
+            if x <= deck:
+                b.stair(x, y, z, "east")
+                for h in range(y):
+                    b.put(x, h, z, "road")
+            else:
+                b.put(x, y, z, "road")
+        if style == "badlands_mining" and x >= 5:
+            b.put(x, y + 1, 3, "minecraft:rail", shape="east_west", waterlogged="false")
+        pier = x in (deck + 1, 12)
+        for z in W_SIDES:
+            for h in range(0 if pier or x <= deck else y, y + 1):
+                b.put(x, h, z, "post")
+            b.put(x, y + 1, z, "post" if pier or x <= deck or x == 15 else "rail")
+            if pier:
+                b.lantern(x, y + 2, z, hanging=False)
+        if pier:
+            for z in W_WALK:
+                b.put(x, y - 1, z, "post")
+    _connect_fences(b, b.pal["rail"])
+    return b
+
+
 def templates() -> dict[str, bytes]:
     out = {}
     for kind, pal in PALETTES.items():
         builds = {"base": base(pal), "edge": edge(pal)}
-        if pal["crumble"]:
-            builds["base_decayed1"] = collapsed(pal)
-            builds["base_decayed2"] = weathered(pal)
+        if kind == "stone":
+            for variant in (1, 2):
+                builds[f"base_decayed{variant}"] = weathered(pal, variant)
         for name, b in builds.items():
-            if not pal["crumble"]:
-                assert not any(n is None for n, _ in b.cells.values())
+            assert not any(n is None for n, _ in b.cells.values())
             out[f"{kind}/{name}.nbt"] = gzip.compress(dump(template(SIZE, b.placed())), compresslevel=6, mtime=0)
     for path, wood in WOODS.items():
         for name, is_edge in (("base", False), ("edge", True)):
             b = trestle(wood, is_edge)
             out[f"{path}/{name}.nbt"] = gzip.compress(dump(template(W_SIZE, b.placed())), compresslevel=6, mtime=0)
+    for style, (deck, *_) in SPECIAL.items():
+        shape = (16, deck + 5, 7)
+        out[f"{style}/edge.nbt"] = gzip.compress(dump(template(shape, approach(style).placed())), compresslevel=6, mtime=0)
     return out
 
 

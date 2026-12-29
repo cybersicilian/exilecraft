@@ -123,6 +123,10 @@
     "trigger": "hungry",
     "text": "exile_core.hint.first_hunger"
   },
+  "first_bladder": {
+    "trigger": "exile_core:bladder_ready",
+    "text": "exile_core.hint.first_bladder"
+  },
   "first_death": {
     "trigger": "respawn",
     "text": "exile_core.hint.first_death",

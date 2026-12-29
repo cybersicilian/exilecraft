@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PP",
+    "SS"
+  ],
+  "key": {
+    "P": {
+      "item": "exile_core:woven_panel"
+    },
+    "S": {
+      "item": "exile_core:straw_stuffing"
+    }
+  },
+  "result": {
+    "id": "exile_core:straw_mattress"
+  }
+}

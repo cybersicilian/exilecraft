@@ -4,6 +4,12 @@
   "package": "com.cybersicilian.exile_core.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "BarebackMixin",
+    "FootingMixin",
+    "BrushFeatMixin",
+    "SteadyEdgeMixin",
+    "SleepingFeatsMixin",
+    "FireCircleMixin",
     "WedgedPlateMixin",
     "LegacyBeaconMixin",
     "PacketFrameMixin",
@@ -158,6 +164,7 @@
     "world.BaseHeightCacheMixin",
     "world.ParallelStepsMixin",
     "world.LevelRandomMixin",
+    "world.LivingTreeMixin",
     "world.StructureRewriteMixin",
     "world.TemplateAccess", "world.PaletteAccess",
     "world.TemplateIdMixin",
@@ -200,6 +207,7 @@
     "gametest.GameTestMockPlayerMixin"
   ],
   "client": [
+    "ShadowFeatMixin",
     "SleeveMixin",
     "ui.DisplayWordsMixin",
     "ui.VisualOrderWordsMixin",

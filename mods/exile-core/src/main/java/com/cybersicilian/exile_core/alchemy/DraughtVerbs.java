@@ -86,6 +86,7 @@ public final class DraughtVerbs {
             BATS = "bats_draught", ANCHOR = "anchor_draught", LICHS = "lichs_draught", STORMPROOF = "stormproof_draught",
             LODESTAR = "lodestar_draught", BLOODHOUND = "bloodhound_draught", HIVE = "hive_draught",
             BINDING = "binding_curse", MAGNET = "magnet_draught", HUSH = "hush_draught", MUSK = "musk_draught", FLOW = "flow";
+    static final String FEVER_TONIC = "fever_tonic";
     public static final String ANGLERS = "anglers_draught", CHUM = "chum";
     /** Flow: Resonance back on the one bar each second, per grade. */
     static final float FLOW_PER_GRADE = 2f;
@@ -116,6 +117,7 @@ public final class DraughtVerbs {
         Adrenaline.quickFill(p -> AlchemyEffects.level(p, ADRENAL) > 0);
         Concentrating.spellguard(p -> AlchemyEffects.level(p, FOCUS) > 0);
         ExileXp.boost(p -> AlchemyEffects.level(p, SCHOLARS) > 0 ? SCHOLAR_BOOST : 1);
+        SicknessSources.ward(Sickness.INFECTION, p -> AlchemyEffects.level(p, FEVER_TONIC) > 0);
         SicknessSources.ward(Sickness.LUNG_SICKNESS, p -> AlchemyEffects.level(p, CLEARBREATH) > 0);
         // Thin air (#1608): the clearbreath draught counts as worn air, so it answers only sources cut by air supplies.
         SicknessSources.shielding(SicknessSources.AIR_SUPPLIES, p -> AlchemyEffects.level(p, CLEARBREATH) > 0);
@@ -140,9 +142,10 @@ public final class DraughtVerbs {
 
     @SubscribeEvent
     public void onDraw(LivingEntityUseItemEvent.Tick e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || AlchemyEffects.level(p, DRAW) <= 0) return;
+        if (!(e.getEntity() instanceof ServerPlayer p) || e.getDuration() <= 1) return;
         ItemStack s = e.getItem();
-        if ((s.getItem() instanceof BowItem || s.getItem() instanceof CrossbowItem) && e.getDuration() > 1) e.setDuration(e.getDuration() - 1);
+        if (!(s.getItem() instanceof BowItem || s.getItem() instanceof CrossbowItem)) return;
+        if (AlchemyEffects.level(p, DRAW) > 0) e.setDuration(e.getDuration() - 1);
     }
 
     /** First, so no other death listener (drops, kill cams, meters) acts on a death the ashen flask takes back. */

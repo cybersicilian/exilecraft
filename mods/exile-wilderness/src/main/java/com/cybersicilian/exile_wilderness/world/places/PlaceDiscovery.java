@@ -282,7 +282,8 @@ public final class PlaceDiscovery {
         double range = MARK_RANGE * (1 + com.cybersicilian.exile_core.skills.ExileSkills.bonus(player, "navigation.distance_found_places"));
         for (String key : all.getAllKeys()) {
             CompoundTag e = all.getCompound(key);
-            if (!LandmarkDiscovery.in(e, player.level().dimension())) {
+            // Story objectives are private, temporary directions, never discovered landmarks.
+            if (e.getBoolean("objective") || !LandmarkDiscovery.in(e, player.level().dimension())) {
                 continue; // another dimension's place, in that dimension's own x and z (#2760)
             }
             int x = e.getInt("x");
@@ -345,7 +346,7 @@ public final class PlaceDiscovery {
 
     private static void arrive(ServerPlayer player, String key, String name, String kind, BlockPos at, Component label) {
         CompoundTag all = player.getPersistentData().getCompound(KEY);
-        if (all.contains(key)) {
+        if (LandmarkDiscovery.found(all, key)) {
             LandmarkDiscovery.announce(player, name, label); // #518: coming back rings the same bell
             return;
         }
@@ -392,7 +393,7 @@ public final class PlaceDiscovery {
         }
         String key = LandmarkDiscovery.villageKey(level.dimension(), start.getChunkPos());
         CompoundTag all = player.getPersistentData().getCompound(LandmarkDiscovery.KEY);
-        if (all.contains(key)) {
+        if (LandmarkDiscovery.found(all, key)) {
             return;
         }
         BlockPos at = start.getChunkPos().getMiddleBlockPosition(pos.getY());

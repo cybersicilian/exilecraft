@@ -1,0 +1,15 @@
+{
+  "name": "friendsandfoes:citadel/bridge/bridge_beginning",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 3,
+      "element": {
+        "location": "friendsandfoes:citadel/bridge/bridge_beginning",
+        "processors": "friendsandfoes:citadel/citadel",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    }
+  ]
+}

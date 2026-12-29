@@ -7,6 +7,7 @@ import com.cybersicilian.exile.rules.company.Company.Kind;
 import com.cybersicilian.exile.rules.company.Company.Rank;
 import com.cybersicilian.exile_core.company.CompanyNet.Verb;
 import com.cybersicilian.exile_core.company.CompanyNet;
+import com.cybersicilian.exile_core.company.PartyTradeNet;
 import com.cybersicilian.exile_core.company.CompanyView;
 import com.cybersicilian.exile_core.company.client.CompanyClient;
 import com.cybersicilian.exile_core.company.client.HouseNameScreen;
@@ -28,6 +29,8 @@ final class CompanySpread {
     private static final int ROW = 13, SLIP_H = 16;
     /** The member picked on each roll, by kind. */
     private static @Nullable UUID party, house;
+    private static int partyPage, housePage, nearbyPage;
+    private static boolean partyNearby;
 
     private CompanySpread() {}
 
@@ -59,8 +62,24 @@ final class CompanySpread {
         roll.banner().ifPresent(b -> c.g().renderItem(CompanyClient.banner(b), x + w() - 16, bannerY));
         y += 20;
         @Nullable UUID picked = kind == Kind.PARTY ? party : house;
-        for (CompanyView.Row r : roll.rows()) {
-            if (y + ROW > c.bottom() - 40) break;
+        if (kind == Kind.PARTY) {
+            if (v.ceiling() > 0 || v.cached() > 0) {
+                c.hot().add(x, y - 18, w(), 16, null, List.of(tr("band.ceiling", v.ceiling()), tr("band.cached", v.cached())));
+            }
+            inline(c, x, y, tr(partyNearby ? "party.show_members" : "party.show_nearby"), () -> partyNearby = !partyNearby);
+            y += SLIP_H + 3;
+            if (partyNearby) {
+                nearby(c, x, y, c.bottom() - 62);
+                verbs(c, x, c.bottom() - 57, kind, roll, picked);
+                return;
+            }
+        }
+        int limit = c.bottom() - (kind == Kind.PARTY ? 78 : 59);
+        int pageSize = Math.max(1, (limit - y) / ROW);
+        int pages = Math.max(1, (roll.rows().size() + pageSize - 1) / pageSize);
+        int page = Math.min(kind == Kind.PARTY ? partyPage : housePage, pages - 1);
+        if (kind == Kind.PARTY) partyPage = page; else housePage = page;
+        for (CompanyView.Row r : roll.rows().subList(page * pageSize, Math.min((page + 1) * pageSize, roll.rows().size()))) {
             boolean on = r.character().equals(picked);
             if (on) c.g().fill(x - 2, y - 2, x + w(), y + ROW - 3, 0x332A1A0A);
             boolean heir = r.character().equals(roll.heir());
@@ -73,11 +92,16 @@ final class CompanySpread {
                     List.of(Component.literal(r.name()), tr(r.awake() ? "awake" : "asleep"), tr("level", r.level())));
             y += ROW;
         }
-        if (kind == Kind.PARTY && v.ceiling() > 0) y = c.wrap(tr("band.ceiling", v.ceiling()), x, y + 4, FADED);
-        if (kind == Kind.PARTY && v.cached() > 0) y = c.wrap(tr("band.cached", v.cached()), x, y + 2, RESONANT);
-        if (kind == Kind.PARTY) nearby(c, x, y + 4, c.bottom() - 42);
-        verbs(c, x, Math.max(y + 6, c.bottom() - 38), kind, roll, picked);
+        if (pages > 1) {
+            int at = x;
+            if (page > 0) at = inline(c, at, y, Component.literal("‹"), () -> setPage(kind, page - 1));
+            c.text(Component.literal((page + 1) + "/" + pages), at + 2, y + 4, FADED);
+            if (page + 1 < pages) inline(c, at + 36, y, Component.literal("›"), () -> setPage(kind, page + 1));
+        }
+        verbs(c, x, c.bottom() - (kind == Kind.PARTY ? 57 : 38), kind, roll, picked);
     }
+
+    private static void setPage(Kind kind, int page) { if (kind == Kind.PARTY) partyPage = page; else housePage = page; }
 
     /** The same six-block reach as the gesture; the server checks it again when clicked. */
     private static void nearby(LedgerCtx c, int x, int y, int bottom) {
@@ -89,13 +113,21 @@ final class CompanySpread {
         if (players.isEmpty()) return;
         c.text(tr("party.nearby"), x, y, FADED);
         y += ROW;
-        for (var player : players) {
-            if (y + ROW > bottom) break;
+        int pageSize = Math.max(1, (bottom - y - SLIP_H) / ROW);
+        int pages = (players.size() + pageSize - 1) / pageSize;
+        nearbyPage = Math.min(nearbyPage, pages - 1);
+        for (var player : players.subList(nearbyPage * pageSize, Math.min((nearbyPage + 1) * pageSize, players.size()))) {
             Component label = tr("party.reach", player.getName());
             c.text(Component.literal(c.font().plainSubstrByWidth(label.getString(), w())), x, y, INK);
             c.hot().add(x, y - 2, w(), ROW, () -> PacketDistributor.sendToServer(new CompanyNet.ReachParty(player.getId())),
                     List.of(tr("party.reach_tip")));
             y += ROW;
+        }
+        if (pages > 1) {
+            int page = nearbyPage, at = x;
+            if (page > 0) at = inline(c, at, y, Component.literal("‹"), () -> nearbyPage = page - 1);
+            c.text(Component.literal((page + 1) + "/" + pages), at + 2, y + 4, FADED);
+            if (page + 1 < pages) inline(c, at + 36, y, Component.literal("›"), () -> nearbyPage = page + 1);
         }
     }
 
@@ -105,9 +137,24 @@ final class CompanySpread {
         CompanyView.Row target = picked == null ? null
                 : roll.rows().stream().filter(r -> r.character().equals(picked)).findFirst().orElse(null);
         UUID me = CompanyClient.view().self();
+        if (kind == Kind.PARTY) {
+            if (target != null && target.awake() && !target.character().equals(me)) {
+                inline(c, x, y, tr("trade.title"), () -> PacketDistributor.sendToServer(
+                        new PartyTradeNet.Action(target.character(), PartyTradeNet.Action.REQUEST, -1, 0)));
+            }
+            y += SLIP_H + 3;
+            if (target != null && roll.leads() && !target.character().equals(me)) {
+                at = inline(c, x, y, tr("verb.hand_lead"), () -> confirm(kind, Verb.PROMOTE, picked, target.name()));
+                inline(c, at, y, tr("verb.expel"), () -> confirm(kind, Verb.EXPEL, picked, target.name()));
+            }
+            inline(c, x, y + SLIP_H + 3, tr("verb.leave"), () -> confirm(kind, Verb.LEAVE, null, roll.name()));
+            return;
+        }
         if (target != null && roll.leads() && !target.character().equals(me)) {
             boolean lead = kind == Kind.PARTY || target.rank() == Rank.OFFICER;
-            at = inline(c, at, y, tr(lead ? "verb.hand_lead" : "verb.raise"), () -> act(kind, Verb.PROMOTE, picked));
+            at = inline(c, at, y, tr(lead ? "verb.hand_lead" : "verb.raise"), () -> {
+                if (lead) confirm(kind, Verb.PROMOTE, picked, target.name()); else act(kind, Verb.PROMOTE, picked);
+            });
             if (target.rank() == Rank.OFFICER) at = inline(c, at, y, tr("verb.lower"), () -> act(kind, Verb.DEMOTE, picked));
             if (kind == Kind.HOUSE) {
                 boolean named = target.character().equals(roll.heir());

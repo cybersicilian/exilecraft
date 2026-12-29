@@ -2,7 +2,7 @@
 
 [Memory #3709](https://github.com/cybersicilian/exilecraft/issues/3709) · [Release checks](play-measurements.md) · [Class and texture diagnostics](compact-residency.md)
 
-These seventeen independent client trials are off by default. Compact accepts the individual
+These eighteen independent client trials are off by default. Compact accepts the individual
 flags below. Standard additionally needs `-Dexilecraft.experiment.shared=true`
 ([shared trials](content-consolidation.md)). They use Exile Core
 and the stock pack pins. No launcher setting, registry entry, asset, mod or heap limit
@@ -20,6 +20,7 @@ changes. Omit the property and relaunch to disable each trial.
 | `-Dexilecraft.experiment.deferredScreens=true` | Oritech 1.2.14, link typed factories on first use | First menu latency and extra wrappers after all menus open |
 | `-Dexilecraft.experiment.registrySuppliers=true` | NeoForge 21.1.267, shared typed registration factory classes | Registry compatibility, first invocation |
 | `-Dexilecraft.experiment.entitySuppliers=true` | NeoForge 21.1.267, [defer selected nonliving entities](#deferred-nonliving-entity-factories) | First spawn or projectile latency |
+| `-Dexilecraft.experiment.sceneSuppliers=true` | Ponder 1.0.87, [defer selected guide classes](#deferred-ponder-scenes) in 17 mods | First guide and reload latency |
 | `-Dexilecraft.experiment.pieceSuppliers=true` | NeoForge 21.1.267, [defer structure piece loaders](#deferred-structure-piece-loaders) in three mods | First local structure load |
 | `-Dexilecraft.experiment.blockSuppliers=true` | NeoForge 21.1.267, defer block entity classes across 18 mods | First chunk latency |
 | `-Dexilecraft.experiment.elementFaces=true` | [Reuse Handcrafted faces before baking](#reusing-model-faces-before-baking) | Cache misses, mutable faces and first draw |
@@ -752,6 +753,83 @@ Before enabling, check loaded classes at title and after remote travel and
 rejoin, then reopen a copied single-player world with saved structures from
 all three mods. Compare saved tags, missing-piece warnings, chunk stalls,
 slow frames and physical footprint with the same route and settings.
+
+## Deferred Ponder scenes
+
+With `sceneSuppliers`, the client can register a guide without linking the
+classes that build its scenes. In the .8 Light log the Ponder registry ran
+on a reload worker. The selected runtime is Ponder 1.0.87+mc1.21.1 from
+Superb Warfare. Create 6.0.10 bundles 1.0.82. The trial requires the former.
+`PonderStoryBoardEntry` stores each callback. `PonderSceneRegistry.compileScene`
+invokes its `program` method later. Other mods, guide previews or localization
+generation can request scenes before the player opens a guide.
+
+The trial covers 18 registration methods in 17 mods. Only zero-capture
+static methods taking exactly SceneBuilder and SceneBuildingUtil qualify.
+Check mod versions, method descriptors, call count and lambda shape before
+rewriting. Keep the original registration instructions around each callback.
+A switch in the original caller forwards both objects directly and preserves
+exceptions. Each registration gets a separate callback. Repeating registration
+can change object identity compared to the JVM's cached method references.
+Nothing runs on a frame timer. The trial adds no scene, image or geometry cache.
+
+With all 395 callbacks rewritten, registration linked zero of 129 target
+classes and saved about 4.33 MiB of Metaspace in isolation. In a separate
+pass without class logging the slowest first resolution cost 17.01 ms of
+thread CPU. Keep one original reference for each class crossing 4 ms in
+either order during selection. The first 11 reduced the peak to 3.15 ms
+forward and 4.36 ms in reverse. Keep MillstoneScenes eager as well.
+The final list in `tools/perf/ponder/compare.py` leaves 12 classes eager
+and 117 deferred. These cutoffs describe the sample on this Mac. They
+cannot guarantee a maximum on another machine or with a different order.
+
+### Reproduce the guide check
+
+Use Java 21 and the [published .8 client](#comparing-the-published-8-client)
+with the Light directory supplying the matching archives.
+
+```sh
+~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-ponder.sh "$LIGHT" "$NIGHTLY8_DIR"
+```
+
+The harness verifies the published archive hashes, including the source of
+Ponder and the nested Simulated dependency for Create Propulsion. It checks
+both profile gates, missing or mismatched mods and six invalid bytecode cases
+per registration method. It transforms the real owners, checks their stack
+operations and extracts just the callback expressions and generated helpers.
+The JVM class log checks the exact set of loaded scene classes at each step.
+Resolve all original method handles without initializing the scene classes.
+In a separate loader, recording methods check each callback in both orders,
+both argument identities, call counts and propagation of the same exception.
+
+| Stock → trial | Compact, forward | Standard, reverse |
+|---|---:|---:|
+| Scene classes at registration | 129 → 12 | 129 → 12 |
+| Callback classes | 395 → 31 | 395 → 31 |
+| Registration Metaspace, MiB | 4.44 → 1.91 | 4.44 → 1.91 |
+| After resolving all targets, MiB | 4.45 → 3.96 | 4.45 → 3.96 |
+| Registration CPU, ms | 245.87 → 65.46 | 212.23 → 67.38 |
+| All lookups CPU, ms | 1.50 → 73.58 | 1.50 → 75.96 |
+| Lookup p95, ms | 0.004 → 0.771 | 0.004 → 0.771 |
+| Slowest lookup, ms | 0.489 → 2.184 | 0.488 → 2.316 |
+| Warm recording pass CPU, ms | 0.302 → 0.286 | 0.427 → 0.286 |
+
+Four separate Java 21 processes used C1 and class logging. Each resolved
+all 129 classes and passed 13,035 recording calls, including exceptions.
+Warm figures are the upper median of the final 24 of 32 passes over the
+395 callbacks. The lookup distribution includes repeat targets. This test
+shifts work to the first guide. After every link the initial **2.53–2.54 MiB**
+Metaspace benefit fell to **0.49 MiB**. The values include isolated caller
+classes and harness overhead. They exclude transformer startup, other
+registration work, scene construction, rendering and frame times.
+
+Leave this off. The real mod loader, other Ponder hooks and external class
+references can change both savings and timing. Before enabling, compare
+the guide index, tags, ordering, translated text and scene animation on
+both profiles. Open multi-scene guides first in different mods, then reload
+resources and repeat. Measure first-open latency, frame-time tails, FPS and
+whole-process memory through travel and rejoin. Reject missing guides,
+visual changes or hitches.
 
 ## Model keys during baking
 

@@ -1,5 +1,52 @@
 # Design calls from the progression ledger
 
+## Field medicine (2026-12-28, #3795)
+
+Keep each wild herb useful both at the wound and at the cauldron. One dose per illness halves the time left and eases symptoms. The dose follows the patient across saves so a stack of flowers cannot replace full cures. Yarrow, meadowsweet and chime lily together also make Fever tonic in the clay cauldron. It clears infection and buys time to dress open wounds. [Sources, effects and preparation](../systems/body.md#field-medicine).
+
+## Personal quest destinations (#3797, 2026-12-28)
+
+The open atlas shows up to three destinations in the current world. Letters carry a seal until
+answered. Accepted objectives use a gilt exclamation point. A single arrow points off the page.
+Hover for names, including shared destinations. Each player receives their own directions from
+the tracker, so handing over an atlas does not give away a court summons. Live objectives never
+count as found landmarks on the compass. Navigation's Waymark adds one active bearing to a
+carried compass. Lairs and great hunts use this rule too. Poster-specific perks retain their clues.
+
+## Household progression (2026-12-28, [#3794](https://github.com/cybersicilian/exilecraft/issues/3794))
+
+Keep a way to meet the immediate need with local materials. Charge for the
+convenience that saves a trip, frees a hand or lets the player leave a job
+running. Give each new part another job outside its first recipe and a way
+to make it in quantity. Teach the result in the existing Landfall branch.
+
+| Need | First answer | What the extra work buys |
+| --- | --- | --- |
+| Food | Fish with a rod or hunt | Lash a wicker pot for still water or hinge a box to catch live animals. Both fit a bare stump. |
+| Kitchen | Cook at a fire | A framed prep table takes hand tools. Keep it beside the cook’s table to supply appliances. Bone hooks on a larder cure salted meat in a cool room. |
+| Water | Pile a dew cairn | A woven screen covers a rain cistern. A bucket slung from frames draws the local aquifer between storms. |
+| Carrying | Weave a basket or tie a hide sack | Tan leather and fit a woven divider for small parts. A hinged work crate hands materials to a worker. |
+| Storage | Rope off a stockpile | Peg shelf boards into a storehouse wall. Leave tools on pegs, strap armour to a stand or weave sleeves for arrows. |
+| Light | Carry torches | Fit two panes around the flame. Crude glass works for the first copper watch lights. All ten metal colours and both iron lights use the same layout. |
+| Ore | Break and crush stone | A panel screens the rocker box. Whittle pegs for its pivots and wash the charge beside water. |
+
+For a second settlement, feed sticks to a Mechanical Saw for four pegs each.
+Six Mechanical Crafters make two frames from four sticks and two cordage.
+At 16 RPM the Power Loom makes a panel from three plant fibres, away from
+the coppice. The hand routes stay available. Nothing consumes a filled
+container, a working kitchen station or the last tool that builds its successor.
+
+Run `python3 -I tools/progression/check_household.py` against the pack index.
+
+## Character feats (2026-12-28, #3461)
+
+Creation and level-up use the same feat IDs. All 356 are available. The 30 knacks stay level-up only. The 284 additions have the ordinary one-point creation cost. `characters/feats.json` grants the verbs, `trait_groups.json` assigns their creation rows and the written sprite table supplies the icons. The client shows these same icons beside actions. Scroll or use the two arrows to change pages.
+
+- Hold **Alt + Use** to see actions for the current target and equipment. Passive effects run on their game events. Hold **Alt + Pick Block** for Owl Neck. Sneak to squeeze through a gap with Small Frame. Sleepwalker leaves bed at night. The sleep vote counts rest in place, in a boat or on horseback.
+- Both characters choose Trusted Hand, Common Purse, Twin Speech or Blood Oath on each other. The server checks the party and character IDs. Sneak and select the sharing action to revoke. A trusted transfer moves one selected item. Common Purse draws the shortfall within 16 blocks. A rider signals consent by crouching. Key Bender consumes a key or lockpick for a short pass on a town lock. Player locks still require permission.
+- World cues use available systems. The tide is a local twice-daily estimate. Eclipse Eye uses new-moon midday. Weather, biome and local time drive the other sky signs. Tree rings estimate growth from nearby wood. Camel uses heat and stamina. Small wildlife without a dedicated creature uses local animals, sounds, navigation cues or gifts. Contortionist conceals the character beside the container. Third Time Lucky tracks dice and lock pins separately. Recent tracks and deaths have bounded, session-local histories. Tracks are sampled only in levels with someone who can read them.
+- Keep `FeatKit`, the `Feat*` action descriptions, written feat text and trial list together. Check `audit_feats.py --missing`, `check_traits.py`, `check_combinations.py`, `check_pool.py --strict` and `skill_icons.py --check`. Static references and codecs cannot establish gameplay. Run `perk_verbs` and [creation trials](../creation-playtests.md#boons) on the next paired build. Check movement prediction and lighting cleanup across chunk unload, sleep votes, changed hands and characters, payment refusal and revocation, effects after death or logout, and gathering costs with a second player.
+
 ## Perk controls and verification (2026-12-28, #3461)
 
 Use **Alt + Use** with the specified hands and target. One shared menu keeps ordinary Use available even when several perks work on the same block. A selection expires after a minute. The server checks the held stacks, dimension, target, ownership and action conditions again. Camera perks use **Alt + Pick Block**. A drawn bow uses the wheel to choose a shaft.
@@ -1727,8 +1774,9 @@ Added at Ian's request on 2026-11-29 and fitted under the wire-in pass. Generato
    cantor*. Their trades are hard-coded in Java, for amethyst shards plus enchanted gear, so they need an Exile
    Commons hook to turn them into coin trades (the ledger row is `hook`, #591). Until the hook lands they trade as
    shipped.
-7. **Simple Hats, More Mob Variants and TrashSlot are kept as shipped.** Hats are vanity in their own Curios slot,
-   not the accessory pool. The variants are coats on vanilla mobs, with no new entities. TrashSlot does the delete
+7. **Simple Hats, More Mob Variants and TrashSlot are kept as shipped.** Simple Hats use head vanity
+   over helmets (#3796). The pack removes the separate Curios head slot. Species checks the actual head equipment
+   for the Wicked Mask, so that mask alone gets a helmet slot exception. The variants are coats on vanilla mobs, with no new entities. TrashSlot does the delete
    job of the cut Trash Cans. More Mob Variants was then set aside (#631): it stops the dedicated server at load.
 
 ## goety and the 2026-11-29 adds: Goety, Eternal Nether, Weapon Master, Explosive Enhancement, Jump Over Fences (#645-#647, #669, #670)
@@ -18269,3 +18317,11 @@ Keep Survival acceptance on #3705.
 ## Deep mine: reachable low flame (2026-12-28, #3758)
 
 Deep stone contributes 0.125 firedamp and 0.25 blackdamp per cut, so a fresh still working can show low before blue; seams still add 3 firedamp and blue takes priority. The lamp holds the last cut’s reading until another cut, including one exposed to the sky. BC27 alpha.20261227 shipped 0.5 firedamp per deep cut and cannot reach low through ordinary sampling.
+
+## Party positions and Waymark pins (2026-12-28, #3799)
+
+On the atlas, **P** or middle-click sends a short party signal. With Waymark, **Share with party** puts a flag on a separate, persistent party layer. The author can withdraw it. Leaving removes their flags. The server verifies the writer, party and charted ground. A party never receives the contents of the book.
+
+Navigation sets the maximum horizontal error at 16, 8, 4, 2 and 0 blocks across its existing milestones. Each new mark snaps to the centre of a cell small enough to fit inside that radius. This keeps everyone's reading consistent and prevents repeated pings from averaging away the uncertainty. Old labels retain their position.
+
+A traveller can find their party from the first atlas. The compass supplies heading. The existing Navigation 25 Waymark perk lets a traveller write on explored ground. This preserves the survey tools and keeps Rendezvous useful for announcing a meeting point to the whole party. The atlas carries its ink, so a copied book serves as a route guide and later edits stay with each copy.

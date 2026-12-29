@@ -14,23 +14,6 @@
    ]
   },
   {
-   "key": "0/leather",
-   "step": "Act 0, core step 12: Dry leather or collect a pelt",
-   "needs": [
-    [
-     "exile_core:landfall/hunt",
-     "exile_core:foraging/mushrooms",
-     "exile_core:fishing/rod"
-    ],
-    [
-     "exile_core:landfall/twist"
-    ]
-   ],
-   "items": [
-    "twilightforest:*_drying_rack"
-   ]
-  },
-  {
    "key": "0/charcoal",
    "step": "Act 0, core step 16: Burn charcoal",
    "needs": [

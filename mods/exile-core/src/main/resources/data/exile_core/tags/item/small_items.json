@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
+    "exile_core:wooden_peg",
+    "exile_core:rope_hinge",
     "#c:gems",
     "#c:nuggets",
     { "id": "#c:screws", "required": false },

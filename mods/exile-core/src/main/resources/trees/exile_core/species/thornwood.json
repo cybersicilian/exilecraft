@@ -1,0 +1,16 @@
+{
+  "only_if_loaded": "alexscaves",
+  "family": "exile_core:thornwood",
+  "leaves_properties": "dynamictrees:bare",
+  "generate_seed": true,
+  "generate_sapling": true,
+  "primitive_sapling": "alexscaves:thornwood_sapling",
+  "lang_overrides": {
+    "species": "Thornwood",
+    "seed": "Thornwood Seed"
+  },
+  "climate_tolerance": 1.0,
+  "signal_energy": 14.0,
+  "growth_rate": 0.8,
+  "does_rot": false
+}

@@ -2292,6 +2292,18 @@
         "silver_dust"
       ]
     },
+    "fever_tonic": {
+      "kind": "draught",
+      "instant": "cure_infection",
+      "seconds": 300,
+      "custom": true,
+      "act": 0,
+      "ingredients": [
+        "yarrow",
+        "meadowsweet",
+        "chime_lily"
+      ]
+    },
     "sludge": {
       "kind": "draught",
       "act": 0,

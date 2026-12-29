@@ -118,6 +118,7 @@ public final class Words {
     }
 
     private static void say(Entity speaker, Component line, SoundEvent voice, float volume, float pitch) {
+        com.cybersicilian.exile_core.skills.FeatRest.heard(speaker,line);
         if (!(speaker.level() instanceof ServerLevel level)) return;
         for (ServerPlayer p : level.players()) {
             if (p.distanceToSqr(speaker) <= EARSHOT * EARSHOT) {

@@ -73,6 +73,8 @@ public final class Vanity {
             SERIALIZERS.register("cloak_cut", () -> new SimpleCraftingRecipeSerializer<>(CloakCutRecipe::new));
 
     public static final TagKey<Item> VANITY_ONLY = TagKey.create(Registries.ITEM, id("vanity_only"));
+    /** Cosmetics with a head model but no helmet equip rule. Kept separate from starter clothes and restyling. */
+    public static final TagKey<Item> VANITY_HEAD = TagKey.create(Registries.ITEM, id("vanity_head"));
     public static final TagKey<Item> CAPES = TagKey.create(Registries.ITEM, id("capes"));
     public static final ResourceLocation EMPTY_CAPE_SLOT = id("item/empty_slot_cape");
 
@@ -155,7 +157,7 @@ public final class Vanity {
             slot.setByPlayer(ItemStack.EMPTY, before);
             return before;
         }
-        boolean look = stack.is(VANITY_ONLY) || stack.is(CAPES);
+        boolean look = stack.is(VANITY_ONLY) || stack.is(CAPES) || stack.is(VANITY_HEAD);
         if (!inBag || !look && !Dyes.fits(stack)) return null;
         for (Slot v : vanity) {
             if ((look ? v instanceof VanitySlot : v instanceof DyeSlot) && v.isActive() && !v.hasItem() && v.mayPlace(stack)) {
@@ -177,6 +179,7 @@ public final class Vanity {
     public static boolean fits(Place p, ItemStack stack, Player player) {
         if (stack.isEmpty()) return true;
         if (barred(player, p)) return false;
+        if (stack.is(VANITY_HEAD)) return p == Place.HEAD;
         if (p == Place.CAPE) return stack.is(CAPES);
         if (p.beside()) return stack.is(tag(p));
         return !stack.is(CAPES) && stack.canEquip(p.over, player);
@@ -256,11 +259,19 @@ public final class Vanity {
         if (p instanceof ServerPlayer sp) ToClient.send(sp, VanityPayload.of(sp));
     }
 
+    /** Inventory placement and direct wear both count a new hat once, on the server. */
+    static void setPlace(Player player, int slot, ItemStack stack) {
+        player.getData(ITEMS.get()).set(slot, stack);
+        if (slot == Place.HEAD.ordinal() && player instanceof ServerPlayer sp && !stack.isEmpty()) {
+            com.cybersicilian.exile_core.event.NicheMods.hatOn(sp, stack);
+        }
+    }
+
     /** Puts {@code stack} in a vanity place, as everyone sees it; returns what was there. */
     public static ItemStack wear(ServerPlayer player, Place p, ItemStack stack) {
         VanityItems items = player.getData(ITEMS.get());
         ItemStack before = items.get(p);
-        items.set(p.ordinal(), stack);
+        setPlace(player, p.ordinal(), stack);
         broadcast(player);
         player.inventoryMenu.broadcastChanges();
         return before;

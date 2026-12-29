@@ -124,7 +124,7 @@ public final class LandmarkDiscovery {
     }
 
     /** Whether the record holds {@code key} as found: a charted entry (a book's, or a party's welcome) is not found yet. */
-    static boolean found(CompoundTag all, String key) {
+    public static boolean found(CompoundTag all, String key) {
         return all.contains(key) && !all.getCompound(key).getBoolean("charted");
     }
 
@@ -136,10 +136,13 @@ public final class LandmarkDiscovery {
         CompoundTag from = host.getPersistentData().getCompound(KEY), to = joiner.getPersistentData().getCompound(KEY);
         boolean any = false;
         for (String key : from.getAllKeys()) {
+            CompoundTag entry = from.getCompound(key);
+            if (entry.getBoolean("home") || key.equals("exile_core:home")
+                    || (!key.startsWith("charted@") && Discoveries.firstBy(host.server, key) == null)) continue;
             if (to.contains(key)) {
                 continue;
             }
-            CompoundTag e = from.getCompound(key).copy();
+            CompoundTag e = entry.copy();
             e.putBoolean("charted", true);
             to.put(key, e);
             any = true;

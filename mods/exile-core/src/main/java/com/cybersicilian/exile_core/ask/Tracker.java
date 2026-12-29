@@ -84,6 +84,7 @@ public final class Tracker {
     }
 
     public static void register(PayloadRegistrar r) {
+        QuestPins.register(r);
         r.playToClient(Quests.TYPE, Quests.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onQuests.accept(msg)));
     }
 
@@ -91,13 +92,17 @@ public final class Tracker {
         NeoForge.EVENT_BUS.addListener((PlayerTickEvent.Post e) -> {
             if (e.getEntity() instanceof ServerPlayer p && (p.tickCount + p.getId()) % EVERY == 0) update(p);
         });
-        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> SENT.remove(e.getEntity().getUUID()));
+        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> {
+            SENT.remove(e.getEntity().getUUID());
+            QuestPins.forget(e.getEntity().getUUID());
+        });
     }
 
     private static void update(ServerPlayer player) {
         List<Asks.Held> now = Asks.held(player);
-        if (now.size() > MOST) now = List.copyOf(now.subList(0, MOST));
         long today = WorldCalendar.today(player.server);
+        QuestPins.update(player, today, now); // before the HUD cap: a summons may be the last row
+        if (now.size() > MOST) now = List.copyOf(now.subList(0, MOST));
         String said = signature(today, now);
         if (said.equals(SENT.getOrDefault(player.getUUID(), ""))) return;
         SENT.put(player.getUUID(), said);

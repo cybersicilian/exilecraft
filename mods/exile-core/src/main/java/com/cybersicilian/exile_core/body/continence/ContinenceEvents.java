@@ -7,6 +7,7 @@ import com.cybersicilian.exile.rules.body.Continence;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.food.FoodEvents;
 import com.cybersicilian.exile_core.food.FoodStacks;
+import com.cybersicilian.exile_core.hints.ExileHints;
 import com.cybersicilian.exile_core.net.ToClient;
 import java.util.Locale;
 import net.minecraft.core.BlockPos;
@@ -39,7 +40,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 /**
  * Continence in play. Eating, drinking (anything drunk: water, milk, tea, flasks) and time fill the meter. To go,
  * sneak and use an empty hand on a composter (the composting toilet: the waste goes in as compost layers, and what
- * doesn't fit drops as night soil) or, once you need to, on open ground (night soil drops there). At full you have an
+ * doesn't fit drops as night soil) or on open ground as soon as the pot gauge appears. At full you have an
  * accident: night soil at your feet and Soiled until you wash in water or rain.
  */
 public final class ContinenceEvents {
@@ -95,7 +96,7 @@ public final class ContinenceEvents {
             claim(event, p);
             goIntoComposter(p, pos, state);
         } else if (event.getFace() == Direction.UP && state.is(ExileContinence.GROUND)
-                && meter.stage(CFG) != Continence.Stage.FINE && event.getLevel().getBlockState(pos.above()).canBeReplaced()) {
+                && meter.canGo(CFG) && event.getLevel().getBlockState(pos.above()).canBeReplaced()) {
             claim(event, p);
             goOnGround(p, pos.above());
         }
@@ -181,9 +182,13 @@ public final class ContinenceEvents {
         FoodEvents.setModifier(p.getAttribute(Attributes.MOVEMENT_SPEED), URGENT_ID, -s.meter.slowdown(CFG),
                 AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
         float fill = (float) s.meter.fill();
-        if (!(p instanceof FakePlayer) && Math.abs(fill - s.synced) >= 0.01f) {
+        // Don't let the 1% sync interval delay the first visible pot or its one-time Diary hint.
+        boolean ready = s.meter.canGo(CFG);
+        boolean changed = ready != (s.synced >= CFG.minimumToGo());
+        if (!(p instanceof FakePlayer) && (changed || Math.abs(fill - s.synced) >= 0.01f)) {
             s.synced = fill;
             ToClient.send(p, new ContinenceSync(fill));
+            if (changed && ready && !p.isCreative()) ExileHints.fire(p, "exile_core:bladder_ready", (String) null);
         }
     }
 }

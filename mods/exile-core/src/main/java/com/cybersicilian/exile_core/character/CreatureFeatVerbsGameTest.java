@@ -38,7 +38,7 @@ public final class CreatureFeatVerbsGameTest {
     private CreatureFeatVerbsGameTest() {}
 
     /** A joined player at {@code at} holding {@code feats} as level-up picks, their verbs applied. */
-    private static ServerPlayer player(GameTestHelper h, String name, BlockPos at, String... feats) {
+    public static ServerPlayer player(GameTestHelper h, String name, BlockPos at, String... feats) {
         ServerPlayer p = MockPlayers.join(h, name);
         p.moveTo(h.absolutePos(at).getCenter());
         for (String feat : feats) ExileXp.of(p).progress().restoreFeat(feat);

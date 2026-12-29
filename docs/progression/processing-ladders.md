@@ -183,7 +183,7 @@ The parts of the built dressing rungs (`exile_core` `dressing/`, #2336):
     (`#exile_core:forming_hammers`) is one blow, and four blows break it into crushed ore and a gravel of gangue.
     The hammer wears by one.
   - Each ore costs 3 calories and gives 1.5 Mining XP. A townsperson works it through `SpallingStoneBlock.WORK`.
-- **Rocker box** (`exile_core:rocker_box`): five planks, a cordage and two sticks.
+- **Rocker box** (`exile_core:rocker_box`): a woven screen between two planks, three planks beneath and a wooden peg under each end.
   - It works only with water beside it, on any side or under it.
   - A crushed ore (`#create:crushed_raw_materials`) is tipped into the hopper. Six bare-handed rocks leave the heavy
     fraction behind.

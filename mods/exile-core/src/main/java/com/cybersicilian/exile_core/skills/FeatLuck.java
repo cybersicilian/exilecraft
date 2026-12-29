@@ -1,0 +1,196 @@
+package com.cybersicilian.exile_core.skills;
+
+import com.cybersicilian.exile_core.character.Characters;
+import java.util.*;
+import net.minecraft.core.*;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.*;
+import net.minecraft.tags.*;
+import net.minecraft.world.Container;
+import net.minecraft.world.effect.*;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.animal.*;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.*;
+import net.minecraft.world.item.*;
+import net.minecraft.world.level.block.*;
+import net.minecraft.world.phys.*;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.living.*;
+import net.neoforged.neoforge.event.entity.player.*;
+import static com.cybersicilian.exile_core.skills.PerkAction.*;
+import com.cybersicilian.exile_core.lockpick.Locks;
+import static com.cybersicilian.exile_core.skills.FeatKit.*;
+import com.cybersicilian.exile_core.purse.Purse;
+import net.minecraft.world.entity.raid.Raider;
+import net.minecraft.world.entity.vehicle.Boat;
+import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.inventory.ChestMenu;
+
+public final class FeatLuck {
+    static void init() {
+        NeoForge.EVENT_BUS.addListener(FeatLuck::incoming);
+        NeoForge.EVENT_BUS.addListener(FeatLuck::open);
+        NeoForge.EVENT_BUS.addListener(FeatLuck::bad);
+        NeoForge.EVENT_BUS.addListener((LivingEntityUseItemEvent.Finish e) -> {
+            if (e.getEntity() instanceof ServerPlayer p && feat(p, "drunkard_s_luck")
+                    && is(e.getItem(), ".*(beer|ale|wine|mead|whisky|rum)$"))
+                start(p, "drunk", 2400);
+        });
+        ServerPerkTicks.add(e -> tick((ServerPlayer) e.getEntity()));
+        act("marked_coin", "Mark and release one copper for its return in a week.",
+                c -> !c.data.contains("returnCoin"), c -> {
+                    if (Purse.free(c.p) || !Purse.pay(c.p, 1))
+                        return false;
+                    start(c.p, "returnCoin", 7 * 24000);
+                    return true;
+                });
+        act("coin_flip", "Call heads, or crouch to call tails.",
+                c -> Purse.spendable(c.p) > 0 || Purse.value(c.h) > 0, c -> {
+                    sound(c.p, SoundEvents.EXPERIENCE_ORB_PICKUP, 1.4f);
+                    return c.say(c.p.isShiftKeyDown() ? "Tails" : "Heads");
+                });
+        act("four_leaf", "Pick a clover or a tuft of grass.",
+                c -> c.edit() && c.at(".*clover.*|short_grass|tall_grass"), c -> {
+                    if (!once(c.p, "four_leaf", 7) || !c.p.gameMode.destroyBlock(c.b))
+                        return false;
+                    ItemStack i = named(Items.FERN, "Four-leaf clover");
+                    mark(i, "clover", "1");
+                    give(c.p, i);
+                    return true;
+                });
+        act("wishbone", "Break a bone with a companion.", c -> c.ally() && c.h.is(Items.BONE), c -> {
+            c.h.shrink(1);
+            ServerPlayer win = c.p.getRandom().nextBoolean() ? c.p : (ServerPlayer) c.target;
+            fx(win, MobEffects.LUCK, 24000);
+            tellSelf(win, "Long end");
+            return c.say(label(win));
+        });
+        act("horseshoe", "Hang a horseshoe or iron ingot over a door.",
+                c -> c.edit() && c.s.is(BlockTags.DOORS) && c.hand(".*horseshoe.*|iron_ingot"), c -> {
+                    c.h.shrink(1);
+                    pin(c.p, "shoe", c.b);
+                    return true;
+                });
+        act("gambler_s_eye", "Compare two nearby unlocked chests.",
+                c -> c.edit() && c.s.getBlock() instanceof ChestBlock, c -> compare(c));
+    }
+    public static int penny(ServerPlayer p) {
+        return feat(p, "lucky_penny") && once(p, "lucky_penny", 1) ? 1 : 0;
+    }
+    public static boolean keep(ServerPlayer p, long amount) {
+        if (!feat(p, "holey_pockets"))
+            return false;
+        state(p).putLong("lost", state(p).getLong("lost") + amount);
+        return true;
+    }
+    static void open(PlayerContainerEvent.Open e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || !(e.getContainer() instanceof ChestMenu))
+            return;
+        long n = state(p).getLong("lost");
+        if (n > 0) {
+            state(p).remove("lost");
+            Purse.add(p, n);
+        }
+    }
+    static int count(Container box) {
+        int n = 0;
+        for (int i = 0; i < box.getContainerSize(); i++) n += box.getItem(i).getCount();
+        return n;
+    }
+    static boolean compare(PerkAction c) {
+        if (!(c.l.getBlockEntity(c.b) instanceof Container first))
+            return false;
+        for (BlockPos b : BlockPos.withinManhattan(c.b, 5, 2, 5))
+            if (!b.equals(c.b) && allowed(c.p, b) && !Locks.keepsOut(c.l, b, c.p)
+                    && c.l.getBlockState(b).getBlock() instanceof ChestBlock
+                    && c.l.getBlockEntity(b) instanceof Container other) {
+                int n = count(first), k = count(other);
+                return n == k ? c.say("Equal") : guide(c.p, n > k ? c.b : b.immutable());
+            }
+        return false;
+    }
+    public static boolean third(ServerPlayer p, String task) {
+        return feat(p, "third_time_lucky") && state(p).getInt("tries:" + task) >= 2;
+    }
+    public static void tried(ServerPlayer p, String task, boolean success) {
+        if (feat(p, "third_time_lucky"))
+            state(p).putInt("tries:" + task, success ? 0 : state(p).getInt("tries:" + task) + 1);
+    }
+    static int roll(ServerPlayer p, String task, int sides) {
+        int n = third(p, task) ? sides : p.getRandom().nextInt(sides) + 1;
+        if (feat(p, "card_sharp") || p.hasEffect(MobEffects.LUCK))
+            n = Math.max(n, p.getRandom().nextInt(sides) + 1);
+        tried(p, task, n > sides / 2);
+        return n;
+    }
+    static void bad(MobEffectEvent.Applicable e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || !e.getEffectInstance().is(MobEffects.UNLUCK)
+                || !feat(p, "black_cat") || !ready(p, "bad", 10))
+            return;
+        near(p, LivingEntity.class, 8)
+                .stream()
+                .filter(m -> m != p && !(m instanceof Player) && wildEnough(m))
+                .min(Comparator.comparingDouble(m -> m.distanceTo(p)))
+                .ifPresent(m -> {
+                    m.addEffect(new MobEffectInstance(e.getEffectInstance()));
+                    e.setResult(MobEffectEvent.Applicable.Result.DO_NOT_APPLY);
+                });
+    }
+    static boolean wildEnough(LivingEntity m) {
+        return m instanceof Mob mob && wild(mob);
+    }
+    static void incoming(LivingIncomingDamageEvent e) {
+        if (!(e.getEntity() instanceof ServerPlayer p))
+            return;
+        var src = e.getSource();
+        boolean fall = src.is(DamageTypeTags.IS_FALL);
+        if (src.getEntity() instanceof Raider && feat(p, "horseshoe") && close(p, pin(p, "shoe"), 14)) {
+            state(p).remove("dim:shoe");
+            e.setCanceled(true);
+            return;
+        }
+        if ((fall || src.getDirectEntity() instanceof AbstractArrow || src.is(DamageTypes.CACTUS)
+                    || src.is(DamageTypes.STALAGMITE) || src.getMsgId().contains("trap"))
+                && feat(p, "rabbit_s_foot") && once(p, "rabbit_s_foot", 1)) {
+            e.setCanceled(true);
+            return;
+        }
+        if (fall && e.getAmount() >= p.getHealth() && feat(p, "fool_s_luck")) {
+            BlockPos b = find(p, 7, s -> s.is(Blocks.HAY_BLOCK) || s.is(Blocks.WATER) || s.is(Blocks.SWEET_BERRY_BUSH));
+            if (b != null && step(p, b.above().getBottomCenter())) {
+                p.fallDistance = 0;
+                e.setCanceled(true);
+            }
+        }
+    }
+    static void tick(ServerPlayer p) {
+        if (feat(p, "drunkard_s_luck") && active(p, "drunk") && p.onGround()) {
+            Vec3 next = p.position().add(p.getDeltaMovement().multiply(2, 0, 2));
+            if (p.level().isEmptyBlock(BlockPos.containing(next).below())
+                    && p.level().isEmptyBlock(BlockPos.containing(next).below(2)))
+                push(p, Vec3.ZERO);
+        }
+        if (p.getVehicle() instanceof Boat boat && feat(p, "sailor_s_luck") && boat.isUnderWater()
+                && p.level().isRaining())
+            push(boat, new Vec3(0, .25, 0));
+        if (p.tickCount % 20 != 0)
+            return;
+        if (state(p).contains("returnCoin") && !active(p, "returnCoin")) {
+            state(p).remove("returnCoin");
+            Purse.add(p, 1);
+        }
+        if (feat(p, "four_leaf") && p.getInventory().items.stream().anyMatch(i -> marked(i, "clover")))
+            fx(p, MobEffects.LUCK, 40);
+        if (feat(p, "charmed_hat")) {
+            ItemStack hat = p.getItemBySlot(EquipmentSlot.HEAD);
+            if (!hat.isEmpty() && !Characters.id(p).toString().equals(read(hat, "hatOf")))
+                mark(hat, "hatOf", Characters.id(p).toString());
+            else if (hat.isEmpty())
+                for (var i : near(p, ItemEntity.class, 16))
+                    if (read(i.getItem(), "hatOf").equals(Characters.id(p).toString()) && p.hasLineOfSight(i))
+                        push(i, p.position().subtract(i.position()).normalize());
+        }
+    }
+}

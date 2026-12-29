@@ -162,8 +162,11 @@ public final class LockPicking {
             stop(p);
             return Optional.empty();
         }
-        Feel feel = a.session.lift(pin, p.getRandom()::nextDouble);
+        boolean lucky=com.cybersicilian.exile_core.skills.FeatLuck.third(p,"pick");
+        Feel feel = a.session.lift(lucky?a.session.binding():pin, lucky?()->1:p.getRandom()::nextDouble);
+        com.cybersicilian.exile_core.skills.FeatLuck.tried(p,"pick",feel!=Feel.SLIP && feel!=Feel.STIFF);
         int wear = LockRules.wear(a.lock.tier(), feel, level(p) >= CAREFUL_HANDS, p.getRandom().nextDouble());
+        if (com.cybersicilian.exile_core.skills.FieldMarks.markedAt(a.level,a.pos,"thawed")) wear = 0;
         if (feel.dropped() && a.session.drops() == 1 && ExileSkills.has(p, "lockpicking.second_wind")) wear = 0;
         if (wear > 0) {
             pick.hurtAndBreak(wear, p, a.hand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);

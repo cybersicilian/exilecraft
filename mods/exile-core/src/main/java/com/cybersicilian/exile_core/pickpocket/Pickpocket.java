@@ -145,6 +145,7 @@ public final class Pickpocket {
         if (!(target instanceof LivingEntity v) || !v.isAlive()) return false;
         if (PickpocketRules.refusal(mark, level(p), ExileSkills.has(p, POCKET_A_MOB)).isPresent()) return false;
         if (!inReach(p, v, mark)) return false;
+        if(v instanceof ServerPlayer owner)com.cybersicilian.exile_core.skills.FeatTools.awaken(owner);
         SESSIONS.put(p.getUUID(), new Session(v, mark, -1, -1, -1));
         show(p, v, mark);
         return true;
@@ -218,6 +219,7 @@ public final class Pickpocket {
      * view.
      */
     static boolean inReach(ServerPlayer p, LivingEntity v, Mark mark, boolean staying) {
+        if(v instanceof ServerPlayer owner && com.cybersicilian.exile_core.character.Characters.has(owner,"deep_pockets"))return false;
         if (!p.isShiftKeyDown() || p.isSpectator() || p.distanceToSqr(v) > REACH * REACH) return false;
         if (!needsBehind(mark, ExileSkills.has(p, BUMP))) return true;
         double dx = p.getX() - v.getX(), dz = p.getZ() - v.getZ();

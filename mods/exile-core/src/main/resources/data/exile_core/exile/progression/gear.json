@@ -5162,6 +5162,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:rope_hinge",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:rot",
       "act": 0,
       "change": "keep"
@@ -5424,6 +5429,16 @@
     },
     {
       "id": "exile_core:storage_jar",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:straw_mattress",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:straw_stuffing",
       "act": 0,
       "change": "keep"
     },
@@ -5754,6 +5769,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:wattle_door",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:well",
       "act": 0,
       "change": "keep"
@@ -5863,7 +5883,22 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:wooden_frame",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:wooden_peg",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:workbench",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:woven_panel",
       "act": 0,
       "change": "keep"
     },

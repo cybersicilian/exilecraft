@@ -5,7 +5,7 @@ import com.cybersicilian.exile_core.crafting.RackPayloads;
 import com.cybersicilian.exile_core.ui.board.BoardSide;
 import com.cybersicilian.exile_core.ui.client.board.WorldBoard;
 import java.util.List;
-import net.minecraft.core.BlockPos;
+import net.minecraft.client.Minecraft;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.network.PacketDistributor;
@@ -18,10 +18,14 @@ import net.neoforged.neoforge.network.PacketDistributor;
  */
 final class CardRack extends WorldBoard {
     private final List<RackPayloads.Card> cards;
+    private final long openingCells;
 
     CardRack(RackPayloads.Cards msg) {
         super(msg.pos(), Look.RACK);
         this.cards = msg.cards();
+        Level level = Minecraft.getInstance().level;
+        openingCells = level != null && level.getBlockEntity(pos()) instanceof CraftingStumpBlockEntity stump
+                ? stump.usableCells() : 0;
     }
 
     @Override
@@ -54,8 +58,9 @@ final class CardRack extends WorldBoard {
 
     @Override
     protected boolean done(Level level) {
-        BlockPos at = pos();
-        return level.getBlockEntity(at) instanceof CraftingStumpBlockEntity stump && !stump.result().isEmpty();
+        // The server sent a snapshot. Retire it if another player changes the available cells.
+        return level.getBlockEntity(pos()) instanceof CraftingStumpBlockEntity stump
+                && (!stump.result().isEmpty() || openingCells != stump.usableCells());
     }
 
     @Override

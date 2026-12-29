@@ -12,6 +12,11 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.level.levelgen.feature.HugeFungusConfiguration;
+import net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration;
+import net.neoforged.fml.ModList;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.state.BlockState;
@@ -40,7 +45,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  * each other, where the static tree feature it replaces refused a crowded spot.
  * The tree roots in the block at the origin when the species accepts it as soil, else in the block below (a structure
  * marks the air above the ground). {@code fallback}, a configured feature, is placed instead only when Dynamic Trees is
- * absent or the species unknown, so Core still runs without it. Dynamic Trees is reached by name, like the rest of
+ * absent, so Core still runs without it. Dynamic Trees is reached by name, like the rest of
  * Core's Dynamic Trees compat. The type is always registered, so data naming it loads with or without Dynamic Trees.
  */
 public final class SpeciesFeature extends Feature<SpeciesFeature.Config> {
@@ -68,15 +73,31 @@ public final class SpeciesFeature extends Feature<SpeciesFeature.Config> {
     @Override
     public boolean place(FeaturePlaceContext<Config> context) {
         Config c = context.config();
-        if (crowded(context.level(), context.origin(), c.spacing())) return false;
-        // Dynamic Trees grows a tree as world generation, setting its leaves without telling clients (flag 16). In a
-        // live level (a /place feature, a function) clients would see bare branches until the chunk is resent (#3443).
-        Resend resend = context.level() instanceof ServerLevel live ? Resend.around(live, context.origin(), c.radius()) : null;
-        Optional<Boolean> grown = Dt.generate(context.level(), c.species(), context.origin(), c.radius());
-        if (resend != null) resend.send();
-        if (grown.isPresent()) return grown.get();
+        if (ModList.get().isLoaded(ExileCompat.DYNAMIC_TREES))
+            return Dt.generate(context.level(), c.species(), context.origin(), c.radius(), c.spacing());
         return c.fallback().map(f -> f.value().place(context.level(), context.chunkGenerator(), context.random(),
                 context.origin())).orElse(false);
+    }
+
+    /**
+     * Direct callers (including sapling growers and nested features) can bypass biome cancellers.
+     * Only intercept a wood-producing tree. Basalt spires and other non-wood shapes keep their generator.
+     */
+    public static Optional<Boolean> replaceTree(FeaturePlaceContext<?> context) {
+        if (!ModList.get().isLoaded(ExileCompat.DYNAMIC_TREES)) return Optional.empty();
+        BlockState wood;
+        if (context.config() instanceof TreeConfiguration tree) {
+            wood = tree.trunkProvider.getState(net.minecraft.util.RandomSource.create(context.origin().asLong()), context.origin());
+        } else if (context.config() instanceof HugeFungusConfiguration fungus) {
+            wood = fungus.stemState;
+        } else return Optional.empty();
+        if (!wood.is(BlockTags.LOGS) || wood.is(DynamicTreesCompat.BRANCHES)) return Optional.empty();
+        BlockState sapling = StructureTrees.sapling(wood.getBlock());
+        // Species such as redwood use their own planting block and have no DT sapling.
+        var id = sapling == null
+                ? ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, StructureTrees.woodName(wood.getBlock()))
+                : BuiltInRegistries.BLOCK.getKey(sapling.getBlock()).withPath(path -> path.substring(0, path.length() - "_sapling".length()));
+        return Optional.of(Dt.generate(context.level(), id, context.origin(), 4, 0));
     }
 
     /**
@@ -127,7 +148,7 @@ public final class SpeciesFeature extends Feature<SpeciesFeature.Config> {
         return false;
     }
 
-    /** Dynamic Trees 1.7.2 by name: empty when it is absent, or the species is not one of its registered species. */
+    /** Dynamic Trees 1.7.2 by name. A missing species must not silently grow a static tree. */
     private static final class Dt {
         private static final String SPECIES = "com.dtteam.dynamictrees.tree.species.Species";
         private static final String CONTEXT = "com.dtteam.dynamictrees.worldgen.DynamicTreeGenerationContext";
@@ -142,31 +163,38 @@ public final class SpeciesFeature extends Feature<SpeciesFeature.Config> {
                 BlockPos.MutableBlockPos.class, Holder.class, Direction.class, int.class, boolean.class);
         private static boolean warned;
 
-        static Optional<Boolean> generate(WorldGenLevel level, ResourceLocation id, BlockPos origin, int radius) {
+        static boolean generate(WorldGenLevel level, ResourceLocation id, BlockPos origin, int radius, int spacing) {
             if (FIND == null || VALID == null || SOIL == null || GENERATE == null || LEVEL_CONTEXT == null || NEW_CONTEXT == null) {
-                return Optional.empty();
+                return false;
             }
             try {
                 Object species = FIND.invoke(id);
                 if (species == null || !(boolean) VALID.invoke(species)) {
                     if (!warned) ExileCore.LOGGER.warn("exile_core:species names {}, which Dynamic Trees has no species for", id);
                     warned = true;
-                    return Optional.empty();
+                    return false;
                 }
                 BlockPos soil = origin;
                 if (!(boolean) SOIL.invoke(species, (LevelAccessor) level, soil, level.getBlockState(soil))) {
                     soil = origin.below();
-                    if (!(boolean) SOIL.invoke(species, (LevelAccessor) level, soil, level.getBlockState(soil))) return Optional.of(false);
+                    if (!(boolean) SOIL.invoke(species, (LevelAccessor) level, soil, level.getBlockState(soil))) return false;
                 }
+                if (crowded(level, origin, spacing)) return false;
                 Holder<Biome> biome = level.getBiome(soil);
                 Direction facing = Direction.Plane.HORIZONTAL.getRandomDirection(level.getRandom());
                 Object context = NEW_CONTEXT.invoke(LEVEL_CONTEXT.invoke((LevelAccessor) level), species, soil, soil.mutable(),
                         biome, facing, radius, true);
-                return Optional.of((boolean) GENERATE.invoke(species, context));
+                // Snapshot only a resolved species on suitable soil. Worldgen never needs a resend.
+                Resend resend = level instanceof ServerLevel live ? Resend.around(live, origin, radius) : null;
+                try {
+                    return (boolean) GENERATE.invoke(species, context);
+                } finally {
+                    if (resend != null) resend.send();
+                }
             } catch (Throwable e) {
                 if (!warned) ExileCore.LOGGER.error("Dynamic Trees refused to grow {} at {}", id, origin, e);
                 warned = true;
-                return Optional.of(false);
+                return false;
             }
         }
     }

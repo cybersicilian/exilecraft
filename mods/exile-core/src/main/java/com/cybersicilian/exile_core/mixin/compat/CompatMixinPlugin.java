@@ -65,6 +65,7 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
     private static final String BLOCK_SUPPLIERS = "com.cybersicilian.exile_core.mixin.compat.registry.BlockSuppliersMixin";
     private static final String ENTITY_SUPPLIERS = "com.cybersicilian.exile_core.mixin.compat.registry.EntitySuppliersMixin";
     private static final String PIECE_SUPPLIERS = "com.cybersicilian.exile_core.mixin.compat.registry.PieceSuppliersMixin";
+    private static final String SCENE_SUPPLIERS = "com.cybersicilian.exile_core.mixin.compat.registry.SceneSuppliersMixin";
     private static final String ORITECH = "com.cybersicilian.exile_core.mixin.compat.oritech.";
     private static final String SODIUM = "com.cybersicilian.exile_core.mixin.compat.sodium.";
     private static final String FLYWHEEL = "com.cybersicilian.exile_core.mixin.compat.flywheel.";
@@ -204,6 +205,9 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         if (PIECE_SUPPLIERS.equals(mixinClassName))
             return sharedTrial("pieceSuppliers") && loaded("neoforge", "21.1.267")
                     && com.cybersicilian.exile_core.compat.RegistrySuppliers.Pieces.supported(targetClassName, CompatMixinPlugin::loaded);
+        if (SCENE_SUPPLIERS.equals(mixinClassName))
+            return sharedTrial("sceneSuppliers") && loaded("neoforge", "21.1.267")
+                    && com.cybersicilian.exile_core.compat.RegistrySuppliers.Scenes.supported(targetClassName, CompatMixinPlugin::loaded);
         if (mixinClassName.equals(ORITECH + "DeferredScreensMixin"))
             return sharedTrial("deferredScreens")
                     && loaded("oritech", "1.2.14");
@@ -661,6 +665,8 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
             com.cybersicilian.exile_core.compat.RegistrySuppliers.Entities.apply(targetClass);
         if (PIECE_SUPPLIERS.equals(mixinClassName))
             com.cybersicilian.exile_core.compat.RegistrySuppliers.Pieces.apply(targetClass);
+        if (SCENE_SUPPLIERS.equals(mixinClassName))
+            com.cybersicilian.exile_core.compat.RegistrySuppliers.Scenes.apply(targetClass);
         if (mixinClassName.equals(ORITECH + "DeferredScreensMixin")
                 && targetClassName.equals("rearth.oritech.client.init.ModScreens"))
             com.cybersicilian.exile_core.compat.DeferredScreens.apply(targetClass);

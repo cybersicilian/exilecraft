@@ -111,6 +111,7 @@ public final class Contraband {
      * trains Smuggling.
      */
     public static Result search(ServerPlayer p, SettlementData.Town town, BlockPos at, @Nullable Entity searcher) {
+        if(searcher!=null && com.cybersicilian.exile_core.skills.FeatTown.admitted(p,searcher))return new Result(List.of(),0);
         ServerLevel level = p.serverLevel();
         Charter charter = Law.charter(level, town.settlement.id);
         if (!charter.counts(CrimeKind.SMUGGLING) || Smuggling.roadOwned(p, town.settlement.id)) return new Result(List.of(), 0);   // Smuggler's Road (#2720)

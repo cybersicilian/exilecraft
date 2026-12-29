@@ -2094,7 +2094,7 @@ meadow,meadow:stove_tiles,Tiled Stove,block,1,"Act 1 carpentry bench, Constructi
 meadow,meadow:stove_tiles_bench,Tiled Stove Bench,block,1,"Act 1 carpentry bench, Construction 5",exile:carpentry_bench,construction,5,keep,none,,
 meadow,meadow:stove_tiles_lid,Tiled Stove Smoker,block,1,"Act 1 carpentry bench, Construction 5",exile:carpentry_bench,construction,5,keep,none,,
 meadow,meadow:stove_tiles_wood,Tiled Stove Fireplace,block,1,"Act 1 carpentry bench, Construction 5",exile:carpentry_bench,construction,5,keep,none,,
-meadow,meadow:straw_bed,Straw Bed,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
+meadow,meadow:straw_bed,Straw Bed,block,0,Straw mattress and cordage over two wooden frames on the stump,,,,keep,datapack,,#3790 first shelter
 meadow,meadow:stripped_pine_log,Stripped Pine Log,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 meadow,meadow:stripped_pine_wood,Stripped Pine Wood,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 meadow,meadow:tall_eriophorum,Tall Eriophorum,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,

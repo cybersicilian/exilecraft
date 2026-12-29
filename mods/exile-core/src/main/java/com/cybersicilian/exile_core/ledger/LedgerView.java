@@ -25,6 +25,7 @@ import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.crafting.RecipeSkills;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.data.PlayerData;
+import com.cybersicilian.exile_core.food.FoodEvents;
 import com.cybersicilian.exile_core.house.HouseData;
 import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile_core.skills.SkillDraft;
@@ -114,11 +115,14 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
     /** A good table's effect still on the player, and the minutes it has left. */
     public record TableLine(String effect, int minutes) {}
 
-    public record MealLine(String food, double calories, String tier) {}
+    public record MealLine(String food, double calories, String tier, Nutrients nutrients) {}
 
     public record Meals(double calories, int max, double[] nutrients, double density, double balance, double variety,
                         double meals, double home, double homeScore, double total, List<MealLine> recent,
-                        boolean needsOff) {}
+                        boolean needsOff, double rest, double exertion, double remembered, int mealCount) {
+        public boolean starving() { return !needsOff && calories <= 0; }
+        public double effectiveXp() { return starving() ? 0 : total; }
+    }
 
     /**
      * One room of the home, as the Home page draws it, and how much of its score the house counts
@@ -324,6 +328,11 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
         Stomach stomach = data.stomach();
         m.putDouble("cal", data.calories().calories());
         m.putInt("max", data.calories().max());
+        if (!data.needsOff()) {
+            m.putDouble("rest", data.calories().scaledCost(FoodEvents.burnPerSecond(player, false)));
+            m.putDouble("exertion", data.calories().scaledCost(FoodEvents.burnPerSecond(player, true)));
+        }
+        m.putDouble("remembered", stomach.totalCalories());
         Nutrients avg = stomach.average();
         m.putDouble("c", avg.carbs());
         m.putDouble("p", avg.protein());
@@ -339,6 +348,7 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
         m.putDouble("total", data.multiplier());
         List<Stomach.Entry> entries = new ArrayList<>();
         stomach.entries().forEach(entries::add);
+        m.putInt("meal_count", entries.size());
         ListTag recent = new ListTag();
         for (int i = entries.size() - 1; i >= 0 && recent.size() < RECENT_MEALS; i--) {
             Stomach.Entry e = entries.get(i);
@@ -346,6 +356,10 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
             et.putString("food", e.foodId());
             et.putDouble("cal", e.calories());
             et.putString("tier", e.tier().id());
+            et.putDouble("c", e.nutrients().carbs());
+            et.putDouble("p", e.nutrients().protein());
+            et.putDouble("f", e.nutrients().fat());
+            et.putDouble("v", e.nutrients().vitamins());
             recent.add(et);
         }
         m.put("recent", recent);
@@ -549,12 +563,14 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
         ListTag rl = m.getList("recent", Tag.TAG_COMPOUND);
         for (int i = 0; i < rl.size(); i++) {
             CompoundTag e = rl.getCompound(i);
-            recent.add(new MealLine(e.getString("food"), e.getDouble("cal"), e.getString("tier")));
+            recent.add(new MealLine(e.getString("food"), e.getDouble("cal"), e.getString("tier"),
+                    new Nutrients(e.getDouble("c"), e.getDouble("p"), e.getDouble("f"), e.getDouble("v"))));
         }
         Meals meals = new Meals(m.getDouble("cal"), m.getInt("max"),
                 new double[] {m.getDouble("c"), m.getDouble("p"), m.getDouble("f"), m.getDouble("v")},
                 m.getDouble("density"), m.getDouble("balance"), m.getDouble("variety"), m.getDouble("meals"),
-                m.getDouble("home"), m.getDouble("home_score"), m.getDouble("total"), recent, m.getBoolean("needs_off"));
+                m.getDouble("home"), m.getDouble("home_score"), m.getDouble("total"), recent, m.getBoolean("needs_off"),
+                m.getDouble("rest"), m.getDouble("exertion"), m.getDouble("remembered"), m.getInt("meal_count"));
         List<LedgerNotes.Note> notes = new ArrayList<>();
         ListTag nl = t.getList("notes", Tag.TAG_COMPOUND);
         for (int i = 0; i < nl.size(); i++) notes.add(LedgerNotes.Note.load(nl.getCompound(i)));

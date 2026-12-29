@@ -15,7 +15,6 @@ import com.cybersicilian.exile_core.recipes.page.Plate;
 import com.cybersicilian.exile_core.recipes.page.WorldPage;
 import com.cybersicilian.exile_tinkers.ExileTinkers;
 import com.cybersicilian.exile_tinkers.act0.Act0;
-import com.cybersicilian.exile_tinkers.act0.TinkersParts;
 import com.cybersicilian.exile_tinkers.act0.knapping.KnapTable;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -56,7 +55,7 @@ public final class KnappingPages {
                 String material = stock.getKey();
                 for (KnapTable.Pattern p : KnapTable.patterns()) {
                     if (!p.accepts(material, stone.medium())) continue;
-                    ItemStack head = TinkersParts.part(p.result(), material);
+                    ItemStack head = p.make(material);
                     if (head.isEmpty()) continue;
                     registry.page(new Knap(stone, p, stock.getValue(), Things.of(head), stone.fromItem() ? material : ""));
                 }

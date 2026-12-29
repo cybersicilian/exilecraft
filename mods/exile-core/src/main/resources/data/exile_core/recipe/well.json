@@ -2,15 +2,21 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "BBB",
-    "B B",
-    "BCB"
+    "FCF",
+    "BAB",
+    "BBB"
   ],
   "key": {
+    "F": {
+      "item": "exile_core:wooden_frame"
+    },
+    "C": {
+      "tag": "exile_core:cordage"
+    },
     "B": {
       "item": "minecraft:stone_bricks"
     },
-    "C": {
+    "A": {
       "item": "minecraft:bucket"
     }
   },

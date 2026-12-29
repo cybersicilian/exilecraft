@@ -2,7 +2,6 @@ package com.cybersicilian.exile_core.shop.client;
 
 import com.cybersicilian.exile_core.shop.CounterTrade;
 import com.cybersicilian.exile_core.shop.ShopCounter;
-import com.cybersicilian.exile_core.ui.client.IconLine;
 import com.mojang.datafixers.util.Either;
 import java.util.ArrayList;
 import java.util.List;
@@ -98,9 +97,13 @@ final class CounterView {
     /** The header row at (x, y): label and credit on the left, the two buttons on the right. */
     void drawHeader(GuiGraphics g, Font font, int x, int y, int w, int mouseX, int mouseY) {
         Component name = Component.translatable("exile_core.shop.counter");
-        g.drawString(font, name, x, y + 2, ShopDraw.TEXT, false);
         long credit = credit();
-        if (credit > 0) IconLine.draw(g, font, ShopDraw.coins(credit, 4), x + font.width(name) + 5, y + 2);
+        if (credit > 0) {
+            int room = giveX(x, w) - x - 2;
+            ShopDraw.pieces(g, font, ShopDraw.coins(credit), x + room / 2, y + 2, room);
+        } else {
+            g.drawString(font, name, x, y + 2, ShopDraw.TEXT, false);
+        }
         boolean live = !empty();
         Button over = buttonAt(mouseX, mouseY, x, y, w);
         button(g, font, Component.translatable("exile_core.shop.give"), giveX(x, w), y, GIVE_W, live && credit > 0, over == Button.GIVE);

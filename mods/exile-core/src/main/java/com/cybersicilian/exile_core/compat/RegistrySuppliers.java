@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.compat;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Map;
+import java.util.Set;
 import org.objectweb.asm.Handle;
 import org.objectweb.asm.Label;
 import org.objectweb.asm.Type;
@@ -464,9 +465,85 @@ public final class RegistrySuppliers {
         }
     }
 
-    /** Only zero-capture constructor references with two exact reference parameters qualify. */
+    /** Ponder stores these callbacks until it compiles a guide. Keep direct static calls
+     * in the original registering class so opening one guide links only its scene code. */
+    public static final class Scenes {
+        private Scenes() {}
+        private static final String API = "net/createmod/ponder/api/";
+        private static final String REGISTER = "(L" + API + "registration/PonderSceneRegistrationHelper;)V";
+        private static final PairFactories PLAN = new PairFactories("exile$sceneFactory$", "program",
+                null, "L" + API + "scene/PonderStoryBoard;", API + "scene/SceneBuilder", API + "scene/SceneBuildingUtil");
+        // Retain one original reference per slow class, including the first shared dependencies.
+        private static final Set<String> EAGER = Set.of(
+                "com/github/ysbbbbbb/kaleidoscopecookery/compat/ponder/scenes/MillstoneScenes",
+                "com/github/ysbbbbbb/kaleidoscopecookery/compat/ponder/scenes/RecipeItemScenes",
+                "com/pedrorok/hypertube/ponder/scenes/SplitterScenes",
+                "com/railwayteam/railways/ponder/scenes/ConductorScenes",
+                "com/railwayteam/railways/ponder/scenes/TrainScenes",
+                "com/simibubi/create/infrastructure/ponder/scenes/DeployerScenes",
+                "com/simibubi/create/infrastructure/ponder/scenes/KineticsScenes",
+                "com/simibubi/create/infrastructure/ponder/scenes/ProcessingScenes",
+                "petrolpark/mc/library/compat/create/shared/content/kinetics/horseMill/ponder/HorseMillScenes",
+                "petrolpark/mc/library/compat/create/shared/content/processing/blender/BlenderScenes",
+                "petrolpark/mc/petrolsparts/content/kinetics/PetrolsPartsKineticsScenes",
+                "rbasamoyai/createbigcannons/ponder/CannonCraftingScenes"
+        );
+        private static final Map<String, Pin> PINS = Map.ofEntries(
+                Map.entry("plus/dragons/createdragonsplus/client/ponder/CDPPonderScenes",
+                        new Pin("create_dragons_plus", "1.11.9", 6, "register", REGISTER, null)),
+                Map.entry("dev/ithundxr/createnumismatics/registry/NumismaticsPonderScenes",
+                        new Pin("numismatics", "1.1.0+neoforge-mc1.21.1", 11, "register", REGISTER, null)),
+                Map.entry("com/simibubi/create/infrastructure/ponder/AllCreatePonderScenes",
+                        new Pin("create", "6.0.10", 179, "register", REGISTER, null)),
+                Map.entry("plus/dragons/createenchantmentindustry/client/ponder/CEIPonderScenes",
+                        new Pin("create_enchantment_industry", "2.4.2", 17, "register", REGISTER, null)),
+                Map.entry("plus/dragons/createenchantmentindustry/integration/apothic_enchanting/client/ponder/CEIAPonderScenes",
+                        new Pin("create_enchantment_industry", "2.4.2", 5, "register", REGISTER, null)),
+                Map.entry("plus/dragons/createintegratedfarming/client/ponder/CIFPonderScenes",
+                        new Pin("create_integrated_farming", "1.4.4", 8, "register", REGISTER, null)),
+                Map.entry("de/nightstudio/light_bulb_addon_create_crafts_and__addions/client/ponder/ModPonderPlugin",
+                        new Pin("light_bulb_addon_create_crafts_and__addions", "1.21.1_1.0.10", 10, "registerScenes", REGISTER, null)),
+                Map.entry("com/pedrorok/hypertube/ponder/HypertubesPonderScenes",
+                        new Pin("create_hypertube", "0.6.1", 5, "register", REGISTER, null)),
+                Map.entry("de/theidler/create_mobile_packages/index/ponder/CMPPonderScenes",
+                        new Pin("create_mobile_packages", "0.7.8", 6, "register", REGISTER, null)),
+                Map.entry("com/tiestoettoet/create_train_parts/infrastructure/ponder/AllCreateTrainPartsPonderScenes",
+                        new Pin("create_train_parts", "0.6.1", 11, "register", REGISTER, null)),
+                Map.entry("com/mrh0/createaddition/index/CAPonders",
+                        new Pin("createaddition", "1.7.2", 17, "registerScenes", REGISTER, null)),
+                Map.entry("rbasamoyai/createbigcannons/ponder/CBCPonderScenes",
+                        new Pin("createbigcannons", "5.11.7", 37, "register", REGISTER, null)),
+                Map.entry("com/jesz/createdieselgenerators/ponder/CDGPonderPlugin",
+                        new Pin("createdieselgenerators", "1.21.1-1.3.16", 10, "registerScenes", REGISTER, null)),
+                Map.entry("dev/propulsionteam/propulsionsimulated/ponder/DeltaPonderPlugin",
+                        new Pin("createpropulsion", "2.0", 22, "register", REGISTER, null)),
+                Map.entry("com/github/ysbbbbbb/kaleidoscopecookery/compat/ponder/init/KitchenBlockPonderScreen",
+                        new Pin("kaleidoscope_cookery", "1.7.0-neoforge+mc1.21.1", 8, "register", REGISTER, null)),
+                Map.entry("petrolpark/mc/library/compat/create/core/client/ponder/PetrolparkCreatePonderScenes",
+                        new Pin("petrolpark", "1.5.14", 14, "register", REGISTER, null)),
+                Map.entry("petrolpark/mc/petrolsparts/core/ponder/PetrolsPartsPonderPlugin",
+                        new Pin("petrolsparts", "1.3.8", 22, "registerScenes", REGISTER, null)),
+                Map.entry("com/railwayteam/railways/ponder/CRPonderIndex",
+                        new Pin("railways", "0.2.1+neoforge-mc1.21.1", 7, "register", REGISTER, null))
+        );
+
+        public static boolean supported(String name, java.util.function.BiPredicate<String, String> installed) {
+            var pin = PINS.get(name.replace('.', '/'));
+            return pin != null && installed.test("ponder", "1.0.87+mc1.21.1") && installed.test(pin.mod, pin.version);
+        }
+
+        public static boolean apply(ClassNode node) {
+            return PLAN.apply(node, PINS.get(node.name), EAGER);
+        }
+    }
+
+    /** Two exact reference arguments. A null base denotes a static void callback. */
     private record PairFactories(String prefix, String method, String base, String factory, String first, String second) {
         boolean apply(ClassNode node, Pin pin) {
+            return apply(node, pin, Set.of());
+        }
+
+        boolean apply(ClassNode node, Pin pin, Set<String> preload) {
             if (pin == null || (node.access & ACC_INTERFACE) != 0) return false;
             MethodNode init = null;
             for (var m : node.methods) {
@@ -475,11 +552,20 @@ public final class RegistrySuppliers {
             }
             if (init == null) return false;
             var args = "(L" + first + ";L" + second + ";)";
-            var signature = args + "L" + base + ";";
+            var signature = args + (base == null ? "V" : "L" + base + ";");
             var sites = new ArrayList<InvokeDynamicInsnNode>();
             for (var op : init.instructions) {
-                if (!(op instanceof InvokeDynamicInsnNode s) || !s.desc.equals("()" + factory)
-                        || s.bsmArgs.length != 3 || !(s.bsmArgs[1] instanceof Handle ctor)
+                if (!(op instanceof InvokeDynamicInsnNode s) || !s.desc.equals("()" + factory)) continue;
+                if (base == null) {
+                    if (!s.name.equals(method) || !META.equals(s.bsm) || s.bsmArgs.length != 3
+                            || !Type.getMethodType(signature).equals(s.bsmArgs[0]) || !s.bsmArgs[0].equals(s.bsmArgs[2])
+                            || !(s.bsmArgs[1] instanceof Handle h) || h.getTag() != H_INVOKESTATIC
+                            || h.isInterface() || h.getOwner().equals(node.name) || !signature.equals(h.getDesc()))
+                        return false;
+                    sites.add(s);
+                    continue;
+                }
+                if (s.bsmArgs.length != 3 || !(s.bsmArgs[1] instanceof Handle ctor)
                         || ctor.getTag() != H_NEWINVOKESPECIAL) continue;
                 if (!s.name.equals(method) || !META.equals(s.bsm) || !Type.getMethodType(signature).equals(s.bsmArgs[0])
                         || ctor.isInterface() || !ctor.getName().equals("<init>") || !ctor.getDesc().equals(args + "V"))
@@ -489,6 +575,14 @@ public final class RegistrySuppliers {
                         || Type.getMethodType(args + "L" + ctor.getOwner() + ";").equals(s.bsmArgs[2])) sites.add(s);
             }
             if (sites.size() != pin.count) return false;
+            if (!preload.isEmpty()) {
+                var linked = new HashSet<String>();
+                sites.removeIf(site -> {
+                    String owner = ((Handle) site.bsmArgs[1]).getOwner();
+                    return preload.contains(owner) && linked.add(owner);
+                });
+                if (sites.isEmpty()) return false;
+            }
             // Preserve the original eager lambda for expensive first links and their shared dependencies.
             if (pin.eager != null) {
                 sites.removeIf(site -> ((Handle) site.bsmArgs[1]).getOwner().equals(pin.eager));
@@ -543,16 +637,23 @@ public final class RegistrySuppliers {
             create.visitTableSwitchInsn(0, labels.length - 1, bad, labels);
             for (int i = 0; i < labels.length; i++) {
                 var site = sites.get(i);
-                var ctor = (Handle) site.bsmArgs[1];
+                var target = (Handle) site.bsmArgs[1];
                 jump(create, labels[i]);
-                create.visitTypeInsn(NEW, ctor.getOwner());
-                create.visitInsn(DUP);
+                if (base != null) {
+                    create.visitTypeInsn(NEW, target.getOwner());
+                    create.visitInsn(DUP);
+                }
                 create.visitVarInsn(ALOAD, 1);
                 create.visitVarInsn(ALOAD, 2);
-                create.visitMethodInsn(INVOKESPECIAL, ctor.getOwner(), "<init>", ctor.getDesc(), false);
-                // The verifier can check the erased return without resolving every concrete class.
-                create.visitTypeInsn(CHECKCAST, base);
-                create.visitInsn(ARETURN);
+                if (base == null) {
+                    create.visitMethodInsn(INVOKESTATIC, target.getOwner(), target.getName(), target.getDesc(), false);
+                    create.visitInsn(RETURN);
+                } else {
+                    create.visitMethodInsn(INVOKESPECIAL, target.getOwner(), "<init>", target.getDesc(), false);
+                    // Check the erased return without resolving every concrete class.
+                    create.visitTypeInsn(CHECKCAST, base);
+                    create.visitInsn(ARETURN);
+                }
                 init.instructions.insertBefore(site, new IntInsnNode(SIPUSH, i));
                 init.instructions.set(site, new MethodInsnNode(INVOKESTATIC, node.name, select.name, select.desc, false));
             }

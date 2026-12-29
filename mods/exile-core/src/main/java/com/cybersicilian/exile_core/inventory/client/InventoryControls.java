@@ -55,6 +55,8 @@ public final class InventoryControls {
     private static final Component CRAFTING = Component.translatable("container.crafting");
     private static final Component REQUIRES = Component.translatable("exile_core.inventory.grid_requires");
     private static final Component JOINERY = Component.translatable("exile_core.inventory.grid_perk");
+    private static final Component CONSTRUCTION = Component.translatable("exile_core.skill.construction");
+    private static final Component JOINERY_LEVEL = Component.translatable("exile_core.banner.level", 5);
     private static final int[] LOCK = {28, 34, 34, 127, 127, 119, 119, 127, 127};
     private static final int GRID_HEIGHT = HandGrid.SIZE * InventoryLayout.SLOT;
     private static final int HINT_WIDTH = InventoryLayout.RESULT_X - InventoryLayout.CRAFT_X;
@@ -69,10 +71,14 @@ public final class InventoryControls {
         g.fill(x, y, x + HINT_WIDTH, y + GRID_HEIGHT, panel);
         g.fill(left + result.x - 1, top + result.y - 1, left + result.x + 17, top + result.y + 17, panel);
         DuskArt.box(g, x, y, HINT_WIDTH, GRID_HEIGHT, DuskArt.opaque(Dusk.SLOT_EDGE));
-        DuskArt.bitmap(g, cx - 3, y + 5, LOCK, 7, LOCK.length, DuskArt.opaque(Dusk.GILT));
-        g.drawCenteredString(font, CRAFTING, cx, y + 17, Dusk.TEXT);
-        g.drawCenteredString(font, REQUIRES, cx, y + 30, Dusk.TEXT);
-        g.drawCenteredString(font, JOINERY, cx, y + 41, Dusk.GILT_HI);
+        // Keep the skill and level on separate lines at native size in the four-slot width.
+        int titleX = cx + 5;
+        DuskArt.bitmap(g, titleX - font.width(CRAFTING) / 2 - 10, y + 3, LOCK, 7, LOCK.length, DuskArt.opaque(Dusk.GILT));
+        g.drawCenteredString(font, CRAFTING, titleX, y + 4, Dusk.TEXT);
+        g.drawCenteredString(font, REQUIRES, cx, y + 14, Dusk.TEXT);
+        g.drawCenteredString(font, JOINERY, cx, y + 23, Dusk.GILT_HI);
+        g.drawCenteredString(font, CONSTRUCTION, cx, y + 34, Dusk.TEXT);
+        g.drawCenteredString(font, JOINERY_LEVEL, cx, y + 43, Dusk.GILT_HI);
     }
 
     /** Menu-local coordinates. The whole notice explains the perk, including the space between the old slots. */
@@ -80,7 +86,13 @@ public final class InventoryControls {
         if (host.handResult().isActive()) return false;
         Slot result = host.handResult();
         int right = result.x - 1, top = result.y - 1 - InventoryLayout.SLOT;
-        return x >= right - HINT_WIDTH && x < right && y >= top && y < top + GRID_HEIGHT;
+        return lockedHit(x, y, right, top);
+    }
+
+    static boolean lockedHit(int x, int y, int right, int top) {
+        int slot = InventoryLayout.SLOT;
+        return x >= right - HINT_WIDTH && x < right && y >= top && y < top + GRID_HEIGHT
+                || x >= right && x < right + slot && y >= top + slot && y < top + 2 * slot;
     }
 
     public static List<Component> gridHint() {

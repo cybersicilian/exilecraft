@@ -2,12 +2,15 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "SS",
-    "LL"
+    "PP",
+    "FL"
   ],
   "key": {
-    "S": {
-      "tag": "minecraft:wooden_slabs"
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "F": {
+      "item": "exile_core:wooden_frame"
     },
     "L": {
       "tag": "minecraft:logs"

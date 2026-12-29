@@ -1,0 +1,21 @@
+{
+  "_comment": "Replace the hanging trunk, cap and filler passes together. trees_step2 now grows living warped fungi on the floor.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "incendium"
+    }
+  ],
+  "type": "neoforge:remove_features",
+  "biomes": "incendium:inverted_forest",
+  "features": [
+    "incendium:inverted_forest/trees_extra",
+    "incendium:inverted_forest/trees_step2_big",
+    "incendium:inverted_forest/trees_step1",
+    "incendium:inverted_forest/trees_up_outer",
+    "incendium:inverted_forest/trees_up_inner"
+  ],
+  "steps": [
+    "raw_generation"
+  ]
+}

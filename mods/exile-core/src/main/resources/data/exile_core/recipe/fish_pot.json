@@ -1,27 +1,21 @@
 {
-  "_comment": "Set traps (families/fishing.md \u00a7 Traps): a wicker pot for still water. Five sticks and a lashing, so it never takes the rod holder's three.",
-  "type": "minecraft:crafting_shapeless",
+  "type": "minecraft:crafting_shaped",
   "category": "misc",
-  "ingredients": [
-    {
-      "item": "minecraft:stick"
-    },
-    {
-      "item": "minecraft:stick"
-    },
-    {
-      "item": "minecraft:stick"
-    },
-    {
-      "item": "minecraft:stick"
-    },
-    {
-      "item": "minecraft:stick"
-    },
-    {
-      "item": "minecraft:string"
-    }
+  "pattern": [
+    "FC",
+    "WW"
   ],
+  "key": {
+    "F": {
+      "item": "exile_core:wooden_frame"
+    },
+    "C": {
+      "tag": "exile_core:cordage"
+    },
+    "W": {
+      "item": "exile_core:woven_panel"
+    }
+  },
   "result": {
     "id": "exile_core:fish_pot",
     "count": 1

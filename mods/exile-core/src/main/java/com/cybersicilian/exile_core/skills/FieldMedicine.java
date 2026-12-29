@@ -117,6 +117,7 @@ public final class FieldMedicine {
         return false;
     }
     public static boolean holdSneeze(ServerPlayer p) {
+        if(FeatKit.feat(p,"pollen_proof"))return true;
         if(has(p,"allergies.hold_it_in") && p.isShiftKeyDown()) { state(p).putBoolean("sneeze",true); return true; }
         if(has(p,"allergies.bless_you")) for(Mob m:near(p,Mob.class,6)) if(town(m) && ready(m,"bless",1200)) {
             tell(p,m,"Bless you!"); give(p,named(Items.PAPER,"Handkerchief")); break;

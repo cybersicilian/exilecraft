@@ -17,8 +17,10 @@ abstract class InventoryLockMixin {
     private void exile$freeSlot(CallbackInfoReturnable<Integer> ci) {
         Inventory inv = exile$self();
         if (!InventoryLock.active(inv.player)) return;
+        int rows = 0;
         for (int i = 0; i < inv.items.size(); i++) {
-            if (inv.items.get(i).isEmpty() && !InventoryLock.isLocked(inv.player, i)) {
+            if (i == com.cybersicilian.exile.rules.Inventory.MAIN_START) rows = InventoryLock.rows(inv.player);
+            if (inv.items.get(i).isEmpty() && com.cybersicilian.exile.rules.Inventory.isOpen(i, rows)) {
                 ci.setReturnValue(i);
                 return;
             }
@@ -38,8 +40,10 @@ abstract class InventoryLockMixin {
             ci.setReturnValue(Inventory.SLOT_OFFHAND);
             return;
         }
+        int rows = 0;
         for (int i = 0; i < inv.items.size(); i++) {
-            if (!InventoryLock.isLocked(inv.player, i) && exile$fits(inv.items.get(i), stack)) {
+            if (i == com.cybersicilian.exile.rules.Inventory.MAIN_START) rows = InventoryLock.rows(inv.player);
+            if (com.cybersicilian.exile.rules.Inventory.isOpen(i, rows) && exile$fits(inv.items.get(i), stack)) {
                 ci.setReturnValue(i);
                 return;
             }

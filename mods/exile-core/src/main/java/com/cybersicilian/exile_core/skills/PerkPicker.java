@@ -14,7 +14,7 @@ final class PerkPicker extends Screen {
     private final List<String> rows;
     private int page;
     private PerkPicker(List<String> rows) {
-        super(Component.literal("Perks"));
+        super(Component.literal("Perks and feats"));
         this.rows=rows;
     }
     private static final java.util.Map<String,net.minecraft.core.BlockPos> pins=new java.util.LinkedHashMap<>();
@@ -23,6 +23,14 @@ final class PerkPicker extends Screen {
             if(e.getEntity() instanceof net.minecraft.world.entity.player.Player p
                     && FieldSignals.covered(p,p.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD),"hood"))
                 e.setCanRender(net.neoforged.neoforge.common.util.TriState.FALSE);
+        });
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ViewportEvent.RenderFog e)->{
+            if(e.getCamera().getEntity() instanceof net.minecraft.world.entity.player.Player p
+                    && com.cybersicilian.exile_core.character.Characters.has(p,"fog_walker")
+                    && e.getType()==net.minecraft.world.level.material.FogType.NONE) {
+                float radius=Minecraft.getInstance().options.getEffectiveRenderDistance()*16;
+                e.setNearPlaneDistance(radius*.9f); e.setFarPlaneDistance(radius); e.setCanceled(true);
+            }
         });
         com.cybersicilian.exile_core.map.MapLayers.register(new com.cybersicilian.exile_core.map.MapLayers.Layer() {
             public List<com.cybersicilian.exile_core.map.MapLayers.Mark> marks(com.cybersicilian.exile_core.map.MapLayers.View v) {
@@ -59,7 +67,7 @@ final class PerkPicker extends Screen {
     private static void view(net.neoforged.neoforge.client.event.ClientTickEvent.Post event) {
         var mc=Minecraft.getInstance();
         boolean show=mc.screen==null && mc.player!=null && hasAltDown() && mc.options.keyPickItem.isDown()
-                && (FightSync.clientHas("getting_ambushed.over_the_shoulder") || FightSync.clientHas("photography.self_portrait") && OddJobsWaveNinePerks.isCameraOrPhoto(mc.player.getMainHandItem()));
+                && (com.cybersicilian.exile_core.character.Characters.has(mc.player,"owl_neck") || FightSync.clientHas("getting_ambushed.over_the_shoulder") || FightSync.clientHas("photography.self_portrait") && OddJobsWaveNinePerks.isCameraOrPhoto(mc.player.getMainHandItem()));
         if(show==front) return;
         front=show;
         if(show) previous=mc.options.getCameraType();
@@ -116,22 +124,52 @@ final class PerkPicker extends Screen {
         if (mc.screen==null && mc.player!=null) mc.setScreen(new PerkPicker(rows));
     }
     @Override public boolean isPauseScreen() { return false; }
+    private record Icon(String sprite,int x,int y) {}
+    private final java.util.List<Icon> icons=new java.util.ArrayList<>();
+    private int pages;
+    private void turn(int step) {
+        page=Math.floorMod(page+step,pages);
+        rebuildWidgets();
+    }
+    @Override public boolean mouseScrolled(double x,double y,double horizontal,double vertical) {
+        if(pages<=1||vertical==0)return super.mouseScrolled(x,y,horizontal,vertical);
+        turn(vertical>0?-1:1);
+        return true;
+    }
+    @Override public void render(net.minecraft.client.gui.GuiGraphics g,int x,int y,float partial) {
+        super.render(g,x,y,partial);
+        for(var icon:icons)com.cybersicilian.exile_core.ledger.client.LedgerInk.perk(g,icon.sprite(),icon.x(),icon.y());
+    }
     @Override protected void init() {
-        int count=Math.max(1,(height-50)/22);
-        int pages=(rows.size()+count-1)/count;
+        icons.clear();
+        int count=Math.max(1,(height-46)/22);
+        pages=(rows.size()+count-1)/count;
         page=Math.min(page,pages-1);
-        int y=(height-Math.min(rows.size(),count)*22)/2;
-        for(int i=page*count;i<Math.min(rows.size(),(page+1)*count);i++,y+=22) {
-            String[] fields=rows.get(i).split("\\n",3);
-            String name=fields[0].substring(fields[0].indexOf('.')+1).replace('_',' ');
-            addRenderableWidget(Button.builder(Component.literal(Character.toUpperCase(name.charAt(0))+name.substring(1)),b->{
+        int first=page*count, last=Math.min(rows.size(),first+count);
+        int y=(height-(last-first)*22-(pages>1?22:0))/2;
+        int span=Math.min(width-34,218),left=(width-span+20)/2;
+        for(int i=first;i<last;i++,y+=22) {
+            String[] fields=rows.get(i).split("\n",3);
+            String id=fields[0];
+            String base=id.substring(id.indexOf('.')+1);
+            String name=base.replace("_s_","’s ").replace('_',' ');
+            name=Character.toUpperCase(name.charAt(0))+name.substring(1);
+            icons.add(new Icon(id.startsWith("feat.")?base:id,left-19,y+2));
+            String help=fields[1].isEmpty()?fields[2]:fields[1]+"\n"+fields[2];
+            addRenderableWidget(Button.builder(Component.literal(name),b->{
                 onClose();
-                PacketDistributor.sendToServer(new PerkAction.Request(fields[0]));
-            }).bounds(width/2-100,y,200,20).tooltip(Tooltip.create(Component.literal(
-                    fields[1].isEmpty()?fields[2]:fields[1]+"\n"+fields[2]))).build());
+                PacketDistributor.sendToServer(new PerkAction.Request(id));
+            }).bounds(left,y,span,20).tooltip(Tooltip.create(Component.literal(help))).build());
         }
-        if(pages>1) addRenderableWidget(Button.builder(Component.literal("›  "+(page+1)+" / "+pages),b->{
-            page=(page+1)%pages; rebuildWidgets();
-        }).bounds(width/2-40,y,80,20).build());
+        if(pages>1) {
+            addRenderableWidget(Button.builder(Component.literal("‹"),b->turn(-1))
+                .bounds(width/2-54,y,26,20).tooltip(Tooltip.create(Component.literal("Previous page"))).build());
+            var number=Button.builder(Component.literal((page+1)+" / "+pages),b->{})
+                .bounds(width/2-26,y,52,20).build();
+            number.active=false;
+            addRenderableWidget(number);
+            addRenderableWidget(Button.builder(Component.literal("›"),b->turn(1))
+                .bounds(width/2+28,y,26,20).tooltip(Tooltip.create(Component.literal("Next page"))).build());
+        }
     }
 }

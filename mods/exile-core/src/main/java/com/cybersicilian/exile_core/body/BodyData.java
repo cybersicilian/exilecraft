@@ -55,6 +55,7 @@ public final class BodyData implements INBTSerializable<CompoundTag> {
             CompoundTag t = new CompoundTag();
             t.putDouble("exposure", sicknesses.exposure(s));
             t.putDouble("remaining", sicknesses.remaining(s));
+            if (sicknesses.relieved(s)) t.putBoolean("relieved", true);
             sick.put(s.id(), t);
         }
         tag.put("sickness", sick);
@@ -79,7 +80,7 @@ public final class BodyData implements INBTSerializable<CompoundTag> {
         for (Sickness s : Sickness.values()) {
             if (!sick.contains(s.id())) continue;
             CompoundTag t = sick.getCompound(s.id());
-            sicknesses.restore(s, t.getDouble("exposure"), t.getDouble("remaining"));
+            sicknesses.restore(s, t.getDouble("exposure"), t.getDouble("remaining"), t.getBoolean("relieved"));
         }
         CompoundTag m = tag.getCompound("metals");
         metals = new Toxins.Load(m.getInt("mercury"), m.getInt("arsenic"));

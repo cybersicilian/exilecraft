@@ -7,6 +7,7 @@ import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.data.PlayerData;
+import com.cybersicilian.exile_core.food.ReserveView;
 import com.cybersicilian.exile_core.net.ToClient;
 import com.cybersicilian.exile_core.skills.SkillDraft;
 import com.cybersicilian.exile_core.skills.SkillTable;
@@ -124,9 +125,9 @@ public final class Ledger {
 
     /**
      * Server to client: what the HUD shows without the book (the multiplier, your level and how far it is to the next,
-     * how many level-up offers wait).
+     * how many level-up offers wait and the calorie fraction, or ReserveView.OFF for a body without needs).
      */
-    public record Hud(float multiplier, float meals, float home, int level, float progress, int drafts, boolean noCalories)
+    public record Hud(float multiplier, float meals, float home, int level, float progress, int drafts, double reserve)
             implements CustomPacketPayload {
         public static final Type<Hud> TYPE = new Type<>(id("ledger_hud"));
         public static final StreamCodec<FriendlyByteBuf, Hud> CODEC = StreamCodec.of(
@@ -137,19 +138,22 @@ public final class Ledger {
                     buf.writeVarInt(h.level);
                     buf.writeFloat(h.progress);
                     buf.writeVarInt(h.drafts);
-                    buf.writeBoolean(h.noCalories);
+                    buf.writeDouble(h.reserve);
                 },
                 buf -> new Hud(buf.readFloat(), buf.readFloat(), buf.readFloat(), buf.readVarInt(), buf.readFloat(), buf.readVarInt(),
-                        buf.readBoolean()));
+                        buf.readDouble()));
 
-        public static final Hud EMPTY = new Hud(1f, 1f, 1f, 0, 0f, 0, false);
+        public static final Hud EMPTY = new Hud(1f, 1f, 1f, 0, 0f, 0, 1);
+
+        public boolean noCalories() { return reserve == 0; }
 
         public boolean waiting() { return drafts > 0; }
 
         /** Equal up to rounding the HUD can't show. */
         boolean sameAs(Hud o) {
             return o != null && Math.abs(multiplier - o.multiplier) < 0.005f && Math.abs(meals - o.meals) < 0.005f
-                    && Math.abs(home - o.home) < 0.005f && Math.abs(progress - o.progress) < 0.002f && level == o.level && drafts == o.drafts && noCalories == o.noCalories;
+                    && Math.abs(home - o.home) < 0.005f && Math.abs(progress - o.progress) < 0.002f && level == o.level && drafts == o.drafts
+                    && ReserveView.same(reserve, o.reserve);
         }
 
         @Override
@@ -187,8 +191,9 @@ public final class Ledger {
                 }))
                 .playToClient(Pages.TYPE, Pages.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onPages.accept(msg)))
                 .playToClient(Gain.TYPE, Gain.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onGain.accept(msg)))
-                .playToClient(Hud.TYPE, Hud.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onHud.accept(msg)))
                 .playToClient(Noted.TYPE, Noted.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onNoted.accept(msg))));
+        modBus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("2")
+                .playToClient(Hud.TYPE, Hud.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onHud.accept(msg))));
         NeoForge.EVENT_BUS.addListener((PlayerTickEvent.Post e) -> {
             if (!(e.getEntity() instanceof ServerPlayer p) || p.tickCount % 40 != 0) return;
             syncHud(p, false);
@@ -220,7 +225,7 @@ public final class Ledger {
         Progress p = d.progress();
         int level = p.characterLevel();
         return new Hud((float) d.multiplier(), (float) d.mealsMultiplier(), (float) d.homeMultiplier(),
-                level, progress(p, level), p.draftsPending(), d.starvedOfXp());
+                level, progress(p, level), p.draftsPending(), d.needsOff() ? ReserveView.OFF : d.calories().fraction());
     }
 
     /** How far the character is from {@code level} to the next, 0..1; full at the cap (the HUD's level spine). */

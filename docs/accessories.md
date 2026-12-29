@@ -31,6 +31,11 @@ in its own `data/curios/tags/item/hod.json` (exile_frontier's Foundry and forge 
 petrified wood). A new stone group adds its line there. Shift-click from the bag puts a stack in an open kind slot
 that takes it, before the bag's other rows, and back out again (`ExileInventoryMenu.equip`).
 
+**Disguises (#3796).** Drag a Simple Hats hat to the head vanity slot or Shift-click it with that slot free.
+Grandma Disguise, Disguise and Gnome Disguise all show over a helmet. Use the eye on the head row to hide or show
+them. The hat tag feeds `#exile_core:vanity_head`, keeping bags, scraps and stands out. A hat takes no accessory slot.
+The Wicked Mask from Species goes in the helmet slot itself. Its imprinted disguise works there and gives no armour.
+
 Coins are not a slot: they live in the purse beside the slots.
 
 **Only these (Ian, 2026-11-30).** A player has the slot kinds above and no others (`Accessories.PLAYER_SLOTS` in
@@ -50,7 +55,7 @@ cooldowns are the held shield's (`gear/WornShield`, `compat/curios/CuriosShield`
   doesn't block as a shield. Two sources say what an item is made for: its Curios tags (`compat/CuriosPool`), and
   Accessories' own rules for every kind it knows (Exile Compat's `accessories.PoolKinds`), which is how the Aether's
   gloves, pendants, rings, capes and shield of repulsion, and items tagged only for Accessories' kinds (Artifacts, Let's
-  Do, Simple Hats), reach the pool now their own slots are cut. No retagging is needed for a new mod.
+  Do), reach the pool now their own slots are cut. No retagging is needed for a new mod.
   `#exile_core:accessories` adds an item; `#exile_core:not_accessories` keeps one out.
 - Items whose mods find them in any worn slot work from the pool: the atlas (`world/atlas/AtlasCurios`, its own `atlas`
   slot cut) and Tide's informational gauges (its `informational` slot cut). The spellbook keeps its own slot because its mod

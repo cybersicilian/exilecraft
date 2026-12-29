@@ -114,12 +114,15 @@ public final class PassiveWork {
         if (!NicheActs.real(e.getEntity())) return;
         ServerPlayer p = (ServerPlayer) e.getEntity();
         ItemStack out = e.getCrafting();
-        List<ItemStack> used = new ArrayList<>();
-        for (int i = 0; i < e.getInventory().getContainerSize(); i++) {
-            if (!e.getInventory().getItem(i).isEmpty()) used.add(e.getInventory().getItem(i).copy());
-        }
         for (Passive pv : Passives.of(Kind.SAVE)) {
             if (pv.items() == null || !pv.items().test(out.getItemHolder()) || ExileSkills.bonus(p, pv.stat()) <= 0) continue;
+            // Snapshot only when a matching passive can refund an ingredient.
+            var grid = e.getInventory();
+            List<ItemStack> used = new ArrayList<>(grid.getContainerSize());
+            for (int i = 0; i < grid.getContainerSize(); i++) {
+                ItemStack ingredient = grid.getItem(i);
+                if (!ingredient.isEmpty()) used.add(ingredient.copy());
+            }
             if (!SkillPassives.craftsBack(p.level(), out, used)) SkillPassives.spareOne(p, used, pv.stat());
             return;
         }

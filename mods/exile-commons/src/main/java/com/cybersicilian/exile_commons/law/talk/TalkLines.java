@@ -44,6 +44,15 @@ public final class TalkLines {
             LAW_COST = k("law.cost"), LAW_YOU = k("law.you"), LAW_YOU_CLEAN = k("law.you_clean"),
             LAW_COMING = k("law.coming");
     // Who trades in this.
+    public static final String FIND = k("trades.find");
+    public static final String HERE = k("trades.here");
+    public static final String SHUT = k("trades.shut");
+    public static final String COUNTER = k("trades.counter");
+    public static final String BID = k("trades.bid");
+    public static final String SALE = k("trades.sale");
+    public static final String NEEDS = k("trades.needs");
+    public static final String ENOUGH = k("trades.enough");
+    public static final String MISSING = k("trades.missing");
     public static final String TRADES_NONE = k("trades.none"), TRADES_SELF = k("trades.self"),
             TRADES_BUYS = k("trades.buys"), TRADES_SELLS = k("trades.sells"), TRADES_BOTH = k("trades.both"),
             STOLEN_HONEST = k("stolen.honest"), STOLEN_FENCE = k("stolen.fence"), STOLEN_AWAY = k("stolen.away"),

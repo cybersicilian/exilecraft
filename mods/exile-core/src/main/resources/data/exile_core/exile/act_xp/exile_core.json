@@ -11,7 +11,7 @@
   "exile_core:field_dress": { "skill": "hunting", "xp": 4, "_why": "a wild animal killed by your own blow with a knife in hand: dressed where it fell, on top of the hunt's own pay, and it leaves you grimy (#910, #915)" },
   "exile_core:net_critter": { "skill": "foraging", "xp": 2, "per_level": 6, "_why": "a critter caught in a net, Core's or the Butterflies mod's; level 1 for the first of its kind (#915)" },
   "exile_core:scoop_bee": { "skill": "husbandry", "xp": 4, "_why": "a wild bee scooped into a princess and a drone for the apiary (compat/bees/WildBees, #915); breaking a wild nest pays Husbandry by skill_xp/complicated_bees" },
-  "exile_core:treat": { "skill": "warding", "xp": 2, "per_level": 3, "_why": "a bandage or splint put on (body/TreatmentItem); level 1 when the patient is someone else (#915)" },
+  "exile_core:treat": { "skill": "warding", "xp": 2, "per_level": 3, "_why": "a bandage, splint or matching herb applied (body/TreatmentItem, body/HerbItem); level 1 when the patient is someone else (#915)" },
   "exile_core:mend": { "skill": "warding", "xp": 4, "per_level": 2 },
   "exile_core:horn": { "skill": "performance", "xp": 3, "per_level": 3 },
   "exile_core:fight_song": { "skill": "performance", "xp": 0, "per_level": 3, "_why": "an Immersive Melodies instrument struck up in a fight, at most every 30 s; level = hostiles within 16 blocks, up to 4, so no foe, no pay. Out of a fight the song is Musicianship's (exile_core:song) (#915)" },

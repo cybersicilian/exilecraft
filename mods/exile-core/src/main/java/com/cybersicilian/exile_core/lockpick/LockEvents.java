@@ -73,6 +73,8 @@ final class LockEvents {
         }
         Optional<LockRecord> lock = Locks.at(level, pos);
         if (lock.isEmpty()) return;
+        if(!Characters.is(p,lock.get().owner())&&Characters.awake(p.server,lock.get().owner()) instanceof ServerPlayer owner)
+            com.cybersicilian.exile_core.skills.FeatTools.awaken(owner);
         LockNet.tell(p, pos, lock);   // the client's view of it, fresh on every use
         if (!Locks.keepsOut(level, pos, lock.get(), p)) return;
         deny(e, InteractionResult.FAIL);
@@ -97,7 +99,7 @@ final class LockEvents {
         Optional<UUID> lawOwner = ExileServices.crimes().ownerOf(level, Locks.key(level, pos));
         boolean theirs = there.isPresent() && !Locks.keyHolder(level, there.get(), p)
                 || lawOwner.isPresent() && !Characters.is(p, lawOwner.get());
-        if (theirs) {
+        if (theirs || com.cybersicilian.exile_core.skills.FeatTravel.blocked(level,pos)) {
             level.playSound(null, pos, SoundEvents.CHEST_LOCKED, SoundSource.BLOCKS, 0.8f, 0.7f);
             return;
         }

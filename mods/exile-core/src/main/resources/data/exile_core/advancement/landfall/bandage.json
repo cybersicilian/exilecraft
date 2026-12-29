@@ -2,7 +2,7 @@
   "parent": "exile_core:landfall/basic_medicine",
   "display": {
     "icon": {
-      "id": "exile_core:bandage"
+      "id": "exile_core:clothes/arm_wraps"
     },
     "title": {
       "translate": "exile_core.adv.landfall.bandage"

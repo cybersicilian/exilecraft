@@ -1,0 +1,127 @@
+{
+  "_comment": "Cave species use the original floor surveys, with JoCodes for the actual tree. Bare thornwood keeps its leafless silhouette.",
+  "families": {
+    "pewen": {
+      "mod": "alexscaves",
+      "log": "alexscaves:pewen_log",
+      "name": "Pewen",
+      "stripped_log": "alexscaves:stripped_pewen_log"
+    },
+    "ancient": {
+      "mod": "alexscaves",
+      "log": "minecraft:jungle_log",
+      "name": "Ancient Tree",
+      "extra": {
+        "max_branch_radius": 16
+      }
+    },
+    "thornwood": {
+      "mod": "alexscaves",
+      "log": "alexscaves:thornwood_log",
+      "name": "Thornwood",
+      "stripped_log": "alexscaves:stripped_thornwood_log",
+      "bark": "alexscaves:block/thornwood/thornwood_log",
+      "rings": "alexscaves:block/thornwood/thornwood_log_top"
+    },
+    "licoroot": {
+      "mod": "alexscaves",
+      "log": "alexscaves:licoroot",
+      "name": "Licoroot"
+    }
+  },
+  "leaves": {
+    "pewen": {
+      "primitive": "alexscaves:pewen_pines",
+      "extra": {
+        "light_requirement": 0
+      }
+    },
+    "ancient": {
+      "primitive": "alexscaves:ancient_leaves",
+      "extra": {
+        "light_requirement": 0
+      }
+    },
+    "licoroot": {
+      "primitive": "alexscaves:licoroot_sprout",
+      "extra": {
+        "light_requirement": 0
+      }
+    }
+  },
+  "species": {
+    "pewen": {
+      "mod": "alexscaves",
+      "family": "pewen",
+      "leaves": "pewen",
+      "name": "Pewen",
+      "jo_codes": "dynamictrees:spruce",
+      "extra": {
+        "climate_tolerance": 1.0,
+        "signal_energy": 14.0,
+        "growth_rate": 0.8
+      },
+      "sapling": "alexscaves:pewen_sapling"
+    },
+    "ancient": {
+      "mod": "alexscaves",
+      "family": "ancient",
+      "leaves": "ancient",
+      "name": "Ancient Tree",
+      "jo_codes": "dynamictrees:jungle",
+      "extra": {
+        "climate_tolerance": 1.0,
+        "signal_energy": 14.0,
+        "growth_rate": 0.8
+      },
+      "sapling": "alexscaves:ancient_sapling"
+    },
+    "thornwood": {
+      "mod": "alexscaves",
+      "family": "thornwood",
+      "leaves": "dynamictrees:bare",
+      "name": "Thornwood",
+      "jo_codes": "dynamictrees:acacia",
+      "extra": {
+        "climate_tolerance": 1.0,
+        "signal_energy": 14.0,
+        "growth_rate": 0.8,
+        "does_rot": false
+      },
+      "sapling": "alexscaves:thornwood_sapling"
+    },
+    "licoroot": {
+      "mod": "alexscaves",
+      "family": "licoroot",
+      "leaves": "licoroot",
+      "name": "Licoroot",
+      "jo_codes": "dynamictrees:oak",
+      "extra": {
+        "climate_tolerance": 1.0,
+        "signal_energy": 14.0,
+        "growth_rate": 0.8
+      },
+      "sapling": "alexscaves:licoroot_sprout"
+    }
+  },
+  "soils": {
+    "guanostone": {
+      "primitive": "alexscaves:guanostone"
+    },
+    "coprolith": {
+      "primitive": "alexscaves:coprolith"
+    },
+    "block_of_frosted_chocolate": {
+      "primitive": "alexscaves:block_of_frosted_chocolate"
+    },
+    "block_of_chocolate": {
+      "primitive": "alexscaves:block_of_chocolate"
+    },
+    "cake_layer": {
+      "primitive": "alexscaves:cake_layer"
+    },
+    "packed_mud": {
+      "primitive": "minecraft:packed_mud"
+    }
+  }
+}

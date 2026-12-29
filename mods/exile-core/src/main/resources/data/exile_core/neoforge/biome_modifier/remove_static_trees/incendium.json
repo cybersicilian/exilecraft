@@ -1,5 +1,5 @@
 {
-  "_comment": "Incendium's crimson jungle trees in the crimson forest are minecraft:tree features in the Nether, which no tree canceller reaches; Dynamic Trees' crimson fungi already grow there. The log feature only leans on those trees' stems, so it goes with them. Kept: the inverted forest's warped trees, which hang from the ceiling (Dynamic Trees grows up only), and the withered forest's, which are basalt and blackstone, not wood (docs/progression/DESIGN-CALLS.md).",
+  "_comment": "Incendium's crimson jungle trees in the crimson forest are minecraft:tree features in the Nether, which no tree canceller reaches; Dynamic Trees' crimson fungi already grow there. The log feature only leans on those trees' stems, so it goes with them. Kept: the withered forest's, which are basalt and blackstone, not wood (docs/progression/DESIGN-CALLS.md).",
   "neoforge:conditions": [ { "type": "neoforge:mod_loaded", "modid": "incendium" } ],
   "type": "neoforge:remove_features",
   "biomes": "minecraft:crimson_forest",

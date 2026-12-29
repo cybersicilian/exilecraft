@@ -126,7 +126,7 @@
       "pillar": "survive",
       "parent": "basic_medicine",
       "required": false,
-      "icon": "exile_core:bandage",
+      "icon": "exile_core:clothes/arm_wraps",
       "title": "Patched Up",
       "description": "Hold Use for 2 seconds to treat your worst eligible injury. Bandages cover the head, torso and arms. Splints support arms and legs. Aim at a hurt friend to treat them instead.",
       "recipe_items": [
@@ -453,17 +453,157 @@
         }
       ]
     },
+    "pegs": {
+      "pillar": "settle",
+      "parent": "stump",
+      "required": false,
+      "icon": "exile_core:wooden_peg",
+      "title": "A Little Joinery",
+      "description": "Sneak and use a stick on solid ground. Sneak and use the untouched wood to cycle to pegs. Sweep a knife around the outline to cut four pegs.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_core:wooden_peg",
+          "say": "Wooden Peg"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:wooden_peg"
+      ]
+    },
+    "frame": {
+      "pillar": "settle",
+      "parent": "stump",
+      "required": false,
+      "icon": "exile_core:wooden_frame",
+      "title": "Frame of Reference",
+      "description": "Put two sticks across the top of the stump. Add a stick and cordage below. Make one frame for a door and two for a bed.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "craft",
+          "match": "exile_core:wooden_frame",
+          "say": "Craft a Wooden Frame"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:wooden_frame"
+      ]
+    },
+    "weave": {
+      "pillar": "settle",
+      "parent": "stump",
+      "required": false,
+      "icon": "exile_core:woven_panel",
+      "title": "Over and Under",
+      "description": "Use a fully grown coppice stool in the Grove of Einhar with an empty hand. Lay two withies diagonally on the stump and fill the gaps with plant fibre. Weave three panels for a door and bed.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "craft",
+          "match": "exile_core:woven_panel",
+          "say": "Craft a Woven Panel"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:woven_panel"
+      ]
+    },
+    "rack": {
+      "pillar": "settle",
+      "parent": "stump",
+      "required": false,
+      "icon": "twilightforest:oak_drying_rack",
+      "title": "Hanging Out",
+      "description": "Set a stick and cordage over two matching planks. Place the drying rack and hang plant fibre on it. Dry two handfuls of straw stuffing for your mattress.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "twilightforest:*_drying_rack",
+          "say": "Place a drying rack"
+        },
+        {
+          "kind": "have",
+          "match": "exile_core:straw_stuffing",
+          "say": "Straw Stuffing"
+        }
+      ],
+      "recipe_items": [
+        "twilightforest:oak_drying_rack",
+        "exile_core:straw_stuffing"
+      ]
+    },
+    "wattle": {
+      "pillar": "settle",
+      "parent": "pegs",
+      "required": false,
+      "icon": "exile_core:wattle_door",
+      "title": "Shut the World Out",
+      "description": "Set a peg over cordage for each rope hinge. Stack two hinges on the left of the stump. Put a wooden frame above a woven panel on the right. Craft and place the door.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "craft",
+          "match": "exile_core:wattle_door",
+          "say": "Craft a Wattle Door"
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "exile_core:wattle_door",
+          "say": "Place the Wattle Door"
+        }
+      ],
+      "after": [
+        "frame",
+        "weave"
+      ],
+      "recipe_items": [
+        "exile_core:rope_hinge",
+        "exile_core:wattle_door"
+      ]
+    },
+    "pallet": {
+      "pillar": "settle",
+      "parent": "rack",
+      "required": false,
+      "icon": "meadow:straw_bed",
+      "title": "Off the Ground",
+      "description": "Lay two woven panels over two handfuls of straw stuffing to make a mattress. Set the mattress and cordage over two wooden frames. Craft and place the bed.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "craft",
+          "match": "meadow:straw_bed",
+          "say": "Craft a Straw Bed"
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "meadow:straw_bed",
+          "say": "Place the Straw Bed"
+        }
+      ],
+      "after": [
+        "frame",
+        "weave"
+      ],
+      "recipe_items": [
+        "exile_core:straw_mattress",
+        "meadow:straw_bed"
+      ]
+    },
     "roof": {
       "pillar": "settle",
-      "parent": "fire",
+      "parent": "wattle",
       "after": [
-        "keep",
-        "inlay"
+        "pallet"
       ],
       "required": false,
       "icon": "exile_core:cured_fence_gate",
       "title": "A Home",
-      "description": "Build a room with walls, a roof and a door, and put a bed in it (3 wool over 3 planks, on an inlaid stump). Shear sheep with a Kama for wool. Use the bed to make the room your home.",
+      "description": "Enclose and light a room. Use your Straw Bed inside to claim it. For a wool bed, put three matching wool above a woven panel between rawhide strips. Set a frame between two planks below.",
       "criteria": [
         {
           "kind": "hint",
@@ -1137,7 +1277,7 @@
       "required": false,
       "icon": "exile_core:yarrow",
       "title": "Flowers for the Healer",
-      "description": "Break oxeye daisies for yarrow and lilies of the valley for meadowsweet. Gather a sample of each.",
+      "description": "Gather yarrow from oxeye daisies for infection and meadowsweet from lilies of the valley for food poisoning. Alliums also yield chime lily for lung sickness. Hold Use for relief.",
       "frame": "task",
       "criteria": [
         {
@@ -1305,7 +1445,7 @@
       "required": false,
       "icon": "minecraft:bone",
       "title": "At the Gate",
-      "description": "Hang an oak or birch door and hold off the two kinds of undead outside. Nearby friends can help with the kills.",
+      "description": "On a 3×3 stump, lay out hinge, plank, peg / frame, plank, plank / hinge, plank, rawhide strip. Use oak or birch planks. Hang the door and kill a zombie and a skeleton. Nearby friends can help.",
       "frame": "goal",
       "criteria": [
         {
@@ -1332,7 +1472,7 @@
       "required": false,
       "icon": "exile_core:weapon_rack",
       "title": "Ready at the Door",
-      "description": "Build a weapon rack from sticks and planks. Lash a second frame with cordage for an armour rack.",
+      "description": "Whittle four pegs for a weapon rack. Build a second wooden frame and add a peg and cordage to hang your armour.",
       "frame": "task",
       "criteria": [
         {
@@ -1381,7 +1521,7 @@
       "required": false,
       "icon": "tconstruct:travelers_shield",
       "title": "The Second Watch",
-      "description": "Raise a Traveler’s Shield, light the watch with copper lanterns and drive off three of the walking dead. Stock the first aid post too.",
+      "description": "Raise a Traveler’s Shield. Set a torch between panes with copper nuggets above and below for each lantern. Light the watch, drive off three walking dead and stock the first aid post.",
       "frame": "challenge",
       "criteria": [
         {
@@ -1486,7 +1626,7 @@
       "required": false,
       "icon": "exile_core:parts_pouch",
       "title": "The Travelling Joiner",
-      "description": "Tie three hides into a parts pouch. Pack a spare tool handle and a fresh blade for repairs away from home.",
+      "description": "Bind leather around a woven panel with cordage and a peg. Stow pegs and hinges in the pouch. Carry a spare tool handle and blade separately.",
       "frame": "goal",
       "criteria": [
         {
@@ -1513,7 +1653,7 @@
       "required": false,
       "icon": "exile_core:storehouse_controller",
       "title": "A Wall of Bins",
-      "description": "Make the storehouse controller with logs, planks and a paper tally sheet. Frame the first four storage racks around it.",
+      "description": "Make a storehouse controller with logs, planks and a paper tally. Pin wooden frames into four racks and set them in the walls.",
       "frame": "task",
       "criteria": [
         {
@@ -1629,7 +1769,7 @@
       "required": false,
       "icon": "exile_core:dew_cairn",
       "title": "Water from the Air",
-      "description": "Pile cobblestone into a dew cairn for dawn and place a rain cistern under open sky to catch storms.",
+      "description": "Pile cobblestone into a dew cairn for dawn. Fit a woven screen above the clay lining of a rain cistern and leave it under open sky.",
       "frame": "task",
       "criteria": [
         {
@@ -1779,7 +1919,7 @@
       "required": false,
       "icon": "exile_core:fish_pot",
       "title": "Still Water",
-      "description": "Cut a fish into bait. Weave sticks and string into a fish pot and sink it in still water near the bank.",
+      "description": "Cut a fish into bait. Lash a wooden frame over two woven panels to make a fish pot. Sink it in still water near the bank.",
       "frame": "task",
       "criteria": [
         {
@@ -1802,7 +1942,7 @@
       "required": false,
       "icon": "exile_core:box_trap",
       "title": "A Live Catch",
-      "description": "Set a box trap on dry ground. Bait it with wheat or an apple near a small ground creature. Lift the catch with an empty net.",
+      "description": "Prop a hinged plank on a frame with a peg. Bait the box trap with wheat or an apple on dry ground. Lift the catch with an empty net.",
       "frame": "task",
       "criteria": [
         {
@@ -1877,7 +2017,7 @@
       "required": false,
       "icon": "exile_core:prep_table",
       "title": "Two Working Heights",
-      "description": "Fit a prep table of slabs on logs and a cook’s table with a bowl. Leave space next to them for a fire.",
+      "description": "Lay two planks on a wooden frame and log for a prep table. Pin two more frames together under a bowl and two slabs for the cook’s table.",
       "frame": "task",
       "criteria": [
         {
@@ -1974,7 +2114,7 @@
       "required": false,
       "icon": "exile_core:larder",
       "title": "Salt and Hooks",
-      "description": "Make a larder from two logs and two bones. Dry salt in a salt pan by the sea or grind calcite. Salt two raw cuts.",
+      "description": "Set a log and a wooden frame over two bones for a larder. Dry salt in a pan by the sea or grind calcite. Salt two raw cuts.",
       "frame": "task",
       "criteria": [
         {
@@ -2078,7 +2218,7 @@
       "required": false,
       "icon": "exile_core:rocker_box",
       "title": "Heavy in the Riffles",
-      "description": "Set a rocker box beside water. Load crushed copper and rock with an empty hand. Keep a handful of copper nuggets.",
+      "description": "Fit a woven panel between planks and set the box on two wooden pegs. Rock crushed copper beside water with an empty hand. Keep a handful of copper nuggets.",
       "frame": "task",
       "criteria": [
         {

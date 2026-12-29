@@ -9,7 +9,10 @@ import com.cybersicilian.exile.rules.story.Bond;
 import com.cybersicilian.exile.rules.story.Bonds;
 import com.cybersicilian.exile.rules.story.Deed;
 import com.cybersicilian.exile.rules.story.Epithet;
+import com.cybersicilian.exile.rules.story.Happening;
+import com.cybersicilian.exile.rules.story.Letter;
 import com.cybersicilian.exile.rules.story.Objective;
+import com.cybersicilian.exile.rules.story.Reply;
 import com.cybersicilian.exile.rules.story.Questline;
 import com.cybersicilian.exile.rules.story.Ref;
 import com.cybersicilian.exile.rules.story.Role;
@@ -18,6 +21,7 @@ import com.cybersicilian.exile.rules.story.Tutelage;
 import com.cybersicilian.exile.rules.story.Variety;
 import com.cybersicilian.exile.rules.story.Verb;
 import com.cybersicilian.exile_core.ask.Asks;
+import com.cybersicilian.exile_core.ask.QuestPins;
 import com.cybersicilian.exile_core.calendar.WorldCalendar;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
@@ -46,6 +50,7 @@ import java.util.UUID;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.Level;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
@@ -85,6 +90,7 @@ public final class StoryFigures {
                 StoryFigures.fell(level, body, person(key), source);
             }
         });
+        QuestPins.invitations(StoryFigures::invitations);
         Asks.register(new Asks.Source() {
             @Override
             public Collection<Ask> of(ServerPlayer player, Entity giver) {
@@ -382,6 +388,26 @@ public final class StoryFigures {
 
     // ---- The tracker ---------------------------------------------------------------------------------------------
 
+    /** Preview only the personal appearance on a court letter. An answer replaces it with the chosen road. */
+    private static void invitations(ServerPlayer player, long today, List<QuestPins.Target> out) {
+        MinecraftServer server = player.server;
+        if (player.level().dimension() != Level.OVERWORLD) return;
+        var diary = StoryData.get(server).sheet(Characters.id(player)).diary();
+        for (var open : diary.open()) {
+            Happening event = open.event();
+            if (today > open.by() || (event.kind() != Happening.Kind.SUMMONS && event.kind() != Happening.Kind.COURT_DAY)) continue;
+            event.replies().stream().filter(r -> r.does() == Reply.Does.GO || r.does() == Reply.Does.ATTEND)
+                    .flatMap(r -> r.road().stream()).findFirst()
+                    .flatMap(o -> RealmStory.world(server).flatMap(w -> destination(server, w, o)))
+                    .ifPresent(p -> out.add(new QuestPins.Target(Level.OVERWORLD.location().toString(), p.x(), p.z(),
+                            Component.translatable(Letter.of(event).title()).append(" · ").append(p.name()), QuestPins.Rank.LETTER)));
+        }
+    }
+
+    static Optional<StoryPlaces.Place> destination(MinecraftServer server, StoryWorld w, Objective ob) {
+        return StoryPlaces.of(server, w, ob.target()).or(() -> ob.at().flatMap(l -> StoryPlaces.of(server, w, l)));
+    }
+
     /** A character's open objectives, as the quest tracker shows them. */
     private static List<Asks.Held> held(ServerPlayer player) {
         MinecraftServer server = player.server;
@@ -397,9 +423,14 @@ public final class StoryFigures {
             for (StoryRun.Open o : run.open(q.get())) {
                 Objective ob = o.objective();
                 Ask ask = new Ask(Ask.Kind.UNDERTAKING, Undertakings.key(run, o.at()), look(o.at()), null, "", 1, 0, due);
-                String where = StoryPlaces.of(server, w, ob.target()).map(StoryPlaces.Place::name).orElse("");
+                var place = destination(server, w, ob);
+                String where = place.map(StoryPlaces.Place::name).orElse("");
                 boolean ready = ob.verb() == Verb.DELIVER && Undertakings.canPay(player, run, ob);
-                out.add(new Asks.Held(ask, StoryText.objective(server, w, ob), Component.literal(where), icon(ob), ready));
+                Component action = StoryText.objective(server, w, ob);
+                Asks.Held row = new Asks.Held(ask, action, Component.literal(where), icon(ob), ready);
+                QuestPins.Rank rank = StoryEvents.is(q.get()) ? QuestPins.Rank.CALL : QuestPins.Rank.STORY;
+                out.add(place.map(p -> row.at(Level.OVERWORLD.location().toString(), p.x(), p.z(),
+                        where.isBlank() ? action : action.copy().append(" · ").append(where), rank)).orElse(row));
             }
         }
         return out;

@@ -2,18 +2,18 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "PK",
-    "PC"
+    "HK",
+    "PP"
   ],
   "key": {
-    "P": {
-      "tag": "minecraft:planks"
+    "H": {
+      "item": "exile_core:rope_hinge"
     },
     "K": {
       "item": "minecraft:charcoal"
     },
-    "C": {
-      "tag": "exile_core:cordage"
+    "P": {
+      "tag": "minecraft:planks"
     }
   },
   "result": {

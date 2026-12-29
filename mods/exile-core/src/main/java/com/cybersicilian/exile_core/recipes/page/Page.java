@@ -30,7 +30,7 @@ public abstract class Page implements Leaf {
     /** Made with bare hands, so it shows whether or not its worksite has been met. */
     public boolean byHand() { return false; }
 
-    private PageSheet sheet() {
+    protected PageSheet sheet() {
         if (sheet == null) {
             sheet = new PageSheet(width, height);
             draw(sheet);

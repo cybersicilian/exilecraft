@@ -32,7 +32,9 @@ public final class WeaveVeil implements Opcodes {
                     node.accept(writer);
                     woven = writer.toByteArray();
                 } else if (owner.endsWith("FramebufferManager")) {
-                    assert node.methods.stream().anyMatch(m -> m.name.contains("exile$release")) == active;
+                    for (String hook : new String[]{"exile$release", "exile$prepare", "exile$lookup", "exile$publish"}) {
+                        assert node.methods.stream().anyMatch(m -> m.name.contains(hook)) == active : hook;
+                    }
                 } else {
                     assert node.interfaces.stream().anyMatch(i -> i.endsWith("/VeilBufferAccess")) == active;
                 }

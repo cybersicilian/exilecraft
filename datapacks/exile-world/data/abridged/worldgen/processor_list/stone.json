@@ -1,24 +1,10 @@
 {
   "processors": [
     {
-      "processor_type": "lithostitched:condition",
-      "if_true": {
-        "type": "lithostitched:random_chance",
-        "chance": 0.5
-      },
-      "then": {
-        "processor_type": "lithostitched:block_swap",
-        "blocks": {
-          "minecraft:infested_stone_bricks": "minecraft:air",
-          "minecraft:infested_cobblestone": "minecraft:air"
-        }
-      },
-      "else": {
-        "processor_type": "lithostitched:block_swap",
-        "blocks": {
-          "minecraft:infested_stone_bricks": "minecraft:stone_bricks",
-          "minecraft:infested_cobblestone": "minecraft:cobblestone"
-        }
+      "processor_type": "lithostitched:block_swap",
+      "blocks": {
+        "minecraft:infested_stone_bricks": "minecraft:stone_bricks",
+        "minecraft:infested_cobblestone": "minecraft:cobblestone"
       }
     },
     {

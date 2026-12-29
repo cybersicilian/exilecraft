@@ -2,7 +2,7 @@
 
 What it is: the player's body as Exile Core keeps it. Part health comes from First Aid (head, torso, arms, legs); Core
 places its own hurts (`HitLocator`), tracks wounds that infect when left untreated, treats them from the hand (bandage,
-splint, the flasks), and holds six sicknesses, each with a source in one system and a cure from another. Around them:
+splint, the flasks), and holds seven sicknesses, each with a source in one system and a cure from another. Around them:
 grime and hygiene, continence, metal load, radiation dose (Geiger counter), area exposure (depth, thin air), Resonance
 visions, and body temperature from the room climate (#3304). The corner figure and the Ledger's Body page show it all.
 Docs: [body-temperature.md](../body-temperature.md), DESIGN-CALLS § "Body follow-ups, #80", § "Core umbrellas, wave 3
@@ -19,11 +19,23 @@ a client). The last 20% is Ian's build and play check; the rest is listed below.
 | --- | --- | --- | --- |
 | Food poisoning | spoiled meals | purging draught (Alchemy) | `AlchemyInstants` "purge" |
 | Lung sickness | pollution | a bed in a good home | `BodyEvents` on waking |
-| Infection | wounds left untreated | a medicinal dish: any dish a Remedy Cook made | `CookingPerks.mend` (2026-12-11) |
+| Infection | wounds left untreated | Fever tonic or any dish a Remedy Cook made | `AlchemyInstants` and `CookingPerks.mend` |
 | Resonance sickness | Arcana machines unshielded | a town healer (the Mender) | `ExileBody` healer cure |
 | Radiation sickness | fission, Alex's Caves | iodine draught (Alchemy) | `AlchemyInstants` "purge_radiation" |
 | Pressure sickness | the Deep, the Welkin's thin air | sleeping in a sealed room | `BodyEvents` on waking |
 | Metal poisoning | mercury and arsenic in food | charcoal draught (Alchemy) | `MetalLoad` |
+
+## Field medicine
+
+Hold Use for two seconds to treat yourself, or use the matching herb on a friend. The Body page shows the herb beside each illness and marks a dose already taken. Hover over the herb for its source. Each dose halves the time left once per bout. Interrupting treatment, repeating a dose or picking the wrong herb costs nothing. Successful care trains Warding.
+
+| Gather | From | Treats | Relief until recovery |
+| --- | --- | --- | --- |
+| Yarrow | Oxeye daisy | Infection | Halves the penalties to speed and healing |
+| Meadowsweet | Lily of the valley | Food poisoning | Halves the healing penalty and stops fresh bouts of nausea from this illness |
+| Chime lily | Allium | Lung sickness | Halves the loss of maximum stamina |
+
+**Fever tonic** cures infection. Fill a clay cauldron with water over a lit campfire. Leave one yarrow unground. Grind one meadowsweet and one chime lily fully in the mortar. Stir all three in, work the bellows and bottle the tonic. It pauses infection buildup from untreated wounds for five minutes at base strength. Dress each wound before time runs out. A hit can spoil a bandage.
 
 ## 100% means
 

@@ -9,6 +9,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import com.cybersicilian.exile_core.food.ExileFood;
 import com.cybersicilian.exile_core.food.FoodStamp;
+import com.cybersicilian.exile_core.food.ReserveView;
+import com.cybersicilian.exile_core.data.PlayerData;
+import com.cybersicilian.exile_core.ledger.client.LedgerClient;
+import com.cybersicilian.exile_core.ledger.client.LedgerHud;
 import com.cybersicilian.exile_core.food.FoodStacks;
 import com.cybersicilian.exile_core.cue.client.CueRenderer;
 import com.cybersicilian.exile_core.hud.client.HudGauge;
@@ -34,10 +38,10 @@ import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 /**
  * The food system on the client: the spoilage stage and quality grade in food tooltips (Design tab: stages, not
  * timers), and calories, a vital bar on the HUD plate, in place of the vanilla hunger bar (Design tab: HUD; the plate hides
- * vanilla's). The row reads the vanilla food level, which the server keeps as a 1..20 calorie gauge.
+ * vanilla's). The reserve comes from the same server snapshot as the XP triangles.
  */
 public final class FoodClient {
-    static final ResourceLocation CALORIES = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "calories");
+    public static final ResourceLocation CALORIES = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "calories");
 
     private FoodClient() {}
 
@@ -95,7 +99,18 @@ public final class FoodClient {
             if (food != null) {
                 String key = com.cybersicilian.exile_core.food.EatingPerks.isLeftover(item)
                         ? "exile_core.food.half_calories" : "exile_core.food.serving_calories";
-                event.getToolTip().add(Component.translatable(key, food.calories()).withStyle(ChatFormatting.GOLD));
+                String share = ReserveView.percent((double) food.calories() / PlayerData.CFG.maxCalories());
+                event.getToolTip().add(Component.translatable(key, food.calories(), share).withStyle(ChatFormatting.GOLD));
+                var n = food.nutrients();
+                event.getToolTip().add(Component.translatable("exile_core.food.base_nutrients",
+                        points(n.carbs()), points(n.protein()), points(n.fat()), points(n.vitamins())).withStyle(ChatFormatting.GRAY));
+                if (IconLine.words()) {
+                    event.getToolTip().add(Component.translatable("exile_core.food.tier",
+                            Component.translatable("exile_core.ledger.tier." + food.tier().id()), food.tier().density())
+                            .withStyle(ChatFormatting.GRAY));
+                    event.getToolTip().add(Component.translatable("exile_core.food.ledger",
+                            LedgerClient.OPEN.getTranslatedKeyMessage()).withStyle(ChatFormatting.AQUA));
+                }
             }
         }
         if (stamp == null || mc.level == null) return;
@@ -121,6 +136,10 @@ public final class FoodClient {
         if (stamp.grade() > 0) {
             event.getToolTip().add(Component.translatable("exile_core.food.grade", stamp.grade()).withStyle(ChatFormatting.AQUA));
         }
+    }
+
+    private static String points(double value) {
+        return value == (int) value ? Integer.toString((int) value) : String.format(Locale.ROOT, "%.1f", value);
     }
 
     /** The spoilage stage as words, in its colour: what search reads and Alt shows. */
@@ -154,16 +173,26 @@ public final class FoodClient {
     }
 
     /**
-     * Calories, the plate's bottom vital bar. Too tired for that (a cue), the bar shudders; empty (no
-     * calories, so no XP), its track pulses red. This replaces the old "No calories, no XP" line: the bar says it.
+     * The lower right band shudders on a failed spend and pulses red when empty.
      * Self Awareness's Gut Feeling pulses it from a minute before it turns red ({@link InnerEar#gutFeeling}).
      */
     static HudGauge.Reading calories(LocalPlayer player, long now) {
-        float fraction = Math.max(0, (player.getFoodData().getFoodLevel() - 1) / 19f);
-        int colour = fraction < 0.10f ? 0xFFB03A2E : fraction < 0.25f ? 0xFFD08A2E : 0xFFD9B44A;
-        boolean gut = InnerEar.gutFeeling(fraction, now);
+        double reserve = LedgerHud.state().reserve();
+        if (reserve < 0) return HudGauge.Reading.of(1, 0xFF999999, HudGlyph.CALORIES);
+        float fraction = (float) reserve;
+        int colour = ReserveView.colour(reserve);
+        // Gut Feeling times vanilla's nineteenth steps. Keep its clock independent of display precision.
+        boolean gut = InnerEar.gutFeeling(Math.max(0, (player.getFoodData().getFoodLevel() - 1) / 19f), now);
         HudGauge.Signal signal = now < CueRenderer.shudderUntil ? HudGauge.Signal.SHUDDER
                 : fraction <= 0 || gut ? HudGauge.Signal.LOW : HudGauge.Signal.NONE;
         return new HudGauge.Reading(fraction, colour, HudGlyph.CALORIES, signal);
+    }
+
+    public static Component label() {
+        double reserve = LedgerHud.state().reserve();
+        if (reserve < 0) return Component.translatable("exile_core.food.unneeded");
+        if (reserve == 0) return Component.translatable("exile_core.food.empty");
+        if (reserve < ReserveView.LOW) return Component.translatable("exile_core.food.low");
+        return Component.translatable("exile_core.food.shortcut", LedgerClient.OPEN.getTranslatedKeyMessage());
     }
 }

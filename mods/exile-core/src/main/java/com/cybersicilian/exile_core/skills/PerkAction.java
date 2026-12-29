@@ -42,10 +42,10 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 /** A deliberate action, separate from ordinary Use. The client supplies only an id.
  * Rebuild the target from server sight lines and check the hands, permission and perk again on selection. */
 final class PerkAction {
-    record Action(String needs, String how, Predicate<PerkAction> matches, Predicate<PerkAction> run) {}
+    record Action(int order, String needs, String how, Predicate<PerkAction> matches, Predicate<PerkAction> run) {}
     static final Map<String, Action> actions = new LinkedHashMap<>();
     static void add(String id, String needs, String how, Predicate<PerkAction> matches, Predicate<PerkAction> run) {
-        if (actions.putIfAbsent(id, new Action(needs, how, matches, run)) != null)
+        if (actions.putIfAbsent(id, new Action(actions.size(), needs, how, matches, run)) != null)
             throw new IllegalArgumentException(id);
     }
 
@@ -85,6 +85,7 @@ final class PerkAction {
         FieldSongs.init();
         FieldAftermath.init();
         FieldSignals.init();
+        FeatKit.init();
     }
 
     // A menu is a short-lived offer, never authority to run an action on another target.
@@ -96,6 +97,18 @@ final class PerkAction {
     }
     static final Map<ServerPlayer,Offer> offers=new WeakHashMap<>();
 
+    /** Read only owned keys, retaining the authored action order for the picker. */
+    static List<String> candidates(Set<String> perks, Set<String> verbs) {
+        List<String> result = new ArrayList<>();
+        for (String key : perks) if (!key.startsWith("feat.") && actions.containsKey(key)) result.add(key);
+        for (String verb : verbs) {
+            String key = "feat." + verb;
+            if (actions.containsKey(key)) result.add(key);
+        }
+        result.sort(Comparator.comparingInt(key -> actions.get(key).order()));
+        return result;
+    }
+
     static void use(ServerPlayer p, String id) {
         if (!p.isAlive() || p.isSpectator() || p.isSleeping() || !p.mayBuild()) return;
         if (!ready(p, id.isEmpty() ? "picker" : "action", 4)) return;
@@ -105,10 +118,11 @@ final class PerkAction {
             offers.remove(p);
             Set<String> ids=new HashSet<>();
             List<String> rows = new ArrayList<>();
-            for (var entry : actions.entrySet()) {
-                Action a = entry.getValue();
-                if (has(p,entry.getKey()) && a.matches.test(c) && ids.add(entry.getKey()))
-                    rows.add(entry.getKey()+"\n"+a.needs+"\n"+a.how);
+            var verbs = Characters.verbs(p);
+            for (String key : candidates(ExileSkills.progress(p).perks(), verbs)) {
+                Action a = actions.get(key);
+                if (has(p,key) && a.matches.test(c) && ids.add(key))
+                    rows.add(key+"\n"+a.needs+"\n"+a.how);
             }
             if (rows.isEmpty()) Cue.no(p);
             else {
@@ -171,10 +185,21 @@ final class PerkAction {
     static String name(BlockState s) { return BuiltInRegistries.BLOCK.getKey(s.getBlock()).getPath(); }
     static String kind(Entity e) { return BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).getPath(); }
     static boolean has(ServerPlayer p,String key) {
+        if(key.startsWith("feat.")) return FeatKit.feat(p,key.substring(5));
         if(!ExileSkills.has(p,key)) return false;
         if(key.startsWith("werewolf.")) return com.cybersicilian.exile_core.forms.Werewolf.beast(p);
         if(key.startsWith("vampire.")) return com.cybersicilian.exile_core.forms.Forms.has(p,com.cybersicilian.exile_core.forms.Vampire.FORM);
         return !key.startsWith("lich.") || LichPerks.lich(p);
+    }
+    // A tick normally reads the same character dozens of times. Keep only the last key,
+    // never the player or its mutable tag. A character switch changes the lookup immediately.
+    private record StateKey(UUID owner,String name) {}
+    private static volatile StateKey lastKey;
+    private static String stateKey(ServerPlayer p) {
+        UUID id=Characters.id(p);
+        var key=lastKey;
+        if(key==null||!key.owner().equals(id))lastKey=key=new StateKey(id,"exile_actions_"+id);
+        return key.name();
     }
     static CompoundTag state(Entity e) {
         var root=e.getPersistentData();
@@ -182,11 +207,14 @@ final class PerkAction {
             if(!root.contains(Player.PERSISTED_NBT_TAG)) root.put(Player.PERSISTED_NBT_TAG,new CompoundTag());
             root=root.getCompound(Player.PERSISTED_NBT_TAG);
         }
-        String key=e instanceof ServerPlayer p?"exile_actions_"+Characters.id(p):"exile_actions";
+        String key=e instanceof ServerPlayer p?stateKey(p):"exile_actions";
         if (!root.contains(key)) root.put(key,new CompoundTag());
         return root.getCompound(key);
     }
-    static boolean active(Entity e,String k) { return state(e).getLong(k)>e.level().getGameTime(); }
+    static boolean active(Entity e,String k) {
+        if(!(e instanceof ServerPlayer)&&!e.getPersistentData().contains("exile_actions"))return false;
+        return state(e).getLong(k)>e.level().getGameTime();
+    }
     static void start(Entity e,String k,long duration) { state(e).putLong(k,e.level().getGameTime()+duration); }
     static boolean ready(Entity e,String k,long duration) {
         if (active(e,k)) return false;

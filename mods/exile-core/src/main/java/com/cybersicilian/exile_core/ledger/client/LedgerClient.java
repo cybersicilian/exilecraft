@@ -54,6 +54,7 @@ public final class LedgerClient {
     }
 
     static void disconnected() {
+        LedgerHud.hud = Ledger.Hud.EMPTY;
         HomeLevels.clear();
         RoomSketch.clearFailures();
         AdvancementRecipes.clear();
@@ -103,7 +104,10 @@ public final class LedgerClient {
                 if (blueprints != null && blueprints.confirm()) continue;
                 if (FrameProjection.confirm(mc) || com.cybersicilian.exile_core.company.client.CompanyClient.reached(mc)) continue;
                 if (mc.player.isShiftKeyDown()) com.cybersicilian.exile_core.ask.client.QuestTracker.turn();
-                else open();
+                else {
+                    if (Screen.hasAltDown()) LedgerScreen.lastSpread = LedgerScreen.Spread.MEALS;
+                    open();
+                }
             }
         });
         LedgerButton.init();

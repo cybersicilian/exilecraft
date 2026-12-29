@@ -60,7 +60,19 @@ public final class SkyHooks {
     /** Something carried that draws lightning on purpose (a copper rod modifier). */
     public static void rods(Predicate<ServerPlayer> carries) { RODS.add(carries); }
 
+    private record Strike(LightningBolt bolt,long tick) {}
+    private static final java.util.List<Strike> pending=new java.util.ArrayList<>();
     static void init(IEventBus game) {
+        game.addListener((net.neoforged.neoforge.event.tick.ServerTickEvent.Post event)->{
+            for(var it=pending.iterator();it.hasNext();) {
+                Strike strike=it.next();
+                ServerLevel l=(ServerLevel)strike.bolt.level();
+                if(l.getGameTime()<strike.tick)continue;
+                it.remove();
+                if(l.hasChunkAt(strike.bolt.blockPosition()))l.addFreshEntity(strike.bolt);
+            }
+        });
+        game.addListener((net.neoforged.neoforge.event.server.ServerStoppedEvent event)->pending.clear());
         game.addListener((PlayerTickEvent.Post e) -> {
             if (!(e.getEntity() instanceof ServerPlayer p) || p instanceof FakePlayer || p.isSpectator()) return;
             if (p.isFallFlying()) thermal(p);
@@ -110,6 +122,12 @@ public final class SkyHooks {
         if (bolt == null) return;
         bolt.moveTo(player.getX(), player.getY(), player.getZ());
         bolt.setVisualOnly(out == Lightning.Outcome.DRAWN);
-        level.addFreshEntity(bolt);
+        boolean warned=false;
+        for(ServerPlayer q:level.players()) if(q.distanceToSqr(player)<1024 && com.cybersicilian.exile_core.character.Characters.has(q,"thunder_knee")) {
+            warned=true;
+            q.playNotifySound(net.minecraft.sounds.SoundEvents.TRIDENT_THUNDER.value(),net.minecraft.sounds.SoundSource.WEATHER,.3f,1.6f);
+        }
+        if(warned)pending.add(new Strike(bolt,level.getGameTime()+20));
+        else level.addFreshEntity(bolt);
     }
 }

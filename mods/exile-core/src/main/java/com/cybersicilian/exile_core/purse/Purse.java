@@ -173,7 +173,9 @@ public final class Purse {
 
     /** What the purse can spend in copper: its balance, or {@link #UNLIMITED} for a creative player. */
     public static long spendable(Player player) {
-        return free(player) ? UNLIMITED : balance(player);
+        if(free(player))return UNLIMITED;
+        var other=player instanceof ServerPlayer p?com.cybersicilian.exile_core.skills.FeatCamp.payer(p):null;
+        return balance(player)+(other==null?0:balance(other));
     }
 
     /**
@@ -182,7 +184,17 @@ public final class Purse {
      */
     public static boolean take(ServerPlayer player, long copper) {
         if (copper < 0) return false;
-        return free(player) || remove(player, copper);
+        return free(player) || remove(player, copper) || share(player,copper,0);
+    }
+
+    private static boolean share(ServerPlayer player,long copper,long loose) {
+        ServerPlayer other=com.cybersicilian.exile_core.skills.FeatCamp.payer(player);
+        long shortfall=copper-balance(player)-loose;
+        if(other==null||shortfall<=0||!remove(other,shortfall))return false;
+        if(loose>0)add(player,sweep(player.getInventory(),0));
+        if(remove(player,copper-shortfall))return true;
+        add(other,shortfall);
+        return false;
     }
 
     /** Gives back a payment {@link #pay} or {@link #take} made; nothing for a creative player, who paid nothing. */
@@ -206,7 +218,7 @@ public final class Purse {
     public static boolean pay(ServerPlayer player, long copper) {
         if (copper <= 0 || free(player)) return true;
         long loose = looseValue(player.getInventory());
-        if (balance(player) + loose < copper) return false;
+        if (balance(player) + loose < copper) return share(player,copper,loose);
         if (balance(player) < copper) {
             add(player, sweep(player.getInventory(), 0));
         }
@@ -275,7 +287,7 @@ public final class Purse {
         player.take(entity, count);
         entity.discard();
         clink(player);
-        add(player, each * count);
+        add(player, each * count + com.cybersicilian.exile_core.skills.FeatLuck.penny(player));
     }
 
     /**
@@ -318,6 +330,7 @@ public final class Purse {
         long spill = (have + 1) / 2;
         if (spill <= 0) return;
         player.setData(COPPER, have - spill);
+        if(com.cybersicilian.exile_core.skills.FeatLuck.keep(player,spill))return;
         for (ItemStack s : asCoins(spill)) {
             ItemEntity e = new ItemEntity(player.level(), player.getX(), player.getY(), player.getZ(), s);
             e.setDefaultPickUpDelay();

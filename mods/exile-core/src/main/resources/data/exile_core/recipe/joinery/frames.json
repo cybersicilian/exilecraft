@@ -1,0 +1,26 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "pattern": [
+    "SCS",
+    "SCS"
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:stick"
+    },
+    "C": {
+      "tag": "exile_core:cordage"
+    }
+  },
+  "accept_mirrored": true,
+  "result": {
+    "id": "exile_core:wooden_frame",
+    "count": 2
+  }
+}

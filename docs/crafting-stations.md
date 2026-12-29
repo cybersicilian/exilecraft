@@ -488,7 +488,7 @@ short), and that grade is its chance of one more product on the shelf (`workshop
 Superior 20%, Masterwork 30%. The power loom (#2300) is a formed multiblock, `exile/multiblocks/power_loom.json`: a
 warp beam and a cloth beam either side of a casing frame under fence heddles, on a kept Create shaft. Yarn loads on
 the warp and is woven at 16 RPM or more (`properties.power_loom.weaves`: four string to a white wool, four straw to a
-canvas), landing on the cloth beam (`workshop/PowerLoom`). A loose shaft no longer counts. Not built: a spinning wheel
+canvas, three plant fibres to a woven panel), landing on the cloth beam (`workshop/PowerLoom`). A loose shaft no longer counts. Not built: a spinning wheel
 of its own (a new block, with art), and the loom's model (it is drawn as its own blocks). Tested by
 `workshop/TextileTierGameTest` and `workshop/PowerLoomGameTest` (written, not compiled).
 

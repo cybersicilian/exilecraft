@@ -150,10 +150,13 @@ public final class RefusalNotes {
      * then a loaded body's custom name, then their trade; "A townsperson" only when none of those is known.
      */
     private static Component who(MinecraftServer server, SettlementData.Refusal r) {
-        Optional<Townsperson> person = person(server, r);
+        return who(server, r.person(), person(server, r));
+    }
+
+    static Component who(MinecraftServer server, UUID id, Optional<Townsperson> person) {
         @Nullable Component trade = person.map(RefusalNotes::trade).orElse(null);
-        Optional<String> name = folk.name(server, r.person()).filter(s -> !s.isBlank());
-        if (name.isEmpty()) name = loadedName(server, r.person());
+        Optional<String> name = folk.name(server, id).filter(s -> !s.isBlank());
+        if (name.isEmpty()) name = loadedName(server, id);
         if (name.isPresent() && trade != null && !(person.isPresent() && person.get().isSpecialist())) {
             return Component.translatable(KEY + "who.named_trade", name.get(), trade);
         }

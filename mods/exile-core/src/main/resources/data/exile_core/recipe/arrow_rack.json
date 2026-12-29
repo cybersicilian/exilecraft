@@ -2,16 +2,19 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "SCS",
-    "S S",
-    "SCS"
+    " C ",
+    "WFW",
+    " C "
   ],
   "key": {
-    "S": {
-      "tag": "c:rods/wooden"
-    },
     "C": {
       "tag": "exile_core:cordage"
+    },
+    "W": {
+      "item": "exile_core:woven_panel"
+    },
+    "F": {
+      "item": "exile_core:wooden_frame"
     }
   },
   "result": {

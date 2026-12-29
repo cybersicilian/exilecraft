@@ -42,10 +42,19 @@ public final class HubStores {
         for (BlockPos p : BlockPos.betweenClosed(centre.offset(-radius, -below, -radius), centre.offset(radius, above, radius))) {
             BlockEntity be = level.getBlockEntity(p);
             if (be == null || be instanceof FormedPartBlockEntity || be instanceof FormedMasterBlockEntity || skip.test(be)) continue;
-            IItemHandler items = level.getCapability(Capabilities.ItemHandler.BLOCK, p, null);
-            if (items != null) out.add(new Bin(p.immutable(), items));
+            addBin(level, p, out);
         }
         return out;
+    }
+
+    /** Add a pre-scanned block entity to a courier route without a second volume scan. */
+    public static void collect(ServerLevel level, BlockPos p, BlockEntity be, List<Bin> out) {
+        if (!(be instanceof FormedPartBlockEntity || be instanceof FormedMasterBlockEntity)) addBin(level, p, out);
+    }
+
+    private static void addBin(ServerLevel level, BlockPos p, List<Bin> out) {
+        IItemHandler items = level.getCapability(Capabilities.ItemHandler.BLOCK, p, null);
+        if (items != null) out.add(new Bin(p.immutable(), items));
     }
 
     /** Takes up to {@code most} of the first stack {@code which} accepts; empty when none is there. */

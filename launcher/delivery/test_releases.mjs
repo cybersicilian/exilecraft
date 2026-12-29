@@ -1,3 +1,5 @@
+import {readFileSync} from "node:fs";
+import {archiveNotes} from "./release_archive.mjs";
 import assert from "node:assert/strict";
 import {releaseSections} from "./releases.mjs";
 import {page} from "./page.mjs";
@@ -47,3 +49,35 @@ assert.match(next.log,/<h4>Tools &amp; gear<\/h4><ul><li>Use &lt;iron&gt;.<\/li>
 assert.ok(next.log.includes("<li>A plain note.</li>"));
 assert.ok(next.log.includes("<h4>&lt;img&gt;</h4><ul><li>&lt;script&gt;</li>"));
 console.log("PASS release topics, rollback, fallback, escaping and build links");
+
+const launcher=JSON.parse(readFileSync(new URL("../changes.json",import.meta.url),"utf8"));
+assert.equal(archiveNotes.size,16);
+for (const [tag,{items,original}] of archiveNotes) {
+  const version=tag.split("-v")[1].split("-b")[0];
+  const entry=launcher.entries.find(e=>tag.startsWith("launcher-")?e.name==="Launcher "+version:
+    tag.endsWith("-preview.1")?e.name==="Modpack 0.1.0 · Preview 1":e.versionId===version);
+  assert.deepEqual(items,entry?.items,tag);
+  assert.match(original,/^[a-f0-9]{64}$/);
+  assert.ok(items.length>0 && items.length<=20 && items.every(s=>s.length<=1000 && !s.includes("\n")));
+  const rendered=await history(items,{...current,tag});
+  assert.equal(rendered.log.match(/<li>/g).length,items.length);
+}
+const third={...current,tag:"modpack-v0.1.0-alpha.20261227.3"};
+const original="Exilecraft now sends world data in smaller pieces when you join a server. This addresses a problem that could disconnect you before the world loaded.";
+const fixed=archiveNotes.get(third.tag).items[0];
+const corrected=await history(["Restored this release.",original],third);
+assert.ok(corrected.log.includes("<li>Restored this release.</li><li>"+fixed+"</li>"));
+assert.ok((await history([original],current)).log.includes(original));
+assert.ok((await history([original,"Extra note."],third)).log.includes(original));
+assert.ok((await history([original+" Edited."],third)).log.includes(original+" Edited."));
+const fresh=await history(archiveNotes.get(current.tag).items);
+assert.match(fresh.log,/<div class="notice"><h4>Before you play<\/h4><ul><li>Turn off “Keep saves”/);
+assert.ok(fresh.log.includes("<h4>Ritual Cairn</h4>"));
+const summary=await releaseSections({head:async()=>null,get:async key=>key==="channels/nightly"?
+  {uploaded:new Date(),json:async()=>({manifest:current.id,site:[current]})}:null},"player",false);
+assert.deepEqual(summary,{summary:releases.summary,log:""});
+console.log("PASS archived copy, exact published lists, operator overrides, offline parity and summary");
+const opening="3791a699670c87b3c31f7e9068910c8d0f6b61ee410a70e17a31cc57bd91fc32";
+const legacy=await releaseSections({head:async()=>null,get:async key=>key==="channels/nightly"?
+  {uploaded:new Date(),json:async()=>({manifest:opening})}:null},"player");
+assert.ok(legacy.log.includes(archiveNotes.get("modpack-v0.1.0-alpha.20261227").items[0]));

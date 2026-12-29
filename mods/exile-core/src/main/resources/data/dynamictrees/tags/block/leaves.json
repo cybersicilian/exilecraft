@@ -10,6 +10,10 @@
       "required": false
     },
     {
+      "id": "exile_core:ancient_leaves",
+      "required": false
+    },
+    {
       "id": "exile_core:apricot_leaves",
       "required": false
     },
@@ -79,6 +83,10 @@
     },
     {
       "id": "exile_core:crystal_crabapple_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:crystal_skyroot_leaves",
       "required": false
     },
     {
@@ -182,6 +190,10 @@
       "required": false
     },
     {
+      "id": "exile_core:licoroot_leaves",
+      "required": false
+    },
+    {
       "id": "exile_core:lime_leaves",
       "required": false
     },
@@ -267,6 +279,10 @@
     },
     {
       "id": "exile_core:persimmon_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:pewen_leaves",
       "required": false
     },
     {

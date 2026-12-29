@@ -48,9 +48,6 @@ SHOWS = {"minecraft:random_selector", "minecraft:simple_random_selector", "minec
 CANCELLER_OF = {"minecraft:huge_fungus": "fungus", "minecraft:root_system": "rooted_tree"}   # else "tree"
 # Static trees the pack keeps, by placed feature or pool, with why (docs/progression/DESIGN-CALLS.md, the #812 audit).
 EXCEPTIONS = {
-    r"alexscaves:(ancient_tree|giant_ancient_tree|pewen_tree|licoroot_tree.*|thornwood_tree.*)":
-        "Alex's Caves' trees stand on cave floors in their own biomes, where no populator reaches",
-    r"incendium:inverted_forest/.*": "warped trees that hang from the ceiling; Dynamic Trees grows up only",
     r"incendium:castle/.*": "potted fungi in the Nether castle's farms and statues, part of the building",
     r"trek:(village/.*|feature/tree/(oak|pine|spruce|swamp_oak))": "only Trek's villages use these, and they are off",
 }
@@ -64,6 +61,7 @@ TEMPLATE_TREES = {"nova_structures:remnant/remnant_tree", "nova_structures:ruin_
 # Configured features a mod's Java feature places by key, out of every canceller's sight: each must be overridden to a
 # living tree (exile_core:species), so it is checked wherever the mod is in the pack.
 CODE_PLACED = {
+    **{f"aether:{name}_tree": "Aether island and seasonal trees" for name in ("skyroot", "holiday", "golden_oak", "crystal")},
     "bloomingnature:trees/fan_palm/fan_palm": "bloomingnature:oasis_pond plants two to four round its pond",
 }
 
@@ -248,7 +246,7 @@ class Pack:
         if any(k in cfg for k in TREE_KEYS) or t == "minecraft:huge_fungus":
             if wooden(cfg):
                 yield t, shows
-        elif MOD_TREE_TYPE.match(t):
+        elif MOD_TREE_TYPE.match(t) or t in {"exile_wilderness:redwood", "the_sift:cave_willow", "exile_frontier:glassed_tree"}:
             yield t, shows
         elif t == "minecraft:root_system":
             if any(True for r in nested(cfg) for _ in self.trees(r, shows, (*seen, c))):

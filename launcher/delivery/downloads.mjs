@@ -33,7 +33,7 @@ export async function download(request,env,link,name,key) {
   if (direct && name==="copy.js") return new Response(head ? null : copyScript,
     {headers:{...headers,"Content-Type":"application/javascript; charset=utf-8"}});
   if (!name || isPage(name)) {
-    const releases=head || name==="wiki" || name==="requirements" ? null : await releaseSections(env.PACK,key);
+    const releases=head || name==="wiki" || name==="requirements" ? null : await releaseSections(env.PACK,key,name!=="downloads");
     return new Response(head ? null : page(direct?"/download":"/get/"+link,direct?host:null,releases,name),
       {headers:{...headers,
     "Content-Type":"text/html; charset=utf-8",

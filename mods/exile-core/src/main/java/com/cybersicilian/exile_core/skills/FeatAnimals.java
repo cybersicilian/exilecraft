@@ -1,0 +1,318 @@
+package com.cybersicilian.exile_core.skills;
+
+import java.util.*;
+import net.minecraft.core.*;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.*;
+import net.minecraft.tags.*;
+import net.minecraft.world.Container;
+import net.minecraft.world.effect.*;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.animal.*;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.projectile.*;
+import net.minecraft.world.item.*;
+import net.minecraft.world.level.block.*;
+import net.minecraft.world.phys.*;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.living.*;
+import net.neoforged.neoforge.event.entity.player.*;
+import static com.cybersicilian.exile_core.skills.PerkAction.*;
+import com.cybersicilian.exile_core.lockpick.Locks;
+import static com.cybersicilian.exile_core.skills.FeatKit.*;
+import net.minecraft.world.entity.animal.horse.*;
+import net.minecraft.world.entity.animal.camel.Camel;
+import net.minecraft.world.entity.animal.armadillo.Armadillo;
+import net.minecraft.world.entity.animal.axolotl.Axolotl;
+import net.minecraft.world.entity.animal.sniffer.Sniffer;
+import net.minecraft.world.entity.animal.frog.Frog;
+import net.minecraft.world.entity.ambient.Bat;
+import net.minecraft.world.entity.monster.*;
+import net.neoforged.neoforge.event.entity.EntityMountEvent;
+
+final class FeatAnimals {
+    static void init() {
+        NeoForge.EVENT_BUS.addListener(FeatAnimals::ride);
+        NeoForge.EVENT_BUS.addListener(FeatAnimals::touch);
+        NeoForge.EVENT_BUS.addListener(FeatAnimals::drop);
+        ServerPerkTicks.add(e -> tick((ServerPlayer) e.getEntity()));
+        act("hive_ear", "Listen at a tree.",
+                c -> c.block && (c.s.is(BlockTags.LOGS) || c.s.getBlock() instanceof BeehiveBlock), c -> {
+                    BlockPos nest = find(c.p, 12, s -> s.getBlock() instanceof BeehiveBlock);
+                    return nest == null ? c.say("No bees.") : guide(c.p, nest);
+                });
+        act("ant_track", "Follow the ants.", c -> true, c -> food(c));
+        act("rat_friend", "Look for rat runs at a wall.", c -> c.block, c -> passage(c));
+        act("turtle_friend", "Hold a swimming turtle with an empty hand.",
+                c -> c.h.isEmpty() && c.mob instanceof Turtle && c.p.isInWater(), c -> {
+                    start(c.p, "tow", 400);
+                    c.data.putUUID("shell", c.mob.getUUID());
+                    return true;
+                });
+        act("squid_ink", "Catch ink from a startled squid in a bottle.",
+                c -> c.mob instanceof Squid && c.h.is(Items.GLASS_BOTTLE), c -> {
+                    if (c.mob.hurtTime <= 0 || !ready(c.mob, "squid_ink", 100))
+                        return false;
+                    c.h.shrink(1);
+                    ItemStack ink = named(Items.INK_SAC, "Bottled squid ink");
+                    give(c.p, ink);
+                    return true;
+                });
+        act("camel_friend", "Ask a camel to kneel.",
+                c -> c.mob instanceof Camel && !c.mob.isVehicle() && c.mob.onGround(), c -> {
+                    ((Camel) c.mob).sitDown();
+                    return true;
+                });
+        act("sniffer_friend", "Point a nearby sniffer at soil.", c -> c.edit() && c.s.is(BlockTags.DIRT), c -> {
+            for (Sniffer m : near(c.p, Sniffer.class, 12))
+                if (!m.isBaby() && ready(m, "sniffer_friend", 2400)) {
+                    walk(m, c.b);
+                    pinForDig(m, c.b);
+                    return true;
+                }
+            return false;
+        });
+        act("panda_friend", "Ask a panda for some bamboo.",
+                c -> c.mob instanceof Panda && c.mob.getMainHandItem().is(Items.BAMBOO), c -> {
+                    give(c.p, c.mob.getMainHandItem().split(1));
+                    return true;
+                });
+        act("llama_friend", "Ask a llama to follow or stay.", c -> c.mob instanceof Llama && owns(c.mob, c.p), c -> {
+            start(c.mob, "pack", active(c.mob, "pack") ? 0 : 12000);
+            return true;
+        });
+        act("villager_s_cat", "Ask a stray cat to find a town.", c -> c.mob instanceof Cat && wild(c.mob), c -> {
+            var v = c.l.getPoiManager().find(t
+                    -> t.is(net.minecraft.world.entity.ai.village.poi.PoiTypes.MEETING),
+                    b -> true, c.b, 96, net.minecraft.world.entity.ai.village.poi.PoiManager.Occupancy.ANY);
+            if (v.isEmpty())
+                return false;
+            walk(c.mob, v.get());
+            return guide(c.p, v.get());
+        });
+        act("scarecrow", "Stretch your arms in a field.", c -> still(c.p), c -> {
+            start(c.p, "scarecrow", 1200);
+            return true;
+        });
+        act("shepherd_s_eye", "Count animals of the same kind.", c -> c.mob instanceof Animal, c -> {
+            int n = (int) near(c.p, Animal.class, 32).stream().filter(a -> a.getType() == c.mob.getType()).count();
+            String key = "flock:" + kind(c.mob);
+            int old = c.data.getInt(key);
+            c.data.putInt(key, n);
+            return c.say(n + " " + label(c.mob) + (old > n ? " · " + (old - n) + " missing" : ""));
+        });
+        act("hoof_pick", "Inspect a mount’s hooves.",
+                c
+                -> c.mob instanceof AbstractHorse,
+                c
+                -> c.say(c.mob.hasEffect(MobEffects.MOVEMENT_SLOWDOWN) || rough(c.mob) ? "Stone underfoot"
+                                                                                       : "Hooves clear"));
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.tick.EntityTickEvent.Post e) -> {
+            if (e.getEntity() instanceof Sniffer m && !m.level().isClientSide && active(m, "digHere")) {
+                BlockPos b = BlockPos.of(state(m).getLong("digAt"));
+                if (m.blockPosition().closerThan(b, 2.5)) {
+                    start(m, "digHere", 0);
+                    m.transitionTo(Sniffer.State.DIGGING);
+                }
+            }
+        });
+    }
+    static void pinForDig(Mob m, BlockPos b) {
+        state(m).putLong("digAt", b.asLong());
+        start(m, "digHere", 200);
+    }
+    static void walk(Mob m, BlockPos b) {
+        m.getNavigation().moveTo(b.getX() + .5, b.getY() + 1, b.getZ() + .5, 1);
+    }
+    static boolean passage(PerkAction c) {
+        for (BlockPos b : BlockPos.betweenClosed(c.b.offset(-4, -3, -4), c.b.offset(4, 2, 4))) {
+            if (!c.l.isEmptyBlock(b) || !c.l.isEmptyBlock(b.above()) || c.l.isEmptyBlock(b.below()))
+                continue;
+            if (c.l.getBlockState(b.relative(c.face)).isSolid()
+                    && b.getCenter().subtract(c.b.getCenter()).dot(Vec3.atLowerCornerOf(c.face.getNormal())) < 0)
+                return guide(c.p, b.immutable());
+        }
+        return false;
+    }
+    static boolean food(PerkAction c) {
+        for (var e : near(c.p, ItemEntity.class, 14))
+            if (e.getItem().has(DataComponents.FOOD))
+                return guide(c.p, e.blockPosition());
+        for (var chunk : List.of(c.l.getChunkAt(c.p.blockPosition())))
+            for (var b : chunk.getBlockEntitiesPos())
+                if (close(c.p, b, 14) && allowed(c.p, b) && !Locks.keepsOut(c.l, b, c.p)
+                        && c.l.getBlockEntity(b) instanceof Container box)
+                    for (int i = 0; i < box.getContainerSize(); i++)
+                        if (box.getItem(i).has(DataComponents.FOOD))
+                            return guide(c.p, b);
+        return false;
+    }
+    static boolean rough(Mob m) {
+        return m.getBlockStateOn().is(Blocks.GRAVEL) || m.getBlockStateOn().is(Blocks.POINTED_DRIPSTONE);
+    }
+    static void ride(EntityMountEvent e) {
+        if (!(e.getEntityMounting() instanceof ServerPlayer p)
+                || !(e.getEntityBeingMounted() instanceof AbstractHorse h))
+            return;
+        if (feat(p, "horse_whisper") && !h.isTamed()) {
+            if (e.isDismounting() && !p.isShiftKeyDown())
+                state(h).putUUID("thrown", p.getUUID());
+            if (e.isMounting() && state(h).hasUUID("thrown") && p.getUUID().equals(state(h).getUUID("thrown")))
+                h.tameWithName(p);
+        }
+        if (e.isMounting() && p.isSprinting() && feat(p, "mounting_leap"))
+            push(h, p.getDeltaMovement());
+    }
+    static void touch(PlayerInteractEvent.EntityInteract e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || !(e.getTarget() instanceof Animal m))
+            return;
+        if (feat(p, "milk_hand") && e.getItemStack().is(Items.BUCKET)
+                || feat(p, "shearer") && m instanceof Sheep && e.getItemStack().is(Items.SHEARS)) {
+            m.getNavigation().stop();
+            m.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 8, false, false));
+        }
+    }
+    static void drop(net.neoforged.neoforge.event.entity.item.ItemTossEvent e) {
+        if (e.getPlayer() instanceof ServerPlayer p && feat(p, "allay_friend"))
+            for (var a : near(p, net.minecraft.world.entity.animal.allay.Allay.class, 16))
+                if (a.hasLineOfSight(e.getEntity())) {
+                    a.getNavigation().moveTo(e.getEntity(), 1.3);
+                    start(e.getEntity(), "retrieve", 200);
+                    state(e.getEntity()).putUUID("back", p.getUUID());
+                    break;
+                }
+    }
+    static void tick(ServerPlayer p) {
+        if (p.getVehicle() instanceof AbstractHorse h) {
+            if (feat(p, "mule_sense") && owns(h, p) && h.onGround()
+                    && h.getDeltaMovement().horizontalDistanceSqr() > .001) {
+                BlockPos b = BlockPos.containing(h.position().add(h.getDeltaMovement().multiply(1, 0, 1).normalize()));
+                if (p.level().isEmptyBlock(b.below()) && p.level().isEmptyBlock(b.below(2))) {
+                    push(h, Vec3.ZERO);
+                    h.setZza(0);
+                }
+            }
+            if (feat(p, "hoof_pick") && rough(h) && ready(p, "hoof", 100))
+                tellSelf(p, "Stone underfoot");
+            if (feat(p, "calm_seat"))
+                h.setStanding(false);
+        }
+        if (active(p, "tow") && state(p).hasUUID("shell")
+                && p.serverLevel().getEntity(state(p).getUUID("shell")) instanceof Turtle t) {
+            if (!p.isInWater() || !p.getMainHandItem().isEmpty() || p.distanceTo(t) > 5)
+                start(p, "tow", 0);
+            else
+                push(p, t.position().subtract(p.position()).scale(.2).add(t.getDeltaMovement()));
+        }
+        if (!still(p) && active(p, "scarecrow"))
+            start(p, "scarecrow", 0);
+        if (p.tickCount % 20 != 0)
+            return;
+        if (feat(p, "broody")) {
+            ItemStack egg =
+                    p.getInventory().items.stream().filter(i -> i.is(Items.EGG)).findFirst().orElse(ItemStack.EMPTY);
+            if (egg.isEmpty())
+                state(p).remove("brood");
+            else if (!state(p).contains("brood"))
+                start(p, "brood", 24000);
+            else if (!active(p, "brood")) {
+                Chicken chick = EntityType.CHICKEN.create(p.level());
+                if (chick != null) {
+                    chick.setBaby(true);
+                    chick.moveTo(p.position());
+                    if (p.level().addFreshEntity(chick))
+                        egg.shrink(1);
+                }
+                state(p).remove("brood");
+            }
+        }
+        if (feat(p, "allay_friend"))
+            for (ItemEntity i : near(p, ItemEntity.class, 16))
+                if (active(i, "retrieve") && p.getUUID().equals(state(i).getUUID("back"))
+                        && !near(i, net.minecraft.world.entity.animal.allay.Allay.class, 3).isEmpty()) {
+                    i.teleportTo(p.getX(), p.getY(), p.getZ());
+                    i.playerTouch(p);
+                }
+        if (!any(p, "frog_friend", "fox_friend", "crow_friend", "bat_friend", "cat_friend", "dog_friend", "owl_friend",
+                    "toad_friend", "axolotl_friend", "armadillo_friend", "llama_friend", "scarecrow"))
+            return;
+        boolean sleep = p.isSleeping() || FeatRest.virtual(p);
+        boolean camp = sleep || close(p, home(p), 16)
+                || any(p, "frog_friend", "crow_friend", "bat_friend", "cat_friend", "owl_friend", "toad_friend")
+                        && find(p, 7, FeatKit::hearth) != null;
+        var list = near(p, Mob.class, 16);
+        boolean danger = list.stream().anyMatch(m -> m instanceof Enemy);
+        boolean cats = false, frogs = false;
+        for (Mob m : list) {
+            if (camp && m instanceof Cat cat && feat(p, "cat_friend") && FieldAnimals.ours(m, p)) {
+                cats = true;
+                if (m.distanceTo(p) > 2)
+                    m.getNavigation().moveTo(p, 1);
+                else
+                    cat.setLying(true);
+            }
+            if (m instanceof Llama && owns(m, p) && active(m, "pack") && m.distanceTo(p) > 4 && feat(p, "llama_friend"))
+                m.getNavigation().moveTo(p, 1.1);
+            if (!wild(m))
+                continue;
+            if (feat(p, "fox_friend") && m instanceof Fox && !m.getMainHandItem().isEmpty()) {
+                m.getNavigation().moveTo(p, 1.3);
+                if (m.distanceTo(p) < 3)
+                    give(p, m.getMainHandItem().split(1));
+            }
+            if (feat(p, "dog_friend") && m instanceof Wolf && p.serverLevel().isVillage(p.blockPosition())
+                    && m.getTarget() == null)
+                m.getNavigation().moveTo(p, 1);
+            if (feat(p, "armadillo_friend") && m instanceof Armadillo a && a.isScared())
+                a.rollOut();
+            if (feat(p, "axolotl_friend") && p.isInWater() && m instanceof Axolotl a) {
+                a.getNavigation().moveTo(p, 1);
+                if (p.isShiftKeyDown() && still(p))
+                    a.setPlayingDead(true);
+            }
+            if (active(p, "scarecrow") && (FieldAnimals.bird(m) || m instanceof Rabbit))
+                flee(m, p);
+            if (camp && m instanceof Frog && feat(p, "frog_friend")) {
+                frogs = true;
+                m.getNavigation().moveTo(p, 1);
+            }
+            if (camp && m instanceof Bat a && feat(p, "bat_friend") && !p.level().canSeeSky(p.blockPosition())) {
+                if (a.distanceTo(p) > 3)
+                    push(a, p.position().subtract(a.position()).normalize().scale(.25));
+                else
+                    a.setResting(true);
+                if (danger && p.isSleeping() && !feat(p, "heavy_sleeper"))
+                    p.stopSleepInBed(true, true);
+                if (danger && FeatRest.virtual(p)) {
+                    start(p, "asleep", 0);
+                    p.serverLevel().updateSleepingPlayerList();
+                }
+            }
+        }
+        for (Mob m : list)
+            if (cats && m instanceof Creeper || frogs && m instanceof Slime)
+                flee(m, p);
+        if (!camp)
+            return;
+        if (night(p) && danger && chance(p, "owl_friend")) {
+            sound(p, SoundEvents.PARROT_AMBIENT, .5f);
+            start(p, "owlCall", 30);
+        } else if (active(p, "owlCall"))
+            sound(p, SoundEvents.PARROT_AMBIENT, .5f);
+        if (any(p, "crow_friend", "toad_friend") && p.tickCount % 100 == 0) {
+            BlockPos door = find(p, 8, s -> s.is(BlockTags.DOORS));
+            if (door == null)
+                return;
+            if (feat(p, "crow_friend") && once(p, "crow_friend", 1))
+                p.serverLevel().addFreshEntity(new ItemEntity(p.level(), door.getX() + .5, door.getY() + .2,
+                        door.getZ() + .5, new ItemStack(Items.IRON_NUGGET)));
+            if (feat(p, "toad_friend")) {
+                for (Frog f : near(p, Frog.class, 12)) walk(f, door);
+                var sky = com.cybersicilian.exile_core.world.weather.Sky.outlook(p.serverLevel(), door);
+                if (!sky.raining() && sky.next().name().equals("RAIN") && sky.inTicks() < 2400)
+                    sound(p, SoundEvents.FROG_AMBIENT, 1);
+            }
+        }
+    }
+}

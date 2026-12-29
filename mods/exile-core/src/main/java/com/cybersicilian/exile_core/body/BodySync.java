@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_core.body;
 
 import com.cybersicilian.exile.rules.body.BodyPart;
+import com.cybersicilian.exile.rules.body.Sickness;
+import com.cybersicilian.exile.rules.body.Sicknesses;
 import com.cybersicilian.exile_core.ExileCore;
 import java.util.Arrays;
 import net.minecraft.network.FriendlyByteBuf;
@@ -38,6 +40,22 @@ public record BodySync(boolean present, float[] fractions, int bandaged, int spl
             });
 
     public static final BodySync EMPTY = new BodySync(false, filled(1f), 0, 0, 0, 0, false, false);
+
+    // Preserve the low sickness bits and packet shape. The upper half marks field care, with
+    // no countdown traffic. An older save or packet has no relief flags.
+    private static final int CARE_SHIFT = 16;
+
+    static int conditions(Sicknesses illnesses) {
+        int mask = 0;
+        for (Sickness s : illnesses.active()) {
+            int bit = 1 << s.ordinal();
+            mask |= bit;
+            if (illnesses.relieved(s)) mask |= bit << CARE_SHIFT;
+        }
+        return mask;
+    }
+
+    public boolean relieved(Sickness s) { return (sick & (1 << (CARE_SHIFT + s.ordinal()))) != 0; }
 
     private static float[] filled(float v) {
         float[] f = new float[BodyPart.values().length];

@@ -133,21 +133,35 @@ public final class TownShopGameTest {
         s.market().addTreasury(-s.market().treasury());
         if (!s.entity().getOffers().isEmpty()) helper.fail("No stock and no coin should leave nothing to trade");
         if (!TownShop.keeps(helper.getLevel(), s.person().id)) helper.fail("A sold-out butcher still keeps a shop");
-        // The jobless hawk a basket of what the town has to spare and ask after what it is short of (#2280 part 1, #3456),
-        // and keep a shop while the basket holds something. This town's books also carry whatever other tests left in
-        // the stores on its wide ground (the offers above counted them in), so it had goods to spare and the old check
-        // read a full basket as a shop. With nothing of any good on the books and no coin to buy with, there is no basket.
-        for (String good : java.util.List.copyOf(s.market().stockView().keySet())) s.market().setStock(good, 0);
-        s.market().addTreasury(-s.market().treasury());
+        // Even if the stall has no offers, the local counter can still take market goods.
         s.person().profession = null;
-        if (TownShop.keeps(helper.getLevel(), s.person().id)) {
-            String books = String.valueOf(new java.util.TreeMap<>(s.market().stockView()));   // before open() counts the stores in
-            StringBuilder basket = new StringBuilder();
-            for (MerchantOffer o : TownShop.open(helper.getLevel(), s.person().id).offers()) {
-                basket.append(' ').append(o.getCostA()).append(" for ").append(o.getResult()).append(';');
-            }
-            helper.fail("The jobless keep no shop in a town with nothing to spare and no coin (the basket, with the stores counted in:"
-                    + basket + " treasury " + s.market().treasury() + ", books when asked " + books + ")");
+        for (String good : java.util.List.copyOf(s.market().stockView().keySet())) s.market().setStock(good, 0);
+        if (!TownShop.keeps(helper.getLevel(), s.person().id)) helper.fail("A bare town still has a selling counter");
+        s.person().grownOn = s.town().settlement.day + 1;
+        if (TownShop.keeps(helper.getLevel(), s.person().id)) helper.fail("A child cannot take over the counter");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "town_shop_bare")
+    public static void theLocalCounterCanSellGoodsWithNoOffersOrTreasury(GameTestHelper helper) {
+        Shop1 s = shop(helper, "butcher");
+        helper.setBlock(STORE, Blocks.AIR);
+        s.person().profession = null;
+        s.market().addTreasury(-s.market().treasury());
+        ServerPlayer player = customer(helper, 0);
+        s.entity().setTradingPlayer(player);
+        try {
+            MerchantMenu menu = new MerchantMenu(1, player.getInventory(), s.entity());
+            player.containerMenu = menu;
+            helper.assertTrue(menu.getOffers().isEmpty(), "A fresh bare counter has no sale or bid lots");
+            com.cybersicilian.exile_core.shop.ShopCounter.of(menu).setItem(0, new ItemStack(goods("grain"), 3));
+            long paid = com.cybersicilian.exile_core.shop.CounterTrade.settle(player, menu, true);
+            helper.assertTrue(paid > 0 && Purse.balance(player) == paid, "The ordinary counter pays for market goods");
+            helper.assertTrue(com.cybersicilian.exile_core.shop.ShopCounter.of(menu).isEmpty(), "The grain was taken");
+            helper.assertTrue(s.market().treasury() == 0, "An empty treasury never pays out");
+        } finally {
+            s.entity().setTradingPlayer(null);
+            player.containerMenu = player.inventoryMenu;
         }
         helper.succeed();
     }

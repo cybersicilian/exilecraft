@@ -73,19 +73,19 @@ public final class RecipeRack {
         Set<Item> present = new HashSet<>();
         for (Source src : pool) account(src.stack(), have, present);
         for (ItemStack s : stump.items()) account(s, have, present);
-        CraftGrid grid = stump.grid();
+        CraftGrid grid = usableGrid(stump);
         boolean tray = stump.kind().tray();
         List<RackPayloads.Card> ready = new ArrayList<>(), shortOne = new ArrayList<>();
         for (RecipeHolder<CraftingRecipe> h : level.getRecipeManager().getAllRecipesFor(RecipeType.CRAFTING)) {
             CraftingRecipe r = h.value();
-            List<int[]> cells = layout(r, stump);
+            List<int[]> cells = tray ? TrayWork.layout(r, stump) : layout(r, grid);
             if (cells == null || !StationAssignments.INSTANCE.allows(stump.station(), h, reg)) continue;
             List<Ingredient> ings = ingredients(r);
             if (checked(r)) {
                 for (Item kind : kinds(pool, ings.get(0))) {
                     Plan plan = plan(pool, ings, 1, kind);
                     ItemStack out = plan.sets() == 0 ? ItemStack.EMPTY : assembled(r, grid, cells, plan.kinds(), level);
-                    if (!out.isEmpty()) ready.add(new RackPayloads.Card(h.id(), out, true, kind, side(r, 0, kind, out, present)));
+                    if (!out.isEmpty()) ready.add(new RackPayloads.Card(h.id(), out, true, kind, side(r, ings, 0, kind, out, present, cells, stump.size())));
                 }
                 continue;
             }
@@ -100,8 +100,9 @@ public final class RecipeRack {
             }
             boolean can = missing == 0 && (tray ? plan(pool, laid(ings, cells), 1, null).sets() > 0 : have.canCraft(r, null));
             if (missing == 0 && !can) absent |= bit(firstShort(pool, ings));   // there in kind, not in number
-            if (can) ready.add(new RackPayloads.Card(h.id(), out.copy(), true, Items.AIR, side(r, 0, null, out, present)));
-            else if (missing <= 1) shortOne.add(new RackPayloads.Card(h.id(), out.copy(), false, Items.AIR, side(r, absent, null, out, present)));
+            if (missing > 1) continue;
+            BoardSide slip = side(r, ings, absent, null, out, present, tray ? null : cells, stump.size());
+            (can ? ready : shortOne).add(new RackPayloads.Card(h.id(), out.copy(), can, Items.AIR, slip));
         }
         List<RackPayloads.Card> cards = new ArrayList<>(ready);
         cards.addAll(shortOne);
@@ -169,20 +170,19 @@ public final class RecipeRack {
 
     private static long bit(int k) { return k < 0 || k >= Long.SIZE ? 0 : 1L << k; }
 
-    /**
-     * A card's slip: a shaped recipe in its own shape, any other in rows of three, the {@code absent} ingredients in
-     * shade, each cell showing the kinds in reach that it takes (a checked recipe's {@code kind} alone).
-     */
-    private static BoardSide side(CraftingRecipe r, long absent, @Nullable Item kind, ItemStack out, Set<Item> present) {
-        boolean shaped = r instanceof ShapedRecipe;
+    /** A grid slip follows the exact placement used by the ghost and the click. Trays keep their ingredient bill. */
+    private static BoardSide side(CraftingRecipe r, List<Ingredient> inputs, long absent, @Nullable Item kind, ItemStack out, Set<Item> present,
+                                  @Nullable List<int[]> placement, int size) {
+        boolean shaped = placement == null && r instanceof ShapedRecipe;
         List<BoardSide.Cell> cells = new ArrayList<>();
         int k = 0;
-        for (Ingredient ing : shaped ? r.getIngredients() : ingredients(r)) {
+        for (Ingredient ing : shaped ? r.getIngredients() : inputs) {
             if (ing.isEmpty()) { cells.add(BoardSide.Cell.GAP); continue; }
             ItemStack[] kinds = kind != null && ing.test(new ItemStack(kind)) ? new ItemStack[]{new ItemStack(kind)} : ing.getItems();
             cells.add(BoardSide.cell(kinds, 1, present::contains, (absent & bit(k++)) == 0));
         }
         List<ItemStack> results = List.of(out.copy());
+        if (placement != null) return new BoardSide(size, diagram(size, placement, cells, BoardSide.Cell.GAP), results);
         return shaped ? new BoardSide(((ShapedRecipe) r).getWidth(), cells, results) : BoardSide.listed(cells, results);
     }
 
@@ -325,18 +325,36 @@ public final class RecipeRack {
             return grid.place(shape);
         }
         if (recipe instanceof ShapelessRecipe || checked(recipe)) {
-            int n = ingredients(recipe).size();
-            List<int[]> owned = grid.ownedCells();
-            if (n == 0 || n > owned.size()) return null;
-            return recipe instanceof ShapelessRecipe || recipe.canCraftInDimensions(grid.ringCap(), grid.ringCap()) ? owned.subList(0, n) : null;
+            if (!(recipe instanceof ShapelessRecipe) && !recipe.canCraftInDimensions(grid.ringCap(), grid.ringCap())) return null;
+            return shapeless(grid, ingredients(recipe).size());
         }
         return null;
+    }
+
+    @Nullable
+    static List<int[]> shapeless(CraftGrid grid, int count) {
+        if (count <= 0 || count > grid.size()) return null;
+        return grid.ownedCells().subList(0, count);
+    }
+
+    /** Put filled inputs (in recipe order) at their actual coordinates, keeping gaps and offsets for display. */
+    public static <T> List<T> diagram(int size, List<int[]> placement, List<T> inputs, T gap) {
+        List<T> slots = new ArrayList<>(Collections.nCopies(size * size, gap));
+        for (int i = 0; i < placement.size(); i++) {
+            int[] cell = placement.get(i);
+            slots.set(cell[0] * size + cell[1], inputs.get(i));
+        }
+        return slots;
+    }
+
+    private static CraftGrid usableGrid(CraftingStumpBlockEntity stump) {
+        return new CraftGrid(stump.size(), stump.usableCells());
     }
 
     /** The station's layout for a recipe: a tray's places ({@link TrayWork#layout}) or the grid's cells. */
     @Nullable
     public static List<int[]> layout(CraftingRecipe recipe, CraftingStumpBlockEntity stump) {
-        return stump.kind().tray() ? TrayWork.layout(recipe, stump) : layout(recipe, stump.grid());
+        return stump.kind().tray() ? TrayWork.layout(recipe, stump) : layout(recipe, usableGrid(stump));
     }
 
     /** The ingredients someone lays: all but the one a tray station stands in for itself ({-1, -1} in {@code cells}). */

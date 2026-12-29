@@ -222,6 +222,12 @@ physical station (a Create press, a Tinkers smeltery) is its own station: use it
 Principles steer design; they are aims, not gates. A family weighs them when it settles a piece, and nothing fails a
 check for falling short of one.
 
+**Earned comfort.** Keep a local way to meet an immediate need. Ask what a better tool lets someone leave
+unattended, bring home, keep fresh or do in fewer trips. Teach a technique once, then use the same part in
+different trades. A woven panel can catch fish, screen rainwater and wash ore. When a settlement needs a dozen,
+give its builders a reason to run the loom. If a step offers no choice, teaches no useful skill and saves no
+later work, fold it into the craft. See [household progression](DESIGN-CALLS.md#household-progression-2026-12-28-3794).
+
 **Many roads, each distinct** (Ian, 2026-11-30: "For each 'problem' - especially at later tiers - you should consider
 having multiple orthogonal ways to approach solving that problem for players, and ideally facilitate emergent and
 creative gameplay", then "The multiple solutions thing should be a principle, not a rule, and methods should feel
@@ -412,7 +418,7 @@ JSON), tags, worldgen and nested jars (`jarjar`); Minecraft's own is `1.21.1.jso
 | `accessories` | artifacts, simplehats, terra_curio; Terra Curio's Terraria accessories keep their verbs, its duplicates of Artifacts and Tide merge, its stat-only ones are cut and its workshop gives way to the stump's combinations (#1296); the accessory pool, combinations and affixes are Exile Core and Exile Tinkers (docs/accessories.md) |
 | `vanilla` | minecraft, tradingpost; every vanilla item, block, mob, structure, recipe and loot table |
 | `fauna` | alexsmobs, magnumtorch, naturalist, duckling, friendsandfoes, enderzoology, endermanoverhaul, creeperoverhaul, variantsandventures, spawn, species, codxlib, resourcefulconfig, crittersandcompanions, hybrid_birds, ribbits, moremobvariants, hapi, yet_another_config_lib_v3, animal_feeding_trough, teallib, mobs_of_mythology; the wild and hostile mob mods, wired into food, hides, Alchemy, jars and cages, Tinkers and the bestiary (`families/fauna.md`) |
-| `working-parts` | (none) Exile Core parts for formed workshops. See [materials and working faces](../../tools/multiblocks/README.md). |
+| `working-parts` | (Exile Core parts for formed workshops, see [materials and working faces](../../tools/multiblocks/README.md)) |
 | `wiring` | (none: the wires and facades are Exile Core's own blocks, and `exile_core`, like every `exile_*` namespace, is under no family); Exile Core's energy wires and facades (`docs/wiring-conduits.md`, matrix `exile_core:wiring` and `exile_core:facades`); Ender IO and Ender Core left the pack on 30 Nov 2026 (#1230), and the ledger keeps its `enderio` cut row |
 | `computers` | computercraft, cccbridge; CC: Tweaked's computers (Act 3), turtles and colour tier (Act 4); tool turtles take Tinkers tools, no crafting turtle (`families/computers.md`, #534) |
 | `warfare` | superbwarfare; Superb Warfare shaped around base defence: fortifications, traps, crewed guns and self-aiming towers, vehicles late (Acts 9-10); its hand guns, perks, ores and gear cut (`docs/warfare.md`) |

@@ -77,10 +77,18 @@ public final class CompanyNet {
      */
     public record Mark(String name, double x, double z, float health) {
         public static final float NO_HEALTH = -1;
+        public static final String FLARE = "\u2726 ";
+        public boolean flare() { return name.startsWith(FLARE); }
     }
 
     /** Server to client, each second: where the viewer's party members are, for the compass bar and the minimap. */
     public record Marks(List<Mark> marks) implements CustomPacketPayload {
+        public static final int LIMIT = 64;
+
+        public Marks {
+            marks = List.copyOf(marks.subList(0, Math.min(LIMIT, marks.size())));
+        }
+
         public static final Type<Marks> TYPE = payloadType("company_marks");
         public static final StreamCodec<FriendlyByteBuf, Marks> CODEC = StreamCodec.of(
                 (b, m) -> {
@@ -93,7 +101,8 @@ public final class CompanyNet {
                     }
                 },
                 b -> {
-                    int n = Math.min(b.readVarInt(), 64);
+                    int n = b.readVarInt();
+                    if (n < 0 || n > LIMIT) throw new io.netty.handler.codec.DecoderException("Invalid company mark count");
                     List<Mark> out = new ArrayList<>(n);
                     for (int i = 0; i < n; i++) out.add(new Mark(b.readUtf(64), b.readDouble(), b.readDouble(), b.readFloat()));
                     return new Marks(out);

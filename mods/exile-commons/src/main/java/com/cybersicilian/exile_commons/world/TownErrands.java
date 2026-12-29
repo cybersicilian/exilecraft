@@ -11,6 +11,7 @@ import com.cybersicilian.exile_commons.town.Settlement;
 import com.cybersicilian.exile_commons.town.Townsperson;
 import com.cybersicilian.exile_core.ask.AskStars;
 import com.cybersicilian.exile_core.ask.Asks;
+import com.cybersicilian.exile_core.ask.QuestPins;
 import com.cybersicilian.exile_core.ask.Errands;
 import com.cybersicilian.exile_core.ask.Places;
 import com.cybersicilian.exile_core.calendar.WorldCalendar;
@@ -130,8 +131,23 @@ public final class TownErrands {
         for (Errands.Promise p : Errands.get(player.server).promises(Characters.id(player)).values()) {
             Ask a = p.ask();
             if (a.want().isEmpty() || a.due() < today) continue;   // saved before the tracker, or lapsed and not yet charged
-            out.add(new Asks.Held(a, Component.literal(p.name()), (p.to() != null ? carryTo(player, p) : where(player, a.town(), p.from())), icon(a),
-                    p.to() == null ? ready(player, a) : CarryTransfer.ready(player, p)));
+            boolean carry = p.to() != null;
+            boolean ready = carry ? CarryTransfer.ready(player, p) : ready(player, a);
+            UUID from = ready && !carry ? null : p.from();
+            Component where = carry ? carryTo(player, p) : where(player, a.town(), from);
+            Asks.Held row = new Asks.Held(a, Component.literal(p.name()), where, icon(a), ready);
+            // A parcel names its recipient town in from. A fetch turns home once the goods are in hand.
+            UUID at = carry || !ready ? from : a.town();
+            if (at != null) {
+                var town = SettlementData.get(player.server).town(at);
+                if (town.isPresent()) {
+                    var t = town.get();
+                    Component label = carry ? where : row.giver().copy().append(" · ").append(where);
+                    row = row.at(t.dimension, t.center.getX(), t.center.getZ(), label,
+                            ready ? QuestPins.Rank.RETURN : QuestPins.Rank.TRAVEL);
+                }
+            }
+            out.add(row);
         }
         return out;
     }

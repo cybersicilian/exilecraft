@@ -49,7 +49,7 @@ station file (`data/exile_core/exile/stations/prep_table.json`):
 - What it makes goes through `Cooking.dishCooked` (skill `cooking`), so the dish trains Cooking and carries the cook's
   grade. Cells of ring 3 cost copper, as on the stump. The recipe-card rack works as on the stump.
 - It is the kitchen's `prep` appliance, so a Cook's Table beside it counts it.
-- Recipe: two wooden slabs on two logs, at the stump. Its art is a placeholder (stripped oak) until the block-art pass.
+- Recipe: two planks over a wooden frame and a log, at the stump. Its art is a placeholder (stripped oak) until the block-art pass.
 
 Counted from the installed jars on 2026-11-29: 175 dish recipes move (106 cooked, 60 complex, 9 campfire). 62 raw-tier
 grid recipes stay, and 11 of those are named for the table.

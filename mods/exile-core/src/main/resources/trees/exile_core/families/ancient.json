@@ -1,0 +1,11 @@
+{
+  "only_if_loaded": "alexscaves",
+  "common_species": "exile_core:ancient",
+  "common_leaves": "exile_core:ancient",
+  "primitive_log": "minecraft:jungle_log",
+  "max_branch_radius": 16,
+  "lang_overrides": {
+    "branch": "Ancient Tree"
+  },
+  "generate_stripped_branch": false
+}

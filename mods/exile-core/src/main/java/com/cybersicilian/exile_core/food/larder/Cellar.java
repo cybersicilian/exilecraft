@@ -76,6 +76,11 @@ final class Cellar {
     static Mode mode(int option) { return Mode.values()[Math.floorMod(option, Mode.values().length)]; }
 
     static Vessels vessels(ServerLevel level, BlockPos centre) {
+        return scan(level, centre, null);
+    }
+
+    /** A courier needs both groups. A display needs only vessels and skips capability lookups. */
+    private static Vessels scan(ServerLevel level, BlockPos centre, List<HubStores.Bin> bins) {
         List<PicklingCrockBlockEntity> crocks = new ArrayList<>();
         List<LarderBlockEntity> larders = new ArrayList<>();
         List<BlockEntity> ferments = new ArrayList<>();
@@ -84,6 +89,7 @@ final class Cellar {
             if (be instanceof PicklingCrockBlockEntity c) crocks.add(c);
             else if (be instanceof LarderBlockEntity l) larders.add(l);
             else if (be != null && Ferment.any(be)) ferments.add(be);
+            else if (bins != null && be != null) HubStores.collect(level, p, be, bins);
         }
         return new Vessels(crocks, larders, ferments);
     }
@@ -128,8 +134,8 @@ final class Cellar {
      * kept going. Else why it waits.
      */
     private static String plan(ServerLevel level, BlockPos hub, CompoundTag cellar, Mode mode) {
-        Vessels v = vessels(level, hub);
-        List<HubStores.Bin> bins = cupboards(level, hub);
+        List<HubStores.Bin> bins = new ArrayList<>();
+        Vessels v = scan(level, hub, bins);
         CompoundTag kinds = cellar.getCompound(KINDS);
         for (PicklingCrockBlockEntity c : v.crocks()) {
             if (!c.food().isEmpty()) kinds.putString(key(c), BuiltInRegistries.ITEM.getKey(c.food().getItem()).toString());

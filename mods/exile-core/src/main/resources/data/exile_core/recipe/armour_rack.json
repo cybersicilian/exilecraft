@@ -2,16 +2,19 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "SCS",
-    " S ",
+    " JC",
+    " F ",
     "PPP"
   ],
   "key": {
-    "S": {
-      "tag": "c:rods/wooden"
+    "J": {
+      "item": "exile_core:wooden_peg"
     },
     "C": {
       "tag": "exile_core:cordage"
+    },
+    "F": {
+      "item": "exile_core:wooden_frame"
     },
     "P": {
       "tag": "minecraft:planks"

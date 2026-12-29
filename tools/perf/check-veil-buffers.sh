@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # Java 21. No game. Default checks routing and launcher settings. --gl runs hidden
-# desktop OpenGL instead of the launcher checks. --mac measures the hidden fixture.
+# desktop OpenGL instead of the launcher checks. --mac measures reloads, --mac-start the first load.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 case "${2:-}" in
-    ""|--gl|--mac) ;;
+    ""|--gl|--mac|--mac-start) ;;
     *) exit 2 ;;
 esac
 game=$(cd "${1:?Pass the managed .minecraft directory}" && pwd)
@@ -53,6 +53,7 @@ compile=(javac -J-XX:TieredStopAtLevel=1 -J-Xmx224m -J-XX:ActiveProcessorCount=1
 "${compile[@]}" -cp "$cp" -d "$out" "$root/$core"/compat/{DeferredScreens,RegistrySuppliers,StateTraitLayout,StateViews}.java \
     "$core"/mixin/compat/{CompatMixinPlugin,veil/VeilBufferAccess,veil/VeilBuffersMixin,veil/VeilOwnershipMixin}.java \
     "$root"/tools/perf/{frames/OfflineMixin,options/CheckOptimizationOptions,options/LoadingModList,options/ModFileInfo}.java \
+    "$core"/client/perf/TargetBindings.java "$root"/tools/perf/InstalledAssets.java \
     "$root"/tools/perf/caves/{Window,Minecraft}.java tools/perf/veil/*.java
 jvm=(java -ea -Xmx192m -XX:+UseSerialGC -XX:TieredStopAtLevel=1 -XX:ActiveProcessorCount=1)
 if [[ -z ${2:-} ]]; then
@@ -70,9 +71,9 @@ cd "$out"
 for mode in off sable veil auto; do
     "${jvm[@]}" -cp "$out:$cp" WeaveVeil "$mode"
 done
-if [[ ${2:-} == --mac ]]; then
+if [[ ${2:-} == --mac || ${2:-} == --mac-start ]]; then
     [[ $(uname -s) == Darwin ]] || exit 2
-    PYTHONPATH="$root/tools/perf" python3 -B "$perf/veil/measure_veil.py" "$out:$cp"
+    PYTHONPATH="$root/tools/perf" python3 -B "$perf/veil/measure_veil.py" "$out:$cp" "$2"
 elif [[ ${2:-} == --gl ]]; then
     if [[ $(uname -s) == Darwin ]]; then jvm+=(-XstartOnFirstThread); fi
     for mode in off auto; do

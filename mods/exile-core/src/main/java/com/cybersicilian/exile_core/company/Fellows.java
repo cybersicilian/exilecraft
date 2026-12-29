@@ -51,8 +51,11 @@ public final class Fellows {
     public static void init(IEventBus modBus, ModContainer container) {
         CompanyConfig.register(container);
         CompanyNet.init(modBus);
+        PartyTradeNet.init(modBus);
+        PartyTrade.init();
         if (net.neoforged.fml.loading.FMLEnvironment.dist == net.neoforged.api.distmarker.Dist.CLIENT) {
             com.cybersicilian.exile_core.company.client.CompanyClient.init(modBus);
+            com.cybersicilian.exile_core.company.client.PartyTradeScreen.initClient();
         }
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent e) -> {
             if (e.getEntity() instanceof ServerPlayer p) saw(p);

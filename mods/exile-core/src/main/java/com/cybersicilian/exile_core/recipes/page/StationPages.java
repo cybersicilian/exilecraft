@@ -4,12 +4,18 @@ import static com.cybersicilian.exile_core.recipes.page.Paper.*;
 
 import com.cybersicilian.exile.rules.CraftGrid;
 import com.cybersicilian.exile_core.crafting.CraftingRegistry;
+import com.cybersicilian.exile_core.crafting.CraftingStumpBlockEntity;
+import com.cybersicilian.exile_core.crafting.RecipeRack;
 import com.cybersicilian.exile_core.crafting.StationAssignments;
+import com.cybersicilian.exile_core.crafting.StationKind;
+import com.cybersicilian.exile_core.ledger.client.LedgerRecipes;
+import com.cybersicilian.exile_core.ledger.client.LedgerScreen;
 import com.cybersicilian.exile_core.recipes.PageKind;
 import com.cybersicilian.exile_core.recipes.Things;
 import java.util.ArrayList;
 import java.util.List;
 import javax.annotation.Nullable;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.network.chat.Component;
@@ -21,6 +27,8 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.ShapedRecipe;
 import net.minecraft.world.item.crafting.ShapelessRecipe;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
 
 /**
  * The crafting grid's recipes, sorted by the station that makes them ({@code exile/stations}): your own hands (the
@@ -34,12 +42,13 @@ final class StationPages {
     private static final ResourceLocation INLAY = Paper.id("textures/block/crafting_stump_inlay.png");
 
     /**
-     * A shaped or shapeless crafting recipe as a {@code side} x {@code side} list (row-major; side 3 up to a 3x3, else
-     * the recipe's longer side, up to 6 for {@code exile_core:shaped}) plus its shape; null for special recipes.
+     * A shaped or shapeless crafting recipe as a {@code side} x {@code side} list (row-major for shapes, input order for
+     * shapeless recipes). The side is at least 3, or
+     * the recipe's longer side (up to 6 for {@code exile_core:shaped}). Special recipes have no grid.
      */
-    record Grid(List<Things> cells, int width, int height, boolean shapeless, Things output, int side) {
+    record Grid(List<Things> cells, int width, int height, boolean shapeless, Things output, int side, @Nullable CraftingRecipe recipe) {
         Grid(List<Things> cells, int width, int height, boolean shapeless, Things output) {
-            this(cells, width, height, shapeless, output, 3);
+            this(cells, width, height, shapeless, output, 3, null);
         }
 
         int used() {
@@ -48,30 +57,26 @@ final class StationPages {
             return n;
         }
 
-        /**
-         * Where each filled cell goes on your own 3x3 grid, in input order: a shaped recipe's own places, a shapeless
-         * one's in ring order (the top-left cell, then the 2x2, then the 3x3), so it fills the smallest ring it can.
-         */
+        // The hand grid grows from the top left. Finish each square before using the next ring.
+        private static final int[] SHAPELESS_ORDER = {0, 1, 3, 4, 2, 5, 6, 7, 8};
+
+        /** The same physical slot for the diagram and autofill, preserving ingredient order. */
+        int slot(int i) { return shapeless ? SHAPELESS_ORDER[i] : i; }
+
         int[] ownCells() {
             int[] out = new int[used()];
             int k = 0;
-            if (!shapeless) {
-                for (int i = 0; i < 9; i++) if (!cells.get(i).isEmpty()) out[k++] = i;
-                return out;
-            }
-            for (int ring = 1; ring <= 3 && k < out.length; ring++) {
-                for (int i = 0; i < 9 && k < out.length; i++) if (CraftGrid.ringOf(i / 3, i % 3) == ring) out[k++] = i;
-            }
+            for (int i = 0; i < cells.size(); i++) if (!cells.get(i).isEmpty()) out[k++] = slot(i);
             return out;
         }
 
         /** Cells of the outer ring (row or column 3) the recipe needs, set into the top-left corner. */
         int outerCells() {
             if (side > 3) return 0;
-            if (shapeless) return Math.max(0, used() - 4);
             int n = 0;
-            for (int r = 0; r < 3; r++) for (int c = 0; c < 3; c++) {
-                if ((r == 2 || c == 2) && !cells.get(r * 3 + c).isEmpty()) n++;
+            for (int i = 0; i < cells.size(); i++) {
+                int cell = slot(i);
+                if (CraftGrid.ringOf(cell / side, cell % side) == 3 && !cells.get(i).isEmpty()) n++;
             }
             return n;
         }
@@ -89,13 +94,13 @@ final class StationPages {
                 while (cells.size() < side * side) cells.add(Things.EMPTY);
                 List<Ingredient> ings = shaped.getIngredients();
                 for (int r = 0; r < h; r++) for (int c = 0; c < w; c++) cells.set(r * side + c, Things.of(ings.get(r * w + c)));
-                return new Grid(cells, w, h, false, Things.of(out), side);
+                return new Grid(cells, w, h, false, Things.of(out), side, recipe);
             }
             if (recipe instanceof ShapelessRecipe) {
                 List<Ingredient> ings = recipe.getIngredients();
                 if (ings.size() > 9) return null;
                 for (int i = 0; i < ings.size(); i++) cells.set(i, Things.of(ings.get(i)));
-                return new Grid(cells, 3, 3, true, Things.of(out));
+                return new Grid(cells, 3, 3, true, Things.of(out), 3, recipe);
             }
             return null;
         }
@@ -149,6 +154,8 @@ final class StationPages {
         private final boolean byHandToo;
         private final StationAssignments.Cost cost;
         private final Component inlay;
+        private long lastCells;
+        @Nullable private PageSheet targeted;
 
         Stump(PageKind category, ResourceLocation id, Grid grid, boolean byHandToo, StationAssignments.Cost cost) {
             super(category, id, Math.max(128, grid.side() * 18 + 74), grid.side() * 18 + 10);
@@ -163,13 +170,40 @@ final class StationPages {
             outputs.add(grid.output());
         }
 
+        /** World Ledger only. Inventory pages must keep matching hand autofill, even while looking at a stump. */
         @Override
-        protected void draw(PageSheet w) {
+        protected PageSheet sheet() {
+            Minecraft mc = Minecraft.getInstance();
+            if (grid.side() != 3 || grid.recipe() == null || kind() != CorePages.STUMP || mc.level == null
+                    || !(mc.screen instanceof LedgerScreen) || LedgerRecipes.parent() != null
+                    || !(mc.hitResult instanceof BlockHitResult hit) || hit.getType() != HitResult.Type.BLOCK
+                    || !(mc.level.getBlockEntity(hit.getBlockPos()) instanceof CraftingStumpBlockEntity stump)
+                    || stump.kind() != StationKind.STUMP) return super.sheet();
+            long bits = stump.usableCells();
+            if (bits != lastCells) {
+                lastCells = bits;
+                targeted = null;
+                CraftGrid surface = new CraftGrid(3, bits);
+                List<int[]> placement = RecipeRack.layout(grid.recipe(), surface);
+                if (placement != null && placement.size() == inputs.size()) {
+                    targeted = new PageSheet(width, height);
+                    drawGrid(targeted, surface, RecipeRack.diagram(3, placement, inputs, Things.EMPTY));
+                }
+            }
+            return targeted == null ? super.sheet() : targeted;
+        }
+
+        @Override
+        protected void draw(PageSheet w) { drawGrid(w, null, null); }
+
+        private void drawGrid(PageSheet w, @Nullable CraftGrid surface, @Nullable List<Things> placed) {
             int side = grid.side(), span = side * 18, x = span + 10;
             if (side > 3) benchTop(w, side);
-            else stumpTop(w, grid.outerCells() > 0);
-            for (int r = 0; r < side; r++) for (int c = 0; c < side; c++) {
-                w.addSlot(grid.cells().get(r * side + c), 6 + c * 18, 6 + r * 18).drawBack(side > 3);
+            else stumpTop(w, surface != null ? surface : grid.outerCells() > 0 ? CraftGrid.square(3) : null);
+            for (int i = 0; i < grid.cells().size(); i++) {
+                int cell = placed == null ? grid.slot(i) : i;
+                Things input = placed == null ? grid.cells().get(i) : placed.get(i);
+                w.addSlot(input, 6 + cell % side * 18, 6 + cell / side * 18).drawBack(side > 3);
             }
             if (grid.shapeless()) {
                 w.addTexture(Plate.SHAPELESS, x + 2, 4);
@@ -182,7 +216,7 @@ final class StationPages {
                 w.addDrawable(x + 46, 4, 16, 16, (g, mx, my, d) -> HAND_ICON.draw(g, 0, 0));
                 w.addTooltipText(List.of(tr("stump.by_hand_too")), x + 46, 4, 16, 16);
             }
-            if (inlay != null) inkWrapped(w, inlay, 4, span + 10, 120, RED_INK);
+            if (placed == null && inlay != null) inkWrapped(w, inlay, 4, span + 10, 120, RED_INK);
         }
 
         Grid grid() { return grid; }
@@ -241,16 +275,16 @@ final class StationPages {
         w.addDrawable(4, 4, s, s, (g, mx, my, d) -> g.fill(0, 0, s, s, 0xFF3A2414));
     }
 
-    /** The stump's top at (4, 4), a little wider than its 3x3, with the outer ring drawn inlaid when {@code outer}. */
-    private static void stumpTop(PageSheet w, boolean outer) {
+    /** The stump's top at (4, 4), a little wider than its 3x3, with only the available outer cells edged in brass. */
+    private static void stumpTop(PageSheet w, @Nullable CraftGrid surface) {
         Block top = CraftingRegistry.STUMPS.containsKey("oak") ? CraftingRegistry.STUMPS.get("oak").get() : null;
         w.addDrawable(4, 4, 58, 58, (g, mx, my, d) -> {
             g.fill(0, 0, 58, 58, 0xFF3A2414);
             if (top != null) drawBlockTop(g, top, 1, 1, 56, 56);
-            if (!outer) return;
+            if (surface == null) return;
             // the outer ring inlaid, as the stump shows it, edged in brass so it reads at a glance
             for (int r = 0; r < 3; r++) for (int c = 0; c < 3; c++) {
-                if (r != 2 && c != 2) continue;
+                if ((r != 2 && c != 2) || !surface.owns(r, c)) continue;
                 g.blit(INLAY, 2 + c * 18, 2 + r * 18, 0, 0, 18, 18, 18, 18);
                 frame(g, 2 + c * 18, 2 + r * 18, 18, 18, BRASS);
             }
@@ -284,7 +318,7 @@ final class StationPages {
 
         @Override
         protected void draw(PageSheet w) {
-            stumpTop(w, true);
+            stumpTop(w, CraftGrid.square(3));
             if (!coins.isEmpty()) w.addSlot(coins, 72, 8).appendTooltip(tr("stump.inlay_pay"));
             w.addTexture(Plate.EMPTY_ARROW, 70, 30);
             w.addSlot(stump, 98, 28).catalyst(true);

@@ -11,6 +11,7 @@ import com.cybersicilian.exile.rules.body.BodyPart;
 import com.cybersicilian.exile.rules.body.Sickness;
 import com.cybersicilian.exile.rules.body.Treatments;
 import com.cybersicilian.exile.rules.body.Treatments.Treatment;
+import com.cybersicilian.exile_core.alchemy.AlchemyStock;
 import com.cybersicilian.exile_core.body.BodyClientState;
 import com.cybersicilian.exile_core.body.BodyInit;
 import com.cybersicilian.exile_core.body.BodySync;
@@ -164,7 +165,7 @@ final class BodyPage {
         int x = c.rx(), y = c.top() + 20;
         c.header(tr("condition"), x);
         int from = y;
-        for (Sickness k : Sickness.values()) if ((s.sick() & 1 << k.ordinal()) != 0) y = sickness(c, k, x, y);
+        for (Sickness k : Sickness.values()) if ((s.sick() & 1 << k.ordinal()) != 0) y = sickness(c, k, s.relieved(k), x, y);
         if (s.noSprint()) y = state(c, effect(MobEffects.MOVEMENT_SLOWDOWN), tr("no_sprint"), x, y);
         if (s.blur() > 0.01f) y = state(c, effect(MobEffects.BLINDNESS), tr("blurred"), x, y);
         if (GrimeSync.shownGrimy(p)) y = state(c, (g, ix, iy) -> g.renderItem(new ItemStack(Items.MUD), ix + 1, iy + 1), tr("grimy"), x, y);
@@ -173,7 +174,7 @@ final class BodyPage {
     }
 
     /** A sickness: its drop as the HUD shows it, its name and what it does, then what cures it. Returns the y under it. */
-    private static int sickness(LedgerCtx c, Sickness k, int x, int y) {
+    private static int sickness(LedgerCtx c, Sickness k, boolean relieved, int x, int y) {
         GuiGraphics g = c.g();
         g.pose().pushPose();
         g.pose().translate(x + 4, y + 3, 0);
@@ -183,7 +184,7 @@ final class BodyPage {
         LedgerInk.text(g, c.font(), Component.translatable("exile_core.body.sickness." + k.id()), x + 22, y + 5, RED_INK);
         int at = x + w();
         List<Component> does = new ArrayList<>();
-        if (k.nausea) at = does(does, c, effect(MobEffects.CONFUSION), "nausea", at, y);
+        if (k.nausea && !relieved) at = does(does, c, effect(MobEffects.CONFUSION), "nausea", at, y);
         if (k.slows) at = does(does, c, effect(MobEffects.MOVEMENT_SLOWDOWN), "slow", at, y);
         if (k.drainsStamina) at = does(does, c, (gg, ix, iy) -> gg.blitSprite(LedgerScreen.sprite("stat/stamina"), ix + 1, iy + 1, 16, 16), "stamina", at, y);
         if (k.slowsHealing) does(does, c, (gg, ix, iy) -> gg.blitSprite(ResourceLocation.withDefaultNamespace("hud/heart/withered_full"), ix + 4, iy + 4, 9, 9), "healing", at, y);
@@ -194,6 +195,19 @@ final class BodyPage {
             c.hot().add(x, y + 19, 18, 18, LedgerRecipes.making(cure), List.of(cure.getHoverName(), LedgerRecipes.makingTip()));
         int under = LedgerInk.wrap(g, c.font(), tr("cure." + k.cure.name().toLowerCase(Locale.ROOT)), x + 22, y + 23, w() - 22, FADED);
         y = Math.max(y + 37, under + 2);
+        var herb = AlchemyStock.remedy(k);
+        if (herb != null) {
+            ItemStack dose = herb.getDefaultInstance();
+            g.renderItem(dose, x + 1, y);
+            Component label = tr(relieved ? "herb.taken" : "herb.ready", dose.getHoverName());
+            int bottom = LedgerInk.wrap(g, c.font(), label, x + 22, y + 4, w() - 22, INK);
+            int height = Math.max(18, bottom - y + 2);
+            c.hot().add(x, y, w(), height, null, List.of(herb.found(),
+                    Component.translatable("exile_core.herb." + k.id()),
+                    Component.translatable(relieved ? "exile_core.herb.once" : "exile_core.herb.use"),
+                    Component.translatable("exile_core.herb.tonic"), Component.translatable("exile_core.herb.grind")));
+            y += height;
+        }
         g.fill(x, y, x + w(), y + 1, PAPER_EDGE);
         return y + 3;
     }

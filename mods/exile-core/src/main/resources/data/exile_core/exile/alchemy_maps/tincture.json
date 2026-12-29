@@ -702,6 +702,15 @@
       "xp": 21
     },
     {
+      "id": "fever_tonic",
+      "kind": "draught",
+      "x": -2.65,
+      "y": 5.65,
+      "z": 0,
+      "radius": 1.5,
+      "xp": 6
+    },
+    {
       "id": "life_flask_3",
       "kind": "flask",
       "x": 3.42,

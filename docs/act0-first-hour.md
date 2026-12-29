@@ -24,6 +24,39 @@ Ledger: `mechanic:exile_tinkers:act0_first_hour` and the binding rows in `docs/p
 | 14 | Drying rack, tanning | a stick, a cordage, two planks; a raw hide and two bark strips | Stump, free 2x2: stick and cordage over two planks of a wood make that wood's **drying rack**. A raw hide with two bark strips is a **barked hide**; hung on the rack it dries to **leather** (about 8 minutes; sun, wind and a fire below speed it, rain on an open rack stops it). A raw hide hung bare dries to three rawhide strips. Meat dries to jerky, herbs for tea |
 | 15 | Fire, clay, storage | bow drill (sticks and cordage); clay from riverbanks | Campfire, then clay forming and a pit kiln: **crocks and jars** for food |
 
+## First shelter
+
+A fresh 2×2 stump fits every step. For a door, a bed and a rack, gather 11 sticks (including the one to carve),
+2 matching planks, 6 withies, 8 loose plant fibres and 7 cordage. Each cordage takes 3 more fibres or 2 rushes.
+
+- **A Little Joinery.** Sneak-use a stick on solid ground. Sneak-use the untouched carving to cycle to pegs.
+  Sweep the knife around the outline. One stick gives four pegs. Set one over cordage for each rope hinge.
+- **Frame of Reference.** Lay two sticks above a stick and cordage. Make three wooden frames.
+- **Over and Under.** Use grown coppice stools in the grove with an empty hand. Lay a pair of withies on one
+  diagonal of the stump and two plant fibres on the other. Weave three panels.
+- **Shut the World Out.** Put two rope hinges in the left column and a frame over a panel on the right.
+  Hang the wattle door in a two-block opening.
+- **Hanging Out.** Place a rack (stick and cordage over two planks). Dry plant fibre twice for straw stuffing.
+- **Off the Ground.** Lay two panels over two lots of stuffing. Place the mattress and cordage over two frames.
+  Set the straw bed inside, light the room and use the bed to claim **A Home**.
+
+The Wake Lodge, trapper lodges and wayside camps use straw beds. Wattle doors hang at the lodge and rustic huts.
+Craft and place your own pieces for the two shelter advancements.
+
+### Fitted joinery
+
+Use a 3×3 stump for these independent recipes. Dry one raw hide on the rack for three rawhide strips,
+enough for the latch and both mattress straps. You can leave the first-night furniture in place.
+
+| Row | Plank door | Wool bed |
+| --- | --- | --- |
+| Top | Rope hinge · plank · wooden peg | Three matching wool |
+| Middle | Wooden frame · plank · plank | Rawhide strip · woven panel · rawhide strip |
+| Bottom | Rope hinge · plank · rawhide strip | Plank · wooden frame · plank |
+
+Match all four door planks. Framed doors take framed cubes in the same places. A metal door takes
+a lever between two copper ingots beside two columns of its metal. Each recipe makes one piece.
+
 ## A late arrival at the Hall
 
 Ask the Caretaker about spares. An icon on the question shows what another player left. Open it with an

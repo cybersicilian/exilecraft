@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_core.hud.client;
 
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.food.ReserveView;
+import com.cybersicilian.exile_core.food.client.FoodClient;
 import com.cybersicilian.exile_core.body.client.BodyClient;
 import com.cybersicilian.exile_core.body.client.HudFigure;
 import com.cybersicilian.exile_core.ledger.client.LedgerHud;
@@ -301,11 +303,22 @@ public final class HudPlate {
         VITAL_GLYPHS.put(row.id, r.glyph());
         VITAL_COLOURS.put(row.id, r.colour());
         int dx = shake(r, now), sense = Senses.selfAwareness();
-        float shown = ease(row.id, Fidelity.felt(r.fraction(), sense), dt), breath = r.low() ? pulse(now, 900) : 0f;
+        boolean food = row.id.equals(FoodClient.CALORIES);
+        float fraction = food ? ReserveView.visible(r.fraction(), CrownLayout.BAR_W - CrownLayout.CELL_W - 1) : r.fraction();
+        float shown = ease(row.id, Fidelity.felt(fraction, sense), dt), breath = r.low() ? pulse(now, 900) : 0f;
         int colour = Bezel.mix(r.colour(), 0xFFE0C8, breath * 0.45f);
         HudWing.Band b = new HudWing.Band(top, CrownLayout.BAR_W, shown, colour);
         HudWing.band(g, w, h, left, b, r.glyph(), cell(r, breath), dx);
-        HudWing.label(g, w, h, left, b, name(row.id), labelAlpha(row.id, now));
+        if (food && LedgerHud.state().reserve() >= 0) HudWing.divisions(g, w, h, left, b, dx, Fidelity.steps(sense));
+        int alpha = labelAlpha(row.id, now);
+        if (alpha > 8) {
+            var label = name(row.id);
+            if (food) {
+                var detail = FoodClient.label();
+                if (Minecraft.getInstance().font.width(detail) <= w / 2 - HudWing.labelOffset(h, b) - 2) label = detail;
+            }
+            HudWing.label(g, w, h, left, b, label, alpha);
+        }
         float ahead = Fidelity.ahead(r.fraction(), trend(row.id, r.fraction(), now));
         if (Fidelity.foresees(sense) && !Float.isNaN(ahead)) HudWing.mark(g, w, h, left, b, ahead, dx, DuskArt.argb(Dusk.GILT_HI, 150));
     }

@@ -5,6 +5,7 @@ import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.event.NicheActs;
 import it.unimi.dsi.fastutil.ints.IntList;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -19,6 +20,8 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -72,7 +75,7 @@ public final class ReagentBrews {
     /** A flare: who threw it, where it burst, and the game tick it fades. */
     public record Flare(UUID by, ResourceKey<Level> dimension, double x, double z, long until) {}
 
-    private static final List<Flare> FLARES = new CopyOnWriteArrayList<>();
+    private static final List<Flare> FLARES = new ArrayList<>(); // server thread only
     /** A soured block and the block it was. */
     private static final Map<Block, Block> SOURS = new ConcurrentHashMap<>();
     /** Mod-installed sour-ground purifiers called per block by {@link #SALT_WASH} (e.g. Frontier's {@code Harmonizers::tune}). */
@@ -82,6 +85,7 @@ public final class ReagentBrews {
 
     static void init() {
         EntityTicks.server(PathfinderMob.class, ReagentBrews::keepOut);
+        NeoForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> FLARES.clear());
     }
 
     /** For whatever sours the land (#13): the salt wash turns {@code sour} back into {@code clean}, keeping its state. */
@@ -198,17 +202,16 @@ public final class ReagentBrews {
         level.addFreshEntity(new FireworkRocketEntity(level, at.getX() + 0.5, at.getY() + 1, at.getZ() + 0.5, rocket));
         if (by != null) {
             long now = level.getGameTime();
-            FLARES.removeIf(f -> f.until() <= now);
             FLARES.add(new Flare(by.getUUID(), level.dimension(), at.getX() + 0.5, at.getZ() + 0.5, now + FLARE_TICKS));
         }
     }
 
-    /** The live flares {@code by} threw in {@code level}, for the compass bar (company FellowEvents). */
-    public static List<Flare> flares(ServerLevel level, UUID by) {
-        if (FLARES.isEmpty()) return List.of();
-        long now = level.getGameTime();
-        List<Flare> out = new ArrayList<>();
-        for (Flare f : FLARES) if (f.by().equals(by) && f.dimension().equals(level.dimension()) && f.until() > now) out.add(f);
-        return out;
+    /** One expiry pass and index per company update, instead of a global scan per viewer and party member. */
+    public static Map<UUID, List<Flare>> liveFlares(long now) {
+        if (FLARES.isEmpty()) return Map.of();
+        FLARES.removeIf(f -> f.until() <= now);
+        Map<UUID, List<Flare>> byOwner = new HashMap<>();
+        for (var f : FLARES.reversed()) byOwner.computeIfAbsent(f.by(), ignored -> new ArrayList<>()).add(f);
+        return byOwner;
     }
 }

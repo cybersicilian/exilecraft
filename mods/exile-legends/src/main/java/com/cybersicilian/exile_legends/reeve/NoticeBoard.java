@@ -8,6 +8,7 @@ import com.cybersicilian.exile_commons.world.BuildAsks;
 import com.cybersicilian.exile_commons.world.ErrandBoard;
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_core.ask.Asks;
+import com.cybersicilian.exile_core.ask.QuestPins;
 import com.cybersicilian.exile_core.calendar.WorldCalendar;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
@@ -222,6 +223,13 @@ public final class NoticeBoard {
                 "", p.remaining(), p.lot().payment(p.remaining()), 0, false, p.ready());
     }
 
+    static Asks.Held handIn(Asks.Held row, Optional<SettlementData.Town> town) {
+        if (!row.ready() || town.isEmpty()) return row;
+        var t = town.get();
+        return row.at(t.dimension, t.center.getX(), t.center.getZ(),
+                row.giver().copy().append(" · ").append(row.where()), QuestPins.Rank.RETURN);
+    }
+
     /** The asks {@code player} took on at a board and that still stand, for the quest tracker (#2683), bounties last. */
     static List<Asks.Held> held(ServerPlayer player) {
         MinecraftServer server = player.server;
@@ -233,10 +241,11 @@ public final class NoticeBoard {
             UUID reeve = data.reeve(a.town);
             Component giver = reeve == null ? Component.translatable("block.exile_legends.notice_board")
                     : Component.literal(FolkData.get(server).name(reeve));
-            String where = SettlementData.get(server).town(a.town).map(t -> t.settlement.name).orElse(null);
+            var town = SettlementData.get(server).town(a.town);
+            String where = town.map(t -> t.settlement.name).orElse(null);
             ItemStack icon = icon(a.commodity).copyWithCount(Math.max(1, Math.min(99, a.remaining())));
-            out.add(new Asks.Held(a.asAsk(reeve), giver, where == null ? Component.empty() : Component.literal(where), icon,
-                    carried(player, a) >= a.remaining()));
+            out.add(handIn(new Asks.Held(a.asAsk(reeve), giver, where == null ? Component.empty() : Component.literal(where),
+                    icon, carried(player, a) >= a.remaining()), town));
         }
         out.addAll(Bounties.held(player));
         out.addAll(GreatHunts.held(player));

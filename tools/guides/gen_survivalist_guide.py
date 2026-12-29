@@ -73,8 +73,8 @@ PAGES = [
      "posts in a rectangle. Connect all four with cordage and close the loop. Stack blocks inside."),
     # new pages go last: a book already handed out keeps its page count, so its pages stay in place (#370)
     ("Going",
-     "Use a clay toilet or sneak and use a composter empty-handed. If you wait too long, wash in water or "
-     "rain. Spread Night Soil on crops to restore nutrients."),
+     "When the pot appears, sneak and use the top of a grass block, dirt or sand empty-handed. A composter "
+     "works too. Use a clay toilet without sneaking. Feed crops with Night Soil. Wash in water or rain after accidents."),
 ]
 
 BOOK = Book(

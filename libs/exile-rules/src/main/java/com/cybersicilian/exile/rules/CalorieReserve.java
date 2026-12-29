@@ -20,9 +20,12 @@ public final class CalorieReserve {
     /** How fast this body burns, against a Human's 1: every cost is scaled by it. Set anew while play goes on, never saved. */
     public void setBurn(double burn) { this.burn = Math.max(0, burn); }
 
+    /** Cost after this body's burn modifier, before checking the available reserve. */
+    public double scaledCost(double base) { return base * burn; }
+
     /** Spends {@code cost} calories if there are enough; returns whether the work happened. */
     public boolean trySpend(double cost) {
-        double due = cost * burn;
+        double due = scaledCost(cost);
         if (due <= 0) return true;
         if (calories < due) return false;
         calories -= due;
@@ -31,7 +34,7 @@ public final class CalorieReserve {
 
     /** Spends what it can (movement drains even when low); returns what was actually spent. */
     public double drain(double cost) {
-        double spent = Math.min(calories, Math.max(0, cost * burn));
+        double spent = Math.min(calories, Math.max(0, scaledCost(cost)));
         calories -= spent;
         return spent;
     }

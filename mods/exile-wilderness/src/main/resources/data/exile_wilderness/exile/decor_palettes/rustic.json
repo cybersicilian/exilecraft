@@ -8,7 +8,7 @@
     "desk": ["handcrafted:{wood}_desk", "furniture:{wood}_desk", {"block": "minecraft:lectern", "fallback": true}],
     "shelf": ["handcrafted:{wood}_shelf", "candlelight:{wood}_shelf", {"block": "minecraft:bookshelf", "fallback": true}],
     "cupboard": ["handcrafted:{wood}_cupboard", "furniture:{wood}_cabinet", "farmersdelight:{wood}_cabinet", {"block": "minecraft:barrel", "fallback": true}],
-    "bed": [{"block": "handcrafted:{wood}_fancy_bed", "state": {"part": "foot"}}, {"block": "minecraft:brown_bed", "fallback": true}],
+    "bed": [{"block": "meadow:straw_bed", "state": {"part": "foot"}}, {"block": "minecraft:brown_bed", "fallback": true}],
     "rug": [{"block": "farmersdelight:canvas_rug", "weight": 2}, "supplementaries:doormat", {"block": "minecraft:brown_carpet", "fallback": true}],
     "lamp_hanging": [{"block": "mcwlights:chain_lantern", "state": {"hanging": "true"}}, {"block": "mcwlights:covered_lantern", "state": {"hanging": "true"}}, {"block": "minecraft:lantern", "state": {"hanging": "true"}, "fallback": true}],
     "lamp_table": ["mcwlights:copper_low_candle_holder", "mcwlights:iron_low_candle_holder", {"block": "minecraft:candle", "fallback": true}],
@@ -20,7 +20,7 @@
     "post": [{"block": "minecraft:{wood}_fence", "fallback": true}],
     "rail": ["mcwfences:{wood}_picket_fence", {"block": "minecraft:{wood}_fence", "fallback": true}],
     "window": ["mcwwindows:{wood}_window", "hearth_and_timber:{wood}_window", {"block": "minecraft:glass_pane", "fallback": true}],
-    "door": [{"block": "mcwdoors:{wood}_barn_door", "state": {"half": "lower"}}, {"block": "mcwdoors:{wood}_classic_door", "state": {"half": "lower"}}, {"block": "minecraft:air", "fallback": true}],
+    "door": [{"block": "exile_core:wattle_door", "state": {"half": "lower"}}, {"block": "minecraft:spruce_door", "fallback": true}],
     "roof": ["mcwroofs:{wood}_roof", {"block": "minecraft:{wood}_stairs", "fallback": true}],
     "roof_ridge": ["mcwroofs:{wood}_top_roof", {"block": "minecraft:dark_oak_planks", "fallback": true}]
   }

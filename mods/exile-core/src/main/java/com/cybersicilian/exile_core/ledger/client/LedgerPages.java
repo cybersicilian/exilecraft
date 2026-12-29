@@ -18,7 +18,9 @@ public final class LedgerPages {
         /** In Nature, after Fishing: what grows and breeds. */
         NATURE(Spread.ADDED_NATURE),
         /** In the World, after the Library: the lie of the land. */
-        WORLD(Spread.ADDED_WORLD);
+        WORLD(Spread.ADDED_WORLD),
+        /** Towns, next to Places. */
+        TOWNS(Spread.ADDED_TOWNS);
 
         private final Spread spread;
 
@@ -49,6 +51,13 @@ public final class LedgerPages {
     private static final Map<Spread, Page> PAGES = new EnumMap<>(Spread.class);
 
     private LedgerPages() {}
+
+    /** A world interaction can turn straight to the corresponding page. */
+    public static void open(Slot slot) {
+        if (!shown(slot.spread)) return;
+        LedgerScreen.lastSpread = slot.spread;
+        LedgerClient.open();
+    }
 
     /** Registers {@code page} in {@code slot}, from a mod's client setup; a slot takes one page. */
     public static synchronized void add(Slot slot, Page page) {

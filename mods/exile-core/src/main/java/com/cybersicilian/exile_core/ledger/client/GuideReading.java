@@ -47,6 +47,7 @@ final class GuideReading {
     private final List<ItemStack> icons = new ArrayList<>();
     private int chapter, page, pages, width, wrapped = -1;
     private boolean reveal;
+    private final GuidesPage.Cursor<Section> cursor = new GuidesPage.Cursor<>();
 
     GuideReading(GuideIndex.Entry entry, GuideReferences references, boolean fromIndex, Runnable contents) {
         this.entry = entry;
@@ -98,15 +99,20 @@ final class GuideReading {
         Section current = book.sections.get(chapter);
         if (reveal) {
             int at = kept.indexOf(current);
-            if (at >= 0) search.scroll().reveal(at, rows);
+            if (at >= 0) {
+                cursor.select(at, current);
+                search.scroll().reveal(at, rows);
+            }
             reveal = false;
         }
         int from = search.scroll().from(kept.size(), rows, x, y, w(), bottom - y);
+        cursor.visible(kept, from, rows);
         if (kept.isEmpty()) c.wrap(tr("guides.none"), x, y, FADED);
         for (int i = from; i < Math.min(kept.size(), from + rows); i++, y += 12) {
             Section s = kept.get(i);
             int n = index.get(s.id());
             if (s == current) c.g().fill(x, y - 2, x + w(), y + 9, PAPER_SHADE);
+            if (s == cursor.selection()) c.g().fill(x, y - 2, x + 2, y + 9, RED_INK);
             c.right(Integer.toString(n + 1), x + 23, y, BRASS_DARK);
             List<Link> films = lessons(s);
             int play = films.isEmpty() ? 0 : 15;
@@ -194,9 +200,9 @@ final class GuideReading {
         c.g().drawCenteredString(c.font(), number, x + w() / 2, bottom, FADED);
     }
 
-    void chooseFirst() {
+    void chooseSelected() {
         search.focus(false);
-        if (!search.kept().isEmpty()) select(index.get(search.kept().getFirst().id()), 0);
+        if (cursor.selection() != null) select(index.get(cursor.selection().id()), 0);
     }
 
     private void select(int n, int offset) {
@@ -226,6 +232,7 @@ final class GuideReading {
     }
 
     boolean key(int key) {
+        if (cursor.move(key, search.kept(), search.scroll())) return true;
         if (key == GLFW.GLFW_KEY_SPACE && !book.sections.isEmpty()) {
             List<Link> films = lessons(book.sections.get(chapter));
             if (films.isEmpty()) return false;
@@ -234,8 +241,8 @@ final class GuideReading {
         }
         switch (key) {
             case GLFW.GLFW_KEY_ESCAPE, GLFW.GLFW_KEY_BACKSPACE -> back();
-            case GLFW.GLFW_KEY_RIGHT, GLFW.GLFW_KEY_DOWN, GLFW.GLFW_KEY_PAGE_DOWN -> turn(1);
-            case GLFW.GLFW_KEY_LEFT, GLFW.GLFW_KEY_UP, GLFW.GLFW_KEY_PAGE_UP -> turn(-1);
+            case GLFW.GLFW_KEY_RIGHT, GLFW.GLFW_KEY_PAGE_DOWN -> turn(1);
+            case GLFW.GLFW_KEY_LEFT, GLFW.GLFW_KEY_PAGE_UP -> turn(-1);
             default -> { return false; }
         }
         return true;

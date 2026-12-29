@@ -131,11 +131,11 @@ public final class FlawVerbs {
         if (p.isCreative() || p.isSpectator()) return;
         if (has(p, KINDLED)) burnOn(p);
         if (has(p, OLD_WOUND) && Sky.wetFromSky(p.level(), p.blockPosition())) slow(p, 60, 0, true);
-        if (has(p, AFRAID_OF_THE_DARK) && p.level().getMaxLocalRawBrightness(BlockPos.containing(p.getEyePosition())) <= DARK_AT) {
+        if (has(p, AFRAID_OF_THE_DARK) && !com.cybersicilian.exile_core.skills.FeatCalls.steady(p) && p.level().getMaxLocalRawBrightness(BlockPos.containing(p.getEyePosition())) <= DARK_AT) {
             CharacterVerbs.sap(p, true);
         }
         if (has(p, VERTIGO) && p.onGround() && atDrop(p)) slow(p, 30, 2, true);
-        if (has(p, JUMPY) && p.getRandom().nextInt(STARTLE_SECONDS) == 0) startle(p);
+        if (has(p, JUMPY) && !has(p,"stone_face") && !has(p,"veteran_s_calm") && p.getRandom().nextInt(STARTLE_SECONDS) == 0) startle(p);
         if (has(p, CLAUSTROPHOBIC) && narrow(p)) TIGHT.add(p.getUUID());
         else TIGHT.remove(p.getUUID());
         if (has(p, ROOTLESS) && !p.level().canSeeSky(p.blockPosition().above())) {
@@ -220,7 +220,7 @@ public final class FlawVerbs {
     private static void blisters(ServerPlayer p) {
         AttributeInstance speed = p.getAttribute(Attributes.BLOCK_BREAK_SPEED);
         if (speed == null) return;
-        Digging d = has(p, SOFT_HANDS) ? DIGGING.get(p.getUUID()) : null;
+        Digging d = has(p, SOFT_HANDS) && !has(p,"blister_proof") ? DIGGING.get(p.getUUID()) : null;
         boolean sore = d != null && p.level().getGameTime() - d.last() < REST_TICKS && d.last() - d.since() > BLISTER_TICKS;
         if (!sore) {
             speed.removeModifier(BLISTERS);
@@ -273,7 +273,7 @@ public final class FlawVerbs {
             StrikeVerbs.spend(p, JUMPY, FLINCH_EVERY);
             Stamina.spend(p, Stamina.ROLL_COST);
         }
-        if (e.getNewDamage() >= FUMBLE_AT && has(p, BUTTERFINGERS) && StrikeVerbs.ready(p, BUTTERFINGERS)) {
+        if (e.getNewDamage() >= FUMBLE_AT && has(p, BUTTERFINGERS) && !com.cybersicilian.exile_core.skills.FeatTools.secure(p) && StrikeVerbs.ready(p, BUTTERFINGERS)) {
             if (p.getMainHandItem().isEmpty()) {
                 Stamina.spend(p, Stamina.ROLL_COST);
                 StrikeVerbs.spend(p, BUTTERFINGERS, FUMBLE_EVERY);

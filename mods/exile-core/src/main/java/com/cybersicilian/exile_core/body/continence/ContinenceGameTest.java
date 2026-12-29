@@ -5,6 +5,7 @@ import com.cybersicilian.exile_core.ExileCore;
 import com.mojang.authlib.GameProfile;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
@@ -16,8 +17,11 @@ import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ComposterBlock;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.neoforged.neoforge.registries.datamaps.builtin.NeoForgeDataMaps;
@@ -54,6 +58,45 @@ public final class ContinenceGameTest {
         AABB box = new AABB(helper.absolutePos(rel)).inflate(2);
         return helper.getLevel().getEntities(EntityType.ITEM, box, e -> e.getItem().is(ExileContinence.NIGHT_SOIL.get()))
                 .stream().mapToInt(e -> e.getItem().getCount()).sum();
+    }
+
+    private static void useTop(ServerPlayer p, BlockPos at) {
+        var hit = new BlockHitResult(Vec3.atCenterOf(at).add(0, 0.5, 0), Direction.UP, at, false);
+        NeoForge.EVENT_BUS.post(new PlayerInteractEvent.RightClickBlock(p, InteractionHand.MAIN_HAND, at, hit));
+    }
+
+    @GameTest(template = "empty")
+    public static void openGroundWorksAsSoonAsThePotAppears(GameTestHelper helper) {
+        Arena.whenLoaded(helper, new BlockPos(-3, 0, -3), new BlockPos(5, 6, 5), () -> {
+            double minimum = ContinenceEvents.CFG.minimumToGo();
+            ServerPlayer p = goer(helper, minimum - 0.01);
+            BlockPos at = helper.absolutePos(SPOT);
+            helper.setBlock(SPOT, Blocks.GRASS_BLOCK);
+            helper.setBlock(SPOT.above(), Blocks.AIR);
+            p.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+            int before = nightSoilNear(helper, SPOT.above());
+            p.setShiftKeyDown(true);
+            try {
+                useTop(p, at);
+                helper.assertTrue(ContinenceEvents.state(p).meter().fill() == minimum - 0.01, "Too early to go");
+                ContinenceEvents.state(p).set(minimum);
+                p.setShiftKeyDown(false);
+                useTop(p, at);
+                helper.assertTrue(ContinenceEvents.state(p).meter().fill() == minimum, "Standing use must pass");
+                p.setShiftKeyDown(true);
+                helper.setBlock(SPOT.above(), Blocks.STONE);
+                useTop(p, at);
+                helper.assertTrue(ContinenceEvents.state(p).meter().fill() == minimum, "Ground must be open");
+                helper.setBlock(SPOT.above(), Blocks.AIR);
+                useTop(p, at);
+                helper.assertTrue(ContinenceEvents.state(p).meter().fill() == 0, "Bare ground should empty the meter");
+                helper.assertTrue(!p.hasEffect(ExileContinence.SOILED), "Going outside is not an accident");
+                helper.assertTrue(nightSoilNear(helper, SPOT.above()) == before + 1, "Expected one Night Soil");
+            } finally {
+                p.setShiftKeyDown(false);
+            }
+            helper.succeed();
+        });
     }
 
     @GameTest(template = "empty")

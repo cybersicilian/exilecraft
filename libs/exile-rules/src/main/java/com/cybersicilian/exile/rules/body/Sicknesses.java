@@ -14,6 +14,22 @@ public final class Sicknesses {
     private final Map<Sickness, Double> exposure = new EnumMap<>(Sickness.class);
     private final Map<Sickness, Double> remaining = new EnumMap<>(Sickness.class);
 
+    private final Set<Sickness> relieved = EnumSet.noneOf(Sickness.class);
+
+    /** One course of field care per bout. Leave the illness active for its full cure. */
+    public boolean relieve(Sickness s) {
+        if (!active(s) || !relieved.add(s)) return false;
+        remaining.put(s, remaining(s) / 2);
+        return true;
+    }
+
+    public boolean relieved(Sickness s) { return relieved.contains(s); }
+
+    private void end(Sickness s) {
+        remaining.remove(s);
+        relieved.remove(s);
+    }
+
     /** Adds exposure; returns true when this sets the sickness in. */
     public boolean expose(Sickness s, double amount, BodyConfig cfg) {
         if (amount <= 0 || active(s)) return false;
@@ -44,7 +60,7 @@ public final class Sicknesses {
         Set<Sickness> cured = EnumSet.noneOf(Sickness.class);
         for (Sickness s : Sickness.values()) {
             if (s.cure == cure && active(s)) {
-                remaining.remove(s);
+                end(s);
                 exposure.remove(s);
                 cured.add(s);
             }
@@ -73,7 +89,7 @@ public final class Sicknesses {
         }
         Double r = remaining.get(s);
         if (r != null && seconds > 0) {
-            if (r - seconds <= 0) remaining.remove(s); else remaining.put(s, r - seconds);
+            if (r - seconds <= 0) end(s); else remaining.put(s, r - seconds);
             changed = true;
         }
         return changed;
@@ -87,7 +103,7 @@ public final class Sicknesses {
             if (r == null) continue;
             double left = r - seconds;
             if (left <= 0) {
-                remaining.remove(s);
+                end(s);
                 ended.add(s);
             } else {
                 remaining.put(s, left);
@@ -97,6 +113,10 @@ public final class Sicknesses {
     }
 
     public boolean active(Sickness s) { return remaining.containsKey(s); }
+
+    // Package-private views for the penalty calculation. Public callers receive a snapshot.
+    Set<Sickness> current() { return remaining.keySet(); }
+    Set<Sickness> eased() { return relieved; }
 
     public Set<Sickness> active() {
         Set<Sickness> out = EnumSet.noneOf(Sickness.class);
@@ -110,6 +130,11 @@ public final class Sicknesses {
 
     /** Restores saved state. */
     public void restore(Sickness s, double exposureValue, double remainingSeconds) {
+        restore(s, exposureValue, remainingSeconds, false);
+    }
+
+    public void restore(Sickness s, double exposureValue, double remainingSeconds, boolean wasRelieved) {
+        if (wasRelieved && remainingSeconds > 0) relieved.add(s);
         if (exposureValue > 0) exposure.put(s, exposureValue);
         if (remainingSeconds > 0) remaining.put(s, remainingSeconds);
     }

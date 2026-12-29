@@ -24,12 +24,42 @@ final class GuidesPage {
     GuidesPage(LedgerScreen ledger) {
         references = new GuideReferences(ledger, books, this::open);
     }
-    private Runnable first;
+    private final Cursor<Entry> cursor = new Cursor<>();
+
+    /** Keep keyboard focus inside the visible page after a wheel scroll or a filter change. */
+    static final class Cursor<T> {
+        private int at, rows = 1;
+        private T selected;
+
+        void visible(List<T> kept, int from, int count) {
+            rows = count;
+            if (kept.isEmpty()) {
+                at = 0;
+                selected = null;
+                return;
+            }
+            if (at < from || at >= Math.min(kept.size(), from + count) || kept.get(at) != selected)
+                at = from;
+            selected = kept.get(at);
+        }
+
+        boolean move(int key, List<T> kept, ListScroll scroll) {
+            if (key != GLFW.GLFW_KEY_DOWN && key != GLFW.GLFW_KEY_UP) return false;
+            if (!kept.isEmpty()) {
+                at = Math.clamp(at + (key == GLFW.GLFW_KEY_DOWN ? 1 : -1), 0, kept.size() - 1);
+                selected = kept.get(at);
+                scroll.reveal(at, rows);
+            }
+            return true;
+        }
+
+        T selection() { return selected; }
+        void select(int row, T item) { at = row; selected = item; }
+    }
 
     ListSearch<?> activeSearch() { return reading == null ? search : reading.search; }
 
     void draw(LedgerCtx c) {
-        first = null;
         if (reading != null) {
             reading.draw(c);
             return;
@@ -43,6 +73,7 @@ final class GuidesPage {
         y = Math.max(y, top + 27) + 4;
         List<Entry> kept = search.kept();
         if (kept.isEmpty()) {
+            cursor.visible(kept, 0, 1);
             c.wrap(tr("guides.empty"), x, y, FADED);
             return;
         }
@@ -55,10 +86,9 @@ final class GuidesPage {
         int from = search.scroll().from(kept.size(), step, x, y, right + w() - x, c.bottom() - y);
         int end = Math.min(kept.size(), from + step);
         int split = full >= 0 ? full : fold(kept, from, end, lines);
+        cursor.visible(kept, from, step);
         column(c, kept, from, split, x, y);
         column(c, kept, split, end, right, y);
-        Entry lead = kept.get(from);
-        first = () -> open(lead);
         search.scroll().arrows(c.g(), c.font(), x, c.bottom() - 9, step, c.hot());
         c.right(tr("guides.range", from + 1, end, kept.size()).getString(), right + w(), c.bottom() - 9, FADED);
     }
@@ -98,6 +128,10 @@ final class GuidesPage {
                 c.g().fill(left + 19 + c.font().width(label), row + 5, left + w(), row + 6, PAPER_EDGE);
                 row += 11;
             }
+            if (book == cursor.selection()) {
+                c.g().fill(left, row, left + w(), row + 10, PAPER_SHADE);
+                c.text(Component.literal("›"), left + 3, row + 1, RED_INK);
+            }
             String mod = fit(c, book.mod(), w() / 3);
             int edge = left + w() - c.font().width(mod);
             String title = fit(c, book.title().getString(), edge - left - 22);
@@ -132,11 +166,11 @@ final class GuidesPage {
 
     boolean key(int key, int scan, int modifiers) {
         if (key == GLFW.GLFW_KEY_ENTER || key == GLFW.GLFW_KEY_KP_ENTER) {
-            if (reading != null) reading.chooseFirst();
-            else if (first != null) first.run();
+            if (reading != null) reading.chooseSelected();
+            else if (cursor.selection() != null) open(cursor.selection());
             return true;
         }
         if (activeSearch().keyPressed(key, scan, modifiers)) return true;
-        return reading != null && reading.key(key);
+        return reading != null ? reading.key(key) : cursor.move(key, search.kept(), search.scroll());
     }
 }
