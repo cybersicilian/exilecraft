@@ -71,8 +71,11 @@ public record ServiceLink(BlockPos core, BlockPos target, Direction side, Resour
     ServiceBook.Tier effectiveTier(ServerLevel level, ServiceBook.Module module) {
         var base = tier(level, core);
         var yard = ServiceYards.plan(this, module);
-        if (yard == null || yard.missing(level, this) != null) return base;
-        return new ServiceBook.Tier(Math.min(4, base.scale() + .5), Math.min(4, base.units() + 1));
+        boolean built = yard != null && yard.missing(level, this) == null;
+        boolean boosted = ServiceBoost.remaining(level, this, module) > 0;
+        if (!built && !boosted) return base;
+        return new ServiceBook.Tier(Math.min(4, base.scale() + (built ? .5 : 0) + (boosted ? 1 : 0)),
+                Math.min(4, base.units() + (built ? 1 : 0)));
     }
 
     /** Called only for an observer in the existing perimeter scan. An adjacent machine cannot borrow another face. */

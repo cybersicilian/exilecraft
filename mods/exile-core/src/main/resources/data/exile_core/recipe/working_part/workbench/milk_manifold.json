@@ -8,7 +8,7 @@
   ],
   "key": {
     "C": {
-      "item": "minecraft:spruce_log"
+      "item": "create:mechanical_pump"
     },
     "A": {
       "item": "exile_core:bronze_rod"

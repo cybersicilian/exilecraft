@@ -8,7 +8,7 @@
   ],
   "key": {
     "C": {
-      "item": "create:metal_girder"
+      "item": "createaddition:electric_motor"
     },
     "A": {
       "tag": "c:plates/steel"

@@ -101,6 +101,8 @@ public final class TurretBlock extends FacingEntityBlock implements Tell.Source 
      * Post counts the sides a bombard could shell the town from beyond every gun (#1946).
      */
     public static double range(net.minecraft.server.level.ServerLevel level, BlockPos pos) {
+        if (level.getBlockEntity(pos) instanceof TurretBlockEntity be && be.fort().commissioned())
+            return be.fort().online() && be.fort().gun() ? be.fort().radius() : -1;
         return level.getBlockState(pos).getBlock() instanceof TurretBlock t ? t.launcher.profile().range() : -1;
     }
 
@@ -145,6 +147,8 @@ public final class TurretBlock extends FacingEntityBlock implements Tell.Source 
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (trap) return InteractionResult.PASS;   // a trap is a wall stone to the hand: it says nothing of its store
         if (level instanceof ServerLevel server && player instanceof net.minecraft.server.level.ServerPlayer sp) {
+            if (server.getBlockEntity(pos) instanceof TurretBlockEntity be && be.fort().inspect(be,server,sp))
+                return InteractionResult.SUCCESS;
             if (launcher.muzzle(server, pos) == null) Cue.no(sp, pos, Why.MISSING);
             else Cue.glance(sp, pos, Cue.Gauge.FILL, Math.min(1.0, TurretBlockEntity.rounds(server, pos, launcher) / (double) TurretBlockEntity.FULL));
         }

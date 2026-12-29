@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "c": {
+      "item": "oritech:dubios_container"
+    },
+    "s": {
+      "item": "oritech:duratium_ingot"
+    },
+    "g": {
+      "item": "oritech:processing_unit"
+    },
+    "e": {
+      "item": "oritech:energite_ingot"
+    }
+  },
+  "pattern": [
+    "geg",
+    "ece",
+    "gsg"
+  ],
+  "result": {
+    "count": 1,
+    "id": "oritech:machine_core_6"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "oritech"
+    }
+  ]
+}

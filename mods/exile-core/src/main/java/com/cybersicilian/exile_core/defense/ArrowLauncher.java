@@ -35,7 +35,14 @@ public final class ArrowLauncher implements Launcher {
     public boolean fire(ServerLevel level, BlockPos pos, Vec3 muzzle, LivingEntity target, Turrets.Aim aim, ItemStack round) {
         if (!(round.getItem() instanceof ProjectileItem item)) return false;
         Projectile shot = item.asProjectile(level, muzzle, round, Direction.UP);
-        if (shot instanceof AbstractArrow arrow) arrow.pickup = AbstractArrow.Pickup.ALLOWED;
+        if (shot instanceof AbstractArrow arrow) {
+            arrow.pickup = AbstractArrow.Pickup.ALLOWED;
+            if (level.getBlockEntity(pos) instanceof TurretBlockEntity be && be.fort().online()
+                    && be.fort().plan().job()==FortPlan.Job.BOLT) {
+                arrow.setBaseDamage(arrow.getBaseDamage()+4);
+                arrow.setCritArrow(true);
+            }
+        }
         Vec3 dir = Vec3.directionFromRotation(aim.xRot(), aim.yaw());
         shot.shoot(dir.x, dir.y, dir.z, (float) profile().speed(), 1.0f);
         level.addFreshEntity(shot);

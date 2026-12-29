@@ -1,0 +1,296 @@
+{
+  "act": 3,
+  "controller": "C",
+  "layers": [
+    [
+      "   FFFFFFF   ",
+      "  FFFFFFFFF  ",
+      " FFFFFFFFFFF ",
+      "FFFFFFFFFFFFF",
+      "FFFFFFFFFFFFF",
+      "FFFFFFFFFFFFF",
+      "FFFFFFFFFFFFF",
+      "FFFFFFFFFFFFF",
+      "FFFFFFfFFFFFF",
+      "FFFFFFFFFFFFF",
+      "FFFFFFFFFFFFF",
+      "FFFFFFFFFFFFF",
+      "FFFFFFFFFFFFF",
+      "FFFFFFFFFFFFF",
+      " FFFFFFFFFFF ",
+      "  FFFFFFFFF  ",
+      "   FFFFFFF   "
+    ],
+    [
+      "             ",
+      "             ",
+      " N         N ",
+      " N         N ",
+      " N         N ",
+      " N         N ",
+      " N  II!II  N ",
+      " N  IIMII  N ",
+      " N  IKIcI  N ",
+      " N  IIsII  N ",
+      " N  IIIII  N ",
+      " N         N ",
+      " N         N ",
+      " N         N ",
+      "             ",
+      "             ",
+      "             "
+    ],
+    [
+      "             ",
+      "             ",
+      " N         N ",
+      " N         N ",
+      " N         N ",
+      " N         N ",
+      " N         N ",
+      " N   mCO   N ",
+      " N    U    N ",
+      " N         N ",
+      " N         N ",
+      " N         N ",
+      " N         N ",
+      " N         N ",
+      "             ",
+      "             ",
+      "             "
+    ],
+    [
+      "             ",
+      "             ",
+      " I         I ",
+      "             ",
+      "             ",
+      " I         I ",
+      "             ",
+      "             ",
+      "             ",
+      "             ",
+      "             ",
+      "             ",
+      "             ",
+      "             ",
+      "             ",
+      "             ",
+      "             "
+    ],
+    [
+      "             ",
+      "             ",
+      " I         I ",
+      "             ",
+      "             ",
+      " I         I ",
+      "             ",
+      "             ",
+      "             ",
+      "             ",
+      "             ",
+      "             ",
+      "             ",
+      "             ",
+      "             ",
+      "             ",
+      "             "
+    ],
+    [
+      "             ",
+      "             ",
+      " T         T ",
+      " T         T ",
+      " T         T ",
+      " T         T ",
+      "             ",
+      "             ",
+      "             ",
+      "             ",
+      "             ",
+      "             ",
+      "             ",
+      "             ",
+      "             ",
+      "             ",
+      "             "
+    ],
+    [
+      "             ",
+      "             ",
+      " Y         Y ",
+      "             ",
+      "             ",
+      " Y         Y ",
+      "             ",
+      "             ",
+      "             ",
+      "             ",
+      "             ",
+      "             ",
+      "             ",
+      "             ",
+      "             ",
+      "             ",
+      "             "
+    ]
+  ],
+  "keys": {
+    "!": [
+      "create:gearbox"
+    ],
+    "C": [
+      "exile_core:fire_control"
+    ],
+    "F": [
+      "minecraft:stone_bricks",
+      "minecraft:deepslate_bricks",
+      "minecraft:bricks",
+      "minecraft:polished_andesite",
+      "minecraft:cobblestone",
+      "minecraft:mud_bricks"
+    ],
+    "I": [
+      "minecraft:iron_block",
+      "minecraft:waxed_cut_copper",
+      "minecraft:waxed_exposed_cut_copper",
+      "minecraft:waxed_weathered_cut_copper",
+      "minecraft:waxed_oxidized_cut_copper",
+      "minecraft:cut_copper",
+      "minecraft:exposed_cut_copper",
+      "minecraft:weathered_cut_copper",
+      "minecraft:oxidized_cut_copper"
+    ],
+    "K": [
+      "minecraft:waxed_cut_copper",
+      "minecraft:waxed_exposed_cut_copper",
+      "minecraft:waxed_weathered_cut_copper",
+      "minecraft:waxed_oxidized_cut_copper",
+      "minecraft:cut_copper",
+      "minecraft:exposed_cut_copper",
+      "minecraft:weathered_cut_copper",
+      "minecraft:oxidized_cut_copper",
+      "minecraft:waxed_copper_block",
+      "minecraft:waxed_exposed_copper",
+      "minecraft:waxed_weathered_copper",
+      "minecraft:waxed_oxidized_copper",
+      "minecraft:copper_block",
+      "minecraft:exposed_copper",
+      "minecraft:weathered_copper",
+      "minecraft:oxidized_copper"
+    ],
+    "M": [
+      "exile_core:oak_barrel",
+      "#exile_core:pack_barrels",
+      "minecraft:barrel"
+    ],
+    "N": [
+      "minecraft:polished_deepslate",
+      "minecraft:blackstone",
+      "minecraft:polished_blackstone",
+      "minecraft:polished_blackstone_bricks"
+    ],
+    "O": [
+      "minecraft:glass",
+      "minecraft:tinted_glass"
+    ],
+    "T": [
+      "minecraft:waxed_copper_block",
+      "minecraft:waxed_exposed_copper",
+      "minecraft:waxed_weathered_copper",
+      "minecraft:waxed_oxidized_copper",
+      "minecraft:copper_block",
+      "minecraft:exposed_copper",
+      "minecraft:weathered_copper",
+      "minecraft:oxidized_copper"
+    ],
+    "U": [
+      "createbigcannons:cannon_mount"
+    ],
+    "Y": [
+      "minecraft:sea_lantern"
+    ],
+    "c": [
+      "minecraft:iron_block",
+      "minecraft:packed_ice"
+    ],
+    "f": [
+      "minecraft:stone_bricks",
+      "minecraft:obsidian"
+    ],
+    "m": [
+      "minecraft:spruce_planks",
+      "exile_core:oak_barrel",
+      "#exile_core:pack_barrels",
+      "minecraft:barrel"
+    ],
+    "s": [
+      "minecraft:spruce_planks",
+      "minecraft:target"
+    ]
+  },
+  "recheck_ticks": 20,
+  "properties": {
+    "plan": {
+      "controller": "exile_core:fire_control"
+    },
+    "fortification": {
+      "job": "cannon",
+      "range": 56,
+      "interval": 5,
+      "motion": "lift",
+      "upgrades": {
+        "O": {
+          "effect": "lens",
+          "block": "minecraft:tinted_glass"
+        },
+        "K": {
+          "effect": "capacitor",
+          "block": "minecraft:waxed_copper_block",
+          "also": [
+            "minecraft:waxed_exposed_copper",
+            "minecraft:waxed_weathered_copper",
+            "minecraft:waxed_oxidized_copper",
+            "minecraft:copper_block",
+            "minecraft:exposed_copper",
+            "minecraft:weathered_copper",
+            "minecraft:oxidized_copper"
+          ]
+        },
+        "f": {
+          "effect": "foundation",
+          "block": "minecraft:obsidian"
+        },
+        "c": {
+          "effect": "cooling",
+          "block": "minecraft:packed_ice"
+        },
+        "s": {
+          "effect": "link",
+          "block": "minecraft:target"
+        },
+        "m": {
+          "effect": "magazine",
+          "block": "exile_core:oak_barrel",
+          "also": [
+            "#exile_core:pack_barrels",
+            "minecraft:barrel"
+          ]
+        }
+      },
+      "surfaces": {
+        "dark": [
+          -5,
+          0,
+          1
+        ],
+        "brass": [
+          -1,
+          -1,
+          1
+        ]
+      }
+    }
+  }
+}

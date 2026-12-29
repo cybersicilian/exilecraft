@@ -19,6 +19,16 @@ public final class ListeningDrums {
 
     private ListeningDrums() {}
 
+    private static final Map<ServerLevel,Set<BlockPos>> STATIONS=new WeakHashMap<>();
+    static void register(ServerLevel level,BlockPos pos) {
+        STATIONS.computeIfAbsent(level,key -> new HashSet<>()).add(pos.immutable());
+    }
+    static void forget(ServerLevel level,BlockPos pos) {
+        var stations=STATIONS.get(level);
+        if (stations!=null) stations.remove(pos);
+    }
+    static Set<BlockPos> stations(ServerLevel level) { return STATIONS.getOrDefault(level,Set.of()); }
+
     static void add(ServerLevel level, BlockPos pos) { DRUMS.computeIfAbsent(level, l -> new HashSet<>()).add(pos.immutable()); }
 
     static void remove(ServerLevel level, BlockPos pos) {
@@ -38,6 +48,7 @@ public final class ListeningDrums {
 
     /** A block was dug at {@code at}: every drum that hears it shivers, sounds, points at it and gives its signal. */
     public static void hear(ServerLevel level, BlockPos at) {
+        FortActions.dig(level,at);
         for (BlockPos d : hearing(level, at)) {
             if (level.getBlockEntity(d) instanceof ListeningDrumBlockEntity drum) drum.hear(at);
         }

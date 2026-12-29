@@ -78,6 +78,16 @@ public final class ServiceCore extends Block {
         return Math.clamp(best, 0, 15);
     }
 
+    @Override protected net.minecraft.world.ItemInteractionResult useItemOn(ItemStack stack, BlockState state,
+            Level level, BlockPos pos, Player player, net.minecraft.world.InteractionHand hand, BlockHitResult hit) {
+        if (hand == net.minecraft.world.InteractionHand.MAIN_HAND && !stack.isEmpty()
+                && (stack.is(net.minecraft.world.item.Items.BOOK) || player.getOffhandItem().is(net.minecraft.world.item.Items.BOOK))) {
+            if (player instanceof ServerPlayer server) RouteWork.use(server, pos, stack);
+            return net.minecraft.world.ItemInteractionResult.sidedSuccess(level.isClientSide());
+        }
+        return super.useItemOn(stack, state, level, pos, player, hand, hit);
+    }
+
     @Override protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!(player instanceof ServerPlayer who)) return InteractionResult.SUCCESS;
         var server = who.serverLevel();
@@ -108,6 +118,8 @@ public final class ServiceCore extends Block {
             if (module != null) text.append(" + ").append(Component.translatableWithFallback(
                     "exile_core.service." + module.name(), module.name().replace('_', ' ')));
             if (module != null) {
+                long service = ServiceBoost.remaining(server, link, module);
+                if (service > 0) text.append(" ↑ +1 · " + ((service + 19) / 20) + "s");
                 var plan = ServiceYards.plan(link, module);
                 if (plan != null) {
                     var gap = plan.missing(server, link);

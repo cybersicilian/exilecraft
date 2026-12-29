@@ -8,13 +8,13 @@
   ],
   "key": {
     "C": {
-      "item": "minecraft:purpur_pillar"
+      "item": "celestech:containment_crystal"
     },
     "A": {
-      "item": "minecraft:obsidian"
+      "item": "ae2:fluix_crystal"
     },
     "B": {
-      "item": "exile_core:silver_wire"
+      "item": "oritech:advanced_battery"
     },
     "D": {
       "item": "exile_core:lead_gear"

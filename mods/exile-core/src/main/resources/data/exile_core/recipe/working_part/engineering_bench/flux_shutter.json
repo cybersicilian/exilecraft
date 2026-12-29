@@ -8,10 +8,10 @@
   ],
   "key": {
     "C": {
-      "item": "chemlib:lead_ingot"
+      "item": "oritech:accelerator_motor"
     },
     "A": {
-      "item": "exile_core:lead_wire"
+      "item": "minecraft:daylight_detector"
     },
     "B": {
       "item": "minecraft:tinted_glass"

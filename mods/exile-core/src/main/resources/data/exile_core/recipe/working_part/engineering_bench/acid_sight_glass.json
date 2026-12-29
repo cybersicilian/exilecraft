@@ -11,10 +11,10 @@
       "item": "exile_core:sapphire_glass"
     },
     "A": {
-      "item": "exile_core:lead_wire"
+      "item": "create:mechanical_pump"
     },
     "B": {
-      "item": "exile_core:lead_glass"
+      "item": "exile_core:resonance_coil"
     },
     "D": {
       "item": "exile_core:silver_gear"

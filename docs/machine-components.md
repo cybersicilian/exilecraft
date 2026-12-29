@@ -61,41 +61,41 @@ Counts include the centre block and all surrounding materials for one craft. The
 | 2 | Weir Tripline | 2 × `#exile_core:cordage`, 1 × `minecraft:stick`, 1 × `minecraft:spruce_fence` | `minecraft:copper_ingot` |
 | 2 | Silo Meter | 2 × `minecraft:stick`, 1 × `minecraft:flint`, 1 × `minecraft:spruce_trapdoor` | `minecraft:copper_ingot` |
 | 3 | Lehr Damper | 2 × `exile_core:bronze_rod`, 2 × `minecraft:glass`, 1 × `minecraft:copper_grate` | `alloyed:bronze_ingot` |
-| 3 | Milk Manifold | 2 × `exile_core:bronze_rod`, 2 × `minecraft:bucket`, 1 × `minecraft:spruce_log` | `alloyed:bronze_ingot` |
+| 3 | Milk Manifold | 2 × `exile_core:bronze_rod`, 2 × `minecraft:bucket`, 1 × `create:mechanical_pump` | `alloyed:bronze_ingot` |
 | 3 | Pulp Cam | 2 × `exile_core:bronze_rod`, 2 × `exile_core:bronze_gear`, 1 × `create:cogwheel` | `alloyed:bronze_ingot` |
 | 4 | Carcass Trolley | 4 × `exile_core:bronze_gear`, 2 × `minecraft:iron_ingot`, 1 × `minecraft:chain` | `exile_core:bronze_wire` |
-| 4 | Digester Valve | 4 × `exile_core:bronze_rod`, 2 × `exile_core:bronze_wire`, 1 × `create:fluid_pipe` | `exile_core:bronze_wire` |
-| 4 | Saw Arbor | 4 × `exile_core:bronze_gear`, 2 × `exile_core:bronze_rod`, 1 × `minecraft:copper_block` | `exile_core:bronze_wire` |
+| 4 | Digester Valve | 4 × `exile_core:bronze_rod`, 2 × `exile_core:bronze_wire`, 1 × `create:mechanical_pump` | `exile_core:bronze_wire` |
+| 4 | Saw Arbor | 4 × `exile_core:bronze_gear`, 2 × `exile_core:bronze_rod`, 1 × `create:precision_mechanism` | `exile_core:bronze_wire` |
 | 4 | Lathe Spindle | 4 × `exile_core:bronze_gear`, 2 × `exile_core:bronze_rod`, 1 × `minecraft:copper_block` | `exile_core:bronze_wire` |
 | 4 | Stone Feed Bed | 4 × `exile_core:bronze_rod`, 2 × `exile_core:bronze_gear`, 1 × `minecraft:smooth_stone` | `exile_core:bronze_wire` |
 | 5 | Jaw Bearing | 4 × `exile_core:steel_gear`, 2 × `#c:plates/steel`, 1 × `create:andesite_casing` | `alloyed:steel_ingot` |
 | 5 | Quench Nozzle | 4 × `exile_core:bronze_rod`, 2 × `#c:plates/steel`, 1 × `create:fluid_pipe` | `alloyed:steel_ingot` |
-| 5 | Vapour Riser | 4 × `exile_core:bronze_rod`, 2 × `minecraft:glass`, 1 × `create:fluid_pipe` | `alloyed:steel_ingot` |
+| 5 | Vapour Riser | 4 × `exile_core:bronze_gear`, 2 × `minecraft:glass`, 1 × `create:mechanical_pump` | `alloyed:steel_ingot` |
 | 5 | Cleaving Guide | 4 × `#c:plates/steel`, 2 × `minecraft:quartz`, 1 × `create:metal_girder` | `alloyed:steel_ingot` |
 | 5 | Spirit Baffle | 4 × `minecraft:soul_sand`, 2 × `minecraft:bone`, 1 × `neovitae:rune_blank` | `alloyed:steel_ingot` |
 | 6 | Planter Carriage | 3 × `exile_core:steel_gear`, 3 × `#c:plates/steel`, 1 × `minecraft:spruce_fence` | `exile_core:steel_gear` |
-| 6 | Scrubber Packing | 3 × `exile_core:lead_wire`, 3 × `#c:plates/steel`, 1 × `create:fluid_pipe` | `exile_core:steel_gear` |
-| 6 | Loom Heddle | 3 × `minecraft:string`, 3 × `exile_core:steel_gear`, 1 × `minecraft:oak_fence` | `exile_core:steel_gear` |
-| 6 | Hammer Trunnion | 3 × `exile_core:steel_gear`, 3 × `#c:plates/steel`, 1 × `create:metal_girder` | `exile_core:steel_gear` |
-| 7 | Catalyst Window | 2 × `minecraft:quartz`, 3 × `exile_core:lead_wire`, 1 × `minecraft:glass`, 1 × `exile_core:steel_gear` | `chemlib:silver_ingot` |
-| 7 | Drill Coupling | 3 × `exile_core:steel_gear`, 3 × `#c:plates/steel`, 1 × `create:shaft` | `chemlib:silver_ingot` |
-| 7 | Press Platen | 2 × `#c:plates/steel`, 4 × `exile_core:steel_gear`, 1 × `minecraft:copper_block` | `chemlib:silver_ingot` |
-| 7 | Contact Bank | 2 × `exile_core:silver_wire`, 3 × `#c:plates/steel`, 1 × `minecraft:copper_block`, 1 × `exile_core:steel_gear` | `chemlib:silver_ingot` |
-| 7 | Spirit Trap | 2 × `minecraft:soul_sand`, 3 × `exile_core:lead_wire`, 1 × `neovitae:bloodstone`, 1 × `exile_core:steel_gear` | `chemlib:silver_ingot` |
-| 8 | Ion Grid | 2 × `exile_core:lead_wire`, 3 × `exile_core:lead_glass`, 1 × `exile_core:steel_grate`, 2 × `exile_core:lead_gear` | `exile_core:silver_wire` |
-| 8 | Descent Pawl | 2 × `#c:plates/steel`, 3 × `exile_core:steel_gear`, 1 × `create:metal_girder`, 2 × `exile_core:lead_gear` | `exile_core:silver_wire` |
-| 8 | Collimator | 2 × `minecraft:amethyst_block`, 3 × `exile_core:silver_wire`, 1 × `minecraft:quartz_block`, 2 × `exile_core:lead_gear` | `exile_core:silver_wire` |
-| 8 | Pearl Separator | 2 × `minecraft:amethyst_block`, 3 × `exile_core:lead_wire`, 1 × `ars_nouveau:sourcestone`, 2 × `exile_core:lead_gear` | `exile_core:silver_wire` |
-| 8 | Phase Insulator | 2 × `minecraft:obsidian`, 3 × `exile_core:silver_wire`, 1 × `minecraft:purpur_pillar`, 2 × `exile_core:lead_gear` | `exile_core:silver_wire` |
-| 9 | Flux Shutter | 3 × `exile_core:lead_wire`, 3 × `minecraft:tinted_glass`, 1 × `chemlib:lead_ingot`, 2 × `exile_core:silver_gear` | `exile_core:resonance_coil` |
-| 9 | Acid Sight Glass | 3 × `exile_core:lead_wire`, 3 × `exile_core:lead_glass`, 1 × `exile_core:sapphire_glass`, 2 × `exile_core:silver_gear` | `exile_core:resonance_coil` |
-| 9 | Reclamation Auger | 3 × `exile_core:steel_gear`, 3 × `#c:plates/steel`, 1 × `create:industrial_iron_block`, 2 × `exile_core:silver_gear` | `exile_core:resonance_coil` |
+| 6 | Scrubber Packing | 3 × `create:mechanical_pump`, 3 × `exile_core:steel_grate`, 1 × `createaddition:electric_motor` | `exile_core:steel_gear` |
+| 6 | Loom Heddle | 3 × `minecraft:string`, 3 × `exile_core:steel_gear`, 1 × `create:precision_mechanism` | `exile_core:steel_gear` |
+| 6 | Hammer Trunnion | 3 × `exile_core:steel_gear`, 3 × `create:mechanical_piston`, 1 × `create:precision_mechanism` | `exile_core:steel_gear` |
+| 7 | Catalyst Window | 2 × `ars_nouveau:arcane_core`, 3 × `exile_core:lead_glass`, 1 × `exile_core:resonance_coil`, 1 × `exile_core:steel_gear` | `chemlib:silver_ingot` |
+| 7 | Drill Coupling | 3 × `exile_core:steel_gear`, 3 × `create:mechanical_drill`, 1 × `createaddition:electric_motor` | `chemlib:silver_ingot` |
+| 7 | Press Platen | 2 × `create:mechanical_press`, 4 × `exile_core:steel_gear`, 1 × `createaddition:electric_motor` | `chemlib:silver_ingot` |
+| 7 | Contact Bank | 2 × `exile_core:bronze_wire`, 3 × `#c:plates/steel`, 1 × `create:copper_sheet`, 1 × `exile_core:steel_gear` | `chemlib:silver_ingot` |
+| 7 | Spirit Trap | 2 × `minecraft:soul_sand`, 3 × `ars_nouveau:scryers_crystal`, 1 × `ars_nouveau:arcane_core`, 1 × `exile_core:steel_gear` | `chemlib:silver_ingot` |
+| 8 | Ion Grid | 2 × `exile_core:lead_wire`, 3 × `exile_core:lead_glass`, 1 × `oritech:advanced_battery`, 2 × `exile_core:lead_gear` | `exile_core:silver_wire` |
+| 8 | Descent Pawl | 2 × `#c:plates/steel`, 3 × `exile_core:steel_gear`, 1 × `createaddition:electric_motor`, 2 × `exile_core:lead_gear` | `exile_core:silver_wire` |
+| 8 | Collimator | 2 × `minecraft:amethyst_block`, 3 × `ae2:fluix_crystal`, 1 × `oritech:advanced_battery`, 2 × `exile_core:lead_gear` | `exile_core:silver_wire` |
+| 8 | Pearl Separator | 2 × `minecraft:amethyst_block`, 3 × `oritech:enderic_lens`, 1 × `celestech:containment_crystal`, 2 × `exile_core:lead_gear` | `exile_core:silver_wire` |
+| 8 | Phase Insulator | 2 × `ae2:fluix_crystal`, 3 × `oritech:advanced_battery`, 1 × `celestech:containment_crystal`, 2 × `exile_core:lead_gear` | `exile_core:silver_wire` |
+| 9 | Flux Shutter | 3 × `minecraft:daylight_detector`, 3 × `minecraft:tinted_glass`, 1 × `oritech:accelerator_motor`, 2 × `exile_core:silver_gear` | `exile_core:resonance_coil` |
+| 9 | Acid Sight Glass | 3 × `create:mechanical_pump`, 3 × `exile_core:resonance_coil`, 1 × `exile_core:sapphire_glass`, 2 × `exile_core:silver_gear` | `exile_core:resonance_coil` |
+| 9 | Reclamation Auger | 3 × `exile_core:steel_gear`, 3 × `#c:plates/steel`, 1 × `create:mechanical_drill`, 2 × `exile_core:silver_gear` | `exile_core:resonance_coil` |
 | 9 | Sintering Element | 3 × `#c:plates/steel`, 3 × `exile_core:lead_wire`, 1 × `minecraft:magma_block`, 2 × `exile_core:silver_gear` | `exile_core:resonance_coil` |
 | 9 | Phase Winding | 3 × `exile_core:silver_wire`, 3 × `minecraft:amethyst_block`, 1 × `minecraft:quartz_block`, 2 × `exile_core:silver_gear` | `exile_core:resonance_coil` |
 | 9 | Transit Resonator | 3 × `minecraft:obsidian`, 3 × `exile_core:lumen_lens`, 1 × `minecraft:quartz_block`, 2 × `exile_core:silver_gear` | `exile_core:resonance_coil` |
 | 9 | Vacuum Header | 3 × `exile_core:lead_wire`, 3 × `#c:plates/steel`, 1 × `create:fluid_pipe`, 2 × `exile_core:silver_gear` | `exile_core:resonance_coil` |
-| 10 | Culture Diffuser | 4 × `exile_core:lead_glass`, 2 × `exile_core:silver_wire`, 2 × `exile_core:resonance_coil`, 1 × `exile_core:steel_grate` | `exile_core:lumen_lens` |
-| 10 | Ember Register | 4 × `#c:plates/steel`, 2 × `exile_core:lead_wire`, 2 × `exile_core:resonance_coil`, 1 × `exile_core:steel_grate` | `exile_core:lumen_lens` |
+| 10 | Culture Diffuser | 4 × `exile_core:lead_glass`, 4 × `exile_core:resonance_coil`, 1 × `celestech:containment_crystal` | `exile_core:lumen_lens` |
+| 10 | Ember Register | 4 × `exile_core:steel_grate`, 2 × `create:encased_fan`, 2 × `exile_core:resonance_coil`, 1 × `exile_core:pyrrhium_coil` | `exile_core:lumen_lens` |
 | 10 | Escapement Tooth | 4 × `exile_core:bronze_gear`, 2 × `#c:plates/steel`, 2 × `exile_core:resonance_coil`, 1 × `alloyed:bronze_ingot` | `exile_core:lumen_lens` |
 | 10 | Flywheel Counterweight | 4 × `#c:plates/steel`, 2 × `exile_core:steel_gear`, 2 × `exile_core:resonance_coil`, 1 × `minecraft:gold_ingot` | `exile_core:lumen_lens` |
 | 10 | Governor Axle | 4 × `exile_core:steel_gear`, 2 × `exile_core:bronze_rod`, 2 × `exile_core:resonance_coil`, 1 × `create:shaft` | `exile_core:lumen_lens` |

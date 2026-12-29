@@ -25,11 +25,16 @@
       },
       "N": {
         "base": [
+          "minecraft:polished_deepslate",
+          "minecraft:blackstone",
+          "minecraft:polished_blackstone",
           "minecraft:polished_blackstone_bricks"
         ],
         "choices": [
+          "minecraft:deepslate",
           "minecraft:blackstone",
           "minecraft:polished_blackstone",
+          "minecraft:polished_deepslate",
           "minecraft:polished_blackstone_bricks"
         ]
       },
@@ -50,11 +55,15 @@
       "m": {
         "base": [
           "minecraft:spruce_planks",
+          "exile_core:oak_barrel",
+          "#exile_core:pack_barrels",
           "minecraft:barrel"
         ],
         "choices": [
           "minecraft:spruce_planks",
           "#minecraft:planks",
+          "exile_core:oak_barrel",
+          "#exile_core:pack_barrels",
           "minecraft:barrel"
         ]
       },

@@ -1,0 +1,202 @@
+package com.cybersicilian.exile_core.defense;
+
+import static com.cybersicilian.exile_core.defense.FortPlan.Effect.*;
+import static com.cybersicilian.exile_core.defense.FortPlan.Job.*;
+import com.cybersicilian.exile_core.progress.Acts;
+import java.util.*;
+import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.level.block.Block;
+import com.cybersicilian.exile.rules.multiblock.BlockMatcher;
+import com.cybersicilian.exile_core.multiblock.MultiblockService;
+import net.minecraft.world.phys.Vec3;
+
+/** A commissioned turret keeps the identity of its site through damage, not on its item. */
+public final class Fortification {
+    public record Display(FortPlan.Motion motion, BlockPos drive, int turn, boolean running, Map<String,BlockPos> surfaces) {}
+    private ResourceLocation id;
+    private int turn;
+    private long nextSurvey, nextAction, burstUntil, nextSupport, nextAlarm;
+    boolean raiseAlarm(long now) {
+        if (now<nextAlarm) return false;
+        nextAlarm=now+600;
+        return true;
+    }
+    private FortPlan plan;
+    private FortPlan.Survey survey;
+    private Display display;
+    private final List<GraveWarden> defenders=new ArrayList<>();
+    void summon(Vec3 at, Mob target) { if (defenders.size()<8) defenders.add(new GraveWarden(at,target)); }
+    private String status = "Ready";
+    private boolean active;
+
+    public Display display() { return display; }
+    FortPlan plan() { return plan; }
+    boolean has(FortPlan.Effect effect) { return survey != null && survey.has(effect); }
+    boolean broken(char key) { return survey==null || survey.broken().contains(key); }
+    boolean online() { return active && survey!=null && survey.works(); }
+    boolean commissioned() { return id!=null; }
+    boolean gun() { return plan!=null && plan.fuel()==null && plan.job()!=SEISMIC; }
+    void status(String text) { status=text; }
+    int radius() { return survey.range(plan.range()); }
+    int interval() {
+        return survey.interval(plan.interval());
+    }
+    boolean ready(long now) { return now >= nextAction; }
+    void retry(long now) { nextAction=now+Math.min(10,interval()); }
+    void fired(long now) {
+        if (has(BARREL) && now >= burstUntil) {
+            nextAction=now+4;
+            burstUntil=now+interval()+4;
+        } else nextAction=now+interval();
+    }
+
+    BlockPos point(char key) {
+        var c = plan.rotations().get(turn).stream().filter(cell -> cell.key()==key).findFirst().orElseThrow();
+        return new BlockPos(c.dx(),c.dy(),c.dz());
+    }
+    List<BlockPos> positions(char key, BlockPos origin) {
+        return plan.rotations().get(turn).stream().filter(c -> c.key()==key)
+                .map(c -> origin.offset(c.dx(),c.dy(),c.dz())).toList();
+    }
+
+    void save(CompoundTag tag) {
+        if (id==null) return;
+        var site = new CompoundTag();
+        site.putString("id",id.toString());
+        site.putInt("turn",turn);
+        tag.put("fortification",site);
+    }
+
+    void sync(CompoundTag tag) {
+        if (display==null) return;
+        tag.putString("motion",display.motion().name());
+        tag.putLong("drive",display.drive().asLong());
+        tag.putInt("turn",display.turn());
+        tag.putBoolean("running",display.running());
+        var sources=new CompoundTag();
+        display.surfaces().forEach((key,pos) -> sources.putLong(key,pos.asLong()));
+        tag.put("surfaces",sources);
+    }
+
+    void load(CompoundTag tag) {
+        var site=tag.getCompound("fortification");
+        id=site.contains("id")?ResourceLocation.tryParse(site.getString("id")):null;
+        turn=site.getInt("turn") & 3;
+        plan=null;
+        survey=null;
+        active=false;
+        nextSurvey=0;
+        display=null;
+        if (tag.contains("motion")) {
+            var sources=tag.getCompound("surfaces");
+            var offsets=new HashMap<String,BlockPos>();
+            for (String key : sources.getAllKeys()) offsets.put(key,BlockPos.of(sources.getLong(key)));
+            display=new Display(FortPlan.Motion.valueOf(tag.getString("motion")),
+                    BlockPos.of(tag.getLong("drive")),tag.getInt("turn")&3,tag.getBoolean("running"),Map.copyOf(offsets));
+        }
+    }
+
+    boolean inspect(TurretBlockEntity be, ServerLevel level, ServerPlayer player) {
+        var pos=be.getBlockPos();
+        if (id==null) {
+            if (!player.mayBuild()) return false;
+            // The drawing owns the magazine palette. Never require a retired block before it can match.
+            var magazine=MultiblockService.info(level.getBlockState(pos.below()));
+            for (var candidate:FortPlan.all()) {
+                if (!candidate.accepts(be.getBlockState())) continue;
+                if (!BlockMatcher.anyMatches(candidate.definition().pattern().keys().get('M'),magazine)) continue;
+                for (int r=0;r<4;r++) {
+                    var check=candidate.scan(level,pos,r);
+                    if (check==null || check.missing()!=0) continue;
+                    int act=candidate.definition().act();
+                    if (!player.isCreative() && Acts.of(player)<act) {
+                        player.displayClientMessage(Component.literal("Requires Act " + act),true);
+                        return true;
+                    }
+                    id=candidate.definition().id();
+                    turn=r;
+                    be.setChanged();
+                    break;
+                }
+                if (id!=null) break;
+            }
+            if (id==null) return false;
+        }
+        survey(be,level);
+        var label=Component.translatableWithFallback(id.getNamespace()+".multiblock."+id.getPath(),
+                id.getPath().substring(id.getPath().lastIndexOf('/')+1).replace('_',' '));
+        String info;
+        if (survey==null) info="Waiting for the full site";
+        else if (survey.missing()>0) {
+            var fault=pos.offset(survey.firstFault());
+            info=survey.missing()+" missing · repair at "+fault.toShortString();
+        } else {
+            String mode=be.settings().stoodDown()?"Stand down":status;
+            var upgrades=survey.effects().stream().map(e -> e.name().toLowerCase(Locale.ROOT)).sorted().toList();
+            info=mode+" · "+radius()+" blocks"+(upgrades.isEmpty()?"":" · "+String.join(", ",upgrades));
+        }
+        player.displayClientMessage(label.append(" · "+info),true);
+        return true;
+    }
+
+    private void survey(TurretBlockEntity be, ServerLevel level) {
+        plan=FortPlan.get(id);
+        survey=plan!=null && plan.accepts(be.getBlockState()) ? plan.scan(level,be.getBlockPos(),turn) : null;
+        if (survey!=null && plan.job()==SEISMIC) ListeningDrums.register(level,be.getBlockPos());
+        else ListeningDrums.forget(level,be.getBlockPos());
+        nextSurvey=level.getGameTime()+20;
+        show(be,level);
+    }
+
+    private void show(TurretBlockEntity be, ServerLevel level) {
+        active=!be.settings().stoodDown();
+        var view=survey==null || broken('!') ? null : new Display(plan.motion(),point('!'),turn,online(),plan.surfaces().get(turn));
+        if (!Objects.equals(view,display)) {
+            display=view;
+            var state=be.getBlockState();
+            level.sendBlockUpdated(be.getBlockPos(),state,state,Block.UPDATE_CLIENTS);
+        }
+    }
+
+    /** Returns true when the special controller owns this tick, including during repairs. */
+    boolean tick(TurretBlockEntity be, ServerLevel level, Launcher launcher) {
+        if (id==null) return false;
+        long now=level.getGameTime();
+        if (now>=nextSurvey || plan!=FortPlan.get(id)) survey(be,level);
+        if (active != (!be.settings().stoodDown())) show(be,level);
+        if (!online()) {
+            defenders.clear();
+            launcher.idle(level,be.getBlockPos());
+            return true;
+        }
+        if (!defenders.isEmpty()) defenders.removeIf(warden -> warden.finished(level));
+        if (plan.job()==GATE || plan.job()==WATCH || (!gun() && plan.job()!=SEISMIC)) {
+            if (now>=nextSupport) {
+                nextSupport=now+interval();
+                FortActions.run(level,be,this);
+            }
+        }
+        if (!gun()) {
+            launcher.idle(level,be.getBlockPos());
+            return true;
+        }
+        return !ready(now);
+    }
+
+    Mob target(ServerLevel level, Vec3 muzzle, TurretBlockEntity be) {
+        var priority=be.settings().priority();
+        boolean flak=plan.job()==FLAK;
+        if (has(LINK)) {
+            var marked=TurretBlockEntity.target(level,muzzle,radius(),priority,
+                    m -> (!flak || TurretBlockEntity.flier(m)) && FortActions.marked(m,level));
+            if (marked!=null) return marked;
+        }
+        return TurretBlockEntity.target(level,muzzle,radius(),priority,m -> !flak || TurretBlockEntity.flier(m));
+    }
+}

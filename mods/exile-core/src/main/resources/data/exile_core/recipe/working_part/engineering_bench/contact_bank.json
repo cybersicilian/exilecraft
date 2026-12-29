@@ -8,10 +8,10 @@
   ],
   "key": {
     "C": {
-      "item": "minecraft:copper_block"
+      "item": "create:copper_sheet"
     },
     "A": {
-      "item": "exile_core:silver_wire"
+      "item": "exile_core:bronze_wire"
     },
     "B": {
       "tag": "c:plates/steel"

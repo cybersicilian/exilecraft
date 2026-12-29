@@ -8,13 +8,13 @@
   ],
   "key": {
     "C": {
-      "item": "minecraft:glass"
+      "item": "exile_core:resonance_coil"
     },
     "A": {
-      "item": "minecraft:quartz"
+      "item": "ars_nouveau:arcane_core"
     },
     "B": {
-      "item": "exile_core:lead_wire"
+      "item": "exile_core:lead_glass"
     },
     "D": {
       "item": "exile_core:steel_gear"

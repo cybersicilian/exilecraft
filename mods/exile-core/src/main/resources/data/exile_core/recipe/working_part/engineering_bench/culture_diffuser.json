@@ -8,13 +8,13 @@
   ],
   "key": {
     "C": {
-      "item": "exile_core:steel_grate"
+      "item": "celestech:containment_crystal"
     },
     "A": {
       "item": "exile_core:lead_glass"
     },
     "B": {
-      "item": "exile_core:silver_wire"
+      "item": "exile_core:resonance_coil"
     },
     "D": {
       "item": "exile_core:resonance_coil"

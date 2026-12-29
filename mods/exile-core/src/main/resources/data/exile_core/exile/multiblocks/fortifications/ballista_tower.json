@@ -1,0 +1,230 @@
+{
+  "act": 3,
+  "controller": "C",
+  "layers": [
+    [
+      "  FFF  ",
+      " FFFFF ",
+      "FFFFFFF",
+      "FFFFFFF",
+      "FFFFfFF",
+      " FFFFF ",
+      "  FFF  "
+    ],
+    [
+      "       ",
+      " P   P ",
+      "       ",
+      "       ",
+      "       ",
+      " P   P ",
+      "       "
+    ],
+    [
+      "       ",
+      " PWWWP ",
+      " WWWWW ",
+      " WWWWW ",
+      " WWWWW ",
+      " PWWWP ",
+      "       "
+    ],
+    [
+      "       ",
+      " P   P ",
+      "       ",
+      "       ",
+      "       ",
+      " P   P ",
+      "       "
+    ],
+    [
+      "       ",
+      " P   P ",
+      "       ",
+      "       ",
+      "       ",
+      " P   P ",
+      "       "
+    ],
+    [
+      "       ",
+      " PWWWP ",
+      " WWWWW ",
+      " WWWWW ",
+      " WWWWW ",
+      " PWWWP ",
+      "       "
+    ],
+    [
+      "       ",
+      " PWWWP ",
+      " PWPWP ",
+      " WWWsW ",
+      " WWcWW ",
+      " PWWWP ",
+      "       "
+    ],
+    [
+      "       ",
+      "       ",
+      " P P P ",
+      " T ! T ",
+      "   M   ",
+      "   O   ",
+      "       "
+    ],
+    [
+      "       ",
+      "W     W",
+      "TWWPWWT",
+      "   W   ",
+      "  bCm  ",
+      "       ",
+      "       "
+    ],
+    [
+      "       ",
+      "B     B",
+      "       ",
+      "       ",
+      "       ",
+      "       ",
+      "       "
+    ]
+  ],
+  "keys": {
+    "!": [
+      "tconstruct:tinkers_anvil",
+      "minecraft:anvil"
+    ],
+    "B": [
+      "minecraft:iron_bars"
+    ],
+    "C": [
+      "exile_core:arrow_turret"
+    ],
+    "F": [
+      "minecraft:stone_bricks",
+      "minecraft:deepslate_bricks",
+      "minecraft:bricks",
+      "minecraft:polished_andesite",
+      "minecraft:cobblestone",
+      "minecraft:mud_bricks"
+    ],
+    "M": [
+      "exile_core:oak_barrel",
+      "#exile_core:pack_barrels",
+      "minecraft:barrel"
+    ],
+    "O": [
+      "minecraft:glass",
+      "minecraft:tinted_glass"
+    ],
+    "P": [
+      "minecraft:spruce_log",
+      "#minecraft:logs",
+      "#minecraft:planks"
+    ],
+    "T": [
+      "minecraft:waxed_copper_block",
+      "minecraft:waxed_exposed_copper",
+      "minecraft:waxed_weathered_copper",
+      "minecraft:waxed_oxidized_copper",
+      "minecraft:copper_block",
+      "minecraft:exposed_copper",
+      "minecraft:weathered_copper",
+      "minecraft:oxidized_copper"
+    ],
+    "W": [
+      "minecraft:spruce_planks",
+      "#minecraft:planks",
+      "#minecraft:logs"
+    ],
+    "b": [
+      "minecraft:iron_bars",
+      "create:deployer",
+      "minecraft:dispenser"
+    ],
+    "c": [
+      "minecraft:iron_block",
+      "minecraft:packed_ice"
+    ],
+    "f": [
+      "minecraft:stone_bricks",
+      "minecraft:obsidian"
+    ],
+    "m": [
+      "minecraft:spruce_planks",
+      "exile_core:oak_barrel",
+      "#exile_core:pack_barrels",
+      "minecraft:barrel"
+    ],
+    "s": [
+      "minecraft:spruce_planks",
+      "minecraft:target"
+    ]
+  },
+  "recheck_ticks": 20,
+  "properties": {
+    "plan": {
+      "controller": "exile_core:arrow_turret"
+    },
+    "fortification": {
+      "job": "bolt",
+      "range": 31,
+      "interval": 44,
+      "motion": "torsion",
+      "upgrades": {
+        "O": {
+          "effect": "lens",
+          "block": "minecraft:tinted_glass"
+        },
+        "f": {
+          "effect": "foundation",
+          "block": "minecraft:obsidian"
+        },
+        "c": {
+          "effect": "cooling",
+          "block": "minecraft:packed_ice"
+        },
+        "s": {
+          "effect": "link",
+          "block": "minecraft:target"
+        },
+        "b": {
+          "effect": "barrel",
+          "block": "create:deployer",
+          "also": [
+            "minecraft:dispenser"
+          ]
+        },
+        "m": {
+          "effect": "magazine",
+          "block": "exile_core:oak_barrel",
+          "also": [
+            "#exile_core:pack_barrels",
+            "minecraft:barrel"
+          ]
+        }
+      },
+      "surfaces": {
+        "wood": [
+          -1,
+          0,
+          -2
+        ],
+        "wood2": [
+          1,
+          0,
+          -2
+        ],
+        "iron": [
+          -3,
+          0,
+          -2
+        ]
+      }
+    }
+  }
+}

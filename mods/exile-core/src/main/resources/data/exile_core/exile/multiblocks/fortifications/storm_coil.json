@@ -1,0 +1,415 @@
+{
+  "act": 7,
+  "controller": "C",
+  "layers": [
+    [
+      "   NNNNN   ",
+      "  NNNNNNN  ",
+      " NNNNNNNNN ",
+      "NNNNNNNNNNN",
+      "NNNNNNsNNNN",
+      "NNNNNfNNNNN",
+      "NNNNNNrNNNN",
+      "NNNNNNNNNNN",
+      " NNNNNNNNN ",
+      "  NNNNNNN  ",
+      "   NNNNN   "
+    ],
+    [
+      "           ",
+      "     I     ",
+      "           ",
+      "           ",
+      "           ",
+      " I   T   I ",
+      "           ",
+      "           ",
+      "           ",
+      "     I     ",
+      "     M     "
+    ],
+    [
+      "           ",
+      "     I     ",
+      "           ",
+      "           ",
+      "           ",
+      " I   T   I ",
+      "           ",
+      "           ",
+      "           ",
+      "     I     ",
+      "     C     "
+    ],
+    [
+      "           ",
+      "     I     ",
+      "    TTT    ",
+      "   TTITT   ",
+      "  TT I TT  ",
+      " ITIIIIITI ",
+      "  TT I TT  ",
+      "   TTITT   ",
+      "    TTT    ",
+      "     I     ",
+      "           "
+    ],
+    [
+      "           ",
+      "     c     ",
+      "           ",
+      "           ",
+      "           ",
+      " I   T   I ",
+      "           ",
+      "           ",
+      "           ",
+      "     I     ",
+      "           "
+    ],
+    [
+      "           ",
+      "     I     ",
+      "           ",
+      "           ",
+      "           ",
+      " I   T   I ",
+      "           ",
+      "           ",
+      "           ",
+      "     I     ",
+      "           "
+    ],
+    [
+      "           ",
+      "     R     ",
+      "    TTT    ",
+      "   TTITT   ",
+      "  TT I TT  ",
+      " RTIIIIITR ",
+      "  TT I TT  ",
+      "   TTITT   ",
+      "    TTT    ",
+      "     R     ",
+      "           "
+    ],
+    [
+      "           ",
+      "           ",
+      "           ",
+      "           ",
+      "           ",
+      "     K     ",
+      "           ",
+      "           ",
+      "           ",
+      "           ",
+      "           "
+    ],
+    [
+      "           ",
+      "           ",
+      "           ",
+      "           ",
+      "           ",
+      "     T     ",
+      "           ",
+      "           ",
+      "           ",
+      "           ",
+      "           "
+    ],
+    [
+      "           ",
+      "           ",
+      "    TTT    ",
+      "   TTITT   ",
+      "  TT I TT  ",
+      "  TIIIIIT  ",
+      "  TT I TT  ",
+      "   TTITT   ",
+      "    TTT    ",
+      "           ",
+      "           "
+    ],
+    [
+      "           ",
+      "           ",
+      "           ",
+      "           ",
+      "           ",
+      "     T     ",
+      "           ",
+      "           ",
+      "           ",
+      "           ",
+      "           "
+    ],
+    [
+      "           ",
+      "           ",
+      "           ",
+      "           ",
+      "           ",
+      "     T     ",
+      "           ",
+      "           ",
+      "           ",
+      "           ",
+      "           "
+    ],
+    [
+      "           ",
+      "           ",
+      "           ",
+      "    TTT    ",
+      "   TTITT   ",
+      "   TIIIT   ",
+      "   TTITT   ",
+      "    TTT    ",
+      "           ",
+      "           ",
+      "           "
+    ],
+    [
+      "           ",
+      "           ",
+      "           ",
+      "           ",
+      "           ",
+      "     T     ",
+      "           ",
+      "           ",
+      "           ",
+      "           ",
+      "           "
+    ],
+    [
+      "           ",
+      "           ",
+      "           ",
+      "           ",
+      "           ",
+      "     T     ",
+      "           ",
+      "           ",
+      "           ",
+      "           ",
+      "           "
+    ],
+    [
+      "           ",
+      "           ",
+      "           ",
+      "    TTT    ",
+      "   TTITT   ",
+      "   TIIIT   ",
+      "   TTITT   ",
+      "    TTT    ",
+      "           ",
+      "           ",
+      "           "
+    ],
+    [
+      "           ",
+      "           ",
+      "           ",
+      "           ",
+      "           ",
+      "     T     ",
+      "           ",
+      "           ",
+      "           ",
+      "           ",
+      "           "
+    ],
+    [
+      "           ",
+      "           ",
+      "           ",
+      "           ",
+      "           ",
+      "     O     ",
+      "           ",
+      "           ",
+      "           ",
+      "           ",
+      "           "
+    ],
+    [
+      "           ",
+      "           ",
+      "           ",
+      "    TTT    ",
+      "   TTITT   ",
+      "   TIIIT   ",
+      "   TTITT   ",
+      "    TTT    ",
+      "           ",
+      "           ",
+      "           "
+    ],
+    [
+      "           ",
+      "           ",
+      "           ",
+      "           ",
+      "           ",
+      "     T     ",
+      "           ",
+      "           ",
+      "           ",
+      "           ",
+      "           "
+    ],
+    [
+      "           ",
+      "           ",
+      "           ",
+      "           ",
+      "           ",
+      "     !     ",
+      "           ",
+      "           ",
+      "           ",
+      "           ",
+      "           "
+    ]
+  ],
+  "keys": {
+    "!": [
+      "minecraft:lightning_rod"
+    ],
+    "C": [
+      "exile_core:fire_control"
+    ],
+    "I": [
+      "minecraft:iron_block",
+      "minecraft:waxed_cut_copper",
+      "minecraft:waxed_exposed_cut_copper",
+      "minecraft:waxed_weathered_cut_copper",
+      "minecraft:waxed_oxidized_cut_copper",
+      "minecraft:cut_copper",
+      "minecraft:exposed_cut_copper",
+      "minecraft:weathered_cut_copper",
+      "minecraft:oxidized_cut_copper"
+    ],
+    "K": [
+      "minecraft:waxed_cut_copper",
+      "minecraft:waxed_exposed_cut_copper",
+      "minecraft:waxed_weathered_cut_copper",
+      "minecraft:waxed_oxidized_cut_copper",
+      "minecraft:cut_copper",
+      "minecraft:exposed_cut_copper",
+      "minecraft:weathered_cut_copper",
+      "minecraft:oxidized_cut_copper",
+      "minecraft:waxed_copper_block",
+      "minecraft:waxed_exposed_copper",
+      "minecraft:waxed_weathered_copper",
+      "minecraft:waxed_oxidized_copper",
+      "minecraft:copper_block",
+      "minecraft:exposed_copper",
+      "minecraft:weathered_copper",
+      "minecraft:oxidized_copper"
+    ],
+    "M": [
+      "exile_core:oak_barrel",
+      "#exile_core:pack_barrels",
+      "minecraft:barrel"
+    ],
+    "N": [
+      "minecraft:polished_deepslate",
+      "minecraft:blackstone",
+      "minecraft:polished_blackstone",
+      "minecraft:polished_blackstone_bricks"
+    ],
+    "O": [
+      "minecraft:glass",
+      "minecraft:tinted_glass"
+    ],
+    "R": [
+      "minecraft:lightning_rod"
+    ],
+    "T": [
+      "minecraft:waxed_copper_block",
+      "minecraft:waxed_exposed_copper",
+      "minecraft:waxed_weathered_copper",
+      "minecraft:waxed_oxidized_copper",
+      "minecraft:copper_block",
+      "minecraft:exposed_copper",
+      "minecraft:weathered_copper",
+      "minecraft:oxidized_copper"
+    ],
+    "c": [
+      "minecraft:iron_block",
+      "minecraft:packed_ice"
+    ],
+    "f": [
+      "minecraft:stone_bricks",
+      "minecraft:obsidian"
+    ],
+    "r": [
+      "minecraft:quartz_block",
+      "minecraft:amethyst_block"
+    ],
+    "s": [
+      "minecraft:spruce_planks",
+      "minecraft:target"
+    ]
+  },
+  "recheck_ticks": 20,
+  "properties": {
+    "plan": {
+      "controller": "exile_core:fire_control"
+    },
+    "fortification": {
+      "job": "storm",
+      "range": 35,
+      "interval": 64,
+      "motion": "coil",
+      "fuel": "minecraft:redstone",
+      "upgrades": {
+        "O": {
+          "effect": "lens",
+          "block": "minecraft:tinted_glass"
+        },
+        "K": {
+          "effect": "capacitor",
+          "block": "minecraft:waxed_copper_block",
+          "also": [
+            "minecraft:waxed_exposed_copper",
+            "minecraft:waxed_weathered_copper",
+            "minecraft:waxed_oxidized_copper",
+            "minecraft:copper_block",
+            "minecraft:exposed_copper",
+            "minecraft:weathered_copper",
+            "minecraft:oxidized_copper"
+          ]
+        },
+        "f": {
+          "effect": "foundation",
+          "block": "minecraft:obsidian"
+        },
+        "r": {
+          "effect": "rune",
+          "block": "minecraft:amethyst_block"
+        },
+        "c": {
+          "effect": "cooling",
+          "block": "minecraft:packed_ice"
+        },
+        "s": {
+          "effect": "link",
+          "block": "minecraft:target"
+        }
+      },
+      "surfaces": {
+        "brass": [
+          0,
+          17,
+          -5
+        ]
+      }
+    }
+  }
+}

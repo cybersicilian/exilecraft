@@ -142,7 +142,7 @@
     "key": {
       "S": "#c:plates/steel",
       "W": "exile_core:bronze_wire",
-      "G": "exile_core:steel_gear"
+      "G": "create:precision_mechanism"
     },
     "casing": "exile_core:formed/foundry/steel_plate"
   },
@@ -175,7 +175,7 @@
     "key": {
       "L": "exile_core:lead_glass",
       "G": "exile_core:silver_gear",
-      "R": "exile_core:bronze_rod",
+      "R": "exile_core:resonance_coil",
       "S": "ars_nouveau:arcane_core"
     },
     "casing": "exile_core:block/bronze_tiles"

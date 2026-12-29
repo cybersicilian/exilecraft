@@ -8,10 +8,10 @@
   ],
   "key": {
     "C": {
-      "item": "create:fluid_pipe"
+      "item": "create:mechanical_pump"
     },
     "A": {
-      "item": "exile_core:bronze_rod"
+      "item": "exile_core:bronze_gear"
     },
     "B": {
       "item": "minecraft:glass"

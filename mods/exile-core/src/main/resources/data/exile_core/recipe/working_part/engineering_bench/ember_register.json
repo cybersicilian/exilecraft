@@ -8,13 +8,13 @@
   ],
   "key": {
     "C": {
-      "item": "exile_core:steel_grate"
+      "item": "exile_core:pyrrhium_coil"
     },
     "A": {
-      "tag": "c:plates/steel"
+      "item": "exile_core:steel_grate"
     },
     "B": {
-      "item": "exile_core:lead_wire"
+      "item": "create:encased_fan"
     },
     "D": {
       "item": "exile_core:resonance_coil"

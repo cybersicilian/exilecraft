@@ -8,13 +8,13 @@
   ],
   "key": {
     "C": {
-      "item": "ars_nouveau:sourcestone"
+      "item": "celestech:containment_crystal"
     },
     "A": {
       "item": "minecraft:amethyst_block"
     },
     "B": {
-      "item": "exile_core:lead_wire"
+      "item": "oritech:enderic_lens"
     },
     "D": {
       "item": "exile_core:lead_gear"

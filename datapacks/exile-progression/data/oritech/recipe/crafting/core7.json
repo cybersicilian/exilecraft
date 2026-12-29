@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "c": {
+      "item": "oritech:superconductor"
+    },
+    "s": {
+      "item": "oritech:prometheum_ingot"
+    },
+    "g": {
+      "item": "oritech:energite_ingot"
+    },
+    "e": {
+      "item": "oritech:advanced_computing_engine"
+    }
+  },
+  "pattern": [
+    "geg",
+    "ece",
+    "gsg"
+  ],
+  "result": {
+    "count": 1,
+    "id": "oritech:machine_core_7"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "oritech"
+    }
+  ]
+}

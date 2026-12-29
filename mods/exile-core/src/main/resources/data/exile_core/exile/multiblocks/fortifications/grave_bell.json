@@ -1,0 +1,272 @@
+{
+  "act": 5,
+  "controller": "C",
+  "layers": [
+    [
+      "  NNNNN  ",
+      " NNNNNNN ",
+      "NNNNrNNNN",
+      "NNNNNNNNN",
+      "NNNNfNNNN",
+      "NNNNNNNNN",
+      "NNNNNNNNN",
+      " NNNNNNN ",
+      "  NNNNN  "
+    ],
+    [
+      "         ",
+      "         ",
+      " N SSS N ",
+      "  S   S  ",
+      "  S   S  ",
+      "  S   S  ",
+      " N SSS N ",
+      "    M    ",
+      "         "
+    ],
+    [
+      "         ",
+      "         ",
+      " N     N ",
+      "         ",
+      "         ",
+      "         ",
+      " N     N ",
+      "    C    ",
+      "         "
+    ],
+    [
+      "         ",
+      "         ",
+      " N     N ",
+      "         ",
+      "         ",
+      "         ",
+      " N     N ",
+      "         ",
+      "         "
+    ],
+    [
+      "         ",
+      "         ",
+      " N     N ",
+      "         ",
+      "         ",
+      "         ",
+      " N     s ",
+      "         ",
+      "         "
+    ],
+    [
+      "         ",
+      "         ",
+      " N     O ",
+      "         ",
+      "         ",
+      "         ",
+      " K     N ",
+      "         ",
+      "         "
+    ],
+    [
+      "         ",
+      "         ",
+      " N     N ",
+      "         ",
+      "         ",
+      "         ",
+      " N     N ",
+      "         ",
+      "         "
+    ],
+    [
+      "         ",
+      "         ",
+      " N     N ",
+      "         ",
+      "    !    ",
+      "         ",
+      " N     N ",
+      "         ",
+      "         "
+    ],
+    [
+      "         ",
+      "         ",
+      " P     P ",
+      " P     P ",
+      " PPPPPPP ",
+      " P     P ",
+      " P     P ",
+      "         ",
+      "         "
+    ],
+    [
+      "         ",
+      "         ",
+      " V     V ",
+      "         ",
+      "   PXP   ",
+      "         ",
+      " V     V ",
+      "         ",
+      "         "
+    ],
+    [
+      "         ",
+      "         ",
+      "         ",
+      "         ",
+      "    X    ",
+      "         ",
+      "         ",
+      "         ",
+      "         "
+    ],
+    [
+      "         ",
+      "         ",
+      "         ",
+      "         ",
+      "    X    ",
+      "         ",
+      "         ",
+      "         ",
+      "         "
+    ],
+    [
+      "         ",
+      "         ",
+      "         ",
+      "         ",
+      "    X    ",
+      "         ",
+      "         ",
+      "         ",
+      "         "
+    ]
+  ],
+  "keys": {
+    "!": [
+      "minecraft:bell"
+    ],
+    "C": [
+      "exile_core:fire_control"
+    ],
+    "K": [
+      "minecraft:waxed_cut_copper",
+      "minecraft:waxed_exposed_cut_copper",
+      "minecraft:waxed_weathered_cut_copper",
+      "minecraft:waxed_oxidized_cut_copper",
+      "minecraft:cut_copper",
+      "minecraft:exposed_cut_copper",
+      "minecraft:weathered_cut_copper",
+      "minecraft:oxidized_cut_copper",
+      "minecraft:waxed_copper_block",
+      "minecraft:waxed_exposed_copper",
+      "minecraft:waxed_weathered_copper",
+      "minecraft:waxed_oxidized_copper",
+      "minecraft:copper_block",
+      "minecraft:exposed_copper",
+      "minecraft:weathered_copper",
+      "minecraft:oxidized_copper"
+    ],
+    "M": [
+      "exile_core:oak_barrel",
+      "#exile_core:pack_barrels",
+      "minecraft:barrel"
+    ],
+    "N": [
+      "minecraft:polished_deepslate",
+      "minecraft:blackstone",
+      "minecraft:polished_blackstone",
+      "minecraft:polished_blackstone_bricks"
+    ],
+    "O": [
+      "minecraft:glass",
+      "minecraft:tinted_glass"
+    ],
+    "P": [
+      "minecraft:spruce_log",
+      "#minecraft:logs",
+      "#minecraft:planks"
+    ],
+    "S": [
+      "minecraft:soul_sand"
+    ],
+    "V": [
+      "minecraft:soul_lantern"
+    ],
+    "X": [
+      "minecraft:chain"
+    ],
+    "f": [
+      "minecraft:stone_bricks",
+      "minecraft:obsidian"
+    ],
+    "r": [
+      "minecraft:quartz_block",
+      "minecraft:amethyst_block"
+    ],
+    "s": [
+      "minecraft:spruce_planks",
+      "minecraft:target"
+    ]
+  },
+  "recheck_ticks": 20,
+  "properties": {
+    "plan": {
+      "controller": "exile_core:fire_control"
+    },
+    "fortification": {
+      "job": "grave",
+      "range": 22,
+      "interval": 120,
+      "motion": "bell",
+      "fuel": "minecraft:rotten_flesh",
+      "upgrades": {
+        "O": {
+          "effect": "lens",
+          "block": "minecraft:tinted_glass"
+        },
+        "K": {
+          "effect": "capacitor",
+          "block": "minecraft:waxed_copper_block",
+          "also": [
+            "minecraft:waxed_exposed_copper",
+            "minecraft:waxed_weathered_copper",
+            "minecraft:waxed_oxidized_copper",
+            "minecraft:copper_block",
+            "minecraft:exposed_copper",
+            "minecraft:weathered_copper",
+            "minecraft:oxidized_copper"
+          ]
+        },
+        "f": {
+          "effect": "foundation",
+          "block": "minecraft:obsidian"
+        },
+        "r": {
+          "effect": "rune",
+          "block": "minecraft:amethyst_block"
+        },
+        "s": {
+          "effect": "link",
+          "block": "minecraft:target"
+        }
+      },
+      "surfaces": {
+        "brass": [
+          -1,
+          7,
+          -3
+        ],
+        "dark": [
+          -3,
+          5,
+          -5
+        ]
+      }
+    }
+  }
+}

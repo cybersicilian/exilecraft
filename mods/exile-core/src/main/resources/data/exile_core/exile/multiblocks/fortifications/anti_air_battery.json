@@ -1,0 +1,291 @@
+{
+  "act": 7,
+  "controller": "C",
+  "layers": [
+    [
+      "   FFFFFFF   ",
+      "  FFFFFFFFF  ",
+      " FFFFFFFFFFF ",
+      "FFFFFFFFFFFFF",
+      "FFFFFFFFFFFFF",
+      "FFFFFFFFFFFFF",
+      "FFFFFFFFFFFFF",
+      "FFFFFFfFFFFFF",
+      "FFFFFFFFFFFFF",
+      "FFFFFFFFFFFFF",
+      " FFFFFFFFFFF ",
+      "  FFFFFFFFF  ",
+      "   FFFFFFF   "
+    ],
+    [
+      "             ",
+      "             ",
+      "    IITII    ",
+      "   II   II   ",
+      "  II     II  ",
+      "  I T   T I  ",
+      "  I       I  ",
+      "  I   M   I  ",
+      "  II     II  ",
+      "   II   II   ",
+      "    IIIII    ",
+      "             ",
+      "             "
+    ],
+    [
+      "             ",
+      "             ",
+      "      T      ",
+      "             ",
+      "             ",
+      "    s   c    ",
+      "             ",
+      "     bCm     ",
+      "             ",
+      "             ",
+      "             ",
+      "             ",
+      "             "
+    ],
+    [
+      "             ",
+      "             ",
+      "      T      ",
+      "             ",
+      "             ",
+      "    I   I    ",
+      "    I   I    ",
+      "             ",
+      "             ",
+      "             ",
+      "             ",
+      "             ",
+      "             "
+    ],
+    [
+      "             ",
+      "             ",
+      "      T      ",
+      "             ",
+      "             ",
+      "             ",
+      "    N   N    ",
+      "             ",
+      "             ",
+      "             ",
+      "             ",
+      "             ",
+      "             "
+    ],
+    [
+      "             ",
+      "             ",
+      "      T      ",
+      "             ",
+      "             ",
+      "             ",
+      "    I   I    ",
+      "    I   I    ",
+      "             ",
+      "             ",
+      "             ",
+      "             ",
+      "             "
+    ],
+    [
+      "             ",
+      "             ",
+      "    BB!BB    ",
+      "             ",
+      "             ",
+      "             ",
+      "             ",
+      "    N   N    ",
+      "             ",
+      "             ",
+      "             ",
+      "             ",
+      "             "
+    ],
+    [
+      "             ",
+      "             ",
+      "   BB O BB   ",
+      "             ",
+      "             ",
+      "             ",
+      "             ",
+      "    I   I    ",
+      "             ",
+      "             ",
+      "             ",
+      "             ",
+      "             "
+    ],
+    [
+      "             ",
+      "             ",
+      "      E      ",
+      "             ",
+      "             ",
+      "             ",
+      "             ",
+      "             ",
+      "             ",
+      "             ",
+      "             ",
+      "             ",
+      "             "
+    ]
+  ],
+  "keys": {
+    "!": [
+      "create:content_observer",
+      "minecraft:observer"
+    ],
+    "B": [
+      "minecraft:iron_bars"
+    ],
+    "C": [
+      "exile_core:musket_turret"
+    ],
+    "E": [
+      "minecraft:lightning_rod",
+      "minecraft:end_rod"
+    ],
+    "F": [
+      "minecraft:stone_bricks",
+      "minecraft:deepslate_bricks",
+      "minecraft:bricks",
+      "minecraft:polished_andesite",
+      "minecraft:cobblestone",
+      "minecraft:mud_bricks"
+    ],
+    "I": [
+      "minecraft:iron_block",
+      "minecraft:waxed_cut_copper",
+      "minecraft:waxed_exposed_cut_copper",
+      "minecraft:waxed_weathered_cut_copper",
+      "minecraft:waxed_oxidized_cut_copper",
+      "minecraft:cut_copper",
+      "minecraft:exposed_cut_copper",
+      "minecraft:weathered_cut_copper",
+      "minecraft:oxidized_cut_copper"
+    ],
+    "M": [
+      "exile_core:oak_barrel",
+      "#exile_core:pack_barrels",
+      "minecraft:barrel"
+    ],
+    "N": [
+      "minecraft:polished_deepslate",
+      "minecraft:blackstone",
+      "minecraft:polished_blackstone",
+      "minecraft:polished_blackstone_bricks"
+    ],
+    "O": [
+      "minecraft:glass",
+      "minecraft:tinted_glass"
+    ],
+    "T": [
+      "minecraft:waxed_copper_block",
+      "minecraft:waxed_exposed_copper",
+      "minecraft:waxed_weathered_copper",
+      "minecraft:waxed_oxidized_copper",
+      "minecraft:copper_block",
+      "minecraft:exposed_copper",
+      "minecraft:weathered_copper",
+      "minecraft:oxidized_copper"
+    ],
+    "b": [
+      "minecraft:iron_bars",
+      "create:deployer",
+      "minecraft:dispenser"
+    ],
+    "c": [
+      "minecraft:iron_block",
+      "minecraft:packed_ice"
+    ],
+    "f": [
+      "minecraft:stone_bricks",
+      "minecraft:obsidian"
+    ],
+    "m": [
+      "minecraft:spruce_planks",
+      "exile_core:oak_barrel",
+      "#exile_core:pack_barrels",
+      "minecraft:barrel"
+    ],
+    "s": [
+      "minecraft:spruce_planks",
+      "minecraft:target"
+    ]
+  },
+  "recheck_ticks": 20,
+  "properties": {
+    "plan": {
+      "controller": "exile_core:musket_turret"
+    },
+    "fortification": {
+      "job": "flak",
+      "range": 44,
+      "interval": 15,
+      "motion": "radar",
+      "upgrades": {
+        "O": {
+          "effect": "lens",
+          "block": "minecraft:tinted_glass"
+        },
+        "f": {
+          "effect": "foundation",
+          "block": "minecraft:obsidian"
+        },
+        "c": {
+          "effect": "cooling",
+          "block": "minecraft:packed_ice"
+        },
+        "s": {
+          "effect": "link",
+          "block": "minecraft:target"
+        },
+        "b": {
+          "effect": "barrel",
+          "block": "create:deployer",
+          "also": [
+            "minecraft:dispenser"
+          ]
+        },
+        "m": {
+          "effect": "magazine",
+          "block": "exile_core:oak_barrel",
+          "also": [
+            "#exile_core:pack_barrels",
+            "minecraft:barrel"
+          ]
+        }
+      },
+      "surfaces": {
+        "iron": [
+          -2,
+          5,
+          0
+        ],
+        "iron2": [
+          2,
+          5,
+          0
+        ],
+        "dark": [
+          -2,
+          4,
+          0
+        ],
+        "glow": [
+          0,
+          5,
+          -5
+        ]
+      }
+    }
+  }
+}

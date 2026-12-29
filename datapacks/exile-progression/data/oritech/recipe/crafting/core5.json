@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "c": {
+      "item": "oritech:advanced_computing_engine"
+    },
+    "s": {
+      "item": "oritech:adamant_ingot"
+    },
+    "g": {
+      "item": "oritech:processing_unit"
+    },
+    "e": {
+      "item": "oritech:energite_ingot"
+    }
+  },
+  "pattern": [
+    "gsg",
+    "ece",
+    "gsg"
+  ],
+  "result": {
+    "count": 1,
+    "id": "oritech:machine_core_5"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "oritech"
+    }
+  ]
+}

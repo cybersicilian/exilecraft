@@ -1836,7 +1836,7 @@
   },
   "exile_core:brass_machine_core": {
     "recipe": "exile_core:brass_machine_core",
-    "hint": "Place a Brass Casing between screws above and a Precision Mechanism below. Fill both side columns with brass sheets. Set the core behind the Smart Observer."
+    "hint": "Place a Brass Casing between screws above and a Cogwheel below. Fill both side columns with brass sheets. Set the core behind the Smart Observer."
   },
   "exile_core:brass_wire": {
     "recipe": "exile_core:metal_family/wire/brass",
@@ -1995,7 +1995,7 @@
   },
   "exile_core:lumen_lens": {
     "recipe": "exile_core:lumen_lens",
-    "hint": "Fit 4 titanium alloy ingots and 2 silver plates around 2 superconductors and a Sapphire Glass. Use the finished lens in a marked optical socket."
+    "hint": "Fit 4 titanium alloy ingots and 2 silver plates around 2 superconductors and a Sapphire Glass. The batch makes 4 lenses, enough to tune one part at the bench."
   },
   "exile_core:oak_barrel": {
     "recipe": "exile_core:oak_barrel",
@@ -3664,7 +3664,7 @@
   },
   "oritech:machine_core_1": {
     "recipe": "oritech:crafting/core1",
-    "hint": "Set 8 andesite casings around a small cogwheel. The Grand Assembly Table needs 2 cores."
+    "hint": "Set 8 andesite casings around a small cogwheel to make 2 cores. The Grand Assembly Table needs 2 cores."
   },
   "oritech:machine_core_2": {
     "recipe": "oritech:crafting/core2",
@@ -3672,7 +3672,7 @@
   },
   "oritech:machine_core_3": {
     "recipe": "oritech:crafting/core3",
-    "hint": "Surround a capacitor with 8 carbon fibre strands. Keep this Oritech core for its marked socket."
+    "hint": "Set a capacitor in the centre with 4 steel gears on its sides and 4 carbon fibre strands in the corners."
   },
   "oritech:machine_efficiency_addon": {
     "recipe": "oritech:crafting/addon/eff",

@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-29 · [Nightly .9 production](https://github.com/cybersicilian/exilecraft/issues/3798)** · 213 routes, costs, 13 fortifications, portal access and pack supply together (#3760 #3755). Check formation, ammunition, permissions, output and progression in paired play.
+
 **2026-12-29 · Amenities #3807** · Seven independent craft pairs in lodges, sheepfolds and settler capitals. Java 21 source probe and pack audit passed. Live verification pending.
 
 **2026-12-29 · [Content review #3751](https://github.com/cybersicilian/exilecraft/issues/3751)** · Nightly .9 includes the combined source pass through regional kitchens. Keep the existing item IDs for saves. Use the [register](http://exo/office/o-ccf1884fa338) for remaining groups and trials. Recheck merged recipes, personal loot, agriculture, travel, catalogue, assets and upgrades in the packaged build with #3798. Do not reapply the candidate.

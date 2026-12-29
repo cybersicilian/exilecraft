@@ -8,13 +8,13 @@
   ],
   "key": {
     "C": {
-      "item": "neovitae:bloodstone"
+      "item": "ars_nouveau:arcane_core"
     },
     "A": {
       "item": "minecraft:soul_sand"
     },
     "B": {
-      "item": "exile_core:lead_wire"
+      "item": "ars_nouveau:scryers_crystal"
     },
     "D": {
       "item": "exile_core:steel_gear"

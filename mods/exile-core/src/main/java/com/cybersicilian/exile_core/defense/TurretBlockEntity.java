@@ -69,6 +69,24 @@ public final class TurretBlockEntity extends BlockEntity implements Moves, Keeps
         public static final Settings DEFAULT = new Settings(Turrets.Priority.RAIDERS, false, true);
     }
 
+    private final Fortification fort = new Fortification();
+    public Fortification fort() { return fort; }
+
+    @Override public void setRemoved() {
+        if (level instanceof ServerLevel server) ListeningDrums.forget(server,worldPosition);
+        super.setRemoved();
+    }
+
+    @Override public void onChunkUnloaded() {
+        if (level instanceof ServerLevel server) ListeningDrums.forget(server,worldPosition);
+        super.onChunkUnloaded();
+    }
+
+    @Override
+    public net.minecraft.network.protocol.Packet<net.minecraft.network.protocol.game.ClientGamePacketListener> getUpdatePacket() {
+        return net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket.create(this);
+    }
+
     private final PartState parts = new PartState(7).rest(PITCH, 0.5f);
     private long last = Long.MIN_VALUE / 2;
     private Settings settings = Settings.DEFAULT;
@@ -90,7 +108,7 @@ public final class TurretBlockEntity extends BlockEntity implements Moves, Keeps
     /** A trap's hidden store never rides on its item, even broken in creative: a trap drops nothing (#1197). */
     @Override
     public java.util.Set<String> spilledKeys() {
-        return trap == null ? java.util.Set.of() : Trap.SAVE_KEYS;
+        return trap == null ? java.util.Set.of("fortification") : Trap.SAVE_KEYS;
     }
 
     @Override
@@ -108,12 +126,14 @@ public final class TurretBlockEntity extends BlockEntity implements Moves, Keeps
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
         CompoundTag tag = super.getUpdateTag(registries);
         parts.write(tag);
+        fort.sync(tag);
         return tag;
     }
 
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
+        fort.load(tag);
         if (tag.contains("parts")) parts.read(tag);
         Turrets.Priority p = Turrets.Priority.RAIDERS;
         try {
@@ -128,6 +148,7 @@ public final class TurretBlockEntity extends BlockEntity implements Moves, Keeps
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
+        fort.save(tag);
         if (trap != null) trap.save(tag, registries);
         if (settings.equals(Settings.DEFAULT)) return; // a plain turret's item carries nothing, so it still stacks
         tag.putString("priority", settings.priority().name());
@@ -161,9 +182,11 @@ public final class TurretBlockEntity extends BlockEntity implements Moves, Keeps
         if (!(level instanceof ServerLevel server) || settings.stoodDown() || trap != null) return false;
         Launcher launcher = launcher();
         if (!(launcher instanceof CannonFireControl)) return false;
+        if (fort.commissioned() && (!fort.online() || fort.plan().job()!=FortPlan.Job.CANNON)) return false;
         Vec3 muzzle = launcher.muzzle(server, worldPosition);
         Turrets.Profile p = launcher.profile();
-        if (muzzle == null || spot.distanceToSqr(muzzle) > p.range() * p.range() || aimAt(muzzle, spot, p) == null) return false;
+        double reach=fort.online()?fort.radius():p.range();
+        if (muzzle == null || spot.distanceToSqr(muzzle) > reach * reach || aimAt(muzzle, spot, p) == null) return false;
         called = spot;
         calledUntil = server.getGameTime() + ticks;
         return true;
@@ -182,7 +205,9 @@ public final class TurretBlockEntity extends BlockEntity implements Moves, Keeps
         }
         Turrets.Profile p = launcher.profile();
         long now = level.getGameTime();
-        if (!Turrets.ready(now, last, p.interval())) return;
+        if (fort.tick(this,level,launcher)) return;
+        if (!fort.commissioned() && !Turrets.ready(now, last, p.interval())) return;
+        if (fort.commissioned()) fort.retry(now);
         last = now;
         Vec3 muzzle = launcher.muzzle(level, pos);
         int rounds = rounds(level, pos, launcher);
@@ -193,8 +218,10 @@ public final class TurretBlockEntity extends BlockEntity implements Moves, Keeps
             launcher.idle(level, pos);
             return;
         }
-        if (called != null && now >= calledUntil) called = null;
-        LivingEntity target = called != null ? null : target(level, muzzle, p.range(), settings.priority());
+        if (called != null && (now >= calledUntil || fort.online() &&
+                called.distanceToSqr(muzzle) > fort.radius()*fort.radius())) called = null;
+        LivingEntity target = called != null ? null : fort.online() ? fort.target(level,muzzle,this)
+                : target(level, muzzle, p.range(), settings.priority());
         Turrets.Aim aim = called != null ? aimAt(muzzle, called, p) : target == null ? null : aimAt(muzzle, target, p);
         if (aim == null) {
             launcher.idle(level, pos);
@@ -206,6 +233,7 @@ public final class TurretBlockEntity extends BlockEntity implements Moves, Keeps
         if (launcher.drawsRounds() && round.isEmpty()) return;
         if (launcher.fire(level, pos, muzzle, target, aim, round)) {
             parts.pulse(this, KICK);
+            if (fort.online()) fort.fired(now);
             ItemStack kept = launcher.afterShot(round);   // a charge cell goes back, a shot lighter (#3237)
             if (!kept.isEmpty()) giveBack(level, pos, kept);
         } else if (!round.isEmpty()) giveBack(level, pos, round);

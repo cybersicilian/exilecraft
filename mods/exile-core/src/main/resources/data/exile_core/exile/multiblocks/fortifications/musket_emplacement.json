@@ -1,0 +1,130 @@
+{
+  "act": 1,
+  "controller": "C",
+  "layers": [
+    [
+      "FFFFF",
+      "FFFFF",
+      "FFMFF",
+      "FcFfF"
+    ],
+    [
+      "HHHHH",
+      "H ! H",
+      "HOCmH",
+      "HF FH"
+    ],
+    [
+      "WWWWW",
+      "W  bW",
+      "W   W",
+      "     "
+    ]
+  ],
+  "keys": {
+    "!": [
+      "exile_core:ammo_crate",
+      "minecraft:smithing_table"
+    ],
+    "C": [
+      "exile_core:musket_turret"
+    ],
+    "F": [
+      "minecraft:stone_bricks",
+      "minecraft:deepslate_bricks",
+      "minecraft:bricks",
+      "minecraft:polished_andesite",
+      "minecraft:cobblestone",
+      "minecraft:mud_bricks"
+    ],
+    "H": [
+      "minecraft:hay_block"
+    ],
+    "M": [
+      "exile_core:oak_barrel",
+      "#exile_core:pack_barrels",
+      "minecraft:barrel"
+    ],
+    "O": [
+      "minecraft:glass",
+      "minecraft:tinted_glass"
+    ],
+    "W": [
+      "minecraft:spruce_planks",
+      "#minecraft:planks",
+      "#minecraft:logs"
+    ],
+    "b": [
+      "minecraft:iron_bars",
+      "create:deployer",
+      "minecraft:dispenser"
+    ],
+    "c": [
+      "minecraft:iron_block",
+      "minecraft:packed_ice"
+    ],
+    "f": [
+      "minecraft:stone_bricks",
+      "minecraft:obsidian"
+    ],
+    "m": [
+      "minecraft:spruce_planks",
+      "exile_core:oak_barrel",
+      "#exile_core:pack_barrels",
+      "minecraft:barrel"
+    ]
+  },
+  "recheck_ticks": 20,
+  "properties": {
+    "plan": {
+      "controller": "exile_core:musket_turret"
+    },
+    "fortification": {
+      "job": "salvo",
+      "range": 26,
+      "interval": 32,
+      "motion": "slide",
+      "upgrades": {
+        "O": {
+          "effect": "lens",
+          "block": "minecraft:tinted_glass"
+        },
+        "f": {
+          "effect": "foundation",
+          "block": "minecraft:obsidian"
+        },
+        "c": {
+          "effect": "cooling",
+          "block": "minecraft:packed_ice"
+        },
+        "b": {
+          "effect": "barrel",
+          "block": "create:deployer",
+          "also": [
+            "minecraft:dispenser"
+          ]
+        },
+        "m": {
+          "effect": "magazine",
+          "block": "exile_core:oak_barrel",
+          "also": [
+            "#exile_core:pack_barrels",
+            "minecraft:barrel"
+          ]
+        }
+      },
+      "surfaces": {
+        "iron": [
+          -1,
+          -1,
+          1
+        ],
+        "dark": [
+          -1,
+          0,
+          1
+        ]
+      }
+    }
+  }
+}

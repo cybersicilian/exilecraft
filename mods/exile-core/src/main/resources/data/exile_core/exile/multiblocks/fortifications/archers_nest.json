@@ -1,0 +1,139 @@
+{
+  "act": 1,
+  "controller": "C",
+  "layers": [
+    [
+      "FFF",
+      "FfF",
+      "FFF"
+    ],
+    [
+      "W!W",
+      "WMW",
+      "WWW"
+    ],
+    [
+      "PsP",
+      "OCm",
+      "P b"
+    ],
+    [
+      "P P",
+      "   ",
+      "   "
+    ]
+  ],
+  "keys": {
+    "!": [
+      "exile_core:arrow_rack",
+      "minecraft:fletching_table"
+    ],
+    "C": [
+      "exile_core:arrow_turret"
+    ],
+    "F": [
+      "minecraft:stone_bricks",
+      "minecraft:deepslate_bricks",
+      "minecraft:bricks",
+      "minecraft:polished_andesite",
+      "minecraft:cobblestone",
+      "minecraft:mud_bricks"
+    ],
+    "M": [
+      "exile_core:oak_barrel",
+      "#exile_core:pack_barrels",
+      "minecraft:barrel"
+    ],
+    "O": [
+      "minecraft:glass",
+      "minecraft:tinted_glass"
+    ],
+    "P": [
+      "minecraft:spruce_log",
+      "#minecraft:logs",
+      "#minecraft:planks"
+    ],
+    "W": [
+      "minecraft:spruce_planks",
+      "#minecraft:planks",
+      "#minecraft:logs"
+    ],
+    "b": [
+      "minecraft:iron_bars",
+      "create:deployer",
+      "minecraft:dispenser"
+    ],
+    "f": [
+      "minecraft:stone_bricks",
+      "minecraft:obsidian"
+    ],
+    "m": [
+      "minecraft:spruce_planks",
+      "exile_core:oak_barrel",
+      "#exile_core:pack_barrels",
+      "minecraft:barrel"
+    ],
+    "s": [
+      "minecraft:spruce_planks",
+      "minecraft:target"
+    ]
+  },
+  "recheck_ticks": 20,
+  "properties": {
+    "plan": {
+      "controller": "exile_core:arrow_turret"
+    },
+    "fortification": {
+      "job": "volley",
+      "range": 22,
+      "interval": 14,
+      "motion": "bow",
+      "upgrades": {
+        "O": {
+          "effect": "lens",
+          "block": "minecraft:tinted_glass"
+        },
+        "f": {
+          "effect": "foundation",
+          "block": "minecraft:obsidian"
+        },
+        "s": {
+          "effect": "link",
+          "block": "minecraft:target"
+        },
+        "b": {
+          "effect": "barrel",
+          "block": "create:deployer",
+          "also": [
+            "minecraft:dispenser"
+          ]
+        },
+        "m": {
+          "effect": "magazine",
+          "block": "exile_core:oak_barrel",
+          "also": [
+            "#exile_core:pack_barrels",
+            "minecraft:barrel"
+          ]
+        }
+      },
+      "surfaces": {
+        "wood": [
+          -1,
+          -1,
+          0
+        ],
+        "wood2": [
+          1,
+          -1,
+          0
+        ],
+        "iron": [
+          0,
+          -2,
+          0
+        ]
+      }
+    }
+  }
+}

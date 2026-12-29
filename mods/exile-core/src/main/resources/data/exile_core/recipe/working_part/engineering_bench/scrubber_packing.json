@@ -8,13 +8,13 @@
   ],
   "key": {
     "C": {
-      "item": "create:fluid_pipe"
+      "item": "createaddition:electric_motor"
     },
     "A": {
-      "item": "exile_core:lead_wire"
+      "item": "create:mechanical_pump"
     },
     "B": {
-      "tag": "c:plates/steel"
+      "item": "exile_core:steel_grate"
     }
   },
   "result": {

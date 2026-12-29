@@ -1,0 +1,145 @@
+{
+  "act": 3,
+  "controller": "C",
+  "layers": [
+    [
+      " FFF ",
+      "FFfFF",
+      "FFMFF",
+      "FFFFF",
+      " FFF "
+    ],
+    [
+      "  D  ",
+      "  !K ",
+      "DTCTD",
+      " sTO ",
+      "  D  "
+    ],
+    [
+      "     ",
+      "  R  ",
+      "     ",
+      "     ",
+      "     "
+    ]
+  ],
+  "keys": {
+    "!": [
+      "minecraft:note_block"
+    ],
+    "C": [
+      "exile_core:fire_control"
+    ],
+    "D": [
+      "exile_core:listening_drum"
+    ],
+    "F": [
+      "minecraft:stone_bricks",
+      "minecraft:deepslate_bricks",
+      "minecraft:bricks",
+      "minecraft:polished_andesite",
+      "minecraft:cobblestone",
+      "minecraft:mud_bricks"
+    ],
+    "K": [
+      "minecraft:waxed_cut_copper",
+      "minecraft:waxed_exposed_cut_copper",
+      "minecraft:waxed_weathered_cut_copper",
+      "minecraft:waxed_oxidized_cut_copper",
+      "minecraft:cut_copper",
+      "minecraft:exposed_cut_copper",
+      "minecraft:weathered_cut_copper",
+      "minecraft:oxidized_cut_copper",
+      "minecraft:waxed_copper_block",
+      "minecraft:waxed_exposed_copper",
+      "minecraft:waxed_weathered_copper",
+      "minecraft:waxed_oxidized_copper",
+      "minecraft:copper_block",
+      "minecraft:exposed_copper",
+      "minecraft:weathered_copper",
+      "minecraft:oxidized_copper"
+    ],
+    "M": [
+      "exile_core:oak_barrel",
+      "#exile_core:pack_barrels",
+      "minecraft:barrel"
+    ],
+    "O": [
+      "minecraft:glass",
+      "minecraft:tinted_glass"
+    ],
+    "R": [
+      "minecraft:lightning_rod"
+    ],
+    "T": [
+      "minecraft:waxed_copper_block",
+      "minecraft:waxed_exposed_copper",
+      "minecraft:waxed_weathered_copper",
+      "minecraft:waxed_oxidized_copper",
+      "minecraft:copper_block",
+      "minecraft:exposed_copper",
+      "minecraft:weathered_copper",
+      "minecraft:oxidized_copper"
+    ],
+    "f": [
+      "minecraft:stone_bricks",
+      "minecraft:obsidian"
+    ],
+    "s": [
+      "minecraft:spruce_planks",
+      "minecraft:target"
+    ]
+  },
+  "recheck_ticks": 20,
+  "properties": {
+    "plan": {
+      "controller": "exile_core:fire_control"
+    },
+    "fortification": {
+      "job": "seismic",
+      "range": 36,
+      "interval": 10,
+      "motion": "needle",
+      "upgrades": {
+        "O": {
+          "effect": "lens",
+          "block": "minecraft:tinted_glass"
+        },
+        "K": {
+          "effect": "capacitor",
+          "block": "minecraft:waxed_copper_block",
+          "also": [
+            "minecraft:waxed_exposed_copper",
+            "minecraft:waxed_weathered_copper",
+            "minecraft:waxed_oxidized_copper",
+            "minecraft:copper_block",
+            "minecraft:exposed_copper",
+            "minecraft:weathered_copper",
+            "minecraft:oxidized_copper"
+          ]
+        },
+        "f": {
+          "effect": "foundation",
+          "block": "minecraft:obsidian"
+        },
+        "s": {
+          "effect": "link",
+          "block": "minecraft:target"
+        }
+      },
+      "surfaces": {
+        "brass": [
+          1,
+          0,
+          -1
+        ],
+        "dark": [
+          -1,
+          -1,
+          0
+        ]
+      }
+    }
+  }
+}

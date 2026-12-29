@@ -8,7 +8,7 @@
   ],
   "key": {
     "C": {
-      "item": "minecraft:copper_block"
+      "item": "create:precision_mechanism"
     },
     "A": {
       "item": "exile_core:bronze_gear"

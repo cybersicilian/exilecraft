@@ -8,13 +8,13 @@
   ],
   "key": {
     "C": {
-      "item": "create:shaft"
+      "item": "createaddition:electric_motor"
     },
     "A": {
       "item": "exile_core:steel_gear"
     },
     "B": {
-      "tag": "c:plates/steel"
+      "item": "create:mechanical_drill"
     },
     "D": {
       "item": "exile_core:steel_gear"

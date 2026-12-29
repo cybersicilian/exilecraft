@@ -1,0 +1,1428 @@
+{
+  "weir_tripline": {
+    "name": "Tune weir tripline",
+    "act": 2,
+    "ticks": 60,
+    "steps": [
+      [
+        "create:mechanical_crafter"
+      ],
+      [
+        "exile_core:fish_weir"
+      ]
+    ],
+    "feed": {
+      "item": "exile_core:weir_tripline",
+      "count": 1
+    },
+    "extra": {
+      "item": "minecraft:copper_ingot",
+      "count": 3
+    },
+    "kind": "PRODUCT",
+    "product": {
+      "item": "exile_core:tuned_weir_tripline",
+      "count": 1
+    }
+  },
+  "silo_meter": {
+    "name": "Tune silo meter",
+    "act": 2,
+    "ticks": 60,
+    "steps": [
+      [
+        "create:clockwork_bearing"
+      ],
+      [
+        "exile_core:grain_silo"
+      ]
+    ],
+    "feed": {
+      "item": "exile_core:silo_meter",
+      "count": 1
+    },
+    "extra": {
+      "item": "minecraft:copper_ingot",
+      "count": 3
+    },
+    "kind": "PRODUCT",
+    "product": {
+      "item": "exile_core:tuned_silo_meter",
+      "count": 1
+    }
+  },
+  "lehr_damper": {
+    "name": "Tune lehr damper",
+    "act": 3,
+    "ticks": 70,
+    "steps": [
+      [
+        "create:mechanical_press"
+      ],
+      [
+        "exile_core:glazing_lehr"
+      ]
+    ],
+    "feed": {
+      "item": "exile_core:lehr_damper",
+      "count": 1
+    },
+    "extra": {
+      "item": "alloyed:bronze_ingot",
+      "count": 3
+    },
+    "kind": "PRODUCT",
+    "product": {
+      "item": "exile_core:tuned_lehr_damper",
+      "count": 1
+    }
+  },
+  "milk_manifold": {
+    "name": "Tune milk manifold",
+    "act": 3,
+    "ticks": 70,
+    "steps": [
+      [
+        "create:fluid_tank"
+      ],
+      [
+        "exile_core:milking_parlour"
+      ]
+    ],
+    "feed": {
+      "item": "exile_core:milk_manifold",
+      "count": 1
+    },
+    "extra": {
+      "item": "alloyed:bronze_ingot",
+      "count": 3
+    },
+    "kind": "PRODUCT",
+    "product": {
+      "item": "exile_core:tuned_milk_manifold",
+      "count": 1
+    }
+  },
+  "pulp_cam": {
+    "name": "Tune pulp cam",
+    "act": 3,
+    "ticks": 70,
+    "steps": [
+      [
+        "create:mechanical_crafter"
+      ],
+      [
+        "exile_core:pulp_beater"
+      ]
+    ],
+    "feed": {
+      "item": "exile_core:pulp_cam",
+      "count": 1
+    },
+    "extra": {
+      "item": "alloyed:bronze_ingot",
+      "count": 3
+    },
+    "kind": "PRODUCT",
+    "product": {
+      "item": "exile_core:tuned_pulp_cam",
+      "count": 1
+    }
+  },
+  "carcass_trolley": {
+    "name": "Tune carcass trolley",
+    "act": 4,
+    "ticks": 80,
+    "steps": [
+      [
+        "create:gantry_carriage"
+      ],
+      [
+        "exile_core:abattoir"
+      ]
+    ],
+    "feed": {
+      "item": "exile_core:carcass_trolley",
+      "count": 1
+    },
+    "extra": {
+      "item": "exile_core:bronze_wire",
+      "count": 3
+    },
+    "kind": "PRODUCT",
+    "product": {
+      "item": "exile_core:tuned_carcass_trolley",
+      "count": 1
+    }
+  },
+  "digester_valve": {
+    "name": "Tune digester valve",
+    "act": 4,
+    "ticks": 80,
+    "steps": [
+      [
+        "createdieselgenerators:bulk_fermenter"
+      ],
+      [
+        "exile_core:biogas_digester"
+      ]
+    ],
+    "feed": {
+      "item": "exile_core:digester_valve",
+      "count": 1
+    },
+    "extra": {
+      "item": "exile_core:bronze_wire",
+      "count": 3
+    },
+    "kind": "PRODUCT",
+    "product": {
+      "item": "exile_core:tuned_digester_valve",
+      "count": 1
+    }
+  },
+  "saw_arbor": {
+    "name": "Tune saw arbor",
+    "act": 4,
+    "ticks": 80,
+    "steps": [
+      [
+        "tconstruct:foundry_controller"
+      ],
+      [
+        "exile_core:lumber_factory"
+      ]
+    ],
+    "feed": {
+      "item": "exile_core:saw_arbor",
+      "count": 1
+    },
+    "extra": {
+      "item": "exile_core:bronze_wire",
+      "count": 3
+    },
+    "kind": "PRODUCT",
+    "product": {
+      "item": "exile_core:tuned_saw_arbor",
+      "count": 1
+    }
+  },
+  "lathe_spindle": {
+    "name": "Tune lathe spindle",
+    "act": 4,
+    "ticks": 80,
+    "steps": [
+      [
+        "createbigcannons:cannon_drill"
+      ],
+      [
+        "exile_core:machine_shop"
+      ]
+    ],
+    "feed": {
+      "item": "exile_core:lathe_spindle",
+      "count": 1
+    },
+    "extra": {
+      "item": "exile_core:bronze_wire",
+      "count": 3
+    },
+    "kind": "PRODUCT",
+    "product": {
+      "item": "exile_core:tuned_lathe_spindle",
+      "count": 1
+    }
+  },
+  "stone_feed_bed": {
+    "name": "Tune stone feed bed",
+    "act": 4,
+    "ticks": 80,
+    "steps": [
+      [
+        "create:crushing_wheel_controller"
+      ],
+      [
+        "exile_core:stoneworks_yard"
+      ]
+    ],
+    "feed": {
+      "item": "exile_core:stone_feed_bed",
+      "count": 1
+    },
+    "extra": {
+      "item": "exile_core:bronze_wire",
+      "count": 3
+    },
+    "kind": "PRODUCT",
+    "product": {
+      "item": "exile_core:tuned_stone_feed_bed",
+      "count": 1
+    }
+  },
+  "jaw_bearing": {
+    "name": "Tune jaw bearing",
+    "act": 5,
+    "ticks": 90,
+    "steps": [
+      [
+        "immersiveengineering:advanced_blast_furnace"
+      ],
+      [
+        "exile_core:ballast_breaker"
+      ]
+    ],
+    "feed": {
+      "item": "exile_core:jaw_bearing",
+      "count": 1
+    },
+    "extra": {
+      "item": "alloyed:steel_ingot",
+      "count": 3
+    },
+    "kind": "PRODUCT",
+    "product": {
+      "item": "exile_core:tuned_jaw_bearing",
+      "count": 1
+    }
+  },
+  "quench_nozzle": {
+    "name": "Tune quench nozzle",
+    "act": 5,
+    "ticks": 90,
+    "steps": [
+      [
+        "create:steam_engine"
+      ],
+      [
+        "exile_core:cinder_bath"
+      ]
+    ],
+    "feed": {
+      "item": "exile_core:quench_nozzle",
+      "count": 1
+    },
+    "extra": {
+      "item": "alloyed:steel_ingot",
+      "count": 3
+    },
+    "kind": "PRODUCT",
+    "product": {
+      "item": "exile_core:tuned_quench_nozzle",
+      "count": 1
+    }
+  },
+  "vapour_riser": {
+    "name": "Tune vapour riser",
+    "act": 5,
+    "ticks": 90,
+    "steps": [
+      [
+        "create:fluid_tank"
+      ],
+      [
+        "exile_core:evaporation_tower"
+      ]
+    ],
+    "feed": {
+      "item": "exile_core:vapour_riser",
+      "count": 1
+    },
+    "extra": {
+      "item": "alloyed:steel_ingot",
+      "count": 3
+    },
+    "kind": "PRODUCT",
+    "product": {
+      "item": "exile_core:tuned_vapour_riser",
+      "count": 1
+    }
+  },
+  "cleaving_guide": {
+    "name": "Tune cleaving guide",
+    "act": 5,
+    "ticks": 90,
+    "steps": [
+      [
+        "ars_nouveau:enchanting_apparatus"
+      ],
+      [
+        "exile_core:quartz_splitter"
+      ]
+    ],
+    "feed": {
+      "item": "exile_core:cleaving_guide",
+      "count": 1
+    },
+    "extra": {
+      "item": "alloyed:steel_ingot",
+      "count": 3
+    },
+    "kind": "PRODUCT",
+    "product": {
+      "item": "exile_core:tuned_cleaving_guide",
+      "count": 1
+    }
+  },
+  "spirit_baffle": {
+    "name": "Tune spirit baffle",
+    "act": 5,
+    "ticks": 90,
+    "steps": [
+      [
+        "goety:dark_altar"
+      ],
+      [
+        "exile_core:soul_winnower"
+      ]
+    ],
+    "feed": {
+      "item": "exile_core:spirit_baffle",
+      "count": 1
+    },
+    "extra": {
+      "item": "alloyed:steel_ingot",
+      "count": 3
+    },
+    "kind": "PRODUCT",
+    "product": {
+      "item": "exile_core:tuned_spirit_baffle",
+      "count": 1
+    }
+  },
+  "planter_carriage": {
+    "name": "Tune planter carriage",
+    "act": 6,
+    "ticks": 100,
+    "steps": [
+      [
+        "create:gantry_carriage"
+      ],
+      [
+        "exile_core:machine_shop"
+      ],
+      [
+        "exile_core:field_gantry"
+      ]
+    ],
+    "feed": {
+      "item": "exile_core:planter_carriage",
+      "count": 1
+    },
+    "extra": {
+      "item": "exile_core:steel_gear",
+      "count": 3
+    },
+    "kind": "PRODUCT",
+    "product": {
+      "item": "exile_core:tuned_planter_carriage",
+      "count": 1
+    }
+  },
+  "scrubber_packing": {
+    "name": "Tune scrubber packing",
+    "act": 6,
+    "ticks": 100,
+    "steps": [
+      [
+        "createdieselgenerators:bulk_fermenter"
+      ],
+      [
+        "exile_core:evaporation_tower"
+      ],
+      [
+        "exile_core:gas_wash_plant"
+      ]
+    ],
+    "feed": {
+      "item": "exile_core:scrubber_packing",
+      "count": 1
+    },
+    "extra": {
+      "item": "exile_core:steel_gear",
+      "count": 3
+    },
+    "kind": "PRODUCT",
+    "product": {
+      "item": "exile_core:tuned_scrubber_packing",
+      "count": 1
+    }
+  },
+  "loom_heddle": {
+    "name": "Tune loom heddle",
+    "act": 6,
+    "ticks": 100,
+    "steps": [
+      [
+        "chipped:loom_table"
+      ],
+      [
+        "create:mechanical_crafter"
+      ],
+      [
+        "exile_core:power_loom"
+      ]
+    ],
+    "feed": {
+      "item": "exile_core:loom_heddle",
+      "count": 1
+    },
+    "extra": {
+      "item": "exile_core:steel_gear",
+      "count": 3
+    },
+    "kind": "PRODUCT",
+    "product": {
+      "item": "exile_core:tuned_loom_heddle",
+      "count": 1
+    }
+  },
+  "hammer_trunnion": {
+    "name": "Tune hammer trunnion",
+    "act": 6,
+    "ticks": 100,
+    "steps": [
+      [
+        "immersiveengineering:advanced_blast_furnace"
+      ],
+      [
+        "exile_core:cinder_bath"
+      ],
+      [
+        "exile_core:trip_hammer_forge"
+      ]
+    ],
+    "feed": {
+      "item": "exile_core:hammer_trunnion",
+      "count": 1
+    },
+    "extra": {
+      "item": "exile_core:steel_gear",
+      "count": 3
+    },
+    "kind": "PRODUCT",
+    "product": {
+      "item": "exile_core:tuned_hammer_trunnion",
+      "count": 1
+    }
+  },
+  "catalyst_window": {
+    "name": "Tune catalyst window",
+    "act": 7,
+    "ticks": 110,
+    "steps": [
+      [
+        "exile_core:glazing_lehr"
+      ],
+      [
+        "oritech:laser_arm_block"
+      ],
+      [
+        "exile_core:catalytic_plant"
+      ]
+    ],
+    "feed": {
+      "item": "exile_core:catalyst_window",
+      "count": 1
+    },
+    "extra": {
+      "item": "chemlib:silver_ingot",
+      "count": 3
+    },
+    "kind": "PRODUCT",
+    "product": {
+      "item": "exile_core:tuned_catalyst_window",
+      "count": 1
+    }
+  },
+  "drill_coupling": {
+    "name": "Tune drill coupling",
+    "act": 7,
+    "ticks": 110,
+    "steps": [
+      [
+        "immersiveengineering:excavator"
+      ],
+      [
+        "oritech:fragment_forge_block"
+      ],
+      [
+        "exile_core:deep_bore"
+      ]
+    ],
+    "feed": {
+      "item": "exile_core:drill_coupling",
+      "count": 1
+    },
+    "extra": {
+      "item": "chemlib:silver_ingot",
+      "count": 3
+    },
+    "kind": "PRODUCT",
+    "product": {
+      "item": "exile_core:tuned_drill_coupling",
+      "count": 1
+    }
+  },
+  "press_platen": {
+    "name": "Tune press platen",
+    "act": 7,
+    "ticks": 110,
+    "steps": [
+      [
+        "oritech:refinery_block"
+      ],
+      [
+        "exile_core:machine_shop"
+      ],
+      [
+        "exile_core:latex_works"
+      ]
+    ],
+    "feed": {
+      "item": "exile_core:press_platen",
+      "count": 1
+    },
+    "extra": {
+      "item": "chemlib:silver_ingot",
+      "count": 3
+    },
+    "kind": "PRODUCT",
+    "product": {
+      "item": "exile_core:tuned_press_platen",
+      "count": 1
+    }
+  },
+  "contact_bank": {
+    "name": "Tune contact bank",
+    "act": 7,
+    "ticks": 110,
+    "steps": [
+      [
+        "ae2:crafting_unit"
+      ],
+      [
+        "oritech:assembler_block"
+      ],
+      [
+        "exile_core:relay_stripper"
+      ]
+    ],
+    "feed": {
+      "item": "exile_core:contact_bank",
+      "count": 1
+    },
+    "extra": {
+      "item": "chemlib:silver_ingot",
+      "count": 3
+    },
+    "kind": "PRODUCT",
+    "product": {
+      "item": "exile_core:tuned_contact_bank",
+      "count": 1
+    }
+  },
+  "spirit_trap": {
+    "name": "Tune spirit trap",
+    "act": 7,
+    "ticks": 110,
+    "steps": [
+      [
+        "neovitae:ara_vitae"
+      ],
+      [
+        "ars_nouveau:ritual_brazier"
+      ],
+      [
+        "exile_core:soul_condenser"
+      ]
+    ],
+    "feed": {
+      "item": "exile_core:spirit_trap",
+      "count": 1
+    },
+    "extra": {
+      "item": "chemlib:silver_ingot",
+      "count": 3
+    },
+    "kind": "PRODUCT",
+    "product": {
+      "item": "exile_core:tuned_spirit_trap",
+      "count": 1
+    }
+  },
+  "ion_grid": {
+    "name": "Tune ion grid",
+    "act": 8,
+    "ticks": 120,
+    "steps": [
+      [
+        "oritech:accelerator_controller"
+      ],
+      [
+        "draconicevolution:energy_core"
+      ],
+      [
+        "exile_core:charge_retort"
+      ]
+    ],
+    "feed": {
+      "item": "exile_core:ion_grid",
+      "count": 1
+    },
+    "extra": {
+      "item": "exile_core:silver_wire",
+      "count": 3
+    },
+    "kind": "PRODUCT",
+    "product": {
+      "item": "exile_core:tuned_ion_grid",
+      "count": 1
+    }
+  },
+  "descent_pawl": {
+    "name": "Tune descent pawl",
+    "act": 8,
+    "ticks": 120,
+    "steps": [
+      [
+        "celestech:rocket_shipyard"
+      ],
+      [
+        "exile_core:trip_hammer_forge"
+      ],
+      [
+        "exile_core:descent_rig"
+      ]
+    ],
+    "feed": {
+      "item": "exile_core:descent_pawl",
+      "count": 1
+    },
+    "extra": {
+      "item": "exile_core:silver_wire",
+      "count": 3
+    },
+    "kind": "PRODUCT",
+    "product": {
+      "item": "exile_core:tuned_descent_pawl",
+      "count": 1
+    }
+  },
+  "collimator": {
+    "name": "Tune collimator",
+    "act": 8,
+    "ticks": 120,
+    "steps": [
+      [
+        "exile_core:observatory"
+      ],
+      [
+        "oritech:laser_arm_block"
+      ],
+      [
+        "exile_core:horizon_scope"
+      ]
+    ],
+    "feed": {
+      "item": "exile_core:collimator",
+      "count": 1
+    },
+    "extra": {
+      "item": "exile_core:silver_wire",
+      "count": 3
+    },
+    "kind": "PRODUCT",
+    "product": {
+      "item": "exile_core:tuned_collimator",
+      "count": 1
+    }
+  },
+  "pearl_separator": {
+    "name": "Tune pearl separator",
+    "act": 8,
+    "ticks": 120,
+    "steps": [
+      [
+        "oritech:centrifuge_block"
+      ],
+      [
+        "botania:mana_pool"
+      ],
+      [
+        "exile_core:pearl_recovery"
+      ]
+    ],
+    "feed": {
+      "item": "exile_core:pearl_separator",
+      "count": 1
+    },
+    "extra": {
+      "item": "exile_core:silver_wire",
+      "count": 3
+    },
+    "kind": "PRODUCT",
+    "product": {
+      "item": "exile_core:tuned_pearl_separator",
+      "count": 1
+    }
+  },
+  "phase_insulator": {
+    "name": "Tune phase insulator",
+    "act": 8,
+    "ticks": 120,
+    "steps": [
+      [
+        "draconicevolution:crafting_core"
+      ],
+      [
+        "exile_core:pearl_recovery"
+      ],
+      [
+        "exile_core:void_anchor"
+      ]
+    ],
+    "feed": {
+      "item": "exile_core:phase_insulator",
+      "count": 1
+    },
+    "extra": {
+      "item": "exile_core:silver_wire",
+      "count": 3
+    },
+    "kind": "PRODUCT",
+    "product": {
+      "item": "exile_core:tuned_phase_insulator",
+      "count": 1
+    }
+  },
+  "flux_shutter": {
+    "name": "Tune flux shutter",
+    "act": 9,
+    "ticks": 130,
+    "steps": [
+      [
+        "oritech:big_solar_panel_block"
+      ],
+      [
+        "celestech:neutron_stabilizer"
+      ],
+      [
+        "exile_core:daylight_breeder"
+      ]
+    ],
+    "feed": {
+      "item": "exile_core:flux_shutter",
+      "count": 1
+    },
+    "extra": {
+      "item": "exile_core:resonance_coil",
+      "count": 3
+    },
+    "kind": "PRODUCT",
+    "product": {
+      "item": "exile_core:tuned_flux_shutter",
+      "count": 1
+    }
+  },
+  "acid_sight_glass": {
+    "name": "Tune acid sight glass",
+    "act": 9,
+    "ticks": 130,
+    "steps": [
+      [
+        "exile_core:glazing_lehr"
+      ],
+      [
+        "celestech:gas_centrifuge"
+      ],
+      [
+        "exile_core:dissolving_plant"
+      ]
+    ],
+    "feed": {
+      "item": "exile_core:acid_sight_glass",
+      "count": 1
+    },
+    "extra": {
+      "item": "exile_core:resonance_coil",
+      "count": 3
+    },
+    "kind": "PRODUCT",
+    "product": {
+      "item": "exile_core:tuned_acid_sight_glass",
+      "count": 1
+    }
+  },
+  "reclamation_auger": {
+    "name": "Tune reclamation auger",
+    "act": 9,
+    "ticks": 130,
+    "steps": [
+      [
+        "oritech:deep_drill_block"
+      ],
+      [
+        "exile_core:machine_shop"
+      ],
+      [
+        "exile_core:reclaimer"
+      ]
+    ],
+    "feed": {
+      "item": "exile_core:reclamation_auger",
+      "count": 1
+    },
+    "extra": {
+      "item": "exile_core:resonance_coil",
+      "count": 3
+    },
+    "kind": "PRODUCT",
+    "product": {
+      "item": "exile_core:tuned_reclamation_auger",
+      "count": 1
+    }
+  },
+  "sintering_element": {
+    "name": "Tune sintering element",
+    "act": 9,
+    "ticks": 130,
+    "steps": [
+      [
+        "celestech:plasma_arc_furnace"
+      ],
+      [
+        "exile_core:evaporation_tower"
+      ],
+      [
+        "exile_core:sintering_furnace"
+      ]
+    ],
+    "feed": {
+      "item": "exile_core:sintering_element",
+      "count": 1
+    },
+    "extra": {
+      "item": "exile_core:resonance_coil",
+      "count": 3
+    },
+    "kind": "PRODUCT",
+    "product": {
+      "item": "exile_core:tuned_sintering_element",
+      "count": 1
+    }
+  },
+  "phase_winding": {
+    "name": "Tune phase winding",
+    "act": 9,
+    "ticks": 130,
+    "steps": [
+      [
+        "ae2:quantum_ring"
+      ],
+      [
+        "celestech:matter_injector"
+      ],
+      [
+        "exile_core:teleporter_pad"
+      ]
+    ],
+    "feed": {
+      "item": "exile_core:phase_winding",
+      "count": 1
+    },
+    "extra": {
+      "item": "exile_core:resonance_coil",
+      "count": 3
+    },
+    "kind": "PRODUCT",
+    "product": {
+      "item": "exile_core:tuned_phase_winding",
+      "count": 1
+    }
+  },
+  "transit_resonator": {
+    "name": "Tune transit resonator",
+    "act": 9,
+    "ticks": 130,
+    "steps": [
+      [
+        "ae2:spatial_pylon"
+      ],
+      [
+        "exile_core:void_anchor"
+      ],
+      [
+        "exile_core:teleporter_pad"
+      ]
+    ],
+    "feed": {
+      "item": "exile_core:transit_resonator",
+      "count": 1
+    },
+    "extra": {
+      "item": "exile_core:resonance_coil",
+      "count": 3
+    },
+    "kind": "PRODUCT",
+    "product": {
+      "item": "exile_core:tuned_transit_resonator",
+      "count": 1
+    }
+  },
+  "vacuum_header": {
+    "name": "Tune vacuum header",
+    "act": 9,
+    "ticks": 130,
+    "steps": [
+      [
+        "oritech:cooler_block"
+      ],
+      [
+        "celestech:cryogenizer"
+      ],
+      [
+        "exile_core:vacuum_freezer"
+      ]
+    ],
+    "feed": {
+      "item": "exile_core:vacuum_header",
+      "count": 1
+    },
+    "extra": {
+      "item": "exile_core:resonance_coil",
+      "count": 3
+    },
+    "kind": "PRODUCT",
+    "product": {
+      "item": "exile_core:tuned_vacuum_header",
+      "count": 1
+    }
+  },
+  "culture_diffuser": {
+    "name": "Tune culture diffuser",
+    "act": 10,
+    "ticks": 140,
+    "steps": [
+      [
+        "mysticalagriculture:infusion_altar"
+      ],
+      [
+        "celestech:surgery_chair"
+      ],
+      [
+        "exile_core:prism_veil"
+      ],
+      [
+        "exile_core:cloning_vat"
+      ]
+    ],
+    "feed": {
+      "item": "exile_core:culture_diffuser",
+      "count": 1
+    },
+    "extra": {
+      "item": "exile_core:lumen_lens",
+      "count": 3
+    },
+    "kind": "PRODUCT",
+    "product": {
+      "item": "exile_core:tuned_culture_diffuser",
+      "count": 1
+    }
+  },
+  "ember_register": {
+    "name": "Tune ember register",
+    "act": 10,
+    "ticks": 140,
+    "steps": [
+      [
+        "celestech:giant_crucible"
+      ],
+      [
+        "exile_core:starfire_temper"
+      ],
+      [
+        "exile_core:ember_chimney"
+      ]
+    ],
+    "feed": {
+      "item": "exile_core:ember_register",
+      "count": 1
+    },
+    "extra": {
+      "item": "exile_core:lumen_lens",
+      "count": 3
+    },
+    "kind": "PRODUCT",
+    "product": {
+      "item": "exile_core:tuned_ember_register",
+      "count": 1
+    }
+  },
+  "escapement_tooth": {
+    "name": "Tune escapement tooth",
+    "act": 10,
+    "ticks": 140,
+    "steps": [
+      [
+        "oritech:fragment_forge_block"
+      ],
+      [
+        "celestech:magnetic_rolling_mill"
+      ],
+      [
+        "exile_core:starfire_temper"
+      ],
+      [
+        "exile_core:escapement_mill"
+      ]
+    ],
+    "feed": {
+      "item": "exile_core:escapement_tooth",
+      "count": 1
+    },
+    "extra": {
+      "item": "exile_core:lumen_lens",
+      "count": 3
+    },
+    "kind": "PRODUCT",
+    "product": {
+      "item": "exile_core:tuned_escapement_tooth",
+      "count": 1
+    }
+  },
+  "governor_axle": {
+    "name": "Tune governor axle",
+    "act": 10,
+    "ticks": 140,
+    "steps": [
+      [
+        "create:clockwork_bearing"
+      ],
+      [
+        "exile_core:trip_hammer_forge"
+      ],
+      [
+        "celestech:forge_core"
+      ],
+      [
+        "exile_core:escapement_mill"
+      ]
+    ],
+    "feed": {
+      "item": "exile_core:governor_axle",
+      "count": 1
+    },
+    "extra": {
+      "item": "exile_core:lumen_lens",
+      "count": 3
+    },
+    "kind": "PRODUCT",
+    "product": {
+      "item": "exile_core:tuned_governor_axle",
+      "count": 1
+    }
+  },
+  "flywheel_counterweight": {
+    "name": "Tune flywheel counterweight",
+    "act": 10,
+    "ticks": 140,
+    "steps": [
+      [
+        "celestech:matter_compactor"
+      ],
+      [
+        "exile_core:sintering_furnace"
+      ],
+      [
+        "exile_core:escapement_mill"
+      ]
+    ],
+    "feed": {
+      "item": "exile_core:flywheel_counterweight",
+      "count": 1
+    },
+    "extra": {
+      "item": "exile_core:lumen_lens",
+      "count": 3
+    },
+    "kind": "PRODUCT",
+    "product": {
+      "item": "exile_core:tuned_flywheel_counterweight",
+      "count": 1
+    }
+  },
+  "prism_socket": {
+    "name": "Tune prism socket",
+    "act": 10,
+    "ticks": 140,
+    "steps": [
+      [
+        "exile_core:quartz_splitter"
+      ],
+      [
+        "celestech:stellar_fabricator"
+      ],
+      [
+        "exile_core:prism_veil"
+      ]
+    ],
+    "feed": {
+      "item": "exile_core:prism_socket",
+      "count": 1
+    },
+    "extra": {
+      "item": "exile_core:lumen_lens",
+      "count": 3
+    },
+    "kind": "PRODUCT",
+    "product": {
+      "item": "exile_core:tuned_prism_socket",
+      "count": 1
+    }
+  },
+  "veil_emitter": {
+    "name": "Tune veil emitter",
+    "act": 10,
+    "ticks": 140,
+    "steps": [
+      [
+        "ars_nouveau:enchanting_apparatus"
+      ],
+      [
+        "oritech:laser_arm_block"
+      ],
+      [
+        "exile_core:storm_ground"
+      ],
+      [
+        "exile_core:prism_veil"
+      ]
+    ],
+    "feed": {
+      "item": "exile_core:veil_emitter",
+      "count": 1
+    },
+    "extra": {
+      "item": "exile_core:lumen_lens",
+      "count": 3
+    },
+    "kind": "PRODUCT",
+    "product": {
+      "item": "exile_core:tuned_veil_emitter",
+      "count": 1
+    }
+  },
+  "refraction_cell": {
+    "name": "Tune refraction cell",
+    "act": 10,
+    "ticks": 140,
+    "steps": [
+      [
+        "botania:gaia_pylon"
+      ],
+      [
+        "exile_core:glazing_lehr"
+      ],
+      [
+        "exile_core:escapement_mill"
+      ],
+      [
+        "exile_core:prism_veil"
+      ]
+    ],
+    "feed": {
+      "item": "exile_core:refraction_cell",
+      "count": 1
+    },
+    "extra": {
+      "item": "exile_core:lumen_lens",
+      "count": 3
+    },
+    "kind": "PRODUCT",
+    "product": {
+      "item": "exile_core:tuned_refraction_cell",
+      "count": 1
+    }
+  },
+  "starfire_injector": {
+    "name": "Tune starfire injector",
+    "act": 10,
+    "ticks": 140,
+    "steps": [
+      [
+        "celestech:matter_injector"
+      ],
+      [
+        "exile_core:fusion_reactor"
+      ],
+      [
+        "exile_core:ember_chimney"
+      ],
+      [
+        "exile_core:starfire_temper"
+      ]
+    ],
+    "feed": {
+      "item": "exile_core:starfire_injector",
+      "count": 1
+    },
+    "extra": {
+      "item": "exile_core:lumen_lens",
+      "count": 3
+    },
+    "kind": "PRODUCT",
+    "product": {
+      "item": "exile_core:tuned_starfire_injector",
+      "count": 1
+    }
+  },
+  "temper_baffle": {
+    "name": "Tune temper baffle",
+    "act": 10,
+    "ticks": 140,
+    "steps": [
+      [
+        "iceandfire:dragonforge_fire_core"
+      ],
+      [
+        "exile_core:vacuum_freezer"
+      ],
+      [
+        "exile_core:starfire_temper"
+      ]
+    ],
+    "feed": {
+      "item": "exile_core:temper_baffle",
+      "count": 1
+    },
+    "extra": {
+      "item": "exile_core:lumen_lens",
+      "count": 3
+    },
+    "kind": "PRODUCT",
+    "product": {
+      "item": "exile_core:tuned_temper_baffle",
+      "count": 1
+    }
+  },
+  "quench_cam": {
+    "name": "Tune quench cam",
+    "act": 10,
+    "ticks": 140,
+    "steps": [
+      [
+        "iceandfire:dragonforge_ice_core"
+      ],
+      [
+        "exile_core:escapement_mill"
+      ],
+      [
+        "exile_core:starfire_temper"
+      ]
+    ],
+    "feed": {
+      "item": "exile_core:quench_cam",
+      "count": 1
+    },
+    "extra": {
+      "item": "exile_core:lumen_lens",
+      "count": 3
+    },
+    "kind": "PRODUCT",
+    "product": {
+      "item": "exile_core:tuned_quench_cam",
+      "count": 1
+    }
+  },
+  "grounding_braid": {
+    "name": "Tune grounding braid",
+    "act": 10,
+    "ticks": 140,
+    "steps": [
+      [
+        "exile_core:power_loom"
+      ],
+      [
+        "oritech:assembler_block"
+      ],
+      [
+        "exile_core:storm_ground"
+      ]
+    ],
+    "feed": {
+      "item": "exile_core:grounding_braid",
+      "count": 1
+    },
+    "extra": {
+      "item": "exile_core:lumen_lens",
+      "count": 3
+    },
+    "kind": "PRODUCT",
+    "product": {
+      "item": "exile_core:tuned_grounding_braid",
+      "count": 1
+    }
+  },
+  "arc_gap": {
+    "name": "Tune arc gap",
+    "act": 10,
+    "ticks": 140,
+    "steps": [
+      [
+        "draconicevolution:energy_core"
+      ],
+      [
+        "oritech:accelerator_controller"
+      ],
+      [
+        "exile_core:prism_veil"
+      ],
+      [
+        "exile_core:storm_ground"
+      ]
+    ],
+    "feed": {
+      "item": "exile_core:arc_gap",
+      "count": 1
+    },
+    "extra": {
+      "item": "exile_core:lumen_lens",
+      "count": 3
+    },
+    "kind": "PRODUCT",
+    "product": {
+      "item": "exile_core:tuned_arc_gap",
+      "count": 1
+    }
+  },
+  "surge_arrester": {
+    "name": "Tune surge arrester",
+    "act": 10,
+    "ticks": 140,
+    "steps": [
+      [
+        "iceandfire:dragonforge_lightning_core"
+      ],
+      [
+        "celestech:penrose_engine"
+      ],
+      [
+        "exile_core:storm_ground"
+      ]
+    ],
+    "feed": {
+      "item": "exile_core:surge_arrester",
+      "count": 1
+    },
+    "extra": {
+      "item": "exile_core:lumen_lens",
+      "count": 3
+    },
+    "kind": "PRODUCT",
+    "product": {
+      "item": "exile_core:tuned_surge_arrester",
+      "count": 1
+    }
+  }
+}

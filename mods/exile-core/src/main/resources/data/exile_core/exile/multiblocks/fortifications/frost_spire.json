@@ -1,0 +1,248 @@
+{
+  "act": 4,
+  "controller": "C",
+  "layers": [
+    [
+      "  QQQ  ",
+      " QQQQQ ",
+      "QQQQQQQ",
+      "QQQfQQQ",
+      "QQQQQQQ",
+      " QQrQQ ",
+      "  QQQ  "
+    ],
+    [
+      "   Q   ",
+      "       ",
+      "       ",
+      "Q  Z  Q",
+      "       ",
+      "   Mc  ",
+      "   Q   "
+    ],
+    [
+      "   Q   ",
+      "       ",
+      "       ",
+      "Q  Z  Q",
+      "       ",
+      "   C   ",
+      "   Q   "
+    ],
+    [
+      "   Q   ",
+      "   Q   ",
+      "   Q   ",
+      "QQQYQQQ",
+      "   Q   ",
+      "   Q   ",
+      "   Q   "
+    ],
+    [
+      "       ",
+      "   Z   ",
+      "       ",
+      " Z K Z ",
+      "       ",
+      "   Z   ",
+      "       "
+    ],
+    [
+      "       ",
+      "   Q   ",
+      "       ",
+      " Q Z Q ",
+      "       ",
+      "   Q   ",
+      "       "
+    ],
+    [
+      "       ",
+      "   Q   ",
+      "       ",
+      " Q Y Q ",
+      "       ",
+      "   Q   ",
+      "       "
+    ],
+    [
+      "       ",
+      "   Q   ",
+      "   Q   ",
+      " QQYQQ ",
+      "   Q   ",
+      "   Q   ",
+      "       "
+    ],
+    [
+      "       ",
+      "       ",
+      "   Z   ",
+      "  Z!Z  ",
+      "   Z   ",
+      "       ",
+      "       "
+    ],
+    [
+      "       ",
+      "       ",
+      "   Q   ",
+      "  QYQ  ",
+      "   Q   ",
+      "       ",
+      "       "
+    ],
+    [
+      "       ",
+      "       ",
+      "   Q   ",
+      "  QZQ  ",
+      "   Q   ",
+      "       ",
+      "       "
+    ],
+    [
+      "       ",
+      "       ",
+      "   Q   ",
+      "  QOQ  ",
+      "   Q   ",
+      "       ",
+      "       "
+    ],
+    [
+      "       ",
+      "       ",
+      "       ",
+      "   Y   ",
+      "       ",
+      "       ",
+      "       "
+    ],
+    [
+      "       ",
+      "       ",
+      "       ",
+      "   Z   ",
+      "       ",
+      "       ",
+      "       "
+    ],
+    [
+      "       ",
+      "       ",
+      "       ",
+      "   Z   ",
+      "       ",
+      "       ",
+      "       "
+    ]
+  ],
+  "keys": {
+    "!": [
+      "minecraft:blue_ice"
+    ],
+    "C": [
+      "exile_core:fire_control"
+    ],
+    "K": [
+      "minecraft:waxed_cut_copper",
+      "minecraft:waxed_exposed_cut_copper",
+      "minecraft:waxed_weathered_cut_copper",
+      "minecraft:waxed_oxidized_cut_copper",
+      "minecraft:cut_copper",
+      "minecraft:exposed_cut_copper",
+      "minecraft:weathered_cut_copper",
+      "minecraft:oxidized_cut_copper",
+      "minecraft:waxed_copper_block",
+      "minecraft:waxed_exposed_copper",
+      "minecraft:waxed_weathered_copper",
+      "minecraft:waxed_oxidized_copper",
+      "minecraft:copper_block",
+      "minecraft:exposed_copper",
+      "minecraft:weathered_copper",
+      "minecraft:oxidized_copper"
+    ],
+    "M": [
+      "exile_core:oak_barrel",
+      "#exile_core:pack_barrels",
+      "minecraft:barrel"
+    ],
+    "O": [
+      "minecraft:glass",
+      "minecraft:tinted_glass"
+    ],
+    "Q": [
+      "minecraft:quartz_block"
+    ],
+    "Y": [
+      "minecraft:sea_lantern"
+    ],
+    "Z": [
+      "minecraft:blue_ice"
+    ],
+    "c": [
+      "minecraft:iron_block",
+      "minecraft:packed_ice"
+    ],
+    "f": [
+      "minecraft:stone_bricks",
+      "minecraft:obsidian"
+    ],
+    "r": [
+      "minecraft:quartz_block",
+      "minecraft:amethyst_block"
+    ]
+  },
+  "recheck_ticks": 20,
+  "properties": {
+    "plan": {
+      "controller": "exile_core:fire_control"
+    },
+    "fortification": {
+      "job": "frost",
+      "range": 20,
+      "interval": 50,
+      "motion": "crystal",
+      "fuel": "minecraft:snowball",
+      "upgrades": {
+        "O": {
+          "effect": "lens",
+          "block": "minecraft:tinted_glass"
+        },
+        "K": {
+          "effect": "capacitor",
+          "block": "minecraft:waxed_copper_block",
+          "also": [
+            "minecraft:waxed_exposed_copper",
+            "minecraft:waxed_weathered_copper",
+            "minecraft:waxed_oxidized_copper",
+            "minecraft:copper_block",
+            "minecraft:exposed_copper",
+            "minecraft:weathered_copper",
+            "minecraft:oxidized_copper"
+          ]
+        },
+        "f": {
+          "effect": "foundation",
+          "block": "minecraft:obsidian"
+        },
+        "r": {
+          "effect": "rune",
+          "block": "minecraft:amethyst_block"
+        },
+        "c": {
+          "effect": "cooling",
+          "block": "minecraft:packed_ice"
+        }
+      },
+      "surfaces": {
+        "ice": [
+          0,
+          6,
+          -2
+        ]
+      }
+    }
+  }
+}

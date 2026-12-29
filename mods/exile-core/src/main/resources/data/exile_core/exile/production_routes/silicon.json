@@ -1,0 +1,228 @@
+{
+  "bore_bit_rebuild": {
+    "act": 7,
+    "ticks": 180,
+    "name": "Bore bit rebuild",
+    "steps": [["exile_core:deep_bore"],["oritech:fragment_forge_block","oritech:pulverizer_block"],["exile_core:trip_hammer_forge"]],
+    "feed": {"item":"exile_core:steel_rod","count":6},
+    "extra": {"item":"minecraft:diamond","count":2},
+    "kind": "REPAIR",
+    "durability": 130
+  },
+  "crystal_fines": {
+    "act": 7,
+    "ticks": 160,
+    "name": "Crystal fines",
+    "steps": [["oritech:centrifuge_block"],["exile_core:quartz_splitter"]],
+    "feed": {"item":"ae2:certus_quartz_crystal","count":12},
+    "extra": {"item":"minecraft:flint","count":2},
+    "kind": "PRODUCT",
+    "product": {"item":"ae2:certus_quartz_dust","count":12}
+  },
+  "processor_salvage": {
+    "act": 7,
+    "ticks": 240,
+    "name": "Processor salvage",
+    "steps": [["ae2:controller"],["exile_core:relay_stripper"],["oritech:assembler_block"]],
+    "feed": {"item":"oritech:processing_unit","count":4},
+    "extra": {"item":"minecraft:redstone","count":2},
+    "kind": "PRODUCT",
+    "product": {"item":"create:electron_tube","count":3}
+  },
+  "insulation_retrofit": {
+    "act": 7,
+    "ticks": 240,
+    "name": "Insulation retrofit",
+    "steps": [["oritech:refinery_block"],["exile_core:latex_works"],["oritech:cooler_block"]],
+    "feed": {"item":"minecraft:slime_ball","count":8},
+    "extra": {"item":"minecraft:leather","count":4},
+    "kind": "REPAIR",
+    "durability": 96
+  },
+  "factory_reserve": {
+    "act": 7,
+    "ticks": 200,
+    "name": "Factory reserve",
+    "steps": [["createdieselgenerators:large_diesel_engine"],["oritech:powered_furnace_block"],["createaddition:modular_accumulator"]],
+    "feed": {"item":"minecraft:coal","count":6},
+    "extra": {"item":"exile_core:silver_wire","count":2},
+    "kind": "CHARGE",
+    "fe": 96000
+  },
+  "clock_drive_cleanroom": {
+    "act": 7,
+    "ticks": 180,
+    "name": "Clock drive cleanroom",
+    "steps": [["oritech:foundry_block"],["exile_core:grand_assembly"],["ae2:crafting_unit","ae2:crafting_accelerator"]],
+    "feed": {"item":"create:precision_mechanism","count":4},
+    "extra": {"item":"oritech:magnetic_coil","count":2},
+    "kind": "PRODUCT",
+    "product": {"item":"exile_core:steel_gear","count":3}
+  },
+  "spectral_survey": {
+    "act": 7,
+    "ticks": 200,
+    "name": "Spectral survey",
+    "steps": [["oritech:laser_arm_block"],["exile_core:observatory"],["cyberspace:virtual_machine_core","cyberspace:virtual_machine"]],
+    "feed": {"item":"ae2:charged_certus_quartz_crystal","count":2},
+    "extra": {"item":"exile_core:focus_lens","count":2},
+    "kind": "AURA",
+    "effect": "minecraft:night_vision",
+    "seconds": 1200,
+    "radius": 32
+  },
+  "cultured_medicine": {
+    "act": 7,
+    "ticks": 240,
+    "name": "Cultured medicine",
+    "steps": [["mysticalagriculture:infusion_altar","mysticalagriculture:infusion_pedestal"],["exile_core:catalytic_plant"],["exile_core:soul_condenser"]],
+    "feed": {"item":"exile_core:resonium_dust","count":4},
+    "extra": {"item":"minecraft:ghast_tear","count":2},
+    "kind": "AURA",
+    "effect": "minecraft:regeneration",
+    "seconds": 120,
+    "radius": 24
+  },
+  "ward_stitching": {
+    "act": 7,
+    "ticks": 200,
+    "name": "Ward stitching",
+    "steps": [["botania:mana_pool"],["ars_nouveau:enchanting_apparatus"],["exile_core:power_loom"]],
+    "feed": {"item":"botania:elementium_ingot","count":4},
+    "extra": {"item":"minecraft:string","count":6},
+    "kind": "REPAIR",
+    "durability": 160
+  },
+  "breach_escort": {
+    "act": 7,
+    "ticks": 240,
+    "name": "Breach escort",
+    "steps": [["neovitae:ara_vitae"],["ars_nouveau:ritual_brazier"],["exile_core:soul_condenser"]],
+    "feed": {"item":"minecraft:ender_pearl","count":4},
+    "extra": {"item":"exile_core:resonium_dust","count":2},
+    "kind": "AURA",
+    "effect": "minecraft:resistance",
+    "seconds": 360,
+    "radius": 24
+  },
+  "circuit_glass": {
+    "act": 7,
+    "ticks": 180,
+    "name": "Circuit glass",
+    "steps": [["exile_core:glazing_lehr"],["oritech:powered_furnace_block"],["ae2:controller"]],
+    "feed": {"item":"minecraft:glass","count":8},
+    "extra": {"item":"ae2:certus_quartz_dust","count":4},
+    "kind": "PRODUCT",
+    "product": {"item":"ae2:quartz_glass","count":8}
+  },
+  "clean_carbon": {
+    "act": 7,
+    "ticks": 160,
+    "name": "Clean carbon",
+    "steps": [["oritech:pulverizer_block"],["exile_core:gas_wash_plant"]],
+    "feed": {"item":"minecraft:coal","count":8},
+    "extra": {"item":"oritech:quartz_dust","count":2},
+    "kind": "PRODUCT",
+    "product": {"item":"oritech:coal_dust","count":8}
+  },
+  "powered_compaction": {
+    "act": 7,
+    "ticks": 180,
+    "name": "Powered compaction",
+    "steps": [["oritech:fragment_forge_block"],["exile_core:ballast_breaker"],["create:crushing_wheel"]],
+    "feed": {"item":"minecraft:gravel","count":16},
+    "extra": {"item":"oritech:coal_dust","count":4},
+    "kind": "PRODUCT",
+    "product": {"item":"minecraft:flint","count":8}
+  },
+  "assembly_winder": {
+    "act": 7,
+    "ticks": 200,
+    "name": "Spindle teardown",
+    "steps": [["oritech:assembler_block"],["exile_core:machine_shop"],["create:mechanical_press"]],
+    "feed": {"item":"create:precision_mechanism","count":4},
+    "extra": {"item":"exile_core:steel_rod","count":8},
+    "kind": "PRODUCT",
+    "product": {"item":"exile_core:iron_gear","count":2}
+  },
+  "freight_traction": {
+    "act": 7,
+    "ticks": 200,
+    "name": "Freight traction",
+    "steps": [["oritech:foundry_block"],["createdieselgenerators:large_diesel_engine"],["create:track_station"]],
+    "feed": {"item":"oritech:coal_dust","count":8},
+    "extra": {"item":"create:copper_sheet","count":4},
+    "kind": "CHARGE",
+    "fe": 120000
+  },
+  "indexing_overhaul": {
+    "act": 7,
+    "ticks": 220,
+    "name": "Indexing overhaul",
+    "steps": [["cyberspace:virtual_machine_core","cyberspace:virtual_machine"],["ae2:crafting_unit"],["exile_core:machine_shop"]],
+    "feed": {"item":"ae2:certus_quartz_crystal","count":4},
+    "extra": {"item":"create:precision_mechanism","count":2},
+    "kind": "REPAIR",
+    "durability": 120
+  },
+  "botanical_cellulose": {
+    "act": 7,
+    "ticks": 180,
+    "name": "Botanical cellulose",
+    "steps": [["mysticalagriculture:infusion_altar","mysticalagriculture:infusion_pedestal"],["exile_core:greenhouse"],["exile_core:pulp_beater"]],
+    "feed": {"item":"minecraft:bamboo","count":16},
+    "extra": {"item":"botania:mana_powder","count":2},
+    "kind": "PRODUCT",
+    "product": {"item":"minecraft:paper","count":16}
+  },
+  "governor_recovery": {
+    "act": 7,
+    "ticks": 180,
+    "name": "Governor recovery",
+    "steps": [["oritech:assembler_block"],["exile_core:relay_stripper"]],
+    "feed": {"item":"oritech:machine_speed_addon","count":2},
+    "extra": {"item":"exile_core:steel_rod","count":4},
+    "kind": "PRODUCT",
+    "product": {"item":"oritech:magnetic_coil","count":2}
+  },
+  "salvaged_insulation": {
+    "act": 7,
+    "ticks": 180,
+    "name": "Salvaged insulation",
+    "steps": [["oritech:refinery_block"],["exile_core:latex_works"],["exile_core:relay_stripper"]],
+    "feed": {"item":"oritech:machine_efficiency_addon","count":2},
+    "extra": {"item":"minecraft:slime_ball","count":2},
+    "kind": "REPAIR",
+    "durability": 220
+  },
+  "separation_retrofit": {
+    "act": 7,
+    "ticks": 200,
+    "name": "Separation retrofit",
+    "steps": [["oritech:centrifuge_block"],["exile_core:relay_stripper"]],
+    "feed": {"item":"oritech:machine_yield_addon","count":2},
+    "extra": {"item":"oritech:quartz_dust","count":2},
+    "kind": "PRODUCT",
+    "product": {"item":"oritech:processing_unit","count":2}
+  },
+  "parallel_ore_treatment": {
+    "act": 7,
+    "ticks": 600,
+    "name": "Parallel ore treatment",
+    "steps": [["exile_core:deep_bore"],["oritech:fragment_forge_block"],["oritech:centrifuge_block"],["oritech:foundry_block"]],
+    "feed": {"item":"oritech:processing_unit","count":2},
+    "extra": {"item":"ae2:certus_quartz_crystal","count":4},
+    "kind": "SERVICE",
+    "seconds": 900
+  },
+  "distillery_heat_exchange": {
+    "act": 7,
+    "ticks": 600,
+    "name": "Distillery heat exchange",
+    "steps": [["exile_core:biogas_digester"],["oritech:refinery_block"],["oritech:cooler_block"],["exile_core:latex_works"]],
+    "feed": {"item":"oritech:magnetic_coil","count":4},
+    "extra": {"item":"create:fluid_pipe","count":2},
+    "kind": "SERVICE",
+    "seconds": 900
+  }
+}

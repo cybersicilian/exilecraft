@@ -8,13 +8,13 @@
   ],
   "key": {
     "C": {
-      "item": "create:metal_girder"
+      "item": "create:precision_mechanism"
     },
     "A": {
       "item": "exile_core:steel_gear"
     },
     "B": {
-      "tag": "c:plates/steel"
+      "item": "create:mechanical_piston"
     }
   },
   "result": {

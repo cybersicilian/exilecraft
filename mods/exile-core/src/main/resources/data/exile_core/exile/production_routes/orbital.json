@@ -1,0 +1,332 @@
+{
+  "isotope_service": {
+    "act": 9,
+    "ticks": 300,
+    "name": "Isotope service",
+    "steps": [["exile_core:daylight_breeder"],["exile_core:fusion_reactor"],["celestech:neutron_stabilizer"],["draconicevolution:energy_core"]],
+    "feed": {"item":"oritech:duratium_ingot","count":4},
+    "extra": {"item":"oritech:magnetic_coil","count":2},
+    "kind": "CHARGE",
+    "fe": 750000
+  },
+  "orbital_cold_storage": {
+    "act": 9,
+    "ticks": 200,
+    "name": "Orbital cold storage",
+    "steps": [["celestech:nebula_condenser"],["celestech:cryogenizer"],["exile_core:vacuum_freezer"]],
+    "feed": {"item":"minecraft:ice","count":18},
+    "extra": {"item":"oritech:quartz_dust","count":2},
+    "kind": "PRODUCT",
+    "product": {"item":"minecraft:packed_ice","count":3}
+  },
+  "scrap_digestion": {
+    "act": 9,
+    "ticks": 220,
+    "name": "Scrap digestion",
+    "steps": [["exile_core:dissolving_plant"],["exile_core:reclaimer"],["exile_core:field_gantry"]],
+    "feed": {"item":"minecraft:rotten_flesh","count":12},
+    "extra": {"item":"minecraft:bone","count":4},
+    "kind": "PRODUCT",
+    "product": {"item":"minecraft:bone_meal","count":20}
+  },
+  "deep_cutting_teeth": {
+    "act": 9,
+    "ticks": 200,
+    "name": "Deep cutting teeth",
+    "steps": [["oritech:deep_drill_block"],["exile_core:sintering_furnace"],["exile_core:machine_shop"]],
+    "feed": {"item":"alloyed:steel_ingot","count":16},
+    "extra": {"item":"superbwarfare:cemented_carbide_ingot","count":2},
+    "kind": "PRODUCT",
+    "product": {"item":"exile_core:steel_gear","count":4}
+  },
+  "cleanroom_armour": {
+    "act": 9,
+    "ticks": 240,
+    "name": "Cleanroom armour",
+    "steps": [["celestech:plasma_arc_furnace"],["celestech:foundry_core"],["celestech:forge_core"],["exile_core:factory_hall"]],
+    "feed": {"item":"oritech:reinforced_carbon_sheet","count":2},
+    "extra": {"item":"celestech:solar_alloy_plate","count":4},
+    "kind": "REPAIR",
+    "durability": 320
+  },
+  "orbital_freight_escort": {
+    "act": 9,
+    "ticks": 200,
+    "name": "Orbital freight escort",
+    "steps": [["ae2:quantum_ring","ae2:quantum_link"],["ae2:spatial_pylon","ae2:spatial_io_port"],["exile_core:teleporter_pad"]],
+    "feed": {"item":"minecraft:ender_pearl","count":4},
+    "extra": {"item":"oritech:silicon_wafer","count":2},
+    "kind": "AURA",
+    "effect": "minecraft:speed",
+    "seconds": 1200,
+    "radius": 48
+  },
+  "transit_ward": {
+    "act": 9,
+    "ticks": 240,
+    "name": "Transit ward",
+    "steps": [["irons_spellbooks:portal_frame"],["exile_core:void_anchor"],["exile_core:teleporter_pad"]],
+    "feed": {"item":"exile_core:resonium_dust","count":4},
+    "extra": {"item":"minecraft:ender_eye","count":2},
+    "kind": "AURA",
+    "effect": "minecraft:resistance",
+    "seconds": 900,
+    "radius": 48
+  },
+  "reentry_burn": {
+    "act": 9,
+    "ticks": 240,
+    "name": "Reentry burn",
+    "steps": [["rocketnautics:rocket_thruster","rocketnautics:vector_thruster","rocketnautics:rcs_thruster"],["celestech:launch_platform"],["exile_core:descent_rig"]],
+    "feed": {"item":"minecraft:blaze_powder","count":6},
+    "extra": {"item":"celestech:solar_alloy","count":2},
+    "kind": "AURA",
+    "effect": "minecraft:slow_falling",
+    "seconds": 1800,
+    "radius": 64
+  },
+  "patrol_sweep": {
+    "act": 9,
+    "ticks": 240,
+    "name": "Patrol sweep",
+    "steps": [["celestech:security_console"],["celestech:drone_hangar"],["celestech:star_radar"],["exile_core:horizon_scope"]],
+    "feed": {"item":"oritech:processing_unit","count":2},
+    "extra": {"item":"minecraft:golden_carrot","count":4},
+    "kind": "AURA",
+    "effect": "minecraft:night_vision",
+    "seconds": 2400,
+    "radius": 72
+  },
+  "dwarf_star_buffer": {
+    "act": 9,
+    "ticks": 300,
+    "name": "Dwarf star buffer",
+    "steps": [["celestech:dwarf_reactor"],["celestech:giant_crucible"],["exile_core:fusion_reactor"]],
+    "feed": {"item":"celestech:condensed_plasma","count":2},
+    "extra": {"item":"oritech:magnetic_coil","count":2},
+    "kind": "CHARGE",
+    "fe": 1500000
+  },
+  "event_horizon_buffer": {
+    "act": 9,
+    "ticks": 300,
+    "name": "Event horizon buffer",
+    "steps": [["celestech:matter_compactor"],["celestech:matter_injector"],["celestech:penrose_engine"],["draconicevolution:energy_core"]],
+    "feed": {"item":"celestech:compressed_matter","count":2},
+    "extra": {"item":"oritech:superconductor","count":2},
+    "kind": "CHARGE",
+    "fe": 4000000
+  },
+  "stellar_recovery": {
+    "act": 9,
+    "ticks": 260,
+    "name": "Stellar recovery",
+    "steps": [["celestech:stellar_fabricator"],["exile_core:dissolving_plant"],["celestech:plasma_arc_furnace"]],
+    "feed": {"item":"celestech:solar_alloy_plate","count":6},
+    "extra": {"item":"oritech:reinforced_carbon_sheet","count":2},
+    "kind": "PRODUCT",
+    "product": {"item":"celestech:solar_alloy","count":4}
+  },
+  "neutron_shielding": {
+    "act": 9,
+    "ticks": 240,
+    "name": "Neutron shielding",
+    "steps": [["celestech:supernova_chamber"],["celestech:neutron_stabilizer"],["celestech:gravitational_collapser"],["exile_core:void_anchor"]],
+    "feed": {"item":"celestech:degenerate_plate","count":2},
+    "extra": {"item":"minecraft:obsidian","count":4},
+    "kind": "AURA",
+    "effect": "minecraft:resistance",
+    "seconds": 1800,
+    "radius": 64
+  },
+  "dark_stellar_veil": {
+    "act": 9,
+    "ticks": 220,
+    "name": "Dark stellar veil",
+    "steps": [["celestech:dark_matter_collector"],["celestech:star_radar"],["exile_core:pearl_recovery"]],
+    "feed": {"item":"celestech:dark_matter","count":2},
+    "extra": {"item":"botania:mana_pearl","count":2},
+    "kind": "AURA",
+    "effect": "minecraft:invisibility",
+    "seconds": 1200,
+    "radius": 48
+  },
+  "stellar_optics": {
+    "act": 9,
+    "ticks": 200,
+    "name": "Stellar optics",
+    "steps": [["celestech:stellar_cannon"],["celestech:star_radar"],["exile_core:observatory"]],
+    "feed": {"item":"celestech:moissanite_lens","count":4},
+    "extra": {"item":"exile_core:focus_lens","count":2},
+    "kind": "AURA",
+    "effect": "minecraft:night_vision",
+    "seconds": 3600,
+    "radius": 96
+  },
+  "titanium_offcuts": {
+    "act": 9,
+    "ticks": 180,
+    "name": "Titanium offcuts",
+    "steps": [["celestech:foundry_core"],["exile_core:dissolving_plant"],["celestech:plasma_arc_furnace"]],
+    "feed": {"item":"rocketnautics:titanium_alloy_sheet","count":8},
+    "extra": {"item":"oritech:coal_dust","count":2},
+    "kind": "PRODUCT",
+    "product": {"item":"rocketnautics:titanium_alloy","count":6}
+  },
+  "stellar_bloom": {
+    "act": 9,
+    "ticks": 240,
+    "name": "Stellar bloom",
+    "steps": [["celestech:forge_core"],["exile_core:sintering_furnace"],["celestech:giant_crucible"]],
+    "feed": {"item":"celestech:iridium_plate","count":8},
+    "extra": {"item":"celestech:condensed_plasma","count":2},
+    "kind": "PRODUCT",
+    "product": {"item":"celestech:iridium_alloy","count":6}
+  },
+  "shuttle_hull_repair": {
+    "act": 9,
+    "ticks": 180,
+    "name": "Shuttle hull repair",
+    "steps": [["celestech:rocket_shipyard"],["rocketnautics:rocket_thruster"],["celestech:drone_hangar"]],
+    "feed": {"item":"rocketnautics:titanium_alloy","count":4},
+    "extra": {"item":"oritech:superconductor","count":2},
+    "kind": "REPAIR",
+    "durability": 320
+  },
+  "signal_alignment": {
+    "act": 9,
+    "ticks": 200,
+    "name": "Signal alignment",
+    "steps": [["ae2:quantum_ring"],["celestech:star_radar"],["celestech:security_console"]],
+    "feed": {"item":"ae2:quartz_glass","count":4},
+    "extra": {"item":"oritech:processing_unit","count":2},
+    "kind": "CHARGE",
+    "fe": 160000
+  },
+  "coolant_reserve": {
+    "act": 9,
+    "ticks": 220,
+    "name": "Coolant reserve",
+    "steps": [["celestech:nebula_condenser"],["exile_core:vacuum_freezer"],["celestech:dwarf_reactor"]],
+    "feed": {"item":"minecraft:packed_ice","count":8},
+    "extra": {"item":"oritech:magnetic_coil","count":2},
+    "kind": "CHARGE",
+    "fe": 500000
+  },
+  "matter_separation": {
+    "act": 9,
+    "ticks": 240,
+    "name": "Matter separation",
+    "steps": [["celestech:dark_matter_collector"],["celestech:gravitational_collapser"],["exile_core:dissolving_plant"]],
+    "feed": {"item":"celestech:compressed_matter","count":6},
+    "extra": {"item":"celestech:dark_matter","count":2},
+    "kind": "AURA",
+    "effect": "minecraft:haste",
+    "seconds": 1200,
+    "radius": 48
+  },
+  "reclamation_drive": {
+    "act": 9,
+    "ticks": 240,
+    "name": "Reclamation drive",
+    "steps": [["celestech:matter_compactor"],["celestech:supernova_chamber"],["celestech:neutron_stabilizer"],["exile_core:reclaimer"]],
+    "feed": {"item":"celestech:stellar_slag","count":8},
+    "extra": {"item":"oritech:superconductor","count":2},
+    "kind": "CHARGE",
+    "fe": 1000000
+  },
+  "solar_winding": {
+    "act": 9,
+    "ticks": 220,
+    "name": "Solar winding",
+    "steps": [["celestech:magnetic_rolling_mill"],["celestech:stellar_fabricator"],["oritech:shrinker_block"]],
+    "feed": {"item":"createaddition:copper_spool","count":8},
+    "extra": {"item":"celestech:solar_alloy_plate","count":4},
+    "kind": "PRODUCT",
+    "product": {"item":"oritech:magnetic_coil","count":6}
+  },
+  "pilot_recovery": {
+    "act": 9,
+    "ticks": 280,
+    "name": "Pilot recovery",
+    "steps": [["celestech:implant_table_2","celestech:implant_table_3","celestech:implant_table_4","celestech:implant_table_5"],["celestech:surgery_chair"],["rocketnautics:rocket_thruster","rocketnautics:vector_thruster","rocketnautics:rcs_thruster"]],
+    "feed": {"item":"botania:mana_powder","count":4},
+    "extra": {"item":"exile_core:bandage","count":4},
+    "kind": "AURA",
+    "effect": "minecraft:regeneration",
+    "seconds": 180,
+    "radius": 48
+  },
+  "portal_survey": {
+    "act": 9,
+    "ticks": 220,
+    "name": "Portal survey",
+    "steps": [["minecraft:end_portal"],["irons_spellbooks:portal_frame"],["ae2:spatial_io_port"]],
+    "feed": {"item":"celestech:quantum_circuit","count":2},
+    "extra": {"item":"minecraft:ender_eye","count":4},
+    "kind": "AURA",
+    "effect": "minecraft:night_vision",
+    "seconds": 2400,
+    "radius": 64
+  },
+  "starfall_charging": {
+    "act": 9,
+    "ticks": 300,
+    "name": "Starfall charging",
+    "steps": [["celestech:stellar_cannon"],["celestech:dwarf_reactor"],["celestech:penrose_engine"]],
+    "feed": {"item":"celestech:stellar_matter","count":4},
+    "extra": {"item":"celestech:compressed_matter","count":2},
+    "kind": "CHARGE",
+    "fe": 2500000
+  },
+  "stellar_lens_reclaim": {
+    "act": 9,
+    "ticks": 260,
+    "name": "Stellar lens reclaim",
+    "steps": [["celestech:stellar_fabricator"],["oritech:laser_arm_block"],["exile_core:glazing_lehr"]],
+    "feed": {"item":"exile_core:lumen_lens","count":4},
+    "extra": {"item":"oritech:quartz_dust","count":4},
+    "kind": "PRODUCT",
+    "product": {"item":"exile_core:sapphire_glass","count":3}
+  },
+  "closed_water_circuit": {
+    "act": 9,
+    "ticks": 600,
+    "name": "Closed water circuit",
+    "steps": [["celestech:nebula_condenser"],["exile_core:reclaimer"],["exile_core:dissolving_plant"],["exile_core:vacuum_freezer"]],
+    "feed": {"item":"celestech:condensed_stellar_wind","count":4},
+    "extra": {"item":"exile_core:resonance_coil","count":2},
+    "kind": "SERVICE",
+    "seconds": 1500
+  },
+  "orbital_furnace_network": {
+    "act": 9,
+    "ticks": 600,
+    "name": "Orbital furnace network",
+    "steps": [["celestech:dwarf_reactor"],["exile_core:daylight_breeder"],["exile_core:fusion_reactor"],["exile_core:sintering_furnace"]],
+    "feed": {"item":"celestech:solar_alloy","count":4},
+    "extra": {"item":"oritech:superconductor","count":2},
+    "kind": "SERVICE",
+    "seconds": 1500
+  },
+  "orbital_transfer_window": {
+    "act": 9,
+    "ticks": 600,
+    "name": "Orbital transfer window",
+    "steps": [["ae2:spatial_io_port"],["exile_core:teleporter_pad"],["exile_core:factory_hall"]],
+    "feed": {"item":"celestech:pulsing_crystal","count":2},
+    "extra": {"item":"minecraft:ender_pearl","count":4},
+    "kind": "SERVICE",
+    "seconds": 1500
+  },
+  "irradiation_cycle": {
+    "act": 9,
+    "ticks": 600,
+    "name": "Irradiation cycle",
+    "steps": [["celestech:supernova_chamber"],["hbm:rbmk"],["exile_core:daylight_breeder"],["exile_core:catalytic_plant"]],
+    "feed": {"item":"celestech:stellar_matter","count":4},
+    "extra": {"item":"oritech:duratium_ingot","count":2},
+    "kind": "SERVICE",
+    "seconds": 1800
+  }
+}

@@ -8,10 +8,10 @@
   ],
   "key": {
     "C": {
-      "item": "minecraft:copper_block"
+      "item": "createaddition:electric_motor"
     },
     "A": {
-      "tag": "c:plates/steel"
+      "item": "create:mechanical_press"
     },
     "B": {
       "item": "exile_core:steel_gear"

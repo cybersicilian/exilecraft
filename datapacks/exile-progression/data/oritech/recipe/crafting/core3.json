@@ -6,12 +6,15 @@
     },
     "s": {
       "tag": "c:carbon_fibre"
+    },
+    "g": {
+      "item": "exile_core:steel_gear"
     }
   },
   "pattern": [
-    "sss",
-    "scs",
-    "sss"
+    "sgs",
+    "gcg",
+    "sgs"
   ],
   "result": {
     "count": 1,

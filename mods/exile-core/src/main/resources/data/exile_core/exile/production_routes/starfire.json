@@ -1,0 +1,382 @@
+{
+  "precision_tensium_grinding": {
+    "act": 10,
+    "ticks": 240,
+    "name": "Precision tensium grinding",
+    "steps": [["oritech:fragment_forge_block"],["exile_core:sintering_furnace"],["exile_core:escapement_mill"]],
+    "feed": {"item":"exile_frontier:raw_tensium","count":16},
+    "extra": {"item":"superbwarfare:cemented_carbide_ingot","count":2},
+    "kind": "PRODUCT",
+    "product": {"item":"exile_core:tensium_dust","count":14}
+  },
+  "clockwork_mass_production": {
+    "act": 10,
+    "ticks": 240,
+    "name": "Clockwork mass production",
+    "steps": [["create:mechanical_crafter"],["oritech:assembler_block"],["exile_core:escapement_mill"],["extendedae:assembler_matrix_frame"]],
+    "feed": {"item":"alloyed:steel_ingot","count":48},
+    "extra": {"item":"exile_core:tensium_dust","count":8},
+    "kind": "PRODUCT",
+    "product": {"item":"exile_core:steel_gear","count":14}
+  },
+  "shift_synchronization": {
+    "act": 10,
+    "ticks": 300,
+    "name": "Shift synchronization",
+    "steps": [["ae2:controller"],["exile_core:escapement_mill"],["exile_core:factory_hall"]],
+    "feed": {"item":"exile_frontier:tensium_ingot","count":2},
+    "extra": {"item":"oritech:processing_unit","count":2},
+    "kind": "AURA",
+    "effect": "minecraft:haste",
+    "seconds": 1800,
+    "radius": 96
+  },
+  "adaptive_calibration": {
+    "act": 10,
+    "ticks": 240,
+    "name": "Adaptive calibration",
+    "steps": [["exile_core:escapement_mill"],["celestech:drone_hangar"],["exile_core:grand_assembly"]],
+    "feed": {"item":"celestech:quantum_circuit","count":2},
+    "extra": {"item":"exile_core:tensium_dust","count":2},
+    "kind": "REPAIR",
+    "durability": 400
+  },
+  "wind_back_conductors": {
+    "act": 10,
+    "ticks": 220,
+    "name": "Wind back conductors",
+    "steps": [["exile_core:relay_stripper"],["oritech:centrifuge_block"],["exile_core:storm_ground"]],
+    "feed": {"item":"exile_frontier:fulgurium_wire","count":48},
+    "extra": {"item":"oritech:quartz_dust","count":2},
+    "kind": "PRODUCT",
+    "product": {"item":"exile_core:fulgurium_dust","count":11}
+  },
+  "surge_reserve": {
+    "act": 10,
+    "ticks": 280,
+    "name": "Surge reserve",
+    "steps": [["celestech:penrose_engine"],["draconicevolution:energy_core"],["exile_core:storm_ground"]],
+    "feed": {"item":"exile_core:fulgurium_dust","count":2},
+    "extra": {"item":"oritech:superconductor","count":2},
+    "kind": "CHARGE",
+    "fe": 8000000
+  },
+  "emergency_recharge": {
+    "act": 10,
+    "ticks": 240,
+    "name": "Emergency recharge",
+    "steps": [["oritech:big_solar_panel_block"],["exile_core:storm_ground"]],
+    "feed": {"item":"ae2:charged_certus_quartz_crystal","count":2},
+    "extra": {"item":"exile_frontier:fulgurium_wire","count":4},
+    "kind": "CHARGE",
+    "fe": 500000
+  },
+  "conductor_weaving": {
+    "act": 10,
+    "ticks": 200,
+    "name": "Conductor weaving",
+    "steps": [["exile_core:power_loom"],["celestech:magnetic_rolling_mill"],["exile_core:storm_ground"]],
+    "feed": {"item":"exile_frontier:fulgurium_ingot","count":8},
+    "extra": {"item":"createaddition:copper_spool","count":4},
+    "kind": "PRODUCT",
+    "product": {"item":"exile_frontier:fulgurium_wire","count":36}
+  },
+  "arc_shielding": {
+    "act": 10,
+    "ticks": 260,
+    "name": "Arc shielding",
+    "steps": [["iceandfire:dragonforge_lightning_core"],["exile_core:storm_ground"],["exile_core:void_anchor"]],
+    "feed": {"item":"draconicevolution:awakened_draconium_ingot","count":2},
+    "extra": {"item":"exile_core:fulgurium_dust","count":4},
+    "kind": "AURA",
+    "effect": "minecraft:resistance",
+    "seconds": 2400,
+    "radius": 96
+  },
+  "prismatic_recovery": {
+    "act": 10,
+    "ticks": 220,
+    "name": "Prismatic recovery",
+    "steps": [["exile_core:quartz_splitter"],["oritech:laser_arm_block"],["exile_core:prism_veil"]],
+    "feed": {"item":"exile_frontier:raw_prismium","count":12},
+    "extra": {"item":"botania:mana_powder","count":2},
+    "kind": "PRODUCT",
+    "product": {"item":"exile_core:prismium_dust","count":10}
+  },
+  "veiled_expedition": {
+    "act": 10,
+    "ticks": 200,
+    "name": "Veiled expedition",
+    "steps": [["ars_nouveau:enchanting_apparatus"],["exile_core:prism_veil"],["exile_frontier:rift_stabilizer"]],
+    "feed": {"item":"exile_core:prismium_dust","count":2},
+    "extra": {"item":"botania:mana_pearl","count":2},
+    "kind": "AURA",
+    "effect": "minecraft:invisibility",
+    "seconds": 1800,
+    "radius": 80
+  },
+  "spectral_mapping": {
+    "act": 10,
+    "ticks": 220,
+    "name": "Spectral mapping",
+    "steps": [["exile_core:horizon_scope"],["exile_core:prism_veil"],["celestech:star_radar"]],
+    "feed": {"item":"exile_frontier:prismium_ingot","count":2},
+    "extra": {"item":"oritech:overcharged_crystal","count":2},
+    "kind": "AURA",
+    "effect": "minecraft:night_vision",
+    "seconds": 3600,
+    "radius": 96
+  },
+  "prismatic_glazing": {
+    "act": 10,
+    "ticks": 240,
+    "name": "Prismatic glazing",
+    "steps": [["exile_core:glazing_lehr"],["celestech:stellar_fabricator"],["exile_core:prism_veil"]],
+    "feed": {"item":"exile_core:sapphire_glass","count":16},
+    "extra": {"item":"exile_core:prismium_dust","count":2},
+    "kind": "PRODUCT",
+    "product": {"item":"ae2:quartz_glass","count":32}
+  },
+  "optical_salvage": {
+    "act": 10,
+    "ticks": 220,
+    "name": "Optical salvage",
+    "steps": [["exile_core:prism_veil"],["oritech:shrinker_block"],["exile_core:relay_stripper"]],
+    "feed": {"item":"exile_core:lumen_lens","count":4},
+    "extra": {"item":"exile_frontier:prismium_ingot","count":2},
+    "kind": "PRODUCT",
+    "product": {"item":"oritech:superconductor","count":3}
+  },
+  "starfire_overhaul": {
+    "act": 10,
+    "ticks": 260,
+    "name": "Starfire overhaul",
+    "steps": [["iceandfire:dragonforge_fire_core"],["exile_core:ember_chimney"],["exile_core:starfire_temper"]],
+    "feed": {"item":"exile_core:pyrrhium_dust","count":4},
+    "extra": {"item":"draconicevolution:awakened_draconium_ingot","count":2},
+    "kind": "REPAIR",
+    "durability": 900
+  },
+  "tempered_expedition": {
+    "act": 10,
+    "ticks": 240,
+    "name": "Tempered expedition",
+    "steps": [["exile_core:starfire_temper"],["botania:gaia_pylon"],["exile_frontier:rift_stabilizer"]],
+    "feed": {"item":"exile_core:pyrrhium_coil","count":2},
+    "extra": {"item":"botania:terrasteel_ingot","count":2},
+    "kind": "AURA",
+    "effect": "minecraft:strength",
+    "seconds": 1800,
+    "radius": 96
+  },
+  "heat_recovery_coils": {
+    "act": 10,
+    "ticks": 280,
+    "name": "Heat recovery coils",
+    "steps": [["exile_core:ember_chimney"],["oritech:assembler_block"],["exile_core:starfire_temper"]],
+    "feed": {"item":"createaddition:copper_spool","count":4},
+    "extra": {"item":"exile_core:pyrrhium_dust","count":12},
+    "kind": "PRODUCT",
+    "product": {"item":"exile_core:pyrrhium_coil","count":4}
+  },
+  "plasma_district": {
+    "act": 10,
+    "ticks": 300,
+    "name": "Plasma district",
+    "steps": [["celestech:giant_crucible"],["exile_core:ember_chimney"],["exile_core:fusion_reactor"],["exile_core:storm_ground"]],
+    "feed": {"item":"celestech:flare_plasma","count":2},
+    "extra": {"item":"exile_core:pyrrhium_coil","count":2},
+    "kind": "CHARGE",
+    "fe": 6000000
+  },
+  "firebreak": {
+    "act": 10,
+    "ticks": 260,
+    "name": "Firebreak",
+    "steps": [["exile_core:ember_chimney"],["exile_core:gas_wash_plant"],["exile_core:factory_hall"]],
+    "feed": {"item":"minecraft:magma_cream","count":4},
+    "extra": {"item":"exile_core:pyrrhium_dust","count":2},
+    "kind": "AURA",
+    "effect": "minecraft:fire_resistance",
+    "seconds": 3600,
+    "radius": 96
+  },
+  "tissue_culture": {
+    "act": 10,
+    "ticks": 240,
+    "name": "Tissue culture",
+    "steps": [["exile_core:greenhouse"],["celestech:implant_table_5","celestech:implant_table"],["exile_core:cloning_vat"]],
+    "feed": {"item":"minecraft:ghast_tear","count":2},
+    "extra": {"item":"exile_core:bandage","count":8},
+    "kind": "AURA",
+    "effect": "minecraft:regeneration",
+    "seconds": 240,
+    "radius": 64
+  },
+  "expedition_acclimation": {
+    "act": 10,
+    "ticks": 220,
+    "name": "Expedition acclimation",
+    "steps": [["exile_core:cloning_vat"],["exile_core:descent_rig"],["exile_frontier:rift_stabilizer"]],
+    "feed": {"item":"botania:mana_pearl","count":2},
+    "extra": {"item":"exile_core:prismium_dust","count":2},
+    "kind": "AURA",
+    "effect": "minecraft:slow_falling",
+    "seconds": 2400,
+    "radius": 64
+  },
+  "return_corridor": {
+    "act": 10,
+    "ticks": 240,
+    "name": "Return corridor",
+    "steps": [["ae2:quantum_link","ae2:quantum_ring"],["exile_core:teleporter_pad"],["exile_frontier:rift_stabilizer"]],
+    "feed": {"item":"exile_core:nullium_dust","count":2},
+    "extra": {"item":"minecraft:ender_pearl","count":4},
+    "kind": "AURA",
+    "effect": "minecraft:speed",
+    "seconds": 2400,
+    "radius": 96
+  },
+  "chaos_reserve": {
+    "act": 10,
+    "ticks": 360,
+    "name": "Chaos reserve",
+    "steps": [["draconicevolution:reactor_core"],["draconicevolution:crafting_core"],["exile_core:storm_ground"]],
+    "feed": {"item":"draconicevolution:chaos_shard","count":2},
+    "extra": {"item":"exile_core:fulgurium_dust","count":2},
+    "kind": "CHARGE",
+    "fe": 10000000
+  },
+  "chaos_annealing": {
+    "act": 10,
+    "ticks": 240,
+    "name": "Chaos annealing",
+    "steps": [["draconicevolution:reactor_core"],["exile_core:starfire_temper"],["draconicevolution:crafting_core"]],
+    "feed": {"item":"celestech:degenerate_matter","count":2},
+    "extra": {"item":"exile_core:pyrrhium_coil","count":2},
+    "kind": "REPAIR",
+    "durability": 1024
+  },
+  "stellar_evacuation": {
+    "act": 10,
+    "ticks": 320,
+    "name": "Stellar evacuation",
+    "steps": [["celestech:gravitational_collapser"],["exile_core:escapement_mill"],["exile_core:prism_veil"],["exile_frontier:rift_stabilizer"]],
+    "feed": {"item":"celestech:exotic_matter","count":2},
+    "extra": {"item":"exile_core:tensium_dust","count":4},
+    "kind": "AURA",
+    "effect": "minecraft:resistance",
+    "seconds": 3600,
+    "radius": 96
+  },
+  "cooled_containment": {
+    "act": 10,
+    "ticks": 320,
+    "name": "Cooled containment",
+    "steps": [["celestech:stellar_fabricator"],["exile_core:vacuum_freezer"],["exile_core:prism_veil"],["exile_core:starfire_temper"]],
+    "feed": {"item":"celestech:iridium_plate","count":4},
+    "extra": {"item":"exile_core:prismium_dust","count":2},
+    "kind": "REPAIR",
+    "durability": 512
+  },
+  "reclaimed_optics": {
+    "act": 10,
+    "ticks": 240,
+    "name": "Reclaimed optics",
+    "steps": [["exile_core:prism_veil"],["celestech:stellar_fabricator"],["exile_core:pearl_recovery"]],
+    "feed": {"item":"exile_core:tuned_prism_socket","count":4},
+    "extra": {"item":"botania:mana_pearl","count":2},
+    "kind": "PRODUCT",
+    "product": {"item":"exile_core:lumen_lens","count":10}
+  },
+  "quench_line_recovery": {
+    "act": 10,
+    "ticks": 240,
+    "name": "Quench line recovery",
+    "steps": [["exile_core:starfire_temper"],["celestech:forge_core"],["exile_core:escapement_mill"]],
+    "feed": {"item":"exile_core:tuned_quench_cam","count":4},
+    "extra": {"item":"exile_core:pyrrhium_dust","count":2},
+    "kind": "PRODUCT",
+    "product": {"item":"exile_core:lumen_lens","count":10}
+  },
+  "lightning_rod_rebuild": {
+    "act": 10,
+    "ticks": 240,
+    "name": "Lightning rod rebuild",
+    "steps": [["exile_core:storm_ground"],["draconicevolution:crafting_core"],["exile_core:prism_veil"]],
+    "feed": {"item":"exile_core:tuned_surge_arrester","count":4},
+    "extra": {"item":"exile_core:fulgurium_dust","count":2},
+    "kind": "PRODUCT",
+    "product": {"item":"exile_core:lumen_lens","count":10}
+  },
+  "clock_salvage": {
+    "act": 10,
+    "ticks": 240,
+    "name": "Clock salvage",
+    "steps": [["exile_core:escapement_mill"],["oritech:shrinker_block"],["exile_core:starfire_temper"]],
+    "feed": {"item":"exile_core:tuned_governor_axle","count":4},
+    "extra": {"item":"exile_core:tensium_dust","count":2},
+    "kind": "PRODUCT",
+    "product": {"item":"exile_core:lumen_lens","count":10}
+  },
+  "precision_shift": {
+    "act": 10,
+    "ticks": 600,
+    "name": "Precision shift",
+    "steps": [["exile_core:escapement_mill"],["exile_core:machine_shop"],["oritech:assembler_block"],["exile_core:factory_hall"]],
+    "feed": {"item":"exile_core:tensium_dust","count":6},
+    "extra": {"item":"celestech:quantum_circuit","count":2},
+    "kind": "SERVICE",
+    "seconds": 2400
+  },
+  "regional_load_shedding": {
+    "act": 10,
+    "ticks": 600,
+    "name": "Regional load shedding",
+    "steps": [["exile_core:storm_ground"],["hbm:rbmk"],["exile_core:fusion_reactor"],["oritech:powered_furnace_block"]],
+    "feed": {"item":"exile_core:resonance_coil","count":2},
+    "extra": {"item":"exile_frontier:fulgurium_ingot","count":6},
+    "kind": "SERVICE",
+    "seconds": 2400
+  },
+  "resonant_growth": {
+    "act": 10,
+    "ticks": 600,
+    "name": "Resonant growth",
+    "steps": [["botania:gaia_pylon"],["exile_core:prism_veil"],["exile_core:catalytic_plant"],["exile_core:cloning_vat"]],
+    "feed": {"item":"botania:terrasteel_ingot","count":2},
+    "extra": {"item":"exile_core:prismium_dust","count":4},
+    "kind": "SERVICE",
+    "seconds": 2400
+  },
+  "refractory_heat_recovery": {
+    "act": 10,
+    "ticks": 600,
+    "name": "Refractory heat recovery",
+    "steps": [["exile_core:ember_chimney"],["exile_core:starfire_temper"],["exile_core:sintering_furnace"],["oritech:foundry_block"]],
+    "feed": {"item":"celestech:condensed_plasma","count":2},
+    "extra": {"item":"exile_core:pyrrhium_coil","count":4},
+    "kind": "SERVICE",
+    "seconds": 2400
+  },
+  "rift_convoy": {
+    "act": 10,
+    "ticks": 600,
+    "name": "Rift convoy",
+    "steps": [["exile_core:prism_veil"],["exile_core:teleporter_pad"],["exile_frontier:rift_stabilizer"]],
+    "feed": {"item":"celestech:nebula_core","count":2},
+    "extra": {"item":"exile_frontier:prismium_ingot","count":4},
+    "kind": "SERVICE",
+    "seconds": 2400
+  },
+  "wetland_reclamation": {
+    "act": 10,
+    "ticks": 600,
+    "name": "Wetland reclamation",
+    "steps": [["exile_core:cloning_vat"],["exile_core:reclaimer"],["exile_core:greenhouse"],["exile_core:field_gantry"]],
+    "feed": {"item":"exile_core:resonium_dust","count":6},
+    "extra": {"item":"exile_core:pyrrhium_coil","count":2},
+    "kind": "SERVICE",
+    "seconds": 1800
+  }
+}

@@ -14,7 +14,7 @@ Machines are built from parts: plates for housings, rods for shafts and cores, w
 | 1 | `create_connected:crafting/kinetics/brass_chute` | `create:brass_ingot` → `#c:screws` | riveted sheet |
 | 1 | `exile_core:brass_capacity_upgrade` | new shape: `P` #c:plates/brass, `S` #c:screws, `K` #c:chests/wooden | plate, and the age's tier part (screws): a better machine needs better pieces, as in GregTech |
 | 1 | `exile_core:brass_efficiency_upgrade` | new shape: `P` #c:plates/brass, `S` #c:screws, `K` #c:plates/copper | plate, and the age's tier part (screws): a better machine needs better pieces, as in GregTech |
-| 1 | `exile_core:brass_machine_core` | new shape: `P` #c:plates/brass, `S` #c:screws, `C` create:brass_casing, `M` create:precision_mechanism | the Brass hull: plate, screws, the Act 1 tier part |
+| 1 | `exile_core:brass_machine_core` | new shape: `P` #c:plates/brass, `S` #c:screws, `C` create:brass_casing, `M` create:cogwheel | the Brass hull: plate, screws, the Act 1 tier part |
 | 1 | `exile_core:brass_processing_upgrade` | new shape: `P` #c:plates/brass, `S` #c:screws, `K` #c:ingots/cast_iron | plate, and the age's tier part (screws): a better machine needs better pieces, as in GregTech |
 | 1 | `exile_core:brass_speed_upgrade` | new shape: `P` #c:plates/brass, `S` #c:screws, `K` create:cogwheel | plate, and the age's tier part (screws): a better machine needs better pieces, as in GregTech |
 | 1 | `exile_core:brass_yield_upgrade` | new shape: `P` #c:plates/brass, `S` #c:screws, `K` minecraft:hopper | plate, and the age's tier part (screws): a better machine needs better pieces, as in GregTech |

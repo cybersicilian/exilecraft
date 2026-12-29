@@ -8,13 +8,13 @@
   ],
   "key": {
     "C": {
-      "item": "minecraft:quartz_block"
+      "item": "oritech:advanced_battery"
     },
     "A": {
       "item": "minecraft:amethyst_block"
     },
     "B": {
-      "item": "exile_core:silver_wire"
+      "item": "ae2:fluix_crystal"
     },
     "D": {
       "item": "exile_core:lead_gear"

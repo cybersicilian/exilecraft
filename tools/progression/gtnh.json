@@ -114,7 +114,7 @@
         "P": "#c:plates/brass",
         "S": "#c:screws",
         "C": "create:brass_casing",
-        "M": "create:precision_mechanism"
+        "M": "create:cogwheel"
       }
     },
     "exile_core:brass_capacity_upgrade": {
