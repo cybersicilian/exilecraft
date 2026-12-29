@@ -27,8 +27,7 @@ import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.minecraft.world.level.material.MapColor;
 
 final class FeatTrails {
-    record Print(BlockPos pos, String name, String meal, long time, long hour, boolean web) {}
-    private static final Map<ServerLevel, Deque<Print>> tracks = new WeakHashMap<>();
+    record Print(BlockPos pos, String name, String meal, long time, long hour, boolean web, long ate) {}
     static void init() {
         NeoForge.EVENT_BUS.addListener(FeatTrails::track);
         ServerPerkTicks.add(e -> tick((ServerPlayer) e.getEntity()));
@@ -80,25 +79,33 @@ final class FeatTrails {
         if (m instanceof ServerPlayer p && feat(p, "ash_walker")
                 && name(l.getBlockState(p.getOnPos())).matches(".*(ash|dust|snow).*"))
             return;
-        var q = tracks.computeIfAbsent(l, k -> new ArrayDeque<>());
+        var history=FieldHistory.get(l);
+        var q=history.tracks;
+        var data=m.getPersistentData().getCompound("exile_actions");
+        long ate=data.getLong("ate");
+        boolean scat=ate>0 && l.getGameTime()-ate>=600 && !data.getBoolean("passedMeal");
+        if(scat)data.putBoolean("passedMeal",true);
+        if(!scat && m.getDeltaMovement().horizontalDistanceSqr()<.0001 && m.xOld==m.getX() && m.zOld==m.getZ()
+                && !l.getBlockState(m.blockPosition()).is(Blocks.COBWEB))return;
+        history.setDirty();
         while (q.size() >= 2048) q.removeLast();
         q.addFirst(new Print(m.blockPosition(), label(m),
-                m.getPersistentData().getCompound("exile_actions").getString("meal"), l.getGameTime(),
-                LocalSky.solarTickOfDayAt(l, m.blockPosition()), l.getBlockState(m.blockPosition()).is(Blocks.COBWEB)));
+                scat ? data.getString("meal") : "", l.getGameTime(),
+                LocalSky.solarTickOfDayAt(l, m.blockPosition()), l.getBlockState(m.blockPosition()).is(Blocks.COBWEB),ate));
     }
     static boolean trace(PerkAction c, int age, String mode) {
-        var list = tracks.get(c.l);
+        var list = FieldHistory.get(c.l).tracks;
         if (list != null)
             for (Print v : list) {
                 if (c.now - v.time > age)
                     break;
-                if (!v.pos.closerThan(c.b, mode.equals("web") ? 1.5 : 6) || v.name.equals(label(c.p))
+                if (!v.pos.closerThan(c.b, 1.5) || v.name.equals(label(c.p))
                         || mode.equals("web") && !v.web || mode.equals("dew") && v.hour < 18000
                         || mode.equals("meal") && v.meal.isBlank())
                     continue;
                 point(c.p, v.pos);
                 return c.say(
-                        v.name + " · " + (c.now - v.time) / 20 + " s" + (mode.equals("meal") ? " · " + v.meal : ""));
+                        v.name + " · " + (c.now - (mode.equals("meal")?v.ate:v.time)) / 20 + " s" + (mode.equals("meal") ? " · " + v.meal : ""));
             }
         return c.say("—");
     }

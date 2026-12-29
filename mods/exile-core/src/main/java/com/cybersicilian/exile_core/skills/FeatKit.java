@@ -48,6 +48,10 @@ public final class FeatKit {
     public static boolean feat(Player p, String id) {
         return !p.isSpectator() && Characters.has(p, id);
     }
+    /** Legends supplies the dated Starfall event and the projectile. Core owns sight eligibility. */
+    public static boolean daylightStreak(ServerPlayer p) {
+        return feat(p,"comet_chaser") && p.level().canSeeSky(p.blockPosition());
+    }
     static boolean any(Player p, String... ids) {
         for (String id : ids)
             if (feat(p, id))

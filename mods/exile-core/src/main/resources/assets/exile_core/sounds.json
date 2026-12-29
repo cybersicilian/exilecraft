@@ -1,4 +1,5 @@
 {
+  "camp_owl": {"sounds": ["exile_core:camp_owl"]},
   "progress.quill": {
     "subtitle": "exile_core.subtitle.progress.quill",
     "sounds": [

@@ -36,7 +36,13 @@ final class FeatSenses {
         act("hawk_eyes", "Look at a distant name or sign.", c -> true, c -> readAhead(c));
         act("lodestone_head", "Find north.", c -> true, c -> guide(c.p, c.p.blockPosition().north(128)));
         act("tide_blood", "Feel the tide.",
-                c -> true, c -> c.say(Math.floorMod(clock(c.p) - day(c.p) * 800, 12000) < 6000 ? "↑ Flood" : "↓ Ebb"));
+                c -> true, c -> c.say(switch (com.cybersicilian.exile.rules.sky.CelestialEvents.current(
+                        c.l.getDayTime(), c.l.getMoonPhase())) {
+                    case HIGH -> "High water";
+                    case LOW -> "Low water";
+                    case FLOOD -> "↑ Flood";
+                    case EBB -> "↓ Ebb";
+                }));
         act("deep_sense", "Gauge the depth.",
                 c -> true, c -> c.say("↑ " + Math.max(0, surface(c.l, c.b) - c.p.getBlockY()) + " m"));
         act("home_sick", "Feel for your bed.", c -> home(c.p) != null, c -> {
@@ -65,13 +71,17 @@ final class FeatSenses {
         });
         act("snake_tongue", "Sample a passing scent.", c -> true, c -> FeatTrails.trace(c, 1200, "scent"));
     }
+    static boolean salt(ServerPlayer p, BlockPos b) {
+        var biome=p.level().getBiome(b);
+        return biome.is(BiomeTags.IS_OCEAN) || biome.is(BiomeTags.IS_BEACH);
+    }
     static boolean taste(PerkAction c) {
         var hit = (BlockHitResult) c.p.pick(c.p.blockInteractionRange(), 1, true);
         var b = hit.getBlockPos();
         if (!c.l.getFluidState(b).is(FluidTags.WATER))
             return false;
         var biome = c.l.getBiome(b);
-        return c.say(biome.is(BiomeTags.IS_OCEAN) || biome.is(BiomeTags.IS_BEACH)   ? "Salt"
+        return c.say(salt(c.p,b)   ? "Salt"
                         : biome.is(Biomes.SWAMP) || biome.is(Biomes.MANGROVE_SWAMP) ? "Foul"
                                                                                     : "Fresh");
     }
@@ -120,8 +130,7 @@ final class FeatSenses {
         var type = e.getEffectInstance().getEffect();
         if (type != MobEffects.BLINDNESS && type != MobEffects.DARKNESS)
             return;
-        if (feat(p, "eclipse_eye") && FeatLight.eclipse(p)
-                || feat(p, "flue") && !p.level().canSeeSky(p.blockPosition())
+        if (feat(p, "flue") && !p.level().canSeeSky(p.blockPosition())
                         && BodyTemperature.fireNear(p.level(), p.blockPosition())
                 || feat(p, "undazzled") && p.level().canSeeSky(p.blockPosition())
                 || feat(p, "sand_eyes") && p.level().getBiome(p.blockPosition()).is(Biomes.DESERT)

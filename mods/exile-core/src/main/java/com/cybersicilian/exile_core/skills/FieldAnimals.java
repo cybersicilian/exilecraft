@@ -190,12 +190,27 @@ final class FieldAnimals {
             return c.say(label(m)+" · "+(c.now-d.getLong("passed"))/20+"s"+(meal?" · "+d.getString("meal"):""));
         } return false;
     }
+    static void meal(Mob m, ItemStack item) {
+        var d=state(m);
+        d.putString("meal",label(item));
+        d.putLong("ate",m.level().getGameTime());
+        d.remove("passedMeal");
+    }
     private static void eat(LivingEntityUseItemEvent.Finish e) {
-        if(e.getEntity() instanceof Mob m && e.getItem().has(DataComponents.FOOD)) state(m).putString("meal",label(e.getItem()));
+        if(e.getEntity() instanceof Mob m && !m.level().isClientSide && e.getItem().has(DataComponents.FOOD))
+            meal(m,e.getItem());
     }
     private static void track(PlayerInteractEvent.EntityInteract e) {
-        if(e.getEntity() instanceof ServerPlayer && e.getTarget() instanceof Animal a && a.isFood(e.getItemStack()))
-            state(a).putString("meal",label(e.getItemStack()));
+        if(e.getEntity() instanceof ServerPlayer p && e.getTarget() instanceof Animal a && a.isFood(e.getItemStack())){
+            var before=e.getItemStack().copy();
+            var stack=e.getItemStack();
+            int age=a.getAge();
+            boolean love=a.isInLove();
+            p.server.tell(new net.minecraft.server.TickTask(p.server.getTickCount()+1,()->{
+                if(a.isAlive() && (stack.getCount()<before.getCount() || !love && a.isInLove()
+                        || age<0 && a.getAge()>age+2))meal(a,before);
+            }));
+        }
     }
     private static void target(LivingChangeTargetEvent e) {
         if(!(e.getNewAboutToBeSetTarget() instanceof ServerPlayer p) || !(e.getEntity() instanceof Mob m)) return;
@@ -234,7 +249,7 @@ final class FieldAnimals {
             }) continue;
             m.getNavigation().moveTo(drop,1.15);
             if(m.distanceTo(drop)<1.5 && !drop.getItem().isEmpty()) {
-                state(m).putString("meal",label(drop.getItem()));
+                meal(m,drop.getItem());
                 if(m instanceof Wolf) state(m).putUUID("friend",d.getUUID("host"));
                 drop.getItem().shrink(1); break;
             }
@@ -289,7 +304,7 @@ final class FieldAnimals {
             if(sugar || feed && a.isFood(h)) {
                 a.getNavigation().moveTo(p,1);
                 if(feed && a.isFood(h) && a.distanceTo(p)<2) {
-                    state(a).putString("meal",label(h)); h.shrink(1); a.heal(3); state(p).remove("feed"); break;
+                    meal(a,h); h.shrink(1); a.heal(3); state(p).remove("feed"); break;
                 }
             }
         }

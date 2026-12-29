@@ -67,6 +67,12 @@ public final class PerkActionsGameTest {
                 if(FeatLuck.third(p,"pick")!=(p==trained)||FeatLuck.third(p,"dice"))return "Wrong streak";
                 FeatLuck.tried(p,"pick",true);
                 if(FeatLuck.third(p,"pick"))return "Streak did not reset";
+                FeatLuck.tried(p,"dice",false);
+                FeatLuck.tried(p,"dice",false);
+                if(p==trained && FeatLuck.roll(p,"dice",6)!=6)return "Third roll was not a win";
+                if(FeatLuck.third(p,"dice")!=(p==trained))return "Rolling settled an unpaid wager";
+                FeatLuck.tried(p,"dice",true);
+                if(FeatLuck.third(p,"dice"))return "Win did not settle dice streak";
             }
             PerkAction.state(trained).remove("action");
             PerkAction.use(trained,id);

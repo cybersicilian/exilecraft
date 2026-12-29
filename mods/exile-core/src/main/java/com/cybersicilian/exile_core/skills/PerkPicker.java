@@ -18,7 +18,11 @@ final class PerkPicker extends Screen {
         this.rows=rows;
     }
     private static final java.util.Map<String,net.minecraft.core.BlockPos> pins=new java.util.LinkedHashMap<>();
-    static void register() {
+    static void register(net.neoforged.bus.api.IEventBus bus) {
+        bus.addListener(CampRenderer::register);
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.RenderPlayerEvent.Pre e) -> {
+            if (ContainerHide.seated(e.getEntity())) e.setCanceled(true);
+        });
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.RenderNameTagEvent e) -> {
             if(e.getEntity() instanceof net.minecraft.world.entity.player.Player p
                     && FieldSignals.covered(p,p.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD),"hood"))

@@ -39,8 +39,10 @@ final class FeatAnimals {
         ServerPerkTicks.add(e -> tick((ServerPlayer) e.getEntity()));
         act("hive_ear", "Listen at a tree.",
                 c -> c.block && (c.s.is(BlockTags.LOGS) || c.s.getBlock() instanceof BeehiveBlock), c -> {
-                    BlockPos nest = find(c.p, 12, s -> s.getBlock() instanceof BeehiveBlock);
-                    return nest == null ? c.say("No bees.") : guide(c.p, nest);
+                    for (var b:BlockSense.near(c.l,c.p.blockPosition(),12,s->s.getBlock() instanceof BeehiveBlock,16))
+                        if(c.l.getBlockEntity(b) instanceof net.minecraft.world.level.block.entity.BeehiveBlockEntity hive
+                                && !hive.isEmpty()) return guide(c.p,b);
+                    return c.say("No bees.");
                 });
         act("ant_track", "Follow the ants.", c -> true, c -> food(c));
         act("rat_friend", "Look for rat runs at a wall.", c -> c.block, c -> passage(c));
@@ -126,26 +128,33 @@ final class FeatAnimals {
         m.getNavigation().moveTo(b.getX() + .5, b.getY() + 1, b.getZ() + .5, 1);
     }
     static boolean passage(PerkAction c) {
-        for (BlockPos b : BlockPos.betweenClosed(c.b.offset(-4, -3, -4), c.b.offset(4, 2, 4))) {
-            if (!c.l.isEmptyBlock(b) || !c.l.isEmptyBlock(b.above()) || c.l.isEmptyBlock(b.below()))
-                continue;
-            if (c.l.getBlockState(b.relative(c.face)).isSolid()
-                    && b.getCenter().subtract(c.b.getCenter()).dot(Vec3.atLowerCornerOf(c.face.getNormal())) < 0)
-                return guide(c.p, b.immutable());
+        if (c.face.getAxis().isVertical() || !c.s.isSolid()) return false;
+        var side=c.face.getClockWise();
+        int attempts=0;
+        for(int i=0;i<=4;i++) for(int sign:new int[]{1,-1}) for(int depth=0;depth<=3;depth++){
+            if(i==0 && sign<0)continue;
+            var b=c.b.relative(side,i*sign).relative(c.face.getOpposite()).below(depth);
+            if (!c.l.hasChunkAt(b) || !c.l.isEmptyBlock(b) || !c.l.isEmptyBlock(b.above())
+                    || !c.l.getBlockState(b.below()).isSolid() || !allowed(c.p,b)) continue;
+            if(++attempts>4)return false;
+            if(CampWildlife.trail(c.p,b,false))return true;
         }
         return false;
     }
     static boolean food(PerkAction c) {
         for (var e : near(c.p, ItemEntity.class, 14))
             if (e.getItem().has(DataComponents.FOOD))
-                return guide(c.p, e.blockPosition());
-        for (var chunk : List.of(c.l.getChunkAt(c.p.blockPosition())))
+                return CampWildlife.trail(c.p,e.blockPosition(),true);
+        for (int dx=-1;dx<=1;dx++) for (int dz=-1;dz<=1;dz++) {
+            var chunk=c.l.getChunkSource().getChunkNow(c.p.chunkPosition().x+dx,c.p.chunkPosition().z+dz);
+            if(chunk==null)continue;
             for (var b : chunk.getBlockEntitiesPos())
                 if (close(c.p, b, 14) && allowed(c.p, b) && !Locks.keepsOut(c.l, b, c.p)
                         && c.l.getBlockEntity(b) instanceof Container box)
                     for (int i = 0; i < box.getContainerSize(); i++)
                         if (box.getItem(i).has(DataComponents.FOOD))
-                            return guide(c.p, b);
+                            return CampWildlife.trail(c.p,b,true);
+        }
         return false;
     }
     static boolean rough(Mob m) {
@@ -295,24 +304,6 @@ final class FeatAnimals {
                 flee(m, p);
         if (!camp)
             return;
-        if (night(p) && danger && chance(p, "owl_friend")) {
-            sound(p, SoundEvents.PARROT_AMBIENT, .5f);
-            start(p, "owlCall", 30);
-        } else if (active(p, "owlCall"))
-            sound(p, SoundEvents.PARROT_AMBIENT, .5f);
-        if (any(p, "crow_friend", "toad_friend") && p.tickCount % 100 == 0) {
-            BlockPos door = find(p, 8, s -> s.is(BlockTags.DOORS));
-            if (door == null)
-                return;
-            if (feat(p, "crow_friend") && once(p, "crow_friend", 1))
-                p.serverLevel().addFreshEntity(new ItemEntity(p.level(), door.getX() + .5, door.getY() + .2,
-                        door.getZ() + .5, new ItemStack(Items.IRON_NUGGET)));
-            if (feat(p, "toad_friend")) {
-                for (Frog f : near(p, Frog.class, 12)) walk(f, door);
-                var sky = com.cybersicilian.exile_core.world.weather.Sky.outlook(p.serverLevel(), door);
-                if (!sky.raining() && sky.next().name().equals("RAIN") && sky.inTicks() < 2400)
-                    sound(p, SoundEvents.FROG_AMBIENT, 1);
-            }
-        }
+        CampWildlife.camp(p,danger);
     }
 }

@@ -87,8 +87,7 @@ final class FeatWild {
                 c
                 -> c.at(".*mud.*|dirt"),
                 c
-                -> c.say(c.data.contains("lastRain") ? (c.now - c.data.getLong("lastRain")) / 1000 + " h"
-                                                     : "Dry since you arrived"));
+                -> c.say(FieldHistory.get(c.l).rainAt(c.b,c.now)));
         act("wind_reader", "Feel the wind.", c -> true, c -> {
             Vec3 v = Sky.wind(c.l, c.b);
             if (v.lengthSqr() < .0001)
@@ -156,10 +155,7 @@ final class FeatWild {
             point(c.p, c.b.north(6));
             return c.say("↑ N");
         });
-        act("ring_counter", "Count a stump’s rings.", c -> c.s.is(BlockTags.LOGS), c -> {
-            int logs = BlockSense.near(c.l, c.b, 4, s -> s.is(c.s.getBlock()), 64).size();
-            return c.say(Math.max(1, logs) + " growth rings");
-        });
+        act("ring_counter", "Count a stump’s rings.", c -> c.s.is(BlockTags.LOGS), TreeRings::read);
         act("sap_taster", "Taste a tree’s sap.",
                 c -> c.s.is(BlockTags.LOGS), c -> c.say(c.at(".*(maple|birch|oak).*") ? "Sweet · syrup" : "Bitter"));
         act("seed_memory", "Identify a seed.",
@@ -178,16 +174,22 @@ final class FeatWild {
         act("worm_charmer", "Stamp the soil for bait.", c -> c.p.getBlockStateOn().is(BlockTags.DIRT), c -> {
             if (!ready(c.p, "worms", 600))
                 return false;
-            give(c.p,
-                    new ItemStack(BuiltInRegistries.ITEM.getOptional(ResourceLocation.parse("tide:bait"))
-                                    .orElse(Items.STRING)));
+            var bait=BuiltInRegistries.ITEM.getOptional(ResourceLocation.parse("tide:bait"));
+            if(bait.isEmpty())return false;
+            var worm=new ItemEntity(c.l,c.p.getX(),c.p.getY()+.05,c.p.getZ(),new ItemStack(bait.get()));
+            worm.setDefaultPickUpDelay();
+            if(!c.l.addFreshEntity(worm))return false;
             sound(c.p, SoundEvents.ROOTED_DIRT_BREAK, 1);
             return true;
         });
         act("cricket_count", "Count crickets on a clear night.",
                 c
                 -> night(c.p) && !Sky.rainingNear(c.l, c.b),
-                c -> c.say(Math.round(10 + 18 * c.l.getBiome(c.b).value().getBaseTemperature()) + " °C"));
+                c -> {
+                    double temperature = com.cybersicilian.exile_core.world.RoomClimates.outdoor(c.l, c.p.blockPosition()).tempC();
+                    double chirps = com.cybersicilian.exile.rules.wild.WildVoices.cricketChirpsPerMinute(temperature);
+                    return c.say(chirps == 0 ? "Silent" : Math.round(chirps) + " chirps/min · " + Math.round(temperature) + " °C");
+                });
         act("bird_clock", "Listen to birdsong.",
                 c -> near(c.p, Mob.class, 24).stream().anyMatch(FieldAnimals::bird), c -> c.say(hour(c.p)));
         act("feather_reader", "Read a feather.",
@@ -260,11 +262,11 @@ final class FeatWild {
                 }
                 if (feat(p, "cold_hands"))
                     mark(held, "ice", Long.toString(Math.max(end + 20, l.getGameTime() + 20)));
-                else if (l.getGameTime() >= end && !FeatLight.cold(p))
+                else if (l.getGameTime() >= end && !FrostWord.cold(l,p.blockPosition()))
                     held.shrink(1);
             }
         if (feat(p, "mud_reader") && Sky.rainingNear(l, p.blockPosition()))
-            d.putLong("lastRain", l.getGameTime());
+            FieldHistory.get(l).wet(p.blockPosition(),l.getGameTime());
         if (feat(p, "ice_fisher") && still(p) && close(p, pin(p, "hole"), 5)) {
             var b = pin(p, "hole");
             if (allowed(p, b) && l.getBlockState(b).is(Blocks.ICE))

@@ -61,13 +61,15 @@ final class PerkAction {
         public Type<Choices> type() { return TYPE; }
     }
     static void init(IEventBus modBus) {
+        TreeRings.init(modBus);
+        CampWildlife.init(modBus);
         register();
         modBus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1")
             .playToServer(Request.TYPE, Request.CODEC, (msg, ctx) -> {
                 if (ctx.player() instanceof ServerPlayer p) use(p, msg.id);
             }).playToClient(Choices.TYPE, Choices.CODEC, (msg, ctx) -> PerkPicker.open(msg.rows)));
         if (net.neoforged.fml.loading.FMLEnvironment.dist == net.neoforged.api.distmarker.Dist.CLIENT)
-            PerkPicker.register();
+            PerkPicker.register(modBus);
     }
 
     static void register() {
@@ -110,7 +112,7 @@ final class PerkAction {
     }
 
     static void use(ServerPlayer p, String id) {
-        if (!p.isAlive() || p.isSpectator() || p.isSleeping() || !p.mayBuild()) return;
+        if (!p.isAlive() || p.isSpectator() || ContainerHide.seated(p) || p.isSleeping() || !p.mayBuild()) return;
         if (!ready(p, id.isEmpty() ? "picker" : "action", 4)) return;
         if (id.equals("next") || id.equals("prev")) { FieldShots.cycle(p,id.equals("next")?1:-1); return; }
         PerkAction c = new PerkAction(p);

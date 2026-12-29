@@ -62,7 +62,27 @@ final class TownActions implements FieldSociety.Town {
                 }
                 yield name;
             }
-            case "tomorrow" -> s.name+" · "+s.guards+" guards on the watch";
+            case "tomorrow" -> {
+                long next=s.day+1;
+                for(var child:s.people) if(child.grownOn==next)
+                    yield s.name+" · A child comes of age at dawn";
+                var tomorrow=com.cybersicilian.exile_core.calendar.WorldCalendar.today(p.server)+1;
+                var day=com.cybersicilian.exile_core.calendar.WorldCalendar.reckoning().feastOn(tomorrow);
+                if(day.isPresent())yield s.name+" · "+day.get().name()+" tomorrow";
+                String prediction="";
+                for(var who:s.people) {
+                    if(who.isChild(next) || !(p.serverLevel().getEntity(who.id) instanceof Mob local))continue;
+                    int offset=DayPlan.offset(who.id);
+                    int t=8000;
+                    while(t<12000 && DayPlan.at(t,offset)!=DayPlan.Phase.MARKET)t+=100;
+                    if(t<12000){
+                        prediction=s.name+" · "+local.getName().getString()+" at market tomorrow · "
+                                +String.format(Locale.ROOT,"%02d:%02d",6+t/1000,t%1000*60/1000);
+                        break;
+                    }
+                }
+                yield prediction;
+            }
             case "road" -> s.name+" · "+s.guards+" guards · "+Math.round(s.safety)+"% safe";
             default -> s.name+" · "+s.people.size()+" residents · "+s.freeBeds+" free beds · "+s.guards+" guards";
         };

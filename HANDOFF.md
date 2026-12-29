@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 07:52 MST, by codex-mcp-client: #3798 five interaction fixes e4b37fc6b0. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 07:55 MST, by codex-mcp-client: #3461 Feats now follow the sky, water, wildlife, tree ages, containers and recorded events. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**2026-12-29 · Feats** · [#3749](https://github.com/cybersicilian/exilecraft/issues/3749) needs paired [world trials](docs/creation-playtests.md#boons) for weather, wildlife, water, histories and container exits.
 
 **2026-12-29 · [#3813](https://github.com/cybersicilian/exilecraft/issues/3813)** · Creation draws 10 boons and 10 flaws. Twelve new flaws. Pair Rules and Core (creation_view v3) in #3798. Focused Java 21, 40 tests and 21,156 offline rolls passed.
 
@@ -493,7 +495,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 - **2026-12-29 06:42 MST** · codex-mcp-client · `h-c45dae` — #3804 #3798 Food UI 681bb15796 separates labels and shows Cal on hover. **Next:** Check paired .9 HUD, full and half servings and Meals.
 
-[29 December through 06:29 MST](docs/handoff/deltas-2026-12-29-through-0629.md)
+[29 December through 07:39 MST](docs/handoff/deltas-2026-12-29-through-0739.md) · [29 December through 06:29 MST](docs/handoff/deltas-2026-12-29-through-0629.md)
 
 - **2026-12-29 06:40 MST** · codex-mcp-client · `h-54d087` — #3790 Humble villages use wattle doors and straw beds. **Next:** Run SettlementGameTest.humbleFurnitureKeepsBothHalvesAndOneHome and check new steading, hamlet, hub, resident sleep and theft with #3790 in the next combined build.
 
@@ -504,20 +506,12 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md) · [17:06–18:01 MST](docs/handoff/deltas-2026-12-28-evening.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-29 07:55 MST** · codex-mcp-client · `h-93c630` — #3461 Feats now follow the sky, water, wildlife, tree ages, containers and recorded events. **Next:** #3749 paired world trials and perk_verbs.
 - **2026-12-29 07:52 MST** · codex-mcp-client · `h-2a95dd` — #3798 five interaction fixes e4b37fc6b0. **Next:** Reconcile latest interaction-lag receipt and test paired nearby v2.
 - **2026-12-29 07:52 MST** · codex-mcp-client · `h-8107ea` — #3709 #3798 WATUT previews defer the full input and reuse clean same-size targets on both profiles. **Next:** Include the next memory receipt revision in #3798.
 - **2026-12-29 07:51 MST** · codex-mcp-client · `h-b8bc46` — #3709 Cold cache replay. **Next:** Check eligible live faces after #3750.
 - **2026-12-29 07:46 MST** · codex-mcp-client · `h-27b819` — Published Exilecraft favicons on the wiki and player site (910088ae8, Pages 52542871879, Worker 41c9d112-f139-4294-a4c7-80880f9ac935). **Next:** Complete.
 - **2026-12-29 07:43 MST** · codex-mcp-client · `h-043a5f` — #3812 Settlement roll, vacancies and growth advice at the charter, hall ledger and boards. **Next:** Run GrowthReportTest, TownsfolkArrivalTest and TownLedgerGameTest in the next paired build. **Issues:** opened #3812.
-- **2026-12-29 07:39 MST** · codex-mcp-client · `h-2f28f6` — #3798 Structure faces 081827b533. **Next:** Check trap states and towns in .9.
-- **2026-12-29 07:31 MST** · codex-mcp-client · `h-540704` — #3709 Resize coincided with +1.155 GB. **Next:** After #3750 check pixels, frames and memory.
-- **2026-12-29 07:29 MST** · codex-mcp-client · `h-6c6e5a` — #3793 Full-page advancement notes and keyboard edge tabs 3c5e18fe11. **Next:** Playtest focus, folding search and notes in the combined client.
-- **2026-12-29 07:26 MST** · codex-mcp-client · `h-66b03d` — #3809 Copper storage goals for all 82 woods. **Next:** Check chest and barrel placement, mixed and single-item storage in the next paired Survival run under #3809.
-- **2026-12-29 07:14 MST** · codex-mcp-client · `h-09b4d8` — #3709 #3798 Lodestone 1.8.2 scene depth on Compact and Normal. **Next:** Reconcile the memory receipt with the next #3798 source pin after 79f66405c.
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-29 07:12 MST** · codex-mcp-client · `h-4b56a0` — Audited integrated #3801 trade and discovery sharing; standalone staging check passed 10,000 randomized cases. **Next:** Paired play remains for consent, cancellation, disconnect, full inventories, discovery XP and private marks; no Gradle or boot permitted in this request.
-- **2026-12-29 07:12 MST** · codex-mcp-client · `h-60171d` — #3809 Landfall storage at the crafting stump. **Next:** Next combined Survival run under #3809: place a basket, a non-oak crate or a sack before fire, move a full sack and check stockpile credit after night.
-- **2026-12-29 07:11 MST** · codex-mcp-client · `h-26eb6f` — #3702 Personal Diary sketches after .9 cut. **Next:** Check margins in paired Survival.
 <!-- /composite:deltas -->
 
 Earlier 29 December entries are in [the dated archive](docs/handoff/deltas-2026-12-29-early.md). Earlier 27 December entries are in [the dated archive](docs/handoff/deltas-2026-12-27.md). Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.

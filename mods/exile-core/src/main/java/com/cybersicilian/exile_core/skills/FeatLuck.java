@@ -116,13 +116,12 @@ public final class FeatLuck {
     }
     public static void tried(ServerPlayer p, String task, boolean success) {
         if (feat(p, "third_time_lucky"))
-            state(p).putInt("tries:" + task, success ? 0 : state(p).getInt("tries:" + task) + 1);
+            state(p).putInt("tries:" + task, success ? 0 : Math.min(2, state(p).getInt("tries:" + task) + 1));
     }
     static int roll(ServerPlayer p, String task, int sides) {
         int n = third(p, task) ? sides : p.getRandom().nextInt(sides) + 1;
         if (feat(p, "card_sharp") || p.hasEffect(MobEffects.LUCK))
             n = Math.max(n, p.getRandom().nextInt(sides) + 1);
-        tried(p, task, n > sides / 2);
         return n;
     }
     static void bad(MobEffectEvent.Applicable e) {

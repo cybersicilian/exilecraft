@@ -32,7 +32,6 @@ import net.minecraft.world.level.block.entity.CampfireBlockEntity;
 
 final class FeatLight {
     record Death(BlockPos at, long until, String what) {}
-    static final Map<ServerLevel, Deque<Death>> dead = new WeakHashMap<>();
     static void init() {
         ServerPerkTicks.add(e -> tick((ServerPlayer) e.getEntity()));
         NeoForge.EVENT_BUS.addListener(FeatLight::death);
@@ -52,13 +51,11 @@ final class FeatLight {
             return !read(c.h, "bones").isBlank() && c.say(read(c.h, "bones"));
         });
         act("star_born", "Find your birth star under a clear night sky.",
-                c -> night(c.p) && c.l.canSeeSky(c.p.blockPosition()), c -> guide(c.p, pin(c.p, "birth")));
+                c -> night(c.p) && c.l.canSeeSky(c.p.blockPosition()), FeatSky::star);
         act("frost_writer", "Breathe a named item’s word on cold glass.",
-                c -> c.edit() && c.at(".*glass.*") && c.h.has(DataComponents.CUSTOM_NAME) && cold(c.p), c -> {
-                    pin(c.p, "frost", c.b);
-                    c.data.putString("word", label(c.h).split(" ")[0]);
-                    return c.say(c.data.getString("word"));
-                });
+                c -> c.edit() && c.at(".*glass.*") && c.h.has(DataComponents.CUSTOM_NAME)
+                        && c.face.getAxis().isHorizontal() && FrostWord.cold(c.l,c.b), FrostWord::write);
+        FrostWord.init();
         act("sun_catcher", "Reflect sunlight with glass or a blade.",
                 c
                 -> !night(c.p) && c.l.canSeeSky(c.p.blockPosition())
@@ -119,45 +116,30 @@ final class FeatLight {
                 if (d.getItem().is(Items.BONE))
                     mark(d.getItem(), "bones", label(e.getEntity()) + " · " + e.getSource().getMsgId());
         });
-        NeoForge.EVENT_BUS.addListener((PlayerInteractEvent.RightClickBlock e) -> {
-            if (e.getEntity() instanceof ServerPlayer p && feat(p, "fire_reader")
-                    && hearth(p.level().getBlockState(e.getPos())) && !e.getItemStack().isEmpty()) {
-                pin(p, "ash", e.getPos());
-                state(p).putString("burnt", label(e.getItemStack()));
-            }
-        });
+        FieldHistory.init();
     }
     static boolean ash(PerkAction c) {
-        if (c.l.getBlockEntity(c.b) instanceof CampfireBlockEntity fire)
-            for (var s : fire.getItems())
-                if (!s.isEmpty())
-                    return c.say(label(s));
-        for (ServerPlayer p : c.l.players())
-            if (c.b.equals(pin(p, "ash")))
-                return c.say(state(p).getString("burnt"));
-        return c.say(name(c.s));
+        return c.say(FieldHistory.get(c.l).ash(c.b));
     }
     static boolean twilight(ServerPlayer p) {
         long t = clock(p);
         return t < 1000 || t > 23000 || t > 11000 && t < 13000;
     }
     static boolean eclipse(ServerPlayer p) {
-        return p.level().getMoonPhase() == 4 && clock(p) > 5700 && clock(p) < 6300;
-    }
-    static boolean cold(ServerPlayer p) {
-        return p.level().getBiome(p.blockPosition()).value().coldEnoughToSnow(p.blockPosition());
+        return FeatSky.eclipse(p,0);
     }
     static void death(LivingDeathEvent e) {
-        if (!(e.getEntity().level() instanceof ServerLevel l))
+        if (e.getEntity() instanceof CampWildlife || !(e.getEntity().level() instanceof ServerLevel l))
             return;
         var q = recent(l);
+        FieldHistory.get(l).setDirty();
         q.addFirst(new Death(e.getEntity().blockPosition(), l.getGameTime() + 24000,
                 label(e.getEntity()) + " · " + e.getSource().getMsgId()));
         if (q.size() > 512)
             q.removeLast();
     }
     static Deque<Death> recent(ServerLevel l) {
-        var q = dead.computeIfAbsent(l, x -> new ArrayDeque<>());
+        var q = FieldHistory.get(l).dead;
         while (!q.isEmpty() && q.getLast().until < l.getGameTime()) q.removeLast();
         return q;
     }
@@ -208,17 +190,16 @@ final class FeatLight {
         map.setDirty();
     }
     static void tick(ServerPlayer p) {
+        FeatSky.glare(p);
         if (p.tickCount % 10 != 0)
             return;
         var d = state(p);
         var l = p.serverLevel();
         var b = p.blockPosition();
-        if (feat(p, "star_born") && pin(p, "birth") == null)
-            pin(p, "birth", b);
+        if (feat(p, "star_born")) FeatSky.birth(p);
         boolean flies = feat(p, "firefly") && night(p);
-        if (flies)
-            l.sendParticles(ParticleTypes.GLOW, p.getX(), p.getY() + 1, p.getZ(), 3, 1, 1, 1, .04);
-        if (flies || feat(p, "lantern_jaw") && d.contains("jaw")
+        if (flies) CampWildlife.swarm(p);
+        if (feat(p, "lantern_jaw") && d.contains("jaw")
                 || feat(p, "candle_saver") && p.isHolding(i -> is(i, ".*(candle|torch)"))
                         && p.getLookAngle().dot(p.getDeltaMovement()) > 0)
             glow(p, b.above());
@@ -228,48 +209,33 @@ final class FeatLight {
             BodyTemperature.warmFor(p, 60);
         if (p.tickCount % 40 != 0)
             return;
-        if (feat(p, "frost_writer") && pin(p, "frost") != null) {
-            var glass = pin(p, "frost");
-            if (l.hasChunkAt(glass)
-                    && (!name(l.getBlockState(glass)).contains("glass")
-                            || !l.getBiome(glass).value().coldEnoughToSnow(glass)))
-                d.remove("dim:frost");
-            else if (close(p, glass, 8)) {
-                l.sendParticles(ParticleTypes.SNOWFLAKE, glass.getX() + .5, glass.getY() + .5, glass.getZ() + .5, 10,
-                        .4, .4, .4, .01);
-                if (look(p, 5).equals(glass))
-                    tellSelf(p, d.getString("word"));
-                for (ServerPlayer q : near(p, ServerPlayer.class, 8))
-                    if (look(q, 5).equals(glass))
-                        tell(q, p, d.getString("word"));
-            }
-        }
         if (any(p, "ghost_sight", "corpse_light"))
             for (var site : recent(l))
                 if (close(p, site.at, 24)) {
                     var at = site.at;
                     l.sendParticles(p, feat(p, "ghost_sight") ? ParticleTypes.SOUL : ParticleTypes.SOUL_FIRE_FLAME,
                             true, at.getX() + .5, at.getY() + 1, at.getZ() + .5, 4, .2, .3, .2, .01);
+                    if (feat(p, "ghost_sight") && ready(p,"apparition",180)) CampWildlife.spirit(p,at);
                     if (feat(p, "ghost_sight") && close(p, at, 4) && ready(p, "ghost", 400))
                         tellSelf(p, site.what);
                 }
         if (feat(p, "ghost_sight"))
             for (var m : near(p, Mob.class, 20))
-                if (kind(m).matches(".*(ghost|spirit|wraith).*")) {
+                if (!(m instanceof CampWildlife) && kind(m).matches(".*(ghost|spirit|wraith).*")) {
                     glance(p, m);
                     m.getLookControl().setLookAt(p);
                 }
-        if (!any(p, "omen_bird", "comet_chaser", "eclipse_eye", "rainbow_s_end") || !l.canSeeSky(b))
+        if (!any(p, "omen_bird", "eclipse_eye", "rainbow_s_end") || !l.canSeeSky(b))
             return;
-        if (feat(p, "omen_bird") && ready(p, "omen", 400)
-                && (l.isRaided(b) || Sky.outlook(l, b).next().name().equals("STORM") || eclipse(p))) {
-            sound(p, SoundEvents.PARROT_FLY, .7f);
-            Vec3 v = p.getLookAngle().scale(5).add(p.getEyePosition());
-            line(p, v.add(-4, 3, 0), v.add(4, 3, 0));
-        }
-        if (feat(p, "comet_chaser") && !night(p) && p.tickCount % 600 == 0) {
-            Vec3 a = p.getEyePosition().add(p.getLookAngle().scale(14)).add(0, 9, 0);
-            line(p, a, a.add(6, -5, 0));
+        if (feat(p, "omen_bird") && !active(p,"omen")) {
+            var forecast=Sky.outlook(l,b);
+            var raid=l.getRaidAt(b);
+            if(raid!=null && !raid.hasFirstWaveSpawned() || p.hasEffect(MobEffects.RAID_OMEN)
+                    || forecast.next().name().equals("STORM") && forecast.inTicks()<2400
+                    || !eclipse(p) && FeatSky.eclipse(p,600)) {
+                CampWildlife.omen(p);
+                start(p,"omen",1200);
+            }
         }
         if (feat(p, "eclipse_eye") && eclipse(p))
             for (Mob m : near(p, Mob.class, 20))
@@ -277,11 +243,7 @@ final class FeatLight {
                     glance(p, m);
         if (feat(p, "rainbow_s_end")) {
             boolean rain = Sky.rainingNear(l, b);
-            if (!rain && d.getBoolean("rainbow")) {
-                BlockPos end = b.relative(Direction.EAST, 32);
-                if (l.hasChunkAt(end))
-                    guide(p, end.atY(surface(l, end)));
-            }
+            if (!rain && d.getBoolean("rainbow")) FeatSky.rainbow(p);
             d.putBoolean("rainbow", rain);
         }
     }

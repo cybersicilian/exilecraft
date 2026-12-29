@@ -97,6 +97,7 @@ public final class FeatTown {
                 return false;
             int mine = FeatLuck.roll(c.p, "dice", 6), theirs = c.p.getRandom().nextInt(6) + 1;
             boolean win = mine >= theirs;
+            FeatLuck.tried(c.p,"dice",win);
             if (win)
                 Purse.refund(c.p, 2);
             return c.say(mine + " ⚄ " + theirs + (win ? " +1" : " −1"));

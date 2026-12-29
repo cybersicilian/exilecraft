@@ -71,6 +71,7 @@ public final class LocalSky {
         int frames = -1;
         @Nullable Geo.Frame frame;
         @Nullable Sky.Moment moment;
+        volatile double obscuration;
         final Long2DoubleOpenHashMap chunks = new Long2DoubleOpenHashMap();
         /** Each chunk's latitude and longitude on the globe: they hold for the frame, so they outlive the tick. */
         final Long2ObjectOpenHashMap<double[]> places = new Long2ObjectOpenHashMap<>();
@@ -171,6 +172,8 @@ public final class LocalSky {
                 c.frames = frames;
                 c.frame = frame(level);
                 c.moment = c.frame == null ? null : moment(level, now);
+                c.obscuration = c.moment == null ? 0 :
+                        com.cybersicilian.exile.rules.sky.CelestialEvents.obscuredByOrbit(c.moment);
                 c.chunks.clear();
             }
         }
@@ -242,7 +245,10 @@ public final class LocalSky {
     public static int darkenAt(Level level, int blockX, int blockZ) {
         double t = coarseTimeOfDayAt(level, blockX, blockZ);
         if (Double.isNaN(t)) return -1;
-        return Sky.skyDarken(Math.cos(t * Math.PI * 2), level.getRainLevel(1.0F), level.getThunderLevel(1.0F));
+        double altitude = Math.cos(t * Math.PI * 2);
+        int base = Sky.skyDarken(altitude, level.getRainLevel(1.0F), level.getThunderLevel(1.0F));
+        if (altitude <= 0) return base;
+        return base + (int)Math.round(((Holder)level).exile$sky().obscuration * (11-base) * altitude);
     }
 
     /** A sky frame as a JOML quaternion, for renderers and other mods' skies. */

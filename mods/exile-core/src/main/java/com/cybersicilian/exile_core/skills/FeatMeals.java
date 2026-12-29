@@ -31,10 +31,11 @@ public final class FeatMeals {
     private FeatMeals() {}
     static void init() {
         NeoForge.EVENT_BUS.addListener(FeatMeals::finish);
+        NeoForge.EVENT_BUS.addListener(WaterReserve::sip);
         NeoForge.EVENT_BUS.addListener(FeatMeals::before);
         NeoForge.EVENT_BUS.addListener(FeatMeals::effect);
         NeoForge.EVENT_BUS.addListener(FeatMeals::hurt);
-        ServerPerkTicks.add(e -> tick((ServerPlayer) e.getEntity()));
+        ServerPerkTicks.add(e -> WaterReserve.tick((ServerPlayer) e.getEntity()));
         act("grace", "Say grace over food.", c -> c.h.has(DataComponents.FOOD), c -> {
             for (ServerPlayer p : near(c.p, ServerPlayer.class, 8))
                 if (Fellows.sameParty(c.p, p))
@@ -76,7 +77,7 @@ public final class FeatMeals {
                 c -> c.l.isRainingAt(c.p.blockPosition()) && c.h.isEmpty(), c -> {
                     if (!ready(c.p, "rainSip", 300))
                         return false;
-                    drink(c.p);
+                    WaterReserve.drink(c.p);
                     sound(c.p, SoundEvents.GENERIC_DRINK, 1);
                     return true;
                 });
@@ -124,22 +125,11 @@ public final class FeatMeals {
             p.drop(item, false);
         }
     }
-    static void drink(ServerPlayer p) {
-        Stamina.restore(p, 6);
-        p.removeEffect(MobEffects.HUNGER);
-        if (feat(p, "camel"))
-            start(p, "quenched", 24000);
-    }
     static void finish(LivingEntityUseItemEvent.Finish e) {
-        if (!(e.getEntity() instanceof ServerPlayer p))
-            return;
-        var item = e.getItem();
-        if (water(item) && feat(p, "camel"))
-            drink(p);
-        if (!edible(item))
-            return;
-        if (feat(p, "dry_mouth") && is(item, ".*(salt|brine).*"))
-            drink(p);
+        if (!(e.getEntity() instanceof ServerPlayer p)) return;
+        var item=e.getItem();
+        if (!edible(item)) return;
+        WaterReserve.consumed(p,item);
         if (feat(p, "hot_mouth") && is(item, ".*(pepper|hot|chili|soup|tea).*")) {
             p.clearFire();
             BodyTemperature.coolFor(p, 300);
@@ -184,12 +174,5 @@ public final class FeatMeals {
         if (p.isUsingItem() && feat(p, "hot_mouth") && edible(p.getUseItem())
                 && e.getSource().is(DamageTypeTags.IS_FIRE))
             e.setCanceled(true);
-    }
-    static void tick(ServerPlayer p) {
-        if (p.tickCount % 60 == 0 && feat(p, "camel") && active(p, "quenched")) {
-            if (BodyTemperature.strain(p) > 0)
-                BodyTemperature.coolFor(p, 80);
-            Stamina.restore(p, 1);
-        }
     }
 }

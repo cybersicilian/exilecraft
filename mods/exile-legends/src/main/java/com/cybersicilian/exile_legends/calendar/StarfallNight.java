@@ -67,7 +67,16 @@ final class StarfallNight {
         Set<UUID> now = new HashSet<>();
         if (on) {
             for (ServerPlayer p : overworld.players()) {
-                if (p.isSpectator() || !LocalSky.isNightAt(overworld, p.blockPosition())) continue;
+                if (p.isSpectator()) continue;
+                if (!LocalSky.isNightAt(overworld, p.blockPosition())) {
+                    if (com.cybersicilian.exile_core.skills.FeatKit.daylightStreak(p)
+                            && p.getRandom().nextFloat() < STREAK) {
+                        var random = p.getRandom();
+                        Vec3 over = p.position().add((random.nextDouble() - .5) * 48, 0, (random.nextDouble() - .5) * 48);
+                        StarStreak.launch(overworld, over, random.nextFloat() * (float)(2 * Math.PI), false);
+                    }
+                    continue;
+                }
                 now.add(p.getUUID());
                 if (HEARING.add(p.getUUID())) ExileMusic.push(p, MusicLayer.EVENT, KEY, TRACK);
                 sky(overworld, p);

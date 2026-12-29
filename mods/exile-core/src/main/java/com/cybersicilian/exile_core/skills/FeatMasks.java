@@ -28,7 +28,9 @@ final class FeatMasks {
     static final Map<Player, Boolean> small = Collections.synchronizedMap(new WeakHashMap<>());
     static void init() {
         NeoForge.EVENT_BUS.addListener((EntityEvent.Size e) -> {
-            if (e.getEntity() instanceof Player p && Boolean.TRUE.equals(small.get(p)) && e.getNewSize().height() > 1)
+            if (e.getEntity() instanceof Player p && ContainerHide.seated(p))
+                e.setNewSize(e.getNewSize().scale(.8f, .35f));
+            else if (e.getEntity() instanceof Player p && Boolean.TRUE.equals(small.get(p)) && e.getNewSize().height() > 1)
                 e.setNewSize(e.getNewSize().scale(1, .50f));
         });
         NeoForge.EVENT_BUS.addListener((PlayerTickEvent.Post e) -> {
@@ -87,11 +89,8 @@ final class FeatMasks {
                     return true;
                 });
         act("contortionist", "Fold into a chest or barrel. Move to emerge.",
-                c -> c.edit() && c.at(".*chest|barrel") && !c.p.isPassenger(), c -> {
-                    pin(c.p, "inside", c.b);
-                    start(c.p, "folded", 1200);
-                    return true;
-                });
+                c -> c.edit() && !c.p.isPassenger() && ContainerHide.closed(c.p,c.b), ContainerHide::enter);
+        ContainerHide.init();
         act("limp", "Feign a limp until you run.", c -> !c.p.isSprinting(), c -> {
             start(c.p, "limping", 600);
             return true;
@@ -109,12 +108,6 @@ final class FeatMasks {
             else if (p.tickCount % 10 == 0)
                 fx(p, MobEffects.MOVEMENT_SLOWDOWN, 15);
         }
-        if (active(p, "folded")) {
-            if (p.hurtTime > 0 || p.isSprinting() || p.getDeltaMovement().horizontalDistanceSqr() > .001
-                    || !close(p, pin(p, "inside"), 5))
-                start(p, "folded", 0);
-            else if (p.tickCount % 5 == 0)
-                fx(p, MobEffects.INVISIBILITY, 10);
-        }
+        ContainerHide.tick(p);
     }
 }
