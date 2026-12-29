@@ -479,31 +479,13 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 - #3813 · Keep the draw seed through reconnects until successful creation. Exclude class grants and species immunities. Limit color vision variants to one per draw. Preserve level-up and point costs.
 
-- [#3794](docs/progression/DESIGN-CALLS.md#household-progression-2026-12-28-3794) — Keep first necessities local. Share joinery across trades and mechanize repeat work.
-
-- [#3784](https://github.com/cybersicilian/exilecraft/issues/3784) — Apply the sail default once after config load using the active GL driver. This covers existing and fixed tiers before login and preserves later edits.
-
-- [#3780](https://github.com/cybersicilian/exilecraft/issues/3780) — Reserve J/H even under modifiers to preserve sneak gestures. Share the previous and next defaults between the pack generator and the client. Keep forward double-tap and the existing stamina and injury checks.
-
-- 2026-12-28 · Use explicit physical fittings for specialist feeds. The general grade search cannot reach those jobs. Keep Oritech in charge of its own assembly, socket positions and yield.
-
-- [December 27 and earlier decisions](docs/handoff/earlier-checks-and-decisions-2026-12-28.md#earlier-decisions).
+- [Earlier decisions](docs/handoff/decisions-and-deltas-2026-12-29-am.md).
 
 ## Deltas
 
 - **2026-12-29 07:53 MST** · codex-mcp-client · `h-ed6180` — Character creation draws ten eligible boons and ten flaws from 356 and 32. **Next:** Pair Rules and Core in .9. **Issues:** opened #3813.
 
-- **2026-12-29 06:42 MST** · codex-mcp-client · `h-c45dae` — #3804 #3798 Food UI 681bb15796 separates labels and shows Cal on hover. **Next:** Check paired .9 HUD, full and half servings and Meals.
-
-[29 December through 07:39 MST](docs/handoff/deltas-2026-12-29-through-0739.md) · [29 December through 06:29 MST](docs/handoff/deltas-2026-12-29-through-0629.md)
-
-- **2026-12-29 06:40 MST** · codex-mcp-client · `h-54d087` — #3790 Humble villages use wattle doors and straw beds. **Next:** Run SettlementGameTest.humbleFurnitureKeepsBothHalvesAndOneHome and check new steading, hamlet, hub, resident sleep and theft with #3790 in the next combined build.
-
-[28 December, 23:12–23:47 MST](docs/handoff/deltas-2026-12-28-23.md)
-
-[28 December through 10:29 MST](docs/handoff/deltas-2026-12-28-am.md)
-
-[10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md) · [17:06–18:01 MST](docs/handoff/deltas-2026-12-28-evening.md)
+[Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - **2026-12-29 07:55 MST** · codex-mcp-client · `h-93c630` — #3461 Feats now follow the sky, water, wildlife, tree ages, containers and recorded events. **Next:** #3749 paired world trials and perk_verbs.
@@ -513,7 +495,5 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-29 07:46 MST** · codex-mcp-client · `h-27b819` — Published Exilecraft favicons on the wiki and player site (910088ae8, Pages 52542871879, Worker 41c9d112-f139-4294-a4c7-80880f9ac935). **Next:** Complete.
 - **2026-12-29 07:43 MST** · codex-mcp-client · `h-043a5f` — #3812 Settlement roll, vacancies and growth advice at the charter, hall ledger and boards. **Next:** Run GrowthReportTest, TownsfolkArrivalTest and TownLedgerGameTest in the next paired build. **Issues:** opened #3812.
 <!-- /composite:deltas -->
-
-Earlier 29 December entries are in [the dated archive](docs/handoff/deltas-2026-12-29-early.md). Earlier 27 December entries are in [the dated archive](docs/handoff/deltas-2026-12-27.md). Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
 
 ## Updating this document
