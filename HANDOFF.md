@@ -74,7 +74,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · [World Almanac #3737](https://github.com/cybersicilian/exilecraft/issues/3737)** · Map menus support right-click, long-press and Shift+F10. Only browser stars offer Rename Marker and Remove Marker with Undo. Run launcher/delivery/test_map_menu.mjs with Playwright and Chrome. Local Worker tests passed. Publication belongs to the website release.
 
-**2026-12-29 · [Cargo Quotes #3829](https://github.com/cybersicilian/exilecraft/issues/3829)** · [Alt on an item](docs/economy.md#what-the-player-sees) compares bulk prices. A fresh crouch confirms the tray order. The board counts today's settled units. Focused javac, 48 tests and packet round-trip passed. Combined play pending.
+**2026-12-29 · [Known Markets #3826](https://github.com/cybersicilian/exilecraft/issues/3826) and [Cargo Quotes #3829](https://github.com/cybersicilian/exilecraft/issues/3829)** · [Item cards](docs/economy.md#what-the-player-sees) align exact trade terms in a table. Tap Alt for cargo and Shift to page. In Core and Commons, 11 GameTests and 10 client checks passed, including range, stock refresh, freight pricing and board reset. Combined pack checks remain below.
 
 **2026-12-29 · [Crafting Grid Progression](docs/progression/design-calls-big-grids.md#designing-later-assemblies)** · Use earned space through 6×6 for later assemblies. The 110 hand and powered recipe pairs match their specs. All 110 shapes and three bench upgrades passed the offline grid check.
 
@@ -87,8 +87,6 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 **2026-12-29 · [Mechanics Audit #1821](https://github.com/cybersicilian/exilecraft/issues/1821)** · [Review](tools/skills/mechanics_review.tsv) covers 1,617 perks and 356 feats. h-2d6f65 #3461 · 88 further reviews (16 corrections) including spell pages, growth and lobs. 1,070 open. Continue #3461 and #3749 with `python3 tools/skills/check_mechanics.py --open`. Pair Core, Compat and Monster Expansion for #3798. Run hand_work and perk_verbs before acceptance.
 
 **2026-12-29** — [#3825](https://github.com/cybersicilian/exilecraft/issues/3825) adds workshop recipes across 14 families. Mechanical Crafters produce larger batches of bars, ordinary rails, glass panes and carpets. Pure Java tests and offline recipe replay passed. Combined game checks remain with #3798.
-
-**2026-12-29 · [Known Markets #3826](https://github.com/cybersicilian/exilecraft/issues/3826)** · [Item cards](docs/economy.md#what-the-player-sees) compare shop lots in known towns within Trade range. Focused javac and 42 tests passed. Combined play pending.
 
 **2026-12-29 · [Field Guide #3817](https://github.com/cybersicilian/exilecraft/issues/3817)** · [Player site](https://mc.iancaltabiano.com/wiki) and [Starfall Wiki](https://cybersicilian.github.io/exilecraft/field-guide.html) live. 20 sections, 411 walkthroughs. Edit `tools/wiki/field/`. Source `82b6f93f96`. Public search, 52 HTTP checks and 10 browser views passed.
 
@@ -324,9 +322,9 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 - [#3825](https://github.com/cybersicilian/exilecraft/issues/3825) — Check hand and powered counts, modded inputs, Ledger hints and remelting with workshopProfiles. See [Workshop Fabrication](docs/progression/DESIGN-CALLS.md#workshop-fabrication-3825).
 
-- [#3829](https://github.com/cybersicilian/exilecraft/issues/3829) — Run stall_cargo and town_shop_news, then verify Alt prices, confirmation, shelf debits, board volume and dawn reset in the combined client.
+- [#3829](https://github.com/cybersicilian/exilecraft/issues/3829) — In the full pack, compare an actual tray order, change and board volume with the displayed cargo quote after a shipment.
 
-- [#3826](https://github.com/cybersicilian/exilecraft/issues/3826) — Run town_shop_news and town_ledger, then check prices, stock depletion, range, language, Shift paging and timing in play.
+- [#3826](https://github.com/cybersicilian/exilecraft/issues/3826) — In the full pack, compare two characters’ offers against the shop, including language gates and narrow GUI layouts.
 
 - [#3774](https://github.com/cybersicilian/exilecraft/issues/3774) — Check 116 BC27 procedures without direct coverage and repeat the flagged trials in play.
 

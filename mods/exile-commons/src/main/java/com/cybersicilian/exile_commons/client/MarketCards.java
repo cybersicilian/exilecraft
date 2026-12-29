@@ -1,25 +1,18 @@
 package com.cybersicilian.exile_commons.client;
 
 import com.cybersicilian.exile_commons.ExileCommons;
-import com.cybersicilian.exile_commons.economy.Coins;
-import com.cybersicilian.exile_commons.economy.Market.Limit;
 import com.cybersicilian.exile_commons.world.MarketNews;
-import com.cybersicilian.exile_commons.world.MarketNews.Line;
-import com.cybersicilian.exile_commons.world.MarketNews.Venue;
-import java.util.Locale;
-import com.cybersicilian.exile_commons.economy.trade.MarketDepth.Lot;
 import com.cybersicilian.exile_commons.world.MarketNews.Read;
 import com.cybersicilian.exile_commons.world.MarketNews.View;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.food.ExileFood;
+import com.cybersicilian.exile_core.ui.client.IconLine;
 import com.mojang.datafixers.util.Either;
-import net.minecraft.ChatFormatting;
+import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -88,9 +81,8 @@ public final class MarketCards {
             refresh = p.tickCount + 100;
         }
         if (view == null || view.rows().isEmpty()) return;
-        int size = quantity > 0 ? 1 : Math.clamp((mc.getWindow().getGuiScaledHeight() / mc.font.lineHeight
-                - event.getTooltipElements().size() - 5) / 2, 1, 3);
-        // Keep the leading town in view when switching between several towns and a single cargo.
+        int space = mc.getWindow().getGuiScaledHeight() - event.getTooltipElements().size() * (mc.font.lineHeight + 2);
+        int size = quantity > 0 ? 1 : Math.clamp((space - 60) / 24, 1, 3);
         if (size != pageSize) page = page * pageSize / size;
         pageSize = size;
         int pages = Math.ceilDiv(view.rows().size(), size);
@@ -98,54 +90,16 @@ public final class MarketCards {
         if (shift && !down) page++;
         down = shift;
         page %= pages;
-        var header = (quantity == 0 ? tr("news", view.radius()) : tr("cargo", quantity)).withStyle(ChatFormatting.GOLD);
-        if (pages > 1) header.append("  ").append(tr("page", page + 1, pages).withStyle(ChatFormatting.GRAY));
-        event.getTooltipElements().add(Either.left(header));
-        for (int i = page * size; i < Math.min(view.rows().size(), (page + 1) * size); i++) {
-            var row = view.rows().get(i);
-            event.getTooltipElements().add(Either.left(tr("town", row.name(), row.distance()).withStyle(ChatFormatting.WHITE)));
-            if (quantity > 0) {
-                for (Line line : row.cargo()) event.getTooltipElements().add(Either.left(cargo(line)));
-                continue;
-            }
-            MutableComponent line = Component.empty();
-            if (row.book().buy() != null) line.append(side("buy", row.book().buy(), ChatFormatting.AQUA));
-            if (row.book().sell() != null) {
-                if (row.book().buy() != null) line.append("  ");
-                line.append(side("sell", row.book().sell(), ChatFormatting.GREEN));
-            }
-            event.getTooltipElements().add(Either.left(line));
-        }
-        int nextSize = nextSize();
-        event.getTooltipElements().add(Either.left((nextSize == 0 ? tr("back") : tr("more", nextSize)).withStyle(ChatFormatting.GRAY)));
+        var rows = view.rows().subList(page * size, Math.min(view.rows().size(), (page + 1) * size));
+        // A posted offer is executable as written. Keep coins, quantities and navigation out of prose folding
+        // and Precision rounding, regardless of how long a translated label is.
+        var table = new MarketTable(mc.font, rows, view.radius(), quantity, nextSize(), page + 1, pages);
+        event.getTooltipElements().add(Either.right(new IconLine(List.of(table))));
     }
 
     private static int nextSize() {
         if (quantity == 0) return key.count;
         if (quantity < 64) return 64;
         return quantity < MarketNews.MAX_CARGO ? MarketNews.MAX_CARGO : 0;
-    }
-
-    private static MutableComponent cargo(Line line) {
-        var q = line.fill().quote();
-        boolean buying = line.venue() == Venue.SHOP_BUY || line.venue() == Venue.TRAY_BUY;
-        var label = tr(line.venue().name().toLowerCase(Locale.ROOT)).withStyle(buying ? ChatFormatting.AQUA : ChatFormatting.GREEN);
-        if (q.units() > 0) {
-            label.append(" ").append(tr("total", q.units(), Coins.format(q.coins())).withStyle(ChatFormatting.WHITE));
-            if (line.fill().perLot() > 1 && q.limit() != Limit.WHOLE_LOT) label.append(tr("bundle", line.fill().perLot()).withStyle(ChatFormatting.GRAY));
-            else if (q.first() != q.last()) label.append(tr("range", Coins.format(q.first()), Coins.format(q.last())).withStyle(ChatFormatting.GRAY));
-        }
-        if (q.limit() != Limit.FILLED) label.append(tr("limit." + q.limit().name().toLowerCase(Locale.ROOT),
-                line.fill().perLot()).withStyle(ChatFormatting.YELLOW));
-        return label;
-    }
-
-    private static MutableComponent side(String key, Lot lot, ChatFormatting color) {
-        return tr(key, lot.units(), Coins.format(lot.price())).withStyle(color).append(" ")
-                .append(tr(lot.lots() == 1 ? "lot" : "lots", lot.lots()).withStyle(ChatFormatting.GRAY));
-    }
-
-    private static MutableComponent tr(String key, Object... args) {
-        return Component.translatable("exile_commons.market." + key, args);
     }
 }

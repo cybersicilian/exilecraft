@@ -203,9 +203,10 @@ stores, and a rich trade's folk drink better than a poor one's.
 **Known Markets**
 
 Hover over an item to see what you can buy and sell in nearby towns, nearest first.
-Each price covers the number of items beside **Buy** or **Sell**. The lot count tells you how many
-times you can make that trade at the quoted price. For example, **Buy 4 for 12 garnets · 3 lots**
-means up to 12 items for 36 garnets. Press Shift for the next page of towns.
+Read each row from your side of the trade. **Qty** is the number of items in one lot.
+**Price** is the cost or payment for that whole lot. **Lots** tells you how many times
+you can trade at that price. For example, a Buy row with 4 items, 12 garnets and 3 lots
+offers up to 12 items for 36 garnets. Press Shift for the next page of towns.
 
 Trade reaches 512 blocks at level 1, 1,280 at 50 and 2,048 at 99, measured across the ground in
 your dimension. Visiting a town, discovering its village, hearing a matching rumour, reading a
@@ -222,9 +223,10 @@ and a bargain struck at the counter can change what you actually trade.
 **Cargo Quotes**
 
 Tap Alt over an item to price the stack under your pointer. Tap again for 64, then 256, then
-the usual lots. The card skips duplicate sizes. Shift moves to the next town. Each line is
-a separate way to trade the cargo. Read the quantity and total together. A price arrow
-shows the first and last unit prices. A short fill names the limit.
+the usual lots. The card skips duplicate sizes. Shift moves to the next town. Each row is
+a separate way to trade. **Qty** shows how many items you can trade for the **Total**.
+**Rate** shows the price for one item or bundle. An arrow connects the first and last
+unit prices. **Limit** explains why a trade would stop short.
 
 - **Shop** shows the offer that fills the most whole items in one visit, with the better total
   breaking a tie. Buys use your current purse. Bring enough room to carry the purchase.

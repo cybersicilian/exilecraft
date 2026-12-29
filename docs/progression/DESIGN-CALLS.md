@@ -61,6 +61,11 @@ Use cannot accept it. The pile limits the order and the shelves are debited exac
 the shop. Market Board volume counts settled units through these venues and Export Posts.
 A passing shipment moves today's price without claiming a customer visited.
 
+Keep the quote together in one measured table. Prose folding could hide one side of the trade
+and Precision could turn 64 items into 60ish. Quantities, prices, lots and page numbers are
+exact. Mark estimated distance and food values with ≈ once per reading. Keep zero nutrients
+in the expanded food details so the default card gives the market room.
+
 ## Known Markets (#3826)
 
 Trade already grows through buying, selling and haggling. Use its trained level for the reach of

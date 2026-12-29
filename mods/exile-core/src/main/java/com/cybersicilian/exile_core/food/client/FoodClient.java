@@ -21,6 +21,9 @@ import com.cybersicilian.exile_core.hud.client.HudPlate;
 import com.cybersicilian.exile_core.hud.client.InnerEar;
 import com.cybersicilian.exile_core.skills.Senses;
 import com.cybersicilian.exile_core.ui.client.IconLine;
+import com.cybersicilian.exile.rules.Food;
+import com.cybersicilian.exile.rules.sense.Figures;
+import com.cybersicilian.exile_core.ui.client.dusk.Dusk;
 import java.util.List;
 import java.util.Locale;
 import net.minecraft.ChatFormatting;
@@ -50,6 +53,7 @@ public final class FoodClient {
         HudPlate.vital(CALORIES, HudPlate.ORDER_CALORIES, FoodClient::calories);
         NeoForge.EVENT_BUS.addListener(ItemTooltipEvent.class, FoodClient::onTooltip);
         NeoForge.EVENT_BUS.addListener(RenderTooltipEvent.GatherComponents.class, FoodClient::freshnessMeter);
+        NeoForge.EVENT_BUS.addListener(RenderTooltipEvent.GatherComponents.class, FoodClient::serving);
         KeepsTooltip.init();   // where food in an open container keeps (#2923)
         TaintClient.init(modBus);   // the tell on food carrying mercury or arsenic (#981)
         modBus.addListener(FoodClient::drinkFluids);
@@ -98,13 +102,8 @@ public final class FoodClient {
         if (mc.level != null) {
             var food = FoodStacks.food(item);
             if (food != null) {
-                String key = com.cybersicilian.exile_core.food.EatingPerks.isLeftover(item)
-                        ? "exile_core.food.half_calories" : "exile_core.food.serving_calories";
-                String share = ReserveView.percent((double) food.calories() / PlayerData.CFG.maxCalories());
-                event.getToolTip().add(Component.translatable(key, food.calories(), share).withStyle(ChatFormatting.GOLD));
-                var n = food.nutrients();
-                event.getToolTip().add(Component.translatable("exile_core.food.base_nutrients",
-                        points(n.carbs()), points(n.protein()), points(n.fat()), points(n.vitamins())).withStyle(ChatFormatting.GRAY));
+                event.getToolTip().add(caloriesLine(item, food));
+                event.getToolTip().add(nutrientLine(food));
                 if (IconLine.words()) {
                     event.getToolTip().add(Component.translatable("exile_core.food.tier",
                             Component.translatable("exile_core.ledger.tier." + food.tier().id()), food.tier().density())
@@ -141,6 +140,56 @@ public final class FoodClient {
         if (stamp.grade() > 0) {
             event.getToolTip().add(Component.translatable("exile_core.food.grade", stamp.grade()).withStyle(ChatFormatting.AQUA));
         }
+    }
+
+    private static String servingKey(ItemStack stack) {
+        return com.cybersicilian.exile_core.food.EatingPerks.isLeftover(stack)
+                ? "exile_core.food.half_calories" : "exile_core.food.serving_calories";
+    }
+
+    private static String share(Food food) {
+        return ReserveView.percent((double) food.calories() / PlayerData.CFG.maxCalories());
+    }
+
+    private static Component caloriesLine(ItemStack stack, Food food) {
+        return Component.translatable(servingKey(stack), food.calories(), share(food)).withStyle(ChatFormatting.GOLD);
+    }
+
+    private static Component nutrientLine(Food food) {
+        var n = food.nutrients();
+        return Component.translatable("exile_core.food.base_nutrients",
+                points(n.carbs()), points(n.protein()), points(n.fat()), points(n.vitamins())).withStyle(ChatFormatting.GRAY);
+    }
+
+    /** One approximation sign per line. Alt and searches still see the complete nutrient list. */
+    private static void serving(RenderTooltipEvent.GatherComponents e) {
+        if (IconLine.words() || Minecraft.getInstance().level == null) return;
+        var stack = e.getItemStack();
+        Food food = FoodStacks.food(stack);
+        if (food == null) return;
+        var lines = e.getTooltipElements();
+        int precision = Senses.precision();
+        String prefix = Figures.exact(precision) ? "" : "≈ ";
+        String energy = Component.translatable(servingKey(stack), rounded(String.valueOf(food.calories()), precision),
+                rounded(share(food), precision)).getString();
+        IconLine.swap(lines, caloriesLine(stack, food), List.of(IconLine.Piece.text(prefix + energy, Dusk.CALORIES)));
+        var n = food.nutrients();
+        var nutrients = new java.util.StringJoiner("   ");
+        nutrient(nutrients, "carbs", n.carbs(), precision);
+        nutrient(nutrients, "protein", n.protein(), precision);
+        nutrient(nutrients, "fat", n.fat(), precision);
+        nutrient(nutrients, "vitamins", n.vitamins(), precision);
+        if (nutrients.length() > 0) IconLine.swap(lines, nutrientLine(food),
+                List.of(IconLine.Piece.text(prefix + nutrients, Dusk.TEXT)));
+    }
+
+    private static void nutrient(java.util.StringJoiner row, String key, double value, int precision) {
+        if (value > 0) row.add(Component.translatable("exile_core.ledger.nutrient." + key).getString()
+                + " " + rounded(points(value), precision));
+    }
+
+    private static String rounded(String value, int precision) {
+        return Figures.line(value, precision).replace(Figures.ISH, "");
     }
 
     private static String points(double value) {
