@@ -1406,6 +1406,53 @@ Sift Euler rotations, custom resource packs, first draws, shader changes,
 reload, reconnect, GC, physical memory and frame times. Compare stock, each
 flag alone and both together. Reject any visual or frame pacing regression.
 
+### Temporary storage during face baking
+
+A private candidate for #3709 extends the existing faceOrder experiment.
+It is outside the .9 source snapshot `79f66405c3`. Both controls and the
+candidate used a Java 21 offline replay with NeoForge 21.1.267 and JOML
+1.10.5. Handcrafted, Sodium, More Culling, FerriteCore and The Sift matched
+the published .8 client and the .9 source pins.
+
+The first change computes the face direction with scalar math. It keeps
+JOML's multiply-add order, normalization, finite check, default direction
+and tie order. This alone saved 120.15 MiB in the first-tier replay and
+zero under warmed tiered compilation. The second change backs up four
+texture coordinates in method locals during the original bake. Other
+array lengths still use the original copy. Neither change holds model
+data after baking or adds a render hook.
+
+The candidate's `check-quad-pool.sh "$GAME" --normals` mode compares
+against the earlier faceOrder mixin and plugin from the .9 snapshot.
+Both paths use the same pre-parsed 11,903 models, synthetic atlas tiles,
+471,450 faces and unculled insertion. Two warmups precede eight alternating
+pairs. Each repeat keeps its first set live. These are median thread CPU
+times and **cumulative thread allocations per pass** for the final patch.
+
+| Compiler and pass | Prior MiB | Candidate MiB | Prior ms | Candidate ms | Faster pairs |
+|---|---:|---:|---:|---:|---:|
+| C1 fresh | 1,044.020 | 909.480 | 437.730 | 377.106 | 6/8 |
+| C1 repeat | 1,043.520 | 908.979 | 394.022 | 367.748 | 7/8 |
+| Tiered fresh | 198.234 | 183.846 | 96.593 | 95.112 | 5/8 |
+| Tiered repeat | 197.734 | 183.346 | 87.733 | 85.454 | 4/8 |
+
+The warmed saving of **14.39 MiB** equals 32 bytes per face. The C1
+saving of **134.54 MiB** includes those same bytes. All faces remain
+available. Neither result reduces the estimated gap to six billion
+physical bytes without new measurements. The warmed timing result was
+mixed, especially for repeat bakes.
+
+Both multiply-add settings matched the original direction on 262,144
+inputs each. The tests cover 4,998 full bake pairs, 98,304 corner cases,
+96 UV restoration cases with four array lengths and seven altered layouts
+that bypass the backup change. The .7 control replay also retained the
+vertex checksum `6d60c50b8cd8ca70` with and without face sharing.
+
+Before integration, recheck transforms on the new pins, especially other
+modifications of calculateFacing or bakeQuad. After #3750 compare visual
+output, first-draw latency, reload, GC, physical footprint, FPS and slow
+frames on the same route in each profile. Keep the trial off by default.
+
 ## Matched face bakes
 
 Run `~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-quad-pool.sh "$GAME" --paired`

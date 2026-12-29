@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 06:51 MST, by codex-mcp-client: #3810 Herbalism across 35 plants. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 07:09 MST, by codex-mcp-client: #3709 Private post-cut faceOrder patch, 32 B less allocation per face after warmup. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,9 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**2026-12-29 · #3709** · [Bake memory](docs/state-memory.md#temporary-storage-during-face-baking) · Private follow-up h-56b860 in `~/Documents/Codex/2026-12-28/goal-in-exilecraft-go-through-every/work/normals/bake-scratch.patch`. Outside .9. Offline allocation fell 32 B per face after warmup. Check live frames and memory after #3750.
+
 [Herbalism](docs/systems/body.md#herbalism) · 35 plants. Pair Core for #3810.
 
 **2026-12-29 · [Nightly .9 source cut](https://github.com/cybersicilian/exilecraft/issues/3798)** · 34 contributions. Recheck night9/check.py, check_reviews.py and stitch.py HEAD at cut. Use combined-3798.json overlay order, rebuild both sides with the server fixes, verify gameplay. Ledger regenerated against 470 indexed inputs.
@@ -468,6 +471,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md) · [17:06–18:01 MST](docs/handoff/deltas-2026-12-28-evening.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-29 07:09 MST** · codex-mcp-client · `main` `2beb352`→`96e0474` (4 commits) · `h-56b860` — #3709 Private post-cut faceOrder patch, 32 B less allocation per face after warmup. Matched pinned Java 21 checks and original geometry. **Next:** Review for next source window after #3798. Check sprite seams, rendering, physical footprint, GC and frame times after #3750. Windows unverified. **Decided:** Keep .9 source and flags untouched. Preserve the patch with its replay controls and checksums in work/normals.
 - **2026-12-29 06:51 MST** · codex-mcp-client · `h-0d1032` — #3810 Herbalism across 35 plants. **Next:** Paired .9 herbal_medicine and rejoin. **Issues:** opened #3810.
 - **2026-12-29 06:50 MST** · codex-mcp-client · `h-284476` — #3709 Private JFR counts deferred maps and accounts for JVM headers. **Next:** After #3750 verify RAM, FPS and reloads in both profiles.
 - **2026-12-29 06:50 MST** · codex-mcp-client · `h-babb74` — #3798 15e102e01a pipelines nearby reads, coalesces search and defers Make Now. **Next:** Check both inventories, search close and cold Ledger in paired .9.
