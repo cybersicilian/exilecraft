@@ -194,39 +194,74 @@ public final class CheckPlayback {
         System.out.printf("PASS %d boundary comparisons and mutable fallback%n", checks);
     }
 
-    private static long replay(List<Axis> axes) throws Throwable {
+    private static long replay(List<Axis> axes, int batch) throws Throwable {
         long sum = 0;
-        for (int i = 0; i < 12; i++) for (var a : axes) {
-            var p = Sampler.point(a.list, a.length * (i / 11d));
-            sum = 31 * sum + Double.doubleToRawLongBits(p.currentTick());
-            sum = 31 * sum + Double.doubleToRawLongBits(p.animationStartValue());
-            sum = 31 * sum + Double.doubleToRawLongBits(p.animationEndValue());
+        for (int start = 0; start < axes.size(); start += batch) {
+            int stop = Math.min(axes.size(), start + batch);
+            for (int i = 0; i < 12; i++) for (int j = start; j < stop; j++) {
+                var a = axes.get(j);
+                var p = Sampler.point(a.list, a.length * (i / 11d));
+                sum = 31 * sum + Double.doubleToRawLongBits(p.currentTick());
+                sum = 31 * sum + Double.doubleToRawLongBits(p.animationStartValue());
+                sum = 31 * sum + Double.doubleToRawLongBits(p.animationEndValue());
+            }
         }
         return sum;
+    }
+
+    // Include first use separately. Walking the lists for the checksum warms every axis.
+    private static void touch(int phase) {
+        long at = stats.getCurrentThreadAllocatedBytes(), ct = stats.getCurrentThreadCpuTime();
+        int touched = 0, ordinal = 0;
+        for (var file : files) for (var clip : file.animations().values()) for (var b : clip.boneAnimations())
+            for (var s : List.of(b.rotationKeyFrames(), b.positionKeyFrames(), b.scaleKeyFrames()))
+                for (var list : List.of(s.xKeyframes(), s.yKeyframes(), s.zKeyframes()))
+                    if (list instanceof PackedKeyframes axis && (ordinal++ % 4 == 0) == (phase == 1)
+                            && axis.locate(0) != null) touched++;
+        System.out.printf("phase=%d axes=%d cpu=%.2f ms allocated=%.2f MiB%n", phase, touched,
+                (stats.getCurrentThreadCpuTime() - ct) / 1e6, (stats.getCurrentThreadAllocatedBytes() - at) / 1048576.);
     }
 
     public static void main(String[] args) throws Throwable {
         if (args[0].equals("weave")) { weave(); return; }
         if (!CheckPlayback.class.desiredAssertionStatus()) throw new IllegalStateException("Use -ea");
-        boolean indexed = args[0].equals("index") || args[0].equals("verify");
+        boolean indexed = args[0].equals("warm") || args[0].equals("index") || args[0].equals("verify");
         long start = used();
         var path = Path.of(args[1]);
         boolean frontier = !Files.isDirectory(path);
         boolean previous = args[0].equals("previous");
+        long bytes = stats.getCurrentThreadAllocatedBytes(), cpu = stats.getCurrentThreadCpuTime();
         load(path, indexed || previous);
+        long allocated = stats.getCurrentThreadAllocatedBytes() - bytes, elapsed = stats.getCurrentThreadCpuTime() - cpu;
         long loaded = used();
         System.out.printf("%s retained=%.3f MiB%n",args[0],(loaded-start)/1048576.);
         if (args[0].equals("verify")) { verify(axes(true, frontier)); return; }
-        time(axes(indexed || previous && frontier, frontier), frontier);
+        System.out.printf("load cpu=%.2f ms allocated=%.2f MiB%n", elapsed / 1e6, allocated / 1048576.);
+        boolean measureUse = args.length > 2 && args[2].equals("--linear");
+        if (measureUse) {
+            touch(1);
+            System.out.printf("quarter=%.3f MiB%n", (used() - start) / 1048576.);
+            touch(2);
+        }
+        benchmark(axes(indexed || previous && frontier, frontier), frontier, measureUse);
         System.out.printf("post-playback=%.3f MiB%n", (used() - start) / 1048576.);
     }
 
-    private static void time(List<Axis> axes, boolean frontier) throws Throwable {
+    private static void benchmark(List<Axis> axes, boolean frontier, boolean measureUse) throws Throwable {
+        time(axes, frontier, axes.size());
+        // Compare all axes with smaller working sets over the same twelve ticks.
+        if (measureUse) time(axes, frontier, 128);
+    }
+
+    private static void time(List<Axis> axes, boolean frontier, int batch) throws Throwable {
+        long expected = batch == 128 ? (frontier ? 0x9d3f77e91ad9cf56L : 0x2307ae05cc0e2208L)
+                : (frontier ? 0x0440d0c8d178f60eL : 0xaf921a0bf5d89b40L);
+        String format = (batch == 128 ? "batch " : "") + "sum=%016x cpu=%.2f ms allocated=%.2f MiB%n";
         for (int i = 0; i < 7; i++) {
             long at = stats.getCurrentThreadAllocatedBytes(), ct = stats.getCurrentThreadCpuTime();
-            long sum = replay(axes);
-            assert sum == (frontier ? 0x0440d0c8d178f60eL : 0xaf921a0bf5d89b40L) : Long.toHexString(sum);
-            System.out.printf("sum=%016x cpu=%.2f ms allocated=%.2f MiB%n", sum, (stats.getCurrentThreadCpuTime()-ct)/1e6,
+            long sum = replay(axes, batch);
+            assert sum == expected : Long.toHexString(sum);
+            System.out.printf(format, sum, (stats.getCurrentThreadCpuTime()-ct)/1e6,
                     (stats.getCurrentThreadAllocatedBytes()-at)/1048576.);
         }
     }

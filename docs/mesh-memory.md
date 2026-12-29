@@ -83,6 +83,58 @@ duration bits. Scripted values, custom curves, step keys and pack overrides stay
 The test samples the real interpolator at a quarter and three quarters of each replaced
 key. The dictionary lives only during a file bake.
 
+## Single-use animation keys
+
+The shared **Animation keys** setting in Normal and Compact now keeps qualifying
+GeckoLib 4.9.5 axes compact until the first read or edit. For a linear key that
+occurs once in its file and starts at the preceding endpoint, keep the endpoint
+and exact duration. Keep the initial start separately. Share identical duration
+arrays inside one file. Repeated keys, discontinuities and curves keep their
+objects, even on mixed tracks. The first reader expands the private array in
+place under a lock and publishes it once. Later reads use the existing sparse
+time index. Edits still detach the axis. Only axes of 5–512 keys with at least
+five eligible keys and a strict majority eligible use this representation.
+
+The launcher switch `animationKeys` controls sharing, indexing and this storage
+together. Custom packs bypass the hook. Enabling the separate experimental
+`coldClips` option selects its own path for Frontier instead.
+
+Run `~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-geometry.sh "$GAME" --linear`
+with Java 21 and the managed .7 inputs. The control at `f2d2abd37` already has
+the sharing and playback changes below. Each pair uses fresh 224 MiB Serial GC
+processes and a transformed controller. Order reverses for Compact. Heap deltas
+are measured after collection, first after loading, then after looking up tick zero
+on every fourth packed axis, then after sampling all deterministic tracks.
+Quarter use is a sensitivity check. Actual play can select different tracks.
+
+| Input | Profile | Before playback MiB | Quarter use MiB | After playback MiB | CPU ms per full pass | CPU ms in batches of 128 axes |
+|---|---|---:|---:|---:|---:|---:|
+| Frontier | Normal | 33.590 → 25.158 | 33.591 → 27.420 | 33.629 → 33.633 | 16.24 → 12.23 | 11.46 → 8.89 |
+| Frontier | Compact | 33.592 → 25.159 | 33.593 → 27.420 | 33.631 → 33.633 | 16.12 → 24.98 | 12.37 → 16.58 |
+| Ten sources | Normal | 19.394 → 18.520 | 19.435 → 18.790 | 19.462 → 19.465 | 20.15 → 13.89 | 12.00 → 10.53 |
+| Ten sources | Compact | 19.392 → 18.523 | 19.433 → 18.792 | 19.460 → 19.466 | 15.26 → 13.77 | 11.06 → 10.99 |
+
+The two sweeps each sampled twelve ticks per axis. The table shows median
+thread CPU over the last five of seven passes. Times varied substantially.
+Compact Frontier took 8.86 ms more per **696,204** lookups in the full sweep.
+In the earlier Frontier-only run the increase was 1.55 ms. Keep first-use
+latency and steady frame times open for both clients. A single result
+construction in the indexed lookup lets HotSpot eliminate temporary objects
+in this replay. Median allocation per Frontier pass fell from 15.93 to 0.00 MiB
+at the reported precision. The ten-source sweep stayed at 18.22 MiB.
+
+Loading allocated an extra 2.88–2.89 MiB in Frontier and 0.07 MiB elsewhere.
+Touching all packed axes once across the two phases allocated an extra 9.88 MiB
+and 1.04 MiB respectively. These are temporary allocation comparisons.
+Retained savings diminish with use and disappear after full playback.
+
+Both profiles matched both checksums per input. The controller passed 4,277,700
+boundary comparisons, including raw tick bits. Separate fixtures cover signed
+zero, discontinuities, shared keys, concurrent first reads, editing a cold track,
+pack overrides and the size limits. The same four parser skips listed below
+remain. Verify boss transitions, equipment swaps, reloads and process RAM on
+8 GB Windows after #3750 clearance. No combined-client measurement yet.
+
 ## Bundled animation tracks
 
 **Animation keys** now applies Frontier's per-file storage and playback index

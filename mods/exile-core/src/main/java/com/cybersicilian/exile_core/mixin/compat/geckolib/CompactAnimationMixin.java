@@ -29,9 +29,10 @@ abstract class CompactAnimationMixin {
     private static BakedAnimations exile$shareAnimationKeys(BakedAnimations file, ResourceManager manager, ResourceLocation id) {
         if (Boolean.parseBoolean(System.getProperty("exilecraft.optimize.animationKeys", "true"))
                 && CompactAnimationKeys.bundled(manager, id) != null) {
-            CompactAnimationKeys.compact(file);
-            if (id.getNamespace().equals("exile_frontier") && Boolean.getBoolean("exilecraft.optimize.coldClips"))
+            if (id.getNamespace().equals("exile_frontier") && Boolean.getBoolean("exilecraft.optimize.coldClips")) {
+                CompactAnimationKeys.compact(file);
                 return ColdClips.pack(file);
+            }
             PackedKeyframes.compact(file);
         }
         return file;

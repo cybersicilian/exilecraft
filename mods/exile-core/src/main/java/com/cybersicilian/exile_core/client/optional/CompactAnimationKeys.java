@@ -7,6 +7,7 @@ import it.unimi.dsi.fastutil.Hash;
 import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import it.unimi.dsi.fastutil.objects.ObjectOpenCustomHashSet;
+import it.unimi.dsi.fastutil.objects.ReferenceOpenHashSet;
 import java.lang.ref.WeakReference;
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
@@ -92,24 +93,30 @@ public final class CompactAnimationKeys {
     }
 
     public static void compact(BakedAnimations file) {
+        compact(file, null);
+    }
+
+    static void compact(BakedAnimations file, @Nullable ReferenceOpenHashSet<Keyframe<MathValue>> repeated) {
         // One local table per resource. Reloads and concurrent file loads cannot hold on to each other.
         var keys = new ObjectOpenCustomHashSet<>(EXACT);
         for (var animation : file.animations().values()) {
             for (var bone : animation.boneAnimations()) {
-                share(bone.rotationKeyFrames(), keys);
-                share(bone.positionKeyFrames(), keys);
-                share(bone.scaleKeyFrames(), keys);
+                share(bone.rotationKeyFrames(), keys, repeated);
+                share(bone.positionKeyFrames(), keys, repeated);
+                share(bone.scaleKeyFrames(), keys, repeated);
             }
         }
     }
 
-    private static void share(KeyframeStack<Keyframe<MathValue>> stack, ObjectOpenCustomHashSet<Keyframe<MathValue>> keys) {
-        share(stack.xKeyframes(), keys);
-        share(stack.yKeyframes(), keys);
-        share(stack.zKeyframes(), keys);
+    private static void share(KeyframeStack<Keyframe<MathValue>> stack, ObjectOpenCustomHashSet<Keyframe<MathValue>> keys,
+                              @Nullable ReferenceOpenHashSet<Keyframe<MathValue>> repeated) {
+        share(stack.xKeyframes(), keys, repeated);
+        share(stack.yKeyframes(), keys, repeated);
+        share(stack.zKeyframes(), keys, repeated);
     }
 
-    private static void share(List<Keyframe<MathValue>> axis, ObjectOpenCustomHashSet<Keyframe<MathValue>> keys) {
+    private static void share(List<Keyframe<MathValue>> axis, ObjectOpenCustomHashSet<Keyframe<MathValue>> keys,
+                              @Nullable ReferenceOpenHashSet<Keyframe<MathValue>> repeated) {
         if (!(axis instanceof ObjectArrayList<?> frames) || frames.isEmpty()) return;
         for (int i = 0; i < axis.size(); i++) {
             var frame = axis.get(i);
@@ -121,6 +128,8 @@ public final class CompactAnimationKeys {
                 shared = new Keyframe<>(frame.length(), frame.startValue(), frame.endValue(),
                         frame.easingType(), frame.easingArgs().isEmpty() ? List.of() : List.copyOf(frame.easingArgs()));
                 keys.add(shared);
+            } else if (repeated != null) {
+                repeated.add(shared);
             }
             axis.set(i, shared);
         }
