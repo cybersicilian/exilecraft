@@ -1,4 +1,4 @@
-# Effect buffers and Lodestone scene depth
+# Effect buffers and screen previews
 
 ## Color-only intermediate targets
 
@@ -61,6 +61,82 @@ The GL check draws the installed Lodestone fragment shader with deterministic
 vertex inputs. It verifies color and alpha at three depths, including a
 resize, with stencil off, enabled at startup and enabled later. The Mac
 check measures separate processes without the extra shader draw.
+
+## WATUT screen previews
+
+**Effect buffer memory** also covers What Are They Up To 1.21.0-1.2.7
+on NeoForge 21.1.267. Its resize callback runs at the end of each
+Minecraft post-chain resize. WATUT prepares two targets, a full-window
+input and a separate scaled output. Only the first changes. The configured
+preview size, cropping, blur, privacy choices and network path stay with
+WATUT. The installed default output is 256 × 256. A server using full
+previews can still request full resolution for the second target.
+
+Before capture, the input uses 1 × 1 storage and remembers the latest
+requested dimensions. On the first capture it grows before WATUT clears
+and draws the screen. An active input can reuse both textures at the same
+size when a full clear is possible. Scissor or write masks force the
+regular resize so a partial clear cannot leave old preview pixels. A
+replacement target supplied by another mod keeps its original behavior.
+
+The first frame after ten seconds without capture can shrink the unbound
+input once the screen is closed. If the render thread spent at least
+4 ms growing the target, it stays allocated for that world visit.
+It can shrink when the world closes. The guard uses elapsed time
+inside the allocation call. GPU work can complete later. The first draw
+and the first draw after release can still hitch.
+
+At 1920 × 1080, the full RGBA8 and 32-bit depth pair holds 16.59 MB
+of image data. At 3456 × 2168 the pair holds 59.94 MB. An active capture
+uses both original full-size attachments. These are storage calculations.
+Driver overhead, memory retained after release and dedicated VRAM can
+all change the impact on system RAM.
+
+In the revised hidden Mac test, each profile and size used a separate
+Off and Auto process. The numbers compare each process with its own
+reading after both targets were destroyed. The post-release difference
+relative to startup reached 3.9 MB. Each sample uses the median of the last
+five readings over two seconds. The release test simulated leaving the
+world. The in-world cutoff was tightened from 16.67 to 4 ms after
+these runs. The forced world-exit path is independent of that cutoff.
+Differences during active capture ranged from 0.03 to 8.39 MB.
+Treat that variation as noise, with no expected active saving.
+
+| Profile | Window | Before use | After idle release | First bind CPU | First bind with GPU wait | Reopen with GPU wait |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Normal | 1920 × 1080 | 19.8 MB | 8.4 MB | 1.19 ms | 18.51 ms | 10.14 ms |
+| Compact | 1920 × 1080 | 16.7 MB | 11.5 MB | 2.05 ms | 11.58 ms | 8.76 ms |
+| Normal | 3456 × 2168 | 66.4 MB | 38.9 MB | 2.13 ms | 17.31 ms | 12.05 ms |
+| Compact | 3456 × 2168 | 65.9 MB | 38.9 MB | 1.34 ms | 73.54 ms | 27.34 ms |
+
+The batch of five resize callbacks included setup and varied from
+21.9 to 472.5 ms with Off and 27.2 to 217.4 ms with Auto. Reducing allocations
+did not yield a consistent speedup. These are isolated samples on a busy
+machine. An early trial under load took 1.04 seconds to reopen once.
+The current version
+prepares its resize callbacks at setup and guards against slow repeat
+allocations. Scheduling and driver costs still vary. The guard measures
+the render-thread call without a forced GPU wait. Measure full frame times
+before inferring a gameplay improvement.
+
+Run with Java 21, cached NeoForge dependencies and the pinned client
+directory. The hidden graphics check invokes the actual WATUT resize
+callback and draws a synthetic screen through the installed horizontal
+blur shader. It compares every output pixel across Off and Auto, including
+reopening, masks and both preview sizes. A separate check verifies that
+a replacement target binds normally. The test does not capture the
+desktop or send data. Use `--mac` to add physical
+footprint sampling in eight separate JVMs.
+
+```sh
+bash tools/perf/check-watut-target.sh "$GAME" --gl
+bash tools/perf/check-watut-target.sh "$GAME" --mac
+```
+
+Verify the first preview, repeated inventory use, resize, screen close,
+shader packs and rejoin with two clients. Check the receiving player's
+image and frame times on both profiles. To restore the original behavior,
+disable **Effect buffer memory** and restart.
 
 ## Shared color storage
 

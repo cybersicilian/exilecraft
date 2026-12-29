@@ -34,7 +34,7 @@ names=["compat.sodium.UploadPacingMixin","perf.CompactFrameLimitMixin","perf.Pre
 Path(sys.argv[1],"pacing.json").write_text(json.dumps(dict(subset,package=root["package"],mixins=names)))
 PY
 javac -J-Xmx384m -J-XX:ActiveProcessorCount=2 --release 21 -proc:none -sourcepath '' -cp "$cp" -d "$out" libs/exile-rules/src/main/java/com/cybersicilian/exile/rules/perf/FpsWatch.java \
-    "$core"/client/perf/CompactPacing.java "$core"/client/perf/{HighSeasDefaults,MenuMemory,MenuHeap,SpareBuffers,PerfClient,CavePostChain,TargetBindings}.java \
+    "$core"/client/perf/CompactPacing.java "$core"/client/perf/{HighSeasDefaults,MenuMemory,MenuHeap,SpareBuffers,PerfClient,CavePostChain,TargetBindings,CaptureTarget}.java \
     "$core"/compat/{DeferredScreens,RegistrySuppliers,StateTraitLayout,StateViews}.java \
     "$core"/mixin/compat/{CompatMixinPlugin,sodium/SpareArenaAccess,sodium/SpareArenaMixin,sodium/UploadPacingMixin}.java "$core"/mixin/perf/{CompactFrameLimitMixin,CompactDistanceMixin,PressureParticlesMixin}.java \
     "$core"/client/perf/{LayerCache,PerfProfiles,PerfSettings,PackedMeshes,MachineMeshTicks}.java "$core"/look/client/LookBaker.java \

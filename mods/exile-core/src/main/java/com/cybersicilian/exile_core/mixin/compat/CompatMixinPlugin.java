@@ -170,6 +170,8 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.alexscaves.CavePostChainMixin"))
             return loaded("alexscaves", "1.1.3") && (optimize("caveEffects", false)
                     || optimize("caveSwap", true) && loaded("neoforge", "21.1.267"));
+        if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.watut.CaptureTargetMixin"))
+            return optimize("caveSwap", true) && loaded("watut", "1.21.0-1.2.7") && loaded("neoforge", "21.1.267");
         if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.lodestone.SceneDepthMixin"))
             return optimize("caveSwap", true) && loaded("lodestone", "1.8.2") && loaded("neoforge", "21.1.267");
         if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.alexscaves.CaveSwapMixin")

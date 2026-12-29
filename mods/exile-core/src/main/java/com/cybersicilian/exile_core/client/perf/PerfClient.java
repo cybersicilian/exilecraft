@@ -268,11 +268,12 @@ public final class PerfClient {
 
     private static void onFrame() {
         long now = System.nanoTime();
+        Minecraft mc = Minecraft.getInstance();
+        CaptureTarget.releaseIdle(now, mc.level != null, mc.screen != null);
         long frame = lastFrame == 0 ? 0 : now - lastFrame;
         lastFrame = now;
         boolean auto = state != null && state.auto() && state.tier() != PerfTier.LOW;
         if (!auto && !CompactPacing.ENABLED) return;
-        Minecraft mc = Minecraft.getInstance();
         if (CompactPacing.ENABLED) updatePressure(mc, now);
         boolean eligible = mc.level != null && mc.player != null && mc.screen == null && !mc.isPaused()
                 && mc.isWindowActive() && mc.getOverlay() == null && mc.player.isAlive();
