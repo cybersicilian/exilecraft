@@ -282,7 +282,7 @@ public final class RegistrySuppliers {
 
     public static final class BlockEntities {
         private BlockEntities() {}
-        private static final PairFactories PLAN = new PairFactories("exile$blockFactory$",
+        private static final PairFactories PLAN = new PairFactories("exile$blockFactory$", "create",
                 "net/minecraft/world/level/block/entity/BlockEntity",
                 "Lnet/minecraft/world/level/block/entity/BlockEntityType$BlockEntitySupplier;",
                 "net/minecraft/core/BlockPos", "net/minecraft/world/level/block/state/BlockState");
@@ -327,7 +327,7 @@ public final class RegistrySuppliers {
      * expensive first links eager. See tools/perf/check-block-suppliers.sh GAME --entities. */
     public static final class Entities {
         private Entities() {}
-        private static final PairFactories PLAN = new PairFactories("exile$entityFactory$",
+        private static final PairFactories PLAN = new PairFactories("exile$entityFactory$", "create",
                 "net/minecraft/world/entity/Entity",
                 "Lnet/minecraft/world/entity/EntityType$EntityFactory;",
                 "net/minecraft/world/entity/EntityType", "net/minecraft/world/level/Level");
@@ -368,8 +368,40 @@ public final class RegistrySuppliers {
         }
     }
 
+    /** Deserializers for stored structure starts. Leave non-constructor loaders unchanged. */
+    public static final class Pieces {
+        private Pieces() {}
+        private static final PairFactories PLAN = new PairFactories("exile$pieceFactory$", "load",
+                "net/minecraft/world/level/levelgen/structure/StructurePiece",
+                "Lnet/minecraft/world/level/levelgen/structure/pieces/StructurePieceType;",
+                "net/minecraft/world/level/levelgen/structure/pieces/StructurePieceSerializationContext",
+                "net/minecraft/nbt/CompoundTag");
+        private static final Map<String, Pin> PINS = Map.ofEntries(
+                Map.entry("com/aetherteam/aether/world/structurepiece/AetherStructurePieceTypes",
+                        new Pin("aether", "1.5.10", 15,
+                                "f5d44b8d9983ad000af97856630326a5a318a3796f16e3c954eb0a9e2d22d548",
+                                0, 1, 2, 15)),
+                Map.entry("com/ninni/spawn/registry/SpawnStructurePieceTypes",
+                        new Pin("spawn", "4.0.8-1.21.1", 6,
+                                "eab9b3d8dc4a60589a12dfe9f950dec199e2a940fa3aab655a39e08fc05ad6fd", 0, 6)),
+                Map.entry("twilightforest/init/TFStructurePieceTypes",
+                        new Pin("twilightforest", "4.8.3345", 174,
+                                "76fff86c7d6d36eb93be7f4d0e211ed19d31dae8656136acb982340a062bcb3a",
+                                1, 13, 14, 18, 19, 57, 58, 93, 94, 146, 147, 173))
+        );
+
+        public static boolean supported(String name, java.util.function.BiPredicate<String, String> installed) {
+            var pin = PINS.get(name.replace('.', '/'));
+            return pin != null && installed.test(pin.mod, pin.version);
+        }
+
+        public static boolean apply(ClassNode node) {
+            return PLAN.apply(node, PINS.get(node.name));
+        }
+    }
+
     /** Only zero-capture constructor references with two exact reference parameters qualify. */
-    private record PairFactories(String prefix, String base, String factory, String first, String second) {
+    private record PairFactories(String prefix, String method, String base, String factory, String first, String second) {
         boolean apply(ClassNode node, Pin pin) {
             if (pin == null || (node.access & ACC_INTERFACE) != 0) return false;
             MethodNode init = null;
@@ -385,7 +417,7 @@ public final class RegistrySuppliers {
                 if (!(op instanceof InvokeDynamicInsnNode s) || !s.desc.equals("()" + factory)
                         || s.bsmArgs.length != 3 || !(s.bsmArgs[1] instanceof Handle ctor)
                         || ctor.getTag() != H_NEWINVOKESPECIAL) continue;
-                if (!s.name.equals("create") || !META.equals(s.bsm) || !Type.getMethodType(signature).equals(s.bsmArgs[0])
+                if (!s.name.equals(method) || !META.equals(s.bsm) || !Type.getMethodType(signature).equals(s.bsmArgs[0])
                         || ctor.isInterface() || !ctor.getName().equals("<init>") || !ctor.getDesc().equals(args + "V"))
                     return false;
                 // Leave factories with an intermediate return type to the original metafactory.
@@ -435,7 +467,7 @@ public final class RegistrySuppliers {
             var create = new MethodNode(access, prefix + "create" + group, "(I" + signature.substring(1), null, null);
             var sam = Type.getMethodType(signature);
             select.visitVarInsn(ILOAD, 0);
-            select.visitInvokeDynamicInsn("create", select.desc, META, sam,
+            select.visitInvokeDynamicInsn(method, select.desc, META, sam,
                     new Handle(H_INVOKESTATIC, node.name, create.name, create.desc, false), sam);
             select.visitInsn(ARETURN);
             select.visitMaxs(1, 1);

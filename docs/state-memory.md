@@ -2,7 +2,7 @@
 
 [Memory #3709](https://github.com/cybersicilian/exilecraft/issues/3709) · [Release checks](play-measurements.md) · [Class and texture diagnostics](compact-residency.md)
 
-These fifteen independent client trials are off by default. Compact accepts the individual
+These sixteen independent client trials are off by default. Compact accepts the individual
 flags below. Standard additionally needs `-Dexilecraft.experiment.shared=true`
 ([shared trials](content-consolidation.md)). They use Exile Core
 and the stock pack pins. No launcher setting, registry entry, asset, mod or heap limit
@@ -20,6 +20,7 @@ changes. Omit the property and relaunch to disable each trial.
 | `-Dexilecraft.experiment.deferredScreens=true` | Oritech 1.2.14, link typed factories on first use | First menu latency and extra wrappers after all menus open |
 | `-Dexilecraft.experiment.registrySuppliers=true` | NeoForge 21.1.267, shared block and item factory classes | Registry compatibility, first invocation |
 | `-Dexilecraft.experiment.entitySuppliers=true` | NeoForge 21.1.267, [defer selected nonliving entities](#deferred-nonliving-entity-factories) | First spawn or projectile latency |
+| `-Dexilecraft.experiment.pieceSuppliers=true` | NeoForge 21.1.267, [defer structure piece loaders](#deferred-structure-piece-loaders) in three mods | First local structure load |
 | `-Dexilecraft.experiment.blockSuppliers=true` | NeoForge 21.1.267, defer block entity classes across 18 mods | First chunk latency |
 | `-Dexilecraft.experiment.quadFaces=true` | FerriteCore 7.0.3, share identical baked faces | Extra bake CPU, object identity and cache mutations |
 | `-Dexilecraft.experiment.faceOrder=true` | NeoForge 21.1.267, [skip redundant face sorting](#avoiding-redundant-face-sorting) | Corner order and UV compatibility |
@@ -509,6 +510,65 @@ block entity targets in both orders. One forward block entity lookup took
 The separate block and item patch still handled 15,699 sites with 209
 supplier classes. Do not add the three tests' Metaspace deltas together.
 Their class dependencies overlap.
+
+## Deferred structure piece loaders
+
+`pieceSuppliers` changes client-side registration of saved structure piece
+deserializers in Aether 1.5.10, Spawn 4.0.8-1.21.1 and Twilight Forest
+4.8.3345. Remote play makes these worth testing because the server normally
+reads the structure starts. A client hosting a local world can use them.
+The patch leaves registry keys, generation rules, saved tag formats and the
+dedicated server untouched. Keep it off pending tests with a copied local save
+and a remote server.
+
+The shared two-argument factory emitter now accepts the actual interface
+method name. Here it emits `load(StructurePieceSerializationContext, CompoundTag)`
+for the structure piece interface. It validates the exact pinned constructor order
+and signatures before changing a registration class. Four factory classes
+cover 187 sites. The other eight keep their original factories. Twilight
+Forest's separate static `TwilightJigsawPiece.defaultDeserialize` remains intact.
+
+Deferring all 195 constructors saved 3.11–3.35 MiB of used Metaspace at
+registration in a preliminary isolated test. The worst first lookup took
+23.77 ms forward and 44.11 ms in reverse. Keeping only Hollow Hill eager
+still produced a 6.81 ms reverse lookup. The final selection keeps each
+constructor that crossed 4 ms in either initial run. The test names all eight
+in `tools/perf/block-suppliers/compare.py`. Their dependencies consume part
+of the apparent saving. The final replay also links the original static
+jigsaw factory in both arms.
+
+| Stock → trial | Preloaded, forward | Cold, reverse |
+|---|---:|---:|
+| Loaded piece classes at registration | 195 → 80 | 195 → 80 |
+| Factory classes for constructor sites | 195 → 12 | 195 → 12 |
+| Registration Metaspace, MiB | 3.15 → 1.67 | 3.46 → 1.96 |
+| After all lookups, MiB | 3.16 → 2.93 | 3.46 → 3.23 |
+| Registration CPU, ms | 145.88 → 59.82 | 88.10 → 53.67 |
+| First lookup p95, ms | 0.002 → 1.157 | 0.002 → 0.893 |
+| Slowest first lookup, ms | 0.528 → 2.774 | 0.271 → 2.097 |
+
+The eight eager sites pulled in 72 additional Twilight Forest classes.
+That left **115 unloaded** out of 195 until forced linkage. Factory counts
+exclude the unchanged jigsaw site. The forward run preloads constructors of
+the base piece, serialization context and tag. The reverse run omits that step.
+
+Run sequentially on the pinned .7 Compact fixture with the same Java 21
+environment as the block entity replay.
+
+```sh
+~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-block-suppliers.sh "$GAME" --pieces
+~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-block-suppliers.sh "$GAME" --pieces --cold
+```
+
+The fixture checks real class loads, not full mod startup. It verifies the
+registration instruction trace and resolves each real constructor handle
+twice. Stand-ins exercise 6,435 calls per arm, including exception identity.
+No real world data is deserialized. Registration timing excludes transformation and
+includes class logging. Other mods and startup hooks may load more classes.
+Before enabling, check loaded classes at title and after remote travel and
+rejoin, then reopen a copied single-player world with saved structures from
+all three mods. Compare saved tags, missing-piece warnings, chunk stalls,
+slow frames and physical footprint with the same route and settings.
 
 ## Model keys during baking
 

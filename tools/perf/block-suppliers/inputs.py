@@ -8,9 +8,10 @@ from zipfile import ZipFile
 from email.parser import BytesParser
 
 source, root, game, out = map(Path, sys.argv[1:5])
-entities = sys.argv[5] == "true"
+entities = sys.argv[5] == "entities"
+pieces = sys.argv[5] == "pieces"
 config = json.loads((source / "mods/exile-core/src/main/resources/exile_core.compat.mixins.json").read_text())
-marker = "registry.EntitySuppliersMixin" if entities else "registry.BlockSuppliersMixin"
+marker = "registry." + ("Piece" if pieces else "Entity" if entities else "Block") + "SuppliersMixin"
 assert config["client"].count(marker) == 1 and marker not in config["mixins"]
 selected = {k: config[k] for k in ("required", "minVersion", "package", "plugin", "compatibilityLevel")}
 selected["mixins"] = [marker]
@@ -48,6 +49,13 @@ if entities:
         "tfmg-community-edition": [("com/drmangotea/tfmg/registry/TFMGEntityTypes", 8)],
     }
     dependencies = {"architectury-api", "create", "curios", "geckolib", "kotlin-for-forge", "rpl", "uranus"}
+if pieces:
+    owners = {
+        "aether": [("com/aetherteam/aether/world/structurepiece/AetherStructurePieceTypes", 15)],
+        "spawn-mod": [("com/ninni/spawn/registry/SpawnStructurePieceTypes", 6)],
+        "the-twilight-forest": [("twilightforest/init/TFStructurePieceTypes", 174)],
+    }
+    dependencies = set()
 archives = []
 with (out / "inputs").open("w") as inputs, (out / "targets").open("w") as targets:
     for name in sorted(owners.keys() | dependencies):

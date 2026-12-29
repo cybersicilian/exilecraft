@@ -16,16 +16,29 @@ import static org.objectweb.asm.Opcodes.*;
 
 /** Exercise installed constructor linkage, without initializing mod registries or creating real entities. */
 public final class CheckBlocks extends ClassLoader {
-    private static final boolean ENTITIES = Boolean.getBoolean("test.entities");
+    private record Family(String key, String base, String factory, String first, String second) {}
+    private static final String STRUCTURE = "net/minecraft/world/level/levelgen/structure/";
+    private static final Family FAMILY = switch (System.getProperty("test.family","blocks")) {
+        case "blocks" -> new Family("block", "net/minecraft/world/level/block/entity/BlockEntity",
+                "net/minecraft/world/level/block/entity/BlockEntityType$BlockEntitySupplier",
+                "net/minecraft/core/BlockPos", "net/minecraft/world/level/block/state/BlockState");
+        case "entities" -> new Family("entity", "net/minecraft/world/entity/Entity",
+                "net/minecraft/world/entity/EntityType$EntityFactory",
+                "net/minecraft/world/entity/EntityType", "net/minecraft/world/level/Level");
+        case "pieces" -> new Family("piece", STRUCTURE+"StructurePiece", STRUCTURE+"pieces/StructurePieceType",
+                STRUCTURE+"pieces/StructurePieceSerializationContext", "net/minecraft/nbt/CompoundTag");
+        default -> throw new IllegalArgumentException("unknown factory family");
+    };
+    private static final boolean ENTITIES = FAMILY.key.equals("entity");
+    private static final boolean PIECES = FAMILY.key.equals("piece");
+    static final String CUSTOM = PIECES ? "twilightforest/world/components/structures/TwilightJigsawPiece" : null;
+    static final String METHOD = PIECES ? "load" : "create";
     private static final String MIXIN = "com.cybersicilian.exile_core.mixin.compat.registry."
-            + (ENTITIES ? "EntitySuppliersMixin" : "BlockSuppliersMixin");
-    private static final String FLAG = "exilecraft.experiment." + (ENTITIES ? "entitySuppliers" : "blockSuppliers");
-    private static final String PREFIX = ENTITIES ? "exile$entityFactory$" : "exile$blockFactory$";
-    static final String BASE = ENTITIES ? "net/minecraft/world/entity/Entity" : "net/minecraft/world/level/block/entity/BlockEntity";
-    static final String INTERFACE = BASE + (ENTITIES ? "Type$EntityFactory" : "Type$BlockEntitySupplier");
+            + Character.toUpperCase(FAMILY.key.charAt(0)) + FAMILY.key.substring(1) + "SuppliersMixin";
+    private static final String FLAG = "exilecraft.experiment." + FAMILY.key + "Suppliers";
+    private static final String PREFIX = "exile$" + FAMILY.key + "Factory$";
+    static final String BASE = FAMILY.base, INTERFACE = FAMILY.factory, POS = FAMILY.first, STATE = FAMILY.second;
     private static final String FACTORY = "L" + INTERFACE + ";";
-    static final String POS = ENTITIES ? "net/minecraft/world/entity/EntityType" : "net/minecraft/core/BlockPos";
-    static final String STATE = ENTITIES ? "net/minecraft/world/level/Level" : "net/minecraft/world/level/block/state/BlockState";
     private static final String ARGS="(L"+POS+";L"+STATE+";)";
     private static final String SAM=ARGS+"L"+BASE+";";
     private static final List<Object> registered=new ArrayList<>();
@@ -62,10 +75,13 @@ public final class CheckBlocks extends ClassLoader {
             assert plugin.shouldApplyMixin(name, MIXIN);
             System.clearProperty(FLAG);
             assert !plugin.shouldApplyMixin(name, MIXIN);
-            String other = "exilecraft.experiment." + (ENTITIES ? "blockSuppliers" : "entitySuppliers");
-            System.setProperty(other, "true");
-            assert !plugin.shouldApplyMixin(name, MIXIN);
-            System.clearProperty(other);
+            for (var key : List.of("entity", "piece", "block")) {
+                if (key.equals(FAMILY.key)) continue;
+                String other = "exilecraft.experiment." + key + "Suppliers";
+                System.setProperty(other, "true");
+                assert !plugin.shouldApplyMixin(name, MIXIN);
+                System.clearProperty(other);
+            }
         }
         boolean compact = !Boolean.getBoolean("test.standard");
         System.setProperty("exilecraft.compact", Boolean.toString(compact));
@@ -101,6 +117,7 @@ public final class CheckBlocks extends ClassLoader {
         return text.getText().toString();
     }
     private static boolean transform(ClassNode node) {
+        if (PIECES) return RegistrySuppliers.Pieces.apply(node);
         return ENTITIES ? RegistrySuppliers.Entities.apply(node) : RegistrySuppliers.BlockEntities.apply(node);
     }
 
@@ -118,7 +135,7 @@ public final class CheckBlocks extends ClassLoader {
                 case 5 -> m.name="wrongMethod";
                 case 6 -> n.methods.add(new MethodNode(ACC_STATIC, PREFIX+"select0", "()V", null, null));
                 case 7 -> {
-                    if (ENTITIES) {
+                    if (ENTITIES || PIECES) {
                         var copy = sites(m).stream().filter(x -> !x.bsmArgs[1].equals(site.bsmArgs[1])).findFirst().orElseThrow();
                         site.bsmArgs = copy.bsmArgs.clone();
                         break;
@@ -139,7 +156,7 @@ public final class CheckBlocks extends ClassLoader {
     }
 
     private static final Set<String> eager=new TreeSet<>();
-    private static int groups, eagerSites;
+    private static int groups, eagerSites, custom;
     private static final List<Integer> widths=new ArrayList<>();
 
     // Extract factory expressions without running arbitrary mod setup. Preserve the actual generated
@@ -173,6 +190,15 @@ public final class CheckBlocks extends ClassLoader {
                 }
                 init.instructions.add(op.clone(null));
                 index++;
+            } else if (PIECES && op instanceof InvokeDynamicInsnNode loader && loader.desc.equals("()"+FACTORY)) {
+                // Twilight Forest has one extra custom static deserializer. Keep its real linkage in both runs.
+                var handle=(Handle)loader.bsmArgs[1];
+                assert handle.getTag()==H_INVOKESTATIC && handle.getName().equals("defaultDeserialize");
+                assert handle.getOwner().equals(CUSTOM);
+                init.instructions.add(loader.clone(null));
+                init.visitInsn(POP);
+                custom++;
+                continue;
             } else continue;
             init.visitMethodInsn(INVOKESTATIC,"CheckBlocks","register","(Ljava/lang/Object;)V",false);
         }
@@ -236,6 +262,7 @@ public final class CheckBlocks extends ClassLoader {
 
     public static void main(String[] args) throws Throwable {
         if (args[0].equals("access")) {
+            if (PIECES) return;
             applyAccess("access", "net/minecraft/world/entity/Entity",
                     "setRemoved(Lnet/minecraft/world/entity/Entity$RemovalReason;)V");
             if (ENTITIES) applyAccess("dimensions", "net/minecraft/world/entity/LivingEntity",
@@ -264,6 +291,10 @@ public final class CheckBlocks extends ClassLoader {
         }
         var owners = new TreeSet<String>();
         files.keySet().forEach(name -> owners.add(name.replace('.', '/')));
+        if (PIECES) {
+            assert custom == 1 && AttributeLinks.collect(expected, owners).isEmpty();
+            if (patch) assert eagerSites == 8 && groups == 4;
+        }
         var links = ENTITIES ? AttributeLinks.collect(expected, owners) : Set.<String>of();
         if (ENTITIES) {
             var living = Living.targets(expected);

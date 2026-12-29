@@ -27,10 +27,18 @@ public final class Dispatch extends ClassLoader {
         var writer = new ClassWriter(ClassWriter.COMPUTE_MAXS);
         if (name.equals(FACTORY)) {
             writer.visit(V21, ACC_PUBLIC | ACC_ABSTRACT | ACC_INTERFACE, name, null, "java/lang/Object", null);
-            writer.visitMethod(ACC_PUBLIC | ACC_ABSTRACT, "create", ARGS + "L" + BASE + ";", null, null).visitEnd();
+            writer.visitMethod(ACC_PUBLIC | ACC_ABSTRACT, CheckBlocks.METHOD, ARGS + "L" + BASE + ";", null, null).visitEnd();
         } else {
             String parent = target ? BASE : "java/lang/Object";
             writer.visit(V21, ACC_PUBLIC, name, null, parent, null);
+            if (name.equals(CheckBlocks.CUSTOM)) {
+                var loader=writer.visitMethod(ACC_PUBLIC | ACC_STATIC, "defaultDeserialize", ARGS+"L"+name+";", null, null);
+                loader.visitCode();
+                loader.visitInsn(ACONST_NULL);
+                loader.visitInsn(ARETURN);
+                loader.visitMaxs(0,0);
+                loader.visitEnd();
+            }
             var m = writer.visitMethod(ACC_PUBLIC, "<init>", target ? ARGS + "V" : "()V", null, null);
             m.visitCode();
             m.visitVarInsn(ALOAD, 0);
@@ -55,6 +63,7 @@ public final class Dispatch extends ClassLoader {
         var p = loader.stub(POS, false);
         var s = loader.stub(STATE, false);
         var factory = loader.stub(FACTORY, false);
+        if (CheckBlocks.CUSTOM != null) loader.stub(CheckBlocks.CUSTOM, true);
         var types = new ArrayList<Class<?>>();
         var stubs = new HashMap<String, Class<?>>();
         for (var name : expected) types.add(stubs.computeIfAbsent(name, k -> loader.stub(k, true)));
@@ -70,7 +79,7 @@ public final class Dispatch extends ClassLoader {
         assert calls == 0 && objects.size() == n && unique.size() == n;
         pos = p.getConstructor().newInstance();
         state = s.getConstructor().newInstance();
-        var create = MethodHandles.publicLookup().findVirtual(factory, "create", MethodType.methodType(base, p, s))
+        var create = MethodHandles.publicLookup().findVirtual(factory, CheckBlocks.METHOD, MethodType.methodType(base, p, s))
                 .asType(MethodType.genericMethodType(3));
         var clock = ManagementFactory.getThreadMXBean();
         var times = new long[32];
