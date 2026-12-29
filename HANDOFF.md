@@ -88,7 +88,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-28 · [#3802](https://github.com/cybersicilian/exilecraft/issues/3802) · Ledger crafting** · Hand previews match autofill. Rack slips and the world Ledger use the targeted stump’s active cells, including offsets and mirrors. Java 21, 14 tests and an offline Ledger fixture passed. Combined client pending.
 
-**2026-12-28 · Nightly .9 [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Include all active chat contributions. Run `python3 ~/Documents/Codex/2026-12-27/so/work/night9/check.py` in main. Inspect receipts, passes.json and #3798 before cutoff. Ported Starheath codec from .8, no .9 build or deployment.
+**2026-12-28 · Nightly .9 [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Include all active chat contributions. Run `python3 ~/Documents/Codex/2026-12-27/so/work/night9/check.py` in main. Inspect since-8.json, receipts and passes.json before cutoff. Reconcile local dials, machine costs and routes, late roads and food UI, branch fixes and both #3755 checks. Ported Starheath codec from .8, no .9 build or deployment.
 
 **2026-12-28 · [First shelter #3790](https://github.com/cybersicilian/exilecraft/issues/3790)** · The 2×2 stump, whittled pegs and drying rack make a Wattle Door and Meadow Straw Bed. Plank doors and wool beds consume them. Both pieces lead to A Home. Targeted javac, 38 advancement tests and vanilla JSON checks passed. Pending paired build and survival check.
 
@@ -432,6 +432,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 ## Deltas
 
+- **2026-12-28 23:31 MST** · codex-mcp-client · `h-a82977` — #3798 Added since-8.json to the shared .9 check. **Next:** Run night9/check.py in main.
 - **2026-12-28 23:18 MST** · codex-mcp-client · `h-1d2994` — #3800 Nightly .9 Towns register, relations and crime in the Ledger. **Next:** Run town_ledger and check paired .9. **Issues:** opened #3800.
 - **2026-12-28 23:17 MST** · codex-mcp-client · `h-68809c` — #3802 Stump slips and world Ledger diagrams use the same active cells as ghosts and placement. **Next:** Test the partially inlaid stump and hand grids in the combined client under #3802.
 - **2026-12-28 23:17 MST** · codex-mcp-client · `h-3723e5` — #3706 Revised 16 player releases through Nightly .8 and launcher 1.1.5. **Next:** Deploy the Worker and verify /changelog with the next authorized release.
