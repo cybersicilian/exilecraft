@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 09:55 MST, by codex-mcp-client: #3798 515bbef041. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 09:59 MST, by codex-mcp-client: #3793 Inline checklist and higher-contrast chapter tabs bf255d7ff1. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -489,12 +489,9 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- **2026-12-29 09:42 MST** · codex-mcp-client · `h-b4d363` — #3813 Match 356 boons with 356 flaws, keep 10 per side and enforce 81 exclusions. **Next:** Pair Rules and Core creation_view v4 in #3798 and record in-world trials under #3813.
+- **2026-12-29 09:59 MST** · codex-mcp-client · `h-951f24` — #3793 Inline checklist and higher-contrast chapter tabs bf255d7ff1. **Next:** Check filters, links, icons and pinned routes in the combined client.
 - **2026-12-29 09:55 MST** · codex-mcp-client · `h-d94586` — #3798 515bbef041. **Next:** Pair company_houses v2 and test the five interactions per receipt.
 - **2026-12-29 09:51 MST** · codex-mcp-client · `h-a5a505` — #3798 aecef21ada. **Next:** Check .9 towns, Ledger, holding, workers and looting in play.
-- **2026-12-29 09:37 MST** · codex-mcp-client · `h-e11412` — #3709 Reject lazy directional face lists. **Next:** Focus on retained memory.
-- **2026-12-29 09:11 MST** · codex-mcp-client · `h-183158` — #3709 Size sound buffers. **Next:** #3798 Verify playback and RAM.
-- **2026-12-29 09:05 MST** · codex-mcp-client · `h-cac03a` — Reviewed existing #3780 implementation and reran keybind checks; recorded prior .8 replay and remaining play verification. **Next:** In the next authorized game session verify fresh and carried controls, J/H gestures and alternatives, and directional sprint gates, jumps and stopping.
 <!-- /composite:deltas -->
 
 ## Updating this document
