@@ -239,6 +239,7 @@
     "alexscaves.CavePostChainMixin",
     "alexscaves.CaveSwapMixin",
     "neoforge.ScreenEffectsMixin",
+    "lodestone.SceneDepthMixin",
     "alexscaves.CaveTargetMixin",
     "ambientsounds.AirPocketScannerMixin",
     "celestech.SkySpriteKeysMixin",

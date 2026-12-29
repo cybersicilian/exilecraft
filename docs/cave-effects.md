@@ -1,4 +1,4 @@
-# Blur, outlines and Alex’s Caves render targets
+# Effect buffers and Lodestone scene depth
 
 ## Color-only intermediate targets
 
@@ -6,10 +6,61 @@
 Turn it off in the launcher or set `-Dexilecraft.optimize.caveSwap=false` and restart.
 The separate **Defer cave effects** option stays off by default. The two settings can be combined.
 
-The shared hook requires Alex’s Caves Continued 1.1.3 and NeoForge 21.1.267.
+The five-effect hook requires Alex’s Caves Continued 1.1.3 and NeoForge 21.1.267.
 It covers the registry’s three private chains plus [Minecraft blur and entity
 outlines](#blur-and-entity-outlines). The property keeps its original name so a
 saved opt-out still disables the whole change.
+
+## Lodestone scene depth
+
+The same **Effect buffer memory** option controls Lodestone 1.8.2 on
+NeoForge 21.1.267 independently of Alex’s Caves. Lodestone normally copies
+main depth even for empty batches. Its particle shader takes scene color
+directly from Minecraft. The cache starts at 1 × 1 and skips copies until
+the first depth texture lookup, which can happen during uniform setup even
+before a particle is visible. That lookup allocates and copies full-size
+depth. Subsequent frames copy normally, including after resize and stencil
+changes. A driver that rejects a depth-only framebuffer gets the regular
+target. The depth-only path saves one RGBA8 image throughout active use.
+
+The .8 mod scan found no other direct user of this cache in 385 manifest
+jars and 50 overrides, including a search inside nested jars. If an add-on
+needs the cache’s color ID or expects its public dimensions to reflect the
+window before the first lookup, disable **Effect buffer memory** and restart.
+
+Two hidden macOS GL runs used 16 fresh JVMs to test the pinned handler with
+empty batches and then requested depth. Each memory range compares Off
+with Auto, subtracting each process’s footprint after cache destruction.
+Samples use the median of the last five readings over two seconds.
+Transient driver memory made half-second samples unreliable. At high
+resolution the difference after destruction was itself 8 to 10 MB.
+
+| Profile | Resolution | Before lookup | After lookup | First lookup with Auto |
+| --- | --- | ---: | ---: | ---: |
+| Normal | 1920 × 1080 | 16.8–18.8 MB | 8.31–8.36 MB | 8.14–12.99 ms |
+| Compact | 1920 × 1080 | 16.7–17.8 MB | 8.29–8.37 MB | 6.10–9.12 ms |
+| Normal | 3456 × 2168 | 61.3–62.5 MB | 30.03–30.08 MB | 8.81–10.83 ms |
+| Compact | 3456 × 2168 | 60.8–61.8 MB | 29.97–29.98 MB | 10.33–11.84 ms |
+
+The first lookup includes a GPU wait. Off has already allocated and copied
+the image by then. Over 24 empty calls before lookup the average time per
+call ranged from 0.009 to 0.018 ms with Auto and 0.135 to 0.815 ms with Off.
+An early lookup can eliminate most of this idle interval. These isolated
+figures cannot predict game RAM or FPS. Check initial frame time, particle
+intersections, resource reload, re-entry and Iris on both profiles.
+
+With Java 21 and the pinned client dependencies, set `GAME` to the
+installed `.minecraft` directory and run the following checks.
+
+```sh
+bash tools/perf/check-lodestone-depth.sh "$GAME" --gl
+bash tools/perf/check-lodestone-depth.sh "$GAME" --mac
+```
+
+The GL check draws the installed Lodestone fragment shader with deterministic
+vertex inputs. It verifies color and alpha at three depths, including a
+resize, with stencil off, enabled at startup and enabled later. The Mac
+check measures separate processes without the extra shader draw.
 
 ## Shared color storage
 

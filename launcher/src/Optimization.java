@@ -43,7 +43,7 @@ enum Optimization {
     STREAM_LONG("streamLongSounds", "Stream long sounds", "Experimental. Decode selected boss and disc tracks during playback.", Rule.EXPERIMENTAL),
     SPARE_BUFFERS("spareBuffers", "Limit spare terrain buffers", "Keep up to 12 MiB of spare terrain buffers between uploads and release them on renderer shutdown.", Rule.COMPACT),
     VEIL_BUFFERS("veilBuffers", "Veil textures", "Grow Veil textures on first use and release old lighting and effect buffers on reload.", Rule.SHARED),
-    CAVE_SWAP("caveSwap", "Effect buffer memory", "Skip unused depth buffers in menu blur, entity outlines and three Alex’s Caves effects.", Rule.SHARED),
+    CAVE_SWAP("caveSwap", "Effect buffer memory", "Reduce buffer memory for menu blur, outlines, Alex’s Caves effects and Lodestone particles.", Rule.SHARED),
     CAVE_EFFECTS("caveEffects", "Defer cave effects", "Experimental. Expand buffers on first use and release them at the menu.", Rule.EXPERIMENTAL),
     WORKERS("workers", "Four Java processors", "Report four processors to Java to limit parallel workers.", Rule.COMPACT),
     FALLBACK("fallbackText", "Fallback translations", "Share matching text with the English fallback dictionary.", Rule.SHARED),
