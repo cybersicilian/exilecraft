@@ -45,7 +45,8 @@ It cannot force an absent or mismatched mod into the game.
 | Both profiles | `vertex`, `emptyPatch`, `modelPrefix`, `hud` | Original drawing order is preserved. Disabling `hud` restores the old per-pixel fill calls. |
 | Both profiles | `decocraft`, `registryNames`, `punchy`, `streamGeometry` | `punchy` controls tuning exports separately from deferred geometry. `exilecraft.fullGeometryStrings=true` wins over streaming. |
 | Both profiles | `airScan`, `culling`, `skyKeys` | `exilecraft.originalFrameLoops=true` bypasses all three. |
-| Compact | `meshes`, `locations`, `tooltips`, `sky` | `exilecraft.eagerClientAssets=true` bypasses meshes and picker locations. |
+| Both profiles | `tooltips` | Quark 4.1-489 only. Disable to restore the eager map per stack. |
+| Compact | `meshes`, `locations`, `sky` | `exilecraft.eagerClientAssets=true` bypasses meshes and picker locations. |
 
 The GeckoLib hook serves `animationKeys` and `geometry` independently.
 The presence of FancyMenu or Iris is separate from the `locations` and `sky`
@@ -62,11 +63,38 @@ Each row measures its own fixture. Do not add rows or subtract them from the liv
 |---|---|---|
 | CelesTech 0.601.2, 53 actual assets, 2,596 pieces | Exact decimal reuse alone reduced parsing allocations from 1,998 to 1,239 MiB. With cold meshes packed, retained data fell from 68.8 to 16.6 MiB before use and the sampled loading heap peak fell from 114.0 to 81.2 MiB. | Parsing took about 215 ms more CPU time. Median first open took 0.775 ms, p95 4.37 ms, slowest 9.42 ms. All meshes opened retained 68.9 MiB. Check machines, normals and reload. |
 | FancyMenu 3.11.0, 376,210 paths | The picker index held 56.8 → 3.0 MiB before opening. | Opening the picker took about 234 ms and restored 57.1 MiB. Check the editor and pack changes. |
-| Quark 4.1-489, 393,573 synthetic stacks | Empty tooltip caches held 25.5 → 13.5 MiB. | Materializing all live views together costs about 6 MiB over baseline. Check potions, resets, slots and hover. |
+| [Quark 4.1-489](#item-tooltip-maps), 393,573 synthetic stacks | Unread maps saved 6.01 MiB over the Compact wrapper and 18.02 MiB over stock. | An immediate read creates a full map. Check potions, resets, slots and hover. |
 | FerriteCore 7.0.3, two canonical empty resets | 184 → 120 allocated bytes per stack. All 72,000 mutation steps agreed, including 57,637 callbacks each for Lithium and Accessories and 14,278 validations. | Each owner retains its own mutable map. Check the first real write after copy or restore. |
 | Species 4.1, model key prefixes | Temporary allocation fell from 127.2 to 29.2 MiB. 470,805 comparisons agreed, including the same nine matches on the inventory. | Check emissive layers on reload. |
 | Iris 1.8.14-beta.1+mc1.21.1, 4,116 points | 8,640 fewer bytes per blend in the isolated path. All 216 ordered fetches and result bits matched. | A higher-priority Sodium redirect can win. Count no live saving without execution evidence. |
 | HUD, 256 six-gauge examples | Fill calls fell from 75,811 to 56,335, and with injuries from 149,527 to 97,291. All 53,269 cases and 21,614,409 ordered pixel writes agreed on the recording canvas. | Check small scales, short bars, numeric shadows, injuries, bandages and kit buttons in the client. The drawing harness measures no FPS. |
+
+## Item tooltip maps
+
+Quark allocated a new hash map for every stack, including recipe ingredients.
+The prior Compact hook kept a small forwarding map instead. Both profiles now
+wait for a getter or potion capture before creating the stack's own mutable
+`HashMap`. Hover resets detach previous views without allocating. Only the getter
+and reset synchronize on the stack. The hook checks the merged field, both
+constructors, both reads and the reset before changing any instruction.
+
+| 393,573 synthetic stacks, MiB | Stock Quark | Prior Compact | Compact | Normal |
+|---|---:|---:|---:|---:|
+| Allocated during construction | 24.02 | 39.04 | 6.01 | 6.01 |
+| Retained after construction | 24.02 | 12.01 | 6.01 | 6.01 |
+| Additional allocation to read every map once | 0 | 0 | 18.02 | 18.02 |
+| Allocation to reset every map | 18.02 | 18.02 | 0 | 0 |
+
+The count comes from the .6b Compact ingredient stacks. The test keeps the
+actual transformed constructor prefix, getter, potion capture and reset,
+with registry-dependent arguments supplied by fixtures. It excludes the
+rest of each stack. All four cases run in separate 164 MiB Java 21 VMs.
+The prior Compact wrapper also ran on some low-memory Normal configurations.
+Compare those against the prior Compact column. A simple empty check on
+every stack before reset would retain 12.01 MiB more than that wrapper.
+Only the Quark mixin and its interface named the getter or potion capture
+in the installed .7 class scan. Verify use in the full client after #3750
+clearance, including modded equipment, potions, hovering and rejoining.
 
 ## Derived item components
 
@@ -126,6 +154,7 @@ Use Java 21 with the pinned client libraries and existing ModDev classpath. Set
 offline and create isolated test classes. Keep the loader stubs off the game classpath.
 
 ```sh
+~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-tooltips.sh "$GAME"
 ~/.local/bin/agent-check -- bash tools/perf/check-client-memory.sh "$GAME" --allocations-only
 python3 -B tools/pack-audit/mixin_statics.py
 ```

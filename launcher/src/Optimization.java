@@ -68,7 +68,7 @@ enum Optimization {
     LAYERS("layers", "Skin layer cache", "Keep up to 8 MiB of recently used layers between paints.", Rule.COMPACT),
     MESHES("meshes", "Defer meshes", "Unpack seldom-used CelesTech meshes on demand.", Rule.COLD),
     LOCATIONS("locations", "Resource lists", "Store FancyMenu paths in a smaller lookup table.", Rule.COLD),
-    TOOLTIPS("tooltips", "Item tooltips", "Reduce temporary data when inspecting items.", Rule.COLD),
+    TOOLTIPS("tooltips", "Item tooltips", "Create tooltip maps only when item attributes are read.", Rule.SHARED),
     SKY("sky", "Sky rendering", "Reduce allocations while rendering the sky.", Rule.COLD),
     SLOT_NAMES("slotNames", "Accessory checks", "Only format accessory slot names for failed checks.", Rule.SHARED),
     SLOT_ORDER("slotOrder", "Accessory sorting", "Use one buffer for sorted equipment scans.", Rule.SHARED),
