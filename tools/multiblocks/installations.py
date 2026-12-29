@@ -15,7 +15,7 @@ import json
 from pathlib import Path
 import sys
 import zipfile
-from installation_models import STYLES, meter, model
+from installation_models import DIALS, STYLES, meter, model
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -66,6 +66,7 @@ def outputs():
            '| ---: | --- | --- | --- | --- | --- |']
     for style in STYLES:
         yield ART/f'models/block/installation/{style}.json',model(style)
+    for style in (*STYLES,*DIALS):
         yield ART/f'textures/block/installation/{style}.png',meter(style)
         yield ART/f'textures/block/installation/{style}.png.mcmeta',{'animation':{'frametime':4}}
     for p in sorted(SPECS,key=lambda p:(p['act'],p['name'])):
@@ -90,8 +91,10 @@ def outputs():
         shell,rim,_ = STYLES[style]
         for material in (shell,rim):
             assert (ART/f'textures/formed/{material}.png').exists(), material
+        dial = p.get('dial',style)
+        assert dial in STYLES or dial in DIALS
         textures = {'shell':'exile_core:formed/'+shell,'rim':'exile_core:formed/'+rim,
-                    'meter':'exile_core:block/installation/'+style,'particle':'exile_core:formed/'+shell}
+                    'meter':'exile_core:block/installation/'+dial,'particle':'exile_core:formed/'+shell}
         yield ART/f'models/block/{name}.json', {'parent':'exile_core:block/installation/'+style,'textures':textures}
         yield ART/f'models/item/{name}.json', {'parent':'exile_core:block/'+name}
         if 'cap' in p:

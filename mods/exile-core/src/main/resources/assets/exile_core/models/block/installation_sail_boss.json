@@ -3,7 +3,7 @@
   "textures": {
     "shell": "exile_core:formed/hearth/plank_deck",
     "rim": "exile_core:formed/hearth/pegged_corner",
-    "meter": "exile_core:block/installation/timber",
+    "meter": "exile_core:block/installation/wind",
     "particle": "exile_core:formed/hearth/plank_deck"
   }
 }

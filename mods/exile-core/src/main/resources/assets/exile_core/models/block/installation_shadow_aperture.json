@@ -3,7 +3,7 @@
   "textures": {
     "shell": "exile_core:formed/star/dark_ceramic",
     "rim": "exile_core:formed/star/gilt_corner",
-    "meter": "exile_core:block/installation/lens",
+    "meter": "exile_core:block/installation/eclipse",
     "particle": "exile_core:formed/star/dark_ceramic"
   }
 }

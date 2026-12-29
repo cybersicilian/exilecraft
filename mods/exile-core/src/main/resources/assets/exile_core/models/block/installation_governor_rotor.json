@@ -3,7 +3,7 @@
   "textures": {
     "shell": "exile_core:formed/foundry/cast_iron_panel",
     "rim": "exile_core:formed/foundry/bolted_flange",
-    "meter": "exile_core:block/installation/drive",
+    "meter": "exile_core:block/installation/wind",
     "particle": "exile_core:formed/foundry/cast_iron_panel"
   }
 }

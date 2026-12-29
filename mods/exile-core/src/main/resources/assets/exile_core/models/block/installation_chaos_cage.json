@@ -3,7 +3,7 @@
   "textures": {
     "shell": "exile_core:formed/foundry/steel_plate",
     "rim": "exile_core:formed/foundry/contact_comb",
-    "meter": "exile_core:block/installation/coil",
+    "meter": "exile_core:block/installation/shard",
     "particle": "exile_core:formed/foundry/steel_plate"
   }
 }
