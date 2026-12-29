@@ -179,6 +179,7 @@
     "registry.MenuScreensMixin",
     "registry.RegistrySuppliersMixin",
     "registry.BlockSuppliersMixin",
+    "registry.EntitySuppliersMixin",
     "oritech.DeferredScreensMixin",
     "neoforge.StateCodecsMixin",
     "neoforge.StateSlotsMixin",

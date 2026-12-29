@@ -266,23 +266,26 @@ public final class RegistrySuppliers {
         method.visitFrame(F_NEW, 1, new Object[]{INTEGER}, 0, null);
     }
 
-    /** NeoForge BlockEntitySupplier has the same two reference parameters as the selected constructors. */
+    private record Pin(String mod, String version, int count, String method, String desc, String eager,
+                       String digest, int[] ranges) {
+        Pin(String mod, String version, int count, String method, String desc, String eager) {
+            this(mod, version, count, method, desc, eager, null, null);
+        }
+        Pin(String mod, String version, int count, String digest, int... ranges) {
+            this(mod, version, count, "<clinit>", "()V", null, digest, ranges);
+        }
+        Pin(String mod, String version, int count) { this(mod, version, count, null); }
+        Pin(String mod, String version, int count, String eager) {
+            this(mod, version, count, "<clinit>", "()V", eager);
+        }
+    }
+
     public static final class BlockEntities {
         private BlockEntities() {}
-        private static final String PREFIX = "exile$blockFactory$";
-        private static final String POS = "net/minecraft/core/BlockPos";
-        private static final String STATE = "net/minecraft/world/level/block/state/BlockState";
-        private static final String ENTITY = "net/minecraft/world/level/block/entity/BlockEntity";
-        private static final String INTERFACE = "L" + ENTITY + "Type$BlockEntitySupplier;";
-        private static final String ARGS = "(L" + POS + ";L" + STATE + ";)";
-        private static final String SAM = ARGS + "L" + ENTITY + ";";
-
-        private record Pin(String mod, String version, int count, String method, String desc, String eager) {
-            Pin(String mod, String version, int count) { this(mod, version, count, null); }
-            Pin(String mod, String version, int count, String eager) {
-                this(mod, version, count, "<clinit>", "()V", eager);
-            }
-        }
+        private static final PairFactories PLAN = new PairFactories("exile$blockFactory$",
+                "net/minecraft/world/level/block/entity/BlockEntity",
+                "Lnet/minecraft/world/level/block/entity/BlockEntityType$BlockEntitySupplier;",
+                "net/minecraft/core/BlockPos", "net/minecraft/world/level/block/state/BlockState");
         private static final Map<String, Pin> PINS = Map.ofEntries(
                 Map.entry("dev/shadowsoffire/apotheosis/Apoth$Tiles", new Pin("apotheosis", "8.9.0", 4,
                         "dev/shadowsoffire/apotheosis/mobs/BossSpawnerBlock$BossSpawnerTile")),
@@ -316,25 +319,78 @@ public final class RegistrySuppliers {
         }
 
         public static boolean apply(ClassNode node) {
-            var pin = PINS.get(node.name);
+            return PLAN.apply(node, PINS.get(node.name));
+        }
+    }
+
+    /** EntityFactory sites verified against class files. Leave LivingEntity subclasses and
+     * expensive first links eager. See tools/perf/check-block-suppliers.sh GAME --entities. */
+    public static final class Entities {
+        private Entities() {}
+        private static final PairFactories PLAN = new PairFactories("exile$entityFactory$",
+                "net/minecraft/world/entity/Entity",
+                "Lnet/minecraft/world/entity/EntityType$EntityFactory;",
+                "net/minecraft/world/entity/EntityType", "net/minecraft/world/level/Level");
+        private static final Map<String, Pin> PINS = Map.ofEntries(
+                Map.entry("com/iafenvoy/iceandfire/registry/IafEntities", new Pin("iceandfire", "2.2.2", 47,
+                        "6245897f4c59e9d3cff96f6a57125de132f530a550c1cd3aa10ba80fad68179b",
+                        1, 2, 6, 10, 18, 19, 20, 21, 22, 24, 26, 27, 28, 33, 39, 40, 43, 45, 46, 47)),
+                Map.entry("com/hollingsworth/arsnouveau/setup/registry/ModEntities", new Pin("ars_nouveau", "5.13.5", 47,
+                        "bab4f7d2f22bf794d32082b792f8fa1f1cdb2a2a2f3c4861d10037c1f872c281",
+                        0, 1, 2, 3, 6, 7, 9, 11, 12, 14, 20, 21, 23, 25, 31, 32, 34, 39, 44, 47)),
+                Map.entry("vazkii/botania/common/entity/BotaniaEntities", new Pin("botania", "457-SNAPSHOT", 18,
+                        "ad2d3479476b5f0973b84ea8a44a154d687247eaed120910f33027ea8c70739e",
+                        0, 1, 2, 4, 5, 12, 14, 18)),
+                Map.entry("net/mcreator/createatam/init/CreateThingsAndMiscModEntities", new Pin("create_things_and_misc", "4.1.1", 10,
+                        "3cadb20a91685934bde99c62fd1d329ebf359f4797d6991fbd8d7bae92d46a84",
+                        3, 10)),
+                Map.entry("rbasamoyai/createbigcannons/index/CBCEntityTypes", new Pin("createbigcannons", "5.11.7", 23,
+                        "73eceac09ca903249abfb8cb1af24f1c33d558841c0fcea0bab715cf8429bf2b",
+                        1, 18, 19, 21, 22, 23)),
+                Map.entry("com/Polarice3/Goety/common/entities/ModEntityType", new Pin("goety", "3.2.3", 311,
+                        "1c61b8e3d4d5cf648f41096932c57577ffbd22c57de1a5a924485733890ea647",
+                        0, 71, 79, 80, 85, 94, 95, 96, 275, 296, 297, 308, 309, 311)),
+                Map.entry("mielon/thesift/entity/ModEntities", new Pin("the_sift", "2.0.6", 20,
+                        "51e5ab1682569ddae080dc6d2dd71cd49978bccc78343ffcedc6b00c56e2ca81",
+                        6, 7, 9, 11, 16, 20)),
+                Map.entry("com/drmangotea/tfmg/registry/TFMGEntityTypes", new Pin("tfmg", "1.3.3a-community", 8,
+                        "e367a19a8bd4e1f8375ef4d4414cad8b130087be3421262bfe18cb890c4b10da",
+                        0, 8))
+        );
+
+        public static boolean supported(String name, java.util.function.BiPredicate<String, String> installed) {
+            var pin = PINS.get(name.replace('.', '/'));
+            return pin != null && installed.test(pin.mod, pin.version);
+        }
+
+        public static boolean apply(ClassNode node) {
+            return PLAN.apply(node, PINS.get(node.name));
+        }
+    }
+
+    /** Only zero-capture constructor references with two exact reference parameters qualify. */
+    private record PairFactories(String prefix, String base, String factory, String first, String second) {
+        boolean apply(ClassNode node, Pin pin) {
             if (pin == null || (node.access & ACC_INTERFACE) != 0) return false;
             MethodNode init = null;
             for (var m : node.methods) {
-                if (m.name.startsWith(PREFIX)) return false;
+                if (m.name.startsWith(prefix)) return false;
                 if (m.name.equals(pin.method) && m.desc.equals(pin.desc)) init = m;
             }
             if (init == null) return false;
+            var args = "(L" + first + ";L" + second + ";)";
+            var signature = args + "L" + base + ";";
             var sites = new ArrayList<InvokeDynamicInsnNode>();
             for (var op : init.instructions) {
-                if (!(op instanceof InvokeDynamicInsnNode s) || !s.desc.equals("()" + INTERFACE)
+                if (!(op instanceof InvokeDynamicInsnNode s) || !s.desc.equals("()" + factory)
                         || s.bsmArgs.length != 3 || !(s.bsmArgs[1] instanceof Handle ctor)
                         || ctor.getTag() != H_NEWINVOKESPECIAL) continue;
-                if (!s.name.equals("create") || !META.equals(s.bsm) || !Type.getMethodType(SAM).equals(s.bsmArgs[0])
-                        || ctor.isInterface() || !ctor.getName().equals("<init>") || !ctor.getDesc().equals(ARGS + "V"))
+                if (!s.name.equals("create") || !META.equals(s.bsm) || !Type.getMethodType(signature).equals(s.bsmArgs[0])
+                        || ctor.isInterface() || !ctor.getName().equals("<init>") || !ctor.getDesc().equals(args + "V"))
                     return false;
                 // Leave factories with an intermediate return type to the original metafactory.
-                if (Type.getMethodType(SAM).equals(s.bsmArgs[2])
-                        || Type.getMethodType(ARGS + "L" + ctor.getOwner() + ";").equals(s.bsmArgs[2])) sites.add(s);
+                if (Type.getMethodType(signature).equals(s.bsmArgs[2])
+                        || Type.getMethodType(args + "L" + ctor.getOwner() + ";").equals(s.bsmArgs[2])) sites.add(s);
             }
             if (sites.size() != pin.count) return false;
             // Preserve the original eager lambda for expensive first links and their shared dependencies.
@@ -342,16 +398,42 @@ public final class RegistrySuppliers {
                 sites.removeIf(site -> ((Handle) site.bsmArgs[1]).getOwner().equals(pin.eager));
                 if (sites.size() != pin.count - 1) return false;
             }
+            if (pin.digest != null && !select(pin, sites)) return false;
             for (int start = 0; start < sites.size(); start += WIDTH)
-                emit(node, init, sites.subList(start, Math.min(start + WIDTH, sites.size())), start / WIDTH);
+                emit(node, init, signature, sites.subList(start, Math.min(start + WIDTH, sites.size())), start / WIDTH);
             return true;
         }
 
-        private static void emit(ClassNode node, MethodNode init, java.util.List<InvokeDynamicInsnNode> sites, int group) {
+        // The ranges are zero-based, end-exclusive and verified against the ordered constructor names.
+        // A changed order or target disables the entire owner. Never load an entity to inspect its ancestry.
+        private static boolean select(Pin pin, ArrayList<InvokeDynamicInsnNode> sites) {
+            var names = new StringBuilder();
+            for (var site : sites) names.append(((Handle) site.bsmArgs[1]).getOwner()).append('\0');
+            try {
+                var sha = java.security.MessageDigest.getInstance("SHA-256");
+                var bytes = names.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8);
+                if (!java.util.HexFormat.of().formatHex(sha.digest(bytes)).equals(pin.digest)) return false;
+            } catch (java.security.NoSuchAlgorithmException missing) {
+                return false;
+            }
+            if (pin.ranges.length == 0 || pin.ranges.length % 2 != 0) return false;
+            int end = 0, cursor = 0;
+            for (int i = 0; i < pin.ranges.length; i += 2) {
+                int begin = pin.ranges[i];
+                if (begin < end) return false;
+                end = pin.ranges[i + 1];
+                if (end <= begin || end > sites.size()) return false;
+                for (int j = begin; j < end; j++) sites.set(cursor++, sites.get(j));
+            }
+            sites.subList(cursor, sites.size()).clear();
+            return true;
+        }
+
+        private void emit(ClassNode node, MethodNode init, String signature, java.util.List<InvokeDynamicInsnNode> sites, int group) {
             int access = ACC_PRIVATE | ACC_STATIC | ACC_SYNTHETIC;
-            var select = new MethodNode(access, PREFIX + "select" + group, "(I)" + INTERFACE, null, null);
-            var create = new MethodNode(access, PREFIX + "create" + group, "(I" + SAM.substring(1), null, null);
-            var sam = Type.getMethodType(SAM);
+            var select = new MethodNode(access, prefix + "select" + group, "(I)" + factory, null, null);
+            var create = new MethodNode(access, prefix + "create" + group, "(I" + signature.substring(1), null, null);
+            var sam = Type.getMethodType(signature);
             select.visitVarInsn(ILOAD, 0);
             select.visitInvokeDynamicInsn("create", select.desc, META, sam,
                     new Handle(H_INVOKESTATIC, node.name, create.name, create.desc, false), sam);
@@ -373,7 +455,7 @@ public final class RegistrySuppliers {
                 create.visitVarInsn(ALOAD, 2);
                 create.visitMethodInsn(INVOKESPECIAL, ctor.getOwner(), "<init>", ctor.getDesc(), false);
                 // The verifier can check the erased return without resolving every concrete class.
-                create.visitTypeInsn(CHECKCAST, ENTITY);
+                create.visitTypeInsn(CHECKCAST, base);
                 create.visitInsn(ARETURN);
                 init.instructions.insertBefore(site, new IntInsnNode(SIPUSH, i));
                 init.instructions.set(site, new MethodInsnNode(INVOKESTATIC, node.name, select.name, select.desc, false));
@@ -388,9 +470,9 @@ public final class RegistrySuppliers {
             node.methods.add(create);
         }
 
-        private static void jump(MethodNode m, Label label) {
+        private void jump(MethodNode m, Label label) {
             m.visitLabel(label);
-            m.visitFrame(F_NEW, 3, new Object[]{INTEGER, POS, STATE}, 0, null);
+            m.visitFrame(F_NEW, 3, new Object[]{INTEGER, first, second}, 0, null);
         }
     }
 }

@@ -1,4 +1,4 @@
-import com.cybersicilian.exile_core.compat.RegistrySuppliers.BlockEntities;
+import com.cybersicilian.exile_core.compat.RegistrySuppliers;
 import com.cybersicilian.exile_core.mixin.compat.CompatMixinPlugin;
 import java.lang.management.ManagementFactory;
 import java.nio.file.*;
@@ -14,15 +14,18 @@ import org.objectweb.asm.util.Textifier;
 import org.objectweb.asm.util.TraceMethodVisitor;
 import static org.objectweb.asm.Opcodes.*;
 
-/** Exercise installed constructor linkage, without initializing mod registries or creating block entities. */
+/** Exercise installed constructor linkage, without initializing mod registries or creating real entities. */
 public final class CheckBlocks extends ClassLoader {
-    private static final String MIXIN = "com.cybersicilian.exile_core.mixin.compat.registry.BlockSuppliersMixin";
-    private static final String FLAG = "exilecraft.experiment.blockSuppliers";
-    private static final String PREFIX="exile$blockFactory$";
-    private static final String BASE="net/minecraft/world/level/block/entity/BlockEntity";
-    private static final String FACTORY="L"+BASE+"Type$BlockEntitySupplier;";
-    private static final String POS="net/minecraft/core/BlockPos";
-    private static final String STATE="net/minecraft/world/level/block/state/BlockState";
+    private static final boolean ENTITIES = Boolean.getBoolean("test.entities");
+    private static final String MIXIN = "com.cybersicilian.exile_core.mixin.compat.registry."
+            + (ENTITIES ? "EntitySuppliersMixin" : "BlockSuppliersMixin");
+    private static final String FLAG = "exilecraft.experiment." + (ENTITIES ? "entitySuppliers" : "blockSuppliers");
+    private static final String PREFIX = ENTITIES ? "exile$entityFactory$" : "exile$blockFactory$";
+    static final String BASE = ENTITIES ? "net/minecraft/world/entity/Entity" : "net/minecraft/world/level/block/entity/BlockEntity";
+    static final String INTERFACE = BASE + (ENTITIES ? "Type$EntityFactory" : "Type$BlockEntitySupplier");
+    private static final String FACTORY = "L" + INTERFACE + ";";
+    static final String POS = ENTITIES ? "net/minecraft/world/entity/EntityType" : "net/minecraft/core/BlockPos";
+    static final String STATE = ENTITIES ? "net/minecraft/world/level/Level" : "net/minecraft/world/level/block/state/BlockState";
     private static final String ARGS="(L"+POS+";L"+STATE+";)";
     private static final String SAM=ARGS+"L"+BASE+";";
     private static final List<Object> registered=new ArrayList<>();
@@ -59,6 +62,10 @@ public final class CheckBlocks extends ClassLoader {
             assert plugin.shouldApplyMixin(name, MIXIN);
             System.clearProperty(FLAG);
             assert !plugin.shouldApplyMixin(name, MIXIN);
+            String other = "exilecraft.experiment." + (ENTITIES ? "blockSuppliers" : "entitySuppliers");
+            System.setProperty(other, "true");
+            assert !plugin.shouldApplyMixin(name, MIXIN);
+            System.clearProperty(other);
         }
         boolean compact = !Boolean.getBoolean("test.standard");
         System.setProperty("exilecraft.compact", Boolean.toString(compact));
@@ -93,6 +100,10 @@ public final class CheckBlocks extends ClassLoader {
         m.instructions.accept(new TraceMethodVisitor(text));
         return text.getText().toString();
     }
+    private static boolean transform(ClassNode node) {
+        return ENTITIES ? RegistrySuppliers.Entities.apply(node) : RegistrySuppliers.BlockEntities.apply(node);
+    }
+
     private static void guards(byte[] bytes) {
         for(int i=0;i<8;i++) {
             var n=node(bytes);
@@ -107,6 +118,11 @@ public final class CheckBlocks extends ClassLoader {
                 case 5 -> m.name="wrongMethod";
                 case 6 -> n.methods.add(new MethodNode(ACC_STATIC, PREFIX+"select0", "()V", null, null));
                 case 7 -> {
+                    if (ENTITIES) {
+                        var copy = sites(m).stream().filter(x -> !x.bsmArgs[1].equals(site.bsmArgs[1])).findFirst().orElseThrow();
+                        site.bsmArgs = copy.bsmArgs.clone();
+                        break;
+                    }
                     if (!n.name.equals("dev/shadowsoffire/apotheosis/Apoth$Tiles")) continue;
                     var boss=sites(m).stream().filter(x -> ((Handle)x.bsmArgs[1]).getOwner()
                             .endsWith("$BossSpawnerTile")).findFirst().orElseThrow();
@@ -117,13 +133,13 @@ public final class CheckBlocks extends ClassLoader {
             }
             int count=n.methods.size();
             String original=trace(m);
-            assert !BlockEntities.apply(n);
+            assert !transform(n);
             assert count==n.methods.size() && original.equals(trace(m));
         }
     }
 
     private static final Set<String> eager=new TreeSet<>();
-    private static int groups;
+    private static int groups, eagerSites;
     private static final List<Integer> widths=new ArrayList<>();
 
     // Extract factory expressions without running arbitrary mod setup. Preserve the actual generated
@@ -151,7 +167,10 @@ public final class CheckBlocks extends ClassLoader {
                 m.instructions.remove(slot);
                 m.instructions.set(op,sites.get(index++).clone(null));
             } else if (selected(op)) {
-                if(patch) eager.add(((Handle)((InvokeDynamicInsnNode)op).bsmArgs[1]).getOwner());
+                if(patch) {
+                    eager.add(((Handle)((InvokeDynamicInsnNode)op).bsmArgs[1]).getOwner());
+                    eagerSites++;
+                }
                 init.instructions.add(op.clone(null));
                 index++;
             } else continue;
@@ -199,15 +218,14 @@ public final class CheckBlocks extends ClassLoader {
         return writer.toByteArray();
     }
 
-    private static void applyAccess() throws Exception {
-        String type = "net/minecraft/world/entity/Entity";
-        String rule = "public-f " + type.replace('/', '.') + " setRemoved(Lnet/minecraft/world/entity/Entity$RemovalReason;)V";
-        assert Files.readString(Path.of("access")).equals(rule);
+    private static void applyAccess(String file, String type, String method) throws Exception {
+        String rule = "public-f " + type.replace('/', '.') + " " + method;
+        assert Files.readString(Path.of(file)).equals(rule);
         try (var in = getSystemResourceAsStream(type + ".class")) {
             var target = node(in.readAllBytes());
             var methods = target.methods.stream().filter(m -> rule.endsWith(" " + m.name + m.desc)).toList();
             assert methods.size() == 1 && methods.getFirst().access == (ACC_PUBLIC | ACC_FINAL);
-            methods.getFirst().access = ACC_PUBLIC;
+            methods.getFirst().access &= ~ACC_FINAL;
             var writer = new ClassWriter(0);
             target.accept(writer);
             var output = Path.of(type + ".class");
@@ -218,7 +236,10 @@ public final class CheckBlocks extends ClassLoader {
 
     public static void main(String[] args) throws Throwable {
         if (args[0].equals("access")) {
-            applyAccess();
+            applyAccess("access", "net/minecraft/world/entity/Entity",
+                    "setRemoved(Lnet/minecraft/world/entity/Entity$RemovalReason;)V");
+            if (ENTITIES) applyAccess("dimensions", "net/minecraft/world/entity/LivingEntity",
+                    "getDimensions(Lnet/minecraft/world/entity/Pose;)Lnet/minecraft/world/entity/EntityDimensions;");
             return;
         }
         boolean patch=args[0].equals("patch");
@@ -233,13 +254,26 @@ public final class CheckBlocks extends ClassLoader {
             try(var stream=getSystemResourceAsStream(pin[0]+".class")) { bytes=stream.readAllBytes(); }
             guards(bytes);
             var woven=node(transformer.transformClassBytes(owner,owner,bytes));
-            if(patch) assert !BlockEntities.apply(woven);
+            if(patch) assert !transform(woven);
             files.put(owner,isolate(node(bytes),woven,Integer.parseInt(pin[3]),patch));
         }
         Files.write(Path.of("targets-"+args[0]),expected);
         if(patch) Files.write(Path.of("eager"),eager);
         if(!Boolean.getBoolean("test.cold")) {
             for(String name:List.of(BASE,POS,STATE)) Class.forName(name.replace('/','.'),false,CheckBlocks.class.getClassLoader()).getDeclaredConstructors();
+        }
+        var owners = new TreeSet<String>();
+        files.keySet().forEach(name -> owners.add(name.replace('.', '/')));
+        var links = ENTITIES ? AttributeLinks.collect(expected, owners) : Set.<String>of();
+        if (ENTITIES) {
+            var living = Living.targets(expected);
+            Files.write(Path.of("living-" + args[0]), living);
+            links.addAll(living);
+            if (patch) {
+                assert eager.containsAll(links) : "early targets deferred";
+                assert eagerSites == 274 && groups == 9;
+            }
+            Files.write(Path.of("links-" + args[0]), links);
         }
         var meta=ManagementFactory.getMemoryPoolMXBeans().stream().filter(p->p.getName().equals("Metaspace")).findFirst().orElseThrow();
         var classes=ManagementFactory.getClassLoadingMXBean();
@@ -257,6 +291,12 @@ public final class CheckBlocks extends ClassLoader {
         long cpu=clock.getCurrentThreadCpuTime()-start;
         long used=meta.getUsage().getUsed()-before, delta=classes.getTotalLoadedClassCount()-loaded;
         System.out.println("REGISTERED");
+        long early = used;
+        if (ENTITIES) {
+            for (var name : links) Class.forName(name.replace('/', '.'), false, CheckBlocks.class.getClassLoader());
+            early = meta.getUsage().getUsed() - before;
+            System.out.println("ATTRIBUTES");
+        }
         int n=expected.size();
         assert registered.size()==n;
         var times=new long[n];
@@ -284,13 +324,13 @@ public final class CheckBlocks extends ClassLoader {
         long full=meta.getUsage().getUsed()-before;
         var kinds=new HashSet<Class<?>>();
         for(var item:registered) kinds.add(item.getClass());
-        assert kinds.size()==(patch?groups+eager.size():n);
+        assert kinds.size()==(patch?groups+eagerSites:n);
         Arrays.sort(times);
         Arrays.sort(repeats);
         System.out.println(String.format(Locale.ROOT,"WARM %s resolutionMs=%.3f repeatMs=%.3f maxRepeatMs=%.3f",
                 args[0],Arrays.stream(times).sum()/1e6,Arrays.stream(repeats).sum()/1e6,repeats[n-1]/1e6));
-        System.out.println(String.format(Locale.ROOT,"RESULT %s sites=%d classes=%d factories=%d meta=%d allMeta=%d registerMs=%.2f p95Ms=%.3f maxMs=%.3f%n",
-                args[0],n,delta,kinds.size(),used,full,cpu/1e6,times[(int)(n*0.95)]/1e6,times[n-1]/1e6));
+        System.out.println(String.format(Locale.ROOT,"RESULT %s sites=%d classes=%d factories=%d meta=%d earlyMeta=%d allMeta=%d registerMs=%.2f p95Ms=%.3f maxMs=%.3f%n",
+                args[0],n,delta,kinds.size(),used,early,full,cpu/1e6,times[(int)(n*0.95)]/1e6,times[n-1]/1e6));
         Dispatch.check(files,expected,registered);
     }
 }

@@ -2,7 +2,7 @@
 
 [Memory #3709](https://github.com/cybersicilian/exilecraft/issues/3709) · [Release checks](play-measurements.md) · [Class and texture diagnostics](compact-residency.md)
 
-These fourteen independent client trials are off by default. Compact accepts the individual
+These fifteen independent client trials are off by default. Compact accepts the individual
 flags below. Standard additionally needs `-Dexilecraft.experiment.shared=true`
 ([shared trials](content-consolidation.md)). They use Exile Core
 and the stock pack pins. No launcher setting, registry entry, asset, mod or heap limit
@@ -19,6 +19,7 @@ changes. Omit the property and relaunch to disable each trial.
 | `-Dexilecraft.experiment.menuScreens=true` | NeoForge 21.1.267, defer 298 screens from 23 mods | First menu latency |
 | `-Dexilecraft.experiment.deferredScreens=true` | Oritech 1.2.14, link typed factories on first use | First menu latency and extra wrappers after all menus open |
 | `-Dexilecraft.experiment.registrySuppliers=true` | NeoForge 21.1.267, shared block and item factory classes | Registry compatibility, first invocation |
+| `-Dexilecraft.experiment.entitySuppliers=true` | NeoForge 21.1.267, [defer selected nonliving entities](#deferred-nonliving-entity-factories) | First spawn or projectile latency |
 | `-Dexilecraft.experiment.blockSuppliers=true` | NeoForge 21.1.267, defer block entity classes across 18 mods | First chunk latency |
 | `-Dexilecraft.experiment.quadFaces=true` | FerriteCore 7.0.3, share identical baked faces | Extra bake CPU, object identity and cache mutations |
 | `-Dexilecraft.experiment.faceOrder=true` | NeoForge 21.1.267, [skip redundant face sorting](#avoiding-redundant-face-sorting) | Corner order and UV compatibility |
@@ -371,6 +372,88 @@ Check registry IDs, saved NBT, placement, rendering, ticking, unloading, reload
 and reconnect. Measure physical footprint and frame times on matched live
 visits in both profiles. Collect class logs separately. Reject regressions in
 first-chunk latency, FPS or frame pacing even if startup improves.
+
+## Deferred nonliving entity factories
+
+The client trial `entitySuppliers` applies to 210 of 484 constructor sites
+in eight pinned mods. Of 480 distinct target classes, 331 linked during the
+isolated registration test. That left **149 unloaded**, saving 3.23–3.24 MiB
+of used Metaspace. Linking everything reduced the difference to 0.22–0.24 MiB.
+Other startup code could already have loaded these classes.
+
+| Owner | Distinct classes selected | Still unloaded at registration in the private replay |
+|---|---:|---:|
+| Goety | 115 | 72 |
+| Create Big Cannons | 20 | 20 |
+| Ars Nouveau | 19 | 15 |
+| Ice and Fire CE | 19 | 12 |
+| Botania | 14 | 12 |
+| The Factory Must Grow | 8 | 8 |
+| Create Things and Misc | 7 | 7 |
+| The Sift | 6 | 3 |
+
+The [survey](#where-deferral-can-help) includes repeated constructors and
+methods outside static initialization. A wider 12-mod test with 640 targets
+saved about 14 MiB after loading 362 classes with direct references in
+registration or attribute handlers. That shortcut missed indirect users.
+Resolving Twilight Forest's Yeti took 26 ms in one reverse-order pass.
+Expanding the scan to 15 pinned mods identified 433 LivingEntity subclasses
+by ancestry and 19 further directly referenced classes. The narrower
+selection keeps all of them eager. A subsequent nine-mod test still saw a
+9.7 ms first lookup for a Create contraption. Leave Create's own registration
+untouched. Keep the Botania mana minecart, Ars spell wall, cannon carriage,
+pitch-oriented contraption and machine-gun projectile eager too.
+
+The same two-argument factory emitter now serves block entities and entities.
+Each captured slot selects the original constructor with the same arguments.
+The two trials have independent client markers and switches. For entities,
+each pin also checks SHA-256 over the ordered internal constructor owner names,
+encoded as UTF-8 with a zero byte after every name. Each pair of zero-based
+indices selects a range including its start and excluding its end, among
+eligible constructor expressions only. A changed name, order, count or
+unsupported shape bypasses the rewrite. No hierarchy scan runs in the game.
+
+### Checking the entity replay
+
+Use the same Java 21 and private .7 Compact snapshot as the block factory test.
+
+```sh
+~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-block-suppliers.sh "$GAME" --entities
+~/.local/bin/agent-check --gib 1 -- bash tools/perf/check-block-suppliers.sh "$GAME" --entities --cold
+```
+
+| Shared checkout, original → trial | Forward, common types preloaded | Reverse, cold |
+|---|---:|---:|
+| Distinct factory classes | 484 → 283 | 484 → 283 |
+| Metaspace saved at registration, MiB | 3.23 | 3.24 |
+| Saved after all constructor links, MiB | 0.22 | 0.24 |
+| First lookup p95 thread CPU, ms | 0.004 → 0.906 | 0.003 → 0.818 |
+| Slowest lookup thread CPU, ms | 0.534 → 2.009 | 0.709 → 2.580 |
+
+The fixture verifies archive hashes and reproduces the pinned Ars Nouveau
+and Ice and Fire access rules on private class copies. It checks both profile
+gates, changed pins, an altered constructor with an unchanged site count,
+argument order, distinct factories, exception propagation and original call
+order. It loads the 267 living classes and direct attribute and registration
+references without initialization as a separate checkpoint. All were already
+linked in these eight owners. Every run makes 15,972 calls with inert
+constructors. Real classes are resolved separately without spawning entities.
+The Metaspace readings exclude transformation and game initialization.
+Latency varies with link order, compilation and other work.
+
+Keep this disabled. After #3750 clearance, compare observed target loads at
+title, join and rejoin with the [class log](compact-residency.md). In separate
+timed visits, measure first launches of volleys, cannon shells, spells and
+contraptions, reload, save restoration, p95/p99 frame times and total process
+footprint. Check both client profiles and a local world. Reject any first-use
+stalls, rendering differences or FPS loss.
+
+The regression replays on the same checkout still deferred 554 of 580
+block entity targets in both orders. One forward block entity lookup took
+7.83 ms, so the existing first-chunk latency check remains important.
+The separate block and item patch still handled 15,699 sites with 209
+supplier classes. Do not add the three tests' Metaspace deltas together.
+Their class dependencies overlap.
 
 ## Model keys during baking
 

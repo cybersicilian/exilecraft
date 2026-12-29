@@ -6,10 +6,10 @@ import static org.objectweb.asm.Opcodes.*;
 
 /** Execute the extracted factory expressions a second time with inert, instrumented constructors. */
 public final class Dispatch extends ClassLoader {
-    private static final String BASE = "net/minecraft/world/level/block/entity/BlockEntity";
-    private static final String FACTORY = BASE + "Type$BlockEntitySupplier";
-    private static final String POS = "net/minecraft/core/BlockPos";
-    private static final String STATE = "net/minecraft/world/level/block/state/BlockState";
+    private static final String BASE = CheckBlocks.BASE;
+    private static final String FACTORY = CheckBlocks.INTERFACE;
+    private static final String POS = CheckBlocks.POS;
+    private static final String STATE = CheckBlocks.STATE;
     private static final String ARGS = "(L" + POS + ";L" + STATE + ";)";
     private static final IllegalStateException ERROR = new IllegalStateException();
     private static Object pos, state, last;
@@ -56,7 +56,8 @@ public final class Dispatch extends ClassLoader {
         var s = loader.stub(STATE, false);
         var factory = loader.stub(FACTORY, false);
         var types = new ArrayList<Class<?>>();
-        for (var name : expected) types.add(loader.stub(name, true));
+        var stubs = new HashMap<String, Class<?>>();
+        for (var name : expected) types.add(stubs.computeIfAbsent(name, k -> loader.stub(k, true)));
         int n = expected.size(), offset = registered.size();
         for (var entry : files.entrySet()) {
             byte[] body = entry.getValue();

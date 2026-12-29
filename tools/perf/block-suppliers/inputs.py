@@ -1,4 +1,4 @@
-"""Resolve only the pinned block entity dependencies and the one client marker."""
+"""Resolve the pinned dependencies and client marker for one factory family."""
 import hashlib
 import json
 from pathlib import Path
@@ -7,9 +7,10 @@ import tomllib
 from zipfile import ZipFile
 from email.parser import BytesParser
 
-source, root, game, out = map(Path, sys.argv[1:])
+source, root, game, out = map(Path, sys.argv[1:5])
+entities = sys.argv[5] == "true"
 config = json.loads((source / "mods/exile-core/src/main/resources/exile_core.compat.mixins.json").read_text())
-marker = "registry.BlockSuppliersMixin"
+marker = "registry.EntitySuppliersMixin" if entities else "registry.BlockSuppliersMixin"
 assert config["client"].count(marker) == 1 and marker not in config["mixins"]
 selected = {k: config[k] for k in ("required", "minVersion", "package", "plugin", "compatibilityLevel")}
 selected["mixins"] = [marker]
@@ -35,6 +36,19 @@ owners = {
     "oritech": [("rearth/oritech/init/BlockEntitiesContent", 61)],
 }
 dependencies = {"ae2", "architectury-api", "cucumber", "curios", "geckolib", "glodium", "kotlin-for-forge", "neomantle", "placebo", "voltaic"}
+if entities:
+    owners = {
+        "iceandfire-ce": [("com/iafenvoy/iceandfire/registry/IafEntities", 47)],
+        "ars-nouveau": [("com/hollingsworth/arsnouveau/setup/registry/ModEntities", 47)],
+        "botania": [("vazkii/botania/common/entity/BotaniaEntities", 18)],
+        "create-misc-and-things": [("net/mcreator/createatam/init/CreateThingsAndMiscModEntities", 10)],
+        "create-big-cannons": [("rbasamoyai/createbigcannons/index/CBCEntityTypes", 23)],
+        "goety": [("com/Polarice3/Goety/common/entities/ModEntityType", 311)],
+        "mielons-the-sift": [("mielon/thesift/entity/ModEntities", 20)],
+        "tfmg-community-edition": [("com/drmangotea/tfmg/registry/TFMGEntityTypes", 8)],
+    }
+    dependencies = {"architectury-api", "create", "curios", "geckolib", "kotlin-for-forge", "rpl", "uranus"}
+archives = []
 with (out / "inputs").open("w") as inputs, (out / "targets").open("w") as targets:
     for name in sorted(owners.keys() | dependencies):
         pin = tomllib.loads((root / "pack/mods" / (name + ".pw.toml")).read_text())
@@ -50,6 +64,7 @@ with (out / "inputs").open("w") as inputs, (out / "targets").open("w") as target
         print(jar, file=inputs)
         if name not in owners:
             continue
+        archives.append(str(jar))
         with ZipFile(jar) as z:
             info = tomllib.loads(z.read("META-INF/neoforge.mods.toml").decode())["mods"][0]
             version = info["version"]
@@ -59,6 +74,11 @@ with (out / "inputs").open("w") as inputs, (out / "targets").open("w") as target
                 at = z.read("META-INF/accesstransformer.cfg").decode().splitlines()
                 [rule] = [x for x in at if x.startswith("public-f net.minecraft.world.entity.Entity setRemoved(")]
                 (out / "access").write_text(rule.partition("#")[0].strip())
+            if name == "iceandfire-ce":
+                at = z.read("META-INF/accesstransformer.cfg").decode().splitlines()
+                [rule] = [x for x in at if x.startswith("public-f net.minecraft.world.entity.LivingEntity getDimensions(")]
+                (out / "dimensions").write_text(rule.partition("#")[0].strip())
             for cls, count in owners[name]:
                 z.getinfo(cls + ".class")
                 print(cls, info["modId"], version, count, sep="\t", file=targets)
+(out / "owners").write_text("\n".join(archives))
