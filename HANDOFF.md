@@ -67,7 +67,6 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · [Nightly .9 source cut](https://github.com/cybersicilian/exilecraft/issues/3798)** · 34 contributions. Recheck night9/check.py, check_reviews.py and stitch.py HEAD at cut. Use combined-3798.json overlay order, rebuild both sides with the server fixes, verify gameplay. Ledger regenerated against 470 indexed inputs.
 
-
 **2026-12-29 · #3709** · [Runtime object sizes](docs/state-memory.md#runtime-object-sizes), [codecs](docs/state-memory.md#property-mappings-after-first-use) and [terrain sampling](docs/atlas-rows.md#terrain-correction-after-8) stay opt-in. Check unopened maps, saves, seams, RAM and FPS after #3750.
 
 **2026-12-29 · Acts 0–3 #3809** · Working machinery, freight, commerce and storage choices. 45 route and guidance checks passed. Survival pending in #3798.
@@ -97,7 +96,6 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 **2026-12-29 · [Village shelter #3790](https://github.com/cybersicilian/exilecraft/issues/3790)** · Humble settlements use wattle doors and straw beds. Straw bed heads count as homes. Furniture remains recoverable. 12 locality tests and 187 layouts across 15 regions passed. Check resident claims and theft in Survival.
 
 **2026-12-29 · Ledger #3793** · Left chapter tabs and separate Notes / Checklist. Live check pending.
-
 
 **2026-12-29 · [Bench recipes #3802](https://github.com/cybersicilian/exilecraft/issues/3802)** · The world Ledger uses the active cells of general benches up to 6×6. Bare wood marks locked cells. Targeted Java 21, 16 tests and an offline Ledger fixture passed. Combined client pending.
 
@@ -474,8 +472,8 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-29 06:50 MST** · codex-mcp-client · `h-284476` — #3709 Private JFR counts deferred maps and accounts for JVM headers. **Next:** After #3750 verify RAM, FPS and reloads in both profiles.
 - **2026-12-29 06:50 MST** · codex-mcp-client · `h-babb74` — #3798 15e102e01a pipelines nearby reads, coalesces search and defers Make Now. **Next:** Check both inventories, search close and cold Ledger in paired .9.
 - **2026-12-29 06:47 MST** · codex-mcp-client · `h-7217e7` — #3798 Cave, sea and dimension sprites in a1855f67ec. **Next:** Review reefs and crystal nests in .9.
-- **2026-12-29 06:47 MST** · codex-mcp-client · `h-7cfc42` — #3809 Landfall through Act 3 rewards working machines, movement and stocked stores. **Next:** Nightly .9 #3798 owner to verify Survival witnesses, old saves, load and transmission on both networks. **Issues:** opened #3809.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-29 06:47 MST** · codex-mcp-client · `h-7cfc42` — #3809 Landfall through Act 3 rewards working machines, movement and stocked stores. **Next:** Nightly .9 #3798 owner to verify Survival witnesses, old saves, load and transmission on both networks. **Issues:** opened #3809.
 - **2026-12-29 06:47 MST** · codex-mcp-client · `h-3135d6` — #3709 inline fields in template block maps on both profiles. **Next:** #3798 include the main commit with the memory receipt.
 - **2026-12-29 06:46 MST** · codex-mcp-client · `h-38c691` — #3798 Skill blurbs landed in a2cd737693. **Next:** Release owner to check Ledger, forms and /exile skill in combined .9 client under #3798.
 - **2026-12-29 06:44 MST** · codex-mcp-client · `h-9333f2` — #3807 Seven household pairs for lodges, sheepfolds and settler capitals. **Next:** Run HomecraftGameTest and check both tiers in fresh structures during .9 acceptance. **Issues:** opened #3807.
