@@ -214,6 +214,39 @@ public final class TownShopGameTest {
         else helper.succeed();
     }
 
+    @GameTest(template = "empty", batch = "town_shop_news")
+    public static void marketNewsReadsTheSameLotsWithoutOpeningShops(GameTestHelper helper) {
+        Shop1 s = shop(helper, "butcher");
+        ServerPlayer p = customer(helper, 0);
+        while (TownStock.take(helper.getLevel(), s.town(), "grain", 64, false) > 0) {
+            // Clear any neighbouring test stores before comparing the live window.
+        }
+        s.market().setStock("grain", 0);
+        s.market().setStock("meat", 40);
+        s.town().waresDay = s.town().settlement.day - 1;
+        s.town().waresSold.put("yesterday", 1);
+        TownStock.refresh(helper.getLevel(), s.town());
+        double before = s.market().stock("meat");
+        var prices = MarketNews.prices(p, s.town()).items();
+        if (s.market().stock("meat") != before || s.market().treasury() != TREASURY
+                || !s.town().waresSold.containsKey("yesterday")) {
+            helper.fail("a remote read changed stock, treasury or daily counters");
+            return;
+        }
+        var window = TownShop.open(helper.getLevel(), s.person().id, p);
+        for (var lot : window.lots().values()) {
+            var book = prices.get(goods(lot.commodity()));
+            boolean buy = lot.side() == com.cybersicilian.exile_commons.economy.ShopLots.Side.SELLS;
+            var quote = book == null ? null : buy ? book.buy() : book.sell();
+            if (quote == null || quote.price() != lot.copper() || quote.units() != lot.units() || quote.lots() != lot.uses()) {
+                helper.fail("card and shop disagree for " + lot.commodity());
+                return;
+            }
+        }
+        if (window.lots().size() != 2) helper.fail("expected the herder's two sides");
+        else helper.succeed();
+    }
+
     /** A batch of its own: grain in other tests' chests on the town's ground filled its want, so the herder bought none (#2917). */
     @GameTest(template = "empty", batch = "town_shop_herder")
     public static void aHerderSellsMeatAndBuysGrainAtTheMarketsPrices(GameTestHelper helper) {

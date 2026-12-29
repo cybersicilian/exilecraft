@@ -55,6 +55,8 @@ public final class ExileCommons {
         modBus.addListener(CommonsRegistries::capabilities);
         modBus.addListener(RoomViewNetwork::register);
         modBus.addListener(com.cybersicilian.exile_commons.world.TownBook::register);
+        modBus.addListener(com.cybersicilian.exile_commons.world.MarketNews::register);
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_commons.world.MarketNews::tick);
         modBus.addListener(com.cybersicilian.exile_commons.world.Coaches::register);   // coaches between towns
         modBus.addListener(com.cybersicilian.exile_commons.world.MarketBoard::register);   // the market board's prices (#2123)
         modBus.addListener(com.cybersicilian.exile_commons.resident.LodgingNetwork::register); // a lodger's board of towns

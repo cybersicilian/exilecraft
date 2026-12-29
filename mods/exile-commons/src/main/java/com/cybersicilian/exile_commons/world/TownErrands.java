@@ -428,6 +428,9 @@ public final class TownErrands {
         Component town = x.from() == null ? Component.empty() : SettlementData.get(player.server).town(x.from())
                 .filter(t -> t.settlement.name != null).<Component>map(t -> Component.literal(t.settlement.name)).orElse(Component.empty());
         Component to = x.to() == null || x.from() == null ? Component.empty() : TownCarries.name(player.server, x.to(), x.from());
+        // Only a named, intelligible destination, never the pool of possible tasks.
+        if (x.from() != null && !town.getString().isBlank() && !TownTongues.needsGating(player, a.town()))
+            TownBook.mention(player, x.from());
         MutableComponent request = Component.translatable(formKey(a), a.remaining(), what, days, town, to);
         if (x.to() != null) request.append(" ").append(Component.translatableWithFallback(
                 "exile_commons.errand.shipment.pay", "On delivery: %s copper.", x.pay()));

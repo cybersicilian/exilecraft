@@ -126,22 +126,37 @@ public final class TownBook {
                         () -> com.cybersicilian.exile_commons.client.TownsPage.accept(v)));
     }
 
+    private static final String MENTIONS = "exile_commons:market_mentions";
+
     private static CompoundTag visits(ServerPlayer player) {
+        return remembered(player, VISITS);
+    }
+
+    private static CompoundTag remembered(ServerPlayer player, String record) {
         return player.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG)
-                .getCompound(VISITS).getCompound(Characters.id(player).toString());
+                .getCompound(record).getCompound(Characters.id(player).toString());
     }
 
     /** Remember neutral visits too, including towns without a Wilderness village structure. */
     public static void visit(ServerPlayer player, UUID town) {
+        remember(player, VISITS, town);
+    }
+
+    /** A destination named to this character grants market news only, never the town's Ledger pages. */
+    public static void mention(ServerPlayer player, UUID town) {
+        remember(player, MENTIONS, town);
+    }
+
+    private static void remember(ServerPlayer player, String record, UUID town) {
         CompoundTag root = player.getPersistentData();
         CompoundTag saved = root.getCompound(Player.PERSISTED_NBT_TAG);
-        CompoundTag all = saved.getCompound(VISITS);
+        CompoundTag all = saved.getCompound(record);
         String key = Characters.id(player).toString();
         CompoundTag known = all.getCompound(key);
         if (known.contains(town.toString())) return;
         known.putBoolean(town.toString(), true);
         all.put(key, known);
-        saved.put(VISITS, all);
+        saved.put(record, all);
         root.put(Player.PERSISTED_NBT_TAG, saved);
     }
 
@@ -152,15 +167,24 @@ public final class TownBook {
     }
 
     /** Existing saves: match discovered villages by name, dimension and ground, never by name alone. */
-    private static Map<String, List<CompoundTag>> villages(ServerPlayer p) {
+    private static Map<String, List<CompoundTag>> villages(ServerPlayer p, boolean rumours) {
         CompoundTag marks = p.getPersistentData().getCompound(LedgerPlaces.KEY);
         Map<String, List<CompoundTag>> found = new HashMap<>();
         for (String key : marks.getAllKeys()) {
             CompoundTag mark = marks.getCompound(key);
-            if ("village".equals(mark.getString("kind")))
+            if ("village".equals(mark.getString("kind")) || rumours && "rumour".equals(mark.getString("kind")))
                 found.computeIfAbsent(mark.getString("name"), n -> new ArrayList<>()).add(mark);
         }
         return found;
+    }
+
+    static java.util.function.Predicate<Town> markets(ServerPlayer p) {
+        var visited = visits(p);
+        var named = remembered(p, MENTIONS);
+        var places = villages(p, true);
+        var here = SettlementData.get(p.server).townAt(p.serverLevel(), p.blockPosition()).orElse(null);
+        return t -> t == here || visited.contains(t.settlement.id.toString()) || named.contains(t.settlement.id.toString())
+                || discovered(t, places.getOrDefault(t.settlement.name, List.of()));
     }
 
     static boolean discovered(Town t, List<CompoundTag> marks) {
@@ -182,7 +206,7 @@ public final class TownBook {
         Map<UUID, Integer> counts = new HashMap<>();
         for (var report : pending) counts.merge(report.town(), 1, Integer::sum);
         var known = visits(p);
-        var villages = villages(p);
+        var villages = villages(p, false);
         List<Known> towns = new ArrayList<>();
         for (Town t : data.towns()) {
             var s = t.settlement;

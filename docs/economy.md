@@ -200,6 +200,26 @@ stores, and a rich trade's folk drink better than a poor one's.
 
 ## What the player sees
 
+**Known Markets**
+
+Hover over an item to see what you can buy and sell in nearby towns, nearest first.
+Each price covers the number of items beside **Buy** or **Sell**. The lot count tells you how many
+times you can make that trade at the quoted price. For example, **Buy 4 for 12 garnets · 3 lots**
+means up to 12 items for 36 garnets. Press Shift for the next page of towns.
+
+Trade reaches 512 blocks at level 1, 1,280 at 50 and 2,048 at 99, measured across the ground in
+your dimension. Visiting a town, discovering its village, hearing a matching rumour, reading a
+coach destination or understanding an errand that names it can put its prices on the card.
+A mention alone leaves its Town Ledger pages private.
+
+These are today's list prices for your character, including shops outside business hours.
+The card compares prices per item and shows the best lot on each side. Merchants share stock,
+so the card never adds their quantities together. For loose goods sold over the counter it
+counts up to one stack, stopping when the price falls or the town runs short of beads.
+Prices refresh about every five seconds while you read. Stock, storage space, opening hours
+and a bargain struck at the counter can change what you actually trade.
+
+
 No chat or actionbar text, and no flat menus (docs/feedback.md, the diegetic-menu rule).
 
 - **Built:** the market counter's trays and the shop window show today's price. A need held in reserve shows as sold out.

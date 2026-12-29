@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-29 · [Known Markets #3826](https://github.com/cybersicilian/exilecraft/issues/3826)** · [Item cards](docs/economy.md#what-the-player-sees) compare shop lots in known towns within Trade range. Focused javac and 42 tests passed. Combined play pending.
+
 **2026-12-29 · [Field Guide #3817](https://github.com/cybersicilian/exilecraft/issues/3817)** · [Player site](https://mc.iancaltabiano.com/wiki) and [Starfall Wiki](https://cybersicilian.github.io/exilecraft/field-guide.html) live. 20 sections, 411 walkthroughs. Edit `tools/wiki/field/`. Source `82b6f93f96`. Public search, 52 HTTP checks and 10 browser views passed.
 
 **2026-12-29 · #3755** · [Field Guide](http://exo/office/o-75df57919f73) covers 92 builds. [Siegecraft](http://exo/office/o-2704646251d3) adds two offline trials. A098 lists 20 repeats and 116 open BC27 checks.
@@ -169,6 +171,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 [28 December checks for towns, quest marks, bladder, meadow art, households, Veil, Ponder and crafting](docs/handoff/checks-2026-12-28-towns.md)
 
 ## Triage
+
+- Human, S, #3826 — Compare two characters’ market cards against the town counter in the combined client.
 
 - Blocked, M, #3755 — Check material supply and raids in Survival when the game slot clears.
 
@@ -322,6 +326,10 @@ Some batches of a mod's GameTests only: `EXILE_GAMETEST_BATCHES=<prefix>,<prefix
 the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Exilecraft-BC27-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Private Linux hosting is documented in [server/README.md](server/README.md). No host has been provisioned.
 
 ## Open work
+
+- [#3829](https://github.com/cybersicilian/exilecraft/issues/3829) — Explore cargo quantities and price changes across lots.
+
+- [#3826](https://github.com/cybersicilian/exilecraft/issues/3826) — Run town_shop_news and town_ledger, then check prices, stock depletion, range, language, Shift paging and timing in play.
 
 - [#3774](https://github.com/cybersicilian/exilecraft/issues/3774) — Check 116 BC27 procedures without direct coverage and repeat the flagged trials in play.
 

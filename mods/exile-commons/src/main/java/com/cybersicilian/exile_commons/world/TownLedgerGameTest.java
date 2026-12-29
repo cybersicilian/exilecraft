@@ -126,6 +126,35 @@ public final class TownLedgerGameTest {
                 h.fail("a warrant or a guessed id must not reveal an unknown town");
                 return;
             }
+            if (TownBook.markets(reader).test(unknown)) {
+                h.fail("a known namesake must not expose a second market");
+                return;
+            }
+            TownBook.mention(reader, unknown.settlement.id);
+            if (!TownBook.markets(reader).test(unknown) || TownBook.markets(other).test(unknown)
+                    || TownBook.view(reader, read, false, TownBook.Tab.TOWN).towns().stream()
+                            .anyMatch(e -> e.id().equals(unknown.settlement.id))) {
+                h.fail("a mention reveals only market news and only to its listener");
+                return;
+            }
+            var pin = new net.minecraft.nbt.CompoundTag();
+            pin.putString("kind", "rumour");
+            pin.putString("name", "Old Bell");
+            pin.putInt("x", unknown.center.getX());
+            pin.putInt("z", unknown.center.getZ());
+            pin.putString("dim", "test:elsewhere");
+            var marks = new net.minecraft.nbt.CompoundTag();
+            marks.put("rumour:1", pin);
+            other.getPersistentData().put(com.cybersicilian.exile_core.ledger.LedgerPlaces.KEY, marks);
+            if (TownBook.markets(other).test(unknown)) {
+                h.fail("a rumour from another dimension exposed this town");
+                return;
+            }
+            pin.putString("dim", unknown.dimension);
+            if (!TownBook.markets(other).test(unknown)) {
+                h.fail("the named, pinned market must be visible");
+                return;
+            }
             TownBook.visit(reader, unknown.settlement.id);
             var known = TownBook.view(reader, new TownBook.Read(unknown.settlement.id, 0, 44), true, TownBook.Tab.TOWN);
             if (!known.selected().equals(unknown.settlement.id) || known.lines().stream()

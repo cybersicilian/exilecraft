@@ -1,5 +1,13 @@
 # Design calls from the progression ledger
 
+## Known Markets (#3826)
+
+Trade already grows through buying, selling and haggling. Use its trained level for the reach of
+[market news](../economy.md#what-the-player-sees), from a nearby town at 512 blocks to the normal
+errand radius of 2,048. Keep rumour pins and named destinations separate from full visits. Compare
+whole lots by unit price, then by available volume. Read the same offers as the shop, including
+import costs and customer adjustments. A quote moves no goods and grants no remote trading rights.
+
 ## Bookcase Storage (#3824)
 
 Use a book on an open spot to shelve it. Use an empty hand on a spine to take that volume back.

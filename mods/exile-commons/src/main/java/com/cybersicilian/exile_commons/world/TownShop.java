@@ -174,6 +174,15 @@ public final class TownShop {
 
     private static Stall price(ServerLevel level, SettlementData.Town town, Townsperson p, @Nullable Player customer,
                                Map<UUID, ShopRoster.Kind> roster, @Nullable Townsperson keeper) {
+        town.rollWares(town.settlement.day);
+        Stall stall = listPrices(level, town, p, customer, roster, keeper);
+        check(level, town, stall);
+        return stall;
+    }
+
+    /** Shared list prices. Remote readers must not refresh stores, reserve goods or advance daily counters. */
+    static Stall listPrices(ServerLevel level, SettlementData.Town town, Townsperson p, @Nullable Player customer,
+                            Map<UUID, ShopRoster.Kind> roster, @Nullable Townsperson keeper) {
         Stall stall = Stall.empty(level.getGameTime());
         Settlement s = town.settlement;
         UUID who = customer == null ? null : Characters.id(customer);
@@ -200,7 +209,6 @@ public final class TownShop {
             basket(stall, s, p, markup, exact, p == keeper);
         }
         if (customer instanceof ServerPlayer seller) priceHoard(stall, seller, s.market.treasury(), exact);
-        check(level, town, stall);
         return stall;
     }
 
@@ -428,7 +436,6 @@ public final class TownShop {
         if (def == null) return;
         Settlement s = town.settlement;
         def.goods().forEach(commodity -> offer(stall, s, commodity, ShopLots.Side.SELLS, price, exact));
-        town.rollWares(s.day);
         List<ResidentDefinition.Ware> wares = def.wares();
         for (int i = 0; i < wares.size(); i++) {
             ResidentDefinition.Ware ware = wares.get(i);
@@ -444,10 +451,13 @@ public final class TownShop {
         }
     }
 
+    private static int soldToday(SettlementData.Town town, String key) {
+        return town.waresDay == town.settlement.day ? town.waresSold.getOrDefault(key, 0) : 0;
+    }
+
     /** A trade's own stock beyond its product, what the town's act has opened ({@link ProfessionWares}, #549). */
     private static void professionWares(ServerLevel level, SettlementData.Town town, String profession, Stall stall,
                                         double price, boolean exact) {
-        town.rollWares(town.settlement.day);
         for (ProfessionWares.Offered w : ProfessionWares.today(level, town, profession)) {
             sellWare(stall, town, w.goods(), w.key(), w.perDay(), w.copper(), price, exact);
         }
@@ -460,7 +470,7 @@ public final class TownShop {
      * can't pay.
      */
     private static void buyWare(Stall stall, SettlementData.Town town, ProfessionWares.Wanted w, boolean exact) {
-        int left = w.perDay() - town.waresSold.getOrDefault(w.key(), 0);
+        int left = w.perDay() - soldToday(town, w.key());
         long copper = ShopLots.warePrice(w.copper(), town.settlement.market.level(), 1.0);
         if (left <= 0 || copper > town.settlement.market.treasury()) return;
         ShopLots.Coin pay = ShopLots.payout(copper, exact);
@@ -493,7 +503,7 @@ public final class TownShop {
     /** One of a specialist's own goods on offer, {@code perDay} a day under {@code key}, at its base price times {@code price}. */
     private static void sellWare(Stall stall, SettlementData.Town town, ItemStack goods, String key, int perDay, long base,
                                  double price, boolean exact) {
-        int left = perDay - town.waresSold.getOrDefault(key, 0);
+        int left = perDay - soldToday(town, key);
         if (goods.isEmpty() || left <= 0) return;
         long copper = ShopLots.warePrice(base, town.settlement.market.level(), price);
         List<ShopLots.Coin> coins = ShopLots.cost(copper, exact);

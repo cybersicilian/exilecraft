@@ -186,6 +186,7 @@ public final class Coaches {
             Cue.no(p, sign, Why.EMPTY);
         } else {
             PacketDistributor.sendToPlayer(p, new Stop(sign.immutable(), Purse.spendable(p), fares));
+            for (Fare fare : fares) TownBook.mention(p, fare.town());
         }
         return true;
     }
