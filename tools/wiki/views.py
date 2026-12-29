@@ -67,6 +67,7 @@ class Site:
             self.by_title[p["t"].lower()] = p
             for c in p.get("c") or []:
                 self.cats[c].append(p)
+        self.guide_links: dict[str, list[str]] = defaultdict(list)
         for g in w["guides"]:
             self.by_slug[g["s"]] = g
         self.acts = sorted((p for p in self.pages if p["k"] == "act"), key=lambda p: p["a"])
@@ -79,6 +80,18 @@ class Site:
         self.extra = extra or {}  # slug -> [(heading, html)] sections added by the site builder (the matrix)
 
     # ------------------------------------------------ links and slots
+    def category_label(self, name: str) -> str:
+        # Keep the old category slug so existing bookmarks and game links still work.
+        if name == "Backgrounds" and not self.w["meta"].get("reference"):
+            return "Classes"
+        return {"Town folk": "Townsfolk", "Loot chests": "Loot Chests", "Flora and fauna": "Flora and Fauna",
+                "Crafting stations": "Crafting Stations", "Alchemy ingredients": "Alchemy Ingredients"}.get(name, name)
+
+    def kind(self, p: Page) -> str:
+        if p["k"] == "background" and not self.w["meta"].get("reference"):
+            return "Class"
+        return "Resident" if p["k"] == "npc" else ONE.get(p["k"], p["k"])
+
     def href(self, slug: str) -> str:
         return f"{slug}.html"
 
@@ -89,7 +102,7 @@ class Site:
         """Prebuilt HTML from build.py links as href='#slug' and leaves <span class='il' data-i=...> placeholders."""
         def a(m: re.Match) -> str:
             s = m.group(2)
-            return f"href={m.group(1)}{self.href(s)}{m.group(1)}" if s in self.by_slug or s.startswith("cat-") else m.group(0)
+            return f"href={m.group(1)}{self.href(s)}{m.group(1)}" if s in self.by_slug or s.startswith(("cat-", "adv-")) or s == "advancements" else m.group(0)
         h = re.sub(r"href=(['\"])#([^'\"]+)\1", a, h or "")
 
         def il(m: re.Match) -> str:
@@ -110,7 +123,7 @@ class Site:
     def info(self, rid: str) -> dict:
         p = self.by_id.get(rid)
         it = self.w["items"].get(rid) or {}
-        return {"t": p["t"] if p else (it.get("t") or rid.split(":")[-1].replace("_", " ")), "s": p["s"] if p else it.get("s"),
+        return {"t": p["t"] if p else (it.get("t") or rid.split(":")[-1].replace("_", " ")), "s": p["s"] if p else (it.get("s") or self.w.get("ids", {}).get(rid)),
                 "sp": p.get("sp") if p else it.get("sp"), "k": p["k"] if p else "item"}
 
     def item_link(self, rid: str, n: Any = None) -> str:
@@ -152,6 +165,12 @@ class Site:
         return self.item_link(s["o"][0], s.get("n")) if s.get("o") else "?"
 
     def station_link(self, name: str) -> str:
+        name = name.strip("\x05\x06")  # older snapshots stored unresolved item tokens
+        if re.fullmatch(r"[a-z0-9_.-]+:[a-z0-9_./-]+", name):
+            info = self.info(name)
+            return self.link(info["s"], info["t"]) if info["s"] in self.by_slug else esc(info["t"])
+        if "_" in name:
+            name = name.replace("_", " ").title()
         p = self.by_title.get(str(name).lower()) or self.by_title.get(re.sub(r"^(Oritech|Create|Core) ", "", str(name)).lower())
         return self.link(p["s"], name) if p else esc(name)
 
@@ -207,7 +226,7 @@ class Site:
         rows = "".join(
             f'<tr><td>{self.item_link(d["id"])}</td><td class="num">{esc(d["n"])}</td><td><div class="chance"><div class="bar"><i style="width:{min(100, d["p"] * 100):.1f}%"></i></div>'
             f'<span class="num">{d["p"] * 100:.{1 if d["p"] < .1 else 0}f}%</span></div></td><td class="num">{esc(d["r"])}</td></tr>' for d in dr)
-        return (f'<h2>{esc(title)}</h2><div class="tw"><table class="wt"><thead><tr><th>Item</th><th>Quantity</th><th>Chance per roll</th><th>Rolls</th></tr></thead>'
+        return (f'<h2>{esc(title)}</h2><div class="tw"><table class="wt"><thead><tr><th>Item</th><th>Quantity</th><th>Chance per Roll</th><th>Rolls</th></tr></thead>'
                 f'<tbody>{rows}</tbody></table></div>')
 
     def act_link(self, a: Any) -> str:
@@ -216,7 +235,7 @@ class Site:
 
     def mod_link(self, m: str) -> str:
         p = self.mod_page.get(m)
-        return self.link(p["s"], self.w["mods"].get(m, m)) if p else esc(self.w["mods"].get(m, m))
+        return self.link(p["s"], p["t"]) if p else esc(self.w["mods"].get(m, m.replace("_", " ").title()))
 
     def infobox(self, p: Page, art: Callable[[str], str | None]) -> str:
         rows: list[str] = []
@@ -235,14 +254,15 @@ class Site:
         else:
             img = self.slot(p.get("sp"), p["t"], p["k"])
         grp("Details")
-        row("Type", esc(f'{ONE.get(p["k"], p["k"])} · {p["sub"]}' if p.get("sub") else ONE.get(p["k"], p["k"])))
-        if p.get("m") and p["m"] in self.w["mods"]:
+        row("Type", esc(self.sub(p)))
+        if p.get("m") and p["k"] != "mod" and (p["m"] in self.w["mods"] or p["m"] in self.mod_page):
             row("Mod", self.mod_link(p["m"]))
         if p.get("a") is not None and p["k"] != "act":
             row("Act", self.act_link(p["a"]))
         led = p.get("led") or {}
         if led.get("gate"):
-            row("Gate", esc(led["gate"]))
+            label = "Where to Look" if p["k"] == "structure" and not self.w["meta"].get("reference") else "Gate"
+            row(label, esc(led["gate"]))
         if p.get("min"):
             row("Mineral", esc(p["min"]))
         if p.get("fm"):
@@ -259,14 +279,14 @@ class Site:
             row("Calories", f'<b>{esc(f.get("calories"))}</b> kcal')
             row("Carbs · protein · fat", f'{esc(f.get("carbs"))} · {esc(f.get("protein"))} · {esc(f.get("fat"))}')
             row("Vitamins", esc(f.get("vitamins")))
-            row("Tier", esc(cap(f.get("tier"))))
-            row("Group", esc(cap(f.get("group"))))
+            row("Tier", esc(cap(f.get("tier")).replace("_", " ")))
+            row("Group", esc(cap(f.get("group")).replace("_", " ")))
         if p.get("ore"):
             o = p["ore"]
-            grp("Generation")
+            grp("Where to Mine")
             row("Height", f'Y {esc(o.get("min_y"))} to {esc(o.get("max_y"))}')
-            row("Vein size", esc(o.get("size")))
-            row("Veins per chunk", esc(o.get("count")))
+            row("Vein Size", esc(o.get("size")))
+            row("Veins per Chunk", esc(o.get("count")))
         if p.get("biome"):
             b = p["biome"]
             grp("Climate")
@@ -284,12 +304,12 @@ class Site:
                 row(cap(k) + " XP", esc(v))
         if led.get("station") or (led and self.w["meta"].get("reference")):
             grp("Progression" if not self.w["meta"].get("reference") else "Progression ledger")
-            lab = {"change": "Change", "mechanism": "How", "station": "Made at", "skill": "Skill", "level": "Skill level",
+            lab = {"change": "Change", "mechanism": "How", "station": "Made At", "skill": "Skill", "level": "Skill level",
                    "replaced_by": "Replaced by", "notes": "Notes", "family": "Ledger family"}
             for k, label in lab.items():
                 if not led.get(k):
                     continue
-                v = esc(led[k])
+                v = self.station_link(led[k]) if k == "station" else esc(led[k])
                 if k == "replaced_by" and re.fullmatch(r"[a-z0-9_]+:[a-z0-9_/]+", led[k]):
                     v = self.item_link(led[k])
                 if k == "skill" and (sp := self.by_title.get(led[k].lower())):
@@ -299,7 +319,7 @@ class Site:
         return f'<aside class="ib"><div class="ib-h">{esc(p["t"])}</div><div class="ib-img">{img}</div><table>{"".join(rows)}</table>{rid}</aside>'
 
     def sub(self, p: Page) -> str:
-        return " · ".join(x for x in (ONE.get(p["k"], p["k"]), p.get("sub") if p.get("sub") and p["k"] != "item" else None) if x)
+        return " · ".join(x for x in (self.kind(p), p.get("sub") if p.get("sub") and p["k"] != "item" else None) if x)
 
     def listing(self, pages: list[Page], letters: bool = False, cols: tuple[str, ...] = ("type", "act", "mod")) -> str:
         """A scannable table of pages: icon and name, then type, act and mod. data-a lets wiki.js filter by act."""
@@ -322,6 +342,23 @@ class Site:
     def navbox(self, key: str, cur: str) -> str:
         n = self.w["navs"].get(key)
         if not n or not n.get("g"):
+            return ""
+        if not self.w["meta"].get("reference") and sum(len(items) for _, items in n["g"]) > 24:
+            # The breadcrumb and category links carry the full list. Keep just the neighbours here.
+            for lab, items in n["g"]:
+                for i, (slug, _) in enumerate(items):
+                    if slug != cur:
+                        continue
+                    links = []
+                    if i:
+                        prev, title = items[i - 1]
+                        links.append(self.link(prev, "← " + title))
+                    if i + 1 < len(items):
+                        nxt, title = items[i + 1]
+                        links.append(self.link(nxt, title + " →"))
+                    if not links:
+                        return ""
+                    return f'<nav class="related"><b>{esc(self.category_label(n["t"]))}</b> · {" · ".join(links)}</nav>'
             return ""
         rows = "".join(
             f'<div class="nb-row"><b>{esc(lab)}</b><div>{"".join(self.link(s, t, "cur" if s == cur else "") for s, t in items)}</div></div>'

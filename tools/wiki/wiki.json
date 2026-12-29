@@ -1,6 +1,6 @@
 {
   "title": "Starfall Wiki",
-  "tagline": "The field wiki of the Exilecraft pack",
+  "tagline": "A field guide to Exilecraft",
   "design_doc": "https://claude.ai/artifact/JQE1ytuzYsVpaN5YUYSwCm",
   "compendium": "https://claude.ai/artifact/FesyNqMGPSZNGhyqssWj8m",
   "gallery": "https://claude.ai/artifact/AeDEpHVCRMw4ndtsvEsoJ7",
@@ -80,11 +80,11 @@
   "art": {
     "exile_commons:sapphire_bead": {
       "image": "../encyclopedia/plates/gold-coin.jpg",
-      "caption": "Approved concept: gear-tooth rim and a fallen star."
+      "caption": "A fallen star inside a toothed rim."
     },
     "exile_frontier:scorchsteel_ingot": {
       "image": "../encyclopedia/plates/scorchsteel-ingot.jpg",
-      "caption": "Approved concept: blackened steel with molten cracks."
+      "caption": "Blackened steel with molten cracks."
     }
   },
   "looks": {
@@ -706,45 +706,59 @@
   "guides": [
     {
       "slug": "guide-getting-started",
-      "title": "Getting started",
-      "blurb": "The Wake Hall, your first tool and a stockpile.",
+      "title": "Getting Started",
+      "blurb": "Leave the Wake Hall with a blade, a stump and a plan for nightfall.",
       "from": [
         [
           "whats-in-the-pack.md",
           "Frontier biomes"
         ]
       ],
-      "generated": "start"
+      "generated": "start",
+      "section": "First Steps",
+      "topics": "first day first night starter beginner spawn wake hall starting out dagger knife early game"
+    },
+    {
+      "slug": "guide-removed",
+      "title": "Everyday Tasks",
+      "blurb": "Find a missing grid, recover a pack or get a stalled recipe moving.",
+      "from": [
+        [
+          "design.md",
+          "What the pack removes, and what replaces it"
+        ]
+      ],
+      "section": "First Steps",
+      "topics": "help controls keys stuck lost items faq missing hints journal diary recipes grave troubleshooting"
+    },
+    {
+      "slug": "guide-crafting",
+      "player_only": true,
+      "title": "Crafting and Research",
+      "blurb": "Open more cells, learn patterns and queue research.",
+      "section": "First Steps",
+      "topics": "no crafting grid inventory joinery fine work bench stump locked cell inlay catalogue research kit"
     },
     {
       "slug": "guide-progression",
       "title": "Progression",
-      "blurb": "The eleven acts, each gate and what it opens.",
-      "generated": "progression"
+      "blurb": "Find the next goal in each of the eleven acts.",
+      "generated": "progression",
+      "section": "First Steps",
+      "topics": "story next steps unlock gates advancement map what next where to go hardmode"
     },
     {
-      "slug": "guide-boss-ladder",
-      "title": "Boss ladder",
-      "blurb": "The Reckoning Board and tactics for early fights.",
-      "from": [
-        [
-          "whats-in-the-pack.md",
-          "Boss roster"
-        ],
-        [
-          "whats-in-the-pack.md",
-          "First wave: four early bosses"
-        ],
-        [
-          "whats-in-the-pack.md",
-          "The four Reaches and the Dark Realm"
-        ]
-      ]
+      "slug": "guide-character",
+      "player_only": true,
+      "title": "Character Creation",
+      "blurb": "Compare species, starting kits and backgrounds before you wake.",
+      "section": "First Steps",
+      "topics": "classes boons flaws traits starter gear species race character creator"
     },
     {
       "slug": "guide-skills",
-      "title": "How you grow",
-      "blurb": "Practice, the skills it shows you, and the hand each level deals.",
+      "title": "How You Grow",
+      "blurb": "Train a skill, read its bonuses and choose a level reward.",
       "from": [
         [
           "skills-and-perks.md",
@@ -758,54 +772,54 @@
           "skills-and-perks.md",
           "Your character level and the draft"
         ]
-      ]
+      ],
+      "section": "First Steps",
+      "topics": "skills xp experience level up growth cards perks knacks feats leveling levelling"
     },
     {
-      "slug": "guide-alchemy",
-      "title": "Alchemy",
-      "blurb": "Steer the bubble, bind an effect and finish a brew.",
-      "from": [
-        [
-          "alchemy.md",
-          "Three brews, one job each"
-        ],
-        [
-          "alchemy.md",
-          "Brewing by hand: the cauldron map"
-        ],
-        [
-          "alchemy.md",
-          "Finishing: splash, lingering, longer, stronger"
-        ]
-      ]
+      "slug": "guide-knapping",
+      "player_only": true,
+      "title": "Knapping and Carving",
+      "blurb": "Read the patterns and fit a dagger, axe or pick.",
+      "section": "Camp and Workshop",
+      "topics": "knife blade stone picks first tool flint tool handle binding carving assembly knap"
     },
     {
-      "slug": "guide-cooking",
-      "title": "Cooking",
-      "blurb": "Equipment, ingredients and cooking times for your first meals.",
-      "from": [
-        [
-          "flora-fauna-and-food.md",
-          "The culinary system"
-        ],
-        [
-          "flora-fauna-and-food.md",
-          "The four tiers"
-        ],
-        [
-          "flora-fauna-and-food.md",
-          "Kitchens by act"
-        ],
-        [
-          "flora-fauna-and-food.md",
-          "Preservation and storage"
-        ]
-      ]
+      "slug": "guide-fire",
+      "player_only": true,
+      "title": "Fire and Charcoal",
+      "blurb": "Lay a campfire, use the bow drill and seal a charcoal pit.",
+      "section": "Camp and Workshop",
+      "topics": "fuel bow drill light a fire smoke rain tinder"
+    },
+    {
+      "slug": "guide-shelter",
+      "player_only": true,
+      "title": "Shelter and First Aid",
+      "blurb": "Claim a bedroom, treat injuries and recover your belongings.",
+      "section": "Camp and Workshop",
+      "topics": "home straw bed health healing bandage splint broken leg death grave respawn medicine herbal tea illness infection"
+    },
+    {
+      "slug": "guide-stockpiles",
+      "player_only": true,
+      "title": "Stockpiles and Storage",
+      "blurb": "Rope off a yard, stack blocks and crate loose goods.",
+      "section": "Camp and Workshop",
+      "topics": "storage rope cordage posts chest crates wheelbarrow hauling stockpile"
+    },
+    {
+      "slug": "guide-clay",
+      "player_only": true,
+      "title": "Clay and the Pit Kiln",
+      "blurb": "Shape pottery and budget clay, fuel and time for a batch.",
+      "section": "Camp and Workshop",
+      "topics": "kiln firing ceramics pottery moulds molds clay forming crucible unfired"
     },
     {
       "slug": "guide-materials",
-      "title": "Materials and smelting",
-      "blurb": "Casting copper and choosing a heat source for the forge.",
+      "title": "Materials and Smelting",
+      "blurb": "Turn copper samples into a tool head or your first ingot.",
       "from": [
         [
           "materials.md",
@@ -823,31 +837,22 @@
           "materials.md",
           "Smithing"
         ]
-      ]
+      ],
+      "section": "Camp and Workshop",
+      "topics": "casting melt smelt ores bronze native copper mould mold temperature crucible pour"
     },
     {
-      "slug": "guide-towns",
-      "title": "Towns and the economy",
-      "blurb": "Charters, housing and trade in gem beads.",
-      "from": [
-        [
-          "whats-in-the-pack.md",
-          "Town folk and housing"
-        ],
-        [
-          "whats-in-the-pack.md",
-          "Freeform towns, judged room by room"
-        ],
-        [
-          "whats-in-the-pack.md",
-          "The economy loop"
-        ]
-      ]
+      "slug": "guide-mill",
+      "player_only": true,
+      "title": "Power Your First Mill",
+      "blurb": "Use a stream or a windy hill to grind wheat into flour.",
+      "section": "Camp and Workshop",
+      "topics": "millstone water wheel windmill waterwheel andesite alloy power rotation cogwheel shaft mill"
     },
     {
       "slug": "guide-gear",
-      "title": "Gear and forging",
-      "blurb": "Shape a tool, temper steel and socket gems.",
+      "title": "Gear and Forging",
+      "blurb": "Read the anvil, temper steel and recover a gem safely.",
       "from": [
         [
           "whats-in-the-pack.md",
@@ -861,18 +866,137 @@
           "whats-in-the-pack.md",
           "Enchanting and alchemy"
         ]
-      ]
+      ],
+      "section": "Camp and Workshop",
+      "topics": "repair tools hammer temper quench rarity sockets sigil of socketing sigil of withdrawal vise affix steel gems"
     },
     {
-      "slug": "guide-removed",
-      "title": "Everyday tasks",
-      "blurb": "Where to make gear, store blocks, trade and track progress.",
+      "slug": "guide-cooking",
+      "title": "Cooking and Preservation",
+      "blurb": "Plan meals around your equipment and keep supplies fresh.",
       "from": [
         [
-          "design.md",
-          "What the pack removes, and what replaces it"
+          "flora-fauna-and-food.md",
+          "The culinary system"
+        ],
+        [
+          "flora-fauna-and-food.md",
+          "The four tiers"
+        ],
+        [
+          "flora-fauna-and-food.md",
+          "Kitchens by act"
+        ],
+        [
+          "flora-fauna-and-food.md",
+          "Preservation and storage"
         ]
-      ]
+      ],
+      "section": "Food, Towns and Travel",
+      "topics": "calories kitchen cook food soup bread oven cooling storage spoilage meals larder"
+    },
+    {
+      "slug": "guide-fields",
+      "player_only": true,
+      "title": "Farming and Fishing",
+      "blurb": "Plant a first crop, fill a paddy and choose a fishing spot.",
+      "section": "Food, Towns and Travel",
+      "topics": "seeds seasons fish rod bait agriculture crops farm rice animals bees honey husbandry herbarium plants"
+    },
+    {
+      "slug": "guide-towns",
+      "title": "Towns and Trade",
+      "blurb": "Found a settlement, attract residents and keep workers paid.",
+      "from": [
+        [
+          "whats-in-the-pack.md",
+          "Town folk and housing"
+        ],
+        [
+          "whats-in-the-pack.md",
+          "Freeform towns, judged room by room"
+        ],
+        [
+          "whats-in-the-pack.md",
+          "The economy loop"
+        ]
+      ],
+      "section": "Food, Towns and Travel",
+      "topics": "townsfolk housing charter shops money coins currency garnet beads wages market export post command post"
+    },
+    {
+      "slug": "guide-mining",
+      "player_only": true,
+      "title": "Finding Ore",
+      "blurb": "Compare vein heights, read a lamp and wash crushed ore.",
+      "section": "Food, Towns and Travel",
+      "topics": "mining height depth y level copper iron diamond tin zinc ores gas davy lamp prospecting lapidary gems"
+    },
+    {
+      "slug": "guide-foundry",
+      "player_only": true,
+      "title": "The Sunken Foundry",
+      "blurb": "Open the vaults, wake the Keeper and find the Descent.",
+      "section": "Food, Towns and Travel",
+      "topics": "wake hall staircase sealed door dungeon vault foundry keeper keys"
+    },
+    {
+      "slug": "guide-alchemy",
+      "title": "Alchemy",
+      "blurb": "Steer a brew, bind effects and finish a vial.",
+      "from": [
+        [
+          "alchemy.md",
+          "Three brews, one job each"
+        ],
+        [
+          "alchemy.md",
+          "Brewing by hand: the cauldron map"
+        ],
+        [
+          "alchemy.md",
+          "Finishing: splash, lingering, longer, stronger"
+        ]
+      ],
+      "section": "Beyond Landfall",
+      "topics": "potions recipes brewing cauldron elixir life flask paddle water ingredients draught"
+    },
+    {
+      "slug": "guide-magic",
+      "player_only": true,
+      "title": "Magic and Spell Books",
+      "blurb": "Choose between scrolls, glyphs and mana flowers.",
+      "section": "Beyond Landfall",
+      "topics": "wizard spellcraft spells scroll forge mana source botany ars nouveau glyph magic"
+    },
+    {
+      "slug": "guide-automation",
+      "player_only": true,
+      "title": "Machines and Automation",
+      "blurb": "Move supplies, run a batch and diagnose a stopped line.",
+      "section": "Beyond Landfall",
+      "topics": "create gears belts factory automation mechanical crafter power input output stock logistics electricity"
+    },
+    {
+      "slug": "guide-boss-ladder",
+      "title": "Boss Ladder",
+      "blurb": "Find the fight, read the warning and bring home the drop.",
+      "from": [
+        [
+          "whats-in-the-pack.md",
+          "Boss roster"
+        ],
+        [
+          "whats-in-the-pack.md",
+          "First wave: four early bosses"
+        ],
+        [
+          "whats-in-the-pack.md",
+          "The four Reaches and the Dark Realm"
+        ]
+      ],
+      "section": "Beyond Landfall",
+      "topics": "bosses summon fight reckoning board summons boss order stages hollow star"
     }
   ],
   "art_packs": [

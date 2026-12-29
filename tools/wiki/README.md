@@ -5,17 +5,18 @@ A Terraria-wiki-style site for the Exilecraft pack, built as static pages (one H
 - Published: https://cybersicilian.github.io/exilecraft/ (GitHub Pages, from `main`)
 - Look: the pack's UI kit (dark parchment, brass trim, Resonance blue), Pixelify Sans headings, light and dark themes.
 
-## Player copy
+## Player Copy
 
-Describe the mechanics a player can use today. Write instructions in `player/<guide-slug>.md` with
-`##` headings. Mark links with `[[page title]]`. A missing target renders as plain text. The default build reads those files for the prose guides listed in `wiki.json`.
-The acts use in-game names and the progression table. Bosses come from the Reckoning Board
-and town residents from the pack’s townsfolk data. The player map skips pending route steps
-and their prerequisite links, just as the game skips absent advancements.
-Keep author names, dates of decisions, implementation notes and proposals in the internal sources.
-Use `--reference` to read the original design sections, draft pages, ledger notes and matrix gaps.
-The public item lookup links only to equivalents with a page in the pack.
-Run `python3 tools/wiki/test_player.py` to check the boundary between the two editions.
+Write about what players can do in the game today. Keep history, proposals and implementation notes in the reference edition. Start each task with the materials, location or decision the player needs first.
+
+- Put the guide in `player/<guide-slug>.md` and register its title, blurb, section and lowercase search topics in `wiki.json`. Keep existing slugs stable. Use `player_only` for a route without an internal reference chapter.
+- Use `##` for sections. Long guides get jump links. Link a specific title with `[[Flint]]`, a registry ID with `[[exile_core:yarrow|Yarrow]]`, another guide with `[[guide-fire|light a campfire]]` or a Ledger step with `[[adv:exile_core:landfall/weave|Woven Panel]]`. Paths and IDs remain separate from the optional sixth search field for topics. Check deliberate links in the full render. A missing item in a partial build remains plain text.
+- Keep Getting Started short. Link to the Landfall catalogue, diagrams and detailed tasks. The player render rejects a starter above 16 KiB or ten table rows. Its regression test expects four steps with no table.
+- Insert a data table with a token on its own line, e.g. `{{meals}}`. `player_tables.py` reads the game’s knapping patterns, pottery costs, metal pours, kitchen batches, ore ranges and character options. `player/encounters.json` supplies summoning and combat advice keyed by entity ID. The game determines the order on the Reckoning Board.
+- `player_sources.py` reads matching Ledger sources, demonstrations, hints, town arrivals, remedies and specimen records. `player_content.py` adds the relevant instructions and guide links after the article index exists. Prefer a verified source, drop, recipe or use over a generated restatement of the title. Keep distinct forms of a material separate.
+- `--reference` preserves the internal design sections, draft pages, Ledger notes, skill gates and compatibility details. The public map omits pending steps and their prerequisite links. The public item lookup lists only equivalents that lead to real pages.
+
+Run the offline checks with `python3 -B -m unittest discover -s tools/wiki -p 'test_*.py'`. After rendering, run `python3 tools/wiki/check_links.py tools/wiki/dist` and try the first-night, campfire, illness and crafting searches on a phone and desktop.
 
 ## Exilecraft Field Guide
 
@@ -45,7 +46,7 @@ Keep player trial notes out of the source data. The browser stores them locally 
 | `data/<ns>/recipe`, in the mod jars and the repository (Oritech's generated ones too) | Recipe tables. Shaped, shapeless, furnace family, stonecutter, smithing, and any machine recipe with `ingredients`/`input(s)` and `result(s)`/`output(s)`. A repository file replaces the jar's of the same id, so the data packs' empty removal files take a mod's recipe out; NeoForge load conditions are evaluated against the installed mods (`jardata.py`), so compat recipes for absent mods stay out. Recipes for machines of mods no ledger row or `wiki.json` lists are skipped |
 | `data/<ns>/tags`, jars then repository | Tag slots that cycle through their members |
 | `data/<ns>/loot_table`, jars then repository (one table per id) | Block drops, mob drops, loot chests ("Obtained from") |
-| `docs/progression/matrix/*.json` (`matrix_pages.py`) | "Place in the pack" on each mod page: its subsystems with pillar, act and role, what each takes and what it feeds; "Cut from the pack" for excluded mods |
+| `docs/progression/matrix/*.json` (`matrix_pages.py`) | Player features, acts, uses and related mods. The reference edition also shows technical dependencies, gaps and excluded content |
 | Exile Core `data/exile_core/exile/*` | Skills (bonuses, unlocks, perk constellations, XP sources), perks, feats, backgrounds, foods (calories), kitchen recipes, alchemy effects, ingredients (cauldron map paths), finishes, machine XP |
 | Exile Frontier `exile/bestiary`, `exile/foundry_spawns`, `residents`, `worldgen/biome` | Bosses and mobs (lore, behaviour, bestiary tiers, weaknesses), Foundry spawns, town folk (arrival, shop, quotes), biomes (climate, colours) |
 | `datapacks/exile-ores/.../ore_table.json` | Ore heights, vein sizes and acts |
@@ -85,7 +86,7 @@ python3 tools/wiki/build.py --ledger-root ../other-checkout   # read the ledger 
 
 Python 3.12+, no packages. `dist/` and `.cache/` are gitignored.
 
-**Two builds (Ian, #741).** Skills are discovery-first, so the default build, the one CI publishes, is the player build: no skill, perk or feat pages, no skill named with a level in a ledger gate or note, no Skill rows in infoboxes, no per-skill machine XP, and the matrix's skill gates without their text (`player_build()` in `build.py`). `--reference` keeps all of it. The family pages' design prose is not rewritten.
+**Two builds (Ian, #741).** Skills are discovery-first, so the default build, the one CI publishes, is the player build: no skill, perk or feat pages, no skill named with a level in a ledger gate or note, no Skill rows in infoboxes, no per-skill machine XP, and no numerical skill gates in the public mod tables (`player_build()` in `build.py`). `--reference` keeps all of it. The family pages' design prose is not rewritten.
 
 **Output.** `dist/<slug>.html` for every page and guide, `cat-<slug>.html` per category, `index.html`, `all.html`, `search.html`, `random.html`, `404.html`; `icons/<hash>.png`; `art/`; `wiki.css` and `wiki.js` (from `web/`); `search.json`, the search index, fetched only when someone first searches; `makeup.json`. A page view loads its HTML (median about 8 KB), the shared CSS and JS, and the icons it shows, lazily. Old links (`index.html#slug`) redirect to `slug.html`.
 
@@ -108,7 +109,7 @@ The reference build’s design tables come from `tools/encyclopedia/src/`. Refre
 ## Adding a source
 
 - A new design-doc table: add `{file, heading, type, title}` to `wiki.json` → `tables` (`sub` sets a subtype, `drop` hides columns, `act` sets a fixed act).
-- A new guide: add `{slug, title, blurb, from: [[file, heading], ...]}` to `guides`. Slugs must be plain `a-z0-9-`.
+- Follow [Player Copy](#player-copy) for new guides. Slugs must be plain `a-z0-9-`.
 - A new Exile data folder: add a reader in `build.py` next to `read_food`/`read_frontier`.
 - A new mod namespace: add it to `wiki.json` → `mods`.
 - A hand-made group (e.g. Coins: one coin per metal plus its placed pile): add `{title, kind, ids: [globs], order: [words], about_heading, about}` to `wiki.json` → `families`.

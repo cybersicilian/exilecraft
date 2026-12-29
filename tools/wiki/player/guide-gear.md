@@ -1,42 +1,40 @@
-Build tools, weapons and armor from Tinkers’ Construct parts. Gear you find as loot can also carry [[Apotheosis]] affixes, rarity bonuses and gem sockets.
+Make a [[guide-knapping|stone tool]] on the crafting stump, [[guide-materials|cast a copper head]] in clay, or draw metal into shape on an anvil. A worn tool can take repairs, replacement parts and gems at a [[gunsmith’s vise]].
 
-## Your first tool
+## Forge a Part
 
-1. Sneak and use [[flint]] on a solid block. Repeat to choose a head shape.
-2. Chip away the stone outside the outline with a second stone. Hits inside lower the grade. The third breaks the stone.
-3. Sneak and use a [[stick]] on a block. Hold Use with a bare blade and carve around the handle outline. Craft a binding from two pieces of string or two vines on a [[crafting stump]]. Skip the binding for a dagger.
-4. Sneak and place the first part on the stump and lay the others beside it. A ghost shows the tool they make. Use an empty hand to cycle through the shapes that fit those parts.
-5. Press Use with a loose rock or hammer when the head hangs straight. Each blow nudges the head away from the side you hit. Keep it centered until the last strike locks it in place. The fit and the quality of the parts count equally toward the finished tool’s grade.
+1. Choose the anvil. Copper and silver can start on stone, which caps the grade at Plain. Bronze and iron need a metal anvil. [[Steel]] needs a steel anvil.
+2. Hold Use with an ingot over a [[guide-materials|heat source]]. Listen for the ring at working heat. Copper, silver and bronze also take cold blows at a cost to quality.
+3. Lay the metal on the anvil. Tap with a hammer to chalk a shape. Sneak and use the hammer to change it before you strike. Add matching ingots if the outline needs more metal. A cast blank keeps its own shape.
+4. Strike the crosses just inside the outline. Each blow draws metal towards that spot. A high note means you thinned a filled spot. Hitting it again can tear a hole. Blows outside the chalk waste metal.
+5. **Stop when the crosses become dashes.** Put tongs in your off hand. Sneak and lift the piece with an empty main hand. Reheat it and set it back down. The outline and your work stay intact.
 
-## Forging a metal part
+## Temper Steel
 
-Hold an ingot over a heat source until the heat dial fills and rings. Place the hot metal on top of an anvil. Sneak and use a hammer to choose a part, then add ingots of the same metal until you have enough.
+Use the hot part on water, [[brine]], plant oil or forge oil. A water cauldron also works. Below **727 °C**, steel stays soft. Reheat it and try again. Until you can control the temper, a successful quench gives Bronze.
 
-Aim your hammer at empty spaces just inside the chalk outline. Each blow draws metal toward that spot. Hitting a filled spot thins it. Hitting that spot again tears a hole. Strikes outside the outline waste metal. If the piece cools, put tongs in your off hand, sneak and lift it with an empty main hand and reheat it. The shape stays intact.
-
-A clean shape with few blows gives a higher grade. Stone anvils cap quality at Plain. [[Steel]] needs a steel anvil.
-
-## Tempering steel
-
-Quench the hot part in water, [[brine]] or oil. The temperature at the moment of quenching sets the temper.
-
-| Temper | When to quench | Effect |
+| Temper | When to Quench | Effect |
 | --- | --- | --- |
-| Straw | While hottest | 10% more damage and mining speed, 15% less durability |
+| Straw | Hottest | 10% more damage and mining speed, 15% less durability |
 | Bronze | After a short wait | 3% more damage and 5% more durability |
-| Blue | After a longer wait | 25% more durability, 5% less damage |
+| Blue | Later, while still above the hardening point | 25% more durability, 5% less damage |
 
-## Rarity and gems
+For a Straw temper, water can cost a grade. Brine reduces the risk and oil avoids it. Forge oil also raises a hardened part by one grade, up to Superior. Scorchsteel takes a lava bath.
 
-Rarity gives a tool extra modifier slots. These slots are separate from gem sockets.
+## Repair or Modify a Tool
 
-| Rarity | Extra upgrades | Extra abilities |
+Clamp the item in the vise. Add a matching repair material or repair kit and tap it with a hammer. To change a part, lay down the replacement and strike it. To rename a tool, use a Book and Quill with the name on the first line. A blank page clears it.
+
+[[Apotheosis]] rarity adds modifier slots. Count these separately from gem sockets.
+
+| Rarity | Extra Upgrades | Extra Abilities |
 | --- | --- | --- |
 | Uncommon | 1 | 0 |
 | Rare | 1 | 1 |
 | Epic | 2 | 1 |
 | Mythic | 2 | 2 |
 
-Clamp the item in a [[gunsmith’s vise]]. Lay a [[Sigil of Socketing]] on it and strike with a hammer to add a socket. The usual limit for sigils is two sockets. Lay a cut gem on the item and strike again to set it in the first open socket.
+## Set or Recover a Gem
 
-A [[Sigil of Withdrawal]] returns every gem intact. To remove just the last gem, use an empty hand on the piece between the jaws. Below Gemcutting level 20, confirming the warning turns the gem to dust. Use the jaws to release the item.
+Cut a rough gem at a [[lapidary wheel]]. Clamp the gear in the vise, lay a [[adv:exile_core:gemcutting/sigil|Sigil of Socketing]] on it and strike with a hammer to open a socket. Sigils usually allow up to two. Lay a cut gem on the item and strike again to fill the first open socket.
+
+**To keep every gem**, use a [[adv:exile_core:gemcutting/withdrawal|Sigil of Withdrawal]]. To remove just the last one, use the gap between the jaws with an empty hand. Read the warning before confirming. Below Gemcutting level 20 the gem turns to dust. Use the jaws themselves to release the item with its fittings intact.

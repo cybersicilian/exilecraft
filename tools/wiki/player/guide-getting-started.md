@@ -1,21 +1,14 @@
-Take food, torches, bandages and flint from the barrels by the south door of the Wake Hall. Outside, pick up loose rocks and sticks, pull grass for fiber and break a tree by hand for a log.
+Take [[flint]], food, torches and bandages from the barrels by the Wake Hall’s south door. Gather a loose rock, a stick and a log outside.
 
-## Make a knife and a crafting stump
+## Make a Dagger
 
-You start without a crafting grid in your inventory. Use a crafting stump until you reach Construction level 5 and choose **Joinery** in the Carpenter branch. Joinery adds a 2×2 grid. **Fine Work** expands it to 3×3 at Construction level 65.
+1. **Blade.** Sneak and use flint on top of a solid block. Repeat on the stone until [[guide-knapping|Knife Blade]] appears. Chip outside the outline with the rock. No flint? Use andesite, granite or basalt.
+2. **Stump.** Place the log. Stand upright and use the bare blade on top to cut a [[crafting stump]].
+3. **Handle.** Sneak and use the stick on top of a block. Hold Use with the blade to carve around the outline.
+4. **Assembly.** Sneak and place the blade on the stump. Add the handle. Tap the joint with the rock when the blade hangs straight.
 
-1. Sneak and use [[flint]], andesite, granite or basalt on top of a solid block. Repeat to select the knife blade, the fourth shape.
-2. Use another stone to chip away everything outside the outline. Three hits inside break the stone.
-3. Stand upright and use the bare blade on top of a log to make a [[crafting stump]]. Place ingredients on top and use the side to craft. Use the side with an empty grid to see recipes.
-4. Sneak and use a stick on a solid block. Hold Use with the blade and sweep outside the outline to carve a handle.
-5. Sneak and place the blade on the stump, then add the handle. Use a loose rock on the joint while the blade hangs straight. A dagger needs no binding.
+## Before Dark
 
-## Store building blocks
+Cut grass for fibre. Lay three fibres on the stump and use the side to make [[cordage]]. [[guide-fire|Light a campfire]] and [[guide-shelter|build a shelter]].
 
-Stand upright and use sticks on level ground to plant four posts at the corners of a rectangle. Leave at least one block between posts. Use [[cordage]] on each post, then on the first again to close the stockpile. Stack blocks inside. Use a post empty-handed to see the tally.
-
-## Bring back a hint
-
-Aim at a block and tap the How-to key (H by default) for its instructions. Hold the key to watch a demo if one is available. While sneaking, tap to change the hint journal view or hold to clear recent hints. The Diary keeps a copy.
-
-The Reckoning Board in the Wake Hall tracks the bosses your world has defeated. The central stairs lead down to the [[Sunken Foundry]].
+Tap **H** for a hint or **J** for the Ledger.

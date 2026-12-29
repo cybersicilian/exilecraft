@@ -147,6 +147,27 @@ def player_page(page: str) -> str:
     return _SPAN.sub(span, page)
 
 
+def legacy_categories(out: Path) -> None:
+    """Send old diagnostic category bookmarks to the closest player index."""
+    for category, target, label in (
+        ("In the progression ledger", "guide-progression.html", "Progression"),
+        ("Pages without a sprite", "all.html", "All Categories"),
+        ("Placeholder art", "all.html", "All Categories"),
+    ):
+        dest = out / (cat_slug(category) + ".html")
+        if not dest.exists() and (out / target).is_file():
+            dest.write_text(f'<!doctype html><html lang="en"><meta charset="utf-8"><title>{label}</title>'
+                            f'<meta http-equiv="refresh" content="0; url={target}">'
+                            f'<a href="{target}">{label}</a></html>', encoding="utf-8")
+
+
+def check_starter(page: str) -> None:
+    """Catch accidental catalogue embeds in the complete HTML, including navigation."""
+    size = len(page.encode("utf-8"))
+    if size > 16 * 1024 or len(re.findall(r"<tr\b", page, re.I)) > 10:
+        raise ValueError(f"Getting Started is {size:,} bytes. Link to large tables from the short guide.")
+
+
 def write_site(data: dict, tex: dict[str, bytes], quads: dict[str, list], art: dict[str, str], out: Path,
                extra: dict[str, list[tuple[str, str]]] | None = None) -> dict:
     """Render everything into out/ (cleared first). Returns counts for the build report."""
@@ -160,6 +181,10 @@ def write_site(data: dict, tex: dict[str, bytes], quads: dict[str, list], art: d
     specs.update((icons.key(sp), sp) for sp in data.get("adv_icons", {}).values())
     names = render_icons(list(specs.values()), tex, quads, out)
     site = Site(data, lambda sp: names.get(icons.key(sp)) if sp else None, extra)
+    atlas = Atlas(site)
+    if not data["meta"].get("reference"):
+        from player_content import prepare
+        prepare(site, atlas)
     get_art = _art(art, out)
 
     css, js = (HERE / "web" / "wiki.css").read_bytes(), (HERE / "web" / "wiki.js").read_bytes()
@@ -183,7 +208,10 @@ def write_site(data: dict, tex: dict[str, bytes], quads: dict[str, list], art: d
         if name.casefold() in written:
             raise ValueError(f"Duplicate wiki URL: {name}")
         written.add(name.casefold())
-        (out / name).write_text(player_page(layout.shell(page_title, body, rail, name, rev, desc, cls)), encoding="utf-8")
+        page = player_page(layout.shell(page_title, body, rail, name, rev, desc, cls))
+        if name == "guide-getting-started.html" and not data["meta"].get("reference"):
+            check_starter(page)
+        (out / name).write_text(page, encoding="utf-8")
 
     t0 = time.time()
     for p in data["pages"]:
@@ -191,19 +219,22 @@ def write_site(data: dict, tex: dict[str, bytes], quads: dict[str, list], art: d
     for g in data["guides"]:
         write(site.href(g["s"]), f'{g["t"]} · {title}', layout.view_guide(site, g), g.get("blurb") or "")
     for c in site.cats:
-        write(site.href(cat_slug(c)), f"{c} · {title}", layout.view_category(site, c), f"Every page in the category {c}.")
-    write("all.html", f"All categories · {title}", layout.view_all(site))
+        write(site.href(cat_slug(c)), f"{site.category_label(c)} · {title}", layout.view_category(site, c), f"Browse {site.category_label(c)}.")
+    write("all.html", f"All Categories · {title}", layout.view_all(site))
+    if not data["meta"].get("reference"):
+        legacy_categories(out)
     write("index.html", title, layout.view_main(site, len(data["recipes"])), data["meta"].get("tagline", ""), "home")
     write("search.html", f"Search · {title}", layout.view_search())
-    write("random.html", f"Random page · {title}", '<article class="page"><p>Opening a random page…</p></article>')
-    write("404.html", f"No such page · {title}", layout.view_missing())
+    write("random.html", f"Random Page · {title}", '<article class="page"><p>Opening a random page…</p></article>')
+    write("404.html", f"No Such Page · {title}", layout.view_missing())
     held: dict[str, list[str]] = {}  # slug -> every other id the page holds (build.py "ids"), so #id/<id> finds it
     for rid, slug in (data.get("ids") or {}).items():
         held.setdefault(slug, []).append(rid)
     idx = [[p["t"], p["s"], site.sub(p) + (f' · Act {p["a"]}' if p.get("a") is not None else ""), names.get(icons.key(p["sp"])) if p.get("sp") else "",
             " ".join(dict.fromkeys([p.get("id") or ""] + [v[0] for v in p.get("var") or []] + held.get(p["s"], [])))] for p in data["pages"]]
-    idx += [[g["t"], g["s"], "Guide", "", ""] for g in data["guides"]]
-    idx += Atlas(site).write(write, title)
+    # Topic words are separate from registry IDs used by the in-game lookup.
+    idx += [[g["t"], g["s"], "Guide", "", "", g.get("topics", "")] for g in data["guides"]]
+    idx += atlas.write(write, title)
     idx += field.write(write, title, out)
     idx = [[display(name), slug, display(kind), *rest] for name, slug, kind, *rest in idx]
     (out / "search.json").write_text(json.dumps(idx, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
