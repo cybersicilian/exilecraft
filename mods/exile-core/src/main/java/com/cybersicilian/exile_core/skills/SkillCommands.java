@@ -79,7 +79,8 @@ public final class SkillCommands {
         say(c, "exile_core.cmd.skill_header", SkillTable.name(s.id()), pr.level(s), pr.xp(s),
                 pr.ringCap(s), pr.legendary(s));
         SkillTable.def(s).ifPresent(def -> {
-            def.bonuses().forEach((stat, at99) -> say(c, "exile_core.cmd.bonus",
+            c.getSource().sendSuccess(() -> SkillTable.blurb(s.id(), def.trainedBy()), false);
+            def.forEachActiveBonus((stat, at99) -> say(c, "exile_core.cmd.bonus",
                     String.format(Locale.ROOT, "%+.1f%s", ExileSkills.bonus(p, stat) * (at99 >= 2 ? 1 : 100), at99 >= 2 ? "" : "%"),
                     def.bonusText().get(stat)));
             for (Perks.Node n : def.constellation().nodes()) {

@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-29 · [Skill guides #3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · All 163 Ledger and wiki skill blurbs share the English language file. Check with `python3 -B tools/wiki/test_skill_blurbs.py`. The 33 stats marked pending stay out of earned figures. Combined client check pending.
+
 **2026-12-29 · [Diary #3702](docs/dialogue/neighbours.md) #3798** · Saved portraits, recognized languages, day groups and ink sketches. Check scrolling and reload on paired .9.
 
 **2026-12-29 · Interaction lag [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Nearby contents requested with inventory open, search highlights coalesced, Make Now waits for recipe writers. Java 21 targeted compile and three tests passed. Check both inventory hosts, immediate close and cold Catalogue in paired .9.

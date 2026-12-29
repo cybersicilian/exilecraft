@@ -1290,6 +1290,11 @@ def exile_dirs(name: str) -> list[Path]:
     return out
 
 
+def skill_amount(at99):
+    # Counts and shares follow the same convention as the Ledger and /exile skill.
+    return f"+{at99:g}" if at99 >= 2 else f"{at99:.0%}"
+
+
 def read_skills():
     tables = [jload(f) or {} for d in exile_dirs("skills") for f in sorted(d.glob("*.json"))]
     over = {s: j["skill"] for j in tables for g in j.get("groups", []) for s in g["skills"]}   # skill -> superskill
@@ -1310,21 +1315,23 @@ def read_skills():
             sid = j["skill"]
             name = j.get("root", {}).get("name") or pretty(sid)
             above = over.get(sid)
-            sub = pretty(above) if above else "Superskill"
+            sub = pretty(above) if above else ("Superskill" if j.get("groups") else "Bonus skill")
             p = W.page(f"skill:{sid}", t=name, k="skill", m="exile_core", sub=sub)
-            p["cat"].add(f"{sub} skills" if above else "Superskills")
+            p["cat"].add(f"{sub} skills" if above else f"{sub}s")
             if above:
                 W.add_ib(p, "Superskill", W.link(f"skill:{above}", sub))
             W.add_ib(p, "Trained by", esc(j.get("trained_by", "")))
             W.add_ib(p, "Stations", esc(j.get("stations", "")))
             W.add_ib(p, "Levels", "1–99")
-            p["d"] = f"<p><b>{esc(name)}</b> is {'a superskill' if not above else f'a <b>{esc(sub)}</b> skill'} of Exile Core. It levels from 1 to 99 as you {esc(j.get('trained_by', 'use it').lower())}.</p>"
+            blurb = W.lang.get(f"exile_core.skill_blurb.{sid}", j.get("trained_by", ""))
+            p["d"] = f"<p>{esc(blurb)}</p>"
             if j.get("groups"):
                 rows = "".join(f"<tr><th>{esc(g['name'])}</th><td>{', '.join(W.link(f'skill:{s}', pretty(s)) for s in g['skills'])}</td></tr>" for g in j["groups"])
-                W.add_sec(p, "Skills under it", f"<p>Gains a third of what each of these gains.</p><div class='tw'><table class='wt'><tbody>{rows}</tbody></table></div>")
-            if j.get("bonuses"):
-                rows = "".join(f"<tr><td>{esc(b.get('text', b.get('stat')))}</td><td class='num'>+{round(b.get('at99', 0) * 100)}%</td></tr>" for b in j["bonuses"])
-                W.add_sec(p, "Flat bonuses", f"<p>Raw skill level grants these evenly from level 1, reaching the full value at 99.</p><div class='tw'><table class='wt'><thead><tr><th>Bonus</th><th>At 99</th></tr></thead><tbody>{rows}</tbody></table></div>")
+                W.add_sec(p, "Skills under it", f"<p>Your XP here is the average XP of all skills in this group. A Legendary skill counts as level 99.</p><div class='tw'><table class='wt'><tbody>{rows}</tbody></table></div>")
+            active = [b for b in j.get("bonuses", []) if "pending" not in b]
+            if active:
+                rows = "".join(f"<tr><td>{esc(b['text'])}</td><td class='num'>{skill_amount(b['at99'])}</td></tr>" for b in active)
+                W.add_sec(p, "Flat bonuses", f"<p>These bonuses grow automatically from zero at level 1. Gear can raise them beyond the values shown at level 99.</p><div class='tw'><table class='wt'><thead><tr><th>Bonus</th><th>At 99</th></tr></thead><tbody>{rows}</tbody></table></div>")
             if j.get("unlocks"):
                 rows = "".join(f"<tr><td class='num'>{u.get('level')}</td><td>{esc(u.get('text'))}</td></tr>" for u in j["unlocks"])
                 W.add_sec(p, "Fixed unlocks", f"<div class='tw'><table class='wt'><thead><tr><th>Level</th><th>Unlocks</th></tr></thead><tbody>{rows}</tbody></table></div>")

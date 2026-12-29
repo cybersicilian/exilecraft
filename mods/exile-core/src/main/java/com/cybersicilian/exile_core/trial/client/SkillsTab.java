@@ -98,6 +98,9 @@ final class SkillsTab implements TrialScreen.Tab {
             TrialUi.row(c, x, ry, w - 4, i);
             Skill.byId(id).ifPresent(s -> LedgerHud.skillIcon(c.g(), s, x + 2, ry + 1, 10));
             TrialUi.clip(c, SkillTable.name(id).getString(), x + 15, ry + 2, lv - 18, level(id) > 1 ? TrialUi.TEXT : TrialUi.MUTED);
+            String blurb = SkillTable.blurb(id, "").getString();
+            if (!blurb.isEmpty()) c.spots().add(x, ry, lv, TrialUi.ROW, null, null,
+                    TrialUi.tip(c.font(), SkillTable.name(id).getString(), blurb, 240));
             TrialUi.stepper(c, x + lv, ry, level(id), 1, 99, n -> TrialScreen.act(Verb.SKILL, id, n));
             Perks p = perks.getOrDefault(id, new Perks(0, 0, 0));
             if (p.all() == 0) continue;

@@ -10,6 +10,7 @@ import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.RESONANT;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.ledger.Ledger;
 import com.cybersicilian.exile_core.ledger.LedgerView;
+import com.cybersicilian.exile_core.skills.SkillTable;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
@@ -35,7 +36,7 @@ import net.minecraft.world.item.Items;
 final class SkillPages {
     private static Component tr(String key, Object... args) { return Component.translatable("exile_core.ledger." + key, args); }
 
-    static Component skillName(Skill s) { return com.cybersicilian.exile_core.skills.SkillTable.name(s.id()); }
+    static Component skillName(Skill s) { return SkillTable.name(s.id()); }
 
     /** A perk cell's width, and a branch row's height: the icon and, under a locked one, its level. */
     private static final int CELL = 24, BRANCH = 29;
@@ -166,8 +167,9 @@ final class SkillPages {
         for (Skill s : supers.subList(from, Math.min(supers.size(), from + rows))) {
             boolean hover = c.mouseX() >= x - 2 && c.mouseX() < x + w() && c.mouseY() >= y - 2 && c.mouseY() < y + ROW - 2;
             if (hover || s == chosen) c.g().fill(x - 2, y - 2, x + w(), y + ROW - 2, PAPER_SHADE);
-            row(c, s, s == null ? null : c.view().skill(s), x, y, 16, s == chosen ? GOLD : INK);
-            c.hot().add(x - 2, y - 2, w() + 2, ROW, () -> choose(s), null);
+            LedgerView.SkillPage page = s == null ? null : c.view().skill(s);
+            row(c, s, page, x, y, 16, s == chosen ? GOLD : INK);
+            c.hot().add(x - 2, y - 2, w() + 2, ROW, () -> choose(s), page == null ? null : about(page));
             y += ROW;
         }
     }
@@ -246,8 +248,8 @@ final class SkillPages {
 
     private static List<Component> about(LedgerView.SkillPage p) {
         List<Component> tip = new ArrayList<>(List.of(skillName(p.skill())));
+        tip.add(SkillTable.blurb(p.skill().id(), p.trainedBy()).withStyle(ChatFormatting.GRAY));
         tip.add(weightLine(p.skill()));
-        if (!p.trainedBy().isEmpty()) tip.add(tr("trained_by", p.trainedBy()).copy().withStyle(ChatFormatting.GRAY));
         if (p.taken() > 0) tip.add(tr("perks_taken", p.taken()).copy().withStyle(ChatFormatting.GRAY));
         return tip;
     }
@@ -267,7 +269,11 @@ final class SkillPages {
         y += 10;
         LedgerInk.bar(c.g(), x, y, w(), 4, p.fraction(), RESONANT);
         y += 8;
-        if (!p.trainedBy().isEmpty()) y = LedgerInk.wrap(c.g(), c.font(), tr("trained_by", p.trainedBy()), x, y, w(), FADED);
+        int start = y;
+        y = c.wrap(SkillTable.blurb(p.skill().id(), p.trainedBy()), x, y, INK);
+        if (!p.trainedBy().isEmpty()) {
+            c.hot().add(x, start, w(), y - start, null, List.of(tr("trained_by", p.trainedBy())));
+        }
         if (!p.stations().isEmpty() && !p.stations().equalsIgnoreCase("none")) {
             y = LedgerInk.wrap(c.g(), c.font(), tr("stations", p.stations()), x, y, w(), FADED);
         }

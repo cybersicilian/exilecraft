@@ -11,10 +11,13 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
+import java.util.function.BiConsumer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
@@ -46,8 +49,20 @@ public final class SkillTable {
      * the skills nested under a superskill; empty for any other.
      */
     public record Def(Skill skill, String trainedBy, String stations, Map<String, Double> bonuses,
-                      Map<String, String> bonusText, List<Unlock> unlocks, Perks.Constellation constellation,
-                      Map<String, Map<String, Integer>> grants, String discovered, List<SkillTree.Group> groups) {}
+                      Map<String, String> bonusText, Set<String> pending, List<Unlock> unlocks, Perks.Constellation constellation,
+                      Map<String, Map<String, Integer>> grants, String discovered, List<SkillTree.Group> groups) {
+        /** Keep all stats available to rules and gear. Only show figures that affect play. */
+        public void forEachActiveBonus(BiConsumer<String, Double> show) {
+            bonuses.forEach((stat, amount) -> {
+                if (!pending.contains(stat)) show.accept(stat, amount);
+            });
+        }
+    }
+
+    /** Short player guide shared with the wiki. Data packs without a translation keep their own training text. */
+    public static net.minecraft.network.chat.MutableComponent blurb(String id, String fallback) {
+        return net.minecraft.network.chat.Component.translatableWithFallback("exile_core.skill_blurb." + id, fallback);
+    }
 
     public static final Skills SKILLS = new Skills();
     public static final Backgrounds BACKGROUNDS = new Backgrounds();
@@ -201,10 +216,13 @@ public final class SkillTable {
             skill.foundation(o.has("foundation") ? Skill.named(o.get("foundation").getAsString()) : null);
             Map<String, Double> bonuses = new LinkedHashMap<>();
             Map<String, String> bonusText = new LinkedHashMap<>();
+            Set<String> pending = new HashSet<>();
             for (JsonElement e : o.getAsJsonArray("bonuses")) {
                 JsonObject b = e.getAsJsonObject();
-                bonuses.put(b.get("stat").getAsString(), b.get("at99").getAsDouble());
-                bonusText.put(b.get("stat").getAsString(), b.get("text").getAsString());
+                String stat = b.get("stat").getAsString();
+                bonuses.put(stat, b.get("at99").getAsDouble());
+                bonusText.put(stat, b.get("text").getAsString());
+                if (b.has("pending")) pending.add(stat);
             }
             List<Unlock> unlocks = new ArrayList<>();
             for (JsonElement e : o.getAsJsonArray("unlocks")) {
@@ -244,7 +262,7 @@ public final class SkillTable {
                 for (JsonElement n : g.getAsJsonArray("skills")) nested.add(Skill.named(n.getAsString()));
                 groups.add(new SkillTree.Group(g.get("id").getAsString(), g.get("name").getAsString(), nested));
             }
-            return new Def(skill, str(o, "trained_by"), str(o, "stations"), bonuses, bonusText, unlocks,
+            return new Def(skill, str(o, "trained_by"), str(o, "stations"), bonuses, bonusText, Set.copyOf(pending), unlocks,
                     new Perks.Constellation(skill, nodes), Map.copyOf(grants), str(o, "discovered"), List.copyOf(groups));
         }
 

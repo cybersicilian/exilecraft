@@ -249,7 +249,7 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
                 k.putString("trained_by", def.trainedBy());
                 k.putString("stations", def.stations());
                 ListTag bonuses = new ListTag();
-                def.bonuses().forEach((stat, at99) -> {
+                def.forEachActiveBonus((stat, at99) -> {
                     CompoundTag b = new CompoundTag();
                     b.putString("stat", stat);
                     b.putString("text", def.bonusText().getOrDefault(stat, stat));
