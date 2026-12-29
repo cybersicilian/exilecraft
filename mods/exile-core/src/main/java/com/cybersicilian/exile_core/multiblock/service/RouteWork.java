@@ -10,6 +10,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
+import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
@@ -21,6 +22,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.state.BlockState;
 
 /** Only coordinates are commissioned. Check the whole line on demand, without requesting chunk loads. */
 final class RouteWork {
@@ -68,22 +70,30 @@ final class RouteWork {
             if (!level.isLoaded(eye) || !level.isLoaded(target)
                     || ServiceEye.target(level.getBlockState(eye)) != side) continue;
             var host = ServiceLink.host(level, target);
-            if (host != null && !ProductionRoutes.at(host).isEmpty() && available(p, target, host))
+            // A pack may also use a valid rim as its own station. Check both against the same face.
+            var face = level.getBlockState(target);
+            if (host != null && !ProductionRoutes.at(host).isEmpty() && available(p, target, host, face))
                 hosts.add(host);
             // A horizontal portal is enclosed. Read exactly one rim cell and its immediate inside.
             // Do not turn a frame into an inventory link, bypass a claim or load the far chunk.
-            var portal = RouteStation.inside(level.getBlockState(target));
+            var portal = RouteStation.inside(face);
             if (portal == null || ProductionRoutes.at(portal).isEmpty() || !level.mayInteract(p, target)) continue;
             var inner = target.relative(side);
-            if (level.isLoaded(inner) && portal.equals(ServiceLink.id(level.getBlockState(inner)))
-                    && available(p, inner, portal)) hosts.add(portal);
+            if (!level.isLoaded(inner)) continue;
+            var field = level.getBlockState(inner);
+            if (portal.equals(ServiceLink.id(field)) && available(p, inner, portal, field)) hosts.add(portal);
         }
         return hosts;
     }
 
     static boolean available(ServerPlayer p, BlockPos target, ResourceLocation host) {
+        return available(p, target, host, null);
+    }
+
+    private static boolean available(ServerPlayer p, BlockPos target, ResourceLocation host, @Nullable BlockState seen) {
         var level = p.serverLevel();
-        if (!level.mayInteract(p, target) || !RouteStation.ready(host, level.getBlockState(target))) return false;
+        if (!level.mayInteract(p, target)) return false;
+        if (!RouteStation.ready(host, seen != null ? seen : level.getBlockState(target))) return false;
         if (level.getBlockEntity(target) instanceof RouteStation gate && !gate.exile$allowsRoute(p)) return false;
         var master = FormedParts.master(level, target);
         if (master.isPresent()) return MachineSettings.running(master.get());

@@ -137,4 +137,24 @@ public final class RouteGameTest {
             MockPlayers.leave(p);
         }
     }
+
+    @GameTest(template = "empty", templateNamespace = ExileCore.MODID, batch = "service_fittings")
+    public static void rimReadsOnlyAnActiveField(GameTestHelper h) {
+        var p = MockPlayers.join(h, "route_rim");
+        try {
+            var core = install(h, 2, "minecraft:end_portal_frame");
+            p.setPos(Vec3.atCenterOf(core.above()));
+            var field = core.north(3);
+            var portal = ResourceLocation.parse("minecraft:end_portal");
+            h.assertTrue(!RouteWork.stations(p, core).contains(portal), "empty frame counted as a portal");
+            h.getLevel().setBlockAndUpdate(field, Blocks.END_PORTAL.defaultBlockState());
+            h.assertTrue(RouteWork.stations(p, core).contains(portal), "active field behind rim missing");
+            h.assertTrue(ServiceLink.from(h.getLevel(), core, Direction.SOUTH) == null, "rim became a transfer link");
+            h.getLevel().removeBlock(field, false);
+            h.assertTrue(!RouteWork.stations(p, core).contains(portal), "retained closed field");
+            h.succeed();
+        } finally {
+            MockPlayers.leave(p);
+        }
+    }
 }
