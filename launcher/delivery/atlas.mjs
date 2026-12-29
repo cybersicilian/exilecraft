@@ -25,7 +25,7 @@ export const symbols={
   Herald:{group:"Invasions",label:"Invasion heralded",icon:"horn"}
 };
 const groups={
-  Players:["player","Online players at their last saved block"],
+  Players:["player","Online players and their positions"],
   Realms:["crown","Realm colours and borders, capitals, seat banners, boundary stones and toll posts"],
   Regions:["region","Region borders and recommended levels"],
   Marked:["star","Locations marked in this browser"],
@@ -58,7 +58,7 @@ const glyphs={
   water:"M2 8q3-4 7 0t7 0q3-4 6 0M2 15q3-4 7 0t7 0q3-4 6 0",
   locate:"M12 2v4m0 12v4M2 12h4m12 0h4M4 12a8 8 0 1 0 16 0 8 8 0 1 0-16 0M11 12h2"
 };
-function icon(k){
+export function icon(k){
   return `<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="${glyphs[k]}"/></svg>`;
 }
 export function pinIcon(kind){
@@ -90,7 +90,7 @@ export function atlas(s,directory,calendar){
       <template>${JSON.stringify({maps,borders:s.atlas?.borders??[],territory:s.atlas?.territory,dates:stops(s,calendar)})}</template>
       <div class="chart">
       <div class="layer-bar">
-        <h2 id="map-title"><label>${icon("layers")}<select aria-label="Map layer">${options}</select></label></h2>
+        <h2 id="map-title"><label>${icon("layers")}<select aria-label="Map Layers">${options}</select></label></h2>
         ${control("up","Layer above")}${control("down","Layer below")}
         ${control("mark","Mark map centre in this browser")}
         <span class="readout" aria-live="polite"></span>
@@ -206,13 +206,22 @@ class ExplorerMap extends HTMLElement{
       const d=b.dataset;
       add(b,d.layer,+d.x,+d.z,b.querySelector('b').textContent+(d.range||''),d.overlay);
     }
+    let following=false;
     const players=mapPlayers(q,add,pick,item=>{
       destinations.splice(destinations.indexOf(item),1);
       item.pin.remove();
+    },()=>{select(null);view.focus();draw()},()=>{
+      const current=chosen?.group==='Players'&&destinations.includes(chosen);
+      for(const p of destinations)if(p.group==='Players')p.pin.hidden=true;
+      if(current&&following&&!state.era){
+        if(chosen.layer!==state.layer)loadLayer(chosen.layer);
+        state.x=chosen.x;state.z=chosen.z;
+      }
       updateFilters();
-      if(chosen===item)select(null);
+      if(chosen?.group==='Players')select(current&&places.includes(chosen)?chosen:null);
+      if(state.auto)overview();
       draw();
-    },()=>{select(null);view.focus();draw()});
+    });
     const marks=()=>destinations.filter(p=>p.local);
     const store=()=>{
       try{localStorage.setItem(saveKey,JSON.stringify(marks().map(p=>[p.layer,p.x,p.z,p.label])))}
@@ -390,6 +399,7 @@ class ExplorerMap extends HTMLElement{
     function draw(){areas.hide();if(!frame)frame=requestAnimationFrame(paint)}
     function select(p){
       chosen=p;
+      following=p?.group==='Players'&&state.x===p.x&&state.z===p.z;
       players.profile(p);
       editor.hidden=!p?.local;
       if(p?.local) name.value=p.label;
@@ -418,6 +428,7 @@ class ExplorerMap extends HTMLElement{
     function zoom(f,x=W/2,y=H/2){
       const prev=state.scale;
       state.auto=false;state.scale=clamp(prev*f,.000001,32);
+      if(x!==W/2||y!==H/2)following=false;
       state.x+=(x-W/2)*(1/prev-1/state.scale);
       state.z+=(y-H/2)*(1/prev-1/state.scale);draw();
     }
@@ -456,7 +467,7 @@ class ExplorerMap extends HTMLElement{
       areas.hide();
       if(e.target.closest('.tools')||e.button!==0||pointers.size>=2)return;
       if(!pointers.size){origin=point(e);dragged=false;touch=e.pointerType==='touch'}
-      else dragged=true;
+      else {following=false;dragged=true}
       (e.target.closest('.map-pin')||view).setPointerCapture(e.pointerId);
       pointers.set(e.pointerId,point(e));
     };
@@ -468,7 +479,7 @@ class ExplorerMap extends HTMLElement{
       }
       if(!dragged){
         const [x,y]=point(e);if(Math.hypot(x-origin[0],y-origin[1])<4)return;
-        dragged=true;
+        following=false;dragged=true;
       }
       const [x,y,gap]=gesture();pointers.set(e.pointerId,point(e));
       const [a,b,next]=gesture();
@@ -492,7 +503,7 @@ class ExplorerMap extends HTMLElement{
       if(e.target!==view)return;
       const dirs={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
       const d=dirs[e.key];
-      if(d){state.auto=false;state.x+=d[0]*60/state.scale;state.z+=d[1]*60/state.scale;draw()}
+      if(d){following=false;state.auto=false;state.x+=d[0]*60/state.scale;state.z+=d[1]*60/state.scale;draw()}
       else if(e.key==='Enter')areas.open(W/2,H/2);
       else if(e.key==='Home')home();
       else if(e.key==='+'||e.key==='=')zoom(1.6);

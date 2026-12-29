@@ -1,7 +1,7 @@
-import {currentPlayers,validPlayers} from "./map_players.mjs";
+import {currentPlayers,validPlayers,playerBar,liveLifetime} from "./map_players.mjs";
 import {publishMap,readMap} from "./map_history.mjs";
 import {secret} from "./friends.mjs";
-import {atlasClient,globe,surface,symbols} from "./atlas.mjs";
+import {atlasClient,globe,surface,symbols,icon} from "./atlas.mjs";
 import {almanac,live} from "./almanac.mjs";
 
 const key="world/current.json";
@@ -193,7 +193,34 @@ export function valid(s) {
     (!extra.length||validAtlas(s.atlas,s.sites));
 }
 
+const liveKey="world/players.json";
+
+async function latest(bucket){
+  const file=await bucket.get(liveKey);
+  if(!file)return null;
+  const data=await file.json();
+  if(data.observed+liveLifetime(data)>Date.now()/1000)return data;
+  // Once the native feed has started, an older survey must not resurrect a departed player.
+  return {observed:data.observed,players:[],positionsExpired:true};
+}
+
 export async function world(req,env,path) {
+  if(path==="/v1/world/players"){
+    if(req.method!=="PUT")return empty(405);
+    if(!secret(req.headers.get("Authorization"),env.WORLD_WRITE))return empty(403);
+    if(!integer(Number(req.headers.get("Content-Length")),2,16384))return empty(413);
+    let frame;
+    try{
+      frame=await req.json();
+      if(!row(frame,["observed","online","players"])||!integer(frame.observed)||
+         Math.abs(Date.now()/1000-frame.observed)>10||
+         !list(frame.online,2,n=>integer(n,0,10000))||frame.online.length!==2||!frame.online[1]||
+         !validPlayers(frame.players,frame.online[0],globe,name,true))return empty(400);
+    }catch{return empty(400)}
+    // One synchronous writer. No positions in the rolling territorial archive.
+    await env.PACK.put(liveKey,JSON.stringify(frame));
+    return empty(204);
+  }
   if (path==="/v1/world/snapshot") {
     if (req.method!=="PUT") return empty(405);
     if (!secret(req.headers.get("Authorization"),env.WORLD_WRITE)) return empty(403);
@@ -214,9 +241,17 @@ export async function world(req,env,path) {
     const frame=await readMap(env.PACK,key,id);
     return frame?reply(frame,"application/json"):empty(404);
   }
+  if(path==="/world/players"){
+    const frame=await latest(env.PACK);
+    return frame&&!frame.positionsExpired?reply(playerBar(frame,globe,icon),"text/html"):empty(204);
+  }
   const file=await env.PACK.get(key);
   const snapshot=file?await file.json():null;
   currentPlayers(snapshot);
+  if(snapshot){
+    const frame=await latest(env.PACK);
+    if(frame)Object.assign(snapshot,frame);
+  }
   if (path==="/world/snapshot.json") return reply(JSON.stringify(snapshot),"application/json");
   return reply(almanac(snapshot),"text/html");
 }

@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 08:47 MST, by codex-mcp-client: #3709 Release transition and exit images. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 08:53 MST, by codex-mcp-client: #3737 Prepared Live Player Positions for the next pack. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,7 +64,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-**2026-12-29 · [World map](https://mc.iancaltabiano.com/world#atlas) · [#3737](https://github.com/cybersicilian/exilecraft/issues/3737)** · Eight layers and Players live on Seattle. Select a name or pin for the active character and last saved X/Z. Game stayed up. Verify the next online session and cross-layer travel.
+**2026-12-29 · [World Map](https://mc.iancaltabiano.com/world#atlas) · [#3737](https://github.com/cybersicilian/exilecraft/issues/3737)** · Seattle still shows eight layers, profiles and saved X/Z. [Live Player Positions](server/README.md#live-player-positions) passed local Java, exporter, Worker and desktop/mobile checks. At #3798 only, pair Wilderness, Worker and exporter with EXILECRAFT_LIVE_MAP=1 at the planned service restart.
 
 **2026-12-29 · Feats** · [#3749](https://github.com/cybersicilian/exilecraft/issues/3749) needs paired [world trials](docs/creation-playtests.md#boons) for weather, wildlife, water, histories and container exits.
 
@@ -238,7 +238,7 @@ Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{early
 - Agents, L, #3751 — Test individual package cuts, building, species and progression against the review. Keep player saves intact.
 - Blocked, L, #3749 — Run the 356 boon trials on a paired build.
 - Agents, L, #3709 — Prioritize .8 Compact and Standard. Compare paired .7 routes, RAM, GC, reload and rejoin. Verify 8 GB Windows headroom with a player.
-- Human, S, #3737 — Verify a live profile, dimension change, logout and survey jumps.
+- Human, S, #3737 — At #3798 verify movement before save, profile, layer changes, logout and survey jumps.
 - Blocked, S, #3733 — Verify open and closed vents in pack.
 - Blocked, S, #3730 — Test steam and fire rates in pack.
 - Agents, S, #3728 — Restore the installer fixture so all nine backup tests pass.
@@ -381,7 +381,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 - [#3738](https://github.com/cybersicilian/exilecraft/issues/3738) · Next requested client only. Run the shop_counter kit and check the stock, then try the kitchen and apothecary.
 - [#3739](https://github.com/cybersicilian/exilecraft/issues/3739) · Next requested client only. Play Ballast Breaker, Lumber Mill, Sintering Furnace and Sauna. Check the item links and client log.
 
-- [#3737](https://github.com/cybersicilian/exilecraft/issues/3737) — Check live player profiles, skin, save lag, dimension travel, logout, saved layer visits and fog. Check event jumps, playback and Live after succession, land transfers and peace. Verify invasion alerts and private marks.
+- [#3737](https://github.com/cybersicilian/exilecraft/issues/3737) — Activate [Live Player Positions](server/README.md#live-player-positions) with #3798. Check profiles, skin, movement before save, dimension travel, logout, expiry, saved layer visits and fog. Check event jumps, playback and Live after succession, land transfers and peace. Verify invasion alerts and private marks.
 - [#3733](https://github.com/cybersicilian/exilecraft/issues/3733) — VentilationGameTest and survival checks.
 - [#3730](https://github.com/cybersicilian/exilecraft/issues/3730) — CombinedClimateGameTest and survival checks.
 - [#3729](https://github.com/cybersicilian/exilecraft/issues/3729) — ThermalRoomsGameTest and survival checks.
@@ -489,6 +489,8 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+
+- **2026-12-29 08:53 MST** · codex-mcp-client · `h-ba7f2e` — #3737 Prepared Live Player Positions for the next pack. **Next:** For #3798 follow server/README.md Live Player Positions.
 - **2026-12-29 08:47 MST** · codex-mcp-client · `h-be1968` — #3709 Release transition and exit images. **Next:** #3798 Check fades, icons, Iris and RAM.
 - **2026-12-29 08:37 MST** · codex-mcp-client · `h-0c899e` — #3709 Blur reload replay. **Next:** After #3750 verify Veil and Iris, reload, blur pixels, FPS and physical memory.
 - **2026-12-29 08:37 MST** · codex-mcp-client · `h-108c45` — #3812 Town Hall signs for new and existing settlements. **Next:** Run HallSignsGameTest and check both sign faces in paired Survival.

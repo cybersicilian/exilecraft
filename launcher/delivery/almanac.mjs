@@ -34,14 +34,14 @@ function relative(seconds){
   return mins<60?mins+" min ago":mins<1440?Math.floor(mins/60)+" h ago":Math.floor(mins/1440)+" d ago";
 }
 function banner(s){
-  if(!s) return '<div class="hero"><h1>World almanac</h1><p>Waiting for the first world report.</p></div>';
+  if(!s) return '<div class="hero"><h1>World Almanac</h1><p>Waiting for the first world report.</p></div>';
   const d=s.date===null?null:calendar(s.date), stale=Date.now()/1000-s.updated>360;
   const travel=s.distance<1000?fmt(s.distance)+" m":fmt(Number((s.distance/1000).toPrecision(3)))+" km";
   return `<div class="hero">
-   <div><h1>World almanac</h1>
+   <div><h1>World Almanac</h1>
     <p class="date">${d?`<b>${d.date}</b> · ${d.year} · ${d.season} · `:""}Day ${fmt(s.day)}</p></div>
    <div class="conditions">
-    <span class="status ${stale?"late":""}" title="Checked ${relative(s.updated)}">${stale?"Last report "+relative(s.updated):s.online.join(" / ")+" online"}</span>
+    <span class="status ${s.positionsExpired||(!s.observed&&stale)?"late":""}" title="Checked ${relative(s.observed??s.updated)}">${s.positionsExpired?"Positions unavailable":!s.observed&&stale?"Last report "+relative(s.updated):s.online.join(" / ")+" online"}</span>
     <span>${icon("Time")}${clock(s.minute)}</span>
     <span>${icon(s.weather)}${s.weather}</span>
     <span title="Total distance travelled" aria-label="Total distance travelled ${travel}">${icon("Travel")}${travel}</span>
@@ -97,7 +97,7 @@ function chronicle(s){
 
 export function almanac(s){
   return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>World almanac · Exilecraft</title>${faviconLinks()}<style>${style}${atlasStyle}</style>
+  <title>World Almanac · Exilecraft</title>${faviconLinks()}<style>${style}${atlasStyle}</style>
   <body><header><nav><a href="/" aria-label="Exilecraft home"><img src="/download/exilecraft_logo.png" alt="Exilecraft"></a>
   <a href="/world" aria-current="page">World</a><a href="/wiki">Wiki</a><a href="/changelog">Changelog</a><a class="play" href="/downloads">Play ↗</a></nav></header>
   <main data-update="${s?.updated??0}">${banner(s)}${s?atlas(s,registry(s)+chronicle(s),calendar):""}

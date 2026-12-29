@@ -139,7 +139,7 @@ export function stops(report,calendar){
   return [...past.filter(r=>r.saved!==report.saved).map(label),live];
 }
 
-export const timeBar=`<div class="map-years" role="group" aria-label="Territorial history" hidden>
+export const timeBar=`<div class="map-years" role="group" aria-label="Territorial History" hidden>
   <output aria-live="polite"></output>
   <button type="button" class="war-key" aria-pressed="true" title="Highlight explored war objectives"><i></i><span></span></button>
   <div>
@@ -151,7 +151,7 @@ export const timeBar=`<div class="map-years" role="group" aria-label="Territoria
     <button type="button" aria-label="Previous survey">‹</button>
     <div class="survey-track">
       <div class="survey-marks" role="group" aria-label="Major events by survey" hidden></div>
-      <input type="range" min="0" step="1" aria-label="Territorial history">
+      <input type="range" min="0" step="1" aria-label="Territorial History">
     </div>
     <button type="button" aria-label="Next survey">›</button>
     <select aria-label="Playback speed" title="Playback speed · 1× shows each survey for two seconds">

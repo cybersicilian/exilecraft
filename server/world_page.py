@@ -1,4 +1,4 @@
-"""Read completed Minecraft saves, projecting only public fields. See server/README.md."""
+"""Project public fields from completed saves and optional server tick frames. See server/README.md."""
 import base64
 import collections
 import gzip
@@ -13,6 +13,7 @@ import socket
 import struct
 import sys
 import time
+import threading
 from http.client import HTTPException
 from urllib.error import HTTPError
 from urllib.request import HTTPRedirectHandler, Request, build_opener
@@ -335,42 +336,112 @@ def map_series(root,world):
     return token
 
 
-def publish(root, url, credential):
-    def active():
-        folder=read(root/'state.json',nbt=False)['active']['folder']
-        if not re.fullmatch(r'generation-[a-z0-9_]+',folder):
-            raise ValueError('invalid generation')
-        return root/folder/'game/world'
+def active_world(root):
+    folder=read(root/'state.json',nbt=False)['active']['folder']
+    if not re.fullmatch(r'generation-[a-z0-9_]+',folder):
+        raise ValueError('invalid generation')
+    return root/folder/'game/world'
 
+
+def publish(root, url, credential):
     if not re.fullmatch(r'https://[a-z0-9.-]+/v1/world/snapshot',url):
         raise ValueError('expected HTTPS world endpoint')
-    world=active()
+    world=active_world(root)
     online = status()
     names = roster(world, online[0])
     report=snapshot(world,online,names)
-    if world!=active():
+    if world!=active_world(root):
         return
     by_name = {name: uid for uid, name in names.items()}
     for player in report.get('players', []):
         texture = skin(by_name[player['name']])
         if texture:
             player['skin'] = texture
+    series=map_series(root,world) if 'atlas' in report else None
+    if world == active_world(root):
+        upload(url,credential,report,series)
+        print('World refreshed. Places, events, finds:', *report['totals'],flush=True)
+
+
+def upload(url, credential, report, series=None, timeout=15):
     token=credential.read_text().strip()
     req=Request(url, data=json.dumps(report,ensure_ascii=False,separators=(',',':')).encode(),method='PUT',
                 headers={'Content-Type':'application/json','User-Agent':'Exilecraft-World/1',
                          'Authorization':'Bearer '+token})
-    if 'atlas' in report:
-        series=map_series(root,world)
-        if series: req.add_header('X-Atlas-Series',series)
-        if world!=active(): return
-    with build_opener(Direct).open(req,timeout=15) as reply:
+    if series:
+        req.add_header('X-Atlas-Series',series)
+    with build_opener(Direct).open(req,timeout=timeout) as reply:
         if reply.status!=204:
             raise ValueError('world upload failed')
-    print('World refreshed. Places, events, finds:', *report['totals'],flush=True)
+
+
+def position_frame(frame, now):
+    """Explicit public fields only. An invalid frame cannot extend an old marker's lifetime."""
+    stamp, online, rows = frame['observed'], frame['online'], frame['players']
+    if (type(stamp) is not int or not 0 <= now-stamp <= 8 or not isinstance(online,list)
+            or len(online)!=2 or not all(type(n) is int and 0<=n<=10000 for n in online)
+            or not online[1] or not isinstance(rows,list) or len(rows)>min(online[0],12)):
+        raise ValueError('invalid position frame')
+    players = []
+    names = set()
+    for row in rows:
+        name, dim, x, z = (row[k] for k in ('name','layer','x','z'))
+        if (not isinstance(name,str) or not re.fullmatch(r'[A-Za-z0-9_]{1,16}',name) or name in names
+                or not all(type(n) is int and abs(n)<=30000000 for n in (x,z))):
+            raise ValueError('invalid position')
+        names.add(name)
+        if dim not in ROOTS:
+            continue
+        player = dict(name=name,layer=dim,x=x,z=z)
+        profile = row.get('profile')
+        if isinstance(profile,dict):
+            level = profile.get('level')
+            player['profile'] = dict(character=label(profile.get('character')),species=label(profile.get('species')),
+                                     role=label(profile.get('role')),
+                                     level=level if type(level) is int and 0<=level<=100000 else None)
+        texture = row.get('skin')
+        if isinstance(texture,str) and re.fullmatch('[0-9a-f]{32,64}',texture):
+            player['skin'] = texture
+        players.append(player)
+    return dict(observed=stamp,online=online,players=players)
+
+
+def publish_positions(root, url, credential, last):
+    if not re.fullmatch(r'https://[a-z0-9.-]+/v1/world/snapshot',url):
+        raise ValueError('expected HTTPS world endpoint')
+    world=active_world(root)
+    path=world.parent/'logs/exilecraft-players.json'
+    if path.parent.is_symlink() or not path.is_file() or path.is_symlink():
+        return last
+    info=path.stat()
+    signature=(path,info.st_ino,info.st_mtime_ns)
+    if last==signature or info.st_size>16384 or time.time()-info.st_mtime>8:
+        return last
+    frame=position_frame(read(path,nbt=False),time.time())
+    if world!=active_world(root):
+        return last
+    upload(url.removesuffix('snapshot')+'players',credential,frame,timeout=4)
+    return signature
+
+
+def watch_positions(root, url, credential):
+    # Independent of slow chunk rendering. At most one request in flight, no backlog on failure.
+    last = None
+    warn_after = 0
+    while True:
+        try:
+            last=publish_positions(root,url,credential,last)
+        except Exception as error:
+            if time.monotonic()>=warn_after:
+                print('Player update skipped:',type(error).__name__,flush=True)
+                warn_after=time.monotonic()+60
+            time.sleep(1)
+        time.sleep(0.25)
 
 
 if __name__=='__main__':
     root,url,key=sys.argv[1:]
+    threading.Thread(target=watch_positions,args=(Path(root),url,Path(key)),daemon=True).start()
     while True:
         try:
             publish(Path(root),url,Path(key))

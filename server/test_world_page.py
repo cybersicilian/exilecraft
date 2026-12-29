@@ -156,3 +156,37 @@ class AlmanacTest(unittest.TestCase):
                 self.assertEqual(web.skin(uid), 'a'*64 if host=='textures.minecraft.net' else None)
                 web.skin(uid)
             self.assertEqual(op.return_value.open.call_count,2)
+
+    def test_live_frame_allowlist_and_expiry(self):
+        player=dict(name='Avery_7',layer='minecraft:overworld',x=-2,z=12,y=75,uuid='private',
+                    profile=dict(character='Salt Wind',species='Human',level=8,inventory='private'))
+        frame=dict(observed=1000,online=[1,8],players=[player],seed=42)
+        public=web.position_frame(frame,1001)
+        self.assertEqual(public['players'],[dict(name='Avery_7',layer='minecraft:overworld',x=-2,z=12,
+            profile=dict(character='Salt Wind',species='Human',role=None,level=8))])
+        self.assertNotIn('seed',public)
+        for invalid in [dict(observed=990), dict(observed=1002), dict(online=[0,8]),
+                        dict(players=[player|dict(x=1.5)]),dict(players=[player|dict(name='<me>')])]:
+            with self.assertRaises(ValueError):
+                web.position_frame(frame|invalid,1001)
+        self.assertEqual(web.position_frame(frame|dict(players=[player|dict(layer='private')]),1001)['players'],[])
+
+    def test_native_watcher_ignores_duplicates_and_switched_world(self):
+        with TemporaryDirectory() as folder, patch.object(web,'upload') as upload:
+            root=Path(folder)
+            world=root/'generation-a/game/world'
+            logs=world.parent/'logs'
+            logs.mkdir(parents=True)
+            (root/'state.json').write_text(json.dumps(dict(active=dict(folder='generation-a'))))
+            args=(root,'https://server.test/v1/world/snapshot',root/'credential')
+            self.assertIsNone(web.publish_positions(*args,None))
+            path=logs/'exilecraft-players.json'
+            frame=dict(observed=int(web.time.time()),online=[0,8],players=[])
+            path.write_text(json.dumps(frame))
+            last=web.publish_positions(*args,None)
+            self.assertIsNotNone(last)
+            self.assertEqual(web.publish_positions(*args,last),last)
+            upload.assert_called_once_with('https://server.test/v1/world/players',args[2],frame,timeout=4)
+            with patch.object(web,'active_world',side_effect=[world,root/'generation-b/game/world']):
+                self.assertIsNone(web.publish_positions(*args,None))
+            upload.assert_called_once()

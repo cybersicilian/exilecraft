@@ -77,7 +77,7 @@ def check(path):
         assert anon.get(snapshot).json()['atlas']==layered
         html=anon.get(site+'/world').text
         assert 'data-layer="minecraft:the_nether"' in html and 'Region · Nether' in html
-        assert 'aria-label="Map layer"' in html and 'value="exile_wilderness:core"' in html
+        assert 'aria-label="Map Layers"' in html and 'value="exile_wilderness:core"' in html
         profile=dict(character='Salt Wind',species='Human',role='Cook',level=8)
         traveller=dict(name='Avery_7',layer=dim,x=-29,z=12,saved=int(time.time()),profile=profile,skin='c'*64)
         def locate(players):
@@ -173,7 +173,7 @@ def check(path):
         assert frame['territory']['profiles']==[linked]
         assert anon.get(site+'/world/map.json?id=../current.json').status_code==404
         html=anon.get(site+'/world').text
-        assert 'Territorial history' in html and 'aria-label="Play history"' in html
+        assert 'Territorial History' in html and 'aria-label="Play history"' in html
         assert 'aria-label="Playback speed"' in html
         assert 'Major events by survey' in html and 'House Flint → House New' in html
         subprocess.run(['node','test_map_events.mjs'],cwd=Path(__file__).parent,check=True)
@@ -181,6 +181,29 @@ def check(path):
         assert anon.get(url).headers['Cache-Control']=='no-store'
         assert len(survey(1,later,'b'*32))==1 and anon.get(url).status_code==404
         assert send(first)==204 and 'timeline' not in anon.get(snapshot).json()
+        live=site+'/v1/world/players'
+        strip=site+'/world/players'
+        assert anon.get(strip).status_code==204
+        marker={k:v for k,v in traveller.items() if k!='saved'}
+        def feed(rows,online=1,**extra):
+            frame=dict(observed=int(time.time()),online=[online,8],players=rows)|extra
+            return anon.put(live,json=frame,headers=auth).status_code
+        assert anon.put(live,json={}).status_code==403
+        assert feed([marker],observed=1)==400 and feed([marker],seed=17)==400
+        for bad in [dict(uuid='private'),dict(y=72),dict(saved=123),dict(layer='other'),dict(x=0.5),
+                    dict(name='<b>'),dict(profile=profile|dict(level=-1))]:
+            assert feed([marker|bad])==400
+        assert feed([marker],0)==400 and feed([marker,marker],2)==400
+        assert feed([marker])==204
+        response=anon.get(strip)
+        assert response.headers['Cache-Control']=='no-store' and 'Nether · X -29 · Z 12' in response.text
+        assert 'Live · ' in response.text and 'Salt Wind' in response.text
+        assert feed([marker|dict(x=-38,layer='minecraft:overworld')])==204
+        assert 'Overworld · X -38 · Z 12' in anon.get(site+'/world').text
+        assert anon.get(snapshot).json()['players'][0]['x']==-38
+        assert feed([],0)==204 and anon.get(snapshot).json()['players']==[]
+        assert 'Avery_7' not in anon.get(strip).text
+        print('PASS native feed authentication, privacy, movement, layers and logout without a terrain upload')
         print('PASS map history, seasonal stops, privacy and world isolation')
         print('PASS world rendering, fallback, calendar boundaries, host and write isolation, private-field rejection')
 
