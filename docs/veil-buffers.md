@@ -1,0 +1,82 @@
+# Veil texture memory
+
+[Issue #3709](https://github.com/cybersicilian/exilecraft/issues/3709) · [Launcher settings](launcher-optimizations.md)
+
+**Veil textures** is on by default for Normal and Compact. It requires Veil 4.3.2,
+Sable 2.0.6 and NeoForge 21.1.267. Disable it with the launcher switch or
+`-Dexilecraft.optimize.veilBuffers=false`. Sable embeds this Veil version.
+
+## Resource reloads
+
+Veil groups its own manually cleared framebuffers with those supplied by other
+renderers. At reload, `FramebufferManager.free` drops that group from its map
+before disposing of the rest. The .8 client logged three definitions. Veil's light
+and post targets and Create Aeronautics' End Sea shadow target all specify
+`autoClear=false`.
+
+The manager now remembers each target it created. Before cleanup, it includes
+only those that are still registered under the same name and identity in its
+normal disposal pass. A caller that removes a target or registers one manually
+takes responsibility for its lifetime. Per-frame clearing stays unchanged.
+
+## Physical memory during reload
+
+Mac OpenGL 4.1, separate Java 21 processes and a 192 MiB heap. Each process loaded
+three successive sets of the same three definitions. Between sets the real Veil
+manager ran its cleanup method. Each number is the median of three physical
+footprint samples in decimal MB, taken with all three new buffers present. This is
+the whole test process, including the JVM. Compare only within a row.
+
+| Profile | Resolution | Original, first → third load | Fixed, first → third load | Difference on third load |
+|---|---|---:|---:|---:|
+| Normal | 1920 × 1080 | 530.0 → 628.6 | 531.0 → 527.8 | 100.8 MB |
+| Normal | 3456 × 2168 | 635.2 → 963.3 | 635.8 → 644.6 | 318.7 MB |
+| Compact | 1920 × 1080 | 531.0 → 628.6 | 530.7 → 530.6 | 98.0 MB |
+| Compact | 3456 × 2168 | 647.5 → 966.3 | 648.0 → 648.0 | 318.2 MB |
+
+These are individual pairs. Profile order reverses which process runs first.
+Driver caching and OS memory pressure affect the readings. The ownership check
+also queries GL directly after each cleanup. The original leaves three framebuffers,
+four textures and one renderbuffer live per set. The fix releases all eight, while
+detached and borrowed targets stay usable. The effect depends on reloading.
+This does not establish an initial world-entry saving or an FPS change.
+
+## Dynamic textures
+
+Veil also creates five screen-sized images for albedo, normals, light coordinates,
+light color and debug data. None is exposed by the manager until its bit is
+active. Keep the texture names, formats, filters and wrapping modes. Start each
+at one pixel. Expand a newly requested image before Veil notifies shaders.
+Multiple layers contribute to the mask. Switching layers preserves earlier
+images and their contents until Veil itself resizes the screen. On resize only
+active images need full storage. A first activation can incur allocation latency.
+
+| Requested channel storage | Original | Inactive | Albedo alone | All active |
+|---|---:|---:|---:|---:|
+| 1920 × 1080 | 41,472,000 B | 20 B | 8,294,416 B | 41,472,000 B |
+| 3456 × 2168 | 149,852,160 B | 20 B | 29,970,448 B | 149,852,160 B |
+
+These are image dimensions times channel sizes. The 1080p albedo example is
+calculated. Padding, driver metadata and physical residency vary. The hidden
+Mac fixture showed no measurable reduction in physical bytes from the untouched
+images. Recheck dedicated GPU allocation and first activation on Windows.
+
+## Reproduction
+
+Use Java 21, the .8 client and existing NeoForge development caches. Run from
+the repository root. Each invocation uses disposable files. The last two need
+a desktop OpenGL context and open only hidden windows.
+
+```sh
+~/.local/bin/agent-check --gib 1.5 -- bash tools/perf/check-veil-buffers.sh "$GAME"
+~/.local/bin/agent-check --gib 1.5 -- bash tools/perf/check-veil-buffers.sh "$GAME" --gl
+~/.local/bin/agent-check --gib 1.5 -- bash tools/perf/check-veil-buffers.sh "$GAME" --mac
+```
+
+The fixture transforms the pinned managers and private texture record. It checks
+all 32 masks, layered activation, pixel preservation, binding restoration, Iris
+bypass and cleanup. It uses the actual framebuffer JSON, builders and legacy GL
+backend. It supplies the window, GL capability queries and a render executor.
+It omits game shader notifications and wrapper teardown. Verify a real resource
+reload, End Sea shadows, lighting, shader toggles, resize, frame times and total
+process memory on both clients after #3750 clearance.

@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-28 22:51 MST, by codex-mcp-client: #3787 Required inventory fixes in Nightly .9. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-28 22:53 MST, by codex-mcp-client: #3709 Veil textures on both profiles. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**2026-12-28 · [Veil textures](docs/veil-buffers.md) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Both clients release manager-owned buffers at reload and defer five images. Check Iris, End Sea and RAM.
 
 **2026-12-28 · [Healing dial](https://github.com/cybersicilian/exilecraft/issues/3792)** · Timed treatments and healing drinks show a heart above the sight. Targeted javac, five dial positions and 30 simulations passed. Paired play pending.
 
@@ -381,6 +383,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md) · [17:06–18:01 MST](docs/handoff/deltas-2026-12-28-evening.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-28 22:53 MST** · codex-mcp-client · `main` `9d07429`→`21c4707` (6 commits) · `h-825acc` — #3709 Veil textures on both profiles. Fixed Veil/Sable and Create Aeronautics shadow framebuffer leaks. After two reloads the GL fixture saved 98–101 MB at 1080p and 318–319 MB at 3456×2168. See docs/veil-buffers.md. **Next:** #3709 After #3750 clearance check reload, Iris, End Sea, dynamic light activation, FPS and total RAM on 8 GB Windows. No game, package or release. **Decided:** Manager-created targets alone participate in release. Five dynamic images expand by mask. No physical Mac saving from unused images alone. Shared veilBuffers with opt-out and version checks.
 - **2026-12-28 22:49 MST** · codex-mcp-client · `main` `22f3b90`→`eb13962` (2 commits) · `h-ec2f1a` — #3792 Added a heart dial for timed treatments and healing drinks. Targeted javac, five geometry checks and 30 simulations passed. **Next:** Verify #3792 in the next paired build. **Decided:** Use active-hand ticks and the synced Splint Self perk so early release clears the dial and instant care has no timer. **Issues:** opened #3792.
 - **2026-12-28 22:51 MST** · codex-mcp-client · `main` `666af9d`→`eb13962` (1 commit) · `h-50e5e1` — #3787 Required inventory fixes in Nightly .9. Export, local feed and paired manifest reject stale Exile Core on either side. All 22 offline tests and the Java 21 fixture passed. **Next:** Use the night9 inventory-3787.json requirement. Check the final .9 archive and paired gameplay under #3787. **Decided:** Rebuild from eb7a9d2c82 or later. Old .8 and dist classes each failed all ten substitutions. Preserve rollback and stage the pack label before layering.
 - **2026-12-28 22:47 MST** · codex-mcp-client · `main` `9d07429`→`666af9d` (3 commits) · `h-cabe01` — #3709 Opt-in model names keep deferred maps closed. 32,640 mixed keys matched, avoiding 522,240 wrapper bytes. **Next:** Check aliases and model overrides, property access, first draw, frame times and process memory on approved matched routes. **Decided:** Keep stateViews disabled. Point read results vary by grid. Naming preserves identity, public map access still opens the wrapper.

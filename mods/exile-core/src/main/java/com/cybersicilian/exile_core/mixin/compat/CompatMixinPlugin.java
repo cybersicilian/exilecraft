@@ -125,6 +125,11 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
             return optimize("ingredientChecks", true) && loaded("neoforge", "21.1.267");
         if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.LocalDistanceMixin"))
             return compactOption("distance") && loaded("neoforge", "21.1.267");
+        if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.veil.VeilBufferAccess")
+                || mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.veil.VeilOwnershipMixin")
+                || mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.veil.VeilBuffersMixin"))
+            return optimize("veilBuffers", true) && loaded("veil", "4.3.2")
+                    && loaded("sable", "2.0.6") && loaded("neoforge", "21.1.267");
         if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.neoforge.TemplateMapMixin"))
             return optimize("templatePositions", true) && loaded("neoforge", "21.1.267")
                     && loaded("lithium", "0.15.4+mc1.21.1");
