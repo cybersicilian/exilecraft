@@ -2,19 +2,22 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "LSL",
-    "CSC",
-    "LSL"
+    "LPL",
+    "JFJ",
+    "LPL"
   ],
   "key": {
     "L": {
       "tag": "minecraft:logs"
     },
-    "S": {
-      "tag": "c:rods/wooden"
+    "P": {
+      "tag": "minecraft:planks"
     },
-    "C": {
-      "tag": "exile_core:cordage"
+    "J": {
+      "item": "exile_core:wooden_peg"
+    },
+    "F": {
+      "item": "exile_core:wooden_frame"
     }
   },
   "result": {

@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-28 · [Household progression #3794](https://github.com/cybersicilian/exilecraft/issues/3794)** · Shelter parts now serve 15 household recipes. Twelve lanterns take panes. Saw, crafter and loom handle batches. Data checks pass. Survival pending.
+
 **2026-12-28 · [Veil first load](docs/veil-buffers.md#first-load) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Both profiles defer bundled light and post targets until requested. Check world entry, first effect and frame times.
 
 **2026-12-28 · [Atlas #3799](https://github.com/cybersicilian/exilecraft/issues/3799)** · F frames the party. Waymark enables named pins. Targeted javac and 14 tests passed. Paired .9 play pending.
@@ -113,6 +115,8 @@ Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{early
 [Earlier checks, Landfall, Fathom pressure and December 20–27 archives](docs/handoff/earlier-checks-and-decisions-2026-12-28.md#earlier-checks).
 
 ## Triage
+
+- Human, S, #3794 — Try the free stump traps, kitchen, pouch and bulk production with #3790 on .9.
 
 - Human, S, #3799 — Check bearings, overlapping players and pins on two .9 clients.
 
@@ -243,6 +247,8 @@ Some batches of a mod's GameTests only: `EXILE_GAMETEST_BATCHES=<prefix>,<prefix
 the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Exilecraft-BC27-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Private Linux hosting is documented in [server/README.md](server/README.md). No host has been provisioned.
 
 ## Open work
+
+- [#3794](https://github.com/cybersicilian/exilecraft/issues/3794) — Run `python3 -I tools/progression/check_household.py` and play the household routes on the next combined build. Check nearby pouch draws, crude glass and powered batches.
 
 - [#3799](https://github.com/cybersicilian/exilecraft/issues/3799) — [Party atlas](docs/worldgen.md#maps-and-the-atlas) multiplayer check.
 
@@ -400,6 +406,8 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 ## Decisions
 
+- [#3794](docs/progression/DESIGN-CALLS.md#household-progression-2026-12-28-3794) — Keep first necessities local. Share joinery across trades and mechanize repeat work.
+
 - [#3784](https://github.com/cybersicilian/exilecraft/issues/3784) — Apply the sail default once after config load using the active GL driver. This covers existing and fixed tiers before login and preserves later edits.
 
 - [#3780](https://github.com/cybersicilian/exilecraft/issues/3780) — Reserve J/H even under modifiers to preserve sneak gestures. Share the previous and next defaults between the pack generator and the client. Keep forward double-tap and the existing stamina and injury checks.
@@ -409,6 +417,8 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - [December 27 and earlier decisions](docs/handoff/earlier-checks-and-decisions-2026-12-28.md#earlier-decisions).
 
 ## Deltas
+
+- **2026-12-28 23:15 MST** · codex-mcp-client · `h-eed7a6` — #3794 Shared household parts, glazed lighting and bulk production. **Next:** Survival on .9 with #3790. **Issues:** opened #3794.
 
 [28 December through 10:29 MST](docs/handoff/deltas-2026-12-28-am.md)
 

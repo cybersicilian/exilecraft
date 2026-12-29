@@ -2,19 +2,19 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "PCP",
+    "PWP",
     "PPP",
-    "S S"
+    "J J"
   ],
   "key": {
     "P": {
       "tag": "minecraft:planks"
     },
-    "C": {
-      "tag": "exile_core:cordage"
+    "W": {
+      "item": "exile_core:woven_panel"
     },
-    "S": {
-      "tag": "c:rods/wooden"
+    "J": {
+      "item": "exile_core:wooden_peg"
     }
   },
   "result": {

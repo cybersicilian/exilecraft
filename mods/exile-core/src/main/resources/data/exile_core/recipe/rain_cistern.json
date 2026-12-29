@@ -2,15 +2,18 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "B B",
-    "BCB",
+    "BWB",
+    "BAB",
     "BBB"
   ],
   "key": {
     "B": {
       "item": "minecraft:stone_bricks"
     },
-    "C": {
+    "W": {
+      "item": "exile_core:woven_panel"
+    },
+    "A": {
       "item": "minecraft:clay_ball"
     }
   },

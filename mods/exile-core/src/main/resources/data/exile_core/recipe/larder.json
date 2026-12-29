@@ -2,14 +2,17 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "LL",
-    "BB"
+    "LF",
+    "OO"
   ],
   "key": {
     "L": {
       "tag": "minecraft:logs"
     },
-    "B": {
+    "F": {
+      "item": "exile_core:wooden_frame"
+    },
+    "O": {
       "tag": "c:bones"
     }
   },

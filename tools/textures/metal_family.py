@@ -18,7 +18,7 @@ metal's ramp, block and item models, blockstate, loot table, tags, recipe, name,
   chain                               nugget, ingot, nugget
   door                                six ingots, three doors
   trapdoor                            six sheets, two trapdoors
-  lantern                             eight nuggets about a torch
+  lantern                             six nuggets and two glass panes about a torch
   raw_block                           nine of the metal's raw form pressed in a basin, and back by hand (tin's is
                                       cassiterite dust: the one raw block no mod in the pack has)
 
@@ -523,7 +523,8 @@ def decor_recipe(metal: str, kind: str, path: str) -> dict:
         return {**shaped, "pattern": ["##", "##", "##"], "key": {"#": ingot}, "result": result(3)}
     if kind == "trapdoor":
         return {**shaped, "pattern": ["###", "###"], "key": {"#": plate_}, "result": result(2)}
-    return {**shaped, "pattern": ["nnn", "ntn", "nnn"], "key": {"n": nugget, "t": {"item": "minecraft:torch"}},
+    return {**shaped, "pattern": ["nnn", "gtg", "nnn"],
+            "key": {"n": nugget, "g": {"tag": "c:glass_panes"}, "t": {"item": "minecraft:torch"}},
             "result": result(1)}
 
 
@@ -539,7 +540,7 @@ def decor_row(metal: str, title: str, act: int, kind: str, path: str) -> list[st
     else:
         gate = {"bars": f"Six {low} ingots, sixteen bars", "chain": f"A {low} ingot between two nuggets",
                 "door": f"Six {low} ingots, three doors", "trapdoor": f"Six {low} sheets, two trapdoors",
-                "lantern": f"Eight {low} nuggets about a torch"}[kind]
+                "lantern": f"Six {low} nuggets and two glass panes around a torch"}[kind]
         station = "exile:workbench"
     return [NS, f"{NS}:{path}", KINDS[kind].format(title), "block", str(act), gate, station, "construction",
             str(LEVEL[act]), "keep", "none", "", f"Metal family decor ({ISSUE}): tools/textures/metal_family.py"]

@@ -1,5 +1,30 @@
 # Design calls from the progression ledger
 
+## Household progression (2026-12-28, [#3794](https://github.com/cybersicilian/exilecraft/issues/3794))
+
+Keep a way to meet the immediate need with local materials. Charge for the
+convenience that saves a trip, frees a hand or lets the player leave a job
+running. Give each new part another job outside its first recipe and a way
+to make it in quantity. Teach the result in the existing Landfall branch.
+
+| Need | First answer | What the extra work buys |
+| --- | --- | --- |
+| Food | Fish with a rod or hunt | Lash a wicker pot for still water or hinge a box to catch live animals. Both fit a bare stump. |
+| Kitchen | Cook at a fire | A framed prep table takes hand tools. Keep it beside the cook’s table to supply appliances. Bone hooks on a larder cure salted meat in a cool room. |
+| Water | Pile a dew cairn | A woven screen covers a rain cistern. A bucket slung from frames draws the local aquifer between storms. |
+| Carrying | Weave a basket or tie a hide sack | Tan leather and fit a woven divider for small parts. A hinged work crate hands materials to a worker. |
+| Storage | Rope off a stockpile | Peg shelf boards into a storehouse wall. Leave tools on pegs, strap armour to a stand or weave sleeves for arrows. |
+| Light | Carry torches | Fit two panes around the flame. Crude glass works for the first copper watch lights. All ten metal colours and both iron lights use the same layout. |
+| Ore | Break and crush stone | A panel screens the rocker box. Whittle pegs for its pivots and wash the charge beside water. |
+
+For a second settlement, feed sticks to a Mechanical Saw for four pegs each.
+Six Mechanical Crafters make two frames from four sticks and two cordage.
+At 16 RPM the Power Loom makes a panel from three plant fibres, away from
+the coppice. The hand routes stay available. Nothing consumes a filled
+container, a working kitchen station or the last tool that builds its successor.
+
+Run `python3 -I tools/progression/check_household.py` against the pack index.
+
 ## Character feats (2026-12-28, #3461)
 
 Creation and level-up use the same feat IDs. All 356 are available. The 30 knacks stay level-up only. The 284 additions have the ordinary one-point creation cost. `characters/feats.json` grants the verbs, `trait_groups.json` assigns their creation rows and the written sprite table supplies the icons. The client shows these same icons beside actions. Scroll or use the two arrows to change pages.

@@ -213,13 +213,13 @@ second trap in the same water thins the catch instead of doubling it.
 | Rod Holder | The bank | The rod's own | One haul a night, with Night Lines |
 | Box Trap (`exile_core:box_trap`) | The ground | One piece of `#exile_core:trap_bait` | One small ground critter, alive |
 
-**Fish Pot** (`mods/exile-core/.../fishing/trap/FishPotBlock.java`): five sticks and a string. Use bait on it; an empty
+**Fish Pot** (`mods/exile-core/.../fishing/trap/FishPotBlock.java`): a wooden frame and cordage over two woven panels. Use bait on it; an empty
 hand lifts the catch, or the bait when there is none. A lift comes every two minutes, sooner on quicker bait (a fifth
 off for each point of bite speed, to half at most), so a netted fly fills a pot fastest. A fish uses a piece of bait
 unless the bait is one that stays on; a netted insect's empty net comes up with the fish. A float stands up on a pot
 with a catch. It rolls as the weir does (a Fishing 1 hand, no rod), and running water is the weir's.
 
-**Box Trap** (`.../fishing/trap/BoxTrapBlock.java`): three wooden slabs, a stick and a string, set on solid ground.
+**Box Trap** (`.../fishing/trap/BoxTrapBlock.java`): a rope hinge and plank over a wooden frame and peg, set on solid ground.
 Baited with seeds, grain, roots, fruit or scraps, it calls the ground critters within 8 blocks and drops on the first
 to walk in. Ground critters are bestiary critters that walk, no wider than a block: no fliers, none in water, nobody's
 pet. The critter is held alive: an empty net takes it as a netted critter (so a trapped beetle is bait, and a trapped

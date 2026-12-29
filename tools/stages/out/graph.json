@@ -21666,7 +21666,7 @@
    "exists": false,
    "hidden": false,
    "title": "Ready at the Door",
-   "description": "Build a weapon rack from sticks and planks. Lash a second frame with cordage for an armour rack.",
+   "description": "Whittle four pegs for a weapon rack. Build a second wooden frame and add a peg and cordage to hang your armour.",
    "pillar": "store",
    "criteria": [
     "Place a weapon rack",
@@ -21731,7 +21731,7 @@
    "exists": false,
    "hidden": false,
    "title": "The Second Watch",
-   "description": "Raise a Traveler’s Shield, light the watch with copper lanterns and drive off three of the walking dead. Stock the first aid post too.",
+   "description": "Raise a Traveler’s Shield. Set a torch between panes with copper nuggets above and below for each lantern. Light the watch, drive off three walking dead and stock the first aid post.",
    "pillar": "fight",
    "criteria": [
     "Carry a Traveler’s Shield",
@@ -21866,7 +21866,7 @@
    "exists": false,
    "hidden": false,
    "title": "The Travelling Joiner",
-   "description": "Tie three hides into a parts pouch. Pack a spare tool handle and a fresh blade for repairs away from home.",
+   "description": "Bind leather around a woven panel with cordage and a peg. Stow pegs and hinges in the pouch. Carry a spare tool handle and blade separately.",
    "pillar": "store",
    "criteria": [
     "Sew a parts pouch",
@@ -21899,7 +21899,7 @@
    "exists": false,
    "hidden": false,
    "title": "A Wall of Bins",
-   "description": "Make the storehouse controller with logs, planks and a paper tally sheet. Frame the first four storage racks around it.",
+   "description": "Make a storehouse controller with logs, planks and a paper tally. Pin wooden frames into four racks and set them in the walls.",
    "pillar": "store",
    "criteria": [
     "Set the storehouse controller",
@@ -22033,7 +22033,7 @@
    "exists": false,
    "hidden": false,
    "title": "Water from the Air",
-   "description": "Pile cobblestone into a dew cairn for dawn and place a rain cistern under open sky to catch storms.",
+   "description": "Pile cobblestone into a dew cairn for dawn. Fit a woven screen above the clay lining of a rain cistern and leave it under open sky.",
    "pillar": "build",
    "criteria": [
     "Set a dew cairn",
@@ -22229,7 +22229,7 @@
    "exists": false,
    "hidden": false,
    "title": "Still Water",
-   "description": "Cut a fish into bait. Weave sticks and string into a fish pot and sink it in still water near the bank.",
+   "description": "Cut a fish into bait. Lash a wooden frame over two woven panels to make a fish pot. Sink it in still water near the bank.",
    "pillar": "make",
    "criteria": [
     "Cut a fish into bait",
@@ -22260,7 +22260,7 @@
    "exists": false,
    "hidden": false,
    "title": "A Live Catch",
-   "description": "Set a box trap on dry ground. Bait it with wheat or an apple near a small ground creature. Lift the catch with an empty net.",
+   "description": "Prop a hinged plank on a frame with a peg. Bait the box trap with wheat or an apple on dry ground. Lift the catch with an empty net.",
    "pillar": "explore",
    "criteria": [
     "Place a box trap",
@@ -22360,7 +22360,7 @@
    "exists": false,
    "hidden": false,
    "title": "Two Working Heights",
-   "description": "Fit a prep table of slabs on logs and a cook’s table with a bowl. Leave space next to them for a fire.",
+   "description": "Lay two planks on a wooden frame and log for a prep table. Pin two more frames together under a bowl and two slabs for the cook’s table.",
    "pillar": "build",
    "criteria": [
     "Place a prep table",
@@ -22490,7 +22490,7 @@
    "exists": false,
    "hidden": false,
    "title": "Salt and Hooks",
-   "description": "Make a larder from two logs and two bones. Dry salt in a salt pan by the sea or grind calcite. Salt two raw cuts.",
+   "description": "Set a log and a wooden frame over two bones for a larder. Dry salt in a pan by the sea or grind calcite. Salt two raw cuts.",
    "pillar": "survive",
    "criteria": [
     "Place a larder",
@@ -22624,7 +22624,7 @@
    "exists": false,
    "hidden": false,
    "title": "Heavy in the Riffles",
-   "description": "Set a rocker box beside water. Load crushed copper and rock with an empty hand. Keep a handful of copper nuggets.",
+   "description": "Fit a woven panel between planks and set the box on two wooden pegs. Rock crushed copper beside water with an empty hand. Keep a handful of copper nuggets.",
    "pillar": "make",
    "criteria": [
     "Place a rocker box",

@@ -1957,7 +1957,7 @@
   },
   "exile_core:larder": {
     "recipe": "exile_core:larder",
-    "hint": "Fit 2 bones below 2 logs. Empty the hooks before taking the larder down for a Drying Beam.",
+    "hint": "Fit a log and a wooden frame over two bones. Hang salted meat in a cool room. Empty the hooks before using the larder in a Drying Beam.",
     "choose": [
       "minecraft:bone"
     ]
@@ -2023,7 +2023,7 @@
   },
   "exile_core:prep_table": {
     "recipe": "exile_core:prep_table",
-    "hint": "Lay 2 wooden slabs on 2 logs for a Prep Table. Bring the carrots here."
+    "hint": "Lay two planks over a wooden frame and a log. Put carrots on the table and use a knife on each occupied cell."
   },
   "exile_core:prismium_dust": {
     "recipe": "exile_frontier:milling/raw_prismium",
@@ -2039,7 +2039,7 @@
   },
   "exile_core:rain_cistern": {
     "recipe": "exile_core:rain_cistern",
-    "hint": "Line 7 stone bricks with a ball of clay. Set the cistern beneath the Spring House roof."
+    "hint": "Set a woven panel above a clay ball and surround them with seven stone bricks. Catch rain outside or under a Spring House roof."
   },
   "exile_core:raw_hide": {
     "action": "hunt",
@@ -2060,6 +2060,10 @@
   "exile_core:roasting_hearth": {
     "recipe": "exile_core:roasting_hearth",
     "hint": "Set 3 bricks across 2 cobblestone. Add a lit fire at the lab and roast raw lead to make the oxide."
+  },
+  "exile_core:rope_hinge": {
+    "recipe": "exile_core:shelter/rope_hinge",
+    "hint": "Set a wooden peg above cordage. Use one hinge for a box trap or work crate and two for a wattle door."
   },
   "exile_core:ruby_rod": {
     "recipe": "exile_core:laser/ruby_rod",
@@ -2127,7 +2131,7 @@
   },
   "exile_core:storehouse_rack": {
     "recipe": "exile_core:storehouse_rack",
-    "hint": "Lash 3 sticks between 4 logs with 2 cordage. Replace a wall cell to increase storage."
+    "hint": "Put logs at the corners and a wooden frame in the middle. Add planks above and below the frame and a peg on each side. Fit the rack into a storehouse wall."
   },
   "exile_core:timer_1s": {
     "recipe": "exile_core:wiring/timer_1s",
@@ -2140,9 +2144,25 @@
       "minecraft:clay_ball"
     ]
   },
+  "exile_core:wooden_frame": {
+    "recipe": "exile_core:shelter/wooden_frame",
+    "hint": "Set two sticks above a stick and cordage. To make two frames in Mechanical Crafters, lay out two rows of stick, cordage, stick."
+  },
+  "exile_core:wooden_peg": {
+    "action": "shape",
+    "requires": [
+      "minecraft:stick",
+      "tconstruct:small_blade"
+    ],
+    "hint": "Sneak and lay down a stick. Cycle to pegs before cutting. Whittle four with a blade, or feed the stick to a Mechanical Saw."
+  },
   "exile_core:workbench": {
     "recipe": "exile_core:station/workbench",
     "hint": "At the stump, lash 3 planks to 4 logs with 1 cordage. The Workbench takes larger patterns."
+  },
+  "exile_core:woven_panel": {
+    "recipe": "exile_core:shelter/woven_panel",
+    "hint": "Cross two withies with two plant fibres on the stump. A Power Loom weaves a panel from three plant fibres alone."
   },
   "exile_frontier:bell_shard": {
     "action": "hunt",
@@ -2239,6 +2259,10 @@
   "exile_wilderness:termite_clay": {
     "action": "dig",
     "hint": "Collect termite clay from the tall mounds in the Termite Savanna."
+  },
+  "exile_wilderness:withy": {
+    "action": "pick",
+    "hint": "Use a fully grown coppice stool in the Grove of Einhar with an empty hand. Leave the stool to grow more withies."
   },
   "extendedae:assembler_matrix_frame": {
     "recipe": "extendedae:assembler_matrix_frame",

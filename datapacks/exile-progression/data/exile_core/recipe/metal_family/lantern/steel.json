@@ -3,12 +3,15 @@
   "category": "building",
   "pattern": [
     "nnn",
-    "ntn",
+    "gtg",
     "nnn"
   ],
   "key": {
     "n": {
       "tag": "c:nuggets/steel"
+    },
+    "g": {
+      "tag": "c:glass_panes"
     },
     "t": {
       "item": "minecraft:torch"

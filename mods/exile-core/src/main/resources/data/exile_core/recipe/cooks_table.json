@@ -2,18 +2,21 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "SBS",
-    "L L"
+    "SAS",
+    "FJF"
   ],
   "key": {
     "S": {
       "tag": "minecraft:wooden_slabs"
     },
-    "B": {
+    "A": {
       "item": "minecraft:bowl"
     },
-    "L": {
-      "tag": "minecraft:logs"
+    "F": {
+      "item": "exile_core:wooden_frame"
+    },
+    "J": {
+      "item": "exile_core:wooden_peg"
     }
   },
   "result": {

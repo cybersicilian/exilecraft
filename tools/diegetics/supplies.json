@@ -177,11 +177,11 @@
   },
   "exile_core:armour_rack": {
     "recipe": "exile_core:armour_rack",
-    "hint": "Lash 3 sticks with cordage over 3 planks. Leave room in front to change gear."
+    "hint": "Set a wooden frame on three planks. Fit a peg above the frame and cordage beside the peg. Leave room in front to change gear."
   },
   "exile_core:arrow_rack": {
     "recipe": "exile_core:arrow_rack",
-    "hint": "Tie 6 sticks together with 2 lengths of cordage. Set the rack beside a turret or use it to refill your own arrows."
+    "hint": "Set a wooden frame between two woven panels. Lash the top and bottom with cordage. Open the rack to refill worn ammo slots."
   },
   "exile_core:arrow_turret": {
     "recipe": "exile_core:arrow_turret",
@@ -201,7 +201,7 @@
   },
   "exile_core:box_trap": {
     "recipe": "exile_core:box_trap",
-    "hint": "Put 3 wooden slabs, a stick and a string together on a stump. Set the trap where small animals pass."
+    "hint": "Fit a rope hinge and plank over a wooden frame and peg. Bait the trap on dry ground. Use an empty net to lift the animal alive."
   },
   "exile_core:breaker": {
     "recipe": "exile_core:wiring/breaker",
@@ -209,7 +209,7 @@
   },
   "exile_core:brew_shelf": {
     "recipe": "exile_core:brew_shelf",
-    "hint": "Make a shelf with 6 planks and 2 sticks. Bring a bottled brew before using it."
+    "hint": "Pin a wooden frame between two pegs. Add a row of three planks above and below it. Keep each brew in its own place."
   },
   "exile_core:cinderbloom": {
     "action": "gather",
@@ -229,7 +229,11 @@
   },
   "exile_core:cooks_table": {
     "recipe": "exile_core:cooks_table",
-    "hint": "At a stump, fit a bowl and 2 wooden slabs above 2 logs. Stock the table with fresh ingredients."
+    "hint": "Set a bowl between two wooden slabs. Below it, pin two wooden frames together with a peg. Place appliances beside the table."
+  },
+  "exile_core:copper_lantern": {
+    "recipe": "exile_core:metal_family/lantern/copper",
+    "hint": "Place a torch between two glass panes. Cap each end with three copper nuggets. Crude glass panes work."
   },
   "exile_core:crank_sawmill": {
     "recipe": "exile_core:crank_sawmill",
@@ -273,7 +277,7 @@
   },
   "exile_core:fish_pot": {
     "recipe": "exile_core:fish_pot",
-    "hint": "Lash 5 sticks with string. Place the pot in water and bring bait."
+    "hint": "Lash a wooden frame with cordage above two woven panels. Sink the pot in still water and add bait. A raised float marks a catch."
   },
   "exile_core:flickerroot": {
     "action": "gather",
@@ -347,6 +351,10 @@
     "recipe": "exile_core:paddle",
     "hint": "Set a plank over 2 sticks in a column on a stump. Use the paddle on a filled cauldron to stir along the ingredient path."
   },
+  "exile_core:parts_pouch": {
+    "recipe": "exile_core:parts_pouch",
+    "hint": "Fold two pieces of leather around a woven panel. Put cordage above and a peg below. Stow small parts for field repairs."
+  },
   "exile_core:pit_kiln": {
     "action": "site",
     "hint": "Dig a one-block pit with a nonflammable base and walls. Crouch and use an unfired piece inside it. Add kindling, then fuel, then light it."
@@ -369,7 +377,7 @@
   },
   "exile_core:rocker_box": {
     "recipe": "exile_core:rocker_box",
-    "hint": "Tie 5 planks and 2 sticks with cordage. Keep water handy when you start washing sediment."
+    "hint": "Fit a woven panel between two planks. Lay three planks below and a peg under each end. Rock crushed ore beside water."
   },
   "exile_core:rod_holder": {
     "recipe": "exile_core:rod_holder",
@@ -425,7 +433,11 @@
   },
   "exile_core:weapon_rack": {
     "recipe": "exile_core:weapon_rack",
-    "hint": "Cut 4 sticks and 3 planks. Assemble them at the stump and mount the rack within reach."
+    "hint": "Set a wooden frame between two planks. Put pegs in the four corners. Hang weapons and tools within reach."
+  },
+  "exile_core:well": {
+    "recipe": "exile_core:well",
+    "hint": "Stretch cordage between two wooden frames over a bucket. Line the sides and base with five stone bricks. Nearby wells share the same aquifer."
   },
   "exile_core:wheelbarrow": {
     "recipe": "exile_core:wheelbarrow/oak",
@@ -433,7 +445,7 @@
   },
   "exile_core:work_crate": {
     "recipe": "exile_core:work_crate",
-    "hint": "Lash 2 planks around charcoal with cordage. Bring the crate to the work area."
+    "hint": "Place a rope hinge and charcoal over two planks. Set the crate against a station. Turn the arrow down for input or up for output."
   },
   "exile_frontier:cannon_frame": {
     "recipe": "exile_frontier:cannon_frame",
@@ -923,6 +935,10 @@
     "recipe": "quark:building/crafting/ladders/oak_ladder",
     "hint": "Put 1 oak plank in the centre with a column of 3 sticks on each side for 4 ladders."
   },
+  "minecraft:lantern": {
+    "recipe": "minecraft:lantern",
+    "hint": "Set a torch between two glass panes. Cap the top and bottom with three iron nuggets each."
+  },
   "minecraft:map": {
     "recipe": "minecraft:map",
     "hint": "Surround a compass with 8 paper at the stump. Leave the map blank for the Atlas."
@@ -946,6 +962,10 @@
   "minecraft:short_grass": {
     "action": "gather",
     "hint": "Cut short grass with a kama to keep the tufts for kiln packing. Four tufts cover a full load."
+  },
+  "minecraft:soul_lantern": {
+    "recipe": "minecraft:soul_lantern",
+    "hint": "Set a soul torch between two glass panes. Cap the top and bottom with three iron nuggets each."
   },
   "minecraft:spider": {
     "action": "site",

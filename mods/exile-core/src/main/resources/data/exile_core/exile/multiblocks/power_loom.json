@@ -62,6 +62,11 @@
           "in": 4,
           "out": "farmersdelight:canvas",
           "count": 1
+        },
+        "exile_tinkers:plant_fibre": {
+          "in": 3,
+          "out": "exile_core:woven_panel",
+          "count": 1
         }
       }
     }
