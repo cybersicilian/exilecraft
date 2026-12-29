@@ -109,7 +109,9 @@ public final class MarketBoard {
             long before = posted.yesterday().getOrDefault(c.id(), -1L);
             Mark mark = mark(s.market.stock(c.id()), s.target(c));
             ItemStack icon = TownShop.goods(c.id()).map(ItemStack::new).orElse(ItemStack.EMPTY);
-            rows.add(new Row(icon, today, before, mark, line(icon, today, before, mark)));
+            var detail = line(icon, today, before, mark).copy().append(Component.translatable(
+                    "exile_commons.market_board.live", Coins.format(PriceSlips.now(s, c)), posted.volume().getOrDefault(c.id(), 0L)));
+            rows.add(new Row(icon, today, before, mark, detail));
         }
         rows.sort(Comparator.comparing(Row::mark).thenComparing(r -> r.icon().getHoverName().getString()));
         return rows;

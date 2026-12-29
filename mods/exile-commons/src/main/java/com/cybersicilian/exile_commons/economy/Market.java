@@ -72,7 +72,58 @@ public final class Market implements Treasury {
 
     /** Current unit price before mood and relationship: stock moves it, the town's price level ({@link #level}) scales it. */
     public long price(Commodity c, double target) {
-        return PriceLevel.apply(PriceRule.unitPrice(c.baseValue(), stock(c.id()), target), level());
+        return priceAt(c, target, stock(c.id()));
+    }
+
+    private long priceAt(Commodity c, double target, double held) {
+        return PriceLevel.apply(PriceRule.unitPrice(c.baseValue(), held, target), level());
+    }
+
+    public enum Limit { FILLED, STOCK, RESERVE, PURSE, TREASURY, TRAVELLER, WHOLE_LOT, OFFER, STACK }
+
+    /** A preview is a value, never a reservation. First and last are per unit for loose goods. */
+    public record Quote(int units, long coins, long first, long last, Limit limit) {
+        public Trade trade() { return new Trade(units, coins); }
+    }
+
+    /** Price a delivery until the town cannot beat or match the travelling buyer. Zero disables that floor. */
+    public Quote quoteSale(Commodity c, int units, double target, double factor, boolean exact, long floor) {
+        return walk(c, units, target, factor, exact, false, treasury, floor, 0);
+    }
+
+    /** Price a withdrawal without spending the customer's beads or touching the town's shelves. */
+    public Quote quotePurchase(Commodity c, int units, double target, double factor, boolean exact, long budget, double reserve) {
+        return walk(c, units, target, factor, exact, true, Math.min(budget, Long.MAX_VALUE - treasury), 0, Math.max(0, reserve));
+    }
+
+    private Quote walk(Commodity c, int units, double target, double factor, boolean exact, boolean buying,
+                       long funds, long floor, double reserve) {
+        double held = stock(c.id());
+        long total = 0, first = 0, last = 0;
+        int done = 0;
+        Limit limit = Limit.FILLED;
+        while (done < units) {
+            if (buying && held - reserve < 1) {
+                limit = held < 1 ? Limit.STOCK : Limit.RESERVE;
+                break;
+            }
+            long price = priceAt(c, target, held);
+            long unit = buying ? charged(price * factor, exact) : paid(price / Math.max(0.01, factor), exact);
+            if (unit < floor) {
+                limit = Limit.TRAVELLER;
+                break;
+            }
+            if (unit > funds - total) {
+                limit = buying ? Limit.PURSE : Limit.TREASURY;
+                break;
+            }
+            if (done == 0) first = unit;
+            last = unit;
+            total += unit;
+            held += buying ? -1 : 1;
+            done++;
+        }
+        return new Quote(done, total, first, last, limit);
     }
 
     /**
@@ -86,19 +137,12 @@ public final class Market implements Treasury {
 
     /** As {@link #sellToTown(Commodity, int, double, double)}; {@code exact} (Precision's Exact Change) rounds each unit up. */
     public Trade sellToTown(Commodity c, int units, double target, double factor, boolean exact) {
-        int done = 0;
-        long paid = 0;
-        for (int i = 0; i < units; i++) {
-            long unit = paid(price(c, target) / Math.max(0.01, factor), exact);
-            if (unit > treasury) {
-                break;
-            }
-            treasury -= unit;
-            paid += unit;
-            addStock(c.id(), 1);
-            done++;
+        Quote q = quoteSale(c, units, target, factor, exact, 0);
+        if (q.units > 0) {
+            treasury -= q.coins;
+            addStock(c.id(), q.units);
         }
-        return new Trade(done, paid);
+        return q.trade();
     }
 
     /**
@@ -111,22 +155,16 @@ public final class Market implements Treasury {
 
     /** As {@link #buyFromTown(Commodity, int, double, double, long)}; {@code exact} rounds each unit down. */
     public Trade buyFromTown(Commodity c, int units, double target, double factor, long budget, boolean exact) {
-        int done = 0;
-        long cost = 0;
-        for (int i = 0; i < units; i++) {
-            if (stock(c.id()) < 1) {
-                break;
-            }
-            long unit = charged(price(c, target) * factor, exact);
-            if (cost + unit > budget) {
-                break;
-            }
-            cost += unit;
-            addStock(c.id(), -1);
-            done++;
+        return buyFromTown(c, units, target, factor, budget, exact, 0);
+    }
+
+    public Trade buyFromTown(Commodity c, int units, double target, double factor, long budget, boolean exact, double reserve) {
+        Quote q = quotePurchase(c, units, target, factor, exact, budget, reserve);
+        if (q.units > 0) {
+            treasury += q.coins;
+            addStock(c.id(), -q.units);
         }
-        treasury += cost;
-        return new Trade(done, cost);
+        return q.trade();
     }
 
     /**

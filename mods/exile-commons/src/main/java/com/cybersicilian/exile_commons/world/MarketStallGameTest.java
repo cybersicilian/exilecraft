@@ -2,6 +2,8 @@ package com.cybersicilian.exile_commons.world;
 
 import com.cybersicilian.exile_commons.ExileCommons;
 import com.cybersicilian.exile_commons.economy.Coins;
+import com.cybersicilian.exile_commons.economy.PriceBook;
+import com.cybersicilian.exile_commons.economy.TownWants;
 import com.cybersicilian.exile_commons.registry.CommonsRegistries;
 import com.cybersicilian.exile_core.pickpocket.LiftedMark;
 import com.cybersicilian.exile_core.purse.Purse;
@@ -73,6 +75,61 @@ public final class MarketStallGameTest {
             return;
         }
         helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "stall_cargo")
+    public static void cargoRechecksThePileAndDebitsTheShelvesOnce(GameTestHelper h) {
+        var shop = TownShopGameTest.shop(h, "butcher");
+        var level = h.getLevel();
+        var customer = TownShopGameTest.customer(h, 0);
+        var s = shop.town().settlement;
+        var good = DailyTick.goods.get("meat").orElseThrow();
+        var item = TownShop.goods("meat").orElseThrow();
+        h.setBlock(STALL, CommonsRegistries.MARKET_STALL.get());
+        BlockPos at = h.absolutePos(STALL);
+        var tray = new BlockHitResult(Vec3.atLowerCornerOf(at).add(13 / 16.0, 5 / 16.0, 2 / 16.0), Direction.NORTH, at, false);
+        var pile = CommonsRegistries.pile(Coins.Kind.SAPPHIRE).defaultBlockState();
+        h.setBlock(STALL.above(), pile);
+        s.market.setStock("meat", 0);
+        TownStock.refresh(level, shop.town());
+        double stock = s.market.stock("meat");
+        long treasury = s.market.treasury();
+        long offered = 2 * Coins.Kind.SAPPHIRE.value;
+        var expected = s.market.quotePurchase(good, item.getDefaultMaxStackSize(), s.target(good),
+                MarketStallBlock.factor(shop.person(), customer),
+                com.cybersicilian.exile_core.skills.Precision.exactChange(customer), offered, TownWants.reserve(s, good));
+        h.assertTrue(expected.units() > 1, "fixture needs a bulk order");
+        Runnable use = () -> customer.gameMode.useItemOn(customer, level, ItemStack.EMPTY, InteractionHand.MAIN_HAND, tray);
+        try {
+            customer.setShiftKeyDown(true);
+            use.run();
+            use.run();
+            h.assertTrue(level.getBlockState(at.above()) == pile, "holding use must never buy the cargo");
+            customer.setShiftKeyDown(false);
+            StallOrder.update(customer);
+            h.setBlock(STALL.above(), pile.setValue(CoinPileBlock.COINS, 2));
+            customer.setShiftKeyDown(true);
+            use.run();
+            h.assertTrue(s.market.treasury() == treasury && s.market.stock("meat") == stock
+                    && copperDropped(level, at) == 0, "changed payment requires a fresh quote");
+            customer.setShiftKeyDown(false);
+            StallOrder.update(customer);
+            customer.setShiftKeyDown(true);
+            use.run();
+            TownStock.refresh(level, shop.town());
+            int items = level.getEntitiesOfClass(ItemEntity.class, new AABB(at).inflate(2)).stream()
+                    .map(ItemEntity::getItem).filter(stack -> stack.is(item)).mapToInt(ItemStack::getCount).sum();
+            h.assertTrue(items == expected.units() && s.market.stock("meat") == stock - items,
+                    "the delivered units must stay off the books after counting the chest");
+            h.assertTrue(level.getBlockState(at.above()).isAir() && s.market.treasury() == treasury + expected.coins()
+                    && copperDropped(level, at) == offered - expected.coins(), "pay the quoted amount and drop exact change");
+            h.assertTrue(PriceBook.today(level.getServer(), s).volume().getOrDefault("meat", 0L) == items,
+                    "the board must count only the settled order");
+        } finally {
+            customer.setShiftKeyDown(false);
+            StallOrder.cancel(customer);
+        }
+        h.succeed();
     }
 
     /** The copper value of the beads lying round the stall. */

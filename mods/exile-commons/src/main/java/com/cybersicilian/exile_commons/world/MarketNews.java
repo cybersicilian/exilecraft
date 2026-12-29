@@ -4,7 +4,12 @@ import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.regard.Regard;
 import com.cybersicilian.exile_commons.ExileCommons;
 import com.cybersicilian.exile_commons.economy.EconomyData;
+import com.cybersicilian.exile_commons.economy.Commodity;
+import com.cybersicilian.exile_commons.economy.Market.Limit;
+import com.cybersicilian.exile_commons.economy.Market.Quote;
 import com.cybersicilian.exile_commons.economy.MarketBuyer;
+import com.cybersicilian.exile_commons.economy.TownWants;
+import com.cybersicilian.exile_commons.economy.trade.MarketDepth.Fill;
 import com.cybersicilian.exile_commons.economy.trade.LocalMarket;
 import com.cybersicilian.exile_commons.economy.trade.MarketDepth;
 import com.cybersicilian.exile_commons.economy.trade.MarketDepth.Book;
@@ -40,20 +45,25 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 public final class MarketNews {
     private MarketNews() {}
 
-    public record Read(int ticket, ResourceLocation item, boolean cured) implements CustomPacketPayload {
-        public static final Type<Read> TYPE = new Type<>(ExileCommons.id("read_markets"));
+    public static final int MAX_CARGO = 256;
+
+    public record Read(int ticket, ResourceLocation item, boolean cured, int quantity) implements CustomPacketPayload {
+        public static final Type<Read> TYPE = new Type<>(ExileCommons.id("read_markets_v2"));
         static final StreamCodec<FriendlyByteBuf, Read> CODEC = StreamCodec.of((b, r) -> {
             b.writeInt(r.ticket);
             b.writeResourceLocation(r.item);
             b.writeBoolean(r.cured);
-        }, b -> new Read(b.readInt(), b.readResourceLocation(), b.readBoolean()));
+            b.writeVarInt(r.quantity);
+        }, b -> new Read(b.readInt(), b.readResourceLocation(), b.readBoolean(), Math.clamp(b.readVarInt(), 0, MAX_CARGO)));
         @Override public Type<Read> type() { return TYPE; }
     }
 
-    public record Row(String name, int distance, Book book) {}
+    public enum Venue { SHOP_BUY, SHOP_SELL, COUNTER, TRAY_BUY, STALL_SELL }
+    public record Line(Venue venue, Fill fill) {}
+    public record Row(String name, int distance, Book book, List<Line> cargo) {}
 
     public record View(int ticket, int radius, List<Row> rows) implements CustomPacketPayload {
-        public static final Type<View> TYPE = new Type<>(ExileCommons.id("market_news"));
+        public static final Type<View> TYPE = new Type<>(ExileCommons.id("market_news_v2"));
         static final StreamCodec<FriendlyByteBuf, View> CODEC = StreamCodec.of((b, v) -> {
             b.writeInt(v.ticket);
             b.writeVarInt(v.radius);
@@ -62,9 +72,27 @@ public final class MarketNews {
                 buf.writeVarInt(r.distance);
                 write(buf, r.book.buy());
                 write(buf, r.book.sell());
+                buf.writeCollection(r.cargo, (out, line) -> {
+                    out.writeEnum(line.venue);
+                    out.writeVarInt(line.fill.perLot());
+                    Quote q = line.fill.quote();
+                    out.writeVarInt(q.units());
+                    out.writeVarLong(q.coins());
+                    out.writeVarLong(q.first());
+                    out.writeVarLong(q.last());
+                    out.writeEnum(q.limit());
+                });
             });
         }, b -> new View(b.readInt(), b.readVarInt(), b.readList(buf ->
-                new Row(buf.readUtf(), buf.readVarInt(), new Book(read(buf), read(buf))))));
+                new Row(buf.readUtf(), buf.readVarInt(), new Book(read(buf), read(buf)), buf.readList(View::line)))));
+
+        private static Line line(FriendlyByteBuf b) {
+            Venue venue = b.readEnum(Venue.class);
+            int perLot = b.readVarInt();
+            Quote quote = new Quote(b.readVarInt(), b.readVarLong(), b.readVarLong(), b.readVarLong(), b.readEnum(Limit.class));
+            return new Line(venue, new Fill(perLot, quote));
+        }
+
         @Override public Type<View> type() { return TYPE; }
 
         private static void write(FriendlyByteBuf b, Lot lot) {
@@ -138,6 +166,8 @@ public final class MarketNews {
             ItemStack sample = new ItemStack(item.get());
             if (request.cured) sample.set(ExileFood.CURED.get(), net.minecraft.util.Unit.INSTANCE);
             var commodity = EconomyData.commodityFor(sample).orElse(null);
+            long purse = request.quantity > 0 ? Purse.spendable(p) : 0;
+            boolean exact = request.quantity > 0 && com.cybersicilian.exile_core.skills.Precision.exactChange(p);
             var known = TownBook.markets(p);
             for (var entry : reader.cache.entrySet()) {
                 Town town = data.town(entry.getKey()).orElse(null);
@@ -145,13 +175,16 @@ public final class MarketNews {
                 var s = town.settlement;
                 Prices prices = entry.getValue();
                 Book book = request.cured ? Book.EMPTY : prices.items.getOrDefault(item.get(), Book.EMPTY);
-                if (prices.counter && commodity != null && commodity.minTier().ordinal() <= s.tier.ordinal()) {
-                    long floor = Math.max(1, Math.round(commodity.baseValue() * MarketBuyer.TRAVELLER_CUT * s.market.level()));
+                boolean accepted = commodity != null && commodity.minTier().ordinal() <= s.tier.ordinal();
+                long floor = accepted ? MarketBuyer.travellerPrice(commodity, s.market.level()) : 0;
+                if (prices.counter && accepted) {
                     book = MarketDepth.counter(book, s.market, commodity, s.target(commodity), floor, sample.getMaxStackSize());
                 }
                 if (book.buy() == null && book.sell() == null) continue;
                 int distance = (int) Math.round(Math.hypot(p.getBlockX() - town.center.getX(), p.getBlockZ() - town.center.getZ()));
-                rows.add(new Row(s.name, distance, book));
+                var cargo = request.quantity == 0 ? List.<Line>of() : prices.cargo(town, sample, request.cured,
+                        commodity, floor, request.quantity, purse, exact);
+                rows.add(new Row(s.name, distance, book, cargo));
             }
         }
         rows.sort(Comparator.comparingInt(Row::distance).thenComparing(Row::name));
@@ -165,7 +198,47 @@ public final class MarketNews {
                 && TownGround.inColumn(t.center.getX(), t.center.getZ(), p.getBlockX(), p.getBlockZ(), radius);
     }
 
-    record Prices(Map<Item, Book> items, boolean counter) {}
+    record Offer(boolean buying, Lot lot) {}
+
+    /** Keep each alternative separate. A stall, a shop window and a loose sale draw on the same town. */
+    record Prices(Map<Item, Book> items, boolean counter, Map<Item, List<Offer>> visits,
+                  Map<String, Double> trays, double stall) {
+        List<Line> cargo(Town town, ItemStack sample, boolean cured, Commodity good, long floor,
+                         int quantity, long purse, boolean exact) {
+            var s = town.settlement;
+            var market = s.market;
+            List<Line> lines = new ArrayList<>();
+            Fill buy = null, sell = null;
+            if (!cured) for (Offer offer : visits.getOrDefault(sample.getItem(), List.of())) {
+                if (offer.buying) buy = Fill.best(buy, offer.lot, true, quantity, purse);
+                else sell = Fill.best(sell, offer.lot, false, quantity, market.treasury());
+            }
+            if (buy != null) lines.add(new Line(Venue.SHOP_BUY, buy));
+            if (sell != null) lines.add(new Line(Venue.SHOP_SELL, sell));
+            if (good == null) return lines;
+            double target = s.target(good);
+            if (floor > 0 && counter) {
+                var bid = market.quoteSale(good, quantity, target, 1, false, floor);
+                if (bid.units() > 0 || sell == null) lines.add(new Line(Venue.COUNTER, new Fill(1, bid)));
+            }
+            int count = Math.min(quantity, sample.getMaxStackSize());
+            Double factor = trays.get(good.id());
+            if (!cured && factor != null && TownShop.goods(good.id()).filter(sample::is).isPresent()) {
+                Quote q = market.quotePurchase(good, count, target, factor, exact, purse, TownWants.reserve(s, good));
+                lines.add(stacked(Venue.TRAY_BUY, q, quantity));
+            }
+            if (floor > 0 && Double.isFinite(stall)) {
+                lines.add(stacked(Venue.STALL_SELL, market.quoteSale(good, count, target, stall, exact, 0), quantity));
+            }
+            return lines;
+        }
+
+        private static Line stacked(Venue venue, Quote q, int quantity) {
+            if (q.limit() == Limit.FILLED && q.units() < quantity)
+                q = new Quote(q.units(), q.coins(), q.first(), q.last(), Limit.STACK);
+            return new Line(venue, new Fill(1, q));
+        }
+    }
 
     /** Today's list prices, available for route planning outside business hours too.
      * Read the ledger only. Opening the actual shop rechecks physical stock and current availability. */
@@ -177,11 +250,21 @@ public final class MarketNews {
         Map<Item, Book> items = new HashMap<>();
         UUID who = Characters.id(p);
         boolean counter = false;
+        Map<Item, List<Offer>> visits = new HashMap<>();
+        Map<String, Double> trays = new HashMap<>();
+        double best = Double.POSITIVE_INFINITY;
         for (var person : s.people) {
             if (person.isChild(s.day) || Absences.away(s, person) || TownShop.closed(level, town, person)
                     || !Regard.trades(person.relationship(who))) continue;
             var stall = TownShop.listPrices(level, town, person, p, roster, keeper);
             counter |= person == keeper || !stall.offers().isEmpty();
+            var front = town.shops.get(person.id);
+            if (front != null) {
+                double factor = MarketStallBlock.factor(person, p);
+                best = Math.min(best, factor);
+                MarketStallBlock.trays(stall).limit(front.rank().goods())
+                        .forEach(g -> trays.merge(g.commodity(), factor, Math::min));
+            }
             for (var offer : stall.offers()) {
                 boolean buying = Purse.value(offer.getBaseCostA()) > 0;
                 ItemStack goods = buying ? offer.getResult() : offer.getBaseCostA();
@@ -191,10 +274,12 @@ public final class MarketNews {
                 if (!buying) lots = (int) Math.min(lots, s.market.treasury() / price);
                 if (lots < 1) continue;
                 Item item = goods.getItem();
-                items.put(item, items.getOrDefault(item, Book.EMPTY).with(buying, new Lot(goods.getCount(), price, lots)));
+                Lot lot = new Lot(goods.getCount(), price, lots);
+                items.put(item, items.getOrDefault(item, Book.EMPTY).with(buying, lot));
+                visits.computeIfAbsent(item, k -> new ArrayList<>()).add(new Offer(buying, lot));
             }
         }
-        return new Prices(items, counter);
+        return new Prices(items, counter, visits, trays, best);
     }
 
     private static long beads(ItemStack stack) { return Purse.value(stack) * stack.getCount(); }

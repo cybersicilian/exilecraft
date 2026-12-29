@@ -19,7 +19,18 @@ public final class PriceBook extends SavedData {
     private static final String NAME = "exile_commons_price_book";
 
     /** One town's posting: today's prices and yesterday's, in copper by good. */
-    public record Posted(Map<String, Long> today, Map<String, Long> yesterday) {}
+    public record Posted(Map<String, Long> today, Map<String, Long> yesterday, Map<String, Long> volume) {
+        Posted(Map<String, Long> today, Map<String, Long> yesterday) {
+            this(today, yesterday, new HashMap<>());
+        }
+    }
+
+    /** Units settled over counters, trays and export posts since posting. Production and freight are separate. */
+    public static void traded(MinecraftServer server, Settlement s, String good, int units) {
+        if (units <= 0) return;
+        today(server, s).volume().merge(good, (long) units, Long::sum);
+        get(server).setDirty();
+    }
 
     private final Map<UUID, Posted> towns = new HashMap<>();
 
@@ -60,6 +71,7 @@ public final class PriceBook extends SavedData {
         towns.forEach((id, p) -> {
             CompoundTag town = new CompoundTag();
             town.put("today", write(p.today()));
+            if (!p.volume().isEmpty()) town.put("volume", write(p.volume()));
             town.put("yesterday", write(p.yesterday()));
             tag.put(id.toString(), town);
         });
@@ -70,7 +82,8 @@ public final class PriceBook extends SavedData {
         PriceBook book = new PriceBook();
         for (String key : tag.getAllKeys()) {
             CompoundTag town = tag.getCompound(key);
-            book.towns.put(UUID.fromString(key), new Posted(read(town.getCompound("today")), read(town.getCompound("yesterday"))));
+            book.towns.put(UUID.fromString(key), new Posted(read(town.getCompound("today")), read(town.getCompound("yesterday")),
+                    read(town.getCompound("volume"))));
         }
         return book;
     }

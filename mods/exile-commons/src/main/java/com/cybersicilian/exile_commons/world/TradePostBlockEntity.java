@@ -11,6 +11,7 @@ import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile_commons.economy.Coins;
 import com.cybersicilian.exile_commons.economy.Commodity;
 import com.cybersicilian.exile_commons.economy.EconomyData;
+import com.cybersicilian.exile_commons.economy.PriceBook;
 import com.cybersicilian.exile_commons.economy.Market;
 import com.cybersicilian.exile_commons.registry.CommonsRegistries;
 import net.minecraft.core.BlockPos;
@@ -115,6 +116,7 @@ public final class TradePostBlockEntity extends BlockEntity implements KeepsStat
         if (trade.units() != 1) return;
         post.inventory.extractItem(0, 1, false);
         post.addCoins(trade.coins());
+        PriceBook.traded(server.getServer(), town.settlement, commodity.id(), trade.units());
         data.setDirty();
     }
 

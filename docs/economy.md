@@ -219,6 +219,30 @@ counts up to one stack, stopping when the price falls or the town runs short of 
 Prices refresh about every five seconds while you read. Stock, storage space, opening hours
 and a bargain struck at the counter can change what you actually trade.
 
+**Cargo Quotes**
+
+Tap Alt over an item to price the stack under your pointer. Tap again for 64, then 256, then
+the usual lots. The card skips duplicate sizes. Shift moves to the next town. Each line is
+a separate way to trade the cargo. Read the quantity and total together. A price arrow
+shows the first and last unit prices. A short fill names the limit.
+
+- **Shop** shows the offer that fills the most whole items in one visit, with the better total
+  breaking a tie. Buys use your current purse. Bring enough room to carry the purchase.
+- **Counter** shows what the town itself will pay as the price falls. The travelling buyer
+  takes the rest at their own rate. A full store can leave more for that buyer.
+- **Tray** and **Stall** show the best standing stall prices for a single stack. Each unit
+  changes the price of the next. Your purse gives a planning budget for the tray. At the
+  stall the beads you set down are the actual budget.
+
+Set beads on a stall and use a tray with empty hands for one item. For a stack, crouch
+and use the tray to hear the quantity, cost and change. Stand, then crouch and use the
+same tray within ten seconds to buy. A change to the pile or the quoted terms calls for a
+fresh quote. The town keeps its reserve. To sell, use the stall with the goods in hand.
+
+Point at a good on the Market Board for its current base price and the number of units
+traded since dawn through shops, stalls, town counters and Export Posts. Shipments change
+prices at both ends of the route and are counted separately from these trades.
+
 
 No chat or actionbar text, and no flat menus (docs/feedback.md, the diegetic-menu rule).
 

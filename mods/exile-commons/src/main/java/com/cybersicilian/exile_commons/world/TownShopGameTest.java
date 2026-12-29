@@ -227,7 +227,11 @@ public final class TownShopGameTest {
         s.town().waresSold.put("yesterday", 1);
         TownStock.refresh(helper.getLevel(), s.town());
         double before = s.market().stock("meat");
-        var prices = MarketNews.prices(p, s.town()).items();
+        var news = MarketNews.prices(p, s.town());
+        var prices = news.items();
+        var sample = new ItemStack(goods("meat"));
+        var meat = DailyTick.goods.get("meat").orElseThrow();
+        var cargo = news.cargo(s.town(), sample, false, meat, 1, 64, 10000, false);
         if (s.market().stock("meat") != before || s.market().treasury() != TREASURY
                 || !s.town().waresSold.containsKey("yesterday")) {
             helper.fail("a remote read changed stock, treasury or daily counters");
@@ -241,6 +245,13 @@ public final class TownShopGameTest {
             if (quote == null || quote.price() != lot.copper() || quote.units() != lot.units() || quote.lots() != lot.uses()) {
                 helper.fail("card and shop disagree for " + lot.commodity());
                 return;
+            }
+            if (buy) {
+                var fill = cargo.stream().filter(line -> line.venue() == MarketNews.Venue.SHOP_BUY)
+                        .findFirst().orElseThrow().fill().quote();
+                int lots = Math.min(64 / lot.units(), lot.uses());
+                helper.assertTrue(fill.units() == lots * lot.units() && fill.coins() == lots * lot.copper(),
+                        "the quoted cargo must match an entire shop batch");
             }
         }
         if (window.lots().size() != 2) helper.fail("expected the herder's two sides");

@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-29 · [Cargo Quotes #3829](https://github.com/cybersicilian/exilecraft/issues/3829)** · [Alt on an item](docs/economy.md#what-the-player-sees) compares bulk prices. A fresh crouch confirms the tray order. The board counts today's settled units. Focused javac, 48 tests and packet round-trip passed. Combined play pending.
+
 **2026-12-29 · [Crafting Grid Progression](docs/progression/design-calls-big-grids.md#designing-later-assemblies)** · Use earned space through 6×6 for later assemblies. The 110 hand and powered recipe pairs match their specs. All 110 shapes and three bench upgrades passed the offline grid check.
 
 **2026-12-29 · [Starfall Wiki #3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · [Getting Started](https://cybersicilian.github.io/exilecraft/guide-getting-started.html) has four steps and links to Landfall. The player edition has 25 guides. [Authoring and offline checks](tools/wiki/README.md#player-copy). Keep the starter under 16 KiB with [Field Guide #3817](https://github.com/cybersicilian/exilecraft/issues/3817) enabled.
@@ -158,6 +160,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 - Blocked, M, #3825 — Run workshopProfiles on #3798.
 
+- Human, S, #3829 — Compare a tray order with its cargo quote and the board after a shipment.
 - Human, S, #3826 — Compare two characters’ market cards against the town counter in the combined client.
 
 - Blocked, M, #3755 — Check material supply and raids in Survival when the game slot clears.
@@ -305,7 +308,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 - [#3825](https://github.com/cybersicilian/exilecraft/issues/3825) — Verify loaded recipe and tag results, Ledger hints, machine outputs and remelting. See [Workshop Fabrication](docs/progression/DESIGN-CALLS.md#workshop-fabrication-3825).
 
-- [#3829](https://github.com/cybersicilian/exilecraft/issues/3829) — Explore cargo quantities and price changes across lots.
+- [#3829](https://github.com/cybersicilian/exilecraft/issues/3829) — Run stall_cargo and town_shop_news, then verify Alt prices, confirmation, shelf debits, board volume and dawn reset in the combined client.
 
 - [#3826](https://github.com/cybersicilian/exilecraft/issues/3826) — Run town_shop_news and town_ledger, then check prices, stock depletion, range, language, Shift paging and timing in play.
 

@@ -42,6 +42,7 @@ public final class MarketBuyer implements ShopValues.Buyer {
             ItemStack offered = stack.copyWithCount(units);
             int stored = units - TownStock.put(player.serverLevel(), town.get(), offered, false).getCount();
             Market.Trade t = town.get().settlement.market.sellToTown(c, stored, town.get().settlement.target(c), 1.0);
+            PriceBook.traded(player.getServer(), town.get().settlement, c.id(), t.units());
             stack.shrink(t.units());
             paid += t.coins();
             SettlementData.get(player.getServer()).setDirty();
@@ -59,21 +60,17 @@ public final class MarketBuyer implements ShopValues.Buyer {
         int units = stack.getCount() - TownStock.put(player.serverLevel(), town.get(), stack, true).getCount();
         Market market = town.get().settlement.market;
         double target = town.get().settlement.target(c);
-        double stock = market.stock(c.id());
-        long treasury = market.treasury(), paid = 0, floor = travellerPrice(player, c);
-        int n = 0;
-        for (; n < units; n++, stock++) {
-            long unit = PriceLevel.apply(PriceRule.unitPrice(c.baseValue(), stock, target), market.level());
-            if (unit < floor || unit > treasury) break;
-            treasury -= unit;
-            paid += unit;
-        }
-        return new TownTake(n, paid);
+        var quote = market.quoteSale(c, units, target, 1, false, travellerPrice(player, c));
+        return new TownTake(quote.units(), quote.coins());
     }
 
     /** The traveller's cut, at the server's price level times the ring the player stands in, like every town price. */
     static long travellerPrice(ServerPlayer player, Commodity c) {
-        return Math.max(1, Math.round(c.baseValue() * TRAVELLER_CUT * RingPrices.levelAt(player.serverLevel(), player.blockPosition())));
+        return travellerPrice(c, RingPrices.levelAt(player.serverLevel(), player.blockPosition()));
+    }
+
+    public static long travellerPrice(Commodity c, double level) {
+        return Math.max(1, Math.round(c.baseValue() * TRAVELLER_CUT * level));
     }
 
     /** The town the player is standing in, when it is big enough to want this commodity. */

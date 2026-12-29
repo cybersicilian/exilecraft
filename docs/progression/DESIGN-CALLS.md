@@ -34,6 +34,19 @@ supply diamond. Keep a full glass block per bottle or washable window before cut
 Run `WorkshopRecipesTest` for the templates and `workshopProfiles` against the combined
 recipe manager to catch conditional recipes, generated wood sets and serializer changes.
 
+## Cargo Quotes (#3829)
+
+A shop locks a whole lot for the visit. Compare one keeper at a time, preferring the most
+items filled and then the best total. A loose counter sale stops counting town demand when
+the travelling buyer pays more. A tray walks the same supply curve as a sale to the stall,
+in the opposite direction. All three routes draw from the same town. Show alternatives
+separately so a route planner cannot count the same stock twice.
+
+Keep bulk purchases at the stall. A fresh crouch accepts a matching local quote, so holding
+Use cannot accept it. The pile limits the order and the shelves are debited exactly as in
+the shop. Market Board volume counts settled units through these venues and Export Posts.
+A passing shipment moves today's price without claiming a customer visited.
+
 ## Known Markets (#3826)
 
 Trade already grows through buying, selling and haggling. Use its trained level for the reach of

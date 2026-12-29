@@ -9,6 +9,7 @@ import com.cybersicilian.exile_commons.commission.CommissionData;
 import com.cybersicilian.exile_commons.commission.Commissions;
 import com.cybersicilian.exile_commons.economy.Commodity;
 import com.cybersicilian.exile_commons.economy.EconomyData;
+import com.cybersicilian.exile_commons.economy.PriceBook;
 import com.cybersicilian.exile_commons.resident.ResidentDefinition;
 import com.cybersicilian.exile_commons.resident.ResidentDefinitions;
 import com.cybersicilian.exile_commons.resident.SpecialistArrivals;
@@ -538,6 +539,7 @@ public final class TownShop {
             if (lot.side() == ShopLots.Side.SELLS) TownStock.sellFrom(level, town.get(), person, lot.commodity(), lot.units());
             else goods(lot.commodity()).ifPresent(item -> TownStock.buyInto(level, town.get(), person, new ItemStack(item, lot.units())));
             ShopLots.apply(s.market, lot);
+            PriceBook.traded(level.getServer(), s, lot.commodity(), lot.units());
         }
         long worth = ware != null ? ware.copper() : lot.copper();
         boolean out = ware != null ? !ware.bought() : lot.side() == ShopLots.Side.SELLS;

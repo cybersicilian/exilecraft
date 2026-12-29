@@ -13,6 +13,9 @@ import com.cybersicilian.exile_commons.economy.Commodity;
 import com.cybersicilian.exile_commons.economy.Coins;
 import com.cybersicilian.exile_commons.economy.EconomyData;
 import com.cybersicilian.exile_commons.economy.Market;
+import com.cybersicilian.exile_commons.economy.PriceBook;
+import com.cybersicilian.exile_commons.economy.TownWants;
+import com.cybersicilian.exile_commons.town.Townsperson;
 import com.cybersicilian.exile_commons.economy.ShopLots;
 import com.cybersicilian.exile_commons.economy.ShopRank;
 import com.cybersicilian.exile_commons.registry.CommonsRegistries;
@@ -93,14 +96,18 @@ public final class MarketStallBlock extends FacingEntityBlock implements Part.Pa
     static List<Good> goods(ServerLevel server, TownspersonEntity merchant) {
         TownShop.Stall stall = TownShop.open(server, merchant.getUUID());
         List<Good> out = new java.util.ArrayList<>();
-        stall.lots().values().stream().filter(l -> l.side() == ShopLots.Side.SELLS)
-                .sorted(java.util.Comparator.comparing(ShopLots.Lot::commodity))
-                .forEach(l -> TownShop.goods(l.commodity()).ifPresent(item -> out.add(new Good(new ItemStack(item), l.commodity()))));
+        trays(stall).forEach(out::add);
         for (var offer : stall.offers()) {
             TownShop.WareLot ware = stall.wares().get(offer);
             if (ware != null && !ware.bought()) out.add(new Good(offer.getResult().copyWithCount(1), null));
         }
         return out;
+    }
+
+    static java.util.stream.Stream<Good> trays(TownShop.Stall stall) {
+        return stall.lots().values().stream().filter(l -> l.side() == ShopLots.Side.SELLS)
+                .sorted(java.util.Comparator.comparing(ShopLots.Lot::commodity))
+                .flatMap(l -> TownShop.goods(l.commodity()).stream().map(item -> new Good(new ItemStack(item), l.commodity())));
     }
 
     /** Which block of its shop this is, from the left as you face it. */
@@ -140,22 +147,50 @@ public final class MarketStallBlock extends FacingEntityBlock implements Part.Pa
         if (commodity == null || town == null) return InteractionResult.SUCCESS;
         double factor = factor(town, merchant, player);
         boolean exact = com.cybersicilian.exile_core.skills.Precision.exactChange(player);   // Exact Change (#2141)
-        long price = Market.charged(town.settlement.market.price(commodity, town.settlement.target(commodity)) * factor, exact);
-        quote(merchant, player, pos, commodity, price, (int) town.settlement.market.stock(commodity.id()));
+        var s = town.settlement;
+        var shown = goods.get(tray).shown();
+        double target = s.target(commodity), reserve = TownWants.reserve(s, commodity);
+        boolean bulk = player.isShiftKeyDown();
+        int requested = bulk ? shown.getMaxStackSize() : 1;
         BlockState pile = level.getBlockState(pos.above());
-        if (!(pile.getBlock() instanceof CoinPileBlock coins)) return InteractionResult.SUCCESS;
+        if (!(pile.getBlock() instanceof CoinPileBlock coins)) {
+            StallOrder.cancel(player);
+            long price = Market.charged(s.market.price(commodity, target) * factor, exact);
+            quote(merchant, player, pos, commodity, price, (int) Math.max(0, s.market.stock(good) - reserve));
+            return InteractionResult.SUCCESS;
+        }
         long offered = (long) pile.getValue(CoinPileBlock.COINS) * coins.kind.value;
-        Market.Trade trade = town.settlement.market.buyFromTown(commodity, 1, town.settlement.target(commodity), factor, offered, exact);
-        if (trade.units() == 0) {
-            // sold out, or too few beads on the counter: the bead it wants more of shows over the pile (#2549)
-            if (town.settlement.market.stock(commodity.id()) < 1) return no(player, pos, Why.EMPTY);
+        var preview = s.market.quotePurchase(commodity, requested, target, factor, exact, offered, reserve);
+        if (preview.units() == 0) {
+            StallOrder.cancel(player);
+            if (preview.limit() != Market.Limit.PURSE) return no(player, pos, Why.EMPTY);
             if (player instanceof ServerPlayer sp) {
                 Cue.no(sp, pos.above(), Why.MISSING, new ItemStack(CommonsRegistries.coin(coins.kind)));
             }
             return InteractionResult.SUCCESS;
         }
-        level.removeBlock(pos.above(), false);
-        TownShop.goods(commodity.id()).ifPresent(item -> drop(level, pos, new ItemStack(item, trade.units())));
+        int needed = town.shelves.required(good, s.market.stock(good), preview.units());
+        if (needed > 0 && TownStock.take(server, town, good, needed, true) != needed) {
+            StallOrder.cancel(player);
+            return no(player, pos, Why.EMPTY);
+        }
+        if (bulk) {
+            var order = new StallOrder(Characters.id(player), merchant.getUUID(), s.id, pos.immutable(), tray, good, pile, preview);
+            if (!order.confirm(player)) {
+                Cue.say(merchant, Component.translatable("exile_commons.stall.bulk", preview.units(),
+                        shown.getHoverName(), Coins.format(preview.coins()), Coins.format(offered - preview.coins())));
+                return InteractionResult.SUCCESS;
+            }
+        } else {
+            if (StallOrder.releasing(player)) return InteractionResult.SUCCESS;
+            StallOrder.cancel(player);
+        }
+        // Same tick as the shelf check. The pile pays once, and a later stock refresh must not recreate the goods.
+        if (!level.removeBlock(pos.above(), false)) return no(player, pos, Why.EMPTY);
+        Market.Trade trade = s.market.buyFromTown(commodity, requested, target, factor, offered, exact, reserve);
+        TownStock.sellFrom(server, town, merchant.getUUID(), good, trade.units());
+        PriceBook.traded(server.getServer(), s, good, trade.units());
+        drop(level, pos, shown.copyWithCount(trade.units()));
         change(level, pos, offered - trade.coins());
         town.settlement.person(merchant.getUUID()).ifPresent(p -> ShopFronts.sold(town.settlement, p, trade.coins()));
         traded(server, town, merchant, player);
@@ -189,10 +224,14 @@ public final class MarketStallBlock extends FacingEntityBlock implements Part.Pa
         if (town == null) return ItemInteractionResult.SUCCESS;
         // a good above the town's tier: this place doesn't trade in it yet (#2549)
         if (commodity.get().minTier().ordinal() > town.settlement.tier.ordinal()) return itemNo(player, pos, Why.PLACE);
+        StallOrder.cancel(player);
+        TownStock.refresh(server, town);
         Market.Trade trade = town.settlement.market.sellToTown(commodity.get(), stack.getCount(),
                 town.settlement.target(commodity.get()), factor(town, merchant, player),
                 com.cybersicilian.exile_core.skills.Precision.exactChange(player));   // Exact Change (#2141)
         if (trade.units() == 0) return itemNo(player, pos, Why.EMPTY);   // the town's purse can't pay for one
+        TownStock.buyInto(server, town, merchant.getUUID(), stack.copyWithCount(trade.units()));
+        PriceBook.traded(server.getServer(), town.settlement, commodity.get().id(), trade.units());
         stack.shrink(trade.units());
         change(level, pos, trade.coins());
         traded(server, town, merchant, player);
@@ -231,8 +270,12 @@ public final class MarketStallBlock extends FacingEntityBlock implements Part.Pa
     }
 
     private static double factor(SettlementData.Town town, TownspersonEntity merchant, Player player) {
-        return town.settlement.person(merchant.getUUID()).map(p -> Mood.priceFactor(p.needs.mood())
-                * Relationship.priceFactor(p.relationship(Characters.id(player)))).orElse(1.0) * SenseVerbs.priceFactor(player);
+        return town.settlement.person(merchant.getUUID()).map(p -> factor(p, player)).orElseGet(() -> SenseVerbs.priceFactor(player));
+    }
+
+    static double factor(Townsperson keeper, Player player) {
+        return Mood.priceFactor(keeper.needs.mood()) * Relationship.priceFactor(keeper.relationship(Characters.id(player)))
+                * SenseVerbs.priceFactor(player);
     }
 
     /** The merchant names the good, its price and what is left; the good shows as a ghost over the counter. */

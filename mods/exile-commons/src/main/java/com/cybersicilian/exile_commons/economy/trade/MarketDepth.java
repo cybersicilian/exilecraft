@@ -3,8 +3,8 @@ package com.cybersicilian.exile_commons.economy.trade;
 import com.cybersicilian.exile.rules.XpCurve;
 import com.cybersicilian.exile_commons.economy.Commodity;
 import com.cybersicilian.exile_commons.economy.Market;
-import com.cybersicilian.exile_commons.economy.PriceLevel;
-import com.cybersicilian.exile_commons.economy.PriceRule;
+import com.cybersicilian.exile_commons.economy.Market.Limit;
+import com.cybersicilian.exile_commons.economy.Market.Quote;
 
 /** Best executable lot on each side, from the player's point of view. Counters share a treasury and stock. */
 public final class MarketDepth {
@@ -42,11 +42,25 @@ public final class MarketDepth {
     /** The counter pays less as stock rises. Count only units at the first price, up to one stack. */
     public static Book counter(Book book, Market market, Commodity c, double target, long floor, int stack) {
         long price = market.price(c, target);
-        int limit = (int) Math.min(stack, market.treasury() / price);
-        if (limit <= 0 || price < floor) return book;
-        int count = 1;
-        while (count < limit && PriceLevel.apply(PriceRule.unitPrice(c.baseValue(), market.stock(c.id()) + count,
-                target), market.level()) == price) count++;
-        return book.with(false, new Lot(1, price, count));
+        if (price < floor) return book;
+        var q = market.quoteSale(c, stack, target, 1, false, price);
+        return q.units() == 0 ? book : book.with(false, new Lot(1, price, q.units()));
+    }
+
+    /** A visit locks one offer. Choose the largest fill, then the best total for that fill.
+     * Keep the lot size so a partial cargo can be matched to the same offer at the shop. */
+    public record Fill(int perLot, Quote quote) {
+        public static Fill best(Fill previous, Lot lot, boolean buying, int quantity, long funds) {
+            int requested = quantity / lot.units;
+            int lots = (int) Math.min(Math.min(requested, lot.lots), Math.max(0, funds) / lot.price);
+            int units = lots * lot.units;
+            long total = lots * lot.price;
+            if (previous != null && (previous.quote.units() > units || previous.quote.units() == units
+                    && (buying ? previous.quote.coins() <= total : previous.quote.coins() >= total))) return previous;
+            Limit limit = units == quantity ? Limit.FILLED
+                    : lots == requested ? Limit.WHOLE_LOT
+                    : lots == lot.lots ? Limit.OFFER : buying ? Limit.PURSE : Limit.TREASURY;
+            return new Fill(lot.units, new Quote(units, total, lot.price, lot.price, limit));
+        }
     }
 }
