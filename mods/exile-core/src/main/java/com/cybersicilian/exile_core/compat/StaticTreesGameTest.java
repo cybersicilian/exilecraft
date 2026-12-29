@@ -49,6 +49,9 @@ public final class StaticTreesGameTest {
     /** Its Nether biomes keep trees of basalt (DESIGN-CALLS.md, the #812 audit). */
     private static final String INCENDIUM = "incendium";
 
+    // #71. Only the two landmark sizes exceed DT's trunk width and use Wilderness felling.
+    private static final Set<String> LANDMARKS = Set.of("exile_wilderness:redwood_great", "exile_wilderness:redwood_elder");
+
     private StaticTreesGameTest() {}
 
     @GameTest(template = "empty", templateNamespace = ExileCore.MODID, batch = "exile_trees", timeoutTicks = 20)
@@ -118,9 +121,12 @@ public final class StaticTreesGameTest {
         return shown(f.value()).filter(c -> {
                     if (c.config() instanceof TreeConfiguration || c.config() instanceof HugeFungusConfiguration) return true;
                     var type = BuiltInRegistries.FEATURE.getKey(c.feature());
-                    return type != null && (type.toString().equals("exile_wilderness:redwood")
-                            || type.toString().equals("the_sift:cave_willow")
-                            || type.getNamespace().equals("alexscaves") && type.getPath().contains("_tree"));
+                    if (type == null) return false;
+                    if (type.toString().equals("exile_wilderness:redwood"))
+                        return !LANDMARKS.contains(f.getRegisteredName())
+                                || !f.getRegisteredName().equals(f.value().feature().getRegisteredName());
+                    return type.toString().equals("the_sift:cave_willow")
+                            || type.getNamespace().equals("alexscaves") && type.getPath().contains("_tree");
                 })
                 .map(c -> String.valueOf(BuiltInRegistries.FEATURE.getKey(c.feature())))
                 .findFirst().orElse(null);

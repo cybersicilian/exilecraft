@@ -1,5 +1,5 @@
 {
-  "feature": "exile_core:species/elder_redwood",
+  "feature": "exile_wilderness:redwood_elder",
   "placement": [
     {
       "type": "minecraft:rarity_filter",

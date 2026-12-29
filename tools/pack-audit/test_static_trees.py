@@ -121,6 +121,24 @@ class StaticTreeTests(unittest.TestCase):
         p.f[("worldgen/placed_feature", "mod:mix")] = {"feature": "mod:mix"}
         self.assertEqual(p.tree_type("mod:mix"), "minecraft:tree")
 
+    def test_only_great_and_elder_redwoods_keep_the_landmark_generator(self):
+        p = pack([EXILE])
+        names = []
+        for size, width in (("young", 1), ("mature", 3), ("great", 5), ("elder", 7)):
+            name = "exile_wilderness:redwood_" + size
+            names.append(name)
+            p.f[(PLACED, name)] = {"feature": name}
+            p.f[("worldgen/configured_feature", name)] = {
+                "type": "exile_wilderness:redwood", "config": {"width": width}}
+        p.f[(BIOME, "mod:wood")] = {"features": [[]] * 9 + [names]}
+        errors = list(p.biome_trees())
+        self.assertEqual(len(errors), 2)
+        for name in names[:2]:
+            self.assertTrue(any(name in e for e in errors))
+        p.f[(PLACED, names[2])] = {"feature": names[0]}
+        p.f[("worldgen/configured_feature", names[3])]["config"]["width"] = 3
+        self.assertEqual(len(list(p.biome_trees())), 4)
+
     def test_nonstandard_tree_names_cannot_bypass_the_audit(self):
         p = pack([])
         for kind in ("exile_wilderness:redwood", "the_sift:cave_willow"):

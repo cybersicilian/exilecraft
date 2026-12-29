@@ -80,7 +80,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-29 · [Terrain edges](docs/atlas-rows.md#terrain-correction-after-8) · [#3709](https://github.com/cybersicilian/exilecraft/issues/3709)** · Atlas trimming stays off. Light capped replay eliminated 86,235 outward UV endpoints. Check seams, footprint and FPS after #3750.
 
-**2026-12-29 · [Worldgen](docs/worldgen.md#bridges) #3798 #3497** · Intact spans, protected frames and living trees. Verify new banks, cave growth and redwoods in .9.
+**2026-12-29 · [Worldgen](docs/worldgen.md#bridges) #3798 #3497** · Check fresh bridges and forests. DT redwoods 1/3, landmarks 5/7 (#71).
 
 [Earlier checks for rendering, plants, gear, trade, party, Atlas and the changelog](docs/handoff/earlier-checks-2026-12-29-am.md)
 
@@ -433,6 +433,8 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - [December 27 and earlier decisions](docs/handoff/earlier-checks-and-decisions-2026-12-28.md#earlier-decisions).
 
 ## Deltas
+
+- **2026-12-29 06:28 MST** · codex-mcp-client · `h-63a0ec` — #71 Restore great and elder landmark redwoods. **Next:** Verify grove and square planting in .9 (#3798).
 
 - **2026-12-29 06:29 MST** · codex-mcp-client · `main` `8581862`→`f7edb75` (5 commits) · `h-4ede29` — #3802 Targeted Ledger recipes now follow partial grids through 6×6. Java 21 compile, 16 tests and offline page checks passed. **Next:** Playtest partial 4×4, 5×5 and 6×6 benches in the combined client under #3802. **Decided:** Use the rack layout, check station eligibility, leave locked cells bare, and cache diagrams by station kind and usable cells.
 - **2026-12-29 06:29 MST** · codex-mcp-client · `h-6b37ac` — #3798 cf942deb11 H closes the marked in-world card locally. **Next:** Check recall, two viewers and hold for demo in .9.

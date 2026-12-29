@@ -1,5 +1,5 @@
 {
-  "feature": "exile_core:species/great_redwood",
+  "feature": "exile_wilderness:redwood_great",
   "placement": [
     {
       "type": "minecraft:rarity_filter",

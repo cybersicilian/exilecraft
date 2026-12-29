@@ -307,6 +307,15 @@ class Pack:
         types, spaces, stages = self.cancelling(biome)
         return step in stages and CANCELLER_OF.get(ftype, "tree") in types and ftype.split(":")[0] in spaces
 
+    def landmark_redwood(self, name):
+        """Only the two dedicated giant placements keep their own geometry and per-tree Logging (#71)."""
+        width = {"exile_wilderness:redwood_great": 5, "exile_wilderness:redwood_elder": 7}.get(name)
+        if width is None or self.f.get(("worldgen/placed_feature", name), {}).get("feature") != name:
+            return False
+        feature = self.configured(name)
+        return bool(feature and feature["type"] == "exile_wilderness:redwood"
+                    and (feature.get("config") or {}).get("width") == width)
+
     def biome_trees(self):
         """One line per static tree a biome still places."""
         kept = self.tag("tags/worldgen/placed_feature", "#" + KEPT)
@@ -314,7 +323,7 @@ class Pack:
             if ("worldgen/biome", biome) not in self.f:
                 continue
             for f, step in sorted(feats):
-                if f in kept or excepted(f):
+                if f in kept or excepted(f) or self.landmark_redwood(f):
                     continue
                 ts = list(self.trees(f))
                 if ts and not any(shows and self.cancelled(biome, t, step) for t, shows in ts):
@@ -378,7 +387,7 @@ def main():
     a = ap.parse_args()
     pack = Pack(*load(a.run))
     left = [*pack.biome_trees(), *pack.pool_trees(), *pack.code_trees(), *java_trees()]
-    print("\n".join(left) or "No static trees left.")
+    print("\n".join(left) or "No unapproved static trees left.")
     if left:
         print(f"{len(left)} static trees", file=sys.stderr)
     return 1 if left and not a.report else 0
