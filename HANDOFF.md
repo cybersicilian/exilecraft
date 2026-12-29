@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 07:14 MST, by codex-mcp-client: #3709 #3798 Lodestone 1.8.2 scene depth on Compact and Normal. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 07:20 MST, by codex-mcp-client: #3798 .9 interaction fixes landed in 5e63735c4a. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -488,6 +488,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-29 07:11 MST** · codex-mcp-client · `main` `79f6640`→`a47bed1` (5 commits) · `h-26eb6f` — #3702 Personal Diary sketches after .9 cut. 14 tests passed. **Next:** Check margins in paired Survival. **Decided:** Match heard replies, public trades and task keys. Never cover text.
 - **2026-12-29 07:10 MST** · codex-mcp-client · `main` `79f6640`→`70dbd8e` (4 commits) · `h-fdac27` — #3804 #3798 Precision and meal columns 96e0474695, 53 tests passed. **Next:** Reconcile .9 cut and verify both profiles. **Decided:** Keep fill on Self Awareness, digits on Precision.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-29 07:20 MST** · codex-mcp-client · `h-78ea7d` — #3798 .9 interaction fixes landed in 5e63735c4a. **Next:** Rebuild both sides with 5e63735c4a and check all five paths including #3801 consent.
 - **2026-12-29 07:09 MST** · codex-mcp-client · `h-56b860` — #3709 Private post-cut faceOrder patch, 32 B less allocation per face after warmup. **Next:** Review for next source window after #3798.
 - **2026-12-29 06:59 MST** · codex-mcp-client · `h-0be51f` — #3798 .9 local source pin 79f66405c365e73075686b8a23f14608e6c030cf. **Next:** #3798 package and live verification.
 - **2026-12-29 06:51 MST** · codex-mcp-client · `h-0d1032` — #3810 Herbalism across 35 plants. **Next:** Paired .9 herbal_medicine and rejoin. **Issues:** opened #3810.
