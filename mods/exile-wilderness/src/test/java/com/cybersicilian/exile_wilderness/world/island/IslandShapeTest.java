@@ -5,6 +5,8 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.ArrayDeque;
+import java.util.SplittableRandom;
+import net.minecraft.core.Direction;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -251,6 +253,46 @@ class IslandShapeTest {
                 }
             }
         }
+    }
+
+    /** #3767: natural grass rounds the heading; lift can lie to either side of its ray. */
+    @Test
+    void updraftsFollowTheNaturalGrassHeadingAcrossMajorIslands() {
+        SplittableRandom seeds = new SplittableRandom(0xBC27L);
+        boolean left = false, right = false, missedRay = false;
+        boolean[] headings = new boolean[4];
+        for (int radius = 20; radius <= 36; radius++) {
+            for (int sample = 0; sample < 24; sample++) {
+                long seed = seeds.nextLong();
+                IslandShape s = new IslandShape(seed, radius, Math.round(radius * 0.75f));
+                Direction heading = s.lean();
+                int hx = heading.getStepX(), hz = heading.getStepZ();
+                headings[heading.get2DDataValue()] = true;
+                int count = 0;
+                boolean onRay = false;
+                int e = s.extent() + 1;
+                for (int x = -e; x <= e; x++) {
+                    for (int z = -e; z <= e; z++) {
+                        if (!s.updraft(x, z)) continue;
+                        String where = "seed " + seed + " radius " + radius + " at " + x + "," + z;
+                        assertTrue(x * hx + z * hz > 0, where + " must be forward of grass");
+                        int offset = hx * z - hz * x;
+                        left |= offset < 0;
+                        right |= offset > 0;
+                        onRay |= offset == 0;
+                        count++;
+                    }
+                }
+                assertTrue(count > 0, "seed " + seed + " radius " + radius + " has candidates");
+                missedRay |= !onRay;
+            }
+        }
+        // Heading is generated in [0, pi), so north is not an attainable rounded direction.
+        assertTrue(headings[Direction.EAST.get2DDataValue()]);
+        assertTrue(headings[Direction.SOUTH.get2DDataValue()]);
+        assertTrue(headings[Direction.WEST.get2DDataValue()]);
+        assertTrue(left && right, "candidates occur on both sides of the grass ray");
+        assertTrue(missedRay, "some islands have no candidate on the grass ray");
     }
 
     /** #3393: gnarled root tendrils hang under the islands' rock bellies, bounded inside HANG. */
