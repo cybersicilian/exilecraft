@@ -1,6 +1,6 @@
 {
   "loader": "tconstruct:tool",
-  "parent": "minecraft:item/handheld",
+  "parent": "neoforge:item/default-tool",
   "textures": {
     "crystal": "exile_tinkers:item/tool/wand/crystal",
     "shaft": "exile_tinkers:item/tool/wand/shaft",

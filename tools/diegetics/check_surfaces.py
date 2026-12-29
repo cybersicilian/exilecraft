@@ -79,7 +79,7 @@ class Assets:
         if ":" not in name:
             return self.model("minecraft:" + name)
         blank = {"textures": {}, "elements": []}
-        if name == "neoforge:item/default":
+        if name in ("neoforge:item/default", "neoforge:item/default-tool"):
             return blank
         if name.startswith("minecraft:"):
             leaf = name.split("/")[-1]
@@ -94,9 +94,17 @@ class Assets:
             row = json.loads(self.client.read(key))
         else:
             row = frame_stock.load(self.path(name, "models"))
-        parent = self.model(row["parent"]) if row.get("parent") else blank
+        tinkers = row.get("loader") in ("tconstruct:tool", "tconstruct:material")
+        parent_id = row.get("parent")
+        # Upstream Tinkers display parents supply transforms, not the part textures.
+        if tinkers and parent_id and parent_id.startswith("tconstruct:item/"):
+            parent = blank
+        else:
+            parent = self.model(parent_id) if parent_id else blank
         textures = {**parent["textures"], **row.get("textures", {})}
         layers = [k for k in textures if k.startswith("layer")] if parent.get("sprite") else parent.get("layers", [])
+        if tinkers:
+            require(not parent.get("sprite"), f"{name} loses its named textures to item generation")
         if row.get("loader") == "tconstruct:material":
             layers = ["texture"]
         if row.get("loader") == "tconstruct:tool":
@@ -222,8 +230,28 @@ def frame_art(art, frames, fittings):
           f"{len(frames) - formed} buildings")
 
 
+def tool_art(art):
+    """Check every named Tinkers layer, including loot variants outside the workshop kits."""
+    models = art.assets["exile_tinkers"] / "models"
+    checked = 0
+    for path in (models / "item").rglob("*.json"):
+        row = frame_stock.load(path)
+        if row.get("loader") not in ("tconstruct:tool", "tconstruct:material"):
+            continue
+        name = "exile_tinkers:" + path.relative_to(models).with_suffix("").as_posix()
+        tiles = used(art.model(name))
+        require(tiles, f"{name} has no part textures")
+        for tile in tiles:
+            if tile.startswith("exile_"):
+                art.digest(tile)
+        checked += 1
+    require(checked, "no Tinkers item models found")
+    print(f"{checked} Tinkers item models with named layers")
+
+
 def check(client=None):
     art = Assets(ROOT, client)
+    tool_art(art)
     kit_art(art, frame_stock.load(ROOT / "tools/diegetics/processes.json"))
     frame_art(art, frame_stock.frames(), frame_stock.parts.FIT)
 

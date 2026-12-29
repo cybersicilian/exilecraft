@@ -1,6 +1,6 @@
 {
   "loader": "tconstruct:tool",
-  "parent": "minecraft:item/handheld",
+  "parent": "neoforge:item/default-tool",
   "textures": {
     "setting": "exile_tinkers:item/tool/gem_staff/setting",
     "shaft": "exile_tinkers:item/tool/gem_staff/shaft"

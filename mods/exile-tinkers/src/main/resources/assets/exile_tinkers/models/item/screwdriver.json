@@ -1,6 +1,6 @@
 {
   "loader": "tconstruct:tool",
-  "parent": "minecraft:item/handheld",
+  "parent": "neoforge:item/default-tool",
   "textures": {
     "shaft": "exile_tinkers:item/tool/screwdriver/shaft",
     "ferrule": "exile_tinkers:item/tool/screwdriver/ferrule",

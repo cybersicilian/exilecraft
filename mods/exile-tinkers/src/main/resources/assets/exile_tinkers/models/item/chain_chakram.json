@@ -1,6 +1,6 @@
 {
   "loader": "tconstruct:tool",
-  "parent": "minecraft:item/handheld",
+  "parent": "neoforge:item/default-tool",
   "textures": {
     "front": "exile_tinkers:item/tool/chakram/front",
     "back": "exile_tinkers:item/tool/chakram/back",

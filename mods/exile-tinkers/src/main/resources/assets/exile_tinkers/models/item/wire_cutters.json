@@ -1,6 +1,6 @@
 {
   "loader": "tconstruct:tool",
-  "parent": "minecraft:item/handheld",
+  "parent": "neoforge:item/default-tool",
   "textures": {
     "jaws": "exile_tinkers:item/tool/wire_cutters/jaws",
     "pivot": "exile_tinkers:item/tool/wire_cutters/pivot",

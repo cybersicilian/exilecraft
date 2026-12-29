@@ -1,6 +1,6 @@
 {
   "loader": "tconstruct:tool",
-  "parent": "minecraft:item/handheld",
+  "parent": "neoforge:item/default-tool",
   "textures": {
     "body": "exile_tinkers:item/tool/lute/body",
     "strings": "exile_tinkers:item/tool/lute/strings"

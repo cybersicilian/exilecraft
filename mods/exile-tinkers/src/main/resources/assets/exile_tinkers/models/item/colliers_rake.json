@@ -1,6 +1,6 @@
 {
   "loader": "tconstruct:tool",
-  "parent": "minecraft:item/handheld",
+  "parent": "neoforge:item/default-tool",
   "textures": {
     "top": "exile_tinkers:item/tool/quarterstaff/top",
     "bottom": "exile_tinkers:item/tool/quarterstaff/bottom",

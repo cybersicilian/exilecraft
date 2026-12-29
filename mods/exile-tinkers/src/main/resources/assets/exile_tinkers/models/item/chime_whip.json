@@ -1,6 +1,6 @@
 {
   "loader": "tconstruct:tool",
-  "parent": "minecraft:item/handheld",
+  "parent": "neoforge:item/default-tool",
   "textures": {
     "lash": "exile_tinkers:item/tool/whip/lash",
     "handle": "exile_tinkers:item/tool/whip/handle",
