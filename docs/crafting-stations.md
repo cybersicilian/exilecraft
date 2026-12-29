@@ -33,6 +33,22 @@ and real carpentry under the carpenter's shop, #1187) get no grid: a parts tray 
    crafter below a tier's act works it as the highest tier their act allows; a crafter below its skill level turns out
    rougher work and may botch that tier's recipes, by the reach rule every skill-gated recipe uses. Nothing refuses.
 
+## Placing stacks on a grid
+
+Look down at a stump or grid bench to see each stack count. The larger readout below the crosshair shows the
+pointed stack. A recipe card's faint ingredients show where to put things and have no count.
+
+| Gesture on an open cell | What happens |
+| --- | --- |
+| Tap Use / sneak and tap Use | Lay one / lay the stack. An empty hand takes the stack back. |
+| Hold Use and sweep across cells | Lay one per distinct cell. Cross a cell twice and it still gets one. |
+| Start the sweep while sneaking | Divide the held stack evenly. Ten across three cells leaves one in hand. |
+| Scroll during the sweep | Adjust the amount per cell. The underlined numbers preview the resulting totals. |
+| Release Use on the grid / outside it | Place the items / cancel the sweep. |
+
+Start on an empty cell or a matching stack with room. A sweep skips locked, full and mismatched cells.
+A nearly full stack only takes what fits. The rest stays in hand. To buy a cell, start directly on the locked cell.
+
 ## How a tier is read
 
 | Input | Where it comes from | What it does |
