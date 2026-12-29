@@ -30,6 +30,7 @@ from fauna.kit import Look, Mob, ramp
 from geo_cracks import cracks
 from geo_paint import paint
 from geo_zfight import separate
+from markings import paint_marks
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ASSETS = os.path.join(HERE, "..", "..", "mods", "exile-frontier", "src", "main", "resources", "assets", "exile_frontier")
@@ -126,6 +127,7 @@ def stand(family, form: str) -> tuple[dict, np.ndarray, np.ndarray, dict]:
         geo, base, glow = paint(geo, looked, DENSITY, 64)
     finally:
         geo_paint.FormSkin = before
+    paint_marks(form, geo, base, glow)
     separate(geo)
     return geo, flat(base, COLOURS), flat(glow, GLOWS), looked
 

@@ -37,6 +37,7 @@ from geo_stumps import LIMB, stumps
 from geo_toes import flexed, hinge
 from geo_unclip import still, unclip
 from geo_zfight import separate
+from markings import paint_marks
 from sheet_cap import cap, is_damage
 import kneel
 
@@ -317,6 +318,7 @@ def outputs() -> dict[str, np.ndarray | str]:
             sheets: dict[str, np.ndarray] = {}
             _, base, glow = paint(source["minecraft:geometry"][0], materials, 2, 32 if shot else 256, sheets,
                                    hidden=set(HIDDEN.get(model, [])))
+            paint_marks(model, source["minecraft:geometry"][0], base, glow)
             separate(source["minecraft:geometry"][0])  # flush faces at joints stand apart, so they don't flicker
             out[os.path.join(ASSETS, "geo", "entity", model + ".geo.json")] = text(source)
             out[os.path.join(ASSETS, "textures", "entity", model + ".png")] = base

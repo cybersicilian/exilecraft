@@ -4,6 +4,7 @@ Larvikite Caverns and Marble Galleries (larvikite_elemental, larvikite_golem, ho
 
     python3 tools/textures/cavern_mobs.py           # write everything
     python3 tools/textures/cavern_mobs.py --check   # exit 1 if any file is stale
+    python3 tools/textures/cavern_mobs.py --skins --check  # textures only
 """
 from __future__ import annotations
 
@@ -85,6 +86,18 @@ class Sheet:
         r = RAMPS[ramp_name]
         self.arr[y, x] = hex_rgba(r[min(max(idx, 0), len(r) - 1)])
 
+    def motif(self, face: tuple[int, int, int, int], rows: str, *inks: tuple[str, int]) -> None:
+        """Centre a hard-edged inlay. Dots keep the stone or metal grain beneath it."""
+        x, y, w, h = face
+        lines = rows.split()
+        width = len(lines[0])
+        if width > w or len(lines) > h or any(len(line) != width for line in lines):
+            raise ValueError(f"Bad inlay {rows} for {w}x{h}")
+        for j, line in enumerate(lines):
+            for i, code in enumerate(line):
+                if code != ".":
+                    self.px(x + (w - width) // 2 + i, y + (h - len(lines)) // 2 + j, *inks[int(code)])
+
     def image(self) -> Image.Image:
         return Image.fromarray(self.arr, "RGBA")
 
@@ -108,6 +121,11 @@ class Writer:
         self.write(path, (json.dumps(obj, indent=2, ensure_ascii=False) + "\n").encode("utf-8"))
 
     def png(self, path: Path, img: Image.Image) -> None:
+        # As in entity_sheet.main, different PNG compression with identical RGBA is current.
+        if path.exists():
+            with Image.open(path) as existing:
+                if np.array_equal(np.asarray(existing.convert("RGBA")), np.asarray(img)):
+                    return
         buf = io.BytesIO()
         img.save(buf, "PNG", optimize=True)
         self.write(path, buf.getvalue())
@@ -128,6 +146,13 @@ def paint_entities(out: Writer) -> None:
         fx, fy, fw, fh = plate_faces[fname]
         s.rect(fx + 3, fy + 3, 2, 6, "schiller", 4505, (2, 3, 4), bevel_top=False)
         e.rect(fx + 3, fy + 4, 2, 4, "schiller", 4506, (3, 4), bevel_top=False)
+    # Dark lodestone jaws framing the same exposed crystal as the golem's heart.
+    stone = (("larvikite", 0), ("larvikite", 5), ("schiller", 3), ("schiller", 5))
+    for side in ("left", "right"):
+        s.motif(plate_faces[side], ".11..11. 0..11..0 10.00.01 .10..01. ..0..0.. "
+                ".20..02. .20..02. ..0..0.. .10..01. 10.00.01 0..11..0 .00..00.", *stone)
+    for side in ("front", "back"):
+        s.motif(plate_faces[side], "101 020 .3. .2. .0. 000 101 .2. .2. .0.", *stone)
     out.png(ent_dir / "larvikite_elemental.png", s.image())
     out.png(ent_dir / "larvikite_elemental_eyes.png", e.image())
 
@@ -150,6 +175,11 @@ def paint_entities(out: Writer) -> None:
         af_x, af_y, _, _ = arm["front"]
         s.rect(af_x + 1, af_y + 9, 3, 1, "schiller", 4521 + ax, (2, 3), bevel_top=False)
     s.box_uv(44, 38, 5, 11, 5, "larvikite", 4525, (1, 2, 3, 4))
+    s.motif(head["front"], "11.22.11 .10..01. 00000000 0......0 .000000. .102201. ..0110.. ...00...", *stone)
+    s.motif(torso["front"], "11........11 0011.22.1100 ..01233210.. ..021..120.. "
+            "1023....3201 .023....320. .1021..1201. ..01233210.. ...002200... .11..00..11. ...000000...", *stone)
+    for side in ("left", "right"):
+        s.motif(torso[side], "11.11.11 00000000 ...22... ..2002.. .10..01. 00.11.00 ..00.0..", *stone)
     out.png(ent_dir / "larvikite_golem.png", s.image())
     out.png(ent_dir / "larvikite_golem_eyes.png", e.image())
 
@@ -193,6 +223,15 @@ def paint_entities(out: Writer) -> None:
     for fname in ("front", "back", "left", "right"):
         fx, fy, fw, _ = jav[fname]
         s.rect(fx, fy, fw, 4, "bronze", 4549, (3, 4, 5), bevel_top=False)
+    bronze = (("bronze", 0), ("bronze", 2), ("gild", 4), ("bone", 4), ("obsidian", 0))
+    s.motif(head["front"], "12222221 .11..11. 00022000 03321330 04421440 13300331 10333301 20.44.02", *bronze)
+    s.motif(torso["front"], "00222200 21011012 1.2002.1 1..22..1 01100110 .10..01. .110011. 02222220 00122100", *bronze)
+    for side in ("left", "right"):
+        # A bronze lambda on the pale field. Keep the rim visible at a grazing angle.
+        s.motif(shield[side], "...0000... ..0.22.0.. .0..11..0. 0..1221..0 0..2002..0 "
+                "0.12..21.0 0.20..02.0 .120..021. ..0....0.. ...0000...", *bronze)
+        s.motif(crest[side], ".0..0...0.. .10.10..10. .110110.110 00000000000 22222222222",
+                ("carmine", 0), ("carmine", 2), ("gild", 4))
     out.png(ent_dir / "hoplite.png", s.image())
 
     j = Sheet(64, 32)
@@ -222,8 +261,16 @@ def paint_entities(out: Writer) -> None:
     s.box_uv(24, 16, 3, 11, 3, "marble", 4568, (3, 4, 5))
     s.box_uv(36, 16, 3, 11, 3, "marble", 4569, (3, 4, 5))
     # Scaled marble-and-verdigris serpent tail
-    s.box_uv(0, 31, 7, 10, 6, "verdigris", 4570, (1, 2, 3, 4))
-    s.box_uv(0, 47, 5, 4, 11, "verdigris", 4571, (1, 2, 3))
+    coils = s.box_uv(0, 31, 7, 10, 6, "verdigris", 4570, (1, 2, 3, 4))
+    tip = s.box_uv(0, 47, 5, 4, 11, "verdigris", 4571, (1, 2, 3))
+    jade = (("beryl", 0), ("malachite", 2), ("gild", 4), ("beryl", 5), ("marble", 1))
+    s.motif(head["front"], "01122110 22233222 1..22..1 004..400 0..44..0 14....41 1..00..1 04.44.40", *jade)
+    s.motif(torso["front"], "11....11 021..120 .022220. ..0330.. ..1221.. .12..21. 12.44.21 2.4..4.2 02222220 10033001", *jade)
+    for side in ("left", "right"):
+        s.motif(head[side], "11011101 22222222 1.011101 0..00111 0..21001 1.020111 1.201101 00.01110", *jade)
+        s.motif(coils[side], ".1221. 012210 301103 130031 .1331. 001100 310013 130031", *jade)
+        s.motif(tip[side], "..11...11.. .1331.1331. 11001110011 .0..00..0..", *jade)
+    s.motif(coils["front"], "2211122 1222221 0123210 3012103 1301031 0133310 3011103 1300031 .13331. ..111..", *jade)
     out.png(ent_dir / "gorgon.png", s.image())
     out.png(ent_dir / "gorgon_eyes.png", e.image())
 
@@ -373,22 +420,24 @@ def write_mob_data(out: Writer) -> None:
         out.json(lang_path, lang)
 
 
-def build(check: bool) -> int:
+def build(check: bool, skins: bool = False) -> int:
     out = Writer(check)
     paint_entities(out)
-    write_mob_data(out)
+    if not skins:
+        write_mob_data(out)
     if check and out.stale:
         print("stale:\n  " + "\n  ".join(out.stale))
         return 1
-    print("ok" if check else "wrote cavern mob textures, loot & bestiary")
+    print("ok" if check else "wrote cavern mob textures" + ("" if skins else ", loot & bestiary"))
     return 0
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--skins", action="store_true", help="only process entity sheets")
     args = ap.parse_args()
-    return build(args.check)
+    return build(args.check, args.skins)
 
 
 if __name__ == "__main__":

@@ -64,6 +64,30 @@ def both(mark, pts, colour, w):
     mark("right", [(w - 1 - x, y) for x, y in pts], colour)
 
 
+# Folded primaries, shoulder and covert bars. Read front to back, including the mirrored wing.
+# A dot keeps the original feather grain. Each row is one pixel high.
+WINGS = {
+    "thrush": ("442e29", "a57c4c", "ebcb8b", ".11. 2120 .100"),
+    "wren": ("3e261f", "9b5a32", "d6a167", "1.10 .020 1010"),
+    "finch": ("252231", "85813d", "fff2d8", ".200 2201 0020"),
+    "woodpecker": ("171620", "403338", "fff5db", ".201 2002 0020"),
+    "kingfisher": ("183d60", "197fb4", "65e8e5", "2221 1.10 .100"),
+    "quail": ("503328", "b57b40", "eed194", "212. 1012 .210"),
+    "driftlark": ("675035", "b6935a", "fffbea", "1.10 2222 .100"),
+    "gale_swift": ("1b1d29", "475068", "929cb4", "211. ..10 0000"),
+    "heron": ("303445", "6a7894", "c3cbd4", ".2221.10 .1.12100 1.210001 ..100000"),
+    "crane": ("242434", "6d7383", "ebe5df", "22.222.. .21.2100 .1.11000 1.100000"),
+}
+
+
+def feathers(mark, name):
+    dark, mid, light, bars = WINGS[name]
+    rows = bars.split()
+    for code, colour in enumerate((dark, mid, light)):
+        both(mark, [(x, y) for y, row in enumerate(rows) for x, p in enumerate(row) if p == str(code)],
+             colour, len(rows[0]))
+
+
 def small_bird(name, back, breast, belly, crown, face, bill, wing, leg, eye="14110f", tail=None, tail_len=4, bill_len=1):
     s = Sheet(f"bird/{name}", 32, 32)
     body = s.box(0, 0, 3, 3, 5, back, back, belly)
@@ -75,7 +99,8 @@ def small_bird(name, back, breast, belly, crown, face, bill, wing, leg, eye="141
     s.box(8, 8, 2, 1, tail_len, tail or back, tail or back, belly)
     w = s.box(0, 13, 1, 3, 4, wing)
     s.box(20, 8, 1, 2, 1, leg, fleck=0)
-    return s, body, head, w
+    feathers(w, name)
+    return s, body, head
 
 
 def wader(name, back, neck, belly, crown, bill, wing, leg, eye="14110f"):
@@ -88,76 +113,71 @@ def wader(name, back, neck, belly, crown, bill, wing, leg, eye="14110f"):
     s.box(30, 9, 3, 2, 3, wing, wing, belly)
     w = s.box(0, 13, 1, 4, 8, wing)
     s.box(26, 8, 1, 8, 1, leg, fleck=0)
-    return s, body, head, throat, w
+    feathers(w, name)
+    return s, body, head, throat
 
 
 def birds():
-    s, body, head, w = small_bird("thrush", "7a5c3c", "e9dcb8", "f1e9d2", "7a5c3c", "8a6a47", "4b3a2a", "6f5236", "c79b86")
+    s, body, head = small_bird("thrush", "7a5c3c", "e9dcb8", "f1e9d2", "7a5c3c", "8a6a47", "4b3a2a", "6f5236", "c79b86")
+    both(head, [(0, 0), (1, 0), (2, 2)], "e7c99c", 3)
     body("front", [(0, 0), (2, 1), (1, 2)], "4a3420")
     body("bottom", [(0, 1), (2, 2), (1, 4)], "5d4630")
     both(body, [(1, 2), (3, 2)], "5d4630", 5)
     s.save()
-    s, body, head, w = small_bird("wren", "7b4a28", "a67c54", "b8966c", "70421f", "8a5a34", "5a4632", "6a3f20", "a5765a")
+    s, body, head = small_bird("wren", "7b4a28", "a67c54", "b8966c", "70421f", "8a5a34", "5a4632", "6a3f20", "a5765a")
     both(head, [(0, 0), (1, 0)], "d9c29a", 3)
-    for face in ("left", "right"):
-        w(face, [(0, 1), (2, 1), (1, 2), (3, 2)], "45270f")
     s.save()
-    s, body, head, w = small_bird("finch", "8c5a3c", "c9826a", "d9a48c", "6f8296", "c9826a", "8a94a0", "3a3230", "8a6a5a")
-    for face in ("left", "right"):
-        w(face, [(0, 0), (1, 0), (0, 1)], "f2ede2")
-        w(face, [(3, 2), (2, 2)], "5d6b3a")
+    s, body, head = small_bird("finch", "8c5a3c", "c9826a", "d9a48c", "6f8296", "c9826a", "8a94a0", "3a3230", "8a6a5a")
+    both(head, [(0, 0), (1, 0), (2, 0)], "687b90", 3)
+    head("front", [(0, 0), (1, 0), (2, 0)], "413436")
     s.save()
-    s, body, head, w = small_bird("woodpecker", "1f1c1e", "e8dcc4", "d94a3a", "1f1c1e", "efe6d2", "2c2a2c", "1f1c1e", "5a5a5a",
+    s, body, head = small_bird("woodpecker", "1f1c1e", "e8dcc4", "d94a3a", "1f1c1e", "efe6d2", "2c2a2c", "1f1c1e", "5a5a5a",
                                   bill_len=3)
+    head("top", [(1, 1), (1, 2)], "dd4336")
+    both(head, [(0, 0), (1, 0), (2, 0)], "201c23", 3)
     head("back", [(0, 0), (1, 0), (2, 0)], "c8302a")
     both(head, [(0, 2), (2, 1)], "1f1c1e", 3)
-    for face in ("left", "right"):
-        w(face, [(0, 0), (1, 0), (0, 1), (2, 2), (3, 1)], "f0ead8")
     s.save()
-    s, body, head, w = small_bird("kingfisher", "1f9bc0", "d9772f", "e08a3e", "176f9a", "1c86ae", "1c1a1a", "14708f", "c8452f",
+    s, body, head = small_bird("kingfisher", "1f9bc0", "d9772f", "e08a3e", "176f9a", "1c86ae", "1c1a1a", "14708f", "c8452f",
                                   bill_len=3)
     body("top", [(1, y) for y in range(5)], "5fd4e8")
     head("top", [(0, 0), (2, 1), (1, 2)], "4fb8dc")
     both(head, [(0, 1)], "d9772f", 3)
     both(head, [(2, 1), (2, 2)], "f0ebe0", 3)
     s.save()
-    s, body, head, w = small_bird("quail", "8a6b48", "b98d5e", "d8c29a", "5f452c", "8f6c48", "6a5844", "7a5b3c", "c9a27a",
+    s, body, head = small_bird("quail", "8a6b48", "b98d5e", "d8c29a", "5f452c", "8f6c48", "6a5844", "7a5b3c", "c9a27a",
                                   tail_len=1)
     both(head, [(0, 0), (1, 0), (2, 0)], "e6d6ac", 3)
+    both(head, [(0, 1), (2, 1), (1, 2)], "422c26", 3)
+    body("front", [(0, 1), (1, 2), (2, 1)], "784630")
     body("top", [(0, 1), (2, 2), (0, 4), (2, 0)], "e0cb9a")
-    for face in ("left", "right"):
-        w(face, [(0, 0), (2, 1), (1, 2)], "dcc694")
     s.save()
     # The Welkin's two (docs/sky-life.md): the driftlark, sand-streaked with a cloud-white wing bar and outer tail; the
     # gale swift, soot-slate with a white throat and rump.
-    s, body, head, w = small_bird("driftlark", "b79c6c", "efe4c4", "f6efdc", "9a7f52", "cdb78a", "6a5a44", "8f7650", "c9a27a",
+    s, body, head = small_bird("driftlark", "b79c6c", "efe4c4", "f6efdc", "9a7f52", "cdb78a", "6a5a44", "8f7650", "c9a27a",
                                   tail="f4f2ea")
     body("top", [(0, 0), (2, 1), (1, 2), (0, 3), (2, 4)], "8a6f46")
     head("top", [(1, 0), (1, 1), (0, 2), (2, 2)], "7a6038")
     both(head, [(0, 0), (2, 0)], "f1e8cf", 3)
-    for face in ("left", "right"):
-        w(face, [(0, 1), (1, 1), (2, 1), (3, 1)], "f4f2ea")
     s.save()
-    s, body, head, w = small_bird("gale_swift", "3c4150", "e8ecf0", "4a5062", "2f3340", "3c4150", "1c1c20", "2a2e3a", "4a4a52",
-                                  tail="2a2e3a", tail_len=5)
+    s, body, head = small_bird("gale_swift", "3c4150", "e8ecf0", "4a5062", "2f3340", "3c4150", "1c1c20", "2a2e3a", "4a4a52",
+                                  tail="2a2e3a")
     body("front", [(0, 2), (1, 2), (2, 2)], "4a5062")
     body("top", [(0, 4), (1, 4), (2, 4)], "e8ecf0")
     both(body, [(0, 1), (0, 2), (1, 2), (2, 2)], "4a5062", 5)
     head("front", [(0, 2), (1, 2), (2, 2)], "e8ecf0")
-    for face in ("left", "right"):
-        w(face, [(3, 0), (3, 1), (2, 2)], "565c70")
     s.save()
-    s, body, head, throat, w = wader("heron", "8b97a3", "e4e4de", "d6d8d6", "eceae2", "d9a23c", "7d8996", "8a7a4c")
+    s, body, head, throat = wader("heron", "8b97a3", "e4e4de", "d6d8d6", "eceae2", "d9a23c", "7d8996", "8a7a4c")
     both(head, [(1, 0), (2, 0), (3, 0)], "23252b", 4)
+    both(head, [(0, 1), (2, 1)], "d19932", 4)
+    both(throat, [(1, y) for y in range(2, 7)], "96a5b5", 2)
     throat("front", [(0, 1), (1, 3), (0, 5)], "3a3d44")
-    for face in ("left", "right"):
-        w(face, [(x, 3) for x in range(3, 8)], "3c424c")
     s.save()
-    s, body, head, throat, w = wader("crane", "a3a8ac", "2a2b2f", "989da2", "b8342c", "8c8a6a", "969ca1", "33312f", eye="c8402c")
+    s, body, head, throat = wader("crane", "a3a8ac", "2a2b2f", "989da2", "b8342c", "8c8a6a", "969ca1", "33312f", eye="c8402c")
     both(head, [(2, 1), (3, 1), (3, 2)], "eceae4", 4)
+    both(head, [(0, 0), (1, 0)], "d24a35", 4)
+    both(throat, [(1, y) for y in range(4)], "ede5ce", 2)
     throat("back", [(0, 0), (1, 0), (0, 1), (1, 1), (0, 2), (1, 2)], "eceae4")
-    for face in ("left", "right"):
-        w(face, [(x, y) for x in range(5, 8) for y in (2, 3)], "3a3b3f")
     s.save()
 
 
