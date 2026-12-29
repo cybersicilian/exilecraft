@@ -5,13 +5,13 @@ import com.cybersicilian.exile_commons.town.Settlement;
 import com.cybersicilian.exile_commons.town.Townsperson;
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_core.ask.Asks;
+import com.cybersicilian.exile_core.ask.QuestPins;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.event.CrimeActs;
 import com.cybersicilian.exile_core.progress.Acts;
 import com.cybersicilian.exile.rules.crime.BountyRules;
-import com.cybersicilian.exile_core.skills.NavigationPerks;
 import com.cybersicilian.exile_legends.folk.Folk;
 import com.cybersicilian.exile_legends.folk.FolkData;
 import com.cybersicilian.exile_legends.folk.Memory;
@@ -46,8 +46,6 @@ import net.minecraft.world.item.ItemStack;
 public final class LairAsks {
     /** Lair ask ids start so ("lair:" and the leader's id), apart from the reeve's asks and bounties on the same board. */
     static final String PREFIX = "lair:";
-    /** How long a taken lair's place stays on the compass bar: twenty minutes. */
-    static final long LEAD_TICKS = 20L * 60 * 20;
 
     private LairAsks() {}
 
@@ -126,7 +124,7 @@ public final class LairAsks {
                 RaidManager.compass(c.getX(), c.getZ(), l.lairX, l.lairZ), town.settlement.name);
     }
 
-    /** A lair card picked: taken on, and the camp's place put on the compass bar. Sneak-pick has nothing to hand in. */
+    /** A lair card picked: taken on, and the camp marked in the atlas. Sneak-pick has nothing to hand in. */
     static void pick(ServerLevel level, BlockPos pos, ServerPlayer player, SettlementData.Town town, String id, boolean deliver) {
         RaidLeader l = leader(level.getServer(), id);
         if (l == null || !posted(level.getServer(), town.settlement, player, l)) return;
@@ -140,7 +138,6 @@ public final class LairAsks {
             Cue.took(level, pos);
         }
         Posters.hand(player, l);   // Wanted Poster: the sheet itself, for a hunter with the perk (#1501)
-        NavigationPerks.lead(player, new BlockPos(l.lairX, level.getSeaLevel(), l.lairZ), LEAD_TICKS);
     }
 
     /** The lair asks {@code player} took on and that still stand, for the quest tracker. */
@@ -156,7 +153,9 @@ public final class LairAsks {
             UUID reeve = data.reeve(l.town);
             Component giver = reeve == null ? Component.translatable("block.exile_legends.notice_board")
                     : Component.literal(FolkData.get(server).name(reeve));
-            out.add(new Asks.Held(asAsk(l, reeve), giver, line(town.get(), l), icon(), false));
+            Component camp = line(town.get(), l);
+            out.add(new Asks.Held(asAsk(l, reeve), giver, camp, icon(), false)
+                    .at(town.get().dimension, l.lairX, l.lairZ, camp, QuestPins.Rank.TRAVEL));
         }
         return out;
     }

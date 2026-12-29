@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.ask.client;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.ask.Asks;
 import com.cybersicilian.exile_core.ask.Tracker;
+import com.cybersicilian.exile_core.ask.QuestPins;
 import com.cybersicilian.exile_core.ledger.client.LedgerScreen;
 import com.cybersicilian.exile_core.ui.client.dusk.Dusk;
 import com.cybersicilian.exile_core.ui.client.dusk.DuskArt;
@@ -39,7 +40,10 @@ public final class QuestTracker {
     static {
         QuestTrackerConfig.register();
         Tracker.onQuests = q -> quests = q;
-        NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> quests = Tracker.Quests.NONE);
+        NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> {
+            quests = Tracker.Quests.NONE;
+            QuestPins.clear();
+        });
     }
 
     private QuestTracker() {}

@@ -5,12 +5,12 @@ import com.cybersicilian.exile_commons.town.Townsperson;
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.ask.Asks;
+import com.cybersicilian.exile_core.ask.QuestPins;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.progress.Acts;
 import com.cybersicilian.exile_core.purse.Purse;
-import com.cybersicilian.exile_core.skills.NavigationPerks;
 import com.cybersicilian.exile_legends.ExileLegends;
 import com.cybersicilian.exile_legends.folk.FolkData;
 import com.cybersicilian.exile_legends.folk.Towns;
@@ -65,8 +65,8 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
  * and never again is hunted again through its bounty. Each kind is one data file
  * ({@code data/<namespace>/exile/hunts/<name>.json}): the species, the act it opens at, the biomes and rings it lives
  * in, and its purse. A town with a reeve posts every hunt the reader's act has opened. Taking the card finds a place
- * for the quarry in its own biome and ring (the nearest to the town, never right beside it) and puts it on the
- * compass card; when the hunter comes near, a fresh one is spawned there (as upstream's SlayQuest spawns its target),
+ * for the quarry in its own biome and ring (the nearest to the town, never right beside it) and puts it in the
+ * atlas. When the hunter comes near, a fresh one is spawned there (as upstream's SlayQuest spawns its target),
  * and its death pays the purse to whoever took the hunt, whoever struck the last blow. A hunt can be taken again
  * {@link #REST_DAYS} days after it was paid. A hunt not finished in {@link #HUNT_DAYS} days lapses.
  *
@@ -90,8 +90,6 @@ public final class GreatHunts extends SimpleJsonResourceReloadListener {
     public static final int SPAWN_RANGE = 64;
     /** The search for a place: no nearer the town than this, out to this far, in steps, at this many bearings. */
     static final int NEAREST = 256, FARTHEST = 6144, STEP = 128, BEARINGS = 16;
-    /** How long the quarry's place stays on the compass card: twenty minutes. */
-    static final long LEAD_TICKS = 20L * 60 * 20;
 
     private static volatile Map<ResourceLocation, Hunt> hunts = Map.of();
 
@@ -282,10 +280,7 @@ public final class GreatHunts extends SimpleJsonResourceReloadListener {
         return paid != null && today < paid + REST_DAYS;
     }
 
-    /**
-     * A hunt's card picked: taken on, and its quarry's place put on the compass card; picked again, the place is
-     * shown again. Refused where the world holds no place for the quarry.
-     */
+    /** Taking a hunt marks the quarry in its own dimension until the hunt ends. */
     static void pick(ServerLevel level, BlockPos pos, ServerPlayer player, SettlementData.Town town, String cardId) {
         ResourceLocation id = ResourceLocation.tryParse(cardId.substring(PREFIX.length()));
         Hunt h = id == null ? null : hunts.get(id);
@@ -308,7 +303,6 @@ public final class GreatHunts extends SimpleJsonResourceReloadListener {
             book.setDirty();
             Cue.took(level, pos);
         }
-        lead(player, s);
     }
 
     /** A new standing hunt for {@code hunter}, its quarry's place found; empty when no place for it lies in reach. */
@@ -346,12 +340,6 @@ public final class GreatHunts extends SimpleJsonResourceReloadListener {
         return Optional.empty();
     }
 
-    private static void lead(ServerPlayer player, Standing s) {
-        if (player.level().dimension().location().toString().equals(s.dimension)) {
-            NavigationPerks.lead(player, s.place, LEAD_TICKS);
-        }
-    }
-
     /** The hunts {@code player} has taken, for the quest tracker. */
     static List<Asks.Held> held(ServerPlayer player) {
         MinecraftServer server = player.server;
@@ -368,7 +356,8 @@ public final class GreatHunts extends SimpleJsonResourceReloadListener {
             var kind = com.cybersicilian.exile.rules.ask.Ask.Kind.HUNT;
             out.add(new Asks.Held(new com.cybersicilian.exile.rules.ask.Ask(kind, PREFIX + s.key(), reeve, s.town,
                     h.species().toString(), 1, 0, Long.MAX_VALUE, stars(h)), giver,
-                    where == null ? Component.empty() : Component.literal(where), icon(h), false));
+                    where == null ? Component.empty() : Component.literal(where), icon(h), false)
+                    .at(s.dimension, s.place.getX(), s.place.getZ(), name(h), QuestPins.Rank.TRAVEL));
         }
         return out;
     }

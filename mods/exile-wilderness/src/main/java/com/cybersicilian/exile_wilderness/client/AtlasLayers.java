@@ -3,6 +3,7 @@ package com.cybersicilian.exile_wilderness.client;
 import com.cybersicilian.exile_core.map.MapLayers;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
@@ -49,9 +50,16 @@ final class AtlasLayers {
             pose.scale(0.625f, 0.625f, 1);
             g.renderFakeItem(m.icon(), -8, -8);
             pose.popPose();
-            if (Math.abs(mouseX - x) <= 6 && Math.abs(mouseY - y) <= 6) hovered = m;
+            if (Math.abs(mouseX - x) <= 6 && Math.abs(mouseY - y) <= 6) hovered = together(hovered, m);
         }
-        return hovered;
+        return QuestInk.draw(g, view, p, cx, cz, perBlock, mouseX, mouseY, hovered);
+    }
+
+    /** Keep the names of overlapping marks in one tooltip, even when a court is also a realm seat. */
+    static MapLayers.Mark together(@Nullable MapLayers.Mark previous, MapLayers.Mark next) {
+        if (previous == null || previous.label().equals(next.label())) return next;
+        Component label = previous.label().copy().append("\n").append(next.label());
+        return new MapLayers.Mark(next.x(), next.z(), next.argb(), next.icon(), label);
     }
 
     /** Washes and marks on the minimap, a square of {@code size} pixels at ({@code x0, y0}) centred on ({@code px, pz}). */

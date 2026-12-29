@@ -295,9 +295,10 @@ public final class Bounties implements TownEvents.Listener {
             UUID reeve = data.reeve(b.town);
             Component giver = reeve == null ? Component.translatable("block.exile_legends.notice_board")
                     : Component.literal(FolkData.get(server).name(reeve));
-            String where = SettlementData.get(server).town(b.town).map(t -> t.settlement.name).orElse(null);
-            out.add(new Asks.Held(b.asAsk(reeve), giver, where == null ? Component.empty() : Component.literal(where), icon(b),
-                    carries(player, b)));
+            var town = SettlementData.get(server).town(b.town);
+            String where = town.map(t -> t.settlement.name).orElse(null);
+            out.add(NoticeBoard.handIn(new Asks.Held(b.asAsk(reeve), giver, where == null ? Component.empty() : Component.literal(where),
+                    icon(b), carries(player, b)), town));
         }
         return out;
     }

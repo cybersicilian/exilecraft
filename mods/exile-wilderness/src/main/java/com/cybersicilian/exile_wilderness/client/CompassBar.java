@@ -7,6 +7,7 @@ import com.cybersicilian.exile_core.api.WantedStars;
 import com.cybersicilian.exile_core.geo.GeoFrames;
 import com.cybersicilian.exile_core.geo.GeoText;
 import com.cybersicilian.exile_core.skills.FightSync;
+import com.cybersicilian.exile_core.ask.QuestPins;
 import com.cybersicilian.exile_core.skills.NavigationPerks;
 import com.cybersicilian.exile_core.skills.Senses;
 import com.cybersicilian.exile_core.survey.Survey;
@@ -187,6 +188,9 @@ public final class CompassBar {
         }
         NavigationPerks.bed().ifPresent(b -> own(g, player, x0, y0, heading, b.getX() + 0.5, b.getZ() + 0.5, "bed"));
         NavigationPerks.lead().ifPresent(l -> own(g, player, x0, y0, heading, l.getX() + 0.5, l.getZ() + 0.5, "lead"));
+        // The server grants one active objective to Waymark. Star Bearing returned above.
+        QuestPins.Pin job = QuestPins.bearing(player.level().dimension().location());
+        if (job != null) own(g, player, x0, y0, heading, job.x() + 0.5, job.z() + 0.5, "quest");
         lubber(g, x0, line);
     }
 
@@ -348,6 +352,11 @@ public final class CompassBar {
                 g.fill(x - 3, y, x - 1, y + 2, a | 0xF0E8D8);
                 g.fill(x - 1, y, x + 4, y + 2, a | 0xC8463A);
                 g.fill(x - 3, y + 2, x + 4, y + 3, a | 0x8A6A44);
+            }
+            case "quest" -> {
+                g.fill(x - 1, y - 4, x + 2, y + 4, a | SHADE);
+                g.fill(x, y - 3, x + 1, y + 1, a | 0xFFCB52);
+                g.fill(x, y + 2, x + 1, y + 3, a | 0xFFCB52);
             }
             case "lead" -> { // a pointing hand's arrow, pale gold: somebody told you to go there
                 int c = a | 0xE8C870;

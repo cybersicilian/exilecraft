@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-28 · [#3797](https://github.com/cybersicilian/exilecraft/issues/3797)** · Court letters and active destinations on M. Waymark earns one bearing. Core, Commons, Legends and Wilderness passed targeted javac and three selection tests.
+
 **2026-12-28 · Bladder [#3803](https://github.com/cybersicilian/exilecraft/issues/3803)** · At 25% the pot appears and open ground works. Sneak and use the top of dirt, grass or sand with an empty main hand. First-use hint and guide updated. Unbuilt.
 
 **2026-12-28 · [Meadow art](tools/textures/meadow.py) · [#1781](https://github.com/cybersicilian/exilecraft/issues/1781)** · 0677e1b198 replaces 24 flower stages and ten goldenrod and sungrass textures. Offline models and seams checked. Nightly .9 verification under [#3798](https://github.com/cybersicilian/exilecraft/issues/3798).
@@ -119,6 +121,8 @@ Build [launcher](docs/launcher-optimizations.md), satiscraftory and exile-{early
 [Earlier checks, Landfall, Fathom pressure and December 20–27 archives](docs/handoff/earlier-checks-and-decisions-2026-12-28.md#earlier-checks).
 
 ## Triage
+
+- Human, S, #3797 — Check a summons before and after replying, then decline or finish.
 
 - Human, S, #3794 — Try the free stump traps, kitchen, pouch and bulk production with #3790 on .9.
 
@@ -229,6 +233,8 @@ Some batches of a mod's GameTests only: `EXILE_GAMETEST_BATCHES=<prefix>,<prefix
 the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Exilecraft-BC27-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Private Linux hosting is documented in [server/README.md](server/README.md). No host has been provisioned.
 
 ## Open work
+
+- [#3797](https://github.com/cybersicilian/exilecraft/issues/3797) · Check private quest marks and Waymark on paired .9 clients.
 
 - [#3803](https://github.com/cybersicilian/exilecraft/issues/3803) — Run ContinenceGameTest.openGroundWorksAsSoonAsThePotAppears and check the gesture and Diary on the next combined build.
 
@@ -423,6 +429,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [10:44–11:36 MST](docs/handoff/deltas-2026-12-28-1136.md) · [17:06–18:01 MST](docs/handoff/deltas-2026-12-28-evening.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-28 23:12 MST** · codex-mcp-client · `main` `2a08c16`→`976cd63` (13 commits) · `h-e08f06` — #3797 Private quest marks on M, Waymark bearing. Java 21, 3 tests and 18,144 projections passed. **Next:** Check populated payloads and play in .9 with #3799. Standalone codec needs game registries. **Decided:** Three destinations, one edge arrow, one earned compass bearing. Keep invitations off the compass. **Issues:** opened #3797.
 - **2026-12-28 23:15 MST** · codex-mcp-client · `h-67b818` — #3803 Day-one bladder relief. **Next:** Check the new GameTest and Survival controls on the next combined build (#3803). **Issues:** opened #3803.
 - **2026-12-28 23:16 MST** · codex-mcp-client · `main` `eb13962`→`ff75e88` (20 commits) · `h-9a8bce` — #1781 Meadow art 0677e1b198. Verified 34 cutouts and crossed previews offline. Coverage #297 reports 661 unrelated unowned textures. **Next:** Check the clearing in the combined .9 client (#3798). **Decided:** Use native stamps sized to the open blooms and mod_look for tinted grass and goldenrod.
 - **2026-12-28 23:15 MST** · codex-mcp-client · `h-2337f4` — #3709 Veil first load on both profiles. **Next:** Coordinate combined Nightly via memory receipt.

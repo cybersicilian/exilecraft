@@ -282,7 +282,8 @@ public final class PlaceDiscovery {
         double range = MARK_RANGE * (1 + com.cybersicilian.exile_core.skills.ExileSkills.bonus(player, "navigation.distance_found_places"));
         for (String key : all.getAllKeys()) {
             CompoundTag e = all.getCompound(key);
-            if (!LandmarkDiscovery.in(e, player.level().dimension())) {
+            // Story objectives are private, temporary directions, never discovered landmarks.
+            if (e.getBoolean("objective") || !LandmarkDiscovery.in(e, player.level().dimension())) {
                 continue; // another dimension's place, in that dimension's own x and z (#2760)
             }
             int x = e.getInt("x");

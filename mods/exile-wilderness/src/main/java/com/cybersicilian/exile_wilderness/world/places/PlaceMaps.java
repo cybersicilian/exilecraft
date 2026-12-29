@@ -293,7 +293,8 @@ public final class PlaceMaps {
         List<Placed> out = new ArrayList<>();
         for (String key : all.getAllKeys()) {
             CompoundTag e = all.getCompound(key);
-            if (!LandmarkDiscovery.in(e, dimension)) {
+            // Story objectives are private, temporary directions, never discovered landmarks.
+            if (e.getBoolean("objective") || !LandmarkDiscovery.in(e, dimension)) {
                 continue;
             }
             Label l = !"village".equals(e.getString("kind")) ? Label.LANDMARK : e.getInt("below") > 0 ? Label.CAVERN : Label.VILLAGE;

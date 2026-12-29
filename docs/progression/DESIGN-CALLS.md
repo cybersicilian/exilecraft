@@ -1,5 +1,14 @@
 # Design calls from the progression ledger
 
+## Personal quest destinations (#3797, 2026-12-28)
+
+The open atlas shows up to three destinations in the current world. Letters carry a seal until
+answered. Accepted objectives use a gilt exclamation point. A single arrow points off the page.
+Hover for names, including shared destinations. Each player receives their own directions from
+the tracker, so handing over an atlas does not give away a court summons. Live objectives never
+count as found landmarks on the compass. Navigation's Waymark adds one active bearing to a
+carried compass. Lairs and great hunts use this rule too. Poster-specific perks retain their clues.
+
 ## Household progression (2026-12-28, [#3794](https://github.com/cybersicilian/exilecraft/issues/3794))
 
 Keep a way to meet the immediate need with local materials. Charge for the

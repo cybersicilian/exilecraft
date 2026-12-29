@@ -935,11 +935,17 @@ public final class Undertakings {
     // ---- The atlas' pins and the Journal's open lines --------------------------------------------------------------
 
     static void pin(ServerPlayer player, String key, StoryPlaces.Place place, String name) {
+        pin(player, key, place, name, false);
+    }
+
+    private static void pin(ServerPlayer player, String key, StoryPlaces.Place place, String name, boolean objective) {
         CompoundTag places = player.getPersistentData().getCompound(LedgerPlaces.KEY);
         BlockPos at = place.pin(player.server.overworld());
         CompoundTag pin = new CompoundTag();
         pin.putString("name", name.isBlank() ? place.name() : name);
         pin.putString("kind", PIN);
+        // Keep the Ledger entry, but leave live objectives off permanent map sheets and the discovery compass.
+        if (objective) pin.putBoolean("objective", true);
         pin.putInt("x", at.getX());
         pin.putInt("y", at.getY());
         pin.putInt("z", at.getZ());
@@ -966,8 +972,8 @@ public final class Undertakings {
             unpin(p, run.questline());
             for (StoryRun.Open o : run.open(q.get())) {
                 Objective ob = o.objective();
-                StoryPlaces.of(server, w, ob.target()).or(() -> ob.at().flatMap(l -> StoryPlaces.of(server, w, l)))
-                        .ifPresent(pl -> pin(p, BOARD + run.questline() + ":" + o.at(), pl, StoryText.name(server, ob.target())));
+                StoryFigures.destination(server, w, ob)
+                        .ifPresent(pl -> pin(p, BOARD + run.questline() + ":" + o.at(), pl, StoryText.name(server, ob.target()), true));
             }
         }
     }

@@ -11,6 +11,7 @@ import java.util.Collection;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.Predicate;
@@ -58,7 +59,15 @@ public final class Asks {
      * An ask a player has taken on, as the quest tracker shows it (#2683): who asked, where to go (a town's name, or
      * empty), the thing wanted as an icon with how many, and whether the player could hand it in now.
      */
-    public record Held(Ask ask, Component giver, Component where, ItemStack icon, boolean ready) {
+    public record Held(Ask ask, Component giver, Component where, ItemStack icon, boolean ready,
+                       Optional<QuestPins.Target> destination) {
+        public Held(Ask ask, Component giver, Component where, ItemStack icon, boolean ready) {
+            this(ask, giver, where, icon, ready, Optional.empty());
+        }
+
+        public Held at(String dimension, int x, int z, Component label, QuestPins.Rank rank) {
+            return new Held(ask, giver, where, icon, ready, Optional.of(new QuestPins.Target(dimension, x, z, label, rank)));
+        }
     }
 
     private static final List<Source> SOURCES = new CopyOnWriteArrayList<>();
