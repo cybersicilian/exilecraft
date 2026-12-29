@@ -11,7 +11,6 @@ import net.createmod.catnip.math.Pointing;
 import net.createmod.ponder.api.scene.SceneBuilder;
 import net.createmod.ponder.api.scene.SceneBuildingUtil;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -50,10 +49,10 @@ final class SceneReadings {
                     float age = Math.min(1f, (now - born[0]) / (ticks * 50f));
                     Tell tell = world[0] != null && world[0].getBlockEntity(at) instanceof Tell t ? t : null;
                     Tell.Dial dial = tell == null ? null : tell.dial();
-                    if (own != null && own.gauge() != null) dial(g, x, y, own.gauge().tint, (float) own.share(), ItemStack.EMPTY);
-                    else if (dial != null) dial(g, x, y, dial.gauge().tint, (float) dial.share(),
+                    if (own != null && own.gauge() != null) DialFace.icon(g, x, y, 16, own.gauge().tint, (float) own.share(), ItemStack.EMPTY);
+                    else if (dial != null) DialFace.icon(g, x, y, 16, dial.gauge().tint, (float) dial.share(),
                             dial.holds().isEmpty() ? ItemStack.EMPTY : dial.holds().getFirst());
-                    else if (implied != null) dial(g, x, y, implied.tint, age, ItemStack.EMPTY);
+                    else if (implied != null) DialFace.icon(g, x, y, 16, implied.tint, age, ItemStack.EMPTY);
                     if (own != null && !own.slip().isEmpty()) slip(g, x, y + 20, own.slip().stream()
                             .map(l -> new Tell.Figure("", ProcessScene.stack(l.icon()), Component.literal(l.value()))).toList());
                     else if (tell != null && !tell.figures().isEmpty()) slip(g, x, y + 20, tell.figures());
@@ -63,22 +62,6 @@ final class SceneReadings {
     /** Whether a beat would show a dial or slip at all, so a plain beat gets no empty box. */
     static boolean any(@Nullable Verb verb, @Nullable Reading own, boolean posed) {
         return verb == Verb.WAIT || verb == Verb.FUEL || own != null || posed;
-    }
-
-    /** The world dial, drawn flat in the 16 px icon cell at (x, y), its first held thing inside. */
-    private static void dial(GuiGraphics g, int x, int y, int tint, float share, ItemStack holds) {
-        g.pose().pushPose();
-        g.pose().translate(x + 8, y + 8, 0);
-        DialFace.draw(g.bufferSource().getBuffer(RenderType.gui()), g.pose().last().pose(), 8, tint, share, true,
-                holds.isEmpty() ? DialFace.mark(tint) : DialFace.Mark.ITEM);
-        g.pose().popPose();
-        g.flush();
-        if (holds.isEmpty()) return;
-        g.pose().pushPose();
-        g.pose().translate(x + 4, y + 4, 10);
-        g.pose().scale(0.5f, 0.5f, 1f);
-        g.renderFakeItem(holds, 0, 0);
-        g.pose().popPose();
     }
 
     /** The slip: Ledger paper, one icon and figure a line, hung under the dial (SlipPaper, flat). */

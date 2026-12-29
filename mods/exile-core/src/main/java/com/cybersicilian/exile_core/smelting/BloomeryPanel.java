@@ -82,7 +82,8 @@ final class BloomeryPanel {
         List<MachinePanel.Buffer> out = new ArrayList<>();
         for (ItemStack s : b.metal())
             out.add(new MachinePanel.Buffer(s.copy(), 0f, Cue.Gauge.HEAT.tint, false, Component.translatable(KEY + "flow.metal")));
-        return new MachinePanel.Flow(in, b.smeltProgress(), out);
+        return new MachinePanel.Flow(in, b.smeltProgress(), out)
+                .controls(MachinePanel.Buffer.PUT, MachinePanel.Buffer.TAKE);
     }
 
     /** What each ore in the charge smelts into, in the order it goes. */

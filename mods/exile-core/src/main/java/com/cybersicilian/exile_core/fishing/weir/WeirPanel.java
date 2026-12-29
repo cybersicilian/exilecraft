@@ -64,7 +64,8 @@ final class WeirPanel {
         for (ItemStack s : basket(m).stacks())
             out.add(new MachinePanel.Buffer(s.copy(), s.getCount() / (float) s.getMaxStackSize(), Cue.Gauge.FILL.tint, false,
                     Component.translatable(KEY + "flow.catch", s.getCount(), s.getHoverName())));
-        return new MachinePanel.Flow(List.of(), progress(m), out);
+        return new MachinePanel.Flow(List.of(), progress(m), out)
+                .controls(0, MachinePanel.Buffer.TAKE);
     }
 
     /** A click on a basket stack in Flow lifts it out. */

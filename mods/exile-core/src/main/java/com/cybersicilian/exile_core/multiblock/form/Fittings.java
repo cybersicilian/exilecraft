@@ -49,8 +49,11 @@ public final class Fittings extends SimpleJsonResourceReloadListener {
         }
     }
 
-    public record Profile(String instrument, int gauge, Set<String> accepts, List<Mount> mounts, StrokeTrack stroke) {
-        static final Profile EMPTY = new Profile("", 0, Set.of(), List.of(), StrokeTrack.NONE);
+    public record Connection(String part, MachinePanel.Link link) {}
+
+    public record Profile(String instrument, int gauge, Set<String> accepts, List<Mount> mounts, StrokeTrack stroke,
+                          List<Connection> ports) {
+        static final Profile EMPTY = new Profile("", 0, Set.of(), List.of(), StrokeTrack.NONE, List.of());
         public boolean accepts(String kind) { return accepts.isEmpty() || accepts.contains(kind); }
     }
 
@@ -227,12 +230,22 @@ public final class Fittings extends SimpleJsonResourceReloadListener {
                     Objects.requireNonNull(Direction.byName(GsonHelper.getAsString(a,"face"))),
                     ResourceLocation.parse(GsonHelper.getAsString(a,"block"))));
         }
+        List<Connection> ports = new ArrayList<>();
+        if (o.has("ports")) for (var row : o.getAsJsonObject("ports").entrySet()) {
+            for (var role : row.getValue().getAsJsonArray()) {
+                var link = MachinePanel.Link.valueOf(role.getAsString().toUpperCase(java.util.Locale.ROOT));
+                var connection = new Connection(row.getKey(), link);
+                if (ports.contains(connection)) throw new IllegalArgumentException("Duplicate port " + connection);
+                ports.add(connection);
+            }
+        }
         int gauge = GsonHelper.getAsInt(o, "gauge", 0);
         if (gauge < 0 || gauge >= MachinePlates.MAX_GAUGES) throw new IllegalArgumentException("Invalid instrument");
         var stroke = GsonHelper.getAsJsonArray(o, "stroke", new com.google.gson.JsonArray());
         int[] keys = new int[stroke.size()];
         for (int i = 0; i < keys.length; i++) keys[i] = stroke.get(i).getAsBigDecimal().intValueExact();
-        return new Profile(GsonHelper.getAsString(o, "instrument"), gauge, Set.copyOf(accepts), List.copyOf(mounts), StrokeTrack.of(keys));
+        return new Profile(GsonHelper.getAsString(o, "instrument"), gauge, Set.copyOf(accepts), List.copyOf(mounts),
+                StrokeTrack.of(keys), List.copyOf(ports));
     }
 
     @Override protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager rm, ProfilerFiller profiler) {

@@ -85,7 +85,8 @@ final class DigesterPanel {
                 Component.translatable(KEY + "flow.gas", d.amount(), d.capacity()));
         MachinePanel.Buffer out = new MachinePanel.Buffer(new ItemStack(spec.sludge()), Math.min(1f, sludge / spec.unitsPerSludge()), Cue.Gauge.WEAR.tint,
                 false, Component.translatable(KEY + "flow.sludge"));
-        return new MachinePanel.Flow(List.of(in), progress(m), List.of(gas, out));
+        return new MachinePanel.Flow(List.of(in), progress(m), List.of(gas, out))
+                .controls(MachinePanel.Buffer.PUT, 0);
     }
 
     /** A right-click in Flow feeds the main-hand stack straight into the tank. */

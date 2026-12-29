@@ -235,7 +235,8 @@ final class IeFurnacePanel extends BlockEntityHost<MultiblockBlockEntityMaster<?
     }
 
     @Override
-    public MachinePanel.Flow flow() { return new MachinePanel.Flow(buffers(kind.in, "in"), progress(), buffers(kind.out, "out")); }
+    public MachinePanel.Flow flow() { return new MachinePanel.Flow(buffers(kind.in, "in"), progress(), buffers(kind.out, "out"))
+                .controls(MachinePanel.Buffer.TAKE | MachinePanel.Buffer.PUT, MachinePanel.Buffer.TAKE); }
 
     private List<MachinePanel.Buffer> buffers(int[] slots, String side) {
         List<MachinePanel.Buffer> out = new ArrayList<>(slots.length);

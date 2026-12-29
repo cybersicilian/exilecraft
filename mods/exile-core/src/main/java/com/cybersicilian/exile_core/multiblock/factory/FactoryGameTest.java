@@ -5,6 +5,7 @@ import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.api.MockPlayers;
 import com.cybersicilian.exile_core.multiblock.MultiblockTable;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanel.Link;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -26,9 +27,9 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
  * The factory's steps (process registry: factory, #2571): the 7x7 shell built round the controller forms and opens a
@@ -162,6 +163,10 @@ public final class FactoryGameTest {
             }
             // turned to item_out, the shell's port refuses what is put in and gives out what the room holds
             if (next == FactoryPortBlock.Role.ITEM_OUT) {
+                h.assertTrue(shellSide.getSlots() == 0 && !shellSide.insertItem(0, new ItemStack(Items.IRON_INGOT), false).isEmpty(),
+                        "a cached inlet stayed open after switching roles");
+                h.assertTrue(be.machineHost().orElseThrow().ports().stream().anyMatch(connection ->
+                        connection.at().equals(h.absolutePos(port)) && connection.link() == Link.ITEM_OUT), "panel still advertises the old port role");
                 IItemHandler turned = outside.getCapability(Capabilities.ItemHandler.BLOCK, h.absolutePos(port), null);
                 if (turned == null) {
                     h.fail("the item_out port offers no item handler");

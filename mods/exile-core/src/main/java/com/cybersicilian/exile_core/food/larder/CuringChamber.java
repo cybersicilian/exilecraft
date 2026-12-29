@@ -1,7 +1,5 @@
 package com.cybersicilian.exile_core.food.larder;
 
-import com.cybersicilian.exile_core.multiblock.form.Bays;
-import com.cybersicilian.exile_core.multiblock.service.ServiceWork;
 import com.cybersicilian.exile.rules.RoomClimate;
 import com.cybersicilian.exile.rules.Spoilage;
 import com.cybersicilian.exile.rules.multiblock.form.FormLayout;
@@ -10,13 +8,17 @@ import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.food.ExileFood;
 import com.cybersicilian.exile_core.food.FoodStacks;
+import com.cybersicilian.exile_core.multiblock.form.Bays;
 import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
 import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
+import com.cybersicilian.exile_core.multiblock.form.FormedItemFaces;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
+import com.cybersicilian.exile_core.multiblock.form.TransferSlot;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanelSource;
 import com.cybersicilian.exile_core.multiblock.panel.MachineRecord;
 import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
+import com.cybersicilian.exile_core.multiblock.service.ServiceWork;
 import com.cybersicilian.exile_core.world.RoomClimates;
 import java.util.List;
 import java.util.function.Supplier;
@@ -64,7 +66,15 @@ public final class CuringChamber implements FormedBehaviour, MachinePanelSource 
         private ModEvents() {}
 
         @SubscribeEvent
-        public static void setup(FMLCommonSetupEvent e) { FormBehaviours.register(ID, INSTANCE); }
+        public static void setup(FMLCommonSetupEvent e) {
+            FormBehaviours.register(ID, INSTANCE);
+            FormedItemFaces.register(INSTANCE, (m, level, part) -> switch (part) {
+                case "beam" -> TransferSlot.inlet(s -> CuringRack.hangable(s) && !CuringRack.cheese(s),
+                        (s, simulate) -> { if (ready(m)) hang(m, s, simulate); });
+                case "wall" -> TransferSlot.unit(simulate -> takeCured(m, simulate));
+                default -> null;
+            });
+        }
     }
 
     @Override
@@ -119,10 +129,15 @@ public final class CuringChamber implements FormedBehaviour, MachinePanelSource 
 
     /** Brings every chain up to {@code today} in the room {@code roomNow} gives (asked at most once). */
     /** A loft shares the base footprint. Never interpret a partial chunk load as demolition. */
-    static boolean reconcile(FormedMachine m) {
-        Level level = m.level();
+    private static boolean loaded(FormedMachine m) {
         for (int x : new int[]{-2, 2}) for (int z : new int[]{-2, 2})
-            if (!level.isLoaded(m.controllerPos().offset(x, 0, z))) return false;
+            if (!m.level().isLoaded(m.controllerPos().offset(x, 0, z))) return false;
+        return true;
+    }
+
+    static boolean reconcile(FormedMachine m) {
+        if (!loaded(m)) return false;
+        Level level = m.level();
         int lofts = Bays.count(m);
         ChamberRacks racks = ChamberRacks.read(m.data(), level.registryAccess());
         boolean changed = false;
@@ -220,5 +235,47 @@ public final class CuringChamber implements FormedBehaviour, MachinePanelSource 
     static Supplier<Spoilage.Storage> room(FormedMachine m, Level level) {
         BlockPos under = m.layout().cellsOf(HOOKS).stream().findFirst().map(m::worldPos).orElse(m.controllerPos()).below();
         return () -> RoomClimates.at(level, under, RoomClimate.AVERAGE_SUN).storage();
+    }
+
+    /** Wait for the chamber tick to reconcile loft changes. Capability probes never drop or migrate stock. */
+    private static boolean ready(FormedMachine m) {
+        if (!loaded(m) || !MachineSettings.running(m)) return false;
+        int expected = (1 + Bays.count(m)) * m.layout().cellsOf(HOOKS).size();
+        return m.data().getList(ChamberRacks.RACKS, net.minecraft.nbt.Tag.TAG_COMPOUND).size() == expected;
+    }
+
+    static int hang(FormedMachine m, ItemStack held, boolean simulate) {
+        if (!CuringRack.hangable(held)) return 0;
+        var level = m.level();
+        var racks = ChamberRacks.read(m.data(), level.registryAccess());
+        long today = FoodStacks.today(level);
+        int before = held.getCount();
+        for (var rack : racks.all().values()) {
+            while (!held.isEmpty() && rack.hang(held, today)) { /* one cut per hook */ }
+            if (held.isEmpty()) break;
+        }
+        int hung = before - held.getCount();
+        if (hung > 0 && !simulate) {
+            racks.write(m.data(), level.registryAccess());
+            m.changed();
+        }
+        return hung;
+    }
+
+    private static ItemStack takeCured(FormedMachine m, boolean simulate) {
+        if (!ready(m)) return ItemStack.EMPTY;
+        var level = m.level();
+        var racks = ChamberRacks.read(m.data(), level.registryAccess());
+        for (var rack : racks.all().values()) {
+            var cut = rack.takeDown(level, null, s -> !CuringRack.cheese(s), true);
+            if (cut.isEmpty()) continue;
+            if (!simulate) {
+                racks.write(m.data(), level.registryAccess());
+                MachineRecord.add(m, 1);
+                m.changed();
+            }
+            return cut;
+        }
+        return ItemStack.EMPTY;
     }
 }

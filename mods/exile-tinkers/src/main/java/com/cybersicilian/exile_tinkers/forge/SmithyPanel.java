@@ -139,7 +139,8 @@ public final class SmithyPanel extends BlockEntityHost<TinkerStationBlockEntity>
         Optional<WorkpieceBlockEntity> w = workpiece();
         List<MachinePanel.Buffer> in = w.map(x -> List.of(new MachinePanel.Buffer(x.piece().copy(), 1f, Cue.Gauge.HEAT.tint, false,
                 Component.translatable(KEY + "flow.piece")))).orElse(List.of());
-        return new MachinePanel.Flow(in, w.flatMap(SmithyPanel::work).map(SmithyPanel::drawn).orElse(0f), List.of());
+        return new MachinePanel.Flow(in, w.flatMap(SmithyPanel::work).map(SmithyPanel::drawn).orElse(0f), List.of())
+                .controls(MachinePanel.Buffer.TAKE, 0);
     }
 
     @Override

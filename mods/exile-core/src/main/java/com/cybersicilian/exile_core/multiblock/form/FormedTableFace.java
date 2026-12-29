@@ -12,12 +12,22 @@ import net.neoforged.neoforge.items.IItemHandler;
  * called each time, so a hand and a funnel never disagree. The lumber mill's {@code MillItems.Tables} has the same
  * shape and can move onto it.
  */
-public record FormedTableFace(Supplier<FormedStock> read, Consumer<FormedStock> save, int slots) implements IItemHandler {
+public record FormedTableFace(Supplier<Table> read, int slots) implements IItemHandler {
+    /** Mutable stacks in an isolated snapshot and the one write that commits it. */
+    public record Table(List<ItemStack> stacks, Runnable save) {}
+
+    public FormedTableFace(Supplier<FormedStock> read, Consumer<FormedStock> save, int slots) {
+        this(() -> {
+            var stock = read.get();
+            return new Table(stock.table(), () -> save.accept(stock));
+        }, slots);
+    }
+
     @Override public int getSlots() { return slots; }
 
     @Override
     public ItemStack getStackInSlot(int slot) {
-        List<ItemStack> t = read.get().table();
+        List<ItemStack> t = read.get().stacks();
         return slot >= 0 && slot < t.size() ? t.get(slot).copy() : ItemStack.EMPTY;
     }
 
@@ -26,15 +36,15 @@ public record FormedTableFace(Supplier<FormedStock> read, Consumer<FormedStock> 
     @Override
     public ItemStack extractItem(int slot, int amount, boolean simulate) {
         if (amount <= 0) return ItemStack.EMPTY;
-        FormedStock s = read.get();
-        List<ItemStack> t = s.table();
+        Table s = read.get();
+        List<ItemStack> t = s.stacks();
         if (slot < 0 || slot >= t.size()) return ItemStack.EMPTY;
         ItemStack held = t.get(slot);
         ItemStack out = held.copyWithCount(Math.min(amount, held.getCount()));
         if (simulate) return out;
         held.shrink(out.getCount());
-        if (held.isEmpty()) s.lift(slot);
-        save.accept(s);
+        if (held.isEmpty()) t.remove(slot);
+        s.save().run();
         return out;
     }
 

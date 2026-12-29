@@ -5,7 +5,7 @@ import java.util.Arrays;
 /** Exact encoded fields are stable across stack copies and immune to later in-place mutations.
  * A null field means unchanged. A list going empty still has an explicit encoded length. */
 record PanelBands(byte[][] fields) {
-    static final int CREW = 9, COUNT = 13, ALL = (1 << COUNT) - 1;
+    static final int CREW = 9, COUNT = 14, ALL = (1 << COUNT) - 1;
 
     PanelBands {
         if (fields.length != COUNT) throw new IllegalArgumentException("wrong field count");

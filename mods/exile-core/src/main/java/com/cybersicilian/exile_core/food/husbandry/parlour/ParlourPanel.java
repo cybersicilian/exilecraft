@@ -92,7 +92,8 @@ final class ParlourPanel {
                 List.of(buffer(Items.BUCKET, pails, Cue.Gauge.FILL, "flow.pails"), buffer(Items.SHEARS, shears, Cue.Gauge.WEAR, "flow.shears")),
                 progress(m),
                 List.of(buffer(Items.MILK_BUCKET, milk, Cue.Gauge.WATER, "flow.milk"), buffer(Items.WHITE_WOOL, wool, Cue.Gauge.FILL, "flow.wool"),
-                        buffer(Items.EGG, eggs, Cue.Gauge.FILL, "flow.eggs")));
+                        buffer(Items.EGG, eggs, Cue.Gauge.FILL, "flow.eggs")))
+                .controls(MachinePanel.Buffer.PUT, MachinePanel.Buffer.TAKE);
     }
 
     private static MachinePanel.Buffer buffer(Item icon, int n, Cue.Gauge tint, String key) {

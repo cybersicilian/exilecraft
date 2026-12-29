@@ -8,6 +8,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -46,4 +47,16 @@ public final class FormedParts {
 
     @Nullable
     static CompoundTag optional(CompoundTag tag, String key) { return tag.contains(key) ? tag.getCompound(key) : null; }
+
+    /** Queries from storage and cables may not pull an unloaded controller chunk into memory. */
+    public static Optional<FormedMasterBlockEntity> loadedMaster(Level level, BlockPos pos) {
+        if (!level.isLoaded(pos)) return Optional.empty();
+        var be = level.getBlockEntity(pos);
+        if (be instanceof FormedPartBlockEntity part) {
+            if (part.isRemoved() || !level.isLoaded(part.masterPos())) return Optional.empty();
+            be = level.getBlockEntity(part.masterPos());
+        }
+        return be instanceof FormedMasterBlockEntity master && !master.isRemoved() && !master.unforming()
+                ? Optional.of(master) : Optional.empty();
+    }
 }

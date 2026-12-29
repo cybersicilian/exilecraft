@@ -16,6 +16,7 @@
     "model": "exile_core:formed/heartblood_circle",
     "body": {"scale": 1.0521, "at": [8, 18.5, 8]},
     "dress": [{"model": "exile_core:formed/heartblood_circle_eyes", "lit": true}, {"model": "exile_core:formed/heartblood_circle_veins", "when": ["key:awakened"], "lit": true}, {"model": "exile_core:formed/heartblood_circle_course_2", "when": ["key:course_2"], "lit": true}, {"model": "exile_core:formed/heartblood_circle_course_3", "when": ["key:course_3"], "lit": true}, {"model": "exile_core:formed/heartblood_circle_course_4", "when": ["key:course_4"], "lit": true}, {"model": "exile_core:formed/heartblood_circle_course_5", "when": ["key:course_5"], "lit": true}, {"model": "exile_core:formed/heartblood_circle_cup_0", "when": ["key:cup_0"], "lit": true}, {"model": "exile_core:formed/heartblood_circle_cup_1", "when": ["key:cup_1"], "lit": true}, {"model": "exile_core:formed/heartblood_circle_cup_2", "when": ["key:cup_2"], "lit": true}, {"model": "exile_core:formed/heartblood_circle_cup_3", "when": ["key:cup_3"], "lit": true}],
+    "control": {"part": "channel", "face": "north"},
     "keep": ["A"],
     "parts": {"C": "heart", "G": "coil", "S": "channel", "A": "altar", "P": "chalice"}
   },

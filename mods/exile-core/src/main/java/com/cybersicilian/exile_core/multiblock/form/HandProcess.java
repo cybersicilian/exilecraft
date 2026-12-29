@@ -1,24 +1,27 @@
 package com.cybersicilian.exile_core.multiblock.form;
 
-import com.cybersicilian.exile.rules.multiblock.BlockMatcher;
-import com.cybersicilian.exile_core.multiblock.MultiblockTable;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Tell;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.hints.ExileHints;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanel.Quantity;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
-import com.cybersicilian.exile_core.multiblock.panel.MachinePanelSource;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanels;
 import com.cybersicilian.exile_core.multiblock.panel.MachineRecord;
 import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
+import com.cybersicilian.exile_core.multiblock.panel.PanelReadings;
 import com.google.gson.JsonObject;
 import java.util.List;
+import javax.annotation.Nullable;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.GsonHelper;
+import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.effect.MobEffect;
@@ -30,10 +33,10 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.BlockHitResult;
 
 /**
- * A single hand-fed operation per frame. Deliver at the stroke, then let the machine
- * recover. Nothing in escrow on break, no player reference to save, no per-machine work loop.
+ * A single operation per frame. The hand and the feed share one interlock, recovery clock
+ * and record. Feeding a machine never manufactures a player, a dose or advancement credit.
  */
-record HandProcess(Item input, int cost, Result result, int recovery) implements FormedBehaviour, MachinePanelSource {
+record HandProcess(Item input, int cost, Result result, int recovery) implements StockMachine {
     static final String MARKER = "hand_process";
     static final String WORKED = "exile_core:worked_frame";
     private static final String READY = "stroke_ready", PERIOD = "stroke_period";
@@ -99,7 +102,7 @@ record HandProcess(Item input, int cost, Result result, int recovery) implements
     }
 
     private ItemStack payment() { return new ItemStack(input, cost); }
-    private float ready(FormedMachine m) {
+    @Override public float progress(FormedMachine m) {
         long left = m.data().getLong(READY) - m.level().getGameTime();
         return 1f - Math.clamp(left / (float) Math.max(1, m.data().getInt(PERIOD)), 0f, 1f);
     }
@@ -109,31 +112,19 @@ record HandProcess(Item input, int cost, Result result, int recovery) implements
         if (hand != InteractionHand.MAIN_HAND || player.isSpectator()) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         Why refusal;
         if (!MachineSettings.running(m)) refusal = Why.CHOOSE;
-        else if (ready(m) < 1) refusal = Why.BUSY;
+        else if (progress(m) < 1) refusal = Why.BUSY;
         else if (!stack.is(input) || stack.getCount() < cost) refusal = Why.EMPTY;
         else {
-            // An aisle or stroke channel may have been filled since formation.
-            // Check only on an otherwise valid request, before sending or charging.
-            var pattern = MultiblockTable.INSTANCE.get(m.definition()).orElseThrow().pattern();
-            var cursor = new net.minecraft.core.BlockPos.MutableBlockPos();
-            for (var cell : m.layout().interior()) {
-                var options = pattern.keys().get(cell.key());
-                if (options == null || !options.contains(BlockMatcher.AIR) || options.contains(BlockMatcher.ANY)) continue;
-                cursor.setWithOffset(m.controllerPos(), cell.dx(), cell.dy(), cell.dz());
-                if (!m.level().isLoaded(cursor) || !m.level().getBlockState(cursor).isAir()) {
-                    if (player instanceof ServerPlayer sp) Cue.no(sp, cursor, Why.PLACE);
-                    return ItemInteractionResult.SUCCESS;
-                }
+            BlockPos blocked = obstruction(m);
+            if (blocked != null) {
+                if (player instanceof ServerPlayer sp) Cue.no(sp, blocked, Why.PLACE);
+                return ItemInteractionResult.SUCCESS;
             }
             refusal = Dispatch.deliver(m, result, player);
         }
         if (refusal == null) {
             stack.consume(cost, player);
-            int ticks = MachinePanels.upgrades(m).stats().ticks(recovery);
-            m.data().putInt(PERIOD, ticks);
-            m.data().putLong(READY, m.level().getGameTime() + ticks);
-            MachineRecord.add(m, result instanceof Product p ? p.count() : 1);
-            m.changed();
+            finish(m);
             if (player instanceof ServerPlayer sp) {
                 if (result instanceof Product && Fittings.fitted(m, "deliver").isEmpty())
                     Cue.made(sp.serverLevel(), hit.getBlockPos(), result.display(), sp);
@@ -152,29 +143,155 @@ record HandProcess(Item input, int cost, Result result, int recovery) implements
 
     @Override public void formed(FormedMachine m) { m.data().putBoolean(MARKER, true); }
 
-    // Let the shared ticker refresh the recovery gauge and body animation.
+    private static final String STOCK = "stroke_stock";
+    private static final String BLOCKED = "stroke_obstruction";
+    private static final String BACKED_UP = "stroke_chute_full";
+
     @Override public boolean ticks() { return true; }
 
-    @Override public Tell tell(FormedMachine m, String part) {
-        return Tell.Reading.of(Tell.Dial.of(Cue.Gauge.PROGRESS, ready(m), payment()));
+    private FormedStock stock(FormedMachine m) {
+        return FormedStock.read(m.data(), STOCK, 1, m.level().registryAccess());
     }
 
-    @Override public List<MachineSettings.Def> settings() { return List.of(MachineSettings.RUN, MachineSettings.REDSTONE); }
+    private static void save(FormedMachine m, FormedStock stock) {
+        writeStock(m, stock);
+        m.changed();
+    }
+
+    private static void writeStock(FormedMachine m, FormedStock stock) {
+        if (stock.count() == 0 && stock.table().isEmpty()) m.data().remove(STOCK);
+        else stock.write(m.data(), STOCK, m.level().registryAccess());
+    }
+
+    @Override public StockPort ports(FormedMachine m) {
+        return new StockPort("plate", result instanceof Product ? "bed" : "", 1,
+                () -> stock(m), s -> save(m, s), s -> s.is(input), () -> new ItemStack(input).getMaxStackSize());
+    }
+
+    /** Check a stroke channel only before paid work. Never load a missing chunk. */
+    @Nullable private BlockPos obstruction(FormedMachine m) {
+        var cursor = new BlockPos.MutableBlockPos();
+        for (var cell : m.layout().requiredAir()) {
+            cursor.setWithOffset(m.controllerPos(), cell.dx(), cell.dy(), cell.dz());
+            if (!m.level().isLoaded(cursor) || !m.level().getBlockState(cursor).isAir()) return cursor.immutable();
+        }
+        return null;
+    }
+
+    private void finish(FormedMachine m) {
+        int ticks = MachinePanels.upgrades(m).stats().ticks(recovery);
+        m.data().putInt(PERIOD, ticks);
+        m.data().putLong(READY, m.level().getGameTime() + ticks);
+        m.data().remove(BLOCKED);
+        m.data().remove(BACKED_UP);
+        MachineRecord.add(m, result instanceof Product p ? p.count() : 1);
+        m.changed();
+    }
+
+    @Override public void serverTick(FormedMachine m) {
+        if (!(m.level() instanceof ServerLevel level) || !m.data().contains(STOCK)) return;
+        long now = level.getGameTime();
+        if (Math.floorMod(now + m.controllerPos().asLong(), 5) == 0) work(m, level);
+    }
+
+    /** One scheduled attempt. A stalled stroke leaves payment in the inlet. */
+    void work(FormedMachine m, ServerLevel level) {
+        if (level.getGameTime() < m.data().getLong(READY)) return;
+        FormedStock stock = stock(m);
+        if (stock.count() < cost || !stock.kind().is(input) || !MachineSettings.running(m)) return;
+        var socket = Fittings.port(m, "deliver").orElse(null);
+        if (socket != null && !level.isLoaded(socket.at())) return;
+        var outlet = Fittings.fitted(m, "deliver").orElse(null);
+        var pad = Fittings.fitted(m, "patient").orElse(null);
+        Player patient = null;
+        if (result instanceof Treatment dose) {
+            patient = pad == null ? null : Dispatch.patient(level, pad);
+            if (patient == null || patient.hasEffect(dose.effect())) return;
+        } else if (outlet == null) {
+            if (!stock.fits(List.of(result.display()))) return;
+        } else if (!Dispatch.accepts(m, outlet, result.display())) {
+            m.data().putBoolean(BACKED_UP, true);
+            return;
+        }
+        m.data().remove(BACKED_UP);
+        BlockPos blocked = obstruction(m);
+        if (blocked != null) {
+            m.data().putLong(BLOCKED, blocked.asLong());
+            return;
+        }
+        m.data().remove(BLOCKED);
+        if (result instanceof Treatment) {
+            if (!result.deliver(patient)) return;
+            Cue.stirred(level, pad.at());
+        } else if (outlet == null) stock.lay(result.display());
+        stock.use(cost);
+        writeStock(m, stock);
+        finish(m);
+        if (result instanceof Product && outlet != null) Dispatch.deliver(level, m, outlet, result.display());
+    }
+
+    @Override public void unforming(FormedMachine m) {
+        var stock = stock(m);
+        m.data().remove(STOCK);
+        var pos = m.controllerPos();
+        for (var stacks : List.of(stock.clearBed(), stock.lift(-1)))
+            for (var stack : stacks)
+                Containers.dropItemStack(m.level(), pos.getX() + .5, pos.getY() + .5, pos.getZ() + .5, stack);
+    }
+
+    @Override public Tell tell(FormedMachine m, String part) {
+        return Tell.Reading.of(Tell.Dial.of(Cue.Gauge.PROGRESS, progress(m), payment()));
+    }
 
     @Override public List<MachinePanel.Gauge> gauges(FormedMachine m) {
-        float share = ready(m);
+        float share = progress(m);
         return List.of(new MachinePanel.Gauge(Cue.Gauge.PROGRESS, input, share, Math.round(share * 100) + "%", "", KEY + "ready"));
     }
 
     @Override public MachinePanel.State state(FormedMachine m) {
         if (!MachineSettings.running(m)) return MachineSettings.stopped(m);
-        return MachinePanel.State.of(ready(m) < 1 ? MachinePanel.Kind.WORKING : MachinePanel.Kind.IDLE,
-                Component.translatable(KEY + "stroke", cost, payment().getHoverName(), result.label()));
+        var stock = stock(m);
+        var stroke = Component.translatable(KEY + "stroke", cost, payment().getHoverName(), result.label());
+        if (progress(m) < 1) return MachinePanel.State.of(MachinePanel.Kind.WORKING, stroke);
+        if (stock.count() == 0) return MachinePanel.State.of(MachinePanel.Kind.IDLE, stroke);
+        if (!stock.kind().is(input)) return MachinePanel.State.of(MachinePanel.Kind.BLOCKED, Component.translatable(KEY + "reclaim"));
+        if (stock.count() < cost) return MachinePanel.State.of(MachinePanel.Kind.STARVED,
+                Component.translatable(KEY + "short", cost - stock.count(), payment().getHoverName()))
+                .pointing(m.controllerPos(), payment().copyWithCount(cost - stock.count()));
+        if (m.data().contains(BLOCKED)) {
+            var at = BlockPos.of(m.data().getLong(BLOCKED));
+            if (!m.level().isLoaded(at) || !m.level().getBlockState(at).isAir())
+                return MachinePanel.State.of(MachinePanel.Kind.BLOCKED, Component.translatable(KEY + "clear"))
+                        .pointing(at, ItemStack.EMPTY);
+        }
+        if (result instanceof Treatment dose) {
+            var pad = Fittings.fitted(m, "patient").orElse(null);
+            if (pad == null) return Fittings.required(m, "patient", KEY + "plate");
+            var patient = m.level() instanceof ServerLevel level ? Dispatch.patient(level, pad) : null;
+            if (patient != null && patient.hasEffect(dose.effect()))
+                return MachinePanel.State.of(MachinePanel.Kind.IDLE, Component.translatable(KEY + "active"));
+            if (patient != null) return MachinePanel.State.of(MachinePanel.Kind.WORKING, stroke);
+            return MachinePanel.State.of(MachinePanel.Kind.IDLE, Component.translatable(KEY + "patient", result.label()))
+                    .pointing(pad.at(), ItemStack.EMPTY);
+        }
+        var socket = Fittings.port(m, "deliver").orElse(null);
+        if (socket != null && !m.level().isLoaded(socket.at()))
+            return MachinePanel.State.of(MachinePanel.Kind.BLOCKED, Component.translatable(KEY + "unloaded"));
+        var outlet = Fittings.fitted(m, "deliver").orElse(null);
+        if (outlet != null && m.data().getBoolean(BACKED_UP))
+            return MachinePanel.State.of(MachinePanel.Kind.BLOCKED, Component.translatable(KEY + "chute")).pointing(outlet.at(), ItemStack.EMPTY);
+        if (outlet == null && !stock.fits(List.of(result.display())))
+            return MachinePanel.State.of(MachinePanel.Kind.BLOCKED, Component.translatable(KEY + "full"));
+        return MachinePanel.State.of(MachinePanel.Kind.WORKING, stroke);
     }
 
-    @Override public MachinePanel.Flow flow(FormedMachine m) {
-        var in = new MachinePanel.Buffer(payment(), 1, Cue.Gauge.FILL.tint, true, payment().getHoverName());
-        var out = new MachinePanel.Buffer(result.display(), 1, Cue.Gauge.PROGRESS.tint, true, result.label());
-        return new MachinePanel.Flow(List.of(in), ready(m), result instanceof Product ? List.of(out) : List.of());
+    @Override public MachinePanel.Recipe recipe(FormedMachine m) {
+        int ticks = progress(m) < 1 && m.data().getInt(PERIOD) > 0 ? m.data().getInt(PERIOD)
+                : PanelReadings.stats(m).ticks(recovery);
+        if (result instanceof Product) return PanelReadings.batch(payment(), result.display(), ticks, 1, 0, 0, "");
+        var dose = (Treatment) result;
+        var effect = new Quantity(new ItemStack(Items.POTION), dose.label(), dose.effect().value().getDisplayName());
+        return new MachinePanel.Recipe(List.of(), false, false,
+                new MachinePanel.Batch(List.of(Quantity.items(payment())), List.of(effect), ticks, 1));
     }
 }

@@ -9,12 +9,15 @@ import com.cybersicilian.exile_core.cue.Tell;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.multiblock.MultiblockTable;
 import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
-import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
 import com.cybersicilian.exile_core.multiblock.form.FormedStock;
+import com.cybersicilian.exile_core.multiblock.form.StockMachine;
+import com.cybersicilian.exile_core.multiblock.form.StockPort;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanels;
 import com.cybersicilian.exile_core.multiblock.panel.MachineRecord;
 import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
+import com.cybersicilian.exile_core.multiblock.panel.PanelReadings;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import java.util.List;
@@ -57,7 +60,7 @@ import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
  * {@code properties.power_loom.weaves}: yarn id to {@code in} (yarn a bolt) and {@code out} (and {@code count}). While it
  * has work the drive carries {@link #STRESS} su per RPM ({@link FormedStress}). Unformed, the warp and the cloth drop.
  */
-public final class PowerLoom implements FormedBehaviour {
+public final class PowerLoom implements StockMachine {
     public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "power_loom");
     public static final String WARP = "warp", HEDDLES = "heddles", CLOTH = "cloth", SHAFT = "shaft";
     /** Slowest drive that throws the shuttle. */
@@ -161,12 +164,18 @@ public final class PowerLoom implements FormedBehaviour {
 
     /** Loads what of {@code stack} the warp takes (only yarn the loom weaves); how many went on. */
     public static int load(FormedMachine m, FormedStock s, ItemStack stack) {
-        if (weave(stack).isEmpty()) return 0;
-        int moved = s.load(stack, MachinePanels.upgrades(m).stats().scaled(WARP_CAP));
-        if (moved == 0) return 0;
-        save(m, s);
-        m.level().playSound(null, m.controllerPos(), SoundEvents.WOOL_PLACE, SoundSource.BLOCKS, 0.8f, 1.0f);
+        int moved = INSTANCE.ports(m).load(s, stack, false);
+        if (moved > 0) m.level().playSound(null, m.controllerPos(), SoundEvents.WOOL_PLACE, SoundSource.BLOCKS, 0.8f, 1.0f);
         return moved;
+    }
+
+    @Override public StockPort ports(FormedMachine m) {
+        return new StockPort(WARP, CLOTH, CLOTH_SLOTS, () -> stock(m), s -> save(m, s),
+                item -> weave(item).isPresent(), () -> MachinePanels.upgrades(m).stats().scaled(WARP_CAP));
+    }
+
+    @Override public float progress(FormedMachine m) {
+        return PanelReadings.progress(m, NEXT, BASE_TICKS);
     }
 
     @Override
@@ -179,7 +188,7 @@ public final class PowerLoom implements FormedBehaviour {
         if (Math.floorMod(now + m.controllerPos().asLong(), CHECK_TICKS) != 0 || now < m.data().getLong(NEXT)) return;
         float rpm = speed(m);
         UpgradeStats ups = MachinePanels.upgrades(m).stats();
-        m.data().putLong(NEXT, now + passTicks(rpm, ups));
+        PanelReadings.schedule(m, NEXT, now, passTicks(rpm, ups));
         boolean run = MachineSettings.running(m);
         if (run) pass(m, rpm, ups.jobs());
         shaft(m).ifPresent(p -> FormedStress.set(level, p, run && hasWork(m) ? STRESS : 0f));
@@ -232,7 +241,7 @@ public final class PowerLoom implements FormedBehaviour {
     @Override
     public void formed(FormedMachine m) {
         save(m, FormedStock.empty(CLOTH_SLOTS));
-        m.data().putLong(NEXT, m.level().getGameTime() + BASE_TICKS);
+        PanelReadings.schedule(m, NEXT, m.level().getGameTime(), BASE_TICKS);
     }
 
     @Override
@@ -244,5 +253,28 @@ public final class PowerLoom implements FormedBehaviour {
         for (ItemStack y : s.clearBed()) Containers.dropItemStack(level, at.getX() + 0.5, at.getY() + 1, at.getZ() + 0.5, y);
         for (ItemStack c : s.lift(-1)) Containers.dropItemStack(level, at.getX() + 0.5, at.getY() + 1, at.getZ() + 0.5, c);
         m.data().remove(TAG);
+    }
+
+    @Override public List<MachinePanel.Gauge> gauges(FormedMachine m) {
+        return List.of(PanelReadings.gauge(Cue.Gauge.PROGRESS, Items.STRING, Math.round(speed(m)), (long) MIN_RPM, "rpm", "drive"));
+    }
+
+    @Override public MachinePanel.State state(FormedMachine m) {
+        if (!MachineSettings.running(m)) return MachineSettings.stopped(m);
+        var stock = stock(m);
+        var job = weave(stock.kind()).orElse(null);
+        if (job == null) return PanelReadings.need(m, WARP, Items.STRING, "yarn");
+        if (stock.count() < job.in()) return PanelReadings.need(m, WARP, stock.kind().getItem(),
+                "short", job.in() - stock.count(), stock.kind().getHoverName());
+        if (!stock.fits(List.of(job.out()))) return PanelReadings.full(m, CLOTH);
+        if (speed(m) < MIN_RPM) return PanelReadings.need(m, SHAFT, Items.AIR, "drive_low", (int) MIN_RPM);
+        return PanelReadings.making(job.out());
+    }
+
+    @Override public MachinePanel.Recipe recipe(FormedMachine m) {
+        var input = stock(m).kind();
+        return weave(input).map(job -> PanelReadings.batch(input.copyWithCount(job.in()), job.out(),
+                PanelReadings.period(m, BASE_TICKS), PanelReadings.stats(m).jobs(), 0, 0, ""))
+                .orElse(MachinePanel.Recipe.NONE);
     }
 }

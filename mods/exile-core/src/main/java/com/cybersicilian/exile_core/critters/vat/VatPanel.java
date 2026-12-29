@@ -65,7 +65,8 @@ final class VatPanel {
                 name.map(n -> Component.translatable(KEY + "flow.sample", n)).orElseGet(() -> Component.translatable(KEY + "flow.no_sample")));
         MachinePanel.Buffer out = new MachinePanel.Buffer(ItemStack.EMPTY, growth(m), Cue.Gauge.PROGRESS.tint, false,
                 name.map(n -> Component.translatable(KEY + "flow.creature", n)).orElseGet(() -> Component.translatable(KEY + "flow.empty")));
-        return new MachinePanel.Flow(List.of(in), growth(m), List.of(out));
+        return new MachinePanel.Flow(List.of(in), growth(m), List.of(out))
+                .controls(MachinePanel.Buffer.TAKE, 0);
     }
 
     /** Take: the sample comes back to the player (the growth is lost). */

@@ -1,6 +1,5 @@
 package com.cybersicilian.exile_frontier.reach;
 
-import com.cybersicilian.exile_core.multiblock.service.ServiceWork;
 import com.cybersicilian.exile.rules.units.LaserPower;
 import com.cybersicilian.exile_core.compat.FormedBeams;
 import com.cybersicilian.exile_core.compat.ae2.BeamCharge;
@@ -12,21 +11,26 @@ import com.cybersicilian.exile_core.hints.HintTip;
 import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
 import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
-import com.cybersicilian.exile_frontier.ExileFrontier;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanelSource;
+import com.cybersicilian.exile_core.multiblock.panel.PanelReadings;
+import com.cybersicilian.exile_core.multiblock.service.ServiceWork;
 import com.cybersicilian.exile_core.world.LoadedBlockGrid;
+import com.cybersicilian.exile_frontier.ExileFrontier;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-import net.minecraft.network.chat.Component;
-import net.minecraft.world.entity.Pose;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
@@ -42,7 +46,7 @@ import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
  * {@link #CROSS_FE} from the port's beam charge, which an Enderic Laser fills ({@link FormedBeams}). With no rift in
  * the window the stabilizer stands ready and says so; it never makes a rift of its own.
  */
-public final class RiftStabilizer implements FormedBehaviour {
+public final class RiftStabilizer implements FormedBehaviour, MachinePanelSource {
     public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(ExileFrontier.MOD_ID, "rift_stabilizer");
     static final String PLATE = "plate";
     /** What a crossing costs: a minute of one fully fed laser. */
@@ -172,5 +176,26 @@ public final class RiftStabilizer implements FormedBehaviour {
         if (!(m instanceof BlockEntity be)) return null;
         float share = Math.min(1f, BeamCharge.get(be) / (float) CHARGE_FE);
         return Tell.Reading.of(Tell.Dial.of(Cue.Gauge.FUEL, share));
+    }
+
+    @Override public List<MachinePanel.Gauge> gauges(FormedMachine m) {
+        long charge = m instanceof BlockEntity be ? BeamCharge.get(be) : 0;
+        return List.of(PanelReadings.gauge(Cue.Gauge.FUEL, Items.END_CRYSTAL, charge, CHARGE_FE, "fe", "beam"),
+                PanelReadings.gauge(Cue.Gauge.PROGRESS, Items.ENDER_PEARL, charge / ServiceWork.cost(m, CROSS_FE),
+                        CHARGE_FE / ServiceWork.cost(m, CROSS_FE), "", "crossings"));
+    }
+
+    @Override public MachinePanel.State state(FormedMachine m) {
+        if (!(m.level() instanceof ServerLevel level)) return PanelReadings.state(MachinePanel.Kind.IDLE, "window");
+        var target = window(m, level);
+        if (target.reach() == null) return MachinePanel.State.of(MachinePanel.Kind.BLOCKED,
+                Component.translatable("exile_frontier.stabilizer.window_" + target.reason()))
+                .pointing(PanelReadings.at(m, PLATE), ItemStack.EMPTY);
+        long cost = ServiceWork.cost(m, CROSS_FE);
+        if (!(m instanceof BlockEntity be) || !BeamCharge.covers(be, cost))
+            return PanelReadings.need(m, "port", Items.AIR, "charge", cost);
+        return MachinePanel.State.of(MachinePanel.Kind.IDLE, Component.translatable("exile_frontier.stabilizer.bound",
+                Component.translatable("exile_frontier.stabilizer.reach." + target.reach().id)))
+                .pointing(PanelReadings.at(m, PLATE), ItemStack.EMPTY);
     }
 }

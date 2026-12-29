@@ -142,7 +142,8 @@ final class IeSampleDrillPanel extends BlockEntityHost<SampleDrillBlockEntity> {
     public MachinePanel.Flow flow() {
         List<MachinePanel.Buffer> out = be.sample.isEmpty() ? List.of()
                 : List.of(new MachinePanel.Buffer(be.sample.copy(), 1f, Cue.Gauge.FILL.tint, false, Component.translatable(KEY + "flow.core")));
-        return new MachinePanel.Flow(List.of(), Math.min(1f, be.getSampleProgress()), out);
+        return new MachinePanel.Flow(List.of(), Math.min(1f, be.getSampleProgress()), out)
+                .controls(0, MachinePanel.Buffer.TAKE);
     }
 
     @Override

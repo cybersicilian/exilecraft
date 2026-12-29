@@ -67,6 +67,7 @@ public final class MachineUpgrades {
         List<Integer> coreActs = new ArrayList<>();
         for (BlockPos p : footprint) {
             cells.add(new Pos(p.getX(), p.getY(), p.getZ()));
+            if (!level.isLoaded(p)) continue;
             BlockState state = level.getBlockState(p);
             OptionalInt core = UpgradeTable.INSTANCE.coreQuality(state);
             if (core.isPresent()) cores.add(core.getAsInt());
@@ -100,6 +101,7 @@ public final class MachineUpgrades {
     public static int grade(ServerLevel level, Collection<BlockPos> footprint, int fallbackAct) {
         List<Integer> coreActs = new ArrayList<>();
         for (BlockPos p : footprint) {
+            if (!level.isLoaded(p)) continue;
             OptionalInt act = UpgradeTable.INSTANCE.coreAct(level.getBlockState(p));
             if (act.isPresent()) coreActs.add(act.getAsInt());
         }

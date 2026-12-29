@@ -1,13 +1,16 @@
 package com.cybersicilian.exile_core.multiblock;
 
-import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeSearch;
-import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeStats;
-import com.cybersicilian.exile_core.multiblock.upgrade.MachineUpgrades;
-import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile.rules.multiblock.Facing;
 import com.cybersicilian.exile.rules.multiblock.MultiblockMatch;
 import com.cybersicilian.exile.rules.multiblock.MultiblockPattern;
+import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeSearch;
+import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeStats;
 import com.cybersicilian.exile_core.api.FormedMultiblock;
+import com.cybersicilian.exile_core.keep.KeepsState;
+import com.cybersicilian.exile_core.multiblock.panel.BlockEntityHost;
+import com.cybersicilian.exile_core.multiblock.panel.MachineHost;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
+import com.cybersicilian.exile_core.multiblock.upgrade.MachineUpgrades;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -17,6 +20,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.Block;
@@ -33,7 +37,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * ({@link MultiblockDefinition}); a controller block extends {@link MultiblockControllerBlock}.
  */
 @KeepsState.Exempt("A controller is a fixture: what it holds is read back from the structure around it, so nothing travels on its item.")
-public abstract class MultiblockControllerBlockEntity extends BlockEntity implements FormedMultiblock {
+public abstract class MultiblockControllerBlockEntity extends BlockEntity implements FormedMultiblock, MachineHost.Hosted {
     private final ResourceLocation definitionId;
     private boolean formed;
     private int rotation;
@@ -234,5 +238,21 @@ public abstract class MultiblockControllerBlockEntity extends BlockEntity implem
         for (String k : a.getAllKeys()) read.put(k, a.getInt(k));
         addons = read;
         synced = false;
+    }
+
+    /** A live view of a building. Its actual footprint and act drive the same upgrade controls as a formed frame. */
+    protected abstract MachineHost panel();
+
+    @Override public Optional<MachineHost> machineHost() {
+        return isFormed() && !isRemoved() && definition().isPresent() ? Optional.of(panel()) : Optional.empty();
+    }
+
+    protected abstract class BuildingPanel extends BlockEntityHost<MultiblockControllerBlockEntity> {
+        protected BuildingPanel() { super(MultiblockControllerBlockEntity.this); }
+
+        @Override public Component name() { return Component.translatable("exile_core.multiblock." + definitionId.getPath()); }
+        @Override public MachinePanel.Era era() { return MachinePanel.Era.ofAct(definition().orElseThrow().act()); }
+        @Override public MultiblockDefinition.UpgradeSpec upgradeSpec() { return definition().orElseThrow().upgrades(); }
+        @Override public List<BlockPos> footprint() { return be.footprint(definition().orElseThrow(), rotation); }
     }
 }

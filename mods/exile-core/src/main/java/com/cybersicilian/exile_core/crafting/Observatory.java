@@ -7,7 +7,11 @@ import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
 import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanelSource;
+import com.cybersicilian.exile_core.multiblock.panel.PanelReadings;
 import com.cybersicilian.exile_core.sky.LocalSky;
+import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
@@ -36,7 +40,7 @@ import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
  * </ul>
  * Unformed, the bench's room works as tier 3.
  */
-public final class Observatory implements FormedBehaviour {
+public final class Observatory implements FormedBehaviour, MachinePanelSource {
     public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "observatory");
     public static final String TELESCOPE = "telescope", ORRERY = "orrery", PLINTH = "plinth";
     static final Observatory INSTANCE = new Observatory();
@@ -64,7 +68,7 @@ public final class Observatory implements FormedBehaviour {
     public static Optional<Why> refusal(FormedMachine m) {
         if (!(m.level() instanceof ServerLevel level)) return Optional.empty();
         Optional<BlockPos> scope = telescope(m);
-        if (scope.isEmpty() || !level.canSeeSky(scope.get().above())) return Optional.of(Why.MISSING);
+        if (scope.isEmpty() || !level.isLoaded(scope.get()) || !level.canSeeSky(scope.get().above())) return Optional.of(Why.MISSING);
         return LocalSky.nightAt(level, scope.get()) ? Optional.empty() : Optional.of(Why.TIME);
     }
 
@@ -94,5 +98,20 @@ public final class Observatory implements FormedBehaviour {
         if (why.isPresent()) Cue.no(sp, at, why.get());
         else Cue.glance(sp, at, Cue.Gauge.TIME, 1.0, new ItemStack(Items.SPYGLASS));
         return ItemInteractionResult.CONSUME;
+    }
+
+    @Override public boolean ticks() { return true; }
+
+    @Override public List<MachinePanel.Gauge> gauges(FormedMachine m) {
+        long phase = Math.round(100 * moon(m.level().getMoonPhase()));
+        return List.of(PanelReadings.gauge(Cue.Gauge.TIME, Items.CLOCK, phase, 100, "percent", "moon"));
+    }
+
+    @Override public MachinePanel.State state(FormedMachine m) {
+        var reason = refusal(m).orElse(null);
+        if (reason == Why.MISSING) return PanelReadings.state(MachinePanel.Kind.BLOCKED, "roof")
+                .pointing(PanelReadings.at(m, TELESCOPE).above(), ItemStack.EMPTY);
+        return reason == Why.TIME ? PanelReadings.state(MachinePanel.Kind.IDLE, "night")
+                : PanelReadings.state(MachinePanel.Kind.WORKING, "sky");
     }
 }

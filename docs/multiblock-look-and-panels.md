@@ -179,34 +179,70 @@ glasshouse, its lantern louvres rocking. Curing chamber: a half-timbered smokeho
 ![The greenhouse, sculpted (9x9)](media/formed/greenhouse.png)
 ![The curing chamber, sculpted](media/formed/curing_chamber.png)
 
-## Part 2: screens that work
+## Part 2 · Machine Controls
 
-A machine keeps its hand verbs: you still pump the bellows and tap the taphole at their parts. What changes is that
-every formed machine also has a **control part** on its model, a plate with gauges and switches, and using it opens
-the machine's panel: a real screen that shows everything and lets you change it.
+Point at a dial to read its value and unit on the machine. Point at the handle to see the current setting
+and the one a click will choose. Use the plate with an empty main hand. The sliding handle switches between
+**Run** and **Hold** directly. The upper stop runs, subject to the signal rule. The lower stop holds. Use the
+rest of the plate for a closer look. Small plates keep the entire target for opening. The machine and the
+world keep running while the plate is open. Hand operations, such as pumping the bellows and tapping the
+taphole, still work at their parts.
 
-### The machine panel (one kit, every machine)
+### Reading the Plate
 
-One screen layout, filled from the machine's definition, so the twenty-four formed machines, the kiln and IE's kept
-machines all read the same way. Icons and figures, words on hover (docs/feedback.md § Icons before words).
+The lamp on a formed controller and the mark on its open plate carry the same symbol. The plate keeps the
+machine’s material, dial order and switch direction. Its small drawing shows the frame from the southeast.
+The diamond marks the controller. Point at a port, an upgrade or a job, or focus it with Tab, to mark its
+location on the drawing. A fault with a known position is marked even before selecting the part.
 
-| Band | Shows | You can |
+The state mark and the reason stay above the selectors. When there is a location to show, select
+the reason to look at the affected block. Select again to return immediately. **Run** and the redstone
+setting stay within reach on every page that has them.
+
+| View | What to look for | Action |
 | --- | --- | --- |
-| **State** | Big state icon (working, starved, blocked, hot, idle) and its why-mark | Click the why-mark to see what it needs (ghost on the machine) |
-| **Flow** | Inputs, the process with its live progress, outputs; each buffer with its fill | Take and put stacks; lock a slot to an item |
-| **Recipe** | What it makes now, and the queue | Pick or lock a recipe; reorder the queue |
-| **Settings** | Mode, priority, circuit and redstone behaviour, which face outputs | Toggle each in one click |
-| **Upgrades** | The slots it reads, each upgrade's figures, core grade, the budget left | Point at an empty slot to ghost where an upgrade would go |
-| **Crew** | Townsfolk working it, their skill | Assign or release |
-| **Record** | Output over the last 20 minutes as a sparkline | — |
+| **Work** | Dials with exact figures, stock and capacity, work or recovery time, one job’s costs and yield, and output by minute | Load, reclaim, take finished goods, choose a supported recipe or operate a setting |
+| **Ports** | Resource, part, direction or fitting condition, and signed X, Y, Z offsets from the controller | Sort by a heading, or select a line to mark the block on the actual build |
+| **Jobs** | Products, stages, time and the cause of a stop | Filter to stopped orders or locate the current station |
+| **Setup** | Core grade, effective slots including extenders, effects and trade-offs, upgrades above grade, open sites and crew | Locate a fitted block, preview open sites, assign or release a worker |
 
-Panels as built ([#2552](https://github.com/cybersicilian/exilecraft/issues/2552),
-[#2582](https://github.com/cybersicilian/exilecraft/issues/2582)): the trip-hammer forge, then the kiln (plate over
-the hatch; Hold shuts the damper), the bloomery (plate on the bellows ring's front; Hold shuts the tuyere), the
-greenhouse (plate on the stove; Hold banks the stove, Vent opens the roof) and the curing chamber (plate left of the
-door; Take picks most-cured or cured-only for an empty hand). In Flow a click takes a stack, a right-click puts in the
-main-hand stack, a shift-click locks a slot; in Recipe a click picks, a right-click moves earlier, a shift-click holds
-(`MachinePanels.TAKE`...`RAISE`, each machine answering in `MachinePanelSource.act`). IE's kept machines are not
+Only available views appear. Wide windows keep **Work** alongside the selected detail view. Each view keeps
+its own scroll position. Left and right switch pages. Up, down, Page Up, Page Down, Home and End scroll.
+Tab and Shift+Tab move focus. Enter activates a control and Space uses its secondary action.
+
+Choose an item on the belt or use its hotbar key. Select an unlocked inventory slot to swap with the hand.
+The **Inventory** latch (**Pack** on small screens) folds or unfolds the pack rows. Select an empty input to load it. On a filled
+input, a click takes a stack if the machine permits it and a right-click adds the held stack. Shift-click
+locks or unlocks a buffer when the machine supports that action. A faint item is a recipe guide. A filled
+well shows the actual stack, including its components, charge, durability, rarity and item card.
+
+### Drawing and Integration
+
+**Dusk** supplies the common warm ground, gilt hairline, cream type and 18-pixel wells. The same four
+materials in `Dusk` supply both the world face and the open plate. `DialFace` draws the same gauge in
+the world, on a screen and in a Ponder lesson. `MachineSketch` projects the original blocks already synced
+for unforming. It keeps the rotated offsets, so it needs no client recipe table or world scan.
+Use `DuskSlots` for a slot in a
+custom view. A native screen can opt into the same wells with `DuskSlots.register`. The adapter in
+`exile-tinkers` waits for Mantle to position and cull slots and preserves the centers of empty pattern
+slots. It leaves item transfer, tool selection and modifier details to their owners. Recipe samples use
+the same `GhostIcons.drawSample` veil as native item hints.
+
+`MachinePanelSource` or `MachineHost` supplies readings and declares the actions each buffer supports. A
+declared capability and an action are separate contracts. The server checks the current host, player,
+reach and live buffer permissions before acting. The paired panel channel uses protocol 3. A full open
+establishes the baseline for ordered band updates. Crew availability belongs to one viewer. The Ledger
+uses the same product list as the plate. See [Fittings and Inspection](multiblock-fittings.md) for the
+connection contract and [#3821](https://github.com/cybersicilian/exilecraft/issues/3821) for paired checks.
+
+### Station Hosts
+
+The trip-hammer forge, kiln, bloomery, greenhouse and curing chamber use the same plate. The kiln’s plate is
+over its hatch. Hold shuts the damper. The bloomery’s plate is on the front of its bellows ring. Hold shuts
+the tuyere. The greenhouse stove carries its plate. Hold banks the stove and Vent opens the roof. On the curing
+chamber the plate stands left of the door. Take chooses most-cured or cured-only for an empty hand.
+
+IE's kept machines are not
 FormedMachines, so they have their own host ([#2588](https://github.com/cybersicilian/exilecraft/issues/2588),
 `compat/ie/IeFurnacePanel`): the **coke oven, blast furnace and improved blast furnace** carry a plate on the block a
 hammer forms them from (the middle of the front) and open the panel from it. Their gauges are progress, the creosote

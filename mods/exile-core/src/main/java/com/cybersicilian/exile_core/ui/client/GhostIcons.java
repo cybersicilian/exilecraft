@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_core.ui.client;
 
 import com.cybersicilian.exile_core.ui.GhostSlot;
+import com.cybersicilian.exile_core.ui.client.dusk.Dusk;
+import com.cybersicilian.exile_core.ui.client.dusk.DuskArt;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CopyOnWriteArrayList;
@@ -38,7 +40,7 @@ public final class GhostIcons {
     }
 
     /** The slot's dark, mostly opaque, laid over the item so it is faint. */
-    private static final int VEIL = 0xB00E0A08;
+    private static final int VEIL = DuskArt.argb(Dusk.SLOT, 176);
     private static final List<Rule> RULES = new CopyOnWriteArrayList<>();
 
     private GhostIcons() {}
@@ -52,6 +54,15 @@ public final class GhostIcons {
         register(GhostIcons::vanilla);
         modBus.addListener((RegisterClientReloadListenersEvent e) -> e.registerReloadListener(new GhostTable()));
         NeoForge.EVENT_BUS.addListener(GhostIcons::draw);
+    }
+
+    /** A recipe or slot hint uses the item's shape without a count, rank or durability overlay. */
+    public static void drawSample(GuiGraphics g, ItemStack sample, int x, int y) {
+        g.renderFakeItem(sample, x, y);
+        g.pose().pushPose();
+        g.pose().translate(0, 0, 200);
+        g.fill(x, y, x + 16, y + 16, VEIL);
+        g.pose().popPose();
     }
 
     private static void draw(ContainerScreenEvent.Render.Foreground e) {
@@ -69,11 +80,7 @@ public final class GhostIcons {
             if (data != null) ghosts = data.stacks();
             if (ghosts == null || ghosts.isEmpty()) continue;
             ItemStack show = ghosts.get((int) ((Util.getMillis() / 1000L) % ghosts.size()));
-            g.renderFakeItem(show, slot.x, slot.y);
-            g.pose().pushPose();
-            g.pose().translate(0, 0, 200);
-            g.fill(slot.x, slot.y, slot.x + 16, slot.y + 16, VEIL);
-            g.pose().popPose();
+            drawSample(g, show, slot.x, slot.y);
         }
     }
 

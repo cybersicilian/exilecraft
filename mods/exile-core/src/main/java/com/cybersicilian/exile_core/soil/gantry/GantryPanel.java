@@ -86,7 +86,8 @@ final class GantryPanel {
                 Cue.Gauge.FILL.tint, false, Component.translatable(KEY + "flow.seeds", b.seeds()));
         MachinePanel.Buffer out = new MachinePanel.Buffer(b.harvest(), b.share(), Cue.Gauge.FILL.tint, false,
                 Component.translatable(KEY + "flow.bin", b.used(), b.slots()));
-        return new MachinePanel.Flow(List.of(in), progress(m), List.of(out));
+        return new MachinePanel.Flow(List.of(in), progress(m), List.of(out))
+                .controls(0, MachinePanel.Buffer.TAKE);
     }
 
     /** Take: the harvest comes out to the player; the seed stays for sowing. */

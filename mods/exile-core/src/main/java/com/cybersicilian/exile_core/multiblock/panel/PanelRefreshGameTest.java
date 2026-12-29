@@ -36,15 +36,21 @@ public final class PanelRefreshGameTest {
         var shown = MachinePanelCodec.decode(access, changed.applyTo(first), false);
         h.assertTrue(shown.flow().progress() == .5f && shown.flow().in().getFirst().stack().getCount() == 3,
                 "progress or snapshot changed");
+        var buffer = shown.flow().in().getFirst();
+        h.assertTrue(buffer.allows(MachinePanel.Buffer.PUT) && !buffer.allows(MachinePanel.Buffer.TAKE)
+                && shown.recipe().selectable(), "lost slot permissions or recipe action");
+        h.assertTrue(shown.ports().equals(List.of(new MachinePanel.Port(MachinePanel.Link.ITEM_IN, BlockPos.ZERO.east()))),
+                "connection moved during refresh");
         h.succeed();
     }
 
     private static MachinePanel panel(ItemStack stack, float progress) {
         var name = Component.literal("Mill");
-        var in = new MachinePanel.Buffer(stack, .5f, 0, false, name);
+        var in = new MachinePanel.Buffer(stack, .5f, 0, false, name, MachinePanel.Buffer.PUT);
         return new MachinePanel(BlockPos.ZERO, name, MachinePanel.Era.MILL,
                 MachinePanel.State.of(MachinePanel.Kind.WORKING, name), List.of(),
-                new MachinePanel.Flow(List.of(in), progress, List.of()), MachinePanel.Recipe.NONE, List.of(),
-                MachinePanel.Upgrades.NONE, List.of(), true, List.of(1, 2), List.of(), false);
+                new MachinePanel.Flow(List.of(in), progress, List.of()), new MachinePanel.Recipe(List.of(stack), false, true), List.of(),
+                MachinePanel.Upgrades.NONE, List.of(), true, List.of(1, 2), List.of(),
+                List.of(new MachinePanel.Port(MachinePanel.Link.ITEM_IN, BlockPos.ZERO.east())), false);
     }
 }

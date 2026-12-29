@@ -21,7 +21,7 @@ public final class StockpileCells implements IItemHandler {
     private final Level level;
     private final List<BlockPos> cells;
 
-    private StockpileCells(Level level, List<BlockPos> cells) {
+    StockpileCells(Level level, List<BlockPos> cells) {
         this.level = level;
         this.cells = cells;
     }

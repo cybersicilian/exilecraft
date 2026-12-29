@@ -1,18 +1,22 @@
 package com.cybersicilian.exile_core.power.fusion;
 
-import com.cybersicilian.exile_core.multiblock.form.Bays;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Tell;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.multiblock.MultiblockTable;
+import com.cybersicilian.exile_core.multiblock.form.Bays;
 import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
-import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
 import com.cybersicilian.exile_core.multiblock.form.FormedParts;
 import com.cybersicilian.exile_core.multiblock.form.FormedStock;
+import com.cybersicilian.exile_core.multiblock.form.StockMachine;
+import com.cybersicilian.exile_core.multiblock.form.StockPort;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanels;
+import com.cybersicilian.exile_core.multiblock.panel.MachineRecord;
 import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
+import com.cybersicilian.exile_core.multiblock.panel.PanelReadings;
 import com.cybersicilian.exile_core.sky.LocalSky;
 import com.google.gson.JsonObject;
 import java.util.List;
@@ -52,7 +56,7 @@ import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
  * </ul>
  * Unformed, the blanket's lithium drops; the tritium is lost.
  */
-public final class DaylightBreeder implements FormedBehaviour {
+public final class DaylightBreeder implements StockMachine {
     public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "daylight_breeder");
     public static final String BLANKET = "blanket", COLLECTOR = "collector";
     static final TagKey<Item> LITHIUM_DUST = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "dusts/lithium"));
@@ -108,7 +112,7 @@ public final class DaylightBreeder implements FormedBehaviour {
     /** The formed breeder touching {@code port} face to face, if any. */
     public static Optional<FormedMachine> beside(Level level, BlockPos port) {
         for (Direction d : Direction.values()) {
-            Optional<FormedMachine> m = FormedParts.master(level, port.relative(d)).<FormedMachine>map(x -> x)
+            Optional<FormedMachine> m = FormedParts.loadedMaster(level, port.relative(d)).<FormedMachine>map(x -> x)
                     .filter(x -> ID.equals(x.definition()));
             if (m.isPresent()) return m;
         }
@@ -120,7 +124,7 @@ public final class DaylightBreeder implements FormedBehaviour {
         if (!(m.level() instanceof ServerLevel level)) return Optional.of(Why.MISSING);
         List<BlockPos> collectors = m.layout().cellsOf(COLLECTOR).stream().map(m::worldPos).toList();
         if (collectors.isEmpty()) return Optional.of(Why.MISSING);
-        for (BlockPos c : collectors) if (!level.canSeeSky(c.above())) return Optional.of(Why.MISSING);
+        for (BlockPos c : collectors) if (!level.isLoaded(c) || !level.canSeeSky(c.above())) return Optional.of(Why.MISSING);
         return LocalSky.nightAt(level, collectors.get(0)) ? Optional.of(Why.TIME) : Optional.empty();
     }
 
@@ -156,10 +160,17 @@ public final class DaylightBreeder implements FormedBehaviour {
 
     /** Loads what of {@code stack} the blanket takes (lithium only); how many went on. */
     public static int load(FormedMachine m, FormedStock s, ItemStack stack) {
-        if (!lithium(stack)) return 0;
-        int moved = s.load(stack, MachinePanels.upgrades(m).stats().scaled(BLANKET_CAP));
-        if (moved > 0) save(m, s);
+        int moved = INSTANCE.ports(m).load(s, stack, false);
         return moved;
+    }
+
+    @Override public StockPort ports(FormedMachine m) {
+        return new StockPort(BLANKET, "", 1, () -> stock(m), s -> save(m, s),
+                item -> lithium(item), () -> MachinePanels.upgrades(m).stats().scaled(BLANKET_CAP));
+    }
+
+    @Override public float progress(FormedMachine m) {
+        return PanelReadings.progress(m, NEXT, breedTicks());
     }
 
     @Override
@@ -170,14 +181,12 @@ public final class DaylightBreeder implements FormedBehaviour {
         if (!(m.level() instanceof ServerLevel level)) return;
         long now = level.getGameTime();
         if (Math.floorMod(now + m.controllerPos().asLong(), CHECK_TICKS) != 0 || now < m.data().getLong(NEXT)) return;
-        m.data().putLong(NEXT, now + MachinePanels.upgrades(m).stats().ticks(breedTicks()));
+        PanelReadings.schedule(m, NEXT, now, MachinePanels.upgrades(m).stats().ticks(breedTicks()));
         if (!MachineSettings.running(m) || LocalSky.nightAt(level, m.controllerPos())) return;
         if (shaded(m).isEmpty() && !breed(m)) return;
         int rows = Bays.count(m);
         for (int row = 1; row <= rows; row++) {
-            boolean clear = true;
-            for (int x = -1; x <= 1; x++) clear &= level.canSeeSky(Bays.at(m, x, 2, row));
-            if (clear && !breed(m)) break;
+            if (clearRow(m, level, row) && !breed(m)) break;
         }
     }
 
@@ -187,6 +196,7 @@ public final class DaylightBreeder implements FormedBehaviour {
         if (s.count() == 0 || tritium(m) >= tritiumCap()) return false;
         s.use(1);
         m.data().putInt(TRITIUM, tritium(m) + 1);
+        MachineRecord.add(m, 1);
         save(m, s);
         return true;
     }
@@ -195,7 +205,7 @@ public final class DaylightBreeder implements FormedBehaviour {
     public void formed(FormedMachine m) {
         save(m, FormedStock.empty(1));
         m.data().putInt(TRITIUM, 0);
-        m.data().putLong(NEXT, m.level().getGameTime() + breedTicks());
+        PanelReadings.schedule(m, NEXT, m.level().getGameTime(), breedTicks());
     }
 
     @Override
@@ -205,5 +215,43 @@ public final class DaylightBreeder implements FormedBehaviour {
         for (ItemStack l : stock(m).clearBed()) Containers.dropItemStack(level, at.getX() + 0.5, at.getY() + 1, at.getZ() + 0.5, l);
         m.data().remove(STOCK);
         m.data().remove(TRITIUM);
+    }
+
+    @Override public List<MachinePanel.Gauge> gauges(FormedMachine m) {
+        return List.of(PanelReadings.count(Items.GLASS_BOTTLE, tritium(m), tritiumCap(), "tritium"));
+    }
+
+    @Override public MachinePanel.State state(FormedMachine m) {
+        if (!MachineSettings.running(m)) return MachineSettings.stopped(m);
+        if (tritium(m) >= tritiumCap()) return PanelReadings.state(MachinePanel.Kind.BLOCKED, "breeder_full");
+        if (stock(m).count() == 0) return PanelReadings.need(m, BLANKET, Items.AIR, "lithium");
+        if (!(m.level() instanceof ServerLevel level) || LocalSky.nightAt(level, m.controllerPos()))
+            return PanelReadings.state(MachinePanel.Kind.IDLE, "sunrise");
+        if (shaded(m).isPresent()) {
+            int rows = Bays.count(m);
+            for (int row = 1; row <= rows; row++) {
+                if (clearRow(m, level, row)) return PanelReadings.state(MachinePanel.Kind.WORKING, "breeding");
+            }
+            return PanelReadings.state(MachinePanel.Kind.BLOCKED, "roof")
+                    .pointing(PanelReadings.at(m, COLLECTOR).above(), ItemStack.EMPTY);
+        }
+        return PanelReadings.state(MachinePanel.Kind.WORKING, "breeding");
+    }
+
+    private static boolean clearRow(FormedMachine m, ServerLevel level, int row) {
+        for (int x = -1; x <= 1; x++) {
+            var at = Bays.at(m, x, 2, row);
+            if (!level.isLoaded(at) || !level.canSeeSky(at)) return false;
+        }
+        return true;
+    }
+
+    @Override public MachinePanel.Recipe recipe(FormedMachine m) {
+        var lithium = stock(m).kind();
+        if (lithium.isEmpty()) return MachinePanel.Recipe.NONE;
+        var batch = new MachinePanel.Batch(List.of(MachinePanel.Quantity.items(lithium)),
+                List.of(PanelReadings.measure(Items.GLASS_BOTTLE, 1, "", "tritium")),
+                PanelReadings.period(m, breedTicks()), 1 + Bays.count(m));
+        return new MachinePanel.Recipe(List.of(), false, false, batch);
     }
 }

@@ -24,6 +24,9 @@ public final class FormLayout {
     private final List<PartCell> cells;
     private final List<PartCell> kept;
     private final List<MultiblockPattern.Cell> interior;
+    private final List<MultiblockPattern.Cell> requiredAir;
+    private final MultiblockPattern.Bounds bounds;
+    private final Map<String, List<PartCell>> byPart = new HashMap<>();
     private final Map<Long, PartCell> byOffset = new HashMap<>();
 
     public FormLayout(MultiblockPattern pattern, int rotation, FormSpec spec) {
@@ -42,6 +45,14 @@ public final class FormLayout {
         this.cells = List.copyOf(out);
         this.kept = List.copyOf(keptCells);
         this.interior = List.copyOf(open);
+        this.bounds = pattern.bounds(rotation);
+        this.requiredAir = open.stream().filter(c -> {
+            var allowed = pattern.keys().get(c.key());
+            return allowed != null && allowed.contains(BlockMatcher.AIR) && !allowed.contains(BlockMatcher.ANY);
+        }).toList();
+        for (PartCell c : cells) byPart.computeIfAbsent(c.part(), key -> new ArrayList<>()).add(c);
+        for (PartCell c : kept) byPart.computeIfAbsent(c.part(), key -> new ArrayList<>()).add(c);
+        byPart.replaceAll((name, matches) -> List.copyOf(matches));
         for (PartCell c : cells) byOffset.put(pack(c.dx(), c.dy(), c.dz()), c);
     }
 
@@ -53,6 +64,11 @@ public final class FormLayout {
 
     /** The shape's interior cells, left as they stand (relative to the controller). */
     public List<MultiblockPattern.Cell> interior() { return interior; }
+
+    /** The stroke path, excluding interior space that may hold other blocks. */
+    public List<MultiblockPattern.Cell> requiredAir() { return requiredAir; }
+
+    public MultiblockPattern.Bounds bounds() { return bounds; }
 
     /** Whether a key's matchers take only {@code any} or {@code air}, which makes its cells interior. */
     public static boolean isInterior(List<BlockMatcher> matchers) {
@@ -68,10 +84,7 @@ public final class FormLayout {
 
     /** Every cell of one part, replaced or kept (a part may span several blocks). */
     public List<PartCell> cellsOf(String part) {
-        List<PartCell> out = new ArrayList<>();
-        for (PartCell c : cells) if (c.part().equals(part)) out.add(c);
-        for (PartCell c : kept) if (c.part().equals(part)) out.add(c);
-        return out;
+        return byPart.getOrDefault(part, List.of());
     }
 
     static long pack(int x, int y, int z) {

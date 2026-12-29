@@ -5,6 +5,9 @@ import com.cybersicilian.exile_core.hud.client.Bezel;
 import com.cybersicilian.exile_core.ui.client.dusk.Dusk;
 import com.cybersicilian.exile_core.ui.client.dusk.DuskArt;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.world.item.ItemStack;
 import org.joml.Matrix4f;
 
 /** Crown-style pixel dials. Each cell belongs to exactly one surface, even on an oblique machine plate. */
@@ -82,6 +85,24 @@ public final class DialFace {
 
     public static void draw(VertexConsumer v, Matrix4f m, float radius, int tint, float share, boolean gui, Mark mark) {
         paint(v, m, radius, tint, Math.round(Math.clamp(share, 0f, 1f) * STEPS), gui, mark, 0);
+    }
+
+    /** An instrument on a plate or in a lesson. Use the same steps, pointer and inset item as the world dial. */
+    public static void icon(GuiGraphics g, int x, int y, int size, int tint, float share, ItemStack item) {
+        float radius = size / 2f;
+        var pose = g.pose();
+        pose.pushPose();
+        pose.translate(x + radius, y + radius, 0);
+        draw(g.bufferSource().getBuffer(RenderType.gui()), pose.last().pose(), radius, tint, share, true,
+                item.isEmpty() ? mark(tint) : Mark.ITEM);
+        pose.popPose();
+        g.flush();
+        if (item.isEmpty()) return;
+        pose.pushPose();
+        pose.translate(x + radius / 2f, y + radius / 2f, 10);
+        pose.scale(radius / 16f, radius / 16f, 1f);
+        g.renderFakeItem(item, 0, 0);
+        pose.popPose();
     }
 
     /** Compass and watch have fixed divisions and live hands instead of a progress sweep. */

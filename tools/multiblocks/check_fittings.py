@@ -62,6 +62,9 @@ def catalogue():
 
 def check():
     profiles = read(DATA / "fittings/works.json")
+    lang = read(DATA.parents[2] / "assets/exile_core/lang/en_us.json")
+    links = {k.removeprefix("exile_core.machine.port.") for k in lang
+             if k.startswith("exile_core.machine.port.") and k + ".help" in lang}
     used, count, roles, watched = set(), 0, Counter(), []
     for path in sorted(ROOT.glob("mods/*/src/main/resources/data/*/exile/multiblocks/*.json")):
         data = read(path)
@@ -84,6 +87,16 @@ def check():
                  for pos, key in sorted(cells.items(), key=order)
                  if key in keep or not interior(data['keys'][key])}
         assert p['instrument'] in parts.values(), (path.name, p['instrument'])
+        control = form['control']
+        plate = next(pos for pos, name in parts.items() if name == control['part'])
+        assert cells[plate] not in keep, (path, control)
+        for part, connections in p.get('ports', {}).items():
+            assert part in parts.values(), (path, part)
+            assert connections and len(connections) == len(set(connections)), (path, part)
+            assert set(connections) <= links, (path, part, set(connections) - links)
+        if 'process' in form:
+            for part in ('plate', 'bed'):
+                assert any(name == part and cells[pos] not in keep for pos, name in parts.items()), (path, part)
         mounts = {a['role']: a for a in p['mounts']}
         assert len(mounts) == len(p['mounts'])
         if 'process' in form:
@@ -105,9 +118,10 @@ def check():
         expected = {}
         for turns in range(4):
             occupied = {rotate(pos, turns) for pos in cells}
-            sites = set()
+            above = tuple(a+b for a,b in zip(rotate(plate, turns), rotate(DELTAS[control['face']], turns)))
+            assert above not in {rotate(pos, turns) for pos in parts}, (path, control, turns)
+            sites = {above}
             for role, mount in mounts.items():
-                control = form.get("control", {})
                 assert (control.get('part'), control.get('face')) != (mount['part'], mount['face']), path
                 delta = rotate(DELTAS[mount['face']], turns)
                 def projection(pos):

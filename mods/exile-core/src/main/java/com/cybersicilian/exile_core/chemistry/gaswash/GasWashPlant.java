@@ -1,31 +1,30 @@
 package com.cybersicilian.exile_core.chemistry.gaswash;
 
-import com.cybersicilian.exile_core.multiblock.form.Bays;
-import com.cybersicilian.exile_core.multiblock.form.SharedSupply;
-import com.cybersicilian.exile_core.multiblock.form.Fittings;
-import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
-import com.cybersicilian.exile_core.multiblock.panel.MachinePanelSource;
-import net.minecraft.network.chat.Component;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Tell;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.multiblock.MultiblockTable;
+import com.cybersicilian.exile_core.multiblock.form.Bays;
+import com.cybersicilian.exile_core.multiblock.form.Fittings;
 import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
-import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
 import com.cybersicilian.exile_core.multiblock.form.FormedEnergyFaces;
 import com.cybersicilian.exile_core.multiblock.form.FormedFluidFaces;
-import com.cybersicilian.exile_core.multiblock.form.FormedItemFaces;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
 import com.cybersicilian.exile_core.multiblock.form.FormedStock;
-import com.cybersicilian.exile_core.multiblock.form.FormedTableFace;
+import com.cybersicilian.exile_core.multiblock.form.SharedSupply;
+import com.cybersicilian.exile_core.multiblock.form.StockMachine;
+import com.cybersicilian.exile_core.multiblock.form.StockPort;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanels;
 import com.cybersicilian.exile_core.multiblock.panel.MachineRecord;
 import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
+import com.cybersicilian.exile_core.multiblock.panel.PanelReadings;
 import com.google.gson.JsonObject;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -67,7 +66,7 @@ import net.neoforged.neoforge.fluids.FluidUtil;
  * </ul>
  * Unformed, the drum's ore and the chute's metal drop; the gas and the charge are lost with the frame.
  */
-public final class GasWashPlant implements FormedBehaviour, MachinePanelSource {
+public final class GasWashPlant implements StockMachine {
     public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "gas_wash_plant");
     public static final String MANIFOLD = "manifold", DRUM = "drum", CHUTE = "chute", POWER = "power";
     public static final TagKey<Fluid> OXYGEN = TagKey.create(Registries.FLUID, ResourceLocation.fromNamespaceAndPath("c", "oxygen"));
@@ -93,8 +92,6 @@ public final class GasWashPlant implements FormedBehaviour, MachinePanelSource {
             FormBehaviours.register(ID, INSTANCE);
             FormedFluidFaces.register(INSTANCE, (m, level, part) -> MANIFOLD.equals(part) ? manifold(m) : null);
             FormedEnergyFaces.register(INSTANCE, (m, level, part) -> POWER.equals(part) ? charge(m) : null);
-            FormedItemFaces.register(INSTANCE, (m, level, part) -> CHUTE.equals(part)
-                    ? new FormedTableFace(() -> stock(m), s -> save(m, s), CHUTE_SLOTS) : null);
         }
     }
 
@@ -171,17 +168,18 @@ public final class GasWashPlant implements FormedBehaviour, MachinePanelSource {
 
     private static final String PANEL = "exile_core.gas_wash.panel.";
 
-    @Override public List<MachineSettings.Def> settings() { return List.of(MachineSettings.RUN, MachineSettings.REDSTONE); }
 
     @Override public List<MachinePanel.Gauge> gauges(FormedMachine m) {
-        var g = available(supply(m), acidGrade(m));
+        var supply = supply(m);
+        var g = available(supply, acidGrade(m));
+        int volume = TANK_MB * supply.line().size();
         var power = charge(m);
         int per = yieldFor(g, acidGrade(m));
         Item icon = g.isEmpty() || g.getFluid().getBucket() == Items.AIR ? Items.BUCKET : g.getFluid().getBucket();
-        return List.of(new MachinePanel.Gauge(Cue.Gauge.FILL, icon, Math.min(1f, g.getAmount() / (float) TANK_MB),
-                        Integer.toString(g.getAmount()), "exile_core.machine.unit.mb", PANEL + "gas"),
+        return List.of(new MachinePanel.Gauge(Cue.Gauge.FILL, icon, Math.min(1f, g.getAmount() / (float) volume),
+                        g.getAmount() + "/" + volume, "exile_core.machine.unit.mb", PANEL + "gas"),
                 new MachinePanel.Gauge(Cue.Gauge.FUEL, Items.REDSTONE, (float) charged(m),
-                        Integer.toString(power.getEnergyStored()), "exile_core.machine_shop.panel.unit.fe", "exile_core.machine_shop.panel.gauge.charge"),
+                        power.getEnergyStored() + "/" + power.getMaxEnergyStored(), "exile_core.machine_shop.panel.unit.fe", "exile_core.machine_shop.panel.gauge.charge"),
                 new MachinePanel.Gauge(Cue.Gauge.PROGRESS, Items.IRON_INGOT, per / (float) Math.max(oxygenYield(), acidYield()),
                         "×" + per, "", PANEL + "yield"));
     }
@@ -259,10 +257,21 @@ public final class GasWashPlant implements FormedBehaviour, MachinePanelSource {
 
     /** Loads what of {@code stack} the drum takes (raw ore or ore that smelts); how many went in. */
     public static int load(FormedMachine m, Level level, FormedStock s, ItemStack stack) {
-        if (metal(level, stack).isEmpty()) return 0;
-        int moved = s.load(stack, MachinePanels.upgrades(m).stats().scaled(DRUM_CAP));
-        if (moved > 0) save(m, s);
+        int moved = access(m, level).load(s, stack, false);
         return moved;
+    }
+
+    @Override public StockPort ports(FormedMachine m) {
+        return access(m, m.level());
+    }
+
+    private static StockPort access(FormedMachine m, Level level) {
+        return new StockPort(DRUM, CHUTE, CHUTE_SLOTS, () -> stock(m), s -> save(m, s),
+                item -> !metal(level, item).isEmpty(), () -> MachinePanels.upgrades(m).stats().scaled(DRUM_CAP));
+    }
+
+    @Override public float progress(FormedMachine m) {
+        return PanelReadings.progress(m, NEXT, BASE_TICKS);
     }
 
     @Override
@@ -274,7 +283,7 @@ public final class GasWashPlant implements FormedBehaviour, MachinePanelSource {
         long now = level.getGameTime();
         if (Math.floorMod(now + m.controllerPos().asLong(), CHECK_TICKS) != 0 || now < m.data().getLong(NEXT)) return;
         var ups = MachinePanels.upgrades(m).stats();
-        m.data().putLong(NEXT, now + ups.ticks(BASE_TICKS));
+        PanelReadings.schedule(m, NEXT, now, ups.ticks(BASE_TICKS));
         if (MachineSettings.running(m)) wash(m, ups.jobs(), acidGrade(m));
     }
 
@@ -310,7 +319,7 @@ public final class GasWashPlant implements FormedBehaviour, MachinePanelSource {
     @Override
     public void formed(FormedMachine m) {
         save(m, FormedStock.empty(CHUTE_SLOTS));
-        m.data().putLong(NEXT, m.level().getGameTime() + BASE_TICKS);
+        PanelReadings.schedule(m, NEXT, m.level().getGameTime(), BASE_TICKS);
     }
 
     @Override
@@ -321,5 +330,17 @@ public final class GasWashPlant implements FormedBehaviour, MachinePanelSource {
         for (ItemStack o : s.clearBed()) Containers.dropItemStack(level, at.getX() + 0.5, at.getY() + 1, at.getZ() + 0.5, o);
         for (ItemStack o : s.lift(-1)) Containers.dropItemStack(level, at.getX() + 0.5, at.getY() + 1, at.getZ() + 0.5, o);
         m.data().remove(STOCK);
+    }
+
+    @Override public MachinePanel.Recipe recipe(FormedMachine m) {
+        var ore = stock(m).kind();
+        if (ore.isEmpty()) return MachinePanel.Recipe.NONE;
+        boolean graded = acidGrade(m);
+        var gas = available(supply(m), graded);
+        int per = yieldFor(gas, graded);
+        var out = per > 0 ? metal(m.level(), ore).copyWithCount(per) : ItemStack.EMPTY;
+        return PanelReadings.batch(ore, out, PanelReadings.period(m, BASE_TICKS),
+                BATCH * PanelReadings.stats(m).jobs(), fePerOre(), gasPerOre(),
+                gas.isEmpty() ? "gas" : gas.getFluid().defaultFluidState().is(ACID) ? "acid" : "oxygen");
     }
 }

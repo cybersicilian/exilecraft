@@ -79,7 +79,8 @@ final class BorePanel {
                 lens.isEmpty() ? Component.translatable(KEY + "flow.no_lens") : Component.translatable(KEY + "flow.lens", lens.getHoverName()));
         MachinePanel.Buffer out = new MachinePanel.Buffer(s.most(), s.share(), Cue.Gauge.FILL.tint, false,
                 Component.translatable(KEY + "flow.spoil", s.used(), s.slots()));
-        return new MachinePanel.Flow(List.of(in), progress(m), List.of(out));
+        return new MachinePanel.Flow(List.of(in), progress(m), List.of(out))
+                .controls(0, MachinePanel.Buffer.TAKE);
     }
 
     /** Take: the spoil barrel empties to the player. */

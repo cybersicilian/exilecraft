@@ -50,15 +50,58 @@ public final class MachinePlates {
         public static Mount ofTexels(float scale, float midY, float inset) { return new Mount(scale, midY / 16f - 0.5f, inset / 16f); }
     }
 
+    /** The run lever occupies the right-hand strip of a full plate. Its face coordinates are also the pick target. */
+    public enum Lever {
+        NONE, RUN, HOLD;
+
+        public static final float LEFT = 0.212f, RIGHT = 0.378f, HALF_HEIGHT = 0.166f;
+    }
+
+    /** Leave space for the lever on a full plate. Drawing and picking use the same transform. */
+    public static final float DIAL_SHIFT = -0.093f, DIAL_SCALE = 0.76f, BORDER = 0.03f;
+
     /** A plate as the client reads it: the control cell (offset from the controller), its face in world axes. */
-    public record Plate(BlockPos control, Direction face, MachinePanel.Era era, List<MachinePanel.Gauge> gauges, Mount mount) {
+    public record Plate(BlockPos control, Direction face, MachinePanel.Era era, List<MachinePanel.Gauge> gauges, Mount mount, Lever lever) {
+        public Plate(BlockPos control, Direction face, MachinePanel.Era era, List<MachinePanel.Gauge> gauges, Mount mount) {
+            this(control, face, era, gauges, mount, Lever.NONE);
+        }
+
+        /** A slate on a small worktop has no space for a separately pickable switch. */
+        Plate withLever(MachineHost host) {
+            if (!mount.equals(Mount.FULL) || !host.settings().contains(MachineSettings.RUN)) return this;
+            var mode = MachineSettings.get(host, MachineSettings.RUN) == 0 ? Lever.RUN : Lever.HOLD;
+            return new Plate(control, face, era, gauges, mount, mode);
+        }
+
+        public boolean hitsLever(Direction side, net.minecraft.world.phys.Vec3 fromCentre) {
+            if (side != face || lever == Lever.NONE || !mount.equals(Mount.FULL)) return false;
+            double x = across(fromCentre);
+            return x >= Lever.LEFT && x <= Lever.RIGHT && Math.abs(fromCentre.y) <= Lever.HALF_HEIGHT;
+        }
+
         /** A full plate, centred on the face (a formed machine's control part, IE's kept machines). */
         public Plate(BlockPos control, Direction face, MachinePanel.Era era, List<MachinePanel.Gauge> gauges) {
             this(control, face, era, gauges, Mount.FULL);
         }
 
+        // Inverse of the renderer's yaw. Local +x points east on a south-facing plate.
+        private double across(net.minecraft.world.phys.Vec3 point) {
+            Direction across = face.getCounterClockWise();
+            return point.x * across.getStepX() + point.z * across.getStepZ();
+        }
+
+        /** The dial under the crosshair, before any screen opens. The lever and the bezel are separate targets. */
+        public int reading(net.minecraft.world.phys.Vec3 point) {
+            if (gauges.isEmpty() || mount.scale() <= 0f || !covers(point) || hitsLever(face, point)) return -1;
+            double x = across(point) / mount.scale();
+            if (lever != Lever.NONE) x = (x - DIAL_SHIFT) / DIAL_SCALE;
+            double span = HALF_W - BORDER;
+            if (Math.abs(x) >= span) return -1;
+            return Math.min(gauges.size() - 1, (int) ((x + span) / (2 * span) * gauges.size()));
+        }
+
         /** The same plate showing other readings (the kitchen's clock between full reads). */
-        public Plate withGauges(List<MachinePanel.Gauge> now) { return new Plate(control, face, era, List.copyOf(now), mount); }
+        public Plate withGauges(List<MachinePanel.Gauge> now) { return new Plate(control, face, era, List.copyOf(now), mount, lever); }
 
         /**
          * Whether a point, as an offset from the plate cell's centre, lies on the plate's face area (a click's hit, which
@@ -76,6 +119,7 @@ public final class MachinePlates {
             t.putLong("control", control.asLong());
             t.putInt("face", face.get3DDataValue());
             t.putString("era", era.name());
+            if (lever != Lever.NONE) t.putBoolean("run", lever == Lever.RUN);
             ListTag list = new ListTag();
             for (MachinePanel.Gauge g : gauges) list.add(g.save());
             t.put("gauges", list);
@@ -100,7 +144,8 @@ public final class MachinePlates {
                 if (gauges.size() < MAX_GAUGES) gauges.add(MachinePanel.Gauge.load((CompoundTag) g));
             }
             Mount mount = t.contains("scale") ? new Mount(t.getFloat("scale"), t.getFloat("rise"), t.getFloat("inset")) : Mount.FULL;
-            return new Plate(BlockPos.of(t.getLong("control")), face.getAxis().isHorizontal() ? face : Direction.SOUTH, era, gauges, mount);
+            return new Plate(BlockPos.of(t.getLong("control")), face.getAxis().isHorizontal() ? face : Direction.SOUTH, era, List.copyOf(gauges), mount,
+                    !t.contains("run", Tag.TAG_BYTE) ? Lever.NONE : t.getBoolean("run") ? Lever.RUN : Lever.HOLD);
         }
     }
 
@@ -137,7 +182,8 @@ public final class MachinePlates {
         if (at.isEmpty()) return Optional.empty();
         List<MachinePanel.Gauge> gauges = MachinePanels.source(machine).map(s -> s.gauges(machine)).orElse(List.of());
         if (gauges.size() > MAX_GAUGES) gauges = gauges.subList(0, MAX_GAUGES);
-        return Optional.of(new Plate(at.get(), control.get().worldFace(machine.rotation()), era(machine), List.copyOf(gauges)));
+        return Optional.of(new Plate(at.get(), control.get().worldFace(machine.rotation()), era(machine), List.copyOf(gauges))
+                .withLever(new FormedHost(machine)));
     }
 
     /** A machine's era, by the act its definition's {@code "upgrades"} block gives it. */

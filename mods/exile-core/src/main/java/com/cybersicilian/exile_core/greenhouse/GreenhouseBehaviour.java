@@ -9,6 +9,7 @@ import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.fire.FuelTable;
 import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
+import com.cybersicilian.exile_core.multiblock.form.TransferSlot;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanelSource;
 import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
@@ -27,6 +28,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.phys.BlockHitResult;
+import net.neoforged.neoforge.items.IItemHandler;
 
 /**
  * The formed greenhouse (#2381): it holds a climate ({@link Greenhouse}). Fuel used on the {@code stove} part burns
@@ -172,4 +174,18 @@ final class GreenhouseBehaviour implements FormedBehaviour, MachinePanelSource {
     }
 
     private static BlockPos at(FormedMachine m, MultiblockPattern.Cell c) { return m.controllerPos().offset(c.dx(), c.dy(), c.dz()); }
+
+    /** A pipe cannot return a fuel container to its owner. Accept solid fuels and consume only complete charges. */
+    static IItemHandler fuel(FormedMachine m, ServerLevel level) {
+        return TransferSlot.inlet(s -> FuelTable.burnable(s) && !s.hasCraftingRemainingItem() && FuelTable.energy(s) > 0,
+                (offered, simulate) -> {
+                    if (!MachineSettings.running(m) || m.data().getLong(GreenhousePanel.BANKED) > 0) return;
+                    long now = level.getGameTime(), until = m.data().getLong(BURNS_UNTIL);
+                    long left = Math.max(0, until - now);
+                    long burn = Math.min(Greenhouse.MAX_BURN_TICKS, Greenhouse.burnTicks(FuelTable.energy(offered), beds(m)));
+                    if (burn <= 0 || left + burn > Greenhouse.MAX_BURN_TICKS) return;
+                    offered.shrink(1);
+                    if (!simulate) stoke(m, level, Greenhouse.stoke(now, until, burn));
+                });
+    }
 }

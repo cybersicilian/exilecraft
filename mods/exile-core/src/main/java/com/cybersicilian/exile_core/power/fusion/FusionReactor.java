@@ -1,7 +1,5 @@
 package com.cybersicilian.exile_core.power.fusion;
 
-import com.cybersicilian.exile_core.multiblock.form.Bays;
-import com.cybersicilian.exile_core.multiblock.service.ServiceWork;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.compat.FormedBeams;
 import com.cybersicilian.exile_core.compat.ae2.BeamCharge;
@@ -9,14 +7,20 @@ import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Tell;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.multiblock.MultiblockTable;
+import com.cybersicilian.exile_core.multiblock.form.Bays;
 import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
 import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
 import com.cybersicilian.exile_core.multiblock.form.FormedEnergyFaces;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
 import com.cybersicilian.exile_core.multiblock.form.FormedParts;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanelSource;
 import com.cybersicilian.exile_core.multiblock.panel.MachineRecord;
 import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
+import com.cybersicilian.exile_core.multiblock.panel.PanelReadings;
+import com.cybersicilian.exile_core.multiblock.service.ServiceWork;
 import com.google.gson.JsonObject;
+import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -56,7 +60,7 @@ import net.neoforged.neoforge.energy.IEnergyStorage;
  * </ul>
  * Unformed, the plasma goes out; the buffer and the beam charge are lost with the frame.
  */
-public final class FusionReactor implements FormedBehaviour {
+public final class FusionReactor implements FormedBehaviour, MachinePanelSource {
     public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "fusion_reactor");
     public static final String LASER_PORT = "laser_port", FUEL_PORT = "fuel_port", POWER_PORT = "power_port";
     static final String LIT = "lit", BURN = "burn", ENERGY = "energy";
@@ -143,6 +147,7 @@ public final class FusionReactor implements FormedBehaviour {
 
     /** Lights the plasma, spending the ignition's beam charge. True if it lit (or was lit). */
     public static boolean ignite(FormedMachine m, Fuel fuel) {
+        if (!MachineSettings.running(m)) return false;
         if (lit(m)) return true;
         if (cannotIgnite(m, fuel).isPresent() || !(m instanceof BlockEntity be)) return false;
         BeamCharge.drain(be, ignition(m));
@@ -167,6 +172,8 @@ public final class FusionReactor implements FormedBehaviour {
             m.changed();
             return 0;
         }
+        long space = bufferCap() * rings - energy(m);
+        if (ticks <= 0 || space <= 0) return 0;
         int burn = m.data().getInt(BURN);
         if (burn <= 0) {
             if (fuel.held() < rings || fuel.draw(rings) != rings) {
@@ -178,9 +185,10 @@ public final class FusionReactor implements FormedBehaviour {
             burn += burnTicks();
             MachineRecord.add(m, rings);
         }
-        int run = Math.min(ticks, burn);
+        long rate = (long) fePerTick() * rings;
+        int run = (int) Math.min(Math.min(ticks, burn), Math.ceilDiv(space, rate));
         m.data().putInt(BURN, burn - run);
-        long made = Math.min(bufferCap() * rings - energy(m), (long) run * fePerTick() * rings);
+        long made = Math.min(space, run * rate);
         if (made > 0) m.data().putLong(ENERGY, energy(m) + made);
         m.changed();
         return Math.max(0, made);
@@ -194,6 +202,7 @@ public final class FusionReactor implements FormedBehaviour {
         long given = 0;
         for (Direction d : Direction.values()) {
             BlockPos n = port.get().relative(d);
+            if (!level.isLoaded(n)) continue;
             if (FormedParts.master(level, n).filter(x -> x.controllerPos().equals(m.controllerPos())).isPresent()) continue;   // its own frame
             IEnergyStorage sink = level.getCapability(Capabilities.EnergyStorage.BLOCK, n, d.getOpposite());
             if (sink == null || !sink.canReceive()) continue;
@@ -214,8 +223,12 @@ public final class FusionReactor implements FormedBehaviour {
     public void serverTick(FormedMachine m) {
         if (!(m.level() instanceof ServerLevel level)) return;
         if (Math.floorMod(level.getGameTime() + m.controllerPos().asLong(), CHECK_TICKS) != 0) return;
-        if (MachineSettings.running(m)) burn(m, CHECK_TICKS, fuel(m));
-        else if (lit(m)) {   // held: the plasma is let go
+        if (MachineSettings.running(m)) {
+            var fuel = fuel(m);
+            if (!lit(m) && MachineSettings.get(m, IGNITION) == 1 && energy(m) < capacity(m)) ignite(m, fuel);
+            // Check ring continuity even when the buffer is full.
+            burn(m, CHECK_TICKS, fuel);
+        } else if (lit(m)) {   // held: the plasma is let go
             m.data().putBoolean(LIT, false);
             m.changed();
         }
@@ -285,5 +298,28 @@ public final class FusionReactor implements FormedBehaviour {
         @Override public boolean canExtract() { return true; }
 
         @Override public boolean canReceive() { return false; }
+    }
+
+    static final MachineSettings.Def IGNITION = new MachineSettings.Def("ignition", Items.BLAZE_POWDER,
+            "exile_core.machine.setting.ignition", 2);
+
+    @Override public List<MachineSettings.Def> settings() {
+        return List.of(MachineSettings.RUN, MachineSettings.REDSTONE, IGNITION);
+    }
+
+    @Override public List<MachinePanel.Gauge> gauges(FormedMachine m) {
+        return List.of(PanelReadings.gauge(Cue.Gauge.FUEL, Items.REDSTONE, energy(m), capacity(m), "fe", "output"),
+                PanelReadings.gauge(Cue.Gauge.HEAT, Items.BLAZE_POWDER, beam(m), ignition(m), "fe", "beam"),
+                PanelReadings.gauge(Cue.Gauge.FILL, Items.GLASS_BOTTLE, fuel(m).held(), DaylightBreeder.tritiumCap(), "", "tritium"));
+    }
+
+    @Override public MachinePanel.State state(FormedMachine m) {
+        if (!MachineSettings.running(m)) return MachineSettings.stopped(m);
+        if (energy(m) >= capacity(m)) return PanelReadings.full(m, POWER_PORT);
+        if (lit(m)) return PanelReadings.state(MachinePanel.Kind.WORKING, "generating", fePerTick() * (long) rings(m));
+        if (fuel(m).held() < rings(m)) return PanelReadings.need(m, FUEL_PORT, Items.AIR, "tritium_low", rings(m));
+        if (beam(m) < ignition(m)) return PanelReadings.need(m, LASER_PORT, Items.AIR, "charge", ignition(m));
+        return PanelReadings.state(MachinePanel.Kind.IDLE, "ignite")
+                .pointing(PanelReadings.at(m, LASER_PORT), ItemStack.EMPTY);
     }
 }

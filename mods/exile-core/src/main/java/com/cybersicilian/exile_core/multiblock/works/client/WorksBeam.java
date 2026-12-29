@@ -10,6 +10,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
@@ -37,7 +38,18 @@ public final class WorksBeam {
     /** Marked machines and the game tick each beam goes out. */
     private static final Map<GlobalPos, Long> MARKED = new HashMap<>();
 
+    private static GlobalPos part;
+    private static long until;
+
     private WorksBeam() {}
+
+    /** Pin one exact connection long enough to close the panel and walk around to the far side. */
+    public static void showPart(BlockPos at) {
+        var level = Minecraft.getInstance().level;
+        if (level == null) return;
+        part = GlobalPos.of(level.dimension(), at.immutable());
+        until = level.getGameTime() + 200;
+    }
 
     public static boolean marked(GlobalPos at) { return MARKED.containsKey(at); }
 
@@ -48,17 +60,18 @@ public final class WorksBeam {
     }
 
     @SubscribeEvent
-    static void onLogout(ClientPlayerNetworkEvent.LoggingOut e) { MARKED.clear(); }
+    static void onLogout(ClientPlayerNetworkEvent.LoggingOut e) { MARKED.clear(); part = null; }
 
     @SubscribeEvent
     static void render(RenderLevelStageEvent e) {
         Minecraft mc = Minecraft.getInstance();
-        if (e.getStage() != RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS || MARKED.isEmpty() || mc.level == null
+        if (e.getStage() != RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS || (MARKED.isEmpty() && part == null) || mc.level == null
                 || mc.player == null || mc.options.hideGui) return;
         long now = mc.level.getGameTime();
         MARKED.entrySet().removeIf(mark -> mark.getValue() < now || mark.getKey().dimension().equals(mc.level.dimension())
                 && mc.player.distanceToSqr(Vec3.atCenterOf(mark.getKey().pos())) < ARRIVED * ARRIVED);
-        if (MARKED.isEmpty()) return;
+        if (part != null && (now >= until || !part.dimension().equals(mc.level.dimension()))) part = null;
+        if (MARKED.isEmpty() && part == null) return;
         Vec3 cam = e.getCamera().getPosition();
         Vector3f look = e.getCamera().getLookVector();
         Vector3f side = new Vector3f(-look.z(), 0, look.x());
@@ -75,6 +88,7 @@ public final class WorksBeam {
             column(out, m, side, x, y, z, GLOW, DuskArt.argb(Dusk.GILT, pulse / 3));
             column(out, m, side, x, y, z, CORE, DuskArt.argb(Dusk.GILT_HI, pulse));
         }
+        if (part != null) outline(out, m, Vec3.atLowerCornerOf(part.pos()).subtract(cam));
         buffers.endBatch(RenderType.textBackgroundSeeThrough());
     }
 
@@ -93,5 +107,25 @@ public final class WorksBeam {
 
     private static void vertex(VertexConsumer out, Matrix4f m, float x, float y, float z, int argb) {
         out.addVertex(m, x, y, z).setColor(argb).setLight(LightTexture.FULL_BRIGHT);
+    }
+
+    /** Three sets of four narrow strips. A short block outline stays distinct from long-range beams. */
+    private static void outline(VertexConsumer out, Matrix4f m, Vec3 origin) {
+        int ink = DuskArt.argb(Dusk.GILT_HI, 215);
+        Vec3[] axes = {new Vec3(1, 0, 0), new Vec3(0, 1, 0), new Vec3(0, 0, 1)};
+        for (int i = 0; i < 3; i++) {
+            var across = axes[(i + 1) % 3];
+            var depth = axes[(i + 2) % 3];
+            for (int edge = 0; edge < 4; edge++) {
+                var a = origin.add(across.scale(edge & 1)).add(depth.scale(edge >> 1));
+                var b = a.add(axes[i]);
+                var w = across.scale((edge & 1) == 0 ? .035 : -.035);
+                var corners = new Vec3[] {a, b, b.add(w), a.add(w)};
+                for (int j = 0; j < 8; j++) {
+                    var v = corners[j < 4 ? j : 7 - j];
+                    vertex(out, m, (float) v.x, (float) v.y, (float) v.z, ink);
+                }
+            }
+        }
     }
 }

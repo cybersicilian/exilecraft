@@ -75,7 +75,8 @@ final class LatexPanel {
                 Cue.Gauge.FILL.tint, false, Component.translatable(KEY + "flow.latex", latex));
         MachinePanel.Buffer out = new MachinePanel.Buffer(new ItemStack(spec.sheet(), Math.max(1, Math.min(64, sheets))), sheets > 0 ? 1f : 0f,
                 Cue.Gauge.FILL.tint, false, Component.translatable(KEY + "flow.sheets", sheets));
-        return new MachinePanel.Flow(List.of(in), dryness(m), List.of(out));
+        return new MachinePanel.Flow(List.of(in), dryness(m), List.of(out))
+                .controls(0, MachinePanel.Buffer.TAKE);
     }
 
     /** Take: the output barrel empties to the player. */

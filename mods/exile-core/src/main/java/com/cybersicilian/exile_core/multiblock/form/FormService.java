@@ -198,6 +198,7 @@ public final class FormService {
         if (!(level.getBlockEntity(controller) instanceof FormedMasterBlockEntity master)) return false;
         master.form(c.id(), p.rotation(), c.spec().model(), originals, saved.get(BlockPos.ZERO));
         if (behaviour != null) behaviour.formed(master);
+        master.reconnect(behaviour);
         master.changed();
         if (player instanceof ServerPlayer sp) {
             com.cybersicilian.exile_core.multiblock.works.Works.claim(sp, controller);   // on its maker's Works page (#2553)
@@ -242,7 +243,7 @@ public final class FormService {
     /** A use on a formed cell: the behaviour gets the part under the crosshair; no behaviour, the use passes. */
     public static ItemInteractionResult use(Level level, BlockPos pos, Player player, InteractionHand hand, ItemStack stack, BlockHitResult hit) {
         Optional<FormedMasterBlockEntity> found = FormedParts.master(level, pos);
-        if (found.isPresent() && com.cybersicilian.exile_core.multiblock.panel.MachinePanels.opens(found.get(), pos, player, hand, stack))
+        if (found.isPresent() && com.cybersicilian.exile_core.multiblock.panel.MachinePanels.usePlate(found.get(), pos, player, hand, stack, hit))
             return ItemInteractionResult.SUCCESS;   // the control part's plate opens the machine panel (#2552)
         // Remote clients lack the server's process table. Claim the click before a held block predicts placement.
         if (level.isClientSide() && found.isPresent() && found.get().data().getBoolean(HandProcess.MARKER))

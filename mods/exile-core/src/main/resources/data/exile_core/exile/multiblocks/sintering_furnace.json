@@ -72,6 +72,7 @@
     "body": {"scale": 1.705, "at": [8, 18.76, -23.08]},
     "signature": {"part": "ram", "model": "exile_core:formed/sintering_furnace_ram", "pivot": [8, 24, -24], "axis": "y", "motion": "slide", "swing": -10, "scale": 1},
     "dress": [{"model": "exile_core:formed/sintering_furnace_hearth", "when": ["working"], "lit": true}, {"model": "exile_core:formed/sintering_furnace_active", "when": ["working"], "lit": true}],
+    "control": {"part": "window", "face": "north"},
     "parts": {
       "B": "casing",
       "F": "frame",

@@ -8,6 +8,7 @@ import com.cybersicilian.exile_core.multiblock.MultiblockTable;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePlates;
 import java.util.Collections;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -101,6 +102,20 @@ public final class FormedMasterBlockEntity extends BlockEntity implements Formed
         return Optional.ofNullable(layout);
     }
 
+    /** Querying redstone must not build thousands of BlockPos objects each tick for the largest frames. */
+    @Nullable private FormLayout signalLayout;
+    private List<BlockPos> signalCells = List.of();
+
+    @Override
+    public List<BlockPos> signalCells() {
+        var current = layout();
+        if (signalLayout != current) {
+            signalCells = List.copyOf(FormedMachine.super.signalCells());
+            signalLayout = current;
+        }
+        return signalCells;
+    }
+
     @Override
     public Level level() { return level; }
 
@@ -128,7 +143,7 @@ public final class FormedMasterBlockEntity extends BlockEntity implements Formed
     @Nullable
     CompoundTag ownData() { return ownData; }
 
-    boolean unforming() { return unforming; }
+    public boolean unforming() { return unforming; }
 
     void markUnforming() { unforming = true; }
 
@@ -137,9 +152,23 @@ public final class FormedMasterBlockEntity extends BlockEntity implements Formed
     int lastReading = -1;
     Fittings.Profile lastProfile;
 
+    @Nullable private FormedBehaviour connected;
+
+    /** Parts can be queried before the master is installed, and datapacks can replace an existing process. */
+    void reconnect(@Nullable FormedBehaviour behaviour) {
+        connected = behaviour;
+        if (level == null || level.isClientSide()) return;
+        for (var offset : originals.keySet()) {
+            var at = worldPosition.offset(offset);
+            if (level.isLoaded(at)) level.invalidateCapabilities(at);
+        }
+    }
+
     void serverTick() {
         if (unforming) return;
-        FormBehaviours.of(definition).filter(FormedBehaviour::ticks).ifPresent(b -> b.serverTick(this));
+        var current = FormBehaviours.of(definition).orElse(null);
+        if (current != connected) reconnect(current);
+        if (current != null && current.ticks()) current.serverTick(this);
         if (level == null) return;
         long beat = level.getGameTime() + worldPosition.asLong();
         if (Math.floorMod(beat, MachinePlates.REFRESH_TICKS) == 0) {
@@ -168,6 +197,7 @@ public final class FormedMasterBlockEntity extends BlockEntity implements Formed
                 server.setBlock(worldPosition,getBlockState().setValue(FormedMasterBlock.TICKING,true),
                         Block.UPDATE_CLIENTS);
             MachinePlates.refresh(this);
+            reconnect(FormBehaviours.of(definition).orElse(null));
             boolean relooked = body.relook(this);
             if (body.read(this, true) || relooked) changed();
         }));

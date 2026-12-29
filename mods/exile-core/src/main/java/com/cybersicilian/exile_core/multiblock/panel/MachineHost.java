@@ -43,6 +43,9 @@ public interface MachineHost extends PanelHost {
      */
     default List<MachinePanel.Job> jobs() { return List.of(); }
 
+    /** Connections in the same order as their markers. The server resolves them again for every click. */
+    default List<MachinePanel.Port> ports() { return List.of(); }
+
     /** The settings it has, in the order shown, kept in {@link #data()} by {@link MachineSettings}. */
     default List<MachineSettings.Def> settings() { return List.of(); }
 

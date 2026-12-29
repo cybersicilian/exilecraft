@@ -174,7 +174,8 @@ final class WorkshopPanel extends BlockEntityHost<WorkshopTableBlockEntity> {
             out.add(new MachinePanel.Buffer(s.copy(), 1f, Cue.Gauge.FILL.tint, false,
                     Component.translatable(KEY + "flow.waiting", a.getBlockState().getBlock().getName())));
         }
-        return new MachinePanel.Flow(List.of(), working().map(b -> (float) b.progress()).orElse(0f), out);
+        return new MachinePanel.Flow(List.of(), working().map(b -> (float) b.progress()).orElse(0f), out)
+                .controls(0, MachinePanel.Buffer.TAKE);
     }
 
     @Override
@@ -182,7 +183,7 @@ final class WorkshopPanel extends BlockEntityHost<WorkshopTableBlockEntity> {
         List<ItemStack> queue = new ArrayList<>(LISTED + 1);
         last().ifPresent(r -> queue.add(r.result().copy()));
         for (WorkshopRecipes.Recipe r : listed()) queue.add(r.result().copy());
-        return queue.isEmpty() ? MachinePanel.Recipe.NONE : new MachinePanel.Recipe(queue, false);
+        return queue.isEmpty() ? MachinePanel.Recipe.NONE : new MachinePanel.Recipe(queue, false, true);
     }
 
     private Optional<WorkshopRecipes.Recipe> last() {

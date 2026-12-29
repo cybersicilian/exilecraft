@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.mixin.dusk;
 
 import com.cybersicilian.exile_core.ui.client.dusk.Dusk;
 import com.cybersicilian.exile_core.ui.client.dusk.DuskArt;
+import com.cybersicilian.exile_core.ui.client.dusk.DuskSlots;
 import com.cybersicilian.exile_core.ui.client.dusk.ItemRank;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -18,6 +19,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(AbstractContainerScreen.class)
 public abstract class SlotRankMixin {
     @Unique private static final int EXILE$VANILLA_HIGHLIGHT = 0x80FFFFFF;
+
+    @Inject(method = "renderSlot", at = @At("HEAD"))
+    private void exile$well(GuiGraphics g, Slot slot, CallbackInfo ci) {
+        DuskSlots.background((AbstractContainerScreen<?>) (Object) this, g, slot);
+    }
 
     @Inject(method = "renderSlotContents", at = @At("HEAD"))
     private void exile$glow(GuiGraphics g, ItemStack stack, Slot slot, String count, CallbackInfo ci) {

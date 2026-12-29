@@ -131,7 +131,7 @@ public final class StationPanel extends BlockEntityHost<CraftingStumpBlockEntity
     public MachinePanel.Recipe recipe() {
         if (!be.result().isEmpty()) return new MachinePanel.Recipe(List.of(be.result().copy()), false);
         ItemStack last = lastResult();
-        return last.isEmpty() ? MachinePanel.Recipe.NONE : new MachinePanel.Recipe(List.of(last), false);
+        return last.isEmpty() ? MachinePanel.Recipe.NONE : new MachinePanel.Recipe(List.of(last), false, be.gridEmpty());
     }
 
     /** A click on the last recipe lays one set of it out from the player and the storage in reach. */

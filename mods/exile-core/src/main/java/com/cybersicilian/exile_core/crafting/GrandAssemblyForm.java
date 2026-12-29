@@ -5,6 +5,12 @@ import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
 import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
 import com.cybersicilian.exile_core.multiblock.form.KeptUse;
+import com.cybersicilian.exile_core.multiblock.panel.MachineHost;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanelSource;
+import com.cybersicilian.exile_core.multiblock.panel.PanelReadings;
+import java.util.List;
+import java.util.Optional;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -24,7 +30,7 @@ import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
  * big bill is struck in one go. The table ends are frame.
  */
 @EventBusSubscriber(modid = ExileCore.MODID, bus = EventBusSubscriber.Bus.MOD)
-public final class GrandAssemblyForm implements FormedBehaviour {
+public final class GrandAssemblyForm implements FormedBehaviour, MachinePanelSource {
     public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "grand_assembly");
     public static final String TABLE = "table", PRESS = "press", ARM = "arm";
 
@@ -46,5 +52,30 @@ public final class GrandAssemblyForm implements FormedBehaviour {
                     return ItemInteractionResult.SUCCESS;
                 })
                 .orElse(ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION);
+    }
+
+    @Override public boolean ticks() { return true; }
+
+    private static Optional<MachineHost> bench(FormedMachine m) {
+        return KeptUse.pos(m, TABLE).filter(m.level()::isLoaded).map(m.level()::getBlockEntity)
+                .filter(CraftingStumpBlockEntity.class::isInstance).map(CraftingStumpBlockEntity.class::cast)
+                .flatMap(CraftingStumpBlockEntity::machineHost);
+    }
+
+    @Override public List<MachinePanel.Gauge> gauges(FormedMachine m) {
+        return bench(m).map(MachineHost::gauges).orElse(List.of());
+    }
+
+    @Override public MachinePanel.State state(FormedMachine m) {
+        return bench(m).map(MachineHost::state).orElseGet(() ->
+                PanelReadings.state(MachinePanel.Kind.BLOCKED, "bench"));
+    }
+
+    @Override public MachinePanel.Recipe recipe(FormedMachine m) {
+        return bench(m).map(MachineHost::recipe).orElse(MachinePanel.Recipe.NONE);
+    }
+
+    @Override public boolean act(FormedMachine m, ServerPlayer player, String action, String arg, int value) {
+        return bench(m).map(h -> h.act(player, action, arg, value)).orElse(false);
     }
 }

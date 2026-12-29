@@ -84,7 +84,8 @@ final class KilnPanel {
         float fuel = Math.min(1f, k.energy() / (float) Math.max(1, k.need()));
         ItemStack shown = k.fuel().isEmpty() ? ItemStack.EMPTY : k.fuel().get(0).copy();
         in.add(new MachinePanel.Buffer(shown, k.lit() ? 1f : fuel, Cue.Gauge.FUEL.tint, false, Component.translatable(KEY + "flow.fuel")));
-        return new MachinePanel.Flow(in, k.fired() ? 1f : k.progress(), out);
+        return new MachinePanel.Flow(in, k.fired() ? 1f : k.progress(), out)
+                .controls(MachinePanel.Buffer.PUT, MachinePanel.Buffer.TAKE);
     }
 
     /** What each kind of piece in the chamber fires into. */

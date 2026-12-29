@@ -162,7 +162,7 @@ public final class CarpenterShopPanel extends CellHost {
     @Override
     public MachinePanel.Recipe recipe() {
         List<ItemStack> queue = listed().stream().map(Listed::result).toList();
-        return queue.isEmpty() ? MachinePanel.Recipe.NONE : new MachinePanel.Recipe(queue, false);
+        return queue.isEmpty() ? MachinePanel.Recipe.NONE : new MachinePanel.Recipe(queue, false, true);
     }
 
     /** A click on a station's last recipe lays one set of it out on that station's bare grid. */

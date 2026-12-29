@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.multiblock.factory;
 import com.cybersicilian.exile_core.compat.portals.SeeThroughPortals;
 import com.cybersicilian.exile_core.multiblock.MultiblockControllerBlock;
 import com.cybersicilian.exile_core.multiblock.MultiblockControllerBlockEntity;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanels;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -38,9 +39,15 @@ public final class FactoryControllerBlock extends MultiblockControllerBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         InteractionResult r = super.useWithoutItem(state, level, pos, player, hit);
+        // A shell without portal rendering still needs its one-click entry. Sneak to inspect in either mode.
+        boolean doorway = SeeThroughPortals.get().isEmpty();
+        if (!doorway || player.isShiftKeyDown()) {
+            if (player instanceof ServerPlayer sp && player.getMainHandItem().isEmpty()) MachinePanels.open(sp, pos);
+            if (player.isShiftKeyDown()) return r;
+        }
         if (!level.isClientSide() && level.getBlockEntity(pos) instanceof FactoryControllerBlockEntity formed && formed.isFormed())
             com.cybersicilian.exile_core.event.HandActs.factoryEntered(player, pos);   // Engineering, once per factory (#2145)
-        if (SeeThroughPortals.get().isEmpty() && player instanceof ServerPlayer sp && level instanceof ServerLevel sl
+        if (doorway && player instanceof ServerPlayer sp && level instanceof ServerLevel sl
                 && level.getBlockEntity(pos) instanceof FactoryControllerBlockEntity be && be.isFormed() && be.plotNumber() >= 0) {
             ServerLevel factory = sl.getServer().getLevel(FactoryRegistry.FACTORY_DIM);
             if (factory != null) FactoryPlots.get(sl.getServer()).plot(be.plotNumber()).ifPresent(p -> FactoryDoorway.enter(sp, factory, p));

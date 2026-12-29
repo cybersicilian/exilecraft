@@ -78,7 +78,8 @@ final class AbattoirPanel {
                 Cue.Gauge.LIFE.tint, false, Component.translatable(KEY + "flow.penned", penned));
         MachinePanel.Buffer out = new MachinePanel.Buffer(b.most(), b.share(), Cue.Gauge.FILL.tint, false,
                 Component.translatable(KEY + "flow.bin", b.used(), b.slots()));
-        return new MachinePanel.Flow(List.of(in), progress(m), List.of(out));
+        return new MachinePanel.Flow(List.of(in), progress(m), List.of(out))
+                .controls(0, MachinePanel.Buffer.TAKE);
     }
 
     /** Take: the bin empties to the player. */

@@ -149,7 +149,8 @@ final class GreenhousePanel {
         long left = Math.max(0, until - m.level().getGameTime()) + banked;
         MachinePanel.Buffer stove = new MachinePanel.Buffer(ItemStack.EMPTY, Math.min(1f, left / (float) Greenhouse.MAX_BURN_TICKS), Cue.Gauge.FUEL.tint, false,
                 Component.translatable(KEY + "flow.stove", left > 0 ? Tell.Figure.time((int) Math.min(Integer.MAX_VALUE, left)) : "-"));
-        return new MachinePanel.Flow(List.of(stove), 0f, List.of());
+        return new MachinePanel.Flow(List.of(stove), 0f, List.of())
+                .controls(MachinePanel.Buffer.PUT, 0);
     }
 
     /** A right-click on the stove's buffer stokes it with the main-hand fuel, as using the fuel on the stove does. */

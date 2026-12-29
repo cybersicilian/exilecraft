@@ -134,7 +134,7 @@ public final class SmithyHub {
     /** The Recipe band: one card a pick. */
     static MachinePanel.Recipe recipe(FormedMachine m) {
         List<ItemStack> cards = picks(m).stream().map(Pick::icon).filter(s -> !s.isEmpty()).toList();
-        return cards.isEmpty() ? MachinePanel.Recipe.NONE : new MachinePanel.Recipe(cards, false);
+        return cards.isEmpty() ? MachinePanel.Recipe.NONE : new MachinePanel.Recipe(cards, false, true);
     }
 
     /** A plain ingot's metal: no work, no forging on it. */

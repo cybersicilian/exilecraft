@@ -36,7 +36,7 @@ final class CuringPanel {
     static final String KEY = "exile_core.curing_chamber.panel.";
     /** What an empty hand on a chain takes: the most-cured cut (0) or only a cured one (1). */
     static final MachineSettings.Def TAKE = new MachineSettings.Def("take", Items.CHAIN, KEY + "take", 2);
-    static final List<MachineSettings.Def> SETTINGS = List.of(TAKE);
+    static final List<MachineSettings.Def> SETTINGS = List.of(TAKE, MachineSettings.TRANSFER);
     /** The plate and Flow show this many kinds a side. */
     static final int KINDS = 4;
 
@@ -86,7 +86,8 @@ final class CuringPanel {
         Count c = count(m);
         List<MachinePanel.Buffer> in = buffers(curing, Cue.Gauge.FILL.tint, "flow.curing");
         if (in.isEmpty()) in.add(new MachinePanel.Buffer(ItemStack.EMPTY, 0f, Cue.Gauge.FILL.tint, false, Component.translatable(KEY + "flow.empty")));
-        return new MachinePanel.Flow(in, c.cured() / (float) Math.max(1, c.hung()), buffers(cured, Cue.Gauge.PROGRESS.tint, "flow.cured"));
+        return new MachinePanel.Flow(in, c.cured() / (float) Math.max(1, c.hung()), buffers(cured, Cue.Gauge.PROGRESS.tint, "flow.cured"))
+                .controls(MachinePanel.Buffer.TAKE | MachinePanel.Buffer.PUT, MachinePanel.Buffer.TAKE);
     }
 
     /** Take one down of a kind shown in Flow; hang the main-hand cuts on the first free hooks. */
@@ -123,18 +124,7 @@ final class CuringPanel {
     }
 
     private static boolean hang(FormedMachine m, ServerLevel level, ServerPlayer player) {
-        ItemStack held = player.getMainHandItem();
-        if (!CuringRack.hangable(held)) return false;
-        ChamberRacks racks = ChamberRacks.read(m.data(), level.registryAccess());
-        long today = FoodStacks.today(level);
-        int hung = 0;
-        for (CuringRack rack : racks.all().values()) {
-            while (!held.isEmpty() && rack.hang(held, today)) hung++;
-            if (held.isEmpty()) break;
-        }
-        if (hung == 0) return false;
-        racks.write(m.data(), level.registryAccess());
-        m.changed();
+        if (CuringChamber.hang(m, player.getMainHandItem(), false) == 0) return false;
         level.playSound(null, m.controllerPos(), SoundEvents.CHAIN_PLACE, SoundSource.BLOCKS, 0.8f, 0.9f);
         return true;
     }

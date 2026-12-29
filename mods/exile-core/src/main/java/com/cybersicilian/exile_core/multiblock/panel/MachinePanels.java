@@ -8,6 +8,7 @@ import com.cybersicilian.exile_core.api.CrewAccess;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.multiblock.MultiblockDefinition;
 import com.cybersicilian.exile_core.multiblock.MultiblockTable;
+import com.cybersicilian.exile_core.multiblock.form.Fittings;
 import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
 import com.cybersicilian.exile_core.multiblock.form.FormedMasterBlockEntity;
@@ -34,9 +35,14 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.NeoForge;
@@ -52,7 +58,7 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
  * crew are the kit's own; anything else goes to the host ({@link MachineHost#act}).
  */
 public final class MachinePanels {
-    /** How far from the controller a player may stand and keep the panel. */
+    /** How far from the controller or its plate a player may stand and keep the panel. */
     public static final double REACH = 8;
     static final int REFRESH_TICKS = 10;
     static final int MAX_GHOSTS = 8;
@@ -63,10 +69,12 @@ public final class MachinePanels {
      * The Flow and Recipe bands' acts, which go to the machine's {@link MachinePanelSource#act} (#2582). Flow: {@code arg}
      * is {@link #IN} or {@link #OUT}, {@code value} the buffer's index; {@link #TAKE} takes its stack to the player,
      * {@link #PUT} puts the player's main-hand stack in, {@link #LOCK} locks or frees the slot. Recipe: {@code value} is
-     * the queue index; {@link #PICK} makes it the current recipe, {@link #RECIPE_LOCK} holds or frees the current one,
-     * {@link #RAISE} moves it one place earlier.
+     * the queue index. {@link #PICK} selects the recipe when the host exposes that action. Only declared gestures
+     * are accepted. A sample order uses {@link #ORDER} at a public counter with a rack.
      */
-    public static final String TAKE = "take", PUT = "put", LOCK = "lock", PICK = "pick", RECIPE_LOCK = "recipe_lock", RAISE = "raise";
+    public static final String TAKE = "take", PUT = "put", ORDER = "order", LOCK = "lock", PICK = "pick";
+    /** Retained for source compatibility. No native host offers these actions. */
+    @Deprecated public static final String RECIPE_LOCK = "recipe_lock", RAISE = "raise";
     public static final String IN = "in", OUT = "out";
     /**
      * The Crew band's acts, the kit's own (#2583): {@code arg} is the hand's UUID. {@link #CREW_ON} puts a free hand to
@@ -111,6 +119,7 @@ public final class MachinePanels {
 
     /** Set by the client init so this class never loads client code on a server. */
     public static volatile Consumer<MachinePanel> onShow = p -> {};
+    public static volatile Runnable onRemoved = () -> {};
 
     // Client thread. Every open replaces the entire baseline before any ordered refreshes.
     private static PanelBands received;
@@ -140,7 +149,13 @@ public final class MachinePanels {
         com.cybersicilian.exile_core.multiblock.works.Works.init(modBus);   // the Ledger's Works page (#2553)
         modBus.addListener((RegisterPayloadHandlersEvent e) -> {
             var r = e.registrar("1");
-            e.registrar("2").playToClient(Show.TYPE, Show.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
+            e.registrar("3").playToClient(Show.TYPE, Show.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
+                // Ordinary refreshes never send an empty delta. Zero ends this ordered stream on unform or unload.
+                if (msg.bands.mask() == 0) {
+                    received = null;
+                    onRemoved.run();
+                    return;
+                }
                 received = msg.bands.applyTo(received);
                 onShow.accept(MachinePanelCodec.decode(ctx.player().registryAccess(), received, msg.opens));
             }));
@@ -165,7 +180,8 @@ public final class MachinePanels {
         if (!level.isLoaded(pos)) return Optional.empty();
         var be = level.getBlockEntity(pos);
         if (be instanceof FormedMasterBlockEntity m)
-            return m.definition().equals(FormedMasterBlockEntity.UNFORMED) ? Optional.empty() : Optional.<MachineHost>of(new FormedHost(m));
+            return m.unforming() || m.knownLayout().isEmpty() || m.definition().equals(FormedMasterBlockEntity.UNFORMED)
+                    ? Optional.empty() : Optional.of(new FormedHost(m));
         if (be instanceof MachineHost.Hosted h) return h.machineHost();
         for (MachineHost.Resolver r : RESOLVERS) {
             Optional<MachineHost> found = r.at(level, pos);
@@ -184,11 +200,34 @@ public final class MachinePanels {
      * panel (on the server) and takes the use. Both sides read the plate from the machine's synced data.
      */
     public static boolean opens(FormedMasterBlockEntity master, BlockPos pos, Player player, InteractionHand hand, ItemStack stack) {
-        if (hand != InteractionHand.MAIN_HAND || !stack.isEmpty()) return false;
-        Optional<MachinePlates.Plate> plate = MachinePlates.of(master.data());
+        return usePlate(master, pos, player, hand, stack, null);
+    }
+
+    /** Empty hand on the physical run lever operates it directly. Other hand uses are unchanged. */
+    public static boolean usePlate(FormedMasterBlockEntity master, BlockPos pos, Player player, InteractionHand hand,
+                                   ItemStack stack, @javax.annotation.Nullable BlockHitResult hit) {
+        if (hand != InteractionHand.MAIN_HAND || !stack.isEmpty() || player.isShiftKeyDown()) return false;
+        var plate = MachinePlates.of(master.data());
         if (plate.isEmpty() || !pos.subtract(master.controllerPos()).equals(plate.get().control())) return false;
-        if (player instanceof ServerPlayer sp) open(sp, master);
+        if (player instanceof ServerPlayer sp) {
+            if (hit == null) open(sp, master);
+            else atPlate(sp, new FormedHost(master), plate.get(), hit);
+        }
         return true;
+    }
+
+    static void atPlate(ServerPlayer player, MachineHost host, MachinePlates.Plate plate, BlockHitResult hit) {
+        BlockPos cell = host.controllerPos().offset(plate.control());
+        if (!player.isShiftKeyDown() && cell.equals(hit.getBlockPos())
+                && plate.hitsLever(hit.getDirection(), hit.getLocation().subtract(Vec3.atCenterOf(cell)))
+                && host.settings().contains(MachineSettings.RUN)) {
+            if (player.isSpectator() || !player.isAlive() || !player.getMainHandItem().isEmpty()
+                    || !player.canInteractWithBlock(cell, 1.0) || !player.level().mayInteract(player, cell)) return;
+            int next = 1 - MachineSettings.get(host, MachineSettings.RUN);
+            MachineSettings.set(host, MachineSettings.RUN, next);
+            host.refreshPlate();
+            player.level().playSound(null, cell, SoundEvents.LEVER_CLICK, SoundSource.BLOCKS, 0.3f, next == 0 ? 0.6f : 0.5f);
+        } else open(player, host);
     }
 
     /** Opens a formed machine's panel for {@code player} and keeps it current. */
@@ -217,6 +256,8 @@ public final class MachinePanels {
             ServerPlayer player = server.getPlayerList().getPlayer(e.getKey());
             Optional<MachineHost> master = player == null ? Optional.empty() : watched(player, e.getValue().at);
             if (master.isEmpty()) {
+                if (player != null && e.getValue().sent != null)
+                    ToClient.send(player, new Show(new PanelBands(new byte[PanelBands.COUNT][]), false));
                 it.remove();
                 continue;
             }
@@ -228,9 +269,18 @@ public final class MachinePanels {
     /** The host at {@code at}, if it still stands (formed, placed) in the player's level and within reach. */
     private static Optional<MachineHost> watched(ServerPlayer player, GlobalPos at) {
         ServerLevel level = player.serverLevel();
-        if (!level.dimension().equals(at.dimension())) return Optional.empty();
-        if (player.distanceToSqr(Vec3.atCenterOf(at.pos())) > REACH * REACH) return Optional.empty();
+        if (!player.isAlive() || !level.dimension().equals(at.dimension())) return Optional.empty();
+        if (!inReach(player, at.pos())) return Optional.empty();
         return host(level, at.pos());
+    }
+
+    /** Keep an edge-mounted plate usable on large frames. The client and server use the same synced offset. */
+    public static boolean inReach(Player player, BlockPos pos) {
+        if (player.distanceToSqr(Vec3.atCenterOf(pos)) <= REACH * REACH) return true;
+        var level = player.level();
+        if (!level.isLoaded(pos) || !(level.getBlockEntity(pos) instanceof FormedMasterBlockEntity master)) return false;
+        return MachinePlates.of(master.data()).map(plate ->
+                player.distanceToSqr(Vec3.atCenterOf(pos.offset(plate.control()))) <= REACH * REACH).orElse(false);
     }
 
     private static void act(ServerPlayer player, Act msg) {
@@ -242,7 +292,7 @@ public final class MachinePanels {
             return;
         }
         Optional<MachineHost> found = watched(player, at);
-        if (found.isEmpty()) return;
+        if (found.isEmpty() || player.isSpectator() || !player.isAlive()) return;
         MachineHost host = found.get();
         switch (msg.action()) {
             case SETTING -> host.settings().stream().filter(d -> d.id().equals(msg.arg())).findFirst()
@@ -259,7 +309,7 @@ public final class MachinePanels {
             }
             case GHOST -> {
                 if (host instanceof FormedHost formed)
-                    com.cybersicilian.exile_core.multiblock.form.Fittings.preview(formed.machine(), player);
+                    Fittings.preview(formed.machine(), player);
                 List<UpgradeSearch.Pos> open = upgrades(host).open();
                 int shown = 0;
                 for (UpgradeSearch.Pos p : open) {
@@ -273,7 +323,15 @@ public final class MachinePanels {
                 if (msg.action().equals(CREW_ON)) CrewAccess.get().assign(player, cell, who);
                 else CrewAccess.get().release(player, cell, who);
             }));
-            default -> host.act(player, msg.action(), msg.arg(), msg.value());
+            case PICK -> {
+                var recipe = host.recipe();
+                if (recipe.selectable() && msg.value() >= 0 && msg.value() < recipe.queue().size())
+                    host.act(player, msg.action(), msg.arg(), msg.value());
+            }
+            case TAKE, PUT, LOCK, ORDER -> {
+                if (permitted(host.flow(), msg)) host.act(player, msg.action(), msg.arg(), msg.value());
+            }
+            default -> { return; }
         }
         host.refreshPlate();
         watch.send(player, common(host), false);
@@ -292,7 +350,7 @@ public final class MachinePanels {
         Optional<BlockPos> cell = h.workCell();
         var panel = new MachinePanel(h.controllerPos(), h.name(), h.era(), h.state(), h.gauges(), h.flow(), h.recipe(),
                 MachineSettings.shown(h, h.settings()), upgradeBand(h), List.of(),
-                cell.isPresent() && CrewAccess.any(), MachineRecord.series(h), h.jobs(), false);
+                cell.isPresent() && CrewAccess.any(), MachineRecord.series(h), h.jobs(), h.ports(), false);
         return new Common(MachinePanelCodec.encode(h.level().registryAccess(), panel), cell);
     }
 
@@ -346,7 +404,7 @@ public final class MachinePanels {
         MultiblockDefinition.UpgradeSpec spec = host.upgradeSpec();
         if (spec.slots() == 0 || !(host.level() instanceof ServerLevel level)) return UpgradeSearch.Result.NONE;
         if (host instanceof FormedHost formed) {
-            var profile = com.cybersicilian.exile_core.multiblock.form.Fittings.of(formed.machine());
+            var profile = Fittings.of(formed.machine());
             var external = MachineUpgrades.read(level, host.footprint(), spec.slots(), spec.act(), profile::accepts);
             return com.cybersicilian.exile_core.multiblock.form.FrameComponent.apply(formed.machine(), external);
         }
@@ -361,31 +419,79 @@ public final class MachinePanels {
     private static MachinePanel.Upgrades upgradeBand(MachineHost machine) {
         MultiblockDefinition.UpgradeSpec spec = machine.upgradeSpec();
         if (spec.slots() == 0) return MachinePanel.Upgrades.NONE;
-        UpgradeSearch.Result r = upgrades(machine);
-        List<MachinePanel.Fitted> fitted = new ArrayList<>(r.found().size());
-        for (UpgradeSearch.Found f : r.found()) {
-            BlockPos p = new BlockPos(f.pos().x(), f.pos().y(), f.pos().z());
-            String kind = f.upgrade().kind();
-            fitted.add(new MachinePanel.Fitted(new ItemStack(machine.level().getBlockState(p).getBlock()), figure(f.upgrade().effect()),
-                    Component.translatableWithFallback("exile_core.machine.upgrade." + kind, kind)));
-        }
+        // Share the search that actually determines a formed machine's effects. Opening a panel must not rescan
+        // a large frame on every refresh or load a neighbouring chunk to describe a socket.
+        var body = machine instanceof FormedHost f && f.machine() instanceof FormedMasterBlockEntity master ? master.body() : null;
+        UpgradeSearch.Result r = body != null && body.upgrades() != null ? body.upgrades() : upgrades(machine);
+        var fitted = fittings(machine, r.found());
+        var rejected = fittings(machine, r.overGrade());
+        List<Component> accepts = machine instanceof FormedHost formed
+                ? Fittings.of(formed.machine()).accepts().stream().sorted().map(MachinePanels::kindName).toList() : List.of();
         // the grade the search used (#2602): the machine's act lifted by its cores' acts, not their reach
-        int grade = machine.level() instanceof ServerLevel level ? MachineUpgrades.grade(level, machine.footprint(), spec.act()) : spec.act();
-        return new MachinePanel.Upgrades(fitted, r.open().size(), spec.slots(), grade);
+        int grade = body != null && body.upgrades() != null ? body.grade() : machine.level() instanceof ServerLevel level
+                ? MachineUpgrades.grade(level, machine.footprint(), spec.act()) : spec.act();
+        int budget = spec.slots();
+        for (var f : r.found()) if (f.upgrade().effect().extender()) budget += UpgradeSearch.EXTENDER_SLOTS;
+        int open = 0;
+        if (r.found().size() < budget) {
+            var pos = new BlockPos.MutableBlockPos();
+            for (var site : r.open()) {
+                pos.set(site.x(), site.y(), site.z());
+                if (machine.level().isLoaded(pos) && machine.level().getBlockState(pos).canBeReplaced()) open++;
+            }
+        }
+        return new MachinePanel.Upgrades(fitted, open, budget, grade, rejected, accepts);
     }
 
-    /** An upgrade's leading figure, signed, as a percentage ("+50%"), or chambers as "+1"; "" for an extender. */
-    static String figure(UpgradeEffect e) {
-        if (e.speed() != 0) return percent(e.speed());
-        if (e.efficiency() != 0) return percent(e.efficiency());
-        if (e.capacity() != 0) return percent(e.capacity());
-        if (e.chambers() != 0) return "+" + e.chambers();
-        if (e.yield() != 0) return percent(e.yield());
-        return "";
+    private static Component kindName(String kind) {
+        return Component.translatableWithFallback("exile_core.machine.upgrade." + kind, kind.replace('_', ' '));
+    }
+
+    private static List<MachinePanel.Fitted> fittings(MachineHost host, List<UpgradeSearch.Found> found) {
+        var result = new ArrayList<MachinePanel.Fitted>();
+        for (var fit : found) {
+            BlockPos at = new BlockPos(fit.pos().x(), fit.pos().y(), fit.pos().z());
+            if (!host.level().isLoaded(at)) continue;
+            var block = host.level().getBlockState(at);
+            if (block.isAir()) continue;
+            var u = fit.upgrade();
+            result.add(new MachinePanel.Fitted(new ItemStack(block.getBlock()), kindName(u.kind()), at, u.act(), effects(u.effect())));
+            if (result.size() == MachinePanelCodec.MAX) break;
+        }
+        return List.copyOf(result);
+    }
+
+    static List<MachinePanel.Quantity> effects(UpgradeEffect e) {
+        var lines = new ArrayList<MachinePanel.Quantity>(2);
+        if (e.speed() != 0) lines.add(effect(Items.CLOCK, percent(e.speed()), "speed"));
+        if (e.efficiency() != 0) lines.add(effect(Items.COAL, percent(e.efficiency()), "efficiency"));
+        if (e.capacity() != 0) lines.add(effect(Items.BARREL, percent(e.capacity()), "capacity"));
+        if (e.chambers() != 0) lines.add(effect(Items.FURNACE, "+" + e.chambers(), "processing"));
+        if (e.yield() != 0) lines.add(effect(Items.GOLD_NUGGET, percent(e.yield()), "yield"));
+        if (e.extender()) lines.add(effect(Items.CHAIN, "+" + UpgradeSearch.EXTENDER_SLOTS, "extender"));
+        return List.copyOf(lines);
+    }
+
+    private static MachinePanel.Quantity effect(Item item, String value, String kind) {
+        return new MachinePanel.Quantity(new ItemStack(item), Component.literal(value), kindName(kind));
     }
 
     private static String percent(double share) {
         long p = Math.round(share * 100);
         return (p > 0 ? "+" : "") + p + "%";
+    }
+
+    /** Resolve against current stock, even for a stale client or another player changing the same machine. */
+    static boolean permitted(MachinePanel.Flow flow, Act msg) {
+        var side = IN.equals(msg.arg()) ? flow.in() : OUT.equals(msg.arg()) ? flow.out() : List.<MachinePanel.Buffer>of();
+        if (msg.value() < 0 || msg.value() >= side.size()) return false;
+        var buffer = side.get(msg.value());
+        return switch (msg.action()) {
+            case TAKE -> buffer.allows(MachinePanel.Buffer.TAKE) && !buffer.stack().isEmpty();
+            case PUT -> buffer.allows(MachinePanel.Buffer.PUT);
+            case LOCK -> buffer.allows(MachinePanel.Buffer.LOCK);
+            case ORDER -> buffer.allows(MachinePanel.Buffer.ORDER);
+            default -> false;
+        };
     }
 }

@@ -1,4 +1,4 @@
-# Fittings and inspection
+# Fittings and Inspection
 
 Crouch and look at a formed machine with a forming hammer. Its fitting ghosts show the part and position. A mark
 identifies an installed part. An obstruction gets a placement warning. Hold the specific fitting instead to
@@ -28,7 +28,41 @@ reads the target face and an adjacent core repeats its capabilities. The service
 upgrade search as a local modifier. Hand processes accept a speed cap. A chute on the service core transfers
 between opposed faces, while a chute directly on a marked fitting collects from that machine.
 
-## Other structures
+## Connecting a Machine
+
+Open **Ports** and select a connection to see its position on the machine for ten seconds. Coordinates
+are block offsets from the controller in world axes after rotation. Sort by the coordinates for the
+nearest connections first. A direct port marks a working part. An open socket marks the adjacent space
+where a fitting belongs. A fitted socket has the required block. A blocked socket needs clearing. These
+marks describe the machine and its fittings. The attached transport controls its own route and filters.
+
+| Destination | Supply | Collect |
+| --- | --- | --- |
+| Hand machine with a product | Feed the plate from a hopper, funnel, item pipe or storage bus | Pull from the bed, or fit a Create chute for direct delivery |
+| Treatment station | Feed its reagent and fit a stone pressure plate | One living player must crouch alone on the plate. An active dose prevents another charge |
+| Kiln and bloomery | Use the hatch or taphole inventory | The station’s own item rules apply |
+| Power Loom | Insert yarn at the warp and drive the shaft | Extract cloth |
+| Sintering Furnace | Feed powder to the press, argon to Gas and FE to Power | Take ingots from Output |
+| Curing Chamber and Fish Weir | Hang cuts at the beam or let the weir trap a catch | Extract cured cuts at the wall or fish from the basket |
+| Great Cauldron and Heartblood Circle | Fill the water supply at the firebox or pipe blood into the chalices | Use the vat or altar for the final operation |
+| Fusion Reactor | Couple the breeder to Fuel and aim the ignition beam at the laser port. Automatic ignition starts disabled | Take FE from Power |
+| Grand Assembly | Put supplies on the bench shelf | The grid and press still do the assembly |
+| Storehouse | Fit a rack above an unowned fixed stockpile desk | The counter accepts and supplies up to 16 items per operation. Private stock stays closed |
+| Factory Hall | Connect to a paired wall or roof port of the matching type | The opposite side of that pair reaches the room. Crouch with an empty hand to inspect the controller while keeping the doorway usable |
+
+A hand stroke and an automatic stroke share payment, clearance and recovery. On automatic delivery a
+full bed or chute leaves the cost in the inlet. Hold pauses work. The redstone setting chooses when to
+run. A transfer-only redstone setting gates transport at that host. The panel shows the enabled action on
+each stock slot. Machines that need a fluid, power or a shaft show those connections separately. A
+[Machine Core](machine-services.md) can extend a compatible face. Chests and pipes still obey that face’s
+direction, filtering and capacity.
+
+For mod integrations, query the matching NeoForge item, fluid or energy capability on the named part.
+Simulate before committing and keep any remainder. Reacquire a connection on invalidation. The machine can
+unform, lose a fitting, change ownership or unload between calls. Shaft, beam and treatment connections
+use their own physical rules.
+
+## Other Structures
 
 The hammer reads native Oritech core and socket positions and the next refinery module. The mod owns formation
 and yields. Factory Hall and Storehouse use their own wall patterns. Ladder stations show built rank, connected
@@ -70,6 +104,7 @@ assets. The server supplies the mount coordinates and stroke samples through the
 
 | Key | Meaning |
 | --- | --- |
+| `ports` | Named part to connection kinds. Use `item_in`, `item_out`, `items`, `fluid_in`, `fluid_out`, `fluid`, `power_in`, `power_out` or a specialist role in `MachinePanel.Link`. Listings describe existing handlers. They grant no transfer rights. `StockMachine` derives its item connections from its actual `StockPort`. |
 | `instrument`, optional `gauge` | Named part and zero-based gauge index on the plate. Analog readers get 0–15 for its value. Other cells report idle 1, working 5, starved 9, blocked 12 or hot 15. A watched controller reports 1 plus its fitted count up to 15 while formed. |
 | `mounts` | Each entry names a unique `role`, a `part`, a local `face` and a full block ID. Roles are `laser`, `acid`, `deliver`, `patient`, `dispatch`, `chime`, `brake`, `release`, `gutter` and `exhaust`. Job logic owns the capability. |
 | `accepts` | Optional list of ordinary upgrade kinds, filtered before slot accounting. Hand machines use speed and extender. An absent or empty list preserves the general search. |

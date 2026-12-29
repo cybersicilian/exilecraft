@@ -6,16 +6,17 @@ import com.cybersicilian.exile_core.cue.Tell;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.multiblock.MultiblockTable;
 import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
-import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
 import com.cybersicilian.exile_core.multiblock.form.FormedEnergyFaces;
 import com.cybersicilian.exile_core.multiblock.form.FormedFluidFaces;
-import com.cybersicilian.exile_core.multiblock.form.FormedItemFaces;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
 import com.cybersicilian.exile_core.multiblock.form.FormedStock;
-import com.cybersicilian.exile_core.multiblock.form.FormedTableFace;
+import com.cybersicilian.exile_core.multiblock.form.StockMachine;
+import com.cybersicilian.exile_core.multiblock.form.StockPort;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanels;
 import com.cybersicilian.exile_core.multiblock.panel.MachineRecord;
 import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
+import com.cybersicilian.exile_core.multiblock.panel.PanelReadings;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -63,7 +64,7 @@ import net.neoforged.neoforge.fluids.FluidUtil;
  * </ul>
  * Unformed, the press's powder and the chute's ingots drop; the argon and the charge are lost with the frame.
  */
-public final class SinteringFurnace implements FormedBehaviour {
+public final class SinteringFurnace implements StockMachine {
     public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "sintering_furnace");
     public static final String GAS = "gas", PRESS = "press", OUTPUT = "output", POWER = "power";
     public static final TagKey<Fluid> ARGON = TagKey.create(Registries.FLUID, ResourceLocation.fromNamespaceAndPath("c", "argon"));
@@ -88,8 +89,6 @@ public final class SinteringFurnace implements FormedBehaviour {
             FormBehaviours.register(ID, INSTANCE);
             FormedFluidFaces.register(INSTANCE, (m, level, part) -> GAS.equals(part) ? gasTank(m) : null);
             FormedEnergyFaces.register(INSTANCE, (m, level, part) -> POWER.equals(part) ? charge(m) : null);
-            FormedItemFaces.register(INSTANCE, (m, level, part) -> OUTPUT.equals(part)
-                    ? new FormedTableFace(() -> stock(m), s -> save(m, s), OUTPUT_SLOTS) : null);
         }
     }
 
@@ -208,10 +207,17 @@ public final class SinteringFurnace implements FormedBehaviour {
 
     /** Loads what of {@code stack} the press takes (only sinterable powder); returns how many went in. */
     public static int load(FormedMachine m, FormedStock s, ItemStack stack) {
-        if (match(stack).isEmpty()) return 0;
-        int moved = s.load(stack, MachinePanels.upgrades(m).stats().scaled(PRESS_CAP));
-        if (moved > 0) save(m, s);
+        int moved = INSTANCE.ports(m).load(s, stack, false);
         return moved;
+    }
+
+    @Override public StockPort ports(FormedMachine m) {
+        return new StockPort(PRESS, OUTPUT, OUTPUT_SLOTS, () -> stock(m), s -> save(m, s),
+                item -> match(item).isPresent(), () -> MachinePanels.upgrades(m).stats().scaled(PRESS_CAP));
+    }
+
+    @Override public float progress(FormedMachine m) {
+        return PanelReadings.progress(m, NEXT, baseTicks());
     }
 
     @Override
@@ -223,7 +229,7 @@ public final class SinteringFurnace implements FormedBehaviour {
         long now = level.getGameTime();
         if (Math.floorMod(now + m.controllerPos().asLong(), CHECK_TICKS) != 0 || now < m.data().getLong(NEXT)) return;
         var ups = MachinePanels.upgrades(m).stats();
-        m.data().putLong(NEXT, now + ups.ticks(baseTicks()));
+        PanelReadings.schedule(m, NEXT, now, ups.ticks(baseTicks()));
         if (MachineSettings.running(m)) sinter(m, ups.jobs());
     }
 
@@ -256,7 +262,7 @@ public final class SinteringFurnace implements FormedBehaviour {
     @Override
     public void formed(FormedMachine m) {
         save(m, FormedStock.empty(OUTPUT_SLOTS));
-        m.data().putLong(NEXT, m.level().getGameTime() + baseTicks());
+        PanelReadings.schedule(m, NEXT, m.level().getGameTime(), baseTicks());
     }
 
     @Override
@@ -273,5 +279,29 @@ public final class SinteringFurnace implements FormedBehaviour {
     static Optional<ItemStack> firstOutput(FormedMachine m) {
         List<ItemStack> t = stock(m).table();
         return t.isEmpty() ? Optional.empty() : Optional.of(t.get(0).copy());
+    }
+
+    @Override public List<MachinePanel.Gauge> gauges(FormedMachine m) {
+        return PanelReadings.supplies(gasTank(m), charge(m), "argon");
+    }
+
+    @Override public MachinePanel.State state(FormedMachine m) {
+        if (!MachineSettings.running(m)) return MachineSettings.stopped(m);
+        var stock = stock(m);
+        var job = match(stock.kind()).orElse(null);
+        if (job == null) return PanelReadings.need(m, PRESS, Items.AIR, "powder");
+        if (stock.count() < job.inCount()) return PanelReadings.need(m, PRESS, stock.kind().getItem(),
+                "short", job.inCount() - stock.count(), stock.kind().getHoverName());
+        if (!stock.fits(List.of(job.output()))) return PanelReadings.full(m, OUTPUT);
+        if (argon(m) < job.argonMb()) return PanelReadings.need(m, GAS, Items.BUCKET, "argon_low", job.argonMb());
+        if (charge(m).getEnergyStored() < job.fe()) return PanelReadings.need(m, POWER, Items.REDSTONE, "fe_low", job.fe());
+        return PanelReadings.making(job.output());
+    }
+
+    @Override public MachinePanel.Recipe recipe(FormedMachine m) {
+        var input = stock(m).kind();
+        return match(input).map(job -> PanelReadings.batch(input.copyWithCount(job.inCount()), job.output(),
+                PanelReadings.period(m, baseTicks()), PanelReadings.stats(m).jobs(), job.fe(), job.argonMb(), "argon"))
+                .orElse(MachinePanel.Recipe.NONE);
     }
 }

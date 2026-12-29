@@ -56,7 +56,8 @@ final class SiloPanel {
         ItemStack shown = s.kind().isEmpty() ? ItemStack.EMPTY : s.kind().copyWithCount(Math.max(1, Math.min(s.count(), 99)));
         MachinePanel.Buffer bin = new MachinePanel.Buffer(shown, fill, Cue.Gauge.FILL.tint, s.locked(),
                 Component.translatable(KEY + "flow.bin", s.count(), cap));
-        return new MachinePanel.Flow(List.of(bin), fill, List.of());
+        return new MachinePanel.Flow(List.of(bin), fill, List.of())
+                .controls(MachinePanel.Buffer.TAKE | MachinePanel.Buffer.PUT | MachinePanel.Buffer.LOCK, 0);
     }
 
     /** Take a stack, pour the main hand in, or lock the bin to its grain. */

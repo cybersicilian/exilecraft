@@ -1,22 +1,24 @@
 package com.cybersicilian.exile_core.multiblock.storehouse;
 
-import net.minecraft.world.phys.shapes.VoxelShape;
-import net.minecraft.world.phys.shapes.Shapes;
-import net.minecraft.world.phys.shapes.CollisionContext;
-import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.InteractionResult;
-import com.cybersicilian.exile_core.part.Turned;
 import com.cybersicilian.exile_core.multiblock.MultiblockControllerBlock;
 import com.cybersicilian.exile_core.multiblock.MultiblockControllerBlockEntity;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanels;
+import com.cybersicilian.exile_core.part.Turned;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
  * The storehouse's controller: set into the wall of a storehouse built to {@code data/exile_core/exile/multiblocks/storehouse.json}.
@@ -55,7 +57,9 @@ public final class StorehouseControllerBlock extends MultiblockControllerBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!level.isClientSide() && level.getBlockEntity(pos) instanceof StorehouseControllerBlockEntity be) be.ring();
-        return super.useWithoutItem(state, level, pos, player, hit);
+        var result = super.useWithoutItem(state, level, pos, player, hit);
+        if (player instanceof ServerPlayer sp && player.getMainHandItem().isEmpty()) MachinePanels.open(sp, pos);
+        return result;
     }
 
     @Override

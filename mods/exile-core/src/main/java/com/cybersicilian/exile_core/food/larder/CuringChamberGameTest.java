@@ -37,6 +37,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -96,8 +97,17 @@ public final class CuringChamberGameTest {
             behaviour.use(master, CuringChamber.HOOKS, player, InteractionHand.MAIN_HAND, ItemStack.EMPTY, hit);
             h.assertFalse(player.getInventory().items.stream().anyMatch(s -> s.is(Items.BEEF)), "set to cured only, an uncured cut stays up");
             MachineSettings.set(master, CuringPanel.TAKE, 0);
+            var feed = level.getCapability(Capabilities.ItemHandler.BLOCK, controller, Direction.UP);
+            var out = level.getCapability(Capabilities.ItemHandler.BLOCK, wall, Direction.DOWN);
+            var cut = new ItemStack(Items.BEEF);
+            cut.set(Pelts.SALTED.get(), Unit.INSTANCE);
+            h.assertTrue(feed != null && out != null && feed.insertItem(0, raw, false).getCount() == 2
+                    && feed.insertItem(0, cut, true).isEmpty() && cut.getCount() == 1, "automatic curing inputs");
+            h.assertTrue(out.extractItem(0, 1, false).isEmpty(), "raw cut escaped despite the cure gate");
 
             CuringChamber.advance(master, FoodStacks.today(level) + 3, () -> Spoilage.Storage.CELLAR);
+            var ready = out.extractItem(0, 1, true);
+            h.assertTrue(ready.is(Items.BEEF) && ready.has(ExileFood.CURED.get()), "missing cured preview");
             behaviour.use(master, CuringChamber.HOOKS, player, InteractionHand.MAIN_HAND, ItemStack.EMPTY, hit);
             h.assertTrue(player.getInventory().items.stream().anyMatch(s -> s.is(Items.BEEF) && s.has(ExileFood.CURED.get())),
                     "three cellar days cure a cut and it comes down Cured");

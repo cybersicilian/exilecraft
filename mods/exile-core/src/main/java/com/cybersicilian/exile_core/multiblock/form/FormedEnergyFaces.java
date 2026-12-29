@@ -1,7 +1,7 @@
 package com.cybersicilian.exile_core.multiblock.form;
 
-import com.cybersicilian.exile.rules.multiblock.form.FormLayout;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.multiblock.LivePorts;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import javax.annotation.Nullable;
@@ -51,14 +51,11 @@ public final class FormedEnergyFaces {
 
     @Nullable
     static IEnergyStorage at(@Nullable Level level, BlockPos pos) {
-        if (FACES.isEmpty() || !(level instanceof ServerLevel server)) return null;
-        FormedMasterBlockEntity m = FormedParts.master(level, pos).orElse(null);
-        if (m == null) return null;
-        Face face = FormBehaviours.of(m.definition()).map(FACES::get).orElse(null);
-        if (face == null) return null;
-        BlockPos o = pos.subtract(m.controllerPos());
-        String part = m.knownLayout().flatMap(l -> l.partAt(o.getX(), o.getY(), o.getZ())).map(FormLayout.PartCell::part).orElse("");
-        return part.isEmpty() ? null : face.at(m, server, part);
+        var link = FormedConnection.at(level, pos);
+        if (link == null) return null;
+        Face face = FACES.get(link.behaviour());
+        var handler = face == null ? null : face.at(link.master(), link.level(), link.part());
+        return handler == null ? null : new LivePorts.Energy(new LivePorts.Bound<>(handler, link::open));
     }
 
     /**

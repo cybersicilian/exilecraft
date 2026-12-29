@@ -13,6 +13,7 @@ import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
 import com.cybersicilian.exile_core.multiblock.form.FormTable;
 import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
+import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -94,6 +95,12 @@ public final class GreenhouseGameTest {
             h.assertTrue(grows(level, inside, wheat) == 0, "a cold stove lets the frost stop the wheat inside");
 
             ItemStack coal = new ItemStack(Items.COAL, 4);
+            var feed = GreenhouseBehaviour.fuel(machine, level);
+            h.assertTrue(feed.insertItem(0, coal, true).getCount() == 3 && coal.getCount() == 4
+                    && machine.data().getLong(GreenhouseBehaviour.BURNS_UNTIL) == 0, "fuel preview warmed a cold stove");
+            MachineSettings.set(machine, MachineSettings.RUN, 1);
+            h.assertTrue(feed.insertItem(0, coal, false).getCount() == 4, "held stove consumed fuel");
+            MachineSettings.set(machine, MachineSettings.RUN, 0);
             behaviour.use(machine, GreenhouseBehaviour.STOVE, player, InteractionHand.MAIN_HAND, coal,
                     new BlockHitResult(Vec3.atCenterOf(stove), Direction.SOUTH, stove, false));
             h.assertTrue(coal.getCount() == 3, "the stove takes one coal");

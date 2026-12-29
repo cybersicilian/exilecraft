@@ -1,6 +1,5 @@
 package com.cybersicilian.exile_core.crafting;
 
-import com.cybersicilian.exile_core.multiblock.service.ServiceWork;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.crafting.HeartbloodMessages.Action;
 import com.cybersicilian.exile_core.crafting.HeartbloodMessages.Cast;
@@ -9,9 +8,14 @@ import com.cybersicilian.exile_core.crafting.HeartbloodMessages.Spell;
 import com.cybersicilian.exile_core.crafting.HeartbloodMessages.State;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Tell;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
 import com.cybersicilian.exile_core.multiblock.form.FormedMasterBlockEntity;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanelSource;
+import com.cybersicilian.exile_core.multiblock.panel.PanelReadings;
+import com.cybersicilian.exile_core.multiblock.service.ServiceWork;
 import com.cybersicilian.exile_core.net.ToClient;
 import com.cybersicilian.exile_core.progress.Acts;
 import com.cybersicilian.exile_core.spellcraft.Spellcraft;
@@ -21,7 +25,6 @@ import java.util.Map;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
-import com.cybersicilian.exile_core.cue.Why;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -47,7 +50,7 @@ import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /** The controller saves blood, soul and rod charges. Incomplete channels return their draw to the caster’s bar. */
-public final class HeartbloodCircle implements FormedBehaviour {
+public final class HeartbloodCircle implements FormedBehaviour, MachinePanelSource {
     public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "heartblood_circle");
     public static final String KEY = "exile_core.heartblood.";
     private record Channel(FormedMasterBlockEntity master, CraftingStumpBlockEntity tray,
@@ -462,5 +465,18 @@ public final class HeartbloodCircle implements FormedBehaviour {
         HeartbloodEffects.release(p,pos,c.action);
         Cue.glance(p,pos,Cue.Gauge.PROGRESS,1,new ItemStack(c.spell.pattern().get(0)));
         return State.DONE;
+    }
+
+    @Override public List<MachinePanel.Gauge> gauges(FormedMachine m) {
+        return List.of(PanelReadings.gauge(Cue.Gauge.FILL, Items.GLASS_BOTTLE, ChaliceInlet.amount(m),
+                        4L * RitualRules.CUP_MB, "mb", "blood"),
+                PanelReadings.count(Items.FLOWER_POT, Integer.bitCount(cups(m)), 4, "cups"));
+    }
+
+    @Override public MachinePanel.State state(FormedMachine m) {
+        if (channels.values().stream().anyMatch(c -> c.master == m))
+            return PanelReadings.state(MachinePanel.Kind.WORKING, "channel");
+        if (cups(m) == 0) return PanelReadings.need(m, "chalice", Items.AIR, "pour");
+        return PanelReadings.state(MachinePanel.Kind.IDLE, "ritual").pointing(m.controllerPos().above(), ItemStack.EMPTY);
     }
 }

@@ -6,16 +6,17 @@ import com.cybersicilian.exile_core.cue.Tell;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.multiblock.MultiblockTable;
 import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
-import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
 import com.cybersicilian.exile_core.multiblock.form.FormedEnergyFaces;
 import com.cybersicilian.exile_core.multiblock.form.FormedFluidFaces;
-import com.cybersicilian.exile_core.multiblock.form.FormedItemFaces;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
 import com.cybersicilian.exile_core.multiblock.form.FormedStock;
-import com.cybersicilian.exile_core.multiblock.form.FormedTableFace;
+import com.cybersicilian.exile_core.multiblock.form.StockMachine;
+import com.cybersicilian.exile_core.multiblock.form.StockPort;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanels;
 import com.cybersicilian.exile_core.multiblock.panel.MachineRecord;
 import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
+import com.cybersicilian.exile_core.multiblock.panel.PanelReadings;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import java.util.List;
@@ -61,7 +62,7 @@ import net.neoforged.neoforge.fluids.FluidUtil;
  * </ul>
  * Unformed, the washer's ore and the column's dust drop; the acid and the charge are lost with the frame.
  */
-public final class DissolvingPlant implements FormedBehaviour {
+public final class DissolvingPlant implements StockMachine {
     public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "dissolving_plant");
     public static final String TANK = "tank", WASHER = "washer", COLUMN = "column", POWER = "power";
     public static final TagKey<Fluid> ACID = TagKey.create(Registries.FLUID, ResourceLocation.fromNamespaceAndPath("c", "hydrochloric_acid"));
@@ -87,8 +88,6 @@ public final class DissolvingPlant implements FormedBehaviour {
             FormBehaviours.register(ID, INSTANCE);
             FormedFluidFaces.register(INSTANCE, (m, level, part) -> TANK.equals(part) ? tank(m) : null);
             FormedEnergyFaces.register(INSTANCE, (m, level, part) -> POWER.equals(part) ? charge(m) : null);
-            FormedItemFaces.register(INSTANCE, (m, level, part) -> COLUMN.equals(part)
-                    ? new FormedTableFace(() -> stock(m), s -> save(m, s), COLUMN_SLOTS) : null);
         }
     }
 
@@ -197,10 +196,17 @@ public final class DissolvingPlant implements FormedBehaviour {
 
     /** Loads what of {@code stack} the washer takes (only ore that dissolves); how many went in. */
     public static int load(FormedMachine m, FormedStock s, ItemStack stack) {
-        if (product(stack).isEmpty()) return 0;
-        int moved = s.load(stack, MachinePanels.upgrades(m).stats().scaled(WASHER_CAP));
-        if (moved > 0) save(m, s);
+        int moved = INSTANCE.ports(m).load(s, stack, false);
         return moved;
+    }
+
+    @Override public StockPort ports(FormedMachine m) {
+        return new StockPort(WASHER, COLUMN, COLUMN_SLOTS, () -> stock(m), s -> save(m, s),
+                item -> !product(item).isEmpty(), () -> MachinePanels.upgrades(m).stats().scaled(WASHER_CAP));
+    }
+
+    @Override public float progress(FormedMachine m) {
+        return PanelReadings.progress(m, NEXT, BASE_TICKS);
     }
 
     @Override
@@ -212,7 +218,7 @@ public final class DissolvingPlant implements FormedBehaviour {
         long now = level.getGameTime();
         if (Math.floorMod(now + m.controllerPos().asLong(), CHECK_TICKS) != 0 || now < m.data().getLong(NEXT)) return;
         var ups = MachinePanels.upgrades(m).stats();
-        m.data().putLong(NEXT, now + ups.ticks(BASE_TICKS));
+        PanelReadings.schedule(m, NEXT, now, ups.ticks(BASE_TICKS));
         if (MachineSettings.running(m)) dissolve(m, ups.jobs());
     }
 
@@ -243,7 +249,7 @@ public final class DissolvingPlant implements FormedBehaviour {
     @Override
     public void formed(FormedMachine m) {
         save(m, FormedStock.empty(COLUMN_SLOTS));
-        m.data().putLong(NEXT, m.level().getGameTime() + BASE_TICKS);
+        PanelReadings.schedule(m, NEXT, m.level().getGameTime(), BASE_TICKS);
     }
 
     @Override
@@ -260,5 +266,26 @@ public final class DissolvingPlant implements FormedBehaviour {
     static Optional<ItemStack> firstDust(FormedMachine m) {
         List<ItemStack> t = stock(m).table();
         return t.isEmpty() ? Optional.empty() : Optional.of(t.get(0).copy());
+    }
+
+    @Override public List<MachinePanel.Gauge> gauges(FormedMachine m) {
+        return PanelReadings.supplies(tank(m), charge(m), "acid");
+    }
+
+    @Override public MachinePanel.State state(FormedMachine m) {
+        if (!MachineSettings.running(m)) return MachineSettings.stopped(m);
+        var stock = stock(m);
+        var dust = product(stock.kind());
+        if (dust.isEmpty()) return PanelReadings.need(m, WASHER, Items.AIR, "ore");
+        if (!stock.fits(List.of(dust))) return PanelReadings.full(m, COLUMN);
+        if (acid(m) < acidPerOre()) return PanelReadings.need(m, TANK, Items.BUCKET, "acid_low", acidPerOre());
+        if (charge(m).getEnergyStored() < fePerOre()) return PanelReadings.need(m, POWER, Items.REDSTONE, "fe_low", fePerOre());
+        return PanelReadings.making(dust);
+    }
+
+    @Override public MachinePanel.Recipe recipe(FormedMachine m) {
+        var ore = stock(m).kind();
+        return PanelReadings.batch(ore, product(ore), PanelReadings.period(m, BASE_TICKS),
+                BATCH * PanelReadings.stats(m).jobs(), fePerOre(), acidPerOre(), "acid");
     }
 }

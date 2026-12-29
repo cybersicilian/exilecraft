@@ -4,11 +4,14 @@ import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.api.MockPlayers;
 import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
 import java.util.List;
+import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
+import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -73,7 +76,8 @@ public final class HandProcessGameTest {
                         }
                     }
                     boolean riddle = id.getPath().equals("gravel_riddle");
-                    if (riddle) h.assertFalse(credit.isDone(), "forming or refusing awarded work credit");
+                    automate(h, job, master);
+                    if (riddle) h.assertFalse(credit.isDone(), "forming, refusing or automating awarded work credit");
                     int before = job.result() instanceof HandProcess.Product p ? player.getInventory().countItem(p.item()) : 0;
                     FormGameTest.useOn(level, stroke, player, pay);
                     h.assertTrue(pay.getCount() == job.cost(), id + " incorrect charge");
@@ -101,5 +105,67 @@ public final class HandProcessGameTest {
         } finally {
             MockPlayers.leave(player);
         }
+    }
+
+    private static void automate(GameTestHelper h, HandProcess job, FormedMasterBlockEntity m) {
+        var level = h.getLevel();
+        var stock = job.ports(m);
+        var at = m.worldPos(m.layout().cellsOf(stock.inlet()).getFirst());
+        var inlet = level.getCapability(Capabilities.ItemHandler.BLOCK, at, Direction.UP);
+        var payment = new ItemStack(job.input(), job.cost());
+        var id = m.definition();
+        h.assertTrue(inlet != null && inlet.insertItem(0, payment, true).isEmpty()
+                && inlet.getStackInSlot(0).isEmpty(), id + " simulated charge");
+        if (job.cost() > 1) {
+            inlet.insertItem(0, payment.copyWithCount(job.cost() - 1), false);
+            job.work(m, level);
+            h.assertTrue(inlet.getStackInSlot(0).getCount() == job.cost() - 1, id + " spent partial charge");
+        }
+        h.assertTrue(inlet.insertItem(0, payment.copyWithCount(1), false).isEmpty()
+                && inlet.extractItem(0, 1, false).isEmpty(), id + " inlet routing");
+        MachineSettings.set(m, MachineSettings.RUN, 1);
+        job.work(m, level);
+        MachineSettings.set(m, MachineSettings.RUN, 0);
+        MachineSettings.set(m, MachineSettings.REDSTONE, MachineSettings.powered(m) ? 2 : 1);
+        job.work(m, level);
+        MachineSettings.set(m, MachineSettings.REDSTONE, 0);
+        h.assertTrue(inlet.getStackInSlot(0).getCount() == job.cost(), id + " worked through stop");
+        if (job.result() instanceof HandProcess.Product product) {
+            var where = m.worldPos(m.layout().cellsOf(stock.outlet()).getFirst());
+            var out = level.getCapability(Capabilities.ItemHandler.BLOCK, where, Direction.DOWN);
+            h.assertTrue(out != null && !out.insertItem(0, payment, false).isEmpty(), id + " missing or writable output");
+            var full = stock.read().get();
+            full.lay(new ItemStack(Items.STICK, 64));
+            stock.save().accept(full);
+            job.work(m, level);
+            h.assertTrue(out.extractItem(0, 64, false).is(Items.STICK)
+                    && inlet.getStackInSlot(0).getCount() == job.cost(), id + " paid into full output");
+            if (!m.layout().requiredAir().isEmpty()) {
+                var gap = m.layout().requiredAir().getFirst();
+                var pos = m.controllerPos().offset(gap.dx(), gap.dy(), gap.dz());
+                level.setBlockAndUpdate(pos, Blocks.STONE.defaultBlockState());
+                try {
+                    job.work(m, level);
+                    h.assertTrue(inlet.getStackInSlot(0).getCount() == job.cost(), id + " stroke path blocked");
+                } finally {
+                    level.removeBlock(pos, false);
+                }
+            }
+            job.work(m, level);
+            var preview = out.extractItem(0, 64, true);
+            h.assertTrue(inlet.getStackInSlot(0).isEmpty() && preview.is(product.item())
+                    && preview.getCount() == product.count(), id + " wrong automated cost or yield");
+            h.assertTrue(ItemStack.matches(preview, out.extractItem(0, 64, false))
+                    && out.extractItem(0, 64, false).isEmpty(), id + " lost or duplicated product");
+            inlet.insertItem(0, payment, false);
+            job.work(m, level);
+            h.assertTrue(inlet.getStackInSlot(0).getCount() == job.cost(), id + " skipped recovery");
+            m.data().remove("stroke_ready");
+        } else {
+            job.work(m, level);
+            h.assertTrue(inlet.getStackInSlot(0).getCount() == job.cost() && stock.outlet().isEmpty(),
+                    id + " treated without a patient");
+        }
+        stock.save().accept(FormedStock.empty(stock.slots()));
     }
 }

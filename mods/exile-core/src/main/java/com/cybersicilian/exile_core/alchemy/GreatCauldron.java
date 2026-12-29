@@ -1,14 +1,21 @@
 package com.cybersicilian.exile_core.alchemy;
 
-import com.cybersicilian.exile_core.multiblock.service.ServiceWork;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.multiblock.MultiblockTable;
 import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
 import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
+import com.cybersicilian.exile_core.multiblock.form.FormedFluidFaces;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
 import com.cybersicilian.exile_core.multiblock.form.FormedParts;
 import com.cybersicilian.exile_core.multiblock.form.KeptUse;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanelSource;
+import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
+import com.cybersicilian.exile_core.multiblock.panel.PanelReadings;
+import com.cybersicilian.exile_core.multiblock.service.ServiceWork;
 import com.google.gson.JsonObject;
+import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -21,6 +28,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -35,7 +43,7 @@ import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
  * tier 4 (apothecary.json's {@code "formed"}). An item on the firebox goes to the hearth; an empty hand on the ladle
  * ladles the vat, as the ladle does. Unformed, the vat is a plain iron Cauldron again.
  */
-public final class GreatCauldron implements FormedBehaviour {
+public final class GreatCauldron implements FormedBehaviour, MachinePanelSource {
     public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "great_cauldron");
     public static final String VAT = "vat", HEARTH = "hearth", FIREBOX = "firebox", LADLE = "ladle";
     static final GreatCauldron INSTANCE = new GreatCauldron();
@@ -48,7 +56,10 @@ public final class GreatCauldron implements FormedBehaviour {
         private ModEvents() {}
 
         @SubscribeEvent
-        public static void setup(FMLCommonSetupEvent e) { FormBehaviours.register(ID, INSTANCE); }
+        public static void setup(FMLCommonSetupEvent e) {
+            FormBehaviours.register(ID, INSTANCE);
+            FormedFluidFaces.register(INSTANCE, (m, level, part) -> FIREBOX.equals(part) ? WaterSupply.tank(m) : null);
+        }
     }
 
     /**
@@ -90,5 +101,39 @@ public final class GreatCauldron implements FormedBehaviour {
         m.level().playSound(null, vat.get(), SoundEvents.BOTTLE_FILL, SoundSource.BLOCKS, 0.6f, 1f);
         if (msg != null) AlchemistCauldronBlock.react(sp, vat.get(), msg);
         return ItemInteractionResult.CONSUME;
+    }
+
+    @Override public boolean ticks() { return true; }
+
+    @Override public void serverTick(FormedMachine m) {
+        if (Math.floorMod(m.level().getGameTime() + m.controllerPos().asLong(), 20) == 0 && WaterSupply.ready(m))
+            KeptUse.pos(m, VAT).ifPresent(at -> WaterSupply.refill(m, at));
+    }
+
+    @Override public List<MachineSettings.Def> settings() { return List.of(MachineSettings.TRANSFER); }
+
+    private static Optional<AlchemistCauldronBlockEntity> vat(FormedMachine m) {
+        return KeptUse.pos(m, VAT).filter(m.level()::isLoaded).map(m.level()::getBlockEntity)
+                .filter(AlchemistCauldronBlockEntity.class::isInstance).map(AlchemistCauldronBlockEntity.class::cast);
+    }
+
+    @Override public List<MachinePanel.Gauge> gauges(FormedMachine m) {
+        int batch = batchSize() + Math.min(3, ServiceWork.stats(m).jobs() - 1);
+        int water = vat(m).filter(AlchemistCauldronBlockEntity::plainWater)
+                .map(AlchemistCauldronBlockEntity::waterLevels).orElse(0);
+        return List.of(PanelReadings.gauge(Cue.Gauge.PROGRESS, Items.GLASS_BOTTLE, batch, batchSize() + 3, "", "batch"),
+                PanelReadings.count(Items.WATER_BUCKET, water, 3, "water"),
+                WaterSupply.gauge(m));
+    }
+
+    @Override public MachinePanel.State state(FormedMachine m) {
+        var pot = vat(m).orElse(null);
+        if (pot == null) return PanelReadings.state(MachinePanel.Kind.BLOCKED, "vat");
+        if (!pot.hasLiquid()) return PanelReadings.need(m, VAT, Items.WATER_BUCKET, "fill");
+        if (pot.bottling()) return PanelReadings.need(m, VAT, Items.GLASS_BOTTLE, "bottle");
+        if (pot.dial() != null) return PanelReadings.need(m, HEARTH, Items.CAMPFIRE, "fire");
+        if (pot.fresh()) return PanelReadings.state(MachinePanel.Kind.IDLE, "ingredient")
+                .pointing(PanelReadings.at(m, VAT), ItemStack.EMPTY);
+        return PanelReadings.state(MachinePanel.Kind.IDLE, "ladle").pointing(PanelReadings.at(m, LADLE), ItemStack.EMPTY);
     }
 }

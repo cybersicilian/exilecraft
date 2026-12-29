@@ -34,6 +34,9 @@ public final class MachineSettings {
     /** Always (0), only with a redstone signal (1), only without one (2), read at any cell of the machine. */
     public static final Def REDSTONE = new Def("redstone", Items.REDSTONE, "exile_core.machine.setting.redstone", 3);
 
+    /** For machines whose signal controls transport alone, without stopping a manual process. */
+    public static final Def TRANSFER = new Def(REDSTONE.id(), REDSTONE.icon(), "exile_core.machine.setting.transfer", 3);
+
     private MachineSettings() {}
 
     /** The option chosen, the first when never set. */
@@ -67,7 +70,7 @@ public final class MachineSettings {
     public static boolean powered(PanelHost machine) {
         Level level = machine.level();
         for (BlockPos cell : machine.signalCells()) {
-            if (level.hasNeighborSignal(cell)) return true;
+            if (level.isLoaded(cell) && level.hasNeighborSignal(cell)) return true;
         }
         return false;
     }

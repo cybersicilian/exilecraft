@@ -593,6 +593,11 @@ public final class StockpileService implements StockpileAccess {
         };
     }
 
+    /** A rack feeds just this physical cell. Never fall back to a chest, animal, pouch or remote store. */
+    ItemStack putPile(ServerLevel level, BlockPos pos, ItemStack stack, boolean simulate) {
+        return put(level, pos, pos, stack, simulate, true, List::of);
+    }
+
     private ItemStack put(Level level, BlockPos min, BlockPos max, ItemStack stack, boolean simulate, boolean fixedOnly) {
         BlockPos a = lo(min, max), b = hi(min, max);
         return put(level, a, b, stack, simulate, fixedOnly, () -> containers(level, a, b, fixedOnly));

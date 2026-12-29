@@ -156,7 +156,8 @@ final class KitchenPanel extends BlockEntityHost<CooksTableBlockEntity> {
     public MachinePanel.Flow flow() {
         List<MachinePanel.Buffer> out = be.ready().isEmpty() ? List.of() : List.of(new MachinePanel.Buffer(be.ready().copy(), 1f,
                 Cue.Gauge.FILL.tint, false, Component.translatable(KEY + "flow.waiting")));
-        return new MachinePanel.Flow(List.of(), progress(), out);
+        return new MachinePanel.Flow(List.of(), progress(), out)
+                .controls(0, MachinePanel.Buffer.TAKE);
     }
 
     @Override
@@ -166,7 +167,7 @@ final class KitchenPanel extends BlockEntityHost<CooksTableBlockEntity> {
         boolean locked = shown.isPresent() && be.locked(shown.get());
         shown.ifPresent(r -> queue.add(r.result().copy()));
         for (WorkshopRecipes.Recipe r : listed()) queue.add(r.result().copy());
-        return queue.isEmpty() ? MachinePanel.Recipe.NONE : new MachinePanel.Recipe(queue, locked);
+        return queue.isEmpty() ? MachinePanel.Recipe.NONE : new MachinePanel.Recipe(queue, locked, true);
     }
 
     /**

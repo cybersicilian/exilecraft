@@ -1,9 +1,9 @@
 package com.cybersicilian.exile_core.power.fusion;
 
-import com.cybersicilian.exile_core.multiblock.form.Bays;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.compat.ae2.BeamCharge;
 import com.cybersicilian.exile_core.cue.Why;
+import com.cybersicilian.exile_core.multiblock.form.Bays;
 import com.cybersicilian.exile_core.multiblock.form.FormGameTest;
 import com.cybersicilian.exile_core.multiblock.form.FormRegistry;
 import com.cybersicilian.exile_core.multiblock.form.FormService;
@@ -17,6 +17,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -92,9 +93,18 @@ public final class FusionGameTest {
             h.assertTrue(FusionReactor.ignite(m, fuel) && FusionReactor.lit(m), "the beam's charge and tritium light the plasma");
             h.assertTrue(BeamCharge.get(m) < FusionReactor.igniteFe(), "the ignition spent the charge");
             h.assertTrue(FusionReactor.burn(m, 20, fuel) == 20L * FusionReactor.fePerTick() && tritium[0] == 1, "lit, it burns a unit and makes power");
-            FusionReactor.burn(m, FusionReactor.burnTicks(), fuel);   // spends the rest of the first unit and draws the second
+            var powerAt = FusionReactor.cell(m, FusionReactor.POWER_PORT).orElseThrow();
+            var cable = level.getCapability(Capabilities.EnergyStorage.BLOCK, powerAt, null);
+            h.assertTrue(cable != null && cable.canExtract() && !cable.canReceive(), "power port direction");
             FusionReactor.burn(m, FusionReactor.burnTicks(), fuel);
-            FusionReactor.burn(m, 1, fuel);
+            int left = m.data().getInt(FusionReactor.BURN);
+            h.assertTrue(cable.getEnergyStored() == cable.getMaxEnergyStored()
+                    && FusionReactor.burn(m, 20, fuel) == 0 && m.data().getInt(FusionReactor.BURN) == left
+                    && tritium[0] == 1, "a full buffer spent tritium");
+            for (int i = 0; i < 2 * FusionReactor.burnTicks() && FusionReactor.lit(m); i++) {
+                h.assertTrue(cable.extractEnergy(Integer.MAX_VALUE, false) > 0, "the power port lost stored FE");
+                FusionReactor.burn(m, FusionReactor.burnTicks(), fuel);
+            }
             h.assertTrue(tritium[0] == 0 && !FusionReactor.lit(m), "with the tritium gone the plasma goes out");
             // Add a complete torus. An ignition paid at the old rate cannot light it.
             String[] rows = {"MGFGM", "W   W", "W   W", "W   W", "FSFSF"};

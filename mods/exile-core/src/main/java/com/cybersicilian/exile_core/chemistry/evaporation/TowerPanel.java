@@ -71,7 +71,8 @@ final class TowerPanel {
         for (ItemStack i : EvaporationTower.stock(m).table())
             out.add(new MachinePanel.Buffer(i.copy(), i.getCount() / (float) i.getMaxStackSize(), Cue.Gauge.PROGRESS.tint, false,
                     Component.translatable(KEY + "flow.outlet", i.getCount(), i.getHoverName())));
-        return new MachinePanel.Flow(in, progress(m), out);
+        return new MachinePanel.Flow(in, progress(m), out)
+                .controls(MachinePanel.Buffer.PUT, MachinePanel.Buffer.TAKE);
     }
 
     /** Take a stack from the outlet, or pour the main hand's brine in. */

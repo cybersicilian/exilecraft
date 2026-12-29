@@ -1,0 +1,102 @@
+package com.cybersicilian.exile_core.multiblock.panel;
+
+import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeStats;
+import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
+import com.cybersicilian.exile_core.multiblock.form.FormedMasterBlockEntity;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanel.Quantity;
+import java.util.ArrayList;
+import java.util.List;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.neoforged.neoforge.energy.IEnergyStorage;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+
+/** Quantities and actionable stops shared by the plate, panel and Works table. */
+public final class PanelReadings {
+    private static final String KEY = "exile_core.machine.reading.";
+    private PanelReadings() {}
+
+    public static BlockPos at(FormedMachine m, String part) {
+        return m.layout().cellsOf(part).stream().findFirst().map(m::worldPos).orElse(m.controllerPos());
+    }
+
+    public static MachinePanel.Gauge gauge(Cue.Gauge dial, Item icon, long amount, long capacity, String unit, String key) {
+        float share = Math.clamp(amount / (float) Math.max(1, capacity), 0f, 1f);
+        String figure = Long.toString(amount);
+        if (capacity > 0 && (unit.equals("fe") || unit.equals("mb"))) figure += "/" + capacity;
+        return new MachinePanel.Gauge(dial, icon, share, figure,
+                unit.isEmpty() ? "" : "exile_core.machine.unit." + unit, KEY + key);
+    }
+
+    public static MachinePanel.Gauge count(Item icon, int amount, int capacity, String key) {
+        return new MachinePanel.Gauge(Cue.Gauge.FILL, icon, Math.clamp(amount / (float) Math.max(1, capacity), 0f, 1f),
+                amount + "/" + capacity, "", KEY + key);
+    }
+
+    public static List<MachinePanel.Gauge> supplies(IFluidHandler tank, IEnergyStorage power, String fluid) {
+        return List.of(gauge(Cue.Gauge.FILL, Items.BUCKET, tank.getFluidInTank(0).getAmount(), tank.getTankCapacity(0), "mb", fluid),
+                gauge(Cue.Gauge.FUEL, Items.REDSTONE, power.getEnergyStored(), power.getMaxEnergyStored(), "fe", "power"));
+    }
+
+    public static MachinePanel.State state(MachinePanel.Kind kind, String key, Object... args) {
+        return MachinePanel.State.of(kind, Component.translatable(KEY + key, args));
+    }
+
+    public static MachinePanel.State need(FormedMachine m, String part, Item icon, String key, Object... args) {
+        return state(MachinePanel.Kind.STARVED, key, args).pointing(at(m, part), new ItemStack(icon));
+    }
+
+    public static MachinePanel.State full(FormedMachine m, String part) {
+        return state(MachinePanel.Kind.BLOCKED, "full").pointing(at(m, part), ItemStack.EMPTY);
+    }
+
+    public static MachinePanel.State making(ItemStack stack) {
+        return state(MachinePanel.Kind.WORKING, "making", stack.getCount(), stack.getHoverName());
+    }
+
+    /** Persist the interval that was actually scheduled. Speed changes apply to the next cycle. */
+    public static void schedule(FormedMachine m, String next, long now, int ticks) {
+        m.data().putInt("cycle_ticks", ticks);
+        m.data().putLong(next, now + ticks);
+    }
+
+    public static float progress(FormedMachine m, String next, int fallback) {
+        int ticks = period(m, fallback);
+        long left = m.data().getLong(next) - m.level().getGameTime();
+        return 1f - Math.clamp(left / (float) Math.max(1, ticks), 0f, 1f);
+    }
+
+    public static int period(FormedMachine m, int fallback) {
+        int ticks = m.data().getInt("cycle_ticks");
+        return ticks > 0 ? ticks : fallback;
+    }
+
+    /** Keep the displayed recipe tied to the selected job, its actual unit costs and scheduled duration. */
+    public static MachinePanel.Recipe batch(ItemStack input, ItemStack output, int ticks, int limit,
+                                            int power, int fluid, String reagent) {
+        if (input.isEmpty()) return MachinePanel.Recipe.NONE;
+        var costs = new ArrayList<Quantity>();
+        costs.add(Quantity.items(input));
+        if (fluid > 0) costs.add(measure(Items.BUCKET, fluid, "mb", reagent));
+        if (power > 0) costs.add(measure(Items.REDSTONE, power, "fe", "power"));
+        return new MachinePanel.Recipe(output.isEmpty() ? List.of() : List.of(output), false, false,
+                new MachinePanel.Batch(List.copyOf(costs), output.isEmpty() ? List.of() : List.of(Quantity.items(output)), ticks, limit));
+    }
+
+    public static Quantity measure(Item icon, int count, String unit, String key) {
+        var figure = Component.literal(Integer.toString(count));
+        if (!unit.isEmpty()) figure.append(" ").append(Component.translatable("exile_core.machine.unit." + unit));
+        return new Quantity(new ItemStack(icon), figure, Component.translatable(KEY + key));
+    }
+
+    /** The body already polls the footprint. Reading a preview must not rescan a large frame for each row. */
+    public static UpgradeStats stats(FormedMachine m) {
+        if (m instanceof FormedMasterBlockEntity master && master.body().upgrades() != null)
+            return master.body().upgrades().stats();
+        return MachinePanels.upgrades(m).stats();
+    }
+}

@@ -29,6 +29,7 @@
     "body": {"scale": 1, "at": [8, 14, 9.746]},
     "signature": {"part": "collectors", "model": "exile_core:formed/daylight_breeder_collectors", "pivot": [8, 26, 8], "axis": "x", "motion": "rock", "swing": 18, "scale": 1},
     "dress": [{"model": "exile_core:formed/daylight_breeder_tritium", "when": ["key:tritium"], "lit": true}, {"model": "exile_core:formed/daylight_breeder_index", "slide": "$cycle", "axis": "x", "step": 20}],
+    "control": {"part": "frame", "face": "south"},
     "parts": {
       "B": "blanket",
       "F": "frame",

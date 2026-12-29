@@ -117,7 +117,9 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
     // --- actions (server) ------------------------------------------------------------------------------------
 
     /** {@code player} is unused since each viewer's fog is their own (#2931); kept for the callers' shape. */
-    public boolean fill(AlchemyTables.MapEntry entry, ServerPlayer player) {
+    public boolean fill(AlchemyTables.MapEntry entry, ServerPlayer player) { return fill(entry); }
+
+    boolean fill(AlchemyTables.MapEntry entry) {
         if (hasLiquid()) return false;
         reset();
         mapId = entry.map().id();

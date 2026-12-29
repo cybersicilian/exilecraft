@@ -109,7 +109,7 @@ final class ReclaimerPanel {
                 Component.translatable(KEY + "flow.water", t.amount(), t.capacity()));
         MachinePanel.Buffer out = new MachinePanel.Buffer(p.present() ? new ItemStack(p.item()) : ItemStack.EMPTY,
                 Math.min(1f, solids / Math.max(1f, p.solids())), Cue.Gauge.FILL.tint, false, Component.translatable(KEY + "flow.product", p.solids(), p.sludge()));
-        return new MachinePanel.Flow(List.of(in, sl), progress(m), List.of(water, out));
+        return new MachinePanel.Flow(List.of(in.with(MachinePanel.Buffer.PUT), sl), progress(m), List.of(water, out));
     }
 
     /** A right-click in Flow puts the main-hand stack in the inlet. */

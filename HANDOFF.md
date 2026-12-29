@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-29 15:53 MST, by codex-mcp-client: Public market names live. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-29 15:53 MST, by codex-mcp-client: Shared Dusk instruments, Tinkers slots and automation (#3821). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**2026-12-29 · [Machine Controls](docs/multiblock-look-and-panels.md#part-2--machine-controls) [#3821](https://github.com/cybersicilian/exilecraft/issues/3821)** · Dusk controls and Tinkers wells. Ports use live machine storage. Panel v3 needs matching sides. Checked 90 layouts in four rotations offline. Paired play remains with #3798.
 
 **2026-12-29 · [Material Names #3751](https://github.com/cybersicilian/exilecraft/issues/3751)** · 155 names changed, 122 already matched. Apple pressing prefers enabled Quark with Fruits Delight fallback. Keep 67 Review rows pending in Composite `o-4421ddc3c2ad`. Check both outcomes on #3798. [Press index #3229](https://github.com/cybersicilian/exilecraft/issues/3229) still has the same 23 differences.
 
@@ -163,6 +165,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 [28 December checks for towns, quest marks, bladder, meadow art, households, Veil, Ponder and crafting](docs/handoff/checks-2026-12-28-towns.md)
 
 ## Triage
+
+- Blocked, M, #3821 — Verify controllers, slots and automation in #3798.
 
 - Blocked, S, #3831 — Check ranked, wrapped and nested tooltips in the next authorized client build.
 
@@ -313,6 +317,8 @@ Some batches of a mod's GameTests only: `EXILE_GAMETEST_BATCHES=<prefix>,<prefix
 the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Exilecraft-BC27-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Private Linux hosting is documented in [server/README.md](server/README.md). No host has been provisioned.
 
 ## Open work
+
+- [#3821](https://github.com/cybersicilian/exilecraft/issues/3821) — Check [fittings](docs/multiblock-fittings.md#connecting-a-machine), physical controls, multiplayer and slot overlays on the paired build.
 
 - [#3831](https://github.com/cybersicilian/exilecraft/issues/3831) — Verify [item tooltips](docs/feedback.md#the-look-of-a-screen-dusk) at GUI scale 3 and narrow widths, including Alt links, gear comparison and custom mod components.
 
@@ -474,15 +480,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 [Play checks for deliveries, wake, delves, bosses and equipment](docs/handoff/older-play-checks-2026-12-29.md) · #3580, #3091, #3341, #3641, #3300, #3297, #3450, #2391, #3337, #3699, #3700, #3595, #3596, #3597, #3600, #3594.
 
-[Earlier open issues for towns, structures, performance, saves and play checks](docs/handoff/earlier-checks-and-decisions-2026-12-28.md#older-open-work).
-
-Earlier open work is in [the December 17–19 archive](docs/handoff/current-state-2026-12-17.md#open-work) and [the December 18 archive](docs/handoff/overflow-2026-12-18.md#open-work).
-
-One line per piece of work lives in the issues; the full open-work list (every item with its issue links) is [docs/handoff/history-2026-12.md § Open work, in full](docs/handoff/history-2026-12.md). Open items by area: CK3 #2309, processing #2331, delves #1677, ages #2294, progression #2291, town NPCs #2282, bosses (Kaplan #1942, Selenarch #2290), conlang #2197, crafting stations, factions #2111, superskills #2011, Stellar Cannon #1500s, perks #2421, upgrades #2402, sim core #2319-#2327, Spacetime epic #1442 (#1756 story port, now #2433-#2439, #2216 played check, #2428 factory sales), room panel #2454 (unbuilt: compile and see it in a client), room verbs #3198 (50 room kinds as data, docs/rooms.md; room tests pass; each storey is its own room; every town style and world family fitted with `tools/structures/room_census.py` and `room_fit.py`, fits in `tools/structures/room_fits/`, all 0 off), room rule misreads #3216, themes with no room #3217, out-of-act blocks left in structures #3218.
-
-- Pack tooling and performance items (#3156, #2902, #2905, #3073–#3090, #3126, #2906, #2901): [docs/handoff/open-work-infra-perf.md](docs/handoff/open-work-infra-perf.md).
-
-[gh3463]: https://github.com/cybersicilian/exilecraft/issues/3463
+[Earlier open issues by area, including room checks, pack tooling and performance](docs/handoff/earlier-open-work-2026-12-29.md)\n\n[gh3463]: https://github.com/cybersicilian/exilecraft/issues/3463
 [gh3628]: https://github.com/cybersicilian/exilecraft/issues/3628
 [gh3630]: https://github.com/cybersicilian/exilecraft/issues/3630
 [gh3631]: https://github.com/cybersicilian/exilecraft/issues/3631
@@ -508,6 +506,8 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 ## Decisions
 
+- #3821 · Draw ports from the synced frame. Manual and automated jobs share the same stores and costs.
+
 - **Meat Lab (#3822)** · Preserve gear access after amputation so a patient can earn a replacement. Mirror the visible limb independently of private socket data.
 
 - 2026-12-29 · Emporium prices belong to a character and visit. Review uses the same script as the tag. Always issue a plain receipt after settlement. Meatboy can excise flaws but never restore forfeited boons. The House shares Rhev’s existing species.
@@ -521,6 +521,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-29 15:53 MST** · codex-mcp-client · `h-f024e7` — Shared Dusk instruments, Tinkers slots and automation (#3821). **Next:** Check both sides in #3798. **Issues:** opened #3821.
 - **2026-12-29 15:17 MST** · codex-mcp-client · `h-1aa161` — #3709 Checked 282 embedded archives. **Next:** Verify play after #3750.
 - **2026-12-29 15:12 MST** · codex-mcp-client · `h-afdbaf` — Almanac walking routes 861d6a83b7 (#3737). **Next:** At #3798 deploy Worker before exporter and verify a road detour.
 - **2026-12-29 15:06 MST** · codex-mcp-client · `h-6e6e3b` — Reduced repeated Accessories sorting allocations on both profiles (#3709 #3798). **Next:** Check Create goggles, backtank depletion, restricted slot changes and frame times in play.

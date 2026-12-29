@@ -155,7 +155,8 @@ public final class EndgamePanels {
             return new MachinePanel.Flow(
                     List.of(new MachinePanel.Buffer(catalyst.copy(), catalyst.isEmpty() ? 0f : 1f, Cue.Gauge.FILL.tint, false, Component.translatable(KEY + "flow.catalyst"))),
                     (float) EndgameMachines.managedFloat(be, "progress"),
-                    List.of(new MachinePanel.Buffer(out.copy(), out.isEmpty() ? 0f : 1f, Cue.Gauge.FILL.tint, false, Component.translatable(KEY + "flow.output"))));
+                    List.of(new MachinePanel.Buffer(out.copy(), out.isEmpty() ? 0f : 1f, Cue.Gauge.FILL.tint, false, Component.translatable(KEY + "flow.output"))))
+                .controls(MachinePanel.Buffer.TAKE | MachinePanel.Buffer.PUT, MachinePanel.Buffer.TAKE);
         }
 
         @Override
@@ -313,7 +314,8 @@ public final class EndgamePanels {
         public MachinePanel.Flow flow() {
             ItemStack held = call("getItem", 0);
             return new MachinePanel.Flow(List.of(), 0f, List.of(new MachinePanel.Buffer(held.copy(),
-                    held.isEmpty() ? 0f : held.getCount() / (float) held.getMaxStackSize(), Cue.Gauge.FILL.tint, false, Component.translatable(KEY + "flow.output"))));
+                    held.isEmpty() ? 0f : held.getCount() / (float) held.getMaxStackSize(), Cue.Gauge.FILL.tint, false, Component.translatable(KEY + "flow.output"))))
+                .controls(0, MachinePanel.Buffer.TAKE);
         }
 
         @Override

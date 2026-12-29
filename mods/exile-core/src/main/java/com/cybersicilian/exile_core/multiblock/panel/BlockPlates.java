@@ -135,7 +135,11 @@ public final class BlockPlates {
             if (e.getLevel() instanceof ServerLevel level) MachinePanels.host(level, e.getPos()).ifPresent(MachineHost::refreshPlate);
             return;
         }
-        if (e.getEntity() instanceof ServerPlayer sp) MachinePanels.open(sp, owner.get());
+        if (e.getEntity() instanceof ServerPlayer sp) {
+            var plate = plateAt(e.getLevel(), owner.get());
+            if (plate.isPresent()) MachinePanels.host(sp.serverLevel(), owner.get())
+                    .ifPresent(host -> MachinePanels.atPlate(sp, host, plate.get(), e.getHitVec()));
+        }
         e.setCanceled(true);
         e.setCancellationResult(InteractionResult.SUCCESS);
     }

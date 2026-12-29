@@ -1,10 +1,10 @@
 package com.cybersicilian.exile_core.fishing.weir;
 
-import com.cybersicilian.exile_core.multiblock.form.Fittings;
 import com.cybersicilian.exile.rules.multiblock.BlockMatcher;
 import com.cybersicilian.exile.rules.multiblock.MultiblockPattern;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.multiblock.MultiblockTable;
+import com.cybersicilian.exile_core.multiblock.form.Fittings;
 import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
 import com.cybersicilian.exile_core.multiblock.form.FormRegistry;
 import com.cybersicilian.exile_core.multiblock.form.FormService;
@@ -38,6 +38,7 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -115,11 +116,16 @@ public final class FishWeirGameTest {
             Optional<MachinePlates.Plate> plate = MachinePlates.of(master.data());
             h.assertTrue(plate.isPresent() && plate.get().gauges().get(0).share() > 0f, "the post's plate shows the basket");
 
+            var chute = level.getCapability(Capabilities.ItemHandler.BLOCK, controller, Direction.DOWN);
+            h.assertTrue(chute != null && chute.extractItem(0, 1, true).is(Items.COD)
+                    && !chute.insertItem(0, new ItemStack(Items.COD), false).isEmpty(), "one-way weir extraction");
             BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(controller), Direction.UP, controller, false);
             behaviour.use(master, FishWeir.BASKET, player, InteractionHand.MAIN_HAND, ItemStack.EMPTY, hit);
             h.assertTrue(player.getInventory().items.stream().anyMatch(s -> s.is(Items.COD)), "an empty hand lifts the catch out");
 
+            h.assertTrue(chute.extractItem(0, 1, false).isEmpty(), "duplicated the lifted catch");
             level.destroyBlock(stake, true);
+            h.assertTrue(chute.getSlots() == 0, "a retained basket stayed connected");
             h.assertFalse(level.getBlockState(controller).is(FormRegistry.MASTER.get()), "breaking a stake unforms the weir");
             h.assertFalse(level.getBlockState(controller).isAir(), "the basket comes back");
             h.succeed();

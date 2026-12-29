@@ -82,7 +82,8 @@ final class ShopPanel {
         for (ItemStack i : s.table())
             out.add(new MachinePanel.Buffer(i.copy(), i.getCount() / (float) i.getMaxStackSize(), Cue.Gauge.PROGRESS.tint, false,
                     Component.translatable(KEY + "flow.bin", i.getCount(), i.getHoverName())));
-        return new MachinePanel.Flow(in, progress(m), out);
+        return new MachinePanel.Flow(in, progress(m), out)
+                .controls(MachinePanel.Buffer.TAKE | MachinePanel.Buffer.PUT, MachinePanel.Buffer.TAKE);
     }
 
     static MachinePanel.Recipe recipe(FormedMachine m) {

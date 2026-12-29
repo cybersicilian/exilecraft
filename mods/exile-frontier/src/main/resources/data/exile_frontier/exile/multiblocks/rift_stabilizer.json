@@ -83,6 +83,7 @@
     "m": "exile_core:resonance_coil"
   },
   "form": {
+    "control": {"part": "anchor", "face": "north"},
     "keep": [
       "W"
     ],

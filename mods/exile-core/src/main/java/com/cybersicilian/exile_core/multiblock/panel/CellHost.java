@@ -81,7 +81,7 @@ public abstract class CellHost implements MachineHost {
             }
             return;
         }
-        CompoundTag now = at.get().plate(era(), gauges()).save();
+        CompoundTag now = at.get().plate(era(), gauges()).withLever(this).save();
         if (!now.equals(entry.get(PLATE))) {
             entry.put(PLATE, now);
             changed();

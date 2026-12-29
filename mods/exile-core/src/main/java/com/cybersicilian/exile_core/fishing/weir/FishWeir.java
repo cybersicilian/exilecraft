@@ -1,7 +1,5 @@
 package com.cybersicilian.exile_core.fishing.weir;
 
-import com.cybersicilian.exile_core.multiblock.form.Bays;
-import com.cybersicilian.exile_core.multiblock.form.Fittings;
 import com.cybersicilian.exile.rules.FishingRules;
 import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeStats;
 import com.cybersicilian.exile_core.ExileCore;
@@ -10,9 +8,13 @@ import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Tell;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.fishing.NightLines;
+import com.cybersicilian.exile_core.multiblock.form.Bays;
+import com.cybersicilian.exile_core.multiblock.form.Fittings;
 import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
 import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
+import com.cybersicilian.exile_core.multiblock.form.FormedItemFaces;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
+import com.cybersicilian.exile_core.multiblock.form.FormedTableFace;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanelSource;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanels;
@@ -89,7 +91,14 @@ public final class FishWeir implements FormedBehaviour, MachinePanelSource {
         private ModEvents() {}
 
         @SubscribeEvent
-        public static void setup(FMLCommonSetupEvent e) { FormBehaviours.register(ID, INSTANCE); }
+        public static void setup(FMLCommonSetupEvent e) {
+            FormBehaviours.register(ID, INSTANCE);
+            FormedItemFaces.register(INSTANCE, (m, level, part) -> !BASKET.equals(part) ? null :
+                    new FormedTableFace(() -> {
+                        var basket = WeirBasket.read(m.data(), level.registryAccess());
+                        return new FormedTableFace.Table(basket.stacks(), () -> save(m, level, basket));
+                    }, WeirBasket.SLOTS));
+        }
     }
 
     /** Read at rest while a player looks (cue/Tell, #2624): the stakes show the reach's fish stock and a basket with a catch asks to be lifted, as a click shows. */

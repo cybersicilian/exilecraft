@@ -8,6 +8,7 @@ import com.cybersicilian.exile_core.crafting.tier.StationTiers;
 import com.cybersicilian.exile_core.multiblock.form.FormGameTest;
 import com.cybersicilian.exile_core.multiblock.form.FormRegistry;
 import com.cybersicilian.exile_core.multiblock.form.FormService;
+import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -15,6 +16,10 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.material.Fluids;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -53,11 +58,29 @@ public final class GreatCauldronGameTest {
 
             AlchemistCauldronBlockEntity vat = (AlchemistCauldronBlockEntity) h.getBlockEntity(vatAt);
             RememberedBrewsGameTest.Found found = RememberedBrewsGameTest.find();
-            h.assertTrue(vat.fillWater(), "the vat takes a bucket of water");
+            var master = GreatCauldron.machineOf(level, h.absolutePos(vatAt)).orElseThrow();
+            var pipe = level.getCapability(Capabilities.FluidHandler.BLOCK, master.controllerPos(), null);
+            var half = new FluidStack(Fluids.WATER, 500);
+            h.assertTrue(pipe != null && pipe.fill(new FluidStack(Fluids.LAVA, 500), FluidAction.EXECUTE) == 0
+                    && pipe.fill(half, FluidAction.SIMULATE) == 500 && pipe.getFluidInTank(0).isEmpty(),
+                    "simulated or wrong-fluid delivery");
+            pipe.fill(half, FluidAction.EXECUTE);
+            WaterSupply.refill(master, h.absolutePos(vatAt));
+            h.assertTrue(!vat.hasLiquid() && pipe.getFluidInTank(0).getAmount() == 500, "partial bucket paid");
+            pipe.fill(half, FluidAction.EXECUTE);
+            MachineSettings.set(master, MachineSettings.REDSTONE, MachineSettings.powered(master) ? 2 : 1);
+            WaterSupply.refill(master, h.absolutePos(vatAt));
+            h.assertTrue(!vat.hasLiquid(), "refill ignored transfer setting");
+            MachineSettings.set(master, MachineSettings.REDSTONE, 0);
+            WaterSupply.refill(master, h.absolutePos(vatAt));
+            h.assertTrue(vat.plainWater() && pipe.getFluidInTank(0).isEmpty(), "a full bucket fills the empty vat");
+            pipe.fill(new FluidStack(Fluids.WATER, 1000), FluidAction.EXECUTE);
             AlchemyTables.Ingredient ing = AlchemyTables.ingredientFor(new ItemStack(found.item()));
             for (int i = 0; i < found.n(); i++) h.assertTrue(vat.addIngredient(p, ing, 1f) == null, "the herb goes in");
             for (int i = 0; i < 200 && vat.stir(p) == null; i++) { /* stir to the path's end */ }
             for (int i = 0; i < AlchemyEffects.CFG.heatPumps(); i++) vat.heat(p);
+            WaterSupply.refill(master, h.absolutePos(vatAt));
+            h.assertTrue(pipe.getFluidInTank(0).getAmount() == 1000, "refill overwrote a brew");
             h.assertTrue(vat.brewKind() != null, "steered and pumped, the vat is brewed (the hearth under it is kept and lit)");
             int vials = 0;
             for (int i = 0; i < 100 && vat.hasLiquid(); i++) if (!vat.bottle(p).isEmpty()) vials++;
@@ -66,6 +89,7 @@ public final class GreatCauldronGameTest {
 
             level.destroyBlock(h.absolutePos(f.struck()), true);
             h.assertFalse(level.getBlockState(h.absolutePos(f.controller())).is(FormRegistry.MASTER.get()), "breaking the brick unforms it");
+            h.assertTrue(pipe.drain(1000, FluidAction.EXECUTE).isEmpty(), "pipe drained an unformed cauldron");
             h.assertTrue(h.getBlockState(vatAt).is(AlchemyRegistry.CAULDRON.get()), "the vat stays an iron Cauldron");
             h.assertTrue(GreatCauldron.batch(level, h.absolutePos(vatAt)) == 1, "unformed, the vat brews one batch again");
             h.succeed();

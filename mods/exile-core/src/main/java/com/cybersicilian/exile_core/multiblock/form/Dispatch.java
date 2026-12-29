@@ -52,10 +52,8 @@ final class Dispatch {
         } else if (result instanceof HandProcess.Treatment && m.level() instanceof ServerLevel level) {
             var pad = Fittings.fitted(m, "patient").orElse(null);
             if (pad != null) {
-                var patients = level.players().stream().filter(p -> p.isAlive() && !p.isSpectator()
-                        && p.isShiftKeyDown() && p.blockPosition().equals(pad.at())).limit(2).toList();
-                if (patients.size() != 1) return Why.CHOOSE;
-                operator = patients.getFirst();
+                operator = patient(level, pad);
+                if (operator == null) return Why.CHOOSE;
             }
         }
         return result.deliver(operator) ? null : Why.DONE;
@@ -76,5 +74,21 @@ final class Dispatch {
             if (!extracted.isEmpty()) send(level, site, to, extracted);
             return;
         }
+    }
+
+    @Nullable static Player patient(ServerLevel level, Fittings.Site pad) {
+        var patients = level.players().stream().filter(p -> p.isAlive() && !p.isSpectator()
+                && p.isShiftKeyDown() && p.blockPosition().equals(pad.at())).limit(2).toList();
+        return patients.size() == 1 ? patients.getFirst() : null;
+    }
+
+    static boolean accepts(FormedMachine m, Fittings.Site site, ItemStack product) {
+        return room(destination(m, site), product);
+    }
+
+    static void deliver(ServerLevel level, FormedMachine m, Fittings.Site site, ItemStack product) {
+        var to = destination(m, site);
+        if (to == null) Block.popResource(level, site.at().above(), product);
+        else send(level, site, to, product);
     }
 }

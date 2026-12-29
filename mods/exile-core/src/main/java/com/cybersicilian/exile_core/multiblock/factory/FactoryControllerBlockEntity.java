@@ -3,10 +3,17 @@ package com.cybersicilian.exile_core.multiblock.factory;
 import com.cybersicilian.exile.rules.multiblock.MultiblockMatch;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.api.ExileServices;
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.keep.KeepsState;
+import com.cybersicilian.exile_core.multiblock.LivePorts;
 import com.cybersicilian.exile_core.multiblock.MultiblockControllerBlockEntity;
 import com.cybersicilian.exile_core.multiblock.MultiblockDefinition;
 import com.cybersicilian.exile_core.multiblock.factory.FactoryPlots.Plot;
+import com.cybersicilian.exile_core.multiblock.panel.MachineHost;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanel.Link;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanel.Port;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
+import com.cybersicilian.exile_core.multiblock.panel.PanelReadings;
 import com.cybersicilian.exile_core.pollution.PollutionService;
 import com.cybersicilian.exile_core.storage.BoxItemHandler;
 import com.cybersicilian.exile_core.storage.RemoteStore;
@@ -24,6 +31,8 @@ import net.minecraft.nbt.NbtUtils;
 import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.items.IItemHandler;
@@ -49,6 +58,7 @@ public final class FactoryControllerBlockEntity extends MultiblockControllerBloc
     private int doorRotation = -1;
     private boolean held;
     @Nullable private BoxItemHandler store;
+    @Nullable private IItemHandler liveStore;
 
     public FactoryControllerBlockEntity(BlockPos pos, BlockState state) {
         super(FactoryRegistry.CONTROLLER_BE.get(), pos, state, DEFINITION);
@@ -85,7 +95,7 @@ public final class FactoryControllerBlockEntity extends MultiblockControllerBloc
 
     @Nullable
     @Override
-    public IItemHandler remoteStore() { return isFormed() ? store : null; }
+    public IItemHandler remoteStore() { return isFormed() ? liveStore : null; }
 
     // --- connecting --------------------------------------------------------------------------------------------
 
@@ -127,7 +137,10 @@ public final class FactoryControllerBlockEntity extends MultiblockControllerBloc
             doorRotation = portals.isEmpty() ? -1 : match().rotation();
         }
         plots.setOpen(p, true);
-        store = new BoxItemHandler(factory, p.interiorMin(), p.interiorMax(), ExileServices.stockpiles());
+        var inventory = new BoxItemHandler(factory, p.interiorMin(), p.interiorMax(), ExileServices.stockpiles());
+        store = inventory;
+        liveStore = new LivePorts.Items(new LivePorts.Bound<>(inventory, () ->
+                !isRemoved() && isFormed() && held && store == inventory && outside.isLoaded(worldPosition)));
         outside.invalidateCapabilities(worldPosition);
         setChanged();
     }
@@ -151,6 +164,7 @@ public final class FactoryControllerBlockEntity extends MultiblockControllerBloc
         if (held && factory != null && p != null) FactoryChunks.hold(factory, p, false);
         held = false;
         store = null;
+        liveStore = null;
         outside.invalidateCapabilities(worldPosition);
     }
 
@@ -208,5 +222,49 @@ public final class FactoryControllerBlockEntity extends MultiblockControllerBloc
         portals.clear();
         for (Tag t : tag.getList("portals", Tag.TAG_INT_ARRAY)) portals.add(NbtUtils.loadUUID(t));
         doorRotation = tag.contains("door_rotation") ? tag.getInt("door_rotation") : -1;
+    }
+
+    @Override protected MachineHost panel() { return new FactoryPanel(); }
+
+    private final class FactoryPanel extends BuildingPanel {
+        private final List<Port> links = new ArrayList<>();
+        private int installed, online;
+        private BlockPos missing;
+
+        FactoryPanel() {
+            if (remoteStore() != null) links.add(new Port(Link.STORAGE, worldPosition, "controller", MachinePanel.Access.DIRECT, null));
+            var pattern = definition().orElseThrow().pattern();
+            for (var key : pattern.addonSlots()) for (var pos : cells(key)) {
+                if (!level().isLoaded(pos) || !(level().getBlockEntity(pos) instanceof FactoryPortBlockEntity port)) continue;
+                installed++;
+                boolean paired = port.paired();
+                if (paired) online++;
+                else if (missing == null) missing = pos;
+                Link role = switch (port.role()) {
+                    case ITEM_IN -> Link.ITEM_IN;
+                    case ITEM_OUT -> Link.ITEM_OUT;
+                    case FLUID_IN -> Link.FLUID_IN;
+                    case FLUID_OUT -> Link.FLUID_OUT;
+                    case POWER -> Link.POWER;
+                };
+                links.add(new Port(role, pos, "port",
+                        paired ? MachinePanel.Access.PAIRED : MachinePanel.Access.UNPAIRED, null));
+            }
+        }
+
+        @Override public List<Port> ports() { return List.copyOf(links); }
+
+        @Override public List<MachinePanel.Gauge> gauges() {
+            return List.of(PanelReadings.count(FactoryRegistry.PORT.get().asItem(), online, installed, "paired"),
+                    PanelReadings.gauge(Cue.Gauge.FILL, Items.MAP, Math.max(0, plot), Math.max(1, plot), "", "plot"));
+        }
+
+        @Override public MachinePanel.State state() {
+            if (remoteStore() == null) return PanelReadings.state(MachinePanel.Kind.BLOCKED, "shut");
+            if (missing != null) return PanelReadings.state(MachinePanel.Kind.BLOCKED, "unpaired")
+                    .pointing(missing, ItemStack.EMPTY);
+            if (online == 0) return PanelReadings.state(MachinePanel.Kind.IDLE, "ports");
+            return PanelReadings.state(MachinePanel.Kind.WORKING, "linked", online);
+        }
     }
 }

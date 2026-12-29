@@ -94,7 +94,8 @@ final class PadPanel {
         Component where = far != null ? Component.translatable(KEY + "flow.partner", far.getX(), far.getY(), far.getZ())
                 : Component.translatable(KEY + "flow.unpaired." + link.pairing().name().toLowerCase(Locale.ROOT));
         MachinePanel.Buffer out = new MachinePanel.Buffer(ItemStack.EMPTY, far != null ? 1f : 0f, Cue.Gauge.PROGRESS.tint, false, where);
-        return new MachinePanel.Flow(List.of(in), chargeShare(m), List.of(out));
+        return new MachinePanel.Flow(List.of(in), chargeShare(m), List.of(out))
+                .controls(MachinePanel.Buffer.TAKE, 0);
     }
 
     /** Take: the key comes back to the player, and the pad leaves its pair. */

@@ -81,7 +81,8 @@ final class YardPanel {
         for (ItemStack s : y.tables())
             out.add(new MachinePanel.Buffer(s.copy(), s.getCount() / (float) s.getMaxStackSize(), Cue.Gauge.PROGRESS.tint, false,
                     Component.translatable(KEY + "flow.table", s.getCount(), s.getHoverName())));
-        return new MachinePanel.Flow(in, progress(m), out);
+        return new MachinePanel.Flow(in, progress(m), out)
+                .controls(MachinePanel.Buffer.TAKE | MachinePanel.Buffer.PUT, MachinePanel.Buffer.TAKE);
     }
 
     static MachinePanel.Recipe recipe(FormedMachine m) {

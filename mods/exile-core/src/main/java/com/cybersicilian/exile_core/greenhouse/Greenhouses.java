@@ -2,14 +2,17 @@ package com.cybersicilian.exile_core.greenhouse;
 
 import com.cybersicilian.exile.rules.Greenhouse;
 import com.cybersicilian.exile.rules.RoomClimate;
+import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.alchemy.WaterSupply;
 import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
 import com.cybersicilian.exile_core.multiblock.form.FormTable;
+import com.cybersicilian.exile_core.multiblock.form.FormedFluidFaces;
+import com.cybersicilian.exile_core.multiblock.form.FormedItemFaces;
 import com.cybersicilian.exile_core.world.GrowRooms;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
-import com.cybersicilian.exile_core.ExileCore;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.TagsUpdatedEvent;
@@ -42,6 +45,9 @@ public final class Greenhouses {
         public static void onTags(TagsUpdatedEvent e) {
             if (e.getUpdateCause() != TagsUpdatedEvent.UpdateCause.SERVER_DATA_LOAD) return;
             GrowRooms.installFormed(GreenhouseParts::judge);   // the lamp and sealed rungs, judged from the house (#2381)
+            FormedItemFaces.register(BEHAVIOUR, (m, level, part) -> GreenhouseBehaviour.STOVE.equals(part)
+                    ? GreenhouseBehaviour.fuel(m, level) : null);
+            FormedFluidFaces.register(BEHAVIOUR, (m, level, part) -> "base".equals(part) ? WaterSupply.tank(m) : null);
             FormTable.INSTANCE.all().forEach((id, spec) -> { if (GROUP.equals(spec.group())) FormBehaviours.register(id, BEHAVIOUR); });
         }
     }

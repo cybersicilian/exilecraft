@@ -1,16 +1,17 @@
 package com.cybersicilian.exile_core.greenhouse;
 
-import com.cybersicilian.exile_core.multiblock.form.Fittings;
-import com.cybersicilian.exile_core.multiblock.service.ServiceWork;
 import com.cybersicilian.exile.rules.CleanRoom;
-import com.cybersicilian.exile.rules.GrowRoom;
 import com.cybersicilian.exile.rules.GrowRoom.Test;
 import com.cybersicilian.exile.rules.GrowRoom.Verdict;
+import com.cybersicilian.exile.rules.GrowRoom;
 import com.cybersicilian.exile.rules.multiblock.MultiblockPattern;
 import com.cybersicilian.exile.rules.multiblock.form.FormLayout;
 import com.cybersicilian.exile_core.alchemy.AlchemistCauldronBlockEntity;
+import com.cybersicilian.exile_core.alchemy.WaterSupply;
 import com.cybersicilian.exile_core.multiblock.form.ControlPart;
+import com.cybersicilian.exile_core.multiblock.form.Fittings;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
+import com.cybersicilian.exile_core.multiblock.service.ServiceWork;
 import com.cybersicilian.exile_core.world.CleanRooms;
 import com.cybersicilian.exile_core.world.GrowRooms;
 import com.cybersicilian.exile_core.world.RoomClimates;
@@ -65,6 +66,7 @@ final class GreenhouseParts {
         if (!(m.level() instanceof ServerLevel level)) return;
         long now = level.getGameTime();
         if (now < m.data().getLong(GreenhouseBehaviour.BURNS_UNTIL)) smoke(m, level);
+        if (WaterSupply.ready(m)) cell(m, CISTERN).ifPresent(pos -> WaterSupply.refill(m, pos));
         if (Math.floorMod(now / TICKS, WATER_EVERY) == 0) water(m, level);
     }
 

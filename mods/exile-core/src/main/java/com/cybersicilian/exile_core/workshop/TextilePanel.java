@@ -202,7 +202,7 @@ public final class TextilePanel extends CellHost {
     public MachinePanel.Recipe recipe() {
         List<ItemStack> queue = new ArrayList<>();
         for (TextileHub.Pick p : TextileHub.picks(server(), pos)) queue.add(p.product().copy());
-        return queue.isEmpty() ? MachinePanel.Recipe.NONE : new MachinePanel.Recipe(queue, false);
+        return queue.isEmpty() ? MachinePanel.Recipe.NONE : new MachinePanel.Recipe(queue, false, true);
     }
 
     @Override

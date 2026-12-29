@@ -118,6 +118,6 @@ public abstract class BlockEntityHost<B extends BlockEntity> implements MachineH
         Optional<BlockPlates.Placing> at = plateAt();
         if (at.isEmpty() && !be.hasData(PLATE)) return;
         List<MachinePanel.Gauge> gauges = at.isPresent() ? gauges() : List.of();
-        BlockPlates.refresh(be, at.map(p -> p.plate(era(), gauges)));
+        BlockPlates.refresh(be, at.map(p -> p.plate(era(), gauges).withLever(this)));
     }
 }

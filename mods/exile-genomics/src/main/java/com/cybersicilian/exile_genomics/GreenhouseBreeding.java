@@ -103,7 +103,7 @@ public final class GreenhouseBreeding implements GreenhouseHub {
         if (set.isEmpty()) return MachinePanel.Recipe.NONE;
         List<ItemStack> cards = new ArrayList<>();
         for (Pick p : picks(level, house)) cards.add(card(set.get(), p));
-        return cards.isEmpty() ? MachinePanel.Recipe.NONE : new MachinePanel.Recipe(cards, false);
+        return cards.isEmpty() ? MachinePanel.Recipe.NONE : new MachinePanel.Recipe(cards, false, true);
     }
 
     @Override

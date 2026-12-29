@@ -5,6 +5,7 @@ import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.multiblock.MultiblockControllerBlock;
 import com.cybersicilian.exile_core.multiblock.MultiblockControllerBlockEntity;
+import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
 import com.cybersicilian.exile_core.storage.StockpileData;
 import com.cybersicilian.exile_core.storage.StockpileService;
 import com.cybersicilian.exile_core.storage.StockpileSizeTable;
@@ -17,6 +18,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -145,10 +147,35 @@ public final class StorehouseGameTest {
             h.assertTrue(left.isEmpty() && desk.order(who, sample) && sample.getCount() == 17, "one rack order");
             var data = StockpileData.get(level);
             var area = data.byStake(desk.controllerPos());
+            var counter = level.getCapability(Capabilities.ItemHandler.BLOCK, desk.controllerPos(), Direction.NORTH);
+            var panel = desk.machineHost().orElseThrow();
+            h.assertTrue(counter != null && !panel.ports().isEmpty(), "no counter for an open order rack");
+            int slot = 0;
+            while (slot < counter.getSlots() && counter.getStackInSlot(slot).isEmpty()) slot++;
+            h.assertTrue(slot < counter.getSlots() && counter.extractItem(slot, 1, true).is(Items.COBBLESTONE),
+                    "counter cannot see its remaining order");
+            MachineSettings.set(panel, MachineSettings.TRANSFER, MachineSettings.powered(panel) ? 2 : 1);
+            h.assertTrue(counter.extractItem(slot, 1, false).isEmpty(), "counter bypassed redstone stop");
+            MachineSettings.set(panel, MachineSettings.TRANSFER, 0);
             data.setOwner(area, java.util.UUID.randomUUID());
+            h.assertTrue(counter.extractItem(slot, 1, false).isEmpty()
+                    && counter.insertItem(slot, sample, false).getCount() == sample.getCount(),
+                    "a cached connection crossed the ownership change");
             h.assertFalse(desk.order(who, sample), "order crossed an ownership boundary");
             data.setOwner(area, null);
             h.assertTrue(desk.order(who, sample) && sample.getCount() == 21, "only four units should remain");
+            counter = level.getCapability(Capabilities.ItemHandler.BLOCK, desk.controllerPos(), Direction.NORTH);
+            var cargo = new ItemStack(Items.IRON_INGOT, 24);
+            h.assertTrue(counter != null, "restoring public access did not restore the counter");
+            // The cobblestone cell could have been above another pile. After withdrawal it may have no support.
+            slot = 0;
+            while (slot < counter.getSlots() && counter.insertItem(slot, cargo, true).getCount() == 24) slot++;
+            h.assertTrue(slot < counter.getSlots() && counter.insertItem(slot, cargo, true).getCount() == 8
+                    && counter.getStackInSlot(slot).isEmpty(), "one order per transfer, preview must not write");
+            h.assertTrue(counter.insertItem(slot, cargo, false).getCount() == 8 && cargo.getCount() == 24
+                    && counter.extractItem(slot, 24, false).getCount() == 16, "counter deposit and withdrawal");
+            level.removeBlock(desk.controllerPos().above(), false);
+            h.assertTrue(counter.insertItem(slot, cargo, false).getCount() == 24, "a removed rack accepted an order");
             tearDown(h);
             h.succeed();
         });
